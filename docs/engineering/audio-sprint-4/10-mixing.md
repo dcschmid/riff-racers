@@ -203,3 +203,35 @@ RIFF_AUDIO_EVIDENCE=build/audio-evidence-s415-race ./tools/defold audio-smoke   
 ```
 
 **Rollback:** `git revert` der S4-15-Commits stellt die alte Auswahl (nächste vier nach Abstand, harter Start und Stopp), `max_voices` 4 und die generierten Komponenten her. Kein Spielstand, keine Asset- und keine Konfigurationsdatei und kein `game.project` sind berührt.
+
+## 11. S4-30 — CHASE: Duell-Mix und Anti-Pumping (die Mischsicht)
+
+Stand 2026-11-27. Die Herleitung, die Zahlen der Entprellung und die Messungen in der Engine stehen in `09-adaptive-music.md` §12; hier steht, **wie der Pegel der Musik entsteht**, wie sich der Duell-Mix zu den anderen Absenkungen verhält und was an den Motoren und Reifen unverändert bleibt. Berührt: `game/core/audio/chase_mix.lua` (neu), `music.lua`, `music_player.lua`. **Nicht berührt:** `engine.lua` und `field.lua` (S4-15, §1 bis §10 oben gelten unverändert), `tyres.lua`, `listener.lua`, jede Gameplay-Datei, `game.project`. Nichts gehört.
+
+**Vorbedingung S4-34** (dynamische Mix-Prioritäten) ist nicht umgesetzt; dieses Paket nutzt das vorhandene Mixing, wie der Auftrag es erlaubt (die zwei Ducks der Musik), und führt **keinen Compressor und keinen Limiter** ein. Die Regel „das tiefere gewinnt“ gilt nur für die zwei Ducks der Musikstimmen; S4-34 darf sie in seine Prioritätsauflösung aufnehmen (`chase_mix.target(name, chase)` und `music_player.level(state)` sind die Nahtstellen).
+
+### 11.1 Wie der Pegel einer Musikstimme entsteht
+
+`handle.gain = cue.gain × weight × mix × energy × min(duck, chase) × sting_duck` (`music_player.lua`, `level(state)`): `mix` die Einstellung (0 oder 1), `energy` die dynamische Musik (+0,5/+1 dB, Zeitkonstante 0,4 s), **`duck` der Ereignis-Duck** (−3 dB, 0,12 s: Boxenstopp, Intro, Zählung, Los, letzte Runde, Ergebnis, Hinweis einer Gefahr), **`chase` der Duell-Mix** (−2,5 oder −1,5 dB, Attack 0,6 s, Release 1,5 s, Deckel 1,6 / 0,7 dB/s), `sting_duck` der Stinger (−3 dB). Vor S4-30 stand dort `duck` allein.
+
+| Lage | Duell-Mix | Ereignis-Duck | die Musik gegen die ungesenkte (dB) | Beleg |
+|---|---:|---:|---:|---|
+| Rennen ohne Duell | 0 | 0 | 0 | Test, Engine |
+| Duell (`CHASE`) | −2,5 | 0 | **−2,5** | Test (fünf Strecken), Engine |
+| Duell und Boxenstopp (`pit_service`) | −2,5 | −3 | **−3,0** (das tiefere, nicht −5,5) | Test |
+| Duell und kurzer Duck (Zählung, Hinweis) | −2,5 | −3 für die Dauer | −3,0, danach wieder −2,5 | Test |
+| letzte Runde ohne Duell | 0 | 0 | 0 (+1 dB Energie mit `audio.dynamic_music`) | Test, Engine |
+| letzte Runde mit Duell | −1,5 | 0 | **−1,5** (mit der Energie −0,5 gegen das Rennstück ohne Duell) | Test, Engine |
+| Kreuzblende zur letzten Runde mitten im Duell | −2,5 → −1,5 mit höchstens 0,7 dB/s | 0 | beide Stimmen der Blende unter **demselben** Mix, die Quadrate der Gewichte summieren sich zu 1 | Test, Engine |
+| Pause des Rennens | steht | steht | die Musik steht, danach geht der Mix von dort weiter | Test, Engine |
+| Neustart in einem Duell | lässt los (höchstens 0,7 dB/s) | 0 | die ausblendende Stimme springt nicht | Test |
+| Flagge, Ergebnismusik | Ziel 0 | – | gleitet nach 0 (der Modus ist `results`) | Test |
+| Riff-Rewind-Wiedergabe, Menü | Ziel 0 | – | 0 | Test |
+
+### 11.2 Motoren und Reifen
+
+**Unverändert.** Die Stimmen der Rivalen (S4-15: eine Stimme für jeden Rivalen unter 12 m vor allen anderen, weiche Kanten 0,15 s und 0,25 s, der Spieler nie verdrängt) und die Reifenschichten des Spielers (S4-17) haben keinen neuen Gain. Gegen die Musik ist jeder Motor und jeder Reifen im Duell um die Tiefe **näher**: +2,5 dB (letzte Runde +1,5 dB). Das ist eine Rechnung über den Gain, **keine Messung des Mixes im Ohr oder am Ausgang** (die Aufnahmen sind nur die Musik, siehe §11.3).
+
+### 11.3 Messbedingungen
+
+Defold 1.14.1 (Debug-Engine), Vulkan auf der Radeon 890M, 1280 × 720, Bildschirm entsperrt, `racing.audio_music_only=1` (die Aufnahme **ist** der Soundtrack: OpenAL Soft `wave`, nichts erreicht die Lautsprecher), K-gewichtet nach BS.1770, ungegatet, Fenster 400 ms alle 100 ms; ein Paar = dasselbe Skript `racing.music_script` einmal mit `racing.music_chase=off` (A) und einmal ohne (B), dieselbe Musik vom selben Start; die Differenz B − A, auf die ersten 25 s ausgerichtet, ist der Gain, den die Engine angewandt hat. Die Zahlen: `09-adaptive-music.md` §12.5.

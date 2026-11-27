@@ -1011,7 +1011,7 @@
   },
   {
    "candidate": "no",
-   "coverage": "GAP",
+   "coverage": "PARTIAL",
    "gap_id": "GM-MUS-04",
    "priority": "P2",
    "trigger_detail": [
@@ -1032,8 +1032,8 @@
    "BLOCKED": 2,
    "COVERED": 35,
    "DEFERRED": 11,
-   "GAP": 5,
-   "PARTIAL": 6
+   "GAP": 4,
+   "PARTIAL": 7
   },
   "by_priority": {
    "-": 35,

@@ -535,3 +535,168 @@ python3 -I tools/audio_pipeline/gaf_jobs.py plan|run --jobs docs/engineering/aud
 * **Tests:** `tests/music_final.lua` (111 Prüfungen: alle fünf Strecken, der Rückfall „kein Stück“ an einem geleerten Eintrag), `tests/music.lua` und `tests/music_state.lua` (der Fall „kein Stück“ an einem geleerten Eintrag statt an Iron Chorus), `tests/test_final_lap.py` (43 Tests, `Round4.test_exactly_the_first_ranked_take_of_each_track_is_in_the_game_and_marked_provisional`), `tests/test_asset_gate.py` (die Hörfreigaben bleiben die sieben vom 2026-11-23; die neuen Masters sind `provisional`), `tests/test_music_state.py`.
 * **Risiken:** **ungehört** (Genre, Stimmen/Artefakte, ob `t18` dumpf klingt, ob Iron Chorus' Wechsel weniger Bass hat als das Rennstück: gemessen −1,6 dB); die Stücke sind vom Inhaber **weder ausgesucht noch gehört**: sie sind die Ersten meiner Rangfolge, nicht seine Wahl; **Iron Chorus `t9` läuft 2,7 % schneller** als sein Rennstück; zwei Dateien (1,8 und 2,0 MB) und zwei Bänke mehr im Build (`./tools/defold build` mit seiner Kapazitätsprüfung lief ohne Fehler durch, `./tools/validate` PASS).
 * **Rollback:** Thunderforge: `tracks.machine_reign.final_lap` in `music.json` auf `machine_reign_final_lap` zurücksetzen (dann `final_lap_plan.py plan --write` und `generate.py`); beides: den Einbau-Commit zurücknehmen (`git revert`), die Masters liegen git-ignoriert in `assets/audio/source/gaf/` und sind mit `asset_gate.py apply-music-provisional` aus dem Kandidatenspeicher reproduzierbar.
+
+## 12. S4-30 — CHASE: Duell-Mix und Anti-Pumping
+
+Stand 2026-11-27. Berührt: das neue reine Modell `game/core/audio/chase_mix.lua` (Tiefe, Attack, Release), `game/core/audio/music.lua` (`chase_step`, die Entwicklerschalter und die Skriptschritte `duel`, `noduel`, `free`), `game/core/audio/music_player.lua` (der Pegel jeder Musikstimme: das tiefere der beiden Ducks), Kommentare in `music_state.lua` (**keine Konstante**), Tests, Werkzeug, Daten der Nachweise, Doku. **Nicht berührt:** `engine.lua`, `field.lua`, `listener.lua` (die Motoren und Reifen der Rivalen bleiben, wie sie sind), jede Datei des Gameplay-Freeze, `game.project`, `music.json` (kein neuer Schlüssel, keine neue Klangdatei).
+
+Kennzeichnung wie oben: **VERIFIED** = gemessen oder an Code belegt (Test oder Lauf genannt); `NOT MEASURED` / `NOT TESTED` nach den gemeinsamen Regeln. **Gehört ist nichts.** Jedes „klingt“ unten ist eine Zahl; ob die Duelle dramatischer *wirken*, ist die Hörprobe des Inhabers (§12.7).
+
+### 12.1 Kurzfassung
+
+**Status: PARTIAL.** Der Duell-Mix ist gebaut, getestet und in der echten Engine gemessen; **gehört hat ihn niemand**, und was die Duelle „dramatischer“ macht, ist eine Hörfrage.
+
+1. **Änderung:** in `CHASE` (der Plan von S4-28, **unverändert**, kein neuer Detektor) sinkt die Musik um **2,5 dB**, in einem Duell der letzten Runde um **1,5 dB**; der Weg nach unten ist nie steiler als **1,6 dB/s** (90 % nach 1,8 s), der Weg zurück nie steiler als **0,7 dB/s** (90 % nach 4,2 s). Beide Deckel liegen unter der **Eigenbewegung der Rennstücke** (§12.3). Der Pegel der Musik ist das **tiefere** von Ereignis-Duck und Duell-Mix, nie das Produkt (Boxenstopp im Duell: −3,0 dB, nicht −5,5).
+2. **Anti-Pumping:** Simulation, zwölf Rennen zu 15 Minuten je Strom: das Duell jedes Bild an und aus 9 559 → **0** Wendepunkte der Musik im schlimmsten Rennen, schnelle Wechsel 573 → **0**, Rudel 169 → 62, der Rhythmus des echten Feldes 51 → 48; der steilste Weg 5,9 → **1,6 dB/s**. **Beim echten Rhythmus schützt der langsame Weg mehr als die Entprellung** (§12.4). Die Entprellung des Plans wurde gegen sieben Nachbarn geprüft und **bleibt**; ein Halten des Mixes wirkt erst ab 8 s und kostet Präsenz: nicht eingebaut.
+3. **Engine** (zwei Strecken, je ein A/B-Paar mit demselben Duellskript, und ein echtes Zwölf-Kart-Rennen): die aufgenommene Tiefe ist **−2,50 und −2,49 dB** (Soll −2,5) und **−1,49 und −1,37 dB** in der letzten Runde (Soll −1,5); der gemeldete Gain und die Aufnahme stimmen auf 0,41 und 0,53 dB (Effektivwert) überein; die Musik ohne Mix im selben Lauf ist unberührt (Median 0,00 dB); der steilste Weg ist **1,60 dB/s**; **fünf Flackerer machen keine `CHASE`**; die Pause von 2 s im Plateau bewegt den Gain nicht; höchstens zwei Musikstimmen, 0 Skriptfehler. Im echten Rennen: 13 rohe Wechsel, **vier** Phasen, die Musik wendet sich 7-mal statt 11-mal.
+4. **Tests:** `tests/music_chase.lua` **23 952 Prüfungen** auf beiden Interpretern, **22 von 22 Mutanten gefangen**, 13 Engine-Prüfungen gegen die aufgezeichneten Läufe; alle Verträge von S4-09, S4-28, S4-29 laufen unverändert grün.
+5. **Offen:** **nichts gehört** (A/B-Hörprobe liegt bereit: §12.7); Boxenstopp im Duell, `CHAMPIONSHIP`, Koop und die Rewind-Wiedergabe nicht in der Engine; die Aufnahmen sind nur die Musik, der Mix mit Motoren und Reifen ist nicht aufgenommen.
+
+### 12.2 Ausgangslage (VERIFIED, Code und S4-28-Läufe)
+
+| Teil | Befund |
+|---|---|
+| Das Duell | existiert seit S4-28: der Plan `CHASE` (`music_state.lua`), mit der Entprellung 2 s ein, 4 s aus, 6 s mindestens, 6 s Pause bis zum nächsten; in der letzten Runde bleibt es als Überlagerung `plan.chase`. **Die Musik änderte sich in ihm nicht** (Route `keep`) |
+| Der Duck | `music.lua` `duck`: ein Ziel von −3 dB, Zeitkonstante 0,12 s, für den Boxenstopp (`pit_service`), das Intro (`race_intro`) und kurze Ereignisse (Zählung, Los, letzte Runde, Ergebnis, Gefahrenhinweis); **ein Wert, der Pegel jeder Musikstimme war `mix × energy × duck × sting_duck`** (`music_player.lua`, drei Stellen) |
+| Die Motoren der Rivalen | S4-15: ein Rivale unter 12 m hat vor allen weiteren Rivalen eine Stimme (Stufe), weiche Kanten 0,15 s / 0,25 s, der Spieler wird nie verdrängt (Priorität 100). **Das ist die Priorisierung naher Motoren; sie ist schon da** und bleibt unverändert |
+| Reifen | S4-17 (Rollen, Drift, Bremsen): eigene Schichten des Spielers; Rivalen haben keine Reifenstimme (Budget, S4-15 §3) |
+| Das Rohsignal | im Engine-Rennen von S4-28 (zwölf Karts, fünf gesetzte Grollpaare, sieben Runden) vier Duellphasen von 11 bis 281 s, Abstände 8,0 bis 23,9 s (§10.5) |
+
+### 12.3 Entwurf (VERIFIED: jede Zeile hat einen Test oder eine Messung)
+
+| Entscheidung | Wert | Warum |
+|---|---|---|
+| **Wer erkennt das Duell** | der Plan von S4-28, unverändert | Auftrag Schritt 1: vorhandene Duell-/Näheereignisse, keine neue Rivalitäts-KI. `chase_mix.lua` kennt nur den Namen des Zustands und die Überlagerung |
+| **Was wird verändert** | die **Musik** sinkt; die Motoren und Reifen bleiben | der Auftrag nennt „Musik absenken **bzw.** nahe Motor-/Reifensounds priorisieren“; die nahen Motoren sind seit S4-15 priorisiert (Stimmenvergabe), eine zweite Anhebung wäre eine Mischentscheidung für S4-34. Relativ steigt jeder Motor gegenüber der Musik um die Tiefe: **+2,5 dB** (Rechnung, keine Messung des Mixes) |
+| **Tiefe** | −2,5 dB im Rennen, −1,5 dB in der letzten Runde | mehr als 1 dB, damit es hörbar ist; unter dem 3-dB-Duck des Projekts, damit „Musik bleibt präsent“ gilt und der Boxenstopp (3 dB) tiefer bleibt als ein Duell. In der letzten Runde ist das Stück die stärkere Musik mit Absicht (S4-29: +0,4 bis +2,8 LU über dem Rennstück, dazu +1 dB Energie): ein Duell dort ist der Höhepunkt, die Musik soll nicht unter das Rennstück fallen (−1,5 dB + 1 dB Energie = −0,5 dB gegen das Rennstück ohne Duell) |
+| **Attack** | Zeitkonstante 0,6 s, höchstens 1,6 dB/s (90 % nach 1,8 s) | der Weg nach unten ist nie steiler als das steilste Zehntel der Eigenbewegung des **ruhigsten** Rennstücks (Frostfire, 1,65 dB/s; Tabelle unten): was der Mix tut, tut die Musik selbst auch |
+| **Release** | Zeitkonstante 1,5 s, höchstens 0,7 dB/s (90 % nach 4,2 s) | der Weg zurück ist langsamer als der Median der Eigenbewegung des ruhigsten Rennstücks (0,74 dB/s) und langsamer als der Weg nach unten: ein beendetes Duell wird nicht von der Musik angekündigt, die zurückspringt |
+| **Form** | Einpol in dB mit Deckel der Steigung | kein Knick am Anfang (die Steigung folgt dem Abstand zum Ziel), keine Stufe am Ende (`SNAP` 0,05 dB), und ein langes Bild kann keinen Sprung machen (der Deckel gilt je Bild: ein Bild von 0,3 s bewegt höchstens 0,48 dB) |
+| **Zusammenspiel der Ducks** | **das tiefere** von `duck` und `chase`, nie das Produkt | der Boxenstopp (3 dB) in einem Duell (2,5 dB) bleibt 3 dB; als Produkt wären es 5,5 dB, ein Zustandswechsel mitten im Duell ein Sprung von 2,5 dB |
+| **Pause** | der Gain steht mit der Musik (`state.paused`) | der Plan steht ohnehin (S4-28); nach der Pause läuft der Mix von dort weiter, ohne Sprung |
+| **Neustart, Weg ins Menü** | der Mix lässt mit seiner Steigung los; nur ein vollständiger Stopp setzt ihn auf 0 dB | die Stimmen bleiben (Ausblendung 0,2 s seit S4-29): ein Sprung von +2,5 dB auf einer ausblendenden Stimme wäre zu hören (die erste Fassung der Tests sah das nicht: Mutant `restart snaps the mix`, §12.6) |
+| **Ergebnismusik** | der Mix gilt nur im Modus `race` und `final`; in `results` ist das Ziel 0 dB | in dem einen Bild, in dem der Koordinator schon `results` ist und der Plan die Flagge noch nicht gelesen hat, liegt die Ergebnismusik nicht unter dem Duell (Test, Mutant `mix outside a race`) |
+| **Kein Registerschlüssel** | die Zahlen stehen in `chase_mix.lua` | der Mix ist Eigenschaft der Mischung, nicht eines Stücks: dieselben Werte auf allen fünf Strecken (Test: kein `chase`-Schlüssel in `music.json`) |
+
+**Die Eigenbewegung der Rennstücke** (VERIFIED, `chase_evidence.py natural`, die ausgelieferten Dateien; Pegel K-gewichtet nach BS.1770, ungegatet, Fenster 400 ms alle 100 ms, Änderung über 0,5 s; `chase-mix/natural-slope.json`):
+
+| Rennstück | Länge | LUFS | Eigenbewegung: Median (dB/s über 0,5 s) | 90. Perzentil |
+|---|---:|---:|---:|---:|
+| cathedral_of_ash_continuous | 199,6 s | −18,4 | 0,97 | 2,69 |
+| frostfire_run_continuous | 145,8 s | −19,1 | 0,74 | 1,65 |
+| iron_chorus_continuous | 146,7 s | −18,0 | 1,16 | 3,90 |
+| machine_reign_continuous | 176,0 s | −18,0 | 1,73 | 3,72 |
+| razorline_riot_continuous | 192,1 s | −19,0 | 1,47 | 3,64 |
+| **das ruhigste** | | | **0,74** | **1,65** |
+
+Der Maßstab ist der Pegelverlauf der Musik selbst: ein Weg, der nicht steiler ist als das, was das ruhigste Stück in 90 % der Zeit allein tut, ist keine hörbare Regelung, sondern eine weitere Bewegung der Musik. Der Maßstab ist **meine** Wahl; ob er trägt, entscheidet das Ohr (§12.7). `tests/test_music_chase.py` hält die zwei Deckel unter diesen Zahlen.
+
+### 12.4 Anti-Pumping: was die Entprellung leistet und was nicht (VERIFIED, `tests/music_chase.lua` mit `CHASE_SWEEP=true`)
+
+Zwölf Rennen zu 15 Minuten je Strom des rohen Duells (die Zufallsreihe ist fest), die echte Entprellung des Plans (`music_state.step`) und das echte Modell (`chase_mix.step`) bei 10 ms Schritt. „Dem Duell sofort gefolgt“ ist das, was ein weiterer Grund im bestehenden Duck wäre: das rohe Duell, −3 dB, Zeitkonstante 0,12 s. Ein Wendepunkt ist eine Umkehr des Pegels um mindestens 0,5 dB.
+
+| Strom des rohen Duells | Wendepunkte der Musik je Minute: dem Duell sofort gefolgt → Plan + Mix | Pegelwege nach unten, schlimmstes Rennen | Wege nach unten in den schlimmsten 30 s | steilster Weg (dB/s) |
+|---|---|---|---|---|
+| Flackern (das Duell jedes Bild an und aus, 0,02 bis 0,12 s) | 632,12 → **0,00** | 4780 → **0** | 175 → **0** | 4,04 → **0,00** |
+| schnelle Wechsel (0,3 bis 3 s an und aus) | 36,31 → **0,00** | 287 → **1** | 14 → **1** | 5,91 → **1,60** |
+| Rudel (1 bis 15 s an, 0,5 bis 6,5 s aus) | 10,36 → **3,56** | 85 → **32** | 6 → **3** | 5,91 → **1,60** |
+| der Rhythmus des echten Feldes (5 bis 45 s an, 3 bis 33 s aus) | 2,79 → **2,64** | 26 → **25** | 2 → **2** | 5,91 → **1,60** |
+
+* **Gegen Flackern und schnelle Wechsel schützt die Entprellung des Plans:** das Duell jedes Bild an und aus bewegt die Musik **nie** (im schlimmsten Rennen von 15 Minuten 9 559 Wendepunkte → 0); schnelle Wechsel von 0,3 bis 3 s machen einen einzigen Weg nach unten, dem Duell sofort gefolgt wären es 287 (573 Wendepunkte → 0).
+* **Gegen steile Wege schützt das Modell:** der steilste Weg fällt von 5,9 auf 1,6 dB/s. **Beim Rhythmus des echten Feldes ändert die Entprellung allein wenig** (51 → 48 Wendepunkte): dort sind die Phasen lang. Die Zeile ist die ehrlichste: für das, was im Rennen vorkommt (S4-28: vier Phasen in einem Rennen), kommt der Schutz aus dem langsamen Weg, nicht aus der Entprellung.
+* **Rudel** (viele Duelle kurz hintereinander) bleiben die engste Stelle: im schlimmsten Rennen drei Wege nach unten in 30 s, im Mittel 3,56 Wendepunkte je Minute, das ist die Untergrenze der Entprellung (zwei Beginne mindestens 14 s auseinander) mit Wegen von höchstens 1,6 dB/s.
+
+**Die Entprellung des Plans wurde geprüft und bleibt** (`CHASE_IN` 2 s, `CHASE_OUT` 4 s, `CHASE_DWELL` 6 s, `CHASE_REARM` 6 s; Zahlen: Wendepunkte je Minute · Wege nach unten in den schlimmsten 30 s · Anteil der Zeit, in der die Musik um die halbe Tiefe oder mehr gesenkt ist):
+
+| Entprellung (ein/aus/Dauer/Pause, s) | schnelle Wechsel: Wendepunkte/min · Wege in 30 s · Anteil gesenkt | Rudel | echtes Feld |
+|---|---|---|---|
+| 1/2/3/0 | 10,72 · 6 · 92 % | 7,71 · 5 · 87 % | 2,77 · 2 · 64 % |
+| 1/2/3/3 | 8,13 · 4 · 68 % | 7,41 · 4 · 79 % | 2,77 · 2 · 64 % |
+| 2/4/6/0 | 0,00 · 1 · 99 % | 4,21 · 3 · 91 % | 2,65 · 2 · 66 % |
+| 2/4/6/3 | 0,00 · 1 · 99 % | 3,98 · 3 · 84 % | 2,65 · 2 · 66 % |
+| 2/4/6/6 **(S4-28, behalten)** | 0,00 · 1 · 99 % | 3,56 · 3 · 75 % | 2,64 · 2 · 65 % |
+| 2/4/6/10 | 0,00 · 1 · 99 % | 3,12 · 2 · 67 % | 2,59 · 2 · 62 % |
+| 3/6/8/8 | 0,00 · 0 · 0 % | 0,84 · 2 · 91 % | 2,40 · 2 · 66 % |
+| 3/6/10/12 | 0,00 · 0 · 0 % | 0,81 · 2 · 88 % | 2,33 · 2 · 63 % |
+
+Eine kürzere Entprellung (1/2/3) lässt das Rudel und die schnellen Wechsel pumpen (10,7 Wendepunkte je Minute bei schnellen Wechseln). Eine längere (3/6/8/8) senkt das Rudel auf 0,84, **hört aber schnelle Wechsel gar nicht mehr** (kein Duell hält 3 s) und verschiebt den Beginn des Mixes um eine Sekunde; sie würde den Vertrag von S4-28 und seine Tests ändern und ist beim Rhythmus des echten Feldes (2,40 gegen 2,64) kein Gewinn. **Ein Halten des Mixes nach dem Ende von CHASE** (der Mix bleibt unten, bis das nächste Duell kommt) wirkt erst ab 8 s, der kleinsten Lücke der Entprellung (Beginn minus Ende ist `CHASE_REARM` + `CHASE_IN`), und kostet die Präsenz:
+
+| Halten des Mixes nach dem Ende von CHASE | schnelle Wechsel | Rudel | echtes Feld |
+|---|---|---|---|
+| 0 s (ohne, so ausgeliefert) | 0,00 · 1 · 99 % | 3,56 · 3 · 75 % | 2,64 · 2 · 65 % |
+| 2 s | 0,00 · 1 · 99 % | 3,56 · 3 · 81 % | 2,64 · 2 · 69 % |
+| 4 s | 0,00 · 1 · 99 % | 3,56 · 3 · 87 % | 2,64 · 2 · 74 % |
+| 6 s | 0,00 · 1 · 99 % | 3,56 · 3 · 94 % | 2,64 · 2 · 78 % |
+| 8 s | 0,00 · 1 · 99 % | 1,30 · 2 · 97 % | 2,04 · 2 · 82 % |
+| 10 s | 0,00 · 1 · 99 % | 0,83 · 2 · 98 % | 1,84 · 2 · 85 % |
+
+Ab 8 s Halten fällt das Rudel auf 1,30, aber die Musik ist dort in 97 % der Zeit gesenkt und im echten Feld in 82 % statt 65 %: sie bliebe **nach** dem Duell unten, und die Präsenz ist der andere Teil der Abnahme. Das Halten ist nicht eingebaut (`tests/music_chase.lua` hält die Zahlen für die Tabelle; im ausgelieferten Modell gibt es kein Halten).
+
+### 12.5 Messungen (VERIFIED, echte Engine 1.14.1)
+
+**Bedingungen:** Defold 1.14.1 (Debug-Engine), Vulkan Radeon 890M, 1280 × 720, Bildschirm entsperrt, `racing.audio_music_only=1` (die Aufnahme **ist** der Soundtrack: OpenAL Soft `wave`), ein Neubau mit dem endgültigen Code vor allen Läufen. Die Rohdaten liegen in `build/s430/` (nicht im Repository); die Auswertung steht in `tests/fixtures/chase_mix_engine_1_14_1.json` (`chase_evidence.py fixture`). Ein Paar ist **dasselbe Skript** `racing.music_script` einmal mit `racing.music_chase=off` (A) und einmal mit dem Mix (B); die Musik ist dieselbe, die Differenz der K-gewichteten Pegel (400 ms alle 100 ms), auf den Start und nach dem Stück der letzten Runde je getrennt ausgerichtet (das Stück begann in den zwei Läufen eines Paares 0,1 und 0,5 s auseinander: die Rennrunde ist nicht bildgenau), ist der Gain, den die Engine angewandt hat. Fenster in der Pause und die drei Sekunden des Einblendens der Musik sind ausgenommen.
+
+**Das Skript** (Rennuhr der Koordinators, `p` = Sekunden seit dem Start): `p6` Duell an, `p20` aus, **`p32` bis `p35,5` fünf Flackerer zu 0,5 s**, `p38` an, `p44` Pause, `p46` weiter, `p50` aus, `p62` an (läuft in die letzte Runde), 14 s nach dem Beginn der letzten Runde aus.
+
+| | Razorline Riot (mit Stück der letzten Runde) | Iron Chorus (S4-29 Runde 4: Stück provisorisch) |
+|---|---|---|
+| Musik im Duell, aufgenommen (Median, Spanne 10. bis 90. Perzentil; Soll −2,5 dB) | **−2,50 dB** (−2,55 bis −1,35, 252 Fenster) | **−2,49 dB** (−2,53 bis −0,35, 223 Fenster) |
+| Musik im Duell der letzten Runde, aufgenommen (Soll −1,5 dB) | **−1,49 dB** (−1,52 bis −0,66, 139 Fenster) | **−1,37 dB** (−1,51 bis −0,05, 137 Fenster) |
+| aufgenommene Differenz B − A gegen den Gain, den der Koordinator meldet | Effektivwert 0,41 dB, 95 % der Fenster unter 0,69 dB, 94 % der Fenster innerhalb 0,5 dB (1543 Fenster) | Effektivwert 0,53 dB, 95 % der Fenster unter 1,46 dB, 88 % der Fenster innerhalb 0,5 dB (1449 Fenster) |
+| Musik ohne Mix im selben Lauf (Differenz B − A, wo der Gain 0 dB ist) | Median 0,00 dB, 5. Perzentil −0,44 dB, 95. 0,06 dB | Median 0,00 dB, 5. Perzentil −0,09 dB, 95. 0,13 dB |
+| steilster Weg des gemeldeten Gains (0,5-s-Fenster) | **1,60 dB/s** (Deckel 1,6) | **1,60 dB/s** (Deckel 1,6) |
+| größter 10-ms-Schritt an den Rändern des Mixes, B gegen A (Anteil des Pegels; < 1 = kein zusätzlicher Schritt) | Median 0,89, größter 0,98 (7 Ränder) | Median 0,91, größter 1,13 (7 Ränder) |
+| Duellphasen (Beginn, Länge, beendet durch) | 8,0 s, 16,0 s, RACE; 40,0 s, 14,0 s, RACE; 64,0 s, 10,0 s, FINAL_LAP | 8,0 s, 16,0 s, RACE; 40,0 s, 14,0 s, RACE; 64,0 s, 5,2 s, FINAL_LAP |
+| rohes Duell: Wechsel (fünf Flackerer zu 0,5 s inbegriffen) → Wendepunkte der Musik, wenn sie ihm sofort folgte → mit dem Mix | 15 → 13 → **5** (Wege nach unten 7 → **3**) | 15 → 13 → **5** (Wege nach unten 7 → **3**) |
+| Pause von 2 s im Plateau: bewegter Gain in der Pause / Gain davor und danach | 0 Proben / −2,44 und −2,49 dB | 0 Proben / −2,45 und −2,49 dB |
+| Ausrichtung der zwei Aufnahmen (Korrelation der Hüllkurve: Start, nach dem Stück der letzten Runde) | 0,95 / 0,97; Stück begann 0,54 s auseinander | 0,98 / 0,92; Stück begann 0,10 s auseinander |
+| Musikstimmen (Spitze) / Skriptfehler | 2 / 0 | 2 / 0 |
+
+**Die Zeitleiste** (beide Strecken, Rennuhr in s; Plan und Mix aus den Zeilen `MUSIC_STATE`, `MUSIC_CHASE`): Duell an 6,0 → `CHASE` 8,0 (`CHASE_IN` 2 s) → Ziel −2,5 dB; Duell aus 20,0 → `RACE` 24,0 (4 s) → Ziel 0; **die fünf Flackerer 32 bis 36 ergeben keine `CHASE`** (`CHASE_REARM` und `CHASE_IN`, kein Wechsel des Ziels); an 38,0 → `CHASE` 40,0; Pause 44,0 bis 46,0: der Gain steht; aus 50,0 → `RACE` 54,0; an 62,0 → `CHASE` 64,0; die letzte Runde beginnt bei 74,0 (Razorline) und 69,2 (Iron Chorus): der Zustand wird `FINAL_LAP`, das Duell bleibt Überlagerung, das Ziel geht auf −1,5 dB (der Mix steigt mit höchstens 0,7 dB/s von −2,5 auf −1,5 **während** das Stück der letzten Runde einblendet); 14 s nach dem Beginn der letzten Runde fällt das Duell weg, 4 s später ist die Überlagerung zu Ende, das Ziel 0.
+
+**Das echte Rennen** (`musicfield`: Razorline Riot, zwölf Karts, die KI fährt den Spieler, fünf gesetzte Grollpaare wie in S4-28, 550 s Aufnahme, nur Musik): das rohe Duell wechselte 13-mal, der Plan machte daraus **vier** Phasen (63,7, 11,3, 29,9, 297,0 s), im Abstand von mindestens 14 s, die letzte trägt als Überlagerung durch die letzte Runde (Ziel −1,5 dB von 452,7 s bis zur Flagge bei 532,6 s). Die Musik hat sich in dem Rennen 7-mal gewendet (4 Wege nach unten); **ein Gain, der dem rohen Duell sofort gefolgt wäre, hätte sich 11-mal gewendet (6 Wege nach unten)**. Tiefster Gain −2,5 dB, höchster −0,02 dB, steilster Weg 1,60 dB/s, höchstens 2 Musikstimmen, 0 Skriptfehler. Dieselben vier Phasen wie in S4-28 (63,7 / 11,3 / 29,9 s und eine bis in die letzte Runde), also **bleibt das Verhalten des Plans in der Engine, wie S4-28 es gemessen hat**.
+
+**Die bestehenden Probes der Baseline** (`baseline.py run --only AB-10,AB-08 --ungated`, je einmal; die Gate-Regel der Baseline lehnt die Läufe wegen Fremdlast ab (`quiet_start`, `other_cpu_low`), das ist ein **Funktionstest, keine Messung**): der Boxenstopp mit Mannschaft `AUDIO_PIT_NATIVE_PASS services=1 duck_gain=0.5664 restored_gain=0.8000` (0,5664 = 0,8 × 10^(−3/20): der Duck des Boxenstopps ist weiter −3 dB, danach wieder 0,8); Menüs, Neustart und Pause `MUSIC_MENU_PASS banks=3 voices=1`.
+
+**Nicht in der Engine:** der Boxenstopp **innerhalb eines Duells** (das Skript erzwingt das Duell nur in den Musikläufen; Lua prüft es: −3,0 dB, nie −5,5), `CHAMPIONSHIP`, Koop (zwei Menschen: der Plan liest alle Menschen, der Mix hängt nur am Plan), die Riff-Rewind-Wiedergabe, ein Neustart mitten im Duell (Lua).
+
+### 12.6 Tests (VERIFIED)
+
+| Test | Was | Ergebnis |
+|---|---|---|
+| `tests/music_chase.lua` (neu, beide Interpreter) | das Modell (Ziele, Monotonie, kein Überschießen, Deckel der Steigung bei fünf Bildraten, ein langes Bild, Zeiten, dieselbe Kurve bei 30 bis 1000 Hz); der Pegel der Stimme (tieferer Duck, nie das Produkt); der **echte Koordinator** auf allen fünf Strecken: ein Duell senkt die Musik erst nach `CHASE_IN`, auf die Tiefe, mit dem Deckel, hält, lässt los; die erzwungene Eingabe schreibt nicht in die Tabelle des Rennens; Flackern bei fünf Raten und eine Überholfolge alle 3 s bewegen die Musik nicht bzw. einmal; Boxenstopp und Zeit-Duck im Duell (3 dB, nie 5,5 dB); die letzte Runde mit Duell (Tiefe −1,5 dB, Kreuzblende von S4-29 bleibt gleiche Leistung, beide Stimmen unter demselben Mix); Pause in Weg nach unten, Plateau und Weg zurück; Neustart in einem Duell (der Mix lässt los **und die ausblendende Stimme springt nicht**), Weg ins Menü, vollständiger Stopp, Riff-Rewind-Wiedergabe, Ergebnismusik, `racing.music_chase=off`; zufällige Rennen (12 × 15 Minuten je vier Ströme): nie steiler als der Deckel, höchstens zwei Umkehrungen je 14 s, Flackern bewegt die Musik nie, die Musik, die dem rohen Duell folgt, wendet mindestens viermal so oft | **PASS, 23 952 Prüfungen** (Referenz-Lua und LuaJIT `-joff`) |
+| `tests/test_music_chase.py` (neu) | beide Lua-Spuren; der Maßstab ist das, was die ausgelieferten Dateien geben (`natural-slope.json`); die Deckel liegen unter dem Maßstab; der Plan kennt den Mix nicht und seine Konstanten sind S4-28's; der Mix liest den Plan und schreibt nicht ins Rennen; der Pegel ist an allen Stellen das tiefere der Ducks; die Entwicklerschalter gehen über `dev_config`, jede Ausgabe steht hinter dem Schalter, der einmal gelesen wird; kein Registerschlüssel; keine Datei außerhalb der erlaubten Pfade seit S4-29; die Engine-Läufe (§12.5); Doku | **PASS** |
+| Mutationen (Wegwerfskript, nicht im Repo) | 22 Mutanten (Tiefe 0 und zu tief, letzte Runde so tief wie das Rennen, Überlagerung ignoriert, CHASE ohne Ziel, kein Deckel, Weg nach oben und unten unbegrenzt, Attack und Release vertauscht, kein `SNAP`, Überschwingen, Ducks addieren, der Spieler ignoriert den Mix, **die ausblendenden Stimmen eines Neustarts ignorieren den Mix**, Mix in der Pause, **Mix außerhalb des Rennens**, Schalter `off` ignoriert, Stopp behält den Mix, **Neustart setzt den Mix hart zurück**, erzwungenes Duell schreibt ins Rennen, Mix nie geschritten, Überlagerung nicht durchgereicht) | **22 von 22 gefangen**; die erste Fassung der Tests ließ vier überleben (die ausblendende Stimme, der Modus, die Wiedergabe, der harte Rücksetzer), zwei Tests wurden ergänzt (Stimme eines Neustarts in einem Duell, Ergebnismusik unter einem späten CHASE), die Kurve einer Probe enthält jetzt ihren Anfangswert (ein Sprung vor dem ersten Schritt blieb sonst unsichtbar), und die redundante Bedingung `not input.playback` ist entfernt (der Plan ist in einer Wiedergabe `OUT`) |
+| `tests/music.lua`, `music_state.lua`, `music_final.lua`, `test_music*.py`, `test_final_lap.py` | die Verträge von S4-09, S4-28 und S4-29 | **unverändert grün** (3743 Prüfungen im Plan, 111 im Wechsel) |
+
+### 12.7 Risiken, Nicht-Gemessenes, Freigaben
+
+1. **Nichts gehört.** Die Zahlen sind Messungen am Ausgang der Engine, kein Urteil. **Hörprobe bereit** (nicht im Repository, `build/s430/listening/`): je Strecke drei Auszüge `A_without_n.wav` (kein Duell-Mix), `B_with_n.wav` (mit) und `AB_n.wav` (A, eine Sekunde Stille, B), 30 s ab 6 s vor dem Beginn von `CHASE`; die Aufnahmen sind **nur die Musik** der Engine. **Ohren-Fragen:** (a) sind 2,5 dB „dezent“ und doch zu hören, oder zu wenig/zu viel (`DEPTH_DB`)? (b) ist der Weg nach unten (1,8 s) und besonders der **zurück (4,2 s)** angenehm oder schleppend (`ATTACK`, `RELEASE`)? (c) bleibt die Musik in der letzten Runde mit Duell stark genug (−1,5 dB)? (d) hört man den Beginn von `CHASE` 2 s **nach** dem Beginn des Duells als verspätet? Alles steht in einem Block von `chase_mix.lua` und ist in einer Zeile zu ändern.
+2. **Der Maßstab der Deckel ist meine Wahl** (die Eigenbewegung des ruhigsten Rennstücks, Frostfire: Median 0,74 / 90. Perzentil 1,65 dB/s). Er sagt, dass der Weg nicht auffälliger ist als die Musik selbst, nicht, dass er schön ist. Für Frostfire (das ruhigste Stück) liegt der Weg nach unten am Rand.
+3. **Die Aufnahmen sind nur die Musik.** „Die Motoren und Reifen treten hervor“ ist eine Rechnung (+2,5 dB gegen die Musik), keine Aufnahme des Gesamtmixes; ein A/B des **ganzen** Mixes verlangt zwei gleiche Rennen, und die KI fährt nicht zweimal gleich. `NOT MEASURED`: der Gesamtmix im Duell; die Lautheit der Musik gegen die der Motoren im echten Duell.
+4. **Das echte Feld ist dünn.** Das Rohsignal kennt nur die Läufe von S4-28 und diesem Paket (ein Rennen, fünf **gesetzte** Grollpaare: die KI allein bildet in einem Rennen keinen Groll der Stufe `rival`, S4-28 §10.5); wie oft Menschen im Spiel in `CHASE` kommen, ist `NOT MEASURED`. Dass die Entprellung beim echten Rhythmus kaum etwas ändert (§12.4), gilt für **diese** Daten.
+5. **Der Mix setzt die Musik nach 2 s Duell + 1,8 s Weg**: bei einem Duell, das genau 2 s hält, klingt er erst 4 s nach dem Beginn nach, und er bleibt nach dem Ende des Duells noch ≥ 4 s plus Weg zurück (4,2 s): insgesamt etwa 8 bis 14 s Nachklang. Das ist die Entprellung, die S4-28 gewählt hat, und sie schützt vor dem Pumpen; ob sie sich **gut anfühlt**, ist Frage (b).
+6. **S4-34** (dynamische Mix-Prioritäten, Peak-Schutz) ist nicht umgesetzt; die Regel „das tiefere der zwei Ducks gewinnt“ gilt nur für die Musik. S4-34 darf sie übernehmen oder ersetzen (`chase_mix.target`, `music_player.level`).
+7. **Nicht in der Engine:** der Boxenstopp **im** Duell, `CHAMPIONSHIP` (kein Duell dort), Koop (der Plan liest alle Menschen; der Mix hängt am Plan), die Riff-Rewind-Wiedergabe (Plan `OUT`, Ziel 0), der Neustart mitten im Duell (Lua mit dem echten Koordinator, eine ausblendende Stimme springt nicht). Release-Build: der Mix ist Code, die Entwicklerschalter (`racing.music_chase`, `racing.music_script`, die Zeilen `MUSIC_*`) sind ohne Wirkung (`dev_config`, der Schalter des Rekorders wird einmal gelesen).
+8. **Freigaben/Ausnahmen:** **keine nötig.** `game.project` unverändert, kein Gameplay-Freeze berührt, keine Datei außerhalb der Audio-Pfade (die Freeze-Regel in `00-scope-and-safety.md` §5 kennt `music_chase` und `chase_mix_*`); `music_state.lua` nur Kommentare.
+
+### 12.8 Befehle und Rollback
+
+```bash
+.cache/ui-qa/bin/python tools/validation/run_lua.py tests/music_chase.lua                   # das Modell, der echte Koordinator, die zufälligen Rennen
+printf 'CHASE_SWEEP=true\ndofile("tests/music_chase.lua")\n' > /tmp/sweep.lua && .cache/ui-qa/bin/python tools/validation/run_lua.py /tmp/sweep.lua   # die Tabellen von §12.4
+.cache/ui-qa/bin/python -m unittest tests.test_music_chase tests.test_music tests.test_music_state tests.test_final_lap
+.cache/ui-qa/bin/python tools/audio_pipeline/chase_evidence.py natural                         # der Maßstab: die Eigenbewegung der Rennstücke
+./tools/defold build
+S="p6:duel,p20:noduel,p32:duel,p32.5:noduel,p33:duel,p33.5:noduel,p34:duel,p34.5:noduel,p35:duel,p35.5:noduel,p38:duel,p44:pause,p46:resume,p50:noduel,p62:duel,14:noduel"
+for t in razorline_riot iron_chorus; do
+  .cache/ui-qa/bin/python tools/audio_pipeline/world_mix.py capture --track $t --mode music --out build/s430/${t}_music_a --set racing.audio_music_only=1 --set "racing.music_script=$S" --set racing.music_chase=off
+  .cache/ui-qa/bin/python tools/audio_pipeline/world_mix.py capture --track $t --mode music --out build/s430/${t}_music_b --set racing.audio_music_only=1 --set "racing.music_script=$S"
+done
+.cache/ui-qa/bin/python tools/audio_pipeline/world_mix.py capture --track razorline_riot --mode musicfield --out build/s430/razorline_riot_musicfield_b --set racing.audio_music_only=1 \
+    --set racing.rivalry_preset=mika_blaze:jax_monroe:60,mika_blaze:tex_rivers:60,mika_blaze:kira_pulse:60,mika_blaze:zoe_volt:60,mika_blaze:nia_solara:60
+.cache/ui-qa/bin/python tools/audio_pipeline/chase_evidence.py fixture --run razorline_riot_music=build/s430/razorline_riot_music_b:build/s430/razorline_riot_music_a ... --out tests/fixtures/chase_mix_engine_1_14_1.json
+.cache/ui-qa/bin/python tools/audio_pipeline/chase_evidence.py listen --a build/s430/razorline_riot_music_a --b build/s430/razorline_riot_music_b --out build/s430/listening/razorline_riot   # die Hörprobe A/B
+```
+
+Die Aufnahmen brauchen einen **entsperrten** Bildschirm (`capture` verweigert sonst mit `BLOCKED`). **Rollback:** den Commit zurücknehmen. Nur der Mix, ohne die Werkzeuge: `git checkout <Basis> -- game/core/audio/music.lua game/core/audio/music_player.lua` und `game/core/audio/chase_mix.lua` löschen (die Musik klingt dann im Duell wieder wie vor S4-30: unverändert); **ohne Neubau** für einen Vergleich: `racing.music_chase=off` (nur Debug-Builds). Kein Spielstand, keine Asset- und keine Konfigurationsdatei und kein `game.project` sind berührt.

@@ -16,7 +16,7 @@ Eine höhere Priorität gewinnt, wenn mehrere zugleich gelten. **Alle außer CHA
 |---|---:|---|---|---|
 | `PRE_RACE` | 1 | das Rennbild existiert und der Start ist nicht gefallen (`race.phase` `ready`, `countdown`) | Rennmusik **läuft schon** (`race_start` beim Anlegen der Sitzung: `continuous`, Pegel 0,8, Blende 0,8 s), vom Intro und von der Zählung gedämpft | – |
 | `RACE` | 2 | `race.phase=="racing"` | dieselbe Schleife (`GO` startet nichts neu) | – |
-| `CHASE` | 3 | `RACE` **und** ein Duell besteht (§4) | **unverändert** (ein Mix-Zustand: S4-30 senkt die Musik) | – |
+| `CHASE` | 3 | `RACE` **und** ein Duell besteht (§4) | dieselbe Schleife, **seit S4-30 um 2,5 dB gesenkt** (§11: `chase_mix.lua`; der Plan selbst steuert weiter nichts) | – |
 | `FINAL_LAP` | 4 | ein Mensch hat die letzte Runde begonnen, keiner hat die Flagge | Modus `final`: nach **2 s** (`transition_markers` sind überall leer) das Final-Lap-Stück der Strecke, sonst dieselbe Phrase und +1 dB (nur mit `audio.dynamic_music`) | – |
 | `FINISH` | 5 | ein Mensch hat die Flagge, bis `FINISH_HOLD` (1,5 s) nach der Flagge des **letzten** Menschen | Solo: Modus `results`, die Ergebnismusik blendet über 1,5 s ein; Co-op: die Rennmusik läuft, solange ein Mensch fährt | – |
 | `RESULTS` | 6 | alle Menschen fertig, der erste Mensch nicht Erster | Ergebnismusik (Schleife) | – |
@@ -135,6 +135,8 @@ Entwickleraufnahme (`racing.audio_state=1`, nur Debug-Builds): jede Zeile `MUSIC
 
 **Grenzen für Folgepakete:** der Plan **steuert nichts**; wer Musik ändert (S4-29: Übergang und Intensität der letzten Runde, S4-30: Pegel in CHASE, S4-31: Flagge, Stinger, Podium), tut es im Koordinator oder im Mix und liest dafür `music.plan.name` / `music.plan.chase`. Eine neue Konstante der Entprellung ist eine Änderung dieses Vertrags (und seines Tests).
 
+**S4-30 hat sich daran gehalten:** der Duell-Mix (§11) liegt im Koordinator (`music.lua`, `chase_step`) und im Mix-Modell (`chase_mix.lua`), liest `music.plan.name` und `music.plan.chase`, und keine Konstante der Entprellung (§4) ist geändert (geprüft und belassen: `09-adaptive-music.md` §12.4).
+
 ## 9. Was dieses Paket **nicht** ändert
 
 Alle Cues, alle Überblendungen (Kosinus, 0,8 / 1 / 1,5 s, Pegel 0,8 / 0,65), die Reihenfolge der Hooks, `transition_markers`, die Ducks, die Energie (`dynamic_music`), die Stinger, die Menü- und Szenenrouten, die Pause (`music.pause` pausiert weiter nur `race` und `final`), den Neustart (seit S4-29 eine Ausblendung der alten Stimme über 0,2 s statt eines harten Schnitts, siehe `09-adaptive-music.md` §11), die Überblendung des Wechsels zur letzten Runde und des Rückwegs (seit S4-29 gleiche Leistung; die anderen Überblendungen sind unverändert). `tests/music.lua` (der Vertrag des Koordinators) läuft **unverändert** grün.
@@ -142,3 +144,19 @@ Alle Cues, alle Überblendungen (Kosinus, 0,8 / 1 / 1,5 s, Pegel 0,8 / 0,65), di
 ## 10. Tests und Rollback
 
 `tests/music_state.lua` (`tests/test_music_state.py`, beide Interpreter) und `tests/music.lua` (`tests/test_music.py`); die Befehle und die Zahlen stehen in `09-adaptive-music.md` §10.6 und §10.8. **Rollback:** den Commit zurücknehmen; nur der Code: `git checkout <Basis> -- game/core/audio/music.lua game/core/audio/session.lua`, `game/core/audio/music_state.lua` löschen (dann ohne Plan, ohne Route: der Koordinator trifft seine Entscheidungen wieder selbst, wie vorher).
+
+## 11. S4-30: was der Mix in CHASE tut (VERIFIED, `tests/music_chase.lua`, `tests/test_music_chase.py`, Engine `09-adaptive-music.md` §12)
+
+Der Plan sagt **wann** (`CHASE`, oder `FINAL_LAP` mit der Überlagerung `plan.chase`); `game/core/audio/chase_mix.lua` sagt **wie viel und wie schnell**; `music_player.lua` setzt es auf jede Musikstimme. Kein Registerschlüssel, keine Datei, kein Detektor.
+
+| Größe | Wert | Bedeutung |
+|---|---:|---|
+| `DEPTH_DB` | −2,5 dB | die Musik in `CHASE`: hörbar (über 1 dB), unter dem 3-dB-Duck des Projekts (Boxenstopp, Intro, Zählung) |
+| `FINAL_DEPTH_DB` | −1,5 dB | `FINAL_LAP` mit Duell: das Stück der letzten Runde ist mit Absicht stärker (S4-29), die Musik bleibt über dem Pegel des Rennstücks |
+| `ATTACK` / `MAX_DOWN` | 0,6 s / 1,6 dB/s | Weg nach unten: 90 % nach 1,8 s; nie steiler als das steilste Zehntel der Eigenbewegung des ruhigsten Rennstücks (Frostfire, 1,65 dB/s) |
+| `RELEASE` / `MAX_UP` | 1,5 s / 0,7 dB/s | Weg zurück: 90 % nach 4,2 s; langsamer als der Median der Eigenbewegung des ruhigsten Rennstücks (0,74 dB/s) |
+| `SNAP` | 0,05 dB | was näher am Ziel liegt, ist dort (ein Zwanzigstel der kleinsten hörbaren Pegeländerung) |
+
+**Regeln:** (1) Der Gain ist `min(duck, chase)`, **nie das Produkt**: der Boxenstopp (3 dB) unter einem Duell (2,5 dB) ist 3 dB, nicht 5,5 dB. (2) Der Mix wirkt nur im Modus `race` und `final` des Koordinators (Ergebnismusik, Menü, Vorschau: Ziel 0 dB, er lässt los). (3) Pause: der Gain steht mit der Musik (`M.state.paused`), und läuft danach von dort weiter. (4) Neustart und Weg ins Menü behalten die Stimmen: der Mix lässt mit seiner Steigung los, **ohne Sprung**; ein vollständiger Stopp setzt ihn auf 0 dB. (5) Eine Riff-Rewind-Wiedergabe hat keinen Plan (`OUT`): Ziel 0 dB.
+
+**Entwickler** (nur Debug-Builds, ohne Wirkung in einer Release): `racing.music_chase=off` (der Stand ohne Mix, für A/B), `racing.music_script="p6:duel,p20:noduel,..."` (`duel`, `noduel`, `free`: das rohe Duell, das der Plan liest, wird erzwungen; die Tabelle des Rennens bleibt unberührt), mit `racing.audio_state=1` die Zeilen `MUSIC_DUEL` (jedes Umschalten des rohen Duells), `MUSIC_CHASE` (jede Änderung des Ziels) und `MUSIC_CHASE_G` (der Gain alle 0,1 s, solange er sich bewegt).
