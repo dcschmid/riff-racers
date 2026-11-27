@@ -2,7 +2,7 @@
 local audio=require "game.core.audio.service"
 local bank_loader=require "game.core.audio.music_banks"
 local registry=require "game.content.audio.music"
-local M={RETIRE=.2}        -- S4-29: a restart of the playing cue lets the old voice fade out over this many seconds (it was stopped at once: a hard cut); 0 = the old behaviour
+local M={RETIRE=.2,STING_OUT=.25}        -- S4-31: STING_OUT = a stinger whose context ends fades out over this many seconds (it was stopped at once: a cut jingle); 0 = the old behaviour. S4-29: a restart of the playing cue lets the old voice fade out over this many seconds (it was stopped at once: a hard cut); 0 = the old behaviour
 local function valid(voice) return voice and audio.voices.active[voice.handle.serial]==voice.handle end
 local function stop(voice) if voice then audio.stop_loop(voice.handle) end end
 local function retire_outgoing(state)
@@ -23,6 +23,7 @@ function M.clean(state)
     for _,voice in ipairs({state.current or false,state.outgoing or false,state.menu or false,state.sting or false}) do
         if voice then keep[voice.bank]=true end
     end
+    for _,o in ipairs(state.sting_out or {}) do keep[o.voice.bank]=true end
     if state.destination then keep[state.destination.bank]=true end
     if state.preload then keep[state.preload]=true end
     bank_loader.retain(state.banks,keep)
@@ -110,16 +111,29 @@ function M.pause(state,paused)
     state.paused=paused
     for _,v in ipairs({state.current or false,state.outgoing or false,state.sting or false}) do if v then audio.pause_voice(v.handle,paused) end end
     for _,r in ipairs(state.retiring or {}) do audio.pause_voice(r.voice.handle,paused) end
+    for _,o in ipairs(state.sting_out or {}) do audio.pause_voice(o.voice.handle,paused) end
+end
+-- The stinger that is playing when its context ends (a screen change, a restart) fades out instead of being cut; its weight at that moment is where the fade starts.
+function M.release_sting(state)
+    local v=state.sting
+    if not v then return end
+    state.sting=nil
+    if M.STING_OUT>0 and valid(v) then
+        state.sting_out=state.sting_out or {}
+        state.sting_out[#state.sting_out+1]={voice=v,time=0,start=math.min(1,v.time/.08,(v.duration-v.time)/.12)}
+    else stop(v) end
 end
 function M.leave_context(state)
     M.cancel(state)
     if state.menu~=state.current and state.menu~=state.outgoing then stop(state.menu) end
-    state.menu=nil;state.preload=nil;stop(state.sting);state.sting=nil
+    state.menu=nil;state.preload=nil;M.release_sting(state)
     M.pause(state,false);M.clean(state)
 end
 function M.stop(state)
     M.cancel(state)
     stop(state.current);stop(state.outgoing);stop(state.menu);stop(state.sting)
+    for _,o in ipairs(state.sting_out or {}) do stop(o.voice) end
+    state.sting_out=nil
     for _,r in ipairs(state.retiring or {}) do stop(r.voice) end
     state.retiring,state.restart=nil,nil
     state.current,state.outgoing,state.menu,state.fade=nil,nil,nil,nil
@@ -131,6 +145,15 @@ function M.update(state,dt)
         bank_loader.ensure(state.banks,state.preload,function() M.clean(state) end)
     end
     if state.paused then return end
+    local outs=state.sting_out
+    if outs and #outs>0 then
+        for i=#outs,1,-1 do
+            local o=outs[i];o.time=o.time+dt
+            local k=math.min(1,o.time/M.STING_OUT)
+            if k>=1 or not valid(o.voice) then stop(o.voice);table.remove(outs,i);M.clean(state)
+            else audio.set_loop_gain(o.voice.handle,o.voice.gain*o.start*(1-k)*state.mix) end
+        end
+    end
     if state.sting then
         local v=state.sting;v.time=v.time+dt
         if not valid(v) or v.time>=v.duration then stop(v);state.sting=nil;M.clean(state)

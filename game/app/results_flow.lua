@@ -37,7 +37,8 @@ function M.update(self,enter)
                 local audio=require "game.core.audio.service"
                 -- Solo plays its sounds from the staged reveal; co-op keeps its original pages and scheduled cues.
                 if r.mode=="coop" then require("game.ui.results.cues").classified(r) end
-                if r.player_position==1 then audio.music_hook("victory") end
+                -- (S4-31) co-op: the classified table IS the visible moment. Solo: the stinger belongs to the moment the winner steps up on the podium (ui/championship/finish.lua), not to the classification
+                if r.mode=="coop" and r.player_position==1 then audio.music_hook("victory",{result=r.race_id}) end
                 local cp=r.campaign
                 if cp then
                     state.new_unlock=cp.unlocked_id

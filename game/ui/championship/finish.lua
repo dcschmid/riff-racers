@@ -10,6 +10,7 @@ local tables=require "game.ui.championship.finish_tables"
 local card=require "game.ui.championship.finish_card"
 local finish_call=require "game.ui.championship.finish_call"
 local podium=require "game.ui.presentation.podium"
+local moments=require "game.core.audio.moments"
 local shade=require "game.ui.stage.shade"
 local beams=require "game.ui.stage.beams"
 local crowd=require "game.ui.stage.crowd"
@@ -62,6 +63,8 @@ function M.enter(self)
     if self.carry.page then self.focus=1;self.carry.page=nil end
     self.replay=model.replay(self.carry.result_id,state.finish_seen,r.race_id);self.carry.result_id=r.race_id;state.finish_seen=r.race_id
     state.ceremony_skip=self.replay or false
+    -- (S4-31) the victory stinger belongs to the moment the winner steps up on the podium (the same clock as the plates, the confetti and the stage flash); a skipped or a repeated show consumes it silently
+    self.carry.moments=self.carry.moments or moments.new(m.you and m.you.tone=="win" and {{name="victory",at=ENTER[1]}} or {})       -- (in the carry: a screen that is built again does not fire its moments again)
     state.podium_hush=false         -- Esc / B on the calm page ends the podium's gestures (below); a new finish starts with them on
     self.accent=P.cyan
     require("game.ui.common.setup.surface").ensure();require("game.ui.common.glow").ensure()
@@ -148,6 +151,10 @@ function M.update(self,dt)
     P.update(self,dt)
     local reduced=require("game.ui.common.calm")()
     local t=stage_time(self)
+    if moments.step(self.carry.moments,t,state.ceremony_skip) then
+        require("game.core.audio.service").music_hook("victory",{result=self.carry.result_id})
+        if require("game.core.build_info").dev_config("racing.menu_probe","0")=="1" then print(string.format("SHELL_MOMENT victory scene=%.2f",t)) end
+    end
     beams.update(self.beams,self.time or 0,reduced);crowd.update(self.crowd,self.time or 0,reduced)
     if self.confetti.o.enabled then confetti.update(self.confetti,t) end
     -- Probes wait for this instead of sleeping: the reveal is over (or was skipped) and every control is live.

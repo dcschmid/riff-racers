@@ -780,7 +780,7 @@ def configs(mode, track, weather=None, extra=None):
     return [k + '=' + v for k, v in merged.items()], baseline
 
 
-def capture(track, mode, out, weather=None, extra=None):
+def capture(track, mode, out, weather=None, extra=None, tail=10.0):
     import time
     sys.path.insert(0, str(ROOT / 'tools'))
     from dev_lib.common import Engine, ensure_private_netns
@@ -804,7 +804,7 @@ def capture(track, mode, out, weather=None, extra=None):
         while engine.proc.poll() is None and time.monotonic() < deadline:
             if mode in ('music', 'musicfield') and 'MUSIC_RESPONSE mode=results' in engine.log():      # the probe's own end marker needs the RESULTS screen, which the build does not reach (12-performance.md F-02): stop 10 s after the results music
                 seen_at = seen_at or time.monotonic()
-                if time.monotonic() - seen_at >= 10:
+                if time.monotonic() - seen_at >= tail:
                     break
             time.sleep(.5)
         t_end = time.time()
@@ -1198,6 +1198,7 @@ def main(argv=None):
     cap.add_argument('--mode', choices=['lap', 'bed', 'field', 'race', 'racebed', 'racemusic', 'restart', 'music', 'musicfield'], required=True)
     cap.add_argument('--out', required=True)
     cap.add_argument('--set', action='append', default=[], metavar='KEY=VALUE', help='another engine config of the run (repeatable), e.g. racing.audio_crowd=0')
+    cap.add_argument('--tail', type=float, default=10.0, help='music modes: seconds to record after the results music has started (the S4-31 presentation scripts run longer than the default 10)')
     cap.add_argument('--weather', default=None, help='a weather preset of race_options.lua (light_rain, heavy_rain, snow, ...): the run is no longer dry')
     r = sub.add_parser('render')
     r.add_argument('--before', required=True, help='the world profile before (a json file, e.g. `git show HEAD:game/content/audio/worlds/razorline_riot.json > before.json`)')
@@ -1233,7 +1234,7 @@ def main(argv=None):
         fixture(args.run, args.out)
         return 0
     if args.cmd == 'capture':
-        return capture(args.track, args.mode, args.out, args.weather, args.set)
+        return capture(args.track, args.mode, args.out, args.weather, args.set, args.tail)
     print(json.dumps(analyze(args.folder, args.world), indent=1, sort_keys=True))
     return 0
 

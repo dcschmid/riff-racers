@@ -50,7 +50,7 @@ local function reset_context(preserve)
     end
     M.plan_in=nil                                      -- (S4-28) no race any more: the plan goes to OUT
     M.switch_t=nil
-    M.mode=nil;M.preview=nil;M.final_pending=nil;M.race_id=nil;M.stingers={};M.sting_seen={}
+    M.mode=nil;M.preview=nil;M.final_pending=nil;M.race_id=nil;M.stingers={}
     M.amplify=false;M.groove={};M.final_energy=0;M.duck_time=0;M.ducks={};M.menu_cue=nil;M.menu_scene=nil;M.menu_step=nil
     if M.state then M.state.energy=1;M.state.duck=1;M.state.sting_duck=1 end
     -- (S4-30) the duel mix goes with the voices: all stopped = no duel mix left for the next cue to start under; a context that KEEPS its voices (a restart, the way to the menu) lets it release on its own (a step on a voice that is
@@ -65,6 +65,7 @@ function M.stop_music() reset_context(false) end
 function M.play_menu_music(world_id,scene,step)
     local w=world(world_id);if not w then M.stop_music();return end
     local routing=scene_audio
+    if routing.defers(scene) then return end
     if routing.inherits(scene) and M.state.current then return end
     local id=routing.cue(w,scene,step) or w.menu_music
     if not cue(id) then id=w.menu_music;scene=nil;step=nil end
@@ -93,7 +94,7 @@ function M.start_race_music(track_id,force)
     local track=registry.tracks[track_id];if not track or not M.state then return end
     if not force and M.race_id==track_id and (M.mode=="race" or M.mode=="final") then return end
     reset_context(true);M.race_id=track_id;M.mode="race";M.final=false
-    if force then M.plan=new_plan();M.race_paused=false end                  -- (S4-28) a new race: a new plan
+    if force then M.plan=new_plan();M.race_paused=false;M.sting_ledger={} end                  -- (S4-28) a new race: a new plan; (S4-31) a new race has results of its own: the stingers of the old ones are forgotten
     M.amplify=false;M.groove={};M.final_energy=0;M.state.energy=1;M.state.duck=1
     M.world_id=registry.masters[track.music_id].world
     -- (S4-28: the cue of the race comes from the state plan's route: the same `continuous`, else `main`, as always; a cue music.json does not register is no cue)
@@ -141,10 +142,40 @@ function M.situation()
     if M.plan_in and M.plan_in.race and not M.plan_in.playback then return M.plan.name end
     return states.context(M.mode,M.menu_scene)
 end
-function M.sting(name)
+-- S4-31: the stingers of the presentation (`victory`, `reward_unlock`, `new_record`: worlds.<world>_sting, short non-looping cues played OVER the music of the screen).
+-- The screens say WHEN: the hook comes from the moment that is visible (the winner steps up, the champion appears, the record banner, the unlocked track: ui/presentation/moments, ui/results/cues.lua),
+-- never from a state of the race that nobody sees (the classification of the field). The coordinator only decides whether it may sound NOW, and keeps three promises:
+--   * ONE stinger at a time, and a second one that arrives while the first is still sounding is not heard after it: a queued stinger that cannot start within STING_LATE seconds of its hook is dropped
+--     (its moment is over; stingers stacked one after the other were three jingles in a row). Of several that arrive together the highest priority starts: victory, then reward_unlock, then new_record.
+--   * ONCE for every result: the hook carries the id of what it is about (`data.result`: the race, the series), and a stinger is played once for it, whatever the screens do (a screen that is built
+--     again, a return from the saved highlights, a second visit of the finale); the ledger holds what has been HEARD (a stinger that was dropped before it began may still come with a later hook of its
+--     own moment), a hook for something that is already waiting is dropped; the ledger is emptied when a new race starts.
+--   * only where the music is the music of a presentation: the results music (mode `results`) and the podium and champion scenes of the menu (the 3D finish, the finale). Before S4-31 only `results`
+--     counted, and the finish screen of every real race switches to the podium scene at once: the stingers of the pages after it were dropped, and the one queued before it was cut off.
+-- A stinger that is playing when its context ends fades out (music_player.lua STING_OUT) instead of being cut.
+M.STING_LATE=2.0
+M.STING_GAIN=.65
+M.STING_PRIORITY={victory=3,reward_unlock=2,new_record=1}
+local function stamp() return socket and socket.gettime() or 0 end
+local function sting_log(event,name,detail)
+    if M.recording then print(string.format("MUSIC_STING %.3f,%s,%s,%s,mode=%s,scene=%s",stamp(),event,tostring(name),tostring(detail),tostring(M.mode),tostring(M.menu_scene))) end
+end
+local function sting_context() return M.mode=="results" or (M.mode=="menu" and (M.menu_scene=="podium" or M.menu_scene=="champion")) end
+function M.sting(name,data)
     local w=world();local id=w and w[name.."_sting"]
-    if M.mode=="results" and cue(id) and not M.sting_seen[name] then
-        M.sting_seen[name]=true;M.stingers[#M.stingers+1]=id
+    local key=tostring(data and data.result or "")..":"..name
+    M.sting_ledger=M.sting_ledger or {}
+    if not cue(id) then sting_log("dropped",name,"no cue")
+    elseif not sting_context() then sting_log("dropped",name,"context")
+    elseif M.sting_ledger[key] then sting_log("dropped",name,"already played")
+    else
+        local waiting
+        for _,q in ipairs(M.stingers) do if q.key==key then waiting=true end end
+        if waiting then sting_log("dropped",name,"already queued")
+        else
+            M.stingers[#M.stingers+1]={name=name,id=id,key=key,age=0,priority=M.STING_PRIORITY[name] or 0}
+            sting_log("queued",name,id)
+        end
     end
 end
 function M.duck(seconds,reason,active)
@@ -228,39 +259,68 @@ function M.update(dt)
         elseif M.mode=="results" then play(world().results_music,.65,.3)
         elseif M.mode=="menu" then play(M.menu_cue or world().menu_music,.65,.3) end
     end
-    if M.mode=="results" and current and not M.state.sting
-        and not M.state.fade and not M.state.destination and #M.stingers>0 then
-        local id=table.remove(M.stingers,1);player.overlay(M.state,id,.65)
+    if #M.stingers>0 then
+        for i=#M.stingers,1,-1 do
+            local q=M.stingers[i];q.age=q.age+dt
+            if q.age>M.STING_LATE then table.remove(M.stingers,i);sting_log("dropped",q.name,"late") end
+        end
+        if sting_context() and current and not M.state.sting and not M.state.fade and not M.state.destination and #M.stingers>0 then
+            local best=1
+            for i=2,#M.stingers do if M.stingers[i].priority>M.stingers[best].priority then best=i end end
+            local q=M.stingers[best]
+            local started=player.overlay(M.state,q.id,M.STING_GAIN)
+            if started then table.remove(M.stingers,best);M.sting_ledger[q.key]=true end
+            sting_log("start",q.name,started)
+        end
+    end
+    if M.recording then
+        local live=M.state.sting and M.state.sting.id or nil
+        if live~=M.sting_live then if M.sting_live and not live then sting_log("end",M.sting_live,"") end;M.sting_live=live end
+        local id=current and current.id or nil
+        if id~=M.cue_seen then M.cue_seen=id;print(string.format("MUSIC_CUE %.3f,%s,mode=%s,scene=%s",stamp(),tostring(id),tostring(M.mode),tostring(M.menu_scene))) end
     end
 end
 -- S4-29, development only (racing.music_script="p30:restart,2:restart,s0.3:pause,s2.3:resume"; seconds on the coordinator's clock after the plan entered RACE (`p`), after it entered FINAL_LAP (no letter),
 -- after the final-lap cue STARTED (`s`)): scripted restarts, pauses and resumes at a chosen moment of the race and in the middle of the final-lap transition, for recordings in the real engine. The steps run in
 -- the order of the list. Inert in a release (dev_config returns the empty default there).
+-- S4-31: the clock `t` counts wall seconds from the moment the plan first reaches FINISH and runs on through the menu scenes that follow (the plan itself is OUT by then), and the steps `results`, `victory`,
+-- `record`, `unlock`, `podium`, `champion`, `menu`, `rewind`, `newrace` send what the shell sends at the screens of the finish, the finale and the way on: "t4:podium,t6:victory,t6.2:record,t14:newrace" is a finish
+-- that opens on the podium scene, a win, a record 0.2 s later (the second stinger must not follow the first), and the next race.
 -- S4-30: `duel` / `noduel` force the raw duel condition the plan reads (`free` hands it back to the race): "p8:duel,p20:noduel,p30:duel,p30.5:noduel" is a duel that holds, one that is gone and a flicker, on a
 -- race that has no grudge (the music-only recordings of the S4-30 evidence).
 local function parse_script(text)
     local list={}
-    for since,t,action in tostring(text or ""):gmatch("([ps]?)([%d%.]+):(%a+)") do list[#list+1]={t=tonumber(t),action=action,since=since} end
+    for since,t,action in tostring(text or ""):gmatch("([pst]?)([%d%.]+):(%a+)") do list[#list+1]={t=tonumber(t),action=action,since=since} end
     return #list>0 and list or nil
 end
 local function run_script(dt)
     local name=M.plan and M.plan.name
     if name=="RACE" or name=="CHASE" then M.script_p=(M.script_p or 0)+dt end
     if name=="FINAL_LAP" then M.script_t=M.script_t+dt end
+    if name=="FINISH" or name=="RESULTS" or name=="VICTORY" then M.script_f=M.script_f or 0 end
+    if M.script_f then M.script_f=M.script_f+dt end
+    if M.race_id then M.script_race=M.race_id end
     if M.switch_t then M.switch_t=M.switch_t+dt end
     local step=M.script[M.script_i]
     while step do
-        local clock=step.since=="p" and M.script_p or step.since=="s" and M.switch_t or step.since=="" and M.script_t
+        local clock=step.since=="p" and M.script_p or step.since=="s" and M.switch_t or step.since=="t" and M.script_f or step.since=="" and M.script_t
         if not clock or clock<step.t then break end
         M.script_i=M.script_i+1
         if record() then print(string.format("MUSIC_SCRIPT %.3f,%s,%.2f",socket and socket.gettime() or 0,step.action,clock)) end
         if step.action=="restart" then M.restart_music() elseif step.action=="pause" then M.pause(true) elseif step.action=="resume" then M.pause(false)
-        elseif step.action=="duel" then M.forced_duel=true elseif step.action=="noduel" then M.forced_duel=false elseif step.action=="free" then M.forced_duel=nil end
+        elseif step.action=="duel" then M.forced_duel=true elseif step.action=="noduel" then M.forced_duel=false elseif step.action=="free" then M.forced_duel=nil
+        elseif step.action=="results" then M.finish_race()
+        elseif step.action=="victory" then M.sting("victory",{result="script"})
+        elseif step.action=="record" then M.sting("new_record",{result="script"})
+        elseif step.action=="unlock" then M.sting("reward_unlock",{result="script"})
+        elseif step.action=="podium" or step.action=="champion" or step.action=="rewind" then M.play_menu_music(M.world_id or "metal",step.action)
+        elseif step.action=="menu" then M.play_menu_music(M.world_id or "metal","TRACK_SELECT")
+        elseif step.action=="newrace" then M.start_race_music(M.script_race,true) end
         step=M.script[M.script_i]
     end
 end
 function M.init(prefix,world_id,clock)
-    M.state=player.new(prefix);M.world_id=world_id;M.stingers={};M.sting_seen={};M.groove={};M.commands={}
+    M.state=player.new(prefix);M.world_id=world_id;M.stingers={};M.sting_ledger={};M.groove={};M.commands={}
     M.clock=clock or (socket and socket.gettime);M.wall_time=M.clock and M.clock() or 0
     for _,id in ipairs(registry.optional_fallbacks or {}) do print("MUSIC optional cue unavailable; main fallback: "..id) end
     audio.hooks.menu=function(d) M.play_menu_music(d.world_id or M.world_id,d.scene,d.step) end
@@ -277,14 +337,14 @@ function M.init(prefix,world_id,clock)
     audio.hooks.groove_high=function(d) M.groove[d.driver_id or 1]=d.active and true or nil end
     audio.hooks.solo=function() end -- existing SFX carry short-route emphasis
     for _,name in ipairs({"victory","new_record","reward_unlock"}) do
-        local key=name;audio.hooks[name]=function() M.sting(key) end
+        local key=name;audio.hooks[name]=function(d) M.sting(key,d) end
     end
     audio.hooks.duck=function(d) M.duck(d.seconds,d.reason,d.active) end
     audio.hooks.plan=function(d) M.plan_in=d.input end          -- (S4-28) what the race session publishes each audio step; a plain table, read only
     M.plan=new_plan("OUT");M.plan_in=nil;M.race_paused=false             -- (the app starts outside a race)
     M.legacy=nil;legacy()                                                  -- (S4-29) the development switch of the final-lap transition is read once
     M.chase_off=nil;M.recording=record();M.forced_duel=nil;M.chase_target=nil;M.duel_seen=nil;M.chase_log=0                  -- (S4-30) the development switch of the duel mix is read on first use; no script has forced a duel
-    M.script=parse_script(require("game.core.build_info").dev_config("racing.music_script",""));M.script_t,M.script_i=0,1
+    M.script=parse_script(require("game.core.build_info").dev_config("racing.music_script",""));M.script_t,M.script_i,M.script_f=0,1,nil
 end
 function M.finalize()
     M.executing=true;M.stop_music();M.executing=false
