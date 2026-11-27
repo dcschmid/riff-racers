@@ -4,6 +4,7 @@ local registry=require "game.content.audio.music"
 local player=require "game.core.audio.music_player"
 local scene_audio=require "game.core.audio.music_scene"
 local states=require "game.core.audio.music_state"
+local chase_mix=require "game.core.audio.chase_mix"
 local M={}
 local function cue(id) return registry.cues[id] end
 -- S4-28: the music state plan (music_state.lua) lives HERE: this module runs on the wall clock, in the shell, for the whole life of the app, so the plan keeps going when the shell has paused the race (the results are
@@ -52,6 +53,9 @@ local function reset_context(preserve)
     M.mode=nil;M.preview=nil;M.final_pending=nil;M.race_id=nil;M.stingers={};M.sting_seen={}
     M.amplify=false;M.groove={};M.final_energy=0;M.duck_time=0;M.ducks={};M.menu_cue=nil;M.menu_scene=nil;M.menu_step=nil
     if M.state then M.state.energy=1;M.state.duck=1;M.state.sting_duck=1 end
+    -- (S4-30) the duel mix goes with the voices: all stopped = no duel mix left for the next cue to start under; a context that KEEPS its voices (a restart, the way to the menu) lets it release on its own (a step on a voice that is
+    -- fading out would be audible)
+    if M.state and not preserve then M.state.chase=1;M.state.chase_db=0 end
     if record then
         local list={};for reason in pairs(M.ducks or {}) do list[#list+1]=reason end
         print(string.format("MUSIC_RESET preserve=%s ducks_before=[%s] duck_before=%.3f ducks_after=[%s] duck_after=%.3f",tostring(preserve==true),before_ducks,before_duck,table.concat(list,","),M.state and M.state.duck or -1))
@@ -232,6 +236,8 @@ end
 -- S4-29, development only (racing.music_script="p30:restart,2:restart,s0.3:pause,s2.3:resume"; seconds on the coordinator's clock after the plan entered RACE (`p`), after it entered FINAL_LAP (no letter),
 -- after the final-lap cue STARTED (`s`)): scripted restarts, pauses and resumes at a chosen moment of the race and in the middle of the final-lap transition, for recordings in the real engine. The steps run in
 -- the order of the list. Inert in a release (dev_config returns the empty default there).
+-- S4-30: `duel` / `noduel` force the raw duel condition the plan reads (`free` hands it back to the race): "p8:duel,p20:noduel,p30:duel,p30.5:noduel" is a duel that holds, one that is gone and a flicker, on a
+-- race that has no grudge (the music-only recordings of the S4-30 evidence).
 local function parse_script(text)
     local list={}
     for since,t,action in tostring(text or ""):gmatch("([ps]?)([%d%.]+):(%a+)") do list[#list+1]={t=tonumber(t),action=action,since=since} end
@@ -248,7 +254,8 @@ local function run_script(dt)
         if not clock or clock<step.t then break end
         M.script_i=M.script_i+1
         if record() then print(string.format("MUSIC_SCRIPT %.3f,%s,%.2f",socket and socket.gettime() or 0,step.action,clock)) end
-        if step.action=="restart" then M.restart_music() elseif step.action=="pause" then M.pause(true) elseif step.action=="resume" then M.pause(false) end
+        if step.action=="restart" then M.restart_music() elseif step.action=="pause" then M.pause(true) elseif step.action=="resume" then M.pause(false)
+        elseif step.action=="duel" then M.forced_duel=true elseif step.action=="noduel" then M.forced_duel=false elseif step.action=="free" then M.forced_duel=nil end
         step=M.script[M.script_i]
     end
 end
@@ -276,6 +283,7 @@ function M.init(prefix,world_id,clock)
     audio.hooks.plan=function(d) M.plan_in=d.input end          -- (S4-28) what the race session publishes each audio step; a plain table, read only
     M.plan=new_plan("OUT");M.plan_in=nil;M.race_paused=false             -- (the app starts outside a race)
     M.legacy=nil;legacy()                                                  -- (S4-29) the development switch of the final-lap transition is read once
+    M.chase_off=nil;M.recording=record();M.forced_duel=nil;M.chase_target=nil;M.duel_seen=nil;M.chase_log=0                  -- (S4-30) the development switch of the duel mix is read on first use; no script has forced a duel
     M.script=parse_script(require("game.core.build_info").dev_config("racing.music_script",""));M.script_t,M.script_i=0,1
 end
 function M.finalize()
@@ -295,6 +303,34 @@ for _,name in ipairs({"stop_music","play_menu_music","play_track_preview","stop_
         if M.state then M.commands[#M.commands+1]={operation=operation,args={...}} end
     end
 end
+-- S4-30: the duel mix. The plan says CHASE (or FINAL_LAP with the duel as its overlay), chase_mix.lua turns that into a gain with an attack and a release, music_player.lua applies it on top of everything else (the
+-- deeper of it and the event duck: they never add). Only in a race the soundtrack plays (a Riff Rewind playback has no plan, the menu has none), and not while the music stands still (the race is paused: the plan's
+-- timers stand, the gain stands with them, and the music comes back where it stopped). `racing.music_chase=off` (development only, inert in a release) leaves the gain at 0 dB: the build without the mix, for A/B.
+local function chase_off() if M.chase_off==nil then M.chase_off=require("game.core.build_info").dev_config("racing.music_chase","on")=="off" end return M.chase_off end
+function M.chase_step(input,dt)
+    local state=M.state
+    if not state or state.paused then return end
+    local target=0
+    -- the plan is the one source (a Rewind playback, a menu, no race at all: its state is OUT and has no target); the soundtrack's own mode keeps a late CHASE out of the results music
+    if (M.mode=="race" or M.mode=="final") and M.plan and not chase_off() then target=chase_mix.target(M.plan.name,M.plan.chase) end
+    local was=state.chase_db
+    state.chase_db=chase_mix.step(state.chase_db,target,dt)
+    state.chase=chase_mix.gain(state.chase_db)
+    if M.recording then
+        -- dev recorder (racing.audio_state=1; read once in init: this runs every update): every change of the target (wall clock, race clock, plan state, duel overlay, target, gain) and the gain itself every 0.1 s while it moves
+        local wall=socket and socket.gettime() or 0
+        if target~=M.chase_target then
+            M.chase_target=target
+            print(string.format("MUSIC_CHASE %.3f,%.3f,%s,%s,%.2f,%.3f",wall,M.plan_in and M.plan_in.elapsed or 0,tostring(M.plan and M.plan.name),tostring(M.plan and M.plan.chase),target,state.chase_db))
+        end
+        local duel=input and input.duel and true or false
+        if duel~=M.duel_seen then M.duel_seen=duel;print(string.format("MUSIC_DUEL %.3f,%.3f,%s",wall,M.plan_in and M.plan_in.elapsed or 0,tostring(duel))) end
+        M.chase_log=(M.chase_log or 0)+dt
+        if state.chase_db~=was or state.chase_db~=target then
+            if M.chase_log>=.1 then M.chase_log=0;print(string.format("MUSIC_CHASE_G %.3f,%.3f",wall,state.chase_db)) end
+        end
+    end
+end
 local update=M.update
 function M.update(dt)
     if not M.state then return end
@@ -309,7 +345,11 @@ function M.update(dt)
     -- (while the soundtrack is in a race and the race session has not published yet, the plan waits where it is: PRE_RACE of a new race, not a flicker through OUT)
     local input=M.plan_in
     if not input and M.mode~="race" and M.mode~="final" then input=NO_RACE end
+    if input and M.forced_duel~=nil then      -- (S4-30, development only: the script forces the raw duel; a copy, the race's own table stays as the race wrote it)
+        M.forced_input=M.forced_input or {};for k,v in pairs(input) do M.forced_input[k]=v end;M.forced_input.duel=M.forced_duel;input=M.forced_input
+    end
     if M.plan and input then states.step(M.plan,input,math.min(dt,.25),M.race_paused) end
+    M.chase_step(input,dt)
     if M.script and M.script_i<=#M.script then run_script(dt) end
 end
 return M

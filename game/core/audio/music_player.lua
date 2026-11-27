@@ -10,7 +10,11 @@ local function retire_outgoing(state)
     else stop(state.outgoing) end
     state.outgoing=nil
 end
-function M.new(prefix) return {banks=bank_loader.new(prefix),request=0,mix=1,energy=1,duck=1} end
+function M.new(prefix) return {banks=bank_loader.new(prefix),request=0,mix=1,energy=1,duck=1,chase=1,chase_db=0} end
+-- The gain every music voice has on top of its own: the setting, the dynamic energy, the DEEPER of the two ducks (S4-30: the duck of an event, `duck`, and the duel mix, `chase`: they never add, the pit stop's 3 dB
+-- under a duel's 2.5 dB is 3 dB, not 5.5), and the sting's duck.
+local function level(state) return state.mix*state.energy*math.min(state.duck,state.chase or 1)*(state.sting_duck or 1) end
+M.level=level
 function M.cancel(state)
     state.request=state.request+1;state.destination=nil;state.restart=nil;bank_loader.cancel(state.banks)
 end
@@ -144,7 +148,7 @@ function M.update(state,dt)
             local r=retiring[i];r.time=r.time+dt
             local k=math.min(1,r.time/M.RETIRE)
             r.voice.weight=r.start*(.5+.5*math.cos(math.pi*k))
-            audio.set_loop_gain(r.voice.handle,r.voice.gain*r.voice.weight*state.mix*state.energy*state.duck*(state.sting_duck or 1))
+            audio.set_loop_gain(r.voice.handle,r.voice.gain*r.voice.weight*level(state))
             if k>=1 then stop(r.voice);table.remove(retiring,i) end
         end
         if #retiring==0 then
@@ -170,7 +174,7 @@ function M.update(state,dt)
         if v then
             v.time=v.time+dt
             if v.loop and v.duration>0 then v.time=v.time%v.duration end
-            audio.set_loop_gain(v.handle,v.gain*v.weight*state.mix*state.energy*state.duck*state.sting_duck)
+            audio.set_loop_gain(v.handle,v.gain*v.weight*level(state))
         end
     end
 end

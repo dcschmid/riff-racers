@@ -4,7 +4,7 @@
 --   PRE_RACE   the race scene exists and the start has not happened (phase `ready`, `countdown`): the race music is already playing (music.lua `race_start` at session creation), ducked by the intro and the count
 --   RACE       the race is on (phase `racing`)
 --   CHASE      RACE and a duel is on: a human kart has a grudge at the level `rival` or more (the HUD's own threshold: ai/rivalry.lua level 3) against a kart that is within `near_gap` metres of it along the track
---              (the rivalry module's own measure of "racing close"). A MIX state, no music of its own: the music does not change, S4-30 lowers it
+--              (the rivalry module's own measure of "racing close"). A MIX state, no music of its own: the cue does not change; the soundtrack coordinator lowers the music in it (S4-30, chase_mix.lua)
 --   FINAL_LAP  a human kart has started its last lap and no human has finished: latched until the first flag (or a restart)
 --   FINISH     a human kart has taken the flag: from the first flag until the results music has had its fade (FINISH_HOLD) after the last human's flag
 --   RESULTS    every human has finished, the results music plays (the hook `results`)
@@ -18,7 +18,7 @@
 -- stopped still lets the plan reach the results. Time is only the sum of the `dt` the caller gives: the same inputs give the same states and the same log, to the last transition.
 local M={}
 M.PRIORITY={PRE_RACE=1,RACE=2,CHASE=3,FINAL_LAP=4,FINISH=5,RESULTS=6,VICTORY=7}
-M.CHASE_IN,M.CHASE_OUT,M.CHASE_DWELL=2.0,4.0,6.0       -- s: a duel must hold 2 s to count, be gone 4 s to end, and a CHASE lasts 6 s at least (the louder the change, the slower: S4-30 lowers the music in it)
+M.CHASE_IN,M.CHASE_OUT,M.CHASE_DWELL=2.0,4.0,6.0       -- s: a duel must hold 2 s to count, be gone 4 s to end, and a CHASE lasts 6 s at least (the louder the change, the slower: the music is lowered in it, S4-30)
 M.CHASE_REARM=6.0                                      -- s: after a CHASE the next may not start for 6 s (the engine run of Razorline Riot had a CHASE end and the next begin 2.9 s later: the duel left and came back)
 M.FINISH_HOLD=1.5                                      -- s: the results music fades in over 1.5 s (music.lua play_results_music); FINISH lasts that long after the last human's flag
 M.DUEL_LEVEL=3                                         -- ai/rivalry.lua M.level(v) >= 3 = `rival` (v >= 36): the level at which the HUD calls a grudge out
