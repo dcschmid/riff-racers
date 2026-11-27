@@ -9,8 +9,10 @@
 -- `ambience` is 11 since the follow-up of S4-25 (8 before): the profile of a metal world has up to 7 loops, a one-shot needs one, and the weather brings up to 3 (the rain's light and heavy loop while they crossfade,
 -- the high wind): with 8, 380 starts were refused in a lap of Thunderforge in rain 0.6 (4.6 s wait for a layer), 391 in the Cathedral. The category limits add up to 36, the hard total of 33 voices does not change:
 -- an effect or a UI sound that finds the total full takes the voice of the lowest ambience loop (priority 10 to 15 against 60 and up).
+-- `ui` is 3 since S4-32 (2 before): a button that is answered by a screen change makes TWO UI voices at once (the confirmation and the screen swish, 0.4 s each) and the screen that opens plays its own chime
+-- 10 ms later (the result of a race: `race_results`): with 2 the chime was refused by the category in every finish that was reached by a press (measured in the engine: the Riff Rewind offer answered, the saved highlights).
 local M={active={},owners={},running={},banks={},cooldowns={},serial=0,time=0,seed=731,
-    limits={sfx=20,ambience=11,ui=2,music=3},peak=0,peak_by_category={sfx=0,ambience=0,ui=0,music=0},evictions=0,recent={},loop_started=0,loop_ended=0,
+    limits={sfx=20,ambience=11,ui=3,music=3},peak=0,peak_by_category={sfx=0,ambience=0,ui=0,music=0},evictions=0,recent={},loop_started=0,loop_ended=0,
     stopping={},stop_unconfirmed=0,unconfirmed_by={},stale_callbacks=0,play_failures=0,stop_failures=0,
     denied={no_bank=0,paused=0,same_sound=0,category_full=0,no_component=0},denied_by={}}      -- why a start was refused (the caller gets nil): counted, shown in the debug line
 function M.random()

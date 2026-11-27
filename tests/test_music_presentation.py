@@ -129,11 +129,9 @@ class Wiring(unittest.TestCase):
         base = subprocess.run(['git', 'log', '--format=%H', '--grep=^S4-30 CHASE: docs', '-n', '1'], cwd=ROOT, capture_output=True, text=True).stdout.strip()
         if not base:
             self.skipTest('the S4-30 base commit is not in this history')
-        # what the package changed: from the S4-30 base to the work tree (its own commits and what is not committed yet), so that the packages after it have their own scope tests
-        head = subprocess.run(['git', 'log', '--format=%H', '--grep=^S4-31 finish', '-n', '1'], cwd=ROOT, capture_output=True, text=True).stdout.strip() or base
+        # what the package changed: from the S4-30 base to its own last commit (the follow-up), so that the packages after it have their own scope tests (S4-32 found the work-tree form failing on its own commits)
+        head = subprocess.run(['git', 'log', '--format=%H', '--grep=^S4-31 follow-up: docs', '-n', '1'], cwd=ROOT, capture_output=True, text=True).stdout.strip() or subprocess.run(['git', 'log', '--format=%H', '--grep=^S4-31 finish', '-n', '1'], cwd=ROOT, capture_output=True, text=True).stdout.strip() or base
         changed = subprocess.run(['git', 'diff', '--name-only', base, head], cwd=ROOT, capture_output=True, text=True).stdout.split()
-        changed += subprocess.run(['git', 'diff', '--name-only', head], cwd=ROOT, capture_output=True, text=True).stdout.split()
-        changed += subprocess.run(['git', 'ls-files', '--others', '--exclude-standard'], cwd=ROOT, capture_output=True, text=True).stdout.split()
         allowed = re.compile(r'^(game/core/audio/|game/content/audio/|docs/engineering/audio-sprint-4/|tools/audio_pipeline/|tests/|game/app/(flow|results_flow)\.lua$|game/app/app\.collection$|game/ui/(results/cues|championship/(finish|ceremony))\.lua$)')       # app.collection: generated, the shell's bank `ui` got two components (the podium cheer)
         self.assertEqual([], sorted(f for f in changed if not allowed.match(f)))
         for forbidden in ('game.project', 'game/core/rewind', 'game/core/race', 'game/core/results', 'game/core/championship', 'game/ui/results/model.lua'):

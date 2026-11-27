@@ -94,7 +94,36 @@ local function play(id,owner,options,loop)
     return h
 end
 function M.play_sfx(id,options) return play(id,nil,options,false) end
-M.play_ui=M.play_sfx
+-- S4-32: the menus' sounds go through the click governor (ui_cue.lua): a held direction, a mashed refusal and a mashed Back are not a machine gun, and a muted UI starts no voice at all. play_world and play_sfx are
+-- unchanged. Development only (racing.audio_state=1): one UI_SOUND line for every request, heard or not, with the reason and the screen the shell is on.
+local ui_cue=require "game.core.audio.ui_cue"
+M.ui_gate=ui_cue.new()
+local record,governor_off
+function M.play_ui(id,options)
+    if record==nil then
+        local build=require "game.core.build_info"
+        record=build.dev_config("racing.audio_state","0")=="1"
+        governor_off=build.dev_config("racing.ui_governor","on")=="off"          -- development only: the same build without the governor, for before/after recordings
+    end
+    local muted=M.volumes.ui*M.volumes.master<=0 or not M.focused
+    local factor,why
+    if governor_off then factor,why=1,"governor off" else factor,why=ui_cue.decide(M.ui_gate,id,voices.time,muted,options and options.exact) end
+    if not factor then
+        if record then M.record_ui(id,"dropped",why,0,nil) end
+        return nil
+    end
+    if factor~=1 then
+        local scaled={};for k,v in pairs(options or NO_OPTIONS) do scaled[k]=v end
+        scaled.gain=(scaled.gain or 1)*factor;options=scaled
+    end
+    local h=play(id,nil,options,false)
+    if record then M.record_ui(id,h and "started" or "denied",why,factor,h) end
+    return h
+end
+function M.record_ui(id,result,why,factor,h)
+    local ok,state=pcall(require,"game.app.state")
+    print(string.format("UI_SOUND %.3f,%s,%s,%s,%.2f,%s",socket and socket.gettime() or 0,id,result,why,factor,ok and tostring(state.current) or "-"))
+end
 M.play_world=M.play_sfx
 function M.play_music(id,owner,options)
     local def=registry[id];if not def or def.category~="music" then return end
