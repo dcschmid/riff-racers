@@ -1,4 +1,4 @@
--- S4-35: the three lines that the hand-over (docs/engineering/audio-sprint-4/sprint2-audio-settings-handoff.md section 4) proposes for Sprint 2's preference schema, against the REAL schema, the REAL profile storage,
+-- S4-35: the three lines of the hand-over (docs/engineering/audio-sprint-4/sprint2-audio-settings-handoff.md section 4) in Sprint 2's preference schema, against the REAL schema, the REAL profile storage,
 -- the REAL settings model and Sprint 2's OWN tests: they appear in the menu, are saved and loaded, come back after a restart, are reset with the category, and an old or damaged save is the default. Nothing of
 -- Sprint 2 is changed: the proposed lines are cut out of the hand-over document, appended to a COPY of the schema in memory, and swapped in for the duration of this file.
 --   python3 tools/validation/run_lua.py tests/audio_access_persistence.lua
@@ -16,11 +16,17 @@ local doc=read("docs/engineering/audio-sprint-4/sprint2-audio-settings-handoff.m
 local block=doc:match("%-%- BEGIN S4%-35 schema\n(.-)%-%- END S4%-35 schema")
 check(block and block:find('add%("audio","reduced_dynamics"') and block:find('add%("audio","stereo_width"') and block:find('add%("audio","engine_level"'),"the hand-over carries the three lines")
 local source=read("game/core/preferences/schema.lua")
-local at=source:find('add("controls","steering_deadzone"',1,true)
-check(at,"the schema's controls section is where the lines go before")
-local patched=load(source:sub(1,at-1)..block..source:sub(at),"=schema(S4-35)")()
-check(patched.by_id["audio.reduced_dynamics"] and patched.by_id["audio.stereo_width"] and patched.by_id["audio.engine_level"],"the patched schema defines the three options")
-check(original.by_id["audio.reduced_dynamics"]==nil,"the real schema does not (nothing of Sprint 2 was changed)")
+-- Since 2026-11-27 (the owner's approval) the three lines ARE in the real schema: they must be exactly the lines of the hand-over. Before that (or if they were ever taken out again) they are appended to a COPY in memory.
+local patched
+if original.by_id["audio.reduced_dynamics"] then
+    check(source:find(block,1,true),"the lines of the real schema are the lines of the hand-over, character for character")
+    patched=original
+else
+    local at=source:find('add("controls","steering_deadzone"',1,true)
+    check(at,"the schema's controls section is where the lines go before")
+    patched=load(source:sub(1,at-1)..block..source:sub(at),"=schema(S4-35)")()
+end
+check(patched.by_id["audio.reduced_dynamics"] and patched.by_id["audio.stereo_width"] and patched.by_id["audio.engine_level"],"the schema defines the three options")
 local order={};for _,d in ipairs(patched.definitions) do if d.category=="audio" then order[#order+1]=d.id end end
 check(table.concat(order,",")=="audio.master,audio.music,audio.sfx,audio.ambience,audio.ui,audio.menu_music,audio.dynamic_music,audio.mute_unfocused,audio.reduced_dynamics,audio.stereo_width,audio.engine_level","the new rows follow the old ones, in the order of the hand-over")
 local function swap_in()

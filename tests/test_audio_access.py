@@ -66,11 +66,12 @@ class LuaSuites(unittest.TestCase):
         for sprint2 in ('SETTINGS PERSISTENCE PASS', 'SETTINGS MODEL PASS', 'UI TEXT FIT'):
             self.assertIn(sprint2, output)        # Sprint 2's own tests ran, with the three lines in the schema, unchanged
 
-    def test_the_schema_of_sprint_2_is_untouched(self):
+    def test_the_schema_carries_exactly_the_lines_of_the_handoff(self):
+        # approved by the owner 2026-11-27 (S4-E7): the three lines, nothing else of the preferences changed
         schema = (ROOT / 'game/core/preferences/schema.lua').read_text()
-        self.assertNotIn('reduced_dynamics', schema)
-        self.assertNotIn('stereo_width', schema)
-        self.assertNotIn('engine_level', schema)
+        block = re.search(r'-- BEGIN S4-35 schema\n(.*?)-- END S4-35 schema', HANDOFF.read_text(), re.S)[1]
+        self.assertIn(block, schema)
+        self.assertEqual(3, len(re.findall(r'^add\("audio","(reduced_dynamics|stereo_width|engine_level)"', schema, re.M)))
 
 
 class Module(unittest.TestCase):
@@ -155,10 +156,20 @@ class Wiring(unittest.TestCase):
         if not head:
             self.skipTest('the S4-35 commits are not made yet')
         changed = subprocess.run(['git', 'diff', '--name-only', base, head], cwd=ROOT, capture_output=True, text=True).stdout.split()
+        # S4-E7 (the owner's approval of 2026-11-27, A-04): three files outside the S4 paths, named one by one
+        approved = {'game/core/preferences/schema.lua', 'game/app/settings_probe.lua', 'tools/validation/settings_save_probe.py'}
         allowed = re.compile(r'^(game/core/audio/|game/content/audio/|game/main/(audio|group|access)_probe\.lua$|docs/engineering/audio-sprint-4/|tools/audio_pipeline/|tests/)')
-        self.assertEqual([], sorted(f for f in changed if not allowed.match(f)))
-        for forbidden in ('game.project', 'game/ui/', 'game/app/', 'game/core/preferences', 'game/core/rewind', 'game/core/race', 'game/core/pit', 'game/core/progression'):
+        self.assertEqual([], sorted(f for f in changed if not allowed.match(f) and f not in approved))
+        for forbidden in ('game.project', 'game/ui/', 'game/core/rewind', 'game/core/race', 'game/core/pit', 'game/core/progression', 'tools/defold'):
             self.assertEqual([], [f for f in changed if f.startswith(forbidden)], forbidden)
+        self.assertEqual([], [f for f in changed if f.startswith(('game/app/', 'game/core/preferences/')) and f not in approved])
+        # the approved schema change is the three lines and nothing else
+        diff = subprocess.run(['git', 'diff', '-U0', base, head, '--', 'game/core/preferences/schema.lua'], cwd=ROOT, capture_output=True, text=True).stdout
+        removed = [l for l in diff.splitlines() if l.startswith('-') and not l.startswith('---')]
+        added = [l for l in diff.splitlines() if l.startswith('+') and not l.startswith('+++')]
+        self.assertEqual([], removed)
+        self.assertEqual(3, len(added))     # the markers of the hand-over are not in the schema, only the three lines
+        self.assertTrue(all(l.startswith('+add("audio",') for l in added))
 
 
 @unittest.skipUnless(ENGINE.is_file(), 'no engine fixture of the options protocol')
@@ -259,6 +270,19 @@ class EngineScenes(unittest.TestCase):
         self.assertLessEqual(abs(mix['strong']['peaks']['mean_lufs'] - mix['off']['peaks']['mean_lufs']), .5)    # the loudness of the whole is the loudness it was
 
 
+class UiProbe(unittest.TestCase):
+    def test_the_engine_probe_of_the_menu_names_the_three_options_and_the_restart(self):
+        text = (ROOT / 'tools/audio_pipeline/access_ui_probe.py').read_text()
+        for needle in ("'reduced_dynamics'", "'stereo_width'", "'engine_level'", 'preferences_line', "run.close()", "'access-ui-%s-restart'", 'ACCESS UI PASS'):
+            self.assertIn(needle, text, needle)
+        self.assertNotIn('sys.save', text)          # it presses keys: it never writes a save itself
+
+    def test_the_save_probe_reads_a_line_only_when_it_is_complete(self):
+        text = (ROOT / 'tools/validation/settings_save_probe.py').read_text()
+        self.assertIn('def preferences_line(run,index):', text)
+        self.assertEqual(0, len(re.findall(r"json\.loads\(re\.findall\(r'SHELL_PREFERENCES", text)))      # no direct read of the half-written line
+
+
 class VisibleSignals(unittest.TestCase):
     """11-accessibility.md section 6: every cited identifier is in its file, so the table does not age."""
     CITATION = re.compile(r'`(game/[\w/]+\.lua)`: `([^`]+)`')
@@ -306,6 +330,8 @@ class Docs(unittest.TestCase):
         self.assertIn('access_probe', scope)
         self.assertIn('S4-35', scope)
         self.assertIn('sprint2-audio-settings-handoff.md', scope)
+        self.assertIn('S4-E7', scope)
+        self.assertRegex(scope, r'\| A-04 \|[^\n]*GRANTED')
 
 
 if __name__ == '__main__':

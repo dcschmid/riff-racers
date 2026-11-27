@@ -1,14 +1,14 @@
 # Sprint 4 (Audio) — S4-35: Übergabe der Audio-Einstellungen an Sprint 2 (`sprint2-audio-settings-handoff.md`)
 
-Stand: 2026-11-27, Branch `feat/sprint4-audio-forge`, Basis `HEAD` `65c757f8` (S4-34). Dieses Dokument ist der **Vertrag** zwischen dem Ton (Sprint 4) und der Oberfläche (Sprint 2): welche Einstellungen es gibt, wie sie heißen, was sie tun, wo sie gespeichert werden, wie sie wirken, wie man sie prüft, und die **drei Zeilen**, die Sprint 2 hinzufügen muss, damit sie im Menü stehen. **Keine Datei von Sprint 2 ist geändert** (`game/core/preferences/**`, `game/ui/**`, `game/app/**`): die Zeilen stehen hier als vorgeschlagener Diff, und eine Probe (`tests/audio_access_persistence.lua`) zeigt, dass sie mit dem **echten** Speichern, Laden, Zurücksetzen und der **echten** Einstellungs-Maske zusammenspielen.
+Stand: 2026-11-27, Branch `feat/sprint4-audio-forge`, Basis `HEAD` `65c757f8` (S4-34). Dieses Dokument ist der **Vertrag** zwischen dem Ton (Sprint 4) und der Oberfläche (Sprint 2): welche Einstellungen es gibt, wie sie heißen, was sie tun, wo sie gespeichert werden, wie sie wirken, wie man sie prüft, und die **drei Zeilen**, die die Optionen im Menü zeigen. **Der Inhaber hat die Übernahme am 2026-11-27 freigegeben** (A-04, Ausnahme S4-E7 in `00-scope-and-safety.md`): die Zeilen stehen jetzt in `game/core/preferences/schema.lua`; dazu zwei kleine Anpassungen an Sprint-2-Werkzeug (§9). Sonst ist keine Datei von Sprint 2 oder der Oberfläche geändert (`game/ui/**`, `game/app/**` bis auf das Entwickler-Fixture `settings_probe.lua`). Eine Probe (`tests/audio_access_persistence.lua`) und eine Engine-Probe (`tools/audio_pipeline/access_ui_probe.py`) zeigen, dass sie mit dem **echten** Speichern, Laden, Zurücksetzen und der **echten** Einstellungs-Maske zusammenspielen.
 
 Kennzeichnung: **VERIFIED** = gemessen oder an Dateien/Code belegt (Test oder Lauf genannt); `NOT TESTED` / `NOT MEASURED` nach den gemeinsamen Regeln.
 
 ## 1. Kurzfassung
 
 1. **Bestand** (§2): fünf Regler (MASTER, MUSIC, SFX, AMBIENCE, UI) und drei Schalter (MENU MUSIC, DYNAMIC MUSIC, MUTE WHEN UNFOCUSED) gibt es, sie werden gespeichert, beim Start geladen, wirken sofort und lassen sich zurücksetzen. **Daran ändert dieses Paket nichts.**
-2. **Neu, nur Ton-Seite** (`game/core/audio/access.lua`, Muster des Sprint-3-Adapters `comfort.lua`): drei Optionen, die der Ton **liest**, sobald das Schema sie kennt, und die ohne sie **nichts tun** (jeder Faktor ist 1, der Klang ist wie vor S4-35): `audio.reduced_dynamics` (OFF / MODERATE / STRONG), `audio.stereo_width` (FULL / NARROW / CENTRE), `audio.engine_level` (100 % bis 20 %). Dazu eine stabile Schnittstelle für einen Pegel je Bus (`service.set_bus_trim`).
-3. **Was Sprint 2 tun muss** (§4): **drei Zeilen** in `schema.lua`. Sie sind Selektoren (keine Regler), deshalb braucht **keine** weitere Datei eine Änderung: die Maske zeigt jede Definition der Kategorie `audio` selbst, `schema.sanitize` speichert Selektoren in `preferences.audio`, `schema.reset` setzt sie zurück, `tests/settings_persistence.lua` und `tests/settings_model.lua` prüfen sie ohne Anpassung.
+2. **Neu, nur Ton-Seite** (`game/core/audio/access.lua`, Muster des Sprint-3-Adapters `comfort.lua`): drei Optionen, die der Ton **liest**, sobald das Schema sie kennt (es kennt sie jetzt), und die ohne sie **nichts tun** (jeder Faktor ist 1, der Klang ist wie vor S4-35): `audio.reduced_dynamics` (OFF / MODERATE / STRONG), `audio.stereo_width` (FULL / NARROW / CENTRE), `audio.engine_level` (100 % bis 20 %). Dazu eine stabile Schnittstelle für einen Pegel je Bus (`service.set_bus_trim`).
+3. **Was im Schema steht** (§4, freigegeben und übernommen): **drei Zeilen** in `schema.lua`. Sie sind Selektoren (keine Regler), deshalb braucht **keine** weitere Datei eine Änderung: die Maske zeigt jede Definition der Kategorie `audio` selbst, `schema.sanitize` speichert Selektoren in `preferences.audio`, `schema.reset` setzt sie zurück, `tests/settings_persistence.lua` und `tests/settings_model.lua` prüfen sie ohne Anpassung.
 4. **Gemessen** (§7): jede Option wirkt in der echten Engine auf Zehntel dB genau und wird **überblendet** (Halbwertszeit 0,20 s, kein Sprung); die zwei Selektor-Tests von Sprint 2 laufen mit den drei Zeilen grün.
 5. **Grenzen, ehrlich** (§6): *keine* Verkleinerung des Dynamikumfangs der Musikdateien (kein Kompressor in Defold 1.14.1), *kein* Mono-Mix des Soundtracks (stereo Dateien, keine Engine-Funktion für Mid/Side oder Faltung); das Stereo der **Effekte** lässt sich vollständig auf die Mitte legen.
 
@@ -42,9 +42,9 @@ Kennzeichnung: **VERIFIED** = gemessen oder an Dateien/Code belegt (Test oder La
 * **Environment** wird **nicht** angeboten: Publikum und Umgebung teilen die Gruppe `ambience`, der Regler AMBIENCE **ist** der Umgebungsregler (`audio-bus-map.md`). Ein eigener Regler wäre dasselbe zweimal.
 * **Die stabile Schnittstelle des Tons** (nichts davon ändert sich ohne Ankündigung): `service.set_category_volume(gruppe, wert)` (`master`, `music`, `sfx`, `ambience`, `ui`; 0 bis 1; NaN wird ignoriert), `service.apply_group`, `service.focus_gain`, `service.volumes` (lesen), **neu** `service.set_bus_trim(bus, wert)` (jeder Bus von `tools/audio_pipeline/buses.py` außer `master`/`music`; 0 bis 1, `nil` nimmt ihn weg; überblendet), `access.set(optionen)`, `access.clear()`, `access.read()`, `access.state` (lesen).
 
-## 4. Der vorgeschlagene Diff für Sprint 2 (`game/core/preferences/schema.lua`, nach `mute_unfocused`)
+## 4. Die drei Zeilen im Schema (`game/core/preferences/schema.lua`, nach `mute_unfocused`; übernommen 2026-11-27)
 
-Drei Zeilen. Sie sind **nicht angewendet**; `tests/audio_access_persistence.lua` liest den Block unten, hängt ihn an eine Kopie des echten Schemas und lässt darauf Sprint 2s eigene Tests und die Proben dieses Pakets laufen.
+Drei Zeilen, **vom Inhaber freigegeben und übernommen**. `tests/audio_access_persistence.lua` liest den Block unten, prüft, dass das echte Schema ihn Zeichen für Zeichen enthält, und lässt darauf Sprint 2s eigene Tests laufen (fehlte der Block, hängt der Test ihn an eine Kopie).
 
 ```lua
 -- BEGIN S4-35 schema
@@ -72,7 +72,7 @@ add("audio","engine_level","selector","ENGINE LEVEL","Kart engines only","Lowers
 | **Live:** `schema.set` im Profil, das `preferences.runtime.use` hält ⇒ `access.read()` im nächsten Bild; ohne Neustart, ohne `apply` | `audio_access_persistence.lua` §5; Engine: §7 |
 | **Ohne die Zeilen** (das Schema von heute) | `access.lua` fragt den Schlüssel nur, wenn `schema.by_id` ihn kennt: Standard, kein Fehler | `tests/audio_access.lua` §2 |
 | **Die Maske** zeigt, schaltet durch und beschriftet die drei Zeilen; die Texte passen in ihre Felder | `settings_model.lua`, `ui_text_fit.lua` mit dem Schema samt den drei Zeilen |
-| **Der Einstellungsschirm in der echten Engine** (ändern, speichern, **Neustart der Engine**, Wert da) | für die drei neuen Optionen **`NOT TESTED`** (ihre Zeilen gibt es im Spiel nicht, bis Sprint 2 sie übernimmt). Für die bestehenden Einstellungen: `./tools/defold settings-save-smoke` ist rot wegen eines Wettlaufs im Werkzeug (§9); mit dem dort vorgeschlagenen Wort auf die vollständige Zeile lief es gegen den Stand dieses Pakets **grün** (hostile, old, partial) |
+| **Der Einstellungsschirm in der echten Engine** (ändern, speichern, **Neustart der Engine**, Wert da) | **VERIFIED:** `tools/audio_pipeline/access_ui_probe.py` (echte Tasten im echten Menü: die drei Zeilen durchschalten, `SHELL_PREFERENCES` trägt jedes neue Wort, zurück ins Hauptmenü, Engine beenden und neu starten: die drei Wörter kommen aus der Datei, Profil unverändert); `settings-save-smoke` (die Fälle hostile / old / partial; `partial` schreibt die drei Optionen in den Spielstand, `hostile` beschädigte Werte, die der Standard werden): **PASS**; `settings-smoke` und `settings-gamepad-smoke`: **PASS** mit elf Zeilen (Seite „2-8 / 11“) |
 
 ## 6. Machbarkeit (was der Ton kann und was nicht)
 
@@ -100,16 +100,16 @@ Die Zahlen der Engine stehen in `11-accessibility.md` §5 (Messbedingungen dort)
 
 ## 8. Offene Entscheidungen (Sprint 2 und der Inhaber)
 
-1. **Die drei Zeilen übernehmen?** Wenn ja, ist nichts weiter zu tun; die Sprint-2-Tests laufen unverändert (gezeigt).
+1. **Die drei Zeilen übernehmen?** **Erledigt** (Freigabe des Inhabers 2026-11-27): übernommen; die Sprint-2-Tests und die drei Einstellungs-Smokes laufen (§5).
 2. **Namen und Texte** sind Vorschläge (Englisch wie die Maske): REDUCED DYNAMICS / STEREO WIDTH / ENGINE LEVEL.
 3. **ENGINE LEVEL als Selektor oder Regler?** **Entschieden (2026-11-27, der Inhaber überließ die Wahl mir): Selektor.** Eine Zeile statt dreier Änderungen in zwei weiteren Sprint-2-Dateien, die fünf Stufen (100 bis 20 %) reichen für eine Zugänglichkeitsoption, und die Probe deckt genau diese Fassung ab. Ein Regler bleibt später möglich (der Schlüssel und der Ton-Teil ändern sich dafür nicht).
 4. **Reihenfolge** in der Seite: heute hinter MUTE WHEN UNFOCUSED (die Reihenfolge der Definitionen im Schema ist die der Zeilen).
 5. **Eine Taste „Klicks“ für die Menüs** (S4-32 §4) ist **nicht** Teil dieser Übergabe: ihre Nahtstelle (`ui_cue.lua`) ist unverändert.
 6. **Hören:** die Wirkung auf den Klang ist gemessen, **nicht gehört**.
 
-## 9. Ein Fund für Sprint 2: Wettlauf in `settings_save_probe.py` (nicht geändert)
+## 9. Ein Fund in Sprint-2-Werkzeug: Wettlauf in `settings_save_probe.py` (behoben nach der Freigabe)
 
-`./tools/defold settings-save-smoke` bricht ab mit `json.decoder.JSONDecodeError: Unterminated string starting at: line 1 column 84`. Ursache (**VERIFIED**): `first_prefs` in `tools/validation/settings_save_probe.py` wartet mit `run.wait('SHELL_PREFERENCES ', 40)` nur auf den **Anfang** der Zeile und liest die Datei sofort danach neu; die Engine schreibt ihre (lange) Zeile gepuffert, die Probe sieht einen Teil davon. Mit einer Kopie im Scratch-Verzeichnis, die so lange wartet, bis die Zeile als JSON liest, bestanden alle drei Fälle in der echten Engine (`SETTINGS SAVE ALL PASS 1280x720 hostile,old,partial`). Vorschlag (Sprint-2-Werkzeug, nicht angewendet):
+`./tools/defold settings-save-smoke` bricht ab mit `json.decoder.JSONDecodeError: Unterminated string starting at: line 1 column 84`. Ursache (**VERIFIED**): `first_prefs` in `tools/validation/settings_save_probe.py` wartet mit `run.wait('SHELL_PREFERENCES ', 40)` nur auf den **Anfang** der Zeile und liest die Datei sofort danach neu; die Engine schreibt ihre (lange) Zeile gepuffert, die Probe sieht einen Teil davon. Mit einer Kopie im Scratch-Verzeichnis, die so lange wartet, bis die Zeile als JSON liest, bestanden alle drei Fälle in der echten Engine (`SETTINGS SAVE ALL PASS 1280x720 hostile,old,partial`). **Behoben** (Freigabe 2026-11-27) mit dieser Fassung, als Funktion `preferences_line(run, index)` für beide Lesestellen der Probe:
 
 ```python
 def first_prefs(run):
@@ -123,4 +123,4 @@ def first_prefs(run):
         time.sleep(.05)
 ```
 
-Dieselbe Lesart (`run.wait` auf den Anfang, danach `re.findall(...)[-1]`) steht in der Probe noch einmal (nach der Änderung der HUD-Größe); sie ist hier nicht fehlgeschlagen, hat aber dasselbe Risiko.
+Dieselbe Lesart stand in der Probe noch einmal (nach der Änderung der HUD-Größe); sie benutzt jetzt dieselbe Funktion. **Nicht** angepasst, aber mit demselben Risiko: `prefs()` in `tools/validation/settings_probe.py` (liest ebenfalls die letzte Zeile sofort; sie ist in diesem Paket nicht gescheitert). Dazu bekam die Probe die Standardwerte der drei Optionen im Orakel (`DEFAULTS`) und `partial` die drei Wörter, das Fixture `game/app/settings_probe.lua` schreibt sie (und in `hostile` beschädigte Werte) in den Spielstand.
