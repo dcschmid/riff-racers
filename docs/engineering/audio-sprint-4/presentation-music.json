@@ -1,0 +1,278 @@
+{
+ "cathedral_of_ash_continuous": {
+  "file": "w01_03_into_the_cathedral.ogg",
+  "k_lufs": -18.4,
+  "last_250ms_rms_db": -23.7,
+  "loop": true,
+  "lra_lu": 9.3,
+  "lufs": -18.1,
+  "notes": "Provisional local ACE-Step; human review pending",
+  "opening_vs_body_db": [
+   -8.9,
+   -8.7,
+   -8.4,
+   -4.1
+  ],
+  "runtime_gain": 0.8,
+  "seam_jump_db": -14.2,
+  "seconds": 199.58,
+  "true_peak_db": -5.2
+ },
+ "frostfire_run_continuous": {
+  "file": "w01_05_frostfire_run.ogg",
+  "k_lufs": -19.1,
+  "last_250ms_rms_db": -22.2,
+  "loop": true,
+  "lra_lu": 0.5,
+  "lufs": -19.1,
+  "notes": "Provisional local ACE-Step; human review pending",
+  "opening_vs_body_db": [
+   0.2,
+   -0.0,
+   -0.2,
+   0.3
+  ],
+  "runtime_gain": 0.8,
+  "seam_jump_db": 0.4,
+  "seconds": 145.82,
+  "true_peak_db": -4.0
+ },
+ "global_champion": {
+  "ending": "faded to silence",
+  "file": "global_champion.ogg",
+  "k_lufs": -18.2,
+  "last_250ms_rms_db": -69.3,
+  "loop": false,
+  "lra_lu": 3.2,
+  "lufs": -18.0,
+  "notes": "Provisional local ACE-Step; human review pending",
+  "opening_vs_body_db": [
+   -3.5,
+   -4.2,
+   -0.9,
+   -2.5
+  ],
+  "runtime_gain": 0.65,
+  "seconds": 124.8,
+  "true_peak_db": -6.4
+ },
+ "global_championship": {
+  "file": "global_championship.ogg",
+  "k_lufs": -18.2,
+  "last_250ms_rms_db": -20.3,
+  "loop": true,
+  "lra_lu": 7.9,
+  "lufs": -18.3,
+  "notes": "Provisional local ACE-Step; human review pending",
+  "opening_vs_body_db": [
+   0.4,
+   -0.1,
+   -2.1,
+   -6.7
+  ],
+  "runtime_gain": 0.65,
+  "seam_jump_db": 0.2,
+  "seconds": 41.74,
+  "true_peak_db": -4.0
+ },
+ "global_garage": {
+  "file": "global_garage.ogg",
+  "k_lufs": -17.9,
+  "last_250ms_rms_db": -22.5,
+  "loop": true,
+  "lra_lu": 2.2,
+  "lufs": -17.9,
+  "notes": "Provisional local ACE-Step; human review pending",
+  "opening_vs_body_db": [
+   -1.1,
+   -0.2,
+   0.7,
+   -1.4
+  ],
+  "runtime_gain": 0.65,
+  "seam_jump_db": 0.7,
+  "seconds": 43.2,
+  "true_peak_db": -5.0
+ },
+ "global_podium": {
+  "ending": "faded to silence",
+  "file": "global_podium.ogg",
+  "k_lufs": -19.0,
+  "last_250ms_rms_db": -70.3,
+  "loop": false,
+  "lra_lu": 14.1,
+  "lufs": -18.0,
+  "notes": "Provisional local ACE-Step; human review pending",
+  "opening_vs_body_db": [
+   -17.1,
+   -18.2,
+   -15.0,
+   -13.6
+  ],
+  "runtime_gain": 0.65,
+  "seconds": 69.84,
+  "true_peak_db": -7.3
+ },
+ "global_riff_rewind": {
+  "file": "global_riff_rewind.ogg",
+  "k_lufs": -19.5,
+  "last_250ms_rms_db": -29.2,
+  "loop": true,
+  "lra_lu": 1.8,
+  "lufs": -19.5,
+  "notes": "Provisional local ACE-Step; human review pending",
+  "opening_vs_body_db": [
+   -2.1,
+   -0.1,
+   0.2,
+   0.4
+  ],
+  "runtime_gain": 0.65,
+  "seam_jump_db": -4.0,
+  "seconds": 44.3,
+  "true_peak_db": -3.7
+ },
+ "iron_chorus_continuous": {
+  "file": "w01_01_iron_chorus.ogg",
+  "k_lufs": -18.0,
+  "last_250ms_rms_db": -23.2,
+  "loop": true,
+  "lra_lu": 2.0,
+  "lufs": -18.0,
+  "notes": "Provisional local ACE-Step; human review pending",
+  "opening_vs_body_db": [
+   -0.7,
+   -0.5,
+   -0.7,
+   -0.4
+  ],
+  "runtime_gain": 0.8,
+  "seam_jump_db": -0.4,
+  "seconds": 146.72,
+  "true_peak_db": -4.1
+ },
+ "machine_reign_continuous": {
+  "file": "w01_04_thunderforge.ogg",
+  "k_lufs": -18.0,
+  "last_250ms_rms_db": -25.6,
+  "loop": true,
+  "lra_lu": 2.9,
+  "lufs": -18.0,
+  "notes": "Provisional local ACE-Step; human review pending",
+  "opening_vs_body_db": [
+   -1.9,
+   -2.0,
+   -2.0,
+   -1.6
+  ],
+  "runtime_gain": 0.8,
+  "seam_jump_db": -0.7,
+  "seconds": 176.0,
+  "true_peak_db": -5.9
+ },
+ "menu_main": {
+  "file": "global_main_menu.ogg",
+  "k_lufs": -17.9,
+  "last_250ms_rms_db": -29.4,
+  "loop": true,
+  "lra_lu": 4.6,
+  "lufs": -17.9,
+  "notes": "Provisional local ACE-Step; human review pending",
+  "opening_vs_body_db": [
+   -0.6,
+   -1.1,
+   -1.5,
+   -0.1
+  ],
+  "runtime_gain": 0.65,
+  "seam_jump_db": -0.5,
+  "seconds": 36.92,
+  "true_peak_db": -4.6
+ },
+ "new_record_sting": {
+  "ending": "ring-out",
+  "file": "w01_sting_new_record_v1.ogg",
+  "k_lufs": -16.0,
+  "last_250ms_rms_db": -29.6,
+  "loop": false,
+  "lra_lu": 20.3,
+  "lufs": -16.1,
+  "notes": "S4-08 candidate mus-sting-new-record-t1, approved by the owner after listening; ",
+  "opening_vs_body_db": [
+   0.0
+  ],
+  "runtime_gain": 0.65,
+  "seconds": 3.34,
+  "true_peak_db": -2.6
+ },
+ "razorline_riot_continuous": {
+  "file": "w01_02_razorline_riot.ogg",
+  "k_lufs": -19.0,
+  "last_250ms_rms_db": -23.9,
+  "loop": true,
+  "lra_lu": 2.2,
+  "lufs": -19.0,
+  "notes": "Provisional local ACE-Step; human review pending",
+  "opening_vs_body_db": [
+   -3.7,
+   -4.1,
+   -4.0,
+   -3.9
+  ],
+  "runtime_gain": 0.8,
+  "seam_jump_db": -3.6,
+  "seconds": 192.14,
+  "true_peak_db": -4.2
+ },
+ "results_main": {
+  "file": "global_results.ogg",
+  "k_lufs": -18.0,
+  "last_250ms_rms_db": -22.4,
+  "loop": true,
+  "lra_lu": 1.0,
+  "lufs": -18.0,
+  "notes": "Provisional local ACE-Step; human review pending",
+  "opening_vs_body_db": [
+   -0.7,
+   -0.5,
+   0.6,
+   0.2
+  ],
+  "runtime_gain": 0.65,
+  "seam_jump_db": -0.6,
+  "seconds": 37.18,
+  "true_peak_db": -4.7
+ },
+ "reward_unlock_sting": {
+  "ending": "open end",
+  "file": "w01_sting_reward_unlock_v1.ogg",
+  "k_lufs": -16.2,
+  "last_250ms_rms_db": -24.1,
+  "loop": false,
+  "lra_lu": 20.1,
+  "lufs": -16.1,
+  "notes": "S4-08 candidate mus-sting-reward-unlock-t1, approved by the owner after listenin",
+  "opening_vs_body_db": [
+   0.0
+  ],
+  "runtime_gain": 0.65,
+  "seconds": 3.23,
+  "true_peak_db": -4.0
+ },
+ "victory_sting": {
+  "ending": "open end",
+  "file": "w01_sting_victory_v1.ogg",
+  "k_lufs": -16.1,
+  "last_250ms_rms_db": -23.6,
+  "loop": false,
+  "lra_lu": 0.5,
+  "lufs": -16.0,
+  "notes": "S4-08 candidate mus-sting-victory-t2, approved by the owner after listening; not",
+  "opening_vs_body_db": [
+   0.0
+  ],
+  "runtime_gain": 0.65,
+  "seconds": 3.59,
+  "true_peak_db": -4.9
+ }
+}
