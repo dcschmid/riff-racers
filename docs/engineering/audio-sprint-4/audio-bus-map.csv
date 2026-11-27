@@ -1,0 +1,135 @@
+kind,id,bus,group,slider,category,bank,loop,priority,max_voices,registry_gain,asset,rms_db,peak_db,level_db,components,component_groups,note
+registry,engine_low,engines,sfx,SFX,sfx,race,yes,100,2,0.6,assets/audio/processed/kart/engine/engine_low.ogg,-20.4,-12.8,-24.8,2,sfx,
+registry,engine_high,engines,sfx,SFX,sfx,race,yes,100,2,0.55,assets/audio/processed/kart/engine/engine_high.ogg,-20.9,-12.6,-26.1,2,sfx,
+registry,engine_opponent,engines,sfx,SFX,sfx,race,yes,30,6,0.112,assets/audio/processed/kart/engine/engine_opponent.ogg,-20.5,-13.6,-39.5,6,sfx,
+registry,drift_start,tires,sfx,SFX,sfx,race,no,65,2,0.49,assets/audio/processed/kart/drift/drift_start.ogg,-24.1,-15.1,-30.3,2,sfx,
+registry,drift_release,tires,sfx,SFX,sfx,race,no,65,2,0.49,assets/audio/processed/kart/drift/drift_release.ogg,-22.7,-13.3,-28.9,2,sfx,
+registry,drift_charge_1,tires,sfx,SFX,sfx,race,no,65,2,0.49,assets/audio/processed/kart/drift/drift_charge_1.ogg,-22.6,-12.0,-28.8,2,sfx,
+registry,drift_charge_2,tires,sfx,SFX,sfx,race,no,65,2,0.49,assets/audio/processed/kart/drift/drift_charge_2.ogg,-23.0,-13.2,-29.2,2,sfx,
+registry,drift_charge_3,tires,sfx,SFX,sfx,race,no,65,2,0.49,assets/audio/processed/kart/drift/drift_charge_3.ogg,-22.8,-12.0,-29.0,2,sfx,
+registry,drift_boost,kart,sfx,SFX,sfx,race,no,65,2,0.49,assets/audio/processed/kart/drift/drift_boost.ogg,-23.6,-13.9,-29.7,2,sfx,
+registry,drift_loop,tires,sfx,SFX,sfx,race,yes,65,2,0.45,assets/audio/processed/kart/drift/drift_loop.ogg,-25.7,-12.9,-32.6,2,sfx,
+registry,scrape,collision,sfx,SFX,sfx,race,yes,45,2,0.4,assets/audio/processed/kart/collision/scrape.ogg,-29.1,-12.0,-37.0,2,sfx,
+registry,boost_start,kart,sfx,SFX,sfx,race,no,80,2,0.595,assets/audio/processed/kart/boost/boost_start.ogg,-24.8,-12.0,-29.3,2,sfx,
+registry,boost_end,kart,sfx,SFX,sfx,race,no,80,2,0.595,assets/audio/processed/kart/boost/boost_end.ogg,-25.4,-12.0,-29.9,2,sfx,
+registry,boost_loop,kart,sfx,SFX,sfx,race,yes,80,2,0.5,assets/audio/processed/kart/boost/boost_loop.ogg,-24.9,-12.3,-30.9,2,sfx,
+registry,jump,kart,sfx,SFX,sfx,race,no,65,1,0.24,assets/audio/processed/kart/landing/jump.ogg,-24.4,-15.0,-36.8,1,sfx,
+registry,airtime,kart,sfx,SFX,sfx,race,yes,65,2,0.168,assets/audio/processed/kart/landing/airtime.ogg,-27.3,-14.7,-42.8,2,sfx,
+registry,landing_light,collision,sfx,SFX,sfx,race,no,65,2,0.56,assets/audio/processed/kart/landing/landing_light.ogg,-32.4,-12.0,-37.4,2,sfx,
+registry,collision_light,collision,sfx,SFX,sfx,race,no,60,2,0.574,assets/audio/processed/kart/collision/collision_light_1.ogg;assets/audio/processed/kart/collision/collision_light_2.ogg;assets/audio/processed/kart/collision/collision_light_3.ogg,-32.0,-12.0,-36.9,6,sfx,
+registry,landing_medium,collision,sfx,SFX,sfx,race,no,65,2,0.56,assets/audio/processed/kart/landing/landing_medium.ogg,-32.0,-12.0,-37.1,2,sfx,
+registry,collision_medium,collision,sfx,SFX,sfx,race,no,60,2,0.574,assets/audio/processed/kart/collision/collision_medium_1.ogg;assets/audio/processed/kart/collision/collision_medium_2.ogg;assets/audio/processed/kart/collision/collision_medium_3.ogg,-30.1,-12.0,-35.0,6,sfx,
+registry,landing_heavy,collision,sfx,SFX,sfx,race,no,65,2,0.56,assets/audio/processed/kart/landing/landing_heavy.ogg,-31.9,-12.0,-36.9,2,sfx,
+registry,collision_heavy,collision,sfx,SFX,sfx,race,no,60,2,0.574,assets/audio/processed/kart/collision/collision_heavy_1.ogg;assets/audio/processed/kart/collision/collision_heavy_2.ogg;assets/audio/processed/kart/collision/collision_heavy_3.ogg,-33.7,-12.0,-38.5,6,sfx,
+registry,countdown,cues,sfx,SFX,sfx,race,no,95,1,0.63,assets/audio/processed/race/countdown.ogg,-24.5,-15.1,-28.5,1,sfx,
+registry,go,cues,sfx,SFX,sfx,race,no,95,1,0.63,assets/audio/processed/race/go.ogg,-23.0,-14.0,-27.1,1,sfx,
+registry,new_lap,cues,sfx,SFX,sfx,race,no,95,1,0.63,assets/audio/processed/race/new_lap.ogg,-23.7,-14.4,-27.8,1,sfx,
+registry,final_lap,cues,sfx,SFX,sfx,race,no,95,1,0.63,assets/audio/processed/race/final_lap.ogg,-22.9,-14.0,-27.0,1,sfx,
+registry,finish,cues,sfx,SFX,sfx,race,no,95,1,0.63,assets/audio/processed/race/finish.ogg,-24.3,-14.5,-28.3,1,sfx,
+registry,groove_ready,cues,sfx,SFX,sfx,race,no,65,2,0.455,assets/audio/processed/gameplay/groove_ready.ogg,-23.2,-14.0,-30.0,2,sfx,
+registry,groove_full,cues,sfx,SFX,sfx,race,no,65,2,0.455,assets/audio/processed/gameplay/groove_full.ogg,-23.2,-13.9,-30.0,2,sfx,
+registry,amplify_start,cues,sfx,SFX,sfx,race,no,65,2,0.455,assets/audio/processed/gameplay/amplify_start.ogg,-22.2,-13.3,-29.0,2,sfx,
+registry,amplify_end,cues,sfx,SFX,sfx,race,no,65,2,0.455,assets/audio/processed/gameplay/amplify_end.ogg,-24.8,-15.0,-31.7,2,sfx,
+registry,solo_entry,cues,sfx,SFX,sfx,race,no,65,1,0.455,assets/audio/processed/gameplay/solo_entry.ogg,-24.8,-14.8,-31.6,1,sfx,
+registry,solo_success,cues,sfx,SFX,sfx,race,no,65,1,0.455,assets/audio/processed/gameplay/solo_success.ogg,-23.2,-13.9,-30.0,1,sfx,
+registry,shortcut_discovery,cues,sfx,SFX,sfx,race,no,65,1,0.455,assets/audio/processed/gameplay/shortcut_discovery.ogg,-22.1,-13.2,-28.9,1,sfx,
+registry,navigate,ui,ui,UI,ui,ui,no,90,1,0.4675,assets/audio/processed/ui/navigate.ogg,-25.8,-12.0,-32.4,1,ui,
+registry,confirm,ui,ui,UI,ui,ui,no,90,1,0.4675,assets/audio/processed/ui/confirm.ogg,-25.3,-12.0,-31.9,1,ui,
+registry,back,ui,ui,UI,ui,ui,no,90,1,0.4675,assets/audio/processed/ui/back.ogg,-24.8,-12.0,-31.4,1,ui,
+registry,disabled,ui,ui,UI,ui,ui,no,90,1,0.4675,assets/audio/processed/ui/disabled.ogg,-28.1,-12.0,-34.7,1,ui,
+registry,screen_transition,ui,ui,UI,ui,ui,no,90,1,0.4675,assets/audio/processed/ui/screen_transition.ogg,-29.2,-12.0,-35.8,1,ui,
+registry,challenge_complete,ui,ui,UI,ui,ui,no,90,1,0.4675,assets/audio/processed/ui/challenge_complete.ogg,-23.7,-12.0,-30.3,1,ui,
+registry,reward_unlock,ui,ui,UI,ui,ui,no,90,1,0.4675,assets/audio/processed/ui/reward_unlock.ogg,-27.0,-12.0,-33.6,1,ui,
+registry,personal_best,ui,ui,UI,ui,ui,no,90,1,0.4675,assets/audio/processed/ui/personal_best.ogg,-22.6,-12.0,-29.3,1,ui,
+registry,crowd_distant,crowd,ambience,AMBIENCE,ambience,iron_chorus,yes,10,1,0.38,assets/audio/processed/worlds/iron_chorus/crowd_distant.ogg,-33.1,-18.0,-41.5,1,ambience,
+registry,crowd_stage,crowd,ambience,AMBIENCE,ambience,iron_chorus,yes,10,1,0.6,assets/audio/processed/worlds/iron_chorus/crowd_stage.ogg,-32.2,-18.0,-36.7,1,ambience,
+registry,furnace_steam,environment,ambience,AMBIENCE,ambience,iron_chorus,yes,10,1,0.45,assets/audio/processed/worlds/iron_chorus/furnace_steam.ogg,-30.3,-18.0,-37.3,1,ambience,
+registry,tunnel_rumble,environment,ambience,AMBIENCE,ambience,iron_chorus,yes,10,1,0.38,assets/audio/processed/worlds/iron_chorus/tunnel_rumble.ogg,-29.5,-18.0,-37.9,1,ambience,
+registry,machinery,environment,ambience,AMBIENCE,ambience,iron_chorus,yes,15,2,0.36,assets/audio/processed/worlds/iron_chorus/machinery.ogg,-41.6,-18.0,-50.4,2,ambience,
+registry,steam_vent,environment,ambience,AMBIENCE,ambience,iron_chorus,no,65,1,0.255,assets/audio/processed/worlds/iron_chorus/steam_1.ogg;assets/audio/processed/worlds/iron_chorus/steam_2.ogg;assets/audio/processed/worlds/iron_chorus/steam_3.ogg,-31.2,-18.0,-43.1,3,ambience,
+registry,metal_clank,environment,ambience,AMBIENCE,ambience,iron_chorus,no,65,1,0.255,assets/audio/processed/worlds/iron_chorus/metal_clank.ogg,-35.8,-18.0,-47.7,1,ambience,
+registry,surface_road,tires,sfx,SFX,sfx,race,yes,70,2,0.2,assets/audio/processed/kart/drift/surface_road.ogg,-33.4,-20.6,-47.4,2,sfx,
+registry,surface_metal,tires,sfx,SFX,sfx,race,yes,70,2,0.2,assets/audio/processed/kart/drift/surface_metal.ogg,-37.0,-18.0,-51.0,2,sfx,
+registry,surface_offroad,tires,sfx,SFX,sfx,race,yes,70,2,0.2,assets/audio/processed/kart/drift/surface_offroad.ogg,-37.9,-18.0,-51.9,2,sfx,
+registry,mw_crowd_distant,crowd,ambience,AMBIENCE,ambience,metal_world_1,yes,10,1,0.38,assets/audio/processed/worlds/iron_chorus/crowd_distant.ogg,-33.1,-18.0,-41.5,1,ambience,
+registry,mw_crowd_stage,crowd,ambience,AMBIENCE,ambience,metal_world_1,yes,10,1,0.6,assets/audio/processed/worlds/iron_chorus/crowd_stage.ogg,-32.2,-18.0,-36.7,1,ambience,
+registry,mw_industrial_hum,environment,ambience,AMBIENCE,ambience,metal_world_1,yes,10,1,0.32,assets/audio/processed/worlds/iron_chorus/industrial_hum.ogg,-30.5,-18.0,-40.4,1,ambience,
+registry,mw_furnace_steam,environment,ambience,AMBIENCE,ambience,metal_world_1,yes,10,1,0.45,assets/audio/processed/worlds/iron_chorus/furnace_steam.ogg,-30.3,-18.0,-37.3,1,ambience,
+registry,mw_tunnel_rumble,environment,ambience,AMBIENCE,ambience,metal_world_1,yes,10,1,0.38,assets/audio/processed/worlds/iron_chorus/tunnel_rumble.ogg,-29.5,-18.0,-37.9,1,ambience,
+registry,mw_machinery,environment,ambience,AMBIENCE,ambience,metal_world_1,yes,15,2,0.36,assets/audio/processed/worlds/iron_chorus/machinery.ogg,-41.6,-18.0,-50.4,2,ambience,
+registry,mw_steam_vent,environment,ambience,AMBIENCE,ambience,metal_world_1,no,65,1,0.255,assets/audio/processed/worlds/iron_chorus/steam_1.ogg;assets/audio/processed/worlds/iron_chorus/steam_2.ogg;assets/audio/processed/worlds/iron_chorus/steam_3.ogg,-31.2,-18.0,-43.1,3,ambience,
+registry,mw_metal_clank,environment,ambience,AMBIENCE,ambience,metal_world_1,no,65,1,0.255,assets/audio/processed/worlds/iron_chorus/metal_clank.ogg,-35.8,-18.0,-47.7,1,ambience,
+registry,mw_wind_gust,environment,ambience,AMBIENCE,ambience,metal_world_1,yes,10,1,0.4,assets/audio/processed/worlds/metal_world_1/wind_gust.ogg,-29.4,-18.0,-37.4,1,ambience,
+registry,mw_wind_high,environment,ambience,AMBIENCE,ambience,metal_world_1,yes,10,1,0.28,assets/audio/processed/worlds/metal_world_1/wind_high.ogg,-31.3,-18.0,-42.4,1,ambience,
+registry,mw_fire_crackle,environment,ambience,AMBIENCE,ambience,metal_world_1,yes,10,1,0.34,assets/audio/processed/worlds/metal_world_1/fire_crackle.ogg,-37.0,-18.0,-46.4,1,ambience,
+registry,mw_chain_rattle,environment,ambience,AMBIENCE,ambience,metal_world_1,yes,10,1,0.3,assets/audio/processed/worlds/metal_world_1/chain_rattle.ogg,-37.5,-18.0,-47.9,1,ambience,
+registry,mw_machinery_hard,environment,ambience,AMBIENCE,ambience,metal_world_1,yes,15,2,0.36,assets/audio/processed/worlds/metal_world_1/machinery_hard.ogg,-39.9,-18.0,-48.8,2,ambience,
+registry,mw_cavern_drone,environment,ambience,AMBIENCE,ambience,metal_world_1,yes,10,1,0.42,assets/audio/processed/worlds/metal_world_1/cavern_drone.ogg,-29.6,-18.0,-37.1,1,ambience,
+registry,mw_spark_zap,environment,ambience,AMBIENCE,ambience,metal_world_1,no,65,1,0.3,assets/audio/processed/worlds/metal_world_1/spark_zap.ogg,-35.1,-18.0,-45.6,1,ambience,
+registry,mw_press_thud,environment,ambience,AMBIENCE,ambience,metal_world_1,no,65,1,0.34,assets/audio/processed/worlds/metal_world_1/press_thud.ogg,-33.8,-18.0,-43.2,1,ambience,
+registry,mw_structure_creak,environment,ambience,AMBIENCE,ambience,metal_world_1,no,65,1,0.3,assets/audio/processed/worlds/metal_world_1/structure_creak.ogg,-37.1,-18.0,-47.6,1,ambience,
+registry,mw_bell_toll,environment,ambience,AMBIENCE,ambience,metal_world_1,no,70,2,0.5,assets/audio/processed/worlds/metal_world_1/bell_toll.ogg,-16.5,-9.0,-22.5,2,ambience,
+registry,wx_rain_light,environment,ambience,AMBIENCE,ambience,race,yes,12,1,0.5,assets/audio/processed/weather/rain_light.ogg,-34.7,-22.0,-40.7,1,ambience,
+registry,wx_rain_heavy,environment,ambience,AMBIENCE,ambience,race,yes,12,1,0.55,assets/audio/processed/weather/rain_heavy.ogg,-27.3,-16.0,-32.5,1,ambience,
+registry,wx_tire_wet,tires,sfx,SFX,sfx,race,yes,62,1,0.32,assets/audio/processed/weather/tire_wet.ogg,-29.8,-18.0,-39.7,1,sfx,
+registry,wx_snow_swish,tires,sfx,SFX,sfx,race,yes,62,1,0.3,assets/audio/processed/weather/snow_swish.ogg,-31.9,-20.0,-42.3,1,sfx,
+registry,wx_splash,tires,sfx,SFX,sfx,race,no,60,3,0.55,assets/audio/processed/weather/splash.ogg,-21.9,-10.0,-27.1,3,sfx,
+registry,tyre_skid,tires,sfx,SFX,sfx,race,yes,64,4,0.32,assets/audio/processed/kart/tyres/skid_loop.ogg,-21.5,-12.0,-31.4,4,sfx,
+registry,disc_sizzle,tires,sfx,SFX,sfx,race,yes,48,2,0.5,assets/audio/processed/kart/tyres/disc_sizzle.ogg,-36.4,-17.0,-42.4,2,sfx,
+registry,tyre_lockup,tires,sfx,SFX,sfx,race,no,58,3,0.45,assets/audio/processed/kart/tyres/lockup.ogg,-23.5,-12.0,-30.5,3,sfx,
+registry,pit_wrench,pit,sfx,SFX,sfx,race,no,70,2,0.8,assets/audio/processed/gameplay/pit_wrench.ogg,-34.4,-13.0,-36.3,2,sfx,
+registry,pit_mount,pit,sfx,SFX,sfx,race,no,70,2,0.8,assets/audio/processed/gameplay/pit_mount.ogg,-35.4,-17.0,-37.3,2,sfx,
+registry,ambient_arena,environment,ambience,AMBIENCE,ambience,iron_chorus,yes,12,1,0.3,assets/audio/processed/gaf/ambient_arena.ogg,-28.8,-13.6,-39.3,1,ambience,
+registry,ambient_scrapyard,environment,ambience,AMBIENCE,ambience,metal_world_1,yes,12,1,0.3,assets/audio/processed/gaf/ambient_scrapyard.ogg,-29.7,-10.0,-40.1,1,ambience,
+registry,ambient_cathedral,environment,ambience,AMBIENCE,ambience,metal_world_1,yes,12,1,0.3,assets/audio/processed/gaf/ambient_cathedral.ogg,-28.8,-14.7,-39.2,1,ambience,
+registry,ambient_forge,environment,ambience,AMBIENCE,ambience,metal_world_1,yes,12,1,0.3,assets/audio/processed/gaf/ambient_forge.ogg,-29.3,-15.7,-39.8,1,ambience,
+registry,ambient_frostfire,environment,ambience,AMBIENCE,ambience,metal_world_1,yes,12,1,0.3,assets/audio/processed/gaf/ambient_frostfire.ogg,-37.3,-10.0,-47.8,1,ambience,
+registry,pit_wheel_off,pit,sfx,SFX,sfx,race,no,70,1,0.8,assets/audio/processed/gameplay/pit_wheel_off_r1.ogg;assets/audio/processed/gameplay/pit_wheel_off_r2.ogg;assets/audio/processed/gameplay/pit_wheel_off_r3.ogg,-25.6,-9.2,-27.6,3,sfx,
+registry,pit_wheel_laydown,pit,sfx,SFX,sfx,race,no,70,1,0.8,assets/audio/processed/gameplay/pit_wheel_laydown_r1.ogg;assets/audio/processed/gameplay/pit_wheel_laydown_r2.ogg;assets/audio/processed/gameplay/pit_wheel_laydown_r3.ogg,-30.0,-13.6,-31.9,3,sfx,
+registry,pit_wheel_fit,pit,sfx,SFX,sfx,race,no,70,1,0.8,assets/audio/processed/gameplay/pit_wheel_fit_r1.ogg;assets/audio/processed/gameplay/pit_wheel_fit_r2.ogg;assets/audio/processed/gameplay/pit_wheel_fit_r3.ogg,-31.0,-11.9,-32.9,3,sfx,
+registry,wall_stone_hit,collision,sfx,SFX,sfx,race,no,60,1,0.574,assets/audio/processed/kart/collision/wall_stone_hit_r1.ogg;assets/audio/processed/kart/collision/wall_stone_hit_r2.ogg;assets/audio/processed/kart/collision/wall_stone_hit_r3.ogg,-28.2,-11.6,-33.0,3,sfx,
+registry,wall_ice_hit,collision,sfx,SFX,sfx,race,no,60,1,0.574,assets/audio/processed/kart/collision/wall_ice_hit_r1.ogg;assets/audio/processed/kart/collision/wall_ice_hit_r2.ogg;assets/audio/processed/kart/collision/wall_ice_hit_r3.ogg,-26.0,-4.6,-30.8,3,sfx,
+registry,crowd_start_swell,crowd,ambience,AMBIENCE,sfx,race,no,20,1,0.6,assets/audio/processed/race/crowd_start_swell_r1.ogg;assets/audio/processed/race/crowd_start_swell_r2.ogg,-26.2,-12.0,-30.6,2,ambience,"Stimmenbudget sfx, Mischgruppe ambience (Jubel-Einzelklänge, S4-33)"
+registry,crowd_last_lap_swell,crowd,ambience,AMBIENCE,sfx,race,no,20,1,0.6,assets/audio/processed/race/crowd_last_lap_swell_r1.ogg;assets/audio/processed/race/crowd_last_lap_swell_r2.ogg,-30.6,-12.0,-35.1,2,ambience,"Stimmenbudget sfx, Mischgruppe ambience (Jubel-Einzelklänge, S4-33)"
+registry,crowd_finish_swell,crowd,ambience,AMBIENCE,sfx,race,no,20,1,0.6,assets/audio/processed/race/crowd_finish_swell_r1.ogg;assets/audio/processed/race/crowd_finish_swell_r3.ogg,-25.9,-12.0,-30.3,2,ambience,"Stimmenbudget sfx, Mischgruppe ambience (Jubel-Einzelklänge, S4-33)"
+registry,press_thud,environment,ambience,AMBIENCE,ambience,iron_chorus,no,65,1,0.34,assets/audio/processed/worlds/metal_world_1/press_thud.ogg,-33.8,-18.0,-43.2,1,ambience,
+registry,structure_creak,environment,ambience,AMBIENCE,ambience,iron_chorus,no,65,1,0.3,assets/audio/processed/worlds/metal_world_1/structure_creak.ogg,-37.1,-18.0,-47.6,1,ambience,
+registry,spark_zap,environment,ambience,AMBIENCE,ambience,iron_chorus,no,65,1,0.3,assets/audio/processed/worlds/metal_world_1/spark_zap.ogg,-35.1,-18.0,-45.6,1,ambience,
+registry,surface_kerb,tires,sfx,SFX,sfx,race,yes,70,2,0.32,assets/audio/processed/kart/drift/surface_kerb.ogg,-26.5,-18.0,-36.4,2,sfx,
+registry,crowd_podium_cheer,crowd,ambience,AMBIENCE,sfx,ui,no,60,1,0.8,assets/audio/processed/race/crowd_finish_swell_r1.ogg;assets/audio/processed/race/crowd_finish_swell_r3.ogg,-25.9,-12.0,-27.8,2,ambience,"Stimmenbudget sfx, Mischgruppe ambience (Jubel-Einzelklänge, S4-33)"
+music_cue,cathedral_of_ash_continuous,music,music,MUSIC,music,music_cathedral_of_ash,yes,,,,assets/audio/processed/music/gaf/w01_03_into_the_cathedral.ogg,,,,1,music,"Der Pegel des Cues kommt aus music_player.lua (Cue-Gain x Gewicht x Mix x Energie x Duck), nicht aus der Registry"
+music_cue,cathedral_of_ash_main,music,music,MUSIC,music,music_cathedral_of_ash,yes,,,,assets/audio/processed/music/gaf/w01_03_into_the_cathedral.ogg,,,,1,music,"Der Pegel des Cues kommt aus music_player.lua (Cue-Gain x Gewicht x Mix x Energie x Duck), nicht aus der Registry"
+music_cue,cathedral_of_ash_preview,music,music,MUSIC,music,music_cathedral_of_ash_preview,no,,,,assets/audio/processed/music/gaf/w01_03_into_the_cathedral.ogg,,,,1,music,"Der Pegel des Cues kommt aus music_player.lua (Cue-Gain x Gewicht x Mix x Energie x Duck), nicht aus der Registry"
+music_cue,frostfire_run_continuous,music,music,MUSIC,music,music_frostfire_run,yes,,,,assets/audio/processed/music/gaf/w01_05_frostfire_run.ogg,,,,1,music,"Der Pegel des Cues kommt aus music_player.lua (Cue-Gain x Gewicht x Mix x Energie x Duck), nicht aus der Registry"
+music_cue,frostfire_run_main,music,music,MUSIC,music,music_frostfire_run,yes,,,,assets/audio/processed/music/gaf/w01_05_frostfire_run.ogg,,,,1,music,"Der Pegel des Cues kommt aus music_player.lua (Cue-Gain x Gewicht x Mix x Energie x Duck), nicht aus der Registry"
+music_cue,frostfire_run_preview,music,music,MUSIC,music,music_frostfire_run_preview,no,,,,assets/audio/processed/music/gaf/w01_05_frostfire_run.ogg,,,,1,music,"Der Pegel des Cues kommt aus music_player.lua (Cue-Gain x Gewicht x Mix x Energie x Duck), nicht aus der Registry"
+music_cue,iron_chorus_continuous,music,music,MUSIC,music,music_iron_chorus,yes,,,,assets/audio/processed/music/gaf/w01_01_iron_chorus.ogg,,,,1,music,"Der Pegel des Cues kommt aus music_player.lua (Cue-Gain x Gewicht x Mix x Energie x Duck), nicht aus der Registry"
+music_cue,iron_chorus_main,music,music,MUSIC,music,music_iron_chorus,yes,,,,assets/audio/processed/music/gaf/w01_01_iron_chorus.ogg,,,,1,music,"Der Pegel des Cues kommt aus music_player.lua (Cue-Gain x Gewicht x Mix x Energie x Duck), nicht aus der Registry"
+music_cue,iron_chorus_preview,music,music,MUSIC,music,music_iron_chorus_preview,no,,,,assets/audio/processed/music/gaf/w01_01_iron_chorus.ogg,,,,1,music,"Der Pegel des Cues kommt aus music_player.lua (Cue-Gain x Gewicht x Mix x Energie x Duck), nicht aus der Registry"
+music_cue,machine_reign_continuous,music,music,MUSIC,music,music_machine_reign,yes,,,,assets/audio/processed/music/gaf/w01_04_thunderforge.ogg,,,,1,music,"Der Pegel des Cues kommt aus music_player.lua (Cue-Gain x Gewicht x Mix x Energie x Duck), nicht aus der Registry"
+music_cue,machine_reign_main,music,music,MUSIC,music,music_machine_reign,yes,,,,assets/audio/processed/music/gaf/w01_04_thunderforge.ogg,,,,1,music,"Der Pegel des Cues kommt aus music_player.lua (Cue-Gain x Gewicht x Mix x Energie x Duck), nicht aus der Registry"
+music_cue,machine_reign_preview,music,music,MUSIC,music,music_machine_reign_preview,no,,,,assets/audio/processed/music/gaf/w01_04_thunderforge.ogg,,,,1,music,"Der Pegel des Cues kommt aus music_player.lua (Cue-Gain x Gewicht x Mix x Energie x Duck), nicht aus der Registry"
+music_cue,menu_continuous,music,music,MUSIC,music,music_menu,no,,,,assets/audio/processed/music/gaf/global_main_menu.ogg,,,,1,music,"Der Pegel des Cues kommt aus music_player.lua (Cue-Gain x Gewicht x Mix x Energie x Duck), nicht aus der Registry"
+music_cue,menu_main,music,music,MUSIC,music,music_menu,yes,,,,assets/audio/processed/music/gaf/global_main_menu.ogg,,,,1,music,"Der Pegel des Cues kommt aus music_player.lua (Cue-Gain x Gewicht x Mix x Energie x Duck), nicht aus der Registry"
+music_cue,razorline_riot_continuous,music,music,MUSIC,music,music_razorline_riot,yes,,,,assets/audio/processed/music/gaf/w01_02_razorline_riot.ogg,,,,1,music,"Der Pegel des Cues kommt aus music_player.lua (Cue-Gain x Gewicht x Mix x Energie x Duck), nicht aus der Registry"
+music_cue,razorline_riot_main,music,music,MUSIC,music,music_razorline_riot,yes,,,,assets/audio/processed/music/gaf/w01_02_razorline_riot.ogg,,,,1,music,"Der Pegel des Cues kommt aus music_player.lua (Cue-Gain x Gewicht x Mix x Energie x Duck), nicht aus der Registry"
+music_cue,razorline_riot_preview,music,music,MUSIC,music,music_razorline_riot_preview,no,,,,assets/audio/processed/music/gaf/w01_02_razorline_riot.ogg,,,,1,music,"Der Pegel des Cues kommt aus music_player.lua (Cue-Gain x Gewicht x Mix x Energie x Duck), nicht aus der Registry"
+music_cue,results_continuous,music,music,MUSIC,music,music_results,no,,,,assets/audio/processed/music/gaf/global_results.ogg,,,,1,music,"Der Pegel des Cues kommt aus music_player.lua (Cue-Gain x Gewicht x Mix x Energie x Duck), nicht aus der Registry"
+music_cue,results_main,music,music,MUSIC,music,music_results,yes,,,,assets/audio/processed/music/gaf/global_results.ogg,,,,1,music,"Der Pegel des Cues kommt aus music_player.lua (Cue-Gain x Gewicht x Mix x Energie x Duck), nicht aus der Registry"
+music_cue,global_garage,music,music,MUSIC,music,music_global_garage,yes,,,,assets/audio/processed/music/gaf/global_garage.ogg,,,,1,music,"Der Pegel des Cues kommt aus music_player.lua (Cue-Gain x Gewicht x Mix x Energie x Duck), nicht aus der Registry"
+music_cue,global_championship,music,music,MUSIC,music,music_global_championship,yes,,,,assets/audio/processed/music/gaf/global_championship.ogg,,,,1,music,"Der Pegel des Cues kommt aus music_player.lua (Cue-Gain x Gewicht x Mix x Energie x Duck), nicht aus der Registry"
+music_cue,global_podium,music,music,MUSIC,music,music_global_podium,no,,,,assets/audio/processed/music/gaf/global_podium.ogg,,,,1,music,"Der Pegel des Cues kommt aus music_player.lua (Cue-Gain x Gewicht x Mix x Energie x Duck), nicht aus der Registry"
+music_cue,global_champion,music,music,MUSIC,music,music_global_champion,no,,,,assets/audio/processed/music/gaf/global_champion.ogg,,,,1,music,"Der Pegel des Cues kommt aus music_player.lua (Cue-Gain x Gewicht x Mix x Energie x Duck), nicht aus der Registry"
+music_cue,global_riff_rewind,music,music,MUSIC,music,music_global_riff_rewind,yes,,,,assets/audio/processed/music/gaf/global_riff_rewind.ogg,,,,1,music,"Der Pegel des Cues kommt aus music_player.lua (Cue-Gain x Gewicht x Mix x Energie x Duck), nicht aus der Registry"
+music_cue,frostfire_run_final_lap,music,music,MUSIC,music,music_frostfire_run_final_lap,no,,,,assets/audio/processed/music/gaf/w01_05_frostfire_run_final_lap_v1.ogg,,,,1,music,"Der Pegel des Cues kommt aus music_player.lua (Cue-Gain x Gewicht x Mix x Energie x Duck), nicht aus der Registry"
+music_cue,new_record_sting,music,music,MUSIC,music,music_new_record_sting,no,,,,assets/audio/processed/music/gaf/w01_sting_new_record_v1.ogg,,,,1,music,"Der Pegel des Cues kommt aus music_player.lua (Cue-Gain x Gewicht x Mix x Energie x Duck), nicht aus der Registry"
+music_cue,reward_unlock_sting,music,music,MUSIC,music,music_reward_unlock_sting,no,,,,assets/audio/processed/music/gaf/w01_sting_reward_unlock_v1.ogg,,,,1,music,"Der Pegel des Cues kommt aus music_player.lua (Cue-Gain x Gewicht x Mix x Energie x Duck), nicht aus der Registry"
+music_cue,razorline_riot_final_lap,music,music,MUSIC,music,music_razorline_riot_final_lap,no,,,,assets/audio/processed/music/gaf/w01_02_razorline_riot_final_lap_v1.ogg,,,,1,music,"Der Pegel des Cues kommt aus music_player.lua (Cue-Gain x Gewicht x Mix x Energie x Duck), nicht aus der Registry"
+music_cue,cathedral_of_ash_final_lap,music,music,MUSIC,music,music_cathedral_of_ash_final_lap,no,,,,assets/audio/processed/music/gaf/w01_03_cathedral_of_ash_final_lap_v1.ogg,,,,1,music,"Der Pegel des Cues kommt aus music_player.lua (Cue-Gain x Gewicht x Mix x Energie x Duck), nicht aus der Registry"
+music_cue,victory_sting,music,music,MUSIC,music,music_victory_sting,no,,,,assets/audio/processed/music/gaf/w01_sting_victory_v1.ogg,,,,1,music,"Der Pegel des Cues kommt aus music_player.lua (Cue-Gain x Gewicht x Mix x Energie x Duck), nicht aus der Registry"
+music_cue,machine_reign_final_lap,music,music,MUSIC,music,music_machine_reign_final_lap,no,,,,assets/audio/processed/music/gaf/w01_04_machine_reign_final_lap_v1.ogg,,,,1,music,"Der Pegel des Cues kommt aus music_player.lua (Cue-Gain x Gewicht x Mix x Energie x Duck), nicht aus der Registry"
+music_cue,iron_chorus_final_lap,music,music,MUSIC,music,music_iron_chorus_final_lap,no,,,,assets/audio/processed/music/gaf/w01_01_iron_chorus_final_lap_v1.ogg,,,,1,music,"Der Pegel des Cues kommt aus music_player.lua (Cue-Gain x Gewicht x Mix x Energie x Duck), nicht aus der Registry"
+music_cue,machine_reign_final_lap_v2,music,music,MUSIC,music,music_machine_reign_final_lap_v2,no,,,,assets/audio/processed/music/gaf/w01_04_machine_reign_final_lap_v2.ogg,,,,1,music,"Der Pegel des Cues kommt aus music_player.lua (Cue-Gain x Gewicht x Mix x Energie x Duck), nicht aus der Registry"
+component,game/ui/common/pulse.sound,music,music,MUSIC,music,,no,,,,assets/processed/ui/menu-pulse.ogg,,,,1,music,"Menüpuls (Titel, Pausenvorschau der Musiklautstärke): Gruppe music, damit der Music-Regler ihn trägt"
+component,game/ui/common/cue.sound,cues,sfx,SFX,sfx,,no,,,,assets/processed/ui/menu-cue.ogg,,,,1,sfx,"Vorschau des SFX-Reglers (pause_flow.lua `#cue`): bewusst in der Gruppe sfx, damit der Regler hörbar ist, den er vorführt"
+component,game/main/music.sound,music,music,MUSIC,music,,no,,,,assets/processed/iron-chorus.ogg,,,,1,music,Prüfmusik des Entwicklers (`racing.test_music`): nur in Entwicklungsläufen

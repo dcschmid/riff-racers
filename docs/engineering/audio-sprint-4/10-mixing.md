@@ -235,3 +235,40 @@ Stand 2026-11-27. Die Herleitung, die Zahlen der Entprellung und die Messungen i
 ### 11.3 Messbedingungen
 
 Defold 1.14.1 (Debug-Engine), Vulkan auf der Radeon 890M, 1280 × 720, Bildschirm entsperrt, `racing.audio_music_only=1` (die Aufnahme **ist** der Soundtrack: OpenAL Soft `wave`, nichts erreicht die Lautsprecher), K-gewichtet nach BS.1770, ungegatet, Fenster 400 ms alle 100 ms; ein Paar = dasselbe Skript `racing.music_script` einmal mit `racing.music_chase=off` (A) und einmal ohne (B), dieselbe Musik vom selben Start; die Differenz B − A, auf die ersten 25 s ausgerichtet, ist der Gain, den die Engine angewandt hat. Die Zahlen: `09-adaptive-music.md` §12.5.
+
+## 12. S4-33 — Gruppen, Routing und Pegelhierarchie (die Mischsicht)
+
+Stand 2026-11-27. Die Herleitung, die Karte aller 134 Laufzeit-Klänge, der Vertrag der Gruppensteuerung und die Nachweise stehen in `audio-bus-map.md`; hier steht, **wo** der Pegel eines Klangs entsteht und wie die Ebenen zusammenhängen.
+
+**Drei Ebenen, drei Besitzer.** (1) **Gruppen** (`master`, `music`, `sfx`, `ambience`, `ui`): die fünf Regler der Einstellungen, der Ort der Spieler-Einstellung; Standard überall 1. (2) **Stimmen**: Registry-Gain, Streuung, Aufrufpegel und die Dynamik der Module (Gas, Abstand, Rauch, Zone, Duck, Duell-Mix, Energie): der Ort, an dem das Spiel mischt; S4-15, S4-30 und S4-34 arbeiten hier. (3) **Busse** (`engines`, `tires`, `collision`, `kart`, `pit`, `cues`, `crowd`, `environment`, `ui`, `music`): **Namen** der Familien in der Registry (`bus`); der Bus bestimmt die Gruppe, er hat keinen Pegel und keinen Zustand.
+Es gibt **keine neue native Gruppe** (Defold-Gruppen sind flach; kein Verbraucher braucht eine; `audio-bus-map.md` §3).
+
+**Was sich im Mix ändert:** bei Standardwerten **nichts**. Die vier Jubel-Einzelklänge (Start, letzte Runde, Ziel, Podium) klingen in `ambience` statt `sfx`, wie der Regler AMBIENCE („crowd sounds“) es sagt; ihr Stimmenbudget bleibt `sfx`. Die Grenzen der Kategorien (20 / 11 / 3 / 3, Summe 33, §3) sind unverändert.
+
+**Pegel je Bus im Rennen** (Iron Chorus, zwölf Fahrer, 130 s, je ein Lauf mit nur diesem Bus; Messbedingungen `audio-bus-map.md` §6.3):
+
+| Bus | Gruppe | mittlere Lautheit (LUFS) | lauteste 3 s (LUFS) | lauteste 0,4 s (LUFS) | Spitze (dBFS) | Anteil an der Energie der Summe | gegen den Soundtrack (dB) |
+|---|---|---:|---:|---:|---:|---:|---:|
+| `music` | `music` | −23,2 | −21,8 | −20,4 | −8,2 | 78,8 % | 0 |
+| `engines` | `sfx` | −32,5 | −30,7 | −29,1 | −21,5 | 9,3 % | −9,3 |
+| `tires` | `sfx` | −34,9 | −27,5 | −26,0 | −18,0 | 5,3 % | −11,7 |
+| `collision` | `sfx` | −63,4 | −47,2 | −38,6 | −21,6 | 0,0 % | −40,2 |
+| `kart` | `sfx` | −35,8 | −30,0 | −26,0 | −15,7 | 4,3 % | −12,6 |
+| `cues` | `sfx` | −45,7 | −36,2 | −27,6 | −18,9 | 0,4 % | −22,5 |
+| `crowd` | `ambience` | −42,2 | −36,1 | −33,7 | −26,7 | 1,0 % | −19,0 |
+| `environment` | `ambience` | −43,0 | −37,7 | −36,1 | −25,3 | 0,8 % | −19,8 |
+| **alles zusammen** (ein Lauf) | | **−22,1** | −20,7 | −19,2 | −7,3 | | |
+
+Gelesen (Zahlen aus **einem** Rennen, kein Hörurteil):
+
+* Der **Soundtrack** liegt bei −23,2 LUFS und trägt 78,8 % der Energie der Summe; alle Effekt-Busse zusammen tragen 21,2 %. Der lauteste Effekt-Bus ist `engines` mit −32,5 LUFS (−9,3 dB gegen die Musik), der leiseste `collision` mit −63,4 LUFS (−40,2 dB).
+* Reihenfolge nach **mittlerer** Lautheit: `music` (−23,2) > `engines` (−32,5) > `tires` (−34,9) > `kart` (−35,8) > `crowd` (−42,2) > `environment` (−43,0) > `cues` (−45,7) > `collision` (−63,4).
+* Reihenfolge nach der **lautesten 0,4 s**: `music` (−20,4) > `kart` (−26,0) > `tires` (−26,0) > `cues` (−27,6) > `engines` (−29,1) > `crowd` (−33,7) > `environment` (−36,1) > `collision` (−38,6). Ereignis-Busse (`cues`, `collision`, `kart`, `tires`) sind im Mittel leise und in ihren Spitzen deutlich lauter: ihr Mittel sagt wenig über ihre Wirkung.
+* **Reifen gegen Motor:** im Mittel liegen die Reifen 11,7 dB unter der Musik, der Motor 9,3 dB; in der lautesten 3 s liegen die Reifen bei −27,5 LUFS, der Motor bei −30,7 LUFS (**Reifen 3,2 dB lauter als der Motor**). Das ist der offene Punkt aus `06-tires-and-physics-sfx.md` §17.6 („das Quietschen bleibt auf seinem Sprint-3-Pegel“) in Zahlen; ob es so klingen soll, ist Hörsache.
+* **Kollision:** in diesen 125 s ist der Bus im Mittel praktisch still (−63,4 LUFS), seine lauteste 0,4 s liegt bei −38,6 LUFS, **18,2 dB unter der lautesten 0,4 s der Musik** und 9,5 dB unter der des Motors; der Rennstart des KI-Feldes hat wenig Kontakt. Aussagen über die Wirkung eines Aufpralls braucht ein Lauf mit Kontakt (S4-19 hat die Pegel der Klassen gegeneinander abgestimmt, `contact`-Probe).
+* Die **Summe** der Solo-Läufe (−22,2 LUFS) und der Lauf mit allem (−22,1 LUFS) liegen 0,1 dB auseinander: die Busse addieren sich als Energie (unkorreliert); ein Lauf mit nur einem Bus gibt anderen Stimmen keine Plätze, Rennverlauf und Stimmenvergabe sind nicht Bild für Bild gleich.
+* **Wiederholungen:** bei `music` und `crowd` schloss der erste Versuch nach 601 s nicht ab (das Spielfenster erreichte das Ende des Benchmarks nicht; Ursache nicht untersucht; derselbe Hänger traf den ersten Versuch von AB-07, §7.3); beide wurden einmal wiederholt und liefen durch. Die Zahlen sind aus den abgeschlossenen Läufen.
+
+Der statische Pegel der Klänge innerhalb eines Busses (Datei + Registry-Gain) steht in `audio-bus-map.csv` (Spalte `level_db`). **Dieses Paket stellt keinen Pegel um**: die Reihenfolge ist gemessen, ob sie so klingen soll, entscheidet die Hörprobe des Inhabers; **S4-34** (dynamische Prioritäten, Peak-Schutz) setzt auf diesen Zahlen auf.
+
+**Vorbedingung für S4-34 / S4-35:** die Gruppensteuerung ist verlässlich (Stresstest: 3 117 188 Prüfungen gegen ein Modell, 39 Phasen in der echten Engine: −6,02 dB je Halbierung, Master multipliziert, Reset und Sturm ohne Rest). Ein Regler je Bus wäre eine Zeile in `tools/audio_pipeline/buses.py`; die Entscheidung liegt bei S4-35.
