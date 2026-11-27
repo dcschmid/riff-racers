@@ -700,3 +700,14 @@ done
 ```
 
 Die Aufnahmen brauchen einen **entsperrten** Bildschirm (`capture` verweigert sonst mit `BLOCKED`). **Rollback:** den Commit zurücknehmen. Nur der Mix, ohne die Werkzeuge: `git checkout <Basis> -- game/core/audio/music.lua game/core/audio/music_player.lua` und `game/core/audio/chase_mix.lua` löschen (die Musik klingt dann im Duell wieder wie vor S4-30: unverändert); **ohne Neubau** für einen Vergleich: `racing.music_chase=off` (nur Debug-Builds). Kein Spielstand, keine Asset- und keine Konfigurationsdatei und kein `game.project` sind berührt.
+
+## 13. S4-31 — Finish, Podium und Meisterschaftsabschluss
+
+Stand 2026-11-27. Die Tabelle aller Ereignisse (jedes mit Quelle, sichtbarem Moment, Überspringen, Wiederholung und Neustart), die Befunde F-21 bis F-28, die Messungen und der Rollback stehen in **`presentation-audio-events.md`**; hier nur, was den Koordinator betrifft:
+
+* **Stinger** (`music.lua` `sting`): drei Regeln, geprüft in `tests/music_presentation.lua` — **ein Stinger zugleich** (`STING_LATE` = 2 s, Priorität `victory` > `reward_unlock` > `new_record`), **einmal je Ergebnis** (`sting_ledger`, Schlüssel `Kennung:Name`, geleert mit einem neuen Rennen), **nur** in der Ergebnismusik und in den Szenen `podium` und `champion` (vorher nur `results`, F-21). `player.release_sting`: ein Stinger, dessen Kontext endet, blendet in `STING_OUT` = 0,25 s aus (vorher `stop`, F-26).
+* **Szenen:** `music_scene.defers("CHAMPIONSHIP_CEREMONY")`: der Wechsel in das Finale startet keine Musik (F-28); die Anzeige sagt `champion` oder `podium`.
+* **Plan** (`music_state.lua`): unverändert. Der Plan ist im 3D-Finish schon `OUT` (die Szene `podium` des Menüs hat übernommen): die Stinger hängen **nicht** am Plan, sondern an den Momenten der Anzeigen.
+* **Entwickler:** `racing.music_script` kennt `results`, `victory`, `record`, `unlock`, `podium`, `champion`, `rewind`, `menu`, `newrace` und die Uhr `t` (Sekunden seit der Flagge); Zeilen `MUSIC_CUE` und `MUSIC_STING` (`racing.audio_state=1`).
+
+Status **PARTIAL** (nichts gehört, der Jubel im Podium nicht gebaut); Details, Zahlen, Risiken: `presentation-audio-events.md`.
