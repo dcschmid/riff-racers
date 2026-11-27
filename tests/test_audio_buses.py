@@ -154,7 +154,7 @@ class Wiring(unittest.TestCase):
         self.assertIn('category=="master" and not M.focused and 0 or M.volumes[category]))', SERVICE)
 
     def test_the_solo_switch_is_development_only_and_does_nothing_without_it(self):
-        self.assertIn('if M.solo and not M.solo[def.bus or def.category] then h.base_gain=0 end', SERVICE)
+        self.assertIn('if M.solo and not M.solo[def.bus or def.category] and not options.solo_exempt then h.base_gain=0 end', SERVICE)    # S4-35: the probe of the options plays its own voices (solo_exempt), nothing else does
         self.assertNotIn('M.solo=', SERVICE)
         index = SESSION.index('dev_config("racing.audio_solo"')
         self.assertIn('if result.record then', SESSION[index - 300:index])         # only with the recorder switch (racing.audio_state=1), like every other development switch of the module

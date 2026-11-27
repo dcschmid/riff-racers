@@ -45,8 +45,10 @@ end
 function M.new() return {db=0,holder=nil,owner=nil} end
 
 -- one step of `dt` seconds; returns the gain in dB (0 = untouched, never above 0)
-function M.step(s,active,dt)
+-- `scale` (S4-35, the player's REDUCED DYNAMICS): the depth of every cause but the pit stop's is multiplied by it (1 = as designed); the pit stop keeps its depth, it is what makes the pit tools heard.
+function M.step(s,active,dt,scale)
     local target,owner=M.resolve(active)
+    if scale and scale~=1 and owner and owner~="pit" then target=target*scale end
     s.owner=owner
     local d=target-s.db
     if d==0 or dt<=0 then

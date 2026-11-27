@@ -23,13 +23,16 @@ function M.new()
     local contacts=contact_mode~="0" and contact_mode~="" and require("game.main.contact_probe").new(contact_mode) or nil
     -- racing.group_probe=1 (development, S4-33): the mixer groups' protocol in the real engine (game/main/group_probe.lua, tools/audio_pipeline/group_protocol.py)
     local groups=require("game.core.build_info").dev_config("racing.group_probe","0")=="1" and require("game.main.group_probe").new() or nil
-    return {time=0,next=1,voice=voice,field=field,contacts=contacts,groups=groups}
+    -- racing.access_probe=1 (development, S4-35): the player's audio options in the real engine (game/main/access_probe.lua, tools/audio_pipeline/access_protocol.py)
+    local access=require("game.core.build_info").dev_config("racing.access_probe","0")=="1" and require("game.main.access_probe").new() or nil
+    return {time=0,next=1,voice=voice,field=field,contacts=contacts,groups=groups,access=access}
 end
 function M.step(self,session,dt,state)
     if self.voice then return require("game.main.voice_probe").step(self.voice,session,dt,state) end
     if self.field then return require("game.main.field_probe").step(self.field,session,dt,state) end
     if self.contacts then return require("game.main.contact_probe").step(self.contacts,session,dt,state) end
     if self.groups then return require("game.main.group_probe").step(self.groups,session,dt,state) end
+    if self.access then return require("game.main.access_probe").step(self.access,session,dt,state) end
     self.time=self.time+dt
     local k=session.karts[1];local t=self.time
     if not self.grid then

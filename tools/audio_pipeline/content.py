@@ -14,6 +14,8 @@ def artifacts(root=ROOT):
     manifest=json.loads((root/'assets/audio/processed/manifest.json').read_text())
     for id,s in sounds.items():
         s['duration']=max(manifest[a.lstrip('/')]['duration'] for a in s.get('variants',[s['asset']]))
+        # S4-35: the STATIC PEAK of the sound in dBFS (the loudest variant's file peak plus the registry gain, before any dynamic gain): what the reduced-dynamics option (game/core/audio/access.lua) measures an accent against
+        s['peak']=round(max(manifest[a.lstrip('/')]['peak_db'] for a in s.get('variants',[s['asset']]))+20*math.log10(s['gain']),2)
         # S4-33: the mixer group follows the bus (buses.py); a registry without buses (a test's) keeps its category as the group
         s['group']=buses.group_of(s['bus']) if s.get('bus') in buses.BUSES else s['category']
         s['components']=[];banks.setdefault(s['bank'],{})

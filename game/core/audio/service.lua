@@ -1,6 +1,7 @@
 -- Shared native voices and category settings; soundtrack transitions live in music.lua.
 local registry=require "game.content.audio.sounds"
 local voices=require "game.core.audio.voices"
+local access=require "game.core.audio.access"          -- (S4-35) the player's audio options: a factor per voice, a width for every pan; all 1 without the options
 local M={volumes={master=1,sfx=1,ambience=1,ui=1,music=1},hooks={},queue={},voices=voices,focused=true}
 function M.focus_gain(on)
     M.focused=on;sound.set_group_gain(hash("master"),on and M.volumes.master or 0)
@@ -12,10 +13,12 @@ local function valid(h) return h and voices.active[h.serial]==h end
 -- two functions (an older engine, a test double) the component properties are used, as before.
 local function per_voice() return type(sound.set_gain)=="function" and type(sound.set_pan)=="function" end
 local function voice_gain(h)
-    if per_voice() and type(h.play_id)=="number" then sound.set_gain(h.url,h.base_gain*h.gain,{play_id=h.play_id})
-    else go.set(h.url,"gain",h.base_gain*h.gain) end
+    local g=h.base_gain*h.gain*(h.access or 1)
+    if per_voice() and type(h.play_id)=="number" then sound.set_gain(h.url,g,{play_id=h.play_id})
+    else go.set(h.url,"gain",g) end
 end
 local function voice_pan(h,pan)
+    h.pan_req=pan;pan=pan*access.state.width          -- (S4-35) the pan the caller asked for is kept: a change of the stereo width re-applies it
     if per_voice() and type(h.play_id)=="number" then sound.set_pan(h.url,pan,{play_id=h.play_id})
     else go.set(h.url,"pan",pan) end
 end
@@ -74,12 +77,13 @@ local function play(id,owner,options,loop)
     if not h or existing then return h end
     local r=voices.random()
     h.base_gain=def.gain*(def.gain_min+(def.gain_max-def.gain_min)*r)
-    if M.solo and not M.solo[def.bus or def.category] then h.base_gain=0 end          -- (S4-33, development only: racing.audio_solo) the voice runs as ever, the mix of the recording is the named buses alone
+    if M.solo and not M.solo[def.bus or def.category] and not options.solo_exempt then h.base_gain=0 end          -- (S4-33, development only: racing.audio_solo) the voice runs as ever, the mix of the recording is the named buses alone (S4-35: and the voices a probe starts with `solo_exempt`)
     h.gain=clamp(options.gain or 1,0,2)
     h.pitch=clamp(options.pitch or def.pitch_min+(def.pitch_max-def.pitch_min)*r,.5,2.5)
+    h.access=access.voice_factor(def);h.pan_req=options.pan or 0          -- (S4-35)
     local controlled=loop or def.category=="music"
     -- `options.start_time` (S4-29, seconds into the file; the engine's own `start_time` of sound.play): a cue that is entered after its own intro (music.json `final_lap_entry`)
-    local props={gain=controlled and 1 or h.base_gain*h.gain,pan=controlled and 0 or options.pan or 0,speed=controlled and 1 or h.pitch}
+    local props={gain=controlled and 1 or h.base_gain*h.gain*h.access,pan=controlled and 0 or (options.pan or 0)*access.state.width,speed=controlled and 1 or h.pitch}
     if options.start_time and options.start_time>0 then props.start_time=options.start_time end
     local started,play_id=pcall(sound.play,h.url,props,function(_,_,message) finished(h,message) end)
     if not started or type(play_id)~="number" then            -- no id, no voice to address: nothing is registered
@@ -150,8 +154,26 @@ function M.pause_bank(bank,paused)
     for _,h in pairs(voices.active) do if h.bank==bank then sound.pause(h.url,paused);h.paused=paused end end
 end
 function M.schedule(id,delay,options) M.queue[#M.queue+1]={id=id,time=voices.time+delay,options=options} end
+-- (S4-35) the options of the player moved (they are blended, so this runs for a few frames after a change): every live voice gets its factor and its pan again
+local function refresh_access()
+    local width=access.state.width
+    for _,h in pairs(voices.active) do
+        local def=registry[h.id]
+        if def and type(h.play_id)=="number" then
+            local factor=access.voice_factor(def)
+            if factor~=(h.access or 1) then h.access=factor;voice_gain(h) end
+            if width~=M.width_seen and (h.pan_req or 0)~=0 then voice_pan(h,h.pan_req) end
+        end
+    end
+    M.width_seen=width
+end
+-- the stable API of the options (docs/engineering/audio-sprint-4/sprint2-audio-settings-handoff.md): a trim for one bus, live and blended; 1 or nil = untouched
+function M.set_bus_trim(bus,value) access.set_trim(bus,value) end
+M.access=access
 function M.update(dt)
     voices.update(dt)
+    access.update(dt)
+    if access.version~=M.access_seen then M.access_seen=access.version;refresh_access() end
     for i=#M.queue,1,-1 do
         local q=M.queue[i]
         if q.time<=voices.time then M.play_ui(q.id,q.options);table.remove(M.queue,i) end

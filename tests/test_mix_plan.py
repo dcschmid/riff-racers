@@ -87,7 +87,7 @@ class Table(unittest.TestCase):
 class Wiring(unittest.TestCase):
     def test_the_coordinator_uses_the_plan(self):
         self.assertIn('local mix_plan=require "game.core.audio.mix_plan"', MUSIC)
-        self.assertIn('mix_plan.step(M.mix_state,M.mix_active,dt)', MUSIC)
+        self.assertIn('mix_plan.step(M.mix_state,M.mix_active,dt,access.duck_scale())', MUSIC)       # S4-35: the player's reduced dynamics scales the depth (1 without it)
         self.assertIn('mix_plan.lifetime("telegraph",seconds)', MUSIC)
 
     def test_the_hazard_warning_names_its_cause(self):

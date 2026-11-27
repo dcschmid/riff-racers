@@ -6,6 +6,7 @@ local scene_audio=require "game.core.audio.music_scene"
 local states=require "game.core.audio.music_state"
 local chase_mix=require "game.core.audio.chase_mix"
 local mix_plan=require "game.core.audio.mix_plan"
+local access=require "game.core.audio.access"          -- (S4-35) the player's REDUCED DYNAMICS scales the depth of the ducks, the duel mix and the energy swell
 local M={}
 local function cue(id) return registry.cues[id] end
 -- S4-28: the music state plan (music_state.lua) lives HERE: this module runs on the wall clock, in the shell, for the whole life of the app, so the plan keeps going when the shell has paused the race (the results are
@@ -201,7 +202,7 @@ function M.update(dt)
     else
         M.mix_state=M.mix_state or mix_plan.new()
         M.mix_active=mix_plan.causes(M.duck_time,M.telegraph_time,M.ducks,M.mix_active)
-        M.state.duck=mix_plan.gain(mix_plan.step(M.mix_state,M.mix_active,dt))
+        M.state.duck=mix_plan.gain(mix_plan.step(M.mix_state,M.mix_active,dt,access.duck_scale()))
     end
     -- dev recorder (S4-34): the gain factors of the soundtrack (dB: event/pit duck, duel mix, energy, sting duck, and what they make together), twice a second, in the same clock as the other lines
     if M.recording then
@@ -215,7 +216,7 @@ function M.update(dt)
     end
     local prefs=require "game.core.preferences.runtime"
     local db=prefs.get("audio.dynamic_music") and math.max(M.final_energy or 0,M.amplify and 1 or next(M.groove or {}) and .5 or 0) or 0
-    M.state.energy=M.state.energy+(10^(db/20)-M.state.energy)*(1-math.exp(-dt/.4))
+    M.state.energy=M.state.energy+(10^(db*access.energy_scale()/20)-M.state.energy)*(1-math.exp(-dt/.4))
     M.state.mix=(M.muted or (scene_audio.menu_setting(M.mode,M.menu_scene) and not prefs.get("audio.menu_music"))) and 0 or 1
     local current=M.state.current
     if M.preview then
@@ -396,7 +397,7 @@ function M.chase_step(input,dt)
     if not state or state.paused then return end
     local target=0
     -- the plan is the one source (a Rewind playback, a menu, no race at all: its state is OUT and has no target); the soundtrack's own mode keeps a late CHASE out of the results music
-    if (M.mode=="race" or M.mode=="final") and M.plan and not chase_off() then target=chase_mix.target(M.plan.name,M.plan.chase) end
+    if (M.mode=="race" or M.mode=="final") and M.plan and not chase_off() then target=chase_mix.target(M.plan.name,M.plan.chase)*access.duck_scale() end
     local was=state.chase_db
     state.chase_db=chase_mix.step(state.chase_db,target,dt)
     state.chase=chase_mix.gain(state.chase_db)
