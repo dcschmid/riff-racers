@@ -43,23 +43,23 @@ CEILING_DB = -1.0                                 # a decoded Vorbis file must k
 
 # piece (S4-07) -> the sound id the game registry will carry and how the voice allocator plays it
 MOMENTS = {
-    'pit-wheel-off': dict(sound='pit_wheel_off', folder='gameplay', gain=0.8, positional=True, max_voices=1, priority=70, cooldown=0.05, pack='pit', target='S4-20: pit.lua, wheels coming off the hubs (service 0.28 to 0.50)', gap='GM-PIT-05'),
-    'pit-wheel-laydown': dict(sound='pit_wheel_laydown', folder='gameplay', gain=0.8, positional=True, max_voices=1, priority=70, cooldown=0.05, pack='pit', target='S4-20: pit.lua, wheels laid down (service 0.28 to 0.50)', gap='GM-PIT-05'),
-    'pit-wheel-fit': dict(sound='pit_wheel_fit', folder='gameplay', gain=0.8, positional=True, max_voices=1, priority=70, cooldown=0.05, pack='pit', target='S4-20: pit.lua, wheels fitted (service from 0.56)', gap='GM-PIT-06'),
-    'con-stone-impact': dict(sound='wall_stone_hit', folder='kart/collision', gain=0.574, positional=False, max_voices=1, priority=60, cooldown=0.25, pack='contact', target='S4-19: collision on a stone wall material', gap='GM-CON-04'),
-    'con-ice-impact': dict(sound='wall_ice_hit', folder='kart/collision', gain=0.574, positional=False, max_voices=1, priority=60, cooldown=0.25, pack='contact', target='S4-19: collision on an ice wall material', gap='GM-CON-04'),
+    'pit-wheel-off': dict(bus='pit', sound='pit_wheel_off', folder='gameplay', gain=0.8, positional=True, max_voices=1, priority=70, cooldown=0.05, pack='pit', target='S4-20: pit.lua, wheels coming off the hubs (service 0.28 to 0.50)', gap='GM-PIT-05'),
+    'pit-wheel-laydown': dict(bus='pit', sound='pit_wheel_laydown', folder='gameplay', gain=0.8, positional=True, max_voices=1, priority=70, cooldown=0.05, pack='pit', target='S4-20: pit.lua, wheels laid down (service 0.28 to 0.50)', gap='GM-PIT-05'),
+    'pit-wheel-fit': dict(bus='pit', sound='pit_wheel_fit', folder='gameplay', gain=0.8, positional=True, max_voices=1, priority=70, cooldown=0.05, pack='pit', target='S4-20: pit.lua, wheels fitted (service from 0.56)', gap='GM-PIT-06'),
+    'con-stone-impact': dict(bus='collision', sound='wall_stone_hit', folder='kart/collision', gain=0.574, positional=False, max_voices=1, priority=60, cooldown=0.25, pack='contact', target='S4-19: collision on a stone wall material', gap='GM-CON-04'),
+    'con-ice-impact': dict(bus='collision', sound='wall_ice_hit', folder='kart/collision', gain=0.574, positional=False, max_voices=1, priority=60, cooldown=0.25, pack='contact', target='S4-19: collision on an ice wall material', gap='GM-CON-04'),
     # A-19 (2026-11-25): the pit limiter. READY BUT EMPTY: both pieces have candidates and no heard cut, so `apply_sfx` writes nothing for them (see `heard` in `apply_sfx`) until the owner's listening result is in the ledger
-    'pit-limiter-on': dict(sound='pit_limiter_on', folder='gameplay', gain=0.8, positional=False, max_voices=1, priority=70, cooldown=0.5, pack='pit', target='A-19: pit.lua, the player kart engages the lane limit (first limited state, PIT_SPEED_LIMITED)', gap='GM-PIT-02'),
-    'pit-limiter-off': dict(sound='pit_limiter_off', folder='gameplay', gain=0.8, positional=False, max_voices=1, priority=70, cooldown=0.5, pack='pit', target='A-19: pit.lua, the player kart is released from the lane limit (PIT_MERGE)', gap='GM-PIT-10'),
+    'pit-limiter-on': dict(bus='pit', sound='pit_limiter_on', folder='gameplay', gain=0.8, positional=False, max_voices=1, priority=70, cooldown=0.5, pack='pit', target='A-19: pit.lua, the player kart engages the lane limit (first limited state, PIT_SPEED_LIMITED)', gap='GM-PIT-02'),
+    'pit-limiter-off': dict(bus='pit', sound='pit_limiter_off', folder='gameplay', gain=0.8, positional=False, max_voices=1, priority=70, cooldown=0.5, pack='pit', target='A-19: pit.lua, the player kart is released from the lane limit (PIT_MERGE)', gap='GM-PIT-10'),
     # S4-23 follow-up (2026-11-25): the strike of the riot pyro of Razorline Riot, READY BUT EMPTY like the limiter. An ambience one-shot of the bank metal_world_1 (like mw_spark_zap and mw_press_thud),
     # played by ambience.lua through the profile key `cue_overrides` (razorline_riot.json): the moment a heard cut is registered here the strike changes from the steam hiss to this sound.
-    'pyro-strike': dict(sound='mw_flame_burst', stem='flame_burst', folder='worlds/metal_world_1', bank='metal_world_1', category='ambience', pitch=(0.98, 1.02), gain_jitter=(0.96, 1.0), gain=0.3, positional=True, max_voices=1, priority=65, cooldown=1.0, pack='pyro', target='S4-23: ambience.lua cue_overrides flame/strike of razorline_riot (the strike of the riot pyro)', gap='GM-CON-05'),
+    'pyro-strike': dict(bus='environment', sound='mw_flame_burst', stem='flame_burst', folder='worlds/metal_world_1', bank='metal_world_1', category='ambience', pitch=(0.98, 1.02), gain_jitter=(0.96, 1.0), gain=0.3, positional=True, max_voices=1, priority=65, cooldown=1.0, pack='pyro', target='S4-23: ambience.lua cue_overrides flame/strike of razorline_riot (the strike of the riot pyro)', gap='GM-CON-05'),
     # S4-24: the one real recording among the cathedral accent candidates (a stone into a well), READY BUT EMPTY like the pyro strike: an ambience one-shot of the bank metal_world_1, played as a random accent by
     # the profile (the planned profile docs/engineering/audio-sprint-4/world-mix/cathedral_of_ash.planned.json). The rendered hall clanks (hall_render.py) are NOT in the gate yet: they need a source of our own.
-    'cathedral-accent': dict(sound='mw_hall_stone', stem='hall_stone', folder='worlds/metal_world_1', bank='metal_world_1', category='ambience', pitch=(0.98, 1.02), gain_jitter=(0.96, 1.0), gain=0.255, positional=True, max_voices=1, priority=65, cooldown=4.0, pack='cathedral', target='S4-24: random accent of cathedral_of_ash (nave, grand_apse, ruined_gallery) as the planned profile has it', gap='GM-AMB-09'),
-    'crowd-start': dict(sound='crowd_start_swell', folder='race', gain=0.6, positional=False, max_voices=1, priority=20, cooldown=0.5, pack='crowd', target='S4-27: cheer swell at the start (race.go_serial edge)', gap='GM-AMB-06'),
-    'crowd-last-lap': dict(sound='crowd_last_lap_swell', folder='race', gain=0.6, positional=False, max_voices=1, priority=20, cooldown=0.5, pack='crowd', target='S4-27: cheer swell on the final-lap edge', gap='GM-AMB-06'),
-    'crowd-finish': dict(sound='crowd_finish_swell', folder='race', gain=0.6, positional=False, max_voices=1, priority=20, cooldown=0.5, pack='crowd', target='S4-27: cheer swell when a driver finishes', gap='GM-AMB-06'),
+    'cathedral-accent': dict(bus='environment', sound='mw_hall_stone', stem='hall_stone', folder='worlds/metal_world_1', bank='metal_world_1', category='ambience', pitch=(0.98, 1.02), gain_jitter=(0.96, 1.0), gain=0.255, positional=True, max_voices=1, priority=65, cooldown=4.0, pack='cathedral', target='S4-24: random accent of cathedral_of_ash (nave, grand_apse, ruined_gallery) as the planned profile has it', gap='GM-AMB-09'),
+    'crowd-start': dict(bus='crowd', sound='crowd_start_swell', folder='race', gain=0.6, positional=False, max_voices=1, priority=20, cooldown=0.5, pack='crowd', target='S4-27: cheer swell at the start (race.go_serial edge)', gap='GM-AMB-06'),
+    'crowd-last-lap': dict(bus='crowd', sound='crowd_last_lap_swell', folder='race', gain=0.6, positional=False, max_voices=1, priority=20, cooldown=0.5, pack='crowd', target='S4-27: cheer swell on the final-lap edge', gap='GM-AMB-06'),
+    'crowd-finish': dict(bus='crowd', sound='crowd_finish_swell', folder='race', gain=0.6, positional=False, max_voices=1, priority=20, cooldown=0.5, pack='crowd', target='S4-27: cheer swell when a driver finishes', gap='GM-AMB-06'),
 }
 
 
@@ -110,7 +110,7 @@ def recipe_for(cut, sources):
 def sound_entry(piece, variants):
     m = MOMENTS[piece]
     pitch, jitter = m.get('pitch', (1, 1)), m.get('gain_jitter', (1, 1))
-    return {'asset': variants[0], 'category': m.get('category', 'sfx'), 'bank': m.get('bank', 'race'), 'gain': m['gain'], 'pitch_min': pitch[0], 'pitch_max': pitch[1], 'gain_min': jitter[0], 'gain_max': jitter[1], 'cooldown': m['cooldown'],
+    return {'asset': variants[0], 'category': m.get('category', 'sfx'), 'bus': m['bus'], 'bank': m.get('bank', 'race'), 'gain': m['gain'], 'pitch_min': pitch[0], 'pitch_max': pitch[1], 'gain_min': jitter[0], 'gain_max': jitter[1], 'cooldown': m['cooldown'],
             'max_voices': m['max_voices'], 'loop': False, 'priority': m['priority'], 'positional': m['positional'], **({'variants': variants} if len(variants) > 1 else {})}
 
 

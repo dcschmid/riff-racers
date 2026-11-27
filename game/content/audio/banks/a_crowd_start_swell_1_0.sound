@@ -1,5 +1,5 @@
 sound: "/assets/audio/processed/race/crowd_start_swell_r2.ogg"
 looping: 0
-group: "sfx"
+group: "ambience"
 gain: 1
 speed: 1

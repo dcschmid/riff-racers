@@ -7,7 +7,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 API = re.compile(r'\bsound\.(play|stop|pause|set_gain|set_pan)\(\s*([^,)\n]*)')
 SERVICE = {'game/core/audio/service.lua', 'game/core/audio/voices.lua'}
-PROBE = {'game/main/voice_probe.lua'}
+PROBE = {'game/main/voice_probe.lua', 'game/main/group_probe.lua'}          # development probes of the native API: they play the REAL components directly on purpose (S4-14, S4-33: the group is the one the component's file names)
 # direct callers outside the registry, by component: the app's start pulse and pause-menu cues (one-shots), the race's music test component (one voice)
 DIRECT = {
     'game/app/audio_startup.lua': {'"#pulse"'},

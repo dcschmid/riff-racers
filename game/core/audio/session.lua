@@ -42,6 +42,15 @@ function M.new(session)
     if result.record and require("game.core.build_info").dev_config("racing.audio_bed_only","0")=="1" then for _,category in ipairs({"sfx","ui","music"}) do audio.set_category_volume(category,0) end end
     -- dev (S4-29, the same recorder switch): racing.audio_music_only=1 silences everything but the soundtrack, so the recording IS the music (the final-lap transition is measured in it)
     if result.record and require("game.core.build_info").dev_config("racing.audio_music_only","0")=="1" then for _,category in ipairs({"sfx","ui","ambience"}) do audio.set_category_volume(category,0) end end
+    -- dev (S4-33, the same recorder switch): racing.audio_solo=<bus>[,<bus>] (the buses of tools/audio_pipeline/buses.py, `music` too) lets only those buses sound: every other voice runs as ever with a gain of 0 (service.lua), so the
+    -- recording of the same race is that bus alone and its loudness against the rest can be read off (tools/audio_pipeline/bus_levels.py). Nothing happens without the switch.
+    if result.record then
+        local solo=require("game.core.build_info").dev_config("racing.audio_solo","")
+        if solo~="" then
+            audio.solo={};for name in solo:gmatch("[^,]+") do audio.solo[name]=true end
+            if not audio.solo.music then audio.set_category_volume("music",0) end
+        end
+    end
     -- S4-19, the same dev switch: every contact of every kart as the bus carries it, one AUDIO_CONTACT line each (never in a release): time (race clock), event, driver, kind, contact id, impact speed,
     -- tangent speed, the other kart, the driver's speed and road node (the wall's material follows from the node), the contact normal. The fixtures tests/fixtures/audio_contact_engine_*.csv are cut from it.
     if result.record then

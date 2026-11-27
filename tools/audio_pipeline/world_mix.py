@@ -8,7 +8,7 @@ the engine. This tool makes it visible and checks it:
   measure                   the level and the spectrum of every ambience asset (ffmpeg ebur128, numpy): docs/engineering/audio-sprint-4/world-mix/asset-levels.json
   table  [WORLD ...]        the static bed of every zone: layers, effective level of each (file loudness + 20 log10(sound gain x layer gain)), their energy sum, loops, own and shared files
   check  WORLD              the rules of S4-23 (below); exit 1 on a violation
-  capture --track T --mode lap|bed|field|race|racebed|racemusic|restart|music|musicfield --out DIR
+  capture --track T --mode lap|bed|field|race|racebed|racemusic|restart|music|musicfield|group --out DIR
                             one real engine run (the dev switch racing.audio_state=1 prints AUDIO_BED, AUDIO_CONTACT, ...), the mix recorded by OpenAL Soft's own `wave` backend (no PipeWire,
                             nothing reaches the speakers); music is off in these runs (racing.test_music unset), so the recording is engine + effects + ambience; mode `bed` also silences the effects and the engine
                             (racing.audio_bed_only=1), so the recording is the world's ambience alone
@@ -772,6 +772,8 @@ def configs(mode, track, weather=None, extra=None):
             merged.update({'racing.lap_probe': 'normal', 'racing.lap_probe_laps': '2'})
         else:                        # the twelve-kart field, the AI drives the player, `racing.foundation_laps` laps: duels, passes, the last lap, the flag
             merged.update({'racing.autoplay': '1', 'racing.foundation_laps': '2'})
+    elif mode == 'group':    # S4-33: the mixer groups' protocol (game/main/group_probe.lua): every voice of the game at gain 0 (racing.audio_solo=none), the probe plays one reference sound per group and moves the sliders
+        merged.update({'racing.autoplay': '1', 'racing.audio_probe': 'fixture', 'racing.group_probe': '1', 'racing.audio_solo': 'none', 'racing.music_enabled': '0', 'racing.preferences': 'audio_probe', 'physics.max_fixed_timesteps': '8', 'engine.max_time_step': '0.2'})
     elif mode == 'restart':  # S4-22: the race is paused and restarted from the pause menu three times (the shell's `retry`, the path the menu takes), game/main/voice_probe.lua mode `restart`
         merged.update({'racing.autoplay': '1', 'racing.audio_probe': 'fixture', 'racing.voice_probe': 'restart', 'racing.preferences': 'audio_probe', 'physics.max_fixed_timesteps': '8', 'engine.max_time_step': '0.2'})
     else:                   # twelve AI karts racing from the standing start: the dense field
@@ -797,7 +799,7 @@ def capture(track, mode, out, weather=None, extra=None, tail=10.0):
     conf.write_text('[general]\ndrivers=wave\n[wave]\nfile=%s\n' % recording)
     env = {'VK_DRIVER_FILES': baseline.RADEON_ICD, 'VK_ICD_FILENAMES': baseline.RADEON_ICD, 'RIFF_NO_DIALOG': '1', 'LP_NUM_THREADS': '2', 'ALSOFT_DRIVERS': 'wave', 'ALSOFT_CONF': str(conf)}
     t0 = time.time()
-    done = {'music': 'MUSIC_RESPONSE mode=results', 'musicfield': 'MUSIC_RESPONSE mode=results', 'lap': 'LAP_PROBE_PASS', 'bed': 'LAP_PROBE_PASS', 'race': 'RUNTIME_SMOKE_PASS', 'racebed': 'RUNTIME_SMOKE_PASS', 'racemusic': 'RUNTIME_SMOKE_PASS', 'restart': 'AUDIO_FIXTURE_PASS voice_probe_restart'}.get(mode, 'RENDER_BENCHMARK')
+    done = {'music': 'MUSIC_RESPONSE mode=results', 'musicfield': 'MUSIC_RESPONSE mode=results', 'lap': 'LAP_PROBE_PASS', 'bed': 'LAP_PROBE_PASS', 'race': 'RUNTIME_SMOKE_PASS', 'racebed': 'RUNTIME_SMOKE_PASS', 'racemusic': 'RUNTIME_SMOKE_PASS', 'restart': 'AUDIO_FIXTURE_PASS voice_probe_restart', 'group': 'AUDIO_FIXTURE_PASS group_probe'}.get(mode, 'RENDER_BENCHMARK')
     with Engine(folder, configs=cfg, size=baseline.SIZE, env=env, engine_bin=baseline.ENGINE_BIN) as engine:
         deadline = time.monotonic() + 600
         seen_at = None
@@ -1195,7 +1197,7 @@ def main(argv=None):
     w.add_argument('worlds', nargs='*', default=['iron_chorus', 'razorline_riot', 'cathedral_of_ash', 'machine_reign', 'frostfire_run'])
     cap = sub.add_parser('capture')
     cap.add_argument('--track', required=True)
-    cap.add_argument('--mode', choices=['lap', 'bed', 'field', 'race', 'racebed', 'racemusic', 'restart', 'music', 'musicfield'], required=True)
+    cap.add_argument('--mode', choices=['lap', 'bed', 'field', 'race', 'racebed', 'racemusic', 'restart', 'music', 'musicfield', 'group'], required=True)
     cap.add_argument('--out', required=True)
     cap.add_argument('--set', action='append', default=[], metavar='KEY=VALUE', help='another engine config of the run (repeatable), e.g. racing.audio_crowd=0')
     cap.add_argument('--tail', type=float, default=10.0, help='music modes: seconds to record after the results music has started (the S4-31 presentation scripts run longer than the default 10)')

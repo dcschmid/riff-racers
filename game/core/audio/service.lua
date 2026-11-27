@@ -27,6 +27,7 @@ local function finished(h,message)
 end
 function M.set_category_volume(category,value)
     assert(M.volumes[category]~=nil,"Unknown audio category")
+    if value~=value then return end          -- (S4-33) NaN: the clamp lets it through, the engine's group would get nonsense; the settings never send one (schema.clean), a stray call keeps the stored level
     M.volumes[category]=clamp(value,0,1)
     if category=="master" or category=="music" or category=="ui" then
         sound.set_group_gain(hash(category),category=="master" and not M.focused and 0 or M.volumes[category])
@@ -40,12 +41,13 @@ end
 -- Returns false when the engine does not know the group, so a preview is skipped instead of playing at a stale gain.
 function M.apply_group(category)
     if M.volumes[category]==nil then return false end
-    return (pcall(sound.set_group_gain,hash(category),M.volumes[category]))
+    return (pcall(sound.set_group_gain,hash(category),category=="master" and not M.focused and 0 or M.volumes[category]))          -- (S4-33) master keeps its focus gate here too
 end
 function M.attach(bank,prefix,urls)
     voices.release_bank(bank)
     local categories={}
-    for _,def in pairs(registry) do if def.bank==bank then categories[def.category]=true end end
+    -- (S4-33) the mixer group of a sound: the registry's `group` (written by content.py from the sound's bus), the budget `category` when an entry has none (the crowd's one-shots count against sfx and sound in ambience)
+    for _,def in pairs(registry) do if def.bank==bank then categories[def.group or def.category]=true end end
     voices.banks[bank]={prefix=prefix,categories=categories,paused=false,urls=urls}
     for category in pairs(categories) do sound.set_group_gain(hash(category),M.volumes[category]) end
 end
@@ -72,6 +74,7 @@ local function play(id,owner,options,loop)
     if not h or existing then return h end
     local r=voices.random()
     h.base_gain=def.gain*(def.gain_min+(def.gain_max-def.gain_min)*r)
+    if M.solo and not M.solo[def.bus or def.category] then h.base_gain=0 end          -- (S4-33, development only: racing.audio_solo) the voice runs as ever, the mix of the recording is the named buses alone
     h.gain=clamp(options.gain or 1,0,2)
     h.pitch=clamp(options.pitch or def.pitch_min+(def.pitch_max-def.pitch_min)*r,.5,2.5)
     local controlled=loop or def.category=="music"
@@ -105,7 +108,8 @@ function M.play_ui(id,options)
         record=build.dev_config("racing.audio_state","0")=="1"
         governor_off=build.dev_config("racing.ui_governor","on")=="off"          -- development only: the same build without the governor, for before/after recordings
     end
-    local muted=M.volumes.ui*M.volumes.master<=0 or not M.focused
+    local def=registry[id]
+    local muted=M.volumes[def and (def.group or def.category) or "ui"]*M.volumes.master<=0 or not M.focused          -- (S4-33) the group the sound is mixed in: the podium cheer is not muted by the UI slider
     local factor,why
     if governor_off then factor,why=1,"governor off" else factor,why=ui_cue.decide(M.ui_gate,id,voices.time,muted,options and options.exact) end
     if not factor then

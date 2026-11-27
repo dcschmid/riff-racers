@@ -61,7 +61,8 @@ class Wiring(unittest.TestCase):
             self.assertNotIn(word, CUE)
 
     def test_a_muted_ui_or_a_window_without_focus_starts_nothing(self):
-        self.assertIn('M.volumes.ui*M.volumes.master<=0 or not M.focused', SERVICE)
+        # (S4-33) the volume that mutes a UI sound is the one of the GROUP it is mixed in: the podium cheer sounds in ambience, not in ui
+        self.assertIn('M.volumes[def and (def.group or def.category) or "ui"]*M.volumes.master<=0 or not M.focused', SERVICE)
 
     def test_the_recorder_and_the_off_switch_are_development_only(self):
         self.assertIn('dev_config("racing.audio_state","0")', SERVICE)
@@ -87,8 +88,7 @@ class Wiring(unittest.TestCase):
             self.skipTest('the S4-31 base commit is not in this history')
         head = subprocess.run(['git', 'log', '--format=%H', '--grep=^S4-32', '-n', '1'], cwd=ROOT, capture_output=True, text=True).stdout.strip() or base
         changed = subprocess.run(['git', 'diff', '--name-only', base, head], cwd=ROOT, capture_output=True, text=True).stdout.split()
-        changed += subprocess.run(['git', 'diff', '--name-only', head], cwd=ROOT, capture_output=True, text=True).stdout.split()
-        changed += subprocess.run(['git', 'ls-files', '--others', '--exclude-standard'], cwd=ROOT, capture_output=True, text=True).stdout.split()
+        # the range ends at the package's own last commit (S4-33 found the work-tree form failing on the commits of the next package, as S4-31's did for S4-32)
         outside = sorted({f for f in changed if not re.match(r'^(game/core/audio/|docs/engineering/audio-sprint-4/|tools/audio_pipeline/|tests/)', f)})
         self.assertEqual(['game/app/pause_flow.lua', 'game/ui/championship/audio.lua', 'game/ui/championship/finish.lua', 'game/ui/common/commands.lua'], outside)
         for forbidden in ('game.project', 'game/core/rewind', 'game/ui/rewind', 'game/core/race', 'game/core/results', 'game/ui/results', 'game/ui/settings', 'game/ui/pause', 'game/ui/common/view.lua', 'game/ui/shell.gui_script'):

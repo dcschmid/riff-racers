@@ -14,6 +14,8 @@ compared against them. A second run on an unchanged tree writes byte-identical f
 """
 import argparse, collections, concurrent.futures, csv, hashlib, json, re, subprocess, sys
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import buses  # noqa: E402  (S4-33: bus -> mixer group)
 
 ROOT = Path(__file__).resolve().parents[2]            # --root overrides it (the test builds a small repository)
 AUDIO_EXT = {'.ogg', '.wav', '.mp3', '.flac', '.opus', '.m4a', '.aif', '.aiff'}
@@ -290,8 +292,10 @@ def main():
             props = ref['sounds'].get(comps[comp], {})
             if props and (props.get('looping') == '1') != bool(d['loop']):
                 finding('loop_mismatch', 'fail', f'{sid}/{comp}', f'registry loop={d["loop"]} but .sound looping={props.get("looping")}')
-            if props and props.get('group') != d['category']:
-                finding('group_mismatch', 'fail', f'{sid}/{comp}', f'registry category={d["category"]} but .sound group={props.get("group")}')
+            # S4-33: the mixer group follows the registry's bus (buses.py); a registry without buses (a test's) keeps its category as the group
+            expected_group = buses.BUSES[d['bus']][0] if d.get('bus') in buses.BUSES else d['category']
+            if props and props.get('group') != expected_group:
+                finding('group_mismatch', 'fail', f'{sid}/{comp}', f'registry group={expected_group} (bus {d.get("bus")}, category {d["category"]}) but .sound group={props.get("group")}')
     for cid, cue in music_json.get('cues', {}).items():
         for sp in ref['bank_components'].get(cue['bank'], {}).values():
             props = ref['sounds'].get(sp, {})
