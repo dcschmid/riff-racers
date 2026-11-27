@@ -857,21 +857,22 @@
   },
   {
    "candidate": "no",
-   "coverage": "PARTIAL",
+   "coverage": "COVERED",
    "gap_id": "GM-UI-04",
-   "priority": "P2",
+   "priority": "-",
    "trigger_detail": [
-    "src:game/ui/rewind/pause.lua::audio.play(\"back\") -> found in game/ui/rewind/pause.lua",
+    "src:game/ui/common/commands.lua::rewind_back -> found in game/ui/common/commands.lua",
     "src:game/core/rewind/audio.lua::screen_transition -> found in game/core/rewind/audio.lua"
    ],
    "trigger_verified": true
   },
   {
    "candidate": "no",
-   "coverage": "PARTIAL",
+   "coverage": "COVERED",
    "gap_id": "GM-UI-05",
-   "priority": "P2",
+   "priority": "-",
    "trigger_detail": [
+    "src:game/app/flow.lua::screen_transition -> found in game/app/flow.lua",
     "src:game/ui/pause/screen.lua::audio.play(\"back\") -> found in game/ui/pause/screen.lua"
    ],
    "trigger_verified": true
@@ -1030,16 +1031,16 @@
   "bus_events_missing": [],
   "by_coverage": {
    "BLOCKED": 2,
-   "COVERED": 35,
+   "COVERED": 37,
    "DEFERRED": 11,
    "GAP": 4,
-   "PARTIAL": 7
+   "PARTIAL": 5
   },
   "by_priority": {
-   "-": 35,
+   "-": 37,
    "P0": 2,
    "P1": 5,
-   "P2": 17
+   "P2": 15
   },
   "candidates_conditional": [
    "GM-DRF-08"
