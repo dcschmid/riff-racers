@@ -272,3 +272,157 @@ Gelesen (Zahlen aus **einem** Rennen, kein Hörurteil):
 Der statische Pegel der Klänge innerhalb eines Busses (Datei + Registry-Gain) steht in `audio-bus-map.csv` (Spalte `level_db`). **Dieses Paket stellt keinen Pegel um**: die Reihenfolge ist gemessen, ob sie so klingen soll, entscheidet die Hörprobe des Inhabers; **S4-34** (dynamische Prioritäten, Peak-Schutz) setzt auf diesen Zahlen auf.
 
 **Vorbedingung für S4-34 / S4-35:** die Gruppensteuerung ist verlässlich (Stresstest: 3 117 188 Prüfungen gegen ein Modell, 39 Phasen in der echten Engine: −6,02 dB je Halbierung, Master multipliziert, Reset und Sturm ohne Rest). Ein Regler je Bus wäre eine Zeile in `tools/audio_pipeline/buses.py`; die Entscheidung liegt bei S4-35.
+
+## 13. S4-34 — Mix-Prioritäten, Ducks und Peak-Schutz
+
+Stand 2026-11-27, Branch `feat/sprint4-audio-forge`, Basis `HEAD` `87a8bcf9` (S4-33). Paket S4-34 (Teilbereich G, Mix und Barrierefreiheit). Berührt: `game/core/audio/mix_plan.lua` (neu, rein), `music.lua` (die Ducks), `ambience.lua` (eine Zeile: die Ursache einer Gefahren-Warnung), Entwicklungswerkzeug (`mix_check.py`, drei Aufnahmemodi in `world_mix.py`), Tests. **Nicht berührt:** `game.project`, jede Datei der Oberfläche, `engine.lua`, `tyres.lua`, `pit.lua`, `chase_mix.lua`, die Registry, jeder Pegel einer Datei, jede Gameplay-Datei. Nichts gehört: jede Zahl unten ist eine Messung, kein Hörurteil.
+
+### 13.1 Kurzfassung
+
+1. **Befund** (§13.3, echte Engine 1.14.1): (a) **Im Boxenstopp standen die Metallaktionen 9 bis 11 LU unter der Musik** (Median −10,1 LU), ihre Spitzen auf der Höhe der Musikspitzen (+0,4 dB), der zweite Schlag 6 dB darunter: „verständlich“ war nicht erreicht. (b) **Die Musik pumpte:** das Spiel fordert in einem Rennen von 525 s **105 Ducks** an (99 Warnungen vor Gefahren, 6 Ereignisse), im Mittel alle 1,63 s, in Salven bis zu zehn: **10,0 Absenkungen je Minute** um 3 dB, in 11,8 % der Zeit lag die Musik mehr als 1 dB unter ihrem Pegel, ihr Gain bewegte sich mit bis zu 28 dB/s. (c) Spitzen, Mono, Ermüdung, Sprünge und das Stimmenbudget waren **in Ordnung** und blieben es (§13.5).
+2. **Änderung:** ein **Mix-Plan** (`mix_plan.lua`): jede Ursache, die die Musik absenkt, hat Tiefe, Priorität, Anstieg, Abfall und Haltezeit; die **tiefste** Ursache gewinnt (sie addieren sich nie), ein Gleichstand geht an die höhere Priorität, die Glättung gehört der Ursache, die jetzt tiefer ist (Weg nach unten) bzw. die den Pegel hielt (Weg nach oben). **Pit −6 dB** (war −3, Anstieg 0,25 s, Abfall 1,0 s); **Gefahren-Warnung −1,5 dB** (war −3, Anstieg 0,3 s, Abfall 1,5 s, **Haltezeit 2 s: eine Salve ist eine Absenkung**); **Ereignis −3 dB mit 0,12 s wie bisher** (Zählung, Los, letzte Runde, Ergebnis, Rennintro). Der Duell-Mix (S4-30), die Energie, der Stinger und alle Effekte sind unverändert.
+3. **Gemessen** (§13.5, je ein Lauf vor und nach, derselbe Aufbau): **Pit** Median −10,1 → **−7,4 LU**, Spitzen +0,4 → **+2,8 dB** gegen die Musik; **langes Rennen** (12 Fahrer, 540 s) Absenkungen 10,0 → **2,8 je Minute** (das Modell auf dem aufgezeichneten Strom sagte 11,5 → 2,6), mittlere Absenkung −0,32 → −0,55 dB, Spitze −5,5 → −5,7 dBFS, **0 Clips**, Mono-Verlust −0,4 LU, die Steigung der Lautheit und der Lautheitsumfang unverändert.
+4. **Peak-Schutz:** **kein Begrenzer, kein Kompressor, keine neue Engine-Funktion.** In vier Aufnahmen der schlimmsten Momente (langes Rennen, dichtes Feld, Ereignis-Show, Boxenstopp) ist die größte Spitze **−5,5 dBFS**, kein Clip: **mindestens 5,5 dB Luft**. Ein Regelkreis über `sound.get_peak` käme der Spitze immer hinterher und würde Pegel bewegen, wo nichts zu schützen ist (§13.6).
+5. **Gefunden und behoben:** die **Befehlswarteschlange des Koordinators verlor in LuaJIT Argumente hinter einem `nil`-Loch** (`#{0.6,nil,nil,"telegraph"}` ist 1): die Ursache einer Anforderung kam in der Engine nie an, der Test in Standard-Lua lief. Seit dem Fix reist die Argumentzahl mit; die LuaJIT-Spur des Tests fängt den Fehler (Probe ohne den Fix: rot).
+6. **Offen:** **die A/B-Hörprobe ist Ihre** (§13.7: vier Dateien, ein Schalter); die Tiefe des Pit-Ducks ist eine Konstante, die Sie nach dem Hören verstellen können (§13.4); Reifen gegen Motor (S4-33: die Reifen in der lautesten 3 s 3,2 dB über dem Motor) habe ich **nicht** angefasst.
+
+### 13.2 Die Mixzustände und was sie mit dem Mix tun (VERIFIED, Code und Engine)
+
+Der Mix hat zwei Ebenen. **Die Musik** ist die einzige Quelle, deren Gain das Spiel dynamisch bewegt, um anderes hörbar zu machen: sie trägt in einem Rennen 78,8 % der Energie, jeder Effekt-Bus liegt mindestens 9 dB darunter (`audio-bus-map.md` §6.3). **Die Effekte** (Motor, Reifen, Kollision, Pit, Publikum, Umgebung) haben ihre eigene Dynamik (Gas, Abstand, Rauch, Zone) und werden **nicht** gegeneinander abgesenkt: es gibt nichts, was ein Absenken der Effekte gegen Effekte hörbar machte.
+
+| Mixzustand | Quelle (wer ihn erkennt) | die Musik | Glättung | Besitzer |
+|---|---|---:|---|---|
+| **Normal** (`PRE_RACE`, `RACE`) | der Plan der Musikzustände (S4-28) | 0 dB | – | – |
+| **CHASE** (ein Duell) | `music_state.lua`, `chase_mix.lua` (S4-30) | −2,5 dB (letzte Runde −1,5) | Anstieg 0,6 s, Abfall 1,5 s, Steigung höchstens 1,6 / 0,7 dB/s | `chase_mix.lua`, unverändert |
+| **FINAL_LAP** | der Plan, `feedback.lua` | 0 dB und **+1 dB Energie** (0,4 s); der Cue ist stärker (S4-29, Iron Chorus +3,7 dB gemessen); ein Duell darin −1,5 dB | Energie 0,4 s; die Überblendung gleichstark (S4-29) | `music.lua`, unverändert |
+| **Ereignis** (Zählung, Los, letzte Runde, Ergebnis, Rennintro) | `feedback.lua`, `session.lua` | **−3 dB** für die Dauer der Anforderung | **0,12 s** beide Wege, **wie bisher** | `mix_plan.lua` (Ursache `event`) |
+| **FINISH / RESULTS / VICTORY** | der Plan, `feedback.lua` | Ereignis-Duck 0,8 s, dann der Ergebnis-Cue (1,5 s Überblendung), Stinger mit −3 dB Duck (S4-31) | wie die Cues | `music.lua`, `moments.lua`, unverändert |
+| **Pit** (der Mensch im Service) | `pit.lua` (`pit_service`) | **−6 dB** (war −3) | Anstieg **0,25 s**, Abfall **1,0 s** (war 0,12 s) | `mix_plan.lua` (Ursache `pit`) |
+| **Gefahren-Warnung** | `ambience.lua` | **−1,5 dB** (war −3) | Anstieg **0,3 s**, Abfall **1,5 s**, **Haltezeit 2 s** (war 0,12 s, keine) | `mix_plan.lua` (Ursache `telegraph`) |
+
+**Priorität bei Gleichzeitigkeit** (§13.4): die **tiefste** Ursache setzt den Pegel; Pit −6 gewinnt über Ereignis −3, Warnung −1,5, Duell −2,5; ein Ereignis (−3) gewinnt über Duell und Warnung; die Warnung (−1,5) verschwindet unter einem Duell (−2,5): in einem Duell pumpt die Musik nicht mehr durch Warnungen. Nichts addiert sich (die Ducks und der Duell-Mix gehen als **tieferer von beiden** in `music_player.lua level(state)`).
+
+### 13.3 Befunde
+
+| Nr. | Befund | Beleg (VERIFIED) |
+|---|---|---|
+| B-01 | **Pit: die Metallaktionen standen unter der Musik.** Mit dem Duck von −3 dB: Lautheit der sechs Aktionen eines Services −10,1 LU gegen die Musik im selben Fenster (Spanne −11,3 bis −9,3), Spitzen +0,4 dB gegen die Spitzen der Musik (Spanne −6,2 bis +0,9). Das Register gibt den Pit-Klängen −37 bis −28 dB (statisch, `audio-bus-map.csv`), die Musik liegt im Rennen bei −23 LUFS | Aufnahmen `pit_full`, `pit_pit`, `pit_music` (derselbe Stopp, drei Läufe: alles, nur Pit, nur Musik), `mix_check.py pit` |
+| B-02 | **Gefahren-Warnungen pumpen die Musik.** `ambience.lua` fordert bei jeder Ankündigung einer Gefahr einen Duck von 0,6 s: 99 in einem Rennen von 525 s, Median der Abstände 1,63 s, 63 davon höchstens 2 s nach dem vorigen, 22 Salven (bis zu zehn). Mit −3 dB und 0,12 s ist jede ein Absenken und Zurückkommen von rund 0,9 s: 10,0 Absenkungen durch −1 dB je Minute, der Gain bis 28 dB/s steil (die Musik selbst bewegt sich im Median mit 0,74 dB/s, S4-30) | Aufnahme `long_full` (`MUSIC_DUCK` und `MUSIC_MIX` des Entwicklerschreibers), `tests/fixtures/music_duck_engine_1_14_1.csv` |
+| B-03 | Der Sprung der Lautheit in der letzten Runde (+3,7 dB der Musik allein) ist **der stärkere Final-Lap-Cue von S4-29** (Iron Chorus: `iron_chorus_final_lap`, Trimm +0,8 dB, dazu +1 dB Energie), kein Fehler des Mixes | `10-mixing.md` §11, `09-adaptive-music.md`; Aufnahme `long_music` |
+| B-04 | **Spitzen, Mono, Ermüdung, Sprünge: in Ordnung** (§13.5): größte Spitze −5,5 dBFS, 0 Clips, der Mono-Verlust der Faltung −0,4 LU, keine negative Korrelation, die Lautheit steigt über das Rennen um 0,38 dB je Minute (die letzte Runde, B-03), der Lautheitsumfang 4,8 LU | `mix_check.py analyze` der Aufnahmen |
+| B-05 | **Das Stimmenbudget hat bei zwölf Fahrern Platz:** Spitze 22 von 33 im langen Rennen, 18 im dichten Feld (`sfx` 15 von 20, `ambience` 7 von 11), 16 in der Ereignis-Show; **0 Ablehnungen** durch volle Kategorien, zwei durch `same_sound:jump` in 525 s (der Cooldown eines Einmalklangs) | `AUDIO_DEBUG`, `FIELD_PROBE TOTAL` |
+| B-06 | **Die Befehlswarteschlange verlor Argumente in LuaJIT** (siehe 13.1 Punkt 5): jede Anforderung `music_hook("duck", {seconds=.6, cause=...})` kam ohne Ursache an; mit `#` eines Arrays mit Lücke (`{0.6, nil, nil, "x"}` ist 1) wäre dasselbe jedem späteren Hook passiert, der ein Argument hinter einem `nil` trägt | `music.lua` (Warteschlange), `tests/mix_plan.lua`: die Spur `luajit -joff` |
+
+### 13.4 Die Prioritätsauflösung (`mix_plan.lua`)
+
+| Ursache | Priorität | Tiefe | Anstieg (τ) | Abfall (τ) | Haltezeit | Wer fordert sie an |
+|---|---:|---:|---:|---:|---:|---|
+| `pit` | 5 | **−6 dB** | 0,25 s | 1,0 s | 0 | `pit.lua`: Grund `pit_service`, solange der Mensch im Service ist |
+| `event` | 3 | −3 dB | 0,12 s | 0,12 s | 0 | Zählung 0,3 s, Los 0,6 s, letzte Runde 0,6 s, Ergebnis 0,8 s, Rennintro (Grund `race_intro`), jeder andere Grund |
+| `telegraph` | 2 | **−1,5 dB** | 0,3 s | 1,5 s | **2 s** | `ambience.lua`: Ankündigung einer Gefahr (0,6 s + 2 s Halt) |
+
+* **Regel:** Ziel = die tiefste aktive Ursache; Gleichstand ⇒ höhere Priorität. Der Gain folgt dem Ziel in dB mit einem Pol erster Ordnung: **fällt** er, mit dem Anstieg der Ursache, die jetzt am tiefsten ist; **steigt** er, mit dem Abfall der Ursache, die den Pegel hielt (ein Pit-Stopp, der unter einer Warnung endet, geht mit dem Abfall des Pits: 1,0 s). Eine Anforderung auf Zeit lebt ihre Sekunden **plus die Haltezeit**: eine Salve von Warnungen im Abstand von weniger als 2,6 s ist **eine** Absenkung.
+* **Warum diese Zahlen** (Daten, nicht Geschmack): *Pit −6 dB:* der Pegelunterschied zum Duck von −3 dB ist exakt 3 dB, gemessen 2,7 LU im Median; die Spitzen der Aktionen kommen **über** die der Musik. Tiefer hieße −4,4 LU bei −9 dB und −1,4 LU bei −12 dB (**gerechnet**, nicht gemessen: der Gain der Musik ist linear, eine Absenkung um 3 dB ist 3 dB Abstand mehr); wie tief eine Musik in einem Service fallen darf, ist Geschmack: **die Tiefe ist eine Zahl** (`mix_plan.lua`, `CAUSES.pit.depth`). *Warnung −1,5 dB:* das Modell auf dem aufgezeichneten Strom (`tests/mix_plan.lua`, `MIX_SWEEP=true`) zeigt den Tausch: Haltezeit und Tiefe bestimmen, ob die Musik oft kurz oder selten lang gesenkt wird; bei Tiefe −1,5 dB, Halt 2 s fällt die Zahl der Absenkungen von 11,5 auf 2,6 je Minute, die mittlere Absenkung wächst von −0,33 auf −0,56 dB, die Tiefe halbiert sich, die Flanken sind höchstens 5 dB/s abwärts und 1 dB/s aufwärts (die Musik bewegt sich selbst im Median mit 0,74, im 90. Perzentil mit 1,65 dB/s).
+* **Entwicklerschalter** (nur Debug-Builds, inert im Release): `racing.mix_priority=off` rechnet **die Regel vor S4-34** (jeder Duck −3 dB mit 0,12 s, die Warnung ein gewöhnliches Ereignis, der Pit −3 dB): im selben Build für A/B. Das Verhalten ohne Schalter ist der Plan.
+
+### 13.5 Nachweise (VERIFIED)
+
+Messbedingungen: Defold 1.14.1 (Debug-Engine), Vulkan auf der Radeon 890M, 1280 × 720, Bildschirm entsperrt, Aufnahme des `wave`-Backends von OpenAL Soft (die genaue Geräte-Mischung, nichts erreicht die Lautsprecher), Iron Chorus, Seed 731, K-Gewichtung nach BS.1770 (`kweight.py`), `tools/audio_pipeline/mix_check.py`. „Vorher“ ist derselbe Aufbau mit dem Stand von S4-33 (plus den Schreibern für Entwickler), „nachher“ der Stand dieses Pakets; die Läufe sind deterministisch bis auf Ladezeiten.
+
+**Der Boxenstopp** (qa-Fixture `pitstop`, ein Service mit Mannschaft; drei Aufnahmen je Stand: alles, nur Pit, nur Musik; Fenster je Aktion: Beginn −0,12 s bis Ende der Datei +0,05 s; LU = K-gewichtete Lautheit, SNR = Pit minus Musik im selben Fenster):
+
+| Aktion | Pit gegen Musik vorher (LU) | nachher (LU) | Spitze gegen Musik vorher (dB) | nachher (dB) |
+|---|---:|---:|---:|---:|
+| `pit_wrench` (Rennzeit 11,17 s) | −9,4 | **−7,1** | 0,7 | **2,4** |
+| `pit_wheel_off` (Rennzeit 11,65 s) | −9,3 | **−6,5** | 0,9 | **3,8** |
+| `pit_wheel_laydown` (Rennzeit 12,38 s) | −10,7 | **−7,7** | 0,4 | **3,1** |
+| `pit_wheel_fit` (Rennzeit 12,60 s) | −11,3 | **−8,4** | 0,4 | **3,1** |
+| `pit_mount` (Rennzeit 13,20 s) | −9,6 | **−6,6** | −6,2 | **−3,2** |
+| `pit_wrench` (Rennzeit 13,27 s) | −10,9 | **−7,9** | −6,2 | **−3,2** |
+| **Median** | **−10,1** | **−7,4** | **0,4** | **2,8** |
+| Schlechtester Wert | −11,3 | −8,4 | −6,2 | −3,2 |
+| tiefster Duck der Musik | −3,0 dB | −6,0 dB | | |
+| Gain der Musik im Service (Kontrolle des Schalters `racing.mix_priority=off` / Plan) | 0,5664 (0,8 × −3 dB) | 0,4009 (0,8 × −6 dB) | | |
+
+**Das lange Rennen** (zwölf Fahrer, zwei Runden, der echte Soundtrack-Koordinator, 540 s; `racing.audio_probe=music`, `racing.foundation_laps=2`):
+
+| Maß | vorher | nachher (Mix-Plan) |
+|---|---:|---:|
+| Anforderungen eines Ducks (Median der Abstände 1,63 s) | 105 | **105** |
+| **Absenkungen der Musik je Minute** (durch −1 dB) | 10,0 | **2,8** |
+| Anteil der Zeit mehr als 1 dB unter dem Pegel | 11,8 % | **33,5 %** |
+| mittlere Absenkung | −0,32 dB | **−0,55 dB** |
+| tiefste Absenkung | −2,98 dB | **−3,00 dB** |
+| Abtastspitze | −5,5 dBFS | **−5,7 dBFS** |
+| Abtastwerte ≥ 0,999 (Clips) | 0 | **0** |
+| mittlere Lautheit | −21,2 LUFS | **−21,4 LUFS** |
+| Crest (Spitze gegen den lauten Teil) | 15,5 dB | **15,5 dB** |
+| Anstiege über 6 LU in 0,5 s / über 9 LU | 2 / 0 | **2 / 0** |
+| Abfälle über 6 LU / über 9 LU | 1 / 1 | **2 / 1** |
+| größter Anstieg | 7,2 LU | **7,1 LU** |
+| Mono: Verlust der Faltung | −0,40 LU | **−0,40 LU** |
+| Mono: mittlere Korrelation / Fenster mit negativer | 0,79 / 0,0 % | **0,79 / 0,0 %** |
+| Ermüdung: Steigung der Lautheit | 0,38 dB/min | **0,40 dB/min** |
+| Ermüdung: Lautheitsumfang | 4,8 LU | **5,0 LU** |
+| Ermüdung: Anteil nahe dem Maximum (3 dB) | 13,6 % | **13,0 %** |
+
+* **Modell gegen Engine:** das Modell (`tests/mix_plan.lua`) auf den aufgezeichneten 105 Anforderungen des Rennens sagte 11,5 → 2,6 Absenkungen je Minute, die mittlere Absenkung −0,33 → −0,56 dB voraus; die Engine maß 10,0 → 2,8 und −0,32 → −0,55 dB (0,5-s-Auflösung des Schreibers). Die zwei Ablesungen decken sich.
+* **Die Ursache kam erst im zweiten Lauf an:** der erste „nachher“-Lauf zeigte dieselben Zahlen wie vorher (9,8 Absenkungen je Minute): alle 105 Anforderungen trugen die Ursache `event`. Grund B-06; nach dem Fix tragen 99 die Ursache `telegraph` und 6 `event`.
+
+**Die schlimmsten Momente** (Spitze, Mono, Sprünge; das Boxen-Ereignis ist der Stopp oben):
+
+| Aufnahme | Länge | Abtastspitze | wahre Spitze | Clips | mittlere Lautheit | Mono-Verlust | kleinste Korrelation | Anstiege über 6 LU / Abfälle über 6 LU |
+|---|---:|---:|---:|---:|---:|---:|---:|---|
+| langes Rennen (vorher) | 539 s | −5,5 dBFS | −5,5 dBTP | 0 | −21,2 LUFS | −0,40 LU | 0,27 | 2 / 1 |
+| langes Rennen (Plan) | 540 s | −5,7 dBFS | −5,7 dBTP | 0 | −21,4 LUFS | −0,40 LU | 0,31 | 2 / 2 |
+| dichtes Feld (`stress`, AB-11) | 50 s | −8,1 dBFS | −8,1 dBTP | 0 | −23,1 LUFS | −0,50 LU | 0,53 | 1 / 1 |
+| Ereignis-Show (`show`, AB-07) | 40 s | −7,8 dBFS | −7,8 dBTP | 0 | −23,0 LUFS | −0,49 LU | 0,62 | 2 / 3 |
+| Boxenstopp mit Plan | 30 s | −8,3 dBFS | −8,3 dBTP | 0 | −24,2 LUFS | −0,55 LU | 0,51 | 1 / 1 |
+
+* **Spitzen:** die größte in allen Aufnahmen **−5,5 dBFS** (Abtast- und 4-fach überabgetastete Spitze liegen 0,05 dB auseinander), **0 Abtastwerte ≥ 0,999**. Die Summe der Spitzen der Einzelbusse (`audio-bus-map.md` §6.3: Musik −8,2, Kart −15,7, Reifen −18,0, Signale −18,9, Motor −21,5, Kollision −21,6, Umgebung −25,3, Publikum −26,7 dBFS) ergäbe, wenn **alle** Spitzen auf **demselben** Abtastwert lägen, **+0,5 dBFS**: das ist die theoretische Grenze und kam in keiner Aufnahme vor.
+* **Mono:** die Faltung (L+R)/2 verliert −0,4 LU gegen die Stereo-Mischung (null wäre: nichts löscht sich aus; mehr als 3 LU: Quellen gegenphasig); die mittlere Korrelation der Kanäle 0,79, **0 %** der Fenster mit negativer Korrelation, die kleinste 0,27.
+* **Ermüdung:** die Lautheit je 30 s steigt von −23,2 auf −21,0 LUFS über die ersten 7 Minuten (die Musik klingt in ihrem eigenen Verlauf auf) und um 2,8 dB in der letzten Runde (B-03); Steigung 0,38 dB je Minute vorher und 0,40 nachher; Lautheitsumfang 4,8 → 5,0 LU; der Anteil der Zeit, in dem die Kurzzeit-Lautheit höchstens 3 dB unter ihrem Maximum liegt: 13,6 % → 13,0 %. **Der Plan verändert die Ermüdungswerte nicht** (bis auf die mittlere Absenkung von 0,23 dB).
+* **Sprünge:** Anstiege über 6 LU in 0,5 s: 2 → 2, über 9 LU: 0 → 0; Abfälle über 9 LU: je 1 (das Ende der Aufnahme).
+* **Stimmenbudget:** B-05.
+
+### 13.6 Was nicht getan wurde, und warum
+
+* **Kein Begrenzer, kein Kompressor.** Die `sound`-Funktionen der Engine 1.14.1 (die Zeile `AUDIO_API` listet sie) kennen weder das eine noch das andere. Ein **Regelkreis über `sound.get_peak`/`get_rms`** (die Gruppenmesser, §7.2 von `audio-bus-map.md`) wäre keiner: er läse eine Spitze **nach** dem Mischen und senkte dann den Gain der Musik, käme also einer einzelnen Spitze immer hinterher; und nirgends in den vier Aufnahmen ist eine zu schützen (kleinste Luft 5,5 dB). Eine Regelung ohne Anlass wäre ein neuer Zustand im Mix, der Pegel bewegt, wo nichts zu schützen ist.
+* **Keine Absenkung der Effekte.** Jeder Effekt-Bus liegt im Rennen mindestens 9 dB unter der Musik (§13.2): einen Effekt gegen einen Effekt abzusenken macht keine Aktion verständlicher; die Musik zu senken (der Pit) tut es.
+* **Kein Pegel einer Datei, kein Registry-Gain, kein Cooldown, keine Stimmengrenze geändert.** Das Stimmenbudget hat Platz (B-05), die Cooldowns stehen im Rennen nicht im Weg (zwei Ablehnungen `same_sound:jump`); „iterativ abstimmen“ hieße hier, etwas zu verstellen, das nicht klemmt.
+* **Reifen gegen Motor** (S4-33: in der lautesten 3 s liegen die Reifen 3,2 dB über dem Motor): **nicht angefasst.** Ob das Quietschen im Drift zu laut ist, ist Hörsache, und der Mix hat dafür keinen Hebel, der nichts anderes bewegte (der Pegel der Reifenschleife gehört `tyres.lua` und S4-17). Die Zahl steht in `audio-bus-map.md` §6.3, die Entscheidung liegt bei Ihnen.
+* **Der Duell-Mix und die Energie sind unverändert** (S4-30, S4-29); ihre Tests laufen weiter.
+
+### 13.7 Die A/B-Hörprobe (Ihre)
+
+Vier Dateien, je ein Paar, **derselbe Ausschnitt** (`build/s434/ab/`, 16 Bit, 48 kHz, ohne Pegelangleich):
+
+| Paar | A (vorher) | B (Mix-Plan) | worauf zu hören ist |
+|---|---|---|---|
+| Boxenstopp (14 s) | `pit_stop_A_before.wav` | `pit_stop_B_plan.wav` | Schlagschrauber und Radklänge gegen die Musik; ob −6 dB zu viel oder zu wenig ist |
+| Gefahren-Salve (36 s, Rennzeit 38 bis 74 s, die Salve bei 44,9 bis 56,3 s) | `hazard_burst_A_before.wav` | `hazard_burst_B_plan.wav` | ob die Musik in A pumpt und in B ruhiger steht; ob die Warnung in B noch genügend heraustritt |
+
+Selbst erzeugen (derselbe Build, nur der Schalter): `world_mix.py capture --track iron_chorus --mode pit --set racing.mix_priority=off --out DIR` gegen ohne; ebenso `--mode musicfield` (neun Minuten). Die Stellschrauben, wenn es Ihnen nicht passt: `CAUSES.pit.depth` (−6), `CAUSES.telegraph.depth` (−1,5) und `.hold` (2,0) in `game/core/audio/mix_plan.lua`: je eine Zahl, die Tests nennen die Grenzen.
+
+### 13.8 Risiken und Freigaben
+
+* **Nichts gehört.** Die Tiefe des Pit-Ducks (−6 dB) und die der Warnung (−1,5 dB mit Halt) sind meine Wahl aus den Messungen. Das Pit verändert, was ein Spieler im Service hört (die Musik ist 3 dB leiser als bisher), das ist das **Ziel**; es braucht Ihr Ohr und gegebenenfalls Ihre Freigabe der Tiefe.
+* Die Warnung senkt die Musik **länger** (im Mittel 0,55 statt 0,32 dB, 33,5 % der Zeit mehr als 1 dB, davon fast alles ein Plateau von −1,5 dB); sie **pumpt** nicht mehr. Wer das Pumpen vermisst, weil es die Ankündigung hervorhob: `CAUSES.telegraph` hat dafür die Zahlen.
+* **Nur ein Rennen auf einer Strecke** (Iron Chorus, 12 Fahrer, 540 s) als langes Rennen, ein Stopp als Pit-Messung; die vier anderen Strecken, mehrere Stopps, Regen, Co-op und die letzte Runde mit Duell sind in der Engine nicht gemessen (`NOT MEASURED`); die Regeln der Ursachen sind für sie alle dieselben, die Tests prüfen den Koordinator mit allen fünf Strecken (S4-30 `music_chase.lua`).
+* **Zwei Läufe je Zustand** (vorher/nachher), Debug-Engine, eine Maschine. Die Schwankung der Aufnahmen zwischen zwei Läufen desselben Zustands ist an den Zeilen „Spitze“ und „mittlere Lautheit“ des ersten und des zweiten „nachher“-Laufs zu sehen (−5,2 und −5,7 dBFS; −21,2 und −21,4 LUFS): einige Zehntel dB.
+* **Freigaben:** `game.project` unverändert, keine Datei der Oberfläche, **kein** Pegel einer Datei, nichts in Sprint 1, 2 oder 3. Zu bestätigen ist das **Hörergebnis**; die zwei Tiefen sind Konstanten.
+
+### 13.9 Befehle und Rollback
+
+```bash
+python3 tools/validation/run_lua.py tests/mix_plan.lua                            # Modell, Regel, Wiedergabe des aufgezeichneten Rennens, der echte Koordinator (MIX_SWEEP=true druckt die Tabellen)
+.cache/ui-qa/bin/python -m unittest tests.test_mix_plan                          # beide Interpreter, Verdrahtung, Fixture der Engine, Doku
+.cache/ui-qa/bin/python tools/audio_pipeline/world_mix.py capture --track iron_chorus --mode pit --out build/s434/pit_full            # Boxenstopp (mit `--set racing.audio_solo=pit` und `=music` die zwei Einzelspuren)
+.cache/ui-qa/bin/python tools/audio_pipeline/world_mix.py capture --track iron_chorus --mode musicfield --tail 8 --out build/s434/long_after   # das lange Rennen
+.cache/ui-qa/bin/python tools/audio_pipeline/world_mix.py capture --track iron_chorus --mode stress --out DIR   # und `--mode show`: die schlimmsten Momente
+.cache/ui-qa/bin/python tools/audio_pipeline/mix_check.py analyze DIR/output.wav --log DIR/engine.log --out DIR/mix.json     # Spitzen, Sprünge, Mono, Ermüdung, Ducks
+.cache/ui-qa/bin/python tools/audio_pipeline/mix_check.py compare VORHER.json NACHHER.json
+.cache/ui-qa/bin/python tools/audio_pipeline/mix_check.py pit PIT_DIR MUSIC_DIR   # die Pit-Aktionen gegen die Musik
+```
+
+**Rollback:** `git revert` der S4-34-Commits stellt die Ducks von −3 dB mit 0,12 s her (und die Warteschlange ohne Argumentzahl). Ohne Revert und nur für den Hörvergleich: `racing.mix_priority=off`. Nur den Pit zurück: `CAUSES.pit.depth=-3` (und Anstieg/Abfall 0,12 s). Kein Spielstand, keine Asset- und keine Konfigurationsdatei, kein `game.project`.
