@@ -30,6 +30,10 @@ ENGINE_BIN = ROOT / 'build/engines/debug/combined/x86_64-linux/dmengine'
 RADEON_ICD = '/usr/share/vulkan/icd.d/radeon_icd.x86_64.json'
 SINK = 'riff_s4_baseline'
 SIZE = (1280, 720)
+# S4-39: the S4-03 protocol measures in a private nested Xwayland, which a locked screen throttles to 1 fps. A series that has to run for hours while the owner is away can run inside
+# `gamescope --backend headless` instead (display 'existing', no screen check); the compositor is part of the conditions then and the same for every arm (bench_ab.py --display headless).
+SCREEN_CHECK = True
+DISPLAY_MODE = 'nested'
 HZ = os.sysconf('SC_CLK_TCK')
 NCPU = os.cpu_count() or 1
 AUDIO_THREAD = re.compile(r'(?i)sound|alsoft|mixer|pulse|audio|pipewire|pw-')
@@ -63,6 +67,12 @@ SCENARIOS = [
     dict(id='AB-11', kind='fixture', tier=3, track='iron_chorus', cases='zwölf Fahrer, dichtes Feld (Stresstest)',
          title='Twelve-driver stress test: grid, streams, weave, burst, empty road, rivals scripted around the player (game/main/field_probe.lua)',
          config={**PROBE, 'racing.autoplay': '1', 'racing.audio_probe': 'fixture', 'racing.field_probe': 'stress', 'racing.test_music': '2'}, marker='FIELD_PROBE_PASS', timeout=240),
+    # S4-39: the longest race the game offers: the top difficulty runs ELEVEN laps (game/content/foundation/difficulties.json, lap_count 11), twelve karts, the AI drives the player. The race smoke
+    # (racing.smoke) is NOT usable here: it builds its own five-driver, three-lap race. The render benchmark measures a 700 s window (30 s warm-up): about eight of the eleven laps, in the racing phase
+    # throughout (a leader's finish would end the phase and invalidate the window). Tier 3: about 12 minutes a run, never part of the standard sets.
+    dict(id='AB-12', kind='bench', tier=3, track='iron_chorus', cases='11 Runden (längstes Rennen, ca. 8 Runden gemessen)',
+         title='Eleven-lap race of the top difficulty, twelve karts, autoplay, soundtrack + all SFX/ambience; 700 s window (about eight laps)',
+         config={'racing.difficulty': 'legendary_set', 'racing.benchmark_seconds': '730'}, timeout=1100),
     dict(id='AB-09', kind='music', tier=1, track='iron_chorus', cases='Final Lap',
          title='Final lap: 2 laps driven by the lap fixture (field parked), final-lap hook, finish, results music',
          config={**PROBE, 'racing.audio_probe': 'music', 'racing.test_music': '2', 'racing.music_probe': '1', 'racing.lap_probe': 'normal', 'racing.lap_probe_laps': '2'},
@@ -96,6 +106,9 @@ def machine_state():
                 pass
     state['load1'] = float(Path('/proc/loadavg').read_text().split()[0])
     state['ok'] = state['dpms'] in ('On', 'unknown') and not state['greeter']
+    if not SCREEN_CHECK:
+        state['ok'] = True              # a headless compositor does not care about the owner's screen; the fields above stay as a record
+        state['screen_check'] = False
     return state
 
 
@@ -358,7 +371,7 @@ def run_once(scenario, label, out_dir, sink, max_wait_s, capture='wave'):
     exit_code, timed_out, ended_by_marker = None, False, False
     sampler = None
     try:
-        with Engine(folder, configs=configs_of(scenario), size=SIZE, env=env, engine_bin=ENGINE_BIN, project=scenario.get('project')) as engine:       # 'project': another build (S4-15 before/after)
+        with Engine(folder, configs=configs_of(scenario), size=SIZE, env=env, engine_bin=ENGINE_BIN, project=scenario.get('project'), display=DISPLAY_MODE) as engine:       # 'project': another build (S4-15 before/after)
             pid = engine.proc.pid
             sampler = Sampler(pid)
             sampler.start()
@@ -504,29 +517,32 @@ def med(values):
     return round(statistics.median(values), 3) if values else None
 
 
+def row_of(r):
+    """One run.json as one row of runs.csv (S4-39: shared with bench_ab.py; behaviour unchanged)."""
+    b, w, a, rec = r.get('render_benchmark') or {}, r.get('window') or {}, r.get('audio_debug') or {}, r.get('recording') or {}
+    rr = r.get('frames_rr_perf') or {}
+    return {'run': r['label'], 'scenario': r['scenario'], 'accepted': r['accepted'], 'kind': r['kind'], 'track': r['track'], 'wall_s': r['wall_s'],
+                 'fps': round(b['fps'], 2) if b.get('fps') else rr.get('avg_fps'), 'median_ms': round(b['median_ms'], 2) if b.get('median_ms') else rr.get('median_frametime_ms'),
+                 'p95_ms': round(b['p95_ms'], 2) if b.get('p95_ms') else rr.get('p95_ms_median_of_windows'), 'p99_ms': round(b['p99_ms'], 2) if b.get('p99_ms') else rr.get('p99_ms_median_of_windows'),
+                 'max_ms': round(b['max_ms'], 2) if b.get('max_ms') else rr.get('max_frame_ms'), 'frame_source': 'RENDER_BENCHMARK' if b else ('RR_PERF windows' if rr.get('windows') else 'NOT MEASURED'),
+                 'racers': b.get('racers'), 'render': '%sx%s' % (b.get('render_width'), b.get('render_height')) if b else None,
+                 'rss_mib_start': w.get('rss_mib_start'), 'rss_mib_end': w.get('rss_mib_end'), 'rss_mib_max': w.get('rss_mib_max'), 'cpu_cores': w.get('cpu_cores_total'),
+                 'cpu_cores_audio_threads': w.get('cpu_cores_audio_threads'), 'gpu_gfx_busy_pct': w.get('gpu_gfx_busy_pct'), 'threads_max': w.get('threads_max'), 'other_cpu_pct': w.get('other_cpu_pct'),
+                 'voices_median': a.get('voices_median'), 'voices_max': a.get('voices_max'), 'loops_max': a.get('loops_max'), 'tyre_loops_max': a.get('tyre_loops_max'),
+                 'voices_managed_peak': a.get('managed_peak'), 'audio_update_ms_peak': a.get('update_ms_peak'), 'audio_update_ms_mean': a.get('update_ms_mean'), 'audio_update_ms_p95_bucket': a.get('update_ms_p95_bucket'),
+                 'load_to_countdown_s': (r.get('load_s') or {}).get('to_countdown'), 'load_to_racing_s': (r.get('load_s') or {}).get('to_racing'),
+                 'problem_lines': (r.get('problem_lines') or {}).get('total'), 'audio_problem_lines': (r.get('problem_lines') or {}).get('audio_related'), 'script_errors': r.get('script_errors'),
+                 'rec_peak_dbfs': rec.get('peak_dbfs'), 'rec_window_rms_dbfs': rec.get('window_rms_dbfs'), 'rec_window_lufs': rec.get('window_integrated_lufs'), 'rec_window_true_peak_dbtp': rec.get('window_true_peak_dbtp'),
+                 'rec_clipped_samples': rec.get('clipped_samples'), 'rec_longest_silence_s': rec.get('longest_silence_s'), 'screen_bad_samples': r.get('screen_bad_samples'),
+                 'gpu': r['host']['gpu'], 'failed_checks': ' '.join(k for k, v in r['checks'].items() if not v)}
+
+
 def cmd_report(args):
     out = Path(args.out)
     runs = []
     for path in sorted((out / 'raw').glob('*/run.json')):
         runs.append(json.loads(path.read_text()))
-    rows = []
-    for r in runs:
-        b, w, a, rec = r.get('render_benchmark') or {}, r.get('window') or {}, r.get('audio_debug') or {}, r.get('recording') or {}
-        rr = r.get('frames_rr_perf') or {}
-        rows.append({'run': r['label'], 'scenario': r['scenario'], 'accepted': r['accepted'], 'kind': r['kind'], 'track': r['track'], 'wall_s': r['wall_s'],
-                     'fps': round(b['fps'], 2) if b.get('fps') else rr.get('avg_fps'), 'median_ms': round(b['median_ms'], 2) if b.get('median_ms') else rr.get('median_frametime_ms'),
-                     'p95_ms': round(b['p95_ms'], 2) if b.get('p95_ms') else rr.get('p95_ms_median_of_windows'), 'p99_ms': round(b['p99_ms'], 2) if b.get('p99_ms') else rr.get('p99_ms_median_of_windows'),
-                     'max_ms': round(b['max_ms'], 2) if b.get('max_ms') else rr.get('max_frame_ms'), 'frame_source': 'RENDER_BENCHMARK' if b else ('RR_PERF windows' if rr.get('windows') else 'NOT MEASURED'),
-                     'racers': b.get('racers'), 'render': '%sx%s' % (b.get('render_width'), b.get('render_height')) if b else None,
-                     'rss_mib_start': w.get('rss_mib_start'), 'rss_mib_end': w.get('rss_mib_end'), 'rss_mib_max': w.get('rss_mib_max'), 'cpu_cores': w.get('cpu_cores_total'),
-                     'cpu_cores_audio_threads': w.get('cpu_cores_audio_threads'), 'gpu_gfx_busy_pct': w.get('gpu_gfx_busy_pct'), 'threads_max': w.get('threads_max'), 'other_cpu_pct': w.get('other_cpu_pct'),
-                     'voices_median': a.get('voices_median'), 'voices_max': a.get('voices_max'), 'loops_max': a.get('loops_max'), 'tyre_loops_max': a.get('tyre_loops_max'),
-                     'voices_managed_peak': a.get('managed_peak'), 'audio_update_ms_peak': a.get('update_ms_peak'), 'audio_update_ms_mean': a.get('update_ms_mean'), 'audio_update_ms_p95_bucket': a.get('update_ms_p95_bucket'),
-                     'load_to_countdown_s': (r.get('load_s') or {}).get('to_countdown'), 'load_to_racing_s': (r.get('load_s') or {}).get('to_racing'),
-                     'problem_lines': (r.get('problem_lines') or {}).get('total'), 'audio_problem_lines': (r.get('problem_lines') or {}).get('audio_related'), 'script_errors': r.get('script_errors'),
-                     'rec_peak_dbfs': rec.get('peak_dbfs'), 'rec_window_rms_dbfs': rec.get('window_rms_dbfs'), 'rec_window_lufs': rec.get('window_integrated_lufs'), 'rec_window_true_peak_dbtp': rec.get('window_true_peak_dbtp'),
-                     'rec_clipped_samples': rec.get('clipped_samples'), 'rec_longest_silence_s': rec.get('longest_silence_s'), 'screen_bad_samples': r.get('screen_bad_samples'),
-                     'gpu': r['host']['gpu'], 'failed_checks': ' '.join(k for k, v in r['checks'].items() if not v)})
+    rows = [row_of(r) for r in runs]
     if rows:
         with open(out / 'runs.csv', 'w', newline='') as f:
             w = csv.DictWriter(f, fieldnames=list(rows[0]), lineterminator='\n')

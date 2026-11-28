@@ -167,7 +167,7 @@ class Protocol(unittest.TestCase):
             conf = dict(c.split('=', 1) for c in bl.configs_of(s))
             self.assertEqual(len(conf), len(bl.configs_of(s)), s['id'] + ': a duplicate key would be ignored by Defold (first occurrence wins)')
             self.assertEqual(conf['racing.race_seed'], '731')
-            self.assertEqual(conf['racing.difficulty'], 'headliner')
+            self.assertEqual(conf['racing.difficulty'], 'legendary_set' if s['id'] == 'AB-12' else 'headliner')            # AB-12 (S4-39) is the eleven-lap race: the one named exception
             self.assertIn(conf['racing.preferences'], ('audio-baseline', 'audio_probe'))            # never the player's own save
             self.assertEqual((conf['display.width'], conf['display.height'], conf['display.fullscreen']), ('1280', '720', '0'))
             self.assertEqual(conf['racing.audio_debug'], '1')
