@@ -792,14 +792,14 @@ def configs(mode, track, weather=None, extra=None):
     return [k + '=' + v for k, v in merged.items()], baseline
 
 
-def capture(track, mode, out, weather=None, extra=None, tail=10.0):
+def capture(track, mode, out, weather=None, extra=None, tail=10.0, route=None, display='nested'):
     import time
     sys.path.insert(0, str(ROOT / 'tools'))
     from dev_lib.common import Engine, ensure_private_netns
     ensure_private_netns([sys.executable, *sys.argv])
     cfg, baseline = configs(mode, track, weather, extra)
     state = baseline.machine_state()
-    if not state['ok']:
+    if display == 'nested' and not state['ok']:
         print('BLOCKED: the screen is locked or off (%s): a nested game window runs at 1 fps' % state)
         return 2
     folder = Path(out)
@@ -808,22 +808,46 @@ def capture(track, mode, out, weather=None, extra=None, tail=10.0):
     conf = folder / 'alsoft.conf'
     conf.write_text('[general]\ndrivers=wave\n[wave]\nfile=%s\n' % recording)
     env = {'VK_DRIVER_FILES': baseline.RADEON_ICD, 'VK_ICD_FILENAMES': baseline.RADEON_ICD, 'RIFF_NO_DIALOG': '1', 'LP_NUM_THREADS': '2', 'ALSOFT_DRIVERS': 'wave', 'ALSOFT_CONF': str(conf)}
+    guard = None
+    if route:        # (S4-38) the REAL signal route: OpenAL Soft's pulse or pipewire backend -> PipeWire -> the isolated sink (tools/audio_pipeline/route.py); the recording is that sink's monitor
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import route as route_mod
+        guard = route_mod.IsolatedSink()
+        guard.__enter__()
+        conf.unlink()
+        env.pop('ALSOFT_CONF')
+        env['ALSOFT_DRIVERS'] = route
+        env['PULSE_SINK' if route == 'pulse' else 'PIPEWIRE_NODE'] = route_mod.SINK
+        recorder = route_mod.record_monitor(0, recording)
+        time.sleep(0.5)
     t0 = time.time()
     done = {'music': 'MUSIC_RESPONSE mode=results', 'musicfield': 'MUSIC_RESPONSE mode=results', 'lap': 'LAP_PROBE_PASS', 'bed': 'LAP_PROBE_PASS', 'race': 'RUNTIME_SMOKE_PASS', 'racebed': 'RUNTIME_SMOKE_PASS', 'racemusic': 'RUNTIME_SMOKE_PASS', 'restart': 'AUDIO_FIXTURE_PASS voice_probe_restart', 'group': 'AUDIO_FIXTURE_PASS group_probe', 'pit': 'AUDIO_PIT_NATIVE_PASS', 'stress': 'FIELD_PROBE_PASS', 'show': 'AUDIO_FIXTURE_PASS', 'access': 'AUDIO_FIXTURE_PASS access_probe'}.get(mode, 'RENDER_BENCHMARK')
-    with Engine(folder, configs=cfg, size=baseline.SIZE, env=env, engine_bin=baseline.ENGINE_BIN) as engine:
-        deadline = time.monotonic() + 600
-        seen_at = None
-        while engine.proc.poll() is None and time.monotonic() < deadline:
-            if mode in ('music', 'musicfield') and 'MUSIC_RESPONSE mode=results' in engine.log():      # the probe's own end marker needs the RESULTS screen, which the build does not reach (12-performance.md F-02): stop 10 s after the results music
-                seen_at = seen_at or time.monotonic()
-                if time.monotonic() - seen_at >= tail:
-                    break
-            time.sleep(.5)
-        t_end = time.time()
-        code = engine.proc.poll()
-        log = engine.log()
+    stream_info = None
+    try:
+        with Engine(folder, configs=cfg, size=baseline.SIZE, env=env, engine_bin=baseline.ENGINE_BIN, display=display) as engine:
+            deadline = time.monotonic() + 600
+            seen_at = None
+            while engine.proc.poll() is None and time.monotonic() < deadline:
+                if mode in ('music', 'musicfield') and 'MUSIC_RESPONSE mode=results' in engine.log():      # the probe's own end marker needs the RESULTS screen, which the build does not reach (12-performance.md F-02): stop 10 s after
+                    seen_at = seen_at or time.monotonic()
+                    if time.monotonic() - seen_at >= tail:
+                        break
+                if route and stream_info is None:          # (S4-38) the engine's own stream, as PipeWire sees it, once: where it plays, at what rate, with what latency, muted or not
+                    stream_info = route_mod.engine_stream()
+                    if stream_info:
+                        stream_info['sink'] = route_mod.sink_state()
+                time.sleep(.5)
+            t_end = time.time()
+            code = engine.proc.poll()
+            log = engine.log()
+    finally:
+        if route:
+            time.sleep(0.8)
+            recorder.terminate()
+            recorder.wait(timeout=15)
+            guard.__exit__(None, None, None)
     (folder / 'engine.log').write_text(log)
-    (folder / 'capture.json').write_text(json.dumps({'track': track, 'mode': mode, 'weather': weather, 'extra': extra or [], 'started': t0, 'ended': t_end, 'exit': code, 'finished': done in log, 'configs': cfg}, indent=1))
+    (folder / 'capture.json').write_text(json.dumps({'track': track, 'mode': mode, 'weather': weather, 'extra': extra or [], 'started': t0, 'ended': t_end, 'exit': code, 'finished': done in log, 'configs': cfg, **({'route': {'backend': route, 'sink': route_mod.SINK, 'stream': stream_info, 'guard': guard.guard}} if route else {})}, indent=1))
     print('capture %s %s: exit %s, %.0f s, %s' % (track, mode, code, t_end - t0, 'complete' if done in log else 'NOT COMPLETE (%s missing)' % done))
     return 0 if (code == 0 or mode in ('music', 'musicfield')) and done in log else 1
 
@@ -1211,6 +1235,8 @@ def main(argv=None):
     cap.add_argument('--out', required=True)
     cap.add_argument('--set', action='append', default=[], metavar='KEY=VALUE', help='another engine config of the run (repeatable), e.g. racing.audio_crowd=0')
     cap.add_argument('--tail', type=float, default=10.0, help='music modes: seconds to record after the results music has started (the S4-31 presentation scripts run longer than the default 10)')
+    cap.add_argument('--route', choices=['pulse', 'pipewire'], default=None, help='(S4-38) play through the REAL route into the isolated virtual sink instead of OpenAL\'s wave file driver: OpenAL Soft backend -> PipeWire -> sink s438_test, recorded from its monitor')
+    cap.add_argument('--display', choices=['nested', 'existing'], default='nested', help='existing: use the DISPLAY of the caller (e.g. gamescope --backend headless), not a nested Xwayland')
     cap.add_argument('--weather', default=None, help='a weather preset of race_options.lua (light_rain, heavy_rain, snow, ...): the run is no longer dry')
     r = sub.add_parser('render')
     r.add_argument('--before', required=True, help='the world profile before (a json file, e.g. `git show HEAD:game/content/audio/worlds/razorline_riot.json > before.json`)')
@@ -1246,7 +1272,7 @@ def main(argv=None):
         fixture(args.run, args.out)
         return 0
     if args.cmd == 'capture':
-        return capture(args.track, args.mode, args.out, args.weather, args.set, args.tail)
+        return capture(args.track, args.mode, args.out, args.weather, args.set, args.tail, args.route, args.display)
     print(json.dumps(analyze(args.folder, args.world), indent=1, sort_keys=True))
     return 0
 
