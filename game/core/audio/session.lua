@@ -24,6 +24,7 @@ function M.new(session)
     audio.music_context={track_id=session.track.id,mureka=session.mureka}
     audio.music_hook("race_start")
     audio.attach("race","main:/main#");if M.bank then audio.attach(M.bank,"main:/main#") end
+    require("game.core.audio.life").snapshot("begin")          -- (S4-37, development only, nothing without racing.audio_life)
     local shared={discovered={},remix={},routes={}}
     -- the other karts' jumps, landings and crashes share one budget of cues near the player (rivals.lua)
     local near=rivals.new(session)
@@ -216,6 +217,7 @@ function M.stop()
     audio.music_context={}
     audio.detach("race");if M.bank then audio.detach(M.bank);M.bank=nil end
     if record then print(string.format("AUDIO_STOP pit_voices before=%d after=%d voices_after=%d",before,pit_voices(),audio.voices.count())) end
+    require("game.core.audio.life").snapshot("end")          -- (S4-37, development only)
 end
 function M.pause(paused)
     require("game.core.audio.music").pause(paused)

@@ -223,7 +223,9 @@ function M.update(dt)
         M.preview.wait=M.preview.wait-dt
         if M.preview.wait<=0 and not M.preview.started then
             local t=registry.tracks[M.preview.id];M.preview.started=true
-            if M.mode=="preview" and not M.state.menu then player.suspend_menu(M.state) end
+            -- (S4-37) only the MENU's own cue is kept as the bed the preview hands back: a race or results cue that is still current because the preview cancelled the menu cue's load (leaving a race straight
+            -- into the track select) is not the menu, it fades out and the menu cue is loaded again when the preview ends (it used to stay as the menu music until the next race)
+            if M.mode=="preview" and not M.state.menu and M.state.current and M.state.current.id==M.menu_cue then player.suspend_menu(M.state) end
             play(t.preview,.65,.8,function() if M.preview then M.preview.elapsed=0 end end)
         elseif M.preview.elapsed then
             M.preview.elapsed=M.preview.elapsed+dt

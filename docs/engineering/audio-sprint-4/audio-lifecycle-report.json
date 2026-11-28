@@ -1,0 +1,657 @@
+{
+ "limits": {
+  "unmanaged_growth": [
+   "0 instances",
+   "an instance that no registry entry accounts for and that stays is a leak; the baseline of the journey (what the shell itself holds, e.g. a direct `sound.play` of the intro) is subtracted"
+  ],
+  "engine_loops_race": [
+   "player 1/1, rivals <= 11",
+   "one low and one high layer per human kart; at most one opponent loop per rival (11 rivals); never two of a layer"
+  ]
+ },
+ "snapshots": 1078,
+ "journeys": {
+  "boot": {
+   "snapshots": 21,
+   "seconds": 29.1,
+   "screens": [
+    "CREDITS",
+    "INTRO",
+    "MAIN_MENU",
+    "SETTINGS",
+    "TITLE"
+   ],
+   "findings": {},
+   "notes": {},
+   "unmanaged": {
+    "baseline": 0,
+    "min": 0,
+    "max": 0,
+    "by_shell": {
+     "INTRO": [
+      0,
+      0,
+      1
+     ],
+     "TITLE": [
+      0,
+      0,
+      1
+     ],
+     "MAIN_MENU": [
+      0,
+      0,
+      3
+     ],
+     "SETTINGS": [
+      0,
+      0,
+      1
+     ],
+     "CREDITS": [
+      0,
+      0,
+      1
+     ]
+    },
+    "floods": 7,
+    "engine_held_max": 1,
+    "engine_free_min": 47
+   },
+   "growth": {},
+   "by_track": {},
+   "last": {
+    "voices": 1,
+    "loops": 1,
+    "started": 1,
+    "ended": 0,
+    "stopping": 0,
+    "unconfirmed": 0,
+    "stale": 0,
+    "play_failures": 0,
+    "stop_failures": 0,
+    "lua_kb": 7699,
+    "audio_entries": "",
+    "audio_top": "-",
+    "rss_kb": 259744,
+    "hwm_kb": 327060
+   }
+  },
+  "tour": {
+   "snapshots": 308,
+   "seconds": 404.5,
+   "screens": [
+    "DIFFICULTY",
+    "MAIN_MENU",
+    "PAUSE",
+    "RACE",
+    "RACE_INTRO",
+    "RACE_LOADING",
+    "TRACK_SELECT"
+   ],
+   "findings": {},
+   "notes": {
+    "STOP_LOST_WITH_COLLECTION": 10
+   },
+   "unmanaged": {
+    "baseline": 0,
+    "min": 0,
+    "max": 0,
+    "by_shell": {
+     "TRACK_SELECT": [
+      0,
+      0,
+      16
+     ],
+     "PAUSE": [
+      0,
+      0,
+      30
+     ],
+     "MAIN_MENU": [
+      0,
+      0,
+      6
+     ]
+    },
+    "floods": 52,
+    "engine_held_max": 12,
+    "engine_free_min": 36
+   },
+   "growth": {
+    "pause_first": {
+     "cycles": 10,
+     "voices": [
+      10,
+      12
+     ],
+     "loops": [
+      9,
+      11
+     ],
+     "voices_floor_first_last_third": [
+      10,
+      10
+     ],
+     "lua_kb_slope_per_cycle": 68.4,
+     "rss_mb_slope_per_cycle": -3.19,
+     "rss_mb_middle_last_third": [
+      1125.0,
+      978.2
+     ],
+     "rss_mb_first_second_last": [
+      1306.7,
+      724.8,
+      1133.7
+     ],
+     "lua_kb_first_last": [
+      11027,
+      12009
+     ],
+     "hwm_mb_first_last": [
+      1306.7,
+      1444.3
+     ]
+    },
+    "race_end": {
+     "cycles": 30,
+     "voices": [
+      1,
+      3
+     ],
+     "loops": [
+      1,
+      1
+     ],
+     "voices_floor_first_last_third": [
+      1,
+      1
+     ],
+     "lua_kb_slope_per_cycle": 29.8,
+     "rss_mb_slope_per_cycle": -0.79,
+     "rss_mb_middle_last_third": [
+      1110.8,
+      969.7
+     ],
+     "rss_mb_first_second_last": [
+      1291.1,
+      1313.5,
+      1133.0
+     ],
+     "lua_kb_first_last": [
+      8348,
+      10509
+     ],
+     "hwm_mb_first_last": [
+      1291.1,
+      1444.3
+     ],
+     "audio_entries": [
+      764,
+      1088
+     ],
+     "audio_entries_slope_per_race": 2.89
+    }
+   },
+   "by_track": {
+    "cathedral_of_ash": {
+     "visits": 2,
+     "voices": [
+      11
+     ],
+     "audio_entries": [
+      1374,
+      1392
+     ],
+     "rss_mb": [
+      724.8,
+      919.8
+     ]
+    },
+    "frostfire_run": {
+     "visits": 2,
+     "voices": [
+      12
+     ],
+     "audio_entries": [
+      1409,
+      1414
+     ],
+     "rss_mb": [
+      795.3,
+      840.2
+     ]
+    },
+    "iron_chorus": {
+     "visits": 2,
+     "voices": [
+      10
+     ],
+     "audio_entries": [
+      1367,
+      1371
+     ],
+     "rss_mb": [
+      1166.1,
+      1133.7
+     ]
+    },
+    "machine_reign": {
+     "visits": 2,
+     "voices": [
+      12
+     ],
+     "audio_entries": [
+      1402,
+      1422
+     ],
+     "rss_mb": [
+      791.1,
+      960.7
+     ]
+    },
+    "razorline_riot": {
+     "visits": 2,
+     "voices": [
+      10
+     ],
+     "audio_entries": [
+      1336,
+      1373
+     ],
+     "rss_mb": [
+      1306.7,
+      1413.5
+     ]
+    }
+   },
+   "last": {
+    "voices": 1,
+    "loops": 1,
+    "started": 331,
+    "ended": 330,
+    "stopping": 0,
+    "unconfirmed": 100,
+    "stale": 0,
+    "play_failures": 0,
+    "stop_failures": 0,
+    "lua_kb": 10310,
+    "audio_entries": "",
+    "audio_top": "-",
+    "rss_kb": 621748,
+    "hwm_kb": 1478924
+   }
+  },
+  "endurance": {
+   "snapshots": 616,
+   "seconds": 810.2,
+   "screens": [
+    "DIFFICULTY",
+    "MAIN_MENU",
+    "PAUSE",
+    "RACE",
+    "RACE_INTRO",
+    "RACE_LOADING",
+    "TRACK_SELECT"
+   ],
+   "findings": {},
+   "notes": {
+    "STOP_LOST_WITH_COLLECTION": 10
+   },
+   "unmanaged": {
+    "baseline": 0,
+    "min": 0,
+    "max": 0,
+    "by_shell": {
+     "TRACK_SELECT": [
+      0,
+      0,
+      31
+     ],
+     "PAUSE": [
+      0,
+      0,
+      60
+     ],
+     "MAIN_MENU": [
+      0,
+      0,
+      11
+     ]
+    },
+    "floods": 102,
+    "engine_held_max": 12,
+    "engine_free_min": 36
+   },
+   "growth": {
+    "pause_first": {
+     "cycles": 20,
+     "voices": [
+      10,
+      12
+     ],
+     "loops": [
+      9,
+      11
+     ],
+     "voices_floor_first_last_third": [
+      10,
+      10
+     ],
+     "lua_kb_slope_per_cycle": -6.1,
+     "rss_mb_slope_per_cycle": 1.36,
+     "rss_mb_middle_last_third": [
+      1083.9,
+      1077.4
+     ],
+     "rss_mb_first_second_last": [
+      1001.7,
+      1057.0,
+      1075.2
+     ],
+     "lua_kb_first_last": [
+      10872,
+      10059
+     ],
+     "hwm_mb_first_last": [
+      1008.0,
+      1175.7
+     ]
+    },
+    "race_end": {
+     "cycles": 60,
+     "voices": [
+      1,
+      3
+     ],
+     "loops": [
+      1,
+      1
+     ],
+     "voices_floor_first_last_third": [
+      1,
+      1
+     ],
+     "lua_kb_slope_per_cycle": 10.1,
+     "rss_mb_slope_per_cycle": 0.46,
+     "rss_mb_middle_last_third": [
+      1082.6,
+      1084.3
+     ],
+     "rss_mb_first_second_last": [
+      991.2,
+      1005.4,
+      1075.5
+     ],
+     "lua_kb_first_last": [
+      8346,
+      9952
+     ],
+     "hwm_mb_first_last": [
+      991.2,
+      1175.7
+     ],
+     "audio_entries": [
+      763,
+      1068
+     ],
+     "audio_entries_slope_per_race": 0.33
+    }
+   },
+   "by_track": {},
+   "last": {
+    "voices": 1,
+    "loops": 1,
+    "started": 619,
+    "ended": 618,
+    "stopping": 0,
+    "unconfirmed": 187,
+    "stale": 0,
+    "play_failures": 0,
+    "stop_failures": 0,
+    "lua_kb": 9729,
+    "audio_entries": "",
+    "audio_top": "-",
+    "rss_kb": 602888,
+    "hwm_kb": 1203956
+   }
+  },
+  "finish": {
+   "snapshots": 39,
+   "seconds": 286.6,
+   "screens": [
+    "DIFFICULTY",
+    "MAIN_MENU",
+    "PAUSE",
+    "RACE",
+    "RACE_FINISH",
+    "RACE_INTRO",
+    "RACE_LOADING",
+    "RESULTS",
+    "REWIND_OFFER",
+    "REWIND_PLAY",
+    "REWIND_SAVE",
+    "TRACK_SELECT"
+   ],
+   "findings": {},
+   "notes": {},
+   "unmanaged": {
+    "baseline": 0,
+    "min": 0,
+    "max": 0,
+    "by_shell": {
+     "REWIND_OFFER": [
+      0,
+      0,
+      1
+     ],
+     "REWIND_PLAY": [
+      0,
+      0,
+      1
+     ],
+     "REWIND_SAVE": [
+      0,
+      0,
+      1
+     ],
+     "RESULTS": [
+      0,
+      0,
+      1
+     ],
+     "PAUSE": [
+      0,
+      0,
+      1
+     ],
+     "MAIN_MENU": [
+      0,
+      0,
+      1
+     ]
+    },
+    "floods": 6,
+    "engine_held_max": 11,
+    "engine_free_min": 37
+   },
+   "growth": {},
+   "by_track": {},
+   "last": {
+    "voices": 1,
+    "loops": 1,
+    "started": 238,
+    "ended": 237,
+    "stopping": 0,
+    "unconfirmed": 14,
+    "stale": 0,
+    "play_failures": 0,
+    "stop_failures": 0,
+    "lua_kb": 9112,
+    "audio_entries": "",
+    "audio_top": "-",
+    "rss_kb": 546760,
+    "hwm_kb": 1155452
+   }
+  },
+  "before_fix": {
+   "snapshots": 94,
+   "seconds": 127.9,
+   "screens": [
+    "DIFFICULTY",
+    "MAIN_MENU",
+    "PAUSE",
+    "RACE",
+    "RACE_INTRO",
+    "RACE_LOADING",
+    "TRACK_SELECT"
+   ],
+   "findings": {
+    "MUSIC_WRONG_BED": 4
+   },
+   "notes": {},
+   "unmanaged": {
+    "baseline": 0,
+    "min": 0,
+    "max": 0,
+    "by_shell": {
+     "TRACK_SELECT": [
+      0,
+      0,
+      5
+     ],
+     "PAUSE": [
+      0,
+      0,
+      9
+     ],
+     "MAIN_MENU": [
+      0,
+      0,
+      2
+     ]
+    },
+    "floods": 16,
+    "engine_held_max": 13,
+    "engine_free_min": 35
+   },
+   "growth": {
+    "race_end": {
+     "cycles": 9,
+     "voices": [
+      1,
+      3
+     ],
+     "loops": [
+      1,
+      1
+     ],
+     "voices_floor_first_last_third": [
+      1,
+      1
+     ],
+     "lua_kb_slope_per_cycle": 390.5,
+     "rss_mb_slope_per_cycle": 4.12,
+     "rss_mb_middle_last_third": [
+      726.6,
+      795.8
+     ],
+     "rss_mb_first_second_last": [
+      1296.8,
+      1316.1,
+      798.3
+     ],
+     "lua_kb_first_last": [
+      8355,
+      10005
+     ],
+     "hwm_mb_first_last": [
+      1296.8,
+      1326.9
+     ],
+     "audio_entries": [
+      764,
+      1080
+     ],
+     "audio_entries_slope_per_race": 22.48
+    }
+   },
+   "by_track": {
+    "cathedral_of_ash": {
+     "visits": 1,
+     "voices": [
+      13
+     ],
+     "audio_entries": [
+      1430
+     ],
+     "rss_mb": [
+      727.5
+     ]
+    },
+    "machine_reign": {
+     "visits": 1,
+     "voices": [
+      12
+     ],
+     "audio_entries": [
+      1403
+     ],
+     "rss_mb": [
+      797.9
+     ]
+    },
+    "razorline_riot": {
+     "visits": 1,
+     "voices": [
+      11
+     ],
+     "audio_entries": [
+      1366
+     ],
+     "rss_mb": [
+      1309.5
+     ]
+    }
+   },
+   "last": {
+    "voices": 1,
+    "loops": 1,
+    "started": 107,
+    "ended": 106,
+    "stopping": 0,
+    "unconfirmed": 32,
+    "stale": 0,
+    "play_failures": 0,
+    "stop_failures": 0,
+    "lua_kb": 9348,
+    "audio_entries": "",
+    "audio_top": "-",
+    "rss_kb": 523028,
+    "hwm_kb": 1358744
+   }
+  }
+ },
+ "criteria": {
+  "teardown_clean": {
+   "rule": "at every end of a race session (the `end` snapshots, one per race: start, retry, leave) the registry holds nothing of the race: no effect, no ambience voice, no engine, only the music and the UI sounds of the screen it goes to",
+   "pass": true
+  },
+  "entries_flat_at_teardown": {
+   "rule": "the table entries the audio modules hold, at the end of each race: slope per race below 1 (a leaked bank, voice or handle record is 10 entries or more)",
+   "pass": true
+  },
+  "voices_floor_constant": {
+   "rule": "voices of the same moment (the first pause of a cycle) vary with the ambience (they differ by up to 2 within a track); the FLOOR of the last third of the cycles is the floor of the first third (a leaked voice never goes away: the floor would rise)",
+   "pass": true
+  },
+  "rss_plateau": {
+   "rule": "process memory at the same moment, after a warm-up of 3 cycles: slope below 1.5 MB per cycle and the last third not more than 3 MB over the middle third (the allocator takes a few loads to settle; one race brings 2.6 MB of audio data, S4-36)",
+   "pass": true
+  },
+  "unmanaged_zero": {
+   "rule": "the engine holds no sound instance that neither the registry nor a stop in flight accounts for, at every flood of every journey",
+   "pass": true
+  }
+ }
+}

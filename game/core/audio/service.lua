@@ -170,9 +170,12 @@ end
 -- the stable API of the options (docs/engineering/audio-sprint-4/sprint2-audio-settings-handoff.md): a trim for one bus, live and blended; 1 or nil = untouched
 function M.set_bus_trim(bus,value) access.set_trim(bus,value) end
 M.access=access
+local life
 function M.update(dt)
     voices.update(dt)
     access.update(dt)
+    if life==nil then life=require "game.core.audio.life" end          -- (S4-37) the recorder of the lifecycle: development only, one comparison per frame without its switch
+    if life.enabled() then life.update(dt) end
     if access.version~=M.access_seen then M.access_seen=access.version;refresh_access() end
     for i=#M.queue,1,-1 do
         local q=M.queue[i]
