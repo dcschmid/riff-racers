@@ -90,6 +90,13 @@ class Evaluation(unittest.TestCase):
         later = runs + [run_row('AB-01', 'before', 4, fps=50.0, median_ms=20.0)]            # a repetition only one arm has (the drift of a later stage) never enters the control
         self.assertEqual(ab.aa_control(later, 'AB-01')['fps']['a_n'], 3)
 
+    def test_another_arm_can_be_the_target_of_the_comparison(self):
+        runs = [run_row('AB-01', 'after', r, audio_update_ms_mean=0.65) for r in (1, 2, 3)] + [run_row('AB-01', 'opt', r, audio_update_ms_mean=0.55) for r in (1, 2, 3)]
+        rows = ab.table_rows(runs, {'arms': {'after': {'game_arcd_sha256': 'a' * 64}, 'opt': {'game_arcd_sha256': 'b' * 64}}}, target='opt')
+        self.assertEqual(len(rows), 1)
+        self.assertEqual((rows[0]['before_arm'], rows[0]['verdict'], rows[0]['before_archive_sha256'], rows[0]['after_archive_sha256']), ('after', 'AFTER BETTER (beyond spread)', 'a' * 16, 'b' * 16))
+        self.assertEqual(ab.table_rows(runs, None, target='nothing'), [])
+
     def test_a_scenario_without_an_after_arm_makes_no_row(self):
         self.assertEqual(ab.table_rows([run_row('AB-01', 'before', 1, fps=1.0)]), [])
 
@@ -138,6 +145,53 @@ class Wiring(unittest.TestCase):
             self.skipTest('no S4-39 commit yet')
         changed = subprocess.run(['git', 'diff', '--name-only', base, first[0], '--', 'game.project', 'game/render', 'native'], cwd=ROOT, capture_output=True, text=True).stdout.split()
         self.assertEqual(changed, [], 'S4-39 must not change global sound limits or the renderer without approval')
+
+
+class Optimization(unittest.TestCase):
+    """S4-39, A-22: the optimization of the audio step (service.lua, pit.lua, ambience.lua) is behaviour-neutral and measured: the recorded mix is the same, the audio update is cheaper, the frame time does not move."""
+
+    @classmethod
+    def setUpClass(cls):
+        path = DOCS / 'benchmark-optimization.csv'
+        cls.rows = list(csv.DictReader(path.open())) if path.is_file() else None
+
+    def pick(self, scenario, metric, before='after'):
+        return next(r for r in self.rows if r['scenario'] == scenario and r['before_arm'] == before and r['metric'] == metric)
+
+    def test_the_audio_update_is_cheaper_in_every_measured_scenario(self):
+        self.assertIsNotNone(self.rows, 'benchmark-optimization.csv is missing')
+        for sid in ('AB-01', 'AB-07', 'AB-10', 'AB-11'):
+            r = self.pick(sid, 'audio_update_ms_mean')
+            self.assertLess(float(r['after_median']), float(r['before_median']), sid)             # 'after' columns are the optimized build here
+            self.assertGreaterEqual(int(r['before_n']), 3)
+            self.assertGreaterEqual(int(r['after_n']), 3)
+
+    def test_the_recorded_mix_is_the_same_loudness_before_and_after(self):
+        for sid in ('AB-01', 'AB-07', 'AB-10', 'AB-11'):
+            r = self.pick(sid, 'rec_window_lufs')
+            self.assertAlmostEqual(float(r['before_median']), float(r['after_median']), delta=0.05, msg=sid)
+
+    def test_the_frame_time_does_not_move_beyond_the_spread_except_by_noise_that_more_runs_resolved(self):
+        for sid in ('AB-01', 'AB-07', 'AB-10', 'AB-11'):
+            for metric in ('median_ms', 'fps'):
+                self.assertIn(self.pick(sid, metric)['verdict'], ('within spread', 'equal'), sid + ' ' + metric)
+
+    def test_no_run_has_an_error_and_the_hashes_match_the_facts(self):
+        facts = json.loads((DOCS / 'benchmark/optimization/facts.json').read_text())
+        for r in self.rows:
+            self.assertEqual(r['after_archive_sha256'], facts['arms']['opt']['game_arcd_sha256'][:16])
+            self.assertEqual(r['before_archive_sha256'], facts['arms'][r['before_arm']]['game_arcd_sha256'][:16])
+        for r in csv.DictReader((DOCS / 'benchmark/optimization/runs.csv').open()):
+            self.assertEqual((r['audio_problem_lines'], r['script_errors'], r['rec_clipped_samples']), ('0', '0', '0'), r['run'])
+
+    def test_the_profile_shows_the_saving_where_the_code_changed(self):
+        profile = json.loads((DOCS / 'benchmark/optimization/profile/profile.json').read_text())
+        delta = profile['delta_ms']
+        self.assertLess(delta['ambience'], -0.03)
+        self.assertLess(delta['pit'], -0.01)
+        self.assertLess(delta['total_ms'], -0.05)
+        for module in ('drive', 'plan', 'listener', 'feedback', 'crash', 'crowd', 'weather', 'tyres'):
+            self.assertLess(abs(delta[module]), 0.005, module + ' was not touched')
 
 
 class Evidence(unittest.TestCase):

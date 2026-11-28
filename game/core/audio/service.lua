@@ -12,14 +12,26 @@ local function valid(h) return h and voices.active[h.serial]==h end
 -- to the component, whose properties reach every voice on it. Speed has no per-voice call and stays a component property (safe: a live voice has its component to itself). Without those
 -- two functions (an older engine, a test double) the component properties are used, as before.
 local function per_voice() return type(sound.set_gain)=="function" and type(sound.set_pan)=="function" end
+-- (S4-39) A voice is told a value only when it changes: six modules set the gain and pan of their running loops every frame, and most of those values are the ones the voice already has (a layer that has
+-- reached its target, a loop at rest). The native call of the same value changes nothing, so the last value sent to THIS voice is kept on its handle (a handle is never reused: voices.allocate makes a new
+-- table for every voice, so a new voice always gets its first value) and an equal one is not sent again. The options table of the call is made once per voice. Only the per-voice path (sound.set_gain /
+-- sound.set_pan with the play_id) skips: the component-property fallback of an older engine or a test double is called as before.
 local function voice_gain(h)
     local g=h.base_gain*h.gain*(h.access or 1)
-    if per_voice() and type(h.play_id)=="number" then sound.set_gain(h.url,g,{play_id=h.play_id})
+    if per_voice() and type(h.play_id)=="number" then
+        if h.applied_gain==g then return end
+        local o=h.play_opts;if not o then o={play_id=h.play_id};h.play_opts=o end
+        sound.set_gain(h.url,g,o)
+        h.applied_gain=g
     else go.set(h.url,"gain",g) end
 end
 local function voice_pan(h,pan)
     h.pan_req=pan;pan=pan*access.state.width          -- (S4-35) the pan the caller asked for is kept: a change of the stereo width re-applies it
-    if per_voice() and type(h.play_id)=="number" then sound.set_pan(h.url,pan,{play_id=h.play_id})
+    if per_voice() and type(h.play_id)=="number" then
+        if h.applied_pan==pan then return end
+        local o=h.play_opts;if not o then o={play_id=h.play_id};h.play_opts=o end
+        sound.set_pan(h.url,pan,o)
+        h.applied_pan=pan
     else go.set(h.url,"pan",pan) end
 end
 -- The native end of a voice: the answer to a stop we sent, the natural end, or a callback for a voice we have long forgotten (counted, harmless: ids are never reused).
@@ -91,7 +103,7 @@ local function play(id,owner,options,loop)
     end
     h.play_id=play_id
     -- A component keeps its last gain, pan and speed for the next voice (and a play option gain is multiplied with them), so a controlled voice is told all three explicitly.
-    if controlled then voice_gain(h);voice_pan(h,options.pan or 0);go.set(h.url,"speed",h.pitch) end
+    if controlled then voice_gain(h);voice_pan(h,options.pan or 0);go.set(h.url,"speed",h.pitch);h.applied_pitch=h.pitch end
     if not loop then
         -- Music lifetime follows native completion and its real-time cue clock.
         if def.category~="music" then h.expires=voices.time+def.duration/h.pitch+.15 end
@@ -145,7 +157,12 @@ function M.set_loop_gain(h,value)
         voice_gain(h)
     end
 end
-function M.set_loop_pitch(h,value) if valid(h) then h.pitch=clamp(value,.5,2.5);go.set(h.url,"speed",h.pitch) end end
+function M.set_loop_pitch(h,value)
+    if valid(h) then
+        local pitch=clamp(value,.5,2.5);h.pitch=pitch
+        if h.applied_pitch~=pitch then go.set(h.url,"speed",pitch);h.applied_pitch=pitch end          -- (S4-39) the speed of a live voice's own component: an equal value is not sent again
+    end
+end
 function M.set_loop_pan(h,value) if valid(h) and value==value then voice_pan(h,clamp(value,-1,1)) end end
 function M.pause_voice(h,paused) if valid(h) then sound.pause(h.url,paused);h.paused=paused end end
 function M.pause_bank(bank,paused)

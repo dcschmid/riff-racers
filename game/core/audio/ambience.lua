@@ -18,6 +18,19 @@ function M.start_loop(owner,sound_id,dt)
 end
 -- Gain (from the distance to the kart) and pan (from the camera's heading) of a world sound; see audio/listener.lua. Until S4-13 the pan used the kart's local +x axis, which is the screen's LEFT.
 function M.spatial(player,position,radius) return listener.ambient(player,position,radius) end
+-- (S4-39) The gain and pan of one emitter for one kart. An emitter at or beyond its radius has a gain of exactly 0 (listener.ambient: (1-min(1,d/radius))^2) and a pan that nothing reads, so for it the pan,
+-- a few trigonometric calls, is not worked out; every other emitter, and every input that is not a plain finite number, goes through M.spatial as before.
+function M.emitter_spatial(player,e)
+    local position,radius=e.position,e.rule.radius
+    if type(player)=="table" and type(position)=="table" and type(radius)=="number" and radius>0 then
+        local px,pz,x,z=player.x,player.z,position.x,position.z
+        if type(px)=="number" and type(pz)=="number" and type(x)=="number" and type(z)=="number" then
+            local dx,dz=x-px,z-pz
+            if dx*dx+dz*dz>=radius*radius then return 0,0 end
+        end
+    end
+    return M.spatial(player,position,radius)
+end
 -- One-shot cues of the timed hazards, read from the same race clock as their visuals: a falling block creaks as it starts to shake and thuds when it lands, a gargoyle
 -- hisses as its jet strikes, a bell tolls every time its pendulum swings through the lowest point. Only hazards within HAZARD_RANGE metres of the kart are heard.
 -- (`state.on_cue(hazard id, stage, sound id, gain, started)` is the development recorder's hook, racing.audio_state=1: session.lua prints one AUDIO_CUE line for every cue; nil in normal play.)
@@ -147,6 +160,7 @@ function M.new(session)
     end
     return state
 end
+local function by_target(a,b) return a.target>b.target end          -- (S4-39) one function for every frame, not a new one each
 function M.step(state,session,dt)
     local config=state.config;state.time=state.time+dt
     local zone=session.zone[1];state.zone=zone and session.track.art_zones[zone].id or "pit"
@@ -184,12 +198,12 @@ function M.step(state,session,dt)
     end
     local p=session.karts[1];local nearest=state.nearest
     for _,e in ipairs(state.emitters) do
-        local gain,pan=M.spatial(p,e.position,e.rule.radius)
-        if count==2 then local g,b=M.spatial(session.karts[2],e.position,e.rule.radius);pan=(pan*gain+b*g)/math.max(.001,gain+g);gain=(gain+g)/2 end
+        local gain,pan=M.emitter_spatial(p,e)
+        if count==2 then local g,b=M.emitter_spatial(session.karts[2],e);pan=(pan*gain+b*g)/math.max(.001,gain+g);gain=(gain+g)/2 end
         e.target,e.pan=gain*e.rule.gain,pan
         nearest[_]=e
     end
-    table.sort(nearest,function(a,b) return a.target>b.target end)
+    table.sort(nearest,by_target)
     -- The two emitter voices go to the two best emitters that CAN sound, and a voice belongs to a SLOT of its sound, not to a landmark (S4-23). Until then every emitter owned a voice: the two best by level got
     -- the two voices, and the second of two emitters of a sound with ONE voice (two flame pylons; a press frame beside a layer of the same sound) was asked for four times a second and refused every time
     -- (67 refusals of mw_machinery_hard in 130 s of a dense field on Razorline Riot), an emitter of another sound in earshot got no voice, and a kart passing a row of pylons asked for the voice of the next

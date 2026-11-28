@@ -162,27 +162,28 @@ def paired(rows_by_arm, metric, a='before', b='after'):
     return round(statistics.median(deltas), 1) if deltas else None
 
 
-def table_rows(runs, facts_data=None):
-    """runs: list of baseline.row_of rows with 'arm' and 'rep' added (valid runs only). One output row per scenario, arm pair and metric."""
+def table_rows(runs, facts_data=None, target='after'):
+    """runs: list of baseline.row_of rows with 'arm' and 'rep' added (valid runs only). One output row per scenario, arm pair and metric; every other arm is compared with `target` (the arm named `after`
+    in the before/after table, the optimized build in the table of the optimization). The columns keep their names: `before_*` is the other arm, `after_*` the target."""
     out = []
     scenarios = sorted({r['scenario'] for r in runs}, key=lambda s: (PRIORITY.get(s, (9, ''))[0], s))
     for sid in scenarios:
         arms = sorted({r['arm'] for r in runs if r['scenario'] == sid}, key=lambda a: (a != 'before', a != 'after', a))
-        if 'after' not in arms:
+        if target not in arms:
             continue
-        for base in [a for a in arms if a != 'after']:
-            by_arm = {a: [r for r in runs if r['scenario'] == sid and r['arm'] == a] for a in (base, 'after')}
+        for base in [a for a in arms if a != target]:
+            by_arm = {a: [r for r in runs if r['scenario'] == sid and r['arm'] == a] for a in (base, target)}
             for metric, (unit, better) in METRICS.items():
-                sb, sa = stats([r.get(metric) for r in by_arm[base]]), stats([r.get(metric) for r in by_arm['after']])
+                sb, sa = stats([r.get(metric) for r in by_arm[base]]), stats([r.get(metric) for r in by_arm[target]])
                 if sb is None and sa is None:
                     continue
                 d, pct, verdict = compare(sb, sa, better)
                 out.append({'scenario': sid, 'priority': PRIORITY.get(sid, (9, ''))[0], 'case': PRIORITY.get(sid, (9, ''))[1], 'before_arm': base, 'metric': metric, 'unit': unit, 'better': better,
                             'before_median': sb and sb['median'], 'before_min': sb and sb['min'], 'before_max': sb and sb['max'], 'before_n': sb and sb['n'],
                             'after_median': sa and sa['median'], 'after_min': sa and sa['min'], 'after_max': sa and sa['max'], 'after_n': sa and sa['n'],
-                            'delta': d, 'delta_pct': pct, 'paired_delta_pct_median': paired(by_arm, metric, base, 'after'), 'verdict': verdict,
+                            'delta': d, 'delta_pct': pct, 'paired_delta_pct_median': paired(by_arm, metric, base, target), 'verdict': verdict,
                             'before_archive_sha256': ((facts_data or {}).get('arms', {}).get(base, {}).get('game_arcd_sha256') or '')[:16],
-                            'after_archive_sha256': ((facts_data or {}).get('arms', {}).get('after', {}).get('game_arcd_sha256') or '')[:16]})
+                            'after_archive_sha256': ((facts_data or {}).get('arms', {}).get(target, {}).get('game_arcd_sha256') or '')[:16]})
     return out
 
 
@@ -215,7 +216,7 @@ def report(args):
     out = Path(args.out)
     runs = load_runs(out)
     facts_data = json.loads((out / 'facts.json').read_text()) if (out / 'facts.json').is_file() else None
-    rows = table_rows(runs, facts_data)
+    rows = table_rows(runs, facts_data, args.target)
     csv_path = Path(args.csv) if args.csv else out / 'benchmark-before-after.csv'
     if rows:
         with open(csv_path, 'w', newline='') as f:
@@ -264,6 +265,7 @@ def main(argv=None):
     r.add_argument('--max-wait-h', type=float, default=3.0)
     r.add_argument('--display', choices=['nested', 'headless'], default='nested', help='headless: run inside `gamescope --backend headless` (the caller starts it), no screen-lock gate; the same for every arm')
     sub.choices['report'].add_argument('--csv')
+    sub.choices['report'].add_argument('--target', default='after', help='the arm every other arm is compared with (after; opt for the table of the optimization)')
     args = parser.parse_args(argv)
     return {'facts': facts, 'run': run, 'report': report}[args.cmd](args)
 

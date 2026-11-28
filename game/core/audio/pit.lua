@@ -155,13 +155,16 @@ local function limiter_step(state,mine,i,rec,now)
     end
     if state.on_pit_limiter then state.on_pit_limiter(i,which,sound,now,registered,handle~=nil) end
 end
+-- the order of the moments of one frame (the player's crew first, then by distance, then by kart): a function of its own, so that a frame does not make a new one
+local function by_priority(a,b) if a.human~=b.human then return a.human end if a.distance~=b.distance then return a.distance<b.distance end return a.kart<b.kart end
 function M.step(state,session)
     local mine=state.pit_audio
     if not mine then mine={karts={},counts=counts(),limiter=limiter_counts()};state.pit_audio=mine end
     local c=mine.counts
-    local visible=M.visible(session)
+    -- (S4-39) what the picture shows of the crews is worked out only in a frame in which a crew is at work (visible is only read for a kart in PIT_SERVICING): in most frames of a race nobody is
+    local visible
     local duck=false
-    local pending={}
+    local pending
     for i,k in ipairs(session.karts) do
         local p=k.pit
         local rec=mine.karts[i]
@@ -184,21 +187,24 @@ function M.step(state,session)
             local duration=p.duration or 3
             duck=duck or human
             if rec.t<0 then c.services=c.services+1 end
+            visible=visible or M.visible(session)
             local gain,pan=placed(session,i,human,visible)
             for _,a in ipairs(M.ACTIONS) do
                 if not rec.fired[a.marker] and t>=a.at then
                     rec.fired[a.marker]=true
                     if (t-a.at)*duration>M.LATE then c.late=c.late+1                    -- the moment is past
                     elseif gain<M.AUDIBLE then if visible[i] then c.far=c.far+1 else c.unseen=c.unseen+1 end
-                    else pending[#pending+1]={kart=i,action=a,gain=gain,pan=pan,human=human,service=t,duration=duration,distance=visible[i] or 0} end
+                    else pending=pending or {};pending[#pending+1]={kart=i,action=a,gain=gain,pan=pan,human=human,service=t,duration=duration,distance=visible[i] or 0} end
                 end
             end
             rec.t=t
-        else rec.t=-1;rec.fired={} end
+        else rec.t=-1;if next(rec.fired)~=nil then rec.fired={} end end          -- (S4-39) an empty set stays the one it is
     end
     -- the moments of this frame, the player's crew first, then the others by distance: the voice service gives a sound with one voice to whoever asks first, so the order is the decision
-    table.sort(pending,function(a,b) if a.human~=b.human then return a.human end if a.distance~=b.distance then return a.distance<b.distance end return a.kart<b.kart end)
-    for _,cue in ipairs(pending) do M.play(state,c,cue) end
+    if pending then
+        table.sort(pending,by_priority)
+        for _,cue in ipairs(pending) do M.play(state,c,cue) end
+    end
     if (state.pit_music_duck or false)~=duck then          -- (nil is "not ducked": the first frame of a race no longer sends a release for a duck that never began)
         state.pit_music_duck=duck;audio.music_hook("duck",{reason="pit_service",active=duck})
     end
