@@ -3,6 +3,8 @@
 
 Run under Xvfb (the engine of the last `./tools/defold build`), once per journey:
     xvfb-run -a -s "-screen 0 1280x720x24" python3 tools/audio_pipeline/life_journey.py <engine> <journey> [--cycles N]
+    python3 tools/audio_pipeline/life_journey.py <engine> <journey> --display nested     # the real presentation path, no xvfb-run (a private Xwayland)
+Both modes: a private network namespace (the engine service listens on every interface), the Radeon driver only, the engine's resource registry written to <label>.res.jsonl at every quiet point.
     journeys:  boot     the cold start: intro, title, main menu, settings, credits, quit
                tour     the scene-change loop over the five tracks of the world, twice (--cycles 10): track select, race, pause, resume, retry, leave, the next track
                endurance the same loop on ONE track, N times (--cycles 8): what grows when nothing new is loaded
@@ -12,14 +14,44 @@ It uses the key sequences of Sprint 2's own probes (tools/validation/menu_probe.
 tools/audio_pipeline/life_report.py turns them into docs/engineering/audio-sprint-4/audio-lifecycle-log.csv and the checks of 13-qa-results.md. An isolated save profile is removed afterwards.
 """
 import argparse
+import json
 import os
 import re
+import signal
 import sys
 import time
+import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'tools/validation'))
+sys.path.insert(0, str(ROOT / 'tools'))
+from dev_lib.common import NestedX, SERVICE_RE, ensure_private_netns  # noqa: E402
+from audio_pipeline import baseline  # noqa: E402
+from audio_pipeline.life_report import parse_resources, resource_summary  # noqa: E402
+
+# the engine's service (the web profiler: /resources_data) listens on EVERY interface: the whole journey runs inside a private network namespace (the project's rule for debug engines)
+ensure_private_netns([sys.executable, *sys.argv])
+os.environ['DM_SERVICE_PORT'] = 'dynamic'
+# only the Radeon (the reference GPU of the game): the NVIDIA card is the owner's, shared with other programs, and is never opened by a journey (it used to be: S4-37 ran its first journeys on it)
+os.environ['VK_DRIVER_FILES'] = os.environ['VK_ICD_FILENAMES'] = baseline.RADEON_ICD
+os.environ['RIFF_NO_DIALOG'] = '1'
+
+
+def _terminate(*_):
+    raise SystemExit(143)                           # so the `finally` blocks run: engine, nested display and save profile are cleaned up
+
+
+signal.signal(signal.SIGTERM, _terminate)
+NESTED = None
+if '--display' in sys.argv and sys.argv[sys.argv.index('--display') + 1] == 'nested':
+    # the real presentation path: a private Xwayland (never the owner's desktop). Needs a Wayland session and an unlocked screen (a locked screen runs a nested window at 1 fps); the keys go by XTest to it.
+    state = baseline.machine_state()
+    if not state['ok']:
+        raise SystemExit('BLOCKED: the screen is locked or off (%s): a nested game window runs at 1 fps' % state)
+    NESTED = NestedX(1280, 720)
+    os.environ['DISPLAY'] = NESTED.display
+    os.environ.pop('WAYLAND_DISPLAY', None)
 OUT = ROOT / 'build/s437'
 OUT.mkdir(parents=True, exist_ok=True)
 os.environ.setdefault('RIFF_SHELL_EVIDENCE', str(OUT / 'shots'))
@@ -34,14 +66,29 @@ os.environ['ALSOFT_DRIVERS'] = 'null'
 QUIET = 4.6        # the recorder's quiet point (2.5 s) plus the flood (0.85 s) plus a margin
 
 
+LABEL = {'name': None}
+
+
 def start(label, profile, extra=()):
     # the real mixer (OpenAL Soft with its `null` driver: nothing reaches the speakers, but time and the end of every sound are real) instead of Defold's own null device, whose natural ends are not reported
-    run = Run(label, profile, ('--config=racing.audio_life=flood', '--config=sound.device=default', *extra))
+    (OUT / ((LABEL['name'] or label) + '.res.jsonl')).unlink(missing_ok=True)
+    run = Run(LABEL['name'] or label, profile, ('--config=racing.audio_life=flood', '--config=sound.device=default', *extra))
     fixture.run = run
     return run
 
 
 SEEN = {'seq': 0}
+
+
+def record_resources(run, shell):
+    """What the ENGINE has loaded right now (its own resource registry), one line per quiet point in <label>.res.jsonl: a sound resource that survives a scene change shows here, however small."""
+    found = SERVICE_RE.search(run.log.read_text())
+    if not found:
+        raise RuntimeError('the engine service did not start (no resource listing)')
+    data = urllib.request.urlopen('http://127.0.0.1:%s/resources_data' % found.group(1), timeout=15).read()
+    line = {'seq': SEEN['seq'], 'shell': shell, **resource_summary(parse_resources(data))}
+    with open(run.log.with_suffix('.res.jsonl'), 'a') as stream:
+        stream.write(json.dumps(line) + '\n')
 
 
 def snapshot_after(run, tag, shell, timeout=30):
@@ -62,6 +109,7 @@ def dwell(run, shell, flood=True, extra=.3):
     """Stay on this screen until the recorder has had its quiet point and, on a screen where it floods, its engine-side count: a key press during the flood would be answered by a sound the flood
     leaves no instance for (the first run of the boot journey showed exactly that: a refused screen swish that never answers its stop is the probe's own doing)."""
     snapshot_after(run, 'quiet', shell)
+    record_resources(run, shell)
     if flood:
         snapshot_after(run, 'flood', shell)
     time.sleep(extra)
@@ -255,13 +303,15 @@ def main():
     parser.add_argument('engine')
     parser.add_argument('journey', choices=('boot', 'tour', 'finish', 'endurance'))
     parser.add_argument('--cycles', type=int, default=10)
+    parser.add_argument('--display', choices=('xvfb', 'nested'), default='xvfb', help='xvfb (default, run under xvfb-run: software rasteriser) or nested (a private Xwayland and the Radeon driver)')
     parser.add_argument('--label', help='name of the log (default: the journey): a run on another build is kept under its own name')
     args = parser.parse_args()
+    LABEL['name'] = args.label
     profile = 'life-%s-%d' % (args.journey, os.getpid())
     saves = []
     try:
         if args.journey == 'tour':
-            run = cycles(profile, saves, args.cycles, label=args.label or 'tour')
+            run = cycles(profile, saves, args.cycles, label='tour')
         elif args.journey == 'endurance':
             run = endurance(profile, saves, args.cycles)
         else:
@@ -274,6 +324,8 @@ def main():
             if r.process.poll() is None:
                 r.close()
             clean(r)
+        if NESTED:
+            NESTED.close()
 
 
 if __name__ == '__main__':

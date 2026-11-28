@@ -129,6 +129,38 @@ class ReportTool(unittest.TestCase):
         explained = line(tag='flood') + ' engine_free=45 engine_held=3 unmanaged=2 pending_stops=2 flood_plays=60'
         self.assertEqual('', rows_for(explained)[0]['findings'])         # two stops that are still on their way hold their instances until they are answered
 
+    def test_the_lost_stops_are_booked_to_the_end_of_the_race_that_caused_them(self):
+        def row(tag, shell, unconfirmed=0, started=1):
+            return dict(journey='j', tag=tag, shell=shell, unconfirmed=unconfirmed, started=started)
+        rows = [row('end', 'RACE_INTRO', 0), row('end', 'RACE_INTRO', 0), row('end', 'TRACK_SELECT', 0), row('quiet', 'TRACK_SELECT', 9), row('end', 'RACE_LOADING', 9, started=0)]
+        result = report_tool.lost_stops(rows)
+        self.assertEqual({'RACE_INTRO': 2, 'TRACK_SELECT': 1}, result['race_ends_into'])
+        self.assertEqual({'TRACK_SELECT': 9}, result['lost_stops_after_end_into'])
+
+    def test_the_resource_listing_of_the_engine_is_read(self):
+        import struct
+
+        def text(s):
+            raw = s.encode()
+            return struct.pack('<H', len(raw)) + raw
+        data = text('RESS') + text('/a/b.oggc') + text('.oggc') + struct.pack('<III', 1000, 900, 2) + text('/a/c.soundc') + text('.soundc') + struct.pack('<III', 40, 40, 3)
+        rows = report_tool.parse_resources(data)
+        self.assertEqual([('/a/b.oggc', '.oggc', 1000, 900, 2), ('/a/c.soundc', '.soundc', 40, 40, 3)], rows)
+        summary = report_tool.resource_summary(rows)
+        self.assertEqual((1, 1000, 2), (summary['sound_data_count'], summary['sound_data_bytes'], summary['sound_data_refs']))
+        self.assertEqual((1, 40), (summary['sound_count'], summary['sound_bytes']))
+        with self.assertRaises(ValueError):
+            report_tool.parse_resources(text('NOPE'))
+
+    def test_a_sound_resource_that_survives_a_scene_change_is_a_difference(self):
+        def row(count, size, components):
+            return dict(shell='MAIN_MENU', banks='music_menu,ui', music_loaded='music_menu', sound_data=count, sound_data_bytes=size, sound_components=components)
+        same = report_tool.engine_resources([row(13, 1032928, 14), row(13, 1032928, 14), row(13, 1032928, 14)])
+        self.assertEqual([], same['differences'])
+        leak = report_tool.engine_resources([row(13, 1032928, 14), row(14, 1040000, 15), row(13, 1032928, 14)])
+        self.assertEqual(1, len(leak['differences']))
+        self.assertEqual([(13, 1032928, 14), (14, 1040000, 15)], leak['differences'][0]['seen'])
+
     def test_the_slope_of_a_series(self):
         self.assertAlmostEqual(2.0, report_tool.slope([1, 3, 5, 7, 9]), places=6)
         self.assertEqual(0.0, report_tool.slope([4, 4, 4, 4]))
@@ -157,7 +189,7 @@ class Journeys(unittest.TestCase):
         for shell in ('INTRO', 'TITLE', 'MAIN_MENU', 'SETTINGS', 'CREDITS', 'TRACK_SELECT', 'DIFFICULTY', 'RACE_LOADING', 'RACE_INTRO', 'RACE', 'PAUSE', 'RACE_FINISH', 'REWIND_OFFER', 'REWIND_PLAY', 'RESULTS'):
             self.assertIn(shell, shells, shell)
         self.assertGreaterEqual(journeys['tour']['snapshots'], 150)
-        self.assertGreaterEqual(journeys['endurance']['snapshots'], 150)
+        self.assertGreaterEqual(journeys['endurance']['snapshots'], 1000)
 
     def test_no_journey_has_a_finding(self):
         for name, journey in self.report['journeys'].items():
@@ -174,20 +206,21 @@ class Journeys(unittest.TestCase):
                 floods += u['floods']
                 self.assertEqual(0, u['max'], name)
                 self.assertGreaterEqual(u['engine_free_min'], 30, name)        # the 48 instances: the most a race holds is 15 (peak 33 voices managed)
-        self.assertGreaterEqual(floods, 100)
+        self.assertGreaterEqual(floods, 250)
 
     def test_the_acceptance_criteria_of_the_endurance_run_all_pass(self):
         criteria = self.report['criteria']
-        self.assertEqual({'teardown_clean', 'entries_flat_at_teardown', 'voices_floor_constant', 'rss_plateau', 'unmanaged_zero'}, set(criteria))
+        self.assertEqual({'teardown_clean', 'entries_flat_at_teardown', 'voices_floor_constant', 'rss_plateau', 'sound_resources_exact', 'unmanaged_zero'}, set(criteria))
         for name, c in criteria.items():
             self.assertTrue(c.get('pass'), name)
         g = self.report['journeys']['endurance']['growth']['pause_first']
-        self.assertEqual(20, g['cycles'])
+        self.assertEqual(40, g['cycles'])
         floor = g['voices_floor_first_last_third']
         self.assertLessEqual(floor[1], floor[0])                              # a leaked voice never goes away: the floor would rise
-        self.assertLess(abs(g['rss_mb_slope_per_cycle']), 1.5)
+        self.assertLess(g['rss_mb_slope_per_cycle'], 0.57)                       # no growth after the warm-up (it is falling: -0.55)
+        self.assertLess(g['rss_mb_head_tail'][1] - g['rss_mb_head_tail'][0], 0.57 * (g['warm_cycles'] - 5))
         e = self.report['journeys']['endurance']['growth']['race_end']
-        self.assertEqual(60, e['cycles'])
+        self.assertEqual(120, e['cycles'])
         self.assertLess(abs(e['audio_entries_slope_per_race']), 1)
 
     def test_the_main_menu_never_plays_a_race_cue_after_the_fix(self):
@@ -195,6 +228,35 @@ class Journeys(unittest.TestCase):
         self.assertGreaterEqual(len(menu), 80)
         for r in menu:
             self.assertTrue(r['music_current'].startswith(('menu_main', 'razorline_riot_preview', 'iron_chorus_preview', 'cathedral_of_ash_preview', 'machine_reign_preview', 'frostfire_run_preview')), (r['journey'], r['seq'], r['music_current']))
+
+    def test_every_journey_ran_on_the_reference_gpu(self):
+        for name, journey in self.report['journeys'].items():
+            self.assertIn('Radeon 890M', journey['device'], name)           # not the NVIDIA card, not a software rasteriser
+
+    def test_the_engines_own_sound_resources_are_the_same_every_time_a_state_comes_round(self):
+        points = 0
+        for name, journey in self.report['journeys'].items():
+            r = journey['engine_resources']
+            self.assertEqual([], r['differences'], name)
+            points += r['points']
+            if name != 'before_fix':
+                self.assertEqual([[13, 1032928, 14]], r['main_menu'], name)    # the main menu holds the same 13 sound files after any number of races as after the cold start
+        self.assertGreaterEqual(points, 400)
+
+    def test_stops_are_lost_only_where_the_race_collection_is_unloaded(self):
+        for name in ('tour', 'endurance'):
+            lost = self.report['journeys'][name]['lost_stops']
+            self.assertEqual(['RACE_INTRO', 'TRACK_SELECT'], sorted(lost['race_ends_into']))
+            self.assertNotIn('RACE_INTRO', lost['lost_stops_after_end_into'])     # a restart keeps the collection: every stop is answered
+            self.assertEqual({'TRACK_SELECT'}, set(lost['lost_stops_after_end_into']))
+            self.assertEqual(lost['race_ends_into']['RACE_INTRO'], lost['race_ends_into']['TRACK_SELECT'])
+
+    def test_a_refused_start_is_the_rule_of_the_registry_not_a_shortage(self):
+        for name, journey in self.report['journeys'].items():
+            refused = journey['refused_starts']
+            for kind in ('category_full', 'no_bank', 'paused', 'no_component'):
+                self.assertNotIn(kind, refused['kinds'], name)
+        self.assertLessEqual(self.report['journeys']['finish']['refused_starts']['total'], 3)
 
     def test_the_same_track_gives_the_same_voices_every_time_it_comes_round(self):
         tracks = self.report['journeys']['tour']['by_track']

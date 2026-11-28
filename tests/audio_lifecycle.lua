@@ -73,7 +73,7 @@ socket=socket or {gettime=function() return 0 end}
 life.snapshot("quiet");life.snapshot("tick");print=real_print
 check(#lines==2 and lines[1]:find("AUDIO_LIFE seq=1 tag=quiet",1,true),'one line per snapshot')
 for _,key in ipairs({"seq","tag","t","shell","rev","voices","loops","sfx","ambience","ui","music_voices","by_bank","components","without_id","dups","engines","started","ended","stopping","unconfirmed","stale",
-    "play_failures","stop_failures","denied","evictions","peak","stops_pending","stops_lost","banks","mode","cur","out","menu","sting","dest","fade","sting_out","loaded","retiring","loading","pending","lua_kb",
+    "play_failures","stop_failures","denied","evictions","peak","denied_kinds","denied_by","stops_pending","stops_lost","banks","mode","cur","out","menu","sting","dest","fade","sting_out","loaded","retiring","loading","pending","lua_kb",
     "audio_entries","audio_top","rss_kb","hwm_kb"}) do check(lines[1]:find(" "..key.."=",1,true),'field '..key) end
 local entries=tonumber(lines[1]:match("audio_entries=(%d+)"));check(entries and entries>0,'the audio modules hold entries')
 life.set_mode("0");check(not life.enabled(),'the switch turns it off')

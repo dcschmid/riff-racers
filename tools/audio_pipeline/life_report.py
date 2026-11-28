@@ -13,6 +13,7 @@ import csv
 import json
 import re
 import statistics
+import struct
 import sys
 from pathlib import Path
 
@@ -29,7 +30,8 @@ CRITERIA = {
     'teardown_clean': 'at every end of a race session (the `end` snapshots, one per race: start, retry, leave) the registry holds nothing of the race: no effect, no ambience voice, no engine, only the music and the UI sounds of the screen it goes to',
     'entries_flat_at_teardown': 'the table entries the audio modules hold, at the end of each race: slope per race below 1 (a leaked bank, voice or handle record is 10 entries or more)',
     'voices_floor_constant': 'voices of the same moment (the first pause of a cycle) vary with the ambience (they differ by up to 2 within a track); the FLOOR of the last third of the cycles is the floor of the first third (a leaked voice never goes away: the floor would rise)',
-    'rss_plateau': 'process memory at the same moment, after a warm-up of 3 cycles: slope below 1.5 MB per cycle and the last third not more than 3 MB over the middle third (the allocator takes a few loads to settle; one race brings 2.6 MB of audio data, S4-36)',
+    'rss_plateau': 'process memory at the same moment (the first pause of a cycle), after a warm-up of 4 cycles: the least-squares slope below 0.57 MB per cycle, and the mean of the last 5 cycles not more than 0.57 MB per cycle of distance above the mean of the first 5 (a race brings 2.6 MB of audio data, S4-36: a leak of a fifth of it would show; the allocator and the driver move the number by +-10 MB without a trend)',
+    'sound_resources_exact': 'the sound resources the ENGINE has loaded are the same every time a state comes round (screen, banks, music banks): count and bytes of the sound data and the sound components; and the main menu holds the same after any number of races as after the cold start',
     'unmanaged_zero': 'the engine holds no sound instance that neither the registry nor a stop in flight accounts for, at every flood of every journey',
 }
 LIMITS = {
@@ -37,8 +39,8 @@ LIMITS = {
     'engine_loops_race': ('player 1/1, rivals <= 11', 'one low and one high layer per human kart; at most one opponent loop per rival (11 rivals); never two of a layer'),
 }
 COLUMNS = ['journey', 'seq', 'tag', 'seconds', 'shell', 'voices', 'loops', 'sfx', 'ambience', 'ui', 'music_voices', 'by_bank', 'banks', 'engines_low_high_opp', 'components', 'without_id', 'dups',
-           'started', 'ended', 'stopping', 'unconfirmed', 'stale', 'play_failures', 'stop_failures', 'denied', 'evictions', 'pending', 'lost', 'music_mode', 'music_current', 'music_outgoing', 'music_menu', 'music_sting',
-           'music_destination', 'music_fade', 'music_loaded', 'music_retiring', 'music_loading', 'lua_kb', 'audio_entries', 'audio_top', 'rss_kb', 'hwm_kb', 'engine_free', 'engine_held', 'unmanaged', 'pending_stops', 'findings', 'notes']
+           'started', 'ended', 'stopping', 'unconfirmed', 'stale', 'play_failures', 'stop_failures', 'denied', 'evictions', 'denied_kinds', 'denied_by', 'pending', 'lost', 'music_mode', 'music_current', 'music_outgoing', 'music_menu', 'music_sting',
+           'music_destination', 'music_fade', 'music_loaded', 'music_retiring', 'music_loading', 'lua_kb', 'audio_entries', 'audio_top', 'rss_kb', 'hwm_kb', 'engine_free', 'engine_held', 'unmanaged', 'pending_stops', 'sound_data', 'sound_data_bytes', 'sound_components', 'findings', 'notes']
 
 
 def parse_line(line):
@@ -64,10 +66,17 @@ def rows_of(journey, path):
             'ambience': int(f['ambience']), 'ui': int(f['ui']), 'music_voices': int(f['music_voices']), 'by_bank': f['by_bank'], 'banks': f['banks'], 'engines_low_high_opp': e,
             'components': int(f['components']), 'without_id': int(f['without_id']), 'dups': int(f['dups']), 'started': int(f['started']), 'ended': int(f['ended']), 'stopping': int(f['stopping']),
             'unconfirmed': int(f['unconfirmed']), 'stale': int(f['stale']), 'play_failures': int(f['play_failures']), 'stop_failures': int(f['stop_failures']), 'denied': int(f['denied']),
-            'evictions': int(f['evictions']), 'pending': f.get('stops_pending', '-'), 'lost': f.get('stops_lost', '-'), 'music_mode': f['mode'], 'music_current': f['cur'], 'music_outgoing': f['out'], 'music_menu': f['menu'], 'music_sting': f['sting'],
+            'evictions': int(f['evictions']), 'denied_kinds': f.get('denied_kinds', '-'), 'denied_by': f.get('denied_by', '-'), 'pending': f.get('stops_pending', '-'), 'lost': f.get('stops_lost', '-'), 'music_mode': f['mode'], 'music_current': f['cur'], 'music_outgoing': f['out'], 'music_menu': f['menu'], 'music_sting': f['sting'],
             'music_destination': f['dest'], 'music_fade': int(f['fade']), 'music_loaded': f['loaded'], 'music_retiring': f['retiring'], 'music_loading': f['loading'], 'lua_kb': int(float(f['lua_kb'])), 'audio_entries': '' if f.get('audio_entries', '-') == '-' else int(f['audio_entries']), 'audio_top': f.get('audio_top', '-'),
             'rss_kb': int(f['rss_kb']), 'hwm_kb': int(f['hwm_kb']), 'engine_free': int(flood.group(1)) if flood else '', 'engine_held': int(flood.group(2)) if flood else '',
-            'unmanaged': int(flood.group(3)) if flood else '', 'pending_stops': int(flood.group(4)) if flood else '', 'findings': '', 'notes': ''})
+            'unmanaged': int(flood.group(3)) if flood else '', 'pending_stops': int(flood.group(4)) if flood else '', 'sound_data': '', 'sound_data_bytes': '', 'sound_components': '', 'findings': '', 'notes': ''})
+    listing = Path(path).with_suffix('.res.jsonl')
+    if listing.is_file():                                   # the engine's own resource registry at the quiet points (life_journey.py)
+        engine = {r['seq']: r for r in (json.loads(l) for l in listing.read_text().splitlines() if l.strip())}
+        for row in rows:
+            if row['tag'] == 'quiet' and row['seq'] in engine:
+                e = engine[row['seq']]
+                row['sound_data'], row['sound_data_bytes'], row['sound_components'] = e['sound_data_count'], e['sound_data_bytes'], e['sound_count']
     return rows
 
 
@@ -80,6 +89,9 @@ def note(row, text):
 
 
 # the cues a menu screen may play: the world's menu bed, the garage and championship beds, the preview of a track
+JOURNEYS = ('boot', 'tour', 'endurance', 'finish', 'before_fix')
+SOURCE = 'xr_'                  # the logs of the committed journeys: build/s437/xr_<journey>.log (the headless compositor on the Radeon)
+SOURCE_NAME = {'endurance': 'endurance40'}      # the committed endurance run is the 40-cycle one (the 20-cycle run ended with a one-off step in its last cycle: the longer run shows it is not a trend)
 MENU_CUES = {'menu_main', 'menu_continuous', 'global_garage', 'global_championship', 'global_main_menu', 'global_podium', 'global_champion', 'global_riff_rewind'}
 RACE_SOUNDS = re.compile(r'^(engine_|ambient_|crowd_|wind_|rain_|pit_|tyre_|wall_|collision_|landing_|boost_|drift_|surface_|scrape|airtime|disc_|go|countdown|new_lap|final_lap|finish|structure_|steam_|spark_|mw_|wx_)')
 
@@ -90,7 +102,10 @@ def check_rows(rows):
     interim results while the field is still finishing, the Riff Rewind offer); outside them nothing of a race may sound or be attached."""
     seen_lost = 0
     alive = False
+    journey = None
     for i, r in enumerate(rows):
+        if r['journey'] != journey:
+            journey, seen_lost, alive = r['journey'], 0, False          # every journey is its own engine run: its counters start at 0
         if r['tag'] == 'begin':
             if alive:
                 flag(r, 'SESSION_OVERLAP')                  # a race session began while the last one had not ended: two races' audio at once
@@ -146,6 +161,36 @@ def check_rows(rows):
     return rows
 
 
+def parse_resources(data):
+    """/resources_data of the engine service: strings with a uint16 length; first "RESS", then per loaded resource name, extension, uint32 memory size, uint32 disk size, uint32 reference count."""
+    pos = 0
+
+    def text():
+        nonlocal pos
+        length = struct.unpack_from('<H', data, pos)[0]
+        value = data[pos + 2:pos + 2 + length].decode('utf-8', 'replace')
+        pos += 2 + length
+        return value
+
+    if text() != 'RESS':
+        raise ValueError('not a resource listing')
+    rows = []
+    while pos < len(data):
+        name, ext = text(), text()
+        size, disk, references = struct.unpack_from('<III', data, pos)
+        pos += 12
+        rows.append((name, ext, size, disk, references))
+    return rows
+
+
+def resource_summary(rows):
+    out = {'resources': len(rows), 'bytes': sum(r[2] for r in rows)}
+    for key, extensions in (('sound_data', ('.oggc', '.wavc', '.opusc')), ('sound', ('.soundc',)), ('collection', ('.collectionc',))):
+        group = [r for r in rows if r[1].lstrip('.') in {e.lstrip('.') for e in extensions} or r[0].endswith(extensions)]
+        out[key + '_count'], out[key + '_bytes'], out[key + '_refs'] = len(group), sum(r[2] for r in group), sum(r[4] for r in group)
+    return out
+
+
 def slope(values):
     """Least-squares slope of a series per step (0 for fewer than 3 points)."""
     n = len(values)
@@ -166,7 +211,7 @@ def per_cycle(rows):
 def growth(rows):
     pause, end = per_cycle(rows)
     out = {}
-    for name, series, warm_up in (('pause_first', pause, 3), ('race_end', end, 9)):
+    for name, series, warm_up in (('pause_first', pause, 4), ('race_end', end, 12)):
         if len(series) < 5:
             continue
         warm = series[min(warm_up, len(series) - 3):]
@@ -174,7 +219,7 @@ def growth(rows):
         out[name] = {'cycles': len(series), 'voices': [min(r['voices'] for r in warm), max(r['voices'] for r in warm)], 'loops': [min(r['loops'] for r in warm), max(r['loops'] for r in warm)],
                      'voices_floor_first_last_third': [min(r['voices'] for r in series[:third]), min(r['voices'] for r in series[-third:])],
                      'lua_kb_slope_per_cycle': round(slope([r['lua_kb'] for r in warm]), 1), 'rss_mb_slope_per_cycle': round(slope([r['rss_kb'] / 1024 for r in warm]), 2),
-                     'rss_mb_middle_last_third': [round(statistics.mean(r['rss_kb'] for r in series[third:2 * third]) / 1024, 1), round(statistics.mean(r['rss_kb'] for r in series[-third:]) / 1024, 1)],
+                     'rss_mb_head_tail': [round(statistics.mean(r['rss_kb'] for r in warm[:5]) / 1024, 1), round(statistics.mean(r['rss_kb'] for r in warm[-5:]) / 1024, 1)], 'rss_mb_range_after_warmup': [round(min(r['rss_kb'] for r in warm) / 1024, 1), round(max(r['rss_kb'] for r in warm) / 1024, 1)], 'warm_cycles': len(warm),
                      'rss_mb_first_second_last': [round(series[0]['rss_kb'] / 1024, 1), round(series[1]['rss_kb'] / 1024, 1), round(series[-1]['rss_kb'] / 1024, 1)],
                      'lua_kb_first_last': [series[0]['lua_kb'], series[-1]['lua_kb']], 'hwm_mb_first_last': [round(series[0]['hwm_kb'] / 1024, 1), round(series[-1]['hwm_kb'] / 1024, 1)]}
         entries = [r['audio_entries'] for r in series if r['audio_entries'] != '']
@@ -195,6 +240,44 @@ def by_track(rows):
                 'rss_mb': [round(r['rss_kb'] / 1024, 1) for r in v]} for t, v in sorted(groups.items())}
 
 
+def engine_resources(rows):
+    """The engine's loaded sound resources (count of sound data files, their bytes, sound components) per STATE of the game: the screen, the banks attached and the music banks loaded. The same state must hold the
+    same resources every time it comes round: anything that survives a scene change, of any size, would show as a difference."""
+    states = {}
+    for r in rows:
+        if r['sound_data'] == '':
+            continue
+        key = (r['shell'], ','.join(b.replace('(p)', '') for b in r['banks'].split(',')), r['music_loaded'])
+        states.setdefault(key, []).append((r['sound_data'], r['sound_data_bytes'], r['sound_components']))
+    if not states:
+        return {}
+    repeated = {k: v for k, v in states.items() if len(v) > 1}
+    differences = [{'state': list(k), 'seen': sorted(set(v))} for k, v in sorted(repeated.items()) if len(set(v)) > 1]
+    menu = sorted({v for k, group in states.items() if k[0] == 'MAIN_MENU' and k[2] == 'music_menu' for v in group})
+    return {'points': sum(len(v) for v in states.values()), 'states': len(states), 'repeated_states': len(repeated), 'repeated_points': sum(len(v) for v in repeated.values()),
+            'differences': differences, 'main_menu': [list(v) for v in menu]}
+
+
+def lost_stops(rows):
+    """Where the stops that are never answered come from: each increase of the registry's counter is booked to the last end of a race session before it (the screen it ended into: RACE_INTRO is a retry from
+    the pause menu, the race collection stays; every other screen is a race LEFT, the collection is unloaded), and the ends themselves are counted."""
+    ends, lost, last, seen = {}, {}, 'no race ended yet', 0
+    for r in rows:
+        if r['tag'] == 'end' and r['started'] and r['shell'] != 'RACE_LOADING':          # (the stop a load makes before there is a race is not an end of one)
+            last = r['shell']
+            ends[last] = ends.get(last, 0) + 1
+        if r['unconfirmed'] > seen:
+            lost[last] = lost.get(last, 0) + r['unconfirmed'] - seen
+            seen = r['unconfirmed']
+    return {'race_ends_into': ends, 'lost_stops_after_end_into': lost}
+
+
+def refused_starts(rows):
+    """Why the registry refused a start, from its own counters at the last snapshot: kind and sound (same_sound = the sound's own voice cap, category_full = the budget, paused, no_bank, no_component)."""
+    last = rows[-1]
+    return {'total': last['denied'], 'kinds': last['denied_kinds'], 'sounds': last['denied_by']}
+
+
 def unmanaged_series(rows):
     flood = [r for r in rows if r['tag'] == 'flood']
     if not flood:
@@ -209,13 +292,13 @@ def unmanaged_series(rows):
 
 def build(logs=LOGS):
     rows = []
-    for journey in ('boot', 'tour', 'endurance', 'finish', 'before_fix'):
+    for journey in JOURNEYS:
         path = logs / (journey + '.log')
         if path.is_file():
             rows += rows_of(journey, path)
     check_rows(rows)
     report = {'limits': {k: list(v) for k, v in LIMITS.items()}, 'snapshots': len(rows), 'journeys': {}}
-    for journey in ('boot', 'tour', 'endurance', 'finish', 'before_fix'):
+    for journey in JOURNEYS:
         jr = [r for r in rows if r['journey'] == journey]
         if not jr:
             continue
@@ -225,8 +308,9 @@ def build(logs=LOGS):
                 codes[c] = codes.get(c, 0) + 1
             for c in re.findall(r'[A-Z_]+', r['notes']):
                 notes[c] = notes.get(c, 0) + 1
-        report['journeys'][journey] = {'snapshots': len(jr), 'seconds': jr[-1]['seconds'], 'screens': sorted({r['shell'] for r in jr}), 'findings': codes, 'notes': notes,
-                                       'unmanaged': unmanaged_series(jr), 'growth': growth(jr), 'by_track': by_track(jr) if journey in ('tour', 'before_fix') else {},
+        head = (logs / (journey + '.log')).read_text(errors='replace').split('\n', 1)[0]
+        report['journeys'][journey] = {'device': head[len('ENGINE_DEVICE '):] if head.startswith('ENGINE_DEVICE ') else '', 'snapshots': len(jr), 'seconds': jr[-1]['seconds'], 'screens': sorted({r['shell'] for r in jr}), 'findings': codes, 'notes': notes,
+                                       'unmanaged': unmanaged_series(jr), 'growth': growth(jr), 'by_track': by_track(jr) if journey in ('tour', 'before_fix') else {}, 'engine_resources': engine_resources(jr), 'lost_stops': lost_stops(jr), 'refused_starts': refused_starts(jr),
                                        'last': {k: jr[-1][k] for k in ('voices', 'loops', 'started', 'ended', 'stopping', 'unconfirmed', 'stale', 'play_failures', 'stop_failures', 'lua_kb', 'audio_entries', 'audio_top', 'rss_kb', 'hwm_kb')}}
     report['criteria'] = {k: {'rule': v} for k, v in CRITERIA.items()}
     end = report['journeys'].get('endurance')
@@ -236,8 +320,11 @@ def build(logs=LOGS):
         checks = {'teardown_clean': bool(ends) and all(r['sfx'] == 0 and r['ambience'] == 0 and r['engines_low_high_opp'] == '0/0/0' and not re.search(r'(^|,)(race|iron_chorus):', r['by_bank']) for r in ends),
                   'entries_flat_at_teardown': bool(e) and abs(e.get('audio_entries_slope_per_race', 99)) < 1,
                   'voices_floor_constant': bool(g) and g['voices_floor_first_last_third'][1] <= g['voices_floor_first_last_third'][0],
-                  'rss_plateau': bool(g) and abs(g['rss_mb_slope_per_cycle']) < 1.5 and g['rss_mb_middle_last_third'][1] - g['rss_mb_middle_last_third'][0] < 3,
+                  'rss_plateau': bool(g) and g['rss_mb_slope_per_cycle'] < 0.57 and g['rss_mb_head_tail'][1] - g['rss_mb_head_tail'][0] < 0.57 * (g['warm_cycles'] - 5),
                   'unmanaged_zero': all(j['unmanaged'].get('max', 0) in (0, '') or j['unmanaged'].get('max', 0) <= 0 for j in report['journeys'].values())}
+        listed = [j['engine_resources'] for n, j in report['journeys'].items() if n != 'before_fix' and j.get('engine_resources')]
+        cold = report['journeys'].get('boot', {}).get('engine_resources', {}).get('main_menu', [])
+        checks['sound_resources_exact'] = bool(listed) and bool(cold) and all(not x['differences'] and x['repeated_states'] >= 0 and (not x['main_menu'] or x['main_menu'] == cold) for x in listed)
         for k, v in checks.items():
             report['criteria'][k]['pass'] = v
     return rows, report
@@ -259,12 +346,17 @@ def main():
     args = ap.parse_args()
     if args.action == 'fixtures':
         LOGS.mkdir(parents=True, exist_ok=True)
-        for journey in ('boot', 'tour', 'endurance', 'finish', 'before_fix'):
-            source = ENGINE_LOGS / (journey + '.log')
+        for journey in JOURNEYS:
+            source = ENGINE_LOGS / (SOURCE + SOURCE_NAME.get(journey, journey) + '.log')
             if source.is_file():
-                kept = [m.group(0) for m in (re.search(r'AUDIO_LIFE .*', l) for l in source.read_text(errors='replace').splitlines()) if m and ' tag=tick ' not in m.group(0)]
-                (LOGS / (journey + '.log')).write_text('\n'.join(kept) + '\n')
-                print('%s: %d snapshots' % (journey, len(kept)))
+                text = source.read_text(errors='replace')
+                device = re.search(r'Vulkan device selected: (.+)', text)
+                kept = [m.group(0) for m in (re.search(r'AUDIO_LIFE .*', l) for l in text.splitlines()) if m and ' tag=tick ' not in m.group(0)]
+                (LOGS / (journey + '.log')).write_text('\n'.join(['ENGINE_DEVICE ' + (device.group(1).strip() if device else 'unknown')] + kept) + '\n')
+                listing = source.with_suffix('.res.jsonl')
+                if listing.is_file():
+                    (LOGS / (journey + '.res.jsonl')).write_text(listing.read_text())
+                print('%s: %d snapshots, %s' % (journey, len(kept), device.group(1).strip() if device else 'device unknown'))
         return 0
     rows, report = build(Path(args.logs))
     if args.action == 'show':

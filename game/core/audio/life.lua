@@ -104,6 +104,15 @@ local function stop_names(list,key)
     local names={};for name,n in pairs(counts) do names[#names+1]=name.."x"..n end
     table.sort(names);return #names>0 and table.concat(names,",") or "-"
 end
+-- why starts were refused (the registry's own counters): by kind, and the ten sounds that were refused most with their reason
+local function denied_detail()
+    local kinds,sounds={},{}
+    for kind,n in pairs(audio.voices.denied) do if n>0 then kinds[#kinds+1]=kind..":"..n end end
+    for key,n in pairs(audio.voices.denied_by) do sounds[#sounds+1]=key.."="..n end
+    table.sort(kinds);table.sort(sounds)
+    while #sounds>10 do table.remove(sounds) end
+    return #kinds>0 and table.concat(kinds,",") or "-",#sounds>0 and table.concat(sounds,",") or "-"
+end
 local function lost_names()
     local names={};for key,n in pairs(audio.voices.unconfirmed_by) do names[#names+1]=key.."x"..n end
     table.sort(names);return #names>0 and table.concat(names,",") or "-"
@@ -134,6 +143,7 @@ function M.snapshot(tag,extra)
         if not urls[h.url] then urls[h.url]=true;distinct=distinct+1 end
         if type(h.play_id)~="number" then without_id=without_id+1 end
     end
+    local denied_kinds,denied_by=denied_detail()
     local shell,rev=screen()
     local rss,hwm=memory()
     local heap
@@ -142,9 +152,9 @@ function M.snapshot(tag,extra)
     local entries,top="-","-"
     if tag=="quiet" or tag=="end" then local n,list=held();entries,top=tostring(n),list end
     print(string.format("AUDIO_LIFE seq=%d tag=%s t=%.3f shell=%s rev=%d voices=%d loops=%d sfx=%d ambience=%d ui=%d music_voices=%d by_bank=%s components=%d without_id=%d dups=%d engines=%d/%d/%d started=%d ended=%d stopping=%d unconfirmed=%d stale=%d "..
-        "play_failures=%d stop_failures=%d denied=%d evictions=%d peak=%d stops_pending=%s stops_lost=%s banks=%s %s lua_kb=%.0f audio_entries=%s audio_top=%s rss_kb=%d hwm_kb=%d%s",
+        "play_failures=%d stop_failures=%d denied=%d evictions=%d peak=%d denied_kinds=%s denied_by=%s stops_pending=%s stops_lost=%s banks=%s %s lua_kb=%.0f audio_entries=%s audio_top=%s rss_kb=%d hwm_kb=%d%s",
         state.seq,tag,socket.gettime(),shell,rev,v.count(),report.loops,cat.sfx,cat.ambience,cat.ui,cat.music,by_bank(),distinct,without_id,report.duplicate_components+report.duplicate_owners,engines.low,engines.high,engines.opponent,v.loop_started,v.loop_ended,report.stopping,report.unconfirmed_stops,
-        report.stale_callbacks,report.play_failures,report.stop_failures,(function() local n=0;for _,c in pairs(v.denied) do n=n+c end return n end)(),v.evictions,v.peak,stop_names(v.stopping,"sound"),lost_names(),attached(),music_fields(),heap,entries,top,rss,hwm,extra or ""))
+        report.stale_callbacks,report.play_failures,report.stop_failures,(function() local n=0;for _,c in pairs(v.denied) do n=n+c end return n end)(),v.evictions,v.peak,denied_kinds,denied_by,stop_names(v.stopping,"sound"),lost_names(),attached(),music_fields(),heap,entries,top,rss,hwm,extra or ""))
 end
 -- the engine-side count of free instances (see the head of this file)
 local function start_flood()
