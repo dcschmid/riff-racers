@@ -1,0 +1,142 @@
+{
+ "schema": "rr-listening-answers/1",
+ "note": "SUBJECTIVE: filled in by the owner while listening. null = not rated. Nothing here is measured, and no tool fills a null.",
+ "scale": "1 = bad .. 5 = very good (SUBJECTIVE: the owner rates, nothing here is measured)",
+ "date": null,
+ "listener": "owner",
+ "devices": {
+  "headphones": null,
+  "speakers": null
+ },
+ "system_volume_after_LT00": null,
+ "conditions": [
+  {
+   "id": "C1",
+   "name": "headphones",
+   "how": "wear your usual headphones, system volume fixed once with LT-00 and not changed afterwards",
+   "ratings": [
+    {
+     "stimulus": "LT-01",
+     "kind": "SUBJECTIVE",
+     "comment": null,
+     "balance": null,
+     "clarity": null,
+     "harshness": null,
+     "transitions": null,
+     "click_or_crackle": null
+    },
+    {
+     "stimulus": "LT-02",
+     "kind": "SUBJECTIVE",
+     "comment": null,
+     "balance": null,
+     "clarity": null,
+     "harshness": null,
+     "transitions": null,
+     "click_or_crackle": null
+    },
+    {
+     "stimulus": "LT-03",
+     "kind": "SUBJECTIVE",
+     "comment": null,
+     "balance": null,
+     "clarity": null,
+     "harshness": null,
+     "transitions": null,
+     "click_or_crackle": null
+    },
+    {
+     "stimulus": "LT-04",
+     "kind": "SUBJECTIVE",
+     "comment": null,
+     "balance": null,
+     "clarity": null,
+     "harshness": null,
+     "transitions": null,
+     "click_or_crackle": null
+    }
+   ]
+  },
+  {
+   "id": "C2",
+   "name": "laptop speakers",
+   "how": "the built-in speakers (the machine default): set the volume again with LT-00 so that the 1 kHz tone is comfortable, then do not change it",
+   "ratings": [
+    {
+     "stimulus": "LT-01",
+     "kind": "SUBJECTIVE",
+     "comment": null,
+     "balance": null,
+     "clarity": null,
+     "harshness": null,
+     "transitions": null,
+     "click_or_crackle": null
+    },
+    {
+     "stimulus": "LT-03",
+     "kind": "SUBJECTIVE",
+     "comment": null,
+     "balance": null,
+     "clarity": null,
+     "harshness": null,
+     "transitions": null,
+     "click_or_crackle": null
+    },
+    {
+     "stimulus": "LT-04",
+     "kind": "SUBJECTIVE",
+     "comment": null,
+     "balance": null,
+     "clarity": null,
+     "harshness": null,
+     "transitions": null,
+     "click_or_crackle": null
+    }
+   ]
+  },
+  {
+   "id": "C3",
+   "name": "mono",
+   "how": "headphones or speakers, LT-05 is the mono fold-down of LT-03: compare it with LT-03 (is something missing, hollow or suddenly quiet?)",
+   "ratings": [
+    {
+     "stimulus": "LT-03",
+     "kind": "SUBJECTIVE",
+     "comment": null,
+     "balance": null,
+     "clarity": null,
+     "harshness": null,
+     "transitions": null,
+     "click_or_crackle": null
+    },
+    {
+     "stimulus": "LT-05",
+     "kind": "SUBJECTIVE",
+     "comment": null,
+     "balance": null,
+     "clarity": null,
+     "harshness": null,
+     "transitions": null,
+     "click_or_crackle": null
+    }
+   ]
+  },
+  {
+   "id": "C4",
+   "name": "longer session",
+   "how": "LT-07 is one whole race with music (about 5 min): listen to it twice in a row (10 min) and note when, if ever, you want to turn it down",
+   "ratings": [
+    {
+     "stimulus": "LT-07",
+     "kind": "SUBJECTIVE",
+     "comment": null,
+     "balance": null,
+     "clarity": null,
+     "harshness": null,
+     "transitions": null,
+     "click_or_crackle": null
+    }
+   ]
+  }
+ ]
+}

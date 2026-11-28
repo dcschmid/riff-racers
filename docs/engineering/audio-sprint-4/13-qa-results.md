@@ -1,4 +1,4 @@
-# Sprint 4 (Audio) — S4-37: Ressourcen- und Szenen-Lifecycle, Leak-Regression (`13-qa-results.md`)
+# Sprint 4 (Audio) — QA-Ergebnisse (`13-qa-results.md`): Teil I S4-37 Lifecycle und Leak-Regression, Teil II S4-38 Audio-Smoke-Test und Hörprotokoll
 
 Stand: 2026-11-28, Basis `HEAD` `3341a34c` (S4-36). Dieses Paket **ändert eine Zeile Spielcode** (`game/core/audio/music.lua`, ein Fehler im Menü-Bett der Musik, §4) und fügt einen Entwickler-Recorder, einen Treiber der echten Spieloberfläche, ein Auswertewerkzeug, Tests, Messdaten und dieses Dokument hinzu. Kennzeichnung wie in den anderen Dokumenten: **VERIFIED** = in der echten Engine gemessen oder an Dateien belegt; `NOT TESTED` / `NOT MEASURED` nach den gemeinsamen Regeln. **Gehört ist nichts.**
 
@@ -159,3 +159,63 @@ python3 tools/validation/run_lua.py tests/audio_lifecycle.lua
 
 * **Tests:** `tests/audio_lifecycle.lua` (96 Prüfungen, beide Interpreter); `tests/test_audio_lifecycle.py`: die Lua-Suite, die Regeln des Auswertewerkzeugs an erzeugten Defekten (Loop-Konto, Handles, doppelter Motor, Motor im Menü, Rennbank im Menü, Crossfade-Rest, Stopp in Flug, unbestätigter Stopp, Instanzen ohne Konto, falsches Menü-Bett, Steigung), das eingecheckte CSV gegen einen frischen Lauf der eingecheckten Zeilen, die Abnahmezahlen, die Verdrahtung (der Recorder ist nur für Entwickler und schreibt nichts vom Spiel), die Pfade des Pakets.
 * **Rollback:** `git revert` der S4-37-Commits. Danach hat das Spiel wieder den Fehler des Menü-Betts; der Recorder ist weg. Nur die Korrektur zurücknehmen: die Bedingung in `music.lua` auf `if M.mode=="preview" and not M.state.menu then` zurücksetzen (und `tests/audio_lifecycle.lua` auslassen).
+
+
+---
+
+# Teil II — S4-38: Sicherer Audio-Smoke-Test, Capture und Hörprotokoll
+
+Stand: 2026-11-28, Basis `HEAD` `a8438f09` (S4-37). Dieses Paket ändert **keinen Spielcode**: es fügt einen isolierten Testweg (`tools/audio_pipeline/route.py`), eine Prüfung der Aufnahmen (`capture_check.py`), einen Berichtsbauer (`capture_report.py`), das Hörprotokoll (`listening_protocol.py`) und die Belege unter `audio-captures/` hinzu. Die Belege und Befehle stehen in `audio-captures/README.md`; hier steht, was daraus folgt.
+
+## 7. Kurzfassung
+
+1. **Isolierter Testweg, ohne das Standardgerät anzufassen.** Mit Zustimmung des Inhabers (2026-11-28) erzeugt `route.py` **eine** temporäre Null-Senke `s438_test` in der laufenden PipeWire-Sitzung; das Spiel spielt mit `ALSOFT_DRIVERS=pulse PULSE_SINK=s438_test` hinein, `parecord` nimmt ihren Monitor auf. Der Wächter jedes Laufs belegt: Standardsenke vorher = nachher (`alsa_output.pci-0000_c2_00.6.HiFi__Speaker__sink`), die Firefox-Ströme des Inhabers unbewegt, Senke entfernt. **Alle 5 Läufe mit Route und die Probe bestehen den Wächter.**
+2. **Abnahme „Spielbarkeit und Signalroute belegt": erfüllt (für die Route über den Pulse-Treiber).** Ein Sinus links −20 dBFS erscheint links −20,0 und rechts −78,3 dBFS; das Optionsprotokoll (S4-35) durch die echte Route weicht von der Wave-Fixture um höchstens **0,33 dB** ab; ein ganzes Feldrennen (541 s) liefert dieselbe Lautheit wie der Wave-Zwilling (**−21,4 / −21,4 LUFS**, 30-s-Blöcke ≤ 0,2 LU, zehn der zwölf größten Stufen auf die Sekunde und ≤ 0,6 LU gleich); ein Rennen (265 s) ohne Loch und ohne Übersteuerung.
+3. **Abnahme „Hörtest nicht allein aus Dateianalyse abgeleitet": eingehalten, deshalb offen.** Nichts davon ist **gehört**. Das Hörprotokoll (`audio-captures/listening-protocol.md`, 7 Stimuli, 4 Bedingungen: Kopfhörer, Lautsprecher, Mono, längere Sitzung) liegt bereit, die Antwortvorlage ist leer und jedes Feld `SUBJECTIVE`; `listening_protocol.py summary` erfindet aus einem leeren Feld nichts.
+4. **Ein Befund (F-01, Umgebung):** über OpenAL Softs Standardtreiber `pipewire` spielt das Spiel auf dieser Maschine in einen **stummen** Strom (gespeicherter WirePlumber-Eintrag für `Playback Stream`, `mute: true`); zwei Läufe nahmen 137 s exakte Stille auf. Das erklärt B-03 (S4-03) wahrscheinlicher als ein fehlender Takt der Senke. **Ob der normale Start des Inhabers betroffen ist, ist offen (A-20).**
+5. **Status: PARTIAL.** Technischer Teil erfüllt und belegt; Hören (A-21) und die Entscheidung zu F-01 (A-20) stehen beim Inhaber.
+
+## 8. Was gemessen wurde (VERIFIED)
+
+| Größe | Wert |
+|---|---|
+| Maschine | Fedora 44, Kernel 7.3.4, PipeWire 1.6.11 mit pipewire-pulseaudio, WirePlumber 0.5.19, OpenAL Soft 1.24.2 (Treiber `pipewire, pulse, alsa, oss, port, null, wave`) |
+| Engine | Defold 1.14.1 Debug, Radeon 890M (Vulkan), `gamescope --backend headless`, privater Netzwerk-Namensraum |
+| Route | `dmengine` → OpenAL `pulse` → PipeWire → `s438_test` → `parecord` (Monitor), 48 kHz Stereo Float32 |
+| Läufe | Probe (Sinus), `access_pulse` 137 s, `field_pulse` 541 s, `field_wave` 541 s (Zwilling, Wave-Treiber), `race_pulse` 265 s, `route_access_pipewire(2)` je 137 s (F-01) |
+| Strom (`pactl`) | `dmengine`, `float32le 2ch 48000Hz`, Mute `no`, 100 % (in `access_pulse` und `race_pulse` festgehalten; `field_pulse` lief vor dem Feld `mute` und ist dort „nicht aufgezeichnet", die Aufnahme beweist den Ton) |
+| Nullfolgen ≥ 20 ms in zusammenhängendem Ton | **0** in allen Route-Aufnahmen |
+| Übersteuerung (|x| ≥ 0,999) | **0** |
+| Mono (L+R)/2 | Verlust −0,4 LU (Feld), −0,0 LU (Rennen), 0 % negative Korrelation |
+
+## 9. Ergebnis je Abnahme
+
+* **Spielbarkeit:** das Spiel startete und lief in allen Route-Läufen bis zur Endemeldung (`AUDIO_FIXTURE_PASS access_probe`, `MUSIC_RESPONSE mode=results`, `RUNTIME_SMOKE_PASS`); die einzigen `ERROR`-Zeilen der Engine-Logs sind das bekannte `ERROR:DLIB … SOCKET: Unknown result code 19` des privaten Namensraums (auch im Wave-Zwilling: 109 gegen 110 Zeilen, `sprint-6/01-baseline.md`), keine Zeile der Audio-Schicht; die Route trug jeweils vom ersten Ton bis zum Ende.
+* **Signalroute:** `dmengine:output_FL/FR → s438_test:playback_FL/FR`, `s438_test:monitor_FL/FR → parecord:input_FL/FR` (`pw-link -l`); der Knoten ist ein Treiber-Knoten von sich aus (`pw-dump`: `node.driver true`), kein zusätzlicher Takt nötig.
+* **Loop/Crossfade:** `jump_match_field` in `captures.json`: 10 von 12 Stufen wiedergefunden (Versatz 0,65 s, größter Größenunterschied 0,6 LU), keine zusätzliche Stufe der Route außer dem Startgeräusch des Spiels (F-03). Loop-Nähte der Dateien: S4-36.
+* **Mono:** siehe Tabelle; die Option „Mitte" (S4-35) legt durch die Route beide Kanäle auf denselben Pegel (0,01 dB).
+* **Kopfhörer und Lautsprecher:** **NOT HEARD.** Technische Näherung für kleine Lautsprecher: 48 % (Feld), 61 % (Rennen) der Energie liegen unter 150 Hz (reiner Mono-Mix, kein Lautsprechermaß).
+* **Längere Sitzung:** 541 s ohne Loch; 30-s-Pegel `−23,7 … −18,9 LUFS`; im Rennen liegt der Pegel 85 % der Zeit innerhalb 3 dB seines Maximums (dichter Mix). Ob das ermüdet, ist eine Hörfrage (`harshness`).
+
+## 10. Der Befund F-01 (Umgebung, kein Spielfehler)
+
+Siehe `audio-captures/README.md` §3. Kurz: Strom `Playback Stream` ohne `application.name` ⇒ WirePlumber stellt den gespeicherten Eintrag `Output/Audio:media.name:Playback\sStream` mit `"mute":true` wieder her ⇒ `pw-dump` zeigt den Knoten `running` mit `Props mute: true`, der Monitor der Senke bleibt bei exakter Null. Der Strom über Pulse (`application.name = dmengine`) hat einen eigenen, nicht stummen Eintrag und spielt. Der Zusammenhang „Eintrag stumm ⇒ Stille" ist belegt; **wer den Eintrag schrieb, ist nicht belegt**, und er wurde **nicht** geändert (Audio-Konfiguration des Inhabers, A-20).
+
+## 11. Was dieses Paket ändert
+
+* Neu: `tools/audio_pipeline/route.py` (isolierte Senke, Wächter, `status|probe|cleanup`), `capture_check.py` (`route`, `twin`), `capture_report.py`, `listening_protocol.py` (`build|play|summary`), `tests/test_audio_capture.py`, `docs/engineering/audio-sprint-4/audio-captures/` (README, `captures.json`, `route-log.csv`, `listening-protocol.md`, `listening-answers.template.json`, `stimuli-manifest.json`).
+* Geändert: `tools/audio_pipeline/world_mix.py` (`--route pulse|pipewire`, `--display nested|existing`; ohne diese Optionen verhält sich alles wie vorher), `00-scope-and-safety.md`, `12-performance.md` (Nachtrag B-03), dieses Dokument.
+* **Nicht berührt:** Spielcode, `game.project`, Audiodateien, Sprint-2-Oberfläche.
+* **Spuren im Zustand des Inhabers (F-02):** zwei wirkungslose Einträge in WirePlumbers `stream-properties` (`s438_test`, ein leerer `application.name`), siehe README.
+
+## 12. Grenzen, `NOT TESTED`, Risiken
+
+* **NOT HEARD:** alles Subjektive (A-21). **NOT TESTED:** die echte Standardroute zu den Lautsprechern des Inhabers (hätte Ton im Raum erzeugt), Bluetooth, USB-Kopfhörer, andere Hardware, der OpenAL-Treiber `pipewire` mit Ton (F-01).
+* Die Zwillinge sind **zwei Läufe** desselben seeded Rennens, nicht sampleidentisch; deshalb nur Langzeitgrößen (Lautheit, Spitzen, Bänder, Stufen), keine Sampledifferenz.
+* Die Näherung „Energie unter 150 Hz" ist kein Lautsprechermaß.
+* Das Risiko dieses Pakets für den Inhaber ist die temporäre Senke: sie erscheint während eines Laufs in den Audio-Einstellungen (Name `RiffRacersAudioTest`). Ein abgebrochener Lauf lässt sie nicht stehen (`finally`, SIGTERM-Handler); sonst `route.py cleanup`.
+
+## 13. Befehle, Tests, Rollback
+
+* `.cache/ui-qa/bin/python -m unittest tests.test_audio_capture` (reine Funktionen, die Belege gegen ihre Abnahmezahlen, die Verdrahtung: kein Werkzeug setzt ein Standardgerät, die Senke wird in jedem Fall entladen, nichts spielt von allein). Läufe: `audio-captures/README.md` §5.
+* **Rollback:** `git revert` der S4-38-Commits; zur Laufzeit gibt es nichts zurückzunehmen.
