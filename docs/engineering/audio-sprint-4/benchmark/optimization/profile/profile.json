@@ -1,0 +1,109 @@
+{
+ "what": "Mean cost per frame of every module of the audio step (ms, wall clock, cumulative over the run), AB-01, scratch builds with timers around each call (build/s439/tree_prof, tree_prof2): the same timers on the unoptimized HEAD ec2c473c and on HEAD with the three optimized files (service.lua, pit.lua, ambience.lua). The repository code carries no timers.",
+ "runs": {
+  "unopt_r1": {
+   "drive": 0.0452,
+   "plan": 0.0186,
+   "listener": 0.0264,
+   "engine": 0.1803,
+   "feedback": 0.0923,
+   "crash": 0.0058,
+   "ambience": 0.1924,
+   "crowd": 0.0066,
+   "weather": 0.0127,
+   "tyres": 0.0729,
+   "pit": 0.0324,
+   "frames": 5400,
+   "total_ms": 0.6856
+  },
+  "unopt_r2": {
+   "drive": 0.0519,
+   "plan": 0.0191,
+   "listener": 0.024,
+   "engine": 0.1762,
+   "feedback": 0.0955,
+   "crash": 0.0061,
+   "ambience": 0.1885,
+   "crowd": 0.0067,
+   "weather": 0.0123,
+   "tyres": 0.0786,
+   "pit": 0.0334,
+   "frames": 5400,
+   "total_ms": 0.6923
+  },
+  "opt_r1": {
+   "drive": 0.0519,
+   "plan": 0.0185,
+   "listener": 0.0235,
+   "engine": 0.1739,
+   "feedback": 0.091,
+   "crash": 0.0061,
+   "ambience": 0.1402,
+   "crowd": 0.0067,
+   "weather": 0.0128,
+   "tyres": 0.0744,
+   "pit": 0.016,
+   "frames": 5700,
+   "total_ms": 0.615
+  },
+  "opt_r2": {
+   "drive": 0.0463,
+   "plan": 0.0178,
+   "listener": 0.0254,
+   "engine": 0.1713,
+   "feedback": 0.0959,
+   "crash": 0.0056,
+   "ambience": 0.1212,
+   "crowd": 0.0059,
+   "weather": 0.0125,
+   "tyres": 0.0756,
+   "pit": 0.0152,
+   "frames": 5700,
+   "total_ms": 0.5927
+  }
+ },
+ "mean": {
+  "unoptimized": {
+   "drive": 0.0485,
+   "plan": 0.0188,
+   "listener": 0.0252,
+   "engine": 0.1782,
+   "feedback": 0.0939,
+   "crash": 0.006,
+   "ambience": 0.1905,
+   "crowd": 0.0066,
+   "weather": 0.0125,
+   "tyres": 0.0758,
+   "pit": 0.0329,
+   "total_ms": 0.6889
+  },
+  "optimized": {
+   "drive": 0.0491,
+   "plan": 0.0181,
+   "listener": 0.0244,
+   "engine": 0.1726,
+   "feedback": 0.0935,
+   "crash": 0.0059,
+   "ambience": 0.1307,
+   "crowd": 0.0063,
+   "weather": 0.0127,
+   "tyres": 0.075,
+   "pit": 0.0156,
+   "total_ms": 0.6038
+  }
+ },
+ "delta_ms": {
+  "drive": 0.0006,
+  "plan": -0.0007,
+  "listener": -0.0008,
+  "engine": -0.0056,
+  "feedback": -0.0004,
+  "crash": -0.0001,
+  "ambience": -0.0598,
+  "crowd": -0.0003,
+  "weather": 0.0002,
+  "tyres": -0.0008,
+  "pit": -0.0173,
+  "total_ms": -0.0851
+ }
+}

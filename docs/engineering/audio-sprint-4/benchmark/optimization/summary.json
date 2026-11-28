@@ -1,0 +1,335 @@
+{
+ "valid_runs": {
+  "AB-01": {
+   "after": 3,
+   "before": 3,
+   "opt": 3
+  },
+  "AB-07": {
+   "after": 7,
+   "opt": 7
+  },
+  "AB-10": {
+   "after": 7,
+   "opt": 7
+  },
+  "AB-11": {
+   "after": 3,
+   "opt": 3
+  }
+ },
+ "rejected_attempts": {
+  "AB-01_opt_r2": 1
+ },
+ "headline": {
+  "AB-01": {
+   "before vs after: fps": [
+    99.83,
+    92.61,
+    -7.2,
+    "within spread"
+   ],
+   "before vs after: median_ms": [
+    9.68,
+    10.85,
+    12.1,
+    "within spread"
+   ],
+   "before vs after: p99_ms": [
+    20.93,
+    22.16,
+    5.9,
+    "within spread"
+   ],
+   "before vs after: rss_mib_max": [
+    403.3,
+    406.6,
+    0.8,
+    "within spread"
+   ],
+   "before vs after: cpu_cores_audio_threads": [
+    0.04,
+    0.039,
+    -2.5,
+    "within spread"
+   ],
+   "before vs after: voices_max": [
+    14,
+    15,
+    7.1,
+    "info"
+   ],
+   "before vs after: audio_update_ms_mean": [
+    0.404,
+    0.538,
+    33.2,
+    "AFTER WORSE (beyond spread)"
+   ],
+   "before vs after: load_to_racing_s": [
+    5.58,
+    5.61,
+    0.5,
+    "within spread"
+   ],
+   "before vs after: audio_problem_lines": [
+    0,
+    0,
+    null,
+    "within spread"
+   ],
+   "before vs after: script_errors": [
+    0,
+    0,
+    null,
+    "within spread"
+   ],
+   "after vs after: fps": [
+    93.14,
+    92.61,
+    -0.6,
+    "within spread"
+   ],
+   "after vs after: median_ms": [
+    10.61,
+    10.85,
+    2.3,
+    "within spread"
+   ],
+   "after vs after: p99_ms": [
+    22.59,
+    22.16,
+    -1.9,
+    "within spread"
+   ],
+   "after vs after: rss_mib_max": [
+    407.0,
+    406.6,
+    -0.1,
+    "within spread"
+   ],
+   "after vs after: cpu_cores_audio_threads": [
+    0.039,
+    0.039,
+    0.0,
+    "within spread"
+   ],
+   "after vs after: voices_max": [
+    15,
+    15,
+    0.0,
+    "info"
+   ],
+   "after vs after: audio_update_ms_mean": [
+    0.606,
+    0.538,
+    -11.2,
+    "AFTER BETTER (beyond spread)"
+   ],
+   "after vs after: load_to_racing_s": [
+    5.55,
+    5.61,
+    1.1,
+    "within spread"
+   ],
+   "after vs after: audio_problem_lines": [
+    0,
+    0,
+    null,
+    "within spread"
+   ],
+   "after vs after: script_errors": [
+    0,
+    0,
+    null,
+    "within spread"
+   ]
+  },
+  "AB-11": {
+   "after vs after: fps": [
+    111.04,
+    113.11,
+    1.9,
+    "within spread"
+   ],
+   "after vs after: median_ms": [
+    8.77,
+    8.49,
+    -3.2,
+    "within spread"
+   ],
+   "after vs after: p99_ms": [
+    16.15,
+    15.98,
+    -1.1,
+    "within spread"
+   ],
+   "after vs after: rss_mib_max": [
+    388.3,
+    387.3,
+    -0.3,
+    "within spread"
+   ],
+   "after vs after: cpu_cores_audio_threads": [
+    0.045,
+    0.043,
+    -4.4,
+    "within spread"
+   ],
+   "after vs after: voices_max": [
+    14,
+    14,
+    0.0,
+    "info"
+   ],
+   "after vs after: audio_update_ms_mean": [
+    0.54,
+    0.513,
+    -5.0,
+    "within spread"
+   ],
+   "after vs after: load_to_racing_s": [
+    5.57,
+    5.59,
+    0.4,
+    "within spread"
+   ],
+   "after vs after: audio_problem_lines": [
+    0,
+    0,
+    null,
+    "within spread"
+   ],
+   "after vs after: script_errors": [
+    0,
+    0,
+    null,
+    "within spread"
+   ]
+  },
+  "AB-07": {
+   "after vs after: fps": [
+    100.2,
+    100.32,
+    0.1,
+    "within spread"
+   ],
+   "after vs after: median_ms": [
+    9.76,
+    9.61,
+    -1.5,
+    "within spread"
+   ],
+   "after vs after: p99_ms": [
+    20.56,
+    20.33,
+    -1.1,
+    "within spread"
+   ],
+   "after vs after: rss_mib_max": [
+    397.4,
+    396.6,
+    -0.2,
+    "within spread"
+   ],
+   "after vs after: cpu_cores_audio_threads": [
+    0.044,
+    0.045,
+    2.3,
+    "within spread"
+   ],
+   "after vs after: voices_max": [
+    14,
+    13,
+    -7.1,
+    "info"
+   ],
+   "after vs after: audio_update_ms_mean": [
+    0.628,
+    0.559,
+    -11.0,
+    "within spread"
+   ],
+   "after vs after: load_to_racing_s": [
+    5.58,
+    5.57,
+    -0.2,
+    "within spread"
+   ],
+   "after vs after: audio_problem_lines": [
+    0,
+    0,
+    null,
+    "within spread"
+   ],
+   "after vs after: script_errors": [
+    0,
+    0,
+    null,
+    "within spread"
+   ]
+  },
+  "AB-10": {
+   "after vs after: fps": [
+    94.11,
+    91.31,
+    -3.0,
+    "within spread"
+   ],
+   "after vs after: median_ms": [
+    11.09,
+    11.4,
+    2.8,
+    "within spread"
+   ],
+   "after vs after: p99_ms": [
+    20.59,
+    22.23,
+    8.0,
+    "within spread"
+   ],
+   "after vs after: rss_mib_max": [
+    393.5,
+    392.9,
+    -0.2,
+    "within spread"
+   ],
+   "after vs after: cpu_cores_audio_threads": [
+    0.024,
+    0.025,
+    4.2,
+    "within spread"
+   ],
+   "after vs after: voices_max": [
+    6,
+    6,
+    0.0,
+    "info"
+   ],
+   "after vs after: audio_update_ms_mean": [
+    0.446,
+    0.379,
+    -15.0,
+    "within spread"
+   ],
+   "after vs after: load_to_racing_s": [
+    2.61,
+    2.6,
+    -0.4,
+    "within spread"
+   ],
+   "after vs after: audio_problem_lines": [
+    0,
+    0,
+    null,
+    "within spread"
+   ],
+   "after vs after: script_errors": [
+    0,
+    0,
+    null,
+    "within spread"
+   ]
+  }
+ },
+ "aa_control": {}
+}
