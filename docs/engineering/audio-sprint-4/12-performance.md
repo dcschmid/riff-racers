@@ -1,4 +1,4 @@
-# Sprint 4 (Audio) — S4-03: Spiel-Audio-Baseline und Testmatrix
+# Sprint 4 (Audio) — Performance (`12-performance.md`): Teil I S4-03 Baseline und Testmatrix, Teil II S4-39 Benchmark vorher/nachher (ab Abschnitt 12)
 
 Stand: 2026-11-22, Basis `HEAD` `b22a90a` (Sprint 3 enthalten; S4-01, S4-02 und der Werkzeugstand von S4-03 darüber). Paket S4-03 (Teilbereich A, Audit und Schutz). **Dieses Paket ändert keine Laufzeit-, Audio- oder Konfigurationsdatei**; es fügt Messwerkzeug, Test, Protokoll, Messdaten und Dokumentation hinzu.
 
@@ -172,3 +172,94 @@ Nicht getestet: `audio-smoke` (`NOT TESTED`, B-03), Release-Engine im Rennen, Co
 * **Risiken:** Die Serie 2 ist unvollständig; die Wiederholbarkeit (§6) stützt sich auf vier Szenarien. vsync ist in den Zeitmessungen aus (wie Sprint 3): hohe GPU-Last und Lüfter während der Läufe. Das Messfenster ist 60 s (Final Lap 2 Runden, Pitstop 29 s Fixture): Eingriffe, die erst spät im Rennen wirken (Rundenwechsel, Boxenstopp), brauchen die Probe-Szenarien.
 * **Freigaben:** keine (kein `game.project`, kein Manifest, keine fremde Datei).
 * **Rollback:** `git revert` der S4-03-Commits; es gibt keine Laufzeitfolge. `baseline/` enthält nur Messdaten und kann gelöscht werden.
+
+---
+
+# Teil II — S4-39: Radeon-890M-Benchmark und Voice-Stress, vorher gegen nachher
+
+Stand: 2026-11-28, Basis `HEAD` `ec2c473c` (Spielcode seit `a8438f09` unverändert). **Dieses Paket ändert keinen Spiel-, Audio- oder Konfigurationscode** (kein `game.project`, kein Soundlimit): es fügt den A/B-Läufer `tools/audio_pipeline/bench_ab.py`, einen Test, die Messdaten und diesen Teil hinzu. Die Rohdaten (100 gültige Läufe) liegen unter `benchmark/`, die Tabelle in `benchmark-before-after.csv`.
+
+## 12. Kurzfassung
+
+1. **Gemessen wurde, was der Sprint 4 gekostet hat:** der Stand der Baseline S4-03 (`b22a90a`, frisch gebaut) gegen den heutigen HEAD, **auf derselben Engine**, **abwechselnd** (vorher, nachher, nachher, vorher, …) in einer Sitzung, auf der Radeon 890M (Beleg in jedem Lauf), mit den Annahmeregeln von S4-03. **12 Szenarien, je mindestens drei gültige Läufe je Seite** (AB-01 und AB-07 sieben, AB-01 zusätzlich eine A/A-Kontrolle), **100 gültige Läufe, 8 verworfene Versuche** (6 × `gpu_proof`, 2 × `other_cpu_low`: wiederholt, nie eingerechnet).
+2. **Die Rechenzeit der Audio-Module je Bild ist nachweislich gestiegen, in allen 11 Rennszenarien außerhalb der Streuung:** im vollen Feld von **0,42 auf 0,64 ms** (+53 %, A/A-Kontrolle der identischen Baseline: +2,4 %), in den fünf Strecken +36 … +64 %. Zerlegt (Profilbau, §16): **vorher 0,41 ms, nachher 0,72 ms je Bild, +0,32 ms** (davon 0,07 ms außerhalb dessen, was `update_ms` des Spiels misst: Fahrdaten der zwölf Fahrer und Musikplan). Das sind **≈ 2,8 % eines 11-ms-Bildes**.
+3. **Die Bildzeit ist im Mittel etwas schlechter, aber je Szenario meist nicht von der Streuung zu trennen:** im vollen Feld Median-Frametime **+5,0 %** (11,08 → 11,63 ms, sieben Läufe je Seite, Bereiche überlappen), P99 **+10,9 %**; in 7 von 11 Rennszenarien ist „nachher" langsamer, in einem gleich, in dreien schneller (Mittel der Mediane +2,8 %); fünf Einzelwerte in drei Szenarien liegen **außerhalb der Streuung** (AB-02: fps, Median, P99; AB-04: P99; AB-05: Median, §14). Einzelkart (AB-06), Cathedral (AB-03), Final Lap (AB-09) und Boxenstopp (AB-10) zeigen **keinen Nachteil**. **Ein belegter Rückgang, der über die Rechenzeit der Audio-Module (≈ 2,8 %) hinausgeht, ist nicht bewiesen.**
+4. **Voices, RAM, Fehler:** höchstens 21 verwaltete Voices (Deckel 48), **0 audiobezogene Fehlerzeilen, 0 Skriptfehler, 0 übersteuerte Samples** in allen 100 Läufen; RAM +0,2 … +1,1 % (+1 … +4 MiB); im 700-s-Fenster des **11-Runden-Rennens** wächst der Speicher in beiden Ständen gleich langsam (vorher +10,8 … +15,2, nachher +8,5 … +13,9 MiB in 12 Minuten), kein Leck des neuen Stands.
+5. **Abnahme:** reproduzierbare Messdaten und offen gelegte Unterschiede: erfüllt (§17). **Kein Soundlimit und kein `game.project` geändert; keine Freigabe nötig, kein Limit erreicht** (Voices ≤ 21 von 48, Sound-Daten, Komponenten unberührt). **Status PARTIAL:** die Vorlage „AUDIO-01…15" fehlt weiterhin (§13), und die Optimierung bei Rückgang (Schritt 4) habe ich nicht ausgeführt, sondern mit gemessenen Kosten als Vorschlag vorgelegt (§16, Freigabe A-22).
+
+## 13. Bedingungen, Abweichungen vom S4-03-Protokoll (VERIFIED, `benchmark/facts.json`)
+
+| Punkt | Wert |
+|---|---|
+| Vorher | Commit `b22a90a` (S4-03), `git archive` in ein eigenes Verzeichnis, mit `./tools/defold build` gebaut; Archiv-SHA-256 `b82d5dbd78fdfc95…`, `game.project` `ce8129984f02d4da…` (**gleich** dem der S4-03-Baseline). Der Archiv-Hash der S4-03-Baseline war `bf145092…`: derselbe Commit, aber anderes Archiv (nicht bit-gleich reproduzierbar; Ursache nicht untersucht, die Zahlen von S4-03 sind deshalb **nur Gegenprobe**, nicht Bezug) |
+| Nachher | HEAD `ec2c473c` (Spielcode seit `a8438f09`), `build/default`, Archiv-SHA-256 `5cf6d09c1f4dd5e2…`, `game.project` `e2e0641a6fb054cf…`. **Einziger Unterschied der `game.project` zum Vorher: `max_sound_data = 160` (Freigabe A-13).** |
+| AB-11 (dichtes Feld) | das Feldprobe-Skript gibt es erst seit S4-15: **Vorher ist hier der Stand `old` von S4-15** (`build/s415-cost/old`, Archiv `43afb3fcd7729a27…`), nicht `b22a90a` |
+| Engine | dieselbe Debug-Engine für alle Arme (SHA-256 `3489bb0bf269dce8…`, gleich der S4-03-Baseline) |
+| Fenster | **`gamescope --backend headless` (1280×720) statt des verschachtelten Xwayland von S4-03.** Grund: der Bildschirm sperrt sich, wenn der Inhaber weg ist; das Protokoll von S4-03 hätte jeden Lauf verworfen oder die Serie stehen lassen (ein erster Versuch im verschachtelten Xwayland wurde deshalb abgebrochen, `screen_ok_during`). Gleich für **alle** Arme. Die Bildrate wird dadurch **nicht gedeckelt** (Pilot AB-01: 93 und 101 fps; verschachtelt 94 fps); die **absoluten** Zahlen sind mit S4-03 nicht gleichzusetzen, die Unterschiede zwischen den Armen schon |
+| Sonst wie S4-03 | Vulkan Radeon 890M (Beleg je Lauf), vsync/Bildbegrenzung aus, Qualität HIGH, seed 731, zwölf Fahrer, Headliner (AB-12: `legendary_set`), trocken, `audio-baseline`-Profil, Aufnahme der Endmischung mit dem `wave`-Treiber, privater Netz-Namensraum, eine Engine zugleich, Annahme nur bei ruhigem Rechner (≤ 12 % fremde Last) |
+| Abwechseln | in jeder Wiederholung kehrt sich die Reihenfolge der Arme um (vorher/nachher, nachher/vorher, …), damit Drift beide gleich trifft |
+| Wann „echt" | ein Unterschied gilt nur als **echt (`beyond spread`)**, wenn die Bereiche (kleinster … größter gültiger Lauf) beider Seiten **nicht überlappen**, der Median um **mehr als 3 %** abweicht und beide Seiten **mindestens drei** Läufe haben; sonst `within spread`, nie als Gewinn oder Verlust gewertet. Grund: S4-03 maß 5–20 % Streuung von Serie zu Serie |
+| Szenarien | Die Vorlage **AUDIO-01…15 liegt weiterhin weder im Repository noch im Paketordner (BLOCKED, wie in S4-03)**; es gelten die eigenen Kennungen AB-xx, nach den „größten Lastfällen" des Paketauftrags geordnet (`bench_ab.PRIORITY`): zwölf Fahrer (AB-01, AB-11), viele Drifts (AB-07: Drift/Landungen/Kollisionen; AB-11: Bursts und Slaloms), Boxenstopp (AB-10), 11 Runden (AB-12), Track-Wechsel (AB-08: Streckenwahl, Vorschau, Rennstart, Musikneustart), Final Lap (AB-09), dazu Einzelkart (AB-06) und die vier übrigen Strecken (AB-02…05) |
+| AB-12 | neu: das längste Rennen des Spiels (Schwierigkeit `legendary_set`, 11 Runden, zwölf Karts, die KI fährt den Spieler); der Rennsmoke des Spiels ist **nicht** benutzbar (er baut ein eigenes Rennen aus fünf Fahrern und drei Runden: ein erster Versuch war deshalb ungültig und wurde verworfen). Gemessen wird ein **700-s-Fenster** (30 s Aufwärmen), das sind **etwa acht der elf Runden**; ein Zielschluss würde die Phase beenden und das Fenster ungültig machen. Die elfte Runde (Final Lap) ist nicht Teil des Fensters; die Final Lap misst AB-09 |
+| Track-Wechsel | der volle Wechsel über fünf Strecken mit Speicher und Voices je Besuch ist in S4-37 gemessen (nur nachher, der Recorder fehlt im Vorher-Stand): **Vorher NOT MEASURED** |
+
+## 14. Ergebnis (Median der gültigen Läufe, vorher → nachher; ▲ = nachher schlechter und außerhalb der Streuung)
+
+| Szenario | Fall | n | fps | Median-Frametime ms | P99 ms | RAM max MiB | Audio-Update ms/Bild | Voices max |
+|---|---|---|---|---|---|---|---|---|
+| AB-01 | zwölf Fahrer, volles Feld | 7/7 | 90,0 → 85,8 (−4,6 %) | 11,08 → 11,63 (+5,0 %) | 22,46 → 24,90 (+10,9 %) | 402,9 → 407,1 | 0,420 → 0,641 (+52,6 %) ▲ | 14 → 15 |
+| AB-11 | zwölf Fahrer, dichtes Feld (Stress); Vorher = S4-15 `old` | 3/3 | 108,9 → 105,9 (−2,7 %) | 8,96 → 9,15 (+2,1 %) | 15,74 → 16,34 (+3,8 %) | 386,5 → 387,1 | 0,425 → 0,529 (+24,5 %) ▲ | 13 → 14 |
+| AB-07 | Drifts, Landungen, Kollisionen, Pause | 7/7 | 100,8 → 95,5 (−5,3 %) | 9,81 → 10,52 (+7,2 %) | 20,33 → 21,66 (+6,5 %) | 393,1 → 397,3 | 0,444 → 0,656 (+47,7 %) ▲ | 14 → 14 |
+| AB-10 | Boxenstopp mit Mannschaft | 3/3 | 76,3 → 79,4 (+4,0 %) | 13,14 → 13,14 (0,0 %) | 24,34 → 25,70 (+5,6 %) | 390,5 → 393,7 | 0,313 → 0,467 (+49,2 %) ▲ | 7 → 6 |
+| AB-09 | Final Lap | 3/3 | 125,8 → 122,2 (−2,8 %) | 7,94 → 7,87 (−0,9 %) | 13,73 → 13,78 (+0,4 %) | 388,5 → 391,9 | 0,335 → 0,410 (+22,4 %) ▲ | 16 → 18 |
+| AB-12 | 11 Runden (≈ 8 gemessen) | 3/3 | 91,5 → 85,9 (−6,1 %) | 11,02 → 11,63 (+5,5 %) | 22,28 → 25,66 (+15,2 %) | 413,6 → 415,0 | 0,395 → 0,607 (+53,7 %) ▲ | 16 → 16 |
+| AB-08 | Menüs, Streckenwahl, Rennstart, Musikneustart | 3/3 | 419,8 → 412,2 (−1,8 %) | 2,14 → 2,18 (+1,9 %) | 4,09 → 4,21 (+2,9 %) | 145,5 → 146,2 | NOT MEASURED (kein Rennen) | – |
+| AB-06 | Einzelkart | 3/3 | 128,5 → 135,3 (+5,3 %) | 7,54 → 7,11 (−5,7 %) | 13,88 → 14,03 (+1,1 %) | 382,8 → 386,1 | 0,261 → 0,315 (+20,7 %) ▲ | 10 → 12 |
+| AB-02 | Razorline Riot | 3/3 | 89,8 → 85,2 (−5,1 %) ▲ | 11,29 → 12,07 (+6,9 %) ▲ | 21,68 → 23,62 (+8,9 %) ▲ | 478,5 → 480,0 | 0,428 → 0,693 (+61,9 %) ▲ | 17 → 16 |
+| AB-03 | Into the Cathedral | 3/3 | 89,0 → 94,4 (+6,0 %) | 10,90 → 10,31 (−5,4 %) | 22,51 → 21,51 (−4,4 %) | 293,9 → 296,6 | 0,453 → 0,614 (+35,5 %) ▲ | 16 → 15 |
+| AB-04 | Thunderforge | 3/3 | 98,4 → 89,7 (−8,8 %) | 9,82 → 10,94 (+11,4 %) | 19,93 → 22,39 (+12,3 %) ▲ | 310,8 → 314,1 | 0,440 → 0,701 (+59,3 %) ▲ | 17 → 17 |
+| AB-05 | Frostfire Run | 3/3 | 95,2 → 92,3 (−3,1 %) | 10,14 → 10,66 (+5,1 %) ▲ | 20,90 → 21,08 (+0,9 %) | 302,2 → 304,5 | 0,382 → 0,625 (+63,6 %) ▲ | 21 → 19 |
+
+* **Streuung gegen Unterschied:** die **A/A-Kontrolle** (dieselbe Baseline zweimal im selben Block, je 3 Läufe von AB-01) unterscheidet sich um 1,0 % (fps), 0,2 % (Median-Frametime), −0,9 % (P99) und 2,4 % (Audio-Update); **die Maschine driftet aber über eine Stunde um bis zu etwa 8 %** (die späteren Läufe 4–7 der Baseline sind langsamer als 1–3: 87–90 gegen 91–98 fps). Deshalb die paarweise Abwechslung und die Regel „echt".
+* **Audio-Update ist die einzige Größe, die in allen Szenarien klar und gleichgerichtet steigt** (+21 … +64 %, A/A +2,4 %). Die Bildzeit ist in 7 von 11 Szenarien schlechter (in einem gleich, in dreien besser), im Einzelnen aber meist innerhalb der Streuung (nur AB-02, AB-04 P99 und AB-05 außerhalb).
+* **RAM** +0,2 … +1,1 % (1 … 4 MiB); einzelne Läufe beider Seiten haben +25 … +50 MiB Spitzen (Zuordnung des Treibers, in beiden Ständen, z. B. `AB-06 before` 425 MiB, `AB-01 after` 452 MiB): zweigipfelig, kein Fehler des Audios.
+* **11 Runden:** Speicherzunahme zwischen Minute 1–2 und der letzten Minute: vorher +15,2 / +10,8 / +13,0 MiB, nachher +8,5 / +11,1 / +13,9 MiB; die gleichen 16 verwalteten Voices; **0 Fehlerzeilen**; die Lautheit der Aufnahme im Fenster ist im Nachher-Stand in allen Läufen um **0,2 LU niedriger** (AB-12 −20,9 → −21,1 LUFS, AB-01 −22,1 → −22,3): eine gleichbleibende, kleine Pegeländerung der Mischung, kein Messfehler (Ursache nicht untersucht).
+
+## 15. Zerlegung nach Funktionen (AB-01, je 3 Läufe, `racing.audio_crowd=0`, `racing.music_final=old`, `racing.music_chase=off` im selben Nachher-Archiv)
+
+Keiner der drei Schalter senkt die Rechenzeit der Audio-Module: **0,647 / 0,664 / 0,666 ms** gegen **0,641 ms** mit allem. Die Bildzeit dieser Arme (80 … 85 fps, 73 fps ohne Chase) liegt in derselben Streuung bzw. am Ende der Stunde im Drift; sie ist **nicht** als Kosten der Funktionen zu lesen. **Das Publikum, der Final-Lap-Übergang und der Chase-Mix sind nicht die Ursache des Anstiegs.**
+
+## 16. Wo die Zeit hingeht (Profil, `benchmark/profile/`, Scratch-Bauten mit Zeitnehmern, am Spiel ändert sich nichts)
+
+Wanduhrzeit je Modul des Audioschritts, Mittel je Bild über das Rennen (AB-01, zwei Läufe je Stand, im Nachher vier):
+
+| Modul | vorher ms | nachher ms | Differenz | Paket, das das Modul einführte oder erweiterte (aus den Paketnamen, nicht gemessen) |
+|---|---:|---:|---:|---|
+| Fahrdaten der zwölf Fahrer (`drive_state`, außerhalb von `update_ms`) | – | 0,049 | +0,049 | S4-10 |
+| Musikplan lesen (`music_state`, außerhalb) | – | 0,019 | +0,019 | S4-28 |
+| Hörer (`listener.sync`) | – | 0,026 | +0,026 | S4-13 |
+| Motor (`engine.step`) | 0,122 | 0,185 | +0,062 | S4-11/12 |
+| Rückmeldungen (`feedback.step`) | 0,054 | 0,094 | +0,040 | S4-17…19 |
+| Umgebung (`ambience.step`) | 0,141 | 0,210 | +0,069 | S4-22…26 |
+| Boxenstopp (`pit.step`) | 0,007 | 0,034 | +0,027 | S4-20/21 |
+| Reifen | 0,070 | 0,077 | +0,007 | S4-17 |
+| Wetter, Publikum, Crash | 0,011 | 0,027 | +0,016 | S4-26/27 |
+| **Summe** | **0,406** | **0,721** | **+0,316** | |
+
+Die Summe des Blocks, den das Spiel als `update_ms` misst, ist 0,41 → 0,65 (das Spiel selbst: 0,42 → 0,64: die Zeitnehmer verfälschen kaum); **0,07 ms Fahrdaten und Musikplan stehen außerhalb dieser Messung** (die Zahl `update_ms` unterschätzt die Kosten des Audios seit S4-10). Die drei größten Posten sind Umgebung, Motor und Rückmeldungen (zusammen 0,49 ms von 0,72).
+
+**Vorschläge zur Optimierung (nicht ausgeführt, Freigabe A-22):** (a) `pit.step` legt je Bild je Kart neue Tabellen an (`rec.fired={}`, `pending={}`, eine Sortier-Funktion) und berechnet die Sichtbarkeit, obwohl nur ein Kart in der Boxengasse bedient wird (gemessen 0,034 ms; erreichbar < 0,01); (b) `drive_state.update` prüft alle zwölf Fahrer je Bild (0,049 ms); ob die Fahrer außerhalb der hörbaren Motor-Voices die Werte jedes Bild brauchen, habe ich nicht geprüft (vermutlich nicht); (c) `ambience.step` sortiert die Landmarken je Bild neu (Sortierfunktion als Closure je Bild) und rechnet die räumliche Lage jedes Landmals, bei einem Kart, das sich je Bild nur wenig bewegt (0,069 ms mehr als vorher; die Auswahl mit 10 Hz ist ein Kandidat, die Vergabe der zwei Emitter-Voices müsste dabei gleich bleiben). Zusammen erreichbar **≈ 0,1 ms (≈ 1 % des Bildes)**. Ich habe das **nicht** umgesetzt: es greift in Module ein, die frühere Pakete mit Hörproben belegt haben (Voice-Vergabe, Landmarken-Auswahl), der Gewinn liegt unter der Messstreuung der Bildzeit (nur mit `audio_update_ms` nachweisbar), und die Hörfreigabe ist deine. **`game.project`: kein Änderungsvorschlag nötig** (Voices ≤ 21 von 48, `max_sound_data = 160` unverändert).
+
+## 17. Abnahme
+
+* **Reproduzierbare Messdaten und transparente Unterschiede:** erfüllt. `benchmark-before-after.csv` (375 Zeilen: Szenario × Gegenarm × Größe, Median [kleinster … größter], n, Unterschied in %, gepaarter Unterschied, Urteil, Archiv-Hashes), `benchmark/runs.csv` (100 Läufe), `benchmark/raw/<Lauf>/{run.json, engine.log.gz, samples.csv.gz}`, `benchmark/facts.json` (Hashes), `benchmark/profile/`.
+* **Keine Änderung ohne Freigabe an globalen Soundlimits:** erfüllt (nichts berührt; Test `test_audio_bench` prüft `game.project`, `game/render`, `native`).
+* **3+ Wiederholungen je Szenario:** erfüllt (3, 7 bei AB-01/AB-07), CSV, Logs, Build-Hashes vorhanden.
+
+## 18. Grenzen, `NOT MEASURED`, Risiken, Reproduktion, Rollback
+
+* `NOT MEASURED`: OpenAL-/PipeWire-Unterläufe, Audiolatenz, GPU-Takt/Temperatur, die Defold-Sound-Instanzen der Engine (kein Messweg, wie in S4-03); Track-Wechsel vorher (§13); die elfte Runde von AB-12; ein Release-Build im Rennen.
+* Die Zahlen gelten für **diese Maschine** (Ryzen AI 9 HX 370, CPU-Regler `powersave`, `scaling_max_freq` 2,0 GHz) und das **Headless-Fenster**; sie sind keine Aussage über andere Hardware oder ein 144-Hz-Fenster. Die Bildrate liegt mit 76 … 135 fps durchweg über 60; **auf einem 60-Hz-Bildschirm mit vsync (der Voreinstellung des Spiels) bleibt die Rechenzeit des Audios (≈ 0,3 ms) unter den 5 ms Reserve eines 11-ms-Bildes.**
+* Der Vorher-Stand ist nicht bit-gleich dem der S4-03-Messung (§13); die Zwillinge dieses Pakets (Vorher und Nachher in einer Sitzung) sind der Bezug.
+* Reproduktion: `.cache/ui-qa/bin/python tools/audio_pipeline/bench_ab.py facts|run|report` (Aufruf unter `gamescope --backend headless -W 1280 -H 720 -w 1280 -h 720 -r 60 -- …`, `--display headless`); der Vorher-Stand mit `git archive b22a90a | tar -x -C build/s439/tree_b22a90a` und `DEFOLD_CACHE=<repo>/.cache/defold ./tools/defold build` in diesem Verzeichnis, danach nur `game.projectc/.arcd/.arci/.dmanifest` kopieren (`benchmark/facts.json` hält die Hashes); je Stufe `build/s439/stage.sh` (nicht eingecheckt).
+* Rollback: `git revert` der S4-39-Commits; zur Laufzeit gibt es nichts zurückzunehmen.
