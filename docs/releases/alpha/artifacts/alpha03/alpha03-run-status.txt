@@ -1,0 +1,35 @@
+# stream A (parallel with B)
+menusmoke rc=1 secs=45
+menuentrysmoke rc=0 secs=214
+menugamepadsmoke rc=0 secs=79
+settingssmoke rc=1 secs=46
+settingsgamepadsmoke rc=0 secs=50
+settingssavesmoke rc=1 secs=44
+settingshudsmoke rc=0 secs=67
+focusgamepadsmoke rc=0 secs=216
+assistssmoke rc=0 secs=49
+STREAM-DONE
+# stream B (parallel with A)
+trackselectsmoke rc=0 secs=228
+driverselectsmoke rc=1 secs=204
+preracesmoke rc=0 secs=65
+preraceviewsmoke rc=0 secs=523
+intropausesmoke rc=1 secs=1413
+introlifecyclesmoke rc=0 secs=47
+calmsmoke rc=0 secs=79
+resultsstandingssmoke rc=0 secs=200
+championshipoverviewsmoke rc=0 secs=336
+finishcallsmoke rc=0 secs=344
+STREAM-DONE
+# reruns, one at a time
+menusmoke rc=0 secs=123
+settingssmoke rc=0 secs=71
+settingssavesmoke rc=0 secs=56
+driverselectsmoke rc=0 secs=160
+intropausesmoke rc=1 secs=1285
+STREAM-DONE
+# layout, hud line, keyboard pause matrix
+layout rc=0 secs=575
+hudline rc=0 secs=1410
+introkb rc=0 secs=1369
+STREAM-DONE

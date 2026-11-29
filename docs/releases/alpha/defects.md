@@ -58,3 +58,16 @@ Dieses WP hat **keinen neuen Spielfehler** gefunden und keinen Code geändert: n
 | A2-09 | P3 (Werkzeug) | Parallele `./tools/defold`-Aufrufe bauen gleichzeitig und kollidieren (`Permission denied` auf `dmengine`, 1 Lauf); Läufe mit zu vielen gleichzeitigen Engines (≥ 11) scheitern am Zeitbudget des Feldrennen-Fixtures (`laps × 130 s`), obwohl alle Karts normal fahren | dokumentiert; höchstens fünf gleichzeitige Engines, einen Bau vor dem Start |
 
 Offene P0/P1 im Rennumfang nach ALPHA-02: **keine bekannten**. Nicht geprüft (NOT RUN): Handtests, echte Controller, Windows, Release-Engine, Wetterrennen über die volle Distanz und mit Zufallswetter, Rennen mit anderen Spielerfahrern als Mika Blaze (Feld) und Imani Reed (Meisterschaft).
+
+## E. ALPHA-03 (UI, Input & Accessibility QA, 2026-11-29)
+
+Kein P0/P1. Kein Spielcode geändert.
+
+| ID | Schwere | Befund | Stand |
+|---|---|---|---|
+| A3-01 | P3 | Pause-Dialog, Tastatur, Fall `P7-retry-double-confirm`: in einem von vier Läufen blieb ein doppeltes Bestätigen auf RETRY ohne Wirkung (`state=PAUSE`, Retry nicht gesendet) unter Last; Folgefall P8 erreichte die Aktion nicht. Nicht wiederholbar (P7+P8 einzeln 2/2, volle Matrix 1/1 PASS, Pad 26/26 PASS). Kein Softlock | offen, beobachten; Hinweis: ein erneutes Bestätigen wirkt |
+| A3-02 | P3 (Werkzeug) | Tastenproben nur belegt, wenn sie einzeln laufen: bei zwei gleichzeitigen Engines scheiterten `driver-select-smoke`, `intro-pause-smoke` (Tastatur 13, Pad 11 von 26 Fällen), `settings-smoke`, `menu-smoke` und `settings-save-smoke` (Engine-Datei gleichzeitig überschrieben, vgl. A2-09) | dokumentiert, Wiederholung einzeln PASS |
+| A3-03 | P2 | **Controller-Bedienung nur virtuell belegt** (kein echtes Gerät, kein Windows); Beschreibung darf Controller nicht als unterstützt/getestet nennen (siehe B-04) | offen (E-5), [controller-matrix.md](controller-matrix.md) |
+| A3-04 | P3 | HUD-Texte über dem 3D-Bild melden in der Messhilfe 2,2–4,3:1 (Startkarte `HEAVY METAL`/Fahrername 2,2/2,7:1, `AMPLIFY READY` 3,5:1, Final-Lap 2,9:1, Wrong-Way 3,2:1, Rivalität 3,1:1); die Messung ist laut Sprint 2 S-13 über dem Rennbild nicht belastbar. Auf den Bildern lesbar, kein menschliches Urteil | offen: Sichtprüfung durch einen Menschen |
+| A3-05 | P3 | Toter Rückfall „COMING SOON / GARAGE“ in `game/ui/race/screen.lua:34` (erreichbar nur für einen Zustand ohne Bildschirm; keiner vorhanden) und Zusatz „(placeholder)“ an Kartnamen (nur ohne eigenen Kart; alle zwölf haben einen) | kein Fix nötig; bei Erweiterung des Zustandsraums beachten |
+| A3-06 | P3 | Titel nennt „Demo v0.1.0…“ (siehe D-05) | ALPHA-06 |

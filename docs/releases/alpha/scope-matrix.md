@@ -69,13 +69,13 @@ Gemeinsam: Fahrer-Posen und Reaktionen visuell geprüft (`REACTIONS PASS`: 2437 
 
 | Inhalt | Status | Belegstufe | Beleg / Einschränkung |
 |---|---|---|---|
-| Tastatur (Menü, Fahren, Pause, Einstellungen) | READY | DOC + RAN | `input-smoke`, `menu-smoke`, `focus-gamepad-smoke` (39 Fälle); Tastenbelegung frei änderbar (12 Bindings, Konfliktdialog) |
-| Controller (Xbox/PlayStation-Layout, virtuell) | LIMITED | DOC | Alle Menüs, Rennen, Pause, Ergebnisse per **virtuellem** Gamepad (`menu-gamepad-smoke`, `pit-gamepad-probe`, U2-P19). **Kein physisches Gerät getestet** (`platform-test-matrix.md`: Xbox/PS UNTESTED), keine Hot-Unplug-Messung, kein Steam Deck |
+| Tastatur (Menü, Fahren, Pause, Einstellungen) | READY | DOC + RAN | ALPHA-03: 21 UI-Befehle PASS ([ui-test-protocol.md](ui-test-protocol.md)). `input-smoke`, `menu-smoke`, `focus-gamepad-smoke` (39 Fälle); Tastenbelegung frei änderbar (12 Bindings, Konfliktdialog) |
+| Controller (Xbox/PlayStation-Layout, virtuell) | LIMITED | DOC + RAN (ALPHA-03, virtuell) | ALPHA-03: Menüs, Einstellungen, Pause, Fokus, Hotplug mit virtuellem `uinput`-Pad PASS ([controller-matrix.md](controller-matrix.md)).  Alle Menüs, Rennen, Pause, Ergebnisse per **virtuellem** Gamepad (`menu-gamepad-smoke`, `pit-gamepad-probe`, U2-P19). **Kein physisches Gerät getestet** (`platform-test-matrix.md`: Xbox/PS UNTESTED), keine Hot-Unplug-Messung, kein Steam Deck |
 | Maus/Zeiger im Menü | READY | DOC | U2-P04…P19, Zeiger-Journeys; Hover ab Paket 04 |
 | Deutsch / Englisch | **NOT IMPLEMENTED** | CODE | Es gibt **keine** Sprachoption und keine Übersetzungstabellen (`game/core/preferences/schema.lua` ohne Sprache; kein i18n-Modul unter `game/`; alle UI-Texte Englisch im Quelltext). Die Alpha ist **nur Englisch**; Store, Menüs und Marketing dürfen DE nicht nennen. Eigene Entscheidung D-02 (Umfang: nur Doku/Store oder Lokalisierung nachbauen = Roadmap-Feature) |
 | Reduzierte Bewegung / Blitze / Helligkeit | READY | DOC | U2-P17 `calm-smoke` (Blitz 0,631 → 0,000). Lücke: REDUCED BRIGHT EFFECTS wirkt nicht auf Strecken-Partikel (S3 F-3, bewusst nicht berührt) |
 | Menü-Textgröße, Farbenblind-Modus, Screenreader | NOT IMPLEMENTED | CODE | U2-P16/17: „Not built“ — in der Alpha-Beschreibung nicht erwähnen |
-| Anzeige 1280×720 / 1920×1080 / 1280×800 | READY | DOC | `layout-shots` 51 Läufe, 0 Befunde. `NOT TESTED`: 2560×1440 und 2560×1600, Ultrawide |
+| Anzeige 1280×720 / 1920×1080 / 1280×800 | READY | DOC + RAN (ALPHA-03) | ALPHA-03: `layout-shots --strict` 126 Fälle, 0 Befunde.  `layout-shots` 51 Läufe, 0 Befunde. `NOT TESTED`: 2560×1440 und 2560×1600, Ultrawide |
 
 ## 5. Audio und FX
 
