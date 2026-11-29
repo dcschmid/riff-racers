@@ -1,0 +1,35 @@
+lap-iron_chorus rc=0 secs=314
+collision-iron_chorus rc=0 secs=854
+lap-razorline_riot rc=0 secs=324
+lap-machine_reign rc=0 secs=402
+lap-frostfire_run rc=1 secs=406
+lap-cathedral_of_ash rc=1 secs=406
+collision-razorline_riot rc=0 secs=749
+collision-machine_reign rc=0 secs=859
+collision-frostfire_run rc=1 secs=904
+collision-cathedral_of_ash rc=1 secs=905
+cut-razorline_riot rc=0 secs=249
+done-razorline_riot
+cut-machine_reign rc=0 secs=232
+done-machine_reign
+cut-cathedral_of_ash rc=0 secs=224
+done-cathedral_of_ash
+cut-frostfire_run rc=0 secs=250
+done-frostfire_run
+REDO lap-cathedral_of_ash rc=0 secs=195
+REDO lap-frostfire_run rc=0 secs=200
+REDO collision-frostfire_run rc=0 secs=932
+REDO collision-cathedral_of_ash rc=0 secs=1047
+pit-machine_reign rc=0 secs=309
+pit-frostfire_run rc=0 secs=294
+pit-iron_chorus rc=0 secs=252
+pit-razorline_riot rc=0 secs=290
+pit-cathedral_of_ash rc=0 secs=313
+pit-gamepad rc=0 secs=58
+input rc=0 secs=40
+menu-finish rc=0 secs=305
+smoke rc=0 secs=295
+coop rc=0 secs=185
+championship rc=0 secs=489
+CHAIN3-DONE
+demo-finale rc=0 secs=128
