@@ -16,6 +16,8 @@ sys.path.insert(0, str(ROOT / 'tools/audio_pipeline'))
 import final_audit as fa  # noqa: E402
 import final_ledger as fl  # noqa: E402
 
+# Sprint 4 reached `demo` as the squash commit 18fc682a (PR #3); the audits of the sprint look at the history up to it, not at whatever is committed later.
+SPRINT_END = '18fc682a'
 FINAL = ROOT / 'docs/engineering/audio-sprint-4/final'
 DOCS = ROOT / 'docs/engineering/audio-sprint-4'
 
@@ -36,7 +38,7 @@ class Packages(unittest.TestCase):
         self.assertEqual(fa.package_of('c22a0945', 'S4-E4: the Riff Rewind playback'), 'S4-18')
 
     def test_every_commit_of_the_sprint_has_a_package(self):
-        commits = fa.read_log()
+        commits = fa.read_log(head=SPRINT_END)
         # Sprint 4 reached `demo` as ONE squash commit ("Sprint 4: ... (#3)"); its 125 per-package commits exist only on feat/sprint4-audio-forge.
         squashed = [c for c in commits if re.fullmatch(r'Sprint 4: .*\(#\d+\)', c[3])]
         commits = [c for c in commits if c not in squashed]
@@ -92,9 +94,9 @@ class Freeze(unittest.TestCase):
         self.assertFalse(report['ok'])
 
     def test_the_real_sprint_keeps_the_freeze(self):
-        names = [n for n in fa.git('diff', '--name-only', fa.BASE, 'HEAD').stdout.split('\n') if n]
-        prot = [n for n in fa.git('diff', '--name-only', fa.BASE, 'HEAD', '--', *fa.PROTECTED).stdout.split('\n') if n]
-        game = [n for n in fa.git('diff', '--name-only', fa.BASE, 'HEAD', '--', *fa.GAMEPLAY).stdout.split('\n') if n]
+        names = [n for n in fa.git('diff', '--name-only', fa.BASE, SPRINT_END).stdout.split('\n') if n]
+        prot = [n for n in fa.git('diff', '--name-only', fa.BASE, SPRINT_END, '--', *fa.PROTECTED).stdout.split('\n') if n]
+        game = [n for n in fa.git('diff', '--name-only', fa.BASE, SPRINT_END, '--', *fa.GAMEPLAY).stdout.split('\n') if n]
         report = fa.freeze_audit(names, fa.scope_regex(), prot, game)
         self.assertEqual(report['violations'], [])
         self.assertEqual(report['protected_or_gameplay_violations'], [])
