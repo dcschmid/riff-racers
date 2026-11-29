@@ -50,6 +50,54 @@ Die Fahrer: in jedem Lauf fahren alle zwölf Fahrer mit ihrem festen Kart (`game
 | Regression | `tests/pit_bay_route.lua` (neu, in `tools/validation/lua_modules.py` als Modul `pit_bay_route` registriert): für jede Box jeder der fünf Strecken (Iron Chorus 10, Razorline 6, Cathedral 6, Thunderforge 12, Frostfire 12) hält die Route in der schmalen Gasse ≥ 2,35 m (= 2,05 + 0,3) Abstand zu jeder Boxenmauer und endet ≤ 1,5 m neben dem Boxenmittelpunkt; kleinster Abstand nach dem Fix 2,50 m. **Rot ohne den Fix, grün mit dem Fix** (7763 Prüfungen). Engine: die zuvor hängenden Läufe bestehen (siehe Tabelle: Thunderforge 303, 304 mit je zwei Stopps, Saat 306 ein Stopp). |
 | Zusatz | Das Rennfeld-Fixture zählte KI-Karts, die einen abgeschlossenen Stopp hinter sich haben und nach dem `merge`-Marker (Thunderforge/Frostfire: 93 m Ausfahrtsbogen, Marker 221,6 und 314,3) noch auf Boxengassenboden fahren, als Eindringlinge (448 Takte). Sie werden jetzt getrennt als `exit_run` gezählt (`game/main/foundation_probe.lua`); Karts ohne abgeschlossenen Stopp oder vor dem Marker zählen weiter als Eindringlinge. Das Fixture hatte diesen Pfad nie gesehen, weil vor dem Fix auf diesen Strecken nie eine KI einen Stopp beendete. |
 
+
+## 1b. Längere Rennen (Encore 9 Runden, Legendary Set 11 Runden) und Wetter
+
+Nachtrag am selben Tag (zweiter Durchgang von ALPHA-02, nach dem Fix von A2-06, siehe §2b). Gleiche Prüfung wie §1.
+
+| Strecke | Konfiguration | Ergebnis | Erster / letzter im Ziel (s) | Kontakte | KI-Rücksetzungen | KI-Boxenbesucher |
+|---|---|---|---|---:|---:|---:|
+| Iron Chorus | encore, 9 Runden, Saat 606 | PASS | 683,3 / 696,0 | 29 | 0 | 1 |
+| Iron Chorus | legendary_set, 11 Runden, Saat 707 | PASS | 812,4 / 848,0 | 56 | 1 | 10 |
+| Razorline Riot | encore, 9, Saat 606 | PASS | 691,5 / 716,4 | 18 | 0 | 1 |
+| Razorline Riot | legendary_set, 11, Saat 707 | PASS | 837,8 / 875,8 | 51 | 0 | 10 |
+| Cathedral Circuit | encore, 9, Saat 606 | PASS | 863,1 / 914,2 | 37 | 0 | 11 |
+| Cathedral Circuit | legendary_set, 11, Saat 707 | PASS | 1066,0 / 1133,5 | 57 | 0 | 11 |
+| Thunderforge | encore, 9, Saat 606 | PASS | 848,9 / 886,9 | 47 | 0 | 11 |
+| Thunderforge | legendary_set, 11, Saat 707 | PASS | 1042,2 / 1114,3 | 49 | 0 | 11 |
+| Frostfire Run | encore, 9, Saat 606 | PASS | 882,5 / 926,1 | 26 | 4 | 7 |
+| Frostfire Run | legendary_set, 11, Saat 707 | PASS | 1078,1 / 1183,4 | 61 | 1 | 11 |
+
+In diesen langen Rennen stoppen 7–11 von 12 KI-Fahrern, also ist die Boxengasse mit Warteschlangen und beiden Ausfahrtsvarianten (Cathedral/Razorline ohne, Thunderforge/Frostfire mit 93-m-Ausfahrtsbogen) belastet worden: keine Blockade, keine Rücksetzschleife, `ai_ticks_on_lane_only_ground=0` in allen zehn Rennen. Frostfire: 4 bzw. 1 Rücksetzung am Hellfire Leap (siehe A2-03).
+
+Wetter (Fixture `weather_probe.py`, volle Rennen mit erzwungenem Wetter, Stufe headliner, 3 Runden, Saat 731, ein Lauf je Strecke):
+
+| Strecke | Wetter | Ergebnis | Spitzenwerte | Mittlere Zeit (s) | Rücksetzungen | Mauerkontakte / Kartkontakte | Fehler |
+|---|---|---|---|---:|---:|---|---:|
+| Iron Chorus | heavy_rain | PASS, 12 im Ziel | Regen 1,00, Nässe 1,00 | 246,2 | 0 | 16 / 28 | 0 |
+| Razorline Riot | heavy_rain | PASS | 1,00 / 1,00 | 250,1 | 0 | 12 / 14 | 0 |
+| Cathedral Circuit | light_rain | PASS | 0,30 / 0,55 | 297,4 | 0 | 6 / 25 | 0 |
+| Thunderforge | heavy_rain | PASS | 1,00 / 1,00 | 315,3 | 0 | 10 / 23 | 0 |
+| Frostfire Run | heavy_snow | PASS | Schnee 1,00 | 332,0 | 0 | 12 / 23 | 0 |
+
+(Die eine Warnung je Lauf ist die Engine-Meldung zum unbekannten Gamepad-Layout des Laptop-Tastaturmoduls.) Cathedral lässt nur leichten Regen zu (Strecken-Profil); die gewählten Zustände entsprechen den Entwickler-Voreinstellungen der Strecken (`tools/vfx_visibility_matrix.py`). Regen- und Schneerennen über die volle Distanz (7+ Runden) und zufällig gewürfelte Wetterfolgen (`--weather-seeds`) sind nicht gefahren: **NOT RUN**.
+
+Ein erster Durchgang der Encore-Rennen scheiterte dreimal: Cathedral und Thunderforge am Zeitbudget des Fixtures (`laps × 130 s`), obwohl alle Karts normal fuhren (Last: elf Engines plus ein 1280×720-Smoke gleichzeitig, Simulationszeit lief dem Fixture-Takt hinterher); bei fünf gleichzeitigen Läufen bestanden alle drei. Frostfire scheiterte an einem echten Befund (A2-06, §2b). Die Logs des ersten Durchgangs liegen unter `build/evidence/alpha02/load-affected/`.
+
+## 2b. Zweiter Befund (P2): abgelaufene Boxenanforderung der KI, Kart fährt die Gasse ohne Maschine
+
+| | |
+|---|---|
+| Befund | Frostfire Run, encore, Saat 606: ein KI-Kart (Fahrer 2) fuhr mit 18 m/s im Zustand `SHORTCUT` auf Boxengassenboden am Eingang (x −18,9, z −91,2), ohne dass die Boxenmaschine ihn führte (`ai_ticks_on_lane_only_ground=943`, Fixture-Abbruch „an AI kart drove onto the pit lane“). Gleichzeitig hatten mehrere KI-Fahrer ihre Anforderung doppelt gestellt (`RIFF_PIT state=PIT_REQUESTED driver=…` zweimal) |
+| Ursache | Wird eine Boxenanforderung nicht innerhalb `hold_time` (6 s) von der Gasse übernommen (Verkehr), setzt die Maschine das Kart auf `RACING` zurück (`game/core/pit/manager.lua`, „the lane lost this racer“). Die KI behielt dabei die ihr schon übergebene Boxenroute (`ai.route.kind == "pit"`) und fuhr sie mit Rennspeed weiter, ohne Geschwindigkeitsbegrenzung und ohne Stopp |
+| Schwere | P2: keine Wertungsfolge (Gassen-Runden zählen wie Rennlinienrunden, die Gasse ist 3–4 s langsamer), kein Hängen; ein Kart fährt aber verbotenerweise mit Rennspeed durch die Gasse, wo andere Karts bedient werden |
+| Fix | `manager.lua`: beim Zurücksetzen wegen Zeitüberschreitung wird eine Boxenroute der KI entfernt (Routen anderer Art, z. B. Abkürzungen, bleiben). 3 Zeilen |
+| Regression | `tests/pitstop.lua` (+4 Prüfungen: Anforderung läuft ab, Kart kehrt zu `RACING` zurück, Boxenroute entfernt, Abkürzungsroute unberührt); **rot ohne Fix**, grün mit Fix (174 Prüfungen). Engine: Frostfire encore und legendary, Cathedral, Thunderforge encore und legendary bestehen mit 0 Eindringlingstakten |
+
+## 2c. Optik der Boxeneinfahrt (Box 1 und 2)
+
+Ein Engine-Bild der Einfahrt in Box 1 gelang nicht: die Kamera folgt dem Spielerkart, und im Autopilot-Rennen führte der Spieler (Platz 1) weiter, ein anderes Kart nutzte die Gasse (`lanes driven=1`); `pit-shots` zeigt deshalb Thunderforge im Regen mit Rennszenen, aber keinen Kart an der Box ( Bilder `build/evidence/alpha02/pit-thunderforge/`, nicht im Repository). Ersatz: Draufsicht aus den Streckendaten, alte gegen neue Route ([artifacts/alpha02-pit-route-before-after.png](artifacts/alpha02-pit-route-before-after.png)): die alte Route schneidet die 2,05-m-Kreise des Karts mit der Mauer, die neue hält sie frei; **sichtbar ist ein scharfer Knick (etwa 60°) an der Mauerecke vor der Garagenöffnung**, an dem die Route die letzten ≈ 4 m zur Box in wenigen Metern nachholt. Die KI hat diesen Knick in allen Läufen gefahren und bedient (Thunderforge 11 von 12 Fahrern in Encore und Legendary), ob er für einen Spieler, der die Route im Bild sieht, unschön wirkt, ist nicht beurteilt (Handtest/Screenshot mit Spielerstopp: NOT RUN).
+
 ## 3. Strecken-Geometrie, Abkürzungen, Sprünge, Kollision (echte Engine, Bullet)
 
 | Strecke | Lap-Probe (2 Runden, KI-Fahrer) | Kollisionsprobe | Abkürzungs-/Sprung-Probe | Boxen-Probe (Spieler) |

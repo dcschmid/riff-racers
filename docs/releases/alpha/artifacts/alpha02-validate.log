@@ -1,3 +1,4 @@
+# ./tools/validate after the A2-06 fix (Lua/content part; its Python part failed only in test_audio_final, fixed afterwards)
 TRACK CHECK: 13 s (8 at a time)
 GLB CHECK: 1381 assets, 1381 from the cache, 0 inspected, 8 at a time, 0 s
 GAMEPLAY PASS: 34 assertions; five AI drivers finish in 259.50s
@@ -78,6 +79,8 @@ RIFF_PIT state=PIT_RELEASE s=111.0 bay=2
 RIFF_PIT state=PIT_EXIT s=202.0 bay=2
 RIFF_PIT state=PIT_MERGE s=218.0 bay=2
 RIFF_PIT state=RACING released lap=1
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=PIT_REQUESTED driver=1
 RIFF_PIT state=PIT_RELEASE s=100.0 bay=1
 RIFF_PIT state=PIT_REQUESTED driver=1
 RIFF_PIT state=PIT_RELEASE s=100.0 bay=1
@@ -125,7 +128,7 @@ RIFF_PIT state=PIT_REQUESTED driver=1
 RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
 RIFF_PIT state=PIT_SPEED_LIMITED s=30.0 bay=0
 RIFF_PIT state=PIT_APPROACH s=31.0 bay=1
-PITSTOP PASS: 170 assertions
+PITSTOP PASS: 174 assertions
 cathedral_of_ash 6 bays, closest route point to a pit wall 2.50 m (bay 2)
 frostfire_run 12 bays, closest route point to a pit wall 2.51 m (bay 1)
 iron_chorus 10 bays, closest route point to a pit wall 2.51 m (bay 2)
@@ -255,16 +258,16 @@ WEATHER SNOW KINDS PASS: 2821 packed snow, slush, thaw, grip-blend and planning 
 WEATHER HYDRO PASS: 24 aquaplaning, symmetry, determinism and event assertions
 WEATHER LOOK PASS: 10 shader-constant assertions
 WEATHER PERF (Lua, per frame, 12 karts, 2 minutes of heavy rain):
-  weather step                          3.15 us/frame   memory growth     0.2 KB over 7200 frames
-  kart multipliers x12                  1.97 us/frame   memory growth     4.5 KB over 7200 frames
-  AI weather terms x2 per frame         3.15 us/frame   memory growth    10.0 KB over 7200 frames
-  shader constants + puddles            1.49 us/frame   memory growth     0.5 KB over 7200 frames
-  puddles: fill, 12 karts, events      27.38 us/frame   memory growth     3.3 KB over 7200 frames
-  rain, snow, spray x12 (sample)       36.63 us/frame   memory growth     0.7 KB over 7200 frames
-  per view: constants                   4.11 us/frame   memory growth     0.5 KB over 7200 frames
-  tyre marks x24 wheels                41.01 us/frame   memory growth    24.2 KB over 7200 frames
-  TOTAL                               118.89 us/frame
-  one-off: driver response 2.1 us, timeline 183 us
+  weather step                          3.20 us/frame   memory growth     0.2 KB over 7200 frames
+  kart multipliers x12                  2.00 us/frame   memory growth     4.5 KB over 7200 frames
+  AI weather terms x2 per frame         3.10 us/frame   memory growth    10.0 KB over 7200 frames
+  shader constants + puddles            1.39 us/frame   memory growth     0.5 KB over 7200 frames
+  puddles: fill, 12 karts, events      26.85 us/frame   memory growth     3.3 KB over 7200 frames
+  rain, snow, spray x12 (sample)       36.17 us/frame   memory growth     0.7 KB over 7200 frames
+  per view: constants                   4.12 us/frame   memory growth     0.5 KB over 7200 frames
+  tyre marks x24 wheels                40.78 us/frame   memory growth    24.2 KB over 7200 frames
+  TOTAL                               117.62 us/frame
+  one-off: driver response 2.1 us, timeline 195 us
 WEATHER PERF PASS: 11 cost and allocation assertions
 WEATHER PROGRESSION PASS: 27 lap record and lap-time challenge assertions
 WEATHER SCENARIOS PASS: 3601562 scenario x race-length assertions
@@ -286,7 +289,7 @@ SELECT MODEL PASS: 55 lock state, copy, summary, developer switch, wrapping and 
 SETUP MODEL PASS: 245 difficulty tiers, racers/Fans, preview/commit, assists, copy fit and progression-promise assertions
 RESULTS MODEL PASS: 382 trophy, upgrade, unlock-once, world complete, perfect set, persistence, stats, standings, timeline, audio and navigation assertions
 HUD UI PASS: 1579 token, layout, callout and derivation assertions
-HUD MODEL PASS: 192 trigger, debounce, restart-safety and real-race assertions (77.1s of real races)
+HUD MODEL PASS: 192 trigger, debounce, restart-safety and real-race assertions (75.2s of real races)
 HUD MAP PASS: 129 outline, dot and cache assertions
 HUD SHAPES PASS: 53 size, border, premultiplication and coverage assertions
 HUD DETAIL PASS: 23 checks
@@ -322,10 +325,59 @@ UI DRIVER SELECT 327
 GRID TYRE INPUT PASS: 15 assertions
 GRID HOLD PASS: 74 assertions
 UI CALM PASS: 544 reduction assertions (intro flash/sweep/slam, results beat, slides, focus halo, backdrop bars, credits notice)
-LUA SUITE PASS: 142 modules in 626 s wall (3780 s of CPU time, 8 at a time); slowest: lap_budget 324 s, tracks:iron_chorus 297 s, tracks:cathedral_of_ash 276 s
+LUA SUITE PASS: 142 modules in 568 s wall (3241 s of CPU time, 8 at a time); slowest: lap_budget 250 s, vfx_arena 229 s, tracks:frostfire_run 220 s
 TRACKS: AI field race over ONE lap per track (default; --deep runs the production length)
 VALIDATION PASS: track, licenses, source hashes, 514 Lua files, world config and gameplay
-Ran 1438 tests in 372s (113 files, 4 at a time; slowest: test_audio_slide 269 s, test_audio_air 177 s, test_collision_audit 142 s)
+FAIL: tests/test_audio_final.py
+.........F...........F.............
+======================================================================
+FAIL: test_the_real_sprint_keeps_the_freeze (test_audio_final.Freeze.test_the_real_sprint_keeps_the_freeze)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_audio_final.py", line 99, in test_the_real_sprint_keeps_the_freeze
+    self.assertEqual(report['violations'], [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['CHANGELOG.md', 'docs/releases/alpha/ALPH[479 chars].py'] != []
+
+First list contains 14 additional elements.
+First extra element 0:
+'CHANGELOG.md'
+
++ []
+- ['CHANGELOG.md',
+-  'docs/releases/alpha/ALPHA-01.md',
+-  'docs/releases/alpha/ALPHA-02.md',
+-  'docs/releases/alpha/artifacts/alpha02-probe-status.txt',
+-  'docs/releases/alpha/artifacts/alpha02-race-summary.json',
+-  'docs/releases/alpha/artifacts/alpha02-validate.log',
+-  'docs/releases/alpha/defects.md',
+-  'docs/releases/alpha/race-matrix.md',
+-  'docs/releases/alpha/scope-matrix.md',
+-  'game/core/pit/bay_path.lua',
+-  'game/main/foundation_probe.lua',
+-  'tests/pit_bay_route.lua',
+-  'tests/test_validate_suite.py',
+-  'tools/validation/lua_modules.py']
+
+======================================================================
+FAIL: test_every_commit_of_the_sprint_has_a_package (test_audio_final.Packages.test_every_commit_of_the_sprint_has_a_package)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_audio_final.py", line 46, in test_every_commit_of_the_sprint_has_a_package
+    self.assertNotIn(None, by, 'a commit of the sprint belongs to no package: %s' % [c[1] for c in by.get(None, [])])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None unexpectedly found in {None: [('1a47990b574bcab768e5ba6848f231eba1dcbcc4', '1a47990b', '2026-11-29', 'Alpha 02: fix endless AI respawn loop in pit lanes, adapt tests', [(4, 0, 'CHANGELOG.md'), (26, 2, 'game/core/pit/bay_path.lua'), (11, 2, 'game/main/foundation_probe.lua'), (72, 0, 'tests/pit_bay_route.lua'), (8, 1, 'tests/test_audio_final.py'), (3, 3, 'tests/test_validate_suite.py'), (1, 1, 'tools/validation/lua_modules.py')]), ('77a1b9e010c1396bd9ab7b204cc5d856691e7d4c', '77a1b9e0', '2026-11-29', 'Alpha 01/02: scope matrix, baseline, race test matrix and defect list', [(120, 0, 'docs/releases/alpha/ALPHA-01.md'), (94, 0, 'docs/releases/alpha/ALPHA-02.md'), (35, 0, 'docs/releases/alpha/artifacts/alpha02-probe-status.txt'), (442, 0, 'docs/releases/alpha/artifacts/alpha02-race-summary.json'), (331, 0, 'docs/releases/alpha/artifacts/alpha02-validate.log'), (56, 0, 'docs/releases/alpha/defects.md'), (94, 0, 'docs/releases/alpha/race-matrix.md'), (122, 0, 'docs/releases/alpha/scope-matrix.md')])]} : a commit of the sprint belongs to no package: ['1a47990b', '77a1b9e0']
+
+----------------------------------------------------------------------
+Ran 35 tests in 0.987s
+
+FAILED (failures=2)
+Ran 1438 tests in 317s (113 files, 4 at a time; slowest: test_audio_slide 206 s, test_audio_air 171 s, test_audio_contact 125 s)
+FAILED (1 file)
+VALIDATE: 588 s wall; content/Lua exit 0, Python tests exit 1
+EXIT 1
+
+# Python unit tests after the test_audio_final pin (tools/validation/run_unittests.py)
+Ran 1438 tests in 307s (113 files, 4 at a time; slowest: test_audio_slide 195 s, test_audio_air 166 s, test_audio_contact 122 s)
 OK
-VALIDATE: 646 s wall; content/Lua exit 0, Python tests exit 0
 EXIT 0

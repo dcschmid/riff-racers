@@ -33,3 +33,16 @@ coop rc=0 secs=185
 championship rc=0 secs=489
 CHAIN3-DONE
 demo-finale rc=0 secs=128
+wx-iron_chorus-heavy_rain rc=0 secs=287
+wx-razorline_riot-heavy_rain rc=0 secs=298
+wx-cathedral_of_ash-light_rain rc=0 secs=331
+wx-machine_reign-heavy_rain rc=0 secs=333
+wx-frostfire_run-heavy_snow rc=0 secs=356
+rewind-access rc=0 secs=1189
+pit-shots-1 rc=2 secs=0
+pit-shots-1 rc=0 secs=231
+pit6-razorline_riot rc=1 secs=90
+pit6-machine_reign rc=0 secs=305
+pit6-frostfire_run rc=0 secs=319
+pit6-iron_chorus rc=0 secs=316
+pit6-cathedral_of_ash rc=0 secs=355
