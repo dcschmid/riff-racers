@@ -219,3 +219,148 @@ Siehe `audio-captures/README.md` §3. Kurz: Strom `Playback Stream` ohne `applic
 
 * `.cache/ui-qa/bin/python -m unittest tests.test_audio_capture` (reine Funktionen, die Belege gegen ihre Abnahmezahlen, die Verdrahtung: kein Werkzeug setzt ein Standardgerät, die Senke wird in jedem Fall entladen, nichts spielt von allein). Läufe: `audio-captures/README.md` §5.
 * **Rollback:** `git revert` der S4-38-Commits; zur Laufzeit gibt es nichts zurückzunehmen.
+
+# Teil III — S4-40: Fünf-Strecken-Abnahme, Lizenzen, Report und Rollback
+
+Stand: 2026-11-29, Basis `HEAD` `a3c0da89` (Spielcode seit `896ddcdf` unverändert; S4-40 ändert **kein Spiel- und kein Assetfile**, nur Werkzeuge, Tests und Dokumente). Alle Zahlen aus Befehlen dieses Pakets (Abschnitt 19); die Rohdaten liegen unter `build/s440/` (nicht im Repository), die Auswertung unter `final/`.
+
+## 14. Kurzfassung
+
+1. **Status: `PARTIAL`.** Die Abnahmematrix (48 Zellen, `final/acceptance-matrix.csv`) ist auf dem Endstand gelaufen: **47 PASS, 1 FAIL** (das eine FAIL: `demo_finale_probe.py series`, 4 von 4 Versuchen; keine Zelle `NOT RUN`). Die Kriterienliste (`final/criteria-ledger.csv`, 80 Zeilen): **57 PASS, 22 PARTIAL, 1 BLOCKED, 0 FAIL**; das eine BLOCKED sind die **22 ursprünglichen Abnahmekriterien des Masterplans, die nicht vorliegen**.
+2. **Fünf Strecken:** Rennen mit zwölf Fahrern je Strecke (AB-01…05, vorher/nachher, abwechselnd, 3 Läufe je Seite), die Lebenszyklus-Tour über alle fünf Strecken (10 Wechsel, 308 Messpunkte, **0 Befunde**) und die Weltmischung je Strecke (`world_mix.py check`, 5 × PASS): 0 audiobezogene Fehlerzeilen, 0 Skriptfehler, 0 übersteuerte Samples; Stimmenspitze 20 bis 23 von 33.
+3. **Ablauf der Abnahme:** Kaltstart, Menü, Streckenwahl, Rennen mit Pause, Ziel, Ergebnis, Rewind-Angebot/-Wiedergabe/-Speichern (`life_journey.py`, 3 Läufe, 0 Befunde), ein echter Boxenstopp des Spielers (sechs Klänge, alle Zustände), Podium/Finale/Standings (13 von 14 Fällen der Proben), zehn Smokes des Spiels (alle bestanden). **Durchgefallen: `demo_finale_probe.py series` (4 von 4 Versuchen, Abbruch bei den ersten Tasten, kein Audiobefund).**
+4. **Kosten** (Endstand gegen Sprintanfang, 62 gültige Läufe): Audio-Rechenzeit +12 bis +50 %; Bildrate innerhalb der Streuung außer **AB-06 −9,3 % und AB-07 −10,1 %** (Ursache nicht getrennt); RAM +0,4…+1,5 %; Ladezeit unverändert (§16.4).
+5. **Lizenz:** 132 Laufzeitklänge: 117 CLEAR, 15 REVIEW; Herkunft aller bekannt, Hash aller gleich, Lizenztext aller im Repository (`14-licenses.md` §9); Urteil `PARTIAL`.
+6. **Rollback:** ganzer Sprint exakt; „zurück auf den Stand vor Paket N“ 40 von 40 exakt; ein einzelnes Paket allein nur für die letzten beiden (S4-39, S4-40) sauber (`16-rollback.md`).
+7. **Gehört hat der Inhaber nur, was in `listening-approvals.json` steht. Ich habe nichts gehört.**
+
+## 15. Was gemessen wurde (VERIFIED)
+
+| Baustein | Werkzeug (neu in S4-40, wenn nichts anderes steht) | Bedingung |
+|---|---|---|
+| Commit-Tabelle | `final_audit.py commits` | 124 Commits `118b04c..HEAD` (mit dem Werkzeug-Commit von S4-40), 40 Pakete, keiner ohne Paket; vier Zuordnungen von Hand (`OVERRIDE`) |
+| Freeze-Beweis | `final_audit.py freeze` | die Regex aus `00-scope-and-safety.md` §5; 1202 Dateien, 36 außerhalb, **0 ohne benannte Ausnahme**; `game.project`-Diff `+max_sound_data = 160` |
+| Lizenz- und Assetaudit | `final_audit.py assets` | 132 Klänge: Hash gegen Manifest, Herkunft, Lizenzzeile, Lizenztext, Hörstand, Urteil je Datei |
+| Rollback | `final_audit.py rollback` | Wegwerf-Klon `--no-checkout`, `git merge-tree --write-tree` je Commit; Textprüfung, **nichts gebaut** |
+| Kriterienliste | `final_ledger.py write|check` | 80 Zeilen, Regeln erzwungen (Urteil des Ohrs nur mit „heard“ `PASS`; Paket = schwächstes Kriterium) |
+| Lebenszyklus | `life_journey.py boot|tour|finish` (S4-37) | gamescope headless 1280×720, Radeon 890M, privater Netzwerk-Namensraum; Regeln von `life_report.py` |
+| Boxenstopp | `pit_stop_run.py run` (S4-20) | in der Sitzung des Schreibtischs (braucht ein Wayland) |
+| Abläufe der Oberfläche | `finish_call_probe.py`, `demo_finale_probe.py`, `results_standings_probe.py` (Sprint 2) mit `racing.audio_state=1,racing.ui_feedback_probe=1` | `xvfb-run -a -s "-screen 0 1280x720x24"`, **ohne** Radeon-Lader (Software-Vulkan), Rekorder (S4-31) |
+| Menüklänge | `ui_flow_probe.py` (S4-32) | derselbe virtuelle Schirm |
+| Smokes des Spiels | `./tools/defold smoke|input-smoke|menu-smoke|menu-gamepad-smoke|championship-smoke|rewind-access-smoke|coop-smoke|pit-probe|pit-gamepad-probe|settings-save-smoke` | die Befehle des Projekts |
+| Kapazität | `./tools/riff-capacity check` | Urteil `UNKNOWN` (Partikel, Ressourcen, Rig, `sound.max_sound_instances` ohne Beleg), keine Überschreitung |
+| Benchmark | `bench_ab.py` (S4-39) | Serie A (AB-01…05) und Serie C (AB-06…11): vorher = `b22a90a` (S4-03), nachher = `HEAD`; gleiche Engine, abwechselnd, Ruhegate ≤ 12 % fremde Last, mindestens 3 Läufe, `REAL_PCT` 3 % |
+| Vollvalidierung | `./tools/validate` | `./tools/validate`: **bestanden** im zweiten Lauf (579 s: 514 Lua-Dateien, 1438 Python-Tests in 113 Dateien, Inhalt/Lua Rückgabewert 0, Python 0). Der **erste Lauf** (596 s) scheiterte an genau einer Datei, `tests/test_audio_final.py` (die committete `criteria-ledger.csv` war nach einer Änderung der Liste nicht neu geschrieben); Protokoll `build/s440/b/validate_try1.log`; danach `final_ledger.py write` und ein vollständiger zweiter Lauf |
+| Matrix | `final_e2e.py collect` | liest nur Ergebnisdateien, startet nichts; schreibt `final/e2e-results.json`, `acceptance-matrix.csv`, `benchmark-final.csv` |
+
+## 16. Ergebnis
+
+### 16.1 Die Matrix (`final/acceptance-matrix.csv`)
+
+| Bereich | Anforderung | Ergebnis | Beleg |
+|---|---|---|---|
+| Strecke Iron Chorus | Rennen mit zwölf Fahrern, Autopilot, 120 s, echte Mischung | **PASS** | final/benchmark-final.csv (series_a) |
+| Strecke Iron Chorus | Rennen, Pause, Fortsetzen, Neustart, Verlassen: Lebenszyklus ohne Rest | **PASS** | final/e2e-results.json lifecycle.tour |
+| Strecke Iron Chorus | Regeln des Klangprofils der Welt (S4-23) | **PASS** | final/e2e-results.json worlds |
+| Strecke Razorline Riot | Rennen mit zwölf Fahrern, Autopilot, 120 s, echte Mischung | **PASS** | final/benchmark-final.csv (series_a) |
+| Strecke Razorline Riot | Rennen, Pause, Fortsetzen, Neustart, Verlassen: Lebenszyklus ohne Rest | **PASS** | final/e2e-results.json lifecycle.tour |
+| Strecke Razorline Riot | Regeln des Klangprofils der Welt (S4-23) | **PASS** | final/e2e-results.json worlds |
+| Strecke Into the Cathedral | Rennen mit zwölf Fahrern, Autopilot, 120 s, echte Mischung | **PASS** | final/benchmark-final.csv (series_a) |
+| Strecke Into the Cathedral | Rennen, Pause, Fortsetzen, Neustart, Verlassen: Lebenszyklus ohne Rest | **PASS** | final/e2e-results.json lifecycle.tour |
+| Strecke Into the Cathedral | Regeln des Klangprofils der Welt (S4-23) | **PASS** | final/e2e-results.json worlds |
+| Strecke Thunderforge | Rennen mit zwölf Fahrern, Autopilot, 120 s, echte Mischung | **PASS** | final/benchmark-final.csv (series_a) |
+| Strecke Thunderforge | Rennen, Pause, Fortsetzen, Neustart, Verlassen: Lebenszyklus ohne Rest | **PASS** | final/e2e-results.json lifecycle.tour |
+| Strecke Thunderforge | Regeln des Klangprofils der Welt (S4-23) | **PASS** | final/e2e-results.json worlds |
+| Strecke Frostfire Run | Rennen mit zwölf Fahrern, Autopilot, 120 s, echte Mischung | **PASS** | final/benchmark-final.csv (series_a) |
+| Strecke Frostfire Run | Rennen, Pause, Fortsetzen, Neustart, Verlassen: Lebenszyklus ohne Rest | **PASS** | final/e2e-results.json lifecycle.tour |
+| Strecke Frostfire Run | Regeln des Klangprofils der Welt (S4-23) | **PASS** | final/e2e-results.json worlds |
+| Zwölf Fahrer | ein ganzes Rennen mit zwölf Fahrern bis zur Flagge, Ergebnisse, Neustart | **PASS** | final/e2e-results.json lifecycle.finish |
+| Fahrer mika_blaze | eigenes Motorprofil (heavy, Kart hard_rock_kart), hörbar nach der Rangfolge des Feldes | **PASS** | final/e2e-results.json validate |
+| Fahrer kira_pulse | eigenes Motorprofil (light, Kart pulse_kart), hörbar nach der Rangfolge des Feldes | **PASS** | final/e2e-results.json validate |
+| Fahrer tex_rivers | eigenes Motorprofil (standard, Kart backroad_kart), hörbar nach der Rangfolge des Feldes | **PASS** | final/e2e-results.json validate |
+| Fahrer nia_solara | eigenes Motorprofil (light, Kart indie_pop_kart), hörbar nach der Rangfolge des Feldes | **PASS** | final/e2e-results.json validate |
+| Fahrer rhythm_kaur | eigenes Motorprofil (heavy, Kart dance_fusion_kart), hörbar nach der Rangfolge des Feldes | **PASS** | final/e2e-results.json validate |
+| Fahrer zoe_volt | eigenes Motorprofil (light, Kart drum_bass_kart), hörbar nach der Rangfolge des Feldes | **PASS** | final/e2e-results.json validate |
+| Fahrer jax_monroe | eigenes Motorprofil (standard, Kart punk_rock_kart), hörbar nach der Rangfolge des Feldes | **PASS** | final/e2e-results.json validate |
+| Fahrer luca_moretti | eigenes Motorprofil (standard, Kart italo_disco_kart), hörbar nach der Rangfolge des Feldes | **PASS** | final/e2e-results.json validate |
+| Fahrer leo_cruz | eigenes Motorprofil (standard, Kart latin_pop_kart), hörbar nach der Rangfolge des Feldes | **PASS** | final/e2e-results.json validate |
+| Fahrer sage_chen | eigenes Motorprofil (heavy, Kart lofi_kart), hörbar nach der Rangfolge des Feldes | **PASS** | final/e2e-results.json validate |
+| Fahrer valen_koa | eigenes Motorprofil (standard, Kart percussion_kart), hörbar nach der Rangfolge des Feldes | **PASS** | final/e2e-results.json validate |
+| Fahrer imani_reed | eigenes Motorprofil (heavy, Kart neo_soul_kart), hörbar nach der Rangfolge des Feldes | **PASS** | final/e2e-results.json validate |
+| Menü/Controller | Hauptmenü, Einstellungen, Streckenwahl mit der Tastatur | **PASS** | build/s440/b/s_menu-smoke.log |
+| Menü/Controller | dieselben Menüs mit dem Controller | **PASS** | build/s440/b/s_menu-gamepad-smoke.log |
+| Menü/Controller | Eingabe im Rennen (Tastatur und Controller) | **PASS** | build/s440/b/s_input-smoke.log |
+| Menü/Controller | die drei neuen Audiooptionen bleiben nach einem Neustart bestehen | **PASS** | build/s440/b/s_settings-save-smoke.log |
+| Menü/Controller | Menüklänge: Tippen, Halten, gesperrter Eintrag, Zurück: kein Klickspam (Governor) | **PASS** | final/e2e-results.json ui_flow |
+| Menü/Controller | Kaltstart: Intro, Titel, Hauptmenü, Einstellungen, Credits, Beenden ohne Rest | **PASS** | final/e2e-results.json lifecycle.boot |
+| Boxenstopp | ein echter Stopp des Spielers: Ankunft, Service mit Mannschaft, Ausfahrt, Töne am sichtbaren Vorgang | **PASS** | final/e2e-results.json pit |
+| Boxenstopp | Boxenstopp-Probe von Sprint 1 (Tastatur) | **PASS** | build/s440/b/s_pit-probe.log |
+| Boxenstopp | Boxenstopp-Probe von Sprint 1 (Controller) | **PASS** | build/s440/b/s_pit-gamepad-probe.log |
+| Rewind | Riff-Rewind-Angebot, Wiedergabe, Bedienung | **PASS** | build/s440/b/s_rewind-access-smoke.log |
+| Rewind | Rewind-Angebot, Wiedergabe, Speichern im echten Lauf: Töne enden, kein Rest | **PASS** | final/e2e-results.json lifecycle.finish |
+| Siegerehrung | Siegerehrung (Podium, Zielfoto, Tastenwiederholung) | **PASS** | build/s440/flows/new |
+| Meisterschaft | Finale der Meisterschaft (Rückblick, Überspringen, Serie) | **FAIL** | build/s440/flows/new |
+| Siegerehrung | Ergebnis und Tabelle nach dem Rennen | **PASS** | build/s440/flows/new |
+| Siegerehrung | je Moment ein Stinger, der Jubel, nichts doppelt, bis zum Überspringen | **PASS** | final/e2e-results.json flows |
+| Meisterschaft | Meisterschaft von der Wahl bis zur Wertung | **PASS** | build/s440/b/s_championship-smoke.log |
+| Koop | Meisterschaft/Rennen zu zweit (Koop) | **PASS** | build/s440/b/s_coop-smoke.log |
+| Rennen | Laufzeit-Probe: Rennen mit Fahrern, Runden, Ziel | **PASS** | build/s440/b/s_smoke.log |
+| Gesamt | Vollvalidierung (Lua-Module, Python-Tests, Freeze, Kapazität) | **PASS** | build/s440/b/validate.log |
+| Gesamt | Kapazitätsprüfung der Soundlimits (game.project) | **PASS** | build/s440/b/capacity.log |
+
+Methode und Detail je Zelle: `final/acceptance-matrix.csv` (Spalten `method`, `detail`, `hearing`: überall „not heard“).
+
+### 16.2 Lebenszyklus (`final/e2e-results.json`, `lifecycle`)
+
+| Lauf | Dauer | Messpunkte | Bildschirme | Befunde | nicht erfasste Voices | Fehlstarts / Fehlstopps |
+|---|---:|---:|---|---|---:|---|
+| `boot` (Kaltstart) | 28,9 s | 21 | TITLE, INTRO, MAIN_MENU, SETTINGS, CREDITS | 0 | 0 | 0 / 0 |
+| `tour` (5 Strecken × 2) | 393,1 s | 308 | MAIN_MENU, TRACK_SELECT, DIFFICULTY, RACE_LOADING, RACE_INTRO, RACE, PAUSE | 0 | 0 | 0 / 0 |
+| `finish` (Rennen bis zum Ziel mit Rewind) | 283,8 s | 37 | … RACE_FINISH, RESULTS, REWIND_OFFER, REWIND_PLAY, REWIND_SAVE | 0 | 0 | 0 / 0 |
+
+Stimmen je Strecke in der Tour (beide Besuche): Iron Chorus 10, Razorline Riot 10 und 13, Cathedral 11, Thunderforge 12, Frostfire 12 und 13. Der Prozessspeicher des zweiten Besuchs liegt höher (+3 … +128 MiB); die Regel für den Prozessspeicher braucht 9 Zyklen nach dem Aufwärmen und gilt für 10 Wechsel nicht (O-33). Die nie beantworteten Stopps beim Verlassen (104 in der Tour) sind der bekannte Zähler von S4-37 §5.1 (O-29), kein Leck.
+
+### 16.3 Abläufe der Oberfläche und Smokes
+
+* `finish_call_probe.py`: 9 von 9 Fällen (plain, skip-early, replay, pad, repeat, finale-glint, finale-glint-skip, finale-mash, finale-deliberate), 32 Prüfungen. `results_standings_probe.py`: 2 von 2 (quick-win, finish-win), 15 Prüfungen. `demo_finale_probe.py`: recap und skip bestanden, **`series` in 4 von 4 Versuchen abgebrochen**: zwei Fehlerbilder, „no engine acknowledgement of Return“ (zweimal) und „Timeout SHELL_SCENE showcase“ (zweimal); in beiden steht das Fenster im Hauptmenü, die Probe nennt die Schwäche ihrer ersten Tasten selbst (Kopf der Datei: 2 von 4 erste Versuche). **Nicht untersucht, nicht behoben** (Sprint-2-Datei, O-31).
+* Stinger aller 14 Läufe gegen den Engine-Fixture von S4-31 (`tests/fixtures/presentation_audio_engine_1_14_1.json`): **13 verglichen, 0 Abweichungen, 0 verworfene**; `series` ausgelassen (Abbruch). Die Zahl „gestartet gegen beendet“ ist **kein** Kriterium (ein Lauf schließt die Engine, während ein Stinger noch spielt; der Fixture hat dieselben Fälle).
+* Zehn Smokes: `smoke` 562 s, `input-smoke` 295 s, `menu-smoke` 381 s, `menu-gamepad-smoke` 327 s, `championship-smoke` 747 s, `rewind-access-smoke` 1326 s, `coop-smoke` 442 s, `pit-probe` 509 s, `pit-gamepad-probe` 316 s, `settings-save-smoke` 316 s: **alle mit Rückgabewert 0**.
+* Boxenstopp (`pit_run`): sechs Klänge (`confirm`, `pit_wrench` ×2, `pit_wheel_off`, `pit_wheel_laydown`, `pit_wheel_fit`, `pit_mount`), Zustände `PIT_REQUESTED … PIT_MERGE, RACING`, Zähler: 1 Service, 6 gehört, 0 verweigert, 0 maskiert, 0 verspätet; Limiter stumm (A-19).
+
+### 16.4 Benchmark (Serie A und C; Tabelle und Lesart im Abschlussbericht §4, Rohdaten `final/benchmark-final.csv`)
+
+Kurz: Audio-Rechenzeit +12…+50 %; fps innerhalb der Streuung außer AB-06 (−9,3 %) und AB-07 (−10,1 %); RAM +1…+6 MiB; Ladezeit ±0,1 s; 0 Fehlerzeilen, 0 übersteuert; Final Lap −20,2 LUFS, True Peak höchstens −5,2 dBTP. **AB-11 vorher: nicht messbar** (der Sprintanfang hat die Feldprobe nicht; 9 von 9 Versuchen ohne Marker).
+
+## 17. Wiederholungen, Fehlversuche, Entscheidungen
+
+1. **Die erste Kette scheiterte an meinem Skript** (Shell-Funktion unter `timeout`: Rückgabewert 127; der Radeon-Vulkan-Lader unter xvfb: „No DRI3 support“, Engine ohne Grafik). **Nichts davon ist verwendet**; die Protokolle liegen in `build/s440/failed_first_try/`. Danach `chain_d.sh` mit dem Lader nur dort, wo gamescope läuft.
+2. **`pit_stop_run.py`** startete unter gamescope nicht (Xwayland fehlt) und lief danach in der Sitzung des Schreibtischs (`LockedHint=no`, aber ein `kscreenlocker_greet`-Prozess lief; der Boxenstopp zählt Ereignisse, keine Bildzeiten).
+3. **Die Finish-Proben** brauchten den virtuellen Schirm 1280×720; mit dem Standard bricht `plain` an der Pixelprobe der Plakette ab (B-40-3). Alle 14 Fälle wurden danach noch einmal mit dem richtigen Schirm gefahren; **gültig ist der zweite Lauf**; die Protokolle der fehlgeschlagenen Versuche liegen als `*_try*.log` in `build/s440/b/`.
+4. **Stage C** lief nach dem Ruhegate; neun Versuche für AB-11 vorher, ein Versuch für AB-08 nachher und einer für AB-11 nachher wurden verworfen (`status.jsonl`).
+5. **Entscheidung: kein Audio-Urteil aus Frames oder Dateien.** Hörproben liegen vor, werden nicht bewertet.
+
+## 18. Grenzen, `NOT TESTED`, Risiken
+
+* **Das Spiel wurde nicht gehört**: von mir nicht, vom Inhaber nur die Freigaben aus `listening-approvals.json`. Das Hörprotokoll (A-21) ist offen.
+* **22 Kriterien des Masterplans, Vorlage AUDIO-01…15: fehlen** (BLOCKED).
+* **Nur die Debug-Engine unter Linux, Radeon 890M**: keine Release-Engine, kein Windows, kein Web, kein Steam Deck, kein kalter Cache (O-24, O-26).
+* **Die Messfenster sind `gamescope --backend headless`** (Bildrate nicht gedeckelt): absolute Zahlen nicht mit S4-03 vergleichbar (O-25).
+* **Die Oberflächenproben laufen auf Software-Vulkan** (xvfb): sie belegen Abläufe und Ereignisse, keine Bildrate.
+* **Rollback getestet als Text**, nicht als Build (außer S4-39: Lua-Tests).
+* **Zwölf Fahrer:** die Zeilen der Matrix prüfen das Motorprofil und die Rangfolge des Feldes in den Lua-Tests, nicht einen Fahrer im Ohr.
+
+## 19. Befehle, Tests, Rollback
+
+```bash
+.cache/ui-qa/bin/python tools/audio_pipeline/final_audit.py all                 # Commits, Freeze, Assets/Lizenzen, Rollback -> final/
+.cache/ui-qa/bin/python tools/audio_pipeline/final_ledger.py write              # Kriterienliste -> final/criteria-ledger.csv
+.cache/ui-qa/bin/python tools/audio_pipeline/final_e2e.py collect               # Matrix, Ergebnisse, Benchmarktabelle aus build/s440
+.cache/ui-qa/bin/python -m unittest tests.test_audio_final                      # Werkzeuge, Kriterienregeln, Rollback-Berichte
+# die Läufe (build/s440/chain_d.sh): Journeys unter gamescope mit VK_DRIVER_FILES=radeon, Proben unter xvfb-run -a -s "-screen 0 1280x720x24" ohne den Lader
+export RIFF_EXTRA_CONFIG=racing.audio_state=1,racing.ui_feedback_probe=1
+xvfb-run -a -s "-screen 0 1280x720x24" python3 tools/validation/finish_call_probe.py ENGINE 1280x720 plain new
+.cache/ui-qa/bin/python tools/audio_pipeline/pit_stop_run.py run --out build/s440/pit_run     # in der Sitzung des Schreibtischs
+.cache/ui-qa/bin/python tools/audio_pipeline/bench_ab.py run --display headless --out build/s440/series_c --arm before=build/s439/before/game.projectc --arm after=build/s440/final/game.projectc --only AB-06,AB-07 --reps 3
+```
+
+**Rollback:** S4-40 fügt nur Werkzeuge, Tests und Dokumente hinzu (zwei Commits). `git revert` beider stellt den Stand `a3c0da89` her. Das Rollback des Sprints: `16-rollback.md`.

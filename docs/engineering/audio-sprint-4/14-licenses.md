@@ -132,3 +132,53 @@ Das Gate (`tools/audio_pipeline/asset_gate.py`, `approved-assets.csv`) lässt nu
 | Final-Lap-Stücke und Stinger | 7 | ACE-Step 1.5 über GAF, eigene Ausgaben (`LicenseRef-Project-Generated`) | **L20** | **CLEAR** (die urheberrechtliche Bewertung KI-erzeugter Musik ist nicht geklärtes Recht, siehe L20) |
 
 **Stable Audio 3 (L13) ist hier nicht beteiligt:** keiner der freigegebenen Klänge stammt aus dieser Kette; A-10 wird für diese Dateien nicht gebraucht. Credits: der Eintrag „Crowd recordings“ in `game/content/credits.json` nennt die fünf neuen Freesound-Urheber (die Credits-Prüfung verlangt jedes externe Pack); die Kenney-Zeile nennt jetzt auch Boxenstopp und Wände.
+
+## 9. S4-40: erneute Prüfung des Laufzeit-Manifests (Stand 2026-11-29, Endstand `a3c0da89`)
+
+**Methode.** `tools/audio_pipeline/final_audit.py assets` liest `audio-runtime-manifest.csv` (die 132 Klänge, die das Bundle trägt, S4-36) und prüft **jeden** gegen die Aufzeichnungen des Sprints: Hash der Datei im Repository gegen den Hash im Manifest; Herkunft und Modellstand aus dem Inventar (`audio-inventory.csv`), `approved-assets.csv`, `music.json` und `kerb-candidates.json`; die Lizenzzeile der Matrix (`license-matrix.csv`) und ihre Stufe; ob der Lizenztext im Repository liegt (`assets/audio/licenses/`, `docs/audio-production/licenses/`); was ein Mensch gehört hat. Eine Regel, die keinen Treffer findet, ergibt `UNKNOWN`, nichts wird geraten. Ergebnis je Klang: `final/asset-list.csv`, Zusammenfassung `final/license-audit.json`, Test `tests/test_audio_final.py`.
+
+### 9.1 Ergebnis
+
+| Prüfung | Ergebnis |
+|---|---|
+| Laufzeit-Klänge im Manifest | **132** |
+| Hash in der Datei = Hash im Manifest | **132 von 132** (0 Abweichungen) |
+| Herkunft bekannt (Pack oder Generator mit Modellstand, Lizenzzeile) | **132 von 132** (0 `UNKNOWN`) |
+| Lizenztext der Zeile im Repository | **132 von 132** |
+| Lizenzstufe **CLEAR** | **117** |
+| Lizenzstufe **REVIEW** | **15** (L21 ×5, L30 ×3, L36 ×6, L37 ×1) |
+| Lizenzstufe BLOCKED | 0 (L04 `audiogen.cpp` und L22 ältere Projektmusik liegen nicht im Spiel) |
+| durch Sprint 4 hinzugefügt | **31** (28 im Gate von S4-09, der Kerb-Klang, zwei Final-Lap-Stücke) |
+| ein vor Sprint 4 vorhandener Klang verändert oder entfernt | **0** (`git diff --name-status 118b04c HEAD`: nur `A`, die Manifest- und Dokumentdateien ausgenommen) |
+| ohne Beanstandung (`PASS`: Lizenz CLEAR, Herkunft bekannt, Hash gleich, gehört oder vor Sprint 4 ausgeliefert) | **91** |
+| mit Beanstandung (`PARTIAL`) | **41** (Gründe unten) |
+
+### 9.2 Die 41 Beanstandungen (kein Klang davon wird als „freigegeben“ oder „lizenzrein“ bezeichnet)
+
+| # | Klänge | Lizenz | Hören | Was fehlt | Wer kann es schließen |
+|---:|---|---|---|---|---|
+| 5 | `assets/audio/processed/gaf/ambient_{arena,scrapyard,cathedral,forge,frostfire}.ogg` (Stable Audio 3, `sa3.cpp@4259362521`) | **REVIEW** (L21, Rechte nach L13) | `provisional`, nicht gehört | **A-10:** Registrierung bei Stability AI (kostenlos, persönlich, verbindliche Annahme der Lizenz) | **nur der Inhaber**; der Abspann nennt Stable Audio 3 schon (A-11, Sichtprüfung im Spiel offen) |
+| 3 | die drei Motorschleifen `engine_low/high/opponent` (OpenGameArt `loop_0.wav`, domasx2) | **REVIEW** (L30: die Seite sagt CC0, der Text nennt ein Stück von pdsounds.org als Quelle; ein Kommentar von 2011 stellte die Verträglichkeit infrage) | seit der Auslieferung im Spiel | **A-12:** annehmen oder in einem späteren Paket neu erzeugen; die Empfehlung (annehmen, §8) ist keine Entscheidung | **nur der Inhaber** |
+| 6 | `crowd_{start,last_lap,finish}_swell_r*` (Freesound CC0, fünf Aufnahmen, Vorschau-MP3) | **REVIEW** (L36: Herkunftskette je Aufnahme, eine Quelle nennt Sprecher ohne Freigabe) | **gehört, freigegeben** 2026-11-23 („ja die sind jetzt alle gut“) | Lizenzstufe bleibt REVIEW; im Spiel mit Zustimmung des Inhabers | Inhaber (annehmen) |
+| 1 | `surface_kerb.ogg` (Freesound 62652 + Kenney-Korn) | **REVIEW** (L37, geringes Risiko) | **vorläufig freigegeben** 2026-11-24 („hör proben sind erstmal freigegeben“), nicht in `listening-approvals.json` | endgültige Hörfreigabe, Lizenzstufe | Inhaber |
+| 14 | 12 ACE-Step-Stücke der Lieferung vom 2026-11-08 (Menü, Garage, Ergebnis, Podium, Meisterschaft, fünf Rennstücke u. a.) und **zwei Final-Lap-Stücke** (`w01_01_iron_chorus_final_lap_v1`, `w01_04_machine_reign_final_lap_v2`) | CLEAR (L20; die urheberrechtliche Bewertung KI-erzeugter Musik ist nicht Teil dieser Prüfung) | `provisional`; die zwei jüngsten wurden **auf Anweisung des Inhabers vor dem Hören eingebaut** (2026-11-26, `music.json` `review_note`) | der Hörtest von Genre, Stimmenresten, Schleife | **nur der Inhaber** |
+| 12 | neun Schleifen (Dampf, Rattern, Publikum u. a.) und drei Schleifen eigener DSP-Rezepte, vor Sprint 4 ausgeliefert | CLEAR (CC0 / eigene Arbeit) | `no review record found` (Inventar S4-02) | ein Prüfvermerk des Inhabers; kein Mangel der Datei | Inhaber |
+
+Die Summe: 5 + 3 + 6 + 1 + 14 + 12 = **41**. Die beiden Gruppen mit Lizenzstufe REVIEW **und** ungehört (die fünf Ambience-Dateien) sind die einzigen, bei denen zwei Voraussetzungen fehlen.
+
+### 9.3 Modellstand, erlaubte Nutzung, Lizenztexte
+
+| Quelle | Modell / Werkzeug (Stand der Erzeugung) | Erlaubte Nutzung | Lizenztext im Repository |
+|---|---|---|---|
+| ACE-Step-Musik (21 Laufzeit-Stücke, L20) | `acestep.cpp@de858d8e1a` (Runtime MIT), ACE-Step 1.5 (Gewichte MIT, `Serveurperso/ACE-Step-1.5-GGUF`), Qwen3-Embedding (Apache-2.0); Seed, Prompt und Rohhash je Stück in `docs/audio-production/*.json` und `registry.json` | kommerziell ja (Modellkarte); Urheberrecht an KI-Musik: nicht Teil der Prüfung | `docs/audio-production/licenses/ace-step-MIT.txt`, `GENERATED_OUTPUTS.md` |
+| Stable-Audio-3-Ambience (5, L21) | `sa3.cpp@4259362521`, `stable-audio-3-small-sfx` (Stability AI Community License, Fassung 5. Juli 2024) | **nur nach Registrierung (A-10)**; Umsatzgrenze 1 Mio. USD; Nutzungsrichtlinie gilt für Ausgaben | `docs/audio-production/licenses/stable-audio-community.txt` |
+| Kenney Impact Sounds (15 Schläge + ein Korn im Kerb, L32) | Archive im Projekt (Hashes = `registry.json`) | CC0, Namensnennung freiwillig (im Abspann trotzdem genannt) | `assets/audio/licenses/kenney-impact.txt` |
+| CC0-Pakete (OpenGameArt, Freesound; 53 Klänge, L31), Freesound-Aufnahmen (L36, L37) | Quellen-Hashes in `registry.json` | CC0 | `assets/audio/licenses/CC0-1.0.txt` |
+| eigene Arbeit (28 Klänge, L34) | `tools/audio_pipeline/{dsp,bell,skid}.py`, Rezepte in `assets/audio/recipes.json` | CC0-Widmung der Projektmitwirkenden | `assets/audio/licenses/CC0-1.0.txt`, `PROJECT-MUSIC.txt` |
+
+### 9.4 Urteil
+
+* **Lizenzprüfung: `PARTIAL`, nicht `PASS`.** 117 von 132 Klängen sind CLEAR; **15 tragen eine offene Stufe**, davon fünf (Stable Audio 3) mit einer Voraussetzung, die nur der Inhaber erfüllen kann (A-10). Die Regel dieses Pakets („keine PASSED-Behauptung bei fehlender Lizenz“) verbietet, das Ganze als lizenzrein zu melden; das Manifest wird deshalb **nicht** als „lizenzfrei freigegeben“ bezeichnet, und der Test `test_a_review_licence_is_never_called_pass` hält die Regel.
+* **Unsicheres steht als `PARTIAL` mit Grund, nicht als `BLOCKED`:** `BLOCKED` ist für eine Voraussetzung reserviert, die ich nicht beschaffen kann und die ein Lauf gebraucht hätte; die Klänge laufen im Spiel seit Sprint 3 (L21, L30) oder mit Zustimmung des Inhabers (L36). **Gesperrt** (Datei nicht im Spiel, keine neue Erzeugung): L04 und `--backend dasheng`.
+* **Nicht geprüft (wie in §5):** Marken- und Titelrechte, die rechtliche Wirkung der Lizenzen im Land des Inhabers, die Nutzungsbedingungen von AceMusic (L22, nicht im Spiel), die Hugging-Face-Hashes gegen die lokalen Dateien. Das ist keine Rechtsberatung.
+* **Rollback dieses Abschnitts:** reiner Text; `git revert` des S4-40-Dokumentcommits.
