@@ -27,6 +27,9 @@ function M.enter(self,name)
             if require("game.core.build_info").dev_config("racing.menu_probe","0")=="1" then print("SHELL_MUSIC_HOOK menu "..name) end
             service.music_hook("menu",{world_id=content.worlds[state.world_index].id,scene=name,step=state.champ_step})
         end
+        -- (S4-31) The co-op result pages after a Riff Rewind detour: the replay's own music (scene `rewind`) was never ended by anything and kept looping under the table. A solo finish needs nothing here:
+        -- its 3D finish screen hooks the podium scene itself.
+        if name=="RESULTS" and tostring(state.current):match("^REWIND_") and state.result and state.result.mode=="coop" then service.music_hook("results") end
     end
     if state.current==name and name=="CHAMPIONSHIP_SETUP" and not keep then
         require("game.core.audio.service").music_hook("menu",{world_id=content.worlds[state.world_index].id,scene=name,step=state.champ_step})

@@ -25,7 +25,7 @@ local function preview(self,category,direction)
     if not which then return end
     self.preview_at=now
     local audio=require "game.core.audio.service"
-    if which=="navigate" then audio.play_ui("navigate",{pitch=direction=="down" and .9 or 1.12})
+    if which=="navigate" then audio.play_ui("navigate",{pitch=direction=="down" and .9 or 1.12,exact=true})        -- (S4-32) the click is the preview of the level: the sound governor leaves it as it is
     elseif which=="pulse" then sound.play("#pulse")
     elseif which=="cue" and audio.volumes.sfx>0 and audio.apply_group("sfx") then sound.play("#cue") end
 end

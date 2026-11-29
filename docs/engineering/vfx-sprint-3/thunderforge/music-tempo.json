@@ -1,0 +1,32 @@
+{
+ "file": "assets/audio/processed/music/gaf/w01_04_thunderforge.ogg",
+ "seconds": 176.0,
+ "clock_bpm": 120.0,
+ "noise_floor_median": -0.115,
+ "best_bpm": 120.0,
+ "periodicity": {
+  "60.0": 0.851,
+  "120.0": 0.854,
+  "240.0": 0.619
+ },
+ "windows_20s_best_bpm": [
+  120.0,
+  120.0,
+  120.0,
+  120.0,
+  120.0,
+  120.0,
+  120.0,
+  120.0,
+  120.0,
+  120.0,
+  120.0,
+  120.0,
+  120.0,
+  120.0,
+  120.0,
+  120.0
+ ],
+ "clock_to_music_ratio": 1.0,
+ "verdict": "the music has a periodicity at the clock tempo (phase still unmeasured)"
+}

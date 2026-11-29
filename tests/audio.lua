@@ -41,8 +41,8 @@ assert(audio.play_sfx('collision_light'));assert(not audio.play_sfx('collision_l
 audio.update(.3);assert(audio.play_sfx('collision_light'))
 assert(not audio.play_sfx('collision_light'))
 audio.update(1);assert(voices.count()==1)
-for i=1,5 do audio.start_loop('engine_opponent','opponent'..i) end
-assert(voices.count('sfx')==5,'opponent voice limit')
+for i=1,8 do audio.start_loop('engine_opponent','opponent'..i) end
+assert(voices.count('sfx')==7,'opponent voice limit')       -- (S4-15) six rival voices (four at full level, two spare for those fading out) and the one voice that was already there
 audio.pause_bank('race',true);assert(not audio.play_sfx('boost_start'))
 audio.pause_bank('race',false)
 assert(contact.impact_class(1)==nil and contact.impact_class(2)=='light' and contact.impact_class(5)=='medium' and contact.impact_class(10)=='heavy')
@@ -50,8 +50,9 @@ assert(contact.landing_class({airtime=.03,impact_speed=.7})==nil)
 assert(contact.landing_class({airtime=.4,impact_speed=4})=='medium')
 assert(contact.landing_class({airtime=1,impact_speed=7})=='heavy')
 local state=contact.new();local count=played
-contact.hit(state,{kind='barrier',contact_id='wall',impact_speed=10},0)
-for i=1,60 do contact.hit(state,{kind='barrier',contact_id='wall',impact_speed=10},i/60) end
+-- (S4-19) a hit is recorded by `hit` and decided by `step` (one knock per press, whatever the physics sends: tests/audio_contact.lua holds the rest)
+contact.hit(state,{kind='barrier',contact_id='wall',impact_speed=10},0);contact.step(state,0)
+for i=1,60 do contact.hit(state,{kind='barrier',contact_id='wall',impact_speed=10},i/60);contact.step(state,i/60) end
 assert(played==count+1,'sustained contact repeats impact')
 local p={profile=require('game.content.audio.engines').standard,speed=0,throttle=0}
 local k={speed=45,throttle=1,boost_time=0,grounded=true}
@@ -64,7 +65,7 @@ assert(p.high>p.low and p.pitch>1.5)
 for i=1,120 do engine.parameters(p,{speed=45,throttle=0,boost_time=0,grounded=true},45,1/60) end
 assert(p.high>.49,'high-speed coasting engine became silent')
 local g,pan=ambience.spatial({x=0,z=0,yaw=0},{x=5,z=0},20)
-assert(g>0 and g<1 and pan>0)
+assert(g>0 and g<1 and pan<0,'a source at +x seen by a kart heading +z is on the screen\'s left')
 assert(ambience.spatial({x=0,z=0,yaw=0},{x=30,z=0},20)==0)
 audio.detach('race');audio.detach('ui');assert(voices.count()==0)
 -- A critical cue displaces an opponent under pressure; the player's engine stays.

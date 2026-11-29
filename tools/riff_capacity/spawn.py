@@ -11,10 +11,11 @@ from pathlib import Path
 
 EMITTER_BUDGET = (52, 12)       # game/core/environment/fx.lua EMITTER_BUDGET, and the twelve slots start_fx.lua leaves free
 SPAWN_SITES = {                 # file -> number of factory.create / collectionfactory.create calls (modelled)
-    'game/core/racers/view.lua': 9, 'game/core/environment/life.lua': 3, 'game/core/environment/fx.lua': 2,
+    'game/core/racers/view.lua': 9, 'game/core/environment/life.lua': 3, 'game/core/environment/fx.lua': 3,
     'game/core/racers/start_fx.lua': 1, 'game/core/feedback/effects.lua': 1, 'game/core/racers/pit_service.lua': 3,
     'game/main/cameras.lua': 1,
     # not part of a race world (own worlds or the always-loaded app world), counted by their own scenarios
+    'game/main/devcap.lua': 1,          # development only: the depth probe of the particle pass (racing.cap_mote_probe), never in normal play
     'game/core/audio/music_banks.lua': 1, 'game/ui/presentation/select_scene.lua': 2, 'game/ui/presentation/podium_scene.lua': 2,
     'game/ui/presentation/kart_preview.lua': 2, 'game/ui/presentation/driver_preview.lua': 2, 'game/ui/presentation/scene.script': 1,
 }
@@ -106,8 +107,52 @@ def life_terms(world, life, catalog, native_animation=True):
     return terms
 
 
-def fx_terms(world, life):
+def profile_motes(root, track_id):
+    """How many extra ember sources the track's atmosphere profile asks for (vfx.json `tracks.<id>.atmosphere.motes.sources`, game/core/environment/depth.lua -> fx.lua `extras`; Sprint 3, AP-14)."""
+    data = json.loads((Path(root) / 'game/content/foundation/vfx.json').read_text())
+    motes = (data.get('tracks', {}).get(track_id, {}).get('atmosphere') or {}).get('motes') or {}
+    return len(motes.get('sources') or [])
+
+
+def profile_puffs(root, track_id):
+    """How many steam / ash puffs the track's atmosphere profile asks for (vfx.json `tracks.<id>.atmosphere.steam` and `.ash`, `hazards`, game/core/environment/steam.lua -> fx.lua `extras` of kind `puff`;
+    Sprint 3, AP-15, AP-16): one dust one-shot per hazard that has a stack of the part's landmark beside its node on its own side of the road, so only the hazards that do (the runtime resolver skips the
+    others) are counted."""
+    import math
+    root = Path(root)
+    data = json.loads((root / 'game/content/foundation/vfx.json').read_text())
+    atmosphere = data.get('tracks', {}).get(track_id, {}).get('atmosphere') or {}
+    parts = [atmosphere[name] for name in ('steam', 'ash') if atmosphere.get(name, {}).get('hazards')]
+    if not parts:
+        return 0
+    world_dir = next((root / 'game/worlds').glob('*/%s' % track_id), None)
+    if world_dir is None:
+        return sum(len(part['hazards']) for part in parts)
+    track = json.loads((world_dir / 'track.json').read_text())
+    points = track['points']
+    count = 0
+    for part in parts:
+        stacks = [l for l in track.get('landmarks', []) if part.get('landmark', '') in l.get('asset', '')]
+        for hazard in track.get('timed_hazards', []):
+            if hazard['id'] not in part['hazards'] or hazard.get('kind') != part.get('kind', 'burst'):
+                continue
+            node = hazard['node']
+            p = points[node - 1]
+            n = points[node] if node < len(points) else points[0]
+            yaw = math.atan2(n['x'] - p['x'], n['z'] - p['z'])
+            for l in stacks:
+                dx, dz = l['position']['x'] - p['x'], l['position']['z'] - p['z']
+                lateral = dx * math.cos(yaw) - dz * math.sin(yaw)
+                if (dx * dx + dz * dz) ** .5 <= part.get('within', 16) and lateral * hazard.get('side', 1) > 0:
+                    count += 1
+                    break
+    return count
+
+
+def fx_terms(world, life, extra_embers=0, extra_puffs=0):
     kinds = Counter()
+    kinds.update({'embers': extra_embers} if extra_embers else {})
+    kinds.update({'dust': extra_puffs} if extra_puffs else {})
     for entry in life:
         anim = entry.get('environment_animation') or {}
         if entry['asset'] in FX_RULES and entry.get('position') and anim.get('type') != 'timed':

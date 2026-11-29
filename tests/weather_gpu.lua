@@ -435,4 +435,109 @@ end
 for name,value in pairs(saved) do _G[name]=value end
 package.loaded["game.render.quality"]=saved_quality
 for _,name in ipairs({"game.render.weather_fx","game.render.weather_spray","game.render.weather_marks","game.core.weather.puddles","game.core.weather.shelter"}) do package.loaded[name]=nil end
+
+-- AP-08: the spray of a wheel is born with the spray it was thrown with. Every kart keeps the last 1.75 s of its spray power (render/weather_spray.lua, game/core/racers/trail.lua), and the vertex
+-- program of wx_spray.vp reads the moment a puff left the wheel: a kart that lands, takes off or leaves the road starts or ends its cloud at the wheels, along no path it never sprayed on.
+do
+    local state=spray.new()
+    local w=weather({wet=.9,rain=.8})
+    local clock=0
+    local DT=1/60
+    local function tick(k,seconds)
+        for _=1,math.floor(seconds/DT+.5) do
+            clock=clock+DT
+            k.z=k.z+k.vz*DT
+            spray.sample(state,session_of({k},w),clock)
+        end
+    end
+    local function samples() local out={};local a,b=state.hist[1],state.hist[2];out={a.x,a.y,a.z,a.w,b.x,b.y,b.z,b.w} return out end
+    -- in the air nothing is thrown: after the landing the past of the trail is empty
+    local k=kart(0,0,24,{grounded=false})
+    tick(k,1)
+    check(state.trails[1].peak==0,"a kart in the air has thrown nothing")
+    k.grounded=true
+    tick(k,.1)
+    local s=samples()
+    check(s[1]>.5,"the power now is the power of the road ("..s[1]..")")
+    check(s[3]==0 and s[4]==0 and s[5]==0 and s[8]==0,"the half second before the landing the wheels threw nothing: the cloud starts at the wheels, not along the flight")
+    -- sprayed for a while, then the kart leaves the road: the cloud runs out behind it instead of vanishing
+    tick(k,1.5)
+    local before=state.power[1]
+    k.surface="offroad"
+    tick(k,.5)
+    s=samples()
+    check(state.power[1]==0 and s[1]==0,"offroad the kart throws nothing now")
+    check(math.abs(s[4]-before)<.05,"but the spray from before the road ended is still in the trail ("..s[4].." / "..before..")")
+    k.surface="road"
+    -- the same for a take-off
+    tick(k,1)
+    k.grounded=false
+    tick(k,.5)
+    s=samples()
+    check(s[1]==0 and s[4]>.5,"after a take-off the cloud is left behind, not removed")
+    -- a pause (the clock stands) records nothing and moves nothing
+    local frozen=samples()
+    for _=1,60 do spray.sample(state,session_of({k},w),clock) end
+    local after=samples()
+    for j=1,8 do check(frozen[j]==after[j],"a paused clock leaves the trail alone") end
+    -- a respawn clears the trail; so do a new race (the clock goes back) and a weather that is off
+    k.grounded=true
+    tick(k,1)
+    check(state.trails[1].peak>.5,"spraying again fills the trail")
+    k.x,k.z=k.x+200,k.z+200
+    clock=clock+DT
+    spray.sample(state,session_of({k},w),clock)
+    check(state.trails[1].samples[3]==0,"a respawn far away leaves no spray behind")
+    tick(k,1)
+    spray.sample(state,session_of({k},w),0)
+    check(state.trails[1].peak==0 or state.trails[1].samples[3]==0,"the clock going back (a new race) clears the trail")
+    clock=0;tick(k,1)
+    spray.reset(state)
+    check(state.trails[1].peak==0 and state.power[1]==0,"a reset clears every trail")
+    tick(k,1)
+    local off=weather({wet=.9})
+    off.enabled=false
+    spray.sample(state,session_of({k},off),clock+DT)
+    check(state.trails[1].peak==0,"a switched-off weather leaves nothing in a trail")
+    -- the buffers carry the arrays, and the ground height is the tyre state's trail (or the ground now when there is none)
+    local session=session_of({kart(0,0,24)},w)
+    session.karts[1].y=1.5
+    spray.reset(state)
+    clock=0
+    for _=1,30 do clock=clock+DT;spray.sample(state,session,clock) end
+    local flat=state.gy[1]
+    check(math.abs(flat.x-1.22)<1e-9 and math.abs(state.gy[2].w-1.22)<1e-9,"without a tyre state the ground is the ground now")
+    session.tyres={{trail_ground={1,2,3,4,5,6,7,8}}}
+    clock=clock+DT;spray.sample(state,session,clock)
+    check(state.gy[1].x==1 and state.gy[1].w==4 and state.gy[2].x==5 and state.gy[2].w==8,"with a tyre state the ground height is its trail")
+    local buffers={spray={},burst={}}
+    spray.apply(state,buffers,vec(0,6,-8,1),clock,session.karts[1],session)
+    check(buffers.spray.wx_hist_s==state.hist and buffers.spray.wx_gy_s==state.gy,"the view's buffer gets the trail arrays")
+
+    -- steady state: the trail IS the value of now and the ground IS the ground under the kart now (the picture of a long straight must not change)
+    do
+        local tyres=require "game.core.racers.tyres"
+        local st=spray.new()
+        local k=kart(0,0,22);k.y=12.3;k.ride=.28
+        local tyre=tyres.new()
+        local sess=session_of({k},weather({snowy=.8,snow=.8}))
+        sess.tyres={tyre}
+        local c=0
+        for _=1,180 do c=c+DT;k.z=k.z+22*DT;tyres.step(tyre,k,DT,1);spray.sample(st,sess,c) end
+        local p=st.power[1]
+        check(p>.4,"a kart on a snowy road at 22 m/s throws spray ("..p..")")
+        for j=1,8 do check(math.abs(st.trails[1].samples[j]-p)<1e-9,"steady state: sample "..j.." is the power now") end
+        check(math.abs(st.gy[1].x-12.02)<1e-9 and math.abs(st.gy[2].w-12.02)<1e-9,"steady state: the ground of every sample is the ground under the kart (a track at 12 m)")
+    end
+    -- twelve karts keep their own trails
+    local karts={}
+    for i=1,12 do karts[i]=kart(i*4,0,i%2==0 and 24 or 0) end
+    local session12=session_of(karts,w)
+    spray.reset(state);clock=0
+    for _=1,120 do clock=clock+DT;for i=1,12 do karts[i].z=karts[i].z+karts[i].vz*DT end;spray.sample(state,session12,clock) end
+    for i=1,12 do
+        if i%2==0 then check(state.trails[i].peak>.5,"kart "..i.." throws spray and has a trail") else check(state.trails[i].peak==0,"kart "..i.." rolls and has none") end
+    end
+end
+
 print("WEATHER GPU PASS: "..checks.." volume, spray, puddle, shelter and tyre-mark assertions")

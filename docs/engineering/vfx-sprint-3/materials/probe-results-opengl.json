@@ -1,0 +1,942 @@
+{
+  "engine": "8860ed5b44795e03",
+  "runs": {
+    "bg0": {
+      "engine_exit": "clean",
+      "host": {
+        "engine_version": "1.14.1",
+        "gpu": "NOT MEASURED (not in the engine log)",
+        "graphics_backend": "opengl"
+      },
+      "pixels": {
+        "bg_probe": [
+          0,
+          0,
+          0
+        ],
+        "t01": [
+          64.4,
+          32.2,
+          96.6
+        ],
+        "t02": [
+          64.5,
+          32.2,
+          96.7
+        ],
+        "t03": [
+          64.5,
+          32.5,
+          97.1
+        ],
+        "t04": [
+          64.4,
+          32.4,
+          96.8
+        ],
+        "t05": [
+          64.7,
+          32.6,
+          97.3
+        ],
+        "t06": [
+          64.6,
+          32.5,
+          97.2
+        ],
+        "t07": [
+          64.7,
+          32.5,
+          97.2
+        ],
+        "t08": [
+          64.5,
+          32.5,
+          97.0
+        ],
+        "t09": [
+          64.2,
+          32.1,
+          96.3
+        ],
+        "t10": [
+          32.3,
+          16.3,
+          48.5
+        ],
+        "t11": [
+          128.0,
+          128.0,
+          128.0
+        ],
+        "t12": [
+          140.5,
+          134.3,
+          146.8
+        ],
+        "t13": [
+          64.7,
+          32.5,
+          97.3
+        ],
+        "t14": [
+          64.7,
+          32.6,
+          97.3
+        ],
+        "t15": [
+          64.3,
+          32.2,
+          96.4
+        ],
+        "t16": [
+          32.0,
+          16.0,
+          48.1
+        ]
+      },
+      "screenshot": true,
+      "spec": {
+        "bg": "0,0,0",
+        "name": "bg0",
+        "only": "all",
+        "swap": 0
+      },
+      "warnings": [
+        "WARNING:INPUT: No gamepad map found for gamepad 0 (Framework Laptop 16 Keyboard Module - ISO System Control). The raw gamepad map will be used."
+      ]
+    },
+    "bg50": {
+      "engine_exit": "clean",
+      "host": {
+        "engine_version": "1.14.1",
+        "gpu": "NOT MEASURED (not in the engine log)",
+        "graphics_backend": "opengl"
+      },
+      "pixels": {
+        "bg_probe": [
+          127,
+          127,
+          127
+        ],
+        "t01": [
+          191.1,
+          159.0,
+          223.2
+        ],
+        "t02": [
+          143.2,
+          111.1,
+          175.4
+        ],
+        "t03": [
+          191.4,
+          159.5,
+          223.8
+        ],
+        "t04": [
+          191.4,
+          159.4,
+          223.8
+        ],
+        "t05": [
+          138.0,
+          105.8,
+          170.7
+        ],
+        "t06": [
+          191.7,
+          159.6,
+          224.3
+        ],
+        "t07": [
+          191.7,
+          159.6,
+          224.3
+        ],
+        "t08": [
+          143.3,
+          111.3,
+          175.6
+        ],
+        "t09": [
+          167.3,
+          135.2,
+          199.4
+        ],
+        "t10": [
+          132.4,
+          116.4,
+          148.7
+        ],
+        "t11": [
+          128.0,
+          128.0,
+          128.0
+        ],
+        "t12": [
+          140.8,
+          134.4,
+          147.1
+        ],
+        "t13": [
+          191.7,
+          159.6,
+          224.3
+        ],
+        "t14": [
+          143.3,
+          111.2,
+          175.9
+        ],
+        "t15": [
+          143.3,
+          111.1,
+          175.5
+        ],
+        "t16": [
+          135.2,
+          119.1,
+          151.2
+        ]
+      },
+      "screenshot": true,
+      "spec": {
+        "bg": "0.5,0.5,0.5",
+        "name": "bg50",
+        "only": "all",
+        "swap": 0
+      },
+      "warnings": [
+        "WARNING:INPUT: No gamepad map found for gamepad 0 (Framework Laptop 16 Keyboard Module - ISO System Control). The raw gamepad map will be used."
+      ]
+    },
+    "bg50_swap": {
+      "engine_exit": "clean",
+      "host": {
+        "engine_version": "1.14.1",
+        "gpu": "NOT MEASURED (not in the engine log)",
+        "graphics_backend": "opengl"
+      },
+      "pixels": {
+        "bg_probe": [
+          127,
+          127,
+          127
+        ],
+        "t01": [
+          191.3,
+          159.2,
+          223.5
+        ],
+        "t02": [
+          143.2,
+          111.1,
+          175.3
+        ],
+        "t03": [
+          191.6,
+          159.5,
+          224.2
+        ],
+        "t04": [
+          191.5,
+          159.5,
+          224.0
+        ],
+        "t05": [
+          138.0,
+          105.9,
+          170.6
+        ],
+        "t06": [
+          191.8,
+          159.6,
+          224.3
+        ],
+        "t07": [
+          191.7,
+          159.5,
+          224.1
+        ],
+        "t08": [
+          143.3,
+          111.2,
+          175.8
+        ],
+        "t09": [
+          167.3,
+          135.2,
+          199.5
+        ],
+        "t10": [
+          132.5,
+          116.5,
+          148.7
+        ],
+        "t11": [
+          128.0,
+          128.0,
+          128.0
+        ],
+        "t12": [
+          140.6,
+          134.3,
+          146.9
+        ],
+        "t13": [
+          191.7,
+          159.5,
+          224.2
+        ],
+        "t14": [
+          143.3,
+          111.2,
+          175.9
+        ],
+        "t15": [
+          143.2,
+          111.0,
+          175.4
+        ],
+        "t16": [
+          135.1,
+          119.0,
+          151.1
+        ]
+      },
+      "screenshot": true,
+      "spec": {
+        "bg": "0.5,0.5,0.5",
+        "name": "bg50_swap",
+        "only": "all",
+        "swap": 1
+      },
+      "warnings": [
+        "WARNING:INPUT: No gamepad map found for gamepad 0 (Framework Laptop 16 Keyboard Module - ISO System Control). The raw gamepad map will be used."
+      ]
+    },
+    "bg90": {
+      "engine_exit": "clean",
+      "host": {
+        "engine_version": "1.14.1",
+        "gpu": "NOT MEASURED (not in the engine log)",
+        "graphics_backend": "opengl"
+      },
+      "pixels": {
+        "bg_probe": [
+          229,
+          229,
+          229
+        ],
+        "t01": [
+          255.0,
+          255.0,
+          255.0
+        ],
+        "t02": [
+          206.7,
+          174.3,
+          238.9
+        ],
+        "t03": [
+          255.0,
+          255.0,
+          255.0
+        ],
+        "t04": [
+          255.0,
+          255.0,
+          255.0
+        ],
+        "t05": [
+          196.8,
+          164.7,
+          229.0
+        ],
+        "t06": [
+          255.0,
+          255.0,
+          255.0
+        ],
+        "t07": [
+          255.0,
+          255.0,
+          255.0
+        ],
+        "t08": [
+          206.6,
+          174.6,
+          239.0
+        ],
+        "t09": [
+          249.9,
+          217.9,
+          255.0
+        ],
+        "t10": [
+          213.0,
+          197.0,
+          229.0
+        ],
+        "t11": [
+          128.0,
+          128.0,
+          128.0
+        ],
+        "t12": [
+          140.6,
+          134.3,
+          146.9
+        ],
+        "t13": [
+          255.0,
+          255.0,
+          255.0
+        ],
+        "t14": [
+          206.6,
+          174.4,
+          239.1
+        ],
+        "t15": [
+          206.6,
+          174.5,
+          238.8
+        ],
+        "t16": [
+          217.8,
+          201.7,
+          234.0
+        ]
+      },
+      "screenshot": true,
+      "spec": {
+        "bg": "0.9,0.9,0.9",
+        "name": "bg90",
+        "only": "all",
+        "swap": 0
+      },
+      "warnings": [
+        "WARNING:INPUT: No gamepad map found for gamepad 0 (Framework Laptop 16 Keyboard Module - ISO System Control). The raw gamepad map will be used."
+      ]
+    },
+    "size_compact": {
+      "counters": {
+        "rmtp_DrawCalls": 4.0,
+        "rmtp_ParticleFx": 2.0,
+        "rmtp_ParticleVertexCount": 12.0,
+        "rmtp_ParticleVertexSize": 172032.0,
+        "rmtp_ParticleVertexSizeGPU": 672.0
+      },
+      "engine_exit": "clean",
+      "host": {
+        "engine_version": "1.14.1",
+        "gpu": "NOT MEASURED (not in the engine log)",
+        "graphics_backend": "opengl"
+      },
+      "pixels": {
+        "bg_probe": [
+          127,
+          127,
+          127
+        ],
+        "t01": [
+          127.0,
+          127.0,
+          127.0
+        ],
+        "t02": [
+          127.0,
+          127.0,
+          127.0
+        ],
+        "t03": [
+          127.0,
+          127.0,
+          127.0
+        ],
+        "t04": [
+          127.0,
+          127.0,
+          127.0
+        ],
+        "t05": [
+          127.0,
+          127.0,
+          127.0
+        ],
+        "t06": [
+          127.0,
+          127.0,
+          127.0
+        ],
+        "t07": [
+          191.7,
+          159.5,
+          224.2
+        ],
+        "t08": [
+          143.3,
+          111.2,
+          175.9
+        ],
+        "t09": [
+          127.0,
+          127.0,
+          127.0
+        ],
+        "t10": [
+          127.0,
+          127.0,
+          127.0
+        ],
+        "t11": [
+          128.0,
+          128.0,
+          128.0
+        ],
+        "t12": [
+          128.0,
+          128.0,
+          128.0
+        ],
+        "t13": [
+          127.0,
+          127.0,
+          127.0
+        ],
+        "t14": [
+          127.0,
+          127.0,
+          127.0
+        ],
+        "t15": [
+          127.0,
+          127.0,
+          127.0
+        ],
+        "t16": [
+          127.0,
+          127.0,
+          127.0
+        ]
+      },
+      "screenshot": true,
+      "spec": {
+        "bg": "0.5,0.5,0.5",
+        "dump": 1,
+        "name": "size_compact",
+        "only": "compact",
+        "swap": 0
+      },
+      "warnings": [
+        "WARNING:INPUT: No gamepad map found for gamepad 0 (Framework Laptop 16 Keyboard Module - ISO System Control). The raw gamepad map will be used."
+      ]
+    },
+    "size_fx": {
+      "counters": {
+        "rmtp_DrawCalls": 4.0,
+        "rmtp_ParticleFx": 2.0,
+        "rmtp_ParticleVertexCount": 12.0,
+        "rmtp_ParticleVertexSize": 245760.0,
+        "rmtp_ParticleVertexSizeGPU": 960.0
+      },
+      "engine_exit": "clean",
+      "host": {
+        "engine_version": "1.14.1",
+        "gpu": "NOT MEASURED (not in the engine log)",
+        "graphics_backend": "opengl"
+      },
+      "pixels": {
+        "bg_probe": [
+          127,
+          127,
+          127
+        ],
+        "t01": [
+          191.3,
+          159.2,
+          223.5
+        ],
+        "t02": [
+          143.3,
+          111.1,
+          175.5
+        ],
+        "t03": [
+          127.0,
+          127.0,
+          127.0
+        ],
+        "t04": [
+          127.0,
+          127.0,
+          127.0
+        ],
+        "t05": [
+          127.0,
+          127.0,
+          127.0
+        ],
+        "t06": [
+          127.0,
+          127.0,
+          127.0
+        ],
+        "t07": [
+          127.0,
+          127.0,
+          127.0
+        ],
+        "t08": [
+          127.0,
+          127.0,
+          127.0
+        ],
+        "t09": [
+          127.0,
+          127.0,
+          127.0
+        ],
+        "t10": [
+          127.0,
+          127.0,
+          127.0
+        ],
+        "t11": [
+          128.0,
+          128.0,
+          128.0
+        ],
+        "t12": [
+          128.0,
+          128.0,
+          128.0
+        ],
+        "t13": [
+          127.0,
+          127.0,
+          127.0
+        ],
+        "t14": [
+          127.0,
+          127.0,
+          127.0
+        ],
+        "t15": [
+          127.0,
+          127.0,
+          127.0
+        ],
+        "t16": [
+          127.0,
+          127.0,
+          127.0
+        ]
+      },
+      "screenshot": true,
+      "spec": {
+        "bg": "0.5,0.5,0.5",
+        "dump": 1,
+        "name": "size_fx",
+        "only": "fx",
+        "swap": 0
+      },
+      "warnings": [
+        "WARNING:INPUT: No gamepad map found for gamepad 0 (Framework Laptop 16 Keyboard Module - ISO System Control). The raw gamepad map will be used."
+      ]
+    },
+    "size_shipped": {
+      "counters": {
+        "rmtp_DrawCalls": 4.0,
+        "rmtp_ParticleFx": 2.0,
+        "rmtp_ParticleVertexCount": 12.0,
+        "rmtp_ParticleVertexSize": 172032.0,
+        "rmtp_ParticleVertexSizeGPU": 672.0
+      },
+      "engine_exit": "clean",
+      "host": {
+        "engine_version": "1.14.1",
+        "gpu": "NOT MEASURED (not in the engine log)",
+        "graphics_backend": "opengl"
+      },
+      "pixels": {
+        "bg_probe": [
+          127,
+          127,
+          127
+        ],
+        "t01": [
+          127.0,
+          127.0,
+          127.0
+        ],
+        "t02": [
+          127.0,
+          127.0,
+          127.0
+        ],
+        "t03": [
+          127.0,
+          127.0,
+          127.0
+        ],
+        "t04": [
+          127.0,
+          127.0,
+          127.0
+        ],
+        "t05": [
+          127.0,
+          127.0,
+          127.0
+        ],
+        "t06": [
+          127.0,
+          127.0,
+          127.0
+        ],
+        "t07": [
+          127.0,
+          127.0,
+          127.0
+        ],
+        "t08": [
+          127.0,
+          127.0,
+          127.0
+        ],
+        "t09": [
+          127.0,
+          127.0,
+          127.0
+        ],
+        "t10": [
+          127.0,
+          127.0,
+          127.0
+        ],
+        "t11": [
+          128.0,
+          128.0,
+          128.0
+        ],
+        "t12": [
+          128.0,
+          128.0,
+          128.0
+        ],
+        "t13": [
+          191.7,
+          159.5,
+          224.2
+        ],
+        "t14": [
+          143.3,
+          111.2,
+          176.0
+        ],
+        "t15": [
+          127.0,
+          127.0,
+          127.0
+        ],
+        "t16": [
+          127.0,
+          127.0,
+          127.0
+        ]
+      },
+      "screenshot": true,
+      "spec": {
+        "bg": "0.5,0.5,0.5",
+        "dump": 1,
+        "name": "size_shipped",
+        "only": "shipped",
+        "swap": 0
+      },
+      "warnings": [
+        "WARNING:INPUT: No gamepad map found for gamepad 0 (Framework Laptop 16 Keyboard Module - ISO System Control). The raw gamepad map will be used."
+      ]
+    }
+  },
+  "tiles": [
+    [
+      "t01",
+      "fx",
+      "plain",
+      "ADD",
+      "-4.5",
+      "3.3",
+      "-8.0",
+      "None",
+      "False"
+    ],
+    [
+      "t02",
+      "fx",
+      "plain",
+      "ALPHA",
+      "-1.5",
+      "3.3",
+      "-8.0",
+      "None",
+      "False"
+    ],
+    [
+      "t03",
+      "misc",
+      "smoke",
+      "ALPHA",
+      "1.5",
+      "3.3",
+      "-8.0",
+      "None",
+      "False"
+    ],
+    [
+      "t04",
+      "misc",
+      "smoke",
+      "ADD",
+      "4.5",
+      "3.3",
+      "-8.0",
+      "None",
+      "False"
+    ],
+    [
+      "t05",
+      "misc",
+      "builtin",
+      "ALPHA",
+      "-4.5",
+      "1.1",
+      "-8.0",
+      "None",
+      "False"
+    ],
+    [
+      "t06",
+      "misc",
+      "builtin",
+      "ADD",
+      "-1.5",
+      "1.1",
+      "-8.0",
+      "None",
+      "False"
+    ],
+    [
+      "t07",
+      "compact",
+      "compact",
+      "ADD",
+      "1.5",
+      "1.1",
+      "-8.0",
+      "None",
+      "False"
+    ],
+    [
+      "t08",
+      "compact",
+      "compact",
+      "ALPHA",
+      "4.5",
+      "1.1",
+      "-8.0",
+      "None",
+      "False"
+    ],
+    [
+      "t09",
+      "misc",
+      "plain",
+      "ALPHA",
+      "-4.5",
+      "-1.1",
+      "-8.0",
+      "(1, 1, 1, 0.5)",
+      "False"
+    ],
+    [
+      "t10",
+      "misc",
+      "builtin",
+      "ALPHA",
+      "-1.5",
+      "-1.1",
+      "-8.0",
+      "(1, 1, 1, 0.5)",
+      "False"
+    ],
+    [
+      "t11",
+      "misc",
+      "plain",
+      "ADD",
+      "1.5",
+      "-1.1",
+      "-8.6",
+      "None",
+      "True"
+    ],
+    [
+      "t12",
+      "misc",
+      "plain",
+      "ADD",
+      "4.5",
+      "-1.1",
+      "-7.4",
+      "None",
+      "True"
+    ],
+    [
+      "t13",
+      "shipped",
+      "shipped",
+      "ADD",
+      "-4.5",
+      "-3.3",
+      "-8.0",
+      "None",
+      "False"
+    ],
+    [
+      "t14",
+      "shipped",
+      "shipped",
+      "ALPHA",
+      "-1.5",
+      "-3.3",
+      "-8.0",
+      "None",
+      "False"
+    ],
+    [
+      "t15",
+      "misc",
+      "pm",
+      "ALPHA",
+      "1.5",
+      "-3.3",
+      "-8.0",
+      "None",
+      "False"
+    ],
+    [
+      "t16",
+      "misc",
+      "pm",
+      "ALPHA",
+      "4.5",
+      "-3.3",
+      "-8.0",
+      "(1, 1, 1, 0.5)",
+      "False"
+    ]
+  ]
+}

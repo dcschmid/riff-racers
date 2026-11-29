@@ -1,0 +1,938 @@
+{
+ "engine": "Defold 1.14.1 (debug), Vulkan Radeon 890M",
+ "method": "world_mix.py capture --mode music|musicfield --set racing.audio_music_only=1 (OpenAL Soft wave backend); the pair: the same racing.music_script with and without racing.music_chase=off",
+ "runs": {
+  "iron_chorus_music_a": {
+   "chase_phases": [
+    {
+     "end": 24.0,
+     "ended_by": "RACE",
+     "length": 16.0,
+     "start": 8.0
+    },
+    {
+     "end": 54.0,
+     "ended_by": "RACE",
+     "length": 14.0,
+     "start": 40.0
+    },
+    {
+     "end": 69.2,
+     "ended_by": "FINAL_LAP",
+     "length": 5.2,
+     "start": 64.0
+    }
+   ],
+   "duel_flips": 15,
+   "extra": [
+    "racing.audio_music_only=1",
+    "racing.music_script=p6:duel,p20:noduel,p32:duel,p32.5:noduel,p33:duel,p33.5:noduel,p34:duel,p34.5:noduel,p35:duel,p35.5:noduel,p38:duel,p44:pause,p46:resume,p50:noduel,p62:duel,14:noduel",
+    "racing.music_chase=off"
+   ],
+   "final_switch": true,
+   "finished": true,
+   "logged_gain": {
+    "max_db": 0.0,
+    "min_db": 0.0,
+    "samples": 0
+   },
+   "mode": "music",
+   "music_voices_peak": 2,
+   "pause_gain": [
+    {
+     "gain_after_db": null,
+     "gain_before_db": null,
+     "moving_samples_during": 0,
+     "paused_s": 1.99,
+     "target_db": 0.0
+    }
+   ],
+   "pauses": 2,
+   "plan": [
+    {
+     "chase": false,
+     "race_s": 0.0,
+     "to": "RACE",
+     "why": "start"
+    },
+    {
+     "chase": true,
+     "race_s": 8.0,
+     "to": "CHASE",
+     "why": "duel held"
+    },
+    {
+     "chase": false,
+     "race_s": 23.98,
+     "to": "RACE",
+     "why": "duel gone"
+    },
+    {
+     "chase": true,
+     "race_s": 40.0,
+     "to": "CHASE",
+     "why": "duel held"
+    },
+    {
+     "chase": false,
+     "race_s": 54.0,
+     "to": "RACE",
+     "why": "duel gone"
+    },
+    {
+     "chase": true,
+     "race_s": 64.0,
+     "to": "CHASE",
+     "why": "duel held"
+    },
+    {
+     "chase": true,
+     "race_s": 69.2,
+     "to": "FINAL_LAP",
+     "why": "last lap"
+    },
+    {
+     "chase": false,
+     "race_s": 138.07,
+     "to": "FINISH",
+     "why": "flag"
+    },
+    {
+     "chase": false,
+     "race_s": 138.07,
+     "to": "VICTORY",
+     "why": "winner"
+    }
+   ],
+   "raw_duel_study": {
+    "naive_legs_down": 7,
+    "naive_turns": 13,
+    "raw_flips": 15,
+    "raw_on_s": 49.2,
+    "seconds": 154.3
+   },
+   "recorded_s": 154.3,
+   "script_errors": 0,
+   "targets": [
+    {
+     "overlay": false,
+     "plan": "OUT",
+     "race_s": 0.0,
+     "target_db": 0.0
+    }
+   ],
+   "track": "iron_chorus"
+  },
+  "iron_chorus_music_b": {
+   "aligned": {
+    "correlation": 0.978,
+    "lag_s": -0.12
+   },
+   "aligned_final": {
+    "correlation": 0.915,
+    "cue_started_apart_s": -0.1,
+    "lag_s": -0.12
+   },
+   "chase_phases": [
+    {
+     "end": 24.0,
+     "ended_by": "RACE",
+     "length": 16.0,
+     "start": 8.0
+    },
+    {
+     "end": 54.0,
+     "ended_by": "RACE",
+     "length": 14.0,
+     "start": 40.0
+    },
+    {
+     "end": 69.2,
+     "ended_by": "FINAL_LAP",
+     "length": 5.2,
+     "start": 64.0
+    }
+   ],
+   "depth": {
+    "-1.5": {
+     "recorded_median_db": -1.37,
+     "recorded_p10_db": -1.51,
+     "recorded_p90_db": -0.05,
+     "windows": 137
+    },
+    "-2.5": {
+     "recorded_median_db": -2.49,
+     "recorded_p10_db": -2.53,
+     "recorded_p90_db": -0.35,
+     "windows": 223
+    }
+   },
+   "duel_flips": 15,
+   "edge_step_ratio": {
+    "edges": 7,
+    "max": 1.13,
+    "median": 0.91
+   },
+   "edges": [
+    {
+     "from_s": 13.8,
+     "step_share_a": 2.299,
+     "step_share_b": 2.081,
+     "to_s": 16.5
+    },
+    {
+     "from_s": 29.8,
+     "step_share_a": 2.629,
+     "step_share_b": 2.611,
+     "to_s": 36.4
+    },
+    {
+     "from_s": 45.8,
+     "step_share_a": 2.117,
+     "step_share_b": 1.732,
+     "to_s": 48.6
+    },
+    {
+     "from_s": 59.8,
+     "step_share_a": 2.038,
+     "step_share_b": 2.043,
+     "to_s": 66.4
+    },
+    {
+     "from_s": 69.8,
+     "step_share_a": 1.723,
+     "step_share_b": 1.355,
+     "to_s": 72.6
+    },
+    {
+     "from_s": 75.1,
+     "step_share_a": 3.27,
+     "step_share_b": 1.738,
+     "to_s": 79.5
+    },
+    {
+     "from_s": 93.0,
+     "step_share_a": 1.69,
+     "step_share_b": 1.91,
+     "to_s": 98.2
+    }
+   ],
+   "extra": [
+    "racing.audio_music_only=1",
+    "racing.music_script=p6:duel,p20:noduel,p32:duel,p32.5:noduel,p33:duel,p33.5:noduel,p34:duel,p34.5:noduel,p35:duel,p35.5:noduel,p38:duel,p44:pause,p46:resume,p50:noduel,p62:duel,14:noduel"
+   ],
+   "final_switch": true,
+   "finished": true,
+   "fit": {
+    "clock_offset_s": 0.05,
+    "p95_abs_db": 1.46,
+    "rms_db": 0.53,
+    "share_within_0_5_db": 0.884,
+    "windows": 1449
+   },
+   "logged_gain": {
+    "max_db": -0.01,
+    "min_db": -2.5,
+    "samples": 300,
+    "steepest_db_s": 1.6
+   },
+   "mode": "music",
+   "music_voices_peak": 2,
+   "pause_gain": [
+    {
+     "gain_after_db": -2.49,
+     "gain_before_db": -2.45,
+     "moving_samples_during": 0,
+     "paused_s": 1.98,
+     "target_db": -2.5
+    }
+   ],
+   "pauses": 2,
+   "plan": [
+    {
+     "chase": false,
+     "race_s": 0.0,
+     "to": "RACE",
+     "why": "start"
+    },
+    {
+     "chase": true,
+     "race_s": 8.0,
+     "to": "CHASE",
+     "why": "duel held"
+    },
+    {
+     "chase": false,
+     "race_s": 24.0,
+     "to": "RACE",
+     "why": "duel gone"
+    },
+    {
+     "chase": true,
+     "race_s": 39.98,
+     "to": "CHASE",
+     "why": "duel held"
+    },
+    {
+     "chase": false,
+     "race_s": 54.0,
+     "to": "RACE",
+     "why": "duel gone"
+    },
+    {
+     "chase": true,
+     "race_s": 64.0,
+     "to": "CHASE",
+     "why": "duel held"
+    },
+    {
+     "chase": true,
+     "race_s": 69.2,
+     "to": "FINAL_LAP",
+     "why": "last lap"
+    },
+    {
+     "chase": false,
+     "race_s": 138.07,
+     "to": "FINISH",
+     "why": "flag"
+    },
+    {
+     "chase": false,
+     "race_s": 138.07,
+     "to": "VICTORY",
+     "why": "winner"
+    }
+   ],
+   "raw_duel_study": {
+    "mix_legs_down": 3,
+    "mix_turns": 5,
+    "naive_legs_down": 7,
+    "naive_turns": 13,
+    "raw_flips": 15,
+    "raw_on_s": 49.2,
+    "seconds": 154.0
+   },
+   "recorded_s": 154.0,
+   "recorded_steepest_db_s": 2.46,
+   "script_errors": 0,
+   "targets": [
+    {
+     "overlay": false,
+     "plan": "OUT",
+     "race_s": 0.0,
+     "target_db": 0.0
+    },
+    {
+     "overlay": true,
+     "plan": "CHASE",
+     "race_s": 8.0,
+     "target_db": -2.5
+    },
+    {
+     "overlay": false,
+     "plan": "RACE",
+     "race_s": 24.0,
+     "target_db": 0.0
+    },
+    {
+     "overlay": true,
+     "plan": "CHASE",
+     "race_s": 39.98,
+     "target_db": -2.5
+    },
+    {
+     "overlay": false,
+     "plan": "RACE",
+     "race_s": 54.0,
+     "target_db": 0.0
+    },
+    {
+     "overlay": true,
+     "plan": "CHASE",
+     "race_s": 64.0,
+     "target_db": -2.5
+    },
+    {
+     "overlay": true,
+     "plan": "FINAL_LAP",
+     "race_s": 69.2,
+     "target_db": -1.5
+    },
+    {
+     "overlay": false,
+     "plan": "FINAL_LAP",
+     "race_s": 87.2,
+     "target_db": 0.0
+    }
+   ],
+   "track": "iron_chorus",
+   "untouched": {
+    "median_db": 0.0,
+    "p05_db": -0.09,
+    "p95_db": 0.13,
+    "windows": 107
+   }
+  },
+  "razorline_riot_music_a": {
+   "chase_phases": [
+    {
+     "end": 24.0,
+     "ended_by": "RACE",
+     "length": 16.0,
+     "start": 8.0
+    },
+    {
+     "end": 54.0,
+     "ended_by": "RACE",
+     "length": 14.0,
+     "start": 40.0
+    },
+    {
+     "end": 74.0,
+     "ended_by": "FINAL_LAP",
+     "length": 10.0,
+     "start": 64.0
+    }
+   ],
+   "duel_flips": 15,
+   "extra": [
+    "racing.audio_music_only=1",
+    "racing.music_script=p6:duel,p20:noduel,p32:duel,p32.5:noduel,p33:duel,p33.5:noduel,p34:duel,p34.5:noduel,p35:duel,p35.5:noduel,p38:duel,p44:pause,p46:resume,p50:noduel,p62:duel,14:noduel",
+    "racing.music_chase=off"
+   ],
+   "final_switch": true,
+   "finished": true,
+   "logged_gain": {
+    "max_db": 0.0,
+    "min_db": 0.0,
+    "samples": 0
+   },
+   "mode": "music",
+   "music_voices_peak": 2,
+   "pause_gain": [
+    {
+     "gain_after_db": null,
+     "gain_before_db": null,
+     "moving_samples_during": 0,
+     "paused_s": 2.01,
+     "target_db": 0.0
+    }
+   ],
+   "pauses": 2,
+   "plan": [
+    {
+     "chase": false,
+     "race_s": 0.0,
+     "to": "RACE",
+     "why": "start"
+    },
+    {
+     "chase": true,
+     "race_s": 7.98,
+     "to": "CHASE",
+     "why": "duel held"
+    },
+    {
+     "chase": false,
+     "race_s": 24.0,
+     "to": "RACE",
+     "why": "duel gone"
+    },
+    {
+     "chase": true,
+     "race_s": 40.0,
+     "to": "CHASE",
+     "why": "duel held"
+    },
+    {
+     "chase": false,
+     "race_s": 54.0,
+     "to": "RACE",
+     "why": "duel gone"
+    },
+    {
+     "chase": true,
+     "race_s": 64.0,
+     "to": "CHASE",
+     "why": "duel held"
+    },
+    {
+     "chase": true,
+     "race_s": 74.0,
+     "to": "FINAL_LAP",
+     "why": "last lap"
+    },
+    {
+     "chase": false,
+     "race_s": 145.93,
+     "to": "FINISH",
+     "why": "flag"
+    },
+    {
+     "chase": false,
+     "race_s": 145.93,
+     "to": "VICTORY",
+     "why": "winner"
+    }
+   ],
+   "raw_duel_study": {
+    "naive_legs_down": 7,
+    "naive_turns": 13,
+    "raw_flips": 15,
+    "raw_on_s": 54.0,
+    "seconds": 162.8
+   },
+   "recorded_s": 162.8,
+   "script_errors": 0,
+   "targets": [
+    {
+     "overlay": false,
+     "plan": "OUT",
+     "race_s": 0.0,
+     "target_db": 0.0
+    }
+   ],
+   "track": "razorline_riot"
+  },
+  "razorline_riot_music_b": {
+   "aligned": {
+    "correlation": 0.95,
+    "lag_s": -0.54
+   },
+   "aligned_final": {
+    "correlation": 0.972,
+    "cue_started_apart_s": -0.54,
+    "lag_s": -0.56
+   },
+   "chase_phases": [
+    {
+     "end": 24.0,
+     "ended_by": "RACE",
+     "length": 16.0,
+     "start": 8.0
+    },
+    {
+     "end": 54.0,
+     "ended_by": "RACE",
+     "length": 14.0,
+     "start": 40.0
+    },
+    {
+     "end": 74.0,
+     "ended_by": "FINAL_LAP",
+     "length": 10.0,
+     "start": 64.0
+    }
+   ],
+   "depth": {
+    "-1.5": {
+     "recorded_median_db": -1.49,
+     "recorded_p10_db": -1.52,
+     "recorded_p90_db": -0.66,
+     "windows": 139
+    },
+    "-2.5": {
+     "recorded_median_db": -2.5,
+     "recorded_p10_db": -2.55,
+     "recorded_p90_db": -1.35,
+     "windows": 252
+    }
+   },
+   "duel_flips": 15,
+   "edge_step_ratio": {
+    "edges": 7,
+    "max": 0.98,
+    "median": 0.89
+   },
+   "edges": [
+    {
+     "from_s": 15.4,
+     "step_share_a": 0.852,
+     "step_share_b": 0.762,
+     "to_s": 18.1
+    },
+    {
+     "from_s": 31.4,
+     "step_share_a": 1.626,
+     "step_share_b": 1.503,
+     "to_s": 38.1
+    },
+    {
+     "from_s": 47.4,
+     "step_share_a": 1.12,
+     "step_share_b": 0.772,
+     "to_s": 50.1
+    },
+    {
+     "from_s": 61.4,
+     "step_share_a": 2.069,
+     "step_share_b": 1.882,
+     "to_s": 68.0
+    },
+    {
+     "from_s": 71.4,
+     "step_share_a": 1.602,
+     "step_share_b": 1.323,
+     "to_s": 74.1
+    },
+    {
+     "from_s": 81.4,
+     "step_share_a": 1.804,
+     "step_share_b": 1.551,
+     "to_s": 85.9
+    },
+    {
+     "from_s": 99.4,
+     "step_share_a": 0.763,
+     "step_share_b": 0.75,
+     "to_s": 104.6
+    }
+   ],
+   "extra": [
+    "racing.audio_music_only=1",
+    "racing.music_script=p6:duel,p20:noduel,p32:duel,p32.5:noduel,p33:duel,p33.5:noduel,p34:duel,p34.5:noduel,p35:duel,p35.5:noduel,p38:duel,p44:pause,p46:resume,p50:noduel,p62:duel,14:noduel"
+   ],
+   "final_switch": true,
+   "finished": true,
+   "fit": {
+    "clock_offset_s": 0.25,
+    "p95_abs_db": 0.69,
+    "rms_db": 0.41,
+    "share_within_0_5_db": 0.942,
+    "windows": 1543
+   },
+   "logged_gain": {
+    "max_db": -0.02,
+    "min_db": -2.49,
+    "samples": 297,
+    "steepest_db_s": 1.6
+   },
+   "mode": "music",
+   "music_voices_peak": 2,
+   "pause_gain": [
+    {
+     "gain_after_db": -2.49,
+     "gain_before_db": -2.44,
+     "moving_samples_during": 0,
+     "paused_s": 2.0,
+     "target_db": -2.5
+    }
+   ],
+   "pauses": 2,
+   "plan": [
+    {
+     "chase": false,
+     "race_s": 0.0,
+     "to": "RACE",
+     "why": "start"
+    },
+    {
+     "chase": true,
+     "race_s": 7.98,
+     "to": "CHASE",
+     "why": "duel held"
+    },
+    {
+     "chase": false,
+     "race_s": 24.0,
+     "to": "RACE",
+     "why": "duel gone"
+    },
+    {
+     "chase": true,
+     "race_s": 40.0,
+     "to": "CHASE",
+     "why": "duel held"
+    },
+    {
+     "chase": false,
+     "race_s": 54.0,
+     "to": "RACE",
+     "why": "duel gone"
+    },
+    {
+     "chase": true,
+     "race_s": 64.0,
+     "to": "CHASE",
+     "why": "duel held"
+    },
+    {
+     "chase": true,
+     "race_s": 74.0,
+     "to": "FINAL_LAP",
+     "why": "last lap"
+    },
+    {
+     "chase": false,
+     "race_s": 145.93,
+     "to": "FINISH",
+     "why": "flag"
+    },
+    {
+     "chase": false,
+     "race_s": 145.93,
+     "to": "VICTORY",
+     "why": "winner"
+    }
+   ],
+   "raw_duel_study": {
+    "mix_legs_down": 3,
+    "mix_turns": 5,
+    "naive_legs_down": 7,
+    "naive_turns": 13,
+    "raw_flips": 15,
+    "raw_on_s": 54.0,
+    "seconds": 163.3
+   },
+   "recorded_s": 163.3,
+   "recorded_steepest_db_s": 2.45,
+   "script_errors": 0,
+   "targets": [
+    {
+     "overlay": false,
+     "plan": "OUT",
+     "race_s": 0.0,
+     "target_db": 0.0
+    },
+    {
+     "overlay": true,
+     "plan": "CHASE",
+     "race_s": 7.98,
+     "target_db": -2.5
+    },
+    {
+     "overlay": false,
+     "plan": "RACE",
+     "race_s": 24.0,
+     "target_db": 0.0
+    },
+    {
+     "overlay": true,
+     "plan": "CHASE",
+     "race_s": 40.0,
+     "target_db": -2.5
+    },
+    {
+     "overlay": false,
+     "plan": "RACE",
+     "race_s": 54.0,
+     "target_db": 0.0
+    },
+    {
+     "overlay": true,
+     "plan": "CHASE",
+     "race_s": 64.0,
+     "target_db": -2.5
+    },
+    {
+     "overlay": true,
+     "plan": "FINAL_LAP",
+     "race_s": 74.0,
+     "target_db": -1.5
+    },
+    {
+     "overlay": false,
+     "plan": "FINAL_LAP",
+     "race_s": 92.0,
+     "target_db": 0.0
+    }
+   ],
+   "track": "razorline_riot",
+   "untouched": {
+    "median_db": 0.0,
+    "p05_db": -0.44,
+    "p95_db": 0.06,
+    "windows": 123
+   }
+  },
+  "razorline_riot_musicfield_b": {
+   "chase_phases": [
+    {
+     "end": 65.7,
+     "ended_by": "RACE",
+     "length": 63.7,
+     "start": 2.0
+    },
+    {
+     "end": 100.9,
+     "ended_by": "RACE",
+     "length": 11.3,
+     "start": 89.6
+    },
+    {
+     "end": 138.8,
+     "ended_by": "RACE",
+     "length": 29.9,
+     "start": 108.9
+    },
+    {
+     "end": 452.6,
+     "ended_by": "FINAL_LAP",
+     "length": 297.0,
+     "start": 155.7
+    }
+   ],
+   "duel_flips": 13,
+   "extra": [
+    "racing.audio_music_only=1",
+    "racing.rivalry_preset=mika_blaze:jax_monroe:60,mika_blaze:tex_rivers:60,mika_blaze:kira_pulse:60,mika_blaze:zoe_volt:60,mika_blaze:nia_solara:60"
+   ],
+   "final_switch": true,
+   "finished": true,
+   "logged_gain": {
+    "max_db": -0.02,
+    "min_db": -2.5,
+    "samples": 378,
+    "steepest_db_s": 1.6
+   },
+   "mode": "musicfield",
+   "music_voices_peak": 2,
+   "pause_gain": [],
+   "pauses": 0,
+   "plan": [
+    {
+     "chase": false,
+     "race_s": 0.0,
+     "to": "RACE",
+     "why": "start"
+    },
+    {
+     "chase": true,
+     "race_s": 2.0,
+     "to": "CHASE",
+     "why": "duel held"
+    },
+    {
+     "chase": false,
+     "race_s": 65.67,
+     "to": "RACE",
+     "why": "duel gone"
+    },
+    {
+     "chase": true,
+     "race_s": 89.62,
+     "to": "CHASE",
+     "why": "duel held"
+    },
+    {
+     "chase": false,
+     "race_s": 100.9,
+     "to": "RACE",
+     "why": "duel gone"
+    },
+    {
+     "chase": true,
+     "race_s": 108.93,
+     "to": "CHASE",
+     "why": "duel held"
+    },
+    {
+     "chase": false,
+     "race_s": 138.82,
+     "to": "RACE",
+     "why": "duel gone"
+    },
+    {
+     "chase": true,
+     "race_s": 155.67,
+     "to": "CHASE",
+     "why": "duel held"
+    },
+    {
+     "chase": true,
+     "race_s": 452.65,
+     "to": "FINAL_LAP",
+     "why": "last lap"
+    },
+    {
+     "chase": false,
+     "race_s": 532.6,
+     "to": "FINISH",
+     "why": "flag"
+    },
+    {
+     "chase": false,
+     "race_s": 534.12,
+     "to": "RESULTS",
+     "why": "results"
+    }
+   ],
+   "raw_duel_study": {
+    "mix_legs_down": 4,
+    "mix_turns": 7,
+    "naive_legs_down": 6,
+    "naive_turns": 11,
+    "raw_flips": 13,
+    "raw_on_s": 484.7,
+    "seconds": 549.8
+   },
+   "recorded_s": 549.8,
+   "script_errors": 0,
+   "targets": [
+    {
+     "overlay": false,
+     "plan": "OUT",
+     "race_s": 0.0,
+     "target_db": 0.0
+    },
+    {
+     "overlay": true,
+     "plan": "CHASE",
+     "race_s": 2.0,
+     "target_db": -2.5
+    },
+    {
+     "overlay": false,
+     "plan": "RACE",
+     "race_s": 65.67,
+     "target_db": 0.0
+    },
+    {
+     "overlay": true,
+     "plan": "CHASE",
+     "race_s": 89.62,
+     "target_db": -2.5
+    },
+    {
+     "overlay": false,
+     "plan": "RACE",
+     "race_s": 100.9,
+     "target_db": 0.0
+    },
+    {
+     "overlay": true,
+     "plan": "CHASE",
+     "race_s": 108.93,
+     "target_db": -2.5
+    },
+    {
+     "overlay": false,
+     "plan": "RACE",
+     "race_s": 138.82,
+     "target_db": 0.0
+    },
+    {
+     "overlay": true,
+     "plan": "CHASE",
+     "race_s": 155.67,
+     "target_db": -2.5
+    },
+    {
+     "overlay": true,
+     "plan": "FINAL_LAP",
+     "race_s": 452.65,
+     "target_db": -1.5
+    },
+    {
+     "overlay": false,
+     "plan": "FINISH",
+     "race_s": 532.6,
+     "target_db": 0.0
+    }
+   ],
+   "track": "razorline_riot"
+  }
+ },
+ "schema": "rr-chase-mix-engine/1"
+}

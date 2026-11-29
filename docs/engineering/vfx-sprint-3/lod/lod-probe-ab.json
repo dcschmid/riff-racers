@@ -1,0 +1,152 @@
+{
+ "iron_chorus_soft": {
+  "file": "build/ap21/lodprobe_iron_chorus_soft/e-engine.log",
+  "seconds": 125,
+  "frames": 11256,
+  "props": 77,
+  "max_step_peak": 0.0729,
+  "seconds_with_a_pop": 0,
+  "seconds_over_0_1": 0,
+  "flips": 429,
+  "band_peak": 18,
+  "hidden_range": [
+   0,
+   62
+  ]
+ },
+ "iron_chorus_hard": {
+  "file": "build/ap21/lodprobe_iron_chorus_hard/e-engine.log",
+  "seconds": 125,
+  "frames": 11167,
+  "props": 77,
+  "max_step_peak": 1,
+  "seconds_with_a_pop": 98,
+  "seconds_over_0_1": 98,
+  "flips": 426,
+  "band_peak": 0,
+  "hidden_range": [
+   0,
+   61
+  ]
+ },
+ "razorline_riot_soft": {
+  "file": "build/ap21/lodprobe_razorline_riot_soft/e-engine.log",
+  "seconds": 125,
+  "frames": 10679,
+  "props": 84,
+  "max_step_peak": 0.0896,
+  "seconds_with_a_pop": 0,
+  "seconds_over_0_1": 0,
+  "flips": 244,
+  "band_peak": 14,
+  "hidden_range": [
+   41,
+   78
+  ]
+ },
+ "razorline_riot_hard": {
+  "file": "build/ap21/lodprobe_razorline_riot_hard/e-engine.log",
+  "seconds": 125,
+  "frames": 11741,
+  "props": 84,
+  "max_step_peak": 1,
+  "seconds_with_a_pop": 80,
+  "seconds_over_0_1": 80,
+  "flips": 242,
+  "band_peak": 0,
+  "hidden_range": [
+   39,
+   78
+  ]
+ },
+ "cathedral_of_ash_soft": {
+  "file": "build/ap21/lodprobe_cathedral_of_ash_soft/e-engine.log",
+  "seconds": 125,
+  "frames": 10138,
+  "props": 21,
+  "max_step_peak": 0.0463,
+  "seconds_with_a_pop": 0,
+  "seconds_over_0_1": 0,
+  "flips": 86,
+  "band_peak": 5,
+  "hidden_range": [
+   5,
+   21
+  ]
+ },
+ "cathedral_of_ash_hard": {
+  "file": "build/ap21/lodprobe_cathedral_of_ash_hard/e-engine.log",
+  "seconds": 125,
+  "frames": 10890,
+  "props": 21,
+  "max_step_peak": 1,
+  "seconds_with_a_pop": 56,
+  "seconds_over_0_1": 56,
+  "flips": 89,
+  "band_peak": 0,
+  "hidden_range": [
+   5,
+   21
+  ]
+ },
+ "machine_reign_soft": {
+  "file": "build/ap21/lodprobe_machine_reign_soft/e-engine.log",
+  "seconds": 125,
+  "frames": 14651,
+  "props": 73,
+  "max_step_peak": 0.0634,
+  "seconds_with_a_pop": 0,
+  "seconds_over_0_1": 0,
+  "flips": 183,
+  "band_peak": 8,
+  "hidden_range": [
+   39,
+   73
+  ]
+ },
+ "machine_reign_hard": {
+  "file": "build/ap21/lodprobe_machine_reign_hard/e-engine.log",
+  "seconds": 125,
+  "frames": 14241,
+  "props": 73,
+  "max_step_peak": 1,
+  "seconds_with_a_pop": 80,
+  "seconds_over_0_1": 80,
+  "flips": 193,
+  "band_peak": 0,
+  "hidden_range": [
+   39,
+   73
+  ]
+ },
+ "frostfire_run_soft": {
+  "file": "build/ap21/lodprobe_frostfire_run_soft/e-engine.log",
+  "seconds": 125,
+  "frames": 11326,
+  "props": 36,
+  "max_step_peak": 0.0416,
+  "seconds_with_a_pop": 0,
+  "seconds_over_0_1": 0,
+  "flips": 96,
+  "band_peak": 9,
+  "hidden_range": [
+   18,
+   36
+  ]
+ },
+ "frostfire_run_hard": {
+  "file": "build/ap21/lodprobe_frostfire_run_hard/e-engine.log",
+  "seconds": 125,
+  "frames": 11667,
+  "props": 36,
+  "max_step_peak": 1,
+  "seconds_with_a_pop": 49,
+  "seconds_over_0_1": 49,
+  "flips": 80,
+  "band_peak": 0,
+  "hidden_range": [
+   22,
+   36
+  ]
+ }
+}

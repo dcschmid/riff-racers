@@ -64,7 +64,10 @@ step(1);assert(not audio.voices.active[menu.handle.serial] and not music.state.m
 local current=music.state.current;local race_serial=current.handle.serial
 music.start_race_music('iron_chorus');assert(current.handle.serial==race_serial,'GO restarted intro')
 music.restart_music();step(.01)
-assert(music.state.current.handle.serial~=race_serial and music.state.current.time<.02,'retry/debug restart reused the current cue')
+-- (S4-29) a restart no longer cuts the old voice at once: it fades out over player.RETIRE (0.2 s), then the new cue starts from its beginning
+assert(audio.voices.active[current.handle.serial],'restart cut the old voice at once')
+for _=1,25 do step(.01) end
+assert(music.state.current.handle.serial~=race_serial and music.state.current.time<.1,'retry/debug restart reused the current cue')
 current=music.state.current;step(1)
 music.pause(true);local before=current.time;step(10);assert(current.time==before and paused[current.handle.url])
 music.pause(false);step(.1);assert(current.time>before)
@@ -75,6 +78,7 @@ assert(music.state.duck<.72,'persistent pit duck expired with warning')
 music.duck(nil,'pit_a',false);step(.8);assert(music.state.duck<.72,'one release cleared another reason')
 music.duck(nil,'pit_b',false);step(1);assert(music.state.duck>.99,'duck did not recover')
 assert(audio.volumes.music==stored_music,'duck replaced user setting')
+local iron=require('game.content.audio.music').tracks.iron_chorus;local iron_final=iron.final_lap;iron.final_lap=iron.main      -- Iron Chorus has a (provisional) final-lap cue since S4-29 round 4: this scenario is the one WITHOUT
 music.enter_final_lap();step(1)
 assert(music.state.current==current and music.state.energy>1,'missing final cue disrupted continuous playback')
 schema.set(profile,'audio.dynamic_music',false);step(2);step(.1)
@@ -83,6 +87,7 @@ schema.set(profile,'audio.dynamic_music',true);step(.5)
 assert(music.state.energy>1.04,'dynamic music ON must restore the real gain response')
 step(current.duration-current.time-1.9);step(.1)
 assert(music.state.current.id=='iron_chorus_main','slow race reached master EOF without fallback')
+iron.final_lap=iron_final
 step(800);assert(music.state.current.id=='iron_chorus_main' and audio.voices.count('music')>=1)
 assert(music.state.current.time<music.state.current.duration,'loop-local marker clock failed to wrap')
 audio.stop_loop(music.state.current.handle);step(.1)

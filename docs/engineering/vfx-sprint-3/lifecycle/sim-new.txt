@@ -1,0 +1,12 @@
+== three laps along the racing line (at the node speed, at most 45 m/s) ==
+iron_chorus       sources= 84  peak emitters=52 (budget 52, engine cap 64)  play() calls=331  of them over a dying instance= 0
+razorline_riot    sources=101  peak emitters=52 (budget 52, engine cap 64)  play() calls=290  of them over a dying instance= 0
+cathedral_of_ash  sources= 74  peak emitters=50 (budget 52, engine cap 64)  play() calls=363  of them over a dying instance= 0
+machine_reign     sources= 21  peak emitters=30 (budget 52, engine cap 64)  play() calls= 78  of them over a dying instance= 0
+frostfire_run     sources= 84  peak emitters=52 (budget 52, engine cap 64)  play() calls=265  of them over a dying instance= 0
+== cut of the focus between the two densest places that are 500 m apart (nobody drives there: the kart is put there) ==
+iron_chorus       no second dense place
+razorline_riot    node 250 (26 playing) -> node  69: effects playing at the new place +0.4s: 7  +3.0s: 7  +8.0s: 7
+cathedral_of_ash  node  46 (21 playing) -> node 334: effects playing at the new place +0.4s: 9  +3.0s: 9  +8.0s: 9
+machine_reign     node 128 (10 playing) -> node  27: effects playing at the new place +0.4s: 1  +3.0s: 1  +8.0s: 1
+frostfire_run     node 172 (19 playing) -> node   1: effects playing at the new place +0.4s:10  +3.0s:10  +8.0s:10

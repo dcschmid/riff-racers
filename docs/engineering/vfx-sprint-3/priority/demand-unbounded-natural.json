@@ -1,0 +1,1524 @@
+{
+ "host": {
+  "build": "unknown",
+  "engine_sha": "unknown",
+  "engine_version": "unknown",
+  "gpu": "NOT MEASURED (not in the engine log)",
+  "graphics_backend": "unknown",
+  "kernel": "7.3.4-200.fc44.x86_64",
+  "machine": "x86_64",
+  "os": "Fedora Linux 44 (KDE Plasma Desktop Edition)"
+ },
+ "label": "natural",
+ "seconds": 100,
+ "tracks": {
+  "cathedral_of_ash": {
+   "densest": [
+    {
+     "denied": [
+      0,
+      0,
+      0
+     ],
+     "hits": {
+      "gate": {},
+      "lost": [
+       0,
+       0,
+       0
+      ],
+      "peak": {},
+      "ref": {},
+      "req": 0
+     },
+     "jumps": {
+      "gate": {},
+      "lost": [
+       0,
+       0,
+       0
+      ],
+      "peak": {},
+      "ref": {},
+      "req": 0
+     },
+     "n": 12,
+     "near25": 11,
+     "near60": 11,
+     "pool": 0,
+     "pool_contact": 0,
+     "q": {
+      "particles": 0.7,
+      "smoke": 0.65,
+      "sparks": 0.7
+     },
+     "smoking": 0,
+     "smoking_vis": 0,
+     "t": 0,
+     "vis": 8,
+     "w": 1795117242.255
+    },
+    {
+     "denied": [
+      0,
+      0,
+      0
+     ],
+     "hits": {
+      "gate": {},
+      "lost": [
+       0,
+       0,
+       0
+      ],
+      "peak": {},
+      "ref": {},
+      "req": 0
+     },
+     "jumps": {
+      "gate": {},
+      "lost": [
+       0,
+       0,
+       0
+      ],
+      "peak": {},
+      "ref": {},
+      "req": 0
+     },
+     "n": 12,
+     "near25": 11,
+     "near60": 11,
+     "pool": 0,
+     "pool_contact": 0,
+     "q": {
+      "particles": 0.7,
+      "smoke": 0.65,
+      "sparks": 0.7
+     },
+     "smoking": 0,
+     "smoking_vis": 0,
+     "t": 0.5,
+     "vis": 8,
+     "w": 1795117242.76
+    },
+    {
+     "denied": [
+      0,
+      0,
+      0
+     ],
+     "hits": {
+      "gate": {},
+      "lost": [
+       0,
+       0,
+       0
+      ],
+      "peak": {},
+      "ref": {},
+      "req": 0
+     },
+     "jumps": {
+      "gate": {},
+      "lost": [
+       0,
+       0,
+       0
+      ],
+      "peak": {},
+      "ref": {},
+      "req": 0
+     },
+     "n": 12,
+     "near25": 11,
+     "near60": 11,
+     "pool": 0,
+     "pool_contact": 0,
+     "q": {
+      "particles": 0.7,
+      "smoke": 0.65,
+      "sparks": 0.7
+     },
+     "smoking": 0,
+     "smoking_vis": 0,
+     "t": 1,
+     "vis": 8,
+     "w": 1795117243.252
+    }
+   ],
+   "errors": [],
+   "frame_ms": {
+    "avg_fps": 94.9,
+    "max": 67.46,
+    "p50_median": 12.88,
+    "p99_median": 26.37
+   },
+   "hits_gate": {
+    "accepted_by_kind": {
+     "collision_wall": 1,
+     "wall_scrape": 1
+    },
+    "gate_refused_by_reason": {
+     "duplicate": 4
+    },
+    "lost_for_lack_of_room_by_rank_own_near_far": [
+     0,
+     0,
+     0
+    ],
+    "peak_alive_by_kind": {
+     "collision_wall": 1,
+     "wall_scrape": 1
+    },
+    "refused_by_reason_of_the_listener": {
+     "duplicate": 4,
+     "far": 14,
+     "small": 74
+    },
+    "requests": 2
+   },
+   "jumps_gate": {
+    "accepted_by_kind": {
+     "jump_takeoff": 7,
+     "landing": 8
+    },
+    "gate_refused_by_reason": {},
+    "lost_for_lack_of_room_by_rank_own_near_far": [
+     0,
+     0,
+     0
+    ],
+    "peak_alive_by_kind": {
+     "jump_takeoff": 1,
+     "landing": 2
+    },
+    "refused_by_reason_of_the_listener": {
+     "far": 37
+    },
+    "requests": 15
+   },
+   "n": {
+    "max": 12,
+    "mean": 12,
+    "median": 12,
+    "p95": 12
+   },
+   "near25": {
+    "max": 11,
+    "mean": 3.51,
+    "median": 2,
+    "p95": 11
+   },
+   "near60": {
+    "max": 11,
+    "mean": 6.25,
+    "median": 8,
+    "p95": 11
+   },
+   "perf_windows": 20,
+   "pool": {
+    "max": 18,
+    "mean": 2.17,
+    "median": 0,
+    "p95": 8
+   },
+   "pool_contact": {
+    "max": 14,
+    "mean": 0.07,
+    "median": 0,
+    "p95": 0
+   },
+   "quality": {
+    "particles": 0.7,
+    "smoke": 0.65,
+    "sparks": 0.7
+   },
+   "rmtp_DrawCalls": {
+    "max": 331.0,
+    "mean": 156.59,
+    "median": 145.0,
+    "p95": 262.0
+   },
+   "rmtp_Factory": {
+    "max": 137.0,
+    "mean": 137.0,
+    "median": 137.0,
+    "p95": 137.0
+   },
+   "rmtp_GOInstances": {
+    "max": 2107.0,
+    "mean": 2107.0,
+    "median": 2107.0,
+    "p95": 2107.0
+   },
+   "rmtp_Model": {
+    "max": 283.0,
+    "mean": 283.0,
+    "median": 283.0,
+    "p95": 283.0
+   },
+   "rmtp_ParticleFx": {
+    "max": 15.0,
+    "mean": 8.81,
+    "median": 9.0,
+    "p95": 14.0
+   },
+   "rmtp_ParticleVertexCount": {
+    "max": 396.0,
+    "mean": 107.64,
+    "median": 84.0,
+    "p95": 300.0
+   },
+   "samples_engine": 100,
+   "samples_game": 201,
+   "seconds": 100,
+   "smoking": {
+    "max": 11,
+    "mean": 3.4,
+    "median": 3,
+    "p95": 9
+   },
+   "smoking_vis": {
+    "max": 4,
+    "mean": 0.8,
+    "median": 1,
+    "p95": 3
+   },
+   "sparks_denied_by_rank_own_near_far": [
+    0,
+    0,
+    0
+   ],
+   "sparks_stolen_by_rank_own_near_far": null,
+   "track": "cathedral_of_ash",
+   "vis": {
+    "max": 8,
+    "mean": 2.26,
+    "median": 1,
+    "p95": 6
+   }
+  },
+  "frostfire_run": {
+   "densest": [
+    {
+     "denied": [
+      0,
+      0,
+      0
+     ],
+     "hits": {
+      "gate": {},
+      "lost": [
+       0,
+       0,
+       0
+      ],
+      "peak": {},
+      "ref": {
+       "small": 3
+      },
+      "req": 0
+     },
+     "jumps": {
+      "gate": {},
+      "lost": [
+       0,
+       0,
+       0
+      ],
+      "peak": {},
+      "ref": {
+       "small": 3
+      },
+      "req": 0
+     },
+     "n": 12,
+     "near25": 1,
+     "near60": 7,
+     "pool": 8,
+     "pool_contact": 0,
+     "q": {
+      "particles": 0.7,
+      "smoke": 0.65,
+      "sparks": 0.7
+     },
+     "smoking": 3,
+     "smoking_vis": 2,
+     "t": 33.52,
+     "vis": 11,
+     "w": 1795117487.127
+    },
+    {
+     "denied": [
+      0,
+      0,
+      0
+     ],
+     "hits": {
+      "gate": {},
+      "lost": [
+       0,
+       0,
+       0
+      ],
+      "peak": {},
+      "ref": {
+       "small": 3
+      },
+      "req": 0
+     },
+     "jumps": {
+      "gate": {},
+      "lost": [
+       0,
+       0,
+       0
+      ],
+      "peak": {},
+      "ref": {
+       "small": 3
+      },
+      "req": 0
+     },
+     "n": 12,
+     "near25": 1,
+     "near60": 11,
+     "pool": 12,
+     "pool_contact": 0,
+     "q": {
+      "particles": 0.7,
+      "smoke": 0.65,
+      "sparks": 0.7
+     },
+     "smoking": 3,
+     "smoking_vis": 2,
+     "t": 34.02,
+     "vis": 11,
+     "w": 1795117487.626
+    },
+    {
+     "denied": [
+      0,
+      0,
+      0
+     ],
+     "hits": {
+      "gate": {},
+      "lost": [
+       0,
+       0,
+       0
+      ],
+      "peak": {},
+      "ref": {
+       "small": 3
+      },
+      "req": 0
+     },
+     "jumps": {
+      "gate": {},
+      "lost": [
+       0,
+       0,
+       0
+      ],
+      "peak": {},
+      "ref": {
+       "small": 3
+      },
+      "req": 0
+     },
+     "n": 12,
+     "near25": 5,
+     "near60": 11,
+     "pool": 6,
+     "pool_contact": 0,
+     "q": {
+      "particles": 0.7,
+      "smoke": 0.65,
+      "sparks": 0.7
+     },
+     "smoking": 3,
+     "smoking_vis": 2,
+     "t": 34.53,
+     "vis": 11,
+     "w": 1795117488.146
+    }
+   ],
+   "errors": [],
+   "frame_ms": {
+    "avg_fps": 71.6,
+    "max": 84.24,
+    "p50_median": 14.36,
+    "p99_median": 25.86
+   },
+   "hits_gate": {
+    "accepted_by_kind": {
+     "collision_kart": 3,
+     "landing": 6
+    },
+    "gate_refused_by_reason": {
+     "duplicate": 3
+    },
+    "lost_for_lack_of_room_by_rank_own_near_far": [
+     0,
+     0,
+     0
+    ],
+    "peak_alive_by_kind": {
+     "collision_kart": 1,
+     "landing": 3
+    },
+    "refused_by_reason_of_the_listener": {
+     "duplicate": 3,
+     "far": 3,
+     "small": 18
+    },
+    "requests": 15
+   },
+   "jumps_gate": {
+    "accepted_by_kind": {
+     "jump_takeoff": 9,
+     "landing": 9
+    },
+    "gate_refused_by_reason": {},
+    "lost_for_lack_of_room_by_rank_own_near_far": [
+     0,
+     0,
+     0
+    ],
+    "peak_alive_by_kind": {
+     "jump_takeoff": 3,
+     "landing": 4
+    },
+    "refused_by_reason_of_the_listener": {
+     "far": 18,
+     "small": 3
+    },
+    "requests": 18
+   },
+   "n": {
+    "max": 12,
+    "mean": 12,
+    "median": 12.0,
+    "p95": 12
+   },
+   "near25": {
+    "max": 11,
+    "mean": 3.58,
+    "median": 1.0,
+    "p95": 11
+   },
+   "near60": {
+    "max": 11,
+    "mean": 6.2,
+    "median": 5.0,
+    "p95": 11
+   },
+   "perf_windows": 20,
+   "pool": {
+    "max": 12,
+    "mean": 1.67,
+    "median": 0.0,
+    "p95": 8
+   },
+   "pool_contact": {
+    "max": 7,
+    "mean": 0.09,
+    "median": 0.0,
+    "p95": 0
+   },
+   "quality": {
+    "particles": 0.7,
+    "smoke": 0.65,
+    "sparks": 0.7
+   },
+   "rmtp_DrawCalls": {
+    "max": 332.0,
+    "mean": 160.16,
+    "median": 136.0,
+    "p95": 296.0
+   },
+   "rmtp_Factory": {
+    "max": 137.0,
+    "mean": 137.0,
+    "median": 137.0,
+    "p95": 137.0
+   },
+   "rmtp_GOInstances": {
+    "max": 2119.0,
+    "mean": 2119.0,
+    "median": 2119.0,
+    "p95": 2119.0
+   },
+   "rmtp_Model": {
+    "max": 292.0,
+    "mean": 292.0,
+    "median": 292.0,
+    "p95": 292.0
+   },
+   "rmtp_ParticleFx": {
+    "max": 21.0,
+    "mean": 7.72,
+    "median": 7.0,
+    "p95": 18.0
+   },
+   "rmtp_ParticleVertexCount": {
+    "max": 11040.0,
+    "mean": 6415.44,
+    "median": 5244.0,
+    "p95": 10896.0
+   },
+   "samples_engine": 100,
+   "samples_game": 200,
+   "seconds": 100,
+   "smoking": {
+    "max": 12,
+    "mean": 3.65,
+    "median": 3.0,
+    "p95": 10
+   },
+   "smoking_vis": {
+    "max": 3,
+    "mean": 0.52,
+    "median": 0.0,
+    "p95": 2
+   },
+   "sparks_denied_by_rank_own_near_far": [
+    0,
+    0,
+    0
+   ],
+   "sparks_stolen_by_rank_own_near_far": null,
+   "track": "frostfire_run",
+   "vis": {
+    "max": 11,
+    "mean": 2.44,
+    "median": 1.0,
+    "p95": 6
+   }
+  },
+  "iron_chorus": {
+   "densest": [
+    {
+     "denied": [
+      0,
+      0,
+      0
+     ],
+     "hits": {
+      "gate": {},
+      "lost": [
+       0,
+       0,
+       0
+      ],
+      "peak": {},
+      "ref": {},
+      "req": 0
+     },
+     "jumps": {
+      "gate": {},
+      "lost": [
+       0,
+       0,
+       0
+      ],
+      "peak": {},
+      "ref": {},
+      "req": 0
+     },
+     "n": 12,
+     "near25": 11,
+     "near60": 11,
+     "pool": 0,
+     "pool_contact": 0,
+     "q": {
+      "particles": 0.7,
+      "smoke": 0.65,
+      "sparks": 0.7
+     },
+     "smoking": 0,
+     "smoking_vis": 0,
+     "t": 0,
+     "vis": 8,
+     "w": 1795117029.626
+    },
+    {
+     "denied": [
+      0,
+      0,
+      0
+     ],
+     "hits": {
+      "gate": {},
+      "lost": [
+       0,
+       0,
+       0
+      ],
+      "peak": {},
+      "ref": {},
+      "req": 0
+     },
+     "jumps": {
+      "gate": {},
+      "lost": [
+       0,
+       0,
+       0
+      ],
+      "peak": {},
+      "ref": {},
+      "req": 0
+     },
+     "n": 12,
+     "near25": 11,
+     "near60": 11,
+     "pool": 0,
+     "pool_contact": 0,
+     "q": {
+      "particles": 0.7,
+      "smoke": 0.65,
+      "sparks": 0.7
+     },
+     "smoking": 0,
+     "smoking_vis": 0,
+     "t": 0.5,
+     "vis": 8,
+     "w": 1795117030.134
+    },
+    {
+     "denied": [
+      0,
+      0,
+      0
+     ],
+     "hits": {
+      "gate": {},
+      "lost": [
+       0,
+       0,
+       0
+      ],
+      "peak": {},
+      "ref": {},
+      "req": 0
+     },
+     "jumps": {
+      "gate": {},
+      "lost": [
+       0,
+       0,
+       0
+      ],
+      "peak": {},
+      "ref": {},
+      "req": 0
+     },
+     "n": 12,
+     "near25": 11,
+     "near60": 11,
+     "pool": 0,
+     "pool_contact": 0,
+     "q": {
+      "particles": 0.7,
+      "smoke": 0.65,
+      "sparks": 0.7
+     },
+     "smoking": 0,
+     "smoking_vis": 0,
+     "t": 1,
+     "vis": 8,
+     "w": 1795117030.635
+    }
+   ],
+   "errors": [],
+   "frame_ms": {
+    "avg_fps": 68.1,
+    "max": 73.18,
+    "p50_median": 15.14,
+    "p99_median": 27.71
+   },
+   "hits_gate": {
+    "accepted_by_kind": {
+     "collision_kart": 1,
+     "landing": 1
+    },
+    "gate_refused_by_reason": {
+     "duplicate": 1
+    },
+    "lost_for_lack_of_room_by_rank_own_near_far": [
+     0,
+     0,
+     0
+    ],
+    "peak_alive_by_kind": {
+     "collision_kart": 1,
+     "landing": 1
+    },
+    "refused_by_reason_of_the_listener": {
+     "duplicate": 1,
+     "far": 2,
+     "small": 21
+    },
+    "requests": 3
+   },
+   "jumps_gate": {
+    "accepted_by_kind": {
+     "jump_takeoff": 2,
+     "landing": 2
+    },
+    "gate_refused_by_reason": {},
+    "lost_for_lack_of_room_by_rank_own_near_far": [
+     0,
+     0,
+     0
+    ],
+    "peak_alive_by_kind": {
+     "jump_takeoff": 1,
+     "landing": 1
+    },
+    "refused_by_reason_of_the_listener": {
+     "far": 20
+    },
+    "requests": 4
+   },
+   "n": {
+    "max": 12,
+    "mean": 12,
+    "median": 12.0,
+    "p95": 12
+   },
+   "near25": {
+    "max": 11,
+    "mean": 2.74,
+    "median": 1.0,
+    "p95": 11
+   },
+   "near60": {
+    "max": 11,
+    "mean": 4.89,
+    "median": 3.0,
+    "p95": 11
+   },
+   "perf_windows": 21,
+   "pool": {
+    "max": 14,
+    "mean": 3.15,
+    "median": 0.0,
+    "p95": 8
+   },
+   "pool_contact": {
+    "max": 8,
+    "mean": 0.06,
+    "median": 0.0,
+    "p95": 0
+   },
+   "quality": {
+    "particles": 0.7,
+    "smoke": 0.65,
+    "sparks": 0.7
+   },
+   "rmtp_DrawCalls": {
+    "max": 343.0,
+    "mean": 156.12,
+    "median": 148.5,
+    "p95": 289.0
+   },
+   "rmtp_Factory": {
+    "max": 127.0,
+    "mean": 127.0,
+    "median": 127.0,
+    "p95": 127.0
+   },
+   "rmtp_GOInstances": {
+    "max": 2025.0,
+    "mean": 2025.0,
+    "median": 2025.0,
+    "p95": 2025.0
+   },
+   "rmtp_Model": {
+    "max": 270.0,
+    "mean": 270.0,
+    "median": 270.0,
+    "p95": 270.0
+   },
+   "rmtp_ParticleFx": {
+    "max": 23.0,
+    "mean": 10.33,
+    "median": 11.0,
+    "p95": 21.0
+   },
+   "rmtp_ParticleVertexCount": {
+    "max": 996.0,
+    "mean": 140.72,
+    "median": 0.0,
+    "p95": 636.0
+   },
+   "samples_engine": 100,
+   "samples_game": 200,
+   "seconds": 100,
+   "smoking": {
+    "max": 12,
+    "mean": 4.62,
+    "median": 5.0,
+    "p95": 9
+   },
+   "smoking_vis": {
+    "max": 5,
+    "mean": 0.92,
+    "median": 1.0,
+    "p95": 3
+   },
+   "sparks_denied_by_rank_own_near_far": [
+    0,
+    0,
+    0
+   ],
+   "sparks_stolen_by_rank_own_near_far": null,
+   "track": "iron_chorus",
+   "vis": {
+    "max": 8,
+    "mean": 2.33,
+    "median": 1.0,
+    "p95": 7
+   }
+  },
+  "machine_reign": {
+   "densest": [
+    {
+     "denied": [
+      0,
+      0,
+      0
+     ],
+     "hits": {
+      "gate": {
+       "collision_kart": {
+        "accepted": 4,
+        "duplicate": 4
+       }
+      },
+      "lost": [
+       0,
+       0,
+       0
+      ],
+      "peak": {
+       "collision_kart": 3
+      },
+      "ref": {
+       "duplicate": 4,
+       "small": 4
+      },
+      "req": 4
+     },
+     "jumps": {
+      "gate": {
+       "jump_takeoff": {
+        "accepted": 2
+       },
+       "landing": {
+        "accepted": 2
+       }
+      },
+      "lost": [
+       0,
+       0,
+       0
+      ],
+      "peak": {
+       "jump_takeoff": 2,
+       "landing": 2
+      },
+      "ref": {},
+      "req": 4
+     },
+     "n": 12,
+     "near25": 2,
+     "near60": 9,
+     "pool": 0,
+     "pool_contact": 0,
+     "q": {
+      "particles": 1,
+      "smoke": 1,
+      "sparks": 1
+     },
+     "smoking": 4,
+     "smoking_vis": 2,
+     "t": 59.02,
+     "vis": 6,
+     "w": 1795117406.77
+    },
+    {
+     "denied": [
+      0,
+      0,
+      0
+     ],
+     "hits": {
+      "gate": {
+       "collision_kart": {
+        "accepted": 4,
+        "duplicate": 4
+       }
+      },
+      "lost": [
+       0,
+       0,
+       0
+      ],
+      "peak": {
+       "collision_kart": 3
+      },
+      "ref": {
+       "duplicate": 4,
+       "small": 4
+      },
+      "req": 4
+     },
+     "jumps": {
+      "gate": {
+       "jump_takeoff": {
+        "accepted": 2
+       },
+       "landing": {
+        "accepted": 2
+       }
+      },
+      "lost": [
+       0,
+       0,
+       0
+      ],
+      "peak": {
+       "jump_takeoff": 2,
+       "landing": 2
+      },
+      "ref": {},
+      "req": 4
+     },
+     "n": 12,
+     "near25": 2,
+     "near60": 9,
+     "pool": 0,
+     "pool_contact": 0,
+     "q": {
+      "particles": 1,
+      "smoke": 1,
+      "sparks": 1
+     },
+     "smoking": 4,
+     "smoking_vis": 2,
+     "t": 59.52,
+     "vis": 6,
+     "w": 1795117407.269
+    },
+    {
+     "denied": [
+      0,
+      0,
+      0
+     ],
+     "hits": {
+      "gate": {
+       "collision_kart": {
+        "accepted": 4,
+        "duplicate": 4
+       }
+      },
+      "lost": [
+       0,
+       0,
+       0
+      ],
+      "peak": {
+       "collision_kart": 3
+      },
+      "ref": {
+       "duplicate": 4,
+       "small": 4
+      },
+      "req": 4
+     },
+     "jumps": {
+      "gate": {
+       "jump_takeoff": {
+        "accepted": 2
+       },
+       "landing": {
+        "accepted": 2
+       }
+      },
+      "lost": [
+       0,
+       0,
+       0
+      ],
+      "peak": {
+       "jump_takeoff": 2,
+       "landing": 2
+      },
+      "ref": {},
+      "req": 4
+     },
+     "n": 12,
+     "near25": 2,
+     "near60": 9,
+     "pool": 0,
+     "pool_contact": 0,
+     "q": {
+      "particles": 1,
+      "smoke": 1,
+      "sparks": 1
+     },
+     "smoking": 3,
+     "smoking_vis": 2,
+     "t": 60.02,
+     "vis": 6,
+     "w": 1795117407.771
+    }
+   ],
+   "errors": [],
+   "frame_ms": {
+    "avg_fps": 97.1,
+    "max": 69.41,
+    "p50_median": 10.16,
+    "p99_median": 20.59
+   },
+   "hits_gate": {
+    "accepted_by_kind": {
+     "collision_kart": 4,
+     "landing": 4
+    },
+    "gate_refused_by_reason": {
+     "duplicate": 4
+    },
+    "lost_for_lack_of_room_by_rank_own_near_far": [
+     0,
+     0,
+     0
+    ],
+    "peak_alive_by_kind": {
+     "collision_kart": 3,
+     "landing": 2
+    },
+    "refused_by_reason_of_the_listener": {
+     "duplicate": 4,
+     "small": 12
+    },
+    "requests": 12
+   },
+   "jumps_gate": {
+    "accepted_by_kind": {
+     "jump_takeoff": 12,
+     "landing": 12
+    },
+    "gate_refused_by_reason": {},
+    "lost_for_lack_of_room_by_rank_own_near_far": [
+     0,
+     0,
+     0
+    ],
+    "peak_alive_by_kind": {
+     "jump_takeoff": 5,
+     "landing": 5
+    },
+    "refused_by_reason_of_the_listener": {
+     "far": 4
+    },
+    "requests": 24
+   },
+   "n": {
+    "max": 12,
+    "mean": 12,
+    "median": 12.0,
+    "p95": 12
+   },
+   "near25": {
+    "max": 10,
+    "mean": 3.99,
+    "median": 3.0,
+    "p95": 9
+   },
+   "near60": {
+    "max": 11,
+    "mean": 8.16,
+    "median": 9.0,
+    "p95": 11
+   },
+   "perf_windows": 20,
+   "pool": {
+    "max": 18,
+    "mean": 1.6,
+    "median": 0.0,
+    "p95": 10
+   },
+   "pool_contact": {
+    "max": 12,
+    "mean": 0.15,
+    "median": 0.0,
+    "p95": 0
+   },
+   "quality": {
+    "particles": 0.7,
+    "smoke": 0.65,
+    "sparks": 0.7
+   },
+   "rmtp_DrawCalls": {
+    "max": 323.0,
+    "mean": 203.7,
+    "median": 207.5,
+    "p95": 312.0
+   },
+   "rmtp_Factory": {
+    "max": 140.0,
+    "mean": 140.0,
+    "median": 140.0,
+    "p95": 140.0
+   },
+   "rmtp_GOInstances": {
+    "max": 1821.0,
+    "mean": 1821.0,
+    "median": 1821.0,
+    "p95": 1821.0
+   },
+   "rmtp_Model": {
+    "max": 278.0,
+    "mean": 278.0,
+    "median": 278.0,
+    "p95": 278.0
+   },
+   "rmtp_ParticleFx": {
+    "max": 8.0,
+    "mean": 3.81,
+    "median": 3.0,
+    "p95": 7.0
+   },
+   "rmtp_ParticleVertexCount": {
+    "max": 6096.0,
+    "mean": 2546.28,
+    "median": 2394.0,
+    "p95": 3912.0
+   },
+   "samples_engine": 100,
+   "samples_game": 200,
+   "seconds": 100,
+   "smoking": {
+    "max": 12,
+    "mean": 4.38,
+    "median": 4.0,
+    "p95": 10
+   },
+   "smoking_vis": {
+    "max": 5,
+    "mean": 1.58,
+    "median": 2.0,
+    "p95": 4
+   },
+   "sparks_denied_by_rank_own_near_far": [
+    0,
+    0,
+    0
+   ],
+   "sparks_stolen_by_rank_own_near_far": null,
+   "track": "machine_reign",
+   "vis": {
+    "max": 6,
+    "mean": 3.56,
+    "median": 4.0,
+    "p95": 5
+   }
+  },
+  "razorline_riot": {
+   "densest": [
+    {
+     "denied": [
+      0,
+      0,
+      0
+     ],
+     "hits": {
+      "gate": {},
+      "lost": [
+       0,
+       0,
+       0
+      ],
+      "peak": {},
+      "ref": {},
+      "req": 0
+     },
+     "jumps": {
+      "gate": {},
+      "lost": [
+       0,
+       0,
+       0
+      ],
+      "peak": {},
+      "ref": {},
+      "req": 0
+     },
+     "n": 12,
+     "near25": 11,
+     "near60": 11,
+     "pool": 0,
+     "pool_contact": 0,
+     "q": {
+      "particles": 0.7,
+      "smoke": 0.65,
+      "sparks": 0.7
+     },
+     "smoking": 0,
+     "smoking_vis": 0,
+     "t": 0,
+     "vis": 8,
+     "w": 1795117137.017
+    },
+    {
+     "denied": [
+      0,
+      0,
+      0
+     ],
+     "hits": {
+      "gate": {},
+      "lost": [
+       0,
+       0,
+       0
+      ],
+      "peak": {},
+      "ref": {},
+      "req": 0
+     },
+     "jumps": {
+      "gate": {},
+      "lost": [
+       0,
+       0,
+       0
+      ],
+      "peak": {},
+      "ref": {},
+      "req": 0
+     },
+     "n": 12,
+     "near25": 11,
+     "near60": 11,
+     "pool": 0,
+     "pool_contact": 0,
+     "q": {
+      "particles": 0.7,
+      "smoke": 0.65,
+      "sparks": 0.7
+     },
+     "smoking": 0,
+     "smoking_vis": 0,
+     "t": 0.5,
+     "vis": 8,
+     "w": 1795117137.513
+    },
+    {
+     "denied": [
+      0,
+      0,
+      0
+     ],
+     "hits": {
+      "gate": {},
+      "lost": [
+       0,
+       0,
+       0
+      ],
+      "peak": {},
+      "ref": {},
+      "req": 0
+     },
+     "jumps": {
+      "gate": {},
+      "lost": [
+       0,
+       0,
+       0
+      ],
+      "peak": {},
+      "ref": {},
+      "req": 0
+     },
+     "n": 12,
+     "near25": 11,
+     "near60": 11,
+     "pool": 0,
+     "pool_contact": 0,
+     "q": {
+      "particles": 0.7,
+      "smoke": 0.65,
+      "sparks": 0.7
+     },
+     "smoking": 0,
+     "smoking_vis": 0,
+     "t": 1,
+     "vis": 8,
+     "w": 1795117138.014
+    }
+   ],
+   "errors": [],
+   "frame_ms": {
+    "avg_fps": 83.4,
+    "max": 87.93,
+    "p50_median": 14.22,
+    "p99_median": 26.3
+   },
+   "hits_gate": {
+    "accepted_by_kind": {
+     "collision_kart": 2,
+     "landing": 5
+    },
+    "gate_refused_by_reason": {
+     "duplicate": 2
+    },
+    "lost_for_lack_of_room_by_rank_own_near_far": [
+     0,
+     0,
+     0
+    ],
+    "peak_alive_by_kind": {
+     "collision_kart": 2,
+     "landing": 3
+    },
+    "refused_by_reason_of_the_listener": {
+     "duplicate": 2,
+     "far": 17,
+     "small": 1024
+    },
+    "requests": 12
+   },
+   "jumps_gate": {
+    "accepted_by_kind": {
+     "jump_takeoff": 12,
+     "landing": 12
+    },
+    "gate_refused_by_reason": {},
+    "lost_for_lack_of_room_by_rank_own_near_far": [
+     0,
+     0,
+     0
+    ],
+    "peak_alive_by_kind": {
+     "jump_takeoff": 6,
+     "landing": 6
+    },
+    "refused_by_reason_of_the_listener": {
+     "far": 31,
+     "small": 1
+    },
+    "requests": 24
+   },
+   "n": {
+    "max": 12,
+    "mean": 12,
+    "median": 12.0,
+    "p95": 12
+   },
+   "near25": {
+    "max": 11,
+    "mean": 1.84,
+    "median": 2.0,
+    "p95": 8
+   },
+   "near60": {
+    "max": 11,
+    "mean": 4.25,
+    "median": 6.0,
+    "p95": 11
+   },
+   "perf_windows": 21,
+   "pool": {
+    "max": 16,
+    "mean": 2.62,
+    "median": 0.0,
+    "p95": 8
+   },
+   "pool_contact": {
+    "max": 15,
+    "mean": 0.12,
+    "median": 0.0,
+    "p95": 0
+   },
+   "quality": {
+    "particles": 0.7,
+    "smoke": 0.65,
+    "sparks": 0.7
+   },
+   "rmtp_DrawCalls": {
+    "max": 330.0,
+    "mean": 147.62,
+    "median": 137.5,
+    "p95": 245.0
+   },
+   "rmtp_Factory": {
+    "max": 135.0,
+    "mean": 135.0,
+    "median": 135.0,
+    "p95": 135.0
+   },
+   "rmtp_GOInstances": {
+    "max": 2092.0,
+    "mean": 2092.0,
+    "median": 2092.0,
+    "p95": 2092.0
+   },
+   "rmtp_Model": {
+    "max": 290.0,
+    "mean": 290.0,
+    "median": 290.0,
+    "p95": 290.0
+   },
+   "rmtp_ParticleFx": {
+    "max": 26.0,
+    "mean": 10.56,
+    "median": 9.0,
+    "p95": 25.0
+   },
+   "rmtp_ParticleVertexCount": {
+    "max": 2616.0,
+    "mean": 231.44,
+    "median": 12.0,
+    "p95": 1056.0
+   },
+   "samples_engine": 100,
+   "samples_game": 200,
+   "seconds": 100,
+   "smoking": {
+    "max": 11,
+    "mean": 4.25,
+    "median": 4.0,
+    "p95": 9
+   },
+   "smoking_vis": {
+    "max": 4,
+    "mean": 0.79,
+    "median": 1.0,
+    "p95": 3
+   },
+   "sparks_denied_by_rank_own_near_far": [
+    0,
+    0,
+    0
+   ],
+   "sparks_stolen_by_rank_own_near_far": null,
+   "track": "razorline_riot",
+   "vis": {
+    "max": 8,
+    "mean": 1.97,
+    "median": 2.0,
+    "p95": 6
+   }
+  }
+ }
+}

@@ -1,0 +1,387 @@
+{
+ "engine": "Defold 1.14.1 (debug), Vulkan Radeon 890M",
+ "method": "world_mix.py capture --mode music (the lap fixture: one moving kart, two laps) and --mode musicfield (twelve karts, the AI drives the player, seven laps, rivalries seeded with racing.rivalry_preset)",
+ "runs": {
+  "music_iron_chorus": {
+   "chase_episodes": [],
+   "chase_gaps_s": [],
+   "chase_into_last_lap": false,
+   "cue_sequence": [
+    "none",
+    "iron_chorus_continuous",
+    "results_main"
+   ],
+   "extra": [],
+   "final_lap_cue": null,
+   "final_lap_cue_lag_s": null,
+   "finish_hold_s": 1.671,
+   "finished": true,
+   "mode": "music",
+   "mode_at_change": [
+    [
+     "FINAL_LAP",
+     "final"
+    ],
+    [
+     "FINISH",
+     "results"
+    ],
+    [
+     "RACE",
+     "race"
+    ],
+    [
+     "VICTORY",
+     "results"
+    ]
+   ],
+   "mode_sequence": [
+    "nil",
+    "race",
+    "final",
+    "results"
+   ],
+   "music_voices_peak": 1,
+   "results_cue_lag_s": 0.0,
+   "results_state": "VICTORY",
+   "script_errors": 0,
+   "states_seen": [
+    "PRE_RACE",
+    "RACE",
+    "FINAL_LAP",
+    "FINISH",
+    "VICTORY"
+   ],
+   "track": "iron_chorus",
+   "transitions": [
+    {
+     "chase": false,
+     "cue": "iron_chorus_continuous",
+     "from": "PRE_RACE",
+     "mode": "race",
+     "race_s": 0.0,
+     "to": "RACE",
+     "why": "start"
+    },
+    {
+     "chase": false,
+     "cue": "iron_chorus_continuous",
+     "from": "RACE",
+     "mode": "final",
+     "race_s": 69.2,
+     "to": "FINAL_LAP",
+     "why": "last lap"
+    },
+    {
+     "chase": false,
+     "cue": "results_main",
+     "from": "FINAL_LAP",
+     "mode": "results",
+     "race_s": 138.083,
+     "to": "FINISH",
+     "why": "flag"
+    },
+    {
+     "chase": false,
+     "cue": "results_main",
+     "from": "FINISH",
+     "mode": "results",
+     "race_s": 138.083,
+     "to": "VICTORY",
+     "why": "winner"
+    }
+   ]
+  },
+  "music_razorline_riot": {
+   "chase_episodes": [],
+   "chase_gaps_s": [],
+   "chase_into_last_lap": false,
+   "cue_sequence": [
+    "none",
+    "razorline_riot_continuous",
+    "razorline_riot_final_lap",
+    "results_main"
+   ],
+   "extra": [],
+   "final_lap_cue": "razorline_riot_final_lap",
+   "final_lap_cue_lag_s": 2.03,
+   "finish_hold_s": 1.503,
+   "finished": true,
+   "mode": "music",
+   "mode_at_change": [
+    [
+     "FINAL_LAP",
+     "final"
+    ],
+    [
+     "FINISH",
+     "results"
+    ],
+    [
+     "RACE",
+     "race"
+    ],
+    [
+     "VICTORY",
+     "results"
+    ]
+   ],
+   "mode_sequence": [
+    "nil",
+    "race",
+    "final",
+    "results"
+   ],
+   "music_voices_peak": 2,
+   "results_cue_lag_s": 0.0,
+   "results_state": "VICTORY",
+   "script_errors": 0,
+   "states_seen": [
+    "PRE_RACE",
+    "RACE",
+    "FINAL_LAP",
+    "FINISH",
+    "VICTORY"
+   ],
+   "track": "razorline_riot",
+   "transitions": [
+    {
+     "chase": false,
+     "cue": "razorline_riot_continuous",
+     "from": "PRE_RACE",
+     "mode": "race",
+     "race_s": 0.0,
+     "to": "RACE",
+     "why": "start"
+    },
+    {
+     "chase": false,
+     "cue": "razorline_riot_continuous",
+     "from": "RACE",
+     "mode": "final",
+     "race_s": 74.0,
+     "to": "FINAL_LAP",
+     "why": "last lap"
+    },
+    {
+     "chase": false,
+     "cue": "results_main",
+     "from": "FINAL_LAP",
+     "mode": "results",
+     "race_s": 145.933,
+     "to": "FINISH",
+     "why": "flag"
+    },
+    {
+     "chase": false,
+     "cue": "results_main",
+     "from": "FINISH",
+     "mode": "results",
+     "race_s": 145.933,
+     "to": "VICTORY",
+     "why": "winner"
+    }
+   ]
+  },
+  "musicfield_duel_razorline_riot": {
+   "chase_episodes": [
+    {
+     "end": 65.667,
+     "ended_by": "RACE",
+     "length": 63.7,
+     "start": 2.0
+    },
+    {
+     "end": 100.9,
+     "ended_by": "RACE",
+     "length": 11.3,
+     "start": 89.6
+    },
+    {
+     "end": 138.817,
+     "ended_by": "RACE",
+     "length": 29.9,
+     "start": 108.917
+    },
+    {
+     "end": 436.467,
+     "ended_by": "RACE",
+     "length": 280.8,
+     "start": 155.683
+    }
+   ],
+   "chase_gaps_s": [
+    23.9,
+    8.0,
+    16.9
+   ],
+   "chase_into_last_lap": false,
+   "cue_sequence": [
+    "none",
+    "razorline_riot_continuous",
+    "razorline_riot_final_lap",
+    "results_main"
+   ],
+   "extra": [
+    "racing.rivalry_preset=mika_blaze:jax_monroe:60,mika_blaze:tex_rivers:60,mika_blaze:kira_pulse:60,mika_blaze:zoe_volt:60,mika_blaze:nia_solara:60"
+   ],
+   "final_lap_cue": "razorline_riot_final_lap",
+   "final_lap_cue_lag_s": 2.04,
+   "finish_hold_s": 1.505,
+   "finished": true,
+   "mode": "musicfield",
+   "mode_at_change": [
+    [
+     "CHASE",
+     "race"
+    ],
+    [
+     "FINAL_LAP",
+     "final"
+    ],
+    [
+     "FINISH",
+     "results"
+    ],
+    [
+     "RACE",
+     "race"
+    ],
+    [
+     "RESULTS",
+     "results"
+    ]
+   ],
+   "mode_sequence": [
+    "nil",
+    "race",
+    "final",
+    "results"
+   ],
+   "music_voices_peak": 2,
+   "results_cue_lag_s": 0.0,
+   "results_state": "RESULTS",
+   "script_errors": 0,
+   "states_seen": [
+    "PRE_RACE",
+    "RACE",
+    "CHASE",
+    "FINAL_LAP",
+    "FINISH",
+    "RESULTS"
+   ],
+   "track": "razorline_riot",
+   "transitions": [
+    {
+     "chase": false,
+     "cue": "razorline_riot_continuous",
+     "from": "PRE_RACE",
+     "mode": "race",
+     "race_s": 0.0,
+     "to": "RACE",
+     "why": "start"
+    },
+    {
+     "chase": true,
+     "cue": "razorline_riot_continuous",
+     "from": "RACE",
+     "mode": "race",
+     "race_s": 2.0,
+     "to": "CHASE",
+     "why": "duel held"
+    },
+    {
+     "chase": false,
+     "cue": "razorline_riot_continuous",
+     "from": "CHASE",
+     "mode": "race",
+     "race_s": 65.667,
+     "to": "RACE",
+     "why": "duel gone"
+    },
+    {
+     "chase": true,
+     "cue": "razorline_riot_continuous",
+     "from": "RACE",
+     "mode": "race",
+     "race_s": 89.6,
+     "to": "CHASE",
+     "why": "duel held"
+    },
+    {
+     "chase": false,
+     "cue": "razorline_riot_continuous",
+     "from": "CHASE",
+     "mode": "race",
+     "race_s": 100.9,
+     "to": "RACE",
+     "why": "duel gone"
+    },
+    {
+     "chase": true,
+     "cue": "razorline_riot_continuous",
+     "from": "RACE",
+     "mode": "race",
+     "race_s": 108.917,
+     "to": "CHASE",
+     "why": "duel held"
+    },
+    {
+     "chase": false,
+     "cue": "razorline_riot_continuous",
+     "from": "CHASE",
+     "mode": "race",
+     "race_s": 138.817,
+     "to": "RACE",
+     "why": "duel gone"
+    },
+    {
+     "chase": true,
+     "cue": "razorline_riot_continuous",
+     "from": "RACE",
+     "mode": "race",
+     "race_s": 155.683,
+     "to": "CHASE",
+     "why": "duel held"
+    },
+    {
+     "chase": false,
+     "cue": "razorline_riot_continuous",
+     "from": "CHASE",
+     "mode": "race",
+     "race_s": 436.467,
+     "to": "RACE",
+     "why": "duel gone"
+    },
+    {
+     "chase": false,
+     "cue": "razorline_riot_continuous",
+     "from": "RACE",
+     "mode": "final",
+     "race_s": 450.0,
+     "to": "FINAL_LAP",
+     "why": "last lap"
+    },
+    {
+     "chase": false,
+     "cue": "results_main",
+     "from": "FINAL_LAP",
+     "mode": "results",
+     "race_s": 528.717,
+     "to": "FINISH",
+     "why": "flag"
+    },
+    {
+     "chase": false,
+     "cue": "results_main",
+     "from": "FINISH",
+     "mode": "results",
+     "race_s": 530.233,
+     "to": "RESULTS",
+     "why": "results"
+    }
+   ]
+  }
+ },
+ "schema": "rr-music-state-engine/1"
+}

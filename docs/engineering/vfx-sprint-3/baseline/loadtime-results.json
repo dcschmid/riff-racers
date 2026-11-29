@@ -1,0 +1,92 @@
+[
+  {
+    "rep": 1,
+    "to_countdown_s": 3.0,
+    "to_racing_s": 5.97,
+    "track": "iron_chorus"
+  },
+  {
+    "rep": 2,
+    "to_countdown_s": 3.02,
+    "to_racing_s": 5.98,
+    "track": "iron_chorus"
+  },
+  {
+    "rep": 3,
+    "to_countdown_s": 2.97,
+    "to_racing_s": 5.95,
+    "track": "iron_chorus"
+  },
+  {
+    "rep": 1,
+    "to_countdown_s": 3.99,
+    "to_racing_s": 6.97,
+    "track": "razorline_riot"
+  },
+  {
+    "rep": 2,
+    "to_countdown_s": 4.09,
+    "to_racing_s": 7.07,
+    "track": "razorline_riot"
+  },
+  {
+    "rep": 3,
+    "to_countdown_s": 4.03,
+    "to_racing_s": 7.01,
+    "track": "razorline_riot"
+  },
+  {
+    "rep": 1,
+    "to_countdown_s": 2.05,
+    "to_racing_s": 5.01,
+    "track": "cathedral_of_ash"
+  },
+  {
+    "rep": 2,
+    "to_countdown_s": 2.09,
+    "to_racing_s": 5.06,
+    "track": "cathedral_of_ash"
+  },
+  {
+    "rep": 3,
+    "to_countdown_s": 2.09,
+    "to_racing_s": 5.05,
+    "track": "cathedral_of_ash"
+  },
+  {
+    "rep": 1,
+    "to_countdown_s": 2.15,
+    "to_racing_s": 5.12,
+    "track": "machine_reign"
+  },
+  {
+    "rep": 2,
+    "to_countdown_s": 2.27,
+    "to_racing_s": 5.24,
+    "track": "machine_reign"
+  },
+  {
+    "rep": 3,
+    "to_countdown_s": 2.27,
+    "to_racing_s": 5.24,
+    "track": "machine_reign"
+  },
+  {
+    "rep": 1,
+    "to_countdown_s": 2.2,
+    "to_racing_s": 5.17,
+    "track": "frostfire_run"
+  },
+  {
+    "rep": 2,
+    "to_countdown_s": 2.23,
+    "to_racing_s": 5.21,
+    "track": "frostfire_run"
+  },
+  {
+    "rep": 3,
+    "to_countdown_s": 2.23,
+    "to_racing_s": 5.2,
+    "track": "frostfire_run"
+  }
+]

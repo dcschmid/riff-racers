@@ -1,0 +1,87 @@
+{
+ "note": "S4-19 follow-up (owner: \"kannst du das selbstst\u00e4ndig machen\") and S4-20: a static gain per cut so that every variant of a sound has the loudness of its reference (the wall sounds: the metal class sets; the pit wheel sounds: pit_wrench); see tools/audio_pipeline/level_match.py",
+ "measure": "BS.1770 K-weighted energy of the first 0.4 s, zero padded, LU",
+ "targets_lu": {
+  "class_sets": -30.9,
+  "pit_wrench": -31.3
+ },
+ "base_peak_db": -12.0,
+ "ceiling_peak_db": -3.0,
+ "variants": {
+  "pit_wheel_fit_r1": {
+   "peak_db": -11.9,
+   "unmatched_lu": -31.5,
+   "reference": "pit_wrench"
+  },
+  "pit_wheel_fit_r2": {
+   "peak_db": -5.5,
+   "unmatched_lu": -37.8,
+   "reference": "pit_wrench"
+  },
+  "pit_wheel_fit_r3": {
+   "peak_db": -7.9,
+   "unmatched_lu": -35.4,
+   "reference": "pit_wrench"
+  },
+  "pit_wheel_laydown_r1": {
+   "peak_db": -13.6,
+   "unmatched_lu": -29.7,
+   "reference": "pit_wrench"
+  },
+  "pit_wheel_laydown_r2": {
+   "peak_db": -14.2,
+   "unmatched_lu": -29.1,
+   "reference": "pit_wrench"
+  },
+  "pit_wheel_laydown_r3": {
+   "peak_db": -8.0,
+   "unmatched_lu": -35.4,
+   "reference": "pit_wrench"
+  },
+  "pit_wheel_off_r1": {
+   "peak_db": -9.2,
+   "unmatched_lu": -34.2,
+   "reference": "pit_wrench"
+  },
+  "pit_wheel_off_r2": {
+   "peak_db": -5.6,
+   "unmatched_lu": -37.7,
+   "reference": "pit_wrench"
+  },
+  "pit_wheel_off_r3": {
+   "peak_db": -10.0,
+   "unmatched_lu": -33.4,
+   "reference": "pit_wrench"
+  },
+  "wall_ice_hit_r1": {
+   "peak_db": -4.6,
+   "unmatched_lu": -38.3,
+   "reference": "class_sets"
+  },
+  "wall_ice_hit_r2": {
+   "peak_db": -8.6,
+   "unmatched_lu": -34.3,
+   "reference": "class_sets"
+  },
+  "wall_ice_hit_r3": {
+   "peak_db": -11.6,
+   "unmatched_lu": -31.3,
+   "reference": "class_sets"
+  },
+  "wall_stone_hit_r1": {
+   "peak_db": -11.6,
+   "unmatched_lu": -31.3,
+   "reference": "class_sets"
+  },
+  "wall_stone_hit_r2": {
+   "peak_db": -8.9,
+   "unmatched_lu": -34.0,
+   "reference": "class_sets"
+  },
+  "wall_stone_hit_r3": {
+   "peak_db": -12.2,
+   "unmatched_lu": -30.7,
+   "reference": "class_sets"
+  }
+ }
+}

@@ -1,0 +1,5 @@
+sound: "/assets/audio/processed/race/crowd_finish_swell_r1.ogg"
+looping: 0
+group: "ambience"
+gain: 1
+speed: 1

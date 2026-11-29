@@ -1,0 +1,299 @@
+{
+ "stage_finish_cath": {
+  "swell_peak": 0.525,
+  "rising_edges_t_value": [
+   [
+    0.5,
+    0.349
+   ],
+   [
+    33,
+    0.108
+   ],
+   [
+    41.52,
+    0.112
+   ],
+   [
+    102.07,
+    0.525
+   ]
+  ],
+  "errors": 0,
+  "media_checks_pass": true,
+  "crowd_events": [
+   [
+    "go",
+    0
+   ],
+   [
+    "pass",
+    41.38
+   ],
+   [
+    "landing",
+    58.52
+   ],
+   [
+    "landing",
+    72.48
+   ],
+   [
+    "finish",
+    101.78
+   ]
+  ],
+  "note": "CAPFX swell value every 0.5 s (racing.cap_fx=1); 720p film, 60 fps"
+ },
+ "stage_finish_ff": {
+  "swell_peak": 0.588,
+  "rising_edges_t_value": [
+   [
+    0.5,
+    0.378
+   ],
+   [
+    19.5,
+    0.095
+   ],
+   [
+    30.03,
+    0.149
+   ],
+   [
+    76.13,
+    0.153
+   ],
+   [
+    100.18,
+    0.588
+   ]
+  ],
+  "errors": 0,
+  "media_checks_pass": true,
+  "crowd_events": [
+   [
+    "pass",
+    24.35
+   ],
+   [
+    "pass",
+    29.73
+   ],
+   [
+    "pass",
+    35.47
+   ],
+   [
+    "landing",
+    53.68
+   ],
+   [
+    "pass",
+    75.68
+   ],
+   [
+    "landing",
+    79.58
+   ]
+  ],
+  "note": "CAPFX swell value every 0.5 s (racing.cap_fx=1); 720p film, 60 fps"
+ },
+ "stage_finish_razor": {
+  "swell_peak": 0.582,
+  "rising_edges_t_value": [
+   [
+    0.5,
+    0.378
+   ],
+   [
+    86.57,
+    0.38
+   ],
+   [
+    87.07,
+    0.582
+   ]
+  ],
+  "errors": 0,
+  "media_checks_pass": true,
+  "crowd_events": [
+   [
+    "go",
+    0
+   ],
+   [
+    "finish",
+    86.47
+   ]
+  ],
+  "note": "CAPFX swell value every 0.5 s (racing.cap_fx=1); 720p film, 60 fps"
+ },
+ "stage_finish_tf": {
+  "swell_peak": 0.592,
+  "rising_edges_t_value": [
+   [
+    0.5,
+    0.378
+   ],
+   [
+    27.5,
+    0.153
+   ],
+   [
+    43.58,
+    0.112
+   ],
+   [
+    64.08,
+    0.152
+   ],
+   [
+    74.08,
+    0.135
+   ],
+   [
+    104.08,
+    0.307
+   ],
+   [
+    104.58,
+    0.592
+   ]
+  ],
+  "errors": 0,
+  "media_checks_pass": true,
+  "crowd_events": [
+   [
+    "go",
+    0
+   ],
+   [
+    "finish",
+    104.02
+   ]
+  ],
+  "note": "CAPFX swell value every 0.5 s (racing.cap_fx=1); 720p film, 60 fps"
+ },
+ "stage_go_cath": {
+  "swell_peak": 0.349,
+  "rising_edges_t_value": [
+   [
+    0.5,
+    0.349
+   ]
+  ],
+  "errors": 0,
+  "media_checks_pass": true,
+  "crowd_events": [
+   [
+    "go",
+    0
+   ]
+  ],
+  "note": "CAPFX swell value every 0.5 s (racing.cap_fx=1); 720p film, 60 fps"
+ },
+ "stage_go_ff": {
+  "swell_peak": 0.377,
+  "rising_edges_t_value": [
+   [
+    0.5,
+    0.377
+   ]
+  ],
+  "errors": 0,
+  "media_checks_pass": true,
+  "crowd_events": [],
+  "note": "CAPFX swell value every 0.5 s (racing.cap_fx=1); 720p film, 60 fps"
+ },
+ "stage_go_razor": {
+  "swell_peak": 0.377,
+  "rising_edges_t_value": [
+   [
+    0.5,
+    0.377
+   ]
+  ],
+  "errors": 0,
+  "media_checks_pass": true,
+  "crowd_events": [
+   [
+    "go",
+    0
+   ]
+  ],
+  "note": "CAPFX swell value every 0.5 s (racing.cap_fx=1); 720p film, 60 fps"
+ },
+ "stage_go_tf": {
+  "swell_peak": 0.378,
+  "rising_edges_t_value": [
+   [
+    0.5,
+    0.378
+   ]
+  ],
+  "errors": 0,
+  "media_checks_pass": true,
+  "crowd_events": [
+   [
+    "go",
+    0
+   ]
+  ],
+  "note": "CAPFX swell value every 0.5 s (racing.cap_fx=1); 720p film, 60 fps"
+ },
+ "stage_pass_cath": {
+  "swell_peak": 0.349,
+  "rising_edges_t_value": [
+   [
+    0.5,
+    0.349
+   ],
+   [
+    33,
+    0.103
+   ],
+   [
+    47.02,
+    0.099
+   ],
+   [
+    60.55,
+    0.155
+   ],
+   [
+    71.57,
+    0.089
+   ],
+   [
+    72.07,
+    0.152
+   ]
+  ],
+  "errors": 0,
+  "media_checks_pass": true,
+  "crowd_events": [
+   [
+    "go",
+    0
+   ],
+   [
+    "pass",
+    36.55
+   ],
+   [
+    "pass",
+    60.08
+   ],
+   [
+    "pass",
+    71.5
+   ],
+   [
+    "landing",
+    75.37
+   ]
+  ],
+  "note": "CAPFX swell value every 0.5 s (racing.cap_fx=1); 720p film, 60 fps"
+ }
+}

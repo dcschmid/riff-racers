@@ -1,0 +1,42 @@
+--- HEAD (AP-19) run 1
+track              entries  classed us per frame
+iron_chorus            113       77        214.5
+razorline_riot         134       84        182.6
+cathedral_of_ash       122       21        202.0
+machine_reign          118       73        117.2
+frostfire_run          131       36        146.8
+--- working tree (AP-20) run 1
+track              entries  classed us per frame
+iron_chorus            113       77        223.1
+razorline_riot         134       84        190.8
+cathedral_of_ash       122       21        211.6
+machine_reign          118       73        123.1
+frostfire_run          131       36        148.3
+--- HEAD (AP-19) run 2
+track              entries  classed us per frame
+iron_chorus            113       77        217.2
+razorline_riot         134       84        185.3
+cathedral_of_ash       122       21        204.4
+machine_reign          118       73        120.3
+frostfire_run          131       36        151.9
+--- working tree (AP-20) run 2
+track              entries  classed us per frame
+iron_chorus            113       77        220.7
+razorline_riot         134       84        183.3
+cathedral_of_ash       122       21        205.1
+machine_reign          118       73        125.5
+frostfire_run          131       36        149.8
+--- HEAD (AP-19) run 3
+track              entries  classed us per frame
+iron_chorus            113       77        210.1
+razorline_riot         134       84        177.7
+cathedral_of_ash       122       21        195.3
+machine_reign          118       73        113.8
+frostfire_run          131       36        140.1
+--- working tree (AP-20) run 3
+track              entries  classed us per frame
+iron_chorus            113       77        212.2
+razorline_riot         134       84        182.6
+cathedral_of_ash       122       21        199.8
+machine_reign          118       73        118.2
+frostfire_run          131       36        142.4

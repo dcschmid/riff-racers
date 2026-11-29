@@ -63,6 +63,7 @@ stream_chunk_size = 262144
 use_linear_gain = 1
 max_component_count = 192
 max_sound_instances = 48
+max_sound_data = 160
 
 [racing]
 boot_mode = shell

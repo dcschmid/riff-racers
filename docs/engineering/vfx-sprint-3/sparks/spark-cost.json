@@ -1,0 +1,249 @@
+{
+  "note": "pool kept full (about 18 live) by racing.spark_load; a delta inside the range of the off runs is noise",
+  "repeats": 3,
+  "runs": {
+    "chips": [
+      {
+        "avg_fps": 100.36,
+        "cpu_main_thread_cores": 0.965,
+        "cpu_total_cores": 1.021,
+        "frame_ms_p50": 10.08,
+        "frame_ms_p95": 15.66,
+        "frame_ms_p99": 19.29,
+        "gpu_busy_pct": 28.3,
+        "gpu_driver": "amdgpu",
+        "gpu_ms_per_frame": 2.82
+      },
+      {
+        "avg_fps": 98.69,
+        "cpu_main_thread_cores": 0.967,
+        "cpu_total_cores": 1.021,
+        "frame_ms_p50": 11.06,
+        "frame_ms_p95": 16.14,
+        "frame_ms_p99": 19.57,
+        "gpu_busy_pct": 27.1,
+        "gpu_driver": "amdgpu",
+        "gpu_ms_per_frame": 2.746
+      },
+      {
+        "avg_fps": 105.29,
+        "cpu_main_thread_cores": 0.962,
+        "cpu_total_cores": 1.02,
+        "frame_ms_p50": 9.75,
+        "frame_ms_p95": 15.95,
+        "frame_ms_p99": 19.82,
+        "gpu_busy_pct": 29.1,
+        "gpu_driver": "amdgpu",
+        "gpu_ms_per_frame": 2.764
+      }
+    ],
+    "off": [
+      {
+        "avg_fps": 109.96,
+        "cpu_main_thread_cores": 0.96,
+        "cpu_total_cores": 1.027,
+        "frame_ms_p50": 9.54,
+        "frame_ms_p95": 15.24,
+        "frame_ms_p99": 17.44,
+        "gpu_busy_pct": 32.5,
+        "gpu_driver": "amdgpu",
+        "gpu_ms_per_frame": 2.956
+      },
+      {
+        "avg_fps": 100.4,
+        "cpu_main_thread_cores": 0.966,
+        "cpu_total_cores": 1.021,
+        "frame_ms_p50": 10.11,
+        "frame_ms_p95": 15.68,
+        "frame_ms_p99": 19.14,
+        "gpu_busy_pct": 28.3,
+        "gpu_driver": "amdgpu",
+        "gpu_ms_per_frame": 2.819
+      },
+      {
+        "avg_fps": 90.3,
+        "cpu_main_thread_cores": 0.967,
+        "cpu_total_cores": 1.02,
+        "frame_ms_p50": 10.31,
+        "frame_ms_p95": 16.14,
+        "frame_ms_p99": 18.41,
+        "gpu_busy_pct": 25.7,
+        "gpu_driver": "amdgpu",
+        "gpu_ms_per_frame": 2.846
+      }
+    ],
+    "sparks": [
+      {
+        "avg_fps": 95.85,
+        "cpu_main_thread_cores": 0.967,
+        "cpu_total_cores": 1.021,
+        "frame_ms_p50": 10.78,
+        "frame_ms_p95": 16.2,
+        "frame_ms_p99": 19.43,
+        "gpu_busy_pct": 25.8,
+        "gpu_driver": "amdgpu",
+        "gpu_ms_per_frame": 2.692
+      },
+      {
+        "avg_fps": 98.07,
+        "cpu_main_thread_cores": 0.964,
+        "cpu_total_cores": 1.021,
+        "frame_ms_p50": 10.32,
+        "frame_ms_p95": 16.15,
+        "frame_ms_p99": 19.84,
+        "gpu_busy_pct": 28.0,
+        "gpu_driver": "amdgpu",
+        "gpu_ms_per_frame": 2.855
+      },
+      {
+        "avg_fps": 38.11,
+        "cpu_main_thread_cores": 0.338,
+        "cpu_total_cores": 0.378,
+        "frame_ms_p50": 999.37,
+        "frame_ms_p95": 1002.41,
+        "frame_ms_p99": 1002.41,
+        "gpu_busy_pct": 9.5,
+        "gpu_driver": "amdgpu",
+        "gpu_ms_per_frame": 2.493
+      }
+    ]
+  },
+  "seconds": 45,
+  "summary": {
+    "chips": {
+      "avg_fps": {
+        "median": 100.36,
+        "range": [
+          98.69,
+          105.29
+        ]
+      },
+      "cpu_main_thread_cores": {
+        "median": 0.965,
+        "range": [
+          0.962,
+          0.967
+        ]
+      },
+      "frame_ms_p50": {
+        "median": 10.08,
+        "range": [
+          9.75,
+          11.06
+        ]
+      },
+      "frame_ms_p99": {
+        "median": 19.57,
+        "range": [
+          19.29,
+          19.82
+        ]
+      },
+      "gpu_busy_pct": {
+        "median": 28.3,
+        "range": [
+          27.1,
+          29.1
+        ]
+      },
+      "gpu_ms_per_frame": {
+        "median": 2.764,
+        "range": [
+          2.746,
+          2.82
+        ]
+      },
+      "gpu_ms_per_frame_delta_vs_off": -0.082
+    },
+    "off": {
+      "avg_fps": {
+        "median": 100.4,
+        "range": [
+          90.3,
+          109.96
+        ]
+      },
+      "cpu_main_thread_cores": {
+        "median": 0.966,
+        "range": [
+          0.96,
+          0.967
+        ]
+      },
+      "frame_ms_p50": {
+        "median": 10.11,
+        "range": [
+          9.54,
+          10.31
+        ]
+      },
+      "frame_ms_p99": {
+        "median": 18.41,
+        "range": [
+          17.44,
+          19.14
+        ]
+      },
+      "gpu_busy_pct": {
+        "median": 28.3,
+        "range": [
+          25.7,
+          32.5
+        ]
+      },
+      "gpu_ms_per_frame": {
+        "median": 2.846,
+        "range": [
+          2.819,
+          2.956
+        ]
+      }
+    },
+    "sparks": {
+      "avg_fps": {
+        "median": 95.85,
+        "range": [
+          38.11,
+          98.07
+        ]
+      },
+      "cpu_main_thread_cores": {
+        "median": 0.964,
+        "range": [
+          0.338,
+          0.967
+        ]
+      },
+      "frame_ms_p50": {
+        "median": 10.78,
+        "range": [
+          10.32,
+          999.37
+        ]
+      },
+      "frame_ms_p99": {
+        "median": 19.84,
+        "range": [
+          19.43,
+          1002.41
+        ]
+      },
+      "gpu_busy_pct": {
+        "median": 25.8,
+        "range": [
+          9.5,
+          28.0
+        ]
+      },
+      "gpu_ms_per_frame": {
+        "median": 2.692,
+        "range": [
+          2.493,
+          2.855
+        ]
+      },
+      "gpu_ms_per_frame_delta_vs_off": -0.154
+    }
+  },
+  "track": "iron_chorus"
+}

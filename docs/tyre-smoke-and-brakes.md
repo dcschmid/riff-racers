@@ -8,13 +8,20 @@ glow once they get too hot. It applies to every kart (all six models, human and 
 
 - **Hard brake** (brake input at least 0.7, rolling forward faster than 7 m/s, dry road, kart on the ground): all four wheels lock within about a
   twentieth of a second, stand still while the kart slides on, and smoke. They turn again below 3.5 m/s. A light brake locks nothing.
-- **Hand brake** (the drift button, `k.drifting`): the rear pair locks and smokes with a thinner veil (85 %); the front pair keeps rolling.
+- **Hand brake** (the drift button, `k.drifting`): the rear pair locks and smokes with a thinner veil (at most 85 %); the front pair keeps rolling. Since Sprint 3 / AP-07 the
+  drift smoke follows the **slide** of the kart and its **boost tier**, starts as a thin veil at the wheels and runs out behind the kart (details, measurements and parameters:
+  `docs/engineering/vfx-sprint-3/03-driving-effects.md`, section Drift).
 - **Smoke**: soft grey-white puffs from the contact patch of every locked wheel. They trail behind at the kart's speed, rise slowly, spread
-  (a drift flings them sideways) and fade over about 1.3 s. More speed, more smoke; nothing below 3 m/s.
+  (a drift flings them sideways) and fade over about 1.3 s. More speed, more smoke; nothing below 3 m/s. A puff is born with the smoke its wheel made at the moment it was
+  emitted (the kart hands the shader the smoke of the last 1.75 s), so a cloud grows from the wheels backwards and thins out behind the kart.
 - **Brake discs**: each wheel has a slotted disc between its spokes (steel when cold). Braking puts heat in (the front pair 100 %, the rear 60 %), the hand brake adds a little
   to the rear, airflow and time take it out (a standing kart keeps its discs hot for seconds). Past a threshold the disc glows dull red, then orange,
   then yellow-white, and feeds the bloom like a lamp. One full stop from top speed only just lights the front discs; two or three in a row make them
   clearly orange. Ordinary braking and a long drift stay below the glow.
+- **Dust (Sprint 3 / AP-08)**: a kart on the GROUND beside the road throws dust from the same wheels and the same GPU field, in the colour of that track's floor, above 4 m/s on dry ground. What lies
+  under a kart comes from `game/core/track/material.lua` (asphalt, pit, route, metal, kerb, deck, ground; read-only, `query.surface` is unchanged): the kerb and the shoulder deck of elevated runs are hard and
+  throw no dust; there is no grass, gravel or sand in these tracks. Every puff also stands on the ground height of the moment it was thrown (`trail_ground`). Details and measurements:
+  `docs/engineering/vfx-sprint-3/03-driving-effects.md`, section Surfaces.
 - **Dry only**: a wet or snowy road (weather system on) locks no wheel and makes no tyre smoke, the wheel spray (`docs/weather.md`) takes over. A damp road
   fades the effect (`tyres.dry`). Grass and the air lock nothing either; the discs still heat while braking on grass.
 
@@ -91,6 +98,13 @@ Evidence of the first pass: `build/evidence/art-benchmark/tyres2` (smoke), `tyre
 `tests/test_tyre_sounds.py` (recipes, manifest and registry agree, rendering is deterministic and equals the shipped files, loops without a seam, spectrum),
 `tests/test_weather_assets.py` (the smoke model, material, predicate and collection components). Engine evidence: `build/evidence/art-benchmark/skid1` (skids and smoke after a hard stop),
 `ai1`, `ai2` (the AI kart braking into the corner at node 129: smoke, then skids), `audio2` (the debug line shows `tyre_loops=2` while the scripted kart brakes).
+
+## Take-off and touch-down puffs (Sprint 3, AP-10)
+
+The same smoke field also throws a short puff from all four wheels when a kart leaves a ramp (a small kick) and when it touches down (strength from the vertical impact speed). They have their own
+envelopes in the tyre state (`puff_front`, `puff_rear`, `puff_dust`): the tyre squeal reads `smoke_front` / `smoke_rear` and must not hear a landing. The puff is smoke on a hard surface, dust on the
+ground beside the road, nothing on a metal route (its contact is the sparks) and nothing on a wet or snowy road (its contact is the spray). In the air the puff is cut at once after a 0.2 s hold:
+a flying kart has no trail. Details, data and evidence: `docs/engineering/vfx-sprint-3/03-driving-effects.md` (Sprung, Flug und Landung).
 
 ## Open
 

@@ -1,0 +1,4 @@
+track                n | baseline (flutter 0)           | flutter 0.6                   
+razorline_riot       5 | tip over road:  0, min clearance    4.3 m | tip over road:  0, min clearance    3.7 m
+cathedral_of_ash    35 | tip over road:  0, min clearance    7.1 m | tip over road:  0, min clearance    6.7 m
+frostfire_run       28 | tip over road:  0, min clearance    7.7 m | tip over road:  0, min clearance    7.1 m

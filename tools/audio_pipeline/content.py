@@ -1,7 +1,7 @@
 """Authoring validation, native voice banks and provenance index."""
 import hashlib,json,math,zipfile
 from pathlib import Path
-from . import music, vorbis
+from . import buses, music, vorbis
 ROOT=Path(__file__).resolve().parents[2]
 def processor_hash():return hashlib.sha256(Path(__file__).with_name('dsp.py').read_bytes()).hexdigest()
 
@@ -14,11 +14,15 @@ def artifacts(root=ROOT):
     manifest=json.loads((root/'assets/audio/processed/manifest.json').read_text())
     for id,s in sounds.items():
         s['duration']=max(manifest[a.lstrip('/')]['duration'] for a in s.get('variants',[s['asset']]))
+        # S4-35: the STATIC PEAK of the sound in dBFS (the loudest variant's file peak plus the registry gain, before any dynamic gain): what the reduced-dynamics option (game/core/audio/access.lua) measures an accent against
+        s['peak']=round(max(manifest[a.lstrip('/')]['peak_db'] for a in s.get('variants',[s['asset']]))+20*math.log10(s['gain']),2)
+        # S4-33: the mixer group follows the bus (buses.py); a registry without buses (a test's) keeps its category as the group
+        s['group']=buses.group_of(s['bus']) if s.get('bus') in buses.BUSES else s['category']
         s['components']=[];banks.setdefault(s['bank'],{})
         for variant,a in enumerate(s.get('variants',[s['asset']])):
             for voice in range(s['max_voices']):
                 name=f'a_{id}_{variant}_{voice}';rel=f'game/content/audio/banks/{name}.sound'
-                out[rel]=f'sound: "{vorbis.runtime_path(a)}"\nlooping: {int(s["loop"])}\ngroup: "{s["category"]}"\ngain: 1\nspeed: 1\n'
+                out[rel]=f'sound: "{vorbis.runtime_path(a)}"\nlooping: {int(s["loop"])}\ngroup: "{s["group"]}"\ngain: 1\nspeed: 1\n'
                 s['components'].append(name);banks[s['bank']][name]=rel
         s['asset']=vorbis.runtime_path(s['asset'])
         if s.get('variants'):s['variants']=[vorbis.runtime_path(a) for a in s['variants']]
@@ -86,6 +90,46 @@ def check_profile(root,path,sounds):
         if z not in zone_ids:errors.append('unknown ambience zone')
         for id,gain in layers.items():
             if not layer_valid(id) or not isinstance(gain,(int,float)) or not 0<=gain<=1:errors.append('invalid ambience layer')
+    # S4-22: the crowd that answers the arena's swell (ambience.lua `crowd_reaction`): a loop of the bank that some zone asks for, a gain and an optional ceiling in (0, 2]
+    reaction=world.get('crowd_reaction')
+    if reaction is not None:
+        number=lambda v:isinstance(v,(int,float)) and not isinstance(v,bool) and 0<v<=2
+        if not isinstance(reaction,dict) or not layer_valid(reaction.get('sound')) or not number(reaction.get('gain')) or ('max' in reaction and not number(reaction['max'])):errors.append('invalid ambience crowd reaction')
+        elif not any(reaction['sound'] in layers for layers in world['zones'].values()):errors.append('ambience crowd reaction names a layer no zone has')
+    # S4-27: the crowd's swells at the edges of the race (game/core/audio/crowd.lua `crowd_events`): a gain in (0, 1] for any of the three events, each a registered one-shot of the race bank with one voice
+    events=world.get('crowd_events')
+    if events is not None:
+        kinds={'go':'crowd_start_swell','final_lap':'crowd_last_lap_swell','finish':'crowd_finish_swell'}
+        if not isinstance(events,dict) or not events or set(events)-set(kinds):errors.append('invalid ambience crowd events')
+        else:
+            for kind,spec in events.items():
+                gain=spec.get('gain') if isinstance(spec,dict) else None
+                if not isinstance(gain,(int,float)) or isinstance(gain,bool) or not 0<gain<=1 or set(spec)-{'gain'}:errors.append('invalid ambience crowd event: '+kind)
+                s=sounds.get(kinds[kind])
+                if not s or s.get('loop') or s.get('bank')!='race' or s.get('category')!='sfx' or s.get('max_voices')!=1:errors.append('ambience crowd event names no one-shot of the race bank with one voice: '+kind)
+    # S4-25: the cues that play on the hazard's own clock, without the sound's cooldown (ambience.lua `cue_free`): a list of cue names the bank has as one-shots, and some hazard of the track asks for each of them
+    free=world.get('cue_free')
+    if free is not None:
+        names={'press':('structure_creak','press_thud'),'piston':('steam_vent',),'steam':('steam_vent',),'flame':('spark_zap','steam_vent'),'arc':('spark_zap',),'swing':('bell_toll',)}
+        used=set()
+        for h in track.get('timed_hazards',[]):
+            used|=set(names['swing' if h['kind']=='swing' else 'press' if h['kind']=='press' else (h.get('cue') or 'steam') if h['kind']=='burst' else 'piston'])
+        if not isinstance(free,list) or not all(isinstance(n,str) for n in free):errors.append('invalid ambience cue_free')
+        else:
+            for n in free:
+                ids=[i for i in (n,'mw_'+n) if i in sounds and sounds[i]['bank']==world.get('bank') and not sounds[i]['loop']]
+                if not ids:errors.append('ambience cue_free names a sound the bank has no one-shot of: '+n)
+                elif n not in used:errors.append('ambience cue_free names a cue no hazard of the track asks for: '+n)
+    # S4-26: the gusts of the wind layers (ambience.lua `gusts`: one clock lifts the named layers from a floor to their gain and back) and the share of the weather's wind they take (`wind_lift`)
+    gusts=world.get('gusts')
+    if gusts is not None:
+        num=lambda v,lo,hi:isinstance(v,(int,float)) and not isinstance(v,bool) and lo<v<=hi
+        if (not isinstance(gusts,dict) or not isinstance(gusts.get('sounds'),list) or not gusts['sounds'] or not all(layer_valid(i) for i in gusts['sounds'])
+                or not num(gusts.get('floor'),0,1) or not all(num(gusts.get(k),0,60) for k in ('rise','hold','fall'))
+                or not isinstance(gusts.get('every'),list) or len(gusts['every'])!=2 or not all(num(v,0,600) for v in gusts['every']) or gusts['every'][0]>gusts['every'][1]
+                or gusts['rise']+gusts['hold']+gusts['fall']>=gusts['every'][0]):errors.append('invalid ambience gusts')
+        elif not any(i in layers for i in gusts['sounds'] for layers in list(world['zones'].values())+[world['global_layers']]):errors.append('ambience gusts name no layer of the profile')
+    if 'wind_lift' in world and not (isinstance(world['wind_lift'],(int,float)) and not isinstance(world['wind_lift'],bool) and 0<=world['wind_lift']<=2):errors.append('invalid ambience wind_lift')
     landmark_ids=[l['id'] for l in track.get('landmarks',[])]
     for emitter in world['emitters']:
         if not layer_valid(emitter['sound']) or not 1<=emitter['radius']<=100 or not 0<=emitter['gain']<=1:errors.append('invalid ambience emitter')
@@ -99,6 +143,8 @@ def check_profile(root,path,sounds):
         if id not in routes:errors.append('ambience metal route is not a track route: '+id)
     return errors
 
+# at most four voices of one sound, except the rival engines (S4-15): four at full level and two spare for the ones fading out (game/core/audio/field.lua)
+VOICE_LIMIT={'engine_opponent':6}
 def check(root=ROOT,sounds=None,recipes=None):
     errors=[]
     sounds=sounds if sounds is not None else json.loads((root/'game/content/audio/sounds.json').read_text())
@@ -126,7 +172,8 @@ def check(root=ROOT,sounds=None,recipes=None):
                     if l['member'] not in z.namelist():errors.append('missing archive member')
     for id,s in sounds.items():
         if s.get('category') not in ('sfx','ui','ambience','music'):errors.append('invalid audio category: '+id)
-        if not 1<=s.get('max_voices',0)<=4:errors.append('invalid voice limit: '+id)
+        errors.extend(buses.check_entry(id,s))
+        if not 1<=s.get('max_voices',0)<=VOICE_LIMIT.get(id,4):errors.append('invalid voice limit: '+id)
         for a in s.get('variants',[s.get('asset','')]):
             if a.lstrip('/') not in outputs or not (root/a.lstrip('/')).is_file():errors.append('missing processed audio: '+id)
         if s.get('bank') not in ('ui','race') and s.get('category')!='ambience':errors.append('invalid bank category: '+id)
@@ -142,10 +189,12 @@ def check(root=ROOT,sounds=None,recipes=None):
                 if info.samplerate!=44100 or info.channels not in (1,2) or info.duration<=0:errors.append('invalid runtime format: '+rel)
             except RuntimeError:errors.append('unreadable runtime audio: '+rel)
     profiles=json.loads((root/'game/content/audio/engines.json').read_text())
-    ranges={'base_pitch':(.5,2),'high_speed_pitch':(.5,2.2),'low_balance':(.5,1.5),'throttle_response':(.01,1),'boost_pitch':(0,2),'exhaust_gain':(0,.3)}
+    ranges={'base_pitch':(.5,2),'high_speed_pitch':(.5,2.2),'low_balance':(.5,1.5),'throttle_response':(.01,1),'throttle_release':(.01,2),'boost_pitch':(0,2),'overspeed_pitch':(0,.3),'exhaust_gain':(0,.3)}
     for id,p in profiles.items():
         for key,(low,high) in ranges.items():
             if not isinstance(p.get(key),(int,float)) or not low<=p[key]<=high:errors.append('invalid engine profile: '+id+' '+key)
+        # the engine lets go of the gas more slowly than it takes it (S4-12): a release faster than the response would make short lifts pump the level
+        if isinstance(p.get('throttle_release'),(int,float)) and isinstance(p.get('throttle_response'),(int,float)) and p['throttle_release']<p['throttle_response']:errors.append('invalid engine profile: '+id+' throttle_release')
     roster=json.loads((root/'game/content/racers.json').read_text())
     for k in roster['karts'].values():
         if k.get('audio_profile') not in profiles:errors.append('unknown kart audio profile')

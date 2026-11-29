@@ -1,0 +1,226 @@
+[gaf] music (text2music): "Instrumental 1980s NWOBHM and traditional heavy metal arena anthem. Brisk galloping muted rhythm-guitar riffs, open power chords, melodic pick bass, punchy organic live drums and bright snare. Two distorted guitars play memorable harmonized twin-lead hooks in thirds; the hook returns between riff passages and an expressive short guitar solo. Warm analog amplifiers, wide live-stage energy, bold triumphant iron-canyon racing drive. Final-lap version of this same song: the galloping riff returns at full intensity from the first beat, twin-lead hook, driving drums. Around 110 BPM in B minor. Instrumental, no vocals, no choir, no spoken words."
+[gaf]   LM=acestep-5Hz-lm-0.6B-Q8_0.gguf  DiT=acestep-v15-sft-Q8_0.gguf  steps=0  seed=57476277
+[gaf]   [1/2] ace-lm …
+[gaf] done: ~/dev/github/game-audio-forge/output/music/20261123-081542_instrumental-1980s-nwobhm-and-traditiona.wav
+[gaf]   metadata: ~/dev/github/game-audio-forge/output/music/20261123-081542_instrumental-1980s-nwobhm-and-traditiona.meta.json
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 7767 MiB):
+  Device 0: NVIDIA GeForce RTX 5070 Laptop GPU, compute capability 12.0, VMM: yes, VRAM: 7767 MiB
+[Request] Parsed request.json
+[Request] seed=57476277 lm_batch=1 synth_batch=1
+[Request] caption: Instrumental 1980s NWOBHM and traditional heavy metal arena ...
+[Request] lyrics: 14 bytes
+[Request] bpm=110 dur=60 key= ts= lang=unknown
+[Request] lm: temp=0.85 cfg=2.0 top_p=0.90 top_k=0
+[Request] dit: steps=0 guidance=0.0 shift=0.0
+[Request] task_type: text2music
+[Request] solver: euler (stork_substeps=10)
+[Request] lm_mode: generate
+[Request] output_format: wav16
+[Request] synth_model: acestep-v15-sft-Q8_0.gguf
+[Request] lm_model: acestep-5Hz-lm-0.6B-Q8_0.gguf
+[Request] audio_codes: (none)
+[Registry] Qwen3-Embedding-0.6B-Q8_0.gguf -> Text-Enc
+[Registry] acestep-5Hz-lm-0.6B-Q8_0.gguf -> LM
+[Registry] acestep-v15-sft-Q8_0.gguf -> DiT
+[Registry] acestep-v15-turbo-Q8_0.gguf -> DiT
+[Registry] vae-BF16.gguf -> VAE
+[Store] Created (policy=STRICT)
+[Ace-LM] Ready: path=~/dev/github/game-audio-forge/tools/acestep.cpp/models/acestep-5Hz-lm-0.6B-Q8_0.gguf, max_seq=8192, max_batch=1, fa=yes, fsm=yes
+[Load] LM backend: CUDA0 (CPU threads: 12)
+[GGUF] ~/dev/github/game-audio-forge/tools/acestep.cpp/models/acestep-5Hz-lm-0.6B-Q8_0.gguf: 310 tensors, data at offset 5339520
+[LM-Config] 28L, H=1024, V=217204, Nh=16, Nkv=8, D=128, tied=1
+[Qwen3] Attn: Q+K+V fused
+[Qwen3] MLP: gate+up fused
+[WeightCtx] Loaded 310 tensors, 671.9 MB into backend
+[LM-KV] Allocated 2 sets x 28 layers (4D batched), 1792.0 MB
+[Store] Load LM: 281 ms
+[LM] Partial head: 65559 rows (151645..217204), 68.0 MB
+[BPE] Loaded from GGUF: 151643 vocab, 151387 merges
+[FSM] Prefix trees: bpm=301, dur=601, key=106, lang=53, tsig=5 nodes
+[LM-Generate] mode=fill lyrics=keep metas=fill gaps | 187 tokens, CFG: 1.00, N=1
+[LM-Phase1] Prefill 181ms, 187 tokens, N=1, CFG=1.00, prompts=shared
+[LM-Phase1] Step 100, 1 active, 143.6 tok/s
+[LM-Phase1] Decode 1059ms
+[LM-Phase1 Batch0] seed=2227234975, 153 tokens
+[fill Batch0] seed=2227234975:
+bpm:110
+caption: An intense instrumental shred metal track driven by high-gain, heavily distorted
+  electric guitars delivering fast-paced thrash riffs and virtuosic lead solos filled
+  with tapping and whammy bar dives. The rhythm section is powerful and tight, featuring
+  aggressive double-bass drumming and punchy snare hits that lock into a driving groove
+  with the thick bass guitar. The song's structure includes multiple dynamic shifts,
+  from full-throttle verses to melodic harmonized guitar sections and atmospheric
+  breakdowns before building back up to a climactic finale.
+duration: 190
+keyscale:Bb minor
+language:en
+timesignature:4
+</think>
+[LM-Phase2] N=1, CoT[0]:
+bpm: 110
+caption: An intense instrumental shred metal track driven by high-gain, heavily distorted
+  electric guitars delivering fast-paced thrash riffs and virtuosic lead solos filled
+  with tapping and whammy bar dives. The rhythm section is powerful and tight, featuring
+  aggressive double-bass drumming and punchy snare hits that lock into a driving groove
+  with the thick bass guitar. The song's structure includes multiple dynamic shifts,
+  from full-throttle verses to melodic harmonized guitar sections and atmospheric
+  breakdowns before building back up to a climactic finale.
+duration: 60
+keyscale: Bb minor
+language: en
+timesignature: 4
+[LM-Phase2] max_tokens: 400, CFG: 2.00, N=1, prompts=shared
+[LM-Phase2] Prefill 23ms (shared, 1 cond + 1 uncond)
+[LM-Phase2] Step 50, 1 active, 51 total codes, 77.0 tok/s
+[LM-Phase2] Step 100, 1 active, 101 total codes, 84.4 tok/s
+[LM-Phase2] Step 150, 1 active, 151 total codes, 85.0 tok/s
+[LM-Phase2] Step 200, 1 active, 201 total codes, 87.0 tok/s
+[LM-Phase2] Step 250, 1 active, 251 total codes, 86.1 tok/s
+[LM-Phase2] Decode 3374ms
+[LM-Phase2 Batch0] seed=2227234975, 298 codes
+[Ace-LM] Total 4655ms | N=1 seed=57476277
+[Store] Unload LM (671.9 MB)
+[Request] Wrote request0.json
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 7767 MiB):
+  Device 0: NVIDIA GeForce RTX 5070 Laptop GPU, compute capability 12.0, VMM: yes, VRAM: 7767 MiB
+[Request] Parsed request0.json
+[Request] seed=57476277 lm_batch=1 synth_batch=1
+[Request] caption: An intense instrumental shred metal track driven by high-gai...
+[Request] lyrics: 14 bytes
+[Request] bpm=110 dur=60 key=Bb minor ts=4 lang=unknown
+[Request] lm: temp=0.85 cfg=2.0 top_p=0.90 top_k=0
+[Request] dit: steps=0 guidance=0.0 shift=0.0
+[Request] task_type: text2music
+[Request] solver: euler (stork_substeps=10)
+[Request] lm_mode: generate
+[Request] output_format: wav16
+[Request] synth_model: acestep-v15-sft-Q8_0.gguf
+[Request] lm_model: acestep-5Hz-lm-0.6B-Q8_0.gguf
+[Request] audio_codes: (present)
+[Ace-Synth] Batch: 1 request(s)
+[Registry] Qwen3-Embedding-0.6B-Q8_0.gguf -> Text-Enc
+[Registry] acestep-5Hz-lm-0.6B-Q8_0.gguf -> LM
+[Registry] acestep-v15-sft-Q8_0.gguf -> DiT
+[Registry] acestep-v15-turbo-Q8_0.gguf -> DiT
+[Registry] vae-BF16.gguf -> VAE
+[Store] Created (policy=STRICT)
+[GGUF] ~/dev/github/game-audio-forge/tools/acestep.cpp/models/acestep-v15-sft-Q8_0.gguf: 678 tensors, data at offset 56800
+[GGUF] ~/dev/github/game-audio-forge/tools/acestep.cpp/models/acestep-v15-sft-Q8_0.gguf: 678 tensors, data at offset 56800
+[Synth-Load] Ready: turbo=no, fa=yes, batch_cfg=yes
+[Resolve-Params] max audio codes across batch: 298 (59.6s @ 5Hz)
+[Resolve-T] T=1490, S=745
+[Resolve-T] seed=57476277, steps=50, guidance=1.0, shift=1.0, duration=60.0s
+[BPE] Loaded from GGUF: 151643 vocab, 151387 merges
+[Load] TextEncoder backend: CUDA0 (CPU threads: 12)
+[GGUF] ~/dev/github/game-audio-forge/tools/acestep.cpp/models/Qwen3-Embedding-0.6B-Q8_0.gguf: 310 tensors, data at offset 5337664
+[Load] TextEncoder: 28L, H=1024, Nh=16/8
+[Qwen3] Attn: Q+K+V fused
+[Qwen3] MLP: gate+up fused
+[WeightCtx] Loaded 310 tensors, 742.7 MB into backend
+[Store] Load TextEnc: 262 ms
+[Store] Unload TextEnc (742.7 MB)
+[Load] CondEncoder backend: CUDA0 (CPU threads: 12)
+[GGUF] ~/dev/github/game-audio-forge/tools/acestep.cpp/models/acestep-v15-sft-Q8_0.gguf: 678 tensors, data at offset 56800
+[Load] LyricEncoder: 8L
+[Qwen3] Attn: Q+K+V fused
+[Qwen3] MLP: gate+up fused
+[Load] TimbreEncoder: 4L
+[Qwen3] Attn: Q+K+V fused
+[Qwen3] MLP: gate+up fused
+[WeightCtx] Loaded 140 tensors, 616.6 MB into backend
+[Load] CondEncoder: lyric(8L), timbre(4L), text_proj, null_cond
+[Store] Load CondEnc: 124 ms
+[CondEnc] Lyric sliding mask: 15x15, window=128
+[CondEnc] Timbre sliding mask: 1x1, window=128
+[Encode] Packed: lyric=15 + timbre=1 + text=163 = 179 tokens
+[Encode-Text Batch0] 163+15 tokens -> enc_S=179, 88.9 ms
+[Store] Unload CondEnc (616.6 MB)
+[Load] Detokenizer backend: CUDA0 (CPU threads: 12)
+[GGUF] ~/dev/github/game-audio-forge/tools/acestep.cpp/models/acestep-v15-sft-Q8_0.gguf: 678 tensors, data at offset 56800
+[WeightCtx] Loaded 30 tensors, 106.5 MB into backend
+[Load] Detokenizer: FSQ(6->2048) + 2L encoder(S=5, 2048->64)
+[Store] Load FSQ-Detok: 35 ms
+[Context] Decoded: 298 codes -> 1490 frames (59.6s @ 25Hz)
+[Build-Context Batch0] Detokenizer: 184.6 ms, 298 codes
+[Store] Unload FSQ-Detok (106.5 MB)
+[Init-Noise Batch0] Philox noise seed=57476277, [1490, 64] solver=euler
+[Init-Noise] Starting: T=1490, S=745, enc_S=179, steps=50, batch=1 (cover)
+[Load] DiT backend: CUDA0 (CPU threads: 12)
+[GGUF] ~/dev/github/game-audio-forge/tools/acestep.cpp/models/acestep-v15-sft-Q8_0.gguf: 678 tensors, data at offset 56800
+[DiT] Self-attn: Q+K+V fused
+[DiT] Cross-attn: Q+K+V fused
+[DiT] MLP: gate+up fused
+[Load] null_condition_emb found (CFG available)
+[WeightCtx] Loaded 478 tensors, 1600.7 MB into backend
+[Load] DiT: 24 layers, H=2048, Nh=16/8, D=128
+[Store] Load DiT: 311 ms
+[DiT] Batch N=1, T=1490, S=745, enc_S=179
+[DiT] Graph: 1937 nodes
+[DiT] Solver: ODE Euler (1 NFE/step, order 1)
+[DiT] Step 1/50 t=1.000
+[DiT] Step 2/50 t=0.980
+[DiT] Step 3/50 t=0.960
+[DiT] Step 4/50 t=0.940
+[DiT] Step 5/50 t=0.920
+[DiT] Step 6/50 t=0.900
+[DiT] Step 7/50 t=0.880
+[DiT] Step 8/50 t=0.860
+[DiT] Step 9/50 t=0.840
+[DiT] Step 10/50 t=0.820
+[DiT] Step 11/50 t=0.800
+[DiT] Step 12/50 t=0.780
+[DiT] Step 13/50 t=0.760
+[DiT] Step 14/50 t=0.740
+[DiT] Step 15/50 t=0.720
+[DiT] Step 16/50 t=0.700
+[DiT] Step 17/50 t=0.680
+[DiT] Step 18/50 t=0.660
+[DiT] Step 19/50 t=0.640
+[DiT] Step 20/50 t=0.620
+[DiT] Step 21/50 t=0.600
+[DiT] Step 22/50 t=0.580
+[DiT] Step 23/50 t=0.560
+[DiT] Step 24/50 t=0.540
+[DiT] Step 25/50 t=0.520
+[DiT] Step 26/50 t=0.500
+[DiT] Step 27/50 t=0.480
+[DiT] Step 28/50 t=0.460
+[DiT] Step 29/50 t=0.440
+[DiT] Step 30/50 t=0.420
+[DiT] Step 31/50 t=0.400
+[DiT] Step 32/50 t=0.380
+[DiT] Step 33/50 t=0.360
+[DiT] Step 34/50 t=0.340
+[DiT] Step 35/50 t=0.320
+[DiT] Step 36/50 t=0.300
+[DiT] Step 37/50 t=0.280
+[DiT] Step 38/50 t=0.260
+[DiT] Step 39/50 t=0.240
+[DiT] Step 40/50 t=0.220
+[DiT] Step 41/50 t=0.200
+[DiT] Step 42/50 t=0.180
+[DiT] Step 43/50 t=0.160
+[DiT] Step 44/50 t=0.140
+[DiT] Step 45/50 t=0.120
+[DiT] Step 46/50 t=0.100
+[DiT] Step 47/50 t=0.080
+[DiT] Step 48/50 t=0.060
+[DiT] Step 49/50 t=0.040
+[DiT] Step 50/50 t=0.020
+[DiT-Generate] Total: 3783.4 ms (3783.4 ms/sample)
+[Store] Unload DiT (1600.7 MB)
+[GGUF] ~/dev/github/game-audio-forge/tools/acestep.cpp/models/vae-BF16.gguf: 365 tensors, data at offset 30048
+[Load] VAE backend: CUDA0 (CPU threads: 12)
+[VAE] Backend: CUDA0, Weight buffer: 161.1 MB
+[VAE] Loaded: 5 blocks, upsample=1920x, F32 activations
+[Store] Load VAE-Dec: 1851 ms
+[VAE] Tiled decode: 4 tiles (chunk=512, overlap=64, stride=384)
+[VAE] Graph: 543 nodes, T_latent=448
+[VAE] Upsample factor: 1920.00 (expected ~1920)
+[VAE] Graph: 543 nodes, T_latent=512
+[VAE] Graph: 543 nodes, T_latent=402
+[VAE] Tiled decode done: 4 tiles -> T_audio=2860800 (59.60s @ 48kHz)
+[VAE-Decode Batch0] Decode: 1626.6 ms
+[Store] Unload VAE-Dec (161.1 MB)
+[WAV] Wrote request00.wav: 2860800 samples, 48000 Hz, stereo
+[Ace-Synth] All done

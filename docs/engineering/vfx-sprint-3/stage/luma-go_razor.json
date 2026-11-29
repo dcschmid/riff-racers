@@ -1,0 +1,49 @@
+{
+ "on": "build/ap20/st_stage_go_razor/stage_go_razor_on.mp4",
+ "off": "build/ap20/st_stage_go_razor/stage_go_razor_off.mp4",
+ "crop": null,
+ "rows": [
+  {
+   "t": -0.5,
+   "on": 95.946,
+   "off": 95.954,
+   "ratio_pct": -0.01,
+   "mean_abs_diff": 0.791
+  },
+  {
+   "t": 0.3,
+   "on": 90.292,
+   "off": 88.503,
+   "ratio_pct": 2.02,
+   "mean_abs_diff": 4.919
+  },
+  {
+   "t": 0.6,
+   "on": 88.31,
+   "off": 88.216,
+   "ratio_pct": 0.11,
+   "mean_abs_diff": 2.995
+  },
+  {
+   "t": 1.0,
+   "on": 95.139,
+   "off": 93.749,
+   "ratio_pct": 1.48,
+   "mean_abs_diff": 10.153
+  },
+  {
+   "t": 2.0,
+   "on": 88.474,
+   "off": 88.562,
+   "ratio_pct": -0.1,
+   "mean_abs_diff": 8.211
+  },
+  {
+   "t": 4.0,
+   "on": 64.025,
+   "off": 64.066,
+   "ratio_pct": -0.06,
+   "mean_abs_diff": 9.319
+  }
+ ]
+}

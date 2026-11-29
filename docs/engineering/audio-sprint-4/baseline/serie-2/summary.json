@@ -1,0 +1,542 @@
+{
+  "AB-01": {
+    "audio_problem_lines": {
+      "max": 0,
+      "median": 0,
+      "min": 0,
+      "n": 3
+    },
+    "audio_update_ms_mean": {
+      "max": 0.494,
+      "median": 0.488,
+      "min": 0.453,
+      "n": 3
+    },
+    "audio_update_ms_peak": {
+      "max": 13.247,
+      "median": 12.363,
+      "min": 10.411,
+      "n": 3
+    },
+    "cases": "volles Feld",
+    "cpu_cores": {
+      "max": 1.035,
+      "median": 1.034,
+      "min": 1.033,
+      "n": 3
+    },
+    "cpu_cores_audio_threads": {
+      "max": 0.044,
+      "median": 0.042,
+      "min": 0.042,
+      "n": 3
+    },
+    "fps": {
+      "max": 77.98,
+      "median": 72.5,
+      "min": 70.87,
+      "n": 3
+    },
+    "gpu_gfx_busy_pct": {
+      "max": 32.1,
+      "median": 29.8,
+      "min": 28.9,
+      "n": 3
+    },
+    "kind": "bench",
+    "load_to_countdown_s": {
+      "max": 2.75,
+      "median": 2.74,
+      "min": 2.73,
+      "n": 3
+    },
+    "load_to_racing_s": {
+      "max": 5.73,
+      "median": 5.72,
+      "min": 5.71,
+      "n": 3
+    },
+    "loops_max": {
+      "max": 14,
+      "median": 14,
+      "min": 14,
+      "n": 3
+    },
+    "max_ms": {
+      "max": 44.33,
+      "median": 38.16,
+      "min": 37.43,
+      "n": 3
+    },
+    "median_ms": {
+      "max": 14.44,
+      "median": 14.02,
+      "min": 13.06,
+      "n": 3
+    },
+    "p95_ms": {
+      "max": 21.28,
+      "median": 20.56,
+      "min": 19.08,
+      "n": 3
+    },
+    "p99_ms": {
+      "max": 27.75,
+      "median": 26.12,
+      "min": 24.34,
+      "n": 3
+    },
+    "rec_clipped_samples": {
+      "max": 0,
+      "median": 0,
+      "min": 0,
+      "n": 3
+    },
+    "rec_peak_dbfs": {
+      "max": -6.68,
+      "median": -7.1,
+      "min": -7.46,
+      "n": 3
+    },
+    "rec_window_lufs": {
+      "max": -22.1,
+      "median": -22.1,
+      "min": -22.1,
+      "n": 3
+    },
+    "rec_window_true_peak_dbtp": {
+      "max": -6.7,
+      "median": -7.1,
+      "min": -7.4,
+      "n": 3
+    },
+    "rejected_runs": 0,
+    "rss_mib_end": {
+      "max": 403.0,
+      "median": 402.3,
+      "min": 396.3,
+      "n": 3
+    },
+    "rss_mib_max": {
+      "max": 403.0,
+      "median": 402.8,
+      "min": 396.3,
+      "n": 3
+    },
+    "title": "Iron Chorus, 12-driver field (Headliner), autoplay, soundtrack + all SFX/ambience",
+    "valid_runs": 3,
+    "voices_managed_peak": {
+      "max": 20,
+      "median": 20,
+      "min": 20,
+      "n": 3
+    },
+    "voices_max": {
+      "max": 14,
+      "median": 14,
+      "min": 14,
+      "n": 3
+    },
+    "voices_median": {
+      "max": 12,
+      "median": 12.0,
+      "min": 12,
+      "n": 3
+    }
+  },
+  "AB-06": {
+    "audio_problem_lines": {
+      "max": 0,
+      "median": 0,
+      "min": 0,
+      "n": 3
+    },
+    "audio_update_ms_mean": {
+      "max": 0.315,
+      "median": 0.304,
+      "min": 0.295,
+      "n": 3
+    },
+    "audio_update_ms_peak": {
+      "max": 8.762,
+      "median": 7.818,
+      "min": 2.011,
+      "n": 3
+    },
+    "cases": "Einzelkart",
+    "cpu_cores": {
+      "max": 1.022,
+      "median": 1.022,
+      "min": 1.017,
+      "n": 3
+    },
+    "cpu_cores_audio_threads": {
+      "max": 0.037,
+      "median": 0.035,
+      "min": 0.033,
+      "n": 3
+    },
+    "fps": {
+      "max": 114.2,
+      "median": 109.77,
+      "min": 108.36,
+      "n": 3
+    },
+    "gpu_gfx_busy_pct": {
+      "max": 47.8,
+      "median": 46.6,
+      "min": 45.6,
+      "n": 3
+    },
+    "kind": "bench",
+    "load_to_countdown_s": {
+      "max": 2.9,
+      "median": 2.75,
+      "min": 2.71,
+      "n": 3
+    },
+    "load_to_racing_s": {
+      "max": 5.87,
+      "median": 5.73,
+      "min": 5.68,
+      "n": 3
+    },
+    "loops_max": {
+      "max": 9,
+      "median": 9,
+      "min": 9,
+      "n": 3
+    },
+    "max_ms": {
+      "max": 37.72,
+      "median": 26.49,
+      "min": 21.12,
+      "n": 3
+    },
+    "median_ms": {
+      "max": 9.19,
+      "median": 8.9,
+      "min": 8.73,
+      "n": 3
+    },
+    "p95_ms": {
+      "max": 13.0,
+      "median": 12.96,
+      "min": 12.44,
+      "n": 3
+    },
+    "p99_ms": {
+      "max": 17.89,
+      "median": 15.11,
+      "min": 14.14,
+      "n": 3
+    },
+    "rec_clipped_samples": {
+      "max": 0,
+      "median": 0,
+      "min": 0,
+      "n": 3
+    },
+    "rec_peak_dbfs": {
+      "max": -7.33,
+      "median": -7.67,
+      "min": -8.08,
+      "n": 3
+    },
+    "rec_window_lufs": {
+      "max": -22.2,
+      "median": -22.2,
+      "min": -22.2,
+      "n": 3
+    },
+    "rec_window_true_peak_dbtp": {
+      "max": -7.3,
+      "median": -7.7,
+      "min": -8.0,
+      "n": 3
+    },
+    "rejected_runs": 0,
+    "rss_mib_end": {
+      "max": 382.0,
+      "median": 380.8,
+      "min": 380.6,
+      "n": 3
+    },
+    "rss_mib_max": {
+      "max": 382.1,
+      "median": 381.4,
+      "min": 381.3,
+      "n": 3
+    },
+    "title": "Iron Chorus, ONE moving kart (field parked by the lap fixture), soundtrack + SFX",
+    "valid_runs": 3,
+    "voices_managed_peak": {
+      "max": 11,
+      "median": 11,
+      "min": 11,
+      "n": 3
+    },
+    "voices_max": {
+      "max": 10,
+      "median": 10,
+      "min": 10,
+      "n": 3
+    },
+    "voices_median": {
+      "max": 8,
+      "median": 8,
+      "min": 8,
+      "n": 3
+    }
+  },
+  "AB-07": {
+    "audio_problem_lines": {
+      "max": 0,
+      "median": 0,
+      "min": 0,
+      "n": 3
+    },
+    "audio_update_ms_mean": {
+      "max": 0.521,
+      "median": 0.515,
+      "min": 0.467,
+      "n": 3
+    },
+    "audio_update_ms_peak": {
+      "max": 7.885,
+      "median": 5.748,
+      "min": 2.173,
+      "n": 3
+    },
+    "cases": "deterministische Ereignisse, Pause/Fortsetzen",
+    "cpu_cores": {
+      "max": 1.043,
+      "median": 1.041,
+      "min": 1.032,
+      "n": 3
+    },
+    "cpu_cores_audio_threads": {
+      "max": 0.052,
+      "median": 0.051,
+      "min": 0.049,
+      "n": 3
+    },
+    "fps": {
+      "max": 86.38,
+      "median": 77.2,
+      "min": 73.69,
+      "n": 3
+    },
+    "gpu_gfx_busy_pct": {
+      "max": 35.7,
+      "median": 31.8,
+      "min": 31.6,
+      "n": 3
+    },
+    "kind": "fixture",
+    "load_to_countdown_s": {
+      "max": 2.83,
+      "median": 2.78,
+      "min": 2.71,
+      "n": 3
+    },
+    "load_to_racing_s": {
+      "max": 5.75,
+      "median": 5.71,
+      "min": 5.67,
+      "n": 3
+    },
+    "loops_max": {
+      "max": 13,
+      "median": 13,
+      "min": 13,
+      "n": 3
+    },
+    "max_ms": {
+      "max": 75.48,
+      "median": 58.19,
+      "min": 32.73,
+      "n": 3
+    },
+    "median_ms": {
+      "max": 14.29,
+      "median": 12.92,
+      "min": 11.28,
+      "n": 3
+    },
+    "p95_ms": {
+      "max": 22.23,
+      "median": 21.61,
+      "min": 17.76,
+      "n": 3
+    },
+    "p99_ms": {
+      "max": 28.39,
+      "median": 26.07,
+      "min": 22.19,
+      "n": 3
+    },
+    "rec_clipped_samples": {
+      "max": 0,
+      "median": 0,
+      "min": 0,
+      "n": 3
+    },
+    "rec_peak_dbfs": {
+      "max": -7.25,
+      "median": -7.26,
+      "min": -7.37,
+      "n": 3
+    },
+    "rec_window_lufs": {
+      "max": -22.1,
+      "median": -22.2,
+      "min": -22.2,
+      "n": 3
+    },
+    "rec_window_true_peak_dbtp": {
+      "max": -7.2,
+      "median": -7.3,
+      "min": -7.4,
+      "n": 3
+    },
+    "rejected_runs": 0,
+    "rss_mib_end": {
+      "max": 392.5,
+      "median": 391.6,
+      "min": 257.3,
+      "n": 3
+    },
+    "rss_mib_max": {
+      "max": 393.5,
+      "median": 392.5,
+      "min": 391.9,
+      "n": 3
+    },
+    "title": "Audible fixture: 36 s of injected drift/landing/collision/remix/route/UI events, pause and resume (game/main/audio_probe.lua)",
+    "valid_runs": 3,
+    "voices_managed_peak": {
+      "max": 19,
+      "median": 19,
+      "min": 18,
+      "n": 3
+    },
+    "voices_max": {
+      "max": 13,
+      "median": 13,
+      "min": 13,
+      "n": 3
+    },
+    "voices_median": {
+      "max": 12,
+      "median": 12,
+      "min": 12,
+      "n": 3
+    }
+  },
+  "AB-08": {
+    "audio_problem_lines": {
+      "max": 0,
+      "median": 0,
+      "min": 0,
+      "n": 3
+    },
+    "audio_update_ms_mean": "NOT MEASURED",
+    "audio_update_ms_peak": "NOT MEASURED",
+    "cases": "Men\u00fcs, Neustart der Musik, Renn\u00fcbergang",
+    "cpu_cores": {
+      "max": 1.005,
+      "median": 1.001,
+      "min": 1.0,
+      "n": 3
+    },
+    "cpu_cores_audio_threads": {
+      "max": 0.011,
+      "median": 0.01,
+      "min": 0.009,
+      "n": 3
+    },
+    "fps": {
+      "max": 443.24,
+      "median": 435.24,
+      "min": 419.64,
+      "n": 3
+    },
+    "gpu_gfx_busy_pct": {
+      "max": 46.0,
+      "median": 44.6,
+      "min": 43.4,
+      "n": 3
+    },
+    "kind": "music-menu",
+    "load_to_countdown_s": "NOT MEASURED",
+    "load_to_racing_s": "NOT MEASURED",
+    "loops_max": "NOT MEASURED",
+    "max_ms": {
+      "max": 11.82,
+      "median": 8.2,
+      "min": 7.75,
+      "n": 3
+    },
+    "median_ms": {
+      "max": 2.12,
+      "median": 2.07,
+      "min": 2.04,
+      "n": 3
+    },
+    "p95_ms": {
+      "max": 3.78,
+      "median": 3.49,
+      "min": 3.35,
+      "n": 3
+    },
+    "p99_ms": {
+      "max": 4.55,
+      "median": 4.31,
+      "min": 4.26,
+      "n": 3
+    },
+    "rec_clipped_samples": {
+      "max": 0,
+      "median": 0,
+      "min": 0,
+      "n": 3
+    },
+    "rec_peak_dbfs": {
+      "max": -9.32,
+      "median": -9.32,
+      "min": -9.32,
+      "n": 3
+    },
+    "rec_window_lufs": {
+      "max": -26.6,
+      "median": -26.6,
+      "min": -26.7,
+      "n": 3
+    },
+    "rec_window_true_peak_dbtp": {
+      "max": -9.3,
+      "median": -9.3,
+      "min": -9.3,
+      "n": 3
+    },
+    "rejected_runs": 0,
+    "rss_mib_end": {
+      "max": 145.0,
+      "median": 144.1,
+      "min": 143.8,
+      "n": 3
+    },
+    "rss_mib_max": {
+      "max": 145.5,
+      "median": 144.6,
+      "min": 144.3,
+      "n": 3
+    },
+    "title": "Menu soundtrack: track select, preview, race transition, music restart, pause/resume (game/app/music_menu_probe.lua)",
+    "valid_runs": 3,
+    "voices_managed_peak": "NOT MEASURED",
+    "voices_max": "NOT MEASURED",
+    "voices_median": "NOT MEASURED"
+  }
+}

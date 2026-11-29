@@ -1,0 +1,96 @@
+{
+  "archive": {
+    "arcd_sha256": "2dbc5e449c8567a3afeadf97eaa164f8f6646a9232fcba1a9a593637d4993271",
+    "dmanifest_sha256": "589edb9d86102e394e1a56b81373f5ed1f73d4270f48522813c5ed35f0d7cbce",
+    "mtime": "2026-11-19T06:05:49",
+    "projectc_sha256": "75f17945540a38067cc4c47f0e0d334efd9dd965e4674fd5f38549cdfdf34d84"
+  },
+  "branch": "sprint3-particle-fx-living-tracks",
+  "commit": "230e8d5017400faf81a29f957e99b9cb74369d7b",
+  "cpu": {
+    "energy_performance_preference": "power",
+    "scaling_governor": "powersave",
+    "scaling_max_freq": "2000000"
+  },
+  "default_gl_renderer": [
+    "Device: AMD Radeon 890M Graphics (radeonsi, strix1, ACO, DRM 3.64, 7.3.4-200.fc44.x86_64) (0x150e)",
+    "    Version: 26.2.7",
+    "    Accelerated: yes"
+  ],
+  "defold": {
+    "bob_sha256": "f47e0d21fee84c3c1f56adfe5feb1c328f83df9e4fe26f2616a5392b9b710b45",
+    "sha1": "ee283d4dad9fa451dd6399d83602e1dc25133681",
+    "version": "1.14.1"
+  },
+  "engine": {
+    "mtime": "2026-11-19T06:06:27",
+    "path": "build/engines/debug/combined/x86_64-linux/dmengine",
+    "sha256": "8860ed5b44795e03dffa1ad6705e2b1cf26c7910b68369b30b317191233803c6"
+  },
+  "game_project_matches_head": true,
+  "game_project_sha256": "ce8129984f02d4da6fa7926b4be492596cfdf477d59c45fa14be8f373bcf56ce",
+  "game_project_values": {
+    "collection.max_instances": "4096",
+    "collection_proxy.max_count": "12",
+    "display.fullscreen": "1",
+    "display.height": "720",
+    "display.samples": "0",
+    "display.swap_interval": "1",
+    "display.vsync": "1",
+    "display.width": "1280",
+    "engine.fixed_update_frequency": "60",
+    "factory.max_count": "256",
+    "light.max_count": "8",
+    "model.max_count": "400",
+    "particle_fx.max_count": "256",
+    "particle_fx.max_emitter_count": "not set (engine default 64)",
+    "particle_fx.max_particle_count": "4096",
+    "physics.max_collision_object_count": "1600",
+    "resource.max_resources": "8192",
+    "sound.max_component_count": "192",
+    "sound.max_sound_instances": "48"
+  },
+  "gpus_lspci": [
+    "c1:00.0 VGA compatible controller: NVIDIA Corporation GB206M [GeForce RTX 5070 Max-Q / Mobile] (rev a1)",
+    "c2:00.0 Display controller: Advanced Micro Devices, Inc. [AMD/ATI] Strix [Radeon 880M / 890M] (rev c1)"
+  ],
+  "host": {
+    "build": "unknown",
+    "engine_sha": "unknown",
+    "engine_version": "unknown",
+    "gpu": "NOT MEASURED (not in the engine log)",
+    "graphics_backend": "unknown",
+    "kernel": "7.3.4-200.fc44.x86_64",
+    "machine": "x86_64",
+    "os": "Fedora Linux 44 (KDE Plasma Desktop Edition)"
+  },
+  "notes": [
+    "vsync/frame limit of the perf scenarios: set OFF by tools/render_audit/benchmark.py (display.vsync=0, racing.vsync=0, racing.frame_limit=0)",
+    "quality tier HIGH, dynamic resolution OFF (benchmark.py defaults); stills run with the player profile defaults of racing.preferences=dev-baseline"
+  ],
+  "session": {
+    "machine_state": {
+      "IdleHint": "no",
+      "LockedHint": "no",
+      "greeter_running": false,
+      "load1": 1.27,
+      "screen_ok": true
+    },
+    "type": "wayland"
+  },
+  "stamp": "20261119T051216Z",
+  "subject": "Sprint 3 AP-03: baseline runner for stills, profiler frames, load time and frame times",
+  "tracked_changes": [],
+  "vulkan_devices": [
+    "apiVersion         = 1.4.354",
+    "\tdeviceName         = AMD Radeon 890M Graphics (RADV STRIX1)",
+    "\tdriverInfo         = Mesa 26.2.7",
+    "\tapiVersion         = 1.4.357",
+    "\tdeviceName         = NVIDIA GeForce RTX 5070 Laptop GPU",
+    "\tdriverInfo         = 620.70.06",
+    "\tapiVersion         = 1.4.354",
+    "\tdeviceName         = llvmpipe (LLVM 22.1.8, 256 bits)",
+    "\tdriverInfo         = Mesa 26.2.7 (LLVM 22.1.8)"
+  ],
+  "working_tree_clean": true
+}

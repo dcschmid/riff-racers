@@ -1,0 +1,1290 @@
+{
+ "note": "S4-20: one complete stop of the PLAYER in the real engine (tools/audio_pipeline/pit_stop_run.py, racing.qa_scenario=pitstop with the request of game/main/contact_probe.lua mode pit): the states of the stop with their race clock (the QA trace), every sound the audio made (AUDIO_PIT: marker, sound, level, pan, service fraction, duration) and the counters",
+ "engine": "Defold 1.14.1 debug, iron_chorus, headliner, seed 731, no weather",
+ "duration_s": 3.4,
+ "timeline": [
+  {
+   "time": 0,
+   "event": "fixture_initial_pose"
+  },
+  {
+   "time": 0.02,
+   "event": "RACING"
+  },
+  {
+   "time": 0.53,
+   "event": "PIT_ENTRY"
+  },
+  {
+   "time": 2.47,
+   "event": "PIT_SPEED_LIMITED"
+  },
+  {
+   "time": 2.48,
+   "event": "PIT_APPROACH"
+  },
+  {
+   "time": 10.68,
+   "event": "PIT_STOPPED"
+  },
+  {
+   "time": 10.7,
+   "event": "PIT_SERVICING"
+  },
+  {
+   "time": 13.22,
+   "event": "tyres_fitted"
+  },
+  {
+   "time": 14.6,
+   "event": "PIT_RELEASE"
+  },
+  {
+   "time": 16.1,
+   "event": "PIT_EXIT"
+  },
+  {
+   "time": 24.75,
+   "event": "PIT_MERGE"
+  },
+  {
+   "time": 24.87,
+   "event": "RACING"
+  }
+ ],
+ "cues": [
+  {
+   "t": 11.183,
+   "marker": "tool_on_1",
+   "sound": "pit_wrench",
+   "gain": 0.75,
+   "pan": 0.0,
+   "service": 0.1422,
+   "state": "PIT_SERVICING",
+   "duration": 3.4,
+   "granted": true
+  },
+  {
+   "t": 11.667,
+   "marker": "wheels_off",
+   "sound": "pit_wheel_off",
+   "gain": 0.75,
+   "pan": 0.0,
+   "service": 0.2844,
+   "state": "PIT_SERVICING",
+   "duration": 3.4,
+   "granted": true
+  },
+  {
+   "t": 12.4,
+   "marker": "old_down",
+   "sound": "pit_wheel_laydown",
+   "gain": 0.75,
+   "pan": 0.0,
+   "service": 0.5002,
+   "state": "PIT_SERVICING",
+   "duration": 3.4,
+   "granted": true
+  },
+  {
+   "t": 12.617,
+   "marker": "new_at_hub",
+   "sound": "pit_wheel_fit",
+   "gain": 0.75,
+   "pan": 0.0,
+   "service": 0.564,
+   "state": "PIT_SERVICING",
+   "duration": 3.4,
+   "granted": true
+  },
+  {
+   "t": 13.217,
+   "marker": "new_seated",
+   "sound": "pit_mount",
+   "gain": 0.75,
+   "pan": 0.0,
+   "service": 0.7405,
+   "state": "PIT_SERVICING",
+   "duration": 3.4,
+   "granted": true
+  },
+  {
+   "t": 13.283,
+   "marker": "tool_on_2",
+   "sound": "pit_wrench",
+   "gain": 0.75,
+   "pan": 0.0,
+   "service": 0.7601,
+   "state": "PIT_SERVICING",
+   "duration": 3.4,
+   "granted": true
+  }
+ ],
+ "requests": [
+  {
+   "t": 0.533,
+   "marker": "request",
+   "sound": "confirm",
+   "gain": 0.6
+  }
+ ],
+ "states": [
+  "PIT_REQUESTED",
+  "PIT_ENTRY",
+  "PIT_SPEED_LIMITED",
+  "PIT_APPROACH",
+  "PIT_STOPPED",
+  "PIT_SERVICING",
+  "PIT_RELEASE",
+  "PIT_EXIT",
+  "PIT_MERGE",
+  "RACING"
+ ],
+ "counts": {
+  "services": 1,
+  "cues": 6,
+  "heard": 6,
+  "refused": 0,
+  "masked": 0,
+  "taken": 0,
+  "late": 0,
+  "unseen": 0,
+  "far": 0,
+  "requests": 1,
+  "cancels": 0,
+  "picks": 0
+ },
+ "ai_crew": {
+  "note": "S4-20: the crew of ANOTHER racer in the real engine (racing.qa_scenario=pit_queue: kart 3 is serviced in the last bay; the player is put 7 m beside the bay by game/main/contact_probe.lua mode crew): every sound of that service, heard from 7 m; the level is the loudness these crews always had (linear to zero at 32 m, times 0.45), only the pan is new",
+  "duration_s": 4.0,
+  "distance_m": 7.0,
+  "cues": [
+   {
+    "t": 0.567,
+    "kart": 3,
+    "marker": "tool_on_1",
+    "sound": "pit_wrench",
+    "gain": 0.352,
+    "pan": 0.88,
+    "service": 0.1417,
+    "state": "PIT_SERVICING",
+    "duration": 4.0,
+    "granted": true
+   },
+   {
+    "t": 1.133,
+    "kart": 3,
+    "marker": "wheels_off",
+    "sound": "pit_wheel_off",
+    "gain": 0.352,
+    "pan": 0.88,
+    "service": 0.2833,
+    "state": "PIT_SERVICING",
+    "duration": 4.0,
+    "granted": true
+   },
+   {
+    "t": 2.0,
+    "kart": 3,
+    "marker": "old_down",
+    "sound": "pit_wheel_laydown",
+    "gain": 0.352,
+    "pan": 0.88,
+    "service": 0.5,
+    "state": "PIT_SERVICING",
+    "duration": 4.0,
+    "granted": true
+   },
+   {
+    "t": 2.25,
+    "kart": 3,
+    "marker": "new_at_hub",
+    "sound": "pit_wheel_fit",
+    "gain": 0.352,
+    "pan": 0.88,
+    "service": 0.5625,
+    "state": "PIT_SERVICING",
+    "duration": 4.0,
+    "granted": true
+   },
+   {
+    "t": 2.967,
+    "kart": 3,
+    "marker": "new_seated",
+    "sound": "pit_mount",
+    "gain": 0.352,
+    "pan": 0.88,
+    "service": 0.7417,
+    "state": "PIT_SERVICING",
+    "duration": 4.0,
+    "granted": true
+   },
+   {
+    "t": 3.05,
+    "kart": 3,
+    "marker": "tool_on_2",
+    "sound": "pit_wrench",
+    "gain": 0.352,
+    "pan": 0.88,
+    "service": 0.7625,
+    "state": "PIT_SERVICING",
+    "duration": 4.0,
+    "granted": true
+   }
+  ],
+  "counts": {
+   "services": 1,
+   "cues": 6,
+   "heard": 6,
+   "refused": 0,
+   "masked": 0,
+   "taken": 0,
+   "late": 0,
+   "unseen": 0,
+   "far": 0,
+   "requests": 0,
+   "cancels": 0,
+   "picks": 0
+  }
+ },
+ "staged": {
+  "note": "S4-20: services STAGED in the real engine the way the QA fixture pit_queue stages one (a kart in PIT_SERVICING in a bay; the real manager, the real crew and the audio run it): crews = four racers in four bays at once, the player 8 m beside the first (the picture shows the nearest two); coop_near / coop_far = a real co-op race, the SECOND human serviced in the last bay, the first human 12 m / 179 m away | 2026-11-25 (S4-E5, A-18): coop_near and coop_far re-recorded on the archive with pit_service.lua measuring the distance from the kart of EVERY camera: the second human is heard at 179 m too (before: 0 sounds, 6 marks unseen).",
+  "crews": {
+   "distances_to_the_player_m": {
+    "3": 8.0,
+    "4": 12.8,
+    "5": 21.5,
+    "6": 31.0
+   },
+   "cues": [
+    {
+     "t": 0.867,
+     "kart": 3,
+     "marker": "tool_on_1",
+     "sound": "pit_wrench",
+     "gain": 0.337,
+     "pan": 1.0,
+     "service": 0.1417,
+     "state": "PIT_SERVICING",
+     "duration": 4.0
+    },
+    {
+     "t": 0.867,
+     "kart": 4,
+     "marker": "tool_on_1",
+     "sound": "pit_wrench",
+     "gain": 0.27,
+     "pan": 0.62,
+     "service": 0.1417,
+     "state": "PIT_SERVICING",
+     "duration": 4.0
+    },
+    {
+     "t": 1.433,
+     "kart": 3,
+     "marker": "wheels_off",
+     "sound": "pit_wheel_off",
+     "gain": 0.337,
+     "pan": 1.0,
+     "service": 0.2833,
+     "state": "PIT_SERVICING",
+     "duration": 4.0
+    },
+    {
+     "t": 1.433,
+     "kart": 4,
+     "marker": "wheels_off",
+     "sound": "pit_wheel_off",
+     "gain": 0.27,
+     "pan": 0.62,
+     "service": 0.2833,
+     "state": "PIT_SERVICING",
+     "duration": 4.0
+    },
+    {
+     "t": 2.3,
+     "kart": 3,
+     "marker": "old_down",
+     "sound": "pit_wheel_laydown",
+     "gain": 0.337,
+     "pan": 1.0,
+     "service": 0.5,
+     "state": "PIT_SERVICING",
+     "duration": 4.0
+    },
+    {
+     "t": 2.3,
+     "kart": 4,
+     "marker": "old_down",
+     "sound": "pit_wheel_laydown",
+     "gain": 0.27,
+     "pan": 0.62,
+     "service": 0.5,
+     "state": "PIT_SERVICING",
+     "duration": 4.0
+    },
+    {
+     "t": 2.55,
+     "kart": 3,
+     "marker": "new_at_hub",
+     "sound": "pit_wheel_fit",
+     "gain": 0.337,
+     "pan": 1.0,
+     "service": 0.5625,
+     "state": "PIT_SERVICING",
+     "duration": 4.0
+    },
+    {
+     "t": 2.55,
+     "kart": 4,
+     "marker": "new_at_hub",
+     "sound": "pit_wheel_fit",
+     "gain": 0.27,
+     "pan": 0.62,
+     "service": 0.5625,
+     "state": "PIT_SERVICING",
+     "duration": 4.0
+    },
+    {
+     "t": 3.267,
+     "kart": 3,
+     "marker": "new_seated",
+     "sound": "pit_mount",
+     "gain": 0.337,
+     "pan": 1.0,
+     "service": 0.7417,
+     "state": "PIT_SERVICING",
+     "duration": 4.0
+    },
+    {
+     "t": 3.267,
+     "kart": 4,
+     "marker": "new_seated",
+     "sound": "pit_mount",
+     "gain": 0.27,
+     "pan": 0.62,
+     "service": 0.7417,
+     "state": "PIT_SERVICING",
+     "duration": 4.0
+    },
+    {
+     "t": 3.35,
+     "kart": 3,
+     "marker": "tool_on_2",
+     "sound": "pit_wrench",
+     "gain": 0.337,
+     "pan": 1.0,
+     "service": 0.7625,
+     "state": "PIT_SERVICING",
+     "duration": 4.0
+    },
+    {
+     "t": 3.35,
+     "kart": 4,
+     "marker": "tool_on_2",
+     "sound": "pit_wrench",
+     "gain": 0.27,
+     "pan": 0.62,
+     "service": 0.7625,
+     "state": "PIT_SERVICING",
+     "duration": 4.0
+    }
+   ],
+   "requests": [],
+   "counts": {
+    "services": 4,
+    "cues": 12,
+    "late": 0,
+    "unseen": 12,
+    "far": 0,
+    "requests": 0,
+    "cancels": 0,
+    "picks": 0
+   },
+   "errors": 0
+  },
+  "coop_near": {
+   "distances_to_the_player_m": {
+    "2": 12.0
+   },
+   "cues": [
+    {
+     "t": 0.867,
+     "kart": 2,
+     "marker": "tool_on_1",
+     "sound": "pit_wrench",
+     "gain": 0.75,
+     "pan": 0.0,
+     "service": 0.1417,
+     "state": "PIT_SERVICING",
+     "duration": 4.0
+    },
+    {
+     "t": 1.433,
+     "kart": 2,
+     "marker": "wheels_off",
+     "sound": "pit_wheel_off",
+     "gain": 0.75,
+     "pan": 0.0,
+     "service": 0.2833,
+     "state": "PIT_SERVICING",
+     "duration": 4.0
+    },
+    {
+     "t": 2.3,
+     "kart": 2,
+     "marker": "old_down",
+     "sound": "pit_wheel_laydown",
+     "gain": 0.75,
+     "pan": 0.0,
+     "service": 0.5,
+     "state": "PIT_SERVICING",
+     "duration": 4.0
+    },
+    {
+     "t": 2.55,
+     "kart": 2,
+     "marker": "new_at_hub",
+     "sound": "pit_wheel_fit",
+     "gain": 0.75,
+     "pan": 0.0,
+     "service": 0.5625,
+     "state": "PIT_SERVICING",
+     "duration": 4.0
+    },
+    {
+     "t": 3.267,
+     "kart": 2,
+     "marker": "new_seated",
+     "sound": "pit_mount",
+     "gain": 0.75,
+     "pan": 0.0,
+     "service": 0.7417,
+     "state": "PIT_SERVICING",
+     "duration": 4.0
+    },
+    {
+     "t": 3.35,
+     "kart": 2,
+     "marker": "tool_on_2",
+     "sound": "pit_wrench",
+     "gain": 0.75,
+     "pan": 0.0,
+     "service": 0.7625,
+     "state": "PIT_SERVICING",
+     "duration": 4.0
+    }
+   ],
+   "requests": [
+    {
+     "t": 0.317,
+     "kart": 2,
+     "marker": "request",
+     "sound": "confirm",
+     "gain": 0.6
+    }
+   ],
+   "counts": {
+    "services": 1,
+    "cues": 6,
+    "late": 0,
+    "unseen": 0,
+    "far": 0,
+    "requests": 1,
+    "cancels": 0,
+    "picks": 0
+   },
+   "errors": 0,
+   "limiter": {
+    "edges": [],
+    "counts": {
+     "on": 0,
+     "off": 0,
+     "silent": 0,
+     "refused": 0,
+     "joined": 1
+    }
+   }
+  },
+  "coop_far": {
+   "distances_to_the_player_m": {
+    "2": 179.0
+   },
+   "cues": [
+    {
+     "t": 0.867,
+     "kart": 2,
+     "marker": "tool_on_1",
+     "sound": "pit_wrench",
+     "gain": 0.75,
+     "pan": 0.0,
+     "service": 0.1417,
+     "state": "PIT_SERVICING",
+     "duration": 4.0
+    },
+    {
+     "t": 1.433,
+     "kart": 2,
+     "marker": "wheels_off",
+     "sound": "pit_wheel_off",
+     "gain": 0.75,
+     "pan": 0.0,
+     "service": 0.2833,
+     "state": "PIT_SERVICING",
+     "duration": 4.0
+    },
+    {
+     "t": 2.3,
+     "kart": 2,
+     "marker": "old_down",
+     "sound": "pit_wheel_laydown",
+     "gain": 0.75,
+     "pan": 0.0,
+     "service": 0.5,
+     "state": "PIT_SERVICING",
+     "duration": 4.0
+    },
+    {
+     "t": 2.55,
+     "kart": 2,
+     "marker": "new_at_hub",
+     "sound": "pit_wheel_fit",
+     "gain": 0.75,
+     "pan": 0.0,
+     "service": 0.5625,
+     "state": "PIT_SERVICING",
+     "duration": 4.0
+    },
+    {
+     "t": 3.267,
+     "kart": 2,
+     "marker": "new_seated",
+     "sound": "pit_mount",
+     "gain": 0.75,
+     "pan": 0.0,
+     "service": 0.7417,
+     "state": "PIT_SERVICING",
+     "duration": 4.0
+    },
+    {
+     "t": 3.35,
+     "kart": 2,
+     "marker": "tool_on_2",
+     "sound": "pit_wrench",
+     "gain": 0.75,
+     "pan": 0.0,
+     "service": 0.7625,
+     "state": "PIT_SERVICING",
+     "duration": 4.0
+    }
+   ],
+   "requests": [
+    {
+     "t": 0.317,
+     "kart": 2,
+     "marker": "request",
+     "sound": "confirm",
+     "gain": 0.6
+    }
+   ],
+   "counts": {
+    "services": 1,
+    "cues": 6,
+    "late": 0,
+    "unseen": 0,
+    "far": 0,
+    "requests": 1,
+    "cancels": 0,
+    "picks": 0
+   },
+   "errors": 0,
+   "limiter": {
+    "edges": [],
+    "counts": {
+     "on": 0,
+     "off": 0,
+     "silent": 0,
+     "refused": 0,
+     "joined": 1
+    }
+   }
+  }
+ },
+ "natural": {
+  "note": "S4-20: three natural races of the real engine (game/main/contact_probe.lua mode race: nothing scripted, the player driven by the AI, headliner, seed 731): the audio counters and the number of RIFF_PIT state lines. No AI driver made a stop in any of them: a natural AI stop is RARE in these races and is NOT MEASURED (the stops of the fixtures are staged)",
+  "runs": [
+   {
+    "track": "iron_chorus",
+    "weather": "off",
+    "race_seconds": 541.5,
+    "riff_pit_lines": 0,
+    "services": 0
+   },
+   {
+    "track": "razorline_riot",
+    "weather": "off",
+    "race_seconds": 504.5,
+    "riff_pit_lines": 0,
+    "services": 0
+   },
+   {
+    "track": "razorline_riot",
+    "weather": "rain_front (road wetness 0.85)",
+    "race_seconds": 504.2,
+    "riff_pit_lines": 0,
+    "services": 0
+   },
+   {
+    "track": "razorline_riot",
+    "weather": "off",
+    "foundation_laps": 12,
+    "race_seconds": 550.35,
+    "riff_pit_lines": 0,
+    "services": 0,
+    "note": "stopped by the runner at 550 s of a 12-lap race (about 930 s): the engine ran at 0.42x real time"
+   }
+  ],
+  "fixture_ai_pitstop": {
+   "note": "the QA fixture ai_pitstop (kart 2 placed 3 nodes before the lane at completed lap 5, the seed-731 strategy \"due a stop\") in the same probe setup, autoplay on and off: no stop in 75 s and in 200 s (0 RIFF_PIT lines); a natural AI stop is NOT MEASURED",
+   "seconds": [
+    75,
+    200
+   ],
+   "riff_pit_lines": 0
+  }
+ },
+ "sync": {
+  "note": "S4-21: the sound against the picture, frame by frame, from three engine runs (tools/audio_pipeline/pit_sync.py: AUDIO_PIT = the fixed step that played a sound, PIT_SYNC = every rendered frame of the service with the positions of the crew objects and the clip cursor). lag_frames = how many frames of 1/60 s after the sound the picture reaches the same fraction of the service",
+  "tolerance_frames": 3,
+  "pit": {
+   "kart": 1,
+   "services": [
+    {
+     "service": 1,
+     "rows": 331,
+     "frames_per_row": 0.71,
+     "max_deviation_m": 0.0,
+     "sounds": [
+      {
+       "marker": "tool_on_1",
+       "sound": "pit_wrench",
+       "sound_t": 11.183,
+       "picture_t": 11.1833,
+       "lag_frames": 0.0,
+       "service_at_sound": 0.1422,
+       "service_at_picture": 0.1422,
+       "granted": true
+      },
+      {
+       "marker": "wheels_off",
+       "sound": "pit_wheel_off",
+       "sound_t": 11.667,
+       "picture_t": 11.6667,
+       "lag_frames": -0.0,
+       "service_at_sound": 0.2844,
+       "service_at_picture": 0.2844,
+       "granted": true
+      },
+      {
+       "marker": "old_down",
+       "sound": "pit_wheel_laydown",
+       "sound_t": 12.4,
+       "picture_t": 12.4167,
+       "lag_frames": 1.0,
+       "service_at_sound": 0.5002,
+       "service_at_picture": 0.5051,
+       "granted": true
+      },
+      {
+       "marker": "new_at_hub",
+       "sound": "pit_wheel_fit",
+       "sound_t": 12.617,
+       "picture_t": 12.6167,
+       "lag_frames": -0.0,
+       "service_at_sound": 0.564,
+       "service_at_picture": 0.564,
+       "granted": true
+      },
+      {
+       "marker": "new_seated",
+       "sound": "pit_mount",
+       "sound_t": 13.217,
+       "picture_t": 13.2167,
+       "lag_frames": -0.0,
+       "service_at_sound": 0.7405,
+       "service_at_picture": 0.7405,
+       "granted": true
+      },
+      {
+       "marker": "tool_on_2",
+       "sound": "pit_wrench",
+       "sound_t": 13.283,
+       "picture_t": 13.2833,
+       "lag_frames": 0.0,
+       "service_at_sound": 0.7601,
+       "service_at_picture": 0.7601,
+       "granted": true
+      }
+     ]
+    }
+   ]
+  },
+  "crew": {
+   "kart": 3,
+   "services": [
+    {
+     "service": 1,
+     "rows": 436,
+     "frames_per_row": 0.85,
+     "max_deviation_m": 0.0,
+     "sounds": [
+      {
+       "marker": "tool_on_1",
+       "sound": "pit_wrench",
+       "sound_t": 0.567,
+       "picture_t": 0.5667,
+       "lag_frames": -0.0,
+       "service_at_sound": 0.1417,
+       "service_at_picture": 0.1417,
+       "granted": true
+      },
+      {
+       "marker": "wheels_off",
+       "sound": "pit_wheel_off",
+       "sound_t": 1.133,
+       "picture_t": 1.1333,
+       "lag_frames": 0.0,
+       "service_at_sound": 0.2833,
+       "service_at_picture": 0.2833,
+       "granted": true
+      },
+      {
+       "marker": "old_down",
+       "sound": "pit_wheel_laydown",
+       "sound_t": 2.0,
+       "picture_t": 2.0,
+       "lag_frames": 0.0,
+       "service_at_sound": 0.5,
+       "service_at_picture": 0.5,
+       "granted": true
+      },
+      {
+       "marker": "new_at_hub",
+       "sound": "pit_wheel_fit",
+       "sound_t": 2.25,
+       "picture_t": 2.25,
+       "lag_frames": 0.0,
+       "service_at_sound": 0.5625,
+       "service_at_picture": 0.5625,
+       "granted": true
+      },
+      {
+       "marker": "new_seated",
+       "sound": "pit_mount",
+       "sound_t": 2.967,
+       "picture_t": 2.9667,
+       "lag_frames": -0.0,
+       "service_at_sound": 0.7417,
+       "service_at_picture": 0.7417,
+       "granted": true
+      },
+      {
+       "marker": "tool_on_2",
+       "sound": "pit_wrench",
+       "sound_t": 3.05,
+       "picture_t": 3.05,
+       "lag_frames": 0.0,
+       "service_at_sound": 0.7625,
+       "service_at_picture": 0.7625,
+       "granted": true
+      }
+     ]
+    }
+   ]
+  },
+  "stops": {
+   "kart": 3,
+   "services": [
+    {
+     "service": 1,
+     "rows": 191,
+     "frames_per_row": 0.85,
+     "max_deviation_m": 0.0,
+     "sounds": [
+      {
+       "marker": "tool_on_1",
+       "sound": "pit_wrench",
+       "sound_t": 0.617,
+       "picture_t": 0.6167,
+       "lag_frames": -0.0,
+       "service_at_sound": 0.1439,
+       "service_at_picture": 0.1439,
+       "granted": true
+      },
+      {
+       "marker": "wheels_off",
+       "sound": "pit_wheel_off",
+       "sound_t": 0.917,
+       "picture_t": 0.9167,
+       "lag_frames": -0.0,
+       "service_at_sound": 0.2803,
+       "service_at_picture": 0.2803,
+       "granted": true
+      },
+      {
+       "marker": "old_down",
+       "sound": "pit_wheel_laydown",
+       "sound_t": 1.4,
+       "picture_t": 1.4167,
+       "lag_frames": 1.0,
+       "service_at_sound": 0.5,
+       "service_at_picture": 0.5076,
+       "granted": true
+      },
+      {
+       "marker": "new_at_hub",
+       "sound": "pit_wheel_fit",
+       "sound_t": 1.533,
+       "picture_t": 1.5333,
+       "lag_frames": 0.0,
+       "service_at_sound": 0.5606,
+       "service_at_picture": 0.5606,
+       "granted": true
+      },
+      {
+       "marker": "new_seated",
+       "sound": "pit_mount",
+       "sound_t": 1.933,
+       "picture_t": 1.9333,
+       "lag_frames": 0.0,
+       "service_at_sound": 0.7424,
+       "service_at_picture": 0.7424,
+       "granted": true
+      },
+      {
+       "marker": "tool_on_2",
+       "sound": "pit_wrench",
+       "sound_t": 1.983,
+       "picture_t": 1.9833,
+       "lag_frames": 0.0,
+       "service_at_sound": 0.7652,
+       "service_at_picture": 0.7652,
+       "granted": true
+      }
+     ]
+    },
+    {
+     "service": 2,
+     "rows": 250,
+     "frames_per_row": 0.84,
+     "max_deviation_m": 0.0,
+     "sounds": [
+      {
+       "marker": "tool_on_1",
+       "sound": "pit_wrench",
+       "sound_t": 5.733,
+       "picture_t": 5.7333,
+       "lag_frames": 0.0,
+       "service_at_sound": 0.1444,
+       "service_at_picture": 0.1444,
+       "granted": true
+      },
+      {
+       "marker": "wheels_off",
+       "sound": "pit_wheel_off",
+       "sound_t": 6.15,
+       "picture_t": 6.15,
+       "lag_frames": 0.0,
+       "service_at_sound": 0.2833,
+       "service_at_picture": 0.2833,
+       "granted": true
+      },
+      {
+       "marker": "old_down",
+       "sound": "pit_wheel_laydown",
+       "sound_t": 6.8,
+       "picture_t": 6.8,
+       "lag_frames": 0.0,
+       "service_at_sound": 0.5,
+       "service_at_picture": 0.5,
+       "granted": true
+      },
+      {
+       "marker": "new_at_hub",
+       "sound": "pit_wheel_fit",
+       "sound_t": 6.983,
+       "picture_t": 6.9833,
+       "lag_frames": 0.0,
+       "service_at_sound": 0.5611,
+       "service_at_picture": 0.5611,
+       "granted": true
+      },
+      {
+       "marker": "new_seated",
+       "sound": "pit_mount",
+       "sound_t": 7.533,
+       "picture_t": 7.5333,
+       "lag_frames": 0.0,
+       "service_at_sound": 0.7444,
+       "service_at_picture": 0.7444,
+       "granted": true
+      },
+      {
+       "marker": "tool_on_2",
+       "sound": "pit_wrench",
+       "sound_t": 7.583,
+       "picture_t": 7.5833,
+       "lag_frames": 0.0,
+       "service_at_sound": 0.7611,
+       "service_at_picture": 0.7611,
+       "granted": true
+      }
+     ]
+    },
+    {
+     "service": 3,
+     "rows": 269,
+     "frames_per_row": 0.69,
+     "max_deviation_m": 0.0,
+     "sounds": [
+      {
+       "marker": "tool_on_1",
+       "sound": "pit_wrench",
+       "sound_t": 11.45,
+       "picture_t": 11.45,
+       "lag_frames": 0.0,
+       "service_at_sound": 0.141,
+       "service_at_picture": 0.141,
+       "granted": true
+      },
+      {
+       "marker": "wheels_off",
+       "sound": "pit_wheel_off",
+       "sound_t": 11.817,
+       "picture_t": 11.8167,
+       "lag_frames": -0.0,
+       "service_at_sound": 0.2821,
+       "service_at_picture": 0.2821,
+       "granted": true
+      },
+      {
+       "marker": "old_down",
+       "sound": "pit_wheel_laydown",
+       "sound_t": 12.383,
+       "picture_t": 12.3833,
+       "lag_frames": 0.0,
+       "service_at_sound": 0.5,
+       "service_at_picture": 0.5,
+       "granted": true
+      },
+      {
+       "marker": "new_at_hub",
+       "sound": "pit_wheel_fit",
+       "sound_t": 12.55,
+       "picture_t": 12.55,
+       "lag_frames": 0.0,
+       "service_at_sound": 0.5641,
+       "service_at_picture": 0.5641,
+       "granted": true
+      },
+      {
+       "marker": "new_seated",
+       "sound": "pit_mount",
+       "sound_t": 13.017,
+       "picture_t": 13.0167,
+       "lag_frames": -0.0,
+       "service_at_sound": 0.7436,
+       "service_at_picture": 0.7436,
+       "granted": true
+      },
+      {
+       "marker": "tool_on_2",
+       "sound": "pit_wrench",
+       "sound_t": 13.067,
+       "picture_t": 13.0667,
+       "lag_frames": -0.0,
+       "service_at_sound": 0.7628,
+       "service_at_picture": 0.7628,
+       "granted": true
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "stops": {
+  "note": "S4-21: kart 3 is serviced three times in a row in the same bay (2.2 s, 3.0 s, 2.6 s), the player 8 m beside it; the counters after each stop",
+  "lines": [
+   "CONTACT_PROBE t=0.30 STOP 1 of 3 begins (duration 2.2 s); the player stands 8 m beside the bay",
+   "CONTACT_PROBE t=5.30 STOP 1 of 3 is over: services=1 cues=6 heard=6 refused=0 masked=0 taken=0 late=0 unseen=0 far=0; music=true duck=1.000 ducks=[]; pit voices 0",
+   "CONTACT_PROBE t=5.30 STOP 2 of 3 begins (duration 3.0 s)",
+   "CONTACT_PROBE t=11.08 STOP 2 of 3 is over: services=2 cues=12 heard=12 refused=0 masked=0 taken=0 late=0 unseen=0 far=0; music=true duck=1.000 ducks=[]; pit voices 0",
+   "CONTACT_PROBE t=11.08 STOP 3 of 3 begins (duration 2.6 s)",
+   "CONTACT_PROBE t=16.47 STOP 3 of 3 is over: services=3 cues=18 heard=18 refused=0 masked=0 taken=0 late=0 unseen=0 far=0; music=true duck=1.000 ducks=[]; pit voices 0"
+  ]
+ },
+ "abort": {
+  "note": "S4-21: the PLAYER's kart is serviced (4.0 s); the race is paused at service 0.30 (shell pause + the audio session's pause), resumed after 2 s, and restarted by the shell's own retry at service 0.55; ABORT_CHECK is 1.5 s into the next race",
+  "lines": [
+   "CONTACT_PROBE t=0.30 ABORT the player's kart is serviced in the last bay (duration 4.0 s); pause at 0.30, abort at 0.55",
+   "CONTACT_PROBE t=1.50 PAUSE at service 0.300; services=1 cues=2 heard=2 refused=0 masked=0 taken=0 late=0 unseen=0 far=0; music=true duck=0.708 ducks=[pit_service]; pit voices 1",
+   "CONTACT_PROBE t=1.50 RESUME after 2 s: service 0.300 (was 0.300), services=1 cues=2 heard=2 refused=0 masked=0 taken=0 late=0 unseen=0 far=0, music=true duck=0.708 ducks=[pit_service], pit voices 1",
+   "CONTACT_PROBE t=2.50 ABORT in the middle of the service (0.550): services=1 cues=3 heard=3 refused=0 masked=0 taken=0 late=0 unseen=0 far=0; music=true duck=0.708 ducks=[pit_service]; pit voices 1; the shell's retry follows",
+   "CONTACT_PROBE ABORT_CHECK 1.5 s into the next race: new session=true; kart 1 pit state RACING; services=0 cues=0 heard=0 refused=0 masked=0 taken=0 late=0 unseen=0 far=0; music=true duck=1.000 ducks=[]; pit voices 0"
+  ]
+ },
+ "music": {
+  "note": "S4-21: the existing native probe of S4-01 (tools/audio_pipeline/baseline.py AB-10, game/app/pit_audio_probe.lua): a real human stop with the race music running; the music voice's gain while the crew works and after the merge",
+  "ab10": {
+   "services": 1,
+   "duck_gain": 0.5664,
+   "restored_gain": 0.8
+  },
+  "duck_floor_linear": 0.7079
+ },
+ "coop_drive": {
+  "note": "S4-21 follow-up: a REAL co-op race in which the second human drives itself (contact_probe.lua mode coop_drive: the QA fixture pilot fed to the slot of the second human through the runtime step; the request is the manager's own M.request, the stop the real machine's): the states of the stop, the sounds, the sync, the counters; the first human stands 10 m beside bay 1",
+  "states": [
+   "PIT_REQUESTED",
+   "PIT_ENTRY",
+   "PIT_SPEED_LIMITED",
+   "PIT_APPROACH",
+   "PIT_STOPPED",
+   "PIT_SERVICING",
+   "PIT_RELEASE",
+   "PIT_EXIT",
+   "PIT_MERGE",
+   "RACING"
+  ],
+  "cues": [
+   {
+    "t": 11.4,
+    "kart": 2,
+    "marker": "tool_on_1",
+    "sound": "pit_wrench",
+    "gain": 0.75,
+    "pan": 0.0,
+    "service": 0.1452,
+    "state": "PIT_SERVICING",
+    "duration": 2.87,
+    "granted": true
+   },
+   {
+    "t": 11.8,
+    "kart": 2,
+    "marker": "wheels_off",
+    "sound": "pit_wheel_off",
+    "gain": 0.75,
+    "pan": 0.0,
+    "service": 0.2845,
+    "state": "PIT_SERVICING",
+    "duration": 2.87,
+    "granted": true
+   },
+   {
+    "t": 12.433,
+    "kart": 2,
+    "marker": "old_down",
+    "sound": "pit_wheel_laydown",
+    "gain": 0.75,
+    "pan": 0.0,
+    "service": 0.5051,
+    "state": "PIT_SERVICING",
+    "duration": 2.87,
+    "granted": true
+   },
+   {
+    "t": 12.6,
+    "kart": 2,
+    "marker": "new_at_hub",
+    "sound": "pit_wheel_fit",
+    "gain": 0.75,
+    "pan": 0.0,
+    "service": 0.5632,
+    "state": "PIT_SERVICING",
+    "duration": 2.87,
+    "granted": true
+   },
+   {
+    "t": 13.117,
+    "kart": 2,
+    "marker": "new_seated",
+    "sound": "pit_mount",
+    "gain": 0.75,
+    "pan": 0.0,
+    "service": 0.7432,
+    "state": "PIT_SERVICING",
+    "duration": 2.87,
+    "granted": true
+   },
+   {
+    "t": 13.167,
+    "kart": 2,
+    "marker": "tool_on_2",
+    "sound": "pit_wrench",
+    "gain": 0.75,
+    "pan": 0.0,
+    "service": 0.7606,
+    "state": "PIT_SERVICING",
+    "duration": 2.87,
+    "granted": true
+   }
+  ],
+  "requests": [
+   {
+    "t": 0.317,
+    "kart": 2,
+    "marker": "request",
+    "sound": "confirm",
+    "gain": 0.6
+   }
+  ],
+  "counts": {
+   "services": 1,
+   "cues": 6,
+   "heard": 6,
+   "refused": 0,
+   "masked": 0,
+   "taken": 0,
+   "late": 0,
+   "unseen": 0,
+   "far": 0,
+   "requests": 1,
+   "cancels": 0,
+   "picks": 0
+  },
+  "sync": [
+   {
+    "service": 1,
+    "rows": 243,
+    "frames_per_row": 0.83,
+    "max_deviation_m": 0.0,
+    "sounds": [
+     {
+      "marker": "tool_on_1",
+      "sound": "pit_wrench",
+      "sound_t": 11.4,
+      "picture_t": 11.4,
+      "lag_frames": 0.0,
+      "service_at_sound": 0.1452,
+      "service_at_picture": 0.1452,
+      "granted": true
+     },
+     {
+      "marker": "wheels_off",
+      "sound": "pit_wheel_off",
+      "sound_t": 11.8,
+      "picture_t": 11.8,
+      "lag_frames": 0.0,
+      "service_at_sound": 0.2845,
+      "service_at_picture": 0.2845,
+      "granted": true
+     },
+     {
+      "marker": "old_down",
+      "sound": "pit_wheel_laydown",
+      "sound_t": 12.433,
+      "picture_t": 12.4333,
+      "lag_frames": 0.0,
+      "service_at_sound": 0.5051,
+      "service_at_picture": 0.5051,
+      "granted": true
+     },
+     {
+      "marker": "new_at_hub",
+      "sound": "pit_wheel_fit",
+      "sound_t": 12.6,
+      "picture_t": 12.6,
+      "lag_frames": 0.0,
+      "service_at_sound": 0.5632,
+      "service_at_picture": 0.5632,
+      "granted": true
+     },
+     {
+      "marker": "new_seated",
+      "sound": "pit_mount",
+      "sound_t": 13.117,
+      "picture_t": 13.1167,
+      "lag_frames": -0.0,
+      "service_at_sound": 0.7432,
+      "service_at_picture": 0.7432,
+      "granted": true
+     },
+     {
+      "marker": "tool_on_2",
+      "sound": "pit_wrench",
+      "sound_t": 13.167,
+      "picture_t": 13.1667,
+      "lag_frames": -0.0,
+      "service_at_sound": 0.7606,
+      "service_at_picture": 0.7606,
+      "granted": true
+     }
+    ]
+   }
+  ],
+  "errors": 0,
+  "limiter": {
+   "edges": [
+    {
+     "t": 2.767,
+     "kart": 2,
+     "event": "on",
+     "state": "PIT_SPEED_LIMITED",
+     "registered": false,
+     "granted": false
+    },
+    {
+     "t": 24.517,
+     "kart": 2,
+     "event": "off",
+     "state": "PIT_MERGE",
+     "registered": false,
+     "granted": false
+    }
+   ]
+  }
+ },
+ "menu": {
+  "note": "S4-21 follow-up: the PLAYER's kart is serviced (4.0 s) and in the middle of the service (0.500) the shell is sent the command of the pause menu's \"main menu\" (ui_command main_menu): the race is unloaded; AUDIO_STOP is the audio session's teardown, MUSIC_RESET the music context's reset when the menu music takes over. The first AUDIO_STOP / MUSIC_RESET pair belongs to the start of the run",
+  "lines": [
+   "AUDIO_STOP pit_voices before=0 after=0 voices_after=0",
+   "MUSIC_RESET preserve=true ducks_before=[] duck_before=1.000 ducks_after=[] duck_after=1.000",
+   "CONTACT_PROBE t=0.30 MENU the player's kart is serviced in the last bay (4.0 s); at service 0.50 the pause menu's main menu command follows",
+   "CONTACT_PROBE t=2.30 MENU in the middle of the service (0.500): services=1 cues=3 heard=3 refused=0 masked=0 taken=0 late=0 unseen=0 far=0; music=true duck=0.708 ducks=[pit_service]; pit voices 1; the command follows",
+   "AUDIO_STOP pit_voices before=1 after=0 voices_after=2",
+   "MUSIC_RESET preserve=true ducks_before=[pit_service] duck_before=0.708 ducks_after=[] duck_after=1.000"
+  ]
+ },
+ "limiter": {
+  "note": "A-19: the edges of the pit limiter in the real engine on the same stop (same seed, same scenario; game/core/audio/pit.lua limiter_step). No sound is registered in the game, so both edges are silent (registered=false); the point is WHEN they fall: the first step of PIT_SPEED_LIMITED (one step long in the engine) and the first step of PIT_MERGE.",
+  "edges": [
+   {
+    "t": 2.467,
+    "kart": 1,
+    "event": "on",
+    "sound": "pit_limiter_on",
+    "state": "PIT_SPEED_LIMITED",
+    "registered": false,
+    "granted": false
+   },
+   {
+    "t": 24.75,
+    "kart": 1,
+    "event": "off",
+    "sound": "pit_limiter_off",
+    "state": "PIT_MERGE",
+    "registered": false,
+    "granted": false
+   }
+  ],
+  "counts": {
+   "on": 0,
+   "off": 0,
+   "silent": 2,
+   "refused": 0,
+   "joined": 0
+  },
+  "recorded": "pit_stop_run.py run --scenario pitstop, 2026-11-25, on the archive built from the A-18/A-19 working tree"
+ }
+}

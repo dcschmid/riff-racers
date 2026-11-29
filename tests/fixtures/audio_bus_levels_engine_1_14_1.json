@@ -1,0 +1,104 @@
+{
+ "buses": {
+  "collision": {
+   "energy_share_pct": 0.0,
+   "mean_lufs": -63.4,
+   "momentary_max_lufs": -38.6,
+   "sample_peak_dbfs": -21.6,
+   "seconds": 125.0,
+   "short_term_max_lufs": -47.2,
+   "short_term_median_lufs": -120.7,
+   "vs_full_db": -41.3,
+   "vs_music_db": -40.2
+  },
+  "crowd": {
+   "energy_share_pct": 1.0,
+   "mean_lufs": -42.2,
+   "momentary_max_lufs": -33.7,
+   "sample_peak_dbfs": -26.7,
+   "seconds": 125.0,
+   "short_term_max_lufs": -36.1,
+   "short_term_median_lufs": -43.9,
+   "vs_full_db": -20.1,
+   "vs_music_db": -19.0
+  },
+  "cues": {
+   "energy_share_pct": 0.4,
+   "mean_lufs": -45.7,
+   "momentary_max_lufs": -27.6,
+   "sample_peak_dbfs": -18.9,
+   "seconds": 125.0,
+   "short_term_max_lufs": -36.2,
+   "short_term_median_lufs": -120.7,
+   "vs_full_db": -23.6,
+   "vs_music_db": -22.5
+  },
+  "engines": {
+   "energy_share_pct": 9.3,
+   "mean_lufs": -32.5,
+   "momentary_max_lufs": -29.1,
+   "sample_peak_dbfs": -21.5,
+   "seconds": 125.0,
+   "short_term_max_lufs": -30.7,
+   "short_term_median_lufs": -32.4,
+   "vs_full_db": -10.4,
+   "vs_music_db": -9.3
+  },
+  "environment": {
+   "energy_share_pct": 0.8,
+   "mean_lufs": -43.0,
+   "momentary_max_lufs": -36.1,
+   "sample_peak_dbfs": -25.3,
+   "seconds": 125.0,
+   "short_term_max_lufs": -37.7,
+   "short_term_median_lufs": -45.7,
+   "vs_full_db": -20.9,
+   "vs_music_db": -19.8
+  },
+  "kart": {
+   "energy_share_pct": 4.3,
+   "mean_lufs": -35.8,
+   "momentary_max_lufs": -26.0,
+   "sample_peak_dbfs": -15.7,
+   "seconds": 125.0,
+   "short_term_max_lufs": -30.0,
+   "short_term_median_lufs": -48.6,
+   "vs_full_db": -13.7,
+   "vs_music_db": -12.6
+  },
+  "music": {
+   "energy_share_pct": 78.8,
+   "mean_lufs": -23.2,
+   "momentary_max_lufs": -20.4,
+   "sample_peak_dbfs": -8.2,
+   "seconds": 125.0,
+   "short_term_max_lufs": -21.8,
+   "short_term_median_lufs": -23.2,
+   "vs_full_db": -1.1,
+   "vs_music_db": 0.0
+  },
+  "tires": {
+   "energy_share_pct": 5.3,
+   "mean_lufs": -34.9,
+   "momentary_max_lufs": -26.0,
+   "sample_peak_dbfs": -18.0,
+   "seconds": 125.0,
+   "short_term_max_lufs": -27.5,
+   "short_term_median_lufs": -38.2,
+   "vs_full_db": -12.8,
+   "vs_music_db": -11.7
+  }
+ },
+ "engine": "Defold 1.14.1 (debug)",
+ "full": {
+  "mean_lufs": -22.1,
+  "momentary_max_lufs": -19.2,
+  "sample_peak_dbfs": -7.3,
+  "seconds": 125.0,
+  "short_term_max_lufs": -20.7,
+  "short_term_median_lufs": -22.2
+ },
+ "scenario": "iron_chorus, field benchmark (12 AI drivers, seed 731), last 125 s minus 3 s of the recording",
+ "schema": "rr-audio-bus-levels/1",
+ "sum_of_buses_mean_lufs": -22.2
+}

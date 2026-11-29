@@ -1,0 +1,33 @@
+{
+ "preset": "music-final-lap",
+ "version": 2,
+ "kind": "music",
+ "generator": "gaf_acestep",
+ "pack": "music-final-lap",
+ "gap_rows": [
+  "GM-MUS-03"
+ ],
+ "use_case": "Final-lap intensity variant per track (tracks.<id>.final_lap is null on all five). One variant per track; compatibility with the race cue (tempo, key, loudness) is checked in S4-08/S4-29.",
+ "playback": "loop",
+ "gaf": {
+  "duration": 60
+ },
+ "prompt": {
+  "template": "{subject} Instrumental, no vocals, no choir, no spoken words.",
+  "style": "Instrumental, no vocals, no choir, no spoken words."
+ },
+ "delivery": {
+  "channels_runtime": 2,
+  "max_length_s": 200.0,
+  "note": "Existing race cues are 146 to 200 s stereo Ogg. 'Loop' means the end is checked for a clean return (S4-09 loop check); phrase loops were never approved (LISTENING.md). S4-06 test (same seed, two runs): 9.6 s and 9.2 s for 10 s requested; raw level about -9 LUFS at +0.1 dBTP; the BPM measure gave 223 with confidence 1.5 to 1.6 (unusable)."
+ },
+ "vram": {
+  "min_free_mib": 4600,
+  "basis": "GAF figure for a music generation. Measured: +2705 MiB added (3052 MiB used at peak) for a 10 s job in S4-04 and again in S4-06; longer tracks NOT MEASURED (vae_chunk is the lever)."
+ },
+ "license": {
+  "stage": "CLEAR",
+  "ref": "L20"
+ },
+ "notes": "Do not replace the existing race cues. The caption subject must come from the track's existing music brief (docs/audio-production/catalog.json), not invent a new style. v2 (S4-08): the generic style words \"driving double-kick drums, gritty guitars\" are gone from the template because they contradict a doom or industrial track; the subject carries the full style of the track's own brief, the final-lap intensity and a tempo/key hint (a hint only: --bpm and key are not executed, the real values are measured). Tempo: --bpm is passed to ACE-Step and followed (S4-08 measurement: five hints, every one met within 2 % at some octave; the measured pulse may be half or double time). Key is NOT controllable per call (music.keyscale lives in the global gaf config, which this project does not change). Measure the real tempo and key with tools/audio_pipeline/music_measure.py (the GAF script gaf-quality.py is a coarse cross-check: integer BPM from 20 ms blocks)."
+}

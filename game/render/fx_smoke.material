@@ -15,3 +15,16 @@ fragment_constants { name: "atm_height" type: CONSTANT_TYPE_USER value { x: 0 y:
 fragment_constants { name: "atm_zone" type: CONSTANT_TYPE_USER value { x: 0 y: 0 z: 0 w: 1 } value { x: 0 y: 0 z: 0 w: 1 } value { x: 0 y: 0 z: 0 w: 1 } value { x: 0 y: 0 z: 0 w: 1 } }
 fragment_constants { name: "atm_shape" type: CONSTANT_TYPE_USER value { x: 1 y: 0 z: 0 w: 0 } value { x: 1 y: 0 z: 0 w: 0 } value { x: 1 y: 0 z: 0 w: 0 } value { x: 1 y: 0 z: 0 w: 0 } }
 fragment_constants { name: "atm_safety" type: CONSTANT_TYPE_USER value { x: 18 y: 100 z: 0.52 w: 0.62 } }
+attributes {
+  name: "color"
+  semantic_type: SEMANTIC_TYPE_COLOR
+  data_type: TYPE_UNSIGNED_BYTE
+  vector_type: VECTOR_TYPE_VEC4
+  normalize: true
+  double_values {
+    v: 1.0
+    v: 1.0
+    v: 1.0
+    v: 1.0
+  }
+}

@@ -1,0 +1,5 @@
+iron_chorus       blocks 11  nearest to the line  234 m (hop at gain 1.1: 1.5 px)  nearest to grid  240 m
+razorline_riot    blocks  4  nearest to the line  173 m (hop at gain 1.1: 2.1 px)  nearest to grid  169 m
+cathedral_of_ash  blocks 15  nearest to the line   27 m (hop at gain 1.1: 13.3 px)  nearest to grid   27 m
+machine_reign     blocks 10  nearest to the line   61 m (hop at gain 1.1: 5.8 px)  nearest to grid   50 m
+frostfire_run     blocks 14  nearest to the line  219 m (hop at gain 1.1: 1.6 px)  nearest to grid  211 m

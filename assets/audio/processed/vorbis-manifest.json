@@ -54,6 +54,105 @@
     "true_peak_db": -17.32367858374812,
     "quality": 6
   },
+  "assets/audio/processed/gameplay/pit_wheel_fit_r1.wav": {
+    "output": "assets/audio/processed/gameplay/pit_wheel_fit_r1.ogg",
+    "source_sha256": "33910dd917a7027211f87cefde2227b10830e56ff67d26bf054a4ce94f2aa807",
+    "sha256": "8897d79e6741ea852caab436f601aca4d4b9c5febfa856c2551671433c59f6f3",
+    "duration": 0.21,
+    "sample_rate": 44100,
+    "channels": 1,
+    "bytes": 5826,
+    "true_peak_db": -11.970266565937902,
+    "quality": 6
+  },
+  "assets/audio/processed/gameplay/pit_wheel_fit_r2.wav": {
+    "output": "assets/audio/processed/gameplay/pit_wheel_fit_r2.ogg",
+    "source_sha256": "fd0648b62cf75e67911becf7689b388fe03c03033c10ec020a63fcec48c5d679",
+    "sha256": "67b46196e3d7a8206ec9f9cb4cc501a637d4dbf34fc3146e32d064470723a588",
+    "duration": 0.15,
+    "sample_rate": 44100,
+    "channels": 1,
+    "bytes": 5706,
+    "true_peak_db": -5.516310916316984,
+    "quality": 6
+  },
+  "assets/audio/processed/gameplay/pit_wheel_fit_r3.wav": {
+    "output": "assets/audio/processed/gameplay/pit_wheel_fit_r3.ogg",
+    "source_sha256": "eb612dd997d3b2f4d12cdf1c689555af703071d42cbaba59e9e2224c93153128",
+    "sha256": "1c54bb17ad187b6f9f206528c6842091b3d04e52c4a9f0b2913b5875c56153ae",
+    "duration": 0.1,
+    "sample_rate": 44100,
+    "channels": 1,
+    "bytes": 5082,
+    "true_peak_db": -7.852751353213094,
+    "quality": 6
+  },
+  "assets/audio/processed/gameplay/pit_wheel_laydown_r1.wav": {
+    "output": "assets/audio/processed/gameplay/pit_wheel_laydown_r1.ogg",
+    "source_sha256": "de44d85d8c1ee391599c16c4c5f4d594bc19bab712cc2c68fb83eadd9e216293",
+    "sha256": "9a9f20aa177a640d24ec4bba145bbe6daacad9150954588348c8d5dca0ab4579",
+    "duration": 0.56,
+    "sample_rate": 44100,
+    "channels": 1,
+    "bytes": 8578,
+    "true_peak_db": -13.5588081828101,
+    "quality": 6
+  },
+  "assets/audio/processed/gameplay/pit_wheel_laydown_r2.wav": {
+    "output": "assets/audio/processed/gameplay/pit_wheel_laydown_r2.ogg",
+    "source_sha256": "f5704c77208bc4b29b6758e7c818688779f2466a5a189e56bc163eab1b417021",
+    "sha256": "00807ddfa44148f3953efe4be18bd6e9a4b5ce2e66dc26154b21cc9cf76dffe3",
+    "duration": 0.45,
+    "sample_rate": 44100,
+    "channels": 1,
+    "bytes": 7996,
+    "true_peak_db": -14.099377891387368,
+    "quality": 6
+  },
+  "assets/audio/processed/gameplay/pit_wheel_laydown_r3.wav": {
+    "output": "assets/audio/processed/gameplay/pit_wheel_laydown_r3.ogg",
+    "source_sha256": "03287c28c807f48fb4e9420ba60a3608c2ac6464d028c076d5b94ef5268847c1",
+    "sha256": "7b1534369b0a7b5b1fefa011cd2ee611371f7af11a92bc863726bdb2e74866fd",
+    "duration": 0.55,
+    "sample_rate": 44100,
+    "channels": 1,
+    "bytes": 9306,
+    "true_peak_db": -7.958782571000129,
+    "quality": 6
+  },
+  "assets/audio/processed/gameplay/pit_wheel_off_r1.wav": {
+    "output": "assets/audio/processed/gameplay/pit_wheel_off_r1.ogg",
+    "source_sha256": "89d3015464d0f3a2604f82789aa5086e7857e663840f0406112b16d03bc778e0",
+    "sha256": "4bff7bf4030a2cb536b99be32edee9ebcf01d8340c6a6015f508966aeba89af0",
+    "duration": 0.34,
+    "sample_rate": 44100,
+    "channels": 1,
+    "bytes": 7351,
+    "true_peak_db": -9.249374974375367,
+    "quality": 6
+  },
+  "assets/audio/processed/gameplay/pit_wheel_off_r2.wav": {
+    "output": "assets/audio/processed/gameplay/pit_wheel_off_r2.ogg",
+    "source_sha256": "1ba185d97a8d24959108172f8505edcc111093109894955003effa6209010b7e",
+    "sha256": "f63e07734554d80423b1b67e94b6d351e409ada551ccb9084e0849e2a5bddf04",
+    "duration": 0.2,
+    "sample_rate": 44100,
+    "channels": 1,
+    "bytes": 5980,
+    "true_peak_db": -5.561002902403155,
+    "quality": 6
+  },
+  "assets/audio/processed/gameplay/pit_wheel_off_r3.wav": {
+    "output": "assets/audio/processed/gameplay/pit_wheel_off_r3.ogg",
+    "source_sha256": "4a3778135338880e188b4457febb948a113901d491f6f38e8d3ceb50e5431beb",
+    "sha256": "014c757c7f231086832d1437d9f2718921a0fb9e128f1609b0ce0cf61dfd4472",
+    "duration": 0.65,
+    "sample_rate": 44100,
+    "channels": 1,
+    "bytes": 9946,
+    "true_peak_db": -10.022427963274058,
+    "quality": 6
+  },
   "assets/audio/processed/gameplay/pit_wrench.wav": {
     "output": "assets/audio/processed/gameplay/pit_wrench.ogg",
     "source_sha256": "99ebbdf977bf5d5af6843abad5f8fdb4c8c5c6fd28cf9f605835a125267b9d1a",
@@ -241,6 +340,72 @@
     "true_peak_db": -12.221619542544245,
     "quality": 6
   },
+  "assets/audio/processed/kart/collision/wall_ice_hit_r1.wav": {
+    "output": "assets/audio/processed/kart/collision/wall_ice_hit_r1.ogg",
+    "source_sha256": "2b72c4eaa0a4a94a602260f723f9d88f8ce8d45f0d8e0598bcc36e708dc72aa9",
+    "sha256": "6a3a039448f038bc75ff075afa64500013288edb2399b8d0e07244c2aeb64937",
+    "duration": 0.23,
+    "sample_rate": 44100,
+    "channels": 1,
+    "bytes": 6283,
+    "true_peak_db": -4.613243307606835,
+    "quality": 6
+  },
+  "assets/audio/processed/kart/collision/wall_ice_hit_r2.wav": {
+    "output": "assets/audio/processed/kart/collision/wall_ice_hit_r2.ogg",
+    "source_sha256": "1a849b119637d193be5530087de2ccd04d424d7e3e4c2201095226f7fe38731b",
+    "sha256": "b514610e4292994ec8107d409f4a3bdde6b24058b87a1768f0b37545d7519986",
+    "duration": 0.49,
+    "sample_rate": 44100,
+    "channels": 1,
+    "bytes": 7950,
+    "true_peak_db": -8.641969527886538,
+    "quality": 6
+  },
+  "assets/audio/processed/kart/collision/wall_ice_hit_r3.wav": {
+    "output": "assets/audio/processed/kart/collision/wall_ice_hit_r3.ogg",
+    "source_sha256": "45ad69c1de1637096dacdc8f99eed29c152611c40359e0bbebe39136e169411b",
+    "sha256": "c6592583db2a25c75dbf944bb92b2ecae6fcc0d69139c296d4eeb5b1d24c0fc7",
+    "duration": 0.37,
+    "sample_rate": 44100,
+    "channels": 1,
+    "bytes": 6998,
+    "true_peak_db": -11.621086385817112,
+    "quality": 6
+  },
+  "assets/audio/processed/kart/collision/wall_stone_hit_r1.wav": {
+    "output": "assets/audio/processed/kart/collision/wall_stone_hit_r1.ogg",
+    "source_sha256": "b04b91787b6c6f515ae192738dbe6cf8cf388040439fa7cc75043ab5e14803e0",
+    "sha256": "ba98c96f36d74d3fb64707f7fcf3d7f3ef4fbeba333d2950491761b56a8b8feb",
+    "duration": 0.49,
+    "sample_rate": 44100,
+    "channels": 1,
+    "bytes": 7950,
+    "true_peak_db": -11.682204537237533,
+    "quality": 6
+  },
+  "assets/audio/processed/kart/collision/wall_stone_hit_r2.wav": {
+    "output": "assets/audio/processed/kart/collision/wall_stone_hit_r2.ogg",
+    "source_sha256": "af1f7560d6d34240cae51608576ff35d7adcdf34c58e1e4dbf8acfa16cf4757e",
+    "sha256": "e662e6ed7b9e491f0e1edb2511b1f9ee9662e08606d86fbd91781792bc8814de",
+    "duration": 0.49,
+    "sample_rate": 44100,
+    "channels": 1,
+    "bytes": 8200,
+    "true_peak_db": -9.019969806523585,
+    "quality": 6
+  },
+  "assets/audio/processed/kart/collision/wall_stone_hit_r3.wav": {
+    "output": "assets/audio/processed/kart/collision/wall_stone_hit_r3.ogg",
+    "source_sha256": "8bf6361e5fe7a784468f814e287be1d48822cd47917800631224b9a580bffe2d",
+    "sha256": "3863600db0a4e059b0cf77156fa03da4f8b5fcc4690a1ae4055128915111a8bd",
+    "duration": 0.49,
+    "sample_rate": 44100,
+    "channels": 1,
+    "bytes": 7871,
+    "true_peak_db": -12.216186852449113,
+    "quality": 6
+  },
   "assets/audio/processed/kart/drift/drift_boost.wav": {
     "output": "assets/audio/processed/kart/drift/drift_boost.ogg",
     "source_sha256": "2fb5f6feb29fa96bb12ba75f408a7d0b3accd38eac54edee689ec0aeef7389d0",
@@ -316,6 +481,17 @@
     "channels": 1,
     "bytes": 6191,
     "true_peak_db": -15.04936812678185,
+    "quality": 6
+  },
+  "assets/audio/processed/kart/drift/surface_kerb.wav": {
+    "output": "assets/audio/processed/kart/drift/surface_kerb.ogg",
+    "source_sha256": "4214a00df898dee287cc7ae39545bb8d1fb8e4d099b2371bb8857becd75eb384",
+    "sha256": "c4ca4fa504c613e89055a30f90be85da0cc540248a7b96e1d2e0d99b508bfe73",
+    "duration": 1.04,
+    "sample_rate": 44100,
+    "channels": 1,
+    "bytes": 22082,
+    "true_peak_db": -18.00389163021322,
     "quality": 6
   },
   "assets/audio/processed/kart/drift/surface_metal.wav": {
@@ -481,6 +657,72 @@
     "channels": 1,
     "bytes": 5172,
     "true_peak_db": -15.043800229620675,
+    "quality": 6
+  },
+  "assets/audio/processed/race/crowd_finish_swell_r1.wav": {
+    "output": "assets/audio/processed/race/crowd_finish_swell_r1.ogg",
+    "source_sha256": "190b4aa6c9b0baadf5fe26a1ebb672bf00778a23527e47006113a4c5808229db",
+    "sha256": "72b16e2bdcf50717b91258a8cc69ecc68efbc5b508acee8007a4321e07c8f9ae",
+    "duration": 4.0,
+    "sample_rate": 44100,
+    "channels": 1,
+    "bytes": 45863,
+    "true_peak_db": -11.824462222798108,
+    "quality": 6
+  },
+  "assets/audio/processed/race/crowd_finish_swell_r3.wav": {
+    "output": "assets/audio/processed/race/crowd_finish_swell_r3.ogg",
+    "source_sha256": "c623e14532bd3d44c9266fc20f690bf954e50b976eba5bbdcf826c70e635cbcf",
+    "sha256": "a3c85507b2ad1b0e693b3e11dfc546df5ef0a1f993b67fc8212f5e4d972c3d6c",
+    "duration": 4.0,
+    "sample_rate": 44100,
+    "channels": 1,
+    "bytes": 43391,
+    "true_peak_db": -12.542348374914123,
+    "quality": 6
+  },
+  "assets/audio/processed/race/crowd_last_lap_swell_r1.wav": {
+    "output": "assets/audio/processed/race/crowd_last_lap_swell_r1.ogg",
+    "source_sha256": "0bb135a26441ede3a9a3f428ff7fefa090a7c6f8ed1a55f1ae9f94ce8be44278",
+    "sha256": "6912b838b37586baf5e8f59d7821be1d434366357b1051ce5f35c7f618314ef2",
+    "duration": 4.0,
+    "sample_rate": 44100,
+    "channels": 1,
+    "bytes": 43030,
+    "true_peak_db": -12.25974009771055,
+    "quality": 6
+  },
+  "assets/audio/processed/race/crowd_last_lap_swell_r2.wav": {
+    "output": "assets/audio/processed/race/crowd_last_lap_swell_r2.ogg",
+    "source_sha256": "70f6e8b23c9f13d0015ce38b80ada80fbb45a57cf8eb7a3f3c6a56255b3c0fcc",
+    "sha256": "7f208c3069f85dfb9afa77355f335ed88a82cbd3e4c62b14fb8a04ca83f6ae05",
+    "duration": 3.6,
+    "sample_rate": 44100,
+    "channels": 1,
+    "bytes": 55855,
+    "true_peak_db": -11.742436129154676,
+    "quality": 6
+  },
+  "assets/audio/processed/race/crowd_start_swell_r1.wav": {
+    "output": "assets/audio/processed/race/crowd_start_swell_r1.ogg",
+    "source_sha256": "b9d8c4f607b9b01e6afcb3edac2f6068eded6c5af406af3d9deaefd47b0e9ca8",
+    "sha256": "9db7785ed867ab830a9ee7cf83643b6e09e7946fcbd9fd24b060bc338ac23ff4",
+    "duration": 3.2,
+    "sample_rate": 44100,
+    "channels": 1,
+    "bytes": 34442,
+    "true_peak_db": -12.21028402227703,
+    "quality": 6
+  },
+  "assets/audio/processed/race/crowd_start_swell_r2.wav": {
+    "output": "assets/audio/processed/race/crowd_start_swell_r2.ogg",
+    "source_sha256": "418afc58d645a4665dfddd247fa01cde95229fac41be490d012a6f58b0cdd7e9",
+    "sha256": "e5df2bacdaf975885dfdfc255948459dfb53e733e29f0dfda1e49151e8876d0e",
+    "duration": 3.4,
+    "sample_rate": 44100,
+    "channels": 1,
+    "bytes": 37108,
+    "true_peak_db": -12.05010294836438,
     "quality": 6
   },
   "assets/audio/processed/race/final_lap.wav": {

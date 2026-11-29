@@ -1,0 +1,81 @@
+{
+ "note": "tools/vfx_field_census.py, Frostfire Run, 12 karts (AI field, seed 731, difficulty headliner), 100 s, profiler once per second; on = steam + ash + strikes (the steam puff back, facing the kart), off = racing.cap_fx_arena_off=1 (same build, soft steam jet model)",
+ "runs": {
+  "on": {
+   "rmtp_DrawCalls": {
+    "max": 353.0,
+    "mean": 172.9,
+    "median": 157.0,
+    "p95": 293.0
+   },
+   "rmtp_Factory": {
+    "max": 137.0,
+    "mean": 137.0,
+    "median": 137.0,
+    "p95": 137.0
+   },
+   "rmtp_GOInstances": {
+    "max": 2123.0,
+    "mean": 2123.0,
+    "median": 2123.0,
+    "p95": 2123.0
+   },
+   "rmtp_Model": {
+    "max": 292.0,
+    "mean": 292.0,
+    "median": 292.0,
+    "p95": 292.0
+   },
+   "rmtp_ParticleFx": {
+    "max": 27.0,
+    "mean": 9.91,
+    "median": 7.5,
+    "p95": 23.0
+   },
+   "rmtp_ParticleVertexCount": {
+    "max": 16128.0,
+    "mean": 8196.06,
+    "median": 7842.0,
+    "p95": 15984.0
+   }
+  },
+  "off": {
+   "rmtp_DrawCalls": {
+    "max": 353.0,
+    "mean": 171.03,
+    "median": 153.0,
+    "p95": 292.0
+   },
+   "rmtp_Factory": {
+    "max": 137.0,
+    "mean": 137.0,
+    "median": 137.0,
+    "p95": 137.0
+   },
+   "rmtp_GOInstances": {
+    "max": 2119.0,
+    "mean": 2119.0,
+    "median": 2119.0,
+    "p95": 2119.0
+   },
+   "rmtp_Model": {
+    "max": 292.0,
+    "mean": 292.0,
+    "median": 292.0,
+    "p95": 292.0
+   },
+   "rmtp_ParticleFx": {
+    "max": 27.0,
+    "mean": 9.81,
+    "median": 7.0,
+    "p95": 24.0
+   },
+   "rmtp_ParticleVertexCount": {
+    "max": 16068.0,
+    "mean": 8116.62,
+    "median": 7842.0,
+    "p95": 16032.0
+   }
+  }
+ }
+}

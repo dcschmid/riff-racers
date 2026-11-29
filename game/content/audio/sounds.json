@@ -2,6 +2,7 @@
   "engine_low": {
     "asset": "/assets/audio/processed/kart/engine/engine_low.wav",
     "category": "sfx",
+    "bus": "engines",
     "bank": "race",
     "gain": 0.6,
     "pitch_min": 0.98,
@@ -17,6 +18,7 @@
   "engine_high": {
     "asset": "/assets/audio/processed/kart/engine/engine_high.wav",
     "category": "sfx",
+    "bus": "engines",
     "bank": "race",
     "gain": 0.55,
     "pitch_min": 0.98,
@@ -32,6 +34,7 @@
   "engine_opponent": {
     "asset": "/assets/audio/processed/kart/engine/engine_opponent.wav",
     "category": "sfx",
+    "bus": "engines",
     "bank": "race",
     "gain": 0.112,
     "pitch_min": 0.98,
@@ -39,7 +42,7 @@
     "gain_min": 0.96,
     "gain_max": 1,
     "cooldown": 0.08,
-    "max_voices": 4,
+    "max_voices": 6,
     "loop": true,
     "priority": 30,
     "positional": false
@@ -47,6 +50,7 @@
   "drift_start": {
     "asset": "/assets/audio/processed/kart/drift/drift_start.wav",
     "category": "sfx",
+    "bus": "tires",
     "bank": "race",
     "gain": 0.49,
     "pitch_min": 0.98,
@@ -62,6 +66,7 @@
   "drift_release": {
     "asset": "/assets/audio/processed/kart/drift/drift_release.wav",
     "category": "sfx",
+    "bus": "tires",
     "bank": "race",
     "gain": 0.49,
     "pitch_min": 0.98,
@@ -77,6 +82,7 @@
   "drift_charge_1": {
     "asset": "/assets/audio/processed/kart/drift/drift_charge_1.wav",
     "category": "sfx",
+    "bus": "tires",
     "bank": "race",
     "gain": 0.49,
     "pitch_min": 0.98,
@@ -92,6 +98,7 @@
   "drift_charge_2": {
     "asset": "/assets/audio/processed/kart/drift/drift_charge_2.wav",
     "category": "sfx",
+    "bus": "tires",
     "bank": "race",
     "gain": 0.49,
     "pitch_min": 0.98,
@@ -107,6 +114,7 @@
   "drift_charge_3": {
     "asset": "/assets/audio/processed/kart/drift/drift_charge_3.wav",
     "category": "sfx",
+    "bus": "tires",
     "bank": "race",
     "gain": 0.49,
     "pitch_min": 0.98,
@@ -122,6 +130,7 @@
   "drift_boost": {
     "asset": "/assets/audio/processed/kart/drift/drift_boost.wav",
     "category": "sfx",
+    "bus": "kart",
     "bank": "race",
     "gain": 0.49,
     "pitch_min": 0.98,
@@ -137,6 +146,7 @@
   "drift_loop": {
     "asset": "/assets/audio/processed/kart/drift/drift_loop.wav",
     "category": "sfx",
+    "bus": "tires",
     "bank": "race",
     "gain": 0.45,
     "pitch_min": 0.98,
@@ -152,6 +162,7 @@
   "scrape": {
     "asset": "/assets/audio/processed/kart/collision/scrape.wav",
     "category": "sfx",
+    "bus": "collision",
     "bank": "race",
     "gain": 0.4,
     "pitch_min": 0.98,
@@ -167,6 +178,7 @@
   "boost_start": {
     "asset": "/assets/audio/processed/kart/boost/boost_start.wav",
     "category": "sfx",
+    "bus": "kart",
     "bank": "race",
     "gain": 0.595,
     "pitch_min": 0.98,
@@ -182,6 +194,7 @@
   "boost_end": {
     "asset": "/assets/audio/processed/kart/boost/boost_end.wav",
     "category": "sfx",
+    "bus": "kart",
     "bank": "race",
     "gain": 0.595,
     "pitch_min": 0.98,
@@ -197,6 +210,7 @@
   "boost_loop": {
     "asset": "/assets/audio/processed/kart/boost/boost_loop.wav",
     "category": "sfx",
+    "bus": "kart",
     "bank": "race",
     "gain": 0.5,
     "pitch_min": 0.98,
@@ -212,6 +226,7 @@
   "jump": {
     "asset": "/assets/audio/processed/kart/landing/jump.wav",
     "category": "sfx",
+    "bus": "kart",
     "bank": "race",
     "gain": 0.24,
     "pitch_min": 0.98,
@@ -227,6 +242,7 @@
   "airtime": {
     "asset": "/assets/audio/processed/kart/landing/airtime.wav",
     "category": "sfx",
+    "bus": "kart",
     "bank": "race",
     "gain": 0.168,
     "pitch_min": 0.98,
@@ -242,6 +258,7 @@
   "landing_light": {
     "asset": "/assets/audio/processed/kart/landing/landing_light.wav",
     "category": "sfx",
+    "bus": "collision",
     "bank": "race",
     "gain": 0.56,
     "pitch_min": 0.98,
@@ -257,6 +274,7 @@
   "collision_light": {
     "asset": "/assets/audio/processed/kart/collision/collision_light_1.wav",
     "category": "sfx",
+    "bus": "collision",
     "bank": "race",
     "gain": 0.574,
     "pitch_min": 0.98,
@@ -277,6 +295,7 @@
   "landing_medium": {
     "asset": "/assets/audio/processed/kart/landing/landing_medium.wav",
     "category": "sfx",
+    "bus": "collision",
     "bank": "race",
     "gain": 0.56,
     "pitch_min": 0.98,
@@ -292,6 +311,7 @@
   "collision_medium": {
     "asset": "/assets/audio/processed/kart/collision/collision_medium_1.wav",
     "category": "sfx",
+    "bus": "collision",
     "bank": "race",
     "gain": 0.574,
     "pitch_min": 0.98,
@@ -312,6 +332,7 @@
   "landing_heavy": {
     "asset": "/assets/audio/processed/kart/landing/landing_heavy.wav",
     "category": "sfx",
+    "bus": "collision",
     "bank": "race",
     "gain": 0.56,
     "pitch_min": 0.98,
@@ -327,6 +348,7 @@
   "collision_heavy": {
     "asset": "/assets/audio/processed/kart/collision/collision_heavy_1.wav",
     "category": "sfx",
+    "bus": "collision",
     "bank": "race",
     "gain": 0.574,
     "pitch_min": 0.98,
@@ -347,6 +369,7 @@
   "countdown": {
     "asset": "/assets/audio/processed/race/countdown.wav",
     "category": "sfx",
+    "bus": "cues",
     "bank": "race",
     "gain": 0.63,
     "pitch_min": 0.98,
@@ -362,6 +385,7 @@
   "go": {
     "asset": "/assets/audio/processed/race/go.wav",
     "category": "sfx",
+    "bus": "cues",
     "bank": "race",
     "gain": 0.63,
     "pitch_min": 0.98,
@@ -377,6 +401,7 @@
   "new_lap": {
     "asset": "/assets/audio/processed/race/new_lap.wav",
     "category": "sfx",
+    "bus": "cues",
     "bank": "race",
     "gain": 0.63,
     "pitch_min": 0.98,
@@ -392,6 +417,7 @@
   "final_lap": {
     "asset": "/assets/audio/processed/race/final_lap.wav",
     "category": "sfx",
+    "bus": "cues",
     "bank": "race",
     "gain": 0.63,
     "pitch_min": 0.98,
@@ -407,6 +433,7 @@
   "finish": {
     "asset": "/assets/audio/processed/race/finish.wav",
     "category": "sfx",
+    "bus": "cues",
     "bank": "race",
     "gain": 0.63,
     "pitch_min": 0.98,
@@ -422,6 +449,7 @@
   "groove_ready": {
     "asset": "/assets/audio/processed/gameplay/groove_ready.wav",
     "category": "sfx",
+    "bus": "cues",
     "bank": "race",
     "gain": 0.455,
     "pitch_min": 0.98,
@@ -437,6 +465,7 @@
   "groove_full": {
     "asset": "/assets/audio/processed/gameplay/groove_full.wav",
     "category": "sfx",
+    "bus": "cues",
     "bank": "race",
     "gain": 0.455,
     "pitch_min": 0.98,
@@ -452,6 +481,7 @@
   "amplify_start": {
     "asset": "/assets/audio/processed/gameplay/amplify_start.wav",
     "category": "sfx",
+    "bus": "cues",
     "bank": "race",
     "gain": 0.455,
     "pitch_min": 0.98,
@@ -467,6 +497,7 @@
   "amplify_end": {
     "asset": "/assets/audio/processed/gameplay/amplify_end.wav",
     "category": "sfx",
+    "bus": "cues",
     "bank": "race",
     "gain": 0.455,
     "pitch_min": 0.98,
@@ -482,6 +513,7 @@
   "solo_entry": {
     "asset": "/assets/audio/processed/gameplay/solo_entry.wav",
     "category": "sfx",
+    "bus": "cues",
     "bank": "race",
     "gain": 0.455,
     "pitch_min": 0.98,
@@ -497,6 +529,7 @@
   "solo_success": {
     "asset": "/assets/audio/processed/gameplay/solo_success.wav",
     "category": "sfx",
+    "bus": "cues",
     "bank": "race",
     "gain": 0.455,
     "pitch_min": 0.98,
@@ -512,6 +545,7 @@
   "shortcut_discovery": {
     "asset": "/assets/audio/processed/gameplay/shortcut_discovery.wav",
     "category": "sfx",
+    "bus": "cues",
     "bank": "race",
     "gain": 0.455,
     "pitch_min": 0.98,
@@ -527,6 +561,7 @@
   "navigate": {
     "asset": "/assets/audio/processed/ui/navigate.wav",
     "category": "ui",
+    "bus": "ui",
     "bank": "ui",
     "gain": 0.4675,
     "pitch_min": 0.98,
@@ -542,6 +577,7 @@
   "confirm": {
     "asset": "/assets/audio/processed/ui/confirm.wav",
     "category": "ui",
+    "bus": "ui",
     "bank": "ui",
     "gain": 0.4675,
     "pitch_min": 0.98,
@@ -557,6 +593,7 @@
   "back": {
     "asset": "/assets/audio/processed/ui/back.wav",
     "category": "ui",
+    "bus": "ui",
     "bank": "ui",
     "gain": 0.4675,
     "pitch_min": 0.98,
@@ -572,6 +609,7 @@
   "disabled": {
     "asset": "/assets/audio/processed/ui/disabled.wav",
     "category": "ui",
+    "bus": "ui",
     "bank": "ui",
     "gain": 0.4675,
     "pitch_min": 0.98,
@@ -587,6 +625,7 @@
   "screen_transition": {
     "asset": "/assets/audio/processed/ui/screen_transition.wav",
     "category": "ui",
+    "bus": "ui",
     "bank": "ui",
     "gain": 0.4675,
     "pitch_min": 0.98,
@@ -602,6 +641,7 @@
   "challenge_complete": {
     "asset": "/assets/audio/processed/ui/challenge_complete.wav",
     "category": "ui",
+    "bus": "ui",
     "bank": "ui",
     "gain": 0.4675,
     "pitch_min": 0.98,
@@ -617,6 +657,7 @@
   "reward_unlock": {
     "asset": "/assets/audio/processed/ui/reward_unlock.wav",
     "category": "ui",
+    "bus": "ui",
     "bank": "ui",
     "gain": 0.4675,
     "pitch_min": 0.98,
@@ -632,6 +673,7 @@
   "personal_best": {
     "asset": "/assets/audio/processed/ui/personal_best.wav",
     "category": "ui",
+    "bus": "ui",
     "bank": "ui",
     "gain": 0.4675,
     "pitch_min": 0.98,
@@ -647,6 +689,7 @@
   "crowd_distant": {
     "asset": "/assets/audio/processed/worlds/iron_chorus/crowd_distant.ogg",
     "category": "ambience",
+    "bus": "crowd",
     "bank": "iron_chorus",
     "gain": 0.38,
     "pitch_min": 0.98,
@@ -662,23 +705,9 @@
   "crowd_stage": {
     "asset": "/assets/audio/processed/worlds/iron_chorus/crowd_stage.ogg",
     "category": "ambience",
+    "bus": "crowd",
     "bank": "iron_chorus",
     "gain": 0.6,
-    "pitch_min": 0.98,
-    "pitch_max": 1.02,
-    "gain_min": 0.96,
-    "gain_max": 1,
-    "cooldown": 0.08,
-    "max_voices": 1,
-    "loop": true,
-    "priority": 10,
-    "positional": true
-  },
-  "industrial_hum": {
-    "asset": "/assets/audio/processed/worlds/iron_chorus/industrial_hum.ogg",
-    "category": "ambience",
-    "bank": "iron_chorus",
-    "gain": 0.32,
     "pitch_min": 0.98,
     "pitch_max": 1.02,
     "gain_min": 0.96,
@@ -692,6 +721,7 @@
   "furnace_steam": {
     "asset": "/assets/audio/processed/worlds/iron_chorus/furnace_steam.ogg",
     "category": "ambience",
+    "bus": "environment",
     "bank": "iron_chorus",
     "gain": 0.45,
     "pitch_min": 0.98,
@@ -707,6 +737,7 @@
   "tunnel_rumble": {
     "asset": "/assets/audio/processed/worlds/iron_chorus/tunnel_rumble.ogg",
     "category": "ambience",
+    "bus": "environment",
     "bank": "iron_chorus",
     "gain": 0.38,
     "pitch_min": 0.98,
@@ -722,6 +753,7 @@
   "machinery": {
     "asset": "/assets/audio/processed/worlds/iron_chorus/machinery.wav",
     "category": "ambience",
+    "bus": "environment",
     "bank": "iron_chorus",
     "gain": 0.36,
     "pitch_min": 0.98,
@@ -737,6 +769,7 @@
   "steam_vent": {
     "asset": "/assets/audio/processed/worlds/iron_chorus/steam_1.wav",
     "category": "ambience",
+    "bus": "environment",
     "bank": "iron_chorus",
     "gain": 0.255,
     "pitch_min": 0.98,
@@ -757,6 +790,7 @@
   "metal_clank": {
     "asset": "/assets/audio/processed/worlds/iron_chorus/metal_clank.wav",
     "category": "ambience",
+    "bus": "environment",
     "bank": "iron_chorus",
     "gain": 0.255,
     "pitch_min": 0.98,
@@ -772,6 +806,7 @@
   "surface_road": {
     "asset": "/assets/audio/processed/kart/drift/surface_road.wav",
     "category": "sfx",
+    "bus": "tires",
     "bank": "race",
     "gain": 0.2,
     "pitch_min": 0.98,
@@ -787,6 +822,7 @@
   "surface_metal": {
     "asset": "/assets/audio/processed/kart/drift/surface_metal.wav",
     "category": "sfx",
+    "bus": "tires",
     "bank": "race",
     "gain": 0.2,
     "pitch_min": 0.98,
@@ -802,6 +838,7 @@
   "surface_offroad": {
     "asset": "/assets/audio/processed/kart/drift/surface_offroad.wav",
     "category": "sfx",
+    "bus": "tires",
     "bank": "race",
     "gain": 0.2,
     "pitch_min": 0.98,
@@ -817,6 +854,7 @@
   "mw_crowd_distant": {
     "asset": "/assets/audio/processed/worlds/iron_chorus/crowd_distant.ogg",
     "category": "ambience",
+    "bus": "crowd",
     "bank": "metal_world_1",
     "gain": 0.38,
     "pitch_min": 0.98,
@@ -832,6 +870,7 @@
   "mw_crowd_stage": {
     "asset": "/assets/audio/processed/worlds/iron_chorus/crowd_stage.ogg",
     "category": "ambience",
+    "bus": "crowd",
     "bank": "metal_world_1",
     "gain": 0.6,
     "pitch_min": 0.98,
@@ -847,6 +886,7 @@
   "mw_industrial_hum": {
     "asset": "/assets/audio/processed/worlds/iron_chorus/industrial_hum.ogg",
     "category": "ambience",
+    "bus": "environment",
     "bank": "metal_world_1",
     "gain": 0.32,
     "pitch_min": 0.98,
@@ -862,6 +902,7 @@
   "mw_furnace_steam": {
     "asset": "/assets/audio/processed/worlds/iron_chorus/furnace_steam.ogg",
     "category": "ambience",
+    "bus": "environment",
     "bank": "metal_world_1",
     "gain": 0.45,
     "pitch_min": 0.98,
@@ -877,6 +918,7 @@
   "mw_tunnel_rumble": {
     "asset": "/assets/audio/processed/worlds/iron_chorus/tunnel_rumble.ogg",
     "category": "ambience",
+    "bus": "environment",
     "bank": "metal_world_1",
     "gain": 0.38,
     "pitch_min": 0.98,
@@ -892,6 +934,7 @@
   "mw_machinery": {
     "asset": "/assets/audio/processed/worlds/iron_chorus/machinery.wav",
     "category": "ambience",
+    "bus": "environment",
     "bank": "metal_world_1",
     "gain": 0.36,
     "pitch_min": 0.98,
@@ -907,6 +950,7 @@
   "mw_steam_vent": {
     "asset": "/assets/audio/processed/worlds/iron_chorus/steam_1.wav",
     "category": "ambience",
+    "bus": "environment",
     "bank": "metal_world_1",
     "gain": 0.255,
     "pitch_min": 0.98,
@@ -927,6 +971,7 @@
   "mw_metal_clank": {
     "asset": "/assets/audio/processed/worlds/iron_chorus/metal_clank.wav",
     "category": "ambience",
+    "bus": "environment",
     "bank": "metal_world_1",
     "gain": 0.255,
     "pitch_min": 0.98,
@@ -942,6 +987,7 @@
   "mw_wind_gust": {
     "asset": "/assets/audio/processed/worlds/metal_world_1/wind_gust.ogg",
     "category": "ambience",
+    "bus": "environment",
     "bank": "metal_world_1",
     "gain": 0.4,
     "pitch_min": 0.98,
@@ -957,6 +1003,7 @@
   "mw_wind_high": {
     "asset": "/assets/audio/processed/worlds/metal_world_1/wind_high.ogg",
     "category": "ambience",
+    "bus": "environment",
     "bank": "metal_world_1",
     "gain": 0.28,
     "pitch_min": 0.98,
@@ -972,6 +1019,7 @@
   "mw_fire_crackle": {
     "asset": "/assets/audio/processed/worlds/metal_world_1/fire_crackle.ogg",
     "category": "ambience",
+    "bus": "environment",
     "bank": "metal_world_1",
     "gain": 0.34,
     "pitch_min": 0.98,
@@ -987,6 +1035,7 @@
   "mw_chain_rattle": {
     "asset": "/assets/audio/processed/worlds/metal_world_1/chain_rattle.ogg",
     "category": "ambience",
+    "bus": "environment",
     "bank": "metal_world_1",
     "gain": 0.3,
     "pitch_min": 0.98,
@@ -1002,6 +1051,7 @@
   "mw_machinery_hard": {
     "asset": "/assets/audio/processed/worlds/metal_world_1/machinery_hard.wav",
     "category": "ambience",
+    "bus": "environment",
     "bank": "metal_world_1",
     "gain": 0.36,
     "pitch_min": 0.98,
@@ -1014,24 +1064,10 @@
     "priority": 15,
     "positional": true
   },
-  "mw_factory_hum": {
-    "asset": "/assets/audio/processed/worlds/metal_world_1/factory_hum.ogg",
-    "category": "ambience",
-    "bank": "metal_world_1",
-    "gain": 0.34,
-    "pitch_min": 0.98,
-    "pitch_max": 1.02,
-    "gain_min": 0.96,
-    "gain_max": 1,
-    "cooldown": 0.08,
-    "max_voices": 1,
-    "loop": true,
-    "priority": 10,
-    "positional": true
-  },
   "mw_cavern_drone": {
     "asset": "/assets/audio/processed/worlds/metal_world_1/cavern_drone.ogg",
     "category": "ambience",
+    "bus": "environment",
     "bank": "metal_world_1",
     "gain": 0.42,
     "pitch_min": 0.98,
@@ -1047,6 +1083,7 @@
   "mw_spark_zap": {
     "asset": "/assets/audio/processed/worlds/metal_world_1/spark_zap.wav",
     "category": "ambience",
+    "bus": "environment",
     "bank": "metal_world_1",
     "gain": 0.3,
     "pitch_min": 0.98,
@@ -1062,6 +1099,7 @@
   "mw_press_thud": {
     "asset": "/assets/audio/processed/worlds/metal_world_1/press_thud.wav",
     "category": "ambience",
+    "bus": "environment",
     "bank": "metal_world_1",
     "gain": 0.34,
     "pitch_min": 0.98,
@@ -1077,6 +1115,7 @@
   "mw_structure_creak": {
     "asset": "/assets/audio/processed/worlds/metal_world_1/structure_creak.wav",
     "category": "ambience",
+    "bus": "environment",
     "bank": "metal_world_1",
     "gain": 0.3,
     "pitch_min": 0.98,
@@ -1092,6 +1131,7 @@
   "mw_bell_toll": {
     "asset": "/assets/audio/processed/worlds/metal_world_1/bell_toll.wav",
     "category": "ambience",
+    "bus": "environment",
     "bank": "metal_world_1",
     "gain": 0.5,
     "pitch_min": 0.99,
@@ -1107,6 +1147,7 @@
   "wx_rain_light": {
     "asset": "/assets/audio/processed/weather/rain_light.ogg",
     "category": "ambience",
+    "bus": "environment",
     "bank": "race",
     "gain": 0.5,
     "pitch_min": 0.98,
@@ -1122,6 +1163,7 @@
   "wx_rain_heavy": {
     "asset": "/assets/audio/processed/weather/rain_heavy.ogg",
     "category": "ambience",
+    "bus": "environment",
     "bank": "race",
     "gain": 0.55,
     "pitch_min": 0.98,
@@ -1137,6 +1179,7 @@
   "wx_tire_wet": {
     "asset": "/assets/audio/processed/weather/tire_wet.wav",
     "category": "sfx",
+    "bus": "tires",
     "bank": "race",
     "gain": 0.32,
     "pitch_min": 0.98,
@@ -1152,6 +1195,7 @@
   "wx_snow_swish": {
     "asset": "/assets/audio/processed/weather/snow_swish.wav",
     "category": "sfx",
+    "bus": "tires",
     "bank": "race",
     "gain": 0.3,
     "pitch_min": 0.98,
@@ -1167,6 +1211,7 @@
   "wx_splash": {
     "asset": "/assets/audio/processed/weather/splash.wav",
     "category": "sfx",
+    "bus": "tires",
     "bank": "race",
     "gain": 0.55,
     "pitch_min": 0.98,
@@ -1182,6 +1227,7 @@
   "tyre_skid": {
     "asset": "/assets/audio/processed/kart/tyres/skid_loop.wav",
     "category": "sfx",
+    "bus": "tires",
     "bank": "race",
     "gain": 0.32,
     "pitch_min": 0.98,
@@ -1197,6 +1243,7 @@
   "disc_sizzle": {
     "asset": "/assets/audio/processed/kart/tyres/disc_sizzle.wav",
     "category": "sfx",
+    "bus": "tires",
     "bank": "race",
     "gain": 0.5,
     "pitch_min": 0.98,
@@ -1212,6 +1259,7 @@
   "tyre_lockup": {
     "asset": "/assets/audio/processed/kart/tyres/lockup.wav",
     "category": "sfx",
+    "bus": "tires",
     "bank": "race",
     "gain": 0.45,
     "pitch_min": 0.98,
@@ -1227,6 +1275,7 @@
   "pit_wrench": {
     "asset": "/assets/audio/processed/gameplay/pit_wrench.wav",
     "category": "sfx",
+    "bus": "pit",
     "bank": "race",
     "gain": 0.8,
     "pitch_min": 1,
@@ -1242,6 +1291,7 @@
   "pit_mount": {
     "asset": "/assets/audio/processed/gameplay/pit_mount.wav",
     "category": "sfx",
+    "bus": "pit",
     "bank": "race",
     "gain": 0.8,
     "pitch_min": 1,
@@ -1257,6 +1307,7 @@
   "ambient_arena": {
     "asset": "/assets/audio/processed/gaf/ambient_arena.ogg",
     "category": "ambience",
+    "bus": "environment",
     "bank": "iron_chorus",
     "gain": 0.3,
     "gain_min": 1,
@@ -1272,6 +1323,7 @@
   "ambient_scrapyard": {
     "asset": "/assets/audio/processed/gaf/ambient_scrapyard.ogg",
     "category": "ambience",
+    "bus": "environment",
     "bank": "metal_world_1",
     "gain": 0.3,
     "gain_min": 1,
@@ -1287,6 +1339,7 @@
   "ambient_cathedral": {
     "asset": "/assets/audio/processed/gaf/ambient_cathedral.ogg",
     "category": "ambience",
+    "bus": "environment",
     "bank": "metal_world_1",
     "gain": 0.3,
     "gain_min": 1,
@@ -1302,6 +1355,7 @@
   "ambient_forge": {
     "asset": "/assets/audio/processed/gaf/ambient_forge.ogg",
     "category": "ambience",
+    "bus": "environment",
     "bank": "metal_world_1",
     "gain": 0.3,
     "gain_min": 1,
@@ -1317,6 +1371,7 @@
   "ambient_frostfire": {
     "asset": "/assets/audio/processed/gaf/ambient_frostfire.ogg",
     "category": "ambience",
+    "bus": "environment",
     "bank": "metal_world_1",
     "gain": 0.3,
     "gain_min": 1,
@@ -1328,5 +1383,254 @@
     "positional": false,
     "max_voices": 1,
     "priority": 12
+  },
+  "pit_wheel_off": {
+    "asset": "/assets/audio/processed/gameplay/pit_wheel_off_r1.wav",
+    "category": "sfx",
+    "bus": "pit",
+    "bank": "race",
+    "gain": 0.8,
+    "pitch_min": 1,
+    "pitch_max": 1,
+    "gain_min": 1,
+    "gain_max": 1,
+    "cooldown": 0.05,
+    "max_voices": 1,
+    "loop": false,
+    "priority": 70,
+    "positional": true,
+    "variants": [
+      "/assets/audio/processed/gameplay/pit_wheel_off_r1.wav",
+      "/assets/audio/processed/gameplay/pit_wheel_off_r2.wav",
+      "/assets/audio/processed/gameplay/pit_wheel_off_r3.wav"
+    ]
+  },
+  "pit_wheel_laydown": {
+    "asset": "/assets/audio/processed/gameplay/pit_wheel_laydown_r1.wav",
+    "category": "sfx",
+    "bus": "pit",
+    "bank": "race",
+    "gain": 0.8,
+    "pitch_min": 1,
+    "pitch_max": 1,
+    "gain_min": 1,
+    "gain_max": 1,
+    "cooldown": 0.05,
+    "max_voices": 1,
+    "loop": false,
+    "priority": 70,
+    "positional": true,
+    "variants": [
+      "/assets/audio/processed/gameplay/pit_wheel_laydown_r1.wav",
+      "/assets/audio/processed/gameplay/pit_wheel_laydown_r2.wav",
+      "/assets/audio/processed/gameplay/pit_wheel_laydown_r3.wav"
+    ]
+  },
+  "pit_wheel_fit": {
+    "asset": "/assets/audio/processed/gameplay/pit_wheel_fit_r1.wav",
+    "category": "sfx",
+    "bus": "pit",
+    "bank": "race",
+    "gain": 0.8,
+    "pitch_min": 1,
+    "pitch_max": 1,
+    "gain_min": 1,
+    "gain_max": 1,
+    "cooldown": 0.05,
+    "max_voices": 1,
+    "loop": false,
+    "priority": 70,
+    "positional": true,
+    "variants": [
+      "/assets/audio/processed/gameplay/pit_wheel_fit_r1.wav",
+      "/assets/audio/processed/gameplay/pit_wheel_fit_r2.wav",
+      "/assets/audio/processed/gameplay/pit_wheel_fit_r3.wav"
+    ]
+  },
+  "wall_stone_hit": {
+    "asset": "/assets/audio/processed/kart/collision/wall_stone_hit_r1.wav",
+    "category": "sfx",
+    "bus": "collision",
+    "bank": "race",
+    "gain": 0.574,
+    "pitch_min": 1,
+    "pitch_max": 1,
+    "gain_min": 1,
+    "gain_max": 1,
+    "cooldown": 0.25,
+    "max_voices": 1,
+    "loop": false,
+    "priority": 60,
+    "positional": false,
+    "variants": [
+      "/assets/audio/processed/kart/collision/wall_stone_hit_r1.wav",
+      "/assets/audio/processed/kart/collision/wall_stone_hit_r2.wav",
+      "/assets/audio/processed/kart/collision/wall_stone_hit_r3.wav"
+    ]
+  },
+  "wall_ice_hit": {
+    "asset": "/assets/audio/processed/kart/collision/wall_ice_hit_r1.wav",
+    "category": "sfx",
+    "bus": "collision",
+    "bank": "race",
+    "gain": 0.574,
+    "pitch_min": 1,
+    "pitch_max": 1,
+    "gain_min": 1,
+    "gain_max": 1,
+    "cooldown": 0.25,
+    "max_voices": 1,
+    "loop": false,
+    "priority": 60,
+    "positional": false,
+    "variants": [
+      "/assets/audio/processed/kart/collision/wall_ice_hit_r1.wav",
+      "/assets/audio/processed/kart/collision/wall_ice_hit_r2.wav",
+      "/assets/audio/processed/kart/collision/wall_ice_hit_r3.wav"
+    ]
+  },
+  "crowd_start_swell": {
+    "asset": "/assets/audio/processed/race/crowd_start_swell_r1.wav",
+    "category": "sfx",
+    "bus": "crowd",
+    "bank": "race",
+    "gain": 0.6,
+    "pitch_min": 1,
+    "pitch_max": 1,
+    "gain_min": 1,
+    "gain_max": 1,
+    "cooldown": 0.5,
+    "max_voices": 1,
+    "loop": false,
+    "priority": 20,
+    "positional": false,
+    "variants": [
+      "/assets/audio/processed/race/crowd_start_swell_r1.wav",
+      "/assets/audio/processed/race/crowd_start_swell_r2.wav"
+    ]
+  },
+  "crowd_last_lap_swell": {
+    "asset": "/assets/audio/processed/race/crowd_last_lap_swell_r1.wav",
+    "category": "sfx",
+    "bus": "crowd",
+    "bank": "race",
+    "gain": 0.6,
+    "pitch_min": 1,
+    "pitch_max": 1,
+    "gain_min": 1,
+    "gain_max": 1,
+    "cooldown": 0.5,
+    "max_voices": 1,
+    "loop": false,
+    "priority": 20,
+    "positional": false,
+    "variants": [
+      "/assets/audio/processed/race/crowd_last_lap_swell_r1.wav",
+      "/assets/audio/processed/race/crowd_last_lap_swell_r2.wav"
+    ]
+  },
+  "crowd_finish_swell": {
+    "asset": "/assets/audio/processed/race/crowd_finish_swell_r1.wav",
+    "category": "sfx",
+    "bus": "crowd",
+    "bank": "race",
+    "gain": 0.6,
+    "pitch_min": 1,
+    "pitch_max": 1,
+    "gain_min": 1,
+    "gain_max": 1,
+    "cooldown": 0.5,
+    "max_voices": 1,
+    "loop": false,
+    "priority": 20,
+    "positional": false,
+    "variants": [
+      "/assets/audio/processed/race/crowd_finish_swell_r1.wav",
+      "/assets/audio/processed/race/crowd_finish_swell_r3.wav"
+    ]
+  },
+  "press_thud": {
+    "asset": "/assets/audio/processed/worlds/metal_world_1/press_thud.wav",
+    "category": "ambience",
+    "bus": "environment",
+    "bank": "iron_chorus",
+    "gain": 0.34,
+    "pitch_min": 0.98,
+    "pitch_max": 1.02,
+    "gain_min": 0.96,
+    "gain_max": 1,
+    "cooldown": 1,
+    "max_voices": 1,
+    "loop": false,
+    "priority": 65,
+    "positional": true
+  },
+  "structure_creak": {
+    "asset": "/assets/audio/processed/worlds/metal_world_1/structure_creak.wav",
+    "category": "ambience",
+    "bus": "environment",
+    "bank": "iron_chorus",
+    "gain": 0.3,
+    "pitch_min": 0.98,
+    "pitch_max": 1.02,
+    "gain_min": 0.96,
+    "gain_max": 1,
+    "cooldown": 6,
+    "max_voices": 1,
+    "loop": false,
+    "priority": 65,
+    "positional": true
+  },
+  "spark_zap": {
+    "asset": "/assets/audio/processed/worlds/metal_world_1/spark_zap.wav",
+    "category": "ambience",
+    "bus": "environment",
+    "bank": "iron_chorus",
+    "gain": 0.3,
+    "pitch_min": 0.98,
+    "pitch_max": 1.02,
+    "gain_min": 0.96,
+    "gain_max": 1,
+    "cooldown": 6,
+    "max_voices": 1,
+    "loop": false,
+    "priority": 65,
+    "positional": true
+  },
+  "surface_kerb": {
+    "asset": "/assets/audio/processed/kart/drift/surface_kerb.wav",
+    "category": "sfx",
+    "bus": "tires",
+    "bank": "race",
+    "gain": 0.32,
+    "pitch_min": 0.98,
+    "pitch_max": 1.02,
+    "gain_min": 0.96,
+    "gain_max": 1,
+    "cooldown": 0.1,
+    "max_voices": 2,
+    "loop": true,
+    "priority": 70,
+    "positional": false
+  },
+  "crowd_podium_cheer": {
+    "asset": "/assets/audio/processed/race/crowd_finish_swell_r1.wav",
+    "category": "sfx",
+    "bus": "crowd",
+    "bank": "ui",
+    "gain": 0.8,
+    "pitch_min": 1,
+    "pitch_max": 1,
+    "gain_min": 1,
+    "gain_max": 1,
+    "cooldown": 0.5,
+    "max_voices": 1,
+    "loop": false,
+    "priority": 60,
+    "positional": false,
+    "variants": [
+      "/assets/audio/processed/race/crowd_finish_swell_r1.wav",
+      "/assets/audio/processed/race/crowd_finish_swell_r3.wav"
+    ]
   }
 }

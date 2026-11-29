@@ -1,0 +1,10 @@
+{"time": "2026-11-22T22:35:21", "job": "pit-wheel-off-t1", "status": "DONE", "wall_seconds": 2.7, "vram_added_mib": 727.0, "reason": ""}
+{"time": "2026-11-22T22:35:25", "job": "pit-wheel-laydown-t1", "status": "DONE", "wall_seconds": 2.7, "vram_added_mib": 727.0, "reason": ""}
+{"time": "2026-11-22T22:35:29", "job": "pit-wheel-fit-t1", "status": "DONE", "wall_seconds": 2.6, "vram_added_mib": 727.0, "reason": ""}
+{"time": "2026-11-22T22:35:33", "job": "con-stone-impact-t1", "status": "DONE", "wall_seconds": 2.6, "vram_added_mib": 727.0, "reason": ""}
+{"time": "2026-11-22T22:35:37", "job": "con-ice-impact-t1", "status": "DONE", "wall_seconds": 2.7, "vram_added_mib": 727.0, "reason": ""}
+{"time": "2026-11-22T22:35:42", "job": "crowd-start-t1", "status": "DONE", "wall_seconds": 2.7, "vram_added_mib": 727.0, "reason": ""}
+{"time": "2026-11-22T22:35:46", "job": "crowd-last-lap-t1", "status": "DONE", "wall_seconds": 2.8, "vram_added_mib": 727.0, "reason": ""}
+{"time": "2026-11-22T22:35:51", "job": "crowd-finish-t1", "status": "DONE", "wall_seconds": 2.7, "vram_added_mib": 727.0, "reason": ""}
+{"time": "2026-11-22T22:38:28", "job": "crowd-finish-t2", "status": "DONE", "wall_seconds": 2.7, "vram_added_mib": 727.0, "reason": ""}
+{"time": "2026-11-22T22:39:11", "job": "crowd-finish-t3", "status": "DONE", "wall_seconds": 2.7, "vram_added_mib": 727.0, "reason": ""}

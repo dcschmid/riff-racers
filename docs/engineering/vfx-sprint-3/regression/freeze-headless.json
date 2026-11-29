@@ -1,0 +1,602 @@
+[
+ {
+  "seconds": 121,
+  "differing_keys": {},
+  "first_difference": null,
+  "seconds_only_in_one": [],
+  "same_facts": true,
+  "facts": [
+   "racing",
+   "120.02",
+   "12",
+   "12",
+   "0",
+   "0"
+  ],
+  "static_equal": true,
+  "ok": true,
+  "track": "iron_chorus",
+  "scenario": "dry",
+  "pair": "base vs head"
+ },
+ {
+  "seconds": 121,
+  "differing_keys": {},
+  "first_difference": null,
+  "seconds_only_in_one": [],
+  "same_facts": true,
+  "facts": [
+   "racing",
+   "120.02",
+   "12",
+   "12",
+   "0",
+   "0"
+  ],
+  "static_equal": true,
+  "ok": true,
+  "track": "iron_chorus",
+  "scenario": "dry",
+  "pair": "head vs head+effects"
+ },
+ {
+  "seconds": 121,
+  "differing_keys": {},
+  "first_difference": null,
+  "seconds_only_in_one": [],
+  "same_facts": true,
+  "facts": [
+   "racing",
+   "120.02",
+   "12",
+   "12",
+   "0",
+   "0"
+  ],
+  "static_equal": true,
+  "ok": true,
+  "track": "iron_chorus",
+  "scenario": "weather",
+  "pair": "base vs head"
+ },
+ {
+  "seconds": 121,
+  "differing_keys": {},
+  "first_difference": null,
+  "seconds_only_in_one": [],
+  "same_facts": true,
+  "facts": [
+   "racing",
+   "120.02",
+   "12",
+   "12",
+   "0",
+   "0"
+  ],
+  "static_equal": true,
+  "ok": true,
+  "track": "iron_chorus",
+  "scenario": "weather",
+  "pair": "head vs head+effects"
+ },
+ {
+  "seconds": 240,
+  "differing_keys": {},
+  "first_difference": null,
+  "seconds_only_in_one": [],
+  "same_facts": true,
+  "facts": [
+   "finished",
+   "239.27",
+   "12",
+   "36",
+   "12",
+   "0"
+  ],
+  "static_equal": true,
+  "ok": true,
+  "track": "iron_chorus",
+  "scenario": "finish",
+  "pair": "base vs head"
+ },
+ {
+  "seconds": 240,
+  "differing_keys": {},
+  "first_difference": null,
+  "seconds_only_in_one": [],
+  "same_facts": true,
+  "facts": [
+   "finished",
+   "239.27",
+   "12",
+   "36",
+   "12",
+   "0"
+  ],
+  "static_equal": true,
+  "ok": true,
+  "track": "iron_chorus",
+  "scenario": "finish",
+  "pair": "head vs head+effects"
+ },
+ {
+  "seconds": 121,
+  "differing_keys": {},
+  "first_difference": null,
+  "seconds_only_in_one": [],
+  "same_facts": true,
+  "facts": [
+   "racing",
+   "120.02",
+   "12",
+   "12",
+   "0",
+   "0"
+  ],
+  "static_equal": true,
+  "ok": true,
+  "track": "razorline_riot",
+  "scenario": "dry",
+  "pair": "base vs head"
+ },
+ {
+  "seconds": 121,
+  "differing_keys": {},
+  "first_difference": null,
+  "seconds_only_in_one": [],
+  "same_facts": true,
+  "facts": [
+   "racing",
+   "120.02",
+   "12",
+   "12",
+   "0",
+   "0"
+  ],
+  "static_equal": true,
+  "ok": true,
+  "track": "razorline_riot",
+  "scenario": "dry",
+  "pair": "head vs head+effects"
+ },
+ {
+  "seconds": 121,
+  "differing_keys": {},
+  "first_difference": null,
+  "seconds_only_in_one": [],
+  "same_facts": true,
+  "facts": [
+   "racing",
+   "120.02",
+   "12",
+   "12",
+   "0",
+   "0"
+  ],
+  "static_equal": true,
+  "ok": true,
+  "track": "razorline_riot",
+  "scenario": "weather",
+  "pair": "base vs head"
+ },
+ {
+  "seconds": 121,
+  "differing_keys": {},
+  "first_difference": null,
+  "seconds_only_in_one": [],
+  "same_facts": true,
+  "facts": [
+   "racing",
+   "120.02",
+   "12",
+   "12",
+   "0",
+   "0"
+  ],
+  "static_equal": true,
+  "ok": true,
+  "track": "razorline_riot",
+  "scenario": "weather",
+  "pair": "head vs head+effects"
+ },
+ {
+  "seconds": 247,
+  "differing_keys": {},
+  "first_difference": null,
+  "seconds_only_in_one": [],
+  "same_facts": true,
+  "facts": [
+   "finished",
+   "246.10",
+   "12",
+   "36",
+   "12",
+   "0"
+  ],
+  "static_equal": true,
+  "ok": true,
+  "track": "razorline_riot",
+  "scenario": "finish",
+  "pair": "base vs head"
+ },
+ {
+  "seconds": 247,
+  "differing_keys": {},
+  "first_difference": null,
+  "seconds_only_in_one": [],
+  "same_facts": true,
+  "facts": [
+   "finished",
+   "246.10",
+   "12",
+   "36",
+   "12",
+   "0"
+  ],
+  "static_equal": true,
+  "ok": true,
+  "track": "razorline_riot",
+  "scenario": "finish",
+  "pair": "head vs head+effects"
+ },
+ {
+  "seconds": 121,
+  "differing_keys": {},
+  "first_difference": null,
+  "seconds_only_in_one": [],
+  "same_facts": true,
+  "facts": [
+   "racing",
+   "120.02",
+   "12",
+   "12",
+   "0",
+   "0"
+  ],
+  "static_equal": true,
+  "ok": true,
+  "track": "cathedral_of_ash",
+  "scenario": "dry",
+  "pair": "base vs head"
+ },
+ {
+  "seconds": 121,
+  "differing_keys": {},
+  "first_difference": null,
+  "seconds_only_in_one": [],
+  "same_facts": true,
+  "facts": [
+   "racing",
+   "120.02",
+   "12",
+   "12",
+   "0",
+   "0"
+  ],
+  "static_equal": true,
+  "ok": true,
+  "track": "cathedral_of_ash",
+  "scenario": "dry",
+  "pair": "head vs head+effects"
+ },
+ {
+  "seconds": 121,
+  "differing_keys": {},
+  "first_difference": null,
+  "seconds_only_in_one": [],
+  "same_facts": true,
+  "facts": [
+   "racing",
+   "120.02",
+   "12",
+   "12",
+   "0",
+   "0"
+  ],
+  "static_equal": true,
+  "ok": true,
+  "track": "cathedral_of_ash",
+  "scenario": "weather",
+  "pair": "base vs head"
+ },
+ {
+  "seconds": 121,
+  "differing_keys": {},
+  "first_difference": null,
+  "seconds_only_in_one": [],
+  "same_facts": true,
+  "facts": [
+   "racing",
+   "120.02",
+   "12",
+   "12",
+   "0",
+   "0"
+  ],
+  "static_equal": true,
+  "ok": true,
+  "track": "cathedral_of_ash",
+  "scenario": "weather",
+  "pair": "head vs head+effects"
+ },
+ {
+  "seconds": 305,
+  "differing_keys": {},
+  "first_difference": null,
+  "seconds_only_in_one": [],
+  "same_facts": true,
+  "facts": [
+   "finished",
+   "304.90",
+   "12",
+   "36",
+   "12",
+   "0"
+  ],
+  "static_equal": true,
+  "ok": true,
+  "track": "cathedral_of_ash",
+  "scenario": "finish",
+  "pair": "base vs head"
+ },
+ {
+  "seconds": 305,
+  "differing_keys": {},
+  "first_difference": null,
+  "seconds_only_in_one": [],
+  "same_facts": true,
+  "facts": [
+   "finished",
+   "304.90",
+   "12",
+   "36",
+   "12",
+   "0"
+  ],
+  "static_equal": true,
+  "ok": true,
+  "track": "cathedral_of_ash",
+  "scenario": "finish",
+  "pair": "head vs head+effects"
+ },
+ {
+  "seconds": 121,
+  "differing_keys": {},
+  "first_difference": null,
+  "seconds_only_in_one": [],
+  "same_facts": true,
+  "facts": [
+   "racing",
+   "120.02",
+   "12",
+   "12",
+   "0",
+   "0"
+  ],
+  "static_equal": true,
+  "ok": true,
+  "track": "machine_reign",
+  "scenario": "dry",
+  "pair": "base vs head"
+ },
+ {
+  "seconds": 121,
+  "differing_keys": {},
+  "first_difference": null,
+  "seconds_only_in_one": [],
+  "same_facts": true,
+  "facts": [
+   "racing",
+   "120.02",
+   "12",
+   "12",
+   "0",
+   "0"
+  ],
+  "static_equal": true,
+  "ok": true,
+  "track": "machine_reign",
+  "scenario": "dry",
+  "pair": "head vs head+effects"
+ },
+ {
+  "seconds": 121,
+  "differing_keys": {},
+  "first_difference": null,
+  "seconds_only_in_one": [],
+  "same_facts": true,
+  "facts": [
+   "racing",
+   "120.02",
+   "12",
+   "12",
+   "0",
+   "0"
+  ],
+  "static_equal": true,
+  "ok": true,
+  "track": "machine_reign",
+  "scenario": "weather",
+  "pair": "base vs head"
+ },
+ {
+  "seconds": 121,
+  "differing_keys": {},
+  "first_difference": null,
+  "seconds_only_in_one": [],
+  "same_facts": true,
+  "facts": [
+   "racing",
+   "120.02",
+   "12",
+   "12",
+   "0",
+   "0"
+  ],
+  "static_equal": true,
+  "ok": true,
+  "track": "machine_reign",
+  "scenario": "weather",
+  "pair": "head vs head+effects"
+ },
+ {
+  "seconds": 306,
+  "differing_keys": {},
+  "first_difference": null,
+  "seconds_only_in_one": [],
+  "same_facts": true,
+  "facts": [
+   "finished",
+   "305.93",
+   "12",
+   "36",
+   "12",
+   "0"
+  ],
+  "static_equal": true,
+  "ok": true,
+  "track": "machine_reign",
+  "scenario": "finish",
+  "pair": "base vs head"
+ },
+ {
+  "seconds": 306,
+  "differing_keys": {},
+  "first_difference": null,
+  "seconds_only_in_one": [],
+  "same_facts": true,
+  "facts": [
+   "finished",
+   "305.93",
+   "12",
+   "36",
+   "12",
+   "0"
+  ],
+  "static_equal": true,
+  "ok": true,
+  "track": "machine_reign",
+  "scenario": "finish",
+  "pair": "head vs head+effects"
+ },
+ {
+  "seconds": 121,
+  "differing_keys": {},
+  "first_difference": null,
+  "seconds_only_in_one": [],
+  "same_facts": true,
+  "facts": [
+   "racing",
+   "120.02",
+   "12",
+   "12",
+   "0",
+   "0"
+  ],
+  "static_equal": true,
+  "ok": true,
+  "track": "frostfire_run",
+  "scenario": "dry",
+  "pair": "base vs head"
+ },
+ {
+  "seconds": 121,
+  "differing_keys": {},
+  "first_difference": null,
+  "seconds_only_in_one": [],
+  "same_facts": true,
+  "facts": [
+   "racing",
+   "120.02",
+   "12",
+   "12",
+   "0",
+   "0"
+  ],
+  "static_equal": true,
+  "ok": true,
+  "track": "frostfire_run",
+  "scenario": "dry",
+  "pair": "head vs head+effects"
+ },
+ {
+  "seconds": 121,
+  "differing_keys": {},
+  "first_difference": null,
+  "seconds_only_in_one": [],
+  "same_facts": true,
+  "facts": [
+   "racing",
+   "120.02",
+   "12",
+   "12",
+   "0",
+   "0"
+  ],
+  "static_equal": true,
+  "ok": true,
+  "track": "frostfire_run",
+  "scenario": "weather",
+  "pair": "base vs head"
+ },
+ {
+  "seconds": 121,
+  "differing_keys": {},
+  "first_difference": null,
+  "seconds_only_in_one": [],
+  "same_facts": true,
+  "facts": [
+   "racing",
+   "120.02",
+   "12",
+   "12",
+   "0",
+   "0"
+  ],
+  "static_equal": true,
+  "ok": true,
+  "track": "frostfire_run",
+  "scenario": "weather",
+  "pair": "head vs head+effects"
+ },
+ {
+  "seconds": 303,
+  "differing_keys": {},
+  "first_difference": null,
+  "seconds_only_in_one": [],
+  "same_facts": true,
+  "facts": [
+   "finished",
+   "302.50",
+   "12",
+   "36",
+   "12",
+   "0"
+  ],
+  "static_equal": true,
+  "ok": true,
+  "track": "frostfire_run",
+  "scenario": "finish",
+  "pair": "base vs head"
+ },
+ {
+  "seconds": 303,
+  "differing_keys": {},
+  "first_difference": null,
+  "seconds_only_in_one": [],
+  "same_facts": true,
+  "facts": [
+   "finished",
+   "302.50",
+   "12",
+   "36",
+   "12",
+   "0"
+  ],
+  "static_equal": true,
+  "ok": true,
+  "track": "frostfire_run",
+  "scenario": "finish",
+  "pair": "head vs head+effects"
+ }
+]

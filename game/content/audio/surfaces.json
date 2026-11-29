@@ -13,5 +13,10 @@
     "sound": "surface_offroad",
     "gain": 1,
     "pitch": 0.9
+  },
+  "kerb": {
+    "sound": "surface_kerb",
+    "gain": 1,
+    "pitch": 0.9
   }
 }

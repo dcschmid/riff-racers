@@ -1,0 +1,20 @@
+{
+ "schema": "rr-gaf-jobs/1",
+ "note": "S4-06 tooling-test jobs only. They prove the queue and the metadata; they are not candidates and are never adopted. Real candidate jobs belong to S4-07/S4-08 and must name a gap_id of audio-gap-matrix.csv.",
+ "jobs": [
+  {
+   "id": "tooling-test-sfx-v1",
+   "purpose": "tooling_test",
+   "preset": "sfx-pit",
+   "subject": "a single short ratchet click of a wrench on a metal wheel nut",
+   "duration": 2
+  },
+  {
+   "id": "tooling-test-music-v1",
+   "purpose": "tooling_test",
+   "preset": "music-stinger",
+   "subject": "Heavy metal riff test, galloping palm-muted guitars, steady double-kick drums",
+   "duration": 10
+  }
+ ]
+}

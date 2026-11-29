@@ -1,0 +1,42 @@
+[
+ {
+  "seconds": 172,
+  "differing_keys": {},
+  "first_difference": null,
+  "seconds_only_in_one": [],
+  "same_facts": true,
+  "facts": [
+   "finished",
+   "854.45",
+   "12",
+   "132",
+   "12",
+   "11"
+  ],
+  "static_equal": true,
+  "ok": true,
+  "track": "iron_chorus",
+  "scenario": "wfinish",
+  "pair": "base vs head"
+ },
+ {
+  "seconds": 172,
+  "differing_keys": {},
+  "first_difference": null,
+  "seconds_only_in_one": [],
+  "same_facts": true,
+  "facts": [
+   "finished",
+   "854.45",
+   "12",
+   "132",
+   "12",
+   "11"
+  ],
+  "static_equal": true,
+  "ok": true,
+  "track": "iron_chorus",
+  "scenario": "wfinish",
+  "pair": "head vs head+effects"
+ }
+]

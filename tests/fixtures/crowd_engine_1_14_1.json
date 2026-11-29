@@ -1,0 +1,2217 @@
+{
+ "engine": "Defold 1.14.1 (debug), Vulkan Radeon 890M, OpenAL Soft wave backend",
+ "method": "world_mix.py capture --mode race (twelve karts, three laps, the AI drives the player, seed 731), with and without racing.audio_crowd=0 in the same build",
+ "schema": "rr-crowd-engine/1",
+ "tracks": {
+  "cathedral_of_ash": {
+   "added_by_the_answer": {
+    "final_lap": {
+     "added_db": 0.3,
+     "after_diff_db": 0.3,
+     "after_with": -27.0,
+     "after_without": -27.3,
+     "band_diff_db": [
+      0.2,
+      0.0,
+      0.3,
+      -0.1,
+      0.4,
+      1.2,
+      1.0,
+      0.3,
+      0.2,
+      0.0
+     ],
+     "rise_with_db": 2.3,
+     "rise_without_db": 2.0
+    },
+    "finish": {
+     "added_db": 0.9,
+     "after_diff_db": 1.0,
+     "after_with": -29.6,
+     "after_without": -30.6,
+     "band_diff_db": [
+      -2.4,
+      0.1,
+      0.3,
+      0.3,
+      1.8,
+      2.8,
+      6.4,
+      7.1,
+      2.4,
+      0.9
+     ],
+     "rise_with_db": -1.3,
+     "rise_without_db": -2.2
+    },
+    "go": {
+     "added_db": 0.3,
+     "after_diff_db": 0.2,
+     "after_with": -27.6,
+     "after_without": -27.8,
+     "band_diff_db": [
+      0.3,
+      0.1,
+      -0.4,
+      -0.6,
+      1.8,
+      6.3,
+      4.3,
+      1.6,
+      0.3,
+      -0.1
+     ],
+     "rise_with_db": 5.8,
+     "rise_without_db": 5.5
+    }
+   },
+   "audio_ms": {
+    "mean": 0.54,
+    "p95": 2.0,
+    "peak": 9.642
+   },
+   "before": {
+    "audio_ms": {
+     "mean": 0.65,
+     "p95": 2.0,
+     "peak": 45.631
+    },
+    "crowd_events": 0,
+    "edge_windows": {
+     "final_lap": {
+      "after": {
+       "bands_db": [
+        -59.1,
+        -32.6,
+        -36.2,
+        -36.9,
+        -42.3,
+        -42.9,
+        -50.8,
+        -57.1,
+        -61.5,
+        -74.4
+       ],
+       "lufs": -27.3,
+       "true_peak": -17.4
+      },
+      "before": {
+       "bands_db": [
+        -61.5,
+        -34.5,
+        -38.1,
+        -38.7,
+        -44.4,
+        -47.2,
+        -52.5,
+        -55.6,
+        -60.0,
+        -74.8
+       ],
+       "lufs": -29.3,
+       "true_peak": -17.4
+      },
+      "epoch": 1795700530.247
+     },
+     "finish": {
+      "after": {
+       "bands_db": [
+        -61.3,
+        -38.1,
+        -41.5,
+        -42.1,
+        -44.2,
+        -43.6,
+        -54.8,
+        -63.0,
+        -69.1,
+        -87.3
+       ],
+       "lufs": -30.6,
+       "true_peak": -18.1
+      },
+      "before": {
+       "bands_db": [
+        -60.3,
+        -32.7,
+        -36.3,
+        -37.1,
+        -42.7,
+        -46.2,
+        -51.4,
+        -56.1,
+        -60.2,
+        -75.6
+       ],
+       "lufs": -28.4,
+       "true_peak": -19.9
+      },
+      "epoch": 1795700629.731
+     },
+     "go": {
+      "after": {
+       "bands_db": [
+        -46.7,
+        -30.6,
+        -35.4,
+        -38.7,
+        -43.9,
+        -46.4,
+        -53.7,
+        -59.2,
+        -63.9,
+        -78.9
+       ],
+       "lufs": -27.8,
+       "true_peak": -16.8
+      },
+      "before": {
+       "bands_db": [
+        -35.9,
+        -42.7,
+        -46.9,
+        -52.0,
+        -38.9,
+        -51.2,
+        -69.0,
+        -66.4,
+        -72.0,
+        -96.1
+       ],
+       "lufs": -33.3,
+       "true_peak": -19.4
+      },
+      "epoch": 1795700333.525
+     }
+    },
+    "edges_wall": {
+     "final_lap": 1795700530.247,
+     "finish": 1795700629.731,
+     "go": 1795700333.525
+    },
+    "extra": [
+     "racing.audio_crowd=0"
+    ],
+    "finished": true,
+    "script_errors": 0
+   },
+   "counts": {
+    "crowd_voices_peak": 2,
+    "far": 0,
+    "final_lap": 1,
+    "finish": 1,
+    "go": 1,
+    "held": 0,
+    "merged": 0,
+    "played": 3,
+    "refused": 0,
+    "silent": 0,
+    "swells_peak": 1
+   },
+   "crowd_loops": {
+    "bell_tower": {
+     "0": 4,
+     "1": 20
+    },
+    "cloister": {
+     "0": 7
+    },
+    "final_nave": {
+     "1": 36
+    },
+    "grand_apse": {
+     "0": 30
+    },
+    "nave": {
+     "1": 24
+    },
+    "north_transept": {
+     "0": 37
+    },
+    "ruined_gallery": {
+     "0": 42,
+     "1": 38
+    },
+    "south_transept": {
+     "0": 10
+    }
+   },
+   "denied": {
+    "by_reason": "0/0/14/0/0",
+    "top": "same_sound:mw_crowd_distant=12,same_sound:mw_structure_creak=2"
+   },
+   "edge_race_time_s": {
+    "with": {
+     "final_lap": 196.717,
+     "finish": 296.183,
+     "go": 0
+    },
+    "without": {
+     "final_lap": 196.717,
+     "finish": 296.183,
+     "go": 0
+    }
+   },
+   "edge_time_shift_s": {
+    "final_lap": 0.0,
+    "finish": 0.0,
+    "go": 0
+   },
+   "edge_windows": {
+    "final_lap": {
+     "after": {
+      "bands_db": [
+       -58.9,
+       -32.6,
+       -35.9,
+       -37.0,
+       -41.9,
+       -41.7,
+       -49.8,
+       -56.8,
+       -61.3,
+       -74.4
+      ],
+      "lufs": -27.0,
+      "true_peak": -17.2
+     },
+     "before": {
+      "bands_db": [
+       -60.4,
+       -34.7,
+       -37.9,
+       -38.9,
+       -44.6,
+       -47.3,
+       -52.4,
+       -55.4,
+       -59.6,
+       -74.6
+      ],
+      "lufs": -29.3,
+      "true_peak": -18.9
+     },
+     "epoch": 1795699268.675
+    },
+    "finish": {
+     "after": {
+      "bands_db": [
+       -63.7,
+       -38.0,
+       -41.2,
+       -41.8,
+       -42.4,
+       -40.8,
+       -48.4,
+       -55.9,
+       -66.7,
+       -86.4
+      ],
+      "lufs": -29.6,
+      "true_peak": -17.0
+     },
+     "before": {
+      "bands_db": [
+       -60.5,
+       -32.7,
+       -35.8,
+       -37.1,
+       -42.8,
+       -46.4,
+       -51.4,
+       -55.8,
+       -60.1,
+       -75.4
+      ],
+      "lufs": -28.3,
+      "true_peak": -19.7
+     },
+     "epoch": 1795699368.144
+    },
+    "go": {
+     "after": {
+      "bands_db": [
+       -46.4,
+       -30.5,
+       -35.8,
+       -39.3,
+       -42.1,
+       -40.1,
+       -49.4,
+       -57.6,
+       -63.6,
+       -79.0
+      ],
+      "lufs": -27.6,
+      "true_peak": -15.7
+     },
+     "before": {
+      "bands_db": [
+       -36.0,
+       -42.8,
+       -47.0,
+       -51.9,
+       -39.0,
+       -51.0,
+       -69.0,
+       -66.3,
+       -72.1,
+       -96.0
+      ],
+      "lufs": -33.4,
+      "true_peak": -19.4
+     },
+     "epoch": 1795699071.958
+    }
+   },
+   "edges_wall": {
+    "final_lap": 1795699268.675,
+    "finish": 1795699368.144,
+    "go": 1795699071.958
+   },
+   "events": [
+    {
+     "distance": 0.0,
+     "driver": 1,
+     "epoch": 1795699071.952,
+     "gain": 0.37,
+     "kind": "go",
+     "outcome": "played",
+     "race": 0.0,
+     "sound": "crowd_start_swell",
+     "voices": 2,
+     "zone": "pit"
+    },
+    {
+     "distance": 0.0,
+     "driver": 1,
+     "epoch": 1795699268.67,
+     "gain": 0.48,
+     "kind": "final_lap",
+     "outcome": "played",
+     "race": 196.717,
+     "sound": "crowd_last_lap_swell",
+     "voices": 2,
+     "zone": "nave"
+    },
+    {
+     "distance": 0.0,
+     "driver": 1,
+     "epoch": 1795699368.138,
+     "gain": 0.47,
+     "kind": "finish",
+     "outcome": "played",
+     "race": 296.183,
+     "sound": "crowd_finish_swell",
+     "voices": 2,
+     "zone": "nave"
+    }
+   ],
+   "extra": [],
+   "finished": true,
+   "match": {
+    "final_lap": {
+     "edge": true,
+     "events": 1,
+     "gain": 0.48,
+     "lag_s": -0.005,
+     "outcomes": [
+      "played"
+     ],
+     "zone": "nave"
+    },
+    "finish": {
+     "edge": true,
+     "events": 1,
+     "gain": 0.47,
+     "lag_s": -0.006,
+     "outcomes": [
+      "played"
+     ],
+     "zone": "nave"
+    },
+    "go": {
+     "edge": true,
+     "events": 1,
+     "gain": 0.37,
+     "lag_s": -0.006,
+     "outcomes": [
+      "played"
+     ],
+     "zone": "pit"
+    }
+   },
+   "mode": "race",
+   "script_errors": 0,
+   "track": "cathedral_of_ash",
+   "voices_all_peak": 23
+  },
+  "frostfire_run": {
+   "added_by_the_answer": {
+    "final_lap": {
+     "added_db": 0.5,
+     "after_diff_db": 0.5,
+     "after_with": -26.8,
+     "after_without": -27.3,
+     "band_diff_db": [
+      0.0,
+      0.1,
+      0.0,
+      0.1,
+      1.7,
+      4.1,
+      5.0,
+      3.3,
+      5.1,
+      8.2
+     ],
+     "rise_with_db": 0.7,
+     "rise_without_db": 0.2
+    },
+    "finish": {
+     "added_db": 1.4,
+     "after_diff_db": 1.4,
+     "after_with": -29.1,
+     "after_without": -30.5,
+     "band_diff_db": [
+      -0.3,
+      0.1,
+      -0.1,
+      0.0,
+      2.3,
+      3.6,
+      4.8,
+      5.1,
+      3.1,
+      0.7
+     ],
+     "rise_with_db": -1.6,
+     "rise_without_db": -3.0
+    },
+    "go": {
+     "added_db": 0.3,
+     "after_diff_db": 0.5,
+     "after_with": -27.3,
+     "after_without": -27.8,
+     "band_diff_db": [
+      1.1,
+      0.1,
+      -0.1,
+      -0.1,
+      2.1,
+      5.4,
+      3.5,
+      1.3,
+      0.5,
+      -0.1
+     ],
+     "rise_with_db": 6.1,
+     "rise_without_db": 5.8
+    }
+   },
+   "audio_ms": {
+    "mean": 0.503,
+    "p95": 2.0,
+    "peak": 12.233
+   },
+   "before": {
+    "audio_ms": {
+     "mean": 0.624,
+     "p95": 2.0,
+     "peak": 17.687
+    },
+    "crowd_events": 0,
+    "edge_windows": {
+     "final_lap": {
+      "after": {
+       "bands_db": [
+        -60.9,
+        -32.6,
+        -36.3,
+        -37.2,
+        -42.6,
+        -42.8,
+        -49.1,
+        -55.6,
+        -61.7,
+        -74.5
+       ],
+       "lufs": -27.3,
+       "true_peak": -16.7
+      },
+      "before": {
+       "bands_db": [
+        -63.1,
+        -36.7,
+        -36.0,
+        -36.9,
+        -42.9,
+        -42.3,
+        -43.5,
+        -43.1,
+        -46.4,
+        -62.6
+       ],
+       "lufs": -27.5,
+       "true_peak": -16.3
+      },
+      "epoch": 1795701206.785
+     },
+     "finish": {
+      "after": {
+       "bands_db": [
+        -64.5,
+        -38.0,
+        -41.7,
+        -42.6,
+        -45.4,
+        -43.3,
+        -50.8,
+        -57.6,
+        -68.2,
+        -85.3
+       ],
+       "lufs": -30.5,
+       "true_peak": -17.7
+      },
+      "before": {
+       "bands_db": [
+        -64.5,
+        -37.0,
+        -36.5,
+        -36.7,
+        -43.1,
+        -42.2,
+        -43.5,
+        -43.0,
+        -45.8,
+        -61.7
+       ],
+       "lufs": -27.5,
+       "true_peak": -14.9
+      },
+      "epoch": 1795701310.436
+     },
+     "go": {
+      "after": {
+       "bands_db": [
+        -48.4,
+        -30.8,
+        -35.8,
+        -38.9,
+        -44.0,
+        -44.3,
+        -50.6,
+        -57.1,
+        -64.4,
+        -78.3
+       ],
+       "lufs": -27.8,
+       "true_peak": -16.3
+      },
+      "before": {
+       "bands_db": [
+        -36.4,
+        -43.2,
+        -48.3,
+        -54.3,
+        -38.9,
+        -51.5,
+        -63.9,
+        -67.5,
+        -78.9,
+        -96.1
+       ],
+       "lufs": -33.6,
+       "true_peak": -19.1
+      },
+      "epoch": 1795700997.599
+     }
+    },
+    "edges_wall": {
+     "final_lap": 1795701206.785,
+     "finish": 1795701310.436,
+     "go": 1795700997.599
+    },
+    "extra": [
+     "racing.audio_crowd=0"
+    ],
+    "finished": true,
+    "script_errors": 0
+   },
+   "counts": {
+    "crowd_voices_peak": 3,
+    "far": 0,
+    "final_lap": 1,
+    "finish": 1,
+    "go": 1,
+    "held": 0,
+    "merged": 0,
+    "played": 3,
+    "refused": 0,
+    "silent": 0,
+    "swells_peak": 1
+   },
+   "crowd_loops": {
+    "collapse": {
+     "0": 42
+    },
+    "fang": {
+     "0": 42
+    },
+    "maw": {
+     "0": 9
+    },
+    "pit": {
+     "1": 3,
+     "2": 1
+    },
+    "rift": {
+     "1": 51
+    },
+    "split": {
+     "0": 31
+    },
+    "start": {
+     "1": 26
+    },
+    "valhalla": {
+     "1": 45
+    }
+   },
+   "denied": {
+    "by_reason": "0/0/8/0/0",
+    "top": "same_sound:mw_furnace_steam=8"
+   },
+   "edge_race_time_s": {
+    "with": {
+     "final_lap": 209.167,
+     "finish": 312.833,
+     "go": 0
+    },
+    "without": {
+     "final_lap": 209.167,
+     "finish": 312.833,
+     "go": 0
+    }
+   },
+   "edge_time_shift_s": {
+    "final_lap": 0.0,
+    "finish": 0.0,
+    "go": 0
+   },
+   "edge_windows": {
+    "final_lap": {
+     "after": {
+      "bands_db": [
+       -60.9,
+       -32.5,
+       -36.3,
+       -37.1,
+       -40.9,
+       -38.7,
+       -44.1,
+       -52.3,
+       -56.6,
+       -66.3
+      ],
+      "lufs": -26.8,
+      "true_peak": -17.0
+     },
+     "before": {
+      "bands_db": [
+       -63.0,
+       -37.2,
+       -36.0,
+       -36.8,
+       -42.7,
+       -42.1,
+       -43.2,
+       -42.8,
+       -45.8,
+       -61.8
+      ],
+      "lufs": -27.5,
+      "true_peak": -16.0
+     },
+     "epoch": 1795699943.676
+    },
+    "finish": {
+     "after": {
+      "bands_db": [
+       -64.8,
+       -37.9,
+       -41.8,
+       -42.6,
+       -43.1,
+       -39.7,
+       -46.0,
+       -52.5,
+       -65.1,
+       -84.6
+      ],
+      "lufs": -29.1,
+      "true_peak": -17.7
+     },
+     "before": {
+      "bands_db": [
+       -64.6,
+       -37.3,
+       -36.5,
+       -36.6,
+       -42.6,
+       -42.1,
+       -43.3,
+       -42.8,
+       -45.9,
+       -62.1
+      ],
+      "lufs": -27.5,
+      "true_peak": -16.8
+     },
+     "epoch": 1795700047.352
+    },
+    "go": {
+     "after": {
+      "bands_db": [
+       -47.3,
+       -30.7,
+       -35.9,
+       -39.0,
+       -41.9,
+       -38.9,
+       -47.1,
+       -55.8,
+       -63.9,
+       -78.4
+      ],
+      "lufs": -27.3,
+      "true_peak": -16.4
+     },
+     "before": {
+      "bands_db": [
+       -36.4,
+       -43.2,
+       -48.4,
+       -53.9,
+       -38.8,
+       -51.5,
+       -64.1,
+       -67.4,
+       -78.8,
+       -96.3
+      ],
+      "lufs": -33.4,
+      "true_peak": -19.5
+     },
+     "epoch": 1795699734.514
+    }
+   },
+   "edges_wall": {
+    "final_lap": 1795699943.676,
+    "finish": 1795700047.352,
+    "go": 1795699734.514
+   },
+   "events": [
+    {
+     "distance": 0.0,
+     "driver": 1,
+     "epoch": 1795699734.508,
+     "gain": 0.43,
+     "kind": "go",
+     "outcome": "played",
+     "race": 0.0,
+     "sound": "crowd_start_swell",
+     "voices": 2,
+     "zone": "pit"
+    },
+    {
+     "distance": 0.0,
+     "driver": 1,
+     "epoch": 1795699943.672,
+     "gain": 0.54,
+     "kind": "final_lap",
+     "outcome": "played",
+     "race": 209.167,
+     "sound": "crowd_last_lap_swell",
+     "voices": 3,
+     "zone": "start"
+    },
+    {
+     "distance": 0.0,
+     "driver": 1,
+     "epoch": 1795700047.346,
+     "gain": 0.54,
+     "kind": "finish",
+     "outcome": "played",
+     "race": 312.833,
+     "sound": "crowd_finish_swell",
+     "voices": 3,
+     "zone": "start"
+    }
+   ],
+   "extra": [],
+   "finished": true,
+   "match": {
+    "final_lap": {
+     "edge": true,
+     "events": 1,
+     "gain": 0.54,
+     "lag_s": -0.004,
+     "outcomes": [
+      "played"
+     ],
+     "zone": "start"
+    },
+    "finish": {
+     "edge": true,
+     "events": 1,
+     "gain": 0.54,
+     "lag_s": -0.006,
+     "outcomes": [
+      "played"
+     ],
+     "zone": "start"
+    },
+    "go": {
+     "edge": true,
+     "events": 1,
+     "gain": 0.43,
+     "lag_s": -0.006,
+     "outcomes": [
+      "played"
+     ],
+     "zone": "pit"
+    }
+   },
+   "mode": "race",
+   "script_errors": 0,
+   "track": "frostfire_run",
+   "voices_all_peak": 18
+  },
+  "iron_chorus": {
+   "added_by_the_answer": {
+    "final_lap": {
+     "added_db": 0.8,
+     "after_diff_db": 0.4,
+     "after_with": -26.8,
+     "after_without": -27.2,
+     "band_diff_db": [
+      -0.4,
+      -1.0,
+      -0.4,
+      -0.2,
+      1.1,
+      2.4,
+      1.9,
+      2.6,
+      3.2,
+      2.8
+     ],
+     "rise_with_db": -1.8,
+     "rise_without_db": -2.6
+    },
+    "finish": {
+     "added_db": 2.1,
+     "after_diff_db": 1.9,
+     "after_with": -28.3,
+     "after_without": -30.2,
+     "band_diff_db": [
+      0.4,
+      -0.5,
+      0.8,
+      1.4,
+      4.9,
+      6.2,
+      8.6,
+      5.1,
+      6.9,
+      6.6
+     ],
+     "rise_with_db": -3.8,
+     "rise_without_db": -5.9
+    },
+    "go": {
+     "added_db": 0.9,
+     "after_diff_db": 0.6,
+     "after_with": -26.7,
+     "after_without": -27.3,
+     "band_diff_db": [
+      6.5,
+      0.4,
+      0.0,
+      -1.0,
+      4.1,
+      4.6,
+      2.9,
+      0.8,
+      -0.2,
+      -1.7
+     ],
+     "rise_with_db": 6.7,
+     "rise_without_db": 5.8
+    }
+   },
+   "audio_ms": {
+    "mean": 0.529,
+    "p95": 2.0,
+    "peak": 10.375
+   },
+   "before": {
+    "audio_ms": {
+     "mean": 0.55,
+     "p95": 2.0,
+     "peak": 9.649
+    },
+    "crowd_events": 0,
+    "edge_windows": {
+     "final_lap": {
+      "after": {
+       "bands_db": [
+        -62.1,
+        -33.5,
+        -36.7,
+        -37.4,
+        -42.4,
+        -39.9,
+        -46.0,
+        -48.4,
+        -52.7,
+        -67.6
+       ],
+       "lufs": -27.2,
+       "true_peak": -16.7
+      },
+      "before": {
+       "bands_db": [
+        -65.0,
+        -38.3,
+        -36.5,
+        -37.3,
+        -37.7,
+        -34.8,
+        -36.4,
+        -37.8,
+        -40.4,
+        -54.2
+       ],
+       "lufs": -24.6,
+       "true_peak": -12.7
+      },
+      "epoch": 1795697132.506
+     },
+     "finish": {
+      "after": {
+       "bands_db": [
+        -66.5,
+        -38.2,
+        -41.7,
+        -42.5,
+        -44.3,
+        -41.5,
+        -50.2,
+        -55.3,
+        -67.5,
+        -83.3
+       ],
+       "lufs": -30.2,
+       "true_peak": -15.6
+      },
+      "before": {
+       "bands_db": [
+        -61.4,
+        -36.3,
+        -35.9,
+        -36.2,
+        -37.6,
+        -34.8,
+        -36.6,
+        -37.7,
+        -40.6,
+        -54.3
+       ],
+       "lufs": -24.3,
+       "true_peak": -14.0
+      },
+      "epoch": 1795697208.628
+     },
+     "go": {
+      "after": {
+       "bands_db": [
+        -49.1,
+        -30.6,
+        -35.8,
+        -39.1,
+        -43.7,
+        -40.0,
+        -46.5,
+        -52.5,
+        -64.2,
+        -78.6
+       ],
+       "lufs": -27.3,
+       "true_peak": -16.4
+      },
+      "before": {
+       "bands_db": [
+        -35.9,
+        -42.0,
+        -47.7,
+        -54.3,
+        -38.9,
+        -49.6,
+        -56.7,
+        -61.2,
+        -78.2,
+        -97.3
+       ],
+       "lufs": -33.1,
+       "true_peak": -18.8
+      },
+      "epoch": 1795696982.125
+     }
+    },
+    "edges_wall": {
+     "final_lap": 1795697132.506,
+     "finish": 1795697208.628,
+     "go": 1795696982.125
+    },
+    "extra": [
+     "racing.audio_crowd=0"
+    ],
+    "finished": true,
+    "script_errors": 0
+   },
+   "counts": {
+    "crowd_voices_peak": 2,
+    "far": 0,
+    "final_lap": 1,
+    "finish": 1,
+    "go": 1,
+    "held": 0,
+    "merged": 0,
+    "played": 3,
+    "refused": 0,
+    "silent": 0,
+    "swells_peak": 1
+   },
+   "crowd_loops": {
+    "arena": {
+     "1": 58
+    },
+    "backstage": {
+     "1": 16
+    },
+    "canyon": {
+     "1": 34
+    },
+    "forge": {
+     "1": 12
+    },
+    "guitar": {
+     "1": 51
+    },
+    "jump": {
+     "1": 19
+    }
+   },
+   "denied": {
+    "by_reason": "0/0/0/0/0",
+    "top": "none"
+   },
+   "edge_race_time_s": {
+    "with": {
+     "final_lap": 150.383,
+     "finish": 226.5,
+     "go": 0
+    },
+    "without": {
+     "final_lap": 150.383,
+     "finish": 226.5,
+     "go": 0
+    }
+   },
+   "edge_time_shift_s": {
+    "final_lap": 0.0,
+    "finish": 0.0,
+    "go": 0
+   },
+   "edge_windows": {
+    "final_lap": {
+     "after": {
+      "bands_db": [
+       -62.5,
+       -34.5,
+       -37.1,
+       -37.6,
+       -41.3,
+       -37.5,
+       -44.1,
+       -45.8,
+       -49.5,
+       -64.8
+      ],
+      "lufs": -26.8,
+      "true_peak": -16.6
+     },
+     "before": {
+      "bands_db": [
+       -64.5,
+       -36.1,
+       -36.8,
+       -37.7,
+       -37.3,
+       -35.6,
+       -37.2,
+       -38.6,
+       -41.2,
+       -54.7
+      ],
+      "lufs": -25.0,
+      "true_peak": -14.1
+     },
+     "epoch": 1795696865.145
+    },
+    "finish": {
+     "after": {
+      "bands_db": [
+       -66.1,
+       -38.7,
+       -40.9,
+       -41.1,
+       -39.4,
+       -35.3,
+       -41.6,
+       -50.2,
+       -60.6,
+       -76.7
+      ],
+      "lufs": -28.3,
+      "true_peak": -15.7
+     },
+     "before": {
+      "bands_db": [
+       -61.6,
+       -34.8,
+       -35.1,
+       -36.3,
+       -37.2,
+       -34.9,
+       -37.3,
+       -38.4,
+       -41.1,
+       -54.9
+      ],
+      "lufs": -24.5,
+      "true_peak": -12.7
+     },
+     "epoch": 1795696941.275
+    },
+    "go": {
+     "after": {
+      "bands_db": [
+       -42.6,
+       -30.2,
+       -35.8,
+       -40.1,
+       -39.6,
+       -35.4,
+       -43.6,
+       -51.7,
+       -64.4,
+       -80.3
+      ],
+      "lufs": -26.7,
+      "true_peak": -16.3
+     },
+     "before": {
+      "bands_db": [
+       -36.4,
+       -42.5,
+       -48.0,
+       -52.4,
+       -38.8,
+       -50.1,
+       -57.6,
+       -61.1,
+       -75.2,
+       -95.9
+      ],
+      "lufs": -33.4,
+      "true_peak": -18.8
+     },
+     "epoch": 1795696714.475
+    }
+   },
+   "edges_wall": {
+    "final_lap": 1795696865.145,
+    "finish": 1795696941.275,
+    "go": 1795696714.475
+   },
+   "events": [
+    {
+     "distance": 0.0,
+     "driver": 1,
+     "epoch": 1795696714.469,
+     "gain": 0.56,
+     "kind": "go",
+     "outcome": "played",
+     "race": 0.0,
+     "sound": "crowd_start_swell",
+     "voices": 2,
+     "zone": "pit"
+    },
+    {
+     "distance": 0.0,
+     "driver": 1,
+     "epoch": 1795696865.138,
+     "gain": 0.68,
+     "kind": "final_lap",
+     "outcome": "played",
+     "race": 150.383,
+     "sound": "crowd_last_lap_swell",
+     "voices": 2,
+     "zone": "arena"
+    },
+    {
+     "distance": 0.0,
+     "driver": 1,
+     "epoch": 1795696941.266,
+     "gain": 0.63,
+     "kind": "finish",
+     "outcome": "played",
+     "race": 226.5,
+     "sound": "crowd_finish_swell",
+     "voices": 2,
+     "zone": "arena"
+    }
+   ],
+   "extra": [],
+   "finished": true,
+   "match": {
+    "final_lap": {
+     "edge": true,
+     "events": 1,
+     "gain": 0.68,
+     "lag_s": -0.007,
+     "outcomes": [
+      "played"
+     ],
+     "zone": "arena"
+    },
+    "finish": {
+     "edge": true,
+     "events": 1,
+     "gain": 0.63,
+     "lag_s": -0.009,
+     "outcomes": [
+      "played"
+     ],
+     "zone": "arena"
+    },
+    "go": {
+     "edge": true,
+     "events": 1,
+     "gain": 0.56,
+     "lag_s": -0.006,
+     "outcomes": [
+      "played"
+     ],
+     "zone": "pit"
+    }
+   },
+   "mode": "race",
+   "script_errors": 0,
+   "track": "iron_chorus",
+   "voices_all_peak": 21
+  },
+  "machine_reign": {
+   "added_by_the_answer": {
+    "final_lap": {
+     "added_db": 0.5,
+     "after_diff_db": 0.4,
+     "after_with": -26.9,
+     "after_without": -27.3,
+     "band_diff_db": [
+      0.1,
+      0.0,
+      0.1,
+      -0.1,
+      1.4,
+      3.4,
+      5.1,
+      3.4,
+      4.3,
+      7.2
+     ],
+     "rise_with_db": 1.3,
+     "rise_without_db": 0.8
+    },
+    "finish": {
+     "added_db": 1.0,
+     "after_diff_db": 1.0,
+     "after_with": -29.3,
+     "after_without": -30.3,
+     "band_diff_db": [
+      -0.4,
+      0.2,
+      0.2,
+      0.0,
+      2.1,
+      2.8,
+      6.1,
+      7.2,
+      2.6,
+      1.0
+     ],
+     "rise_with_db": -1.1,
+     "rise_without_db": -2.1
+    },
+    "go": {
+     "added_db": 0.5,
+     "after_diff_db": 0.3,
+     "after_with": -27.7,
+     "after_without": -28.0,
+     "band_diff_db": [
+      2.5,
+      0.3,
+      -0.1,
+      -0.5,
+      2.2,
+      6.2,
+      4.3,
+      1.9,
+      0.2,
+      -0.4
+     ],
+     "rise_with_db": 6.4,
+     "rise_without_db": 5.9
+    }
+   },
+   "audio_ms": {
+    "mean": 0.455,
+    "p95": 2.0,
+    "peak": 10.916
+   },
+   "before": {
+    "audio_ms": {
+     "mean": 0.504,
+     "p95": 2.0,
+     "peak": 12.58
+    },
+    "crowd_events": 0,
+    "edge_windows": {
+     "final_lap": {
+      "after": {
+       "bands_db": [
+        -60.5,
+        -32.6,
+        -36.3,
+        -36.9,
+        -42.2,
+        -42.4,
+        -50.6,
+        -57.4,
+        -61.8,
+        -74.5
+       ],
+       "lufs": -27.3,
+       "true_peak": -16.7
+      },
+      "before": {
+       "bands_db": [
+        -61.0,
+        -32.5,
+        -36.2,
+        -37.0,
+        -42.8,
+        -46.2,
+        -51.5,
+        -57.3,
+        -61.8,
+        -74.4
+       ],
+       "lufs": -28.1,
+       "true_peak": -21.3
+      },
+      "epoch": 1795700873.495
+     },
+     "finish": {
+      "after": {
+       "bands_db": [
+        -64.0,
+        -37.8,
+        -41.5,
+        -40.8,
+        -43.2,
+        -42.9,
+        -54.1,
+        -63.5,
+        -70.2,
+        -86.4
+       ],
+       "lufs": -30.3,
+       "true_peak": -18.0
+      },
+      "before": {
+       "bands_db": [
+        -61.0,
+        -32.6,
+        -36.2,
+        -37.1,
+        -42.8,
+        -46.2,
+        -51.5,
+        -57.4,
+        -61.7,
+        -74.5
+       ],
+       "lufs": -28.2,
+       "true_peak": -20.9
+      },
+      "epoch": 1795700973.955
+     },
+     "go": {
+      "after": {
+       "bands_db": [
+        -47.1,
+        -30.7,
+        -35.8,
+        -38.8,
+        -43.8,
+        -46.0,
+        -53.8,
+        -60.6,
+        -65.4,
+        -79.3
+       ],
+       "lufs": -28.0,
+       "true_peak": -16.7
+      },
+      "before": {
+       "bands_db": [
+        -37.3,
+        -44.1,
+        -48.9,
+        -53.2,
+        -38.9,
+        -51.5,
+        -69.5,
+        -69.5,
+        -78.4,
+        -97.3
+       ],
+       "lufs": -33.9,
+       "true_peak": -19.5
+      },
+      "epoch": 1795700671.386
+     }
+    },
+    "edges_wall": {
+     "final_lap": 1795700873.495,
+     "finish": 1795700973.955,
+     "go": 1795700671.386
+    },
+    "extra": [
+     "racing.audio_crowd=0"
+    ],
+    "finished": true,
+    "script_errors": 0
+   },
+   "counts": {
+    "crowd_voices_peak": 2,
+    "far": 0,
+    "final_lap": 1,
+    "finish": 1,
+    "go": 1,
+    "held": 0,
+    "merged": 0,
+    "played": 3,
+    "refused": 0,
+    "silent": 0,
+    "swells_peak": 1
+   },
+   "crowd_loops": {
+    "bridge": {
+     "0": 21
+    },
+    "cliff": {
+     "0": 19
+    },
+    "climb": {
+     "0": 27
+    },
+    "drop": {
+     "0": 16
+    },
+    "forge": {
+     "0": 14
+    },
+    "hammer": {
+     "0": 29
+    },
+    "pit": {
+     "1": 22
+    },
+    "start": {
+     "0": 22
+    },
+    "thunder": {
+     "0": 27
+    },
+    "tunnel": {
+     "0": 25
+    }
+   },
+   "denied": {
+    "by_reason": "0/0/0/0/0",
+    "top": "none"
+   },
+   "edge_race_time_s": {
+    "with": {
+     "final_lap": 201.633,
+     "finish": 302.1,
+     "go": 0
+    },
+    "without": {
+     "final_lap": 201.633,
+     "finish": 302.1,
+     "go": 0
+    }
+   },
+   "edge_time_shift_s": {
+    "final_lap": 0.0,
+    "finish": 0.0,
+    "go": 0
+   },
+   "edge_windows": {
+    "final_lap": {
+     "after": {
+      "bands_db": [
+       -60.4,
+       -32.6,
+       -36.2,
+       -37.0,
+       -40.8,
+       -39.0,
+       -45.5,
+       -54.0,
+       -57.5,
+       -67.3
+      ],
+      "lufs": -26.9,
+      "true_peak": -17.2
+     },
+     "before": {
+      "bands_db": [
+       -60.8,
+       -32.6,
+       -36.2,
+       -37.0,
+       -42.8,
+       -46.2,
+       -51.6,
+       -57.3,
+       -61.7,
+       -74.4
+      ],
+      "lufs": -28.2,
+      "true_peak": -20.9
+     },
+     "epoch": 1795699611.111
+    },
+    "finish": {
+     "after": {
+      "bands_db": [
+       -64.4,
+       -37.6,
+       -41.3,
+       -40.8,
+       -41.1,
+       -40.1,
+       -48.0,
+       -56.3,
+       -67.6,
+       -85.4
+      ],
+      "lufs": -29.3,
+      "true_peak": -16.8
+     },
+     "before": {
+      "bands_db": [
+       -60.8,
+       -32.6,
+       -36.2,
+       -37.0,
+       -42.8,
+       -46.2,
+       -51.4,
+       -57.3,
+       -61.7,
+       -74.3
+      ],
+      "lufs": -28.2,
+      "true_peak": -21.6
+     },
+     "epoch": 1795699711.574
+    },
+    "go": {
+     "after": {
+      "bands_db": [
+       -44.6,
+       -30.4,
+       -35.9,
+       -39.3,
+       -41.6,
+       -39.8,
+       -49.5,
+       -58.7,
+       -65.2,
+       -79.7
+      ],
+      "lufs": -27.7,
+      "true_peak": -16.7
+     },
+     "before": {
+      "bands_db": [
+       -37.5,
+       -44.2,
+       -49.1,
+       -52.6,
+       -38.9,
+       -51.6,
+       -69.3,
+       -67.9,
+       -76.6,
+       -96.3
+      ],
+      "lufs": -34.1,
+      "true_peak": -19.5
+     },
+     "epoch": 1795699409.477
+    }
+   },
+   "edges_wall": {
+    "final_lap": 1795699611.111,
+    "finish": 1795699711.574,
+    "go": 1795699409.477
+   },
+   "events": [
+    {
+     "distance": 0.0,
+     "driver": 1,
+     "epoch": 1795699409.472,
+     "gain": 0.38,
+     "kind": "go",
+     "outcome": "played",
+     "race": 0.0,
+     "sound": "crowd_start_swell",
+     "voices": 2,
+     "zone": "pit"
+    },
+    {
+     "distance": 0.0,
+     "driver": 1,
+     "epoch": 1795699611.106,
+     "gain": 0.5,
+     "kind": "final_lap",
+     "outcome": "played",
+     "race": 201.633,
+     "sound": "crowd_last_lap_swell",
+     "voices": 2,
+     "zone": "start"
+    },
+    {
+     "distance": 0.0,
+     "driver": 1,
+     "epoch": 1795699711.57,
+     "gain": 0.5,
+     "kind": "finish",
+     "outcome": "played",
+     "race": 302.1,
+     "sound": "crowd_finish_swell",
+     "voices": 2,
+     "zone": "start"
+    }
+   ],
+   "extra": [],
+   "finished": true,
+   "match": {
+    "final_lap": {
+     "edge": true,
+     "events": 1,
+     "gain": 0.5,
+     "lag_s": -0.005,
+     "outcomes": [
+      "played"
+     ],
+     "zone": "start"
+    },
+    "finish": {
+     "edge": true,
+     "events": 1,
+     "gain": 0.5,
+     "lag_s": -0.004,
+     "outcomes": [
+      "played"
+     ],
+     "zone": "start"
+    },
+    "go": {
+     "edge": true,
+     "events": 1,
+     "gain": 0.38,
+     "lag_s": -0.005,
+     "outcomes": [
+      "played"
+     ],
+     "zone": "pit"
+    }
+   },
+   "mode": "race",
+   "script_errors": 0,
+   "track": "machine_reign",
+   "voices_all_peak": 15
+  },
+  "razorline_riot": {
+   "added_by_the_answer": {
+    "final_lap": {
+     "added_db": 0.2,
+     "after_diff_db": 0.3,
+     "after_with": -26.8,
+     "after_without": -27.1,
+     "band_diff_db": [
+      -0.1,
+      0.1,
+      0.0,
+      0.1,
+      0.0,
+      0.9,
+      1.0,
+      0.7,
+      0.1,
+      0.0
+     ],
+     "rise_with_db": 2.7,
+     "rise_without_db": 2.5
+    },
+    "finish": {
+     "added_db": 1.1,
+     "after_diff_db": 1.2,
+     "after_with": -28.6,
+     "after_without": -29.8,
+     "band_diff_db": [
+      -0.3,
+      -0.2,
+      0.1,
+      -0.1,
+      1.2,
+      3.6,
+      7.1,
+      3.6,
+      1.9,
+      0.2
+     ],
+     "rise_with_db": 0.9,
+     "rise_without_db": -0.2
+    },
+    "go": {
+     "added_db": 0.4,
+     "after_diff_db": 0.8,
+     "after_with": -26.7,
+     "after_without": -27.5,
+     "band_diff_db": [
+      -2.1,
+      -0.1,
+      0.0,
+      0.1,
+      2.5,
+      4.1,
+      2.8,
+      2.1,
+      1.5,
+      0.8
+     ],
+     "rise_with_db": 6.3,
+     "rise_without_db": 5.9
+    }
+   },
+   "audio_ms": {
+    "mean": 0.515,
+    "p95": 2.0,
+    "peak": 10.621
+   },
+   "before": {
+    "audio_ms": {
+     "mean": 0.62,
+     "p95": 2.0,
+     "peak": 19.216
+    },
+    "crowd_events": 0,
+    "edge_windows": {
+     "final_lap": {
+      "after": {
+       "bands_db": [
+        -61.0,
+        -32.6,
+        -36.3,
+        -37.2,
+        -41.7,
+        -40.4,
+        -48.6,
+        -54.2,
+        -61.7,
+        -74.5
+       ],
+       "lufs": -27.1,
+       "true_peak": -15.8
+      },
+      "before": {
+       "bands_db": [
+        -63.1,
+        -35.0,
+        -38.7,
+        -39.7,
+        -44.9,
+        -42.2,
+        -49.5,
+        -55.2,
+        -63.2,
+        -77.0
+       ],
+       "lufs": -29.6,
+       "true_peak": -20.3
+      },
+      "epoch": 1795700226.851
+     },
+     "finish": {
+      "after": {
+       "bands_db": [
+        -65.2,
+        -37.7,
+        -41.4,
+        -41.6,
+        -42.0,
+        -39.7,
+        -49.4,
+        -55.6,
+        -69.2,
+        -86.0
+       ],
+       "lufs": -29.8,
+       "true_peak": -17.1
+      },
+      "before": {
+       "bands_db": [
+        -62.7,
+        -34.9,
+        -38.6,
+        -39.7,
+        -44.3,
+        -40.8,
+        -49.8,
+        -53.8,
+        -63.1,
+        -77.1
+       ],
+       "lufs": -29.6,
+       "true_peak": -20.7
+      },
+      "epoch": 1795700305.883
+     },
+     "go": {
+      "after": {
+       "bands_db": [
+        -43.7,
+        -30.3,
+        -35.7,
+        -39.5,
+        -43.0,
+        -40.5,
+        -47.3,
+        -54.7,
+        -65.7,
+        -79.9
+       ],
+       "lufs": -27.5,
+       "true_peak": -16.0
+      },
+      "before": {
+       "bands_db": [
+        -36.2,
+        -42.8,
+        -47.6,
+        -50.7,
+        -38.8,
+        -49.8,
+        -57.2,
+        -60.5,
+        -74.4,
+        -93.4
+       ],
+       "lufs": -33.4,
+       "true_peak": -18.7
+      },
+      "epoch": 1795700067.983
+     }
+    },
+    "edges_wall": {
+     "final_lap": 1795700226.851,
+     "finish": 1795700305.883,
+     "go": 1795700067.983
+    },
+    "extra": [
+     "racing.audio_crowd=0"
+    ],
+    "finished": true,
+    "script_errors": 0
+   },
+   "counts": {
+    "crowd_voices_peak": 2,
+    "far": 0,
+    "final_lap": 1,
+    "finish": 1,
+    "go": 1,
+    "held": 0,
+    "merged": 0,
+    "played": 3,
+    "refused": 0,
+    "silent": 0,
+    "swells_peak": 1
+   },
+   "crowd_loops": {
+    "alley": {
+     "1": 27
+    },
+    "arena": {
+     "1": 18
+    },
+    "bridge": {
+     "1": 37
+    },
+    "core": {
+     "0": 45
+    },
+    "detour": {
+     "0": 15
+    },
+    "finale": {
+     "1": 18
+    },
+    "ring": {
+     "1": 27
+    }
+   },
+   "denied": {
+    "by_reason": "0/0/0/0/0",
+    "top": "none"
+   },
+   "edge_race_time_s": {
+    "with": {
+     "final_lap": 158.85,
+     "finish": 237.883,
+     "go": 0
+    },
+    "without": {
+     "final_lap": 158.85,
+     "finish": 237.883,
+     "go": 0
+    }
+   },
+   "edge_time_shift_s": {
+    "final_lap": 0.0,
+    "finish": 0.0,
+    "go": 0
+   },
+   "edge_windows": {
+    "final_lap": {
+     "after": {
+      "bands_db": [
+       -61.1,
+       -32.5,
+       -36.3,
+       -37.1,
+       -41.7,
+       -39.5,
+       -47.6,
+       -53.5,
+       -61.6,
+       -74.5
+      ],
+      "lufs": -26.8,
+      "true_peak": -16.6
+     },
+     "before": {
+      "bands_db": [
+       -62.9,
+       -34.8,
+       -38.5,
+       -39.5,
+       -44.6,
+       -41.9,
+       -49.8,
+       -54.9,
+       -63.0,
+       -76.8
+      ],
+      "lufs": -29.5,
+      "true_peak": -19.8
+     },
+     "epoch": 1795698965.695
+    },
+    "finish": {
+     "after": {
+      "bands_db": [
+       -65.5,
+       -37.9,
+       -41.3,
+       -41.7,
+       -40.8,
+       -36.1,
+       -42.3,
+       -52.0,
+       -67.3,
+       -85.8
+      ],
+      "lufs": -28.6,
+      "true_peak": -16.9
+     },
+     "before": {
+      "bands_db": [
+       -62.4,
+       -34.7,
+       -38.4,
+       -39.4,
+       -44.6,
+       -41.7,
+       -49.6,
+       -54.8,
+       -63.0,
+       -76.9
+      ],
+      "lufs": -29.5,
+      "true_peak": -20.3
+     },
+     "epoch": 1795699044.729
+    },
+    "go": {
+     "after": {
+      "bands_db": [
+       -45.8,
+       -30.4,
+       -35.7,
+       -39.4,
+       -40.5,
+       -36.4,
+       -44.5,
+       -52.6,
+       -64.2,
+       -79.1
+      ],
+      "lufs": -26.7,
+      "true_peak": -16.5
+     },
+     "before": {
+      "bands_db": [
+       -36.0,
+       -42.8,
+       -47.5,
+       -50.8,
+       -38.8,
+       -49.7,
+       -57.0,
+       -60.5,
+       -74.9,
+       -93.5
+      ],
+      "lufs": -33.0,
+      "true_peak": -18.7
+     },
+     "epoch": 1795698806.842
+    }
+   },
+   "edges_wall": {
+    "final_lap": 1795698965.695,
+    "finish": 1795699044.729,
+    "go": 1795698806.842
+   },
+   "events": [
+    {
+     "distance": 0.0,
+     "driver": 1,
+     "epoch": 1795698806.837,
+     "gain": 0.49,
+     "kind": "go",
+     "outcome": "played",
+     "race": 0.0,
+     "sound": "crowd_start_swell",
+     "voices": 2,
+     "zone": "pit"
+    },
+    {
+     "distance": 0.0,
+     "driver": 1,
+     "epoch": 1795698965.688,
+     "gain": 0.61,
+     "kind": "final_lap",
+     "outcome": "played",
+     "race": 158.85,
+     "sound": "crowd_last_lap_swell",
+     "voices": 2,
+     "zone": "arena"
+    },
+    {
+     "distance": 0.0,
+     "driver": 1,
+     "epoch": 1795699044.723,
+     "gain": 0.6,
+     "kind": "finish",
+     "outcome": "played",
+     "race": 237.883,
+     "sound": "crowd_finish_swell",
+     "voices": 2,
+     "zone": "arena"
+    }
+   ],
+   "extra": [],
+   "finished": true,
+   "match": {
+    "final_lap": {
+     "edge": true,
+     "events": 1,
+     "gain": 0.61,
+     "lag_s": -0.007,
+     "outcomes": [
+      "played"
+     ],
+     "zone": "arena"
+    },
+    "finish": {
+     "edge": true,
+     "events": 1,
+     "gain": 0.6,
+     "lag_s": -0.006,
+     "outcomes": [
+      "played"
+     ],
+     "zone": "arena"
+    },
+    "go": {
+     "edge": true,
+     "events": 1,
+     "gain": 0.49,
+     "lag_s": -0.005,
+     "outcomes": [
+      "played"
+     ],
+     "zone": "pit"
+    }
+   },
+   "mode": "race",
+   "script_errors": 0,
+   "track": "razorline_riot",
+   "voices_all_peak": 16
+  }
+ }
+}

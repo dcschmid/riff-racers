@@ -1,0 +1,165 @@
+{
+ "environment": {
+  "gaf_commit": "96e642555faf4f75c5d92f3a768c1263cffa381f",
+  "gaf_config": {
+   "ffmpeg": {
+    "enabled": true,
+    "target_format": "wav",
+    "target_rate": 48000
+   },
+   "music": {
+    "bpm": 0,
+    "device": "CUDA0",
+    "duration": 32,
+    "inference_steps": 0,
+    "keyscale": "",
+    "lm_cfg_scale": 2.0,
+    "lm_model": "acestep-5Hz-lm-0.6B-Q8_0.gguf",
+    "lm_temperature": 0.85,
+    "lm_top_k": 0,
+    "lm_top_p": 0.9,
+    "output_format": "wav16",
+    "peak_clip": 10,
+    "repo": "acestep.cpp",
+    "shift": 0.0,
+    "solver": "euler",
+    "synth_model": "acestep-v15-sft-Q8_0.gguf",
+    "timesignature": "",
+    "use_cot_caption": true,
+    "vae_chunk": 512,
+    "vocal_language": ""
+   },
+   "sfx": {
+    "backend": "sa3",
+    "cfg": 5.0,
+    "device": "CUDA0",
+    "duration": 5,
+    "encoding": "q8_0",
+    "model_dir": "models",
+    "repo": "sa3.cpp",
+    "steps": 8
+   }
+  },
+  "gaf_config_sha256": "81c72debcfa66b5baff3e74ef3111d9d686b5a9cc2d2f3c0a8bdc30e00154785",
+  "gaf_wrapper_sha256": "6c5562833a60ec72b1f215a07f2f012de48c99b1b57263aee17a730e08520976",
+  "generators": {
+   "acestep.cpp": {
+    "commit": "de858d8e1a94f0e1939cf9bdd8ff7d9631953077",
+    "model_bytes": {
+     "Qwen3-Embedding-0.6B-Q8_0.gguf": 784144960,
+     "README.md": 546,
+     "acestep-5Hz-lm-0.6B-Q8_0.gguf": 709846656,
+     "acestep-v15-sft-Q8_0.gguf": 2549527936,
+     "acestep-v15-turbo-Q8_0.gguf": 2549528000,
+     "vae-BF16.gguf": 337420928
+    }
+   },
+   "sa3.cpp": {
+    "commit": "425936252152058ab2dbaa69a797480d2a31b07c",
+    "model_bytes": {
+     "README.md": 4124,
+     "stable-audio-3-small-sfx-conditioner-v1.0-F32.gguf": 793184,
+     "stable-audio-3-small-sfx-dit-0.5B-v1.0-Q8_0.gguf": 494224064,
+     "stable-audio-3-small-sfx-same-s-v1.0-F32.gguf": 432990496,
+     "t5gemma-b-b-ul2-encoder-0.3B-v1.0-F16.gguf": 563243808,
+     "t5gemma-b-b-ul2-v1.0-vocab.gguf": 13838496
+    }
+   }
+  },
+  "output_root": "~/dev/github/game-audio-forge/output"
+ },
+ "gpu": {
+  "samples": 27,
+  "temperature_peak_c": 72.81,
+  "utilization_peak_pct": 100.0,
+  "vram_added_mib": 4319.0,
+  "vram_free_before_mib": 7422.0,
+  "vram_used_before_mib": 347.0,
+  "vram_used_peak_mib": 4666.0
+ },
+ "job": {
+  "condition_met": "",
+  "duration_s": 60,
+  "gaf_argv": [
+   "music",
+   "Instrumental Gothenburg-style melodic death metal with subtle symphonic accents. Fast down-tuned tremolo-picked minor-key riffs, fierce double-kick drums, punchy snare, gritty bass and vivid harmonized twin-guitar leads. Cold violin ostinatos briefly shade the icy passages; blazing guitar hooks release tension over volcanic sections. Short blast-beat accents only, recurring bittersweet guitar theme, dense yet sharply defined modern metal mix. More melodeath than cinematic power metal or growls. Final-lap version of this same song: tremolo riffs and the bittersweet theme at full intensity from the first beat. Around 158 BPM in C# minor. Instrumental, no vocals, no choir, no spoken words.",
+   "--duration",
+   "60",
+   "--bpm",
+   "158",
+   "--seed",
+   "860901042"
+  ],
+  "gap_id": "GM-MUS-03",
+  "generator": "gaf_acestep",
+  "id": "mus-final-lap-frostfire-run-t1",
+  "kind": "music",
+  "license_ref": "L20",
+  "license_stage": "CLEAR",
+  "min_free_mib": 4600,
+  "out_rel": "candidates/music-final-lap/mus-final-lap-frostfire-run-t1",
+  "pack": "music-final-lap",
+  "piece": "mus-final-lap-frostfire-run",
+  "playback": "loop",
+  "preset": "music-final-lap",
+  "preset_sha256": "b3d7275fac886188f6dcd498cae54e101caee67ac8bcc5743ab35b96919b68d8",
+  "preset_version": 2,
+  "prompt": "Instrumental Gothenburg-style melodic death metal with subtle symphonic accents. Fast down-tuned tremolo-picked minor-key riffs, fierce double-kick drums, punchy snare, gritty bass and vivid harmonized twin-guitar leads. Cold violin ostinatos briefly shade the icy passages; blazing guitar hooks release tension over volcanic sections. Short blast-beat accents only, recurring bittersweet guitar theme, dense yet sharply defined modern metal mix. More melodeath than cinematic power metal or growls. Final-lap version of this same song: tremolo riffs and the bittersweet theme at full intensity from the first beat. Around 158 BPM in C# minor. Instrumental, no vocals, no choir, no spoken words.",
+  "purpose": "candidate",
+  "seed": 860901042,
+  "subject": "Instrumental Gothenburg-style melodic death metal with subtle symphonic accents. Fast down-tuned tremolo-picked minor-key riffs, fierce double-kick drums, punchy snare, gritty bass and vivid harmonized twin-guitar leads. Cold violin ostinatos briefly shade the icy passages; blazing guitar hooks release tension over volcanic sections. Short blast-beat accents only, recurring bittersweet guitar theme, dense yet sharply defined modern metal mix. More melodeath than cinematic power metal or growls. Final-lap version of this same song: tremolo riffs and the bittersweet theme at full intensity from the first beat. Around 158 BPM in C# minor.",
+  "take": 1
+ },
+ "job_id": "mus-final-lap-frostfire-run-t1",
+ "log_tail": [
+  "[VAE] Upsample factor: 1920.00 (expected ~1920)",
+  "[VAE] Graph: 543 nodes, T_latent=512",
+  "[VAE] Graph: 543 nodes, T_latent=402",
+  "[VAE] Tiled decode done: 4 tiles -> T_audio=2860800 (59.60s @ 48kHz)",
+  "[VAE-Decode Batch0] Decode: 1633.8 ms",
+  "[Store] Unload VAE-Dec (161.1 MB)",
+  "[WAV] Wrote request00.wav: 2860800 samples, 48000 Hz, stereo",
+  "[Ace-Synth] All done"
+ ],
+ "result": {
+  "gaf_exit": 0,
+  "gaf_original": "20261123-081652_instrumental-gothenburg-style-melodic-de.wav",
+  "measured": {
+   "bytes": 11443244,
+   "channels": 2,
+   "codec": "pcm_s16le",
+   "duration_s": 59.6,
+   "integrated_lufs": -13.0,
+   "sample_rate_hz": 48000,
+   "sha256": "2d81ea8e1544a239adaf0d198f4565295607c3f89cc5666dfe82c87f8903e29f",
+   "silent": false,
+   "true_peak_dbtp": 0.1
+  },
+  "new_files": [
+   "20261123-081652_instrumental-gothenburg-style-melodic-de.meta.json",
+   "20261123-081652_instrumental-gothenburg-style-melodic-de.wav"
+  ],
+  "quality": {
+   "bpm": 154,
+   "bpm_conf": 2.4,
+   "duration_s": 59.6,
+   "hf_delta_db": -19.6,
+   "peak_db": 0.0,
+   "rate": 48000,
+   "rms_db": -14.3,
+   "stereo_corr": 0.81
+  },
+  "requested_duration_s": 60,
+  "status": "DONE",
+  "wall_seconds": 14.0,
+  "wav": "mus-final-lap-frostfire-run-t1.wav"
+ },
+ "review": {
+  "adoptable": true,
+  "approved": false,
+  "license": "CLEAR",
+  "listening": "pending",
+  "technical": "pending"
+ },
+ "schema": "rr-gaf-job/1"
+}

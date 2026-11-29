@@ -35,7 +35,7 @@ License file: licenses/audio/CC0-1.0.txt
 Impact Sounds
 Creator: Kenney
 License: CC0-1.0
-Use: Kart and impact effects
+Use: Kart, pit and wall impact effects
 Source: https://kenney.nl/assets/impact-sounds
 License file: licenses/audio/CC0-1.0.txt
 License file: licenses/audio/kenney-impact.txt
@@ -55,11 +55,23 @@ Use: Kart movement effects
 Source: https://freesound.org/people/qubodup/sounds/189628/
 License file: licenses/audio/CC0-1.0.txt
 
-AF Crowd Cheer Clapping LOOP.wav
-Creator: mglennsound
+Crowd recordings
+Creator: mglennsound, ShangusBurger, itmightgetloud, nyseagull, FoolBoyMedia, fxcv
 License: CC0-1.0
-Use: Crowd ambience
+Use: Crowd ambience and cheer swells
 Source: https://freesound.org/people/mglennsound/sounds/678542/
+Source: https://freesound.org/people/ShangusBurger/sounds/764164/
+Source: https://freesound.org/people/itmightgetloud/sounds/829453/
+Source: https://freesound.org/people/nyseagull/sounds/398258/
+Source: https://freesound.org/people/FoolBoyMedia/sounds/397434/
+Source: https://freesound.org/people/fxcv/sounds/645337/
+License file: licenses/audio/CC0-1.0.txt
+
+rumble strip exit 41.wav
+Creator: bsumusictech
+License: CC0-1.0
+Use: Kerb rolling sound
+Source: https://freesound.org/people/bsumusictech/sounds/62652/
 License file: licenses/audio/CC0-1.0.txt
 
 industrial steam pipes hiss hum.flac

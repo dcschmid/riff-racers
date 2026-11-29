@@ -3,6 +3,7 @@ local driver_motion=require "game.core.racers.driver_motion"
 local events=require "game.core.audio.events"
 local build=require "game.core.build_info"
 local tyres=require "game.core.racers.tyres"
+local material=require "game.core.track.material"
 local pit_service=require "game.core.racers.pit_service"
 local pedal_curve=require "game.core.racers.pedal_curve"
 local M={}
@@ -273,10 +274,15 @@ function M.step(state,session,dt)
     if session.reactions then require("game.core.reactions.controller").step(session,dt) end
     local dry=tyres.dry(session)
     session.tyres=session.tyres or {}
+    if state.metal_world~=session.world then state.metal,state.metal_world=material.metal_set(session.world),session.world end
     for i,k in ipairs(session.karts) do
         local visual=state.entries[i]
+        -- What lies under the kart (cosmetic: nothing reads it back): dust only on the ground beside the road, not on a kerb or a deck
+        local route=session.routes and session.routes[i] and session.routes[i].active
+        local under=session.track and material.of(session.track,k,route and route.id,state.metal) or nil
+        visual.tyres.material=under
         -- Locked wheels stand still while the kart slides on; the tyre smoke (render/tyre_smoke.lua) and the discs' glow follow the same state.
-        tyres.step(visual.tyres,k,dt,dry);glow_discs(visual)
+        tyres.step(visual.tyres,k,dt,dry,under);glow_discs(visual)
         session.tyres[i]=visual.tyres
         state.spin[i]=(state.spin[i]+k.speed/visual.radius*dt*(1-visual.tyres.lock_rear))%(2*math.pi)
         local rubber=k.tyres and k.tyres.compound

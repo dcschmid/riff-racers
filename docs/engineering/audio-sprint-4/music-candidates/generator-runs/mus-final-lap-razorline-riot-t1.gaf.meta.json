@@ -1,0 +1,20 @@
+{
+  "prompt": "Instrumental late-1980s old-school thrash and speed metal. Relentless sixteenth-note alternate-picked guitar riffs, rapid downstrokes, chromatic runs, sudden tight stop-start accents, distorted following bass. Dry skank-beat snare, vicious double-kick bursts, crashing cymbals and a short chaotic whammy-bar solo. Raw punchy guitar-amp mix with little reverb, frantic precision for a high-speed container-ring race. Final-lap version of this same song: the fastest riffs of the song from the first beat, relentless and tight. Around 200 BPM in B minor. Instrumental, no vocals, no choir, no spoken words.",
+  "seed": 838170866,
+  "generator": "acestep.cpp",
+  "task_type": "text2music",
+  "lm_model": "acestep-5Hz-lm-0.6B-Q8_0.gguf",
+  "synth_model": "acestep-v15-sft-Q8_0.gguf",
+  "inference_steps": 0,
+  "shift": 0.0,
+  "duration_s": 60,
+  "bpm": 200,
+  "keyscale": "",
+  "timesignature": "",
+  "lm_temperature": 0.85,
+  "solver": "euler",
+  "output_format": "wav16",
+  "device": "CUDA0",
+  "file": "20261123-081600_instrumental-late-1980s-old-school-thras.wav",
+  "created": "2026-11-23T08:16:14+01:00"
+}

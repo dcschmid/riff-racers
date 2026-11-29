@@ -1,0 +1,278 @@
+[
+ {
+  "file": "build/ap20/st2_stage_go_cath/stage_go_cath_on.json",
+  "scene": "stage_go_cath",
+  "label": "on",
+  "lines": 765,
+  "banners": [
+   {
+    "banner": 0,
+    "quiet": {
+     "frames": 275,
+     "max_step_deg": 1.637,
+     "max_step_change_deg": 0.77
+    },
+    "during": {
+     "frames": 489,
+     "max_step_deg": 2.659,
+     "max_step_change_deg": 1.282
+    },
+    "limit_step_deg": 5.402,
+    "limit_step_change_deg": 3.85,
+    "step_change_ratio": 1.66,
+    "no_jump": true,
+    "peak_angle_quiet": 17.18,
+    "peak_angle_swell": 21.47
+   },
+   {
+    "banner": 1,
+    "quiet": {
+     "frames": 275,
+     "max_step_deg": 2.758,
+     "max_step_change_deg": 1.221
+    },
+    "during": {
+     "frames": 489,
+     "max_step_deg": 6.305,
+     "max_step_change_deg": 1.854
+    },
+    "limit_step_deg": 9.101,
+    "limit_step_change_deg": 6.105,
+    "step_change_ratio": 1.52,
+    "no_jump": true,
+    "peak_angle_quiet": 20.63,
+    "peak_angle_swell": 27.58
+   },
+   {
+    "banner": 2,
+    "quiet": {
+     "frames": 275,
+     "max_step_deg": 2.758,
+     "max_step_change_deg": 1.506
+    },
+    "during": {
+     "frames": 489,
+     "max_step_deg": 5.101,
+     "max_step_change_deg": 1.603
+    },
+    "limit_step_deg": 9.101,
+    "limit_step_change_deg": 7.53,
+    "step_change_ratio": 1.06,
+    "no_jump": true,
+    "peak_angle_quiet": 20.63,
+    "peak_angle_swell": 24.86
+   }
+  ],
+  "swell_frames": 489,
+  "swell_peak": 0.351,
+  "swell_spans": 1,
+  "extra_peak_deg": 7.242
+ },
+ {
+  "file": "build/ap20/st2_stage_go_ff/stage_go_ff_on.json",
+  "scene": "stage_go_ff",
+  "label": "on",
+  "lines": 782,
+  "banners": [
+   {
+    "banner": 0,
+    "quiet": {
+     "frames": 272,
+     "max_step_deg": 2.021,
+     "max_step_change_deg": 0.67
+    },
+    "during": {
+     "frames": 509,
+     "max_step_deg": 3.573,
+     "max_step_change_deg": 1.966
+    },
+    "limit_step_deg": 6.669,
+    "limit_step_change_deg": 3.35,
+    "step_change_ratio": 2.93,
+    "no_jump": true,
+    "peak_angle_quiet": 18.34,
+    "peak_angle_swell": 24.26
+   },
+   {
+    "banner": 1,
+    "quiet": {
+     "frames": 272,
+     "max_step_deg": 2.746,
+     "max_step_change_deg": 1.087
+    },
+    "during": {
+     "frames": 509,
+     "max_step_deg": 4.684,
+     "max_step_change_deg": 2.258
+    },
+    "limit_step_deg": 9.062,
+    "limit_step_change_deg": 5.435,
+    "step_change_ratio": 2.08,
+    "no_jump": true,
+    "peak_angle_quiet": 18.34,
+    "peak_angle_swell": 20.57
+   },
+   {
+    "banner": 2,
+    "quiet": {
+     "frames": 272,
+     "max_step_deg": 2.593,
+     "max_step_change_deg": 0.836
+    },
+    "during": {
+     "frames": 509,
+     "max_step_deg": 4.958,
+     "max_step_change_deg": 2.543
+    },
+    "limit_step_deg": 8.557,
+    "limit_step_change_deg": 4.18,
+    "step_change_ratio": 3.04,
+    "no_jump": true,
+    "peak_angle_quiet": 21.77,
+    "peak_angle_swell": 26.25
+   }
+  ],
+  "swell_frames": 509,
+  "swell_peak": 0.383,
+  "swell_spans": 1,
+  "extra_peak_deg": 8.266
+ },
+ {
+  "file": "build/ap20/st2_stage_go_razor/stage_go_razor_on.json",
+  "scene": "stage_go_razor",
+  "label": "on",
+  "lines": 636,
+  "banners": [
+   {
+    "banner": 0,
+    "quiet": {
+     "frames": 227,
+     "max_step_deg": 1.691,
+     "max_step_change_deg": 0.603
+    },
+    "during": {
+     "frames": 408,
+     "max_step_deg": 3.289,
+     "max_step_change_deg": 1.191
+    },
+    "limit_step_deg": 5.58,
+    "limit_step_change_deg": 3.015,
+    "step_change_ratio": 1.98,
+    "no_jump": true,
+    "peak_angle_quiet": 14.9,
+    "peak_angle_swell": 18.19
+   },
+   {
+    "banner": 1,
+    "quiet": {
+     "frames": 227,
+     "max_step_deg": 3.724,
+     "max_step_change_deg": 1.691
+    },
+    "during": {
+     "frames": 408,
+     "max_step_deg": 5.222,
+     "max_step_change_deg": 2.618
+    },
+    "limit_step_deg": 12.289,
+    "limit_step_change_deg": 8.455,
+    "step_change_ratio": 1.55,
+    "no_jump": true,
+    "peak_angle_quiet": 21.76,
+    "peak_angle_swell": 23.72
+   },
+   {
+    "banner": 2,
+    "quiet": {
+     "frames": 227,
+     "max_step_deg": 2.384,
+     "max_step_change_deg": 0.989
+    },
+    "during": {
+     "frames": 408,
+     "max_step_deg": 4.305,
+     "max_step_change_deg": 1.777
+    },
+    "limit_step_deg": 7.867,
+    "limit_step_change_deg": 4.945,
+    "step_change_ratio": 1.8,
+    "no_jump": true,
+    "peak_angle_quiet": 18.34,
+    "peak_angle_swell": 24.15
+   }
+  ],
+  "swell_frames": 408,
+  "swell_peak": 0.382,
+  "swell_spans": 1,
+  "extra_peak_deg": 8.309
+ },
+ {
+  "file": "build/ap20/st2_stage_finish_cath/stage_finish_cath_on.json",
+  "scene": "stage_finish_cath",
+  "label": "on",
+  "lines": 9002,
+  "banners": [
+   {
+    "banner": 0,
+    "quiet": {
+     "frames": 6220,
+     "max_step_deg": 3.955,
+     "max_step_change_deg": 1.977
+    },
+    "during": {
+     "frames": 2781,
+     "max_step_deg": 3.478,
+     "max_step_change_deg": 1.927
+    },
+    "limit_step_deg": 13.051,
+    "limit_step_change_deg": 9.885,
+    "step_change_ratio": 0.97,
+    "no_jump": true,
+    "peak_angle_quiet": 17.19,
+    "peak_angle_swell": 21.5
+   },
+   {
+    "banner": 1,
+    "quiet": {
+     "frames": 6220,
+     "max_step_deg": 6.284,
+     "max_step_change_deg": 3.121
+    },
+    "during": {
+     "frames": 2781,
+     "max_step_deg": 6.201,
+     "max_step_change_deg": 2.83
+    },
+    "limit_step_deg": 20.737,
+    "limit_step_change_deg": 15.605,
+    "step_change_ratio": 0.91,
+    "no_jump": true,
+    "peak_angle_quiet": 20.63,
+    "peak_angle_swell": 27.52
+   },
+   {
+    "banner": 2,
+    "quiet": {
+     "frames": 6220,
+     "max_step_deg": 5.493,
+     "max_step_change_deg": 2.625
+    },
+    "during": {
+     "frames": 2781,
+     "max_step_deg": 5.548,
+     "max_step_change_deg": 2.363
+    },
+    "limit_step_deg": 18.127,
+    "limit_step_change_deg": 13.125,
+    "step_change_ratio": 0.9,
+    "no_jump": true,
+    "peak_angle_quiet": 20.63,
+    "peak_angle_swell": 26.68
+   }
+  ],
+  "swell_frames": 2781,
+  "swell_peak": 0.547,
+  "swell_spans": 4,
+  "extra_peak_deg": 11.102
+ }
+]

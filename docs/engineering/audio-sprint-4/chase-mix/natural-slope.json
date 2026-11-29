@@ -1,0 +1,42 @@
+{
+ "calmest_median_db_s": 0.74,
+ "calmest_p90_db_s": 1.65,
+ "method": "K-weighted (BS.1770, ungated) level in 400 ms windows every 100 ms, |change over 0.5 s| / 0.5 s, over the whole file of the continuous race cue",
+ "tracks": {
+  "cathedral_of_ash": {
+   "cue": "cathedral_of_ash_continuous",
+   "lufs": -18.4,
+   "median_db_s": 0.97,
+   "p90_db_s": 2.69,
+   "seconds": 199.6
+  },
+  "frostfire_run": {
+   "cue": "frostfire_run_continuous",
+   "lufs": -19.1,
+   "median_db_s": 0.74,
+   "p90_db_s": 1.65,
+   "seconds": 145.8
+  },
+  "iron_chorus": {
+   "cue": "iron_chorus_continuous",
+   "lufs": -18.0,
+   "median_db_s": 1.16,
+   "p90_db_s": 3.9,
+   "seconds": 146.7
+  },
+  "machine_reign": {
+   "cue": "machine_reign_continuous",
+   "lufs": -18.0,
+   "median_db_s": 1.73,
+   "p90_db_s": 3.72,
+   "seconds": 176.0
+  },
+  "razorline_riot": {
+   "cue": "razorline_riot_continuous",
+   "lufs": -19.0,
+   "median_db_s": 1.47,
+   "p90_db_s": 3.64,
+   "seconds": 192.1
+  }
+ }
+}

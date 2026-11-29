@@ -44,7 +44,7 @@ local function parse_mode(text)
     error("devcap: unknown camera mode "..text)
 end
 local LOGGED={"jump","jump_landing","boost_pad","special_route_enter","special_route_complete","special_route_failed","race_incident","rivalry_change",
-    "rivalry_resolved","hazard_hit","recovery","drift_boost","land"}
+    "rivalry_resolved","hazard_hit","recovery","drift_start","drift_boost","land"}
 local function flat(data)
     local out={}
     for k,v in pairs(data or {}) do
@@ -59,7 +59,31 @@ local function emit(line,st,tag,payload)
     payload.w=round(socket.gettime(),3)
     print(tag.." "..json.encode(payload))
 end
+-- Development only (racing.cap_mote_probe=above|below, Sprint 3 AP-14): the depth behaviour of the particle pass in the real engine, seen from above (racing.cap_plan camera `high`, which looks down at the road).
+-- An ember source at a node of the track (racing.cap_mote_node, default 12; 2 m left of the centre line), played at race second 2.0 and photographed about a second later: `above` stands 1.5 m above the road (it must be
+-- drawn), `below` 14 m under it (the embers rise 3 to 4 m in that time: they stay under the road; the opaque road is between them and the camera, so they must NOT be drawn). Nothing is written to the race.
+local function mote_probe(session,which)
+    local probe={}
+    local track=session.track
+    local p=track.points[tonumber(cfg("cap_mote_node","12")) or 12]
+    local yaw=p.yaw or 0
+    local specs={}
+    if which=="above" then specs[#specs+1]={lat=-2,y=1.5,name="above"} end
+    if which=="below" then specs[#specs+1]={lat=-2,y=-14,name="below"} end
+    for _,spec in ipairs(specs) do
+        local pos=vmath.vector3(p.x+spec.lat*math.cos(yaw),(p.y or 0)+spec.y,p.z-spec.lat*math.sin(yaw))
+        -- created and stopped here, played a moment later in `M.step`: a play in the frame of the factory.create leaves a ghost emitter (docs/engineering/vfx-sprint-3/02-defold-particle-optimizations.md L-08)
+        local id=factory.create("#fx_embers",pos,nil,nil,2)
+        local url=msg.url(nil,id,"fx")
+        particlefx.stop(url)
+        probe[#probe+1]=url
+        print("CAPPROBE mote "..spec.name.." x="..round(pos.x,1).." y="..round(pos.y,1).." z="..round(pos.z,1))
+    end
+    return probe
+end
 function M.attach(self,session)
+    local probe=cfg("cap_mote_probe","0")
+    if probe=="above" or probe=="below" then M.mote_urls=mote_probe(session,probe) end
     if cfg("cap_sfx_only","0")=="1" then require("game.core.audio.service").set_category_volume("music",0) end
     if cfg("cap_stint","0")=="1" then
         for i,k in ipairs(session.karts) do
@@ -80,6 +104,26 @@ function M.attach(self,session)
     st.active=#st.plan>0 and session.mode~="coop"
     st.target=1
     st.log=st.active or cfg("cap_log","0")=="1"
+    st.fx=cfg("cap_fx","0")=="1";st.next_fx=0
+    local off=cfg("cap_fx_arena_off","0")
+    if off~="0" then
+        -- (AP-12 A/B) the same build without the atmosphere of the track: the profile is taken away before anything reads it. Development only.
+        -- 1 = the whole profile; a part's name (`strikes`, `cheer` AP-13; `motes`, `accents` AP-14) takes away only that part, so each effect can be filmed alone. (`motes` and `accents` are also read
+        -- by game/core/environment/depth.lua at the start of the race, before this runs; the switch there is the one that counts. AP-15: `steam` is read the same way by steam.lua; `strikes` also covers Thunderforge's hammers.)
+        local data=require "game.content.foundation.vfx"
+        for _,track in pairs(data.tracks) do
+            if off=="1" then track.atmosphere=nil
+            elseif track.atmosphere then track.atmosphere[off]=nil end
+        end
+        print("CAPFIXTURE atmosphere off ("..off..") (racing.cap_fx_arena_off): A/B")
+    end
+    if cfg("cap_fx_unbounded","0")=="1" then
+        -- (AP-11 measurement) take every limit of the cue gate away, so that the census sees the real demand: the most cues of each kind that are alive at once. Development only.
+        local data=require "game.content.foundation.vfx"
+        for _,profile in pairs(data.profiles) do if profile.max_active then profile.max_active=64 end end
+        data.global.max_active=999;data.global.relevance=nil
+        print("CAPFIXTURE cue gate unbounded (racing.cap_fx_unbounded): demand measurement")
+    end
     self.devcap=st
     if not st.log then return end
     print("CAPINFO "..json.encode({track=session.track.id,difficulty=session.difficulty and session.difficulty.id,seed=session.seed,laps=session.track.laps,
@@ -90,6 +134,182 @@ function M.attach(self,session)
     for _,name in ipairs(LOGGED) do
         events.on(session.bus,name,function(data) local p=flat(data);p.e=name;emit(nil,st,"CAPEV",p) end)
     end
+    -- the contact sparks (AP-09, game/core/feedback/hits.lua): one CAPSPARK line per spark request, so a frame can be cut at the moment a contact really threw sparks
+    -- the take-off and touch-down puffs (AP-10, game/core/feedback/jumps.lua): one CAPJUMP line per puff asked for
+    require("game.core.feedback.jumps").log=function(kind,cue,amount,material)
+        emit(nil,st,"CAPJUMP",{k=kind,d=cue.driver_id,i=round(cue.intensity,2),a=round(amount,3),m=material})
+    end
+    -- the press strikes (AP-13, game/core/feedback/strikes.lua): one CAPSTRIKE line per accepted strike, and one per refusal after the gate
+    require("game.core.feedback.strikes").log=function(kind,h,what)
+        if type(what)=="table" then emit(nil,st,"CAPSTRIKE",{h=h.id,n=what.count,rank=what.rank,x=round(what.x,1),z=round(what.z,1)})
+        else emit(nil,st,"CAPSTRIKE",{h=h.id,refused=what}) end
+    end
+    -- the group reactions of the crowd (AP-17, game/core/environment/crowd.lua): one CAPCROWD line per event that reaches at least one block
+    require("game.core.environment.crowd").log=function(kind,x,z,blocks,areas)
+        emit(nil,st,"CAPCROWD",{k=kind,x=round(x,1),z=round(z,1),n=blocks,a=areas})
+    end
+    -- what the accessibility settings really do to the decorative effects (AP-20, game/core/environment/life.lua `comfort_probe`, racing.cap_comfort=1): one CAPCOMFORT line per race second with the adapter's shares, the
+    -- brightest a lightning bolt (class storm) got in that second (the engine's own tint, read back), the swing (largest minus smallest brightness) of the beat-pulsing flames, and how many ember, smoke and spark
+    -- sources play (tools/vfx_comfort_probe.py reads it). Set the settings with racing.menu_reduced=1 (motion), 2 (flashes), 3 (both).
+    if cfg("cap_comfort","0")=="1" then
+        local comfort=require "game.core.environment.comfort"
+        local window={bolt=0,lo=1e9,hi=-1e9,t0=nil}
+        require("game.core.environment.life").comfort_probe=function(state,session)
+            for _,item in ipairs(state.objects) do
+                if item.class=="storm" and item.native and not item.hidden then
+                    local tint=go.get(item.model,"tint")
+                    if tint and tint.x>window.bolt then window.bolt=tint.x end
+                elseif item.class=="fire" and item.native and not item.hidden and item.config.environment_animation.type=="pulse" then
+                    local tint=go.get(item.model,"tint")
+                    if tint then window.lo=math.min(window.lo,tint.x);window.hi=math.max(window.hi,tint.x) end
+                end
+            end
+            local now=session.race.elapsed
+            window.t0=window.t0 or now
+            if now-window.t0>=1 then
+                local sources=0
+                for _,source in ipairs(state.fx.sources) do if source.playing then sources=sources+1 end end
+                emit(nil,st,"CAPCOMFORT",{flash=comfort.flash_scale(),share=comfort.particle_share(),bolt=round(window.bolt,3),swing=window.hi>=window.lo and round(window.hi-window.lo,3) or -1,sources=sources})
+                window={bolt=0,lo=1e9,hi=-1e9,t0=now}
+            end
+        end
+        print("CAPFIXTURE comfort probe (racing.cap_comfort)")
+    end
+    -- how the classed props really change size (AP-19, game/core/environment/life.lua `lod_probe`, racing.cap_lod=1): one CAPLOD line per race second with how many classed props are at full size, in the 30 m band and
+    -- hidden right now, the largest change of any prop's size from one frame to the next in that second (1.0 = a pop) and how often a prop went from hidden to shown or back (tools/vfx_lod_probe.py)
+    if cfg("cap_lod","0")=="1" then
+        local prev,window={}, {max_step=0,flips=0,frames=0}
+        require("game.core.environment.life").lod_probe=function(state,session)
+            local full,band,hidden=0,0,0
+            for _,item in ipairs(state.objects) do
+                if item.class then
+                    local v=item.hidden and 0 or (item.lod or 1)
+                    local before=prev[item]
+                    if before~=nil then
+                        local d=math.abs(v-before)
+                        if d>window.max_step then window.max_step=d end
+                        if (before==0)~=(v==0) then window.flips=window.flips+1 end
+                    end
+                    prev[item]=v
+                    if v==0 then hidden=hidden+1 elseif v<1 then band=band+1 else full=full+1 end
+                end
+            end
+            window.frames=window.frames+1
+            local now=session.race.elapsed
+            window.t0=window.t0 or now
+            if now-window.t0>=1 then
+                emit(nil,st,"CAPLOD",{full=full,band=band,hidden=hidden,max_step=round(window.max_step,4),flips=window.flips,frames=window.frames})
+                window={max_step=0,flips=0,frames=0,t0=now}
+            end
+        end
+        print("CAPFIXTURE LOD probe (racing.cap_lod)")
+    end
+    -- how the banners really move (AP-18, game/core/environment/life.lua `sway_probe`, racing.cap_sway=1): three banners nearest to the followed kart at the first frame, their sweep angle (euler.y of the object,
+    -- degrees) once per frame, plus the swell and the quantized flutter of the first one: the proof that the wider sweep has no jump (tools/vfx_stage_sway.py reads it)
+    if cfg("cap_sway","0")=="1" then
+        local picked
+        require("game.core.environment.life").sway_probe=function(state,session)
+            local focus=session.karts[session.devcap_target or 1]
+            if not picked and focus then
+                local list={}
+                for _,item in ipairs(state.objects) do
+                    if item.banner and item.native then
+                        local p=item.config.position
+                        list[#list+1]={item=item,d=(p[1]-focus.x)^2+(p[3]-focus.z)^2}
+                    end
+                end
+                table.sort(list,function(a,b) return a.d<b.d end)
+                picked={}
+                for i=1,math.min(3,#list) do picked[i]=list[i].item end
+            end
+            if not picked or #picked==0 then return end
+            -- a = the banner's total sway: its own native sweep (the object) plus the extra sway on its pivot (the pivot's yaw minus the banner's own yaw), x = the extra alone
+            local angles,extra={}, {}
+            for i,item in ipairs(picked) do
+                local own=go.get(item.id,"euler.y")
+                local e=item.pivot and (go.get(item.pivot,"euler.y")-math.deg(item.config.yaw or 0)) or 0
+                e=(e+180)%360-180
+                angles[i]=round(own+e,3);extra[i]=round(e,3)
+            end
+            emit(nil,st,"CAPSWAY",{a=angles,x=extra,c=round(session.cheer or 0,3),f=picked[1].fluttering and 1 or 0,r=picked[1].native.running and 1 or 0})
+        end
+        print("CAPFIXTURE banner sway probe (racing.cap_sway)")
+    end
+    -- the steam puffs at the vent stacks (AP-15, game/core/environment/fx.lua): one CAPPUFF line per puff that plays
+    require("game.core.environment.fx").puff_log=function(hazard,t,x,z)
+        emit(nil,st,"CAPPUFF",{h=hazard,t=round(t,2),x=round(x,1),z=round(z,1)})
+    end
+    require("game.core.feedback.hits").log=function(kind,cue,req)
+        emit(nil,st,"CAPSPARK",{k=kind,d=cue.driver_id,i=round(cue.intensity,2),n=req.count,metal=req.metal,debris=req.debris,x=round(req.x,1),z=round(req.z,1)})
+    end
+end
+-- Development only (racing.spark_load=sparks|chips): keeps the contact-spark pool of game/core/feedback/effects.lua full of flying sparks (or chips) at the followed kart, so that the cost of the pool
+-- can be measured against a run without it (tools/vfx_spark_cost.py). It only calls effects.burst (the same drawing the real contacts use, its own random numbers) and writes nothing to the race.
+function M.spark_load_new()
+    local mode=cfg("spark_load","")
+    if mode~="sparks" and mode~="chips" then return nil end
+    return {mode=mode,clock=0}
+end
+function M.spark_load(st,effects,session,dt)
+    if session.race.paused or session.race.phase~="racing" then return end
+    st.clock=st.clock+dt
+    if st.clock<.1 then return end
+    st.clock=st.clock-.1
+    local k=session.karts[1]
+    if not k then return end
+    local data=require "game.content.foundation.vfx"
+    local chips=st.mode=="chips"
+    local look=data.sparks.look
+    local sin,cos=math.sin(k.yaw or 0),math.cos(k.yaw or 0)
+    require("game.core.feedback.effects").burst(effects,{x=k.x+cos*1.2,y=(k.y or 0)+.1,z=k.z-sin*1.2,dx=cos,dz=-sin,vx=(k.vx or 0)*.4,vz=(k.vz or 0)*.4,up=3.5,speed=8,intensity=1,count=6,
+        color=chips and data.sparks.walls.styles.stone.color or data.sparks.colors.warm,accent=chips and data.sparks.walls.styles.stone.accent or nil,accent_share=chips and .45 or nil,
+        kind="collision_wall",metal=false,debris=chips,cool=(not chips) and look.cooling.warm or nil})
+end
+-- Development only (racing.cap_fx=1 with racing.cap_log=1): once per 0.5 s of race time one CAPFX line with what the effects of a dense field really use (Sprint 3, AP-11): how many karts are inside the
+-- range of the GPU effect fields (the rule of render/tyre_smoke.lua `apply`: nearer than 78 m to the followed kart and not more than 9 m behind it), how many of all karts and of those carry smoke, dust or a
+-- puff, how many of the 18 spark pool entries are alive (contact sparks and decoration), and the running totals of the two cue gates (accepted and refused, by reason). Read-only.
+local function fx_sample(st,self,session)
+    local tyre_smoke=require "game.render.tyre_smoke"
+    local humans=session.humans
+    local focus_id=1
+    if humans and next(humans) then for _,h in pairs(humans) do focus_id=h.entrant_id or 1;break end end
+    local f=session.karts[focus_id]
+    if not f then return end
+    local fwx,fwz=math.sin(f.yaw),math.cos(f.yaw)
+    local vis,smoking,smoking_vis,total=0,0,0,#session.karts
+    local near25,near60=0,0
+    for i,k in ipairs(session.karts) do
+        local dx,dz=k.x-f.x,k.z-f.z
+        local d=math.sqrt(dx*dx+dz*dz)
+        local inside=i==focus_id or (d<tyre_smoke.FADE_FAR and dx*fwx+dz*fwz>=-9)
+        if inside then vis=vis+1 end
+        if i~=focus_id then if d<25 then near25=near25+1 end;if d<60 then near60=near60+1 end end
+        local t=session.tyres and session.tyres[i]
+        if t then
+            local strength=math.max(t.smoke_front or 0,t.smoke_rear or 0,t.dust or 0,t.puff_front or 0,t.puff_rear or 0,t.puff_dust or 0)
+            if strength>.01 or (t.trail_peak or 0)>.01 then
+                smoking=smoking+1
+                if inside then smoking_vis=smoking_vis+1 end
+            end
+        end
+    end
+    local live,contact=0,0
+    local pool=self.effects and self.effects.pool or {}
+    for _,p in ipairs(pool) do if p.time>0 then live=live+1;if p.streak then contact=contact+1 end end end
+    local function gate_totals(state)
+        if not state then return nil end
+        local out={req=state.requests,ref=state.refused}
+        local kinds={}
+        for kind,row in pairs(state.gate.stats) do kinds[kind]=row end
+        out.gate=kinds
+        out.lost=state.lost
+        out.peak=state.gate.peak
+        return out
+    end
+    local quality=require("game.render.quality").current()
+    emit(nil,st,"CAPFX",{cheer=session.cheer,celebrated=self.effects and self.effects.celebrated,q={particles=quality.particles,smoke=quality.smoke,sparks=quality.sparks},denied=self.effects and self.effects.denied,n=total,vis=vis,near25=near25,near60=near60,smoking=smoking,smoking_vis=smoking_vis,pool=live,pool_contact=contact,
+        hits=gate_totals(self.effects and self.effects.hits),jumps=gate_totals(self.effects and self.effects.jumps),
+        strikes=self.effects and self.effects.strikes and {n=self.effects.strikes.strikes,spawned=self.effects.strikes.spawned,refused=self.effects.strikes.refused,lost=self.effects.strikes.lost}})
 end
 local function sample(st,session)
     local race=session.race
@@ -126,12 +346,20 @@ local function rig_world(kart,o)
 end
 function M.step(self,session,dt)
     local st=self.devcap
+    if M.mote_urls and session.race.phase=="racing" and session.race.elapsed>=2.0 then
+        for _,url in ipairs(M.mote_urls) do particlefx.play(url) end
+        M.mote_urls=nil
+    end
     if not st or st.session~=session then return false end
     st.frame=(st.frame or 0)+1
     local race=session.race
     if st.log and race.phase~="ready" and race.phase~="countdown" and race.elapsed>=st.next_sample then
         st.next_sample=race.elapsed+.1
         sample(st,session)
+    end
+    if st.fx and race.phase=="racing" and not race.paused and race.elapsed>=st.next_fx then
+        st.next_fx=race.elapsed+.5
+        fx_sample(st,self,session)
     end
     if not st.active then return false end
     local now=race.phase=="racing" and race.elapsed or race.phase=="finished" and 1e9 or 0

@@ -1,0 +1,643 @@
+{
+ "engine": "Defold 1.14.1 (debug), Vulkan on the Radeon 890M, 1280 x 720, screen unlocked, OpenAL Soft wave backend",
+ "long_race": {
+  "after": {
+   "duck": {
+    "dips_per_min": 2.8,
+    "mean_db": -0.55,
+    "min_db": -3.0,
+    "requests": 105,
+    "requests_median_gap_s": 1.63,
+    "samples": 1054,
+    "share_under_1db_pct": 33.5
+   },
+   "fatigue": {
+    "blocks_30s_lufs": [
+     -23.8,
+     -22.7,
+     -21.8,
+     -22.2,
+     -22.2,
+     -22.5,
+     -22.8,
+     -21.8,
+     -21.6,
+     -21.6,
+     -21.4,
+     -22.1,
+     -21.4,
+     -21.2,
+     -21.6,
+     -19.2,
+     -18.9,
+     -19.4
+    ],
+    "lra_lu": 5.0,
+    "share_within_3db_of_max_pct": 13.0,
+    "short_term_max_lufs": -17.1,
+    "slope_db_per_min": 0.4
+   },
+   "jumps": {
+    "falls_over_6": 2,
+    "falls_over_9": 1,
+    "largest": [
+     {
+      "delta_lu": -13.1,
+      "t": 0.6,
+      "to_lufs": -59.8
+     },
+     {
+      "delta_lu": 7.1,
+      "t": 4.5,
+      "to_lufs": -24.8
+     },
+     {
+      "delta_lu": -6.2,
+      "t": 487.8,
+      "to_lufs": -23.9
+     },
+     {
+      "delta_lu": 5.6,
+      "t": 16.1,
+      "to_lufs": -21.6
+     },
+     {
+      "delta_lu": 5.1,
+      "t": 197.7,
+      "to_lufs": -21.9
+     },
+     {
+      "delta_lu": -4.9,
+      "t": 158.0,
+      "to_lufs": -27.5
+     },
+     {
+      "delta_lu": 4.8,
+      "t": 51.0,
+      "to_lufs": -21.4
+     },
+     {
+      "delta_lu": -4.4,
+      "t": 41.8,
+      "to_lufs": -27.6
+     },
+     {
+      "delta_lu": -4.4,
+      "t": 9.6,
+      "to_lufs": -27.2
+     },
+     {
+      "delta_lu": -4.2,
+      "t": 526.6,
+      "to_lufs": -20.5
+     },
+     {
+      "delta_lu": 4.1,
+      "t": 162.8,
+      "to_lufs": -20.3
+     },
+     {
+      "delta_lu": -4.1,
+      "t": 39.6,
+      "to_lufs": -26.5
+     }
+    ],
+    "max_fall_lu": -13.1,
+    "max_rise_lu": 7.1,
+    "rises_over_6": 2,
+    "rises_over_9": 0
+   },
+   "mono": {
+    "fold_down_loss_lu": -0.4,
+    "mean_correlation": 0.793,
+    "min_correlation": 0.31,
+    "share_negative_pct": 0.0
+   },
+   "peaks": {
+    "clipped_samples": 0,
+    "crest_db": 15.5,
+    "mean_lufs": -21.4,
+    "sample_peak_dbfs": -5.7,
+    "true_peak_dbtp": -5.7
+   },
+   "seconds": 540.0
+  },
+  "before": {
+   "duck": {
+    "dips_per_min": 10.0,
+    "mean_db": -0.32,
+    "min_db": -2.98,
+    "requests": 105,
+    "requests_median_gap_s": 1.63,
+    "samples": 1048,
+    "share_under_1db_pct": 11.8
+   },
+   "fatigue": {
+    "blocks_30s_lufs": [
+     -23.2,
+     -22.5,
+     -21.7,
+     -21.9,
+     -21.9,
+     -22.3,
+     -22.6,
+     -21.7,
+     -21.4,
+     -21.4,
+     -21.1,
+     -21.9,
+     -21.4,
+     -21.0,
+     -21.5,
+     -18.7,
+     -18.7,
+     -19.5
+    ],
+    "lra_lu": 4.8,
+    "share_within_3db_of_max_pct": 13.6,
+    "short_term_max_lufs": -17.1,
+    "slope_db_per_min": 0.38
+   },
+   "jumps": {
+    "falls_over_6": 1,
+    "falls_over_9": 1,
+    "largest": [
+     {
+      "delta_lu": -23.8,
+      "t": 0.5,
+      "to_lufs": -69.0
+     },
+     {
+      "delta_lu": 7.2,
+      "t": 3.2,
+      "to_lufs": -25.1
+     },
+     {
+      "delta_lu": 6.0,
+      "t": 49.6,
+      "to_lufs": -20.3
+     },
+     {
+      "delta_lu": 5.5,
+      "t": 14.7,
+      "to_lufs": -21.1
+     },
+     {
+      "delta_lu": 5.3,
+      "t": 23.4,
+      "to_lufs": -21.0
+     },
+     {
+      "delta_lu": 5.2,
+      "t": 500.9,
+      "to_lufs": -17.4
+     },
+     {
+      "delta_lu": -5.1,
+      "t": 239.6,
+      "to_lufs": -25.0
+     },
+     {
+      "delta_lu": 5.0,
+      "t": 161.5,
+      "to_lufs": -20.1
+     },
+     {
+      "delta_lu": 5.0,
+      "t": 94.7,
+      "to_lufs": -19.9
+     },
+     {
+      "delta_lu": -4.7,
+      "t": 427.3,
+      "to_lufs": -23.7
+     },
+     {
+      "delta_lu": 4.7,
+      "t": 450.7,
+      "to_lufs": -18.9
+     },
+     {
+      "delta_lu": -4.5,
+      "t": 152.3,
+      "to_lufs": -26.8
+     }
+    ],
+    "max_fall_lu": -23.8,
+    "max_rise_lu": 7.2,
+    "rises_over_6": 2,
+    "rises_over_9": 0
+   },
+   "mono": {
+    "fold_down_loss_lu": -0.4,
+    "mean_correlation": 0.79,
+    "min_correlation": 0.27,
+    "share_negative_pct": 0.0
+   },
+   "peaks": {
+    "clipped_samples": 0,
+    "crest_db": 15.5,
+    "mean_lufs": -21.2,
+    "sample_peak_dbfs": -5.48,
+    "true_peak_dbtp": -5.46
+   },
+   "seconds": 538.8
+  }
+ },
+ "pit": {
+  "after": {
+   "actions": [
+    {
+     "music_lu": -27.7,
+     "music_peak_dbfs": -15.4,
+     "pit_lu": -34.8,
+     "pit_peak_dbfs": -13.0,
+     "race_s": 11.167,
+     "snr_lu": -7.1,
+     "snr_peak_db": 2.4,
+     "sound": "pit_wrench"
+    },
+    {
+     "music_lu": -30.2,
+     "music_peak_dbfs": -16.7,
+     "pit_lu": -36.7,
+     "pit_peak_dbfs": -13.0,
+     "race_s": 11.65,
+     "snr_lu": -6.5,
+     "snr_peak_db": 3.8,
+     "sound": "pit_wheel_off"
+    },
+    {
+     "music_lu": -27.8,
+     "music_peak_dbfs": -16.3,
+     "pit_lu": -35.5,
+     "pit_peak_dbfs": -13.2,
+     "race_s": 12.383,
+     "snr_lu": -7.7,
+     "snr_peak_db": 3.1,
+     "sound": "pit_wheel_laydown"
+    },
+    {
+     "music_lu": -27.2,
+     "music_peak_dbfs": -16.3,
+     "pit_lu": -35.6,
+     "pit_peak_dbfs": -13.2,
+     "race_s": 12.6,
+     "snr_lu": -8.4,
+     "snr_peak_db": 3.1,
+     "sound": "pit_wheel_fit"
+    },
+    {
+     "music_lu": -28.0,
+     "music_peak_dbfs": -16.7,
+     "pit_lu": -34.6,
+     "pit_peak_dbfs": -20.0,
+     "race_s": 13.2,
+     "snr_lu": -6.6,
+     "snr_peak_db": -3.2,
+     "sound": "pit_mount"
+    },
+    {
+     "music_lu": -28.6,
+     "music_peak_dbfs": -16.7,
+     "pit_lu": -36.5,
+     "pit_peak_dbfs": -20.0,
+     "race_s": 13.267,
+     "snr_lu": -7.9,
+     "snr_peak_db": -3.2,
+     "sound": "pit_wrench"
+    }
+   ],
+   "music_duck_db_min": -6.0,
+   "offset_s": 2.59,
+   "snr_lu_max": -6.5,
+   "snr_lu_median": -7.4,
+   "snr_lu_min": -8.4,
+   "snr_peak_median_db": 2.8,
+   "snr_peak_min_db": -3.2
+  },
+  "before": {
+   "actions": [
+    {
+     "music_lu": -25.4,
+     "music_peak_dbfs": -13.7,
+     "pit_lu": -34.8,
+     "pit_peak_dbfs": -13.0,
+     "race_s": 11.167,
+     "snr_lu": -9.4,
+     "snr_peak_db": 0.7,
+     "sound": "pit_wrench"
+    },
+    {
+     "music_lu": -27.4,
+     "music_peak_dbfs": -13.9,
+     "pit_lu": -36.7,
+     "pit_peak_dbfs": -13.0,
+     "race_s": 11.65,
+     "snr_lu": -9.3,
+     "snr_peak_db": 0.9,
+     "sound": "pit_wheel_off"
+    },
+    {
+     "music_lu": -24.8,
+     "music_peak_dbfs": -13.3,
+     "pit_lu": -35.4,
+     "pit_peak_dbfs": -12.9,
+     "race_s": 12.383,
+     "snr_lu": -10.7,
+     "snr_peak_db": 0.4,
+     "sound": "pit_wheel_laydown"
+    },
+    {
+     "music_lu": -24.2,
+     "music_peak_dbfs": -13.3,
+     "pit_lu": -35.5,
+     "pit_peak_dbfs": -12.9,
+     "race_s": 12.6,
+     "snr_lu": -11.3,
+     "snr_peak_db": 0.4,
+     "sound": "pit_wheel_fit"
+    },
+    {
+     "music_lu": -25.0,
+     "music_peak_dbfs": -13.7,
+     "pit_lu": -34.5,
+     "pit_peak_dbfs": -20.0,
+     "race_s": 13.2,
+     "snr_lu": -9.6,
+     "snr_peak_db": -6.2,
+     "sound": "pit_mount"
+    },
+    {
+     "music_lu": -25.6,
+     "music_peak_dbfs": -13.7,
+     "pit_lu": -36.4,
+     "pit_peak_dbfs": -20.0,
+     "race_s": 13.267,
+     "snr_lu": -10.9,
+     "snr_peak_db": -6.2,
+     "sound": "pit_wrench"
+    }
+   ],
+   "music_duck_db_min": -3.0,
+   "offset_s": 2.69,
+   "snr_lu_max": -9.3,
+   "snr_lu_median": -10.1,
+   "snr_lu_min": -11.3,
+   "snr_peak_median_db": 0.4,
+   "snr_peak_min_db": -6.2
+  },
+  "duck_gain_plan": 0.4009,
+  "duck_gain_switch_off": 0.5664
+ },
+ "scenarios": {
+  "long_race": "Iron Chorus, twelve drivers, two laps, the real soundtrack coordinator (world_mix.py capture --mode musicfield), 540 s",
+  "pit": "Iron Chorus, the qa fixture pitstop with crew (world_mix.py capture --mode pit), three recordings per state: everything, the pit bus alone, the music alone",
+  "show": "36 s of injected drift, landing, collision, remix, route and UI events with pause and resume (world_mix.py capture --mode show, AB-07)",
+  "stress": "twelve drivers scripted around the player (world_mix.py capture --mode stress, AB-11)"
+ },
+ "voices": {
+  "long race": {
+   "denied_category_full": 0,
+   "denied_no_bank": 0,
+   "denied_no_component": 0,
+   "denied_paused": 0,
+   "denied_same_sound": 2,
+   "managed_peak": 22
+  },
+  "show": {
+   "denied_category_full": 0,
+   "denied_no_bank": 0,
+   "denied_no_component": 0,
+   "denied_paused": 0,
+   "denied_same_sound": 0,
+   "managed_peak": 16
+  },
+  "stress": {
+   "denied_category_full": 0,
+   "denied_no_bank": 0,
+   "denied_no_component": 0,
+   "denied_paused": 0,
+   "denied_same_sound": 0,
+   "managed_peak": 18
+  }
+ },
+ "worst": {
+  "pit stop": {
+   "fatigue": {
+    "blocks_30s_lufs": [
+     -24.2
+    ],
+    "lra_lu": 5.3,
+    "share_within_3db_of_max_pct": 72.3,
+    "short_term_max_lufs": -22.0,
+    "slope_db_per_min": 0.0
+   },
+   "jumps": {
+    "falls_over_6": 1,
+    "falls_over_9": 1,
+    "largest": [
+     {
+      "delta_lu": -13.9,
+      "t": 0.6,
+      "to_lufs": -60.5
+     },
+     {
+      "delta_lu": 6.4,
+      "t": 16.9,
+      "to_lufs": -26.0
+     },
+     {
+      "delta_lu": 5.6,
+      "t": 4.9,
+      "to_lufs": -26.5
+     },
+     {
+      "delta_lu": -3.9,
+      "t": 7.7,
+      "to_lufs": -27.0
+     },
+     {
+      "delta_lu": -3.6,
+      "t": 9.9,
+      "to_lufs": -26.6
+     },
+     {
+      "delta_lu": -3.4,
+      "t": 12.1,
+      "to_lufs": -26.0
+     },
+     {
+      "delta_lu": 3.3,
+      "t": 25.6,
+      "to_lufs": -21.2
+     },
+     {
+      "delta_lu": 3.2,
+      "t": 19.3,
+      "to_lufs": -23.9
+     }
+    ],
+    "max_fall_lu": -13.9,
+    "max_rise_lu": 6.4,
+    "rises_over_6": 1,
+    "rises_over_9": 0
+   },
+   "mono": {
+    "fold_down_loss_lu": -0.55,
+    "mean_correlation": 0.782,
+    "min_correlation": 0.51,
+    "share_negative_pct": 0.0
+   },
+   "peaks": {
+    "clipped_samples": 0,
+    "crest_db": 15.1,
+    "mean_lufs": -24.2,
+    "sample_peak_dbfs": -8.3,
+    "true_peak_dbtp": -8.26
+   },
+   "seconds": 30.4
+  },
+  "show": {
+   "fatigue": {
+    "blocks_30s_lufs": [
+     -23.3
+    ],
+    "lra_lu": 3.8,
+    "share_within_3db_of_max_pct": 80.3,
+    "short_term_max_lufs": -20.7,
+    "slope_db_per_min": 0.0
+   },
+   "jumps": {
+    "falls_over_6": 3,
+    "falls_over_9": 2,
+    "largest": [
+     {
+      "delta_lu": -19.9,
+      "t": 36.2,
+      "to_lufs": -41.5
+     },
+     {
+      "delta_lu": -17.1,
+      "t": 0.6,
+      "to_lufs": -63.2
+     },
+     {
+      "delta_lu": 7.0,
+      "t": 4.9,
+      "to_lufs": -25.5
+     },
+     {
+      "delta_lu": 5.7,
+      "t": 16.4,
+      "to_lufs": -21.5
+     },
+     {
+      "delta_lu": 4.3,
+      "t": 25.1,
+      "to_lufs": -21.8
+     },
+     {
+      "delta_lu": 3.4,
+      "t": 8.2,
+      "to_lufs": -22.0
+     }
+    ],
+    "max_fall_lu": -19.9,
+    "max_rise_lu": 9.4,
+    "rises_over_6": 2,
+    "rises_over_9": 1
+   },
+   "mono": {
+    "fold_down_loss_lu": -0.49,
+    "mean_correlation": 0.787,
+    "min_correlation": 0.62,
+    "share_negative_pct": 0.0
+   },
+   "peaks": {
+    "clipped_samples": 0,
+    "crest_db": 14.5,
+    "mean_lufs": -23.0,
+    "sample_peak_dbfs": -7.76,
+    "true_peak_dbtp": -7.75
+   },
+   "seconds": 40.3
+  },
+  "stress": {
+   "fatigue": {
+    "blocks_30s_lufs": [
+     -23.2,
+     -22.9
+    ],
+    "lra_lu": 1.5,
+    "share_within_3db_of_max_pct": 94.4,
+    "short_term_max_lufs": -22.0,
+    "slope_db_per_min": 0.0
+   },
+   "jumps": {
+    "falls_over_6": 1,
+    "falls_over_9": 1,
+    "largest": [
+     {
+      "delta_lu": -10.2,
+      "t": 0.5,
+      "to_lufs": -56.9
+     },
+     {
+      "delta_lu": 6.6,
+      "t": 3.2,
+      "to_lufs": -25.7
+     },
+     {
+      "delta_lu": -5.8,
+      "t": 49.2,
+      "to_lufs": -28.4
+     },
+     {
+      "delta_lu": 5.6,
+      "t": 14.7,
+      "to_lufs": -21.3
+     },
+     {
+      "delta_lu": 4.3,
+      "t": 23.4,
+      "to_lufs": -22.0
+     },
+     {
+      "delta_lu": -4.2,
+      "t": 44.8,
+      "to_lufs": -26.6
+     },
+     {
+      "delta_lu": -3.6,
+      "t": 39.9,
+      "to_lufs": -24.0
+     },
+     {
+      "delta_lu": 3.1,
+      "t": 6.5,
+      "to_lufs": -22.6
+     }
+    ],
+    "max_fall_lu": -10.2,
+    "max_rise_lu": 6.6,
+    "rises_over_6": 1,
+    "rises_over_9": 0
+   },
+   "mono": {
+    "fold_down_loss_lu": -0.5,
+    "mean_correlation": 0.786,
+    "min_correlation": 0.53,
+    "share_negative_pct": 0.0
+   },
+   "peaks": {
+    "clipped_samples": 0,
+    "crest_db": 14.6,
+    "mean_lufs": -23.1,
+    "sample_peak_dbfs": -8.06,
+    "true_peak_dbtp": -8.05
+   },
+   "seconds": 49.6
+  }
+ }
+}

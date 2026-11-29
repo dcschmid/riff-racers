@@ -1,0 +1,232 @@
+series,scenario,priority,case,before_arm,metric,unit,better,before_median,before_min,before_max,before_n,after_median,after_min,after_max,after_n,delta,delta_pct,paired_delta_pct_median,verdict,before_archive_sha256,after_archive_sha256
+series_a,AB-01,1,"twelve drivers, full field",before,fps,fps,higher,89.47,88.1,98.1,3,91.43,90.06,97.91,3,1.96,2.2,2.2,within spread,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_a,AB-01,1,"twelve drivers, full field",before,median_ms,ms,lower,11.07,9.83,11.34,3,10.86,10.05,10.88,3,-0.21,-1.9,-1.9,within spread,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_a,AB-01,1,"twelve drivers, full field",before,p95_ms,ms,lower,18.33,17.23,18.48,3,18.01,17.51,18.59,3,-0.32,-1.7,-2.5,within spread,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_a,AB-01,1,"twelve drivers, full field",before,p99_ms,ms,lower,23.23,22.16,23.24,3,22.62,21.56,24.14,3,-0.61,-2.6,-2.7,within spread,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_a,AB-01,1,"twelve drivers, full field",before,max_ms,ms,lower,35.53,33.97,36.07,3,34.7,30.58,41.42,3,-0.83,-2.3,-2.3,within spread,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_a,AB-01,1,"twelve drivers, full field",before,rss_mib_end,MiB,lower,411.0,409.4,427.3,3,414.9,414.5,458.4,3,3.9,0.9,1.2,within spread,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_a,AB-01,1,"twelve drivers, full field",before,rss_mib_max,MiB,lower,411.0,410.1,427.7,3,415.1,414.9,459.0,3,4.1,1.0,1.2,within spread,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_a,AB-01,1,"twelve drivers, full field",before,cpu_cores,cores,lower,1.021,1.021,1.027,3,1.021,1.02,1.022,3,0.0,0.0,0.0,within spread,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_a,AB-01,1,"twelve drivers, full field",before,cpu_cores_audio_threads,cores,lower,0.039,0.037,0.045,3,0.038,0.036,0.041,3,-0.001,-2.6,2.7,within spread,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_a,AB-01,1,"twelve drivers, full field",before,gpu_gfx_busy_pct,%,lower,33.4,30.9,33.5,3,32.4,32.3,33.5,3,-1.0,-3.0,0.3,within spread,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_a,AB-01,1,"twelve drivers, full field",before,voices_median,voices,info,12,12,12,3,12,12,12,3,0,0.0,0.0,info,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_a,AB-01,1,"twelve drivers, full field",before,voices_max,voices,info,14,14,14,3,15,15,15,3,1,7.1,7.1,info,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_a,AB-01,1,"twelve drivers, full field",before,loops_max,loops,info,14,14,14,3,15,15,15,3,1,7.1,7.1,info,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_a,AB-01,1,"twelve drivers, full field",before,voices_managed_peak,voices,info,20,20,20,3,22,22,22,3,2,10.0,10.0,info,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_a,AB-01,1,"twelve drivers, full field",before,audio_update_ms_mean,ms,lower,0.424,0.41,0.434,3,0.546,0.545,0.55,3,0.122,28.8,29.7,AFTER WORSE (beyond spread),b82d5dbd78fdfc95,a65f0d590e9e0568
+series_a,AB-01,1,"twelve drivers, full field",before,audio_update_ms_peak,ms,lower,7.278,1.97,8.544,3,9.271,2.705,10.155,3,1.993,27.4,8.5,within spread,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_a,AB-01,1,"twelve drivers, full field",before,load_to_countdown_s,s,lower,2.57,2.57,2.65,3,2.56,2.54,2.62,3,-0.01,-0.4,-1.1,within spread,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_a,AB-01,1,"twelve drivers, full field",before,load_to_racing_s,s,lower,5.54,5.53,5.63,3,5.53,5.51,5.6,3,-0.01,-0.2,-0.5,within spread,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_a,AB-01,1,"twelve drivers, full field",before,rec_window_lufs,LUFS,info,-22.1,-22.1,-22.1,3,-22.3,-22.3,-22.3,3,-0.2,0.9,0.9,info,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_a,AB-01,1,"twelve drivers, full field",before,rec_window_true_peak_dbtp,dBTP,info,-6.8,-6.8,-6.7,3,-7.3,-7.3,-6.7,3,-0.5,7.4,7.4,info,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_a,AB-01,1,"twelve drivers, full field",before,rec_clipped_samples,samples,lower,0,0,0,3,0,0,0,3,0,,,within spread,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_a,AB-01,1,"twelve drivers, full field",before,problem_lines,lines,lower,1,1,1,3,1,1,1,3,0,0.0,0.0,within spread,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_a,AB-01,1,"twelve drivers, full field",before,audio_problem_lines,lines,lower,0,0,0,3,0,0,0,3,0,,,within spread,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_a,AB-01,1,"twelve drivers, full field",before,script_errors,lines,lower,0,0,0,3,0,0,0,3,0,,,within spread,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_a,AB-02,4,other track: Razorline Riot,before,fps,fps,higher,90.61,83.02,90.75,3,86.05,77.89,86.63,3,-4.56,-5.0,-5.0,within spread,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_a,AB-02,4,other track: Razorline Riot,before,median_ms,ms,lower,11.07,10.93,12.11,3,11.76,11.47,13.09,3,0.69,6.2,7.6,within spread,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_a,AB-02,4,other track: Razorline Riot,before,p95_ms,ms,lower,17.73,17.39,19.09,3,19.06,18.48,19.79,3,1.33,7.5,4.2,within spread,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_a,AB-02,4,other track: Razorline Riot,before,p99_ms,ms,lower,21.93,21.23,23.62,3,25.15,22.93,25.27,3,3.22,14.7,7.0,within spread,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_a,AB-02,4,other track: Razorline Riot,before,max_ms,ms,lower,36.05,33.84,38.93,3,37.53,37.4,45.61,3,1.48,4.1,10.9,within spread,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_a,AB-02,4,other track: Razorline Riot,before,rss_mib_end,MiB,lower,486.1,485.6,486.2,3,489.2,486.7,489.7,3,3.1,0.6,0.6,within spread,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_a,AB-02,4,other track: Razorline Riot,before,rss_mib_max,MiB,lower,486.2,485.6,486.2,3,489.2,487.2,489.7,3,3.0,0.6,0.6,within spread,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_a,AB-02,4,other track: Razorline Riot,before,cpu_cores,cores,lower,1.016,1.016,1.023,3,1.022,1.019,1.025,3,0.006,0.6,0.3,within spread,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_a,AB-02,4,other track: Razorline Riot,before,cpu_cores_audio_threads,cores,lower,0.043,0.04,0.045,3,0.044,0.042,0.046,3,0.001,2.3,2.3,within spread,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_a,AB-02,4,other track: Razorline Riot,before,gpu_gfx_busy_pct,%,lower,41.7,40.5,41.7,3,39.7,37.3,40.7,3,-2.0,-4.8,-4.8,within spread,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_a,AB-02,4,other track: Razorline Riot,before,voices_median,voices,info,12,12,12,3,11.0,11,11,3,-1.0,-8.3,-8.3,info,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_a,AB-02,4,other track: Razorline Riot,before,voices_max,voices,info,17,17,17,3,16,16,16,3,-1,-5.9,-5.9,info,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_a,AB-02,4,other track: Razorline Riot,before,loops_max,loops,info,16,16,16,3,15,15,15,3,-1,-6.2,-6.2,info,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_a,AB-02,4,other track: Razorline Riot,before,voices_managed_peak,voices,info,23,23,23,3,22,22,22,3,-1,-4.3,-4.3,info,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_a,AB-02,4,other track: Razorline Riot,before,audio_update_ms_mean,ms,lower,0.429,0.41,0.44,3,0.642,0.621,0.681,3,0.213,49.7,51.5,AFTER WORSE (beyond spread),b82d5dbd78fdfc95,a65f0d590e9e0568
+series_a,AB-02,4,other track: Razorline Riot,before,audio_update_ms_peak,ms,lower,7.881,6.937,8.33,3,7.548,6.959,8.646,3,-0.333,-4.2,-4.2,within spread,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_a,AB-02,4,other track: Razorline Riot,before,load_to_countdown_s,s,lower,3.64,3.57,3.77,3,3.56,3.54,3.61,3,-0.08,-2.2,-2.2,within spread,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_a,AB-02,4,other track: Razorline Riot,before,load_to_racing_s,s,lower,6.62,6.54,6.74,3,6.52,6.51,6.59,3,-0.1,-1.5,-1.5,within spread,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_a,AB-02,4,other track: Razorline Riot,before,rec_window_lufs,LUFS,info,-22.4,-22.5,-22.4,3,-22.7,-22.7,-22.7,3,-0.3,1.3,1.3,info,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_a,AB-02,4,other track: Razorline Riot,before,rec_window_true_peak_dbtp,dBTP,info,-7.7,-8.1,-6.8,3,-7.8,-8.1,-7.8,3,-0.1,1.3,5.2,info,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_a,AB-02,4,other track: Razorline Riot,before,rec_clipped_samples,samples,lower,0,0,0,3,0,0,0,3,0,,,within spread,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_a,AB-02,4,other track: Razorline Riot,before,problem_lines,lines,lower,1,1,1,3,1,1,1,3,0,0.0,0.0,within spread,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_a,AB-02,4,other track: Razorline Riot,before,audio_problem_lines,lines,lower,0,0,0,3,0,0,0,3,0,,,within spread,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_a,AB-02,4,other track: Razorline Riot,before,script_errors,lines,lower,0,0,0,3,0,0,0,3,0,,,within spread,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_a,AB-03,4,other track: Into the Cathedral,before,fps,fps,higher,103.455,95.44,111.47,2,101.15,89.07,110.63,3,-2.305,-2.2,-3.7,too few runs (<3),b82d5dbd78fdfc95,a65f0d590e9e0568
+series_a,AB-03,4,other track: Into the Cathedral,before,median_ms,ms,lower,9.145,8.27,10.02,2,9.39,8.45,11.11,3,0.245,2.7,6.5,too few runs (<3),b82d5dbd78fdfc95,a65f0d590e9e0568
+series_a,AB-03,4,other track: Into the Cathedral,before,p95_ms,ms,lower,16.375,15.56,17.19,2,16.86,15.53,18.25,3,0.485,3.0,3.0,too few runs (<3),b82d5dbd78fdfc95,a65f0d590e9e0568
+series_a,AB-03,4,other track: Into the Cathedral,before,p99_ms,ms,lower,20.115,19.13,21.1,2,20.95,19.04,22.48,3,0.835,4.2,3.0,too few runs (<3),b82d5dbd78fdfc95,a65f0d590e9e0568
+series_a,AB-03,4,other track: Into the Cathedral,before,max_ms,ms,lower,36.135,35.99,36.28,2,37.89,31.18,38.04,3,1.755,4.9,5.1,too few runs (<3),b82d5dbd78fdfc95,a65f0d590e9e0568
+series_a,AB-03,4,other track: Into the Cathedral,before,rss_mib_end,MiB,lower,300.65,300.4,300.9,2,303.3,302.8,304.0,3,2.65,0.9,1.0,too few runs (<3),b82d5dbd78fdfc95,a65f0d590e9e0568
+series_a,AB-03,4,other track: Into the Cathedral,before,rss_mib_max,MiB,lower,300.85,300.5,301.2,2,303.6,303.2,304.1,3,2.75,0.9,1.0,too few runs (<3),b82d5dbd78fdfc95,a65f0d590e9e0568
+series_a,AB-03,4,other track: Into the Cathedral,before,cpu_cores,cores,lower,1.026,1.024,1.027,2,1.024,1.023,1.029,3,-0.002,-0.2,0.0,too few runs (<3),b82d5dbd78fdfc95,a65f0d590e9e0568
+series_a,AB-03,4,other track: Into the Cathedral,before,cpu_cores_audio_threads,cores,lower,0.044,0.041,0.047,2,0.039,0.039,0.045,3,-0.005,-11.4,-4.6,too few runs (<3),b82d5dbd78fdfc95,a65f0d590e9e0568
+series_a,AB-03,4,other track: Into the Cathedral,before,gpu_gfx_busy_pct,%,lower,26.1,25.9,26.3,2,25.3,24.8,26.2,3,-0.8,-3.1,-2.3,too few runs (<3),b82d5dbd78fdfc95,a65f0d590e9e0568
+series_a,AB-03,4,other track: Into the Cathedral,before,voices_median,voices,info,14.0,14,14,2,13,13,13,3,-1.0,-7.1,-7.1,info,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_a,AB-03,4,other track: Into the Cathedral,before,voices_max,voices,info,16.0,16,16,2,15,15,15,3,-1.0,-6.2,-6.2,info,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_a,AB-03,4,other track: Into the Cathedral,before,loops_max,loops,info,15.0,15,15,2,14,14,14,3,-1.0,-6.7,-6.7,info,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_a,AB-03,4,other track: Into the Cathedral,before,voices_managed_peak,voices,info,21.0,21,21,2,20,19,20,3,-1.0,-4.8,-7.1,info,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_a,AB-03,4,other track: Into the Cathedral,before,audio_update_ms_mean,ms,lower,0.428,0.415,0.442,2,0.622,0.519,0.648,3,0.194,45.3,35.8,too few runs (<3),b82d5dbd78fdfc95,a65f0d590e9e0568
+series_a,AB-03,4,other track: Into the Cathedral,before,audio_update_ms_peak,ms,lower,9.195,9.005,9.384,2,8.85,5.944,11.237,3,-0.345,-3.8,-5.9,too few runs (<3),b82d5dbd78fdfc95,a65f0d590e9e0568
+series_a,AB-03,4,other track: Into the Cathedral,before,load_to_countdown_s,s,lower,1.655,1.65,1.66,2,1.66,1.64,1.66,3,0.005,0.3,-0.3,too few runs (<3),b82d5dbd78fdfc95,a65f0d590e9e0568
+series_a,AB-03,4,other track: Into the Cathedral,before,load_to_racing_s,s,lower,4.625,4.62,4.63,2,4.63,4.6,4.63,3,0.005,0.1,-0.2,too few runs (<3),b82d5dbd78fdfc95,a65f0d590e9e0568
+series_a,AB-03,4,other track: Into the Cathedral,before,rec_window_lufs,LUFS,info,-22.15,-22.2,-22.1,2,-22.4,-22.4,-22.4,3,-0.25,1.1,1.1,info,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_a,AB-03,4,other track: Into the Cathedral,before,rec_window_true_peak_dbtp,dBTP,info,-7.85,-8.3,-7.4,2,-8.7,-8.7,-7.9,3,-0.85,10.8,5.8,info,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_a,AB-03,4,other track: Into the Cathedral,before,rec_clipped_samples,samples,lower,0.0,0,0,2,0,0,0,3,0.0,,,too few runs (<3),b82d5dbd78fdfc95,a65f0d590e9e0568
+series_a,AB-03,4,other track: Into the Cathedral,before,problem_lines,lines,lower,1.0,1,1,2,1,1,1,3,0.0,0.0,0.0,too few runs (<3),b82d5dbd78fdfc95,a65f0d590e9e0568
+series_a,AB-03,4,other track: Into the Cathedral,before,audio_problem_lines,lines,lower,0.0,0,0,2,0,0,0,3,0.0,,,too few runs (<3),b82d5dbd78fdfc95,a65f0d590e9e0568
+series_a,AB-03,4,other track: Into the Cathedral,before,script_errors,lines,lower,0.0,0,0,2,0,0,0,3,0.0,,,too few runs (<3),b82d5dbd78fdfc95,a65f0d590e9e0568
+series_a,AB-04,4,other track: Thunderforge,before,fps,fps,higher,76.85,76.65,105.33,3,84.5,76.84,97.08,3,7.65,10.0,0.2,within spread,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_a,AB-04,4,other track: Thunderforge,before,median_ms,ms,lower,13.0,8.95,13.15,3,11.74,10.03,13.18,3,-1.26,-9.7,0.2,within spread,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_a,AB-04,4,other track: Thunderforge,before,p95_ms,ms,lower,19.68,15.84,20.18,3,18.78,16.98,19.43,3,-0.9,-4.6,-1.3,within spread,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_a,AB-04,4,other track: Thunderforge,before,p99_ms,ms,lower,24.59,18.83,25.45,3,23.69,19.89,24.28,3,-0.9,-3.7,-1.3,within spread,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_a,AB-04,4,other track: Thunderforge,before,max_ms,ms,lower,35.83,26.2,39.88,3,37.07,35.44,37.76,3,1.24,3.5,5.4,within spread,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_a,AB-04,4,other track: Thunderforge,before,rss_mib_end,MiB,lower,318.0,209.4,318.1,3,321.8,321.8,322.1,3,3.8,1.2,1.2,within spread,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_a,AB-04,4,other track: Thunderforge,before,rss_mib_max,MiB,lower,319.0,318.5,319.5,3,322.4,322.3,323.1,3,3.4,1.1,1.2,within spread,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_a,AB-04,4,other track: Thunderforge,before,cpu_cores,cores,lower,1.034,1.026,1.034,3,1.031,1.029,1.034,3,-0.003,-0.3,0.0,within spread,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_a,AB-04,4,other track: Thunderforge,before,cpu_cores_audio_threads,cores,lower,0.055,0.045,0.058,3,0.054,0.046,0.054,3,-0.001,-1.8,-1.8,within spread,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_a,AB-04,4,other track: Thunderforge,before,gpu_gfx_busy_pct,%,lower,22.8,21.5,26.5,3,24.8,21.7,25.7,3,2.0,8.8,0.9,within spread,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_a,AB-04,4,other track: Thunderforge,before,voices_median,voices,info,12,12,12,3,12,12,12,3,0,0.0,0.0,info,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_a,AB-04,4,other track: Thunderforge,before,voices_max,voices,info,16,16,17,3,17,16,17,3,1,6.2,6.2,info,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_a,AB-04,4,other track: Thunderforge,before,loops_max,loops,info,16,16,16,3,15,15,15,3,-1,-6.2,-6.2,info,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_a,AB-04,4,other track: Thunderforge,before,voices_managed_peak,voices,info,23,23,23,3,23,23,23,3,0,0.0,0.0,info,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_a,AB-04,4,other track: Thunderforge,before,audio_update_ms_mean,ms,lower,0.466,0.429,0.483,3,0.66,0.599,0.677,3,0.194,41.6,39.6,AFTER WORSE (beyond spread),b82d5dbd78fdfc95,a65f0d590e9e0568
+series_a,AB-04,4,other track: Thunderforge,before,audio_update_ms_peak,ms,lower,7.631,7.266,11.373,3,7.944,2.662,9.117,3,0.313,4.1,-19.8,within spread,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_a,AB-04,4,other track: Thunderforge,before,load_to_countdown_s,s,lower,1.85,1.82,1.85,3,1.84,1.84,1.85,3,-0.01,-0.5,0.0,within spread,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_a,AB-04,4,other track: Thunderforge,before,load_to_racing_s,s,lower,4.83,4.79,4.83,3,4.81,4.81,4.82,3,-0.02,-0.4,-0.2,within spread,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_a,AB-04,4,other track: Thunderforge,before,rec_window_lufs,LUFS,info,-22.4,-22.4,-22.3,3,-22.5,-22.5,-22.5,3,-0.1,0.4,0.4,info,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_a,AB-04,4,other track: Thunderforge,before,rec_window_true_peak_dbtp,dBTP,info,-9.7,-10.0,-9.0,3,-8.8,-9.3,-8.6,3,0.9,-9.3,-9.3,info,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_a,AB-04,4,other track: Thunderforge,before,rec_clipped_samples,samples,lower,0,0,0,3,0,0,0,3,0,,,within spread,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_a,AB-04,4,other track: Thunderforge,before,problem_lines,lines,lower,1,1,1,3,1,1,1,3,0,0.0,0.0,within spread,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_a,AB-04,4,other track: Thunderforge,before,audio_problem_lines,lines,lower,0,0,0,3,0,0,0,3,0,,,within spread,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_a,AB-04,4,other track: Thunderforge,before,script_errors,lines,lower,0,0,0,3,0,0,0,3,0,,,within spread,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_a,AB-05,4,other track: Frostfire Run,before,fps,fps,higher,89.5,86.52,89.8,3,87.91,70.83,90.45,3,-1.59,-1.8,0.7,within spread,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_a,AB-05,4,other track: Frostfire Run,before,median_ms,ms,lower,10.83,10.71,11.34,3,11.0,10.8,13.96,3,0.17,1.6,0.8,within spread,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_a,AB-05,4,other track: Frostfire Run,before,p95_ms,ms,lower,17.92,17.73,18.25,3,18.38,17.61,22.34,3,0.46,2.6,0.7,within spread,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_a,AB-05,4,other track: Frostfire Run,before,p99_ms,ms,lower,23.23,21.58,23.29,3,22.18,21.4,28.78,3,-1.05,-4.5,-4.5,within spread,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_a,AB-05,4,other track: Frostfire Run,before,max_ms,ms,lower,35.02,34.19,39.11,3,35.51,32.76,36.94,3,0.49,1.4,-4.2,within spread,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_a,AB-05,4,other track: Frostfire Run,before,rss_mib_end,MiB,lower,308.9,308.7,309.4,3,311.0,310.3,311.6,3,2.1,0.7,0.7,within spread,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_a,AB-05,4,other track: Frostfire Run,before,rss_mib_max,MiB,lower,309.3,309.1,309.9,3,311.5,311.2,311.9,3,2.2,0.7,0.6,within spread,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_a,AB-05,4,other track: Frostfire Run,before,cpu_cores,cores,lower,1.027,1.026,1.028,3,1.025,1.024,1.028,3,-0.002,-0.2,-0.1,within spread,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_a,AB-05,4,other track: Frostfire Run,before,cpu_cores_audio_threads,cores,lower,0.044,0.043,0.046,3,0.043,0.041,0.048,3,-0.001,-2.3,-4.7,within spread,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_a,AB-05,4,other track: Frostfire Run,before,gpu_gfx_busy_pct,%,lower,24.8,24.7,25.1,3,23.6,21.3,24.0,3,-1.2,-4.8,-4.5,AFTER BETTER (beyond spread),b82d5dbd78fdfc95,a65f0d590e9e0568
+series_a,AB-05,4,other track: Frostfire Run,before,voices_median,voices,info,12,12,12,3,12,12.0,12.0,3,0,0.0,0.0,info,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_a,AB-05,4,other track: Frostfire Run,before,voices_max,voices,info,21,21,21,3,19,19,19,3,-2,-9.5,-9.5,info,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_a,AB-05,4,other track: Frostfire Run,before,loops_max,loops,info,20,20,20,3,18,18,18,3,-2,-10.0,-10.0,info,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_a,AB-05,4,other track: Frostfire Run,before,voices_managed_peak,voices,info,23,23,23,3,20,20,20,3,-3,-13.0,-13.0,info,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_a,AB-05,4,other track: Frostfire Run,before,audio_update_ms_mean,ms,lower,0.395,0.39,0.406,3,0.572,0.55,0.592,3,0.177,44.8,44.8,AFTER WORSE (beyond spread),b82d5dbd78fdfc95,a65f0d590e9e0568
+series_a,AB-05,4,other track: Frostfire Run,before,audio_update_ms_peak,ms,lower,7.855,3.66,8.941,3,8.106,7.021,8.529,3,0.251,3.2,8.6,within spread,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_a,AB-05,4,other track: Frostfire Run,before,load_to_countdown_s,s,lower,1.83,1.79,1.83,3,1.8,1.8,1.86,3,-0.03,-1.6,0.6,within spread,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_a,AB-05,4,other track: Frostfire Run,before,load_to_racing_s,s,lower,4.81,4.76,4.81,3,4.78,4.78,4.83,3,-0.03,-0.6,0.4,within spread,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_a,AB-05,4,other track: Frostfire Run,before,rec_window_lufs,LUFS,info,-22.9,-22.9,-22.9,3,-23.0,-23.1,-23.0,3,-0.1,0.4,0.4,info,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_a,AB-05,4,other track: Frostfire Run,before,rec_window_true_peak_dbtp,dBTP,info,-8.4,-8.4,-8.2,3,-8.7,-9.1,-8.1,3,-0.3,3.6,3.6,info,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_a,AB-05,4,other track: Frostfire Run,before,rec_clipped_samples,samples,lower,0,0,0,3,0,0,0,3,0,,,within spread,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_a,AB-05,4,other track: Frostfire Run,before,problem_lines,lines,lower,1,1,1,3,1,1,1,3,0,0.0,0.0,within spread,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_a,AB-05,4,other track: Frostfire Run,before,audio_problem_lines,lines,lower,0,0,0,3,0,0,0,3,0,,,within spread,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_a,AB-05,4,other track: Frostfire Run,before,script_errors,lines,lower,0,0,0,3,0,0,0,3,0,,,within spread,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_c,AB-07,2,"injected drifts, landings, collisions, pause/resume",before,fps,fps,higher,92.93,88.3,93.96,3,83.53,80.06,87.52,3,-9.4,-10.1,-6.9,AFTER WORSE (beyond spread),b82d5dbd78fdfc95,a65f0d590e9e0568
+series_c,AB-07,2,"injected drifts, landings, collisions, pause/resume",before,median_ms,ms,lower,11.19,10.41,11.39,3,11.53,11.32,13.2,3,0.34,3.0,3.0,within spread,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_c,AB-07,2,"injected drifts, landings, collisions, pause/resume",before,p95_ms,ms,lower,17.88,17.21,18.58,3,18.77,18.04,19.58,3,0.89,5.0,5.0,within spread,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_c,AB-07,2,"injected drifts, landings, collisions, pause/resume",before,p99_ms,ms,lower,21.44,20.46,21.45,3,24.03,21.45,25.07,3,2.59,12.1,16.9,within spread,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_c,AB-07,2,"injected drifts, landings, collisions, pause/resume",before,max_ms,ms,lower,30.52,29.64,76.75,3,34.66,34.13,38.69,3,4.14,13.6,16.9,within spread,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_c,AB-07,2,"injected drifts, landings, collisions, pause/resume",before,rss_mib_end,MiB,lower,403.8,401.2,404.0,3,405.8,405.7,407.2,3,2.0,0.5,0.8,within spread,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_c,AB-07,2,"injected drifts, landings, collisions, pause/resume",before,rss_mib_max,MiB,lower,403.8,401.2,404.0,3,406.9,405.8,407.2,3,3.1,0.8,0.8,within spread,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_c,AB-07,2,"injected drifts, landings, collisions, pause/resume",before,cpu_cores,cores,lower,1.017,1.014,1.023,3,1.022,1.021,1.022,3,0.005,0.5,0.5,within spread,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_c,AB-07,2,"injected drifts, landings, collisions, pause/resume",before,cpu_cores_audio_threads,cores,lower,0.045,0.044,0.047,3,0.047,0.044,0.047,3,0.002,4.4,0.0,within spread,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_c,AB-07,2,"injected drifts, landings, collisions, pause/resume",before,gpu_gfx_busy_pct,%,lower,34.8,33.6,35.0,3,32.7,31.2,33.0,3,-2.1,-6.0,-6.0,AFTER BETTER (beyond spread),b82d5dbd78fdfc95,a65f0d590e9e0568
+series_c,AB-07,2,"injected drifts, landings, collisions, pause/resume",before,voices_median,voices,info,12,12,12,3,12,12,12,3,0,0.0,0.0,info,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_c,AB-07,2,"injected drifts, landings, collisions, pause/resume",before,voices_max,voices,info,14,13,14,3,13,13,13,3,-1,-7.1,-7.1,info,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_c,AB-07,2,"injected drifts, landings, collisions, pause/resume",before,loops_max,loops,info,13,13,13,3,13,13,13,3,0,0.0,0.0,info,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_c,AB-07,2,"injected drifts, landings, collisions, pause/resume",before,voices_managed_peak,voices,info,19,18,19,3,16,16,16,3,-3,-15.8,-15.8,info,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_c,AB-07,2,"injected drifts, landings, collisions, pause/resume",before,audio_update_ms_mean,ms,lower,0.429,0.412,0.462,3,0.609,0.564,0.61,3,0.18,42.0,36.9,AFTER WORSE (beyond spread),b82d5dbd78fdfc95,a65f0d590e9e0568
+series_c,AB-07,2,"injected drifts, landings, collisions, pause/resume",before,audio_update_ms_peak,ms,lower,7.305,6.883,7.502,3,2.756,2.727,7.166,3,-4.549,-62.3,-62.7,within spread,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_c,AB-07,2,"injected drifts, landings, collisions, pause/resume",before,load_to_countdown_s,s,lower,2.53,2.5,2.55,3,2.59,2.58,2.61,3,0.06,2.4,2.0,within spread,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_c,AB-07,2,"injected drifts, landings, collisions, pause/resume",before,load_to_racing_s,s,lower,5.47,5.43,5.48,3,5.52,5.51,5.55,3,0.05,0.9,0.7,within spread,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_c,AB-07,2,"injected drifts, landings, collisions, pause/resume",before,rec_window_lufs,LUFS,info,-22.1,-22.1,-22.1,3,-22.5,-22.5,-22.5,3,-0.4,1.8,1.8,info,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_c,AB-07,2,"injected drifts, landings, collisions, pause/resume",before,rec_window_true_peak_dbtp,dBTP,info,-7.1,-7.4,-6.8,3,-7.5,-7.8,-7.4,3,-0.4,5.6,4.2,info,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_c,AB-07,2,"injected drifts, landings, collisions, pause/resume",before,rec_clipped_samples,samples,lower,0,0,0,3,0,0,0,3,0,,,within spread,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_c,AB-07,2,"injected drifts, landings, collisions, pause/resume",before,problem_lines,lines,lower,10153,9541,10167,3,9547,9085,9619,3,-606,-6.0,-5.4,within spread,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_c,AB-07,2,"injected drifts, landings, collisions, pause/resume",before,audio_problem_lines,lines,lower,0,0,0,3,0,0,0,3,0,,,within spread,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_c,AB-07,2,"injected drifts, landings, collisions, pause/resume",before,script_errors,lines,lower,0,0,0,3,0,0,0,3,0,,,within spread,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_c,AB-09,2,final lap,before,fps,fps,higher,119.97,117.0,133.07,3,117.4,114.08,133.15,3,-2.57,-2.1,0.1,within spread,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_c,AB-09,2,final lap,before,median_ms,ms,lower,8.29,7.91,8.78,3,8.8,7.53,8.96,3,0.51,6.2,0.2,within spread,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_c,AB-09,2,final lap,before,p95_ms,ms,lower,12.34,11.19,12.35,3,12.32,11.14,12.76,3,-0.02,-0.2,-0.2,within spread,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_c,AB-09,2,final lap,before,p99_ms,ms,lower,13.95,13.09,14.71,3,14.41,13.14,14.89,3,0.46,3.3,0.4,within spread,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_c,AB-09,2,final lap,before,max_ms,ms,lower,26.06,25.45,26.11,3,24.31,24.28,40.25,3,-1.75,-6.7,-4.6,within spread,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_c,AB-09,2,final lap,before,rss_mib_end,MiB,lower,397.9,394.7,398.3,3,403.7,403.3,403.7,3,5.8,1.5,1.5,within spread,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_c,AB-09,2,final lap,before,rss_mib_max,MiB,lower,397.9,394.7,398.3,3,403.7,403.3,403.7,3,5.8,1.5,1.5,within spread,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_c,AB-09,2,final lap,before,cpu_cores,cores,lower,1.0,0.997,1.002,3,1.0,0.999,1.002,3,0.0,0.0,0.2,within spread,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_c,AB-09,2,final lap,before,cpu_cores_audio_threads,cores,lower,0.04,0.034,0.04,3,0.039,0.032,0.039,3,-0.001,-2.5,-2.5,within spread,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_c,AB-09,2,final lap,before,gpu_gfx_busy_pct,%,lower,46.3,44.3,47.4,3,45.4,44.1,46.5,3,-0.9,-1.9,-0.5,within spread,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_c,AB-09,2,final lap,before,voices_median,voices,info,9.5,9.5,9.5,3,9.0,9.0,9.0,3,-0.5,-5.3,-5.3,info,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_c,AB-09,2,final lap,before,voices_max,voices,info,16,16,16,3,18,18,18,3,2,12.5,12.5,info,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_c,AB-09,2,final lap,before,loops_max,loops,info,12,12,12,3,13,13,13,3,1,8.3,8.3,info,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_c,AB-09,2,final lap,before,voices_managed_peak,voices,info,16,16,16,3,18,18,18,3,2,12.5,12.5,info,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_c,AB-09,2,final lap,before,audio_update_ms_mean,ms,lower,0.327,0.31,0.364,3,0.365,0.342,0.389,3,0.038,11.6,10.3,within spread,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_c,AB-09,2,final lap,before,audio_update_ms_peak,ms,lower,9.448,7.977,10.091,3,8.715,6.059,8.836,3,-0.733,-7.8,-12.4,within spread,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_c,AB-09,2,final lap,before,load_to_countdown_s,s,lower,2.55,2.54,2.6,3,2.61,2.53,2.62,3,0.06,2.4,0.4,within spread,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_c,AB-09,2,final lap,before,load_to_racing_s,s,lower,5.49,5.48,5.54,3,5.56,5.48,5.58,3,0.07,1.3,0.4,within spread,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_c,AB-09,2,final lap,before,rec_window_lufs,LUFS,info,-21.4,-21.4,-21.4,3,-20.2,-20.2,-20.2,3,1.2,-5.6,-5.6,info,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_c,AB-09,2,final lap,before,rec_window_true_peak_dbtp,dBTP,info,-6.7,-6.7,-5.9,3,-5.2,-5.3,-4.6,3,1.5,-22.4,-20.9,info,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_c,AB-09,2,final lap,before,rec_clipped_samples,samples,lower,0,0,0,3,0,0,0,3,0,,,within spread,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_c,AB-09,2,final lap,before,problem_lines,lines,lower,39109,38379,42951,3,38575,36863,43419,3,-534,-1.4,0.5,within spread,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_c,AB-09,2,final lap,before,audio_problem_lines,lines,lower,0,0,0,3,0,0,0,3,0,,,within spread,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_c,AB-09,2,final lap,before,script_errors,lines,lower,0,0,0,3,0,0,0,3,0,,,within spread,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_c,AB-10,2,pit stop with crew,before,fps,fps,higher,76.72,74.63,80.64,3,77.23,74.85,82.17,3,0.51,0.7,3.5,within spread,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_c,AB-10,2,pit stop with crew,before,median_ms,ms,lower,13.79,13.02,14.22,3,13.66,12.76,13.97,3,-0.13,-0.9,-3.9,within spread,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_c,AB-10,2,pit stop with crew,before,p95_ms,ms,lower,19.53,19.27,21.64,3,20.2,19.51,21.02,3,0.67,3.4,3.4,within spread,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_c,AB-10,2,pit stop with crew,before,p99_ms,ms,lower,24.71,24.64,26.84,3,24.39,24.18,25.36,3,-0.32,-1.3,-1.3,within spread,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_c,AB-10,2,pit stop with crew,before,max_ms,ms,lower,32.51,31.48,38.58,3,34.7,32.08,35.52,3,2.19,6.7,1.9,within spread,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_c,AB-10,2,pit stop with crew,before,rss_mib_end,MiB,lower,399.0,397.9,399.4,3,404.2,401.8,413.4,3,5.2,1.3,1.6,within spread,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_c,AB-10,2,pit stop with crew,before,rss_mib_max,MiB,lower,399.1,398.8,399.9,3,404.4,401.9,413.4,3,5.3,1.3,1.4,within spread,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_c,AB-10,2,pit stop with crew,before,cpu_cores,cores,lower,1.01,1.01,1.011,3,1.008,1.007,1.01,3,-0.002,-0.2,-0.3,within spread,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_c,AB-10,2,pit stop with crew,before,cpu_cores_audio_threads,cores,lower,0.031,0.031,0.032,3,0.029,0.028,0.029,3,-0.002,-6.5,-9.4,AFTER BETTER (beyond spread),b82d5dbd78fdfc95,a65f0d590e9e0568
+series_c,AB-10,2,pit stop with crew,before,gpu_gfx_busy_pct,%,lower,44.5,43.2,46.2,3,44.4,42.8,46.7,3,-0.1,-0.2,2.8,within spread,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_c,AB-10,2,pit stop with crew,before,voices_median,voices,info,7,7,7,3,6,6,6,3,-1,-14.3,-14.3,info,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_c,AB-10,2,pit stop with crew,before,voices_max,voices,info,8,8,8,3,6,6,6,3,-2,-25.0,-25.0,info,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_c,AB-10,2,pit stop with crew,before,loops_max,loops,info,7,7,7,3,6,6,6,3,-1,-14.3,-14.3,info,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_c,AB-10,2,pit stop with crew,before,voices_managed_peak,voices,info,9,9,9,3,9,9,9,3,0,0.0,0.0,info,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_c,AB-10,2,pit stop with crew,before,audio_update_ms_mean,ms,lower,0.334,0.319,0.34,3,0.405,0.391,0.415,3,0.071,21.3,24.3,AFTER WORSE (beyond spread),b82d5dbd78fdfc95,a65f0d590e9e0568
+series_c,AB-10,2,pit stop with crew,before,audio_update_ms_peak,ms,lower,1.311,1.309,5.856,3,2.048,1.895,2.3,3,0.737,56.2,44.5,within spread,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_c,AB-10,2,pit stop with crew,before,load_to_racing_s,s,lower,2.56,2.52,2.57,3,2.55,2.54,2.56,3,-0.01,-0.4,-0.4,within spread,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_c,AB-10,2,pit stop with crew,before,rec_window_lufs,LUFS,info,-23.2,-23.2,-23.2,3,-23.6,-23.6,-23.5,3,-0.4,1.7,1.7,info,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_c,AB-10,2,pit stop with crew,before,rec_window_true_peak_dbtp,dBTP,info,-8.6,-8.6,-8.3,3,-8.2,-8.5,-8.1,3,0.4,-4.7,-2.4,info,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_c,AB-10,2,pit stop with crew,before,rec_clipped_samples,samples,lower,0,0,0,3,0,0,0,3,0,,,within spread,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_c,AB-10,2,pit stop with crew,before,problem_lines,lines,lower,7129,6861,7407,3,7051,6883,7493,3,-78,-1.1,0.3,within spread,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_c,AB-10,2,pit stop with crew,before,audio_problem_lines,lines,lower,0,0,0,3,0,0,0,3,0,,,within spread,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_c,AB-10,2,pit stop with crew,before,script_errors,lines,lower,0,0,0,3,0,0,0,3,0,,,within spread,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_c,AB-06,3,single kart,before,fps,fps,higher,141.63,141.27,143.12,3,128.47,123.02,139.04,3,-13.16,-9.3,-9.1,AFTER WORSE (beyond spread),b82d5dbd78fdfc95,a65f0d590e9e0568
+series_c,AB-06,3,single kart,before,median_ms,ms,lower,6.79,6.72,6.86,3,7.43,6.93,7.78,3,0.64,9.4,8.3,AFTER WORSE (beyond spread),b82d5dbd78fdfc95,a65f0d590e9e0568
+series_c,AB-06,3,single kart,before,p95_ms,ms,lower,10.85,10.83,10.87,3,12.64,11.21,12.85,3,1.79,16.5,16.7,AFTER WORSE (beyond spread),b82d5dbd78fdfc95,a65f0d590e9e0568
+series_c,AB-06,3,single kart,before,p99_ms,ms,lower,12.65,12.5,12.99,3,14.64,13.51,15.41,3,1.99,15.7,15.7,AFTER WORSE (beyond spread),b82d5dbd78fdfc95,a65f0d590e9e0568
+series_c,AB-06,3,single kart,before,max_ms,ms,lower,20.07,18.8,20.45,3,23.42,22.45,25.72,3,3.35,16.7,19.4,AFTER WORSE (beyond spread),b82d5dbd78fdfc95,a65f0d590e9e0568
+series_c,AB-06,3,single kart,before,rss_mib_end,MiB,lower,391.1,390.1,400.4,3,396.0,395.8,397.4,3,4.9,1.3,1.2,within spread,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_c,AB-06,3,single kart,before,rss_mib_max,MiB,lower,391.1,390.7,400.7,3,396.2,396.0,397.7,3,5.1,1.3,1.3,within spread,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_c,AB-06,3,single kart,before,cpu_cores,cores,lower,0.993,0.992,0.994,3,0.992,0.988,1.001,3,-0.001,-0.1,-0.2,within spread,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_c,AB-06,3,single kart,before,cpu_cores_audio_threads,cores,lower,0.027,0.027,0.027,3,0.025,0.024,0.031,3,-0.002,-7.4,-7.4,within spread,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_c,AB-06,3,single kart,before,gpu_gfx_busy_pct,%,lower,46.6,46.4,47.0,3,44.5,42.6,45.5,3,-2.1,-4.5,-5.3,AFTER BETTER (beyond spread),b82d5dbd78fdfc95,a65f0d590e9e0568
+series_c,AB-06,3,single kart,before,voices_median,voices,info,8,8,8,3,7,7,7,3,-1,-12.5,-12.5,info,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_c,AB-06,3,single kart,before,voices_max,voices,info,10,10,10,3,12,12,12,3,2,20.0,20.0,info,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_c,AB-06,3,single kart,before,loops_max,loops,info,9,9,9,3,9,9,9,3,0,0.0,0.0,info,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_c,AB-06,3,single kart,before,voices_managed_peak,voices,info,11,11,11,3,13,13,13,3,2,18.2,18.2,info,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_c,AB-06,3,single kart,before,audio_update_ms_mean,ms,lower,0.253,0.246,0.289,3,0.315,0.246,0.406,3,0.062,24.5,9.0,within spread,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_c,AB-06,3,single kart,before,audio_update_ms_peak,ms,lower,7.712,6.725,7.848,3,6.847,5.624,8.198,3,-0.865,-11.2,-11.2,within spread,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_c,AB-06,3,single kart,before,load_to_countdown_s,s,lower,2.58,2.53,2.58,3,2.58,2.58,2.6,3,0.0,0.0,0.0,within spread,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_c,AB-06,3,single kart,before,load_to_racing_s,s,lower,5.54,5.51,5.56,3,5.54,5.54,5.58,3,0.0,0.0,0.0,within spread,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_c,AB-06,3,single kart,before,rec_window_lufs,LUFS,info,-22.2,-22.2,-22.2,3,-22.3,-22.3,-22.3,3,-0.1,0.5,0.5,info,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_c,AB-06,3,single kart,before,rec_window_true_peak_dbtp,dBTP,info,-7.9,-8.0,-7.8,3,-8.1,-8.3,-7.8,3,-0.2,2.5,3.8,info,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_c,AB-06,3,single kart,before,rec_clipped_samples,samples,lower,0,0,0,3,0,0,0,3,0,,,within spread,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_c,AB-06,3,single kart,before,problem_lines,lines,lower,30637,30615,30689,3,29747,27389,30597,3,-890,-2.9,-2.8,within spread,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_c,AB-06,3,single kart,before,audio_problem_lines,lines,lower,0,0,0,3,0,0,0,3,0,,,within spread,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_c,AB-06,3,single kart,before,script_errors,lines,lower,0,0,0,3,0,0,0,3,0,,,within spread,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_c,AB-08,3,"menus, track select, race transition, music restart",before,fps,fps,higher,416.88,391.16,436.56,3,400.6,378.84,413.6,3,-16.28,-3.9,-3.1,within spread,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_c,AB-08,3,"menus, track select, race transition, music restart",before,median_ms,ms,lower,2.18,2.14,2.35,3,2.13,2.11,2.2,3,-0.05,-2.3,-2.3,within spread,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_c,AB-08,3,"menus, track select, race transition, music restart",before,p95_ms,ms,lower,3.39,3.07,3.72,3,3.67,3.35,3.88,3,0.28,8.3,4.3,within spread,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_c,AB-08,3,"menus, track select, race transition, music restart",before,p99_ms,ms,lower,4.11,3.92,4.35,3,4.31,4.01,4.5,3,0.2,4.9,3.4,within spread,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_c,AB-08,3,"menus, track select, race transition, music restart",before,max_ms,ms,lower,9.67,8.98,20.09,3,10.1,9.63,35.22,3,0.43,4.4,7.2,within spread,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_c,AB-08,3,"menus, track select, race transition, music restart",before,rss_mib_end,MiB,lower,149.5,87.4,149.5,3,150.2,150.1,150.2,3,0.7,0.5,0.5,within spread,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_c,AB-08,3,"menus, track select, race transition, music restart",before,rss_mib_max,MiB,lower,150.0,150.0,150.2,3,150.6,150.5,150.7,3,0.6,0.4,0.3,within spread,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_c,AB-08,3,"menus, track select, race transition, music restart",before,cpu_cores,cores,lower,0.97,0.968,0.973,3,0.973,0.951,0.974,3,0.003,0.3,0.1,within spread,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_c,AB-08,3,"menus, track select, race transition, music restart",before,cpu_cores_audio_threads,cores,lower,0.008,0.007,0.01,3,0.009,0.008,0.009,3,0.001,12.5,0.0,within spread,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_c,AB-08,3,"menus, track select, race transition, music restart",before,gpu_gfx_busy_pct,%,lower,36.0,33.6,38.3,3,34.9,32.3,35.8,3,-1.1,-3.1,-3.9,within spread,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_c,AB-08,3,"menus, track select, race transition, music restart",before,rec_window_lufs,LUFS,info,-26.6,-26.7,-26.6,3,-26.7,-26.7,-26.6,3,-0.1,0.4,0.4,info,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_c,AB-08,3,"menus, track select, race transition, music restart",before,rec_window_true_peak_dbtp,dBTP,info,-9.3,-9.3,-9.3,3,-9.3,-9.3,-9.3,3,0.0,-0.0,-0.0,info,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_c,AB-08,3,"menus, track select, race transition, music restart",before,rec_clipped_samples,samples,lower,0,0,0,3,0,0,0,3,0,,,within spread,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_c,AB-08,3,"menus, track select, race transition, music restart",before,problem_lines,lines,lower,35519,32671,36697,3,34347,30927,34515,3,-1172,-3.3,-5.3,within spread,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_c,AB-08,3,"menus, track select, race transition, music restart",before,audio_problem_lines,lines,lower,0,0,0,3,0,0,0,3,0,,,within spread,b82d5dbd78fdfc95,a65f0d590e9e0568
+series_c,AB-08,3,"menus, track select, race transition, music restart",before,script_errors,lines,lower,0,0,0,3,0,0,0,3,0,,,within spread,b82d5dbd78fdfc95,a65f0d590e9e0568

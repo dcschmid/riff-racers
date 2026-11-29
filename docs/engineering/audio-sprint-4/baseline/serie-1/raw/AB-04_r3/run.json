@@ -1,0 +1,237 @@
+{
+  "accepted": true,
+  "audio_debug": {
+    "loops_max": 16,
+    "managed_peak": 23,
+    "note": "every 5 race seconds, cumulative since race start; update_ms = the audio modules of one frame",
+    "samples": 19,
+    "tyre_loops_max": 2,
+    "update_ms_mean": 0.488,
+    "update_ms_p95_bucket": 2.0,
+    "update_ms_peak": 8.434,
+    "voices_max": 17,
+    "voices_median": 12
+  },
+  "audio_streams_routed": 0,
+  "capture": "wave",
+  "checks": {
+    "audio_not_silent": true,
+    "audio_streams": true,
+    "benchmark_valid": true,
+    "exit_zero": true,
+    "gpu_proof": true,
+    "marker": true,
+    "no_script_errors": true,
+    "other_cpu_low": true,
+    "quiet_start": true,
+    "render_size": true,
+    "screen_ok_during": true,
+    "window_measured": true
+  },
+  "configs": [
+    "racing.boot_mode=race",
+    "racing.race_seed=731",
+    "racing.difficulty=headliner",
+    "racing.preferences=audio-baseline",
+    "racing.devtools=1",
+    "racing.devtools_perf=1",
+    "racing.audio_debug=1",
+    "racing.graphics_quality=HIGH",
+    "racing.dynamic_resolution=OFF",
+    "racing.display_sync=0",
+    "racing.vsync=0",
+    "racing.frame_limit=0",
+    "display.width=1280",
+    "display.height=720",
+    "display.high_dpi=0",
+    "display.vsync=0",
+    "display.swap_interval=0",
+    "display.fullscreen=0",
+    "engine.run_while_iconified=1",
+    "profiler.port=0",
+    "racing.autoplay=1",
+    "racing.benchmark=1",
+    "racing.benchmark_racing=1",
+    "racing.benchmark_warmup=30",
+    "racing.benchmark_seconds=90",
+    "racing.track=machine_reign"
+  ],
+  "ended_by_marker": false,
+  "exit_code": 0,
+  "frames_rr_perf": {
+    "avg_fps": 81.79,
+    "frames": 4506,
+    "max_frame_ms": 40.8,
+    "median_frametime_ms": 12.18,
+    "note": "percentiles are medians over 5-second windows of per-frame wall-clock deltas",
+    "p95_ms_median_of_windows": 18.27,
+    "p99_ms_median_of_windows": 23.32,
+    "windows": 11,
+    "worst_window_p99_ms": 27.03
+  },
+  "gate": {
+    "busy_pct": 3.4,
+    "quiet": true,
+    "screen": {
+      "dpms": "On",
+      "greeter": false,
+      "load1": 3.0,
+      "ok": true
+    },
+    "waited_s": 25
+  },
+  "gpu_fdinfo_driver": "amdgpu",
+  "gpu_log": "AMD Radeon 890M Graphics (RADV STRIX1)",
+  "gpu_proof": {
+    "amdgpu_fdinfo": true,
+    "radeon_890m": true,
+    "vulkan": true
+  },
+  "host": {
+    "engine_version": "1.14.1",
+    "gpu": "AMD Radeon 890M Graphics (RADV STRIX1)",
+    "graphics_backend": "vulkan"
+  },
+  "kind": "bench",
+  "label": "AB-04_r3",
+  "load_s": {
+    "to_countdown": 1.95,
+    "to_racing": 4.91
+  },
+  "markers": {
+    "AUDIO_FIXTURE_PASS": false,
+    "AUDIO_PIT_NATIVE_PASS": false,
+    "MUSIC_MENU_PASS": false,
+    "MUSIC_PROBE_PASS": false,
+    "RUNTIME_SMOKE_PASS": false
+  },
+  "problem_lines": {
+    "audio_related": 0,
+    "first": [
+      "WARNING:INPUT: No gamepad map found for gamepad 0 (Framework Laptop 16 Keyboard Module - ISO System Control). The raw gamepad map will be used."
+    ],
+    "total": 1
+  },
+  "recording": {
+    "clipped_samples": 0,
+    "longest_silence_s": 0.0,
+    "peak_dbfs": -9.65,
+    "rate": 48000,
+    "recorded_s": 96.8,
+    "rms_dbfs": -25.91,
+    "silent": false,
+    "window_integrated_lufs": -22.4,
+    "window_peak_dbfs": -9.65,
+    "window_rms_dbfs": -25.37,
+    "window_true_peak_dbtp": -9.6
+  },
+  "render_benchmark": {
+    "auto_changes": 0,
+    "backend": "vulkan",
+    "debug": true,
+    "engine": "1.14.1",
+    "fps": 81.941027274721,
+    "frames": 4918,
+    "hardware": "unverified",
+    "height": 720,
+    "max_ms": 41.051149368286,
+    "median_ms": 12.218952178955,
+    "mode": "solo",
+    "over_20_ms": 148,
+    "over_25_ms": 32,
+    "over_33_ms": 5,
+    "p95_ms": 18.648862838745,
+    "p999_ms": 34.30700302124,
+    "p99_ms": 23.342847824097,
+    "pressure": 0,
+    "quality": "HIGH",
+    "race_elapsed_end": 92.000004798174,
+    "race_elapsed_start": 32.00000166893,
+    "racers": 12,
+    "racing_valid": true,
+    "render_height": 720,
+    "render_scale": 1,
+    "render_width": 1280,
+    "sample_scope": "racing",
+    "seconds": 60.018774032593,
+    "static": false,
+    "tier": "HIGH",
+    "views": 1,
+    "warmup_seconds": 30,
+    "width": 1280,
+    "worst": [
+      {
+        "ms": 41.051149368286,
+        "race_t": 40.766668792814
+      },
+      {
+        "ms": 40.419816970825,
+        "race_t": 62.300003249198
+      },
+      {
+        "ms": 36.368846893311,
+        "race_t": 34.633335139602
+      },
+      {
+        "ms": 34.645080566406,
+        "race_t": 85.716671137139
+      },
+      {
+        "ms": 34.30700302124,
+        "race_t": 44.466668985784
+      },
+      {
+        "ms": 32.711029052734,
+        "race_t": 54.466669507325
+      },
+      {
+        "ms": 32.505989074707,
+        "race_t": 88.216671267524
+      },
+      {
+        "ms": 30.420064926147,
+        "race_t": 83.250004341826
+      }
+    ]
+  },
+  "scenario": "AB-04",
+  "screen_bad_samples": 0,
+  "screen_before": {
+    "dpms": "On",
+    "greeter": false,
+    "load1": 3.0,
+    "ok": true
+  },
+  "script_errors": 0,
+  "sound_device": {
+    "device": "default",
+    "rate": 48000,
+    "thread": true
+  },
+  "timed_out": false,
+  "track": "machine_reign",
+  "wall_s": 97.4,
+  "window": {
+    "cpu_cores_audio_threads": -0.025,
+    "cpu_cores_total": 0.965,
+    "cpu_top_threads": {
+      "Main": 0.976,
+      "Remotery": 0.01,
+      "WSI swapchain e": 0.002,
+      "WSI swapchain q": 0.002,
+      "dmengin:disk$0": 0.0,
+      "log": 0.0
+    },
+    "gpu_gfx_busy_pct": 24.6,
+    "gpu_gtt_mib": 160.0,
+    "gpu_vram_mib": 173.2,
+    "hwm_mib_end": 309.4,
+    "other_cpu_pct": 5.8,
+    "rss_mib_end": 309.4,
+    "rss_mib_max": 310.2,
+    "rss_mib_start": 295.2,
+    "system_busy_pct": 9.8,
+    "threads_max": 17,
+    "window_s": 59.7
+  }
+}

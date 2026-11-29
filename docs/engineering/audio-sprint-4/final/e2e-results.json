@@ -1,0 +1,857 @@
+{
+ "schema": "rr-final-e2e/1",
+ "head": "41f10fc83def8c51832efd711569d5d075d410bb",
+ "engine_sha256": "a4a9d86d3dd0971ec6af11e5c012bb71a86978660e930da86de45cb72e73283c",
+ "steps": {
+  "j_boot": {
+   "rc": 0,
+   "seconds": 32
+  },
+  "j_tour": {
+   "rc": 0,
+   "seconds": 394
+  },
+  "j_finish": {
+   "rc": 0,
+   "seconds": 285
+  },
+  "pit_run": {
+   "rc": 0,
+   "seconds": null
+  },
+  "f_plain": {
+   "rc": 0,
+   "seconds": 10
+  },
+  "f_skip-early": {
+   "rc": 0,
+   "seconds": 13
+  },
+  "f_replay": {
+   "rc": 0,
+   "seconds": 26
+  },
+  "f_pad": {
+   "rc": 0,
+   "seconds": 10
+  },
+  "f_repeat": {
+   "rc": 0,
+   "seconds": 29
+  },
+  "f_finale-glint": {
+   "rc": 0,
+   "seconds": 18
+  },
+  "f_finale-glint-skip": {
+   "rc": 0,
+   "seconds": 17
+  },
+  "f_finale-mash": {
+   "rc": 0,
+   "seconds": 10
+  },
+  "f_finale-deliberate": {
+   "rc": 0,
+   "seconds": 8
+  },
+  "d_recap": {
+   "rc": 0,
+   "seconds": 12
+  },
+  "d_skip": {
+   "rc": 0,
+   "seconds": 7
+  },
+  "d_series": {
+   "rc": 1,
+   "seconds": 18
+  },
+  "r_quick-win": {
+   "rc": 0,
+   "seconds": 10
+  },
+  "r_finish-win": {
+   "rc": 0,
+   "seconds": 10
+  },
+  "ui_flow": {
+   "rc": 0,
+   "seconds": 39
+  },
+  "s_smoke": {
+   "rc": 0,
+   "seconds": 562
+  },
+  "s_input-smoke": {
+   "rc": 0,
+   "seconds": 295
+  },
+  "s_menu-smoke": {
+   "rc": 0,
+   "seconds": 381
+  },
+  "s_menu-gamepad-smoke": {
+   "rc": 0,
+   "seconds": 327
+  },
+  "s_championship-smoke": {
+   "rc": 0,
+   "seconds": 747
+  },
+  "s_rewind-access-smoke": {
+   "rc": 0,
+   "seconds": 1326
+  },
+  "s_coop-smoke": {
+   "rc": 0,
+   "seconds": 442
+  },
+  "s_pit-probe": {
+   "rc": 0,
+   "seconds": 509
+  },
+  "s_pit-gamepad-probe": {
+   "rc": 0,
+   "seconds": 316
+  },
+  "s_settings-save-smoke": {
+   "rc": 0,
+   "seconds": 316
+  },
+  "capacity": {
+   "rc": 0,
+   "seconds": 4
+  },
+  "validate": {
+   "rc": 0,
+   "seconds": 579
+  }
+ },
+ "validate": {
+  "pass": true,
+  "lua_modules": 514,
+  "seconds": 14,
+  "tail": "VALIDATION PASS: track, licenses, source hashes, 514 Lua files, world config and gameplay / Ran 1438 tests in 309s (113 files, 4 at a time; slowest: test_audio_slide 207 s, test_audio_air 164 s, test_audio_contact 117 s) / OK / VALIDATE: 579 s wall; content/Lua exit 0, Python tests exit 0"
+ },
+ "lifecycle": {
+  "journeys": {
+   "boot": {
+    "device": "AMD Radeon 890M Graphics (RADV STRIX1)",
+    "snapshots": 21,
+    "seconds": 28.9,
+    "screens": [
+     "CREDITS",
+     "INTRO",
+     "MAIN_MENU",
+     "SETTINGS",
+     "TITLE"
+    ],
+    "findings": {},
+    "unmanaged_max": 0,
+    "last": {
+     "voices": 1,
+     "loops": 1,
+     "started": 1,
+     "ended": 0,
+     "unconfirmed": 0,
+     "play_failures": 0,
+     "stop_failures": 0
+    }
+   },
+   "tour": {
+    "device": "AMD Radeon 890M Graphics (RADV STRIX1)",
+    "snapshots": 308,
+    "seconds": 393.1,
+    "screens": [
+     "DIFFICULTY",
+     "MAIN_MENU",
+     "PAUSE",
+     "RACE",
+     "RACE_INTRO",
+     "RACE_LOADING",
+     "TRACK_SELECT"
+    ],
+    "findings": {},
+    "unmanaged_max": 0,
+    "last": {
+     "voices": 1,
+     "loops": 1,
+     "started": 304,
+     "ended": 303,
+     "unconfirmed": 104,
+     "play_failures": 0,
+     "stop_failures": 0
+    },
+    "by_track": {
+     "cathedral_of_ash": {
+      "visits": 2,
+      "voices": [
+       11
+      ],
+      "audio_entries": [
+       1425,
+       1448
+      ],
+      "rss_mb": [
+       422.2,
+       517.7
+      ]
+     },
+     "frostfire_run": {
+      "visits": 2,
+      "voices": [
+       12,
+       13
+      ],
+      "audio_entries": [
+       1473,
+       1513
+      ],
+      "rss_mb": [
+       460.7,
+       518.4
+      ]
+     },
+     "iron_chorus": {
+      "visits": 2,
+      "voices": [
+       10
+      ],
+      "audio_entries": [
+       1415,
+       1416
+      ],
+      "rss_mb": [
+       565.9,
+       568.7
+      ]
+     },
+     "machine_reign": {
+      "visits": 2,
+      "voices": [
+       12
+      ],
+      "audio_entries": [
+       1458,
+       1473
+      ],
+      "rss_mb": [
+       443.5,
+       518.1
+      ]
+     },
+     "razorline_riot": {
+      "visits": 2,
+      "voices": [
+       10,
+       13
+      ],
+      "audio_entries": [
+       1424,
+       1474
+      ],
+      "rss_mb": [
+       480.3,
+       608.5
+      ]
+     }
+    }
+   },
+   "finish": {
+    "device": "AMD Radeon 890M Graphics (RADV STRIX1)",
+    "snapshots": 37,
+    "seconds": 283.8,
+    "screens": [
+     "DIFFICULTY",
+     "MAIN_MENU",
+     "PAUSE",
+     "RACE",
+     "RACE_FINISH",
+     "RACE_INTRO",
+     "RACE_LOADING",
+     "RESULTS",
+     "REWIND_OFFER",
+     "REWIND_PLAY",
+     "REWIND_SAVE",
+     "TRACK_SELECT"
+    ],
+    "findings": {},
+    "unmanaged_max": 0,
+    "last": {
+     "voices": 1,
+     "loops": 1,
+     "started": 255,
+     "ended": 254,
+     "unconfirmed": 12,
+     "play_failures": 0,
+     "stop_failures": 0
+    }
+   }
+  },
+  "findings_total": 0,
+  "result": "PASS"
+ },
+ "pit": {
+  "cues": 7,
+  "sounds": [
+   "confirm",
+   "pit_mount",
+   "pit_wheel_fit",
+   "pit_wheel_laydown",
+   "pit_wheel_off",
+   "pit_wrench"
+  ],
+  "states": [
+   "PIT_REQUESTED",
+   "PIT_ENTRY",
+   "PIT_SPEED_LIMITED",
+   "PIT_APPROACH",
+   "PIT_STOPPED",
+   "PIT_SERVICING",
+   "PIT_RELEASE",
+   "PIT_EXIT",
+   "PIT_MERGE",
+   "RACING"
+  ],
+  "counts": {
+   "services": 1,
+   "cues": 6,
+   "heard": 6,
+   "refused": 0,
+   "masked": 0,
+   "taken": 0,
+   "late": 0,
+   "unseen": 0,
+   "far": 0,
+   "requests": 1,
+   "cancels": 0,
+   "picks": 0
+  },
+  "errors": [],
+  "result": "PASS"
+ },
+ "flows": {
+  "logs": 14,
+  "compared_with_fixture": 13,
+  "mismatches": [],
+  "left_out": [
+   "demo-finale-new-series-1280x720 (the case aborted)"
+  ],
+  "stingers_started": 13,
+  "stingers_ended": 9,
+  "stingers_dropped": 0,
+  "cases": {
+   "demo-finale-new-recap-1280x720": {
+    "cues": [
+     "global_champion",
+     "global_championship"
+    ],
+    "queued": [
+     "victory"
+    ],
+    "started": 1,
+    "ended": 1,
+    "dropped": []
+   },
+   "demo-finale-new-series-1280x720": {
+    "cues": [
+     "menu_main"
+    ],
+    "queued": [],
+    "started": 0,
+    "ended": 0,
+    "dropped": []
+   },
+   "demo-finale-new-skip-1280x720": {
+    "cues": [
+     "global_champion",
+     "global_championship"
+    ],
+    "queued": [
+     "victory"
+    ],
+    "started": 0,
+    "ended": 0,
+    "dropped": []
+   },
+   "finish-call-finale-deliberate-1280x720": {
+    "cues": [
+     "global_champion",
+     "global_championship"
+    ],
+    "queued": [
+     "victory"
+    ],
+    "started": 1,
+    "ended": 1,
+    "dropped": []
+   },
+   "finish-call-finale-glint-1280x720": {
+    "cues": [
+     "global_champion"
+    ],
+    "queued": [
+     "victory",
+     "reward_unlock"
+    ],
+    "started": 2,
+    "ended": 2,
+    "dropped": []
+   },
+   "finish-call-finale-glint-skip-1280x720": {
+    "cues": [
+     "global_champion"
+    ],
+    "queued": [
+     "victory"
+    ],
+    "started": 1,
+    "ended": 1,
+    "dropped": []
+   },
+   "finish-call-finale-mash-1280x720": {
+    "cues": [
+     "global_champion"
+    ],
+    "queued": [
+     "victory"
+    ],
+    "started": 1,
+    "ended": 0,
+    "dropped": []
+   },
+   "finish-call-pad-1280x720": {
+    "cues": [
+     "global_podium"
+    ],
+    "queued": [
+     "victory"
+    ],
+    "started": 1,
+    "ended": 1,
+    "dropped": []
+   },
+   "finish-call-plain-1280x720": {
+    "cues": [
+     "global_podium"
+    ],
+    "queued": [
+     "victory"
+    ],
+    "started": 1,
+    "ended": 0,
+    "dropped": []
+   },
+   "finish-call-repeat-1280x720": {
+    "cues": [
+     "global_podium"
+    ],
+    "queued": [
+     "victory"
+    ],
+    "started": 1,
+    "ended": 1,
+    "dropped": []
+   },
+   "finish-call-replay-1280x720": {
+    "cues": [
+     "global_podium"
+    ],
+    "queued": [
+     "victory"
+    ],
+    "started": 1,
+    "ended": 1,
+    "dropped": []
+   },
+   "finish-call-skip-early-1280x720": {
+    "cues": [
+     "global_podium"
+    ],
+    "queued": [
+     "victory"
+    ],
+    "started": 1,
+    "ended": 1,
+    "dropped": []
+   },
+   "results-standings-finish-win-1280x720": {
+    "cues": [
+     "global_podium"
+    ],
+    "queued": [
+     "victory"
+    ],
+    "started": 1,
+    "ended": 0,
+    "dropped": []
+   },
+   "results-standings-quick-win-1280x720": {
+    "cues": [
+     "global_podium"
+    ],
+    "queued": [
+     "victory"
+    ],
+    "started": 1,
+    "ended": 0,
+    "dropped": []
+   }
+  }
+ },
+ "worlds": {
+  "iron_chorus": {
+   "rc": 0,
+   "tail": "WORLD MIX iron_chorus: PASS"
+  },
+  "razorline_riot": {
+   "rc": 0,
+   "tail": "WORLD MIX razorline_riot: PASS"
+  },
+  "cathedral_of_ash": {
+   "rc": 0,
+   "tail": "WORLD MIX cathedral_of_ash: PASS"
+  },
+  "machine_reign": {
+   "rc": 0,
+   "tail": "WORLD MIX machine_reign: PASS"
+  },
+  "frostfire_run": {
+   "rc": 0,
+   "tail": "WORLD MIX frostfire_run: PASS"
+  }
+ },
+ "benchmark": {
+  "series_a": {
+   "result": "PASS",
+   "rows": 120
+  },
+  "series_c": {
+   "result": "PASS",
+   "rows": 111
+  }
+ },
+ "smokes": {
+  "smoke": {
+   "step": "s_smoke",
+   "rc": 0,
+   "seconds": 562,
+   "checks": {
+    "PASS": 0,
+    "FAIL": 0,
+    "N/A": 0,
+    "WARN": 0
+   },
+   "result": "PASS",
+   "tail": "100% Building / QA DIAGNOSTIC: Xvfb may use CPU rasterization; this is not a GPU performance test. / RUNTIME PASS: five drivers, Bullet ground/ramp queries, three valid laps; evidence in /home/danielschmid/dev/github/riff-racers/build/evidence"
+  },
+  "input-smoke": {
+   "step": "s_input-smoke",
+   "rc": 0,
+   "seconds": 295,
+   "checks": {
+    "PASS": 0,
+    "FAIL": 0,
+    "N/A": 0,
+    "WARN": 0
+   },
+   "result": "PASS",
+   "tail": "100% Building / QA DIAGNOSTIC: Xvfb may use CPU rasterization; this is not a GPU performance test. / INPUT PASS: actual keyboard start, acceleration, charged drift/release boost, pause/resume with frozen native scenery, recovery, restart"
+  },
+  "menu-smoke": {
+   "step": "s_menu-smoke",
+   "rc": 0,
+   "seconds": 381,
+   "checks": {
+    "PASS": 0,
+    "FAIL": 0,
+    "N/A": 0,
+    "WARN": 0
+   },
+   "result": "PASS",
+   "tail": "100% Building / QA DIAGNOSTIC: Xvfb may use CPU rasterization; this is not a GPU performance test. / MENU PASS: complete/skipped intro, title, world/track selection, automatic race/countdown, pause/confirm/controls/settings stack, repeated unload/load, settings"
+  },
+  "menu-gamepad-smoke": {
+   "step": "s_menu-gamepad-smoke",
+   "rc": 0,
+   "seconds": 327,
+   "checks": {
+    "PASS": 0,
+    "FAIL": 0,
+    "N/A": 0,
+    "WARN": 0
+   },
+   "result": "PASS",
+   "tail": "100% Building / QA DIAGNOSTIC: Xvfb may use CPU rasterization; this is not a GPU performance test. / GAMEPAD MENU PASS: real Linux driver, A/B/Start, D-pad, stick axes, world/track, race pause/return, confirmations, nested Controls/Settings, credits bumpers, di"
+  },
+  "championship-smoke": {
+   "step": "s_championship-smoke",
+   "rc": 0,
+   "seconds": 747,
+   "checks": {
+    "PASS": 0,
+    "FAIL": 0,
+    "N/A": 0,
+    "WARN": 0
+   },
+   "result": "PASS",
+   "tail": "100% Building / QA DIAGNOSTIC: Xvfb may use CPU rasterization; this is not a GPU performance test. / CHAMPIONSHIP NATIVE PASS: five full races, twelve real results each, restart after race two, ceremony and career"
+  },
+  "rewind-access-smoke": {
+   "step": "s_rewind-access-smoke",
+   "rc": 0,
+   "seconds": 1326,
+   "checks": {
+    "PASS": 100,
+    "FAIL": 0,
+    "N/A": 0,
+    "WARN": 0
+   },
+   "result": "PASS",
+   "tail": "CHECK PASS  Z-01 no script or resource error in the engine log / REWIND ACCESS smoke 1280x720 followup: 13 checks, 0 failed / rewind-access-smoke PASS: empty, offer, mash-enter, mash-esc, keys, pad, mouse, library, followup at 1280x720"
+  },
+  "coop-smoke": {
+   "step": "s_coop-smoke",
+   "rc": 0,
+   "seconds": 442,
+   "checks": {
+    "PASS": 0,
+    "FAIL": 0,
+    "N/A": 0,
+    "WARN": 0
+   },
+   "result": "PASS",
+   "tail": "100% Building / QA DIAGNOSTIC: Xvfb may use CPU rasterization; this is not a GPU performance test. / CO-OP NATIVE PASS: keyboard+pad, two pads, reverse joins, analog/deadzone, hot-plug, pause ownership, reconnect, resize, fullscreen startup, five-track tour, re"
+  },
+  "pit-probe": {
+   "step": "s_pit-probe",
+   "rc": 0,
+   "seconds": 509,
+   "checks": {
+    "PASS": 0,
+    "FAIL": 0,
+    "N/A": 0,
+    "WARN": 0
+   },
+   "result": "PASS",
+   "tail": "PIT PASS recover    credited=none laps=0 recov=1 walls=2 maxwall=5.4 lane_time=-1.00 end_lane=1 end_road=0 end_held=0 min_speed=0.1 time=4.0 / PIT PASS lane_vs_main lane 15.98 s, racing line 7.87 s over gates 18 -> 2: the lane loses 8.11 s (expected 3-14 s) / PIT PROBE PASS: 11 scenarios"
+  },
+  "pit-gamepad-probe": {
+   "step": "s_pit-gamepad-probe",
+   "rc": 0,
+   "seconds": 316,
+   "checks": {
+    "PASS": 0,
+    "FAIL": 0,
+    "N/A": 0,
+    "WARN": 0
+   },
+   "result": "PASS",
+   "tail": "QA DIAGNOSTIC: Xvfb may use CPU rasterization; this is not a GPU performance test. / PAD PASS credited=18-1-2-3 laps=1 recov=0 walls=0 maxwall=0.0 lane_time=15.63 min_speed=12.4 time=25.6 / PIT GAMEPAD PROBE PASS"
+  },
+  "settings-save-smoke": {
+   "step": "s_settings-save-smoke",
+   "rc": 0,
+   "seconds": 316,
+   "checks": {
+    "PASS": 0,
+    "FAIL": 0,
+    "N/A": 0,
+    "WARN": 0
+   },
+   "result": "PASS",
+   "tail": "SETTINGS SAVE PASS old 1280x720 / SETTINGS SAVE PASS partial 1280x720 / SETTINGS SAVE ALL PASS 1280x720 hostile,old,partial"
+  }
+ },
+ "probes": {
+  "finish_call": [
+   {
+    "step": "f_plain",
+    "rc": 0,
+    "seconds": 10,
+    "checks": {
+     "PASS": 5,
+     "FAIL": 0,
+     "N/A": 0,
+     "WARN": 0
+    },
+    "result": "PASS",
+    "tail": "CHECK PASS  C-04 the finish keeps its exits (the plate adds no control) [[\"retry\", \"results_difficulty\", \"results_tracks\", \"next_track\", \"results_next\", \"main_m / CHECK PASS  C-05 no script error / FINISH CALL new 1280x720 plain: 5 checks, 0 failed"
+   },
+   {
+    "step": "f_skip-early",
+    "rc": 0,
+    "seconds": 13,
+    "checks": {
+     "PASS": 5,
+     "FAIL": 0,
+     "N/A": 0,
+     "WARN": 0
+    },
+    "result": "PASS",
+    "tail": "RESULT performs=[[1, \"mika_blaze\", true, 0.03], [2, \"kira_pulse\", true, 0.03], [3, \"tex_rivers\", true, 0.03]] / CHECK PASS  K-09 every occupant holds its final performance at once (no entry clip after the skip) [[[1, \"mika_blaze\", true, 0.03], [2, \"kira_pulse\", true, 0.03 / FINISH CALL new 1280x720 skip-early: 5 checks, 0 failed"
+   },
+   {
+    "step": "f_replay",
+    "rc": 0,
+    "seconds": 26,
+    "checks": {
+     "PASS": 7,
+     "FAIL": 0,
+     "N/A": 0,
+     "WARN": 0
+    },
+    "result": "PASS",
+    "tail": "CHECK PASS  Y-06 the plate is on screen after the last return (2888 accent pixels) [2888] / CHECK PASS  Y-07 no script error / FINISH CALL new 1280x720 replay: 7 checks, 0 failed"
+   },
+   {
+    "step": "f_pad",
+    "rc": 0,
+    "seconds": 10,
+    "checks": {
+     "PASS": 2,
+     "FAIL": 0,
+     "N/A": 0,
+     "WARN": 0
+    },
+    "result": "PASS",
+    "tail": "CHECK PASS  P-01 A skips the reveal: no flash, no reaction afterwards, nothing started [{\"flashes\": [], \"reactions\": []}] / CHECK PASS  P-02 no script error / FINISH CALL new 1280x720 pad: 2 checks, 0 failed"
+   },
+   {
+    "step": "f_repeat",
+    "rc": 0,
+    "seconds": 29,
+    "checks": {
+     "PASS": 5,
+     "FAIL": 0,
+     "N/A": 0,
+     "WARN": 0
+    },
+    "result": "PASS",
+    "tail": "CHECK PASS  R-05 the plate is on screen after the last return (2886 accent pixels) [2886] / CHECK PASS  R-03 no script error / FINISH CALL new 1280x720 repeat: 5 checks, 0 failed"
+   },
+   {
+    "step": "f_finale-glint",
+    "rc": 0,
+    "seconds": 18,
+    "checks": {
+     "PASS": 2,
+     "FAIL": 0,
+     "N/A": 0,
+     "WARN": 0
+    },
+    "result": "PASS",
+    "tail": "CHECK PASS  G-01 exactly one glint, when the cup is up (scene 7.4 s) [[7.43]] / CHECK PASS  G-04 no script error / FINISH CALL new 1280x720 finale-glint: 2 checks, 0 failed"
+   },
+   {
+    "step": "f_finale-glint-skip",
+    "rc": 0,
+    "seconds": 17,
+    "checks": {
+     "PASS": 2,
+     "FAIL": 0,
+     "N/A": 0,
+     "WARN": 0
+    },
+    "result": "PASS",
+    "tail": "CHECK PASS  G-03 a skipped finale has no glint [[]] / CHECK PASS  G-04 no script error / FINISH CALL new 1280x720 finale-glint-skip: 2 checks, 0 failed"
+   },
+   {
+    "step": "f_finale-mash",
+    "rc": 0,
+    "seconds": 10,
+    "checks": {
+     "PASS": 2,
+     "FAIL": 0,
+     "N/A": 0,
+     "WARN": 0
+    },
+    "result": "PASS",
+    "tail": "CHECK PASS  F-01 five Escape taps in a burst skip the show once and leave nothing (no hub, no continue) [{\"states\": [], \"skips\": 1}] / CHECK PASS  F-02 no script error / FINISH CALL new 1280x720 finale-mash: 2 checks, 0 failed"
+   },
+   {
+    "step": "f_finale-deliberate",
+    "rc": 0,
+    "seconds": 8,
+    "checks": {
+     "PASS": 2,
+     "FAIL": 0,
+     "N/A": 0,
+     "WARN": 0
+    },
+    "result": "PASS",
+    "tail": "CHECK PASS  F-03 an Esc after a pause continues (CELEBRATE & CONTINUE) [[\"CHAMPIONSHIP_SETUP\"]] / CHECK PASS  F-02 no script error / FINISH CALL new 1280x720 finale-deliberate: 2 checks, 0 failed"
+   }
+  ],
+  "demo_finale": [
+   {
+    "step": "d_recap",
+    "rc": 0,
+    "seconds": 12,
+    "checks": {
+     "PASS": 13,
+     "FAIL": 0,
+     "N/A": 0,
+     "WARN": 0
+    },
+    "result": "PASS",
+    "tail": "CHECK PASS  R12  Enter on CELEBRATE & CONTINUE leaves for the hub (one confirmation) [[\"CHAMPIONSHIP_SETUP\"]] / CHECK PASS  R13  no script or resource error / DEMO FINALE new 1280x720 recap: 13 PASS, 0 FAIL, 0 N/A"
+   },
+   {
+    "step": "d_skip",
+    "rc": 0,
+    "seconds": 7,
+    "checks": {
+     "PASS": 4,
+     "FAIL": 0,
+     "N/A": 0,
+     "WARN": 0
+    },
+    "result": "PASS",
+    "tail": "CHECK PASS  S03  the show was skipped once [1] / CHECK PASS  S04  no script or resource error / DEMO FINALE new 1280x720 skip: 4 PASS, 0 FAIL, 0 N/A"
+   },
+   {
+    "step": "d_series",
+    "rc": 1,
+    "seconds": 18,
+    "checks": {
+     "PASS": 0,
+     "FAIL": 1,
+     "N/A": 0,
+     "WARN": 0
+    },
+    "result": "FAIL",
+    "tail": "ABORT no engine acknowledgement of Return / CHECK FAIL  ABORT the case ran to its end [\"no engine acknowledgement of Return\"] / DEMO FINALE new 1280x720 series: 0 PASS, 1 FAIL, 0 N/A"
+   }
+  ],
+  "results_standings": [
+   {
+    "step": "r_quick-win",
+    "rc": 0,
+    "seconds": 10,
+    "checks": {
+     "PASS": 6,
+     "FAIL": 0,
+     "N/A": 0,
+     "WARN": 0
+    },
+    "result": "PASS",
+    "tail": "CHECK PASS  F-09 only a Quick Race offers the saved highlights (a championship race has no track select to land on) [[\"retry\", \"results_difficulty\", \"results_tr / CHECK PASS  F-06 the footer names no key that does nothing (no CLOSE TABLES while closed) [\"ENTER / A  RACE AGAIN    Y / TAB  FULL RESULTS\"] / RESULTS STANDINGS new 1280x720 quick-win: 6 checks, 0 failed"
+   },
+   {
+    "step": "r_finish-win",
+    "rc": 0,
+    "seconds": 10,
+    "checks": {
+     "PASS": 9,
+     "FAIL": 0,
+     "N/A": 0,
+     "WARN": 0
+    },
+    "result": "PASS",
+    "tail": "CHECK PASS  F-09 only a Quick Race offers the saved highlights (a championship race has no track select to land on) [[\"champ_next\", \"tables\", \"results_next\"]] / CHECK PASS  F-06 the footer names no key that does nothing (no CLOSE TABLES while closed) [\"ENTER / A  NEXT RACE    Y / TAB  FULL RESULTS\"] / RESULTS STANDINGS new 1280x720 finish-win: 9 checks, 0 failed"
+   }
+  ]
+ }
+}

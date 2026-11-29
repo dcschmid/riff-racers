@@ -1,0 +1,52 @@
+[
+  {
+    "a": "before",
+    "b": "after",
+    "b_slower": 7,
+    "hi_pct": 15.42,
+    "lo_pct": 0.69,
+    "median_pct": 4.54,
+    "metric": "median_ms",
+    "pairs": 8,
+    "per_pair": [
+      14.02,
+      4.54,
+      27.44,
+      15.42,
+      -1.81,
+      4.54,
+      1.79,
+      0.69
+    ],
+    "scenario": "VFX-03",
+    "series": [
+      "run",
+      "run2"
+    ]
+  },
+  {
+    "a": "before",
+    "b": "after",
+    "b_slower": 6,
+    "hi_pct": 12.14,
+    "lo_pct": -1.47,
+    "median_pct": 3.69,
+    "metric": "p99_ms",
+    "pairs": 8,
+    "per_pair": [
+      3.69,
+      6.68,
+      16.39,
+      12.14,
+      -1.47,
+      -2.33,
+      3.68,
+      3.23
+    ],
+    "scenario": "VFX-03",
+    "series": [
+      "run",
+      "run2"
+    ]
+  }
+]

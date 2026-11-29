@@ -1,0 +1,132 @@
+{
+ "schema": "rr-listening-key/1",
+ "note": "Blind A/B listening set after the owner rejected all S4-07 candidates. Same subject and seed per group; only the setting differs. Copies are level matched by gain only (reduction to the quietest clip of the group); the raw files are untouched.",
+ "groups": {
+  "wheel": {
+   "wheel_1": {
+    "variant": "C",
+    "setting": "cfg 1.0, positive wording (official setting)",
+    "raw_sha256": "e2b693d6cf660df7d080cc19ce008e7edc15df93ce6904cf1e85543269c1bb4a",
+    "raw_lufs": -13.1,
+    "gain_db": -2.2,
+    "copy_lufs": -15.3,
+    "copy_true_peak_dbtp": -2.1,
+    "copy_sha256": "f73b3fd97191587e7cf04759894a827a1d1078119d6cd4d5be4c168947ecca28"
+   },
+   "wheel_2": {
+    "variant": "B",
+    "setting": "cfg 5.0, positive wording (isolates the prompt)",
+    "raw_sha256": "aa2d65cf165df7acb02127a951ca471162320188cc0cfda56901db434f7fe3d9",
+    "raw_lufs": -12.4,
+    "gain_db": -2.9,
+    "copy_lufs": -15.3,
+    "copy_true_peak_dbtp": -2.9,
+    "copy_sha256": "a58a9bc1f185568b268ddc21c98d25d98947d6b3e0f25c655a12c7d18d27a336"
+   },
+   "wheel_3": {
+    "variant": "A",
+    "setting": "cfg 1.0, negation wording (isolates cfg)",
+    "raw_sha256": "9b6931b079c5009086f97488733b8df42b1c88cd740770ce60405b1ae01fa9d6",
+    "raw_lufs": -15.3,
+    "gain_db": 0.0,
+    "copy_lufs": -15.3,
+    "copy_true_peak_dbtp": -0.0,
+    "copy_sha256": "9b6931b079c5009086f97488733b8df42b1c88cd740770ce60405b1ae01fa9d6"
+   },
+   "wheel_4": {
+    "variant": "X",
+    "setting": "control = the rejected take: cfg 5.0, negation wording",
+    "raw_sha256": "d1851ba0b6338e6fe8159b7a8fba1a89c48667f3c13a46d14221ecd010ec8b26",
+    "raw_lufs": -9.8,
+    "gain_db": -5.5,
+    "copy_lufs": -15.3,
+    "copy_true_peak_dbtp": -5.2,
+    "copy_sha256": "f0d9454ac1537715738d652fb245e6ff2e7da3e5792bc859b42a6b59a3f71aa2"
+   }
+  },
+  "ice": {
+   "ice_1": {
+    "variant": "X",
+    "setting": "control = the rejected take: cfg 5.0, negation wording",
+    "raw_sha256": "f2f4d70285ac8171a2717e417a6148c0c17773e7a0b9f436f5579ae81a39e8b9",
+    "raw_lufs": -16.9,
+    "gain_db": -4.7,
+    "copy_lufs": -21.6,
+    "copy_true_peak_dbtp": -5.0,
+    "copy_sha256": "2d2b5e03b0a7be930a612d93c766dbd7e3131b7bfbe7954023540f44976cde28"
+   },
+   "ice_2": {
+    "variant": "A",
+    "setting": "cfg 1.0, negation wording (isolates cfg)",
+    "raw_sha256": "cc5cb990bd7dcc9c7e4655c20be91b8e69d6857e3ac84364503630d6f970722a",
+    "raw_lufs": -21.6,
+    "gain_db": 0.0,
+    "copy_lufs": -21.6,
+    "copy_true_peak_dbtp": -0.2,
+    "copy_sha256": "cc5cb990bd7dcc9c7e4655c20be91b8e69d6857e3ac84364503630d6f970722a"
+   },
+   "ice_3": {
+    "variant": "C",
+    "setting": "cfg 1.0, positive wording (official setting)",
+    "raw_sha256": "eaae55a62a684fe64757b4db5051d5a4b395dbfde4e39aaf6f53b57dd26f8705",
+    "raw_lufs": -20.7,
+    "gain_db": -0.9,
+    "copy_lufs": -21.6,
+    "copy_true_peak_dbtp": -1.2,
+    "copy_sha256": "51ee66895025d142c125aa58eafac13f9701b5459182af1f4658ff0940521532"
+   },
+   "ice_4": {
+    "variant": "B",
+    "setting": "cfg 5.0, positive wording (isolates the prompt)",
+    "raw_sha256": "490934ab91d791fab445d17e17e193c8dd95b45451ea4dff85271150173af092",
+    "raw_lufs": -16.1,
+    "gain_db": -5.5,
+    "copy_lufs": -21.6,
+    "copy_true_peak_dbtp": -5.8,
+    "copy_sha256": "3198e4eef142f87eae78aba524e062fa8acc34b7783c970a5e1145b356ffde8e"
+   }
+  },
+  "crowd": {
+   "crowd_1": {
+    "variant": "B",
+    "setting": "cfg 5.0, positive wording (isolates the prompt)",
+    "raw_sha256": "d54bb2bb6d91e95ba4ef5b4ab3abaeb84cc2c4a0fd491c5917f92c3e500adb5a",
+    "raw_lufs": -13.5,
+    "gain_db": 0.0,
+    "copy_lufs": -13.5,
+    "copy_true_peak_dbtp": -0.3,
+    "copy_sha256": "d54bb2bb6d91e95ba4ef5b4ab3abaeb84cc2c4a0fd491c5917f92c3e500adb5a"
+   },
+   "crowd_2": {
+    "variant": "A",
+    "setting": "cfg 1.0, negation wording (isolates cfg)",
+    "raw_sha256": "0b8dff94c0d5285c2096079c8ec978b29a355ccea98ba38f9113cd89ebb9010d",
+    "raw_lufs": -8.2,
+    "gain_db": -5.3,
+    "copy_lufs": -13.5,
+    "copy_true_peak_dbtp": -5.6,
+    "copy_sha256": "80ff8a8379ec05ef27d64d4847dcf0f44ebf3db81321e4249dc5ca984b833895"
+   },
+   "crowd_3": {
+    "variant": "X",
+    "setting": "control = the rejected take: cfg 5.0, negation wording",
+    "raw_sha256": "03a9e724c808395c9464d58232e683b1d88da304e274c5f9fd56b69054ed9f29",
+    "raw_lufs": -9.4,
+    "gain_db": -4.1,
+    "copy_lufs": -13.5,
+    "copy_true_peak_dbtp": -4.4,
+    "copy_sha256": "469f429bf5fcc75d17a715232f8ec07f10f465c6e9f2bbf90da1d4d33614580a"
+   },
+   "crowd_4": {
+    "variant": "C",
+    "setting": "cfg 1.0, positive wording (official setting)",
+    "raw_sha256": "8d3dd84f0d90589654cdfc18ddc05d1018a0465abd24226fbf47469f96c54fd8",
+    "raw_lufs": -8.2,
+    "gain_db": -5.3,
+    "copy_lufs": -13.5,
+    "copy_true_peak_dbtp": -5.6,
+    "copy_sha256": "343f571700d49c18f168939bb75b310289aaa3cb17811e30bda41166f99cc1c5"
+   }
+  }
+ }
+}

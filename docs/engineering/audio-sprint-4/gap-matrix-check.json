@@ -1,0 +1,1064 @@
+{
+ "errors": [],
+ "events": [
+  {
+   "audio_consumer": true,
+   "emit_sites": 1,
+   "event": "beat",
+   "first_site": "game/core/audio/clock.lua:9",
+   "reason": "clock tick for the shader pulse, consumed by presentation (no sound)",
+   "row": false,
+   "status": "audio"
+  },
+  {
+   "audio_consumer": false,
+   "emit_sites": 1,
+   "event": "belt_enter",
+   "first_site": "game/core/track/zones.lua:68",
+   "reason": "",
+   "row": true,
+   "status": "row"
+  },
+  {
+   "audio_consumer": false,
+   "emit_sites": 1,
+   "event": "boost_lane",
+   "first_site": "game/core/track/gimmicks.lua:155",
+   "reason": "pulse-lane pass: sets boost_time, so boost_start/boost_loop (state) cover it",
+   "row": false,
+   "status": "ignored"
+  },
+  {
+   "audio_consumer": false,
+   "emit_sites": 1,
+   "event": "boost_pad",
+   "first_site": "game/main/runtime.lua:250",
+   "reason": "",
+   "row": true,
+   "status": "row"
+  },
+  {
+   "audio_consumer": true,
+   "emit_sites": 1,
+   "event": "drift_boost",
+   "first_site": "game/core/kart/controller.lua:48",
+   "reason": "",
+   "row": true,
+   "status": "audio"
+  },
+  {
+   "audio_consumer": true,
+   "emit_sites": 1,
+   "event": "drift_charge",
+   "first_site": "game/core/kart/controller.lua:57",
+   "reason": "",
+   "row": true,
+   "status": "audio"
+  },
+  {
+   "audio_consumer": true,
+   "emit_sites": 1,
+   "event": "drift_start",
+   "first_site": "game/core/kart/controller.lua:56",
+   "reason": "",
+   "row": true,
+   "status": "audio"
+  },
+  {
+   "audio_consumer": false,
+   "emit_sites": 1,
+   "event": "groove_gain",
+   "first_site": "game/core/groove/rewards.lua:10",
+   "reason": "score bookkeeping of the groove system; the audible reward is groove_ready / groove_full from state (feedback.lua)",
+   "row": false,
+   "status": "ignored"
+  },
+  {
+   "audio_consumer": true,
+   "emit_sites": 1,
+   "event": "hazard_hit",
+   "first_site": "game/core/track/gimmicks.lua:76",
+   "reason": "",
+   "row": true,
+   "status": "audio"
+  },
+  {
+   "audio_consumer": true,
+   "emit_sites": 1,
+   "event": "hydroplane",
+   "first_site": "game/core/weather/puddles.lua:111",
+   "reason": "",
+   "row": false,
+   "status": "audio"
+  },
+  {
+   "audio_consumer": true,
+   "emit_sites": 2,
+   "event": "jump",
+   "first_site": "game/core/kart/controller.lua:113",
+   "reason": "",
+   "row": true,
+   "status": "audio"
+  },
+  {
+   "audio_consumer": true,
+   "emit_sites": 1,
+   "event": "jump_landing",
+   "first_site": "game/core/track/landings.lua:19",
+   "reason": "",
+   "row": true,
+   "status": "audio"
+  },
+  {
+   "audio_consumer": true,
+   "emit_sites": 1,
+   "event": "land",
+   "first_site": "game/core/kart/controller.lua:125",
+   "reason": "",
+   "row": true,
+   "status": "audio"
+  },
+  {
+   "audio_consumer": true,
+   "emit_sites": 1,
+   "event": "music_section",
+   "first_site": "game/core/audio/clock.lua:14",
+   "reason": "clock tick for the shader pulse and music.pulse (no sound)",
+   "row": false,
+   "status": "audio"
+  },
+  {
+   "audio_consumer": true,
+   "emit_sites": 1,
+   "event": "pit_release",
+   "first_site": "game/core/pit/manager.lua:294",
+   "reason": "",
+   "row": true,
+   "status": "audio"
+  },
+  {
+   "audio_consumer": false,
+   "emit_sites": 1,
+   "event": "pit_stop_done",
+   "first_site": "game/core/pit/manager.lua:309",
+   "reason": "bookkeeping record of a finished stop (log for highlights/HUD); the audible moments are the service clock (pit.lua)",
+   "row": false,
+   "status": "ignored"
+  },
+  {
+   "audio_consumer": true,
+   "emit_sites": 1,
+   "event": "puddle_splash",
+   "first_site": "game/core/weather/puddles.lua:116",
+   "reason": "",
+   "row": true,
+   "status": "audio"
+  },
+  {
+   "audio_consumer": false,
+   "emit_sites": 1,
+   "event": "race_incident",
+   "first_site": "game/core/race/incidents.lua:145",
+   "reason": "one classified episode after the evaluation time with blame (race/incidents.lua): the contact itself is heard through wall_contact / significant_collision",
+   "row": false,
+   "status": "ignored"
+  },
+  {
+   "audio_consumer": false,
+   "emit_sites": 1,
+   "event": "recovery",
+   "first_site": "game/main/runtime.lua:158",
+   "reason": "",
+   "row": true,
+   "status": "row"
+  },
+  {
+   "audio_consumer": true,
+   "emit_sites": 1,
+   "event": "remix_activated",
+   "first_site": "game/core/remix/interface.lua:17",
+   "reason": "",
+   "row": true,
+   "status": "audio"
+  },
+  {
+   "audio_consumer": true,
+   "emit_sites": 1,
+   "event": "remix_ended",
+   "first_site": "game/core/remix/interface.lua:27",
+   "reason": "",
+   "row": false,
+   "status": "audio"
+  },
+  {
+   "audio_consumer": false,
+   "emit_sites": 1,
+   "event": "remix_requested",
+   "first_site": "game/core/remix/interface.lua:6",
+   "reason": "request before activation; the audible moment is remix_activated (consumed)",
+   "row": false,
+   "status": "ignored"
+  },
+  {
+   "audio_consumer": false,
+   "emit_sites": 1,
+   "event": "rivalry_change",
+   "first_site": "game/core/ai/rivalry.lua:122",
+   "reason": "",
+   "row": true,
+   "status": "row"
+  },
+  {
+   "audio_consumer": false,
+   "emit_sites": 1,
+   "event": "rivalry_resolved",
+   "first_site": "game/core/ai/rivalry.lua:163",
+   "reason": "rivalry bookkeeping for the HUD; chase mix is S4-30 (row GM-MUS-03)",
+   "row": false,
+   "status": "ignored"
+  },
+  {
+   "audio_consumer": false,
+   "emit_sites": 1,
+   "event": "section_enter",
+   "first_site": "game/main/runtime.lua:308",
+   "reason": "zone bookkeeping of the track sections (read by HUD/ambience zones), not a sound trigger",
+   "row": false,
+   "status": "ignored"
+  },
+  {
+   "audio_consumer": true,
+   "emit_sites": 3,
+   "event": "significant_collision",
+   "first_site": "game/core/race/contact.lua:22",
+   "reason": "",
+   "row": true,
+   "status": "audio"
+  },
+  {
+   "audio_consumer": true,
+   "emit_sites": 1,
+   "event": "special_route_complete",
+   "first_site": "game/core/track/routes.lua:108",
+   "reason": "",
+   "row": false,
+   "status": "audio"
+  },
+  {
+   "audio_consumer": true,
+   "emit_sites": 2,
+   "event": "special_route_enter",
+   "first_site": "game/core/track/routes.lua:87",
+   "reason": "",
+   "row": false,
+   "status": "audio"
+  },
+  {
+   "audio_consumer": true,
+   "emit_sites": 3,
+   "event": "special_route_failed",
+   "first_site": "game/core/track/routes.lua:68",
+   "reason": "",
+   "row": false,
+   "status": "audio"
+  },
+  {
+   "audio_consumer": false,
+   "emit_sites": 1,
+   "event": "tyre_damage",
+   "first_site": "game/core/pit/damage.lua:36",
+   "reason": "",
+   "row": true,
+   "status": "row"
+  },
+  {
+   "audio_consumer": false,
+   "emit_sites": 1,
+   "event": "tyres_fitted",
+   "first_site": "game/core/pit/manager.lua:127",
+   "reason": "",
+   "row": true,
+   "status": "row"
+  },
+  {
+   "audio_consumer": true,
+   "emit_sites": 1,
+   "event": "wall_contact",
+   "first_site": "game/core/kart/body.script:17",
+   "reason": "",
+   "row": true,
+   "status": "audio"
+  },
+  {
+   "audio_consumer": false,
+   "emit_sites": 1,
+   "event": "weather_change",
+   "first_site": "game/main/runtime.lua:62",
+   "reason": "weather timeline notice for HUD and weather presentation; the weather loops follow session.weather continuously (audio/weather.lua)",
+   "row": false,
+   "status": "ignored"
+  },
+  {
+   "audio_consumer": false,
+   "emit_sites": 1,
+   "event": "zone_enter",
+   "first_site": "game/core/track/zones.lua:48",
+   "reason": "",
+   "row": true,
+   "status": "row"
+  }
+ ],
+ "per_track": {
+  "cathedral_of_ash": {
+   "accents": 8,
+   "bank": "metal_world_1",
+   "barrier_styles": [
+    "heavy",
+    "rail",
+    "stone"
+   ],
+   "boost_pads": 6,
+   "conveyors": 0,
+   "emitters": 10,
+   "final_lap_music": "cathedral_of_ash_final_lap",
+   "global_layers": [
+    "ambient_cathedral"
+   ],
+   "grip_zones": [],
+   "landing_zones": 4,
+   "metal_routes": 0,
+   "pit_lane": true,
+   "ramps": 5,
+   "timed_hazards": 5,
+   "zones": 9
+  },
+  "frostfire_run": {
+   "accents": 7,
+   "bank": "metal_world_1",
+   "barrier_styles": [],
+   "boost_pads": 9,
+   "conveyors": 0,
+   "emitters": 13,
+   "final_lap_music": "frostfire_run_final_lap",
+   "global_layers": [
+    "ambient_frostfire"
+   ],
+   "grip_zones": [
+    "frost",
+    "frost",
+    "frost"
+   ],
+   "landing_zones": 2,
+   "metal_routes": 1,
+   "pit_lane": true,
+   "ramps": 3,
+   "timed_hazards": 6,
+   "zones": 8
+  },
+  "iron_chorus": {
+   "accents": 4,
+   "bank": "iron_chorus",
+   "barrier_styles": [],
+   "boost_pads": 7,
+   "conveyors": 1,
+   "emitters": 2,
+   "final_lap_music": "iron_chorus_final_lap",
+   "global_layers": [
+    "ambient_arena"
+   ],
+   "grip_zones": [],
+   "landing_zones": 2,
+   "metal_routes": 0,
+   "pit_lane": true,
+   "ramps": 2,
+   "timed_hazards": 9,
+   "zones": 8
+  },
+  "machine_reign": {
+   "accents": 10,
+   "bank": "metal_world_1",
+   "barrier_styles": [],
+   "boost_pads": 5,
+   "conveyors": 0,
+   "emitters": 7,
+   "final_lap_music": "machine_reign_final_lap_v2",
+   "global_layers": [
+    "ambient_forge",
+    "mw_wind_gust"
+   ],
+   "grip_zones": [],
+   "landing_zones": 2,
+   "metal_routes": 2,
+   "pit_lane": true,
+   "ramps": 3,
+   "timed_hazards": 7,
+   "zones": 10
+  },
+  "razorline_riot": {
+   "accents": 6,
+   "bank": "metal_world_1",
+   "barrier_styles": [],
+   "boost_pads": 5,
+   "conveyors": 0,
+   "emitters": 8,
+   "final_lap_music": "razorline_riot_final_lap",
+   "global_layers": [
+    "ambient_scrapyard"
+   ],
+   "grip_zones": [],
+   "landing_zones": 2,
+   "metal_routes": 1,
+   "pit_lane": true,
+   "ramps": 3,
+   "timed_hazards": 8,
+   "zones": 8
+  }
+ },
+ "rows": [
+  {
+   "candidate": "no",
+   "coverage": "COVERED",
+   "gap_id": "GM-ENG-01",
+   "priority": "-",
+   "trigger_detail": [
+    "src:game/core/audio/engine.lua::throttle -> found in game/core/audio/engine.lua"
+   ],
+   "trigger_verified": true
+  },
+  {
+   "candidate": "no",
+   "coverage": "COVERED",
+   "gap_id": "GM-ENG-02",
+   "priority": "-",
+   "trigger_detail": [
+    "src:game/core/audio/feedback.lua::boost_time -> found in game/core/audio/feedback.lua",
+    "bus:boost_pad -> 1 emit site(s), first game/main/runtime.lua:250"
+   ],
+   "trigger_verified": true
+  },
+  {
+   "candidate": "no",
+   "coverage": "COVERED",
+   "gap_id": "GM-ENG-03",
+   "priority": "-",
+   "trigger_detail": [
+    "src:game/core/audio/engine.lua::engine_opponent -> found in game/core/audio/engine.lua"
+   ],
+   "trigger_verified": true
+  },
+  {
+   "candidate": "no",
+   "coverage": "DEFERRED",
+   "gap_id": "GM-ENG-04",
+   "priority": "P2",
+   "trigger_detail": [
+    "src:game/core/audio/engine.lua::throttle -> found in game/core/audio/engine.lua"
+   ],
+   "trigger_verified": true
+  },
+  {
+   "candidate": "no",
+   "coverage": "DEFERRED",
+   "gap_id": "GM-ENG-05",
+   "priority": "P2",
+   "trigger_detail": [
+    "src:game/content/audio/engines.json::standard -> found in game/content/audio/engines.json"
+   ],
+   "trigger_verified": true
+  },
+  {
+   "candidate": "no",
+   "coverage": "COVERED",
+   "gap_id": "GM-DRF-01",
+   "priority": "-",
+   "trigger_detail": [
+    "bus:drift_start -> 1 emit site(s), first game/core/kart/controller.lua:56"
+   ],
+   "trigger_verified": true
+  },
+  {
+   "candidate": "no",
+   "coverage": "COVERED",
+   "gap_id": "GM-DRF-02",
+   "priority": "-",
+   "trigger_detail": [
+    "bus:drift_charge -> 1 emit site(s), first game/core/kart/controller.lua:57"
+   ],
+   "trigger_verified": true
+  },
+  {
+   "candidate": "no",
+   "coverage": "COVERED",
+   "gap_id": "GM-DRF-03",
+   "priority": "-",
+   "trigger_detail": [
+    "src:game/core/audio/feedback.lua::drift_loop -> found in game/core/audio/feedback.lua"
+   ],
+   "trigger_verified": true
+  },
+  {
+   "candidate": "no",
+   "coverage": "COVERED",
+   "gap_id": "GM-DRF-04",
+   "priority": "-",
+   "trigger_detail": [
+    "bus:drift_boost -> 1 emit site(s), first game/core/kart/controller.lua:48"
+   ],
+   "trigger_verified": true
+  },
+  {
+   "candidate": "no",
+   "coverage": "COVERED",
+   "gap_id": "GM-DRF-05",
+   "priority": "-",
+   "trigger_detail": [
+    "src:game/core/audio/feedback.lua::surfaces -> found in game/core/audio/feedback.lua"
+   ],
+   "trigger_verified": true
+  },
+  {
+   "candidate": "no",
+   "coverage": "COVERED",
+   "gap_id": "GM-DRF-06",
+   "priority": "-",
+   "trigger_detail": [
+    "src:game/core/audio/tyres.lua::tyre_skid -> found in game/core/audio/tyres.lua"
+   ],
+   "trigger_verified": true
+  },
+  {
+   "candidate": "no",
+   "coverage": "COVERED",
+   "gap_id": "GM-DRF-07",
+   "priority": "-",
+   "trigger_detail": [
+    "bus:puddle_splash -> 1 emit site(s), first game/core/weather/puddles.lua:116"
+   ],
+   "trigger_verified": true
+  },
+  {
+   "candidate": "conditional",
+   "coverage": "PARTIAL",
+   "gap_id": "GM-DRF-08",
+   "priority": "P1",
+   "trigger_detail": [
+    "bus:zone_enter -> 1 emit site(s), first game/core/track/zones.lua:48",
+    "json:game/worlds/metal/frostfire_run/track.json::grip_zones -> 1 of 1 file(s) carry a non-empty \"grip_zones\""
+   ],
+   "trigger_verified": true
+  },
+  {
+   "candidate": "no",
+   "coverage": "DEFERRED",
+   "gap_id": "GM-DRF-09",
+   "priority": "P2",
+   "trigger_detail": [
+    "src:game/content/audio/sounds.json::drift_start -> found in game/content/audio/sounds.json"
+   ],
+   "trigger_verified": true
+  },
+  {
+   "candidate": "no",
+   "coverage": "COVERED",
+   "gap_id": "GM-JMP-01",
+   "priority": "-",
+   "trigger_detail": [
+    "bus:jump -> 2 emit site(s), first game/core/kart/controller.lua:113"
+   ],
+   "trigger_verified": true
+  },
+  {
+   "candidate": "no",
+   "coverage": "COVERED",
+   "gap_id": "GM-JMP-02",
+   "priority": "-",
+   "trigger_detail": [
+    "src:game/core/audio/feedback.lua::airtime -> found in game/core/audio/feedback.lua"
+   ],
+   "trigger_verified": true
+  },
+  {
+   "candidate": "no",
+   "coverage": "COVERED",
+   "gap_id": "GM-JMP-03",
+   "priority": "-",
+   "trigger_detail": [
+    "bus:land -> 1 emit site(s), first game/core/kart/controller.lua:125"
+   ],
+   "trigger_verified": true
+  },
+  {
+   "candidate": "no",
+   "coverage": "COVERED",
+   "gap_id": "GM-JMP-04",
+   "priority": "-",
+   "trigger_detail": [
+    "bus:jump_landing -> 1 emit site(s), first game/core/track/landings.lua:19"
+   ],
+   "trigger_verified": true
+  },
+  {
+   "candidate": "no",
+   "coverage": "COVERED",
+   "gap_id": "GM-CON-01",
+   "priority": "-",
+   "trigger_detail": [
+    "bus:significant_collision -> 3 emit site(s), first game/core/race/contact.lua:22"
+   ],
+   "trigger_verified": true
+  },
+  {
+   "candidate": "no",
+   "coverage": "COVERED",
+   "gap_id": "GM-CON-02",
+   "priority": "-",
+   "trigger_detail": [
+    "bus:wall_contact -> 1 emit site(s), first game/core/kart/body.script:17"
+   ],
+   "trigger_verified": true
+  },
+  {
+   "candidate": "no",
+   "coverage": "COVERED",
+   "gap_id": "GM-CON-03",
+   "priority": "-",
+   "trigger_detail": [
+    "src:game/core/audio/contact.lua::scrape -> found in game/core/audio/contact.lua"
+   ],
+   "trigger_verified": true
+  },
+  {
+   "candidate": "no",
+   "coverage": "COVERED",
+   "gap_id": "GM-CON-04",
+   "priority": "-",
+   "trigger_detail": [
+    "bus:wall_contact -> 1 emit site(s), first game/core/kart/body.script:17",
+    "src:game/core/track/material.lua::wall_style -> found in game/core/track/material.lua",
+    "json:game/worlds/metal/cathedral_of_ash/track.json::barrier_zones -> 1 of 1 file(s) carry a non-empty \"barrier_zones\""
+   ],
+   "trigger_verified": true
+  },
+  {
+   "candidate": "no",
+   "coverage": "COVERED",
+   "gap_id": "GM-CON-05",
+   "priority": "-",
+   "trigger_detail": [
+    "src:game/core/audio/ambience.lua::hazard_cues -> found in game/core/audio/ambience.lua",
+    "json:game/worlds/metal/*/track.json::timed_hazards -> 4 of 4 file(s) carry a non-empty \"timed_hazards\""
+   ],
+   "trigger_verified": true
+  },
+  {
+   "candidate": "no",
+   "coverage": "COVERED",
+   "gap_id": "GM-CON-06",
+   "priority": "-",
+   "trigger_detail": [
+    "bus:hazard_hit -> 1 emit site(s), first game/core/track/gimmicks.lua:76"
+   ],
+   "trigger_verified": true
+  },
+  {
+   "candidate": "no",
+   "coverage": "DEFERRED",
+   "gap_id": "GM-CON-07",
+   "priority": "P2",
+   "trigger_detail": [
+    "bus:recovery -> 1 emit site(s), first game/main/runtime.lua:158"
+   ],
+   "trigger_verified": true
+  },
+  {
+   "candidate": "no",
+   "coverage": "GAP",
+   "gap_id": "GM-CON-08",
+   "priority": "P2",
+   "trigger_detail": [
+    "bus:belt_enter -> 1 emit site(s), first game/core/track/zones.lua:68",
+    "json:game/worlds/metal/track.json::conveyors -> 1 of 1 file(s) carry a non-empty \"conveyors\""
+   ],
+   "trigger_verified": true
+  },
+  {
+   "candidate": "no",
+   "coverage": "COVERED",
+   "gap_id": "GM-PIT-01",
+   "priority": "-",
+   "trigger_detail": [
+    "src:game/core/pit/manager.lua::PIT_REQUESTED -> found in game/core/pit/manager.lua"
+   ],
+   "trigger_verified": true
+  },
+  {
+   "candidate": "no",
+   "coverage": "DEFERRED",
+   "gap_id": "GM-PIT-02",
+   "priority": "P2",
+   "trigger_detail": [
+    "src:game/core/pit/manager.lua::PIT_SPEED_LIMITED -> found in game/core/pit/manager.lua"
+   ],
+   "trigger_verified": true
+  },
+  {
+   "candidate": "no",
+   "coverage": "DEFERRED",
+   "gap_id": "GM-PIT-03",
+   "priority": "P2",
+   "trigger_detail": [
+    "src:game/core/pit/manager.lua::PIT_STOPPED -> found in game/core/pit/manager.lua"
+   ],
+   "trigger_verified": true
+  },
+  {
+   "candidate": "no",
+   "coverage": "COVERED",
+   "gap_id": "GM-PIT-04",
+   "priority": "-",
+   "trigger_detail": [
+    "src:game/core/audio/pit.lua::pit_wrench -> found in game/core/audio/pit.lua",
+    "src:game/core/racers/service_motion.lua::tool -> found in game/core/racers/service_motion.lua"
+   ],
+   "trigger_verified": true
+  },
+  {
+   "candidate": "yes",
+   "coverage": "PARTIAL",
+   "gap_id": "GM-PIT-05",
+   "priority": "P0",
+   "trigger_detail": [
+    "src:game/core/racers/service_motion.lua::removed -> found in game/core/racers/service_motion.lua",
+    "src:game/core/audio/pit.lua::PIT_SERVICING -> found in game/core/audio/pit.lua"
+   ],
+   "trigger_verified": true
+  },
+  {
+   "candidate": "yes",
+   "coverage": "PARTIAL",
+   "gap_id": "GM-PIT-06",
+   "priority": "P0",
+   "trigger_detail": [
+    "src:game/core/racers/service_motion.lua::fitted -> found in game/core/racers/service_motion.lua",
+    "src:game/core/audio/pit.lua::pit_mount -> found in game/core/audio/pit.lua",
+    "bus:tyres_fitted -> 1 emit site(s), first game/core/pit/manager.lua:127"
+   ],
+   "trigger_verified": true
+  },
+  {
+   "candidate": "no",
+   "coverage": "COVERED",
+   "gap_id": "GM-PIT-07",
+   "priority": "-",
+   "trigger_detail": [
+    "src:game/core/audio/pit.lua::pit_wrench -> found in game/core/audio/pit.lua"
+   ],
+   "trigger_verified": true
+  },
+  {
+   "candidate": "no",
+   "coverage": "DEFERRED",
+   "gap_id": "GM-PIT-08",
+   "priority": "P2",
+   "trigger_detail": [
+    "src:game/core/racers/service_motion.lua::chief_clip -> found in game/core/racers/service_motion.lua"
+   ],
+   "trigger_verified": true
+  },
+  {
+   "candidate": "no",
+   "coverage": "COVERED",
+   "gap_id": "GM-PIT-09",
+   "priority": "-",
+   "trigger_detail": [
+    "bus:pit_release -> 1 emit site(s), first game/core/pit/manager.lua:294"
+   ],
+   "trigger_verified": true
+  },
+  {
+   "candidate": "no",
+   "coverage": "DEFERRED",
+   "gap_id": "GM-PIT-10",
+   "priority": "P2",
+   "trigger_detail": [
+    "src:game/core/pit/manager.lua::PIT_MERGE -> found in game/core/pit/manager.lua"
+   ],
+   "trigger_verified": true
+  },
+  {
+   "candidate": "no",
+   "coverage": "COVERED",
+   "gap_id": "GM-PIT-11",
+   "priority": "-",
+   "trigger_detail": [
+    "src:game/core/audio/pit.lua::pit_service -> found in game/core/audio/pit.lua"
+   ],
+   "trigger_verified": true
+  },
+  {
+   "candidate": "no",
+   "coverage": "DEFERRED",
+   "gap_id": "GM-PIT-12",
+   "priority": "P2",
+   "trigger_detail": [
+    "src:game/core/environment/life.lua::PIT_SERVICING -> found in game/core/environment/life.lua"
+   ],
+   "trigger_verified": true
+  },
+  {
+   "candidate": "no",
+   "coverage": "COVERED",
+   "gap_id": "GM-FLW-01",
+   "priority": "-",
+   "trigger_detail": [
+    "src:game/core/audio/feedback.lua::final_lap -> found in game/core/audio/feedback.lua"
+   ],
+   "trigger_verified": true
+  },
+  {
+   "candidate": "no",
+   "coverage": "COVERED",
+   "gap_id": "GM-GRV-01",
+   "priority": "-",
+   "trigger_detail": [
+    "bus:remix_activated -> 1 emit site(s), first game/core/remix/interface.lua:17"
+   ],
+   "trigger_verified": true
+  },
+  {
+   "candidate": "no",
+   "coverage": "COVERED",
+   "gap_id": "GM-UI-01",
+   "priority": "-",
+   "trigger_detail": [
+    "src:game/ui/common/audio.lua::navigate -> found in game/ui/common/audio.lua"
+   ],
+   "trigger_verified": true
+  },
+  {
+   "candidate": "no",
+   "coverage": "COVERED",
+   "gap_id": "GM-UI-02",
+   "priority": "-",
+   "trigger_detail": [
+    "src:game/ui/championship/audio.lua::driver_selected -> found in game/ui/championship/audio.lua"
+   ],
+   "trigger_verified": true
+  },
+  {
+   "candidate": "no",
+   "coverage": "PARTIAL",
+   "gap_id": "GM-UI-03",
+   "priority": "P1",
+   "trigger_detail": [
+    "src:game/ui/championship/audio.lua::driver_selected -> found in game/ui/championship/audio.lua"
+   ],
+   "trigger_verified": true
+  },
+  {
+   "candidate": "no",
+   "coverage": "COVERED",
+   "gap_id": "GM-UI-04",
+   "priority": "-",
+   "trigger_detail": [
+    "src:game/ui/common/commands.lua::rewind_back -> found in game/ui/common/commands.lua",
+    "src:game/core/rewind/audio.lua::screen_transition -> found in game/core/rewind/audio.lua"
+   ],
+   "trigger_verified": true
+  },
+  {
+   "candidate": "no",
+   "coverage": "COVERED",
+   "gap_id": "GM-UI-05",
+   "priority": "-",
+   "trigger_detail": [
+    "src:game/app/flow.lua::screen_transition -> found in game/app/flow.lua",
+    "src:game/ui/pause/screen.lua::audio.play(\"back\") -> found in game/ui/pause/screen.lua"
+   ],
+   "trigger_verified": true
+  },
+  {
+   "candidate": "no",
+   "coverage": "GAP",
+   "gap_id": "GM-UI-06",
+   "priority": "P2",
+   "trigger_detail": [
+    "bus:tyre_damage -> 1 emit site(s), first game/core/pit/damage.lua:36",
+    "bus:rivalry_change -> 1 emit site(s), first game/core/ai/rivalry.lua:122"
+   ],
+   "trigger_verified": true
+  },
+  {
+   "candidate": "no",
+   "coverage": "COVERED",
+   "gap_id": "GM-AMB-01",
+   "priority": "-",
+   "trigger_detail": [
+    "json:game/content/audio/worlds/*.json::global_layers -> 5 of 5 file(s) carry a non-empty \"global_layers\""
+   ],
+   "trigger_verified": true
+  },
+  {
+   "candidate": "no",
+   "coverage": "COVERED",
+   "gap_id": "GM-AMB-02",
+   "priority": "-",
+   "trigger_detail": [
+    "json:game/content/audio/worlds/iron_chorus.json::zones -> 1 of 1 file(s) carry a non-empty \"zones\""
+   ],
+   "trigger_verified": true
+  },
+  {
+   "candidate": "no",
+   "coverage": "COVERED",
+   "gap_id": "GM-AMB-03",
+   "priority": "-",
+   "trigger_detail": [
+    "json:game/content/audio/worlds/*.json::emitters -> 5 of 5 file(s) carry a non-empty \"emitters\""
+   ],
+   "trigger_verified": true
+  },
+  {
+   "candidate": "no",
+   "coverage": "COVERED",
+   "gap_id": "GM-AMB-04",
+   "priority": "-",
+   "trigger_detail": [
+    "src:game/core/audio/weather.lua::rain_light -> found in game/core/audio/weather.lua"
+   ],
+   "trigger_verified": true
+  },
+  {
+   "candidate": "no",
+   "coverage": "BLOCKED",
+   "gap_id": "GM-AMB-05",
+   "priority": "P2",
+   "trigger_detail": [
+    "src:game/core/environment/life.lua::Lightning belongs to the storm -> found in game/core/environment/life.lua"
+   ],
+   "trigger_verified": true
+  },
+  {
+   "candidate": "no",
+   "coverage": "COVERED",
+   "gap_id": "GM-AMB-06",
+   "priority": "-",
+   "trigger_detail": [
+    "src:game/core/environment/cheer.lua::go_serial -> found in game/core/environment/cheer.lua",
+    "json:game/content/foundation/vfx.json::tracks -> 1 of 1 file(s) carry a non-empty \"tracks\""
+   ],
+   "trigger_verified": true
+  },
+  {
+   "candidate": "no",
+   "coverage": "BLOCKED",
+   "gap_id": "GM-AMB-07",
+   "priority": "P1",
+   "trigger_detail": [
+    "src:game/core/reactions/detect.lua::overtake_completed -> found in game/core/reactions/detect.lua"
+   ],
+   "trigger_verified": true
+  },
+  {
+   "candidate": "no",
+   "coverage": "DEFERRED",
+   "gap_id": "GM-AMB-08",
+   "priority": "P2",
+   "trigger_detail": [
+    "src:game/core/environment/cheer.lua::go_serial -> found in game/core/environment/cheer.lua"
+   ],
+   "trigger_verified": true
+  },
+  {
+   "candidate": "no",
+   "coverage": "DEFERRED",
+   "gap_id": "GM-AMB-09",
+   "priority": "P2",
+   "trigger_detail": [
+    "json:game/content/audio/worlds/cathedral_of_ash.json::zones -> 1 of 1 file(s) carry a non-empty \"zones\""
+   ],
+   "trigger_verified": true
+  },
+  {
+   "candidate": "no",
+   "coverage": "COVERED",
+   "gap_id": "GM-MUS-01",
+   "priority": "-",
+   "trigger_detail": [
+    "json:game/content/audio/music.json::cues -> 1 of 1 file(s) carry a non-empty \"cues\""
+   ],
+   "trigger_verified": true
+  },
+  {
+   "candidate": "yes",
+   "coverage": "GAP",
+   "gap_id": "GM-MUS-02",
+   "priority": "P1",
+   "trigger_detail": [
+    "src:game/core/audio/music.lua::sting -> found in game/core/audio/music.lua"
+   ],
+   "trigger_verified": true
+  },
+  {
+   "candidate": "yes",
+   "coverage": "GAP",
+   "gap_id": "GM-MUS-03",
+   "priority": "P1",
+   "trigger_detail": [
+    "src:game/core/audio/feedback.lua::final_lap -> found in game/core/audio/feedback.lua",
+    "json:game/content/audio/music.json::tracks -> 1 of 1 file(s) carry a non-empty \"tracks\""
+   ],
+   "trigger_verified": true
+  },
+  {
+   "candidate": "no",
+   "coverage": "PARTIAL",
+   "gap_id": "GM-MUS-04",
+   "priority": "P2",
+   "trigger_detail": [
+    "bus:rivalry_change -> 1 emit site(s), first game/core/ai/rivalry.lua:122"
+   ],
+   "trigger_verified": true
+  }
+ ],
+ "status": "PASS",
+ "summary": {
+  "blocked": [
+   "GM-AMB-05",
+   "GM-AMB-07"
+  ],
+  "bus_events": 34,
+  "bus_events_missing": [],
+  "by_coverage": {
+   "BLOCKED": 2,
+   "COVERED": 37,
+   "DEFERRED": 11,
+   "GAP": 4,
+   "PARTIAL": 5
+  },
+  "by_priority": {
+   "-": 37,
+   "P0": 2,
+   "P1": 5,
+   "P2": 15
+  },
+  "candidates_conditional": [
+   "GM-DRF-08"
+  ],
+  "candidates_yes": [
+   "GM-PIT-05",
+   "GM-PIT-06",
+   "GM-MUS-02",
+   "GM-MUS-03"
+  ],
+  "p0_open": [
+   "GM-PIT-05",
+   "GM-PIT-06"
+  ],
+  "planned_candidate_pieces": 12,
+  "registry_ids": 98,
+  "registry_ids_unmapped": [],
+  "rows": 59
+ },
+ "tool": "tools/audio_pipeline/gap_matrix.py"
+}

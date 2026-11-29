@@ -1,0 +1,246 @@
+{
+ "summary": {
+  "files": 209,
+  "checked": {
+   "sound_components": 174,
+   "bank_table_entries": 171,
+   "registry_ids": 87,
+   "registry_asset_paths": 102,
+   "music_cues": 24,
+   "wav_manifest_entries": 87,
+   "vorbis_manifest_entries": 72,
+   "music_manifest_entries": 12,
+   "licence_registry_audio_sources": 33,
+   "files_decoded": 207
+  },
+  "by_role": {
+   "doc_evidence": 2,
+   "master_preserved": 72,
+   "runtime": 88,
+   "runtime_music": 14,
+   "source_external": 9,
+   "source_generated": 17,
+   "unreferenced": 7
+  },
+  "by_tracked": {
+   "ignored": 12,
+   "tracked": 197
+  },
+  "by_codec": {
+   "archive": 2,
+   "mp3": 3,
+   "pcm_s16le": 78,
+   "pcm_s24le": 17,
+   "vorbis": 109
+  },
+  "by_sample_rate": {
+   "44100": 102
+  },
+  "by_channels": {
+   "1": 90,
+   "2": 12
+  },
+  "registry_ids": 87,
+  "registry_status": {
+   "no_static_reference": 1,
+   "referenced": 80,
+   "referenced_by_dynamic_prefix": 6
+  },
+  "findings_by_severity": {
+   "info": 11,
+   "warn": 15
+  },
+  "findings_by_kind": {
+   "local_only_file": 1,
+   "orphan": 7,
+   "shared_asset": 8,
+   "source_missing": 7,
+   "unassigned_cue": 2,
+   "unreferenced_sound_id": 1
+  }
+ },
+ "findings": [
+  {
+   "id": "F-001",
+   "kind": "orphan",
+   "severity": "warn",
+   "subject": "assets/audio/processed/music/metal/cathedral_of_ash/continuous.ogg",
+   "evidence": "no .sound component, registry entry or music cue uses this file and it is not the preserved WAV of a used Ogg; tracked since d8eea34 2026-10-06, 1 commit(s) touch it"
+  },
+  {
+   "id": "F-002",
+   "kind": "orphan",
+   "severity": "warn",
+   "subject": "assets/audio/processed/music/metal/frostfire_run/continuous.ogg",
+   "evidence": "no .sound component, registry entry or music cue uses this file and it is not the preserved WAV of a used Ogg; tracked since d8eea34 2026-10-06, 1 commit(s) touch it"
+  },
+  {
+   "id": "F-003",
+   "kind": "orphan",
+   "severity": "warn",
+   "subject": "assets/audio/processed/music/metal/iron_chorus/continuous.ogg",
+   "evidence": "no .sound component, registry entry or music cue uses this file and it is not the preserved WAV of a used Ogg; tracked since d8eea34 2026-10-06, 1 commit(s) touch it"
+  },
+  {
+   "id": "F-004",
+   "kind": "orphan",
+   "severity": "warn",
+   "subject": "assets/audio/processed/music/metal/machine_reign/continuous.ogg",
+   "evidence": "no .sound component, registry entry or music cue uses this file and it is not the preserved WAV of a used Ogg; tracked since d8eea34 2026-10-06, 1 commit(s) touch it"
+  },
+  {
+   "id": "F-005",
+   "kind": "orphan",
+   "severity": "warn",
+   "subject": "assets/audio/processed/music/metal/menu/continuous.ogg",
+   "evidence": "no .sound component, registry entry or music cue uses this file and it is not the preserved WAV of a used Ogg; tracked since d8eea34 2026-10-06, 1 commit(s) touch it"
+  },
+  {
+   "id": "F-006",
+   "kind": "orphan",
+   "severity": "warn",
+   "subject": "assets/audio/processed/music/metal/razorline_riot/continuous.ogg",
+   "evidence": "no .sound component, registry entry or music cue uses this file and it is not the preserved WAV of a used Ogg; tracked since d8eea34 2026-10-06, 1 commit(s) touch it"
+  },
+  {
+   "id": "F-007",
+   "kind": "orphan",
+   "severity": "warn",
+   "subject": "assets/audio/processed/music/metal/results/continuous.ogg",
+   "evidence": "no .sound component, registry entry or music cue uses this file and it is not the preserved WAV of a used Ogg; tracked since d8eea34 2026-10-06, 1 commit(s) touch it"
+  },
+  {
+   "id": "F-008",
+   "kind": "source_missing",
+   "severity": "warn",
+   "subject": "assets/audio/source/mureka/cathedral_of_ash/cathedral_of_ash.wav",
+   "evidence": "registered but not on disk (path is git-ignored: no copy in the repository); named by licenses/registry.json:project-music-metal-cathedral_of_ash, music.json:masters/cathedral_of_ash(awaiting_listening)"
+  },
+  {
+   "id": "F-009",
+   "kind": "source_missing",
+   "severity": "warn",
+   "subject": "assets/audio/source/mureka/frostfire_run/frostfire_run.wav",
+   "evidence": "registered but not on disk (path is git-ignored: no copy in the repository); named by licenses/registry.json:project-music-metal-frostfire_run, music.json:masters/frostfire_run(awaiting_listening)"
+  },
+  {
+   "id": "F-010",
+   "kind": "source_missing",
+   "severity": "warn",
+   "subject": "assets/audio/source/mureka/iron_chorus/iron_chorus.wav",
+   "evidence": "registered but not on disk (path is git-ignored: no copy in the repository); named by licenses/registry.json:project-music-metal-iron_chorus, music.json:masters/iron_chorus(awaiting_listening)"
+  },
+  {
+   "id": "F-011",
+   "kind": "source_missing",
+   "severity": "warn",
+   "subject": "assets/audio/source/mureka/machine_reign/machine_reign.wav",
+   "evidence": "registered but not on disk (path is git-ignored: no copy in the repository); named by licenses/registry.json:project-music-metal-machine_reign, music.json:masters/machine_reign(awaiting_listening)"
+  },
+  {
+   "id": "F-012",
+   "kind": "source_missing",
+   "severity": "warn",
+   "subject": "assets/audio/source/mureka/metal_world_menu/forged_on_the_starting_line.wav",
+   "evidence": "registered but not on disk (path is git-ignored: no copy in the repository); named by licenses/registry.json:project-music-metal-menu, music.json:masters/menu(awaiting_listening)"
+  },
+  {
+   "id": "F-013",
+   "kind": "source_missing",
+   "severity": "warn",
+   "subject": "assets/audio/source/mureka/razorline_riot/razorline_riot.wav",
+   "evidence": "registered but not on disk (path is git-ignored: no copy in the repository); named by licenses/registry.json:project-music-metal-razorline_riot, music.json:masters/razorline_riot(awaiting_listening)"
+  },
+  {
+   "id": "F-014",
+   "kind": "source_missing",
+   "severity": "warn",
+   "subject": "assets/audio/source/mureka/results/after_the_last_riff.wav",
+   "evidence": "registered but not on disk (path is git-ignored: no copy in the repository); named by licenses/registry.json:project-music-metal-results, music.json:masters/results(awaiting_listening)"
+  },
+  {
+   "id": "F-015",
+   "kind": "unreferenced_sound_id",
+   "severity": "warn",
+   "subject": "industrial_hum",
+   "evidence": "no quoted literal and no dynamic id prefix in game/ names this registry id (static search, a runtime-built id would not be seen)"
+  },
+  {
+   "id": "F-016",
+   "kind": "local_only_file",
+   "severity": "info",
+   "subject": "12 files",
+   "evidence": "present on disk but not in Git (ignored): assets/audio/source/gaf/global_champion_phrase-v2.wav, assets/audio/source/gaf/global_championship_phrase-v2.wav, assets/audio/source/gaf/global_garage_phrase-v2.wav, assets/audio/source/gaf/global_main_menu_phrase-v2.wav, assets/audio/source/gaf/global_podium_phrase-v2.wav, assets/audio/source/gaf/global_results_phrase-v2.wav, assets/audio/source/gaf/global_riff_rewind_phrase-v2.wav, assets/audio/source/gaf/w01_01_iron_chorus_phrase-v2.wav, assets/audio/source/gaf/w01_02_razorline_riot_phrase-v2.wav, assets/audio/source/gaf/w01_03_into_the_cathedral_phrase-v2.wav, assets/audio/source/gaf/w01_04_thunderforge_phrase-v2.wav, assets/audio/source/gaf/w01_05_frostfire_run_phrase-v2.wav"
+  },
+  {
+   "id": "F-017",
+   "kind": "shared_asset",
+   "severity": "info",
+   "subject": "/assets/audio/processed/worlds/iron_chorus/crowd_distant.ogg",
+   "evidence": "used by registry ids crowd_distant, mw_crowd_distant"
+  },
+  {
+   "id": "F-018",
+   "kind": "shared_asset",
+   "severity": "info",
+   "subject": "/assets/audio/processed/worlds/iron_chorus/crowd_stage.ogg",
+   "evidence": "used by registry ids crowd_stage, mw_crowd_stage"
+  },
+  {
+   "id": "F-019",
+   "kind": "shared_asset",
+   "severity": "info",
+   "subject": "/assets/audio/processed/worlds/iron_chorus/furnace_steam.ogg",
+   "evidence": "used by registry ids furnace_steam, mw_furnace_steam"
+  },
+  {
+   "id": "F-020",
+   "kind": "shared_asset",
+   "severity": "info",
+   "subject": "/assets/audio/processed/worlds/iron_chorus/industrial_hum.ogg",
+   "evidence": "used by registry ids industrial_hum, mw_industrial_hum"
+  },
+  {
+   "id": "F-021",
+   "kind": "shared_asset",
+   "severity": "info",
+   "subject": "/assets/audio/processed/worlds/iron_chorus/machinery.wav",
+   "evidence": "used by registry ids machinery, mw_machinery"
+  },
+  {
+   "id": "F-022",
+   "kind": "shared_asset",
+   "severity": "info",
+   "subject": "/assets/audio/processed/worlds/iron_chorus/metal_clank.wav",
+   "evidence": "used by registry ids metal_clank, mw_metal_clank"
+  },
+  {
+   "id": "F-023",
+   "kind": "shared_asset",
+   "severity": "info",
+   "subject": "/assets/audio/processed/worlds/iron_chorus/steam_1.wav",
+   "evidence": "used by registry ids mw_steam_vent, steam_vent"
+  },
+  {
+   "id": "F-024",
+   "kind": "shared_asset",
+   "severity": "info",
+   "subject": "/assets/audio/processed/worlds/iron_chorus/tunnel_rumble.ogg",
+   "evidence": "used by registry ids mw_tunnel_rumble, tunnel_rumble"
+  },
+  {
+   "id": "F-025",
+   "kind": "unassigned_cue",
+   "severity": "info",
+   "subject": "music.json:cues/menu_continuous",
+   "evidence": "no world slot and no track slot names this music cue"
+  },
+  {
+   "id": "F-026",
+   "kind": "unassigned_cue",
+   "severity": "info",
+   "subject": "music.json:cues/results_continuous",
+   "evidence": "no world slot and no track slot names this music cue"
+  }
+ ]
+}

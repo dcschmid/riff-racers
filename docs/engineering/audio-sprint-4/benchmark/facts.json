@@ -1,0 +1,49 @@
+{
+ "schema": "rr-bench-ab/1",
+ "stamp": "2026-11-28T19:20:48Z",
+ "engine": "/home/danielschmid/dev/github/riff-racers/build/engines/debug/combined/x86_64-linux/dmengine",
+ "engine_sha256": "3489bb0bf269dce8cde75109a0c465733385ac21e20e6f3f5703249e0a392885",
+ "arms": {
+  "before": {
+   "project": "/home/danielschmid/dev/github/riff-racers/build/s439/before/game.projectc",
+   "game_arcd_sha256": "b82d5dbd78fdfc95758cf31a4dac754c6f9e8e13f0a643587cd72c3bd5001490",
+   "game_projectc_sha256": "acc2c6dd917c842c6a92661ce44cf9cd96532fab96ab79f1f7b1b7af83a99c97"
+  },
+  "before_b": {
+   "project": "/home/danielschmid/dev/github/riff-racers/build/s439/before/game.projectc",
+   "game_arcd_sha256": "b82d5dbd78fdfc95758cf31a4dac754c6f9e8e13f0a643587cd72c3bd5001490",
+   "game_projectc_sha256": "acc2c6dd917c842c6a92661ce44cf9cd96532fab96ab79f1f7b1b7af83a99c97"
+  },
+  "after": {
+   "project": "/home/danielschmid/dev/github/riff-racers/build/s439/after/game.projectc",
+   "game_arcd_sha256": "5cf6d09c1f4dd5e2ebcdc42e587be9fdc875aa43eb60aaf6bfbbe9e76604be3f",
+   "game_projectc_sha256": "af360e3a72a6d4fe0869783bd45ab6ff7b8d20c80db8eff122417622fd633e4b"
+  },
+  "old": {
+   "project": "/home/danielschmid/dev/github/riff-racers/build/s415-cost/old/game.projectc",
+   "game_arcd_sha256": "43afb3fcd7729a273490344fb84f3f03ea8e1cf8a479b9224fb19967b325c92a",
+   "game_projectc_sha256": "b148d272dc60824c5c77abe54493c53f8cab0d3c8b258ee82b514d052889f1c3"
+  },
+  "after_nocrowd": {
+   "project": "/home/danielschmid/dev/github/riff-racers/build/s439/after/game.projectc",
+   "game_arcd_sha256": "5cf6d09c1f4dd5e2ebcdc42e587be9fdc875aa43eb60aaf6bfbbe9e76604be3f",
+   "game_projectc_sha256": "af360e3a72a6d4fe0869783bd45ab6ff7b8d20c80db8eff122417622fd633e4b"
+  },
+  "after_oldfinal": {
+   "project": "/home/danielschmid/dev/github/riff-racers/build/s439/after/game.projectc",
+   "game_arcd_sha256": "5cf6d09c1f4dd5e2ebcdc42e587be9fdc875aa43eb60aaf6bfbbe9e76604be3f",
+   "game_projectc_sha256": "af360e3a72a6d4fe0869783bd45ab6ff7b8d20c80db8eff122417622fd633e4b"
+  },
+  "after_nochase": {
+   "project": "/home/danielschmid/dev/github/riff-racers/build/s439/after/game.projectc",
+   "game_arcd_sha256": "5cf6d09c1f4dd5e2ebcdc42e587be9fdc875aa43eb60aaf6bfbbe9e76604be3f",
+   "game_projectc_sha256": "af360e3a72a6d4fe0869783bd45ab6ff7b8d20c80db8eff122417622fd633e4b"
+  }
+ },
+ "machine": {
+  "dpms": "On",
+  "greeter": true,
+  "load1": 1.07,
+  "ok": false
+ }
+}

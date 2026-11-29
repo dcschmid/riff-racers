@@ -1,0 +1,294 @@
+{
+ "first_bed_run": "exit -6: VK_ERROR_DEVICE_LOST in the Vulkan driver (radv/amdgpu: the CS has been cancelled because the context is lost), a GPU fault, not an audio one; repeated once, complete",
+ "gate_qa": [
+  {
+   "asset_id": "mw_flame_burst_r1",
+   "duration_s": "0.897",
+   "qa_edge_first": "0.0",
+   "qa_edge_last": "0.0",
+   "qa_lufs": "-29.0",
+   "qa_result": "PASS",
+   "qa_sample_peak_db": "-11.9",
+   "qa_true_peak_dbtp": "-11.9"
+  },
+  {
+   "asset_id": "mw_flame_burst_r2",
+   "duration_s": "1.1",
+   "qa_edge_first": "0.0004",
+   "qa_edge_last": "0.0",
+   "qa_lufs": "-28.2",
+   "qa_result": "PASS",
+   "qa_sample_peak_db": "-11.6",
+   "qa_true_peak_dbtp": "-11.5"
+  },
+  {
+   "asset_id": "mw_flame_burst_r3",
+   "duration_s": "1.2",
+   "qa_edge_first": "0.0",
+   "qa_edge_last": "0.0",
+   "qa_lufs": "-27.9",
+   "qa_result": "PASS",
+   "qa_sample_peak_db": "-12.1",
+   "qa_true_peak_dbtp": "-12.1"
+  }
+ ],
+ "note": "S4-23 follow-up: a DRY RUN of the registration of the three pyro strike cuts (the owner has NOT heard them; recorded_sources owner_heard was set by hand in the working tree, which was rolled back afterwards): apply-sfx, audio process, audio generate, presentation_assets.build, a credits group, defold build, two engine runs on Razorline Riot (bed only, full mix; Defold 1.14.1, wave backend, 2 laps of the lap fixture). The cues of the two riot pyros as the audio recorder printed them.",
+ "runs": {
+  "bed": {
+   "cues": [
+    {
+     "gain": 0.053,
+     "hazard": "alley_jet_1",
+     "sound": "mw_flame_burst",
+     "stage": "strike",
+     "t": 6.633
+    },
+    {
+     "gain": 0.28,
+     "hazard": "alley_jet_1",
+     "sound": "mw_spark_zap",
+     "stage": "telegraph",
+     "t": 9.7
+    },
+    {
+     "gain": 0.998,
+     "hazard": "alley_jet_1",
+     "sound": "mw_flame_burst",
+     "stage": "strike",
+     "t": 10.733
+    },
+    {
+     "gain": 0.146,
+     "hazard": "alley_jet_2",
+     "sound": "mw_spark_zap",
+     "stage": "telegraph",
+     "t": 11.75
+    },
+    {
+     "gain": 0.598,
+     "hazard": "alley_jet_2",
+     "sound": "mw_flame_burst",
+     "stage": "strike",
+     "t": 12.783
+    },
+    {
+     "gain": 0.109,
+     "hazard": "alley_jet_1",
+     "sound": "mw_spark_zap",
+     "stage": "telegraph",
+     "t": 13.8
+    },
+    {
+     "gain": 0.143,
+     "hazard": "alley_jet_1",
+     "sound": "mw_flame_burst",
+     "stage": "strike",
+     "t": 14.817
+    },
+    {
+     "gain": 0.228,
+     "hazard": "alley_jet_2",
+     "sound": "mw_spark_zap",
+     "stage": "telegraph",
+     "t": 15.85
+    },
+    {
+     "gain": 0.27,
+     "hazard": "alley_jet_2",
+     "sound": "mw_flame_burst",
+     "stage": "strike",
+     "t": 16.867
+    },
+    {
+     "gain": 0.22,
+     "hazard": "alley_jet_1",
+     "sound": "mw_spark_zap",
+     "stage": "telegraph",
+     "t": 87.433
+    },
+    {
+     "gain": 0.909,
+     "hazard": "alley_jet_1",
+     "sound": "mw_flame_burst",
+     "stage": "strike",
+     "t": 88.467
+    },
+    {
+     "gain": 0.109,
+     "hazard": "alley_jet_2",
+     "sound": "mw_spark_zap",
+     "stage": "telegraph",
+     "t": 89.483
+    },
+    {
+     "gain": 0.488,
+     "hazard": "alley_jet_2",
+     "sound": "mw_flame_burst",
+     "stage": "strike",
+     "t": 90.5
+    },
+    {
+     "gain": 0.147,
+     "hazard": "alley_jet_1",
+     "sound": "mw_spark_zap",
+     "stage": "telegraph",
+     "t": 91.533
+    },
+    {
+     "gain": 0.209,
+     "hazard": "alley_jet_1",
+     "sound": "mw_flame_burst",
+     "stage": "strike",
+     "t": 92.55
+    },
+    {
+     "gain": 0.288,
+     "hazard": "alley_jet_2",
+     "sound": "mw_spark_zap",
+     "stage": "telegraph",
+     "t": 93.567
+    },
+    {
+     "gain": 0.437,
+     "hazard": "alley_jet_2",
+     "sound": "mw_flame_burst",
+     "stage": "strike",
+     "t": 94.6
+    }
+   ],
+   "denied": {
+    "by_reason": "0/0/0/0/0",
+    "top": "none"
+   },
+   "script_errors": 0
+  },
+  "lap": {
+   "cues": [
+    {
+     "gain": 0.053,
+     "hazard": "alley_jet_1",
+     "sound": "mw_flame_burst",
+     "stage": "strike",
+     "t": 6.633
+    },
+    {
+     "gain": 0.28,
+     "hazard": "alley_jet_1",
+     "sound": "mw_spark_zap",
+     "stage": "telegraph",
+     "t": 9.7
+    },
+    {
+     "gain": 0.998,
+     "hazard": "alley_jet_1",
+     "sound": "mw_flame_burst",
+     "stage": "strike",
+     "t": 10.733
+    },
+    {
+     "gain": 0.146,
+     "hazard": "alley_jet_2",
+     "sound": "mw_spark_zap",
+     "stage": "telegraph",
+     "t": 11.75
+    },
+    {
+     "gain": 0.598,
+     "hazard": "alley_jet_2",
+     "sound": "mw_flame_burst",
+     "stage": "strike",
+     "t": 12.783
+    },
+    {
+     "gain": 0.109,
+     "hazard": "alley_jet_1",
+     "sound": "mw_spark_zap",
+     "stage": "telegraph",
+     "t": 13.8
+    },
+    {
+     "gain": 0.143,
+     "hazard": "alley_jet_1",
+     "sound": "mw_flame_burst",
+     "stage": "strike",
+     "t": 14.817
+    },
+    {
+     "gain": 0.228,
+     "hazard": "alley_jet_2",
+     "sound": "mw_spark_zap",
+     "stage": "telegraph",
+     "t": 15.85
+    },
+    {
+     "gain": 0.27,
+     "hazard": "alley_jet_2",
+     "sound": "mw_flame_burst",
+     "stage": "strike",
+     "t": 16.867
+    },
+    {
+     "gain": 0.22,
+     "hazard": "alley_jet_1",
+     "sound": "mw_spark_zap",
+     "stage": "telegraph",
+     "t": 87.433
+    },
+    {
+     "gain": 0.909,
+     "hazard": "alley_jet_1",
+     "sound": "mw_flame_burst",
+     "stage": "strike",
+     "t": 88.467
+    },
+    {
+     "gain": 0.109,
+     "hazard": "alley_jet_2",
+     "sound": "mw_spark_zap",
+     "stage": "telegraph",
+     "t": 89.483
+    },
+    {
+     "gain": 0.488,
+     "hazard": "alley_jet_2",
+     "sound": "mw_flame_burst",
+     "stage": "strike",
+     "t": 90.5
+    },
+    {
+     "gain": 0.147,
+     "hazard": "alley_jet_1",
+     "sound": "mw_spark_zap",
+     "stage": "telegraph",
+     "t": 91.533
+    },
+    {
+     "gain": 0.209,
+     "hazard": "alley_jet_1",
+     "sound": "mw_flame_burst",
+     "stage": "strike",
+     "t": 92.55
+    },
+    {
+     "gain": 0.288,
+     "hazard": "alley_jet_2",
+     "sound": "mw_spark_zap",
+     "stage": "telegraph",
+     "t": 93.567
+    },
+    {
+     "gain": 0.437,
+     "hazard": "alley_jet_2",
+     "sound": "mw_flame_burst",
+     "stage": "strike",
+     "t": 94.6
+    }
+   ],
+   "denied": {
+    "by_reason": "0/0/0/0/0",
+    "top": "none"
+   },
+   "script_errors": 0
+  }
+ }
+}

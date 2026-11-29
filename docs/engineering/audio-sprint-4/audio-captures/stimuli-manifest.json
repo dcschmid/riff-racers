@@ -1,0 +1,93 @@
+{
+ "schema": "rr-listening-stimuli/1",
+ "format": "FLAC 24 bit, 48 kHz, stereo",
+ "processing": "20 ms edge fades on cut excerpts; no normalisation, no EQ, no limiter; LT-05 is (L+R)/2",
+ "stimuli": [
+  {
+   "id": "LT-00",
+   "what": "level reference and channel check (1 kHz, -20 dBFS: both, left, right)",
+   "file": "LT-00.flac",
+   "sha256": "59c3cfb82c501e39e3099211cc43767f83628c311dce95f7cae469dc5ef6ff26",
+   "seconds": 12.0,
+   "sample_peak_dbfs": -20.0
+  },
+  {
+   "id": "LT-01",
+   "what": "race start: the first 25 s with sound",
+   "file": "LT-01.flac",
+   "sha256": "44a7552df5d9c45d6b4fc66203a73338bc2c0988385448ae9abba1a24a4cee0f",
+   "seconds": 25.0,
+   "sample_peak_dbfs": -9.2,
+   "source": {
+    "capture": "field_pulse",
+    "output_wav_sha256": "7642800181dda751bd72835a89576952784060d2934108dcba4c62829206930c",
+    "start_s": 0.9
+   }
+  },
+  {
+   "id": "LT-02",
+   "what": "largest loudness step of the field race after the start (music change, flag, ...), 20 s around it",
+   "file": "LT-02.flac",
+   "sha256": "14e403c3b086fa29c6dddc81bf28fb09da25d9e7244be0d96ef0044b2d2845e1",
+   "seconds": 20.0,
+   "sample_peak_dbfs": -8.3,
+   "source": {
+    "capture": "field_pulse",
+    "output_wav_sha256": "7642800181dda751bd72835a89576952784060d2934108dcba4c62829206930c",
+    "start_s": 40.5
+   }
+  },
+  {
+   "id": "LT-03",
+   "what": "loudest 20 s of the field race (everything at once)",
+   "file": "LT-03.flac",
+   "sha256": "db4ed6093245d43c16022f0d886faa1c10bbcce0564705c0d4ddd9af3b3dd65a",
+   "seconds": 20.0,
+   "sample_peak_dbfs": -5.7,
+   "source": {
+    "capture": "field_pulse",
+    "output_wav_sha256": "7642800181dda751bd72835a89576952784060d2934108dcba4c62829206930c",
+    "start_s": 474.0
+   }
+  },
+  {
+   "id": "LT-04",
+   "what": "quietest 20 s of the race after the start (the least going on)",
+   "file": "LT-04.flac",
+   "sha256": "a18bf3aac3572bd1d9084b515787af6775841a53746b096193bcfeefc74b3726",
+   "seconds": 20.0,
+   "sample_peak_dbfs": -8.3,
+   "source": {
+    "capture": "field_pulse",
+    "output_wav_sha256": "7642800181dda751bd72835a89576952784060d2934108dcba4c62829206930c",
+    "start_s": 187.0
+   }
+  },
+  {
+   "id": "LT-05",
+   "what": "mono fold-down (L+R)/2 of LT-03, on both channels",
+   "file": "LT-05.flac",
+   "sha256": "d69128b8ca638f1472072db014f4c315be7d10f44693a49a6768382b2849a158",
+   "seconds": 20.0,
+   "sample_peak_dbfs": -5.8,
+   "source": {
+    "capture": "field_pulse",
+    "output_wav_sha256": "7642800181dda751bd72835a89576952784060d2934108dcba4c62829206930c",
+    "start_s": 474.0
+   }
+  },
+  {
+   "id": "LT-07",
+   "what": "one whole race with music (3 laps, twelve karts), from the first sound to the end",
+   "file": "LT-07.flac",
+   "sha256": "2969ac0678a8edffb8e5f42d1e643a5726edc97cd1d327b8ac50f5db8d17f24b",
+   "seconds": 264.0,
+   "sample_peak_dbfs": -8.3,
+   "source": {
+    "capture": "race_pulse",
+    "output_wav_sha256": "36dc4af2d8c5d3411f0f380cff905be6b2d487a3e29da510ff31d2653a168a22",
+    "start_s": 0.9
+   }
+  }
+ ]
+}

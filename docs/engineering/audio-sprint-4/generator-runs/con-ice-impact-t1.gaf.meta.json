@@ -1,0 +1,12 @@
+{
+  "prompt": "a go-kart bumper hitting a wall of packed ice blocks with a dull thud and crunching ice chips, close single sound event, dry, no reverb tail, no music, no speech, no voices",
+  "seed": 841947604,
+  "generator": "sa3.cpp (Stable Audio 3 Small SFX, q8_0)",
+  "steps": 8,
+  "duration_s": 1,
+  "cfg": 5,
+  "device": "CUDA0",
+  "created": "2026-11-22T22:35:36+01:00",
+  "file": "20261122-223533_a-go-kart-bumper-hitting-a-wall-of-packe.wav",
+  "note": "Stable Audio 3 Small SFX: native 44.1 kHz stereo. Weights: Stability AI Community License (commercial <USD 1M/yr revenue); runtime sa3.cpp MIT."
+}

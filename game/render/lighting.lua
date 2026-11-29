@@ -4,6 +4,7 @@
 local bridge=require "game.core.session"
 local presentation=require "game.core.audio.presentation"
 local quality=require "game.render.quality"
+local depth=require "game.core.environment.depth"
 local M={}
 local POOLS,KARTS=6,12
 local far=vmath.vector4(0,-1000,0,1)
@@ -26,6 +27,10 @@ local function build(session)
     end
     -- Track-authored pools (generated beside the scenery, so they move with the layout).
     for _,pool in ipairs(session.track.light_pools or {}) do
+        anchors[#anchors+1]={x=pool.position[1],y=pool.position[2],z=pool.position[3],rule=pool}
+    end
+    -- The track's atmosphere profile may add light pools for its glazed bays (Sprint 3, AP-14, game/core/environment/depth.lua): ranked with all the others, no music entry.
+    for _,pool in ipairs(depth.accents(session.track)) do
         anchors[#anchors+1]={x=pool.position[1],y=pool.position[2],z=pool.position[3],rule=pool}
     end
     if rig.boost_pad then

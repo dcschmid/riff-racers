@@ -1,0 +1,797 @@
+{
+ "cross": {
+  "cathedral_of_ash": {
+   "done": true,
+   "errors": [],
+   "ground": {
+    "absorbed": 0,
+    "changes": 16,
+    "class": "road",
+    "material": "asphalt",
+    "raw": 22,
+    "starts": {
+     "kerb": 4,
+     "metal": 0,
+     "offroad": 4,
+     "road": 6
+    }
+   },
+   "trial_offroad_stays_s": {
+    "edge_16_deg_10_ms": [
+     0.875
+    ],
+    "edge_16_deg_7_ms": [
+     1.375
+    ],
+    "edge_30_deg_10_ms": [
+     3.0
+    ],
+    "edge_30_deg_7_ms": [
+     3.0
+    ],
+    "edge_8_deg_10_ms": [
+     2.875
+    ],
+    "edge_8_deg_7_ms": [
+     2.75
+    ]
+   },
+   "trial_surface_flips": {
+    "edge_16_deg_10_ms": 2,
+    "edge_16_deg_7_ms": 2,
+    "edge_30_deg_10_ms": 2,
+    "edge_30_deg_7_ms": 2,
+    "edge_8_deg_10_ms": 1,
+    "edge_8_deg_7_ms": 1
+   },
+   "trial_surface_values": {
+    "edge_16_deg_10_ms": [
+     "offroad",
+     "road"
+    ],
+    "edge_16_deg_7_ms": [
+     "offroad",
+     "road"
+    ],
+    "edge_30_deg_10_ms": [
+     "offroad",
+     "road"
+    ],
+    "edge_30_deg_7_ms": [
+     "offroad",
+     "road"
+    ],
+    "edge_8_deg_10_ms": [
+     "offroad",
+     "road"
+    ],
+    "edge_8_deg_7_ms": [
+     "offroad",
+     "road"
+    ]
+   },
+   "trials": [
+    "edge_8_deg_7_ms",
+    "edge_16_deg_7_ms",
+    "edge_30_deg_7_ms",
+    "edge_8_deg_10_ms",
+    "edge_16_deg_10_ms",
+    "edge_30_deg_10_ms",
+    "flush_road"
+   ],
+   "trials_finished": 7,
+   "where": {
+    "half_width": 11.0,
+    "node": 388,
+    "run_nodes": 6
+   }
+  },
+  "frostfire_run": {
+   "done": true,
+   "errors": [],
+   "ground": {
+    "absorbed": 0,
+    "changes": 16,
+    "class": "road",
+    "material": "asphalt",
+    "raw": 22,
+    "starts": {
+     "kerb": 4,
+     "metal": 0,
+     "offroad": 4,
+     "road": 6
+    }
+   },
+   "trial_offroad_stays_s": {
+    "edge_16_deg_10_ms": [
+     0.875
+    ],
+    "edge_16_deg_7_ms": [
+     1.25
+    ],
+    "edge_30_deg_10_ms": [
+     3.0
+    ],
+    "edge_30_deg_7_ms": [
+     3.0
+    ],
+    "edge_8_deg_10_ms": [
+     2.875
+    ],
+    "edge_8_deg_7_ms": [
+     2.75
+    ]
+   },
+   "trial_surface_flips": {
+    "edge_16_deg_10_ms": 2,
+    "edge_16_deg_7_ms": 2,
+    "edge_30_deg_10_ms": 2,
+    "edge_30_deg_7_ms": 2,
+    "edge_8_deg_10_ms": 1,
+    "edge_8_deg_7_ms": 1
+   },
+   "trial_surface_values": {
+    "edge_16_deg_10_ms": [
+     "offroad",
+     "road"
+    ],
+    "edge_16_deg_7_ms": [
+     "offroad",
+     "road"
+    ],
+    "edge_30_deg_10_ms": [
+     "offroad",
+     "road"
+    ],
+    "edge_30_deg_7_ms": [
+     "offroad",
+     "road"
+    ],
+    "edge_8_deg_10_ms": [
+     "offroad",
+     "road"
+    ],
+    "edge_8_deg_7_ms": [
+     "offroad",
+     "road"
+    ]
+   },
+   "trials": [
+    "edge_8_deg_7_ms",
+    "edge_16_deg_7_ms",
+    "edge_30_deg_7_ms",
+    "edge_8_deg_10_ms",
+    "edge_16_deg_10_ms",
+    "edge_30_deg_10_ms",
+    "flush_road"
+   ],
+   "trials_finished": 7,
+   "where": {
+    "half_width": 14.625,
+    "node": 330,
+    "run_nodes": 12
+   }
+  },
+  "iron_chorus": {
+   "done": true,
+   "errors": [],
+   "ground": {
+    "absorbed": 0,
+    "changes": 16,
+    "class": "road",
+    "material": "asphalt",
+    "raw": 22,
+    "starts": {
+     "kerb": 4,
+     "metal": 0,
+     "offroad": 4,
+     "road": 6
+    }
+   },
+   "trial_offroad_stays_s": {
+    "edge_16_deg_10_ms": [
+     0.875
+    ],
+    "edge_16_deg_7_ms": [
+     1.25
+    ],
+    "edge_30_deg_10_ms": [
+     3.0
+    ],
+    "edge_30_deg_7_ms": [
+     3.0
+    ],
+    "edge_8_deg_10_ms": [
+     2.875
+    ],
+    "edge_8_deg_7_ms": [
+     2.75
+    ]
+   },
+   "trial_surface_flips": {
+    "edge_16_deg_10_ms": 2,
+    "edge_16_deg_7_ms": 2,
+    "edge_30_deg_10_ms": 2,
+    "edge_30_deg_7_ms": 2,
+    "edge_8_deg_10_ms": 1,
+    "edge_8_deg_7_ms": 1
+   },
+   "trial_surface_values": {
+    "edge_16_deg_10_ms": [
+     "offroad",
+     "road"
+    ],
+    "edge_16_deg_7_ms": [
+     "offroad",
+     "road"
+    ],
+    "edge_30_deg_10_ms": [
+     "offroad",
+     "road"
+    ],
+    "edge_30_deg_7_ms": [
+     "offroad",
+     "road"
+    ],
+    "edge_8_deg_10_ms": [
+     "offroad",
+     "road"
+    ],
+    "edge_8_deg_7_ms": [
+     "offroad",
+     "road"
+    ]
+   },
+   "trials": [
+    "edge_8_deg_7_ms",
+    "edge_16_deg_7_ms",
+    "edge_30_deg_7_ms",
+    "edge_8_deg_10_ms",
+    "edge_16_deg_10_ms",
+    "edge_30_deg_10_ms",
+    "flush_road"
+   ],
+   "trials_finished": 7,
+   "where": {
+    "half_width": 8.835,
+    "node": 12,
+    "run_nodes": 12
+   }
+  },
+  "machine_reign": {
+   "done": true,
+   "errors": [],
+   "ground": {
+    "absorbed": 0,
+    "changes": 16,
+    "class": "road",
+    "material": "asphalt",
+    "raw": 22,
+    "starts": {
+     "kerb": 4,
+     "metal": 0,
+     "offroad": 4,
+     "road": 6
+    }
+   },
+   "trial_offroad_stays_s": {
+    "edge_16_deg_10_ms": [
+     0.875
+    ],
+    "edge_16_deg_7_ms": [
+     1.375
+    ],
+    "edge_30_deg_10_ms": [
+     3.0
+    ],
+    "edge_30_deg_7_ms": [
+     3.0
+    ],
+    "edge_8_deg_10_ms": [
+     2.875
+    ],
+    "edge_8_deg_7_ms": [
+     2.75
+    ]
+   },
+   "trial_surface_flips": {
+    "edge_16_deg_10_ms": 2,
+    "edge_16_deg_7_ms": 2,
+    "edge_30_deg_10_ms": 2,
+    "edge_30_deg_7_ms": 2,
+    "edge_8_deg_10_ms": 1,
+    "edge_8_deg_7_ms": 1
+   },
+   "trial_surface_values": {
+    "edge_16_deg_10_ms": [
+     "offroad",
+     "road"
+    ],
+    "edge_16_deg_7_ms": [
+     "offroad",
+     "road"
+    ],
+    "edge_30_deg_10_ms": [
+     "offroad",
+     "road"
+    ],
+    "edge_30_deg_7_ms": [
+     "offroad",
+     "road"
+    ],
+    "edge_8_deg_10_ms": [
+     "offroad",
+     "road"
+    ],
+    "edge_8_deg_7_ms": [
+     "offroad",
+     "road"
+    ]
+   },
+   "trials": [
+    "edge_8_deg_7_ms",
+    "edge_16_deg_7_ms",
+    "edge_30_deg_7_ms",
+    "edge_8_deg_10_ms",
+    "edge_16_deg_10_ms",
+    "edge_30_deg_10_ms",
+    "flush_road"
+   ],
+   "trials_finished": 7,
+   "where": {
+    "half_width": 11.0,
+    "node": 268,
+    "run_nodes": 12
+   }
+  },
+  "razorline_riot": {
+   "done": true,
+   "errors": [],
+   "ground": {
+    "absorbed": 0,
+    "changes": 16,
+    "class": "road",
+    "material": "asphalt",
+    "raw": 22,
+    "starts": {
+     "kerb": 4,
+     "metal": 0,
+     "offroad": 4,
+     "road": 6
+    }
+   },
+   "trial_offroad_stays_s": {
+    "edge_16_deg_10_ms": [
+     0.875
+    ],
+    "edge_16_deg_7_ms": [
+     1.25
+    ],
+    "edge_30_deg_10_ms": [
+     3.0
+    ],
+    "edge_30_deg_7_ms": [
+     3.0
+    ],
+    "edge_8_deg_10_ms": [
+     2.875
+    ],
+    "edge_8_deg_7_ms": [
+     2.75
+    ]
+   },
+   "trial_surface_flips": {
+    "edge_16_deg_10_ms": 2,
+    "edge_16_deg_7_ms": 2,
+    "edge_30_deg_10_ms": 2,
+    "edge_30_deg_7_ms": 2,
+    "edge_8_deg_10_ms": 1,
+    "edge_8_deg_7_ms": 1
+   },
+   "trial_surface_values": {
+    "edge_16_deg_10_ms": [
+     "offroad",
+     "road"
+    ],
+    "edge_16_deg_7_ms": [
+     "offroad",
+     "road"
+    ],
+    "edge_30_deg_10_ms": [
+     "offroad",
+     "road"
+    ],
+    "edge_30_deg_7_ms": [
+     "offroad",
+     "road"
+    ],
+    "edge_8_deg_10_ms": [
+     "offroad",
+     "road"
+    ],
+    "edge_8_deg_7_ms": [
+     "offroad",
+     "road"
+    ]
+   },
+   "trials": [
+    "edge_8_deg_7_ms",
+    "edge_16_deg_7_ms",
+    "edge_30_deg_7_ms",
+    "edge_8_deg_10_ms",
+    "edge_16_deg_10_ms",
+    "edge_30_deg_10_ms",
+    "flush_road"
+   ],
+   "trials_finished": 7,
+   "where": {
+    "half_width": 8.545,
+    "node": 18,
+    "run_nodes": 12
+   }
+  }
+ },
+ "engine": "Defold 1.14.1 debug, Bullet kart on the real track scene (collision probe), Radeon 890M",
+ "follow": {
+  "iron_chorus": {
+   "done": true,
+   "errors": [],
+   "ground": {
+    "absorbed": 1,
+    "changes": 11,
+    "class": "offroad",
+    "material": "ground",
+    "raw": 14,
+    "starts": {
+     "kerb": 5,
+     "metal": 0,
+     "offroad": 1,
+     "road": 6
+    }
+   },
+   "trial_offroad_stays_s": {
+    "follow_+0.00": [
+     3.0
+    ],
+    "follow_+0.10": [
+     3.0
+    ],
+    "follow_+0.25": [
+     3.0
+    ],
+    "follow_-0.10": [
+     3.0
+    ],
+    "follow_-0.25": [
+     2.125
+    ],
+    "follow_-0.50": []
+   },
+   "trial_surface_flips": {
+    "follow_+0.00": 2,
+    "follow_+0.10": 1,
+    "follow_+0.25": 1,
+    "follow_-0.10": 2,
+    "follow_-0.25": 1,
+    "follow_-0.50": 0
+   },
+   "trial_surface_values": {
+    "follow_+0.00": [
+     "offroad",
+     "road"
+    ],
+    "follow_+0.10": [
+     "offroad",
+     "road"
+    ],
+    "follow_+0.25": [
+     "offroad",
+     "road"
+    ],
+    "follow_-0.10": [
+     "offroad",
+     "road"
+    ],
+    "follow_-0.25": [
+     "offroad",
+     "road"
+    ],
+    "follow_-0.50": [
+     "road"
+    ]
+   },
+   "trials": [
+    "follow_-0.50",
+    "follow_-0.25",
+    "follow_-0.10",
+    "follow_+0.00",
+    "follow_+0.10",
+    "follow_+0.25",
+    "flush_road"
+   ],
+   "trials_finished": 7,
+   "where": {
+    "half_width": 8.835,
+    "node": 12,
+    "run_nodes": 12
+   }
+  },
+  "razorline_riot": {
+   "done": true,
+   "errors": [],
+   "ground": {
+    "absorbed": 0,
+    "changes": 11,
+    "class": "offroad",
+    "material": "ground",
+    "raw": 12,
+    "starts": {
+     "kerb": 4,
+     "metal": 0,
+     "offroad": 1,
+     "road": 6
+    }
+   },
+   "trial_offroad_stays_s": {
+    "follow_+0.00": [
+     3.0
+    ],
+    "follow_+0.10": [
+     3.0
+    ],
+    "follow_+0.25": [
+     3.0
+    ],
+    "follow_-0.10": [
+     3.0
+    ],
+    "follow_-0.25": [
+     1.5
+    ],
+    "follow_-0.50": []
+   },
+   "trial_surface_flips": {
+    "follow_+0.00": 2,
+    "follow_+0.10": 1,
+    "follow_+0.25": 1,
+    "follow_-0.10": 2,
+    "follow_-0.25": 1,
+    "follow_-0.50": 0
+   },
+   "trial_surface_values": {
+    "follow_+0.00": [
+     "offroad",
+     "road"
+    ],
+    "follow_+0.10": [
+     "offroad",
+     "road"
+    ],
+    "follow_+0.25": [
+     "offroad",
+     "road"
+    ],
+    "follow_-0.10": [
+     "offroad",
+     "road"
+    ],
+    "follow_-0.25": [
+     "offroad",
+     "road"
+    ],
+    "follow_-0.50": [
+     "road"
+    ]
+   },
+   "trials": [
+    "follow_-0.50",
+    "follow_-0.25",
+    "follow_-0.10",
+    "follow_+0.00",
+    "follow_+0.10",
+    "follow_+0.25",
+    "flush_road"
+   ],
+   "trials_finished": 7,
+   "where": {
+    "half_width": 8.545,
+    "node": 18,
+    "run_nodes": 12
+   }
+  }
+ },
+ "graze": {
+  "iron_chorus": {
+   "done": true,
+   "errors": [],
+   "ground": {
+    "absorbed": 0,
+    "changes": 16,
+    "class": "road",
+    "material": "asphalt",
+    "raw": 22,
+    "starts": {
+     "kerb": 4,
+     "metal": 0,
+     "offroad": 4,
+     "road": 5
+    }
+   },
+   "trial_offroad_stays_s": {
+    "graze_4_deg_steer_+0.2": [
+     2.125
+    ],
+    "graze_4_deg_steer_+0.4": [
+     2.25
+    ],
+    "graze_4_deg_steer_-0.2": [],
+    "graze_4_deg_steer_-0.4": [
+     0.625
+    ],
+    "graze_8_deg_steer_+0.2": [
+     1.5
+    ],
+    "graze_8_deg_steer_+0.4": [
+     1.375
+    ],
+    "graze_8_deg_steer_-0.2": [],
+    "graze_8_deg_steer_-0.4": [
+     0.5
+    ]
+   },
+   "trial_surface_flips": {
+    "graze_4_deg_steer_+0.2": 1,
+    "graze_4_deg_steer_+0.4": 1,
+    "graze_4_deg_steer_-0.2": 0,
+    "graze_4_deg_steer_-0.4": 1,
+    "graze_8_deg_steer_+0.2": 2,
+    "graze_8_deg_steer_+0.4": 2,
+    "graze_8_deg_steer_-0.2": 0,
+    "graze_8_deg_steer_-0.4": 1
+   },
+   "trial_surface_values": {
+    "graze_4_deg_steer_+0.2": [
+     "offroad",
+     "road"
+    ],
+    "graze_4_deg_steer_+0.4": [
+     "offroad",
+     "road"
+    ],
+    "graze_4_deg_steer_-0.2": [
+     "road"
+    ],
+    "graze_4_deg_steer_-0.4": [
+     "offroad",
+     "road"
+    ],
+    "graze_8_deg_steer_+0.2": [
+     "offroad",
+     "road"
+    ],
+    "graze_8_deg_steer_+0.4": [
+     "offroad",
+     "road"
+    ],
+    "graze_8_deg_steer_-0.2": [
+     "road"
+    ],
+    "graze_8_deg_steer_-0.4": [
+     "offroad",
+     "road"
+    ]
+   },
+   "trials": [
+    "graze_4_deg_steer_+0.2",
+    "graze_8_deg_steer_+0.2",
+    "graze_4_deg_steer_-0.2",
+    "graze_8_deg_steer_-0.2",
+    "graze_4_deg_steer_+0.4",
+    "graze_8_deg_steer_+0.4",
+    "graze_4_deg_steer_-0.4",
+    "graze_8_deg_steer_-0.4",
+    "flush_road"
+   ],
+   "trials_finished": 9,
+   "where": {
+    "half_width": 8.835,
+    "node": 12,
+    "run_nodes": 12
+   }
+  },
+  "razorline_riot": {
+   "done": true,
+   "errors": [],
+   "ground": {
+    "absorbed": 0,
+    "changes": 12,
+    "class": "road",
+    "material": "ground",
+    "raw": 16,
+    "starts": {
+     "kerb": 4,
+     "metal": 0,
+     "offroad": 2,
+     "road": 5
+    }
+   },
+   "trial_offroad_stays_s": {
+    "graze_4_deg_steer_+0.2": [
+     2.125
+    ],
+    "graze_4_deg_steer_+0.4": [
+     2.25
+    ],
+    "graze_4_deg_steer_-0.2": [],
+    "graze_4_deg_steer_-0.4": [],
+    "graze_8_deg_steer_+0.2": [
+     1.5
+    ],
+    "graze_8_deg_steer_+0.4": [
+     1.375
+    ],
+    "graze_8_deg_steer_-0.2": [],
+    "graze_8_deg_steer_-0.4": []
+   },
+   "trial_surface_flips": {
+    "graze_4_deg_steer_+0.2": 1,
+    "graze_4_deg_steer_+0.4": 1,
+    "graze_4_deg_steer_-0.2": 0,
+    "graze_4_deg_steer_-0.4": 0,
+    "graze_8_deg_steer_+0.2": 2,
+    "graze_8_deg_steer_+0.4": 2,
+    "graze_8_deg_steer_-0.2": 0,
+    "graze_8_deg_steer_-0.4": 0
+   },
+   "trial_surface_values": {
+    "graze_4_deg_steer_+0.2": [
+     "offroad",
+     "road"
+    ],
+    "graze_4_deg_steer_+0.4": [
+     "offroad",
+     "road"
+    ],
+    "graze_4_deg_steer_-0.2": [
+     "road"
+    ],
+    "graze_4_deg_steer_-0.4": [
+     "road"
+    ],
+    "graze_8_deg_steer_+0.2": [
+     "offroad",
+     "road"
+    ],
+    "graze_8_deg_steer_+0.4": [
+     "offroad",
+     "road"
+    ],
+    "graze_8_deg_steer_-0.2": [
+     "road"
+    ],
+    "graze_8_deg_steer_-0.4": [
+     "road"
+    ]
+   },
+   "trials": [
+    "graze_4_deg_steer_+0.2",
+    "graze_8_deg_steer_+0.2",
+    "graze_4_deg_steer_-0.2",
+    "graze_8_deg_steer_-0.2",
+    "graze_4_deg_steer_+0.4",
+    "graze_8_deg_steer_+0.4",
+    "graze_4_deg_steer_-0.4",
+    "graze_8_deg_steer_-0.4",
+    "flush_road"
+   ],
+   "trials_finished": 9,
+   "where": {
+    "half_width": 8.545,
+    "node": 18,
+    "run_nodes": 12
+   }
+  }
+ },
+ "note": "cross: 6 trials per track over the road edge onto the ground + a flush trial; graze: 8 shallow-angle/counter-steer trials + flush; follow: the game pilot on 6 lanes along the road edge + flush. absorbed = changes the sound did not follow because they were gone before DWELL. trial_offroad_stays_s = how long each stay off the road lasted (8 Hz samples). Re-recorded after the kerb became its own sound class (starts also count surface_kerb).",
+ "tool": "tools/audio_pipeline/surface_trials.py run --kind cross|graze|follow"
+}

@@ -18,16 +18,16 @@ def main():
         print('AUDIO ACQUIRE PASS: pinned source bytes; no originals overwritten')
     elif action=='process':
         from audio_pipeline.dsp import render
-        from audio_pipeline import bell, skid
+        from audio_pipeline import approved, bell, skid
         recipes=json.loads((ROOT/'assets/audio/recipes.json').read_text());manifest={}
-        # `--only <part of an output path>` renders just those recipes and keeps the manifest entries of the others (a new sound without re-rendering the whole bank)
-        only=sys.argv[sys.argv.index('--only')+1] if '--only' in sys.argv else None
-        if only:manifest=json.loads((ROOT/'assets/audio/processed/manifest.json').read_text());recipes=[r for r in recipes if only in r['output']]
+        # `--only <part of an output path>[,<part>...]` renders just those recipes and keeps the manifest entries of the others (a new sound without re-rendering the whole bank)
+        only=sys.argv[sys.argv.index('--only')+1].split(',') if '--only' in sys.argv else None
+        if only:manifest=json.loads((ROOT/'assets/audio/processed/manifest.json').read_text());recipes=[r for r in recipes if any(o in r['output'] for o in only)]
         # Source/license checks happen before any processing write.
         errors=[e for e in content.check() if 'missing processed' not in e and 'stale' not in e]
         if errors:raise ValueError('; '.join(errors))
         for recipe in recipes:
-            info={'bell':bell.render,'skid':skid.render}.get(recipe.get('synth'),render)(recipe,ROOT);info['recipe_sha256']=hashlib.sha256(json.dumps(recipe,sort_keys=True).encode()).hexdigest();info['processor_sha256']=content.processor_hash();info['sha256']=hashlib.sha256((ROOT/recipe['output']).read_bytes()).hexdigest();manifest[recipe['output']]=info
+            info={'bell':bell.render,'skid':skid.render,'approved':approved.render}.get(recipe.get('synth'),render)(recipe,ROOT);info['recipe_sha256']=hashlib.sha256(json.dumps(recipe,sort_keys=True).encode()).hexdigest();info['processor_sha256']=content.processor_hash();info['sha256']=hashlib.sha256((ROOT/recipe['output']).read_bytes()).hexdigest();manifest[recipe['output']]=info
         (ROOT/'assets/audio/processed/manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
         from audio_pipeline import vorbis
         if (ROOT/vorbis.MANIFEST).exists():vorbis.process(ROOT)

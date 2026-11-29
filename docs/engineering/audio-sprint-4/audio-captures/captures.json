@@ -1,0 +1,1086 @@
+{
+ "schema": "rr-audio-captures/1",
+ "package": "S4-38",
+ "sink": "s438_test",
+ "route_captures": [
+  {
+   "directory": "access_pulse",
+   "mode": "access",
+   "track": "iron_chorus",
+   "exit": 0,
+   "finished": true,
+   "route": {
+    "backend": "pulse",
+    "sink": "s438_test",
+    "stream": {
+     "application": "dmengine",
+     "media_name": "Playback Stream",
+     "sample_spec": "float32le 2ch 48000Hz",
+     "buffer_latency": "0 usec",
+     "sink_latency": "0 usec",
+     "resample_method": "PipeWire",
+     "driver": "PipeWire",
+     "mute": "no",
+     "volume": "front-left: 65536 / 100% / 0.00 dB,   front-right: 65536 / 100% / 0.00 dB",
+     "sink": {
+      "mute": "no",
+      "volume": "front-left: 65536 / 100% / 0.00 dB,   front-right: 65536 / 100% / 0.00 dB",
+      "state": "RUNNING"
+     }
+    },
+    "guard": {
+     "default_sink_before": "alsa_output.pci-0000_c2_00.6.HiFi__Speaker__sink",
+     "default_sink_after": "alsa_output.pci-0000_c2_00.6.HiFi__Speaker__sink",
+     "default_unchanged": true,
+     "streams_before": 0,
+     "streams_moved": {},
+     "streams_unmoved": true,
+     "sink_removed": true,
+     "sinks_before": [
+      "alsa_output.pci-0000_c2_00.6.HiFi__Speaker__sink"
+     ],
+     "sinks_after": [
+      "alsa_output.pci-0000_c2_00.6.HiFi__Speaker__sink"
+     ],
+     "ok": true
+    }
+   },
+   "recording": {
+    "seconds": 136.9,
+    "rate": 48000,
+    "sound_seconds": 123.5,
+    "silent": false,
+    "loudness_lufs": -38.5,
+    "sample_peak_dbfs": -12.0,
+    "true_peak_dbtp": -12.0,
+    "clipped_samples": 0,
+    "blocks_30s_lufs": [
+     -38.5,
+     -38.8,
+     -38.1,
+     -38.5,
+     -38.5
+    ],
+    "balance_l_minus_r_db": 1.97,
+    "mono_fold_down_loss_lu": -0.17,
+    "band_share_pct": {
+     "below_150_hz": 33.1,
+     "150_hz_to_5_khz": 66.9,
+     "above_5_khz": 0.0
+    },
+    "holes": {
+     "count": 0,
+     "longest_ms": 0.0,
+     "first": []
+    }
+   },
+   "checks": {
+    "stream_seen": true,
+    "stream_not_muted": true,
+    "sink_not_muted": true,
+    "recording_not_silent": true,
+    "no_holes": true,
+    "no_clipping": true,
+    "guard_ok": true,
+    "default_sink_unchanged": true,
+    "owner_streams_unmoved": true,
+    "sink_removed": true,
+    "engine_exit_ok": true,
+    "scenario_finished": true
+   },
+   "not_recorded": [],
+   "verdict": "PASS",
+   "output_wav_sha256": "1e196fa54cbe8a45967e3a84ee05ac4cbc037932d05dc80a92ec7abd2305d540",
+   "started_utc": "2026-11-28T12:41:29Z",
+   "backend": "pulse"
+  },
+  {
+   "directory": "field_pulse",
+   "mode": "musicfield",
+   "track": "iron_chorus",
+   "exit": null,
+   "finished": true,
+   "route": {
+    "backend": "pulse",
+    "sink": "s438_test",
+    "stream": {
+     "application": "dmengine",
+     "media_name": "Playback Stream",
+     "sample_spec": "float32le 2ch 48000Hz",
+     "buffer_latency": "0 usec",
+     "sink_latency": "0 usec",
+     "resample_method": "PipeWire",
+     "driver": "PipeWire"
+    },
+    "guard": {
+     "default_sink_before": "alsa_output.pci-0000_c2_00.6.HiFi__Speaker__sink",
+     "default_sink_after": "alsa_output.pci-0000_c2_00.6.HiFi__Speaker__sink",
+     "default_unchanged": true,
+     "streams_before": 1,
+     "streams_moved": {},
+     "streams_unmoved": true,
+     "sink_removed": true,
+     "sinks_before": [
+      "alsa_output.pci-0000_c2_00.6.HiFi__Speaker__sink"
+     ],
+     "sinks_after": [
+      "alsa_output.pci-0000_c2_00.6.HiFi__Speaker__sink"
+     ],
+     "ok": true
+    }
+   },
+   "recording": {
+    "seconds": 540.5,
+    "rate": 48000,
+    "sound_seconds": 537.2,
+    "silent": false,
+    "loudness_lufs": -21.4,
+    "sample_peak_dbfs": -5.73,
+    "true_peak_dbtp": -5.73,
+    "clipped_samples": 0,
+    "blocks_30s_lufs": [
+     -23.7,
+     -22.7,
+     -21.8,
+     -22.1,
+     -22.2,
+     -22.6,
+     -22.8,
+     -21.8,
+     -21.5,
+     -21.6,
+     -21.4,
+     -22.0,
+     -21.5,
+     -21.1,
+     -21.7,
+     -19.1,
+     -18.9,
+     -19.5
+    ],
+    "balance_l_minus_r_db": 1.47,
+    "mono_fold_down_loss_lu": -0.4,
+    "band_share_pct": {
+     "below_150_hz": 48.0,
+     "150_hz_to_5_khz": 49.6,
+     "above_5_khz": 2.3
+    },
+    "holes": {
+     "count": 0,
+     "longest_ms": 0.0,
+     "first": []
+    }
+   },
+   "checks": {
+    "stream_seen": true,
+    "stream_not_muted": null,
+    "sink_not_muted": null,
+    "recording_not_silent": true,
+    "no_holes": true,
+    "no_clipping": true,
+    "guard_ok": true,
+    "default_sink_unchanged": true,
+    "owner_streams_unmoved": true,
+    "sink_removed": true,
+    "engine_exit_ok": true,
+    "scenario_finished": true
+   },
+   "not_recorded": [
+    "sink_not_muted",
+    "stream_not_muted"
+   ],
+   "verdict": "PASS",
+   "output_wav_sha256": "7642800181dda751bd72835a89576952784060d2934108dcba4c62829206930c",
+   "started_utc": "2026-11-28T12:13:59Z",
+   "backend": "pulse"
+  },
+  {
+   "directory": "race_pulse",
+   "mode": "racemusic",
+   "track": "iron_chorus",
+   "exit": 0,
+   "finished": true,
+   "route": {
+    "backend": "pulse",
+    "sink": "s438_test",
+    "stream": {
+     "application": "dmengine",
+     "media_name": "Playback Stream",
+     "sample_spec": "float32le 2ch 48000Hz",
+     "buffer_latency": "0 usec",
+     "sink_latency": "0 usec",
+     "resample_method": "PipeWire",
+     "driver": "PipeWire",
+     "mute": "no",
+     "volume": "front-left: 65536 / 100% / 0.00 dB,   front-right: 65536 / 100% / 0.00 dB",
+     "sink": {
+      "mute": "no",
+      "volume": "front-left: 65536 / 100% / 0.00 dB,   front-right: 65536 / 100% / 0.00 dB",
+      "state": "RUNNING"
+     }
+    },
+    "guard": {
+     "default_sink_before": "alsa_output.pci-0000_c2_00.6.HiFi__Speaker__sink",
+     "default_sink_after": "alsa_output.pci-0000_c2_00.6.HiFi__Speaker__sink",
+     "default_unchanged": true,
+     "streams_before": 1,
+     "streams_moved": {},
+     "streams_unmoved": true,
+     "sink_removed": true,
+     "sinks_before": [
+      "alsa_output.pci-0000_c2_00.6.HiFi__Speaker__sink"
+     ],
+     "sinks_after": [
+      "alsa_output.pci-0000_c2_00.6.HiFi__Speaker__sink"
+     ],
+     "ok": true
+    }
+   },
+   "recording": {
+    "seconds": 264.9,
+    "rate": 48000,
+    "sound_seconds": 258.9,
+    "silent": false,
+    "loudness_lufs": -24.5,
+    "sample_peak_dbfs": -8.3,
+    "true_peak_dbtp": -8.29,
+    "clipped_samples": 0,
+    "blocks_30s_lufs": [
+     -24.8,
+     -24.1,
+     -24.2,
+     -24.1,
+     -24.6,
+     -24.1,
+     -24.2,
+     -24.4,
+     -27.0
+    ],
+    "balance_l_minus_r_db": 0.04,
+    "mono_fold_down_loss_lu": -0.0,
+    "band_share_pct": {
+     "below_150_hz": 61.4,
+     "150_hz_to_5_khz": 35.1,
+     "above_5_khz": 3.5
+    },
+    "holes": {
+     "count": 0,
+     "longest_ms": 0.0,
+     "first": []
+    }
+   },
+   "checks": {
+    "stream_seen": true,
+    "stream_not_muted": true,
+    "sink_not_muted": true,
+    "recording_not_silent": true,
+    "no_holes": true,
+    "no_clipping": true,
+    "guard_ok": true,
+    "default_sink_unchanged": true,
+    "owner_streams_unmoved": true,
+    "sink_removed": true,
+    "engine_exit_ok": true,
+    "scenario_finished": true
+   },
+   "not_recorded": [],
+   "verdict": "PASS",
+   "output_wav_sha256": "36dc4af2d8c5d3411f0f380cff905be6b2d487a3e29da510ff31d2653a168a22",
+   "started_utc": "2026-11-28T12:32:03Z",
+   "backend": "pulse"
+  }
+ ],
+ "pipewire_backend_captures": [
+  {
+   "directory": "route_access_pipewire",
+   "mode": "access",
+   "track": "iron_chorus",
+   "exit": 0,
+   "finished": true,
+   "route": {
+    "backend": "pipewire",
+    "sink": "s438_test",
+    "stream": {
+     "application": null,
+     "media_name": "Playback Stream",
+     "sample_spec": "float32le 2ch 48000Hz",
+     "buffer_latency": "0 usec",
+     "sink_latency": "0 usec",
+     "resample_method": "PipeWire",
+     "driver": "PipeWire"
+    },
+    "guard": {
+     "default_sink_before": "alsa_output.pci-0000_c2_00.6.HiFi__Speaker__sink",
+     "default_sink_after": "alsa_output.pci-0000_c2_00.6.HiFi__Speaker__sink",
+     "default_unchanged": true,
+     "streams_before": 2,
+     "streams_moved": {},
+     "streams_unmoved": true,
+     "sink_removed": true,
+     "sinks_before": [
+      "alsa_output.pci-0000_c2_00.6.HiFi__Speaker__sink"
+     ],
+     "sinks_after": [
+      "alsa_output.pci-0000_c2_00.6.HiFi__Speaker__sink"
+     ],
+     "ok": true
+    }
+   },
+   "recording": {
+    "seconds": 137.7,
+    "rate": 48000,
+    "sound_seconds": 0.0,
+    "silent": true,
+    "loudness_lufs": -120.7,
+    "sample_peak_dbfs": -200.0,
+    "true_peak_dbtp": -200.0,
+    "clipped_samples": 0,
+    "blocks_30s_lufs": [
+     -120.7,
+     -120.7,
+     -120.7,
+     -120.7,
+     -120.7
+    ],
+    "balance_l_minus_r_db": 0.0,
+    "mono_fold_down_loss_lu": 3.01,
+    "band_share_pct": {
+     "below_150_hz": 0.0,
+     "150_hz_to_5_khz": 0.0,
+     "above_5_khz": 0.0
+    },
+    "holes": {
+     "count": 0,
+     "longest_ms": 0.0,
+     "first": []
+    }
+   },
+   "checks": {
+    "stream_seen": true,
+    "stream_not_muted": null,
+    "sink_not_muted": null,
+    "recording_not_silent": false,
+    "no_holes": true,
+    "no_clipping": true,
+    "guard_ok": true,
+    "default_sink_unchanged": true,
+    "owner_streams_unmoved": true,
+    "sink_removed": true,
+    "engine_exit_ok": true,
+    "scenario_finished": true
+   },
+   "not_recorded": [
+    "sink_not_muted",
+    "stream_not_muted"
+   ],
+   "verdict": "FAIL",
+   "output_wav_sha256": "7d09a2095c9302ae003eb0caa0cb1af10691ad5334eced5696cb7ef5c3c77a4b",
+   "started_utc": "2026-11-28T12:05:58Z",
+   "backend": "pipewire"
+  },
+  {
+   "directory": "route_access_pipewire2",
+   "mode": "access",
+   "track": "iron_chorus",
+   "exit": 0,
+   "finished": true,
+   "route": {
+    "backend": "pipewire",
+    "sink": "s438_test",
+    "stream": {
+     "application": null,
+     "media_name": "Playback Stream",
+     "sample_spec": "float32le 2ch 48000Hz",
+     "buffer_latency": "0 usec",
+     "sink_latency": "0 usec",
+     "resample_method": "PipeWire",
+     "driver": "PipeWire"
+    },
+    "guard": {
+     "default_sink_before": "alsa_output.pci-0000_c2_00.6.HiFi__Speaker__sink",
+     "default_sink_after": "alsa_output.pci-0000_c2_00.6.HiFi__Speaker__sink",
+     "default_unchanged": true,
+     "streams_before": 1,
+     "streams_moved": {},
+     "streams_unmoved": true,
+     "sink_removed": true,
+     "sinks_before": [
+      "alsa_output.pci-0000_c2_00.6.HiFi__Speaker__sink"
+     ],
+     "sinks_after": [
+      "alsa_output.pci-0000_c2_00.6.HiFi__Speaker__sink"
+     ],
+     "ok": true
+    }
+   },
+   "recording": {
+    "seconds": 136.9,
+    "rate": 48000,
+    "sound_seconds": 0.0,
+    "silent": true,
+    "loudness_lufs": -120.7,
+    "sample_peak_dbfs": -200.0,
+    "true_peak_dbtp": -200.0,
+    "clipped_samples": 0,
+    "blocks_30s_lufs": [
+     -120.7,
+     -120.7,
+     -120.7,
+     -120.7,
+     -120.7
+    ],
+    "balance_l_minus_r_db": 0.0,
+    "mono_fold_down_loss_lu": 3.01,
+    "band_share_pct": {
+     "below_150_hz": 0.0,
+     "150_hz_to_5_khz": 0.0,
+     "above_5_khz": 0.0
+    },
+    "holes": {
+     "count": 0,
+     "longest_ms": 0.0,
+     "first": []
+    }
+   },
+   "checks": {
+    "stream_seen": true,
+    "stream_not_muted": null,
+    "sink_not_muted": null,
+    "recording_not_silent": false,
+    "no_holes": true,
+    "no_clipping": true,
+    "guard_ok": true,
+    "default_sink_unchanged": true,
+    "owner_streams_unmoved": true,
+    "sink_removed": true,
+    "engine_exit_ok": true,
+    "scenario_finished": true
+   },
+   "not_recorded": [
+    "sink_not_muted",
+    "stream_not_muted"
+   ],
+   "verdict": "FAIL",
+   "output_wav_sha256": "dc04293df53e99204b1eb90f90453a6f4c9b579311721ed8b245a77ed904301c",
+   "started_utc": "2026-11-28T12:09:41Z",
+   "backend": "pipewire"
+  }
+ ],
+ "finding_f01_pipewire_backend": {
+  "media.name": "Playback Stream",
+  "media.role": "Game",
+  "application.name": null,
+  "target.object": "s438_test",
+  "state": "running",
+  "props_mute": true
+ },
+ "access_vs_wave_fixture": {
+  "keys_compared": 62,
+  "max_abs_difference_db": 0.33,
+  "largest_differences": [
+   [
+    "dynamics.cue_levels_dbfs.dyn_strong",
+    0.33
+   ],
+   [
+    "dynamics.cue_levels_dbfs.engine_100",
+    0.26
+   ],
+   [
+    "dynamics.strong_vs_untouched_db",
+    0.2
+   ],
+   [
+    "dynamics.loudest_ice_by_phase.all_on",
+    0.17
+   ],
+   [
+    "dynamics.loudest_ice_by_phase.width_narrow",
+    0.15
+   ]
+  ],
+  "all_ok": true
+ },
+ "twin_field": {
+  "route": "field_pulse",
+  "wave": "field_wave",
+  "route_measure": {
+   "seconds": 540.5,
+   "rate": 48000,
+   "sound_seconds": 537.2,
+   "silent": false,
+   "loudness_lufs": -21.4,
+   "sample_peak_dbfs": -5.73,
+   "true_peak_dbtp": -5.73,
+   "clipped_samples": 0,
+   "blocks_30s_lufs": [
+    -23.7,
+    -22.7,
+    -21.8,
+    -22.1,
+    -22.2,
+    -22.6,
+    -22.8,
+    -21.8,
+    -21.5,
+    -21.6,
+    -21.4,
+    -22.0,
+    -21.5,
+    -21.1,
+    -21.7,
+    -19.1,
+    -18.9,
+    -19.5
+   ],
+   "balance_l_minus_r_db": 1.47,
+   "mono_fold_down_loss_lu": -0.4,
+   "band_share_pct": {
+    "below_150_hz": 48.0,
+    "150_hz_to_5_khz": 49.6,
+    "above_5_khz": 2.3
+   },
+   "holes": {
+    "count": 0,
+    "longest_ms": 0.0,
+    "first": []
+   }
+  },
+  "wave_measure": {
+   "seconds": 540.5,
+   "rate": 48000,
+   "sound_seconds": 538.0,
+   "silent": false,
+   "loudness_lufs": -21.4,
+   "sample_peak_dbfs": -5.63,
+   "true_peak_dbtp": -5.62,
+   "clipped_samples": 0,
+   "blocks_30s_lufs": [
+    -23.5,
+    -22.7,
+    -21.8,
+    -22.1,
+    -22.2,
+    -22.6,
+    -22.8,
+    -21.8,
+    -21.5,
+    -21.6,
+    -21.3,
+    -22.1,
+    -21.6,
+    -21.1,
+    -21.6,
+    -19.0,
+    -18.9,
+    -19.7
+   ],
+   "balance_l_minus_r_db": 1.47,
+   "mono_fold_down_loss_lu": -0.4,
+   "band_share_pct": {
+    "below_150_hz": 48.1,
+    "150_hz_to_5_khz": 49.5,
+    "above_5_khz": 2.4
+   },
+   "holes": {
+    "count": 0,
+    "longest_ms": 0.0,
+    "first": []
+   }
+  },
+  "delta": {
+   "loudness_lu": 0.0,
+   "true_peak_db": -0.11,
+   "mono_loss_lu": 0.0,
+   "balance_db": 0.0,
+   "band_share_pct_points": {
+    "below_150_hz": -0.1,
+    "150_hz_to_5_khz": 0.1,
+    "above_5_khz": -0.1
+   },
+   "block_loudness_deltas_lu": [
+    -0.2,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    -0.1,
+    0.1,
+    0.1,
+    0.0,
+    -0.1,
+    -0.1,
+    0.0,
+    0.2
+   ],
+   "max_block_delta_lu": 0.2
+  },
+  "checks": {
+   "loudness_within_1_lu": true,
+   "true_peak_within_3_db": true,
+   "bands_within_5_points": true,
+   "mono_loss_within_1_lu": true
+  },
+  "verdict": "PASS"
+ },
+ "probes": {
+  "sine_through_the_sink": {
+   "verdict": "PASS",
+   "recording": {
+    "seconds": 3.07,
+    "rate": 48000,
+    "peak_left_dbfs": -20.0,
+    "peak_right_dbfs": -78.3,
+    "sound_seconds": 2.13,
+    "silent": false
+   },
+   "node": {
+    "id": 99,
+    "state": "suspended",
+    "driver": true,
+    "priority_session": 1,
+    "priority_driver": 1,
+    "media_class": "Audio/Sink",
+    "clock_name": null,
+    "quantum": 8192
+   },
+   "guard_ok": true
+  }
+ },
+ "mix_check": {
+  "field_pulse": {
+   "seconds": 540.5,
+   "peaks": {
+    "sample_peak_dbfs": -5.73,
+    "true_peak_dbtp": -5.73,
+    "clipped_samples": 0,
+    "mean_lufs": -21.4,
+    "crest_db": 15.5
+   },
+   "jumps": {
+    "rises_over_6": 2,
+    "falls_over_6": 1,
+    "rises_over_9": 0,
+    "falls_over_9": 1,
+    "max_rise_lu": 6.9,
+    "max_fall_lu": -17.7,
+    "largest": [
+     {
+      "t": 1.2,
+      "delta_lu": -17.7,
+      "to_lufs": -63.7
+     },
+     {
+      "t": 3.9,
+      "delta_lu": 6.9,
+      "to_lufs": -25.6
+     },
+     {
+      "t": 50.3,
+      "delta_lu": 5.9,
+      "to_lufs": -21.0
+     },
+     {
+      "t": 15.4,
+      "delta_lu": 5.8,
+      "to_lufs": -21.3
+     },
+     {
+      "t": 488.2,
+      "delta_lu": -5.2,
+      "to_lufs": -24.0
+     },
+     {
+      "t": 197.1,
+      "delta_lu": 4.8,
+      "to_lufs": -23.4
+     },
+     {
+      "t": 162.1,
+      "delta_lu": 4.7,
+      "to_lufs": -19.6
+     },
+     {
+      "t": 188.3,
+      "delta_lu": 4.2,
+      "to_lufs": -22.4
+     },
+     {
+      "t": 526.0,
+      "delta_lu": -4.1,
+      "to_lufs": -20.4
+     },
+     {
+      "t": 342.3,
+      "delta_lu": -4.1,
+      "to_lufs": -24.0
+     },
+     {
+      "t": 185.7,
+      "delta_lu": -4.0,
+      "to_lufs": -25.6
+     },
+     {
+      "t": 101.6,
+      "delta_lu": 4.0,
+      "to_lufs": -21.6
+     }
+    ]
+   },
+   "mono": {
+    "fold_down_loss_lu": -0.4,
+    "mean_correlation": 0.793,
+    "share_negative_pct": 0.0,
+    "min_correlation": 0.39
+   },
+   "fatigue": {
+    "blocks_30s_lufs": [
+     -23.7,
+     -22.7,
+     -21.8,
+     -22.1,
+     -22.2,
+     -22.6,
+     -22.8,
+     -21.8,
+     -21.5,
+     -21.6,
+     -21.4,
+     -22.0,
+     -21.5,
+     -21.1,
+     -21.7,
+     -19.1,
+     -18.9,
+     -19.5
+    ],
+    "slope_db_per_min": 0.39,
+    "lra_lu": 5.0,
+    "share_within_3db_of_max_pct": 13.0,
+    "short_term_max_lufs": -17.0
+   },
+   "duck": {
+    "requests": 105,
+    "requests_median_gap_s": 1.62,
+    "samples": 1068,
+    "dips_per_min": 2.9,
+    "share_under_1db_pct": 33.4,
+    "mean_db": -0.55,
+    "min_db": -3.0
+   }
+  },
+  "field_wave": {
+   "seconds": 540.5,
+   "peaks": {
+    "sample_peak_dbfs": -5.63,
+    "true_peak_dbtp": -5.62,
+    "clipped_samples": 0,
+    "mean_lufs": -21.4,
+    "crest_db": 15.6
+   },
+   "jumps": {
+    "rises_over_6": 1,
+    "falls_over_6": 0,
+    "rises_over_9": 0,
+    "falls_over_9": 0,
+    "max_rise_lu": 6.3,
+    "max_fall_lu": -5.7,
+    "largest": [
+     {
+      "t": 3.1,
+      "delta_lu": 6.3,
+      "to_lufs": -26.1
+     },
+     {
+      "t": 49.5,
+      "delta_lu": 5.9,
+      "to_lufs": -21.1
+     },
+     {
+      "t": 14.6,
+      "delta_lu": 5.7,
+      "to_lufs": -21.4
+     },
+     {
+      "t": 487.4,
+      "delta_lu": -5.7,
+      "to_lufs": -24.0
+     },
+     {
+      "t": 161.3,
+      "delta_lu": 4.9,
+      "to_lufs": -19.6
+     },
+     {
+      "t": 196.2,
+      "delta_lu": 4.4,
+      "to_lufs": -22.0
+     },
+     {
+      "t": 525.2,
+      "delta_lu": -4.2,
+      "to_lufs": -20.5
+     },
+     {
+      "t": 450.5,
+      "delta_lu": 4.2,
+      "to_lufs": -19.1
+     },
+     {
+      "t": 187.5,
+      "delta_lu": 4.2,
+      "to_lufs": -22.8
+     },
+     {
+      "t": 184.9,
+      "delta_lu": -4.1,
+      "to_lufs": -25.5
+     },
+     {
+      "t": 474.2,
+      "delta_lu": -4.1,
+      "to_lufs": -20.1
+     },
+     {
+      "t": 100.8,
+      "delta_lu": 4.0,
+      "to_lufs": -21.7
+     }
+    ]
+   },
+   "mono": {
+    "fold_down_loss_lu": -0.4,
+    "mean_correlation": 0.792,
+    "share_negative_pct": 0.0,
+    "min_correlation": 0.3
+   },
+   "fatigue": {
+    "blocks_30s_lufs": [
+     -23.5,
+     -22.7,
+     -21.8,
+     -22.1,
+     -22.2,
+     -22.6,
+     -22.8,
+     -21.8,
+     -21.5,
+     -21.6,
+     -21.3,
+     -22.1,
+     -21.6,
+     -21.1,
+     -21.6,
+     -19.0,
+     -18.9,
+     -19.7
+    ],
+    "slope_db_per_min": 0.38,
+    "lra_lu": 4.9,
+    "share_within_3db_of_max_pct": 13.1,
+    "short_term_max_lufs": -17.0
+   },
+   "duck": {
+    "requests": 105,
+    "requests_median_gap_s": 1.62,
+    "samples": 1066,
+    "dips_per_min": 2.9,
+    "share_under_1db_pct": 33.7,
+    "mean_db": -0.55,
+    "min_db": -2.92
+   }
+  },
+  "race_pulse": {
+   "seconds": 264.9,
+   "peaks": {
+    "sample_peak_dbfs": -8.3,
+    "true_peak_dbtp": -8.29,
+    "clipped_samples": 0,
+    "mean_lufs": -24.5,
+    "crest_db": 15.7
+   },
+   "jumps": {
+    "rises_over_6": 7,
+    "falls_over_6": 1,
+    "rises_over_9": 5,
+    "falls_over_9": 1,
+    "max_rise_lu": 12.4,
+    "max_fall_lu": -17.7,
+    "largest": [
+     {
+      "t": 1.2,
+      "delta_lu": -17.7,
+      "to_lufs": -63.7
+     },
+     {
+      "t": 6.1,
+      "delta_lu": 12.4,
+      "to_lufs": -23.7
+     },
+     {
+      "t": 4.0,
+      "delta_lu": 6.6,
+      "to_lufs": -30.9
+     },
+     {
+      "t": 143.8,
+      "delta_lu": 4.3,
+      "to_lufs": -22.7
+     },
+     {
+      "t": 54.4,
+      "delta_lu": -4.3,
+      "to_lufs": -25.4
+     },
+     {
+      "t": 40.4,
+      "delta_lu": -4.2,
+      "to_lufs": -25.4
+     },
+     {
+      "t": 208.5,
+      "delta_lu": -4.1,
+      "to_lufs": -25.2
+     },
+     {
+      "t": 203.7,
+      "delta_lu": -4.1,
+      "to_lufs": -25.3
+     },
+     {
+      "t": 173.6,
+      "delta_lu": -4.1,
+      "to_lufs": -25.5
+     },
+     {
+      "t": 232.1,
+      "delta_lu": -4.0,
+      "to_lufs": -25.6
+     },
+     {
+      "t": 116.1,
+      "delta_lu": -4.0,
+      "to_lufs": -25.6
+     },
+     {
+      "t": 72.3,
+      "delta_lu": -4.0,
+      "to_lufs": -25.8
+     }
+    ]
+   },
+   "mono": {
+    "fold_down_loss_lu": -0.0,
+    "mean_correlation": 0.998,
+    "share_negative_pct": 0.0,
+    "min_correlation": 0.89
+   },
+   "fatigue": {
+    "blocks_30s_lufs": [
+     -24.8,
+     -24.1,
+     -24.2,
+     -24.1,
+     -24.6,
+     -24.1,
+     -24.2,
+     -24.4,
+     -27.0
+    ],
+    "slope_db_per_min": -0.32,
+    "lra_lu": 3.4,
+    "share_within_3db_of_max_pct": 85.2,
+    "short_term_max_lufs": -22.6
+   },
+   "duck": {
+    "requests": 0,
+    "samples": 0
+   }
+  }
+ },
+ "jump_match_field": {
+  "wave_steps": 12,
+  "matched": 10,
+  "shift_s": 0.65,
+  "max_size_difference_lu": 0.6,
+  "pairs": [
+   {
+    "wave_t": 3.1,
+    "route_t": 3.9,
+    "wave_lu": 6.3,
+    "route_lu": 6.9
+   },
+   {
+    "wave_t": 49.5,
+    "route_t": 50.3,
+    "wave_lu": 5.9,
+    "route_lu": 5.9
+   },
+   {
+    "wave_t": 14.6,
+    "route_t": 15.4,
+    "wave_lu": 5.7,
+    "route_lu": 5.8
+   },
+   {
+    "wave_t": 487.4,
+    "route_t": 488.2,
+    "wave_lu": -5.7,
+    "route_lu": -5.2
+   },
+   {
+    "wave_t": 161.3,
+    "route_t": 162.1,
+    "wave_lu": 4.9,
+    "route_lu": 4.7
+   },
+   {
+    "wave_t": 196.2,
+    "route_t": 197.1,
+    "wave_lu": 4.4,
+    "route_lu": 4.8
+   },
+   {
+    "wave_t": 525.2,
+    "route_t": 526.0,
+    "wave_lu": -4.2,
+    "route_lu": -4.1
+   },
+   {
+    "wave_t": 187.5,
+    "route_t": 188.3,
+    "wave_lu": 4.2,
+    "route_lu": 4.2
+   },
+   {
+    "wave_t": 184.9,
+    "route_t": 185.7,
+    "wave_lu": -4.1,
+    "route_lu": -4.0
+   },
+   {
+    "wave_t": 100.8,
+    "route_t": 101.6,
+    "wave_lu": 4.0,
+    "route_lu": 4.0
+   }
+  ],
+  "unmatched_route_steps": [
+   {
+    "t": 1.2,
+    "delta_lu": -17.7,
+    "to_lufs": -63.7
+   },
+   {
+    "t": 342.3,
+    "delta_lu": -4.1,
+    "to_lufs": -24.0
+   }
+  ]
+ }
+}

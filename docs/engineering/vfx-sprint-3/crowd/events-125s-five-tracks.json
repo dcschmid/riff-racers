@@ -1,0 +1,131 @@
+{
+ "iron_chorus": {
+  "run": "125 s, seed 731, 12 karts, racing.autoplay=1 (tools/vfx_razor_look.py --plan t:125)",
+  "events": [
+   {
+    "x": 2.1,
+    "n": 6,
+    "k": "go",
+    "a": 1,
+    "z": -6,
+    "t": 0
+   }
+  ]
+ },
+ "razorline_riot": {
+  "run": "125 s, seed 731, 12 karts, racing.autoplay=1 (tools/vfx_razor_look.py --plan t:125)",
+  "events": [
+   {
+    "n": 3,
+    "k": "go",
+    "t": 0,
+    "z": -6,
+    "a": 2,
+    "x": 2.1
+   }
+  ]
+ },
+ "cathedral_of_ash": {
+  "run": "125 s, seed 731, 12 karts, racing.autoplay=1 (tools/vfx_razor_look.py --plan t:125)",
+  "events": [
+   {
+    "z": -6,
+    "a": 3,
+    "k": "go",
+    "n": 7,
+    "t": 0,
+    "x": 2.1
+   },
+   {
+    "z": 216.9,
+    "a": 1,
+    "k": "pass",
+    "n": 1,
+    "t": 36.57,
+    "x": 100
+   },
+   {
+    "z": 264,
+    "a": 1,
+    "k": "pass",
+    "n": 2,
+    "t": 60.1,
+    "x": 272.1
+   },
+   {
+    "z": 369.5,
+    "a": 1,
+    "k": "pass",
+    "n": 2,
+    "t": 71.48,
+    "x": 314.7
+   },
+   {
+    "z": 273.3,
+    "a": 2,
+    "k": "landing",
+    "n": 3,
+    "t": 75.37,
+    "x": 310
+   },
+   {
+    "z": 144.5,
+    "a": 2,
+    "k": "pass",
+    "n": 3,
+    "t": 80.33,
+    "x": 321.9
+   },
+   {
+    "z": 41.3,
+    "a": 2,
+    "k": "landing",
+    "n": 3,
+    "t": 84.47,
+    "x": 317.8
+   }
+  ]
+ },
+ "machine_reign": {
+  "run": "125 s, seed 731, 12 karts, racing.autoplay=1 (tools/vfx_razor_look.py --plan t:125)",
+  "events": [
+   {
+    "t": 0,
+    "x": 2.1,
+    "k": "go",
+    "a": 4,
+    "z": -12.1,
+    "n": 7
+   }
+  ]
+ },
+ "frostfire_run": {
+  "run": "125 s, seed 731, 12 karts, racing.autoplay=1 (tools/vfx_razor_look.py --plan t:125)",
+  "events": [
+   {
+    "a": 2,
+    "z": -252.5,
+    "t": 49.43,
+    "n": 2,
+    "k": "pass",
+    "x": 359.5
+   },
+   {
+    "a": 2,
+    "z": -516.9,
+    "t": 82.55,
+    "n": 2,
+    "k": "pass",
+    "x": -12.4
+   },
+   {
+    "a": 2,
+    "z": -501.9,
+    "t": 83.15,
+    "n": 2,
+    "k": "landing",
+    "x": -13.1
+   }
+  ]
+ }
+}

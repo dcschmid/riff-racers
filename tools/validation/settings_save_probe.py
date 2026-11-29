@@ -12,7 +12,7 @@ from hud_shots_probe import press
 from settings_probe import enter,switch,change,check,shot,OUT
 
 DEFAULTS={
-    'audio':{'menu_music':True,'dynamic_music':True,'mute_unfocused':False},
+    'audio':{'menu_music':True,'dynamic_music':True,'mute_unfocused':False,'reduced_dynamics':'OFF','stereo_width':'FULL','engine_level':'100%'},
     'controls':{'steering_deadzone':.2,'throttle_deadzone':0,'brake_deadzone':0,'sensitivity':1,'response':'LINEAR'},
     'graphics':{'quality':'AUTO','display_mode':'FULLSCREEN','dynamic_resolution':'AUTO','vsync':True,'frame_limit':60,'render_scale':0,'auto_level':'MEDIUM'},
     'gameplay':{'race_intro':'ALWAYS SHOW','speed_effects':'FULL','character_reactions':'FULL'},
@@ -33,12 +33,23 @@ def expected(case):
     elif case=='old':
         mixer.update(master=.42,music=.5,sfx=.25,ambience=.9,ui=.1);intro=True
     elif case=='partial':
-        tree['graphics'].update(quality='HIGH',render_scale=75);tree['accessibility']['reduced_motion']=True;tree['audio']['menu_music']=False;fans=77
+        tree['graphics'].update(quality='HIGH',render_scale=75);tree['accessibility']['reduced_motion']=True;tree['audio'].update(menu_music=False,reduced_dynamics='STRONG',stereo_width='NARROW',engine_level='60%');fans=77
     return tree,mixer,fans,intro
+
+def preferences_line(run,index):
+    # The marker shows up before the engine has written the whole (buffered) line: wait until the wanted line parses (S4-35: this was a race, JSONDecodeError at column 84).
+    deadline=time.monotonic()+10
+    while True:
+        lines=re.findall(r'SHELL_PREFERENCES (.+)',run.log.read_text())
+        if lines:
+            try: return json.loads(lines[index])
+            except ValueError: pass
+        assert time.monotonic()<deadline,'the SHELL_PREFERENCES line never completed'
+        time.sleep(.05)
 
 def first_prefs(run):
     run.wait('SHELL_PREFERENCES ',40)
-    return json.loads(re.findall(r'SHELL_PREFERENCES (.+)',run.log.read_text())[0])
+    return preferences_line(run,0)
 
 def compare(got,case):
     tree,mixer,fans,intro=expected(case)
@@ -73,7 +84,7 @@ def one(case,size):
             if category=='gameplay': shot('save-%s-gameplay'%case)
         shot('save-%s-accessibility'%case)
         change(run,'Right')
-        saved=json.loads(re.findall(r'SHELL_PREFERENCES (.+)',run.log.read_text())[-1])
+        saved=preferences_line(run,-1)
         assert saved['preferences']['accessibility']['hud_scale']==110,('the change did not apply',saved['preferences']['accessibility'])
         press(run,'Escape');run.wait('SHELL_STATE MAIN_MENU');check(run);run.close()
         # Restart on the same profile: the fixture writes nothing (a save exists), so everything shown now was loaded from the file the first run saved.

@@ -1,0 +1,36 @@
+{
+ "preset": "sfx-tyre",
+ "version": 1,
+ "kind": "sfx",
+ "generator": "gaf_sa3",
+ "pack": "tyre",
+ "gap_rows": [
+  "GM-DRF-08"
+ ],
+ "use_case": "Conditional: rolling on the three frost grip zones of Frostfire Run, only if the existing wx_snow_swish pitched down does not carry (S4-26).",
+ "playback": "loop",
+ "gaf": {
+  "backend": "sa3",
+  "duration": 3,
+  "steps": 8,
+  "cfg": 5.0
+ },
+ "prompt": {
+  "template": "{subject}, steady continuous texture, no engine, no music, no speech",
+  "style": "steady continuous texture, no engine, no music, no speech"
+ },
+ "delivery": {
+  "channels_runtime": 1,
+  "max_length_s": 3.0,
+  "note": "gaf delivers 48 kHz stereo 16 bit WAV (sa3 writes 44.1 kHz, gaf's ffmpeg step resamples; measured in the S4-06 test job), raw level about -13 LUFS at -0.0 dBTP (hot). A loop must be made seamless by S4-09/S4-36 (periodic AI loops are screened early)."
+ },
+ "vram": {
+  "min_free_mib": 2000,
+  "basis": "S4-06 test job (sfx-pit, 2 s): +727 MiB added, 1074 MiB used at peak, 2.6 to 3.5 s wall; 2000 MiB is a margin of about 2.7x. Longer durations NOT MEASURED (each job records its own gpu.vram_added_mib)."
+ },
+ "license": {
+  "stage": "REVIEW",
+  "ref": "L13"
+ },
+ "notes": "Produce only after the S4-26 check shows the existing sound is not enough (condition_met in the job)."
+}
