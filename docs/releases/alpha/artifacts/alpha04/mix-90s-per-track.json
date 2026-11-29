@@ -1,0 +1,52 @@
+[
+ {
+  "track": "AB-01",
+  "lufs": -22.3,
+  "tp": -6.5,
+  "peak": -6.54,
+  "clipped": 0,
+  "silence": 0.0,
+  "errors": 0,
+  "recorded": 100
+ },
+ {
+  "track": "AB-02",
+  "lufs": -22.6,
+  "tp": -7.9,
+  "peak": -7.96,
+  "clipped": 0,
+  "silence": 0.0,
+  "errors": 0,
+  "recorded": 103
+ },
+ {
+  "track": "AB-03",
+  "lufs": -22.6,
+  "tp": -8.8,
+  "peak": -8.84,
+  "clipped": 0,
+  "silence": 0.0,
+  "errors": 0,
+  "recorded": 97
+ },
+ {
+  "track": "AB-04",
+  "lufs": -22.6,
+  "tp": -9.8,
+  "peak": -9.83,
+  "clipped": 0,
+  "silence": 0.0,
+  "errors": 0,
+  "recorded": 98
+ },
+ {
+  "track": "AB-05",
+  "lufs": -23.0,
+  "tp": -8.8,
+  "peak": -8.9,
+  "clipped": 0,
+  "silence": 0.0,
+  "errors": 0,
+  "recorded": 98
+ }
+]

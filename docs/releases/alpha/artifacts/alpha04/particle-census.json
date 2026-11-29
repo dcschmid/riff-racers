@@ -1,0 +1,117 @@
+[
+ {
+  "track": "iron_chorus",
+  "errors": [],
+  "particle_fx_max": 23.0,
+  "particle_vertices_max": 900.0,
+  "go_max": 2025.0,
+  "draw_calls_max": 312.0,
+  "pool_max": 14,
+  "vis_max": 8,
+  "smoking_vis_max": 5,
+  "frame_ms": {
+   "mean": null,
+   "median": null,
+   "p95": null,
+   "p99": null,
+   "max": 87.1
+  },
+  "quality": {
+   "particles": 0.7,
+   "smoke": 0.65,
+   "sparks": 0.7
+  }
+ },
+ {
+  "track": "razorline_riot",
+  "errors": [],
+  "particle_fx_max": 26.0,
+  "particle_vertices_max": 2508.0,
+  "go_max": 2092.0,
+  "draw_calls_max": 330.0,
+  "pool_max": 17,
+  "vis_max": 8,
+  "smoking_vis_max": 4,
+  "frame_ms": {
+   "mean": null,
+   "median": null,
+   "p95": null,
+   "p99": null,
+   "max": 302.22
+  },
+  "quality": {
+   "particles": 0.7,
+   "smoke": 0.65,
+   "sparks": 0.7
+  }
+ },
+ {
+  "track": "cathedral_of_ash",
+  "errors": [],
+  "particle_fx_max": 17.0,
+  "particle_vertices_max": 594.0,
+  "go_max": 2121.0,
+  "draw_calls_max": 314.0,
+  "pool_max": 18,
+  "vis_max": 8,
+  "smoking_vis_max": 4,
+  "frame_ms": {
+   "mean": null,
+   "median": null,
+   "p95": null,
+   "p99": null,
+   "max": 90.05
+  },
+  "quality": {
+   "particles": 0.7,
+   "smoke": 0.65,
+   "sparks": 0.7
+  }
+ },
+ {
+  "track": "machine_reign",
+  "errors": [],
+  "particle_fx_max": 9.0,
+  "particle_vertices_max": 5958.0,
+  "go_max": 1823.0,
+  "draw_calls_max": 319.0,
+  "pool_max": 18,
+  "vis_max": 6,
+  "smoking_vis_max": 5,
+  "frame_ms": {
+   "mean": null,
+   "median": null,
+   "p95": null,
+   "p99": null,
+   "max": 79.73
+  },
+  "quality": {
+   "particles": 0.7,
+   "smoke": 0.65,
+   "sparks": 0.7
+  }
+ },
+ {
+  "track": "frostfire_run",
+  "errors": [],
+  "particle_fx_max": 21.0,
+  "particle_vertices_max": 11064.0,
+  "go_max": 2123.0,
+  "draw_calls_max": 309.0,
+  "pool_max": 16,
+  "vis_max": 11,
+  "smoking_vis_max": 3,
+  "frame_ms": {
+   "mean": null,
+   "median": null,
+   "p95": null,
+   "p99": null,
+   "max": 80.26
+  },
+  "quality": {
+   "particles": 0.7,
+   "smoke": 0.65,
+   "sparks": 0.7
+  }
+ }
+]

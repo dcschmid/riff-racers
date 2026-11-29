@@ -1,0 +1,760 @@
+{
+ "files": 132,
+ "by_stage": {
+  "REVIEW": 15,
+  "CLEAR": 117
+ },
+ "by_row": {
+  "L21": 5,
+  "L31": 53,
+  "L32": 15,
+  "L37": 1,
+  "L30": 3,
+  "L34": 28,
+  "L20": 21,
+  "L36": 6
+ },
+ "by_verdict": {
+  "PARTIAL": 41,
+  "PASS": 91
+ },
+ "hash_mismatch": [],
+ "unknown_origin": [],
+ "added_by_sprint4": 31,
+ "not_clear": [
+  [
+   "L21",
+   "REVIEW"
+  ],
+  [
+   "L30",
+   "REVIEW"
+  ],
+  [
+   "L36",
+   "REVIEW"
+  ],
+  [
+   "L37",
+   "REVIEW"
+  ]
+ ],
+ "audio_files_changed_or_removed_that_existed_before_the_sprint": [],
+ "sprint_audio_changes": {
+  "added": 116,
+  "modified": 24,
+  "deleted": 2
+ },
+ "changes": [
+  {
+   "status": "M",
+   "path": "assets/audio/licenses/AUDIO_ASSETS.md",
+   "bytes": 33777
+  },
+  {
+   "status": "A",
+   "path": "assets/audio/processed/gameplay/pit_wheel_fit_r1.ogg",
+   "bytes": 5826
+  },
+  {
+   "status": "A",
+   "path": "assets/audio/processed/gameplay/pit_wheel_fit_r1.wav",
+   "bytes": 18566
+  },
+  {
+   "status": "A",
+   "path": "assets/audio/processed/gameplay/pit_wheel_fit_r2.ogg",
+   "bytes": 5706
+  },
+  {
+   "status": "A",
+   "path": "assets/audio/processed/gameplay/pit_wheel_fit_r2.wav",
+   "bytes": 13274
+  },
+  {
+   "status": "A",
+   "path": "assets/audio/processed/gameplay/pit_wheel_fit_r3.ogg",
+   "bytes": 5082
+  },
+  {
+   "status": "A",
+   "path": "assets/audio/processed/gameplay/pit_wheel_fit_r3.wav",
+   "bytes": 8864
+  },
+  {
+   "status": "A",
+   "path": "assets/audio/processed/gameplay/pit_wheel_laydown_r1.ogg",
+   "bytes": 8578
+  },
+  {
+   "status": "A",
+   "path": "assets/audio/processed/gameplay/pit_wheel_laydown_r1.wav",
+   "bytes": 49436
+  },
+  {
+   "status": "A",
+   "path": "assets/audio/processed/gameplay/pit_wheel_laydown_r2.ogg",
+   "bytes": 7996
+  },
+  {
+   "status": "A",
+   "path": "assets/audio/processed/gameplay/pit_wheel_laydown_r2.wav",
+   "bytes": 39734
+  },
+  {
+   "status": "A",
+   "path": "assets/audio/processed/gameplay/pit_wheel_laydown_r3.ogg",
+   "bytes": 9306
+  },
+  {
+   "status": "A",
+   "path": "assets/audio/processed/gameplay/pit_wheel_laydown_r3.wav",
+   "bytes": 48554
+  },
+  {
+   "status": "A",
+   "path": "assets/audio/processed/gameplay/pit_wheel_off_r1.ogg",
+   "bytes": 7351
+  },
+  {
+   "status": "A",
+   "path": "assets/audio/processed/gameplay/pit_wheel_off_r1.wav",
+   "bytes": 30032
+  },
+  {
+   "status": "A",
+   "path": "assets/audio/processed/gameplay/pit_wheel_off_r2.ogg",
+   "bytes": 5980
+  },
+  {
+   "status": "A",
+   "path": "assets/audio/processed/gameplay/pit_wheel_off_r2.wav",
+   "bytes": 17684
+  },
+  {
+   "status": "A",
+   "path": "assets/audio/processed/gameplay/pit_wheel_off_r3.ogg",
+   "bytes": 9946
+  },
+  {
+   "status": "A",
+   "path": "assets/audio/processed/gameplay/pit_wheel_off_r3.wav",
+   "bytes": 57374
+  },
+  {
+   "status": "A",
+   "path": "assets/audio/processed/kart/collision/wall_ice_hit_r1.ogg",
+   "bytes": 6283
+  },
+  {
+   "status": "A",
+   "path": "assets/audio/processed/kart/collision/wall_ice_hit_r1.wav",
+   "bytes": 20330
+  },
+  {
+   "status": "A",
+   "path": "assets/audio/processed/kart/collision/wall_ice_hit_r2.ogg",
+   "bytes": 7950
+  },
+  {
+   "status": "A",
+   "path": "assets/audio/processed/kart/collision/wall_ice_hit_r2.wav",
+   "bytes": 43262
+  },
+  {
+   "status": "A",
+   "path": "assets/audio/processed/kart/collision/wall_ice_hit_r3.ogg",
+   "bytes": 6998
+  },
+  {
+   "status": "A",
+   "path": "assets/audio/processed/kart/collision/wall_ice_hit_r3.wav",
+   "bytes": 32678
+  },
+  {
+   "status": "A",
+   "path": "assets/audio/processed/kart/collision/wall_stone_hit_r1.ogg",
+   "bytes": 7950
+  },
+  {
+   "status": "A",
+   "path": "assets/audio/processed/kart/collision/wall_stone_hit_r1.wav",
+   "bytes": 43262
+  },
+  {
+   "status": "A",
+   "path": "assets/audio/processed/kart/collision/wall_stone_hit_r2.ogg",
+   "bytes": 8200
+  },
+  {
+   "status": "A",
+   "path": "assets/audio/processed/kart/collision/wall_stone_hit_r2.wav",
+   "bytes": 43262
+  },
+  {
+   "status": "A",
+   "path": "assets/audio/processed/kart/collision/wall_stone_hit_r3.ogg",
+   "bytes": 7871
+  },
+  {
+   "status": "A",
+   "path": "assets/audio/processed/kart/collision/wall_stone_hit_r3.wav",
+   "bytes": 43262
+  },
+  {
+   "status": "A",
+   "path": "assets/audio/processed/kart/drift/surface_kerb.ogg",
+   "bytes": 22082
+  },
+  {
+   "status": "A",
+   "path": "assets/audio/processed/kart/drift/surface_kerb.wav",
+   "bytes": 91772
+  },
+  {
+   "status": "M",
+   "path": "assets/audio/processed/manifest.json",
+   "bytes": 44612
+  },
+  {
+   "status": "A",
+   "path": "assets/audio/processed/music/gaf/w01_01_iron_chorus_final_lap_v1.ogg",
+   "bytes": 1790635
+  },
+  {
+   "status": "A",
+   "path": "assets/audio/processed/music/gaf/w01_02_razorline_riot_final_lap_v1.ogg",
+   "bytes": 2234618
+  },
+  {
+   "status": "A",
+   "path": "assets/audio/processed/music/gaf/w01_03_cathedral_of_ash_final_lap_v1.ogg",
+   "bytes": 1772270
+  },
+  {
+   "status": "A",
+   "path": "assets/audio/processed/music/gaf/w01_04_machine_reign_final_lap_v1.ogg",
+   "bytes": 2504492
+  },
+  {
+   "status": "A",
+   "path": "assets/audio/processed/music/gaf/w01_04_machine_reign_final_lap_v2.ogg",
+   "bytes": 2005922
+  },
+  {
+   "status": "A",
+   "path": "assets/audio/processed/music/gaf/w01_05_frostfire_run_final_lap_v1.ogg",
+   "bytes": 1430891
+  },
+  {
+   "status": "A",
+   "path": "assets/audio/processed/music/gaf/w01_sting_new_record_v1.ogg",
+   "bytes": 71024
+  },
+  {
+   "status": "A",
+   "path": "assets/audio/processed/music/gaf/w01_sting_reward_unlock_v1.ogg",
+   "bytes": 70448
+  },
+  {
+   "status": "A",
+   "path": "assets/audio/processed/music/gaf/w01_sting_victory_v1.ogg",
+   "bytes": 88174
+  },
+  {
+   "status": "M",
+   "path": "assets/audio/processed/music/manifest.json",
+   "bytes": 17704
+  },
+  {
+   "status": "A",
+   "path": "assets/audio/processed/race/crowd_finish_swell_r1.ogg",
+   "bytes": 45863
+  },
+  {
+   "status": "A",
+   "path": "assets/audio/processed/race/crowd_finish_swell_r1.wav",
+   "bytes": 352844
+  },
+  {
+   "status": "A",
+   "path": "assets/audio/processed/race/crowd_finish_swell_r3.ogg",
+   "bytes": 43391
+  },
+  {
+   "status": "A",
+   "path": "assets/audio/processed/race/crowd_finish_swell_r3.wav",
+   "bytes": 352844
+  },
+  {
+   "status": "A",
+   "path": "assets/audio/processed/race/crowd_last_lap_swell_r1.ogg",
+   "bytes": 43030
+  },
+  {
+   "status": "A",
+   "path": "assets/audio/processed/race/crowd_last_lap_swell_r1.wav",
+   "bytes": 352844
+  },
+  {
+   "status": "A",
+   "path": "assets/audio/processed/race/crowd_last_lap_swell_r2.ogg",
+   "bytes": 55855
+  },
+  {
+   "status": "A",
+   "path": "assets/audio/processed/race/crowd_last_lap_swell_r2.wav",
+   "bytes": 317564
+  },
+  {
+   "status": "A",
+   "path": "assets/audio/processed/race/crowd_start_swell_r1.ogg",
+   "bytes": 34442
+  },
+  {
+   "status": "A",
+   "path": "assets/audio/processed/race/crowd_start_swell_r1.wav",
+   "bytes": 282284
+  },
+  {
+   "status": "A",
+   "path": "assets/audio/processed/race/crowd_start_swell_r2.ogg",
+   "bytes": 37108
+  },
+  {
+   "status": "A",
+   "path": "assets/audio/processed/race/crowd_start_swell_r2.wav",
+   "bytes": 299924
+  },
+  {
+   "status": "M",
+   "path": "assets/audio/processed/vorbis-manifest.json",
+   "bytes": 42051
+  },
+  {
+   "status": "M",
+   "path": "assets/audio/recipes.json",
+   "bytes": 47730
+  },
+  {
+   "status": "A",
+   "path": "assets/audio/source/freesound/397434_4019029-hq.mp3",
+   "bytes": 558324
+  },
+  {
+   "status": "A",
+   "path": "assets/audio/source/freesound/398258_366380-hq.mp3",
+   "bytes": 6946816
+  },
+  {
+   "status": "A",
+   "path": "assets/audio/source/freesound/62652_791247-hq.mp3",
+   "bytes": 383066
+  },
+  {
+   "status": "A",
+   "path": "assets/audio/source/freesound/645337_10678144-hq.mp3",
+   "bytes": 1497482
+  },
+  {
+   "status": "A",
+   "path": "assets/audio/source/freesound/764164_11744683-hq.mp3",
+   "bytes": 338112
+  },
+  {
+   "status": "A",
+   "path": "assets/audio/source/freesound/829453_3625328-hq.mp3",
+   "bytes": 1334016
+  },
+  {
+   "status": "M",
+   "path": "game/content/audio/banks.lua",
+   "bytes": 16954
+  },
+  {
+   "status": "A",
+   "path": "game/content/audio/banks/a_crowd_finish_swell_0_0.sound",
+   "bytes": 110
+  },
+  {
+   "status": "A",
+   "path": "game/content/audio/banks/a_crowd_finish_swell_1_0.sound",
+   "bytes": 110
+  },
+  {
+   "status": "A",
+   "path": "game/content/audio/banks/a_crowd_last_lap_swell_0_0.sound",
+   "bytes": 112
+  },
+  {
+   "status": "A",
+   "path": "game/content/audio/banks/a_crowd_last_lap_swell_1_0.sound",
+   "bytes": 112
+  },
+  {
+   "status": "A",
+   "path": "game/content/audio/banks/a_crowd_podium_cheer_0_0.sound",
+   "bytes": 110
+  },
+  {
+   "status": "A",
+   "path": "game/content/audio/banks/a_crowd_podium_cheer_1_0.sound",
+   "bytes": 110
+  },
+  {
+   "status": "A",
+   "path": "game/content/audio/banks/a_crowd_start_swell_0_0.sound",
+   "bytes": 109
+  },
+  {
+   "status": "A",
+   "path": "game/content/audio/banks/a_crowd_start_swell_1_0.sound",
+   "bytes": 109
+  },
+  {
+   "status": "A",
+   "path": "game/content/audio/banks/a_engine_opponent_0_4.sound",
+   "bytes": 106
+  },
+  {
+   "status": "A",
+   "path": "game/content/audio/banks/a_engine_opponent_0_5.sound",
+   "bytes": 106
+  },
+  {
+   "status": "D",
+   "path": "game/content/audio/banks/a_industrial_hum_0_0.sound",
+   "bytes": 0
+  },
+  {
+   "status": "D",
+   "path": "game/content/audio/banks/a_mw_factory_hum_0_0.sound",
+   "bytes": 0
+  },
+  {
+   "status": "A",
+   "path": "game/content/audio/banks/a_pit_wheel_fit_0_0.sound",
+   "bytes": 104
+  },
+  {
+   "status": "A",
+   "path": "game/content/audio/banks/a_pit_wheel_fit_1_0.sound",
+   "bytes": 104
+  },
+  {
+   "status": "A",
+   "path": "game/content/audio/banks/a_pit_wheel_fit_2_0.sound",
+   "bytes": 104
+  },
+  {
+   "status": "A",
+   "path": "game/content/audio/banks/a_pit_wheel_laydown_0_0.sound",
+   "bytes": 108
+  },
+  {
+   "status": "A",
+   "path": "game/content/audio/banks/a_pit_wheel_laydown_1_0.sound",
+   "bytes": 108
+  },
+  {
+   "status": "A",
+   "path": "game/content/audio/banks/a_pit_wheel_laydown_2_0.sound",
+   "bytes": 108
+  },
+  {
+   "status": "A",
+   "path": "game/content/audio/banks/a_pit_wheel_off_0_0.sound",
+   "bytes": 104
+  },
+  {
+   "status": "A",
+   "path": "game/content/audio/banks/a_pit_wheel_off_1_0.sound",
+   "bytes": 104
+  },
+  {
+   "status": "A",
+   "path": "game/content/audio/banks/a_pit_wheel_off_2_0.sound",
+   "bytes": 104
+  },
+  {
+   "status": "A",
+   "path": "game/content/audio/banks/a_press_thud_0_0.sound",
+   "bytes": 115
+  },
+  {
+   "status": "A",
+   "path": "game/content/audio/banks/a_spark_zap_0_0.sound",
+   "bytes": 114
+  },
+  {
+   "status": "A",
+   "path": "game/content/audio/banks/a_structure_creak_0_0.sound",
+   "bytes": 120
+  },
+  {
+   "status": "A",
+   "path": "game/content/audio/banks/a_surface_kerb_0_0.sound",
+   "bytes": 102
+  },
+  {
+   "status": "A",
+   "path": "game/content/audio/banks/a_surface_kerb_0_1.sound",
+   "bytes": 102
+  },
+  {
+   "status": "A",
+   "path": "game/content/audio/banks/a_wall_ice_hit_0_0.sound",
+   "bytes": 109
+  },
+  {
+   "status": "A",
+   "path": "game/content/audio/banks/a_wall_ice_hit_1_0.sound",
+   "bytes": 109
+  },
+  {
+   "status": "A",
+   "path": "game/content/audio/banks/a_wall_ice_hit_2_0.sound",
+   "bytes": 109
+  },
+  {
+   "status": "A",
+   "path": "game/content/audio/banks/a_wall_stone_hit_0_0.sound",
+   "bytes": 111
+  },
+  {
+   "status": "A",
+   "path": "game/content/audio/banks/a_wall_stone_hit_1_0.sound",
+   "bytes": 111
+  },
+  {
+   "status": "A",
+   "path": "game/content/audio/banks/a_wall_stone_hit_2_0.sound",
+   "bytes": 111
+  },
+  {
+   "status": "A",
+   "path": "game/content/audio/banks/m_cathedral_of_ash_final_lap.sound",
+   "bytes": 127
+  },
+  {
+   "status": "A",
+   "path": "game/content/audio/banks/m_frostfire_run_final_lap.sound",
+   "bytes": 124
+  },
+  {
+   "status": "A",
+   "path": "game/content/audio/banks/m_iron_chorus_final_lap.sound",
+   "bytes": 122
+  },
+  {
+   "status": "A",
+   "path": "game/content/audio/banks/m_machine_reign_final_lap.sound",
+   "bytes": 124
+  },
+  {
+   "status": "A",
+   "path": "game/content/audio/banks/m_machine_reign_final_lap_v2.sound",
+   "bytes": 124
+  },
+  {
+   "status": "A",
+   "path": "game/content/audio/banks/m_new_record_sting.sound",
+   "bytes": 114
+  },
+  {
+   "status": "A",
+   "path": "game/content/audio/banks/m_razorline_riot_final_lap.sound",
+   "bytes": 125
+  },
+  {
+   "status": "A",
+   "path": "game/content/audio/banks/m_reward_unlock_sting.sound",
+   "bytes": 117
+  },
+  {
+   "status": "A",
+   "path": "game/content/audio/banks/m_victory_sting.sound",
+   "bytes": 111
+  },
+  {
+   "status": "M",
+   "path": "game/content/audio/engines.json",
+   "bytes": 709
+  },
+  {
+   "status": "M",
+   "path": "game/content/audio/engines.lua",
+   "bytes": 636
+  },
+  {
+   "status": "M",
+   "path": "game/content/audio/music.json",
+   "bytes": 40947
+  },
+  {
+   "status": "M",
+   "path": "game/content/audio/music.lua",
+   "bytes": 31976
+  },
+  {
+   "status": "A",
+   "path": "game/content/audio/music_banks/music_cathedral_of_ash_final_lap.collection",
+   "bytes": 214
+  },
+  {
+   "status": "A",
+   "path": "game/content/audio/music_banks/music_cathedral_of_ash_final_lap.collectionfactory",
+   "bytes": 112
+  },
+  {
+   "status": "A",
+   "path": "game/content/audio/music_banks/music_frostfire_run_final_lap.collection",
+   "bytes": 205
+  },
+  {
+   "status": "A",
+   "path": "game/content/audio/music_banks/music_frostfire_run_final_lap.collectionfactory",
+   "bytes": 109
+  },
+  {
+   "status": "A",
+   "path": "game/content/audio/music_banks/music_iron_chorus_final_lap.collection",
+   "bytes": 199
+  },
+  {
+   "status": "A",
+   "path": "game/content/audio/music_banks/music_iron_chorus_final_lap.collectionfactory",
+   "bytes": 107
+  },
+  {
+   "status": "A",
+   "path": "game/content/audio/music_banks/music_machine_reign_final_lap.collection",
+   "bytes": 205
+  },
+  {
+   "status": "A",
+   "path": "game/content/audio/music_banks/music_machine_reign_final_lap.collectionfactory",
+   "bytes": 109
+  },
+  {
+   "status": "A",
+   "path": "game/content/audio/music_banks/music_machine_reign_final_lap_v2.collection",
+   "bytes": 214
+  },
+  {
+   "status": "A",
+   "path": "game/content/audio/music_banks/music_machine_reign_final_lap_v2.collectionfactory",
+   "bytes": 112
+  },
+  {
+   "status": "A",
+   "path": "game/content/audio/music_banks/music_new_record_sting.collection",
+   "bytes": 184
+  },
+  {
+   "status": "A",
+   "path": "game/content/audio/music_banks/music_new_record_sting.collectionfactory",
+   "bytes": 102
+  },
+  {
+   "status": "A",
+   "path": "game/content/audio/music_banks/music_razorline_riot_final_lap.collection",
+   "bytes": 208
+  },
+  {
+   "status": "A",
+   "path": "game/content/audio/music_banks/music_razorline_riot_final_lap.collectionfactory",
+   "bytes": 110
+  },
+  {
+   "status": "A",
+   "path": "game/content/audio/music_banks/music_reward_unlock_sting.collection",
+   "bytes": 193
+  },
+  {
+   "status": "A",
+   "path": "game/content/audio/music_banks/music_reward_unlock_sting.collectionfactory",
+   "bytes": 105
+  },
+  {
+   "status": "A",
+   "path": "game/content/audio/music_banks/music_victory_sting.collection",
+   "bytes": 175
+  },
+  {
+   "status": "A",
+   "path": "game/content/audio/music_banks/music_victory_sting.collectionfactory",
+   "bytes": 99
+  },
+  {
+   "status": "M",
+   "path": "game/content/audio/sounds.json",
+   "bytes": 39301
+  },
+  {
+   "status": "M",
+   "path": "game/content/audio/sounds.lua",
+   "bytes": 55162
+  },
+  {
+   "status": "M",
+   "path": "game/content/audio/surfaces.json",
+   "bytes": 327
+  },
+  {
+   "status": "M",
+   "path": "game/content/audio/surfaces.lua",
+   "bytes": 298
+  },
+  {
+   "status": "M",
+   "path": "game/content/audio/worlds/cathedral_of_ash.json",
+   "bytes": 2877
+  },
+  {
+   "status": "M",
+   "path": "game/content/audio/worlds/cathedral_of_ash.lua",
+   "bytes": 2128
+  },
+  {
+   "status": "M",
+   "path": "game/content/audio/worlds/frostfire_run.json",
+   "bytes": 3377
+  },
+  {
+   "status": "M",
+   "path": "game/content/audio/worlds/frostfire_run.lua",
+   "bytes": 2478
+  },
+  {
+   "status": "M",
+   "path": "game/content/audio/worlds/iron_chorus.json",
+   "bytes": 1319
+  },
+  {
+   "status": "M",
+   "path": "game/content/audio/worlds/iron_chorus.lua",
+   "bytes": 988
+  },
+  {
+   "status": "M",
+   "path": "game/content/audio/worlds/machine_reign.json",
+   "bytes": 2550
+  },
+  {
+   "status": "M",
+   "path": "game/content/audio/worlds/machine_reign.lua",
+   "bytes": 1878
+  },
+  {
+   "status": "M",
+   "path": "game/content/audio/worlds/razorline_riot.json",
+   "bytes": 2257
+  },
+  {
+   "status": "M",
+   "path": "game/content/audio/worlds/razorline_riot.lua",
+   "bytes": 1649
+  }
+ ]
+}

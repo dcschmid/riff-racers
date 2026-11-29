@@ -72,3 +72,16 @@ Kein P0/P1. Kein Spielcode geändert.
 | A3-05 | P3 | Toter Rückfall „COMING SOON / GARAGE“ in `game/ui/race/screen.lua:34` (erreichbar nur für einen Zustand ohne Bildschirm; keiner vorhanden) und Zusatz „(placeholder)“ an Kartnamen (nur ohne eigenen Kart; alle zwölf haben einen) | kein Fix nötig; bei Erweiterung des Zustandsraums beachten |
 | A3-06 | P3 | Titel nennt „Demo v0.1.0…“ (siehe D-05) | ALPHA-06 |
 | A3-07 | P3 | Wird das Spiel im Fenster gestartet, während die Einstellung Vollbild will (`racing.project_arg` gesetzt, Entwicklungsstart `./tools/defold run`, ebenso jeder Start mit abweichendem gespeicherten Anzeigemodus), startet es sich selbst neu (`sys.reboot`, `game/core/preferences/display.lua`); der erste Start schreibt dabei zwei Skriptfehler ins Log (`input_router.lua:227: attempt to index field 'nav'`, `navigation.lua:104: attempt to index local 'self'`): während des Neustarts werden Eingabe und Update eines nicht fertig initialisierten Skripts aufgerufen. Reproduziert 3/3 (ohne `project_arg` 0 Fehler). Folge: nur Lograuschen, die neu gestartete Sitzung ist fehlerfrei. Der Neustart verwirft außerdem die Entwickler-Schalter (`racing.menu_probe`), deshalb fehlte dem Controller-Handtest das Eingabeprotokoll | offen, P3; Schutz im Skript (`if self.nav`) oder Neustart vor der Skript-Initialisierung wäre eine kleine Korrektur, in diesem WP nicht gemacht |
+
+## F. ALPHA-04 (Audio, Musik, Partikel-FX QA, 2026-11-29)
+
+Kein P0/P1 gefunden, kein Spielcode geändert. Die Lizenz-REVIEWs bleiben Release-Blocker (G09, vgl. B-03).
+
+| ID | Schwere | Befund | Stand |
+|---|---|---|---|
+| A4-01 | P3 | Lebenszyklus-Reise `finish`: in einem von drei Läufen meldete die Regel `CROSSFADE_REST` (Siegesfanfare, 3,59 s lang, beim Messpunkt wenige Sekunden nach dem Ergebnisbild noch aktiv; das Fenster der Regel ist 2,5 s). In den beiden Wiederholungen 0 Befunde, im nächsten Messpunkt nichts übrig. Kein Leck, ein zu enges Regelfenster für die Fanfare | dokumentiert, keine Änderung |
+| A4-02 | P3 (Werkzeug) | `tools/vfx_flash_scan.py` unter `gamescope --backend headless`: `x11grab` nimmt nur schwarze Bilder auf (alle Werte 0), die Auswertung meldet dann „0 Flashes“ — ein falsches Ergebnis. Die Werkzeuge der Sprint-3-Messungen brauchen den privaten Xwayland der echten Sitzung (sichtbares Fenster). Das Ergebnis dieses Laufs wurde verworfen | NOT RUN; Wiederholung im sichtbaren Fenster mit Zustimmung des Inhabers |
+| A4-03 | P3 (Werkzeug) | `bench_ab.py` verlangt eine ruhige Maschine (≤ 12 % fremde Last) und lehnt jeden Lauf sonst ab; lokale LLM-Last (`llama-server`) und Browser verhinderten das. Mit `--max-wait-h 0` laufen die Aufnahmen ungated: Lautheit/Spitze sind brauchbar, Zeitwerte nicht | dokumentiert |
+| A4-04 | P2 | **15 von 132 Laufzeitklängen auf Lizenzstufe REVIEW** (L21 ×5, L30 ×3, L36 ×6, L37 ×1); 41 von 132 Dateien haben Hörstatus PARTIAL (14 vorläufig/ungehört, 12 ohne Prüfvermerk, 15 wegen REVIEW) | offen: Entscheidung des Inhabers (A-10, A-12), siehe [rights-inventory.md](rights-inventory.md) |
+| A4-05 | P3 | Die vier Wetter-Meshes `assets/processed/weather/wx_*.glb` (Projekteigenwerk, per Skript erzeugt) haben keine Zeile in `assets/licenses/registry.json` | ALPHA-06 |
+| A4-06 | P2 | Hören ist vollständig offen (A-20, A-21); die Messungen belegen Technik, nicht Klang | offen (Inhaber) |
