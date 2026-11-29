@@ -2,7 +2,7 @@
 
 Datum: 2026-11-29 · Branch `demo` · Basis `a1e93c59` (ALPHA-02, gepusht). **Es wurde kein Spielcode, keine Konfiguration und kein Asset geändert**; dieses WP besteht aus Prüfläufen und Berichten.
 
-**WP-Status: PASS mit Auflagen.** Alle Menüpfade, Pause, Einstellungen, Bestätigen/Zurück, Neustart, Verlassen, Fokus und drei Fenstergrößen sind mit Tastatur, Maus und einem virtuellen Xbox-Pad in der echten Engine bestanden (kein Fokus-Softlock, keine abgeschnittene Anzeige in 126 Layout-Fällen, 0 Überlappungen). **Nicht geprüft und nicht zu bewerben:** echte Controller (kein Gerät am Rechner), Windows, Deutsch (existiert nicht), PlayStation, Steam Deck. Auflage: die Tastenläufe sind nur bei einem Lauf zur Zeit belegt (siehe §3), ein Fall der Pause-Matrix war einmal intermittierend rot.
+**WP-Status: PASS mit Auflagen.** Alle Menüpfade, Pause, Einstellungen, Bestätigen/Zurück, Neustart, Verlassen, Fokus und drei Fenstergrößen sind mit Tastatur, Maus und einem virtuellen Xbox-Pad in der echten Engine bestanden (kein Fokus-Softlock, keine abgeschnittene Anzeige in 126 Layout-Fällen, 0 Überlappungen). **Nachtrag desselben Tages:** ein echter Controller (8BitDo Ultimate 2C, USB) wurde angesteckt und vom Inhaber von Hand durchgespielt: bestanden laut Inhaber ([controller-matrix.md §1b](controller-matrix.md)). **Nicht geprüft und nicht zu bewerben:** Xbox- und PlayStation-Controller, Windows, Steam Deck. **Deutsch:** der Inhaber hat entschieden, dass das Spiel in der Alpha **englisch bleibt** (kein Sprachschalter, keine Lokalisierung). Auflage: die Tastenläufe sind nur bei einem Lauf zur Zeit belegt (siehe §3), ein Fall der Pause-Matrix war einmal intermittierend rot.
 
 Artefakte: [ui-test-protocol.md](ui-test-protocol.md) (UI-Testprotokoll) · [controller-matrix.md](controller-matrix.md) (Controller-Matrix) · Bilder und Rohdaten unter [artifacts/alpha03/](artifacts/alpha03/) · [defects.md](defects.md) Abschnitt E. Screenshots „der relevanten Fehler/Fixes“: es gab keinen Fehler mit Bildwirkung und keinen Fix; als Beleg liegen sechs Bilder der geprüften Zustände bei (Hauptmenü, Einstellungen Steuerung und Barrierefreiheit, Hilfe, Dialog, Wrong-Way-Warnung).
 
@@ -26,16 +26,24 @@ Einzelheiten je Befehl: [ui-test-protocol.md §1](ui-test-protocol.md). Kurz:
 
 | Kriterium | Stand |
 |---|---|
-| Kernnavigation vollständig per angekündigter Eingabemethode nutzbar; kein Fokus-Softlock | **erfüllt für Tastatur und Maus (Linux)**; für Controller nur **virtuell** (voll durchgespielt, 39 Fokusfälle, 2 × 26 Pausefälle), an echter Hardware NOT RUN. Windows NOT RUN. Als „angekündigte Eingabemethode“ ist nur **Tastatur (und Maus)** belegt |
-| Keine abgeschnittenen kritischen Anzeigen; DE/EN-Kernpfade ohne Platzhalter | **erfüllt für Englisch** (0 abgeschnittene Texte in 126 Fällen, 21073 Text-Passungs-Prüfungen, kein erreichbarer Platzhalter). **Deutsch existiert nicht** und wird nicht angekündigt |
+| Kernnavigation vollständig per angekündigter Eingabemethode nutzbar; kein Fokus-Softlock | **erfüllt für Tastatur und Maus (Linux)**; für Controller virtuell voll durchgespielt (39 Fokusfälle, 2 × 26 Pausefälle) und an **einem echten Gerät** (8BitDo Ultimate 2C, USB, Linux) vom Inhaber von Hand bestanden; Xbox/PlayStation und Windows NOT RUN. Als „angekündigte Eingabemethode“ sind belegt: **Tastatur, Maus, ein getesteter Controller (Linux)** |
+| Keine abgeschnittenen kritischen Anzeigen; DE/EN-Kernpfade ohne Platzhalter | **erfüllt**: das Spiel ist bewusst **nur Englisch** (Entscheidung des Inhabers 2026-11-29), 0 abgeschnittene Texte in 126 Fällen, 21073 Text-Passungs-Prüfungen, kein erreichbarer Platzhalter. Deutsch wird nicht angekündigt |
 | Nicht durchführbare Controller-/OS-Tests explizit NOT RUN; keine entsprechende Support-Behauptung | **erfüllt**: [controller-matrix.md](controller-matrix.md) führt echte Xbox-/PlayStation-Controller, Windows und Steam Deck als NOT RUN und formuliert, was die Beschreibung nicht sagen darf |
+
+## 4b. Nachtrag: echter Controller und Entscheidung zur Sprache
+
+- **Controller:** am Rechner hängt seit 18:38 ein 8BitDo Ultimate 2C. Erkennung mit SDL-Zuordnung und Ruhezustand (kein Drift) gemessen; geführter Handtest durch den Inhaber (7 Schritte) bestanden, Details und Grenzen in [controller-matrix.md §1b](controller-matrix.md).
+- **Sprache:** der Inhaber hat entschieden, dass das Spiel englisch bleibt. Damit ist D-02 keine offene Lücke mehr, sondern eine Festlegung (E-8): Alpha nur Englisch.
+- **Nebenbefund A3-07:** der Start mit `racing.project_arg` und abweichendem Fenstermodus löst den eingebauten Neustart in den Vollbildmodus aus und schreibt dabei zwei Skriptfehler ins Log (siehe `defects.md`).
+- Die dabei angelegten Test-Profile (`alpha03-realpad*`, `a3v*`) habe ich wieder gelöscht.
 
 ## 5. Manuelle Tests
 
 | Test | Ergebnis |
 |---|---|
 | Menüs und Rennen von Hand mit Tastatur/Maus bedienen | **NOT RUN** (kein Mensch am Gerät; Skriptläufe) |
-| Echter Xbox-/PlayStation-Controller, An-/Abstecken, Stickgefühl | **NOT RUN** |
+| Echter Controller (8BitDo Ultimate 2C, USB, Linux): Menüs, Einstellungen, Rennen, Pause, Retry, An-/Abstecken, Stickgefühl | **PASS laut Inhaber** (7 Schritte, keine Auffälligkeit); Erkennung und Ruhezustand von mir gemessen; Eingaben und Hot-Plug nicht aufgezeichnet |
+| Echter Xbox-/PlayStation-Controller | **NOT RUN** |
 | Windows (Tastatur, Maus, Controller, Fenster/Vollbild) | **NOT RUN** |
 | 2560×1440, 2560×1600, 4:3, Ultrawide, Steam Deck | **NOT RUN** |
 | Lesbarkeit des HUD über wechselndem 3D-Hintergrund durch einen Menschen; Farbfehlsichtigkeit | **NOT RUN** (die Kontrastmessung im Rennbild ist nicht belastbar, Sprint 2 S-13) |
@@ -43,15 +51,15 @@ Einzelheiten je Befehl: [ui-test-protocol.md §1](ui-test-protocol.md). Kurz:
 
 ## 6. Verbleibende Risiken und Folgeaufgaben
 
-- **Echte Controller ungeprüft (B-04):** die komplette Controller-Bedienung ist nur über ein virtuelles `uinput`-Pad belegt. Treiber-, Mapping- und Latenzprobleme echter Geräte (insbesondere PlayStation und Windows/XInput) bleiben unentdeckt. Beschreibung darf Controller nicht als getestet nennen.
+- **Controller nur an einem Gerät geprüft (B-04):** ein 8BitDo Ultimate 2C unter Linux (vom Inhaber von Hand, ohne Aufzeichnung der Eingaben); alles andere (Xbox, PlayStation, Bluetooth, Windows/XInput) nur über das virtuelle `uinput`-Pad. Die Beschreibung darf nur „getestet mit einem 8BitDo Ultimate 2C unter Linux“ sagen.
 - **Windows ungeprüft (B-02):** Fenster-/Vollbildverhalten, Eingabe und Pfade unter Windows sind NOT RUN.
-- **Nur Englisch (D-02):** Store, Menüs und Marketing konsistent halten (ALPHA-08).
+- **Nur Englisch (Entscheidung E-8):** Store, Menüs und Marketing konsistent halten (ALPHA-08); keine Lokalisierungsaussage.
 - **Intermittierend verlorenes Bestätigen im Pause-Dialog (A3-01, P3):** einmal in vier Läufen sichtbar, unter Last; keine Wirkung außer einem erneuten Tippen.
 - **HUD-Kontrast im Rennbild nicht messbar (A3-04):** menschliche Sichtprüfung (z. B. in ALPHA-09 beim Aufnehmen der Screenshots) nötig.
 - **Titel „Demo v…“** bis ALPHA-06 (E-3).
 - **QA-Praxis:** Tastenproben nur nacheinander laufen lassen; mehrere gleichzeitige `./tools/defold`-Aufrufe überschreiben sich (A2-09).
 
-Folgeaufgaben: E-5 (Controller und Windows) klären; vor dem Release-Gate (ALPHA-10) die drei Controller-Proben an echter Hardware wiederholen, falls ein Controller beschafft wird; ALPHA-04 (Audio und FX) kann beginnen.
+Folgeaufgaben: E-5 für Windows klären (Controller teilweise erledigt: ein Gerät unter Linux); die Controller-Proben bei Bedarf mit einem Xbox- oder PlayStation-Controller wiederholen; ALPHA-04 (Audio und FX) kann beginnen.
 
 ## 7. Commit-Referenz
 
