@@ -11,7 +11,7 @@ tests/input_devices.lua). 'gameplay' in SLOW is tests/gameplay.lua itself. SLOW 
 CORE=(
     'polish', 'world_life', 'racers', 'roster', 'track_features', 'lap_budget', 'foundation', 'championship',
     'championship_commit', 'competitive_ai', 'final_polish', 'race_polish', 'race_intro', 'race_intro_shell',
-    'ai_random', 'ai_calibration', 'rivalry', 'pitstop', 'surface_lines', 'forecast', 'tyre_damage', 'tyre_choice',
+    'ai_random', 'ai_calibration', 'rivalry', 'pitstop', 'pit_bay_route', 'surface_lines', 'forecast', 'tyre_damage', 'tyre_choice',
     'strategy', 'tactics_highlights', 'revenge', 'human_benchmark', 'automation_bridge', 'devtools', 'audio',
     'elevation', 'hazards', 'zones', 'tracks', 'razorline_cut', 'razorline_circuit', 'razorline_pit',
     'razorline_exploit', 'cathedral_circuit', 'cathedral_cuts', 'cathedral_pit', 'cathedral_exploit',

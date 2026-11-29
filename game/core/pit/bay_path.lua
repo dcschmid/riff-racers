@@ -1,6 +1,23 @@
 -- A private service detour over the existing drivable apron; no geometry/teleports.
 local util=require "game.core.math"
 local M={}
+-- Metres between a kart's centre and the centre line of a pit wall that keep the kart off the wall. A kart driven into the Thunderforge pit wall came to
+-- rest 2.05 m from that line (kart body plus half the wall's thickness, measured in the engine); 0.45 m are left for steering error.
+M.WALL_CLEAR=2.5
+local function wall_distance(walls,x,z)
+    local best=math.huge
+    for _,wall in ipairs(walls or {}) do
+        for i=1,#wall.points-1 do
+            local a,b=wall.points[i],wall.points[i+1]
+            local ax,az,bx,bz=a[1] or a.x,a[2] or a.z,b[1] or b.x,b[2] or b.z
+            local dx,dz=bx-ax,bz-az
+            local len2=dx*dx+dz*dz
+            local u=len2>0 and math.max(0,math.min(1,((x-ax)*dx+(z-az)*dz)/len2)) or 0
+            best=math.min(best,math.sqrt((x-(ax+dx*u))^2+(z-(az+dz*u))^2))
+        end
+    end
+    return best
+end
 local function ease(a,b,t)
     local u=math.max(0,math.min(1,(t-a)/(b-a)))
     return u*u*(3-2*u)
@@ -45,8 +62,15 @@ function M.route(track,index)
         local shift=(part*ease(bay.s-30,bay.s-14,s)
             +(math.abs(lateral)-part)*ease(start,math.max(start+5,bay.s-5),s))
             *(1-ease(bay.s+1,bay.s+10,s))*(lateral<0 and -1 or 1)
-        r.points[#r.points+1]={x=a.x+(b.x-a.x)*u+math.cos(yaw)*shift,
-            z=a.z+(b.z-a.z)*u-math.sin(yaw)*shift,
+        local bx,bz=a.x+(b.x-a.x)*u,a.z+(b.z-a.z)*u
+        -- The shift is what the bay needs; where the lane is still walled in (before the garage opening, behind the last bay) it may not take the kart
+        -- into a wall. At 2.5 m the first bays of a 4 m wide lane (Thunderforge, Frostfire Run) put the kart against the wall: it stopped, was reset 20 s
+        -- later and drove into the wall again, for ever. The shift is taken back until the kart is clear; the rest is made where the wall opens.
+        while shift~=0 and wall_distance(pit.walls,bx+math.cos(yaw)*shift,bz-math.sin(yaw)*shift)<M.WALL_CLEAR do
+            shift=math.abs(shift)>.1 and shift-(shift>0 and .1 or -.1) or 0
+        end
+        r.points[#r.points+1]={x=bx+math.cos(yaw)*shift,
+            z=bz-math.sin(yaw)*shift,
             speed=math.abs(s-bay.s)<25 and 6 or (a.speed or 15)}
     end
     local total=0
