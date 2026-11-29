@@ -1,0 +1,33 @@
+{
+ "preset": "music-final-lap-cover",
+ "version": 1,
+ "kind": "music",
+ "generator": "gaf_acestep",
+ "pack": "music-final-lap",
+ "gap_rows": [
+  "GM-MUS-03"
+ ],
+ "use_case": "Final-lap variant of a race track made by GAF cover mode: the source is an excerpt of the track's own master, so tempo and (largely) key come from the song itself and are measured, not hoped for.",
+ "playback": "loop",
+ "gaf": {
+  "duration": 60
+ },
+ "prompt": {
+  "template": "{subject} Instrumental, no vocals, no choir, no spoken words.",
+  "style": "Instrumental, no vocals, no choir, no spoken words."
+ },
+ "delivery": {
+  "channels_runtime": 2,
+  "max_length_s": 200.0,
+  "note": "Existing race cues are 146 to 200 s stereo Ogg. 'Loop' means the end is checked for a clean return (S4-09 loop check); phrase loops were never approved (LISTENING.md). S4-06 test (same seed, two runs): 9.6 s and 9.2 s for 10 s requested; raw level about -9 LUFS at +0.1 dBTP; the BPM measure gave 223 with confidence 1.5 to 1.6 (unusable)."
+ },
+ "vram": {
+  "min_free_mib": 4600,
+  "basis": "GAF figure for a music generation. Measured: +2705 MiB added (3052 MiB used at peak) for a 10 s job in S4-04 and again in S4-06; longer tracks NOT MEASURED (vae_chunk is the lever)."
+ },
+ "license": {
+  "stage": "CLEAR",
+  "ref": "L20"
+ },
+ "notes": "S4-08. A cover job names its source (path in the candidate store, sha256, length); gaf keeps the length of the source, so no --duration is passed. The subject carries the track's own brief and the final-lap intensity. Compatibility with the race cue (tempo, key) is measured in S4-08, listened to in S4-09. Do not replace the existing race cues. Tempo: --bpm is passed to ACE-Step and followed (S4-08 measurement: five hints, every one met within 2 % at some octave; the measured pulse may be half or double time). Key is NOT controllable per call (music.keyscale lives in the global gaf config, which this project does not change). Measure the real tempo and key with tools/audio_pipeline/music_measure.py (the GAF script gaf-quality.py is a coarse cross-check: integer BPM from 20 ms blocks)."
+}

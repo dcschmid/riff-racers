@@ -1,0 +1,5 @@
+sound: "/assets/audio/processed/music/gaf/w01_05_frostfire_run_final_lap_v1.ogg"
+looping: 0
+group: "music"
+gain: 1
+speed: 1

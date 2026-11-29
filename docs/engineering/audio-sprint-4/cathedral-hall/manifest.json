@@ -1,0 +1,135 @@
+{
+ "candidates": [
+  {
+   "approved": false,
+   "duration_s": 1.6,
+   "fade_out": 0.45,
+   "file": "candidates/cathedral-hall/hall-clank-r1.wav",
+   "format": "48000 Hz 1 ch PCM16",
+   "id": "hall-clank-r1",
+   "integrated_lufs": -28.6,
+   "ir_bands_hz_and_rt_factor": [
+    [
+     125,
+     1.35
+    ],
+    [
+     500,
+     1.0
+    ],
+    [
+     2000,
+     0.65
+    ],
+    [
+     6000,
+     0.35
+    ]
+   ],
+   "ir_seed": 24,
+   "length": 1.6,
+   "license": "derived from a CC0 project sound (L36 / Kenney L32 as the clank has it) and an impulse response of our own: no recording",
+   "listening": "pending",
+   "note": "the existing metal clank (0.5 s) in a small stone hall: a tail of about a second and a half",
+   "owner_heard": null,
+   "predelay_s": 0.025,
+   "rt60": 1.6,
+   "sample_peak_db": -12.0,
+   "sha256": "f3ec9fef1bdcd398eef04caa9d906fc880d0a105d2cfc17dd426b1aac6ae6b5d",
+   "source": "assets/audio/processed/worlds/iron_chorus/metal_clank.wav",
+   "source_sha256": "5131770b1cf72a6d64fb2e5a0ce5e638ada8cb483c1dbd0b551d9d91295c7b3d",
+   "source_sound": "metal_clank / mw_metal_clank",
+   "source_tail_30db_s": 0.22,
+   "tail_30db_s": 0.6,
+   "wet_db": -12.0
+  },
+  {
+   "approved": false,
+   "duration_s": 2.4,
+   "fade_out": 0.7,
+   "file": "candidates/cathedral-hall/hall-clank-r2.wav",
+   "format": "48000 Hz 1 ch PCM16",
+   "id": "hall-clank-r2",
+   "integrated_lufs": -29.4,
+   "ir_bands_hz_and_rt_factor": [
+    [
+     125,
+     1.35
+    ],
+    [
+     500,
+     1.0
+    ],
+    [
+     2000,
+     0.65
+    ],
+    [
+     6000,
+     0.35
+    ]
+   ],
+   "ir_seed": 24,
+   "length": 2.4,
+   "license": "derived from a CC0 project sound (L36 / Kenney L32 as the clank has it) and an impulse response of our own: no recording",
+   "listening": "pending",
+   "note": "the same clank in a cathedral: a tail of about three seconds, cut at 2.4 s",
+   "owner_heard": null,
+   "predelay_s": 0.025,
+   "rt60": 3.0,
+   "sample_peak_db": -12.0,
+   "sha256": "1c246ba57e1feadac35449304e2fdcde3a0409c1cee0205c2f17563bd1cd60fe",
+   "source": "assets/audio/processed/worlds/iron_chorus/metal_clank.wav",
+   "source_sha256": "5131770b1cf72a6d64fb2e5a0ce5e638ada8cb483c1dbd0b551d9d91295c7b3d",
+   "source_sound": "metal_clank / mw_metal_clank",
+   "source_tail_30db_s": 0.22,
+   "tail_30db_s": 0.96,
+   "wet_db": -12.0
+  },
+  {
+   "approved": false,
+   "duration_s": 2.4,
+   "fade_out": 0.7,
+   "file": "candidates/cathedral-hall/hall-clank-r3.wav",
+   "format": "48000 Hz 1 ch PCM16",
+   "id": "hall-clank-r3",
+   "integrated_lufs": -28.9,
+   "ir_bands_hz_and_rt_factor": [
+    [
+     125,
+     1.35
+    ],
+    [
+     500,
+     1.0
+    ],
+    [
+     2000,
+     0.65
+    ],
+    [
+     6000,
+     0.35
+    ]
+   ],
+   "ir_seed": 24,
+   "length": 2.4,
+   "license": "derived from a CC0 project sound (L36 / Kenney L32 as the clank has it) and an impulse response of our own: no recording",
+   "listening": "pending",
+   "note": "the same cathedral tail, 6 dB lower under the clank: the room is there, the clank stays a clank",
+   "owner_heard": null,
+   "predelay_s": 0.025,
+   "rt60": 3.0,
+   "sample_peak_db": -12.0,
+   "sha256": "3b212a4f449df053995245f4faaed699393c3f4de84bfbf303a471df1cd38814",
+   "source": "assets/audio/processed/worlds/iron_chorus/metal_clank.wav",
+   "source_sha256": "5131770b1cf72a6d64fb2e5a0ce5e638ada8cb483c1dbd0b551d9d91295c7b3d",
+   "source_sound": "metal_clank / mw_metal_clank",
+   "source_tail_30db_s": 0.22,
+   "tail_30db_s": 0.66,
+   "wet_db": -18.0
+  }
+ ],
+ "rate": 48000,
+ "schema": "rr-cathedral-hall/1"
+}

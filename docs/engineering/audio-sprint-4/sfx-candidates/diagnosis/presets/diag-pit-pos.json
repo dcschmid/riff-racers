@@ -1,0 +1,38 @@
+{
+ "preset": "diag-pit-pos",
+ "version": 1,
+ "kind": "sfx",
+ "generator": "gaf_sa3",
+ "pack": "pit",
+ "gap_rows": [
+  "GM-PIT-03",
+  "GM-PIT-05",
+  "GM-PIT-06"
+ ],
+ "use_case": "Pit-stop work sounds on the shared service clock (wheel off/laid down, wheel fitted; optional halt at the bay). Played one-shot by game/core/audio/pit.lua windows.",
+ "playback": "one_shot",
+ "gaf": {
+  "backend": "sa3",
+  "duration": 2,
+  "steps": 8,
+  "cfg": 1.0
+ },
+ "prompt": {
+  "template": "{subject}, close-up recording",
+  "style": "close-up recording"
+ },
+ "delivery": {
+  "channels_runtime": 1,
+  "max_length_s": 0.9,
+  "note": "gaf delivers 48 kHz stereo 16 bit WAV (sa3 writes 44.1 kHz, gaf's ffmpeg step resamples; measured in the S4-06 test job), raw level about -13 LUFS at -0.0 dBTP (hot); S4-09 downmixes, trims and fades to the runtime budget. Existing pit sounds are 0.23 to 0.45 s mono (audio-inventory.csv)."
+ },
+ "vram": {
+  "min_free_mib": 2000,
+  "basis": "S4-06 test job (sfx-pit, 2 s): +727 MiB added, 1074 MiB used at peak, 2.6 to 3.5 s wall; 2000 MiB is a margin of about 2.7x. Longer durations NOT MEASURED (each job records its own gpu.vram_added_mib)."
+ },
+ "license": {
+  "stage": "REVIEW",
+  "ref": "L13"
+ },
+ "notes": "DIAGNOSIS ONLY (S4-07 listening result): positive wording without negations and the generator default cfg 1.0. Not a production preset."
+}

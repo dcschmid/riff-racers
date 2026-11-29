@@ -1,0 +1,2984 @@
+{
+ "before_profile": {
+  "accents": {
+   "bell_tower": [
+    "mw_structure_creak",
+    "mw_bell_toll",
+    "mw_metal_clank"
+   ],
+   "grand_apse": [
+    "mw_structure_creak",
+    "mw_bell_toll"
+   ],
+   "nave": [
+    "mw_structure_creak"
+   ],
+   "north_transept": [
+    "mw_structure_creak"
+   ],
+   "ruined_gallery": [
+    "mw_structure_creak",
+    "mw_bell_toll"
+   ],
+   "south_transept": [
+    "mw_structure_creak"
+   ]
+  },
+  "bank": "metal_world_1",
+  "emitters": [
+   {
+    "gain": 0.45,
+    "prefix": "torch",
+    "radius": 18,
+    "sound": "mw_fire_crackle"
+   },
+   {
+    "gain": 0.6,
+    "prefix": "portal_brazier",
+    "radius": 26,
+    "sound": "mw_fire_crackle"
+   },
+   {
+    "gain": 0.6,
+    "prefix": "apse_brazier",
+    "radius": 28,
+    "sound": "mw_fire_crackle"
+   },
+   {
+    "gain": 0.5,
+    "prefix": "bell_tower",
+    "radius": 40,
+    "sound": "mw_chain_rattle"
+   },
+   {
+    "gain": 0.55,
+    "prefix": "bell_portal",
+    "radius": 55,
+    "sound": "mw_chain_rattle"
+   },
+   {
+    "gain": 0.7,
+    "prefix": "gargoyle",
+    "radius": 32,
+    "sound": "mw_fire_crackle"
+   },
+   {
+    "gain": 0.4,
+    "prefix": "jump_gate",
+    "radius": 55,
+    "sound": "mw_wind_gust"
+   },
+   {
+    "gain": 0.3,
+    "prefix": "cloister_gate",
+    "radius": 32,
+    "sound": "mw_wind_gust"
+   },
+   {
+    "gain": 0.55,
+    "prefix": "stand",
+    "radius": 85,
+    "sound": "mw_crowd_distant"
+   },
+   {
+    "gain": 0.45,
+    "prefix": "balcony",
+    "radius": 60,
+    "sound": "mw_crowd_distant"
+   }
+  ],
+  "fade_seconds": 1.1,
+  "global_layers": {
+   "ambient_cathedral": 0.4,
+   "mw_machinery": 0.15
+  },
+  "metal_routes": [],
+  "zones": {
+   "bell_tower": {
+    "mw_chain_rattle": 0.6,
+    "mw_wind_gust": 0.4
+   },
+   "cloister": {
+    "mw_fire_crackle": 0.35,
+    "mw_wind_gust": 0.2
+   },
+   "final_nave": {
+    "mw_cavern_drone": 0.3,
+    "mw_crowd_distant": 0.4,
+    "mw_fire_crackle": 0.3
+   },
+   "grand_apse": {
+    "mw_cavern_drone": 0.3,
+    "mw_fire_crackle": 0.3,
+    "mw_wind_gust": 0.4,
+    "mw_wind_high": 0.2
+   },
+   "nave": {
+    "mw_cavern_drone": 0.4,
+    "mw_crowd_distant": 0.3
+   },
+   "north_transept": {
+    "mw_cavern_drone": 0.35,
+    "mw_wind_gust": 0.3
+   },
+   "pit": {
+    "mw_crowd_distant": 0.35,
+    "mw_fire_crackle": 0.25
+   },
+   "ruined_gallery": {
+    "mw_cavern_drone": 0.25,
+    "mw_wind_gust": 0.5,
+    "mw_wind_high": 0.3
+   },
+   "south_transept": {
+    "mw_cavern_drone": 0.3,
+    "mw_tunnel_rumble": 0.35
+   }
+  }
+ },
+ "note": "S4-24: runs of tools/audio_pipeline/world_mix.py capture + analyze on Cathedral Circuit (cathedral_of_ash), Defold 1.14.1 debug engine, Radeon 890M, seed 731, racing.audio_state=1, OpenAL Soft wave backend, music off. baseline_* = the profile of HEAD bb06551 on the build WITHOUT the emitter arbitration fix of this package; before_* = the same profile with the fix and the accent recorder; after_* = the profile of S4-24. *_bed = racing.audio_bed_only=1, *_lap = one kart two laps, *_field = twelve AI karts 130 s.",
+ "runs": {
+  "after_bed": {
+   "accents": {
+    "bands_hz": [
+     31.5,
+     63,
+     125,
+     250,
+     500,
+     1000,
+     2000,
+     4000,
+     8000,
+     16000
+    ],
+    "events_total": 16,
+    "sounds": {
+     "mw_bell_toll": {
+      "events": 5,
+      "max_rise_db": [
+       4.2,
+       0.6,
+       10.5,
+       9.7,
+       11.6,
+       5.4,
+       3.9,
+       0.8,
+       1.4,
+       0.1
+      ],
+      "median_rise_db": [
+       -0.1,
+       0.3,
+       10.4,
+       9.1,
+       10.8,
+       3.2,
+       0.4,
+       0.4,
+       0.5,
+       0.0
+      ],
+      "zones": [
+       "grand_apse",
+       "ruined_gallery"
+      ]
+     },
+     "mw_metal_clank": {
+      "events": 2,
+      "max_rise_db": [
+       1.3,
+       2.5,
+       -0.1,
+       -1.2,
+       -1.7,
+       0.1,
+       0.1,
+       3.3,
+       3.0,
+       0.5
+      ],
+      "median_rise_db": [
+       -2.2,
+       0.1,
+       -1.9,
+       -2.9,
+       -2.1,
+       -0.5,
+       -2.2,
+       1.4,
+       1.8,
+       -0.9
+      ],
+      "zones": [
+       "bell_tower"
+      ]
+     },
+     "mw_structure_creak": {
+      "events": 9,
+      "max_rise_db": [
+       2.8,
+       1.8,
+       1.5,
+       1.7,
+       3.2,
+       5.0,
+       5.8,
+       1.0,
+       2.2,
+       0.6
+      ],
+      "median_rise_db": [
+       -1.7,
+       -0.1,
+       -0.3,
+       0.4,
+       2.0,
+       4.2,
+       4.0,
+       -0.8,
+       -1.3,
+       -0.4
+      ],
+      "zones": [
+       "grand_apse",
+       "nave",
+       "ruined_gallery",
+       "south_transept"
+      ]
+     }
+    }
+   },
+   "ambience_voices_peak": 8,
+   "category_full_lines": 26,
+   "denied": {
+    "by_reason": "0/0/9/21/0",
+    "top": "category_full:mw_fire_crackle=13,same_sound:mw_crowd_distant=8,category_full:mw_wind_high=3"
+   },
+   "mode": "bed",
+   "recorded_s": 207.4,
+   "sample_peak_dbfs": -23.66,
+   "samples_at_full_scale": 0,
+   "script_errors": 0,
+   "sound_api": [
+    "get_group_gain",
+    "get_group_name",
+    "get_groups",
+    "get_peak",
+    "get_rms",
+    "is_music_playing",
+    "is_phone_call_active",
+    "pause",
+    "play",
+    "set_gain",
+    "set_group_gain",
+    "set_pan",
+    "stop"
+   ],
+   "track": "cathedral_of_ash",
+   "zones": {
+    "bell_tower": {
+     "balance_db": 1.05,
+     "bands_db": [
+      -71.9,
+      -59.2,
+      -41.6,
+      -41.6,
+      -50.3,
+      -56.0,
+      -61.2,
+      -68.7,
+      -77.4,
+      -104.0
+     ],
+     "correlation": 0.992,
+     "emitters": [
+      "mw_crowd_distant",
+      "mw_fire_crackle"
+     ],
+     "gain_error": 0.005,
+     "layers_not_running": [],
+     "lufs_median": -36.2,
+     "mono_fold_db": -0.03,
+     "seconds": 14.0,
+     "true_peak_max": -25.3,
+     "visits": 2
+    },
+    "cloister": {
+     "balance_db": 0.0,
+     "bands_db": [
+      -78.5,
+      -64.2,
+      -48.5,
+      -51.0,
+      -59.0,
+      -65.3,
+      -67.5,
+      -61.1,
+      -65.6,
+      -93.4
+     ],
+     "correlation": 1.0,
+     "emitters": [],
+     "gain_error": 0.014,
+     "layers_not_running": [],
+     "lufs_median": -44.0,
+     "mono_fold_db": 0.0,
+     "seconds": 3.0,
+     "true_peak_max": -31.9,
+     "visits": 2
+    },
+    "final_nave": {
+     "balance_db": 0.0,
+     "bands_db": [
+      -63.6,
+      -60.9,
+      -48.3,
+      -49.6,
+      -56.1,
+      -54.5,
+      -62.7,
+      -61.8,
+      -66.2,
+      -94.7
+     ],
+     "correlation": 1.0,
+     "emitters": [
+      "mw_crowd_distant"
+     ],
+     "gain_error": 0.003,
+     "layers_not_running": [],
+     "lufs_median": -42.2,
+     "mono_fold_db": 0.0,
+     "seconds": 23.0,
+     "true_peak_max": -30.8,
+     "visits": 2
+    },
+    "grand_apse": {
+     "balance_db": 0.03,
+     "bands_db": [
+      -62.6,
+      -56.8,
+      -43.5,
+      -42.9,
+      -50.6,
+      -57.1,
+      -68.6,
+      -69.9,
+      -77.9,
+      -103.3
+     ],
+     "correlation": 1.0,
+     "emitters": [
+      "mw_fire_crackle"
+     ],
+     "gain_error": 0.001,
+     "layers_not_running": [],
+     "lufs_median": -38.8,
+     "mono_fold_db": 0.0,
+     "seconds": 20.0,
+     "true_peak_max": -25.9,
+     "visits": 2
+    },
+    "nave": {
+     "balance_db": 0.06,
+     "bands_db": [
+      -61.5,
+      -57.8,
+      -48.0,
+      -48.1,
+      -54.0,
+      -53.6,
+      -63.3,
+      -69.8,
+      -77.0,
+      -104.8
+     ],
+     "correlation": 0.998,
+     "emitters": [],
+     "gain_error": 0.006,
+     "layers_not_running": [],
+     "lufs_median": -41.8,
+     "mono_fold_db": -0.005,
+     "seconds": 11.0,
+     "true_peak_max": -30.9,
+     "visits": 2
+    },
+    "north_transept": {
+     "balance_db": -0.055,
+     "bands_db": [
+      -60.3,
+      -56.9,
+      -48.0,
+      -47.5,
+      -54.4,
+      -54.3,
+      -61.7,
+      -69.4,
+      -78.3,
+      -104.7
+     ],
+     "correlation": 0.995,
+     "emitters": [
+      "mw_fire_crackle"
+     ],
+     "gain_error": 0.005,
+     "layers_not_running": [],
+     "lufs_median": -41.7,
+     "mono_fold_db": -0.015,
+     "seconds": 9.0,
+     "true_peak_max": -26.3,
+     "visits": 2
+    },
+    "pit": {
+     "balance_db": 0.0,
+     "bands_db": [
+      -87.9,
+      -72.0,
+      -49.1,
+      -51.8,
+      -60.7,
+      -60.3,
+      -68.2,
+      -63.8,
+      -68.6,
+      -96.3
+     ],
+     "correlation": 1.0,
+     "emitters": [],
+     "gain_error": 0.039,
+     "layers_not_running": [],
+     "lufs_median": -57.1,
+     "mono_fold_db": 0.0,
+     "seconds": 2.0,
+     "true_peak_max": 0.0,
+     "visits": 2
+    },
+    "ruined_gallery": {
+     "balance_db": 0.445,
+     "bands_db": [
+      -64.4,
+      -56.2,
+      -44.0,
+      -43.2,
+      -51.2,
+      -55.0,
+      -58.8,
+      -64.2,
+      -74.5,
+      -96.2
+     ],
+     "correlation": 0.996,
+     "emitters": [
+      "mw_crowd_distant",
+      "mw_fire_crackle"
+     ],
+     "gain_error": 0.001,
+     "layers_not_running": [
+      "mw_wind_high"
+     ],
+     "lufs_median": -37.5,
+     "mono_fold_db": -0.01,
+     "seconds": 55.0,
+     "true_peak_max": -23.7,
+     "visits": 2
+    },
+    "south_transept": {
+     "balance_db": -0.035,
+     "bands_db": [
+      -63.7,
+      -57.9,
+      -48.0,
+      -48.0,
+      -54.0,
+      -58.3,
+      -70.0,
+      -66.0,
+      -71.0,
+      -99.0
+     ],
+     "correlation": 0.996,
+     "emitters": [
+      "mw_fire_crackle"
+     ],
+     "gain_error": 0.006,
+     "layers_not_running": [],
+     "lufs_median": -42.2,
+     "mono_fold_db": -0.01,
+     "seconds": 8.0,
+     "true_peak_max": -31.1,
+     "visits": 2
+    }
+   }
+  },
+  "after_field": {
+   "accents": {
+    "bands_hz": [
+     31.5,
+     63,
+     125,
+     250,
+     500,
+     1000,
+     2000,
+     4000,
+     8000,
+     16000
+    ],
+    "events_total": 10,
+    "sounds": {
+     "mw_bell_toll": {
+      "events": 3,
+      "max_rise_db": [
+       6.8,
+       1.1,
+       3.8,
+       3.4,
+       6.1,
+       0.4,
+       0.6,
+       0.5,
+       0.0,
+       -0.8
+      ],
+      "median_rise_db": [
+       -0.7,
+       -1.8,
+       0.9,
+       2.7,
+       1.0,
+       -1.5,
+       -1.2,
+       -1.0,
+       -0.6,
+       -1.5
+      ],
+      "zones": [
+       "grand_apse",
+       "ruined_gallery"
+      ]
+     },
+     "mw_metal_clank": {
+      "events": 1,
+      "max_rise_db": [
+       -1.9,
+       1.1,
+       -2.0,
+       -2.8,
+       0.3,
+       3.2,
+       5.9,
+       2.3,
+       0.6,
+       1.2
+      ],
+      "median_rise_db": [
+       -1.9,
+       1.1,
+       -2.0,
+       -2.8,
+       0.3,
+       3.2,
+       5.9,
+       2.3,
+       0.6,
+       1.2
+      ],
+      "zones": [
+       "bell_tower"
+      ]
+     },
+     "mw_structure_creak": {
+      "events": 6,
+      "max_rise_db": [
+       1.9,
+       1.6,
+       3.6,
+       3.1,
+       3.9,
+       4.5,
+       11.9,
+       10.7,
+       6.8,
+       4.8
+      ],
+      "median_rise_db": [
+       -1.7,
+       -0.8,
+       -0.2,
+       0.6,
+       0.3,
+       0.5,
+       0.6,
+       0.7,
+       0.9,
+       0.3
+      ],
+      "zones": [
+       "grand_apse",
+       "nave",
+       "ruined_gallery"
+      ]
+     }
+    }
+   },
+   "ambience_voices_peak": 8,
+   "category_full_lines": 11,
+   "denied": {
+    "by_reason": "0/0/5/3/0",
+    "top": "same_sound:mw_crowd_distant=4,category_full:mw_wind_gust=2,same_sound:mw_fire_crackle=1"
+   },
+   "field": {
+    "by_kind": {
+     "significant_collision/barrier": 17,
+     "significant_collision/kart": 34,
+     "wall_contact/barrier": 21
+    },
+    "by_zone": {
+     "bell_tower": {
+      "events": 12,
+      "ge_heavy": 0,
+      "ge_light": 4,
+      "player": 0
+     },
+     "final_nave": {
+      "events": 4,
+      "ge_heavy": 0,
+      "ge_light": 0,
+      "player": 0
+     },
+     "grand_apse": {
+      "events": 6,
+      "ge_heavy": 0,
+      "ge_light": 6,
+      "player": 0
+     },
+     "nave": {
+      "events": 6,
+      "ge_heavy": 0,
+      "ge_light": 2,
+      "player": 0
+     },
+     "ruined_gallery": {
+      "events": 10,
+      "ge_heavy": 2,
+      "ge_light": 4,
+      "player": 0
+     },
+     "south_transept": {
+      "events": 34,
+      "ge_heavy": 2,
+      "ge_light": 2,
+      "player": 0
+     }
+    },
+    "events": 72,
+    "impossible": 0,
+    "last_event_t": 126.0,
+    "race_seconds_hint": 134.85,
+    "recorder_last": {
+     "AUDIO_DRIFT": {
+      "active": "true",
+      "drifts": "12",
+      "level": "0.65",
+      "loop": "true",
+      "resumes": "1",
+      "starts": "5",
+      "tier": "0.00",
+      "wet": "1.00"
+     },
+     "AUDIO_FIELD": {
+      "crowded": "1098",
+      "in_range": "1/11",
+      "leaves": "7",
+      "level_carried": "0.621",
+      "near": "1612/1621",
+      "peak_ambience": "8",
+      "peak_music": "1",
+      "peak_sfx": "15",
+      "peak_ui": "1",
+      "rival_voices_peak": "5",
+      "starts": "13",
+      "swaps": "5"
+     },
+     "AUDIO_HITS": {
+      "deduped": "0",
+      "episodes": "0",
+      "escalated": "0",
+      "events": "0",
+      "held": "0",
+      "hits": "0",
+      "ice": "0",
+      "karts": "0",
+      "props": "0",
+      "scrapes": "0",
+      "stone": "0",
+      "walls": "0"
+     },
+     "AUDIO_HITS_RIVALS": {
+      "budget_held": "3",
+      "deduped": "0",
+      "events": "38",
+      "far": "6",
+      "heard": "0",
+      "held": "9",
+      "hits": "0"
+     },
+     "AUDIO_PIT_COUNTS": {
+      "cancels": "0",
+      "cues": "0",
+      "far": "0",
+      "heard": "0",
+      "late": "0",
+      "masked": "0",
+      "picks": "0",
+      "refused": "0",
+      "requests": "0",
+      "services": "1",
+      "taken": "0",
+      "unseen": "6"
+     }
+    }
+   },
+   "mode": "field",
+   "recorded_s": 138.1,
+   "sample_peak_dbfs": -7.97,
+   "samples_at_full_scale": 0,
+   "script_errors": 0,
+   "sound_api": [
+    "get_group_gain",
+    "get_group_name",
+    "get_groups",
+    "get_peak",
+    "get_rms",
+    "is_music_playing",
+    "is_phone_call_active",
+    "pause",
+    "play",
+    "set_gain",
+    "set_group_gain",
+    "set_pan",
+    "stop"
+   ],
+   "track": "cathedral_of_ash",
+   "zones": {
+    "bell_tower": {
+     "balance_db": -0.54,
+     "bands_db": [
+      -30.7,
+      -31.6,
+      -34.7,
+      -35.1,
+      -40.3,
+      -40.5,
+      -39.9,
+      -40.9,
+      -43.0,
+      -56.5
+     ],
+     "correlation": 0.651,
+     "emitters": [
+      "mw_crowd_distant",
+      "mw_fire_crackle"
+     ],
+     "gain_error": 0.004,
+     "layers_not_running": [],
+     "lufs_median": -22.8,
+     "mono_fold_db": -0.83,
+     "seconds": 6.5,
+     "true_peak_max": -9.1,
+     "visits": 1
+    },
+    "cloister": {
+     "balance_db": -2.63,
+     "bands_db": [
+      -29.8,
+      -27.0,
+      -36.7,
+      -38.4,
+      -43.5,
+      -46.0,
+      -49.3,
+      -49.1,
+      -48.9,
+      -62.3
+     ],
+     "correlation": 0.919,
+     "emitters": [],
+     "gain_error": 0.01,
+     "layers_not_running": [],
+     "lufs_median": -24.3,
+     "mono_fold_db": -0.27,
+     "seconds": 1.0,
+     "true_peak_max": -12.7,
+     "visits": 1
+    },
+    "final_nave": {
+     "balance_db": -2.09,
+     "bands_db": [
+      -57.0,
+      -27.7,
+      -26.6,
+      -35.2,
+      -38.6,
+      -38.7,
+      -37.8,
+      -37.5,
+      -41.9,
+      -58.6
+     ],
+     "correlation": 0.664,
+     "emitters": [
+      "mw_crowd_distant",
+      "mw_fire_crackle"
+     ],
+     "gain_error": 0.004,
+     "layers_not_running": [],
+     "lufs_median": -20.4,
+     "mono_fold_db": -0.85,
+     "seconds": 10.5,
+     "true_peak_max": -8.4,
+     "visits": 1
+    },
+    "grand_apse": {
+     "balance_db": -0.925,
+     "bands_db": [
+      -35.5,
+      -27.6,
+      -33.8,
+      -37.2,
+      -42.0,
+      -42.1,
+      -41.8,
+      -42.5,
+      -45.0,
+      -58.6
+     ],
+     "correlation": 0.758,
+     "emitters": [
+      "mw_fire_crackle"
+     ],
+     "gain_error": 0.001,
+     "layers_not_running": [],
+     "lufs_median": -22.9,
+     "mono_fold_db": -0.595,
+     "seconds": 17.0,
+     "true_peak_max": -7.7,
+     "visits": 2
+    },
+    "nave": {
+     "balance_db": 0.24,
+     "bands_db": [
+      -55.0,
+      -31.3,
+      -34.8,
+      -36.3,
+      -40.2,
+      -39.0,
+      -38.0,
+      -39.3,
+      -43.5,
+      -57.1
+     ],
+     "correlation": 0.752,
+     "emitters": [],
+     "gain_error": 0.007,
+     "layers_not_running": [],
+     "lufs_median": -24.9,
+     "mono_fold_db": -0.585,
+     "seconds": 11.0,
+     "true_peak_max": -10.1,
+     "visits": 2
+    },
+    "north_transept": {
+     "balance_db": -0.46,
+     "bands_db": [
+      -49.0,
+      -31.4,
+      -35.4,
+      -36.2,
+      -39.0,
+      -38.5,
+      -39.2,
+      -40.7,
+      -43.4,
+      -54.8
+     ],
+     "correlation": 0.761,
+     "emitters": [
+      "mw_fire_crackle"
+     ],
+     "gain_error": 0.006,
+     "layers_not_running": [],
+     "lufs_median": -24.8,
+     "mono_fold_db": -0.555,
+     "seconds": 9.0,
+     "true_peak_max": -8.7,
+     "visits": 2
+    },
+    "pit": {
+     "balance_db": -0.48,
+     "bands_db": [
+      -30.7,
+      -32.8,
+      -38.5,
+      -43.2,
+      -36.7,
+      -35.6,
+      -48.1,
+      -53.8,
+      -53.4,
+      -66.2
+     ],
+     "correlation": 0.947,
+     "emitters": [],
+     "gain_error": 0.039,
+     "layers_not_running": [],
+     "lufs_median": -27.1,
+     "mono_fold_db": -0.12,
+     "seconds": 1.0,
+     "true_peak_max": -17.1,
+     "visits": 1
+    },
+    "ruined_gallery": {
+     "balance_db": -0.73,
+     "bands_db": [
+      -34.1,
+      -28.9,
+      -32.7,
+      -34.4,
+      -38.1,
+      -38.9,
+      -38.9,
+      -40.6,
+      -41.8,
+      -54.5
+     ],
+     "correlation": 0.746,
+     "emitters": [
+      "mw_crowd_distant",
+      "mw_fire_crackle"
+     ],
+     "gain_error": 0.001,
+     "layers_not_running": [],
+     "lufs_median": -22.5,
+     "mono_fold_db": -0.6,
+     "seconds": 25.5,
+     "true_peak_max": -9.7,
+     "visits": 1
+    },
+    "south_transept": {
+     "balance_db": -1.54,
+     "bands_db": [
+      -38.0,
+      -27.9,
+      -33.0,
+      -36.5,
+      -40.2,
+      -41.0,
+      -41.5,
+      -42.2,
+      -44.5,
+      -57.7
+     ],
+     "correlation": 0.808,
+     "emitters": [
+      "mw_fire_crackle"
+     ],
+     "gain_error": 0.006,
+     "layers_not_running": [],
+     "lufs_median": -23.4,
+     "mono_fold_db": -0.475,
+     "seconds": 8.0,
+     "true_peak_max": -9.9,
+     "visits": 2
+    }
+   }
+  },
+  "after_lap": {
+   "accents": {
+    "bands_hz": [
+     31.5,
+     63,
+     125,
+     250,
+     500,
+     1000,
+     2000,
+     4000,
+     8000,
+     16000
+    ],
+    "events_total": 16,
+    "sounds": {
+     "mw_bell_toll": {
+      "events": 5,
+      "max_rise_db": [
+       22.3,
+       2.2,
+       2.4,
+       2.8,
+       2.6,
+       3.6,
+       3.9,
+       5.0,
+       4.0,
+       6.4
+      ],
+      "median_rise_db": [
+       10.3,
+       0.0,
+       0.9,
+       1.9,
+       1.8,
+       0.4,
+       -0.2,
+       -0.7,
+       0.1,
+       0.3
+      ],
+      "zones": [
+       "grand_apse",
+       "ruined_gallery"
+      ]
+     },
+     "mw_metal_clank": {
+      "events": 2,
+      "max_rise_db": [
+       0.7,
+       2.3,
+       0.1,
+       0.6,
+       1.4,
+       0.1,
+       1.0,
+       1.0,
+       -0.1,
+       -1.4
+      ],
+      "median_rise_db": [
+       -0.3,
+       1.6,
+       -0.9,
+       -0.1,
+       0.8,
+       -1.5,
+       0.3,
+       0.7,
+       -0.2,
+       -2.8
+      ],
+      "zones": [
+       "bell_tower"
+      ]
+     },
+     "mw_structure_creak": {
+      "events": 9,
+      "max_rise_db": [
+       8.6,
+       1.8,
+       1.1,
+       1.8,
+       1.8,
+       3.2,
+       7.8,
+       9.8,
+       6.5,
+       5.1
+      ],
+      "median_rise_db": [
+       -1.8,
+       -1.6,
+       -0.3,
+       -0.3,
+       0.5,
+       0.1,
+       0.0,
+       -0.5,
+       -0.2,
+       -0.4
+      ],
+      "zones": [
+       "grand_apse",
+       "nave",
+       "ruined_gallery",
+       "south_transept"
+      ]
+     }
+    }
+   },
+   "ambience_voices_peak": 8,
+   "category_full_lines": 26,
+   "denied": {
+    "by_reason": "0/0/9/21/0",
+    "top": "category_full:mw_fire_crackle=13,same_sound:mw_crowd_distant=8,category_full:mw_cavern_drone=3"
+   },
+   "mode": "lap",
+   "recorded_s": 210.7,
+   "sample_peak_dbfs": -6.0,
+   "samples_at_full_scale": 0,
+   "script_errors": 0,
+   "sound_api": [
+    "get_group_gain",
+    "get_group_name",
+    "get_groups",
+    "get_peak",
+    "get_rms",
+    "is_music_playing",
+    "is_phone_call_active",
+    "pause",
+    "play",
+    "set_gain",
+    "set_group_gain",
+    "set_pan",
+    "stop"
+   ],
+   "track": "cathedral_of_ash",
+   "zones": {
+    "bell_tower": {
+     "balance_db": 0.015,
+     "bands_db": [
+      -40.8,
+      -24.6,
+      -31.6,
+      -32.4,
+      -39.8,
+      -41.1,
+      -42.4,
+      -40.0,
+      -42.0,
+      -55.4
+     ],
+     "correlation": 0.826,
+     "emitters": [
+      "mw_crowd_distant",
+      "mw_fire_crackle"
+     ],
+     "gain_error": 0.005,
+     "layers_not_running": [],
+     "lufs_median": -20.9,
+     "mono_fold_db": -0.405,
+     "seconds": 14.0,
+     "true_peak_max": -7.5,
+     "visits": 2
+    },
+    "cloister": {
+     "balance_db": -1.115,
+     "bands_db": [
+      -41.6,
+      -24.7,
+      -31.2,
+      -33.9,
+      -39.3,
+      -43.2,
+      -44.8,
+      -44.3,
+      -45.4,
+      -59.3
+     ],
+     "correlation": 0.843,
+     "emitters": [],
+     "gain_error": 0.014,
+     "layers_not_running": [],
+     "lufs_median": -21.7,
+     "mono_fold_db": -0.415,
+     "seconds": 3.0,
+     "true_peak_max": -8.0,
+     "visits": 2
+    },
+    "final_nave": {
+     "balance_db": -0.69,
+     "bands_db": [
+      -51.5,
+      -28.4,
+      -31.2,
+      -35.6,
+      -41.0,
+      -42.3,
+      -44.3,
+      -44.2,
+      -46.5,
+      -57.9
+     ],
+     "correlation": 0.83,
+     "emitters": [
+      "mw_crowd_distant"
+     ],
+     "gain_error": 0.003,
+     "layers_not_running": [],
+     "lufs_median": -23.4,
+     "mono_fold_db": -0.415,
+     "seconds": 23.0,
+     "true_peak_max": -9.3,
+     "visits": 2
+    },
+    "grand_apse": {
+     "balance_db": -0.92,
+     "bands_db": [
+      -31.9,
+      -25.5,
+      -30.6,
+      -33.5,
+      -37.6,
+      -41.1,
+      -43.2,
+      -44.0,
+      -47.6,
+      -61.6
+     ],
+     "correlation": 0.852,
+     "emitters": [
+      "mw_fire_crackle"
+     ],
+     "gain_error": 0.001,
+     "layers_not_running": [],
+     "lufs_median": -21.9,
+     "mono_fold_db": -0.36,
+     "seconds": 20.0,
+     "true_peak_max": -7.9,
+     "visits": 2
+    },
+    "nave": {
+     "balance_db": 0.13,
+     "bands_db": [
+      -38.9,
+      -33.9,
+      -33.8,
+      -33.3,
+      -40.2,
+      -41.5,
+      -43.7,
+      -42.7,
+      -44.5,
+      -57.3
+     ],
+     "correlation": 0.935,
+     "emitters": [],
+     "gain_error": 0.006,
+     "layers_not_running": [],
+     "lufs_median": -24.1,
+     "mono_fold_db": -0.145,
+     "seconds": 11.0,
+     "true_peak_max": -9.4,
+     "visits": 2
+    },
+    "north_transept": {
+     "balance_db": 0.075,
+     "bands_db": [
+      -44.6,
+      -27.2,
+      -34.7,
+      -34.1,
+      -38.4,
+      -39.6,
+      -40.7,
+      -41.4,
+      -43.6,
+      -52.5
+     ],
+     "correlation": 0.873,
+     "emitters": [
+      "mw_fire_crackle"
+     ],
+     "gain_error": 0.005,
+     "layers_not_running": [],
+     "lufs_median": -23.6,
+     "mono_fold_db": -0.285,
+     "seconds": 9.0,
+     "true_peak_max": -7.9,
+     "visits": 2
+    },
+    "pit": {
+     "balance_db": 0.02,
+     "bands_db": [
+      -33.2,
+      -31.9,
+      -38.0,
+      -44.3,
+      -34.8,
+      -35.1,
+      -47.4,
+      -52.7,
+      -52.8,
+      -66.0
+     ],
+     "correlation": 0.976,
+     "emitters": [],
+     "gain_error": 0.039,
+     "layers_not_running": [],
+     "lufs_median": -48.5,
+     "mono_fold_db": -0.05,
+     "seconds": 2.0,
+     "true_peak_max": -16.0,
+     "visits": 2
+    },
+    "ruined_gallery": {
+     "balance_db": -0.235,
+     "bands_db": [
+      -31.5,
+      -24.5,
+      -29.8,
+      -31.2,
+      -37.8,
+      -40.0,
+      -40.5,
+      -40.0,
+      -41.2,
+      -54.0
+     ],
+     "correlation": 0.839,
+     "emitters": [
+      "mw_crowd_distant",
+      "mw_fire_crackle"
+     ],
+     "gain_error": 0.001,
+     "layers_not_running": [
+      "mw_cavern_drone"
+     ],
+     "lufs_median": -20.4,
+     "mono_fold_db": -0.37,
+     "seconds": 55.3,
+     "true_peak_max": -6.3,
+     "visits": 2
+    },
+    "south_transept": {
+     "balance_db": -0.86,
+     "bands_db": [
+      -28.1,
+      -24.0,
+      -33.7,
+      -33.2,
+      -40.2,
+      -43.3,
+      -45.2,
+      -45.0,
+      -46.0,
+      -58.7
+     ],
+     "correlation": 0.871,
+     "emitters": [
+      "mw_fire_crackle"
+     ],
+     "gain_error": 0.006,
+     "layers_not_running": [],
+     "lufs_median": -21.0,
+     "mono_fold_db": -0.32,
+     "seconds": 8.0,
+     "true_peak_max": -7.4,
+     "visits": 2
+    }
+   }
+  },
+  "baseline_bed": {
+   "ambience_voices_peak": 8,
+   "category_full_lines": 35,
+   "denied": {
+    "by_reason": "0/0/64/79/0",
+    "top": "same_sound:mw_crowd_distant=54,category_full:mw_fire_crackle=35,category_full:mw_chain_rattle=31"
+   },
+   "mode": "bed",
+   "recorded_s": 208.9,
+   "sample_peak_dbfs": -18.57,
+   "samples_at_full_scale": 0,
+   "script_errors": 0,
+   "sound_api": [
+    "get_group_gain",
+    "get_group_name",
+    "get_groups",
+    "get_peak",
+    "get_rms",
+    "is_music_playing",
+    "is_phone_call_active",
+    "pause",
+    "play",
+    "set_gain",
+    "set_group_gain",
+    "set_pan",
+    "stop"
+   ],
+   "track": "cathedral_of_ash",
+   "zones": {
+    "bell_tower": {
+     "balance_db": 1.5,
+     "bands_db": [
+      -70.9,
+      -58.7,
+      -33.8,
+      -33.8,
+      -42.8,
+      -54.0,
+      -61.6,
+      -70.8,
+      -80.3,
+      -104.2
+     ],
+     "correlation": 0.996,
+     "emitters": [
+      "mw_crowd_distant",
+      "mw_fire_crackle"
+     ],
+     "gain_error": 0.005,
+     "layers_not_running": [
+      "mw_chain_rattle"
+     ],
+     "lufs_median": -27.4,
+     "mono_fold_db": -0.04,
+     "seconds": 14.0,
+     "true_peak_max": -19.0,
+     "visits": 2
+    },
+    "cloister": {
+     "balance_db": 0.0,
+     "bands_db": [
+      -79.5,
+      -65.2,
+      -52.0,
+      -53.1,
+      -61.4,
+      -65.0,
+      -66.9,
+      -61.6,
+      -66.0,
+      -93.8
+     ],
+     "correlation": 1.0,
+     "emitters": [],
+     "gain_error": 0.014,
+     "layers_not_running": [],
+     "lufs_median": -46.2,
+     "mono_fold_db": 0.0,
+     "seconds": 3.0,
+     "true_peak_max": -33.8,
+     "visits": 2
+    },
+    "final_nave": {
+     "balance_db": 0.0,
+     "bands_db": [
+      -63.7,
+      -61.0,
+      -51.6,
+      -51.2,
+      -57.2,
+      -56.1,
+      -63.8,
+      -62.2,
+      -66.4,
+      -94.8
+     ],
+     "correlation": 1.0,
+     "emitters": [
+      "mw_crowd_distant"
+     ],
+     "gain_error": 0.003,
+     "layers_not_running": [],
+     "lufs_median": -44.0,
+     "mono_fold_db": 0.0,
+     "seconds": 23.0,
+     "true_peak_max": -32.9,
+     "visits": 2
+    },
+    "grand_apse": {
+     "balance_db": 0.04,
+     "bands_db": [
+      -63.8,
+      -55.5,
+      -41.6,
+      -40.2,
+      -48.0,
+      -54.0,
+      -60.1,
+      -61.2,
+      -66.1,
+      -93.2
+     ],
+     "correlation": 1.0,
+     "emitters": [
+      "mw_fire_crackle"
+     ],
+     "gain_error": 0.003,
+     "layers_not_running": [],
+     "lufs_median": -35.0,
+     "mono_fold_db": 0.0,
+     "seconds": 20.0,
+     "true_peak_max": -20.6,
+     "visits": 2
+    },
+    "nave": {
+     "balance_db": 0.14,
+     "bands_db": [
+      -61.3,
+      -57.6,
+      -51.0,
+      -49.3,
+      -55.0,
+      -55.6,
+      -67.6,
+      -72.8,
+      -80.5,
+      -105.7
+     ],
+     "correlation": 0.994,
+     "emitters": [
+      "mw_crowd_distant"
+     ],
+     "gain_error": 0.006,
+     "layers_not_running": [
+      "mw_crowd_distant"
+     ],
+     "lufs_median": -43.8,
+     "mono_fold_db": -0.015,
+     "seconds": 11.0,
+     "true_peak_max": -32.2,
+     "visits": 2
+    },
+    "north_transept": {
+     "balance_db": -0.115,
+     "bands_db": [
+      -62.3,
+      -56.6,
+      -50.9,
+      -48.5,
+      -55.0,
+      -54.1,
+      -61.4,
+      -71.2,
+      -81.0,
+      -105.2
+     ],
+     "correlation": 0.994,
+     "emitters": [
+      "mw_fire_crackle"
+     ],
+     "gain_error": 0.005,
+     "layers_not_running": [],
+     "lufs_median": -42.8,
+     "mono_fold_db": -0.015,
+     "seconds": 9.0,
+     "true_peak_max": -26.7,
+     "visits": 2
+    },
+    "pit": {
+     "balance_db": 0.45,
+     "bands_db": [
+      -91.6,
+      -75.3,
+      -53.0,
+      -55.4,
+      -64.3,
+      -65.0,
+      -70.1,
+      -64.9,
+      -69.3,
+      -96.8
+     ],
+     "correlation": 0.955,
+     "emitters": [
+      "mw_crowd_distant"
+     ],
+     "gain_error": 0.026,
+     "layers_not_running": [
+      "mw_crowd_distant"
+     ],
+     "lufs_median": -58.6,
+     "mono_fold_db": -0.1,
+     "seconds": 2.0,
+     "true_peak_max": 0.0,
+     "visits": 2
+    },
+    "ruined_gallery": {
+     "balance_db": 0.685,
+     "bands_db": [
+      -64.0,
+      -56.0,
+      -40.6,
+      -39.5,
+      -47.0,
+      -53.2,
+      -58.1,
+      -64.2,
+      -75.2,
+      -95.2
+     ],
+     "correlation": 0.997,
+     "emitters": [
+      "mw_crowd_distant",
+      "mw_fire_crackle"
+     ],
+     "gain_error": 0.001,
+     "layers_not_running": [],
+     "lufs_median": -31.6,
+     "mono_fold_db": -0.015,
+     "seconds": 55.0,
+     "true_peak_max": -19.3,
+     "visits": 2
+    },
+    "south_transept": {
+     "balance_db": -0.04,
+     "bands_db": [
+      -64.8,
+      -57.3,
+      -50.7,
+      -49.1,
+      -54.5,
+      -57.9,
+      -69.3,
+      -67.5,
+      -72.2,
+      -99.9
+     ],
+     "correlation": 0.996,
+     "emitters": [
+      "mw_fire_crackle"
+     ],
+     "gain_error": 0.006,
+     "layers_not_running": [],
+     "lufs_median": -43.6,
+     "mono_fold_db": -0.01,
+     "seconds": 8.0,
+     "true_peak_max": -33.0,
+     "visits": 2
+    }
+   }
+  },
+  "baseline_lap": {
+   "ambience_voices_peak": 8,
+   "category_full_lines": 35,
+   "denied": {
+    "by_reason": "0/0/64/79/0",
+    "top": "same_sound:mw_crowd_distant=54,category_full:mw_fire_crackle=35,category_full:mw_chain_rattle=31"
+   },
+   "mode": "lap",
+   "recorded_s": 211.7,
+   "sample_peak_dbfs": -5.45,
+   "samples_at_full_scale": 0,
+   "script_errors": 0,
+   "sound_api": [
+    "get_group_gain",
+    "get_group_name",
+    "get_groups",
+    "get_peak",
+    "get_rms",
+    "is_music_playing",
+    "is_phone_call_active",
+    "pause",
+    "play",
+    "set_gain",
+    "set_group_gain",
+    "set_pan",
+    "stop"
+   ],
+   "track": "cathedral_of_ash",
+   "zones": {
+    "bell_tower": {
+     "balance_db": 0.13,
+     "bands_db": [
+      -42.7,
+      -24.5,
+      -30.1,
+      -30.5,
+      -38.5,
+      -41.0,
+      -42.5,
+      -40.0,
+      -42.1,
+      -55.5
+     ],
+     "correlation": 0.843,
+     "emitters": [
+      "mw_crowd_distant",
+      "mw_fire_crackle"
+     ],
+     "gain_error": 0.005,
+     "layers_not_running": [
+      "mw_chain_rattle"
+     ],
+     "lufs_median": -20.2,
+     "mono_fold_db": -0.365,
+     "seconds": 14.0,
+     "true_peak_max": -7.3,
+     "visits": 2
+    },
+    "cloister": {
+     "balance_db": -1.325,
+     "bands_db": [
+      -39.1,
+      -25.2,
+      -32.4,
+      -33.5,
+      -38.8,
+      -42.7,
+      -44.5,
+      -44.5,
+      -45.7,
+      -59.5
+     ],
+     "correlation": 0.832,
+     "emitters": [],
+     "gain_error": 0.014,
+     "layers_not_running": [],
+     "lufs_median": -21.9,
+     "mono_fold_db": -0.45,
+     "seconds": 3.0,
+     "true_peak_max": -8.1,
+     "visits": 2
+    },
+    "final_nave": {
+     "balance_db": -0.645,
+     "bands_db": [
+      -51.0,
+      -28.6,
+      -31.4,
+      -35.8,
+      -41.0,
+      -42.2,
+      -44.1,
+      -44.0,
+      -46.2,
+      -57.6
+     ],
+     "correlation": 0.829,
+     "emitters": [
+      "mw_crowd_distant"
+     ],
+     "gain_error": 0.003,
+     "layers_not_running": [],
+     "lufs_median": -23.5,
+     "mono_fold_db": -0.41,
+     "seconds": 23.0,
+     "true_peak_max": -9.3,
+     "visits": 2
+    },
+    "grand_apse": {
+     "balance_db": -0.89,
+     "bands_db": [
+      -31.8,
+      -25.3,
+      -30.4,
+      -32.8,
+      -37.3,
+      -40.9,
+      -42.7,
+      -43.5,
+      -47.2,
+      -61.5
+     ],
+     "correlation": 0.856,
+     "emitters": [
+      "mw_fire_crackle"
+     ],
+     "gain_error": 0.003,
+     "layers_not_running": [],
+     "lufs_median": -21.8,
+     "mono_fold_db": -0.35,
+     "seconds": 20.0,
+     "true_peak_max": -7.8,
+     "visits": 2
+    },
+    "nave": {
+     "balance_db": 0.015,
+     "bands_db": [
+      -38.6,
+      -33.1,
+      -33.8,
+      -33.4,
+      -40.5,
+      -42.4,
+      -45.0,
+      -43.5,
+      -45.2,
+      -57.9
+     ],
+     "correlation": 0.94,
+     "emitters": [
+      "mw_crowd_distant"
+     ],
+     "gain_error": 0.006,
+     "layers_not_running": [
+      "mw_crowd_distant"
+     ],
+     "lufs_median": -24.1,
+     "mono_fold_db": -0.135,
+     "seconds": 11.0,
+     "true_peak_max": -9.0,
+     "visits": 2
+    },
+    "north_transept": {
+     "balance_db": 0.115,
+     "bands_db": [
+      -45.0,
+      -26.8,
+      -35.7,
+      -34.2,
+      -37.9,
+      -39.7,
+      -40.7,
+      -41.7,
+      -44.6,
+      -54.5
+     ],
+     "correlation": 0.874,
+     "emitters": [
+      "mw_fire_crackle"
+     ],
+     "gain_error": 0.005,
+     "layers_not_running": [],
+     "lufs_median": -23.4,
+     "mono_fold_db": -0.285,
+     "seconds": 9.0,
+     "true_peak_max": -7.7,
+     "visits": 2
+    },
+    "pit": {
+     "balance_db": -0.03,
+     "bands_db": [
+      -51.0,
+      -29.6,
+      -35.6,
+      -40.7,
+      -45.3,
+      -47.6,
+      -53.4,
+      -52.7,
+      -51.9,
+      -64.3
+     ],
+     "correlation": 0.975,
+     "emitters": [
+      "mw_crowd_distant"
+     ],
+     "gain_error": 0.026,
+     "layers_not_running": [
+      "mw_crowd_distant"
+     ],
+     "lufs_median": -49.0,
+     "mono_fold_db": -0.06,
+     "seconds": 2.0,
+     "true_peak_max": 0.0,
+     "visits": 2
+    },
+    "ruined_gallery": {
+     "balance_db": -0.115,
+     "bands_db": [
+      -31.5,
+      -24.4,
+      -29.2,
+      -30.3,
+      -37.1,
+      -40.0,
+      -40.4,
+      -39.9,
+      -41.0,
+      -54.0
+     ],
+     "correlation": 0.842,
+     "emitters": [
+      "mw_crowd_distant",
+      "mw_fire_crackle"
+     ],
+     "gain_error": 0.001,
+     "layers_not_running": [],
+     "lufs_median": -20.2,
+     "mono_fold_db": -0.365,
+     "seconds": 55.0,
+     "true_peak_max": -5.4,
+     "visits": 2
+    },
+    "south_transept": {
+     "balance_db": -0.865,
+     "bands_db": [
+      -28.1,
+      -24.0,
+      -34.3,
+      -33.7,
+      -40.7,
+      -43.7,
+      -45.7,
+      -45.6,
+      -46.4,
+      -59.2
+     ],
+     "correlation": 0.879,
+     "emitters": [
+      "mw_fire_crackle"
+     ],
+     "gain_error": 0.006,
+     "layers_not_running": [],
+     "lufs_median": -21.0,
+     "mono_fold_db": -0.295,
+     "seconds": 8.0,
+     "true_peak_max": -7.7,
+     "visits": 2
+    }
+   }
+  },
+  "before_bed": {
+   "accents": {
+    "bands_hz": [
+     31.5,
+     63,
+     125,
+     250,
+     500,
+     1000,
+     2000,
+     4000,
+     8000,
+     16000
+    ],
+    "events_total": 18,
+    "sounds": {
+     "mw_bell_toll": {
+      "events": 5,
+      "max_rise_db": [
+       1.3,
+       3.7,
+       19.1,
+       16.7,
+       18.4,
+       9.2,
+       2.2,
+       0.4,
+       0.8,
+       0.0
+      ],
+      "median_rise_db": [
+       1.1,
+       2.3,
+       18.8,
+       15.9,
+       17.6,
+       7.4,
+       1.3,
+       0.1,
+       0.0,
+       0.0
+      ],
+      "zones": [
+       "grand_apse",
+       "ruined_gallery"
+      ]
+     },
+     "mw_structure_creak": {
+      "events": 13,
+      "max_rise_db": [
+       6.6,
+       5.0,
+       8.7,
+       9.2,
+       10.4,
+       9.1,
+       11.7,
+       2.6,
+       2.1,
+       4.6
+      ],
+      "median_rise_db": [
+       -1.2,
+       0.6,
+       0.2,
+       -0.1,
+       2.5,
+       4.2,
+       4.6,
+       0.1,
+       0.1,
+       -0.1
+      ],
+      "zones": [
+       "bell_tower",
+       "grand_apse",
+       "nave",
+       "north_transept",
+       "ruined_gallery",
+       "south_transept"
+      ]
+     }
+    }
+   },
+   "ambience_voices_peak": 8,
+   "category_full_lines": 35,
+   "denied": {
+    "by_reason": "0/0/12/78/0",
+    "top": "category_full:mw_fire_crackle=47,category_full:mw_chain_rattle=20,same_sound:mw_crowd_distant=8"
+   },
+   "mode": "bed",
+   "recorded_s": 211.0,
+   "sample_peak_dbfs": -19.13,
+   "samples_at_full_scale": 0,
+   "script_errors": 0,
+   "sound_api": [
+    "get_group_gain",
+    "get_group_name",
+    "get_groups",
+    "get_peak",
+    "get_rms",
+    "is_music_playing",
+    "is_phone_call_active",
+    "pause",
+    "play",
+    "set_gain",
+    "set_group_gain",
+    "set_pan",
+    "stop"
+   ],
+   "track": "cathedral_of_ash",
+   "zones": {
+    "bell_tower": {
+     "balance_db": 1.385,
+     "bands_db": [
+      -71.0,
+      -58.5,
+      -33.7,
+      -34.0,
+      -43.0,
+      -54.2,
+      -61.2,
+      -70.8,
+      -80.4,
+      -104.3
+     ],
+     "correlation": 0.996,
+     "emitters": [
+      "mw_crowd_distant",
+      "mw_fire_crackle"
+     ],
+     "gain_error": 0.005,
+     "layers_not_running": [
+      "mw_chain_rattle"
+     ],
+     "lufs_median": -27.3,
+     "mono_fold_db": -0.035,
+     "seconds": 14.0,
+     "true_peak_max": -19.1,
+     "visits": 2
+    },
+    "cloister": {
+     "balance_db": 0.0,
+     "bands_db": [
+      -77.9,
+      -65.2,
+      -52.2,
+      -53.3,
+      -61.5,
+      -65.0,
+      -67.0,
+      -61.5,
+      -65.8,
+      -93.7
+     ],
+     "correlation": 1.0,
+     "emitters": [],
+     "gain_error": 0.014,
+     "layers_not_running": [],
+     "lufs_median": -46.2,
+     "mono_fold_db": 0.0,
+     "seconds": 3.0,
+     "true_peak_max": -34.8,
+     "visits": 2
+    },
+    "final_nave": {
+     "balance_db": 0.0,
+     "bands_db": [
+      -64.3,
+      -60.8,
+      -51.6,
+      -51.2,
+      -57.0,
+      -54.5,
+      -62.9,
+      -62.1,
+      -66.5,
+      -94.8
+     ],
+     "correlation": 1.0,
+     "emitters": [
+      "mw_crowd_distant"
+     ],
+     "gain_error": 0.003,
+     "layers_not_running": [],
+     "lufs_median": -43.8,
+     "mono_fold_db": 0.0,
+     "seconds": 23.0,
+     "true_peak_max": -31.9,
+     "visits": 2
+    },
+    "grand_apse": {
+     "balance_db": 0.04,
+     "bands_db": [
+      -64.0,
+      -55.6,
+      -41.7,
+      -40.2,
+      -48.0,
+      -54.1,
+      -60.2,
+      -61.3,
+      -66.0,
+      -93.2
+     ],
+     "correlation": 1.0,
+     "emitters": [
+      "mw_fire_crackle"
+     ],
+     "gain_error": 0.003,
+     "layers_not_running": [],
+     "lufs_median": -35.0,
+     "mono_fold_db": 0.0,
+     "seconds": 20.1,
+     "true_peak_max": -20.6,
+     "visits": 2
+    },
+    "nave": {
+     "balance_db": 0.09,
+     "bands_db": [
+      -61.3,
+      -57.3,
+      -50.8,
+      -49.3,
+      -54.8,
+      -53.8,
+      -63.9,
+      -72.4,
+      -80.5,
+      -105.5
+     ],
+     "correlation": 0.998,
+     "emitters": [],
+     "gain_error": 0.006,
+     "layers_not_running": [],
+     "lufs_median": -43.3,
+     "mono_fold_db": -0.005,
+     "seconds": 11.0,
+     "true_peak_max": -31.9,
+     "visits": 2
+    },
+    "north_transept": {
+     "balance_db": -0.115,
+     "bands_db": [
+      -62.7,
+      -56.5,
+      -50.7,
+      -48.5,
+      -55.0,
+      -54.0,
+      -61.2,
+      -71.2,
+      -80.9,
+      -105.3
+     ],
+     "correlation": 0.995,
+     "emitters": [
+      "mw_fire_crackle"
+     ],
+     "gain_error": 0.005,
+     "layers_not_running": [],
+     "lufs_median": -42.9,
+     "mono_fold_db": -0.015,
+     "seconds": 9.0,
+     "true_peak_max": -26.7,
+     "visits": 2
+    },
+    "pit": {
+     "balance_db": 0.0,
+     "bands_db": [
+      -91.6,
+      -75.2,
+      -53.2,
+      -55.4,
+      -64.2,
+      -58.9,
+      -68.4,
+      -65.0,
+      -70.1,
+      -96.5
+     ],
+     "correlation": 1.0,
+     "emitters": [],
+     "gain_error": 0.026,
+     "layers_not_running": [],
+     "lufs_median": -58.5,
+     "mono_fold_db": 0.0,
+     "seconds": 2.0,
+     "true_peak_max": 0.0,
+     "visits": 2
+    },
+    "ruined_gallery": {
+     "balance_db": 0.705,
+     "bands_db": [
+      -64.4,
+      -56.0,
+      -40.7,
+      -39.6,
+      -47.1,
+      -53.2,
+      -58.1,
+      -64.0,
+      -75.2,
+      -95.2
+     ],
+     "correlation": 0.997,
+     "emitters": [
+      "mw_crowd_distant",
+      "mw_fire_crackle"
+     ],
+     "gain_error": 0.001,
+     "layers_not_running": [],
+     "lufs_median": -31.9,
+     "mono_fold_db": -0.02,
+     "seconds": 55.0,
+     "true_peak_max": -19.2,
+     "visits": 2
+    },
+    "south_transept": {
+     "balance_db": -0.045,
+     "bands_db": [
+      -64.8,
+      -57.8,
+      -50.7,
+      -49.2,
+      -54.8,
+      -57.8,
+      -69.2,
+      -67.3,
+      -71.8,
+      -99.3
+     ],
+     "correlation": 0.996,
+     "emitters": [
+      "mw_fire_crackle"
+     ],
+     "gain_error": 0.006,
+     "layers_not_running": [],
+     "lufs_median": -43.5,
+     "mono_fold_db": -0.01,
+     "seconds": 8.1,
+     "true_peak_max": -32.4,
+     "visits": 2
+    }
+   }
+  },
+  "before_field": {
+   "ambience_voices_peak": 8,
+   "category_full_lines": 20,
+   "denied": {
+    "by_reason": "0/0/57/25/0",
+    "top": "same_sound:mw_crowd_distant=46,category_full:mw_fire_crackle=13,same_sound:mw_fire_crackle=10"
+   },
+   "field": {
+    "by_kind": {
+     "significant_collision/barrier": 155,
+     "significant_collision/kart": 58,
+     "wall_contact/barrier": 191
+    },
+    "by_zone": {
+     "bell_tower": {
+      "events": 79,
+      "ge_heavy": 0,
+      "ge_light": 2,
+      "player": 0
+     },
+     "grand_apse": {
+      "events": 2,
+      "ge_heavy": 0,
+      "ge_light": 2,
+      "player": 0
+     },
+     "nave": {
+      "events": 6,
+      "ge_heavy": 0,
+      "ge_light": 2,
+      "player": 0
+     },
+     "ruined_gallery": {
+      "events": 286,
+      "ge_heavy": 3,
+      "ge_light": 15,
+      "player": 0
+     },
+     "south_transept": {
+      "events": 31,
+      "ge_heavy": 2,
+      "ge_light": 2,
+      "player": 0
+     }
+    },
+    "events": 404,
+    "impossible": 0,
+    "last_event_t": 82.2,
+    "race_seconds_hint": 132.5,
+    "recorder_last": {
+     "AUDIO_DRIFT": {
+      "active": "false",
+      "drifts": "11",
+      "level": "0.04",
+      "loop": "true",
+      "resumes": "1",
+      "starts": "5",
+      "tier": "0.05",
+      "wet": "1.00"
+     },
+     "AUDIO_FIELD": {
+      "crowded": "1098",
+      "in_range": "0/11",
+      "leaves": "8",
+      "level_carried": "0.610",
+      "near": "1612/1621",
+      "peak_ambience": "8",
+      "peak_music": "1",
+      "peak_sfx": "14",
+      "peak_ui": "1",
+      "rival_voices_peak": "5",
+      "starts": "13",
+      "swaps": "5"
+     },
+     "AUDIO_HITS": {
+      "deduped": "0",
+      "episodes": "0",
+      "escalated": "0",
+      "events": "0",
+      "held": "0",
+      "hits": "0",
+      "ice": "0",
+      "karts": "0",
+      "props": "0",
+      "scrapes": "0",
+      "stone": "0",
+      "walls": "0"
+     },
+     "AUDIO_HITS_RIVALS": {
+      "budget_held": "4",
+      "deduped": "3",
+      "events": "220",
+      "far": "5",
+      "heard": "0",
+      "held": "9",
+      "hits": "0"
+     },
+     "AUDIO_PIT_COUNTS": {
+      "cancels": "0",
+      "cues": "0",
+      "far": "0",
+      "heard": "0",
+      "late": "0",
+      "masked": "0",
+      "picks": "0",
+      "refused": "0",
+      "requests": "0",
+      "services": "1",
+      "taken": "0",
+      "unseen": "6"
+     }
+    }
+   },
+   "mode": "field",
+   "recorded_s": 139.3,
+   "sample_peak_dbfs": -7.82,
+   "samples_at_full_scale": 0,
+   "script_errors": 0,
+   "sound_api": [
+    "get_group_gain",
+    "get_group_name",
+    "get_groups",
+    "get_peak",
+    "get_rms",
+    "is_music_playing",
+    "is_phone_call_active",
+    "pause",
+    "play",
+    "set_gain",
+    "set_group_gain",
+    "set_pan",
+    "stop"
+   ],
+   "track": "cathedral_of_ash",
+   "zones": {
+    "bell_tower": {
+     "balance_db": 0.25,
+     "bands_db": [
+      -34.1,
+      -29.3,
+      -33.0,
+      -32.9,
+      -39.6,
+      -39.7,
+      -38.7,
+      -39.3,
+      -42.0,
+      -57.6
+     ],
+     "correlation": 0.678,
+     "emitters": [
+      "mw_crowd_distant",
+      "mw_fire_crackle"
+     ],
+     "gain_error": 0.004,
+     "layers_not_running": [],
+     "lufs_median": -22.1,
+     "mono_fold_db": -0.76,
+     "seconds": 6.5,
+     "true_peak_max": -9.2,
+     "visits": 1
+    },
+    "cloister": {
+     "balance_db": -1.82,
+     "bands_db": [
+      -32.0,
+      -29.3,
+      -35.2,
+      -37.4,
+      -44.0,
+      -44.6,
+      -46.1,
+      -46.5,
+      -47.6,
+      -61.5
+     ],
+     "correlation": 0.793,
+     "emitters": [],
+     "gain_error": 0.01,
+     "layers_not_running": [],
+     "lufs_median": -25.1,
+     "mono_fold_db": -0.52,
+     "seconds": 1.0,
+     "true_peak_max": -13.8,
+     "visits": 1
+    },
+    "final_nave": {
+     "balance_db": -1.87,
+     "bands_db": [
+      -52.2,
+      -26.6,
+      -27.3,
+      -35.6,
+      -38.6,
+      -38.3,
+      -38.0,
+      -37.9,
+      -41.8,
+      -56.0
+     ],
+     "correlation": 0.665,
+     "emitters": [
+      "mw_crowd_distant",
+      "mw_fire_crackle"
+     ],
+     "gain_error": 0.004,
+     "layers_not_running": [],
+     "lufs_median": -20.5,
+     "mono_fold_db": -0.83,
+     "seconds": 10.5,
+     "true_peak_max": -9.6,
+     "visits": 1
+    },
+    "grand_apse": {
+     "balance_db": -1.18,
+     "bands_db": [
+      -39.3,
+      -27.8,
+      -34.6,
+      -37.0,
+      -42.2,
+      -41.9,
+      -41.6,
+      -42.3,
+      -44.5,
+      -58.6
+     ],
+     "correlation": 0.753,
+     "emitters": [
+      "mw_fire_crackle"
+     ],
+     "gain_error": 0.004,
+     "layers_not_running": [],
+     "lufs_median": -22.9,
+     "mono_fold_db": -0.62,
+     "seconds": 17.0,
+     "true_peak_max": -8.8,
+     "visits": 2
+    },
+    "nave": {
+     "balance_db": 0.145,
+     "bands_db": [
+      -50.6,
+      -30.9,
+      -34.9,
+      -36.5,
+      -40.8,
+      -39.5,
+      -38.4,
+      -39.6,
+      -43.6,
+      -57.7
+     ],
+     "correlation": 0.773,
+     "emitters": [
+      "mw_crowd_distant"
+     ],
+     "gain_error": 0.007,
+     "layers_not_running": [
+      "mw_crowd_distant"
+     ],
+     "lufs_median": -24.9,
+     "mono_fold_db": -0.525,
+     "seconds": 12.2,
+     "true_peak_max": -10.6,
+     "visits": 2
+    },
+    "north_transept": {
+     "balance_db": 0.08,
+     "bands_db": [
+      -47.8,
+      -31.1,
+      -36.1,
+      -37.0,
+      -39.8,
+      -40.2,
+      -40.8,
+      -42.2,
+      -45.2,
+      -58.4
+     ],
+     "correlation": 0.798,
+     "emitters": [
+      "mw_fire_crackle"
+     ],
+     "gain_error": 0.006,
+     "layers_not_running": [],
+     "lufs_median": -24.8,
+     "mono_fold_db": -0.465,
+     "seconds": 10.2,
+     "true_peak_max": -9.2,
+     "visits": 2
+    },
+    "pit": {
+     "balance_db": -0.59,
+     "bands_db": [
+      -29.4,
+      -35.0,
+      -39.3,
+      -44.6,
+      -40.5,
+      -37.3,
+      -49.4,
+      -54.2,
+      -53.5,
+      -66.3
+     ],
+     "correlation": 0.942,
+     "emitters": [
+      "mw_crowd_distant"
+     ],
+     "gain_error": 0.026,
+     "layers_not_running": [
+      "mw_crowd_distant"
+     ],
+     "lufs_median": -27.6,
+     "mono_fold_db": -0.13,
+     "seconds": 1.0,
+     "true_peak_max": -17.2,
+     "visits": 1
+    },
+    "ruined_gallery": {
+     "balance_db": -0.67,
+     "bands_db": [
+      -35.3,
+      -28.0,
+      -31.4,
+      -32.3,
+      -37.1,
+      -38.7,
+      -38.3,
+      -39.8,
+      -41.3,
+      -55.0
+     ],
+     "correlation": 0.753,
+     "emitters": [
+      "mw_crowd_distant",
+      "mw_fire_crackle"
+     ],
+     "gain_error": 0.001,
+     "layers_not_running": [],
+     "lufs_median": -22.0,
+     "mono_fold_db": -0.58,
+     "seconds": 25.6,
+     "true_peak_max": -8.2,
+     "visits": 1
+    },
+    "south_transept": {
+     "balance_db": -1.555,
+     "bands_db": [
+      -40.1,
+      -31.0,
+      -33.9,
+      -36.0,
+      -39.9,
+      -41.4,
+      -42.2,
+      -42.9,
+      -45.0,
+      -59.0
+     ],
+     "correlation": 0.774,
+     "emitters": [
+      "mw_fire_crackle"
+     ],
+     "gain_error": 0.014,
+     "layers_not_running": [],
+     "lufs_median": -23.6,
+     "mono_fold_db": -0.575,
+     "seconds": 6.1,
+     "true_peak_max": -10.0,
+     "visits": 2
+    }
+   }
+  },
+  "before_lap": {
+   "accents": {
+    "bands_hz": [
+     31.5,
+     63,
+     125,
+     250,
+     500,
+     1000,
+     2000,
+     4000,
+     8000,
+     16000
+    ],
+    "events_total": 18,
+    "sounds": {
+     "mw_bell_toll": {
+      "events": 5,
+      "max_rise_db": [
+       24.5,
+       2.3,
+       3.6,
+       5.5,
+       5.2,
+       4.5,
+       4.4,
+       5.3,
+       4.5,
+       7.0
+      ],
+      "median_rise_db": [
+       15.7,
+       -0.3,
+       2.6,
+       4.6,
+       3.4,
+       1.2,
+       0.5,
+       -0.9,
+       -0.2,
+       -0.3
+      ],
+      "zones": [
+       "grand_apse",
+       "ruined_gallery"
+      ]
+     },
+     "mw_structure_creak": {
+      "events": 13,
+      "max_rise_db": [
+       22.3,
+       8.0,
+       4.3,
+       2.5,
+       4.1,
+       2.5,
+       7.5,
+       9.2,
+       6.0,
+       4.4
+      ],
+      "median_rise_db": [
+       -0.5,
+       -0.4,
+       0.2,
+       0.1,
+       0.4,
+       0.0,
+       0.2,
+       -0.6,
+       -0.7,
+       -0.9
+      ],
+      "zones": [
+       "bell_tower",
+       "grand_apse",
+       "nave",
+       "north_transept",
+       "ruined_gallery",
+       "south_transept"
+      ]
+     }
+    }
+   },
+   "ambience_voices_peak": 8,
+   "category_full_lines": 35,
+   "denied": {
+    "by_reason": "0/0/12/78/0",
+    "top": "category_full:mw_fire_crackle=47,category_full:mw_chain_rattle=20,same_sound:mw_crowd_distant=8"
+   },
+   "mode": "lap",
+   "recorded_s": 207.3,
+   "sample_peak_dbfs": -5.8,
+   "samples_at_full_scale": 0,
+   "script_errors": 0,
+   "sound_api": [
+    "get_group_gain",
+    "get_group_name",
+    "get_groups",
+    "get_peak",
+    "get_rms",
+    "is_music_playing",
+    "is_phone_call_active",
+    "pause",
+    "play",
+    "set_gain",
+    "set_group_gain",
+    "set_pan",
+    "stop"
+   ],
+   "track": "cathedral_of_ash",
+   "zones": {
+    "bell_tower": {
+     "balance_db": 0.175,
+     "bands_db": [
+      -40.2,
+      -24.5,
+      -29.8,
+      -30.4,
+      -38.1,
+      -41.0,
+      -42.2,
+      -40.0,
+      -42.0,
+      -55.2
+     ],
+     "correlation": 0.847,
+     "emitters": [
+      "mw_crowd_distant",
+      "mw_fire_crackle"
+     ],
+     "gain_error": 0.005,
+     "layers_not_running": [
+      "mw_chain_rattle"
+     ],
+     "lufs_median": -20.3,
+     "mono_fold_db": -0.35,
+     "seconds": 14.0,
+     "true_peak_max": -6.7,
+     "visits": 2
+    },
+    "cloister": {
+     "balance_db": -1.315,
+     "bands_db": [
+      -41.5,
+      -24.9,
+      -31.6,
+      -34.2,
+      -38.9,
+      -42.8,
+      -44.5,
+      -44.5,
+      -45.5,
+      -59.5
+     ],
+     "correlation": 0.856,
+     "emitters": [],
+     "gain_error": 0.014,
+     "layers_not_running": [],
+     "lufs_median": -21.6,
+     "mono_fold_db": -0.39,
+     "seconds": 3.0,
+     "true_peak_max": -8.1,
+     "visits": 2
+    },
+    "final_nave": {
+     "balance_db": -0.68,
+     "bands_db": [
+      -51.2,
+      -28.2,
+      -31.1,
+      -35.8,
+      -41.0,
+      -42.3,
+      -44.2,
+      -44.2,
+      -46.4,
+      -57.8
+     ],
+     "correlation": 0.831,
+     "emitters": [
+      "mw_crowd_distant"
+     ],
+     "gain_error": 0.003,
+     "layers_not_running": [],
+     "lufs_median": -23.4,
+     "mono_fold_db": -0.41,
+     "seconds": 23.0,
+     "true_peak_max": -9.3,
+     "visits": 2
+    },
+    "grand_apse": {
+     "balance_db": -0.87,
+     "bands_db": [
+      -31.9,
+      -25.4,
+      -30.3,
+      -32.8,
+      -37.3,
+      -41.0,
+      -43.0,
+      -43.8,
+      -47.4,
+      -61.6
+     ],
+     "correlation": 0.854,
+     "emitters": [
+      "mw_fire_crackle"
+     ],
+     "gain_error": 0.003,
+     "layers_not_running": [],
+     "lufs_median": -21.8,
+     "mono_fold_db": -0.355,
+     "seconds": 20.0,
+     "true_peak_max": -7.9,
+     "visits": 2
+    },
+    "nave": {
+     "balance_db": 0.055,
+     "bands_db": [
+      -38.7,
+      -33.5,
+      -33.9,
+      -33.4,
+      -40.3,
+      -41.7,
+      -44.0,
+      -42.9,
+      -44.6,
+      -57.5
+     ],
+     "correlation": 0.937,
+     "emitters": [],
+     "gain_error": 0.006,
+     "layers_not_running": [],
+     "lufs_median": -24.1,
+     "mono_fold_db": -0.14,
+     "seconds": 11.0,
+     "true_peak_max": -8.9,
+     "visits": 2
+    },
+    "north_transept": {
+     "balance_db": 0.09,
+     "bands_db": [
+      -45.6,
+      -27.1,
+      -35.2,
+      -34.2,
+      -38.2,
+      -39.5,
+      -40.6,
+      -41.5,
+      -43.9,
+      -53.1
+     ],
+     "correlation": 0.871,
+     "emitters": [
+      "mw_fire_crackle"
+     ],
+     "gain_error": 0.005,
+     "layers_not_running": [],
+     "lufs_median": -23.6,
+     "mono_fold_db": -0.295,
+     "seconds": 9.0,
+     "true_peak_max": -7.5,
+     "visits": 2
+    },
+    "pit": {
+     "balance_db": 0.01,
+     "bands_db": [
+      -37.5,
+      -29.7,
+      -36.3,
+      -43.8,
+      -40.7,
+      -37.4,
+      -49.2,
+      -54.0,
+      -53.5,
+      -66.4
+     ],
+     "correlation": 0.98,
+     "emitters": [],
+     "gain_error": 0.026,
+     "layers_not_running": [],
+     "lufs_median": -48.6,
+     "mono_fold_db": -0.04,
+     "seconds": 2.0,
+     "true_peak_max": 0.0,
+     "visits": 2
+    },
+    "ruined_gallery": {
+     "balance_db": -0.145,
+     "bands_db": [
+      -31.4,
+      -24.5,
+      -29.0,
+      -30.3,
+      -37.1,
+      -40.0,
+      -40.4,
+      -40.0,
+      -41.2,
+      -54.0
+     ],
+     "correlation": 0.845,
+     "emitters": [
+      "mw_crowd_distant",
+      "mw_fire_crackle"
+     ],
+     "gain_error": 0.001,
+     "layers_not_running": [],
+     "lufs_median": -20.1,
+     "mono_fold_db": -0.355,
+     "seconds": 55.0,
+     "true_peak_max": -5.8,
+     "visits": 2
+    },
+    "south_transept": {
+     "balance_db": -0.85,
+     "bands_db": [
+      -28.1,
+      -23.8,
+      -34.0,
+      -33.5,
+      -40.2,
+      -43.4,
+      -45.4,
+      -45.2,
+      -46.1,
+      -58.9
+     ],
+     "correlation": 0.872,
+     "emitters": [
+      "mw_fire_crackle"
+     ],
+     "gain_error": 0.006,
+     "layers_not_running": [],
+     "lufs_median": -20.9,
+     "mono_fold_db": -0.31,
+     "seconds": 8.0,
+     "true_peak_max": -7.5,
+     "visits": 2
+    }
+   }
+  }
+ }
+}

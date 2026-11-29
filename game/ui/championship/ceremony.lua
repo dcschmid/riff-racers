@@ -8,6 +8,7 @@ local state=require "game.app.state"
 local model=require "game.ui.championship.ceremony_model"
 local tables=require "game.ui.championship.finish_tables"
 local podium=require "game.ui.presentation.podium"
+local moments=require "game.core.audio.moments"
 local shade=require "game.ui.stage.shade"
 local beams=require "game.ui.stage.beams"
 local crowd=require "game.ui.stage.crowd"
@@ -92,11 +93,15 @@ function M.enter(self)
     P.button(self,870,88,350,"MY RACING CAREER","champ_finish",false,{size=20})
     self.tables_open=require("game.core.build_info").dev_config("racing.show_tables","")=="1"   -- development captures only
     P.finish(self,model.footer(self.tables_open,true))
+    -- (S4-31) The sounds of the finale are bound to what is on screen, on the show's own clock: the champion appears (the chime, and the victory stinger when the player won the title) and the cup catches
+    -- the light (the trophy chime and the unlock stinger, when this very series earned the trophy). Before, both chimes sounded together the moment the screen was built, before the 3D scene was
+    -- even ready, and again on every visit. A skipped or repeated show (the finale watched before, or the press that skips it) consumes them silently: moments.lua.
+    local bucket=(state.settings.career.worlds[run.world_id] or {})[run.difficulty]
+    self.trophy_new=bucket and bucket.trophy and bucket.trophy.instance_id==run.instance_id and not run.ceremony_seen
+    self.carry.moments=self.carry.moments or moments.new({{name="champion",at=podium.FINAL.enter[1],skip=true},{name="trophy",at=podium.GLINT.at}})       -- (in the carry: a screen that is built again does not fire its moments again)
+    if self.carry.replay==nil then self.carry.replay=state.ceremony_skip==true end        -- the finale watched before (championship_flow.lua sets the skip from `ceremony_seen`): it is a repeat
     if not self.carry.cue then
-        local audio=require "game.ui.championship.audio"
-        audio.play("championship_victory");self.carry.cue=true
-        local bucket=(state.settings.career.worlds[run.world_id] or {})[run.difficulty]
-        if bucket and bucket.trophy and bucket.trophy.instance_id==run.instance_id and not run.ceremony_seen then audio.play("trophy_unlocked") end
+        self.carry.cue=true
         require("game.core.audio.service").music_hook("menu",{world_id=run.world_id,scene=m.player_is_champion and "champion" or "podium"})
     end
     if require("game.core.build_info").dev_config("racing.menu_probe","0")=="1" then
@@ -130,6 +135,17 @@ function M.update(self,dt)
     P.update(self,dt)
     local reduced=require("game.ui.common.calm")()
     local t=stage_time(self);local F=podium.FINAL
+    for _,name in ipairs(moments.step(self.carry.moments,t,self.carry.replay and "replay" or state.ceremony_skip and "skip" or nil) or {}) do
+        if probe() then print(string.format("SHOW_MOMENT %s scene=%.2f champion=%s trophy_new=%s skipped=%s",name,t,tostring(self.m.player_is_champion),tostring(self.trophy_new==true),tostring(state.ceremony_skip==true))) end
+        local audio=require "game.ui.championship.audio"
+        local service=require "game.core.audio.service"
+        if name=="champion" then
+            audio.play("championship_victory")
+            if self.m.player_is_champion then service.music_hook("victory",{result=self.run.instance_id});service.play_ui("crowd_podium_cheer") end
+        elseif self.trophy_new and self.m.player_is_champion then
+            audio.play("trophy_unlocked");service.music_hook("reward_unlock",{result=self.run.instance_id})
+        end
+    end
     beams.update(self.beams,self.time or 0,reduced);crowd.update(self.crowd,self.time or 0,reduced)
     confetti.update(self.confetti,t);fireworks.update(self.fireworks,t)
     -- Act 1 line fades in, holds over the trophy, leaves as the trophy does.

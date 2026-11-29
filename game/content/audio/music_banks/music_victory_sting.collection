@@ -1,0 +1,2 @@
+name: "music_victory_sting"
+embedded_instances { id: "music" data: "components { id: \"m_victory_sting\" component: \"/game/content/audio/banks/m_victory_sting.sound\" }\n" }

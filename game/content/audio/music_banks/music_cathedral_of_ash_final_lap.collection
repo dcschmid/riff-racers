@@ -1,0 +1,2 @@
+name: "music_cathedral_of_ash_final_lap"
+embedded_instances { id: "music" data: "components { id: \"m_cathedral_of_ash_final_lap\" component: \"/game/content/audio/banks/m_cathedral_of_ash_final_lap.sound\" }\n" }

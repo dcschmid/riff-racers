@@ -659,7 +659,7 @@
         "tilt": -33.4,
         "max_angle": 92
       },
-      "audio_profile": "standard",
+      "audio_profile": "heavy",
       "handbrake_lever": {
         "factory": "#wheels_hard_rock_kart_handbrake",
         "position": [
@@ -934,7 +934,7 @@
         "tilt": -50.0,
         "max_angle": 92
       },
-      "audio_profile": "standard",
+      "audio_profile": "light",
       "handbrake_lever": {
         "factory": "#wheels_pulse_kart_handbrake",
         "position": [
@@ -1467,7 +1467,7 @@
           0.0
         ]
       },
-      "audio_profile": "standard",
+      "audio_profile": "light",
       "fixed_driver": "nia_solara"
     },
     "dance_fusion_kart": {
@@ -1574,7 +1574,7 @@
           0.0
         ]
       },
-      "audio_profile": "standard",
+      "audio_profile": "heavy",
       "fixed_driver": "rhythm_kaur"
     },
     "drum_bass_kart": {
@@ -1632,7 +1632,7 @@
         "tilt": -43.0,
         "max_angle": 92
       },
-      "audio_profile": "standard",
+      "audio_profile": "light",
       "handbrake_lever": {
         "factory": "#wheels_drum_bass_kart_handbrake",
         "position": [
@@ -2482,7 +2482,7 @@
         "tilt": -51.1,
         "max_angle": 92
       },
-      "audio_profile": "standard",
+      "audio_profile": "heavy",
       "handbrake_lever": {
         "factory": "#wheels_lofi_kart_handbrake",
         "position": [
@@ -3454,7 +3454,7 @@
         "tilt": -26.64,
         "max_angle": 92
       },
-      "audio_profile": "standard",
+      "audio_profile": "heavy",
       "handbrake_lever": {
         "factory": "#wheels_neo_soul_kart_handbrake",
         "position": [

@@ -1,0 +1,71 @@
+{
+ "command": "gaf music \"<prompt>\" --duration 10 --seed 4",
+ "exit_code": 0,
+ "gpu_before": {
+  "temperature_c": 40.03,
+  "utilization_pct": 0.0,
+  "vram_free_mib": 7422.0,
+  "vram_total_mib": 8151.0,
+  "vram_used_mib": 347.0
+ },
+ "gpu_during": {
+  "samples": 29,
+  "temperature_peak_c": 56.75,
+  "utilization_peak_pct": 98.0,
+  "vram_used_peak_mib": 3050.0
+ },
+ "log_tail": [
+  "[Store] Unload DiT (1600.7 MB)",
+  "[GGUF] ~/dev/github/game-audio-forge/tools/acestep.cpp/models/vae-BF16.gguf: 365 tensors, data at offset 30048",
+  "[Load] VAE backend: CUDA0 (CPU threads: 12)",
+  "[VAE] Backend: CUDA0, Weight buffer: 161.1 MB",
+  "[VAE] Loaded: 5 blocks, upsample=1920x, F32 activations",
+  "[Store] Load VAE-Dec: 1976 ms",
+  "[VAE] Graph: 543 nodes, T_latent=230",
+  "[VAE] Decoded: T_latent=230 -> T_audio=441600 (9.20s @ 48kHz)",
+  "[VAE-Decode Batch0] Decode: 443.6 ms",
+  "[Store] Unload VAE-Dec (161.1 MB)",
+  "[WAV] Wrote request00.wav: 441600 samples, 48000 Hz, stereo",
+  "[Ace-Synth] All done"
+ ],
+ "new_files": [
+  "20261122-203825_instrumental-heavy-metal-riff-test-gallo.meta.json",
+  "20261122-203825_instrumental-heavy-metal-riff-test-gallo.wav"
+ ],
+ "output": {
+  "bytes": 1766444,
+  "channels": 2,
+  "codec": "pcm_s16le",
+  "duration_s": 9.2,
+  "integrated_lufs": -11.4,
+  "sample_rate_hz": 48000,
+  "sha256": "04a583898c5be1867e42d465c1663b48f8453be0f9c5dbfeeb59bba6882dc251",
+  "silent": false,
+  "true_peak_dbtp": 0.2
+ },
+ "prompt": "instrumental heavy metal riff test, galloping palm-muted guitars, steady double-kick drums, no vocals",
+ "sidecar": {
+  "bpm": 0,
+  "created": "2026-11-22T20:38:40+01:00",
+  "device": "CUDA0",
+  "duration_s": 10,
+  "file": "20261122-203825_instrumental-heavy-metal-riff-test-gallo.wav",
+  "generator": "acestep.cpp",
+  "inference_steps": 0,
+  "keyscale": "",
+  "lm_model": "acestep-5Hz-lm-0.6B-Q8_0.gguf",
+  "lm_temperature": 0.85,
+  "output_format": "wav16",
+  "prompt": "instrumental heavy metal riff test, galloping palm-muted guitars, steady double-kick drums, no vocals",
+  "seed": 4,
+  "shift": 0.0,
+  "solver": "euler",
+  "synth_model": "acestep-v15-sft-Q8_0.gguf",
+  "task_type": "text2music",
+  "timesignature": ""
+ },
+ "status": "PASS",
+ "tool": "tools/audio_pipeline/gaf_smoke.py",
+ "vram_added_by_job_mib": 2703.0,
+ "wall_seconds": 14.9
+}

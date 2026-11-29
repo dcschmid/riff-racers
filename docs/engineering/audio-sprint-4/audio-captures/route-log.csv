@@ -1,0 +1,6 @@
+run,started_utc,mode,track,backend,seconds,sound_seconds,loudness_lufs,true_peak_dbtp,holes,stream_muted,default_sink_unchanged,owner_streams_unmoved,sink_removed,verdict,note
+access_pulse,2026-11-28T12:41:29Z,access,iron_chorus,pulse,136.9,123.5,-38.5,-12.0,0,no,yes,yes,yes,PASS,
+field_pulse,2026-11-28T12:13:59Z,musicfield,iron_chorus,pulse,540.5,537.2,-21.4,-5.73,0,not recorded,yes,yes,yes,PASS,
+race_pulse,2026-11-28T12:32:03Z,racemusic,iron_chorus,pulse,264.9,258.9,-24.5,-8.29,0,no,yes,yes,yes,PASS,
+route_access_pipewire,2026-11-28T12:05:58Z,access,iron_chorus,pipewire,137.7,0.0,-120.7,-200.0,0,not recorded,yes,yes,yes,FAIL,"F-01: the native pipewire backend played into a MUTED stream: digital silence (expected result of this finding, not a defect of the route)"
+route_access_pipewire2,2026-11-28T12:09:41Z,access,iron_chorus,pipewire,136.9,0.0,-120.7,-200.0,0,yes (graph dump),yes,yes,yes,FAIL,"F-01: the native pipewire backend played into a MUTED stream: digital silence (expected result of this finding, not a defect of the route)"

@@ -1,0 +1,171 @@
+[gaf] music (cover): "Instrumental European melodic power metal with rapid sixteenth-note double-kick drumming, galloping power-chord rhythm guitars, crisp bass, brilliant harmonized twin-guitar melodies in thirds, a catchy soaring guitar-chorus hook and neoclassical lead runs. Bright polished early-2000s metal production, tight kick and snare, discreet orchestral brass only for accents. Heroic mountain-forge climb into a triumphant riff reprise, high-energy and melodic, guitars remain dominant. Final-lap version of this same song: the galloping power-chord riffs and the harmonized twin-guitar hook at full intensity from the first beat, relentless double-kick. Instrumental, no vocals, no choir, no spoken words."
+[gaf]   LM=acestep-5Hz-lm-0.6B-Q8_0.gguf  DiT=acestep-v15-sft-Q8_0.gguf  steps=0  seed=198888050
+[gaf]   ace-synth (cover, ohne LM) …
+[gaf] done: ~/dev/github/game-audio-forge/output/music/20261123-082741_instrumental-european-melodic-power-meta.wav
+[gaf]   metadata: ~/dev/github/game-audio-forge/output/music/20261123-082741_instrumental-european-melodic-power-meta.meta.json
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 7767 MiB):
+  Device 0: NVIDIA GeForce RTX 5070 Laptop GPU, compute capability 12.0, VMM: yes, VRAM: 7767 MiB
+[Request] Parsed request.json
+[Request] seed=198888050 lm_batch=1 synth_batch=1
+[Request] caption: Instrumental European melodic power metal with rapid sixteen...
+[Request] lyrics: 14 bytes
+[Request] bpm=0 dur=32 key= ts= lang=unknown
+[Request] lm: temp=0.85 cfg=2.0 top_p=0.90 top_k=0
+[Request] dit: steps=0 guidance=0.0 shift=0.0
+[Request] task_type: cover
+[Request] solver: euler (stork_substeps=10)
+[Request] lm_mode: generate
+[Request] output_format: wav16
+[Request] synth_model: acestep-v15-sft-Q8_0.gguf
+[Request] lm_model: acestep-5Hz-lm-0.6B-Q8_0.gguf
+[Request] audio_codes: (none)
+[Ace-Synth] Batch: 1 request(s)
+[Registry] Qwen3-Embedding-0.6B-Q8_0.gguf -> Text-Enc
+[Registry] acestep-5Hz-lm-0.6B-Q8_0.gguf -> LM
+[Registry] acestep-v15-sft-Q8_0.gguf -> DiT
+[Registry] acestep-v15-turbo-Q8_0.gguf -> DiT
+[Registry] vae-BF16.gguf -> VAE
+[Store] Created (policy=STRICT)
+[GGUF] ~/dev/github/game-audio-forge/tools/acestep.cpp/models/acestep-v15-sft-Q8_0.gguf: 678 tensors, data at offset 56800
+[GGUF] ~/dev/github/game-audio-forge/tools/acestep.cpp/models/acestep-v15-sft-Q8_0.gguf: 678 tensors, data at offset 56800
+[Synth-Load] Ready: turbo=no, fa=yes, batch_cfg=yes
+[WAV] Read buffer: 3969000 samples, 44100 Hz, 2 ch, 16 bit
+[Audio-Resample] 44100 Hz -> 48000 Hz, 3969000 samples...
+[Audio-Resample] Done: 3969000 -> 4320000 samples
+[Ace-Synth] Source audio: 90.00s @ 48kHz
+[GGUF] ~/dev/github/game-audio-forge/tools/acestep.cpp/models/vae-BF16.gguf: 365 tensors, data at offset 30048
+[Load] VAE-Enc backend: CUDA0 (CPU threads: 12)
+[VAE-Enc] Backend: CUDA0, Weight buffer: 160.8 MB
+[VAE-Enc] Loaded: 5 blocks, downsample=1920x, F32 activations
+[Store] Load VAE-Enc: 1308 ms
+[VAE-Enc] Tiled encode: 6 tiles (chunk=983040, overlap=122880, stride=737280 audio samples)
+[VAE-Enc] Graph: 565 nodes, T_audio=860160
+[VAE-Enc] Downsample factor: 0.000521 (expected ~1/1920)
+[VAE-Enc] Graph: 565 nodes, T_audio=983040
+[VAE-Enc] Graph: 565 nodes, T_audio=756480
+[VAE-Enc] Tiled encode done: 6 tiles -> T_latent=2250 (90.00s @ 48kHz)
+[Encode-Src] Encoded: T_cover=2250 (90.00s), 2305.0 ms
+[Store] Unload VAE-Enc (160.8 MB)
+[Load] Tokenizer backend: CUDA0 (CPU threads: 12)
+[GGUF] ~/dev/github/game-audio-forge/tools/acestep.cpp/models/acestep-v15-sft-Q8_0.gguf: 678 tensors, data at offset 56800
+[WeightCtx] Loaded 30 tensors, 106.5 MB into backend
+[Tok] Loaded: 2 layers, H=2048, pool_window=5
+[Store] Load FSQ-Tok: 25 ms
+[Tok] Tokenized: 2250 frames -> 450 codes (90.0s @ 5Hz)
+[Store] Unload FSQ-Tok (106.5 MB)
+[Load] Detokenizer backend: CUDA0 (CPU threads: 12)
+[GGUF] ~/dev/github/game-audio-forge/tools/acestep.cpp/models/acestep-v15-sft-Q8_0.gguf: 678 tensors, data at offset 56800
+[WeightCtx] Loaded 30 tensors, 106.5 MB into backend
+[Load] Detokenizer: FSQ(6->2048) + 2L encoder(S=5, 2048->64)
+[Store] Load FSQ-Detok: 24 ms
+[Context] Decoded: 450 codes -> 2250 frames (90.0s @ 25Hz)
+[Store] Unload FSQ-Detok (106.5 MB)
+[FSQ-Roundtrip] 2250->450->2250 frames, 592.1 ms
+[Resolve-T] T=2250, S=1125
+[Resolve-T] seed=198888050, steps=50, guidance=1.0, shift=1.0, duration=90.0s
+[BPE] Loaded from GGUF: 151643 vocab, 151387 merges
+[Load] TextEncoder backend: CUDA0 (CPU threads: 12)
+[GGUF] ~/dev/github/game-audio-forge/tools/acestep.cpp/models/Qwen3-Embedding-0.6B-Q8_0.gguf: 310 tensors, data at offset 5337664
+[Load] TextEncoder: 28L, H=1024, Nh=16/8
+[Qwen3] Attn: Q+K+V fused
+[Qwen3] MLP: gate+up fused
+[WeightCtx] Loaded 310 tensors, 742.7 MB into backend
+[Store] Load TextEnc: 163 ms
+[Store] Unload TextEnc (742.7 MB)
+[Load] CondEncoder backend: CUDA0 (CPU threads: 12)
+[GGUF] ~/dev/github/game-audio-forge/tools/acestep.cpp/models/acestep-v15-sft-Q8_0.gguf: 678 tensors, data at offset 56800
+[Load] LyricEncoder: 8L
+[Qwen3] Attn: Q+K+V fused
+[Qwen3] MLP: gate+up fused
+[Load] TimbreEncoder: 4L
+[Qwen3] Attn: Q+K+V fused
+[Qwen3] MLP: gate+up fused
+[WeightCtx] Loaded 140 tensors, 616.6 MB into backend
+[Load] CondEncoder: lyric(8L), timbre(4L), text_proj, null_cond
+[Store] Load CondEnc: 105 ms
+[CondEnc] Lyric sliding mask: 15x15, window=128
+[CondEnc] Timbre sliding mask: 1x1, window=128
+[Encode] Packed: lyric=15 + timbre=1 + text=210 = 226 tokens
+[Encode-Text Batch0] 210+15 tokens -> enc_S=226, 17.0 ms
+[Store] Unload CondEnc (616.6 MB)
+[Init-Noise Batch0] Philox noise seed=198888050, [2250, 64] solver=euler
+[Init-Noise] Starting: T=2250, S=1125, enc_S=226, steps=50, batch=1 (cover)
+[Load] DiT backend: CUDA0 (CPU threads: 12)
+[GGUF] ~/dev/github/game-audio-forge/tools/acestep.cpp/models/acestep-v15-sft-Q8_0.gguf: 678 tensors, data at offset 56800
+[DiT] Self-attn: Q+K+V fused
+[DiT] Cross-attn: Q+K+V fused
+[DiT] MLP: gate+up fused
+[Load] null_condition_emb found (CFG available)
+[WeightCtx] Loaded 478 tensors, 1600.7 MB into backend
+[Load] DiT: 24 layers, H=2048, Nh=16/8, D=128
+[Store] Load DiT: 260 ms
+[DiT] Batch N=1, T=2250, S=1125, enc_S=226
+[DiT] Graph: 1937 nodes
+[DiT] Solver: ODE Euler (1 NFE/step, order 1)
+[DiT] Step 1/50 t=1.000
+[DiT] Step 2/50 t=0.980
+[DiT] Step 3/50 t=0.960
+[DiT] Step 4/50 t=0.940
+[DiT] Step 5/50 t=0.920
+[DiT] Step 6/50 t=0.900
+[DiT] Step 7/50 t=0.880
+[DiT] Step 8/50 t=0.860
+[DiT] Step 9/50 t=0.840
+[DiT] Step 10/50 t=0.820
+[DiT] Step 11/50 t=0.800
+[DiT] Step 12/50 t=0.780
+[DiT] Step 13/50 t=0.760
+[DiT] Step 14/50 t=0.740
+[DiT] Step 15/50 t=0.720
+[DiT] Step 16/50 t=0.700
+[DiT] Step 17/50 t=0.680
+[DiT] Step 18/50 t=0.660
+[DiT] Step 19/50 t=0.640
+[DiT] Step 20/50 t=0.620
+[DiT] Step 21/50 t=0.600
+[DiT] Step 22/50 t=0.580
+[DiT] Step 23/50 t=0.560
+[DiT] Step 24/50 t=0.540
+[DiT] Step 25/50 t=0.520
+[DiT] Step 26/50 t=0.500
+[DiT] Step 27/50 t=0.480
+[DiT] Step 28/50 t=0.460
+[DiT] Step 29/50 t=0.440
+[DiT] Step 30/50 t=0.420
+[DiT] Step 31/50 t=0.400
+[DiT] Step 32/50 t=0.380
+[DiT] Step 33/50 t=0.360
+[DiT] Step 34/50 t=0.340
+[DiT] Step 35/50 t=0.320
+[DiT] Step 36/50 t=0.300
+[DiT] Step 37/50 t=0.280
+[DiT] Step 38/50 t=0.260
+[DiT] Step 39/50 t=0.240
+[DiT] Step 40/50 t=0.220
+[DiT] Step 41/50 t=0.200
+[DiT] Step 42/50 t=0.180
+[DiT] Step 43/50 t=0.160
+[DiT] Step 44/50 t=0.140
+[DiT] Step 45/50 t=0.120
+[DiT] Step 46/50 t=0.100
+[DiT] Step 47/50 t=0.080
+[DiT] Step 48/50 t=0.060
+[DiT] Step 49/50 t=0.040
+[DiT] Step 50/50 t=0.020
+[DiT-Generate] Total: 5546.5 ms (5546.5 ms/sample)
+[Store] Unload DiT (1600.7 MB)
+[GGUF] ~/dev/github/game-audio-forge/tools/acestep.cpp/models/vae-BF16.gguf: 365 tensors, data at offset 30048
+[Load] VAE backend: CUDA0 (CPU threads: 12)
+[VAE] Backend: CUDA0, Weight buffer: 161.1 MB
+[VAE] Loaded: 5 blocks, upsample=1920x, F32 activations
+[Store] Load VAE-Dec: 1826 ms
+[VAE] Tiled decode: 6 tiles (chunk=512, overlap=64, stride=384)
+[VAE] Graph: 543 nodes, T_latent=448
+[VAE] Upsample factor: 1920.00 (expected ~1920)
+[VAE] Graph: 543 nodes, T_latent=512
+[VAE] Graph: 543 nodes, T_latent=394
+[VAE] Tiled decode done: 6 tiles -> T_audio=4320000 (90.00s @ 48kHz)
+[VAE-Decode Batch0] Decode: 2335.5 ms
+[Store] Unload VAE-Dec (161.1 MB)
+[WAV] Wrote request0.wav: 4320000 samples, 48000 Hz, stereo
+[Ace-Synth] All done

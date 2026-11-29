@@ -98,6 +98,38 @@ local ok,err=pcall(function()
     assert(voices==audio.OPPONENTS,"only the nearest "..audio.OPPONENTS.." of the field squeal, got "..voices)
     assert(loop_of("tyre_skid",2) and loop_of("tyre_skid",3) and not loop_of("tyre_skid",5),"the nearest ones")
 
+    -- a braking zone: every wheel of the field locks at once (S4-17): the nearest two opponents chirp, not all four, and no more than the budget in a second
+    local pack=session({kart(0,0,25),kart(20,0,25),kart(15,0,25),kart(10,0,25),kart(5,0,25)})      -- the nearest are the LAST in the list
+    local pstate=audio.new(pack)
+    for i=1,#oneshots do oneshots[i]=nil end
+    frames(pstate,pack,1,function() for i=2,5 do lock(pack,i) end end)
+    local first=0;for _,o in ipairs(oneshots) do if o.id=="tyre_lockup" then first=first+1 end end
+    assert(first==audio.OPPONENTS,"four opponents lock in one frame: the nearest "..audio.OPPONENTS.." chirp, got "..first)
+    assert(pstate.chirps_held==4-audio.OPPONENTS,"the others are counted as held ("..pstate.chirps_held..")")
+    local who={};for _,o in ipairs(oneshots) do if o.id=="tyre_lockup" then who[o.owner]=true end end
+    assert(who[5] and who[4] and not who[2] and not who[3],"and they are the NEAREST two (karts 5 and 4), whatever their place in the list")
+    -- a second wave inside the same second: the budget is used up
+    for i=2,5 do tyres.reset(pack.tyres[i]) end
+    frames(pstate,pack,20,function() for i=2,5 do pack.tyres[i].hard=false end end)
+    frames(pstate,pack,1,function() for i=4,5 do lock(pack,i) end end)
+    local second=0;for _,o in ipairs(oneshots) do if o.id=="tyre_lockup" then second=second+1 end end
+    assert(second==audio.CHIRP_BUDGET,"inside one second at most "..audio.CHIRP_BUDGET.." opponent chirps in all, got "..second)
+    -- a second later they chirp again
+    for i=2,5 do tyres.reset(pack.tyres[i]) end
+    frames(pstate,pack,70,function() for i=2,5 do pack.tyres[i].hard=false end end)
+    frames(pstate,pack,1,function() lock(pack,5) end)
+    local third=0;for _,o in ipairs(oneshots) do if o.id=="tyre_lockup" then third=third+1 end end
+    assert(third==audio.CHIRP_BUDGET+1,"after the window a lock chirps again, got "..third)
+    -- the human's own chirp is never held back, even when the field has used the budget
+    local own=session({kart(0,0,25),kart(5,0,25),kart(10,0,25)})
+    local ostate=audio.new(own)
+    for i=1,#oneshots do oneshots[i]=nil end
+    frames(ostate,own,1,function() for i=1,3 do lock(own,i) end end)
+    local owner1,others=0,0;for _,o in ipairs(oneshots) do if o.id=="tyre_lockup" then if o.owner==1 then owner1=owner1+1 else others=others+1 end end end
+    assert(owner1==1 and others==2,"the own chirp and the two nearest opponents: "..owner1.."/"..others)
+    audio.stop(pstate);audio.stop(ostate)
+    for id in pairs(loops) do loops[id]=nil end
+
     -- a race that is not running is silent: the loops die away (no cut) in the countdown and for a finished kart, and a stop silences every loop
     crowd.race.phase="countdown"
     frames(cstate,crowd,3,function() for i=2,5 do tyres.step(crowd.tyres[i],crowd.karts[i],DT,1) end end)

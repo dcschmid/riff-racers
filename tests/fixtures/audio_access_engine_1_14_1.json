@@ -1,0 +1,1245 @@
+{
+ "all_ok": true,
+ "checks": {
+  "all_on": {
+   "balance_db": 0.01,
+   "loop_db": -4.42,
+   "ok": true
+  },
+  "blend": {
+   "expected_half_time_s": 0.17,
+   "half_time_s": 0.2,
+   "largest_step_share": 0.24,
+   "ok": true,
+   "overshoot_share": 0.147,
+   "windows": [
+    1.06,
+    0.94,
+    0.93,
+    0.86,
+    0.62,
+    0.57,
+    0.44,
+    0.35,
+    0.3,
+    0.25,
+    0.19,
+    0.21,
+    0.14,
+    0.1,
+    0.09,
+    -0.15
+   ]
+  },
+  "dynamics": {
+   "cue_levels_dbfs": {
+    "all_off": -20.06,
+    "all_on": -20.82,
+    "base": -20.24,
+    "dyn_moderate": -20.37,
+    "dyn_off": -19.87,
+    "dyn_strong": -19.9,
+    "engine_100": -20.21,
+    "engine_20": -21.0,
+    "engine_60": -20.52,
+    "trim_api": -20.71,
+    "trim_api_off": -20.07,
+    "width_centre": -20.47,
+    "width_full": -20.17,
+    "width_narrow": -20.53
+   },
+   "cue_spread_db": 1.13,
+   "expected_strong_heavy_db": -1.18,
+   "expected_strong_ice_db": -8.58,
+   "factor_moderate_ice_db": -4.29,
+   "factor_strong_heavy_db": -1.18,
+   "factor_strong_ice_db": -8.58,
+   "loudest_ice_by_phase": {
+    "all_off": -12.48,
+    "all_on": -21.24,
+    "base": -12.49,
+    "dyn_moderate": -16.46,
+    "dyn_off": -12.04,
+    "dyn_strong": -20.03,
+    "engine_100": -12.04,
+    "engine_20": -12.45,
+    "engine_60": -12.2,
+    "trim_api": -12.46,
+    "trim_api_off": -12.25,
+    "width_centre": -12.77,
+    "width_full": -12.5,
+    "width_narrow": -12.27
+   },
+   "ok": true,
+   "strong_vs_untouched_db": -8.32
+  },
+  "engine": {
+   "expected_20_db": -13.98,
+   "expected_60_db": -4.44,
+   "expected_trim_db": -6.02,
+   "level_20_db": -13.96,
+   "level_60_db": -4.42,
+   "ok": true,
+   "restored_100_db": 0.01,
+   "trim_api_db": -6.01,
+   "trim_api_off_db": 0.02
+  },
+  "plays": {
+   "collision_heavy": {
+    "max_deviation_db": 0.9,
+    "median_error_db": -2.98,
+    "plays": 42
+   },
+   "wall_ice_hit": {
+    "max_deviation_db": 1.43,
+    "median_error_db": -3.04,
+    "plays": 42
+   }
+  },
+  "restored": {
+   "balance_db": -0.02,
+   "loop_db": -0.01,
+   "ok": true
+  },
+  "width": {
+   "centre_balance_db": 0.01,
+   "centre_equal": true,
+   "full_balance_db": 16.01,
+   "full_unequal": true,
+   "loop_level_change_centre_db": 0.01,
+   "narrow_balance_db": 5.85,
+   "narrow_between": true,
+   "restored": true,
+   "restored_balance_db": 16.0
+  }
+ },
+ "engine": "Defold 1.14.1 (debug)",
+ "offset_s": 2.75,
+ "phases": {
+  "all_off": {
+   "balance_db": 15.99,
+   "loop_db": -44.47,
+   "loop_left_dbfs": -41.57,
+   "loop_right_dbfs": -57.55,
+   "marker_after_dbfs": -20.06,
+   "phase": {
+    "state_at_mark": {
+     "dynamics": 1.0,
+     "engine": 0.6,
+     "width": 0.0
+    },
+    "target": {
+     "dynamics": 0.0,
+     "engine": 1.0,
+     "width": 1.0
+    }
+   }
+  },
+  "all_on": {
+   "balance_db": 0.01,
+   "loop_db": -48.88,
+   "loop_left_dbfs": -48.87,
+   "loop_right_dbfs": -48.88,
+   "marker_after_dbfs": -20.82,
+   "phase": {
+    "state_at_mark": {
+     "dynamics": 0.0,
+     "engine": 1.0,
+     "width": 1.0
+    },
+    "target": {
+     "dynamics": 1.0,
+     "engine": 0.6,
+     "width": 0.0
+    }
+   }
+  },
+  "base": {
+   "balance_db": 16.01,
+   "loop_db": -44.46,
+   "loop_left_dbfs": -41.55,
+   "loop_right_dbfs": -57.56,
+   "marker_after_dbfs": -20.24,
+   "phase": {
+    "state_at_mark": {
+     "dynamics": 0.0,
+     "engine": 1.0,
+     "width": 1.0
+    },
+    "target": {
+     "dynamics": 0.0,
+     "engine": 1.0,
+     "width": 1.0
+    }
+   }
+  },
+  "dyn_moderate": {
+   "balance_db": 16.01,
+   "loop_db": -44.44,
+   "loop_left_dbfs": -41.54,
+   "loop_right_dbfs": -57.54,
+   "marker_after_dbfs": -20.37,
+   "phase": {
+    "state_at_mark": {
+     "dynamics": 1.0,
+     "engine": 1.0,
+     "width": 1.0
+    },
+    "target": {
+     "dynamics": 0.5,
+     "engine": 1.0,
+     "width": 1.0
+    }
+   }
+  },
+  "dyn_off": {
+   "balance_db": 16.01,
+   "loop_db": -44.45,
+   "loop_left_dbfs": -41.54,
+   "loop_right_dbfs": -57.55,
+   "marker_after_dbfs": -19.87,
+   "phase": {
+    "state_at_mark": {
+     "dynamics": 0.5,
+     "engine": 1.0,
+     "width": 1.0
+    },
+    "target": {
+     "dynamics": 0.0,
+     "engine": 1.0,
+     "width": 1.0
+    }
+   }
+  },
+  "dyn_strong": {
+   "balance_db": 16.01,
+   "loop_db": -44.44,
+   "loop_left_dbfs": -41.54,
+   "loop_right_dbfs": -57.55,
+   "marker_after_dbfs": -19.9,
+   "phase": {
+    "state_at_mark": {
+     "dynamics": 0.0,
+     "engine": 1.0,
+     "width": 1.0
+    },
+    "target": {
+     "dynamics": 1.0,
+     "engine": 1.0,
+     "width": 1.0
+    }
+   }
+  },
+  "engine_100": {
+   "balance_db": 16.01,
+   "loop_db": -44.45,
+   "loop_left_dbfs": -41.54,
+   "loop_right_dbfs": -57.55,
+   "marker_after_dbfs": -20.21,
+   "phase": {
+    "state_at_mark": {
+     "dynamics": 0.0,
+     "engine": 0.2,
+     "width": 1.0
+    },
+    "target": {
+     "dynamics": 0.0,
+     "engine": 1.0,
+     "width": 1.0
+    }
+   }
+  },
+  "engine_20": {
+   "balance_db": 16.0,
+   "loop_db": -58.42,
+   "loop_left_dbfs": -55.52,
+   "loop_right_dbfs": -71.52,
+   "marker_after_dbfs": -21.0,
+   "phase": {
+    "state_at_mark": {
+     "dynamics": 0.0,
+     "engine": 0.6,
+     "width": 1.0
+    },
+    "target": {
+     "dynamics": 0.0,
+     "engine": 0.2,
+     "width": 1.0
+    }
+   }
+  },
+  "engine_60": {
+   "balance_db": 16.01,
+   "loop_db": -48.88,
+   "loop_left_dbfs": -45.98,
+   "loop_right_dbfs": -61.99,
+   "marker_after_dbfs": -20.52,
+   "phase": {
+    "state_at_mark": {
+     "dynamics": 0.0,
+     "engine": 1.0,
+     "width": 1.0
+    },
+    "target": {
+     "dynamics": 0.0,
+     "engine": 0.6,
+     "width": 1.0
+    }
+   }
+  },
+  "trim_api": {
+   "balance_db": 16.01,
+   "loop_db": -50.47,
+   "loop_left_dbfs": -47.57,
+   "loop_right_dbfs": -63.58,
+   "marker_after_dbfs": -20.71,
+   "phase": {
+    "state_at_mark": {
+     "dynamics": 0.0,
+     "engine": 1.0,
+     "width": 1.0
+    },
+    "target": {
+     "dynamics": 0.0,
+     "engine": 0.5,
+     "width": 1.0
+    }
+   }
+  },
+  "trim_api_off": {
+   "balance_db": 16.01,
+   "loop_db": -44.44,
+   "loop_left_dbfs": -41.54,
+   "loop_right_dbfs": -57.54,
+   "marker_after_dbfs": -20.07,
+   "phase": {
+    "state_at_mark": {
+     "dynamics": 0.0,
+     "engine": 0.5,
+     "width": 1.0
+    },
+    "target": {
+     "dynamics": 0.0,
+     "engine": 1.0,
+     "width": 1.0
+    }
+   }
+  },
+  "width_centre": {
+   "balance_db": 0.01,
+   "loop_db": -44.45,
+   "loop_left_dbfs": -44.44,
+   "loop_right_dbfs": -44.45,
+   "marker_after_dbfs": -20.47,
+   "phase": {
+    "state_at_mark": {
+     "dynamics": 0.0,
+     "engine": 1.0,
+     "width": 1.0
+    },
+    "target": {
+     "dynamics": 0.0,
+     "engine": 1.0,
+     "width": 0.0
+    }
+   }
+  },
+  "width_full": {
+   "balance_db": 16.0,
+   "loop_db": -44.46,
+   "loop_left_dbfs": -41.55,
+   "loop_right_dbfs": -57.56,
+   "marker_after_dbfs": -20.17,
+   "phase": {
+    "state_at_mark": {
+     "dynamics": 0.0,
+     "engine": 1.0,
+     "width": 0.5
+    },
+    "target": {
+     "dynamics": 0.0,
+     "engine": 1.0,
+     "width": 1.0
+    }
+   }
+  },
+  "width_narrow": {
+   "balance_db": 5.85,
+   "loop_db": -44.44,
+   "loop_left_dbfs": -42.43,
+   "loop_right_dbfs": -48.29,
+   "marker_after_dbfs": -20.53,
+   "phase": {
+    "state_at_mark": {
+     "dynamics": 0.0,
+     "engine": 1.0,
+     "width": 0.0
+    },
+    "target": {
+     "dynamics": 0.0,
+     "engine": 1.0,
+     "width": 0.5
+    }
+   }
+  }
+ },
+ "plays": [
+  {
+   "error_db": -2.3,
+   "expected_dbfs": -16.42,
+   "factor_db": 0.0,
+   "measured_dbfs": -18.72,
+   "phase": "base",
+   "sound": "wall_ice_hit",
+   "variant": 2,
+   "variant_peak_dbfs": -16.42
+  },
+  {
+   "error_db": -3.07,
+   "expected_dbfs": -9.42,
+   "factor_db": 0.0,
+   "measured_dbfs": -12.49,
+   "phase": "base",
+   "sound": "wall_ice_hit",
+   "variant": 0,
+   "variant_peak_dbfs": -9.42
+  },
+  {
+   "error_db": -3.1,
+   "expected_dbfs": -13.42,
+   "factor_db": 0.0,
+   "measured_dbfs": -16.52,
+   "phase": "base",
+   "sound": "wall_ice_hit",
+   "variant": 1,
+   "variant_peak_dbfs": -13.42
+  },
+  {
+   "error_db": -2.18,
+   "expected_dbfs": -16.82,
+   "factor_db": 0.0,
+   "measured_dbfs": -19.01,
+   "phase": "base",
+   "sound": "collision_heavy",
+   "variant": 0,
+   "variant_peak_dbfs": -16.82
+  },
+  {
+   "error_db": -2.96,
+   "expected_dbfs": -16.82,
+   "factor_db": 0.0,
+   "measured_dbfs": -19.78,
+   "phase": "base",
+   "sound": "collision_heavy",
+   "variant": 1,
+   "variant_peak_dbfs": -16.82
+  },
+  {
+   "error_db": -2.26,
+   "expected_dbfs": -16.82,
+   "factor_db": 0.0,
+   "measured_dbfs": -19.08,
+   "phase": "base",
+   "sound": "collision_heavy",
+   "variant": 1,
+   "variant_peak_dbfs": -16.82
+  },
+  {
+   "error_db": -3.35,
+   "expected_dbfs": -9.42,
+   "factor_db": 0.0,
+   "measured_dbfs": -12.77,
+   "phase": "width_centre",
+   "sound": "wall_ice_hit",
+   "variant": 0,
+   "variant_peak_dbfs": -9.42
+  },
+  {
+   "error_db": -2.76,
+   "expected_dbfs": -13.42,
+   "factor_db": 0.0,
+   "measured_dbfs": -16.18,
+   "phase": "width_centre",
+   "sound": "wall_ice_hit",
+   "variant": 1,
+   "variant_peak_dbfs": -13.42
+  },
+  {
+   "error_db": -2.68,
+   "expected_dbfs": -16.42,
+   "factor_db": 0.0,
+   "measured_dbfs": -19.1,
+   "phase": "width_centre",
+   "sound": "wall_ice_hit",
+   "variant": 2,
+   "variant_peak_dbfs": -16.42
+  },
+  {
+   "error_db": -3.38,
+   "expected_dbfs": -16.82,
+   "factor_db": 0.0,
+   "measured_dbfs": -20.2,
+   "phase": "width_centre",
+   "sound": "collision_heavy",
+   "variant": 0,
+   "variant_peak_dbfs": -16.82
+  },
+  {
+   "error_db": -3.73,
+   "expected_dbfs": -16.82,
+   "factor_db": 0.0,
+   "measured_dbfs": -20.55,
+   "phase": "width_centre",
+   "sound": "collision_heavy",
+   "variant": 0,
+   "variant_peak_dbfs": -16.82
+  },
+  {
+   "error_db": -2.6,
+   "expected_dbfs": -16.82,
+   "factor_db": 0.0,
+   "measured_dbfs": -19.42,
+   "phase": "width_centre",
+   "sound": "collision_heavy",
+   "variant": 1,
+   "variant_peak_dbfs": -16.82
+  },
+  {
+   "error_db": -2.84,
+   "expected_dbfs": -9.42,
+   "factor_db": 0.0,
+   "measured_dbfs": -12.27,
+   "phase": "width_narrow",
+   "sound": "wall_ice_hit",
+   "variant": 0,
+   "variant_peak_dbfs": -9.42
+  },
+  {
+   "error_db": -2.58,
+   "expected_dbfs": -13.42,
+   "factor_db": 0.0,
+   "measured_dbfs": -16.0,
+   "phase": "width_narrow",
+   "sound": "wall_ice_hit",
+   "variant": 1,
+   "variant_peak_dbfs": -13.42
+  },
+  {
+   "error_db": -3.1,
+   "expected_dbfs": -9.42,
+   "factor_db": 0.0,
+   "measured_dbfs": -12.52,
+   "phase": "width_narrow",
+   "sound": "wall_ice_hit",
+   "variant": 0,
+   "variant_peak_dbfs": -9.42
+  },
+  {
+   "error_db": -2.48,
+   "expected_dbfs": -16.82,
+   "factor_db": 0.0,
+   "measured_dbfs": -19.3,
+   "phase": "width_narrow",
+   "sound": "collision_heavy",
+   "variant": 1,
+   "variant_peak_dbfs": -16.82
+  },
+  {
+   "error_db": -2.17,
+   "expected_dbfs": -16.82,
+   "factor_db": 0.0,
+   "measured_dbfs": -18.99,
+   "phase": "width_narrow",
+   "sound": "collision_heavy",
+   "variant": 2,
+   "variant_peak_dbfs": -16.82
+  },
+  {
+   "error_db": -2.87,
+   "expected_dbfs": -16.82,
+   "factor_db": 0.0,
+   "measured_dbfs": -19.69,
+   "phase": "width_narrow",
+   "sound": "collision_heavy",
+   "variant": 1,
+   "variant_peak_dbfs": -16.82
+  },
+  {
+   "error_db": -2.34,
+   "expected_dbfs": -16.42,
+   "factor_db": 0.0,
+   "measured_dbfs": -18.76,
+   "phase": "width_full",
+   "sound": "wall_ice_hit",
+   "variant": 2,
+   "variant_peak_dbfs": -16.42
+  },
+  {
+   "error_db": -3.08,
+   "expected_dbfs": -9.42,
+   "factor_db": 0.0,
+   "measured_dbfs": -12.5,
+   "phase": "width_full",
+   "sound": "wall_ice_hit",
+   "variant": 0,
+   "variant_peak_dbfs": -9.42
+  },
+  {
+   "error_db": -3.04,
+   "expected_dbfs": -13.42,
+   "factor_db": 0.0,
+   "measured_dbfs": -16.47,
+   "phase": "width_full",
+   "sound": "wall_ice_hit",
+   "variant": 1,
+   "variant_peak_dbfs": -13.42
+  },
+  {
+   "error_db": -3.18,
+   "expected_dbfs": -16.82,
+   "factor_db": 0.0,
+   "measured_dbfs": -20.0,
+   "phase": "width_full",
+   "sound": "collision_heavy",
+   "variant": 1,
+   "variant_peak_dbfs": -16.82
+  },
+  {
+   "error_db": -3.39,
+   "expected_dbfs": -16.82,
+   "factor_db": 0.0,
+   "measured_dbfs": -20.21,
+   "phase": "width_full",
+   "sound": "collision_heavy",
+   "variant": 1,
+   "variant_peak_dbfs": -16.82
+  },
+  {
+   "error_db": -3.3,
+   "expected_dbfs": -16.82,
+   "factor_db": 0.0,
+   "measured_dbfs": -20.12,
+   "phase": "width_full",
+   "sound": "collision_heavy",
+   "variant": 2,
+   "variant_peak_dbfs": -16.82
+  },
+  {
+   "error_db": -2.03,
+   "expected_dbfs": -18.0,
+   "factor_db": -8.58,
+   "measured_dbfs": -20.03,
+   "phase": "dyn_strong",
+   "sound": "wall_ice_hit",
+   "variant": 0,
+   "variant_peak_dbfs": -9.42
+  },
+  {
+   "error_db": -3.16,
+   "expected_dbfs": -25.0,
+   "factor_db": -8.58,
+   "measured_dbfs": -28.16,
+   "phase": "dyn_strong",
+   "sound": "wall_ice_hit",
+   "variant": 2,
+   "variant_peak_dbfs": -16.42
+  },
+  {
+   "error_db": -2.51,
+   "expected_dbfs": -18.0,
+   "factor_db": -8.58,
+   "measured_dbfs": -20.51,
+   "phase": "dyn_strong",
+   "sound": "wall_ice_hit",
+   "variant": 0,
+   "variant_peak_dbfs": -9.42
+  },
+  {
+   "error_db": -3.04,
+   "expected_dbfs": -18.0,
+   "factor_db": -1.18,
+   "measured_dbfs": -21.04,
+   "phase": "dyn_strong",
+   "sound": "collision_heavy",
+   "variant": 0,
+   "variant_peak_dbfs": -16.82
+  },
+  {
+   "error_db": -2.23,
+   "expected_dbfs": -18.0,
+   "factor_db": -1.18,
+   "measured_dbfs": -20.24,
+   "phase": "dyn_strong",
+   "sound": "collision_heavy",
+   "variant": 2,
+   "variant_peak_dbfs": -16.82
+  },
+  {
+   "error_db": -2.23,
+   "expected_dbfs": -18.0,
+   "factor_db": -1.18,
+   "measured_dbfs": -20.23,
+   "phase": "dyn_strong",
+   "sound": "collision_heavy",
+   "variant": 1,
+   "variant_peak_dbfs": -16.82
+  },
+  {
+   "error_db": -2.75,
+   "expected_dbfs": -13.71,
+   "factor_db": -4.29,
+   "measured_dbfs": -16.46,
+   "phase": "dyn_moderate",
+   "sound": "wall_ice_hit",
+   "variant": 0,
+   "variant_peak_dbfs": -9.42
+  },
+  {
+   "error_db": -1.61,
+   "expected_dbfs": -20.71,
+   "factor_db": -4.29,
+   "measured_dbfs": -22.32,
+   "phase": "dyn_moderate",
+   "sound": "wall_ice_hit",
+   "variant": 2,
+   "variant_peak_dbfs": -16.42
+  },
+  {
+   "error_db": -3.11,
+   "expected_dbfs": -13.71,
+   "factor_db": -4.29,
+   "measured_dbfs": -16.82,
+   "phase": "dyn_moderate",
+   "sound": "wall_ice_hit",
+   "variant": 0,
+   "variant_peak_dbfs": -9.42
+  },
+  {
+   "error_db": -3.26,
+   "expected_dbfs": -17.41,
+   "factor_db": -0.59,
+   "measured_dbfs": -20.67,
+   "phase": "dyn_moderate",
+   "sound": "collision_heavy",
+   "variant": 1,
+   "variant_peak_dbfs": -16.82
+  },
+  {
+   "error_db": -2.18,
+   "expected_dbfs": -17.41,
+   "factor_db": -0.59,
+   "measured_dbfs": -19.59,
+   "phase": "dyn_moderate",
+   "sound": "collision_heavy",
+   "variant": 0,
+   "variant_peak_dbfs": -16.82
+  },
+  {
+   "error_db": -3.07,
+   "expected_dbfs": -17.41,
+   "factor_db": -0.59,
+   "measured_dbfs": -20.48,
+   "phase": "dyn_moderate",
+   "sound": "collision_heavy",
+   "variant": 2,
+   "variant_peak_dbfs": -16.82
+  },
+  {
+   "error_db": -3.08,
+   "expected_dbfs": -9.42,
+   "factor_db": 0.0,
+   "measured_dbfs": -12.5,
+   "phase": "dyn_off",
+   "sound": "wall_ice_hit",
+   "variant": 0,
+   "variant_peak_dbfs": -9.42
+  },
+  {
+   "error_db": -2.09,
+   "expected_dbfs": -16.42,
+   "factor_db": 0.0,
+   "measured_dbfs": -18.51,
+   "phase": "dyn_off",
+   "sound": "wall_ice_hit",
+   "variant": 2,
+   "variant_peak_dbfs": -16.42
+  },
+  {
+   "error_db": -2.62,
+   "expected_dbfs": -9.42,
+   "factor_db": 0.0,
+   "measured_dbfs": -12.04,
+   "phase": "dyn_off",
+   "sound": "wall_ice_hit",
+   "variant": 0,
+   "variant_peak_dbfs": -9.42
+  },
+  {
+   "error_db": -3.5,
+   "expected_dbfs": -16.82,
+   "factor_db": 0.0,
+   "measured_dbfs": -20.32,
+   "phase": "dyn_off",
+   "sound": "collision_heavy",
+   "variant": 1,
+   "variant_peak_dbfs": -16.82
+  },
+  {
+   "error_db": -3.01,
+   "expected_dbfs": -16.82,
+   "factor_db": 0.0,
+   "measured_dbfs": -19.84,
+   "phase": "dyn_off",
+   "sound": "collision_heavy",
+   "variant": 0,
+   "variant_peak_dbfs": -16.82
+  },
+  {
+   "error_db": -2.68,
+   "expected_dbfs": -16.82,
+   "factor_db": 0.0,
+   "measured_dbfs": -19.5,
+   "phase": "dyn_off",
+   "sound": "collision_heavy",
+   "variant": 0,
+   "variant_peak_dbfs": -16.82
+  },
+  {
+   "error_db": -2.78,
+   "expected_dbfs": -9.42,
+   "factor_db": 0.0,
+   "measured_dbfs": -12.2,
+   "phase": "engine_60",
+   "sound": "wall_ice_hit",
+   "variant": 0,
+   "variant_peak_dbfs": -9.42
+  },
+  {
+   "error_db": -3.04,
+   "expected_dbfs": -9.42,
+   "factor_db": 0.0,
+   "measured_dbfs": -12.47,
+   "phase": "engine_60",
+   "sound": "wall_ice_hit",
+   "variant": 0,
+   "variant_peak_dbfs": -9.42
+  },
+  {
+   "error_db": -2.88,
+   "expected_dbfs": -9.42,
+   "factor_db": 0.0,
+   "measured_dbfs": -12.3,
+   "phase": "engine_60",
+   "sound": "wall_ice_hit",
+   "variant": 0,
+   "variant_peak_dbfs": -9.42
+  },
+  {
+   "error_db": -2.61,
+   "expected_dbfs": -16.82,
+   "factor_db": 0.0,
+   "measured_dbfs": -19.43,
+   "phase": "engine_60",
+   "sound": "collision_heavy",
+   "variant": 0,
+   "variant_peak_dbfs": -16.82
+  },
+  {
+   "error_db": -2.61,
+   "expected_dbfs": -16.82,
+   "factor_db": 0.0,
+   "measured_dbfs": -19.44,
+   "phase": "engine_60",
+   "sound": "collision_heavy",
+   "variant": 0,
+   "variant_peak_dbfs": -16.82
+  },
+  {
+   "error_db": -2.55,
+   "expected_dbfs": -16.82,
+   "factor_db": 0.0,
+   "measured_dbfs": -19.37,
+   "phase": "engine_60",
+   "sound": "collision_heavy",
+   "variant": 2,
+   "variant_peak_dbfs": -16.82
+  },
+  {
+   "error_db": -2.82,
+   "expected_dbfs": -16.42,
+   "factor_db": 0.0,
+   "measured_dbfs": -19.24,
+   "phase": "engine_20",
+   "sound": "wall_ice_hit",
+   "variant": 2,
+   "variant_peak_dbfs": -16.42
+  },
+  {
+   "error_db": -3.03,
+   "expected_dbfs": -9.42,
+   "factor_db": 0.0,
+   "measured_dbfs": -12.45,
+   "phase": "engine_20",
+   "sound": "wall_ice_hit",
+   "variant": 0,
+   "variant_peak_dbfs": -9.42
+  },
+  {
+   "error_db": -3.07,
+   "expected_dbfs": -13.42,
+   "factor_db": 0.0,
+   "measured_dbfs": -16.49,
+   "phase": "engine_20",
+   "sound": "wall_ice_hit",
+   "variant": 1,
+   "variant_peak_dbfs": -13.42
+  },
+  {
+   "error_db": -3.15,
+   "expected_dbfs": -16.82,
+   "factor_db": 0.0,
+   "measured_dbfs": -19.98,
+   "phase": "engine_20",
+   "sound": "collision_heavy",
+   "variant": 1,
+   "variant_peak_dbfs": -16.82
+  },
+  {
+   "error_db": -3.03,
+   "expected_dbfs": -16.82,
+   "factor_db": 0.0,
+   "measured_dbfs": -19.85,
+   "phase": "engine_20",
+   "sound": "collision_heavy",
+   "variant": 1,
+   "variant_peak_dbfs": -16.82
+  },
+  {
+   "error_db": -3.12,
+   "expected_dbfs": -16.82,
+   "factor_db": 0.0,
+   "measured_dbfs": -19.94,
+   "phase": "engine_20",
+   "sound": "collision_heavy",
+   "variant": 1,
+   "variant_peak_dbfs": -16.82
+  },
+  {
+   "error_db": -2.52,
+   "expected_dbfs": -13.42,
+   "factor_db": 0.0,
+   "measured_dbfs": -15.94,
+   "phase": "engine_100",
+   "sound": "wall_ice_hit",
+   "variant": 1,
+   "variant_peak_dbfs": -13.42
+  },
+  {
+   "error_db": -2.72,
+   "expected_dbfs": -13.42,
+   "factor_db": 0.0,
+   "measured_dbfs": -16.15,
+   "phase": "engine_100",
+   "sound": "wall_ice_hit",
+   "variant": 1,
+   "variant_peak_dbfs": -13.42
+  },
+  {
+   "error_db": -2.62,
+   "expected_dbfs": -9.42,
+   "factor_db": 0.0,
+   "measured_dbfs": -12.04,
+   "phase": "engine_100",
+   "sound": "wall_ice_hit",
+   "variant": 0,
+   "variant_peak_dbfs": -9.42
+  },
+  {
+   "error_db": -2.53,
+   "expected_dbfs": -16.82,
+   "factor_db": 0.0,
+   "measured_dbfs": -19.35,
+   "phase": "engine_100",
+   "sound": "collision_heavy",
+   "variant": 0,
+   "variant_peak_dbfs": -16.82
+  },
+  {
+   "error_db": -2.65,
+   "expected_dbfs": -16.82,
+   "factor_db": 0.0,
+   "measured_dbfs": -19.47,
+   "phase": "engine_100",
+   "sound": "collision_heavy",
+   "variant": 0,
+   "variant_peak_dbfs": -16.82
+  },
+  {
+   "error_db": -2.08,
+   "expected_dbfs": -16.82,
+   "factor_db": 0.0,
+   "measured_dbfs": -18.9,
+   "phase": "engine_100",
+   "sound": "collision_heavy",
+   "variant": 2,
+   "variant_peak_dbfs": -16.82
+  },
+  {
+   "error_db": -3.05,
+   "expected_dbfs": -9.42,
+   "factor_db": 0.0,
+   "measured_dbfs": -12.47,
+   "phase": "trim_api",
+   "sound": "wall_ice_hit",
+   "variant": 0,
+   "variant_peak_dbfs": -9.42
+  },
+  {
+   "error_db": -3.05,
+   "expected_dbfs": -9.42,
+   "factor_db": 0.0,
+   "measured_dbfs": -12.47,
+   "phase": "trim_api",
+   "sound": "wall_ice_hit",
+   "variant": 0,
+   "variant_peak_dbfs": -9.42
+  },
+  {
+   "error_db": -3.04,
+   "expected_dbfs": -9.42,
+   "factor_db": 0.0,
+   "measured_dbfs": -12.46,
+   "phase": "trim_api",
+   "sound": "wall_ice_hit",
+   "variant": 0,
+   "variant_peak_dbfs": -9.42
+  },
+  {
+   "error_db": -3.27,
+   "expected_dbfs": -16.82,
+   "factor_db": 0.0,
+   "measured_dbfs": -20.09,
+   "phase": "trim_api",
+   "sound": "collision_heavy",
+   "variant": 1,
+   "variant_peak_dbfs": -16.82
+  },
+  {
+   "error_db": -3.04,
+   "expected_dbfs": -16.82,
+   "factor_db": 0.0,
+   "measured_dbfs": -19.86,
+   "phase": "trim_api",
+   "sound": "collision_heavy",
+   "variant": 1,
+   "variant_peak_dbfs": -16.82
+  },
+  {
+   "error_db": -3.09,
+   "expected_dbfs": -16.82,
+   "factor_db": 0.0,
+   "measured_dbfs": -19.91,
+   "phase": "trim_api",
+   "sound": "collision_heavy",
+   "variant": 0,
+   "variant_peak_dbfs": -16.82
+  },
+  {
+   "error_db": -3.1,
+   "expected_dbfs": -16.42,
+   "factor_db": 0.0,
+   "measured_dbfs": -19.52,
+   "phase": "trim_api_off",
+   "sound": "wall_ice_hit",
+   "variant": 2,
+   "variant_peak_dbfs": -16.42
+  },
+  {
+   "error_db": -3.13,
+   "expected_dbfs": -16.42,
+   "factor_db": 0.0,
+   "measured_dbfs": -19.55,
+   "phase": "trim_api_off",
+   "sound": "wall_ice_hit",
+   "variant": 2,
+   "variant_peak_dbfs": -16.42
+  },
+  {
+   "error_db": -2.83,
+   "expected_dbfs": -9.42,
+   "factor_db": 0.0,
+   "measured_dbfs": -12.25,
+   "phase": "trim_api_off",
+   "sound": "wall_ice_hit",
+   "variant": 0,
+   "variant_peak_dbfs": -9.42
+  },
+  {
+   "error_db": -3.02,
+   "expected_dbfs": -16.82,
+   "factor_db": 0.0,
+   "measured_dbfs": -19.84,
+   "phase": "trim_api_off",
+   "sound": "collision_heavy",
+   "variant": 1,
+   "variant_peak_dbfs": -16.82
+  },
+  {
+   "error_db": -3.13,
+   "expected_dbfs": -16.82,
+   "factor_db": 0.0,
+   "measured_dbfs": -19.95,
+   "phase": "trim_api_off",
+   "sound": "collision_heavy",
+   "variant": 1,
+   "variant_peak_dbfs": -16.82
+  },
+  {
+   "error_db": -2.8,
+   "expected_dbfs": -16.82,
+   "factor_db": 0.0,
+   "measured_dbfs": -19.62,
+   "phase": "trim_api_off",
+   "sound": "collision_heavy",
+   "variant": 2,
+   "variant_peak_dbfs": -16.82
+  },
+  {
+   "error_db": -3.24,
+   "expected_dbfs": -18.0,
+   "factor_db": -8.58,
+   "measured_dbfs": -21.24,
+   "phase": "all_on",
+   "sound": "wall_ice_hit",
+   "variant": 0,
+   "variant_peak_dbfs": -9.42
+  },
+  {
+   "error_db": -2.18,
+   "expected_dbfs": -22.0,
+   "factor_db": -8.58,
+   "measured_dbfs": -24.18,
+   "phase": "all_on",
+   "sound": "wall_ice_hit",
+   "variant": 1,
+   "variant_peak_dbfs": -13.42
+  },
+  {
+   "error_db": -3.74,
+   "expected_dbfs": -22.0,
+   "factor_db": -8.58,
+   "measured_dbfs": -25.74,
+   "phase": "all_on",
+   "sound": "wall_ice_hit",
+   "variant": 1,
+   "variant_peak_dbfs": -13.42
+  },
+  {
+   "error_db": -2.47,
+   "expected_dbfs": -18.0,
+   "factor_db": -1.18,
+   "measured_dbfs": -20.47,
+   "phase": "all_on",
+   "sound": "collision_heavy",
+   "variant": 0,
+   "variant_peak_dbfs": -16.82
+  },
+  {
+   "error_db": -2.69,
+   "expected_dbfs": -18.0,
+   "factor_db": -1.18,
+   "measured_dbfs": -20.69,
+   "phase": "all_on",
+   "sound": "collision_heavy",
+   "variant": 1,
+   "variant_peak_dbfs": -16.82
+  },
+  {
+   "error_db": -2.63,
+   "expected_dbfs": -18.0,
+   "factor_db": -1.18,
+   "measured_dbfs": -20.63,
+   "phase": "all_on",
+   "sound": "collision_heavy",
+   "variant": 2,
+   "variant_peak_dbfs": -16.82
+  },
+  {
+   "error_db": -3.04,
+   "expected_dbfs": -16.42,
+   "factor_db": 0.0,
+   "measured_dbfs": -19.46,
+   "phase": "all_off",
+   "sound": "wall_ice_hit",
+   "variant": 2,
+   "variant_peak_dbfs": -16.42
+  },
+  {
+   "error_db": -3.17,
+   "expected_dbfs": -13.42,
+   "factor_db": 0.0,
+   "measured_dbfs": -16.59,
+   "phase": "all_off",
+   "sound": "wall_ice_hit",
+   "variant": 1,
+   "variant_peak_dbfs": -13.42
+  },
+  {
+   "error_db": -3.06,
+   "expected_dbfs": -9.42,
+   "factor_db": 0.0,
+   "measured_dbfs": -12.48,
+   "phase": "all_off",
+   "sound": "wall_ice_hit",
+   "variant": 0,
+   "variant_peak_dbfs": -9.42
+  },
+  {
+   "error_db": -3.52,
+   "expected_dbfs": -16.82,
+   "factor_db": 0.0,
+   "measured_dbfs": -20.35,
+   "phase": "all_off",
+   "sound": "collision_heavy",
+   "variant": 1,
+   "variant_peak_dbfs": -16.82
+  },
+  {
+   "error_db": -3.1,
+   "expected_dbfs": -16.82,
+   "factor_db": 0.0,
+   "measured_dbfs": -19.92,
+   "phase": "all_off",
+   "sound": "collision_heavy",
+   "variant": 0,
+   "variant_peak_dbfs": -16.82
+  },
+  {
+   "error_db": -3.04,
+   "expected_dbfs": -16.82,
+   "factor_db": 0.0,
+   "measured_dbfs": -19.86,
+   "phase": "all_off",
+   "sound": "collision_heavy",
+   "variant": 2,
+   "variant_peak_dbfs": -16.82
+  }
+ ],
+ "schema": "rr-audio-access-engine/1",
+ "sounds": {
+  "collision_heavy": {
+   "peak": -16.82
+  },
+  "engine_low": {
+   "bus": "engines"
+  },
+  "go": {
+   "bus": "cues",
+   "peak": -17.97
+  },
+  "wall_ice_hit": {
+   "bus": "collision",
+   "peak": -9.42
+  }
+ }
+}

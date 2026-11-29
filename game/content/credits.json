@@ -45,9 +45,10 @@
       "description": "Original project soundtrack: ACE-Step 1.5 via local Game Audio Forge. Earlier AceMusic masters preserved.",
       "items": [
         "Music-driven worlds",
-        "Original project music"
+        "Original project music",
+        "Powered by Stability AI"
       ],
-      "note": "Atmosphere production powered by Stability AI. External sound effects credited under Third-party & Licenses."
+      "note": "Atmosphere beds generated with Stable Audio 3 (Stability AI). External sound effects credited under Third-party & Licenses."
     },
     {
       "id": "tools",
@@ -133,7 +134,7 @@
       "id": "impact",
       "name": "Impact Sounds",
       "type": "SOUND EFFECTS",
-      "usage": "Kart and impact effects",
+      "usage": "Kart, pit and wall impact effects",
       "packs": [
         "audio-impact-sounds"
       ],
@@ -164,11 +165,25 @@
     },
     {
       "id": "crowd",
-      "name": "AF Crowd Cheer Clapping LOOP.wav",
+      "name": "Crowd recordings",
       "type": "SOUND EFFECTS",
-      "usage": "Crowd ambience",
+      "usage": "Crowd ambience and cheer swells",
       "packs": [
-        "audio-crowd"
+        "audio-crowd",
+        "audio-fs-764164",
+        "audio-fs-829453",
+        "audio-fs-398258",
+        "audio-fs-397434",
+        "audio-fs-645337"
+      ]
+    },
+    {
+      "id": "kerb",
+      "name": "rumble strip exit 41.wav",
+      "type": "SOUND EFFECTS",
+      "usage": "Kerb rolling sound",
+      "packs": [
+        "audio-kerb-62652"
       ]
     },
     {

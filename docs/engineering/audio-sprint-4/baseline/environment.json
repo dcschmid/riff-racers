@@ -1,0 +1,67 @@
+{
+  "archive": {
+    "bytes": 180190852,
+    "mtime": "2026-11-22 14:59:39",
+    "path": "build/default/game.arcd",
+    "sha256": "bf145092f6b7f0aad8108529acf216cd61d29b7bb70446790c7b95e8a314d93c"
+  },
+  "branch": "feat/sprint4-audio-forge",
+  "commit": "b22a90a3e0c04bad601815eefdd8f132d8bbb19e",
+  "cpu": "AMD Ryzen AI 9 HX 370 w/ Radeon 890M",
+  "cpu_governor": "powersave",
+  "cpu_max_khz_cap": "2000000",
+  "defold_pin": {
+    "bob_sha256": "f47e0d21fee84c3c1f56adfe5feb1c328f83df9e4fe26f2616a5392b9b710b45",
+    "sha1": "ee283d4dad9fa451dd6399d83602e1dc25133681",
+    "version": "1.14.1"
+  },
+  "dirty_tracked_files": 0,
+  "display": "private nested Xwayland (no desktop scaling), one engine at a time, unshare -rn",
+  "engine": {
+    "bytes": 7512832,
+    "contains_imgui_or_bridge": false,
+    "mtime": "2026-11-22 15:02:20",
+    "path": "build/engines/debug/combined/x86_64-linux/dmengine",
+    "sha256": "3489bb0bf269dce8cde75109a0c465733385ac21e20e6f3f5703249e0a392885",
+    "variant": "debug"
+  },
+  "ffmpeg": "ffmpeg version 8.1.3 Copyright (c) 2000-2026 the FFmpeg developers",
+  "game_project_sha256": "ce8129984f02d4da6fa7926b4be492596cfdf477d59c45fa14be8f373bcf56ce",
+  "game_project_sound": {
+    "max_component_count": "192",
+    "max_sound_instances": "48",
+    "stream_cache_size": "4194304",
+    "stream_chunk_size": "262144",
+    "stream_enabled": "0",
+    "stream_preload_size": "262144",
+    "use_linear_gain": "1"
+  },
+  "gpus": [
+    "c1:00.0 VGA compatible controller [0300]: NVIDIA Corporation GB206M [GeForce RTX 5070 Max-Q / Mobile] [10de:2d58] (rev a1)",
+    "c2:00.0 Display controller [0380]: Advanced Micro Devices, Inc. [AMD/ATI] Strix [Radeon 880M / 890M] [1002:150e] (rev c1)"
+  ],
+  "kernel": "7.3.4-200.fc44.x86_64",
+  "logical_cpus": 24,
+  "machine_state": {
+    "dpms": "On",
+    "greeter": false,
+    "load1": 2.3,
+    "ok": true
+  },
+  "mem_total_mib": 47939,
+  "os": "Fedora Linux 44 (KDE Plasma Desktop Edition)",
+  "pipewire": {
+    "default_sink": "alsa_output.pci-0000_c2_00.6.HiFi__Speaker__sink",
+    "server": "PulseAudio (on PipeWire 1.6.11)"
+  },
+  "projectc_sha256": "4bfc7331e4f3466e615b7fe2b8b5fc2b92ca2fb54fb65bdaf2bb0d469cef7b0e",
+  "python": "3.14.10",
+  "resolution": "1280x720",
+  "test_sink": {
+    "format": "module-null-sink rate=44100 channels=2",
+    "name": "riff_s4_baseline",
+    "routing": "PULSE_SINK + pactl move-sink-input of the engine process streams; ALSOFT_DRIVERS=pulse"
+  },
+  "time_utc": "2026-11-22T15:44:13Z",
+  "vulkan_loader_for_runs": "VK_DRIVER_FILES=/usr/share/vulkan/icd.d/radeon_icd.x86_64.json (the NVIDIA driver is never opened)"
+}

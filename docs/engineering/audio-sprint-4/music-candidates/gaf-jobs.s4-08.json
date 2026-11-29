@@ -1,0 +1,230 @@
+{
+ "schema": "rr-gaf-jobs/1",
+ "note": "S4-08 candidate jobs: 5 final-lap variants (GM-MUS-03, one per race track) and 3 stingers (GM-MUS-02). Round 1 = one take each. Tempo and key hints are hints only (ACE-Step does not execute them): every output is measured by tools/audio_pipeline/music_measure.py and compared with the real tempo and key of its base cue. Round 2: five final-lap takes made by GAF cover mode from an excerpt of each track's own master (tempo and key come from the song; excerpts in cover-sources.json) and a second victory sting (the first was in A# major, unrelated to the results music in D major / B minor). Round 3: the covers of iron_chorus and machine_reign kept the tempo exactly but moved the key to an unrelated one, so one more take each at cover strength 1.0 (the most faithful setting).",
+ "jobs": [
+  {
+   "id": "mus-final-lap-iron-chorus-t1",
+   "piece": "mus-final-lap-iron-chorus",
+   "take": 1,
+   "preset": "music-final-lap",
+   "gap_id": "GM-MUS-03",
+   "bpm": 110,
+   "track": "iron_chorus",
+   "base_cue": "iron_chorus_main",
+   "game_state": "final lap of iron_chorus (tracks.iron_chorus.final_lap, entered 2 s after the final-lap hook)",
+   "subject": "Instrumental 1980s NWOBHM and traditional heavy metal arena anthem. Brisk galloping muted rhythm-guitar riffs, open power chords, melodic pick bass, punchy organic live drums and bright snare. Two distorted guitars play memorable harmonized twin-lead hooks in thirds; the hook returns between riff passages and an expressive short guitar solo. Warm analog amplifiers, wide live-stage energy, bold triumphant iron-canyon racing drive. Final-lap version of this same song: the galloping riff returns at full intensity from the first beat, twin-lead hook, driving drums. Around 110 BPM in B minor."
+  },
+  {
+   "id": "mus-final-lap-razorline-riot-t1",
+   "piece": "mus-final-lap-razorline-riot",
+   "take": 1,
+   "preset": "music-final-lap",
+   "gap_id": "GM-MUS-03",
+   "bpm": 200,
+   "track": "razorline_riot",
+   "base_cue": "razorline_riot_main",
+   "game_state": "final lap of razorline_riot (tracks.razorline_riot.final_lap, entered 2 s after the final-lap hook)",
+   "subject": "Instrumental late-1980s old-school thrash and speed metal. Relentless sixteenth-note alternate-picked guitar riffs, rapid downstrokes, chromatic runs, sudden tight stop-start accents, distorted following bass. Dry skank-beat snare, vicious double-kick bursts, crashing cymbals and a short chaotic whammy-bar solo. Raw punchy guitar-amp mix with little reverb, frantic precision for a high-speed container-ring race. Final-lap version of this same song: the fastest riffs of the song from the first beat, relentless and tight. Around 200 BPM in B minor."
+  },
+  {
+   "id": "mus-final-lap-cathedral-of-ash-t1",
+   "piece": "mus-final-lap-cathedral-of-ash",
+   "take": 1,
+   "preset": "music-final-lap",
+   "gap_id": "GM-MUS-03",
+   "bpm": 95,
+   "track": "cathedral_of_ash",
+   "base_cue": "cathedral_of_ash_main",
+   "game_state": "final lap of cathedral_of_ash (tracks.cathedral_of_ash.final_lap, entered 2 s after the final-lap hook)",
+   "subject": "Instrumental gothic doom metal with a steady driving mid-tempo pulse. Deep low-tuned sustained guitar chords, heavy tom-led acoustic drums, moving eighth-note bass, delicate clean-guitar arpeggios and mournful minor-key lead melody. Tolling bells, sparse pipe-organ figures and dark string pads widen a cathedral hall without hiding the guitars. Slow harmonic weight but clear rhythmic momentum; build to a tragic guitar peak then return to the doom riff. Final-lap version of this same song: the doom riff at full weight from the first beat, tragic guitar lead, bells and organ present. Around 95 BPM in F minor."
+  },
+  {
+   "id": "mus-final-lap-machine-reign-t1",
+   "piece": "mus-final-lap-machine-reign",
+   "take": 1,
+   "preset": "music-final-lap",
+   "gap_id": "GM-MUS-03",
+   "bpm": 120,
+   "track": "machine_reign",
+   "base_cue": "machine_reign_main",
+   "game_state": "final lap of machine_reign (tracks.machine_reign.final_lap, entered 2 s after the final-lap hook)",
+   "subject": "Instrumental European melodic power metal with rapid sixteenth-note double-kick drumming, galloping power-chord rhythm guitars, crisp bass, brilliant harmonized twin-guitar melodies in thirds, a catchy soaring guitar-chorus hook and neoclassical lead runs. Bright polished early-2000s metal production, tight kick and snare, discreet orchestral brass only for accents. Heroic mountain-forge climb into a triumphant riff reprise, high-energy and melodic, guitars remain dominant. Final-lap version of this same song: the galloping power-chord riffs and the harmonized twin-guitar hook at full intensity from the first beat, relentless double-kick. Around 120 BPM in A minor."
+  },
+  {
+   "id": "mus-final-lap-frostfire-run-t1",
+   "piece": "mus-final-lap-frostfire-run",
+   "take": 1,
+   "preset": "music-final-lap",
+   "gap_id": "GM-MUS-03",
+   "bpm": 158,
+   "track": "frostfire_run",
+   "base_cue": "frostfire_run_main",
+   "game_state": "final lap of frostfire_run (tracks.frostfire_run.final_lap, entered 2 s after the final-lap hook)",
+   "subject": "Instrumental Gothenburg-style melodic death metal with subtle symphonic accents. Fast down-tuned tremolo-picked minor-key riffs, fierce double-kick drums, punchy snare, gritty bass and vivid harmonized twin-guitar leads. Cold violin ostinatos briefly shade the icy passages; blazing guitar hooks release tension over volcanic sections. Short blast-beat accents only, recurring bittersweet guitar theme, dense yet sharply defined modern metal mix. More melodeath than cinematic power metal or growls. Final-lap version of this same song: tremolo riffs and the bittersweet theme at full intensity from the first beat. Around 158 BPM in C# minor."
+  },
+  {
+   "id": "mus-sting-victory-t1",
+   "piece": "mus-sting-victory",
+   "take": 1,
+   "preset": "music-stinger",
+   "gap_id": "GM-MUS-02",
+   "track": "metal world (results music: global_results, D major / B minor, 100 BPM)",
+   "base_cue": "results_main",
+   "game_state": "victory hook: the race ends with a win (world.metal.victory_sting)",
+   "subject": "A triumphant heavy metal victory sting of about four seconds in B minor: a harmonized twin-guitar flourish rising to a bright power chord with a crash cymbal, ending on a held chord that rings out."
+  },
+  {
+   "id": "mus-sting-new-record-t1",
+   "piece": "mus-sting-new-record",
+   "take": 1,
+   "preset": "music-stinger",
+   "gap_id": "GM-MUS-02",
+   "track": "metal world (results music: global_results, D major / B minor, 100 BPM)",
+   "base_cue": "results_main",
+   "game_state": "new_record hook: a personal best (world.metal.new_record_sting)",
+   "subject": "A short bright new-record sting of about three seconds in B minor: a fast ascending palm-muted riff burst, one crash cymbal and a held power chord that rings out."
+  },
+  {
+   "id": "mus-sting-reward-unlock-t1",
+   "piece": "mus-sting-reward-unlock",
+   "take": 1,
+   "preset": "music-stinger",
+   "gap_id": "GM-MUS-02",
+   "track": "metal world (results music: global_results, D major / B minor, 100 BPM)",
+   "base_cue": "results_main",
+   "game_state": "reward_unlock hook: something is unlocked (world.metal.reward_unlock_sting)",
+   "subject": "A rewarding unlock sting of about four seconds in B minor: a rising clean-to-distorted guitar lick resolving to a held major-flavoured power chord that rings out."
+  },
+  {
+   "id": "mus-final-lap-iron-chorus-t2",
+   "piece": "mus-final-lap-iron-chorus",
+   "take": 2,
+   "preset": "music-final-lap-cover",
+   "gap_id": "GM-MUS-03",
+   "track": "iron_chorus",
+   "base_cue": "iron_chorus_main",
+   "game_state": "final lap of iron_chorus (tracks.iron_chorus.final_lap, entered 2 s after the final-lap hook)",
+   "subject": "Instrumental 1980s NWOBHM and traditional heavy metal arena anthem. Brisk galloping muted rhythm-guitar riffs, open power chords, melodic pick bass, punchy organic live drums and bright snare. Two distorted guitars play memorable harmonized twin-lead hooks in thirds; the hook returns between riff passages and an expressive short guitar solo. Warm analog amplifiers, wide live-stage energy, bold triumphant iron-canyon racing drive. Final-lap version of this same song: the galloping riff returns at full intensity from the first beat, twin-lead hook, driving drums.",
+   "cover": {
+    "source": "candidates/music-final-lap/_sources/iron_chorus.wav",
+    "source_sha256": "3c0190e396cda077704feb3110d957dcb99805192ce0480b66ef0de140029dc4",
+    "length_s": 90.0,
+    "strength": 0.8
+   }
+  },
+  {
+   "id": "mus-final-lap-razorline-riot-t2",
+   "piece": "mus-final-lap-razorline-riot",
+   "take": 2,
+   "preset": "music-final-lap-cover",
+   "gap_id": "GM-MUS-03",
+   "track": "razorline_riot",
+   "base_cue": "razorline_riot_main",
+   "game_state": "final lap of razorline_riot (tracks.razorline_riot.final_lap, entered 2 s after the final-lap hook)",
+   "subject": "Instrumental late-1980s old-school thrash and speed metal. Relentless sixteenth-note alternate-picked guitar riffs, rapid downstrokes, chromatic runs, sudden tight stop-start accents, distorted following bass. Dry skank-beat snare, vicious double-kick bursts, crashing cymbals and a short chaotic whammy-bar solo. Raw punchy guitar-amp mix with little reverb, frantic precision for a high-speed container-ring race. Final-lap version of this same song: the fastest riffs of the song from the first beat, relentless and tight.",
+   "cover": {
+    "source": "candidates/music-final-lap/_sources/razorline_riot.wav",
+    "source_sha256": "52640c241b91cd77045b4bffcd82ebdc318d90ee4d0d55d4475c35cd26251b78",
+    "length_s": 90.0,
+    "strength": 0.8
+   }
+  },
+  {
+   "id": "mus-final-lap-cathedral-of-ash-t2",
+   "piece": "mus-final-lap-cathedral-of-ash",
+   "take": 2,
+   "preset": "music-final-lap-cover",
+   "gap_id": "GM-MUS-03",
+   "track": "cathedral_of_ash",
+   "base_cue": "cathedral_of_ash_main",
+   "game_state": "final lap of cathedral_of_ash (tracks.cathedral_of_ash.final_lap, entered 2 s after the final-lap hook)",
+   "subject": "Instrumental gothic doom metal with a steady driving mid-tempo pulse. Deep low-tuned sustained guitar chords, heavy tom-led acoustic drums, moving eighth-note bass, delicate clean-guitar arpeggios and mournful minor-key lead melody. Tolling bells, sparse pipe-organ figures and dark string pads widen a cathedral hall without hiding the guitars. Slow harmonic weight but clear rhythmic momentum; build to a tragic guitar peak then return to the doom riff. Final-lap version of this same song: the doom riff at full weight from the first beat, tragic guitar lead, bells and organ present.",
+   "cover": {
+    "source": "candidates/music-final-lap/_sources/cathedral_of_ash.wav",
+    "source_sha256": "1b2bde46aff362e73b7382ffaefad3fea1830313f76d8ca7d4c6509f35a25716",
+    "length_s": 90.0,
+    "strength": 0.8
+   }
+  },
+  {
+   "id": "mus-final-lap-machine-reign-t2",
+   "piece": "mus-final-lap-machine-reign",
+   "take": 2,
+   "preset": "music-final-lap-cover",
+   "gap_id": "GM-MUS-03",
+   "track": "machine_reign",
+   "base_cue": "machine_reign_main",
+   "game_state": "final lap of machine_reign (tracks.machine_reign.final_lap, entered 2 s after the final-lap hook)",
+   "subject": "Instrumental European melodic power metal with rapid sixteenth-note double-kick drumming, galloping power-chord rhythm guitars, crisp bass, brilliant harmonized twin-guitar melodies in thirds, a catchy soaring guitar-chorus hook and neoclassical lead runs. Bright polished early-2000s metal production, tight kick and snare, discreet orchestral brass only for accents. Heroic mountain-forge climb into a triumphant riff reprise, high-energy and melodic, guitars remain dominant. Final-lap version of this same song: the galloping power-chord riffs and the harmonized twin-guitar hook at full intensity from the first beat, relentless double-kick.",
+   "cover": {
+    "source": "candidates/music-final-lap/_sources/machine_reign.wav",
+    "source_sha256": "50480967d95a1911eacf7681d5a1914b352390e819d32976be21154742afc566",
+    "length_s": 90.0,
+    "strength": 0.8
+   }
+  },
+  {
+   "id": "mus-final-lap-frostfire-run-t2",
+   "piece": "mus-final-lap-frostfire-run",
+   "take": 2,
+   "preset": "music-final-lap-cover",
+   "gap_id": "GM-MUS-03",
+   "track": "frostfire_run",
+   "base_cue": "frostfire_run_main",
+   "game_state": "final lap of frostfire_run (tracks.frostfire_run.final_lap, entered 2 s after the final-lap hook)",
+   "subject": "Instrumental Gothenburg-style melodic death metal with subtle symphonic accents. Fast down-tuned tremolo-picked minor-key riffs, fierce double-kick drums, punchy snare, gritty bass and vivid harmonized twin-guitar leads. Cold violin ostinatos briefly shade the icy passages; blazing guitar hooks release tension over volcanic sections. Short blast-beat accents only, recurring bittersweet guitar theme, dense yet sharply defined modern metal mix. More melodeath than cinematic power metal or growls. Final-lap version of this same song: tremolo riffs and the bittersweet theme at full intensity from the first beat.",
+   "cover": {
+    "source": "candidates/music-final-lap/_sources/frostfire_run.wav",
+    "source_sha256": "f9685475382b2fe39cf90f52a1957dc71503df4b48c5ddc1c29d23aa8c08c124",
+    "length_s": 90.0,
+    "strength": 0.8
+   }
+  },
+  {
+   "id": "mus-sting-victory-t2",
+   "piece": "mus-sting-victory",
+   "take": 2,
+   "preset": "music-stinger",
+   "gap_id": "GM-MUS-02",
+   "bpm": 100,
+   "track": "metal world (results music: global_results, D major / B minor, 100 BPM)",
+   "base_cue": "results_main",
+   "game_state": "victory hook: the race ends with a win (world.metal.victory_sting)",
+   "subject": "A triumphant heavy metal victory sting of about four seconds in D major at about 100 BPM: a harmonized twin-guitar flourish rising to a bright power chord with a crash cymbal, ending on a held chord that rings out."
+  },
+  {
+   "id": "mus-final-lap-iron-chorus-t3",
+   "piece": "mus-final-lap-iron-chorus",
+   "take": 3,
+   "preset": "music-final-lap-cover",
+   "gap_id": "GM-MUS-03",
+   "track": "iron_chorus",
+   "base_cue": "iron_chorus_main",
+   "game_state": "final lap of iron_chorus (tracks.iron_chorus.final_lap, entered 2 s after the final-lap hook)",
+   "subject": "Instrumental 1980s NWOBHM and traditional heavy metal arena anthem. Brisk galloping muted rhythm-guitar riffs, open power chords, melodic pick bass, punchy organic live drums and bright snare. Two distorted guitars play memorable harmonized twin-lead hooks in thirds; the hook returns between riff passages and an expressive short guitar solo. Warm analog amplifiers, wide live-stage energy, bold triumphant iron-canyon racing drive. Final-lap version of this same song: the galloping riff returns at full intensity from the first beat, twin-lead hook, driving drums.",
+   "cover": {
+    "source": "candidates/music-final-lap/_sources/iron_chorus.wav",
+    "source_sha256": "3c0190e396cda077704feb3110d957dcb99805192ce0480b66ef0de140029dc4",
+    "length_s": 90.0,
+    "strength": 1.0
+   }
+  },
+  {
+   "id": "mus-final-lap-machine-reign-t3",
+   "piece": "mus-final-lap-machine-reign",
+   "take": 3,
+   "preset": "music-final-lap-cover",
+   "gap_id": "GM-MUS-03",
+   "track": "machine_reign",
+   "base_cue": "machine_reign_main",
+   "game_state": "final lap of machine_reign (tracks.machine_reign.final_lap, entered 2 s after the final-lap hook)",
+   "subject": "Instrumental European melodic power metal with rapid sixteenth-note double-kick drumming, galloping power-chord rhythm guitars, crisp bass, brilliant harmonized twin-guitar melodies in thirds, a catchy soaring guitar-chorus hook and neoclassical lead runs. Bright polished early-2000s metal production, tight kick and snare, discreet orchestral brass only for accents. Heroic mountain-forge climb into a triumphant riff reprise, high-energy and melodic, guitars remain dominant. Final-lap version of this same song: the galloping power-chord riffs and the harmonized twin-guitar hook at full intensity from the first beat, relentless double-kick.",
+   "cover": {
+    "source": "candidates/music-final-lap/_sources/machine_reign.wav",
+    "source_sha256": "50480967d95a1911eacf7681d5a1914b352390e819d32976be21154742afc566",
+    "length_s": 90.0,
+    "strength": 1.0
+   }
+  }
+ ]
+}

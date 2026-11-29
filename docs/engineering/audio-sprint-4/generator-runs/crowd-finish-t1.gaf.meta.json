@@ -1,0 +1,12 @@
+{
+  "prompt": "a big arena crowd cheering and clapping loudly as the winner crosses the finish line, a long swell that fades out, distant arena crowd, wide stereo, no words, no singing, no intelligible speech, no music, no instruments",
+  "seed": 1604497641,
+  "generator": "sa3.cpp (Stable Audio 3 Small SFX, q8_0)",
+  "steps": 8,
+  "duration_s": 4,
+  "cfg": 5,
+  "device": "CUDA0",
+  "created": "2026-11-22T22:35:49+01:00",
+  "file": "20261122-223546_a-big-arena-crowd-cheering-and-clapping.wav",
+  "note": "Stable Audio 3 Small SFX: native 44.1 kHz stereo. Weights: Stability AI Community License (commercial <USD 1M/yr revenue); runtime sa3.cpp MIT."
+}

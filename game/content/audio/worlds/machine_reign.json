@@ -24,11 +24,9 @@
     },
     "cliff": {
       "mw_wind_high": 0.55,
-      "mw_wind_gust": 0.4,
-      "mw_factory_hum": 0.25
+      "mw_wind_gust": 0.4
     },
     "forge": {
-      "mw_machinery_hard": 0.6,
       "mw_furnace_steam": 0.6,
       "mw_fire_crackle": 0.35,
       "mw_cavern_drone": 0.45
@@ -45,12 +43,22 @@
     },
     "tunnel": {
       "mw_tunnel_rumble": 0.7,
-      "mw_cavern_drone": 0.4,
-      "mw_industrial_hum": 0.3
+      "mw_cavern_drone": 0.4
     },
     "thunder": {
       "mw_wind_gust": 0.45,
       "mw_machinery": 0.25
+    }
+  },
+  "crowd_events": {
+    "go": {
+      "gain": 0.38
+    },
+    "final_lap": {
+      "gain": 0.5
+    },
+    "finish": {
+      "gain": 0.5
     }
   },
   "emitters": [
@@ -98,9 +106,6 @@
     }
   ],
   "accents": {
-    "climb": [
-      "mw_spark_zap"
-    ],
     "bridge": [
       "mw_structure_creak",
       "mw_spark_zap"
@@ -110,7 +115,7 @@
     ],
     "forge": [
       "mw_press_thud",
-      "mw_steam_vent"
+      "mw_metal_clank"
     ],
     "drop": [
       "mw_spark_zap"
@@ -126,6 +131,11 @@
       "mw_spark_zap"
     ]
   },
+  "cue_free": [
+    "steam_vent",
+    "spark_zap",
+    "structure_creak"
+  ],
   "metal_routes": [
     "furnace_cut",
     "maintenance_cut"

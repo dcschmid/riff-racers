@@ -1,0 +1,807 @@
+{
+ "schema": "rr-music-base/1",
+ "note": "Measured on the runtime Ogg files the game loops today (provisional local ACE-Step, human review pending D-06). Measured by tools/audio_pipeline/music_measure.py (comb-scored onset autocorrelation, KK key profiles) and cross-checked with GAF scripts/gaf-quality.py (integer BPM, 20 ms blocks). Both are periodicity estimators: they agree on the pulse but not on its octave, so half and double time are reported as alternatives. NOT heard.",
+ "cues": {
+  "iron_chorus": {
+   "file": "assets/audio/processed/music/gaf/w01_01_iron_chorus.ogg",
+   "sha256": "c96a88b49685bee38b5bef81112a671a361aa62bd8334d688eedb379cdf75599",
+   "music_id": "w01_01_iron_chorus",
+   "requested_bpm_range": "148–158",
+   "requested_duration_s": 210,
+   "generation_seed": 3101,
+   "tracks_json_bpm": 148,
+   "measured": {
+    "duration_s": 146.72,
+    "bpm": 110.0,
+    "bpm_conf": 6.5,
+    "alternatives": [
+     {
+      "bpm": 219.9,
+      "rel_score": 0.9
+     },
+     {
+      "bpm": 73.3,
+      "rel_score": 0.87
+     },
+     {
+      "bpm": 146.6,
+      "rel_score": 0.35
+     }
+    ],
+    "bpm_window_spread": 0.0,
+    "gaf_quality_bpm": 110,
+    "gaf_quality_bpm_conf": 12.42,
+    "key": "B minor",
+    "tonic": 11,
+    "mode": "minor",
+    "corr": 0.853,
+    "top3": [
+     {
+      "key": "B minor",
+      "tonic": 11,
+      "mode": "minor",
+      "corr": 0.853
+     },
+     {
+      "key": "D major",
+      "tonic": 2,
+      "mode": "major",
+      "corr": 0.739
+     },
+     {
+      "key": "G major",
+      "tonic": 7,
+      "mode": "major",
+      "corr": 0.566
+     }
+    ],
+    "tuning_cents": 2.0,
+    "stereo_corr": 0.686,
+    "ending": {
+     "end_vs_body_db": -2.5,
+     "last_50ms_vs_previous_db": -6.2,
+     "silent_tail_s": 0.0,
+     "kind": "open end"
+    },
+    "loop_seam": {
+     "level_jump_db": -0.4,
+     "spectral_similarity": 0.988,
+     "beat_error_ms": 64.0,
+     "beat_error_pct_of_beat": 11.6
+    },
+    "integrated_lufs": -18.0,
+    "lra_lu": 2.0,
+    "true_peak_dbtp": -4.1,
+    "sample_peak_db": -3.9,
+    "clip_fraction": 0.0,
+    "intensity_db_per_4s": [
+     -21.7,
+     -21.8,
+     -21.7,
+     -19.9,
+     -20.8,
+     -20.6,
+     -20.4,
+     -21.4,
+     -21.2,
+     -20.9,
+     -21.0,
+     -21.2,
+     -20.7,
+     -20.8,
+     -20.8,
+     -20.1,
+     -20.7,
+     -21.0,
+     -20.2,
+     -20.5,
+     -20.9,
+     -20.5,
+     -21.0,
+     -21.0,
+     -20.1,
+     -20.8,
+     -20.4,
+     -20.8,
+     -20.8,
+     -20.8,
+     -20.5,
+     -20.9,
+     -20.6,
+     -20.6,
+     -21.1,
+     -21.2,
+     -21.0
+    ]
+   },
+   "beat_grid": {
+    "pulse_bpm": 110.0,
+    "phase_s": 0.505,
+    "period_s": 0.5455,
+    "note": "grid of the measured pulse over the whole file; the tempo is steady (bpm_window_spread 0.0), the octave and the meter (4/4 assumed) are NOT verified"
+   }
+  },
+  "razorline_riot": {
+   "file": "assets/audio/processed/music/gaf/w01_02_razorline_riot.ogg",
+   "sha256": "f4bb930acc68c33c0f971016fa5979f31040d2e8205446b5649cb2f91c55e5ee",
+   "music_id": "w01_02_razorline_riot",
+   "requested_bpm_range": "188–202",
+   "requested_duration_s": 210,
+   "generation_seed": 3102,
+   "tracks_json_bpm": 176,
+   "measured": {
+    "duration_s": 192.14,
+    "bpm": 100.0,
+    "bpm_conf": 6.6,
+    "alternatives": [
+     {
+      "bpm": 200.0,
+      "rel_score": 0.93
+     },
+     {
+      "bpm": 66.7,
+      "rel_score": 0.89
+     },
+     {
+      "bpm": 133.4,
+      "rel_score": 0.64
+     }
+    ],
+    "bpm_window_spread": 0.04,
+    "gaf_quality_bpm": 99,
+    "gaf_quality_bpm_conf": 3.08,
+    "key": "B minor",
+    "tonic": 11,
+    "mode": "minor",
+    "corr": 0.548,
+    "top3": [
+     {
+      "key": "B minor",
+      "tonic": 11,
+      "mode": "minor",
+      "corr": 0.548
+     },
+     {
+      "key": "E major",
+      "tonic": 4,
+      "mode": "major",
+      "corr": 0.453
+     },
+     {
+      "key": "E minor",
+      "tonic": 4,
+      "mode": "minor",
+      "corr": 0.38
+     }
+    ],
+    "tuning_cents": -1.0,
+    "stereo_corr": 0.312,
+    "ending": {
+     "end_vs_body_db": -0.7,
+     "last_50ms_vs_previous_db": -4.1,
+     "silent_tail_s": 0.0,
+     "kind": "open end"
+    },
+    "loop_seam": {
+     "level_jump_db": -3.6,
+     "spectral_similarity": 0.989,
+     "beat_error_ms": 249.0,
+     "beat_error_pct_of_beat": 41.4
+    },
+    "integrated_lufs": -19.0,
+    "lra_lu": 2.2,
+    "true_peak_dbtp": -4.2,
+    "sample_peak_db": -3.9,
+    "clip_fraction": 0.0,
+    "intensity_db_per_4s": [
+     -27.5,
+     -27.8,
+     -28.0,
+     -27.8,
+     -27.9,
+     -23.9,
+     -24.2,
+     -23.9,
+     -24.1,
+     -23.0,
+     -23.1,
+     -23.2,
+     -23.1,
+     -23.4,
+     -23.6,
+     -23.7,
+     -23.6,
+     -23.5,
+     -23.8,
+     -23.3,
+     -23.4,
+     -23.5,
+     -22.8,
+     -22.9,
+     -23.0,
+     -23.3,
+     -23.1,
+     -23.8,
+     -23.7,
+     -23.5,
+     -23.7,
+     -23.4,
+     -23.2,
+     -23.4,
+     -23.5,
+     -23.1,
+     -23.0,
+     -22.8,
+     -23.3,
+     -23.2,
+     -23.6,
+     -23.6,
+     -23.7,
+     -23.7,
+     -23.6,
+     -23.9,
+     -24.1,
+     -23.8
+    ]
+   },
+   "beat_grid": {
+    "pulse_bpm": 100.0,
+    "phase_s": 0.247,
+    "period_s": 0.6,
+    "note": "grid of the measured pulse over the whole file; the tempo is steady (bpm_window_spread 0.04), the octave and the meter (4/4 assumed) are NOT verified"
+   }
+  },
+  "cathedral_of_ash": {
+   "file": "assets/audio/processed/music/gaf/w01_03_into_the_cathedral.ogg",
+   "sha256": "b44a2dedc14f669212c84928f5a928a33c41439cef652a9974bde9c220914e50",
+   "music_id": "w01_03_into_the_cathedral",
+   "requested_bpm_range": "105–120",
+   "requested_duration_s": 225,
+   "generation_seed": 3203,
+   "tracks_json_bpm": 74,
+   "measured": {
+    "duration_s": 199.58,
+    "bpm": 95.0,
+    "bpm_conf": 7.1,
+    "alternatives": [
+     {
+      "bpm": 190.0,
+      "rel_score": 0.9
+     },
+     {
+      "bpm": 76.0,
+      "rel_score": 0.88
+     },
+     {
+      "bpm": 63.3,
+      "rel_score": 0.82
+     }
+    ],
+    "bpm_window_spread": 0.0,
+    "gaf_quality_bpm": 182,
+    "gaf_quality_bpm_conf": 1.27,
+    "key": "F minor",
+    "tonic": 5,
+    "mode": "minor",
+    "corr": 0.728,
+    "top3": [
+     {
+      "key": "F minor",
+      "tonic": 5,
+      "mode": "minor",
+      "corr": 0.728
+     },
+     {
+      "key": "F major",
+      "tonic": 5,
+      "mode": "major",
+      "corr": 0.569
+     },
+     {
+      "key": "C# major",
+      "tonic": 1,
+      "mode": "major",
+      "corr": 0.511
+     }
+    ],
+    "tuning_cents": 1.0,
+    "stereo_corr": 0.65,
+    "ending": {
+     "end_vs_body_db": -3.6,
+     "last_50ms_vs_previous_db": -2.0,
+     "silent_tail_s": 0.0,
+     "kind": "open end"
+    },
+    "loop_seam": {
+     "level_jump_db": -14.2,
+     "spectral_similarity": 0.989,
+     "beat_error_ms": 268.0,
+     "beat_error_pct_of_beat": 42.4
+    },
+    "integrated_lufs": -18.1,
+    "lra_lu": 9.3,
+    "true_peak_dbtp": -5.2,
+    "sample_peak_db": -4.9,
+    "clip_fraction": 0.0,
+    "intensity_db_per_4s": [
+     -34.7,
+     -31.8,
+     -35.4,
+     -37.3,
+     -31.0,
+     -25.5,
+     -23.5,
+     -21.1,
+     -22.4,
+     -21.5,
+     -21.7,
+     -22.3,
+     -20.7,
+     -20.4,
+     -21.3,
+     -22.1,
+     -20.3,
+     -19.6,
+     -19.4,
+     -20.0,
+     -21.6,
+     -20.4,
+     -19.1,
+     -19.5,
+     -19.6,
+     -20.3,
+     -19.1,
+     -19.3,
+     -20.2,
+     -20.0,
+     -19.9,
+     -19.9,
+     -20.1,
+     -21.7,
+     -19.9,
+     -19.6,
+     -20.4,
+     -18.9,
+     -19.0,
+     -19.3,
+     -20.5,
+     -19.8,
+     -19.5,
+     -20.0,
+     -19.6,
+     -20.1,
+     -19.8,
+     -19.6,
+     -19.4,
+     -19.1
+    ]
+   },
+   "beat_grid": {
+    "pulse_bpm": 95.0,
+    "phase_s": 0.293,
+    "period_s": 0.6316,
+    "note": "grid of the measured pulse over the whole file; the tempo is steady (bpm_window_spread 0.0), the octave and the meter (4/4 assumed) are NOT verified"
+   }
+  },
+  "machine_reign": {
+   "file": "assets/audio/processed/music/gaf/w01_04_thunderforge.ogg",
+   "sha256": "0eb0b2f956db386e134d965bbd12007c137a9a928f68bc48076f3fcc1046fabc",
+   "music_id": "w01_04_thunderforge",
+   "requested_bpm_range": "168–182",
+   "requested_duration_s": 210,
+   "generation_seed": 3104,
+   "tracks_json_bpm": 120,
+   "measured": {
+    "duration_s": 176.0,
+    "bpm": 60.0,
+    "bpm_conf": 7.2,
+    "alternatives": [
+     {
+      "bpm": 120.0,
+      "rel_score": 0.98
+     },
+     {
+      "bpm": 240.0,
+      "rel_score": 0.9
+     },
+     {
+      "bpm": 80.0,
+      "rel_score": 0.89
+     }
+    ],
+    "bpm_window_spread": 0.0,
+    "gaf_quality_bpm": 60,
+    "gaf_quality_bpm_conf": 5.28,
+    "key": "A minor",
+    "tonic": 9,
+    "mode": "minor",
+    "corr": 0.808,
+    "top3": [
+     {
+      "key": "A minor",
+      "tonic": 9,
+      "mode": "minor",
+      "corr": 0.808
+     },
+     {
+      "key": "D minor",
+      "tonic": 2,
+      "mode": "minor",
+      "corr": 0.667
+     },
+     {
+      "key": "D major",
+      "tonic": 2,
+      "mode": "major",
+      "corr": 0.665
+     }
+    ],
+    "tuning_cents": 6.0,
+    "stereo_corr": 0.906,
+    "ending": {
+     "end_vs_body_db": -4.4,
+     "last_50ms_vs_previous_db": -2.8,
+     "silent_tail_s": 0.0,
+     "kind": "open end"
+    },
+    "loop_seam": {
+     "level_jump_db": -0.7,
+     "spectral_similarity": 0.989,
+     "beat_error_ms": 55.0,
+     "beat_error_pct_of_beat": 5.5
+    },
+    "integrated_lufs": -18.0,
+    "lra_lu": 2.9,
+    "true_peak_dbtp": -5.9,
+    "sample_peak_db": -6.0,
+    "clip_fraction": 0.0,
+    "intensity_db_per_4s": [
+     -25.9,
+     -25.9,
+     -25.2,
+     -23.7,
+     -22.8,
+     -22.5,
+     -22.6,
+     -22.3,
+     -22.8,
+     -22.9,
+     -22.7,
+     -21.8,
+     -22.3,
+     -21.8,
+     -21.9,
+     -21.6,
+     -22.0,
+     -21.9,
+     -21.7,
+     -21.3,
+     -20.9,
+     -21.0,
+     -20.9,
+     -20.6,
+     -21.0,
+     -21.0,
+     -20.9,
+     -20.3,
+     -20.8,
+     -20.5,
+     -20.9,
+     -20.6,
+     -21.1,
+     -20.5,
+     -21.1,
+     -20.3,
+     -20.2,
+     -20.3,
+     -20.4,
+     -20.1,
+     -20.3,
+     -20.2,
+     -20.4,
+     -21.1
+    ]
+   },
+   "beat_grid": {
+    "pulse_bpm": 60.0,
+    "phase_s": 0.964,
+    "period_s": 1.0,
+    "note": "grid of the measured pulse over the whole file; the tempo is steady (bpm_window_spread 0.0), the octave and the meter (4/4 assumed) are NOT verified"
+   }
+  },
+  "frostfire_run": {
+   "file": "assets/audio/processed/music/gaf/w01_05_frostfire_run.ogg",
+   "sha256": "c2213539ab511644c24fcdae5730c5ac2832b9804acaa290c25f5f2567e42cf8",
+   "music_id": "w01_05_frostfire_run",
+   "requested_bpm_range": "175–190",
+   "requested_duration_s": 240,
+   "generation_seed": 3105,
+   "tracks_json_bpm": 140,
+   "measured": {
+    "duration_s": 145.82,
+    "bpm": 79.0,
+    "bpm_conf": 7.4,
+    "alternatives": [
+     {
+      "bpm": 158.0,
+      "rel_score": 0.94
+     },
+     {
+      "bpm": 105.4,
+      "rel_score": 0.79
+     },
+     {
+      "bpm": 63.2,
+      "rel_score": 0.77
+     }
+    ],
+    "bpm_window_spread": 0.0,
+    "gaf_quality_bpm": 78,
+    "gaf_quality_bpm_conf": 4.49,
+    "key": "C# minor",
+    "tonic": 1,
+    "mode": "minor",
+    "corr": 0.74,
+    "top3": [
+     {
+      "key": "C# minor",
+      "tonic": 1,
+      "mode": "minor",
+      "corr": 0.74
+     },
+     {
+      "key": "G# minor",
+      "tonic": 8,
+      "mode": "minor",
+      "corr": 0.575
+     },
+     {
+      "key": "G# major",
+      "tonic": 8,
+      "mode": "major",
+      "corr": 0.548
+     }
+    ],
+    "tuning_cents": 3.0,
+    "stereo_corr": 0.837,
+    "ending": {
+     "end_vs_body_db": -1.1,
+     "last_50ms_vs_previous_db": -0.8,
+     "silent_tail_s": 0.0,
+     "kind": "open end"
+    },
+    "loop_seam": {
+     "level_jump_db": 0.4,
+     "spectral_similarity": 0.998,
+     "beat_error_ms": 59.0,
+     "beat_error_pct_of_beat": 7.8
+    },
+    "integrated_lufs": -19.1,
+    "lra_lu": 0.5,
+    "true_peak_dbtp": -4.0,
+    "sample_peak_db": -4.4,
+    "clip_fraction": 0.0,
+    "intensity_db_per_4s": [
+     -21.1,
+     -21.3,
+     -21.9,
+     -20.9,
+     -21.1,
+     -21.2,
+     -21.4,
+     -21.2,
+     -21.3,
+     -21.1,
+     -21.2,
+     -21.0,
+     -21.1,
+     -21.3,
+     -21.3,
+     -20.8,
+     -21.0,
+     -21.2,
+     -20.8,
+     -21.1,
+     -21.2,
+     -20.9,
+     -21.2,
+     -21.3,
+     -21.3,
+     -21.3,
+     -21.2,
+     -21.2,
+     -21.3,
+     -21.2,
+     -20.9,
+     -21.2,
+     -21.1,
+     -21.1,
+     -21.1,
+     -21.0
+    ]
+   },
+   "beat_grid": {
+    "pulse_bpm": 79.0,
+    "phase_s": 0.299,
+    "period_s": 0.7595,
+    "note": "grid of the measured pulse over the whole file; the tempo is steady (bpm_window_spread 0.0), the octave and the meter (4/4 assumed) are NOT verified"
+   }
+  },
+  "global_results": {
+   "file": "assets/audio/processed/music/gaf/global_results.ogg",
+   "sha256": "dc29c190951e446149cef5834a82683e625f409afae198f88bb7d628304e23e5",
+   "music_id": "global_results",
+   "requested_bpm_range": null,
+   "requested_duration_s": 65,
+   "generation_seed": 4104,
+   "tracks_json_bpm": null,
+   "measured": {
+    "duration_s": 37.18,
+    "bpm": 100.0,
+    "bpm_conf": 6.8,
+    "alternatives": [
+     {
+      "bpm": 200.0,
+      "rel_score": 0.89
+     },
+     {
+      "bpm": 66.7,
+      "rel_score": 0.85
+     },
+     {
+      "bpm": 80.0,
+      "rel_score": 0.33
+     }
+    ],
+    "bpm_window_spread": 0.0,
+    "gaf_quality_bpm": 99,
+    "gaf_quality_bpm_conf": 6.28,
+    "key": "D major",
+    "tonic": 2,
+    "mode": "major",
+    "corr": 0.805,
+    "top3": [
+     {
+      "key": "D major",
+      "tonic": 2,
+      "mode": "major",
+      "corr": 0.805
+     },
+     {
+      "key": "B minor",
+      "tonic": 11,
+      "mode": "minor",
+      "corr": 0.68
+     },
+     {
+      "key": "G major",
+      "tonic": 7,
+      "mode": "major",
+      "corr": 0.478
+     }
+    ],
+    "tuning_cents": 5.0,
+    "stereo_corr": 0.617,
+    "ending": {
+     "end_vs_body_db": -0.7,
+     "last_50ms_vs_previous_db": -0.1,
+     "silent_tail_s": 0.0,
+     "kind": "open end"
+    },
+    "loop_seam": {
+     "level_jump_db": -0.6,
+     "spectral_similarity": 0.996,
+     "beat_error_ms": 73.0,
+     "beat_error_pct_of_beat": 12.1
+    },
+    "integrated_lufs": -18.0,
+    "lra_lu": 1.0,
+    "true_peak_dbtp": -4.7,
+    "sample_peak_db": -4.2,
+    "clip_fraction": 0.0,
+    "intensity_db_per_4s": [
+     -22.7,
+     -21.5,
+     -21.8,
+     -22.6,
+     -21.8,
+     -21.7,
+     -22.2,
+     -22.0,
+     -22.2
+    ]
+   },
+   "beat_grid": {
+    "pulse_bpm": 100.0,
+    "phase_s": 0.549,
+    "period_s": 0.6,
+    "note": "grid of the measured pulse over the whole file; the tempo is steady (bpm_window_spread 0.0), the octave and the meter (4/4 assumed) are NOT verified"
+   }
+  },
+  "global_main_menu": {
+   "file": "assets/audio/processed/music/gaf/global_main_menu.ogg",
+   "sha256": "db456ca2e4ee42e03debecafc68768f42f3fec919e0eee66edcaf3a395afc276",
+   "music_id": "global_main_menu",
+   "requested_bpm_range": null,
+   "requested_duration_s": 90,
+   "generation_seed": 4101,
+   "tracks_json_bpm": null,
+   "measured": {
+    "duration_s": 36.92,
+    "bpm": 65.0,
+    "bpm_conf": 8.8,
+    "alternatives": [
+     {
+      "bpm": 130.0,
+      "rel_score": 0.98
+     },
+     {
+      "bpm": 86.7,
+      "rel_score": 0.81
+     },
+     {
+      "bpm": 173.3,
+      "rel_score": 0.33
+     }
+    ],
+    "bpm_window_spread": 0.0,
+    "gaf_quality_bpm": 128,
+    "gaf_quality_bpm_conf": 4.92,
+    "key": "B minor",
+    "tonic": 11,
+    "mode": "minor",
+    "corr": 0.871,
+    "top3": [
+     {
+      "key": "B minor",
+      "tonic": 11,
+      "mode": "minor",
+      "corr": 0.871
+     },
+     {
+      "key": "B major",
+      "tonic": 11,
+      "mode": "major",
+      "corr": 0.726
+     },
+     {
+      "key": "E major",
+      "tonic": 4,
+      "mode": "major",
+      "corr": 0.498
+     }
+    ],
+    "tuning_cents": 3.0,
+    "stereo_corr": 0.585,
+    "ending": {
+     "end_vs_body_db": -11.0,
+     "last_50ms_vs_previous_db": -5.1,
+     "silent_tail_s": 0.0,
+     "kind": "open end"
+    },
+    "loop_seam": {
+     "level_jump_db": -0.5,
+     "spectral_similarity": 0.993,
+     "beat_error_ms": 53.0,
+     "beat_error_pct_of_beat": 5.7
+    },
+    "integrated_lufs": -17.9,
+    "lra_lu": 4.6,
+    "true_peak_dbtp": -4.6,
+    "sample_peak_db": -4.4,
+    "clip_fraction": 0.0,
+    "intensity_db_per_4s": [
+     -25.1,
+     -24.6,
+     -20.9,
+     -18.2,
+     -18.1,
+     -18.1,
+     -21.2,
+     -25.6,
+     -24.8
+    ]
+   }
+  }
+ }
+}

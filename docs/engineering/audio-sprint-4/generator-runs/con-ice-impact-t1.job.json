@@ -1,0 +1,169 @@
+{
+ "environment": {
+  "gaf_commit": "96e642555faf4f75c5d92f3a768c1263cffa381f",
+  "gaf_config": {
+   "ffmpeg": {
+    "enabled": true,
+    "target_format": "wav",
+    "target_rate": 48000
+   },
+   "music": {
+    "bpm": 0,
+    "device": "CUDA0",
+    "duration": 32,
+    "inference_steps": 0,
+    "keyscale": "",
+    "lm_cfg_scale": 2.0,
+    "lm_model": "acestep-5Hz-lm-0.6B-Q8_0.gguf",
+    "lm_temperature": 0.85,
+    "lm_top_k": 0,
+    "lm_top_p": 0.9,
+    "output_format": "wav16",
+    "peak_clip": 10,
+    "repo": "acestep.cpp",
+    "shift": 0.0,
+    "solver": "euler",
+    "synth_model": "acestep-v15-sft-Q8_0.gguf",
+    "timesignature": "",
+    "use_cot_caption": true,
+    "vae_chunk": 512,
+    "vocal_language": ""
+   },
+   "sfx": {
+    "backend": "sa3",
+    "cfg": 5.0,
+    "device": "CUDA0",
+    "duration": 5,
+    "encoding": "q8_0",
+    "model_dir": "models",
+    "repo": "sa3.cpp",
+    "steps": 8
+   }
+  },
+  "gaf_config_sha256": "81c72debcfa66b5baff3e74ef3111d9d686b5a9cc2d2f3c0a8bdc30e00154785",
+  "gaf_wrapper_sha256": "6c5562833a60ec72b1f215a07f2f012de48c99b1b57263aee17a730e08520976",
+  "generators": {
+   "acestep.cpp": {
+    "commit": "de858d8e1a94f0e1939cf9bdd8ff7d9631953077",
+    "model_bytes": {
+     "Qwen3-Embedding-0.6B-Q8_0.gguf": 784144960,
+     "README.md": 546,
+     "acestep-5Hz-lm-0.6B-Q8_0.gguf": 709846656,
+     "acestep-v15-sft-Q8_0.gguf": 2549527936,
+     "acestep-v15-turbo-Q8_0.gguf": 2549528000,
+     "vae-BF16.gguf": 337420928
+    }
+   },
+   "sa3.cpp": {
+    "commit": "425936252152058ab2dbaa69a797480d2a31b07c",
+    "model_bytes": {
+     "README.md": 4124,
+     "stable-audio-3-small-sfx-conditioner-v1.0-F32.gguf": 793184,
+     "stable-audio-3-small-sfx-dit-0.5B-v1.0-Q8_0.gguf": 494224064,
+     "stable-audio-3-small-sfx-same-s-v1.0-F32.gguf": 432990496,
+     "t5gemma-b-b-ul2-encoder-0.3B-v1.0-F16.gguf": 563243808,
+     "t5gemma-b-b-ul2-v1.0-vocab.gguf": 13838496
+    }
+   }
+  },
+  "output_root": "~/dev/github/game-audio-forge/output"
+ },
+ "gpu": {
+  "samples": 6,
+  "temperature_peak_c": 50.91,
+  "utilization_peak_pct": 40.0,
+  "vram_added_mib": 727.0,
+  "vram_free_before_mib": 7422.0,
+  "vram_used_before_mib": 347.0,
+  "vram_used_peak_mib": 1074.0
+ },
+ "job": {
+  "condition_met": "",
+  "duration_s": 1,
+  "gaf_argv": [
+   "sfx",
+   "a go-kart bumper hitting a wall of packed ice blocks with a dull thud and crunching ice chips, close single sound event, dry, no reverb tail, no music, no speech, no voices",
+   "--backend",
+   "sa3",
+   "--duration",
+   "1",
+   "--steps",
+   "8",
+   "--cfg",
+   "5",
+   "--seed",
+   "841947604"
+  ],
+  "gap_id": "GM-CON-04",
+  "generator": "gaf_sa3",
+  "id": "con-ice-impact-t1",
+  "kind": "sfx",
+  "license_ref": "L13",
+  "license_stage": "REVIEW",
+  "min_free_mib": 2000,
+  "out_rel": "candidates/contact/con-ice-impact-t1",
+  "pack": "contact",
+  "piece": "con-ice-impact",
+  "playback": "one_shot",
+  "preset": "sfx-contact",
+  "preset_sha256": "11adf12b377e70bc300847a7af1772395ec8a291ba4575d3a27e6fd162ba3630",
+  "preset_version": 1,
+  "prompt": "a go-kart bumper hitting a wall of packed ice blocks with a dull thud and crunching ice chips, close single sound event, dry, no reverb tail, no music, no speech, no voices",
+  "purpose": "candidate",
+  "seed": 841947604,
+  "subject": "a go-kart bumper hitting a wall of packed ice blocks with a dull thud and crunching ice chips",
+  "take": 1
+ },
+ "job_id": "con-ice-impact-t1",
+ "log_tail": [
+  "  step 7/8  t=0.5125  (cfg)",
+  "  step 8/8  t=0.2739  (cfg)",
+  "wrote ~/dev/github/game-audio-forge/output/sfx/20261122-223533_a-go-kart-bumper-hitting-a-wall-of-packe.wav  (audio 1.00s, elapsed 2.17s, seed 841947604)",
+  "\u001b[1;34m[gaf]\u001b[0m SFX done: ~/dev/github/game-audio-forge/output/sfx/20261122-223533_a-go-kart-bumper-hitting-a-wall-of-packe.wav",
+  "\u001b[1;34m[gaf]\u001b[0m   metadata: ~/dev/github/game-audio-forge/output/sfx/20261122-223533_a-go-kart-bumper-hitting-a-wall-of-packe.meta.json",
+  "ggml_cuda_init: found 1 CUDA devices (Total VRAM: 7767 MiB):",
+  "  Device 0: NVIDIA GeForce RTX 5070 Laptop GPU, compute capability 12.0, VMM: yes, VRAM: 7767 MiB",
+  "[sa3] backend: CUDA0 (NVIDIA GeForce RTX 5070 Laptop GPU, 7.6 GB)"
+ ],
+ "result": {
+  "gaf_exit": 0,
+  "gaf_original": "20261122-223533_a-go-kart-bumper-hitting-a-wall-of-packe.wav",
+  "measured": {
+   "bytes": 192078,
+   "channels": 2,
+   "codec": "pcm_s16le",
+   "duration_s": 1.0,
+   "integrated_lufs": -16.9,
+   "sample_rate_hz": 48000,
+   "sha256": "f2f4d70285ac8171a2717e417a6148c0c17773e7a0b9f436f5579ae81a39e8b9",
+   "silent": false,
+   "true_peak_dbtp": -0.3
+  },
+  "new_files": [
+   "20261122-223533_a-go-kart-bumper-hitting-a-wall-of-packe.meta.json",
+   "20261122-223533_a-go-kart-bumper-hitting-a-wall-of-packe.wav"
+  ],
+  "quality": {
+   "bpm": null,
+   "bpm_conf": 0.0,
+   "duration_s": 1.0,
+   "hf_delta_db": -9.3,
+   "peak_db": -0.3,
+   "rate": 48000,
+   "rms_db": -19.7,
+   "stereo_corr": 0.749
+  },
+  "requested_duration_s": 1,
+  "status": "DONE",
+  "wall_seconds": 2.7,
+  "wav": "con-ice-impact-t1.wav"
+ },
+ "review": {
+  "adoptable": true,
+  "approved": false,
+  "license": "REVIEW",
+  "listening": "pending",
+  "technical": "pending"
+ },
+ "schema": "rr-gaf-job/1"
+}

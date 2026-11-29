@@ -10,6 +10,7 @@ local tables=require "game.ui.championship.finish_tables"
 local card=require "game.ui.championship.finish_card"
 local finish_call=require "game.ui.championship.finish_call"
 local podium=require "game.ui.presentation.podium"
+local moments=require "game.core.audio.moments"
 local shade=require "game.ui.stage.shade"
 local beams=require "game.ui.stage.beams"
 local crowd=require "game.ui.stage.crowd"
@@ -62,6 +63,8 @@ function M.enter(self)
     if self.carry.page then self.focus=1;self.carry.page=nil end
     self.replay=model.replay(self.carry.result_id,state.finish_seen,r.race_id);self.carry.result_id=r.race_id;state.finish_seen=r.race_id
     state.ceremony_skip=self.replay or false
+    -- (S4-31) the victory stinger belongs to the moment the winner steps up on the podium (the same clock as the plates, the confetti and the stage flash); a skipped or a repeated show consumes it silently
+    self.carry.moments=self.carry.moments or moments.new(m.you and m.you.tone=="win" and {{name="victory",at=ENTER[1],skip=true}} or {})       -- (in the carry: a screen that is built again does not fire its moments again; `skip`: a player who jumps to the final picture still hears that they won)
     state.podium_hush=false         -- Esc / B on the calm page ends the podium's gestures (below); a new finish starts with them on
     self.accent=P.cyan
     require("game.ui.common.setup.surface").ensure();require("game.ui.common.glow").ensure()
@@ -112,7 +115,11 @@ function M.enter(self)
     self.tables_open=require("game.core.build_info").dev_config("racing.show_tables","")=="1"   -- development captures only
     P.finish(self,model.footer(m.primary.label,self.tables_open))
     -- A quick race's title/kicker come from its own model.
-    if not self.carry.results_cue then require("game.ui.championship.audio").play("race_results");self.carry.results_cue=true;require("game.core.audio.service").music_hook("menu",{world_id=r.world_id,scene="podium"}) end
+    -- (S4-32) the chime of a finish is heard once: a screen that is shown again (back from the saved highlights, from the performance page) is a repeat and only brings the music scene back
+    if not self.carry.results_cue then
+        if not self.replay then require("game.ui.championship.audio").play("race_results") end
+        self.carry.results_cue=true;require("game.core.audio.service").music_hook("menu",{world_id=r.world_id,scene="podium"})
+    end
     if require("game.core.build_info").dev_config("racing.menu_probe","0")=="1" then
         local commands={};for _,b in ipairs(self.buttons) do commands[#commands+1]=b.command end
         print("SHELL_RESULT_ACTIONS "..table.concat(commands,"|"))
@@ -148,6 +155,13 @@ function M.update(self,dt)
     P.update(self,dt)
     local reduced=require("game.ui.common.calm")()
     local t=stage_time(self)
+    -- live: at the moment; skipped by the player: once, when the final picture appears; the show shown again (SAVED HIGHLIGHTS and back, PERFORMANCE and back): not at all (moments.lua)
+    if moments.step(self.carry.moments,t,self.replay and "replay" or state.ceremony_skip and "skip" or nil) then
+        local service=require "game.core.audio.service"
+        service.music_hook("victory",{result=self.carry.result_id})
+        service.play_ui("crowd_podium_cheer")
+        if require("game.core.build_info").dev_config("racing.menu_probe","0")=="1" then print(string.format("SHELL_MOMENT victory scene=%.2f skipped=%s",t,tostring(state.ceremony_skip==true))) end
+    end
     beams.update(self.beams,self.time or 0,reduced);crowd.update(self.crowd,self.time or 0,reduced)
     if self.confetti.o.enabled then confetti.update(self.confetti,t) end
     -- Probes wait for this instead of sleeping: the reveal is over (or was skipped) and every control is live.

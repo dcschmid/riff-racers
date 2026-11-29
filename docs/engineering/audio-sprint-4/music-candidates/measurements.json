@@ -1,0 +1,1335 @@
+{
+ "mus-final-lap-cathedral-of-ash-t1": {
+  "alternatives": [
+   {
+    "bpm": 95.0,
+    "rel_score": 1.0
+   },
+   {
+    "bpm": 76.0,
+    "rel_score": 0.88
+   },
+   {
+    "bpm": 126.7,
+    "rel_score": 0.86
+   }
+  ],
+  "beat_grid": {
+   "period_s": 0.3158,
+   "phase_s": 0.29
+  },
+  "bpm": 190.0,
+  "bpm_conf": 6.3,
+  "bpm_window_spread": 0.23,
+  "clip_fraction": 4.91307634164777e-06,
+  "corr": 0.726,
+  "duration_s": 60.0,
+  "ending": {
+   "end_vs_body_db": -44.6,
+   "kind": "faded to silence",
+   "last_50ms_vs_previous_db": -0.1,
+   "silent_tail_s": 2.0
+  },
+  "integrated_lufs": -12.2,
+  "intensity_db_per_4s": [
+   -18.8,
+   -19.9,
+   -16.7,
+   -15.1,
+   -14.4,
+   -14.8,
+   -14.2,
+   -15.5,
+   -22.8,
+   -19.0,
+   -14.6,
+   -14.3,
+   -14.4,
+   -19.7,
+   -38.5
+  ],
+  "key": "C minor",
+  "loop_seam": {
+   "beat_error_ms": 28.0,
+   "beat_error_pct_of_beat": 9.0,
+   "level_jump_db": 42.2,
+   "spectral_similarity": 0.568
+  },
+  "lra_lu": 11.3,
+  "mode": "minor",
+  "sample_peak_db": 0.4,
+  "sha256": "88c33dc3f42e36ff1cf42f6b0bf89342ff6214a3f7897846779b4ff9471fa7e7",
+  "stereo_corr": 0.574,
+  "tonic": 0,
+  "top3": [
+   {
+    "corr": 0.726,
+    "key": "C minor",
+    "mode": "minor",
+    "tonic": 0
+   },
+   {
+    "corr": 0.582,
+    "key": "G# major",
+    "mode": "major",
+    "tonic": 8
+   },
+   {
+    "corr": 0.487,
+    "key": "D# major",
+    "mode": "major",
+    "tonic": 3
+   }
+  ],
+  "true_peak_dbtp": 0.3,
+  "tuning_cents": -1.0
+ },
+ "mus-final-lap-cathedral-of-ash-t2": {
+  "alternatives": [
+   {
+    "bpm": 190.8,
+    "rel_score": 0.71
+   },
+   {
+    "bpm": 63.3,
+    "rel_score": 0.5
+   },
+   {
+    "bpm": 142.9,
+    "rel_score": 0.21
+   }
+  ],
+  "beat_grid": {
+   "period_s": 0.6309,
+   "phase_s": 0.041
+  },
+  "bpm": 95.1,
+  "bpm_conf": 5.6,
+  "bpm_window_spread": 2.31,
+  "clip_fraction": 5.291005291005291e-06,
+  "corr": 0.939,
+  "duration_s": 90.0,
+  "ending": {
+   "end_vs_body_db": -29.3,
+   "kind": "ring-out",
+   "last_50ms_vs_previous_db": -37.8,
+   "silent_tail_s": 0.0
+  },
+  "integrated_lufs": -12.8,
+  "intensity_db_per_4s": [
+   -12.7,
+   -13.5,
+   -13.6,
+   -11.9,
+   -14.7,
+   -13.5,
+   -13.1,
+   -12.6,
+   -12.0,
+   -13.7,
+   -13.0,
+   -13.1,
+   -11.8,
+   -15.2,
+   -10.8,
+   -13.0,
+   -11.9,
+   -13.8,
+   -14.4,
+   -14.4,
+   -14.5,
+   -16.8
+  ],
+  "key": "C# major",
+  "loop_seam": {
+   "beat_error_ms": 100.0,
+   "beat_error_pct_of_beat": 15.8,
+   "level_jump_db": 8.4,
+   "spectral_similarity": 0.924
+  },
+  "lra_lu": 5.1,
+  "mode": "major",
+  "sample_peak_db": 0.2,
+  "sha256": "4746332b56dc1bb06febae6ac2b3a2d4f1fcd2595d531b464876b7ae44d56c1c",
+  "stereo_corr": 0.889,
+  "tonic": 1,
+  "top3": [
+   {
+    "corr": 0.939,
+    "key": "C# major",
+    "mode": "major",
+    "tonic": 1
+   },
+   {
+    "corr": 0.582,
+    "key": "F# major",
+    "mode": "major",
+    "tonic": 6
+   },
+   {
+    "corr": 0.543,
+    "key": "C# minor",
+    "mode": "minor",
+    "tonic": 1
+   }
+  ],
+  "true_peak_dbtp": 0.2,
+  "tuning_cents": 2.0
+ },
+ "mus-final-lap-frostfire-run-t1": {
+  "alternatives": [
+   {
+    "bpm": 80.0,
+    "rel_score": 0.94
+   },
+   {
+    "bpm": 106.7,
+    "rel_score": 0.78
+   },
+   {
+    "bpm": 64.0,
+    "rel_score": 0.73
+   }
+  ],
+  "beat_grid": {
+   "period_s": 0.375,
+   "phase_s": 0.003
+  },
+  "bpm": 160.0,
+  "bpm_conf": 7.3,
+  "bpm_window_spread": 0.0,
+  "clip_fraction": 5.326515393629488e-06,
+  "corr": 0.841,
+  "duration_s": 59.6,
+  "ending": {
+   "end_vs_body_db": -45.5,
+   "kind": "faded to silence",
+   "last_50ms_vs_previous_db": -0.1,
+   "silent_tail_s": 1.5
+  },
+  "integrated_lufs": -13.0,
+  "intensity_db_per_4s": [
+   -22.0,
+   -19.7,
+   -14.6,
+   -14.7,
+   -15.3,
+   -22.9,
+   -29.2,
+   -17.9,
+   -12.3,
+   -12.6,
+   -12.2,
+   -11.8,
+   -12.5,
+   -12.8,
+   -27.9
+  ],
+  "key": "C# major",
+  "loop_seam": {
+   "beat_error_ms": 79.0,
+   "beat_error_pct_of_beat": 21.0,
+   "level_jump_db": 43.4,
+   "spectral_similarity": 0.427
+  },
+  "lra_lu": 15.1,
+  "mode": "major",
+  "sample_peak_db": 0.1,
+  "sha256": "2d81ea8e1544a239adaf0d198f4565295607c3f89cc5666dfe82c87f8903e29f",
+  "stereo_corr": 0.806,
+  "tonic": 1,
+  "top3": [
+   {
+    "corr": 0.841,
+    "key": "C# major",
+    "mode": "major",
+    "tonic": 1
+   },
+   {
+    "corr": 0.754,
+    "key": "G# major",
+    "mode": "major",
+    "tonic": 8
+   },
+   {
+    "corr": 0.522,
+    "key": "A# minor",
+    "mode": "minor",
+    "tonic": 10
+   }
+  ],
+  "true_peak_dbtp": 0.1,
+  "tuning_cents": -8.0
+ },
+ "mus-final-lap-frostfire-run-t2": {
+  "alternatives": [
+   {
+    "bpm": 158.0,
+    "rel_score": 0.98
+   },
+   {
+    "bpm": 105.4,
+    "rel_score": 0.9
+   },
+   {
+    "bpm": 63.2,
+    "rel_score": 0.87
+   }
+  ],
+  "beat_grid": {
+   "period_s": 0.7595,
+   "phase_s": 0.0
+  },
+  "bpm": 79.0,
+  "bpm_conf": 6.6,
+  "bpm_window_spread": 0.0,
+  "clip_fraction": 8.062484252960444e-06,
+  "corr": 0.79,
+  "duration_s": 90.0,
+  "ending": {
+   "end_vs_body_db": -17.7,
+   "kind": "open end",
+   "last_50ms_vs_previous_db": 12.1,
+   "silent_tail_s": 0.0
+  },
+  "integrated_lufs": -11.8,
+  "intensity_db_per_4s": [
+   -18.4,
+   -18.8,
+   -18.2,
+   -15.8,
+   -16.0,
+   -15.9,
+   -16.2,
+   -15.9,
+   -15.7,
+   -15.4,
+   -15.3,
+   -15.5,
+   -16.0,
+   -16.0,
+   -15.6,
+   -15.1,
+   -14.9,
+   -15.1,
+   -15.1,
+   -16.1,
+   -20.2,
+   -25.4
+  ],
+  "key": "B minor",
+  "loop_seam": {
+   "beat_error_ms": 248.0,
+   "beat_error_pct_of_beat": 32.6,
+   "level_jump_db": 18.8,
+   "spectral_similarity": 0.988
+  },
+  "lra_lu": 4.7,
+  "mode": "minor",
+  "sample_peak_db": 0.7,
+  "sha256": "5cfa91766d713c51aca2f61dce32a6252356f1e75eb1f2426b61bd870f6adbc9",
+  "stereo_corr": 0.616,
+  "tonic": 11,
+  "top3": [
+   {
+    "corr": 0.79,
+    "key": "B minor",
+    "mode": "minor",
+    "tonic": 11
+   },
+   {
+    "corr": 0.687,
+    "key": "D major",
+    "mode": "major",
+    "tonic": 2
+   },
+   {
+    "corr": 0.485,
+    "key": "A major",
+    "mode": "major",
+    "tonic": 9
+   }
+  ],
+  "true_peak_dbtp": 0.6,
+  "tuning_cents": 4.0
+ },
+ "mus-final-lap-iron-chorus-t1": {
+  "alternatives": [
+   {
+    "bpm": 223.9,
+    "rel_score": 0.98
+   },
+   {
+    "bpm": 74.7,
+    "rel_score": 0.91
+   },
+   {
+    "bpm": 149.4,
+    "rel_score": 0.79
+   }
+  ],
+  "beat_grid": {
+   "period_s": 0.5357,
+   "phase_s": 0.16
+  },
+  "bpm": 112.0,
+  "bpm_conf": 5.5,
+  "bpm_window_spread": 0.0,
+  "clip_fraction": 1.0272565401999726e-05,
+  "corr": 0.587,
+  "duration_s": 59.6,
+  "ending": {
+   "end_vs_body_db": -43.5,
+   "kind": "faded to silence",
+   "last_50ms_vs_previous_db": 0.2,
+   "silent_tail_s": 3.0
+  },
+  "integrated_lufs": -10.9,
+  "intensity_db_per_4s": [
+   -14.4,
+   -14.8,
+   -14.3,
+   -14.7,
+   -14.7,
+   -14.8,
+   -14.4,
+   -14.2,
+   -14.0,
+   -14.1,
+   -14.1,
+   -14.1,
+   -13.7,
+   -13.0,
+   -29.5
+  ],
+  "key": "F minor",
+  "loop_seam": {
+   "beat_error_ms": 83.0,
+   "beat_error_pct_of_beat": 15.4,
+   "level_jump_db": 44.3,
+   "spectral_similarity": 0.647
+  },
+  "lra_lu": 2.1,
+  "mode": "minor",
+  "sample_peak_db": 0.5,
+  "sha256": "e4673e6c042dc6595745270f2fbb87bd2f7881078d68236c52ba9667ce34ad96",
+  "stereo_corr": 0.803,
+  "tonic": 5,
+  "top3": [
+   {
+    "corr": 0.587,
+    "key": "F minor",
+    "mode": "minor",
+    "tonic": 5
+   },
+   {
+    "corr": 0.578,
+    "key": "A# minor",
+    "mode": "minor",
+    "tonic": 10
+   },
+   {
+    "corr": 0.521,
+    "key": "G# major",
+    "mode": "major",
+    "tonic": 8
+   }
+  ],
+  "true_peak_dbtp": 0.3,
+  "tuning_cents": 3.0
+ },
+ "mus-final-lap-iron-chorus-t2": {
+  "alternatives": [
+   {
+    "bpm": 219.9,
+    "rel_score": 0.88
+   },
+   {
+    "bpm": 73.3,
+    "rel_score": 0.85
+   },
+   {
+    "bpm": 146.6,
+    "rel_score": 0.35
+   }
+  ],
+  "beat_grid": {
+   "period_s": 0.5455,
+   "phase_s": 0.0
+  },
+  "bpm": 110.0,
+  "bpm_conf": 6.8,
+  "bpm_window_spread": 0.0,
+  "clip_fraction": 6.046863189720333e-06,
+  "corr": 0.591,
+  "duration_s": 90.0,
+  "ending": {
+   "end_vs_body_db": -8.6,
+   "kind": "open end",
+   "last_50ms_vs_previous_db": -11.0,
+   "silent_tail_s": 0.0
+  },
+  "integrated_lufs": -14.5,
+  "intensity_db_per_4s": [
+   -17.7,
+   -17.6,
+   -17.4,
+   -17.0,
+   -18.9,
+   -19.0,
+   -19.6,
+   -19.4,
+   -18.4,
+   -18.2,
+   -18.5,
+   -18.9,
+   -18.1,
+   -16.5,
+   -16.1,
+   -16.3,
+   -15.9,
+   -16.4,
+   -17.6,
+   -17.9,
+   -17.5,
+   -19.7
+  ],
+  "key": "D# minor",
+  "loop_seam": {
+   "beat_error_ms": 58.0,
+   "beat_error_pct_of_beat": 10.6,
+   "level_jump_db": 4.3,
+   "spectral_similarity": 0.995
+  },
+  "lra_lu": 4.5,
+  "mode": "minor",
+  "sample_peak_db": 0.9,
+  "sha256": "e163dbe96072dda5047356c5fdfd16b1c13a9f4b3c8aeaa40be0fdb734c98d09",
+  "stereo_corr": 0.91,
+  "tonic": 3,
+  "top3": [
+   {
+    "corr": 0.591,
+    "key": "D# minor",
+    "mode": "minor",
+    "tonic": 3
+   },
+   {
+    "corr": 0.48,
+    "key": "D# major",
+    "mode": "major",
+    "tonic": 3
+   },
+   {
+    "corr": 0.406,
+    "key": "G# major",
+    "mode": "major",
+    "tonic": 8
+   }
+  ],
+  "true_peak_dbtp": 0.6,
+  "tuning_cents": 5.0
+ },
+ "mus-final-lap-iron-chorus-t3": {
+  "alternatives": [
+   {
+    "bpm": 219.9,
+    "rel_score": 0.9
+   },
+   {
+    "bpm": 73.3,
+    "rel_score": 0.86
+   },
+   {
+    "bpm": 146.6,
+    "rel_score": 0.33
+   }
+  ],
+  "beat_grid": {
+   "period_s": 0.5455,
+   "phase_s": 0.0
+  },
+  "bpm": 110.0,
+  "bpm_conf": 6.2,
+  "bpm_window_spread": 0.0,
+  "clip_fraction": 2.7714789619551523e-06,
+  "corr": 0.521,
+  "duration_s": 90.0,
+  "ending": {
+   "end_vs_body_db": -2.3,
+   "kind": "open end",
+   "last_50ms_vs_previous_db": -5.2,
+   "silent_tail_s": 0.0
+  },
+  "integrated_lufs": -14.0,
+  "intensity_db_per_4s": [
+   -18.1,
+   -16.0,
+   -16.7,
+   -16.1,
+   -16.9,
+   -18.0,
+   -16.7,
+   -18.3,
+   -14.7,
+   -14.8,
+   -14.6,
+   -15.1,
+   -14.2,
+   -14.4,
+   -13.6,
+   -14.0,
+   -13.8,
+   -13.6,
+   -13.5,
+   -13.3,
+   -13.5,
+   -13.8
+  ],
+  "key": "G# major",
+  "loop_seam": {
+   "beat_error_ms": 55.0,
+   "beat_error_pct_of_beat": 10.1,
+   "level_jump_db": -2.0,
+   "spectral_similarity": 0.987
+  },
+  "lra_lu": 4.5,
+  "mode": "major",
+  "sample_peak_db": 1.1,
+  "sha256": "57d3de631bbf251bf8da553472517d9933516f216aca7ecf2e4585ac471515f9",
+  "stereo_corr": 0.875,
+  "tonic": 8,
+  "top3": [
+   {
+    "corr": 0.521,
+    "key": "G# major",
+    "mode": "major",
+    "tonic": 8
+   },
+   {
+    "corr": 0.405,
+    "key": "F minor",
+    "mode": "minor",
+    "tonic": 5
+   },
+   {
+    "corr": 0.368,
+    "key": "A# major",
+    "mode": "major",
+    "tonic": 10
+   }
+  ],
+  "true_peak_dbtp": 0.9,
+  "tuning_cents": -3.0
+ },
+ "mus-final-lap-machine-reign-t1": {
+  "alternatives": [
+   {
+    "bpm": 120.1,
+    "rel_score": 0.92
+   },
+   {
+    "bpm": 240.0,
+    "rel_score": 0.89
+   },
+   {
+    "bpm": 80.0,
+    "rel_score": 0.85
+   }
+  ],
+  "beat_grid": {
+   "period_s": 1.0,
+   "phase_s": 0.116
+  },
+  "bpm": 60.0,
+  "bpm_conf": 6.7,
+  "bpm_window_spread": 0.0,
+  "clip_fraction": 7.609307705184982e-06,
+  "corr": 0.806,
+  "duration_s": 59.6,
+  "ending": {
+   "end_vs_body_db": -42.9,
+   "kind": "faded to silence",
+   "last_50ms_vs_previous_db": -0.7,
+   "silent_tail_s": 2.5
+  },
+  "integrated_lufs": -11.7,
+  "intensity_db_per_4s": [
+   -14.9,
+   -15.9,
+   -15.6,
+   -15.1,
+   -14.8,
+   -14.9,
+   -14.9,
+   -15.0,
+   -16.0,
+   -17.4,
+   -14.9,
+   -14.6,
+   -16.2,
+   -20.1,
+   -26.4
+  ],
+  "key": "D major",
+  "loop_seam": {
+   "beat_error_ms": 169.0,
+   "beat_error_pct_of_beat": 16.9,
+   "level_jump_db": 44.2,
+   "spectral_similarity": 0.631
+  },
+  "lra_lu": 3.7,
+  "mode": "major",
+  "sample_peak_db": 0.4,
+  "sha256": "9bd778f300193a38d841e9851ccb12f993701378925b9599442ecaba92c4d216",
+  "stereo_corr": 0.499,
+  "tonic": 2,
+  "top3": [
+   {
+    "corr": 0.806,
+    "key": "D major",
+    "mode": "major",
+    "tonic": 2
+   },
+   {
+    "corr": 0.64,
+    "key": "A minor",
+    "mode": "minor",
+    "tonic": 9
+   },
+   {
+    "corr": 0.633,
+    "key": "G major",
+    "mode": "major",
+    "tonic": 7
+   }
+  ],
+  "true_peak_dbtp": 0.3,
+  "tuning_cents": 1.0
+ },
+ "mus-final-lap-machine-reign-t2": {
+  "alternatives": [
+   {
+    "bpm": 120.0,
+    "rel_score": 0.82
+   },
+   {
+    "bpm": 240.0,
+    "rel_score": 0.48
+   },
+   {
+    "bpm": 80.0,
+    "rel_score": 0.47
+   }
+  ],
+  "beat_grid": {
+   "period_s": 1.0,
+   "phase_s": 0.0
+  },
+  "bpm": 60.0,
+  "bpm_conf": 10.4,
+  "bpm_window_spread": 0.0,
+  "clip_fraction": 6.298815822625346e-06,
+  "corr": 0.634,
+  "duration_s": 90.0,
+  "ending": {
+   "end_vs_body_db": -40.3,
+   "kind": "ring-out",
+   "last_50ms_vs_previous_db": -6.0,
+   "silent_tail_s": 0.5
+  },
+  "integrated_lufs": -11.2,
+  "intensity_db_per_4s": [
+   -16.4,
+   -16.3,
+   -16.3,
+   -15.6,
+   -15.7,
+   -15.7,
+   -17.0,
+   -16.7,
+   -16.3,
+   -16.3,
+   -16.2,
+   -15.7,
+   -15.8,
+   -15.7,
+   -15.9,
+   -15.4,
+   -16.0,
+   -15.3,
+   -15.8,
+   -15.5,
+   -15.9,
+   -16.4
+  ],
+  "key": "D major",
+  "loop_seam": {
+   "beat_error_ms": 56.0,
+   "beat_error_pct_of_beat": 5.6,
+   "level_jump_db": 19.0,
+   "spectral_similarity": 0.915
+  },
+  "lra_lu": 1.8,
+  "mode": "major",
+  "sample_peak_db": 0.3,
+  "sha256": "adab498b3fc8b45df6b0569a3089414f9d82a7af22c742b98e3b27f3fab03d82",
+  "stereo_corr": 0.947,
+  "tonic": 2,
+  "top3": [
+   {
+    "corr": 0.634,
+    "key": "D major",
+    "mode": "major",
+    "tonic": 2
+   },
+   {
+    "corr": 0.519,
+    "key": "D minor",
+    "mode": "minor",
+    "tonic": 2
+   },
+   {
+    "corr": 0.418,
+    "key": "A major",
+    "mode": "major",
+    "tonic": 9
+   }
+  ],
+  "true_peak_dbtp": 0.3,
+  "tuning_cents": -1.0
+ },
+ "mus-final-lap-machine-reign-t3": {
+  "alternatives": [
+   {
+    "bpm": 120.0,
+    "rel_score": 0.63
+   },
+   {
+    "bpm": 240.0,
+    "rel_score": 0.39
+   },
+   {
+    "bpm": 80.0,
+    "rel_score": 0.39
+   }
+  ],
+  "beat_grid": {
+   "period_s": 1.0,
+   "phase_s": 0.003
+  },
+  "bpm": 60.0,
+  "bpm_conf": 12.5,
+  "bpm_window_spread": 0.0,
+  "clip_fraction": 7.306626354245402e-06,
+  "corr": 0.604,
+  "duration_s": 90.0,
+  "ending": {
+   "end_vs_body_db": -24.8,
+   "kind": "open end",
+   "last_50ms_vs_previous_db": -12.7,
+   "silent_tail_s": 0.0
+  },
+  "integrated_lufs": -16.9,
+  "intensity_db_per_4s": [
+   -21.7,
+   -20.8,
+   -20.9,
+   -21.1,
+   -20.6,
+   -20.5,
+   -20.3,
+   -19.8,
+   -22.8,
+   -23.0,
+   -22.1,
+   -22.7,
+   -22.8,
+   -22.3,
+   -21.4,
+   -21.7,
+   -22.5,
+   -24.4,
+   -28.4,
+   -31.7,
+   -40.0,
+   -43.1
+  ],
+  "key": "D minor",
+  "loop_seam": {
+   "beat_error_ms": 59.0,
+   "beat_error_pct_of_beat": 5.9,
+   "level_jump_db": 23.2,
+   "spectral_similarity": 0.914
+  },
+  "lra_lu": 11.8,
+  "mode": "minor",
+  "sample_peak_db": 0.4,
+  "sha256": "c69a0ed18c6657434032d151502a34f4e1160592d4967580fbdd9d3fea19160b",
+  "stereo_corr": 0.347,
+  "tonic": 2,
+  "top3": [
+   {
+    "corr": 0.604,
+    "key": "D minor",
+    "mode": "minor",
+    "tonic": 2
+   },
+   {
+    "corr": 0.542,
+    "key": "D major",
+    "mode": "major",
+    "tonic": 2
+   },
+   {
+    "corr": 0.541,
+    "key": "G major",
+    "mode": "major",
+    "tonic": 7
+   }
+  ],
+  "true_peak_dbtp": 0.3,
+  "tuning_cents": -1.0
+ },
+ "mus-final-lap-razorline-riot-t1": {
+  "alternatives": [
+   {
+    "bpm": 200.0,
+    "rel_score": 0.93
+   },
+   {
+    "bpm": 133.3,
+    "rel_score": 0.88
+   },
+   {
+    "bpm": 66.7,
+    "rel_score": 0.88
+   }
+  ],
+  "beat_grid": {
+   "period_s": 0.6,
+   "phase_s": 0.264
+  },
+  "bpm": 100.0,
+  "bpm_conf": 6.4,
+  "bpm_window_spread": 0.0,
+  "clip_fraction": 1.1715797430083145e-05,
+  "corr": 0.684,
+  "duration_s": 60.0,
+  "ending": {
+   "end_vs_body_db": -45.6,
+   "kind": "faded to silence",
+   "last_50ms_vs_previous_db": -0.1,
+   "silent_tail_s": 1.5
+  },
+  "integrated_lufs": -13.1,
+  "intensity_db_per_4s": [
+   -14.8,
+   -14.8,
+   -15.4,
+   -15.8,
+   -15.5,
+   -14.6,
+   -15.0,
+   -17.8,
+   -19.8,
+   -16.7,
+   -14.3,
+   -15.6,
+   -14.4,
+   -14.7,
+   -20.4
+  ],
+  "key": "D major",
+  "loop_seam": {
+   "beat_error_ms": 59.0,
+   "beat_error_pct_of_beat": 9.8,
+   "level_jump_db": 46.4,
+   "spectral_similarity": 0.622
+  },
+  "lra_lu": 4.0,
+  "mode": "major",
+  "sample_peak_db": 0.7,
+  "sha256": "1b9a24fa40d790e39e5f01da5620bbcde3d7adfad78da73bbbaa8c6e7999a1be",
+  "stereo_corr": 0.927,
+  "tonic": 2,
+  "top3": [
+   {
+    "corr": 0.684,
+    "key": "D major",
+    "mode": "major",
+    "tonic": 2
+   },
+   {
+    "corr": 0.558,
+    "key": "B minor",
+    "mode": "minor",
+    "tonic": 11
+   },
+   {
+    "corr": 0.455,
+    "key": "G major",
+    "mode": "major",
+    "tonic": 7
+   }
+  ],
+  "true_peak_dbtp": 0.3,
+  "tuning_cents": -0.0
+ },
+ "mus-final-lap-razorline-riot-t2": {
+  "alternatives": [
+   {
+    "bpm": 200.0,
+    "rel_score": 0.88
+   },
+   {
+    "bpm": 66.7,
+    "rel_score": 0.85
+   },
+   {
+    "bpm": 133.3,
+    "rel_score": 0.8
+   }
+  ],
+  "beat_grid": {
+   "period_s": 0.6,
+   "phase_s": 0.009
+  },
+  "bpm": 100.0,
+  "bpm_conf": 6.4,
+  "bpm_window_spread": 0.0,
+  "clip_fraction": 4.283194759385236e-06,
+  "corr": 0.425,
+  "duration_s": 90.0,
+  "ending": {
+   "end_vs_body_db": -29.0,
+   "kind": "ring-out",
+   "last_50ms_vs_previous_db": -9.5,
+   "silent_tail_s": 0.0
+  },
+  "integrated_lufs": -13.5,
+  "intensity_db_per_4s": [
+   -18.8,
+   -18.1,
+   -19.3,
+   -18.0,
+   -17.9,
+   -18.7,
+   -15.8,
+   -16.8,
+   -17.9,
+   -17.1,
+   -17.0,
+   -18.1,
+   -18.9,
+   -18.3,
+   -18.8,
+   -17.9,
+   -17.8,
+   -18.2,
+   -17.5,
+   -17.3,
+   -20.5,
+   -25.5
+  ],
+  "key": "F# minor",
+  "loop_seam": {
+   "beat_error_ms": 59.0,
+   "beat_error_pct_of_beat": 9.8,
+   "level_jump_db": 22.7,
+   "spectral_similarity": 0.992
+  },
+  "lra_lu": 2.9,
+  "mode": "minor",
+  "sample_peak_db": 0.5,
+  "sha256": "84b5cb58ee58a81bc38fa48091cfb45f6d288f25a2d39fa2a47547d965d9bb89",
+  "stereo_corr": 0.425,
+  "tonic": 6,
+  "top3": [
+   {
+    "corr": 0.425,
+    "key": "F# minor",
+    "mode": "minor",
+    "tonic": 6
+   },
+   {
+    "corr": 0.404,
+    "key": "C# major",
+    "mode": "major",
+    "tonic": 1
+   },
+   {
+    "corr": 0.33,
+    "key": "D minor",
+    "mode": "minor",
+    "tonic": 2
+   }
+  ],
+  "true_peak_dbtp": 0.4,
+  "tuning_cents": 3.0
+ },
+ "mus-sting-new-record-t1": {
+  "alternatives": [
+   {
+    "bpm": 215.3,
+    "rel_score": 0.65
+   },
+   {
+    "bpm": 71.8,
+    "rel_score": 0.6
+   },
+   {
+    "bpm": 107.7,
+    "rel_score": 0.3
+   }
+  ],
+  "beat_grid": {
+   "period_s": 0.4178,
+   "phase_s": 0.406
+  },
+  "bpm": 143.6,
+  "bpm_conf": 6.0,
+  "bpm_window_spread": null,
+  "clip_fraction": 4.8041815596295016e-06,
+  "corr": 0.786,
+  "duration_s": 9.44,
+  "ending": {
+   "end_vs_body_db": -35.6,
+   "kind": "faded to silence",
+   "last_50ms_vs_previous_db": 0.1,
+   "silent_tail_s": 4.0
+  },
+  "integrated_lufs": -14.3,
+  "intensity_db_per_4s": [
+   -16.1,
+   -28.9
+  ],
+  "key": "B minor",
+  "lra_lu": 15.4,
+  "mode": "minor",
+  "sample_peak_db": 0.1,
+  "sha256": "5e54e1e65c058ba493cc1b4a1bf759997cab10faeaafc76be3d3a5935d5feb90",
+  "stereo_corr": 0.761,
+  "tonic": 11,
+  "top3": [
+   {
+    "corr": 0.786,
+    "key": "B minor",
+    "mode": "minor",
+    "tonic": 11
+   },
+   {
+    "corr": 0.493,
+    "key": "D major",
+    "mode": "major",
+    "tonic": 2
+   },
+   {
+    "corr": 0.447,
+    "key": "G major",
+    "mode": "major",
+    "tonic": 7
+   }
+  ],
+  "true_peak_dbtp": 0.2,
+  "tuning_cents": 25.0
+ },
+ "mus-sting-reward-unlock-t1": {
+  "alternatives": [
+   {
+    "bpm": 111.5,
+    "rel_score": 0.83
+   },
+   {
+    "bpm": 74.4,
+    "rel_score": 0.52
+   },
+   {
+    "bpm": 148.9,
+    "rel_score": 0.31
+   }
+  ],
+  "beat_grid": {
+   "period_s": 0.2689,
+   "phase_s": 0.035
+  },
+  "bpm": 223.1,
+  "bpm_conf": 4.7,
+  "bpm_window_spread": null,
+  "clip_fraction": 1.4412544678888505e-05,
+  "corr": 0.88,
+  "duration_s": 9.44,
+  "ending": {
+   "end_vs_body_db": -42.6,
+   "kind": "faded to silence",
+   "last_50ms_vs_previous_db": 0.5,
+   "silent_tail_s": 1.5
+  },
+  "integrated_lufs": -12.2,
+  "intensity_db_per_4s": [
+   -15.4,
+   -16.4
+  ],
+  "key": "G major",
+  "lra_lu": 6.1,
+  "mode": "major",
+  "sample_peak_db": 0.1,
+  "sha256": "4fbfb1e2cc7de639f6f52b6a876d129d7ea0a76f8769b1dc5c654c7c1c46fb7e",
+  "stereo_corr": 0.91,
+  "tonic": 7,
+  "top3": [
+   {
+    "corr": 0.88,
+    "key": "G major",
+    "mode": "major",
+    "tonic": 7
+   },
+   {
+    "corr": 0.694,
+    "key": "D major",
+    "mode": "major",
+    "tonic": 2
+   },
+   {
+    "corr": 0.586,
+    "key": "G minor",
+    "mode": "minor",
+    "tonic": 7
+   }
+  ],
+  "true_peak_dbtp": 0.0,
+  "tuning_cents": 2.0
+ },
+ "mus-sting-victory-t1": {
+  "alternatives": [
+   {
+    "bpm": 115.1,
+    "rel_score": 0.97
+   },
+   {
+    "bpm": 76.7,
+    "rel_score": 0.81
+   },
+   {
+    "bpm": 92.1,
+    "rel_score": 0.52
+   }
+  ],
+  "beat_grid": {
+   "period_s": 0.2606,
+   "phase_s": 0.25
+  },
+  "bpm": 230.2,
+  "bpm_conf": 5.7,
+  "bpm_window_spread": null,
+  "clip_fraction": 7.206272339444252e-06,
+  "corr": 0.81,
+  "duration_s": 9.44,
+  "ending": {
+   "end_vs_body_db": -42.3,
+   "kind": "ring-out",
+   "last_50ms_vs_previous_db": -24.9,
+   "silent_tail_s": 0.5
+  },
+  "integrated_lufs": -14.3,
+  "intensity_db_per_4s": [
+   -17.9,
+   -18.6
+  ],
+  "key": "A# major",
+  "lra_lu": 0.5,
+  "mode": "major",
+  "sample_peak_db": 0.2,
+  "sha256": "a760e2e1f76ffb94e26c67df7e75bf5ec2d37066ef059feb00e8f8fc3f000b52",
+  "stereo_corr": 0.77,
+  "tonic": 10,
+  "top3": [
+   {
+    "corr": 0.81,
+    "key": "A# major",
+    "mode": "major",
+    "tonic": 10
+   },
+   {
+    "corr": 0.621,
+    "key": "D# major",
+    "mode": "major",
+    "tonic": 3
+   },
+   {
+    "corr": 0.551,
+    "key": "F major",
+    "mode": "major",
+    "tonic": 5
+   }
+  ],
+  "true_peak_dbtp": 0.2,
+  "tuning_cents": -4.0
+ },
+ "mus-sting-victory-t2": {
+  "alternatives": [
+   {
+    "bpm": 100.2,
+    "rel_score": 0.92
+   },
+   {
+    "bpm": 133.6,
+    "rel_score": 0.9
+   },
+   {
+    "bpm": 80.1,
+    "rel_score": 0.75
+   }
+  ],
+  "beat_grid": {
+   "period_s": 0.2996,
+   "phase_s": 0.284
+  },
+  "bpm": 200.3,
+  "bpm_conf": 5.6,
+  "bpm_window_spread": null,
+  "clip_fraction": 9.217779252622458e-06,
+  "corr": 0.91,
+  "duration_s": 9.84,
+  "ending": {
+   "end_vs_body_db": -39.7,
+   "kind": "faded to silence",
+   "last_50ms_vs_previous_db": 0.1,
+   "silent_tail_s": 1.0
+  },
+  "integrated_lufs": -10.8,
+  "intensity_db_per_4s": [
+   -14.9,
+   -14.0
+  ],
+  "key": "D major",
+  "lra_lu": 1.5,
+  "mode": "major",
+  "sample_peak_db": 0.0,
+  "sha256": "80c09eb62a3490becc076d1afeb4f6eac17a36270c27cea4dc84eb7977ecb18b",
+  "stereo_corr": 0.519,
+  "tonic": 2,
+  "top3": [
+   {
+    "corr": 0.91,
+    "key": "D major",
+    "mode": "major",
+    "tonic": 2
+   },
+   {
+    "corr": 0.708,
+    "key": "F# minor",
+    "mode": "minor",
+    "tonic": 6
+   },
+   {
+    "corr": 0.674,
+    "key": "A major",
+    "mode": "major",
+    "tonic": 9
+   }
+  ],
+  "true_peak_dbtp": 0.1,
+  "tuning_cents": 4.0
+ }
+}

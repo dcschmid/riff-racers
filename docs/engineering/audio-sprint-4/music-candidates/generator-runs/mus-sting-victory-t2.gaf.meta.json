@@ -1,0 +1,20 @@
+{
+  "prompt": "A triumphant heavy metal victory sting of about four seconds in D major at about 100 BPM: a harmonized twin-guitar flourish rising to a bright power chord with a crash cymbal, ending on a held chord that rings out.. Instrumental metal fanfare for a racing game, guitar-led, punchy drums, clean ending on a held chord, no vocals, no choir, no spoken words.",
+  "seed": 13286775,
+  "generator": "acestep.cpp",
+  "task_type": "text2music",
+  "lm_model": "acestep-5Hz-lm-0.6B-Q8_0.gguf",
+  "synth_model": "acestep-v15-sft-Q8_0.gguf",
+  "inference_steps": 0,
+  "shift": 0.0,
+  "duration_s": 10,
+  "bpm": 100,
+  "keyscale": "",
+  "timesignature": "",
+  "lm_temperature": 0.85,
+  "solver": "euler",
+  "output_format": "wav16",
+  "device": "CUDA0",
+  "file": "20261123-082530_a-triumphant-heavy-metal-victory-sting-o.wav",
+  "created": "2026-11-23T08:25:38+01:00"
+}

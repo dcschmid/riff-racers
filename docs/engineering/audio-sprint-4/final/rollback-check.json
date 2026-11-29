@@ -1,0 +1,1980 @@
+{
+ "base": "118b04c",
+ "head": "41f10fc83def8c51832efd711569d5d075d410bb",
+ "method": "git merge-tree --write-tree per commit in a scratch clone without a working tree: a TEXTUAL test only, nothing is built or run",
+ "unassigned_commits": [],
+ "packages": [
+  {
+   "package": "S4-01",
+   "commits": [
+    "de443b57"
+   ],
+   "depends_on": [],
+   "dependents_still_standing": [
+    "S4-02",
+    "S4-03",
+    "S4-04"
+   ],
+   "files_changed_by_the_revert": 0,
+   "conflict_files": [
+    "docs/engineering/audio-sprint-4/00-scope-and-safety.md"
+   ],
+   "conflicts_in_documents": 1,
+   "conflicts_outside_documents": [],
+   "conflict_commits": [
+    "de443b57"
+   ],
+   "textual_revert": "conflict_documents_only",
+   "rollback_to_before_this_package": {
+    "revert_commits_newest_first": 124,
+    "first_commit": "de443b57",
+    "exact": true
+   }
+  },
+  {
+   "package": "S4-02",
+   "commits": [
+    "d543cc9d",
+    "51c134ff"
+   ],
+   "depends_on": [
+    "S4-01"
+   ],
+   "dependents_still_standing": [
+    "S4-03",
+    "S4-05",
+    "S4-08",
+    "S4-10",
+    "S4-16",
+    "S4-20",
+    "S4-28",
+    "S4-32",
+    "S4-33"
+   ],
+   "files_changed_by_the_revert": 7,
+   "conflict_files": [
+    "docs/engineering/audio-sprint-4/00-scope-and-safety.md",
+    "docs/engineering/audio-sprint-4/audio-registry-usage.csv",
+    "docs/engineering/audio-sprint-4/audio-routing-map.md",
+    "tools/audio_pipeline/inventory.py"
+   ],
+   "conflicts_in_documents": 3,
+   "conflicts_outside_documents": [
+    "tools/audio_pipeline/inventory.py"
+   ],
+   "conflict_commits": [
+    "51c134ff",
+    "d543cc9d"
+   ],
+   "textual_revert": "conflict_code_or_assets",
+   "rollback_to_before_this_package": {
+    "revert_commits_newest_first": 123,
+    "first_commit": "d543cc9d",
+    "exact": true
+   }
+  },
+  {
+   "package": "S4-03",
+   "commits": [
+    "1ce92f42",
+    "b22a90a3",
+    "32f9f0d6",
+    "8108711d"
+   ],
+   "depends_on": [
+    "S4-01",
+    "S4-02"
+   ],
+   "dependents_still_standing": [
+    "S4-38",
+    "S4-39"
+   ],
+   "files_changed_by_the_revert": 140,
+   "conflict_files": [
+    "docs/engineering/audio-sprint-4/00-scope-and-safety.md",
+    "docs/engineering/audio-sprint-4/12-performance.md",
+    "tests/test_audio_baseline.py",
+    "tools/audio_pipeline/baseline.py"
+   ],
+   "conflicts_in_documents": 2,
+   "conflicts_outside_documents": [
+    "tests/test_audio_baseline.py",
+    "tools/audio_pipeline/baseline.py"
+   ],
+   "conflict_commits": [
+    "8108711d",
+    "32f9f0d6",
+    "b22a90a3",
+    "1ce92f42"
+   ],
+   "textual_revert": "conflict_code_or_assets",
+   "rollback_to_before_this_package": {
+    "revert_commits_newest_first": 121,
+    "first_commit": "1ce92f42",
+    "exact": true
+   }
+  },
+  {
+   "package": "S4-04",
+   "commits": [
+    "972120ab",
+    "f6d44c22",
+    "2dffbd27",
+    "bd2b6287",
+    "383ab75d",
+    "9ea6cace",
+    "0b226c8c"
+   ],
+   "depends_on": [
+    "S4-01"
+   ],
+   "dependents_still_standing": [
+    "S4-05",
+    "S4-06",
+    "S4-08"
+   ],
+   "files_changed_by_the_revert": 13,
+   "conflict_files": [
+    "docs/engineering/audio-sprint-4/00-scope-and-safety.md",
+    "docs/engineering/audio-sprint-4/02-game-audio-forge.md",
+    "docs/engineering/audio-sprint-4/14-licenses.md",
+    "docs/engineering/audio-sprint-4/license-matrix.csv",
+    "game/content/credits.lua"
+   ],
+   "conflicts_in_documents": 4,
+   "conflicts_outside_documents": [
+    "game/content/credits.lua"
+   ],
+   "conflict_commits": [
+    "0b226c8c",
+    "9ea6cace",
+    "383ab75d",
+    "bd2b6287",
+    "f6d44c22"
+   ],
+   "textual_revert": "conflict_code_or_assets",
+   "rollback_to_before_this_package": {
+    "revert_commits_newest_first": 117,
+    "first_commit": "972120ab",
+    "exact": true
+   }
+  },
+  {
+   "package": "S4-05",
+   "commits": [
+    "8dd024df"
+   ],
+   "depends_on": [
+    "S4-02",
+    "S4-04"
+   ],
+   "dependents_still_standing": [
+    "S4-06",
+    "S4-07",
+    "S4-08"
+   ],
+   "files_changed_by_the_revert": 1,
+   "conflict_files": [
+    "docs/engineering/audio-sprint-4/00-scope-and-safety.md",
+    "docs/engineering/audio-sprint-4/03-audio-assets.md",
+    "docs/engineering/audio-sprint-4/audio-gap-matrix.csv",
+    "docs/engineering/audio-sprint-4/gap-matrix-check.json",
+    "tests/test_audio_gap_matrix.py",
+    "tools/audio_pipeline/gap_matrix.py"
+   ],
+   "conflicts_in_documents": 4,
+   "conflicts_outside_documents": [
+    "tests/test_audio_gap_matrix.py",
+    "tools/audio_pipeline/gap_matrix.py"
+   ],
+   "conflict_commits": [
+    "8dd024df"
+   ],
+   "textual_revert": "conflict_code_or_assets",
+   "rollback_to_before_this_package": {
+    "revert_commits_newest_first": 110,
+    "first_commit": "8dd024df",
+    "exact": true
+   }
+  },
+  {
+   "package": "S4-06",
+   "commits": [
+    "07a1fe6e"
+   ],
+   "depends_on": [
+    "S4-04",
+    "S4-05"
+   ],
+   "dependents_still_standing": [
+    "S4-07",
+    "S4-08"
+   ],
+   "files_changed_by_the_revert": 6,
+   "conflict_files": [
+    "docs/engineering/audio-sprint-4/00-scope-and-safety.md",
+    "docs/engineering/audio-sprint-4/gaf-jobs.example.md",
+    "docs/engineering/audio-sprint-4/gaf-presets/music-final-lap.json",
+    "docs/engineering/audio-sprint-4/gaf-presets/music-stinger.json",
+    "docs/engineering/audio-sprint-4/gaf-presets/sfx-pit.json",
+    "tests/test_gaf_jobs.py",
+    "tools/audio_pipeline/gaf_jobs.py"
+   ],
+   "conflicts_in_documents": 5,
+   "conflicts_outside_documents": [
+    "tests/test_gaf_jobs.py",
+    "tools/audio_pipeline/gaf_jobs.py"
+   ],
+   "conflict_commits": [
+    "07a1fe6e"
+   ],
+   "textual_revert": "conflict_code_or_assets",
+   "rollback_to_before_this_package": {
+    "revert_commits_newest_first": 109,
+    "first_commit": "07a1fe6e",
+    "exact": true
+   }
+  },
+  {
+   "package": "S4-07",
+   "commits": [
+    "7f4bbeea",
+    "824650cd",
+    "6781fecf",
+    "a93d548a",
+    "4a86daa4",
+    "52c8c9f6",
+    "f542c5b0",
+    "b6c9369b",
+    "80b9a5dc",
+    "13c81425"
+   ],
+   "depends_on": [
+    "S4-05",
+    "S4-06"
+   ],
+   "dependents_still_standing": [
+    "S4-09"
+   ],
+   "files_changed_by_the_revert": 65,
+   "conflict_files": [
+    "docs/engineering/audio-sprint-4/00-scope-and-safety.md",
+    "docs/engineering/audio-sprint-4/02-game-audio-forge.md",
+    "docs/engineering/audio-sprint-4/14-licenses.md",
+    "docs/engineering/audio-sprint-4/audio-gap-matrix.csv",
+    "docs/engineering/audio-sprint-4/license-matrix.csv",
+    "docs/engineering/audio-sprint-4/recorded-sources/README.md",
+    "docs/engineering/audio-sprint-4/recorded-sources/manifest.json",
+    "docs/engineering/audio-sprint-4/recorded-sources/sources.json",
+    "tests/test_gaf_jobs.py",
+    "tests/test_recorded_sources.py",
+    "tests/test_sfx_candidates.py",
+    "tools/audio_pipeline/gaf_jobs.py",
+    "tools/audio_pipeline/recorded_sources.py"
+   ],
+   "conflicts_in_documents": 8,
+   "conflicts_outside_documents": [
+    "tests/test_gaf_jobs.py",
+    "tests/test_recorded_sources.py",
+    "tests/test_sfx_candidates.py",
+    "tools/audio_pipeline/gaf_jobs.py",
+    "tools/audio_pipeline/recorded_sources.py"
+   ],
+   "conflict_commits": [
+    "13c81425",
+    "80b9a5dc",
+    "b6c9369b",
+    "f542c5b0",
+    "52c8c9f6",
+    "a93d548a",
+    "824650cd",
+    "7f4bbeea"
+   ],
+   "textual_revert": "conflict_code_or_assets",
+   "rollback_to_before_this_package": {
+    "revert_commits_newest_first": 108,
+    "first_commit": "7f4bbeea",
+    "exact": true
+   }
+  },
+  {
+   "package": "S4-08",
+   "commits": [
+    "3ef1ed05",
+    "e415c9fe",
+    "e8c56c1c"
+   ],
+   "depends_on": [
+    "S4-02",
+    "S4-04",
+    "S4-05",
+    "S4-06"
+   ],
+   "dependents_still_standing": [
+    "S4-09",
+    "S4-29"
+   ],
+   "files_changed_by_the_revert": 69,
+   "conflict_files": [
+    "docs/engineering/audio-sprint-4/00-scope-and-safety.md",
+    "docs/engineering/audio-sprint-4/09-adaptive-music.md"
+   ],
+   "conflicts_in_documents": 2,
+   "conflicts_outside_documents": [],
+   "conflict_commits": [
+    "e8c56c1c"
+   ],
+   "textual_revert": "conflict_documents_only",
+   "rollback_to_before_this_package": {
+    "revert_commits_newest_first": 98,
+    "first_commit": "3ef1ed05",
+    "exact": true
+   }
+  },
+  {
+   "package": "S4-09",
+   "commits": [
+    "a30d5b32",
+    "7c3624ea",
+    "141fe59d",
+    "b130974e"
+   ],
+   "depends_on": [
+    "S4-07",
+    "S4-08"
+   ],
+   "dependents_still_standing": [
+    "S4-11",
+    "S4-16",
+    "S4-18",
+    "S4-19",
+    "S4-20",
+    "S4-22",
+    "S4-23",
+    "S4-24",
+    "S4-25",
+    "S4-26",
+    "S4-28",
+    "S4-29",
+    "S4-31",
+    "S4-32",
+    "S4-36",
+    "S4-40"
+   ],
+   "files_changed_by_the_revert": 95,
+   "conflict_files": [
+    "assets/audio/licenses/AUDIO_ASSETS.md",
+    "assets/audio/processed/gameplay/pit_wheel_fit_r1.ogg",
+    "assets/audio/processed/gameplay/pit_wheel_fit_r1.wav",
+    "assets/audio/processed/gameplay/pit_wheel_fit_r2.ogg",
+    "assets/audio/processed/gameplay/pit_wheel_fit_r2.wav",
+    "assets/audio/processed/gameplay/pit_wheel_fit_r3.ogg",
+    "assets/audio/processed/gameplay/pit_wheel_fit_r3.wav",
+    "assets/audio/processed/gameplay/pit_wheel_laydown_r1.ogg",
+    "assets/audio/processed/gameplay/pit_wheel_laydown_r1.wav",
+    "assets/audio/processed/gameplay/pit_wheel_laydown_r2.ogg",
+    "assets/audio/processed/gameplay/pit_wheel_laydown_r2.wav",
+    "assets/audio/processed/gameplay/pit_wheel_laydown_r3.ogg",
+    "assets/audio/processed/gameplay/pit_wheel_laydown_r3.wav",
+    "assets/audio/processed/gameplay/pit_wheel_off_r1.ogg",
+    "assets/audio/processed/gameplay/pit_wheel_off_r1.wav",
+    "assets/audio/processed/gameplay/pit_wheel_off_r2.ogg",
+    "assets/audio/processed/gameplay/pit_wheel_off_r2.wav",
+    "assets/audio/processed/gameplay/pit_wheel_off_r3.ogg",
+    "assets/audio/processed/gameplay/pit_wheel_off_r3.wav",
+    "assets/audio/processed/kart/collision/wall_ice_hit_r1.ogg",
+    "assets/audio/processed/kart/collision/wall_ice_hit_r1.wav",
+    "assets/audio/processed/kart/collision/wall_ice_hit_r2.ogg",
+    "assets/audio/processed/kart/collision/wall_ice_hit_r2.wav",
+    "assets/audio/processed/kart/collision/wall_ice_hit_r3.ogg",
+    "assets/audio/processed/kart/collision/wall_ice_hit_r3.wav",
+    "assets/audio/processed/kart/collision/wall_stone_hit_r1.ogg",
+    "assets/audio/processed/kart/collision/wall_stone_hit_r1.wav",
+    "assets/audio/processed/kart/collision/wall_stone_hit_r2.ogg",
+    "assets/audio/processed/kart/collision/wall_stone_hit_r2.wav",
+    "assets/audio/processed/kart/collision/wall_stone_hit_r3.ogg",
+    "assets/audio/processed/kart/collision/wall_stone_hit_r3.wav",
+    "assets/audio/processed/manifest.json",
+    "assets/audio/processed/music/manifest.json",
+    "assets/audio/processed/vorbis-manifest.json",
+    "assets/audio/recipes.json",
+    "assets/licenses/registry.json",
+    "docs/engineering/audio-sprint-4/00-scope-and-safety.md",
+    "docs/engineering/audio-sprint-4/03-audio-assets.md",
+    "docs/engineering/audio-sprint-4/09-adaptive-music.md",
+    "docs/engineering/audio-sprint-4/approved-assets.csv",
+    "docs/engineering/audio-sprint-4/audio-gap-matrix.csv",
+    "docs/engineering/audio-sprint-4/gap-matrix-check.json",
+    "docs/engineering/audio-sprint-4/license-matrix.csv",
+    "game/app/app.collection",
+    "game/content/audio/banks.lua",
+    "game/content/audio/banks/a_crowd_finish_swell_0_0.sound",
+    "game/content/audio/banks/a_crowd_finish_swell_1_0.sound",
+    "game/content/audio/banks/a_crowd_last_lap_swell_0_0.sound",
+    "game/content/audio/banks/a_crowd_last_lap_swell_1_0.sound",
+    "game/content/audio/banks/a_crowd_start_swell_0_0.sound",
+    "game/content/audio/banks/a_crowd_start_swell_1_0.sound",
+    "game/content/audio/music.json",
+    "game/content/audio/music.lua",
+    "game/content/audio/sounds.json",
+    "game/content/audio/sounds.lua",
+    "game/content/credits.lua",
+    "game/main/main.collection",
+    "game/main/race_cathedral_of_ash.collection",
+    "game/main/race_frostfire_run.collection",
+    "game/main/race_machine_reign.collection",
+    "game/main/race_razorline_riot.collection",
+    "tests/test_asset_gate.py",
+    "tests/test_audio_gap_matrix.py",
+    "tools/audio_pipeline/asset_gate.py",
+    "tools/audio_pipeline/music.py"
+   ],
+   "conflicts_in_documents": 7,
+   "conflicts_outside_documents": [
+    "assets/audio/licenses/AUDIO_ASSETS.md",
+    "assets/audio/processed/gameplay/pit_wheel_fit_r1.ogg",
+    "assets/audio/processed/gameplay/pit_wheel_fit_r1.wav",
+    "assets/audio/processed/gameplay/pit_wheel_fit_r2.ogg",
+    "assets/audio/processed/gameplay/pit_wheel_fit_r2.wav",
+    "assets/audio/processed/gameplay/pit_wheel_fit_r3.ogg",
+    "assets/audio/processed/gameplay/pit_wheel_fit_r3.wav",
+    "assets/audio/processed/gameplay/pit_wheel_laydown_r1.ogg",
+    "assets/audio/processed/gameplay/pit_wheel_laydown_r1.wav",
+    "assets/audio/processed/gameplay/pit_wheel_laydown_r2.ogg",
+    "assets/audio/processed/gameplay/pit_wheel_laydown_r2.wav",
+    "assets/audio/processed/gameplay/pit_wheel_laydown_r3.ogg",
+    "assets/audio/processed/gameplay/pit_wheel_laydown_r3.wav",
+    "assets/audio/processed/gameplay/pit_wheel_off_r1.ogg",
+    "assets/audio/processed/gameplay/pit_wheel_off_r1.wav",
+    "assets/audio/processed/gameplay/pit_wheel_off_r2.ogg",
+    "assets/audio/processed/gameplay/pit_wheel_off_r2.wav",
+    "assets/audio/processed/gameplay/pit_wheel_off_r3.ogg",
+    "assets/audio/processed/gameplay/pit_wheel_off_r3.wav",
+    "assets/audio/processed/kart/collision/wall_ice_hit_r1.ogg",
+    "assets/audio/processed/kart/collision/wall_ice_hit_r1.wav",
+    "assets/audio/processed/kart/collision/wall_ice_hit_r2.ogg",
+    "assets/audio/processed/kart/collision/wall_ice_hit_r2.wav",
+    "assets/audio/processed/kart/collision/wall_ice_hit_r3.ogg",
+    "assets/audio/processed/kart/collision/wall_ice_hit_r3.wav",
+    "assets/audio/processed/kart/collision/wall_stone_hit_r1.ogg",
+    "assets/audio/processed/kart/collision/wall_stone_hit_r1.wav",
+    "assets/audio/processed/kart/collision/wall_stone_hit_r2.ogg",
+    "assets/audio/processed/kart/collision/wall_stone_hit_r2.wav",
+    "assets/audio/processed/kart/collision/wall_stone_hit_r3.ogg",
+    "assets/audio/processed/kart/collision/wall_stone_hit_r3.wav",
+    "assets/audio/processed/manifest.json",
+    "assets/audio/processed/music/manifest.json",
+    "assets/audio/processed/vorbis-manifest.json",
+    "assets/audio/recipes.json",
+    "assets/licenses/registry.json",
+    "game/app/app.collection",
+    "game/content/audio/banks.lua",
+    "game/content/audio/banks/a_crowd_finish_swell_0_0.sound",
+    "game/content/audio/banks/a_crowd_finish_swell_1_0.sound",
+    "game/content/audio/banks/a_crowd_last_lap_swell_0_0.sound",
+    "game/content/audio/banks/a_crowd_last_lap_swell_1_0.sound",
+    "game/content/audio/banks/a_crowd_start_swell_0_0.sound",
+    "game/content/audio/banks/a_crowd_start_swell_1_0.sound",
+    "game/content/audio/music.json",
+    "game/content/audio/music.lua",
+    "game/content/audio/sounds.json",
+    "game/content/audio/sounds.lua",
+    "game/content/credits.lua",
+    "game/main/main.collection",
+    "game/main/race_cathedral_of_ash.collection",
+    "game/main/race_frostfire_run.collection",
+    "game/main/race_machine_reign.collection",
+    "game/main/race_razorline_riot.collection",
+    "tests/test_asset_gate.py",
+    "tests/test_audio_gap_matrix.py",
+    "tools/audio_pipeline/asset_gate.py",
+    "tools/audio_pipeline/music.py"
+   ],
+   "conflict_commits": [
+    "b130974e",
+    "141fe59d",
+    "7c3624ea",
+    "a30d5b32"
+   ],
+   "textual_revert": "conflict_code_or_assets",
+   "rollback_to_before_this_package": {
+    "revert_commits_newest_first": 95,
+    "first_commit": "a30d5b32",
+    "exact": true
+   }
+  },
+  {
+   "package": "S4-10",
+   "commits": [
+    "a5846fd2",
+    "f1dd8ab3",
+    "677b8df7"
+   ],
+   "depends_on": [
+    "S4-02"
+   ],
+   "dependents_still_standing": [
+    "S4-11",
+    "S4-13",
+    "S4-16",
+    "S4-18",
+    "S4-19"
+   ],
+   "files_changed_by_the_revert": 12,
+   "conflict_files": [
+    "docs/engineering/audio-sprint-4/00-scope-and-safety.md",
+    "docs/engineering/audio-sprint-4/04-engine-audio.md",
+    "game/core/audio/engine.lua",
+    "game/core/audio/session.lua",
+    "tests/audio_engine_inputs.lua",
+    "tests/test_audio_drive_state.py",
+    "tools/validation/audio_probe.py"
+   ],
+   "conflicts_in_documents": 2,
+   "conflicts_outside_documents": [
+    "game/core/audio/engine.lua",
+    "game/core/audio/session.lua",
+    "tests/audio_engine_inputs.lua",
+    "tests/test_audio_drive_state.py",
+    "tools/validation/audio_probe.py"
+   ],
+   "conflict_commits": [
+    "677b8df7",
+    "f1dd8ab3",
+    "a5846fd2"
+   ],
+   "textual_revert": "conflict_code_or_assets",
+   "rollback_to_before_this_package": {
+    "revert_commits_newest_first": 92,
+    "first_commit": "a5846fd2",
+    "exact": true
+   }
+  },
+  {
+   "package": "S4-11",
+   "commits": [
+    "d580753c",
+    "ecc39a5a"
+   ],
+   "depends_on": [
+    "S4-09",
+    "S4-10"
+   ],
+   "dependents_still_standing": [
+    "S4-12",
+    "S4-14"
+   ],
+   "files_changed_by_the_revert": 8,
+   "conflict_files": [
+    "docs/engineering/audio-sprint-4/00-scope-and-safety.md",
+    "docs/engineering/audio-sprint-4/04-engine-audio.md",
+    "game/core/audio/engine.lua",
+    "game/core/audio/service.lua",
+    "game/core/audio/session.lua",
+    "game/core/audio/voices.lua",
+    "tests/audio_engine_lifecycle.lua",
+    "tests/test_audio_drive_state.py",
+    "tools/audio_pipeline/engine_reference.py"
+   ],
+   "conflicts_in_documents": 2,
+   "conflicts_outside_documents": [
+    "game/core/audio/engine.lua",
+    "game/core/audio/service.lua",
+    "game/core/audio/session.lua",
+    "game/core/audio/voices.lua",
+    "tests/audio_engine_lifecycle.lua",
+    "tests/test_audio_drive_state.py",
+    "tools/audio_pipeline/engine_reference.py"
+   ],
+   "conflict_commits": [
+    "d580753c"
+   ],
+   "textual_revert": "conflict_code_or_assets",
+   "rollback_to_before_this_package": {
+    "revert_commits_newest_first": 89,
+    "first_commit": "d580753c",
+    "exact": true
+   }
+  },
+  {
+   "package": "S4-12",
+   "commits": [
+    "e1a8b59c",
+    "a94122b6"
+   ],
+   "depends_on": [
+    "S4-11"
+   ],
+   "dependents_still_standing": [],
+   "files_changed_by_the_revert": 18,
+   "conflict_files": [
+    "docs/engineering/audio-sprint-4/00-scope-and-safety.md",
+    "docs/engineering/audio-sprint-4/04-engine-audio.md",
+    "docs/engineering/audio-sprint-4/engine-tuning-notes.md",
+    "game/core/audio/engine.lua",
+    "game/core/audio/session.lua"
+   ],
+   "conflicts_in_documents": 3,
+   "conflicts_outside_documents": [
+    "game/core/audio/engine.lua",
+    "game/core/audio/session.lua"
+   ],
+   "conflict_commits": [
+    "a94122b6",
+    "e1a8b59c"
+   ],
+   "textual_revert": "conflict_code_or_assets",
+   "rollback_to_before_this_package": {
+    "revert_commits_newest_first": 87,
+    "first_commit": "e1a8b59c",
+    "exact": true
+   }
+  },
+  {
+   "package": "S4-13",
+   "commits": [
+    "7ea8062c",
+    "74d84bf1"
+   ],
+   "depends_on": [
+    "S4-10"
+   ],
+   "dependents_still_standing": [
+    "S4-14",
+    "S4-15",
+    "S4-24"
+   ],
+   "files_changed_by_the_revert": 15,
+   "conflict_files": [
+    "docs/engineering/audio-sprint-4/00-scope-and-safety.md",
+    "docs/engineering/audio-sprint-4/05-spatial-audio.md",
+    "game/core/audio/ambience.lua",
+    "game/core/audio/engine.lua",
+    "game/core/audio/session.lua",
+    "game/core/audio/tyres.lua",
+    "game/core/audio/weather.lua",
+    "tools/audio_pipeline/spatial_reference.py"
+   ],
+   "conflicts_in_documents": 2,
+   "conflicts_outside_documents": [
+    "game/core/audio/ambience.lua",
+    "game/core/audio/engine.lua",
+    "game/core/audio/session.lua",
+    "game/core/audio/tyres.lua",
+    "game/core/audio/weather.lua",
+    "tools/audio_pipeline/spatial_reference.py"
+   ],
+   "conflict_commits": [
+    "7ea8062c"
+   ],
+   "textual_revert": "conflict_code_or_assets",
+   "rollback_to_before_this_package": {
+    "revert_commits_newest_first": 85,
+    "first_commit": "7ea8062c",
+    "exact": true
+   }
+  },
+  {
+   "package": "S4-14",
+   "commits": [
+    "23f1e5fe",
+    "71c5d7cf",
+    "c749ba14"
+   ],
+   "depends_on": [
+    "S4-11",
+    "S4-13"
+   ],
+   "dependents_still_standing": [
+    "S4-15",
+    "S4-21",
+    "S4-33"
+   ],
+   "files_changed_by_the_revert": 25,
+   "conflict_files": [
+    "docs/engineering/audio-sprint-4/00-scope-and-safety.md",
+    "docs/engineering/audio-sprint-4/05-spatial-audio.md",
+    "docs/engineering/audio-sprint-4/audio-gap-matrix.csv",
+    "game/content/audio/banks.lua",
+    "game/content/audio/sounds.json",
+    "game/content/audio/sounds.lua",
+    "game/core/audio/ambience.lua",
+    "game/core/audio/engine.lua",
+    "game/core/audio/service.lua",
+    "game/core/audio/session.lua",
+    "game/core/audio/voices.lua",
+    "game/main/audio_probe.lua",
+    "game/main/main.collection",
+    "tests/audio_hazard_cues.lua",
+    "tests/audio_voice_lifecycle.lua",
+    "tests/test_audio_gap_matrix.py",
+    "tests/test_voice_call_sites.py",
+    "tools/validation/audio_probe.py"
+   ],
+   "conflicts_in_documents": 3,
+   "conflicts_outside_documents": [
+    "game/content/audio/banks.lua",
+    "game/content/audio/sounds.json",
+    "game/content/audio/sounds.lua",
+    "game/core/audio/ambience.lua",
+    "game/core/audio/engine.lua",
+    "game/core/audio/service.lua",
+    "game/core/audio/session.lua",
+    "game/core/audio/voices.lua",
+    "game/main/audio_probe.lua",
+    "game/main/main.collection",
+    "tests/audio_hazard_cues.lua",
+    "tests/audio_voice_lifecycle.lua",
+    "tests/test_audio_gap_matrix.py",
+    "tests/test_voice_call_sites.py",
+    "tools/validation/audio_probe.py"
+   ],
+   "conflict_commits": [
+    "c749ba14",
+    "71c5d7cf",
+    "23f1e5fe"
+   ],
+   "textual_revert": "conflict_code_or_assets",
+   "rollback_to_before_this_package": {
+    "revert_commits_newest_first": 83,
+    "first_commit": "23f1e5fe",
+    "exact": true
+   }
+  },
+  {
+   "package": "S4-15",
+   "commits": [
+    "e14c5e83",
+    "a70c4ebd"
+   ],
+   "depends_on": [
+    "S4-13",
+    "S4-14"
+   ],
+   "dependents_still_standing": [
+    "S4-30",
+    "S4-34",
+    "S4-37"
+   ],
+   "files_changed_by_the_revert": 36,
+   "conflict_files": [
+    "docs/engineering/audio-sprint-4/00-scope-and-safety.md",
+    "docs/engineering/audio-sprint-4/05-spatial-audio.md",
+    "docs/engineering/audio-sprint-4/10-mixing.md",
+    "docs/engineering/audio-sprint-4/audio-routing-map.md",
+    "game/content/audio/banks.lua",
+    "game/content/audio/sounds.lua",
+    "game/core/audio/session.lua",
+    "game/core/audio/voices.lua",
+    "game/main/audio_probe.lua",
+    "game/main/main.collection",
+    "game/main/race_cathedral_of_ash.collection",
+    "game/main/race_frostfire_run.collection",
+    "game/main/race_machine_reign.collection",
+    "game/main/race_razorline_riot.collection",
+    "tools/audio_pipeline/baseline.py",
+    "tools/audio_pipeline/content.py"
+   ],
+   "conflicts_in_documents": 4,
+   "conflicts_outside_documents": [
+    "game/content/audio/banks.lua",
+    "game/content/audio/sounds.lua",
+    "game/core/audio/session.lua",
+    "game/core/audio/voices.lua",
+    "game/main/audio_probe.lua",
+    "game/main/main.collection",
+    "game/main/race_cathedral_of_ash.collection",
+    "game/main/race_frostfire_run.collection",
+    "game/main/race_machine_reign.collection",
+    "game/main/race_razorline_riot.collection",
+    "tools/audio_pipeline/baseline.py",
+    "tools/audio_pipeline/content.py"
+   ],
+   "conflict_commits": [
+    "a70c4ebd",
+    "e14c5e83"
+   ],
+   "textual_revert": "conflict_code_or_assets",
+   "rollback_to_before_this_package": {
+    "revert_commits_newest_first": 80,
+    "first_commit": "e14c5e83",
+    "exact": true
+   }
+  },
+  {
+   "package": "S4-16",
+   "commits": [
+    "a9a34adf",
+    "e8b0f5b6",
+    "3ab7c538",
+    "2a45e0db",
+    "509d2886"
+   ],
+   "depends_on": [
+    "S4-02",
+    "S4-09",
+    "S4-10"
+   ],
+   "dependents_still_standing": [
+    "S4-17",
+    "S4-22",
+    "S4-23",
+    "S4-24",
+    "S4-25",
+    "S4-26"
+   ],
+   "files_changed_by_the_revert": 50,
+   "conflict_files": [
+    "assets/audio/processed/manifest.json",
+    "assets/licenses/registry.json",
+    "docs/engineering/audio-sprint-4/00-scope-and-safety.md",
+    "docs/engineering/audio-sprint-4/06-tires-and-physics-sfx.md",
+    "docs/engineering/audio-sprint-4/audio-gap-matrix.csv",
+    "docs/engineering/audio-sprint-4/audio-routing-map.md",
+    "docs/engineering/audio-sprint-4/gap-matrix-check.json",
+    "docs/engineering/audio-sprint-4/surface-audio-matrix.csv",
+    "game/content/audio/banks.lua",
+    "game/content/audio/sounds.json",
+    "game/content/audio/sounds.lua",
+    "game/core/audio/feedback.lua",
+    "game/core/audio/session.lua",
+    "game/core/audio/weather.lua",
+    "game/main/main.collection",
+    "game/main/race_cathedral_of_ash.collection",
+    "game/main/race_frostfire_run.collection",
+    "game/main/race_machine_reign.collection",
+    "game/main/race_razorline_riot.collection",
+    "tests/audio_surface_matrix.lua",
+    "tests/test_audio_gap_matrix.py",
+    "tests/test_audio_surface.py",
+    "tools/audio_pipeline/surface_matrix.py",
+    "tools/audio_pipeline/surface_trials.py"
+   ],
+   "conflicts_in_documents": 6,
+   "conflicts_outside_documents": [
+    "assets/audio/processed/manifest.json",
+    "assets/licenses/registry.json",
+    "game/content/audio/banks.lua",
+    "game/content/audio/sounds.json",
+    "game/content/audio/sounds.lua",
+    "game/core/audio/feedback.lua",
+    "game/core/audio/session.lua",
+    "game/core/audio/weather.lua",
+    "game/main/main.collection",
+    "game/main/race_cathedral_of_ash.collection",
+    "game/main/race_frostfire_run.collection",
+    "game/main/race_machine_reign.collection",
+    "game/main/race_razorline_riot.collection",
+    "tests/audio_surface_matrix.lua",
+    "tests/test_audio_gap_matrix.py",
+    "tests/test_audio_surface.py",
+    "tools/audio_pipeline/surface_matrix.py",
+    "tools/audio_pipeline/surface_trials.py"
+   ],
+   "conflict_commits": [
+    "2a45e0db",
+    "3ab7c538",
+    "e8b0f5b6",
+    "a9a34adf"
+   ],
+   "textual_revert": "conflict_code_or_assets",
+   "rollback_to_before_this_package": {
+    "revert_commits_newest_first": 78,
+    "first_commit": "a9a34adf",
+    "exact": true
+   }
+  },
+  {
+   "package": "S4-17",
+   "commits": [
+    "7b6f6140",
+    "b9b3dad9"
+   ],
+   "depends_on": [
+    "S4-16"
+   ],
+   "dependents_still_standing": [
+    "S4-26",
+    "S4-34"
+   ],
+   "files_changed_by_the_revert": 17,
+   "conflict_files": [
+    "docs/engineering/audio-sprint-4/00-scope-and-safety.md",
+    "docs/engineering/audio-sprint-4/06-tires-and-physics-sfx.md",
+    "game/core/audio/feedback.lua",
+    "game/core/audio/session.lua",
+    "game/core/audio/weather.lua",
+    "tools/audio_pipeline/slide_race.py"
+   ],
+   "conflicts_in_documents": 2,
+   "conflicts_outside_documents": [
+    "game/core/audio/feedback.lua",
+    "game/core/audio/session.lua",
+    "game/core/audio/weather.lua",
+    "tools/audio_pipeline/slide_race.py"
+   ],
+   "conflict_commits": [
+    "b9b3dad9",
+    "7b6f6140"
+   ],
+   "textual_revert": "conflict_code_or_assets",
+   "rollback_to_before_this_package": {
+    "revert_commits_newest_first": 72,
+    "first_commit": "7b6f6140",
+    "exact": true
+   }
+  },
+  {
+   "package": "S4-18",
+   "commits": [
+    "a2a7a2b7",
+    "3ef33f74",
+    "c22a0945"
+   ],
+   "depends_on": [
+    "S4-09",
+    "S4-10"
+   ],
+   "dependents_still_standing": [],
+   "files_changed_by_the_revert": 16,
+   "conflict_files": [
+    "docs/engineering/audio-sprint-4/00-scope-and-safety.md",
+    "docs/engineering/audio-sprint-4/06-tires-and-physics-sfx.md",
+    "docs/engineering/audio-sprint-4/audio-gap-matrix.csv",
+    "docs/engineering/audio-sprint-4/gap-matrix-check.json",
+    "game/core/audio/air.lua",
+    "game/core/audio/feedback.lua",
+    "game/core/audio/session.lua",
+    "tests/test_audio_air.py"
+   ],
+   "conflicts_in_documents": 4,
+   "conflicts_outside_documents": [
+    "game/core/audio/air.lua",
+    "game/core/audio/feedback.lua",
+    "game/core/audio/session.lua",
+    "tests/test_audio_air.py"
+   ],
+   "conflict_commits": [
+    "c22a0945",
+    "3ef33f74",
+    "a2a7a2b7"
+   ],
+   "textual_revert": "conflict_code_or_assets",
+   "rollback_to_before_this_package": {
+    "revert_commits_newest_first": 70,
+    "first_commit": "a2a7a2b7",
+    "exact": true
+   }
+  },
+  {
+   "package": "S4-19",
+   "commits": [
+    "e82d5adc",
+    "1654a6e4",
+    "bf3f368b"
+   ],
+   "depends_on": [
+    "S4-09",
+    "S4-10"
+   ],
+   "dependents_still_standing": [
+    "S4-23",
+    "S4-25",
+    "S4-34"
+   ],
+   "files_changed_by_the_revert": 48,
+   "conflict_files": [
+    "docs/engineering/audio-sprint-4/00-scope-and-safety.md",
+    "docs/engineering/audio-sprint-4/approved-assets.csv",
+    "docs/engineering/audio-sprint-4/audio-gap-matrix.csv",
+    "docs/engineering/audio-sprint-4/gap-matrix-check.json",
+    "docs/engineering/audio-sprint-4/recorded-sources/levels.json",
+    "game/core/audio/ambience.lua",
+    "game/core/audio/session.lua",
+    "game/main/audio_probe.lua",
+    "game/main/contact_probe.lua",
+    "tests/test_asset_gate.py",
+    "tests/test_level_match.py",
+    "tools/audio_pipeline/asset_gate.py",
+    "tools/audio_pipeline/contact_probe_run.py",
+    "tools/audio_pipeline/level_match.py"
+   ],
+   "conflicts_in_documents": 5,
+   "conflicts_outside_documents": [
+    "game/core/audio/ambience.lua",
+    "game/core/audio/session.lua",
+    "game/main/audio_probe.lua",
+    "game/main/contact_probe.lua",
+    "tests/test_asset_gate.py",
+    "tests/test_level_match.py",
+    "tools/audio_pipeline/asset_gate.py",
+    "tools/audio_pipeline/contact_probe_run.py",
+    "tools/audio_pipeline/level_match.py"
+   ],
+   "conflict_commits": [
+    "bf3f368b",
+    "e82d5adc"
+   ],
+   "textual_revert": "conflict_code_or_assets",
+   "rollback_to_before_this_package": {
+    "revert_commits_newest_first": 67,
+    "first_commit": "e82d5adc",
+    "exact": true
+   }
+  },
+  {
+   "package": "S4-20",
+   "commits": [
+    "2ac8d790",
+    "55e1ed17"
+   ],
+   "depends_on": [
+    "S4-02",
+    "S4-09"
+   ],
+   "dependents_still_standing": [
+    "S4-21"
+   ],
+   "files_changed_by_the_revert": 41,
+   "conflict_files": [
+    "docs/engineering/audio-sprint-4/00-scope-and-safety.md",
+    "docs/engineering/audio-sprint-4/07-pitstop-audio.md",
+    "docs/engineering/audio-sprint-4/audio-gap-matrix.csv",
+    "docs/engineering/audio-sprint-4/gap-matrix-check.json",
+    "docs/engineering/audio-sprint-4/pitstop-audio-event-contract.md",
+    "game/core/audio/pit.lua",
+    "game/core/audio/session.lua",
+    "game/main/contact_probe.lua",
+    "tests/audio_pit.lua",
+    "tests/fixtures/pit_stop_engine_1_14_1.json",
+    "tests/test_asset_gate.py",
+    "tests/test_audio_pit_events.py",
+    "tools/audio_pipeline/asset_gate.py",
+    "tools/audio_pipeline/pit_stop_run.py"
+   ],
+   "conflicts_in_documents": 5,
+   "conflicts_outside_documents": [
+    "game/core/audio/pit.lua",
+    "game/core/audio/session.lua",
+    "game/main/contact_probe.lua",
+    "tests/audio_pit.lua",
+    "tests/fixtures/pit_stop_engine_1_14_1.json",
+    "tests/test_asset_gate.py",
+    "tests/test_audio_pit_events.py",
+    "tools/audio_pipeline/asset_gate.py",
+    "tools/audio_pipeline/pit_stop_run.py"
+   ],
+   "conflict_commits": [
+    "55e1ed17",
+    "2ac8d790"
+   ],
+   "textual_revert": "conflict_code_or_assets",
+   "rollback_to_before_this_package": {
+    "revert_commits_newest_first": 64,
+    "first_commit": "2ac8d790",
+    "exact": true
+   }
+  },
+  {
+   "package": "S4-21",
+   "commits": [
+    "338291da",
+    "ea991157",
+    "1a3ce5da",
+    "202727e2"
+   ],
+   "depends_on": [
+    "S4-20",
+    "S4-14",
+    "S4-34"
+   ],
+   "dependents_still_standing": [
+    "S4-37",
+    "S4-40"
+   ],
+   "files_changed_by_the_revert": 21,
+   "conflict_files": [
+    "docs/engineering/audio-sprint-4/00-scope-and-safety.md",
+    "docs/engineering/audio-sprint-4/recorded-sources/manifest.json",
+    "docs/engineering/audio-sprint-4/recorded-sources/sources.json",
+    "game/core/audio/music.lua",
+    "game/core/audio/pit.lua",
+    "game/core/audio/session.lua",
+    "tests/test_asset_gate.py",
+    "tests/test_recorded_sources.py",
+    "tools/audio_pipeline/asset_gate.py",
+    "tools/audio_pipeline/recorded_sources.py"
+   ],
+   "conflicts_in_documents": 3,
+   "conflicts_outside_documents": [
+    "game/core/audio/music.lua",
+    "game/core/audio/pit.lua",
+    "game/core/audio/session.lua",
+    "tests/test_asset_gate.py",
+    "tests/test_recorded_sources.py",
+    "tools/audio_pipeline/asset_gate.py",
+    "tools/audio_pipeline/recorded_sources.py"
+   ],
+   "conflict_commits": [
+    "202727e2",
+    "1a3ce5da",
+    "ea991157",
+    "338291da"
+   ],
+   "textual_revert": "conflict_code_or_assets",
+   "rollback_to_before_this_package": {
+    "revert_commits_newest_first": 62,
+    "first_commit": "338291da",
+    "exact": true
+   }
+  },
+  {
+   "package": "S4-22",
+   "commits": [
+    "b5b25e84"
+   ],
+   "depends_on": [
+    "S4-09",
+    "S4-16"
+   ],
+   "dependents_still_standing": [
+    "S4-27"
+   ],
+   "files_changed_by_the_revert": 14,
+   "conflict_files": [
+    "docs/engineering/audio-sprint-4/00-scope-and-safety.md",
+    "docs/engineering/audio-sprint-4/08-metal-world-soundscapes.md",
+    "docs/engineering/audio-sprint-4/audio-gap-matrix.csv",
+    "game/content/audio/worlds/iron_chorus.json",
+    "game/content/audio/worlds/iron_chorus.lua",
+    "game/core/audio/ambience.lua",
+    "game/core/audio/session.lua",
+    "tests/audio_arena.lua",
+    "tests/test_world_mix.py",
+    "tools/audio_pipeline/content.py",
+    "tools/audio_pipeline/world_mix.py"
+   ],
+   "conflicts_in_documents": 3,
+   "conflicts_outside_documents": [
+    "game/content/audio/worlds/iron_chorus.json",
+    "game/content/audio/worlds/iron_chorus.lua",
+    "game/core/audio/ambience.lua",
+    "game/core/audio/session.lua",
+    "tests/audio_arena.lua",
+    "tests/test_world_mix.py",
+    "tools/audio_pipeline/content.py",
+    "tools/audio_pipeline/world_mix.py"
+   ],
+   "conflict_commits": [
+    "b5b25e84"
+   ],
+   "textual_revert": "conflict_code_or_assets",
+   "rollback_to_before_this_package": {
+    "revert_commits_newest_first": 54,
+    "first_commit": "b5b25e84",
+    "exact": true
+   }
+  },
+  {
+   "package": "S4-23",
+   "commits": [
+    "c1ee8b03",
+    "7d8db89f",
+    "bb06551c"
+   ],
+   "depends_on": [
+    "S4-09",
+    "S4-16",
+    "S4-19"
+   ],
+   "dependents_still_standing": [
+    "S4-27"
+   ],
+   "files_changed_by_the_revert": 21,
+   "conflict_files": [
+    "docs/engineering/audio-sprint-4/00-scope-and-safety.md",
+    "docs/engineering/audio-sprint-4/08-metal-world-soundscapes.md",
+    "docs/engineering/audio-sprint-4/audio-gap-matrix.csv",
+    "docs/engineering/audio-sprint-4/recorded-sources/manifest.json",
+    "docs/engineering/audio-sprint-4/recorded-sources/sources.json",
+    "game/content/audio/worlds/razorline_riot.json",
+    "game/content/audio/worlds/razorline_riot.lua",
+    "game/core/audio/ambience.lua",
+    "game/core/audio/session.lua",
+    "tests/audio_hazard_cues.lua",
+    "tests/test_recorded_sources.py",
+    "tests/test_world_mix.py",
+    "tools/audio_pipeline/asset_gate.py",
+    "tools/audio_pipeline/recorded_sources.py",
+    "tools/audio_pipeline/world_mix.py"
+   ],
+   "conflicts_in_documents": 5,
+   "conflicts_outside_documents": [
+    "game/content/audio/worlds/razorline_riot.json",
+    "game/content/audio/worlds/razorline_riot.lua",
+    "game/core/audio/ambience.lua",
+    "game/core/audio/session.lua",
+    "tests/audio_hazard_cues.lua",
+    "tests/test_recorded_sources.py",
+    "tests/test_world_mix.py",
+    "tools/audio_pipeline/asset_gate.py",
+    "tools/audio_pipeline/recorded_sources.py",
+    "tools/audio_pipeline/world_mix.py"
+   ],
+   "conflict_commits": [
+    "bb06551c",
+    "7d8db89f",
+    "c1ee8b03"
+   ],
+   "textual_revert": "conflict_code_or_assets",
+   "rollback_to_before_this_package": {
+    "revert_commits_newest_first": 58,
+    "first_commit": "c1ee8b03",
+    "exact": true
+   }
+  },
+  {
+   "package": "S4-24",
+   "commits": [
+    "0ca6675b"
+   ],
+   "depends_on": [
+    "S4-09",
+    "S4-13",
+    "S4-16"
+   ],
+   "dependents_still_standing": [
+    "S4-27"
+   ],
+   "files_changed_by_the_revert": 20,
+   "conflict_files": [
+    "docs/engineering/audio-sprint-4/00-scope-and-safety.md",
+    "docs/engineering/audio-sprint-4/08-metal-world-soundscapes.md",
+    "docs/engineering/audio-sprint-4/audio-gap-matrix.csv",
+    "docs/engineering/audio-sprint-4/world-mix/cathedral_of_ash.planned.json",
+    "game/content/audio/worlds/cathedral_of_ash.json",
+    "game/content/audio/worlds/cathedral_of_ash.lua",
+    "game/core/audio/ambience.lua",
+    "game/core/audio/session.lua",
+    "tests/test_world_mix.py",
+    "tools/audio_pipeline/asset_gate.py",
+    "tools/audio_pipeline/world_mix.py"
+   ],
+   "conflicts_in_documents": 4,
+   "conflicts_outside_documents": [
+    "game/content/audio/worlds/cathedral_of_ash.json",
+    "game/content/audio/worlds/cathedral_of_ash.lua",
+    "game/core/audio/ambience.lua",
+    "game/core/audio/session.lua",
+    "tests/test_world_mix.py",
+    "tools/audio_pipeline/asset_gate.py",
+    "tools/audio_pipeline/world_mix.py"
+   ],
+   "conflict_commits": [
+    "0ca6675b"
+   ],
+   "textual_revert": "conflict_code_or_assets",
+   "rollback_to_before_this_package": {
+    "revert_commits_newest_first": 55,
+    "first_commit": "0ca6675b",
+    "exact": true
+   }
+  },
+  {
+   "package": "S4-25",
+   "commits": [
+    "e52a201d",
+    "b349ae56",
+    "23aebf0b",
+    "82c40c7f",
+    "eda4a6ff",
+    "8104d1ad"
+   ],
+   "depends_on": [
+    "S4-09",
+    "S4-16",
+    "S4-19"
+   ],
+   "dependents_still_standing": [
+    "S4-27"
+   ],
+   "files_changed_by_the_revert": 49,
+   "conflict_files": [
+    "docs/engineering/audio-sprint-4/00-scope-and-safety.md",
+    "docs/engineering/audio-sprint-4/08-metal-world-soundscapes.md",
+    "docs/engineering/audio-sprint-4/10-mixing.md",
+    "docs/engineering/audio-sprint-4/audio-gap-matrix.csv",
+    "docs/engineering/audio-sprint-4/gap-matrix-check.json",
+    "game/content/audio/banks.lua",
+    "game/content/audio/sounds.lua",
+    "game/content/audio/worlds/cathedral_of_ash.lua",
+    "game/content/audio/worlds/frostfire_run.json",
+    "game/content/audio/worlds/frostfire_run.lua",
+    "game/content/audio/worlds/iron_chorus.lua",
+    "game/content/audio/worlds/machine_reign.lua",
+    "game/content/audio/worlds/razorline_riot.lua",
+    "game/core/audio/ambience.lua",
+    "game/core/audio/voices.lua",
+    "tests/test_audio_gap_matrix.py",
+    "tests/test_world_mix.py",
+    "tools/audio_pipeline/content.py",
+    "tools/audio_pipeline/world_mix.py"
+   ],
+   "conflicts_in_documents": 5,
+   "conflicts_outside_documents": [
+    "game/content/audio/banks.lua",
+    "game/content/audio/sounds.lua",
+    "game/content/audio/worlds/cathedral_of_ash.lua",
+    "game/content/audio/worlds/frostfire_run.json",
+    "game/content/audio/worlds/frostfire_run.lua",
+    "game/content/audio/worlds/iron_chorus.lua",
+    "game/content/audio/worlds/machine_reign.lua",
+    "game/content/audio/worlds/razorline_riot.lua",
+    "game/core/audio/ambience.lua",
+    "game/core/audio/voices.lua",
+    "tests/test_audio_gap_matrix.py",
+    "tests/test_world_mix.py",
+    "tools/audio_pipeline/content.py",
+    "tools/audio_pipeline/world_mix.py"
+   ],
+   "conflict_commits": [
+    "eda4a6ff",
+    "23aebf0b",
+    "b349ae56",
+    "e52a201d"
+   ],
+   "textual_revert": "conflict_code_or_assets",
+   "rollback_to_before_this_package": {
+    "revert_commits_newest_first": 53,
+    "first_commit": "e52a201d",
+    "exact": true
+   }
+  },
+  {
+   "package": "S4-26",
+   "commits": [
+    "291f94b8",
+    "c6d161e2",
+    "88e9310c",
+    "e6d87d10"
+   ],
+   "depends_on": [
+    "S4-09",
+    "S4-16",
+    "S4-17"
+   ],
+   "dependents_still_standing": [
+    "S4-27"
+   ],
+   "files_changed_by_the_revert": 18,
+   "conflict_files": [
+    "docs/engineering/audio-sprint-4/00-scope-and-safety.md",
+    "docs/engineering/audio-sprint-4/08-metal-world-soundscapes.md",
+    "docs/engineering/audio-sprint-4/audio-gap-matrix.csv",
+    "game/content/audio/worlds/frostfire_run.lua",
+    "tests/fixtures/frost_engine_1_14_1.json",
+    "tests/test_world_mix.py",
+    "tools/audio_pipeline/frost_evidence.py",
+    "tools/audio_pipeline/frost_listen.py",
+    "tools/audio_pipeline/world_mix.py"
+   ],
+   "conflicts_in_documents": 3,
+   "conflicts_outside_documents": [
+    "game/content/audio/worlds/frostfire_run.lua",
+    "tests/fixtures/frost_engine_1_14_1.json",
+    "tests/test_world_mix.py",
+    "tools/audio_pipeline/frost_evidence.py",
+    "tools/audio_pipeline/frost_listen.py",
+    "tools/audio_pipeline/world_mix.py"
+   ],
+   "conflict_commits": [
+    "e6d87d10",
+    "88e9310c",
+    "c6d161e2",
+    "291f94b8"
+   ],
+   "textual_revert": "conflict_code_or_assets",
+   "rollback_to_before_this_package": {
+    "revert_commits_newest_first": 48,
+    "first_commit": "291f94b8",
+    "exact": true
+   }
+  },
+  {
+   "package": "S4-27",
+   "commits": [
+    "5a0f481d",
+    "bb01dc39"
+   ],
+   "depends_on": [
+    "S4-22",
+    "S4-23",
+    "S4-24",
+    "S4-25",
+    "S4-26"
+   ],
+   "dependents_still_standing": [
+    "S4-37",
+    "S4-40"
+   ],
+   "files_changed_by_the_revert": 30,
+   "conflict_files": [
+    "docs/engineering/audio-sprint-4/00-scope-and-safety.md",
+    "docs/engineering/audio-sprint-4/gap-matrix-check.json",
+    "game/core/audio/session.lua",
+    "tests/test_asset_gate.py",
+    "tools/audio_pipeline/world_mix.py"
+   ],
+   "conflicts_in_documents": 2,
+   "conflicts_outside_documents": [
+    "game/core/audio/session.lua",
+    "tests/test_asset_gate.py",
+    "tools/audio_pipeline/world_mix.py"
+   ],
+   "conflict_commits": [
+    "bb01dc39",
+    "5a0f481d"
+   ],
+   "textual_revert": "conflict_code_or_assets",
+   "rollback_to_before_this_package": {
+    "revert_commits_newest_first": 43,
+    "first_commit": "5a0f481d",
+    "exact": true
+   }
+  },
+  {
+   "package": "S4-28",
+   "commits": [
+    "809d1529",
+    "b278b3f0"
+   ],
+   "depends_on": [
+    "S4-02",
+    "S4-09"
+   ],
+   "dependents_still_standing": [
+    "S4-29",
+    "S4-30",
+    "S4-31"
+   ],
+   "files_changed_by_the_revert": 8,
+   "conflict_files": [
+    "docs/engineering/audio-sprint-4/00-scope-and-safety.md",
+    "docs/engineering/audio-sprint-4/09-adaptive-music.md",
+    "docs/engineering/audio-sprint-4/audio-gap-matrix.csv",
+    "docs/engineering/audio-sprint-4/music-state-contract.md",
+    "game/core/audio/music.lua",
+    "game/core/audio/music_state.lua",
+    "tests/music_state.lua",
+    "tests/test_music_state.py",
+    "tools/audio_pipeline/world_mix.py"
+   ],
+   "conflicts_in_documents": 4,
+   "conflicts_outside_documents": [
+    "game/core/audio/music.lua",
+    "game/core/audio/music_state.lua",
+    "tests/music_state.lua",
+    "tests/test_music_state.py",
+    "tools/audio_pipeline/world_mix.py"
+   ],
+   "conflict_commits": [
+    "b278b3f0",
+    "809d1529"
+   ],
+   "textual_revert": "conflict_code_or_assets",
+   "rollback_to_before_this_package": {
+    "revert_commits_newest_first": 41,
+    "first_commit": "809d1529",
+    "exact": true
+   }
+  },
+  {
+   "package": "S4-29",
+   "commits": [
+    "f5794b79",
+    "4fabd1c9",
+    "9e7afbe3",
+    "aa11ee37",
+    "b151881c",
+    "d60a5d9f",
+    "1ca7e5be",
+    "f7e70728"
+   ],
+   "depends_on": [
+    "S4-08",
+    "S4-09",
+    "S4-28"
+   ],
+   "dependents_still_standing": [
+    "S4-40"
+   ],
+   "files_changed_by_the_revert": 42,
+   "conflict_files": [
+    "docs/engineering/audio-sprint-4/00-scope-and-safety.md",
+    "docs/engineering/audio-sprint-4/09-adaptive-music.md",
+    "docs/engineering/audio-sprint-4/audio-gap-matrix.csv",
+    "game/app/app.collection",
+    "game/content/audio/banks.lua",
+    "game/content/audio/sounds.lua",
+    "game/core/audio/music.lua",
+    "game/core/audio/music_player.lua",
+    "game/core/audio/service.lua",
+    "game/core/audio/session.lua"
+   ],
+   "conflicts_in_documents": 3,
+   "conflicts_outside_documents": [
+    "game/app/app.collection",
+    "game/content/audio/banks.lua",
+    "game/content/audio/sounds.lua",
+    "game/core/audio/music.lua",
+    "game/core/audio/music_player.lua",
+    "game/core/audio/service.lua",
+    "game/core/audio/session.lua"
+   ],
+   "conflict_commits": [
+    "f7e70728",
+    "1ca7e5be",
+    "d60a5d9f",
+    "aa11ee37",
+    "4fabd1c9",
+    "f5794b79"
+   ],
+   "textual_revert": "conflict_code_or_assets",
+   "rollback_to_before_this_package": {
+    "revert_commits_newest_first": 39,
+    "first_commit": "f5794b79",
+    "exact": true
+   }
+  },
+  {
+   "package": "S4-30",
+   "commits": [
+    "eecf5233",
+    "e6187c69"
+   ],
+   "depends_on": [
+    "S4-15",
+    "S4-28",
+    "S4-34"
+   ],
+   "dependents_still_standing": [
+    "S4-40"
+   ],
+   "files_changed_by_the_revert": 13,
+   "conflict_files": [
+    "docs/engineering/audio-sprint-4/00-scope-and-safety.md",
+    "docs/engineering/audio-sprint-4/09-adaptive-music.md",
+    "docs/engineering/audio-sprint-4/10-mixing.md",
+    "docs/engineering/audio-sprint-4/gap-matrix-check.json",
+    "docs/engineering/audio-sprint-4/music-state-contract.md",
+    "game/core/audio/music.lua",
+    "tests/music_chase.lua",
+    "tests/test_music_chase.py"
+   ],
+   "conflicts_in_documents": 5,
+   "conflicts_outside_documents": [
+    "game/core/audio/music.lua",
+    "tests/music_chase.lua",
+    "tests/test_music_chase.py"
+   ],
+   "conflict_commits": [
+    "e6187c69",
+    "eecf5233"
+   ],
+   "textual_revert": "conflict_code_or_assets",
+   "rollback_to_before_this_package": {
+    "revert_commits_newest_first": 31,
+    "first_commit": "eecf5233",
+    "exact": true
+   }
+  },
+  {
+   "package": "S4-31",
+   "commits": [
+    "c707088f",
+    "6a4010e2",
+    "c0b0209e",
+    "b3df3208"
+   ],
+   "depends_on": [
+    "S4-09",
+    "S4-28"
+   ],
+   "dependents_still_standing": [
+    "S4-37",
+    "S4-40"
+   ],
+   "files_changed_by_the_revert": 29,
+   "conflict_files": [
+    "docs/engineering/audio-sprint-4/00-scope-and-safety.md",
+    "docs/engineering/audio-sprint-4/audio-gap-matrix.csv",
+    "game/content/audio/banks/a_crowd_podium_cheer_0_0.sound",
+    "game/content/audio/banks/a_crowd_podium_cheer_1_0.sound",
+    "game/content/audio/sounds.json",
+    "game/content/audio/sounds.lua",
+    "game/core/audio/music.lua",
+    "tests/test_music_presentation.py",
+    "tools/audio_pipeline/world_mix.py"
+   ],
+   "conflicts_in_documents": 2,
+   "conflicts_outside_documents": [
+    "game/content/audio/banks/a_crowd_podium_cheer_0_0.sound",
+    "game/content/audio/banks/a_crowd_podium_cheer_1_0.sound",
+    "game/content/audio/sounds.json",
+    "game/content/audio/sounds.lua",
+    "game/core/audio/music.lua",
+    "tests/test_music_presentation.py",
+    "tools/audio_pipeline/world_mix.py"
+   ],
+   "conflict_commits": [
+    "b3df3208",
+    "c0b0209e",
+    "6a4010e2",
+    "c707088f"
+   ],
+   "textual_revert": "conflict_code_or_assets",
+   "rollback_to_before_this_package": {
+    "revert_commits_newest_first": 29,
+    "first_commit": "c707088f",
+    "exact": true
+   }
+  },
+  {
+   "package": "S4-32",
+   "commits": [
+    "0be727d6",
+    "7a213ad1",
+    "f81716b1"
+   ],
+   "depends_on": [
+    "S4-09",
+    "S4-02"
+   ],
+   "dependents_still_standing": [
+    "S4-35",
+    "S4-37",
+    "S4-40"
+   ],
+   "files_changed_by_the_revert": 17,
+   "conflict_files": [
+    "docs/engineering/audio-sprint-4/00-scope-and-safety.md",
+    "docs/engineering/audio-sprint-4/11-accessibility.md",
+    "game/core/audio/service.lua",
+    "tests/test_ui_cue.py"
+   ],
+   "conflicts_in_documents": 2,
+   "conflicts_outside_documents": [
+    "game/core/audio/service.lua",
+    "tests/test_ui_cue.py"
+   ],
+   "conflict_commits": [
+    "7a213ad1",
+    "0be727d6"
+   ],
+   "textual_revert": "conflict_code_or_assets",
+   "rollback_to_before_this_package": {
+    "revert_commits_newest_first": 25,
+    "first_commit": "0be727d6",
+    "exact": true
+   }
+  },
+  {
+   "package": "S4-33",
+   "commits": [
+    "f3451243",
+    "87a8bcf9"
+   ],
+   "depends_on": [
+    "S4-02",
+    "S4-14"
+   ],
+   "dependents_still_standing": [
+    "S4-34",
+    "S4-35",
+    "S4-36",
+    "S4-40"
+   ],
+   "files_changed_by_the_revert": 31,
+   "conflict_files": [
+    "docs/engineering/audio-sprint-4/00-scope-and-safety.md",
+    "docs/engineering/audio-sprint-4/10-mixing.md",
+    "game/content/audio/sounds.lua",
+    "game/core/audio/service.lua",
+    "game/main/audio_probe.lua",
+    "tests/test_audio_buses.py",
+    "tools/audio_pipeline/content.py",
+    "tools/audio_pipeline/world_mix.py"
+   ],
+   "conflicts_in_documents": 2,
+   "conflicts_outside_documents": [
+    "game/content/audio/sounds.lua",
+    "game/core/audio/service.lua",
+    "game/main/audio_probe.lua",
+    "tests/test_audio_buses.py",
+    "tools/audio_pipeline/content.py",
+    "tools/audio_pipeline/world_mix.py"
+   ],
+   "conflict_commits": [
+    "87a8bcf9",
+    "f3451243"
+   ],
+   "textual_revert": "conflict_code_or_assets",
+   "rollback_to_before_this_package": {
+    "revert_commits_newest_first": 22,
+    "first_commit": "f3451243",
+    "exact": true
+   }
+  },
+  {
+   "package": "S4-34",
+   "commits": [
+    "bbb46fc3",
+    "65c757f8"
+   ],
+   "depends_on": [
+    "S4-15",
+    "S4-17",
+    "S4-19",
+    "S4-33"
+   ],
+   "dependents_still_standing": [
+    "S4-21",
+    "S4-30",
+    "S4-35",
+    "S4-40"
+   ],
+   "files_changed_by_the_revert": 10,
+   "conflict_files": [
+    "docs/engineering/audio-sprint-4/00-scope-and-safety.md",
+    "game/core/audio/mix_plan.lua",
+    "game/core/audio/music.lua",
+    "tests/test_mix_plan.py",
+    "tools/audio_pipeline/world_mix.py"
+   ],
+   "conflicts_in_documents": 1,
+   "conflicts_outside_documents": [
+    "game/core/audio/mix_plan.lua",
+    "game/core/audio/music.lua",
+    "tests/test_mix_plan.py",
+    "tools/audio_pipeline/world_mix.py"
+   ],
+   "conflict_commits": [
+    "65c757f8",
+    "bbb46fc3"
+   ],
+   "textual_revert": "conflict_code_or_assets",
+   "rollback_to_before_this_package": {
+    "revert_commits_newest_first": 20,
+    "first_commit": "bbb46fc3",
+    "exact": true
+   }
+  },
+  {
+   "package": "S4-35",
+   "commits": [
+    "f4dcba85",
+    "0d4810d4",
+    "648cd98f",
+    "e4959449"
+   ],
+   "depends_on": [
+    "S4-33",
+    "S4-34",
+    "S4-32"
+   ],
+   "dependents_still_standing": [
+    "S4-40"
+   ],
+   "files_changed_by_the_revert": 24,
+   "conflict_files": [
+    "docs/engineering/audio-sprint-4/00-scope-and-safety.md",
+    "game/core/audio/service.lua",
+    "tools/audio_pipeline/world_mix.py"
+   ],
+   "conflicts_in_documents": 1,
+   "conflicts_outside_documents": [
+    "game/core/audio/service.lua",
+    "tools/audio_pipeline/world_mix.py"
+   ],
+   "conflict_commits": [
+    "0d4810d4",
+    "f4dcba85"
+   ],
+   "textual_revert": "conflict_code_or_assets",
+   "rollback_to_before_this_package": {
+    "revert_commits_newest_first": 18,
+    "first_commit": "f4dcba85",
+    "exact": true
+   }
+  },
+  {
+   "package": "S4-36",
+   "commits": [
+    "9cbe29ae",
+    "d40f9b13",
+    "3341a34c"
+   ],
+   "depends_on": [
+    "S4-09",
+    "S4-33"
+   ],
+   "dependents_still_standing": [
+    "S4-37",
+    "S4-40"
+   ],
+   "files_changed_by_the_revert": 8,
+   "conflict_files": [
+    "docs/engineering/audio-sprint-4/00-scope-and-safety.md"
+   ],
+   "conflicts_in_documents": 1,
+   "conflicts_outside_documents": [],
+   "conflict_commits": [
+    "d40f9b13"
+   ],
+   "textual_revert": "conflict_documents_only",
+   "rollback_to_before_this_package": {
+    "revert_commits_newest_first": 14,
+    "first_commit": "9cbe29ae",
+    "exact": true
+   }
+  },
+  {
+   "package": "S4-37",
+   "commits": [
+    "49dbdf24",
+    "9fa9a1e5",
+    "a8438f09"
+   ],
+   "depends_on": [
+    "S4-15",
+    "S4-21",
+    "S4-27",
+    "S4-31",
+    "S4-32",
+    "S4-36"
+   ],
+   "dependents_still_standing": [
+    "S4-38",
+    "S4-39",
+    "S4-40"
+   ],
+   "files_changed_by_the_revert": 22,
+   "conflict_files": [
+    "docs/engineering/audio-sprint-4/00-scope-and-safety.md",
+    "docs/engineering/audio-sprint-4/13-qa-results.md"
+   ],
+   "conflicts_in_documents": 2,
+   "conflicts_outside_documents": [],
+   "conflict_commits": [
+    "9fa9a1e5"
+   ],
+   "textual_revert": "conflict_documents_only",
+   "rollback_to_before_this_package": {
+    "revert_commits_newest_first": 11,
+    "first_commit": "49dbdf24",
+    "exact": true
+   }
+  },
+  {
+   "package": "S4-38",
+   "commits": [
+    "13b9d760",
+    "3ad06dd1",
+    "ec2c473c"
+   ],
+   "depends_on": [
+    "S4-03",
+    "S4-37"
+   ],
+   "dependents_still_standing": [
+    "S4-39",
+    "S4-40"
+   ],
+   "files_changed_by_the_revert": 15,
+   "conflict_files": [
+    "docs/engineering/audio-sprint-4/00-scope-and-safety.md"
+   ],
+   "conflicts_in_documents": 1,
+   "conflicts_outside_documents": [],
+   "conflict_commits": [
+    "3ad06dd1"
+   ],
+   "textual_revert": "conflict_documents_only",
+   "rollback_to_before_this_package": {
+    "revert_commits_newest_first": 8,
+    "first_commit": "13b9d760",
+    "exact": true
+   }
+  },
+  {
+   "package": "S4-39",
+   "commits": [
+    "67c43a61",
+    "f09570d5",
+    "896ddcdf",
+    "a3c0da89"
+   ],
+   "depends_on": [
+    "S4-03",
+    "S4-37",
+    "S4-38"
+   ],
+   "dependents_still_standing": [
+    "S4-40"
+   ],
+   "files_changed_by_the_revert": 483,
+   "conflict_files": [],
+   "conflicts_in_documents": 0,
+   "conflicts_outside_documents": [],
+   "conflict_commits": [],
+   "textual_revert": "clean",
+   "rollback_to_before_this_package": {
+    "revert_commits_newest_first": 5,
+    "first_commit": "67c43a61",
+    "exact": true
+   }
+  },
+  {
+   "package": "S4-40",
+   "commits": [
+    "41f10fc8"
+   ],
+   "depends_on": [
+    "S4-09",
+    "S4-21",
+    "S4-27",
+    "S4-29",
+    "S4-30",
+    "S4-31",
+    "S4-32",
+    "S4-33",
+    "S4-34",
+    "S4-35",
+    "S4-36",
+    "S4-37",
+    "S4-38",
+    "S4-39"
+   ],
+   "dependents_still_standing": [],
+   "files_changed_by_the_revert": 4,
+   "conflict_files": [],
+   "conflicts_in_documents": 0,
+   "conflicts_outside_documents": [],
+   "conflict_commits": [],
+   "textual_revert": "clean",
+   "rollback_to_before_this_package": {
+    "revert_commits_newest_first": 1,
+    "first_commit": "41f10fc8",
+    "exact": true
+   }
+  }
+ ],
+ "whole_sprint": {
+  "commits": 124,
+  "textual_revert": "clean",
+  "tree_equals_base": true,
+  "files_differing_from_base": 0,
+  "examples": []
+ },
+ "alternative_whole_sprint": "git checkout 118b04c -- <paths> (restores the files of the base) or: git reset --hard 118b04c on the local-only branch"
+}

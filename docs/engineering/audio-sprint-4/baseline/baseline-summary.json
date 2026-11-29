@@ -1,0 +1,1940 @@
+{
+  "cpu_invalid_series": [
+    "serie-1"
+  ],
+  "repeatability": {
+    "AB-01": {
+      "audio_update_ms_mean": {
+        "difference_pct": 6.78,
+        "median_a": 0.457,
+        "median_b": 0.488,
+        "spread_a_pct": 6.3,
+        "spread_b_pct": 8.4
+      },
+      "fps": {
+        "difference_pct": -10.52,
+        "median_a": 81.02,
+        "median_b": 72.5,
+        "spread_a_pct": 13.0,
+        "spread_b_pct": 9.8
+      },
+      "median_ms": {
+        "difference_pct": 12.7,
+        "median_a": 12.44,
+        "median_b": 14.02,
+        "spread_a_pct": 14.2,
+        "spread_b_pct": 9.8
+      },
+      "p99_ms": {
+        "difference_pct": 4.94,
+        "median_a": 24.89,
+        "median_b": 26.12,
+        "spread_a_pct": 16.9,
+        "spread_b_pct": 13.1
+      },
+      "rec_window_lufs": {
+        "difference_pct": 0.0,
+        "median_a": -22.1,
+        "median_b": -22.1,
+        "spread_a_pct": 0.0,
+        "spread_b_pct": 0.0
+      },
+      "rss_mib_end": {
+        "difference_pct": -0.2,
+        "median_a": 403.1,
+        "median_b": 402.3,
+        "spread_a_pct": 0.4,
+        "spread_b_pct": 1.7
+      },
+      "series": [
+        "serie-1",
+        "serie-2"
+      ],
+      "voices_median": {
+        "difference_pct": 0.0,
+        "median_a": 12.0,
+        "median_b": 12.0,
+        "spread_a_pct": 0.0,
+        "spread_b_pct": 0.0
+      }
+    },
+    "AB-06": {
+      "audio_update_ms_mean": {
+        "difference_pct": -6.46,
+        "median_a": 0.325,
+        "median_b": 0.304,
+        "spread_a_pct": 13.2,
+        "spread_b_pct": 6.6
+      },
+      "fps": {
+        "difference_pct": -9.75,
+        "median_a": 121.63,
+        "median_b": 109.77,
+        "spread_a_pct": 6.1,
+        "spread_b_pct": 5.3
+      },
+      "median_ms": {
+        "difference_pct": 12.52,
+        "median_a": 7.91,
+        "median_b": 8.9,
+        "spread_a_pct": 7.7,
+        "spread_b_pct": 5.2
+      },
+      "p99_ms": {
+        "difference_pct": 5.22,
+        "median_a": 14.36,
+        "median_b": 15.11,
+        "spread_a_pct": 5.1,
+        "spread_b_pct": 24.8
+      },
+      "rec_window_lufs": {
+        "difference_pct": 0.0,
+        "median_a": -22.2,
+        "median_b": -22.2,
+        "spread_a_pct": 0.0,
+        "spread_b_pct": 0.0
+      },
+      "rss_mib_end": {
+        "difference_pct": -0.16,
+        "median_a": 381.4,
+        "median_b": 380.8,
+        "spread_a_pct": 0.3,
+        "spread_b_pct": 0.4
+      },
+      "series": [
+        "serie-1",
+        "serie-2"
+      ],
+      "voices_median": {
+        "difference_pct": 0.0,
+        "median_a": 8.0,
+        "median_b": 8.0,
+        "spread_a_pct": 0.0,
+        "spread_b_pct": 0.0
+      }
+    },
+    "AB-07": {
+      "audio_update_ms_mean": {
+        "difference_pct": 21.75,
+        "median_a": 0.423,
+        "median_b": 0.515,
+        "spread_a_pct": 11.8,
+        "spread_b_pct": 10.5
+      },
+      "fps": {
+        "difference_pct": -20.15,
+        "median_a": 96.68,
+        "median_b": 77.2,
+        "spread_a_pct": 9.5,
+        "spread_b_pct": 16.4
+      },
+      "median_ms": {
+        "difference_pct": 14.44,
+        "median_a": 11.29,
+        "median_b": 12.92,
+        "spread_a_pct": 13.6,
+        "spread_b_pct": 23.3
+      },
+      "p99_ms": {
+        "difference_pct": 27.05,
+        "median_a": 20.52,
+        "median_b": 26.07,
+        "spread_a_pct": 14.0,
+        "spread_b_pct": 23.8
+      },
+      "rec_window_lufs": {
+        "difference_pct": 0.0,
+        "median_a": -22.2,
+        "median_b": -22.2,
+        "spread_a_pct": 0.5,
+        "spread_b_pct": 0.5
+      },
+      "rss_mib_end": {
+        "difference_pct": -0.71,
+        "median_a": 394.4,
+        "median_b": 391.6,
+        "spread_a_pct": 0.5,
+        "spread_b_pct": 34.5
+      },
+      "series": [
+        "serie-1",
+        "serie-2"
+      ],
+      "voices_median": {
+        "difference_pct": 0.0,
+        "median_a": 12.0,
+        "median_b": 12.0,
+        "spread_a_pct": 0.0,
+        "spread_b_pct": 0.0
+      }
+    },
+    "AB-08": {
+      "fps": {
+        "difference_pct": -4.59,
+        "median_a": 456.2,
+        "median_b": 435.24,
+        "spread_a_pct": 2.6,
+        "spread_b_pct": 5.4
+      },
+      "median_ms": {
+        "difference_pct": 3.5,
+        "median_a": 2.0,
+        "median_b": 2.07,
+        "spread_a_pct": 1.0,
+        "spread_b_pct": 3.9
+      },
+      "p99_ms": {
+        "difference_pct": 6.95,
+        "median_a": 4.03,
+        "median_b": 4.31,
+        "spread_a_pct": 4.2,
+        "spread_b_pct": 6.7
+      },
+      "rec_window_lufs": {
+        "difference_pct": 0.0,
+        "median_a": -26.6,
+        "median_b": -26.6,
+        "spread_a_pct": 0.0,
+        "spread_b_pct": 0.4
+      },
+      "rss_mib_end": {
+        "difference_pct": 0.21,
+        "median_a": 143.8,
+        "median_b": 144.1,
+        "spread_a_pct": 0.2,
+        "spread_b_pct": 0.8
+      },
+      "series": [
+        "serie-1",
+        "serie-2"
+      ]
+    }
+  },
+  "scenarios": {
+    "AB-01": {
+      "serie-1": {
+        "audio_problem_lines": {
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "n": 3
+        },
+        "audio_update_ms_mean": {
+          "max": 0.466,
+          "median": 0.457,
+          "min": 0.437,
+          "n": 3
+        },
+        "audio_update_ms_peak": {
+          "max": 9.457,
+          "median": 7.222,
+          "min": 6.43,
+          "n": 3
+        },
+        "cpu_cores": "NOT MEASURED (CPU columns of this series are wrong: thread replaced in the window)",
+        "cpu_cores_audio_threads": "NOT MEASURED (CPU columns of this series are wrong: thread replaced in the window)",
+        "fps": {
+          "max": 85.1,
+          "median": 81.02,
+          "min": 74.55,
+          "n": 3
+        },
+        "gpu_gfx_busy_pct": {
+          "max": 32.6,
+          "median": 30.2,
+          "min": 29.0,
+          "n": 3
+        },
+        "load_to_countdown_s": {
+          "max": 2.71,
+          "median": 2.7,
+          "min": 2.69,
+          "n": 3
+        },
+        "load_to_racing_s": {
+          "max": 5.69,
+          "median": 5.67,
+          "min": 5.67,
+          "n": 3
+        },
+        "loops_max": {
+          "max": 14.0,
+          "median": 14.0,
+          "min": 14.0,
+          "n": 3
+        },
+        "max_ms": {
+          "max": 43.66,
+          "median": 37.45,
+          "min": 34.56,
+          "n": 3
+        },
+        "median_ms": {
+          "max": 13.65,
+          "median": 12.44,
+          "min": 11.88,
+          "n": 3
+        },
+        "p95_ms": {
+          "max": 21.28,
+          "median": 19.68,
+          "min": 18.67,
+          "n": 3
+        },
+        "p99_ms": {
+          "max": 27.65,
+          "median": 24.89,
+          "min": 23.44,
+          "n": 3
+        },
+        "rec_clipped_samples": {
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "n": 3
+        },
+        "rec_window_lufs": {
+          "max": -22.1,
+          "median": -22.1,
+          "min": -22.1,
+          "n": 3
+        },
+        "rec_window_true_peak_dbtp": {
+          "max": -6.8,
+          "median": -6.9,
+          "min": -7.3,
+          "n": 3
+        },
+        "rss_mib_end": {
+          "max": 404.0,
+          "median": 403.1,
+          "min": 402.4,
+          "n": 3
+        },
+        "rss_mib_max": {
+          "max": 404.3,
+          "median": 404.1,
+          "min": 402.4,
+          "n": 3
+        },
+        "valid_runs": 3,
+        "voices_managed_peak": {
+          "max": 20.0,
+          "median": 20.0,
+          "min": 20.0,
+          "n": 3
+        },
+        "voices_max": {
+          "max": 14.0,
+          "median": 14.0,
+          "min": 14.0,
+          "n": 3
+        },
+        "voices_median": {
+          "max": 12.0,
+          "median": 12.0,
+          "min": 12.0,
+          "n": 3
+        }
+      },
+      "serie-2": {
+        "audio_problem_lines": {
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "n": 3
+        },
+        "audio_update_ms_mean": {
+          "max": 0.494,
+          "median": 0.488,
+          "min": 0.453,
+          "n": 3
+        },
+        "audio_update_ms_peak": {
+          "max": 13.247,
+          "median": 12.363,
+          "min": 10.411,
+          "n": 3
+        },
+        "cpu_cores": {
+          "max": 1.035,
+          "median": 1.034,
+          "min": 1.033,
+          "n": 3
+        },
+        "cpu_cores_audio_threads": {
+          "max": 0.044,
+          "median": 0.042,
+          "min": 0.042,
+          "n": 3
+        },
+        "fps": {
+          "max": 77.98,
+          "median": 72.5,
+          "min": 70.87,
+          "n": 3
+        },
+        "gpu_gfx_busy_pct": {
+          "max": 32.1,
+          "median": 29.8,
+          "min": 28.9,
+          "n": 3
+        },
+        "load_to_countdown_s": {
+          "max": 2.75,
+          "median": 2.74,
+          "min": 2.73,
+          "n": 3
+        },
+        "load_to_racing_s": {
+          "max": 5.73,
+          "median": 5.72,
+          "min": 5.71,
+          "n": 3
+        },
+        "loops_max": {
+          "max": 14.0,
+          "median": 14.0,
+          "min": 14.0,
+          "n": 3
+        },
+        "max_ms": {
+          "max": 44.33,
+          "median": 38.16,
+          "min": 37.43,
+          "n": 3
+        },
+        "median_ms": {
+          "max": 14.44,
+          "median": 14.02,
+          "min": 13.06,
+          "n": 3
+        },
+        "p95_ms": {
+          "max": 21.28,
+          "median": 20.56,
+          "min": 19.08,
+          "n": 3
+        },
+        "p99_ms": {
+          "max": 27.75,
+          "median": 26.12,
+          "min": 24.34,
+          "n": 3
+        },
+        "rec_clipped_samples": {
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "n": 3
+        },
+        "rec_window_lufs": {
+          "max": -22.1,
+          "median": -22.1,
+          "min": -22.1,
+          "n": 3
+        },
+        "rec_window_true_peak_dbtp": {
+          "max": -6.7,
+          "median": -7.1,
+          "min": -7.4,
+          "n": 3
+        },
+        "rss_mib_end": {
+          "max": 403.0,
+          "median": 402.3,
+          "min": 396.3,
+          "n": 3
+        },
+        "rss_mib_max": {
+          "max": 403.0,
+          "median": 402.8,
+          "min": 396.3,
+          "n": 3
+        },
+        "valid_runs": 3,
+        "voices_managed_peak": {
+          "max": 20.0,
+          "median": 20.0,
+          "min": 20.0,
+          "n": 3
+        },
+        "voices_max": {
+          "max": 14.0,
+          "median": 14.0,
+          "min": 14.0,
+          "n": 3
+        },
+        "voices_median": {
+          "max": 12.0,
+          "median": 12.0,
+          "min": 12.0,
+          "n": 3
+        }
+      }
+    },
+    "AB-02": {
+      "serie-1": {
+        "audio_problem_lines": {
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "n": 3
+        },
+        "audio_update_ms_mean": {
+          "max": 0.513,
+          "median": 0.475,
+          "min": 0.462,
+          "n": 3
+        },
+        "audio_update_ms_peak": {
+          "max": 10.624,
+          "median": 7.241,
+          "min": 2.288,
+          "n": 3
+        },
+        "cpu_cores": "NOT MEASURED (CPU columns of this series are wrong: thread replaced in the window)",
+        "cpu_cores_audio_threads": "NOT MEASURED (CPU columns of this series are wrong: thread replaced in the window)",
+        "fps": {
+          "max": 78.5,
+          "median": 78.09,
+          "min": 77.04,
+          "n": 3
+        },
+        "gpu_gfx_busy_pct": {
+          "max": 41.4,
+          "median": 41.0,
+          "min": 40.5,
+          "n": 3
+        },
+        "load_to_countdown_s": {
+          "max": 3.71,
+          "median": 3.7,
+          "min": 3.7,
+          "n": 3
+        },
+        "load_to_racing_s": {
+          "max": 6.68,
+          "median": 6.67,
+          "min": 6.66,
+          "n": 3
+        },
+        "loops_max": {
+          "max": 16.0,
+          "median": 16.0,
+          "min": 16.0,
+          "n": 3
+        },
+        "max_ms": {
+          "max": 38.94,
+          "median": 38.74,
+          "min": 32.52,
+          "n": 3
+        },
+        "median_ms": {
+          "max": 13.28,
+          "median": 13.26,
+          "min": 13.0,
+          "n": 3
+        },
+        "p95_ms": {
+          "max": 19.37,
+          "median": 19.28,
+          "min": 19.2,
+          "n": 3
+        },
+        "p99_ms": {
+          "max": 24.52,
+          "median": 24.5,
+          "min": 24.26,
+          "n": 3
+        },
+        "rec_clipped_samples": {
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "n": 3
+        },
+        "rec_window_lufs": {
+          "max": -22.4,
+          "median": -22.4,
+          "min": -22.5,
+          "n": 3
+        },
+        "rec_window_true_peak_dbtp": {
+          "max": -7.6,
+          "median": -7.9,
+          "min": -8.1,
+          "n": 3
+        },
+        "rss_mib_end": {
+          "max": 479.2,
+          "median": 477.5,
+          "min": 477.1,
+          "n": 3
+        },
+        "rss_mib_max": {
+          "max": 480.1,
+          "median": 477.6,
+          "min": 477.6,
+          "n": 3
+        },
+        "valid_runs": 3,
+        "voices_managed_peak": {
+          "max": 23.0,
+          "median": 23.0,
+          "min": 23.0,
+          "n": 3
+        },
+        "voices_max": {
+          "max": 17.0,
+          "median": 17.0,
+          "min": 17.0,
+          "n": 3
+        },
+        "voices_median": {
+          "max": 12.0,
+          "median": 12.0,
+          "min": 12.0,
+          "n": 3
+        }
+      }
+    },
+    "AB-03": {
+      "serie-1": {
+        "audio_problem_lines": {
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "n": 3
+        },
+        "audio_update_ms_mean": {
+          "max": 0.486,
+          "median": 0.468,
+          "min": 0.463,
+          "n": 3
+        },
+        "audio_update_ms_peak": {
+          "max": 10.469,
+          "median": 8.963,
+          "min": 2.33,
+          "n": 3
+        },
+        "cpu_cores": "NOT MEASURED (CPU columns of this series are wrong: thread replaced in the window)",
+        "cpu_cores_audio_threads": "NOT MEASURED (CPU columns of this series are wrong: thread replaced in the window)",
+        "fps": {
+          "max": 86.95,
+          "median": 85.24,
+          "min": 79.13,
+          "n": 3
+        },
+        "gpu_gfx_busy_pct": {
+          "max": 23.3,
+          "median": 23.1,
+          "min": 22.5,
+          "n": 3
+        },
+        "load_to_countdown_s": {
+          "max": 1.89,
+          "median": 1.83,
+          "min": 1.82,
+          "n": 3
+        },
+        "load_to_racing_s": {
+          "max": 4.87,
+          "median": 4.8,
+          "min": 4.79,
+          "n": 3
+        },
+        "loops_max": {
+          "max": 15.0,
+          "median": 15.0,
+          "min": 15.0,
+          "n": 3
+        },
+        "max_ms": {
+          "max": 63.13,
+          "median": 39.98,
+          "min": 35.91,
+          "n": 3
+        },
+        "median_ms": {
+          "max": 12.91,
+          "median": 11.71,
+          "min": 11.44,
+          "n": 3
+        },
+        "p95_ms": {
+          "max": 18.49,
+          "median": 18.31,
+          "min": 17.8,
+          "n": 3
+        },
+        "p99_ms": {
+          "max": 23.23,
+          "median": 23.1,
+          "min": 22.66,
+          "n": 3
+        },
+        "rec_clipped_samples": {
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "n": 3
+        },
+        "rec_window_lufs": {
+          "max": -22.2,
+          "median": -22.2,
+          "min": -22.2,
+          "n": 3
+        },
+        "rec_window_true_peak_dbtp": {
+          "max": -7.5,
+          "median": -8.1,
+          "min": -9.3,
+          "n": 3
+        },
+        "rss_mib_end": {
+          "max": 294.0,
+          "median": 292.7,
+          "min": 292.6,
+          "n": 3
+        },
+        "rss_mib_max": {
+          "max": 294.1,
+          "median": 293.6,
+          "min": 293.1,
+          "n": 3
+        },
+        "valid_runs": 3,
+        "voices_managed_peak": {
+          "max": 21.0,
+          "median": 21.0,
+          "min": 21.0,
+          "n": 3
+        },
+        "voices_max": {
+          "max": 16.0,
+          "median": 16.0,
+          "min": 16.0,
+          "n": 3
+        },
+        "voices_median": {
+          "max": 14.0,
+          "median": 14.0,
+          "min": 14.0,
+          "n": 3
+        }
+      }
+    },
+    "AB-04": {
+      "serie-1": {
+        "audio_problem_lines": {
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "n": 3
+        },
+        "audio_update_ms_mean": {
+          "max": 0.505,
+          "median": 0.488,
+          "min": 0.476,
+          "n": 3
+        },
+        "audio_update_ms_peak": {
+          "max": 8.606,
+          "median": 8.434,
+          "min": 7.734,
+          "n": 3
+        },
+        "cpu_cores": "NOT MEASURED (CPU columns of this series are wrong: thread replaced in the window)",
+        "cpu_cores_audio_threads": "NOT MEASURED (CPU columns of this series are wrong: thread replaced in the window)",
+        "fps": {
+          "max": 89.21,
+          "median": 82.52,
+          "min": 81.94,
+          "n": 3
+        },
+        "gpu_gfx_busy_pct": {
+          "max": 25.2,
+          "median": 24.6,
+          "min": 24.6,
+          "n": 3
+        },
+        "load_to_countdown_s": {
+          "max": 1.99,
+          "median": 1.95,
+          "min": 1.95,
+          "n": 3
+        },
+        "load_to_racing_s": {
+          "max": 4.96,
+          "median": 4.92,
+          "min": 4.91,
+          "n": 3
+        },
+        "loops_max": {
+          "max": 16.0,
+          "median": 16.0,
+          "min": 16.0,
+          "n": 3
+        },
+        "max_ms": {
+          "max": 41.05,
+          "median": 33.63,
+          "min": 29.94,
+          "n": 3
+        },
+        "median_ms": {
+          "max": 12.29,
+          "median": 12.22,
+          "min": 11.1,
+          "n": 3
+        },
+        "p95_ms": {
+          "max": 18.65,
+          "median": 18.04,
+          "min": 17.47,
+          "n": 3
+        },
+        "p99_ms": {
+          "max": 23.34,
+          "median": 22.3,
+          "min": 20.8,
+          "n": 3
+        },
+        "rec_clipped_samples": {
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "n": 3
+        },
+        "rec_window_lufs": {
+          "max": -22.3,
+          "median": -22.3,
+          "min": -22.4,
+          "n": 3
+        },
+        "rec_window_true_peak_dbtp": {
+          "max": -7.9,
+          "median": -8.3,
+          "min": -9.6,
+          "n": 3
+        },
+        "rss_mib_end": {
+          "max": 310.7,
+          "median": 310.1,
+          "min": 309.4,
+          "n": 3
+        },
+        "rss_mib_max": {
+          "max": 310.7,
+          "median": 310.2,
+          "min": 310.1,
+          "n": 3
+        },
+        "valid_runs": 3,
+        "voices_managed_peak": {
+          "max": 23.0,
+          "median": 23.0,
+          "min": 23.0,
+          "n": 3
+        },
+        "voices_max": {
+          "max": 17.0,
+          "median": 17.0,
+          "min": 17.0,
+          "n": 3
+        },
+        "voices_median": {
+          "max": 12.0,
+          "median": 12.0,
+          "min": 12.0,
+          "n": 3
+        }
+      }
+    },
+    "AB-05": {
+      "serie-1": {
+        "audio_problem_lines": {
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "n": 3
+        },
+        "audio_update_ms_mean": {
+          "max": 0.464,
+          "median": 0.449,
+          "min": 0.42,
+          "n": 3
+        },
+        "audio_update_ms_peak": {
+          "max": 9.283,
+          "median": 8.991,
+          "min": 8.807,
+          "n": 3
+        },
+        "cpu_cores": "NOT MEASURED (CPU columns of this series are wrong: thread replaced in the window)",
+        "cpu_cores_audio_threads": "NOT MEASURED (CPU columns of this series are wrong: thread replaced in the window)",
+        "fps": {
+          "max": 77.28,
+          "median": 76.74,
+          "min": 76.74,
+          "n": 3
+        },
+        "gpu_gfx_busy_pct": {
+          "max": 25.3,
+          "median": 24.7,
+          "min": 24.6,
+          "n": 3
+        },
+        "load_to_countdown_s": {
+          "max": 1.93,
+          "median": 1.93,
+          "min": 1.92,
+          "n": 3
+        },
+        "load_to_racing_s": {
+          "max": 4.91,
+          "median": 4.9,
+          "min": 4.89,
+          "n": 3
+        },
+        "loops_max": {
+          "max": 20.0,
+          "median": 20.0,
+          "min": 20.0,
+          "n": 3
+        },
+        "max_ms": {
+          "max": 37.06,
+          "median": 34.59,
+          "min": 33.88,
+          "n": 3
+        },
+        "median_ms": {
+          "max": 12.93,
+          "median": 12.9,
+          "min": 12.89,
+          "n": 3
+        },
+        "p95_ms": {
+          "max": 19.88,
+          "median": 19.78,
+          "min": 19.36,
+          "n": 3
+        },
+        "p99_ms": {
+          "max": 25.12,
+          "median": 24.64,
+          "min": 24.52,
+          "n": 3
+        },
+        "rec_clipped_samples": {
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "n": 3
+        },
+        "rec_window_lufs": {
+          "max": -22.9,
+          "median": -22.9,
+          "min": -22.9,
+          "n": 3
+        },
+        "rec_window_true_peak_dbtp": {
+          "max": -8.0,
+          "median": -8.5,
+          "min": -8.8,
+          "n": 3
+        },
+        "rss_mib_end": {
+          "max": 302.2,
+          "median": 301.9,
+          "min": 301.2,
+          "n": 3
+        },
+        "rss_mib_max": {
+          "max": 302.6,
+          "median": 302.4,
+          "min": 302.2,
+          "n": 3
+        },
+        "valid_runs": 3,
+        "voices_managed_peak": {
+          "max": 23.0,
+          "median": 23.0,
+          "min": 23.0,
+          "n": 3
+        },
+        "voices_max": {
+          "max": 21.0,
+          "median": 21.0,
+          "min": 21.0,
+          "n": 3
+        },
+        "voices_median": {
+          "max": 12.5,
+          "median": 12.0,
+          "min": 12.0,
+          "n": 3
+        }
+      }
+    },
+    "AB-06": {
+      "serie-1": {
+        "audio_problem_lines": {
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "n": 3
+        },
+        "audio_update_ms_mean": {
+          "max": 0.336,
+          "median": 0.325,
+          "min": 0.293,
+          "n": 3
+        },
+        "audio_update_ms_peak": {
+          "max": 10.161,
+          "median": 2.067,
+          "min": 2.028,
+          "n": 3
+        },
+        "cpu_cores": "NOT MEASURED (CPU columns of this series are wrong: thread replaced in the window)",
+        "cpu_cores_audio_threads": "NOT MEASURED (CPU columns of this series are wrong: thread replaced in the window)",
+        "fps": {
+          "max": 126.59,
+          "median": 121.63,
+          "min": 119.14,
+          "n": 3
+        },
+        "gpu_gfx_busy_pct": {
+          "max": 45.7,
+          "median": 45.7,
+          "min": 44.0,
+          "n": 3
+        },
+        "load_to_countdown_s": {
+          "max": 2.69,
+          "median": 2.66,
+          "min": 2.64,
+          "n": 3
+        },
+        "load_to_racing_s": {
+          "max": 5.66,
+          "median": 5.63,
+          "min": 5.61,
+          "n": 3
+        },
+        "loops_max": {
+          "max": 9.0,
+          "median": 9.0,
+          "min": 9.0,
+          "n": 3
+        },
+        "max_ms": {
+          "max": 25.43,
+          "median": 23.35,
+          "min": 22.03,
+          "n": 3
+        },
+        "median_ms": {
+          "max": 8.23,
+          "median": 7.91,
+          "min": 7.62,
+          "n": 3
+        },
+        "p95_ms": {
+          "max": 12.72,
+          "median": 12.35,
+          "min": 12.31,
+          "n": 3
+        },
+        "p99_ms": {
+          "max": 14.8,
+          "median": 14.36,
+          "min": 14.07,
+          "n": 3
+        },
+        "rec_clipped_samples": {
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "n": 3
+        },
+        "rec_window_lufs": {
+          "max": -22.2,
+          "median": -22.2,
+          "min": -22.2,
+          "n": 3
+        },
+        "rec_window_true_peak_dbtp": {
+          "max": -7.7,
+          "median": -8.1,
+          "min": -8.3,
+          "n": 3
+        },
+        "rss_mib_end": {
+          "max": 381.6,
+          "median": 381.4,
+          "min": 380.4,
+          "n": 3
+        },
+        "rss_mib_max": {
+          "max": 381.8,
+          "median": 381.8,
+          "min": 381.2,
+          "n": 3
+        },
+        "valid_runs": 3,
+        "voices_managed_peak": {
+          "max": 11.0,
+          "median": 11.0,
+          "min": 11.0,
+          "n": 3
+        },
+        "voices_max": {
+          "max": 10.0,
+          "median": 10.0,
+          "min": 10.0,
+          "n": 3
+        },
+        "voices_median": {
+          "max": 8.0,
+          "median": 8.0,
+          "min": 8.0,
+          "n": 3
+        }
+      },
+      "serie-2": {
+        "audio_problem_lines": {
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "n": 3
+        },
+        "audio_update_ms_mean": {
+          "max": 0.315,
+          "median": 0.304,
+          "min": 0.295,
+          "n": 3
+        },
+        "audio_update_ms_peak": {
+          "max": 8.762,
+          "median": 7.818,
+          "min": 2.011,
+          "n": 3
+        },
+        "cpu_cores": {
+          "max": 1.022,
+          "median": 1.022,
+          "min": 1.017,
+          "n": 3
+        },
+        "cpu_cores_audio_threads": {
+          "max": 0.037,
+          "median": 0.035,
+          "min": 0.033,
+          "n": 3
+        },
+        "fps": {
+          "max": 114.2,
+          "median": 109.77,
+          "min": 108.36,
+          "n": 3
+        },
+        "gpu_gfx_busy_pct": {
+          "max": 47.8,
+          "median": 46.6,
+          "min": 45.6,
+          "n": 3
+        },
+        "load_to_countdown_s": {
+          "max": 2.9,
+          "median": 2.75,
+          "min": 2.71,
+          "n": 3
+        },
+        "load_to_racing_s": {
+          "max": 5.87,
+          "median": 5.73,
+          "min": 5.68,
+          "n": 3
+        },
+        "loops_max": {
+          "max": 9.0,
+          "median": 9.0,
+          "min": 9.0,
+          "n": 3
+        },
+        "max_ms": {
+          "max": 37.72,
+          "median": 26.49,
+          "min": 21.12,
+          "n": 3
+        },
+        "median_ms": {
+          "max": 9.19,
+          "median": 8.9,
+          "min": 8.73,
+          "n": 3
+        },
+        "p95_ms": {
+          "max": 13.0,
+          "median": 12.96,
+          "min": 12.44,
+          "n": 3
+        },
+        "p99_ms": {
+          "max": 17.89,
+          "median": 15.11,
+          "min": 14.14,
+          "n": 3
+        },
+        "rec_clipped_samples": {
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "n": 3
+        },
+        "rec_window_lufs": {
+          "max": -22.2,
+          "median": -22.2,
+          "min": -22.2,
+          "n": 3
+        },
+        "rec_window_true_peak_dbtp": {
+          "max": -7.3,
+          "median": -7.7,
+          "min": -8.0,
+          "n": 3
+        },
+        "rss_mib_end": {
+          "max": 382.0,
+          "median": 380.8,
+          "min": 380.6,
+          "n": 3
+        },
+        "rss_mib_max": {
+          "max": 382.1,
+          "median": 381.4,
+          "min": 381.3,
+          "n": 3
+        },
+        "valid_runs": 3,
+        "voices_managed_peak": {
+          "max": 11.0,
+          "median": 11.0,
+          "min": 11.0,
+          "n": 3
+        },
+        "voices_max": {
+          "max": 10.0,
+          "median": 10.0,
+          "min": 10.0,
+          "n": 3
+        },
+        "voices_median": {
+          "max": 8.0,
+          "median": 8.0,
+          "min": 8.0,
+          "n": 3
+        }
+      }
+    },
+    "AB-07": {
+      "serie-1": {
+        "audio_problem_lines": {
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "n": 3
+        },
+        "audio_update_ms_mean": {
+          "max": 0.473,
+          "median": 0.423,
+          "min": 0.423,
+          "n": 3
+        },
+        "audio_update_ms_peak": {
+          "max": 7.796,
+          "median": 1.806,
+          "min": 1.707,
+          "n": 3
+        },
+        "cpu_cores": "NOT MEASURED (CPU columns of this series are wrong: thread replaced in the window)",
+        "cpu_cores_audio_threads": "NOT MEASURED (CPU columns of this series are wrong: thread replaced in the window)",
+        "fps": {
+          "max": 98.48,
+          "median": 96.68,
+          "min": 89.3,
+          "n": 3
+        },
+        "gpu_gfx_busy_pct": {
+          "max": 35.3,
+          "median": 33.3,
+          "min": 33.0,
+          "n": 3
+        },
+        "load_to_countdown_s": {
+          "max": 2.73,
+          "median": 2.7,
+          "min": 2.69,
+          "n": 3
+        },
+        "load_to_racing_s": {
+          "max": 5.66,
+          "median": 5.65,
+          "min": 5.63,
+          "n": 3
+        },
+        "loops_max": {
+          "max": 13.0,
+          "median": 13.0,
+          "min": 13.0,
+          "n": 3
+        },
+        "max_ms": {
+          "max": 33.94,
+          "median": 31.4,
+          "min": 23.06,
+          "n": 3
+        },
+        "median_ms": {
+          "max": 11.32,
+          "median": 11.29,
+          "min": 9.79,
+          "n": 3
+        },
+        "p95_ms": {
+          "max": 17.74,
+          "median": 16.87,
+          "min": 15.65,
+          "n": 3
+        },
+        "p99_ms": {
+          "max": 22.44,
+          "median": 20.52,
+          "min": 19.57,
+          "n": 3
+        },
+        "rec_clipped_samples": {
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "n": 3
+        },
+        "rec_window_lufs": {
+          "max": -22.1,
+          "median": -22.2,
+          "min": -22.2,
+          "n": 3
+        },
+        "rec_window_true_peak_dbtp": {
+          "max": -6.9,
+          "median": -6.9,
+          "min": -7.0,
+          "n": 3
+        },
+        "rss_mib_end": {
+          "max": 394.4,
+          "median": 394.4,
+          "min": 392.5,
+          "n": 3
+        },
+        "rss_mib_max": {
+          "max": 394.4,
+          "median": 394.4,
+          "min": 392.8,
+          "n": 3
+        },
+        "valid_runs": 3,
+        "voices_managed_peak": {
+          "max": 19.0,
+          "median": 18.0,
+          "min": 18.0,
+          "n": 3
+        },
+        "voices_max": {
+          "max": 14.0,
+          "median": 14.0,
+          "min": 13.0,
+          "n": 3
+        },
+        "voices_median": {
+          "max": 12.0,
+          "median": 12.0,
+          "min": 12.0,
+          "n": 3
+        }
+      },
+      "serie-2": {
+        "audio_problem_lines": {
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "n": 3
+        },
+        "audio_update_ms_mean": {
+          "max": 0.521,
+          "median": 0.515,
+          "min": 0.467,
+          "n": 3
+        },
+        "audio_update_ms_peak": {
+          "max": 7.885,
+          "median": 5.748,
+          "min": 2.173,
+          "n": 3
+        },
+        "cpu_cores": {
+          "max": 1.043,
+          "median": 1.041,
+          "min": 1.032,
+          "n": 3
+        },
+        "cpu_cores_audio_threads": {
+          "max": 0.052,
+          "median": 0.051,
+          "min": 0.049,
+          "n": 3
+        },
+        "fps": {
+          "max": 86.38,
+          "median": 77.2,
+          "min": 73.69,
+          "n": 3
+        },
+        "gpu_gfx_busy_pct": {
+          "max": 35.7,
+          "median": 31.8,
+          "min": 31.6,
+          "n": 3
+        },
+        "load_to_countdown_s": {
+          "max": 2.83,
+          "median": 2.78,
+          "min": 2.71,
+          "n": 3
+        },
+        "load_to_racing_s": {
+          "max": 5.75,
+          "median": 5.71,
+          "min": 5.67,
+          "n": 3
+        },
+        "loops_max": {
+          "max": 13.0,
+          "median": 13.0,
+          "min": 13.0,
+          "n": 3
+        },
+        "max_ms": {
+          "max": 75.48,
+          "median": 58.19,
+          "min": 32.73,
+          "n": 3
+        },
+        "median_ms": {
+          "max": 14.29,
+          "median": 12.92,
+          "min": 11.28,
+          "n": 3
+        },
+        "p95_ms": {
+          "max": 22.23,
+          "median": 21.61,
+          "min": 17.76,
+          "n": 3
+        },
+        "p99_ms": {
+          "max": 28.39,
+          "median": 26.07,
+          "min": 22.19,
+          "n": 3
+        },
+        "rec_clipped_samples": {
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "n": 3
+        },
+        "rec_window_lufs": {
+          "max": -22.1,
+          "median": -22.2,
+          "min": -22.2,
+          "n": 3
+        },
+        "rec_window_true_peak_dbtp": {
+          "max": -7.2,
+          "median": -7.3,
+          "min": -7.4,
+          "n": 3
+        },
+        "rss_mib_end": {
+          "max": 392.5,
+          "median": 391.6,
+          "min": 257.3,
+          "n": 3
+        },
+        "rss_mib_max": {
+          "max": 393.5,
+          "median": 392.5,
+          "min": 391.9,
+          "n": 3
+        },
+        "valid_runs": 3,
+        "voices_managed_peak": {
+          "max": 19.0,
+          "median": 19.0,
+          "min": 18.0,
+          "n": 3
+        },
+        "voices_max": {
+          "max": 13.0,
+          "median": 13.0,
+          "min": 13.0,
+          "n": 3
+        },
+        "voices_median": {
+          "max": 12.0,
+          "median": 12.0,
+          "min": 12.0,
+          "n": 3
+        }
+      }
+    },
+    "AB-08": {
+      "serie-1": {
+        "audio_problem_lines": {
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "n": 3
+        },
+        "audio_update_ms_mean": "NOT MEASURED",
+        "audio_update_ms_peak": "NOT MEASURED",
+        "cpu_cores": "NOT MEASURED (CPU columns of this series are wrong: thread replaced in the window)",
+        "cpu_cores_audio_threads": "NOT MEASURED (CPU columns of this series are wrong: thread replaced in the window)",
+        "fps": {
+          "max": 464.44,
+          "median": 456.2,
+          "min": 452.72,
+          "n": 3
+        },
+        "gpu_gfx_busy_pct": {
+          "max": 49.4,
+          "median": 48.3,
+          "min": 41.5,
+          "n": 3
+        },
+        "load_to_countdown_s": "NOT MEASURED",
+        "load_to_racing_s": "NOT MEASURED",
+        "loops_max": "NOT MEASURED",
+        "max_ms": {
+          "max": 10.04,
+          "median": 7.76,
+          "min": 7.59,
+          "n": 3
+        },
+        "median_ms": {
+          "max": 2.0,
+          "median": 2.0,
+          "min": 1.98,
+          "n": 3
+        },
+        "p95_ms": {
+          "max": 3.16,
+          "median": 3.12,
+          "min": 3.03,
+          "n": 3
+        },
+        "p99_ms": {
+          "max": 4.12,
+          "median": 4.03,
+          "min": 3.95,
+          "n": 3
+        },
+        "rec_clipped_samples": {
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "n": 3
+        },
+        "rec_window_lufs": {
+          "max": -26.6,
+          "median": -26.6,
+          "min": -26.6,
+          "n": 3
+        },
+        "rec_window_true_peak_dbtp": {
+          "max": -9.3,
+          "median": -9.3,
+          "min": -9.3,
+          "n": 3
+        },
+        "rss_mib_end": {
+          "max": 144.0,
+          "median": 143.8,
+          "min": 143.7,
+          "n": 3
+        },
+        "rss_mib_max": {
+          "max": 144.4,
+          "median": 144.3,
+          "min": 144.0,
+          "n": 3
+        },
+        "valid_runs": 3,
+        "voices_managed_peak": "NOT MEASURED",
+        "voices_max": "NOT MEASURED",
+        "voices_median": "NOT MEASURED"
+      },
+      "serie-2": {
+        "audio_problem_lines": {
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "n": 3
+        },
+        "audio_update_ms_mean": "NOT MEASURED",
+        "audio_update_ms_peak": "NOT MEASURED",
+        "cpu_cores": {
+          "max": 1.005,
+          "median": 1.001,
+          "min": 1.0,
+          "n": 3
+        },
+        "cpu_cores_audio_threads": {
+          "max": 0.011,
+          "median": 0.01,
+          "min": 0.009,
+          "n": 3
+        },
+        "fps": {
+          "max": 443.24,
+          "median": 435.24,
+          "min": 419.64,
+          "n": 3
+        },
+        "gpu_gfx_busy_pct": {
+          "max": 46.0,
+          "median": 44.6,
+          "min": 43.4,
+          "n": 3
+        },
+        "load_to_countdown_s": "NOT MEASURED",
+        "load_to_racing_s": "NOT MEASURED",
+        "loops_max": "NOT MEASURED",
+        "max_ms": {
+          "max": 11.82,
+          "median": 8.2,
+          "min": 7.75,
+          "n": 3
+        },
+        "median_ms": {
+          "max": 2.12,
+          "median": 2.07,
+          "min": 2.04,
+          "n": 3
+        },
+        "p95_ms": {
+          "max": 3.78,
+          "median": 3.49,
+          "min": 3.35,
+          "n": 3
+        },
+        "p99_ms": {
+          "max": 4.55,
+          "median": 4.31,
+          "min": 4.26,
+          "n": 3
+        },
+        "rec_clipped_samples": {
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "n": 3
+        },
+        "rec_window_lufs": {
+          "max": -26.6,
+          "median": -26.6,
+          "min": -26.7,
+          "n": 3
+        },
+        "rec_window_true_peak_dbtp": {
+          "max": -9.3,
+          "median": -9.3,
+          "min": -9.3,
+          "n": 3
+        },
+        "rss_mib_end": {
+          "max": 145.0,
+          "median": 144.1,
+          "min": 143.8,
+          "n": 3
+        },
+        "rss_mib_max": {
+          "max": 145.5,
+          "median": 144.6,
+          "min": 144.3,
+          "n": 3
+        },
+        "valid_runs": 3,
+        "voices_managed_peak": "NOT MEASURED",
+        "voices_max": "NOT MEASURED",
+        "voices_median": "NOT MEASURED"
+      }
+    },
+    "AB-09": {
+      "serie-1": {
+        "audio_problem_lines": {
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "n": 3
+        },
+        "audio_update_ms_mean": {
+          "max": 0.361,
+          "median": 0.355,
+          "min": 0.346,
+          "n": 3
+        },
+        "audio_update_ms_peak": {
+          "max": 11.051,
+          "median": 8.836,
+          "min": 8.466,
+          "n": 3
+        },
+        "cpu_cores": "NOT MEASURED (CPU columns of this series are wrong: thread replaced in the window)",
+        "cpu_cores_audio_threads": "NOT MEASURED (CPU columns of this series are wrong: thread replaced in the window)",
+        "fps": {
+          "max": 114.28,
+          "median": 111.34,
+          "min": 110.11,
+          "n": 3
+        },
+        "gpu_gfx_busy_pct": {
+          "max": 47.9,
+          "median": 47.7,
+          "min": 44.0,
+          "n": 3
+        },
+        "load_to_countdown_s": {
+          "max": 2.72,
+          "median": 2.7,
+          "min": 2.64,
+          "n": 3
+        },
+        "load_to_racing_s": {
+          "max": 5.66,
+          "median": 5.65,
+          "min": 5.59,
+          "n": 3
+        },
+        "loops_max": {
+          "max": 12.0,
+          "median": 12.0,
+          "min": 12.0,
+          "n": 3
+        },
+        "max_ms": {
+          "max": 46.55,
+          "median": 25.95,
+          "min": 23.26,
+          "n": 3
+        },
+        "median_ms": {
+          "max": 8.96,
+          "median": 8.81,
+          "min": 8.56,
+          "n": 3
+        },
+        "p95_ms": {
+          "max": 12.3,
+          "median": 12.18,
+          "min": 11.76,
+          "n": 3
+        },
+        "p99_ms": {
+          "max": 14.35,
+          "median": 14.34,
+          "min": 13.79,
+          "n": 3
+        },
+        "rec_clipped_samples": {
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "n": 3
+        },
+        "rec_window_lufs": {
+          "max": -21.4,
+          "median": -21.4,
+          "min": -21.4,
+          "n": 3
+        },
+        "rec_window_true_peak_dbtp": {
+          "max": -6.3,
+          "median": -6.7,
+          "min": -6.9,
+          "n": 3
+        },
+        "rss_mib_end": {
+          "max": 407.2,
+          "median": 388.9,
+          "min": 387.1,
+          "n": 3
+        },
+        "rss_mib_max": {
+          "max": 407.2,
+          "median": 388.9,
+          "min": 387.4,
+          "n": 3
+        },
+        "valid_runs": 3,
+        "voices_managed_peak": {
+          "max": 16.0,
+          "median": 16.0,
+          "min": 16.0,
+          "n": 3
+        },
+        "voices_max": {
+          "max": 16.0,
+          "median": 16.0,
+          "min": 16.0,
+          "n": 3
+        },
+        "voices_median": {
+          "max": 9.5,
+          "median": 9.5,
+          "min": 9.5,
+          "n": 3
+        }
+      }
+    },
+    "AB-10": {
+      "serie-1": {
+        "audio_problem_lines": {
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "n": 3
+        },
+        "audio_update_ms_mean": {
+          "max": 0.366,
+          "median": 0.341,
+          "min": 0.336,
+          "n": 3
+        },
+        "audio_update_ms_peak": {
+          "max": 8.752,
+          "median": 7.518,
+          "min": 6.461,
+          "n": 3
+        },
+        "cpu_cores": "NOT MEASURED (CPU columns of this series are wrong: thread replaced in the window)",
+        "cpu_cores_audio_threads": "NOT MEASURED (CPU columns of this series are wrong: thread replaced in the window)",
+        "fps": {
+          "max": 74.39,
+          "median": 73.67,
+          "min": 71.58,
+          "n": 3
+        },
+        "gpu_gfx_busy_pct": {
+          "max": 44.0,
+          "median": 43.3,
+          "min": 42.1,
+          "n": 3
+        },
+        "load_to_countdown_s": "NOT MEASURED",
+        "load_to_racing_s": {
+          "max": 2.7,
+          "median": 2.68,
+          "min": 2.68,
+          "n": 3
+        },
+        "loops_max": {
+          "max": 7.0,
+          "median": 7.0,
+          "min": 7.0,
+          "n": 3
+        },
+        "max_ms": {
+          "max": 44.77,
+          "median": 37.38,
+          "min": 31.57,
+          "n": 3
+        },
+        "median_ms": {
+          "max": 14.03,
+          "median": 13.11,
+          "min": 13.09,
+          "n": 3
+        },
+        "p95_ms": {
+          "max": 20.13,
+          "median": 19.05,
+          "min": 18.98,
+          "n": 3
+        },
+        "p99_ms": {
+          "max": 25.7,
+          "median": 23.62,
+          "min": 23.55,
+          "n": 3
+        },
+        "rec_clipped_samples": {
+          "max": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "n": 3
+        },
+        "rec_window_lufs": {
+          "max": -23.2,
+          "median": -23.2,
+          "min": -23.2,
+          "n": 3
+        },
+        "rec_window_true_peak_dbtp": {
+          "max": -8.3,
+          "median": -8.4,
+          "min": -8.7,
+          "n": 3
+        },
+        "rss_mib_end": {
+          "max": 390.2,
+          "median": 389.1,
+          "min": 388.2,
+          "n": 3
+        },
+        "rss_mib_max": {
+          "max": 390.3,
+          "median": 389.7,
+          "min": 388.9,
+          "n": 3
+        },
+        "valid_runs": 3,
+        "voices_managed_peak": {
+          "max": 9.0,
+          "median": 9.0,
+          "min": 9.0,
+          "n": 3
+        },
+        "voices_max": {
+          "max": 8.0,
+          "median": 8.0,
+          "min": 7.0,
+          "n": 3
+        },
+        "voices_median": {
+          "max": 7.0,
+          "median": 7.0,
+          "min": 7.0,
+          "n": 3
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,6895 @@
+{
+ "engine": "Defold 1.14.1 (debug), xvfb 1280x720",
+ "flow": {
+  "off1": {
+   "back": {
+    "by_sound": {
+     "back": {
+      "requests": 1,
+      "started": 1
+     },
+     "confirm": {
+      "requests": 2,
+      "started": 2
+     },
+     "navigate": {
+      "requests": 5,
+      "started": 5
+     },
+     "screen_transition": {
+      "requests": 3,
+      "started": 3
+     }
+    },
+    "denied": 0,
+    "dropped": 0,
+    "requests": 11,
+    "started": 11
+   },
+   "hold": {
+    "by_sound": {
+     "navigate": {
+      "requests": 34,
+      "started": 18
+     }
+    },
+    "denied": 16,
+    "dropped": 0,
+    "navigate_clicks_per_s": 4.61,
+    "navigate_mean_level_db": 0.0,
+    "navigate_span_s": 3.9,
+    "requests": 34,
+    "started": 18
+   },
+   "mash": {
+    "by_sound": {
+     "back": {
+      "requests": 1,
+      "started": 1
+     },
+     "confirm": {
+      "requests": 1,
+      "started": 0
+     },
+     "screen_transition": {
+      "requests": 2,
+      "started": 1
+     }
+    },
+    "denied": 2,
+    "dropped": 0,
+    "requests": 4,
+    "started": 2
+   },
+   "mash-end": {
+    "by_sound": {
+     "confirm": {
+      "requests": 2,
+      "started": 2
+     },
+     "navigate": {
+      "requests": 4,
+      "started": 4
+     },
+     "screen_transition": {
+      "requests": 2,
+      "started": 2
+     }
+    },
+    "denied": 0,
+    "dropped": 0,
+    "requests": 8,
+    "started": 8
+   },
+   "mute": {
+    "by_sound": {
+     "navigate": {
+      "requests": 4,
+      "started": 4
+     }
+    },
+    "denied": 0,
+    "dropped": 0,
+    "requests": 4,
+    "started": 4
+   },
+   "mute-set": {
+    "by_sound": {
+     "disabled": {
+      "requests": 1,
+      "started": 1
+     },
+     "navigate": {
+      "requests": 20,
+      "started": 15
+     }
+    },
+    "denied": 5,
+    "dropped": 0,
+    "navigate_clicks_per_s": 4.32,
+    "navigate_mean_level_db": 0.0,
+    "navigate_span_s": 3.47,
+    "requests": 21,
+    "started": 16
+   },
+   "muted": {
+    "by_sound": {
+     "back": {
+      "requests": 1,
+      "started": 1
+     },
+     "navigate": {
+      "requests": 6,
+      "started": 6
+     },
+     "screen_transition": {
+      "requests": 1,
+      "started": 1
+     }
+    },
+    "denied": 0,
+    "dropped": 0,
+    "navigate_clicks_per_s": 2.94,
+    "navigate_mean_level_db": 0.0,
+    "navigate_span_s": 2.04,
+    "requests": 8,
+    "started": 8
+   },
+   "refuse": {
+    "by_sound": {
+     "back": {
+      "requests": 1,
+      "started": 1
+     },
+     "disabled": {
+      "requests": 12,
+      "started": 3
+     },
+     "navigate": {
+      "requests": 1,
+      "started": 1
+     },
+     "screen_transition": {
+      "requests": 1,
+      "started": 1
+     }
+    },
+    "denied": 9,
+    "dropped": 0,
+    "requests": 15,
+    "started": 6
+   },
+   "taps": {
+    "by_sound": {
+     "navigate": {
+      "requests": 8,
+      "started": 8
+     }
+    },
+    "denied": 0,
+    "dropped": 0,
+    "navigate_clicks_per_s": 2.82,
+    "navigate_mean_level_db": 0.0,
+    "navigate_span_s": 2.84,
+    "requests": 8,
+    "started": 8
+   }
+  },
+  "off2": {
+   "back": {
+    "by_sound": {
+     "back": {
+      "requests": 1,
+      "started": 1
+     },
+     "confirm": {
+      "requests": 2,
+      "started": 2
+     },
+     "navigate": {
+      "requests": 6,
+      "started": 6
+     },
+     "screen_transition": {
+      "requests": 3,
+      "started": 3
+     }
+    },
+    "denied": 0,
+    "dropped": 0,
+    "requests": 12,
+    "started": 12
+   },
+   "hold": {
+    "by_sound": {
+     "navigate": {
+      "requests": 33,
+      "started": 17
+     }
+    },
+    "denied": 16,
+    "dropped": 0,
+    "navigate_clicks_per_s": 4.32,
+    "navigate_mean_level_db": 0.0,
+    "navigate_span_s": 3.93,
+    "requests": 33,
+    "started": 17
+   },
+   "mash": {
+    "by_sound": {
+     "back": {
+      "requests": 1,
+      "started": 1
+     },
+     "confirm": {
+      "requests": 1,
+      "started": 0
+     },
+     "screen_transition": {
+      "requests": 2,
+      "started": 1
+     }
+    },
+    "denied": 2,
+    "dropped": 0,
+    "requests": 4,
+    "started": 2
+   },
+   "mash-end": {
+    "by_sound": {
+     "confirm": {
+      "requests": 2,
+      "started": 2
+     },
+     "navigate": {
+      "requests": 4,
+      "started": 3
+     },
+     "screen_transition": {
+      "requests": 2,
+      "started": 2
+     }
+    },
+    "denied": 1,
+    "dropped": 0,
+    "requests": 8,
+    "started": 7
+   },
+   "mute": {
+    "by_sound": {
+     "navigate": {
+      "requests": 4,
+      "started": 4
+     }
+    },
+    "denied": 0,
+    "dropped": 0,
+    "requests": 4,
+    "started": 4
+   },
+   "mute-set": {
+    "by_sound": {
+     "disabled": {
+      "requests": 1,
+      "started": 1
+     },
+     "navigate": {
+      "requests": 20,
+      "started": 14
+     }
+    },
+    "denied": 6,
+    "dropped": 0,
+    "navigate_clicks_per_s": 4.17,
+    "navigate_mean_level_db": 0.0,
+    "navigate_span_s": 3.36,
+    "requests": 21,
+    "started": 15
+   },
+   "muted": {
+    "by_sound": {
+     "back": {
+      "requests": 1,
+      "started": 1
+     },
+     "navigate": {
+      "requests": 6,
+      "started": 6
+     },
+     "screen_transition": {
+      "requests": 1,
+      "started": 1
+     }
+    },
+    "denied": 0,
+    "dropped": 0,
+    "navigate_clicks_per_s": 3.07,
+    "navigate_mean_level_db": 0.0,
+    "navigate_span_s": 1.96,
+    "requests": 8,
+    "started": 8
+   },
+   "refuse": {
+    "by_sound": {
+     "back": {
+      "requests": 1,
+      "started": 1
+     },
+     "disabled": {
+      "requests": 12,
+      "started": 3
+     },
+     "navigate": {
+      "requests": 1,
+      "started": 1
+     },
+     "screen_transition": {
+      "requests": 1,
+      "started": 1
+     }
+    },
+    "denied": 9,
+    "dropped": 0,
+    "requests": 15,
+    "started": 6
+   },
+   "taps": {
+    "by_sound": {
+     "navigate": {
+      "requests": 8,
+      "started": 8
+     }
+    },
+    "denied": 0,
+    "dropped": 0,
+    "navigate_clicks_per_s": 2.87,
+    "navigate_mean_level_db": 0.0,
+    "navigate_span_s": 2.78,
+    "requests": 8,
+    "started": 8
+   }
+  },
+  "on1": {
+   "back": {
+    "by_sound": {
+     "back": {
+      "requests": 1,
+      "started": 1
+     },
+     "confirm": {
+      "requests": 2,
+      "started": 2
+     },
+     "navigate": {
+      "requests": 3,
+      "started": 3
+     },
+     "screen_transition": {
+      "requests": 3,
+      "started": 3
+     }
+    },
+    "denied": 0,
+    "dropped": 0,
+    "requests": 9,
+    "started": 9
+   },
+   "hold": {
+    "by_sound": {
+     "navigate": {
+      "requests": 36,
+      "started": 12
+     }
+    },
+    "denied": 0,
+    "dropped": 24,
+    "navigate_clicks_per_s": 3.02,
+    "navigate_mean_level_db": -3.7,
+    "navigate_span_s": 3.98,
+    "requests": 36,
+    "started": 12
+   },
+   "mash": {
+    "by_sound": {
+     "back": {
+      "requests": 1,
+      "started": 1
+     },
+     "confirm": {
+      "requests": 1,
+      "started": 0
+     },
+     "screen_transition": {
+      "requests": 2,
+      "started": 1
+     }
+    },
+    "denied": 2,
+    "dropped": 0,
+    "requests": 4,
+    "started": 2
+   },
+   "mash-end": {
+    "by_sound": {
+     "confirm": {
+      "requests": 2,
+      "started": 2
+     },
+     "navigate": {
+      "requests": 4,
+      "started": 4
+     },
+     "screen_transition": {
+      "requests": 2,
+      "started": 2
+     }
+    },
+    "denied": 0,
+    "dropped": 0,
+    "requests": 8,
+    "started": 8
+   },
+   "mute": {
+    "by_sound": {
+     "navigate": {
+      "requests": 4,
+      "started": 4
+     }
+    },
+    "denied": 0,
+    "dropped": 0,
+    "requests": 4,
+    "started": 4
+   },
+   "mute-set": {
+    "by_sound": {
+     "disabled": {
+      "requests": 1,
+      "started": 0
+     },
+     "navigate": {
+      "requests": 20,
+      "started": 13
+     }
+    },
+    "denied": 6,
+    "dropped": 2,
+    "navigate_clicks_per_s": 3.91,
+    "navigate_mean_level_db": 0.0,
+    "navigate_span_s": 3.32,
+    "requests": 21,
+    "started": 13
+   },
+   "muted": {
+    "by_sound": {
+     "back": {
+      "requests": 1,
+      "started": 0
+     },
+     "navigate": {
+      "requests": 6,
+      "started": 0
+     },
+     "screen_transition": {
+      "requests": 1,
+      "started": 0
+     }
+    },
+    "denied": 0,
+    "dropped": 8,
+    "requests": 8,
+    "started": 0
+   },
+   "refuse": {
+    "by_sound": {
+     "back": {
+      "requests": 1,
+      "started": 1
+     },
+     "disabled": {
+      "requests": 12,
+      "started": 2
+     },
+     "navigate": {
+      "requests": 1,
+      "started": 1
+     },
+     "screen_transition": {
+      "requests": 1,
+      "started": 1
+     }
+    },
+    "denied": 0,
+    "dropped": 10,
+    "requests": 15,
+    "started": 5
+   },
+   "taps": {
+    "by_sound": {
+     "navigate": {
+      "requests": 8,
+      "started": 8
+     }
+    },
+    "denied": 0,
+    "dropped": 0,
+    "navigate_clicks_per_s": 2.81,
+    "navigate_mean_level_db": 0.0,
+    "navigate_span_s": 2.85,
+    "requests": 8,
+    "started": 8
+   }
+  },
+  "on2": {
+   "back": {
+    "by_sound": {
+     "back": {
+      "requests": 1,
+      "started": 1
+     },
+     "confirm": {
+      "requests": 2,
+      "started": 2
+     },
+     "navigate": {
+      "requests": 5,
+      "started": 5
+     },
+     "screen_transition": {
+      "requests": 3,
+      "started": 3
+     }
+    },
+    "denied": 0,
+    "dropped": 0,
+    "requests": 11,
+    "started": 11
+   },
+   "hold": {
+    "by_sound": {
+     "navigate": {
+      "requests": 34,
+      "started": 12
+     }
+    },
+    "denied": 0,
+    "dropped": 22,
+    "navigate_clicks_per_s": 2.99,
+    "navigate_mean_level_db": -3.7,
+    "navigate_span_s": 4.01,
+    "requests": 34,
+    "started": 12
+   },
+   "mash": {
+    "by_sound": {
+     "back": {
+      "requests": 1,
+      "started": 1
+     },
+     "confirm": {
+      "requests": 1,
+      "started": 0
+     },
+     "screen_transition": {
+      "requests": 2,
+      "started": 1
+     }
+    },
+    "denied": 2,
+    "dropped": 0,
+    "requests": 4,
+    "started": 2
+   },
+   "mash-end": {
+    "by_sound": {
+     "confirm": {
+      "requests": 2,
+      "started": 2
+     },
+     "navigate": {
+      "requests": 4,
+      "started": 4
+     },
+     "screen_transition": {
+      "requests": 2,
+      "started": 2
+     }
+    },
+    "denied": 0,
+    "dropped": 0,
+    "requests": 8,
+    "started": 8
+   },
+   "mute": {
+    "by_sound": {
+     "navigate": {
+      "requests": 4,
+      "started": 4
+     }
+    },
+    "denied": 0,
+    "dropped": 0,
+    "requests": 4,
+    "started": 4
+   },
+   "mute-set": {
+    "by_sound": {
+     "disabled": {
+      "requests": 1,
+      "started": 0
+     },
+     "navigate": {
+      "requests": 20,
+      "started": 12
+     }
+    },
+    "denied": 7,
+    "dropped": 2,
+    "navigate_clicks_per_s": 3.68,
+    "navigate_mean_level_db": 0.0,
+    "navigate_span_s": 3.26,
+    "requests": 21,
+    "started": 12
+   },
+   "muted": {
+    "by_sound": {
+     "back": {
+      "requests": 1,
+      "started": 0
+     },
+     "navigate": {
+      "requests": 6,
+      "started": 0
+     },
+     "screen_transition": {
+      "requests": 1,
+      "started": 0
+     }
+    },
+    "denied": 0,
+    "dropped": 8,
+    "requests": 8,
+    "started": 0
+   },
+   "refuse": {
+    "by_sound": {
+     "back": {
+      "requests": 1,
+      "started": 1
+     },
+     "disabled": {
+      "requests": 12,
+      "started": 2
+     },
+     "navigate": {
+      "requests": 1,
+      "started": 1
+     },
+     "screen_transition": {
+      "requests": 1,
+      "started": 1
+     }
+    },
+    "denied": 0,
+    "dropped": 10,
+    "requests": 15,
+    "started": 5
+   },
+   "taps": {
+    "by_sound": {
+     "navigate": {
+      "requests": 8,
+      "started": 8
+     }
+    },
+    "denied": 0,
+    "dropped": 0,
+    "navigate_clicks_per_s": 2.86,
+    "navigate_mean_level_db": 0.0,
+    "navigate_span_s": 2.79,
+    "requests": 8,
+    "started": 8
+   }
+  }
+ },
+ "hooks": [
+  {
+   "file": "game/app/audio_startup.lua",
+   "how": "direct component",
+   "line": 11,
+   "sound": "#pulse"
+  },
+  {
+   "file": "game/app/audio_startup.lua",
+   "how": "direct component",
+   "line": 22,
+   "sound": "#pulse"
+  },
+  {
+   "file": "game/app/flow.lua",
+   "how": "service",
+   "line": 23,
+   "sound": "screen_transition"
+  },
+  {
+   "file": "game/app/flow.lua",
+   "how": "service",
+   "line": 151,
+   "sound": "disabled"
+  },
+  {
+   "file": "game/app/flow.lua",
+   "how": "direct component",
+   "line": 196,
+   "sound": "#pulse"
+  },
+  {
+   "file": "game/app/pause_flow.lua",
+   "how": "service",
+   "line": 28,
+   "sound": "navigate"
+  },
+  {
+   "file": "game/app/pause_flow.lua",
+   "how": "direct component",
+   "line": 29,
+   "sound": "#pulse"
+  },
+  {
+   "file": "game/app/pause_flow.lua",
+   "how": "direct component",
+   "line": 30,
+   "sound": "#cue"
+  },
+  {
+   "file": "game/app/results_nav.lua",
+   "how": "service",
+   "line": 42,
+   "sound": "disabled"
+  },
+  {
+   "file": "game/core/rewind/audio.lua",
+   "how": "service",
+   "line": 24,
+   "sound": "screen_transition"
+  },
+  {
+   "file": "game/main/rewind.lua",
+   "how": "service",
+   "line": 15,
+   "sound": "screen_transition"
+  },
+  {
+   "file": "game/ui/championship/audio.lua",
+   "how": "service (id from a table)",
+   "line": 7,
+   "sound": "?"
+  },
+  {
+   "file": "game/ui/championship/ceremony.lua",
+   "how": "UI facade",
+   "line": 143,
+   "sound": "championship_victory"
+  },
+  {
+   "file": "game/ui/championship/ceremony.lua",
+   "how": "service",
+   "line": 144,
+   "sound": "crowd_podium_cheer"
+  },
+  {
+   "file": "game/ui/championship/ceremony.lua",
+   "how": "UI facade",
+   "line": 146,
+   "sound": "trophy_unlocked"
+  },
+  {
+   "file": "game/ui/championship/finish.lua",
+   "how": "service",
+   "line": 162,
+   "sound": "crowd_podium_cheer"
+  },
+  {
+   "file": "game/ui/common/audio.lua",
+   "how": "service (id from a table)",
+   "line": 23,
+   "sound": "?"
+  },
+  {
+   "file": "game/ui/common/setup/flow.lua",
+   "how": "command table",
+   "line": 49,
+   "sound": "?"
+  },
+  {
+   "file": "game/ui/common/view.lua",
+   "how": "command table",
+   "line": 223,
+   "sound": "?"
+  },
+  {
+   "file": "game/ui/coop/select.lua",
+   "how": "UI facade",
+   "line": 108,
+   "sound": "disabled"
+  },
+  {
+   "file": "game/ui/credits/screen.lua",
+   "how": "shell focus observer",
+   "line": 114,
+   "sound": "navigate"
+  },
+  {
+   "file": "game/ui/credits/screen.lua",
+   "how": "UI facade",
+   "line": 118,
+   "sound": "back"
+  },
+  {
+   "file": "game/ui/credits/screen.lua",
+   "how": "shell focus observer",
+   "line": 135,
+   "sound": "navigate"
+  },
+  {
+   "file": "game/ui/credits/screen.lua",
+   "how": "shell focus observer",
+   "line": 141,
+   "sound": "navigate"
+  },
+  {
+   "file": "game/ui/credits/screen.lua",
+   "how": "shell focus observer",
+   "line": 154,
+   "sound": "navigate"
+  },
+  {
+   "file": "game/ui/credits/screen.lua",
+   "how": "shell focus observer",
+   "line": 157,
+   "sound": "navigate"
+  },
+  {
+   "file": "game/ui/credits/screen.lua",
+   "how": "shell focus observer",
+   "line": 158,
+   "sound": "navigate"
+  },
+  {
+   "file": "game/ui/main_menu/screen.lua",
+   "how": "service",
+   "line": 62,
+   "sound": "disabled"
+  },
+  {
+   "file": "game/ui/main_menu/screen.lua",
+   "how": "UI facade",
+   "line": 92,
+   "sound": "confirm"
+  },
+  {
+   "file": "game/ui/main_menu/screen.lua",
+   "how": "UI facade",
+   "line": 94,
+   "sound": "back"
+  },
+  {
+   "file": "game/ui/main_menu/screen.lua",
+   "how": "command table",
+   "line": 99,
+   "sound": "?"
+  },
+  {
+   "file": "game/ui/pause/screen.lua",
+   "how": "UI facade",
+   "line": 97,
+   "sound": "back"
+  },
+  {
+   "file": "game/ui/pause/screen.lua",
+   "how": "UI facade",
+   "line": 99,
+   "sound": "confirm"
+  },
+  {
+   "file": "game/ui/pause/screen.lua",
+   "how": "UI facade",
+   "line": 102,
+   "sound": "back"
+  },
+  {
+   "file": "game/ui/reconnect.lua",
+   "how": "UI facade",
+   "line": 45,
+   "sound": "back"
+  },
+  {
+   "file": "game/ui/results/cues.lua",
+   "how": "service (id from a table)",
+   "line": 43,
+   "sound": "?"
+  },
+  {
+   "file": "game/ui/rewind/pause.lua",
+   "how": "UI facade",
+   "line": 38,
+   "sound": "back"
+  },
+  {
+   "file": "game/ui/settings/screen.lua",
+   "how": "shell focus observer",
+   "line": 78,
+   "sound": "navigate"
+  },
+  {
+   "file": "game/ui/settings/screen.lua",
+   "how": "UI facade",
+   "line": 104,
+   "sound": "disabled"
+  },
+  {
+   "file": "game/ui/settings/screen.lua",
+   "how": "UI facade",
+   "line": 112,
+   "sound": "disabled"
+  },
+  {
+   "file": "game/ui/settings/screen.lua",
+   "how": "shell focus observer",
+   "line": 124,
+   "sound": "navigate"
+  },
+  {
+   "file": "game/ui/settings/screen.lua",
+   "how": "UI facade",
+   "line": 152,
+   "sound": "disabled"
+  },
+  {
+   "file": "game/ui/settings/screen.lua",
+   "how": "shell focus observer",
+   "line": 168,
+   "sound": "navigate"
+  },
+  {
+   "file": "game/ui/title/screen.lua",
+   "how": "UI facade",
+   "line": 77,
+   "sound": "confirm"
+  },
+  {
+   "file": "game/ui/track_select/screen.lua",
+   "how": "shell focus observer",
+   "line": 82,
+   "sound": "navigate"
+  },
+  {
+   "file": "game/ui/track_select/screen.lua",
+   "how": "shell focus observer",
+   "line": 88,
+   "sound": "navigate"
+  },
+  {
+   "file": "game/ui/track_select/screen.lua",
+   "how": "UI facade",
+   "line": 108,
+   "sound": "disabled"
+  },
+  {
+   "file": "game/ui/shell.gui_script",
+   "how": "shell focus observer",
+   "line": 85,
+   "sound": "navigate"
+  },
+  {
+   "file": "game/ui/shell.gui_script",
+   "how": "shell focus observer",
+   "line": 86,
+   "sound": "navigate"
+  }
+ ],
+ "results_chime": {
+  "after": {
+   "keys": {
+    "denied": 0,
+    "requests": 0,
+    "started": 0
+   },
+   "library": {
+    "denied": 0,
+    "requests": 1,
+    "started": 1
+   },
+   "mouse": {
+    "denied": 0,
+    "requests": 0,
+    "started": 0
+   },
+   "offer": {
+    "denied": 0,
+    "requests": 1,
+    "started": 1
+   },
+   "pad": {
+    "denied": 0,
+    "requests": 0,
+    "started": 0
+   },
+   "pause": {
+    "denied": 0,
+    "requests": 0,
+    "started": 0
+   },
+   "saved-play": {
+    "denied": 0,
+    "requests": 1,
+    "started": 1
+   }
+  },
+  "before": {
+   "keys": {
+    "denied": 0,
+    "requests": 0,
+    "started": 0
+   },
+   "library": {
+    "denied": 2,
+    "requests": 2,
+    "started": 0
+   },
+   "mouse": {
+    "denied": 0,
+    "requests": 0,
+    "started": 0
+   },
+   "offer": {
+    "denied": 1,
+    "requests": 1,
+    "started": 0
+   },
+   "pad": {
+    "denied": 0,
+    "requests": 0,
+    "started": 0
+   },
+   "pause": {
+    "denied": 0,
+    "requests": 0,
+    "started": 0
+   },
+   "saved-play": {
+    "denied": 1,
+    "requests": 1,
+    "started": 0
+   }
+  }
+ },
+ "rewind_timeline": {
+  "keys": [
+   {
+    "state": "REWIND_OFFER"
+   },
+   {
+    "send": "rewind_watch"
+   },
+   {
+    "result": "started",
+    "screen": "REWIND_OFFER",
+    "sound": "confirm",
+    "why": "as asked"
+   },
+   {
+    "result": "started",
+    "screen": "REWIND_OFFER",
+    "sound": "screen_transition",
+    "why": "swish"
+   },
+   {
+    "state": "REWIND_PLAY"
+   },
+   {
+    "result": "dropped",
+    "screen": "REWIND_PLAY",
+    "sound": "screen_transition",
+    "why": "swish repeated"
+   },
+   {
+    "result": "dropped",
+    "screen": "REWIND_PLAY",
+    "sound": "screen_transition",
+    "why": "swish repeated"
+   },
+   {
+    "send": "rewind_next"
+   },
+   {
+    "result": "started",
+    "screen": "REWIND_PLAY",
+    "sound": "confirm",
+    "why": "as asked"
+   },
+   {
+    "result": "started",
+    "screen": "REWIND_PLAY",
+    "sound": "screen_transition",
+    "why": "swish"
+   },
+   {
+    "result": "started",
+    "screen": "REWIND_PLAY",
+    "sound": "navigate",
+    "why": "tap"
+   },
+   {
+    "result": "started",
+    "screen": "REWIND_PLAY",
+    "sound": "navigate",
+    "why": "tap"
+   },
+   {
+    "result": "started",
+    "screen": "REWIND_PLAY",
+    "sound": "navigate",
+    "why": "tap"
+   },
+   {
+    "result": "started",
+    "screen": "REWIND_PLAY",
+    "sound": "navigate",
+    "why": "tap"
+   },
+   {
+    "result": "started",
+    "screen": "REWIND_PLAY",
+    "sound": "screen_transition",
+    "why": "swish"
+   },
+   {
+    "state": "PAUSE"
+   },
+   {
+    "result": "started",
+    "screen": "PAUSE",
+    "sound": "back",
+    "why": "as asked"
+   },
+   {
+    "send": "resume"
+   },
+   {
+    "result": "started",
+    "screen": "PAUSE",
+    "sound": "screen_transition",
+    "why": "swish"
+   },
+   {
+    "state": "REWIND_PLAY"
+   },
+   {
+    "send": "rewind_next"
+   },
+   {
+    "result": "started",
+    "screen": "REWIND_PLAY",
+    "sound": "confirm",
+    "why": "as asked"
+   },
+   {
+    "result": "started",
+    "screen": "REWIND_PLAY",
+    "sound": "screen_transition",
+    "why": "swish"
+   },
+   {
+    "send": "rewind_next"
+   },
+   {
+    "result": "started",
+    "screen": "REWIND_PLAY",
+    "sound": "confirm",
+    "why": "as asked"
+   },
+   {
+    "result": "started",
+    "screen": "REWIND_PLAY",
+    "sound": "screen_transition",
+    "why": "swish"
+   },
+   {
+    "send": "rewind_next"
+   },
+   {
+    "result": "started",
+    "screen": "REWIND_PLAY",
+    "sound": "confirm",
+    "why": "as asked"
+   },
+   {
+    "result": "started",
+    "screen": "REWIND_PLAY",
+    "sound": "screen_transition",
+    "why": "swish"
+   },
+   {
+    "send": "rewind_next"
+   },
+   {
+    "result": "started",
+    "screen": "REWIND_PLAY",
+    "sound": "confirm",
+    "why": "as asked"
+   },
+   {
+    "result": "started",
+    "screen": "REWIND_PLAY",
+    "sound": "screen_transition",
+    "why": "swish"
+   },
+   {
+    "state": "REWIND_SAVE"
+   },
+   {
+    "send": "rewind_discard"
+   },
+   {
+    "result": "started",
+    "screen": "REWIND_SAVE",
+    "sound": "confirm",
+    "why": "as asked"
+   },
+   {
+    "result": "started",
+    "screen": "REWIND_SAVE",
+    "sound": "screen_transition",
+    "why": "swish"
+   },
+   {
+    "state": "RESULTS"
+   },
+   {
+    "result": "dropped",
+    "screen": "RESULTS",
+    "sound": "screen_transition",
+    "why": "swish repeated"
+   }
+  ],
+  "library": [
+   {
+    "state": "REWIND_OFFER"
+   },
+   {
+    "send": "rewind_watch"
+   },
+   {
+    "result": "started",
+    "screen": "REWIND_OFFER",
+    "sound": "confirm",
+    "why": "as asked"
+   },
+   {
+    "result": "started",
+    "screen": "REWIND_OFFER",
+    "sound": "screen_transition",
+    "why": "swish"
+   },
+   {
+    "state": "REWIND_PLAY"
+   },
+   {
+    "result": "dropped",
+    "screen": "REWIND_PLAY",
+    "sound": "screen_transition",
+    "why": "swish repeated"
+   },
+   {
+    "result": "dropped",
+    "screen": "REWIND_PLAY",
+    "sound": "screen_transition",
+    "why": "swish repeated"
+   },
+   {
+    "send": "rewind_skip"
+   },
+   {
+    "result": "started",
+    "screen": "REWIND_PLAY",
+    "sound": "confirm",
+    "why": "as asked"
+   },
+   {
+    "result": "started",
+    "screen": "REWIND_PLAY",
+    "sound": "screen_transition",
+    "why": "swish"
+   },
+   {
+    "state": "REWIND_SAVE"
+   },
+   {
+    "result": "started",
+    "screen": "REWIND_SAVE",
+    "sound": "navigate",
+    "why": "tap"
+   },
+   {
+    "send": "rewind_save"
+   },
+   {
+    "result": "started",
+    "screen": "REWIND_SAVE",
+    "sound": "confirm",
+    "why": "as asked"
+   },
+   {
+    "result": "started",
+    "screen": "REWIND_SAVE",
+    "sound": "screen_transition",
+    "why": "swish"
+   },
+   {
+    "state": "RESULTS"
+   },
+   {
+    "result": "started",
+    "screen": "RESULTS",
+    "sound": "challenge_complete",
+    "why": "as asked"
+   },
+   {
+    "result": "started",
+    "screen": "RESULTS",
+    "sound": "crowd_podium_cheer",
+    "why": "as asked"
+   },
+   {
+    "result": "started",
+    "screen": "RESULTS",
+    "sound": "navigate",
+    "why": "tap"
+   },
+   {
+    "send": "rewind_library"
+   },
+   {
+    "result": "started",
+    "screen": "RESULTS",
+    "sound": "confirm",
+    "why": "as asked"
+   },
+   {
+    "result": "started",
+    "screen": "RESULTS",
+    "sound": "screen_transition",
+    "why": "swish"
+   },
+   {
+    "state": "REWIND_LIBRARY"
+   },
+   {
+    "result": "started",
+    "screen": "REWIND_LIBRARY",
+    "sound": "navigate",
+    "why": "tap"
+   },
+   {
+    "result": "started",
+    "screen": "REWIND_LIBRARY",
+    "sound": "navigate",
+    "why": "tap"
+   },
+   {
+    "result": "started",
+    "screen": "REWIND_LIBRARY",
+    "sound": "navigate",
+    "why": "tap"
+   },
+   {
+    "result": "started",
+    "screen": "REWIND_LIBRARY",
+    "sound": "navigate",
+    "why": "tap"
+   },
+   {
+    "send": "rewind_delete_1"
+   },
+   {
+    "result": "started",
+    "screen": "REWIND_LIBRARY",
+    "sound": "confirm",
+    "why": "as asked"
+   },
+   {
+    "send": "rewind_back"
+   },
+   {
+    "result": "started",
+    "screen": "REWIND_LIBRARY",
+    "sound": "back",
+    "why": "as asked"
+   },
+   {
+    "result": "started",
+    "screen": "REWIND_LIBRARY",
+    "sound": "screen_transition",
+    "why": "swish"
+   },
+   {
+    "state": "RESULTS"
+   }
+  ],
+  "pad": [
+   {
+    "state": "REWIND_OFFER"
+   },
+   {
+    "send": "rewind_watch"
+   },
+   {
+    "result": "started",
+    "screen": "REWIND_OFFER",
+    "sound": "confirm",
+    "why": "as asked"
+   },
+   {
+    "result": "started",
+    "screen": "REWIND_OFFER",
+    "sound": "screen_transition",
+    "why": "swish"
+   },
+   {
+    "state": "REWIND_PLAY"
+   },
+   {
+    "result": "dropped",
+    "screen": "REWIND_PLAY",
+    "sound": "screen_transition",
+    "why": "swish repeated"
+   },
+   {
+    "result": "dropped",
+    "screen": "REWIND_PLAY",
+    "sound": "screen_transition",
+    "why": "swish repeated"
+   },
+   {
+    "send": "rewind_next"
+   },
+   {
+    "result": "started",
+    "screen": "REWIND_PLAY",
+    "sound": "confirm",
+    "why": "as asked"
+   },
+   {
+    "result": "started",
+    "screen": "REWIND_PLAY",
+    "sound": "screen_transition",
+    "why": "swish"
+   },
+   {
+    "result": "started",
+    "screen": "REWIND_PLAY",
+    "sound": "navigate",
+    "why": "tap"
+   },
+   {
+    "result": "started",
+    "screen": "REWIND_PLAY",
+    "sound": "navigate",
+    "why": "tap"
+   },
+   {
+    "result": "started",
+    "screen": "REWIND_PLAY",
+    "sound": "screen_transition",
+    "why": "swish"
+   },
+   {
+    "state": "PAUSE"
+   },
+   {
+    "result": "started",
+    "screen": "PAUSE",
+    "sound": "back",
+    "why": "as asked"
+   },
+   {
+    "send": "resume"
+   },
+   {
+    "result": "started",
+    "screen": "PAUSE",
+    "sound": "screen_transition",
+    "why": "swish"
+   },
+   {
+    "state": "REWIND_PLAY"
+   },
+   {
+    "send": "rewind_skip"
+   },
+   {
+    "result": "started",
+    "screen": "REWIND_PLAY",
+    "sound": "confirm",
+    "why": "as asked"
+   },
+   {
+    "result": "started",
+    "screen": "REWIND_PLAY",
+    "sound": "screen_transition",
+    "why": "swish"
+   },
+   {
+    "state": "REWIND_SAVE"
+   },
+   {
+    "send": "rewind_discard"
+   },
+   {
+    "result": "started",
+    "screen": "REWIND_SAVE",
+    "sound": "confirm",
+    "why": "as asked"
+   },
+   {
+    "result": "started",
+    "screen": "REWIND_SAVE",
+    "sound": "screen_transition",
+    "why": "swish"
+   },
+   {
+    "state": "RESULTS"
+   },
+   {
+    "result": "dropped",
+    "screen": "RESULTS",
+    "sound": "screen_transition",
+    "why": "swish repeated"
+   }
+  ],
+  "pause": [
+   {
+    "state": "REWIND_OFFER"
+   },
+   {
+    "send": "rewind_watch"
+   },
+   {
+    "result": "started",
+    "screen": "REWIND_OFFER",
+    "sound": "confirm",
+    "why": "as asked"
+   },
+   {
+    "result": "started",
+    "screen": "REWIND_OFFER",
+    "sound": "screen_transition",
+    "why": "swish"
+   },
+   {
+    "state": "REWIND_PLAY"
+   },
+   {
+    "result": "dropped",
+    "screen": "REWIND_PLAY",
+    "sound": "screen_transition",
+    "why": "swish repeated"
+   },
+   {
+    "result": "dropped",
+    "screen": "REWIND_PLAY",
+    "sound": "screen_transition",
+    "why": "swish repeated"
+   },
+   {
+    "result": "started",
+    "screen": "REWIND_PLAY",
+    "sound": "screen_transition",
+    "why": "swish"
+   },
+   {
+    "state": "PAUSE"
+   },
+   {
+    "result": "started",
+    "screen": "PAUSE",
+    "sound": "navigate",
+    "why": "tap"
+   },
+   {
+    "send": "pause_settings"
+   },
+   {
+    "result": "started",
+    "screen": "PAUSE",
+    "sound": "confirm",
+    "why": "as asked"
+   },
+   {
+    "result": "started",
+    "screen": "PAUSE",
+    "sound": "screen_transition",
+    "why": "swish"
+   },
+   {
+    "state": "SETTINGS"
+   },
+   {
+    "result": "started",
+    "screen": "SETTINGS",
+    "sound": "back",
+    "why": "as asked"
+   },
+   {
+    "send": "settings_back"
+   },
+   {
+    "result": "started",
+    "screen": "SETTINGS",
+    "sound": "screen_transition",
+    "why": "swish"
+   },
+   {
+    "state": "PAUSE"
+   },
+   {
+    "result": "started",
+    "screen": "PAUSE",
+    "sound": "back",
+    "why": "as asked"
+   },
+   {
+    "send": "resume"
+   },
+   {
+    "result": "started",
+    "screen": "PAUSE",
+    "sound": "screen_transition",
+    "why": "swish"
+   },
+   {
+    "state": "REWIND_PLAY"
+   },
+   {
+    "result": "started",
+    "screen": "REWIND_PLAY",
+    "sound": "screen_transition",
+    "why": "swish"
+   },
+   {
+    "state": "PAUSE"
+   },
+   {
+    "result": "started",
+    "screen": "PAUSE",
+    "sound": "navigate",
+    "why": "tap"
+   },
+   {
+    "result": "started",
+    "screen": "PAUSE",
+    "sound": "navigate",
+    "why": "tap"
+   },
+   {
+    "send": "rewind_skip"
+   },
+   {
+    "result": "started",
+    "screen": "PAUSE",
+    "sound": "confirm",
+    "why": "as asked"
+   },
+   {
+    "result": "started",
+    "screen": "PAUSE",
+    "sound": "screen_transition",
+    "why": "swish"
+   },
+   {
+    "state": "REWIND_SAVE"
+   },
+   {
+    "send": "rewind_discard"
+   },
+   {
+    "result": "started",
+    "screen": "REWIND_SAVE",
+    "sound": "confirm",
+    "why": "as asked"
+   },
+   {
+    "result": "started",
+    "screen": "REWIND_SAVE",
+    "sound": "screen_transition",
+    "why": "swish"
+   },
+   {
+    "state": "RESULTS"
+   },
+   {
+    "result": "dropped",
+    "screen": "RESULTS",
+    "sound": "screen_transition",
+    "why": "swish repeated"
+   }
+  ],
+  "saved-play": [
+   {
+    "state": "REWIND_OFFER"
+   },
+   {
+    "send": "rewind_watch"
+   },
+   {
+    "result": "started",
+    "screen": "REWIND_OFFER",
+    "sound": "confirm",
+    "why": "as asked"
+   },
+   {
+    "result": "started",
+    "screen": "REWIND_OFFER",
+    "sound": "screen_transition",
+    "why": "swish"
+   },
+   {
+    "state": "REWIND_PLAY"
+   },
+   {
+    "result": "dropped",
+    "screen": "REWIND_PLAY",
+    "sound": "screen_transition",
+    "why": "swish repeated"
+   },
+   {
+    "result": "dropped",
+    "screen": "REWIND_PLAY",
+    "sound": "screen_transition",
+    "why": "swish repeated"
+   },
+   {
+    "send": "rewind_skip"
+   },
+   {
+    "result": "started",
+    "screen": "REWIND_PLAY",
+    "sound": "confirm",
+    "why": "as asked"
+   },
+   {
+    "result": "started",
+    "screen": "REWIND_PLAY",
+    "sound": "screen_transition",
+    "why": "swish"
+   },
+   {
+    "state": "REWIND_SAVE"
+   },
+   {
+    "result": "started",
+    "screen": "REWIND_SAVE",
+    "sound": "navigate",
+    "why": "tap"
+   },
+   {
+    "send": "rewind_save"
+   },
+   {
+    "result": "started",
+    "screen": "REWIND_SAVE",
+    "sound": "confirm",
+    "why": "as asked"
+   },
+   {
+    "result": "started",
+    "screen": "REWIND_SAVE",
+    "sound": "screen_transition",
+    "why": "swish"
+   },
+   {
+    "state": "RESULTS"
+   },
+   {
+    "result": "started",
+    "screen": "RESULTS",
+    "sound": "challenge_complete",
+    "why": "as asked"
+   },
+   {
+    "result": "started",
+    "screen": "RESULTS",
+    "sound": "crowd_podium_cheer",
+    "why": "as asked"
+   },
+   {
+    "result": "started",
+    "screen": "RESULTS",
+    "sound": "navigate",
+    "why": "tap"
+   },
+   {
+    "send": "rewind_library"
+   },
+   {
+    "result": "started",
+    "screen": "RESULTS",
+    "sound": "confirm",
+    "why": "as asked"
+   },
+   {
+    "result": "started",
+    "screen": "RESULTS",
+    "sound": "screen_transition",
+    "why": "swish"
+   },
+   {
+    "state": "REWIND_LIBRARY"
+   },
+   {
+    "send": "rewind_load_1"
+   },
+   {
+    "result": "started",
+    "screen": "REWIND_LIBRARY",
+    "sound": "confirm",
+    "why": "as asked"
+   },
+   {
+    "result": "started",
+    "screen": "REWIND_LIBRARY",
+    "sound": "screen_transition",
+    "why": "swish"
+   },
+   {
+    "state": "RACE_LOADING"
+   },
+   {
+    "result": "started",
+    "screen": "RACE_LOADING",
+    "sound": "screen_transition",
+    "why": "swish"
+   },
+   {
+    "state": "REWIND_PLAY"
+   },
+   {
+    "result": "dropped",
+    "screen": "REWIND_PLAY",
+    "sound": "screen_transition",
+    "why": "swish repeated"
+   },
+   {
+    "result": "dropped",
+    "screen": "REWIND_PLAY",
+    "sound": "screen_transition",
+    "why": "swish repeated"
+   },
+   {
+    "send": "rewind_next"
+   },
+   {
+    "result": "started",
+    "screen": "REWIND_PLAY",
+    "sound": "confirm",
+    "why": "as asked"
+   },
+   {
+    "result": "started",
+    "screen": "REWIND_PLAY",
+    "sound": "screen_transition",
+    "why": "swish"
+   },
+   {
+    "result": "started",
+    "screen": "REWIND_PLAY",
+    "sound": "screen_transition",
+    "why": "swish"
+   },
+   {
+    "state": "PAUSE"
+   },
+   {
+    "result": "started",
+    "screen": "PAUSE",
+    "sound": "back",
+    "why": "as asked"
+   },
+   {
+    "send": "resume"
+   },
+   {
+    "result": "started",
+    "screen": "PAUSE",
+    "sound": "screen_transition",
+    "why": "swish"
+   },
+   {
+    "state": "REWIND_PLAY"
+   },
+   {
+    "send": "rewind_skip"
+   },
+   {
+    "result": "started",
+    "screen": "REWIND_PLAY",
+    "sound": "confirm",
+    "why": "as asked"
+   },
+   {
+    "result": "started",
+    "screen": "REWIND_PLAY",
+    "sound": "screen_transition",
+    "why": "swish"
+   },
+   {
+    "state": "TRACK_SELECT"
+   }
+  ]
+ },
+ "runs": {
+  "driver_off": {
+   "bursts": [
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 1,
+     "screen": "MAIN_MENU",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 1,
+     "screen": "CHAMPIONSHIP_SETUP",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 1,
+     "screen": "CHAMPIONSHIP_SETUP",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 1,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 2,
+     "screen": "CHAMPIONSHIP_SETUP",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 1,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 2,
+     "screen": "CHAMPIONSHIP_SETUP",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 1,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 2,
+     "screen": "CHAMPIONSHIP_SETUP",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 1,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 2,
+     "screen": "CHAMPIONSHIP_SETUP",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 1,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 2,
+     "screen": "CHAMPIONSHIP_SETUP",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 1,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 2,
+     "screen": "CHAMPIONSHIP_SETUP",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 1,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 2,
+     "screen": "CHAMPIONSHIP_SETUP",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 1,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 2,
+     "screen": "CHAMPIONSHIP_SETUP",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 1,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 2,
+     "screen": "CHAMPIONSHIP_SETUP",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 1,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 2,
+     "screen": "CHAMPIONSHIP_SETUP",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 1,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 2,
+     "screen": "CHAMPIONSHIP_SETUP",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 1,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 2,
+     "screen": "CHAMPIONSHIP_SETUP",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 1,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 2,
+     "screen": "CHAMPIONSHIP_SETUP",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 1,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 2,
+     "screen": "CHAMPIONSHIP_SETUP",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 1,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 2,
+     "screen": "CHAMPIONSHIP_SETUP",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 1,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 2,
+     "screen": "CHAMPIONSHIP_SETUP",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 1,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 2,
+     "screen": "CHAMPIONSHIP_SETUP",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 1,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 2,
+     "screen": "CHAMPIONSHIP_SETUP",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 1,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 2,
+     "screen": "CHAMPIONSHIP_SETUP",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 1,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 2,
+     "screen": "CHAMPIONSHIP_SETUP",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 1,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 2,
+     "screen": "CHAMPIONSHIP_SETUP",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 1,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 2,
+     "screen": "CHAMPIONSHIP_SETUP",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 1,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 2,
+     "screen": "CHAMPIONSHIP_SETUP",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 1,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 2,
+     "screen": "CHAMPIONSHIP_SETUP",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 1,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 2,
+     "screen": "CHAMPIONSHIP_SETUP",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": 4.86,
+     "denied": 15,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 20,
+     "screen": "CHAMPIONSHIP_SETUP",
+     "seconds": 1.03,
+     "started": 5
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 1,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 2,
+     "screen": "CHAMPIONSHIP_SETUP",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 1,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 2,
+     "screen": "CHAMPIONSHIP_SETUP",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 1,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 2,
+     "screen": "CHAMPIONSHIP_SETUP",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 1,
+     "screen": "CHAMPIONSHIP_SETUP",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 1,
+     "screen": "CHAMPIONSHIP_SETUP",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 1,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 2,
+     "screen": "CHAMPIONSHIP_SETUP",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 1,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 2,
+     "screen": "CHAMPIONSHIP_SETUP",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 1,
+     "screen": "CHAMPIONSHIP_SETUP",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 1,
+     "screen": "CHAMPIONSHIP_SETUP",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 1,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 2,
+     "screen": "CHAMPIONSHIP_SETUP",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 1,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 2,
+     "screen": "CHAMPIONSHIP_SETUP",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 1,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 2,
+     "screen": "CHAMPIONSHIP_SETUP",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 1,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 2,
+     "screen": "CHAMPIONSHIP_SETUP",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 1,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 2,
+     "screen": "CHAMPIONSHIP_SETUP",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 1,
+     "screen": "CHAMPIONSHIP_SETUP",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 1,
+     "screen": "CHAMPIONSHIP_SETUP",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 1,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 2,
+     "screen": "CHAMPIONSHIP_SETUP",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 1,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 2,
+     "screen": "CHAMPIONSHIP_SETUP",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 1,
+     "screen": "CHAMPIONSHIP_SETUP",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 1,
+     "screen": "CHAMPIONSHIP_SETUP",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 1,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 2,
+     "screen": "CHAMPIONSHIP_SETUP",
+     "seconds": 0.0,
+     "started": 1
+    }
+   ],
+   "events": 127,
+   "inventory": {
+    "BOOT": {
+     "screen_transition": {
+      "requests": 1,
+      "started": 1
+     }
+    },
+    "CHAMPIONSHIP_SETUP": {
+     "back": {
+      "requests": 4,
+      "started": 4
+     },
+     "confirm": {
+      "requests": 7,
+      "started": 7
+     },
+     "navigate": {
+      "denied": 53,
+      "requests": 106,
+      "started": 53
+     },
+     "screen_transition": {
+      "requests": 1,
+      "started": 1
+     }
+    },
+    "INTRO": {
+     "confirm": {
+      "requests": 1,
+      "started": 1
+     },
+     "screen_transition": {
+      "denied": 1,
+      "requests": 1
+     }
+    },
+    "MAIN_MENU": {
+     "confirm": {
+      "requests": 1,
+      "started": 1
+     },
+     "navigate": {
+      "requests": 1,
+      "started": 1
+     },
+     "screen_transition": {
+      "requests": 1,
+      "started": 1
+     }
+    },
+    "RACE_LOADING": {
+     "screen_transition": {
+      "requests": 1,
+      "started": 1
+     }
+    },
+    "TITLE": {
+     "confirm": {
+      "requests": 1,
+      "started": 1
+     },
+     "screen_transition": {
+      "requests": 1,
+      "started": 1
+     }
+    }
+   }
+  },
+  "driver_on": {
+   "bursts": [
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 1,
+     "screen": "MAIN_MENU",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 1,
+     "screen": "CHAMPIONSHIP_SETUP",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 1,
+     "screen": "CHAMPIONSHIP_SETUP",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 1,
+     "mean_level_db": 0.0,
+     "requests": 2,
+     "screen": "CHAMPIONSHIP_SETUP",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 1,
+     "mean_level_db": 0.0,
+     "requests": 2,
+     "screen": "CHAMPIONSHIP_SETUP",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 1,
+     "mean_level_db": 0.0,
+     "requests": 2,
+     "screen": "CHAMPIONSHIP_SETUP",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 1,
+     "mean_level_db": 0.0,
+     "requests": 2,
+     "screen": "CHAMPIONSHIP_SETUP",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 1,
+     "mean_level_db": 0.0,
+     "requests": 2,
+     "screen": "CHAMPIONSHIP_SETUP",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 1,
+     "mean_level_db": 0.0,
+     "requests": 2,
+     "screen": "CHAMPIONSHIP_SETUP",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 1,
+     "mean_level_db": 0.0,
+     "requests": 2,
+     "screen": "CHAMPIONSHIP_SETUP",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 1,
+     "mean_level_db": 0.0,
+     "requests": 2,
+     "screen": "CHAMPIONSHIP_SETUP",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 1,
+     "mean_level_db": 0.0,
+     "requests": 2,
+     "screen": "CHAMPIONSHIP_SETUP",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 1,
+     "mean_level_db": 0.0,
+     "requests": 2,
+     "screen": "CHAMPIONSHIP_SETUP",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 1,
+     "mean_level_db": 0.0,
+     "requests": 2,
+     "screen": "CHAMPIONSHIP_SETUP",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 1,
+     "mean_level_db": 0.0,
+     "requests": 2,
+     "screen": "CHAMPIONSHIP_SETUP",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 1,
+     "mean_level_db": 0.0,
+     "requests": 2,
+     "screen": "CHAMPIONSHIP_SETUP",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 1,
+     "mean_level_db": 0.0,
+     "requests": 2,
+     "screen": "CHAMPIONSHIP_SETUP",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 1,
+     "mean_level_db": 0.0,
+     "requests": 2,
+     "screen": "CHAMPIONSHIP_SETUP",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 1,
+     "mean_level_db": 0.0,
+     "requests": 2,
+     "screen": "CHAMPIONSHIP_SETUP",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 1,
+     "mean_level_db": 0.0,
+     "requests": 2,
+     "screen": "CHAMPIONSHIP_SETUP",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 1,
+     "mean_level_db": 0.0,
+     "requests": 2,
+     "screen": "CHAMPIONSHIP_SETUP",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 1,
+     "mean_level_db": 0.0,
+     "requests": 2,
+     "screen": "CHAMPIONSHIP_SETUP",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 1,
+     "mean_level_db": 0.0,
+     "requests": 2,
+     "screen": "CHAMPIONSHIP_SETUP",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 1,
+     "mean_level_db": 0.0,
+     "requests": 2,
+     "screen": "CHAMPIONSHIP_SETUP",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 1,
+     "mean_level_db": 0.0,
+     "requests": 2,
+     "screen": "CHAMPIONSHIP_SETUP",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 1,
+     "mean_level_db": 0.0,
+     "requests": 2,
+     "screen": "CHAMPIONSHIP_SETUP",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 1,
+     "mean_level_db": 0.0,
+     "requests": 2,
+     "screen": "CHAMPIONSHIP_SETUP",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 1,
+     "mean_level_db": 0.0,
+     "requests": 2,
+     "screen": "CHAMPIONSHIP_SETUP",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": 3.93,
+     "denied": 0,
+     "dropped": 16,
+     "mean_level_db": -3.0,
+     "requests": 20,
+     "screen": "CHAMPIONSHIP_SETUP",
+     "seconds": 1.02,
+     "started": 4
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 1,
+     "mean_level_db": 0.0,
+     "requests": 2,
+     "screen": "CHAMPIONSHIP_SETUP",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 1,
+     "mean_level_db": 0.0,
+     "requests": 2,
+     "screen": "CHAMPIONSHIP_SETUP",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 1,
+     "mean_level_db": 0.0,
+     "requests": 2,
+     "screen": "CHAMPIONSHIP_SETUP",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 1,
+     "screen": "CHAMPIONSHIP_SETUP",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 1,
+     "screen": "CHAMPIONSHIP_SETUP",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 1,
+     "mean_level_db": 0.0,
+     "requests": 2,
+     "screen": "CHAMPIONSHIP_SETUP",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 1,
+     "mean_level_db": 0.0,
+     "requests": 2,
+     "screen": "CHAMPIONSHIP_SETUP",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 1,
+     "screen": "CHAMPIONSHIP_SETUP",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 1,
+     "screen": "CHAMPIONSHIP_SETUP",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 1,
+     "mean_level_db": 0.0,
+     "requests": 2,
+     "screen": "CHAMPIONSHIP_SETUP",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 1,
+     "mean_level_db": 0.0,
+     "requests": 2,
+     "screen": "CHAMPIONSHIP_SETUP",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 1,
+     "mean_level_db": 0.0,
+     "requests": 2,
+     "screen": "CHAMPIONSHIP_SETUP",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 1,
+     "mean_level_db": 0.0,
+     "requests": 2,
+     "screen": "CHAMPIONSHIP_SETUP",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 1,
+     "mean_level_db": 0.0,
+     "requests": 2,
+     "screen": "CHAMPIONSHIP_SETUP",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 1,
+     "screen": "CHAMPIONSHIP_SETUP",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 1,
+     "screen": "CHAMPIONSHIP_SETUP",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 1,
+     "mean_level_db": 0.0,
+     "requests": 2,
+     "screen": "CHAMPIONSHIP_SETUP",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 1,
+     "mean_level_db": 0.0,
+     "requests": 2,
+     "screen": "CHAMPIONSHIP_SETUP",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 1,
+     "screen": "CHAMPIONSHIP_SETUP",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 1,
+     "screen": "CHAMPIONSHIP_SETUP",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 1,
+     "mean_level_db": 0.0,
+     "requests": 2,
+     "screen": "CHAMPIONSHIP_SETUP",
+     "seconds": 0.0,
+     "started": 1
+    }
+   ],
+   "events": 127,
+   "inventory": {
+    "BOOT": {
+     "screen_transition": {
+      "requests": 1,
+      "started": 1
+     }
+    },
+    "CHAMPIONSHIP_SETUP": {
+     "back": {
+      "requests": 4,
+      "started": 4
+     },
+     "confirm": {
+      "requests": 7,
+      "started": 7
+     },
+     "navigate": {
+      "dropped": 54,
+      "requests": 106,
+      "started": 52,
+      "why:repeat": 12,
+      "why:same event": 42
+     },
+     "screen_transition": {
+      "requests": 1,
+      "started": 1
+     }
+    },
+    "INTRO": {
+     "confirm": {
+      "requests": 1,
+      "started": 1
+     },
+     "screen_transition": {
+      "dropped": 1,
+      "requests": 1,
+      "why:swish repeated": 1
+     }
+    },
+    "MAIN_MENU": {
+     "confirm": {
+      "requests": 1,
+      "started": 1
+     },
+     "navigate": {
+      "requests": 1,
+      "started": 1
+     },
+     "screen_transition": {
+      "requests": 1,
+      "started": 1
+     }
+    },
+    "RACE_LOADING": {
+     "screen_transition": {
+      "requests": 1,
+      "started": 1
+     }
+    },
+    "TITLE": {
+     "confirm": {
+      "requests": 1,
+      "started": 1
+     },
+     "screen_transition": {
+      "requests": 1,
+      "started": 1
+     }
+    }
+   }
+  },
+  "driver_pad": {
+   "bursts": [
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 1,
+     "screen": "MAIN_MENU",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 1,
+     "screen": "CHAMPIONSHIP_SETUP",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 1,
+     "screen": "CHAMPIONSHIP_SETUP",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 1,
+     "mean_level_db": 0.0,
+     "requests": 2,
+     "screen": "CHAMPIONSHIP_SETUP",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 1,
+     "mean_level_db": 0.0,
+     "requests": 2,
+     "screen": "CHAMPIONSHIP_SETUP",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 1,
+     "mean_level_db": 0.0,
+     "requests": 2,
+     "screen": "CHAMPIONSHIP_SETUP",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 1,
+     "mean_level_db": 0.0,
+     "requests": 2,
+     "screen": "CHAMPIONSHIP_SETUP",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": 3.85,
+     "denied": 0,
+     "dropped": 16,
+     "mean_level_db": -3.0,
+     "requests": 20,
+     "screen": "CHAMPIONSHIP_SETUP",
+     "seconds": 1.04,
+     "started": 4
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 1,
+     "screen": "CHAMPIONSHIP_SETUP",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 1,
+     "screen": "CHAMPIONSHIP_SETUP",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 1,
+     "mean_level_db": 0.0,
+     "requests": 2,
+     "screen": "CHAMPIONSHIP_SETUP",
+     "seconds": 0.0,
+     "started": 1
+    }
+   ],
+   "events": 46,
+   "inventory": {
+    "BOOT": {
+     "screen_transition": {
+      "requests": 1,
+      "started": 1
+     }
+    },
+    "CHAMPIONSHIP_SETUP": {
+     "back": {
+      "requests": 1,
+      "started": 1
+     },
+     "confirm": {
+      "requests": 3,
+      "started": 3
+     },
+     "navigate": {
+      "dropped": 21,
+      "requests": 34,
+      "started": 13,
+      "why:repeat": 12,
+      "why:same event": 9
+     }
+    },
+    "INTRO": {
+     "confirm": {
+      "requests": 1,
+      "started": 1
+     },
+     "screen_transition": {
+      "dropped": 1,
+      "requests": 1,
+      "why:swish repeated": 1
+     }
+    },
+    "MAIN_MENU": {
+     "confirm": {
+      "requests": 1,
+      "started": 1
+     },
+     "navigate": {
+      "requests": 1,
+      "started": 1
+     },
+     "screen_transition": {
+      "requests": 1,
+      "started": 1
+     }
+    },
+    "TITLE": {
+     "confirm": {
+      "requests": 1,
+      "started": 1
+     },
+     "screen_transition": {
+      "requests": 1,
+      "started": 1
+     }
+    }
+   }
+  },
+  "gamepad": {
+   "bursts": [
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 1,
+     "screen": "MAIN_MENU",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 1,
+     "screen": "MAIN_MENU",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 1,
+     "screen": "MAIN_MENU",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 1,
+     "screen": "MAIN_MENU",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 1,
+     "screen": "TRACK_SELECT",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 1,
+     "screen": "TRACK_SELECT",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 1,
+     "screen": "TRACK_SELECT",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 1,
+     "screen": "PAUSE",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 1,
+     "screen": "PAUSE",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 1,
+     "screen": "PAUSE",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 1,
+     "screen": "PAUSE",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 1,
+     "dropped": 0,
+     "mean_level_db": null,
+     "requests": 1,
+     "screen": "PAUSE",
+     "seconds": 0.0,
+     "started": 0
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 1,
+     "screen": "PAUSE",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 1,
+     "screen": "PAUSE",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 1,
+     "screen": "SETTINGS",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 1,
+     "screen": "SETTINGS",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 1,
+     "screen": "PAUSE",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 1,
+     "screen": "PAUSE",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 1,
+     "screen": "PAUSE",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 1,
+     "screen": "PAUSE",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 1,
+     "screen": "PAUSE",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 1,
+     "dropped": 0,
+     "mean_level_db": null,
+     "requests": 1,
+     "screen": "MAIN_MENU",
+     "seconds": 0.0,
+     "started": 0
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 1,
+     "screen": "MAIN_MENU",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 1,
+     "screen": "MAIN_MENU",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 1,
+     "screen": "MAIN_MENU",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 1,
+     "screen": "MAIN_MENU",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 1,
+     "dropped": 0,
+     "mean_level_db": null,
+     "requests": 1,
+     "screen": "CREDITS",
+     "seconds": 0.0,
+     "started": 0
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 1,
+     "screen": "CREDITS",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 1,
+     "screen": "CREDITS",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 1,
+     "screen": "CREDITS",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 1,
+     "screen": "CREDITS",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 1,
+     "screen": "CREDITS",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 1,
+     "screen": "CREDITS",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 1,
+     "screen": "CREDITS",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 1,
+     "screen": "CREDITS",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 1,
+     "screen": "CREDITS",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 1,
+     "screen": "CREDITS",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 1,
+     "screen": "MAIN_MENU",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 1,
+     "mean_level_db": 0.0,
+     "requests": 2,
+     "screen": "MAIN_MENU",
+     "seconds": 0.11,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 1,
+     "screen": "MAIN_MENU",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 1,
+     "screen": "MAIN_MENU",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 1,
+     "screen": "MAIN_MENU",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 1,
+     "screen": "MAIN_MENU",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 1,
+     "screen": "MAIN_MENU",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 1,
+     "screen": "MAIN_MENU",
+     "seconds": 0.0,
+     "started": 1
+    }
+   ],
+   "events": 93,
+   "inventory": {
+    "BOOT": {
+     "screen_transition": {
+      "requests": 1,
+      "started": 1
+     }
+    },
+    "CREDITS": {
+     "back": {
+      "denied": 2,
+      "requests": 4,
+      "started": 2
+     },
+     "navigate": {
+      "denied": 1,
+      "requests": 11,
+      "started": 10
+     },
+     "screen_transition": {
+      "requests": 1,
+      "started": 1
+     }
+    },
+    "DIFFICULTY": {
+     "confirm": {
+      "requests": 1,
+      "started": 1
+     },
+     "screen_transition": {
+      "requests": 1,
+      "started": 1
+     }
+    },
+    "HELP": {
+     "back": {
+      "requests": 1,
+      "started": 1
+     },
+     "screen_transition": {
+      "requests": 1,
+      "started": 1
+     }
+    },
+    "INTRO": {
+     "confirm": {
+      "requests": 1,
+      "started": 1
+     },
+     "screen_transition": {
+      "dropped": 1,
+      "requests": 1,
+      "why:swish repeated": 1
+     }
+    },
+    "MAIN_MENU": {
+     "back": {
+      "requests": 1,
+      "started": 1
+     },
+     "confirm": {
+      "requests": 5,
+      "started": 5
+     },
+     "navigate": {
+      "denied": 1,
+      "dropped": 1,
+      "requests": 18,
+      "started": 16,
+      "why:repeat": 1
+     },
+     "screen_transition": {
+      "requests": 2,
+      "started": 2
+     }
+    },
+    "PAUSE": {
+     "back": {
+      "requests": 4,
+      "started": 4
+     },
+     "confirm": {
+      "requests": 4,
+      "started": 4
+     },
+     "navigate": {
+      "denied": 1,
+      "requests": 12,
+      "started": 11
+     },
+     "screen_transition": {
+      "requests": 5,
+      "started": 5
+     }
+    },
+    "RACE": {
+     "screen_transition": {
+      "dropped": 2,
+      "requests": 3,
+      "started": 1,
+      "why:swish repeated": 2
+     }
+    },
+    "RACE_INTRO": {
+     "screen_transition": {
+      "dropped": 1,
+      "requests": 1,
+      "why:swish repeated": 1
+     }
+    },
+    "RACE_LOADING": {
+     "screen_transition": {
+      "requests": 1,
+      "started": 1
+     }
+    },
+    "SETTINGS": {
+     "back": {
+      "requests": 1,
+      "started": 1
+     },
+     "navigate": {
+      "requests": 2,
+      "started": 2
+     },
+     "screen_transition": {
+      "requests": 1,
+      "started": 1
+     }
+    },
+    "TITLE": {
+     "confirm": {
+      "denied": 1,
+      "requests": 1
+     },
+     "screen_transition": {
+      "requests": 1,
+      "started": 1
+     }
+    },
+    "TRACK_SELECT": {
+     "back": {
+      "requests": 1,
+      "started": 1
+     },
+     "confirm": {
+      "denied": 1,
+      "requests": 2,
+      "started": 1
+     },
+     "disabled": {
+      "requests": 1,
+      "started": 1
+     },
+     "navigate": {
+      "requests": 3,
+      "started": 3
+     },
+     "screen_transition": {
+      "requests": 1,
+      "started": 1
+     }
+    }
+   }
+  },
+  "journey": {
+   "bursts": [
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 1,
+     "screen": "PAUSE",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 1,
+     "screen": "PAUSE",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 1,
+     "screen": "PAUSE",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 1,
+     "screen": "PAUSE",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 1,
+     "screen": "PAUSE",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 1,
+     "screen": "SETTINGS",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 1,
+     "screen": "SETTINGS",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 1,
+     "screen": "SETTINGS",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 1,
+     "screen": "SETTINGS",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 1,
+     "screen": "SETTINGS",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 1,
+     "screen": "SETTINGS",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 1,
+     "screen": "SETTINGS",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 1,
+     "screen": "SETTINGS",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 1,
+     "screen": "PAUSE",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 1,
+     "screen": "PAUSE",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 1,
+     "screen": "PAUSE",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 1,
+     "screen": "PAUSE",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 1,
+     "screen": "PAUSE",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 1,
+     "screen": "PAUSE",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 1,
+     "screen": "PAUSE",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 1,
+     "screen": "MAIN_MENU",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 1,
+     "screen": "MAIN_MENU",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 1,
+     "screen": "MAIN_MENU",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 1,
+     "screen": "MAIN_MENU",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 1,
+     "screen": "SETTINGS",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 1,
+     "screen": "SETTINGS",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 1,
+     "screen": "SETTINGS",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 1,
+     "screen": "SETTINGS",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 1,
+     "screen": "SETTINGS",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 1,
+     "screen": "SETTINGS",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 1,
+     "screen": "SETTINGS",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 1,
+     "screen": "SETTINGS",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 1,
+     "screen": "SETTINGS",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 1,
+     "screen": "SETTINGS",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 1,
+     "screen": "SETTINGS",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 1,
+     "screen": "MAIN_MENU",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 1,
+     "mean_level_db": 0.0,
+     "requests": 2,
+     "screen": "CREDITS",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 1,
+     "mean_level_db": 0.0,
+     "requests": 2,
+     "screen": "CREDITS",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 1,
+     "mean_level_db": 0.0,
+     "requests": 2,
+     "screen": "CREDITS",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 1,
+     "mean_level_db": 0.0,
+     "requests": 2,
+     "screen": "CREDITS",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 1,
+     "mean_level_db": 0.0,
+     "requests": 2,
+     "screen": "CREDITS",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 1,
+     "mean_level_db": 0.0,
+     "requests": 2,
+     "screen": "CREDITS",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 1,
+     "mean_level_db": 0.0,
+     "requests": 2,
+     "screen": "CREDITS",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 1,
+     "screen": "MAIN_MENU",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 1,
+     "screen": "MAIN_MENU",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 1,
+     "screen": "PAUSE",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 1,
+     "screen": "PAUSE",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 1,
+     "screen": "PAUSE",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 1,
+     "screen": "PAUSE",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 1,
+     "screen": "PAUSE",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 1,
+     "screen": "PAUSE",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 1,
+     "screen": "MAIN_MENU",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 1,
+     "screen": "MAIN_MENU",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 1,
+     "screen": "MAIN_MENU",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 1,
+     "screen": "MAIN_MENU",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 1,
+     "screen": "MAIN_MENU",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 1,
+     "screen": "MAIN_MENU",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 1,
+     "screen": "MAIN_MENU",
+     "seconds": 0.0,
+     "started": 1
+    }
+   ],
+   "events": 152,
+   "inventory": {
+    "ASSISTS": {
+     "back": {
+      "requests": 1,
+      "started": 1
+     },
+     "screen_transition": {
+      "requests": 1,
+      "started": 1
+     }
+    },
+    "BOOT": {
+     "screen_transition": {
+      "requests": 6,
+      "started": 6
+     }
+    },
+    "CREDITS": {
+     "back": {
+      "requests": 1,
+      "started": 1
+     },
+     "navigate": {
+      "dropped": 7,
+      "requests": 14,
+      "started": 7,
+      "why:same event": 7
+     },
+     "screen_transition": {
+      "requests": 1,
+      "started": 1
+     }
+    },
+    "DIFFICULTY": {
+     "confirm": {
+      "requests": 2,
+      "started": 2
+     },
+     "screen_transition": {
+      "requests": 2,
+      "started": 2
+     }
+    },
+    "HELP": {
+     "back": {
+      "requests": 1,
+      "started": 1
+     },
+     "screen_transition": {
+      "requests": 1,
+      "started": 1
+     }
+    },
+    "INTRO": {
+     "confirm": {
+      "denied": 1,
+      "requests": 3,
+      "started": 2
+     },
+     "screen_transition": {
+      "dropped": 1,
+      "requests": 4,
+      "started": 3,
+      "why:swish repeated": 1
+     }
+    },
+    "MAIN_MENU": {
+     "confirm": {
+      "requests": 7,
+      "started": 7
+     },
+     "navigate": {
+      "requests": 14,
+      "started": 14
+     },
+     "screen_transition": {
+      "requests": 5,
+      "started": 5
+     }
+    },
+    "PAUSE": {
+     "back": {
+      "denied": 1,
+      "requests": 4,
+      "started": 3
+     },
+     "confirm": {
+      "requests": 8,
+      "started": 8
+     },
+     "navigate": {
+      "requests": 18,
+      "started": 18
+     },
+     "screen_transition": {
+      "requests": 7,
+      "started": 7
+     }
+    },
+    "RACE": {
+     "screen_transition": {
+      "dropped": 2,
+      "requests": 5,
+      "started": 3,
+      "why:swish repeated": 2
+     }
+    },
+    "RACE_INTRO": {
+     "screen_transition": {
+      "dropped": 1,
+      "requests": 3,
+      "started": 2,
+      "why:swish repeated": 1
+     }
+    },
+    "RACE_LOADING": {
+     "screen_transition": {
+      "requests": 3,
+      "started": 3
+     }
+    },
+    "SETTINGS": {
+     "back": {
+      "requests": 2,
+      "started": 2
+     },
+     "confirm": {
+      "requests": 2,
+      "started": 2
+     },
+     "navigate": {
+      "requests": 19,
+      "started": 19
+     },
+     "screen_transition": {
+      "requests": 4,
+      "started": 4
+     }
+    },
+    "TITLE": {
+     "confirm": {
+      "denied": 1,
+      "requests": 4,
+      "started": 3
+     },
+     "screen_transition": {
+      "denied": 1,
+      "requests": 4,
+      "started": 3
+     }
+    },
+    "TRACK_SELECT": {
+     "back": {
+      "requests": 1,
+      "started": 1
+     },
+     "confirm": {
+      "requests": 2,
+      "started": 2
+     },
+     "screen_transition": {
+      "requests": 3,
+      "started": 3
+     }
+    }
+   }
+  },
+  "rewind_before_keys": {
+   "bursts": [
+    {
+     "clicks_per_s": null,
+     "denied": 1,
+     "dropped": 0,
+     "mean_level_db": null,
+     "requests": 1,
+     "screen": "DIFFICULTY",
+     "seconds": 0.0,
+     "started": 0
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 1,
+     "screen": "REWIND_PLAY",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 1,
+     "screen": "REWIND_PLAY",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 1,
+     "screen": "REWIND_PLAY",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 1,
+     "screen": "REWIND_PLAY",
+     "seconds": 0.0,
+     "started": 1
+    }
+   ],
+   "events": 36,
+   "inventory": {
+    "BOOT": {
+     "screen_transition": {
+      "requests": 1,
+      "started": 1
+     }
+    },
+    "DIFFICULTY": {
+     "confirm": {
+      "requests": 1,
+      "started": 1
+     },
+     "navigate": {
+      "denied": 1,
+      "requests": 1
+     },
+     "screen_transition": {
+      "requests": 1,
+      "started": 1
+     }
+    },
+    "PAUSE": {
+     "back": {
+      "requests": 1,
+      "started": 1
+     },
+     "screen_transition": {
+      "requests": 1,
+      "started": 1
+     }
+    },
+    "RACE": {
+     "screen_transition": {
+      "requests": 1,
+      "started": 1
+     }
+    },
+    "RACE_FINISH": {
+     "screen_transition": {
+      "requests": 1,
+      "started": 1
+     }
+    },
+    "RACE_INTRO": {
+     "screen_transition": {
+      "dropped": 1,
+      "requests": 1,
+      "why:swish repeated": 1
+     }
+    },
+    "RACE_LOADING": {
+     "screen_transition": {
+      "requests": 1,
+      "started": 1
+     }
+    },
+    "RESULTS": {
+     "screen_transition": {
+      "dropped": 1,
+      "requests": 2,
+      "started": 1,
+      "why:swish repeated": 1
+     }
+    },
+    "REWIND_OFFER": {
+     "confirm": {
+      "requests": 1,
+      "started": 1
+     },
+     "screen_transition": {
+      "requests": 1,
+      "started": 1
+     }
+    },
+    "REWIND_PLAY": {
+     "confirm": {
+      "requests": 5,
+      "started": 5
+     },
+     "navigate": {
+      "requests": 4,
+      "started": 4
+     },
+     "screen_transition": {
+      "dropped": 2,
+      "requests": 8,
+      "started": 6,
+      "why:swish repeated": 2
+     }
+    },
+    "REWIND_SAVE": {
+     "confirm": {
+      "requests": 1,
+      "started": 1
+     },
+     "screen_transition": {
+      "requests": 1,
+      "started": 1
+     }
+    },
+    "TRACK_SELECT": {
+     "confirm": {
+      "requests": 2,
+      "started": 2
+     },
+     "screen_transition": {
+      "requests": 1,
+      "started": 1
+     }
+    }
+   }
+  },
+  "rewind_before_library": {
+   "bursts": [
+    {
+     "clicks_per_s": null,
+     "denied": 1,
+     "dropped": 0,
+     "mean_level_db": null,
+     "requests": 1,
+     "screen": "DIFFICULTY",
+     "seconds": 0.0,
+     "started": 0
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 1,
+     "screen": "REWIND_SAVE",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 1,
+     "screen": "RESULTS",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 1,
+     "screen": "REWIND_LIBRARY",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 1,
+     "screen": "REWIND_LIBRARY",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 1,
+     "screen": "REWIND_LIBRARY",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 1,
+     "screen": "REWIND_LIBRARY",
+     "seconds": 0.0,
+     "started": 1
+    }
+   ],
+   "events": 34,
+   "inventory": {
+    "BOOT": {
+     "screen_transition": {
+      "requests": 1,
+      "started": 1
+     }
+    },
+    "DIFFICULTY": {
+     "confirm": {
+      "requests": 1,
+      "started": 1
+     },
+     "navigate": {
+      "denied": 1,
+      "requests": 1
+     },
+     "screen_transition": {
+      "requests": 1,
+      "started": 1
+     }
+    },
+    "RACE": {
+     "screen_transition": {
+      "requests": 1,
+      "started": 1
+     }
+    },
+    "RACE_FINISH": {
+     "screen_transition": {
+      "requests": 1,
+      "started": 1
+     }
+    },
+    "RACE_INTRO": {
+     "screen_transition": {
+      "dropped": 1,
+      "requests": 1,
+      "why:swish repeated": 1
+     }
+    },
+    "RACE_LOADING": {
+     "screen_transition": {
+      "requests": 1,
+      "started": 1
+     }
+    },
+    "RESULTS": {
+     "challenge_complete": {
+      "denied": 2,
+      "requests": 2
+     },
+     "confirm": {
+      "requests": 1,
+      "started": 1
+     },
+     "crowd_podium_cheer": {
+      "requests": 1,
+      "started": 1
+     },
+     "navigate": {
+      "requests": 1,
+      "started": 1
+     },
+     "screen_transition": {
+      "requests": 2,
+      "started": 2
+     }
+    },
+    "REWIND_LIBRARY": {
+     "back": {
+      "requests": 1,
+      "started": 1
+     },
+     "confirm": {
+      "requests": 1,
+      "started": 1
+     },
+     "navigate": {
+      "requests": 4,
+      "started": 4
+     },
+     "screen_transition": {
+      "requests": 1,
+      "started": 1
+     }
+    },
+    "REWIND_OFFER": {
+     "confirm": {
+      "requests": 1,
+      "started": 1
+     },
+     "screen_transition": {
+      "requests": 1,
+      "started": 1
+     }
+    },
+    "REWIND_PLAY": {
+     "confirm": {
+      "requests": 1,
+      "started": 1
+     },
+     "screen_transition": {
+      "dropped": 2,
+      "requests": 3,
+      "started": 1,
+      "why:swish repeated": 2
+     }
+    },
+    "REWIND_SAVE": {
+     "confirm": {
+      "requests": 1,
+      "started": 1
+     },
+     "navigate": {
+      "requests": 1,
+      "started": 1
+     },
+     "screen_transition": {
+      "requests": 1,
+      "started": 1
+     }
+    },
+    "TRACK_SELECT": {
+     "confirm": {
+      "requests": 2,
+      "started": 2
+     },
+     "screen_transition": {
+      "requests": 1,
+      "started": 1
+     }
+    }
+   }
+  },
+  "rewind_before_mouse": {
+   "bursts": [
+    {
+     "clicks_per_s": null,
+     "denied": 1,
+     "dropped": 0,
+     "mean_level_db": null,
+     "requests": 1,
+     "screen": "DIFFICULTY",
+     "seconds": 0.0,
+     "started": 0
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 2,
+     "screen": "REWIND_OFFER",
+     "seconds": 0.23,
+     "started": 2
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 1,
+     "screen": "REWIND_PLAY",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 1,
+     "screen": "REWIND_PLAY",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 1,
+     "screen": "REWIND_SAVE",
+     "seconds": 0.0,
+     "started": 1
+    }
+   ],
+   "events": 33,
+   "inventory": {
+    "BOOT": {
+     "screen_transition": {
+      "requests": 1,
+      "started": 1
+     }
+    },
+    "DIFFICULTY": {
+     "confirm": {
+      "requests": 1,
+      "started": 1
+     },
+     "navigate": {
+      "denied": 1,
+      "requests": 1
+     },
+     "screen_transition": {
+      "requests": 1,
+      "started": 1
+     }
+    },
+    "PAUSE": {
+     "back": {
+      "requests": 1,
+      "started": 1
+     },
+     "screen_transition": {
+      "requests": 1,
+      "started": 1
+     }
+    },
+    "RACE": {
+     "screen_transition": {
+      "requests": 1,
+      "started": 1
+     }
+    },
+    "RACE_FINISH": {
+     "screen_transition": {
+      "requests": 1,
+      "started": 1
+     }
+    },
+    "RACE_INTRO": {
+     "screen_transition": {
+      "dropped": 1,
+      "requests": 1,
+      "why:swish repeated": 1
+     }
+    },
+    "RACE_LOADING": {
+     "screen_transition": {
+      "requests": 1,
+      "started": 1
+     }
+    },
+    "RESULTS": {
+     "reward_unlock": {
+      "requests": 1,
+      "started": 1
+     },
+     "screen_transition": {
+      "dropped": 1,
+      "requests": 2,
+      "started": 1,
+      "why:swish repeated": 1
+     }
+    },
+    "REWIND_OFFER": {
+     "confirm": {
+      "requests": 1,
+      "started": 1
+     },
+     "navigate": {
+      "requests": 2,
+      "started": 2
+     },
+     "screen_transition": {
+      "requests": 1,
+      "started": 1
+     }
+    },
+    "REWIND_PLAY": {
+     "confirm": {
+      "requests": 3,
+      "started": 3
+     },
+     "navigate": {
+      "requests": 2,
+      "started": 2
+     },
+     "screen_transition": {
+      "denied": 1,
+      "dropped": 2,
+      "requests": 5,
+      "started": 2,
+      "why:swish repeated": 2
+     }
+    },
+    "REWIND_SAVE": {
+     "confirm": {
+      "requests": 1,
+      "started": 1
+     },
+     "navigate": {
+      "requests": 1,
+      "started": 1
+     },
+     "screen_transition": {
+      "requests": 1,
+      "started": 1
+     }
+    },
+    "TRACK_SELECT": {
+     "confirm": {
+      "requests": 2,
+      "started": 2
+     },
+     "screen_transition": {
+      "requests": 1,
+      "started": 1
+     }
+    }
+   }
+  },
+  "rewind_before_offer": {
+   "bursts": [
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 1,
+     "screen": "DIFFICULTY",
+     "seconds": 0.0,
+     "started": 1
+    }
+   ],
+   "events": 15,
+   "inventory": {
+    "BOOT": {
+     "screen_transition": {
+      "requests": 1,
+      "started": 1
+     }
+    },
+    "DIFFICULTY": {
+     "confirm": {
+      "requests": 1,
+      "started": 1
+     },
+     "navigate": {
+      "requests": 1,
+      "started": 1
+     },
+     "screen_transition": {
+      "requests": 1,
+      "started": 1
+     }
+    },
+    "RACE": {
+     "screen_transition": {
+      "requests": 1,
+      "started": 1
+     }
+    },
+    "RACE_FINISH": {
+     "screen_transition": {
+      "requests": 1,
+      "started": 1
+     }
+    },
+    "RACE_INTRO": {
+     "screen_transition": {
+      "dropped": 1,
+      "requests": 1,
+      "why:swish repeated": 1
+     }
+    },
+    "RACE_LOADING": {
+     "screen_transition": {
+      "requests": 1,
+      "started": 1
+     }
+    },
+    "RESULTS": {
+     "challenge_complete": {
+      "denied": 1,
+      "requests": 1
+     },
+     "screen_transition": {
+      "requests": 1,
+      "started": 1
+     }
+    },
+    "REWIND_OFFER": {
+     "confirm": {
+      "requests": 1,
+      "started": 1
+     },
+     "screen_transition": {
+      "requests": 1,
+      "started": 1
+     }
+    },
+    "TRACK_SELECT": {
+     "confirm": {
+      "denied": 1,
+      "requests": 2,
+      "started": 1
+     },
+     "screen_transition": {
+      "requests": 1,
+      "started": 1
+     }
+    }
+   }
+  },
+  "rewind_before_pad": {
+   "bursts": [
+    {
+     "clicks_per_s": null,
+     "denied": 1,
+     "dropped": 0,
+     "mean_level_db": null,
+     "requests": 1,
+     "screen": "DIFFICULTY",
+     "seconds": 0.0,
+     "started": 0
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 1,
+     "screen": "REWIND_PLAY",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 1,
+     "screen": "REWIND_PLAY",
+     "seconds": 0.0,
+     "started": 1
+    }
+   ],
+   "events": 28,
+   "inventory": {
+    "BOOT": {
+     "screen_transition": {
+      "requests": 1,
+      "started": 1
+     }
+    },
+    "DIFFICULTY": {
+     "confirm": {
+      "requests": 1,
+      "started": 1
+     },
+     "navigate": {
+      "denied": 1,
+      "requests": 1
+     },
+     "screen_transition": {
+      "requests": 1,
+      "started": 1
+     }
+    },
+    "PAUSE": {
+     "back": {
+      "requests": 1,
+      "started": 1
+     },
+     "screen_transition": {
+      "requests": 1,
+      "started": 1
+     }
+    },
+    "RACE": {
+     "screen_transition": {
+      "requests": 1,
+      "started": 1
+     }
+    },
+    "RACE_FINISH": {
+     "screen_transition": {
+      "requests": 1,
+      "started": 1
+     }
+    },
+    "RACE_INTRO": {
+     "screen_transition": {
+      "dropped": 1,
+      "requests": 1,
+      "why:swish repeated": 1
+     }
+    },
+    "RACE_LOADING": {
+     "screen_transition": {
+      "requests": 1,
+      "started": 1
+     }
+    },
+    "RESULTS": {
+     "screen_transition": {
+      "dropped": 1,
+      "requests": 2,
+      "started": 1,
+      "why:swish repeated": 1
+     }
+    },
+    "REWIND_OFFER": {
+     "confirm": {
+      "requests": 1,
+      "started": 1
+     },
+     "screen_transition": {
+      "requests": 1,
+      "started": 1
+     }
+    },
+    "REWIND_PLAY": {
+     "confirm": {
+      "requests": 2,
+      "started": 2
+     },
+     "navigate": {
+      "requests": 2,
+      "started": 2
+     },
+     "screen_transition": {
+      "dropped": 2,
+      "requests": 5,
+      "started": 3,
+      "why:swish repeated": 2
+     }
+    },
+    "REWIND_SAVE": {
+     "confirm": {
+      "requests": 1,
+      "started": 1
+     },
+     "screen_transition": {
+      "requests": 1,
+      "started": 1
+     }
+    },
+    "TRACK_SELECT": {
+     "confirm": {
+      "requests": 2,
+      "started": 2
+     },
+     "screen_transition": {
+      "requests": 1,
+      "started": 1
+     }
+    }
+   }
+  },
+  "rewind_before_pause": {
+   "bursts": [
+    {
+     "clicks_per_s": null,
+     "denied": 1,
+     "dropped": 0,
+     "mean_level_db": null,
+     "requests": 1,
+     "screen": "DIFFICULTY",
+     "seconds": 0.0,
+     "started": 0
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 1,
+     "screen": "PAUSE",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 1,
+     "screen": "PAUSE",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 1,
+     "screen": "PAUSE",
+     "seconds": 0.0,
+     "started": 1
+    }
+   ],
+   "events": 32,
+   "inventory": {
+    "BOOT": {
+     "screen_transition": {
+      "requests": 1,
+      "started": 1
+     }
+    },
+    "DIFFICULTY": {
+     "confirm": {
+      "requests": 1,
+      "started": 1
+     },
+     "navigate": {
+      "denied": 1,
+      "requests": 1
+     },
+     "screen_transition": {
+      "requests": 1,
+      "started": 1
+     }
+    },
+    "PAUSE": {
+     "back": {
+      "requests": 1,
+      "started": 1
+     },
+     "confirm": {
+      "requests": 2,
+      "started": 2
+     },
+     "navigate": {
+      "requests": 3,
+      "started": 3
+     },
+     "screen_transition": {
+      "requests": 3,
+      "started": 3
+     }
+    },
+    "RACE": {
+     "screen_transition": {
+      "requests": 1,
+      "started": 1
+     }
+    },
+    "RACE_FINISH": {
+     "screen_transition": {
+      "requests": 1,
+      "started": 1
+     }
+    },
+    "RACE_INTRO": {
+     "screen_transition": {
+      "dropped": 1,
+      "requests": 1,
+      "why:swish repeated": 1
+     }
+    },
+    "RACE_LOADING": {
+     "screen_transition": {
+      "requests": 1,
+      "started": 1
+     }
+    },
+    "RESULTS": {
+     "screen_transition": {
+      "dropped": 1,
+      "requests": 2,
+      "started": 1,
+      "why:swish repeated": 1
+     }
+    },
+    "REWIND_OFFER": {
+     "confirm": {
+      "requests": 1,
+      "started": 1
+     },
+     "screen_transition": {
+      "requests": 1,
+      "started": 1
+     }
+    },
+    "REWIND_PLAY": {
+     "screen_transition": {
+      "dropped": 2,
+      "requests": 4,
+      "started": 2,
+      "why:swish repeated": 2
+     }
+    },
+    "REWIND_SAVE": {
+     "confirm": {
+      "requests": 1,
+      "started": 1
+     },
+     "screen_transition": {
+      "requests": 1,
+      "started": 1
+     }
+    },
+    "SETTINGS": {
+     "back": {
+      "requests": 1,
+      "started": 1
+     },
+     "screen_transition": {
+      "requests": 1,
+      "started": 1
+     }
+    },
+    "TRACK_SELECT": {
+     "confirm": {
+      "requests": 2,
+      "started": 2
+     },
+     "screen_transition": {
+      "requests": 1,
+      "started": 1
+     }
+    }
+   }
+  },
+  "rewind_before_saved-play": {
+   "bursts": [
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 1,
+     "screen": "DIFFICULTY",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 1,
+     "screen": "REWIND_SAVE",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 1,
+     "screen": "RESULTS",
+     "seconds": 0.0,
+     "started": 1
+    }
+   ],
+   "events": 38,
+   "inventory": {
+    "BOOT": {
+     "screen_transition": {
+      "requests": 1,
+      "started": 1
+     }
+    },
+    "DIFFICULTY": {
+     "confirm": {
+      "requests": 1,
+      "started": 1
+     },
+     "navigate": {
+      "requests": 1,
+      "started": 1
+     },
+     "screen_transition": {
+      "requests": 1,
+      "started": 1
+     }
+    },
+    "PAUSE": {
+     "back": {
+      "requests": 1,
+      "started": 1
+     },
+     "screen_transition": {
+      "requests": 1,
+      "started": 1
+     }
+    },
+    "RACE": {
+     "screen_transition": {
+      "requests": 1,
+      "started": 1
+     }
+    },
+    "RACE_FINISH": {
+     "screen_transition": {
+      "requests": 1,
+      "started": 1
+     }
+    },
+    "RACE_INTRO": {
+     "screen_transition": {
+      "dropped": 1,
+      "requests": 1,
+      "why:swish repeated": 1
+     }
+    },
+    "RACE_LOADING": {
+     "screen_transition": {
+      "requests": 2,
+      "started": 2
+     }
+    },
+    "RESULTS": {
+     "challenge_complete": {
+      "denied": 1,
+      "requests": 1
+     },
+     "confirm": {
+      "requests": 1,
+      "started": 1
+     },
+     "crowd_podium_cheer": {
+      "requests": 1,
+      "started": 1
+     },
+     "navigate": {
+      "requests": 1,
+      "started": 1
+     },
+     "screen_transition": {
+      "requests": 2,
+      "started": 2
+     }
+    },
+    "REWIND_LIBRARY": {
+     "confirm": {
+      "requests": 1,
+      "started": 1
+     },
+     "screen_transition": {
+      "requests": 1,
+      "started": 1
+     }
+    },
+    "REWIND_OFFER": {
+     "confirm": {
+      "requests": 1,
+      "started": 1
+     },
+     "screen_transition": {
+      "requests": 1,
+      "started": 1
+     }
+    },
+    "REWIND_PLAY": {
+     "confirm": {
+      "requests": 3,
+      "started": 3
+     },
+     "screen_transition": {
+      "dropped": 4,
+      "requests": 8,
+      "started": 4,
+      "why:swish repeated": 4
+     }
+    },
+    "REWIND_SAVE": {
+     "confirm": {
+      "requests": 1,
+      "started": 1
+     },
+     "navigate": {
+      "requests": 1,
+      "started": 1
+     },
+     "screen_transition": {
+      "requests": 1,
+      "started": 1
+     }
+    },
+    "TRACK_SELECT": {
+     "confirm": {
+      "denied": 1,
+      "requests": 2,
+      "started": 1
+     },
+     "screen_transition": {
+      "requests": 1,
+      "started": 1
+     }
+    }
+   }
+  },
+  "rewind_keys": {
+   "bursts": [
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 1,
+     "screen": "DIFFICULTY",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 1,
+     "screen": "REWIND_PLAY",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 1,
+     "screen": "REWIND_PLAY",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 1,
+     "screen": "REWIND_PLAY",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 1,
+     "screen": "REWIND_PLAY",
+     "seconds": 0.0,
+     "started": 1
+    }
+   ],
+   "events": 36,
+   "inventory": {
+    "BOOT": {
+     "screen_transition": {
+      "requests": 1,
+      "started": 1
+     }
+    },
+    "DIFFICULTY": {
+     "confirm": {
+      "requests": 1,
+      "started": 1
+     },
+     "navigate": {
+      "requests": 1,
+      "started": 1
+     },
+     "screen_transition": {
+      "requests": 1,
+      "started": 1
+     }
+    },
+    "PAUSE": {
+     "back": {
+      "requests": 1,
+      "started": 1
+     },
+     "screen_transition": {
+      "requests": 1,
+      "started": 1
+     }
+    },
+    "RACE": {
+     "screen_transition": {
+      "requests": 1,
+      "started": 1
+     }
+    },
+    "RACE_FINISH": {
+     "screen_transition": {
+      "requests": 1,
+      "started": 1
+     }
+    },
+    "RACE_INTRO": {
+     "screen_transition": {
+      "dropped": 1,
+      "requests": 1,
+      "why:swish repeated": 1
+     }
+    },
+    "RACE_LOADING": {
+     "screen_transition": {
+      "requests": 1,
+      "started": 1
+     }
+    },
+    "RESULTS": {
+     "screen_transition": {
+      "dropped": 1,
+      "requests": 2,
+      "started": 1,
+      "why:swish repeated": 1
+     }
+    },
+    "REWIND_OFFER": {
+     "confirm": {
+      "requests": 1,
+      "started": 1
+     },
+     "screen_transition": {
+      "requests": 1,
+      "started": 1
+     }
+    },
+    "REWIND_PLAY": {
+     "confirm": {
+      "requests": 5,
+      "started": 5
+     },
+     "navigate": {
+      "requests": 4,
+      "started": 4
+     },
+     "screen_transition": {
+      "dropped": 2,
+      "requests": 8,
+      "started": 6,
+      "why:swish repeated": 2
+     }
+    },
+    "REWIND_SAVE": {
+     "confirm": {
+      "requests": 1,
+      "started": 1
+     },
+     "screen_transition": {
+      "requests": 1,
+      "started": 1
+     }
+    },
+    "TRACK_SELECT": {
+     "confirm": {
+      "denied": 1,
+      "requests": 2,
+      "started": 1
+     },
+     "screen_transition": {
+      "requests": 1,
+      "started": 1
+     }
+    }
+   }
+  },
+  "rewind_library": {
+   "bursts": [
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 1,
+     "screen": "DIFFICULTY",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 1,
+     "screen": "REWIND_SAVE",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 1,
+     "screen": "RESULTS",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 1,
+     "screen": "REWIND_LIBRARY",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 1,
+     "screen": "REWIND_LIBRARY",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 1,
+     "screen": "REWIND_LIBRARY",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 1,
+     "screen": "REWIND_LIBRARY",
+     "seconds": 0.0,
+     "started": 1
+    }
+   ],
+   "events": 33,
+   "inventory": {
+    "BOOT": {
+     "screen_transition": {
+      "requests": 1,
+      "started": 1
+     }
+    },
+    "DIFFICULTY": {
+     "confirm": {
+      "requests": 1,
+      "started": 1
+     },
+     "navigate": {
+      "requests": 1,
+      "started": 1
+     },
+     "screen_transition": {
+      "requests": 1,
+      "started": 1
+     }
+    },
+    "RACE": {
+     "screen_transition": {
+      "requests": 1,
+      "started": 1
+     }
+    },
+    "RACE_FINISH": {
+     "screen_transition": {
+      "requests": 1,
+      "started": 1
+     }
+    },
+    "RACE_INTRO": {
+     "screen_transition": {
+      "dropped": 1,
+      "requests": 1,
+      "why:swish repeated": 1
+     }
+    },
+    "RACE_LOADING": {
+     "screen_transition": {
+      "requests": 1,
+      "started": 1
+     }
+    },
+    "RESULTS": {
+     "challenge_complete": {
+      "requests": 1,
+      "started": 1
+     },
+     "confirm": {
+      "requests": 1,
+      "started": 1
+     },
+     "crowd_podium_cheer": {
+      "requests": 1,
+      "started": 1
+     },
+     "navigate": {
+      "requests": 1,
+      "started": 1
+     },
+     "screen_transition": {
+      "requests": 2,
+      "started": 2
+     }
+    },
+    "REWIND_LIBRARY": {
+     "back": {
+      "requests": 1,
+      "started": 1
+     },
+     "confirm": {
+      "requests": 1,
+      "started": 1
+     },
+     "navigate": {
+      "requests": 4,
+      "started": 4
+     },
+     "screen_transition": {
+      "requests": 1,
+      "started": 1
+     }
+    },
+    "REWIND_OFFER": {
+     "confirm": {
+      "requests": 1,
+      "started": 1
+     },
+     "screen_transition": {
+      "requests": 1,
+      "started": 1
+     }
+    },
+    "REWIND_PLAY": {
+     "confirm": {
+      "requests": 1,
+      "started": 1
+     },
+     "screen_transition": {
+      "dropped": 2,
+      "requests": 3,
+      "started": 1,
+      "why:swish repeated": 2
+     }
+    },
+    "REWIND_SAVE": {
+     "confirm": {
+      "requests": 1,
+      "started": 1
+     },
+     "navigate": {
+      "requests": 1,
+      "started": 1
+     },
+     "screen_transition": {
+      "requests": 1,
+      "started": 1
+     }
+    },
+    "TRACK_SELECT": {
+     "confirm": {
+      "denied": 1,
+      "requests": 2,
+      "started": 1
+     },
+     "screen_transition": {
+      "requests": 1,
+      "started": 1
+     }
+    }
+   }
+  },
+  "rewind_mouse": {
+   "bursts": [
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 1,
+     "screen": "DIFFICULTY",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 1,
+     "screen": "REWIND_OFFER",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 1,
+     "screen": "REWIND_OFFER",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 1,
+     "screen": "REWIND_PLAY",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 1,
+     "screen": "REWIND_PLAY",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 1,
+     "screen": "REWIND_SAVE",
+     "seconds": 0.0,
+     "started": 1
+    }
+   ],
+   "events": 33,
+   "inventory": {
+    "BOOT": {
+     "screen_transition": {
+      "requests": 1,
+      "started": 1
+     }
+    },
+    "DIFFICULTY": {
+     "confirm": {
+      "requests": 1,
+      "started": 1
+     },
+     "navigate": {
+      "requests": 1,
+      "started": 1
+     },
+     "screen_transition": {
+      "requests": 1,
+      "started": 1
+     }
+    },
+    "PAUSE": {
+     "back": {
+      "requests": 1,
+      "started": 1
+     },
+     "screen_transition": {
+      "requests": 1,
+      "started": 1
+     }
+    },
+    "RACE": {
+     "screen_transition": {
+      "requests": 1,
+      "started": 1
+     }
+    },
+    "RACE_FINISH": {
+     "screen_transition": {
+      "requests": 1,
+      "started": 1
+     }
+    },
+    "RACE_INTRO": {
+     "screen_transition": {
+      "dropped": 1,
+      "requests": 1,
+      "why:swish repeated": 1
+     }
+    },
+    "RACE_LOADING": {
+     "screen_transition": {
+      "requests": 1,
+      "started": 1
+     }
+    },
+    "RESULTS": {
+     "reward_unlock": {
+      "requests": 1,
+      "started": 1
+     },
+     "screen_transition": {
+      "dropped": 1,
+      "requests": 2,
+      "started": 1,
+      "why:swish repeated": 1
+     }
+    },
+    "REWIND_OFFER": {
+     "confirm": {
+      "requests": 1,
+      "started": 1
+     },
+     "navigate": {
+      "requests": 2,
+      "started": 2
+     },
+     "screen_transition": {
+      "requests": 1,
+      "started": 1
+     }
+    },
+    "REWIND_PLAY": {
+     "confirm": {
+      "requests": 3,
+      "started": 3
+     },
+     "navigate": {
+      "requests": 2,
+      "started": 2
+     },
+     "screen_transition": {
+      "dropped": 2,
+      "requests": 5,
+      "started": 3,
+      "why:swish repeated": 2
+     }
+    },
+    "REWIND_SAVE": {
+     "confirm": {
+      "requests": 1,
+      "started": 1
+     },
+     "navigate": {
+      "requests": 1,
+      "started": 1
+     },
+     "screen_transition": {
+      "requests": 1,
+      "started": 1
+     }
+    },
+    "TRACK_SELECT": {
+     "confirm": {
+      "denied": 1,
+      "requests": 2,
+      "started": 1
+     },
+     "screen_transition": {
+      "requests": 1,
+      "started": 1
+     }
+    }
+   }
+  },
+  "rewind_offer": {
+   "bursts": [
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 1,
+     "screen": "DIFFICULTY",
+     "seconds": 0.0,
+     "started": 1
+    }
+   ],
+   "events": 15,
+   "inventory": {
+    "BOOT": {
+     "screen_transition": {
+      "requests": 1,
+      "started": 1
+     }
+    },
+    "DIFFICULTY": {
+     "confirm": {
+      "requests": 1,
+      "started": 1
+     },
+     "navigate": {
+      "requests": 1,
+      "started": 1
+     },
+     "screen_transition": {
+      "requests": 1,
+      "started": 1
+     }
+    },
+    "RACE": {
+     "screen_transition": {
+      "requests": 1,
+      "started": 1
+     }
+    },
+    "RACE_FINISH": {
+     "screen_transition": {
+      "requests": 1,
+      "started": 1
+     }
+    },
+    "RACE_INTRO": {
+     "screen_transition": {
+      "dropped": 1,
+      "requests": 1,
+      "why:swish repeated": 1
+     }
+    },
+    "RACE_LOADING": {
+     "screen_transition": {
+      "requests": 1,
+      "started": 1
+     }
+    },
+    "RESULTS": {
+     "challenge_complete": {
+      "requests": 1,
+      "started": 1
+     },
+     "screen_transition": {
+      "requests": 1,
+      "started": 1
+     }
+    },
+    "REWIND_OFFER": {
+     "confirm": {
+      "requests": 1,
+      "started": 1
+     },
+     "screen_transition": {
+      "requests": 1,
+      "started": 1
+     }
+    },
+    "TRACK_SELECT": {
+     "confirm": {
+      "denied": 1,
+      "requests": 2,
+      "started": 1
+     },
+     "screen_transition": {
+      "requests": 1,
+      "started": 1
+     }
+    }
+   }
+  },
+  "rewind_pad": {
+   "bursts": [
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 1,
+     "screen": "DIFFICULTY",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 1,
+     "screen": "REWIND_PLAY",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 1,
+     "screen": "REWIND_PLAY",
+     "seconds": 0.0,
+     "started": 1
+    }
+   ],
+   "events": 28,
+   "inventory": {
+    "BOOT": {
+     "screen_transition": {
+      "requests": 1,
+      "started": 1
+     }
+    },
+    "DIFFICULTY": {
+     "confirm": {
+      "requests": 1,
+      "started": 1
+     },
+     "navigate": {
+      "requests": 1,
+      "started": 1
+     },
+     "screen_transition": {
+      "requests": 1,
+      "started": 1
+     }
+    },
+    "PAUSE": {
+     "back": {
+      "requests": 1,
+      "started": 1
+     },
+     "screen_transition": {
+      "requests": 1,
+      "started": 1
+     }
+    },
+    "RACE": {
+     "screen_transition": {
+      "requests": 1,
+      "started": 1
+     }
+    },
+    "RACE_FINISH": {
+     "screen_transition": {
+      "requests": 1,
+      "started": 1
+     }
+    },
+    "RACE_INTRO": {
+     "screen_transition": {
+      "dropped": 1,
+      "requests": 1,
+      "why:swish repeated": 1
+     }
+    },
+    "RACE_LOADING": {
+     "screen_transition": {
+      "requests": 1,
+      "started": 1
+     }
+    },
+    "RESULTS": {
+     "screen_transition": {
+      "dropped": 1,
+      "requests": 2,
+      "started": 1,
+      "why:swish repeated": 1
+     }
+    },
+    "REWIND_OFFER": {
+     "confirm": {
+      "requests": 1,
+      "started": 1
+     },
+     "screen_transition": {
+      "requests": 1,
+      "started": 1
+     }
+    },
+    "REWIND_PLAY": {
+     "confirm": {
+      "requests": 2,
+      "started": 2
+     },
+     "navigate": {
+      "requests": 2,
+      "started": 2
+     },
+     "screen_transition": {
+      "dropped": 2,
+      "requests": 5,
+      "started": 3,
+      "why:swish repeated": 2
+     }
+    },
+    "REWIND_SAVE": {
+     "confirm": {
+      "requests": 1,
+      "started": 1
+     },
+     "screen_transition": {
+      "requests": 1,
+      "started": 1
+     }
+    },
+    "TRACK_SELECT": {
+     "confirm": {
+      "denied": 1,
+      "requests": 2,
+      "started": 1
+     },
+     "screen_transition": {
+      "requests": 1,
+      "started": 1
+     }
+    }
+   }
+  },
+  "rewind_pause": {
+   "bursts": [
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 1,
+     "screen": "DIFFICULTY",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 1,
+     "screen": "PAUSE",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 1,
+     "screen": "PAUSE",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 1,
+     "screen": "PAUSE",
+     "seconds": 0.0,
+     "started": 1
+    }
+   ],
+   "events": 32,
+   "inventory": {
+    "BOOT": {
+     "screen_transition": {
+      "requests": 1,
+      "started": 1
+     }
+    },
+    "DIFFICULTY": {
+     "confirm": {
+      "requests": 1,
+      "started": 1
+     },
+     "navigate": {
+      "requests": 1,
+      "started": 1
+     },
+     "screen_transition": {
+      "requests": 1,
+      "started": 1
+     }
+    },
+    "PAUSE": {
+     "back": {
+      "requests": 1,
+      "started": 1
+     },
+     "confirm": {
+      "requests": 2,
+      "started": 2
+     },
+     "navigate": {
+      "requests": 3,
+      "started": 3
+     },
+     "screen_transition": {
+      "requests": 3,
+      "started": 3
+     }
+    },
+    "RACE": {
+     "screen_transition": {
+      "requests": 1,
+      "started": 1
+     }
+    },
+    "RACE_FINISH": {
+     "screen_transition": {
+      "requests": 1,
+      "started": 1
+     }
+    },
+    "RACE_INTRO": {
+     "screen_transition": {
+      "dropped": 1,
+      "requests": 1,
+      "why:swish repeated": 1
+     }
+    },
+    "RACE_LOADING": {
+     "screen_transition": {
+      "requests": 1,
+      "started": 1
+     }
+    },
+    "RESULTS": {
+     "screen_transition": {
+      "dropped": 1,
+      "requests": 2,
+      "started": 1,
+      "why:swish repeated": 1
+     }
+    },
+    "REWIND_OFFER": {
+     "confirm": {
+      "requests": 1,
+      "started": 1
+     },
+     "screen_transition": {
+      "requests": 1,
+      "started": 1
+     }
+    },
+    "REWIND_PLAY": {
+     "screen_transition": {
+      "dropped": 2,
+      "requests": 4,
+      "started": 2,
+      "why:swish repeated": 2
+     }
+    },
+    "REWIND_SAVE": {
+     "confirm": {
+      "requests": 1,
+      "started": 1
+     },
+     "screen_transition": {
+      "requests": 1,
+      "started": 1
+     }
+    },
+    "SETTINGS": {
+     "back": {
+      "requests": 1,
+      "started": 1
+     },
+     "screen_transition": {
+      "requests": 1,
+      "started": 1
+     }
+    },
+    "TRACK_SELECT": {
+     "confirm": {
+      "requests": 2,
+      "started": 2
+     },
+     "screen_transition": {
+      "requests": 1,
+      "started": 1
+     }
+    }
+   }
+  },
+  "rewind_saved-play": {
+   "bursts": [
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 1,
+     "screen": "DIFFICULTY",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 1,
+     "screen": "REWIND_SAVE",
+     "seconds": 0.0,
+     "started": 1
+    },
+    {
+     "clicks_per_s": null,
+     "denied": 0,
+     "dropped": 0,
+     "mean_level_db": 0.0,
+     "requests": 1,
+     "screen": "RESULTS",
+     "seconds": 0.0,
+     "started": 1
+    }
+   ],
+   "events": 38,
+   "inventory": {
+    "BOOT": {
+     "screen_transition": {
+      "requests": 1,
+      "started": 1
+     }
+    },
+    "DIFFICULTY": {
+     "confirm": {
+      "requests": 1,
+      "started": 1
+     },
+     "navigate": {
+      "requests": 1,
+      "started": 1
+     },
+     "screen_transition": {
+      "requests": 1,
+      "started": 1
+     }
+    },
+    "PAUSE": {
+     "back": {
+      "requests": 1,
+      "started": 1
+     },
+     "screen_transition": {
+      "requests": 1,
+      "started": 1
+     }
+    },
+    "RACE": {
+     "screen_transition": {
+      "requests": 1,
+      "started": 1
+     }
+    },
+    "RACE_FINISH": {
+     "screen_transition": {
+      "requests": 1,
+      "started": 1
+     }
+    },
+    "RACE_INTRO": {
+     "screen_transition": {
+      "dropped": 1,
+      "requests": 1,
+      "why:swish repeated": 1
+     }
+    },
+    "RACE_LOADING": {
+     "screen_transition": {
+      "requests": 2,
+      "started": 2
+     }
+    },
+    "RESULTS": {
+     "challenge_complete": {
+      "requests": 1,
+      "started": 1
+     },
+     "confirm": {
+      "requests": 1,
+      "started": 1
+     },
+     "crowd_podium_cheer": {
+      "requests": 1,
+      "started": 1
+     },
+     "navigate": {
+      "requests": 1,
+      "started": 1
+     },
+     "screen_transition": {
+      "requests": 2,
+      "started": 2
+     }
+    },
+    "REWIND_LIBRARY": {
+     "confirm": {
+      "requests": 1,
+      "started": 1
+     },
+     "screen_transition": {
+      "requests": 1,
+      "started": 1
+     }
+    },
+    "REWIND_OFFER": {
+     "confirm": {
+      "requests": 1,
+      "started": 1
+     },
+     "screen_transition": {
+      "requests": 1,
+      "started": 1
+     }
+    },
+    "REWIND_PLAY": {
+     "confirm": {
+      "requests": 3,
+      "started": 3
+     },
+     "screen_transition": {
+      "dropped": 4,
+      "requests": 8,
+      "started": 4,
+      "why:swish repeated": 4
+     }
+    },
+    "REWIND_SAVE": {
+     "confirm": {
+      "requests": 1,
+      "started": 1
+     },
+     "navigate": {
+      "requests": 1,
+      "started": 1
+     },
+     "screen_transition": {
+      "requests": 1,
+      "started": 1
+     }
+    },
+    "TRACK_SELECT": {
+     "confirm": {
+      "requests": 2,
+      "started": 2
+     },
+     "screen_transition": {
+      "requests": 1,
+      "started": 1
+     }
+    }
+   }
+  }
+ },
+ "schema": "rr-ui-audio-engine/2"
+}

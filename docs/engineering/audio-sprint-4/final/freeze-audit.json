@@ -1,0 +1,244 @@
+{
+ "files_changed_total": 1202,
+ "outside_s4_paths": 36,
+ "rows": [
+  {
+   "path": "THIRD_PARTY_NOTICES.txt",
+   "exceptions": [
+    "S4-E2"
+   ]
+  },
+  {
+   "path": "assets/licenses/registry.json",
+   "exceptions": [
+    "S4-E2"
+   ]
+  },
+  {
+   "path": "game.project",
+   "exceptions": [
+    "A-13"
+   ]
+  },
+  {
+   "path": "game/app/app.collection",
+   "exceptions": [
+    "S4-E2"
+   ]
+  },
+  {
+   "path": "game/app/flow.lua",
+   "exceptions": [
+    "S4-31 hooks"
+   ]
+  },
+  {
+   "path": "game/app/pause_flow.lua",
+   "exceptions": [
+    "S4-32 four lines"
+   ]
+  },
+  {
+   "path": "game/app/race_options.lua",
+   "exceptions": [
+    "S4-E6"
+   ]
+  },
+  {
+   "path": "game/app/results_flow.lua",
+   "exceptions": [
+    "S4-31 hooks"
+   ]
+  },
+  {
+   "path": "game/app/settings_probe.lua",
+   "exceptions": [
+    "S4-E7"
+   ]
+  },
+  {
+   "path": "game/content/credits.json",
+   "exceptions": [
+    "S4-E1"
+   ]
+  },
+  {
+   "path": "game/content/credits.lua",
+   "exceptions": [
+    "S4-E1"
+   ]
+  },
+  {
+   "path": "game/content/racers.json",
+   "exceptions": [
+    "S4-E3"
+   ]
+  },
+  {
+   "path": "game/content/racers.lua",
+   "exceptions": [
+    "S4-E3"
+   ]
+  },
+  {
+   "path": "game/core/preferences/schema.lua",
+   "exceptions": [
+    "S4-E7"
+   ]
+  },
+  {
+   "path": "game/core/racers/pit_service.lua",
+   "exceptions": [
+    "S4-E5"
+   ]
+  },
+  {
+   "path": "game/core/rewind/audio.lua",
+   "exceptions": [
+    "S4-E4"
+   ]
+  },
+  {
+   "path": "game/main/main.collection",
+   "exceptions": [
+    "S4-E2"
+   ]
+  },
+  {
+   "path": "game/main/race_cathedral_of_ash.collection",
+   "exceptions": [
+    "S4-E2"
+   ]
+  },
+  {
+   "path": "game/main/race_frostfire_run.collection",
+   "exceptions": [
+    "S4-E2"
+   ]
+  },
+  {
+   "path": "game/main/race_machine_reign.collection",
+   "exceptions": [
+    "S4-E2"
+   ]
+  },
+  {
+   "path": "game/main/race_razorline_riot.collection",
+   "exceptions": [
+    "S4-E2"
+   ]
+  },
+  {
+   "path": "game/ui/championship/audio.lua",
+   "exceptions": [
+    "S4-32 four lines"
+   ]
+  },
+  {
+   "path": "game/ui/championship/ceremony.lua",
+   "exceptions": [
+    "S4-31 hooks"
+   ]
+  },
+  {
+   "path": "game/ui/championship/finish.lua",
+   "exceptions": [
+    "S4-31 hooks",
+    "S4-32 four lines"
+   ]
+  },
+  {
+   "path": "game/ui/common/commands.lua",
+   "exceptions": [
+    "S4-32 four lines"
+   ]
+  },
+  {
+   "path": "game/ui/results/cues.lua",
+   "exceptions": [
+    "S4-31 hooks"
+   ]
+  },
+  {
+   "path": "tests/credits_ui.lua",
+   "exceptions": [
+    "S4-E2"
+   ]
+  },
+  {
+   "path": "tests/fixtures/audio_bus_levels_engine_1_14_1.json",
+   "exceptions": [
+    "S4 test data (the regex of section 5 does not list these fixtures)"
+   ]
+  },
+  {
+   "path": "tests/fixtures/audio_groups_engine_1_14_1.json",
+   "exceptions": [
+    "S4 test data (the regex of section 5 does not list these fixtures)"
+   ]
+  },
+  {
+   "path": "tests/fixtures/audio_lifecycle/before_fix.res.jsonl",
+   "exceptions": [
+    "S4 test data (the regex of section 5 does not list these fixtures)"
+   ]
+  },
+  {
+   "path": "tests/fixtures/audio_lifecycle/boot.res.jsonl",
+   "exceptions": [
+    "S4 test data (the regex of section 5 does not list these fixtures)"
+   ]
+  },
+  {
+   "path": "tests/fixtures/audio_lifecycle/endurance.res.jsonl",
+   "exceptions": [
+    "S4 test data (the regex of section 5 does not list these fixtures)"
+   ]
+  },
+  {
+   "path": "tests/fixtures/audio_lifecycle/finish.res.jsonl",
+   "exceptions": [
+    "S4 test data (the regex of section 5 does not list these fixtures)"
+   ]
+  },
+  {
+   "path": "tests/fixtures/audio_lifecycle/tour.res.jsonl",
+   "exceptions": [
+    "S4 test data (the regex of section 5 does not list these fixtures)"
+   ]
+  },
+  {
+   "path": "tests/fixtures/music_duck_engine_1_14_1.csv",
+   "exceptions": [
+    "S4 test data (the regex of section 5 does not list these fixtures)"
+   ]
+  },
+  {
+   "path": "tools/validation/settings_save_probe.py",
+   "exceptions": [
+    "S4-E7"
+   ]
+  }
+ ],
+ "violations": [],
+ "protected_paths_changed": [
+  {
+   "path": "game.project",
+   "allowed_by": "A-13"
+  }
+ ],
+ "gameplay_paths_changed": [
+  {
+   "path": "game/core/rewind/audio.lua",
+   "allowed_by": "S4-E4"
+  }
+ ],
+ "protected_or_gameplay_violations": [],
+ "ok": true,
+ "base": "118b04c",
+ "head": "41f10fc83def8c51832efd711569d5d075d410bb",
+ "game_project_diff": [
+  "+max_sound_data = 160"
+ ],
+ "game_project_ok": true
+}

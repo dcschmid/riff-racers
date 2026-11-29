@@ -1,0 +1,5 @@
+sound: "/assets/audio/processed/music/gaf/w01_04_machine_reign_final_lap_v2.ogg"
+looping: 0
+group: "music"
+gain: 1
+speed: 1

@@ -1,0 +1,1235 @@
+{
+ "engine": "Defold 1.14.1 (debug)",
+ "recording": {
+  "files_below_40_db": [],
+  "files_compared": 132,
+  "items_played": 264,
+  "pair_snr_db_max": 78.3,
+  "pair_snr_db_median": 64.2,
+  "pair_snr_db_min": 43.3,
+  "rows": [
+   {
+    "class": "loop",
+    "offline_correlation": 0.992,
+    "pair_shift_samples": 0,
+    "pair_snr_db": 60.9,
+    "path": "assets/audio/processed/gaf/ambient_arena.ogg"
+   },
+   {
+    "class": "loop",
+    "offline_correlation": 0.995,
+    "pair_shift_samples": 0,
+    "pair_snr_db": 61.2,
+    "path": "assets/audio/processed/gaf/ambient_cathedral.ogg"
+   },
+   {
+    "class": "loop",
+    "offline_correlation": 0.997,
+    "pair_shift_samples": 0,
+    "pair_snr_db": 59.7,
+    "path": "assets/audio/processed/gaf/ambient_forge.ogg"
+   },
+   {
+    "class": "loop",
+    "offline_correlation": 0.975,
+    "pair_shift_samples": 0,
+    "pair_snr_db": 43.3,
+    "path": "assets/audio/processed/gaf/ambient_frostfire.ogg"
+   },
+   {
+    "class": "loop",
+    "offline_correlation": 0.947,
+    "pair_shift_samples": 0,
+    "pair_snr_db": 50.2,
+    "path": "assets/audio/processed/gaf/ambient_scrapyard.ogg"
+   },
+   {
+    "class": "one-shot",
+    "offline_correlation": 0.987,
+    "pair_shift_samples": -3,
+    "pair_snr_db": 67.1,
+    "path": "assets/audio/processed/gameplay/amplify_end.ogg"
+   },
+   {
+    "class": "one-shot",
+    "offline_correlation": 0.995,
+    "pair_shift_samples": 0,
+    "pair_snr_db": 69.7,
+    "path": "assets/audio/processed/gameplay/amplify_start.ogg"
+   },
+   {
+    "class": "one-shot",
+    "offline_correlation": 0.993,
+    "pair_shift_samples": 0,
+    "pair_snr_db": 68.6,
+    "path": "assets/audio/processed/gameplay/groove_full.ogg"
+   },
+   {
+    "class": "one-shot",
+    "offline_correlation": 0.995,
+    "pair_shift_samples": -7,
+    "pair_snr_db": 68.7,
+    "path": "assets/audio/processed/gameplay/groove_ready.ogg"
+   },
+   {
+    "class": "one-shot",
+    "offline_correlation": 0.977,
+    "pair_shift_samples": -1,
+    "pair_snr_db": 57.1,
+    "path": "assets/audio/processed/gameplay/pit_mount.ogg"
+   },
+   {
+    "class": "one-shot",
+    "offline_correlation": 0.996,
+    "pair_shift_samples": 0,
+    "pair_snr_db": 60.7,
+    "path": "assets/audio/processed/gameplay/pit_wheel_fit_r1.ogg"
+   },
+   {
+    "class": "one-shot",
+    "offline_correlation": 1.0,
+    "pair_shift_samples": 0,
+    "pair_snr_db": 66.3,
+    "path": "assets/audio/processed/gameplay/pit_wheel_fit_r2.ogg"
+   },
+   {
+    "class": "one-shot",
+    "offline_correlation": 1.0,
+    "pair_shift_samples": 0,
+    "pair_snr_db": 66.4,
+    "path": "assets/audio/processed/gameplay/pit_wheel_fit_r3.ogg"
+   },
+   {
+    "class": "one-shot",
+    "offline_correlation": 1.0,
+    "pair_shift_samples": 0,
+    "pair_snr_db": 63.4,
+    "path": "assets/audio/processed/gameplay/pit_wheel_laydown_r1.ogg"
+   },
+   {
+    "class": "one-shot",
+    "offline_correlation": 1.0,
+    "pair_shift_samples": -1,
+    "pair_snr_db": 62.6,
+    "path": "assets/audio/processed/gameplay/pit_wheel_laydown_r2.ogg"
+   },
+   {
+    "class": "one-shot",
+    "offline_correlation": 0.999,
+    "pair_shift_samples": 0,
+    "pair_snr_db": 64.2,
+    "path": "assets/audio/processed/gameplay/pit_wheel_laydown_r3.ogg"
+   },
+   {
+    "class": "one-shot",
+    "offline_correlation": 1.0,
+    "pair_shift_samples": 0,
+    "pair_snr_db": 66.2,
+    "path": "assets/audio/processed/gameplay/pit_wheel_off_r1.ogg"
+   },
+   {
+    "class": "one-shot",
+    "offline_correlation": 1.0,
+    "pair_shift_samples": 0,
+    "pair_snr_db": 65.9,
+    "path": "assets/audio/processed/gameplay/pit_wheel_off_r2.ogg"
+   },
+   {
+    "class": "one-shot",
+    "offline_correlation": 0.999,
+    "pair_shift_samples": 0,
+    "pair_snr_db": 62.8,
+    "path": "assets/audio/processed/gameplay/pit_wheel_off_r3.ogg"
+   },
+   {
+    "class": "one-shot",
+    "offline_correlation": 0.935,
+    "pair_shift_samples": -10,
+    "pair_snr_db": 58.5,
+    "path": "assets/audio/processed/gameplay/pit_wrench.ogg"
+   },
+   {
+    "class": "one-shot",
+    "offline_correlation": 0.994,
+    "pair_shift_samples": -7,
+    "pair_snr_db": 69.8,
+    "path": "assets/audio/processed/gameplay/shortcut_discovery.ogg"
+   },
+   {
+    "class": "one-shot",
+    "offline_correlation": 0.991,
+    "pair_shift_samples": 0,
+    "pair_snr_db": 67.1,
+    "path": "assets/audio/processed/gameplay/solo_entry.ogg"
+   },
+   {
+    "class": "one-shot",
+    "offline_correlation": 0.989,
+    "pair_shift_samples": -3,
+    "pair_snr_db": 68.6,
+    "path": "assets/audio/processed/gameplay/solo_success.ogg"
+   },
+   {
+    "class": "one-shot",
+    "offline_correlation": 0.981,
+    "pair_shift_samples": 1,
+    "pair_snr_db": 66.3,
+    "path": "assets/audio/processed/kart/boost/boost_end.ogg"
+   },
+   {
+    "class": "loop",
+    "offline_correlation": 0.685,
+    "pair_shift_samples": 0,
+    "pair_snr_db": 66.4,
+    "path": "assets/audio/processed/kart/boost/boost_loop.ogg"
+   },
+   {
+    "class": "one-shot",
+    "offline_correlation": 0.978,
+    "pair_shift_samples": 1,
+    "pair_snr_db": 66.9,
+    "path": "assets/audio/processed/kart/boost/boost_start.ogg"
+   },
+   {
+    "class": "one-shot",
+    "offline_correlation": 0.975,
+    "pair_shift_samples": 0,
+    "pair_snr_db": 58.8,
+    "path": "assets/audio/processed/kart/collision/collision_heavy_1.ogg"
+   },
+   {
+    "class": "one-shot",
+    "offline_correlation": 0.98,
+    "pair_shift_samples": 0,
+    "pair_snr_db": 60.2,
+    "path": "assets/audio/processed/kart/collision/collision_heavy_2.ogg"
+   },
+   {
+    "class": "one-shot",
+    "offline_correlation": 0.972,
+    "pair_shift_samples": 0,
+    "pair_snr_db": 58.8,
+    "path": "assets/audio/processed/kart/collision/collision_heavy_3.ogg"
+   },
+   {
+    "class": "one-shot",
+    "offline_correlation": 0.978,
+    "pair_shift_samples": 0,
+    "pair_snr_db": 60.4,
+    "path": "assets/audio/processed/kart/collision/collision_light_1.ogg"
+   },
+   {
+    "class": "one-shot",
+    "offline_correlation": 0.983,
+    "pair_shift_samples": 0,
+    "pair_snr_db": 59.9,
+    "path": "assets/audio/processed/kart/collision/collision_light_2.ogg"
+   },
+   {
+    "class": "one-shot",
+    "offline_correlation": 0.979,
+    "pair_shift_samples": 0,
+    "pair_snr_db": 58.9,
+    "path": "assets/audio/processed/kart/collision/collision_light_3.ogg"
+   },
+   {
+    "class": "one-shot",
+    "offline_correlation": 0.987,
+    "pair_shift_samples": 0,
+    "pair_snr_db": 62.2,
+    "path": "assets/audio/processed/kart/collision/collision_medium_1.ogg"
+   },
+   {
+    "class": "one-shot",
+    "offline_correlation": 0.983,
+    "pair_shift_samples": 0,
+    "pair_snr_db": 60.4,
+    "path": "assets/audio/processed/kart/collision/collision_medium_2.ogg"
+   },
+   {
+    "class": "one-shot",
+    "offline_correlation": 0.978,
+    "pair_shift_samples": 0,
+    "pair_snr_db": 59.1,
+    "path": "assets/audio/processed/kart/collision/collision_medium_3.ogg"
+   },
+   {
+    "class": "loop",
+    "offline_correlation": 0.806,
+    "pair_shift_samples": 0,
+    "pair_snr_db": 63.2,
+    "path": "assets/audio/processed/kart/collision/scrape.ogg"
+   },
+   {
+    "class": "one-shot",
+    "offline_correlation": 1.0,
+    "pair_shift_samples": 0,
+    "pair_snr_db": 65.7,
+    "path": "assets/audio/processed/kart/collision/wall_ice_hit_r1.ogg"
+   },
+   {
+    "class": "one-shot",
+    "offline_correlation": 0.997,
+    "pair_shift_samples": 0,
+    "pair_snr_db": 61.4,
+    "path": "assets/audio/processed/kart/collision/wall_ice_hit_r2.ogg"
+   },
+   {
+    "class": "one-shot",
+    "offline_correlation": 0.999,
+    "pair_shift_samples": 0,
+    "pair_snr_db": 62.7,
+    "path": "assets/audio/processed/kart/collision/wall_ice_hit_r3.ogg"
+   },
+   {
+    "class": "one-shot",
+    "offline_correlation": 0.999,
+    "pair_shift_samples": 0,
+    "pair_snr_db": 64.5,
+    "path": "assets/audio/processed/kart/collision/wall_stone_hit_r1.ogg"
+   },
+   {
+    "class": "one-shot",
+    "offline_correlation": 0.999,
+    "pair_shift_samples": 0,
+    "pair_snr_db": 64.2,
+    "path": "assets/audio/processed/kart/collision/wall_stone_hit_r2.ogg"
+   },
+   {
+    "class": "one-shot",
+    "offline_correlation": 0.999,
+    "pair_shift_samples": 0,
+    "pair_snr_db": 62.9,
+    "path": "assets/audio/processed/kart/collision/wall_stone_hit_r3.ogg"
+   },
+   {
+    "class": "one-shot",
+    "offline_correlation": 0.994,
+    "pair_shift_samples": 0,
+    "pair_snr_db": 68.3,
+    "path": "assets/audio/processed/kart/drift/drift_boost.ogg"
+   },
+   {
+    "class": "one-shot",
+    "offline_correlation": 0.998,
+    "pair_shift_samples": 2,
+    "pair_snr_db": 69.2,
+    "path": "assets/audio/processed/kart/drift/drift_charge_1.ogg"
+   },
+   {
+    "class": "one-shot",
+    "offline_correlation": 0.996,
+    "pair_shift_samples": 0,
+    "pair_snr_db": 68.9,
+    "path": "assets/audio/processed/kart/drift/drift_charge_2.ogg"
+   },
+   {
+    "class": "one-shot",
+    "offline_correlation": 0.989,
+    "pair_shift_samples": 0,
+    "pair_snr_db": 69.0,
+    "path": "assets/audio/processed/kart/drift/drift_charge_3.ogg"
+   },
+   {
+    "class": "loop",
+    "offline_correlation": 0.621,
+    "pair_shift_samples": 0,
+    "pair_snr_db": 65.5,
+    "path": "assets/audio/processed/kart/drift/drift_loop.ogg"
+   },
+   {
+    "class": "one-shot",
+    "offline_correlation": 0.997,
+    "pair_shift_samples": 6,
+    "pair_snr_db": 69.1,
+    "path": "assets/audio/processed/kart/drift/drift_release.ogg"
+   },
+   {
+    "class": "one-shot",
+    "offline_correlation": 0.998,
+    "pair_shift_samples": 0,
+    "pair_snr_db": 67.7,
+    "path": "assets/audio/processed/kart/drift/drift_start.ogg"
+   },
+   {
+    "class": "loop",
+    "offline_correlation": 0.998,
+    "pair_shift_samples": 0,
+    "pair_snr_db": 65.2,
+    "path": "assets/audio/processed/kart/drift/surface_kerb.ogg"
+   },
+   {
+    "class": "loop",
+    "offline_correlation": 0.916,
+    "pair_shift_samples": 0,
+    "pair_snr_db": 55.7,
+    "path": "assets/audio/processed/kart/drift/surface_metal.ogg"
+   },
+   {
+    "class": "loop",
+    "offline_correlation": 0.756,
+    "pair_shift_samples": 0,
+    "pair_snr_db": 54.9,
+    "path": "assets/audio/processed/kart/drift/surface_offroad.ogg"
+   },
+   {
+    "class": "loop",
+    "offline_correlation": 0.823,
+    "pair_shift_samples": 0,
+    "pair_snr_db": 57.8,
+    "path": "assets/audio/processed/kart/drift/surface_road.ogg"
+   },
+   {
+    "class": "loop",
+    "offline_correlation": 0.999,
+    "pair_shift_samples": 0,
+    "pair_snr_db": 70.8,
+    "path": "assets/audio/processed/kart/engine/engine_high.ogg"
+   },
+   {
+    "class": "loop",
+    "offline_correlation": 1.0,
+    "pair_shift_samples": 0,
+    "pair_snr_db": 71.3,
+    "path": "assets/audio/processed/kart/engine/engine_low.ogg"
+   },
+   {
+    "class": "loop",
+    "offline_correlation": 1.0,
+    "pair_shift_samples": 0,
+    "pair_snr_db": 71.1,
+    "path": "assets/audio/processed/kart/engine/engine_opponent.ogg"
+   },
+   {
+    "class": "loop",
+    "offline_correlation": 0.578,
+    "pair_shift_samples": 0,
+    "pair_snr_db": 63.8,
+    "path": "assets/audio/processed/kart/landing/airtime.ogg"
+   },
+   {
+    "class": "one-shot",
+    "offline_correlation": 0.999,
+    "pair_shift_samples": 4,
+    "pair_snr_db": 67.5,
+    "path": "assets/audio/processed/kart/landing/jump.ogg"
+   },
+   {
+    "class": "one-shot",
+    "offline_correlation": 0.97,
+    "pair_shift_samples": 0,
+    "pair_snr_db": 60.0,
+    "path": "assets/audio/processed/kart/landing/landing_heavy.ogg"
+   },
+   {
+    "class": "one-shot",
+    "offline_correlation": 0.972,
+    "pair_shift_samples": 0,
+    "pair_snr_db": 59.7,
+    "path": "assets/audio/processed/kart/landing/landing_light.ogg"
+   },
+   {
+    "class": "one-shot",
+    "offline_correlation": 0.971,
+    "pair_shift_samples": 0,
+    "pair_snr_db": 60.0,
+    "path": "assets/audio/processed/kart/landing/landing_medium.ogg"
+   },
+   {
+    "class": "loop",
+    "offline_correlation": 0.34,
+    "pair_shift_samples": 0,
+    "pair_snr_db": 54.3,
+    "path": "assets/audio/processed/kart/tyres/disc_sizzle.ogg"
+   },
+   {
+    "class": "one-shot",
+    "offline_correlation": 0.977,
+    "pair_shift_samples": 0,
+    "pair_snr_db": 68.2,
+    "path": "assets/audio/processed/kart/tyres/lockup.ogg"
+   },
+   {
+    "class": "loop",
+    "offline_correlation": 0.855,
+    "pair_shift_samples": 0,
+    "pair_snr_db": 70.4,
+    "path": "assets/audio/processed/kart/tyres/skid_loop.ogg"
+   },
+   {
+    "class": "music",
+    "offline_correlation": 0.946,
+    "pair_shift_samples": -43,
+    "pair_snr_db": 67.6,
+    "path": "assets/audio/processed/music/gaf/global_champion.ogg"
+   },
+   {
+    "class": "music-loop",
+    "offline_correlation": 0.985,
+    "pair_shift_samples": 0,
+    "pair_snr_db": 75.2,
+    "path": "assets/audio/processed/music/gaf/global_championship.ogg"
+   },
+   {
+    "class": "music-loop",
+    "offline_correlation": 0.996,
+    "pair_shift_samples": 0,
+    "pair_snr_db": 70.8,
+    "path": "assets/audio/processed/music/gaf/global_garage.ogg"
+   },
+   {
+    "class": "music-loop",
+    "offline_correlation": 0.964,
+    "pair_shift_samples": 0,
+    "pair_snr_db": 69.1,
+    "path": "assets/audio/processed/music/gaf/global_main_menu.ogg"
+   },
+   {
+    "class": "music",
+    "offline_correlation": 0.99,
+    "pair_shift_samples": -6,
+    "pair_snr_db": 52.5,
+    "path": "assets/audio/processed/music/gaf/global_podium.ogg"
+   },
+   {
+    "class": "music-loop",
+    "offline_correlation": 0.979,
+    "pair_shift_samples": 0,
+    "pair_snr_db": 71.2,
+    "path": "assets/audio/processed/music/gaf/global_results.ogg"
+   },
+   {
+    "class": "music-loop",
+    "offline_correlation": 0.982,
+    "pair_shift_samples": 0,
+    "pair_snr_db": 64.7,
+    "path": "assets/audio/processed/music/gaf/global_riff_rewind.ogg"
+   },
+   {
+    "class": "music-loop",
+    "offline_correlation": 0.981,
+    "pair_shift_samples": 0,
+    "pair_snr_db": 71.7,
+    "path": "assets/audio/processed/music/gaf/w01_01_iron_chorus.ogg"
+   },
+   {
+    "class": "music",
+    "offline_correlation": 0.974,
+    "pair_shift_samples": -20,
+    "pair_snr_db": 76.1,
+    "path": "assets/audio/processed/music/gaf/w01_01_iron_chorus_final_lap_v1.ogg"
+   },
+   {
+    "class": "music-loop",
+    "offline_correlation": 0.988,
+    "pair_shift_samples": 0,
+    "pair_snr_db": 67.0,
+    "path": "assets/audio/processed/music/gaf/w01_02_razorline_riot.ogg"
+   },
+   {
+    "class": "music",
+    "offline_correlation": 0.96,
+    "pair_shift_samples": -14,
+    "pair_snr_db": 75.2,
+    "path": "assets/audio/processed/music/gaf/w01_02_razorline_riot_final_lap_v1.ogg"
+   },
+   {
+    "class": "music",
+    "offline_correlation": 0.931,
+    "pair_shift_samples": -39,
+    "pair_snr_db": 73.8,
+    "path": "assets/audio/processed/music/gaf/w01_03_cathedral_of_ash_final_lap_v1.ogg"
+   },
+   {
+    "class": "music-loop",
+    "offline_correlation": 0.885,
+    "pair_shift_samples": 0,
+    "pair_snr_db": 59.0,
+    "path": "assets/audio/processed/music/gaf/w01_03_into_the_cathedral.ogg"
+   },
+   {
+    "class": "music",
+    "offline_correlation": 0.953,
+    "pair_shift_samples": -42,
+    "pair_snr_db": 72.4,
+    "path": "assets/audio/processed/music/gaf/w01_04_machine_reign_final_lap_v1.ogg"
+   },
+   {
+    "class": "music",
+    "offline_correlation": 0.927,
+    "pair_shift_samples": 0,
+    "pair_snr_db": 69.9,
+    "path": "assets/audio/processed/music/gaf/w01_04_machine_reign_final_lap_v2.ogg"
+   },
+   {
+    "class": "music-loop",
+    "offline_correlation": 0.893,
+    "pair_shift_samples": 0,
+    "pair_snr_db": 68.1,
+    "path": "assets/audio/processed/music/gaf/w01_04_thunderforge.ogg"
+   },
+   {
+    "class": "music-loop",
+    "offline_correlation": 0.951,
+    "pair_shift_samples": 0,
+    "pair_snr_db": 71.8,
+    "path": "assets/audio/processed/music/gaf/w01_05_frostfire_run.ogg"
+   },
+   {
+    "class": "music",
+    "offline_correlation": 0.999,
+    "pair_shift_samples": -16,
+    "pair_snr_db": 74.0,
+    "path": "assets/audio/processed/music/gaf/w01_05_frostfire_run_final_lap_v1.ogg"
+   },
+   {
+    "class": "music",
+    "offline_correlation": 0.981,
+    "pair_shift_samples": -33,
+    "pair_snr_db": 75.3,
+    "path": "assets/audio/processed/music/gaf/w01_sting_new_record_v1.ogg"
+   },
+   {
+    "class": "music",
+    "offline_correlation": 0.912,
+    "pair_shift_samples": -43,
+    "pair_snr_db": 74.6,
+    "path": "assets/audio/processed/music/gaf/w01_sting_reward_unlock_v1.ogg"
+   },
+   {
+    "class": "music",
+    "offline_correlation": 0.963,
+    "pair_shift_samples": -2,
+    "pair_snr_db": 75.0,
+    "path": "assets/audio/processed/music/gaf/w01_sting_victory_v1.ogg"
+   },
+   {
+    "class": "one-shot",
+    "offline_correlation": 0.999,
+    "pair_shift_samples": 0,
+    "pair_snr_db": 67.5,
+    "path": "assets/audio/processed/race/countdown.ogg"
+   },
+   {
+    "class": "long",
+    "offline_correlation": 0.974,
+    "pair_shift_samples": -1,
+    "pair_snr_db": 59.5,
+    "path": "assets/audio/processed/race/crowd_finish_swell_r1.ogg"
+   },
+   {
+    "class": "long",
+    "offline_correlation": 0.994,
+    "pair_shift_samples": -45,
+    "pair_snr_db": 54.7,
+    "path": "assets/audio/processed/race/crowd_finish_swell_r3.ogg"
+   },
+   {
+    "class": "long",
+    "offline_correlation": 0.989,
+    "pair_shift_samples": -44,
+    "pair_snr_db": 45.2,
+    "path": "assets/audio/processed/race/crowd_last_lap_swell_r1.ogg"
+   },
+   {
+    "class": "long",
+    "offline_correlation": 0.988,
+    "pair_shift_samples": -18,
+    "pair_snr_db": 45.5,
+    "path": "assets/audio/processed/race/crowd_last_lap_swell_r2.ogg"
+   },
+   {
+    "class": "long",
+    "offline_correlation": 0.994,
+    "pair_shift_samples": -2,
+    "pair_snr_db": 59.7,
+    "path": "assets/audio/processed/race/crowd_start_swell_r1.ogg"
+   },
+   {
+    "class": "long",
+    "offline_correlation": 0.975,
+    "pair_shift_samples": -13,
+    "pair_snr_db": 63.0,
+    "path": "assets/audio/processed/race/crowd_start_swell_r2.ogg"
+   },
+   {
+    "class": "one-shot",
+    "offline_correlation": 0.988,
+    "pair_shift_samples": 0,
+    "pair_snr_db": 69.3,
+    "path": "assets/audio/processed/race/final_lap.ogg"
+   },
+   {
+    "class": "one-shot",
+    "offline_correlation": 0.995,
+    "pair_shift_samples": 0,
+    "pair_snr_db": 68.4,
+    "path": "assets/audio/processed/race/finish.ogg"
+   },
+   {
+    "class": "one-shot",
+    "offline_correlation": 0.993,
+    "pair_shift_samples": 0,
+    "pair_snr_db": 68.8,
+    "path": "assets/audio/processed/race/go.ogg"
+   },
+   {
+    "class": "one-shot",
+    "offline_correlation": 0.997,
+    "pair_shift_samples": 0,
+    "pair_snr_db": 68.2,
+    "path": "assets/audio/processed/race/new_lap.ogg"
+   },
+   {
+    "class": "one-shot",
+    "offline_correlation": 0.997,
+    "pair_shift_samples": 0,
+    "pair_snr_db": 67.1,
+    "path": "assets/audio/processed/ui/back.ogg"
+   },
+   {
+    "class": "one-shot",
+    "offline_correlation": 0.99,
+    "pair_shift_samples": -1,
+    "pair_snr_db": 68.2,
+    "path": "assets/audio/processed/ui/challenge_complete.ogg"
+   },
+   {
+    "class": "one-shot",
+    "offline_correlation": 0.991,
+    "pair_shift_samples": -1,
+    "pair_snr_db": 66.5,
+    "path": "assets/audio/processed/ui/confirm.ogg"
+   },
+   {
+    "class": "one-shot",
+    "offline_correlation": 0.998,
+    "pair_shift_samples": 0,
+    "pair_snr_db": 63.8,
+    "path": "assets/audio/processed/ui/disabled.ogg"
+   },
+   {
+    "class": "one-shot",
+    "offline_correlation": 0.999,
+    "pair_shift_samples": 1,
+    "pair_snr_db": 66.1,
+    "path": "assets/audio/processed/ui/navigate.ogg"
+   },
+   {
+    "class": "one-shot",
+    "offline_correlation": 0.985,
+    "pair_shift_samples": -1,
+    "pair_snr_db": 69.2,
+    "path": "assets/audio/processed/ui/personal_best.ogg"
+   },
+   {
+    "class": "one-shot",
+    "offline_correlation": 0.983,
+    "pair_shift_samples": -9,
+    "pair_snr_db": 64.9,
+    "path": "assets/audio/processed/ui/reward_unlock.ogg"
+   },
+   {
+    "class": "one-shot",
+    "offline_correlation": 0.996,
+    "pair_shift_samples": 8,
+    "pair_snr_db": 62.6,
+    "path": "assets/audio/processed/ui/screen_transition.ogg"
+   },
+   {
+    "class": "loop",
+    "offline_correlation": 0.471,
+    "pair_shift_samples": 0,
+    "pair_snr_db": 63.7,
+    "path": "assets/audio/processed/weather/rain_heavy.ogg"
+   },
+   {
+    "class": "loop",
+    "offline_correlation": 0.314,
+    "pair_shift_samples": 0,
+    "pair_snr_db": 56.1,
+    "path": "assets/audio/processed/weather/rain_light.ogg"
+   },
+   {
+    "class": "loop",
+    "offline_correlation": 0.908,
+    "pair_shift_samples": 0,
+    "pair_snr_db": 59.7,
+    "path": "assets/audio/processed/weather/snow_swish.ogg"
+   },
+   {
+    "class": "one-shot",
+    "offline_correlation": 0.798,
+    "pair_shift_samples": 0,
+    "pair_snr_db": 70.4,
+    "path": "assets/audio/processed/weather/splash.ogg"
+   },
+   {
+    "class": "loop",
+    "offline_correlation": 0.507,
+    "pair_shift_samples": 0,
+    "pair_snr_db": 61.4,
+    "path": "assets/audio/processed/weather/tire_wet.ogg"
+   },
+   {
+    "class": "loop",
+    "offline_correlation": 0.966,
+    "pair_shift_samples": 0,
+    "pair_snr_db": 57.1,
+    "path": "assets/audio/processed/worlds/iron_chorus/crowd_distant.ogg"
+   },
+   {
+    "class": "loop",
+    "offline_correlation": 0.946,
+    "pair_shift_samples": 0,
+    "pair_snr_db": 56.1,
+    "path": "assets/audio/processed/worlds/iron_chorus/crowd_stage.ogg"
+   },
+   {
+    "class": "loop",
+    "offline_correlation": 0.962,
+    "pair_shift_samples": 0,
+    "pair_snr_db": 61.1,
+    "path": "assets/audio/processed/worlds/iron_chorus/furnace_steam.ogg"
+   },
+   {
+    "class": "loop",
+    "offline_correlation": 0.995,
+    "pair_shift_samples": 0,
+    "pair_snr_db": 60.1,
+    "path": "assets/audio/processed/worlds/iron_chorus/industrial_hum.ogg"
+   },
+   {
+    "class": "loop",
+    "offline_correlation": 0.986,
+    "pair_shift_samples": 0,
+    "pair_snr_db": 53.9,
+    "path": "assets/audio/processed/worlds/iron_chorus/machinery.ogg"
+   },
+   {
+    "class": "one-shot",
+    "offline_correlation": 0.95,
+    "pair_shift_samples": -2,
+    "pair_snr_db": 56.3,
+    "path": "assets/audio/processed/worlds/iron_chorus/metal_clank.ogg"
+   },
+   {
+    "class": "one-shot",
+    "offline_correlation": 0.909,
+    "pair_shift_samples": 0,
+    "pair_snr_db": 60.4,
+    "path": "assets/audio/processed/worlds/iron_chorus/steam_1.ogg"
+   },
+   {
+    "class": "one-shot",
+    "offline_correlation": 0.92,
+    "pair_shift_samples": 0,
+    "pair_snr_db": 61.6,
+    "path": "assets/audio/processed/worlds/iron_chorus/steam_2.ogg"
+   },
+   {
+    "class": "one-shot",
+    "offline_correlation": 0.904,
+    "pair_shift_samples": 2,
+    "pair_snr_db": 61.5,
+    "path": "assets/audio/processed/worlds/iron_chorus/steam_3.ogg"
+   },
+   {
+    "class": "loop",
+    "offline_correlation": 0.993,
+    "pair_shift_samples": 0,
+    "pair_snr_db": 62.1,
+    "path": "assets/audio/processed/worlds/iron_chorus/tunnel_rumble.ogg"
+   },
+   {
+    "class": "long",
+    "offline_correlation": 0.998,
+    "pair_shift_samples": 0,
+    "pair_snr_db": 78.3,
+    "path": "assets/audio/processed/worlds/metal_world_1/bell_toll.ogg"
+   },
+   {
+    "class": "loop",
+    "offline_correlation": 0.998,
+    "pair_shift_samples": 0,
+    "pair_snr_db": 62.1,
+    "path": "assets/audio/processed/worlds/metal_world_1/cavern_drone.ogg"
+   },
+   {
+    "class": "loop",
+    "offline_correlation": 0.937,
+    "pair_shift_samples": 0,
+    "pair_snr_db": 57.9,
+    "path": "assets/audio/processed/worlds/metal_world_1/chain_rattle.ogg"
+   },
+   {
+    "class": "loop",
+    "offline_correlation": 0.768,
+    "pair_shift_samples": 0,
+    "pair_snr_db": 56.6,
+    "path": "assets/audio/processed/worlds/metal_world_1/fire_crackle.ogg"
+   },
+   {
+    "class": "loop",
+    "offline_correlation": 0.9,
+    "pair_shift_samples": 0,
+    "pair_snr_db": 55.6,
+    "path": "assets/audio/processed/worlds/metal_world_1/machinery_hard.ogg"
+   },
+   {
+    "class": "one-shot",
+    "offline_correlation": 0.986,
+    "pair_shift_samples": -7,
+    "pair_snr_db": 58.9,
+    "path": "assets/audio/processed/worlds/metal_world_1/press_thud.ogg"
+   },
+   {
+    "class": "one-shot",
+    "offline_correlation": 0.679,
+    "pair_shift_samples": -2,
+    "pair_snr_db": 56.1,
+    "path": "assets/audio/processed/worlds/metal_world_1/spark_zap.ogg"
+   },
+   {
+    "class": "one-shot",
+    "offline_correlation": 0.998,
+    "pair_shift_samples": 1,
+    "pair_snr_db": 52.7,
+    "path": "assets/audio/processed/worlds/metal_world_1/structure_creak.ogg"
+   },
+   {
+    "class": "loop",
+    "offline_correlation": 0.995,
+    "pair_shift_samples": 0,
+    "pair_snr_db": 61.9,
+    "path": "assets/audio/processed/worlds/metal_world_1/wind_gust.ogg"
+   },
+   {
+    "class": "loop",
+    "offline_correlation": 0.893,
+    "pair_shift_samples": 0,
+    "pair_snr_db": 60.1,
+    "path": "assets/audio/processed/worlds/metal_world_1/wind_high.ogg"
+   },
+   {
+    "class": "loop",
+    "offline_correlation": 0.999,
+    "pair_shift_samples": 0,
+    "pair_snr_db": 70.5,
+    "path": "assets/processed/iron-chorus.ogg"
+   },
+   {
+    "class": "one-shot",
+    "offline_correlation": 1.0,
+    "pair_shift_samples": 0,
+    "pair_snr_db": 64.6,
+    "path": "assets/processed/ui/menu-cue.ogg"
+   },
+   {
+    "class": "one-shot",
+    "offline_correlation": 0.999,
+    "pair_shift_samples": 0,
+    "pair_snr_db": 67.4,
+    "path": "assets/processed/ui/menu-pulse.ogg"
+   }
+  ],
+  "sounds_in_recording": 264,
+  "worst": [
+   {
+    "class": "loop",
+    "offline_correlation": 0.975,
+    "pair_shift_samples": 0,
+    "pair_snr_db": 43.3,
+    "path": "assets/audio/processed/gaf/ambient_frostfire.ogg"
+   },
+   {
+    "class": "long",
+    "offline_correlation": 0.989,
+    "pair_shift_samples": -44,
+    "pair_snr_db": 45.2,
+    "path": "assets/audio/processed/race/crowd_last_lap_swell_r1.ogg"
+   },
+   {
+    "class": "long",
+    "offline_correlation": 0.988,
+    "pair_shift_samples": -18,
+    "pair_snr_db": 45.5,
+    "path": "assets/audio/processed/race/crowd_last_lap_swell_r2.ogg"
+   },
+   {
+    "class": "loop",
+    "offline_correlation": 0.947,
+    "pair_shift_samples": 0,
+    "pair_snr_db": 50.2,
+    "path": "assets/audio/processed/gaf/ambient_scrapyard.ogg"
+   },
+   {
+    "class": "music",
+    "offline_correlation": 0.99,
+    "pair_shift_samples": -6,
+    "pair_snr_db": 52.5,
+    "path": "assets/audio/processed/music/gaf/global_podium.ogg"
+   },
+   {
+    "class": "one-shot",
+    "offline_correlation": 0.998,
+    "pair_shift_samples": 1,
+    "pair_snr_db": 52.7,
+    "path": "assets/audio/processed/worlds/metal_world_1/structure_creak.ogg"
+   },
+   {
+    "class": "loop",
+    "offline_correlation": 0.986,
+    "pair_shift_samples": 0,
+    "pair_snr_db": 53.9,
+    "path": "assets/audio/processed/worlds/iron_chorus/machinery.ogg"
+   },
+   {
+    "class": "loop",
+    "offline_correlation": 0.34,
+    "pair_shift_samples": 0,
+    "pair_snr_db": 54.3,
+    "path": "assets/audio/processed/kart/tyres/disc_sizzle.ogg"
+   }
+  ]
+ },
+ "schema": "rr-audio-formats-engine/1",
+ "stream0": {
+  "analysis": {
+   "ladder": [
+    {
+     "bytes": 40650,
+     "engine_db": -11.95,
+     "error_db": 0.05,
+     "expected_db": -12.0,
+     "format": "wav16",
+     "id": "l_sfx_wav16",
+     "kind": "sfx",
+     "played": true
+    },
+    {
+     "bytes": 10334,
+     "engine_db": -11.99,
+     "error_db": 0.01,
+     "expected_db": -12.0,
+     "format": "wav_adpcm",
+     "id": "l_sfx_wav_adpcm",
+     "kind": "sfx",
+     "played": true
+    },
+    {
+     "bytes": 7279,
+     "engine_db": -11.91,
+     "error_db": 0.09,
+     "expected_db": -12.0,
+     "format": "vorbis_q4",
+     "id": "l_sfx_vorbis_q4",
+     "kind": "sfx",
+     "played": true
+    },
+    {
+     "bytes": 8718,
+     "engine_db": -11.81,
+     "error_db": 0.19,
+     "expected_db": -12.0,
+     "format": "vorbis_q6",
+     "id": "l_sfx_vorbis_q6",
+     "kind": "sfx",
+     "played": true
+    },
+    {
+     "bytes": 10876,
+     "engine_db": -11.93,
+     "error_db": 0.07,
+     "expected_db": -12.0,
+     "format": "vorbis_q8",
+     "id": "l_sfx_vorbis_q8",
+     "kind": "sfx",
+     "played": true
+    },
+    {
+     "bytes": 4181,
+     "engine_db": null,
+     "error_db": null,
+     "expected_db": -12.0,
+     "format": "opus_64k",
+     "id": "l_sfx_opus_64k",
+     "kind": "sfx",
+     "played": false
+    },
+    {
+     "bytes": 6536,
+     "engine_db": null,
+     "error_db": null,
+     "expected_db": -12.0,
+     "format": "opus_96k",
+     "id": "l_sfx_opus_96k",
+     "kind": "sfx",
+     "played": false
+    },
+    {
+     "bytes": 1411278,
+     "engine_db": -12.54,
+     "error_db": -0.05,
+     "expected_db": -12.49,
+     "format": "wav16",
+     "id": "l_music_wav16",
+     "kind": "music",
+     "played": true
+    },
+    {
+     "bytes": 355422,
+     "engine_db": -12.43,
+     "error_db": 0.06,
+     "expected_db": -12.49,
+     "format": "wav_adpcm",
+     "id": "l_music_wav_adpcm",
+     "kind": "music",
+     "played": true
+    },
+    {
+     "bytes": 112926,
+     "engine_db": -11.82,
+     "error_db": 0.67,
+     "expected_db": -12.49,
+     "format": "vorbis_q4",
+     "id": "l_music_vorbis_q4",
+     "kind": "music",
+     "played": true
+    },
+    {
+     "bytes": 171415,
+     "engine_db": -12.39,
+     "error_db": 0.1,
+     "expected_db": -12.49,
+     "format": "vorbis_q6",
+     "id": "l_music_vorbis_q6",
+     "kind": "music",
+     "played": true
+    },
+    {
+     "bytes": 245816,
+     "engine_db": -12.6,
+     "error_db": -0.11,
+     "expected_db": -12.49,
+     "format": "vorbis_q8",
+     "id": "l_music_vorbis_q8",
+     "kind": "music",
+     "played": true
+    },
+    {
+     "bytes": 69272,
+     "engine_db": null,
+     "error_db": null,
+     "expected_db": -12.49,
+     "format": "opus_64k",
+     "id": "l_music_opus_64k",
+     "kind": "music",
+     "played": false
+    },
+    {
+     "bytes": 104931,
+     "engine_db": null,
+     "error_db": null,
+     "expected_db": -12.49,
+     "format": "opus_96k",
+     "id": "l_music_opus_96k",
+     "kind": "music",
+     "played": false
+    }
+   ],
+   "meter_offset_db": -3.06
+  },
+  "archive_bytes": 45426059,
+  "done": true,
+  "error_kinds": {
+   "ERROR:ENGINE: Unable to create engine web-server (-N)": 1,
+   "ERROR:GAMEOBJECT: Could not instantiate game object from prototype /bench/lad_l_music_opus_Nk.goc.": 2,
+   "ERROR:GAMEOBJECT: Could not instantiate game object from prototype /bench/lad_l_sfx_opus_Nk.goc.": 2,
+   "ERROR:GAMESYS: The collection /bench/lad_l_music_opus_Nk.collectionc could not be loaded.": 2,
+   "ERROR:GAMESYS: The collection /bench/lad_l_sfx_opus_Nk.collectionc could not be loaded.": 2
+  },
+  "ladder_fail": [
+   "l_sfx_opus_64k",
+   "l_sfx_opus_96k",
+   "l_music_opus_64k",
+   "l_music_opus_96k"
+  ],
+  "mode": {
+   "cache": 4194304,
+   "chunk": 262144,
+   "preload": 262144,
+   "stream": 0
+  },
+  "rt_begin": {
+   "rss_kb": 164888.0
+  },
+  "rt_done": {
+   "hwm_kb": 251660.0,
+   "rss_after_load_kb": 252564.0,
+   "rss_kb": 208888.0
+  },
+  "rt_items_played": 132,
+  "rt_loaded": {
+   "files": 132.0,
+   "hwm_kb": 252564.0,
+   "rss_kb": 252564.0,
+   "seconds": 0.0247
+  },
+  "rt_unloaded": {
+   "hwm_kb": 251660.0,
+   "rss_kb": 201648.0
+  },
+  "seconds": 163.2,
+  "skipped_formats": [],
+  "start": {
+   "hwm_kb": 155428.0,
+   "rss_kb": 155428.0,
+   "stream": 0.0
+  }
+ },
+ "stream1_project_cache": {
+  "analysis": null,
+  "archive_bytes": 45478610,
+  "done": false,
+  "error_kinds": {
+   "ERROR:ENGINE: Unable to create engine web-server (-N)": 1,
+   "ERROR:GAMEOBJECT: Could not instantiate game object from prototype /bench/lad_l_music_opus_Nk.goc.": 2,
+   "ERROR:GAMEOBJECT: Could not instantiate game object from prototype /bench/lad_l_sfx_opus_Nk.goc.": 2,
+   "ERROR:GAMESYS: Cannot fit sound data chunk of size N. Update the sound.stream_cache_size to larger size": 360,
+   "ERROR:GAMESYS: The collection /bench/lad_l_music_opus_Nk.collectionc could not be loaded.": 2,
+   "ERROR:GAMESYS: The collection /bench/lad_l_sfx_opus_Nk.collectionc could not be loaded.": 2
+  },
+  "ladder_fail": [
+   "l_sfx_opus_64k",
+   "l_sfx_opus_96k",
+   "l_music_opus_64k",
+   "l_music_opus_96k"
+  ],
+  "mode": {
+   "cache": 4194304,
+   "chunk": 262144,
+   "preload": 262144,
+   "stream": 1
+  },
+  "rt_begin": {
+   "rss_kb": 161712.0
+  },
+  "rt_done": null,
+  "rt_items_played": 80,
+  "rt_loaded": {
+   "files": 132.0,
+   "hwm_kb": 179368.0,
+   "rss_kb": 179368.0,
+   "seconds": 0.0097
+  },
+  "rt_unloaded": null,
+  "seconds": 240.0,
+  "skipped_formats": [],
+  "start": {
+   "hwm_kb": 155280.0,
+   "rss_kb": 155280.0,
+   "stream": 1.0
+  }
+ }
+}

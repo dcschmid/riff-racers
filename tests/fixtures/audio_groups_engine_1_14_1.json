@@ -1,0 +1,1198 @@
+{
+ "all_ok": true,
+ "anchors_s": {
+  "ambience": 2.58,
+  "music": 2.64,
+  "sfx": 2.58,
+  "ui": 2.58
+ },
+ "checks": {
+  "ambience": {
+   "baseline_dbfs": -23.16,
+   "g000": {
+    "dbfs": -120.0,
+    "silent": true
+   },
+   "g025": {
+    "delta_db": -12.05,
+    "expected_db": -12.04,
+    "ok": true
+   },
+   "g050": {
+    "delta_db": -6.03,
+    "expected_db": -6.02,
+    "ok": true
+   },
+   "m050": {
+    "delta_db": -6.03,
+    "expected_db": -6.02,
+    "ok": true
+   },
+   "m050_g050": {
+    "delta_db": -12.05,
+    "expected_db": -12.04,
+    "ok": true
+   },
+   "meter": {
+    "master_in_meter": 0.999,
+    "others_silent": true,
+    "peak_g050": 0.03474,
+    "peak_g100": 0.0695,
+    "ratio": 0.4999
+   },
+   "reset": {
+    "against": "g100",
+    "delta_db": -0.01,
+    "ok": true
+   },
+   "storm": {
+    "against": "g050",
+    "delta_db": 0.0,
+    "ok": true
+   }
+  },
+  "engine_table_matches_sliders": {
+   "mismatches": [],
+   "ok": true
+  },
+  "focus": {
+   "nofocus_dbfs": -120.0,
+   "refocus_delta_db": 0.0,
+   "restored": true,
+   "silent": true
+  },
+  "music": {
+   "baseline_dbfs": -19.95,
+   "g000": {
+    "dbfs": -120.0,
+    "silent": true
+   },
+   "g025": {
+    "delta_db": -12.04,
+    "expected_db": -12.04,
+    "ok": true
+   },
+   "g050": {
+    "delta_db": -6.03,
+    "expected_db": -6.02,
+    "ok": true
+   },
+   "m050": {
+    "delta_db": -6.03,
+    "expected_db": -6.02,
+    "ok": true
+   },
+   "m050_g050": {
+    "delta_db": -12.04,
+    "expected_db": -12.04,
+    "ok": true
+   },
+   "meter": {
+    "master_in_meter": null,
+    "note": "a one-shot: it has ended when the meter is read",
+    "others_silent": true,
+    "ratio": null
+   },
+   "reset": {
+    "against": "g100",
+    "delta_db": 0.0,
+    "ok": true
+   },
+   "storm": {
+    "against": "g050",
+    "delta_db": 0.0,
+    "ok": true
+   }
+  },
+  "muted_voice_runs_on": {
+   "audible_after_unmute": true,
+   "dbfs": -14.81
+  },
+  "routing": {
+   "cheer_ambience_zero": {
+    "dbfs": -120.0,
+    "expected": "silent",
+    "ok": true
+   },
+   "cheer_ui_zero": {
+    "dbfs": -16.08,
+    "expected": "audible",
+    "ok": true
+   },
+   "swell_ambience_only": {
+    "dbfs": -15.23,
+    "expected": "audible",
+    "ok": true
+   },
+   "swell_sfx_only": {
+    "dbfs": -120.0,
+    "expected": "silent",
+    "ok": true
+   }
+  },
+  "sfx": {
+   "baseline_dbfs": -15.94,
+   "g000": {
+    "dbfs": -120.0,
+    "silent": true
+   },
+   "g025": {
+    "delta_db": -12.04,
+    "expected_db": -12.04,
+    "ok": true
+   },
+   "g050": {
+    "delta_db": -6.02,
+    "expected_db": -6.02,
+    "ok": true
+   },
+   "m050": {
+    "delta_db": -6.02,
+    "expected_db": -6.02,
+    "ok": true
+   },
+   "m050_g050": {
+    "delta_db": -12.04,
+    "expected_db": -12.04,
+    "ok": true
+   },
+   "meter": {
+    "master_in_meter": 1.0,
+    "others_silent": true,
+    "peak_g050": 0.07392,
+    "peak_g100": 0.14784,
+    "ratio": 0.5
+   },
+   "reset": {
+    "against": "g100",
+    "delta_db": 0.0,
+    "ok": true
+   },
+   "storm": {
+    "against": "g050",
+    "delta_db": 0.0,
+    "ok": true
+   }
+  },
+  "ui": {
+   "baseline_dbfs": -14.99,
+   "g000": {
+    "dbfs": -120.0,
+    "silent": true
+   },
+   "g025": {
+    "delta_db": -12.04,
+    "expected_db": -12.04,
+    "ok": true
+   },
+   "g050": {
+    "delta_db": -6.02,
+    "expected_db": -6.02,
+    "ok": true
+   },
+   "m050": {
+    "delta_db": -6.02,
+    "expected_db": -6.02,
+    "ok": true
+   },
+   "m050_g050": {
+    "delta_db": -12.04,
+    "expected_db": -12.04,
+    "ok": true
+   },
+   "meter": {
+    "master_in_meter": null,
+    "note": "a one-shot: it has ended when the meter is read",
+    "others_silent": true,
+    "ratio": null
+   },
+   "reset": {
+    "against": "g100",
+    "delta_db": 0.0,
+    "ok": true
+   },
+   "storm": {
+    "against": "g050",
+    "delta_db": 0.0,
+    "ok": true
+   }
+  }
+ },
+ "engine": "Defold 1.14.1 (debug)",
+ "groups": {
+  "count": 5,
+  "names": [
+   "ambience",
+   "master",
+   "music",
+   "sfx",
+   "ui"
+  ]
+ },
+ "offset_s": 2.55,
+ "phases": {
+  "ambience_g000": {
+   "engine_gains": {
+    "ambience": 0.0,
+    "master": 1.0,
+    "music": 0.3,
+    "sfx": 0.3,
+    "ui": 0.3
+   },
+   "meter_peak": {
+    "ambience": 0.0,
+    "music": 0.0,
+    "sfx": 0.0,
+    "ui": 0.0
+   },
+   "peak_dbfs": -120.0,
+   "stored": {
+    "ambience": 0.0,
+    "master": 1.0,
+    "music": 0.3,
+    "sfx": 0.3,
+    "ui": 0.3
+   }
+  },
+  "ambience_g025": {
+   "engine_gains": {
+    "ambience": 0.25,
+    "master": 1.0,
+    "music": 0.3,
+    "sfx": 0.3,
+    "ui": 0.3
+   },
+   "meter_peak": {
+    "ambience": 0.01736,
+    "music": 0.0,
+    "sfx": 0.0,
+    "ui": 0.0
+   },
+   "peak_dbfs": -35.21,
+   "stored": {
+    "ambience": 0.25,
+    "master": 1.0,
+    "music": 0.3,
+    "sfx": 0.3,
+    "ui": 0.3
+   }
+  },
+  "ambience_g050": {
+   "engine_gains": {
+    "ambience": 0.5,
+    "master": 1.0,
+    "music": 0.3,
+    "sfx": 0.3,
+    "ui": 0.3
+   },
+   "meter_peak": {
+    "ambience": 0.03474,
+    "music": 0.0,
+    "sfx": 0.0,
+    "ui": 0.0
+   },
+   "peak_dbfs": -29.19,
+   "stored": {
+    "ambience": 0.5,
+    "master": 1.0,
+    "music": 0.3,
+    "sfx": 0.3,
+    "ui": 0.3
+   }
+  },
+  "ambience_g100": {
+   "engine_gains": {
+    "ambience": 1.0,
+    "master": 1.0,
+    "music": 0.3,
+    "sfx": 0.3,
+    "ui": 0.3
+   },
+   "meter_peak": {
+    "ambience": 0.0695,
+    "music": 0.0,
+    "sfx": 0.0,
+    "ui": 0.0
+   },
+   "peak_dbfs": -23.16,
+   "stored": {
+    "ambience": 1.0,
+    "master": 1.0,
+    "music": 0.3,
+    "sfx": 0.3,
+    "ui": 0.3
+   }
+  },
+  "ambience_m050": {
+   "engine_gains": {
+    "ambience": 1.0,
+    "master": 0.5,
+    "music": 0.3,
+    "sfx": 0.3,
+    "ui": 0.3
+   },
+   "meter_peak": {
+    "ambience": 0.06943,
+    "music": 0.0,
+    "sfx": 0.0,
+    "ui": 0.0
+   },
+   "peak_dbfs": -29.19,
+   "stored": {
+    "ambience": 1.0,
+    "master": 0.5,
+    "music": 0.3,
+    "sfx": 0.3,
+    "ui": 0.3
+   }
+  },
+  "ambience_m050_g050": {
+   "engine_gains": {
+    "ambience": 0.5,
+    "master": 0.5,
+    "music": 0.3,
+    "sfx": 0.3,
+    "ui": 0.3
+   },
+   "meter_peak": {
+    "ambience": 0.03472,
+    "music": 0.0,
+    "sfx": 0.0,
+    "ui": 0.0
+   },
+   "peak_dbfs": -35.21,
+   "stored": {
+    "ambience": 0.5,
+    "master": 0.5,
+    "music": 0.3,
+    "sfx": 0.3,
+    "ui": 0.3
+   }
+  },
+  "ambience_reset": {
+   "engine_gains": {
+    "ambience": 1.0,
+    "master": 1.0,
+    "music": 1.0,
+    "sfx": 1.0,
+    "ui": 1.0
+   },
+   "meter_peak": {
+    "ambience": 0.06943,
+    "music": 0.0,
+    "sfx": 0.0,
+    "ui": 0.0
+   },
+   "peak_dbfs": -23.17,
+   "stored": {
+    "ambience": 1.0,
+    "master": 1.0,
+    "music": 1.0,
+    "sfx": 1.0,
+    "ui": 1.0
+   }
+  },
+  "ambience_storm": {
+   "engine_gains": {
+    "ambience": 0.5,
+    "master": 1.0,
+    "music": 0.3,
+    "sfx": 0.3,
+    "ui": 0.3
+   },
+   "meter_peak": {
+    "ambience": 0.03472,
+    "music": 0.0,
+    "sfx": 0.0,
+    "ui": 0.0
+   },
+   "peak_dbfs": -29.19,
+   "stored": {
+    "ambience": 0.5,
+    "master": 1.0,
+    "music": 0.3,
+    "sfx": 0.3,
+    "ui": 0.3
+   }
+  },
+  "cheer_ambience_zero": {
+   "engine_gains": {
+    "ambience": 0.0,
+    "master": 1.0,
+    "music": 1.0,
+    "sfx": 1.0,
+    "ui": 1.0
+   },
+   "meter_peak": {
+    "ambience": 0.0,
+    "music": 0.0,
+    "sfx": 0.0,
+    "ui": 0.0
+   },
+   "peak_dbfs": -120.0,
+   "stored": {
+    "ambience": 0.0,
+    "master": 1.0,
+    "music": 1.0,
+    "sfx": 1.0,
+    "ui": 1.0
+   }
+  },
+  "cheer_ui_zero": {
+   "engine_gains": {
+    "ambience": 1.0,
+    "master": 1.0,
+    "music": 1.0,
+    "sfx": 1.0,
+    "ui": 0.0
+   },
+   "meter_peak": {
+    "ambience": 0.10929,
+    "music": 0.0,
+    "sfx": 0.0,
+    "ui": 0.0
+   },
+   "peak_dbfs": -16.08,
+   "stored": {
+    "ambience": 1.0,
+    "master": 1.0,
+    "music": 1.0,
+    "sfx": 1.0,
+    "ui": 0.0
+   }
+  },
+  "music_g000": {
+   "engine_gains": {
+    "ambience": 0.3,
+    "master": 1.0,
+    "music": 0.0,
+    "sfx": 0.3,
+    "ui": 0.3
+   },
+   "meter_peak": {
+    "ambience": 0.0,
+    "music": 0.0,
+    "sfx": 0.0,
+    "ui": 0.0
+   },
+   "peak_dbfs": -120.0,
+   "stored": {
+    "ambience": 0.3,
+    "master": 1.0,
+    "music": 0.0,
+    "sfx": 0.3,
+    "ui": 0.3
+   }
+  },
+  "music_g025": {
+   "engine_gains": {
+    "ambience": 0.3,
+    "master": 1.0,
+    "music": 0.25,
+    "sfx": 0.3,
+    "ui": 0.3
+   },
+   "meter_peak": {
+    "ambience": 0.0,
+    "music": 0.00051,
+    "sfx": 0.0,
+    "ui": 0.0
+   },
+   "peak_dbfs": -31.99,
+   "stored": {
+    "ambience": 0.3,
+    "master": 1.0,
+    "music": 0.25,
+    "sfx": 0.3,
+    "ui": 0.3
+   }
+  },
+  "music_g050": {
+   "engine_gains": {
+    "ambience": 0.3,
+    "master": 1.0,
+    "music": 0.5,
+    "sfx": 0.3,
+    "ui": 0.3
+   },
+   "meter_peak": {
+    "ambience": 0.0,
+    "music": 0.00117,
+    "sfx": 0.0,
+    "ui": 0.0
+   },
+   "peak_dbfs": -25.98,
+   "stored": {
+    "ambience": 0.3,
+    "master": 1.0,
+    "music": 0.5,
+    "sfx": 0.3,
+    "ui": 0.3
+   }
+  },
+  "music_g100": {
+   "engine_gains": {
+    "ambience": 0.3,
+    "master": 1.0,
+    "music": 1.0,
+    "sfx": 0.3,
+    "ui": 0.3
+   },
+   "meter_peak": {
+    "ambience": 0.0,
+    "music": 0.0033,
+    "sfx": 0.0,
+    "ui": 0.0
+   },
+   "peak_dbfs": -19.95,
+   "stored": {
+    "ambience": 0.3,
+    "master": 1.0,
+    "music": 1.0,
+    "sfx": 0.3,
+    "ui": 0.3
+   }
+  },
+  "music_m050": {
+   "engine_gains": {
+    "ambience": 0.3,
+    "master": 0.5,
+    "music": 1.0,
+    "sfx": 0.3,
+    "ui": 0.3
+   },
+   "meter_peak": {
+    "ambience": 0.0,
+    "music": 0.00205,
+    "sfx": 0.0,
+    "ui": 0.0
+   },
+   "peak_dbfs": -25.98,
+   "stored": {
+    "ambience": 0.3,
+    "master": 0.5,
+    "music": 1.0,
+    "sfx": 0.3,
+    "ui": 0.3
+   }
+  },
+  "music_m050_g050": {
+   "engine_gains": {
+    "ambience": 0.3,
+    "master": 0.5,
+    "music": 0.5,
+    "sfx": 0.3,
+    "ui": 0.3
+   },
+   "meter_peak": {
+    "ambience": 0.0,
+    "music": 0.00103,
+    "sfx": 0.0,
+    "ui": 0.0
+   },
+   "peak_dbfs": -31.99,
+   "stored": {
+    "ambience": 0.3,
+    "master": 0.5,
+    "music": 0.5,
+    "sfx": 0.3,
+    "ui": 0.3
+   }
+  },
+  "music_reset": {
+   "engine_gains": {
+    "ambience": 1.0,
+    "master": 1.0,
+    "music": 1.0,
+    "sfx": 1.0,
+    "ui": 1.0
+   },
+   "meter_peak": {
+    "ambience": 0.0,
+    "music": 0.00205,
+    "sfx": 0.0,
+    "ui": 0.0
+   },
+   "peak_dbfs": -19.95,
+   "stored": {
+    "ambience": 1.0,
+    "master": 1.0,
+    "music": 1.0,
+    "sfx": 1.0,
+    "ui": 1.0
+   }
+  },
+  "music_storm": {
+   "engine_gains": {
+    "ambience": 0.3,
+    "master": 1.0,
+    "music": 0.5,
+    "sfx": 0.3,
+    "ui": 0.3
+   },
+   "meter_peak": {
+    "ambience": 0.0,
+    "music": 0.00117,
+    "sfx": 0.0,
+    "ui": 0.0
+   },
+   "peak_dbfs": -25.98,
+   "stored": {
+    "ambience": 0.3,
+    "master": 1.0,
+    "music": 0.5,
+    "sfx": 0.3,
+    "ui": 0.3
+   }
+  },
+  "sfx_g000": {
+   "engine_gains": {
+    "ambience": 0.3,
+    "master": 1.0,
+    "music": 0.3,
+    "sfx": 0.0,
+    "ui": 0.3
+   },
+   "meter_peak": {
+    "ambience": 0.0,
+    "music": 0.0,
+    "sfx": 0.0,
+    "ui": 0.0
+   },
+   "peak_dbfs": -120.0,
+   "stored": {
+    "ambience": 0.3,
+    "master": 1.0,
+    "music": 0.3,
+    "sfx": 0.0,
+    "ui": 0.3
+   }
+  },
+  "sfx_g025": {
+   "engine_gains": {
+    "ambience": 0.3,
+    "master": 1.0,
+    "music": 0.3,
+    "sfx": 0.25,
+    "ui": 0.3
+   },
+   "meter_peak": {
+    "ambience": 0.0,
+    "music": 0.0,
+    "sfx": 0.03696,
+    "ui": 0.0
+   },
+   "peak_dbfs": -27.98,
+   "stored": {
+    "ambience": 0.3,
+    "master": 1.0,
+    "music": 0.3,
+    "sfx": 0.25,
+    "ui": 0.3
+   }
+  },
+  "sfx_g050": {
+   "engine_gains": {
+    "ambience": 0.3,
+    "master": 1.0,
+    "music": 0.3,
+    "sfx": 0.5,
+    "ui": 0.3
+   },
+   "meter_peak": {
+    "ambience": 0.0,
+    "music": 0.0,
+    "sfx": 0.07392,
+    "ui": 0.0
+   },
+   "peak_dbfs": -21.96,
+   "stored": {
+    "ambience": 0.3,
+    "master": 1.0,
+    "music": 0.3,
+    "sfx": 0.5,
+    "ui": 0.3
+   }
+  },
+  "sfx_g100": {
+   "engine_gains": {
+    "ambience": 0.3,
+    "master": 1.0,
+    "music": 0.3,
+    "sfx": 1.0,
+    "ui": 0.3
+   },
+   "meter_peak": {
+    "ambience": 0.0,
+    "music": 0.0,
+    "sfx": 0.14784,
+    "ui": 0.0
+   },
+   "peak_dbfs": -15.94,
+   "stored": {
+    "ambience": 0.3,
+    "master": 1.0,
+    "music": 0.3,
+    "sfx": 1.0,
+    "ui": 0.3
+   }
+  },
+  "sfx_m050": {
+   "engine_gains": {
+    "ambience": 0.3,
+    "master": 0.5,
+    "music": 0.3,
+    "sfx": 1.0,
+    "ui": 0.3
+   },
+   "meter_peak": {
+    "ambience": 0.0,
+    "music": 0.0,
+    "sfx": 0.14784,
+    "ui": 0.0
+   },
+   "peak_dbfs": -21.96,
+   "stored": {
+    "ambience": 0.3,
+    "master": 0.5,
+    "music": 0.3,
+    "sfx": 1.0,
+    "ui": 0.3
+   }
+  },
+  "sfx_m050_g050": {
+   "engine_gains": {
+    "ambience": 0.3,
+    "master": 0.5,
+    "music": 0.3,
+    "sfx": 0.5,
+    "ui": 0.3
+   },
+   "meter_peak": {
+    "ambience": 0.0,
+    "music": 0.0,
+    "sfx": 0.07392,
+    "ui": 0.0
+   },
+   "peak_dbfs": -27.98,
+   "stored": {
+    "ambience": 0.3,
+    "master": 0.5,
+    "music": 0.3,
+    "sfx": 0.5,
+    "ui": 0.3
+   }
+  },
+  "sfx_nofocus": {
+   "engine_gains": {
+    "ambience": 0.3,
+    "master": 0.0,
+    "music": 0.3,
+    "sfx": 1.0,
+    "ui": 0.3
+   },
+   "meter_peak": {
+    "ambience": 0.0,
+    "music": 0.0,
+    "sfx": 0.0,
+    "ui": 0.0
+   },
+   "peak_dbfs": -120.0,
+   "stored": {
+    "ambience": 0.3,
+    "master": 1.0,
+    "music": 0.3,
+    "sfx": 1.0,
+    "ui": 0.3
+   }
+  },
+  "sfx_refocus": {
+   "engine_gains": {
+    "ambience": 0.3,
+    "master": 1.0,
+    "music": 0.3,
+    "sfx": 1.0,
+    "ui": 0.3
+   },
+   "meter_peak": {
+    "ambience": 0.0,
+    "music": 0.0,
+    "sfx": 0.14784,
+    "ui": 0.0
+   },
+   "peak_dbfs": -15.94,
+   "stored": {
+    "ambience": 0.3,
+    "master": 1.0,
+    "music": 0.3,
+    "sfx": 1.0,
+    "ui": 0.3
+   }
+  },
+  "sfx_reset": {
+   "engine_gains": {
+    "ambience": 1.0,
+    "master": 1.0,
+    "music": 1.0,
+    "sfx": 1.0,
+    "ui": 1.0
+   },
+   "meter_peak": {
+    "ambience": 0.0,
+    "music": 0.0,
+    "sfx": 0.14784,
+    "ui": 0.0
+   },
+   "peak_dbfs": -15.94,
+   "stored": {
+    "ambience": 1.0,
+    "master": 1.0,
+    "music": 1.0,
+    "sfx": 1.0,
+    "ui": 1.0
+   }
+  },
+  "sfx_storm": {
+   "engine_gains": {
+    "ambience": 0.3,
+    "master": 1.0,
+    "music": 0.3,
+    "sfx": 0.5,
+    "ui": 0.3
+   },
+   "meter_peak": {
+    "ambience": 0.0,
+    "music": 0.0,
+    "sfx": 0.07392,
+    "ui": 0.0
+   },
+   "peak_dbfs": -21.96,
+   "stored": {
+    "ambience": 0.3,
+    "master": 1.0,
+    "music": 0.3,
+    "sfx": 0.5,
+    "ui": 0.3
+   }
+  },
+  "silence_end": {
+   "engine_gains": {
+    "ambience": 1.0,
+    "master": 1.0,
+    "music": 1.0,
+    "sfx": 1.0,
+    "ui": 1.0
+   },
+   "meter_peak": {
+    "ambience": 0.17901,
+    "music": 0.0,
+    "sfx": 0.0,
+    "ui": 0.0
+   },
+   "peak_dbfs": -14.81,
+   "stored": {
+    "ambience": 1.0,
+    "master": 1.0,
+    "music": 1.0,
+    "sfx": 1.0,
+    "ui": 1.0
+   }
+  },
+  "swell_ambience_only": {
+   "engine_gains": {
+    "ambience": 1.0,
+    "master": 1.0,
+    "music": 1.0,
+    "sfx": 0.0,
+    "ui": 1.0
+   },
+   "meter_peak": {
+    "ambience": 0.16059,
+    "music": 0.0,
+    "sfx": 0.0,
+    "ui": 0.0
+   },
+   "peak_dbfs": -15.23,
+   "stored": {
+    "ambience": 1.0,
+    "master": 1.0,
+    "music": 1.0,
+    "sfx": 0.0,
+    "ui": 1.0
+   }
+  },
+  "swell_sfx_only": {
+   "engine_gains": {
+    "ambience": 0.0,
+    "master": 1.0,
+    "music": 1.0,
+    "sfx": 1.0,
+    "ui": 1.0
+   },
+   "meter_peak": {
+    "ambience": 0.0,
+    "music": 0.0,
+    "sfx": 0.0,
+    "ui": 0.0
+   },
+   "peak_dbfs": -120.0,
+   "stored": {
+    "ambience": 0.0,
+    "master": 1.0,
+    "music": 1.0,
+    "sfx": 1.0,
+    "ui": 1.0
+   }
+  },
+  "ui_g000": {
+   "engine_gains": {
+    "ambience": 0.3,
+    "master": 1.0,
+    "music": 0.3,
+    "sfx": 0.3,
+    "ui": 0.0
+   },
+   "meter_peak": {
+    "ambience": 0.0,
+    "music": 0.0,
+    "sfx": 0.0,
+    "ui": 0.0
+   },
+   "peak_dbfs": -120.0,
+   "stored": {
+    "ambience": 0.3,
+    "master": 1.0,
+    "music": 0.3,
+    "sfx": 0.3,
+    "ui": 0.0
+   }
+  },
+  "ui_g025": {
+   "engine_gains": {
+    "ambience": 0.3,
+    "master": 1.0,
+    "music": 0.3,
+    "sfx": 0.3,
+    "ui": 0.25
+   },
+   "meter_peak": {
+    "ambience": 0.0,
+    "music": 0.0,
+    "sfx": 0.0,
+    "ui": 0.0
+   },
+   "peak_dbfs": -27.03,
+   "stored": {
+    "ambience": 0.3,
+    "master": 1.0,
+    "music": 0.3,
+    "sfx": 0.3,
+    "ui": 0.25
+   }
+  },
+  "ui_g050": {
+   "engine_gains": {
+    "ambience": 0.3,
+    "master": 1.0,
+    "music": 0.3,
+    "sfx": 0.3,
+    "ui": 0.5
+   },
+   "meter_peak": {
+    "ambience": 0.0,
+    "music": 0.0,
+    "sfx": 0.0,
+    "ui": 0.0
+   },
+   "peak_dbfs": -21.01,
+   "stored": {
+    "ambience": 0.3,
+    "master": 1.0,
+    "music": 0.3,
+    "sfx": 0.3,
+    "ui": 0.5
+   }
+  },
+  "ui_g100": {
+   "engine_gains": {
+    "ambience": 0.3,
+    "master": 1.0,
+    "music": 0.3,
+    "sfx": 0.3,
+    "ui": 1.0
+   },
+   "meter_peak": {
+    "ambience": 0.0,
+    "music": 0.0,
+    "sfx": 0.0,
+    "ui": 0.0
+   },
+   "peak_dbfs": -14.99,
+   "stored": {
+    "ambience": 0.3,
+    "master": 1.0,
+    "music": 0.3,
+    "sfx": 0.3,
+    "ui": 1.0
+   }
+  },
+  "ui_m050": {
+   "engine_gains": {
+    "ambience": 0.3,
+    "master": 0.5,
+    "music": 0.3,
+    "sfx": 0.3,
+    "ui": 1.0
+   },
+   "meter_peak": {
+    "ambience": 0.0,
+    "music": 0.0,
+    "sfx": 0.0,
+    "ui": 0.0
+   },
+   "peak_dbfs": -21.01,
+   "stored": {
+    "ambience": 0.3,
+    "master": 0.5,
+    "music": 0.3,
+    "sfx": 0.3,
+    "ui": 1.0
+   }
+  },
+  "ui_m050_g050": {
+   "engine_gains": {
+    "ambience": 0.3,
+    "master": 0.5,
+    "music": 0.3,
+    "sfx": 0.3,
+    "ui": 0.5
+   },
+   "meter_peak": {
+    "ambience": 0.0,
+    "music": 0.0,
+    "sfx": 0.0,
+    "ui": 0.0
+   },
+   "peak_dbfs": -27.03,
+   "stored": {
+    "ambience": 0.3,
+    "master": 0.5,
+    "music": 0.3,
+    "sfx": 0.3,
+    "ui": 0.5
+   }
+  },
+  "ui_reset": {
+   "engine_gains": {
+    "ambience": 1.0,
+    "master": 1.0,
+    "music": 1.0,
+    "sfx": 1.0,
+    "ui": 1.0
+   },
+   "meter_peak": {
+    "ambience": 0.0,
+    "music": 0.0,
+    "sfx": 0.0,
+    "ui": 0.0
+   },
+   "peak_dbfs": -14.99,
+   "stored": {
+    "ambience": 1.0,
+    "master": 1.0,
+    "music": 1.0,
+    "sfx": 1.0,
+    "ui": 1.0
+   }
+  },
+  "ui_storm": {
+   "engine_gains": {
+    "ambience": 0.3,
+    "master": 1.0,
+    "music": 0.3,
+    "sfx": 0.3,
+    "ui": 0.5
+   },
+   "meter_peak": {
+    "ambience": 0.0,
+    "music": 0.0,
+    "sfx": 0.0,
+    "ui": 0.0
+   },
+   "peak_dbfs": -21.01,
+   "stored": {
+    "ambience": 0.3,
+    "master": 1.0,
+    "music": 0.3,
+    "sfx": 0.3,
+    "ui": 0.5
+   }
+  }
+ },
+ "schema": "rr-audio-groups-engine/1",
+ "sound_api": [
+  "get_group_gain",
+  "get_group_name",
+  "get_groups",
+  "get_peak",
+  "get_rms",
+  "is_music_playing",
+  "is_phone_call_active",
+  "pause",
+  "play",
+  "set_gain",
+  "set_group_gain",
+  "set_pan",
+  "stop"
+ ],
+ "sounds": {
+  "challenge_complete": {
+   "bank": "ui",
+   "bus": "ui",
+   "category": "ui",
+   "group": "ui"
+  },
+  "crowd_distant": {
+   "bank": "iron_chorus",
+   "bus": "crowd",
+   "category": "ambience",
+   "group": "ambience"
+  },
+  "crowd_podium_cheer": {
+   "bank": "ui",
+   "bus": "crowd",
+   "category": "sfx",
+   "group": "ambience"
+  },
+  "crowd_start_swell": {
+   "bank": "race",
+   "bus": "crowd",
+   "category": "sfx",
+   "group": "ambience"
+  },
+  "engine_low": {
+   "bank": "race",
+   "bus": "engines",
+   "category": "sfx",
+   "group": "sfx"
+  }
+ },
+ "storms": {
+  "ambience_storm": {
+   "calls": 400,
+   "us_per_call": 2.5
+  },
+  "music_storm": {
+   "calls": 400,
+   "us_per_call": 1.5
+  },
+  "sfx_storm": {
+   "calls": 400,
+   "us_per_call": 1.51
+  },
+  "ui_storm": {
+   "calls": 400,
+   "us_per_call": 1.2
+  }
+ }
+}
