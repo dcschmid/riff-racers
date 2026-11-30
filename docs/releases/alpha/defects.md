@@ -218,4 +218,4 @@ Nichts gepusht, kein Lauf auf GitHub, kein Secret, kein Upload. Status: Workflow
 | A13-05 | P3 | Nicht gepinnt: Runner-Image (nur `ubuntu-24.04`), `lua5.4` aus dem Ubuntu-Archiv | dokumentiert |
 | A13-06 | P3 | Repository-Einstellung „SHA-Pinning erzwingen“ steht auf false | auf Wunsch des Inhabers |
 | A13-07 | P3 | Jeder Push auf `main`/`demo` startet `ci.yml` und verbraucht Freikontingent an Minuten (private Repositories) | dokumentiert |
-
+| A13-08 | P2 (behoben) | **Frischer Klon von `origin`: sechs Tests in `tests/test_audio_final.py` schlugen fehl** (Sprint-4-Historie `118b04c..18fc682a` fehlt, seit `demo` auf dem Squash-Commit von `origin/main` sitzt; sie existiert dort nur als `refs/pull/2/head`). Lokal fiel es nicht auf, weil der Objektspeicher die Commits hat | behoben: Tests werden bei fehlender Historie übersprungen; lokal laufen sie weiter. Folge: in der CI sind diese sechs Audits übersprungen |

@@ -19,6 +19,7 @@ WP12: erfüllt (Skript, Allowlist, ein echter Test-Upload; offen nur die itch-Ap
 | **Release-Verify** (nur von Hand, `actions: read`): Lauf, Artefakt, Digest, Hashes, Commit und jede Datei gegen die Freigabe; `publish_itch.py --mode validate`; lädt nichts hoch | `release-verify.yml` |
 | Toolchain: Python 3.14.10 mit **Hash-Liste** aller Pakete, Temurin 25.0.5.1+2 mit SHA-256, Installer, der vor dem Entpacken prüft; Defold/bob weiter über `tools/defold-version.json` | `tools/ci/*` |
 | Verifizierer: Lauf (abgeschlossen, Erfolg, `workflow_dispatch`, richtiger Workflow, kein Fork, Branch, Commit), Artefakt (genau eines, nicht abgelaufen, Digest = ZIP-SHA-256), Paket-Hashes, RC-Manifest `frozen`, Datei-für-Datei-Prüfung; Bundle-Ordner werden aus den ZIPs mit den Ausführbar-Bits der ZIP-Attribute neu aufgebaut; Pfade können den Zielordner nicht verlassen | `tools/ci/verify_run.py`, `rc_manifest.verify(manifest, root)` |
+| `tests/test_audio_final.py`: sechs Sprint-4-Historien-Audits werden übersprungen, wenn `118b04c`/`18fc682a` nicht im Klon sind (fand die Nachbildung der CI) | `tests/test_audio_final.py` |
 | Tests: Richtlinien der Workflows (nur drei Dateien, Aktionen nur aus der Allowlist und auf Commit-SHA, kein `secrets.`, kein `butler`, keine gefährlichen Trigger, keine Schreibrechte, keine Ausdrücke in Shell-Blöcken, Timeouts, `persist-credentials: false`, Aufbewahrung ≤ 14 Tage, Pins konsistent), JDK-Installer, Verifizierer mit 20 Manipulationsfällen | `tests/test_ci_workflows.py` (11 Tests) |
 
 ## 3. Ausgeführte Befehle und Ergebnisse
@@ -31,8 +32,8 @@ WP12: erfüllt (Skript, Allowlist, ein echter Test-Upload; offen nur die itch-Ap
 | `tools/ci/install_jdk.py` (echter Download, 141 MB) | SHA-256 und Größe stimmen mit dem Pin, `java -version`: Temurin 25.0.5.1+2 |
 | `java -jar bob.jar --version` mit diesem JDK | bob 1.14.1 (sha1 `ee283d4d…`), `bob.jar`-SHA-256 gleich dem Pin |
 | Artefakt wie im Workflow aus dem alten Kandidaten gepackt, `verify_run.py` mit nachgebildeten GitHub-Antworten (Manifest-Status nur für diese Probe auf `frozen`) | **PASS**: 295 MB, 145 Bundle-Dateien (94 + 51) aus den ZIPs neu aufgebaut, Ausführbar-Bits erhalten |
-| `tests.test_ci_workflows` (mit und ohne PyYAML), `tests.test_releases` | PASS (11 + 21 Tests); mit PyYAML auch die YAML-Struktur aller Workflows |
-| Nachbildung des CI-Testjobs: frischer flacher Klon (`--depth 1`), frische Python-Umgebung **nur aus der Hash-Liste**, `./tools/validate` (voll) | @@EMULATION@@ |
+| `tests.test_ci_workflows` (mit und ohne PyYAML), `tests.test_releases`, `tests.test_audio_final` | PASS (11 + 21 + 35 Tests); mit PyYAML auch die YAML-Struktur aller Workflows |
+| Nachbildung des CI-Testjobs: frischer flacher Klon (`--depth 1`), frische Python-Umgebung **nur aus der Hash-Liste**, `./tools/validate` (voll) | **Erster Lauf: 1 Datei rot** (`tests/test_audio_final.py`, 6 Tests), alles andere grün. Ursache: diese Audits lesen die alte Sprint-4-Historie `118b04c..18fc682a`; `demo` sitzt seit dem Rebase auf dem Squash-Commit von `origin/main`, die alten Commits gibt es auf `origin` nur als `refs/pull/2/head`. Lokal liefen sie, weil mein Objektspeicher sie noch hat (A13-08). Behoben: die sechs Tests werden übersprungen, wenn die Commits fehlen (Muster wie im selben File); lokal laufen sie weiter. **Zweiter Lauf, voller Stand `be46cad`: `./tools/validate` PASS in 581 s: 142 Lua-Module PASS, 1457 Tests OK (114 Dateien, 6 übersprungen), Content und Lua Exit 0.** Es hängt also nichts an lokalen, nicht versionierten Dateien; auf einem echten Runner ist es dennoch NOT RUN |
 | `actionlint` | **NOT RUN**: Herunterladen und Ausführen der Binärdatei wurde in dieser Sitzung abgelehnt und nicht umgangen |
 
 ## 4. Abnahmekriterien
@@ -65,6 +66,7 @@ WP12: erfüllt (Skript, Allowlist, ein echter Test-Upload; offen nur die itch-Ap
 - **Speicher:** das Artefakt belegt rund 295 MB von (laut Dokumentation) 500 MB; ein zweites Artefakt muss das erste verdrängen (Aufbewahrung 7 Tage, Löschen von Hand).
 - **Defold-Build-Server:** die native Erweiterung wird dort gebaut; Ausfall = kein Build; die Quellen der Erweiterung verlassen den Rechner (wie bei lokalen Builds).
 - **Nicht gepinnt:** Runner-Image (nur die Bezeichnung `ubuntu-24.04`), `lua5.4` aus dem Ubuntu-Archiv.
+- **Übersprungene Audits in jedem frischen Klon:** die sechs Sprint-4-Historien-Tests laufen nur dort, wo `118b04c..18fc682a` vorhanden ist (hier und überall, wo `git fetch origin refs/pull/2/head` gemacht wurde). In der CI sind sie übersprungen; sie prüfen die abgeschlossene Sprint-4-Historie, nicht den Release-Kandidaten.
 - **Eigene Prüfsummen:** Temurin-Hash und Hash-Liste stammen aus Herstellerquellen (Adoptium-API, PyPI) und wurden nicht unabhängig gegengeprüft.
 - **Freigabewerte aus demselben Lauf:** wer sie nur aus der Build-Zusammenfassung kopiert, prüft nichts unabhängig; das Runbook verlangt die Werte aus dem getesteten Artefakt.
 
