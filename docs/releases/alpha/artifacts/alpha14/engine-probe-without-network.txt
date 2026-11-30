@@ -1,0 +1,3 @@
+SHELL_STATE MAIN_MENU
+SHELL_FOCUS MAIN_MENU 1
+UPDATE_CHECK status=error latest=nil reason=status 0

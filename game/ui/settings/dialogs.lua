@@ -48,6 +48,14 @@ end
 function M.accept(self)
  local d=self.carry.dialog;local o=d.options
  if d.kind=="display" then M.close(self);require("game.core.preferences.display").restart(state.settings);return end
+ -- A new profile only ever replaces a protected one, and keeps the old files (profile.start_new); the new profile is written at once so it exists on disk.
+ if d.kind=="new_profile" then
+  local store=require "game.core.progression.profile"
+  local ok=store.start_new()
+  M.close(self)
+  if ok then state.settings=store.current;self.carry.saved_at=self.time;view.send("save_settings",true) else require("game.ui.common.audio").play("disabled") end
+  return
+ end
  if d.kind=="swap" then bindings.assign(state.settings.preferences.controls.bindings,o.kind,o.action,o.source,true)
  elseif d.kind=="all" then schema.reset(state.settings)
  elseif d.kind=="category" then schema.reset(state.settings,o.category)

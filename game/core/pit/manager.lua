@@ -202,6 +202,9 @@ function M.step(session,id,kart,dt)
     if p.off>P.hold_time and p.state~="RACING" then
         leave(session,p,id)
         p.state="RACING";p.bay,p.wait,p.approach=0,0,0;p.duration,p.service,p.fitted=nil,nil,nil
+        -- An AI that was handed the pit route on its approach and never reached the lane (the request timed out in traffic) races again: it must not go on
+        -- along the lane's route at racing speed without the machine (Frostfire Run, Encore, seed 606: a kart drove the lane's entry at 18 m/s).
+        if ai and ai.route and ai.route.kind=="pit" then ai.route,ai.route_state=nil,nil end
     end
     local a=owner.anchors
     if p.state=="RACING" then

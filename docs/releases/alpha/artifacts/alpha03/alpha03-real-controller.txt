@@ -1,0 +1,25 @@
+# Real controller session, 2026-11-29 (8BitDo Ultimate 2C, USB, Linux)
+# device: usb-8BitDo_8BitDo_Ultimate_2C_Wireless_Controller, js0: 8 buttons, 8 axes; resting state read for 3 s: axes 0,1,3,4,6,7 = 0, axes 2,5 (triggers) = -32767, 0 events
+# engine log of the session (first boot = windowed, then the display-mode restart into fullscreen; the owner played after the restart):
+1:ERROR:ENGINE: Unable to create engine web-server (-1)
+3:ERROR:SCRIPT: game/app/input_router.lua:227: attempt to index field 'nav' (a nil value)
+7:ERROR:SCRIPT: game/ui/common/navigation.lua:104: attempt to index local 'self' (a nil value)
+23:INFO:INPUT: Gamepad 0 '8BitDo Ultimate 2C Wireless Controller' guid=03000000c82d00000a31000014010000
+24:WARNING:INPUT: No gamepad map found for gamepad 1 (Framework Laptop 16 Keyboard Module - ISO System Control). The raw gamepad map will be used.
+25:INFO:INPUT: Gamepad 1 'Framework Laptop 16 Keyboard Module - ISO System Control' guid=03000000ac3200001800000011010000 using raw fallback (legacy=true).
+39:DEBUG:SCRIPT: RIFF_BUILD version=0.1.0 channel=dev platform=Linux architecture=x86_64 build=0.1.0-dev-a1e93c5-d48a857d633e dirty=false
+40:DEBUG:SCRIPT: RIFF_DISPLAY running_fullscreen=false wanted=true applied=0
+51:INFO:INPUT: Gamepad 0 '8BitDo Ultimate 2C Wireless Controller' guid=03000000c82d00000a31000014010000
+52:WARNING:INPUT: No gamepad map found for gamepad 1 (Framework Laptop 16 Keyboard Module - ISO System Control). The raw gamepad map will be used.
+53:INFO:INPUT: Gamepad 1 'Framework Laptop 16 Keyboard Module - ISO System Control' guid=03000000ac3200001800000011010000 using raw fallback (legacy=true).
+67:DEBUG:SCRIPT: RIFF_BUILD version=0.1.0 channel=dev platform=Linux architecture=x86_64 build=0.1.0-dev-a1e93c5-d48a857d633e dirty=false
+68:DEBUG:SCRIPT: RIFF_DISPLAY running_fullscreen=true wanted=true applied=1
+69:DEBUG:SCRIPT: RIFF_DISPLAY wm_fullscreen want=true was=false requested=true (pid)
+70:DEBUG:SCRIPT: RIFF_PIT state=PIT_REQUESTED driver=1
+71:DEBUG:SCRIPT: RIFF_PIT state=RACING driver=1 cancelled
+73:DEBUG:SCRIPT: RIFF_PIT state=PIT_REQUESTED driver=1
+74:DEBUG:SCRIPT: RIFF_PIT state=RACING driver=1 cancelled
+75:DEBUG:SCRIPT: RIFF_PIT state=PIT_REQUESTED driver=1
+76:DEBUG:SCRIPT: RIFF_PIT state=RACING driver=1 cancelled
+
+# reproduction of the two script errors: 3/3 with --config=racing.project_arg (display-mode restart), 0/2 without it

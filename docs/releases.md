@@ -123,6 +123,32 @@ loader and license are included. Linux cross-building proves packaging;
 test. See the maintained [matrix](platform-test-matrix.md) and
 [candidate verification](release-verification.md) for observed results and remaining gates.
 
+## Alpha builds (0.1.0-alpha.1, ALPHA-06)
+
+The public alpha uses the `beta` channel (release engine, developer flags ignored), the `itch` distribution
+(no launcher, no updater in the ZIPs) and the wordmark "Alpha". A release candidate is SemVer build metadata:
+`--rc N` records `+rc.N` in the manifest (`rc`, `version_full`), `build-info.txt`, the RIFF_BUILD log line and the
+title label ("Alpha v0.1.0-alpha.1+rc.1"). Only Linux and Windows are alpha targets; HTML5 is out of scope.
+Evidence and open blockers: [alpha/ALPHA-06.md](releases/alpha/ALPHA-06.md), [alpha/license-audit.md](releases/alpha/license-audit.md).
+
+```sh
+git status --short                      # must be empty: a dirty tree is recorded as dirty=true
+rm -rf dist/beta/0.1.0-alpha.1          # a new commit needs a clean output folder (a platform build refuses a manifest of another commit)
+./scripts/build-release.sh 0.1.0-alpha.1 beta linux   --distribution itch --rc 1
+./scripts/build-release.sh 0.1.0-alpha.1 beta windows --distribution itch --rc 1   # same commit; reuses the validation PASS of the same tree
+(cd dist/beta/0.1.0-alpha.1 && sha256sum -c checksums/SHA256SUMS.txt)
+B=dist/beta/0.1.0-alpha.1
+python3 tools/release/license_audit.py --out <evidence-dir> --bundle $B/linux/RiffRacers --bundle $B/windows/RiffRacers \
+    --bob-report $B/reports/linux-bob.json --bob-report $B/reports/windows-bob.json
+```
+
+ZIPs: `RiffRacers-Alpha-v0.1.0-alpha.1-beta-{Linux,Windows}-x86_64.zip` in `dist/beta/0.1.0-alpha.1/packages/`.
+After building: unpack each ZIP into a fresh folder (with a space in the path), compare every file with
+`package-files.json`, search the bundles for secrets/personal data, run the Linux bundle with real key presses
+(XTest under `gamescope --backend headless`; `gamescopectl screenshot` takes real pictures there) and quit through the
+menu. Protocol and scripts: `docs/releases/alpha/artifacts/alpha06/`. No byte-identical build is claimed; run the
+whole procedure again on the final commit after the last feature work (ALPHA-14/15).
+
 ## Candidate to public release
 
 Development → release candidate → edit version source → clean committed candidate

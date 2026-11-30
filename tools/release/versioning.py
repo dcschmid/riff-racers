@@ -64,6 +64,13 @@ def identity(root=ROOT):
     return dict(commit=commit, dirty=dirty, source_fingerprint=digest.hexdigest(), source_date_epoch=epoch)
 
 
+def public_itch_target():
+    """account/slug of the public itch.io project (tools/release/itch-targets.json); the game derives the update query and the product page from it."""
+    target = json.loads((ROOT / 'tools/release/itch-targets.json').read_text())['targets']['public']['project']
+    if not re.fullmatch(r'[a-z0-9_-]+/[a-z0-9_-]+', target or ''): raise ValueError('itch-targets.json: the public target is not account/slug')
+    return target
+
+
 def settings(path, channel=None, platform='linux', provenance=None, distribution=None):
     version = read_version()
     channel = channel or version['BUILD_CHANNEL']
@@ -73,10 +80,16 @@ def settings(path, channel=None, platform='linux', provenance=None, distribution
     if distribution not in ('standalone', 'steam', 'itch', 'web'): raise ValueError('Invalid distribution')
     if platform == 'html5': distribution = 'web'
     build_id = '-'.join((version['GAME_VERSION'], channel, provenance['commit'][:7], provenance['source_fingerprint'][:12]))
-    lines = ['[project]', 'version = ' + version['GAME_VERSION'], '', '[release]', 'channel = ' + channel,
+    rc = str(provenance.get('rc') or '')
+    # A7-03: desktop release builds write a log (log.txt beside the executable on Windows, overwritten at every start) so that a bug report can carry it; nothing is sent anywhere
+    log = ['write_log_file = 2'] if channel != 'dev' and platform != 'html5' else []
+    lines = ['[project]', 'version = ' + version['GAME_VERSION'], *log, '', '[release]', 'channel = ' + channel, *(['rc = ' + rc] if rc else []),
              'architecture = ' + ('wasm32' if platform == 'html5' else 'x86_64'),
              'commit = ' + provenance['commit'], 'dirty = ' + str(int(provenance['dirty'])), 'build_id = ' + build_id,
              'source_fingerprint = ' + provenance['source_fingerprint'], 'distribution = ' + distribution]
+    # ALPHA-14: the itch.io desktop build asks api.itch.io/wharf/latest for a newer version; the account/slug is the public project of tools/release/itch-targets.json (one source)
+    if distribution == 'itch' and channel != 'dev' and platform != 'html5':
+        lines[lines.index('[release]') + 1:lines.index('[release]') + 1] = ['update_target = ' + public_itch_target()]
     if channel != 'dev':
         lines += ['', '[racing]', 'boot_mode = shell', 'test_music = 0', 'audio_debug = 0', 'unlock_all = 0',
                   '', '[physics]', 'debug = 0', '', '[profiler]', 'enabled = 0']

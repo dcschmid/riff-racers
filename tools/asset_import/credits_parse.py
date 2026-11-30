@@ -52,6 +52,8 @@ def notices(root):
             path = f['path'].replace('assets/audio/licenses/', 'licenses/audio/').replace('assets/licenses/', 'licenses/assets/').replace('tools/release/', 'licenses/')
             lines.append('License file: ' + path)
         lines.append('')
+    extra = root / 'assets/licenses/third-party-extra.txt'      # entries whose licence is not in the registry's closed list (generated-audio models, SDL_GameControllerDB)
+    if extra.is_file(): lines.extend(extra.read_text().rstrip('\n').split('\n') + [''])
     return '\n'.join(lines) + '\n'
 
 def audit(root, data=None):

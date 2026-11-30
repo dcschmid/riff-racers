@@ -199,6 +199,20 @@ check(p.s==210,"off-lane grace keeps the last measured station")
 idle(off,1,P.hold_time+1)
 check(p.state=="RACING","lane-loss timeout restores racing")
 check(not off.pit.busy[1],"lane-loss timeout frees the bay")
+-- A request that times out on the approach (the racer never reached the lane in traffic) takes the AI's pit route away: it races on, it does not drive the lane without the machine.
+local lost=session(lane(),1)
+lost.karts[1].pit=manager.new();lost.ai[1]={route={kind="pit",id="lane"}}
+manager.request(lost,1,lost.karts[1])
+check(lost.karts[1].pit.state=="PIT_REQUESTED","a request on the road is pending")
+lost.karts[1].x,lost.karts[1].z=-30,60
+idle(lost,1,P.hold_time+1)
+check(lost.karts[1].pit.state=="RACING","a request that never reaches the lane times out")
+check(lost.ai[1].route==nil,"the timed-out AI no longer follows the lane's route")
+local other=session(lane(),1)
+other.karts[1].pit=manager.new();other.ai[1]={route={kind="corridor",id="cut"}}
+manager.request(other,1,other.karts[1]);other.karts[1].x,other.karts[1].z=-30,60
+idle(other,1,P.hold_time+1)
+check(other.ai[1].route and other.ai[1].route.kind=="corridor","a shortcut route is not touched by the timeout")
 
 -- 6. the advisor: a suggestion, never a decision - green silence, the last lap is a race to run, the red
 --    band asks, the yellow band plans, a road that wants other rubber makes the compound call. -------------

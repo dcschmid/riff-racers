@@ -87,11 +87,20 @@ local function pit_intrusions(probe,session)
                 local machine=k.pit
                 local servicing=machine and machine.state~="RACING"
                 local done=session.race.drivers[i].finished==true
+                -- A lane with a `merge` marker before its exit (Thunderforge, Frostfire Run: 93 m of exit arc) hands the kart back to the race at the merge (manager.lua,
+                -- PIT_MERGE -> RACING) while it is still on lane ground. After a COMPLETED stop that stretch is the way out, not an intrusion: counted apart (exit_run=).
+                local leaving=false
+                if not servicing and not done and session.ai[i] and (session.ai[i].pit_done or 0)>0 then
+                    local merge
+                    for _,m in ipairs(track.pitlane.markers or {}) do if m.kind=="merge" then merge=m.s end end
+                    leaving=merge~=nil and (pitlane.progress(track,k.x,k.z) or 0)>=merge-3
+                end
                 if servicing then
                     probe.pit_visits=probe.pit_visits+1;probe.pit_visitors[i]=true
                 elseif done then probe.pit_after_finish=probe.pit_after_finish+1
+                elseif leaving then probe.pit_exit_run=(probe.pit_exit_run or 0)+1
                 else probe.pit_ticks=probe.pit_ticks+1 end
-                if not probe.pit_karts[i] and not servicing then      -- the first tick of every intruder, with what the kart was doing (a weather side effect shows here)
+                if not probe.pit_karts[i] and not servicing and not leaving then      -- the first tick of every intruder, with what the kart was doing (a weather side effect shows here)
                     local st=session.puddle_state and session.puddle_state[i] or {}
                     local a=session.ai[i] or {}
                     print(string.format("FOUNDATION_PIT_FIRST kart=%d driver=%s t=%.1f node=%s x=%.1f z=%.1f speed=%.1f drifting=%s ai_state=%s lane=%.2f lat=%.2f dist=%.1f hydro=%.2f depth=%.2f recent_hydro=%s finished=%s finish_time=%s",
@@ -125,7 +134,7 @@ function M.check(probe,session,dt)
         end
         print(string.format("FOUNDATION_HAZARDS total_hits=%d worst_repeat=%d hazards_hit=%d of %d laps=%d",total,worst,#ids,#(session.track.timed_hazards or {}),session.track.laps))
         assert(worst<=session.track.laps,"a hazard caught one driver more than once per lap")
-        if session.track.pitlane then print(string.format("FOUNDATION_PIT ai_ticks_on_lane_only_ground=%d pit_visits=%d visitors=%d after_finish=%d karts=%d",probe.pit_ticks or 0,probe.pit_visits or 0,(function() local n=0;for _ in pairs(probe.pit_visitors or {}) do n=n+1 end;return n end)(),probe.pit_after_finish or 0,(function() local n=0;for _ in pairs(probe.pit_karts or {}) do n=n+1 end;return n end)())) end
+        if session.track.pitlane then print(string.format("FOUNDATION_PIT ai_ticks_on_lane_only_ground=%d pit_visits=%d visitors=%d after_finish=%d exit_run=%d karts=%d",probe.pit_ticks or 0,probe.pit_visits or 0,(function() local n=0;for _ in pairs(probe.pit_visitors or {}) do n=n+1 end;return n end)(),probe.pit_after_finish or 0,probe.pit_exit_run or 0,(function() local n=0;for _ in pairs(probe.pit_karts or {}) do n=n+1 end;return n end)())) end
         assert(not session.track.pitlane or (probe.pit_ticks or 0)==0,"an AI kart drove onto the pit lane")
         if probe.weather_peak then
             local w,peak=session.weather,probe.weather_peak

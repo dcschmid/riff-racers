@@ -422,7 +422,7 @@ def main():
         elif rel.startswith('assets/audio/source/gaf/'):
             gaf_key = Path(rel).name.replace('_phrase-v2.wav', '')
             creator, source_ref, lic = 'GAF ACE-Step/SA3 (generated)', rel, 'LicenseRef-Project-Generated'
-        elif rel.startswith('assets/audio/processed/gaf/'):
+        elif rel.startswith('assets/audio/processed/gaf/') and any(str(l.get('source', '')).startswith('assets/audio/source/gaf/') for l in recipes.get(stem_key, {}).get('layers', [])) or (rel.startswith('assets/audio/processed/gaf/') and stem_key not in recipes):    # ALPHA-08: the five ambience beds are rebuilt from CC0 recordings and synthesized noise; only files cut from a GAF master are attributed to the generator
             gaf_key = Path(rel).stem
             creator, source_ref, lic = 'GAF SA3 (generated)', f'assets/audio/source/gaf/{gaf_key}_phrase-v2.wav', 'LicenseRef-Project-Generated'
         elif rel in registry_licence:

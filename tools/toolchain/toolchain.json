@@ -1,0 +1,17 @@
+{
+ "schema": 1,
+ "_comment": "Pinned toolchain for reproducible LOCAL release builds (ALPHA-13; the GitHub Actions path was dropped by the owner on 2026-11-30, builds and uploads run on the owner's machine). Defold and bob are pinned in tools/defold-version.json (bob.jar sha256, fetched from d.defold.com and verified by tools/defold_build.py), the bundled Linux/Windows runtime files in tools/release/runtime-lock.json. This file pins the Java runtime and the Python version of the validation venv.",
+ "python": "3.14.10",
+ "python_requirements": "tools/toolchain/requirements-validate.txt",
+ "jdk": {
+  "vendor": "Eclipse Temurin",
+  "release": "jdk-25.0.5.1+2",
+  "version_output": "25.0.5.1",
+  "url": "https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.5.1%2B2/OpenJDK25U-jdk_x64_linux_hotspot_25.0.5.1_2.tar.gz",
+  "sha256": "760f91b22c3efc9bd1b64ff950598231be82928cc807e30691a0e7a2995a62c0",
+  "size": 141362230,
+  "source": "https://api.adoptium.net/v3/assets/latest/25/hotspot?architecture=x64&image_type=jdk&os=linux&vendor=eclipse (checksum field of the release, 2026-11-30)"
+ },
+ "jdk_use": "python3 tools/toolchain/install_jdk.py --dest .cache/jdk-<date>, then JAVA_HOME=<printed path> PATH=$JAVA_HOME/bin:$PATH ./scripts/build-release.sh ... (checked: bob 1.14.1 runs with it)",
+ "build_server_note": "native/riff_window is a native extension: bob builds it on Defold's public build server (build.defold.com), also in local release builds"
+}

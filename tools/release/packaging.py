@@ -6,13 +6,14 @@ import zipfile
 from release.runtime import sha256
 from release.versioning import ROOT, dump
 
+EDITION = 'alpha'   # E-3: the public wordmark is "Alpha" (was "Demo"); the launcher/updater contract still reads the old "RiffRacers-Demo-v" prefix (launcher/src/manifest.rs) and is not part of the alpha ZIPs (E-4)
 LABELS = {'linux': 'Linux-x86_64', 'windows': 'Windows-x86_64', 'html5': 'HTML5'}
 KEYS = {'linux': 'linux-x86_64', 'windows': 'windows-x86_64', 'html5': 'html5'}
 
 
 def filename(version, channel, platform):
     suffix = '' if channel == 'stable' else '-' + channel
-    return 'RiffRacers-Demo-v' + version + suffix + '-' + LABELS[platform] + '.zip'
+    return 'RiffRacers-' + EDITION.capitalize() + '-v' + version + suffix + '-' + LABELS[platform] + '.zip'
 
 
 def package(bundle, destination, epoch, platform):
@@ -59,7 +60,8 @@ def inventory(bundle, platform):
 
 def manifests(output, metadata, artifacts, standalone=None):
     pin = json.loads((ROOT / 'tools/defold-version.json').read_text())
-    release = dict(schema_version=1, game='Riff Racers', edition='demo', mandatory=False, notes=[],
+    if metadata.get('rc'): metadata = dict(metadata, version_full=metadata['version'] + '+rc.' + str(metadata['rc']))
+    release = dict(schema_version=1, game='Riff Racers', edition=EDITION, mandatory=False, notes=[],
                    engine=dict(name='Defold', version=pin['version'], sha1=pin['sha1']),
                     platforms={KEYS[k]: v for k, v in sorted(artifacts.items())}, **metadata)
     if standalone: release['standalone_packages'] = {KEYS[k]: v for k, v in sorted(standalone.items())}

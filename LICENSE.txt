@@ -1,0 +1,33 @@
+RIFF RACERS - ALPHA TEST BUILD
+Terms of use
+
+Copyright (c) 2026 BrimFrame. All rights reserved.
+
+Riff Racers is an early test build (alpha). BrimFrame grants you a personal,
+non-exclusive, non-transferable licence to download, install and play this build
+free of charge for your own entertainment and to give feedback.
+
+You may not, without written permission from BrimFrame: copy or redistribute the
+game or its files (in whole or in part, including models, images, music, sounds,
+fonts that BrimFrame created, and code); sell, rent or sublicense it; modify it,
+decompile it or extract its content for use in other works, except as the law
+allows regardless of this licence.
+
+The game, its content and its name belong to BrimFrame and its licensors. Nothing
+in this build is placed in the public domain or under an open licence by being
+included here.
+
+Third-party components (the Defold engine, fonts, libraries, sound recordings and
+others) are used under their own licences. Their texts and notices are in the
+folder "licenses" and in THIRD_PARTY_NOTICES.txt. Those licences apply to those
+components and are not changed by these terms.
+
+This build is provided "as is", without warranty of any kind. It may contain
+errors, may change or be withdrawn, and saved data may become incompatible between
+alpha versions. To the extent the law allows, BrimFrame is not liable for damage
+arising from its use.
+
+The game does not collect or transmit personal data and makes no network
+connections of its own.
+
+Contact and the current terms: https://brimframe.de

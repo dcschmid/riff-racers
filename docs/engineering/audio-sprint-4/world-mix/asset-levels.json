@@ -2,68 +2,68 @@
  "assets": {
   "ambient_arena": {
    "bank": "iron_chorus",
-   "centroid_hz": 627,
+   "centroid_hz": 611,
    "duration_s": 16.0,
    "file": "assets/audio/processed/gaf/ambient_arena.ogg",
-   "high": 0.05,
+   "high": 0.04,
    "loop": true,
-   "low": 0.29,
+   "low": 0.28,
    "lufs": -29.5,
-   "mid": 0.67,
-   "peak_dbfs": -13.8,
-   "sha256": "bbd620f32c8cd0cd0aa24afe404cff92462bf9221884fb4496bca5f2637f38e2"
+   "mid": 0.68,
+   "peak_dbfs": -16.0,
+   "sha256": "46b7d3c849bff5801f5344fc179423f17c2d09d5e6fac949d688c19ff530626e"
   },
   "ambient_cathedral": {
    "bank": "metal_world_1",
-   "centroid_hz": 206,
+   "centroid_hz": 198,
    "duration_s": 16.0,
    "file": "assets/audio/processed/gaf/ambient_cathedral.ogg",
-   "high": 0.0,
+   "high": 0.01,
    "loop": true,
-   "low": 0.91,
-   "lufs": -29.8,
+   "low": 0.9,
+   "lufs": -29.6,
    "mid": 0.09,
-   "peak_dbfs": -14.6,
-   "sha256": "f2101cb9e7bf94bd90de01f225f467c38d26bc4e9107c34e9016c74ea4c53191"
+   "peak_dbfs": -14.9,
+   "sha256": "375440a154eebf01caec0d23902033450dcbe716d45a89923e72812b3ef8fd6b"
   },
   "ambient_forge": {
    "bank": "metal_world_1",
-   "centroid_hz": 227,
+   "centroid_hz": 211,
    "duration_s": 16.0,
    "file": "assets/audio/processed/gaf/ambient_forge.ogg",
-   "high": 0.0,
+   "high": 0.01,
    "loop": true,
-   "low": 0.75,
-   "lufs": -30.2,
-   "mid": 0.25,
-   "peak_dbfs": -15.3,
-   "sha256": "619d7afcd71f96c9e0d5f4c8e24fc6a5b1b648f218067ff8c6774dd5e96580a6"
+   "low": 0.73,
+   "lufs": -29.9,
+   "mid": 0.26,
+   "peak_dbfs": -15.2,
+   "sha256": "6a8d5b91e49a4144f6c3356782544c7ec96f76a64766e97aaf9da5ca6e9a7474"
   },
   "ambient_frostfire": {
    "bank": "metal_world_1",
-   "centroid_hz": 987,
+   "centroid_hz": 746,
    "duration_s": 16.0,
    "file": "assets/audio/processed/gaf/ambient_frostfire.ogg",
-   "high": 0.18,
+   "high": 0.14,
    "loop": true,
-   "low": 0.48,
+   "low": 0.5,
    "lufs": -34.1,
-   "mid": 0.34,
-   "peak_dbfs": -9.8,
-   "sha256": "aca1884e0876899303d7ff313aa2b4560649ce9a46cb37b8d7c62802014da5c9"
+   "mid": 0.36,
+   "peak_dbfs": -21.3,
+   "sha256": "fc15836be06cf2165fdd607d2df3545a42f301ee58d816b85fdc791ec1a9f240"
   },
   "ambient_scrapyard": {
    "bank": "metal_world_1",
-   "centroid_hz": 856,
+   "centroid_hz": 926,
    "duration_s": 16.0,
    "file": "assets/audio/processed/gaf/ambient_scrapyard.ogg",
-   "high": 0.1,
+   "high": 0.08,
    "loop": true,
-   "low": 0.18,
+   "low": 0.13,
    "lufs": -29.1,
-   "mid": 0.72,
-   "peak_dbfs": -9.6,
-   "sha256": "a79d3a4fafb277b47cc060f6cce9dba681f662134b760e47af35ed701f252569"
+   "mid": 0.79,
+   "peak_dbfs": -14.6,
+   "sha256": "15db3e98e1b8a536facba42822632188ca443e355e768a5d2ac03b3643791f80"
   },
   "crowd_distant": {
    "bank": "iron_chorus",
@@ -129,19 +129,6 @@
    "mid": 0.88,
    "peak_dbfs": -18.0,
    "sha256": "5d28695de59b81b1bdfd248a5eac81c7c8bb54799587692c564247093f8d5278"
-  },
-  "industrial_hum": {
-   "bank": "iron_chorus",
-   "centroid_hz": 323,
-   "duration_s": 9.92,
-   "file": "assets/audio/processed/worlds/iron_chorus/industrial_hum.ogg",
-   "high": 0.0,
-   "loop": true,
-   "low": 0.35,
-   "lufs": -31.5,
-   "mid": 0.65,
-   "peak_dbfs": -18.0,
-   "sha256": "182e724736ddc3853c5629d20a5b0b3d4ec162c4d30c872caa75995c6a67a5bf"
   },
   "machinery": {
    "bank": "iron_chorus",
@@ -233,19 +220,6 @@
    "mid": 0.92,
    "peak_dbfs": -18.2,
    "sha256": "35ac46d9339b2d75afaf98c499e90d8d17e01943e216d2ff09893175832b67db"
-  },
-  "mw_factory_hum": {
-   "bank": "metal_world_1",
-   "centroid_hz": 564,
-   "duration_s": 9.92,
-   "file": "assets/audio/processed/worlds/metal_world_1/factory_hum.ogg",
-   "high": 0.01,
-   "loop": true,
-   "low": 0.17,
-   "lufs": -34.1,
-   "mid": 0.82,
-   "peak_dbfs": -17.8,
-   "sha256": "a145a6aa8ee5378ada3fcaf31eba214bf3f7aefc72e73187a38504485840fbbc"
   },
   "mw_fire_crackle": {
    "bank": "metal_world_1",

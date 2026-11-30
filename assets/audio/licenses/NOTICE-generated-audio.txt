@@ -1,0 +1,9 @@
+GENERATED AUDIO - NOTICE
+
+The soundtrack of Riff Racers was generated locally by BrimFrame with the AI music
+model ACE-Step 1.5 (ACEStep, MIT licence, text: ace-step-MIT.txt). The model itself
+is not distributed with the game.
+
+The generated music is original output of BrimFrame's own generation runs, not a
+recording of a third-party performance. It is part of the game's content and is
+covered by the terms in LICENSE.txt.

@@ -1,0 +1,6 @@
+Preflight PASS: version/schema/channel, required files and Java; targets=linux
+Building linux (beta)
+Bundle integrity PASS: linux
+Packaged RiffRacers-Alpha-v0.1.0-alpha.1-beta-Linux-x86_64.zip (148098489 bytes)
+Release build complete: dist/beta/0.1.0-alpha.1
+Checksums: (cd dist/beta/0.1.0-alpha.1 && sha256sum -c checksums/SHA256SUMS.txt)

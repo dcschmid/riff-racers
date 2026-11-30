@@ -28,7 +28,7 @@ function M.enter(self)
     local c=self.carry;c.section=c.section or 1;c.mode=c.mode or "sections";c.item=c.item or 1;c.scroll=c.scroll or 1;c.file=c.file or 1
     flow.begin(self,{identity="credits"});self.accent=T.cyan;self.measure=measure.new()
     gui.set_color(self.atmosphere.base,vmath.vector4(T.ink[1],T.ink[2],T.ink[3],.66))
-    skin.header(self,"PEOPLE / TOOLS / LICENSES","CREDITS")
+    skin.header(self,"PEOPLE / TOOLS / LICENSES  /  "..require("game.core.build_info").label():upper(),"CREDITS")
     self.content_group=flow.layer(self,.08,18);self.into=self.content_group
     skin.panel(self,L.panel.x,L.panel.y,L.panel.w,L.panel.h)
     view.box(self,55,L.panel.y,4,L.panel.h,T.cyan)

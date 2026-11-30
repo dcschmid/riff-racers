@@ -1,0 +1,112 @@
+[
+ {
+  "id": "ambient_arena",
+  "bank": "iron_chorus",
+  "old": {
+   "lufs": -29.5,
+   "centroid_hz": 627,
+   "low": 0.29,
+   "mid": 0.67,
+   "high": 0.05,
+   "peak_dbfs": -13.8,
+   "sha256": "bbd620f32c8cd0cd0aa24afe404cff92462bf9221884fb4496bca5f2637f38e2"
+  },
+  "new": {
+   "lufs": -29.5,
+   "centroid_hz": 611,
+   "low": 0.28,
+   "mid": 0.68,
+   "high": 0.04,
+   "peak_dbfs": -16.0,
+   "sha256": "46b7d3c849bff5801f5344fc179423f17c2d09d5e6fac949d688c19ff530626e"
+  }
+ },
+ {
+  "id": "ambient_cathedral",
+  "bank": "metal_world_1",
+  "old": {
+   "lufs": -29.8,
+   "centroid_hz": 206,
+   "low": 0.91,
+   "mid": 0.09,
+   "high": 0.0,
+   "peak_dbfs": -14.6,
+   "sha256": "f2101cb9e7bf94bd90de01f225f467c38d26bc4e9107c34e9016c74ea4c53191"
+  },
+  "new": {
+   "lufs": -29.6,
+   "centroid_hz": 198,
+   "low": 0.9,
+   "mid": 0.09,
+   "high": 0.01,
+   "peak_dbfs": -14.9,
+   "sha256": "375440a154eebf01caec0d23902033450dcbe716d45a89923e72812b3ef8fd6b"
+  }
+ },
+ {
+  "id": "ambient_forge",
+  "bank": "metal_world_1",
+  "old": {
+   "lufs": -30.2,
+   "centroid_hz": 227,
+   "low": 0.75,
+   "mid": 0.25,
+   "high": 0.0,
+   "peak_dbfs": -15.3,
+   "sha256": "619d7afcd71f96c9e0d5f4c8e24fc6a5b1b648f218067ff8c6774dd5e96580a6"
+  },
+  "new": {
+   "lufs": -29.9,
+   "centroid_hz": 211,
+   "low": 0.73,
+   "mid": 0.26,
+   "high": 0.01,
+   "peak_dbfs": -15.2,
+   "sha256": "6a8d5b91e49a4144f6c3356782544c7ec96f76a64766e97aaf9da5ca6e9a7474"
+  }
+ },
+ {
+  "id": "ambient_frostfire",
+  "bank": "metal_world_1",
+  "old": {
+   "lufs": -34.1,
+   "centroid_hz": 987,
+   "low": 0.48,
+   "mid": 0.34,
+   "high": 0.18,
+   "peak_dbfs": -9.8,
+   "sha256": "aca1884e0876899303d7ff313aa2b4560649ce9a46cb37b8d7c62802014da5c9"
+  },
+  "new": {
+   "lufs": -34.1,
+   "centroid_hz": 746,
+   "low": 0.5,
+   "mid": 0.36,
+   "high": 0.14,
+   "peak_dbfs": -21.3,
+   "sha256": "fc15836be06cf2165fdd607d2df3545a42f301ee58d816b85fdc791ec1a9f240"
+  }
+ },
+ {
+  "id": "ambient_scrapyard",
+  "bank": "metal_world_1",
+  "old": {
+   "lufs": -29.1,
+   "centroid_hz": 856,
+   "low": 0.18,
+   "mid": 0.72,
+   "high": 0.1,
+   "peak_dbfs": -9.6,
+   "sha256": "a79d3a4fafb277b47cc060f6cce9dba681f662134b760e47af35ed701f252569"
+  },
+  "new": {
+   "lufs": -29.1,
+   "centroid_hz": 926,
+   "low": 0.13,
+   "mid": 0.79,
+   "high": 0.08,
+   "peak_dbfs": -14.6,
+   "sha256": "15db3e98e1b8a536facba42822632188ca443e355e768a5d2ac03b3643791f80"
+  }
+ }
+]

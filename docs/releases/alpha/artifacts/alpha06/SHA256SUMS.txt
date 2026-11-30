@@ -1,0 +1,2 @@
+49e35056a3b8d021c948f82e4d2856c4a4d0af6029800121256a1da843d763cb  packages/RiffRacers-Alpha-v0.1.0-alpha.1-beta-Linux-x86_64.zip
+3196a3897c48f18d4217875936cbef76ea1e08a3f2d85061337e57754115214d  packages/RiffRacers-Alpha-v0.1.0-alpha.1-beta-Windows-x86_64.zip

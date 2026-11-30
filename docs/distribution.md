@@ -41,6 +41,20 @@ Suggested target/channel notation:
 # Public testing: windows-beta, linux-beta, html5-beta
 ```
 
+**Alpha (ALPHA-12):** `scripts/publish-itch.sh` is now one script with three modes and a fixed allowlist
+(`tools/release/itch-targets.json`). It pushes the unpacked bundle folder (never a ZIP) to the fixed channels
+`windows` and `linux`, with the release manifest's `version_full` as `--userversion`. The older `-beta` channel
+suffix and the `ITCH_TARGET` variable are gone. Details: `docs/releases/alpha/itch-deploy-runbook.md`.
+
+```sh
+./scripts/publish-itch.sh 0.1.0-alpha.1 beta                    # validate: local checks only, no butler, no network (default)
+./scripts/publish-itch.sh 0.1.0-alpha.1 beta --mode dry-run --butler <pinned butler>    # + butler push --dry-run (offline)
+./scripts/publish-itch.sh 0.1.0-alpha.1 beta --mode push --target test --rc-manifest <file> \
+    --approve-version <v+rc.N> --approve-commit <12+ hex> --approve-hash-windows <sha256> --approve-hash-linux <sha256>
+```
+
+The older text below describes the HTML5 and stable channel plan and is kept for reference.
+
 The account prefix is deliberately unspecified. Build first; butler is not a build
 dependency. The script checks the manifest and ZIP hashes/sizes before constructing
 commands and pushes the checked ZIP, not possibly edited extracted files.

@@ -45,9 +45,15 @@ function M.act(confirm,name,command)
     end
     if name=="back" then return "leave","title" end
     if name~="confirm" or not command then return nil end
+    if command==M.UPDATE_OPEN or command==M.UPDATE_LATER then return "update",command end     -- the update notice never leaves the menu
     if command=="quit" then return "ask" end
     return "leave",command
 end
+-- The update notice (ALPHA-14, game/core/update_check.lua): a small card beside the list with two buttons. They are the last buttons of the screen, so Down from QUIT reaches
+-- them and Left/Right moves between them; the default focus stays on the first row, the notice never takes it.
+M.UPDATE_OPEN,M.UPDATE_LATER="update_open","update_later"
+function M.update_items() return {{"VISIT DOWNLOAD PAGE",M.UPDATE_OPEN},{"LATER",M.UPDATE_LATER}} end
+function M.update_copy(notice) return "UPDATE AVAILABLE",notice.new.." is out. You have "..notice.current.."." end
 -- {label, command} rows, top to bottom. CONTINUE CHAMPIONSHIP first when `resume_world` is given.
 function M.items(resume_world)
     local items={}

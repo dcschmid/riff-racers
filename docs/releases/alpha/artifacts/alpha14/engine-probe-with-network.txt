@@ -1,0 +1,2 @@
+SHELL_STATE MAIN_MENU
+UPDATE_CHECK status=error latest=nil reason=status 404

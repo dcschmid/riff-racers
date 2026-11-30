@@ -82,8 +82,10 @@ def common_files(bundle, metadata, platform):
         if source.is_dir(): shutil.copytree(source, notices / name, dirs_exist_ok=True)
     shutil.copy2(ROOT / 'tools/release/Defold-LICENSE.txt', notices / 'Defold-LICENSE.txt')
     shutil.copy2(ROOT / 'THIRD_PARTY_NOTICES.txt', bundle / 'THIRD_PARTY_NOTICES.txt')
+    shutil.copy2(ROOT / 'LICENSE.txt', bundle / 'LICENSE.txt')
+    shutil.copy2(ROOT / 'FEEDBACK.txt', bundle / 'FEEDBACK.txt')
     text = '\n'.join((
-        'Riff Racers Demo', 'GAME_VERSION=' + metadata['version'], 'SAVE_VERSION=' + str(metadata['save_version']),
+        'Riff Racers Alpha', 'GAME_VERSION=' + metadata['version'], 'RC=' + str(metadata.get('rc') or ''), 'SAVE_VERSION=' + str(metadata['save_version']),
         'BUILD_CHANNEL=' + metadata['channel'], 'PLATFORM=' + platform,
         'DISTRIBUTION=' + ('web' if platform == 'html5' else metadata.get('distribution', 'standalone')),
         'ARCHITECTURE=' + ('wasm32' if platform == 'html5' else 'x86_64'),
@@ -91,9 +93,9 @@ def common_files(bundle, metadata, platform):
         'DIRTY=' + str(metadata['dirty']).lower(), 'SOURCE_FINGERPRINT=' + metadata['source_fingerprint']))
     (bundle / 'build-info.txt').write_text(text + '\n')
     (bundle / 'README.txt').write_text(
-        'Riff Racers Demo v' + metadata['version'] + '\n' +
+        'Riff Racers Alpha v' + metadata['version'] + ('+rc.' + str(metadata['rc']) if metadata.get('rc') else '') + ' (early test build)\n' +
         {'linux': 'Launch ./riff-racers from this folder. Ubuntu 22.04+ x86_64 and graphics drivers required.\n',
-         'windows': 'Launch RiffRacers.exe. Real Windows QA is still required for this foundation build.\n',
+         'windows': 'Launch RiffRacers.exe. This Windows build has not been tested on real Windows hardware yet.\n',
          'html5': 'Serve this folder over HTTP(S); open index.html. Click or press a key to enable audio.\n'}[platform] +
         'Player saves/settings are outside the application files; never delete them when replacing this folder.\n'
-        'See build-info.txt for bug report information and licenses/ for asset attribution.\n')
+        'See FEEDBACK.txt to report problems and LICENSE.txt for the terms of use, build-info.txt for bug report information and licenses/ for asset attribution.\n')

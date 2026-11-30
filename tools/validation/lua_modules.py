@@ -11,7 +11,7 @@ tests/input_devices.lua). 'gameplay' in SLOW is tests/gameplay.lua itself. SLOW 
 CORE=(
     'polish', 'world_life', 'racers', 'roster', 'track_features', 'lap_budget', 'foundation', 'championship',
     'championship_commit', 'competitive_ai', 'final_polish', 'race_polish', 'race_intro', 'race_intro_shell',
-    'ai_random', 'ai_calibration', 'rivalry', 'pitstop', 'surface_lines', 'forecast', 'tyre_damage', 'tyre_choice',
+    'ai_random', 'ai_calibration', 'rivalry', 'pitstop', 'pit_bay_route', 'surface_lines', 'forecast', 'tyre_damage', 'tyre_choice',
     'strategy', 'tactics_highlights', 'revenge', 'human_benchmark', 'automation_bridge', 'devtools', 'audio',
     'elevation', 'hazards', 'zones', 'tracks', 'razorline_cut', 'razorline_circuit', 'razorline_pit',
     'razorline_exploit', 'cathedral_circuit', 'cathedral_cuts', 'cathedral_pit', 'cathedral_exploit',
@@ -29,7 +29,7 @@ UI=(
     'ui_accessibility', 'ui_contrast', 'select_model', 'setup_model', 'results_model', 'hud_ui', 'hud_model',
     'hud_map', 'hud_shapes', 'hud_detail', 'hud_tactics', 'pause_model', 'settings_model', 'settings_persistence', 'controls_model', 'credits_ui', 'lobby_model',
     'lobby_router', 'ui_kit', 'ui_focus', 'ui_layout', 'ui_text_fit', 'ui_main_menu',
-    'ui_driver_select', 'grid_tyre_input', 'grid_hold', 'ui_calm',
+    'ui_driver_select', 'grid_tyre_input', 'grid_hold', 'ui_calm', 'update_check', 'save_compat',
 )
 # Seconds measured on 2026-11-12 (isolated run, 6 modules in parallel at nice 19, Radeon 890M host capped at 2 GHz).
 SLOW={

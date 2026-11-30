@@ -17,6 +17,9 @@ function M.get(kind,o,target)
   local device=o.kind=="keyboard" and "KEYBOARD" or "CONTROLLER"
   return {kicker="CONTROLS",title="RESET "..device.." BINDINGS?",body="Restore only the driving bindings for this input device. Other settings and your race progress stay unchanged.",
    no="KEEP BINDINGS",yes="RESET BINDINGS",danger=true}
+ elseif kind=="new_profile" then
+  return {kicker="PROFILE",title="START A NEW PROFILE?",body="Your current save is kept, renamed next to the new one; nothing is deleted. The new profile starts empty. Rename the kept file back to return to it.",
+   no="KEEP MY SAVE",yes="START NEW PROFILE",danger=true}
  elseif kind=="category" then
   local label=o.category:upper()
   for _,c in ipairs(model.categories) do if c.id==o.category then label=c.label end end

@@ -1,0 +1,43 @@
+{
+  "build_id": "0.1.0-alpha.1-beta-dcc468c-a5fcc335a19f",
+  "channel": "beta",
+  "commit": "dcc468cd0a378e222603061862c17a658cdfdccb",
+  "dirty": false,
+  "distribution": "itch",
+  "edition": "alpha",
+  "engine": {
+    "name": "Defold",
+    "sha1": "ee283d4dad9fa451dd6399d83602e1dc25133681",
+    "version": "1.14.1"
+  },
+  "game": "Riff Racers",
+  "mandatory": false,
+  "notes": [],
+  "platforms": {
+    "linux-x86_64": {
+      "distribution": "itch",
+      "file_count": 94,
+      "filename": "RiffRacers-Alpha-v0.1.0-alpha.1-beta-Linux-x86_64.zip",
+      "inventory_sha256": "1c740a942481ae8489cc396866245b825d7ce44706f8f9d28256ed9b654dba64",
+      "sha256": "49e35056a3b8d021c948f82e4d2856c4a4d0af6029800121256a1da843d763cb",
+      "size": 148098489,
+      "unpacked_size": 213158192
+    },
+    "windows-x86_64": {
+      "distribution": "itch",
+      "file_count": 51,
+      "filename": "RiffRacers-Alpha-v0.1.0-alpha.1-beta-Windows-x86_64.zip",
+      "inventory_sha256": "a278e0ce1c575100dfc0aefa97222c141ec4328748473498d33c322e8b7968ac",
+      "sha256": "3196a3897c48f18d4217875936cbef76ea1e08a3f2d85061337e57754115214d",
+      "size": 141765453,
+      "unpacked_size": 204448157
+    }
+  },
+  "rc": 1,
+  "save_version": 5,
+  "schema_version": 1,
+  "source_date_epoch": 1796023471,
+  "source_fingerprint": "a5fcc335a19f8b0499abac9f8202a128fb55b9b50aab46e28aa568211651495d",
+  "version": "0.1.0-alpha.1",
+  "version_full": "0.1.0-alpha.1+rc.1"
+}

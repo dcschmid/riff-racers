@@ -45,10 +45,9 @@
       "description": "Original project soundtrack: ACE-Step 1.5 via local Game Audio Forge. Earlier AceMusic masters preserved.",
       "items": [
         "Music-driven worlds",
-        "Original project music",
-        "Powered by Stability AI"
+        "Original project music"
       ],
-      "note": "Atmosphere beds generated with Stable Audio 3 (Stability AI). External sound effects credited under Third-party & Licenses."
+      "note": "Atmosphere beds: CC0 recordings and synthesized noise. External sound effects: Third-party & Licenses."
     },
     {
       "id": "tools",

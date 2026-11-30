@@ -1,0 +1,3 @@
+{"label": "AB-04_after_r1", "attempt": 1, "accepted": false, "failed_checks": [], "seconds": 114}
+{"label": "AB-04_after_r2", "attempt": 1, "accepted": false, "failed_checks": ["gpu_proof"], "seconds": 245}
+{"label": "AB-04_after_r3", "attempt": 1, "accepted": false, "failed_checks": [], "seconds": 114}

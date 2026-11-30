@@ -1,0 +1,20 @@
+UI_FLOW phase=refuse offset=24798
+UI_FLOW phase=taps offset=30017
+UI_FLOW phase=hold offset=32601
+UI_FLOW phase=back offset=36606
+UI_FLOW phase=mash offset=40937
+UI_FLOW phase=mash-end offset=43274
+UI_FLOW phase=mute offset=45397
+UI_FLOW phase=mute-set offset=46831
+UI_FLOW phase=muted offset=96640
+UI_FLOW phase=end offset=99734
+UI_FLOW muted phase: 8 requests, 0 started
+UI_FLOW refuse    requests  15  started   5  denied   0  dropped  10
+UI_FLOW taps      requests   8  started   8  denied   0  dropped   0
+UI_FLOW hold      requests  33  started  12  denied   0  dropped  21
+UI_FLOW back      requests  12  started  12  denied   0  dropped   0
+UI_FLOW mash      requests   6  started   4  denied   1  dropped   1
+UI_FLOW mash-end  requests   6  started   6  denied   0  dropped   0
+UI_FLOW mute      requests   4  started   4  denied   0  dropped   0
+UI_FLOW mute-set  requests  21  started  15  denied   4  dropped   2
+UI_FLOW muted     requests   8  started   0  denied   0  dropped   8

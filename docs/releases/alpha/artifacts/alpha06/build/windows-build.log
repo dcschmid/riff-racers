@@ -1,0 +1,36 @@
+COMMAND: ["java", "-jar", "<repo>/.cache/defold/bob.jar", "--platform", "x86_64-win32", "--variant", "release", "--archive", "--binary-output", "<repo>/build/releases/beta-0.1.0-alpha.1/windows/engine", "--settings", "<repo>/build/version.settings", "--settings", "<repo>/build/releases/beta-0.1.0-alpha.1/windows/release.settings", "--output", "build/releases/beta-0.1.0-alpha.1/windows/data", "--build-report-json", "<repo>/dist/beta/0.1.0-alpha.1/reports/windows-bob.json", "--build-report-html", "<repo>/dist/beta/0.1.0-alpha.1/reports/windows-bob.html", "--bundle-output", "<repo>/dist/beta/0.1.0-alpha.1/.bob-windows", "resolve", "build", "bundle"]
+  0% Downloading 0 archives
+ 25% Downloading 0 archives
+INFO:TEXC: Selected AVX-512 (F+BW)
+ 25% Working
+ 25% Reading classes
+2026-11-30 08:36:48 INFO     
+ 44% Reading classes
+ 63% Reading classes
+ 69% Reading classes
+ 69% Building engine
+ 69% Reading tasks
+ 75% Reading tasks
+2026-11-30 08:36:53 INFO    Engine build took 1,973000 s 
+ 77% Building
+2026-11-30 08:36:57 INFO    Creating task builder with a fixed thread pool executor using 22 threads 
+2026-11-30 08:36:58 INFO    Build tasks 
+2026-11-30 08:37:11 INFO    Generating the resource graph 
+2026-11-30 08:37:15 INFO    Generating the resource graph took 4,073000 s 
+2026-11-30 08:37:15 INFO    Creation of the excluded resources list. 
+2026-11-30 08:37:15 INFO    Creation of the excluded resources list took 0,000000 s 
+2026-11-30 08:37:15 INFO    GameProjectBuilder.createArchive 
+2026-11-30 08:37:15 INFO    Creating archive entries with a fixed thread pool executor using 22 threads 
+2026-11-30 08:37:20 INFO    GameProjectBuilder.createArchive took 4,371000 
+2026-11-30 08:37:20 INFO    buildManifestData begin 
+2026-11-30 08:37:20 INFO    ManifestBuilder.buildManifestData took 0,028000 
+2026-11-30 08:37:20 INFO    buildManifestData begin 
+2026-11-30 08:37:20 INFO    ManifestBuilder.buildManifestData took 0,020000 
+2026-11-30 08:37:20 INFO    Writing the resource graph to json 
+2026-11-30 08:37:20 INFO    Writing the resource graph to json took 0,038000 s 
+2026-11-30 08:37:20 INFO    Build tasks took 22,287000 s 
+ 79% Generating report
+ 81% Generating report
+ 81% Bundling
+100% Bundling
+Time profiler report creation took 0,08 seconds

@@ -1,0 +1,146 @@
+{
+ "game.arcd": {
+  "email": [
+   "-C@-CA-CB.CD.CE",
+   "ABAiA@AiAfACAEAlACAlAjAHALAqAHAqAmAIAMAsAIAsApANAQAwANAwAtATA.AVATAVAxAvAUAYAZA",
+   "E-E1E@E.EAE",
+   "FAF2F@FFF.FEFIF",
+   "I6I-I1I@I.IAI",
+   "K-K1K@K.KAK"
+  ]
+ },
+ "RIFFRACERS.x86_64": {
+  "home path": [
+   "/home/runner"
+  ],
+  "email": [
+   "bugs@continuousphysics.com"
+  ],
+  "private key": [
+   "-----BEGIN EC PRIVATE KEY-----",
+   "-----BEGIN ENCRYPTED PRIVATE KEY-----",
+   "-----BEGIN PRIVATE KEY-----",
+   "-----BEGIN RSA PRIVATE KEY-----"
+  ]
+ },
+ "RIFFRACERS.opengl.x86_64": {
+  "home path": [
+   "/home/runner"
+  ],
+  "email": [
+   "bugs@continuousphysics.com"
+  ],
+  "private key": [
+   "-----BEGIN EC PRIVATE KEY-----",
+   "-----BEGIN ENCRYPTED PRIVATE KEY-----",
+   "-----BEGIN PRIVATE KEY-----",
+   "-----BEGIN RSA PRIVATE KEY-----"
+  ]
+ },
+ "third_party/sources/sndio_1.8.1-1.1.dsc": {
+  "email": [
+   "peterjpiwowarski@gmail.com"
+  ]
+ },
+ "third_party/sources/openal-soft_1.19.1-2build3.dsc": {
+  "email": [
+   "fuddl@tauware.de",
+   "goneri@rulezlan.org",
+   "pkg-games-devel@lists.alioth.debian.org",
+   "psi29a@gmail.com",
+   "siretart@tauware.de"
+  ]
+ },
+ "third_party/sources/libmd_1.0.4-1build1.dsc": {
+  "email": [
+   "guillem@debian.org",
+   "ubuntu-devel-discuss@lists.ubuntu.com"
+  ]
+ },
+ "third_party/sources/libglvnd_1.4.0-1.dsc": {
+  "email": [
+   "debian-x@lists.debian.org",
+   "tjaalton@debian.org"
+  ]
+ },
+ "third_party/sources/libglu_9.0.2-1.dsc": {
+  "email": [
+   "debian-x@lists.debian.org"
+  ]
+ },
+ "third_party/sources/libbsd_0.11.5-1.dsc": {
+  "email": [
+   "guillem@debian.org"
+  ]
+ },
+ "third_party/notices/libsndio7.0.txt": {
+  "email": [
+   "Todd.Miller@courtesan.com",
+   "Todd.Miller@coutesan.com",
+   "alex@caoua.org",
+   "alex@coua.org",
+   "jakemsr@sdf.lonestar.org",
+   "peterjpiwowarski@gmail.com"
+  ]
+ },
+ "third_party/notices/libopengl0.txt": {
+  "email": [
+   "tjaalton@ubuntu.com"
+  ]
+ },
+ "third_party/notices/libopenal1.txt": {
+  "email": [
+   "chris.kcat@gmail.com"
+  ]
+ },
+ "third_party/notices/libopenal-data.txt": {
+  "email": [
+   "chris.kcat@gmail.com"
+  ]
+ },
+ "third_party/notices/libmd0.txt": {
+  "email": [
+   "Todd.Miller@courtesan.com",
+   "guillem@hadrons.org",
+   "phk@login.dkuug.dk",
+   "steve@edmweb.com"
+  ]
+ },
+ "third_party/notices/libbsd0.txt": {
+  "email": [
+   "Todd.Miller@courtesan.com",
+   "aixtools@gmail.com",
+   "anderson@FreeBSD.org",
+   "bcook@openbsd.org",
+   "beck@obtuse.com",
+   "deraadt@openbsd.org"
+  ]
+ },
+ "licenses/audio/PROJECT-MUSIC.txt": {
+  "owner name": [
+   "Daniel Schmid"
+  ]
+ },
+ "licenses/audio/AUDIO_ASSETS.md": {
+  "owner name": [
+   "Daniel Schmid"
+  ]
+ },
+ "licenses/assets/registry.json": {
+  "owner name": [
+   "Daniel Schmid",
+   "dcschmid"
+  ]
+ },
+ "licenses/assets/defold/NOTICE-xxtea.txt": {
+  "email": [
+   "mabingyao@gmail.com"
+  ]
+ },
+ "licenses/assets/defold/NOTICE-luacjson.txt": {
+  "email": [
+   "mark@kyne.com.au"
+  ]
+ }
+}
+files with hits: 20

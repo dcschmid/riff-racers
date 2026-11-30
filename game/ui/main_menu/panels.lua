@@ -9,6 +9,8 @@ local hud=require "game.ui.title.hud"
 local layout=require "game.ui.main_menu.layout"
 local model=require "game.ui.main_menu.model"
 local dialog=require "game.ui.common.dialog"
+local banner=require "game.ui.common.banner"
+local updates=require "game.core.update_check"
 local M={}
 -- The QUIT question replaces the list (carry.confirm == "quit"); NO is focused whatever the list had focused.
 function M.dialog(self)
@@ -38,6 +40,30 @@ function M.build(self,state)
             {h=layout.PANEL_H,size=24,pad=24,primary=i==1})
         self.rows[i]=row
     end
+    self.first_command=items[1][2]
+    -- ALPHA-15: while the profile is protected (newer or damaged save, failed upgrade) nothing is saved: say so here, not only in Settings.
+    self.protect_banner=nil
+    local protection=require("game.core.progression.profile").protection()
+    if protection then
+        self.into=nil
+        self.protect_banner=banner.build(self,l.update_left,l.protect_y,l.update_w,"warning",protection.title,protection.short)
+        if require("game.core.build_info").dev_config("racing.menu_probe","0")=="1" then print("SHELL_PROFILE_PROTECTED "..protection.kind.." restore="..tostring(protection.can_restore)) end
+    end
+    -- The update notice (ALPHA-14): only while a newer version is known and LATER has not been clicked this session. Not modal: it adds a card and two buttons after the list.
+    self.update_notice=updates.notice(updates.target());self.update_banner=nil;self.update_first=nil
+    if self.update_notice then
+        local title,line=model.update_copy(self.update_notice)
+        self.into=nil
+        self.update_banner=banner.build(self,l.update_left,l.update_y,l.update_w,"info",title,line)
+        self.update_first=#self.rows+1
+        for j,item in ipairs(model.update_items()) do
+            local g=view.group(self);self.into=g
+            local w=j==1 and l.update_visit_w or l.update_later_w
+            local row={group=g,slot=j,button=buttons.build(self,640,360,w,item[1],item[2],{h=layout.PANEL_H,size=20,pad=18})}
+            self.rows[#self.rows+1]=row
+        end
+        if require("game.core.build_info").dev_config("racing.menu_probe","0")=="1" then print("SHELL_UPDATE_NOTICE "..self.update_notice.new.." "..self.update_notice.current.." left="..l.update_left.." right="..l.right.." x0="..self.f.x0.." x1="..self.f.x1.." vw="..self.f.vw.." vh="..self.f.vh) end
+    end
     self.into=nil
     -- First build of this visit: land on the row the player left from (state.menu_return, a command id, so a list that gained or lost
     -- CONTINUE CHAMPIONSHIP still finds it); otherwise the first row. A same-screen rebuild (controller connected, F1) keeps the carried focus.
@@ -54,10 +80,16 @@ function M.update(self,dt,leave)
     view.animate_buttons(self,dt,core.motion.focus)
     local l,T=self.layout,self.time
     for i,row in ipairs(self.rows) do
+      if row.slot then                                  -- the update buttons: fixed under their card, fading in after the list
+        local x=row.slot==1 and l.update_left or l.update_left+l.update_visit_w+10          -- buttons are placed by their left edge, like the list rows
+        hud.place(row.group,x,l.update_buttons_y)                    -- a fade only: no slide, so REDUCED MOTION has nothing to turn off here
+        hud.tint(row.group,{1,1,1},motion.seg(T,.5,.72,motion.outcubic)*(1-leave))
+      else
         local enter=math.max(motion.seg(T,.12+(i-1)*.035,.34+(i-1)*.035,motion.outcubic),i==self.focus and .9 or 0)
         hud.place(row.group,l.left-motion.travel(12*(1-enter)+18*leave),l.first_y-(i-1)*layout.STEP)
         hud.tint(row.group,{1,1,1},enter*(1-leave))
         hud.tint(row.glow,core.action.primary,.07*row.button.k)
+      end
     end
 end
 return M

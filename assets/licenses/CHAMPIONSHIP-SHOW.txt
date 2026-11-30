@@ -1,4 +1,4 @@
 Original Riff Racers championship stage, podium, universal trophy and supplementary skeletal animation curves.
-Created for the project in live Blender MCP on 2026-11-05. CC0-1.0.
+Created for the project in live Blender MCP on 2026-11-05. Copyright (c) 2026 BrimFrame, all rights reserved.
 No external meshes, music, textures or motion-capture data were incorporated.
 Character meshes are unchanged existing project assets; their original provenance remains applicable.
