@@ -79,6 +79,7 @@ Runtime outputs:
 - assets/audio/processed/worlds/metal_world_1/fire_crackle.ogg
 - assets/audio/processed/worlds/metal_world_1/chain_rattle.ogg
 - assets/audio/processed/worlds/metal_world_1/machinery_hard.ogg (processed WAV preserved: assets/audio/processed/worlds/metal_world_1/machinery_hard.wav)
+- assets/audio/processed/gaf/ambient_scrapyard.ogg
 
 ## Mechanical Sounds / mechanical1.wav
 
@@ -223,6 +224,11 @@ Runtime outputs:
 - assets/audio/processed/worlds/metal_world_1/wind_gust.ogg
 - assets/audio/processed/worlds/metal_world_1/factory_hum.ogg
 - assets/audio/processed/worlds/metal_world_1/cavern_drone.ogg
+- assets/audio/processed/gaf/ambient_arena.ogg
+- assets/audio/processed/gaf/ambient_scrapyard.ogg
+- assets/audio/processed/gaf/ambient_cathedral.ogg
+- assets/audio/processed/gaf/ambient_forge.ogg
+- assets/audio/processed/gaf/ambient_frostfire.ogg
 
 ## CRWDCheer_Cheering, Whistling, No Clapping_ShaneVincent_GSC24_MSDEC-MKH435-Spirit.wav
 
@@ -338,7 +344,7 @@ SHA256: `67251b164784d61556ad88237cfeef5d0de6d02555e90a27dd2fd8d935611afa`
 
 ## Locally generated project audio
 
-Rights reserved: LicenseRef-Project-Generated. Powered by Stability AI (SFX workshop). Model terms and commercial prerequisites: docs/audio-production/licenses/GENERATED_OUTPUTS.md. Human listening pending.
+Rights reserved: LicenseRef-Project-Generated. Generated locally with ACE-Step 1.5 (MIT) through the Game Audio Forge of the project; no model is distributed. Model terms: docs/audio-production/licenses/GENERATED_OUTPUTS.md. Human listening pending.
 
 Iron Chorus — Main Race Theme — ACE-Step-1.5
 Source: assets/audio/source/gaf/w01_01_iron_chorus_phrase-v2.wav
@@ -410,36 +416,6 @@ Riff Rewind Highlight Reel — ACE-Step-1.5
 Source: assets/audio/source/gaf/global_riff_rewind_phrase-v2.wav
 SHA256: `e6e8c7a66fd365dd04f71649171207fd2f2c88fd212eb6a365c0291e45177e44`
 Seed: 4107
-Provenance: docs/audio-production/prepared.json
-
-Iron arena — sa3-small-sfx
-Source: assets/audio/source/gaf/ambient_arena_phrase-v2.wav
-SHA256: `65d55f1d822de081695b09272cc0404e7f4abb4fcb617fe2e8b25026e951fb36`
-Seed: 5100
-Provenance: docs/audio-production/prepared.json
-
-Container wind — sa3-small-sfx
-Source: assets/audio/source/gaf/ambient_scrapyard_phrase-v2.wav
-SHA256: `0c62f0110e8e074dc3c79862d1815741c132d5cecc00b12ea7ca8098291e2d50`
-Seed: 5101
-Provenance: docs/audio-production/prepared.json
-
-Stone arches — sa3-small-sfx
-Source: assets/audio/source/gaf/ambient_cathedral_phrase-v2.wav
-SHA256: `56bde28018524bfa66aced16d9787fc959a455586db8a54c2714d55733e18149`
-Seed: 5102
-Provenance: docs/audio-production/prepared.json
-
-Mountain forge — sa3-small-sfx
-Source: assets/audio/source/gaf/ambient_forge_phrase-v2.wav
-SHA256: `ac9b90ca6737d45e58a0cd7c39bcc4c69c9e3f7b0f307b81df9b15a9a8b48c9b`
-Seed: 5103
-Provenance: docs/audio-production/prepared.json
-
-Thermal ice wind — sa3-small-sfx
-Source: assets/audio/source/gaf/ambient_frostfire_phrase-v2.wav
-SHA256: `b39655573a1288aa5317d68b9840290d9990e6c65cdefabe0cb167b715912380`
-Seed: 5104
 Provenance: docs/audio-production/prepared.json
 
 Frostfire Run final lap (S4-08 mus-final-lap-frostfire-run-t1) — ACE-Step-1.5

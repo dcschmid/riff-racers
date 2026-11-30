@@ -1,0 +1,147 @@
+[
+ {
+  "output": "assets/audio/processed/gaf/ambient_arena.ogg",
+  "duration": 17.0,
+  "loop": true,
+  "crossfade": 1,
+  "peak_db": -10,
+  "layers": [
+   {
+    "source": "assets/audio/source/freesound/453462_612689-hq.mp3",
+    "start": 8,
+    "duration": 17,
+    "low": 90,
+    "high": 350,
+    "gain": 0.2233
+   }
+  ],
+  "noise": 0.0893,
+  "noise_low": 90,
+  "noise_high": 1500,
+  "seed": 51,
+  "notes": []
+ },
+ {
+  "output": "assets/audio/processed/gaf/ambient_scrapyard.ogg",
+  "duration": 17.0,
+  "loop": true,
+  "crossfade": 1,
+  "peak_db": -10,
+  "layers": [
+   {
+    "source": "assets/audio/source/opengameart/rattle1.wav",
+    "start": 0,
+    "duration": 17,
+    "low": 500,
+    "high": 2500,
+    "gain": 0.0936,
+    "repeat": true
+   },
+   {
+    "source": "assets/audio/source/freesound/453462_612689-hq.mp3",
+    "start": 5,
+    "duration": 17,
+    "low": 100,
+    "high": 300,
+    "gain": 0.1404
+   }
+  ],
+  "noise": 0.1169,
+  "noise_low": 300,
+  "noise_high": 1500,
+  "seed": 55,
+  "notes": []
+ },
+ {
+  "output": "assets/audio/processed/gaf/ambient_cathedral.ogg",
+  "duration": 17.0,
+  "loop": true,
+  "crossfade": 1,
+  "peak_db": -10,
+  "layers": [
+   {
+    "source": "assets/audio/source/freesound/453462_612689-hq.mp3",
+    "start": 12,
+    "duration": 17,
+    "low": 50,
+    "high": 200,
+    "gain": 0.2743,
+    "pitch": 0.6
+   },
+   {
+    "source": "assets/audio/source/freesound/453462_612689-hq.mp3",
+    "start": 30,
+    "duration": 17,
+    "low": 1500,
+    "high": 7000,
+    "gain": 0.05
+   }
+  ],
+  "noise": 0.2285,
+  "noise_low": 40,
+  "noise_high": 250,
+  "seed": 52,
+  "notes": []
+ },
+ {
+  "output": "assets/audio/processed/gaf/ambient_forge.ogg",
+  "duration": 17.0,
+  "loop": true,
+  "crossfade": 1,
+  "peak_db": -10,
+  "layers": [
+   {
+    "source": "assets/audio/source/freesound/453462_612689-hq.mp3",
+    "start": 10,
+    "duration": 17,
+    "low": 40,
+    "high": 260,
+    "gain": 0.3162
+   },
+   {
+    "source": "assets/audio/source/freesound/453462_612689-hq.mp3",
+    "start": 30,
+    "duration": 17,
+    "low": 1500,
+    "high": 7000,
+    "gain": 0.05
+   }
+  ],
+  "noise": 0.0379,
+  "noise_low": 60,
+  "noise_high": 450,
+  "seed": 53,
+  "notes": []
+ },
+ {
+  "output": "assets/audio/processed/gaf/ambient_frostfire.ogg",
+  "duration": 17.0,
+  "loop": true,
+  "crossfade": 1,
+  "peak_db": -10,
+  "layers": [
+   {
+    "source": "assets/audio/source/freesound/453462_612689-hq.mp3",
+    "start": 20,
+    "duration": 17,
+    "low": 1800,
+    "high": 5000,
+    "gain": 0.0703
+   },
+   {
+    "source": "assets/audio/source/freesound/453462_612689-hq.mp3",
+    "start": 3,
+    "duration": 17,
+    "low": 60,
+    "high": 300,
+    "gain": 0.1318,
+    "pitch": 0.7
+   }
+  ],
+  "noise": 0.0377,
+  "noise_low": 120,
+  "noise_high": 1500,
+  "seed": 54,
+  "notes": []
+ }
+]

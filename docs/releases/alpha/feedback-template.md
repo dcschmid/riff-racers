@@ -39,6 +39,5 @@ Answering is optional; a few words are enough.
 ## Text for the itch.io page (proposal)
 
 > **Found a bug or have an opinion?** Please write it in the comments below. Tell me your version (bottom right of the title screen), your system and what you did before it happened. A template and five optional questions are in `FEEDBACK.txt` inside the download. Riff Racers collects no data; you only share what you write. This is an early alpha: please also read the Known issues.
-> Powered by Stability AI.
 
-(The last line is the notice required by the Stability AI Community License for the generated audio, see ALPHA-06 §license-audit.)
+(Since the Stable Audio ambience beds were replaced on 2026-11-30, no "Powered by Stability AI" notice is needed on the page or in the game.)

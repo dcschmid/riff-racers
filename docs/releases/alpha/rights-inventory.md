@@ -4,6 +4,8 @@ Stand: 2026-11-29, Baseline `6189b21a`. **Das ist eine technische Zusammenstellu
 
 **Ungeklärte Rechte blockieren die Veröffentlichung** (Abnahmekriterium, Gate G09). Dieses WP klärt nichts rechtlich; es identifiziert die Quellen und benennt, was der Inhaber entscheiden muss.
 
+> **Nachtrag 2026-11-30:** Die fünf Stable-Audio-Schleifen (L21) wurden durch CC0-basierte Schleifen ersetzt (siehe [license-audit.md](license-audit.md) §7). Seither gilt: **CLEAR 122, REVIEW 10** (L30 ×3, L36 ×6, L37 ×1); L21 und L13 entfallen. Die Tabellen unten zeigen den Stand von ALPHA-04.
+
 ## 1. Zusammenfassung
 
 | | Anzahl |

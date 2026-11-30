@@ -71,3 +71,13 @@ Durchsucht wurden alle Dateien beider entpackter Bundles ([artifacts/alpha06/sca
 
 Prüfung: `./tools/validate --quick` PASS (1388 Tests), `tests/test_releases.py`, `tests/test_credits_parse.py`. `tools/release/license_audit.py` prüft jetzt auch `LICENSE.txt` im Bundle.
 
+## 7. Nachtrag 2026-11-30 (später): Stability AI vollständig entfernt
+
+**Entscheidung des Inhabers:** Nur die fünf Stable-Audio-Klänge ersetzen; ACE-Step (frei, lokal erzeugt, MIT) bleibt. **Umgesetzt im Repo** (Details: [artifacts/audio-swap/](artifacts/audio-swap/), Defektliste Abschnitt J):
+
+- Die fünf Ambience-Schleifen (`ambient_arena`, `cathedral`, `forge`, `frostfire`, `scrapyard`, gleiche Dateinamen und Pfade, Verdrahtung unverändert) entstehen jetzt aus **CC0-Aufnahmen** (Freesound „industrial steam pipes hiss hum“, OpenGameArt „Mechanical Sounds“ von BMacZero) **plus synthetisiertem Rauschen** der eigenen Pipeline (`assets/audio/recipes.json`, `tools/audio process`). Lautheit (±0,4 LU) und Bandverteilung (tief/mittel/hoch) entsprechen den bisherigen Messwerten; Vorher/Nachher in `before-after.json`.
+- **Entfernt:** die fünf Registerzeilen `generated-ambient_*`, die fünf Stable-Audio-Master (`assets/audio/source/gaf/ambient_*_phrase-v2.wav`, bleiben in der Git-Historie), der Lizenztext `stable-audio-community.txt`, der Hinweis „Powered by Stability AI“ in den Credits und in `THIRD_PARTY_NOTICES.txt`, der Stability-Absatz in `NOTICE-generated-audio.txt` (nur noch ACE-Step).
+- **Folgen für die Rechte:** Stufe **L21 entfällt**; die REVIEW-Zählung sinkt von **15 auf 10** (L30 ×3 Motorschleifen, L36 ×6 Publikumsklänge, L37 ×1 Kerb); CLEAR 122 von 132. **Keine Registrierung bei Stability AI nötig, kein „Powered by Stability AI“ auf der itch-Seite, kein Community-License-Text.** Die Entscheidungen A-10 und L13 sind gegenstandslos. Die Rechtsfrage zur KI-Musik (ACE-Step, O-12) bleibt unverändert.
+- **Noch offen:** Die neuen Schleifen sind **nicht gehört** (Hörstatus „provisional“, wie alle Ambience). Hörproben alt/neu: `build/alpha08/listening/{old,new}/` (nicht in Git).
+- **Bundle:** erst der Neubau auf dem finalen Commit enthält die Änderung; die ZIPs `dcc468cd` tragen noch die Stable-Audio-Klänge.
+

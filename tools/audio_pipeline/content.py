@@ -65,7 +65,7 @@ def license_index(root):
         '## Original project soundtrack','', f'Original soundtrack created by {creators} using {tools}. LicenseRef-Project-Original; no CC0 dedication. No master changes. Stereo Vorbis derivatives use static attenuation; reviewed edits are recorded in music.json.','']
     for p in packs:
         if music.project_original(p):lines += [p['name']+' — '+p['source'], 'SHA256: `'+p['sha256']+'`','']
-    lines += ['## Locally generated project audio', '', 'Rights reserved: LicenseRef-Project-Generated. Powered by Stability AI (SFX workshop). Model terms and commercial prerequisites: docs/audio-production/licenses/GENERATED_OUTPUTS.md. Human listening pending.', '']
+    lines += ['## Locally generated project audio', '', 'Rights reserved: LicenseRef-Project-Generated. Generated locally with ACE-Step 1.5 (MIT) through the Game Audio Forge of the project; no model is distributed. Model terms: docs/audio-production/licenses/GENERATED_OUTPUTS.md. Human listening pending.', '']
     for p in packs:
         if music.project_generated(p):
             lines += [p['name']+' — '+p['generator'], 'Source: '+p['source'], 'SHA256: `'+p['sha256']+'`', 'Seed: '+str(p['seed']), 'Provenance: '+p['provenance'], '']

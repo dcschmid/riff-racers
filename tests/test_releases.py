@@ -135,11 +135,12 @@ class Releases(unittest.TestCase):
         notices = (root / 'THIRD_PARTY_NOTICES.txt').read_text()
         self.assertTrue((root / 'LICENSE.txt').read_text().startswith('RIFF RACERS - ALPHA TEST BUILD'))
         self.assertIn('Copyright (c) 2026 BrimFrame. All rights reserved.', (root / 'LICENSE.txt').read_text())
-        for name in ('assets/audio/licenses/ace-step-MIT.txt', 'assets/audio/licenses/stable-audio-community.txt', 'assets/audio/licenses/NOTICE-generated-audio.txt',
+        for name in ('assets/audio/licenses/ace-step-MIT.txt', 'assets/audio/licenses/NOTICE-generated-audio.txt',
                      'assets/licenses/defold/zlib-SDL_GameControllerDB.txt'):
             self.assertTrue((root / name).is_file(), name)
             self.assertIn(name.replace('assets/audio/licenses/', 'licenses/audio/').replace('assets/licenses/', 'licenses/assets/'), notices)
-        self.assertIn('Powered by Stability AI', (root / 'assets/audio/licenses/NOTICE-generated-audio.txt').read_text())
+        self.assertNotIn('Stability', notices)                 # the Stable Audio ambience beds were replaced by CC0-based recipes (ALPHA-08 audio swap)
+        self.assertFalse((root / 'assets/audio/licenses/stable-audio-community.txt').exists())
         # the project's own work is not offered under an open licence
         registry = json.loads((root / 'assets/licenses/registry.json').read_text())
         for row in registry['local_assets']:

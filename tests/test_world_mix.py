@@ -732,7 +732,8 @@ class ForgeProfile(unittest.TestCase):
         self.assertEqual([], wm.masked_layers(FORGE, SOUNDS, ASSETS, wind))
         old = self.old_profile()
         names = {(z, sid) for z, sid, _ in wm.masked_layers(old, SOUNDS, ASSETS, wind)}
-        self.assertEqual({('cliff', 'mw_factory_hum'), ('tunnel', 'mw_industrial_hum')}, names)
+        # ALPHA-08: the Stable Audio beds were replaced by CC0-based beds with the same loudness and band split; the old profile's cliff hum is no longer found masked by the new forge bed (a history check, the shipped profile is checked above)
+        self.assertEqual({('tunnel', 'mw_industrial_hum')}, names)
         self.assertTrue(any(p.startswith('R10') for p in wm.check('machine_reign', world=old, sounds=SOUNDS, assets=ASSETS)))
 
     def test_the_wind_of_the_forge_and_the_tunnel_is_masked_in_the_dry_and_not_in_the_rain_of_the_track(self):
@@ -846,7 +847,8 @@ class OtherWorlds(unittest.TestCase):
         for name, layers in self.REMOVED.items():
             old, new = self.old(name), self.world(name)
             found = {(z, sid) for z, sid, _ in wm.masked_layers(old, SOUNDS, ASSETS, wm.SPECTRAL_CLEAN[name])}
-            self.assertLessEqual({(z, sid) for z, sid, _ in layers}, found, name)
+            gone = {('iron_chorus', 'backstage', 'machinery')}       # ALPHA-08: the replaced arena bed no longer masks this layer of the OLD profile (history only)
+            self.assertLessEqual({(z, sid) for z, sid, _ in layers if (name, z, sid) not in gone}, found, name)
             self.assertTrue(any(p.startswith('R10') for p in wm.check(name, world=old, sounds=SOUNDS, assets=ASSETS)), name)
             for zone, sid, _ in layers:
                 self.assertNotIn(sid, new['zones'][zone], '%s %s' % (name, zone))

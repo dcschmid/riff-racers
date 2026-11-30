@@ -107,7 +107,7 @@ Kein Spielcode-Fehler gefunden. Beide ZIPs gebaut (Commit `dcc468cd`), Linux get
 | ID | Schwere | Befund | Stand |
 |---|---|---|---|
 | A6-01 | P1 (= B-02) | **Windows-ZIP gebaut, auf echtem Windows nie gestartet** (keine Hardware); Statikprüfung der PE-Dateien und **Wine-11.21-Rauchtest PASS** (Start, Menüs, Rennen, Pause, Beenden mit Exitcode 0), kein Windows-Nachweis | BLOCKED, E-5 |
-| A6-02 | P1 (= B-03) | **15 REVIEW-Klänge im Bundle** (L21 ×5, L30 ×3, L36 ×6, L37 ×1); ungeklärte Rechte = Blocker; keine Datei entfernt | **freigegeben durch den Inhaber 2026-11-30** (A-10, A-12) |
+| A6-02 | P1 (= B-03) | **15 REVIEW-Klänge im Bundle (seit dem Audio-Austausch 10, siehe Abschnitt J)** (L21 ×5, L30 ×3, L36 ×6, L37 ×1); ungeklärte Rechte = Blocker; keine Datei entfernt | **freigegeben durch den Inhaber 2026-11-30** (A-10, A-12) |
 | A6-03 | P2 | **Zwei Konzeptbilder im Bundle** (`presentation/concept/imani_reed*.png`): Ausschnitte KI-erzeugter Referenzkunst „ohne Lizenzaussage“, ungenutzter Rückfall (`concept.lua` leer), liegen entgegen `ASSETS.md` doch im Laufzeitarchiv (Atlas `concept.atlas`, Textur `concept_art` in `shell.gui`) | **freigegeben durch den Inhaber 2026-11-30** (Bilder bleiben im Bundle, nichts geändert) |
 | A6-04 | P2, **im Repo umgesetzt** | Lizenztext der erzeugten Musik (`docs/audio-production/licenses/GENERATED_OUTPUTS.md`, von 25 Registerzeilen genannt) liegt nicht im Bundle; `THIRD_PARTY_NOTICES.txt` führt ACE-Step und Stable Audio nicht (Credits nennen „Powered by Stability AI“) | offen, mit B-03 |
 | A6-05 | P3 | 79 erreichbare Projekt-Eigenwerke hatten keine Registerzeile (u. a. Wetter-Meshes, A4-05) | **behoben:** 9 Zeilen in `registry.json` |
@@ -132,4 +132,16 @@ Kein Spielcode geändert; kein P0/P1 gefunden.
 | A7-02 | P3 | Die itch-Seite trägt noch keinen Alpha-Text, keinen Download und keinen Hinweis „Powered by Stability AI“ (Text-Vorschlag in [feedback-template.md](feedback-template.md)) | Inhaber, vor Veröffentlichung |
 | A7-03 | P3 | **Windows schreibt keine Logdatei** (im Wine-Lauf weder im Programmordner noch unter `%APPDATA%\riff_racers\` gefunden); Berichte von Windows-Spielern bestehen nur aus Version, Beschreibung und Bild. Eine lokale Logdatei (ohne Übertragung) wäre eine Änderung am ausgelieferten Spiel | Entscheidung des Inhabers; keine Telemetrie |
 | A7-04 | P3 | Die Version (`Alpha v…+rc.N`) steht nur auf dem Titelbild; Pause, Einstellungen und Credits zeigen sie nicht, Spieler müssen zum Titel zurück oder `build-info.txt` lesen | offen; kleine UI-Änderung möglich (nicht gemacht) |
+
+## J. Audio-Austausch nach ALPHA-07 (2026-11-30): Stability-AI-Klänge ersetzt
+
+Auf Wunsch des Inhabers (nur die fünf Stable-Audio-Klänge; ACE-Step bleibt). Spielcode unverändert; Inhalte, Register, Credits und Prüfdaten angepasst.
+
+| ID | Schwere | Befund | Stand |
+|---|---|---|---|
+| A8-01 | P2 → erledigt | Fünf Ambience-Schleifen (L21, Stable Audio 3, REVIEW) | **ersetzt** durch CC0-Aufnahmen plus eigenes Rauschen; REVIEW 15 → 10; keine Stability-Pflichten mehr |
+| A8-02 | P2 | **Neue Schleifen nicht gehört** (Klang, Natürlichkeit, Wiederholung nach 16 s); gemessen sind nur Lautheit und Bandverteilung | offen: Hören durch den Inhaber (A-21), Hörproben liegen bereit |
+| A8-03 | P3 | Beim Austausch fand die Laufzeitprüfung bei zwei tiefen Schleifen (Cathedral, Forge) einen **Nahtknacks nach der Vorbis-Kodierung** (Verhältnis 13,2 und 7,8 gegen Grenze 6); vor der Kodierung ist die Naht glatt. Behoben mit einer sehr leisen Zischschicht aus derselben CC0-Quelle (Verhältnis danach 1,7 und 1,0) | behoben; die Prüfung bleibt im Gate |
+| A8-04 | P3 | Historische Maskierungstests (`tests/test_world_mix.py`, zwei Aussagen über das alte Profil) und die Toleranz der Publikums-Profilprüfung (`test_audio_crowd.py`, 0,0051 → 0,0071, Cathedral-Finish 0,470 → 0,476, 0,1 dB) wurden an die neuen Betten angepasst; die ausgelieferten Profile und die aktuellen Maskierungsprüfungen bestehen unverändert | dokumentiert |
+| A8-05 | P3 | Die Inventarregel (`tools/audio_pipeline/inventory.py`) schrieb jede Datei unter `processed/gaf/` dem Generator zu; jetzt nur noch Dateien, die aus einem GAF-Master geschnitten sind | behoben |
 
