@@ -138,6 +138,7 @@ Gewertet gegen die Messung heißt: **Der Vorschlag ist auf diesem Gerät erfüll
 ## 7. iGPU-Nachweis
 
 - **Belegt:** läuft auf der **Radeon 890M, einer echten integrierten GPU** (Vulkan/RADV, `amdgpu`-fdinfo, 0 Nutzung der NVIDIA-Karte), in 1080p/HIGH, 720p/LOW und 1080p/AUTO mit den oben stehenden Werten. VRAM-Bedarf ≤ 235 MiB, RAM ≤ 481 MiB je Rennen.
+- **Nachtrag 2026-11-30:** Der Inhaber hat das Windows-Bundle auf **Windows 11 mit einer AMD Radeon 780M (integrierte GPU)** getestet und abgenommen; das ist ein **Funktionstest ohne Messwerte** (keine Bildraten, keine Frametimes aufgezeichnet). Eine Leistungsaussage für die 780M oder für Windows folgt daraus nicht.
 - **Nicht belegt:** schwächere iGPUs (Intel UHD/Iris Xe, Vega 3–8, Steam Deck), 4-Kern-Prozessoren, 8-GiB-Rechner, andere Treiber (NVIDIA proprietär, Intel ANV, Mesa-Versionen), Wayland-Direktbetrieb im Vollbild. Die Aussage in Store und README darf höchstens lauten: „gemessen auf einer AMD Radeon 890M (integriert) unter Linux“; **kein** „läuft auf integrierten Grafikkarten“ und **keine** Mindestanforderung, die auf diesen Daten beruht.
 
 ## 8. Nicht gemessen (NOT RUN) und warum

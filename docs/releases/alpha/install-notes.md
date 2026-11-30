@@ -64,4 +64,4 @@ Wie oben: Linux `~/.local/share/riff_racers/` und `~/.local/state/riff_racers/st
 
 ### Geprüft und nicht geprüft
 
-Geprüft: Entpacken in Pfaden mit Leerzeichen, schreibgeschützter Ordner, Start, Menü, Rennen, Beenden unter Linux (ALPHA-06); Windows: Wine-Rauchtest (Start, Menü, Rennen, Beenden) und **Handtest des Inhabers auf echtem Windows (abgenommen 2026-11-30; Gerät und Version nicht erfasst)**. SmartScreen-Verhalten und die Verwendung des Vulkan-Laders unter Windows sind nicht gesondert dokumentiert.
+Geprüft: Entpacken in Pfaden mit Leerzeichen, schreibgeschützter Ordner, Start, Menü, Rennen, Beenden unter Linux (ALPHA-06); Windows: Wine-Rauchtest (Start, Menü, Rennen, Beenden) und **Handtest des Inhabers auf echtem Windows (abgenommen 2026-11-30; Windows 11, AMD Radeon 780M iGPU; Testumfang nicht erfasst)**. SmartScreen-Verhalten und die Verwendung des Vulkan-Laders unter Windows sind nicht gesondert dokumentiert.

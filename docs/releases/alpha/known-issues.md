@@ -6,7 +6,7 @@ This list contains only things that were observed and checked. If you find somet
 ## Platform status
 
 - **Linux:** tested on one machine (Fedora 44, AMD Radeon 890M). Not yet tested on Ubuntu 22.04 hardware or other graphics cards.
-- **Windows:** the download has been tested by the developer on a real Windows PC **[add Windows version and graphics card]**; other Windows versions and hardware are untested. If it does not start for you, please tell me your Windows version and graphics card.
+- **Windows:** the download has been tested by the developer on a real Windows PC (Windows 11, AMD Radeon 780M integrated graphics); other Windows versions and hardware are untested. If it does not start for you, please tell me your Windows version and graphics card.
 - **Controllers:** tested with one 8BitDo Ultimate 2C (USB, Linux). Xbox, PlayStation and other controllers, Bluetooth, and Steam Deck are **untested**. Keyboard and mouse are the tested way to play.
 
 ## Known issues

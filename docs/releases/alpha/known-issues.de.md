@@ -10,7 +10,7 @@ In der öffentlichen Liste steht **kein** P0/P1. Offene P0/P1-Befunde im Spielum
 
 | Gate | Stand | Was die öffentliche Liste dazu sagt |
 |---|---|---|
-| B-02 / A6-01 Windows auf echtem Windows | **erledigt: Handtest des Inhabers abgenommen 2026-11-30** (Gerät und Version nicht erfasst; auf der finalen Fassung wiederholen) | Abschnitt „Platform status“ nennt es als **Tatsache**. Das Windows-ZIP wurde vom Inhaber auf echtem Windows abgenommen; Version und Grafikkarte noch in die öffentliche Zeile eintragen |
+| B-02 / A6-01 Windows auf echtem Windows | **erledigt: Handtest des Inhabers abgenommen 2026-11-30** (**Windows 11, AMD Radeon 780M iGPU**; Testumfang nicht erfasst; auf der finalen Fassung wiederholen) | Abschnitt „Platform status“ nennt es als **Tatsache**. Das Windows-ZIP wurde vom Inhaber auf echtem Windows abgenommen; die öffentliche Zeile nennt Windows 11 und AMD Radeon 780M |
 | B-04 Controller nur ein echtes Gerät | als Aussage begrenzt („getestet mit 8BitDo Ultimate 2C unter Linux“) | „Platform status“; Xbox/PlayStation ungetestet |
 | B-05 Leistung nur eine Hardware | als Aussage begrenzt | Known Issue 2 und „Not tested“ |
 | Hören (A-20/A-21) | offen | Known Issue 8 und „Not tested“ |
