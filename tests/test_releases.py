@@ -162,6 +162,19 @@ class Releases(unittest.TestCase):
         for name in ('known-issues.md', 'known-issues.de.md', 'feedback-template.md', 'triage-workflow.md'):
             self.assertTrue((versioning.ROOT / 'docs/releases/alpha' / name).is_file(), name)
 
+    def test_the_itch_page_drafts_name_the_files_of_the_recorded_manifest(self):
+        """ALPHA-08: file names, sizes and checksums in the store drafts are those of the recorded candidate manifest; after a rebuild both must be refreshed together."""
+        root = versioning.ROOT / 'docs/releases/alpha'
+        manifest = json.loads((root / 'artifacts/alpha06/release.json').read_text())
+        checklist = (root / 'itch-metadata-checklist.md').read_text()
+        for key, artifact in manifest['platforms'].items():
+            self.assertIn(artifact['filename'], checklist, key)
+            self.assertIn(artifact['sha256'], checklist, key)
+            self.assertIn('{:,}'.format(artifact['size']).replace(',', ' '), checklist, key)
+            self.assertIn(artifact['filename'], (root / 'install-notes.md').read_text(), key)
+        self.assertIn(manifest['version_full'], checklist)
+        self.assertIn('Public Alpha', (root / 'itch-store-page.md').read_text())
+
     def test_semver_source_prerelease_rules(self):
         with tempfile.TemporaryDirectory() as directory:
             root=Path(directory);path=root/'game/core/version.lua';path.parent.mkdir(parents=True)

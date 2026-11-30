@@ -1,0 +1,67 @@
+# Riff Racers Alpha — Install notes (EN public, DE internal)
+
+The English text is for players (itch.io page and `FEEDBACK.txt`). The German text is an **internal copy** for the owner (decision E-8: the store and the game are English only). File names are those of the candidate `0.1.0-alpha.1+rc.1` and must be refreshed after the final rebuild.
+
+## English (players)
+
+### Downloads
+
+| File | System | Size |
+|---|---|---|
+| `RiffRacers-Alpha-v0.1.0-alpha.1-beta-Linux-x86_64.zip` | Linux, 64-bit | 141 MiB |
+| `RiffRacers-Alpha-v0.1.0-alpha.1-beta-Windows-x86_64.zip` | Windows, 64-bit | 135 MiB |
+
+### Linux
+
+1. Extract the ZIP completely (a folder `RiffRacers` appears).
+2. Open a terminal in that folder and run `./riff-racers`.
+3. You need working graphics drivers and an X11 or XWayland session. Ubuntu 22.04 or newer is the target. The needed libraries come with the game.
+
+### Windows
+
+1. Extract the ZIP completely. Do not start the game from inside the ZIP.
+2. Start `RiffRacers.exe`. The file is not code-signed, so Windows may warn you.
+3. You need up-to-date graphics drivers (the game uses Vulkan or OpenGL).
+
+### Where things are stored
+
+| | Linux | Windows |
+|---|---|---|
+| Saved games and settings | `~/.local/share/riff_racers/` | `%APPDATA%\riff_racers\` |
+| Logs | `~/.local/state/riff_racers/startup.*/` | `log.txt` next to `RiffRacers.exe` |
+
+The game folder can be replaced with a newer build without losing your saves. Saved Riff Rewind highlights do not carry over to the next Alpha version. To start fresh, close the game and delete the save folder. To remove the game, delete its folder.
+
+### Check your download (optional)
+
+Linux: `sha256sum RiffRacers-Alpha-…zip`. Windows (PowerShell): `Get-FileHash RiffRacers-Alpha-…zip -Algorithm SHA256`. The values for the current build are on this page **[add them after the final rebuild]**.
+
+### Problems
+
+See "If it does not start" on the page and `FEEDBACK.txt` for how to report a problem.
+
+## Deutsch (intern)
+
+### Downloads
+
+Siehe Tabelle oben (Linux 141 MiB, Windows 135 MiB; Stand Kandidat `dcc468cd`, nach dem finalen Neubau erneuern).
+
+### Linux
+
+1. ZIP vollständig entpacken (Ordner `RiffRacers`).
+2. Terminal in diesem Ordner öffnen, `./riff-racers` starten.
+3. Grafiktreiber und eine X11- oder XWayland-Sitzung nötig; Ziel ist Ubuntu 22.04 oder neuer. Die Bibliotheken liegen dem Spiel bei.
+
+### Windows
+
+1. ZIP vollständig entpacken, nicht aus dem ZIP heraus starten.
+2. `RiffRacers.exe` starten. Die Datei ist **nicht signiert** (geprüft: kein Signaturverzeichnis in der PE-Datei), Windows kann warnen.
+3. Aktuelle Grafiktreiber nötig (Vulkan oder OpenGL).
+
+### Speicherorte
+
+Wie oben: Linux `~/.local/share/riff_racers/` und `~/.local/state/riff_racers/startup.*/`; Windows `%APPDATA%\riff_racers\` und `log.txt` neben der EXE (überschrieben bei jedem Start). Ordner ersetzen ist sicher, Riff-Rewind-Highlights gehen bei einer neuen Version verloren. Zurücksetzen: Speicherordner löschen. Entfernen: Spielordner löschen.
+
+### Geprüft und nicht geprüft
+
+Geprüft: Entpacken in Pfaden mit Leerzeichen, schreibgeschützter Ordner, Start, Menü, Rennen, Beenden unter Linux (ALPHA-06); Windows nur unter Wine (Start, Menü, Rennen, Beenden), **nicht auf echtem Windows**. SmartScreen-Verhalten und die Verwendung des Vulkan-Laders unter Windows sind ungeprüft.

@@ -7,6 +7,7 @@ are documented separately. No release has been published by this preparation.
 
 ### Changed
 
+- **Alpha 08 itch.io page:** draft store text, install notes (EN public, DE internal), metadata checklist with click path, tag check and AI disclosure basis under `docs/releases/alpha/`; nothing was uploaded or published.
 - **Alpha 07 follow-up:** desktop release builds write a local `log.txt` (`write_log_file = 2`; Windows: beside `RiffRacers.exe`, rewritten each start, nothing is sent), and the version line ("Alpha v…+rc.N") now also heads the Settings and Credits screens.
 - **Audio: Stable Audio ambience beds replaced.** The five ambience loops (`ambient_arena`, `cathedral`, `forge`, `frostfire`, `scrapyard`) are now rebuilt from CC0 recordings (Freesound steam hum, OpenGameArt mechanical sounds) plus synthesized noise with the same loudness and band split; the Stability AI masters, licence text, registry rows and the "Powered by Stability AI" notice are gone (REVIEW sounds 15 → 10, ACE-Step music unchanged). The new beds have not been listened to yet.
 - **Alpha 07 feedback:** `FEEDBACK.txt` (where and how to report, bug-report template, five playtest questions, where logs and saves are, "the game collects nothing") ships in every bundle; known issues (EN public, DE internal), feedback template and triage workflow under `docs/releases/alpha/`.

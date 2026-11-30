@@ -145,3 +145,16 @@ Auf Wunsch des Inhabers (nur die fünf Stable-Audio-Klänge; ACE-Step bleibt). S
 | A8-04 | P3 | Historische Maskierungstests (`tests/test_world_mix.py`, zwei Aussagen über das alte Profil) und die Toleranz der Publikums-Profilprüfung (`test_audio_crowd.py`, 0,0051 → 0,0071, Cathedral-Finish 0,470 → 0,476, 0,1 dB) wurden an die neuen Betten angepasst; die ausgelieferten Profile und die aktuellen Maskierungsprüfungen bestehen unverändert | dokumentiert |
 | A8-05 | P3 | Die Inventarregel (`tools/audio_pipeline/inventory.py`) schrieb jede Datei unter `processed/gaf/` dem Generator zu; jetzt nur noch Dateien, die aus einem GAF-Master geschnitten sind | behoben |
 
+## K. ALPHA-08 (itch.io Project Page, 2026-11-30)
+
+Kein Spielcode geändert; kein P0/P1 gefunden. Nichts auf itch.io geändert oder hochgeladen.
+
+| ID | Schwere | Befund | Stand |
+|---|---|---|---|
+| A8-06 | P2 (Gate, bedingt) | **Kein autorisierter itch.io-Zugang:** weder Entwurf noch Restricted-Seite konnten angelegt werden; es gibt keinen Entwurfslink. Die Seite `brimframe.itch.io/riff-racers` ist öffentlich (Dev-Log, „In development“, kein Download). Hochgeladene Dateien wären sofort öffentlich; ob das Dashboard Dateien einzeln versteckt, ist ohne Zugang nicht geprüft | Hand-off mit Klickpfad ([itch-metadata-checklist.md](itch-metadata-checklist.md)); Inhaber |
+| A8-07 | P2 | **Reale Bilder fehlen:** die Bilder kommen aus ALPHA-09, das noch nicht existiert; keine Konzeptbilder als Gameplay. Es wurde kein Bild ausgewählt | blockiert bis ALPHA-09 |
+| A8-08 | P2 | **KI-Offenlegung braucht die Bestätigung des Inhabers:** gesichert sind Sound (ACE-Step-Musik), Graphics (Karriere-Key-Art mit MOSS erzeugt; 3D-Modelle mit KI-Assistenz in Blender; zwei ungenutzte Konzept-Ausschnitte aus KI-Vorlagen in den Dateien) und Code (KI-Codierassistenten); **Text & Dialog** und die Herkunft des Logos sind unbekannt | Inhaber, vor Veröffentlichung |
+| A8-09 | P3 | Die Windows-EXE ist **nicht signiert** (kein Signaturverzeichnis in der PE-Datei); Windows kann beim Start warnen; die Seite sagt es | dokumentiert; Signierung wäre eine eigene Entscheidung |
+| A8-10 | P3 | Dateinamen, Größen und Prüfsummen auf der Seite sind die des Kandidaten `dcc468cd`; nach dem finalen Neubau ungültig | der Test `test_the_itch_page_drafts_name_the_files_of_the_recorded_manifest` erzwingt die gemeinsame Erneuerung |
+| A8-11 | P3 | Die bestehende Seite trägt noch keinen Alpha-Text, keine Downloads, kein „How AI was used“ | Inhaber, vor Veröffentlichung |
+
