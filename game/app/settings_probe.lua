@@ -2,6 +2,9 @@
 local M={}
 function M.report(p)
     if require("game.core.build_info").dev_config("racing.settings_probe","0")~="1" then return end
+    local store=require("game.core.progression.profile")
+    print("SAVE_STATE version="..tostring(p.version).." read_only="..tostring(store.read_only).." kind="..tostring(store.error_kind).." recovery="..tostring(store.recovery_available).." master="..tostring(p.master).." fans="..tostring(p.fans)
+        .." quality="..tostring(require("game.core.preferences.schema").get(p,"graphics.quality")).." campaign="..tostring(p.campaign and p.campaign.tracks and p.campaign.tracks.iron_chorus and p.campaign.tracks.iron_chorus.best_position))
     print("SHELL_PREFERENCES "..json.encode({preferences=p.preferences,master=p.master,music=p.music,sfx=p.sfx,ambience=p.ambience,ui=p.ui,
         fans=p.fans,intro_seen=p.intro_seen,seen_intros=p.seen_intros,assists=p.assists,
         progress={difficulty=p.difficulty,records=p.records,unlocks=p.unlocks,campaign=p.campaign,
@@ -29,10 +32,17 @@ local SAMPLES={
     partial=function() return {version=5,fans=77,preferences={graphics={quality="HIGH",render_scale=75,bloom=true,particles="LOW"},
         accessibility={reduced_motion=true,unknown_future_option=3},audio={menu_music=false,reduced_dynamics="STRONG",stereo_width="NARROW",engine_level="60%"}}} end,
 }
+-- ALPHA-15: the synthetic historical profiles (game/app/save_fixtures.lua) and a file that sys.load cannot read.
+for _,name in ipairs(require("game.app.save_fixtures").names) do SAMPLES[name]=function() return require("game.app.save_fixtures")[name]() end end
 function M.seed_save(spec)
-    if spec=="" or require("game.core.build_info").dev_config("racing.settings_probe","0")~="1" or not SAMPLES[spec] then return end
+    if spec=="" or require("game.core.build_info").dev_config("racing.settings_probe","0")~="1" then return end
     local path=require("game.core.progression.profile").path()
-    if next(sys.load(path) or {})~=nil then return end
+    local existing=io.open(path,"rb");if existing then existing:close();return end                  -- a restart keeps the file the first run left (also a damaged one)
+    if spec=="corrupt" then
+        print("SHELL_SETTINGS_SEED corrupt")
+        local f=io.open(path,"wb");if f then f:write("\0\1 not a Defold table \255\254");f:close() end;return
+    end
+    if not SAMPLES[spec] then return end
     print("SHELL_SETTINGS_SEED "..spec)
     sys.save(path,SAMPLES[spec]())
 end

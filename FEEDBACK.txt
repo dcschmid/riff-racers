@@ -41,6 +41,12 @@ WHERE ARE LOGS AND SAVES
   Windows:  log   log.txt in the game folder, next to RiffRacers.exe (rewritten at every
                   start: copy it right after the problem happens)
             saves %APPDATA%\riff_racers\
+  Next to the save the game keeps preferences.backup (the last good copy) and, after an
+  update, preferences.migration-backup (your save from before the update). If the game
+  says PROFILE PROTECTED, your files are untouched and progress is not being saved: do not
+  delete them. A damaged save offers RESTORE BACKUP in Settings. By hand: close the game and
+  copy preferences.backup over preferences. A save from a newer version works again when you
+  start that version. Send me the files if you want help.
   Logs contain your computer's hardware names (graphics card, controllers) and your
   user name inside paths on some systems: read the file before you post it, and delete
   what you do not want to share.

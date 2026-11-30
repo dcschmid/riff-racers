@@ -30,7 +30,19 @@ The English text is for players (itch.io page and `FEEDBACK.txt`). The German te
 | Saved games and settings | `~/.local/share/riff_racers/` | `%APPDATA%\riff_racers\` |
 | Logs | `~/.local/state/riff_racers/startup.*/` | `log.txt` next to `RiffRacers.exe` |
 
+Next to `preferences` the game keeps `preferences.backup` (a copy of the last good save, refreshed with every save) and, after a game update that changed the save format, `preferences.migration-backup` (your save exactly as it was before the update). The Riff Rewind highlights are separate files in the folder `riff-racers` (with a hyphen) next to it.
+
 The game folder can be replaced with a newer build without losing your saves. Saved Riff Rewind highlights do not carry over to the next Alpha version. To start fresh, close the game and delete the save folder. To remove the game, delete its folder.
+
+### If something is wrong with your save
+
+- **"PROFILE PROTECTED"** (Settings, and a small notice in the main menu) means the game found a save it will not overwrite, and this session's progress is **not saved**. Your files are untouched. The notice says why:
+  - *Saved by a newer game version*: you started an older build on a profile that a newer build wrote. Start the newer build again; nothing is lost.
+  - *The save file is damaged. The last good copy is loaded*: Settings shows **RESTORE BACKUP**. It keeps the damaged file next to the save (`preferences.damaged-<number>`) and puts the last good copy in its place.
+  - *The save could not be upgraded* / *unknown version*: close the game, keep the files, and send us `preferences` and the log (see `FEEDBACK.txt`).
+- **Restoring by hand:** close the game, then copy `preferences.backup` over `preferences` (or `preferences.migration-backup`, if you want the state from before the last update). The game upgrades an older file again on the next start.
+- **Starting fresh on purpose:** close the game and move `preferences` and its copies out of the folder. The game then starts with a new profile. Do this only if you no longer need the old one.
+- The game never writes saves into its own folder, so replacing or deleting the game folder does not touch them.
 
 ### Update notice and your privacy
 

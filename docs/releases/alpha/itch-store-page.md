@@ -58,6 +58,7 @@ Everything can be changed in **Settings → CONTROLS**.
 
 - **Linux (64-bit):** download the Linux ZIP, extract it completely, open a terminal in the `RiffRacers` folder and run `./riff-racers`. Ubuntu 22.04 or newer is the target; you need working graphics drivers.
 - **Windows (64-bit):** download the Windows ZIP, extract it completely (do not run it from inside the ZIP) and start `RiffRacers.exe`. The file is not code-signed, so Windows may show a warning. The Windows build was tested by the developer on Windows 11 with AMD Radeon 780M integrated graphics. **[Repeat the test on the final build.]**
+- **Your save:** saves live outside the game folder, so a new download or the itch app can replace the game without touching them. If the game cannot read or must not overwrite a save (damaged file, or a save from a newer version), it says PROFILE PROTECTED, leaves your files untouched and offers RESTORE BACKUP for a damaged one; see the install notes.
 - **Update notice:** the game asks itch.io once at start whether a newer version exists and shows a small notice in the main menu (nothing is downloaded automatically; no account, no ID; itch.io sees your IP address as for any download). Switch it off in Settings → Gameplay → UPDATE CHECK.
 - Saved games and settings are stored outside the game folder, so you can replace the folder with a newer build. `FEEDBACK.txt` inside the download tells you where logs and saves are.
 

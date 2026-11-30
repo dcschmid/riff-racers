@@ -11,6 +11,6 @@ function M.get(f)
         -- the QUIT question takes the place of the list: its card spans the first row down to 228 units below it
         dialog_top=428,dialog_bottom=200,dialog_w=470,
         -- the update notice (ALPHA-14): card on the right above the refusal banner, its two buttons under it
-        update_w=420,update_left=s.right-420-8,update_y=380,update_buttons_y=318,update_visit_w=300,update_later_w=110}
+        update_w=420,protect_y=462,update_left=s.right-420-8,update_y=380,update_buttons_y=318,update_visit_w=300,update_later_w=110}
 end
 return M

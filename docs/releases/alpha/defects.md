@@ -231,3 +231,19 @@ Funktion gebaut und getestet; nichts veröffentlicht. Status **PASS mit Auflagen
 | A14-05 | P3 | Build-Metadaten werden ignoriert: eine neue RC-Nummer derselben Version zeigt keine Meldung; keine dauerhaft übersprungene Version | dokumentiert (Vorgabe des WP) |
 | A14-06 | P3 | `sys.open_url` nur mit Attrappe belegt (kein Browserstart in der Engine) | dokumentiert |
 
+## R. ALPHA-15 (Savegame Compatibility & Migration, 2026-11-30)
+
+Nichts veröffentlicht. Status **PASS mit Auflagen** ([ALPHA-15.md](ALPHA-15.md), [save-compat.md](save-compat.md)).
+
+| ID | Schwere | Befund | Stand |
+|---|---|---|---|
+| A15-01 | P2 (behoben) | **Im Schutzmodus (neuere/beschädigte Datei, gescheiterte Migration) sah nur der Einstellungsbildschirm den Hinweis:** der Fortschritt der Sitzung ging still verloren | Karte im Hauptmenü mit Grund, Grund auch in den Einstellungen; Test begrenzt die Textlänge |
+| A15-02 | P3 (behoben) | Zerrissene Datei nach einer Migration ohne `.backup`: die frische `.migration-backup` wurde nicht als Quelle gesucht | zweite Quelle der Wiederherstellung (Test S11) |
+| A15-03 | P3 (behoben) | Keine bewusste Wiederherstellung für eine beschädigte Datei mit lesbarer Kopie | RESTORE BACKUP (behält die beschädigte Datei), nativ bis zum Klick geprüft |
+| A15-04 | P2 | **Windows ungeprüft:** Speicherpfad `%APPDATA%\riff_racers`, `sys.save` und Umbenennen, Migration mit zwei Builds | Inhaber (E-5), nach dem finalen Bau |
+| A15-05 | P3 | Dauerhaftigkeit bei Stromausfall nicht gemessen; Atomarität nur unter Linux belegt (temporäre Datei + Umbenennen), die Behauptung in `storage.lua` war vorher unbelegt | dokumentiert |
+| A15-06 | P3 | Profil (`riff_racers`) und Rewind-Highlights (`riff-racers`) liegen in zwei Ordnern; nicht angeglichen, weil ohne Migration jeder Stand verwaisen würde | im Pfadvertrag |
+| A15-07 | P3 | Kein „Neues Profil“-Knopf im Schutzmodus; ein Reset geht nur von Hand (Anleitung) | bewusst, Entscheidung des Inhabers |
+| A15-08 | P3 | `.migration-backup` ist inhaltsgleich, aber nicht byte-gleich zur alten Datei (Defold schreibt Tabellenschlüssel in wechselnder Reihenfolge) | dokumentiert, native Prüfung über einen Start von der Sicherung |
+| A15-09 | P3 | Itch-App-Update und zwei hochgeladene Versionen NOT RUN | nach dem finalen Bau |
+

@@ -50,7 +50,7 @@ def keyboard():
 
 def inner(args):
     out = Path(args.out).resolve(); out.mkdir(parents=True, exist_ok=True)      # absolute: the release engine runs with the bundle as its working directory and must not write there
-    home = out / 'home'; home.mkdir(exist_ok=True)
+    home = Path(args.home).resolve() if args.home else out / 'home'; home.mkdir(parents=True, exist_ok=True)       # --home: a profile that outlives the run (save and update tests)
     env = dict(os.environ, HOME=str(home)); env.pop('WAYLAND_DISPLAY', None); env.pop('MANGOHUD', None)
     wave = out / 'game-audio.wav'
     conf = out / 'alsoft.conf'; conf.write_text('[general]\ndrivers=wave\n[wave]\nfile=%s\n' % wave)
@@ -144,7 +144,7 @@ def main():
     p.add_argument('--difficulty', default='headliner'); p.add_argument('--out', required=True)
     p.add_argument('--shots', default=''); p.add_argument('--keys', default=''); p.add_argument('--seconds', type=float, default=60)
     p.add_argument('--width', type=int, default=1920); p.add_argument('--height', type=int, default=1080)
-    p.add_argument('--video', action='store_true'); p.add_argument('--inner', action='store_true')
+    p.add_argument('--video', action='store_true'); p.add_argument('--inner', action='store_true'); p.add_argument('--home')
     p.add_argument('--extra', nargs='*', default=[])
     p.add_argument('--engine-arg', action='append', default=[], help='one extra engine argument, e.g. --engine-arg=--config=racing.boot_mode=screen (repeatable; --extra cannot take values that start with --)')
     args = p.parse_args()

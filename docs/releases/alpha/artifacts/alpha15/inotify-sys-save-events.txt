@@ -1,0 +1,20 @@
+1.583 CREATE media-iron_chorus.defoldtmp_80c45704_0
+1.583 OPEN media-iron_chorus.defoldtmp_80c45704_0
+1.583 MODIFY media-iron_chorus.defoldtmp_80c45704_0
+1.583 CLOSE_WRITE media-iron_chorus.defoldtmp_80c45704_0
+1.583 MOVED_FROM media-iron_chorus.defoldtmp_80c45704_0
+1.583 MOVED_TO media-iron_chorus
+1.583 OPEN media-iron_chorus
+9.394 CREATE media-iron_chorus.defoldtmp_80c45704_1
+9.394 OPEN media-iron_chorus.defoldtmp_80c45704_1
+9.394 MODIFY media-iron_chorus.defoldtmp_80c45704_1
+9.394 CLOSE_WRITE media-iron_chorus.defoldtmp_80c45704_1
+9.394 MOVED_FROM media-iron_chorus.defoldtmp_80c45704_1
+9.394 MOVED_TO media-iron_chorus
+9.394 CREATE media-iron_chorus.backup.defoldtmp_8e265a1e_2
+9.394 OPEN media-iron_chorus.backup.defoldtmp_8e265a1e_2
+9.394 MODIFY media-iron_chorus.backup.defoldtmp_8e265a1e_2
+9.394 CLOSE_WRITE media-iron_chorus.backup.defoldtmp_8e265a1e_2
+9.394 MOVED_FROM media-iron_chorus.backup.defoldtmp_8e265a1e_2
+9.394 MOVED_TO media-iron_chorus.backup
+347.252 OPEN 

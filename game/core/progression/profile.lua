@@ -3,7 +3,7 @@ local config=require "game.content.foundation.progression"
 local difficulty=require "game.core.race.difficulty"
 local migrations=require "game.core.progression.migrations"
 local storage=require "game.core.progression.storage"
-local M={VERSION=require("game.core.version").SAVE_VERSION,current=nil,pending=false,read_only=false}
+local M={VERSION=require("game.core.version").SAVE_VERSION,current=nil,pending=false,read_only=false,error_kind=nil,recovery_available=false}
 local function number(v,default,lo,hi)
     return type(v)=="number" and v==v and v~=math.huge and v~=-math.huge and math.max(lo,math.min(hi,v)) or default
 end
@@ -78,37 +78,80 @@ function M.path()
 end
 function M.load()
     local path=M.path();local data,status=storage.read(path)
-    M.read_only=false;M.error=nil
-    local function protect(reason)
-        M.read_only=true;M.error=reason;print("SAVE PROTECTED: "..reason.."; original retained, writes disabled")
+    M.read_only=false;M.error=nil;M.error_kind=nil;M.recovery_available=false;M.recovery_source=nil
+    -- kind: "newer" (a higher schema), "invalid" (no schema number), "unreadable" (damaged or unreadable file), "migration" (an upgrade step or its backup or commit failed).
+    local function protect(reason,kind)
+        M.read_only=true;M.error=reason;M.error_kind=kind;print("SAVE PROTECTED: "..reason.."; original retained, writes disabled")
     end
     if status=="error" then
-        data=storage.read(path..".backup") or {};protect("primary save unreadable; using recovery copy if available")
+        -- The last good copy: the recovery copy, else the copy made before the last upgrade (a write that died while the upgrade replaced the file leaves exactly that one).
+        local source=path..".backup"
+        local backup,backup_status=storage.read(source)
+        if backup_status~="ok" then
+            local older,older_status=storage.read(path..".migration-backup")
+            if older_status=="ok" then backup,backup_status,source=older,older_status,path..".migration-backup" end
+        end
+        data=backup or {};M.recovery_available=backup_status=="ok";M.recovery_source=M.recovery_available and source or nil
+        protect("primary save unreadable; using recovery copy if available","unreadable")
     elseif status=="missing" then
         local backup,backup_status=storage.read(path..".backup")
         if backup_status=="ok" then data=backup
-        elseif backup_status=="error" then protect("recovery save unreadable") end
+        elseif backup_status=="error" then protect("recovery save unreadable","unreadable") end
     end
     data=data or {}
     if next(data)~=nil and not M.read_only then
         local schema=migrations.schema(data)
-        if not schema or schema>M.VERSION then protect("unsupported save schema")
+        if not schema then protect("unsupported save schema","invalid")
+        elseif schema>M.VERSION then protect("unsupported save schema","newer")
         elseif schema<M.VERSION then
             local backed,reason=storage.write(path..".migration-backup",data)
-            if not backed then protect("migration backup failed: "..tostring(reason))
+            if not backed then protect("migration backup failed: "..tostring(reason),"migration")
             else
                 local migrated,error=migrations.run(data,M.VERSION)
-                if not migrated then protect(error)
+                if not migrated then protect(error,"migration")
                 else
                     local clean=M.sanitize(migrated)
                     local written,why=storage.write(path,clean)
-                    if written then data=clean else protect("migration commit failed: "..tostring(why)) end
+                    if written then data=clean else protect("migration commit failed: "..tostring(why),"migration") end
                 end
             end
         end
     end
     M.current=M.sanitize(data);M.pending=M.read_only
     return M.current
+end
+-- What the player is told while the profile is protected (nil when it is not): the reason in plain words and that nothing is saved. Two lengths, because the Settings status line
+-- holds about 40 characters and a main-menu banner caption about 45: `line` for Settings, `short` for the menu. The longer explanation is in install-notes.md and FEEDBACK.txt.
+local LINE={newer="Newer save: nothing is saved.",invalid="Unknown version: nothing is saved.",migration="Not upgraded: nothing is saved.",
+    unreadable="Damaged save: nothing is saved.",recoverable="Damaged save: restore the last copy."}
+local SHORT={newer="Newer save: nothing is saved this session.",invalid="Unknown save version: nothing is saved.",migration="Save not upgraded: nothing is saved.",
+    unreadable="Damaged save: nothing is saved.",recoverable="Damaged save: restore it in Settings."}
+function M.protection()
+    if not M.read_only then return nil end
+    local kind=M.error_kind or "unreadable"
+    local restore=kind=="unreadable" and M.recovery_available
+    local key=restore and "recoverable" or kind
+    return {kind=kind,title="PROFILE PROTECTED",line=LINE[key] or LINE.unreadable,short=SHORT[key] or SHORT.unreadable,can_restore=restore}
+end
+-- A copy of the damaged primary file next to it before it is replaced (raw bytes; sys.load cannot read it). Replaceable in tests. True when there is nothing to keep or the copy is made.
+function M.keep_damaged(path)
+    local source=io.open(path,"rb");if not source then return true end
+    local bytes=source:read("*a");source:close()
+    local target=io.open(path..".damaged-"..tostring(os.time()),"wb");if not target then return false end
+    local ok=target:write(bytes);target:close();return ok~=nil
+end
+-- The deliberate recovery option for a damaged save: keep the damaged file, put the last good copy in its place and load again. Only offered (protection().can_restore) when the
+-- primary file is unreadable and the recovery copy reads fine. Returns true, or false and why; on any failure nothing was replaced.
+function M.restore_backup()
+    if not (M.read_only and M.error_kind=="unreadable" and M.recovery_available) then return false,"nothing to restore" end
+    local path=M.path()
+    local backup,status=storage.read(M.recovery_source or path..".backup")
+    if status~="ok" then return false,"recovery copy unreadable" end
+    if not M.keep_damaged(path) then return false,"could not keep the damaged file" end
+    local ok,why=storage.write(path,backup)
+    if not ok then return false,why end
+    M.load()
+    return not M.read_only
 end
 function M.save(data)
     M.current=data or M.current
