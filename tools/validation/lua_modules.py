@@ -29,7 +29,7 @@ UI=(
     'ui_accessibility', 'ui_contrast', 'select_model', 'setup_model', 'results_model', 'hud_ui', 'hud_model',
     'hud_map', 'hud_shapes', 'hud_detail', 'hud_tactics', 'pause_model', 'settings_model', 'settings_persistence', 'controls_model', 'credits_ui', 'lobby_model',
     'lobby_router', 'ui_kit', 'ui_focus', 'ui_layout', 'ui_text_fit', 'ui_main_menu',
-    'ui_driver_select', 'grid_tyre_input', 'grid_hold', 'ui_calm',
+    'ui_driver_select', 'grid_tyre_input', 'grid_hold', 'ui_calm', 'update_check',
 )
 # Seconds measured on 2026-11-12 (isolated run, 6 modules in parallel at nice 19, Radeon 890M host capped at 2 GHz).
 SLOW={

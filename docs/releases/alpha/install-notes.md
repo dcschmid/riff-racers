@@ -32,6 +32,10 @@ The English text is for players (itch.io page and `FEEDBACK.txt`). The German te
 
 The game folder can be replaced with a newer build without losing your saves. Saved Riff Rewind highlights do not carry over to the next Alpha version. To start fresh, close the game and delete the save folder. To remove the game, delete its folder.
 
+### Update notice and your privacy
+
+In the itch.io download the game asks itch.io **once at start** whether a newer version exists (itch.io's public update endpoint; a few hundred bytes). If there is one, the main menu shows a small notice with two buttons: VISIT DOWNLOAD PAGE (opens this page in your browser) and LATER. Nothing is downloaded or installed automatically. The request carries no account, no ID and no statistics; itch.io sees your IP address, as for any download. Switch it off in **Settings → Gameplay → UPDATE CHECK**: then the game never contacts the network. Offline, nothing happens and the game starts as usual. The itch.io app updates the game by itself; the notice is for people who downloaded the ZIP by hand.
+
 ### Check your download (optional)
 
 Linux: `sha256sum RiffRacers-Alpha-…zip`. Windows (PowerShell): `Get-FileHash RiffRacers-Alpha-…zip -Algorithm SHA256`. The values for the current build are on this page **[add them after the final rebuild]**.

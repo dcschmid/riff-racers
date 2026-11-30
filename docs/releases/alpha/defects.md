@@ -217,3 +217,17 @@ Kein Upload, kein Login, kein öffentlicher Push. Status: Skript PASS, **Testsei
 | A13-04 | P2 (behoben) | **Bitgenauer Vergleich der Reaktions-Clips mit den eingecheckten Dateien** scheiterte auf anderer Hardware an den letzten Float-Bits | Vergleich mit Toleranz 1e-5, Lauf-zu-Lauf bleibt bitgenau |
 | A13-05 | P3 | **Die Audio-Tests brauchen `ffmpeg` und `ffprobe`** (11 Testdateien); auf einer neuen Maschine ohne sie schlägt `./tools/validate` fehl | auf neuen Maschinen installieren (dokumentiert in ALPHA-13.md §4) |
 | A13-06 | P3 | `origin/demo` enthält die Workflows bis zum Push des Rückbaus (jeder Push mit ihnen startet 50 Minuten Freikontingent) | Push des Abschlusses |
+
+## Q. ALPHA-14 (Ingame Update Notification, 2026-11-30)
+
+Funktion gebaut und getestet; nichts veröffentlicht. Status **PASS mit Auflagen** ([ALPHA-14.md](ALPHA-14.md)).
+
+| ID | Schwere | Befund | Stand |
+|---|---|---|---|
+| A14-01 | P2 | **Windows ungeprüft:** Defold-`http.request`, TLS und die Karte dort NOT RUN | E-5 (Windows-Gerät) |
+| A14-02 | P2 | **Die echte Antwort mit `latest` ist nicht belegt:** die öffentliche Seite hat noch keinen Kanal (404 „invalid channel“), die Testseite antwortet „invalid game“ wie eine nicht existierende; belegt sind Status 404, 400 und Status 0 in der echten Engine und die Auswertung durch Mock-Tests | nach WP11 mit einem Build mit Versionsnummer |
+| A14-03 | P2 | **Standard AN** der Einstellung UPDATE CHECK: itch.io sieht die IP-Adresse; Entscheidung des Inhabers | Inhaber |
+| A14-04 | P3 | Release-Paket, Sichtbarkeit der Einstellung im Release, `update_target` im Paket, Controller und andere Auflösungen NOT RUN | finaler Bau |
+| A14-05 | P3 | Build-Metadaten werden ignoriert: eine neue RC-Nummer derselben Version zeigt keine Meldung; keine dauerhaft übersprungene Version | dokumentiert (Vorgabe des WP) |
+| A14-06 | P3 | `sys.open_url` nur mit Attrappe belegt (kein Browserstart in der Engine) | dokumentiert |
+

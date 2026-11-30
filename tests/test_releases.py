@@ -393,6 +393,23 @@ class Releases(unittest.TestCase):
         self.assertFalse(publish_itch.wait_for_status(never, 'butler', 'a/b', 'windows', '0.1.0-alpha.1+rc.1', sleep=waited.append, tries=3, delay=7))
         self.assertEqual(len(waited), 2)                                                                  # bounded: gives up after the last try
 
+    def test_the_itch_build_carries_the_update_target_and_nothing_else_does(self):
+        """ALPHA-14: only the itch.io desktop release build gets release.update_target, taken from the public project of itch-targets.json (one source)."""
+        provenance = dict(commit='fixture', dirty=False, source_fingerprint='a' * 64, distribution='itch')
+        public = json.loads((versioning.ROOT / 'tools/release/itch-targets.json').read_text())['targets']['public']['project']
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / 'release.settings'
+            for platform in ('linux', 'windows'):
+                for channel in ('beta', 'stable'):
+                    versioning.settings(path, channel, platform, provenance, 'itch')
+                    lines = path.read_text().splitlines()
+                    self.assertIn('update_target = ' + public, lines)
+                    self.assertEqual(lines.index('[release]') + 1, lines.index('update_target = ' + public))        # inside [release]
+            for channel, platform, distribution in (('dev', 'linux', 'itch'), ('beta', 'html5', 'itch'), ('beta', 'linux', 'standalone'), ('beta', 'windows', 'steam'), ('beta', 'linux', 'web')):
+                versioning.settings(path, channel, platform, dict(provenance, distribution=distribution), distribution)
+                self.assertNotIn('update_target', path.read_text(), (channel, platform, distribution))
+        self.assertRegex(public, r'^[a-z0-9_-]+/[a-z0-9_-]+$')
+
     def test_semver_source_prerelease_rules(self):
         with tempfile.TemporaryDirectory() as directory:
             root=Path(directory);path=root/'game/core/version.lua';path.parent.mkdir(parents=True)

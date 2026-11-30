@@ -6,7 +6,7 @@ function M.desktop()
     local os=sys and sys.get_sys_info().system_name
     return os=="Linux" or os=="Windows" or os=="Darwin"
 end
-function M.available(d) return not d.hidden and (not d.desktop or M.desktop()) end
+function M.available(d) return not d.hidden and (not d.desktop or M.desktop()) and (not d.itch or require("game.core.build_info").distribution()=="itch") end
 function M.focus(on)
     M.focused=on
     require("game.core.audio.service").focus_gain(on or not M.get("audio.mute_unfocused"))

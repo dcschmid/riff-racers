@@ -59,7 +59,11 @@ def inner(args):
         cfg = ['--config=racing.boot_mode=race', '--config=racing.track=' + args.track, '--config=racing.race_seed=%d' % args.seed,
                '--config=racing.difficulty=' + args.difficulty, '--config=racing.autoplay=1', '--config=display.fullscreen=0',
                '--config=display.width=%d' % args.width, '--config=display.height=%d' % args.height, '--config=display.vsync=1',
-               '--config=racing.preferences=media-' + args.track, *args.extra]
+               '--config=racing.preferences=media-' + args.track]
+        # an extra --config=<key>=… replaces this tool's default for <key> (the engine keeps the first value it sees)
+        given = {a.split('=', 2)[1] for a in args.extra if a.startswith('--config=') and a.count('=') >= 2}
+        cfg = [c for c in cfg if not (c.startswith('--config=') and c.count('=') >= 2 and c.split('=', 2)[1] in given)]
+        cfg += args.extra
         command = [str(ROOT / 'build/engines/debug/combined/x86_64-linux/dmengine'), *cfg, str(ROOT / 'build/default/game.projectc')]
         cwd = ROOT
     else:
@@ -142,7 +146,9 @@ def main():
     p.add_argument('--width', type=int, default=1920); p.add_argument('--height', type=int, default=1080)
     p.add_argument('--video', action='store_true'); p.add_argument('--inner', action='store_true')
     p.add_argument('--extra', nargs='*', default=[])
+    p.add_argument('--engine-arg', action='append', default=[], help='one extra engine argument, e.g. --engine-arg=--config=racing.boot_mode=screen (repeatable; --extra cannot take values that start with --)')
     args = p.parse_args()
+    args.extra = args.extra + args.engine_arg
     if args.engine == 'release' and not args.bundle: raise SystemExit('--bundle is required for --engine release')
     (inner if args.inner else outer)(args)
 

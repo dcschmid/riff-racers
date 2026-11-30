@@ -11,6 +11,7 @@ local hud=require "game.ui.main_menu.hud"
 local ambience=require "game.ui.main_menu.ambience"
 local title_hud=require "game.ui.title.hud"
 local banner=require "game.ui.common.banner"
+local updates=require "game.core.update_check"
 local M={}
 local LEAVE=.23
 -- A command that was sent while this screen is still here was refused by the flow (it keeps the screen and writes state.error): the menu comes back
@@ -32,6 +33,11 @@ function M.enter(self,state)
     self.scrim=glow.node(self,"ramp",0,360,640,720,{.012,.018,.048,.7})
     gui.set_pivot(self.scrim,gui.PIVOT_W)
     self.floor=view.box(self,640,20,1,68,{.008,.014,.04,.73})
+    -- ALPHA-14: one asynchronous update query per start (itch.io build, setting ON); never blocks the menu, never runs in a race. Development builds can fake a newer version.
+    local mock=require("game.core.build_info").dev_config("racing.update_check_mock","")
+    local delay=tonumber(require("game.core.build_info").dev_config("racing.update_check_mock_delay","0")) or 0
+    if mock~="" and delay>0 and not updates.state.started then updates.mock_due=(updates.mock_due or os.time()+delay) end     -- development: the answer arrives `delay` s later, wherever the player is
+    if mock~="" and not updates.mock_due then updates.mock(mock) elseif mock=="" then pcall(function() updates.begin(updates.system_env()) end) end
     panels.build(self,state);hud.build(self,state)
     M.layout(self,self.f);view.finish(self,self.device);M.update(self,0)
 end
@@ -53,6 +59,12 @@ function M.update(self,dt)
         if model.returns(self.time-c.sent_at,text~=nil) then M.give_back(self,text) end
     end
     if self.notice then banner.update(self.notice,self.time) end
+    if updates.mock_due and os.time()>=updates.mock_due then updates.mock_due=nil;updates.mock(require("game.core.build_info").dev_config("racing.update_check_mock","")) end
+    if self.update_banner then banner.update(self.update_banner,self.time) end
+    -- The answer arrived while this menu is open: rebuild once so the notice appears (an error or "no update" changes nothing on screen, so it rebuilds nothing); the carried focus stays.
+    if (updates.notice(updates.target())~=nil)~=(self.update_notice~=nil) and not c.leave_at and not c.confirm then
+        local app=require "game.app.state";app.revision=app.revision+1
+    end
 end
 -- The flow kept this screen: undo the leave, tell the player why (the flow's own message, in the shared warning banner) and play the refusal cue.
 function M.give_back(self,text)
@@ -83,13 +95,19 @@ function M.action(self,name,action)
     if name=="hover" then view.hover(self,action.x,action.y);return end
     if c.confirm then
         if view.move_row(self,name,model.NO,model.YES) or view.move(self,name) then return end
-    elseif view.move(self,name) then return end
+    elseif view.move(self,name) then return
+    elseif self.update_first and view.move_row(self,name,self.update_first,self.update_first+1) then return end
     -- The second half of a double tap (YES in the Pause dialog, A on the title) must not choose a row of a menu that has only just appeared.
     if name=="confirm" and view.carried(action) then return end
     local command=name=="confirm" and view.target(self,action) or nil
     local act,arg=model.act(c.confirm,name,command)
     if act=="ask" then
         focus.open(view.context(self),command);audio.play("confirm");ask(self,"quit")
+    elseif act=="update" then
+        -- VISIT DOWNLOAD PAGE opens the fixed product page and counts as dismissed for this session; LATER dismisses. Either way the card goes and the focus returns to the first row.
+        if arg==model.UPDATE_OPEN then audio.play("confirm");updates.open_page(updates.target(),sys.open_url)
+        else audio.play("back");updates.dismiss() end
+        ask(self,nil,self.first_command)
     elseif act=="close" then
         audio.play("back");ask(self,nil,focus.close(view.context(self)) or "quit")
     elseif act=="leave" then
