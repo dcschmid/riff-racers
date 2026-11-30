@@ -38,7 +38,7 @@ Nicht im Bundle (geprüft): Blender-Arbeitsdateien, `assets/source`, Referenz- u
 | **A6-11** | P3 | `/builtins/input/gamecontrollerdb.txt` (SDL_GameControllerDB, zlib-Lizenz) gehört zu Defolds Bordmitteln; ob Defolds Hinweisdateien ihn namentlich führen, habe ich nicht geprüft (`NOTICE.txt` nennt ihn nicht) | prüfen, ob ein Zusatzhinweis nötig ist |
 | — | Hinweis | **Der Name des Inhabers** steht absichtlich als Urheber im Spiel (`credits.lua`: „CREATOR / DEVELOPER“) und in `PROJECT-MUSIC.txt`, `AUDIO_ASSETS.md` und `registry.json` sowie als GitHub-Projektpfad (`game-audio-forge`) im Bundle. Das ist Urheberangabe, kein Leck; ich habe es nicht entfernt | Inhaber bestätigt oder verlangt Entfernung |
 
-**Folge für die Freigabe:** B-03 und A6-03 sind ungeklärte Rechte. **Die beiden ZIPs sind damit nicht zur Veröffentlichung freigegeben**, auch wenn Bau, Prüfsummen und Linux-Start bestanden sind.
+**Stand 2026-11-30:** **Entscheidung des Inhabers 2026-11-30: freigegeben** (15 REVIEW-Klänge A-10/A-12 und die zwei Imani-Reed-Konzeptbilder A6-03 bleiben im Bundle). Das ist eine Entscheidung des Inhabers, keine rechtliche Prüfung durch mich; die Registrierung bei Stability AI (L13) bleibt seine Aufgabe. Damit sind B-03 und A6-03 als Blocker aufgehoben (Entscheidung dokumentiert, nichts im Bundle geändert). Offen bleiben A6-04 (Lizenztexte/Hinweise der erzeugten Musik), A6-06 (LICENSE/EULA) und A6-11. Für die Veröffentlichung fehlt außerdem der Windows-Test (B-02, E-5).
 
 ## 4. Was in diesem WP am Register geändert wurde
 
