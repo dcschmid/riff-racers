@@ -31,7 +31,7 @@ function M.enter(self)
  gui.set_color(self.atmosphere.base,vmath.vector4(.012,.017,.045,state.pause_ui and .84 or .62))
  -- The save status is drawn where the scene's decorative level bars are: hide them here so no text sits over moving bars (UI sprint 2, A-07).
  for _,node in ipairs(self.atmosphere.eq) do gui.set_enabled(node,false) end
- skin.header(self,"YOUR MIX","SETTINGS")
+ skin.header(self,"YOUR MIX  /  "..require("game.core.build_info").label():upper(),"SETTINGS")
  self.status=skin.text(self,850,671,"",18,T.cyan,378)
  self.status_detail=skin.text(self,850,648,"",18,T.pale,378)
  sections.rail(self)

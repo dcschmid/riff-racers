@@ -13,7 +13,8 @@ THE GAME COLLECTS NOTHING
   Riff Racers sends no data anywhere. Reports are only what you choose to write.
 
 BUG REPORT - copy this, fill in what you can, skip what you do not know
-  Version:        (bottom right of the title screen, e.g. "Alpha v0.1.0-alpha.1+rc.1",
+  Version:        (bottom right of the title screen, or the top of Settings and Credits,
+                   e.g. "Alpha v0.1.0-alpha.1+rc.1",
                    or the line GAME_VERSION / RC / COMMIT in build-info.txt)
   System:         Windows 10/11 or Linux (distribution + version)
   Hardware:       graphics card + processor + memory (if you know it)
@@ -37,8 +38,9 @@ WHERE ARE LOGS AND SAVES
   Linux:    logs  ~/.local/state/riff_racers/   (folder startup.* -> primary.log
                   or primary.native/log.txt)
             saves ~/.local/share/riff_racers/
-  Windows:  saves %APPDATA%\riff_racers\   (this build writes no log file on Windows;
-            a screenshot and the version are enough)
+  Windows:  log   log.txt in the game folder, next to RiffRacers.exe (rewritten at every
+                  start: copy it right after the problem happens)
+            saves %APPDATA%\riff_racers\
   Logs contain your computer's hardware names (graphics card, controllers) and your
   user name inside paths on some systems: read the file before you post it, and delete
   what you do not want to share.

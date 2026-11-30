@@ -74,7 +74,9 @@ def settings(path, channel=None, platform='linux', provenance=None, distribution
     if platform == 'html5': distribution = 'web'
     build_id = '-'.join((version['GAME_VERSION'], channel, provenance['commit'][:7], provenance['source_fingerprint'][:12]))
     rc = str(provenance.get('rc') or '')
-    lines = ['[project]', 'version = ' + version['GAME_VERSION'], '', '[release]', 'channel = ' + channel, *(['rc = ' + rc] if rc else []),
+    # A7-03: desktop release builds write a log (log.txt beside the executable on Windows, overwritten at every start) so that a bug report can carry it; nothing is sent anywhere
+    log = ['write_log_file = 2'] if channel != 'dev' and platform != 'html5' else []
+    lines = ['[project]', 'version = ' + version['GAME_VERSION'], *log, '', '[release]', 'channel = ' + channel, *(['rc = ' + rc] if rc else []),
              'architecture = ' + ('wasm32' if platform == 'html5' else 'x86_64'),
              'commit = ' + provenance['commit'], 'dirty = ' + str(int(provenance['dirty'])), 'build_id = ' + build_id,
              'source_fingerprint = ' + provenance['source_fingerprint'], 'distribution = ' + distribution]

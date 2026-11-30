@@ -64,3 +64,13 @@ ALPHA-01 (Scope, Defektliste) und ALPHA-06 (Bundles, Version, Lizenzen) liegen v
 ## 8. Commit-Referenz
 
 Basis `042ac13c`; der Commit dieses WP enthält die oben genannten Dateien (`git log --oneline -3`). Rollback mit `git revert <Commit>`.
+
+## 9. Nachtrag 2026-11-30: A7-03 und A7-04 auf Freigabe des Inhabers umgesetzt
+
+| Punkt | Umsetzung | Prüfung |
+|---|---|---|
+| **A7-03 Logdatei unter Windows** | Desktop-Release-Builds (Linux, Windows; nicht HTML5, nicht `dev`) bekommen `write_log_file = 2` über die generierte Bob-Einstellung (`tools/release/versioning.py`); `game.project` bleibt unverändert. `FEEDBACK.txt` nennt den Pfad (`log.txt` neben `RiffRacers.exe`, bei jedem Start neu geschrieben) und warnt vor privaten Angaben | Unter Wine mit dem Windows-Bundle: `write_log_file=2` ohne Pfad schreibt `./log.txt` neben die EXE (14 Zeilen: Grafikgerät, Tonfehler, Controllername, `RIFF_BUILD`-Zeile), zweiter Start überschreibt, keine Benutzernamen oder Pfade; `write_log_file=1` schrieb keine Datei. Test `tests/test_releases.py` (Einstellung nur für Desktop-Release). **Echtes Windows NOT RUN** |
+| **A7-04 Version in Settings und Credits** | Die Überschrift beider Bildschirme trägt die Versionszeile (`game/ui/settings/screen.lua`, `game/ui/credits/screen.lua`, Quelle `build_info.label()`) | `./tools/defold layout-shots --cases settings_all,credits --strict`: **PASS** bei 1280×800, 1280×720, 1920×1080; Bildprüfung; `luajit tests/credits_ui.lua` PASS; Schnellvalidierung siehe Commit |
+
+Beides gelangt erst mit dem Neubau auf dem finalen Commit in die ZIPs.
+

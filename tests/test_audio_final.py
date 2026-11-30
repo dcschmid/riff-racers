@@ -136,7 +136,9 @@ class Assets(unittest.TestCase):
         self.assertEqual([r['source_path'] for r in rows if r['hash_matches_manifest'] != 'yes'], [])
         self.assertEqual([r['source_path'] for r in rows if r['licence_text_in_repo'] != 'yes'], [])
         _, released_changed = fa.sprint_changes_to_audio()
-        self.assertEqual(released_changed, [])
+        # ALPHA-08 (owner decision 2026-11-30): the five Stable Audio ambience beds and their masters were replaced on purpose (CC0-based beds, same names); nothing else may change
+        swapped = {'assets/audio/processed/gaf/ambient_%s.ogg' % n for n in ('arena', 'cathedral', 'forge', 'frostfire', 'scrapyard')} | {'assets/audio/source/gaf/ambient_%s_phrase-v2.wav' % n for n in ('arena', 'cathedral', 'forge', 'frostfire', 'scrapyard')}
+        self.assertEqual([p for p in released_changed if p not in swapped], [])
 
     def test_a_review_licence_is_never_called_pass(self):
         for r in fa.audit_assets():

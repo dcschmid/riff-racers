@@ -123,6 +123,12 @@ class Releases(unittest.TestCase):
             for distribution in ('standalone','steam','itch','web'):
                 versioning.settings(path,'stable','windows',provenance,distribution)
                 self.assertIn('distribution = '+distribution,path.read_text())
+            versioning.settings(path,'beta','windows',provenance,'itch')
+            self.assertIn('write_log_file = 2',path.read_text())        # A7-03: a local log of desktop release builds
+            versioning.settings(path,'beta','html5',provenance,'itch')
+            self.assertNotIn('write_log_file',path.read_text())
+            versioning.settings(path,'dev','linux',provenance,'itch')
+            self.assertNotIn('write_log_file',path.read_text())
             versioning.settings(path,'beta','linux',dict(provenance,rc=3),'itch')
             self.assertIn('rc = 3',path.read_text())
             versioning.settings(path,'beta','linux',provenance,'itch')
