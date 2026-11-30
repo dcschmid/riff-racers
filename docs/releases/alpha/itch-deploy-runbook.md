@@ -41,6 +41,10 @@ Die vier Werte stehen im Release-Manifest (`dist/<Kanal>/<Version>/manifests/rel
 
 Schlägt der Push eines Kanals fehl (Netzwerk, Anmeldung, butler-Fehler), meldet das Skript **INCOMPLETE** und beendet sich mit Exit 2, ohne den zweiten Kanal anzufassen; das Ledger notiert `failed`. Ursache beheben, dann **denselben Befehl noch einmal** ausführen: bereits gepushte Kanäle mit demselben Inhalt werden übersprungen, nur der fehlende wird gepusht (ein Versuch je Kanal und Lauf, keine Wiederholungsschleife). Zeigt `butler status` nach einem Push den Kanal oder die Version nicht, endet das Skript mit **UNCONFIRMED**: von Hand prüfen. Ein Release ist erst **COMPLETE**, wenn beide Kanäle dieselbe Version und denselben Inhalt haben.
 
+## 5a. Build aus der CI (ALPHA-13)
+
+Der Upload nimmt den entpackten `dist/`-Baum eines **verifizierten** CI-Artefakts (`tools/ci/verify_run.py` baut die Bundle-Ordner aus den ZIPs) und baut nichts neu; das Skript prüft Manifest, Hashes und Ordner vor dem Push erneut. Einen Upload aus der CI gibt es nicht ([ci-runbook.md](ci-runbook.md) §2).
+
 ## 6. Rollback und letzter guter Build
 
 Archivierung und Rollback-Grenzen stehen in [release-protocol.md](release-protocol.md) §5 und [hotfix-rollback-plan.md](hotfix-rollback-plan.md). Ein Rollback ist ein neuer Push eines archivierten, geprüften Builds mit eigener Freigabe und eigener Versionsnummer; die Kompatibilität der Spielstände ist ohne WP15 **nicht** belegt.

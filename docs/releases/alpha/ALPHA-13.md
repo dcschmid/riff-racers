@@ -1,0 +1,80 @@
+# ALPHA-13 — GitHub Actions Release Automation
+
+Datum: 2026-11-30 · Branch `demo` · Basis `d1d68ef4` (ALPHA-12, gepusht). **Nichts auf GitHub gepusht oder ausgeführt, kein Secret angelegt, kein Upload.** Gelesen habe ich nur über die GitHub-API (Rechte, Einstellungen, Commit-SHAs der Actions).
+
+**WP-Status: Workflows, Toolchain-Pins, Verifizierer, Runbook und Tests PASS; kein Lauf auf den gehosteten Runnern (NOT RUN, BLOCKED bis zum ersten Push); ein CI-Upload ist bewusst nicht gebaut.** Auf diesem Konto lassen sich geschützter Branch und Umgebung mit Prüfern nicht erzwingen (GitHub-API: HTTP 403 „Upgrade to GitHub Pro or make this repository public“; Umgebungsregeln für private Repositories laut Dokumentation erst ab Pro). Nach der Vorgabe des WP gibt es dann **keinen CI-Upload**: der Upload bleibt lokal nach GO (ALPHA-12), `BUTLER_API_KEY` liegt nicht in GitHub.
+
+Artefakte: `.github/workflows/{ci,release-build,release-verify}.yml` · `tools/ci/{toolchain.json,requirements-ci.txt,install_jdk.py,verify_run.py}` · `tests/test_ci_workflows.py` · [ci-runbook.md](ci-runbook.md) (Setup, Secret-Anleitung, Release-Runbook, Pins) · [defects.md](defects.md) Abschnitt P.
+
+## 1. Abhängigkeit
+
+WP12: erfüllt (Skript, Allowlist, ein echter Test-Upload; offen nur die itch-App-Probe). Vorhandene Workflows: **keine** (`.github/workflows/` fehlte, D-13). Übernommen wurden die Build- und Validierungsskripte (`build-release.sh`, `tools/validate`, `rc_manifest.py`, `publish_itch.py`). Kein Skill nötig.
+
+## 2. Tatsächliche Änderungen
+
+| Änderung | Datei |
+|---|---|
+| **CI** (Push/PR auf `main`, `demo`): Validierung, voll bei Push, `--quick` bei PR; `contents: read`, keine Secrets, kein Artefakt, kein Upload; Konkurrenz je Ref | `ci.yml` |
+| **Release-Build** (nur `workflow_dispatch`, nur Inhaber, nur `main`/`demo`): Eingaben geprüft, gepinnter Python/JDK, Linux- und Windows-Bundle in zwei getrennten Schritten aus einem Commit (vorher das volle Gate), RC-Manifest `frozen`, Artefakt mit ZIPs, Manifesten, Prüfsummen, Logs (7 Tage, rund 295 MB; ohne entpackte Bundles, die allein 758 MB brächten) | `release-build.yml` |
+| **Release-Verify** (nur von Hand, `actions: read`): Lauf, Artefakt, Digest, Hashes, Commit und jede Datei gegen die Freigabe; `publish_itch.py --mode validate`; lädt nichts hoch | `release-verify.yml` |
+| Toolchain: Python 3.14.10 mit **Hash-Liste** aller Pakete, Temurin 25.0.5.1+2 mit SHA-256, Installer, der vor dem Entpacken prüft; Defold/bob weiter über `tools/defold-version.json` | `tools/ci/*` |
+| Verifizierer: Lauf (abgeschlossen, Erfolg, `workflow_dispatch`, richtiger Workflow, kein Fork, Branch, Commit), Artefakt (genau eines, nicht abgelaufen, Digest = ZIP-SHA-256), Paket-Hashes, RC-Manifest `frozen`, Datei-für-Datei-Prüfung; Bundle-Ordner werden aus den ZIPs mit den Ausführbar-Bits der ZIP-Attribute neu aufgebaut; Pfade können den Zielordner nicht verlassen | `tools/ci/verify_run.py`, `rc_manifest.verify(manifest, root)` |
+| Tests: Richtlinien der Workflows (nur drei Dateien, Aktionen nur aus der Allowlist und auf Commit-SHA, kein `secrets.`, kein `butler`, keine gefährlichen Trigger, keine Schreibrechte, keine Ausdrücke in Shell-Blöcken, Timeouts, `persist-credentials: false`, Aufbewahrung ≤ 14 Tage, Pins konsistent), JDK-Installer, Verifizierer mit 20 Manipulationsfällen | `tests/test_ci_workflows.py` (11 Tests) |
+
+## 3. Ausgeführte Befehle und Ergebnisse
+
+| Befehl / Prüfung | Ergebnis |
+|---|---|
+| `gh api …` (nur lesend): Repository, Actions-Rechte, Branch-Schutz, Umgebungen, Secrets | privat, Konto `User`; Standard-Token-Rechte `read`, Actions dürfen keine PRs genehmigen, `sha_pinning_required` false; **Branch-Schutz HTTP 403 (Plan)**; 0 Umgebungen, 0 Secrets |
+| GitHub-Dokumentation zu Umgebungen und Abrechnung | Umgebungen, Secrets und Prüfer für private Repositories erst mit Pro/Team/Enterprise; Artefakt-Speicher bei Free 500 MB, mit Packages geteilt (Zeile für persönliche Konten nicht eingesehen) |
+| Commit-SHAs von `checkout` v7.0.1, `setup-python` v7.1.0, `upload-artifact` v7.0.2 per API geprüft | existieren in den Repositories der Aktionen (Daten Juli bis Oktober 2026) |
+| `tools/ci/install_jdk.py` (echter Download, 141 MB) | SHA-256 und Größe stimmen mit dem Pin, `java -version`: Temurin 25.0.5.1+2 |
+| `java -jar bob.jar --version` mit diesem JDK | bob 1.14.1 (sha1 `ee283d4d…`), `bob.jar`-SHA-256 gleich dem Pin |
+| Artefakt wie im Workflow aus dem alten Kandidaten gepackt, `verify_run.py` mit nachgebildeten GitHub-Antworten (Manifest-Status nur für diese Probe auf `frozen`) | **PASS**: 295 MB, 145 Bundle-Dateien (94 + 51) aus den ZIPs neu aufgebaut, Ausführbar-Bits erhalten |
+| `tests.test_ci_workflows` (mit und ohne PyYAML), `tests.test_releases` | PASS (11 + 21 Tests); mit PyYAML auch die YAML-Struktur aller Workflows |
+| Nachbildung des CI-Testjobs: frischer flacher Klon (`--depth 1`), frische Python-Umgebung **nur aus der Hash-Liste**, `./tools/validate` (voll) | @@EMULATION@@ |
+| `actionlint` | **NOT RUN**: Herunterladen und Ausführen der Binärdatei wurde in dieser Sitzung abgelehnt und nicht umgangen |
+
+## 4. Abnahmekriterien
+
+| Kriterium | Stand |
+|---|---|
+| Normaler Commit/PR/Tag löst keinen Push aus | **durch Konstruktion und Test belegt:** `ci.yml` hat weder Secrets noch Upload; die Release-Workflows laufen nur von Hand; kein Workflow enthält `butler`, `secrets.`, `tags:`. Ein echter Lauf steht aus |
+| Unfreigegebener oder manipuliert referenzierter Run/Hash scheitert vor dem Push | **belegt im Test** (Verifizierer, 20 Fälle: fehlgeschlagener Lauf, falscher Event/Workflow/Branch/Fork/Commit, kein oder doppeltes oder abgelaufenes Artefakt, falscher Digest, falscher Hash, falsche Version, falsches Repository, veraltetes oder abweichendes Manifest, vertauschtes Paket) |
+| Keine Secrets in Logs/Artefakten | **belegt:** es gibt keine Secrets im Repository und in den Workflows (Test); ob die Logs eines echten Laufs sauber sind, ist NOT RUN |
+| CI baut beide Plattformen oder meldet BLOCKED | **vorbereitet, NOT RUN:** `release-build.yml` baut beide; der erste Lauf ist offen (Abhängigkeit vom Defold-Build-Server, Laufzeit, Speicher) |
+| Native Laufzeittests bleiben verpflichtend | **bleiben:** die CI führt keine Spiel-Läufe auf Windows aus; Headless ersetzt sie nicht ([ALPHA-10](ALPHA-10.md)) |
+| Dry-run und privater Testdeploy mit Freigabe; Nachweis kein Rebuild | **teilweise:** der Test-Upload aus ALPHA-12 (lokal) ist belegt; ein Dry-run und Test-Deploy **mit CI-Artefakt** sind NOT RUN (kein Artefakt). Kein Rebuild beim Deploy: `publish_itch.py` baut nie, `verify_run.py` entpackt nur |
+| Teilfehler simulieren | Upload-Teilfehler in ALPHA-12 getestet; in der CI **nicht anwendbar**, weil kein CI-Upload existiert |
+| Produktionsworkflow erst WP11 aktiv ausführen | **eingehalten:** kein Workflow wurde ausgeführt, kein Upload-Workflow existiert |
+
+## 5. Manuelle Tests
+
+| Test | Ergebnis |
+|---|---|
+| Erster Lauf von `ci.yml` auf GitHub | **NOT RUN** (startet automatisch beim ersten Push auf `main`/`demo`) |
+| `release-build.yml` auf GitHub, beide Plattformen | **NOT RUN, BLOCKED** (braucht Ihre Auslösung von Hand; Build-Server unbewiesen) |
+| `release-verify.yml` auf GitHub, `gh api …/zip` | **NOT RUN** (braucht ein Artefakt) |
+| Test-Deploy aus einem CI-Artefakt auf die private Testseite | **NOT RUN** |
+| Einstellung „SHA-Pinning erzwingen“ | **nicht geändert** (Repository-Einstellung, nur auf Ihr Wort) |
+
+## 6. Verbleibende Risiken
+
+- **Alles auf GitHub ist ungetestet.** Die Workflows können an einer Kleinigkeit scheitern (Syntax, Runner-Image, `gh api …/zip`, `tar`, Pfade); `actionlint` lief nicht. Der erste Lauf sollte ein Probelauf mit Ihnen sein.
+- **Laufzeit und Kosten unbekannt:** der volle Validierungslauf braucht lokal 5 bis 7 Minuten, der Release-Build das Doppelte plus Bau; auf den Runnern kann es mehr sein. Das Freikontingent für private Repositories ist begrenzt, jeder Push startet `ci.yml`.
+- **Speicher:** das Artefakt belegt rund 295 MB von (laut Dokumentation) 500 MB; ein zweites Artefakt muss das erste verdrängen (Aufbewahrung 7 Tage, Löschen von Hand).
+- **Defold-Build-Server:** die native Erweiterung wird dort gebaut; Ausfall = kein Build; die Quellen der Erweiterung verlassen den Rechner (wie bei lokalen Builds).
+- **Nicht gepinnt:** Runner-Image (nur die Bezeichnung `ubuntu-24.04`), `lua5.4` aus dem Ubuntu-Archiv.
+- **Eigene Prüfsummen:** Temurin-Hash und Hash-Liste stammen aus Herstellerquellen (Adoptium-API, PyPI) und wurden nicht unabhängig gegengeprüft.
+- **Freigabewerte aus demselben Lauf:** wer sie nur aus der Build-Zusammenfassung kopiert, prüft nichts unabhängig; das Runbook verlangt die Werte aus dem getesteten Artefakt.
+
+## 7. Was der Inhaber tun muss
+
+1. Entscheiden, ob die Workflows gepusht werden (`ci.yml` startet dann bei jedem Push auf `main`/`demo`).
+2. Den ersten `ci.yml`-Lauf ansehen und mir das Ergebnis geben (`gh run list`/`gh run view`); danach, mit Ihrem Wort, `release-build.yml` einmal als Probe starten.
+3. Optional: in den Repository-Einstellungen „Require actions to be pinned to a full-length commit SHA“ aktivieren.
+4. Ob Sie auf Pro/Team wechseln oder das Repository öffentlich machen wollen, um später einen geschützten CI-Upload zu bauen, ist Ihre Entscheidung; ohne das bleibt der Upload lokal.
+
+## 8. Commit-Referenz
+
+Basis `d1d68ef4`; Commit der Workflows und Werkzeuge `e386203d`, der Bericht folgt in einem weiteren Commit (`git log --oneline -3`). Rollback mit `git revert <Commit>`. Kein nächstes WP wurde begonnen.

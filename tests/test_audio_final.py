@@ -22,6 +22,15 @@ FINAL = ROOT / 'docs/engineering/audio-sprint-4/final'
 DOCS = ROOT / 'docs/engineering/audio-sprint-4'
 
 
+def history_present():
+    """The audits of Sprint 4 read the old history 118b04c..18fc682a. `demo` now sits on the squash commit of origin/main, so a fresh clone does not have these commits
+    (on origin only as refs/pull/2/head); a clone that fetched them, or this machine's object store, still does."""
+    return all(subprocess.run(['git', 'cat-file', '-e', h + '^{commit}'], cwd=ROOT, capture_output=True).returncode == 0 for h in (fa.BASE, SPRINT_END))
+
+
+needs_history = unittest.skipUnless(history_present(), 'Sprint 4 history %s..%s is not in this clone (git fetch origin refs/pull/2/head restores it)' % (fa.BASE, SPRINT_END))
+
+
 def run(cmd, cwd):
     return subprocess.run(cmd, cwd=cwd, capture_output=True, text=True, check=True).stdout.strip()
 
@@ -37,6 +46,7 @@ class Packages(unittest.TestCase):
         self.assertEqual(fa.package_of('202727e2', "A-18 (S4-E5): the second human's pit crew"), 'S4-21')
         self.assertEqual(fa.package_of('c22a0945', 'S4-E4: the Riff Rewind playback'), 'S4-18')
 
+    @needs_history
     def test_every_commit_of_the_sprint_has_a_package(self):
         commits = fa.read_log(head=SPRINT_END)
         # Sprint 4 reached `demo` as ONE squash commit ("Sprint 4: ... (#3)"); its 125 per-package commits exist only on feat/sprint4-audio-forge.
@@ -93,6 +103,7 @@ class Freeze(unittest.TestCase):
         self.assertEqual(report['protected_or_gameplay_violations'], ['game/core/race/x.lua'])
         self.assertFalse(report['ok'])
 
+    @needs_history
     def test_the_real_sprint_keeps_the_freeze(self):
         names = [n for n in fa.git('diff', '--name-only', fa.BASE, SPRINT_END).stdout.split('\n') if n]
         prot = [n for n in fa.git('diff', '--name-only', fa.BASE, SPRINT_END, '--', *fa.PROTECTED).stdout.split('\n') if n]
@@ -129,6 +140,7 @@ class Assets(unittest.TestCase):
         self.assertIsNone(fa.license_rule('d.ogg', inv, approved)[0])          # a pack no rule knows is UNKNOWN, never guessed
         self.assertIsNone(fa.license_rule('zz.ogg', inv, approved)[0])
 
+    @needs_history
     def test_the_real_runtime_has_no_unknown_origin_no_drift_and_no_released_sound_changed(self):
         rows = fa.audit_assets()
         self.assertEqual(len(rows), 132)
@@ -140,11 +152,13 @@ class Assets(unittest.TestCase):
         swapped = {'assets/audio/processed/gaf/ambient_%s.ogg' % n for n in ('arena', 'cathedral', 'forge', 'frostfire', 'scrapyard')} | {'assets/audio/source/gaf/ambient_%s_phrase-v2.wav' % n for n in ('arena', 'cathedral', 'forge', 'frostfire', 'scrapyard')}
         self.assertEqual([p for p in released_changed if p not in swapped], [])
 
+    @needs_history
     def test_a_review_licence_is_never_called_pass(self):
         for r in fa.audit_assets():
             if r['licence_stage'] != 'CLEAR':
                 self.assertTrue(r['verdict'].startswith('PARTIAL'), r['source_path'])
 
+    @needs_history
     def test_what_the_matrix_says_is_review_is_review_in_the_audit(self):
         matrix = {r['id']: r['status'] for r in fa.read_csv(fa.LICENSE_MATRIX)}
         for r in fa.audit_assets():
@@ -273,6 +287,7 @@ class Reports(unittest.TestCase):
             self.skipTest('%s is written by the S4-40 runs' % name)
         return path
 
+    @needs_history
     def test_commit_table_names_commits_that_exist(self):
         with open(self.need('commits-by-package.csv'), newline='') as f:
             rows = list(csv.DictReader(f))

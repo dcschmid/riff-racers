@@ -32,6 +32,8 @@ Keine Zugangsdaten in Repository, Build oder Logs: `butler login` macht der Inha
 9. Support-Triage nach [triage-workflow.md](triage-workflow.md) starten. Es gibt **kein** laufendes Monitoring: Kommentare und Meldungen prüft der Inhaber zu Zeiten, die er festlegt; die erste Sichtung wird im Protokoll mit Datum notiert.
 10. Ein kritisch fehlerhafter Build wird sofort zurückgezogen ([hotfix-rollback-plan.md](hotfix-rollback-plan.md)).
 
+> **Seit ALPHA-13:** Der Build kann über `release-build.yml` in GitHub Actions laufen; das Artefakt wird mit `release-verify.yml` oder `tools/ci/verify_run.py` geprüft, der Upload bleibt lokal ([ci-runbook.md](ci-runbook.md)). Das Protokoll hält zusätzlich Run-ID und Artefakt-Digest fest.
+
 ## 3. Protokollvorlage (beim Release auszufüllen)
 
 | Feld | Wert |

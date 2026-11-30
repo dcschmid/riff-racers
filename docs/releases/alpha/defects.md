@@ -204,3 +204,18 @@ Kein Upload, kein Login, kein öffentlicher Push. Status: Skript PASS, **Testsei
 | A12-03 | P2 | **Teilweise belegt am 2026-11-30:** Statusformat (Tabelle) und `+rc.N` in `--userversion` funktionieren. **Weiter unerprobt gegen itch.io:** `--hidden`, Tags aus den Kanalnamen, Rollback-Push; das öffentliche Projekt `brimframe/riff-racers` ist aus der Seiten-URL abgeleitet; **Login und `butler status` (Inhaber, 2026-11-30): „No channel found“ = Projekt aufgelöst, noch keine Kanäle (Teilbeleg)** | erste Probe auf der Testseite |
 | A12-04 | P3 | Der alte Kandidat `dcc468cd` besteht die Prüfung für `public` nicht (`LICENSE.txt`, `FEEDBACK.txt` fehlen); gewollt, der finale Bau muss sie enthalten | finaler Bau |
 | A12-05 | P2 (behoben) | **Erster echter Upload:** das Skript meldete nach dem Windows-Push UNCONFIRMED, weil `butler status` direkt nach dem Push (Build noch in Verarbeitung) „No channel found“ druckte und das Tabellenformat nicht bekannt war. Der Upload war erfolgreich | behoben: Tabelle gelesen, begrenzt gewartet, Test |
+
+## P. ALPHA-13 (GitHub Actions Release Automation, 2026-11-30)
+
+Nichts gepusht, kein Lauf auf GitHub, kein Secret, kein Upload. Status: Workflows und Prüfwerkzeuge PASS, **gehostete Läufe NOT RUN** ([ALPHA-13.md](ALPHA-13.md)).
+
+| ID | Schwere | Befund | Stand |
+|---|---|---|---|
+| A13-01 | P2 | **Kein Lauf der Workflows auf GitHub.** Syntax, Runner-Image, `gh api …/zip`, Laufzeit und Speicher sind unbewiesen; `actionlint` lief nicht (Download und Ausführung wurde abgelehnt) | nach dem ersten Push: `ci.yml` beobachten, `release-build.yml` einmal als Probe |
+| A13-02 | P1 (Gate G17, bedingt) | **Kein CI-Upload möglich:** auf diesem Konto fehlen geschützter Branch (API 403, Plan) und Umgebung mit Prüfern (Doku: erst Pro/Team für private Repositories); nach dem WP gibt es dann keinen CI-Upload. Der Upload bleibt lokal (ALPHA-12); `BUTLER_API_KEY` liegt nicht in GitHub | Entscheidung des Inhabers (Plan ändern oder lokal bleiben) |
+| A13-03 | P2 | **Artefakt-Speicher:** ein Release-Artefakt hat rund 295 MB, die Free-Quote beträgt laut Doku 500 MB (geteilt mit Packages); ein zweites Artefakt passt nicht daneben | Aufbewahrung 7 Tage, Löschen von Hand, [ci-runbook.md](ci-runbook.md) §5 |
+| A13-04 | P2 | **Defold-Build-Server:** `native/riff_window` wird auf `build.defold.com` gebaut; die CI braucht den Dienst und schickt die Quellen der Erweiterung dorthin | dokumentiert; Erreichbarkeit aus der CI unbewiesen |
+| A13-05 | P3 | Nicht gepinnt: Runner-Image (nur `ubuntu-24.04`), `lua5.4` aus dem Ubuntu-Archiv | dokumentiert |
+| A13-06 | P3 | Repository-Einstellung „SHA-Pinning erzwingen“ steht auf false | auf Wunsch des Inhabers |
+| A13-07 | P3 | Jeder Push auf `main`/`demo` startet `ci.yml` und verbraucht Freikontingent an Minuten (private Repositories) | dokumentiert |
+
