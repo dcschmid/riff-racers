@@ -109,3 +109,28 @@ License file: licenses/assets/defold/NOTICE-miniz.txt
 License file: licenses/assets/defold/NOTICE-samplerateconverter.txt
 License file: licenses/assets/defold/NOTICE-zip.txt
 
+Generated music (ACE-Step 1.5)
+Creator: ACEStep
+License: MIT
+Use: Generated music (the model is not distributed)
+Source: https://github.com/ace-step/ACE-Step-1.5
+License file: licenses/audio/ace-step-MIT.txt
+License file: licenses/audio/NOTICE-generated-audio.txt
+
+Generated ambience (Stable Audio 3 Small)
+Creator: Stability AI
+License: Stability AI Community License
+Use: Generated ambience loops (the model is not distributed)
+Notice: This Stability AI Model is licensed under the Stability AI Community License, Copyright (c) Stability AI Ltd. All Rights Reserved.
+Notice: Powered by Stability AI
+Source: https://stability.ai/community-license
+License file: licenses/audio/stable-audio-community.txt
+License file: licenses/audio/NOTICE-generated-audio.txt
+
+SDL_GameControllerDB
+Creator: Sam Lantinga and community contributors
+License: zlib
+Use: Game controller mappings (part of the Defold engine's built-in resources)
+Source: https://github.com/mdqinc/SDL_GameControllerDB
+License file: licenses/assets/defold/zlib-SDL_GameControllerDB.txt
+

@@ -1,0 +1,17 @@
+GENERATED AUDIO - NOTICE
+
+Part of the music and the ambience in Riff Racers was generated with AI models
+by BrimFrame. The models themselves are not distributed with the game.
+
+Music: ACE-Step 1.5 (ACEStep), MIT licence. Text: ace-step-MIT.txt
+Ambience / effects: Stable Audio 3 Small (Stability AI), Stability AI Community
+License. Text: stable-audio-community.txt
+
+This Stability AI Model is licensed under the Stability AI Community License,
+Copyright (c) Stability AI Ltd. All Rights Reserved.
+
+Powered by Stability AI
+
+The generated sounds are original outputs of BrimFrame's own generation runs, not
+recordings of third-party performances. They are part of the game's content and are
+covered by the terms in LICENSE.txt.

@@ -82,6 +82,7 @@ def common_files(bundle, metadata, platform):
         if source.is_dir(): shutil.copytree(source, notices / name, dirs_exist_ok=True)
     shutil.copy2(ROOT / 'tools/release/Defold-LICENSE.txt', notices / 'Defold-LICENSE.txt')
     shutil.copy2(ROOT / 'THIRD_PARTY_NOTICES.txt', bundle / 'THIRD_PARTY_NOTICES.txt')
+    shutil.copy2(ROOT / 'LICENSE.txt', bundle / 'LICENSE.txt')
     text = '\n'.join((
         'Riff Racers Alpha', 'GAME_VERSION=' + metadata['version'], 'RC=' + str(metadata.get('rc') or ''), 'SAVE_VERSION=' + str(metadata['save_version']),
         'BUILD_CHANNEL=' + metadata['channel'], 'PLATFORM=' + platform,
@@ -96,4 +97,4 @@ def common_files(bundle, metadata, platform):
          'windows': 'Launch RiffRacers.exe. This Windows build has not been tested on real Windows hardware yet.\n',
          'html5': 'Serve this folder over HTTP(S); open index.html. Click or press a key to enable audio.\n'}[platform] +
         'Player saves/settings are outside the application files; never delete them when replacing this folder.\n'
-        'See build-info.txt for bug report information and licenses/ for asset attribution.\n')
+        'See LICENSE.txt for the terms of use, build-info.txt for bug report information and licenses/ for asset attribution.\n')

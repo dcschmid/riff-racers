@@ -1089,7 +1089,7 @@
     {
       "id": "riff-racers-street-roster",
       "creator": "Project contributors",
-      "license": "CC0-1.0",
+      "license": "LicenseRef-Project-Original",
       "source": "assets/blender/{drivers,karts}/, assets/blender/metal/{ambient-worker,crowd-row-a,crowd-row-b,crowd-silhouettes}.blend; tools/blender/refine_roster.py and shared builders",
       "output": "assets/processed/{drivers,karts}/, assets/processed/metal/{ambient-worker,crowd-row-a,crowd-row-b,crowd-silhouettes}.glb",
       "modifications": "Original modular anime street roster; approved Blender sources are authoritative. No third-party geometry added; assets/source unchanged."
@@ -1097,49 +1097,49 @@
     {
       "id": "metal-circuit",
       "creator": "Project contributors",
-      "license": "CC0-1.0",
+      "license": "LicenseRef-Project-Original",
       "source": "tools/blender/build.py",
       "output": "assets/processed/metal/circuit/ (one metal-circuit-<chunk>.glb per visual chunk)"
     },
     {
       "id": "iron-chorus-riff",
       "creator": "Project contributors",
-      "license": "CC0-1.0",
+      "license": "LicenseRef-Project-Original",
       "source": "tools/asset_import/music.py",
       "output": "assets/processed/iron-chorus.wav"
     },
     {
       "id": "iron-chorus-expansion-kit",
       "creator": "Project contributors",
-      "license": "CC0-1.0",
+      "license": "LicenseRef-Project-Original",
       "source": "tools/blender/metal_kit_circuit_a.py, metal_kit_circuit_b.py, metal_kit_circuit_c.py",
       "output": "assets/processed/metal/{piston-housing,piston-head,furnace-gantry,amp-tunnel-segment,amp-tunnel-portal,maintenance-door,maintenance-block,main-stage,stage-portal,led-screen,spotlight-tower,crowd-silhouettes,lane-lamp}.glb"
     },
     {
       "id": "riff-shell-audio",
       "creator": "Project contributors",
-      "license": "CC0-1.0",
+      "license": "LicenseRef-Project-Original",
       "source": "tools/asset_import/menu_audio.py",
       "output": "assets/processed/ui/menu-pulse.wav, assets/processed/ui/menu-cue.wav"
     },
     {
       "id": "iron-chorus-menu-preview",
       "creator": "Project contributors",
-      "license": "CC0-1.0",
+      "license": "LicenseRef-Project-Original",
       "source": "tools/validation/menu_preview.py (Defold capture of existing original Iron Chorus art)",
       "output": "assets/processed/ui/iron-chorus.png"
     },
     {
       "id": "riff-sfx-accents",
       "creator": "Project contributors",
-      "license": "CC0-1.0",
+      "license": "LicenseRef-Project-Original",
       "source": "tools/audio_pipeline/dsp.py",
       "output": "assets/audio/processed/ (tonal/noise layers defined in recipes.json)"
     },
     {
       "id": "iron-chorus-v2-kit",
       "creator": "Project contributors",
-      "license": "CC0-1.0",
+      "license": "LicenseRef-Project-Original",
       "source": "assets/blender/metal/{amp-gantry,amp-rack-tower,amp-wall-a,amp-wall-b,amp-wall-c,backstage-cases,backstage-hall,backstage-rack-wall,backstage-truss-lights,backstage-wagon,blimp,bridge-pier,chevron-board-l,chevron-board-r,container-stack-a,container-stack-b,crowd-block-a,crowd-block-b,ferris-base,ferris-wheel,festival-tent-a,festival-tent-b,festival-tent-c,finish-gantry,flame-big,flame-core,flame-brazier-tower,flame-torch-tower,flight-case-stack-a,flight-case-stack-b,forge-conveyor,forge-ladle,forge-pipe-bridge,forge-silo,forge-crane,forge-furnace,forge-gantry,forge-gear,forge-press-frame,forge-press-head,forge-wall-a,forge-wall-b,giant-guitar,grandstand-lite-a,grandstand-lite-b,grandstand-tall-a,grandstand-tall-b,ground-dirt,ground-yard,iron-barrier-a,iron-barrier-b,jump-arch,lava-pool,light-mast,main-stage-led,metal-banner-c,metal-banner-d,rock-butte,rock-mesa-a,rock-spire-cluster,shortcut-board,speaker-tower-giant-a,speaker-tower-giant-b,speaker-tower-giant-c,stage-crate,start-grid,tour-bus,vent-rotor}.blend and assets/blender/metal/sky-iron-day.blend (modelled interactively through the Blender MCP; no generator scripts)",
       "output": "assets/processed/metal/{amp-gantry,amp-rack-tower,amp-wall-a,amp-wall-b,amp-wall-c,backstage-cases,backstage-hall,backstage-rack-wall,backstage-truss-lights,backstage-wagon,blimp,bridge-pier,chevron-board-l,chevron-board-r,container-stack-a,container-stack-b,crowd-block-a,crowd-block-b,ferris-base,ferris-wheel,festival-tent-a,festival-tent-b,festival-tent-c,finish-gantry,flame-big,flame-core,flame-brazier-tower,flame-torch-tower,flight-case-stack-a,flight-case-stack-b,forge-conveyor,forge-ladle,forge-pipe-bridge,forge-silo,forge-crane,forge-furnace,forge-gantry,forge-gear,forge-press-frame,forge-press-head,forge-wall-a,forge-wall-b,giant-guitar,grandstand-lite-a,grandstand-lite-b,grandstand-tall-a,grandstand-tall-b,ground-dirt,ground-yard,iron-barrier-a,iron-barrier-b,jump-arch,lava-pool,light-mast,main-stage-led,metal-banner-c,metal-banner-d,rock-butte,rock-mesa-a,rock-spire-cluster,shortcut-board,speaker-tower-giant-a,speaker-tower-giant-b,speaker-tower-giant-c,stage-crate,start-grid,tour-bus,vent-rotor}.glb; assets/processed/metal/skybox/iron-day/*.png",
       "modifications": "Original Iron Chorus V2 kit and daylight sky cubemap; one Surface material with COLOR_0 vertex colours, no textures. No third-party geometry; assets/source unchanged."
@@ -1147,7 +1147,7 @@
     {
       "id": "razorline-riot-v2-kit",
       "creator": "Project contributors",
-      "license": "CC0-1.0",
+      "license": "LicenseRef-Project-Original",
       "source": "assets/blender/metal/{ember-riot,flame-riot,flame-riot-core,razor-bridge-arch,razor-bridge-pier,razor-press-frame,razor-press-head,riot-banner-a,riot-banner-b,riot-barrier-a,riot-barrier-b,riot-chevron-l,riot-chevron-r,riot-core-portal,riot-core-roof,riot-core-wall,riot-crane,riot-driftwall-l,riot-driftwall-r,riot-flame-pylon,riot-gantry,riot-plaza,riot-shortcut-board,riot-speaker-tower,riot-tower-a}.blend (modelled interactively through the Blender MCP; no generator scripts) and tools/render_audit/skyboxes.py razorline_dusk",
       "output": "assets/processed/metal/{ember-riot,flame-riot,flame-riot-core,razor-bridge-arch,razor-bridge-pier,razor-press-frame,razor-press-head,riot-banner-a,riot-banner-b,riot-barrier-a,riot-barrier-b,riot-chevron-l,riot-chevron-r,riot-core-portal,riot-core-roof,riot-core-wall,riot-crane,riot-driftwall-l,riot-driftwall-r,riot-flame-pylon,riot-gantry,riot-plaza,riot-shortcut-board,riot-speaker-tower,riot-tower-a}.glb; assets/processed/metal/skybox/razorline-dusk/*.png",
       "modifications": "Original Razorline Riot V2 kit (gantry, crowd, flames, steel bridge, press pit, driftwall, gothic skyline) and dusk sky cubemap; one Surface material with COLOR_0 vertex colours, no textures. No third-party geometry; assets/source unchanged. (riot-alley-wall was superseded by riot-alley-stand in Polish 3 and removed.)"
@@ -1155,7 +1155,7 @@
     {
       "id": "razorline-riot-v2-1-kit",
       "creator": "Project contributors",
-      "license": "CC0-1.0",
+      "license": "LicenseRef-Project-Original",
       "source": "assets/blender/metal/{razor-bridge-bent,razor-bridge-catwalk,razor-bridge-gate,razor-bridge-gate-exit,razor-bridge-stays,razor-bridge-truss,riot-adboards,riot-barrier-lamp,riot-chevron-post-l,riot-chevron-post-r,riot-container-stack,riot-core-hoist,riot-core-ingot,riot-core-rig,riot-core-wall-fans,riot-core-wall-furnace,riot-core-wall-pipes,riot-fan-rotor,riot-fence-run,riot-hall-a,riot-lamp-post,riot-light-span,riot-mast,riot-props-a,riot-props-b,riot-rails,riot-scaffold-tower,riot-silos,riot-stack,riot-stage-tower,riot-tower-c,riot-tyres,riot-yard-a}.blend (modelled interactively through the Blender MCP; no generator scripts) and tools/render_audit/skyboxes.py razorline_dusk (mixed skyline layers)",
       "output": "assets/processed/metal/{razor-bridge-bent,razor-bridge-catwalk,razor-bridge-gate,razor-bridge-gate-exit,razor-bridge-stays,razor-bridge-truss,riot-adboards,riot-barrier-lamp,riot-chevron-post-l,riot-chevron-post-r,riot-container-stack,riot-core-hoist,riot-core-ingot,riot-core-rig,riot-core-wall-fans,riot-core-wall-furnace,riot-core-wall-pipes,riot-fan-rotor,riot-fence-run,riot-hall-a,riot-lamp-post,riot-light-span,riot-mast,riot-props-a,riot-props-b,riot-rails,riot-scaffold-tower,riot-silos,riot-stack,riot-stage-tower,riot-tower-c,riot-tyres,riot-yard-a}.glb; assets/processed/metal/skybox/razorline-dusk/*.png",
       "modifications": "Original Razorline Riot V2.1 polish kit (bridge hero structure, Core Pit machine variety with animated fans and a swinging load, grandstands and crowd, scaffold towers, industrial midground and skyline, trackside layer) and a regenerated dusk cubemap; rebuilt razor-press-frame, razor-press-head, riot-core-portal, riot-driftwall-l/-r, flame-riot and the Core Pit walls; one Surface material with COLOR_0 vertex colours, no textures. No third-party geometry; assets/source unchanged. (riot-stand-c/-d/-small were superseded by the Polish 3 grandstands and removed.)"
@@ -1163,7 +1163,7 @@
     {
       "id": "razorline-riot-polish-3-kit",
       "creator": "Project contributors",
-      "license": "CC0-1.0",
+      "license": "LicenseRef-Project-Original",
       "source": "assets/blender/metal/{razor-cut-gate,razor-cut-ramp,razor-cut-climb,razor-cut-landing,razor-cut-pit,razor-cut-crane,razor-core-chains,riot-alley-stand,riot-stand-e,riot-stand-f,riot-stand-g}.blend (modelled interactively through the Blender MCP in one scene per asset; no generator scripts)",
       "output": "assets/processed/metal/{razor-cut-gate,razor-cut-ramp,razor-cut-climb,razor-cut-landing,razor-cut-pit,razor-cut-crane,razor-core-chains,riot-alley-stand,riot-stand-e,riot-stand-f,riot-stand-g}.glb",
       "modifications": "Original Razorline Riot Polish 3 kit for the Catwalk Cut risk jump: SHORTCUT gate gantry, kicker ramp with hydraulic trestles, climb/descent module, landing platform with torn rim, walled machinery pit with a slag channel, a crane gantry with hanging loads (a steel apron module for the mouth and the merge was retired on 2026-10-13: the road is painted there now), and three new grandstands (open, roofed, small) whose crowd is built from individual fans: 14 poses, 8 hair/headwear styles, band-tee prints, flags, signs, flares and phones, with a braced rear, a two-row alley grandstand with scaffold, floodlights and a skull billboard, and a Core Pit chain-and-ballast rig; one Surface material with COLOR_0 vertex colours, no textures. No third-party geometry; assets/source unchanged."
@@ -1171,7 +1171,7 @@
     {
       "id": "razorline-riot-pit-lane-kit",
       "creator": "Project contributors",
-      "license": "CC0-1.0",
+      "license": "LicenseRef-Project-Original",
       "source": "assets/blender/metal/{pit-wall-a,pit-wall-b,pit-wall-c,pit-wall-nose,pit-bay-a,pit-bay-b,pit-bay-c,pit-bay-end,pit-bay-sign-1,pit-bay-sign-2,pit-bay-sign-3,pit-bay-sign-4,pit-bay-sign-5,pit-bay-sign-6,pit-gantry-entry,pit-gantry-exit,pit-truss-light,pit-crew-platform,pit-light-mast,pit-tire-stack,pit-equipment-cases,pit-crew-cart,pit-power-box,pit-marker-post,pit-sign-entry,pit-sign-lane,pit-crew-a,pit-crew-b,pit-crew-c}.blend (modelled interactively through the Blender MCP in one scene per asset: boxes, cylinders, beams, extruded text; no generator scripts, no third-party geometry)",
       "output": "assets/processed/metal/{pit-wall-a,pit-wall-b,pit-wall-c,pit-wall-nose,pit-bay-a,pit-bay-b,pit-bay-c,pit-bay-end,pit-bay-sign-1,pit-bay-sign-2,pit-bay-sign-3,pit-bay-sign-4,pit-bay-sign-5,pit-bay-sign-6,pit-gantry-entry,pit-gantry-exit,pit-truss-light,pit-crew-platform,pit-light-mast,pit-tire-stack,pit-equipment-cases,pit-crew-cart,pit-power-box,pit-marker-post,pit-sign-entry,pit-sign-lane,pit-crew-a,pit-crew-b,pit-crew-c}.glb",
       "modifications": "Original Razorline Riot Round 4 pit lane kit (the Underground Riot Service Area): steel pit wall modules with a hazard band, LED strip, cable tray and sponsor plates (plain, catch fence with lamp, low plain, tapered nose), six-bay open workshop garages in three equipment variants plus an end cap (counter wall, fascia, trusses, work lights, back wall, tool cabinets, tyre racks, workbench, compressor, hoist, loft), numbered bay signs, PIT ENTRY / PIT EXIT gantries, an overhead service truss, a crew platform with a strategy desk, a light mast, tyre stack, equipment cases, crew cart, power box, marker post, a roadside PIT board, a PIT LANE board and three static crew figures; one Surface material with COLOR_0 vertex colours, no textures. assets/source unchanged."
@@ -1179,7 +1179,7 @@
     {
       "id": "riff-coop-roster-previews",
       "creator": "Project contributors",
-      "license": "CC0-1.0",
+      "license": "LicenseRef-Project-Original",
       "license_file": "assets/licenses/ASSETS.md",
       "source": "assets/processed/ui/coop-previews.json",
       "sha256": "68d577ebd5187b63ba8fa2e7aadb66dedec059a7031bae3f96db842a23f0436a",
@@ -1189,7 +1189,7 @@
     {
       "id": "iron-chorus-pit-lane-kit",
       "creator": "Project contributors",
-      "license": "CC0-1.0",
+      "license": "LicenseRef-Project-Original",
       "source": "assets/blender/metal/{iron-pit-bay-a,iron-pit-bay-b,iron-pit-bay-c,iron-pit-bay-end,iron-pit-bay-sign-1,iron-pit-bay-sign-10,iron-pit-bay-sign-2,iron-pit-bay-sign-3,iron-pit-bay-sign-4,iron-pit-bay-sign-5,iron-pit-bay-sign-6,iron-pit-bay-sign-7,iron-pit-bay-sign-8,iron-pit-bay-sign-9,iron-pit-crew-platform,iron-pit-gantry-entry,iron-pit-gantry-exit,iron-pit-kart-stand,iron-pit-light-mast,iron-pit-marker-post,iron-pit-screen,iron-pit-service-rack,iron-pit-sign-entry,iron-pit-sign-lane,iron-pit-sign-merge,iron-pit-tire-rack,iron-pit-tool-cart,iron-pit-truss-light,iron-pit-wall-a,iron-pit-wall-b,iron-pit-wall-c,iron-pit-wall-nose}.blend (modelled interactively through the Blender MCP in one scene per asset: boxes, cylinders, beams, extruded text; no generator scripts, no third-party geometry)",
       "output": "assets/processed/metal/{iron-pit-bay-a,iron-pit-bay-b,iron-pit-bay-c,iron-pit-bay-end,iron-pit-bay-sign-1,iron-pit-bay-sign-10,iron-pit-bay-sign-2,iron-pit-bay-sign-3,iron-pit-bay-sign-4,iron-pit-bay-sign-5,iron-pit-bay-sign-6,iron-pit-bay-sign-7,iron-pit-bay-sign-8,iron-pit-bay-sign-9,iron-pit-crew-platform,iron-pit-gantry-entry,iron-pit-gantry-exit,iron-pit-kart-stand,iron-pit-light-mast,iron-pit-marker-post,iron-pit-screen,iron-pit-service-rack,iron-pit-sign-entry,iron-pit-sign-lane,iron-pit-sign-merge,iron-pit-tire-rack,iron-pit-tool-cart,iron-pit-truss-light,iron-pit-wall-a,iron-pit-wall-b,iron-pit-wall-c,iron-pit-wall-nose}.glb",
       "modifications": "Original Iron Chorus pit lane kit (the Festival Service Lane): flight-case pit wall modules with hazard band, LED strip, sponsor plates, catch fence and work lamp (plain, fenced, low, tapered nose), ten-bay open service garages in three equipment variants plus an end cap (flight-case counter, amp-cabinet back wall, truss roof with PA clusters and work lights, tool cabinets, tyre racks, workbench, compressor, hoist, loft), numbered BAY 1 to 10 signs, PIT ENTRY / PIT EXIT truss gantries with skull crest and spot rig, an overhead service truss, a crew platform with a strategy desk, a light mast, a tyre rack, a kart on a service stand, a tool cart, a service rack, a service screen, a marker post, a roadside PIT board, a PIT LANE board and a MERGE board; one Surface material with COLOR_0 vertex colours, no textures. assets/source unchanged."
@@ -1197,7 +1197,7 @@
     {
       "id": "rendering-2-0-assets",
       "creator": "Project contributors",
-      "license": "CC0-1.0",
+      "license": "LicenseRef-Project-Original",
       "source": "assets/blender/metal/main-stage-led.blend lineage (approved master, untouched): the Main Stage GLB was re-imported into the live Blender session through the Blender MCP, its old small skull was cut out and an 85 m (at stage scale) horned Skull Titan (throne, cranium, eye sockets and glowing eyes, brow, teeth, jaw, banded horns, spiked crown; boxes, spheres, cones and lofted tubes with vertex colours) was modelled in the same scene (no generator scripts in the repository, no third-party geometry); particle sprites come from tools/render_audit/fx_sprites.py (procedural, deterministic, no external art)",
       "output": "assets/processed/metal/main-stage-titan.glb; assets/processed/fx/{glow,ember,flame,smoke_a,smoke_b,spark}.png",
       "modifications": "Original project work (Rendering 2.0): Main Stage with Skull Titan; procedural particle sprites. No third-party material."
@@ -1205,7 +1205,7 @@
     {
       "id": "rendering-2-0-landmarks",
       "creator": "Project contributors",
-      "license": "CC0-1.0",
+      "license": "LicenseRef-Project-Original",
       "source": "modelled interactively in the live Blender session through the Blender MCP (one scene per asset: boxes, cylinders, pyramids, ellipsoids and extruded outlines with vertex colours; no generator scripts in the repository, no third-party geometry, no .blend master written because the project's safe mode forbids Blender library writes)",
       "output": "assets/processed/metal/{guitar-monolith,riot-citadel}.glb",
       "modifications": "Original project work (Rendering 2.0, landmark pass): guitar-monolith, a 47 m upright electric guitar on a stage plinth (body with bound edge, bolt, pickups with glowing pole pieces, four knobs, fretted neck, headstock with six tuning pegs) for the Iron Chorus Guitar Bridge; riot-citadel, a 119 m gothic-industrial fortress (bastion with a glowing gate, keep, two spired towers, a bone skull between two razor blades, two smokestacks, two crane jibs, lit windows) for the end of the Razorline Riot Blade Line. One Surface material with COLOR_0 vertex colours each, no textures. assets/source unchanged."
@@ -1213,7 +1213,7 @@
     {
       "id": "cathedral-circuit-kit",
       "creator": "Project contributors",
-      "license": "CC0-1.0",
+      "license": "LicenseRef-Project-Original",
       "source": "modelled interactively through the Blender MCP in the live session, one scene per module (from_pydata meshes with per-face colours, lofted arch rings, text curves converted to meshes); no generator scripts, no third-party geometry, no .blend master (safe mode forbids library writes; the GLB is the source of truth)",
       "output": "assets/processed/metal/{cath-apse-bay-a,cath-apse-bay-b,cath-apse-bay-c,cath-arch-gate-a,cath-arch-gate-b,cath-banner-a,cath-barrier-a,cath-barrier-b,cath-bell-tower,cath-brazier,cath-bush,cath-chevron-l,cath-chevron-r,cath-cloister-bay-a,cath-cloister-bay-b,cath-cloister-gate,cath-far-nave-a,cath-far-nave-b,cath-far-spire,cath-far-tower-a,cath-far-tower-b,cath-ground-plate-a,cath-ground-plate-b,cath-nave-arch,cath-nave-bay-a,cath-nave-bay-b,cath-nave-bay-c,cath-pit-bay-a,cath-pit-bay-b,cath-pit-bay-c,cath-pit-bay-end,cath-pit-bay-sign-1,cath-pit-bay-sign-2,cath-pit-bay-sign-3,cath-pit-bay-sign-4,cath-pit-bay-sign-5,cath-pit-bay-sign-6,cath-pit-crew-a,cath-pit-crew-b,cath-pit-gantry-entry,cath-pit-gantry-exit,cath-pit-lamp,cath-pit-post,cath-pit-sign-entry,cath-pit-sign-lane,cath-pit-wall-a,cath-pit-wall-b,cath-pit-wall-c,cath-pit-wall-nose,cath-rose-wall,cath-ruin-pier-a,cath-ruin-pier-b,cath-ruin-pier-c,cath-ruin-wall-a,cath-ruin-wall-b,cath-ruin-wall-c,cath-stand-a,cath-stand-b,cath-start-gantry,cath-statue,cath-torch,cath-tree-a,cath-tree-b,cath-viaduct-05,cath-viaduct-08,cath-viaduct-11,cath-viaduct-14,cath-viaduct-17,cath-water-a,cath-water-b,cath-well,flame-nave}.glb; sky cubemap assets/processed/metal/skybox/cathedral-vault/*.png generated by tools/render_audit/skyboxes.py cathedral_vault",
       "modifications": "Original modules for the rebuilt Cathedral Circuit (cathedral_of_ash), 72 GLBs with one Surface material and COLOR_0 vertex colours, no textures. assets/source unchanged."
@@ -1221,7 +1221,7 @@
     {
       "id": "thunderforge-circuit-kit",
       "creator": "Project contributors",
-      "license": "CC0-1.0",
+      "license": "LicenseRef-Project-Original",
       "source": "modelled interactively through the Blender MCP in the live session, one scene per module (box / cylinder / beam / lofted-ring builders with per-face colours, text curves converted to meshes, baked rock lighting); no generator scripts, no third-party geometry, no .blend master (safe mode forbids library writes; the GLB is the source of truth)",
       "output": "assets/processed/metal/{tf-barrier-a,tf-barrier-b,tf-beacon,tf-blast-furnace,tf-bolt-a,tf-bolt-b,tf-bolt-c,tf-bridge-broken-a,tf-bridge-broken-b,tf-bridge-pier,tf-bridge-truss,tf-chevron-l,tf-chevron-r,tf-crane-gantry,tf-crucible,tf-cut-gate,tf-far-crane,tf-far-forge-a,tf-far-forge-b,tf-forge-machine-a,tf-forge-machine-b,tf-forge-machine-c,tf-forge-portal,tf-forge-rib,tf-forge-wall-a,tf-foundry-deck,tf-hall-block,tf-hammer-gantry,tf-lamp-post,tf-lava-fall,tf-lava-pool-a,tf-lava-pool-b,tf-peak-a,tf-peak-b,tf-peak-c,tf-pipe-bridge,tf-pit-bay-a,tf-pit-bay-b,tf-pit-bay-c,tf-pit-bay-end,tf-pit-bay-sign-1,tf-pit-bay-sign-10,tf-pit-bay-sign-11,tf-pit-bay-sign-12,tf-pit-bay-sign-2,tf-pit-bay-sign-3,tf-pit-bay-sign-4,tf-pit-bay-sign-5,tf-pit-bay-sign-6,tf-pit-bay-sign-7,tf-pit-bay-sign-8,tf-pit-bay-sign-9,tf-pit-crew-a,tf-pit-crew-b,tf-pit-gantry-entry,tf-pit-gantry-exit,tf-pit-lamp,tf-pit-post,tf-pit-sign-entry,tf-pit-sign-lane,tf-pit-wall-a,tf-pit-wall-b,tf-pit-wall-c,tf-pit-wall-nose,tf-pylon,tf-rock-boulder-b,tf-rock-column-a,tf-rock-column-b,tf-rock-column-c,tf-rock-wall-a,tf-rock-wall-b,tf-rock-wall-c,tf-sign-jump,tf-silo-cluster,tf-slag-heap,tf-stack-a,tf-stack-b,tf-start-gate,tf-trestle,tf-tunnel-portal,tf-tunnel-segment}.glb; sky cubemap assets/processed/metal/skybox/thunder-storm/*.png generated by tools/render_audit/skyboxes.py thunder_storm; particle sprite assets/processed/fx/rain.png generated by tools/render_audit/fx_sprites.py",
       "modifications": "Original modules for the rebuilt Thunderforge (machine_reign): 81 GLBs with one Surface material and COLOR_0 vertex colours, no textures. assets/source unchanged."
@@ -1229,7 +1229,7 @@
     {
       "id": "frostfire-run-circuit-kit",
       "creator": "Project contributors",
-      "license": "CC0-1.0",
+      "license": "LicenseRef-Project-Original",
       "source": "modelled interactively through the Blender MCP in the live session, one scene per module (box / cylinder / lofted-ring / tube builders with per-face colours, text curves converted to meshes, baked rock lighting); no generator scripts, no third-party geometry, no .blend master (safe mode forbids library writes; the GLB is the source of truth)",
       "output": "assets/processed/metal/{ff-avalanche,ff-banner-a,ff-banner-b,ff-banner-c,ff-barrier-a,ff-barrier-b,ff-basalt-pillar-a,ff-basalt-pillar-b,ff-basalt-wall-a,ff-basalt-wall-b,ff-basalt-wall-c,ff-beacon,ff-bone-arch,ff-boulder-a,ff-boulder-b,ff-boulder-c,ff-brazier,ff-brazier-big,ff-bridge-broken-a,ff-bridge-broken-b,ff-bridge-iron,ff-bridge-norse,ff-chain-bowl,ff-chevron-l,ff-chevron-r,ff-crystal-a,ff-crystal-b,ff-crystal-c,ff-dragon-eye,ff-dragon-maw,ff-far-fortress-a,ff-far-tower-a,ff-far-tower-b,ff-glacier-gate,ff-ground-basalt-a,ff-ground-basalt-b,ff-ground-ice-a,ff-ground-ice-b,ff-ground-snow-a,ff-ground-snow-b,ff-ground-snow-c,ff-high-portal,ff-high-post,ff-ice-fall,ff-ice-ledge,ff-ice-shadow,ff-ice-slab-a,ff-ice-slab-b,ff-ice-slab-c,ff-icefall-a,ff-icefall-b,ff-icefall-grand,ff-iceglow-wall-a,ff-iceglow-wall-b,ff-landing-light,ff-lava-pool-a,ff-lava-pool-b,ff-lava-pool-c,ff-lavafall-a,ff-lavafall-b,ff-leap-gate,ff-leap-landing,ff-leap-takeoff,ff-leap-torch,ff-longship,ff-mesa-a,ff-mesa-b,ff-peak-a,ff-peak-b,ff-peak-c,ff-pine-a,ff-pine-b,ff-pit-bay-a,ff-pit-bay-b,ff-pit-bay-c,ff-pit-bay-end,ff-pit-bay-sign-1,ff-pit-bay-sign-10,ff-pit-bay-sign-11,ff-pit-bay-sign-12,ff-pit-bay-sign-2,ff-pit-bay-sign-3,ff-pit-bay-sign-4,ff-pit-bay-sign-5,ff-pit-bay-sign-6,ff-pit-bay-sign-7,ff-pit-bay-sign-8,ff-pit-bay-sign-9,ff-pit-crew-a,ff-pit-crew-b,ff-pit-gantry-entry,ff-pit-gantry-exit,ff-pit-lamp,ff-pit-post,ff-pit-sign-entry,ff-pit-sign-lane,ff-pit-wall-a,ff-pit-wall-b,ff-pit-wall-c,ff-pit-wall-nose,ff-platform-a,ff-platform-b,ff-rock-pillar-a,ff-rock-pillar-b,ff-rock-pillar-c,ff-rock-wall-a,ff-rock-wall-b,ff-rock-wall-c,ff-rune-monolith-a,ff-rune-monolith-b,ff-rune-post-a,ff-rune-post-b,ff-sign-glacier,ff-sign-high,ff-sign-leap,ff-sign-low,ff-spire-a,ff-spire-b,ff-stand-a,ff-stand-b,ff-start-gate,ff-steam-grate,ff-steam-vent-a,ff-steam-vent-b,ff-torch-post,ff-totem-a,ff-totem-b,ff-trestle,ff-valhalla-arch,ff-valhalla-hall,ff-vent-grate,ff-vent-stack,ff-volcano-a,ff-volcano-b,ff-vspire-a,ff-vspire-b}.glb; sky cubemap assets/processed/metal/skybox/frostfire-dual/*.png generated by tools/render_audit/skyboxes.py frostfire_dual; particle sprite assets/processed/fx/snow.png generated by tools/render_audit/fx_sprites.py",
       "modifications": "Original modules for the rebuilt Frostfire Run (frostfire_run): 136 GLBs (124 of the rebuild plus 12 of the rescue pass: the destroyed bridge of the Hellfire Leap, the falling ice, the vents, the Dragon's Maw eye, the avalanche, the Valhalla arch and the swinging chain bowl) with one Surface material and COLOR_0 vertex colours, no textures. assets/source unchanged."
@@ -1237,7 +1237,7 @@
     {
       "id": "final-polish-people-and-yards-kit",
       "creator": "Project contributors",
-      "license": "CC0-1.0",
+      "license": "LicenseRef-Project-Original",
       "source": "modelled interactively through the Blender MCP in the live session, one scene per module (box, frustum, lofted-prism and sphere builders with per-face colours; people are built from head, neck, torso, two-segment arms and legs in eight poses with themed clothing; no generator scripts in the repository, no third-party geometry, no .blend master: the GLB is the source of truth)",
       "output": "assets/processed/metal/{cath-balcony-a,cath-balcony-b,cath-flag-a,cath-flag-b,crowd-cath-a,crowd-cath-b,crowd-ff-a,crowd-ff-b,crowd-riot-a,crowd-riot-b,crowd-tf-a,crowd-tf-b,ff-flag-a,ff-flag-b,marshal-post-a,tf-container-stack-a,tf-container-stack-b,tf-cooling-tower,tf-flare-stack,tf-floodlight-tower,tf-ground-slag-a,tf-ground-slag-b,tf-ground-wet-a,tf-ground-wet-b,tf-pipe-rack,tf-tank-farm,tf-warehouse,tf-windsock}",
       "modifications": "Original modules for the final track polish: animated crowd terraces (pilgrims, forge crews, clansfolk, punks), marshal posts, the Cathedral balcony, the Thunderforge works (containers, tank farm, floodlight tower, flare stack, warehouse, cooling tower, pipe rack, ground plates), flags and a windsock. One Surface material and COLOR_0 vertex colours, no textures. assets/source unchanged."
@@ -1245,7 +1245,7 @@
     {
       "id": "cathedral-gameplay-kit",
       "creator": "Project contributors",
-      "license": "CC0-1.0",
+      "license": "LicenseRef-Project-Original",
       "source": "modelled interactively through the Blender MCP in the live session, one scene per module (from_pydata meshes with per-face colours, lathes for the bell and the flame; no generator scripts, no third-party geometry, no .blend master (safe mode forbids library writes; the GLB is the source of truth))",
       "output": "assets/processed/metal/{cath-bell-pendulum,cath-bell-beam,cath-rubble-ledge,cath-rubble-block,cath-rubble-shadow,cath-gargoyle-jet,flame-jet,cath-rubble-pile-a,cath-rubble-pile-b,cath-fallen-column,cath-pew-wreck,cath-lantern-hang,cath-bat-flock,cath-barrier-stone,cath-barrier-rail,cath-barrier-heavy}.glb; assets/processed/metal/cathedral_of_ash/ (rebuilt chunks); assets/audio/processed/worlds/metal_world_1/bell_toll.wav (synthesized by tools/audio_pipeline/bell.py)",
       "modifications": "Original modules for the gameplay pass of the Cathedral Circuit (cathedral_of_ash): traps, debris, world life and barrier variants; 16 GLBs with one Surface material and COLOR_0 vertex colours, no textures, plus one synthesized sound. assets/source unchanged."
@@ -1253,7 +1253,7 @@
     {
       "id": "cathedral-integration-kit",
       "creator": "Project contributors",
-      "license": "CC0-1.0",
+      "license": "LicenseRef-Project-Original",
       "source": "modelled interactively through the Blender MCP in the live session (box, frustum and octagonal-prism builders with per-face colours written to the Color attribute; people are built from head, hair or hood, torso, legs and two-segment arms in nine poses with themed clothing and a candle in some hands; no generator scripts in the repository, no third-party geometry, no .blend master: the GLB is the source of truth)",
       "output": "assets/processed/metal/{crowd-cath-stand-a,crowd-cath-stand-b,cath-pit-cart,cath-pit-tyres,cath-pit-display}.glb; assets/processed/metal/{cath-stand-a,cath-stand-b}.glb (re-exported without the old cone figures: the stand structure only); assets/processed/metal/cathedral_of_ash/ (rebuilt chunks)",
       "modifications": "Original modules for the integration pass of the Cathedral Circuit (cathedral_of_ash): the grandstand crowds of the start / finish straight as people on the tiers (68 / 66 per stand, animated life entries) instead of the cone figures that were baked into the stands, and the service bays of the pit lane (a tool cart, a tyre stack and a timing board each). One Surface material and COLOR_0 vertex colours, no textures. assets/source unchanged."
@@ -1261,7 +1261,7 @@
     {
       "id": "thunderforge-gameplay-kit",
       "creator": "Project contributors",
-      "license": "CC0-1.0",
+      "license": "LicenseRef-Project-Original",
       "source": "modelled interactively through the Blender MCP in the live session, one scene per module (box / cylinder / frustum / beam builders with per-face colours written to the Color attribute; no generator scripts, no third-party geometry, no .blend master (safe mode forbids library writes; the GLB is the source of truth))",
       "output": "assets/processed/metal/{tf-hammer-frame,tf-hammer-head,tf-vent-stack,tf-vent-grate,tf-steam-jet,tf-arc-coil,tf-arc-bolt,tf-rock-ledge,tf-rock-fall,tf-fall-shadow,tf-rail-piece,tf-ingot-cart,tf-cargo-train}.glb; assets/processed/metal/machine_reign/ (rebuilt chunks)",
       "modifications": "Original modules for the gameplay pass of Thunderforge (machine_reign): the hammer press, steam vents, lightning arc and rockfall hardware and the background life (rail line, ingot cart, cargo train); 13 GLBs with one Surface material and COLOR_0 vertex colours, no textures. assets/source unchanged. tf-steam-jet.glb was remodelled on 2026-11-20 on the owner's approval (Sprint 3 follow-up to AP-15/AP-16: 19 faceted puffs, 380 triangles, same size and origin, soft blue-grey instead of white), modelled interactively through the Blender MCP in the live session like the rest of the kit."
@@ -1269,7 +1269,7 @@
     {
       "id": "iron-chorus-gameplay-kit",
       "creator": "Project contributors",
-      "license": "CC0-1.0",
+      "license": "LicenseRef-Project-Original",
       "source": "modelled interactively through the Blender MCP in the live session, one scene per module (box / prism / frustum builders with per-face colours written to the Color attribute; no generator scripts, no third-party geometry, no .blend master (safe mode forbids library writes; the GLB is the source of truth))",
       "output": "assets/processed/metal/{iron-flame-grate,iron-pyro-rack,iron-lift-barrier,iron-lift-pump}.glb; assets/processed/metal/circuit/ (rebuilt Iron Chorus chunks)",
       "modifications": "Original modules for the gameplay pass of Iron Chorus: the stage pyro nozzle plate and gas rack, the lifting road barrier and its hydraulic unit; 4 GLBs with one Surface material and COLOR_0 vertex colours, no textures. assets/source unchanged."
@@ -1277,7 +1277,7 @@
     {
       "id": "thunderforge-integration-kit",
       "creator": "Project contributors",
-      "license": "CC0-1.0",
+      "license": "LicenseRef-Project-Original",
       "source": "modelled interactively through the Blender MCP in the live session, one scene per module (box / cylinder / beam builders and font-curve lettering with per-face colours written to the Color attribute; no generator scripts, no third-party geometry, no .blend master (safe mode forbids library writes; the GLB is the source of truth))",
       "output": "assets/processed/metal/{tf-pit-cart,tf-pit-tyres,tf-pit-display,tf-loading-dock,tf-deck-support,tf-sector-sign-1,tf-sector-sign-2,tf-sector-sign-3,tf-sector-sign-4,tf-sector-sign-5,tf-sector-sign-6,tf-sector-sign-7,tf-sector-sign-8,tf-cableway,tf-cable-car}.glb; assets/processed/metal/machine_reign/ (rebuilt chunks)",
       "modifications": "Original modules for the integration pass of Thunderforge (machine_reign): the service bays of the pit lane (a tool cart, a tyre stack, a timing board), the raised loading dock beside the Hammer ramps, the steel trestle under a crowd terrace, the eight SECTOR signs and the cableway with its gondola; 15 GLBs with one Surface material and COLOR_0 vertex colours, no textures. assets/source unchanged."
@@ -1285,7 +1285,7 @@
     {
       "id": "riff-career-presentation",
       "creator": "Project contributors",
-      "license": "CC0-1.0",
+      "license": "LicenseRef-Project-Original",
       "license_file": "assets/licenses/ASSETS.md",
       "source": "assets/processed/ui/career-art.json",
       "sha256": "f4f897324edc07a4bea60a45b6bd41a856900ee31278f9f59fe52c6244735bc6",
@@ -1310,7 +1310,7 @@
       "creator": "Riff Racers project",
       "url": "project://riff-racers/championship-show",
       "download": "Original modeling in live Blender MCP",
-      "license": "CC0-1.0",
+      "license": "LicenseRef-Project-Original",
       "license_file": "assets/licenses/CHAMPIONSHIP-SHOW.txt",
       "source": "assets/blender/championship-presentation.blend",
       "sha256": "aed51ea8e76e1bfaf16f899dc99475123716f9f9bc9e6b7fc1d3042a9a89f61c",
@@ -1321,7 +1321,7 @@
       "name": "Articulated pit service technician and impact wrench",
       "creator": "Riff Racers project",
       "url": "project://riff-racers/pit-service",
-      "license": "CC0-1.0",
+      "license": "LicenseRef-Project-Original",
       "license_file": "assets/licenses/PIT-SERVICE.txt",
       "source": "assets/blender/pit-crew-chief.blend",
       "sha256": "b1dd2fec5f73e7c51862da43972031b011a464c3c5137c02b36190d7c0c81b00",
@@ -1332,7 +1332,7 @@
       "name": "Pit crew chief with signal board",
       "creator": "Riff Racers project",
       "url": "project://riff-racers/pit-chief",
-      "license": "CC0-1.0",
+      "license": "LicenseRef-Project-Original",
       "license_file": "assets/licenses/PIT-SERVICE.txt",
       "source": "assets/blender/pit-crew-chief.blend",
       "sha256": "b1dd2fec5f73e7c51862da43972031b011a464c3c5137c02b36190d7c0c81b00",
@@ -1341,7 +1341,7 @@
     {
       "id": "riff-world-life-and-gate-props",
       "creator": "Project contributors",
-      "license": "CC0-1.0",
+      "license": "LicenseRef-Project-Original",
       "source": "tools/blender/world_life_assets.py, tools/blender/metal_kit_w1_cathedral.py, tools/blender/metal_kit_w1_machine.py, tools/blender/metal_kit_w1_shared.py, tools/blender/metal_kit_industrial.py, tools/asset_import/tracks/w1_common.py",
       "output": "assets/processed/metal/{ambient-sparks,fan-rotor,light-sweep,night-sky,smoke-plume,stage-panel,gate-lamp,gate-leaf,doom-gate-leaf,gear-wheel,press-head,robot-arm}.glb; assets/processed/spark.glb",
       "modifications": "Original project-authored geometry (world-life meshes, gate leaves/lamps, gears, press head, robot arm); no external mesh imported. Registry row added in ALPHA-06 to match assets/licenses/ASSETS.md (provenance was documented there and in the generator scripts; the row was missing)."
@@ -1349,7 +1349,7 @@
     {
       "id": "riff-frostfire-snowdrifts",
       "creator": "Project contributors",
-      "license": "CC0-1.0",
+      "license": "LicenseRef-Project-Original",
       "source": "tools/asset_import/snowdrift_plan.py",
       "output": "assets/processed/metal/{ff-snowdrift-fang,ff-snowdrift-split,ff-snowdrift-valhalla}.glb",
       "modifications": "Original generated snowdrift geometry. Registry row added in ALPHA-06 to match assets/licenses/ASSETS.md (provenance was documented there and in the generator scripts; the row was missing)."
@@ -1357,7 +1357,7 @@
     {
       "id": "metal-circuit-razorline-frostfire",
       "creator": "Project contributors",
-      "license": "CC0-1.0",
+      "license": "LicenseRef-Project-Original",
       "source": "tools/blender/circuit_chunks.py, tools/asset_import/tracks/razorline_riot.py, tools/asset_import/tracks/frostfire_run.py",
       "output": "assets/processed/metal/razorline_riot/, assets/processed/metal/frostfire_run/ (one metal-circuit-<chunk>.glb per visual chunk)",
       "modifications": "Original per-track circuit chunks generated by the project's track builders, like the registered metal-circuit chunks of the other tracks. Registry row added in ALPHA-06 to match assets/licenses/ASSETS.md (provenance was documented there and in the generator scripts; the row was missing)."
@@ -1365,7 +1365,7 @@
     {
       "id": "riff-skybox-cubemaps",
       "creator": "Project contributors",
-      "license": "CC0-1.0",
+      "license": "LicenseRef-Project-Original",
       "source": "tools/render_audit/skybox.py",
       "output": "assets/processed/metal/skybox/",
       "modifications": "Six original 512x512 images, generated by script (gradients, clouds, silhouettes); no external imagery. Registry row added in ALPHA-06 to match assets/licenses/ASSETS.md (provenance was documented there and in the generator scripts; the row was missing)."
@@ -1373,7 +1373,7 @@
     {
       "id": "riff-weather-volumes",
       "creator": "Project contributors",
-      "license": "CC0-1.0",
+      "license": "LicenseRef-Project-Original",
       "source": "tools/asset_import/weather_volumes.py",
       "output": "assets/processed/weather/{wx_burst,wx_rain,wx_snow,wx_spray}.glb",
       "modifications": "GPU-driven weather meshes created by script (per-quad random numbers and indices in the vertex colour/UV streams); no external content. Registry row added in ALPHA-06 to match assets/licenses/ASSETS.md (provenance was documented there and in the generator scripts; the row was missing)."
@@ -1381,7 +1381,7 @@
     {
       "id": "riff-pit-crew-processed",
       "creator": "Project contributors",
-      "license": "CC0-1.0",
+      "license": "LicenseRef-Project-Original",
       "license_file": "assets/licenses/PIT-SERVICE.txt",
       "source": "assets/blender/pit-crew-chief.blend, assets/blender/pit-service.blend",
       "output": "assets/processed/pit/{pit-chief,pit-technician}.glb",
@@ -1390,7 +1390,7 @@
     {
       "id": "riff-championship-show-processed",
       "creator": "Project contributors",
-      "license": "CC0-1.0",
+      "license": "LicenseRef-Project-Original",
       "license_file": "assets/licenses/CHAMPIONSHIP-SHOW.txt",
       "source": "assets/blender/championship-presentation.blend, tools/asset_import/show_presentation.py",
       "output": "assets/processed/presentation/{championship-stage,championship-trophy}.glb",
@@ -1399,7 +1399,7 @@
     {
       "id": "riff-menu-track-previews",
       "creator": "Project contributors",
-      "license": "CC0-1.0",
+      "license": "LicenseRef-Project-Original",
       "source": "tools/validation/menu_preview.py",
       "output": "assets/processed/ui/{cathedral-of-ash,frostfire-run,machine-reign,razorline-riot}.png",
       "modifications": "Renders of the project's own track scenes for the track-select screen. Registry row added in ALPHA-06 to match assets/licenses/ASSETS.md (provenance was documented there and in the generator scripts; the row was missing)."

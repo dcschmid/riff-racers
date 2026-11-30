@@ -1,6 +1,6 @@
 Riff Racers pit service technician and impact wrench
 Original project artwork, adapted from the registered Metal pit-crew-a mesh.
-Creator: Riff Racers project contributors. Dedicated to CC0-1.0.
+Creator: Riff Racers project contributors. Copyright (c) 2026 BrimFrame, all rights reserved.
 Created and rigged in the live Blender MCP. No external geometry or textures.
 Editable scene: assets/blender/pit-service.blend
 Runtime: assets/processed/pit/pit-technician.glb
@@ -8,6 +8,6 @@ Runtime: assets/processed/pit/pit-technician.glb
 Pit crew chief (added 2026-11-09)
 Original project artwork: the technician above, recoloured, without the impact wrench, with an original signal board
 (pole and disc, green face to the kart, red face away) and three baked clips (chief_ready, chief_check, chief_release).
-Creator: Riff Racers project contributors. Dedicated to CC0-1.0. Created in the live Blender MCP. No external geometry or textures.
+Creator: Riff Racers project contributors. Copyright (c) 2026 BrimFrame, all rights reserved. Created in the live Blender MCP. No external geometry or textures.
 Editable scene: assets/blender/pit-crew-chief.blend (copy; assets/blender/pit-service.blend is unchanged)
 Runtime: assets/processed/pit/pit-chief.glb

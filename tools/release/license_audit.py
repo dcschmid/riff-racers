@@ -162,7 +162,7 @@ def main():
                 item['not_shipped_text'].append(ident + ': ' + license_file);continue         # a document of the repository that is not part of the bundle
             item['checked'] += 1
             if not target.is_file(): item['missing'].append(ident + ': ' + license_file)
-        for name in ('THIRD_PARTY_NOTICES.txt', 'build-info.txt', 'package-files.json', 'licenses/Defold-LICENSE.txt', 'README.txt'):
+        for name in ('LICENSE.txt', 'THIRD_PARTY_NOTICES.txt', 'build-info.txt', 'package-files.json', 'licenses/Defold-LICENSE.txt', 'README.txt'):
             if not (bundle / name).is_file(): item['missing'].append(name)
         for name in ('NOTICE.txt', 'Apache-2.0.txt', 'LGPL-2.0.txt'):
             if not (bundle / 'licenses/assets/defold' / name).is_file(): item['missing'].append('defold/' + name)
