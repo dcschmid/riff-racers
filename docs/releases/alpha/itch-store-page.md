@@ -18,6 +18,8 @@
 **Riff Racers is a fast arcade racing game built around speed, heavy music and tracks with their own personality.**
 
 > **Public Alpha (v0.1.0-alpha.1).** This is an early, unfinished test build, not the finished game. Expect rough edges. Please play it, break it and tell me what you think.
+>
+> **This Alpha is a free demo of Riff Racers.** **[Optional second sentence, owner decides: "A full version is planned and will be paid." Leave it out until the price and the plan are decided.]**
 
 ### What is in this Alpha
 
