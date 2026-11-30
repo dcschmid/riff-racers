@@ -4,7 +4,7 @@ Datum: 2026-11-30 · Branch `demo` · Basis `f5c6f05d` (ALPHA-09, gepusht). **Am
 
 **WP-Status: BLOCKED. Go/No-Go-Entscheidung: nicht GO.** Der Pflichteingang fehlt: **WP12–15 sind nicht ausgeführt** (Butler-Pipeline, GitHub Actions, Ingame-Update-Hinweis, Savegame-Migration), und das WP verlangt, den Kandidaten **nach WP14/15** einzufrieren. Ein finaler RC kann deshalb nicht gebildet werden, und die Tests am finalen RC (Windows, Linux, Updatepfad, Save-Migration) sind NOT RUN = BLOCKED. Bearbeitet wurde nur, was davon unabhängig ist: das Gate mit den vorläufigen Belegen, ein RC-Manifest-Werkzeug mit Test, der Abgleich des alten Kandidaten und dieser Bericht. **Auch ohne den Blocker stünde die Entscheidung auf NO-GO** (offene P1, siehe §5).
 
-Artefakte: [release-gate.md](release-gate.md) (alle 20 Zeilen mit Status und Nachweis) · [artifacts/alpha10/rc-manifest-candidate-dcc468cd-STALE.json](artifacts/alpha10/rc-manifest-candidate-dcc468cd-STALE.json) (851 Dateien mit SHA-256, `status: stale`) · `tools/release/rc_manifest.py` · [defects.md](defects.md) Abschnitt M.
+Artefakte: [release-gate.md](release-gate.md) (alle 20 Zeilen mit Status und Nachweis) · [artifacts/alpha10/rc-manifest-candidate-dcc468cd-STALE.json](artifacts/alpha10/rc-manifest-candidate-dcc468cd-STALE.json) (145 Dateien mit SHA-256, `status: stale`; Bundle-Ordner und ZIP-Inhalt gegeneinander geprüft) · `tools/release/rc_manifest.py` · [defects.md](defects.md) Abschnitt M.
 
 ## 1. Abhängigkeitsprüfung
 
@@ -32,7 +32,7 @@ Artefakte: [release-gate.md](release-gate.md) (alle 20 Zeilen mit Status und Nac
 | Befehl / Prüfung | Ergebnis |
 |---|---|
 | `sha256sum -c` über `SHA256SUMS.txt` des Kandidaten | beide ZIPs OK (`49e35056…`, `3196a389…`) |
-| `rc_manifest.py create 0.1.0-alpha.1 beta` | `status=stale`, Kandidat `dcc468cd0a37`, ausgecheckt `f5c6f05de426`, Linux 800 und Windows 51 Dateien |
+| `rc_manifest.py create 0.1.0-alpha.1 beta` | `status=stale`, Kandidat `dcc468cd0a37`, ausgecheckt `f5c6f05de426`, Linux 94 und Windows 51 Dateien (**Korrektur 2026-11-30:** die erste Fassung nannte 800 Linux-Dateien, weil meine ALPHA-09-Aufnahmen 706 Laufzeitdateien in den Bundle-Ordner geschrieben hatten, siehe [defects.md](defects.md) A11-01; die ZIPs waren nie betroffen) |
 | `rc_manifest.py verify` auf dem Manifest | **PASS**, jede Datei stimmt |
 | `rc_manifest.py verify` auf einer Kopie mit einem geänderten Hash | **FAIL** (Exit 1, eine Abweichung) |
 | `git diff --stat dcc468cd HEAD` über `game`, `assets`, `game.project` | 20 Dateien: Audio-Austausch, Lizenztexte, Versionszeile in Settings/Credits (A7-04) |

@@ -183,3 +183,13 @@ Kein Spielcode geändert; nichts gebaut oder veröffentlicht. Entscheidung: **BL
 | A10-03 | P3 (Werkzeug) | `publish_itch.py` schiebt die geprüfte ZIP, WP12 verlangt Bundle-Verzeichnisse als Payload | in WP12 zu entscheiden |
 | A10-04 | P3 | `defects.md` führt erledigte Punkte teils noch als offen (z. B. A8-07 durch ALPHA-09, A9-01 bleibt offen); vor dem GO zu bereinigen, damit die P2-Liste stimmt | vor GO |
 
+## N. ALPHA-11 (Publish, Verify & Hotfix Workflow, 2026-11-30)
+
+Nichts veröffentlicht, nichts hochgeladen. Status **BLOCKED** ([ALPHA-11.md](ALPHA-11.md)).
+
+| ID | Schwere | Befund | Stand |
+|---|---|---|---|
+| A11-01 | P2 (Werkzeug, behoben) | **Mein Aufnahmewerkzeug aus ALPHA-09 hat 706 Laufzeitdateien in das entpackte Linux-Bundle geschrieben** (`RiffRacers/build/alpha09/…`: Datenbanken, Logs, Einstellungen): relativer `--out`, die Release-Engine lief mit dem Bundle als Arbeitsverzeichnis. Die ZIPs waren nie betroffen; das erste RC-Manifest von ALPHA-10 nannte deshalb 800 statt 94 Linux-Dateien | behoben: `media_capture.py` löst `--out` absolut auf, der Fremdordner ist gelöscht, `rc_manifest.py` prüft Bundle-Ordner und ZIP-Inhalt Datei für Datei und lehnt Abweichungen ab (Test); Zahlen in ALPHA-10 und Gate korrigiert |
+| A11-02 | P1 (Gate) | **Keine Veröffentlichung möglich:** Voraussetzung ist ein GO aus ALPHA-10 und die ausdrückliche Freigabe; beides liegt nicht vor (ALPHA-10 BLOCKED). Zusätzlich fehlen WP12 (Butler, Testseite) und der finale RC | Inhaber |
+| A11-03 | P3 | Kanalnamen: `publish_itch.py` hängt `-beta` an (`linux-beta`), WP12 verlangt stabile Kanäle `windows` und `linux` ohne Version/Kanal im Namen | in WP12 zu entscheiden; Plan in [release-protocol.md](release-protocol.md) |
+

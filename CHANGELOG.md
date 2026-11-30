@@ -7,6 +7,7 @@ are documented separately. No release has been published by this preparation.
 
 ### Changed
 
+- **Alpha 11 publish workflow:** `tools/release/verify_download.py` (compares a downloaded ZIP or installed folder with the RC manifest file by file), `docs/releases/alpha/release-protocol.md` and `hotfix-rollback-plan.md`; the capture tool no longer writes into a bundle folder and `rc_manifest.py` rejects a bundle folder that differs from its ZIP. Nothing was published: BLOCKED, no GO and no release approval.
 - **Alpha 10 gate:** `tools/release/rc_manifest.py` (per-file SHA-256 manifest of both bundles and ZIPs, `frozen`/`stale`/`dirty` status, `verify` for gate G14), the filled `docs/releases/alpha/release-gate.md` and the go/no-go report `ALPHA-10.md`: BLOCKED, WP12-15 and the final build are missing; nothing was built or published.
 - **Alpha 09 media:** `tools/release/media_capture.py` (real screenshots and video of the game under a headless gamescope, sound through OpenAL's wave file), 39 curated in-game pictures, a cover crop and a 44.6 s teaser recipe under `docs/releases/alpha/media/`, devlog and announcement drafts; nothing was published.
 - **Alpha 08 itch.io page:** draft store text, install notes (EN public, DE internal), metadata checklist with click path, tag check and AI disclosure basis under `docs/releases/alpha/`; nothing was uploaded or published.

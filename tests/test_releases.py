@@ -210,8 +210,12 @@ class Releases(unittest.TestCase):
             base = root / 'dist/beta/0.1.0-alpha.9'
             (base / 'linux/RiffRacers').mkdir(parents=True); (base / 'packages').mkdir()
             (base / 'linux/RiffRacers/game').write_bytes(b'one'); (base / 'linux/RiffRacers/data.bin').write_bytes(b'two')
-            (base / 'packages/a.zip').write_bytes(b'zip')
-            manifest = {'channel': 'beta', 'version': '0.1.0-alpha.9', 'archives': [{'filename': 'a.zip', 'size': 3, 'sha256': hashlib.sha256(b'zip').hexdigest()}],
+            import zipfile
+            with zipfile.ZipFile(base / 'packages/a.zip', 'w') as archive:
+                archive.writestr('RiffRacers/game', b'one'); archive.writestr('RiffRacers/data.bin', b'two')
+            package = base / 'packages/a.zip'
+            manifest = {'channel': 'beta', 'version': '0.1.0-alpha.9',
+                        'archives': [{'platform': 'linux-x86_64', 'filename': 'a.zip', 'size': package.stat().st_size, 'sha256': hashlib.sha256(package.read_bytes()).hexdigest()}],
                         'bundles': {'linux-x86_64': rc_manifest.tree(base / 'linux')}}
             old = rc_manifest.ROOT; rc_manifest.ROOT = root
             try:
@@ -220,6 +224,7 @@ class Releases(unittest.TestCase):
                 self.assertTrue(any('changed' in p for p in rc_manifest.verify(manifest)))
                 (base / 'linux/RiffRacers/data.bin').write_bytes(b'two'); (base / 'linux/RiffRacers/extra').write_bytes(b'x')
                 self.assertTrue(any('extra' in p for p in rc_manifest.verify(manifest)))
+                self.assertTrue(any('not in the ZIP' in p for p in rc_manifest.verify(manifest)))        # leftovers of a test run inside the bundle folder
                 (base / 'linux/RiffRacers/extra').unlink(); (base / 'linux/RiffRacers/game').unlink()
                 self.assertTrue(any('missing' in p for p in rc_manifest.verify(manifest)))
             finally:
@@ -232,6 +237,38 @@ class Releases(unittest.TestCase):
         self.assertIn('**Entwicklerfreigabe:** nicht erteilt', gate)
         stale = json.loads((versioning.ROOT / 'docs/releases/alpha/artifacts/alpha10/rc-manifest-candidate-dcc468cd-STALE.json').read_text())
         self.assertEqual(stale['status'], 'stale')
+
+    def test_download_verifier_compares_files_not_the_zip_container(self):
+        """ALPHA-11: a rebuilt ZIP container with the same files passes; a changed, missing, extra or non-executable file fails; the itch app's own files can be allowed."""
+        import tempfile
+        import zipfile
+        from pathlib import Path
+        from release import verify_download
+        with tempfile.TemporaryDirectory() as raw:
+            root = Path(raw)
+            files = {'RiffRacers/game': (b'engine', 0o755), 'RiffRacers/data.bin': (b'data', 0o644)}
+            def build(path, entries):
+                with zipfile.ZipFile(path, 'w', zipfile.ZIP_STORED) as archive:
+                    for name, (content, mode) in entries.items():
+                        info = zipfile.ZipInfo(name); info.external_attr = (0o100000 | mode) << 16; archive.writestr(info, content)
+            build(root / 'original.zip', files)
+            rebuilt = dict(reversed(list(files.items())))                                     # other order and compression: another container, same files
+            with zipfile.ZipFile(root / 'rebuilt.zip', 'w', zipfile.ZIP_DEFLATED) as archive:
+                for name, (content, mode) in rebuilt.items():
+                    info = zipfile.ZipInfo(name); info.external_attr = (0o100000 | mode) << 16; archive.writestr(info, content)
+            members = verify_download.zip_members(root / 'original.zip')
+            manifest = {'bundles': {'linux-x86_64': [{'path': n, 'size': members[n][0], 'sha256': members[n][1], 'executable': bool(files[n][1] & 0o111)} for n in sorted(files)]}}
+            self.assertEqual(verify_download.compare(manifest, 'linux-x86_64', root / 'rebuilt.zip')[0], [])
+            build(root / 'changed.zip', {**files, 'RiffRacers/data.bin': (b'DATA', 0o644)})
+            self.assertTrue(any('changed' in p for p in verify_download.compare(manifest, 'linux-x86_64', root / 'changed.zip')[0]))
+            build(root / 'noexec.zip', {**files, 'RiffRacers/game': (b'engine', 0o644)})
+            self.assertTrue(any('executable' in p for p in verify_download.compare(manifest, 'linux-x86_64', root / 'noexec.zip')[0]))
+            build(root / 'extra.zip', {**files, 'RiffRacers/.itch.toml': (b'x', 0o644)})
+            self.assertTrue(any('extra' in p for p in verify_download.compare(manifest, 'linux-x86_64', root / 'extra.zip')[0]))
+            self.assertEqual(verify_download.compare(manifest, 'linux-x86_64', root / 'extra.zip', ['RiffRacers/.itch.toml'])[0], [])
+            folder = root / 'installed'; folder.mkdir()                                       # the itch app installs the contents without the top folder
+            (folder / 'game').write_bytes(b'engine'); (folder / 'game').chmod(0o755); (folder / 'data.bin').write_bytes(b'data')
+            self.assertEqual(verify_download.compare(manifest, 'linux-x86_64', folder)[0], [])
 
     def test_semver_source_prerelease_rules(self):
         with tempfile.TemporaryDirectory() as directory:

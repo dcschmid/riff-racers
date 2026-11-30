@@ -12,6 +12,7 @@ import argparse
 import json
 import subprocess
 import sys
+import zipfile
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from release.runtime import sha256
@@ -34,6 +35,30 @@ def tree(directory):
     return files
 
 
+def zip_members(package):
+    """Every file inside a release ZIP: path -> (size, sha256), read from the archive itself."""
+    import hashlib
+    members = {}
+    with zipfile.ZipFile(package) as archive:
+        for info in archive.infolist():
+            if info.is_dir(): continue
+            digest = hashlib.sha256()
+            with archive.open(info) as handle:
+                for block in iter(lambda: handle.read(1 << 20), b''): digest.update(block)
+            members[info.filename] = (info.file_size, digest.hexdigest())
+    return members
+
+
+def archive_problems(key, package, files):
+    """The unpacked bundle directory must be exactly what the ZIP holds: no leftovers from test runs, no missing or changed file."""
+    inside = zip_members(package)
+    outside = {f['path']: (f['size'], f['sha256']) for f in files}
+    problems = ['%s: in the folder but not in the ZIP: %s' % (key, p) for p in sorted(outside.keys() - inside.keys())]
+    problems += ['%s: in the ZIP but not in the folder: %s' % (key, p) for p in sorted(inside.keys() - outside.keys())]
+    problems += ['%s: folder and ZIP differ: %s' % (key, p) for p in sorted(inside.keys() & outside.keys()) if inside[p] != outside[p]]
+    return problems
+
+
 def create(version, channel):
     validate_request(version, channel)
     output = ROOT / 'dist' / channel / version
@@ -53,6 +78,8 @@ def create(version, channel):
         base = output / DIRECTORY[key]
         if not base.is_dir(): raise ValueError('bundle directory missing: %s' % base)
         bundles[key] = tree(base)
+        mismatch = archive_problems(key, package, bundles[key])
+        if mismatch: raise ValueError('bundle folder and ZIP differ (%d, first: %s)' % (len(mismatch), mismatch[0]))
     return {'schema': 1, 'status': status, 'version': release['version'], 'version_full': release.get('version_full'), 'channel': channel, 'rc': release.get('rc'),
             'commit': release['commit'], 'build_id': release['build_id'], 'source_fingerprint': release['source_fingerprint'], 'distribution': release.get('distribution'),
             'checked_out_commit_when_created': head, 'working_tree_clean_when_created': clean, 'archives': archives, 'bundles': bundles}
@@ -73,6 +100,8 @@ def verify(manifest):
         problems += ['%s: missing %s' % (key, p) for p in sorted(want.keys() - actual.keys())]
         problems += ['%s: extra %s' % (key, p) for p in sorted(actual.keys() - want.keys())]
         problems += ['%s: changed %s' % (key, p) for p in sorted(want.keys() & actual.keys()) if want[p]['sha256'] != actual[p]['sha256'] or want[p]['executable'] != actual[p]['executable']]
+        package = output / 'packages' / next(x['filename'] for x in manifest['archives'] if x['platform'] == key)
+        if package.is_file(): problems += archive_problems(key, package, list(actual.values()))
     return problems
 
 

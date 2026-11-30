@@ -49,7 +49,7 @@ def keyboard():
 
 
 def inner(args):
-    out = Path(args.out); out.mkdir(parents=True, exist_ok=True)
+    out = Path(args.out).resolve(); out.mkdir(parents=True, exist_ok=True)      # absolute: the release engine runs with the bundle as its working directory and must not write there
     home = out / 'home'; home.mkdir(exist_ok=True)
     env = dict(os.environ, HOME=str(home)); env.pop('WAYLAND_DISPLAY', None); env.pop('MANGOHUD', None)
     wave = out / 'game-audio.wav'
@@ -106,7 +106,7 @@ def inner(args):
 
 
 def outer(args):
-    out = Path(args.out); out.mkdir(parents=True, exist_ok=True)
+    out = Path(args.out).resolve(); out.mkdir(parents=True, exist_ok=True)
     env = dict(os.environ, VK_DRIVER_FILES=RADEON); env.pop('WAYLAND_DISPLAY', None)
     inner_cmd = [sys.executable, str(Path(__file__).resolve()), '--inner'] + [a for a in sys.argv[1:] if a not in ('--video',)]
     gslog = (out / 'gamescope.log').open('w')
