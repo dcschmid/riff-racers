@@ -16,7 +16,9 @@ if not d: raise SystemExit('no display')
 def key(n,down): xt.XTestFakeKeyEvent(d,x.XKeysymToKeycode(d,x.XStringToKeysym(n.encode())),down,0);x.XFlush(d)
 def tap(n,hold=.08): key(n,1);time.sleep(hold);key(n,0)
 env=dict(os.environ,HOME=home);env.pop('WAYLAND_DISPLAY',None)
-proc=subprocess.Popen([str(Path(bundle)/'riff-racers'),*os.environ.get('RIFF_ARGS','').split()],env=env,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True)
+import shlex
+cmd=shlex.split(os.environ['RIFF_CMD']) if os.environ.get('RIFF_CMD') else [str(Path(bundle)/'riff-racers'),*os.environ.get('RIFF_ARGS','').split()]
+proc=subprocess.Popen(cmd,cwd=bundle if os.environ.get('RIFF_CMD') else None,env=env,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True)
 log=out/'stdout.log';fh=open(log,'w')
 import threading
 threading.Thread(target=lambda:[ (fh.write(l),fh.flush()) for l in proc.stdout],daemon=True).start()

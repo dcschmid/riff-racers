@@ -1,0 +1,3 @@
+0024:err:ole:apartment_add_dll couldn't load in-process dll L"C:\\windows\\system32\\mmdevapi.dll"
+0024:err:ole:create_server class {bcde0395-e52f-467c-8e3d-c4579291692e} not registered
+0024:err:ole:com_get_class_object no class object {bcde0395-e52f-467c-8e3d-c4579291692e} could be created for context 0x17

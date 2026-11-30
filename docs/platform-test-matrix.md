@@ -67,4 +67,4 @@ headless compositor (`gamescope`). Details: [releases/alpha/ALPHA-06.md](release
 | Ubuntu 22.04 hardware | UNTESTED | n/a |
 | Licence inventory complete / all rights cleared | PARTIAL (15 REVIEW sounds, 2 concept images) | PARTIAL (same) |
 
-**Windows: BLOCKED** until a real Windows machine runs the ZIP (E-5). The PE files were only inspected statically.
+**Windows: BLOCKED** until a real Windows machine runs the ZIP (E-5). The PE files were inspected statically and the bundle passed a smoke test under **Wine 11.21 (Staging)** on the Linux machine (extracted launch, menus, race, pause, quit with exit code 0, save under `%APPDATA%`; evidence in `releases/alpha/artifacts/alpha06/smoke-wine/`). Wine is not Windows: the real loader/driver stack, XInput, audio and Defender were not exercised, so the Windows column above stays UNTESTED.

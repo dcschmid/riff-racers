@@ -2,7 +2,7 @@
 
 Datum: 2026-11-30 · Branch `demo` · Basis `0d7ea312` (ALPHA-05, gepusht). **Quell-Commit der Bundles: `dcc468cd0a378e222603061862c17a658cdfdccb`**, Version `0.1.0-alpha.1+rc.1`, Channel `beta`, Verteilung `itch`, sauberer Baum (`dirty=false`). Spätere Commits dieses WP ändern nur Dokumentation unter `docs/` und `CHANGELOG.md`; Bundles enthalten sie nicht.
 
-**WP-Status: BLOCKED für die Veröffentlichung; Bau und Linux-Test bestanden.** Beide ZIPs (Linux, Windows) wurden aus demselben Commit gebaut, Prüfsummen und Paketinventar stimmen, das Linux-Bundle wurde entpackt, in Verzeichnissen mit Leerzeichen und auf einem schreibgeschützten Ordner gestartet, ein Rennen wurde mit echten Tastendrücken gefahren, das Spiel beendet sich sauber. **Blocker:** (1) **Windows ist nie gestartet worden** (keine Hardware, E-5 offen) → bleibt BLOCKED; (2) **15 Klänge mit ungeklärten Rechten (REVIEW) und 2 Konzeptbilder ohne Registerzeile sind im Bundle** → „ungeklärte Rechte = Blocker“. Die ZIPs sind ein **Kandidat zur Prüfung**, kein Freigabestand.
+**WP-Status: BLOCKED für die Veröffentlichung; Bau und Linux-Test bestanden.** Beide ZIPs (Linux, Windows) wurden aus demselben Commit gebaut, Prüfsummen und Paketinventar stimmen, das Linux-Bundle wurde entpackt, in Verzeichnissen mit Leerzeichen und auf einem schreibgeschützten Ordner gestartet, ein Rennen wurde mit echten Tastendrücken gefahren, das Spiel beendet sich sauber. **Blocker:** (1) **Windows ist nie auf echtem Windows gestartet worden** (keine Hardware, E-5 offen); ein Wine-Rauchtest bestand, ersetzt aber keinen Windows-Test → bleibt BLOCKED; (2) **15 Klänge mit ungeklärten Rechten (REVIEW) und 2 Konzeptbilder ohne Registerzeile sind im Bundle** → „ungeklärte Rechte = Blocker“. Die ZIPs sind ein **Kandidat zur Prüfung**, kein Freigabestand.
 
 Artefakte: [license-audit.md](license-audit.md) (Lizenzinventar, Pflichten, Geheimnis-Prüfung) · [artifacts/alpha06/](artifacts/alpha06/) (Manifest `release.json`, `SHA256SUMS.txt`, Paketinventare beider Plattformen, `sizes.json`, Bob-Optionen, Bau- und Validierungsprotokolle, Lizenz-Audit-Rohdaten, Suchprotokolle, Smoke-Protokoll mit Bildern, Windows-Statikprüfung, Hilfsskripte) · [defects.md](defects.md) Abschnitt H · **ZIPs und Bundle-Ordner:** `dist/beta/0.1.0-alpha.1/{packages,linux,windows}/` (von Git ignoriert).
 
@@ -43,6 +43,7 @@ Umgebung: Linux (Fedora 44), Java 25.0.5, `bob.jar` Defold **1.14.1** (SHA-256 g
 | **Entwickler-Schalter im Release**: F1, End, Entf im Rennen | **nichts Sichtbares** (kein Overlay, keine Aufnahme/Marker, Bild unverändert) |
 | **Schreibgeschütztes Installationsverzeichnis** (`chmod -R a-w`), eigener `HOME` | **PASS:** Start, Menü, Beenden mit Exitcode 0; **0 Dateien im Programmordner verändert**; Speicherstand nur unter `~/.local/share/riff_racers/` |
 | **OpenGL-Rettungsengine** (Xvfb, Software-GL, `--backend=opengl`, `RIFF_ALLOW_SOFTWARE=1`) | **PASS:** startet, Titel und Hauptmenü sichtbar, `RIFF_BUILD` gleich. Unter Xvfb **ohne** diese Schalter beendet sich der Start sofort mit Exitcode 1, im Startprotokoll steht nur `MESA: info: vulkan: No DRI3 support detected - required for presentation`; der Starter fällt **nicht** automatisch auf OpenGL zurück und zeigt keine Meldung (A6-09, betrifft nur X-Server ohne DRI3) |
+| **Windows-Bundle unter Wine 11.21 (Staging)**, isolierter Wine-Präfix, 1280×720, Ton abgeschaltet, echte Tastendrücke | **PASS (nur Wine):** `RiffRacers.exe` startet, Vulkan-Swapchain auf der Radeon, Titel mit „Alpha v0.1.0-alpha.1+rc.1“, Menüs, Rennen auf Iron Chorus, Fahren, F1/End/Entf wirkungslos, Pause, Hauptmenü, Beenden mit **Exitcode 0**; Rennuhr = Wanduhr (0:09,26 → 0:29,28 → 0:49,28 in 2 × 20 s); Speicherstand unter `%APPDATA%\riff_racers\`, Programmordner unverändert. Wine-Fehlerzeilen nur wegen des bewusst abgeschalteten Audiogeräts. Bilder und Protokoll: [smoke-wine/](artifacts/alpha06/smoke-wine/). **Wine ist nicht Windows** (kein echter Windows-Treiber, kein XInput, kein Windows-Ton, kein Defender) |
 | Windows-Bundle: Statikprüfung | `RiffRacers.exe` PE32+ x86-64 (GUI), importiert nur Windows-Systembibliotheken (kein VC-Runtime-Import), `vulkan-1.dll` beiliegend, Lizenztexte, README mit Hinweis „not tested“ ([windows-static-check.txt](artifacts/alpha06/windows-static-check.txt)). **Das ist kein Lauf.** |
 | `./tools/validate --quick` nach den Änderungen | **PASS** (1387 Tests, kein Release-Gate; die volle Validierung lief im Bau, s. o.) |
 | **MangoHud** (Bildzeiten der Release-Engine) | **fehlgeschlagen:** mit `MANGOHUD=1` stürzt die Defold-Engine beim Start ab (`free(): invalid pointer`); `gamescope --mangoapp` schrieb keine Logdatei. **Bildzeiten der Release-Engine: NOT RUN** (A6-08) |
@@ -70,7 +71,7 @@ Manifest ([release.json](artifacts/alpha06/release.json)): `version 0.1.0-alpha.
 | Keine Secrets | **erfüllt** (Suche, kein eigener Fund) |
 | Checksummen nach Archivierung geprüft | **erfüllt** (`sha256sum -c` und Dateiinventar) |
 | Version in Spiel und Manifest konsistent | **erfüllt** |
-| Nicht getestete Plattform bleibt BLOCKED | **Windows BLOCKED** |
+| Nicht getestete Plattform bleibt BLOCKED | **Windows BLOCKED** (Wine-Rauchtest PASS, kein Ersatz) |
 
 ## 6. Manuelle Tests (PASS / FAIL / NOT RUN)
 
@@ -81,7 +82,8 @@ Manifest ([release.json](artifacts/alpha06/release.json)): `version 0.1.0-alpha.
 | Linux-Release: **Bildzeiten, 1 %-Low, vsync** | **NOT RUN** (MangoHud-Absturz); Ersatz: Rennuhr = Wanduhr (Echtzeit bei 60 Hz) und Haupt-Thread 0,66–0,75 Kerne |
 | Linux auf **Ubuntu 22.04** (Zielplattform des Bundles) | **NOT RUN** (kein Gerät) |
 | Linux-Release mit **Controller**, **echtem Bildschirmfenster/Vollbild**, **hörbarem Ton** | **NOT RUN** (Tests liefen unter `gamescope headless` mit Tastatur; Ton nicht beurteilt) |
-| Windows: Start, Spiel, Controller, Speicherstand, Anzeige | **NOT RUN → BLOCKED** (keine Windows-Hardware; Wine nicht installiert) |
+| Windows (echtes Windows): Start, Spiel, Controller, Speicherstand, Anzeige | **NOT RUN → BLOCKED** (keine Windows-Hardware) |
+| Windows-Bundle unter **Wine** (Start, Menüs, Rennen, Pause, Beenden) | **PASS** (Rauchtest, siehe §3; kein Gate) |
 | Itch.io-Seite, `butler`-Push, Update-Hinweis | **NOT RUN** (bewusst nicht ausgelöst; WP-Regeln: keine Veröffentlichung ohne Freigabe) |
 | Fresh-Install durch einen Fremden / Fehlende Runtime / fremde Distribution | **NOT RUN** |
 
@@ -89,7 +91,7 @@ Manifest ([release.json](artifacts/alpha06/release.json)): `version 0.1.0-alpha.
 
 ## 7. Verbleibende Risiken
 
-- **Windows ist komplett ungeprüft.** Das ZIP ist gebaut und statisch plausibel; ob es startet, Vulkan/OpenGL findet, Controller, Ton und Speicherstände nutzt, ist unbekannt. Ohne Test bleibt die Plattform BLOCKED (E-5).
+- **Windows ist auf echtem Windows ungeprüft.** Das ZIP ist gebaut, statisch plausibel und läuft unter Wine (Start, Menüs, Rennen, Beenden); ob es unter Windows Vulkan/OpenGL findet, Controller, Ton und Speicherstände nutzt, ist unbekannt. Ohne Test bleibt die Plattform BLOCKED (E-5).
 - **Rechte:** B-03 (15 REVIEW-Klänge) und A6-03 (2 Konzeptbilder, KI-Vorlage ohne Lizenzaussage) verhindern die Veröffentlichung. Die Musik-/Klangherkunft KI-erzeugter Stücke ist urheberrechtlich nicht bewertet (O-12).
 - **Die Release-Leistung ist nur indirekt belegt** (Echtzeit bei 60 Hz, 0,66–0,75 Kerne im Haupt-Thread). Auf schwächerer CPU oder GPU nicht gemessen; E-6 (Schwellenwerte) bleibt offen.
 - **Ein Linux-Rechner, Fedora statt Ubuntu 22.04.** Die glibc-Obergrenze (2.34) und die mitgelieferten Ubuntu-Bibliotheken sprechen dafür, dass 22.04 reicht; getestet ist es nicht.

@@ -1,4 +1,4 @@
-# Static checks of the Windows bundle (NOT a run: no Windows hardware; Wine is not installed)
+# Static checks of the Windows bundle (taken before Wine was installed; the later Wine smoke test is in ../smoke-wine/ and is NOT Windows)
 commit dcc468cd0a378e222603061862c17a658cdfdccb
 <scratch>/fresh dir/Windows Test/RiffRacers/RiffRacers.exe: PE32+ executable for MS Windows 6.00 (GUI), x86-64, 14 sections
 <scratch>/fresh dir/Windows Test/RiffRacers/vulkan-1.dll:   PE32+ executable for MS Windows 6.00 (DLL), x86-64, 11 sections

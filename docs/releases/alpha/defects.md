@@ -106,7 +106,7 @@ Kein Spielcode-Fehler gefunden. Beide ZIPs gebaut (Commit `dcc468cd`), Linux get
 
 | ID | Schwere | Befund | Stand |
 |---|---|---|---|
-| A6-01 | P1 (= B-02) | **Windows-ZIP gebaut, nie gestartet** (keine Hardware, Wine nicht installiert); nur Statikprüfung der PE-Dateien | BLOCKED, E-5 |
+| A6-01 | P1 (= B-02) | **Windows-ZIP gebaut, auf echtem Windows nie gestartet** (keine Hardware); Statikprüfung der PE-Dateien und **Wine-11.21-Rauchtest PASS** (Start, Menüs, Rennen, Pause, Beenden mit Exitcode 0), kein Windows-Nachweis | BLOCKED, E-5 |
 | A6-02 | P1 (= B-03) | **15 REVIEW-Klänge im Bundle** (L21 ×5, L30 ×3, L36 ×6, L37 ×1); ungeklärte Rechte = Blocker; keine Datei entfernt | offen: Inhaber (A-10, A-12) |
 | A6-03 | P2 | **Zwei Konzeptbilder im Bundle** (`presentation/concept/imani_reed*.png`): Ausschnitte KI-erzeugter Referenzkunst „ohne Lizenzaussage“, ungenutzter Rückfall (`concept.lua` leer), liegen entgegen `ASSETS.md` doch im Laufzeitarchiv (Atlas `concept.atlas`, Textur `concept_art` in `shell.gui`) | offen: Rechte bestätigen oder Rückfall entfernen (berührt `shell.gui` und fünf UI-Skripte, Test `test_show_presentation.py`) |
 | A6-04 | P2 | Lizenztext der erzeugten Musik (`docs/audio-production/licenses/GENERATED_OUTPUTS.md`, von 25 Registerzeilen genannt) liegt nicht im Bundle; `THIRD_PARTY_NOTICES.txt` führt ACE-Step und Stable Audio nicht (Credits nennen „Powered by Stability AI“) | offen, mit B-03 |
