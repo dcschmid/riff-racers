@@ -16,6 +16,24 @@
    "manifest_sha256": "9729d54ae01b95fb970c8b5ac0829996756db66fc8d27bad4ea63ed1597e328d",
    "status": "pushed",
    "at": "2026-11-30T14:53:52Z"
+  },
+  {
+   "project": "brimframe/riff-racers",
+   "version": "0.1.0-alpha.1",
+   "channel": "windows",
+   "manifest_sha256": "df032464f5f86913549046b5ad5c266387c783c252bb16d330ec507d6d5b5f84",
+   "status": "pushed",
+   "note": "rehearsal waived: owner decision 2026-11-30: rehearsal on the test page not needed, release directly",
+   "at": "2026-11-30T20:47:07Z"
+  },
+  {
+   "project": "brimframe/riff-racers",
+   "version": "0.1.0-alpha.1",
+   "channel": "linux",
+   "manifest_sha256": "df032464f5f86913549046b5ad5c266387c783c252bb16d330ec507d6d5b5f84",
+   "status": "pushed",
+   "note": "rehearsal waived: owner decision 2026-11-30: rehearsal on the test page not needed, release directly",
+   "at": "2026-11-30T20:47:58Z"
   }
  ]
 }

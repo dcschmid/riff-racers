@@ -1,0 +1,13 @@
+VALIDATE: 0.1.0-alpha.1 beta, commit 1db484effe47, both bundles complete, packages match the release manifest
+REHEARSAL WAIVED by the owner: owner decision 2026-11-30: rehearsal on the test page not needed, release directly
+PUSH windows -> brimframe/riff-racers:windows (0.1.0-alpha.1)
+  butler: • Build is now processing, should be up in a bit.
+  butler: 
+  butler: Use the `butler status brimframe/riff-racers:windows` for more information.
+CONFIRMED windows: butler status shows the processed build at 0.1.0-alpha.1
+PUSH linux -> brimframe/riff-racers:linux (0.1.0-alpha.1)
+  butler: • Build is now processing, should be up in a bit.
+  butler: 
+  butler: Use the `butler status brimframe/riff-racers:linux` for more information.
+CONFIRMED linux: butler status shows the processed build at 0.1.0-alpha.1
+RELEASE COMPLETE: linux, windows
