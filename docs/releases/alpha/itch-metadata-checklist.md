@@ -24,7 +24,7 @@ Status: **hand-off, nothing prepared on itch.io.** There is **no authorised acce
 | Classification | Games | | owner |
 | Kind of project | Downloadable | | owner |
 | Release status | **In development** | the page already says so | owner |
-| Pricing | **No payments** (free) | voluntary payments only after an explicit decision; itch treats any price as a minimum and offers donations on free projects, check the setting | **owner decides** |
+| Pricing | **No payments** (free) | **decided by the owner 2026-11-30: the Alpha/demo is free; payment comes later** (for the full version, separate decision; the later paid version is a new decision and needs its own page text and terms). itch treats any price as a minimum and offers donations on free projects: leave donations off | owner confirms the setting in the dashboard |
 | Genre | Racing | existing page is already under Racing | owner |
 | Tags (up to 10) | Racing, Arcade, Music, 3D, Low-poly, Singleplayer, Local multiplayer, Indie | see §5 | owner |
 | Custom noun | *(leave empty: "game")* | | owner |
@@ -82,7 +82,7 @@ The task requires **real in-game images from ALPHA-09** and forbids concept imag
 
 ## 7. Pre-publication list (the owner checks and ticks)
 
-- [ ] **Payment setting** is "No payments", or an explicit decision for something else exists.
+- [ ] **Payment setting** is "No payments" (owner decision 2026-11-30: free now, payment later for the full version); no voluntary-payment option is switched on.
 - [ ] **Windows file** is withheld until tested, or the "not tested" sentence stays.
 - [ ] **Labels:** Alpha / In development / "unfinished" visible in the first screen of text.
 - [ ] **AI disclosure** form filled exactly as §4 and the page text matches.
