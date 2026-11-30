@@ -76,9 +76,9 @@ The honest short statement for the page is in the "How AI was used" section of t
 
 Not proposed (no basis): Multiplayer (online), Controller-exclusive; Anime and Heavy Metal only if the owner judges that visitors will find them true (the art-style document says "Anime Racing", the music of Metal World 1 is metal). itch.io prohibits unrelated tags to gain visibility.
 
-## 6. Images (blocked on ALPHA-09)
+## 6. Images (ALPHA-09 delivered them; the owner chooses)
 
-The task requires **real in-game images from ALPHA-09** and forbids concept images as gameplay. ALPHA-09 does not exist yet, so **no image is selected**. Rules for the later selection: only real captures from the Alpha build (title, track select, race, pit stop, pause, results); no concept art, no key art presented as gameplay (the career key art is an illustration and must be labelled as such if used); cover image and screenshots in the sizes itch.io shows on the edit page (check the current recommendation there). Candidate real captures that already exist (not yet curated, taken from the release candidate on 2026-11-30): `artifacts/alpha06/smoke/linux-release-1080p-flow.jpg` and `artifacts/alpha06/smoke-wine/`. The earlier Sprint 2 captures show an older UI and must not be reused without a check.
+Real Alpha captures are in [media/](media/): 39 JPEGs (`media/screenshots/`, list and alt texts in `media/shots.json`, coverage in `media/shotlist.md`), a cover crop `media/cover-630x500.jpg` and a 44.6 s teaser (not in Git, `media/teaser/README.md`). Order and cover are proposed in `itch-store-page.md`. Rules: only real Alpha captures; the career key art is an AI illustration and is **not** used; no concept art as gameplay. The pictures of four tracks and of the finish flow come from the development engine of the same content (stated in `shotlist.md`); take the settings and credits pictures again from the final build (they show the version line from A7-04).
 
 ## 7. Pre-publication list (the owner checks and ticks)
 
@@ -91,7 +91,7 @@ The task requires **real in-game images from ALPHA-09** and forbids concept imag
 - [ ] **Known issues** on the page equal `known-issues.md`.
 - [ ] **Terms** line ("all rights reserved") matches `LICENSE.txt` in the download.
 - [ ] **Tags** are all true (§5); languages: English only.
-- [ ] **Images** are real Alpha captures from ALPHA-09.
+- [x] **Images** are real Alpha captures from ALPHA-09 (delivered); [ ] the owner picks cover, order and teaser.
 - [ ] **Rights:** the remaining REVIEW sounds (10) and the two concept cut-outs are decided; no notice about Stability AI is needed any more.
 - [ ] **Controller wording** is "tested with an 8BitDo Ultimate 2C on Linux", nothing broader.
 - [ ] No claim of performance beyond `performance-report.md`.

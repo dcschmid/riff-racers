@@ -13,6 +13,13 @@
 | **Genre** | Racing |
 | **Tags** | Racing, Arcade, Music, 3D, Low-poly, Singleplayer, Local multiplayer, Indie *(each is true; see the checklist)* |
 
+## Images and video (real Alpha captures, `media/`)
+
+- **Cover:** `media/cover-630x500.jpg`, a 630×500 crop of the real Razorline Riot picture (no text added; check the size the dashboard asks for).
+- **Screenshots, in this order** (alt text and captions are in `media/shots.json`): `gameplay-razorline-riot-bridge`, `gameplay-iron-chorus-start-grid`, `gameplay-frostfire-run-ice-tunnel`, `gameplay-thunderforge-rain`, `gameplay-cathedral-circuit-moon`, `gameplay-release-driving`, `ui-pre-race-grid`, `ui-driver-select`, `ui-championship-hub`, `ui-podium`, `gameplay-riff-rewind-replay`, `ui-racing-career`. All from `media/screenshots/`.
+- **Teaser:** `build/alpha09/teaser/riff-racers-alpha-teaser.mp4` (44.6 s, with the game's sound) or the silent copy; upload it to a video host the owner chooses and add the link only after confirming it. Details: `media/teaser/README.md`.
+- No concept art, no key art and no render is presented as gameplay.
+
 ## Description (paste into the page)
 
 **Riff Racers is a fast arcade racing game built around speed, heavy music and tracks with their own personality.**

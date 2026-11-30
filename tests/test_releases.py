@@ -175,6 +175,30 @@ class Releases(unittest.TestCase):
         self.assertIn(manifest['version_full'], checklist)
         self.assertIn('Public Alpha', (root / 'itch-store-page.md').read_text())
 
+    def test_the_alpha_media_are_real_hashed_captures_with_alt_text(self):
+        """ALPHA-09: every curated picture exists, matches its recorded hash, has alt text and names the engine that took it; the drafts publish nothing."""
+        import hashlib
+        media = versioning.ROOT / 'docs/releases/alpha/media'
+        shots = json.loads((media / 'shots.json').read_text())
+        self.assertGreaterEqual(len(shots), 30)
+        names = set()
+        for item in shots:
+            path = media / 'screenshots' / (item['file'] + '.jpg')
+            self.assertTrue(path.is_file(), item['file'])
+            self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(), item['jpg_sha256'], item['file'])
+            self.assertGreater(len(item['alt']), 30, item['file'])
+            self.assertIn(item['engine'], ('release', 'dev'))
+            self.assertNotIn('concept', item['file'].lower())
+            self.assertNotIn('key-art', item['file'].lower())
+            names.add(item['file'])
+        self.assertEqual(len(names), len(shots))
+        for track in ('iron-chorus', 'razorline-riot', 'cathedral-circuit', 'thunderforge', 'frostfire-run'):
+            self.assertTrue(any(('gameplay-' + track) in n for n in names), track)
+        for draft in ('devlog-first-public-alpha.md', 'social-drafts.md'):
+            text = (media / 'drafts' / draft).read_text()
+            self.assertNotRegex(text, r'https?://(?!brimframe\.itch\.io/riff-racers)')        # no invented links
+        self.assertIn('publish: draft', (media / 'drafts/devlog-first-public-alpha.md').read_text())
+
     def test_semver_source_prerelease_rules(self):
         with tempfile.TemporaryDirectory() as directory:
             root=Path(directory);path=root/'game/core/version.lua';path.parent.mkdir(parents=True)

@@ -7,6 +7,7 @@ are documented separately. No release has been published by this preparation.
 
 ### Changed
 
+- **Alpha 09 media:** `tools/release/media_capture.py` (real screenshots and video of the game under a headless gamescope, sound through OpenAL's wave file), 39 curated in-game pictures, a cover crop and a 44.6 s teaser recipe under `docs/releases/alpha/media/`, devlog and announcement drafts; nothing was published.
 - **Alpha 08 itch.io page:** draft store text, install notes (EN public, DE internal), metadata checklist with click path, tag check and AI disclosure basis under `docs/releases/alpha/`; nothing was uploaded or published.
 - **Alpha 07 follow-up:** desktop release builds write a local `log.txt` (`write_log_file = 2`; Windows: beside `RiffRacers.exe`, rewritten each start, nothing is sent), and the version line ("Alpha v…+rc.N") now also heads the Settings and Credits screens.
 - **Audio: Stable Audio ambience beds replaced.** The five ambience loops (`ambient_arena`, `cathedral`, `forge`, `frostfire`, `scrapyard`) are now rebuilt from CC0 recordings (Freesound steam hum, OpenGameArt mechanical sounds) plus synthesized noise with the same loudness and band split; the Stability AI masters, licence text, registry rows and the "Powered by Stability AI" notice are gone (REVIEW sounds 15 → 10, ACE-Step music unchanged). The new beds have not been listened to yet.
