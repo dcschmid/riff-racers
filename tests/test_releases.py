@@ -146,6 +146,15 @@ class Releases(unittest.TestCase):
             if row['id'] != 'kenney-car-kit-processed': self.assertEqual(row['license'], 'LicenseRef-Project-Original', row['id'])
         self.assertNotIn('dedicated to CC0', (root / 'assets/licenses/ASSETS.md').read_text())
 
+    def test_feedback_file_is_shipped_and_complete(self):
+        text = (versioning.ROOT / 'FEEDBACK.txt').read_text()
+        for needle in ('https://brimframe.itch.io/riff-racers', 'Version:', 'System:', 'Hardware:', 'Input:', 'Steps:', 'Expected:', 'Actual:', 'THE GAME COLLECTS NOTHING'):
+            self.assertIn(needle, text)
+        self.assertEqual(len(re.findall(r'^  [1-5]\. ', text, re.M)), 5)        # five playtest questions
+        self.assertIn("shutil.copy2(ROOT / 'FEEDBACK.txt'", (versioning.ROOT / 'tools/release/runtime.py').read_text())
+        for name in ('known-issues.md', 'known-issues.de.md', 'feedback-template.md', 'triage-workflow.md'):
+            self.assertTrue((versioning.ROOT / 'docs/releases/alpha' / name).is_file(), name)
+
     def test_semver_source_prerelease_rules(self):
         with tempfile.TemporaryDirectory() as directory:
             root=Path(directory);path=root/'game/core/version.lua';path.parent.mkdir(parents=True)

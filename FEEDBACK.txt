@@ -1,0 +1,47 @@
+RIFF RACERS ALPHA - FEEDBACK AND BUG REPORTS
+
+Thank you for testing! This is an early build. Your report helps most when I can
+repeat what you did.
+
+WHERE TO SEND IT
+  The comments / community section of the Riff Racers page on itch.io:
+  https://brimframe.itch.io/riff-racers
+  You need no account other than your itch.io one. Please do not post private
+  data (names, addresses, e-mail addresses). None of this is required.
+
+THE GAME COLLECTS NOTHING
+  Riff Racers sends no data anywhere. Reports are only what you choose to write.
+
+BUG REPORT - copy this, fill in what you can, skip what you do not know
+  Version:        (bottom right of the title screen, e.g. "Alpha v0.1.0-alpha.1+rc.1",
+                   or the line GAME_VERSION / RC / COMMIT in build-info.txt)
+  System:         Windows 10/11 or Linux (distribution + version)
+  Hardware:       graphics card + processor + memory (if you know it)
+  Display:        resolution, window or fullscreen
+  Input:          keyboard, mouse, or controller (which one)
+  Track / mode:   Quick Race, World Championship, Career, Co-op / which track
+  Steps:          1.  2.  3.   (what you pressed or did, in order)
+  Expected:       what you thought would happen
+  Actual:         what happened instead
+  How often:      every time / sometimes / once
+  Optional:       a screenshot, a short video, or the log (see below)
+
+FIVE QUESTIONS (answer any of them, in a few words is fine)
+  1. Driving: does the kart feel good to steer, drift and boost? What feels off?
+  2. Tracks: which track did you like best / least, and why?
+  3. Opponents: do the AI drivers feel fair? Too easy, too hard, too silly?
+  4. Audio: is the music and sound too loud, too quiet, repetitive, or great?
+  5. Performance: did it run smoothly? Tell me your hardware and what stuttered.
+
+WHERE ARE LOGS AND SAVES
+  Linux:    logs  ~/.local/state/riff_racers/   (folder startup.* -> primary.log
+                  or primary.native/log.txt)
+            saves ~/.local/share/riff_racers/
+  Windows:  saves %APPDATA%\riff_racers\   (this build writes no log file on Windows;
+            a screenshot and the version are enough)
+  Logs contain your computer's hardware names (graphics card, controllers) and your
+  user name inside paths on some systems: read the file before you post it, and delete
+  what you do not want to share.
+
+If the game crashes or will not start, please say so first: that is the most
+important thing I need to know.

@@ -103,7 +103,7 @@ Gemeinsam: Fahrer-Posen und Reaktionen visuell geprüft (`REACTIONS PASS`: 2437 
 
 | Inhalt | Status | Belegstufe | Beleg / Einschränkung |
 |---|---|---|---|
-| itch.io-Seite, `butler` | NOT IMPLEMENTED | CODE | `tools/release/publish_itch.py` existiert; keine Seite, keine geprüften Credentials. Push nur nach menschlichem GO |
+| itch.io-Seite, `butler` | LIMITED | DOC + RAN | **ALPHA-07 (2026-11-30):** die Seite `https://brimframe.itch.io/riff-racers` ist öffentlich (Dev-Log mit Beiträgen, Tag „Free“, „Currently in development“, **kein Download**); ob Kommentare/Community aktiv sind, ist von außen nicht bestätigt (vor Veröffentlichung im itch-Dashboard prüfen). `tools/release/publish_itch.py` existiert; **kein `butler`-Push, keine geprüften Credentials**. Push nur nach menschlichem GO |
 | Eigener Launcher/Updater (`launcher/`, Rust + Slint, signierte Manifeste) | LIMITED | DOC | Gebaut und getestet (`tests/launcher.lua`, `docs/updater*.md`), **widerspricht** dem Alpha-Scope „kein eigener Launcher oder Update-Server“. Entscheidung D-03 (nicht in die itch-Alpha-ZIPs aufnehmen, `--with-launcher` aus) |
 | Ingame-Update-Hinweis (WP14) | NOT IMPLEMENTED | CODE | nur Launcher-seitig vorhanden, kein Defold-Lua-Check gegen itch |
 | Speicherstand-Schema 5 mit sequenziellen Migrationen, Backup, Schutz vor neueren Schemas | READY | DOC + RAN | VAL `RELEASE CONTRACT PASS`, `SETTINGS PERSISTENCE PASS` (1930 Prüfungen); `tests/` Migration, beschädigte Daten. Windows-Pfad `NOT TESTED` |
@@ -113,9 +113,9 @@ Gemeinsam: Fahrer-Posen und Reaktionen visuell geprüft (`REACTIONS PASS`: 2437 
 | Status | Anzahl Zeilen |
 |---|---:|
 | READY | 36 |
-| LIMITED | 9 |
+| LIMITED | 10 |
 | NOT TESTED | 4 |
-| NOT IMPLEMENTED | 5 |
+| NOT IMPLEMENTED | 4 |
 | DISABLED | 1 |
 | **Summe** | **55** |
 

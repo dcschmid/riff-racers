@@ -121,3 +121,15 @@ Kein Spielcode-Fehler gefunden. Beide ZIPs gebaut (Commit `dcc468cd`), Linux get
 | A6-13 | P3 | Spieltests liefen ohne Stummschaltung (Standard-Audiogerät): Ton war möglicherweise hörbar | dokumentiert (kein Schaden) |
 | A6-14 | Positiv | `gamescopectl screenshot` liefert unter `gamescope --backend headless` echte Bilder der Radeon (nicht schwarz): Lösung für die schwarzen Aufnahmen von A4-02 | nicht ausgeführt |
 | A6-15 | P2 | **CC0-Widmung eigener Werke stand in jedem Bundle** (`ASSETS.md`, Textdateien, 37 Registerzeilen); die Vollversionen sollen verkauft werden | **im Repo behoben** (alle Rechte vorbehalten, BrimFrame); im Bundle erst nach Neubau; früher veröffentlichte CC0-Kopien bleiben CC0 |
+
+## I. ALPHA-07 (Feedback, Known Issues & Triage, 2026-11-30)
+
+Kein Spielcode geändert; kein P0/P1 gefunden.
+
+| ID | Schwere | Befund | Stand |
+|---|---|---|---|
+| A7-01 | P2 (Gate, bedingt) | **Der Feedbackweg ist noch nicht bestätigt erreichbar:** die itch-Seite `https://brimframe.itch.io/riff-racers` ist öffentlich (Dev-Log, „Currently in development“, kein Download), ob Kommentare/Community aktiv sind, ist von außen nicht ablesbar | vor Veröffentlichung im itch-Dashboard prüfen und mit einem zweiten Konto testen (Inhaber) |
+| A7-02 | P3 | Die itch-Seite trägt noch keinen Alpha-Text, keinen Download und keinen Hinweis „Powered by Stability AI“ (Text-Vorschlag in [feedback-template.md](feedback-template.md)) | Inhaber, vor Veröffentlichung |
+| A7-03 | P3 | **Windows schreibt keine Logdatei** (im Wine-Lauf weder im Programmordner noch unter `%APPDATA%\riff_racers\` gefunden); Berichte von Windows-Spielern bestehen nur aus Version, Beschreibung und Bild. Eine lokale Logdatei (ohne Übertragung) wäre eine Änderung am ausgelieferten Spiel | Entscheidung des Inhabers; keine Telemetrie |
+| A7-04 | P3 | Die Version (`Alpha v…+rc.N`) steht nur auf dem Titelbild; Pause, Einstellungen und Credits zeigen sie nicht, Spieler müssen zum Titel zurück oder `build-info.txt` lesen | offen; kleine UI-Änderung möglich (nicht gemacht) |
+
