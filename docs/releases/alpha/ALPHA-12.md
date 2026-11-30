@@ -55,9 +55,10 @@ WP06 Build-Baseline: erfüllt (Bundles, Release-Manifest, `rc_manifest.py` aus A
 
 | Test | Ergebnis |
 |---|---|
-| `butler login` | **NOT RUN** (nur der Inhaber; kein Schlüssel vorhanden) |
+| `butler login` | **vom Inhaber ausgeführt (2026-11-30)**; ich sehe den Schlüssel nicht und habe ihn nicht gelesen |
+| `butler status brimframe/riff-racers` (Inhaber, eigenes Terminal, butler v15.32.0 über `~/.local/bin/butler`) | Ausgabe laut Inhaber: `No channel  found for brimframe/riff-racers`. **Teilbeleg:** butler war angemeldet und hat das Projekt aufgelöst (kein „not found“/„permission denied“), es hat noch keine Kanäle. Ein Beweis für Besitz von Konto und Slug ist das nicht, nur ein Hinweis; die Ausgabe habe ich nicht selbst gesehen |
 | Echter Push auf eine private Testseite, zwei Versionen | **NOT RUN, BLOCKED** (keine Testseite, kein Login) |
-| `butler status` pro Kanal gegen itch.io, Versionsabgleich | **NOT RUN, BLOCKED** (braucht Login); Ausgabeformat nicht belegt |
+| `butler status` pro Kanal, Versionsabgleich nach einem Push | **NOT RUN, BLOCKED** (es gibt noch keinen Kanal; das Format mit Kanälen ist nicht belegt, nur die leere Ausgabe) |
 | Installieren und Aktualisieren mit der itch-App, Start, Versionsanzeige, Linux-Ausführbarkeit | **NOT RUN, BLOCKED** |
 | Manueller Download der Testseite, `verify_download.py` | **NOT RUN, BLOCKED** (Werkzeug bereit) |
 | Delta-Größe der zweiten Version | **NOT RUN, BLOCKED** |
@@ -75,7 +76,7 @@ WP06 Build-Baseline: erfüllt (Bundles, Release-Manifest, `rc_manifest.py` aus A
 ## 7. Was der Inhaber tun muss (manuell)
 
 1. Eine **private Testseite** auf itch.io anlegen und `konto/slug` in `tools/release/itch-targets.json` (`targets.test.project`) eintragen.
-2. `butler login` selbst ausführen (Schlüssel bleibt im eigenen Profil), danach prüfen: `butler status brimframe/riff-racers` zeigt die eigene Seite.
+2. ~~`butler login` und `butler status`~~ erledigt am 2026-11-30 (siehe §5).
 3. Die Probe aus [itch-deploy-runbook.md](itch-deploy-runbook.md) §4 ausführen oder mir die Ausgaben geben, damit ich den Testbericht ergänze.
 
 ## 8. Commit-Referenz

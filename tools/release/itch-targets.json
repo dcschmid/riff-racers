@@ -1,11 +1,14 @@
 {
   "schema": 1,
   "_comment": "Allowlist of the only itch.io projects and channels the deploy script may push to. No secrets belong here: the API key stays in the owner's butler login (~/.config/itch) or in BUTLER_API_KEY and is never read, printed or stored by the script.",
-  "channels": {"windows": "windows-x86_64", "linux": "linux-x86_64"},
+  "channels": {
+    "windows": "windows-x86_64",
+    "linux": "linux-x86_64"
+  },
   "targets": {
     "public": {
       "project": "brimframe/riff-racers",
-      "confirmed": "account and slug taken from the owner's public page https://brimframe.itch.io/riff-racers (ALPHA-08); not yet confirmed by a butler login: butler status could not be run (WP12)"
+      "confirmed": "account and slug taken from the owner's public page https://brimframe.itch.io/riff-racers (ALPHA-08); after the owner's butler login on 2026-11-30 `butler status brimframe/riff-racers` answered 'No channel found' (project resolved, no channels yet): a partial confirmation, complete once the first push creates channels"
     },
     "test": {
       "project": null,
