@@ -1,0 +1,21 @@
+{
+ "schema": 1,
+ "entries": [
+  {
+   "project": "brimframe/riff-racers-upload-test",
+   "version": "0.1.0-alpha.1+rc.1",
+   "channel": "windows",
+   "manifest_sha256": "9729d54ae01b95fb970c8b5ac0829996756db66fc8d27bad4ea63ed1597e328d",
+   "status": "pushed",
+   "at": "2026-11-30T14:52:01Z"
+  },
+  {
+   "project": "brimframe/riff-racers-upload-test",
+   "version": "0.1.0-alpha.1+rc.1",
+   "channel": "linux",
+   "manifest_sha256": "9729d54ae01b95fb970c8b5ac0829996756db66fc8d27bad4ea63ed1597e328d",
+   "status": "pushed",
+   "at": "2026-11-30T14:53:52Z"
+  }
+ ]
+}

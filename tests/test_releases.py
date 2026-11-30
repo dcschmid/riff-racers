@@ -314,12 +314,12 @@ class Releases(unittest.TestCase):
             def butler(command):
                 calls.append(command)
                 if command[1] == 'push' and any(command[4].endswith(':' + ch) for ch in fail): return types.SimpleNamespace(returncode=1, stdout='', stderr='network error')
-                if command[1] == 'status': return types.SimpleNamespace(returncode=0, stdout='windows linux ' + full, stderr='')
+                if command[1] == 'status': return types.SimpleNamespace(returncode=0, stdout='\n'.join('| %s | #1 | \u2713 #2 | %s |' % (c, full) for c in ('windows', 'linux')), stderr='')
                 return types.SimpleNamespace(returncode=0, stdout='', stderr='')
             ledger, base = root / 'ledger.json', ['0.1.0-alpha.9', 'beta']
             old = rc_manifest.ROOT; rc_manifest.ROOT = root
             def go(extra, args=None, ledger_file=ledger):
-                return publish_itch.main((args or base) + extra, run=butler, root=root, config=root / 'targets.json', ledger_path=ledger_file, gate=root / 'gate.md', check_binary=False)
+                return publish_itch.main((args or base) + extra, run=butler, root=root, config=root / 'targets.json', ledger_path=ledger_file, gate=root / 'gate.md', check_binary=False, sleep=lambda s: None)
             ok = ['--approve-version', full, '--approve-commit', commit[:12], '--approve-hash-windows', hashes['windows'], '--approve-hash-linux', hashes['linux']]
             try:
                 self.assertEqual(go([]), 0); self.assertEqual(calls, [])                                   # default: local validation only, butler never called
@@ -372,6 +372,26 @@ class Releases(unittest.TestCase):
                 self.assertEqual([c[4] for c in calls if c[1] == 'push'], ['acct/page:windows', 'acct/page:linux'])
             finally:
                 rc_manifest.ROOT = old
+
+    def test_itch_status_confirmation_reads_the_real_table_and_waits_a_bounded_time(self):
+        """ALPHA-12 (found in the first real upload): butler status prints a table; a fresh build is pending until it shows a check mark."""
+        import types
+        from release import publish_itch
+        table = '+---+\n| CHANNEL |  UPLOAD   |   BUILD    |      VERSION       |\n| windows | #20964171 | \u2713 #2551294 | 0.1.0-alpha.1+rc.1 |\n'
+        self.assertTrue(publish_itch.confirmed(table, 'windows', '0.1.0-alpha.1+rc.1'))
+        self.assertFalse(publish_itch.confirmed(table, 'linux', '0.1.0-alpha.1+rc.1'))                   # other channel
+        self.assertFalse(publish_itch.confirmed(table, 'windows', '0.1.0-alpha.1+rc.2'))                 # other version
+        self.assertFalse(publish_itch.confirmed(table.replace('\u2713 ', ''), 'windows', '0.1.0-alpha.1+rc.1'))   # still processing
+        self.assertFalse(publish_itch.confirmed('No channel  found for a/b', 'windows', '0.1.0-alpha.1+rc.1'))
+        answers = iter([table.replace('\u2713 ', ''), table.replace('\u2713 ', ''), table])
+        waited = []
+        run = lambda command: types.SimpleNamespace(returncode=0, stdout=next(answers), stderr='')
+        self.assertTrue(publish_itch.wait_for_status(run, 'butler', 'a/b', 'windows', '0.1.0-alpha.1+rc.1', sleep=waited.append, tries=5, delay=7))
+        self.assertEqual(waited, [7, 7])                                                                 # waited twice, then confirmed
+        never = lambda command: types.SimpleNamespace(returncode=0, stdout='No channel  found', stderr='')
+        waited.clear()
+        self.assertFalse(publish_itch.wait_for_status(never, 'butler', 'a/b', 'windows', '0.1.0-alpha.1+rc.1', sleep=waited.append, tries=3, delay=7))
+        self.assertEqual(len(waited), 2)                                                                  # bounded: gives up after the last try
 
     def test_semver_source_prerelease_rules(self):
         with tempfile.TemporaryDirectory() as directory:

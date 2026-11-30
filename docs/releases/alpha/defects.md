@@ -199,8 +199,8 @@ Kein Upload, kein Login, kein öffentlicher Push. Status: Skript PASS, **Testsei
 
 | ID | Schwere | Befund | Stand |
 |---|---|---|---|
-| A12-01 | P1 (Gate G16, bedingt) | **Keine private Testseite und kein `butler login`:** zwei Versionen hochladen, mit der itch-App installieren und aktualisieren, manueller Download und Delta-Größe sind NOT RUN | Inhaber ([itch-deploy-runbook.md](itch-deploy-runbook.md) §1, §4) |
+| A12-01 | P1 (Gate G16, bedingt) | **Teilweise erledigt:** Testseite und Login stehen, ein echter Upload beider Kanäle ist bestätigt. **Offen (NOT RUN):** zweite Version, Installieren und Aktualisieren mit der itch-App, manueller Download, Delta-Größe | Inhaber ([itch-deploy-runbook.md](itch-deploy-runbook.md) §4) |
 | A12-02 | P2 | butler v15.32.0 ist nur durch die beim Download berechneten Hashes gepinnt; broth veröffentlicht keine Prüfsumme | dokumentiert (`butler-lock.json`) |
-| A12-03 | P2 | **Unerprobt gegen itch.io:** Format von `butler status` (das Skript sucht Kanal und Version im Text), `+rc.N` in `--userversion`, `--hidden`, Tags aus den Kanalnamen; das öffentliche Projekt `brimframe/riff-racers` ist aus der Seiten-URL abgeleitet; **Login und `butler status` (Inhaber, 2026-11-30): „No channel found“ = Projekt aufgelöst, noch keine Kanäle (Teilbeleg)** | erste Probe auf der Testseite |
+| A12-03 | P2 | **Teilweise belegt am 2026-11-30:** Statusformat (Tabelle) und `+rc.N` in `--userversion` funktionieren. **Weiter unerprobt gegen itch.io:** `--hidden`, Tags aus den Kanalnamen, Rollback-Push; das öffentliche Projekt `brimframe/riff-racers` ist aus der Seiten-URL abgeleitet; **Login und `butler status` (Inhaber, 2026-11-30): „No channel found“ = Projekt aufgelöst, noch keine Kanäle (Teilbeleg)** | erste Probe auf der Testseite |
 | A12-04 | P3 | Der alte Kandidat `dcc468cd` besteht die Prüfung für `public` nicht (`LICENSE.txt`, `FEEDBACK.txt` fehlen); gewollt, der finale Bau muss sie enthalten | finaler Bau |
-
+| A12-05 | P2 (behoben) | **Erster echter Upload:** das Skript meldete nach dem Windows-Push UNCONFIRMED, weil `butler status` direkt nach dem Push (Build noch in Verarbeitung) „No channel found“ druckte und das Tabellenformat nicht bekannt war. Der Upload war erfolgreich | behoben: Tabelle gelesen, begrenzt gewartet, Test |

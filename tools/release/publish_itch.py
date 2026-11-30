@@ -24,6 +24,7 @@ import re
 import shutil
 import subprocess
 import sys
+import time
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from release import rc_manifest
@@ -143,11 +144,28 @@ def check_butler(path, lock=LOCK):
     if sha256(Path(path)) != lock['binary_sha256']: raise Refusal('this butler is not the pinned %s (butler-lock.json); fetch_butler.py --update-lock adopts a new one on purpose' % lock['version'])
 
 
+def confirmed(output, channel, version):
+    """The row butler status prints for the channel: `| windows | #123 | ✓ #456 | 0.1.0-alpha.1+rc.1 |`. The check mark means the build is processed."""
+    for line in output.splitlines():
+        cells = [c.strip() for c in line.strip().strip('|').split('|')]
+        if len(cells) == 4 and cells[0] == channel: return cells[3] == version and cells[2].startswith('\u2713')
+    return False
+
+
+def wait_for_status(run, butler, project, channel, version, sleep=time.sleep, tries=12, delay=10):
+    """A fresh build is still processed by itch.io for a while; wait a bounded time (this is not a retry of the push), then give up as UNCONFIRMED."""
+    for attempt in range(tries):
+        result = run([butler, 'status', '--assume-yes', project])
+        if result.returncode == 0 and confirmed(result.stdout, channel, version): return True
+        if attempt + 1 < tries: sleep(delay)
+    return False
+
+
 def execute(command):
     return subprocess.run(command, text=True, capture_output=True, env=os.environ.copy())
 
 
-def main(argv=None, run=execute, root=ROOT, config=CONFIG, ledger_path=LEDGER, gate=GATE, check_binary=True):
+def main(argv=None, run=execute, root=ROOT, config=CONFIG, ledger_path=LEDGER, gate=GATE, check_binary=True, sleep=time.sleep):
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('version'); parser.add_argument('channel')
     parser.add_argument('--mode', choices=('validate', 'dry-run', 'push'), default='validate')
@@ -210,15 +228,16 @@ def main(argv=None, run=execute, root=ROOT, config=CONFIG, ledger_path=LEDGER, g
         command = [args.butler, 'push', '--assume-yes', str(folders[channel]), '%s:%s' % (project, channel), '--userversion', version] + (['--hidden'] if args.hidden else [])
         print('PUSH %s -> %s:%s (%s)' % (channel, project, channel, version), flush=True)
         result = run(command)
+        for line in (result.stdout + result.stderr).strip().splitlines()[-3:]: print('  butler:', line)       # progress and the final summary line; never credentials
         if result.returncode != 0:
             record(ledger, project, version, channel, manifest_sha, 'failed'); save_ledger(ledger_path, ledger)
             print('INCOMPLETE: the %s push failed (exit %s); the release is not complete, the other channel was not touched. Diagnose, then run the same command again.' % (channel, result.returncode), file=sys.stderr)
             return 2
         record(ledger, project, version, channel, manifest_sha, 'pushed'); save_ledger(ledger_path, ledger)
-        status = run([args.butler, 'status', '--assume-yes', project])
-        if status.returncode != 0 or channel not in status.stdout or version not in status.stdout:
-            print('UNCONFIRMED: butler status does not show %s at %s for %s; check it by hand before going on.' % (channel, version, channel), file=sys.stderr)
+        if not wait_for_status(run, args.butler, project, channel, version, sleep):
+            print('UNCONFIRMED: butler status does not show %s at %s as a processed build; check it by hand (butler status %s) before going on.' % (channel, version, project), file=sys.stderr)
             return 2
+        print('CONFIRMED %s: butler status shows the processed build at %s' % (channel, version))
     final = pushed(load_ledger(ledger_path), project, version, manifest_sha)
     complete = set(final) == set(ORDER)
     print('RELEASE %s: %s' % ('COMPLETE' if complete else 'INCOMPLETE', ', '.join(sorted(final)) or 'no channel'))

@@ -2,7 +2,7 @@
 
 Datum: 2026-11-30 · Branch `demo` · Basis `722c961f` (ALPHA-11, gepusht). **Es wurde nichts auf itch.io hochgeladen, kein Login ausgeführt, kein öffentlicher Push.**
 
-**WP-Status: Skript, Konfiguration, gepinntes butler, Runbook und Tests PASS; die Abnahme „zwei Versionen auf der privaten Testseite hochladen, mit der itch-App installieren und aktualisieren“ ist BLOCKED** (es gibt weder eine Testseite noch einen butler-Login; beides kann nur der Inhaber einrichten). Die Ablehnungsfälle sind im Test mit einem simulierten butler belegt, die Offline-Fähigkeiten mit dem echten butler.
+**WP-Status: Skript, Konfiguration, gepinntes butler, Runbook und Tests PASS; der erste echte Upload auf die private Testseite ist ausgeführt und bestätigt (beide Kanäle, `butler status` und `push-preview`). Die Abnahme „zwei Versionen hochladen, mit der itch-App installieren und aktualisieren, manueller Download, Delta-Größe“ ist nur zu einem Teil erfüllt und im Rest BLOCKED:** es gibt erst **eine** Version (der alte Kandidat), und Installation und Update über die itch-App sowie der manuelle Download kann nur der Inhaber ausführen. Die Ablehnungsfälle sind im Test mit simuliertem butler belegt, Offline-Fähigkeiten und der echte Upload mit dem echten butler. Kein öffentlicher Push.
 
 Artefakte: `tools/release/publish_itch.py` (ein gemeinsames Skript, `scripts/publish-itch.sh`) · `tools/release/itch-targets.json` (Allowlist, Konfigurationsbeispiel ohne Secrets) · `tools/release/butler-lock.json` · `tools/release/fetch_butler.py` · [itch-deploy-runbook.md](itch-deploy-runbook.md) (Release-, Teilfehler- und Rollback-Runbook) · [defects.md](defects.md) Abschnitt O.
 
@@ -59,16 +59,17 @@ WP06 Build-Baseline: erfüllt (Bundles, Release-Manifest, `rc_manifest.py` aus A
 | `butler status brimframe/riff-racers` (Inhaber, eigenes Terminal, butler v15.32.0 über `~/.local/bin/butler`) | Ausgabe laut Inhaber: `No channel  found for brimframe/riff-racers`. **Teilbeleg:** butler war angemeldet und hat das Projekt aufgelöst (kein „not found“/„permission denied“), es hat noch keine Kanäle. Ein Beweis für Besitz von Konto und Slug ist das nicht, nur ein Hinweis; die Ausgabe habe ich nicht selbst gesehen |
 | Testseite `https://brimframe.itch.io/riff-racers-upload-test` (vom Inhaber genannt, 2026-11-30), in `itch-targets.json` eingetragen; anonymer Aufruf: **HTTP 404** (die öffentliche Seite 200) | passt zu einer nicht öffentlichen Seite, **beweist sie nicht** (eine falsche URL gäbe ebenfalls 404); Draft/Restricted bestätigt der Inhaber im Dashboard |
 | `publish-itch.sh 0.1.0-alpha.1 beta --mode dry-run --target test` | **PASS**: Skript und echtes butler melden 51 und 94 Dateien, nichts gepusht |
-| Echter Push auf die private Testseite, zwei Versionen | **NOT RUN** (wartet auf die ausdrückliche Freigabe des ersten Uploads; für die zweite Version fehlt ein inhaltlich anderer Build) |
-| `butler status` pro Kanal, Versionsabgleich nach einem Push | **NOT RUN, BLOCKED** (es gibt noch keinen Kanal; das Format mit Kanälen ist nicht belegt, nur die leere Ausgabe) |
-| Installieren und Aktualisieren mit der itch-App, Start, Versionsanzeige, Linux-Ausführbarkeit | **NOT RUN, BLOCKED** |
+| **Echter Push auf die private Testseite (2026-11-30, mit ausdrücklicher Freigabe des Inhabers):** Windows dann Linux, `0.1.0-alpha.1+rc.1`, alter Kandidat `dcc468cd` mit `--allow-stale` | **PASS für eine Version.** `butler status`: `windows #20964171 ✓ Build #2551294`, `linux #20964225 ✓ Build #2551311`, beide Version `0.1.0-alpha.1+rc.1` (**itch.io nimmt `+rc.N` an**). `butler push-preview` je Kanal gegen den lokalen Ordner: **0 neu, 0 geändert, 0 gelöscht** (Windows 57, Linux 106 unveränderte Einträge inkl. Ordner). Ledger mit beiden Einträgen `pushed`. Anonymer Aufruf der Testseite danach weiter 404. Zweite Version: **NOT RUN** (kein inhaltlich anderer Build) |
+| **Befund des ersten Pushs (A12-05):** das Skript meldete nach dem Windows-Push UNCONFIRMED und hielt vor Linux an, weil `butler status` direkt nach dem Push (Build noch in Verarbeitung) „No channel found“ ausgab und mein Skript das Tabellenformat nicht kannte; der Windows-Upload war da, wie ein Wiederholungs-Push mit `--if-changed` („No changes“) und eine spätere Statusabfrage zeigten | **behoben:** das Skript liest die echte Tabelle (`CHANNEL | UPLOAD | BUILD | VERSION`, Haken = verarbeitet), wartet begrenzt (12 × 10 s, kein Wiederholen des Pushs), zeigt die letzten drei butler-Zeilen und hat dafür einen Test |
+| `butler status` pro Kanal, Versionsabgleich nach einem Push | **PASS** (Tabelle mit beiden Kanälen, Haken, Version); das Format ist jetzt belegt |
+| Installieren und Aktualisieren mit der itch-App, Start, Versionsanzeige, Linux-Ausführbarkeit | **NOT RUN, BLOCKED** (nur der Inhaber; Update braucht eine zweite, andere Version) |
 | Manueller Download der Testseite, `verify_download.py` | **NOT RUN, BLOCKED** (Werkzeug bereit) |
-| Delta-Größe der zweiten Version | **NOT RUN, BLOCKED** |
+| Delta-Größe der zweiten Version | **NOT RUN, BLOCKED** (erst eine Version hochgeladen) |
 | Öffentlicher Push | **bewusst nicht ausgeführt** (in diesem WP verboten) |
 
 ## 6. Verbleibende Risiken
 
-- **Alles, was itch.io berührt, ist unerprobt:** Anmeldung, Kanalerstellung, Tags aus den Kanalnamen, `--userversion` mit `+rc.N`, `--hidden`, Format von `butler status`. Die erste Probe auf der Testseite kann Anpassungen am Skript verlangen.
+- **Noch unerprobt gegen itch.io:** `--hidden`, Tags aus den Kanalnamen, Installieren und Aktualisieren über die itch-App, das Verhalten eines Rollback-Pushs. Belegt seit dem ersten Upload: Login, Kanalerstellung, `+rc.N` in `--userversion`, Status-Tabelle, Verarbeitungsdauer von Sekunden bis Minuten.
 - **butler ohne Herstellerprüfsumme:** gepinnt wird, was beim ersten Download ankam; eine Kompromittierung vor dem Download wäre nicht bemerkt worden.
 - **Das öffentliche Projekt `brimframe/riff-racers` ist nur aus der Seiten-URL abgeleitet**; Konto und Slug sind erst nach dem Login mit `butler status` bestätigt.
 - **Der alte Kandidat `dcc468cd` besteht die Prüfung für `public` nicht** (es fehlen `LICENSE.txt`, `FEEDBACK.txt`); das ist gewollt.
@@ -79,7 +80,7 @@ WP06 Build-Baseline: erfüllt (Bundles, Release-Manifest, `rc_manifest.py` aus A
 
 1. ~~Private Testseite anlegen und eintragen~~ erledigt am 2026-11-30 (`brimframe/riff-racers-upload-test`); Draft/Restricted im Dashboard bestätigen.
 2. ~~`butler login` und `butler status`~~ erledigt am 2026-11-30 (siehe §5).
-3. Die Probe aus [itch-deploy-runbook.md](itch-deploy-runbook.md) §4 ausführen oder mir die Ausgaben geben, damit ich den Testbericht ergänze.
+3. Die Testseite mit der **itch-App** installieren (Seite als Besitzer öffnen, Download-Link), Start und Versionszeile prüfen, den Download auch manuell laden und mit `verify_download.py` prüfen; für das Update eine zweite, inhaltlich andere Version hochladen (der finale Bau) und sie über die App aktualisieren. Ergebnisse mir geben, dann ergänze ich §5.
 
 ## 8. Commit-Referenz
 
