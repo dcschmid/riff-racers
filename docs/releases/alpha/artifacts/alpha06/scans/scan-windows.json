@@ -1,0 +1,55 @@
+{
+ "game.arcd": {
+  "email": [
+   "-C@-CA-CB.CD.CE",
+   "ABAiA@AiAfACAEAlACAlAjAHALAqAHAqAmAIAMAsAIAsApANAQAwANAwAtATA.AVATAVAxAvAUAYAZA",
+   "E-E1E@E.EAE",
+   "FAF2F@FFF.FEFIF",
+   "I6I-I1I@I.IAI",
+   "K-K1K@K.KAK"
+  ]
+ },
+ "RiffRacers.exe": {
+  "email": [
+   "bugs@continuousphysics.com"
+  ],
+  "private key": [
+   "-----BEGIN EC PRIVATE KEY-----",
+   "-----BEGIN ENCRYPTED PRIVATE KEY-----",
+   "-----BEGIN PRIVATE KEY-----",
+   "-----BEGIN RSA PRIVATE KEY-----"
+  ]
+ },
+ "third_party/VulkanRT-License.txt": {
+  "email": [
+   "joseph.werle@gmail.com"
+  ]
+ },
+ "licenses/audio/PROJECT-MUSIC.txt": {
+  "owner name": [
+   "Daniel Schmid"
+  ]
+ },
+ "licenses/audio/AUDIO_ASSETS.md": {
+  "owner name": [
+   "Daniel Schmid"
+  ]
+ },
+ "licenses/assets/registry.json": {
+  "owner name": [
+   "Daniel Schmid",
+   "dcschmid"
+  ]
+ },
+ "licenses/assets/defold/NOTICE-xxtea.txt": {
+  "email": [
+   "mabingyao@gmail.com"
+  ]
+ },
+ "licenses/assets/defold/NOTICE-luacjson.txt": {
+  "email": [
+   "mark@kyne.com.au"
+  ]
+ }
+}
+files with hits: 8

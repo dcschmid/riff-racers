@@ -92,8 +92,8 @@ Gemeinsam: Fahrer-Posen und Reaktionen visuell geprüft (`REACTIONS PASS`: 2437 
 | Plattform | Status | Belegstufe | Beleg / Einschränkung |
 |---|---|---|---|
 | Linux x86_64 (Entwicklungslauf, Debug-Engine) | READY | DOC + RAN | siehe oben; Radeon 890M, Vulkan. **ALPHA-05:** 1080p/HIGH 81–93 fps (1 %-Low 40–47), 720p/LOW 108–133 fps (1 %-Low 50–59), AUTO 94–103 fps; 32-min-Dauerprobe 0 Abstürze ([performance-report.md](performance-report.md)); CPU auf 2,0 GHz begrenzt, Release-Engine im Rennen NOT RUN |
-| Linux x86_64 (Release-ZIP des Kandidaten) | NOT TESTED | — | Das vorhandene `dist/{beta,stable}/0.1.0` entstand aus `7b67993` (2026-11-12), **nicht** aus der Baseline; ältester getesteter ZIP-Lauf `a8e24f4` (2026-10-04, `platform-test-matrix.md`). Neubau in ALPHA-06 |
-| Windows x86_64 (Release-ZIP) | NOT TESTED | — | `RiffRacers-Demo-v0.1.0-beta-Windows-x86_64.zip` wurde gebaut, **nie auf Windows gestartet**; Wine ist kein Gate (`release-checklist.md`). Braucht reale Windows-Hardware (G07)  · ALPHA-05: keine Leistungsmessung möglich (**Blocker für diese Plattform**) |
+| Linux x86_64 (Release-ZIP des Kandidaten) | LIMITED | DOC + RAN | **ALPHA-06:** `RiffRacers-Alpha-v0.1.0-alpha.1-beta-Linux-x86_64.zip` aus `dcc468cd` (`0.1.0-alpha.1+rc.1`, 148 098 489 Bytes, SHA-256 `49e35056…`), Prüfsumme und Inventar OK; entpackt in Pfaden mit Leerzeichen und auf schreibgeschütztem Ordner gestartet; Release-Engine, Rennen mit echten Tasten, Pause, sauberes Beenden (Exitcode 0), Echtzeit bei 60 Hz. **Nicht:** Ubuntu 22.04, ein Rennen bis ins Ziel, Bildzeiten, Controller, Vollbild/echter Desktop, Ton beurteilt; Rechte-Blocker B-03/A6-03 ([ALPHA-06.md](ALPHA-06.md)) |
+| Windows x86_64 (Release-ZIP) | NOT TESTED | — | `RiffRacers-Alpha-v0.1.0-alpha.1-beta-Windows-x86_64.zip` aus `dcc468cd` gebaut (141 765 453 Bytes, SHA-256 `3196a389…`), Prüfsumme/Inventar OK, Statikprüfung der PE-Dateien; **nie auf Windows gestartet** (keine Hardware, Wine nicht installiert; E-5) → **BLOCKED**, G07 offen |
 | Linux-Distributionen / GPUs außer Radeon 890M | NOT TESTED | — | `platform-test-matrix.md`: „Ubuntu 22.04 baseline hardware UNTESTED“. ALPHA-05: schwächere iGPU, NVIDIA, Intel, 4-Kern-CPU, 8 GiB RAM nicht gemessen; keine iGPU-Aussage außer „gemessen auf Radeon 890M“ |
 | NVIDIA-Treiber | NOT TESTED | — | Maschinenzustand: Treiber-Hänger 2026-11-22, Radeon-only-Loader (Sprint 3 AP-23) |
 | HTML5 | DISABLED (außerhalb des Alpha-Umfangs) | CODE | Build-Skript unterstützt `html5`; Alpha-README schließt es aus. Kein Artefakt in der Alpha |
@@ -113,10 +113,10 @@ Gemeinsam: Fahrer-Posen und Reaktionen visuell geprüft (`REACTIONS PASS`: 2437 
 | Status | Anzahl Zeilen |
 |---|---:|
 | READY | 36 |
-| LIMITED | 8 |
-| NOT TESTED | 5 |
+| LIMITED | 9 |
+| NOT TESTED | 4 |
 | NOT IMPLEMENTED | 5 |
 | DISABLED | 1 |
 | **Summe** | **55** |
 
-(Gezählt per Skript über alle Statuszellen der Abschnitte 1–7; die zwölf Fahrer sind einzeln gezählt. Bei jeder Änderung der Matrix neu auszählen.) Die 36 `READY`-Zeilen bedeuten **nicht** „release-fertig“: sie sind die Bestandsaufnahme nach Aktenlage; ALPHA-02 bis -05 prüfen sie auf dem Kandidaten erneut, Windows und Controller-Hardware fehlen gänzlich.
+(Gezählt per Skript über alle Statuszellen der Abschnitte 1–7; die zwölf Fahrer sind einzeln gezählt. Bei jeder Änderung der Matrix neu auszählen.) Die 36 `READY`-Zeilen bedeuten **nicht** „release-fertig“: sie sind die Bestandsaufnahme nach Aktenlage; ALPHA-02 bis -06 prüfen sie auf dem Kandidaten erneut, Windows und Controller-Hardware fehlen gänzlich.

@@ -1,0 +1,47 @@
+COMMAND: ["java", "-jar", "<repo>/.cache/defold/bob.jar", "--platform", "x86_64-linux", "--variant", "release", "--archive", "--binary-output", "<repo>/build/releases/beta-0.1.0-alpha.1/linux/engine", "--settings", "<repo>/build/version.settings", "--settings", "<repo>/build/releases/beta-0.1.0-alpha.1/linux/release.settings", "--output", "build/releases/beta-0.1.0-alpha.1/linux/data", "--build-report-json", "<repo>/dist/beta/0.1.0-alpha.1/reports/linux-bob.json", "--build-report-html", "<repo>/dist/beta/0.1.0-alpha.1/reports/linux-bob.html", "--bundle-output", "<repo>/dist/beta/0.1.0-alpha.1/.bob-linux", "resolve", "build", "bundle"]
+  0% Downloading 0 archives
+ 25% Downloading 0 archives
+INFO:TEXC: Selected AVX-512 (F+BW)
+ 25% Working
+ 25% Reading classes
+2026-11-30 08:34:54 INFO     
+ 44% Reading classes
+ 63% Reading classes
+ 69% Reading classes
+ 69% Building engine
+ 69% Reading tasks
+Nov. 30, 2026 8:35:00 AM com.defold.extender.client.ExtenderClient log
+INFORMATION: Sending async build request to https://build.defold.com/build_async/x86_64-linux/ee283d4dad9fa451dd6399d83602e1dc25133681
+Nov. 30, 2026 8:35:00 AM com.defold.extender.client.ExtenderClient log
+INFORMATION: Async build request was accepted as job job16107156016310004271 (traceId: 6b0d2724c504c3224966f0ee630a575d)
+ 71% Reading tasks
+ 71% Building
+2026-11-30 08:35:04 INFO    Creating task builder with a fixed thread pool executor using 22 threads 
+2026-11-30 08:35:04 INFO    Build tasks 
+Nov. 30, 2026 8:35:05 AM com.defold.extender.client.ExtenderClient log
+INFORMATION: Waiting for job job16107156016310004271 to finish
+Nov. 30, 2026 8:35:10 AM com.defold.extender.client.ExtenderClient log
+INFORMATION: Checking job result for job job16107156016310004271
+Nov. 30, 2026 8:35:11 AM com.defold.extender.client.ExtenderClient log
+INFORMATION: Job job16107156016310004271 completed successfully. Writing result to /tmp/defold-bob-invoke-15353220929855575401/build_ee283d4dad9fa451dd6399d83602e1dc2513368111037402983017003480.zip
+ 79% Building
+2026-11-30 08:35:11 INFO    Engine build took 13,748000 s 
+2026-11-30 08:35:18 INFO    Generating the resource graph 
+2026-11-30 08:35:23 INFO    Generating the resource graph took 4,330000 s 
+2026-11-30 08:35:23 INFO    Creation of the excluded resources list. 
+2026-11-30 08:35:23 INFO    Creation of the excluded resources list took 0,000000 s 
+2026-11-30 08:35:23 INFO    GameProjectBuilder.createArchive 
+2026-11-30 08:35:23 INFO    Creating archive entries with a fixed thread pool executor using 22 threads 
+2026-11-30 08:35:27 INFO    GameProjectBuilder.createArchive took 4,451000 
+2026-11-30 08:35:27 INFO    buildManifestData begin 
+2026-11-30 08:35:27 INFO    ManifestBuilder.buildManifestData took 0,028000 
+2026-11-30 08:35:27 INFO    buildManifestData begin 
+2026-11-30 08:35:27 INFO    ManifestBuilder.buildManifestData took 0,023000 
+2026-11-30 08:35:27 INFO    Writing the resource graph to json 
+2026-11-30 08:35:27 INFO    Writing the resource graph to json took 0,031000 s 
+2026-11-30 08:35:27 INFO    Build tasks took 22,934000 s 
+ 79% Generating report
+ 81% Generating report
+ 81% Bundling
+100% Bundling
+Time profiler report creation took 0,10 seconds

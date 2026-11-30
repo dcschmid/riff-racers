@@ -1,0 +1,45 @@
+# Static checks of the Windows bundle (NOT a run: no Windows hardware; Wine is not installed)
+commit dcc468cd0a378e222603061862c17a658cdfdccb
+<scratch>/fresh dir/Windows Test/RiffRacers/RiffRacers.exe: PE32+ executable for MS Windows 6.00 (GUI), x86-64, 14 sections
+<scratch>/fresh dir/Windows Test/RiffRacers/vulkan-1.dll:   PE32+ executable for MS Windows 6.00 (DLL), x86-64, 11 sections
+
+Magic			020b	(PE32+)
+MajorSubsystemVersion	6
+MinorSubsystemVersion	0
+Subsystem		00000002	(Windows GUI)
+	DLL Name: ole32.dll
+	DLL Name: OPENGL32.dll
+	DLL Name: vulkan-1.dll
+	DLL Name: dbghelp.dll
+	DLL Name: SHELL32.dll
+	DLL Name: WINMM.dll
+	DLL Name: USER32.dll
+	DLL Name: WS2_32.dll
+	DLL Name: IPHLPAPI.DLL
+	DLL Name: PSAPI.DLL
+	DLL Name: GDI32.dll
+	DLL Name: bcrypt.dll
+	DLL Name: KERNEL32.dll
+
+vulkan-1.dll sha256: cd862090370454630b31b174e3d4eb474fda38ea034998d1fe1767b0c99a8696
+RiffRacers.exe sha256: 8dcb05d1737cc5e42334222db9277ac66780da92bbb1fd2aae25108acab7db66
+
+README.txt:
+Riff Racers Alpha v0.1.0-alpha.1+rc.1 (early test build)
+Launch RiffRacers.exe. This Windows build has not been tested on real Windows hardware yet.
+Player saves/settings are outside the application files; never delete them when replacing this folder.
+See build-info.txt for bug report information and licenses/ for asset attribution.
+
+build-info.txt:
+Riff Racers Alpha
+GAME_VERSION=0.1.0-alpha.1
+RC=1
+SAVE_VERSION=5
+BUILD_CHANNEL=beta
+PLATFORM=windows
+DISTRIBUTION=itch
+ARCHITECTURE=x86_64
+BUILD_ID=0.1.0-alpha.1-beta-dcc468c-a5fcc335a19f
+COMMIT=dcc468cd0a378e222603061862c17a658cdfdccb
+DIRTY=false
+SOURCE_FINGERPRINT=a5fcc335a19f8b0499abac9f8202a128fb55b9b50aab46e28aa568211651495d

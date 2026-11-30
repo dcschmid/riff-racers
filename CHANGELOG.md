@@ -8,6 +8,7 @@ are documented separately. No release has been published by this preparation.
 ### Changed
 
 - **Alpha 06: public wordmark "Alpha", version `0.1.0-alpha.1`, release-candidate identity** ([docs/releases/alpha/ALPHA-06.md](docs/releases/alpha/ALPHA-06.md)): `game/core/version.lua` is now `0.1.0-alpha.1`; the title label reads `Alpha v<version>` (was `Demo v<version>`, channel suffix dropped); release ZIPs are named `RiffRacers-Alpha-v<version>[-<channel>]-<Platform>.zip` and the manifest `edition` is `alpha`; `./scripts/build-release.sh <version> <channel> [platform] --rc N` records the candidate number as SemVer build metadata (`+rc.N`) in the manifest (`rc`, `version_full`), `build-info.txt`, the RIFF_BUILD log line and the title label. The manifest schema accepts both the `Demo` and the `Alpha` prefix; the standalone launcher still reads the `RiffRacers-Demo-v` prefix and is not part of the alpha ZIPs.
+  Also: nine registry rows for shipped project assets that were documented but unregistered (A4-05 weather meshes among them) and the new `tools/release/license_audit.py` (bundle content against the registry and the distribution duties). Alpha release evidence: [docs/releases/alpha/ALPHA-06.md](docs/releases/alpha/ALPHA-06.md).
 
 ### Fixed
 

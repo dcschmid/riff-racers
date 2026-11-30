@@ -1,0 +1,563 @@
+{
+  "files": [
+    {
+      "executable": false,
+      "path": "README.txt",
+      "sha256": "33b68ec2274ec76268fa71abf0bd411afd3b5949f1a35a9555466080b766b429",
+      "size": 334
+    },
+    {
+      "executable": true,
+      "path": "RIFFRACERS.opengl.x86_64",
+      "sha256": "8278c46c64f31500cf42790933039d21e9646aafc32df367ec08ebebb8d5525a",
+      "size": 5901256
+    },
+    {
+      "executable": true,
+      "path": "RIFFRACERS.x86_64",
+      "sha256": "19b480795eaba8043fddccf78833e959c8a4157c9a5abf0a747c6de90138610a",
+      "size": 6048368
+    },
+    {
+      "executable": false,
+      "path": "THIRD_PARTY_NOTICES.txt",
+      "sha256": "beffba64765be0864fd1c150ccc151ee125e16167b70c7a9376ad237002ab98f",
+      "size": 3970
+    },
+    {
+      "executable": false,
+      "path": "build-info.txt",
+      "sha256": "d59f37d9e7b8824595e990132c7ecedb1dd095f28cfd9498e7274ab84732dc7a",
+      "size": 330
+    },
+    {
+      "executable": false,
+      "path": "game.arcd",
+      "sha256": "4992ddfe39d2a6883721c87adb7e62f3fcdb78a821c0f0240050434f7171aae2",
+      "size": 192623072
+    },
+    {
+      "executable": false,
+      "path": "game.arci",
+      "sha256": "d46ad9975dddf9c81ce6e213eb9ccfa5024aa19c645a33d15d98fe8af2770192",
+      "size": 942288
+    },
+    {
+      "executable": false,
+      "path": "game.dmanifest",
+      "sha256": "9a1572dbb821c9b4b6ee3f9b720b594ca6e2db66c15d8bc4adac31c51b339bfb",
+      "size": 554348
+    },
+    {
+      "executable": false,
+      "path": "game.projectc",
+      "sha256": "9ecf7fca48eb39748e0111814ad1e4a7249a6659e2d9efc3e0e02e088a4f1513",
+      "size": 6638
+    },
+    {
+      "executable": false,
+      "path": "lib/libGLU.so.1",
+      "sha256": "e283fb89621e48b40e435ecea59cec40f646b5e0c15ba9e85b4df2d131cea924",
+      "size": 346848
+    },
+    {
+      "executable": false,
+      "path": "lib/libGLU.so.1.3.1",
+      "sha256": "e283fb89621e48b40e435ecea59cec40f646b5e0c15ba9e85b4df2d131cea924",
+      "size": 346848
+    },
+    {
+      "executable": false,
+      "path": "lib/libOpenGL.so.0",
+      "sha256": "35ea98e979c5bcadf06a79b8ca5a767a197c77bc77428a9a8a16b95bf78e99e9",
+      "size": 174408
+    },
+    {
+      "executable": false,
+      "path": "lib/libOpenGL.so.0.0.0",
+      "sha256": "35ea98e979c5bcadf06a79b8ca5a767a197c77bc77428a9a8a16b95bf78e99e9",
+      "size": 174408
+    },
+    {
+      "executable": false,
+      "path": "lib/libbsd.so.0",
+      "sha256": "e4ad21c203d8e8b9b7f49071311339af6b438026e1ad236403e3b379b022f23d",
+      "size": 89096
+    },
+    {
+      "executable": false,
+      "path": "lib/libbsd.so.0.11.5",
+      "sha256": "e4ad21c203d8e8b9b7f49071311339af6b438026e1ad236403e3b379b022f23d",
+      "size": 89096
+    },
+    {
+      "executable": false,
+      "path": "lib/libmd.so.0",
+      "sha256": "bb376813876bb214535bbbdac70f2c0c4b00baecb81557dab78a79518248df06",
+      "size": 47472
+    },
+    {
+      "executable": false,
+      "path": "lib/libmd.so.0.0.5",
+      "sha256": "bb376813876bb214535bbbdac70f2c0c4b00baecb81557dab78a79518248df06",
+      "size": 47472
+    },
+    {
+      "executable": false,
+      "path": "lib/libopenal.so.1",
+      "sha256": "94acbed36cefff5f2d91b29f746cc220765f416fe142777cb39d63bdea7844fa",
+      "size": 925264
+    },
+    {
+      "executable": false,
+      "path": "lib/libopenal.so.1.19.1",
+      "sha256": "94acbed36cefff5f2d91b29f746cc220765f416fe142777cb39d63bdea7844fa",
+      "size": 925264
+    },
+    {
+      "executable": false,
+      "path": "lib/libsndio.so.7",
+      "sha256": "fb30b6b8267c715d20c42dc51e6494decf55f4ae8796a1b88797b38de88b0475",
+      "size": 68064
+    },
+    {
+      "executable": false,
+      "path": "lib/libsndio.so.7.0",
+      "sha256": "fb30b6b8267c715d20c42dc51e6494decf55f4ae8796a1b88797b38de88b0475",
+      "size": 68064
+    },
+    {
+      "executable": false,
+      "path": "lib/libsndio.so.7.1",
+      "sha256": "fb30b6b8267c715d20c42dc51e6494decf55f4ae8796a1b88797b38de88b0475",
+      "size": 68064
+    },
+    {
+      "executable": false,
+      "path": "licenses/Defold-LICENSE.txt",
+      "sha256": "be6e9921ba01445d200ba3dc09b5cab149a58d57a76ca98376b52af87d817a7a",
+      "size": 9977
+    },
+    {
+      "executable": false,
+      "path": "licenses/assets/ASSETS.md",
+      "sha256": "c780e462b2f656828965b37d16c3c66eda7b6381bc4d380c37022894b9c6254b",
+      "size": 25322
+    },
+    {
+      "executable": false,
+      "path": "licenses/assets/CHAMPIONSHIP-SHOW.txt",
+      "sha256": "af63cc6f40a0582a4bdbd160edb3388c3139c8e9316699549167a74c3bead1f7",
+      "size": 359
+    },
+    {
+      "executable": false,
+      "path": "licenses/assets/PIT-SERVICE.txt",
+      "sha256": "13deea6f78c7026ec734ac593782377194ff91c0fde479764d9c40c48efad6c4",
+      "size": 925
+    },
+    {
+      "executable": false,
+      "path": "licenses/assets/RIFF-LOGO.txt",
+      "sha256": "8055ff3675158f9d11383a1b0a8d4bf40939a71eee6c6a1ee309b5f94826fa7e",
+      "size": 634
+    },
+    {
+      "executable": false,
+      "path": "licenses/assets/defold/Apache-2.0.txt",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "size": 11358
+    },
+    {
+      "executable": false,
+      "path": "licenses/assets/defold/LGPL-2.0.txt",
+      "sha256": "cc535c21133c895b56b374c8a1dc1eb948d99003ed2b47372069456b62f42b24",
+      "size": 25270
+    },
+    {
+      "executable": false,
+      "path": "licenses/assets/defold/NOTICE-basisuniversal.txt",
+      "sha256": "7be681addefacefd579c85c0bfff6058d86f7e8bb19e2f7b3734b6682a841d4c",
+      "size": 1555
+    },
+    {
+      "executable": false,
+      "path": "licenses/assets/defold/NOTICE-cgltf.txt",
+      "sha256": "c313f60fa333ed83867e526bffae23c27ce395216b733887eb1ab331a723978c",
+      "size": 1065
+    },
+    {
+      "executable": false,
+      "path": "licenses/assets/defold/NOTICE-lua.txt",
+      "sha256": "6d3065398626fa5de740c40badce5f56e65425384e6cf1a1cecf58eaa8488c47",
+      "size": 1079
+    },
+    {
+      "executable": false,
+      "path": "licenses/assets/defold/NOTICE-luacjson.txt",
+      "sha256": "9576e82ef5013fbe80b3bd446a7d9ddd47328baa2186c31d3d885e2a9a8cd31e",
+      "size": 1081
+    },
+    {
+      "executable": false,
+      "path": "licenses/assets/defold/NOTICE-luajit.txt",
+      "sha256": "366a6fd694137d3b5c57a07b1830a50dfc66df141784f2b0905a7c623533f9e2",
+      "size": 1071
+    },
+    {
+      "executable": false,
+      "path": "licenses/assets/defold/NOTICE-luasocket.txt",
+      "sha256": "fe952f9407748e639b769807cc828104177de7379baea4f08c3a59bc61761f25",
+      "size": 1067
+    },
+    {
+      "executable": false,
+      "path": "licenses/assets/defold/NOTICE-lz4.txt",
+      "sha256": "8b58c446121a109ccf32edc094bba3010a3d85e4ee3702950db55e4d3e87736c",
+      "size": 1311
+    },
+    {
+      "executable": false,
+      "path": "licenses/assets/defold/NOTICE-mbedtls.txt",
+      "sha256": "8ffcb1f0c292095098b68ed5484752856134b088b2787aea79de81e01945fd77",
+      "size": 545
+    },
+    {
+      "executable": false,
+      "path": "licenses/assets/defold/NOTICE-miniz.txt",
+      "sha256": "f072a10288fe0ed2d6ae3b9bc8f674846735e5d22cf7f9f60a618fbc670de714",
+      "size": 4051
+    },
+    {
+      "executable": false,
+      "path": "licenses/assets/defold/NOTICE-openal.txt",
+      "sha256": "6025452a7df4c10405f184a79d29896d7c16c1fc256a5c722e2822bdffc1cdc0",
+      "size": 839
+    },
+    {
+      "executable": false,
+      "path": "licenses/assets/defold/NOTICE-remotery.txt",
+      "sha256": "a51fb1173ebdad4c4a09c904d69072b3317aca14ee7d8f860f97ceed8777bf85",
+      "size": 555
+    },
+    {
+      "executable": false,
+      "path": "licenses/assets/defold/NOTICE-samplerateconverter.txt",
+      "sha256": "ea044f1ec828fe499406d5f720eb714e4c34d43bbf30ab1b8de3aca8c155054c",
+      "size": 1601
+    },
+    {
+      "executable": false,
+      "path": "licenses/assets/defold/NOTICE-tremolo.txt",
+      "sha256": "d11f2f6a162321afd39a6106bef7c1af23a8211872d103d0df5435e46a01087a",
+      "size": 1597
+    },
+    {
+      "executable": false,
+      "path": "licenses/assets/defold/NOTICE-vecmath.txt",
+      "sha256": "a58fe0ec17f6b74320503469c89cd9553107d7edb283200d1654c5c4f4d1eb0f",
+      "size": 1551
+    },
+    {
+      "executable": false,
+      "path": "licenses/assets/defold/NOTICE-vpx-vp8.txt",
+      "sha256": "a8869268251f1ba93510f4471c3e76c6117db7bfdf170f9622be849caed20dc2",
+      "size": 1500
+    },
+    {
+      "executable": false,
+      "path": "licenses/assets/defold/NOTICE-xhr2.txt",
+      "sha256": "a36ce60b17463982dc6165c72029d4b169b80ca29b8a0e8d4282e1a7fefb6f87",
+      "size": 1069
+    },
+    {
+      "executable": false,
+      "path": "licenses/assets/defold/NOTICE-xxtea.txt",
+      "sha256": "7af223ca401d9fb9dd805de96905b580efa8d0be956fd8facc8ecc83d36ce2b8",
+      "size": 1091
+    },
+    {
+      "executable": false,
+      "path": "licenses/assets/defold/NOTICE-zip.txt",
+      "sha256": "6c1643ab0353b42030e903654fdb3845570b741da5ffafcaf9d305e8ec79a4a0",
+      "size": 1064
+    },
+    {
+      "executable": false,
+      "path": "licenses/assets/defold/NOTICE.txt",
+      "sha256": "00d339548f1947fb363a6e4ad2756a6ce4b72e5e8723b3afc823f22a7c1502e2",
+      "size": 572
+    },
+    {
+      "executable": false,
+      "path": "licenses/assets/defold/sources.json",
+      "sha256": "b4489e853ad0eae0dc41bdf79abfea6fca8a533698d6302eb035cc4826a2e471",
+      "size": 5956
+    },
+    {
+      "executable": false,
+      "path": "licenses/assets/kenney-car-kit.txt",
+      "sha256": "c33b7f6453d134deae7b1b8493717d9ccfa754c25ab97f6de89b88f8fda19b00",
+      "size": 696
+    },
+    {
+      "executable": false,
+      "path": "licenses/assets/lato-ofl-1.1.txt",
+      "sha256": "3383a273b57237e42439d512b313c1c0b92b6f1ec05cb057565551fc5b748902",
+      "size": 4262
+    },
+    {
+      "executable": false,
+      "path": "licenses/assets/registry.json",
+      "sha256": "56c5fba1ce9a922c06b4f9d5ccdc53e38d78a6612a23e027e3b64f9948c51c82",
+      "size": 114151
+    },
+    {
+      "executable": false,
+      "path": "licenses/assets/runtime/GPL-2.0.txt",
+      "sha256": "edaef632cbb643e4e7a221717a6c441a4c1a7c918e6e4d56debc3d8739b233f6",
+      "size": 17984
+    },
+    {
+      "executable": false,
+      "path": "licenses/assets/runtime/GPL-3.0.txt",
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+      "size": 35149
+    },
+    {
+      "executable": false,
+      "path": "licenses/assets/runtime/LGPL-2.1.txt",
+      "sha256": "20e50fe7aae3e56378ebf0417d9de904f55a0e61e4df315333e632a4d3555d95",
+      "size": 26419
+    },
+    {
+      "executable": false,
+      "path": "licenses/assets/runtime/sources.json",
+      "sha256": "fa374bc19fb5094efcfabaabafdc307e32fb87a8e40e07fa56f43b2980cba206",
+      "size": 796
+    },
+    {
+      "executable": false,
+      "path": "licenses/audio/AUDIO_ASSETS.md",
+      "sha256": "2de311c1cb86462262c837868abb5a9baa9cde20f0a713bb02072a6739559377",
+      "size": 33777
+    },
+    {
+      "executable": false,
+      "path": "licenses/audio/CC0-1.0.txt",
+      "sha256": "191b6c6bf9e08c758955611445ff855a234787620a1528d1cd466f87afcd6c3f",
+      "size": 331
+    },
+    {
+      "executable": false,
+      "path": "licenses/audio/PROJECT-MUSIC.txt",
+      "sha256": "1d199a0e3e9b58c47c6d93320ead2929ab6faded11447aef58cff629776ee437",
+      "size": 662
+    },
+    {
+      "executable": false,
+      "path": "licenses/audio/kenney-impact.txt",
+      "sha256": "b49aa9c56b04528b95913de13e506a0f7c5e807b9925db9bfef86af1f91120db",
+      "size": 608
+    },
+    {
+      "executable": false,
+      "path": "licenses/audio/kenney-ui.txt",
+      "sha256": "4f88ab3c885c87874834441a0d009cea8942f57461d7b870be65cf4e31362073",
+      "size": 479
+    },
+    {
+      "executable": true,
+      "path": "riff-racers",
+      "sha256": "cb23d12d9eebcd18c1e3598de653104a4d51792a122c6aebff5e0fd83fae70a4",
+      "size": 5075
+    },
+    {
+      "executable": false,
+      "path": "share/openal/hrtf/default-44100.mhr",
+      "sha256": "2f4fac6d172a3cb68ebb63f325caa3b193df3c5330cbf10998a1cd70842621b2",
+      "size": 80354
+    },
+    {
+      "executable": false,
+      "path": "share/openal/hrtf/default-48000.mhr",
+      "sha256": "3dcc7b744a666cfd72212d490eb377121b3a69b071bd19fe7f5ddb14786f40c9",
+      "size": 80354
+    },
+    {
+      "executable": false,
+      "path": "third_party/README.txt",
+      "sha256": "26dc86ea7e093383abdb87499a7699562ac9a0d49f98b07388ad21f2d4933d5a",
+      "size": 362
+    },
+    {
+      "executable": false,
+      "path": "third_party/notices/libbsd0.txt",
+      "sha256": "3761714adb9c45fa588b77b372d6e75dcc9e6822cc2d6baa712007241aec714e",
+      "size": 25649
+    },
+    {
+      "executable": false,
+      "path": "third_party/notices/libglu1-mesa.txt",
+      "sha256": "7802232600641c113e2948fbc2feae6de45f26af59a43c28836e0ef846f8dd94",
+      "size": 4055
+    },
+    {
+      "executable": false,
+      "path": "third_party/notices/libmd0.txt",
+      "sha256": "4365ef6255ad553fce69dd4bc0e093472c5d0e41b8ea493a545cc926ce171aa6",
+      "size": 8018
+    },
+    {
+      "executable": false,
+      "path": "third_party/notices/libopenal-data.txt",
+      "sha256": "81c92487aa9b0bac345dd91e2c2d399bf969cf93a7618c6402e5af7d988ca28f",
+      "size": 7589
+    },
+    {
+      "executable": false,
+      "path": "third_party/notices/libopenal1.txt",
+      "sha256": "81c92487aa9b0bac345dd91e2c2d399bf969cf93a7618c6402e5af7d988ca28f",
+      "size": 7589
+    },
+    {
+      "executable": false,
+      "path": "third_party/notices/libopengl0.txt",
+      "sha256": "cf246da9d8979f9be80e5b9c3ce0010c09786f11a55637ff3d09f1a36d269b25",
+      "size": 4283
+    },
+    {
+      "executable": false,
+      "path": "third_party/notices/libsndio7.0.txt",
+      "sha256": "6946b7a6c5bd96345a525e400412f1aa829423d03528f4ffeefb6dc0f621a61b",
+      "size": 2229
+    },
+    {
+      "executable": false,
+      "path": "third_party/runtime-lock.json",
+      "sha256": "2d1f5337891b1da1ab635328096766f5a2f0ef8809e64ac582c0c15bcb1ea282",
+      "size": 6966
+    },
+    {
+      "executable": false,
+      "path": "third_party/sources/libbsd_0.11.5-1.debian.tar.xz",
+      "sha256": "83d6f3205c8e0119de85763831f3e09a8152a695d2cebc5a55069472e97e6d0c",
+      "size": 17604
+    },
+    {
+      "executable": false,
+      "path": "third_party/sources/libbsd_0.11.5-1.dsc",
+      "sha256": "51479863a91fc2293da337d926862465e460bf4afdc3c0b362939749bfee6c53",
+      "size": 2292
+    },
+    {
+      "executable": false,
+      "path": "third_party/sources/libbsd_0.11.5.orig.tar.xz",
+      "sha256": "1a9c952525635c1bb6770cb22e969b938d8e6a9d7912362b98ee8370599b0efd",
+      "size": 409972
+    },
+    {
+      "executable": false,
+      "path": "third_party/sources/libbsd_0.11.5.orig.tar.xz.asc",
+      "sha256": "95e418668c1d3f16a63dca24b9149119bdaf5095a3e1f3f84673be1a108a0916",
+      "size": 833
+    },
+    {
+      "executable": false,
+      "path": "third_party/sources/libglu_9.0.2-1.diff.gz",
+      "sha256": "1a053d125f27eaa6596bc17e732a425a13618016bd2af6772f05799c5f7dbcde",
+      "size": 14605
+    },
+    {
+      "executable": false,
+      "path": "third_party/sources/libglu_9.0.2-1.dsc",
+      "sha256": "5ccc11c3ba3bf8455e5b3e7270cb21a90d1fbcde97c39bdbb3f015c5f8e9b297",
+      "size": 1873
+    },
+    {
+      "executable": false,
+      "path": "third_party/sources/libglu_9.0.2.orig.tar.gz",
+      "sha256": "24effdfb952453cc00e275e1c82ca9787506aba0282145fff054498e60e19a65",
+      "size": 665822
+    },
+    {
+      "executable": false,
+      "path": "third_party/sources/libglvnd_1.4.0-1.debian.tar.xz",
+      "sha256": "65ded904d2d49ebbf4581a60e1a5bcb62c4808d712dc9d3929b4f8cbd29028a6",
+      "size": 22264
+    },
+    {
+      "executable": false,
+      "path": "third_party/sources/libglvnd_1.4.0-1.dsc",
+      "sha256": "d239731baa53b2e505fbd115d2895835aafc6be4d73add7e8cc47129f86a16b8",
+      "size": 2690
+    },
+    {
+      "executable": false,
+      "path": "third_party/sources/libglvnd_1.4.0.orig.tar.gz",
+      "sha256": "1eb5c2be8d213ad5d31cfb4efbb331d42f3d9f5617c885ce7e89f572ec2bb4b8",
+      "size": 838573
+    },
+    {
+      "executable": false,
+      "path": "third_party/sources/libmd_1.0.4-1build1.debian.tar.xz",
+      "sha256": "ea7327ee6adee8ddd1f3b1d6c1780f05acff01666199cecf4342a2a05a7a443e",
+      "size": 10264
+    },
+    {
+      "executable": false,
+      "path": "third_party/sources/libmd_1.0.4-1build1.dsc",
+      "sha256": "0f282b79cd8eac2910677fd1f38a5baa5740df50b4e1da0922d35a6726e88e74",
+      "size": 2380
+    },
+    {
+      "executable": false,
+      "path": "third_party/sources/libmd_1.0.4.orig.tar.xz",
+      "sha256": "f51c921042e34beddeded4b75557656559cf5b1f2448033b4c1eec11c07e530f",
+      "size": 264472
+    },
+    {
+      "executable": false,
+      "path": "third_party/sources/libmd_1.0.4.orig.tar.xz.asc",
+      "sha256": "32deebe1cfab127ee69a3e8c8caf439e459b7cdcdd7535fe021cb485adc14057",
+      "size": 833
+    },
+    {
+      "executable": false,
+      "path": "third_party/sources/openal-soft_1.19.1-2build3.debian.tar.xz",
+      "sha256": "e41348466cc3664cc2b6024a03e9981a875ce67430c0f678711faf01c4c1a61e",
+      "size": 12932
+    },
+    {
+      "executable": false,
+      "path": "third_party/sources/openal-soft_1.19.1-2build3.dsc",
+      "sha256": "5c7034a108f9de9fd8ad8b433c6344a52e4a89f313db99714b8ea5da771231e9",
+      "size": 2399
+    },
+    {
+      "executable": false,
+      "path": "third_party/sources/openal-soft_1.19.1.orig.tar.gz",
+      "sha256": "9f3536ab2bb7781dbafabc6a61e0b34b17edd16bd6c2eaf2ae71bc63078f98c7",
+      "size": 683061
+    },
+    {
+      "executable": false,
+      "path": "third_party/sources/sndio_1.8.1-1.1.debian.tar.xz",
+      "sha256": "6f33eb7d1aefd0e9b6b7fb3f10ef20877bd90082bb79c80af354e58663a78deb",
+      "size": 6572
+    },
+    {
+      "executable": false,
+      "path": "third_party/sources/sndio_1.8.1-1.1.dsc",
+      "sha256": "6121fce532517db19cbb8484975d2f62634fda46d57bf56672aea3f9135844d9",
+      "size": 1927
+    },
+    {
+      "executable": false,
+      "path": "third_party/sources/sndio_1.8.1.orig.tar.gz",
+      "sha256": "f81d37189e072cb4804ac98a059d74f963f69e9945eaff3d0d6a2f98d71a6321",
+      "size": 155821
+    }
+  ],
+  "schema_version": 1
+}

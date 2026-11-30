@@ -1,0 +1,119 @@
+{
+  "bundles": {
+    "linux": {
+      "largest_files": [
+        {
+          "bytes": 192623072,
+          "path": "game.arcd"
+        },
+        {
+          "bytes": 6048368,
+          "path": "RIFFRACERS.x86_64"
+        },
+        {
+          "bytes": 5901256,
+          "path": "RIFFRACERS.opengl.x86_64"
+        },
+        {
+          "bytes": 942288,
+          "path": "game.arci"
+        },
+        {
+          "bytes": 925264,
+          "path": "lib/libopenal.so.1.19.1"
+        },
+        {
+          "bytes": 925264,
+          "path": "lib/libopenal.so.1"
+        },
+        {
+          "bytes": 838573,
+          "path": "third_party/sources/libglvnd_1.4.0.orig.tar.gz"
+        },
+        {
+          "bytes": 683061,
+          "path": "third_party/sources/openal-soft_1.19.1.orig.tar.gz"
+        },
+        {
+          "bytes": 665822,
+          "path": "third_party/sources/libglu_9.0.2.orig.tar.gz"
+        },
+        {
+          "bytes": 554348,
+          "path": "game.dmanifest"
+        },
+        {
+          "bytes": 409972,
+          "path": "third_party/sources/libbsd_0.11.5.orig.tar.xz"
+        },
+        {
+          "bytes": 346848,
+          "path": "lib/libGLU.so.1.3.1"
+        }
+      ],
+      "package_bytes": 148098489,
+      "unpacked_bytes": 213158192
+    },
+    "windows": {
+      "largest_files": [
+        {
+          "bytes": 192626912,
+          "path": "game.arcd"
+        },
+        {
+          "bytes": 8274432,
+          "path": "RiffRacers.exe"
+        },
+        {
+          "bytes": 1685432,
+          "path": "vulkan-1.dll"
+        },
+        {
+          "bytes": 942288,
+          "path": "game.arci"
+        },
+        {
+          "bytes": 554348,
+          "path": "game.dmanifest"
+        },
+        {
+          "bytes": 114151,
+          "path": "licenses/assets/registry.json"
+        },
+        {
+          "bytes": 35149,
+          "path": "licenses/assets/runtime/GPL-3.0.txt"
+        },
+        {
+          "bytes": 33777,
+          "path": "licenses/audio/AUDIO_ASSETS.md"
+        },
+        {
+          "bytes": 26419,
+          "path": "licenses/assets/runtime/LGPL-2.1.txt"
+        },
+        {
+          "bytes": 25322,
+          "path": "licenses/assets/ASSETS.md"
+        },
+        {
+          "bytes": 25270,
+          "path": "licenses/assets/defold/LGPL-2.0.txt"
+        },
+        {
+          "bytes": 17984,
+          "path": "licenses/assets/runtime/GPL-2.0.txt"
+        }
+      ],
+      "package_bytes": 141765453,
+      "unpacked_bytes": 204448157
+    }
+  },
+  "note": "Source sizes are visibility estimates; compiled/compressed resource sizes are in each Bob report.",
+  "source_asset_bytes": {
+    "audio": 81794300,
+    "models": 555093196,
+    "music": 71389208,
+    "textures": 128013511
+  }
+}
