@@ -1,6 +1,6 @@
 # Python test dependencies of ./tools/validate, pinned to the versions of the local validation venv (.cache/ui-qa, Python 3.14.10) with the SHA-256 of every
 # Linux x86_64 / pure-Python wheel PyPI lists for that version (generated 2026-11-30 from https://pypi.org/pypi/<name>/<version>/json).
-# Install: python -m pip install --require-hashes --only-binary=:all: -r tools/ci/requirements-ci.txt
+# Install: python -m pip install --require-hashes --only-binary=:all: -r tools/toolchain/requirements-validate.txt
 
 cffi==2.1.1 \
     --hash=sha256:b0431303acaea1089ad4b3e9ce4e6518193def1118d4073ca848635ee4ea2e96 \

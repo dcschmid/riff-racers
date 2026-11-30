@@ -31,7 +31,7 @@ Dieses WP hat **keinen neuen Spielfehler** gefunden und keinen Code geändert: n
 | D-10 | P2 | **`NOT TESTED` in der Engine:** Co-op-Tour-Finale, Rewind-Wiedergabe-Klänge im Co-op für vier Welten (S4 O-28), 2560×1440 und 2560×1600, Ultrawide, Ubuntu-22.04-Hardware, Steam Deck | U2-P15/P19, S4 O-28, `platform-test-matrix.md` | ALPHA-02/-03/-05 |
 | D-11 | P3 | **Streckennamen uneinheitlich:** Katalog `Cathedral Circuit` (ID `cathedral_of_ash`) und `Thunderforge` (ID `machine_reign`) gegen das Alpha-Paket „Into the Cathedral“; `release-checklist.md` nennt noch „Cathedral of Ash, Machine Reign“. „Into the Cathedral“ ist nur der Musiktitel. IDs sind dauerhaft (Speicherstände) und werden **nicht** geändert; nur die Anzeigenamen in Store/Doku festlegen | `game/content/tracks.json`, `docs/release-checklist.md` | ALPHA-08 |
 | D-12 | P3 | **Veraltete Release-Artefakte und Dokumente:** `dist/{beta,stable}/0.1.0` stammt aus `7b67993`; `docs/releases.md` nennt Speicherschema 4, `version.lua` hat 5; `docs/platform-test-matrix.md` beschreibt Build `a8e24f4` (2026-10-04); `docs/audio.md` nennt Defold 1.14.0 (Pin ist 1.14.1, S4 O-30) | `dist/`, `docs/releases.md`, `docs/platform-test-matrix.md` | ALPHA-06 |
-| D-13 | P3 | **Kein CI vorhanden** (`.github/workflows/` fehlt). Voraussetzung für G17 | Dateisystem | ALPHA-13 |
+| D-13 | P3 | **Kein CI vorhanden** (`.github/workflows/` fehlt). Voraussetzung für G17 | Dateisystem | **entschieden 2026-11-30: kein GitHub-CI, lokal bauen und hochladen (ALPHA-13)** |
 | D-14 | P3 | **Shader-/Look-Entscheidungen offen:** S3 F-2 (Premultiplied-Tint), F-3, F-4 (Alpha-Blend), acht Designfragen D-01…D-08 des Sprint 3 | S3 `11-open-issues.md` §2 | nicht Alpha (Sprint 3 follow-up) |
 | D-15 | P3 | **Entwicklungsumgebung:** der NVIDIA-Treiber hängte am 2026-11-22 (Radeon-only-Loader nötig); `build/default` ist älter als 8 Race-Eingaben (Kapazitätswarnung, nur Warnung) | Sprint-3-Notizen, VAL-Log | ALPHA-05 (Messhardware) |
 
@@ -207,19 +207,13 @@ Kein Upload, kein Login, kein öffentlicher Push. Status: Skript PASS, **Testsei
 
 ## P. ALPHA-13 (GitHub Actions Release Automation, 2026-11-30)
 
-Nichts gepusht, kein Lauf auf GitHub, kein Secret, kein Upload. Status: Workflows und Prüfwerkzeuge PASS, **gehostete Läufe NOT RUN** ([ALPHA-13.md](ALPHA-13.md)).
+**Nicht umgesetzt auf Entscheidung des Inhabers** (kein GitHub-CI; gebaut und hochgeladen wird lokal). Die gebauten Workflows sind wieder entfernt ([ALPHA-13.md](ALPHA-13.md)).
 
 | ID | Schwere | Befund | Stand |
 |---|---|---|---|
-| A13-01 | P2 | **Erster Lauf von `ci.yml` (2026-11-30) FEHLGESCHLAGEN nach 49,8 min** (A13-09, A13-10); `release-build.yml` und `release-verify.yml` sind nie gelaufen: Build-Server, `gh api …/zip` und Speicher unbewiesen; `actionlint` lief nicht (Download und Ausführung wurde abgelehnt) | nach dem ersten Push: `ci.yml` beobachten, `release-build.yml` einmal als Probe |
-| A13-02 | P1 (Gate G17, bedingt) | **Kein CI-Upload möglich:** auf diesem Konto fehlen geschützter Branch (API 403, Plan) und Umgebung mit Prüfern (Doku: erst Pro/Team für private Repositories); nach dem WP gibt es dann keinen CI-Upload. Der Upload bleibt lokal (ALPHA-12); `BUTLER_API_KEY` liegt nicht in GitHub | Entscheidung des Inhabers (Plan ändern oder lokal bleiben) |
-| A13-03 | P2 | **Artefakt-Speicher:** ein Release-Artefakt hat rund 295 MB, die Free-Quote beträgt laut Doku 500 MB (geteilt mit Packages); ein zweites Artefakt passt nicht daneben | Aufbewahrung 7 Tage, Löschen von Hand, [ci-runbook.md](ci-runbook.md) §5 |
-| A13-04 | P2 | **Defold-Build-Server:** `native/riff_window` wird auf `build.defold.com` gebaut; die CI braucht den Dienst und schickt die Quellen der Erweiterung dorthin | dokumentiert; Erreichbarkeit aus der CI unbewiesen |
-| A13-05 | P3 | Nicht gepinnt: Runner-Image (nur `ubuntu-24.04`), `lua5.4` aus dem Ubuntu-Archiv | dokumentiert |
-| A13-06 | P3 | Repository-Einstellung „SHA-Pinning erzwingen“ steht auf false | auf Wunsch des Inhabers |
-| A13-07 | P3 | Jeder Push auf `main`/`demo` startet `ci.yml` und verbraucht Freikontingent an Minuten (private Repositories) | dokumentiert |
-| A13-08 | P2 (behoben) | **Frischer Klon von `origin`: sechs Tests in `tests/test_audio_final.py` schlugen fehl** (Sprint-4-Historie `118b04c..18fc682a` fehlt, seit `demo` auf dem Squash-Commit von `origin/main` sitzt; sie existiert dort nur als `refs/pull/2/head`). Lokal fiel es nicht auf, weil der Objektspeicher die Commits hat | behoben: Tests werden bei fehlender Historie übersprungen; lokal laufen sie weiter. Folge: in der CI sind diese sechs Audits übersprungen |
-| A13-09 | P2 (Korrektur lokal) | **`ffmpeg` und `ffprobe` fehlen auf dem GitHub-Runner:** 11 von 12 fehlgeschlagenen Testdateien (Audio-Tests, Lautheitsmessung in `test_world_mix`) | `ffmpeg` in die Systempakete beider Workflows; auf einem Runner noch nicht bestätigt |
-| A13-10 | P2 (Korrektur lokal) | **Bitgenauer Vergleich der Reaktions-Clips mit den eingecheckten Dateien** (`test_reactions.test_generator_is_deterministic`) scheitert auf anderer Hardware an den letzten Float-Bits | Vergleich mit Toleranz 1e-5, Lauf-zu-Lauf bleibt bitgenau; auf einem Runner noch nicht bestätigt |
-| A13-11 | P2 | **Laufzeit der vollen Validierung auf dem Runner: 49,8 Minuten** (2 Kerne), je Push auf `main`/`demo`; Freikontingent für private Repositories begrenzt | Entscheidung des Inhabers über den Umfang der CI |
-
+| A13-01 | P3 | **Erster und einziger Lauf von `ci.yml` (Run 46453430645) schlug nach 49,8 min fehl;** `release-build.yml` und `release-verify.yml` liefen nie | erledigt durch Rückbau; Gate G17 N/A (Inhaber-Entscheidung) |
+| A13-02 | P3 | Auf diesem Konto fehlen geschützter Branch (API 403) und Prüfer-Umgebung (Doku: erst Pro/Team für private Repositories); ein CI-Upload wäre nach dem WP ausgeschlossen | dokumentiert; hinfällig |
+| A13-03 | P2 (behoben) | **Frischer Klon von `origin`: sechs Tests in `tests/test_audio_final.py` schlugen fehl** (Sprint-4-Historie `118b04c..18fc682a` fehlt, seit `demo` auf dem Squash-Commit sitzt; sie existiert nur als `refs/pull/2/head`) | Tests werden bei fehlender Historie übersprungen |
+| A13-04 | P2 (behoben) | **Bitgenauer Vergleich der Reaktions-Clips mit den eingecheckten Dateien** scheiterte auf anderer Hardware an den letzten Float-Bits | Vergleich mit Toleranz 1e-5, Lauf-zu-Lauf bleibt bitgenau |
+| A13-05 | P3 | **Die Audio-Tests brauchen `ffmpeg` und `ffprobe`** (11 Testdateien); auf einer neuen Maschine ohne sie schlägt `./tools/validate` fehl | auf neuen Maschinen installieren (dokumentiert in ALPHA-13.md §4) |
+| A13-06 | P3 | `origin/demo` enthält die Workflows bis zum Push des Rückbaus (jeder Push mit ihnen startet 50 Minuten Freikontingent) | Push des Abschlusses |

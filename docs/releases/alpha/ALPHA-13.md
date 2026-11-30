@@ -1,84 +1,72 @@
 # ALPHA-13 — GitHub Actions Release Automation
 
-Datum: 2026-11-30 · Branch `demo` · Basis `d1d68ef4` (ALPHA-12, gepusht). **Gepusht (mit Ihrem Wort): `c54b3694`; das hat den ersten `ci.yml`-Lauf gestartet.** Kein Secret angelegt, kein Upload, die manuellen Workflows nicht gestartet. Sonst habe ich GitHub nur lesend über die API und `gh run view` genutzt.
+Datum: 2026-11-30 · Branch `demo` · Basis `d1d68ef4` (ALPHA-12, gepusht).
 
-**WP-Status: Workflows, Toolchain-Pins, Verifizierer, Runbook und Tests PASS; der erste Lauf von `ci.yml` auf GitHub (2026-11-30, Run 46453430645) ist FEHLGESCHLAGEN nach 50 Minuten (ffmpeg/ffprobe fehlten auf dem Runner, ein bitgenauer Vergleich scheiterte); die Korrekturen sind lokal committet, aber auf einem Runner noch NICHT bestätigt; `release-build.yml` und `release-verify.yml` sind NOT RUN; ein CI-Upload ist bewusst nicht gebaut.** Auf diesem Konto lassen sich geschützter Branch und Umgebung mit Prüfern nicht erzwingen (GitHub-API: HTTP 403 „Upgrade to GitHub Pro or make this repository public“; Umgebungsregeln für private Repositories laut Dokumentation erst ab Pro). Nach der Vorgabe des WP gibt es dann **keinen CI-Upload**: der Upload bleibt lokal nach GO (ALPHA-12), `BUTLER_API_KEY` liegt nicht in GitHub.
+**WP-Status: NICHT UMGESETZT, auf Entscheidung des Inhabers vom 2026-11-30: „würde das sein lassen auf GitHub CI“; gebaut, geprüft, hochgeladen und freigegeben wird von der eigenen Maschine aus (ALPHA-10/11/12).** Ich hatte die Workflows gebaut und gepusht (`c54b3694`); der erste Lauf auf einem GitHub-Runner schlug nach 49,8 Minuten fehl. Auf Ihre Entscheidung habe ich die Workflows und den dazugehörigen Verifizierer wieder entfernt. **Gate G17 (CI-Freigabe) steht damit auf N/A durch Inhaber-Entscheidung**, mit dem lokalen Gegenstück aus §3.
 
-Artefakte: `.github/workflows/{ci,release-build,release-verify}.yml` · `tools/ci/{toolchain.json,requirements-ci.txt,install_jdk.py,verify_run.py}` · `tests/test_ci_workflows.py` · [ci-runbook.md](ci-runbook.md) (Setup, Secret-Anleitung, Release-Runbook, Pins) · [defects.md](defects.md) Abschnitt P.
+## 1. Was gebaut wurde, gelaufen ist und wieder entfernt wurde
 
-## 1. Abhängigkeit
-
-WP12: erfüllt (Skript, Allowlist, ein echter Test-Upload; offen nur die itch-App-Probe). Vorhandene Workflows: **keine** (`.github/workflows/` fehlte, D-13). Übernommen wurden die Build- und Validierungsskripte (`build-release.sh`, `tools/validate`, `rc_manifest.py`, `publish_itch.py`). Kein Skill nötig.
-
-## 2. Tatsächliche Änderungen
-
-| Änderung | Datei |
+| Teil | Stand |
 |---|---|
-| **CI** (Push/PR auf `main`, `demo`): Validierung, voll bei Push, `--quick` bei PR; `contents: read`, keine Secrets, kein Artefakt, kein Upload; Konkurrenz je Ref | `ci.yml` |
-| **Release-Build** (nur `workflow_dispatch`, nur Inhaber, nur `main`/`demo`): Eingaben geprüft, gepinnter Python/JDK, Linux- und Windows-Bundle in zwei getrennten Schritten aus einem Commit (vorher das volle Gate), RC-Manifest `frozen`, Artefakt mit ZIPs, Manifesten, Prüfsummen, Logs (7 Tage, rund 295 MB; ohne entpackte Bundles, die allein 758 MB brächten) | `release-build.yml` |
-| **Release-Verify** (nur von Hand, `actions: read`): Lauf, Artefakt, Digest, Hashes, Commit und jede Datei gegen die Freigabe; `publish_itch.py --mode validate`; lädt nichts hoch | `release-verify.yml` |
-| Toolchain: Python 3.14.10 mit **Hash-Liste** aller Pakete, Temurin 25.0.5.1+2 mit SHA-256, Installer, der vor dem Entpacken prüft; Defold/bob weiter über `tools/defold-version.json` | `tools/ci/*` |
-| Verifizierer: Lauf (abgeschlossen, Erfolg, `workflow_dispatch`, richtiger Workflow, kein Fork, Branch, Commit), Artefakt (genau eines, nicht abgelaufen, Digest = ZIP-SHA-256), Paket-Hashes, RC-Manifest `frozen`, Datei-für-Datei-Prüfung; Bundle-Ordner werden aus den ZIPs mit den Ausführbar-Bits der ZIP-Attribute neu aufgebaut; Pfade können den Zielordner nicht verlassen | `tools/ci/verify_run.py`, `rc_manifest.verify(manifest, root)` |
-| `tests/test_audio_final.py`: sechs Sprint-4-Historien-Audits werden übersprungen, wenn `118b04c`/`18fc682a` nicht im Klon sind (fand die Nachbildung der CI) | `tests/test_audio_final.py` |
-| Tests: Richtlinien der Workflows (nur drei Dateien, Aktionen nur aus der Allowlist und auf Commit-SHA, kein `secrets.`, kein `butler`, keine gefährlichen Trigger, keine Schreibrechte, keine Ausdrücke in Shell-Blöcken, Timeouts, `persist-credentials: false`, Aufbewahrung ≤ 14 Tage, Pins konsistent), JDK-Installer, Verifizierer mit 20 Manipulationsfällen | `tests/test_ci_workflows.py` (11 Tests) |
+| `ci.yml`, `release-build.yml`, `release-verify.yml`, `tools/ci/verify_run.py`, `ci-runbook.md`, Workflow-Tests | **entfernt** (Commit dieses Abschlusses). Sie waren auf `origin/demo` (`c54b3694`) und liefen dort einmal |
+| Erster `ci.yml`-Lauf (Run 46453430645, `ubuntu-24.04`) | **FAIL nach 49,8 Minuten.** Grün: Checkout, Python, Installation aus der Hash-Liste, Content-/Lua-Prüfung (142 Module, 2675 s auf 2 Kernen; lokal 562 s auf 8). Rot: 12 von 114 Testdateien: **`ffmpeg`/`ffprobe` fehlten** auf dem Runner (11 Dateien) und ein **bitgenauer Vergleich** der Reaktions-Clips mit den eingecheckten Dateien scheiterte an den letzten Float-Bits auf anderer Hardware |
+| `release-build.yml`, `release-verify.yml` | **nie gestartet** (NOT RUN) |
+| Secrets, Umgebungen, Uploads | **keine**; `BUTLER_API_KEY` lag nie in GitHub |
+| Repository-Einstellung „Actions“ | **nicht geändert** (Actions sind weiter eingeschaltet, es gibt aber keinen Workflow mehr); abschalten auf Wunsch mit `gh api -X PUT repos/dcschmid/riff-racers/actions/permissions -F enabled=false` |
 
-## 3. Ausgeführte Befehle und Ergebnisse
+## 2. Warum die Entscheidung trägt (belegt, nur lesend geprüft)
 
-| Befehl / Prüfung | Ergebnis |
+- **Kein verlässlicher Schutz des Uploads möglich:** Branch-Schutz HTTP 403 „Upgrade to GitHub Pro or make this repository public“; Umgebungen, Umgebungs-Secrets und Pflicht-Prüfer für private Repositories laut GitHub-Dokumentation erst ab Pro/Team. Nach der Vorgabe des WP gäbe es dann ohnehin keinen CI-Upload.
+- **Laufzeit und Kosten:** 49,8 Minuten je volle Validierung auf dem Runner, aus dem Freikontingent eines privaten Repositories; ein Release-Artefakt wäre rund 295 MB groß gegen 500 MB Speicher auf Free.
+- **Zusätzlicher Aufwand:** Build-Server-Abhängigkeit aus der CI, ungetestete Workflows, zwei Wartungspfade.
+
+## 3. Das lokale Gegenstück (was die Pflichten des WP heute abdeckt)
+
+| Pflicht des WP | Lokal |
 |---|---|
-| `gh api …` (nur lesend): Repository, Actions-Rechte, Branch-Schutz, Umgebungen, Secrets | privat, Konto `User`; Standard-Token-Rechte `read`, Actions dürfen keine PRs genehmigen, `sha_pinning_required` false; **Branch-Schutz HTTP 403 (Plan)**; 0 Umgebungen, 0 Secrets |
-| GitHub-Dokumentation zu Umgebungen und Abrechnung | Umgebungen, Secrets und Prüfer für private Repositories erst mit Pro/Team/Enterprise; Artefakt-Speicher bei Free 500 MB, mit Packages geteilt (Zeile für persönliche Konten nicht eingesehen) |
-| Commit-SHAs von `checkout` v7.0.1, `setup-python` v7.1.0, `upload-artifact` v7.0.2 per API geprüft | existieren in den Repositories der Aktionen (Daten Juli bis Oktober 2026) |
-| `tools/ci/install_jdk.py` (echter Download, 141 MB) | SHA-256 und Größe stimmen mit dem Pin, `java -version`: Temurin 25.0.5.1+2 |
-| `java -jar bob.jar --version` mit diesem JDK | bob 1.14.1 (sha1 `ee283d4d…`), `bob.jar`-SHA-256 gleich dem Pin |
-| Artefakt wie im Workflow aus dem alten Kandidaten gepackt, `verify_run.py` mit nachgebildeten GitHub-Antworten (Manifest-Status nur für diese Probe auf `frozen`) | **PASS**: 295 MB, 145 Bundle-Dateien (94 + 51) aus den ZIPs neu aufgebaut, Ausführbar-Bits erhalten |
-| `tests.test_ci_workflows` (mit und ohne PyYAML), `tests.test_releases`, `tests.test_audio_final` | PASS (11 + 21 + 35 Tests); mit PyYAML auch die YAML-Struktur aller Workflows |
-| Nachbildung des CI-Testjobs: frischer flacher Klon (`--depth 1`), frische Python-Umgebung **nur aus der Hash-Liste**, `./tools/validate` (voll) | **Erster Lauf: 1 Datei rot** (`tests/test_audio_final.py`, 6 Tests), alles andere grün. Ursache: diese Audits lesen die alte Sprint-4-Historie `118b04c..18fc682a`; `demo` sitzt seit dem Rebase auf dem Squash-Commit von `origin/main`, die alten Commits gibt es auf `origin` nur als `refs/pull/2/head`. Lokal liefen sie, weil mein Objektspeicher sie noch hat (A13-08). Behoben: die sechs Tests werden übersprungen, wenn die Commits fehlen (Muster wie im selben File); lokal laufen sie weiter. **Zweiter Lauf, voller Stand `be46cad`: `./tools/validate` PASS in 581 s: 142 Lua-Module PASS, 1457 Tests OK (114 Dateien, 6 übersprungen), Content und Lua Exit 0.** Es hängt also nichts an lokalen, nicht versionierten Dateien; auf einem echten Runner ist es dennoch NOT RUN |
-| **Erster Lauf von `ci.yml` auf einem GitHub-Runner** (Run 46453430645, Stand `c54b3694`, `ubuntu-24.04`) | **FAIL, 49,8 Minuten.** Grün: Checkout, Python 3.14.10, Systempakete, **Installation aus der Hash-Liste**, Content- und Lua-Prüfung (142 Module, 2675 s auf 2 Kernen; lokal 562 s auf 8). Rot: 1457 Tests, davon **12 Dateien** (19 + 8 + 7 + 6 + 4 + 4 + 2 + 5 Tests). Ursache 1: **`ffmpeg` und `ffprobe` fehlen** auf dem Runner (11 der 12 Dateien, auch `test_world_mix` über die Lautheitsmessung). Ursache 2: `test_reactions.test_generator_is_deterministic` vergleicht Clips **bitgenau** mit den eingecheckten Dateien; auf anderer Hardware weichen die letzten Bits der Float-Werte ab (zwei Läufe auf demselben Runner waren identisch). Dass die Tests lokal und im lokalen frischen Klon grün waren, lag an `ffmpeg` und CPU der eigenen Maschine |
-| Korrekturen (lokal, **nicht auf einem Runner bestätigt**) | `ffmpeg` in die Systempakete beider Workflows und in `toolchain.json` (Test prüft die Übereinstimmung); der Vergleich mit den eingecheckten Clips prüft jetzt Gelenke, Reihenfolge, Frames und Werte mit Toleranz 1e-5, der bitgenaue Lauf-zu-Lauf-Vergleich bleibt. `test_reactions` und `test_ci_workflows` lokal grün. Ob hinter den ffmpeg-Fehlern weitere Ursachen stecken, zeigt erst ein neuer Lauf |
-| `actionlint` | **NOT RUN**: Herunterladen und Ausführen der Binärdatei wurde in dieser Sitzung abgelehnt und nicht umgangen |
+| Tests, getrennt vom Deployment | `./tools/validate` (voll oder `--quick`), `./scripts/build-release.sh …` (läuft das volle Gate selbst) |
+| Defold/bob und Java exakt gepinnt, Herkunft und Integrität | bob: `tools/defold-version.json` (`bob_sha256`, geprüft von `tools/defold_build.py`); Java: `tools/toolchain/install_jdk.py` mit Temurin 25.0.5.1+2, Größe und SHA-256 vor dem Entpacken (echter Download geprüft, bob 1.14.1 läuft damit); Python-Umgebung der Validierung aus `tools/toolchain/requirements-validate.txt` mit Hashes; Laufzeitdateien: `tools/release/runtime-lock.json` |
+| Beide Bundles, ZIPs, Manifest mit Commit/Version/Hashes | `build-release.sh` (Linux und Windows getrennt), `tools/release/rc_manifest.py create/verify` (ALPHA-10/11) |
+| Linux-Ausführungsrechte erhalten | `rc_manifest.py` und `verify_download.py` vergleichen das Ausführbar-Bit je Datei |
+| Release nutzt exakt die geprüften Artefakte, kein Rebuild | `publish_itch.py` baut nie; es prüft Manifest, ZIP-Hashes, Ordner = ZIP und die vier Freigabewerte (ALPHA-12) |
+| `BUTLER_API_KEY` isoliert | liegt nur in Ihrem eigenen `butler login` (`~/.config/itch`), nie im Repository, nie in einem Log |
+| Concurrency, keine parallelen Pushes, kein unkontrolliertes Retry | ein Skript, ein Lauf zugleich, Ledger je Projekt/Version/Kanal, ein Versuch je Kanal (ALPHA-12) |
+| Release-Artefakte langfristig sichern | [release-protocol.md](release-protocol.md) §5 (Archiv außerhalb von Repository und `build/`) |
 
-## 4. Abnahmekriterien
+**Nicht abgedeckt, weil kein CI:** ein Bau auf einer fremden, sauberen Maschine. Ersatz: ein frischer flacher Klon mit der Hash-Umgebung (siehe §4).
+
+## 4. Was von der Arbeit bleibt (und für jede frische Maschine gilt)
+
+| Befund | Stand |
+|---|---|
+| **Frischer Klon von `origin` ließ sechs Tests in `tests/test_audio_final.py` fehlschlagen** (Sprint-4-Historie `118b04c..18fc682a` existiert nur noch als `refs/pull/2/head`, seit `demo` auf dem Squash-Commit sitzt) | behoben: Tests werden bei fehlender Historie übersprungen, lokal laufen sie weiter |
+| **Volle `./tools/validate`-Prüfung in einem frischen flachen Klon mit der Hash-Umgebung** | PASS (581 s, 1457 Tests OK, 142 Lua-Module PASS); es hängt nichts an lokalen, nicht versionierten Dateien |
+| **Audio-Tests brauchen `ffmpeg` und `ffprobe`** | auf jeder neuen Maschine installieren (Ihr Rechner hat sie); ohne sie schlagen 11 Testdateien fehl |
+| **Reaktions-Clips bitgenau gegen die eingecheckten Dateien** | der Vergleich prüft jetzt Gelenke, Frames und Werte mit Toleranz 1e-5; der Lauf-zu-Lauf-Vergleich bleibt bitgenau |
+| Pins für lokale, reproduzierbare Builds | `tools/toolchain/` (JDK-Installer, Toolchain-Pins, Hash-Liste), Test `tests/test_toolchain_pins.py` |
+
+## 5. Abnahmekriterien
 
 | Kriterium | Stand |
 |---|---|
-| Normaler Commit/PR/Tag löst keinen Push aus | **durch Konstruktion und Test belegt:** `ci.yml` hat weder Secrets noch Upload; die Release-Workflows laufen nur von Hand; kein Workflow enthält `butler`, `secrets.`, `tags:`. Ein echter Lauf steht aus |
-| Unfreigegebener oder manipuliert referenzierter Run/Hash scheitert vor dem Push | **belegt im Test** (Verifizierer, 20 Fälle: fehlgeschlagener Lauf, falscher Event/Workflow/Branch/Fork/Commit, kein oder doppeltes oder abgelaufenes Artefakt, falscher Digest, falscher Hash, falsche Version, falsches Repository, veraltetes oder abweichendes Manifest, vertauschtes Paket) |
-| Keine Secrets in Logs/Artefakten | **belegt:** es gibt keine Secrets im Repository und in den Workflows (Test); ob die Logs eines echten Laufs sauber sind, ist NOT RUN |
-| CI baut beide Plattformen oder meldet BLOCKED | **vorbereitet, NOT RUN:** `release-build.yml` baut beide; der erste Lauf ist offen (Abhängigkeit vom Defold-Build-Server, Laufzeit, Speicher) |
-| Native Laufzeittests bleiben verpflichtend | **bleiben:** die CI führt keine Spiel-Läufe auf Windows aus; Headless ersetzt sie nicht ([ALPHA-10](ALPHA-10.md)) |
-| Dry-run und privater Testdeploy mit Freigabe; Nachweis kein Rebuild | **teilweise:** der Test-Upload aus ALPHA-12 (lokal) ist belegt; ein Dry-run und Test-Deploy **mit CI-Artefakt** sind NOT RUN (kein Artefakt). Kein Rebuild beim Deploy: `publish_itch.py` baut nie, `verify_run.py` entpackt nur |
-| Teilfehler simulieren | Upload-Teilfehler in ALPHA-12 getestet; in der CI **nicht anwendbar**, weil kein CI-Upload existiert |
-| Produktionsworkflow erst WP11 aktiv ausführen | **eingehalten:** kein Workflow wurde ausgeführt, kein Upload-Workflow existiert |
+| Normaler Commit/PR/Tag löst keinen Push aus; Run/Hash-Manipulation scheitert vor dem Push; CI baut beide Plattformen; Dry-run und Test-Deploy aus CI-Artefakt | **entfallen** (kein GitHub-CI auf Entscheidung des Inhabers). Das Gegenstück ist in ALPHA-12 getestet (Ablehnungsfälle, echter Upload auf die Testseite) |
+| Keine Secrets in Logs/Artefakten | erfüllt: es gibt keine Secrets in GitHub und keinen Workflow |
+| Native Laufzeittests bleiben verpflichtend | unverändert ([ALPHA-10](ALPHA-10.md)) |
 
-## 5. Manuelle Tests
+## 6. Manuelle Tests
 
 | Test | Ergebnis |
 |---|---|
-| Erster Lauf von `ci.yml` auf GitHub | **FAIL** (Run 46453430645, siehe §3); Wiederholung mit den Korrekturen steht aus und kostet wieder rund 50 Minuten Freikontingent, deshalb erst nach Ihrer Entscheidung über den Umfang der CI |
-| `release-build.yml` auf GitHub, beide Plattformen | **NOT RUN, BLOCKED** (braucht Ihre Auslösung von Hand; Build-Server unbewiesen) |
-| `release-verify.yml` auf GitHub, `gh api …/zip` | **NOT RUN** (braucht ein Artefakt) |
-| Test-Deploy aus einem CI-Artefakt auf die private Testseite | **NOT RUN** |
-| Einstellung „SHA-Pinning erzwingen“ | **nicht geändert** (Repository-Einstellung, nur auf Ihr Wort) |
+| `ci.yml` auf GitHub | **FAIL** (Run 46453430645); danach auf Entscheidung des Inhabers nicht wiederholt |
+| `release-build.yml`, `release-verify.yml` | **NOT RUN**, entfernt |
+| Test-Deploy aus einem CI-Artefakt | **entfällt** |
 
-## 6. Verbleibende Risiken
+## 7. Verbleibende Risiken und offene Punkte
 
-- **Alles auf GitHub ist ungetestet.** Die Workflows können an einer Kleinigkeit scheitern (Syntax, Runner-Image, `gh api …/zip`, `tar`, Pfade); `actionlint` lief nicht. Der erste Lauf sollte ein Probelauf mit Ihnen sein.
-- **Laufzeit und Kosten gemessen:** die volle Validierung brauchte auf dem Runner **49,8 Minuten** (lokal 10 Minuten im frischen Klon, 2 statt 8 Kerne und langsamere Kerne); der Release-Build läuft dasselbe Gate und baut danach beide Plattformen. Jeder Push auf `main`/`demo` startet `ci.yml` und verbraucht diese Minuten aus dem Freikontingent des privaten Repositories (Umfang laut GitHub-Seite zur Abrechnung; Ihren Kontostand kann ich nicht lesen).
-- **Speicher:** das Artefakt belegt rund 295 MB von (laut Dokumentation) 500 MB; ein zweites Artefakt muss das erste verdrängen (Aufbewahrung 7 Tage, Löschen von Hand).
-- **Defold-Build-Server:** die native Erweiterung wird dort gebaut; Ausfall = kein Build; die Quellen der Erweiterung verlassen den Rechner (wie bei lokalen Builds).
-- **Nicht gepinnt:** Runner-Image (nur die Bezeichnung `ubuntu-24.04`), `lua5.4` aus dem Ubuntu-Archiv.
-- **Übersprungene Audits in jedem frischen Klon:** die sechs Sprint-4-Historien-Tests laufen nur dort, wo `118b04c..18fc682a` vorhanden ist (hier und überall, wo `git fetch origin refs/pull/2/head` gemacht wurde). In der CI sind sie übersprungen; sie prüfen die abgeschlossene Sprint-4-Historie, nicht den Release-Kandidaten.
-- **Eigene Prüfsummen:** Temurin-Hash und Hash-Liste stammen aus Herstellerquellen (Adoptium-API, PyPI) und wurden nicht unabhängig gegengeprüft.
-- **Freigabewerte aus demselben Lauf:** wer sie nur aus der Build-Zusammenfassung kopiert, prüft nichts unabhängig; das Runbook verlangt die Werte aus dem getesteten Artefakt.
-
-## 7. Was der Inhaber tun muss
-
-1. Über den **Umfang der CI** entscheiden (50 Minuten je Push für das volle Gate): zum Beispiel Push nur `--quick`, das volle Gate nur im Release-Build und von Hand, Pull Requests quick.
-2. Danach die Korrekturen pushen und den Lauf ansehen; mit Ihrem Wort `release-build.yml` einmal als Probe starten.
-3. Optional: in den Repository-Einstellungen „Require actions to be pinned to a full-length commit SHA“ aktivieren.
-4. Ob Sie auf Pro/Team wechseln oder das Repository öffentlich machen wollen, um später einen geschützten CI-Upload zu bauen, ist Ihre Entscheidung; ohne das bleibt der Upload lokal.
+- **Die Workflows sind auf `origin/demo` noch vorhanden, bis dieser Abschluss gepusht ist:** jeder Push, der die Dateien noch enthält, startet `ci.yml` (50 Minuten Freikontingent). Der Push des Abschlusses selbst startet keinen Lauf, weil der Stand ohne Workflow-Datei ist.
+- Ohne CI gibt es keinen unabhängigen Bau auf einer fremden Maschine; die Reproduzierbarkeit stützt sich auf die Pins und den Klon-Test.
+- Wer später auf GitHub Pro/Team wechselt oder das Repository öffentlich macht, kann die Workflows aus dem Verlauf (`c54b3694`, Dateien unter `.github/workflows/` und `tools/ci/verify_run.py`) wiederholen.
 
 ## 8. Commit-Referenz
 
-Basis `d1d68ef4`; Commit der Workflows und Werkzeuge `e386203d`, der Bericht folgt in einem weiteren Commit (`git log --oneline -3`). Rollback mit `git revert <Commit>`. Kein nächstes WP wurde begonnen.
+Basis `d1d68ef4`; Workflows `e386203d`/`c54b3694` (gepusht), Korrekturen `88414348`, Rückbau und Abschluss im folgenden Commit (`git log --oneline -4`). Kein nächstes WP wurde begonnen.

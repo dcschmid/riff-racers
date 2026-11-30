@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Install the pinned JDK of tools/ci/toolchain.json into a new directory and print `JAVA_HOME=<path>`.
+"""Install the pinned JDK of tools/toolchain/toolchain.json into a new directory and print `JAVA_HOME=<path>`.
 
-    python3 tools/ci/install_jdk.py --dest .cache/jdk [--archive FILE]
+    python3 tools/toolchain/install_jdk.py --dest .cache/jdk [--archive FILE]
 
 The tarball is the Eclipse Temurin release named in the lock; its size and SHA-256 are checked before anything is unpacked, and a mismatch deletes the
 file and stops. Only `java -version` is run. No credentials, no other network access than the one pinned URL (none with --archive).
@@ -16,7 +16,7 @@ import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-LOCK = ROOT / 'tools/ci/toolchain.json'
+LOCK = ROOT / 'tools/toolchain/toolchain.json'
 
 
 class Refusal(ValueError):
