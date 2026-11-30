@@ -50,7 +50,7 @@ Everything can be changed in **Settings → CONTROLS**.
 ### Downloads and installing
 
 - **Linux (64-bit):** download the Linux ZIP, extract it completely, open a terminal in the `RiffRacers` folder and run `./riff-racers`. Ubuntu 22.04 or newer is the target; you need working graphics drivers.
-- **Windows (64-bit):** download the Windows ZIP, extract it completely (do not run it from inside the ZIP) and start `RiffRacers.exe`. The file is not code-signed, so Windows may show a warning. **[Offer the Windows download only after a test on a real Windows PC, or keep the sentence "The Windows build has not been tested on real Windows hardware yet."]**
+- **Windows (64-bit):** download the Windows ZIP, extract it completely (do not run it from inside the ZIP) and start `RiffRacers.exe`. The file is not code-signed, so Windows may show a warning. **[The Windows build was tested by the developer on a real Windows PC (owner acceptance 2026-11-30); add the Windows version and graphics card, and repeat the test on the final build.]**
 - Saved games and settings are stored outside the game folder, so you can replace the folder with a newer build. `FEEDBACK.txt` inside the download tells you where logs and saves are.
 
 ### If it does not start
@@ -63,7 +63,7 @@ Everything can be changed in **Settings → CONTROLS**.
 ### Tested systems
 
 - **Linux:** Fedora 44, AMD Ryzen AI 9 HX 370 with Radeon 890M integrated graphics. In an 80-second test of the release build at 1920×1080 with a full field of 12 the game kept real-time pace on a 60 Hz display (no slow-down). Uncapped tests of the development build reached about 80–90 fps at 1920×1080 and about 110–130 fps at 1280×720 on the LOW quality preset.
-- **Windows:** **[not tested on real Windows hardware]**. The bundle starts and plays under the Wine compatibility layer on Linux.
+- **Windows:** tested by the developer on a real Windows PC **[add Windows version and graphics card]**; other Windows versions and hardware are untested.
 - **Controllers:** one 8BitDo Ultimate 2C (USB, Linux). Xbox, PlayStation, Steam Deck and Bluetooth controllers are untested.
 - No minimum specification has been measured. Slower graphics cards, processors and other operating systems are untested.
 

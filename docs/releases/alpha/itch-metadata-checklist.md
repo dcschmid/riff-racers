@@ -47,7 +47,7 @@ Current candidate, from `manifests/release.json` (commit `dcc468cd`, `0.1.0-alph
 - **Dry run (executed 2026-11-30, nothing uploaded):** `./scripts/publish-itch.sh 0.1.0-alpha.1 beta` printed exactly the two `butler push … --userversion 0.1.0-alpha.1` commands above; the tool refuses packages whose checksum or size differs from the manifest and builds that are not `--distribution itch`. Publishing needs `ITCH_TARGET=<owner>/riff-racers`, `butler` and an explicit `--publish`; **not done**.
 - Mark the Linux file for **Linux only** and the Windows file for **Windows only**; the channel names make itch detect the platform, check the flags after upload. No macOS, no web, no launcher in these ZIPs (E-4).
 - The file names carry both "alpha" and "beta" (decision E-10); shorten only together with the manifest and `packaging.py`.
-- **Windows file:** publish only after the real-Windows test (E-5) or with the explicit sentence "not tested on real Windows hardware yet" (already in the draft).
+- **Windows file:** the real-Windows test was accepted by the owner on 2026-11-30 (details not recorded); repeat it on the final build and put the Windows version and graphics card on the page.
 
 ## 4. Generative AI disclosure (itch.io "Generative AI disclosure")
 
@@ -83,7 +83,7 @@ The task requires **real in-game images from ALPHA-09** and forbids concept imag
 ## 7. Pre-publication list (the owner checks and ticks)
 
 - [ ] **Payment setting** is "No payments" (owner decision 2026-11-30: free now, payment later for the full version); no voluntary-payment option is switched on.
-- [ ] **Windows file** is withheld until tested, or the "not tested" sentence stays.
+- [ ] **Windows file:** real-Windows test on the **final** build done; Windows version and graphics card written on the page.
 - [ ] **Labels:** Alpha / In development / "unfinished" visible in the first screen of text.
 - [ ] **AI disclosure** form filled exactly as §4 and the page text matches.
 - [ ] **Comments or discussion board enabled** and tested with a second account.

@@ -6,7 +6,7 @@ This list contains only things that were observed and checked. If you find somet
 ## Platform status
 
 - **Linux:** tested on one machine (Fedora 44, AMD Radeon 890M). Not yet tested on Ubuntu 22.04 hardware or other graphics cards.
-- **Windows:** the download was built and starts and plays in a compatibility layer (Wine) on Linux, but it has **not yet been tested on a real Windows PC**. If it does not start for you, please tell me your Windows version and graphics card.
+- **Windows:** the download has been tested by the developer on a real Windows PC **[add Windows version and graphics card]**; other Windows versions and hardware are untested. If it does not start for you, please tell me your Windows version and graphics card.
 - **Controllers:** tested with one 8BitDo Ultimate 2C (USB, Linux). Xbox, PlayStation and other controllers, Bluetooth, and Steam Deck are **untested**. Keyboard and mouse are the tested way to play.
 
 ## Known issues
@@ -27,7 +27,7 @@ This list contains only things that were observed and checked. If you find somet
 ## Not tested yet (so we do not know)
 
 - Readability of the HUD text over the race picture (a measuring tool reports low contrast for some texts, but it is unreliable over the moving 3D picture and no person has judged it).
-- Real Windows PC, Ubuntu 22.04, other Linux distributions, NVIDIA and Intel graphics.
+- Other Windows versions and hardware, Ubuntu 22.04, other Linux distributions, NVIDIA and Intel graphics.
 - Xbox, PlayStation, Nintendo-style controllers, Steam Deck, Bluetooth controllers, hot-plugging while racing on real hardware.
 - Resolutions above 1920×1080 (for example 2560×1440), ultrawide screens.
 - Long races (7 laps or more) with heavy rain or snow, on all tracks, from start to finish with the final build.

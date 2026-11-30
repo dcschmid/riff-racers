@@ -10,7 +10,7 @@ In der öffentlichen Liste steht **kein** P0/P1. Offene P0/P1-Befunde im Spielum
 
 | Gate | Stand | Was die öffentliche Liste dazu sagt |
 |---|---|---|
-| B-02 / A6-01 Windows nie auf echtem Windows gelaufen | offen (E-5); Wine-Rauchtest PASS | Abschnitt „Platform status“ nennt es als **Tatsache**. Ein Windows-ZIP ohne echten Test zu veröffentlichen ist eine **Entscheidung des Inhabers** (Scope-Änderung samt Store-Text), kein Known Issue |
+| B-02 / A6-01 Windows auf echtem Windows | **erledigt: Handtest des Inhabers abgenommen 2026-11-30** (Gerät und Version nicht erfasst; auf der finalen Fassung wiederholen) | Abschnitt „Platform status“ nennt es als **Tatsache**. Das Windows-ZIP wurde vom Inhaber auf echtem Windows abgenommen; Version und Grafikkarte noch in die öffentliche Zeile eintragen |
 | B-04 Controller nur ein echtes Gerät | als Aussage begrenzt („getestet mit 8BitDo Ultimate 2C unter Linux“) | „Platform status“; Xbox/PlayStation ungetestet |
 | B-05 Leistung nur eine Hardware | als Aussage begrenzt | Known Issue 2 und „Not tested“ |
 | Hören (A-20/A-21) | offen | Known Issue 8 und „Not tested“ |
@@ -30,7 +30,7 @@ In der öffentlichen Liste steht **kein** P0/P1. Offene P0/P1-Befunde im Spielum
 | 9 | Framework-Tastaturmodul erscheint als „Gamepad ohne Zuordnung“, Hinweis „NO CONTROLLER MAPPING“ | P3 | ALPHA-03 §1 | ignorieren |
 | 10 | Streckenname: Spiel „Cathedral Circuit“, Musik und Devlog „Into the Cathedral“ | P3 | D-11 | — |
 
-„Not tested“-Liste (öffentlich): echtes Windows, Ubuntu 22.04, NVIDIA/Intel, Xbox/PlayStation/Steam Deck/Bluetooth, über 1920×1080, Ultrawide, lange Rennen mit Regen/Schnee über alle Strecken, Co-op auf echten Controllern, Hören; außerdem die Lesbarkeit von HUD-Texten über dem Rennbild (A3-04: Messwert 2,2–4,3:1, Messhilfe über bewegtem 3D-Bild unzuverlässig, kein menschliches Urteil).
+„Not tested“-Liste (öffentlich): andere Windows-Versionen und -Hardware, Ubuntu 22.04, NVIDIA/Intel, Xbox/PlayStation/Steam Deck/Bluetooth, über 1920×1080, Ultrawide, lange Rennen mit Regen/Schnee über alle Strecken, Co-op auf echten Controllern, Hören; außerdem die Lesbarkeit von HUD-Texten über dem Rennbild (A3-04: Messwert 2,2–4,3:1, Messhilfe über bewegtem 3D-Bild unzuverlässig, kein menschliches Urteil).
 
 ## 3. Bewusst **nicht** übernommen (und warum)
 
