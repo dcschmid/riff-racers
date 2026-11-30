@@ -11,8 +11,8 @@
       "confirmed": "account and slug taken from the owner's public page https://brimframe.itch.io/riff-racers (ALPHA-08); after the owner's butler login on 2026-11-30 `butler status brimframe/riff-racers` answered 'No channel found' (project resolved, no channels yet): a partial confirmation, complete once the first push creates channels"
     },
     "test": {
-      "project": null,
-      "confirmed": "BLOCKED: the owner has to create a separate private (draft or restricted) itch.io page for upload rehearsals and enter its account/slug here"
+      "project": "brimframe/riff-racers-upload-test",
+      "confirmed": "page URL https://brimframe.itch.io/riff-racers-upload-test given by the owner on 2026-11-30 as the separate private test page; its private state is to be confirmed by the owner in the dashboard (an anonymous visitor check is in ALPHA-12.md)"
     }
   }
 }
