@@ -1,0 +1,146 @@
+{
+ "findings": [],
+ "sections": {
+  "audio": {
+   "bundled": 132,
+   "in_bundle_not_in_inventory": [],
+   "in_inventory_not_in_bundle": [],
+   "inventory": 132,
+   "review": [
+    [
+     "/assets/audio/processed/kart/drift/surface_kerb.oggc",
+     "L37"
+    ],
+    [
+     "/assets/audio/processed/kart/engine/engine_high.oggc",
+     "L30"
+    ],
+    [
+     "/assets/audio/processed/kart/engine/engine_low.oggc",
+     "L30"
+    ],
+    [
+     "/assets/audio/processed/kart/engine/engine_opponent.oggc",
+     "L30"
+    ],
+    [
+     "/assets/audio/processed/race/crowd_finish_swell_r1.oggc",
+     "L36"
+    ],
+    [
+     "/assets/audio/processed/race/crowd_finish_swell_r3.oggc",
+     "L36"
+    ],
+    [
+     "/assets/audio/processed/race/crowd_last_lap_swell_r1.oggc",
+     "L36"
+    ],
+    [
+     "/assets/audio/processed/race/crowd_last_lap_swell_r2.oggc",
+     "L36"
+    ],
+    [
+     "/assets/audio/processed/race/crowd_start_swell_r1.oggc",
+     "L36"
+    ],
+    [
+     "/assets/audio/processed/race/crowd_start_swell_r2.oggc",
+     "L36"
+    ]
+   ],
+   "stages": {
+    "CLEAR": 122,
+    "REVIEW": 10
+   }
+  },
+  "content": {
+   "covered_by_suffix": {
+    ".glb": [
+     294,
+     294
+    ],
+    ".png": [
+     80,
+     78
+    ],
+    ".ttf": [
+     2,
+     2
+    ]
+   },
+   "reached_files": 508,
+   "uncovered": [
+    "assets/processed/presentation/concept/imani_reed.png",
+    "assets/processed/presentation/concept/imani_reed_head.png"
+   ]
+  },
+  "duties": [
+   {
+    "bundle": "dist/beta/0.1.0-alpha.1/linux/RiffRacers",
+    "checked": 35,
+    "linux_runtime_packages": 7,
+    "linux_source_files": 20,
+    "missing": [],
+    "not_shipped_text": [
+     "generated-w01_01_iron_chorus: docs/audio-production/licenses/GENERATED_OUTPUTS.md",
+     "generated-w01_02_razorline_riot: docs/audio-production/licenses/GENERATED_OUTPUTS.md",
+     "generated-w01_03_into_the_cathedral: docs/audio-production/licenses/GENERATED_OUTPUTS.md",
+     "generated-w01_04_thunderforge: docs/audio-production/licenses/GENERATED_OUTPUTS.md",
+     "generated-w01_05_frostfire_run: docs/audio-production/licenses/GENERATED_OUTPUTS.md",
+     "generated-global_main_menu: docs/audio-production/licenses/GENERATED_OUTPUTS.md",
+     "generated-global_garage: docs/audio-production/licenses/GENERATED_OUTPUTS.md",
+     "generated-global_championship: docs/audio-production/licenses/GENERATED_OUTPUTS.md",
+     "generated-global_results: docs/audio-production/licenses/GENERATED_OUTPUTS.md",
+     "generated-global_podium: docs/audio-production/licenses/GENERATED_OUTPUTS.md",
+     "generated-global_champion: docs/audio-production/licenses/GENERATED_OUTPUTS.md",
+     "generated-global_riff_rewind: docs/audio-production/licenses/GENERATED_OUTPUTS.md",
+     "generated-w01_05_frostfire_run_final_lap_v1: docs/audio-production/licenses/GENERATED_OUTPUTS.md",
+     "generated-w01_sting_new_record_v1: docs/audio-production/licenses/GENERATED_OUTPUTS.md",
+     "generated-w01_sting_reward_unlock_v1: docs/audio-production/licenses/GENERATED_OUTPUTS.md",
+     "generated-w01_02_razorline_riot_final_lap_v1: docs/audio-production/licenses/GENERATED_OUTPUTS.md",
+     "generated-w01_03_cathedral_of_ash_final_lap_v1: docs/audio-production/licenses/GENERATED_OUTPUTS.md",
+     "generated-w01_sting_victory_v1: docs/audio-production/licenses/GENERATED_OUTPUTS.md",
+     "generated-w01_04_machine_reign_final_lap_v1: docs/audio-production/licenses/GENERATED_OUTPUTS.md",
+     "generated-w01_01_iron_chorus_final_lap_v1: docs/audio-production/licenses/GENERATED_OUTPUTS.md",
+     "generated-w01_04_machine_reign_final_lap_v2: docs/audio-production/licenses/GENERATED_OUTPUTS.md"
+    ]
+   },
+   {
+    "bundle": "dist/beta/0.1.0-alpha.1/windows/RiffRacers",
+    "checked": 35,
+    "missing": [],
+    "not_shipped_text": [
+     "generated-w01_01_iron_chorus: docs/audio-production/licenses/GENERATED_OUTPUTS.md",
+     "generated-w01_02_razorline_riot: docs/audio-production/licenses/GENERATED_OUTPUTS.md",
+     "generated-w01_03_into_the_cathedral: docs/audio-production/licenses/GENERATED_OUTPUTS.md",
+     "generated-w01_04_thunderforge: docs/audio-production/licenses/GENERATED_OUTPUTS.md",
+     "generated-w01_05_frostfire_run: docs/audio-production/licenses/GENERATED_OUTPUTS.md",
+     "generated-global_main_menu: docs/audio-production/licenses/GENERATED_OUTPUTS.md",
+     "generated-global_garage: docs/audio-production/licenses/GENERATED_OUTPUTS.md",
+     "generated-global_championship: docs/audio-production/licenses/GENERATED_OUTPUTS.md",
+     "generated-global_results: docs/audio-production/licenses/GENERATED_OUTPUTS.md",
+     "generated-global_podium: docs/audio-production/licenses/GENERATED_OUTPUTS.md",
+     "generated-global_champion: docs/audio-production/licenses/GENERATED_OUTPUTS.md",
+     "generated-global_riff_rewind: docs/audio-production/licenses/GENERATED_OUTPUTS.md",
+     "generated-w01_05_frostfire_run_final_lap_v1: docs/audio-production/licenses/GENERATED_OUTPUTS.md",
+     "generated-w01_sting_new_record_v1: docs/audio-production/licenses/GENERATED_OUTPUTS.md",
+     "generated-w01_sting_reward_unlock_v1: docs/audio-production/licenses/GENERATED_OUTPUTS.md",
+     "generated-w01_02_razorline_riot_final_lap_v1: docs/audio-production/licenses/GENERATED_OUTPUTS.md",
+     "generated-w01_03_cathedral_of_ash_final_lap_v1: docs/audio-production/licenses/GENERATED_OUTPUTS.md",
+     "generated-w01_sting_victory_v1: docs/audio-production/licenses/GENERATED_OUTPUTS.md",
+     "generated-w01_04_machine_reign_final_lap_v1: docs/audio-production/licenses/GENERATED_OUTPUTS.md",
+     "generated-w01_01_iron_chorus_final_lap_v1: docs/audio-production/licenses/GENERATED_OUTPUTS.md",
+     "generated-w01_04_machine_reign_final_lap_v2: docs/audio-production/licenses/GENERATED_OUTPUTS.md"
+    ],
+    "vulkan_loader_sha256": "cd862090370454630b31b174e3d4eb474fda38ea034998d1fe1767b0c99a8696"
+   }
+  ],
+  "registry_licenses": {
+   "CC0-1.0": 17,
+   "LicenseRef-Project-Generated": 21,
+   "LicenseRef-Project-Original": 45,
+   "LicenseRef-User-Supplied-Riff-Logo": 1,
+   "OFL-1.1": 2
+  }
+ }
+}

@@ -11,7 +11,7 @@ What is pushed: the unpacked bundle folder `dist/<channel>/<version>/<linux|wind
 `0.1.0-alpha.1+rc.1`, and one version string is never reused for different content (ledger). Windows is pushed first, then Linux, one attempt each, no retry loop;
 a failure marks the release INCOMPLETE and stops; running the same command again pushes only the channels that are not yet in the ledger.
 Public pushes additionally need: manifest status `frozen`, the gate file's decision GO with a named approval, `--confirm-public`, and a finished rehearsal of
-the same content on the test target. A push on a public page can be live at once, so GO comes before the first push, never after.
+the same content on the test target (or the owner's written waiver, `--waive-rehearsal REASON`, which is printed and kept in the ledger). A push on a public page can be live at once, so GO comes before the first push, never after.
 
 The API key is never read, printed or stored here: butler uses the owner's own login (`butler login`) or BUTLER_API_KEY. Nothing in this file contacts a network
 itself; only `butler` does, and only in the modes dry-run (offline) and push.
@@ -123,8 +123,8 @@ def save_ledger(path, ledger):
     Path(path).write_text(json.dumps(ledger, indent=1) + '\n')
 
 
-def record(ledger, project, version, channel, manifest_sha, status):
-    ledger['entries'].append({'project': project, 'version': version, 'channel': channel, 'manifest_sha256': manifest_sha, 'status': status,
+def record(ledger, project, version, channel, manifest_sha, status, note=None):
+    ledger['entries'].append({'project': project, 'version': version, 'channel': channel, 'manifest_sha256': manifest_sha, 'status': status, **({'note': note} if note else {}),
                               'at': datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')})
 
 
@@ -175,6 +175,7 @@ def main(argv=None, run=execute, root=ROOT, config=CONFIG, ledger_path=LEDGER, g
     parser.add_argument('--approve-version'); parser.add_argument('--approve-commit')
     parser.add_argument('--approve-hash-windows'); parser.add_argument('--approve-hash-linux')
     parser.add_argument('--confirm-public', action='store_true'); parser.add_argument('--allow-stale', action='store_true')
+    parser.add_argument('--waive-rehearsal', metavar='REASON', help='public pushes only: the owner waives the rehearsal on the test target; the reason is printed and written into the ledger')
     parser.add_argument('--only', choices=ORDER); parser.add_argument('--hidden', action='store_true')
     args = parser.parse_args(argv)
     mode = 'push' if args.publish else args.mode
@@ -187,7 +188,7 @@ def main(argv=None, run=execute, root=ROOT, config=CONFIG, ledger_path=LEDGER, g
     for line in problems: print('PROBLEM', line)
     if problems: raise Refusal('validation failed (%d problems); nothing was pushed' % len(problems))
     folders = {c: root / 'dist' / args.channel / release['version'] / rc_manifest.DIRECTORY[KEYS[c]] / 'RiffRacers' for c in ORDER}
-    print('VALIDATE: %s %s, commit %s, both bundles complete, packages match the release manifest' % (release.get('version_full'), args.channel, release['commit'][:12]))
+    print('VALIDATE: %s %s, commit %s, both bundles complete, packages match the release manifest' % (release.get('version_full') or release['version'], args.channel, release['commit'][:12]))
     if mode == 'validate':
         print('Nothing was pushed; no network and no butler used.'); return 0
     project = (projects[args.target] if args.target else None) or 'example/project'       # a dry run contacts nobody; the name is only printed
@@ -218,8 +219,12 @@ def main(argv=None, run=execute, root=ROOT, config=CONFIG, ledger_path=LEDGER, g
     if public:
         if not args.confirm_public: raise Refusal('a public push needs --confirm-public')
         if not gate_allows_public(gate): raise Refusal('the release gate does not record a GO with a named developer approval')
-        rehearsal = pushed(ledger, projects['test'] or '', version, manifest_sha) if projects['test'] else {}
-        if set(rehearsal) != set(ORDER): raise Refusal('no finished rehearsal of this exact content on the test target (both channels) in the ledger')
+        if args.waive_rehearsal:
+            if not args.waive_rehearsal.strip(): raise Refusal('--waive-rehearsal needs a reason')
+            print('REHEARSAL WAIVED by the owner: %s' % args.waive_rehearsal)
+        else:
+            rehearsal = pushed(ledger, projects['test'] or '', version, manifest_sha) if projects['test'] else {}
+            if set(rehearsal) != set(ORDER): raise Refusal('no finished rehearsal of this exact content on the test target (both channels) in the ledger')
     done = pushed(ledger, project, version, manifest_sha)
     todo = [c for c in ORDER if c not in done and (not args.only or c == args.only)]
     if args.only and args.only == 'linux' and 'windows' not in done: raise Refusal('--only linux needs windows already pushed with this content (a retry, not a new release)')
@@ -233,7 +238,7 @@ def main(argv=None, run=execute, root=ROOT, config=CONFIG, ledger_path=LEDGER, g
             record(ledger, project, version, channel, manifest_sha, 'failed'); save_ledger(ledger_path, ledger)
             print('INCOMPLETE: the %s push failed (exit %s); the release is not complete, the other channel was not touched. Diagnose, then run the same command again.' % (channel, result.returncode), file=sys.stderr)
             return 2
-        record(ledger, project, version, channel, manifest_sha, 'pushed'); save_ledger(ledger_path, ledger)
+        record(ledger, project, version, channel, manifest_sha, 'pushed', note=('rehearsal waived: ' + args.waive_rehearsal) if public and args.waive_rehearsal else None); save_ledger(ledger_path, ledger)
         if not wait_for_status(run, args.butler, project, channel, version, sleep):
             print('UNCONFIRMED: butler status does not show %s at %s as a processed build; check it by hand (butler status %s) before going on.' % (channel, version, project), file=sys.stderr)
             return 2

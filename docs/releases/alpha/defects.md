@@ -226,7 +226,7 @@ Funktion gebaut und getestet; nichts veröffentlicht. Status **PASS mit Auflagen
 |---|---|---|---|
 | A14-01 | P2 | **Windows ungeprüft:** Defold-`http.request`, TLS und die Karte dort NOT RUN | E-5 (Windows-Gerät) |
 | A14-02 | P2 | **Die echte Antwort mit `latest` ist nicht belegt:** die öffentliche Seite hat noch keinen Kanal (404 „invalid channel“), die Testseite antwortet „invalid game“ wie eine nicht existierende; belegt sind Status 404, 400 und Status 0 in der echten Engine und die Auswertung durch Mock-Tests | nach WP11 mit einem Build mit Versionsnummer |
-| A14-03 | P2 | **Standard AN** der Einstellung UPDATE CHECK: itch.io sieht die IP-Adresse; Entscheidung des Inhabers | **entschieden 2026-12-01: standardmäßig AN** |
+| A14-03 | P2 | **Standard AN** der Einstellung UPDATE CHECK: itch.io sieht die IP-Adresse; Entscheidung des Inhabers | **entschieden 2026-11-30: standardmäßig AN** |
 | A14-04 | P3 | Release-Paket, Sichtbarkeit der Einstellung im Release, `update_target` im Paket, Controller und andere Auflösungen NOT RUN | finaler Bau |
 | A14-05 | P3 | Build-Metadaten werden ignoriert: eine neue RC-Nummer derselben Version zeigt keine Meldung; keine dauerhaft übersprungene Version | dokumentiert (Vorgabe des WP) |
 | A14-06 | P3 | `sys.open_url` nur mit Attrappe belegt (kein Browserstart in der Engine) | dokumentiert |
@@ -243,7 +243,20 @@ Nichts veröffentlicht. Status **PASS mit Auflagen** ([ALPHA-15.md](ALPHA-15.md)
 | A15-04 | P2 | **Windows ungeprüft:** Speicherpfad `%APPDATA%\riff_racers`, `sys.save` und Umbenennen, Migration mit zwei Builds | Inhaber (E-5), nach dem finalen Bau |
 | A15-05 | P3 | Dauerhaftigkeit bei Stromausfall nicht gemessen; Atomarität nur unter Linux belegt (temporäre Datei + Umbenennen), die Behauptung in `storage.lua` war vorher unbelegt | dokumentiert |
 | A15-06 | P3 | Profil (`riff_racers`) und Rewind-Highlights (`riff-racers`) liegen in zwei Ordnern; nicht angeglichen, weil ohne Migration jeder Stand verwaisen würde | im Pfadvertrag |
-| A15-07 | P3 (behoben) | Kein bewusster Neuanfang im Schutzmodus | **NEW PROFILE** (2026-12-01, Entscheidung des Inhabers): Rückfrage, Dateien werden umbenannt (`*.kept-<Zeit>`), nichts gelöscht; nativ in der Oberfläche geprüft. Zurück zum alten Stand nur von Hand |
+| A15-07 | P3 (behoben) | Kein bewusster Neuanfang im Schutzmodus | **NEW PROFILE** (2026-11-30, Entscheidung des Inhabers): Rückfrage, Dateien werden umbenannt (`*.kept-<Zeit>`), nichts gelöscht; nativ in der Oberfläche geprüft. Zurück zum alten Stand nur von Hand |
 | A15-08 | P3 | `.migration-backup` ist inhaltsgleich, aber nicht byte-gleich zur alten Datei (Defold schreibt Tabellenschlüssel in wechselnder Reihenfolge) | dokumentiert, native Prüfung über einen Start von der Sicherung |
 | A15-09 | P3 | Itch-App-Update und zwei hochgeladene Versionen NOT RUN | nach dem finalen Bau |
+
+## S. Final build 0.1.0-alpha.1 (2026-11-30)
+
+Gebaut aus `1db484ef`, geprüft, **GO des Inhabers** ([release-gate.md](release-gate.md)). Belege: [artifacts/final/](artifacts/final/README.md).
+
+| ID | Schwere | Befund | Stand |
+|---|---|---|---|
+| A16-01 | P2 (behoben) | **Die Standard-Rechteliste von `license_audit.py` war veraltet** (`artifacts/alpha04/audio-runtime-asset-list.csv`, 15 REVIEW vor dem Audio-Austausch): das Audit meldete die fünf ersetzten Schleifen noch als REVIEW | für den Release mit der neu erzeugten Liste gelaufen (`final_audit.py assets`): 122 CLEAR / 10 REVIEW. **Zu tun:** den Standardwert auf die neu erzeugte Liste umstellen |
+| A16-02 | P2 | **Java nicht gepinnt für diesen Bau** (System-JDK Fedora OpenJDK 25.0.5); der gepinnte Temurin-Installer wurde nicht benutzt. Ein Neubau hätte die Windows-Abnahme entwertet | G15 FAIL, vom Inhaber im GO übernommen |
+| A16-03 | P3 | `final_audit.py assets` überschreibt beim Aufruf den Sprint-4-Bericht `docs/engineering/audio-sprint-4/final/license-audit.json` (Nebenwirkung; zurückgesetzt) | dokumentiert |
+| A16-04 | P3 | `publish_itch.py` druckte `None` als Version bei einem Bau ohne `+rc`; behoben. Neu: `--waive-rehearsal REASON` (nur öffentlich, mit Grund, im Ledger vermerkt, ersetzt nie das GO) | behoben, getestet |
+| A16-05 | P3 | In `licenses/assets/registry.json` steht dreimal die URL `github.com/dcschmid/game-audio-forge` (Ihr Werkzeug) | Entscheidung des Inhabers |
+| A16-06 | P3 | Die Datumsangabe „2026-12-01“ in Berichten von ALPHA-14/15 war falsch (richtig: 2026-11-30) | korrigiert |
 

@@ -233,8 +233,18 @@ class Releases(unittest.TestCase):
         gate = (versioning.ROOT / 'docs/releases/alpha/release-gate.md').read_text()
         rows = re.findall(r'^\| (G\d\d) \|.*?\| \*\*(PASS|FAIL|NOT RUN|BLOCKED|N/A)\*\* \|', gate, re.M)
         self.assertEqual([r[0] for r in rows], ['G%02d' % i for i in range(1, 21)])
-        self.assertIn('**Entscheidung: BLOCKED**', gate)
-        self.assertIn('**Entwicklerfreigabe:** nicht erteilt', gate)
+        decision = re.search(r'\*\*Entscheidung: (GO|NO-GO|BLOCKED)\*\*(.*?)\n\n', gate, re.S)
+        self.assertIsNotNone(decision, 'the gate must state GO, NO-GO or BLOCKED')
+        approval = re.search(r'\*\*Entwicklerfreigabe:\*\*([^\n]*)', gate)[1]
+        if decision[1] == 'GO':
+            # A GO is the developer's explicit decision: it needs a name, a date and the commit, and it must NAME every row that is not green (it never turns them green).
+            self.assertRegex(approval, r'20\d\d-\d\d-\d\d'); self.assertRegex(approval, r'\b[0-9a-f]{40}\b'); self.assertNotIn('nicht erteilt', approval)
+            named = set(re.findall(r'G\d\d', decision[2]))
+            for first, last in re.findall(r'G(\d\d) bis G(\d\d)', decision[2]): named.update('G%02d' % n for n in range(int(first), int(last) + 1))
+            open_rows = {g for g, status in rows if status not in ('PASS', 'N/A')}
+            self.assertEqual(sorted(open_rows - named), [], 'a GO has to name every open row')
+        else:
+            self.assertIn('nicht erteilt', approval)
         stale = json.loads((versioning.ROOT / 'docs/releases/alpha/artifacts/alpha10/rc-manifest-candidate-dcc468cd-STALE.json').read_text())
         self.assertEqual(stale['status'], 'stale')
 
@@ -365,8 +375,18 @@ class Releases(unittest.TestCase):
                 public = ['--mode', 'push', '--target', 'public', '--rc-manifest', str(root / 'rc-frozen.json')] + ok
                 with self.assertRaises(publish_itch.Refusal): go(public)                                   # no --confirm-public
                 with self.assertRaises(publish_itch.Refusal): go(public + ['--confirm-public'])            # gate is BLOCKED
-                (root / 'gate.md').write_text('**Entscheidung: GO**\n**Entwicklerfreigabe:** Daniel, 2026-12-01, 0.1.0-alpha.9+rc.1, aaaaaaaaaaaa\n')
+                (root / 'gate.md').write_text('**Entscheidung: GO**\n**Entwicklerfreigabe:** Daniel, 2026-11-30, 0.1.0-alpha.9+rc.1, aaaaaaaaaaaa\n')
                 with self.assertRaises(publish_itch.Refusal): go(public + ['--confirm-public'], ledger_file=root / 'empty-ledger.json')   # no rehearsal on file
+                # The owner may waive the rehearsal in writing: it needs a reason, is printed and stays in the ledger; every other gate still applies.
+                with self.assertRaises(publish_itch.Refusal): go(public + ['--confirm-public', '--waive-rehearsal', '  '], ledger_file=root / 'waiver-ledger.json')
+                (root / 'gate.md').write_text('**Entscheidung: BLOCKED**\n**Entwicklerfreigabe:** nicht erteilt\n')
+                with self.assertRaises(publish_itch.Refusal): go(public + ['--confirm-public', '--waive-rehearsal', 'owner decision'], ledger_file=root / 'waiver-ledger.json')    # a waiver does not replace the GO
+                (root / 'gate.md').write_text('**Entscheidung: GO**\n**Entwicklerfreigabe:** Daniel, 2026-11-30, 0.1.0-alpha.9+rc.1, aaaaaaaaaaaa\n')
+                calls.clear()
+                self.assertEqual(go(public + ['--confirm-public', '--waive-rehearsal', 'owner decision'], ledger_file=root / 'waiver-ledger.json'), 0)
+                self.assertEqual([c[4] for c in calls if c[1] == 'push'], ['acct/page:windows', 'acct/page:linux'])
+                waived = json.loads((root / 'waiver-ledger.json').read_text())['entries']
+                self.assertTrue(waived and all(e['note'] == 'rehearsal waived: owner decision' for e in waived))
                 calls.clear()
                 self.assertEqual(go(public + ['--confirm-public']), 0)
                 self.assertEqual([c[4] for c in calls if c[1] == 'push'], ['acct/page:windows', 'acct/page:linux'])

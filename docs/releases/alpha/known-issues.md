@@ -1,6 +1,6 @@
 # Riff Racers Alpha — Known issues
 
-Build: **Alpha v0.1.0-alpha.1** (release candidate +rc.1) · Linux and Windows (x86-64) · English only.
+Build: **Alpha v0.1.0-alpha.1** · Linux and Windows (x86-64) · English only.
 This list contains only things that were observed and checked. If you find something that is not listed, please report it (see `FEEDBACK.txt` in the download, or the comments on the itch.io page).
 
 ## Platform status
@@ -34,4 +34,4 @@ This list contains only things that were observed and checked. If you find somet
 - Two-player co-op on real controllers.
 - Listening to the full soundtrack on speakers and headphones.
 
-Last updated: 2026-11-30.
+Last updated: 2026-11-30 (final build).

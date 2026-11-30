@@ -1,0 +1,9 @@
+
+real	12m37,720s
+user	85m44,412s
+sys	2m1,905s
+
+real	1m11,950s
+user	3m21,650s
+sys	0m33,407s
+chain finished rc=0

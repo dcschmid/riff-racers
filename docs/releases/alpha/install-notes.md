@@ -50,7 +50,7 @@ In the itch.io download the game asks itch.io **once at start** whether a newer 
 
 ### Check your download (optional)
 
-Linux: `sha256sum RiffRacers-Alpha-…zip`. Windows (PowerShell): `Get-FileHash RiffRacers-Alpha-…zip -Algorithm SHA256`. The values for the current build are on this page **[add them after the final rebuild]**.
+Linux: `sha256sum RiffRacers-Alpha-…zip`. Windows (PowerShell): `Get-FileHash RiffRacers-Alpha-…zip -Algorithm SHA256`. SHA-256 of the current build (`0.1.0-alpha.1`): Linux `6f9d623feddf53a769fd4aa6dfe7b29d273da89e1dfb9887673c2c422e9ec7a3`, Windows `ab3994030c34096750b69f4fbda6d5a5699e15a070ae48a0f168935cce03ade8`. itch.io may repackage a ZIP; the files inside are what counts.
 
 ### Problems
 
