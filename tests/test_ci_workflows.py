@@ -103,6 +103,8 @@ class WorkflowPolicy(unittest.TestCase):
             source = text(name)
             self.assertIn("python-version: '%s'" % lock['python'], source, name)
             self.assertIn('runs-on: ' + lock['runner_image'], source, name)
+        for name in ('ci.yml', 'release-build.yml'):
+            self.assertIn('install -y --no-install-recommends ' + ' '.join(lock['apt_packages']), text(name), name)
         self.assertRegex(lock['jdk']['sha256'], r'^[0-9a-f]{64}$')
         self.assertIn(lock['jdk']['release'].replace('+', '%2B'), lock['jdk']['url'])
         requirements = (ROOT / 'tools/ci/requirements-ci.txt').read_text()

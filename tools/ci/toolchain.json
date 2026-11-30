@@ -5,9 +5,10 @@
  "python": "3.14.10",
  "python_requirements": "tools/ci/requirements-ci.txt",
  "apt_packages": [
-  "lua5.4"
+  "lua5.4",
+  "ffmpeg"
  ],
- "apt_note": "installed unpinned from the Ubuntu archive of the runner image; only the test interpreter for tools/validation, nothing from it is shipped",
+ "apt_note": "installed unpinned from the Ubuntu archive of the runner image; lua5.4 is the test interpreter of tools/validation, ffmpeg (with ffprobe) is used by the audio tests (found by the first hosted run); nothing from them is shipped",
  "jdk": {
   "vendor": "Eclipse Temurin",
   "release": "jdk-25.0.5.1+2",

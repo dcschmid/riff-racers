@@ -1,6 +1,6 @@
 # GitHub-Actions-Runbook (ALPHA-13)
 
-**Stand 2026-11-30: die Workflows sind geschrieben, geprüft und committet, aber noch nie auf GitHub gelaufen** (nichts gepusht; Läufe auf den gehosteten Runnern sind NOT RUN). Jede Aussage über „läuft in der CI“ gilt erst nach dem ersten echten Lauf.
+**Stand 2026-11-30: `ci.yml` ist einmal auf GitHub gelaufen und FEHLGESCHLAGEN** (Run 46453430645, 49,8 Minuten: `ffmpeg`/`ffprobe` fehlten, ein bitgenauer Vergleich scheiterte; Korrekturen lokal, auf einem Runner nicht bestätigt). `release-build.yml` und `release-verify.yml` sind noch nie gelaufen (NOT RUN). Jede Aussage „läuft in der CI“ gilt erst nach einem grünen Lauf.
 
 ## 1. Die drei Workflows
 
@@ -46,7 +46,7 @@ Darum liegt `BUTLER_API_KEY` **nicht** in GitHub. Die CI baut und belegt, der Up
 
 ## 5. Speicher, Aufbewahrung, Kosten
 
-Das Repository ist privat: Standard-Runner verbrauchen Ihr Freikontingent an Minuten, Artefakte Ihren Speicher (laut [GitHub-Dokumentation](https://docs.github.com/en/billing/concepts/product-billing/github-actions) 500 MB für Free, geteilt mit Packages; die Zeile für persönliche Free-Konten habe ich nicht eingesehen, Ihr Kontostand ist über die API nicht lesbar). Das Artefakt eines Release-Builds ist etwa **295 MB** (ZIPs, Manifeste, Logs ohne HTML-Berichte; mit den entpackten Bundles wären es 758 MB). Darum: **Aufbewahrung 7 Tage**, nur ein Release-Artefakt gleichzeitig, ältere mit `gh api -X DELETE repos/dcschmid/riff-racers/actions/artifacts/<id>` löschen. `ci.yml` erzeugt keine Artefakte. Ein Lauf der CI-Validierung braucht auf dem eigenen Rechner rund 5 bis 7 Minuten; die Laufzeit auf den Runnern ist unbekannt. **Jeder Push auf `main` oder `demo` startet `ci.yml` und verbraucht Minuten.**
+Das Repository ist privat: Standard-Runner verbrauchen Ihr Freikontingent an Minuten, Artefakte Ihren Speicher (laut [GitHub-Dokumentation](https://docs.github.com/en/billing/concepts/product-billing/github-actions) 500 MB für Free, geteilt mit Packages; die Zeile für persönliche Free-Konten habe ich nicht eingesehen, Ihr Kontostand ist über die API nicht lesbar). Das Artefakt eines Release-Builds ist etwa **295 MB** (ZIPs, Manifeste, Logs ohne HTML-Berichte; mit den entpackten Bundles wären es 758 MB). Darum: **Aufbewahrung 7 Tage**, nur ein Release-Artefakt gleichzeitig, ältere mit `gh api -X DELETE repos/dcschmid/riff-racers/actions/artifacts/<id>` löschen. `ci.yml` erzeugt keine Artefakte. Ein Lauf der vollen CI-Validierung brauchte auf dem Runner **49,8 Minuten** (auf dem eigenen Rechner rund 10 Minuten im frischen Klon). **Jeder Push auf `main` oder `demo` startet `ci.yml` und verbraucht Minuten.**
 
 ## 6. Empfohlene Einstellung (nicht von mir geändert)
 

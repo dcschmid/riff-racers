@@ -31,10 +31,10 @@ jobs:
         with:
           python-version: '3.14.10'
 
-      - name: System packages for the test interpreter
+      - name: System packages (Lua test interpreter, ffmpeg/ffprobe for the audio tests)
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends lua5.4
+          sudo apt-get install -y --no-install-recommends lua5.4 ffmpeg
 
       - name: Python test dependencies (exact versions, hashes required)
         run: |

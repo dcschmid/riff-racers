@@ -211,7 +211,7 @@ Nichts gepusht, kein Lauf auf GitHub, kein Secret, kein Upload. Status: Workflow
 
 | ID | Schwere | Befund | Stand |
 |---|---|---|---|
-| A13-01 | P2 | **Kein Lauf der Workflows auf GitHub.** Syntax, Runner-Image, `gh api …/zip`, Laufzeit und Speicher sind unbewiesen; `actionlint` lief nicht (Download und Ausführung wurde abgelehnt) | nach dem ersten Push: `ci.yml` beobachten, `release-build.yml` einmal als Probe |
+| A13-01 | P2 | **Erster Lauf von `ci.yml` (2026-11-30) FEHLGESCHLAGEN nach 49,8 min** (A13-09, A13-10); `release-build.yml` und `release-verify.yml` sind nie gelaufen: Build-Server, `gh api …/zip` und Speicher unbewiesen; `actionlint` lief nicht (Download und Ausführung wurde abgelehnt) | nach dem ersten Push: `ci.yml` beobachten, `release-build.yml` einmal als Probe |
 | A13-02 | P1 (Gate G17, bedingt) | **Kein CI-Upload möglich:** auf diesem Konto fehlen geschützter Branch (API 403, Plan) und Umgebung mit Prüfern (Doku: erst Pro/Team für private Repositories); nach dem WP gibt es dann keinen CI-Upload. Der Upload bleibt lokal (ALPHA-12); `BUTLER_API_KEY` liegt nicht in GitHub | Entscheidung des Inhabers (Plan ändern oder lokal bleiben) |
 | A13-03 | P2 | **Artefakt-Speicher:** ein Release-Artefakt hat rund 295 MB, die Free-Quote beträgt laut Doku 500 MB (geteilt mit Packages); ein zweites Artefakt passt nicht daneben | Aufbewahrung 7 Tage, Löschen von Hand, [ci-runbook.md](ci-runbook.md) §5 |
 | A13-04 | P2 | **Defold-Build-Server:** `native/riff_window` wird auf `build.defold.com` gebaut; die CI braucht den Dienst und schickt die Quellen der Erweiterung dorthin | dokumentiert; Erreichbarkeit aus der CI unbewiesen |
@@ -219,3 +219,7 @@ Nichts gepusht, kein Lauf auf GitHub, kein Secret, kein Upload. Status: Workflow
 | A13-06 | P3 | Repository-Einstellung „SHA-Pinning erzwingen“ steht auf false | auf Wunsch des Inhabers |
 | A13-07 | P3 | Jeder Push auf `main`/`demo` startet `ci.yml` und verbraucht Freikontingent an Minuten (private Repositories) | dokumentiert |
 | A13-08 | P2 (behoben) | **Frischer Klon von `origin`: sechs Tests in `tests/test_audio_final.py` schlugen fehl** (Sprint-4-Historie `118b04c..18fc682a` fehlt, seit `demo` auf dem Squash-Commit von `origin/main` sitzt; sie existiert dort nur als `refs/pull/2/head`). Lokal fiel es nicht auf, weil der Objektspeicher die Commits hat | behoben: Tests werden bei fehlender Historie übersprungen; lokal laufen sie weiter. Folge: in der CI sind diese sechs Audits übersprungen |
+| A13-09 | P2 (Korrektur lokal) | **`ffmpeg` und `ffprobe` fehlen auf dem GitHub-Runner:** 11 von 12 fehlgeschlagenen Testdateien (Audio-Tests, Lautheitsmessung in `test_world_mix`) | `ffmpeg` in die Systempakete beider Workflows; auf einem Runner noch nicht bestätigt |
+| A13-10 | P2 (Korrektur lokal) | **Bitgenauer Vergleich der Reaktions-Clips mit den eingecheckten Dateien** (`test_reactions.test_generator_is_deterministic`) scheitert auf anderer Hardware an den letzten Float-Bits | Vergleich mit Toleranz 1e-5, Lauf-zu-Lauf bleibt bitgenau; auf einem Runner noch nicht bestätigt |
+| A13-11 | P2 | **Laufzeit der vollen Validierung auf dem Runner: 49,8 Minuten** (2 Kerne), je Push auf `main`/`demo`; Freikontingent für private Repositories begrenzt | Entscheidung des Inhabers über den Umfang der CI |
+

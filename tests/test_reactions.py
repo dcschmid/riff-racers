@@ -155,7 +155,15 @@ class ShippedClips(unittest.TestCase):
                 rc.build_driver('mika_blaze', DATA, folder('mika_blaze'), target)
             for name in ALL:
                 self.assertEqual((Path(a) / f'{name}.glb').read_bytes(), (Path(b) / f'{name}.glb').read_bytes(), name)
-                self.assertEqual((Path(a) / f'{name}.glb').read_bytes(), (folder('mika_blaze') / f'{name}.glb').read_bytes(), name + ' is up to date')
+                # The committed clips were generated on another CPU: float32 values may differ in the last bits (the first hosted CI run showed it), so
+                # "up to date" means the same motion within a tight tolerance, not the same bytes. Two builds on one machine stay byte-identical (above).
+                built, committed = rc.Clip(Path(a) / f'{name}.glb'), rc.Clip(folder('mika_blaze') / f'{name}.glb')
+                self.assertEqual((built.names, built.order, built.frames), (committed.names, committed.order, committed.frames), name + ' is up to date')
+                np.testing.assert_allclose(built.times, committed.times, atol=1e-6, err_msg=name)
+                for channel in ('T', 'R', 'S'):
+                    one, two = getattr(built, channel), getattr(committed, channel)
+                    self.assertEqual(sorted(one), sorted(two), name + ' is up to date')
+                    for joint in one: np.testing.assert_allclose(one[joint], two[joint], atol=1e-5, err_msg='%s %s %s' % (name, channel, joint))
 
 
 class ReactionContent(unittest.TestCase):
