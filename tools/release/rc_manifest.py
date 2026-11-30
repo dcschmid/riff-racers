@@ -85,8 +85,8 @@ def create(version, channel):
             'checked_out_commit_when_created': head, 'working_tree_clean_when_created': clean, 'archives': archives, 'bundles': bundles}
 
 
-def verify(manifest):
-    output = ROOT / 'dist' / manifest['channel'] / manifest['version']
+def verify(manifest, root=None):
+    output = (root or ROOT) / 'dist' / manifest['channel'] / manifest['version']
     problems = []
     for archive in manifest['archives']:
         package = output / 'packages' / archive['filename']

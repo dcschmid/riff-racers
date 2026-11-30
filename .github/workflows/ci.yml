@@ -1,0 +1,48 @@
+# Ordinary CI: tests only. It has no secrets, no upload, no release step; a push, a tag or a pull request can never publish anything.
+# The release path is the separate, manually started workflow release-build.yml (see docs/releases/alpha/ci-runbook.md).
+name: CI
+
+on:
+  push:
+    branches: [main, demo]
+  pull_request:
+    branches: [main, demo]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  tests:
+    name: Validate (${{ github.event_name == 'pull_request' && 'quick' || 'full' }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Python (pinned in tools/ci/toolchain.json)
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.14.10'
+
+      - name: System packages for the test interpreter
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends lua5.4
+
+      - name: Python test dependencies (exact versions, hashes required)
+        run: |
+          python -m venv .cache/ui-qa
+          .cache/ui-qa/bin/python -m pip install --require-hashes --only-binary=:all: -r tools/ci/requirements-ci.txt
+
+      - name: Validate (quick on pull requests, the full gate on pushes)
+        env:
+          EVENT: ${{ github.event_name }}
+        run: |
+          if [ "$EVENT" = "pull_request" ]; then ./tools/validate --quick; else ./tools/validate; fi
