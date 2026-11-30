@@ -10,7 +10,7 @@
 | 2 | **Ausdrückliche Freigabe zur öffentlichen Veröffentlichung**, getrennt vom GO | **fehlt** |
 | 3 | Finaler RC: `rc_manifest.py create` meldet `status=frozen`, `rc_manifest.py verify` PASS, Ordner = ZIP-Inhalt | **fehlt** (nur der veraltete Kandidat `dcc468cd`, `stale`) |
 | 4 | WP12: `butler` aus vertrauenswürdiger Quelle, Version festgehalten; Konto und Slug aus der autorisierten Seite bestätigt (`brimframe/riff-racers`); **private Testseite** für Proben | **fehlt** (`butler` nicht installiert) |
-| 5 | Kanäle festgelegt: stabil `windows` und `linux`, ohne Version im Namen (WP12); `publish_itch.py` hängt heute `-beta` an und schiebt die ZIP statt des Bundle-Ordners, das ist in WP12 anzupassen (A11-03) | offen |
+| 5 | Kanäle `windows` und `linux` ohne Version im Namen, Push des Bundle-Ordners, Allowlist in `tools/release/itch-targets.json` (ALPHA-12 umgesetzt: [itch-deploy-runbook.md](itch-deploy-runbook.md)); `test`-Projekt dort noch leer | **Skript fertig, Testseite fehlt** |
 | 6 | Pre-Publication-Liste der [Metadaten-Checkliste](itch-metadata-checklist.md) §7 vollständig abgehakt | offen |
 | 7 | Rechte: Lizenz-Audit am **finalen** Bundle (`license_audit.py`), keine Stability-Pflichten | offen |
 | 8 | Letzter geprüfter Build archiviert (§5) | offen |
@@ -20,8 +20,8 @@ Keine Zugangsdaten in Repository, Build oder Logs: `butler login` macht der Inha
 ## 2. Reihenfolge
 
 1. **Erstveröffentlichung: Seite bleibt privat** (Entwurf oder Restricted; der Klickpfad steht in der Checkliste §1, ob einzelne Dateien versteckt werden können, ist ohne Zugang **nicht geprüft**). Ein Push auf eine öffentliche Seite kann sofort live gehen, deshalb steht das GO **vor** dem ersten Push.
-2. Trockenlauf: `python3 tools/release/publish_itch.py <Version> <Kanal>` (ohne `--publish`) listet die Befehle; Namen, Größen und Hashes gegen das RC-Manifest lesen.
-3. **Nacheinander** pushen (keine atomare Veröffentlichung unterstellen): zuerst Windows, dann Linux, je ein `butler push <Bundle-Ordner> brimframe/riff-racers:<kanal> --userversion <Version>` (Befehlsform nach WP12; das Skript gibt sie aus). Nach jedem Push `butler status brimframe/riff-racers` lesen: Version und Build je Kanal müssen die Freigabe-Version zeigen.
+2. Trockenlauf: `./scripts/publish-itch.sh <Version> <Kanal> --mode dry-run --butler <gepinntes butler>` (offline, ohne Login) prüft den Ordner, vergleicht Butlers Dateizahl mit dem Ordner und schiebt nichts; Namen, Größen und Hashes gegen das RC-Manifest lesen.
+3. **Nacheinander** pushen (keine atomare Veröffentlichung unterstellen): das Skript schiebt zuerst `windows`, dann `linux` mit `--mode push --target test|public` und den vier Freigabewerten (Version, Commit, beide ZIP-Hashes), liest nach jedem Push `butler status` und bricht beim ersten Fehler mit INCOMPLETE ab. Der Versionsabgleich der Kanäle ist Teil des Skripts; sein Lauf ist unten zu protokollieren.
 4. **Teilfehler:** Schlägt ein Push fehl oder steht ein Kanal auf einer anderen Version, ist das Release **unvollständig**: sofort dem Inhaber melden, keine Erfolgsmeldung, nur den fehlenden Kanal kontrolliert wiederholen (kein automatisches Wiederholen in Schleifen), Seite privat lassen.
 5. **Heruntergeladene Builds prüfen** (Testkonto, itch-App und manueller Download): pro Plattform
    `python3 tools/release/verify_download.py <rc-manifest.json> --platform linux-x86_64 <ZIP oder installierter Ordner> [--allow-extra '<Dateien der itch-App>']`

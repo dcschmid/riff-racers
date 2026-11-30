@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "tool": "butler",
+ "version": "v15.32.0",
+ "ref": "336f95416289de8fd17589000d48de5526c1a8f2",
+ "built": "Oct  6 2026 @ 06:11:19",
+ "platform": "linux-amd64",
+ "source": "https://broth.itch.zone/butler/linux-amd64/LATEST/archive/default",
+ "documentation": "https://itch.io/docs/butler/installing.html",
+ "archive_sha256": "2335971394ef6596f95ded0833e85ee28755e13761716ef4c91d6b11f69162f5",
+ "binary_sha256": "85ee65c71b59412a83d83bf332faab62c2c38f0ed569c9b13dadadf9823c7129",
+ "fetched": "2026-11-30",
+ "verified_against_publisher_checksum": false,
+ "note": "broth.itch.zone is the documented permanent source for automation; it publishes no checksum, so these hashes were computed at download and pin this exact binary. A newer butler is adopted only on purpose: python3 tools/release/fetch_butler.py --update-lock, then re-run the tests."
+}

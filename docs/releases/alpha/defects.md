@@ -180,7 +180,7 @@ Kein Spielcode geändert; nichts gebaut oder veröffentlicht. Entscheidung: **BL
 |---|---|---|---|
 | A10-01 | P1 (Gate) | **WP12–15 sind nicht ausgeführt** (Butler-Pipeline, GitHub Actions, Ingame-Update-Hinweis, Savegame-Migration); das WP verlangt das Einfrieren nach WP14/15. Gate G16–G20 BLOCKED | Inhaber: WP12–15 beauftragen oder ausdrücklich aus dem Umfang nehmen |
 | A10-02 | P1 (Gate) | **Der vorhandene Kandidat `dcc468cd` ist veraltet** (16 Commits, 20 Spiel-/Asset-Dateien weiter: Audio-Austausch, Lizenztexte, Versionszeile) und passt nicht zum Rechteinventar; `LICENSE.txt` und `FEEDBACK.txt` fehlen im Bundle. Darf nicht veröffentlicht werden | finaler Bau nach WP14/15 |
-| A10-03 | P3 (Werkzeug) | `publish_itch.py` schiebt die geprüfte ZIP, WP12 verlangt Bundle-Verzeichnisse als Payload | in WP12 zu entscheiden |
+| A10-03 | P3 (Werkzeug) | `publish_itch.py` schiebt die geprüfte ZIP, WP12 verlangt Bundle-Verzeichnisse als Payload | **behoben in ALPHA-12:** das Skript schiebt Bundle-Ordner |
 | A10-04 | P3 | `defects.md` führt erledigte Punkte teils noch als offen (z. B. A8-07 durch ALPHA-09, A9-01 bleibt offen); vor dem GO zu bereinigen, damit die P2-Liste stimmt | vor GO |
 
 ## N. ALPHA-11 (Publish, Verify & Hotfix Workflow, 2026-11-30)
@@ -191,5 +191,16 @@ Nichts veröffentlicht, nichts hochgeladen. Status **BLOCKED** ([ALPHA-11.md](AL
 |---|---|---|---|
 | A11-01 | P2 (Werkzeug, behoben) | **Mein Aufnahmewerkzeug aus ALPHA-09 hat 706 Laufzeitdateien in das entpackte Linux-Bundle geschrieben** (`RiffRacers/build/alpha09/…`: Datenbanken, Logs, Einstellungen): relativer `--out`, die Release-Engine lief mit dem Bundle als Arbeitsverzeichnis. Die ZIPs waren nie betroffen; das erste RC-Manifest von ALPHA-10 nannte deshalb 800 statt 94 Linux-Dateien | behoben: `media_capture.py` löst `--out` absolut auf, der Fremdordner ist gelöscht, `rc_manifest.py` prüft Bundle-Ordner und ZIP-Inhalt Datei für Datei und lehnt Abweichungen ab (Test); Zahlen in ALPHA-10 und Gate korrigiert |
 | A11-02 | P1 (Gate) | **Keine Veröffentlichung möglich:** Voraussetzung ist ein GO aus ALPHA-10 und die ausdrückliche Freigabe; beides liegt nicht vor (ALPHA-10 BLOCKED). Zusätzlich fehlen WP12 (Butler, Testseite) und der finale RC | Inhaber |
-| A11-03 | P3 | Kanalnamen: `publish_itch.py` hängt `-beta` an (`linux-beta`), WP12 verlangt stabile Kanäle `windows` und `linux` ohne Version/Kanal im Namen | in WP12 zu entscheiden; Plan in [release-protocol.md](release-protocol.md) |
+| A11-03 | P3 | Kanalnamen: `publish_itch.py` hängt `-beta` an (`linux-beta`), WP12 verlangt stabile Kanäle `windows` und `linux` ohne Version/Kanal im Namen | **behoben in ALPHA-12:** stabile Kanäle `windows`/`linux`, kein Suffix |
+
+## O. ALPHA-12 (Butler & itch.io Deployment Pipeline, 2026-11-30)
+
+Kein Upload, kein Login, kein öffentlicher Push. Status: Skript PASS, **Testseiten-Abnahme BLOCKED** ([ALPHA-12.md](ALPHA-12.md)).
+
+| ID | Schwere | Befund | Stand |
+|---|---|---|---|
+| A12-01 | P1 (Gate G16, bedingt) | **Keine private Testseite und kein `butler login`:** zwei Versionen hochladen, mit der itch-App installieren und aktualisieren, manueller Download und Delta-Größe sind NOT RUN | Inhaber ([itch-deploy-runbook.md](itch-deploy-runbook.md) §1, §4) |
+| A12-02 | P2 | butler v15.32.0 ist nur durch die beim Download berechneten Hashes gepinnt; broth veröffentlicht keine Prüfsumme | dokumentiert (`butler-lock.json`) |
+| A12-03 | P2 | **Unerprobt gegen itch.io:** Format von `butler status` (das Skript sucht Kanal und Version im Text), `+rc.N` in `--userversion`, `--hidden`, Tags aus den Kanalnamen; das öffentliche Projekt `brimframe/riff-racers` ist nur aus der Seiten-URL abgeleitet | erste Probe auf der Testseite |
+| A12-04 | P3 | Der alte Kandidat `dcc468cd` besteht die Prüfung für `public` nicht (`LICENSE.txt`, `FEEDBACK.txt` fehlen); gewollt, der finale Bau muss sie enthalten | finaler Bau |
 

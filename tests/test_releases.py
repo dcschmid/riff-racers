@@ -270,6 +270,109 @@ class Releases(unittest.TestCase):
             (folder / 'game').write_bytes(b'engine'); (folder / 'game').chmod(0o755); (folder / 'data.bin').write_bytes(b'data')
             self.assertEqual(verify_download.compare(manifest, 'linux-x86_64', folder)[0], [])
 
+    def _itch_fixture(self, root):
+        """A synthetic release 0.1.0-alpha.9+rc.1 (both bundles, ZIPs, release manifest, RC manifests, config, gate) under root."""
+        import hashlib
+        import zipfile
+        from release import rc_manifest
+        version, commit = '0.1.0-alpha.9', 'a' * 40
+        out = root / 'dist/beta' / version
+        (out / 'manifests').mkdir(parents=True); (out / 'packages').mkdir()
+        platforms, archives, bundles = {}, [], {}
+        for channel, key in (('windows', 'windows-x86_64'), ('linux', 'linux-x86_64')):
+            folder = out / channel / 'RiffRacers'; folder.mkdir(parents=True)
+            for name in ('game.arcd', 'game.projectc', 'game.dmanifest', 'README.txt', 'THIRD_PARTY_NOTICES.txt', 'LICENSE.txt', 'FEEDBACK.txt'): (folder / name).write_bytes(name.encode())
+            (folder / 'build-info.txt').write_text('GAME_VERSION=%s\nPLATFORM=%s\nCOMMIT=%s\n' % (version, channel, commit))
+            if channel == 'linux':
+                for name in ('RIFFRACERS.x86_64', 'riff-racers'): (folder / name).write_bytes(b'\x7fELF' + name.encode()); (folder / name).chmod(0o755)
+            else: (folder / 'RiffRacers.exe').write_bytes(b'MZ' + b'exe')
+            package = out / 'packages' / ('Riff-%s.zip' % channel)
+            with zipfile.ZipFile(package, 'w') as archive:
+                for path in sorted(folder.rglob('*')):
+                    info = zipfile.ZipInfo('RiffRacers/' + path.relative_to(folder).as_posix()); info.external_attr = (0o100000 | (path.stat().st_mode & 0o777)) << 16; archive.writestr(info, path.read_bytes())
+            digest = hashlib.sha256(package.read_bytes()).hexdigest()
+            platforms[key] = {'distribution': 'itch', 'filename': package.name, 'sha256': digest, 'size': package.stat().st_size}
+            archives.append({'platform': key, 'filename': package.name, 'size': package.stat().st_size, 'sha256': digest})
+            bundles[key] = rc_manifest.tree(out / channel)
+        (out / 'manifests/release.json').write_text(json.dumps({'version': version, 'version_full': version + '+rc.1', 'channel': 'beta', 'commit': commit, 'build_id': 'b1', 'dirty': False, 'platforms': platforms}))
+        for status in ('frozen', 'stale'):
+            (root / ('rc-%s.json' % status)).write_text(json.dumps({'status': status, 'version': version, 'channel': 'beta', 'commit': commit, 'build_id': 'b1', 'archives': archives, 'bundles': bundles}))
+        (root / 'targets.json').write_text(json.dumps({'channels': {'windows': 'windows-x86_64', 'linux': 'linux-x86_64'}, 'targets': {'public': {'project': 'acct/page'}, 'test': {'project': 'acct/page-test'}}}))
+        (root / 'gate.md').write_text('**Entscheidung: BLOCKED**\n**Entwicklerfreigabe:** nicht erteilt\n')
+        return version + '+rc.1', commit, {c: platforms[k]['sha256'] for c, k in (('windows', 'windows-x86_64'), ('linux', 'linux-x86_64'))}
+
+    def test_itch_deploy_script_refuses_everything_unapproved_and_pushes_in_order(self):
+        """ALPHA-12: no push without approval, wrong target/channel/version, missing or swapped bundle, hash drift, stale or duplicate content; network failure leaves INCOMPLETE."""
+        import tempfile
+        import types
+        from pathlib import Path
+        from release import publish_itch, rc_manifest
+        with tempfile.TemporaryDirectory() as raw:
+            root = Path(raw)
+            full, commit, hashes = self._itch_fixture(root)
+            calls, fail = [], set()
+            def butler(command):
+                calls.append(command)
+                if command[1] == 'push' and any(command[4].endswith(':' + ch) for ch in fail): return types.SimpleNamespace(returncode=1, stdout='', stderr='network error')
+                if command[1] == 'status': return types.SimpleNamespace(returncode=0, stdout='windows linux ' + full, stderr='')
+                return types.SimpleNamespace(returncode=0, stdout='', stderr='')
+            ledger, base = root / 'ledger.json', ['0.1.0-alpha.9', 'beta']
+            old = rc_manifest.ROOT; rc_manifest.ROOT = root
+            def go(extra, args=None, ledger_file=ledger):
+                return publish_itch.main((args or base) + extra, run=butler, root=root, config=root / 'targets.json', ledger_path=ledger_file, gate=root / 'gate.md', check_binary=False)
+            ok = ['--approve-version', full, '--approve-commit', commit[:12], '--approve-hash-windows', hashes['windows'], '--approve-hash-linux', hashes['linux']]
+            try:
+                self.assertEqual(go([]), 0); self.assertEqual(calls, [])                                   # default: local validation only, butler never called
+                for bad in (['--mode', 'push'], ['--mode', 'push', '--target', 'test', '--rc-manifest', str(root / 'rc-frozen.json')]):
+                    with self.assertRaises(publish_itch.Refusal): go(bad)                                  # no target / no approval
+                for tweak in (['--approve-version', '0.1.0-alpha.9+rc.2'], ['--approve-commit', 'b' * 12], ['--approve-hash-windows', '0' * 64], ['--approve-hash-linux', hashes['windows']]):
+                    with self.assertRaises(publish_itch.Refusal): go(['--mode', 'push', '--target', 'test', '--rc-manifest', str(root / 'rc-frozen.json')] + ok + tweak)
+                for wrong in (['0.1', 'beta'], ['0.1.0-alpha.9', 'dev'], ['0.1.0-alpha.9', 'nightly'], ['0.1.0-alpha.8', 'beta']):
+                    with self.assertRaises(publish_itch.Refusal): go([], wrong)                            # invalid version, wrong channel, unknown build
+                with self.assertRaises(SystemExit): go(['--target', 'elsewhere'])                          # not in the allowlist
+                self.assertEqual(calls, [])
+                with self.assertRaises(publish_itch.Refusal): go(['--mode', 'push', '--target', 'test', '--rc-manifest', str(root / 'rc-stale.json')] + ok)   # stale manifest
+                self.assertEqual(calls, [])
+                # swapped build, missing bundle and drift after the manifest was recorded
+                linux_exe = root / 'dist/beta/0.1.0-alpha.9/linux/RiffRacers/RIFFRACERS.x86_64'
+                original = linux_exe.read_bytes(); linux_exe.write_bytes(b'MZ')
+                with self.assertRaises(publish_itch.Refusal): go([])
+                linux_exe.write_bytes(original)
+                shutil_target = root / 'dist/beta/0.1.0-alpha.9/windows/RiffRacers'
+                moved = root / 'moved'; shutil_target.rename(moved)
+                with self.assertRaises(publish_itch.Refusal): go([])
+                moved.rename(shutil_target)
+                (shutil_target / 'game.arcd').write_bytes(b'tampered')
+                with self.assertRaises(publish_itch.Refusal): go(['--mode', 'push', '--target', 'test', '--rc-manifest', str(root / 'rc-frozen.json')] + ok)
+                (shutil_target / 'game.arcd').write_bytes(b'game.arcd')
+                # a network failure on the second channel: INCOMPLETE, windows is in the ledger, a rerun pushes only linux
+                push = ['--mode', 'push', '--target', 'test', '--rc-manifest', str(root / 'rc-frozen.json')] + ok
+                fail.add('linux')
+                self.assertEqual(go(push), 2)
+                pushes = [c for c in calls if c[1] == 'push']
+                self.assertEqual([c[4] for c in pushes], ['acct/page-test:windows', 'acct/page-test:linux'])
+                self.assertEqual(['windows', 'linux'], [c[4].split(':')[1] for c in pushes])                  # order, stable channel names, no version in the name
+                self.assertTrue(all(c[3].endswith('RiffRacers') and not c[3].endswith('.zip') for c in pushes))   # the bundle folder, not a ZIP
+                self.assertEqual([e['status'] for e in json.loads(ledger.read_text())['entries']], ['pushed', 'failed'])
+                fail.clear(); calls.clear()
+                self.assertEqual(go(push), 0)
+                self.assertEqual([c[4].split(':')[1] for c in calls if c[1] == 'push'], ['linux'])         # windows is never pushed twice
+                # the same version with different content is refused
+                (root / 'rc-frozen.json').write_text((root / 'rc-frozen.json').read_text().replace('"b1"', '"b1" '))
+                with self.assertRaises(publish_itch.Refusal): go(push)
+                # public: needs GO in the gate, --confirm-public and a finished rehearsal of exactly this manifest
+                (root / 'rc-frozen.json').write_text((root / 'rc-frozen.json').read_text().replace('"b1" ', '"b1"'))
+                public = ['--mode', 'push', '--target', 'public', '--rc-manifest', str(root / 'rc-frozen.json')] + ok
+                with self.assertRaises(publish_itch.Refusal): go(public)                                   # no --confirm-public
+                with self.assertRaises(publish_itch.Refusal): go(public + ['--confirm-public'])            # gate is BLOCKED
+                (root / 'gate.md').write_text('**Entscheidung: GO**\n**Entwicklerfreigabe:** Daniel, 2026-12-01, 0.1.0-alpha.9+rc.1, aaaaaaaaaaaa\n')
+                with self.assertRaises(publish_itch.Refusal): go(public + ['--confirm-public'], ledger_file=root / 'empty-ledger.json')   # no rehearsal on file
+                calls.clear()
+                self.assertEqual(go(public + ['--confirm-public']), 0)
+                self.assertEqual([c[4] for c in calls if c[1] == 'push'], ['acct/page:windows', 'acct/page:linux'])
+            finally:
+                rc_manifest.ROOT = old
+
     def test_semver_source_prerelease_rules(self):
         with tempfile.TemporaryDirectory() as directory:
             root=Path(directory);path=root/'game/core/version.lua';path.parent.mkdir(parents=True)
