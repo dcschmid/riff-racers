@@ -6,7 +6,7 @@
 
 | Field | Proposal |
 |---|---|
-| **Title** | `Riff Racers – Public Alpha` *(alternative: keep `Riff Racers` and show the Alpha in the first line, version and release status; "Demo" is retired since E-3)* |
+| **Title** | **`Riff Racers`** *(owner decision 2026-11-30: keep the title; the Alpha is marked in the first line of the description, the version line and the release status "In development"; the title stays valid for the full version)* |
 | **Short description / tagline** (90 characters) | `A fast arcade kart racer built around heavy music. Early free Alpha for Linux and Windows.` |
 | **Release status** | In development |
 | **Pricing** | No payments (free). Voluntary payments only after an explicit owner decision |

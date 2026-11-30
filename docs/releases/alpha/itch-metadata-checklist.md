@@ -18,7 +18,7 @@ Status: **hand-off, nothing prepared on itch.io.** There is **no authorised acce
 
 | Field | Value (proposal) | Evidence / note | Check |
 |---|---|---|---|
-| Title | `Riff Racers – Public Alpha` or `Riff Racers` | E-3 retired "Demo"; the existing page title is "Riff Racers by BrimFrame" | owner |
+| Title | **`Riff Racers`** (unchanged) | **owner decision 2026-11-30:** keep the title; the Alpha is marked in the first line, version line and release status; URL unchanged | done |
 | Project URL | keep `https://brimframe.itch.io/riff-racers` | existing page; a URL change breaks the devlog links | owner |
 | Short description (90 chars) | `A fast arcade kart racer built around heavy music. Early free Alpha for Linux and Windows.` | **[drop "and Windows" if the Windows download is withheld]** | owner |
 | Classification | Games | | owner |
@@ -31,8 +31,8 @@ Status: **hand-off, nothing prepared on itch.io.** There is **no authorised acce
 | Languages | **English only** | E-8; itch asks not to tick languages the game does not have | owner |
 | Inputs | Keyboard, Mouse (menus), Gamepad *(one tested)* | scope matrix: keyboard READY, controller LIMITED | owner |
 | Accessibility / content notes | reduced motion and flash options exist; **[mention]** | `scope-matrix.md` | owner |
-| Community | Comments or discussion board | needed for feedback (A7-01) | **owner checks** |
-| AI disclosure | see §4 | | **owner** |
+| Community | Comments | **owner states 2026-11-30: comments are switched on** (not checked by me; no access) | owner |
+| AI disclosure | see §4 | **owner states 2026-11-30: all AI disclosure fields are filled in** (the answers were not shown to me; keep the page text "How AI was used" identical to the form) | owner |
 | Links | only `https://brimframe.itch.io/riff-racers`; **[optional]** the studio site `https://riff-racers.brimframe.de` (from the website configuration, **live state not checked**) | no invented links | owner |
 
 ## 3. Uploads and manifest
@@ -85,8 +85,8 @@ The task requires **real in-game images from ALPHA-09** and forbids concept imag
 - [ ] **Payment setting** is "No payments" (owner decision 2026-11-30: free now, payment later for the full version); no voluntary-payment option is switched on.
 - [ ] **Windows file:** real-Windows test on the **final** build done; page names Windows 11 + AMD Radeon 780M (or whatever the final test used).
 - [ ] **Labels:** Alpha / In development / "unfinished" visible in the first screen of text.
-- [ ] **AI disclosure** form filled exactly as §4 and the page text matches.
-- [ ] **Comments or discussion board enabled** and tested with a second account.
+- [x] **AI disclosure** form filled in by the owner (2026-11-30); [ ] the "How AI was used" text on the page matches the form.
+- [x] **Comments enabled** (owner, 2026-11-30); [ ] tested with a second account.
 - [ ] **File names, sizes and SHA-256** on the page equal the final manifest (after the final rebuild).
 - [ ] **Known issues** on the page equal `known-issues.md`.
 - [ ] **Terms** line ("all rights reserved") matches `LICENSE.txt` in the download.
