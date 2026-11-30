@@ -153,6 +153,31 @@ function M.restore_backup()
     M.load()
     return not M.read_only
 end
+-- Whether a file exists, and the rename that keeps a file's bytes; replaceable in tests. (Rename, not copy: nothing is read back, nothing can be half-written.)
+function M.exists(path) local f=io.open(path,"rb");if f then f:close();return true end;return false end
+function M.move(from,to) return os.rename(from,to)==true end
+-- The deliberate way out of a protected profile (a newer save, an unknown version, a failed upgrade, a damaged file): the profile, its recovery copy and its upgrade backup are
+-- RENAMED to <name>.kept-<time> (never deleted, never overwritten) and the game starts a new, empty profile. If any rename fails, the ones already done are undone and nothing changed.
+-- Only available while protected. Returns true, or false and why.
+function M.start_new()
+    if not M.read_only then return false,"nothing to replace" end
+    local path=M.path();local stamp=tostring(os.time())
+    local moved={}
+    for _,suffix in ipairs({"",".backup",".migration-backup"}) do
+        local from=path..suffix
+        if M.exists(from) then
+            local to,n=from..".kept-"..stamp,0
+            while M.exists(to) do n=n+1;to=from..".kept-"..stamp.."-"..n end
+            if not M.move(from,to) then
+                for i=#moved,1,-1 do M.move(moved[i][2],moved[i][1]) end
+                return false,"could not keep "..from
+            end
+            moved[#moved+1]={from,to}
+        end
+    end
+    M.load()
+    return not M.read_only
+end
 function M.save(data)
     M.current=data or M.current
     if M.read_only or not M.current then M.pending=true;return false end

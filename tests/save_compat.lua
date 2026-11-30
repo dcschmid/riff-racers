@@ -2,7 +2,7 @@
 --   S1 first install · S2 current save · S3 every older schema (v1..v4) migrates and keeps its data · S4 restart / second migration changes nothing · S5 deterministic steps
 --   S6 missing fields and hostile values · S7 damaged file with a recovery copy (+ the deliberate restore) · S8 damaged file without one · S9 newer or invalid schema (downgrade)
 --   S10 no write permission (every kind of failure) · S11 interruption (killed process, atomic and not atomic) · S12 manual backup restore · S13 update preference
---   S14 where the game writes · S15 what the player is told.
+--   S14 where the game writes · S15 what the player is told · S16 NEW PROFILE (keeps every old file, undoes a failed rename, never overwrites).
 -- The shapes are SYNTHETIC (game/app/save_fixtures.lua); a schema 5 profile is built by the real code. The real engine (files, sys.save, the UI) is checked natively: ALPHA-15.md.
 hash=hash or function(v) return v end
 local fixtures=require "game.app.save_fixtures"
@@ -289,5 +289,63 @@ local panels,settings=source("game/ui/main_menu/panels.lua"),source("game/ui/set
 check(panels:find('require("game.core.progression.profile").protection()',1,true),"S15: the main menu shows the protection banner")
 check(settings:find('"restore_backup"',1,true) and settings:find("store.restore_backup()",1,true),"S15: Settings offers RESTORE BACKUP and runs the core restore")
 
+-- S16 NEW PROFILE: the deliberate way out of a protected profile -------------------------------------------------------------------------------
+-- The profile renames files instead of copying or deleting them; the virtual disk gets the same two hooks.
+profile.exists=function(path) return files[path]~=nil end
+local move_fails
+profile.move=function(from,to)
+    if move_fails and move_fails(from,to) then return false end
+    if files[to]~=nil then return false end                               -- like Windows: never overwrite
+    files[to]=files[from];files[from]=nil;return true
+end
+local real_time=os.time
+os.time=function() return 1000 end
+local function kept_names() local out={};for path in pairs(files) do if path:find(".kept-",1,true) then out[#out+1]=path end end;table.sort(out);return out end
+local cases={
+    {"newer",function() files[PRIMARY]=clone(fixtures.newer());files[BACKUP]=clone(fixtures.newer()) end},
+    {"invalid",function() files[PRIMARY]=clone(fixtures.invalid()) end},
+    {"damaged with a copy",function() files[PRIMARY]="corrupt";files[BACKUP]=clone(current()) end},
+    {"damaged without a copy",function() files[PRIMARY]="corrupt" end},
+    {"upgrade failed",function() files[PRIMARY]=clone(fixtures.v3());deny=function(path) if path==OLD then return "error" end end end},
+}
+for _,case in ipairs(cases) do
+    reset();case[2]()
+    local before={};for path,value in pairs(files) do before[path]=clone(value) end
+    load();deny=nil
+    check(profile.read_only,"S16 ("..case[1].."): protected before")
+    check(profile.start_new()==true,"S16 ("..case[1].."): NEW PROFILE works")
+    check(not profile.read_only and profile.error_kind==nil and profile.protection()==nil,"S16 ("..case[1].."): the protection is gone")
+    check(profile.current.fans==0 and profile.current.master==1 and next(profile.current.championships.active)==nil,"S16 ("..case[1].."): the new profile is empty")
+    local kept=kept_names()
+    for path,value in pairs(before) do
+        check(files[path]==nil and same(files[path..".kept-1000"],value),"S16 ("..case[1].."): "..path.." is kept byte for byte under a new name, and is gone from its old one")
+    end
+    local total=0;for _ in pairs(before) do total=total+1 end
+    check(#kept==total and total>=1,"S16 ("..case[1].."): every old file was kept ("..total..")")
+    check(profile.save(profile.current) and files[PRIMARY].version==VERSION and files[BACKUP],"S16 ("..case[1].."): the new profile saves normally")
+    for path,value in pairs(before) do check(same(files[path..".kept-1000"],value),"S16 ("..case[1].."): the kept file is untouched by the new profile") end
+    local again=load()
+    check(not profile.read_only and again.version==VERSION,"S16 ("..case[1].."): the next start loads the new profile without protection")
+end
+-- Not protected: nothing to replace, nothing moves.
+reset();files[PRIMARY]=clone(current());load()
+check(profile.start_new()==false and files[PRIMARY] and #kept_names()==0,"S16: a healthy profile cannot be replaced from here")
+-- A rename that fails undoes the ones already done.
+reset();files[PRIMARY]=clone(fixtures.newer());files[BACKUP]=clone(fixtures.newer());files[OLD]=clone(fixtures.v4());load()
+move_fails=function(from) return from==BACKUP end
+check(profile.start_new()==false and profile.read_only,"S16: a failing rename stops the new profile")
+check(same(files[PRIMARY],fixtures.newer()) and same(files[BACKUP],fixtures.newer()) and same(files[OLD],fixtures.v4()) and #kept_names()==0,"S16: nothing was changed, the first rename was undone")
+move_fails=nil
+-- A name that is taken is never overwritten.
+reset();files[PRIMARY]=clone(fixtures.newer());files[PRIMARY..".kept-1000"]={precious=true};load()
+check(profile.start_new()==true and same(files[PRIMARY..".kept-1000"],{precious=true}) and same(files[PRIMARY..".kept-1000-1"],fixtures.newer()),"S16: an existing kept file is never overwritten")
+os.time=real_time
+-- The screens
+local dcopy=source("game/ui/settings/dialog_copy.lua");local dialogs=source("game/ui/settings/dialogs.lua")
+check(settings:find('"new_profile"',1,true) and settings:find('dialogs.open(self,"new_profile")',1,true),"S16: Settings offers NEW PROFILE and asks first")
+check(dialogs:find("store.start_new()",1,true) and dcopy:find("START A NEW PROFILE?",1,true) and dcopy:find("KEEP MY SAVE",1,true),"S16: the dialog's default is to keep the save, the accept runs the core function")
+local body=dcopy:match('title="START A NEW PROFILE%?",body="(.-)"')
+check(body and #body<=170,"S16: the dialog body fits three lines ("..tostring(body and #body)..")")
+
 print=real_print
-io.write("SAVE COMPAT PASS: "..count.." assertions (S1-S15: first install, current, v1-v4 upgrades, restart, damaged, newer, no permission, interruption, restore, update preference)\n")
+io.write("SAVE COMPAT PASS: "..count.." assertions (S1-S16: first install, current, v1-v4 upgrades, restart, damaged, newer, no permission, interruption, restore, update preference, new profile)\n")

@@ -27,8 +27,8 @@ class SaveFixtures(unittest.TestCase):
     def test_the_recorded_native_results_are_complete_and_green(self):
         results = json.loads(RESULTS.read_text())
         flat = [r for group in results.values() for r in group]
-        self.assertEqual(set(results), {'first-install', 'upgrade', 'damaged', 'protected', 'permission', 'killed', 'manual-restore', 'release'})
-        self.assertGreaterEqual(len(flat), 26)
+        self.assertEqual(set(results), {'first-install', 'new-profile', 'upgrade', 'damaged', 'protected', 'permission', 'killed', 'manual-restore', 'release'})
+        self.assertGreaterEqual(len(flat), 28)
         self.assertEqual([r['scenario'] for r in flat if not r['ok']], [])
 
     def test_the_scenario_runner_never_touches_the_real_profile(self):

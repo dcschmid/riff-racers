@@ -70,7 +70,7 @@ WP12 erledigt (Kanäle `windows`/`linux`, Projekt `brimframe/riff-racers`). WP13
 
 ## 7. Was der Inhaber entscheiden oder tun soll
 
-1. **Standard AN oder AUS** bestätigen.
+1. ~~Standard AN oder AUS~~ **entschieden am 2026-12-01: standardmäßig AN.**
 2. Nach der Veröffentlichung (WP11): einmal mit einem Build **mit** `latest` (z. B. einem zweiten Alpha-Stand) die echte Meldung ansehen; ich ergänze dann §5.
 3. Wenn Sie Windows und Controller prüfen (E-5), dort die Karte kurz ansehen.
 

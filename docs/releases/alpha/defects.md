@@ -226,7 +226,7 @@ Funktion gebaut und getestet; nichts veröffentlicht. Status **PASS mit Auflagen
 |---|---|---|---|
 | A14-01 | P2 | **Windows ungeprüft:** Defold-`http.request`, TLS und die Karte dort NOT RUN | E-5 (Windows-Gerät) |
 | A14-02 | P2 | **Die echte Antwort mit `latest` ist nicht belegt:** die öffentliche Seite hat noch keinen Kanal (404 „invalid channel“), die Testseite antwortet „invalid game“ wie eine nicht existierende; belegt sind Status 404, 400 und Status 0 in der echten Engine und die Auswertung durch Mock-Tests | nach WP11 mit einem Build mit Versionsnummer |
-| A14-03 | P2 | **Standard AN** der Einstellung UPDATE CHECK: itch.io sieht die IP-Adresse; Entscheidung des Inhabers | Inhaber |
+| A14-03 | P2 | **Standard AN** der Einstellung UPDATE CHECK: itch.io sieht die IP-Adresse; Entscheidung des Inhabers | **entschieden 2026-12-01: standardmäßig AN** |
 | A14-04 | P3 | Release-Paket, Sichtbarkeit der Einstellung im Release, `update_target` im Paket, Controller und andere Auflösungen NOT RUN | finaler Bau |
 | A14-05 | P3 | Build-Metadaten werden ignoriert: eine neue RC-Nummer derselben Version zeigt keine Meldung; keine dauerhaft übersprungene Version | dokumentiert (Vorgabe des WP) |
 | A14-06 | P3 | `sys.open_url` nur mit Attrappe belegt (kein Browserstart in der Engine) | dokumentiert |
@@ -243,7 +243,7 @@ Nichts veröffentlicht. Status **PASS mit Auflagen** ([ALPHA-15.md](ALPHA-15.md)
 | A15-04 | P2 | **Windows ungeprüft:** Speicherpfad `%APPDATA%\riff_racers`, `sys.save` und Umbenennen, Migration mit zwei Builds | Inhaber (E-5), nach dem finalen Bau |
 | A15-05 | P3 | Dauerhaftigkeit bei Stromausfall nicht gemessen; Atomarität nur unter Linux belegt (temporäre Datei + Umbenennen), die Behauptung in `storage.lua` war vorher unbelegt | dokumentiert |
 | A15-06 | P3 | Profil (`riff_racers`) und Rewind-Highlights (`riff-racers`) liegen in zwei Ordnern; nicht angeglichen, weil ohne Migration jeder Stand verwaisen würde | im Pfadvertrag |
-| A15-07 | P3 | Kein „Neues Profil“-Knopf im Schutzmodus; ein Reset geht nur von Hand (Anleitung) | bewusst, Entscheidung des Inhabers |
+| A15-07 | P3 (behoben) | Kein bewusster Neuanfang im Schutzmodus | **NEW PROFILE** (2026-12-01, Entscheidung des Inhabers): Rückfrage, Dateien werden umbenannt (`*.kept-<Zeit>`), nichts gelöscht; nativ in der Oberfläche geprüft. Zurück zum alten Stand nur von Hand |
 | A15-08 | P3 | `.migration-backup` ist inhaltsgleich, aber nicht byte-gleich zur alten Datei (Defold schreibt Tabellenschlüssel in wechselnder Reihenfolge) | dokumentiert, native Prüfung über einen Start von der Sicherung |
 | A15-09 | P3 | Itch-App-Update und zwei hochgeladene Versionen NOT RUN | nach dem finalen Bau |
 

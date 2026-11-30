@@ -10,6 +10,7 @@ Quelle der Wahrheit ist der Code (`game/core/progression/{profile,storage,migrat
 | Wiederherstellungskopie `preferences.backup` | daneben | daneben | wie oben | nach jedem erfolgreichen Speichern |
 | Upgrade-Sicherung `preferences.migration-backup` | daneben | daneben | wie oben | **vor** jeder Migration (die alte Datei) |
 | Beschädigte Datei `preferences.damaged-<Unix-Zeit>` | daneben | daneben | Rohbytes | nur durch RESTORE BACKUP |
+| Behaltene Dateien `preferences.kept-<Unix-Zeit>` (und `.backup.kept-…`, `.migration-backup.kept-…`) | daneben | daneben | wie das Original, **umbenannt, nicht kopiert** | nur durch NEW PROFILE |
 | Rewind-Highlights `rewind-v1-<Platz>.json` | `~/.local/share/riff-racers/` (**Bindestrich**, anderer Ordner!) | `%APPDATA%\\riff-racers\\` (nicht gemessen) | JSON, `.json.staging` und Umbenennen | `rewind/storage.lua` |
 | Temporäre Dateien `<Name>.defoldtmp_<id>_<n>` | im Profilordner | im Profilordner | — | `sys.save` während des Schreibens; bleiben nur nach einem Abbruch liegen |
 | Protokolle | `~/.local/state/riff_racers/startup.*/` | `log.txt` **neben `RiffRacers.exe`** (Installationsordner, keine Nutzerdaten) | Text | Start-Skript / `write_log_file` |
@@ -47,7 +48,7 @@ Jeder Schritt ergänzt fehlende Felder mit Standardwerten und erhöht `version` 
 
 **Schutzmodus:** `profile.read_only`: es wird **nichts** geschrieben (das Original bleibt), Änderungen wirken nur in dieser Sitzung. Seit ALPHA-15 sagt das Spiel es dem Spieler **auch im Hauptmenü** (Karte „PROFILE PROTECTED“ mit einem Satz zum Grund) und in den Einstellungen mit dem ganzen Satz; vorher stand es nur in den Einstellungen, ein Spieler im Hauptmenü oder im Rennen merkte nicht, dass der Fortschritt nicht gespeichert wird.
 
-**RESTORE BACKUP** (Einstellungen, nur bei Art `unreadable` mit lesbarer Kopie): behält die beschädigte Datei als `preferences.damaged-<Zeit>`, legt die Kopie an ihre Stelle, lädt neu (ein älteres Schema wird dabei wieder migriert). Schlägt ein Schritt fehl, bleibt die beschädigte Datei, wo sie ist. Ein **Reset** (neues Profil) wird bewusst **nicht** angeboten; die Anleitung beschreibt das Verschieben der Dateien von Hand.
+**RESTORE BACKUP** (Einstellungen, nur bei Art `unreadable` mit lesbarer Kopie): behält die beschädigte Datei als `preferences.damaged-<Zeit>`, legt die Kopie an ihre Stelle, lädt neu (ein älteres Schema wird dabei wieder migriert). Schlägt ein Schritt fehl, bleibt die beschädigte Datei, wo sie ist. **NEW PROFILE** (Einstellungen, bei **jeder** Art des Schutzes, mit Rückfrage „START A NEW PROFILE?“, Standard „KEEP MY SAVE“): benennt `preferences`, `.backup` und `.migration-backup` in `<Name>.kept-<Zeit>` um (nie löschen, nie überschreiben; ein belegter Name bekommt `-1`, `-2` …), startet ein leeres Profil und schreibt es sofort. Scheitert ein Umbenennen, werden die schon erledigten zurückgenommen und nichts ist verändert. Nur im Schutzmodus verfügbar. Zurück zum alten Stand: Spiel schließen, die `.kept-`-Dateien wieder auf die Originalnamen umbenennen (Anleitung in den Installationshinweisen).
 
 ## 4. Schreiben
 
@@ -78,7 +79,7 @@ Jeder Schritt ergänzt fehlende Felder mit Standardwerten und erhöht `version` 
 
 ## 8. Testmatrix und Ergebnisse
 
-Alle Zeilen: **Lua** = `tests/save_compat.lua` (virtuelles Dateisystem mit Fehlereinspeisung, 251 Prüfungen), **nativ** = `tools/release/save_scenarios.py` (echte Engine, echte Dateien, Hash vorher/nachher, Linux; Ergebnisse in [artifacts/alpha15/native-results.json](artifacts/alpha15/native-results.json), 26 von 26 bestanden).
+Alle Zeilen: **Lua** = `tests/save_compat.lua` (virtuelles Dateisystem mit Fehlereinspeisung, 307 Prüfungen), **nativ** = `tools/release/save_scenarios.py` (echte Engine, echte Dateien, Hash vorher/nachher, Linux; Ergebnisse in [artifacts/alpha15/native-results.json](artifacts/alpha15/native-results.json), 28 von 28 bestanden).
 
 | Fall aus dem WP | Lua | Nativ (Linux) | Ergebnis |
 |---|---|---|---|
@@ -89,6 +90,7 @@ Alle Zeilen: **Lua** = `tests/save_compat.lua` (virtuelles Dateisystem mit Fehle
 | Backup vor Migration | S3 (Backup zuerst, dann Austausch, nichts sonst) | `upgrade backup is a valid copy`: ein Start allein von der Sicherung ergibt denselben Zustand (je 4); Bytes sind nicht gleich, Schlüsselreihenfolge | PASS |
 | Korrupte Datei, mit Kopie | S7 (angezeigt, geschützt, nichts geschrieben, RESTORE BACKUP, Fehlerpfade) | `damaged-with-copy`: Kopie sichtbar, Karte „restore“, Hashes gleich; **RESTORE BACKUP in der Oberfläche geklickt**: beschädigte Datei Byte für Byte als `.damaged-…` behalten, danach gesund | PASS |
 | Korrupte Datei, ohne Kopie | S8 (auch leere Datei, beschädigte Kopie) | `damaged-no-copy`: geschützt, Datei unverändert, Hinweis | PASS |
+| Neues Profil bewusst starten (NEW PROFILE) | S16 (5 Arten: neuer, ungültig, beschädigt mit/ohne Kopie, Upgrade gescheitert; alle Dateien byte-gleich umbenannt, Rollback bei Fehler, kein Überschreiben, nur im Schutzmodus) | `new-profile-newer`, `new-profile-damaged`: in der echten Oberfläche bis zur Bestätigung geklickt; `.kept-`-Dateien **Byte für Byte** gleich den Originalen, neues Profil entsteht, Neustart gesund und leer | PASS |
 | Ungültige Werte | S6 (fehlende Felder, Tabellen falschen Typs, NaN, ∞, Text, außerhalb des Bereichs) | `racing.settings_save=hostile` (Lautstärke 7 / −3 / NaN / ∞, Text statt Zahl, Optionen außerhalb ihrer Menge) in der echten Engine: Version 5, **nicht geschützt**, Lautstärke auf 1 begrenzt, Fans 1234 erhalten | PASS |
 | Fehlende Schreibrechte | S10 (Fehler, `false`, `nil`; beim Backup, beim Austausch, beim Speichern, bei der Kopie) | `no-permission-save`: `SAVE ERROR`, Spiel läuft weiter, keine Datei; `no-permission-upgrade`: geschützt (`migration`), alte Datei und Fortschritt unverändert | PASS |
 | Unterbrechung | S11 (Prozess stirbt bei jedem Schreibvorgang, atomar und zerrissen; zerrissener Austausch → Upgrade-Sicherung als letzte gute Kopie) | `killed-during-write-1/2`: **SIGKILL** genau beim Entstehen der ersten und zweiten temporären Datei (Upgrade-Sicherung, Profil-Austausch), Neustart: Version 5, Fans 1500, nicht geschützt | PASS |
@@ -102,5 +104,5 @@ Alle Zeilen: **Lua** = `tests/save_compat.lua` (virtuelles Dateisystem mit Fehle
 | **itch-App-Update, manuelles Austauschen des Ordners** | — | Ordnerwechsel ist durch „Profil liegt außerhalb des Bundles“ und den Rundlauf A→B belegt; die **itch-App selbst** ist NOT RUN (es gibt erst eine hochgeladene Version) | teilweise |
 | Schema 6 / echter Formatwechsel | — | — | **nicht vorhanden**, nicht vorgetäuscht |
 
-**Befunde dieses WP (mit Behebung):** (1) im Schutzmodus (neuere oder beschädigte Datei) sah der Spieler es nur in den Einstellungen; der Fortschritt der Sitzung ging still verloren → Karte im Hauptmenü mit dem Grund; (2) bei einer zerrissenen Datei nach einer Migration ohne `.backup` wurde die frische Upgrade-Sicherung nicht gefunden → sie ist jetzt zweite Quelle der Wiederherstellung; (3) keine bewusste Wiederherstellung → RESTORE BACKUP; (4) die Atomaritätsbehauptung in `storage.lua` war unbelegt → gemessen (Linux) und eingeschränkt dokumentiert; (5) zwei App-Namen (`riff_racers`, `riff-racers`) → dokumentiert, nicht geändert.
+**Befunde dieses WP (mit Behebung):** (1) im Schutzmodus (neuere oder beschädigte Datei) sah der Spieler es nur in den Einstellungen; der Fortschritt der Sitzung ging still verloren → Karte im Hauptmenü mit dem Grund; (2) bei einer zerrissenen Datei nach einer Migration ohne `.backup` wurde die frische Upgrade-Sicherung nicht gefunden → sie ist jetzt zweite Quelle der Wiederherstellung; (3) keine bewusste Wiederherstellung → RESTORE BACKUP, und für jeden Schutzfall ein bewusster Neuanfang → NEW PROFILE (Rückfrage, nichts wird gelöscht); (4) die Atomaritätsbehauptung in `storage.lua` war unbelegt → gemessen (Linux) und eingeschränkt dokumentiert; (5) zwei App-Namen (`riff_racers`, `riff-racers`) → dokumentiert, nicht geändert.
 

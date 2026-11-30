@@ -41,7 +41,7 @@ The game folder can be replaced with a newer build without losing your saves. Sa
   - *The save file is damaged. The last good copy is loaded*: Settings shows **RESTORE BACKUP**. It keeps the damaged file next to the save (`preferences.damaged-<number>`) and puts the last good copy in its place.
   - *The save could not be upgraded* / *unknown version*: close the game, keep the files, and send us `preferences` and the log (see `FEEDBACK.txt`).
 - **Restoring by hand:** close the game, then copy `preferences.backup` over `preferences` (or `preferences.migration-backup`, if you want the state from before the last update). The game upgrades an older file again on the next start.
-- **Starting fresh on purpose:** close the game and move `preferences` and its copies out of the folder. The game then starts with a new profile. Do this only if you no longer need the old one.
+- **Starting fresh on purpose:** while the profile is protected, Settings offers **NEW PROFILE**. It asks first (the default is KEEP MY SAVE), then renames your save files to `preferences.kept-<number>` (and the copies likewise) and starts an empty profile. Nothing is deleted. To go back to the old save later, close the game and rename the `.kept-…` files back to their original names (remove the new `preferences` and `preferences.backup` first).
 - The game never writes saves into its own folder, so replacing or deleting the game folder does not touch them.
 
 ### Update notice and your privacy

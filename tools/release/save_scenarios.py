@@ -207,6 +207,31 @@ def g_killed(out, bundle):
     return R
 
 
+def g_new_profile(out, bundle):
+    """NEW PROFILE through the real Settings screen: open Settings, walk to the button, confirm the question, then check the kept files byte for byte and a clean restart."""
+    R = []
+    walk = 'sleep:14;' + SETTINGS_KEYS + 'Right:.5;' + 'Down:.3;' * 11          # to the last option row (RESET AUDIO)
+    for name, setup, extra_downs, what in (('new-profile-newer', 'schema99-newer.preferences', 4, 'a save from a newer game'),
+                                           ('new-profile-damaged', None, 5, 'a damaged save that has a recovery copy')):
+        if setup: home = fresh(out, name, setup)
+        else:
+            home = Path(out).resolve() / name / 'home'
+            if home.exists(): shutil.rmtree(home)
+            shutil.copytree(Path(out).resolve() / 'first-install' / 'home', home); shutil.copy(FIX / 'damaged.preferences', save_dir(home) / 'preferences')
+        before = {p.name: p.read_bytes() for p in save_dir(home).glob('*')}
+        keys = walk + 'Down:.5;' * extra_downs + 'shot:np1-button;Return:2;shot:np2-dialog;Right:.5;shot:np3-yes;Return:3;shot:np4-done;sleep:2'
+        a = start(name, out, home, keys=keys, seconds=60)
+        after = {p.name: p.read_bytes() for p in save_dir(home).glob('*')}
+        kept = {n: b for n, b in after.items() if '.kept-' in n}
+        same = all(any(b == old and n.startswith(o + '.kept-') for n, b in kept.items()) for o, old in before.items())
+        b = start(name, out, home)
+        R.append(result('NEW PROFILE for %s: asks, keeps every old file byte for byte, starts empty, the next start is healthy' % what,
+                        'kept copies of %s; a new profile exists; restart: not protected, fans 0' % sorted(before),
+                        dict(kept=sorted(kept), new=sorted(n for n in after if '.kept-' not in n), restart=b['state']),
+                        same and len(kept) == len(before) and 'preferences' in after and b['state'].get('read_only') == 'false' and b['state'].get('fans') == '0'))
+    return R
+
+
 def g_manual_restore(out, bundle):
     home = Path(out).resolve() / 'manual-restore' / 'home'
     if home.exists(): shutil.rmtree(home)
@@ -229,9 +254,9 @@ def g_release(out, bundle):
                    dict(same=c['files'] == b['files'], protected=c['state']['protected_log']), c['files'] == b['files'] and not c['state']['protected_log'])]
 
 
-GROUPS = {'first-install': g_first_install, 'upgrade': g_upgrade, 'damaged': g_damaged, 'protected': g_protected, 'permission': g_permission, 'killed': g_killed,
+GROUPS = {'first-install': g_first_install, 'new-profile': g_new_profile, 'upgrade': g_upgrade, 'damaged': g_damaged, 'protected': g_protected, 'permission': g_permission, 'killed': g_killed,
           'manual-restore': g_manual_restore, 'release': g_release}
-DEPENDS = {'damaged': ('first-install',), 'manual-restore': ('first-install',)}
+DEPENDS = {'damaged': ('first-install',), 'manual-restore': ('first-install',), 'new-profile': ('first-install',)}
 
 
 def main():

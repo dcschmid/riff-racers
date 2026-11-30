@@ -22,7 +22,7 @@ Modul `game/core/update_check.lua` (rein Lua, testbar), Menü `game/ui/main_menu
 ## Datenschutz (Aussagen für Seite und Spieler stehen in `install-notes.md` und `itch-store-page.md`)
 
 - Gesendet wird nur die Abfrage selbst an `api.itch.io`: URL mit Konto/Slug und Kanalname, `Accept`-Header und die üblichen Verbindungsdaten. **Keine** Konto-, Geräte- oder Installations-ID, **keine** Telemetrie, kein Spielstand. itch.io sieht die **IP-Adresse**, wie bei jedem Download.
-- **Standard AN** ist eine Entscheidung, die der Inhaber bestätigen soll (Alternative: standardmäßig AUS, dann sieht fast niemand eine Meldung). Umstellen: `default` der Zeile `gameplay.update_check` in `game/core/preferences/schema.lua`.
+- **Standard AN** (Entscheidung des Inhabers, 2026-12-01; Alternative wäre AUS, dann sähe fast niemand eine Meldung). Umstellen: `default` der Zeile `gameplay.update_check` in `game/core/preferences/schema.lua`.
 - Offline-Spiel funktioniert immer; eine Abschaltung macht das Spiel netzfrei.
 
 ## Fehlerverhalten (alles still)

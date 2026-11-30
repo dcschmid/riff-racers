@@ -44,6 +44,8 @@ function M.enter(self)
  -- ALPHA-15: a damaged save with a readable recovery copy can be restored on purpose (the damaged file is kept beside it, profile.restore_backup).
  local protection=store.protection and store.protection()
  if protection and protection.can_restore then skin.button(self,650,650,192,"RESTORE BACKUP","restore_backup",{h=40,size=18,pad=10}) end
+ -- ALPHA-15: the deliberate way out of any protected profile: NEW PROFILE asks first and keeps every old file (profile.start_new); it takes the slot below RESTORE BACKUP when that is offered.
+ if protection then skin.button(self,650,protection.can_restore and 604 or 650,192,"NEW PROFILE","new_profile",{h=40,size=18,pad=10}) end
  skin.button(self,1043,607,185,"RESET ALL","reset_all",{h=44,size=18,pad=16,row=true,nudge=false})
  skin.button(self,52,99,224,"BACK","settings_exit",{h=56,size=24,pad=24,nudge=false})
  self.focus=c.zone=="categories" and c.category or c.zone=="tabs" and self.tabs[c.tab] or self.row_start+c.row-c.first
@@ -166,6 +168,7 @@ function M.action(self,name,action)
  if name~="confirm" then return end
  if command=="settings_exit" then M.action(self,"back",{})
  elseif command=="retry_save" then self.carry.saved_at=self.time;view.send("save_settings",true)
+ elseif command=="new_profile" then dialogs.open(self,"new_profile")
  elseif command=="restore_backup" then
   local ok=store.restore_backup()
   if ok then state.settings=store.current;self.carry.saved_at=self.time;audio.cue() else audio.play("disabled") end

@@ -16,8 +16,8 @@
     "save_error": false,
     "protected_log": false,
     "files": {
-     "preferences": "a057c2e16d0799bc",
-     "preferences.backup": "a057c2e16d0799bc"
+     "preferences": "e45106357bcc4ea9",
+     "preferences.backup": "e45106357bcc4ea9"
     }
    },
    "ok": true
@@ -26,8 +26,8 @@
    "scenario": "a changed setting is saved: both files change",
    "expect": "new hashes for preferences and preferences.backup",
    "observed": {
-    "preferences": "2d5ac3bb0f74d1e1",
-    "preferences.backup": "2d5ac3bb0f74d1e1"
+    "preferences": "d75b0b550c82f094",
+    "preferences.backup": "d75b0b550c82f094"
    },
    "ok": true
   },
@@ -37,6 +37,63 @@
    "observed": {
     "master": "0.8",
     "same": true
+   },
+   "ok": true
+  }
+ ],
+ "new-profile": [
+  {
+   "scenario": "NEW PROFILE for a save from a newer game: asks, keeps every old file byte for byte, starts empty, the next start is healthy",
+   "expect": "kept copies of ['preferences']; a new profile exists; restart: not protected, fans 0",
+   "observed": {
+    "kept": [
+     "preferences.kept-1796065831"
+    ],
+    "new": [
+     "preferences",
+     "preferences.backup"
+    ],
+    "restart": {
+     "version": "5",
+     "read_only": "false",
+     "kind": "nil",
+     "recovery": "false",
+     "master": "1",
+     "fans": "0",
+     "quality": "AUTO",
+     "campaign": "nil",
+     "banner": "none",
+     "save_error": false,
+     "protected_log": false
+    }
+   },
+   "ok": true
+  },
+  {
+   "scenario": "NEW PROFILE for a damaged save that has a recovery copy: asks, keeps every old file byte for byte, starts empty, the next start is healthy",
+   "expect": "kept copies of ['preferences', 'preferences.backup']; a new profile exists; restart: not protected, fans 0",
+   "observed": {
+    "kept": [
+     "preferences.backup.kept-1796065925",
+     "preferences.kept-1796065925"
+    ],
+    "new": [
+     "preferences",
+     "preferences.backup"
+    ],
+    "restart": {
+     "version": "5",
+     "read_only": "false",
+     "kind": "nil",
+     "recovery": "false",
+     "master": "1",
+     "fans": "0",
+     "quality": "AUTO",
+     "campaign": "nil",
+     "banner": "none",
+     "save_error": false,
+     "protected_log": false
+    }
    },
    "ok": true
   }
@@ -58,8 +115,8 @@
     "save_error": false,
     "protected_log": false,
     "files": {
-     "preferences": "345acd24eeabc34b",
-     "preferences.migration-backup": "5ae69e66926202cd"
+     "preferences": "c8f1dc1ea124b699",
+     "preferences.migration-backup": "9c2a8d74cfbe03e4"
     }
    },
    "ok": true
@@ -105,8 +162,8 @@
     "save_error": false,
     "protected_log": false,
     "files": {
-     "preferences": "2e42aa749031bf27",
-     "preferences.migration-backup": "778321719d05cb78"
+     "preferences": "fe19b47f282ae1e7",
+     "preferences.migration-backup": "35df1a5cf62ad93c"
     }
    },
    "ok": true
@@ -115,7 +172,7 @@
    "scenario": "schema 2: the upgrade backup is a valid copy of the old file (starting from it gives the same state)",
    "expect": "same version, master, fans, campaign",
    "observed": {
-    "size_backup": 782,
+    "size_backup": 780,
     "size_old": 784,
     "state": [
      "5",
@@ -152,8 +209,8 @@
     "save_error": false,
     "protected_log": false,
     "files": {
-     "preferences": "742a0a25287a6bc8",
-     "preferences.migration-backup": "9eb7092c36587d47"
+     "preferences": "8f63817ff3a4fc0b",
+     "preferences.migration-backup": "c048a3599c914ad5"
     }
    },
    "ok": true
@@ -162,7 +219,7 @@
    "scenario": "schema 3: the upgrade backup is a valid copy of the old file (starting from it gives the same state)",
    "expect": "same version, master, fans, campaign",
    "observed": {
-    "size_backup": 874,
+    "size_backup": 880,
     "size_old": 871,
     "state": [
      "5",
@@ -199,8 +256,8 @@
     "save_error": false,
     "protected_log": false,
     "files": {
-     "preferences": "c0df5a533ccbe84d",
-     "preferences.migration-backup": "71c4cfbf5ebd6ad8"
+     "preferences": "8bce691c543d0ad0",
+     "preferences.migration-backup": "6848d6faa841d585"
     }
    },
    "ok": true
@@ -209,7 +266,7 @@
    "scenario": "schema 4: the upgrade backup is a valid copy of the old file (starting from it gives the same state)",
    "expect": "same version, master, fans, campaign",
    "observed": {
-    "size_backup": 1012,
+    "size_backup": 1015,
     "size_old": 1011,
     "state": [
      "5",
@@ -417,8 +474,8 @@
    "expect": "files from A; B not protected, master below 1",
    "observed": {
     "files_a": {
-     "preferences": "6f04264534ed9494",
-     "preferences.backup": "6f04264534ed9494"
+     "preferences": "3b7252e7166bbc3f",
+     "preferences.backup": "3b7252e7166bbc3f"
     },
     "b": {
      "version": "5",
