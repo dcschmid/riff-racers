@@ -42,7 +42,8 @@ class Releases(unittest.TestCase):
             with self.assertRaises(ValueError): packaging.package(bundle, second, 1700000001, 'linux')
 
     def test_names_and_manifest_contract(self):
-        self.assertEqual(packaging.filename('0.1.0', 'beta', 'windows'), 'RiffRacers-Demo-v0.1.0-beta-Windows-x86_64.zip')
+        self.assertEqual(packaging.filename('0.1.0', 'beta', 'windows'), 'RiffRacers-Alpha-v0.1.0-beta-Windows-x86_64.zip')
+        self.assertEqual(packaging.filename('0.1.0-alpha.1', 'beta', 'linux'), 'RiffRacers-Alpha-v0.1.0-alpha.1-beta-Linux-x86_64.zip')
         with tempfile.TemporaryDirectory() as directory:
             output = Path(directory)
             data = dict(version='0.1.0', save_version=4, channel='stable')
@@ -51,6 +52,9 @@ class Releases(unittest.TestCase):
             self.assertFalse(result['mandatory']);self.assertEqual(result['platforms']['linux-x86_64'], artifact)
             self.assertNotIn('url', artifact)
             self.assertIn('packages/demo.zip', (output / 'checksums/SHA256SUMS.txt').read_text())
+            self.assertEqual(result['edition'], 'alpha')
+            rc = packaging.manifests(output, dict(data, rc=2), {'linux': artifact})
+            self.assertEqual(rc['version_full'], '0.1.0+rc.2');self.assertEqual(rc['rc'], 2)
 
     def test_schema_accepts_all_generated_package_names(self):
         schema = json.loads((versioning.ROOT / 'tools/release/release-manifest.schema.json').read_text())
@@ -119,6 +123,10 @@ class Releases(unittest.TestCase):
             for distribution in ('standalone','steam','itch','web'):
                 versioning.settings(path,'stable','windows',provenance,distribution)
                 self.assertIn('distribution = '+distribution,path.read_text())
+            versioning.settings(path,'beta','linux',dict(provenance,rc=3),'itch')
+            self.assertIn('rc = 3',path.read_text())
+            versioning.settings(path,'beta','linux',provenance,'itch')
+            self.assertNotIn('rc =',path.read_text())
             versioning.settings(path,'stable','html5',provenance,'standalone')
             self.assertIn('distribution = web',path.read_text())
 

@@ -16,6 +16,15 @@ for _,c in ipairs({"beta","stable"}) do
     assert(build.dev_config("racing.unlock_all","0")=="0")
 end
 channel="dev";debug=false;assert(not build.is_development())
+-- The public wordmark is "Alpha" and a release candidate is SemVer build metadata (E-2, E-3).
+local rc=""
+local base_get=sys.get_config_string
+sys.get_config_string=function(key,default) if key=="release.rc" then return rc end return base_get(key,default) end
+channel="beta";assert(build.label()=="Alpha v"..build.GAME_VERSION,build.label())
+rc="2";assert(build.label()=="Alpha v"..build.GAME_VERSION.."+rc.2",build.label())
+assert(build.diagnostics().rc=="2")
+channel="dev";rc="";assert(build.label():find("^Alpha v"..build.GAME_VERSION:gsub("%-","%%-").." dev"),build.label())
+assert(not build.label():find("Demo"))
 local migrations=require "game.core.progression.migrations"
 local original={version=1,music=.35,fans=432,records={iron_chorus={overall={best_total=99}}}}
 local migrated=assert(migrations.run(original,require("game.core.version").SAVE_VERSION))

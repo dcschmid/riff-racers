@@ -78,6 +78,7 @@ def main():
     parser.add_argument('--validate-only', action='store_true')
     parser.add_argument('--revalidate', action='store_true', help='run the full validation even if this exact tree already passed it')
     parser.add_argument('--distribution', choices=('standalone', 'steam', 'itch', 'web'), default='standalone')
+    parser.add_argument('--rc', type=int, help='release-candidate number: recorded as SemVer build metadata (+rc.N) in the manifest, build-info.txt and the title')
     parser.add_argument('--with-launcher', action='store_true')
     parser.add_argument('--offline-launcher', action='store_true')
     parser.add_argument('--launcher-config')
@@ -98,7 +99,9 @@ def main():
     with (ROOT / 'build/.release.lock').open('a') as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
         provenance = versioning.identity()
+        if args.rc is not None and args.rc < 1: raise ValueError('--rc must be 1 or higher')
         metadata = dict(version=args.version, save_version=source['SAVE_VERSION'], channel=args.channel, distribution=args.distribution, **provenance)
+        if args.rc is not None: metadata['rc'] = args.rc
         metadata['build_id'] = '-'.join((args.version, args.channel, provenance['commit'][:7], provenance['source_fingerprint'][:12]))
         previous = output / 'manifests/release.json'
         artifacts = {}
