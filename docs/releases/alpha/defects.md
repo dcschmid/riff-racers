@@ -172,3 +172,14 @@ Kein Spielcode geändert; kein P0/P1 gefunden. Nichts veröffentlicht oder hochg
 | A9-06 | P3 | Devlog: Abschnitte „How AI was used“ und „What comes next“ brauchen den Inhaber (keine Termine, keine Zusagen in den Unterlagen); Entwurf mit `publish: draft`, Website-Repository unverändert | Inhaber |
 | A9-07 | P3 | Alle Links in den Entwürfen sind Platzhalter (`[ITCH_URL]`); die Seite `brimframe.itch.io/riff-racers` ist öffentlich, ob der Alpha-Download dort liegt, ist offen; keine URL im Teaser | Inhaber bestätigt den Link |
 
+## M. ALPHA-10 (Release Candidate & Final GO/NO-GO, 2026-11-30)
+
+Kein Spielcode geändert; nichts gebaut oder veröffentlicht. Entscheidung: **BLOCKED, nicht GO** ([ALPHA-10.md](ALPHA-10.md), [release-gate.md](release-gate.md)).
+
+| ID | Schwere | Befund | Stand |
+|---|---|---|---|
+| A10-01 | P1 (Gate) | **WP12–15 sind nicht ausgeführt** (Butler-Pipeline, GitHub Actions, Ingame-Update-Hinweis, Savegame-Migration); das WP verlangt das Einfrieren nach WP14/15. Gate G16–G20 BLOCKED | Inhaber: WP12–15 beauftragen oder ausdrücklich aus dem Umfang nehmen |
+| A10-02 | P1 (Gate) | **Der vorhandene Kandidat `dcc468cd` ist veraltet** (16 Commits, 20 Spiel-/Asset-Dateien weiter: Audio-Austausch, Lizenztexte, Versionszeile) und passt nicht zum Rechteinventar; `LICENSE.txt` und `FEEDBACK.txt` fehlen im Bundle. Darf nicht veröffentlicht werden | finaler Bau nach WP14/15 |
+| A10-03 | P3 (Werkzeug) | `publish_itch.py` schiebt die geprüfte ZIP, WP12 verlangt Bundle-Verzeichnisse als Payload | in WP12 zu entscheiden |
+| A10-04 | P3 | `defects.md` führt erledigte Punkte teils noch als offen (z. B. A8-07 durch ALPHA-09, A9-01 bleibt offen); vor dem GO zu bereinigen, damit die P2-Liste stimmt | vor GO |
+

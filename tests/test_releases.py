@@ -199,6 +199,40 @@ class Releases(unittest.TestCase):
             self.assertNotRegex(text, r'https?://(?!brimframe\.itch\.io/riff-racers)')        # no invented links
         self.assertIn('publish: draft', (media / 'drafts/devlog-first-public-alpha.md').read_text())
 
+    def test_rc_manifest_detects_every_change_and_the_gate_is_not_a_go(self):
+        """ALPHA-10: verify() passes only for identical bundles; the filled gate lists G01..G20 with valid statuses and names no approval."""
+        import hashlib
+        import tempfile
+        from pathlib import Path
+        from release import rc_manifest
+        with tempfile.TemporaryDirectory() as raw:
+            root = Path(raw)
+            base = root / 'dist/beta/0.1.0-alpha.9'
+            (base / 'linux/RiffRacers').mkdir(parents=True); (base / 'packages').mkdir()
+            (base / 'linux/RiffRacers/game').write_bytes(b'one'); (base / 'linux/RiffRacers/data.bin').write_bytes(b'two')
+            (base / 'packages/a.zip').write_bytes(b'zip')
+            manifest = {'channel': 'beta', 'version': '0.1.0-alpha.9', 'archives': [{'filename': 'a.zip', 'size': 3, 'sha256': hashlib.sha256(b'zip').hexdigest()}],
+                        'bundles': {'linux-x86_64': rc_manifest.tree(base / 'linux')}}
+            old = rc_manifest.ROOT; rc_manifest.ROOT = root
+            try:
+                self.assertEqual(rc_manifest.verify(manifest), [])
+                (base / 'linux/RiffRacers/data.bin').write_bytes(b'TWO')
+                self.assertTrue(any('changed' in p for p in rc_manifest.verify(manifest)))
+                (base / 'linux/RiffRacers/data.bin').write_bytes(b'two'); (base / 'linux/RiffRacers/extra').write_bytes(b'x')
+                self.assertTrue(any('extra' in p for p in rc_manifest.verify(manifest)))
+                (base / 'linux/RiffRacers/extra').unlink(); (base / 'linux/RiffRacers/game').unlink()
+                self.assertTrue(any('missing' in p for p in rc_manifest.verify(manifest)))
+            finally:
+                rc_manifest.ROOT = old
+        import re
+        gate = (versioning.ROOT / 'docs/releases/alpha/release-gate.md').read_text()
+        rows = re.findall(r'^\| (G\d\d) \|.*?\| \*\*(PASS|FAIL|NOT RUN|BLOCKED|N/A)\*\* \|', gate, re.M)
+        self.assertEqual([r[0] for r in rows], ['G%02d' % i for i in range(1, 21)])
+        self.assertIn('**Entscheidung: BLOCKED**', gate)
+        self.assertIn('**Entwicklerfreigabe:** nicht erteilt', gate)
+        stale = json.loads((versioning.ROOT / 'docs/releases/alpha/artifacts/alpha10/rc-manifest-candidate-dcc468cd-STALE.json').read_text())
+        self.assertEqual(stale['status'], 'stale')
+
     def test_semver_source_prerelease_rules(self):
         with tempfile.TemporaryDirectory() as directory:
             root=Path(directory);path=root/'game/core/version.lua';path.parent.mkdir(parents=True)
