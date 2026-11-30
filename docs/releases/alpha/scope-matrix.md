@@ -91,10 +91,10 @@ Gemeinsam: Fahrer-Posen und Reaktionen visuell geprüft (`REACTIONS PASS`: 2437 
 
 | Plattform | Status | Belegstufe | Beleg / Einschränkung |
 |---|---|---|---|
-| Linux x86_64 (Entwicklungslauf, Debug-Engine) | READY | DOC + RAN | siehe oben; Radeon 890M, Vulkan |
+| Linux x86_64 (Entwicklungslauf, Debug-Engine) | READY | DOC + RAN | siehe oben; Radeon 890M, Vulkan. **ALPHA-05:** 1080p/HIGH 81–93 fps (1 %-Low 40–47), 720p/LOW 108–133 fps (1 %-Low 50–59), AUTO 94–103 fps; 32-min-Dauerprobe 0 Abstürze ([performance-report.md](performance-report.md)); CPU auf 2,0 GHz begrenzt, Release-Engine im Rennen NOT RUN |
 | Linux x86_64 (Release-ZIP des Kandidaten) | NOT TESTED | — | Das vorhandene `dist/{beta,stable}/0.1.0` entstand aus `7b67993` (2026-11-12), **nicht** aus der Baseline; ältester getesteter ZIP-Lauf `a8e24f4` (2026-10-04, `platform-test-matrix.md`). Neubau in ALPHA-06 |
-| Windows x86_64 (Release-ZIP) | NOT TESTED | — | `RiffRacers-Demo-v0.1.0-beta-Windows-x86_64.zip` wurde gebaut, **nie auf Windows gestartet**; Wine ist kein Gate (`release-checklist.md`). Braucht reale Windows-Hardware (G07) |
-| Linux-Distributionen / GPUs außer Radeon 890M | NOT TESTED | — | `platform-test-matrix.md`: „Ubuntu 22.04 baseline hardware UNTESTED“ |
+| Windows x86_64 (Release-ZIP) | NOT TESTED | — | `RiffRacers-Demo-v0.1.0-beta-Windows-x86_64.zip` wurde gebaut, **nie auf Windows gestartet**; Wine ist kein Gate (`release-checklist.md`). Braucht reale Windows-Hardware (G07)  · ALPHA-05: keine Leistungsmessung möglich (**Blocker für diese Plattform**) |
+| Linux-Distributionen / GPUs außer Radeon 890M | NOT TESTED | — | `platform-test-matrix.md`: „Ubuntu 22.04 baseline hardware UNTESTED“. ALPHA-05: schwächere iGPU, NVIDIA, Intel, 4-Kern-CPU, 8 GiB RAM nicht gemessen; keine iGPU-Aussage außer „gemessen auf Radeon 890M“ |
 | NVIDIA-Treiber | NOT TESTED | — | Maschinenzustand: Treiber-Hänger 2026-11-22, Radeon-only-Loader (Sprint 3 AP-23) |
 | HTML5 | DISABLED (außerhalb des Alpha-Umfangs) | CODE | Build-Skript unterstützt `html5`; Alpha-README schließt es aus. Kein Artefakt in der Alpha |
 | macOS | NOT IMPLEMENTED (außerhalb) | CODE | kein Alpha-Ziel |
