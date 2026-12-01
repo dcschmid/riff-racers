@@ -9,6 +9,7 @@ Stand: 2026-12-01. Paket **S5-04** (Fundament). Gemessener Commit `cccd5911` (Sp
 - **Regen** (`heavy_rain`, ein Lauf je Auflösung): **66,4 fps**, ungefähr 9 % weniger als trocken; ein Lauf je Punkt, daher nur ein Hinweis.
 - **Alle acht Läufe sind `disturbed` markiert:** Der Swap des Rechners war in jedem Lauf voll (0 bis 2 von 8191 MiB frei) und ein fremder `llama-server` belastete den Rechner. Sie sind **echte Messungen unter diesen Bedingungen, keine Messungen auf einem ruhigen Rechner**. Die Fremdlast außerhalb der Engine lag bei 4 bis 8 % der CPU (Schwelle des Werkzeugs: 8 %), der Speicherdruck (PSI, avg10) nach den Läufen höchstens 0,1 % (vor dem ersten Lauf 2,2 %).
 - **Zweite Reihe (ohne `llama-server`-Worker, Abschnitt 5.2):** 1280×800 **65,4 fps** (63,2 bis 69,0), 1280×720 **72,5 fps** (67,7 bis 78,4), Regen **51,1 / 58,2 fps**. Der Rechner war **nicht** vollständig ruhig (Swap weiter voll, Firefox, KWin und Teams liefen), aber der CPU-fressende Fremdprozess war weg. Die Bildrate stieg dadurch **nicht**; bei 1280×800 und im Regen lag sie niedriger. **Beide Reihen gelten nebeneinander als Baseline dieses Rechners**; die Streuung zwischen den Reihen (bis 23 % im Regen) ist größer als die innerhalb einer Reihe.
+- **Dritte Reihe, Energieprofil `performance` (eigener Messpunkt, Abschnitt 5.3):** 1280×800 **135,3 fps** (133,1 bis 137,7), 1280×720 **140,6 fps** (129,8 bis 146,7), Regen 1280×800 **132,9 fps**; der Regenlauf bei 1280×720 ist wegen gesperrten Bildschirms **nicht verwertbar**. Das ist rund **das 1,9-Fache** von `low-power`: Der 2,0-GHz-Deckel der CPU bestimmt die Bildrate der ersten beiden Reihen. Nach der Reihe wurde `power-saver` (`low-power`) wiederhergestellt.
 - **Die historische „≈ 74 FPS“ ist keine Baseline** (Abschnitt 3). Sie ähnelt dem neuen Wert, wurde aber unter anderen Bedingungen gewonnen und ist hier nur Vergleichsangabe.
 - **Unsicherheit:** Drei Läufe schwanken um bis zu 15 % (1280×800). **Unterschiede unter etwa 10 % sind mit dieser Baseline nicht belegbar**; zwischen den beiden Reihen betrug die Abweichung im Rennen bis 10 %, im Regen 12 bis 23 %, also gilt für Regen eine noch größere Toleranz.
 
@@ -86,13 +87,33 @@ Auf Wunsch des Inhabers wiederholt (gleicher Befehl: `perf_baseline.py … --rai
 - Die in Reihe 1 beobachtete Gleichheit beider Auflösungen gilt in Reihe 2 nicht (65,4 gegen 72,5 fps bei größerer GPU-Last). Die Aussage „der Hauptthread ist die Grenze“ stützt sich damit nur auf den CPU-Wert (1,02 Kerne) und ist für 1280×800 **nicht allein erklärend**.
 - **Verwendung als Baseline:** Ein späterer Vergleich nimmt **beide Reihen** (sechs Läufe je Auflösung im Rennen). Bereich 1280×800: 63,2 bis 79,2 fps (Mittel aller sechs 69,2); 1280×720: 67,7 bis 78,4 fps (Mittel 72,6); Regen 51,1 bis 66,7 fps. Ein Kandidat ist nur dann belegt langsamer, wenn er **unter dem Bereich beider Reihen** liegt und mit gleicher Fremdlast gemessen wurde.
 
+### 5.3 Dritte Reihe: Energieprofil `performance` (Rohdaten `baseline/perf-r3-performance/`, Zusammenfassung `baseline/perf-r3-performance/summary.md`)
+
+Eigener Messpunkt auf Wunsch des Inhabers, **kein Ersatz** der Reihen 1 und 2. Gleicher Befehl, gleicher Commit `cccd5911`, einzige absichtliche Änderung: Plattformprofil `performance` über `net.hadess.PowerProfiles` (`tuned-ppd`, ohne Root) statt `low-power`. Das Profil wurde für die Dauer der Reihe gesetzt und danach auf den vorherigen Wert (`power-saver`, Plattformprofil `low-power`, 2,0 GHz, Governor `powersave`) **zurückgestellt und geprüft**. Der Zustand während der Reihe: Plattformprofil `performance`, Governor `performance`, CPU-Obergrenze 5,16 GHz.
+
+| Szene | Auflösung | Läufe (fps) | Mittel | Vergleich `low-power` (Reihen 1 und 2) |
+|---|---|---|---:|---:|
+| Rennen | 1280×800 | 135,1 / 137,7 / 133,1 | **135,3** | 69,2 (×1,95) |
+| Rennen | 1280×720 | 146,7 / 129,8 / 145,3 | **140,6** | 72,6 (×1,94) |
+| Regen | 1280×800 | 132,9 | **132,9** | 58,9 (×2,26) |
+| Regen | 1280×720 | 128,2 / 134,6 / 117,5 (drei Versuche, alle „Bildschirm aus oder gesperrt“) | **NOT MEASURED** | die Läufe sind nicht verwertbar |
+
+- Bildzeit Median 5,8 ms (720) und 6,3 ms (800), P95 12,0 / 12,6 ms, P99 15,0 / 15,7 ms; CPU weiterhin 0,97 bis 0,98 Kerne (Hauptthread), RSS 464 bis 469 MiB, GPU belegt 67 bis 68 %.
+- **Wärme und Leistung (aus sysfs im Lauf, MEASURED):** CPU 76,4 bis 82,0 °C im Mittel (Spitze 85,1 °C), GPU 71,2 bis 75,5 °C (Spitze 80 °C), GPU-Leistung 49,8 bis 54,8 W im Mittel (Reihe 1: 23 bis 30 W). Das ist rund 20 °C wärmer als unter `low-power` (57 bis 60 °C); Lüfterdrehzahl NOT MEASURED.
+- **Deutung:** Die Engine läuft im Hauptthread auf einem Kern. Mit 2,0 GHz Deckel war das die Grenze (Abschnitt 5); ohne Deckel verdoppelt sich die Bildrate, und die GPU wird mit 67 bis 68 % mehr gefordert. Auch hier gilt: Streuung zwischen Läufen bis 13 % (1280×720 129,8 bis 146,7).
+- **Regenlauf 1280×720:** Der Bildschirmsperrer startete während dieses Laufs (`kscreenlocker_greet`); alle drei Versuche sind daher `disturbed` und werden **nicht** als Messwert geführt. Eine Wiederholung ist möglich, sobald der Bildschirm für etwa zwei Minuten entsperrt bleibt.
+- **Swap:** weiter nahezu voll (95 von 8191 MiB frei). Der Swap ist ein 8-GiB-zram-Gerät; Leeren verlangt Root (`swapoff`), das habe ich nicht, und ich habe es nicht umgangen. Die Frage „leerer Swap“ bleibt damit **NOT MEASURED**.
+- **Verwendung:** Ein Kandidat wird **immer unter demselben Energieprofil** verglichen: `low-power` gegen Reihen 1 und 2, `performance` gegen Reihe 3. Die beiden Profile dürfen nicht gemischt werden.
+
 ## 6. NOT MEASURED und Grenzen
 
 | Punkt | Status | Grund / Weg |
 |---|---|---|
 | Vollständig ruhiger Rechner (Swap frei, keine Desktop-Anwendungen) | `NOT MEASURED` | Reihe 2 lief ohne `llama-server`-Worker, aber mit vollem Swap und laufendem Desktop (Abschnitt 5.2); Swap lässt sich ohne Root nicht leeren (O-13) |
 | 64 GB RAM der Referenz | `NOT MEASURED` | Gerät hat 46 GiB sichtbar |
-| Energieprofil ohne `low-power` (2,0 GHz Deckel) | `NOT MEASURED` | Benutzereinstellung, nicht verändert; ein Lauf mit „performance“ ändert die Baseline stark (O-13) |
+| Energieprofil `balanced` | `NOT MEASURED` | `performance` ist in Abschnitt 5.3 gemessen; `balanced` nicht |
+| Regenlauf 1280×720 unter `performance` | `NOT MEASURED` | Bildschirmsperre während der Läufe (5.3) |
+| Leerer Swap | `NOT MEASURED` | zram-Swap, Leeren braucht Root |
 | Akkubetrieb, Gehäusetemperatur, Lüfter, Paketleistung der CPU | `NOT MEASURED` | nicht lesbar oder nicht aufgenommen |
 | Lange Rennphase (mehr als 2 Minuten Messfenster, 11 Runden) | `NOT MEASURED` | das Werkzeug begrenzt das Einschwingen auf 60 s; Dauerlauf gehört zu S5-36 |
 | Last eines Boxenstopps mit zwölf Fahrern in der Engine | `NOT MEASURED` | keine Engine-Szene mit Boxenstopp unter Messung (S5-14 bis S5-19); analytisch siehe `01-baseline.md` §9 |
