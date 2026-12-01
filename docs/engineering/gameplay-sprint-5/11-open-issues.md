@@ -1,6 +1,6 @@
 # Sprint 5 — Offene Punkte, Risiken, Freigaben (`11-open-issues.md`)
 
-Stand: 2026-12-01, nach S5-01. Jede Zeile hat eine Fundstelle im Repository oder im Sprint-5-Paket. Nichts wurde bereinigt; wo ein Konflikt liegt, steht ein `BLOCKED`- oder `OPEN`-Vermerk statt einer Änderung. Statuswörter: `OPEN` (Entscheidung des Inhabers), `BLOCKED` (Voraussetzung fehlt), `NOT TESTED`, `NOT MEASURED`.
+Stand: 2026-12-01, nach S5-02. Jede Zeile hat eine Fundstelle im Repository oder im Sprint-5-Paket. Nichts wurde bereinigt; wo ein Konflikt liegt, steht ein `BLOCKED`- oder `OPEN`-Vermerk statt einer Änderung. Statuswörter: `OPEN` (Entscheidung des Inhabers), `BLOCKED` (Voraussetzung fehlt), `NOT TESTED`, `NOT MEASURED`.
 
 Übergabeformat nach `00_START_HIER/04_Handover_und_Sprintgrenzen.md`: Issue-ID, Paket, System, Beleg, erwartet/tatsächlich, Zuständigkeit, Status.
 
@@ -54,6 +54,23 @@ Stand: 2026-12-01, nach S5-01. Jede Zeile hat eine Fundstelle im Repository oder
 | B-02 | Menschlicher Eingabelauf und Controller: keine Eingabegeräte-Läufe in diesem Paket. | `NOT TESTED` |
 | B-03 | Fahrzeug-/Fahrer-/Reifen-/Wetter-Läufe: kein Rennen gestartet. | `NOT TESTED` |
 
+## 4a. Ungelöste Schnittstellen aus S5-02 (Belege in `02-driving-feel.md` Abschnitt 6)
+
+Keiner dieser Punkte ist ein belegter Defekt; es sind uneindeutige oder fehlende Verträge. Keine Änderung in Sprint 5 ohne Auftrag.
+
+| ID | Schnittstelle | Folge / Zuständigkeit | Status |
+|---|---|---|---|
+| I-01 | Drei Namensräume (Bus, Rewind-Arten, Reaktions-Cues) mit gleichen Wörtern | Alle Pakete nennen Raum und Datei; dauerhafte Klärung bei Sprint 7 und Riff Rewind (9) | `OPEN` (Regel gilt ab jetzt) |
+| I-02 | `jump` = Hüpfen (ohne `ramp_id`) und Rampenabsprung | S5-09 (Landung) prüft beide; Entscheidung über Trennung gehört zu Track Engineering (6) | `NOT TESTED` |
+| I-03 | `significant_collision`: drei Sendestellen, zwei Nutzlastformen (Kart, Wand) | Empfänger prüfen `kind`; nur beobachten | `NOT TESTED` |
+| I-04 | Kein zentrales Nutzlast-Schema; Verträge verteilt (Audio, VFX, Rivalität, Pit-Strategie) | `02-driving-feel.md` ist die Gesamtkarte; ein Schema wäre eine Architekturänderung, nicht Sprint 5 | `OPEN` |
+| I-05 | Neun Musik-Trigger-Ereignisse (`*_approach`, `*_start`) ohne Abonnent gefunden | Prüfung, ob Audio sie anders erreicht: Sprint 4 (Audio) | `NOT VERIFIED` |
+| I-06 | Rennstart/Runde/Ziel nur als Zustand, nicht als Ereignis | Lesen statt senden (S5-31..33); neues Ereignis wäre Sprint-9-Thema | Empfehlung |
+| I-07 | Boxenzustände ohne Ereignisse; alle Leser lesen `p.state` | Tactical Pitstop (8): jeden neuen Zustand mit allen Lesern abstimmen | `OPEN` für Sprint 8 |
+| I-08 | `events.emit` ohne `pcall`; alle Abonnenten teilen eine Tabelle | Neue Abonnenten defensiv und lesend; Review-Punkt für S5-03 | Regel |
+| I-09 | `weather_change`, `tyres_fitted` u. a. ohne oder mit wenig Test | S5-11..19 prüfen den Wetterwechsel selbst | `NOT TESTED` |
+| I-10 | `strategy_races` braucht mehr als 400 s | Lauf mit größerem Limit im vollen Gate oder in S5-14..19 | `NOT TESTED` |
+
 ## 5. Nächste Schritte (nicht automatisch)
 
-Es ist nichts mehr offen, was S5-02 blockiert. Auf Auftrag des Inhabers startet **S5-02 (Schnittstellen und Zuständigkeiten)**. Dieses Paket startet kein weiteres Paket.
+Es ist nichts mehr offen, was S5-03 (Telemetrie und reproduzierbare Testläufe) blockiert. Auf Auftrag des Inhabers startet **S5-03**. Dieses Paket startet kein weiteres Paket.
