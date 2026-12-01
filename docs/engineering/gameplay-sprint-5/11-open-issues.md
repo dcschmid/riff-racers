@@ -1,0 +1,59 @@
+# Sprint 5 — Offene Punkte, Risiken, Freigaben (`11-open-issues.md`)
+
+Stand: 2026-12-01, nach S5-01. Jede Zeile hat eine Fundstelle im Repository oder im Sprint-5-Paket. Nichts wurde bereinigt; wo ein Konflikt liegt, steht ein `BLOCKED`- oder `OPEN`-Vermerk statt einer Änderung. Statuswörter: `OPEN` (Entscheidung des Inhabers), `BLOCKED` (Voraussetzung fehlt), `NOT TESTED`, `NOT MEASURED`.
+
+Übergabeformat nach `00_START_HIER/04_Handover_und_Sprintgrenzen.md`: Issue-ID, Paket, System, Beleg, erwartet/tatsächlich, Zuständigkeit, Status.
+
+## 1. Konflikte mit den Sprint-5-Regeln
+
+| ID | Befund | Beleg | Erwartet / tatsächlich | Zuständig | Status |
+|---|---|---|---|---|---|
+| O-01 | **Streckenname.** Das Paket nennt „Into the Cathedral“. Im Repository heißt die Strecke `cathedral_of_ash`, Anzeigename **Cathedral Circuit**; „Into the Cathedral“ ist nur ihr Musiktitel. | `game/content/tracks.json` (Eintrag `cathedral_of_ash`), Projektnotiz UI-Paket 06 | Die Testmatrix `S5-MX-03xx` muss auf `cathedral_of_ash` zeigen. Keine Umbenennung. | S5-04 und S5-20..26 verwenden die Repository-ID | **GEKLÄRT** 2026-12-01: der Inhaber bestätigt, dass es dieselbe Strecke ist |
+| O-02 | **Pack-Pace-Kopplung (Rubberband-ähnlich) in der geschützten KI.** `ai/pace.lua` lässt einen Fahrer weit hinter dem Vordermann näher ans Limit fahren (Eigenschaften Richtung „fehlerfrei“, weniger Fehler) und den Führenden bis zu 12 % Gas wegnehmen; Stärke = `rubber_band`, ausgeliefert `1.0` in **allen** fünf Stufen, `pace_lift` `1.0` bzw. `0.5` bei `legendary_set`. Die Sprint-5-Regel verbietet „Rubberband-/Speed-Boni“. | `game/core/ai/pace.lua` Zeilen 1–4, 36–52, 87–88; `game/content/foundation/difficulties.json`; `docs/ai-difficulty.md` Abschnitt Pace, `docs/difficulty.md` Zeile 6, `docs/ai-pressure.md` Abschnitt 7; seit 2026-10-20 | Laut Doku wird kein Kart schneller als ein fehlerfreier Fahrer desselben Karts und nichts an ein Kart geschrieben; ob das für die Sprint-5-Regel genügt, ist **nicht entschieden**. P1-Bereich: keine Änderung in Sprint 5 ohne belegten Defekt und Freigabe. | Messung in S5-27 bis S5-30 (`pace_lab.lua`, `race_pace_report.lua` vorhanden) | **ENTSCHIEDEN** 2026-12-01 (Inhaber delegiert, siehe Abschnitt 1a) |
+| O-03 | **Sprint-Nummern.** Im Repository ist `docs/engineering/sprint-6/` der Entwickler-Werkzeugsprint (`./tools/dev`, gemergt in `406a0d0`). Das Sprint-5-Paket nennt „Sprint 6 = Track Engineering“, „7 = Rivalitäten/Reaktionen“, „8 = Pitstop-Overhaul“, „9 = Riff Rewind“. | `docs/engineering/sprint-6/README.md`; `00_START_HIER/02_Verbindliche_Regeln…md` | Doppelte Bedeutung der Zahl 6. Übergaben in diesem Ordner schreiben Name und Nummer („Sprint 6 Track Engineering“). | alle Übergaben | **ENTSCHIEDEN** 2026-12-01 (Abschnitt 1a) |
+| O-04 | **Strecken-Sollzahl.** Das Paket plant je Strecke zwei riskante Abkürzungen und zwei Sprünge. `track.json` führt `shortcuts`/`ramps`: Iron Chorus 2/2, Razorline Riot **1**/3, Cathedral Circuit 2/**5**, Thunderforge **3**/3, Frostfire Run **3**/3 (Rampen enthalten `normal`- und `risk`-Varianten). Das ist nur die Rohzahl der Datenzeilen. | `game/worlds/metal/**/track.json` | Ob die Spielobjekte der Zahl entsprechen, ist nicht geprüft. Nichts wird neu angelegt (Track-Geometrie gehört Sprint 6 Track Engineering). | S5-20 bis S5-26 prüfen im Spiel | **ENTSCHIEDEN** 2026-12-01 (Abschnitt 1a); Spielprüfung `NOT TESTED` |
+
+## 1a. Entscheidungen vom 2026-12-01 (der Inhaber hat O-02 bis O-04 an mich delegiert)
+
+**O-02 Pack-Pace (`rubber_band`): unverändert lassen, offen messen und benennen.**
+- Begründung: Die Kopplung ist seit 2026-10-20 ausgeliefert, liegt im P1-Schutzbereich und es gibt keinen belegten Defekt. Sie schreibt nichts an ein Kart, macht kein Kart schneller als einen fehlerfreien Fahrer desselben Karts und teleportiert nicht (`ai/pace.lua` Kopfkommentar, `docs/ai-pressure.md` Abschnitt 7). Die Sprint-5-Regel („keine Rubberband-/Speed-Boni“) verbietet, **neue** Boni einzubauen; sie verlangt nicht, ein geschütztes, geprüftes System abzubauen.
+- Auslegung für alle Pakete: Sprint 5 fügt nichts hinzu, was ein Kart über sein Limit hebt, und ändert `pace.lua`, `rubber_band` und `pace_lift` nicht. Das Gas-Wegnehmen des Führenden (bis 12 %) ist ein Eingriff in den Rennverlauf und wird in den Balance-Berichten **offen als „vorhandene Pack-Pace-Kopplung“ ausgewiesen**, nicht verschwiegen.
+- Messauftrag für S5-27 bis S5-30: je Strecke und Stufe mehrere Seeds mit der Kopplung wie ausgeliefert; ergänzend, soweit `tests/pace_lab.lua` es zulässt (Schalter `cap:`/`set:`), ein Vergleichslauf mit Stärke 0 nur als Messung, nie als Änderung der Daten. Ergebnisse als Zahlen mit Seeds. Zeigt die Messung einen Defekt (z. B. der Führende wird spürbar künstlich eingeholt), geht er als Freigabeantrag an den Inhaber, nicht als stiller Fix.
+
+**O-03 Sprint-Nummern: Name vor Nummer.**
+- In allen Sprint-5-Dokumenten und Übergaben stehen die Sprints mit Namen: „Track Engineering (Sprint 6 laut Sprint-5-Paket)“, „Character Reactions & Rivalries (Sprint 7)“, „Tactical Pitstop (Sprint 8)“, „Riff Rewind (Sprint 9)“. Die bestehenden Repository-Ordner (`docs/engineering/sprint-6/` = Entwicklerwerkzeuge) werden nicht umbenannt. „Sprint 6“ allein steht nie in einer Übergabe.
+
+**O-04 Strecken-Sollzahl: nur prüfen, nichts anlegen.**
+- Die Rohzahlen aus `track.json` sind kein Defekt. S5-20 bis S5-26 prüfen im Spiel, welche Abkürzungen und Sprünge je Strecke tatsächlich fahrbar sind, und berichten die Ist-Zahl. Weicht sie von „zwei und zwei“ ab (Razorline Riot: 1 Abkürzung laut Daten; Cathedral Circuit: 5 Rampen laut Daten), geht das als Übergabe an Track Engineering. Sprint 5 legt keine Abkürzung, keinen Sprung und keine Geometrie neu an.
+
+## 2. Freigaben und Entscheidungen
+
+| ID | Frage | Empfehlung | Status |
+|---|---|---|---|
+| O-05 | **Branch für die Sprint-5-Änderungen.** Der Inhaber hat `0.2.0-alpha.1` (liegt auf `main` = `4a6bfc69`) eigens für dieses Arbeitspaket angelegt; das ist der Arbeitsbranch von Sprint 5. Kein weiterer Branch, kein Worktree. Die Dokumente dieses Pakets sind **nicht committet** (Commit erst auf Wort des Inhabers). | Keine Aktion. | **GEKLÄRT** 2026-12-01 |
+| O-06 | **`game.project`:** Anzeige `1280×720`, `fullscreen = 1`; `[model] max_count = 400`, `[factory] max_count = 256`. Die Sprint-5-Auflösungen 1280×800 und 1280×720 lassen sich mit `--config=display.*` zur Laufzeit setzen. | Keine Änderung nötig; jede Änderung nur mit ausdrücklicher Freigabe. Der Kapazitätsprüfer läuft in `./tools/defold build` (T-01 ohne Fehler). | Kein Antrag |
+| O-07 | Zuordnung der 25 Matrixzeilen (Strecke × Stufe × 3/5/7/9/11 Runden): Rundenzahlen stimmen mit `difficulties.json` überein, die Strecken-ID `cathedral_of_ash` ist durch O-01 geklärt. | Matrix als gültig behandeln. | **GEKLÄRT** (durch O-01) |
+
+## 3. Risiken für die folgenden Pakete
+
+| ID | Risiko | Beleg | Folge für |
+|---|---|---|---|
+| R-01 | **Telemetrie existiert schon** (`game/core/race/telemetry.lua`, opt-in, 239 Zeilen). Ein neues Telemetriesystem wäre ein Verstoß gegen „kein zweites System“. | Datei, `tests/` | S5-03 erweitert diese Datei oder liest sie nur |
+| R-02 | **Rewind-Daten** (`game/core/rewind/*`) und KI-Ereignisse (`game/core/reactions/detect.lua`) lesen dieselben Bus-Ereignisse wie die Wertung. Eine Umbenennung eines Ereignisses bricht mehrere Verbraucher. | Abschnitt 4 in `01-baseline.md` | S5-02 (Ereignisvertrag), S5-31..33 |
+| R-03 | **Wandzeit der Validierung.** `./tools/validate --quick` brauchte 265 s (Projektnotiz: 39 s). Der volle Lauf ist länger; Smoke-Läufe brauchen eine entsperrte Anzeige (gesperrter Bildschirm = 1 fps im verschachtelten Xwayland). | T-02; Projektnotiz „Screen lock throttles nested Xwayland“ | Zeitplanung ab S5-04; vor Messläufen Sperre prüfen |
+| R-04 | **NVIDIA-Treiber-Hänger** (05:51-Neustart am 2026-11-22) mit Radeon-only-Vulkan-Lader als Maßnahme; Messungen laufen auf der Radeon 890M, nicht auf der RTX 5070. | Projektnotiz Sprint 3 | S5-04, S5-35: Grafikkarte im Protokoll nennen |
+| R-05 | **Messreferenz.** Das Paket nennt Radeon 890M/64 GB RAM. Hier sichtbar: Radeon 890M, 46 GiB RAM. Keine Messung wurde gemacht. | `lscpu`, `free`, `lspci` | S5-04: `NOT MEASURED` bis zum Lauf; abweichende RAM-Größe angeben |
+| R-06 | **Voller Schutzlauf fehlt.** Nur fünf der Schutztests liefen einzeln (T-03..T-07); `ai_race`, `ai_calibration`, `competitive_ai`, `weather_ai` u. a. sind `NOT TESTED` und laufen erst im vollen Gate. | `01-baseline.md` Abschnitt 7 | vor jedem Abschluss: voller `./tools/validate` auf Wunsch des Inhabers (Regel: nur einmal am Ende) |
+| R-07 | **Gemeinsame Dateien.** `game/core/{audio,environment,feedback,rewind}` und `game/ui` gehören laufenden oder abgeschlossenen Sprints. Eine Änderung dort braucht Abstimmung. | `01-baseline.md` Abschnitt 2 | alle Pakete |
+
+## 4. Fehlende Voraussetzungen
+
+| ID | Was fehlt | Status |
+|---|---|---|
+| B-01 | Der **Originalauftrag** `99_QUELLE` liegt im Paketordner, wurde aber für S5-01 nicht gebraucht; die Abnahmekriterien des gesamten Sprints 5 sind in den Paketdateien verteilt, es gibt keine eigene Kriterienliste (anders als bei Sprint 4). | `NOT TESTED`; erst bei S5-37 relevant |
+| B-02 | Menschlicher Eingabelauf und Controller: keine Eingabegeräte-Läufe in diesem Paket. | `NOT TESTED` |
+| B-03 | Fahrzeug-/Fahrer-/Reifen-/Wetter-Läufe: kein Rennen gestartet. | `NOT TESTED` |
+
+## 5. Nächste Schritte (nicht automatisch)
+
+Es ist nichts mehr offen, was S5-02 blockiert. Auf Auftrag des Inhabers startet **S5-02 (Schnittstellen und Zuständigkeiten)**. Dieses Paket startet kein weiteres Paket.
