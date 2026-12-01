@@ -1,0 +1,173 @@
+# Sprint 5 — Telemetrie, Datenmodell und reproduzierbare Testläufe (`07-telemetry.md`)
+
+Stand: 2026-12-01. Paket **S5-03** (Fundament). Startpunkt `f7eb03d1` auf `0.2.0-alpha.1`. **Dieses Paket ändert keine Spieldatei, kein `game.project`, keine KI und keine Engine.** Neu sind ein Export-Werkzeug (`tools/validation/telemetry_export.py`), sein Test (`tests/test_telemetry_export.py`) und die Dokumente in diesem Ordner. Jede Zahl stammt aus einem Lauf dieses Pakets (Abschnitt 9) oder trägt ihre Herkunft. Statuswörter: `MEASURED` (das Spiel schreibt den Wert), `DERIVED` (aus gemessenen Werten abgeleitet), `DECLARED` (vom Ausführenden angegeben, das Spiel kennt ihn nicht), `NOT MEASURED`, `NOT TESTED`.
+
+## 1. Ergebnis in Kürze
+
+- Das Spiel hat **schon vier Ausgaben**, die zusammen fast alles liefern, was das Paket verlangt (Abschnitt 2). Eine neue Telemetrie wäre ein Verstoß gegen „kein zweites System“; es wurde keine gebaut.
+- Was fehlte, war **Lesbarkeit und Identität**: Die Zeilen sind Zahlenlisten ohne Spaltennamen und Einheiten, ohne Test-ID, und die Bedingungen (Wetter, Eingabeart, Reifen) stehen nirgends. Das schließt der Export aus Abschnitt 5, ohne das Spiel zu verändern.
+- Zwei Läufe mit gleichem Seed sind in der **Engine bei den Ergebnissen deckungsgleich** (12 Fahrer, Seed 731: alle Zielzeiten auf 0,01 s, gleiche Platzierung, gleiche 189 Ereignisse mit gleichen Zeitstempeln) und **bei der Bahn auf Zentimeter bis Dezimeter gleich** (Abschnitt 7). Im analytischen Lua-Prüfstand sind sie **byte-gleich**. Perfekte Gleichheit der Zeitreihe wird nicht behauptet.
+- **Nicht gemessen** sind: Lenkwert, Wetter je Probe, Boxenereignisse und Einzelkollisionen im 10-Hz-Strom, Treffer-Details der Reifen (Abschnitt 6). Kein Wert wurde erfunden.
+
+## 2. Vorhandene Ausgaben (alle nur in Entwicklungs-Engines, alle aus)
+
+Alle vier laufen nur im `dev`-Kanal mit Debug-Engine: `build_info.dev_config(key,default)` gibt in jeder anderen Engine den Standardwert zurück (`game/core/build_info.lua:9-17`). VERIFIED.
+
+| Schalter (`--config=…`) | Modul | Ausgabe | Inhalt | Zeit |
+|---|---|---|---|---|
+| immer an (Start der App) | `core/build_info.lua:36` | `RIFF_BUILD version=… channel=… platform=… architecture=… build=… dirty=… commit=…` | Version, Build-ID, **Commit (12 Zeichen)**, Arbeitsbaum sauber/schmutzig | einmal |
+| `racing.cap_log=1` | `main/devcap.lua` | `CAPINFO {json}`, `CAPGRID [..]`, `CAP {json}` (Zeitreihe), `CAPEV {json}` (Ereignisse) | Strecke, Schwierigkeit, Runden, Seed (wenn die Sitzung einen hat), Fahrer und Karts, je Kart ~18 Werte | `t` = Rennsekunden (0,01 s), `w` = Wanduhr |
+| `racing.ai_telemetry=1` (oder `racing.foundation_probe=1`) | `core/race/telemetry.lua` | `RIFF_TELEMETRY …`, `RIFF_LAPS`, `RIFF_INCIDENT …`, `RIFF_RIVALRY …` am Rennende | Zähler je Fahrer (Kontakte, Abkürzungen, Sprünge, Boosts, Zeit an der Spitze …) | Rennende |
+| `racing.record_pace=1` | `main/human_benchmark.lua` | `RIFF_HUMAN {json}` beim Zieleinlauf eines Menschen | Rundenzeiten, Segmente, Driftstufen, Pads | beim Ziel |
+| `racing.devtools=1` | `app/devtools_events.lua` | `RR_EV {json}`, `RR_CTX {json}` | 18 Bus-Ereignisse (auch Boxen, Wetter), Kontext (Seed, Wetter, Reifen) | Marker |
+
+Weitere Quellen mit eigenem Zweck: `RIFF_PIT …` (Zustandsmaschine der Box, `core/pit/manager.lua`), `LAP_PROBE_*` (Fixtures), `tools/dev_lib/common.py` `host_facts()` (Betriebssystem, Kernel, Engine-Version, Grafik aus dem Log; der Export nutzt sie).
+
+`racing.cap_log=1` ist die **Zeitreihe**: ungefähr alle 0,1 s Rennzeit ein `CAP`-Satz mit allen Karts (`devcap.lua:316-320`, `M.step`, Zeile 355-358). Die Zeilen tragen kein Schema; die Spalten stehen nur im Quelltext.
+
+## 3. Datenmodell (Pflichtfelder und ihre Herkunft)
+
+Das Modell ist die Vereinigung der vorhandenen Ausgaben plus die vier Angaben, die nur der Ausführende kennt. Pflichtfelder (`REQUIRED` im Export): `test_id`, `commit`, `engine_version`, `platform`, `track`, `difficulty`, `laps`, `seed`, `active_drivers`, `input_method`, `weather`, `resolution`.
+
+| Feld | Quelle | Status |
+|---|---|---|
+| `test_id` | Argument `--test-id` des Exports (Vorschlag: `S5-03-<art>-<strecke>-<stufe>-<seed>-r<n>`) | DECLARED |
+| `commit`, `version`, `build_id`, `dirty`, `platform`, `architecture` | `RIFF_BUILD` | MEASURED |
+| `engine_version`, `graphics_backend`, `gpu`, `os`, `kernel` | Engine-Log (`Defold Engine 1.14.1 (…)`) und `host_facts()`; `gpu` steht nur im Log, wenn das Backend sie meldet (im OpenGL-Lauf: **NOT MEASURED**) | MEASURED / NOT MEASURED |
+| `track`, `difficulty`, `laps`, `track_length_m`, `active_drivers` | `CAPINFO` | MEASURED |
+| `seed` | `CAPINFO.seed`, nur wenn die Sitzung einen hat (Rennstart über die Shell/`foundation`-Probe: ja; `lap-probe`-Fixture: **nein**) | MEASURED, sonst DECLARED durch `--seed`, sonst leer (Exit 2) |
+| Fahrer und Kart | `CAPGRID` | MEASURED |
+| `resolution` | `CAP.width/height` (Fenstergröße der Probe) | MEASURED |
+| `input_method` | Argument `--input` (Bot, Autoplay, Tastatur, Pad …) | DECLARED |
+| `weather` | Argument `--weather`; eine Probe ist trocken, solange sie kein Wetter anfordert (`app/race_options.lua:80-86`); das Wetter steht nicht in der Zeitreihe | DECLARED |
+| Reifen | je Probe `tyre_compound`, `tyre_condition` in `CAP` | MEASURED (Vorsicht: ohne Reifensatz meldet `CAP` fest „dry“ und 1,0, `devcap.lua:320`) |
+
+## 4. Fahrwerte, Ereignisse, Ergebnis: was geliefert wird
+
+Spalten der Zeitreihe (`COLUMNS` im Export, Reihenfolge wie `devcap.lua:319-320`; Längen in Metern, Zeiten in Sekunden, `speed` ist die Kartgeschwindigkeit `kart.speed` in m/s):
+
+`driver_id`, `position`, `laps_completed`, `track_distance_m`, `track_lateral_m`, `speed_m_s`, `airborne` (0/1), `drifting` (0/1), `boost_active` (0/1), `finished` (0/1), `x_m`, `z_m`, `y_m`, `finish_time_s`, `pit_state`, `pit_service_progress` (0..1), `tyre_condition` (0..1), `tyre_compound`.
+
+| Paketwunsch | Status | Quelle im Spiel |
+|---|---|---|
+| Geschwindigkeit | MEASURED | `speed_m_s`, 10 Hz |
+| Lenkwert | **NOT MEASURED** | das Kart speichert den Lenkeingang nicht (`core/kart/controller.lua:31-32` merkt nur Gas und Bremse); `x_m`, `z_m` und die Querablage `track_lateral_m` sind die einzigen indirekten Spuren |
+| Driftphase | MEASURED (Ja/Nein) | `drifting`; die Aufladestufe steht nur in `CAPEV` (`drift_start`, `drift_boost{tier}`), `drift_charge` ist nicht in der Liste `LOGGED` |
+| Bodenkontakt | MEASURED | `airborne` |
+| Reifenzustand | MEASURED | `tyre_condition`, `tyre_compound` (Schaden nicht im Strom; `tyre_damage` nicht in `LOGGED`) |
+| Wetter | DECLARED | siehe Abschnitt 3 |
+| Pit-Ereignisse | DERIVED | Wechsel von `pit_state` zwischen zwei Sätzen; die Bus-Ereignisse `pit_release`, `pit_stop_done`, `tyres_fitted` stehen **nicht** in `LOGGED` |
+| Abkürzungen | MEASURED | `CAPEV special_route_enter/complete/failed` |
+| Sprünge | MEASURED | `CAPEV jump`, `land`, `jump_landing` |
+| Kollisionen | PARTIAL | `CAPEV race_incident` (zusammengefasste Vorfälle); Einzelkontakte als Zähler in `RIFF_TELEMETRY` (`contacts`, `kart_contacts`, `wall_contacts`) |
+| Boxenstopps (Ereignis) | NOT TESTED im Strom | siehe Pit-Ereignisse; Stopp-Protokoll `entry` nur im Bus-Ereignis `pit_stop_done` (nicht im Strom) |
+| Ergebniszeit | MEASURED | `finish_time_s` (exakter Zieleinlauf, auf 0,01 s) |
+
+## 5. Der Export (`tools/validation/telemetry_export.py`)
+
+Liest **ein Engine-Log**, startet nichts, ändert nichts am Spiel.
+
+```sh
+# 1. Lauf aufnehmen (Beispiel: echtes 12-Fahrer-Rennen der Foundation-Probe, KI fährt alle Karts, Seed 731, ein Rundenlauf)
+RIFF_EXTRA_CONFIG=racing.cap_log=1 ./tools/defold foundation-smoke --difficulties headliner --laps 1
+cp build/evidence/foundation/headliner.log build/evidence/telemetry/run-r1.log      # die Probe überschreibt ihr Log beim nächsten Lauf
+# 2. Exportieren
+python3 tools/validation/telemetry_export.py build/evidence/telemetry/run-r1.log --test-id S5-03-field-iron_chorus-headliner-731-r1 \
+    --input "AI autoplay (racing.autoplay=1), no human input" --weather dry
+# 3. Zwei Läufe vergleichen (ohne Wanduhr, Zeitstempel und Test-ID; die Sample-Tabelle wird mit verglichen)
+python3 tools/validation/telemetry_export.py --compare A.json B.json
+```
+
+Ausgabe unter `build/evidence/telemetry/` (nicht versioniert, `build/` ist ignoriert): `<test-id>.json` (Bedingungen, Build, Rechner, Fahrer, Spalten mit Einheiten, Ereignisse, abgeleitete Boxenwechsel, Ergebnisse, `ai_telemetry`, `field_status`, `missing_required`) und `<test-id>_samples.csv` (eine Zeile je Kart und Satz, `t_race_s` und `wall_s` vorn, Spaltenköpfe mit Einheit).
+
+- **Exit 0:** alle Pflichtfelder gefüllt. **Exit 2:** ein Pflichtfeld ist leer; es steht auf stderr und in `missing_required`, die Dateien entstehen trotzdem. `--seed N` füllt einen fehlenden Seed als `DECLARED`.
+- Das Werkzeug erfindet nichts: ein fehlender Seed bleibt fehlend (T-28).
+- Test: `tests/test_telemetry_export.py` (6 Tests: Pflichtfelder, Einheiten und CSV, Boxenwechsel, fehlender Seed, `NOT MEASURED`-Felder, Vergleich inklusive Sample-Tabelle). Der Vergleichsmodus hatte beim ersten Lauf des Tests einen Fehler (Sample-Tabelle nicht verglichen); behoben, der Test beweist es jetzt.
+- Es gehört nicht zum Spiel: kein Eintrag in `game/`, kein `game.project`, nicht in `bundle`.
+
+## 6. Lücken (nicht gefüllt, ohne Freigabe auch nicht zu füllen)
+
+| ID | Lücke | Wie sie zu schließen wäre | Entscheidung |
+|---|---|---|---|
+| G-01 | Lenkeingang, Gas und Bremse nicht im 10-Hz-Strom | `CAP`-Satz um Spalten erweitern (`game/main/devcap.lua:319`) | `OPEN` (siehe Abschnitt 12) |
+| G-02 | Boxen- und Reifenereignisse (`pit_release`, `pit_stop_done`, `tyres_fitted`, `tyre_damage`), `weather_change`, `drift_charge` nicht in `CAPEV` | sechs Namen in die Liste `LOGGED` (`devcap.lua:46-47`); alle selten, kein Flutrisiko | `OPEN` |
+| G-03 | Einzelkollisionen im Strom: `significant_collision` und `wall_contact` sind zu häufig (jeder Kontaktpunkt jedes Ticks, `core/audio/contact.lua:5`) und bräuchten eine Entprellung; stattdessen `race_incident` und `RIFF_TELEMETRY` | nicht empfohlen | `OPEN` |
+| G-04 | Der Seed fehlt im `lap-probe`-Fixture (kein Sitzungs-Seed); `racing.race_seed` wirkt dort nicht | Fixture ist Entwicklerwerkzeug; Seed per `--seed` erklären oder Foundation-Probe nutzen | dokumentiert |
+| G-05 | Wetter und Reifenwahl des Starts fehlen in `CAPINFO` | `CAPINFO` um `weather` erweitern | `OPEN` |
+| G-06 | Der Reifenwert ohne Reifensatz ist von „frisch, trocken“ nicht zu unterscheiden (`devcap.lua:320`) | eine Spalte `has_tyres` | `OPEN` |
+| G-07 | `gpu` fehlt im OpenGL-Log; unter Xvfb ist die Grafik Software-Rasterung (siehe Meldung „QA DIAGNOSTIC“ der Werkzeuge) | Engine-Log des Vulkan-Laufs verwenden | `NOT MEASURED` |
+
+G-01, G-02, G-05 und G-06 sind kleine, rein additive Änderungen an `devcap.lua` (nur mit `racing.cap_log=1` aktiv). Sie wurden **nicht** ausgeführt: Die Datei liegt im Build jeder Engine, und ein Eingriff verlangt eine Freigabe (Abschnitt 12).
+
+## 7. Determinismus: gemessen
+
+| Lauf | Setup | Ergebnis |
+|---|---|---|
+| T-24 | Analytischer Prüfstand (`tests/race_pace_report.lua solo`), Iron Chorus, Headliner, Seed 7, ein Fahrer, 1 Runde, zweimal | **byte-gleiche** Ausgabe (71,44 s, 2 Fehler, Abkürzungen 2/2); Seed 8: 71,61 s, 0 Fehler (anders, wie erwartet) |
+| T-25 | Prüfstand `tests/ai_race.lua`, 12 Fahrer, Seed 3, 1 Runde, Telemetrie `report`, zweimal | **byte-gleich** (94 Zeilen, 12 `RIFF_TELEMETRY`); Seed 4 weicht ab |
+| T-26 | Engine, `lap-probe pit:010`, 5 Karts (Fixture), Iron Chorus, 3 Runden, zweimal | Rundenzeiten `[79,20; 83,88; 80,55]` s **gleich**; 22 Ereignisse **gleich** (Namen, Reihenfolge, `t`); Zeitreihe: 2089 gegen 2082 Sätze; Position (x, z) Median 0,04 m, p99 0,20 m, Maximum 0,29 m; Streckenabstand Median 0,075 m, Maximum 0,51 m (ohne Rundenüberlauf) |
+| T-27 | Engine, `foundation-smoke`, 12 Fahrer, Iron Chorus, Headliner, **Seed 731**, 1 Runde, Autoplay, 320×180, zweimal | **alle 11 Zielzeiten gleich auf 0,01 s**, gleiche 12 Plätze, **189 gleiche Ereignisse** (Namen, fahrer, Reihenfolge, Zeitstempel Abweichung 0,00 s); Zeitreihe 518 gegen 510 Sätze; Position über 6216 Vergleichspunkte: Median 0,09 m, p90 0,18 m, p99 0,25 m; Maximum 23,8 m ist **ein Rücksetz-Sprung** (`recovery` von Fahrer 11 bei 21,35 s zwischen zwei Sätzen) und kein Abweichen; Geschwindigkeit Median 0,00 m/s, p99 1,08 m/s |
+
+Fahrer 4 hat in beiden T-27-Läufen die erste Runde nicht beendet (Platz 12, `laps_completed=0`, keine Zielzeit). Das ist ein Beobachtungsbefund, **nicht untersucht**.
+
+**Grenzen (wo die Gleichheit endet):**
+
+1. **Der Abtastzeitpunkt hängt von den Bildern ab.** Der Abstand zwischen zwei `CAP`-Sätzen liegt bei 0,10 bis 0,29 s (Median 0,15 s, T-27), weil devcap erst beim nächsten Bild nach 0,1 s abtastet (`devcap.lua:355-358`). Zeitreihen zweier Läufe haben darum nie dieselben Zeitstempel; sie müssen interpoliert werden (der Export vergleicht die Tabellen Zeile für Zeile und meldet bei solchen Läufen `DIFFERENT`, auch wenn das Rennen gleich war; T-27 `--compare`: `DIFFERENT`).
+2. **Die Engine rechnet mit Bildzeit.** Die Proben setzen `physics.max_fixed_timesteps=8` und `engine.max_time_step=0.2`; die Physik (Bullet) und der Rennschritt hängen am Bildabstand. Die Ereignisse und Zielzeiten waren trotzdem gleich; bei einem langsameren Rechner, einem anderen Anzeigemodus oder einer anderen Bildrate ist das **NOT TESTED**.
+3. **Software-Rendering.** Alle Engine-Läufe liefen unter Xvfb mit CPU-Rasterung. Eine GPU-Messung ist es nicht, und die Gleichheit wurde auf der echten Anzeige nicht geprüft.
+4. **Automatische Bildqualität** (`RIFF_AUTO_QUALITY`) reagiert auf Bildzeiten und senkte im T-26 die Auflösung (Skalierung 0,95 → 0,85). Die Rennergebnisse waren gleich; ob die Stufe die Simulation je berührt, wurde nicht geprüft.
+5. **Menschliche Eingaben** sind nicht wiederholbar; beide Engine-Läufe waren Bots (`AI autoplay`, `lap_probe`-Fahrer). Für Läufe mit Mensch gilt nur die Wiederholung der Bedingungen, nicht der Fahrt.
+6. **Zufall:** KI-Fehler und Persönlichkeit sind je Fahrer-Identität und Seed ausgelost (`tests/ai_random.lua`, SplitMix64, S5-01 T-07); das Wetter hat einen eigenen Seed (`racing.weather_seed`, `race_seed`). Beide sind aus dem Seed ableitbar, nicht aus der Wanduhr.
+7. **Wanduhr** (`w` in `CAP`/`CAPEV`) und `created_utc` differieren immer und sind aus dem Vergleich ausgenommen.
+8. Der Prüfstand rechnet auf **analytischem Untergrund**, die Engine auf Bullet-Untergrund; ihre Zeiten sind nicht austauschbar (z. B. Solo-Runde 71,44 s im Prüfstand gegen 73,53 s des Spitzenfahrers im Engine-Rennen, T-24 gegen T-27, nicht dasselbe Feld).
+
+## 8. Reihenfolge der Ereignisse (Stichprobe)
+
+Scratch-Proben (liegen nicht im Repository, nur lesende `events.on`-Hörer), jeweils auch zweimal gelaufen:
+
+- **Drift** (Prüfstand, Iron Chorus, Seed 5, Solo): `drift_start` → `drift_charge tier=1` → `tier=2` → `tier=3` → `drift_boost tier=3`, in Abständen von 0,6 bis 1,1 s; mehrfach wiederholt (8,233 s bis 12,933 s und 13,617 s bis 17,750 s). Entspricht `02-driving-feel.md` Abschnitt 4.3.
+- **Sprung** (Prüfstand, Seed 5, und Engine-`CAPEV`, T-26): `jump ramp=speaker_normal` (65,050 s) → `land` und `jump_landing` im **selben Zeitstempel** (66,217 s), `land` zuerst. Im Engine-Strom gleiche Reihenfolge (3 Sprünge, 3 Landungen, 3 `jump_landing`). Entspricht Abschnitt 4.2.
+- **Boxenstopp** (synthetische Lane aus `tests/pitstop.lua`, Seed 7, zweimal **gleich**): `PIT_REQUESTED` (0,000) → `PIT_ENTRY` (0,500) → `PIT_SPEED_LIMITED` (1,017) → `PIT_APPROACH` → `PIT_STOPPED` (2,167) → `PIT_SERVICING` (2,183) → **`tyres_fitted`** (4,650) → **`pit_release`** (6,017, im selben Schritt wie `PIT_RELEASE`) → `PIT_EXIT` (7,550) → `PIT_MERGE` (12,150) → **`pit_stop_done`** (12,183) → `RACING` (12,200). Entspricht Abschnitt 4.4.
+- Ein Boxenstopp **mit Service in der echten Engine** wurde in diesem Paket nicht gefahren: das `lap-probe`-Profil `pit:010` nutzt die Lane als Fahrlinie (`LAP_PROBE_PIT used=1`), aber ohne Zustandsmaschine (alle Sätze `RACING`); `pit-probe` prüft die Lane-Geometrie. Boxenstopp in der Engine: **NOT TESTED** (gehört zu S5-14 bis S5-19).
+
+Diese Reihenfolge ist durch die Quellen (`controller.lua`, `landings.lua`, `pit/manager.lua`) bestimmt und hier an Läufen belegt.
+
+## 9. Diagnose aus: zusätzliche Arbeit
+
+Quelltext (VERIFIED): `telemetry.step` kehrt als Erstes zurück, wenn `t.enabled` falsch ist (`core/race/telemetry.lua:123`), `bootstrap.script:170` ruft `human_benchmark.check` nur bei gesetztem `self.benchmark`, `cameras.lua`→`devcap.step` kehrt bei fehlendem Zustand zurück (`devcap.lua:353`) und tastet nur bei `st.log` ab, und `devtools_events` existiert nur mit `racing.devtools=1` im Dev-Kanal. Außerhalb des Dev-Kanals liefert `dev_config` den Standard, die Werkzeuge sind aus.
+
+Messung (T-31, Lua 5.4 des Prüfstands, 12-Kart-Sitzung, 200 000 Aufrufe, dreimal): `telemetry.step` **aus: 0,047 bis 0,051 µs je Aufruf**; **an: 4,4 bis 4,7 µs**. Das ist nur die Kosten des Aufrufs im Prüfstand; die Engine nutzt LuaJIT, eine Messung dort und eine Bildzeit-Messung mit und ohne `racing.cap_log=1` wurden **nicht gemacht (NOT MEASURED)**. Für Bildzeiten gibt es bereits `./tools/dev perf` (Sprint-6-Werkzeuge) und `racing.devtools_perf=1`.
+
+## 10. Beispiel aus einem echten Lauf
+
+Quelle: T-27, Lauf r1. Dateien im Repository: [`telemetry/S5-03-field-iron_chorus-headliner-731-r1.json`](telemetry/S5-03-field-iron_chorus-headliner-731-r1.json) (Manifest, 45 KB) und ein Ausschnitt der Zeitreihe [`telemetry/S5-03-field-iron_chorus-headliner-731-r1_samples_excerpt.csv`](telemetry/S5-03-field-iron_chorus-headliner-731-r1_samples_excerpt.csv) (30 Sätze von Fahrer 1).
+
+```text
+conditions: track=iron_chorus difficulty=headliner laps=7 (Rennlänge; die Probe stoppt nach 1 Runde) seed=731 (MEASURED) active_drivers=12
+            input_method="AI autoplay (racing.autoplay=1), no human input" weather=dry (DECLARED) resolution=320x180
+build:      commit=f7eb03d13545 version=0.1.0-alpha.1 channel=dev platform=Linux arch=x86_64 dirty=true (neue Dateien dieses Pakets) engine=1.14.1 backend=opengl gpu=NOT MEASURED
+samples:    518 Sätze x 12 Karts; events: 189 (boost_pad 56, drift_start 40, drift_boost 23, special_route_enter/complete 13/13, jump/land/jump_landing 12/12/12, race_incident 6, recovery 1, rivalry_change 1)
+results:    Fahrer 1: Platz 1, 73,53 s; Fahrer 8: Platz 2, 76,84 s; ...; Fahrer 4: Platz 12, Runde nicht beendet
+CSV-Zeile:  16.62, driver 1, position 1, laps 0, track_distance 392.4 m, lateral 0 m, speed 25 m/s, airborne 0, drifting 0, boost 0, x -150.3, z 159.3, y 0.3, pit RACING, tyre_condition 0.984, compound dry
+```
+
+## 11. Läufe dieses Pakets
+
+| ID | Befehl / Gegenstand | Ergebnis |
+|---|---|---|
+| T-24 | `run_lua.py tests/race_pace_report.lua solo iron_chorus headliner 7 1 1` zweimal, Seed 8 einmal | **PASS** (byte-gleich, Seed 8 anders) |
+| T-25 | `run_lua.py tests/ai_race.lua iron_chorus headliner 3 1 report` zweimal, Seed 4 einmal | **PASS** (byte-gleich, 94 Zeilen; Seed 4 anders), 50 und 54 s |
+| T-26 | `RIFF_EXTRA_CONFIG=racing.cap_log=1,racing.ai_telemetry=1,racing.race_seed=11 ./tools/defold lap-probe --profiles pit:010 --laps 3` zweimal, 293 und 279 s | **PASS** mit Befund: Rundenzeiten und Ereignisse gleich, kein `seed` in `CAPINFO` (G-04), `ai_telemetry` liefert in diesem Fixture keine `RIFF_TELEMETRY`-Zeilen, Pit-Zustandsmaschine nicht benutzt |
+| T-27 | `RIFF_EXTRA_CONFIG=racing.cap_log=1 ./tools/defold foundation-smoke --difficulties headliner --laps 1` zweimal, 133 und 134 s | **PASS** (Ergebnisse, Ereignisse gleich, Bahn Dezimeter, Abschnitt 7) |
+| T-28 | Export von T-27 r1 und r2 (Exit 0 und 0), Export von T-26 (Exit 2: `seed` fehlt), `--compare` T-27 r1 gegen r2 | **PASS** für die Exits; `--compare`: `DIFFERENT` (die Sample-Tabellen unterscheiden sich im Abtastzeitpunkt, Abschnitt 7 Grenze 1) |
+| T-29 | `python3 -m unittest tests.test_telemetry_export` | **PASS** (6 Tests; beim ersten Lauf 1 Fehler im Vergleichsmodus, behoben) |
+| T-30 | Scratch-Proben Drift, Sprung, Boxenstopp (Abschnitt 8), Boxenstopp zweimal | **PASS** (Reihenfolge wie dokumentiert, Boxenstopp byte-gleich) |
+| T-31 | Mikro-Messung `telemetry.step` aus/an (Abschnitt 9) | **PASS** (Messung, kein Grenzwert) |
+| T-32 | `./tools/validate --quick` (mit dem neuen Test) | **PASS**, 270 s: 516 Lua-Dateien, 122 Lua-Module in 234 s, **1409 Python-Tests in 114 Dateien** (vorher 1403 in 113; die 6 neuen sind meine), kein Release-Gate |
+| T-33 | `sha256sum -c protected-paths.sha256`, `game.project`, `git status` | **PASS**: 0 Abweichungen, `game.project` `e2e0641a…` unverändert, nur neue Dateien (Export, Test, Dokumente) |
+
+Nicht gelaufen: voller `./tools/validate`, `./tools/defold smoke`, `input-smoke`, jeder Lauf mit Menschen, Wetter, Pad, 1280×800 und 1280×720 (die Proben laufen in 320×180 beziehungsweise 640×360), jede Bildzeit- oder Leistungsmessung (`NOT MEASURED`), ein zweiter Seed in der Engine, ein Boxenstopp mit Service in der Engine.
+
+## 12. Empfehlung und Freigabe
+
+Für die Prüfpakete S5-04 bis S5-37 genügt der Bestand plus Export, sofern die Lücken G-01 und G-02 keine Rolle spielen. Wenn der Inhaber sie schließen will, ist der kleinste Weg ein einziger, rein additiver Eingriff in `game/main/devcap.lua` (nur mit `racing.cap_log=1` aktiv): `LOGGED` um `pit_release`, `pit_stop_done`, `tyres_fitted`, `tyre_damage`, `weather_change`, `drift_charge` erweitern, `CAPINFO` um Wetter, `CAP` um `steer` (Lenkeingang), Gas, Bremse und `has_tyres`. Das ist **keine KI-, Gameplay- und `game.project`-Änderung**, bleibt aber eine Änderung am Spielcode; sie wird erst nach Ihrem Wort ausgeführt (Entscheidung O-08 in `11-open-issues.md`).

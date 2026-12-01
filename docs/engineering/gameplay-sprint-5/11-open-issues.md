@@ -1,6 +1,6 @@
 # Sprint 5 — Offene Punkte, Risiken, Freigaben (`11-open-issues.md`)
 
-Stand: 2026-12-01, nach S5-02. Jede Zeile hat eine Fundstelle im Repository oder im Sprint-5-Paket. Nichts wurde bereinigt; wo ein Konflikt liegt, steht ein `BLOCKED`- oder `OPEN`-Vermerk statt einer Änderung. Statuswörter: `OPEN` (Entscheidung des Inhabers), `BLOCKED` (Voraussetzung fehlt), `NOT TESTED`, `NOT MEASURED`.
+Stand: 2026-12-01, nach S5-03. Jede Zeile hat eine Fundstelle im Repository oder im Sprint-5-Paket. Nichts wurde bereinigt; wo ein Konflikt liegt, steht ein `BLOCKED`- oder `OPEN`-Vermerk statt einer Änderung. Statuswörter: `OPEN` (Entscheidung des Inhabers), `BLOCKED` (Voraussetzung fehlt), `NOT TESTED`, `NOT MEASURED`.
 
 Übergabeformat nach `00_START_HIER/04_Handover_und_Sprintgrenzen.md`: Issue-ID, Paket, System, Beleg, erwartet/tatsächlich, Zuständigkeit, Status.
 
@@ -71,6 +71,16 @@ Keiner dieser Punkte ist ein belegter Defekt; es sind uneindeutige oder fehlende
 | I-09 | `weather_change`, `tyres_fitted` u. a. ohne oder mit wenig Test | S5-11..19 prüfen den Wetterwechsel selbst | `NOT TESTED` |
 | I-10 | `strategy_races` braucht mehr als 400 s | Lauf mit größerem Limit im vollen Gate oder in S5-14..19 | `NOT TESTED` |
 
+## 4b. Offene Punkte aus S5-03 (Belege in `07-telemetry.md`)
+
+| ID | Punkt | Folge | Status |
+|---|---|---|---|
+| O-08 | **Freigabe für eine rein additive Erweiterung von `game/main/devcap.lua`** (nur mit `racing.cap_log=1` aktiv): `LOGGED` um `pit_release`, `pit_stop_done`, `tyres_fitted`, `tyre_damage`, `weather_change`, `drift_charge`; `CAPINFO` um das Wetter; `CAP` um Lenkeingang, Gas, Bremse und `has_tyres` (G-01, G-02, G-05, G-06). Kein KI-, Gameplay- oder `game.project`-Eingriff, aber eine Änderung an Spielcode, den die Release-Engine mitführt (ausgeschaltet). | Ohne Freigabe bleiben Lenkwert und Boxen-/Reifenereignisse im Strom `NOT MEASURED` beziehungsweise `DERIVED`; S5-05 (Fahrverhalten) und S5-14..19 (Boxen) arbeiten damit weiter | `OPEN` (Empfehlung: erst freigeben, wenn S5-05 oder S5-14 den Wert wirklich braucht) |
+| O-09 | `lap-probe` hat keinen Sitzungs-Seed; `racing.race_seed` wirkt dort nicht (G-04). Läufe mit dem Fixture brauchen `--seed` als Angabe oder die Foundation-Probe | dokumentiert, kein Eingriff | Regel |
+| O-10 | Im Foundation-Lauf (Seed 731, 1 Runde, Iron Chorus, Headliner) beendet **Fahrer 4** die erste Runde in beiden Läufen nicht (Platz 12, keine Zielzeit). Nicht untersucht; kann ein Rennverlauf sein (KI-Schutzbereich), kein Befund gegen ein Paket | S5-27..30 beobachten (mehrere Seeds) | `NOT TESTED` |
+| O-11 | Läufe in der Engine nur unter Xvfb (CPU-Rasterung), Auflösung 320×180 bis 640×360; **1280×800 und 1280×720** mit der echten GPU stehen aus | S5-04 (Baseline) und S5-35 (Leistung) | `NOT TESTED` |
+| O-12 | Boxenstopp mit Service in der echten Engine ist nicht abgedeckt: `lap-probe pit:010` fährt die Lane ohne Zustandsmaschine, `pit-probe` prüft die Geometrie | S5-14..19 | `NOT TESTED` |
+
 ## 5. Nächste Schritte (nicht automatisch)
 
-Es ist nichts mehr offen, was S5-03 (Telemetrie und reproduzierbare Testläufe) blockiert. Auf Auftrag des Inhabers startet **S5-03**. Dieses Paket startet kein weiteres Paket.
+Es ist nichts offen, was S5-04 (Gameplay- und Radeon-Baseline) blockiert; O-08 betrifft erst S5-05 und S5-14. Auf Auftrag des Inhabers startet **S5-04**. Dieses Paket startet kein weiteres Paket.
