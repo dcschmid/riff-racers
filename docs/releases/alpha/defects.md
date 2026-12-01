@@ -253,10 +253,10 @@ Gebaut aus `1db484ef`, geprüft, **GO des Inhabers** ([release-gate.md](release-
 
 | ID | Schwere | Befund | Stand |
 |---|---|---|---|
-| A16-01 | P2 (behoben) | **Die Standard-Rechteliste von `license_audit.py` war veraltet** (`artifacts/alpha04/audio-runtime-asset-list.csv`, 15 REVIEW vor dem Audio-Austausch): das Audit meldete die fünf ersetzten Schleifen noch als REVIEW | für den Release mit der neu erzeugten Liste gelaufen (`final_audit.py assets`): 122 CLEAR / 10 REVIEW. **Zu tun:** den Standardwert auf die neu erzeugte Liste umstellen |
+| A16-01 | P2 (behoben) | **Die Standard-Rechteliste von `license_audit.py` war veraltet** (`artifacts/alpha04/audio-runtime-asset-list.csv`, 15 REVIEW vor dem Audio-Austausch): das Audit meldete die fünf ersetzten Schleifen noch als REVIEW | für den Release mit der neu erzeugten Liste gelaufen (`final_audit.py assets`): 122 CLEAR / 10 REVIEW. **Erledigt 2026-12-01:** Standardwert von `license_audit.py` ist jetzt `artifacts/final/audio-runtime-asset-list.csv` (132 Klänge, 122 CLEAR, 10 REVIEW, 0 Funde); ein Test prüft, dass die Standardliste existiert, nicht aus `alpha04` stammt und zum Manifest passt. **Vor jedem Release neu erzeugen** (`final_audit.py assets --out …`) |
 | A16-02 | P2 | **Java nicht gepinnt für diesen Bau** (System-JDK Fedora OpenJDK 25.0.5); der gepinnte Temurin-Installer wurde nicht benutzt. Ein Neubau hätte die Windows-Abnahme entwertet | G15 FAIL, vom Inhaber im GO übernommen |
 | A16-03 | P3 | `final_audit.py assets` überschreibt beim Aufruf den Sprint-4-Bericht `docs/engineering/audio-sprint-4/final/license-audit.json` (Nebenwirkung; zurückgesetzt) | dokumentiert |
 | A16-04 | P3 | `publish_itch.py` druckte `None` als Version bei einem Bau ohne `+rc`; behoben. Neu: `--waive-rehearsal REASON` (nur öffentlich, mit Grund, im Ledger vermerkt, ersetzt nie das GO) | behoben, getestet |
-| A16-05 | P3 | In `licenses/assets/registry.json` steht dreimal die URL `github.com/dcschmid/game-audio-forge` (Ihr Werkzeug) | Entscheidung des Inhabers |
+| A16-05 | P3 | In `licenses/assets/registry.json` steht dreimal die URL `github.com/dcschmid/game-audio-forge` (Ihr Werkzeug) | **Entschieden 2026-12-01: bleibt** (Inhaber) |
 | A16-06 | P3 | Die Datumsangabe „2026-12-01“ in Berichten von ALPHA-14/15 war falsch (richtig: 2026-11-30) | korrigiert |
 

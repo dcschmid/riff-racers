@@ -15,6 +15,20 @@ from release import packaging, versioning, validation
 from release.runtime import fetch, sha256
 
 
+class LicenceAuditDefaults(unittest.TestCase):
+    def test_default_rights_list_is_the_current_one(self):
+        import csv
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools/release'))
+        import license_audit
+        path = Path(__file__).resolve().parents[1] / license_audit.DEFAULT_RIGHTS
+        self.assertTrue(path.is_file(), 'the default audio rights list is missing')
+        self.assertNotIn('alpha04', license_audit.DEFAULT_RIGHTS)
+        with path.open() as handle: rows = list(csv.DictReader(handle))
+        self.assertGreaterEqual(len(rows), 100)
+        self.assertEqual({r['licence_stage'] for r in rows} - {'CLEAR', 'REVIEW'}, set())
+        self.assertEqual([r['bundle_path'] for r in rows if r['hash_matches_manifest'] != 'yes'], [])
+
+
 class Releases(unittest.TestCase):
     def test_version_request_and_channels(self):
         data = versioning.read_version()

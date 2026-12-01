@@ -106,11 +106,15 @@ def crawl():
     return sorted(found)
 
 
+# The list of the current release (regenerated for 0.1.0-alpha.1: 132 sounds, 122 CLEAR, 10 REVIEW). The alpha04 copy it replaces predated the ambience swap.
+DEFAULT_RIGHTS = 'docs/releases/alpha/artifacts/final/audio-runtime-asset-list.csv'
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--out', required=True)
     parser.add_argument('--bundle', action='append', default=[])
-    parser.add_argument('--rights', default='docs/releases/alpha/artifacts/alpha04/audio-runtime-asset-list.csv')
+    parser.add_argument('--rights', default=DEFAULT_RIGHTS, help='audio rights list (tools/audio_pipeline/final_audit.py assets --out FILE); regenerate it before every release, a stale copy hides changed sounds')
     parser.add_argument('--bob-report', action='append', default=[], help='Bob build report JSON of the bundles (resource list)')
     args = parser.parse_args()
     out = Path(args.out);out.mkdir(parents=True, exist_ok=True)
