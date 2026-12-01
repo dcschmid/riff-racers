@@ -10,6 +10,7 @@ Stand: 2026-12-01. Paket **S5-04** (Fundament). Gemessener Commit `cccd5911` (Sp
 - **Alle acht Läufe sind `disturbed` markiert:** Der Swap des Rechners war in jedem Lauf voll (0 bis 2 von 8191 MiB frei) und ein fremder `llama-server` belastete den Rechner. Sie sind **echte Messungen unter diesen Bedingungen, keine Messungen auf einem ruhigen Rechner**. Die Fremdlast außerhalb der Engine lag bei 4 bis 8 % der CPU (Schwelle des Werkzeugs: 8 %), der Speicherdruck (PSI, avg10) nach den Läufen höchstens 0,1 % (vor dem ersten Lauf 2,2 %).
 - **Zweite Reihe (ohne `llama-server`-Worker, Abschnitt 5.2):** 1280×800 **65,4 fps** (63,2 bis 69,0), 1280×720 **72,5 fps** (67,7 bis 78,4), Regen **51,1 / 58,2 fps**. Der Rechner war **nicht** vollständig ruhig (Swap weiter voll, Firefox, KWin und Teams liefen), aber der CPU-fressende Fremdprozess war weg. Die Bildrate stieg dadurch **nicht**; bei 1280×800 und im Regen lag sie niedriger. **Beide Reihen gelten nebeneinander als Baseline dieses Rechners**; die Streuung zwischen den Reihen (bis 23 % im Regen) ist größer als die innerhalb einer Reihe.
 - **Dritte Reihe, Energieprofil `performance` (eigener Messpunkt, Abschnitt 5.3):** 1280×800 **135,3 fps** (133,1 bis 137,7), 1280×720 **140,6 fps** (129,8 bis 146,7), Regen 1280×800 **132,9 fps**; der Regenlauf bei 1280×720 ist wegen gesperrten Bildschirms **nicht verwertbar**. Das ist rund **das 1,9-Fache** von `low-power`: Der 2,0-GHz-Deckel der CPU bestimmt die Bildrate der ersten beiden Reihen. Nach der Reihe wurde `power-saver` (`low-power`) wiederhergestellt.
+- **Fünfte Reihe, Swap aus (Abschnitt 5.5, ungestört):** `low-power` 1280×800 **72,7 fps**, 1280×720 **77,4 fps**, Regen 59,4 / 61,9; `performance` 135,5 / 122,3, Regen 103,7 / 120,7. Alle acht `low-power`-Läufe sind ohne Störungsmarkierung. Ein Einfluss des vollen Swaps auf die Bildrate ist **nicht belegt** (Unterschied 5 bis 7 %, innerhalb der Streuung).
 - **Vierte Reihe, Energieprofil `balanced` (Abschnitt 5.4):** 1280×800 **110,2 fps**, 1280×720 **111,7 fps**, Regen 103,2 / 105,4 fps bei CPU 58 bis 62 °C, also fast so kühl wie `low-power` und rund 1,6-fach schneller. Der Regenlauf 1280×720 unter `performance` ist nachgeholt (118,6 fps).
 - **Die historische „≈ 74 FPS“ ist keine Baseline** (Abschnitt 3). Sie ähnelt dem neuen Wert, wurde aber unter anderen Bedingungen gewonnen und ist hier nur Vergleichsangabe.
 - **Unsicherheit:** Drei Läufe schwanken um bis zu 15 % (1280×800). **Unterschiede unter etwa 10 % sind mit dieser Baseline nicht belegbar**; zwischen den beiden Reihen betrug die Abweichung im Rennen bis 10 %, im Regen 12 bis 23 %, also gilt für Regen eine noch größere Toleranz.
@@ -123,13 +124,29 @@ Gleicher Befehl und Commit wie zuvor, Profil über `tuned-ppd` gesetzt und danac
 - **Regen 1280×720 unter `performance`:** 118,6 fps, P99 17,2 ms, CPU 77 °C, GPU 51 W; ein Lauf, also nur ein Hinweis. Er liegt im Bereich der Reihe-3-Werte der anderen Szenen (117 bis 135 fps).
 - **Verwendung:** Drei Energieprofile sind damit als getrennte Vergleichsstände gemessen (`low-power`, `balanced`, `performance`); gemischt wird nie.
 
+### 5.5 Fünfte Reihe: Swap ausgeschaltet, `low-power` und `performance` (Rohdaten `baseline/perf-r5-noswap-lowpower/`, `baseline/perf-r5-noswap-performance/`)
+
+Der Inhaber hat den zram-Swap mit Root-Rechten **ausgeschaltet** (`SwapTotal` 0 kB, nicht nur geleert) und damit die letzte offene Bedingung der Reihen 1 bis 4 beseitigt. Gleicher Befehl und Commit; frei verfügbarer RAM 13,0 bis 14,5 GiB; Energieprofile über `tuned-ppd` gesetzt und danach auf `power-saver` (`low-power`) **zurückgestellt**. Dies ist die **erste Reihe ohne Störungsmarkierung** unter `low-power` (alle acht Läufe `disturbed=no`: Fremd-CPU 2,8 bis 5,8 %, Speicherdruck 0,0 %, kein Swap, kein `llama-server`). Nach der Reihe war der Swap wieder eingeschaltet (8 GiB, vom Inhaber, nicht von mir).
+
+| Szene | Auflösung | `low-power`, kein Swap (Läufe) | Mittel | `low-power`, Swap voll (R1 und R2) | `performance`, kein Swap | `performance` (R3) |
+|---|---|---|---:|---:|---:|---:|
+| Rennen | 1280×800 | 72,4 / 74,2 / 71,5 | **72,7** | 69,2 | 147,1 / 126,6 / 132,8 = **135,5** | 135,3 |
+| Rennen | 1280×720 | 77,0 / 83,1 / 72,0 | **77,4** | 72,6 | 124,8 / 114,6 / 127,5 = **122,3** | 140,6 |
+| Regen | 1280×800 | 59,4 | **59,4** | 58,9 | 103,7 | 132,9 |
+| Regen | 1280×720 | 61,9 | **61,9** | 58,2 / 66,1 | 120,7 | 118,6 |
+
+- **`low-power`, kein Swap:** Bildzeit Median 12,8 / 13,7 ms (720 / 800), P95 20,7 / 21,9 ms, P99 26,8 / 28,8 ms, CPU 1,02 Kerne, CPU 56 bis 59 °C, GPU 21 bis 27 W.
+- **`performance`, kein Swap:** Median 7,1 / 6,4 ms, P95 13,6 / 12,9 ms, P99 16,8 / 16,9 ms, CPU 0,99 Kerne, CPU 76 bis 83 °C, GPU 47 bis 57 W. Ein Lauf (1280×720 r2, 114,6 fps) trägt „Speicherdruck 1,3 %“ (ein `kioworker`-Prozess lief nebenher) und ist als gestört markiert; er liegt in der Statistik und im Streubereich.
+- **Wirkung des Swaps:** Ohne Swap liegen die `low-power`-Mittel 5 bis 7 % über denen mit vollem Swap (72,7 gegen 69,2 und 77,4 gegen 72,6), im Regen gleich (59,4 gegen 58,9). Das liegt **innerhalb der Streuung** (bis 15 % im Lauf-Bereich); ein Einfluss des vollen Swaps auf die Bildrate ist **nicht belegt**. Die Reihen 1 und 2 bleiben als Vergleichswerte gültig.
+- **`performance`:** 1280×800 stimmt mit Reihe 3 überein (135,5 gegen 135,3), 1280×720 liegt niedriger (122,3 gegen 140,6, Streuung zwischen 114,6 und 146,7), der Regen bei 1280×800 ebenfalls (103,7 gegen 132,9). Gemeinsamer Bereich der beiden `performance`-Reihen: 1280×800 126,6 bis 147,1 fps, 1280×720 114,6 bis 146,7 fps, Regen 103,7 bis 132,9 fps.
+- **Verwendung:** Als **Hauptvergleichsstand unter `low-power`** gilt Reihe 5 (ungestört), die Reihen 1, 2 gelten als Streuungsbereich; unter `performance` gelten Reihe 3 und 5 gemeinsam. Ein Kandidat gilt erst als verändert, wenn er außerhalb der Bereiche liegt.
+
 ## 6. NOT MEASURED und Grenzen
 
 | Punkt | Status | Grund / Weg |
 |---|---|---|
 | Vollständig ruhiger Rechner (Swap frei, keine Desktop-Anwendungen) | `NOT MEASURED` | Reihe 2 lief ohne `llama-server`-Worker, aber mit vollem Swap und laufendem Desktop (Abschnitt 5.2); Swap lässt sich ohne Root nicht leeren (O-13) |
 | 64 GB RAM der Referenz | `NOT MEASURED` | Gerät hat 46 GiB sichtbar |
-| Leerer Swap | `NOT MEASURED` | zram-Swap, Leeren braucht Root |
 | Akkubetrieb, Gehäusetemperatur, Lüfter, Paketleistung der CPU | `NOT MEASURED` | nicht lesbar oder nicht aufgenommen |
 | Lange Rennphase (mehr als 2 Minuten Messfenster, 11 Runden) | `NOT MEASURED` | das Werkzeug begrenzt das Einschwingen auf 60 s; Dauerlauf gehört zu S5-36 |
 | Last eines Boxenstopps mit zwölf Fahrern in der Engine | `NOT MEASURED` | keine Engine-Szene mit Boxenstopp unter Messung (S5-14 bis S5-19); analytisch siehe `01-baseline.md` §9 |
