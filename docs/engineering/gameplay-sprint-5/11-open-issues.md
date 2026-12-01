@@ -1,6 +1,6 @@
 # Sprint 5 — Offene Punkte, Risiken, Freigaben (`11-open-issues.md`)
 
-Stand: 2026-12-01, nach S5-03. Jede Zeile hat eine Fundstelle im Repository oder im Sprint-5-Paket. Nichts wurde bereinigt; wo ein Konflikt liegt, steht ein `BLOCKED`- oder `OPEN`-Vermerk statt einer Änderung. Statuswörter: `OPEN` (Entscheidung des Inhabers), `BLOCKED` (Voraussetzung fehlt), `NOT TESTED`, `NOT MEASURED`.
+Stand: 2026-12-01, nach S5-04. Jede Zeile hat eine Fundstelle im Repository oder im Sprint-5-Paket. Nichts wurde bereinigt; wo ein Konflikt liegt, steht ein `BLOCKED`- oder `OPEN`-Vermerk statt einer Änderung. Statuswörter: `OPEN` (Entscheidung des Inhabers), `BLOCKED` (Voraussetzung fehlt), `NOT TESTED`, `NOT MEASURED`.
 
 Übergabeformat nach `00_START_HIER/04_Handover_und_Sprintgrenzen.md`: Issue-ID, Paket, System, Beleg, erwartet/tatsächlich, Zuständigkeit, Status.
 
@@ -81,6 +81,18 @@ Keiner dieser Punkte ist ein belegter Defekt; es sind uneindeutige oder fehlende
 | O-11 | Läufe in der Engine nur unter Xvfb (CPU-Rasterung), Auflösung 320×180 bis 640×360; **1280×800 und 1280×720** mit der echten GPU stehen aus | S5-04 (Baseline) und S5-35 (Leistung) | `NOT TESTED` |
 | O-12 | Boxenstopp mit Service in der echten Engine ist nicht abgedeckt: `lap-probe pit:010` fährt die Lane ohne Zustandsmaschine, `pit-probe` prüft die Geometrie | S5-14..19 | `NOT TESTED` |
 
+## 4c. Offene Punkte aus S5-04 (Belege in `09-performance.md` und `01-baseline.md` §9)
+
+| ID | Punkt | Folge | Status |
+|---|---|---|---|
+| O-13 | **Die Leistungs-Baseline entstand nicht auf einem vollständig ruhigen Rechner.** Reihe 1: voller Swap, `llama-server` (≈ 3,4 Kerne, 9 bis 12 GiB). **Reihe 2 (auf Ihr Wort, `llama-server`-Worker beendet):** Swap weiterhin voll, Desktop lief weiter; 1280×800 65,4 fps (Reihe 1: 73,0), 1280×720 72,5 (72,7), Regen 51,1 / 58,2 (66,7 / 66,1). Der Fremdprozess war damit **nicht** die erkennbare Bremse; Ursache der Abweichung nicht bestimmt. Beide Reihen zusammen sind der Vergleichsstand (`09-performance.md` §5.2). Rest: Energieprofil `low-power` (2,0 GHz) und 46 statt 64 GiB RAM bleiben Gerätezustand | Nur noch auf Ihr Wort: Reihe mit anderem Energieprofil (eigener Messpunkt, nicht Ersatz) oder nach Neustart mit leerem Swap | `PARTIAL` (Reihe 2 erledigt; leerer Swap und anderes Profil offen) |
+| O-14 | Messregel: Messläufe **nie mit `nice`** starten (Eigenstörung, 49,2 statt 73 fps) und mit absolutem Skriptpfad (sonst zählt sich das Werkzeug als Fremdlauf) | steht in `09-performance.md` §4 und §5.1 | Regel |
+| O-15 | **Kein Boxenstopp mit Service in der Engine gemessen**, keine enge Kurve, kein Drift mit Bahn und keine Regenfahrt in der Engine; nur analytisch (Regler) und als Ereignisse (12-Fahrer-Lauf) | S5-05 (Fahrgefühl), S5-09 (Landung), S5-14 bis S5-19 (Boxen), S5-11/12 (Wetter) füllen die Engine-Szenen | `NOT TESTED` |
+| O-16 | Lange Rennphase und Last eines Boxenstopps mit zwölf Fahrern: `NOT MEASURED` | S5-36 und S5-35 | `NOT MEASURED` |
+| O-17 | Beobachtungen der Strategie-Läufe ohne Wertung: kein Besuch in Warm-Up und unbeständigem Opening Act (`dry_warmup`, `changeable`); in `frost` bis zu **10 Karts gleichzeitig in der Lane bei 9 Buchten**; in `legendary` ein Besuch, den die Warteschlange aufgab (`1 unserved`) | Hinweise für S5-14..19, Track Engineering (6, Lane-Kapazität) und Tactical Pitstop (8); kein Eingriff | Beobachtung |
+| O-18 | Alle zwölf Karts haben dieselben Handlingwerte (alle 1,0 in `racers.json`); die Kartwahl ändert das Fahrverhalten nicht (so wie in `docs/ai-difficulty.md` beschrieben) | Prüfpakete müssen Karts nicht unterscheiden; ein späterer Kartunterschied bräche die Baseline | Beobachtung |
+| O-19 | Antwort auf O-04 (Datenseite): **16 Rampen** in den fünf Strecken (2 / 3 / 5 / 3 / 3), Abkürzungen laut Daten 2 / 1 / 2 / 3 / 3 | Fahrbarkeit im Spiel prüfen S5-20..26 | teilweise beantwortet |
+
 ## 5. Nächste Schritte (nicht automatisch)
 
-Es ist nichts offen, was S5-04 (Gameplay- und Radeon-Baseline) blockiert; O-08 betrifft erst S5-05 und S5-14. Auf Auftrag des Inhabers startet **S5-04**. Dieses Paket startet kein weiteres Paket.
+Es ist nichts offen, was S5-05 (Fahrgefühl) blockiert; O-08 (devcap-Erweiterung) und O-13 (ruhige Neumessung) sind Entscheidungen, keine Voraussetzungen. Auf Auftrag des Inhabers startet **S5-05**. Dieses Paket startet kein weiteres Paket.

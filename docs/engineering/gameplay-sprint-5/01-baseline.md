@@ -119,3 +119,63 @@ Ausdrücklich nicht gelaufen: voller `./tools/validate`, `./tools/defold smoke`,
 
 - Ziel des Pakets „Ist-Zustand und Schutzgrenzen“: **bereits erfüllt, soweit es ohne Codeänderung geht**; alle Umsetzungsschritte 1 bis 7 sind durch dieses Dokument, die Prüfsummenliste und `11-open-issues.md` abgedeckt.
 - Keine Gameplay-, KI-, `game.project`- oder Engine-Änderung. Die Befunde stehen in `11-open-issues.md`.
+
+## 9. S5-04: Referenzszenen, Fahr- und Strategiebaseline (Commit `cccd5911`)
+
+Stand: 2026-12-01. Rohdaten unter [`baseline/`](baseline/), Leistung in [`09-performance.md`](09-performance.md), Test-IDs in [`07-telemetry.md`](07-telemetry.md) Abschnitt 13. Die Baseline gilt für diesen Spielstand (Spieldateien seit `4a6bfc69` unverändert). **Jede spätere Änderungsphase vergleicht gegen diese Dateien, nicht gegen alte Zahlen.**
+
+### 9.1 Szenen und wie man sie wieder startet
+
+Alle Szenen nutzen vorhandene Werkzeuge. „Analytisch“ = Lua-Prüfstand ohne Engine (byte-gleich wiederholbar, ebener Boden, 60 Hz); „Engine“ = echte Engine mit Bullet unter Xvfb (CPU-Rasterung) oder verschachteltem Xwayland.
+
+| ID | Szene | Zustand (Seed, Kart, Reifen, Wetter, Eingaben, Dauer) | Befehl | Status |
+|---|---|---|---|---|
+| S-01 | Start | Starterkart `hard_rock_kart` (alle 12 Karts haben dieselben Handlingwerte 1,0), Stand, Gas 1, trocken, 30 s | `python3 tools/validation/run_lua.py tools/validation/gameplay_baseline.lua` (G-01) | MEASURED, analytisch |
+| S-02 | Enge Kurve | volle Lenkung, Geschwindigkeit 15/20/25 m/s gehalten, ohne Driftknopf, trocken, 3 s | dasselbe (G-03) | MEASURED, analytisch; **Engine NOT TESTED** |
+| S-03 | Drift | 20 m/s, Driftknopf plus volle Lenkung 4 s, dann loslassen, trocken | dasselbe (G-04); Ereignisreihenfolge in der Engine: S5-03 T-26/T-27 | MEASURED, analytisch; Engine: Ereignisse MEASURED (`drift_*` im 12-Fahrer-Lauf), Bahn NOT TESTED |
+| S-04 | Sprung und Landung | Hüpfen und alle 16 Rampenimpulse der fünf Strecken auf ebenem Boden, 20 m/s | dasselbe (G-05); Engine: `lap-probe` (S5-03 T-26: 3 Sprünge, 3 Landungen, Rundenzeiten 79,20 / 83,88 / 80,55 s) | MEASURED analytisch; Engine PARTIAL |
+| S-05 | Boxenstopp | synthetische Lane aus `tests/pitstop.lua`, Seed 7, trocken, ein Stopp | dasselbe (G-06); strategische Rennen siehe 9.4 | MEASURED, analytisch; **Engine mit Service NOT TESTED** |
+| S-06 | Regen | `heavy_rain` (Straße 1,0), Handlingtabelle über alle Untergründe; Leistung `heavy_rain`, Wetter-Seed 483927 | `python3 tools/validation/run_lua.py tests/weather_handling_report.lua report`; Leistung `perf_baseline.py --rain` | MEASURED, analytisch und Leistung; Fahrt im Regen in der Engine NOT TESTED |
+| S-07 | 12-Fahrer-Rennen | Iron Chorus, Headliner (7 Runden, Probe stoppt nach 1), **Seed 731**, Autoplay (alle KI), trocken, 320×180, `racing.cap_log=1` | `RIFF_EXTRA_CONFIG=racing.cap_log=1 ./tools/defold foundation-smoke --difficulties headliner --laps 1`, dann `tools/validation/telemetry_export.py` | MEASURED, Engine |
+| S-08 | Lange Rennphase | 11 Runden Legendary Set, zwölf Fahrer | — | **NOT MEASURED** (Dauerlauf: S5-36) |
+
+### 9.2 Fahrwerte des Reglers (`baseline/gameplay-baseline.txt`, zweimal byte-gleich)
+
+Alle zwölf Karts liefern **dieselben Werte** (`racers.json`: alle `handling`-Werte 1,0). Zwischenstand der Gegenprobe: `tests/weather_handling_report.lua` (trockene Zeile) gibt dieselbe Beschleunigung und denselben Bremsweg.
+
+| Wert | Messung | Gegenprobe (`weather_handling_report`, trocken) |
+|---|---|---|
+| Beschleunigung 0 → 10 / 15 / 20 m/s | 0,62 / 0,95 / 1,30 s; 95 % der Höchstgeschwindigkeit (25 m/s) nach 1,57 s | 15 m/s 0,95 s, 20 m/s 1,30 s |
+| Strecke nach 5 s / 10 s | 105,3 m / 230,3 m | – |
+| Bremsen aus 25 m/s | 0,97 s, **11,8 m**; aus 15 m/s 0,58 s, 4,2 m | 11,8 m, 0,95 s |
+| Kurvenradius bei voller Lenkung, 15 / 20 / 25 m/s | 9,1 / 13,0 / 17,5 m | 9,3 / 13,2 / 17,8 m (Abweichung unter 2 %: Geschwindigkeit wird dort anders gehalten) |
+| Drift (20 m/s, Knopf plus Lenkung, 4 s) | `drift_start` 0,00 s, Stufe 1 bei 0,63 s, Stufe 2 bei 1,50 s, Stufe 3 bei 2,50 s, `drift_boost` (Stufe 3) beim Loslassen bei 4,00 s; Geschwindigkeit beim Loslassen 24,43 m/s, 2 s danach 26,83 m/s | – |
+| Hüpfen (Sprungknopf, 20 m/s) | Höhe 1,46 m, Flugzeit 0,75 s, Aufprall vy 5,14 m/s | – |
+| Rampenimpulse (16 Rampen, vy = Impuls) | Impuls 7,0 bis 11,6 m/s; Höhe 1,46 bis 4,06 m, Flugzeit 0,75 bis 1,37 s, Aufprall 5,14 bis 10,52 m/s (ebener Boden; in der Engine hängen Höhe und Landung an der Rampengeometrie) | – |
+| Boxenstopp synthetisch | `PIT_REQUESTED` 0,02 s → `PIT_ENTRY` 0,50 → `PIT_SPEED_LIMITED` 1,02 → `PIT_APPROACH` 1,03 → `PIT_STOPPED` 2,17 → `PIT_SERVICING` 2,18 → `tyres_fitted` 4,65 → `pit_release` 6,02 (`PIT_RELEASE` 6,03) → `PIT_EXIT` 7,55 → `PIT_MERGE` 12,15 → `pit_stop_done` 12,18 → `RACING` 12,20 s | gleiche Zeitleiste wie S5-03 §8 |
+
+Ramps je Strecke aus dem Prüfstand (Antwort auf O-04, aus den Laufzeitmodulen gelesen, nicht im Spiel gefahren): Iron Chorus 2, Razorline Riot 3, Cathedral Circuit 5, Thunderforge 3, Frostfire Run 3 Rampen (je mit `normal`- und `risk`-Varianten, plus Sonderrampen `cut_kicker`, `gallery_kicker`, `bridge_kicker`, `leap_kicker`). Die Zahl der **Abkürzungen** (`track.json` `shortcuts`: 2 / 1 / 2 / 3 / 3) bleibt unverändert; das Fahren im Spiel prüfen S5-20 bis S5-26.
+
+### 9.3 Wetter: Handling auf jedem Untergrund (`baseline/weather-handling-report.txt`)
+
+Auszug (Starterkart, gleiche Manöver): trocken `t20` 1,30 s, Bremsweg 11,8 m, Radius bei 25 m/s 17,8 m; nasse Straße (0,85) 1,35 s / 13,1 m / 24,6 m; Starkregen (1,0) 1,35 s / 13,5 m / 25,3 m; loser Schnee 1,37 s / 13,6 m / 27,0 m; gepresster Schnee 1,33 s / 15,8 m / 30,9 m; Schneematsch: Beschleunigung auf 24 m/s nicht erreicht (`99,00` im Bericht); starker Schnee 1,40 s / 14,4 m / 29,6 m. Die ganze Tabelle steht in der Rohdatei.
+
+### 9.4 12-Fahrer-Rennen und Ergebnisse (Engine, `baseline/scenes/S5-04-S07-iron_chorus-headliner-731-r1.json`)
+
+Commit `cccd5911`, Iron Chorus, Headliner, Seed 731, Autoplay, 1 Runde: Zielzeiten **73,53 / 76,84 / 77,02 / 77,17 / 78,56 / 78,70 / 78,88 / 79,90 / 80,81 / 81,01 / 81,08 s** (Fahrer 1, 8, 5, 3, 10, 2, 6, 9, 7, 12, 11; Fahrer 4 beendete die erste Runde nicht, `NOT TESTED`, nicht untersucht). 189 Ereignisse (`boost_pad` 56, `drift_start` 40, `drift_boost` 23, `special_route_*` 13/13, `jump`/`land`/`jump_landing` 12, `race_incident` 6, `recovery` 1, `rivalry_change` 1). **Gegenprobe:** derselbe Lauf bei `f7eb03d1` (S5-03 T-27) hat dieselben Zielzeiten, Plätze und dieselben 189 Ereignisse mit denselben Zeitstempeln; die Spieldateien beider Stände sind identisch.
+
+### 9.5 Strategie (analytisch, zwölf Fahrer, Seed 731, `tests/strategy_races.lua all`, `baseline/strategy-races.txt`)
+
+LuaJIT-Läufe (`tools/validation/run_luajit.py tests/strategy_races.lua all`, Wanduhr je Szene 21 bis 71 s). Jeder Lauf prüft die Regeln (eine Reifenwahl je Stopp, Runden gezählt, niemand bleibt stehen); die Zahlen sind das Verhalten, **nicht eine Sollvorgabe**:
+
+| Szenario | Strecke, Stufe, Runden, Wetter | Besuche der Lane (0/1/2 Stopps) | Gründe | Spitze in der Lane / Buchten | Reifenschadenereignisse | Lane-Zeitverlust `loss` (s) |
+|---|---|---|---|---|---:|---:|
+| dry_warmup | Iron Chorus, Warm-Up, 3, `stable_clear` | 0 (12/0/0) | – | 0 / 0 | 2 | 24,0 s |
+| changeable | Razorline Riot, Opening Act, 5, `unstable` | 0 (12/0/0) | – | 0 / 0 | 10 | 29,0 s |
+| headliner | Cathedral Circuit, Headliner, 7, `changing_clouds` | 5 (7/5/0) | DAMAGE 4, TYRES 1 | 3 / 3 | 28 | 18,5 s |
+| encore | Thunderforge, Encore, 9, `wet_day` | 11 (1/11/0) | COVER 2, DAMAGE 4, TYRES 1, UNDERCUT 4 | 6 / 6 | 19 | 21,6 s |
+| legendary | Razorline Riot, Legendary Set, 11, `rain_front` | 18 (1/5/6, 17 bedient, **1 aufgegeben**) | COVER 1, DAMAGE 4, UNDERCUT 2, WEATHER 10 | 8 / 6 | 30 | 17,2 s |
+| frost | Frostfire Run, Encore, 9, `heavy_snow` | 12 (1/10/1) | COVER 1, DAMAGE 1, TYRES 3, UNDERCUT 3, WEATHER 4 | **10 / 9** | 16 | 21,9 s |
+| damage | Iron Chorus, Encore, 9, `stable_clear`, Schlag auf Fahrer 7 bei 100 s | 4 (8/4/0) | DAMAGE 1, TYRES 3 | 3 / 3 | 12 | 18,8 s |
+
+(`loss` ist die Schätzung des Zeitverlusts eines Boxenbesuchs, `s.pit_stats.loss` oder `core/pit/rejoin.lua` `loss`; ohne Besuch ist es der Standardwert des Rennens, bei Besuchen der im Rennen gelernte Wert, `core/pit/manager.lua` `rejoin.learn`.) Beobachtungen ohne Wertung: In Warm-Up und im unbeständigen Opening-Act-Rennen hält kein Fahrer an; in Frostfire sind bis zu zehn Karts gleichzeitig in der Lane, mit neun belegten Buchten. Beide Befunde gehören zu den Prüfpaketen S5-14 bis S5-19 und zu Track Engineering (Sprint 6) beziehungsweise Tactical Pitstop (Sprint 8); nicht in diesem Paket bewertet.

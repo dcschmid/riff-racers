@@ -171,3 +171,19 @@ Nicht gelaufen: voller `./tools/validate`, `./tools/defold smoke`, `input-smoke`
 ## 12. Empfehlung und Freigabe
 
 Für die Prüfpakete S5-04 bis S5-37 genügt der Bestand plus Export, sofern die Lücken G-01 und G-02 keine Rolle spielen. Wenn der Inhaber sie schließen will, ist der kleinste Weg ein einziger, rein additiver Eingriff in `game/main/devcap.lua` (nur mit `racing.cap_log=1` aktiv): `LOGGED` um `pit_release`, `pit_stop_done`, `tyres_fitted`, `tyre_damage`, `weather_change`, `drift_charge` erweitern, `CAPINFO` um Wetter, `CAP` um `steer` (Lenkeingang), Gas, Bremse und `has_tyres`. Das ist **keine KI-, Gameplay- und `game.project`-Änderung**, bleibt aber eine Änderung am Spielcode; sie wird erst nach Ihrem Wort ausgeführt (Entscheidung O-08 in `11-open-issues.md`).
+
+## 13. S5-04: verwendete Test-IDs (Baseline-Läufe)
+
+Alle bei Commit `cccd5911` (außer T-35, die Wiederholung aus S5-03 steht in 09). Rohdaten in `baseline/`. Seeds: Engine-Rennen 731, Wetter 483927, Prüfstand-Boxenlane 7.
+
+| ID | Szene | Gegenstand | Ergebnis |
+|---|---|---|---|
+| T-34 | S-01 bis S-06 | `tools/validation/gameplay_baseline.lua`, alle zwölf Karts, zweimal | **PASS**: byte-gleich, 114 `GB`-Zeilen; alle Karts identische Werte |
+| T-35 | S-01, S-02 | Gegenprobe gegen `tests/weather_handling_report.lua` (trocken) | **PASS**: Beschleunigung und Bremsweg gleich, Kurvenradius unter 2 % Abweichung |
+| T-36 | S-06 | `tests/weather_handling_report.lua report`, zweimal | **PASS**: byte-gleich |
+| T-37 | S-07 | Engine, `foundation-smoke`, Seed 731, 12 Fahrer, mit `cap_log`, Export `S5-04-S07-iron_chorus-headliner-731-r1` | **PASS**, Exit 0 (alle Pflichtfelder), Ergebnisse und 189 Ereignisse wie S5-03 T-27 |
+| T-38 | Leistung | `perf_baseline.py … --rain`: Rennen 3 × 2 Auflösungen, Regen 1 × 2 | **PASS** (8 gültige Läufe), alle `disturbed` (Swap voll) |
+| T-39 | Leistung | erster Versuch mit `nice -n 5`, 49,2 fps | **verworfen** (Selbststörung), als Hinweis abgelegt |
+| T-40 | Strategie | `run_luajit.py tests/strategy_races.lua all` (sieben Szenarien) | **PASS** (alle Regeln gehalten), einmal gelaufen; Wiederholung NOT TESTED |
+| T-41 | Gesamtgate | `./tools/validate --quick` | **PASS**, 265 s (516 Lua-Dateien, 1409 Python-Tests in 114 Dateien), kein Release-Gate |
+| T-42 | Schutz | `sha256sum -c protected-paths.sha256`, `game.project`, `git diff 4a6bfc69 HEAD -- game game.project assets` | **PASS**: 0 Abweichungen, `game.project` `e2e0641a…` unverändert, Spielverzeichnisse ohne Änderung |
