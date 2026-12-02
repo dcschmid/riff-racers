@@ -89,7 +89,7 @@ Ausgabe unter `build/evidence/telemetry/` (nicht versioniert, `build/` ist ignor
 
 | ID | Lücke | Wie sie zu schließen wäre | Entscheidung |
 |---|---|---|---|
-| G-01 | Lenkeingang, Gas und Bremse nicht im 10-Hz-Strom | `CAP`-Satz um Spalten erweitern (`game/main/devcap.lua:319`) | `OPEN` (siehe Abschnitt 12) |
+| G-01 | **Gas und Bremse jetzt im 10-Hz-Strom (S5-05, zwei angehängte Spalten `throttle`, `brake`); der Lenkeingang fehlt weiterhin** | `CAP`-Satz um Spalten erweitern (`game/main/devcap.lua:319`) | `OPEN` (siehe Abschnitt 12) |
 | G-02 | Boxen- und Reifenereignisse (`pit_release`, `pit_stop_done`, `tyres_fitted`, `tyre_damage`), `weather_change`, `drift_charge` nicht in `CAPEV` | sechs Namen in die Liste `LOGGED` (`devcap.lua:46-47`); alle selten, kein Flutrisiko | `OPEN` |
 | G-03 | Einzelkollisionen im Strom: `significant_collision` und `wall_contact` sind zu häufig (jeder Kontaktpunkt jedes Ticks, `core/audio/contact.lua:5`) und bräuchten eine Entprellung; stattdessen `race_incident` und `RIFF_TELEMETRY` | nicht empfohlen | `OPEN` |
 | G-04 | Der Seed fehlt im `lap-probe`-Fixture (kein Sitzungs-Seed); `racing.race_seed` wirkt dort nicht | Fixture ist Entwicklerwerkzeug; Seed per `--seed` erklären oder Foundation-Probe nutzen | dokumentiert |
@@ -187,3 +187,37 @@ Alle bei Commit `cccd5911` (außer T-35, die Wiederholung aus S5-03 steht in 09)
 | T-40 | Strategie | `run_luajit.py tests/strategy_races.lua all` (sieben Szenarien) | **PASS** (alle Regeln gehalten), einmal gelaufen; Wiederholung NOT TESTED |
 | T-41 | Gesamtgate | `./tools/validate --quick` | **PASS**, 265 s (516 Lua-Dateien, 1409 Python-Tests in 114 Dateien), kein Release-Gate |
 | T-42 | Schutz | `sha256sum -c protected-paths.sha256`, `game.project`, `git diff 4a6bfc69 HEAD -- game game.project assets` | **PASS**: 0 Abweichungen, `game.project` `e2e0641a…` unverändert, Spielverzeichnisse ohne Änderung |
+
+## 14. S5-05: verwendete Test-IDs (Beschleunigung und Bremsen)
+
+Alle bei Commit `12ac83b6`, Spielverzeichnisse unverändert. Rohdaten in `baseline/S5-05-*`. Seed des Engine-Rennens 731; Reglerszenen ohne Zufall.
+
+| ID | Szene | Gegenstand | Ergebnis |
+|---|---|---|---|
+| T-43 | L-01 bis L-07 | `python3 tools/validation/run_lua.py tools/validation/longitudinal_probe.lua`, zweimal | **PASS**: byte-gleich, 71 `LP`-Zeilen |
+| T-44 | alle Karts | dasselbe Skript mit jedem der zwölf Karts | **PASS**: gleiche Zahlen (Hash gleich) |
+| T-45 | Schutz Regler | `tests/gameplay.lua`, `tests/weather_gameplay.lua`, `tests/weather_hydro.lua`, `tests/zones.lua` | **PASS** (34 / 1568 / 24 / 24 Assertions) |
+| T-46 | Eingabe | `tests/input_devices.lua`, `tests/controls_model.lua` | **PASS** (33 / 100 Assertions; analoge Gaswerte unverändert) |
+| T-47 | 12-Fahrer-Rennen | `RIFF_EXTRA_CONFIG="racing.cap_log=1 racing.ai_telemetry=1" ./tools/defold foundation-smoke --difficulties headliner --laps 1`, Seed 731, Ist-Stand | **PASS**, 94 s, Zielzeiten 73,53 bis 81,35 s, Mika wie in S5-03/S5-04 |
+| T-48 | A/B B-1 | dasselbe Rennen mit vorübergehender Ein-Zeilen-Variante, danach zurückgesetzt | **Ergebnis anders** (bis ±2,7 s, Plätze verschoben, Verteidigungen 3 → 0); Variante **nicht übernommen** |
+| T-49 | Schutz | `sha256sum -c protected-paths.sha256`, `game.project`, `git diff 12ac83b6 -- game game.project assets` | **PASS**: 0 Abweichungen, `game.project` `e2e0641a…` unverändert, Spielverzeichnisse ohne Änderung |
+| T-50 | Gesamtgate | `./tools/validate --quick` | **PASS**, 265 s (516 Lua-Dateien, 1409 Python-Tests in 114 Dateien), kein Release-Gate |
+
+Nicht gefahren (`NOT TESTED`): Szenen mit dem Spieler in der Engine (Gamepad-Vollgas, Bremsen im Rennen), Bremsen und Landung in der Engine, Regenrennen in der Engine; Gas und Bremse sind in der Telemetrie nicht enthalten (`NOT MEASURED`, Lücke G-01).
+
+### 14.1 Nachtrag S5-05: Änderungen am Spiel und ihre Prüfungen (nach Wunsch des Inhabers)
+
+Endstand des Arbeitsbaums über `12ac83b6`. Rohdaten `baseline/S5-05-*`.
+
+| ID | Gegenstand | Ergebnis |
+|---|---|---|
+| T-51 | `devcap.lua`: zwei Spalten `throttle`, `brake` am Ende jeder CAP-Zeile; Exporter und `tests/test_telemetry_export.py` (8 Tests, davon einer, der die Quelle von `devcap.lua` festnagelt) | **PASS**; Rennen Seed 731 exportiert 514 Samples mit 20 Spalten; ältere Logs (18 Spalten) ergeben leere Zellen und `throttle_brake` = `NOT MEASURED`; die anderen Leser indizieren von vorn und sind unberührt |
+| T-52 | Pedale im Rennen (12 KI, Seed 731, 6168 Samples, vor den Controller-Änderungen) | Gas > 0 in 81,3 %, Bremse > 0 in 9,2 %, **beide zugleich: 0**; über 25,05 m/s (Boost) 869 Samples, davon 33 % mit Bremse |
+| T-53 | `tests/longitudinal_feel.lua` (neu, 184 Assertions, Lua 5.4 und LuaJIT), in `lua_modules.py` CORE (137. Modul; `tests/test_validate_suite.py` angepasst) | **PASS** |
+| T-54 | 13 Schutztests der KI auf dem Endstand, Vergleich mit einer Kopie von `12ac83b6` | **alle PASS**, Ausgaben mit Prüfzeilen gleich |
+| T-55 | 12 analytische 3-Runden-Rennen, 2 Strecken × 6 Seeds, alt gegen Endstand | Rundenzeit +0,5 % (+0,35 ± 0,20 s), übrige Kennzahlen innerhalb ein bis zwei Standardfehlern (`S5-05-ab-multiseed-3laps.txt`) |
+| T-56 | `strategy_races.lua all` (LuaJIT, sieben Szenarien, ein Seed je Szenario), `12ac83b6` gegen Endstand | **Regeln gehalten (Exit 0, keine Verletzung)**; Boxenbesuche je Szenario 0/0/5/11/18/12/4 → 0/0/0/12/16/11/1 (gesamt 50 → 40), Schadensereignisse gesamt 117 → 116 gleich; ob die Verschiebung der Besuche Zufall ist, ist nicht getrennt: Mehr-Seed-Prüfung `NOT TESTED` (O-26) |
+| T-57 | `./tools/defold smoke`, `foundation-smoke` (Seed 731, 12 Fahrer) auf dem Endstand | **PASS** (fünf Fahrer, drei gültige Runden; 94,5 s) |
+| T-58 | `./tools/validate --quick` auf dem Endstand | **PASS**, 266 s (nach der Anpassung der zwei Audio-Prüfungen; vorher FAIL in `test_audio_slide`, `test_audio_air`) |
+| T-59 | `tests/audio_slide.lua`, `tests/audio_air.lua` (geändert) auf neuem **und** altem Stand | **PASS** auf beiden |
+| T-60 | `sha256sum -c protected-paths.sha256`, `game.project` | **PASS**, 0 Abweichungen |

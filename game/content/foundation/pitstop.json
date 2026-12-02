@@ -33,6 +33,8 @@
     "fit_loss": 0.22,
     "pace_speed": 0.55,
     "pace_traction": 0.85,
+    "pace_brake": 0.5,
+    "fresh_brake": 0.06,
     "pace_loss_cap": 0.34,
     "grip_loss": [0.0, 0.10, 0.22, 0.34, 0.46],
     "labels": { "dry": "SPEED", "wet": "RAIN", "snow": "FROST" },

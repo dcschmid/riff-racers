@@ -1,0 +1,12 @@
+id=1 driver=mika_blaze difficulty=headliner position=1 laps=1 time=75.849 best=75.849 attempts=2 passes=1 defenses=0 mistakes=2 contacts=0 impacts=0 offtrack=0 shortcuts=1/1 jumps=1/1 recoveries=0 res
+id=2 driver=nia_solara difficulty=headliner position=8 laps=1 time=78.809 best=78.809 attempts=4 passes=0 defenses=0 mistakes=1 contacts=0 impacts=0 offtrack=0 shortcuts=0/0 jumps=0/0 recoveries=0 res
+id=3 driver=kira_pulse difficulty=headliner position=7 laps=1 time=78.077 best=78.077 attempts=4 passes=0 defenses=0 mistakes=1 contacts=0 impacts=0 offtrack=0 shortcuts=1/1 jumps=0/0 recoveries=0 res
+id=4 driver=imani_reed difficulty=headliner position=11 laps=1 time=80.366 best=80.366 attempts=8 passes=0 defenses=0 mistakes=0 contacts=1 impacts=0 offtrack=1 shortcuts=0/0 jumps=0/0 recoveries=0 re
+id=5 driver=luca_moretti difficulty=headliner position=4 laps=1 time=76.914 best=76.914 attempts=6 passes=0 defenses=0 mistakes=0 contacts=0 impacts=0 offtrack=1 shortcuts=1/1 jumps=1/1 recoveries=0 r
+id=6 driver=jax_monroe difficulty=headliner position=3 laps=1 time=76.627 best=76.627 attempts=5 passes=1 defenses=0 mistakes=1 contacts=0 impacts=0 offtrack=0 shortcuts=1/1 jumps=1/1 recoveries=0 res
+id=7 driver=rhythm_kaur difficulty=headliner position=12 laps=1 time=81.210 best=81.210 attempts=6 passes=1 defenses=0 mistakes=3 contacts=2 impacts=1 offtrack=0 shortcuts=0/0 jumps=0/0 recoveries=0 r
+id=8 driver=valen_koa difficulty=headliner position=5 laps=1 time=77.121 best=77.121 attempts=6 passes=0 defenses=1 mistakes=3 contacts=0 impacts=0 offtrack=0 shortcuts=1/1 jumps=0/0 recoveries=0 rese
+id=9 driver=leo_cruz difficulty=headliner position=6 laps=1 time=78.070 best=78.070 attempts=6 passes=0 defenses=0 mistakes=2 contacts=0 impacts=0 offtrack=0 shortcuts=0/0 jumps=1/1 recoveries=0 reset
+id=10 driver=sage_chen difficulty=headliner position=2 laps=1 time=75.861 best=75.861 attempts=1 passes=0 defenses=1 mistakes=1 contacts=0 impacts=0 offtrack=0 shortcuts=1/1 jumps=0/0 recoveries=0 res
+id=11 driver=zoe_volt difficulty=headliner position=10 laps=1 time=80.252 best=80.252 attempts=10 passes=1 defenses=0 mistakes=1 contacts=0 impacts=0 offtrack=2 shortcuts=1/1 jumps=0/0 recoveries=0 re
+id=12 driver=tex_rivers difficulty=headliner position=9 laps=1 time=79.795 best=79.795 attempts=7 passes=1 defenses=0 mistakes=2 contacts=1 impacts=1 offtrack=0 shortcuts=1/1 jumps=0/0 recoveries=0 re

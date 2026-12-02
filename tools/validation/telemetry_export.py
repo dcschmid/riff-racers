@@ -22,11 +22,13 @@ SCHEMA = 'riff-telemetry-export/1'
 # One CAP sample row per kart, in the order game/main/devcap.lua `sample` writes it. Units: metres and seconds of the game's own world (a kart's `speed` is m/s).
 COLUMNS = [('driver_id', '1'), ('position', 'place'), ('laps_completed', 'laps'), ('track_distance_m', 'm'), ('track_lateral_m', 'm'), ('speed_m_s', 'm/s'),
            ('airborne', '0/1'), ('drifting', '0/1'), ('boost_active', '0/1'), ('finished', '0/1'), ('x_m', 'm'), ('z_m', 'm'), ('y_m', 'm'),
-           ('finish_time_s', 's (0 until finished)'), ('pit_state', 'state'), ('pit_service_progress', '0..1'), ('tyre_condition', '0..1'), ('tyre_compound', 'id')]
+           ('finish_time_s', 's (0 until finished)'), ('pit_state', 'state'), ('pit_service_progress', '0..1'), ('tyre_condition', '0..1'), ('tyre_compound', 'id'),
+           ('throttle', '0..1'), ('brake', '0..1')]      # the last two come with S5-05; a log of an older build has 18 columns per row (the two cells stay empty)
 REQUIRED = ['test_id', 'commit', 'engine_version', 'platform', 'track', 'difficulty', 'laps', 'seed', 'active_drivers', 'input_method', 'weather', 'resolution']
 # What the package asks for and where it comes from (None = no source in the game: NOT MEASURED).
 FIELDS = {
     'speed': ('MEASURED', 'CAP column speed_m_s, 10 Hz'), 'steering_value': (None, 'the kart does not keep the steering input (only throttle and brake, core/kart/controller.lua:31-32)'),
+    'throttle_brake': ('MEASURED', 'CAP columns throttle and brake (0..1, the pedals the kart was given); builds before S5-05 do not write them'),
     'drift_phase': ('MEASURED', 'CAP column drifting (0/1) plus CAPEV drift_start / drift_boost; the charge tier is not sampled'),
     'ground_contact': ('MEASURED', 'CAP column airborne (0/1)'), 'tyre_state': ('MEASURED', 'CAP columns tyre_condition and tyre_compound (1 / "dry" when the kart has no tyre set: not distinguishable)'),
     'weather': ('DECLARED', 'not in the samples; the runner declares it (a race without weather options is dry and clear, game/main/runtime.lua)'),
@@ -95,6 +97,8 @@ def export(log_path, args):
         'field_status': {k: {'status': v[0] or 'NOT MEASURED', 'source': v[1]} for k, v in FIELDS.items()},
         'export': {'script': 'tools/validation/telemetry_export.py', 'created_utc': common.utc_stamp(), 'source_log': Path(log_path).name}}
     flat = {'test_id': args.test_id, 'commit': build.get('commit'), 'engine_version': host.get('engine_version'), 'platform': build.get('platform'), **manifest['conditions']}
+    if not any(len(row) >= len(COLUMNS) for s in samples for row in s['k']):
+        manifest['field_status']['throttle_brake'] = {'status': 'NOT MEASURED', 'source': 'this log has 18 columns per CAP row (a build before S5-05)'}
     manifest['missing_required'] = [k for k in REQUIRED if flat.get(k) in (None, '', 'unknown')]
     out = Path(args.out); out.mkdir(parents=True, exist_ok=True)
     (out / f'{args.test_id}.json').write_text(json.dumps(manifest, indent=1, sort_keys=False) + '\n')
@@ -103,7 +107,7 @@ def export(log_path, args):
         writer.writerow(['t_race_s', 'wall_s'] + [f'{n} [{u}]' for n, u in COLUMNS])
         for s in samples:
             for row in s['k']:
-                writer.writerow([s['t'], s.get('w')] + row)
+                writer.writerow([s['t'], s.get('w')] + row + [''] * (len(COLUMNS) - len(row)))
     return manifest
 
 

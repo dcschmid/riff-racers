@@ -1,0 +1,32 @@
+# S5-05 A/B (final state): 12 analytic 3-lap AI races, headliner, iron_chorus + razorline_riot, seeds 1..6 (tests/ai_race.lua TRACK headliner SEED 3)
+# base = HEAD 12ac83b6 (git archive copy), new = working tree with the three controller changes + fresh-set brake bonus
+metric              base       new    diff%  sd_base   sd_new
+mean_lap          73.438    73.793     0.5%    1.268    1.277
+passes             8.000     7.583    -5.2%    2.887    3.353
+defenses          13.167    10.667   -19.0%    3.848    4.308
+kart_contacts      9.667    10.417     7.8%    5.233    4.132
+incidents          5.167     5.750    11.3%    2.995    2.803
+mistakes          32.583    34.333     5.4%    5.235    5.121
+lead_changes       4.917     3.667   -25.4%    2.431    1.700
+grudges            0.667     1.167    75.0%    0.745    1.213
+p1p2_avg           1.287     1.456    13.2%    0.359    0.386
+spread            14.501    13.582    -6.3%    2.114    2.059
+winner_margin      1.181     1.094    -7.4%    0.781    0.806
+impacts            4.167     5.917    42.0%    3.131    3.353
+resets             0.000     0.083     0.0%    0.000    0.276
+jumps_ok          17.417    17.917     2.9%   11.594   11.679
+shortcut_ok       31.667    33.000     4.2%   11.700   11.292
+
+per race: race mean_lap_base mean_lap_new winner_base winner_new
+iron_chorus_1 72.694 73.631 tex_rivers kira_pulse
+iron_chorus_2 72.01 72.856 nia_solara leo_cruz
+iron_chorus_3 71.87 72.607 luca_moretti sage_chen
+iron_chorus_4 72.75 73.105 zoe_volt leo_cruz
+iron_chorus_5 72.554 72.282 sage_chen luca_moretti
+iron_chorus_6 71.715 71.71 rhythm_kaur rhythm_kaur
+razorline_riot_1 73.798 74.543 tex_rivers tex_rivers
+razorline_riot_2 74.23 76.088 tex_rivers tex_rivers
+razorline_riot_3 74.32 74.051 sage_chen luca_moretti
+razorline_riot_4 74.813 74.355 tex_rivers tex_rivers
+razorline_riot_5 75.194 74.757 nia_solara nia_solara
+razorline_riot_6 75.31 75.527 nia_solara leo_cruz
