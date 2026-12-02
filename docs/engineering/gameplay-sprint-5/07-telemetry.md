@@ -277,3 +277,18 @@ Start-Commit `e9b6cdb6`, Arbeitsbaum; Rohdaten `baseline/S5-07-grip-probe.txt`. 
 | T-94 | Engine-Wetterrennen (`weather_probe.py`, zwölf KI, 2 Runden, Seed 731): Machine Reign (Wetter-Seeds 1001, 1002), Frostfire Run (Starkschnee), Cathedral of Ash (Seeds 1001..1003) | 8 Rennen, **0 Rücksetzungen, 0 Fehler**; Zeiten +1,2 / +4,6 / +9,1 % gegen trocken (02 §12.6) |
 | T-95 | `./tools/validate` nach den Änderungen | **PASS**, 584 s (Lua exit 0, 1463 Python-Tests OK) |
 | T-96 | `./tools/defold smoke`; `sha256sum -c protected-paths.sha256`; `game.project` | **PASS**; 0 Abweichungen; unverändert |
+
+## 18. S5-08: verwendete Test-IDs (Drift)
+
+Start-Commit `9d392d0b`, Arbeitsbaum; Rohdaten `baseline/S5-08-*`. Reglerszenen ohne Zufall (60 Hz, ebener Boden, Startkart); Feldprobe: zwölf KI, Headliner, Rennseed 731, eine Runde Iron Chorus und Razorline Riot (analytisches Ersatzrennen); Engine: Smoke Iron Chorus, fünf Fahrer, drei Runden, Seed 731.
+
+| ID | Gegenstand | Ergebnis |
+|---|---|---|
+| T-97 | `tools/validation/drift_probe.lua` (DP-01..DP-07): Einleitung, Halten, Ausleitung, Abbruch, Wetter und Verschleiß (35 Straßen-Satz-Paare), Flanken, Stetigkeit; Ausgabe byte-gleich | Werte in `02-driving-feel.md` §13 |
+| T-98 | `tests/drift_feel.lua` (neu, 511 Assertions, Lua 5.4 und LuaJIT, 85 s), in `lua_modules.py` CORE (140. Modul; `tests/test_validate_suite.py` angepasst); Gegenprobe: ein `drift_start` in jedem Schritt statt je Flanke lässt den Test rot werden | **PASS** |
+| T-99 | Ereignisstrom der zwölf KI-Karts (Iron Chorus, Razorline Riot): 48 Drifts, 52 Stufenereignisse, 28 Boosts | jedes Ereignis passt zum Kartzustand, 0 doppelt, jeder Drift endet |
+| T-100 | Engine-Smoke mit `racing.cap_log=1`, `CAPEV`-Ereignisse | 84 `drift_start`, 84 `drift_boost`, 0 Duplikate |
+| T-101 | `tools/validation/drift_ai_share.lua`: Anteil der KI-Driftschritte mit |Stick| unter 0,18 | 4,4 % (Iron Chorus), 28,4 % (Razorline Riot) |
+| T-102 | `./tools/defold input-smoke` (Tastatur, geladener Drift und Boost beim Loslassen) | **PASS** |
+| T-103 | `./tools/validate --quick` | **PASS**, 266 s |
+| T-104 | `sha256sum -c protected-paths.sha256`, `game.project` | **PASS**, 0 Abweichungen, unverändert (kein Spielcode geändert) |

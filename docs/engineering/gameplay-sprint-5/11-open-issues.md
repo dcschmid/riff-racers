@@ -122,6 +122,15 @@ Keiner dieser Punkte ist ein belegter Defekt; es sind uneindeutige oder fehlende
 | O-32 | Native Engine-Fahrten im Regen und Schnee und der Sichtvergleich der Abschnittsränder | **Erledigt (2026-12-02):** 8 native Wetterrennen (zwölf KI) ohne Rücksetzung und ohne Fehler; die Eisflecken von Frostfire Run waren weder gezeichnet noch angesagt → die HUD-Straßenzeile sagt jetzt `ICE` (gleiches Raster wie die Haftung, `02-driving-feel.md` §12.6, Engine-Bild `baseline/S5-07-ice-hud-sheet.jpg`). Die gebaute Dachkante von Cathedral of Ash gegen die Haftungskante (bis etwa 22 m) ist nicht in der Engine vermessen | `DONE` (Dachkante `NOT MEASURED`) |
 | O-33 | Volles Gate lief rot: `iron_chorus_pit` hing an einem Zehntelmeter (Boxenlinien-Bot 7,0 m Abwurfgrenze) und war auch vor S5-05 für drei von sechs Paces rot | **Behoben im Test** (und den zwei gleichen Tests der anderen Strecken); `./tools/validate` PASS, 584 s | `DONE` |
 
+## 4g. Offene Punkte aus S5-08 (Belege in `02-driving-feel.md` §13)
+
+| Nr. | Punkt | Entscheidung / Stand | Status |
+|---|---|---|---|
+| O-34 | **Ein Drift lädt auch bei mittigem Stick weiter** (Tipp 0,1 s, Stick mittig, Taste 3,2 s: Boost der Stufe 3 von einem Drift, der nie gelenkt hat) | Nicht geändert: die KI fährt 28,4 % ihrer Drift-Schritte auf Razorline Riot (4,4 % auf Iron Chorus) mit Stick unter der Schwelle; jede Bedingung der Ladung an Stick oder Winkel verschiebt die Boosts der KI und die geschützten Rennen. Entscheidung des Inhabers: belassen (empfohlen) oder die Ladung an den Winkel binden (A/B mit mehreren Seeds und vollem Schutzlauf, Abbruchkriterien wie bei O-20) | `OPEN` |
+| O-35 | **Die Ausleitung richtet den Pfad in wenigen Schritten aus** (12,5° → 6,5° im ersten Schritt, unter 2° nach 3 bis 6 Schritten, bis 133 m/s²; stetig in Lage und Geschwindigkeit) | Gewollter Snap-out (`drift_exit_grip` 19, 0,22 s); nicht geändert. Ein weicherer Wert wäre eine Tuning-Änderung für alle Fahrer samt KI (A/B mit mehreren Seeds). Entscheidung des Inhabers: belassen (empfohlen) oder weicher | `OPEN` |
+| O-36 | Kein `drift_end` auf dem Bus; ein Drift, der abseits oder in der Luft endet, verliert seine Ladung ohne Ereignis | Verbraucher leiten das Ende aus `kart.drifting` ab (Audio, Entwicklerwerkzeuge); kein Duplikat gemessen; nicht geändert | `DONE` (keine Aktion) |
+| O-37 | Engine-Fahrten mit dem Spieler im Drift (echtes Pad, Regen, verschlissene Reifen), Reifenqualm und Drift-Ton in der Engine bei Wetter | `NOT TESTED` (analytische Messung, Engine-Smoke trocken mit Tastatur) | `NOT TESTED` |
+
 ## 5. Nächste Schritte (nicht automatisch)
 
-Es ist nichts offen, was S5-08 blockiert; offen ist nur die Prüfung mit echter Pad-Hardware (O-24, O-29); Entscheidungen sind keine offen, das volle Gate ist grün. Auf Auftrag des Inhabers startet **S5-08**. Dieses Paket startet kein weiteres Paket.
+Es ist nichts offen, was S5-09 blockiert; offen sind die Entscheidungen O-34 und O-35 (beide belassen empfohlen), die Prüfungen mit echter Pad-Hardware (O-24, O-29, O-37) und das volle Gate nach den neuen Tests (zuletzt grün auf `9d392d0b`). Auf Auftrag des Inhabers startet **S5-09**. Dieses Paket startet kein weiteres Paket.
