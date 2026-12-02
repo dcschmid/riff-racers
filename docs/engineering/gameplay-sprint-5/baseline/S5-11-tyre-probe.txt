@@ -1,0 +1,34 @@
+TY TY-01 compounds dry(label SPEED, wet_ideal 0.15, snow_ideal 0.05) wet(label RAIN, wet_ideal 0.70, snow_ideal 0.15) snow(label FROST, wet_ideal 0.35, snow_ideal 0.55); fit_slack 0.15 fit_loss 0.22; wrong_compound_load 1.60
+TY TY-01 loss_curve condition 0.70/0.50/0.30/0.15/0.00 -> grip loss 0.00/0.10/0.22/0.34/0.46; pace_speed 0.55 pace_traction 0.85 pace_brake 0.50 fresh_brake 0.06 pace_loss_cap 0.34
+TY TY-01 wear_data base_wear 0.0008 /s, speed_reference 25 m/s, steer_load 1.0, drift_load 2.0, brake_load 0.6, wet_load 1.35, snow_load 1.60, damage wear_gain 1.20
+TY TY-01 wear_source straight at 20 m/s: 0.00064 per second = 0.0550 per 86 s lap
+TY TY-01 wear_source straight at 25 m/s: 0.00080 per second = 0.0688 per 86 s lap
+TY TY-01 wear_source cornering at 20 m/s, stick 0.6: 0.00095 per second = 0.0815 per 86 s lap
+TY TY-01 wear_source drifting at 20 m/s, stick 0.7: 0.00228 per second = 0.1959 per 86 s lap
+TY TY-01 wear_source braking at 20 m/s: 0.00095 per second = 0.0815 per 86 s lap
+TY TY-01 wear_source straight at 20 m/s on a wet road (dry set): 0.00108 per second = 0.0931 per 86 s lap
+TY TY-01 wear_source straight at 20 m/s on a wet road (wet set): 0.00082 per second = 0.0709 per 86 s lap
+TY TY-01 wear_source straight at 20 m/s on snow (dry set): 0.00121 per second = 0.1042 per 86 s lap
+TY TY-01 wear_source straight at 20 m/s on snow (frost set): 0.00103 per second = 0.0886 per 86 s lap
+TY TY-01 wear_source in the air or under 1 m/s: 0.00000 per second = 0.0000 per 86 s lap
+TY TY-01 wear_source a fully damaged set at 20 m/s straight: 0.1211 per 86 s lap (x2.20 the clean set: wear_gain)
+TY TY-02 stint dry iron_chorus solo AI, no stops: condition after each lap 1:0.852 2:0.720 3:0.572 4:0.425 5:0.279 6:0.134 7:0.000 8:0.000 9:0.000 10:0.000 11:0.000
+TY TY-02 stint dry iron_chorus lap times 1:77.02 2:73.47 3:76.28 4:78.52 5:81.63 6:86.50 7:89.38 8:89.80 9:86.47 10:90.25 11:89.90
+TY TY-02 stint dry razorline_riot solo AI, no stops: condition after each lap 1:0.885 2:0.771 3:0.656 4:0.542 5:0.428 6:0.315 7:0.202 8:0.088 9:0.000 10:0.000 11:0.000
+TY TY-02 stint dry razorline_riot lap times 1:80.17 2:78.78 3:79.08 4:80.25 5:81.97 6:84.28 7:87.52 8:91.22 9:92.07 10:92.70 11:92.52
+TY TY-02b stint machine_reign dry set under wet_day (wetness at the end 0.45): condition after each lap 1:0.795 2:0.486 3:0.129 4:0.000 5:0.000; lap times 1:93.6 2:102.9 3:111.7 4:115.4 5:113.1
+TY TY-02b stint machine_reign wet set under wet_day (wetness at the end 0.46): condition after each lap 1:0.811 2:0.594 3:0.319 4:0.075 5:0.000; lap times 1:92.0 2:96.8 3:104.0 4:110.6 5:112.1
+TY TY-02b stint frostfire_run dry set under heavy_snow (wetness at the end 0.00): condition after each lap 1:0.888 2:0.752 3:0.440 4:0.182 5:0.000; lap times 1:95.9 2:95.1 3:113.2 4:115.2 5:118.6
+TY TY-02b stint frostfire_run snow set under heavy_snow (wetness at the end 0.00): condition after each lap 1:0.862 2:0.713 3:0.494 4:0.309 5:0.103; lap times 1:99.5 2:96.3 3:101.6 4:105.6 5:115.6
+TY TY-03 pace dry set on a dry road iron_chorus: fresh lap 73.53s, extra seconds per lap by condition 0.85:-0.00 0.70:-0.02 0.60:+1.15 0.50:+3.05 0.45:+3.40 0.30:+6.67 0.15:+12.70 0.00:+12.82
+TY TY-03 pace wrong compound on a dry road iron_chorus: extra seconds per lap wet set, fresh:+3.43 snow set, fresh:+2.73 wet set, 0.5:+6.30
+TY TY-03 pace dry set on a dry road razorline_riot: fresh lap 78.85s, extra seconds per lap by condition 0.85:-0.02 0.70:-0.02 0.60:+1.47 0.50:+2.73 0.45:+3.63 0.30:+7.13 0.15:+13.03 0.00:+13.35
+TY TY-03 pace wrong compound on a dry road razorline_riot: extra seconds per lap wet set, fresh:+3.45 snow set, fresh:+2.62 wet set, 0.5:+6.65
+TY TY-04 continuity largest step per 0.005 of condition over 3 compounds x 3 roads: grip_scale 0.0040 pace_speed 0.0022 pace_traction 0.0034 pace_brake 0.0020; sign errors (a worn set above a fresh one) 0
+TY TY-04 slope of the loss curve 0.70->0.50: 0.050 grip per 0.1 condition; 0.50->0.30: 0.060 grip per 0.1 condition; 0.30->0.15: 0.080 grip per 0.1 condition; 0.15->0.00: 0.080 grip per 0.1 condition; above 0.70 the loss is 0 (flat)
+TY TY-05 handling dry road, the fitting dry set by condition: 1.00:[stop 11.1m circle 17.1m @23.8m/s drift 12.5deg] 0.70:[stop 11.8m circle 17.1m @23.8m/s drift 12.5deg] 0.50:[stop 12.4m circle 16.5m @23.3m/s drift 14.1deg] 0.30:[stop 13.0m circle 15.2m @21.8m/s drift 16.6deg] 0.15:[stop 13.5m circle 13.7m @20.1m/s drift 19.9deg] 0.00:[stop 13.5m circle 13.6m @20.1m/s drift 24.4deg]
+TY TY-05 handling dry road, the WRONG wet set by condition: 1.00:[stop 11.9m circle 16.3m @23.1m/s drift 14.5deg] 0.70:[stop 12.5m circle 16.3m @23.1m/s drift 14.5deg] 0.50:[stop 12.9m circle 15.3m @22.0m/s drift 16.3deg] 0.30:[stop 13.4m circle 14.0m @20.5m/s drift 19.1deg] 0.15:[stop 13.5m circle 13.6m @20.1m/s drift 22.6deg] 0.00:[stop 13.5m circle 13.6m @20.1m/s drift 28.0deg]
+TY TY-05 handling wet 0.85 road, the fitting wet set by condition: 1.00:[stop 12.4m circle 23.0m @23.9m/s drift 15.4deg] 0.70:[stop 13.1m circle 23.0m @23.9m/s drift 15.4deg] 0.50:[stop 13.6m circle 22.0m @23.4m/s drift 17.4deg] 0.30:[stop 14.1m circle 19.3m @21.9m/s drift 20.3deg] 0.15:[stop 14.6m circle 16.4m @20.2m/s drift 24.8deg] 0.00:[stop 14.6m circle 16.3m @20.1m/s drift 30.6deg]
+TY TY-05 handling wet 0.85 road, the WRONG dry set by condition: 1.00:[stop 13.0m circle 21.7m @23.2m/s drift 17.7deg] 0.70:[stop 13.7m circle 21.7m @23.2m/s drift 17.7deg] 0.50:[stop 14.1m circle 19.7m @22.1m/s drift 19.9deg] 0.30:[stop 14.5m circle 17.1m @20.6m/s drift 23.4deg] 0.15:[stop 14.6m circle 16.3m @20.1m/s drift 28.2deg] 0.00:[stop 14.6m circle 16.3m @20.1m/s drift 34.7deg]
+TY TY-06 reset from {condition .2, damage .6, scrub .1, overload .2, set 3, dry} with compound wet: condition=1.00 damage=0.00 cause=nil scrub=0 overload=0 set=4 compound=wet
+TY TY-06 reset without a compound keeps the compound: snow (condition 1.00)

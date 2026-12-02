@@ -1,0 +1,92 @@
+# Sprint 5 — Reifen: Typen-/Wear-Matrix und Anschlussfelder (`03-tire-and-pitstop-strategy.md`)
+
+Stand: 2026-12-02, Start-Commit `d9ca3ff9`, angelegt mit S5-11 (die Datei steht im Auftrag und existierte nicht). Dieses Dokument beschreibt **nur das Reifenmodell**; die Boxengasse, die Strategie der KI und die Hilfen bleiben in `docs/pit-strategy.md` und `docs/pitstop.md` und werden in Sprint 8 überarbeitet. Werkzeuge: `tools/validation/tyre_probe.lua` (Messung TY-01..TY-06, Ausgabe `baseline/S5-11-tyre-probe.txt`), `tests/tyre_model.lua` (Gate, 1473 Assertions, Lua 5.4 und LuaJIT, in `lua_modules.py` CORE als 143. Modul). Alle Läufe ohne Zufall; die Stints mit der solo fahrenden KI des Rundenprüfstands (`tests/lap_harness.lua`, der Rest des Feldes geparkt) und ausgeschalteter KI-Stoppentscheidung (`pitstop.json` `pitstop.ai_strategy_enabled`), damit niemand anhält. **Es wurde kein Spielcode und kein Reifenparameter geändert.**
+
+## 1. Welche Reifen es gibt
+
+Genau **drei** Mischungen, ein Modell: `game/core/pit/tyres.lua` (`COMPOUNDS` = `dry`, `wet`, `snow`), Daten `game/content/foundation/pitstop.json` `tyres`. Weitere Reifentypen (Intermediate, Hart/Weich, Reifentemperatur, Reifendruck) **gibt es nicht** und werden nicht behauptet; der Test `tests/tyre_model.lua` bricht, wenn die Daten eine vierte Mischung benennen. Die sichtbare Seite (Räder, Farbe, Qualm) liegt in `game/core/racers/tyres.lua` und ist rein kosmetisch.
+
+| Id | Name im Spiel | Idealstraße (Nässe / Schnee) | passt am besten auf |
+|---|---|---|---|
+| `dry` | SPEED | 0,15 / 0,05 | trockene Straße |
+| `wet` | RAIN | 0,70 / 0,15 | nasse Straße |
+| `snow` | FROST | 0,35 / 0,55 | verschneite Straße |
+
+Die Passung wird aus dem **Straßenzustand** gebildet (nicht aus dem Himmel): ideal ohne Verlust; mit `fit_slack` 0,15 und `fit_loss` 0,22 verliert eine unpassende Mischung höchstens 22 % Haftung, stetig (`tyres.fit`). Ein neuer passender Satz verliert nichts von der Straße.
+
+## 2. Verschleißquellen (Rate je Sekunde und je Runde zu 86 s, Startkart, `TY-01`)
+
+`wear = base_wear × (Tempo / 25 m/s) × (1 + Lenken × Tempo-Anteil + Drift + Bremse) × (Straße) × (falsche Mischung) × (1 + 1,2 × Schaden)`, nur am Boden und über 1 m/s, je Sekunde Rennzeit (unabhängig von der Bildrate); die Daten: `base_wear` 0,0008, Lenken 1,0, Drift 2,0, Bremse 0,6, nasse Straße 1,35, Schnee 1,6, falsche Mischung 1,6.
+
+| Fahrt | Verschleiß je s | je Runde (86 s) |
+|---|---|---|
+| Gerade 20 m/s (Bezug) | 0,00064 | 0,055 |
+| Gerade 25 m/s | 0,00080 | 0,069 |
+| Kurve 20 m/s, Stick 0,6 | 0,00095 | 0,082 |
+| Bremsen 20 m/s | 0,00095 | 0,082 |
+| Drift 20 m/s, Stick 0,7 | 0,00228 | 0,196 |
+| nasse Straße, SPEED-Satz | 0,00108 | 0,093 |
+| nasse Straße, RAIN-Satz | 0,00082 | 0,071 |
+| Schnee, SPEED-Satz | 0,00121 | 0,104 |
+| Schnee, FROST-Satz | 0,00103 | 0,089 |
+| Luft oder unter 1 m/s | 0 | 0 |
+| vollständig beschädigter Satz, Gerade 20 m/s | – | 0,121 (2,2-fach) |
+
+Reihenfolge Drift > Bremse ≥ Kurve > Gerade; eine nasse oder verschneite Straße und die falsche Mischung kosten mehr (alles im Test festgenagelt).
+
+## 3. Verlustkurve und was ein Satz dem Kart gibt
+
+Haftungsverlust (`tyres.lose`): **null von 1,0 bis 0,70**, danach stückweise linear durch 0,10 / 0,22 / 0,34 / 0,46 bei Zustand 0,50 / 0,30 / 0,15 / 0,00; größte Steigung 0,08 je 0,1 Zustand; größter Schritt je 0,005 Zustand 0,004 (Haftung), 0,0034 (Pace): **kein Sprung**, Vorzeichenfehler 0 (ein verschlissener Satz gibt nie mehr Haftung, Tempo oder Traktion als ein neuer). Die Haftung allein ändert eine Runde kaum; deshalb wandelt `tyres.pace` den Verlust zusätzlich in Höchsttempo (`pace_speed` 0,55), Traktion (`pace_traction` 0,85) und Bremskraft (`pace_brake` 0,5, S5-05) um, **gedeckelt bei `pace_loss_cap` 0,34** = dem Verlust bei Zustand 0,15. Der Deckel macht ein **Plateau**: unter 0,15 ändert sich die Pace nicht mehr (ein abgefahrener Satz ist so langsam wie einer bei 0,15), die Haftung (Schräglauf) sinkt weiter. Der neue Satz bremst 6 % stärker (`fresh_brake`), der Bonus ist bei 0,70 weg.
+
+Gemessen, Startkart, Straße und passender Satz (`TY-05`, Bremsweg aus 25 m/s, Kreis bei Vollausschlag und 24 m/s, Spitzenwinkel eines Drifts bei 20 m/s und Stick 0,7), und die Rundenzeit (`TY-03`, Zustand festgehalten, Iron Chorus, frische Runde 73,53 s):
+
+| Zustand | Bremsweg trocken | Kreis trocken (Radius / Tempo) | Drift trocken | Rundenzeit +s | Bremsweg nass 0,85 (RAIN) | Drift nass |
+|---|---|---|---|---|---|---|
+| 1,00 | 11,1 m | 17,1 m / 23,8 | 12,5° | 0 | 12,4 m | 15,4° |
+| 0,70 | 11,8 m | 17,1 m / 23,8 | 12,5° | 0,0 | 13,1 m | 15,4° |
+| 0,50 | 12,4 m | 16,5 m / 23,3 | 14,1° | +3,05 | 13,6 m | 17,4° |
+| 0,30 | 13,0 m | 15,2 m / 21,8 | 16,6° | +6,67 | 14,1 m | 20,3° |
+| 0,15 | 13,5 m | 13,7 m / 20,1 | 19,9° | +12,70 | 14,6 m | 24,8° |
+| 0,00 | 13,5 m | 13,6 m / 20,1 | 24,4° | +12,82 | 14,6 m | 30,6° |
+
+Razorline Riot (frische Runde 78,85 s): +1,47 / +2,73 / +3,63 / +7,13 / +13,03 / +13,35 s bei 0,60 / 0,50 / 0,45 / 0,30 / 0,15 / 0,00. Der **Kreis wird mit dem Verschleiß enger, nicht weiter**, weil der Satz vor allem das **Tempo** nimmt (20,1 statt 23,8 m/s); die Querbeschleunigungsgrenze der Straße hängt nicht vom Satz ab (siehe `02-driving-feel.md` §12.3). Wirkung des Satzes also: Tempo, Traktion, Bremsweg und **Schräglauf**, nicht der Kurvenradius.
+
+Der **falsche** Satz: ein RAIN-Satz auf trockener Straße kostet 3,43 s je Runde (frisch), ein FROST-Satz 2,73 s, ein halber RAIN-Satz 6,30 s (Iron Chorus); ein SPEED-Satz auf nasser Straße bremst 0,6 m länger und driftet mit 17,7° statt 15,4°.
+
+## 4. Verschleiß je Stint und Rennlänge
+
+Die KI solo, niemand stoppt, Zustand am Ende jeder Runde (`TY-02`):
+
+| Strecke und Wetter | Satz | Runde 1 | 2 | 3 | 4 | 5 | 6 | 7 |
+|---|---|---|---|---|---|---|---|---|
+| Iron Chorus trocken | SPEED | 0,852 | 0,720 | 0,572 | 0,425 | 0,279 | 0,134 | 0,000 |
+| Razorline Riot trocken | SPEED | 0,885 | 0,771 | 0,656 | 0,542 | 0,428 | 0,315 | 0,202 (Runde 8: 0,088) |
+| Machine Reign `wet_day` | SPEED | 0,795 | 0,486 | 0,129 | 0,000 | – | | |
+| Machine Reign `wet_day` | RAIN | 0,811 | 0,594 | 0,319 | 0,075 | 0,000 | | |
+| Frostfire Run `heavy_snow` | SPEED | 0,888 | 0,752 | 0,440 | 0,182 | 0,000 | | |
+| Frostfire Run `heavy_snow` | FROST | 0,862 | 0,713 | 0,494 | 0,309 | 0,103 | | |
+
+Der Verschleiß je Runde liegt trocken bei 0,115 bis 0,148; nass und auf Schnee liegt er in den späteren Runden bei 0,18 bis 0,36, in den ersten Runden auf Schnee noch bei 0,11 bis 0,15 (die Straße ist noch kaum verschneit): bis zu **2,5-fach** (nasse Straße, falsche Mischung, Rutschen, wachsender Schaden). Der passende Satz verschleißt langsamer und bleibt schneller (Machine Reign nass: RAIN gegen SPEED 1,6 / 6,1 / 7,7 / 4,8 s je Runde in den Runden 1 bis 4; Frostfire Schnee: FROST gegen SPEED 11,6 / 9,6 s in den Runden 3 und 4, in den Runden 1 und 2 noch kein Unterschied, solange die Straße kaum Schnee hat).
+
+**Rennen zu 3 / 5 / 7 / 9 / 11 Runden ohne Stopp** (Iron Chorus trocken; Zusatzzeit gegen die frische Runde, Runden 2 bis N, aus den gemessenen Rundenzeiten; Zustand am Ende): 3 Runden 0,572 und +2,8 s; 5 Runden 0,279 und +15,9 s; 7 Runden 0,000 und +44,8 s; 9 Runden +74,0 s; 11 Runden +107,2 s. Razorline Riot trocken: 3 Runden 0,656, +0,2 s; 5 Runden 0,428, +4,7 s; 7 Runden 0,202, +18,8 s; 9 Runden 0,000, +44,4 s; 11 Runden +71,9 s. Der Verlust einer Boxengasse (24 s Iron Chorus, 29 s Razorline Riot, `pitstop.json`) lohnt damit auf Iron Chorus ab **7**, auf Razorline Riot ab **9** Runden (trocken); bei 3 und 5 Runden trocken kostet ein Satz weniger als ein Stopp. In nassen und verschneiten Rennen ist der Satz in 4 bis 5 Runden auf null (siehe Tabelle).
+
+## 5. Vergleich mit S5-04 und mit dem Stand vor Sprint 5
+
+Gleiche Messung auf dem Stand vor S5-05 (`12ac83b6`, `baseline/S5-11-tyre-probe-12ac83b6-ironchorus.txt`): Zustand nach den Runden 0,852 / 0,719 / 0,571 / 0,423 / 0,277 / 0,131 (heute 0,852 / 0,720 / 0,572 / 0,425 / 0,279 / 0,134), Rundenzeit +1,03 / +2,88 / +3,47 / +6,35 / +11,80 / +12,27 s bei 0,60 / 0,50 / 0,45 / 0,30 / 0,15 / 0,00 (heute +1,15 / +3,05 / +3,40 / +6,67 / +12,70 / +12,82): **Sprint 5 hat den Verschleiß nicht verändert** (Abweichung höchstens 0,9 s an den Rändern; die zusätzliche Bremswirkung `pace_brake` aus S5-05 ist der kleine Rest). Die Stoppentscheidungen der KI in S5-04 (Boxenbesuche 5 / 11 / 12 / 4 in den Strategie-Rennen) hängen an derselben Kurve und sind durch die Vielseed-Prüfung der Pakete O-26 und O-20 gedeckt.
+
+Abweichung von der Dokumentation `docs/pit-strategy.md`: dort stehen 0,079 Verschleiß je Runde (Iron Chorus) und 0,25 / 1,4 / 3,9 / 9,0 s bei 0,60 / 0,45 / 0,30 / 0,15; die heutige Messung ist **1,9-fach beim Verschleiß je Runde** (0,148 gegen 0,079) und **1,3- bis 5-fach in der Pace** (3,5 / 6,7 / 12,7 s gegen 1,4 / 3,9 / 9,0). Das Modell der KI (`lap_time × 0,92 × L²`, `core/pit/strategy.lua`) rechnet noch mit der älteren Kurve: bei Zustand 0,30 sagt es 3,8 s, gemessen sind 6,7 s; bei 0,15 sagt es 9,1 s, gemessen 12,7 s. Beides gilt auch auf `12ac83b6`: die Abweichung ist **vor Sprint 5 entstanden** (die frische Runde ist inzwischen 73,5 statt 86,4 s lang, die KI driftet und bremst anders). Nicht geändert (Schutzbereich KI und Sprint 8); als O-45 festgehalten.
+
+## 6. Prüfungen gegen die Abnahmekriterien
+
+* **Unterschiede messbar und erklärbar:** erfüllt (Abschnitte 2 bis 4; jede Wirkung hat ihren Datenwert).
+* **Keine sprunghaft unsichtbaren Gripstrafen:** erfüllt. Die Kurve hat keinen Sprung (0,004 je 0,005), kein falsches Vorzeichen, ihre Knicke liegen auf den Datenpunkten; die zwei Stellen, an denen sich das Gefühl ändert, sind dokumentiert: bei 0,70 beginnt der Verlust (der Bremsbonus endet dort), bei 0,15 endet die Pace-Wirkung (das Plateau). Der Zustand steht in der Reifenanzeige der HUD.
+* **Parameter nicht wegen eines auffälligen Laufs verändert:** erfüllt, kein Parameter wurde geändert.
+* **Wechsel setzt zurück:** erfüllt (`tyres.reset`: Zustand 1, Schaden, Ursache, Reibung und Überlast weg, Satznummer plus eins, gewählte Mischung; danach verschleißt der Satz exakt wie ein neuer; Test Abschnitt 7).
+* **Alle fahren dieselben Werte:** `core/pit/tyres.lua` kennt weder Mensch noch Teilnehmer noch Sitzung noch Zufall (Test Abschnitt 8); Spieler und KI gehen durch denselben Rennschritt (`02-driving-feel.md` §12.1).
+
+## 7. Anschlussfelder für S5-12 bis S5-19 und Sprint 8
+
+* **Daten ändern, nicht den Code:** alle Reifenzahlen stehen in `pitstop.json` `tyres` und `damage`; `tools/validation/foundation.py` prüft ihre Bereiche, `tests/tyre_model.lua` nagelt ihre Ordnung fest (Kurve steigt, Deckel gleich Verlust bei 0,15, Reihenfolge der Quellen). Ein neuer Wert, der diese Ordnung bricht, lässt den Test rot werden und muss dort bewusst angepasst werden.
+* **Strategiemodell der KI (O-45):** `pace_quadratic` 0,92 und die Pace-Kurve passen nicht mehr zu den Messwerten (Abschnitt 5). Wer die Kurve anfasst (Sprint 8), muss die KI-Stoppentscheidung gleichzeitig neu eichen (Mehr-Seed-Prüfung mit `tools/validation/strategy_ab.py`, `STRATEGY_SEED` in `tests/strategy_races.lua`).
+* **Keine Stopp-Pflicht:** diese Datei und der Test erzwingen weder eine Stoppanzahl noch einen Stopp; die 3- und 5-Runden-Rennen brauchen auf diesen Strecken trocken keinen.
+* **Nicht vorhanden:** Reifentemperatur, Reifendruck, weitere Mischungen, eine Verschleißanzeige in Zahlen für den Spieler außer dem Zustand.

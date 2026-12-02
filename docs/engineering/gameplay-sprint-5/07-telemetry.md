@@ -324,3 +324,20 @@ Start-Commit `3797bcf6`, Arbeitsbaum; Rohdaten `baseline/S5-10-feedback-probe.tx
 | T-120 | Engine-Smoke nach den Änderungen; ein erster Lauf scheiterte mit `nan` in der Modellposition (Feder bei langer Bildzeit), nach Begrenzung der Schrittweite | **PASS**, 0 Fehlermeldungen |
 | T-121 | `racers_view`, `ui_text_fit`, `settings_model`, `audio_access_persistence`, `ui_motion`; `./tools/validate --quick` | **PASS**, 320 s |
 | T-122 | `sha256sum -c protected-paths.sha256`, `game.project` | **PASS**, 0 Abweichungen, unverändert |
+
+## 21. S5-11: verwendete Test-IDs (Reifenverschleiß und Reifentypen)
+
+Start-Commit `d9ca3ff9`, Arbeitsbaum; Rohdaten `baseline/S5-11-tyre-probe.txt` (Stand heute) und `baseline/S5-11-tyre-probe-12ac83b6-ironchorus.txt` (Stand vor Sprint 5, Iron Chorus). Reglerszenen ohne Zufall (60 Hz); Stints und Pace mit der solo fahrenden KI des Rundenprüfstands (Feld geparkt, KI-Stoppentscheidung aus), Wetter `wet_day` (Seed 42, Machine Reign) und `heavy_snow` (Seed 17, Frostfire Run), Rennseed 731; Linux/Fedora 44, Lua 5.4, kein Engine-Lauf.
+
+| ID | Gegenstand | Ergebnis |
+|---|---|---|
+| T-123 | `tools/validation/tyre_probe.lua` TY-01: Mischungen, Daten, Verschleißquellen mit Rate je Sekunde und je Runde | `03-tire-and-pitstop-strategy.md` §1 und §2 |
+| T-124 | TY-02 und TY-02b: Zustand am Ende jeder Runde eines Stints ohne Stopp (Iron Chorus 11 Runden, Razorline Riot 11, Machine Reign nass je Mischung 5, Frostfire Run Schnee je Mischung 5) | trocken 0,115 bis 0,148 je Runde, nass und Schnee bis 0,36; Satz leer nach 7 (Iron Chorus), 9 (Razorline Riot), 4 bis 5 (nass, Schnee) Runden |
+| T-125 | TY-03: Rundenzeit mit festgehaltenem Zustand und Mischung (Iron Chorus, Razorline Riot) | +1,15 / +3,05 / +6,67 / +12,70 s (Iron Chorus 0,60 / 0,50 / 0,30 / 0,15), Plateau bei 12,8 s unter 0,15; falscher Satz +2,6 bis +3,5 s frisch |
+| T-126 | TY-04: Stetigkeit und Vorzeichen über 3 Mischungen × 3 Straßen | größter Schritt je 0,005: Haftung 0,0040, Pace 0,0034; 0 Vorzeichenfehler |
+| T-127 | TY-05: Bremsweg, Kreis und Drift je Zustand, passender und falscher Satz, trocken und nass 0,85 | 11,1 bis 13,5 m (trocken), 12,4 bis 14,6 m (nass); Drift 12,5° bis 24,4° (trocken), 15,4° bis 30,6° (nass); Kreis wird enger (Tempo sinkt) |
+| T-128 | TY-06: Wechsel des Satzes (`tyres.reset`) | Zustand 1, Schaden, Reibung, Überlast weg, Satznummer plus eins, Mischung wie gewählt |
+| T-129 | Vergleich mit `12ac83b6` (Iron Chorus: Stint und Pace) | Zustand je Runde gleich (0,852 / 0,719 ... gegen 0,852 / 0,720 ...), Pace höchstens +0,9 s; Sprint 5 hat den Verschleiß nicht verändert |
+| T-130 | `tests/tyre_model.lua` (neu, 1473 Assertions, Lua 5.4 und LuaJIT), in `lua_modules.py` CORE (143. Modul; `tests/test_validate_suite.py` angepasst); Gegenprobe: ohne den Deckel `pace_loss_cap` wird der Test rot | **PASS** |
+| T-131 | `./tools/validate --quick` | **PASS**, 309 s |
+| T-132 | `sha256sum -c protected-paths.sha256`, `game.project` | **PASS**, 0 Abweichungen, unverändert (kein Spielcode und kein Reifenparameter geändert; die 13 KI-Schutztests nicht neu gestartet) |
