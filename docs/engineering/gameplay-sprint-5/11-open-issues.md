@@ -140,6 +140,14 @@ Keiner dieser Punkte ist ein belegter Defekt; es sind uneindeutige oder fehlende
 | O-41 | **Boost-Versuch von außen `wallout_438` (Iron Chorus) flackert in `collision_probe.py --abuse --boost`** (36 m/s, 60°, Gas): `max_s` −0,00 oder +0,01 m an der Mittelebene der Barriere, der Wächter setzt das Kart nach 1 s zurück, der Richter wertet das als Hineinkommen; 4 von 6 Läufen FAIL auf dem Stand von Sprint 5, 3 von 6 auf `12ac83b6` | Kein Befund von Sprint 5 (alt wie neu), im Gate nicht enthalten; nicht geändert (Barrierendicke gehört zu Sprint 6, der Richter wurde nicht aufgeweicht). Vorschlag für Sprint 6: dickere Barrierenstücke an der Stelle oder 0,05 m Toleranz bei einer Wächter-Recovery | `OPEN` (an Sprint 6 übergeben) |
 | O-40 | Recovery „Boden unter der Straße 4 m für 1,2 s“ (Brücke, Deck) und Kontakte und Landungen im Engine-Rennen mit dem Spieler und echtem Pad | `NOT TESTED` | `NOT TESTED` |
 
+## 4i. Offene Punkte aus S5-10 (Belege in `02-driving-feel.md` §15)
+
+| Nr. | Punkt | Entscheidung / Stand | Status |
+|---|---|---|---|
+| O-42 | **Keine Landekompression; das Modell wird in der Landung in einem Schritt um bis zu 0,76 m auf die Fahrhöhe gesetzt** (`ground_snap` 0,65 fängt das Kart bis 0,93 m über dem Boden; die Kamera glättet, das Modell nicht) | Auf Wunsch des Inhabers umgesetzt (2026-12-02): kosmetische Landefederung im Modell (`view.lua`, `bootstrap.script`, 60 % des Fangens, höchstens 0,45 m, gedämpfte Feder, aus bei REDUCED MOTION); `02-driving-feel.md` §15.5. | `DONE` |
+| O-43 | **REDUCED MOTION erreicht die Rennkamera nicht** (laut Einstellungstext nur Menüs, Ergebnisse, Renn-HUD); es gibt keinen Regler für den seitlichen Nachlauf (3,8 bis 4,8 m in harten Kurven) und den Drift-Versatz (0,49 m); SPEED CAMERA deckt nur das Sichtfeld ab | Auf Wunsch des Inhabers umgesetzt (2026-12-02): REDUCED MOTION lässt eine FULL-Geschwindigkeitskamera als LOW laufen (`chase.lua`, Schematext angepasst); `02-driving-feel.md` §15.5. | `DONE` |
+| O-44 | Bild der Neigung und des Modellsprungs, Kamera mit echtem Pad und Ton der Landung/Drift in der Engine mit Wetter | `NOT TESTED` (analytisch mit Platzhaltern; Ereignisströme und `audio-smoke` in der Engine belegt) | `NOT TESTED` |
+
 ## 5. Nächste Schritte (nicht automatisch)
 
-Es ist nichts offen, was S5-10 blockiert; Entscheidungen sind keine offen (O-38 und O-39 vom Inhaber auf „belassen“ entschieden); offen sind der Engine-Befund O-41 (an Sprint 6) und die Prüfungen mit echter Pad-Hardware (O-24, O-29, O-37) und das volle Gate nach den neuen Tests (zuletzt grün auf `9d392d0b`). Auf Auftrag des Inhabers startet **S5-10**. Dieses Paket startet kein weiteres Paket.
+Es ist nichts offen, was S5-11 blockiert; Entscheidungen sind keine offen (O-42 und O-43 sind auf Wunsch des Inhabers umgesetzt); offen sind der Engine-Befund O-41 (an Sprint 6) und die Prüfungen mit echter Pad-Hardware (O-24, O-29, O-37) und das volle Gate nach den neuen Tests (zuletzt grün auf `9d392d0b`). Auf Auftrag des Inhabers startet **S5-11**. Dieses Paket startet kein weiteres Paket.

@@ -307,3 +307,20 @@ Start-Commit `f813bb62`, Arbeitsbaum; Rohdaten `baseline/S5-09-*`. Reglerszenen 
 | T-110 | `collision_probe.py --abuse --boost` (476 Trials) und `COLLISION_KINDS=wallout` (67 Trials), je mehrfach, aktueller Stand gegen `12ac83b6` (eigener Bau) | 475 von 476 immer bestanden; `wallout_438` flackert: aktuell 4 von 6 FAIL, `12ac83b6` 3 von 6 FAIL (O-41, kein Befund von Sprint 5) |
 | T-111 | `./tools/validate --quick` | **PASS**, 298 s |
 | T-112 | `sha256sum -c protected-paths.sha256`, `game.project` | **PASS**, 0 Abweichungen, unverändert (kein Spielcode geändert) |
+
+## 20. S5-10: verwendete Test-IDs (Federungsreaktion und Feedback)
+
+Start-Commit `3797bcf6`, Arbeitsbaum; Rohdaten `baseline/S5-10-feedback-probe.txt`. Reglerszenen ohne Zufall (60 Hz); Rennsitzung Iron Chorus, Headliner, Seed 731, ein Mensch auf der Geraden, das Feld geparkt; Engine: Defold 1.14.1 Debug, Xvfb, Iron Chorus, fünf Fahrer.
+
+| ID | Gegenstand | Ergebnis |
+|---|---|---|
+| T-113 | `tools/validation/feedback_probe.lua` (FB-01..FB-04): Gewichtsverlagerung, Seitenneigung und Landeneigung, Kamera (acht Szenen, drei SPEED-CAMERA-Modi), Ereignis-zu-Verbraucher (acht Szenen mit den echten Zuhörern) | 26 Zeilen, bis auf die CPU-Zeiten der Rennschritte byte-gleich |
+| T-114 | `tests/feedback_sync.lua` (neu, 50 Assertions, Lua 5.4 und LuaJIT, 11 s), in `lua_modules.py` CORE (142. Modul; `tests/test_validate_suite.py` angepasst); Gegenprobe: ein doppelt gesendetes `land` lässt den Test rot werden | **PASS** |
+| T-115 | Engine-Smoke mit `racing.cap_log=1,racing.ai_telemetry=1` (`CAPEV`, `CAPJUMP`, `CAPSPARK`) | 284 Ereignisse, 0 mit gleichem Ereignis/Fahrer/Zeit doppelt; 6 jump, 6 land, 6 jump_landing; je Landung höchstens ein Wölkchen; Wandstöße je ein `collision_wall` und ein `wall_scrape` |
+| T-116 | `./tools/defold audio-smoke` (Engine, drei Runden, Null-Senke) | **PASS** |
+| T-117 | `./tools/validate --quick` | **PASS**, 314 s |
+| T-118 | `sha256sum -c protected-paths.sha256`, `game.project` | **PASS**, 0 Abweichungen, unverändert (kein Spielcode geändert; die 13 KI-Schutztests nicht neu gestartet) |
+| T-119 | O-42/O-43 (auf Wunsch des Inhabers): `tests/feedback_sync.lua` Abschnitte 3b und 3c (616 Assertions, Lua 5.4 und LuaJIT): Landefederung (Versatz 0,28 bis 0,32 m, Einfedern unter 6 cm, eben nach unter 0,5 s, aus bei REDUCED MOTION, Höhen des Reglers bit-gleich, Bilder von 0,25 s und 1 s endlich), REDUCED MOTION lässt FULL wie LOW laufen (LOW und OFF unverändert, Kameraposition bit-gleich) | **PASS** |
+| T-120 | Engine-Smoke nach den Änderungen; ein erster Lauf scheiterte mit `nan` in der Modellposition (Feder bei langer Bildzeit), nach Begrenzung der Schrittweite | **PASS**, 0 Fehlermeldungen |
+| T-121 | `racers_view`, `ui_text_fit`, `settings_model`, `audio_access_persistence`, `ui_motion`; `./tools/validate --quick` | **PASS**, 320 s |
+| T-122 | `sha256sum -c protected-paths.sha256`, `game.project` | **PASS**, 0 Abweichungen, unverändert |
