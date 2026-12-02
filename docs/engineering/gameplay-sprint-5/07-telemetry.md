@@ -243,3 +243,4 @@ Start-Commit `6a98dbe7`, Arbeitsbaum; Rohdaten `baseline/S5-06-*`. Seed 731 (Eng
 | T-73 | Engine, virtuelles Pad, nach der Änderung: `pit-gamepad-probe` (Boxengasse 15,68 s, vorher 15,65 s), `settings-gamepad-smoke` (Achsen), `menu-gamepad-smoke`, `input-smoke` | alle **PASS** |
 | T-74 | `./tools/validate --quick` nach der Änderung | **PASS**, 283 s (1412 Tests) |
 | T-75 | `sha256sum -c protected-paths.sha256`, `game.project` nach der Änderung | **PASS**, 0 Abweichungen, unverändert |
+| T-76 | O-26: `tests/strategy_races.lua` mit `STRATEGY_SEED` (zehn Seeds 731 und 101..109), sieben Szenarien, `12ac83b6` gegen Arbeitsbaum (LuaJIT, 140 Läufe), Auswertung `tools/validation/strategy_ab.py` | **PASS** (Regeln halten in allen Läufen); Boxenbesuche −1,4 ± 1,5 je Seed (nicht belegt), Szenarien gemischt, Rohdaten `baseline/S5-06-strategy-multiseed.txt` |
