@@ -219,3 +219,97 @@ python3 tools/validation/run_lua.py tools/validation/wet_line_probe.lua         
 python3 tools/validation/run_lua.py tools/validation/wet_line_probe.lua detail iron_chorus unstable 6   # Ereignisse, Keyframe-Verspätung und Anzeige-Abweichungen eines Rennens
 python3 tools/validation/run_lua.py tests/wet_line.lua                              # das Gate (354 Assertions, 6 s)
 ```
+
+## 10. Rennlängen und Boxenregeln (S5-14): Profilmatrix, Stopps je Länge, Sonderfälle
+
+Quellen: `game/content/foundation/difficulties.json` (Profile), `game/core/pit/strategy.lua` (Entscheidung der KI), `game/core/ai/pit.lua`, `game/core/pit/manager.lua` (Boxengasse), `game/core/race/manager.lua` (Rennende und Zeiten). Probe `tools/validation/race_length_probe.lua` (Modi `matrix`, `code`, `race`, `special`; alle Szenen parallel mit `tools/validation/race_length_probe.sh`; Rohdaten `baseline/S5-14-race-length-probe.txt`), Gate `tests/race_length.lua` (330 Assertions, 10 s, 145. Modul). **Es wurde kein Spielcode geändert**: alle Anforderungen waren bereits erfüllt.
+
+### 10.1 Profilmatrix (aus dem Projektzustand, nicht aus der Beschreibung)
+
+| Profil | Runden | Fahrer | Quelle und Weg | Ohne Stopp (Iron Chorus trocken, §4) |
+|---|---|---|---|---|
+| Warm-Up | 3 | 12 | `difficulties.json` > `difficulties.lua` > `difficulty.track` > `session.track.laps` = `session.race.track.laps` | Satz 0,572, +2,8 s |
+| Opening Act | 5 | 12 | dasselbe | 0,279, +15,9 s |
+| Headliner | 7 | 12 | dasselbe | 0,000, +44,8 s |
+| Encore | 9 | 12 | dasselbe | +74,0 s |
+| Legendary Set | 11 | 12 | dasselbe | +107,2 s |
+
+Geprüft an **25 echten Sitzungen** (5 Strecken × 5 Profile, `runtime.new`): Rundenzahl und Profil stimmen in allen, überall 12 Fahrer, ein Rennen verändert die gemeinsamen Streckendaten nicht (0 Abweichungen); das Wetter und die Telemetrie lesen dieselbe Zahl (`runtime.lua`: `options.weather.laps or track.laps`). Fünf Profile, nicht mehr und nicht weniger (`#difficulty.data == 5`). Zusätzlich prüft `tools/validation/track_select_probe.py` (`BRIEF_LAPS`) dieselben Werte in der Auswahlmaske.
+
+### 10.2 Es gibt keine Stoppflicht (Beleg aus Daten und Code)
+
+* Kein Wort `mandatory`, `compulsory`, `must_stop`, `required_stop`, `min_stops`, `forced_stop`, `obligat` in `pitstop.json`, `difficulties.json`, `pit/{manager,strategy,advisor,choice,tyres,damage}.lua`, `ai/pit.lua`, `race/{manager,difficulty}.lua` (ohne Kommentare); Gate Abschnitt 2.
+* Der Rennmanager (`race/manager.lua`) zählt nur Tore und Runden: er kennt weder Reifen noch Stopps noch das Stoppprotokoll; ein Ergebnis hängt nie an einem Stopp (Gate).
+* Der Mensch stoppt nur mit der Taste; eine zweite Taste nimmt die Anfrage zurück (`manager.request`, Gate Abschnitt 5). Kein Modul drückt sie für ihn; die Reifenwahl und der Rat sind Angebote (`pit/choice.lua`, `pit/advisor.lua`).
+* **Die KI stoppt nach Bedarf** (`pit/strategy.lua` `evaluate`): Kosten des Bleibens gegen Kosten des Stopps über die Restrunden (Verschleiß, Schaden, Mischung zur Straße, Gasse, Verkehr), dazu Unterschneiden/Decken/Überholen und Temperament. Zwei harte Sperren: **`left < 1.25`** (die Schlussrunde und der Rest davor gehört der Strecke, auch ein ruinierter Satz stoppt dort nicht) und **`laps <= 3`** (Warm-Up fragt nichts, außer bei Schaden mit mindestens 1,5 Runden Rest). Gemessen ist die Warm-Up-Sperre ein zweiter Riegel: auch ohne sie stoppt dort kein unbeschädigter Satz, weil 24 s Gasse über höchstens drei Runden nie zahlen.
+* **Der alte feste Stintplan** `game/core/ai/pit.lua` `think` (geplante Stintlänge `laps × (late_stop_bias ± window_variance)`, würde auch mit gutem Satz stoppen, wenn die Runde erreicht ist) ist nur der Rückfall für Sitzungen ohne Stoppprotokoll, also die numerischen Eichkonfigurationen und Vertragstests. **In keinem der 23 Feldrennen (18 mit, 5 ohne Strategie der KI) und im Gate wurde er je aufgerufen** (`baseline_think_calls=0`; `session.pit_log` legt `runtime.lua:88` beim Start an).
+* Toter Wert: `pitstop.json` `strategy.two_stop_laps` (16) wird nirgends gelesen, nur vom Validator (`tools/validation/foundation.py`) auf den Bereich 6..20 geprüft; ein Zwei-Stopp-Zwang folgt daraus nicht (O-57).
+
+### 10.3 Die KI an festgehaltenen Zuständen (Gate Abschnitt 3; Iron Chorus, zwölf Fahrer, trocken, ein Satz mit Zustand `c` nach `n` Runden, Schaden 0; wie viele von zwölf würden um die Gasse bitten)
+
+| Profil | frischer Satz (jederzeit) | c 0,6 nach 1 / 2 Runden | c 0,3 nach 1 Runde | c 0,1 nach 1 Runde | Schlussrunde (jeder Zustand) |
+|---|---|---|---|---|---|
+| Warm-Up (3) | 0 | 0 / 0 | 0 | 0 | 0 |
+| Opening Act (5) | 0 | 0 / 0 | 1 | 7 | 0 |
+| Headliner (7) | 0 | 0 / 0 | 11 | 12 | 0 |
+| Encore (9) | 0 | 4 / 5 | 12 | 12 | 0 |
+| Legendary Set (11) | 0 | 1 / 10 | 12 | 12 | 0 |
+
+Ein frischer Satz bittet nie um die Gasse, in keinem Profil, zu keinem Zeitpunkt (kein Pflichttrigger); je länger das Rennen, desto früher und desto mehr fragen ein verschlissener Satz (die Spalten c 0,3 und c 0,1 steigen von Warm-Up bis Legendary Set nie, ab Encore fragen bei c 0,3 fast alle; das Gate prüft diese Ordnung). Ein ruinierter Satz (Schaden 1,0) fragt ab fünf Runden nach einer Runde (≥ 10 von 12, Grund `DAMAGE`), nicht in der Schlussrunde.
+
+### 10.4 Ganze Feldrennen (echtes Profil, zwölf Fahrer, ohne Telemetrie, Rennsaat und Wettersaat je Zeile; `STRATEGY` = Strategie der KI an)
+
+| Profil | Strecke, Wetter, Rennsaat | Stopps (Fahrer mit 0 / 1 / 2+) | Runden der Stopps und Gründe | Satz am Ende (schlechtester / Median) |
+|---|---|---|---|---|
+| Warm-Up 3 | Iron Chorus `stable_clear` 731 | 0 (12/0/0) | | 0,68 / 0,72 |
+| Warm-Up 3 | Razorline Riot `unstable` 732 (Regen, 8 Wetterwechsel) | 0 (12/0/0) | | 0,62 / 0,71 |
+| Warm-Up 3 | Machine Reign Standard 733 | 0 (12/0/0) | | 0,49 / 0,57 |
+| Opening Act 5 | Iron Chorus `stable_clear` 731 | 0 | | 0,41 / 0,48 |
+| Opening Act 5 | Razorline Riot `stable_clear` 732 | 0 | | 0,42 / 0,53 |
+| Opening Act 5 | Cathedral of Ash Standard 733 | 0 | | 0,12 / 0,34 |
+| Opening Act 5 | Machine Reign `wet_day` 734 | 2 (10/2/0) | Runde 2, 2; `DAMAGE` 2 (21 Schadensereignisse im Feld) | 0,00 / 0,00 |
+| Opening Act 5 | Iron Chorus `stable_clear` 741 (Zusatzsaat) | 0 | | 0,38 / 0,49 |
+| Headliner 7 | Iron Chorus `stable_clear` 731 | 0 | | 0,15 / 0,26 |
+| Headliner 7 | Razorline Riot `stable_clear` 733 | 0 | | 0,09 / 0,31 |
+| Headliner 7 | Cathedral of Ash Standard 732 | 2 (10/2/0) | Runde 1, 2; `DAMAGE` 2 | 0,00 / 0,01 |
+| Encore 9 | Iron Chorus `stable_clear` 731 | 2 (10/2/0) | Runde 3, 5; `TYRES` 1, `COVER` 1; Satz beim Stopp 0,39 und 0,68 | 0,00 / 0,07 |
+| Encore 9 | Iron Chorus `stable_clear` 741 | 0 | | 0,00 / 0,07 |
+| Encore 9 | Iron Chorus `stable_clear` 742 | 2 (10/2/0) | Runde 5, 6; `COVER` 1, `DAMAGE` 1 | 0,00 / 0,05 |
+| Encore 9 | Machine Reign Standard 732 | 11 (1/11/0) | alle 11 in den Runden 3 bis 5; `UNDERCUT` 7, `DAMAGE` 4; Satz beim Stopp 0,00 bis 0,48, Median 0,21 | 0,00 / 0,00 |
+| Legendary Set 11 | Iron Chorus `stable_clear` 731 | 9 (3/9/0) | Runden 5 und 6; `TYRES` 4, `UNDERCUT` 4, `COVER` 1; Satz beim Stopp 0,34 bis 0,54 | 0,00 / 0,36 |
+| Legendary Set 11 | Iron Chorus `stable_clear` 741 | 11 (2/9/1) | Runden 4 bis 8; `TYRES` 5, `UNDERCUT` 3, `COVER` 2, `DAMAGE` 1 | 0,00 / 0,32 |
+| Legendary Set 11 | Razorline Riot `rain_front` 732 (Wettersaat 99) | 14 (1/8/3) | Runden 4 bis 8; `WEATHER` 5, `UNDERCUT` 5, `DAMAGE` 4 | 0,00 / 0,00 |
+
+In **allen 23 Rennen** (18 oben, 5 Gegenversuche ohne Strategie): das Rennen endet (`finished`), jeder Fahrer zählt genau die Runden des Profils, die Summe der Rundenzeiten ist die Zielzeit (größter Fehler 0,000000 s), die Reihenfolge folgt den Zielzeiten, die Phase endet im Tick des letzten Fahrers; keine unbediente Anfrage (`unserved` 0).
+
+**Befunde zu den Längen**
+
+* **3 / 5 / 7 Runden**: Stopps entstehen nur aus Bedarf: in den 3 Rennen zu 3 Runden und in 6 von 8 Rennen zu 5 und 7 Runden stoppt niemand; die zwei Rennen mit Stopps haben je zwei Stopps und als Grund `DAMAGE` (Opening Act Machine Reign `wet_day`, Headliner Cathedral of Ash). Das gilt auch, wenn der schlechteste Satz am Ende bei 0,09 bis 0,15 liegt (Opening Act Cathedral 0,12, Headliner Razorline 0,09): der Satz trägt, ein Stopp zahlt sich nicht aus (§4: +15,9 s / +44,8 s ohne Stopp gegen 24 bis 30 s Gasse).
+* **9 / 11 Runden**: der Verschleiß zählt: bei 9 Runden stoppen auf Iron Chorus 0 bis 2 Fahrer (der Rest fährt mit dem Satz bis 0,00 durch), bei 11 Runden 9 bis 11 von 12 Fahrern (Iron Chorus; mit Regen 14 Besuche) in einem Fenster um Runde 5 und 6, einzelne bis Runde 8; bei Machine Reign mit Schnellverschleiß stoppen schon bei 9 Runden 11 von 12 (Runde 3 bis 5, davon 7 `UNDERCUT`). **Es gibt keinen Zwang**: auch bei 11 Runden fuhren 1 bis 3 Fahrer ohne Stopp ins Ziel, und im Gegenversuch ohne jede Strategie der KI beenden alle zwölf das 9- und das 11-Runden-Rennen.
+* **Nutzen der Stopps** (je Saat dasselbe Rennen mit und ohne Strategie der KI; ein Rennen ist ein Zufallsstück, die Zahlen sind Größenordnungen): Encore Iron Chorus 731: Median 683,2 gegen 687,8 s (-4,6 s); 741: ohne einen einzigen Stopp ist es dasselbe Rennen (gleiche Zeiten); 742: 685,6 gegen 692,3 s (-6,7 s). Legendary Set Iron Chorus 731: 823,7 gegen 859,2 s (-35,5 s), Sieger 811,5 gegen 848,8 s; 741: 819,4 gegen 856,2 s (-36,8 s), Sieger 806,2 gegen 838,0 s. Die strategische Bedeutung wächst also mit der Länge: bei 9 Runden ein Gewinn von 0 bis 7 s, bei 11 Runden rund 35 s.
+
+### 10.5 Sonderfälle (RL-05, Warm-Up, drei Runden; die Handanfrage als stehender Wunsch über das Anfrage-Flag der KI, das die Gasse nahe dem Eingang übernimmt)
+
+| Fall | Ergebnis |
+|---|---|
+| Stopp in der Mitte (Fahrer 3, Runde 2 bei 0,30) | Gasse in Runde 2, Satz gewechselt bei 168,1 s, Ziel als 10. mit 3 Runden |
+| Reifenwechsel zu Beginn der letzten Runde (Fahrer 6, Runde 3 bei 0,00) | Gasse in Runde 3, Satz bei 243,5 s, 3 Runden gezählt, Ziel als 11. (252,4 s) |
+| Reifenwechsel im letzten Umlauf (Fahrer 9, Runde 3 bei 0,55) | Gasse in Runde 3, Satz bei 250,6 s, 3 Runden gezählt, Ziel als 12. (258,4 s) |
+| Die übrigen neun Fahrer | 0 Besuche (Warm-Up fragt nichts) |
+| Rennende | alle zwölf zählen 3 Runden, Zielzeiten gleich Summe der Rundenzeiten, Reihenfolge folgt den Zeiten, die Phase endet im Tick des letzten Fahrers (Tick 15683) |
+| Neustart | dasselbe Rennen nach einem abgebrochenen: Stoppprotokoll, Plätze und Zielzeiten IDENTISCH; eine neue Sitzung beginnt frisch (kein Stopp, Phase `ready`, Runde 0, Zeit 0) |
+
+Die drei Handstopps kosten gegen dieselben Fahrer ohne Stopp (erste Fassung der Szene, in der die Anfrage nicht bedient wurde: 236,8 / 236,3 / 233,2 s) +10,0 / +16,1 / +25,2 s; die Spanne ist die Lage im Feld und der Weg durch die Gasse, nicht weiter zerlegt (`NOT MEASURED`). Ein Stopp im letzten Umlauf ist erlaubt und zählt sauber; die KI beginnt dort keinen (`left < 1.25`). „Vorzeitiges Rennende“ gibt es im Spiel nicht als Regel: das Rennen endet erst, wenn alle zwölf das Ziel erreicht haben (`race/manager.lua`, `all_finished`); wer als Erster ins Ziel kommt, beendet es nicht für die anderen. Abbruch über das Menü ist ein neues `runtime.new` (siehe Neustart).
+
+### 10.6 Grenzen der Aussagen
+
+Feldrennen: 23 Läufe mit je einer Rennsaat, ein Satz von 3 Rennen je Länge (Warm-Up, Opening Act, Headliner) und 3 bis 6 (Encore, Legendary Set); keine Konfidenzaussage, Größenordnungen. Reine Lua-Simulation (analytischer Boden), kein Engine-Lauf: der echte Stopp mit Service in der Engine ist weiter `NOT TESTED` (O-12/O-15); die Handanfrage ist als Flag der KI nachgebildet, der Weg über die Taste eines Menschen (Einbiegen von Hand) ist `NOT TESTED`. Schneestrecke (Frostfire Run) nicht in der Matrix.
+
+### 10.7 Repros
+
+```text
+python3 tools/validation/run_lua.py tests/race_length.lua                                   # das Gate, 10 s
+python3 tools/validation/run_lua.py tools/validation/race_length_probe.lua matrix           # RL-01 25 Sitzungen
+python3 tools/validation/run_lua.py tools/validation/race_length_probe.lua race encore iron_chorus 742 11 stable_clear [nostop]   # ein Feldrennen (rund 8 min)
+tools/validation/race_length_probe.sh /tmp/rl.txt 12                                        # alle Szenen parallel (rund 15 min auf 24 Kernen)
+```

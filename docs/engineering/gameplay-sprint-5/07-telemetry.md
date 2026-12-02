@@ -377,3 +377,18 @@ Start-Commit `53ccfd76`, Arbeitsbaum; Rohdaten `baseline/S5-13-wet-line-probe.tx
 | T-152 | WL-06: Eingabe (Quelltextsuche ohne Kommentare, 400 s Wetter mit 8 Wechseln) | kein Treffer, Teilnehmerarten gleich |
 | T-153 | `tests/wet_line.lua` (neu, 354 Assertions, 144. Modul in `lua_modules.py`; ohne W-1 rot) | **PASS** |
 | T-154 | O-53/O-54 (Nachtrag): Gischt und Qualm-Prüfung lesen die Straße unter dem Kart, Spuren ab 0,25 | `tests/weather_gpu.lua` 729 Assertions (Gischt: Linie 0 gegen Seite wie Himmel; ohne den Eingriff rot), `tests/racers_tyres.lua` (Prüfung mit Kart), `tests/wet_line.lua` 354: PASS |
+
+## 24. S5-14: verwendete Test-IDs (Rennlängen und Boxenregeln)
+
+Start-Commit `7e524824`, Arbeitsbaum; Rohdaten `baseline/S5-14-race-length-probe.txt`. Echte Sitzung (`runtime.new`, echtes Profil ohne Rundenüberschreibung), echte Boxen- und Strategiemodule, 60 Hz, zwölf Fahrer (KI), ohne Telemetrie, Lua 5.5, kein Engine-Lauf. Rennsaaten 731, 732, 733, 734, 741, 742; Wettersaaten 3, 5, 8, 11, 12, 14, 21, 42, 99 (je Zeile in der Datei); Fahrer/Kart wie die Sitzung sie vergibt (alle zwölf KI-Fahrer der Strecke). Felder: `session.race.track.laps`, `race.drivers[i].laps / finish_time / lap_times / position`, `session.pit_log` (Runde, Grund, Zustand), `kart.tyres.condition`, Ereignisse `tyres_fitted` und `weather_change`.
+
+| ID | Gegenstand | Ergebnis |
+|---|---|---|
+| T-155 | RL-01 Profilmatrix: Daten (`difficulties.json`) und 25 Sitzungen (5 Strecken × 5 Profile) | 3 / 5 / 7 / 9 / 11 Runden, 12 Fahrer, 0 Abweichungen; gemeinsame Streckendaten unverändert |
+| T-156 | RL-02 Pflichtstopp-Suche in Daten und Code (ohne Kommentare) | kein Treffer; Rennmanager kennt keine Reifen/Stopps; `two_stop_laps` ungelesen (O-57) |
+| T-157 | RL-02/03 Feldrennen Warm-Up (3 Strecken), Opening Act (5 Rennen), Headliner (3 Rennen) | 3/3, 4 von 5 und 2 von 3 Rennen ohne Stopp; die Rennen mit Stopps nur aus `DAMAGE` |
+| T-158 | RL-04 Feldrennen Encore (4 Rennen), Legendary Set (3 Rennen) und 5 Gegenversuche ohne Strategie | Encore 0 bis 2 Stopps (11 bei Machine Reign), Legendary 9 bis 14 Besuche; Nutzen der Stopps bei 9 Runden 0 bis 7 s, bei 11 Runden rund 35 s; alle Rennen enden |
+| T-159 | RL-03 Strategie an festgehaltenen Zuständen (Gate, 5 Profile) | frisch 0, Schlussrunde 0, Warm-Up 0; je länger das Rennen desto mehr fragen verschlissene Sätze |
+| T-160 | RL-05 Sonderfälle: Handstopp Mitte, Anfang und Ende der letzten Runde, Rennende, Neustart | alle drei bedient, 3 Runden gezählt, Zeiten gleich Summe, Phase endet mit dem letzten Fahrer, Neustart IDENTISCH |
+| T-161 | `tests/race_length.lua` (neu, 330 Assertions, 145. Modul in `lua_modules.py`; mit Pflichttrigger-Mutation und mit geänderter Rundenzahl rot) | **PASS** |
+

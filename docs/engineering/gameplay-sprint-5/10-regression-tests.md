@@ -1,0 +1,40 @@
+# Sprint 5 – Regressionstests (Register)
+
+Stand: 2026-12-02. Dieses Register wächst mit den Paketen: pro Paket die Gate-Module (`tools/validation/lua_modules.py`, Pins in `tests/test_validate_suite.py`), ihre Proben und die Befehle. Die Gates prüfen Regeln, nie ein Würfelergebnis. Wo ein Paket ein Verhalten nur beobachtet hat, steht die Messung im Paketdokument (`packages/S5-xx.md`) und in `baseline/`.
+
+## 1. Gates der Pakete (Lua-Module des vollen und des schnellen Laufs)
+
+| Paket | Modul (`tests/…lua`) | Gegenstand | Probe |
+|---|---|---|---|
+| S5-05 | `longitudinal_feel` | Längsgefühl | Paketdatei |
+| S5-06 | `steering_feel` | Lenkgefühl | Paketdatei |
+| S5-07 | `grip_surfaces` | Haftung und Untergründe | Paketdatei |
+| S5-08 | `drift_feel` | Drift | Paketdatei |
+| S5-09 | `impact_feel` | Kontakte | Paketdatei |
+| S5-10 | `feedback_sync` | Rückmeldung und Federung | Paketdatei |
+| S5-11 | `tyre_model` | Reifenmodell | `tools/validation/tyre_probe.lua` |
+| S5-12 | `tyre_damage` | Reifenschäden | `tools/validation/damage_probe.lua` |
+| S5-13 | `wet_line` | Wetter und abtrocknende Ideallinie | `tools/validation/wet_line_probe.lua` |
+| S5-14 | `race_length` | Rennprofile und Boxenregeln | `tools/validation/race_length_probe.lua` |
+
+## 2. S5-14: die fünf Profiltests und die Boxenregeln (`tests/race_length.lua`, 330 Assertions, 10 s)
+
+| Test | Profil | Was er festhält |
+|---|---|---|
+| PT-1 | Warm-Up, 3 Runden | 12 Fahrer auf jeder Strecke; kein unbeschädigter Satz bittet in keinem Zustand um die Gasse (Raster 5 Zustände × 2 Schäden × 7 Zeitpunkte); Handstopp erlaubt und rücknehmbar |
+| PT-2 | Opening Act, 5 Runden | 12 Fahrer; frischer Satz nie, Schlussrunde nie; ein Satz mit 0,3 nach einer Runde lässt den größten Teil des Feldes draußen (höchstens 6 von 12) |
+| PT-3 | Headliner, 7 Runden | dasselbe; ein sehr verschlissener Satz bittet fast alle (≥ 10 von 12) |
+| PT-4 | Encore, 9 Runden | frischer Satz nie; ein Satz mit 0,3 nach einer Runde bittet fast alle (≥ 10); Anzahl nie kleiner als im kürzeren Rennen |
+| PT-5 | Legendary Set, 11 Runden | dasselbe; ruinierter Satz fragt für `DAMAGE`, nie in der Schlussrunde |
+
+Dazu in jedem Profil auf allen fünf Strecken (25 echte Sitzungen): Rundenzahl `session.track.laps = session.race.track.laps`, zwölf Fahrer, leeres Stoppprotokoll, Profil-Kennung, gemeinsame Streckendaten unverändert; fünf Profile in den Daten, keine Pflichtstopp-Begriffe in Daten und Code, der Rennmanager kennt weder Reifen noch Stopps, die KI ruft den alten festen Stintplan nie auf. **Mutationen** (jeweils rot): eine Stoppflicht nach 40 % des Rennens in `strategy.lua` (`opening_act: fresh rubber after 3 laps: nobody stops (11)`), Opening Act mit 6 Runden (`opening_act: 5 laps, 12 racers in the data`). Nicht rot wird das Entfernen der Warm-Up-Sperre `laps<=3`, weil sie ein zweiter Riegel hinter den Kosten ist (§10.2 in `03-tire-and-pitstop-strategy.md`).
+
+Ganze Rennen (Zielzeiten, Rundenzählung, Reihenfolge, Neustart, letzte Runde) laufen nicht im Gate, sondern in der Probe (rund 15 min parallel, Rohdaten `baseline/S5-14-race-length-probe.txt`): 23 Feldrennen, alle zählen genau die Runden des Profils, die Zielzeit ist die Summe der Rundenzeiten, die Reihenfolge folgt den Zeiten, ein Neustart ergibt dasselbe Rennen.
+
+## 3. Befehle
+
+```text
+python3 tools/validation/run_lua.py tests/race_length.lua
+./tools/validate --quick                      # enthält alle Gates der Tabelle in Abschnitt 1
+tools/validation/race_length_probe.sh OUT 12  # die Feldrennen der Probe, parallel
+```

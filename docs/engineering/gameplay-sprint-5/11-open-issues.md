@@ -179,6 +179,17 @@ Behoben in diesem Paket: W-1 (zwei Schwellen für „nass“ im HUD und im Bandw
 | O-55 | Mit `weather_change` hören nur `app/devtools_events.lua` und das Banner; Rewind, Audio und HUD reagieren auf ihre eigenen Zahlen, nicht auf das Ereignis (kein zweiter Weg, gewollt) | Hinweis zu I-09 (das Ereignis ist jetzt durch `tests/wet_line.lua` gezählt: ein Ereignis je Keyframe) | `DONE` |
 | O-56 | Schnee, Tauwetter und Eisflecken (`snow_*`-Szenarien auf Frostfire Run) wurden nicht neu vermessen (S5-07 hat Grip und Eis geprüft); auch Wetter mit Dach (Abschnitte unter Dach) und das Wetter in der Engine mit echter GPU und einem Menschen: `NOT TESTED` | | `NOT TESTED` |
 
+## 4m. Offene Punkte aus S5-14 (Belege in `03-tire-and-pitstop-strategy.md` §10)
+
+S5-14 hat keinen Spielcode geändert: die fünf Profile (3 / 5 / 7 / 9 / 11 Runden, zwölf Fahrer), das Fehlen jeder Stoppflicht, die bedarfsgetriebenen Stopps und die Sonderfälle waren bereits erfüllt. Was bleibt:
+
+| Nr. | Punkt | Entscheidung / Stand | Status |
+|---|---|---|---|
+| O-57 | `pitstop.json` `strategy.two_stop_laps` (16) wird nirgends im Spiel gelesen, nur vom Validator auf 6..20 geprüft; aus ihm folgt kein Zwei-Stopp-Zwang. Auch `pit_lane_time` (14,0) liest nur der Validator | Toter Wert; nicht entfernt, weil `pitstop.json`/`.lua` die Quelle des Prüfers und anderer Pakete sind. Entscheidung für Sprint 8 (Tactical Pitstop Overhaul): entfernen oder anschließen | `OPEN` (an Sprint 8) |
+| O-58 | Der alte feste Stintplan `ai/pit.lua` `think` (stoppt zur geplanten Runde auch mit gutem Satz) lebt weiter als Rückfall für Sitzungen ohne Stoppprotokoll (numerische Eichkonfigurationen, Vertragstests). In der Produktion ruft ihn nichts auf (0 Aufrufe in 23 Feldrennen, Gate `tests/race_length.lua` Abschnitt 4) | Nicht geändert; das Gate fällt, sobald eine Sitzung mit Stoppprotokoll ihn aufruft | `DONE` (abgesichert) |
+| O-59 | Machine Reign, Encore, Saat 732: 11 von 12 Fahrern stoppen innerhalb der Runden 3 bis 5 (7 `UNDERCUT`, 4 `DAMAGE`, Satz beim Stopp 0,00 bis 0,48). Jeder Stopp hat einen benannten Grund, aber der Unterschneiden-Ablauf (einer stoppt, der Hintermann zieht nach) bündelt die Stopps stark | Beobachtung, kein Befund gegen die Abnahme (kein Zwang, nachvollziehbarer Grund); die Eichung der Strategie gehört in Sprint 8 (siehe O-45), die Verteilung der Stopps auf der Strecke in S5-27 | `OPEN` (Beobachtung, an Sprint 8) |
+| O-60 | Der Stopp in der Engine mit Service und der Weg über die Taste eines Menschen (selbst einbiegen, dritte Runde, nahe der Ziellinie) sind nicht gemessen; die Probe bildet die Handanfrage über das Anfrage-Flag der KI nach. Frostfire Run (Schnee) ist nicht in der Matrix | Siehe O-12/O-15 | `NOT TESTED` |
+
 ## 5. Nächste Schritte (nicht automatisch)
 
-Es ist nichts offen, was S5-14 blockiert; Entscheidungen sind keine offen (O-45 vom Inhaber bis Sprint 8 belassen); offen sind der Engine-Befund O-41 (an Sprint 6) und die Prüfungen mit echter Pad-Hardware (O-24, O-29, O-37) und das volle Gate nach den neuen Tests (zuletzt grün auf `9d392d0b`). Auf Auftrag des Inhabers startet **S5-14**. Dieses Paket startet kein weiteres Paket.
+Es ist nichts offen, was S5-15 blockiert; Entscheidungen sind keine offen (O-45 vom Inhaber bis Sprint 8 belassen); offen sind der Engine-Befund O-41 (an Sprint 6) und die Prüfungen mit echter Pad-Hardware (O-24, O-29, O-37) und das volle Gate nach den neuen Tests (zuletzt grün auf `9d392d0b`). Auf Auftrag des Inhabers startet **S5-15**. Dieses Paket startet kein weiteres Paket.
