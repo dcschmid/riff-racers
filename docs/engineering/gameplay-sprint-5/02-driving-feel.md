@@ -503,3 +503,67 @@ Voraussetzung: ein echtes Pad am Rechner, Iron Chorus, Headliner, Trockenrennen.
 7. **Bremsen:** auf der Geraden aus Höchstgeschwindigkeit voll bremsen, einmal mit neuem Satz, einmal nach einigen Runden verschlissen. *Erwartung:* der verschlissene Satz braucht merklich länger (bis +21 %, aus 25 m/s 13,5 gegenüber 11,1 m).
 
 Rückmeldung bitte als kurze Liste: Punkt, „passt“ oder „passt nicht“, bei „passt nicht“ ein Satz. Daraus folgt entweder nichts, oder eine Voreinstellung (LINEAR → QUICK, ein Einzeiler in `schema.lua`), oder ein anderer Totbereich.
+
+## 12. S5-07: Traktion, Reifen und Oberflächen (Inventar, Messung, Befund)
+
+Stand: 2026-12-02, Start-Commit `e9b6cdb6`. Werkzeuge: `tools/validation/grip_probe.lua` (Messung, Ausgabe `baseline/S5-07-grip-probe.txt`, byte-gleich bei Wiederholung), `tests/grip_surfaces.lua` (Gate, in `lua_modules.py` CORE als 139. Modul). Alle Szenen ohne Zufall, 60 Hz, ebener Boden, Startkart; die Reglerszenen setzen die Multiplikatoren in derselben Reihenfolge wie `game/main/runtime.lua`. **Es wurde kein Spielcode geändert.**
+
+### 12.1 Inventar (belegt am Quelltext)
+
+**Was die Fahrphysik von der Oberfläche liest:** nur `env.surface(x,z,y)` = `"road"` oder `"offroad"` (`query.surface`; `controller.lua:37`, `:68`). Neben der Straße sinkt allein die **Höchstgeschwindigkeit** auf `off_road_multiplier` 0,62; Haftung und Lenkung bleiben die der Straße; Drift ist abseits der Straße nicht möglich. Die sieben Materialklassen von `game/core/track/material.lua` (asphalt, pit, route, metal, kerb, deck, ground) sind nur für Effekte und Ton und tragen **keinen Haftwert** (Kopf des Moduls: „READ-ONLY“; `tests/track_material.lua` nagelt jede Klasse an `query.surface`). Gras, Schotter und Sand gibt es in den Strecken nicht. **Es existieren keine weiteren Oberflächen** (und es wurden keine eingeführt).
+
+**Woher die Haftung kommt** (`runtime.lua:191-238`, Reihenfolge je Kart und Schritt, für Spieler und KI derselbe Code):
+
+| Schritt | Quelle | schreibt (Slot am Kart) |
+|---|---|---|
+| Boxengasse | `pit.step` → `kart.pit_pace` | `speed_scale` (Tempo der Gasse) |
+| Zonen | `core/track/zones.lua` `M.grip`, Daten `track.json` `grip_zones` (nur Frostfire Run: `ice_lake` Haftung 0,74, `ice_shelf` 0,70, `ice_glaze` 0,72, Lenkung 1,12) | `grip_scale`, `yaw_scale`, `charge_scale` |
+| Straßenzustand unter dem Kart | `core/weather/lines.lua` (Rennlinie gegen Rand, Abschnitte à 45 m, Dach, Eisflecken), Tabelle `core/weather/gameplay.lua` aus `foundation/weather.json` `grip` | `grip_scale`, `yaw_scale`, `slide_scale`, `exit_scale`, `exit_time_scale`, `brake_scale`, `traction_scale`, `drift_steer_scale`, `lat_limit`, `speed_scale` |
+| Pfützen | `core/weather/puddles.lua` | `grip/slide/brake_scale`, `yaw_scale`, `lat_limit`, `yaw_kick` (Aquaplaning) |
+| Reifensatz | `core/pit/tyres.lua`: `scale` (Verschleiß × Mischung × Schaden), `pace`, `damage_scales`; Daten `pitstop.json` `tyres`, `damage` | `grip_scale`, `speed_scale`, `traction_scale`, `tyre_brake`, `slide_scale`, `yaw_scale` |
+| Regler | `controller.lua`: `grip_scale` → seitliche Haftung, `lat_limit` → Obergrenze der Gierrate (Untersteuern), `speed_scale` → Höchstgeschwindigkeit, `brake_scale`/`tyre_brake` → Bremskraft, `traction_scale` → Beschleunigung | – |
+
+**Längs- und Seitenhaftung:** getrennt. Längs: `brake_scale` und `tyre_brake` (Bremse), `traction_scale` (Gas), `speed_scale` (Obergrenze). Seitlich: `grip_scale` (Rückführung der Querbewegung `exp(-grip dt)`), `slide_scale`/`exit_scale` (Drift), `yaw_scale` (Lenkwirkung), `lat_limit` (Querbeschleunigung der Oberfläche). Reifen und Straße wirken auf beide Richtungen mit **verschiedenen** Anteilen (Datentabelle `grip` in `weather.json` und `tyres` in `pitstop.json`).
+
+**Dokumentierte Unterschiede Spieler und KI:** (1) Die KI fährt mit dem Leistungs-Kart (`definitions.performance_kart`, Startkart) statt des gezeigten Karts; seit der Entscheidung vom 19.10.2026 sind alle Karts in der Fahrphysik ohnehin gleich (`tests/racers.lua`), der Schutz hält das fest. (2) Das Rücksetzen nach Festfahren ist für die KI immer aktiv, für den Spieler nur mit der Fahrhilfe `auto_recovery`. (3) Die KI erhält nach einem Rücksetzen eine Pause (`recover_reset_penalty`). Keiner dieser Unterschiede berührt Haftung oder Oberfläche.
+
+### 12.2 Grip-Matrix (Straßenzustand, `baseline/S5-07-grip-probe.txt` GP-01)
+
+| Straße | Haftung | Rutsch | Bremse | Traktion | Lenkung | Obergrenze | Querbeschl.-Grenze m/s² |
+|---|---|---|---|---|---|---|---|
+| trocken | 1,000 | 1,000 | 1,000 | 1,000 | 1,000 | 1,00 | keine |
+| feucht 0,25 | 0,974 | 0,973 | 0,977 | 0,992 | 0,994 | 1,00 | 33,1 |
+| nass 0,50 | 0,941 | 0,939 | 0,948 | 0,983 | 0,987 | 1,00 | 28,1 |
+| nass 0,85 | 0,889 | 0,885 | 0,901 | 0,967 | 0,975 | 1,00 | 25,2 |
+| Regen 1,0 + nass 1,0 | 0,845 | 0,839 | 0,862 | 0,954 | 0,966 | 1,00 | 24,0 |
+| Schnee lose 0,30 | 0,931 | 0,947 | 0,952 | 0,981 | 0,989 | 1,00 | 26,8 |
+| Schnee lose 0,75 | 0,811 | 0,854 | 0,869 | 0,949 | 0,971 | 1,00 | 23,0 |
+| Schnee fest 0,75 | 0,709 | 0,752 | 0,752 | 0,971 | 0,964 | 1,00 | 20,1 |
+| Matsch 0,75 / 0,65 | 0,847 | 0,876 | 0,869 | 0,781 | 0,949 | 0,93 | 24,0 |
+| Tiefschnee 1,0 | 0,740 | 0,800 | 0,820 | 0,930 | 0,960 | 1,00 | 21,0 |
+| Abseits der Straße | unverändert | – | unverändert | unverändert | unverändert | 0,62 | – |
+
+Reifensatz (`GP-01`, Haftungsmultiplikator nach Zustand 1,0 / 0,7 / 0,5 / 0,3 / 0,0): passende Mischung 1,000 / 1,000 / 0,900 / 0,780 / 0,540; falsche Mischung kostet bis `fit_loss` 0,22 (Trocken auf nass 0,885, Regen auf trocken 0,879, Frost auf trocken 0,912).
+
+**Haltende Kurve** (GP-02, Tempohaltung, letzte Sekunde von 4 s; Vollausschlag bei 24 m/s): trocken Radius 17,1 m, Querbeschleunigung 33,3 m/s², Schräglauf 3,4°; nass 0,85 23,0 m (+35 %), 24,8 m/s², 2,8°; fest verschneit 28,9 m (+69 %), 19,8 m/s², 2,8°; abgefahrener Satz (Zustand 0,0) auf nasser Straße Radius 16,3 m, 24,9 m/s², **7,0°** bei nur 20,1 m/s (die Obergrenze sinkt), neuer passender Satz 23,0 m, 2,8°, 23,9 m/s.
+
+### 12.3 Befund je Abnahmekriterium
+
+* **Grip folgt sichtbaren/freigegebenen Bedingungen:** erfüllt. Die Tabelle ist je Eingang geordnet (mehr Nässe oder Schnee gibt nie mehr Haftung oder Bremskraft) und stammt aus dem Straßenzustand unter dem Kart, nicht aus der Wetterbeschriftung; die Anzeige (Wortlaut, Pfützen, Reifenspuren) liest dieselben Zahlen (`lines.lua` Kopf). Weniger Haftung ist **spürbar** (Kreis +35 % nass, +69 % verschneit bei Vollausschlag) und bleibt **kontrollierbar** (Schräglauf unter 12°, `tests/grip_surfaces.lua` Abschnitt 5).
+* **Keine unmotivierten Sprünge in Fahrzuständen:** erfüllt für den **Zustand** des Karts. Jede Tabellengröße ist stetig (größter Schritt für 0,005 Eingang: Haftung 0,0014, Bremse 0,0010, Traktion 0,0032, Reifenhaftung 0,0040, Mischungspassung 0,0022; Querbeschleunigungsgrenze 0,20 m/s²); Rennlinie gegen Rand ist stetig (größter Schritt 0,0004 je 0,05 m). Ein **sofortiges** Umschalten der ganzen Tabelle unter einem fahrenden, lenkenden Kart (schlimmster Fall, Trocken auf fest verschneit) ändert die Geschwindigkeit um höchstens 0,08 m/s² und die Querbewegung um höchstens 2,5 m/s² je Sekunde (alle sieben Fälle der Probe GP-04), die Position springt nicht (Abweichung 0).
+* **Keine stillschweigende Sonderbehandlung für KI:** erfüllt. In einem nassen Rennen (Machine Reign, `wet_day`, Seed 731, zwölf Fahrer, ein menschlicher Eintrag fährt mit den Steuerwerten der KI) ist der Haftungsmultiplikator jedes Karts (Mensch und KI) in 3561 Stichproben (davon 300 des menschlichen Eintrags, 28 s Rennen) gleich dem Produkt aus Straßenhaftung und Reifen (außerhalb von Pfützen; 0 Abweichungen); der Quelltextblock zwischen Zonen und Reglerschritt fragt nicht nach dem Fahrer.
+* **Weniger Haftung verteilt sich auf Reifen und Straße, nicht auf die Querbeschleunigungsgrenze der Oberfläche:** Der Verschleiß senkt Haftung, Tempo und Traktion, nicht `lat_limit`; auf nasser Straße ist die Grenzquerbeschleunigung des abgefahrenen Satzes (24,9 m/s²) deshalb gleich der des neuen (24,8), nur das erreichte Tempo ist niedriger (20,1 gegen 23,9 m/s). So ist die Wirkung des Satzes gewollt eine Tempo- und Schräglaufwirkung. Keine Änderung.
+
+### 12.4 Einzige Auffälligkeit: Stufen am Rand eines Abschnitts (O-30)
+
+Der Straßenzustand ist je Abschnitt von 45 m gespeichert und wird **längs** nicht gemischt (`lines.lua` `section`; quer ist er gemischt). Wo benachbarte Abschnitte verschieden sind, steigt die Haftung einer Rennlinie in **einem** Schritt: Cathedral of Ash (Dach, 112 m): 0,117 (Regen), 0,039 (Abtrocknen); Frostfire Run (Eisflecken): 0,213 (Schnee), 0,296 (Abtrocknen); offene Strecken (Iron Chorus, Razorline Riot, Machine Reign): 0. Das sind gewollte Gefahrenstellen (Tunnel, Schattenfleck), die Stufe ist aber auf die 45-m-Abschnitte gerundet. Der **Fahrzustand** bleibt dabei stetig (Messung oben: der Fall „trocken auf fest verschneit“ ist eine Stufe von 0,29 und ändert die Querbewegung um 2,5 m/s²). Eine Längsmischung (lineare Interpolation zwischen den Abschnittsmitten) würde die Stufen zu 45-m-Rampen machen, die Eisflecken verbreitern und die Pfützenfüllung (liest den Abschnittswert) von der Haftung trennen und alle Wetterrennen der KI verschieben. **Nicht geändert, Entscheidung des Inhabers (O-30).**
+
+### 12.5 Anschlussfelder für die Reifen-, Boxen- und Wetterpakete (S5-14 bis S5-19 und später)
+
+`03-tire-and-pitstop-strategy.md` existiert im Repository nicht (die Sprint-Dokumente sind `01`, `02`, `07`, `09`, `11`); die Anschlussfelder stehen hier, die fachliche Beschreibung des Systems in `docs/pit-strategy.md`, `docs/pitstop.md` und `docs/weather.md`.
+
+1. **Eine neue Einwirkung auf die Haftung** gehört in genau eine der bestehenden Stellen: Tabellenwert (`weather.json` `grip`), Satzformel (`pitstop.json` `tyres`/`damage`) oder Zone (`grip_zones` in `track.json`). Kein Slot am Kart wird im Regler beschrieben; er liest nur.
+2. **Slots werden jeden Schritt neu gesetzt:** `zones.grip` setzt `grip_scale`, `yaw_scale`, `charge_scale` auf nil und neu; `weather_gameplay.apply` setzt bei trockener Straße die anderen Slots auf nil. Wer einen Slot im Rennschritt multipliziert (`(kart.x or 1)*f`, wie Boxentempo und Reifen), muss ihn **nach** dieser Löschung tun, sonst wächst er von Schritt zu Schritt. Ein neuer Slot muss vom Wetter oder von den Zonen gelöscht werden und im Regler `(k.slot or 1)` lesen (trocken bleibt unverändert, Test `tests/grip_surfaces.lua` Abschnitt 1).
+3. **Reifenzustand** `kart.tyres.condition` (1,0 bis 0,0), `compound` (`dry`/`wet`/`snow`), `damage`, `set`; Funktionen `tyres.scale`, `tyres.pace` (Tempo, Traktion, Bremse), `tyres.fit`, `tyres.road` (Wasser- und Schneeanteil der Straße). Die Mischung wird aus dem **Straßenzustand** beurteilt, nie aus dem Himmelsetikett.
+4. **Ereignisse** (Bus): `tyres_fitted`, `tyre_damage`, `pit_stop_done`; kein Ereignis für den Straßenwechsel (die Tabelle wird jeden Schritt gelesen). Telemetrie: CAP-Spalten `tyre_condition`, `tyre_compound`, `throttle`, `brake`, `steer` (07-telemetry.md).
+5. **Nicht vorhanden:** eine Reifentemperatur, ein Reifendruck, eine eigene Boxen-Haftung; ein neuer Wert dafür braucht einen eigenen Auftrag und die Prüfreihe oben.

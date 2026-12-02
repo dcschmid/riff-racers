@@ -113,6 +113,14 @@ Keiner dieser Punkte ist ein belegter Defekt; es sind uneindeutige oder fehlende
 | O-28 | Tastatur und D-Pad lenken digital (Vollausschlag im ersten Lesen) | nicht geändert (eine Rampe wäre eine neue Verzögerung); bei Bedarf eigener Auftrag mit Spieltest | `OPEN` (keine Aktion) |
 | O-29 | Photon-Latenz (Gerät bis Bild), echte Sticks, Pad-Hardware; Engine-Szenen mit dem Spieler und festen Stickprofilen, Pit-Eingang mit gehaltenem Stick in der Engine | `NOT MEASURED` / `NOT TESTED`; die neue CAP-Spalte `steer` erlaubt später die Kennlinie im Rennen | `NOT TESTED` |
 
+## 4f. Offene Punkte aus S5-07 (Belege in `02-driving-feel.md` §12)
+
+| Nr. | Punkt | Entscheidung / Stand | Status |
+|---|---|---|---|
+| O-30 | **Der Straßenzustand ändert sich am Rand eines 45-m-Abschnitts in einer Stufe** (`lines.lua` `section`, längs nicht gemischt): Haftungsstufe bis 0,117 am Dach von Cathedral of Ash, bis 0,296 an den Eisflecken von Frostfire Run, 0 auf den offenen Strecken. Der Fahrzustand bleibt stetig (Querbewegung höchstens 2,5 m/s² je Sekunde), die Stufen sind gewollte Gefahrenstellen | **Entscheidung des Inhabers (2026-12-02): vorerst belassen.** Offen bleibt nur der Sichtvergleich in der Engine (O-32): fallen die sichtbare Kante (Eisfleck, Dacheingang) und die Haftungskante zusammen (Abschnittsraster, bis etwa 22 m Versatz möglich; Frostfire Run bei 361 m)? Bei einem Versatz die Stufe auf die sichtbare Kante ausrichten, nicht weicher machen; eine kurze Rampe von etwa 5 m wäre die kleine Alternative | `DONE` (belassen; Sichtvergleich in O-32) |
+| O-31 | Abseits der Straße fällt die Obergrenze sofort auf 0,62 und das Kart wird mit der Bremskraft (26 m/s²) heruntergeführt: von 24 auf 15,5 m/s in 0,4 s | gewollte Strafe, stetig, nicht geändert; ein weicheres Auslaufen wäre ein eigener Auftrag mit Spieltest | `OPEN` (keine Aktion) |
+| O-32 | Native Engine-Fahrten im Regen und Schnee (Spieler und KI, Bullet-Boden) für Haftung, Pfützen und Zonen, **dazu der Sichtvergleich der Haftungskante mit der sichtbaren Kante** (Frostfire Run 361 m, Cathedral of Ash am Dach) | `NOT TESTED`: die Messung ist analytisch (Reglerszenen und Rennschritt im Lua-Ersatz); der Engine-Smoke ist trocken | `NOT TESTED` |
+
 ## 5. Nächste Schritte (nicht automatisch)
 
-Es ist nichts offen, was S5-07 blockiert; Entscheidungen sind keine offen (O-20 und O-26 sind erledigt); offen bleiben Prüfungen mit echter Hardware (O-24, O-29) und das volle Gate. Auf Auftrag des Inhabers startet **S5-07**. Dieses Paket startet kein weiteres Paket.
+Es ist nichts offen, was S5-08 blockiert; offen sind die Prüfungen mit echter Hardware (O-24, O-29), die Engine-Fahrten im Wetter mit dem Sichtvergleich der Abschnittsränder (O-32) und das volle Gate (Entscheidungen sind keine offen). Auf Auftrag des Inhabers startet **S5-08**. Dieses Paket startet kein weiteres Paket.

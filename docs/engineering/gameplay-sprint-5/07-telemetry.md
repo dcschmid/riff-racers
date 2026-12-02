@@ -251,3 +251,17 @@ Start-Commit `6a98dbe7`, Arbeitsbaum; Rohdaten `baseline/S5-06-*`. Seed 731 (Eng
 | T-81 | O-20: `./tools/validate --quick` | **PASS**, 266 s |
 | T-82 | O-20: `./tools/defold smoke`, `foundation-smoke --difficulties headliner --laps 1` (Seed 731, 12 Fahrer, 93,1 s), `pit-gamepad-probe`; `sha256sum -c protected-paths.sha256`, `game.project` | **PASS**; 0 Abweichungen, unverändert |
 
+
+## 16. S5-07: verwendete Test-IDs (Traktion, Reifen und Oberflächen)
+
+Start-Commit `e9b6cdb6`, Arbeitsbaum; Rohdaten `baseline/S5-07-grip-probe.txt`. Reglerszenen ohne Zufall (60 Hz); Rennprobe Machine Reign, Headliner, `wet_day` (Wetter-Seed 42), Rennseed 731, zwölf Fahrer, ein menschlicher Eintrag mit KI-Steuerwerten, 28 s.
+
+| ID | Gegenstand | Ergebnis |
+|---|---|---|
+| T-83 | `tools/validation/grip_probe.lua` (GP-01..GP-06): Grip-Matrix, haltende Kurve (Straße × Satz, mittlerer und voller Einschlag), Stetigkeit, sofortige Umschaltungen, Abschnittsränder der fünf Strecken, fehlende Daten | Ausgabe byte-gleich bei Wiederholung; Werte in `02-driving-feel.md` §12 |
+| T-84 | `tests/grip_surfaces.lua` (neu, 22 758 Assertions, Lua 5.4 und LuaJIT), in `lua_modules.py` CORE (139. Modul; `tests/test_validate_suite.py` angepasst); Gegenprobe: eine Stufe von 0,05 in der Nässehaftung lässt den Test rot werden | **PASS** |
+| T-85 | Menschlicher Eintrag und KI im nassen Rennen: Haftungsmultiplikator gleich Straßenhaftung × Reifen (3561 Stichproben, 300 des Menschen, außerhalb von Pfützen) | **PASS**, 0 Abweichungen |
+| T-86 | Straßenbänder der fünf Strecken nach 3 min Niederschlag und nach 3 min Abtrocknen: Schritt quer über den Rand der Rennlinie, Schritt längs | quer ≤ 0,0004; längs 0 (drei offene Strecken), 0,117 / 0,039 (Cathedral of Ash), 0,213 / 0,296 (Frostfire Run), Abschnittsränder, O-30 |
+| T-87 | `weather_gameplay`, `weather_hydro`, `tyre_damage`, `zones`, `surface_lines`, `weather_isolation`, `weather_dry_identity`, `pitstop`, `tyre_choice`, `weather_puddle_ai`, `weather_model`, `track_material` | alle **PASS** |
+| T-88 | `./tools/validate --quick` | **PASS**, 280 s |
+| T-89 | `sha256sum -c protected-paths.sha256`, `game.project` | **PASS**, 0 Abweichungen, unverändert; die 13 geschützten KI-Tests wurden nicht neu gestartet, weil kein Spielcode geändert wurde (ihr Code und die Fahrphysik sind byte-gleich zu `e9b6cdb6`) |
