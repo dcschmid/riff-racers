@@ -16,6 +16,7 @@ Stand: 2026-12-02. Dieses Register wächst mit den Paketen: pro Paket die Gate-M
 | S5-12 | `tyre_damage` | Reifenschäden | `tools/validation/damage_probe.lua` |
 | S5-13 | `wet_line` | Wetter und abtrocknende Ideallinie | `tools/validation/wet_line_probe.lua` |
 | S5-14 | `race_length` | Rennprofile und Boxenregeln | `tools/validation/race_length_probe.lua` |
+| S5-15 | `pit_lane` | Boxeneinfahrt, Stellplatz, Ausfahrt, Störfälle | `tools/validation/pit_lane_probe.lua` |
 
 ## 2. S5-14: die fünf Profiltests und die Boxenregeln (`tests/race_length.lua`, 330 Assertions, 10 s)
 
@@ -31,10 +32,27 @@ Dazu in jedem Profil auf allen fünf Strecken (25 echte Sitzungen): Rundenzahl `
 
 Ganze Rennen (Zielzeiten, Rundenzählung, Reihenfolge, Neustart, letzte Runde) laufen nicht im Gate, sondern in der Probe (rund 15 min parallel, Rohdaten `baseline/S5-14-race-length-probe.txt`): 23 Feldrennen, alle zählen genau die Runden des Profils, die Zielzeit ist die Summe der Rundenzeiten, die Reihenfolge folgt den Zeiten, ein Neustart ergibt dasselbe Rennen.
 
-## 3. Befehle
+## 3. S5-15: die Zustandsmaschine der Gasse (`tests/pit_lane.lua`, 69 Assertions, rund 30 s)
+
+Synthetische Gasse (240 m, zwei Bays) und echter Manager; ein Takt je Tick, das Kart fährt mit dem Tempo, das die Gasse schreibt, und steht, solange das Bay es hält.
+
+| Test | Was er festhält |
+|---|---|
+| PL-T1 | Eine Anfrage geht die Leiter genau einmal und in Reihenfolge (`REQUESTED > ENTRY > SPEED_LIMITED > APPROACH > STOPPED > SERVICING > RELEASE > EXIT > MERGE > RACING`), ein Satz je Besuch, vollständiger Eintrag, kein offener Eintrag, kein Bay, Steuerung frei |
+| PL-T2 | Zwei Fahrer gleichzeitig: zwei Bays, ein Halter je Bay, `busy` stimmt mit den Karts, nur Vorwärtszustände, jeder Zustand endet innerhalb seiner Grenze, ein Satz je Fahrer |
+| PL-T3 | Drei Fahrer, zwei Bays: der Dritte wartet, alle fahren wieder, höchstens ein Satz je Fahrer, kein Bay bleibt belegt |
+| PL-T4 | Verlust der Gasse in Einfahrt, Anfahrt, Service und Ausfahrt: `RACING` nach der Haltezeit, Bay und Steuerung frei, Eintrag geschlossen (`lane_lost_at`, `aborted` genau ohne Satz, nie `merged_at`), kein zweiter Satz, der nächste Besuch ist ein neuer vollständiger Eintrag mit einem Satz |
+| PL-T5 | Ein Kart auf der Gasse ohne Anfrage bleibt `RACING`, schreibt keine Pace, öffnet keinen Eintrag |
+| PL-T6 | 201 Tastendrücke: ungerade bleibt anhängig, gerade nimmt zurück; eine Anfrage fern der Gasse verfällt nach der Haltezeit ohne Eintrag und Bay |
+| PL-T7 | Sofort wieder bitten nach dem Merge: neuer Besuch mit eigenem Eintrag und einem weiteren Satz |
+
+Auf den fünf echten Gassen mit zwölf Fahrern läuft die Probe (Rohdaten `baseline/S5-15-pit-lane-probe.txt`, Befehle in `03-tire-and-pitstop-strategy.md` §11.8). Mutation: ohne die drei Zeilen des Fixes in `manager.lua` ist PL-T4 rot (Eintrag bleibt offen).
+
+## 4. Befehle
 
 ```text
-python3 tools/validation/run_lua.py tests/race_length.lua
+python3 tools/validation/run_lua.py tests/pit_lane.lua
 ./tools/validate --quick                      # enthält alle Gates der Tabelle in Abschnitt 1
-tools/validation/race_length_probe.sh OUT 12  # die Feldrennen der Probe, parallel
+tools/validation/race_length_probe.sh OUT 12  # die Feldrennen der Probe S5-14, parallel
+python3 tools/validation/run_lua.py tools/validation/pit_lane_probe.lua stress iron_chorus 731   # S5-15, Probe
 ```

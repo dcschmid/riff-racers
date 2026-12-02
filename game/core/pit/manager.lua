@@ -201,6 +201,9 @@ function M.step(session,id,kart,dt)
     -- The lane lost this racer (a recovery onto the racing line): it races again.
     if p.off>P.hold_time and p.state~="RACING" then
         leave(session,p,id)
+        -- The visit ends here and its record is closed with it (S5-15): a visit the lane lost before the service is a visit, not a stop (aborted, as at the merge);
+        -- one lost after the service keeps its fitted set but never merged. Without this the entry stayed open for the whole race and counted as a served stop.
+        if p.log then p.log.lane_lost_at=session.clock.time;p.log.aborted=not p.fitted or nil;p.log=nil end
         p.state="RACING";p.bay,p.wait,p.approach=0,0,0;p.duration,p.service,p.fitted=nil,nil,nil
         -- An AI that was handed the pit route on its approach and never reached the lane (the request timed out in traffic) races again: it must not go on
         -- along the lane's route at racing speed without the machine (Frostfire Run, Encore, seed 606: a kart drove the lane's entry at 18 m/s).

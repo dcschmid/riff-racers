@@ -392,3 +392,19 @@ Start-Commit `7e524824`, Arbeitsbaum; Rohdaten `baseline/S5-14-race-length-probe
 | T-160 | RL-05 Sonderfälle: Handstopp Mitte, Anfang und Ende der letzten Runde, Rennende, Neustart | alle drei bedient, 3 Runden gezählt, Zeiten gleich Summe, Phase endet mit dem letzten Fahrer, Neustart IDENTISCH |
 | T-161 | `tests/race_length.lua` (neu, 330 Assertions, 145. Modul in `lua_modules.py`; mit Pflichttrigger-Mutation und mit geänderter Rundenzahl rot) | **PASS** |
 
+## 25. S5-15: verwendete Test-IDs (Boxeneinfahrt, Stellplatz und Ausfahrt)
+
+Start-Commit `655e21c9`, Arbeitsbaum; Rohdaten `baseline/S5-15-pit-lane-probe.txt` (nach dem Fix) und `baseline/S5-15-pit-lane-probe-before.txt` (Störfälle vor dem Fix). Echte Sitzung, echte Gassen der fünf Strecken, zwölf KI-Fahrer, Lua 5.5, kein Engine-Lauf, kein Mensch. Rennsaaten 731 (und 977 auf Iron Chorus und Razorline), Wettersaat 11 `stable_clear`, Warm-Up, drei Runden.
+
+| ID | Gegenstand | Ergebnis |
+|---|---|---|
+| T-162 | PL-01 die fünf Gassen: Länge, Bays, Zone, Merge, Gassentempo | 276 / 352 / 372 / 314 / 309 m; 10 / 6 / 6 / 12 / 12 Bays; Gassentempo überall 19,0 m/s |
+| T-163 | PL-02 zwölf Fahrer wollen in Runde 1 zugleich (7 Rennen auf 5 Strecken) | 0 Verletzungen von V1..V6; ein Satz je bedientem Besuch; 0 doppelt gehaltene Bays; Rundenzählung und Zielzeit exakt; längste Zustände genau an den Grenzen der Daten (APPROACH 25,0, WAITING und REQUESTED 6,0) |
+| T-164 | PL-02 Warteschlange (Razorline, Cathedral, 6 Bays) | 2 bis 4 Besuche je Rennen unbedient entlassen, niemand hängt; Anfahrt in den Spitzen 15 bis 25 s (O-65) |
+| T-165 | PL-03/04 Verlust der Gasse in Anfahrt, Service, Ausfahrt (5 Strecken) | immer `RACING` nach 6,0 s, Bay frei; Eintrag vor dem Fix offen (3 von 3), nach dem Fix geschlossen (3 von 3, `lane_lost_at`, `aborted` genau ohne Satz) |
+| T-166 | PL-04 201 Tastendrücke, Kontakt ohne Anfrage, sofort wieder bitten (5 Strecken) | Anfrage verfällt nach 6,0 s ohne Eintrag; Kontakt macht nichts (0 Besuche, keine Pace); zweiter Besuch hat eigenen Eintrag und genau einen Satz |
+| T-167 | PL-02 Position und Zeit durch die Gasse (12 Läufe) | 0 Schritte rückwärts nach dem Merge; Plätze folgen den Zielzeiten; Tempo nach dem Merge 0,55 bis 0,63 des Feldes, nach 8 s 0,8 bis 1,0; KI folgt der Gassenroute noch 2,6 bis 9,0 s (O-61) |
+| T-168 | PL-05 Einfahrt mit 33 und 22 m/s (Iron Chorus, Razorline) | 33 m/s: 23 m/s nach 10 m, 16,5 m/s nach 20 m; danach 0,8 des Limits; 22 m/s: 18,9 m/s nach 10 m |
+| T-169 | `tests/pit_lane.lua` (neu, 69 Assertions, 146. Modul in `lua_modules.py`; ohne den Fix in Abschnitt 4 rot) | **PASS** |
+| T-170 | Nachbarn `pitstop` 174, `pit_bay_route` 7763, `*_pit` je 77/78, `tactics_highlights` 31, `strategy` 33 | alle PASS |
+

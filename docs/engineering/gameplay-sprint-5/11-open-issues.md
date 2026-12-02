@@ -190,6 +190,18 @@ S5-14 hat keinen Spielcode geändert: die fünf Profile (3 / 5 / 7 / 9 / 11 Rund
 | O-59 | Machine Reign, Encore, Saat 732: 11 von 12 Fahrern stoppen innerhalb der Runden 3 bis 5 (7 `UNDERCUT`, 4 `DAMAGE`, Satz beim Stopp 0,00 bis 0,48). Jeder Stopp hat einen benannten Grund, aber der Unterschneiden-Ablauf (einer stoppt, der Hintermann zieht nach) bündelt die Stopps stark | Beobachtung, kein Befund gegen die Abnahme (kein Zwang, nachvollziehbarer Grund); die Eichung der Strategie gehört in Sprint 8 (siehe O-45), die Verteilung der Stopps auf der Strecke in S5-27 | `OPEN` (Beobachtung, an Sprint 8) |
 | O-60 | Der Stopp in der Engine mit Service und der Weg über die Taste eines Menschen (selbst einbiegen, dritte Runde, nahe der Ziellinie) sind nicht gemessen; die Probe bildet die Handanfrage über das Anfrage-Flag der KI nach. Frostfire Run (Schnee) ist nicht in der Matrix | Siehe O-12/O-15 | `NOT TESTED` |
 
+## 4n. Offene Punkte aus S5-15 (Belege in `03-tire-and-pitstop-strategy.md` §11)
+
+S5-15 hat die Zustandsmaschine der Gasse mit zwölf Fahrern auf den fünf echten Gassen und mit Störfällen gemessen: kein Hängen, kein doppelter Service, kein doppelt gehaltenes Bay. Ein echter Fehler (der Eintrag eines von der Gasse verlorenen Besuchs blieb offen) ist behoben (S5-15-1, drei Zeilen in `manager.lua`). Was bleibt:
+
+| Nr. | Punkt | Entscheidung / Stand | Status |
+|---|---|---|---|
+| O-61 | Nach dem Merge folgt die KI der Route der Gasse noch 2,6 bis 9,0 s und fährt 4 bis 8 s lang mit 0,55 bis 0,9 des Feldtempos | Die Routen der KI sind geschützt (Auftrag S5-15: keine Änderung der allgemeinen KI-Routenalgorithmen); an Sprint 6 (Gassen- und Streckeninfrastruktur) übergeben | `OPEN` |
+| O-62 | Verliert die Gasse einen Fahrer im `SERVICING`, läuft der Service auf seiner Uhr weiter und wechselt den Satz, auch wenn das Kart nicht mehr am Bay steht | Nicht geändert: selten (Wiederherstellung während des Service), begrenzt auf `hold_time` 6 s, kein Hängen; die Entscheidung (Satz erst bei Anwesenheit?) ist eine Spielregel | `OPEN` (Inhaber) |
+| O-63 | Bei einem bedienten, aber verlorenen Besuch zählt die KI den Stopp nicht (`ai.pit_lap/pit_done` nur beim Merge) | Nicht geändert: die KI hat einen frischen Satz und bittet nicht; `strategy.lua` liest `pit_lap` nur für den Mindestabstand von zwei Runden | `OPEN` (gering) |
+| O-64 | Der menschliche Handstopp in der Engine (Bullet-Kart, Taste, Gamepad, `./tools/defold pit-probe`) und der Stopp mit Service in der echten Engine sind in diesem Paket nicht gemessen (Engine-`pit-probe` Iron Chorus und Smoke laufen PASS, sie fahren die Gasse, nicht die Maschine mit Service) | Siehe O-12/O-15/O-60 | `NOT TESTED` |
+| O-65 | Anfahrt in den Spitzen 15 bis 25 s (6-Bay-Gassen: `approach_timeout` erreicht), obwohl der Weg 3 bis 17 s braucht; Wartezeit hinter Vordermännern auf dem Bay-Pfad nicht weiter zerlegt, Kontakte zwischen Karts im Bay-Pfad der Engine nicht gemessen | An Sprint 6 (Gassenkonflikte) übergeben | `OPEN` |
+
 ## 5. Nächste Schritte (nicht automatisch)
 
-Es ist nichts offen, was S5-15 blockiert; Entscheidungen sind keine offen (O-45 vom Inhaber bis Sprint 8 belassen); offen sind der Engine-Befund O-41 (an Sprint 6) und die Prüfungen mit echter Pad-Hardware (O-24, O-29, O-37) und das volle Gate nach den neuen Tests (zuletzt grün auf `9d392d0b`). Auf Auftrag des Inhabers startet **S5-15**. Dieses Paket startet kein weiteres Paket.
+Es ist nichts offen, was S5-16 blockiert; Entscheidungen sind keine offen (O-45 vom Inhaber bis Sprint 8 belassen, O-62 ist eine Spielregel für den Inhaber, blockiert aber nichts); offen sind der Engine-Befund O-41 (an Sprint 6), die Gassenfragen O-61 und O-65 (an Sprint 6) und die Prüfungen mit echter Pad-Hardware (O-24, O-29, O-37) und der Engine-Handstopp (O-64). Auf Auftrag des Inhabers startet **S5-16**. Dieses Paket startet kein weiteres Paket.

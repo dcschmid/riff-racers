@@ -313,3 +313,93 @@ python3 tools/validation/run_lua.py tools/validation/race_length_probe.lua matri
 python3 tools/validation/run_lua.py tools/validation/race_length_probe.lua race encore iron_chorus 742 11 stable_clear [nostop]   # ein Feldrennen (rund 8 min)
 tools/validation/race_length_probe.sh /tmp/rl.txt 12                                        # alle Szenen parallel (rund 15 min auf 24 Kernen)
 ```
+
+## 11. Boxeneinfahrt, Stellplatz und Ausfahrt (S5-15): die Zustandsmaschine, zwölf Fahrer auf den fünf Gassen, Störfälle
+
+Quellen: `game/core/pit/manager.lua` (die Maschine, 11 Zustände `M.STATES`), `game/core/track/pitlane.lua` (Geometrie: `locate`, `contains`, `progress`, `recovery`), `game/core/ai/pit.lua` und `strategy.lua` (die KI bittet nur über das Flag `ai.pit`), `game/main/runtime.lua` (Pace und Steuerung: `kart.pit_pace`, `kart.pit_halt`), Daten `pitstop.json` `pitstop`. Probe `tools/validation/pit_lane_probe.lua` (Modi `layout`, `stress`, `disturb`, `entry`), Gate `tests/pit_lane.lua` (69 Assertions, 146. Modul). Rohdaten `baseline/S5-15-pit-lane-probe.txt` (nach dem Fix) und `baseline/S5-15-pit-lane-probe-before.txt` (Störfälle vor dem Fix). Echte Sitzung (`runtime.new`, echte Gasse jeder Strecke, zwölf KI-Fahrer, analytischer Boden des Rundentreibers, 60 Hz, Lua 5.5), **kein Engine-Lauf**, kein menschlicher Fahrer.
+
+### 11.1 Die Zustandsmaschine aus dem Code
+
+Eine Maschine für Menschen und KI (`manager.step` je Kart und Tick). Der Zustand lebt in `kart.pit.state`; `RACING` ist der Ruhezustand außerhalb der Gasse.
+
+| Zustand | Betreten durch | Verlassen durch | Grenze | Pace / Steuerung |
+|---|---|---|---|---|
+| `RACING` | Start; Merge; Verlust der Gasse; Abbruch der Anfrage | `M.request` (Taste oder KI) | keine | die Gasse regiert nicht (`pace` nil) |
+| `PIT_REQUESTED` | `request` aus `RACING` (KI nur innerhalb `request_distance` 150 m vor der Einfahrt) | Kart steht im Polygon der Gasse (`on`) → `PIT_ENTRY`; zweiter Druck → `RACING`; sonst `RACING` nach `hold_time` | 6 s ohne Gasse | keine Pace; Eintrag im Protokoll erst beim Betreten |
+| `PIT_ENTRY` | Kart im Gassenpolygon (`open_log`) | `s ≥ speed_start` | 2,2 bis 2,6 s gemessen | Pace = `cap` der Gasse (19 m/s) |
+| `PIT_SPEED_LIMITED` | Zone beginnt | Buchung gelingt → `APPROACH`, sonst → `WAITING` (selber Tick) | 0 s | Pace = `cap` |
+| `PIT_APPROACH` | Bucht ein freies Bay (`busy[bay]=id`) | nahe dem Bay (< `stop_radius` 2,5 m voraus, Abstand < 1,2 m, Tempo < `stop_speed` 0,8) → `STOPPED`; vorbeigefahren (`stop − s < −1`) oder `approach_timeout` → `RELEASE` | 25 s | Pace = min(cap, Abstand·2) |
+| `PIT_WAITING` | kein freies Bay | Bay frei → `APPROACH`; Warteschlange rückt nicht → `RELEASE` nach `hold_time` (6 s), rückt sie → nach `queue_wait_max` (20 s) | 6 bis 20 s | Pace = min(cap, (Warteplatz − s)·2) |
+| `PIT_STOPPED` | am Bay | sofort → `SERVICING` (Dauer aus `random.choice(seed,"service:"id":"lap)` im Fenster 2 bis 4 s) | 0 s | `kart.pit_halt` (Steuerung leer) |
+| `PIT_SERVICING` | Dauer gesetzt | Fertigstellung bei 0,74 der Dauer (`service`: `tyres.reset` und Ereignis `tyres_fitted`, einmal je Besuch durch `p.fitted`); danach `RELEASE`, wenn `release_clear` (Platz hinter 12 m/vor 6 m) oder `release_hold_max` (3 s) | 4,1 bis 7,3 s (Höchstwert nach den Daten 4 + 0,5 + 3 = 7,5) | `kart.pit_halt` |
+| `PIT_RELEASE` | Freigabe | 1,5 s Anlauf; `leave` gibt das Bay frei | 1,5 s | Pace steigt |
+| `PIT_EXIT` | nach der Freigabe | `s ≥ merge − 2` | bis 19,5 s (Gassenlänge durch 19 m/s) | Pace = `cap` |
+| `PIT_MERGE` | vor dem Merge-Marker | `s > merge`: Eintrag vollendet (`merged_at`, `pit_stop_done`, `rejoin.learn`), `ai.pit_lap/pit_done`; ohne Satz `aborted` und `ai.retry_at` (12 s) | 0,1 bis 0,2 s | Pace = `cap` |
+
+Verlust der Gasse (Wiederherstellung auf die Rennlinie, Kart außerhalb des Polygons länger als `hold_time` 6 s in einem Zustand ungleich `RACING`): `leave` (Bay frei), Zustand `RACING`, Bay, Warten und Anfahrt auf 0, Dauer/Service/Satz gelöscht, `ai.route` vom Typ `pit` verworfen. Neu seit S5-15: der Protokolleintrag des Besuchs wird dabei geschlossen (§11.5).
+
+Die Geometrie der Gassen (`PL-01`): Iron Chorus 276 m, 10 Bays (s 105 bis 195, Abstand 10 m); Razorline Riot 352 m, 6 Bays (220 bis 270); Cathedral of Ash 372 m, 6 Bays (239 bis 289); Machine Reign 314 m, 12 Bays (99 bis 209); Frostfire Run 309 m, 12 Bays (98 bis 208). Einfahrt `s = 0`, Zone ab 35 bis 41 m, Merge bei 208 bis 354 m; das Gassentempo ist überall 19,0 m/s.
+
+### 11.2 Zwölf Fahrer wollen in Runde 1 zugleich in die Gasse (PL-02, 5 Strecken, Saat 731; Iron Chorus und Razorline auch 977)
+
+Die Probe hält bei jedem Fahrer das Anfrage-Flag der KI, bis sein erster Besuch endet (`ai.pit`, Grund `STRESS`), so erreicht das ganze Feld die Gasse im selben Umlauf. Auf jedem Tick und bei jedem Kart werden sieben Bedingungen geprüft (V1 bis V6 im Kopf der Probe: nur Vorwärtszustände, ein Besitzer je Bay und `busy` stimmt mit den Karts, Halt am eigenen Bay (höchstens 0,38 m daneben), ein Satz je Besuch, begrenzte Zustandsdauer, Gassentempo, kein rückwärts laufender Fortschritt).
+
+| Strecke (Bays) | Besuche | bedient | ohne Bedienung | Bays von | längste Zustände (s): REQ / APPROACH / WAITING / SERVICING / EXIT / Besuch | Verletzungen |
+|---|---|---|---|---|---|---|
+| Iron Chorus (10), 731 | 17 | 8 | 0 | 8 Fahrern | 6,0 / 20,1 / – / 5,4 / 7,3 / 38,6 | 0 |
+| Iron Chorus (10), 977 | 16 | 7 | 1 | 7 | 6,0 / 25,0 / – / 4,9 / 8,4 / 43,7 | 0 |
+| Razorline Riot (6), 731 | 14 | 7 | 4 | 7 | 6,0 / 25,0 / 6,0 / 6,9 / 18,1 / 44,7 | 0 |
+| Razorline Riot (6), 977 | 13 | 7 | 4 | 7 | 6,0 / 25,0 / 6,0 / 5,7 / 18,1 / 45,6 | 0 |
+| Cathedral of Ash (6), 731 | 15 | 7 | 2 | 7 | 6,0 / 25,0 / 6,0 / 5,7 / 19,5 / 48,5 | 0 |
+| Machine Reign (12), 731 | 19 | 8 | 0 | 8 | 6,0 / 15,4 / – / 4,1 / 10,1 / 35,8 | 0 |
+| Frostfire Run (12), 731 | 13 | 10 | 0 | 10 | 6,0 / 22,8 / – / 6,2 / 11,9 / 41,7 | 0 |
+
+„Besuche“ zählt jede Anfrage mit Übergang aus `RACING` (auch die, die nach 6 s ohne Gasse zurückfielen und neu gestellt wurden, weil die Probe das Flag hält); „bedient“ = ein Satz aufgezogen. In allen 7 Rennen: **genau ein Satz je bedientem Besuch** (`tyres_fitted` gleich bediente Einträge), kein Bay mit zwei Haltern, kein Besitzer in `busy`, der nicht in der Gasse ist, Rundenzählung exakt (alle zwölf zählen drei Runden), Zielzeit gleich Summe der Rundenzeiten (größter Fehler 0,000000 s), Reihenfolge folgt den Zielzeiten. Auf den Strecken mit 6 Bays (Razorline, Cathedral) reicht die Warteschlange nicht für alle: 2 bis 4 Besuche je Rennen verlassen die Gasse unbedient (`WAITING→RELEASE` oder `APPROACH→RELEASE`, Eintrag `aborted`, `ai.retry_at` 12 s) und niemand bleibt hängen: der längste Zustand ist jeweils genau die Grenze der Daten (`approach_timeout` 25,0 s, `hold_time` 6,0 s). Die Besuchsdauer von Einfahrt bis Merge liegt bei 36 bis 49 s. Auffällig: die Anfahrt dauert in den Spitzen 15 bis 25 s, obwohl der Weg vom Beginn der Zone bis zum Bay bei 19 m/s 3 bis 17 s braucht; die Zeit steckt im Warten hinter den Vordermännern auf dem Bay-Pfad und ist nicht weiter zerlegt (O-65).
+
+**Einfahrt mit Rennstempo.** Die KI erreicht die Einfahrt mit 18,5 bis 19,0 m/s (Median; Ausreißer bis 23,9) und ist 2,0 bis 2,6 s nach dem Eintritt auf dem Gassentempo. Ein Kart, das mit 33 m/s an der Mündung steht und anfragt (PL-05, Iron Chorus und Razorline): 32,5 → 23,3 m/s nach 10 m, 16,5 m/s nach 20 m und 0,9 s; danach 15 bis 16,5 m/s (0,8 des Limits) bis zum Bay; mit 22 m/s: 18,9 m/s nach 10 m. Die Gasse nimmt das Tempo also hart (im Mittel rund 18 m/s²) und etwas unter das Limit; ein Eingriff des Spielers ist dabei nicht vorgesehen (`pit_pace` über `speed_scale`).
+
+### 11.3 Störfälle (PL-03, PL-04; Iron Chorus, Razorline, Machine Reign, Frostfire, Cathedral; Saat 731, drei Runden, Fahrer 2 bis 7 mit je einer Rolle)
+
+| Fall | Ergebnis (alle fünf Strecken gleich) |
+|---|---|
+| Verlust der Gasse in `PIT_APPROACH` (Teleport auf die Gegenseite der Strecke) | Zustand `RACING` nach genau 6,0 s (`hold_time`), Bay frei, `ai.route` fällt; Eintrag **nach dem Fix geschlossen**: `aborted = true`, `lane_lost_at` gesetzt (vorher offen: weder aborted noch merged) |
+| Verlust in `PIT_SERVICING` | `RACING` nach 6,0 s, Bay frei; der Service läuft auf seiner Uhr weiter, während die Gasse die Zeit abwartet: Satz aufgezogen, Eintrag `lane_lost_at`, nicht `aborted`, nie `merged_at` |
+| Verlust in `PIT_EXIT` | `RACING` nach 6,0 s; Satz war gewechselt: Eintrag `lane_lost_at`, nicht `aborted` |
+| 201 Tastendrücke weit von der Gasse | Zustand `PIT_REQUESTED` (ungerade Zahl), nach 6,0 s `RACING`, kein Protokoll, kein Bay |
+| Kontakt ohne Anfrage (Kart mitten auf der Gasse mit 20 m/s) | bleibt 25 s `RACING`, keine Pace, kein Eintrag, kein Bay (0 Besuche) |
+| Sofort wieder bitten, kaum dass der Merge geschafft ist | neuer Besuch mit eigenem Eintrag und genau einem weiteren Satz (Iron Chorus: 2 Stopps fertig, 2 Sätze; Machine Reign und Cathedral: der zweite Besuch kommt im Rennen nicht mehr an die Gasse oder endet mit dem Rennende) |
+| Rennende in der Gasse (Machine Reign, Fahrer 6) | der Fahrer überquert die Linie im Zustand `PIT_EXIT` (die Gasse zählt wie die Rennlinie), Rennen beendet, Satz gewechselt, Eintrag bleibt offen: gewollt, das Rennen ist aus |
+
+Keine der 30 Störfall-Szenen (5 Strecken × 6 Rollen) hängt, kein Bay bleibt belegt (`busy` leer am Ende), keine Verletzung der Bedingungen V1 bis V6. Die Verletzung V3 („Kart steht nicht an seinem Bay“) in den ersten Läufen war der eingebrachte Fehler selbst (das Kart stand 6 s weit weg im Zustand `SERVICING`) und wurde in der Probe für den Fehlerfahrer ausgenommen.
+
+### 11.4 Position und Zeit durch die Gasse
+
+* Die Rundenzählung stimmt in allen 12 Läufen (jede der drei Runden von jedem Fahrer gezählt, auch bei Besuchen); die Zielzeit ist die Summe der Rundenzeiten auf die Mikrosekunde; die Plätze im Ziel folgen den Zielzeiten.
+* Fortschritt: **0** Schritte rückwärts in der Gasse außer Rundungsrauschen unter 0,001 Gate (0 bis 91 Ticks je Lauf, größter Schritt 0,001 Gate); in den 20 s nach dem Merge 0; auf der Strecke wenige Sprünge um 1,000 Gate (der Übergang der Runde an der Ziellinie, gleich ohne jeden Besuch: Referenz `PL-02c` zählt dort 6 bis 9 Sprünge).
+* Platzwechsel je 1000 Ticks: in der Gasse 2,6 bis 6,3 (stoppende Fahrer fallen zurück), in den 20 s nach dem Merge 0,0 bis 0,2, auf der Strecke 1,1 bis 1,7 (Referenzrennen ohne einen Besuch: 1,2 bis 1,9).
+* **Nach dem Merge**: die Steuerung ist frei (`pit_halt` bei 0 von 8 bis 11 abgetasteten Fahrern je Lauf nach 8 s), `pit_pace` nicht mehr geschrieben, Bay frei. Das Tempo kommt aber langsam zurück: gegen den Median der übrigen Fahrer 0,55 bis 0,63 beim Merge, 0,6 bis 0,9 nach 2 bis 4 s, 0,8 bis 1,0 nach 8 s und 0,8 bis 1,1 nach 12 s; die KI folgt der Route der Gasse noch 2,6 bis 9,0 s nach dem Merge (Iron Chorus 5,6 s, Razorline 3,1 s, Cathedral 4,9 s, Machine Reign 8,1 s, Frostfire 8,3 s) und löst sich dann (O-61).
+
+### 11.5 Befund und Behebung
+
+**S5-15-1 (behoben): der Eintrag eines Besuchs, den die Gasse verlor, blieb offen.** Wenn ein Kart die Gasse verlor (Wiederherstellung auf die Rennlinie, mehr als 6 s außerhalb des Polygons in einem Zustand ungleich `RACING`), setzte der Reset in `manager.step` Zustand, Bay und Service zurück, ließ aber `p.log` stehen: der Protokolleintrag in `session.pit_log` blieb weder `aborted` noch `merged_at`, ohne das Ereignis `pit_stop_done` und ohne Vermerk. Wirkung: der verlorene Besuch zählte in allen Auswertungen mit `not e.aborted` als bedienter Stopp (`tests/strategy_races.lua`, Probe), die Zahl der Einträge (`#session.pit_log`, Stempel in `strategy.lua`) und das Protokoll des Rennens stimmten nicht mit dem überein, was geschah. Vor dem Fix in den Störfall-Läufen: 3 von 3 verlorenen Besuchen offen (Iron Chorus und Razorline, `PL-04`: `aborted=nil fitted=false merged=false` bei einem Besuch ohne jeden Satz). Fix (`game/core/pit/manager.lua`, drei Zeilen und ein Kommentar im Reset): der Eintrag bekommt `lane_lost_at`, `aborted = true` genau dann, wenn kein Satz aufgezogen wurde, und `p.log` wird freigegeben. Nach dem Fix: 0 offene Einträge bei Verlusten, 3 von 3 geschlossen auf allen fünf Strecken; ein bedienter, aber nicht gemergter Eintrag bleibt als bedient (Satz gewechselt) sichtbar. Der Gate `tests/pit_lane.lua` Abschnitt 4 zeigt es je Zustand (Einfahrt, Anfahrt, Service, Ausfahrt): ohne den Fix rot.
+
+**Nicht geändert** (Bewertung, kein Fehler im Sinn des Auftrags): (a) der Service läuft bei einem Verlust im `SERVICING` auf seiner Uhr weiter und wechselt den Satz auch dann, wenn das Kart nicht mehr am Bay steht (O-62); (b) bei einem bedienten, aber verlorenen Besuch zählt die KI den Stopp nicht (`ai.pit_lap/pit_done` nur beim Merge; die KI hat dann einen frischen Satz und bittet nicht, `strategy.lua` liest `pit_lap` nur für den Mindestabstand, O-63); (c) die Rückkehr der KI ins Rennen nach dem Merge geschieht über die Route der Gasse und braucht 3 bis 9 s (O-61, Sprint 6).
+
+### 11.6 Übergabe an Sprint 6 und Sprint 8
+
+* **Sprint 6 (Strecken- und Gasseninfrastruktur, kein Eingriff hier)**: der Abschnitt zwischen Merge-Marker und Rückkehr zur Rennlinie (die KI folgt der Gassenroute 3 bis 9 s und fährt dabei 0,55 bis 0,9 des Feldtempos); Konflikte in der Gasse zwischen zwei Karts auf gleicher Höhe (die Maschine kennt keine: jedes Kart bucht sein Bay und die Warteschlange hält 7 m Abstand; gemessen 0 Verletzungen der Bedingungen, aber die Anfahrt von 15 bis 25 s in den Spitzen zeigt Wartezeit hinter Vordermännern, O-65; ob Karts in der Engine einander im Bay-Pfad berühren, ist nicht gemessen); Frostfire Run mit Schnee in der Matrix; Engine-Befund O-41 (Sprint 5, Pfad der Gasse).
+* **Sprint 8 (Boxen-Ausbau)**: Bays mit mehr als einem Wagen je Mannschaft, Doppelstopps, Strafen in der Gasse, ein Fahrer, der seinen Stopp in der Gasse selbst abbricht (die Taste wirkt nur vor der Einfahrt oder zum Wählen der nächsten Gruppe); der menschliche Stopp mit Bullet-Fahrzeug in der echten Engine (O-60/O-64).
+
+### 11.7 Grenzen der Aussagen
+
+Reine Lua-Simulation mit analytischem Boden: das Fahrverhalten im Pulk (Bullet, Kontakte zwischen Karts) fehlt, die Zahlen sind Größenordnungen eines Pulks, der sich der Gasse mit Rennstempo nähert. In der Engine gelaufen sind nur `./tools/defold build`, `smoke` (PASS: fünf Fahrer, drei gültige Runden) und `./tools/defold pit-probe --track iron_chorus` (PASS, 11 Szenarien: Geometrie der Gasse mit Bullet, Konvoi von vier Karts kommt ohne Kontakt an (`arrived=4/4 contacts=0`), Wiederherstellung, Rückwärts- und Abkürzungsversuche; die Gasse kostet 8,11 s gegen die Rennlinie, erwartet 3 bis 14 s). Diese Probe fährt die Gasse, nicht die Zustandsmaschine mit Service. Ein Mensch am Steuer, der Handstopp in der Engine, der Stopp mit Service in der Engine und der Gamepad-Pfad sind **nicht** gemessen (`NOT TESTED`, O-64). Ein Rennen je Strecke und Saat (731, auf Iron Chorus und Razorline auch 977): keine Konfidenzaussage; die Bedingungen V1 bis V6 gelten für diese Läufe, nicht als Beweis für jede Lage.
+
+### 11.8 Repros
+
+```text
+python3 tools/validation/run_lua.py tests/pit_lane.lua                                              # das Gate, rund 30 s
+python3 tools/validation/run_lua.py tools/validation/pit_lane_probe.lua layout                      # PL-01 die fünf Gassen
+python3 tools/validation/run_lua.py tools/validation/pit_lane_probe.lua stress iron_chorus 731      # PL-02, rund 3 min; "calm" als Bezugslauf ohne Besuch
+python3 tools/validation/run_lua.py tools/validation/pit_lane_probe.lua disturb machine_reign 731   # PL-03/04, rund 5 min
+python3 tools/validation/run_lua.py tools/validation/pit_lane_probe.lua entry iron_chorus 731 33    # PL-05 Einfahrt mit 33 m/s
+```
