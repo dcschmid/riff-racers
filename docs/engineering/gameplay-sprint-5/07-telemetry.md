@@ -292,3 +292,18 @@ Start-Commit `9d392d0b`, Arbeitsbaum; Rohdaten `baseline/S5-08-*`. Reglerszenen 
 | T-102 | `./tools/defold input-smoke` (Tastatur, geladener Drift und Boost beim Loslassen) | **PASS** |
 | T-103 | `./tools/validate --quick` | **PASS**, 266 s |
 | T-104 | `sha256sum -c protected-paths.sha256`, `game.project` | **PASS**, 0 Abweichungen, unverändert (kein Spielcode geändert) |
+
+## 19. S5-09: verwendete Test-IDs (Kollisionen, Landungen, Recovery)
+
+Start-Commit `f813bb62`, Arbeitsbaum; Rohdaten `baseline/S5-09-*`. Reglerszenen ohne Zufall (60 Hz, ebener Boden, Startkart, analytische Wandebene); Feldprobe zwölf KI, Headliner, Rennseed 731, 3 Runden; Engine: Defold 1.14.1 Debug, Xvfb mit Software-Rasterisierung (kein GPU-Test), Iron Chorus.
+
+| ID | Gegenstand | Ergebnis |
+|---|---|---|
+| T-105 | `tools/validation/impact_probe.lua` (IP-01..IP-04): Wand (Streifwinkel 5° bis 90°, 5 bis 36 m/s, Lenken), Kartkontakte, Landungen, Stuck; Ausgabe byte-gleich | Werte in `02-driving-feel.md` §14 |
+| T-106 | `tests/impact_feel.lua` (neu, 148 Assertions, Lua 5.4 und LuaJIT), in `lua_modules.py` CORE (141. Modul; `tests/test_validate_suite.py` angepasst); Gegenprobe: eine zu kleine Herausschiebung aus der Wand lässt den Test rot werden | **PASS** |
+| T-107 | Recovery-Auslöser (`tests/impact_feel.lua` Abschnitt 4): Sturz aus der Welt, Stillstand (KI immer, Mensch mit AUTO RECOVERY, Mensch ohne Hilfe nicht, unter dem Limit nicht), Wächter (1 s jenseits der Barriere, 3 s im Gelände, in der Luft pausiert), Taste RECOVER | **PASS**; keine Gate-Gutschrift, kein Rundenverlust, Kart im Stand, fährt sofort wieder |
+| T-108 | `tools/validation/contact_share.lua`: was Kartkontakte den KI-Karts nehmen (3 Runden, Seed 731) | Iron Chorus 18 Ereignisse, 1 sanfter Kontakt (6 %); Razorline Riot 28 Ereignisse, 0 |
+| T-109 | `./tools/defold collision-probe` (Standardlauf, Bullet, echte Geometrie) | **PASS**, 391 Trials |
+| T-110 | `collision_probe.py --abuse --boost` (476 Trials) und `COLLISION_KINDS=wallout` (67 Trials), je mehrfach, aktueller Stand gegen `12ac83b6` (eigener Bau) | 475 von 476 immer bestanden; `wallout_438` flackert: aktuell 4 von 6 FAIL, `12ac83b6` 3 von 6 FAIL (O-41, kein Befund von Sprint 5) |
+| T-111 | `./tools/validate --quick` | **PASS**, 298 s |
+| T-112 | `sha256sum -c protected-paths.sha256`, `game.project` | **PASS**, 0 Abweichungen, unverändert (kein Spielcode geändert) |

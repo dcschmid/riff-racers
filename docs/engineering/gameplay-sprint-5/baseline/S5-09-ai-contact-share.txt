@@ -1,0 +1,2 @@
+CONTACT iron_chorus seed=731 events=18 episodes=14 mean_closing=6.70 mean_taken_from_the_kart=7.30  gentle_contacts(closing<2 m/s, kart loses >6 m/s)=1 (6 %) mean_lost_there=20.0
+CONTACT razorline_riot seed=731 events=28 episodes=10 mean_closing=4.05 mean_taken_from_the_kart=4.93  gentle_contacts(closing<2 m/s, kart loses >6 m/s)=0 (0 %) mean_lost_there=0.0
