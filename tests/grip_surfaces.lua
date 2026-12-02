@@ -291,4 +291,24 @@ local to=source:find("controller.step(kart,controls",1,true)
 check(from and to and to>from,"the multiplier block of the race step was found")
 local block=source:sub(from,to)
 check(not block:find("human",1,true) and not block:find("participants",1,true) and not block:find("%.type%s*==") and not block:find("autoplay",1,true),"the block between the zones and the controller step does not ask who drives")
+-- 11. S5-07 (O-32): a frozen spot is announced. The grip of an ice spot (a section with ice) is 0.55..0.77 and nothing is drawn there, so the HUD's road line says ICE for as long as
+--     the kart is in it (before, it kept saying the global word, "SNOW ON ROAD"); the words and the grip read the same section, so the announcement and the change of grip share one edge.
+do
+    local model=require "game.ui.hud.model"
+    local sample=require "game.ui.hud.sample"
+    local hud=sample.session({laps=3,drivers=8})
+    hud.weather={enabled=true,current_state="snow",snow_amount=.7,road_wetness=0,snow_packed=.2,precipitation=0,snow_intensity=0}
+    local function sec(ice) return {wet={0,0},snow={.7,.7},packed={.2,.2},ice=ice,roof=0,traffic=0} end
+    hud.surface={count=4,length=400,sec={sec(0),sec(1),sec(0),sec(0)}}
+    local m=model.new()
+    local function road_at(distance)
+        for _,k in ipairs(hud.karts) do k.track_distance=distance end
+        local v
+        for _=1,3 do v=model.step(m,hud,{dt=.05,track_id="sample_ring"}) end
+        return v.weather.road
+    end
+    check(road_at(50)=="SNOW ON ROAD" and road_at(250)=="SNOW ON ROAD","outside the ice spot the road line is the global word")
+    check(road_at(150)=="ICE","inside the ice spot the road line says ICE")
+    check(road_at(99.9)=="SNOW ON ROAD" and road_at(100.1)=="ICE" and road_at(199.9)=="ICE" and road_at(200.1)=="SNOW ON ROAD","and the word changes exactly at the section edge where the grip changes")
+end
 print(string.format("GRIP SURFACES PASS: %d assertions (%d wet-race samples, %d of them the human racer)",count,checked,human_checked))

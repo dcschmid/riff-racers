@@ -79,7 +79,8 @@ local function weather(m,v,s,k)
     -- same numbers the grip is computed from ("LINE DRY/SIDE DAMP"). Same wording as the road line otherwise.
     if s.surface and k and k.track_distance then
         local line,side=lines_core.words(s.surface,k.track_distance)
-        if line~=side then out.road="LINE "..(line=="PACKED" and "PACK" or line).."/SIDE "..(side=="PACKED" and "PACK" or side) end
+        if line~=side then out.road="LINE "..(line=="PACKED" and "PACK" or line).."/SIDE "..(side=="PACKED" and "PACK" or side)
+        elseif line=="ICE" then out.road="ICE" end        -- S5-07: a frozen spot ices both bands, so the two words agree; it is announced like every other change of the road under the kart
     end
     if m.weather_state~=s.weather.current_state then m.weather_state,m.weather_t0=s.weather.current_state,m.clock end
     out.pulse=m.weather_t0 and m.weather_t0>0 and 1-seg(m.clock-m.weather_t0,0,3.2) or 0

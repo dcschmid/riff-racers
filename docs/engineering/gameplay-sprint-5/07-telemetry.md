@@ -265,3 +265,15 @@ Start-Commit `e9b6cdb6`, Arbeitsbaum; Rohdaten `baseline/S5-07-grip-probe.txt`. 
 | T-87 | `weather_gameplay`, `weather_hydro`, `tyre_damage`, `zones`, `surface_lines`, `weather_isolation`, `weather_dry_identity`, `pitstop`, `tyre_choice`, `weather_puddle_ai`, `weather_model`, `track_material` | alle **PASS** |
 | T-88 | `./tools/validate --quick` | **PASS**, 280 s |
 | T-89 | `sha256sum -c protected-paths.sha256`, `game.project` | **PASS**, 0 Abweichungen, unverändert; die 13 geschützten KI-Tests wurden nicht neu gestartet, weil kein Spielcode geändert wurde (ihr Code und die Fahrphysik sind byte-gleich zu `e9b6cdb6`) |
+
+## 17. S5-07 Nachtrag: verwendete Test-IDs (Sichtvergleich, Engine-Wetter, volles Gate)
+
+| ID | Gegenstand | Ergebnis |
+|---|---|---|
+| T-90 | Volles `./tools/validate` auf `d411a560`, erster Lauf | **FAIL** `iron_chorus_pit` (Boxenlinien-Bot 0 Schritte), 551 s; auf `12ac83b6` bei Pace 0,97 / 0,98 / 1,01 ebenfalls 0 (Test fragil, nicht die Physik) |
+| T-91 | Ursache: Abstand des Bots zum ersten Punkt der Boxenlinie beim Einsetzen 6,89 / 7,01 / 7,15 m, Abwurfgrenze 7,0 m (`special.lua` `distance>r.width/2+3`); Test gehärtet (Einsetzen erst innerhalb `width/2+1`) in `iron_chorus_pit`, `razorline_pit`, `cathedral_pit` | sechs Paces auf beiden Ständen 904 bis 954 Schritte; die drei Tests **PASS** |
+| T-92 | HUD-Ansage `ICE` (`present.lua`) und `tests/grip_surfaces.lua` Abschnitt 11 (22 761 Assertions), `hud_ui`, `hud_detail`, `hud_map`, `hud_tactics`, `ui_text_fit` | alle **PASS** |
+| T-93 | Engine, Frostfire Run, Starkschnee, `weather_shots.py` (Software-Rasterisierung), Runde 2, 110 bis 128 s | Straßenzeile „SNOW ON ROAD“ bis 122 s, „ICE“ ab 125 s (`baseline/S5-07-ice-hud-sheet.jpg`) |
+| T-94 | Engine-Wetterrennen (`weather_probe.py`, zwölf KI, 2 Runden, Seed 731): Machine Reign (Wetter-Seeds 1001, 1002), Frostfire Run (Starkschnee), Cathedral of Ash (Seeds 1001..1003) | 8 Rennen, **0 Rücksetzungen, 0 Fehler**; Zeiten +1,2 / +4,6 / +9,1 % gegen trocken (02 §12.6) |
+| T-95 | `./tools/validate` nach den Änderungen | **PASS**, 584 s (Lua exit 0, 1463 Python-Tests OK) |
+| T-96 | `./tools/defold smoke`; `sha256sum -c protected-paths.sha256`; `game.project` | **PASS**; 0 Abweichungen; unverändert |
