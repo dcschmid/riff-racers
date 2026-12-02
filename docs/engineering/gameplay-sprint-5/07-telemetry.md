@@ -361,3 +361,18 @@ Start-Commit `321423dc`, Arbeitsbaum; Rohdaten `baseline/S5-12-damage-probe.txt`
 | T-143 | `sha256sum -c protected-paths.sha256`, `game.project` | **PASS**, 0 Abweichungen, `game.project` unverändert |
 | T-144 | Engine: `COLLISION_KINDS=wall ./tools/defold collision-probe` (263 Wandtrials, `collision_probe.lua` loggt die Ereignisreihenfolge von Fahrer 1; Rohdaten `baseline/S5-12-engine-wall-order.txt`) | **PASS**, 263 Trials; `wall_contact` vor `significant_collision` in allen, 0 Umkehrungen; 17,2 m/s Wand = 0,335 WALL HIT (Formel 0,336); Gesamtschaden wächst über die Trials bis zur Grenze 1,0 (die Probe wechselt keinen Satz) |
 | T-145 | LuaJIT: `tyre_damage` 53, `tyre_model` 1473, `pitstop` 174 | **PASS** |
+
+## 23. S5-13: verwendete Test-IDs (Wetter und abtrocknende Ideallinie)
+
+Start-Commit `53ccfd76`, Arbeitsbaum; Rohdaten `baseline/S5-13-wet-line-probe.txt` (nach dem Eingriff) und `baseline/S5-13-wet-line-probe-before.txt` (vor dem Eingriff; das Feldrennen dort ist das 5-Runden-Szenario `unstable` ohne Reifenwechsel, im Stand danach das 11-Runden-Szenario mit 17 Wechseln). Echter Manager, echte lokale Oberfläche und echte Grip-Tabelle einer echten Sitzung, 60 Hz, ein Pulk aus 12 Karts auf der Ideallinie (Abstand 1,5 s) für den Verkehr; Rennsaat 731, Schwierigkeit `headliner` (Sweeps) und `legendary_set` (Feldrennen), Wettersaaten 1 bis 6 (Sweep) und 5 / 11 (Einzelfälle); Linux/Fedora, Lua 5.5, kein Engine-Lauf. Felder: `weather_change {from,to}` (Zeitpunkt aus der Messung), `road_wetness`, Bänder `sec.wet[1/2]`, Grip-Tabelle `grip, brake, dry`.
+
+| ID | Gegenstand | Ergebnis |
+|---|---|---|
+| T-146 | `tools/validation/wet_line_probe.lua` WL-01: Zustände, Leitern, Szenarien, Strecken, Zeiten | `03-tire-and-pitstop-strategy.md` §9.1 |
+| T-147 | WL-02: Regenbeginn und Abtrocknen (4 Fälle × 2 Saaten, 5 Runden, 900 s Nachlauf) | §9.2: Linie 0 bis 64 s, Seite 11 bis 289 s bis unter 0,25 nach Regenende |
+| T-148 | WL-03: Sweep über 138 Rennen (4 Strecken × 6 Szenarien × 6 Saaten) | 792 Ereignisse; 0 doppelte, 0 überholte Keyframes, höchstens 5 s Verspätung, kürzester Abstand 13 s; Gripschritt je Tick höchstens 0,0015, je Sekunde 0,0068; 0 Ticks nasser ohne Regen |
+| T-149 | WL-03/WL-02 Anzeige: das HUD sagt „nass“ über einem trockenen Band | vorher bis 17 s je Rennen, nachher **0** (W-1) |
+| T-150 | WL-04: dasselbe Kart auf und neben der Linie, SPEED/RAIN/FROST über der Nässe | §9.4: der RAIN-Satz schlägt den SPEED-Satz ab 0,5 Nässe; der SPEED-Satz passt auf der Linie früher |
+| T-151 | WL-05: Neustart (gleiche Optionen, 297 Messpunkte, 0 Unterschiede), Boxengasse, Feldrennen Razorline Riot `rain_front` Saat 99, 11 Runden, 17 Reifenwechsel | Wetter-Tabellen dieselben Objekte, Fortschritt nie rückwärts, Teilnehmerarten gleich |
+| T-152 | WL-06: Eingabe (Quelltextsuche ohne Kommentare, 400 s Wetter mit 8 Wechseln) | kein Treffer, Teilnehmerarten gleich |
+| T-153 | `tests/wet_line.lua` (neu, 354 Assertions, 144. Modul in `lua_modules.py`; ohne W-1 rot) | **PASS** |

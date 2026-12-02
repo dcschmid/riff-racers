@@ -168,6 +168,17 @@ Behoben in diesem Paket: D-1 (Schleichschaden verschluckte echte Treffer) und D-
 | O-51 | Auf einer Abkürzung kostet eine Wand von 6 bis 11 m/s 0,1 (FAILED SHORTCUT), dieselbe Wand daneben nichts (die Wandwirkung beginnt bei 11 m/s) | So gestaltet (die Abkürzung ist ein Risiko), nicht geändert; Entscheidung des Inhabers falls gewünscht | `OPEN` (nur Hinweis) |
 | O-52 | LuaJIT-Lauf der geänderten Tests: `tyre_damage` (53), `tyre_model` (1473) und `pitstop` (174) bestehen auf LuaJIT 2.1 (`run_luajit.py` mit `lupa` im Scratch-venv). Der Wegfall von Lua 5.4 durch das Systemupdate war eine Umgebungsfrage, kein Spielfehler: `tools/validation/lua.py` nutzt jetzt Lua 5.5 (siehe `packages/S5-12.md`) | `DONE` |
 
+## 4l. Offene Punkte aus S5-13 (Belege in `03-tire-and-pitstop-strategy.md` §9)
+
+Behoben in diesem Paket: W-1 (zwei Schwellen für „nass“ im HUD und im Bandwort, §9.5). Alles Übrige war bereits erfüllt; was bleibt:
+
+| Nr. | Punkt | Entscheidung / Stand | Status |
+|---|---|---|---|
+| O-53 | **Gischt und der Straßen-Shader lesen die globale Straße, der Grip die lokale Linie:** 60 s nach Regenende steht die globale Straße bei 0,33 (Gischt, nasser Glanz), die Ideallinie bei 0,01 (Grip 0,999). Das Wetter selbst ist stimmig (Seite trocknet wie die globale Straße), die Gischt auf der trockenen Linie ist ein Darstellungsunterschied | Schnittstellennotiz an Sprint 3, nicht geändert (VFX gehören nicht zu S5-13); Empfehlung: die Gischt nimmt `k.road_local` wie die Reifenspuren | `OPEN` (an Sprint 3) |
+| O-54 | Die Spuren der nassen Art beginnen bei 0,22 Nässe (`render/weather_marks.lua`), das Bandwort `DAMP` bei 0,25 | Sprint 3 (eine Zahl); bewusst nicht mitgeändert | `OPEN` (an Sprint 3) |
+| O-55 | Mit `weather_change` hören nur `app/devtools_events.lua` und das Banner; Rewind, Audio und HUD reagieren auf ihre eigenen Zahlen, nicht auf das Ereignis (kein zweiter Weg, gewollt) | Hinweis zu I-09 (das Ereignis ist jetzt durch `tests/wet_line.lua` gezählt: ein Ereignis je Keyframe) | `DONE` |
+| O-56 | Schnee, Tauwetter und Eisflecken (`snow_*`-Szenarien auf Frostfire Run) wurden nicht neu vermessen (S5-07 hat Grip und Eis geprüft); auch Wetter mit Dach (Abschnitte unter Dach) und das Wetter in der Engine mit echter GPU und einem Menschen: `NOT TESTED` | | `NOT TESTED` |
+
 ## 5. Nächste Schritte (nicht automatisch)
 
-Es ist nichts offen, was S5-13 blockiert; Entscheidungen sind keine offen (O-45 vom Inhaber bis Sprint 8 belassen); offen sind der Engine-Befund O-41 (an Sprint 6) und die Prüfungen mit echter Pad-Hardware (O-24, O-29, O-37) und das volle Gate nach den neuen Tests (zuletzt grün auf `9d392d0b`). Auf Auftrag des Inhabers startet **S5-13**. Dieses Paket startet kein weiteres Paket.
+Es ist nichts offen, was S5-14 blockiert; Entscheidungen sind keine offen (O-45 vom Inhaber bis Sprint 8 belassen); offen sind der Engine-Befund O-41 (an Sprint 6) und die Prüfungen mit echter Pad-Hardware (O-24, O-29, O-37) und das volle Gate nach den neuen Tests (zuletzt grün auf `9d392d0b`). Auf Auftrag des Inhabers startet **S5-14**. Dieses Paket startet kein weiteres Paket.

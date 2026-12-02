@@ -141,3 +141,80 @@ python3 tools/validation/run_lua.py tests/tyre_damage.lua                      #
 ```
 
 Test-IDs und Befunde in `07-telemetry.md` §22, offene Punkte in `11-open-issues.md` 4k.
+
+## 9. Wetter und abtrocknende Ideallinie (S5-13): Wetter-/Reifenmatrix, Datenfluss, Befunde
+
+Quellen: `game/core/weather/*` (Wetter 3.0, `docs/weather-3.0.md`), Daten `foundation/weather.json` und `pitstop.json` `surface`, Probe `tools/validation/wet_line_probe.lua` (WL-01..WL-06, Ausgabe `baseline/S5-13-wet-line-probe.txt`, der Stand vor dem Eingriff in `...-before.txt`), Gate `tests/wet_line.lua` (354 Assertions). Alle Läufe ohne Zufall während des Rennens: jede Auslosung geschah beim Erzeugen der Zeitleiste aus der Wettersaat; die Messung treibt den echten Manager, die echte lokale Oberfläche (`lines.lua`) und die echte Grip-Tabelle (`gameplay.lua`) einer echten Sitzung mit 60 Hz und einem Pulk aus 12 Karts auf der Ideallinie (1,5 s Abstand). Reifen: neue Sätze.
+
+### 9.1 Zustände und Übergänge (bereits vorhanden, inventarisiert)
+
+* **12 Zustände** auf zwei Leitern: Regen (`clear` > `partly_cloudy` > `cloudy` > `drizzle` 0,12 > `light_rain` 0,30 > `rain` 0,65 > `heavy_rain` 1,00 Niederschlag; Wassergrenze 0,28 / 0,55 / 0,85 / 1,00) und Schnee (`clear_cold` > ... > `heavy_snow`). Cathedral of Ash endet bei `rain`, Frostfire Run ist die einzige Schneestrecke.
+* **14 Szenarien** (3 trocken, 6 Regen, 5 Schnee) mit Gewichten je Strecke (`weather.json` `profiles`): Regen heißt `light_shower`, `unstable`, `rain_front`, `clearing_rain`, `wet_day`, `storm`.
+* **Datenfluss:** Strecke und Wettersaat > `timeline.generate` (Keyframes über den Rennfortschritt des Führenden, jeder Keyframe ein Schritt auf der Leiter) > `manager.step` (60 Hz, nur während `racing` und ohne Pause) > `ladder` (stetig, 0,115 Sprossen/s) > globale Straße `surface.lua` (`w.road_wetness`) und lokale Bänder `lines.lua` (je 45-m-Abschnitt zwei Bänder: Ideallinie und Seite; Linie sammelt 0,8 des Wassers, trocknet mit dem Verkehr schneller, Seite trocknet mit 0,8) > `gameplay.update` (Grip-Tabelle) > `kart.grip_scale` und die übrigen Faktoren, für den Spieler und jede KI gleich.
+* **Ereignisse:** `weather_change {from,to}` (`runtime.lua`, ein Nutzer: das Banner für den Menschen, `devtools_events`), Zusagen `TRACK GETTING WET` und Co. aus `manager.surface_announcement` (je einmal).
+
+### 9.2 Gemessen: Regenbeginn, Abtrocknen, Stetigkeit (WL-02, Seeds 5 und 11, 5 Runden, Pulk auf der Linie, 900 s Nachlauf)
+
+| Strecke, Szenario, Saat | Regen (s) | Spitze Niederschlag | Linie unter 0,25 / 0,12 nach Regenende | Seite unter 0,25 / 0,12 | globale Straße unter 0,12 |
+|---|---|---|---|---|---|
+| Machine Reign `rain_front` 5 | 111 bis 306 | 0,72 | 48 s / 68 s | 195 s / 263 s | 207 s |
+| Machine Reign `rain_front` 11 | 179 bis 452 | 1,00 | 64 s / 92 s | 289 s / 378 s | 294 s |
+| Machine Reign `clearing_rain` 5 | 0 bis 248 | 0,65 | 0 s / 30 s | 144 s / 212 s | 156 s |
+| Machine Reign `clearing_rain` 11 | 0 bis 168 | 0,66 | 18 s / 47 s | 154 s / 206 s | 163 s |
+| Iron Chorus `light_shower` 5 | 96 bis 204 | 0,72 | 53 s / 73 s | 201 s / 269 s | 213 s |
+| Iron Chorus `light_shower` 11 | 174 bis 248 | 0,12 | 0 s / 17 s | 11 s / 68 s | 56 s |
+
+Die Ideallinie trocknet 2,5- bis 5-fach früher als die Seite (Verkehr, 0,8 Wassergewinn), und die Seite trocknet wie die globale Straße. Stetigkeit über alle 138 Rennen des Sweeps (WL-03): größter Gripschritt je Tick 0,0012 (Linie) und 0,0015 (Seite), je Sekunde 0,0057 und 0,0068; globale Nässe je Tick 0,0006; **kein Band wird je nasser, solange es nicht regnet** (0 Ticks).
+
+### 9.3 Übergänge: kein spätes, kein doppeltes Ereignis (WL-03, 138 Rennen: 4 Regenstrecken × ihre Regenszenarien × 6 Wettersaaten, 5 Runden)
+
+* Jeder Keyframe bewegt die Leiter um eine Sprosse: es gibt **genau (Keyframes - 1) Ereignisse** je Rennen, in allen 138 Rennen (0 doppelte, 0 überholte); 792 Ereignisse in der Summe, höchstens 16 in einem Rennen (`unstable` auf Iron Chorus, gewollt: wiederholte Schauer).
+* Der Zustand eines Keyframes zeigt sich **höchstens 5 s** nach dem Keyframe (Cathedral of Ash `clearing_rain` Saat 2); der kürzeste Abstand zweier Ereignisse ist 13 s.
+* `A>B` und kurz danach `B>A` (zum Beispiel `drizzle>cloudy` und nach 55 s `cloudy>drizzle` in `unstable`) sind die geplanten Keyframes der Zeitleiste, kein doppeltes Ereignis.
+* Dieselben Optionen ergeben dasselbe Wetter (ein Neustart): 297 Messpunkte von Machine Reign `rain_front` Saat 5 sind gleich, ebenso die Keyframes; eine andere Saat ergibt ein anderes Wetter. Die Boxengasse berührt das Wetter nicht (`pit/*.lua` setzt `session.weather` nicht und steppt es nicht). Das Feldrennen (WL-05, Razorline Riot `rain_front`, Wettersaat 99, `legendary_set`, 11 Runden, 12 KI, Rennsaat 731, 17 Reifenwechsel) ließ `session.weather` und `session.surface` dieselben Objekte, den Fortschritt nie rückwärts und die Teilnehmerarten unverändert; 9 Wetterereignisse zwischen 290 und 859 s.
+* **Das Wetter berührt die Eingabe nicht:** kein Modul von `core/weather` (ohne Kommentare) kennt `input`, `device`, `gamepad`, `keyboard`, `participant`, `player_slot` oder `controller`; 400 s Wetter mit 8 Zustandswechseln ändern die Teilnehmerarten (1 Mensch, 11 KI) nicht. Das Spiel reagiert nur mit einem Banner für die Menschen (`on_change` in `runtime.lua`); das Busereignis `weather_change` hat `app/devtools_events.lua` als einzigen Hörer.
+
+### 9.4 Dasselbe Kart auf und neben der Linie, und welcher Reifen wo passt (WL-04, Machine Reign `clearing_rain` Saat 5, Regenende bei 248 s)
+
+| nach Regenende | globale Straße | Nässe Linie / Seite | Grip Linie / Seite | SPEED-Satz Linie / Seite | RAIN-Satz Linie / Seite |
+|---|---|---|---|---|---|
+| +0 s | 0,46 | 0,25 / 0,53 | 0,975 / 0,937 | 1,000 / 0,964 | 0,920 / 0,981 |
+| +30 s | 0,39 | 0,11 / 0,47 | 0,990 / 0,946 | 1,000 / 0,978 | 0,895 / 0,967 |
+| +60 s | 0,33 | 0,01 / 0,41 | 0,999 / 0,953 | 1,000 / 0,990 | 0,880 / 0,955 |
+| +120 s | 0,20 | 0,00 / 0,30 | 1,000 / 0,968 | 1,000 / 1,000 | 0,879 / 0,931 |
+| +240 s | 0,00 | 0,00 / 0,07 | 1,000 / 0,994 | 1,000 / 1,000 | 0,879 / 0,888 |
+
+Der **SPEED-Satz ist auf der Linie schon beim Regenende so gut wie der RAIN-Satz, neben der Linie erst nach 20 s**: auf der trocknenden Linie ist das Slick-Fenster früher offen als daneben. Über der Straßennässe (neue Sätze, kein Regen): SPEED 1,000 bis 0,3 und 0,993 / 0,970 / 0,947 / 0,923 / 0,898 bei 0,4 bis 0,8, RAIN 0,893 bei 0,1 bis 0,975 bei 0,5 und 1,000 bei 0,7 bis 0,8, FROST 0,912 überall (0,890 bei 1,0); **der RAIN-Satz schlägt den SPEED-Satz ab 0,5 Nässe**. Das ist die Strategievariable: Reifenwahl = Wettertrend (Prognose, `pit/forecast.lua`) × Ort auf der Straße; die KI nimmt dafür den **globalen** Straßenzustand und ihre fehlerbehaftete Prognose (Entscheidungen, nie Physik).
+
+Im Feldrennen mit Stopps (WL-05) wählten die Fahrer: SPEED 3-mal vor dem Regen (Himmel `partly_cloudy`, `cloudy`, Straße 0,00), RAIN 1-mal auf Prognose bei `cloudy` (Fahrer 12, 323 s), danach RAIN 13-mal bei `drizzle` (7), `light_rain` (1) und `heavy_rain` (5); keiner wechselte nach dem Regen zurück (die letzten Wechsel liegen bei 710 und 723 s, vor dem Ende des Regens bei 772 s). Die Wahl hängt also an Himmel und Prognose, nicht an einem festen Plan.
+
+### 9.5 Befunde und Behebung
+
+| ID | Befund (vorher gemessen) | Behoben |
+|---|---|---|
+| W-1 | **Zwei Schwellen für „nass“.** Die HUD-Zeile `WET ROAD` kam ab Nässe 0,22 (`ui/hud/weather.lua`), das Wort des Bandes unter dem Kart (`lines.word`), die Reifenwahl-Anzeige (`forecast.now`) und die Ansage nach Regenende (`manager.announcement`) sagen erst ab 0,25 `DAMP`. Folge: bis zu 17 Sekunden eines Rennens (Iron Chorus `light_shower` Saat 11) las das HUD „WET ROAD“ über einer Straße, deren Bänder `DRY` hießen (3 Sekunden bei Machine Reign `rain_front`) | Ja: eine Zahl in `game/ui/hud/weather.lua` (0,22 auf 0,25), Gate `tests/wet_line.lua` Abschnitt 1; danach 0 solche Sekunden in allen Läufen |
+| W-2 | Gischt (`render/weather_spray.lua`) und die Nässe des Straßen-Shaders (`render/weather_look.lua`) lesen die **globale** Straße, Reifenspuren (`weather_marks.lua`, `k.road_local`), Pfützen, Geräusch unter dem Kart und HUD-Worte die **lokale**: 60 s nach Regenende steht die globale Straße bei 0,33 (Gischt, nasser Glanz), die Linie bei 0,01 (Grip 0,999) | Nein (Schnittstellennotiz an Sprint 3, Abschnitt 9.6; O-53) |
+| W-3 | Die Reifenspuren der nassen Art beginnen bei 0,22 (`weather_marks.lua`), die Worte erst bei 0,25 | Nein (Sprint 3; O-54) |
+
+Bereits erfüllt (belegt): Stetigkeit der Haftung, Abtrocknen mit Grund und nicht schlagartig (Seite braucht 144 bis 289 s), ein Ereignis je Keyframe, Wetter, Grip und Wort aus denselben Zahlen (mit W-1), Strategievorteile je nach Ort und Zeit (9.4), Neustart gleich, keine Eingabewirkung.
+
+### 9.6 Schnittstellennotiz an Sprint 2 (UI) und Sprint 3 (VFX)
+
+| Verbraucher | Quelle | Zahl | Hinweis |
+|---|---|---|---|
+| HUD Zeile Himmel/Straße (`ui/hud/weather.lua`, `present.lua`) | global, bei ungleichen Worten lokal | 0,25 (WET ROAD), `LINE x/SIDE y` | seit S5-13 gleiche Schwelle wie das Bandwort |
+| Reifenwahl links (`forecast.now`) | global | 0,25 DAMP, 0,6 WET | gleiche Schwellen |
+| Ansagen (`manager.announcement`, `surface_announcement`) | global | 0,25, 0,30 | Regenende nennt die Straße |
+| Grip, Bremsen, Traktion | lokal (Band unter dem Kart) | stetig | für jeden gleich |
+| Pfützenfüllung, Reifenspuren, Geräusch unter dem Kart | lokal | 0,22 für die Spur der nassen Art | O-54 |
+| Gischt, Straßen-Shader, Reifenqualm und Scheibenglut (`racers/tyres.dry`) | global | glatt | O-53: auf der trockenen Linie bleibt die Gischt, solange die Seite nass ist |
+
+Wer die Wetterworte, die Gischt oder die Spuren anfasst, nimmt die Zahlen der lokalen Bänder (`lines.state`, `k.road_local`), nicht eine neue Quelle; die Regel „was gezeichnet wird, ist, was greift“ steht im Kopf von `lines.lua`.
+
+### 9.7 Repros
+
+```text
+python3 tools/validation/run_lua.py tools/validation/wet_line_probe.lua            # WL-01..WL-06 (voller Lauf rund 10 min, mit dem 11-Runden-Feldrennen), "quick" 10 s
+python3 tools/validation/run_lua.py tools/validation/wet_line_probe.lua detail iron_chorus unstable 6   # Ereignisse, Keyframe-Verspätung und Anzeige-Abweichungen eines Rennens
+python3 tools/validation/run_lua.py tests/wet_line.lua                              # das Gate (354 Assertions, 6 s)
+```
