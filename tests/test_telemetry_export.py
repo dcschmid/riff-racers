@@ -12,12 +12,13 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools/validation'))
 import telemetry_export as te  # noqa: E402
 
-ROW = lambda i, pos, lap, dist, speed, air, pit, cond: [i, pos, lap, dist, 0.5, speed, air, 0, 0, 0, 1.0, 2.0, 0.3, 0, pit, 0, cond, 'dry', 1.0, 0.0]  # noqa: E731
+ROW = lambda i, pos, lap, dist, speed, air, pit, cond: [i, pos, lap, dist, 0.5, speed, air, 0, 0, 0, 1.0, 2.0, 0.3, 0, pit, 0, cond, 'dry', 1.0, 0.0, 0.5]  # noqa: E731
 OLD_ROW = lambda *a: ROW(*a)[:18]  # noqa: E731      # a log of a build before S5-05: no pedal columns
+MID_ROW = lambda *a: ROW(*a)[:20]  # noqa: E731      # a log of a build of S5-05: pedals, no steering
 
 
-def log(seed=True, wall=1.0, old=False):
-    row = OLD_ROW if old else ROW
+def log(seed=True, wall=1.0, old=False, mid=False):
+    row = OLD_ROW if old else MID_ROW if mid else ROW
     info = {'track': 'iron_chorus', 'difficulty': 'headliner', 'laps': 3, 'length': 1948.6, 'drivers': 2, 'w': wall}
     if seed:
         info['seed'] = 731
@@ -58,11 +59,11 @@ class TelemetryExport(unittest.TestCase):
     def test_columns_have_units_and_csv_matches(self):
         manifest, out = self.export(log())
         names = [c['name'] for c in manifest['columns']]
-        self.assertEqual(len(names), 20)
+        self.assertEqual(len(names), 21)
         self.assertTrue(all(c['unit'] for c in manifest['columns']))
         rows = list(csv.reader((out / 'T-1_samples.csv').open()))
         self.assertEqual(len(rows), 1 + 2 * 2)                      # header + two samples of two karts
-        self.assertEqual(len(rows[0]), 2 + 20)
+        self.assertEqual(len(rows[0]), 2 + 21)
         self.assertIn('speed_m_s [m/s]', rows[0])
 
     def test_pit_transition_is_derived_from_the_samples(self):
@@ -80,25 +81,38 @@ class TelemetryExport(unittest.TestCase):
     def test_fields_without_a_source_are_not_measured(self):
         manifest, _ = self.export(log())
         status = {k: v['status'] for k, v in manifest['field_status'].items()}
-        self.assertEqual(status['steering_value'], 'NOT MEASURED')
+        self.assertEqual(status['steering_value'], 'MEASURED')
         self.assertEqual((status['speed'], status['weather'], status['pit_events']), ('MEASURED', 'DECLARED', 'DERIVED'))
 
     def test_pedal_columns_are_exported_and_an_older_log_says_not_measured(self):
         manifest, out = self.export(log())
         self.assertEqual(manifest['field_status']['throttle_brake']['status'], 'MEASURED')
         rows = list(csv.reader((out / 'T-1_samples.csv').open()))
-        self.assertIn('throttle [0..1]', rows[0]); self.assertEqual(rows[1][-2:], ['1.0', '0.0'])
+        self.assertIn('throttle [0..1]', rows[0]); self.assertEqual(rows[1][-3:-1], ['1.0', '0.0'])
         old, old_out = self.export(log(old=True))
         self.assertEqual(old['field_status']['throttle_brake']['status'], 'NOT MEASURED')
         old_rows = list(csv.reader((old_out / 'T-1_samples.csv').open()))
-        self.assertEqual((len(old_rows[1]), old_rows[1][-2:]), (2 + 20, ['', '']))
+        self.assertEqual((len(old_rows[1]), old_rows[1][-3:]), (2 + 21, ['', '', '']))
         self.assertEqual(old['missing_required'], [])
 
-    def test_the_game_writes_the_pedal_columns_last(self):
+    def test_steering_column_is_exported_and_older_logs_say_not_measured(self):
+        manifest, out = self.export(log())
+        self.assertEqual(manifest['field_status']['steering_value']['status'], 'MEASURED')
+        rows = list(csv.reader((out / 'T-1_samples.csv').open()))
+        self.assertIn('steer [-1..1 (+ = left)]', rows[0]); self.assertEqual(rows[1][-1], '0.5')
+        for kind in ({'old': True}, {'mid': True}):
+            older, older_out = self.export(log(**kind))
+            self.assertEqual(older['field_status']['steering_value']['status'], 'NOT MEASURED')
+            older_rows = list(csv.reader((older_out / 'T-1_samples.csv').open()))
+            self.assertEqual((len(older_rows[1]), older_rows[1][-1]), (2 + 21, ''))
+        mid, _ = self.export(log(mid=True))
+        self.assertEqual(mid['field_status']['throttle_brake']['status'], 'MEASURED')
+
+    def test_the_game_writes_the_pedal_and_steering_columns_last(self):
         source = (ROOT / 'game/main/devcap.lua').read_text()
         row = source[source.index('rows[i]={'):source.index('local ai=session.ai[i]')]
-        self.assertTrue(row.rstrip().split('--')[0].rstrip().endswith('round(k.throttle or 0,2),round(k.brake or 0,2)}'), 'devcap CAP rows end with throttle and brake')
-        self.assertEqual([c[0] for c in te.COLUMNS][-2:], ['throttle', 'brake'])
+        self.assertTrue(row.rstrip().split('--')[0].rstrip().endswith('round(k.throttle or 0,2),round(k.brake or 0,2),round(k.visual_steer or 0,2)}'), 'devcap CAP rows end with throttle, brake and steer')
+        self.assertEqual([c[0] for c in te.COLUMNS][-3:], ['throttle', 'brake', 'steer'])
 
     def test_two_runs_differing_only_in_the_wall_clock_compare_identical(self):
         _, out_a = self.export(log(wall=1.0))

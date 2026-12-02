@@ -384,3 +384,77 @@ Beobachtungen B-2, B-3 und B-4 sollten angegangen werden, und ein frischer Satz 
 **Rote Audio-Tests und ihre Behebung (O-25).** Mit den Änderungen 2 und 3 kippten zwei Sprint-4-Tests, die **einzelne** abgetastete KI-Rennspuren auf knappe Zählwerte prüfen: `tests/audio_slide.lua` (Cathedral: 0 statt mindestens 1 Drift-Druckvorgang in 45 s; im alten Stand 2; Summe über fünf Strecken 32 → 22; Bisect: die weiche Kante) und `tests/audio_air.lua` (Stopp-Pegel 0,0111 gegen 0,011; Fahrer 1 mit 2 statt mindestens 5 Sprüngen; kein hörbarer Rivalenton auf Cathedral). In den 12 Rennen oben sind Sprünge und Abkürzungen der KI unverändert, die Zählwerte schwanken von Spur zu Spur. Auf Anweisung des Inhabers („entscheide du“) wurden die knappen Einzelspur-Schwellen **minimal robust gemacht** (nicht die Prüfabsicht): Drift auf mindestens drei von fünf Strecken (statt auf jeder), Summe von Sprüngen und Landungen über beide Strecken mindestens 5 (statt je Strecke), mindestens ein gehörter Rivalenton auf einer der beiden Strecken, Stopp-Pegel der echten Runden 0,015 (etwa −36 dB; der deterministische Teil behält 0,011). Beide geänderten Prüfungen bestehen auf dem neuen **und** auf dem alten Stand. Weitere Prüfungen, die Fahrerzählwerte einer Spur schwellen, kann es im vollen Gate (`./tools/validate` ohne `--quick`) geben; das volle Gate lief nicht (`NOT TESTED`).
 
 **Kosten gegenüber dem Stand vorher:** Rundenzeit der KI +0,5 % (0,35 s je Runde), möglicherweise weniger Zweikämpfe (nicht belegt), zwei geänderte Sprint-4-Tests.
+
+## 10. S5-06: Lenkung und Controller-Latenz (Messung, Befund, Entscheidung)
+
+Stand: 2026-12-02, Start-Commit `6a98dbe7`. Werkzeuge: `tools/validation/steering_probe.lua` (Messung, Ausgabe `baseline/S5-06-steering-probe.txt`), `tools/validation/steering_demand.lua` (Lenkbedarf der Strecken, `baseline/S5-06-track-steer-demand.txt`), `tests/steering_feel.lua` (175 Assertions, Lua 5.4 und LuaJIT, in `lua_modules.py` CORE). Alle Szenen ohne Zufall, 60 Hz, ebener Boden, derselbe Controller wie im Rennen (`game/core/kart/controller.lua`), die Eingaben durch das echte `game/core/kart/input.lua` und `input_preferences.lua`.
+
+### 10.1 Ist-Zustand (belegt am Quelltext)
+
+Der Weg einer Lenkung: `on_input` (`game/main/bootstrap.script`) → `input.event` setzt den Zustand sofort → `fixed_update` (60 Hz, `game.project` `fixed_update_frequency = 60`) → `input.read` (`game/core/kart/input.lua:52`, bei zugeordneten Geräten `input_preferences.read`) → `runtime.step` → `controller.step` (`controller.lua:99-112`). Es gibt **keinen** Filter, keine Rampe, keine Selbstzentrierung und keine Lenkhilfe auf dem Weg:
+
+* `yaw_rate = input.steer × steering_strength (2,25) × Kurve (0,85 bei Stillstand bis 0,62 bei Höchstgeschwindigkeit) × min(1, |v|/3)`, danach `k.yaw_scale` (Zonen, Wetter, beschädigter Satz), die Bodenhaftungsgrenze `k.lat_limit` (nur nasse/verschneite Straße), `k.yaw_kick` (Aquaplaning, eine Störung, keine Lenkung) und in der Luft `air_steering` (0,38). Die Gierung wird im selben Schritt angewandt (`controller.lua:112`).
+* Die **Fahrtrichtung** folgt der Nase über die Haftung (`align = 1 - exp(-grip dt)`, `lateral_grip` 12 1/s): Zeitkonstante 83 ms.
+* Analog (Pad): `pad_left - pad_right` (nur die x-Achse; `pad_up/pad_down` sind in `game/main/controls.input_binding` nicht gelegt, die Engine-Totzone `gamepad_deadzone = 0.0` und `game/main/gamepads.gamepads` `dead_zone: 0.0`) → Totbereich `controls.steering_deadzone` (Voreinstellung 0,2, 0 bis 0,4) → Kurve `controls.response` (LINEAR Potenz 1, SMOOTH 1,6, QUICK 0,7) → `controls.sensitivity` (0,5 bis 1,5, begrenzt auf ±1) (`input_preferences.lua:56-66`). **Der Totbereich wurde nicht auf den Restweg umgerechnet** (anders als bei Gas und Bremse, die `M.axis(..., rescale)` nutzen); so war der Stand bei der Messung, geändert in 10.7.
+* Digital (Tastatur, D-Pad-Menüachsen): ein Tastendruck ist Vollausschlag im selben Lesevorgang; beide Tasten heben sich auf.
+* Pit und Respawn: `runtime.lua:194` setzt die Steuerung eines gehaltenen Kart (`kart.pit_halt`: `PIT_STOPPED`, `PIT_SERVICING`) auf `idle`, sonst fährt der Spieler die Boxengasse selbst (die Gasse begrenzt nur das Tempo über `kart.pit_pace` → `speed_scale`). Kein Modul der Box, des Respawns oder der Reifen schreibt die Gierung eines Kart; nur `controller.step` und `controller.reset` tun es (geprüft im Test).
+* Die zwölf Karts lenken **gleich** (`steering_*` stammt aus `tuning.lua`, die Probe ergibt für alle zwölf dieselben Zahlen bis auf den Kartnamen).
+
+### 10.2 Gemessene Werte (`baseline/S5-06-steering-probe.txt`)
+
+| Szene | Messwert |
+|---|---|
+| ST-01 Stufenantwort (Tempo 4/8/12/18/24 m/s, Stick 0,25/0,5/1) | Gierrate im **ersten** Schritt = stationäre (Anteil 0,999 bis 1,002): keine Verzögerung, keine Glättung. Die **Bahn** (Fahrtrichtung) holt in 0,10 bis 0,12 s auf 90 % der Nasendrehung auf (Haftung) |
+| ST-02 stationär, Vollausschlag | Gierrate 1,83 rad/s bei 4 m/s bis 1,41 rad/s bei 24 m/s; Radius 2,3 m / 4,7 m / 7,2 m / 11,7 m / 17,0 m bei 4 / 8 / 12 / 18 / 24 m/s; Querbeschleunigung bis 34 m/s²; Gierrate genau Stick × Formel (Abweichung < 0,3 %); Stillstand: 0° |
+| ST-03 Wechsel links/rechts bei 20 m/s | Gierrate wechselt im **ersten** Schritt, Bahnrate im dritten; seitliche Geschwindigkeit 1,24 → 1,25 → 1,24 m/s (kein Überschwingen) |
+| ST-03 Loslassen bei 20 m/s | Gierrate im ersten Schritt 0, Nase bleibt, Querrutschen unter 0,1 m/s nach 0,117 s, Bahn dreht noch 3,5° nach; Geschwindigkeit nach 3 s Vollausschlag 20,03 → 20,01 m/s |
+| ST-04 Stick → Lenkwert (LINEAR, Totbereich 0,2), **vor** 10.7 | 0,20 → 0, **0,21 → 0,21**, 0,5 → 0,5, 1,0 → 1,0. SMOOTH: 0,21 → 0,082, 0,5 → 0,330. QUICK: 0,21 → **0,335**, 0,5 → 0,616. Totbereich 0,4: kleinster Lenkwert 0,40 (LINEAR) |
+| ST-05 Kette | Ereignis, Lesen und Schritt im selben Zeitschritt: 0 Schritte Verzug, 1,52° im ersten Schritt bei 15 m/s; Taste: Vollausschlag im ersten Lesen, Loslassen null im ersten Lesen |
+| ST-06 Grenzen | Luft: 0,379 der Bodenlenkung (Datenwert `air_steering` 0,38); nach 0,5 s Luft Nase 16,4°, Bahn 12,8°; Respawn: Stick gehalten, Stillstand: keine Drehung |
+
+**Verzug:** Vom Eingabeereignis bis zur Nasendrehung gibt es im Spiel **keinen** Verzug (Defold ruft nach der Eingabephase `fixed_update` auf, [Lebenszyklus](https://defold.com/manuals/application-lifecycle/): „Input“ vor „Update“ mit `fixed_update` 0..N-mal je Frame). Höchstens ein fester Schritt (16,7 ms, im Mittel 8,3 ms) liegt zwischen einem Ereignis und seiner Wirkung, wenn in diesem Frame kein `fixed_update` fällt; das ist die Folge der festen Taktung und kein Filter. Die Zeit bis zum Bild (Anzeige, Treiber, Stick-Abtastung des Geräts): **NOT MEASURED** (kein Messaufbau mit Kamera oder Hardware im Repository).
+
+### 10.3 Einordnung der Abnahmekriterien
+
+* **Direktes und reproduzierbares Lenkverhalten:** bereits erfüllt für die Steuerung selbst (Zahlen oben, byte-gleiche Ausgabe, 175 Assertions; Gierung eines Menschen im Rennen gleicht dem nackten Controller auf das letzte Bit, `tests/steering_feel.lua` Abschnitt 5). Eine Einschränkung beim Pad (B-S1) ist auf Wunsch des Inhabers behoben, siehe 10.7.
+* **Keine neu eingeführte Input-Latenz:** erfüllt, es wurde nichts am Eingangsweg geändert (kein Spielcode geändert); die Messung zeigt 0 Schritte Verzug.
+* **Keine unsichtbare Kurskorrektur gegen den Spielerinput:** erfüllt. `track_guidance` blendet nur den nächsten Kontrollpunkt und die Route im HUD ein (`game/ui/hud/present.lua:124`, `triggers.lua:41`) und lenkt nicht; die zweite Fahrhilfe `auto_recovery` hat in `runtime.lua:289` nur das Rücksetzen nach Festfahren (eine Versetzung, kein Lenken); Pit, Respawn und Reifen schreiben die Gierung nicht.
+
+### 10.4 Befunde
+
+| Nr. | Befund | Beleg | Entscheidung |
+|---|---|---|---|
+| B-S1 | **Kein feines Lenken unterhalb des Totbereichs, Sprung an seiner Kante** (Pad). Der Totbereich wird nicht umgerechnet: ab Stickwert 0,2025 steuert das Pad sofort 0,20 (LINEAR), 0,335 (QUICK, Potenz 0,7) oder 0,08 (SMOOTH); bei Totbereich 0,4 (Maximum) ist der kleinste Lenkwert 0,40. Eine Linie mit Lenkbedarf unter 0,2 muss durch Pendeln um den Totbereich gehalten werden. Lenkbedarf je Strecke bei 80 % der Höchstgeschwindigkeit (Schätzung aus dem Knotenzug, `steering_demand.lua`): 7,0 % (Iron Chorus), 28,9 % (Razorline Riot), 23,7 % (Cathedral of Ash), 19,1 % (Machine Reign), 36,7 % (Frostfire Run) der Streckenlänge brauchen einen Lenkwert zwischen 0,01 und 0,2 | `input_preferences.lua:56-66`, ST-04, `baseline/S5-06-track-steer-demand.txt` | **Geändert auf Wunsch des Inhabers (O-27)**, siehe 10.7 |
+| B-S2 | Tastatur und D-Pad lenken digital: Vollausschlag ab dem ersten Lesen (bei 24 m/s 34 m/s² Querbeschleunigung) | ST-05; die Einstellungstexte sagen es („keyboard and D-pad steering stay unchanged“) | **Nicht geändert** (eine Rampe wäre eine neue Verzögerung, der Auftrag verbietet das) |
+| B-S3 | In der Luft bleibt die Lenkung mit 38 % wirksam (Nase 16°, Bahn 13° in 0,5 s Vollausschlag) | ST-06, `tuning.lua` `air_steering` | **Bereits erfüllt:** ein dokumentierter Datenwert, kein unbeabsichtigter Zustand; nicht geändert |
+| B-S4 | Der Lenkwert war nicht in der Telemetrie (`steering_value` NOT MEASURED seit S5-03) | `07-telemetry.md` | **Behoben:** neue CAP-Spalte `steer` (siehe 10.5) |
+
+### 10.5 Durchgeführte Änderung 1 (nur Telemetrie, kein Spielverhalten)
+
+`game/main/devcap.lua`: die CAP-Zeile endet jetzt mit `round(k.visual_steer or 0,2)` (der Wert, den der Kart bekam; `runtime.lua:212`; + = links). `tools/validation/telemetry_export.py`: Spalte `steer` (21 Spalten), `steering_value` MEASURED; Logs von Builds vor S5-06 (18 oder 20 Spalten) bleiben lesbar und melden `NOT MEASURED`. Rein additiv und nur mit `racing.cap_log=1` aktiv. 10-Hz-Takt: die Spalte liefert die Kennlinie (Lenkwert zu Gierrate im Rennen), keine Verzugsmessung auf Schrittebene.
+
+### 10.6 Nicht gemessen oder nicht geprüft
+
+* Photon-Latenz (Gerät bis Bild) und die Abtastung echter Sticks: **NOT MEASURED**; Pad-Hardware (nur das virtuelle uinput-Pad der Sprint-2-Probes): **NOT TESTED**.
+* Szenen mit dem Spieler in der Engine (feste Kurse mit Stickprofil): **NOT TESTED**; die Spalte `steer` macht sie später möglich.
+* Pit-Eingang mit gehaltenem Stick in der Engine: **NOT TESTED** als eigene Szene; geprüft sind die Quelle (Abschnitt 10.1) und der Kopplungstest (Mensch im Rennen = nackter Controller).
+
+### 10.7 Änderung 2 auf Wunsch des Inhabers: Totbereich der Lenkung wird umgerechnet (O-27)
+
+Auf die Frage, ob B-S1 behoben werden kann, hat der Inhaber die Umsetzung verlangt (damit gilt die Sprint-2-Abstimmung als erteilt; Gas und Bremse rechnen den Totbereich schon so um).
+
+**Änderung** (`game/core/kart/input_preferences.lua`, `M.read`, eine Zeile): außerhalb des Totbereichs gilt `x = sign(x) × (|x| - dz) / (1 - dz)`, danach unverändert Kurve (LINEAR/SMOOTH/QUICK) und Empfindlichkeit. Der Totbereich selbst (0 bis 0,4, Voreinstellung 0,2), die Kurven und die Grenzen bleiben. Tastatur, D-Pad-Menüachsen und der ungemappte Zweig (`state.mapped` falsch) sind unberührt. Nur ein zugeordnetes Pad ist betroffen.
+
+| Stickwert | Lenkwert vorher (LINEAR) | nachher (LINEAR) | nachher QUICK | nachher SMOOTH |
+|---|---|---|---|---|
+| 0,20 | 0 | 0 | 0 | 0 |
+| 0,21 | 0,210 | 0,012 | 0,047 | 0,001 |
+| 0,30 | 0,300 | 0,125 | 0,233 | 0,036 |
+| 0,50 | 0,500 | 0,375 | 0,503 | 0,208 |
+| 0,75 | 0,750 | 0,688 | 0,769 | 0,549 |
+| 1,00 | 1,000 | 1,000 | 1,000 | 1,000 |
+
+* **Kein Sprung mehr:** der erste Lenkwert hinter dem Rand ist 0,004 bis 0,003 (Totbereich 0,1 bis 0,4); der Bereich von 0,01 bis 0,2 Lenkwert (bei 12 m/s Gierrate 0,02 bis 0,34 rad/s) ist jetzt mit dem Stick erreichbar, vorher nicht (7 bis 37 % der Streckenlänge, `S5-06-track-steer-demand.txt`). Vollausschlag bleibt 1,0 bei jedem Totbereich.
+* **Kostenpunkt (Gefühl):** mit der Voreinstellung LINEAR lenkt ein mittlerer Ausschlag 0,5 jetzt 0,375 statt 0,5. Wer den alten mittleren Ausschlag will: **QUICK lenkt jetzt bei 0,5 mit 0,503**, also fast wie vorher LINEAR, und beginnt am Rand ohne Sprung. Die Voreinstellung bleibt LINEAR (kein Eingriff in gespeicherte Profile).
+* **Prüfungen:** `tests/steering_feel.lua` (186 Assertions) nagelt die neue Kennlinie fest (kein Sprung am Rand für fünf Totbereiche, Vollausschlag, Monotonie, Kurven, Empfindlichkeit); `tests/input_devices.lua` (Wert −0,73 → −0,6625) und `tests/settings_model.lua` (0,5 → −0,375, zwei Stellen) auf die neue Rechnung angepasst; `audio_access_persistence` (nimmt `settings_model` mit) besteht. Die KI und die Tastatur benutzen den Weg nicht.
+* **Grenzen:** keine echte Pad-Hardware, keine Kalibrierung echter Sticks (`NOT TESTED`, siehe O-29); das virtuelle uinput-Pad der Engine-Probes läuft durch dieselbe Strecke. Rücknahme: die eine Zeile in `input_preferences.lua` auf `if x*x+y*y<=deadzone*deadzone then x=0 end` zurücksetzen (und die drei Testwerte zurück).

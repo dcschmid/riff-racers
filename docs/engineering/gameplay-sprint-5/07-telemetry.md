@@ -221,3 +221,25 @@ Endstand des Arbeitsbaums über `12ac83b6`. Rohdaten `baseline/S5-05-*`.
 | T-58 | `./tools/validate --quick` auf dem Endstand | **PASS**, 266 s (nach der Anpassung der zwei Audio-Prüfungen; vorher FAIL in `test_audio_slide`, `test_audio_air`) |
 | T-59 | `tests/audio_slide.lua`, `tests/audio_air.lua` (geändert) auf neuem **und** altem Stand | **PASS** auf beiden |
 | T-60 | `sha256sum -c protected-paths.sha256`, `game.project` | **PASS**, 0 Abweichungen |
+
+## 15. S5-06: verwendete Test-IDs (Lenkung und Controller-Latenz)
+
+Start-Commit `6a98dbe7`, Arbeitsbaum; Rohdaten `baseline/S5-06-*`. Seed 731 (Engine-Smoke, fünf Fahrer, Iron Chorus), sonst Reglerszenen ohne Zufall (60 Hz).
+
+| ID | Gegenstand | Ergebnis |
+|---|---|---|
+| T-61 | CAP-Spalte `steer` (21 Spalten; `devcap.lua`, `telemetry_export.py`, `tests/test_telemetry_export.py` 9 Tests): Engine-Smoke mit `racing.cap_log=1`, 10 270 Kart-Zeilen, alle mit 21 Spalten, Lenkwert −1,0 bis 0,96, Export 2054 Samples | **PASS**; `steering_value` jetzt MEASURED, Logs mit 18 oder 20 Spalten melden NOT MEASURED |
+| T-62 | `tools/validation/steering_probe.lua` (ST-01..ST-06), Startkart und alle zwölf Karts | Ausgabe byte-gleich, alle zwölf Karts lenken gleich (`S5-06-steering-probe.txt`) |
+| T-63 | `tests/steering_feel.lua` (neu, 175 Assertions, nach T-72: 186, Lua 5.4 und LuaJIT), in `lua_modules.py` CORE (138. Modul; `tests/test_validate_suite.py` angepasst); Gegenprobe: ein eingebautes Glättungsfilter im Controller lässt den Test rot werden | **PASS** |
+| T-64 | `tools/validation/steering_demand.lua`: Lenkbedarf unter dem Totbereich je Strecke | 7,0 / 28,9 / 23,7 / 19,1 / 36,7 % der Länge (`S5-06-track-steer-demand.txt`), Schätzung aus dem Knotenzug |
+| T-65 | `./tools/defold input-smoke` (Tastatur: Start, Beschleunigung, Drift/Boost, Pause/Resume, Recovery, Restart) | **PASS** |
+| T-66 | `./tools/defold pit-gamepad-probe` (virtuelles uinput-Pad: Boxenbedienung, Boxengasse 15,65 s, Mindesttempo 12,3 m/s) | **PASS** |
+| T-67 | `input_devices` (33), `controls_model` (100), `rewind_input`, `grid_tyre_input` (15), `pitstop` (174), `audio_engine_inputs` | **PASS** |
+| T-68 | 13 geschützte KI-Tests (`ai_calibration`, `ai_perf`, `ai_race`, `ai_random`, `competitive_ai`, `pace_lab`, `race_pace_report`, `reactions_isolation`, `reactions`, `revenge`, `rivalry`, `weather_ai`, `weather_puddle_ai`) | alle Exit 0 (kein Spielcode geändert) |
+| T-69 | `./tools/validate --quick` | **PASS**, 302 s (1412 Tests) |
+| T-70 | `./tools/defold smoke` mit `racing.cap_log=1,racing.ai_telemetry=1` | **PASS** (fünf Fahrer, drei gültige Runden) |
+| T-71 | `sha256sum -c protected-paths.sha256`, `game.project` (e2e0641a…) | **PASS**, 0 Abweichungen, unverändert |
+| T-72 | Totbereich der Lenkung umgerechnet (`input_preferences.lua`, `02-driving-feel.md` 10.7): `tests/steering_feel.lua` 186 Assertions (Lua 5.4 und LuaJIT), `tests/input_devices.lua` (33) und `tests/settings_model.lua` (112) an die neue Rechnung angepasst, `audio_access_persistence`, `controls_model`, `grid_tyre_input`, `gameplay` | **PASS**; Probe `S5-06-steering-probe-before.txt` gegen `-after.txt`: nur die ST-04-Zeilen ändern sich |
+| T-73 | Engine, virtuelles Pad, nach der Änderung: `pit-gamepad-probe` (Boxengasse 15,68 s, vorher 15,65 s), `settings-gamepad-smoke` (Achsen), `menu-gamepad-smoke`, `input-smoke` | alle **PASS** |
+| T-74 | `./tools/validate --quick` nach der Änderung | **PASS**, 283 s (1412 Tests) |
+| T-75 | `sha256sum -c protected-paths.sha256`, `game.project` nach der Änderung | **PASS**, 0 Abweichungen, unverändert |

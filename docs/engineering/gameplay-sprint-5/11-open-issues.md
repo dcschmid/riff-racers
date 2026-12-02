@@ -105,6 +105,14 @@ Keiner dieser Punkte ist ein belegter Defekt; es sind uneindeutige oder fehlende
 | O-25 | Zwei Sprint-4-Audio-Tests wurden durch die Änderungen rot (`tests/audio_slide.lua`, `tests/audio_air.lua`: knappe Zählwerte einer einzelnen abgetasteten KI-Rennspur) | **Behoben auf Anweisung des Inhabers** („entscheide du“): die Einzelspur-Schwellen sind minimal robust gemacht (Drift auf mindestens drei von fünf Strecken, Sprünge und Landungen als Summe beider Strecken, ein gehörter Rivalenton auf einer der beiden, Stopp-Pegel der echten Runden 0,015); die Prüfabsicht ist gleich; beide Tests bestehen auf dem neuen und dem alten Stand. `./tools/validate --quick` grün. Das volle Gate lief nicht (`NOT TESTED`) | `DONE` (volles Gate `NOT TESTED`) |
 | O-26 | Strategie-Rennen verschieben sich unter dem Endstand (Boxenbesuche gesamt 50 → 40, Schadensereignisse 117 → 116, ein Seed je Szenario; Regeln halten). Ob das Zufall oder Wirkung der Änderungen 2 und 3 ist, ist nicht getrennt | Mehr-Seed-Prüfung der Strategie, vor S5-14 bis S5-19 | `NOT TESTED` |
 
+## 4e. Offene Punkte aus S5-06 (Belege in `02-driving-feel.md` §10)
+
+| Nr. | Punkt | Entscheidung / Stand | Status |
+|---|---|---|---|
+| O-27 | **Pad lenkte unterhalb des Totbereichs nicht und sprang an seiner Kante** (`input_preferences.lua`: Totbereich 0,2 nicht auf den Restweg umgerechnet; Stickwert 0,21 → Lenkwert 0,21 LINEAR, 0,335 QUICK; 7 bis 37 % der Streckenlänge brauchen einen Lenkwert zwischen 0,01 und 0,2) | **Geändert auf Wunsch des Inhabers:** `x = sign × (|x|-dz)/(1-dz)` wie bei Gas und Bremse; 0,21 → 0,012, Vollausschlag 1,0. Kostenpunkt: LINEAR lenkt bei 0,5 jetzt 0,375 statt 0,5, QUICK bei 0,5 mit 0,503 (fast der alte Wert). `02-driving-feel.md` 10.7. Echte Pad-Hardware `NOT TESTED` (O-29) | `DONE` |
+| O-28 | Tastatur und D-Pad lenken digital (Vollausschlag im ersten Lesen) | nicht geändert (eine Rampe wäre eine neue Verzögerung); bei Bedarf eigener Auftrag mit Spieltest | `OPEN` (keine Aktion) |
+| O-29 | Photon-Latenz (Gerät bis Bild), echte Sticks, Pad-Hardware; Engine-Szenen mit dem Spieler und festen Stickprofilen, Pit-Eingang mit gehaltenem Stick in der Engine | `NOT MEASURED` / `NOT TESTED`; die neue CAP-Spalte `steer` erlaubt später die Kennlinie im Rennen | `NOT TESTED` |
+
 ## 5. Nächste Schritte (nicht automatisch)
 
-Es ist nichts offen, was S5-06 blockiert; O-20 (Bremse über der Obergrenze) und O-26 (Mehr-Seed-Strategie) bleiben Entscheidungen. Auf Auftrag des Inhabers startet **S5-06**. Dieses Paket startet kein weiteres Paket.
+Es ist nichts offen, was S5-07 blockiert; O-20 (Bremse über der Obergrenze) und O-26 (Mehr-Seed-Strategie) bleiben Entscheidungen. Auf Auftrag des Inhabers startet **S5-07**. Dieses Paket startet kein weiteres Paket.

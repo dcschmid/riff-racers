@@ -317,7 +317,7 @@ local function sample(st,session)
     for i,k in ipairs(session.karts) do
         local d=race.drivers[i]
         rows[i]={i,d.position,d.laps,round(k.track_distance,1),round(k.track_lateral,1),round(k.speed,1),k.grounded and 0 or 1,k.drifting and 1 or 0,
-            (k.boost_time or 0)>0 and 1 or 0,d.finished and 1 or 0,round(k.x,1),round(k.z,1),round(k.y,1),round(d.finish_time or 0,2),k.pit and k.pit.state or "",k.pit and round(k.pit.service,3) or 0,k.tyres and round(k.tyres.condition,3) or 1,k.tyres and k.tyres.compound or "dry",round(k.throttle or 0,2),round(k.brake or 0,2)}   -- the last two columns (S5-05): the pedals the kart was given (controller.step sets kart.throttle/kart.brake); appended, so every reader that indexes the row keeps its columns
+            (k.boost_time or 0)>0 and 1 or 0,d.finished and 1 or 0,round(k.x,1),round(k.z,1),round(k.y,1),round(d.finish_time or 0,2),k.pit and k.pit.state or "",k.pit and round(k.pit.service,3) or 0,k.tyres and round(k.tyres.condition,3) or 1,k.tyres and k.tyres.compound or "dry",round(k.throttle or 0,2),round(k.brake or 0,2),round(k.visual_steer or 0,2)}   -- the last three columns: the pedals the kart was given (S5-05; controller.step sets kart.throttle/kart.brake) and the steering value it was given (S5-06; runtime.lua sets kart.visual_steer from controls.steer, + = left); appended, so every reader that indexes the row keeps its columns
         local ai=session.ai[i]
         if ai then ais[i]={tostring(ai.state or ""),tostring(ai.reason or ""),type(ai.route)=="table" and tostring(ai.route.id) or "",round(ai.pressure or 0,2),ai.near_count or 0} end
     end

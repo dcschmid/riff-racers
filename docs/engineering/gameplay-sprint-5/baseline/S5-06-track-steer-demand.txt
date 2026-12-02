@@ -1,0 +1,5 @@
+iron_chorus            length=   1949 needs_steer_0.01-0.2=  7.0% 0.2-1.0= 48.0% >1.0=  0.0%
+razorline_riot         length=   1906 needs_steer_0.01-0.2= 28.9% 0.2-1.0= 37.2% >1.0=  0.0%
+cathedral_of_ash       length=   2521 needs_steer_0.01-0.2= 23.7% 0.2-1.0= 37.5% >1.0=  0.0%
+machine_reign          length=   2467 needs_steer_0.01-0.2= 19.1% 0.2-1.0= 51.1% >1.0=  0.0%
+frostfire_run          length=   2571 needs_steer_0.01-0.2= 36.7% 0.2-1.0= 30.3% >1.0=  0.0%
