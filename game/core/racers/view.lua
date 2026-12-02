@@ -90,6 +90,35 @@ function M.pitch(state,i)
     local visual=state.entries[i]
     return visual and visual.pitch or 0
 end
+-- Cosmetic landing spring (S5-10, O-42): the controller catches a kart up to `ground_snap` above the road and sets it on its ride height in one step, so the model used to drop by up to 0.76 m
+-- in a single frame. The model keeps part of that drop as a height offset that a damped spring brings back to zero (a little compression, then level): `M.lift` is added by the caller to the
+-- model's height only, so the physics (kart.y), the camera and the effects never see it. REDUCED MOTION switches it off (comfort.motion): the kart then lands as before.
+M.LAND_KEEP,M.LAND_LIMIT,M.LAND_FREQ,M.LAND_DAMP=.6,.45,24,.5      -- share of the drop that is kept, metres at most, rad/s, damping ratio
+local function landing_spring(visual,k,dt)
+    if not k.y then return end
+    local was=visual.was_grounded
+    local snap=0
+    if was==false and k.grounded then
+        local expected=(visual.last_y or k.y)+(visual.last_vy or 0)*dt
+        snap=math.max(0,expected-k.y)
+    end
+    visual.was_grounded=k.grounded and true or false
+    visual.last_y,visual.last_vy=k.y,k.vy or 0
+    if require("game.core.environment.comfort").motion() then visual.lift,visual.lift_v=0,0;return end        -- REDUCED MOTION: the kart lands as before
+    if snap>0 then visual.lift=math.min(M.LAND_LIMIT,(visual.lift or 0)+snap*M.LAND_KEEP);visual.lift_v=0 end
+    local lift,velocity=visual.lift or 0,visual.lift_v or 0
+    if lift==0 and velocity==0 then return end
+    local w=M.LAND_FREQ
+    local h=math.min(dt,1/30)                                  -- a long frame (a hitch, the first frame) must not blow the spring up: w x h stays under 1
+    velocity=velocity+(-w*w*lift-2*M.LAND_DAMP*w*velocity)*h
+    lift=lift+velocity*h
+    if lift~=lift or velocity~=velocity or math.abs(lift)>M.LAND_LIMIT*1.5 or (math.abs(lift)<1e-4 and math.abs(velocity)<1e-3) then lift,velocity=0,0 end
+    visual.lift,visual.lift_v=lift,velocity
+end
+function M.lift(state,i)
+    local visual=state.entries[i]
+    return visual and visual.lift or 0
+end
 -- Glowing brake discs: the `heat` constant of the wheel models (lowpoly.fp). One value per axle, written only when it changes (and once more when it drops to zero).
 local function glow_discs(visual)
     local t=visual.tyres
@@ -235,6 +264,7 @@ function M.reset(state)
         visual.front_spin=0
         pit_service.clear(visual)
         visual.pitch,visual.accel,visual.last_speed=0,0,nil
+        visual.lift,visual.lift_v,visual.was_grounded,visual.last_y,visual.last_vy=0,0,nil,nil,nil
         -- a restart during a visible swap: the rubber goes back to its hubs (the machine restarts too)
         if visual.swap>0 then
             visual.swap=0
@@ -306,6 +336,7 @@ function M.step(state,session,dt)
             end
         end
         weight_transfer(visual,k,dt)
+        landing_spring(visual,k,dt)
         go.set_rotation(vmath.quat_rotation_z(-(k.roll or 0)*.35),visual.driver)
         if visual.motion then
             if session.rewind_playback and k.rewind_clip then
