@@ -458,3 +458,48 @@ Auf die Frage, ob B-S1 behoben werden kann, hat der Inhaber die Umsetzung verlan
 * **Kostenpunkt (Gefühl):** mit der Voreinstellung LINEAR lenkt ein mittlerer Ausschlag 0,5 jetzt 0,375 statt 0,5. Wer den alten mittleren Ausschlag will: **QUICK lenkt jetzt bei 0,5 mit 0,503**, also fast wie vorher LINEAR, und beginnt am Rand ohne Sprung. Die Voreinstellung bleibt LINEAR (kein Eingriff in gespeicherte Profile).
 * **Prüfungen:** `tests/steering_feel.lua` (186 Assertions) nagelt die neue Kennlinie fest (kein Sprung am Rand für fünf Totbereiche, Vollausschlag, Monotonie, Kurven, Empfindlichkeit); `tests/input_devices.lua` (Wert −0,73 → −0,6625) und `tests/settings_model.lua` (0,5 → −0,375, zwei Stellen) auf die neue Rechnung angepasst; `audio_access_persistence` (nimmt `settings_model` mit) besteht. Die KI und die Tastatur benutzen den Weg nicht.
 * **Grenzen:** keine echte Pad-Hardware, keine Kalibrierung echter Sticks (`NOT TESTED`, siehe O-29); das virtuelle uinput-Pad der Engine-Probes läuft durch dieselbe Strecke. Rücknahme: die eine Zeile in `input_preferences.lua` auf `if x*x+y*y<=deadzone*deadzone then x=0 end` zurücksetzen (und die drei Testwerte zurück).
+
+## 11. O-20 nachgeholt: Bremse über der eigenen Obergrenze (B-1), auf Wunsch des Inhabers mit Abbruchkriterien
+
+Stand: 2026-12-02, Ausgangs-Commit `f4d6a822`. Der Inhaber hat die Korrektur von B-1 beauftragt (Vorschlag: Änderung für alle Fahrer, danach A/B über viele Seeds, Rücknahme bei Verfehlen der Kriterien).
+
+**Änderung** (`game/core/kart/controller.lua`, eine Zeile): `forward = math.max(maximum, math.min(forward, previous_forward - t.braking_force*dt))` statt `math.min(forward, previous_forward) - t.braking_force*dt`. Das Abklingen über der eigenen Obergrenze ist jetzt **eine** Verzögerung von höchstens `braking_force` ab der Geschwindigkeit zu Beginn des Schritts; sie addiert sich nicht mehr auf die Bremse, die schon gewirkt hat. Unter der Obergrenze ändert sich nichts. Rücknahme: die alte Zeile (siehe 9.4) wiederherstellen.
+
+**Wirkung (Reglerszenen, Startkart):**
+
+| Fall | vorher | nachher |
+|---|---|---|
+| Bremsweg aus 25 m/s, neuer Satz (+6 %) | 11,13 m | 11,13 m |
+| ohne Reifenmodell | 11,81 m | 11,81 m |
+| halb abgefahren (Zustand 0,5) | 11,89 m | 12,38 m |
+| ganz abgefahren (Zustand 0,0) | 11,62 m | 13,49 m |
+| Vollbremsung abseits der Straße aus 25 m/s | 8,1 m (2 × Kraft) | 11,8 m |
+| Vollbremsung nach einem Boost aus 33 m/s | 16,3 m | 20,7 m |
+| Boxengasse (Tempo 16) aus 25 m/s | 8,4 m | 11,8 m |
+
+Damit bremst ein abgefahrener Satz aus der Höchstgeschwindigkeit länger als ein neuer (vorher kürzer als halb abgefahren): die Reihenfolge frisch < ohne Modell < halb < abgefahren stimmt jetzt für jede Startgeschwindigkeit. Die Probe `L-06` vergleicht seitdem den neuen Quelltext mit der alten Form (aus dem Quelltext geladen, Datei unberührt).
+
+**A/B über viele Seeds (Abnahmekriterien vorab festgelegt):**
+
+| Kriterium | Ergebnis |
+|---|---|
+| Rundenzeit der KI innerhalb ±0,3 % | **erfüllt:** 73,712 → 73,568 s (−0,2 %, ±0,23 s, |z| 0,6), 20 Rennen (Iron Chorus, Razorline Riot × Seeds 1..10, Headliner, 3 Runden, gepaart), `baseline/O-20-ai-ab-20races.txt` |
+| Verteidigungen und Führungswechsel nicht klar schlechter (< 2 Standardfehler) | **erfüllt:** Verteidigungen 11,55 → 11,10 (−3,9 %, |z| 0,4), Führungswechsel 4,00 → 4,05 (+1 %); Überholungen 8,45 → 6,95 (−18 %, |z| 1,6, nicht belegt), Kontakte −11 % (|z| 1,0), Zwischenfälle −13 % (|z| 1,0) |
+| Strategie-Rennen: Regeln halten | **erfüllt:** 70 Läufe (zehn Seeds × sieben Szenarien), alle Exit 0; Boxenbesuche je Seed 43,3 → 44,5 (+1,2 ± 1,9, nicht belegt), `baseline/O-20-strategy-multiseed.txt` |
+| 13 Schutztests der KI, `validate --quick`, Smokes | siehe 07-telemetry.md T-77..T-82 |
+
+Die frühere Befürchtung (ein einzelnes Rennen verschiebt sich um bis zu 2,7 s und die Zweikämpfe ändern sich) ist für einzelne Rennen weiter richtig: jede Physikänderung mischt ein 12-Fahrer-Rennen neu. Über 20 gepaarte Rennen gibt es aber keinen belegten Unterschied in Tempo oder Zweikämpfen; eine kleine Abnahme der Überholungen (−18 %) ist nicht auszuschließen. **Entscheidung: angenommen.**
+
+### 11.1 Testprotokoll für den echten Controller (O-27, O-29; etwa zehn Minuten)
+
+Voraussetzung: ein echtes Pad am Rechner, Iron Chorus, Headliner, Trockenrennen. Einstellungen: STEERING DEADZONE 0,2 (Voreinstellung), SENSITIVITY 1,0.
+
+1. **Mitte:** Stick loslassen, 10 s geradeaus fahren. *Erwartung:* der Kart zieht nicht zur Seite. *Wenn er driftet:* STEERING DEADZONE um 0,05 erhöhen und notieren, bei welchem Wert er ruhig liegt.
+2. **Feines Lenken:** eine lange, flache Kurve (zum Beispiel die Kurve nach der Startgeraden) mit leichtem Stick fahren, ohne zu pendeln. *Erwartung:* eine ruhige Linie; der Stick muss dafür ein Stück über den Totbereich hinaus bewegt werden, nicht zackig.
+3. **Mittlere Ausschläge:** dieselbe Strecke mit STEERING RESPONSE LINEAR, danach QUICK. *Frage:* welche Einstellung fühlt sich beim halben Stickweg richtig an (LINEAR lenkt dort 0,375, QUICK 0,503)? Notieren, welche Sie lieber als Voreinstellung hätten.
+4. **Haarnadel:** eine enge Kurve voll eingeschlagen. *Erwartung:* der volle Lenkausschlag ist erreichbar, kein „Nachschieben“.
+5. **Links-rechts:** schnelle Richtungswechsel bei hohem Tempo. *Erwartung:* der Kart folgt dem Stick ohne Verzögerung und ohne Überschwingen.
+6. **Loslassen:** aus voller Lenkung den Stick loslassen. *Erwartung:* der Kart hört sofort auf zu drehen, das Heck rutscht kurz nach und fängt sich.
+7. **Bremsen:** auf der Geraden aus Höchstgeschwindigkeit voll bremsen, einmal mit neuem Satz, einmal nach einigen Runden verschlissen. *Erwartung:* der verschlissene Satz braucht merklich länger (bis +21 %, aus 25 m/s 13,5 gegenüber 11,1 m).
+
+Rückmeldung bitte als kurze Liste: Punkt, „passt“ oder „passt nicht“, bei „passt nicht“ ein Satz. Daraus folgt entweder nichts, oder eine Voreinstellung (LINEAR → QUICK, ein Einzeiler in `schema.lua`), oder ein anderer Totbereich.

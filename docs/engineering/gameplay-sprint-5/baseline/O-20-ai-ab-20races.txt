@@ -1,0 +1,16 @@
+# O-20 A/B: 20 analytic AI races (iron_chorus, razorline_riot x seeds 1..10, headliner, 3 laps); base = HEAD f4d6a822 (git archive), new = working tree with the ease-down fix
+races compared: 20 (unusable: new [], base [])
+metric              base       new     diff   diff%    +-se   |z| up/down
+mean_lap          73.712    73.568   -0.144   -0.2%   0.234   0.6 9/11
+passes             8.450     6.950   -1.500  -17.8%   0.942   1.6 6/12
+defenses          11.550    11.100   -0.450   -3.9%   1.070   0.4 9/10
+kart_contacts      9.800     8.700   -1.100  -11.2%   1.140   1.0 9/11
+incidents          5.350     4.650   -0.700  -13.1%   0.715   1.0 9/10
+mistakes          34.950    33.350   -1.600   -4.6%   1.270   1.3 4/14
+lead_changes       4.000     4.050   +0.050   +1.2%   0.535   0.1 9/7
+grudges            1.250     1.000   -0.250  -20.0%   0.383   0.7 6/7
+wall_contacts      0.000     0.000   +0.000   +0.0%   0.000   0.0 0/0
+p1p2_avg           1.492     1.229   -0.264  -17.7%   0.189   1.4 7/13
+squeezes          16.150    16.200   +0.050   +0.3%   1.362   0.0 8/11
+resets             0.100     0.000   -0.100 -100.0%   0.069   1.5 0/2
+recoveries         0.000     0.000   +0.000   +0.0%   0.000   0.0 0/0

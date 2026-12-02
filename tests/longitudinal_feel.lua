@@ -98,4 +98,30 @@ k=kart(15); step(k,{brake=1})
 check(math.abs((15-forward(k))/DT-tuning.braking_force)<1e-9,"a dry full brake is the braking force of the tuning")
 k=kart(15); step(k,{})
 check(math.abs((15-forward(k))/DT-tuning.coast_drag)<1e-9,"coasting is the coast drag of the tuning")
-print(string.format("LONGITUDINAL FEEL PASS: %d pedal, cap-approach, tyre-brake and unchanged-start assertions",count))
+-- 5. S5-06 follow-up (O-20): above its own cap a kart eases down at most the braking force, and a brake that is already acting does not stack a second deceleration on top.
+-- Before, worn rubber (a lower cap) braked SHORTER from the top speed than a fresh set, and a full brake off the road or after a boost slowed at twice the force.
+local function stop_from(speed,setup)
+    local x=kart(speed); setup(x)
+    local x0,z0=x.x,x.z
+    for _=1,60*10 do
+        x.speed_scale,x.traction_scale,x.tyre_brake=nil,nil,nil
+        if x.tyre_set then local fast,traction,stop=tyres.pace(x.tyre_set,{wetness=0}); x.speed_scale,x.traction_scale,x.tyre_brake=fast,traction,stop end
+        step(x,{brake=1}); if forward(x)<=0.1 then break end
+    end
+    return math.sqrt((x.x-x0)^2+(x.z-z0)^2)
+end
+local function with_set(condition) return function(x) local set=tyres.new("dry");set.condition=condition;x.tyre_set=set end end
+local top=tuning.maximum_speed
+local d_fresh,d_plain,d_half,d_spent=stop_from(top,with_set(1)),stop_from(top,function() end),stop_from(top,with_set(0.5)),stop_from(top,with_set(0))
+check(d_fresh<d_plain and d_plain<d_half and d_half<d_spent,string.format("from the top speed: fresh %.2f < no tyre model %.2f < half worn %.2f < spent %.2f m (a worn set no longer brakes shorter)",d_fresh,d_plain,d_half,d_spent))
+k=kart(top+8); k.boost_time=0
+local before=forward(k); step(k,{brake=1})
+check(math.abs((before-forward(k))/DT-tuning.braking_force)<1e-9,"a full brake above the cap (after a boost) slows by the braking force once, not twice")
+k=kart(top+8); before=forward(k); step(k,{})
+check((before-forward(k))/DT<=tuning.braking_force+1e-9 and (before-forward(k))/DT>=tuning.coast_drag-1e-9,"coasting above the cap eases down by the braking force at most")
+k=kart(top+8); before=forward(k); k.brake_scale=0.5; step(k,{brake=1})
+check(math.abs((before-forward(k))/DT-tuning.braking_force)<1e-9,"a weak brake above the cap is still eased down by the braking force (the ease-down is not a pedal), never more")
+k=kart(10); before=forward(k); step(k,{brake=1})
+check(math.abs((before-forward(k))/DT-tuning.braking_force)<1e-9,"below the cap nothing changed")
+
+print(string.format("LONGITUDINAL FEEL PASS: %d pedal, cap-approach, tyre-brake, above-cap and unchanged-start assertions",count))

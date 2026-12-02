@@ -244,3 +244,10 @@ Start-Commit `6a98dbe7`, Arbeitsbaum; Rohdaten `baseline/S5-06-*`. Seed 731 (Eng
 | T-74 | `./tools/validate --quick` nach der Änderung | **PASS**, 283 s (1412 Tests) |
 | T-75 | `sha256sum -c protected-paths.sha256`, `game.project` nach der Änderung | **PASS**, 0 Abweichungen, unverändert |
 | T-76 | O-26: `tests/strategy_races.lua` mit `STRATEGY_SEED` (zehn Seeds 731 und 101..109), sieben Szenarien, `12ac83b6` gegen Arbeitsbaum (LuaJIT, 140 Läufe), Auswertung `tools/validation/strategy_ab.py` | **PASS** (Regeln halten in allen Läufen); Boxenbesuche −1,4 ± 1,5 je Seed (nicht belegt), Szenarien gemischt, Rohdaten `baseline/S5-06-strategy-multiseed.txt` |
+| T-77 | O-20: `tests/longitudinal_feel.lua` (189 Assertions, fünf neue für das Abklingen über der Obergrenze; Gegenprobe: die alte Zeile lässt „spent 11,62 < half 11,89 m“ rot werden), Lua 5.4 und LuaJIT; `longitudinal_probe` L-06 vergleicht jetzt neue gegen alte Form | **PASS** |
+| T-78 | O-20: 20 gepaarte analytische KI-Rennen (Iron Chorus, Razorline Riot × Seeds 1..10, Headliner, 3 Runden), `f4d6a822` gegen Arbeitsbaum, `tools/validation/ai_ab.py` | Rundenzeit −0,2 % (|z| 0,6), Verteidigungen −3,9 %, Führungswechsel +1 %, alle < 2 Standardfehler (`O-20-ai-ab-20races.txt`) |
+| T-79 | O-20: Strategie-Rennen, zehn Seeds × sieben Szenarien, Arbeitsbaum gegen `f4d6a822` (70 Läufe) | Regeln halten (alle Exit 0); Boxenbesuche +1,2 ± 1,9 je Seed (nicht belegt) (`O-20-strategy-multiseed.txt`) |
+| T-80 | O-20: 13 geschützte KI-Tests auf dem Endstand | alle Exit 0 |
+| T-81 | O-20: `./tools/validate --quick` | **PASS**, 266 s |
+| T-82 | O-20: `./tools/defold smoke`, `foundation-smoke --difficulties headliner --laps 1` (Seed 731, 12 Fahrer, 93,1 s), `pit-gamepad-probe`; `sha256sum -c protected-paths.sha256`, `game.project` | **PASS**; 0 Abweichungen, unverändert |
+

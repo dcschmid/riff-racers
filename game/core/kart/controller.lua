@@ -92,7 +92,9 @@ function M.step(k, input, t, world, env, dt, emit)
         forward = forward + t.acceleration*1.5*(1-input.brake)*taper*dt
     else k.boost_strength = 0 end
     -- Ease down from a boost or onto offroad, without abrupt speed snaps.
-    if forward > maximum then forward = math.max(maximum, math.min(forward,previous_forward) - t.braking_force*dt) end
+    -- S5-06 follow-up (O-20): the ease-down is one deceleration of at most braking_force from the speed the step started at. It was `math.min(forward,previous_forward) - braking_force*dt`, which stacked on top
+    -- of the brake that had already acted (a braking kart above its cap slowed at twice the force; worn rubber braked shorter from the top speed than a fresh set).
+    if forward > maximum then forward = math.max(maximum, math.min(forward, previous_forward - t.braking_force*dt)) end
     forward = math.max(-t.reverse_speed, forward)
     local ratio = util.clamp(math.abs(forward)/t.maximum_speed, 0, 1)
     local curve = t.steering_low_speed + (t.steering_high_speed-t.steering_low_speed)*ratio

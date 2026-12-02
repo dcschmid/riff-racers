@@ -209,14 +209,17 @@ end
 
 -- L-06 braking above the kart's own top speed (after a boost, onto the grass, with worn rubber, at the pit lane's pace): the controller eases a kart down to its cap at the
 -- braking force (the line `if forward > maximum`) and the pedal brakes on top. Current controller against a variant in which the ease-down floor is taken from the speed before the
--- pedal (one expression changed, loaded from the source text; the file on disk is not touched).
+-- pedal (one expression changed, loaded from the source text; the file on disk is not touched). Since O-20 the file holds the fixed form and the variant is the old one.
+-- S5-06 follow-up (O-20): the controller now holds the `b` form; "variant" is then the OLD form (ease-down stacked on the pedal), so the scene shows what the fix changed.
 local function variant_controller()
     local file = assert(io.open("game/core/kart/controller.lua", "r")); local src = file:read("a"); file:close()
     local a = "forward = math.max(maximum, math.min(forward,previous_forward) - t.braking_force*dt)"
-    local b = "forward = math.max(maximum, math.min(forward,previous_forward - t.braking_force*dt))"
-    local i, j = src:find(a, 1, true)
+    local b = "forward = math.max(maximum, math.min(forward, previous_forward - t.braking_force*dt))"
+    local from, to = a, b
+    local i, j = src:find(from, 1, true)
+    if not i then from, to = b, a; i, j = src:find(from, 1, true) end
     if not i then return nil end
-    return assert(load(src:sub(1, i - 1) .. b .. src:sub(j + 1), "controller_variant"))()
+    return assert(load(src:sub(1, i - 1) .. to .. src:sub(j + 1), "controller_variant"))()
 end
 local variant = variant_controller()
 local function above_cap(label, setup, plan, which)
