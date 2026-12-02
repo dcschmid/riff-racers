@@ -81,7 +81,6 @@ function M.sample(state,session,time)
         for i=1,M.KARTS do if state.trails[i].peak>0 or state.power[i]>0 then trail.clear(state.trails[i]);state.power[i]=0 end end
         return
     end
-    local amount=math.max(w.road_wetness,w.snow_amount)
     local live=false
     for i=1,M.EVENTS do if time-state.ev_a[i].w<1.6 then live=true end end
     state.bursts_live=live
@@ -99,7 +98,9 @@ function M.sample(state,session,time)
         local drv=session.race.drivers[i]
         local standing=session.puddle_state and session.puddle_state[i] and session.puddle_state[i].depth or 0
         local p,drift,signed=0,0,0
-        if amount>=.03 or standing>0 then p,drift,signed=power(k,w,standing) end
+        -- the road under THIS kart (k.road_local, S5-13: the racing line dries before its side, a roof stays drier), the very numbers its grip and its marks read; the global weather without a local surface
+        local road=k.road_local or w
+        if math.max(road.road_wetness,road.snow_amount)>=.03 or standing>0 then p,drift,signed=power(k,road,standing) end
         if drv and drv.finished then p=0 end
         local tr=state.trails[i]
         -- a kart that moved far in one step (respawn, replay cut) has not thrown spray on the way

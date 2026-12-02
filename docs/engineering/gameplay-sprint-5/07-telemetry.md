@@ -376,3 +376,4 @@ Start-Commit `53ccfd76`, Arbeitsbaum; Rohdaten `baseline/S5-13-wet-line-probe.tx
 | T-151 | WL-05: Neustart (gleiche Optionen, 297 Messpunkte, 0 Unterschiede), Boxengasse, Feldrennen Razorline Riot `rain_front` Saat 99, 11 Runden, 17 Reifenwechsel | Wetter-Tabellen dieselben Objekte, Fortschritt nie rückwärts, Teilnehmerarten gleich |
 | T-152 | WL-06: Eingabe (Quelltextsuche ohne Kommentare, 400 s Wetter mit 8 Wechseln) | kein Treffer, Teilnehmerarten gleich |
 | T-153 | `tests/wet_line.lua` (neu, 354 Assertions, 144. Modul in `lua_modules.py`; ohne W-1 rot) | **PASS** |
+| T-154 | O-53/O-54 (Nachtrag): Gischt und Qualm-Prüfung lesen die Straße unter dem Kart, Spuren ab 0,25 | `tests/weather_gpu.lua` 729 Assertions (Gischt: Linie 0 gegen Seite wie Himmel; ohne den Eingriff rot), `tests/racers_tyres.lua` (Prüfung mit Kart), `tests/wet_line.lua` 354: PASS |

@@ -193,8 +193,8 @@ Im Feldrennen mit Stopps (WL-05) wählten die Fahrer: SPEED 3-mal vor dem Regen 
 | ID | Befund (vorher gemessen) | Behoben |
 |---|---|---|
 | W-1 | **Zwei Schwellen für „nass“.** Die HUD-Zeile `WET ROAD` kam ab Nässe 0,22 (`ui/hud/weather.lua`), das Wort des Bandes unter dem Kart (`lines.word`), die Reifenwahl-Anzeige (`forecast.now`) und die Ansage nach Regenende (`manager.announcement`) sagen erst ab 0,25 `DAMP`. Folge: bis zu 17 Sekunden eines Rennens (Iron Chorus `light_shower` Saat 11) las das HUD „WET ROAD“ über einer Straße, deren Bänder `DRY` hießen (3 Sekunden bei Machine Reign `rain_front`) | Ja: eine Zahl in `game/ui/hud/weather.lua` (0,22 auf 0,25), Gate `tests/wet_line.lua` Abschnitt 1; danach 0 solche Sekunden in allen Läufen |
-| W-2 | Gischt (`render/weather_spray.lua`) und die Nässe des Straßen-Shaders (`render/weather_look.lua`) lesen die **globale** Straße, Reifenspuren (`weather_marks.lua`, `k.road_local`), Pfützen, Geräusch unter dem Kart und HUD-Worte die **lokale**: 60 s nach Regenende steht die globale Straße bei 0,33 (Gischt, nasser Glanz), die Linie bei 0,01 (Grip 0,999) | Nein (Schnittstellennotiz an Sprint 3, Abschnitt 9.6; O-53) |
-| W-3 | Die Reifenspuren der nassen Art beginnen bei 0,22 (`weather_marks.lua`), die Worte erst bei 0,25 | Nein (Sprint 3; O-54) |
+| W-2 | Gischt (`render/weather_spray.lua`), die Trockenprüfung des Reifenqualms (`racers/tyres.dry`) und die Nässe des Straßen-Shaders (`render/weather_look.lua`) lasen die **globale** Straße, Reifenspuren (`weather_marks.lua`, `k.road_local`), Pfützen, Geräusch unter dem Kart und HUD-Worte die **lokale**: 60 s nach Regenende steht die globale Straße bei 0,33 (Gischt), die Linie bei 0,01 (Grip 0,999). Sprint 3 (AP-08) hatte beides nur im Starkregen verglichen, wo es gleich ist | Ja (auf Auftrag des Inhabers, Entscheidung beim Agenten): Gischt und Qualm-Prüfung lesen `k.road_local` (O-53). Der Straßen-Shader bleibt global: er hat einen Wert für das ganze Bild |
+| W-3 | Die Reifenspuren der nassen Art begannen bei 0,22 (`weather_marks.lua`), die Worte erst bei 0,25 | Ja: beide Schwellen der Spuren auf 0,25 (O-54) |
 
 Bereits erfüllt (belegt): Stetigkeit der Haftung, Abtrocknen mit Grund und nicht schlagartig (Seite braucht 144 bis 289 s), ein Ereignis je Keyframe, Wetter, Grip und Wort aus denselben Zahlen (mit W-1), Strategievorteile je nach Ort und Zeit (9.4), Neustart gleich, keine Eingabewirkung.
 
@@ -206,8 +206,9 @@ Bereits erfüllt (belegt): Stetigkeit der Haftung, Abtrocknen mit Grund und nich
 | Reifenwahl links (`forecast.now`) | global | 0,25 DAMP, 0,6 WET | gleiche Schwellen |
 | Ansagen (`manager.announcement`, `surface_announcement`) | global | 0,25, 0,30 | Regenende nennt die Straße |
 | Grip, Bremsen, Traktion | lokal (Band unter dem Kart) | stetig | für jeden gleich |
-| Pfützenfüllung, Reifenspuren, Geräusch unter dem Kart | lokal | 0,22 für die Spur der nassen Art | O-54 |
-| Gischt, Straßen-Shader, Reifenqualm und Scheibenglut (`racers/tyres.dry`) | global | glatt | O-53: auf der trockenen Linie bleibt die Gischt, solange die Seite nass ist |
+| Pfützenfüllung, Reifenspuren, Geräusch unter dem Kart | lokal | 0,25 für die Spur der nassen Art (vorher 0,22) | O-54 erledigt |
+| Gischt, Reifenqualm und Scheibenglut (`racers/tyres.dry(session,kart)`) | lokal (`k.road_local`), ohne lokale Straße die globale | glatt | O-53 erledigt: auf der trockenen Linie keine Gischt, dafür Sperrqualm wie beim trockenen Grip |
+| Nässe des Straßen-Shaders (`weather_look.lua`), Farbe der Gischtwolke (`weather_spray.lua` `cfg`) | global | glatt | ein Wert für das ganze Bild, bewusst nicht lokal |
 
 Wer die Wetterworte, die Gischt oder die Spuren anfasst, nimmt die Zahlen der lokalen Bänder (`lines.state`, `k.road_local`), nicht eine neue Quelle; die Regel „was gezeichnet wird, ist, was greift“ steht im Kopf von `lines.lua`.
 

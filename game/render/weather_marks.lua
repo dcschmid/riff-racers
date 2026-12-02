@@ -47,12 +47,12 @@ local function decide(k,w,lock,front)
     local tight=drift>.3 and SPACING_TIGHT or SPACING
     local snow=w.snow_amount
     if front then
-        if lock>.5 and snow<=.10 and w.road_wetness<=.22 then return 0,clamp(lock*(.6+.4*k.speed/20),0,1),LOCK_WIDTH.front,drift,SPACING end
+        if lock>.5 and snow<=.10 and w.road_wetness<=.25 then return 0,clamp(lock*(.6+.4*k.speed/20),0,1),LOCK_WIDTH.front,drift,SPACING end
         return nil
     end
     if snow>.10 then return 2,clamp(snow*1.3,0,1)*clamp((k.speed-1.5)/6,.4,1),.46+.24*drift,drift,tight end
     local wet=w.road_wetness
-    if wet>.22 then return 1,clamp(wet^.8,0,1)*clamp((k.speed-2)/9,.25,1)*(.65+.35*drift),.38+.20*drift,drift,tight end
+    if wet>.25 then return 1,clamp(wet^.8,0,1)*clamp((k.speed-2)/9,.25,1)*(.65+.35*drift),.38+.20*drift,drift,tight end
     if lock>.5 then return 0,clamp(lock*(.6+.4*k.speed/20),0,1),LOCK_WIDTH.rear+.04*drift,drift,SPACING end
     if drift>.35 then return 0,clamp(drift,0,1)*(1-wet*1.2),.30+.12*drift,drift,tight end
     return nil

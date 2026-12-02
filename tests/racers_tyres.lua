@@ -100,6 +100,10 @@ assert(t.lock_front==0 and t.smoke_front==0,"reversing does not lock the wheels"
 assert(tyres.dry(nil)==1 and tyres.dry({})==1 and tyres.dry({weather={enabled=false,road_wetness=1}})==1,"no weather system, dry road")
 assert(tyres.dry({weather={enabled=true,road_wetness=0,snow_amount=0}})==1,"a dry road is dry")
 assert(tyres.dry({weather={enabled=true,road_wetness=.5,snow_amount=0}})==0,"a wet road is not")
+-- S5-13: with a kart, the road under that kart (k.road_local): dry on the racing line while the sky's road is still wet, wet beside it
+local sky={weather={enabled=true,road_wetness=.33,snow_amount=0}}
+assert(tyres.dry(sky,{road_local={road_wetness=.01,snow_amount=0}})>.95 and tyres.dry(sky,{road_local={road_wetness=.33,snow_amount=0}})==0 and tyres.dry(sky,{})==tyres.dry(sky),"the dry check reads the road under the kart")
+assert(tyres.dry({weather={enabled=false}},{road_local={road_wetness=1,snow_amount=0}})==1,"no weather system, dry road, whatever a stale local road says")
 assert(tyres.dry({weather={enabled=true,road_wetness=0,snow_amount=.2}})==0,"a snowy road is not")
 local damp=tyres.dry({weather={enabled=true,road_wetness=.15,snow_amount=0}})
 assert(damp>0 and damp<1,"a damp road is in between: "..damp)
