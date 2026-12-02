@@ -1,0 +1,27 @@
+# quick run (DM-01, 03..06) with game/core/pit/damage.lua and tyres.lua of d9ca3ff9/321423dc, i.e. BEFORE S5-12; DM-02 (field races) of the old code are listed last (older probe, same numbers):
+DM DM-01 causes collision(min 11.0 full 22.0 gain 0.50, wall x1.00 kart x0.60) landing(min 17.5 full 24.0 gain 0.45) hazard 0.20 failed_shortcut 0.10 scrub(rate 0.030/s cap 0.12 after 0.8s on rough ground at 14+ m/s) overload(below 0.12 rate 0.012/s cap 0.30) cooldown 1.5s max 1.0 warn 0.18 serious 0.40 pit_threshold 0.30
+DM DM-01 collision damage by closing speed (m/s): 8.0:wall 0.000 kart 0.000 | 10.9:wall 0.000 kart 0.000 | 11.0:wall 0.125 kart 0.075 | 14.0:wall 0.227 kart 0.136 | 18.0:wall 0.364 kart 0.218 | 22.0:wall 0.500 kart 0.300 | 25.0:wall 0.500 kart 0.300
+DM DM-01 landing damage by vertical speed (m/s; authored risk-ramp landings measured 9.2..15.9): 9.2:0.000 | 15.9:0.000 | 17.4:0.000 | 17.5:0.113 | 20.0:0.242 | 24.0:0.450 | 30.0:0.450
+DM DM-01 hits to the levels: wall at 22 m/s 0.500 (serious from 0.40), wall at 18 m/s 0.364, kart at 22 m/s 0.300, kart at 18 m/s 0.218; the warning is 0.18, the AI asks for a stop from 0.30
+DM DM-03 A a 22 m/s wall hit while the worn-out set is being overloaded (condition 0.10, 1 s of overload before): gain 0.000
+DM DM-03 B the same hit with no overload running: gain 0.500
+DM DM-03 C a 22 m/s wall hit 0.5 s after 2 s on rough ground: gain 0.000
+DM DM-03 D a wall hit (0.500) and a 24 m/s landing 1 s later: landing gain 0.000
+DM DM-03 E thirty more ticks of the same contact: gain 0.000; the next hit 1.6s later: gain 0.500
+DM DM-03 G a kart contact (14 m/s) and a wall hit (22 m/s) of one racer in the same tick: kart first 0.136 (1 events, cause collision), wall first 0.500 (1 event, cause wall hit)
+DM DM-03 H wall hit at 8 m/s on a shortcut: failed shortcut first 0.100 (1 events, cause failed shortcut), wall first 0.100 (1 events, cause failed shortcut); a wall without shortcut 0.000
+DM DM-03 H wall hit at 14 m/s on a shortcut: failed shortcut first 0.100 (1 events, cause failed shortcut), wall first 0.227 (1 events, cause wall hit); a wall without shortcut 0.227
+DM DM-03 H wall hit at 22 m/s on a shortcut: failed shortcut first 0.100 (1 events, cause failed shortcut), wall first 0.500 (1 events, cause wall hit); a wall without shortcut 0.500
+DM DM-03 F a kart contact of two racers (one event for each, the same tick): both are damaged once: 0.259 / 0.259, tyre_damage events 2
+DM DM-04 effects damage 0.00 (healthy): grip x1.000 slide x1.000 steer x1.000 | top speed x1.000 traction x1.000 | stop from 25 m/s 11.1 m | drift peak 12.5 deg | yaw rate at full lock 1.502 rad/s | wear per 86 s lap 0.0550
+DM DM-04 effects damage 0.18 (DAMAGED): grip x0.960 slide x0.971 steer x0.982 | top speed x0.978 traction x0.966 | stop from 25 m/s 11.4 m | drift peak 13.2 deg | yaw rate at full lock 1.475 rad/s | wear per 86 s lap 0.0669
+DM DM-04 effects damage 0.30 (DAMAGED): grip x0.934 slide x0.952 steer x0.970 | top speed x0.964 traction x0.944 | stop from 25 m/s 11.5 m | drift peak 13.8 deg | yaw rate at full lock 1.457 rad/s | wear per 86 s lap 0.0749
+DM DM-04 effects damage 0.40 (SERIOUS): grip x0.912 slide x0.936 steer x0.960 | top speed x0.952 traction x0.925 | stop from 25 m/s 11.7 m | drift peak 14.3 deg | yaw rate at full lock 1.442 rad/s | wear per 86 s lap 0.0815
+DM DM-04 effects damage 0.60 (SERIOUS): grip x0.868 slide x0.904 steer x0.940 | top speed x0.927 traction x0.888 | stop from 25 m/s 11.9 m | drift peak 15.3 deg | yaw rate at full lock 1.412 rad/s | wear per 86 s lap 0.0947
+DM DM-04 effects damage 1.00 (SERIOUS): grip x0.780 slide x0.840 steer x0.900 | top speed x0.879 traction x0.813 | stop from 25 m/s 12.4 m | drift peak 17.7 deg | yaw rate at full lock 1.353 rad/s | wear per 86 s lap 0.1211
+DM DM-05 repair: damage 0.500 -> 0.000 after the change of set (cause false, time false); a wall hit 0.1 s later: 0.500; set number 2
+DM DM-05 a racer held at its bay takes no damage (pit_halt): 0.000; a finished racer: 0.000
+DM DM-06 clean reference iron_chorus (solo AI, 3 laps, dry): lap times 77.02/73.47/76.28, tyre_damage events 0, largest damage 0.000, scrub 0.000, overload 0.000
+DM DM-06 clean reference razorline_riot (solo AI, 3 laps, dry): lap times 80.17/78.78/79.08, tyre_damage events 0, largest damage 0.000, scrub 0.000, overload 0.000
+DM DM-02 field race iron_chorus (12 AI, 3 laps, headliner, seed 731): damage events 4 {collision=4}, orphans (no origin event) 0, repeats inside the quiet gap 0
+DM DM-02 field race razorline_riot (12 AI, 3 laps, headliner, seed 731): damage events 8 {collision=4 track hazard=4}, orphans (no origin event) 0, repeats inside the quiet gap 0

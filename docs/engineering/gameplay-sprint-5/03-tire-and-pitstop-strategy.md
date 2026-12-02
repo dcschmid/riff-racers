@@ -90,3 +90,54 @@ Abweichung von der Dokumentation `docs/pit-strategy.md`: dort stehen 0,079 Versc
 * **Strategiemodell der KI (O-45):** `pace_quadratic` 0,92 und die Pace-Kurve passen nicht mehr zu den Messwerten (Abschnitt 5). Wer die Kurve anfasst (Sprint 8), muss die KI-Stoppentscheidung gleichzeitig neu eichen (Mehr-Seed-Prüfung mit `tools/validation/strategy_ab.py`, `STRATEGY_SEED` in `tests/strategy_races.lua`).
 * **Keine Stopp-Pflicht:** diese Datei und der Test erzwingen weder eine Stoppanzahl noch einen Stopp; die 3- und 5-Runden-Rennen brauchen auf diesen Strecken trocken keinen.
 * **Nicht vorhanden:** Reifentemperatur, Reifendruck, weitere Mischungen, eine Verschleißanzeige in Zahlen für den Spieler außer dem Zustand.
+
+## 8. Reifenschäden (S5-12): Auslöser, Formeln, Folgen, Repros
+
+Modul `game/core/pit/damage.lua`, Daten `pitstop.json` `damage`; Probe `tools/validation/damage_probe.lua` (DM-01..DM-06, Ausgabe `baseline/S5-12-damage-probe.txt`, der Stand vor dem Eingriff in `baseline/S5-12-damage-probe-before.txt`), Gate `tests/tyre_damage.lua` (53 Assertions). **Würfel gibt es nicht:** jede Zahl ist eine Funktion von Ereignis oder Zustand; ein Plattfuß im Sinne eines zufälligen Reifenplatzers existiert nicht und wurde nicht eingeführt.
+
+### 8.1 Auslöser (alle sind Ereignisse des Rennbusses oder ein Zustand)
+
+| Ursache (Name im Spiel) | Auslöser und Quelle | Schaden | Gate |
+|---|---|---|---|
+| WALL HIT | `significant_collision` `kind="barrier"` (`kart/body.script`, nur bei Eindringtiefe > 0) | `collision(v)`: 0 unter 11 m/s, dann 0,5 × (0,25 + 0,75 × Anteil bis 22 m/s): 0,125 bei 11, 0,227 bei 14, 0,364 bei 18, 0,500 ab 22 | Lücke 1,5 s |
+| COLLISION | `significant_collision` `kind="kart"` (`race/contact.lua`, ein Ereignis je Kart) | wie Wand, mal 0,6 (0,075 / 0,136 / 0,218 / 0,300) | Lücke 1,5 s |
+| HEAVY LANDING | `land` mit `impact_speed` ≥ 17,5 m/s (`kart/controller.lua`) | 0,113 bei 17,5, 0,242 bei 20, 0,45 ab 24; die gemessenen Rampenlandungen (9,2 bis 15,9 m/s) kosten nichts | Lücke 1,5 s |
+| TRACK HAZARD | `hazard_hit` (`track/gimmicks.lua`) | 0,20 | Lücke 1,5 s |
+| FAILED SHORTCUT | `special_route_failed` mit Grund ≠ `recovery` (`track/routes.lua`; die Wand einer Abkürzung ab 6 bis 7 m/s) | 0,10 | Lücke 1,5 s |
+| ROUGH GROUND | Zustand: abseits der Strecke, ≥ 14 m/s, am Boden, länger als 0,8 s, keine freigegebene Abkürzung | 0,03 je Sekunde, insgesamt höchstens 0,12 je Satz | keine Lücke, langsam; Meldung nur beim Überschreiten von DAMAGED/SERIOUS |
+| WORN OUT | Zustand: Satz unter 0,12 Zustand, ≥ 8 m/s | 0,012 je Sekunde × Tempoanteil, insgesamt höchstens 0,30 je Satz | wie oben |
+
+Nichts davon gilt für einen Fahrer in der Box (`pit_halt`), nach der Zielflagge oder außerhalb der Phase `racing`. Schaden, Meldung und Folgen sind für den Spieler und jede KI dieselben (der Fahrer ist nur eine Nummer). Wer sie hört: HUD (ein Callout beim Überschreiten von DAMAGED 0,18 und SERIOUS 0,40, Ursache als Titel), Assistent/Reifenzeile, KI-Strategie (Stopp ab 0,30, Grund `DAMAGE`), Rewind (Highlight `damage_loss` nur bei SERIOUS), Telemetrie.
+
+### 8.2 Folgen für das Fahren (`TY` DM-04, Startkart, trockene Strecke; unbeschädigt = 1,000)
+
+| Schaden | Stufe | Haftung | Rutsch | Lenkung | Höchsttempo | Traktion | Bremsweg 25 m/s | Drift 20 m/s | Gierrate Vollausschlag | Verschleiß je Runde |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 0,00 | – | 1,000 | 1,000 | 1,000 | 1,000 | 1,000 | 11,1 m | 12,5° | 1,502 rad/s | 0,055 |
+| 0,18 | DAMAGED | 0,960 | 0,971 | 0,982 | 0,978 | 0,966 | 11,4 m | 13,2° | 1,475 | 0,067 |
+| 0,30 | DAMAGED (KI-Stopp) | 0,934 | 0,952 | 0,970 | 0,964 | 0,944 | 11,5 m | 13,8° | 1,457 | 0,075 |
+| 0,40 | SERIOUS | 0,912 | 0,936 | 0,960 | 0,952 | 0,925 | 11,7 m | 14,3° | 1,442 | 0,082 |
+| 0,60 | SERIOUS | 0,868 | 0,904 | 0,940 | 0,927 | 0,888 | 11,9 m | 15,3° | 1,412 | 0,095 |
+| 1,00 | SERIOUS | 0,780 | 0,840 | 0,900 | 0,879 | 0,813 | 12,4 m | 17,7° | 1,353 | 0,121 |
+
+Die Kurven sind glatt und gedeckelt (höchstens 22 % Haftung, 16 % Rutsch, 10 % Lenkung); der Satz bleibt auch bei Schaden 1,0 steuerbar. Eine Reifenwarnung gibt es in zwei Stufen (DAMAGED, SERIOUS) mit der Ursache im Titel, sonst nichts. Die Reparatur ist **nur** der Wechsel des Satzes in der Box (`tyres.reset`): Schaden, Ursache, Lückenzeit, Vorfallsmenge, Reibung und Überlast sind weg, ein Treffer 0,1 s danach zählt wieder voll (DM-05).
+
+### 8.3 Befunde dieses Pakets und ihre Behebung
+
+| ID | Befund (vorher gemessen) | Behoben |
+|---|---|---|
+| D-1 | **Schleichschaden verschluckte echte Treffer.** ROUGH GROUND und WORN OUT setzten bei jedem Schritt die Lückenzeit der Treffer: ein Wandtreffer mit 22 m/s 0,5 s nach einem Grasschnitt oder auf einem leeren Satz kostete **0,000 statt 0,500** (DM-03 A und C); die Ursache wurde vom nächsten Schleichschritt überschrieben | Ja: nur ein einzelnes Ereignis setzt Lücke und Ursache; ein Schleichschaden benennt nur, solange noch kein Treffer da ist (`damage.lua` `hurt`) |
+| D-2 | **Eine Wand auf einer Abkürzung kostete 0,1 statt der Wand.** Die Wand ruft zuerst `wall_contact` (`special_route_failed`, ab 6 m/s, 0,1), erst dann `significant_collision` (ab 11 m/s): die Lücke verschluckte die Wand (0,100 statt 0,227 bei 14 m/s und 0,100 statt 0,500 bei 22 m/s; umgekehrte Reihenfolge 0,227 / 0,500). Ein Kart-Kontakt gefolgt von einer Wand im selben Tick: 0,136 statt 0,500 | Ja: ein Vorfall, ein Schaden: innerhalb der Lücke legt eine gravierendere Ursache (FAILED SHORTCUT < Kart/Landung/Hindernis < WALL HIT) die Differenz bis zu ihrem eigenen Betrag nach und übernimmt den Namen; eine mildere oder gleiche kostet nichts. Beide Reihenfolgen: dasselbe Ergebnis (0,227 / 0,500); höchstens zwei Ereignisse, nie eine Summe |
+
+Engine-Beleg: in 263 Wandtrials der echten Engine (`collision-probe`) kommt `wall_contact` immer vor `significant_collision`; ein Treffer mit 17,2 m/s kostet 0,335 (WALL HIT), wie in der Formel (`baseline/S5-12-engine-wall-order.txt`).
+
+Weiter gilt (bereits korrekt, durch DM-02/03/06 und `tests/tyre_damage.lua` belegt): die Referenzrunde (Iron Chorus und Razorline Riot, 3 Runden solo, trocken) hat 0 Ereignisse und 0 Schaden; in je einem Feldrennen mit 12 Fahrern (Headliner, Seed 731, 3 Runden) hat jeder Schaden ein Ursprungsereignis im selben Tick (Iron Chorus 4 Treffer, Razorline Riot 4 Treffer und 4 Hindernisse, **0 Waisen**, 0 Wiederholungen in der Lücke); 60 Ticks derselben Berührung sind ein Ereignis; ein Kontakt zweier Karts schadet jedem einmal (2 Ereignisse, je 0,259 bei 20 m/s); ein Landen nach einem Wandtreffer innerhalb 1,5 s zählt zum selben Vorfall (0 Zusatz, gewollt).
+
+### 8.4 Repros
+
+```text
+python3 tools/validation/run_lua.py tools/validation/damage_probe.lua          # DM-01..DM-06, voller Lauf (4 min, Feldrennen); "quick" lässt DM-02 aus (30 s)
+python3 tools/validation/run_lua.py tests/tyre_damage.lua                      # das Gate (53 Assertions)
+```
+
+Test-IDs und Befunde in `07-telemetry.md` §22, offene Punkte in `11-open-issues.md` 4k.

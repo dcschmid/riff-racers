@@ -93,4 +93,55 @@ events.emit(s.bus,"significant_collision",{driver_id=1,kind="barrier",impact_spe
 s.race.drivers[2].finished=true
 events.emit(s.bus,"significant_collision",{driver_id=2,kind="barrier",impact_speed=25})
 check(#s.log==0,"nothing happens to a racer in the bay or past the flag")
+-- 11. S5-12: a slow cause never swallows or renames a real hit. Rough ground and a spent set add damage every tick; before, each tick started the quiet gap, so a wall hit within 1.5 s
+-- of a cut across the grass (or at any time on a spent set) cost nothing and the next gradual tick renamed the damage.
+s=session();k=s.karts[1];k.surface="offroad";k.speed=22
+for _=1,120 do damage.step(s,1,k,1/60);s.clock.time=s.clock.time+1/60 end
+k.surface="road"
+local before_hit=k.tyres.damage
+check(before_hit>0 and k.tyres.damage_cause=="rough ground" and k.tyres.damage_time==nil,"rough ground names its damage and starts no quiet gap")
+s.clock.time=s.clock.time+.5
+events.emit(s.bus,"significant_collision",{driver_id=1,kind="barrier",impact_speed=22})
+check(math.abs(k.tyres.damage-before_hit-damage.collision(22,D.barrier_scale))<1e-9,"a wall hit half a second after a cut costs its full damage")
+check(k.tyres.damage_cause=="wall hit" and k.tyres.damage_time==s.clock.time,"and names itself")
+k.surface="offroad"
+for _=1,120 do damage.step(s,1,k,1/60) end
+check(k.tyres.damage_cause=="wall hit","a later cut does not rename the hit")
+s=session();k=s.karts[1];k.tyres.condition=.1;k.speed=22
+for _=1,60 do damage.step(s,1,k,1/60);s.clock.time=s.clock.time+1/60 end
+local worn=k.tyres.damage
+events.emit(s.bus,"significant_collision",{driver_id=1,kind="barrier",impact_speed=22})
+check(worn>0 and math.abs(k.tyres.damage-worn-damage.collision(22,D.barrier_scale))<1e-9,"a wall hit while a spent set is giving up costs its full damage")
+check(k.tyres.damage<=D.max,"and the cap holds")
+-- one contact is still one event: the quiet gap of a discrete hit holds against every other discrete cause, and a repeated tick adds nothing
+local hits=#s.log
+for _=1,30 do events.emit(s.bus,"significant_collision",{driver_id=1,kind="barrier",impact_speed=22}) end
+events.emit(s.bus,"land",{driver_id=1,impact_speed=24})
+check(#s.log==hits,"thirty more ticks of the contact and a landing right after it are no further event")
+-- 12. S5-12: one incident, one damage. A wall hit on a shortcut is two events of one contact (the failed shortcut from wall_contact first, then the wall); whatever order the bus delivers
+-- them in, the graver cause counts in full and the milder one is topped up, never added. A hit at the shortcut's own threshold (below the wall damage) still costs the 0.1 of the failed shortcut.
+for _,speed in ipairs({8,14,22}) do
+    local want=math.max(damage.collision(speed,D.barrier_scale),D.route_fail_gain)
+    for order=1,2 do
+        s=session();k=s.karts[1]
+        local function route() events.emit(s.bus,"special_route_failed",{driver_id=1,route_id="r",reason="wall",impact=speed}) end
+        local function hit() events.emit(s.bus,"significant_collision",{driver_id=1,kind="barrier",impact_speed=speed}) end
+        if order==1 then route();hit() else hit();route() end
+        check(math.abs(k.tyres.damage-want)<1e-9,"a wall hit at "..speed.." m/s on a shortcut costs "..want.." in both orders ("..order.."): "..k.tyres.damage)
+        check(k.tyres.damage_cause==(want>D.route_fail_gain and "wall hit" or "failed shortcut"),"and names the graver cause")
+        check(k.tyres.damage<=D.max and #s.log<=2,"at most two events, never a sum")
+    end
+end
+s=session();k=s.karts[1]
+events.emit(s.bus,"significant_collision",{driver_id=1,other_id=2,kind="kart",impact_speed=14})
+events.emit(s.bus,"significant_collision",{driver_id=1,kind="barrier",impact_speed=22})
+check(math.abs(k.tyres.damage-damage.collision(22,D.barrier_scale))<1e-9 and k.tyres.damage_cause=="wall hit","a kart touch and a wall in one tick cost the wall, whichever comes first")
+local after=k.tyres.damage
+for _=1,30 do events.emit(s.bus,"significant_collision",{driver_id=1,kind="barrier",impact_speed=25});events.emit(s.bus,"significant_collision",{driver_id=1,other_id=2,kind="kart",impact_speed=25}) end
+check(k.tyres.damage==after,"the graver cause is not topped up again by a later or a milder one")
+s.clock.time=s.clock.time+D.cooldown+.1
+tyres.reset(k.tyres)
+check(k.tyres.damage_incident==nil,"a change of set clears the incident")
+events.emit(s.bus,"significant_collision",{driver_id=1,kind="barrier",impact_speed=22})
+check(math.abs(k.tyres.damage-damage.collision(22,D.barrier_scale))<1e-9,"and the next hit is a hit like any other")
 print(string.format("TYRE DAMAGE PASS: %d assertions",count))

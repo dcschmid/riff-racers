@@ -341,3 +341,23 @@ Start-Commit `d9ca3ff9`, Arbeitsbaum; Rohdaten `baseline/S5-11-tyre-probe.txt` (
 | T-130 | `tests/tyre_model.lua` (neu, 1473 Assertions, Lua 5.4 und LuaJIT), in `lua_modules.py` CORE (143. Modul; `tests/test_validate_suite.py` angepasst); Gegenprobe: ohne den Deckel `pace_loss_cap` wird der Test rot | **PASS** |
 | T-131 | `./tools/validate --quick` | **PASS**, 309 s |
 | T-132 | `sha256sum -c protected-paths.sha256`, `game.project` | **PASS**, 0 Abweichungen, unverändert (kein Spielcode und kein Reifenparameter geändert; die 13 KI-Schutztests nicht neu gestartet) |
+
+## 22. S5-12: verwendete Test-IDs (Reifenschäden und Plattfüße)
+
+Start-Commit `321423dc`, Arbeitsbaum; Rohdaten `baseline/S5-12-damage-probe.txt` (nach dem Eingriff, voller Lauf) und `baseline/S5-12-damage-probe-before.txt` (vor dem Eingriff). Reglerszenen ohne Zufall (60 Hz, kein Würfel im Modul); Referenzrunde mit der solo fahrenden KI des Rundenprüfstands (Feld geparkt, trocken, Iron Chorus und Razorline Riot, 3 Runden); Feldrennen mit 12 KI (Headliner, 3 Runden, Rennseed 731, Wetter stabil); Linux/Fedora, Lua 5.4 (kein LuaJIT, kein Engine-Lauf).
+
+| ID | Gegenstand | Ergebnis |
+|---|---|---|
+| T-133 | `tools/validation/damage_probe.lua` DM-01: Auslöser und Formeln (Kollision, Landung, Hindernis, Abkürzung, Gras, ausgeleierter Satz) | `03-tire-and-pitstop-strategy.md` §8.1 |
+| T-134 | DM-02: Feldrennen, jeder Schaden gegen das Ursprungsereignis des selben Ticks | Iron Chorus 4, Razorline Riot 8 Schäden, **0 Waisen**, 0 Wiederholungen in der Lücke; vorher und nachher gleich |
+| T-135 | DM-03 A bis F: die ruhige Lücke (Treffer auf einem ausgeleierten Satz, nach Gras, nach einem Treffer, derselbe Kontakt 30 Ticks, zwei Karts) | A und C vorher **0,000**, nachher 0,500 (D-1); E, F, D unverändert (ein Kontakt ein Ereignis, jeder Kart einmal, Landen nach Wand zählt zum Vorfall) |
+| T-136 | DM-03 G und H: Kart plus Wand im selben Tick, Wand auf einer Abkürzung (8 / 14 / 22 m/s), beide Reihenfolgen | vorher 0,100 / 0,100 / 0,100 und 0,100 / 0,227 / 0,500 je nach Reihenfolge, nachher in beiden Reihenfolgen 0,100 / 0,227 / 0,500 (D-2) |
+| T-137 | DM-04: Folgen des Schadens (Haftung, Rutsch, Lenkung, Tempo, Traktion, Bremsweg, Drift, Gierrate, Verschleiß) bei 0 / 0,18 / 0,30 / 0,40 / 0,60 / 1,00 | §8.2: Bremsweg 11,1 bis 12,4 m, Drift 12,5° bis 17,7°, steuerbar bei 1,0 |
+| T-138 | DM-05: Reparatur durch den Wechsel des Satzes, Fahrer in der Box, Fahrer im Ziel | Schaden 0,500 → 0,000, Ursache und Lückenzeit weg, Treffer 0,1 s danach voll 0,500; Box und Ziel 0,000 |
+| T-139 | DM-06: Referenzrunde ohne Schaden (solo, 3 Runden, trocken) | 0 Ereignisse, Schaden 0,000, Gras 0,000, Überlast 0,000 (beide Strecken) |
+| T-140 | `tests/tyre_damage.lua` (53 Assertions, davon 22 neu für D-1 und D-2; ohne den Eingriff rot) und `tests/tyre_model.lua` (Reset löscht `damage_incident`) | **PASS** (Lua 5.4) |
+| T-141 | Nachbarn: `pitstop` (174), `tyre_choice` (2836), `weather_gameplay` (1568), `strategy_races` (Schadensszene: 3 Besuche, 3 Stopps, `damage_after_hit` 0,70, repariert), `tactics_highlights` (31), `hud_tactics` (162), `steering_feel` (186), `tyre_model` (1473) | **PASS** |
+| T-142 | `./tools/validate --quick` (Lua 5.5 über `tools/validation/lua.py`, QA-Python 3.15.2 neu gebaut) | **PASS**, 271 s, Lua und Python exit 0 (erster Lauf mit Lua-5.4-Wrapper: 267 s, ebenfalls PASS) |
+| T-143 | `sha256sum -c protected-paths.sha256`, `game.project` | **PASS**, 0 Abweichungen, `game.project` unverändert |
+| T-144 | Engine: `COLLISION_KINDS=wall ./tools/defold collision-probe` (263 Wandtrials, `collision_probe.lua` loggt die Ereignisreihenfolge von Fahrer 1; Rohdaten `baseline/S5-12-engine-wall-order.txt`) | **PASS**, 263 Trials; `wall_contact` vor `significant_collision` in allen, 0 Umkehrungen; 17,2 m/s Wand = 0,335 WALL HIT (Formel 0,336); Gesamtschaden wächst über die Trials bis zur Grenze 1,0 (die Probe wechselt keinen Satz) |
+| T-145 | LuaJIT: `tyre_damage` 53, `tyre_model` 1473, `pitstop` 174 | **PASS** |

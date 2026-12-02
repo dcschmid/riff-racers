@@ -42,7 +42,7 @@ end
 function M.reset(t,compound)
     t.condition=1.0
     t.set=(t.set or 0)+1
-    t.damage=0;t.damage_cause=nil;t.damage_time=nil;t.scrub=0;t.overload=0
+    t.damage=0;t.damage_cause=nil;t.damage_time=nil;t.damage_incident=nil;t.scrub=0;t.overload=0
     if compound then t.compound=compound end
 end
 -- One fixed step of wear for one racer. `kart` is the controller state (speed/visual_steer/drifting/brake/grounded),

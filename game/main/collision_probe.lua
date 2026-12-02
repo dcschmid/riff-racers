@@ -53,6 +53,11 @@ function M.new(session,path)
     p.cur=place(session,list[1])
     local function on(name,f) events.on(session.bus,name,function(data) if data.driver_id==1 and p.cur then f(data) end end) end
     on("wall_contact",function(data) if (data.impact_speed or 0)>1.0 then p.cur.walls=p.cur.walls+1 end end)
+    -- S5-12: the order of the wall events and the tyre damage of this trial's driver (kart/body.script emits wall_contact, then significant_collision; the route's wall penalty hangs on wall_contact)
+    local function note(token) local c=p.cur; c.order=c.order or {}; if #c.order<10 then c.order[#c.order+1]=token end end
+    on("wall_contact",function(data) if (data.impact_speed or 0)>1.0 then note(string.format("wall_contact@%.1f",data.impact_speed)) end end)
+    on("significant_collision",function(data) note(string.format("significant_collision@%.1f",data.impact_speed or 0)) end)
+    on("tyre_damage",function(data) note(string.format("tyre_damage[%s %.3f]",tostring(data.cause),data.amount or 0)) end)
     on("recovery",function() p.cur.recov=p.cur.recov+1 end)
     on("jump",function() p.cur.jumps=p.cur.jumps+1; if p.cur.t.kind=="jump" then p.cur.takeoff={x=session.karts[1].x,z=session.karts[1].z,v=session.karts[1].speed} end end)
     on("land",function(data) p.cur.lands=p.cur.lands+1; if p.cur.takeoff and not p.cur.landing then p.cur.landing={x=session.karts[1].x,z=session.karts[1].z,air=data.airtime,impact=data.impact_speed} end end)
@@ -94,6 +99,8 @@ local function finish(p,session)
         print(string.format("COLLISION_TRIAL id=%s crossed=%d max_s=%.2f final_s=%.2f inside=%d depth=%.2f walls=%d recov=%d speed=%.1f end_x=%.2f end_z=%.2f end_y=%.2f",
             t.id,c.max_s>0 and 1 or 0,c.max_s,c.s,(c.depth or -9)>0 and 1 or 0,c.depth or -9,c.walls,c.recov,k.speed,k.x,k.z,k.y))
     end
+    local c=p.cur
+    if c.order then print(string.format("COLLISION_DAMAGE id=%s tyre_damage=%.3f order=%s",c.t.id,session.karts[1].tyres and session.karts[1].tyres.damage or -1,table.concat(c.order,">"))) end
 end
 function M.check(p,session,dt)
     if p.done then return end

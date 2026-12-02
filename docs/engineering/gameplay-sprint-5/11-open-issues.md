@@ -157,6 +157,17 @@ Keiner dieser Punkte ist ein belegter Defekt; es sind uneindeutige oder fehlende
 | O-47 | `docs/pit-strategy.md` nennt 0,079 Verschleiß je Runde und die ältere Pace-Tabelle | Doku-Abweichung (Abschnitt 5 der neuen Datei); die alte Datei wurde nicht umgeschrieben (Sprint 8 überarbeitet sie) | `OPEN` (an Sprint 8) |
 | O-48 | Verschleiß und Pace mit einem Menschen, in der Engine und auf der GPU; die Strecken Cathedral of Ash und Thunderforge im Stint | `NOT TESTED` (solo fahrende KI im Ersatz-Prüfstand auf Iron Chorus, Razorline Riot, Machine Reign, Frostfire Run) | `NOT TESTED` |
 
+## 4k. Offene Punkte aus S5-12 (Belege in `03-tire-and-pitstop-strategy.md` §8)
+
+Behoben in diesem Paket: D-1 (Schleichschaden verschluckte echte Treffer) und D-2 (Wand auf einer Abkürzung kostete nur den Fehlschlag), siehe §8.3. Die Regeln, die bleiben und die der Inhaber kennen soll:
+
+| Nr. | Punkt | Entscheidung / Stand | Status |
+|---|---|---|---|
+| O-49 | **Eine Lücke von 1,5 s je Satz zählt eine Berührung als einen Vorfall:** ein Landen nach einem Wandtreffer (oder ein zweiter Wandtreffer, auch ein stärkerer) innerhalb der Lücke kostet nichts mehr; nur eine gravierendere *Art* (FAILED SHORTCUT < Kart, Landung, Hindernis < WALL HIT) legt die Differenz nach | Gewollt (ein Vorfall, ein Schaden, keine Summe), nicht geändert; die Rangfolge steht im Test | `DONE` (keine Aktion) |
+| O-50 | Reihenfolge `wall_contact` (Abkürzung scheitert) vor `significant_collision` (Wand): **in der Engine belegt** (`./tools/defold collision-probe`, 263 Wandtrials, Defold 1.14.1: in keinem Trial kommt `significant_collision` vor `wall_contact`; ein Wandtreffer mit 17,2 m/s kostet 0,335 mit Ursache WALL HIT, wie die Formel). Nicht in der Engine gefahren: ein Wandtreffer mit einer *aktiven* Abkürzung (der Fehlschlag hängt synchron an `wall_contact` und kommt dadurch zwangsläufig davor; beide Reihenfolgen sind im Prüfstand geprüft) | `baseline/S5-12-engine-wall-order.txt`; die Probe `game/main/collision_probe.lua` schreibt dafür eine Zeile `COLLISION_DAMAGE` (nur Probe) | `DONE` |
+| O-51 | Auf einer Abkürzung kostet eine Wand von 6 bis 11 m/s 0,1 (FAILED SHORTCUT), dieselbe Wand daneben nichts (die Wandwirkung beginnt bei 11 m/s) | So gestaltet (die Abkürzung ist ein Risiko), nicht geändert; Entscheidung des Inhabers falls gewünscht | `OPEN` (nur Hinweis) |
+| O-52 | LuaJIT-Lauf der geänderten Tests: `tyre_damage` (53), `tyre_model` (1473) und `pitstop` (174) bestehen auf LuaJIT 2.1 (`run_luajit.py` mit `lupa` im Scratch-venv). Der Wegfall von Lua 5.4 durch das Systemupdate war eine Umgebungsfrage, kein Spielfehler: `tools/validation/lua.py` nutzt jetzt Lua 5.5 (siehe `packages/S5-12.md`) | `DONE` |
+
 ## 5. Nächste Schritte (nicht automatisch)
 
-Es ist nichts offen, was S5-12 blockiert; Entscheidungen sind keine offen (O-45 vom Inhaber bis Sprint 8 belassen); offen sind der Engine-Befund O-41 (an Sprint 6) und die Prüfungen mit echter Pad-Hardware (O-24, O-29, O-37) und das volle Gate nach den neuen Tests (zuletzt grün auf `9d392d0b`). Auf Auftrag des Inhabers startet **S5-12**. Dieses Paket startet kein weiteres Paket.
+Es ist nichts offen, was S5-13 blockiert; Entscheidungen sind keine offen (O-45 vom Inhaber bis Sprint 8 belassen); offen sind der Engine-Befund O-41 (an Sprint 6) und die Prüfungen mit echter Pad-Hardware (O-24, O-29, O-37) und das volle Gate nach den neuen Tests (zuletzt grün auf `9d392d0b`). Auf Auftrag des Inhabers startet **S5-13**. Dieses Paket startet kein weiteres Paket.

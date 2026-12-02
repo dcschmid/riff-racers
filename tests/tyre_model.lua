@@ -130,9 +130,9 @@ check(brake_spent<1,"a spent set brakes worse than the plain brake")
 
 -- 7. A change of set (the service calls tyres.reset): back to a new set, the damage and its causes and the scrub gone, the set number up; the compound as asked or the old one.
 local set=tyres.new("dry")
-set.condition,set.damage,set.damage_cause,set.damage_time,set.scrub,set.overload,set.set=.2,.6,"collision",12,.1,.2,3
+set.condition,set.damage,set.damage_cause,set.damage_time,set.damage_incident,set.scrub,set.overload,set.set=.2,.6,"collision",12,.6,.1,.2,3
 tyres.reset(set,"wet")
-check(set.condition==1 and set.damage==0 and set.damage_cause==nil and set.damage_time==nil and set.scrub==0 and set.overload==0 and set.set==4 and set.compound=="wet","a change of set resets condition, damage, scrub and overload, counts the set and fits the chosen compound")
+check(set.condition==1 and set.damage==0 and set.damage_cause==nil and set.damage_time==nil and set.damage_incident==nil and set.scrub==0 and set.overload==0 and set.set==4 and set.compound=="wet","a change of set resets condition, damage, scrub and overload, counts the set and fits the chosen compound")
 local keep=tyres.new("snow");keep.condition=.4;tyres.reset(keep)
 check(keep.compound=="snow" and keep.condition==1,"without a choice the compound stays")
 local again=tyres.new("dry")
