@@ -37,7 +37,7 @@ STATE = re.compile(r'CUT_PAD x=(\S+) z=(\S+) yaw=(\S+) speed=(\S+) t=(\S+)(?: re
 TRACK_JSON = {'iron_chorus': 'game/worlds/metal/track.json', 'razorline_riot': 'game/worlds/metal/razorline_riot/track.json', 'cathedral_of_ash': 'game/worlds/metal/cathedral_of_ash/track.json',
               'machine_reign': 'game/worlds/metal/machine_reign/track.json', 'frostfire_run': 'game/worlds/metal/frostfire_run/track.json'}
 # name -> (approach speed, lateral error on the ramp in metres over the last 20 m, "from the centre" flag)
-SCENARIOS = {'s12': (12, 0, False), 's15': (15, 0, False), 's18': (18, 0, False), 's20': (20, 0, False), 's21': (21, 0, False), 's22': (22, 0, False), 's25': (25, 0, False),
+SCENARIOS = {'s12': (12, 0, False), 's13': (13, 0, False), 's14': (14, 0, False), 's19': (19, 0, False), 's15': (15, 0, False), 's18': (18, 0, False), 's20': (20, 0, False), 's21': (21, 0, False), 's22': (22, 0, False), 's25': (25, 0, False),
              'a10': (22, 2.2, False), 'a20': (22, 4.4, False), 'late': (22, 0, True),
              'road22': (22, 0, 'road'), 'road25': (25, 0, 'road')}      # road*: the racing line on the road centre, no ramp (the time reference of the jump)
 SIZE = tuple(int(v) for v in os.environ.get('RAMP_SIZE', '640x360').split('x'))                 # engine window (RAMP_SIZE=1280x720 under xvfb-run -s '-screen 0 1280x720x24')
@@ -116,7 +116,7 @@ def drive(engine, spec, line, cap, noise, timeout, port, log, tag, after_recover
                 states = STATE.findall(text[-4000:])
                 if states and float(states[-1][4]) != last_t:
                     x, z, yaw, v, last_t = (float(q) for q in states[-1][:5])
-                    if after_recovery and int(states[-1][5] or 0) > 0: line = after_recovery      # a driver who fell and was set back drives on along the road
+                    if after_recovery and int(states[-1][5] or 0) > 0: line, cap = after_recovery      # a driver who fell and was set back drives on along the road
                     if shots_left and last_t >= shots_left[0]:                 # a picture of the real game frame (Xvfb root window), named by the fixture time of the request
                         subprocess.run(['import', '-window', 'root', str(OUTPUT / 's5-21-shots' / f'{log.stem}-{SIZE[0]}x{SIZE[1]}-t{shots_left.pop(0):04.1f}.png')], check=True, timeout=30)
                     steer, throttle, brake = pilot(line, x, z, yaw, v, cap)
@@ -154,7 +154,9 @@ ROUTE_SCENARIOS = {'pad': (0.0, 22, 0.0, False), 'pad_noisy': (0.07, 22, 0.0, Fa
                    'pad18': (0.0, 18, 0.0, False), 'road18': (0.0, 18, 0.0, True), 'pad14': (0.0, 14, 0.0, False), 'road14': (0.0, 14, 0.0, True),
                    'pad10': (0.0, 10, 0.0, False), 'road10': (0.0, 10, 0.0, True),
                    'lat15': (0.0, 22, 1.5, False), 'lat30': (0.0, 22, 3.0, False), 'lat45': (0.0, 22, 4.5, False), 'lat60': (0.0, 22, 6.0, False), 'lat90': (0.0, 22, 9.0, False),
-                   'dog20': (0.0, 22, 0.0, False, 2.0), 'dog40': (0.0, 22, 0.0, False, 4.0), 'dog60': (0.0, 22, 0.0, False, 6.0), 'dog90': (0.0, 22, 0.0, False, 9.0), 'dog120': (0.0, 22, 0.0, False, 12.0)}   # dog*: the line is pushed sideways 14 m before the mouth, so the kart meets the mouth at an angle      # lat*: the approach starts shifted sideways and must find the mouth
+                   'dog20': (0.0, 22, 0.0, False, 2.0), 'dog40': (0.0, 22, 0.0, False, 4.0), 'dog60': (0.0, 22, 0.0, False, 6.0), 'dog90': (0.0, 22, 0.0, False, 9.0), 'dog120': (0.0, 22, 0.0, False, 12.0),
+                   'pad15': (0.0, 15, 0.0, False), 'pad16': (0.0, 16, 0.0, False), 'pad17': (0.0, 17, 0.0, False),
+                   'fall10': (0.0, 10, 0.0, False, 0.0, 22), 'fall14': (0.0, 14, 0.0, False, 0.0, 22)}   # fall*: start at that speed, after the recovery the pilot drives the road at 22 m/s (the basis of cut_probe.py's timed falls, S5-20)   # dog*: the line is pushed sideways 14 m before the mouth, so the kart meets the mouth at an angle      # lat*: the approach starts shifted sideways and must find the mouth
 
 
 def route_line(track, route, speed=22.0, back=36.0, road=False, lateral=0.0, dog=0.0):
@@ -184,10 +186,11 @@ def run_route(engine, route_id, name, timeout, port, back=36.0):
     route = next(r for r in track['shortcuts'] if r['id'] == route_id)
     noise, speed, lateral, road, *rest = ROUTE_SCENARIOS[name]
     dog = rest[0] if rest else 0.0
+    recover = float(rest[1]) if len(rest) > 1 else float(speed)
     line = route_line(track, route, float(speed), back, road, lateral, dog)
     spec = f'route={route_id},speed={speed},pad=1,after=1,back={back:g}' + (',mode=safe' if road else '')
-    road_line = route_line(track, route, float(speed), back, True, lateral, 0.0)
-    r = drive(engine, spec, line, float(speed), noise, timeout, port, OUTPUT / f'route-{route_id}-{name}.log', f'{route_id}/{name}', None if road else road_line)
+    road_line = route_line(track, route, recover, back, True, lateral, 0.0)
+    r = drive(engine, spec, line, float(speed), noise, timeout, port, OUTPUT / f'route-{route_id}-{name}.log', f'{route_id}/{name}', None if road else (road_line, recover))
     r['scenario'], r['speed'] = name, speed
     return r
 

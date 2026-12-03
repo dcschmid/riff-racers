@@ -525,11 +525,14 @@ Start-Commit `230895f8`; kein Spielcode geändert. Engine: Defold 1.14.1 Debug, 
 | T-232 | ENGINE Pad: `catwalk_cut` 22/25/18/14/10 m/s, Lenkwackeln, Straße als Referenz | complete bei 22/25/18 (Gewinn +1,75 / +1,57 / +2,05 s), `failed:recovery` bei 14 (−0,85 s) und 10 m/s (±0,0 s); Wände 0 / 0 / 0 / 1 / 1 |
 | T-233 | ENGINE Pad: seitlicher Versatz 1,5 bis 9 m, Schrägeinfahrt Versatz 2 bis 12 m auf 14 m | 5 von 5 und 4 von 5 complete (Versatz 9 m mit 1 Wand), 12 m Wiedereinstieg mit 3 Wänden |
 | T-234 | ENGINE Pad Starkregen: Catwalk Cut 22/18/14 m/s, Referenz, seitlich 3 m | complete, complete, `failed:recovery`; Referenz bei 22 m/s mit 2 Wandkontakten |
-| T-235 | ENGINE Pad: `kicker_normal` und `kicker_risk` bei 12/15/18/20/21/22/25 m/s, `a10`, `a20`, `late` | normal sauber ab 15 m/s, risk perfekt ab 20 m/s; 0 Wiedereinstiege; risk −0,2 s (22) / −0,1 s (25); Flugzeit 1,00 / 1,38 s |
+| T-235 | ENGINE Pad: `kicker_normal` und `kicker_risk` bei 12/15/18/20/21/22/25 m/s, `a10`, `a20`, `late` | normal sauber ab 15 m/s (14 nicht), risk perfekt ab 19 m/s (18 nicht); 0 Wiedereinstiege; risk −0,2 s (22) / −0,1 s (25); Flugzeit 1,00 / 1,38 s |
 | T-236 | ENGINE Pad Starkregen: beide Rampen `s20 s22 a20 late`, risk `late` 4 Wiederholungen | alle sauber beziehungsweise perfekt, 0 Wiedereinstiege |
 | T-237 | Gates/Runden: `credited` in allen Rampenläufen | `2-3` in allen Läufen; Routen `complete` bis zum Folge-Gate |
 | T-238 | CENSUS: sechs Rennen Razorline Riot (Headliner 751/761/771 klar, 751/761 Regen, Encore 751) | 6 von 6 beendet; `catwalk_cut` 69 bis 74 % trocken, 70 bis 71 % Regen, 0 Fehler in 371 Einfahrten; Gewinn +1,0 bis +1,4 s trocken, +1,7 bis +1,8 s Regen |
 | T-239 | CENSUS Rampen: Abflüge | normale Rampe 413 von 419 sauber; Risiko 92 von 96 perfekt; Absprünge des Routensprungs 371 von 371 Einfahrten |
 | T-240 | Bilder 1280 × 720 und 1280 × 800, ein Bild je Lauf (22 Bilder, lokal) | Wegmarken lesbar (08 §3); HUD-Hinweis überdeckt den Helm bei 1280 × 800 (O-86) |
 | T-241 | `tests/track_elements.lua` mit Razorline-Pin (289 Assertions); Mutation Breite 4,5 | PASS; Mutation rot |
-
+| T-242 | ENGINE Pad: Catwalk Cut 15/16/17 m/s und Sturz auf der Basis von S5-20 (Start 14/10 m/s, danach 22 m/s) | 17 complete (Absprung 17,0 m/s), 16 `failed:deck`, 15 `failed:recovery`; Sturz 12,55 / 14,47 s gegen Straße 8,85 s = −3,70 / −5,62 s |
+| T-243 | ENGINE Pad: Kicker-Feinläufe `kicker_normal` 13/14, `kicker_risk` 19 m/s | normal 13 und 14 ohne Landezone, risk 19 perfekt |
+| T-244 | Bilder S5-21 neu: Iron Chorus, beide Größen, ein Bild je Lauf (26 Bilder, lokal) | Wegmarken aus 08 §2 bestätigt; HUD-Hinweis über dem Helm (O-86) |
+| T-245 | HUD-Prüfungen nach der Verschiebung (`hud_model`, `hud_ui`, `hud_shapes`, `hud_map`, `hud_detail`, `hud_tactics`) | PASS (hud_ui prüft BC/TC frei bei 1280 × 720) |

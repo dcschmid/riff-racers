@@ -156,6 +156,7 @@ xvfb-run -a python3 tools/validation/ramp_probe.py build/engines/debug/combined/
 RAMP_SIZE=1280x720 RAMP_SHOTS=1.5,2.4,3.6 xvfb-run -a -s '-screen 0 1280x720x24' python3 tools/validation/ramp_probe.py <dmengine> speaker_risk s22   # S5-21, Bilder in build/evidence/s5-21-shots/
 RIFF_TRACK=razorline_riot xvfb-run -a python3 tools/validation/ramp_probe.py <dmengine> route catwalk_cut pad pad_noisy road pad25 road25 pad18 road18 pad14 road14 pad10 road10 lat15 lat30 lat45 lat60 lat90 dog20 dog40 dog60 dog90 dog120   # S5-22, Catwalk Cut
 RIFF_TRACK=razorline_riot RAMP_ROAD_LANE=0.4 xvfb-run -a python3 tools/validation/ramp_probe.py <dmengine> kicker_normal road22 road25   # S5-22, Referenz auf der freien Spur +0,4 m
+RIFF_TRACK=razorline_riot xvfb-run -a python3 tools/validation/ramp_probe.py <dmengine> route catwalk_cut road fall10 fall14 pad15 pad16 pad17   # S5-22 O-87/O-89: Sturz auf der Basis von S5-20, Mindesttempo
 RAMP_SIZE=1280x720 RAMP_SHOTS=2.5 xvfb-run -a -s '-screen 0 1280x720x24' python3 tools/validation/ramp_probe.py <dmengine> route catwalk_cut pad   # S5-22: EIN Bild je Lauf
 RIFF_EXTRA_CONFIG=racing.weather_state=heavy_rain xvfb-run -a python3 tools/validation/ramp_probe.py <dmengine> ...   # erzwungener Starkregen
 ```

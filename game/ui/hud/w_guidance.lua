@@ -7,7 +7,7 @@ local ui=require "game.ui.hud.ui"
 local tokens=require "game.ui.hud.tokens"
 local M={}
 local ARROW_Y=282
-local HOLD_Y=ARROW_Y+84     -- the route line: above the arrow, which stands at the kart's head
+local HOLD_Y=ARROW_Y+110    -- the route line: well above the arrow (at 1280x800 the arrow stands lower than the kart's head; +84 put the line on the helmet, S5-22 O-86)
 local tmp={0,0,0,1}
 function M.build(scene,g)
     local w={last={}}
