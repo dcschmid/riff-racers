@@ -80,6 +80,12 @@ for id, want in pairs(REGISTER) do
             check(math.abs(gap_from - -0.25) < 1e-6 and math.abs(gap_to - 4.0) < 1e-6, id .. ": the free lane between the ramps runs from -0.25 to +4.0 m (found " .. gap_from .. " to " .. gap_to .. ")")
             check(pair.risk.width == 5.0 and pair.normal.width == 9.5, id .. ": the ramps are 9.5 m (normal) and 5.0 m (risk) wide")
         end
+        -- Razorline Kicker (S5-22, engine-measured): ramps 6.2 m (normal, edge at -1.9 m) and 4.4 m (risk, edge at +2.7 m); the free lane (-1.9 to +2.7 m, centre +0.4) is the road reference.
+        if id == "razorline_riot" then
+            local gap_from, gap_to = pair.normal.offset + pair.normal.width / 2, pair.risk.offset - pair.risk.width / 2
+            check(math.abs(gap_from - -1.9) < 1e-6 and math.abs(gap_to - 2.7) < 1e-6, id .. ": the free lane between the ramps runs from -1.9 to +2.7 m (found " .. gap_from .. " to " .. gap_to .. ")")
+            check(pair.risk.width == 4.4 and pair.normal.width == 6.2, id .. ": the ramps are 6.2 m (normal) and 4.4 m (risk) wide")
+        end
     end
     check(site_count == want.jump_sites, id .. ": " .. want.jump_sites .. " jump site(s) (found " .. site_count .. ")")
     local expected_kickers = set(want.route_kickers)

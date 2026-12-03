@@ -1,0 +1,6 @@
+ROUTE heavy_rain razorline_riot catwalk_cut pad       v=22 | outcome=complete gate_t=7.17 walls=0 recovery=0 deck_offroad=0 jumps=1 takeoff_v=22.5 landing_v=22.5 air=1.20 impact=10.4
+ROUTE heavy_rain razorline_riot catwalk_cut road      v=22 | outcome=open gate_t=9.40 walls=2 recovery=0 deck_offroad=0 jumps=0 takeoff_v=- landing_v=- air=- impact=-
+ROUTE heavy_rain razorline_riot catwalk_cut pad18     v=18 | outcome=complete gate_t=8.65 walls=0 recovery=0 deck_offroad=0 jumps=1 takeoff_v=18.0 landing_v=18.5 air=1.25 impact=11.2
+ROUTE heavy_rain razorline_riot catwalk_cut road18    v=18 | outcome=open gate_t=10.77 walls=0 recovery=0 deck_offroad=0 jumps=0 takeoff_v=- landing_v=- air=- impact=-
+ROUTE heavy_rain razorline_riot catwalk_cut pad14     v=14 | outcome=failed:recovery gate_t=- walls=1 recovery=9 deck_offroad=59 jumps=1 takeoff_v=14.8 landing_v=0.1 air=1.45 impact=14.5
+ROUTE heavy_rain razorline_riot catwalk_cut lat30     v=22 | outcome=complete gate_t=7.20 walls=0 recovery=0 deck_offroad=0 jumps=1 takeoff_v=22.3 landing_v=22.3 air=1.20 impact=10.4

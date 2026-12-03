@@ -21,7 +21,7 @@ Stand: 2026-12-03. Dieses Register wächst mit den Paketen: pro Paket die Gate-M
 | S5-17 | `pit_advice` | Vorrenn-Reifenwahl, Pit-Empfehlungen | `tools/validation/pit_advice_probe.lua` |
 | S5-18 | `pit_tactics` | Undercut, Overcut, Verkehr nach Pitout, Gassenzeit der Strategie | `tools/validation/pit_tactics_probe.lua` |
 | S5-19 | `pit_individual` | Individuelle Boxenentscheidungen der zwölf Fahrer, Schutz der Persönlichkeit | `tools/validation/pit_strategy_probe.lua` |
-| S5-20 | `track_elements` | Register der Abkürzungen und Sprünge der fünf Strecken, Landestreifen, Mundloch und Gate; ab S5-21 zwei Zeilen zur Rampengeometrie der Speaker-Jump-Rampen (freie Gasse −0,25 bis +4,0 m, 9,5 / 5,0 m breit) | `tools/validation/track_elements_probe.lua`, `tools/validation/track_elements_engine.py`, `tools/validation/ramp_probe.py` (S5-21, Engine, kein Teil von validate) |
+| S5-20 | `track_elements` | Register der Abkürzungen und Sprünge der fünf Strecken, Landestreifen, Mundloch und Gate; ab S5-21 je zwei Zeilen zur Rampengeometrie der Speaker-Jump-Rampen (freie Gasse −0,25 bis +4,0 m, 9,5 / 5,0 m breit) und der Kicker-Rampen (−1,9 bis +2,7 m, 6,2 / 4,4 m) | `tools/validation/track_elements_probe.lua`, `tools/validation/track_elements_engine.py`, `tools/validation/ramp_probe.py` (S5-21, Engine, kein Teil von validate) |
 
 ## 2. S5-14: die fünf Profiltests und die Boxenregeln (`tests/race_length.lua`, 330 Assertions, 10 s)
 
@@ -117,7 +117,7 @@ Konstruierte Zustände auf dem Zwölf-Fahrer-Prüfstand von `tests/strategy.lua`
 
 Mutationen, alle rot: zusätzliches Merkmal (`nerve`) gelesen; Wahrnehmungsrauschen auf 40 %; Schreiben in den Fahrer; Schaden eines Fahrers wirkt auf alle.
 
-## 8. S5-20: das Elementregister (`tests/track_elements.lua`, 287 Assertions seit S5-21, rund 1 s)
+## 8. S5-20: das Elementregister (`tests/track_elements.lua`, 289 Assertions seit S5-22, rund 1 s)
 
 Gegen die echten, von der Laufzeit gebauten Strecken (kein Rennen, keine Engine); schreibt den Bestand fest (Zahl und Namen), damit eine Änderung das Register (`04-shortcuts-and-jumps.md`) mitzieht, und prüft jedes Element gegen die Regeln, auf die der Routencode sich schon stützt.
 
@@ -129,6 +129,7 @@ Gegen die echten, von der Laufzeit gebauten Strecken (kein Rennen, keine Engine)
 | TE-T4 | Mundloch und Gate: kein Race-Gate am Mundloch und mindestens 10 m Anlauf zwischen dem Gate davor und dem Mundloch; **einzige festgeschriebene Ausnahme** `maintenance_cut` (Gate 16 am Mundloch, 0 m; O-78): ändert sich die Lage, schlägt das Gate an und Register und O-78 sind nachzuziehen |
 | TE-T5 | Fehlbestand: Razorline Riot B und Iron Chorus B sind benannt, Cathedral Circuit hat keine Lücke |
 | TE-T6 (S5-21) | Iron Chorus, Speaker Jump: freie Gasse zwischen den Rampen von −0,25 bis +4,0 m und Breiten 9,5 / 5,0 m (die Ergebnisse der Engine-Läufe in `04-shortcuts-and-jumps.md` §10 hängen daran); Mutation Breite 9,0: rot |
+| TE-T7 (S5-22) | Razorline Riot, Kicker: freie Gasse zwischen den Rampen von −1,9 bis +2,7 m und Breiten 6,2 / 4,4 m (die Ergebnisse in `04-shortcuts-and-jumps.md` §11 hängen daran); Mutation Breite 4,5: rot |
 
 Mutationen, alle rot: Mundloch-Ausnahme entfernt; eine zusätzliche Abkürzung erwartet; eine dritte Sprungstelle erwartet; Routenlänge umgekehrt; Landetempo-Grenze verschärft.
 
@@ -153,5 +154,8 @@ xvfb-run -a python3 tools/validation/track_elements_engine.py build/engines/debu
 xvfb-run -a python3 tools/validation/ramp_probe.py build/engines/debug/combined/x86_64-linux/dmengine speaker_risk [s12 .. s25 a10 a20 late road22]   # S5-21, Rampe, Gamepad-Pfad; RIFF_TRACK=<strecke>, RAMP_ROAD_LANE=2 für die Referenz
 xvfb-run -a python3 tools/validation/ramp_probe.py build/engines/debug/combined/x86_64-linux/dmengine route amp_cut [pad pad_noisy road]   # S5-21, Abkürzung, Gamepad-Pfad
 RAMP_SIZE=1280x720 RAMP_SHOTS=1.5,2.4,3.6 xvfb-run -a -s '-screen 0 1280x720x24' python3 tools/validation/ramp_probe.py <dmengine> speaker_risk s22   # S5-21, Bilder in build/evidence/s5-21-shots/
+RIFF_TRACK=razorline_riot xvfb-run -a python3 tools/validation/ramp_probe.py <dmengine> route catwalk_cut pad pad_noisy road pad25 road25 pad18 road18 pad14 road14 pad10 road10 lat15 lat30 lat45 lat60 lat90 dog20 dog40 dog60 dog90 dog120   # S5-22, Catwalk Cut
+RIFF_TRACK=razorline_riot RAMP_ROAD_LANE=0.4 xvfb-run -a python3 tools/validation/ramp_probe.py <dmengine> kicker_normal road22 road25   # S5-22, Referenz auf der freien Spur +0,4 m
+RAMP_SIZE=1280x720 RAMP_SHOTS=2.5 xvfb-run -a -s '-screen 0 1280x720x24' python3 tools/validation/ramp_probe.py <dmengine> route catwalk_cut pad   # S5-22: EIN Bild je Lauf
 RIFF_EXTRA_CONFIG=racing.weather_state=heavy_rain xvfb-run -a python3 tools/validation/ramp_probe.py <dmengine> ...   # erzwungener Starkregen
 ```

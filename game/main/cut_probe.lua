@@ -145,7 +145,7 @@ function M.check(p,session,dt)
     if p.done then return end
     local k=session.karts[1]
     p.time=p.time+dt; p.tick=p.tick+1
-    if p.o.pad and p.tick%4==0 then print(string.format("CUT_PAD x=%.3f z=%.3f yaw=%.4f speed=%.2f t=%.2f",k.x,k.z,k.yaw,k.speed,p.time)) end
+    if p.o.pad and p.tick%4==0 then print(string.format("CUT_PAD x=%.3f z=%.3f yaw=%.4f speed=%.2f t=%.2f rec=%d",k.x,k.z,k.yaw,k.speed,p.time,p.result and p.result.recovery or p.recovery or 0)) end
     if p.line then
         local d=session.race.drivers[1]
         if d.passed~=p.last then p.credited[#p.credited+1]=d.last_gate; p.last=d.passed end

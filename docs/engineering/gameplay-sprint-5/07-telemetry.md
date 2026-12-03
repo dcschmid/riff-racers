@@ -516,3 +516,20 @@ Start-Commit `77857f7a`; kein Spielcode geändert. Engine: Defold 1.14.1 Debug, 
 | T-230 | Bilder 1280 × 720 und 1280 × 800: Rampen und Einfahrten beider Abkürzungen (28 Bilder, lokal) | Wegmarken lesbar (08 §2); HUD-Doppelzeile O-83 |
 | T-231 | `tests/track_elements.lua` mit Iron-Chorus-Pin (287 Assertions); Mutation Breite 9,0 | PASS; Mutation rot |
 
+## 32. S5-22: verwendete Test-IDs (Razorline Riot, Abkürzung und Sprünge einzeln)
+
+Start-Commit `230895f8`; kein Spielcode geändert. Engine: Defold 1.14.1 Debug, Xvfb (CPU-Rasterizer), virtuelles Xbox-Gamepad (uinput), Fixture `game/main/cut_probe.lua`, Fahrer 1 des Prüfstands, andere Karts geparkt, Trockenreifen ohne Verschleiß, Wetter klar oder erzwungener Starkregen. Rennen: Lua 5.5, zwölf Fahrer, Profil-Reifen mit Boxenstopps.
+
+| ID | Messung | Ergebnis |
+|---|---|---|
+| T-232 | ENGINE Pad: `catwalk_cut` 22/25/18/14/10 m/s, Lenkwackeln, Straße als Referenz | complete bei 22/25/18 (Gewinn +1,75 / +1,57 / +2,05 s), `failed:recovery` bei 14 (−0,85 s) und 10 m/s (±0,0 s); Wände 0 / 0 / 0 / 1 / 1 |
+| T-233 | ENGINE Pad: seitlicher Versatz 1,5 bis 9 m, Schrägeinfahrt Versatz 2 bis 12 m auf 14 m | 5 von 5 und 4 von 5 complete (Versatz 9 m mit 1 Wand), 12 m Wiedereinstieg mit 3 Wänden |
+| T-234 | ENGINE Pad Starkregen: Catwalk Cut 22/18/14 m/s, Referenz, seitlich 3 m | complete, complete, `failed:recovery`; Referenz bei 22 m/s mit 2 Wandkontakten |
+| T-235 | ENGINE Pad: `kicker_normal` und `kicker_risk` bei 12/15/18/20/21/22/25 m/s, `a10`, `a20`, `late` | normal sauber ab 15 m/s, risk perfekt ab 20 m/s; 0 Wiedereinstiege; risk −0,2 s (22) / −0,1 s (25); Flugzeit 1,00 / 1,38 s |
+| T-236 | ENGINE Pad Starkregen: beide Rampen `s20 s22 a20 late`, risk `late` 4 Wiederholungen | alle sauber beziehungsweise perfekt, 0 Wiedereinstiege |
+| T-237 | Gates/Runden: `credited` in allen Rampenläufen | `2-3` in allen Läufen; Routen `complete` bis zum Folge-Gate |
+| T-238 | CENSUS: sechs Rennen Razorline Riot (Headliner 751/761/771 klar, 751/761 Regen, Encore 751) | 6 von 6 beendet; `catwalk_cut` 69 bis 74 % trocken, 70 bis 71 % Regen, 0 Fehler in 371 Einfahrten; Gewinn +1,0 bis +1,4 s trocken, +1,7 bis +1,8 s Regen |
+| T-239 | CENSUS Rampen: Abflüge | normale Rampe 413 von 419 sauber; Risiko 92 von 96 perfekt; Absprünge des Routensprungs 371 von 371 Einfahrten |
+| T-240 | Bilder 1280 × 720 und 1280 × 800, ein Bild je Lauf (22 Bilder, lokal) | Wegmarken lesbar (08 §3); HUD-Hinweis überdeckt den Helm bei 1280 × 800 (O-86) |
+| T-241 | `tests/track_elements.lua` mit Razorline-Pin (289 Assertions); Mutation Breite 4,5 | PASS; Mutation rot |
+

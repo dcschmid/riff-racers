@@ -93,7 +93,7 @@ Analytische Schätzung aus Impuls, Rampenhöhe und `9,81 × gravity_multiplier` 
 | `hammer` (Thunderforge) | 1,27 / 1,76 s | 13,8 – 32,8 | 19,4 – 33,0 |
 | `valhalla` (Frostfire Run) | 1,03 / 1,41 s | 13,1 – 38,3 | 16,3 – 37,5 |
 
-**Korrektur durch S5-21 (Engine, Iron Chorus, Abschnitt 10.3):** die gemessenen Flugzeiten des `speaker`-Paars sind 1,17 s (normal) und 1,57 s (risk), nicht 1,25 / 1,64 s; der Anfang des Landestreifens wird dadurch erst ab **18,5 m/s (normal)** und **21,0 m/s (risk)** erreicht (gemessen: normal 18 m/s ohne, 20 m/s mit sauberer Landung; risk 20 m/s ohne, 21 m/s mit perfekter Landung). Die Tabelle bleibt die analytische Schätzung; die übrigen fünf Paare sind noch nicht in der Engine gemessen (S5-22 bis S5-25) und dürften um 1 bis 2 m/s höher liegen.
+**Korrektur durch S5-21 (Engine, Iron Chorus, Abschnitt 10.3):** die gemessenen Flugzeiten des `speaker`-Paars sind 1,17 s (normal) und 1,57 s (risk), nicht 1,25 / 1,64 s; der Anfang des Landestreifens wird dadurch erst ab **18,5 m/s (normal)** und **21,0 m/s (risk)** erreicht (gemessen: normal 18 m/s ohne, 20 m/s mit sauberer Landung; risk 20 m/s ohne, 21 m/s mit perfekter Landung). **Korrektur durch S5-22 (Engine, Razorline Riot, Abschnitt 11.3):** `kicker` fliegt 1,00 / 1,38 s (statt 1,08 / 1,45 s); gemessen erreicht normal den Streifen ab 15 m/s (12 m/s nicht), risk ab 20 m/s (18 m/s 0,3 m zu kurz). Die Tabelle bleibt die analytische Schätzung; die übrigen vier Paare sind noch nicht in der Engine gemessen (S5-23 bis S5-25) und dürften um 1 bis 2 m/s höher liegen.
 
 Lesart: der Anfang des Streifens liegt für jede Rampe unter dem Höchsttempo (das Gate verlangt mindestens 5 m/s Reserve); den perfekten Streifen weit hinten erreicht nur ein schneller, sauber angefahrener Sprung (das ist die Belohnungsstufe).
 
@@ -194,7 +194,7 @@ Gemeinsamer Rahmen (S5-21 bis S5-25 je Strecke; Feld, Fahrer, Seeds festhalten):
 | Paket | Strecke | Elemente | Schon da (Engine/Census, kein Eingriff) | Offen für das Paket |
 |---|---|---|---|---|
 | **S5-21** (ERLEDIGT 2026-12-03, Abschnitt 10) | `iron_chorus` | `amp_cut`, `backstage_cut`, `speaker` (Paar); **Sprung B FEHLT** | Engine: beide Korridore sauber (+1,19 / +2,24 s), schräg verfehlt/Wand; Census 70 / 74 % Nutzung, 1 Wandfall im Regen | Rampenpaar `speaker` in der Engine bei 14 / 18 / 22 / 25 m/s und 0,05–0,12 rad; Korridor im Regen mit hohem Verschleiß; dichter Verkehr am Bühnenkisten-Hindernis; 1280 × 800 / 720 |
-| **S5-22** | `razorline_riot` | `catwalk_cut`, `kicker` (Paar), `cut_kicker`; **Abkürzung B FEHLT** | `cut_probe` 17/17, Gewinn 2,16 s, Fall 2,32–4,54 s; Census 66 % | Rampenpaar `kicker` in der Engine; Catwalk Cut bei Regen; schräge Landung; Verkehr |
+| **S5-22** (ERLEDIGT 2026-12-03, Abschnitt 11) | `razorline_riot` | `catwalk_cut`, `kicker` (Paar), `cut_kicker`; **Abkürzung B FEHLT** | `cut_probe` 17/17, Gewinn 2,16 s, Fall 2,32–4,54 s; Census 66 % | Rampenpaar `kicker` in der Engine; Catwalk Cut bei Regen; schräge Landung; Verkehr |
 | **S5-23** | `cathedral_of_ash` | `cloister_cut`, `broken_gallery`, `gap`, `bell`, `gallery_kicker` | `cut_probe` 17/17, Gewinn 1,78 s; Census: Gallery im Regen 8 Stürze | Rampenpaare `gap` und `bell` in der Engine; Gallery bei Regen (F-3); Cloister mit Verkehr; Namensregel O-01 |
 | **S5-24** | `machine_reign` | `broken_bridge`, `furnace_cut`, `maintenance_cut`, `hammer`, `bridge_kicker` | `cut_probe` 17/17, Gewinn 1,77 s; Furnace: zwei Dampfdüsen; **F-1** | **O-78 umsetzen** (Vertrag in `11-open-issues.md` §4s.1: eine Bedingung in `special.think`, Rennen der vier anderen Strecken Bit für Bit gleich, Tunnelquote vorher/nachher); `hammer` in der Engine; Dampfdüsen im Verkehr; Tunnel mit Pilot und mit KI |
 | **S5-25** | `frostfire_run` | `high_road`, `hellfire_leap`, `glacier_cut`, `valhalla`, `leap_kicker` | `cut_probe` 17/17, Gewinn 3,29 s, Fall 7,2–11,4 s; Census Leap im Schnee 15 % Stürze (F-3) | `valhalla` in der Engine; Leap bei Schnee; High Road (F-2) |
@@ -309,3 +309,99 @@ Nicht gefunden: ein falsches Race-Gate, ein Landeteleport, eine Rampe ohne errei
 
 Ein Mensch (Hand, Lenkrad, echtes Gamepad; das virtuelle Pad ist kein Mensch); ein Mensch mit der KI im Verkehr auf einer Route (die Engine-Läufe parken die anderen Karts; Verkehr nur über die zwölf-Fahrer-Rennen der KI ohne Engine); Verschleiß und Reifenwahl in der Engine (nur Rennen ohne Engine mit Verschleiß der Profile, Legendary Set 11 Runden); Starkregen in den Rennen ohne Engine (Szenario `rain_front` Wettersaat 21, nicht der erzwungene Starkregen der Engine); Schnee (Iron Chorus hat keine Schneelage); Bilder bei Regen; Spur-Fehler größer als 4,4 m auf der normalen Rampe.
 
+## 11. S5-22: Razorline Riot, jedes Element einzeln (Engine, Gamepad-Pfad, Rennen mit der KI)
+
+Start-Commit `230895f8`, Branch `0.2.0-alpha.1`. Kein Spielcode geändert (`git diff 230895f8 -- game/core game/app game/ui game/worlds game.project` leer). Geändert wurden nur das Opt-in-Fixture `game/main/cut_probe.lua` (Protokollfeld `rec=` der Zeilen `CUT_PAD`), die Entwicklungsprobe `tools/validation/ramp_probe.py` und ein Pin in `tests/track_elements.lua`. Werkzeug, Pilot und Messbasis wie in 10.1 (virtuelles Xbox-Gamepad, Fahrer 1, andere Karts geparkt, Trockenreifen, Rennlinie Pure-Pursuit, Start 36 m vor dem Mundloch bis zum nächsten Race-Gate). Straße als Referenz: Pilot auf der Hauptstraße mit gleichem Tempo; nach einem Sturz fährt der Pilot nach dem Wiedereinstieg auf der Straße weiter.
+
+### 11.1 Bestand (Register, unverändert gegenüber Abschnitt 3.2)
+
+| Element | Vorhanden | Anmerkung |
+|---|---|---|
+| Abkürzung A `catwalk_cut` | ja | Brücke mit Sprung, 124 m statt 154 m Straße, Gate 17 |
+| Abkürzung B | **FEHLT** | Razorline Riot führt genau eine Abkürzung (O-81, Track Engineering); kein Neubau |
+| Sprung A `kicker` (Paar) | ja | `kicker_normal` Offset −5,0, 6,2 m breit; `kicker_risk` Offset +4,9, 4,4 m breit; Landestreifen normal 18–38 m, Risiko 30–48 m |
+| Sprung B `cut_kicker` (Routensprung) | ja | Rampe auf der Catwalk Cut, Offset 0, 5,0 m breit; das Routendeck ist die Landung |
+
+Die freie Gasse zwischen den Rampen des Kicker-Paars läuft von −1,9 bis +2,7 m (Mitte +0,4 m, 4,6 m breit); die Straßenmitte (Spur 0) liegt also frei, anders als auf Iron Chorus (Pin in `tests/track_elements.lua`, 289 Assertions; Mutation Breite 4,5 rot).
+
+### 11.2 Abkürzung A `catwalk_cut` (Pad, Zeit bis zum Folge-Gate)
+
+| Fall | Ergebnis | Zeit (s) | Straße gleiches Tempo (s) | Gewinn (s) | Absprung / Landung (m/s), Flug (s), Aufprall (m/s) | Wand / Wiedereinstieg |
+|---|---|---|---|---|---|---|
+| Pad sauber, 22 m/s | complete | 7,18 | 8,93 | **+1,75** (Entwurf 3,3) | 22,4 / 22,1, 1,20 s, 10,4 | 0 / 0 |
+| Pad mit Lenkwackeln (0,07) | complete | 7,17 | 8,93 | +1,76 | 22,2 / 22,5 | 0 / 0 |
+| 25 m/s | complete | 6,48 | 8,05 | +1,57 | 25,0 / 25,0 | 0 / 0 |
+| 18 m/s | complete | 8,62 | 10,67 | +2,05 | 18,6 / 19,1, 1,23 s, 11,0 | 0 / 0 |
+| **14 m/s** | `failed:recovery` (Sturz in die Grube, `deck_offroad` 59) | 14,30 | 13,45 | **−0,85** | 14,2 / 0,0, 1,45 s, 14,5 | 1 / 1 |
+| **10 m/s** | `failed:recovery` | 18,30 | 18,35 | ±0,0 | 11,6 / 10,2, 1,45 s, 14,5 | 1 / 1 |
+| seitlich 1,5 / 3,0 / 4,5 / 6,0 / 9,0 m versetzt, 22 m/s | complete (5 von 5) | 7,18 bis 7,23 | – | +1,7 | 22,2 bis 22,9 | 0 / 0 |
+| Schrägeinfahrt: Versatz 2 / 4 / 6 m, 14 m vor dem Mundloch (rund 8° / 16° / 23°) | complete (3 von 3) | 7,22 / 7,25 / 7,60 | – | +1,7 / +1,7 / +1,3 | 22,0 bis 22,9 | 0 / 0 |
+| Schrägeinfahrt 9 m (rund 33°) | complete | 8,12 | – | +0,8 | 22,9 / 22,1 | **1** / 0 |
+| Schrägeinfahrt 12 m (rund 40°) | `recovery`: Rampe nie erreicht, drei Wände | 13,98 | – | −5,0 | – | 3 / 1 |
+| Starkregen 22 m/s | complete | 7,17 | 9,40 (**2 Wandkontakte der Referenz**) | +2,23 (Referenz gestört, nicht belastbar) | 22,5 / 22,5 | 0 / 0 |
+| Starkregen 18 m/s | complete | 8,65 | 10,77 | +2,12 | 18,0 / 18,5 | 0 / 0 |
+| Starkregen 14 m/s | `failed:recovery` | 14,15 | nicht gemessen | – | 14,4 / 0,1 | 1 / 1 |
+| Starkregen, seitlich 3,0 m | complete | 7,20 | – | – | 22,3 / 22,3 | 0 / 0 |
+| KI-Pilot normal / zu langsam / schräg (S5-20) | complete / `failed:recovery` / `failed:deck` | – | – | +2,16 / −3,25 / +1,00 (1 Wand) | – | – |
+
+Lesart: **(1) Das Mindesttempo liegt zwischen 14 und 18 m/s** (Pad: 18 m/s über die Lücke, 14 m/s Sturz; der KI-Pilot von S5-20 schaffte 18,1 m/s); nicht weiter eingegrenzt. Das Höchsttempo ist 25 m/s, die Reserve beträgt also mindestens 7 m/s. **(2) Die Lücke bestraft einen Sturz nur mäßig:** bei 14 m/s kostet der Sturz 0,85 s gegen die Straße bei gleichem Tempo, bei 10 m/s nichts (ein Wiedereinstieg, Ort nicht erhoben), der Verlust von S5-20 (2,32 s / 4,54 s) hat einen anderen Bezug und ist nicht abgeglichen. **(3) Der Eingang verzeiht Positionsfehler** (bis 9 m seitlich vor dem Mundloch sauber, Schrägeinfahrt bis rund 33° mit einer Wand) und scheitert erst bei einem Versatz von 12 m auf 14 m. **(4) Der Pad-Gewinn von 1,75 s ist niedriger als der Entwurf (3,3 s):** der Entwurf rechnet (Länge durch Zeit) die Route mit 23,0 m/s und die Straße mit 17,7 m/s; der Pilot hält auf beiden Wegen 22 m/s und fährt die Straße damit schneller, als der Entwurf annimmt. Die Rennen der KI geben +1,0 bis +1,8 s (11.5).
+
+### 11.3 Sprung A `kicker_normal` und `kicker_risk` (Pad, trocken)
+
+Zeitreferenz ohne Rampe auf der freien Spur +0,4 m: 7,6 s bei 22 m/s, 6,9 s bei 25 m/s. Alle Läufe: ein Absprung, Race-Gates 2 und 3 in dieser Reihenfolge gutgeschrieben, Ende erreicht, Wiedereinstieg 0.
+
+| Rampe | Fall | Landung (vorwärts / seitlich vom Knoten 21, m) | Landezone | Zeit (s) | Wand |
+|---|---|---|---|---|---|
+| normal (Streifen 18–38 m, sauber) | 12 m/s | 15,9 / −4,4 | keine (vor dem Streifen) | 13,5 | 0 |
+| | 15 | 18,6 / −4,2 | **sauber** | 10,8 | 0 |
+| | 18 / 20 / 21 | 21,5 / 23,4 / 24,4 | sauber | 9,1 / 8,3 / 7,9 | 0 |
+| | 22 | 25,6 / −3,9 | sauber | 7,6 (±0,0 gegen die Straße) | 0 |
+| | 25 | 28,0 / −3,8 | sauber | 6,9 (±0,0) | 0 |
+| | a10 / a20 / late (22) | 25,5 / 25,1 / 25,6; seitlich −6,0 / −7,4 / −7,6 | sauber | 7,6 | 0 |
+| risk (Streifen 30–48 m, perfekt) | 12 / 15 / 18 m/s | 21,3 / 25,6 / 29,7 | keine (18 m/s: 0,3 m zu kurz) | 13,7 / 11,1 / 9,5 | 0 |
+| | 20 | 32,4 / 3,8 | **perfekt** | 8,2 | 0 |
+| | 21 / 22 / 25 | 33,4 / 34,7 / 38,1 | perfekt | 7,9 / 7,4 / 6,8 | 0 |
+| | a10 (22) | 35,2 / 5,6 | perfekt | 7,5 | 0 |
+| | a20 / late (22) | 32,2 / 32,4; seitlich 6,1 | perfekt | 8,3 / 9,2 | 1 / 1 |
+
+Flugzeit 1,00 s (normal) und 1,37 bis 1,38 s (risk), Aufprall 8,9 bis 9,2 und 12,6 bis 12,9 m/s. **Starkregen (erzwungen):** normal `s20 s22 a20 late` 4 von 4 sauber, 0 Wände; risk `s20 s22 a20 late` 4 von 4 perfekt (`a20` und `late` je 1 Wand), `late` mit vier Wiederholungen 4 von 4 perfekt mit 1 Wand und **0 Wiedereinstiegen** (9,3 bis 9,5 s) — anders als der Iron-Chorus-Befund O-84 (b). Rohzeilen `baseline/S5-22-razorline-ramps.txt`, `-ramps-rain.txt`, `-risk-late-rain.txt`.
+
+Lesart: **(1) Die Fenster:** der Anfang des Landestreifens wird gemessen ab 15 m/s (normal; 12 m/s zu kurz) und ab 20 m/s (risk; 18 m/s 0,3 m zu kurz); linear aus den Läufen geschätzt (nicht gemessen) liegen die Grenzen bei rund 14,4 und 18,2 m/s. Die analytische Tabelle (3.6) gibt 12,9 und 17,3 m/s, ist also wie bei `speaker` 1,5 bis 2 m/s zu optimistisch (Flugzeit 1,00 / 1,38 s statt 1,08 / 1,45 s). Die Reserve zum Höchsttempo (25 m/s) ist 10 m/s (normal) und 5,0 m/s (risk, gemessen ab 20 m/s; bei 18,2 m/s wären es 6,8). Die Regel „mindestens 5 m/s Reserve" (Gate TE-T2) ist mit der gemessenen Zahl exakt erfüllt, nicht mit Abstand. **(2) Die Rampen kosten und bringen:** normal zeitneutral, risk −0,2 s bei 22 m/s und −0,1 s bei 25 m/s mit perfekter Landung (Belohnung klein und stabil); ein später oder 4,4 m versetzter Eintritt auf die schmale Rampe kostet eine Wand und 0,9 bis 1,8 s. **(3) Fehlerverhalten:** eine zu schwache Anfahrt endet auf der Straße vor dem Streifen, es gibt weder Sturz noch Wiedereinstieg (Bewertung der Rampe: Vorsprung nur mit Tempo).
+
+### 11.4 Sprung B `cut_kicker` (Routensprung)
+
+Er ist Teil der Catwalk Cut und wird mit ihr gefahren (11.2): in jedem Pad-Lauf, der die Route erreicht, genau ein Absprung (`jumps=1`, Flugzeit 1,20 s bei 22 und 25 m/s, 1,23 bis 1,25 s bei 18 m/s, Aufprall 10,4 m/s bei 22 und 25 m/s, 11,0 bis 11,2 m/s bei 18 m/s, trocken wie im Regen), die Landung ist das Routendeck. Bei 14 und 10 m/s fliegt er (1,45 s) und die Route endet im Sturz (`failed:recovery`, 11.2). Keine eigene Landezone, kein Race-Gate (Gate `tests/track_elements.lua`: Routenkicker haben keinen Landestreifen). In den zwölf Rennen der KI springt jede Einfahrt (371 von 371 in den sechs neuen Rennen).
+
+### 11.5 Rennen mit der echten KI (sechs weitere Rennen, Razorline Riot)
+
+Wie 10.5: echte Laufzeit, zwölf Fahrer, Autoplay, analytischer Boden, Profil-Reifen mit Boxenstopps, Lua 5.5. Neue Seeds (S5-20 fuhr 731/741): Headliner (7 Runden) 751, 761, 771 klar (Wettersaat 11); Headliner 751, 761 mit `rain_front` (21); Encore 751 (9 Runden) klar. Rohzeilen `baseline/S5-22-razorline-census.txt`.
+
+| Rennen | `catwalk_cut` Einfahrten / Fehler / Quote / Gewinn je Durchfahrt | `kicker_normal` sauber | `kicker_risk` perfekt / Abflüge | Ende (Zeit s, Wände, Wiedereinstiege) |
+|---|---|---|---|---|
+| Headliner 751 klar | 58 / 0 / 69 % / +1,37 s | 69 von 71 | 9 / 9 | beendet, 541,2, 1, 0 |
+| Headliner 761 klar | 62 / 0 / 74 % / +1,38 s | 66 von 66 | 18 / 18 | beendet, 541,2, 1, 0 |
+| Headliner 771 klar | 58 / 0 / 69 % / +1,23 s | 61 von 62 | 20 / 21 | beendet, 548,2, 1, 0 |
+| Encore 751 klar (9 Runden) | 74 / 0 / 69 % / +1,02 s | 86 von 88 | 16 / 19 | beendet, 716,8, 2, 0 |
+| Headliner 751 Regen | 60 / 0 / 71 % / +1,83 s | 72 von 73 | 8 / 8 | beendet, 565,4, 10, 1 |
+| Headliner 761 Regen | 59 / 0 / 70 % / +1,74 s | 59 von 59 | 21 / 21 | beendet, 565,3, 6, 0 |
+
+Zusammen mit den sechs Rennen aus S5-20 sind das zwölf Rennen auf Razorline Riot, **alle beendet**: (1) **Nutzung** der Catwalk Cut 58 bis 77 % in den Rennen mit Profil-Rundenzahl (das Warm-up aus S5-20 liegt bei 19 %, Grund nicht erhoben), **0 Fehler in 371 neuen Einfahrten** und in allen Rennen aus S5-20. (2) **Gewinn** +1,0 bis +1,4 s trocken, +1,7 bis +1,8 s im Regen (die Straße ist dort 0,7 bis 0,8 s langsamer); gemessen wird Sieg der Route gegen die Straße am selben Gate. (3) **Sprünge:** normale Rampe 413 von 419 Abflügen sauber (98,6 %), Risiko-Rampe 92 von 96 perfekt (95,8 %); bei den übrigen Abflügen blieb die Wertung aus (Ursache und Ort nicht erhoben). (4) **Wände:** 1 bis 2 trocken, 6 bis 10 im Regen, aber keine an der Catwalk Cut (Fehler 0); an welcher Stelle sie liegen, ist nicht erhoben (**NOT MEASURED**). (5) Wiedereinstieg: 1 in 6 Rennen (Regen), Ort nicht erhoben.
+
+### 11.6 Befunde S5-22 und Übergaben
+
+| ID | Befund | Beleg | Maßnahme |
+|---|---|---|---|
+| S22-1 | **Die Catwalk Cut gewinnt +1,75 s (Pad) und +1,0 bis +1,8 s (KI), nicht die entworfenen 3,3 s.** Die Route wird trotzdem in 58 bis 77 % der Durchfahrten gewählt, ohne einen Fehler | 11.2, 11.5 | Keine Änderung; Vergleichswert für S5-26 |
+| S22-2 | **Das Mindesttempo der Catwalk Cut liegt zwischen 14 und 18 m/s; der Sturz kostet bei 14 m/s 0,85 s, bei 10 m/s nichts gegen die Straße bei gleichem Tempo** (ein Wiedereinstieg). Der Verlust von S5-20 (2,32 / 4,54 s) hat einen anderen Bezug | 11.2, `baseline/S5-22-razorline-routes-fall.txt` | Keine Änderung; Abgleich der beiden Bezüge offen (**O-87**) |
+| S22-3 | **Fenster des Kicker-Paars gemessen: Anfang des Streifens ab 15 m/s (normal), ab 20 m/s (risk)**, analytisch 12,9 / 17,3; Reserve zum Höchsttempo bei risk 5,0 m/s (gerade am Gate TE-T2) | 11.3 | Dokument korrigiert (3.6); Entscheidung mit O-84 in S5-26 |
+| S22-4 | Die freie Spur zwischen den Rampen (−1,9 bis +2,7 m) ist die Straßenmitte; anders als auf Iron Chorus (S21-5) streift man die Rampe nicht | 11.1, Pin | Pin gesetzt, keine Änderung |
+| S22-5 | Im Starkregen kein Wiedereinstieg an der schmalen Risiko-Rampe (4 von 4 Wiederholungen), anders als Iron Chorus O-84 (b); nur Wandkontakt bei spätem Eintritt | 11.3 | Keine Änderung; Daten für S5-26 |
+| S22-6 | **HUD: der Hinweis `CATWALK CUT  /  HOLD THE LINE` überdeckt bei 1280 × 800 den Helm des Karts** (bei 1280 × 720 steht er darüber); er ist rosa auf orangenem Deck und gerade noch lesbar | Bilder `route-catwalk_cut-pad-1280x800-t02.5.png`, `-1280x720-t02.5.png` (lokal) | Keine Änderung (HUD, UI-Sprint); **O-86** |
+| S22-7 | Messfehler der eigenen Probe gefunden und abgestellt: mehrere Bilder in einem Lauf halten den Piloten an, das Kart verlässt die Straße (erster Bildlauf: 16,3 s, drei Wände, „OFF TRACK" im Bild). Seitdem **ein Bild je Lauf**; Hinweis im Kopf von `ramp_probe.py` | 22 Bilder neu aufgenommen | Die Bilder aus S5-21 stammen aus derselben Werkzeugfamilie: Wegmarken-Aussagen gelten für die frühen Bilder, mögliche gestörte Spätbilder sind nicht neu geprüft (**O-88**) |
+| S22-8 | **Abkürzung B fehlt** | 11.1 | O-81 (Track Engineering) |
+
+Nicht gefunden: ein falsches Race-Gate, ein Landeteleport, eine Rampe ohne erreichbaren Landestreifen, ein Wiedereinstieg ohne Rückkehr, eine Route, die ein Rennen blockiert, ein Fehler der KI an der Route (0 von 371), eine sichere Abkürzung mit unverhältnismäßigem Bonus.
+
+### 11.7 Nicht geprüft (NOT TESTED)
+
+Ein Mensch (Hand, Lenkrad, echtes Gamepad; das virtuelle Pad ist kein Mensch); ein Mensch mit der KI im Verkehr auf der Catwalk Cut oder an den Kickern (die Engine-Läufe parken die anderen Karts); Verschleiß und Reifenwahl in der Engine; Starkregen in den Rennen ohne Engine (nur Szenario `rain_front`); Schnee (Razorline Riot hat keine Schneelage); die Straße im Starkregen bei 14 m/s; das genaue Mindesttempo der Catwalk Cut zwischen 14 und 18 m/s und der Streifenanfang des Kicker-Paars zwischen 12/15 und 18/20 m/s (nur interpoliert); Bilder im Regen; Ort der Wände und Wiedereinstiege in den Rennen der KI; Lesbarkeit der Bilder auf einem Monitor (Xvfb, CPU-Rasterizer).

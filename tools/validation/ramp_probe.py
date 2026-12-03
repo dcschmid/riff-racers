@@ -13,10 +13,13 @@ into stick and triggers. The pilot's line is the racing line pulled onto the ram
   road22 road25          the reference: the road centre at 22 / 25 m/s, no ramp (time difference = what the jump gains or costs)
   late                   22 m/s, the pilot comes from the road centre in a single diagonal over the last 20 m (the lane is reached on the ramp itself)
 
-  RIFF_TRACK=<track id> python3 tools/validation/ramp_probe.py <dmengine> route <route id> [pad pad_noisy ...]
+  RIFF_TRACK=<track id> python3 tools/validation/ramp_probe.py <dmengine> route <route id> [pad pad_noisy road pad25 pad18 pad14 pad10 lat15 lat30 road18 ...]
 Controller trials of a shortcut (S5-21): the kart starts 36 m before the mouth at 22 m/s, the pilot follows the route polyline and then the road to the route's next gate; the result is the seconds
 until that gate is credited (`gate_t`, the number of cut_probe.py's AI trials), the outcome of the route rules and the wall contacts. pad = clean stick, pad_noisy = a slow steering weave (0.07) that
 imitates an imprecise analog stick.
+
+S5-22 additions: route scenarios lat45 lat60 lat90 (the whole run-in is laterally shifted) and dog20 dog40 dog60 dog90 dog120 (the line is pushed sideways by that many decimetres 14 m before the mouth: an angled entry);
+after a fall the pilot drives on along the road. RAMP_SHOTS: ONE picture per run (e.g. RAMP_SHOTS=2.5): the picture request stops the pilot for seconds and the kart leaves the road afterwards.
 
 Results are appended to build/evidence/<track>/ramp-probe.json. A virtual pad is not a human hand: the result is the controller-path check of the jump, not a feel test.
 """
@@ -30,7 +33,7 @@ from virtual_gamepad import Gamepad
 from pit_gamepad_probe import pilot
 
 OUTPUT = engine_args.evidence_dir(ROOT)
-STATE = re.compile(r'CUT_PAD x=(\S+) z=(\S+) yaw=(\S+) speed=(\S+) t=(\S+)')
+STATE = re.compile(r'CUT_PAD x=(\S+) z=(\S+) yaw=(\S+) speed=(\S+) t=(\S+)(?: rec=(\d+))?')
 TRACK_JSON = {'iron_chorus': 'game/worlds/metal/track.json', 'razorline_riot': 'game/worlds/metal/razorline_riot/track.json', 'cathedral_of_ash': 'game/worlds/metal/cathedral_of_ash/track.json',
               'machine_reign': 'game/worlds/metal/machine_reign/track.json', 'frostfire_run': 'game/worlds/metal/frostfire_run/track.json'}
 # name -> (approach speed, lateral error on the ramp in metres over the last 20 m, "from the centre" flag)
@@ -92,7 +95,7 @@ def build(track, ramp, speed, error, late):
     return line, start_node, end_node
 
 
-def drive(engine, spec, line, cap, noise, timeout, port, log, tag):
+def drive(engine, spec, line, cap, noise, timeout, port, log, tag, after_recovery=None):
     """One engine run with a virtual gamepad as the only input; returns the key=value pairs of the CUT_LINE_RESULT / CUT_PROBE_RESULT line."""
     pad = Gamepad()
     try:
@@ -112,7 +115,8 @@ def drive(engine, spec, line, cap, noise, timeout, port, log, tag):
                     process.terminate(); raise RuntimeError(f'{tag}: ramp probe exceeded {timeout}s')
                 states = STATE.findall(text[-4000:])
                 if states and float(states[-1][4]) != last_t:
-                    x, z, yaw, v, last_t = (float(q) for q in states[-1])
+                    x, z, yaw, v, last_t = (float(q) for q in states[-1][:5])
+                    if after_recovery and int(states[-1][5] or 0) > 0: line = after_recovery      # a driver who fell and was set back drives on along the road
                     if shots_left and last_t >= shots_left[0]:                 # a picture of the real game frame (Xvfb root window), named by the fixture time of the request
                         subprocess.run(['import', '-window', 'root', str(OUTPUT / 's5-21-shots' / f'{log.stem}-{SIZE[0]}x{SIZE[1]}-t{shots_left.pop(0):04.1f}.png')], check=True, timeout=30)
                     steer, throttle, brake = pilot(line, x, z, yaw, v, cap)
@@ -144,15 +148,23 @@ def run(engine, ramp_id, name, timeout, port):
     return r
 
 
-ROUTE_SCENARIOS = {'pad': 0.0, 'pad_noisy': 0.07, 'road': 0.0}      # road: the reference, the same start and the same pad pilot on the main road (no route)
+# name -> (steering weave, speed m/s, lateral shift of the approach in m, road reference?). road*: the same start and the same pad pilot on the main road (no route).
+ROUTE_SCENARIOS = {'pad': (0.0, 22, 0.0, False), 'pad_noisy': (0.07, 22, 0.0, False), 'road': (0.0, 22, 0.0, True),
+                   'pad25': (0.0, 25, 0.0, False), 'road25': (0.0, 25, 0.0, True),
+                   'pad18': (0.0, 18, 0.0, False), 'road18': (0.0, 18, 0.0, True), 'pad14': (0.0, 14, 0.0, False), 'road14': (0.0, 14, 0.0, True),
+                   'pad10': (0.0, 10, 0.0, False), 'road10': (0.0, 10, 0.0, True),
+                   'lat15': (0.0, 22, 1.5, False), 'lat30': (0.0, 22, 3.0, False), 'lat45': (0.0, 22, 4.5, False), 'lat60': (0.0, 22, 6.0, False), 'lat90': (0.0, 22, 9.0, False),
+                   'dog20': (0.0, 22, 0.0, False, 2.0), 'dog40': (0.0, 22, 0.0, False, 4.0), 'dog60': (0.0, 22, 0.0, False, 6.0), 'dog90': (0.0, 22, 0.0, False, 9.0), 'dog120': (0.0, 22, 0.0, False, 12.0)}   # dog*: the line is pushed sideways 14 m before the mouth, so the kart meets the mouth at an angle      # lat*: the approach starts shifted sideways and must find the mouth
 
 
-def route_line(track, route, speed=22.0, back=36.0, road=False):
+def route_line(track, route, speed=22.0, back=36.0, road=False, lateral=0.0, dog=0.0):
     """The approach `back` m before the mouth (where cut_probe.lua places the kart), the route polyline, then the main road to the route's next gate and 6 m beyond it."""
     pts = track['points']
     a, b = route['points'][0], route['points'][1]
     yaw = math.atan2(b['x'] - a['x'], b['z'] - a['z'])
-    line = [(a['x'] - math.sin(yaw) * back, a['z'] - math.cos(yaw) * back, speed)]
+    line = [(a['x'] - math.sin(yaw) * back + math.cos(yaw) * lateral, a['z'] - math.cos(yaw) * back - math.sin(yaw) * lateral, speed)]
+    if dog:
+        line.append((a['x'] - math.sin(yaw) * 14 + math.cos(yaw) * dog, a['z'] - math.cos(yaw) * 14 - math.sin(yaw) * dog, speed))
     if road:                                    # the main road from the route's node on
         i = route['node'] - 1
         line += [(pts[j % len(pts)]['x'], pts[j % len(pts)]['z'], speed) for j in range(i, route['exit_node'])]
@@ -170,10 +182,13 @@ def route_line(track, route, speed=22.0, back=36.0, road=False):
 def run_route(engine, route_id, name, timeout, port, back=36.0):
     track = track_data()
     route = next(r for r in track['shortcuts'] if r['id'] == route_id)
-    line = route_line(track, route, 22.0, back, name == 'road')
-    spec = f'route={route_id},speed=22,pad=1,after=1,back={back:g}' + (',mode=safe' if name == 'road' else '')
-    r = drive(engine, spec, line, 22.0, ROUTE_SCENARIOS[name], timeout, port, OUTPUT / f'route-{route_id}-{name}.log', f'{route_id}/{name}')
-    r['scenario'] = name
+    noise, speed, lateral, road, *rest = ROUTE_SCENARIOS[name]
+    dog = rest[0] if rest else 0.0
+    line = route_line(track, route, float(speed), back, road, lateral, dog)
+    spec = f'route={route_id},speed={speed},pad=1,after=1,back={back:g}' + (',mode=safe' if road else '')
+    road_line = route_line(track, route, float(speed), back, True, lateral, 0.0)
+    r = drive(engine, spec, line, float(speed), noise, timeout, port, OUTPUT / f'route-{route_id}-{name}.log', f'{route_id}/{name}', None if road else road_line)
+    r['scenario'], r['speed'] = name, speed
     return r
 
 
@@ -201,15 +216,15 @@ def main():
     if args and args[0] == 'route':
         route_id = args[1]
         for n, name in enumerate(args[2:] or list(ROUTE_SCENARIOS)):
-            r = run_route(engine, route_id, name, timeout, 8600 + n, 20.0 if route_id == 'cloister_cut' else 36.0)
+            r = run_route(engine, route_id, name, timeout, 19100 + n + (os.getpid() % 50) * 3, 20.0 if route_id == 'cloister_cut' else 36.0)
             merged[f'{route_id}/{name}'] = r
-            print(f"ROUTE {engine_args.track_id()} {route_id} {name:9s} | outcome={r['outcome']} gate_t={r['gate_t']} walls={r['walls']} recovery={r['recovery']} deck_offroad={r['deck_offroad']}", flush=True)
+            print(f"ROUTE {engine_args.track_id()} {route_id} {name:9s} v={r['speed']:>2} | outcome={r['outcome']} gate_t={r['gate_t']} walls={r['walls']} recovery={r['recovery']} deck_offroad={r['deck_offroad']} jumps={r['jumps']} takeoff_v={r['takeoff_v']} landing_v={r['landing_v']} air={r['air']} impact={r['impact']}", flush=True)
         path.write_text(json.dumps(merged, indent=2) + '\n')
         return
     ramp_id = args.pop(0)
     names = args or list(SCENARIOS)
     for n, name in enumerate(names):
-        r = run(engine, ramp_id, name, timeout, 8500 + n)
+        r = run(engine, ramp_id, name, timeout, 19000 + n + (os.getpid() % 50) * 3)
         merged[f'{ramp_id}/{name}'] = r
         print(f"RAMP {engine_args.track_id()} {ramp_id} {name:5s} v={r['speed']:>2} err={r['error_m']} late={r['late'] if r['late'] == 'road' else int(r['late'])} | jumps={r['jumps']} ramp={r['ramp']} landing={r['landing']} air={r['air']} impact={r['impact']} frame={r['frame']} "
               f"| reached={r['reached']} recov={r['recov']} walls={r['walls']} credited={r['credited']} time={r['time']}", flush=True)
