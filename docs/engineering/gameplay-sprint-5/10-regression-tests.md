@@ -131,6 +131,7 @@ Gegen die echten, von der Laufzeit gebauten Strecken (kein Rennen, keine Engine)
 | TE-T6 (S5-21) | Iron Chorus, Speaker Jump: freie Gasse zwischen den Rampen von −0,25 bis +4,0 m und Breiten 9,5 / 5,0 m (die Ergebnisse der Engine-Läufe in `04-shortcuts-and-jumps.md` §10 hängen daran); Mutation Breite 9,0: rot |
 | TE-T7 (S5-22) | Razorline Riot, Kicker: freie Gasse zwischen den Rampen von −1,9 bis +2,7 m und Breiten 6,2 / 4,4 m (die Ergebnisse in `04-shortcuts-and-jumps.md` §11 hängen daran); Mutation Breite 4,5: rot |
 | TE-T8 (S5-23) | Cathedral Circuit, Gap und Bell: freie Gasse zwischen den Rampen (Gap −1,0 bis +3,0 m, Bell −3,0 bis +1,0 m) und Breiten 8,0 / 5,0 m (die Ergebnisse in `04-shortcuts-and-jumps.md` §12 hängen daran); Mutation Breite 8,5: rot |
+| TE-T9 (S5-23 Nachtrag) | Pendel und Gargoyles: `RIFF_TRACK=cathedral_of_ash xvfb-run -a python3 tools/validation/ramp_probe.py <dmengine> hazard bell_pendulum 4.2 60 68 76 84 92 100 108 116 124` (und `gargoyle_1`, Spuren 0 / 6 / -6); `RAMP_HOLD_LANE=1 RAMP_BEFORE=125 … bell_normal s22`; Census zählt `hazard_hit` (`track_elements_probe.lua census`). Messwerkzeuge, keine Pass-Schwelle; Ergebnisse in `04-shortcuts-and-jumps.md` §12.8 |
 
 Mutationen, alle rot: Mundloch-Ausnahme entfernt; eine zusätzliche Abkürzung erwartet; eine dritte Sprungstelle erwartet; Routenlänge umgekehrt; Landetempo-Grenze verschärft.
 

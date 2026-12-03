@@ -43,6 +43,7 @@ SCENARIOS = {'s12': (12, 0, False), 's16': (16, 0, False), 's17': (17, 0, False)
 SIZE = tuple(int(v) for v in os.environ.get('RAMP_SIZE', '640x360').split('x'))                 # engine window (RAMP_SIZE=1280x720 under xvfb-run -s '-screen 0 1280x720x24')
 SHOT_TIMES = [float(v) for v in os.environ.get('RAMP_SHOTS', '').split(',') if v]                  # fixture seconds at which a picture is taken
 (OUTPUT / 's5-21-shots').mkdir(exist_ok=True)
+HOLD_LANE = os.environ.get('RAMP_HOLD_LANE') == '1'   # hold the ramp lane from the start of the line (default: the road centre until 60 m before the ramp)
 ROAD_LANE = float(os.environ.get('RAMP_ROAD_LANE', '0'))   # lane (m from the road centre) of the road reference runs
 BEFORE, AFTER = float(os.environ.get('RAMP_BEFORE', '70')), 110.0   # RAMP_BEFORE=125: start further back (S5-23: the swinging bell reaches the approach lane 107 m before the Bell ramps)           # metres of racing line before the ramp node and after it (the landing strips end 64 m behind the node at most)
 
@@ -81,7 +82,9 @@ def build(track, ramp, speed, error, late):
         p = pts[idx]
         q = pts[(idx + 1) % n]
         yaw = math.atan2(q['x'] - p['x'], q['z'] - p['z'])                    # as game/core/track/query.lua: the direction to the next node
-        if late == 'road':
+        if HOLD_LANE:
+            lane = lane_final * smooth((s + BEFORE) / 12.0)                      # S5-23 O-93: the ramp lane held from the start (a driver who aims for the ramp early)
+        elif late == 'road':
             lane = ROAD_LANE
         elif late:
             lane = lane_final * smooth((s + 20.0) / 20.0)                     # from the road centre, one diagonal over the last 20 m
@@ -209,6 +212,39 @@ def frame(track, ramp, r):
     return out
 
 
+def run_hazard(engine, hazard_id, lane, dist, timeout, port, speed=22.0):
+    """S5-23 O-93: the pad pilot holds `lane` (m from the road centre) through a timed hazard, starting `dist` m before its node (the start distance moves the arrival in the hazard's period: 8 m = 0.36 s at 22 m/s)."""
+    track = track_data()
+    h = next(x for x in track['timed_hazards'] if x['id'] == hazard_id)
+    pts, n, node = track['points'], len(track['points']), h['node']
+    line, s, i = [], 0.0, node
+    while s < dist:                                                        # nodes behind the hazard, then (below) 40 m of road beyond it
+        a, b = pts[(i - 1) % n], pts[i % n]
+        s += math.hypot(b['x'] - a['x'], b['z'] - a['z'])
+        i -= 1
+    start_node, end_node = i % n, (node + 5) % n
+    chain = [(j % n, 0) for j in range(i, node + 6)]
+    for idx, _ in chain:
+        p = pts[idx]
+        q = pts[(idx + 1) % n]
+        yaw = math.atan2(q['x'] - p['x'], q['z'] - p['z'])
+        d_from_start = sum(math.hypot(pts[(k + 1) % n]['x'] - pts[k % n]['x'], pts[(k + 1) % n]['z'] - pts[k % n]['z']) for k in range(i, idx if idx >= i else idx + n))
+        lane_here = lane * smooth(d_from_start / 30.0)                     # from the road centre to the lane over the first 30 m
+        line.append((p['x'] + math.cos(yaw) * lane_here, p['z'] - math.sin(yaw) * lane_here, speed))
+    spec = f'start_node={start_node},end_node={end_node},speed={speed:g},pad=1,timeout={timeout - 20}'
+    r = drive(engine, spec, line, speed, 0.0, timeout, port, OUTPUT / f'hazard-{hazard_id}-{lane:g}-{dist:g}.log', f'{hazard_id}/{lane}/{dist}')
+    text = (OUTPUT / f'hazard-{hazard_id}-{lane:g}-{dist:g}.log').read_text()
+    samples = [(float(m.group(2)), float(m.group(1))) for m in re.finditer(r'CUT_PAD .*? speed=(\S+) t=(\S+)', text)]
+    hits = [float(h.rsplit('@', 1)[1]) for h in r.get('hazards', 'none').split(',') if '@' in h]
+    if hits:                                                                 # speed just before the first hit and the lowest speed in the 1.5 s after it
+        before = [v for t, v in samples if t <= hits[0]]
+        after = [v for t, v in samples if hits[0] < t <= hits[0] + 1.5]
+        r['before'], r['after_min'] = (before[-1] if before else None), (min(after) if after else None)
+    else:
+        r['before'] = r['after_min'] = None
+    return r
+
+
 def main():
     args = sys.argv[1:]
     engine = args.pop(0)
@@ -224,13 +260,19 @@ def main():
             print(f"ROUTE {engine_args.track_id()} {route_id} {name:9s} v={r['speed']:>2} | outcome={r['outcome']} gate_t={r['gate_t']} walls={r['walls']} recovery={r['recovery']} deck_offroad={r['deck_offroad']} jumps={r['jumps']} takeoff_v={r['takeoff_v']} landing_v={r['landing_v']} air={r['air']} impact={r['impact']}", flush=True)
         path.write_text(json.dumps(merged, indent=2) + '\n')
         return
+    if args and args[0] == 'hazard':                              # hazard <hazard id> <lane> <start distance m> [<start distance m> ...]
+        hazard_id, lane = args[1], float(args[2])
+        for n, dist in enumerate(float(v) for v in args[3:]):
+            r = run_hazard(engine, hazard_id, lane, dist, timeout, 19300 + n + (os.getpid() % 50) * 3)
+            print(f"HAZARD {engine_args.track_id()} {hazard_id} lane={lane:+.1f} start={dist:g}m | hits={r.get('hazards', '?')} walls={r['walls']} speed_before={r['before']} lowest_1.5s_after={r['after_min']} recov={r['recov']} reached={r['reached']}", flush=True)
+        return
     ramp_id = args.pop(0)
     names = args or list(SCENARIOS)
     for n, name in enumerate(names):
         r = run(engine, ramp_id, name, timeout, 19000 + n + (os.getpid() % 50) * 3)
         merged[f'{ramp_id}/{name}'] = r
         print(f"RAMP {engine_args.track_id()} {ramp_id} {name:5s} v={r['speed']:>2} err={r['error_m']} late={r['late'] if r['late'] == 'road' else int(r['late'])} | jumps={r['jumps']} ramp={r['ramp']} landing={r['landing']} air={r['air']} impact={r['impact']} frame={r['frame']} "
-              f"| reached={r['reached']} recov={r['recov']} walls={r['walls']} credited={r['credited']} time={r['time']}", flush=True)
+              f"| reached={r['reached']} recov={r['recov']} walls={r['walls']} credited={r['credited']} time={r['time']} hazards={r.get('hazards', '-')}", flush=True)
     path.write_text(json.dumps(merged, indent=2) + '\n')
 
 

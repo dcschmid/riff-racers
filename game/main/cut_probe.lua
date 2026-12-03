@@ -46,6 +46,8 @@ local function line_run(session,o,spec)
     -- What the jumps of a racing-line run did (Sprint 5 S5-21, tools/validation/ramp_probe.py): takeoffs, the first landing's zone and quality, the first flight's air time and touch-down impact.
     p.jumps,p.landings=0,{}
     events.on(session.bus,"jump",function(data) if data.driver_id==1 then p.jumps=p.jumps+1; p.ramp=p.ramp or data.ramp_id; p.tx=p.tx or session.karts[1].x; p.tz=p.tz or session.karts[1].z end end)
+    p.hazards={}
+    events.on(session.bus,"hazard_hit",function(data) if data.driver_id==1 then p.hazards[#p.hazards+1]=string.format("%s@%.1f",tostring(data.hazard_id),p.time) end end)
     events.on(session.bus,"jump_landing",function(data) if data.driver_id==1 then p.landings[#p.landings+1]=tostring(data.zone_id)..":"..tostring(data.quality) end end)
     events.on(session.bus,"land",function(data) if data.driver_id==1 and p.jumps>0 and not p.air then p.air,p.impact=data.airtime,data.impact_speed; p.lx,p.lz=session.karts[1].x,session.karts[1].z end end)
     print("CUT_PROBE_START "..spec)
@@ -151,10 +153,10 @@ function M.check(p,session,dt)
         if d.passed~=p.last then p.credited[#p.credited+1]=d.last_gate; p.last=d.passed end
         if (k.x-p.goal.x)^2+(k.z-p.goal.z)^2>=36 and p.time<(p.o.timeout or 60) then return end
         p.done=true
-        print(string.format("CUT_LINE_RESULT credited=%s recov=%d walls=%d reached=%d time=%.1f spec=%s jumps=%d ramp=%s landing=%s air=%s impact=%s take=%s,%s land=%s,%s rec=%s",#p.credited>0 and table.concat(p.credited,"-") or "none",
+        print(string.format("CUT_LINE_RESULT credited=%s recov=%d walls=%d reached=%d time=%.1f spec=%s jumps=%d ramp=%s landing=%s air=%s impact=%s take=%s,%s land=%s,%s rec=%s hazards=%s",#p.credited>0 and table.concat(p.credited,"-") or "none",
             p.recovery,p.walls,(k.x-p.goal.x)^2+(k.z-p.goal.z)^2<36 and 1 or 0,p.time,p.spec,p.jumps,tostring(p.ramp),#p.landings>0 and p.landings[1] or "none",
             p.air and string.format("%.2f",p.air) or "-",p.impact and string.format("%.1f",p.impact) or "-",
-            p.tx and string.format("%.2f",p.tx) or "-",p.tz and string.format("%.2f",p.tz) or "-",p.lx and string.format("%.2f",p.lx) or "-",p.lz and string.format("%.2f",p.lz) or "-",p.rec or "-"))
+            p.tx and string.format("%.2f",p.tx) or "-",p.tz and string.format("%.2f",p.tz) or "-",p.lx and string.format("%.2f",p.lx) or "-",p.lz and string.format("%.2f",p.lz) or "-",p.rec or "-",#p.hazards>0 and table.concat(p.hazards,",") or "none"))
         sys.exit(0)
         return                                  -- sys.exit is asynchronous: nothing of the route trial below applies to a racing-line run
     end

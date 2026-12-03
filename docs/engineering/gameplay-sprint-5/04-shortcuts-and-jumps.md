@@ -514,7 +514,7 @@ Zusammen mit den sechs Cathedral-Rennen aus S5-20 (`baseline/S5-20-track-element
 | S23-4 | **Die Risiko-Rampe des Gap zahlt ±0,0 s** (Bell −0,3 s, Razorline und Iron Chorus −0,2 s); Reserve beider Risiko-Rampen 5,0 bis 6,0 m/s | 12.4 | Keine Änderung; Abstimmung der Belohnungen in S5-26 / Sprint 6; **O-91** |
 | S23-5 | Fenster der Rampen gemessen (Gap 16 / 20, Bell 18 / 20 m/s), 1,0 bis 2,2 m/s über der Rechnung; Flugzeiten 1,13 / 1,57 und 1,15 / 1,63 s | 12.4 | Dokument korrigiert (3.6) |
 | S23-6 | Eine Schrägeinfahrt von rund 40° auf die Broken Gallery wird nicht gutgeschrieben, die Brücke aber trotzdem befahren | 12.3 | Keine Änderung; Beobachtung |
-| S23-7 | **Pendel vor dem Bell und Gargoyles vor dem Kreuzgang:** in den Läufen kein Einfluss, ob sie die Linie kreuzten, ist nicht erhoben | 12.4 | **NOT MEASURED**; **O-93** |
+| S23-7 | **Pendel vor dem Bell und Gargoyles vor dem Kreuzgang:** in den ersten Läufen nicht erhoben; nachgemessen am 2026-12-03 (Abschnitt 12.8): das Pendel liegt über der Spur der normalen Rampe und trifft das Pad bei gehaltener Spur in 4 von 9 Phasen (+0,1 bis +0,8 s, Sprung sauber); die Gargoyles erreichen die Anfahrt zum Kreuzgang nicht | 12.8 | gemessen; **O-93** erledigt, **O-95** neu |
 | S23-8 | Pfeiltafeln und Portale sind bei 1280 × 720 und 1280 × 800 lesbar, die helle Rampe liegt auf heller Straße (nur Chevrons und orange Linien tragen), die Aufschrift `CLOISTER` am Portal ist klein, der Hinweis `<NAME> / HOLD THE LINE` liegt über dem Helm, ist aber dünn auf hellem Deck | 08 §4 | **O-94** (UI-Sprint) |
 | S23-9 | Race-Gates: `17-18` (Gap) und `20-21` (Bell) in allen Rampenläufen einmal, Routen `complete` bis zum Folge-Gate; zwölf Rennen mit voller Rundenzahl; kein Landeteleport | 12.3, 12.4, 12.5 | bereits korrekt |
 
@@ -522,4 +522,25 @@ Nicht gefunden: ein falsches Race-Gate, ein Landeteleport, eine Rampe ohne errei
 
 ### 12.7 Nicht geprüft (NOT TESTED)
 
-Ein Mensch (Hand, Lenkrad, echtes Gamepad); ein Mensch mit der KI im Verkehr auf den Routen und an den Rampen (die Engine-Läufe parken die anderen Karts; Verkehr nur über die zwölf-Fahrer-Rennen ohne Engine; „dichter Verkehr“ für Abkürzung B ist damit nicht auf Hand-Ebene belegt); Verschleiß und Reifenwahl in der Engine; Schnee; Wirkung des Pendels und der Gargoyles auf die Anfahrt (NOT MEASURED); Zustand der Wetter-Varianten außer erzwungenem Starkregen; Regen-Bilder; Lesbarkeit auf einem Monitor (Xvfb, CPU-Rasterizer); der Streifenanfang feiner als 1 m/s.
+Ein Mensch (Hand, Lenkrad, echtes Gamepad); ein Mensch mit der KI im Verkehr auf den Routen und an den Rampen (die Engine-Läufe parken die anderen Karts; Verkehr nur über die zwölf-Fahrer-Rennen ohne Engine; „dichter Verkehr“ für Abkürzung B ist damit nicht auf Hand-Ebene belegt); Verschleiß und Reifenwahl in der Engine; Schnee; Wirkung des Pendels und der Gargoyles auf die Anfahrt für Mensch und KI im Verkehr (für das Pad gemessen, 12.8); Zustand der Wetter-Varianten außer erzwungenem Starkregen; Regen-Bilder; Lesbarkeit auf einem Monitor (Xvfb, CPU-Rasterizer); der Streifenanfang feiner als 1 m/s.
+
+### 12.8 Nachtrag 2026-12-03 (auf Auftrag des Inhabers): Pendel und Gargoyles (O-93)
+
+Aufbau: `ramp_probe.py hazard <id> <Spur> <Startabstand…>` (neu) fährt das Pad (22 m/s) auf einer festen Spur durch ein Hindernis; der Startabstand (60 bis 124 m, Schritt 8 m = 0,36 s) verschiebt die Ankunft in der Periode von 3,24 s, neun Phasen decken eine Periode ab. Dazu `RAMP_HOLD_LANE=1` (die Rampenspur von Anfang an halten) mit `RAMP_BEFORE` 125 bis 189 (neun Phasen) gegen die Straße auf Spur −1,0 als Zeitreferenz, und ein neuer Zähler `hazard_hit` im Census (KI). Rohzeilen: `baseline/S5-23-cathedral-{pendulum-sweep,gargoyle-sweep,pendulum-approach,pendulum-hold,hazard-census}.txt`.
+
+**Pendel `bell_pendulum`** (Knoten 293, 107,4 m vor der Rampe, Spur +4,2, Radius 1,7 m, Strafe ×0,7 plus Stoß):
+
+| Messung (Pad, 22 m/s) | Ergebnis |
+|---|---|
+| feste Spur +4,2 m | Treffer in 5 von 9 Phasen; Tempo danach 15,3 / 2,1 / 0,9 / 0,4 / 0,3 m/s (das Pad bleibt unter der Glocke hängen) |
+| feste Spur +5,0 m (Spur der normalen Rampe) | Treffer in 4 von 9 Phasen, danach 15,5 / 0,9 / 0,05 / 0,5 m/s |
+| feste Spur −1,0 und 0,0 m (freie Gasse) | 0 Treffer in 18 Läufen |
+| Anfahrt zur normalen Rampe, Spur +5,0 ab Start (`bell_normal`, neun Phasen) | 4 Treffer (Phasen 133, 141, 181, 189 m): Mehrzeit gegen die Straße +0,1 / +0,3 / +0,8 / +0,8 s; in allen 9 Läufen Landung `clean`, Gates 19-20-21, keine Wand, keine Rückholung |
+| Anfahrt mit der Spur wie bisher (Straßenmitte bis 60 m vor der Rampe), normale und Risiko-Rampe | 0 Treffer in 11 Läufen (die Risiko-Spur −5,5 liegt ohnehin außerhalb) |
+| KI, vier Rennen (Headliner 751/761/771, Encore 751) | 1 Treffer des Pendels bei 276 Absprüngen von `bell_normal` (Headliner 771); die KI weicht dem Pendel praktisch aus oder fährt in der Lücke |
+
+Lesart: das Pendel ist ein echtes, aber mildes Risiko der **normalen** Rampe (44 % der Phasen, +0,1 bis +0,8 s, kein Verlust des Sprungs, weil das Pad nach dem Treffer in 107 m auf Tempo kommt). Es ändert nicht, dass die normale Rampe zeitneutral bleibt (12.4), macht sie aber bei früher Spur etwas teurer. Die Risiko-Rampe und die freie Gasse sind nicht betroffen.
+
+**Gargoyles** (`gargoyle_1` Knoten 112 rechts, `gargoyle_2` Knoten 113 links; Kolben mit 7 m Reichweite, Strafe ×0,75, 77 m vor dem Kreuzgang-Eingang): sie reichen nur auf die äußeren 3 m jeder Seite (ab Spur ±4,75 m); die Spur des Kreuzgang-Eingangs (−1,0) und die Mitte (0,0) wurden in 9 + 9 Läufen **nie** getroffen. Auf Spur −6,0 trifft `gargoyle_2` in 4 von 9 Phasen (Tempo danach 0,2 bis 17 m/s), auf Spur +6,0 trifft `gargoyle_1` zweimal; die übrigen sieben Läufe auf +6,0 sind **ungültig** (das Pad bleibt bei x=60,6 z=315,2 stehen, 75 m vor den Gargoyles, 19 bis 20 Rückholungen: die Spur +6,0 ist dort nicht befahrbar, unabhängig vom Hindernis). KI: 1 Treffer in vier Rennen (Headliner 751). Der Eingang des Kreuzgangs ist 9,0 m breit (Spur −5,5 bis +3,5): wer ganz links einfährt, kommt in den Bereich von `gargoyle_2`; das ist für das Pad und die KI nicht gemessen.
+
+Nicht gemessen: Spur zwischen +1,0 und +4,2 m und zwischen −4,7 und −1,0 m am Pendel und an den Gargoyles; Mensch; Regen (Pendel und Kolben laufen nach der Uhr, die Wirkung des Wetters auf das Pad bleibt beim Wert aus 12.4).

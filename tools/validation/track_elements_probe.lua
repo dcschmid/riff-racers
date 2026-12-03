@@ -152,6 +152,7 @@ local function census(profile, track_id, seed, wseed, scenario)
                 events.on(s.bus, "jump", function(d) bump("ramp", tostring(d.ramp_id or "none"), "takeoff", d.driver_id) end)
                 events.on(s.bus, "jump_landing", function(d) bump("ramp", tostring(d.ramp_id or "none"), "landing:" .. tostring(d.quality), d.driver_id) end)
                 events.on(s.bus, "land", function(d) end)
+                events.on(s.bus, "hazard_hit", function(d) bump("hazard", tostring(d.hazard_id), "hit", d.driver_id) end)   -- S5-23 O-93: which drivers a timed hazard really touches
             end
             for i, d in ipairs(s.race.drivers) do
                 if d.passed ~= last_passed[i] then
@@ -202,7 +203,7 @@ local function census(profile, track_id, seed, wseed, scenario)
             (mean(rows.road) and mean(rows.complete)) and f(mean(rows.road) - mean(rows.complete), 2) or "-"))
     end
     local ids = {}
-    for key in pairs(E) do if key:find("^ramp:") then ids[#ids + 1] = key end end
+    for key in pairs(E) do if key:find("^ramp:") or key:find("^hazard:") then ids[#ids + 1] = key end end
     table.sort(ids)
     for _, key in ipairs(ids) do
         local c = E[key]

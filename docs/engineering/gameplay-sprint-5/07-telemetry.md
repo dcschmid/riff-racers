@@ -549,9 +549,21 @@ Start-Commit `bcbd07a9`; kein Spielcode geändert. Engine: Defold 1.14.1 Debug, 
 | T-249 | ENGINE Pad Starkregen: `broken_gallery` 22/18/17/16/15/14 m/s, seitlich 3 m | complete ab 16 m/s, `failed:deck` bei 15 und 14; Gewinn +2,98 / +3,55 s |
 | T-250 | ENGINE Pad: `gap_normal`, `gap_risk`, `bell_normal`, `bell_risk` bei 12/14/15/16/17/18/19/20/21/22/23/25 m/s, `a10`, `a20`, `late`, Referenz Straße 22/25 m/s | Fenster Gap 16 / 20, Bell 18 / 20 m/s; normal ±0,0 s, Risiko Gap ±0,0 s und Bell −0,3 s; Flugzeit 1,13 / 1,57 und 1,15 / 1,63 s |
 | T-251 | ENGINE Pad Starkregen: beide Paare `s20 s22 a20 late` | normal 8 von 8 sauber, Risiko 8 von 8 perfekt, 0 Wiedereinstiege |
-| T-252 | ENGINE Pad: Anfahrt durch das Pendel (`RAMP_BEFORE=125`) zum Bell, normal und Risiko, Referenz | 10,7 / 10,3 / 10,6 s; keine Wand; Pendelwirkung nicht erhoben (NOT MEASURED) |
+| T-252 | ENGINE Pad: Anfahrt durch das Pendel (`RAMP_BEFORE=125`) zum Bell, normal und Risiko, Referenz | 10,7 / 10,3 / 10,6 s; keine Wand; Pendelwirkung nicht erhoben (nachgemessen in §34, T-257..T-261) |
 | T-253 | ENGINE Regression: `track_elements_engine.py` und `./tools/defold cut-probe --track cathedral_of_ash` | PASS; Zahlen identisch zu S5-20 (+0,91 / +1,78 s, Sturz 4,84 / 3,37 s) |
 | T-254 | CENSUS: sechs Rennen Cathedral Circuit (Headliner 751/761/771 klar, 751/761 Regen, Encore 751) | 6 von 6 beendet; 0 Fehler in 395 Einfahrten am Kreuzgang; Broken Gallery 16 Stürze in den zwei Regenrennen (alle vor dem Absprung); Gap normal 418 von 418, Gap Risiko 95 von 108, Bell normal 396 von 396, Bell Risiko 93 von 96 |
 | T-255 | Bilder 1280 × 720 und 1280 × 800, ein Bild je Lauf (28 Bilder, lokal) | Wegmarken lesbar (08 §4); O-94 |
 | T-256 | `tests/track_elements.lua` mit Cathedral-Rampen-Pin (293 Assertions); Mutation Breite 8,5 | PASS; Mutation rot |
 
+## 34. S5-23 Nachtrag (O-93, O-94): Pendel, Gargoyles, Hinweiszeile
+
+Auf Auftrag des Inhabers am 2026-12-03, nach dem Commit `38fcd7cd`. Gleiche Umgebung wie §33.
+
+| ID | Messung | Ergebnis |
+|---|---|---|
+| T-257 | ENGINE Pad: `ramp_probe.py hazard bell_pendulum <Spur> 60..124` (9 Phasen je Spur, Spuren +4,2 / +5,0 / −1,0 / 0,0) | Treffer 5 / 4 / 0 / 0 von 9; Tempo nach dem Treffer meist unter 2 m/s |
+| T-258 | ENGINE Pad: `ramp_probe.py hazard gargoyle_1 <Spur> 60..124` (Spuren 0,0 / +6,0 / −6,0) | 0 Treffer auf 0,0; −6,0: 4 Treffer von `gargoyle_2`; +6,0: 2 Treffer, 7 Läufe ungültig (Pad bleibt bei 60,6 / 315,2 stehen) |
+| T-259 | ENGINE Pad: Anfahrt zu `bell_normal` mit gehaltener Spur +5,0 (`RAMP_HOLD_LANE=1`, `RAMP_BEFORE` 125..189) gegen die Straße | 4 von 9 Treffer, +0,1 / +0,3 / +0,8 / +0,8 s, alle Landungen `clean`, Gates 19-20-21 |
+| T-260 | ENGINE Pad: Anfahrt mit der bisherigen Spur, `bell_normal` und `bell_risk` (`RAMP_BEFORE` 125..189) | 0 Treffer in 11 Läufen |
+| T-261 | CENSUS: vier Rennen Cathedral Circuit mit Zähler `hazard_hit` (Headliner 751/761/771, Encore 751, klar) | `bell_pendulum` 1 Treffer bei 276 Absprüngen; `gargoyle_2` 1; `ruin_fall_2` 3 |
+| T-262 | HUD: Hinweiszeile mit Unterlegung, Bilder 1280 × 720 und 1280 × 800 (Kreuzgang), `tests/hud_ui.lua` 1579, `hud_detail` 23, `hud_tactics` 162, `hud_shapes` 53, `hud_model` 192 | Zeile über dem Helm, Unterlegung sichtbar, Farbe heller; alle PASS |
