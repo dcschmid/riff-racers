@@ -462,3 +462,22 @@ Alle Messungen: echte Sitzung der echten Laufzeit, zwölf Fahrer, Autoplay, anal
 | T-198 | Gate Abschnitte 1 bis 3: Werte der Strecken innerhalb des gemessenen Bandes, Lernen, früh gegen spät stoppen, Verkehr am Ausgang | alle Strecken 12,5 bis 16,5 s; drei Stopps ziehen den Glauben auf 1 s an 14,1; Schwelle früh > spät; Kostenunterschied = Verkehr · `traffic_cost` |
 | T-199 | Gate Abschnitte 4 bis 7: Undercut/Overcut, Wettersprung, Restschuld je Zustand, Protokoll | Rivale in der Bucht senkt den Vorteil; entfernter Rivale ändert nichts; nasse Straße: Bleiben teurer, Stopp wertvoller; Schuld nur fallend 1 → 0; Datensatz mit `plan_*` (KI), ohne (Mensch) |
 | T-200 | `tests/pit_tactics.lua` (neu, 48 Assertions, 149. Modul; Mutationen: alte Gassenwerte, Verkehr nicht gezählt, Gasse schuldet im Warten nichts, Plan nicht im Protokoll: alle rot) | **PASS** |
+
+## 29. S5-19: verwendete Test-IDs (situative KI-Boxenstrategien)
+
+Alle Messungen: echte Sitzung der echten Laufzeit, zwölf Fahrer, Autoplay, analytischer Boden, ohne Engine; Profil = Schwierigkeit mit Rundenzahl (Encore 9, Legendary Set 11, Warm-Up 3); Rennsaat 731/741, Wettersaat je Szenario fest; Rohzeilen in `baseline/S5-19-pit-strategy-probe.txt`; kein Spielcode geändert.
+
+| ID | Messung | Ergebnis |
+|---|---|---|
+| T-201 | PS RACE: 72 Rennen (20 konstant, 36 Wetterwechsel, 10 Schaden an Fahrer 4, 6 Warm-Up) | 72 von 72 beendet, 704 Stopps; Warm-Up 0 Stopps in 6 von 6 |
+| T-202 | Stopps nach Grund in 56 Rennen ohne Schadenseinspritzung (Encore/Legendary, konstant/Wechsel) | 625 Stopps: TYRES 236, UNDERCUT 135, WEATHER 121, COVER 56, DAMAGE 77; Fahrer mit Stopp im Mittel 7,2 / 9,3 / 10,3 / 10,9 |
+| T-203 | Bündel (≥ 4 Stopps, ≤ 5 s Abstand): Zahl, Anteil, Zusammensetzung | 45 Bündel, 283 von 625 Stopps (45 %), größtes 11, alle 45 in einer Runde; Vorteil im Bündel 12,3 s, Margin 3,5 s, Satz 0,12 auseinander, 83 % verschiedene Temperamente |
+| T-204 | Aufenthalt in der Gasse nach Bündelgröße (466 Stopps) | 1: 26,6 s; 2 bis 3: 28,1 s; 4 bis 6: 28,8 s; 7+: 27,0 s (Mittel), größter Wert 38,5 s |
+| T-205 | Gegenversuch ohne Wahrnehmungsfehler (13 gepaarte Rennen) | Stopps 116 gegen 116; Standardabweichung der Stopprunden 0,83 gegen 0,87; verschiedene Stopprunden 3,4 gegen 3,0; größtes Bündel 4,7 gegen 5,2; 128 von 156 Fahrer-Rennen mit denselben Stopprunden |
+| T-206 | Schaden an Fahrer 4 (10 Rennen, Satz 0,8 in Runde 2) | 10 von 10: Stopp mit `DAMAGE` in Runde 3; Stopps der anderen vor diesem Stopp in 5 von 10 gleich (Rennphysik, 15.4) |
+| T-207 | Bedauern der Sorte (130 s nach dem Merge, 36 Wetterrennen, 443 Stopps) | montiert 0,016, Straße jetzt 0,018; rain_front 0,025 / 0,017, unstable 0,001 / 0,011, snow_front 0,005 / 0,025, clearing_snow 0,029 / 0,027 |
+| T-208 | Stopps mit Bedauern ≥ 0,1 | 14 von 443 (3,2 %), alle `rain_front`, Regenreifen bei trockener Straße, fünf davon `DAMAGE` |
+| T-209 | Gate Abschnitt 1 und 2: gelesene Felder, Wahrnehmungsband | nur `risk`, `patience`, `stubborn`, `composure`, Wetterfertigkeit; nichts geschrieben; Margin der gleichen Fahrer streut höchstens `margin_noise`; Vorteil höchstens der Wert eines 10-%-Fehlgefühls (+ 2 s) |
+| T-210 | Gate Abschnitt 3 bis 7: Schaden isoliert, Nachbarn, Warm-Up, Wettervertrauen, Gründe | Schaden von Fahrer 4 ändert nur die Entscheidung von 3 und 5; Warm-Up ohne Stopp (außer Schaden); vorsichtiger Fahrer vertraut der Prognose höchstens so weit wie der kühne; jeder Grund benannt, `pit` = Vorteil über Margin |
+| T-211 | `tests/pit_individual.lua` (neu, 141 Assertions, 150. Modul; Mutationen: zusätzliches Merkmal gelesen, großes Wahrnehmungsrauschen, Schreiben in den Fahrer, Schaden eines Fahrers wirkt auf alle: alle rot) | **PASS** |
+

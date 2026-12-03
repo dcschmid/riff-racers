@@ -20,6 +20,7 @@ Stand: 2026-12-02. Dieses Register wächst mit den Paketen: pro Paket die Gate-M
 | S5-16 | `pit_service` | Reifenwechsel, Servicezeit, Crew-Events | `tools/validation/pit_service_probe.lua` |
 | S5-17 | `pit_advice` | Vorrenn-Reifenwahl, Pit-Empfehlungen | `tools/validation/pit_advice_probe.lua` |
 | S5-18 | `pit_tactics` | Undercut, Overcut, Verkehr nach Pitout, Gassenzeit der Strategie | `tools/validation/pit_tactics_probe.lua` |
+| S5-19 | `pit_individual` | Individuelle Boxenentscheidungen der zwölf Fahrer, Schutz der Persönlichkeit | `tools/validation/pit_strategy_probe.lua` |
 
 ## 2. S5-14: die fünf Profiltests und die Boxenregeln (`tests/race_length.lua`, 330 Assertions, 10 s)
 
@@ -99,7 +100,23 @@ Mutationen, alle rot: alte Gassenwerte; Verkehr nicht gezählt; Gasse schuldet i
 
 Angepasst wurden drei Schranken, die die alte Gassenzeit einbauten: `tests/race_length.lua` (Satz 0,3 nach einer Runde im 5-Runden-Rennen: höchstens 8 statt 6 von 12 fragen; der Satz ist ein Zustand, den kein Rennen erreicht), `tests/strategy.lua` Abschnitt 8 (Verschleiß der Streuungsprobe 0,08 statt 0,10 je Runde: dieselbe Streuung der Stopprunden in ganzen Rennen, 03 §14.3) und `tests/hud_tactics.lua` (die Rejoin-Schätzung der Vorschau P5-6 statt P6-12: die Rechnung folgt der Gassenzeit).
 
-## 7. Befehle
+## 7. S5-19: individuelle Boxenentscheidungen (`tests/pit_individual.lua`, 141 Assertions, rund 1 s)
+
+Konstruierte Zustände auf dem Zwölf-Fahrer-Prüfstand von `tests/strategy.lua`; schützt die Persönlichkeit der Fahrer (nur lesen) und die Quelle der Unterschiede.
+
+| Test | Was er festhält |
+|---|---|
+| PI-T1 | Temperament ist Ursache: ein ruhiger und ein kühner Fahrer wiegen denselben Stopp mit verschiedenem Margin; die Strategie liest nur `risk`, `patience`, `stubborn`, `composure` und die Wetterfertigkeit (Wächter über die Persönlichkeit) und schreibt nichts |
+| PI-T2 | Wahrnehmungsfehler begrenzt: Margin gleicher Fahrer streut höchstens `margin_noise`, der Vorteil höchstens um den Wert eines Fehlgefühls von 10 % am Satz (+ 2 s); derselbe Zustand gibt dieselbe Entscheidung |
+| PI-T3 | Schaden eines Fahrers: ändert nur die Entscheidung seiner Nachbarn (mindestens 9 von 11 unverändert), er selbst stoppt mit `DAMAGE`, ohne Schaden nicht |
+| PI-T4 | Ein Wagen in der Bucht verändert die Rechnung der Fahrer um ihn und liefert für alle anderen elf eine Rechnung |
+| PI-T5 | Kurze Rennen: Warm-Up ohne Entscheidung (außer Schaden), frischer Satz im 5-Runden-Rennen ohne Stopp |
+| PI-T6 | Wetterwette: ein kühner Fahrer findet Regenreifen im Vergleich zu Speedreifen höchstens so teuer wie ein ruhiger |
+| PI-T7 | Jede Entscheidung nennt ihre Ursache und die Zahlen; `pit` ist nur der Vorteil über dem Margin ohne gehaltenen Grund |
+
+Mutationen, alle rot: zusätzliches Merkmal (`nerve`) gelesen; Wahrnehmungsrauschen auf 40 %; Schreiben in den Fahrer; Schaden eines Fahrers wirkt auf alle.
+
+## 8. Befehle
 
 ```text
 python3 tools/validation/run_lua.py tests/pit_lane.lua
@@ -112,4 +129,6 @@ python3 tools/validation/run_lua.py tests/pit_advice.lua
 python3 tools/validation/run_lua.py tools/validation/pit_advice_probe.lua advice iron_chorus storm 2 wet 260   # S5-17, Probe
 python3 tools/validation/run_lua.py tests/pit_tactics.lua
 python3 tools/validation/run_lua.py tools/validation/pit_tactics_probe.lua loss iron_chorus 731 7   # S5-18, Probe
+python3 tools/validation/run_lua.py tests/pit_individual.lua
+python3 tools/validation/run_lua.py tools/validation/pit_strategy_probe.lua fleet encore iron_chorus 731 11 stable_clear   # S5-19, Probe
 ```

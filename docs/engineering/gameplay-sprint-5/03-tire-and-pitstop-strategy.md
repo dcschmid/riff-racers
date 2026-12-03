@@ -640,3 +640,86 @@ python3 tools/validation/run_lua.py tools/validation/pit_tactics_probe.lua loss 
 python3 tools/validation/run_lua.py tools/validation/pit_tactics_probe.lua race iron_chorus 731 11 stable_clear [Verlust]   # PT STOP / RACE SUMMARY, rund 10 min
 python3 tools/validation/run_lua.py tools/validation/pit_tactics_probe.lua road machine_reign 731 7 rain_front   # PT ROAD, rund 5 min
 ```
+
+## 15. Situative KI-Boxenstrategien (S5-19): Matrix, Bündel von Stopps, Wahrnehmungsfehler, Reifenwahl
+
+Start `5f45ca41`. Ergebnis: **bereits erfüllt**, keine Änderung am Spiel (`git diff 5f45ca41 -- game` leer). Hinzu kommen eine Probe (`tools/validation/pit_strategy_probe.lua`) und ein Gate (`tests/pit_individual.lua`), die die Aussagen festhalten. Rohzeilen: `baseline/S5-19-pit-strategy-probe.txt`.
+
+### 15.1 Inventar (aus dem Code)
+
+* **Entscheidungsstelle.** `game/core/pit/strategy.lua` `evaluate` (Vorteil = Kosten des Bleibens minus Kosten des Stopps, plus Undercut/Cover/Schaden, minus Strafe der Streckenposition; Stopp, wenn der Vorteil den Margin übersteigt) und `think` (langsamer Takt). `game/core/ai/pit.lua` `decide` setzt nur die Anfrage; `manager.step` übergibt sie erst nahe der Einfahrt (`request_distance`), vorher bleibt der Plan gespeichert.
+* **Was ein Fahrer von sich liefert.** `risk`, `patience`, `stubborn` (und `composure`) der aufgelösten Persönlichkeit, dazu die Wetterfertigkeit `weather.rain_skill` / `snow_skill`. Das Gate liest das mit einem Wächter nach: nichts anderes wird gelesen, nichts geschrieben.
+* **Zufall im Pit-System.** Ein gesäter, je Fahrer und Runde fester Wahrnehmungsfehler (`wear_noise` 10 % auf den Gefühlsstand des Satzes, `gap_noise` auf die Lücken, `margin_noise` 2,2 s auf den Margin); keine Zufallszahl pro Tick, dieselbe Saat gibt dieselbe Entscheidung (Gate Abschnitt 2).
+* **Protokoll der Gründe.** `session.pit_log` mit Grund und (seit S5-18) `plan_*`; `reason` ∈ {TYRES, UNDERCUT, COVER, WEATHER, DAMAGE}, gehaltene Gründe `NOT YET`, `STAY OUT`, `TRACK POSITION` stehen nur im Plan.
+
+### 15.2 Die Matrix (72 Rennen, echte Sitzung, zwölf Fahrer, ohne Engine; 72 von 72 beendet)
+
+Profile Encore (9 Runden) und Legendary Set (11), Saaten 731 und 741, Wettersaat im Namen der Zeile; Fahrer 1 bis 12 der Strecke; Reifen = Startsatz je `grid_tyres`; Schwierigkeit = das Profil; Rennlänge nach dem Profil.
+
+| Teil | Rennen | Inhalt |
+|---|---|---|
+| konstantes Wetter | 20 | 5 Strecken × 2 Profile × 2 Saaten, `stable_clear` |
+| Wetterwechsel | 36 | `rain_front` (4 Strecken), `unstable` (3), `snow_front` und `clearing_snow` (Frostfire) je 2 Profile × 2 Saaten |
+| Schaden eines Fahrers | 10 | Encore, 5 Strecken × 2 Saaten, Satz von Fahrer 4 in Runde 2 auf Schaden 0,8 (im Probe, nicht im Spiel) |
+| Warm-Up | 6 | 3 Runden, 5 Strecken `stable_clear` und Iron Chorus `rain_front` |
+
+Stopps nach Grund (56 Rennen ohne Schadenseinspritzung und Warm-Up, 625 Stopps):
+
+| | Rennen | Stopps | Fahrer mit Stopp (Mittel) | TYRES | UNDERCUT | COVER | WEATHER | DAMAGE |
+|---|---|---|---|---|---|---|---|---|
+| Encore, konstantes Wetter | 10 | 74 | 7,2 | 37 | 23 | 3 | 1 | 10 |
+| Encore, Wetterwechsel | 18 | 181 | 9,3 | 57 | 43 | 14 | 48 | 19 |
+| Legendary, konstantes Wetter | 10 | 108 | 10,3 | 60 | 25 | 15 | 0 | 8 |
+| Legendary, Wetterwechsel | 18 | 262 | 10,9 | 82 | 44 | 24 | 72 | 40 |
+
+* **Warm-Up (3 Runden): 0 Stopps in 6 von 6 Rennen** (kein Pflichtstopp; auch mit Regenwechsel).
+* `WEATHER` erscheint fast nur bei Wetterwechsel (120 von 121), bei konstantem Wetter einmal (eine einzelne Schwelle der geglaubten Prognose).
+
+### 15.3 Massenstopps: gemeinsame Ursache oder dieselbe Logik?
+
+Ein Bündel = mindestens vier Stopps mit höchstens 5 s Abstand von Eintritt zu Eintritt.
+
+* **45 Bündel in 56 Rennen**, darin 283 von 625 Stopps (45 %), größtes Bündel 11 Fahrer, Dauer vom ersten bis zum letzten Eintritt im Mittel 9,3 s (größte 22,9 s). **Alle 45 liegen in einer Runde** (die Einfahrt liegt an der Start-/Ziellinie, der Pulk erreicht sie zusammen; die Anfrage wird erst nahe der Einfahrt gestellt).
+* **Es ist nicht dieselbe Logik:** in einem Bündel liegt der Vorteil der Fahrer im Mittel **12,3 s** auseinander, der Margin 3,5 s, der Stand des Satzes 0,12, und 83 % der Fahrer im Bündel haben verschiedene Temperamente. Die Gründe sind gemischt (TYRES 107, UNDERCUT 71, WEATHER 69, COVER 30, DAMAGE 6): `WEATHER` und `DAMAGE` sind gemeinsame Ursachen (ein Wetterschlüssel, ein Schaden), `TYRES` gemeinsamer Verschleiß im Pulk, `UNDERCUT`/`COVER` die Antwort auf den Stopp des Nachbarn (der Stempel von `think` enthält die Länge von `pit_log`).
+* **Ohne Wahrnehmungsfehler** (`wear_noise`, `gap_noise`, `margin_noise` auf 0, 13 Rennen gepaart): die Bündel bleiben (größtes 5,2 statt 4,7), die Stopprunden streuen ähnlich (Standardabweichung 0,87 statt 0,83), verschiedene Stopprunden 3,0 statt 3,4. In 128 von 156 Fahrer-Rennen sind die Stopprunden identisch; wo der erste Stopp abweicht, um 0,73 Runden. **Die Streuung kommt zum größten Teil aus Verschleiß, Lage und Temperament, der gesäte Fehler fügt etwa 0,4 Rundenklassen hinzu.**
+* **Kosten des Bündels:** Aufenthalt in der Gasse (Eintritt bis Merge) bei Einzelstopps 26,6 s, in Bündeln von 2 bis 3 Fahrern 28,1 s, von 4 bis 6 28,8 s, von 7 und mehr 27,0 s (Mittel; größter Wert 38,5 s). Die Gasse verarbeitet ein Bündel mit rund 1 bis 2 s Mehraufenthalt; die Kosten der Warteschlange in der Entscheidung (`queue_cost`) sind eher zu hoch als zu niedrig angesetzt (kein Befund).
+
+### 15.4 Reifenschaden eines Fahrers gegen unbeschädigte Konkurrenten
+
+* **10 von 10:** der Fahrer mit eingespritztem Schaden (Satz 0,8 in Runde 2) fährt in Runde 3 mit Grund `DAMAGE` in die Gasse; ohne Einspritzung stoppt derselbe Fahrer in denselben Rennen in 5 von 10 Fällen später aus `TYRES`/`UNDERCUT` (Runde 3 bis 5), in einem aus natürlichem Schaden (Runde 2) und in 4 gar nicht.
+* **Die anderen elf:** in der Gesamtrennung sind ihre Stopps in 5 von 10 Rennen bis zum Schadensstopp gleich, sonst verschieden (z. B. Iron Chorus 731: 0 gegen 1 Stopp vor dem Schadensstopp). Das ist die Physik des Rennens (ein langsamer Kart im Pulk ändert Lücken und Abstände), nicht das Ergebnis eines Eingriffs in die Strategie der anderen. Die Entscheidungsebene ist deshalb konstruiert geprüft (Gate Abschnitt 3): der Schaden von Fahrer 4 ändert die Entscheidung keines Fahrers außer seiner Nachbarn 3 und 5 (mindestens 9 von 11 unverändert, genau dieselben Zahlen).
+
+### 15.5 Reifenwahl und Wetterprognose
+
+36 Wetterrennen, 443 Stopps; die Sorte gegen die Straße der 130 s nach dem Merge (Gripzahl `tyres.fit` über die Straße der Rennstrecke, alle 2 s). Bedauern = bestmögliche Sorte im Nachhinein minus die montierte; zum Vergleich die Sorte, die die Straße im Moment des Stopps verlangt hätte („Straße jetzt“, das ist die Meldung des Beraters aus S5-17).
+
+| Szenario | Stopps | Bedauern montiert | Bedauern Straße jetzt | montierte Sorte ≠ Straße jetzt |
+|---|---|---|---|---|
+| `rain_front` | 199 | 0,025 | 0,017 | 136 |
+| `unstable` | 125 | 0,001 | 0,011 | 21 |
+| `snow_front` | 61 | 0,005 | 0,025 | 41 |
+| `clearing_snow` | 58 | 0,029 | 0,027 | 14 |
+| alle | 443 | 0,016 | 0,018 | 212 |
+
+* Gesamt ist die Wahl nach der geglaubten Prognose **nicht schlechter** als die nach der Straße jetzt (0,016 gegen 0,018); sie ist deutlich besser bei Schnee und im wechselhaften Wetter, im Regenfront-Szenario etwas schlechter. Bei Stopps mit Grund `WEATHER` 0,017 gegen 0,027.
+* **14 von 443 Stopps (3,2 %)** haben ein Bedauern ≥ 0,1: alle in `rain_front`, Regenreifen bei trockener Straße; der Regen kam in den 130 s noch nicht (in einem Stint von mehreren Runden kann er danach trotzdem passen). Davon fünf mit Grund `DAMAGE` (der Stopp ist aus Schaden, die Sorte aus der Prognose). Das ist die dokumentierte Wette („falsche Überzeugungen sind möglich“, `docs/pit-strategy.md`), nicht ein Fehler der Rechnung.
+
+### 15.6 Befund und Einordnung der Abnahmekriterien
+
+* **Erklärbare Stopps und Reifenwahl:** jeder Stopp trägt Grund und Zahlen (`plan_*`, S5-18); Gate Abschnitt 7: Grund ∈ benannte Ursachen, `pit` = Vorteil über Margin und kein gehaltener Grund.
+* **Unterschiede nur aus tatsächlichen Ursachen:** Temperament (drei Zahlen, gelesen), Satz, Lücken, Wetterglaube, ein gesäter Wahrnehmungsfehler, dessen Band das Gate begrenzt (höchstens der Wert eines Fehlgefühls von 10 % am Satz, Margin höchstens `margin_noise`); kein Tick-Zufall; keine erzwungene Varianz.
+* **Allgemeine KI unberührt:** `git diff 5f45ca41 -- game` leer; das Gate liest nur `risk`, `patience`, `stubborn`, `composure` und die Wetterfertigkeit und schreibt nichts (Wächter, Mutationen rot).
+* **Befund: keiner.** Die Matrix zeigt keine fehlerhafte identische Logik, keine Entscheidung ohne Ursache, keine Stopps in Warm-Up. Aufgefallen und nicht geändert: die Bündel an der Einfahrt (15.3, Gasse verkraftet sie), die Wette auf die Prognose (15.5).
+
+### 15.7 Grenzen
+
+Analytischer Boden, keine Engine; Saaten 731/741 und je eine Wettersaat je Szenario; das Fenster des Bedauerns ist 130 s (ein Stint, der Regen erst später erreicht, wird als falsch gezählt); die Bündel werden nach Eintrittszeit gezählt (nicht nach Anfragezeit; `asked_before_entry` ist leer, weil der Plan beim Anfragen verbraucht wird); ein Mensch im Feld, ein Gamepad und die Engine nicht geprüft (NOT TESTED); der Schaden ist eine Einspritzung im Probe, die echten Schadensstopps (collision, rough ground, track hazard) sind in den 56 Rennen enthalten.
+
+### 15.8 Repros
+
+```text
+python3 tools/validation/run_lua.py tests/pit_individual.lua                                                              # das Gate, rund 1 s
+python3 tools/validation/run_lua.py tools/validation/pit_strategy_probe.lua fleet encore machine_reign 731 11 stable_clear   # PS STOP / DRIVER / RACE, rund 8 min
+python3 tools/validation/run_lua.py tools/validation/pit_strategy_probe.lua fleet encore iron_chorus 731 21 rain_front nonoise  # ohne Wahrnehmungsfehler
+python3 tools/validation/run_lua.py tools/validation/pit_strategy_probe.lua fleet encore razorline_riot 731 11 stable_clear damage  # Schaden an Fahrer 4
+```

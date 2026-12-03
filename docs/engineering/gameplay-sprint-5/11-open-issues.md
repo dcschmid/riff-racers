@@ -236,6 +236,17 @@ S5-18 hat die veraltete Gassenzeit der Strategie (S5-18-1) und das fehlende Ents
 | O-74 | **Nicht gemessen:** die Gassenzeit bei Andrang (Warteschlange; die Einzelstopps der Messung hatten 0 s Wartezeit), ganze Rennen unter Regen/Schnee mit den neuen Werten (A/B nur `stable_clear`), der Wettersprung in der Engine, ein Mensch in der Gasse hinter einem Gegner | `NOT MEASURED`; die Kosten der Warteschlange bleiben die von S5-15/S5-16 (`queue_cost`), der Wettersprung ist nur konstruiert im Gate | `NOT MEASURED` |
 | O-62, O-64 | siehe §4n und §4o | unverändert | `OPEN` / `NOT TESTED` |
 
+## 4r. Offene Punkte aus S5-19 (Belege in `03-tire-and-pitstop-strategy.md` §15)
+
+S5-19 hat keinen Fehler gefunden und nichts am Spiel geändert; Gate und Probe halten die Aussagen fest. Was bleibt:
+
+| Nr. | Punkt | Entscheidung / Stand | Status |
+|---|---|---|---|
+| O-75 | **Bündel an der Einfahrt:** 45 % der Stopps liegen in Bündeln von mindestens vier Fahrern (größtes 11) innerhalb einer Runde; die Anfrage wird erst nahe der Einfahrt gestellt (`request_distance`), der Pulk erreicht sie zusammen. Die Gasse verarbeitet das mit 1 bis 2 s Mehraufenthalt | Kein Fehler (verschiedene Vorteile, Temperamente und Gründe im Bündel), nicht geändert; ob Bündel gewollt sind, ist eine Frage des Boxenmodells (Sprint 8) | `OPEN` (Sprint 8) |
+| O-76 | **Wette auf die Prognose:** 3,2 % der Wetterstopps (14 von 443, alle `rain_front`) montieren Regenreifen bei trockener Straße, die in den folgenden 130 s nicht gebraucht werden; die Wahl nach der Prognose ist insgesamt nicht schlechter als die nach der Straße jetzt (0,016 gegen 0,018) | Gewollte Wette (`docs/pit-strategy.md`), nicht geändert; die Meldung des Beraters folgt der Straße (S5-17, O-71) | `OPEN` (Sprint 8) |
+| O-77 | **Nicht geprüft:** ein Mensch im Feld, ein Gamepad und die Engine (alle Läufe sind Autoplay ohne Engine); der Zeitpunkt der Anfrage (`asked_before_entry` leer: die Anfrage wird beim Stellen verbraucht); Rennen mit mehr als zwei Saaten je Zeile | `NOT TESTED` / `NOT MEASURED` | `NOT TESTED` |
+| O-62, O-64 | siehe §4n und §4o | unverändert | `OPEN` / `NOT TESTED` |
+
 ## 5. Nächste Schritte (nicht automatisch)
 
-Es ist nichts offen, was S5-19 blockiert; Entscheidungen des Inhabers stehen aus, blockieren aber nichts (O-45 bis Sprint 8 belassen; O-62 Service nach Verlust der Gasse); O-71 ist am 2026-12-03 entschieden (beibehalten); O-73 (kürzere Gassenzeit der Strategie) ist am 2026-12-03 entschieden (beibehalten), O-72 und O-74 gehen an Sprint 8; offen sind der Engine-Befund O-41 (an Sprint 6), die Gassenfragen O-61 und O-65 (an Sprint 6) und die Prüfungen mit echter Pad-Hardware (O-24, O-29, O-37) und der Engine-Handstopp (O-64). Auf Auftrag des Inhabers startet **S5-19**. Dieses Paket startet kein weiteres Paket.
+Es ist nichts offen, was S5-20 blockiert; Entscheidungen des Inhabers stehen aus, blockieren aber nichts (O-45 bis Sprint 8 belassen; O-62 Service nach Verlust der Gasse); O-71 ist am 2026-12-03 entschieden (beibehalten); O-73 (kürzere Gassenzeit der Strategie) ist am 2026-12-03 entschieden (beibehalten), O-72, O-74, O-75 und O-76 gehen an Sprint 8; offen sind der Engine-Befund O-41 (an Sprint 6), die Gassenfragen O-61 und O-65 (an Sprint 6) und die Prüfungen mit echter Pad-Hardware (O-24, O-29, O-37) und der Engine-Handstopp (O-64). Auf Auftrag des Inhabers startet **S5-20**. Dieses Paket startet kein weiteres Paket.
