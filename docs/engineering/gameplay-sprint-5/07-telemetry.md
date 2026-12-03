@@ -425,3 +425,21 @@ Eventfolge eines Besuchs (Zeit relativ zum Beginn des Service `0`, Dauer `D` 2,0
 | T-177 | `./tools/defold pit-shots` (Engine, Iron Chorus, Headliner, `heavy_rain`, Saat 731) | PASS: 9 von 9 Zuständen, Anfrage, Einfahrt, Freigabe beobachtet; Bild der Crew am Bay nicht belegt (O-67) |
 | T-178 | `tests/pit_service.lua` (neu, 125 Assertions, 147. Modul; Mutationen `0,80` statt `0,74`, ohne Einmal-Wache `p.fitted`, ohne `release_check`: alle rot) | **PASS** |
 
+## 27. S5-17: verwendete Test-IDs (Vorrenn-Reifenwahl und Pit-Empfehlungen)
+
+Start-Commit `b3359ccf`, Arbeitsbaum; Rohdaten `baseline/S5-17-pit-advice-probe.txt`. Echte Sitzung, zwölf KI-Fahrer, der Mensch vom Autoplay gesteuert, 60 Hz, Lua 5.5; Rennsaat = Wettersaat = 1 bis 12 (Vorrennen) und 1 bis 4 (Rennen); Schwierigkeit `headliner`.
+
+Folge bis zum angewandten Reifen: `tyre_choice.init` (Panel, Empfehlung = Vorauswahl) → `choice.select`/`input` (nur angebotene Sorten, bis GO) → erster Rennschritt `tyres.new(grid_tyres[id])`. Folge einer Meldung: `advisor.advise` (Rang 1 bis 6, `03` §13.2) → `advisor.assist` (Zwischenspeicher 0,4 s, Stempel) → `present.lua` (Zeile, Kicker, Hinweis) → bei einem Stopp `manager.next_set` (einmal je Besuch) → `tyres_fitted {driver_id, compound, from, damage}`.
+
+| ID | Gegenstand | Ergebnis |
+|---|---|---|
+| T-179 | PA GRID (9 Läufe × 12 Saaten = 108 Rennen; Iron Chorus, Razorline, Machine Reign je `rain_front` und `storm`, Cathedral `rain_front`, Frostfire `snow_front` und `light_snow`) | Vorauswahl = Empfehlung (82 SPEED, 26 RAIN, nie FROST), gewählte andere Sorte steht beim Start am Kart, elf KI-Fahrer auf ihrem `grid_tyres`; 0 Verletzungen |
+| T-180 | PA ADVICE PA1 (36 Rennen, 9360 s; Meldung über die Straße gegen den Aufruf der Gasse) | vorher 1555 s (16,6 %), 13 von 36 Rennen, bis 196 s; nachher Standard = Meldung, 0 Widersprüche (PA2) |
+| T-181 | PA ADVICE PA3 und PA3b (Wechsel des Aufrufs / des Standards) | Aufruf 212 Wechsel, bis 17 je Rennen (25 Rennen); Standard nachher 127, in der Gasse einmal je Besuch gerechnet |
+| T-182 | PA ADVICE PA4 (Wechsel der Meldungskennung) | 85 vorher und nachher (der Berater ist in seiner Regel unverändert); der verworfene Entwurf (Berater folgt dem Aufruf) in 10 Rennen: bis 18 statt 1 bis 6 |
+| T-183 | Gate Abschnitt 5: gezeigter und montierter Satz | gleich (`tyres_fitted.compound` = NEXT SET); die Wahl des Menschen schlägt den Standard; eine neue Anfrage vergisst beide |
+| T-184 | Gate Abschnitt 4: veraltete Meldung nach Zustandswechsel | ein Satz in diesem Tick: keine Meldung mehr; Schaden über die Schwelle in diesem Tick: die dringende Meldung sofort; Stopp-Anfrage, neue Runde, zurückgesetzte Uhr: keine alte Meldung; innerhalb 0,4 s bei gleichem Zustand dieselbe Antwort |
+| T-185 | Gate Abschnitt 2/2b: Datenvertrag und Grenzen | 7 Meldungsarten mit Grund, Dringlichkeit und gültigem Reifen; Grenzen aus `pitstop.json`; Reihenfolge Schaden vor Straße vor Verschleiß; letzte Runde nie ein Stopp |
+| T-186 | Gate Abschnitt 3: Streuung (960 Zustände: 5 Strecken-/Szenario-Paare × 6 Saaten × 4 Rennfortschritte × 4 Straßen × beide Sorten) | 324 Straßenmeldungen, davon 80 in Zuständen, in denen der Aufruf der Gasse eine andere Sorte nennt: der Standard ist immer die genannte Sorte; jede genannte Sorte ist angeboten |
+| T-187 | `tests/pit_advice.lua` (neu, 2755 Assertions, 148. Modul; Mutationen: Standard jede Sekunde neu, Service ignoriert den gezeigten Standard, Standard ignoriert die Meldung, Zwischenspeicher ohne Stempel, Meldung ohne Sorte, Schwerer Schaden nicht vor allem: alle rot) | **PASS** |
+

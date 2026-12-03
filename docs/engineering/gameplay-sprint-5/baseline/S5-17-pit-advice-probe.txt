@@ -1,0 +1,155 @@
+# S5-17 pit advice probe, Start-Commit 8666e824 + Arbeitsbaum (Stand der Messung: nach dem Eingriff)
+# grid: 9 Lauefe x 12 Saaten; advice: 36 Rennen (PA1 ist die Zahl der Sekunden, in denen die Meldung und der Aufruf der Gasse sich widersprachen; PA2 ist nach dem Eingriff 0)
+PA GRID cathedral_of_ash rain_front seed= 1 recommended=dry default=dry offered=dry/wet picked=wet applied=wet field_ok=true hold=10 
+PA GRID cathedral_of_ash rain_front seed= 2 recommended=dry default=dry offered=dry/wet picked=wet applied=wet field_ok=true hold=10 
+PA GRID cathedral_of_ash rain_front seed= 3 recommended=dry default=dry offered=dry/wet picked=wet applied=wet field_ok=true hold=10 
+PA GRID cathedral_of_ash rain_front seed= 4 recommended=dry default=dry offered=dry/wet picked=wet applied=wet field_ok=true hold=10 
+PA GRID cathedral_of_ash rain_front seed= 5 recommended=dry default=dry offered=dry/wet picked=wet applied=wet field_ok=true hold=10 
+PA GRID cathedral_of_ash rain_front seed= 6 recommended=dry default=dry offered=dry/wet picked=wet applied=wet field_ok=true hold=10 
+PA GRID cathedral_of_ash rain_front seed= 7 recommended=wet default=wet offered=dry/wet picked=wet applied=wet field_ok=true hold=10 
+PA GRID cathedral_of_ash rain_front seed= 8 recommended=dry default=dry offered=dry/wet picked=wet applied=wet field_ok=true hold=10 
+PA GRID cathedral_of_ash rain_front seed= 9 recommended=dry default=dry offered=dry/wet picked=wet applied=wet field_ok=true hold=10 
+PA GRID cathedral_of_ash rain_front seed=10 recommended=wet default=wet offered=dry/wet picked=wet applied=wet field_ok=true hold=10 
+PA GRID cathedral_of_ash rain_front seed=11 recommended=dry default=dry offered=dry/wet picked=wet applied=wet field_ok=true hold=10 
+PA GRID cathedral_of_ash rain_front seed=12 recommended=dry default=dry offered=dry/wet picked=wet applied=wet field_ok=true hold=10 
+PA GRID SUMMARY cathedral_of_ash rain_front violations=0 of 12
+PA GRID frostfire_run light_snow seed= 1 recommended=dry default=dry offered=dry/snow picked=snow applied=snow field_ok=true hold=10 
+PA GRID frostfire_run light_snow seed= 2 recommended=dry default=dry offered=dry/snow picked=snow applied=snow field_ok=true hold=10 
+PA GRID frostfire_run light_snow seed= 3 recommended=dry default=dry offered=dry/snow picked=snow applied=snow field_ok=true hold=10 
+PA GRID frostfire_run light_snow seed= 4 recommended=dry default=dry offered=dry/snow picked=snow applied=snow field_ok=true hold=10 
+PA GRID frostfire_run light_snow seed= 5 recommended=dry default=dry offered=dry/snow picked=snow applied=snow field_ok=true hold=10 
+PA GRID frostfire_run light_snow seed= 6 recommended=dry default=dry offered=dry/snow picked=snow applied=snow field_ok=true hold=10 
+PA GRID frostfire_run light_snow seed= 7 recommended=dry default=dry offered=dry/snow picked=snow applied=snow field_ok=true hold=10 
+PA GRID frostfire_run light_snow seed= 8 recommended=dry default=dry offered=dry/snow picked=snow applied=snow field_ok=true hold=10 
+PA GRID frostfire_run light_snow seed= 9 recommended=dry default=dry offered=dry/snow picked=snow applied=snow field_ok=true hold=10 
+PA GRID frostfire_run light_snow seed=10 recommended=dry default=dry offered=dry/snow picked=snow applied=snow field_ok=true hold=10 
+PA GRID frostfire_run light_snow seed=11 recommended=dry default=dry offered=dry/snow picked=snow applied=snow field_ok=true hold=10 
+PA GRID frostfire_run light_snow seed=12 recommended=dry default=dry offered=dry/snow picked=snow applied=snow field_ok=true hold=10 
+PA GRID SUMMARY frostfire_run light_snow violations=0 of 12
+PA GRID frostfire_run snow_front seed= 1 recommended=dry default=dry offered=dry/snow picked=snow applied=snow field_ok=true hold=10 
+PA GRID frostfire_run snow_front seed= 2 recommended=dry default=dry offered=dry/snow picked=snow applied=snow field_ok=true hold=10 
+PA GRID frostfire_run snow_front seed= 3 recommended=dry default=dry offered=dry/snow picked=snow applied=snow field_ok=true hold=10 
+PA GRID frostfire_run snow_front seed= 4 recommended=dry default=dry offered=dry/snow picked=snow applied=snow field_ok=true hold=10 
+PA GRID frostfire_run snow_front seed= 5 recommended=dry default=dry offered=dry/snow picked=snow applied=snow field_ok=true hold=10 
+PA GRID frostfire_run snow_front seed= 6 recommended=dry default=dry offered=dry/snow picked=snow applied=snow field_ok=true hold=10 
+PA GRID frostfire_run snow_front seed= 7 recommended=dry default=dry offered=dry/snow picked=snow applied=snow field_ok=true hold=10 
+PA GRID frostfire_run snow_front seed= 8 recommended=dry default=dry offered=dry/snow picked=snow applied=snow field_ok=true hold=10 
+PA GRID frostfire_run snow_front seed= 9 recommended=dry default=dry offered=dry/snow picked=snow applied=snow field_ok=true hold=10 
+PA GRID frostfire_run snow_front seed=10 recommended=dry default=dry offered=dry/snow picked=snow applied=snow field_ok=true hold=10 
+PA GRID frostfire_run snow_front seed=11 recommended=dry default=dry offered=dry/snow picked=snow applied=snow field_ok=true hold=10 
+PA GRID frostfire_run snow_front seed=12 recommended=dry default=dry offered=dry/snow picked=snow applied=snow field_ok=true hold=10 
+PA GRID SUMMARY frostfire_run snow_front violations=0 of 12
+PA GRID iron_chorus rain_front seed= 1 recommended=dry default=dry offered=dry/wet picked=wet applied=wet field_ok=true hold=10 
+PA GRID iron_chorus rain_front seed= 2 recommended=dry default=dry offered=dry/wet picked=wet applied=wet field_ok=true hold=10 
+PA GRID iron_chorus rain_front seed= 3 recommended=dry default=dry offered=dry/wet picked=wet applied=wet field_ok=true hold=10 
+PA GRID iron_chorus rain_front seed= 4 recommended=dry default=dry offered=dry/wet picked=wet applied=wet field_ok=true hold=10 
+PA GRID iron_chorus rain_front seed= 5 recommended=dry default=dry offered=dry/wet picked=wet applied=wet field_ok=true hold=10 
+PA GRID iron_chorus rain_front seed= 6 recommended=wet default=wet offered=dry/wet picked=wet applied=wet field_ok=true hold=10 
+PA GRID iron_chorus rain_front seed= 7 recommended=wet default=wet offered=dry/wet picked=wet applied=wet field_ok=true hold=10 
+PA GRID iron_chorus rain_front seed= 8 recommended=dry default=dry offered=dry/wet picked=wet applied=wet field_ok=true hold=10 
+PA GRID iron_chorus rain_front seed= 9 recommended=dry default=dry offered=dry/wet picked=wet applied=wet field_ok=true hold=10 
+PA GRID iron_chorus rain_front seed=10 recommended=wet default=wet offered=dry/wet picked=wet applied=wet field_ok=true hold=10 
+PA GRID iron_chorus rain_front seed=11 recommended=dry default=dry offered=dry/wet picked=wet applied=wet field_ok=true hold=10 
+PA GRID iron_chorus rain_front seed=12 recommended=dry default=dry offered=dry/wet picked=wet applied=wet field_ok=true hold=10 
+PA GRID SUMMARY iron_chorus rain_front violations=0 of 12
+PA GRID iron_chorus storm seed= 1 recommended=dry default=dry offered=dry/wet picked=wet applied=wet field_ok=true hold=10 
+PA GRID iron_chorus storm seed= 2 recommended=wet default=wet offered=dry/wet picked=wet applied=wet field_ok=true hold=10 
+PA GRID iron_chorus storm seed= 3 recommended=dry default=dry offered=dry/wet picked=wet applied=wet field_ok=true hold=10 
+PA GRID iron_chorus storm seed= 4 recommended=wet default=wet offered=dry/wet picked=wet applied=wet field_ok=true hold=10 
+PA GRID iron_chorus storm seed= 5 recommended=dry default=dry offered=dry/wet picked=wet applied=wet field_ok=true hold=10 
+PA GRID iron_chorus storm seed= 6 recommended=wet default=wet offered=dry/wet picked=wet applied=wet field_ok=true hold=10 
+PA GRID iron_chorus storm seed= 7 recommended=wet default=wet offered=dry/wet picked=wet applied=wet field_ok=true hold=10 
+PA GRID iron_chorus storm seed= 8 recommended=dry default=dry offered=dry/wet picked=wet applied=wet field_ok=true hold=10 
+PA GRID iron_chorus storm seed= 9 recommended=dry default=dry offered=dry/wet picked=wet applied=wet field_ok=true hold=10 
+PA GRID iron_chorus storm seed=10 recommended=wet default=wet offered=dry/wet picked=wet applied=wet field_ok=true hold=10 
+PA GRID iron_chorus storm seed=11 recommended=dry default=dry offered=dry/wet picked=wet applied=wet field_ok=true hold=10 
+PA GRID iron_chorus storm seed=12 recommended=dry default=dry offered=dry/wet picked=wet applied=wet field_ok=true hold=10 
+PA GRID SUMMARY iron_chorus storm violations=0 of 12
+PA GRID machine_reign rain_front seed= 1 recommended=dry default=dry offered=dry/wet picked=wet applied=wet field_ok=true hold=10 
+PA GRID machine_reign rain_front seed= 2 recommended=dry default=dry offered=dry/wet picked=wet applied=wet field_ok=true hold=10 
+PA GRID machine_reign rain_front seed= 3 recommended=dry default=dry offered=dry/wet picked=wet applied=wet field_ok=true hold=10 
+PA GRID machine_reign rain_front seed= 4 recommended=dry default=dry offered=dry/wet picked=wet applied=wet field_ok=true hold=10 
+PA GRID machine_reign rain_front seed= 5 recommended=dry default=dry offered=dry/wet picked=wet applied=wet field_ok=true hold=10 
+PA GRID machine_reign rain_front seed= 6 recommended=wet default=wet offered=dry/wet picked=wet applied=wet field_ok=true hold=10 
+PA GRID machine_reign rain_front seed= 7 recommended=wet default=wet offered=dry/wet picked=wet applied=wet field_ok=true hold=10 
+PA GRID machine_reign rain_front seed= 8 recommended=dry default=dry offered=dry/wet picked=wet applied=wet field_ok=true hold=10 
+PA GRID machine_reign rain_front seed= 9 recommended=dry default=dry offered=dry/wet picked=wet applied=wet field_ok=true hold=10 
+PA GRID machine_reign rain_front seed=10 recommended=wet default=wet offered=dry/wet picked=wet applied=wet field_ok=true hold=10 
+PA GRID machine_reign rain_front seed=11 recommended=dry default=dry offered=dry/wet picked=wet applied=wet field_ok=true hold=10 
+PA GRID machine_reign rain_front seed=12 recommended=dry default=dry offered=dry/wet picked=wet applied=wet field_ok=true hold=10 
+PA GRID SUMMARY machine_reign rain_front violations=0 of 12
+PA GRID machine_reign storm seed= 1 recommended=dry default=dry offered=dry/wet picked=wet applied=wet field_ok=true hold=10 
+PA GRID machine_reign storm seed= 2 recommended=wet default=wet offered=dry/wet picked=wet applied=wet field_ok=true hold=10 
+PA GRID machine_reign storm seed= 3 recommended=dry default=dry offered=dry/wet picked=wet applied=wet field_ok=true hold=10 
+PA GRID machine_reign storm seed= 4 recommended=wet default=wet offered=dry/wet picked=wet applied=wet field_ok=true hold=10 
+PA GRID machine_reign storm seed= 5 recommended=dry default=dry offered=dry/wet picked=wet applied=wet field_ok=true hold=10 
+PA GRID machine_reign storm seed= 6 recommended=wet default=wet offered=dry/wet picked=wet applied=wet field_ok=true hold=10 
+PA GRID machine_reign storm seed= 7 recommended=wet default=wet offered=dry/wet picked=wet applied=wet field_ok=true hold=10 
+PA GRID machine_reign storm seed= 8 recommended=dry default=dry offered=dry/wet picked=wet applied=wet field_ok=true hold=10 
+PA GRID machine_reign storm seed= 9 recommended=dry default=dry offered=dry/wet picked=wet applied=wet field_ok=true hold=10 
+PA GRID machine_reign storm seed=10 recommended=wet default=wet offered=dry/wet picked=wet applied=wet field_ok=true hold=10 
+PA GRID machine_reign storm seed=11 recommended=dry default=dry offered=dry/wet picked=wet applied=wet field_ok=true hold=10 
+PA GRID machine_reign storm seed=12 recommended=dry default=dry offered=dry/wet picked=wet applied=wet field_ok=true hold=10 
+PA GRID SUMMARY machine_reign storm violations=0 of 12
+PA GRID razorline_riot rain_front seed= 1 recommended=dry default=dry offered=dry/wet picked=wet applied=wet field_ok=true hold=10 
+PA GRID razorline_riot rain_front seed= 2 recommended=dry default=dry offered=dry/wet picked=wet applied=wet field_ok=true hold=10 
+PA GRID razorline_riot rain_front seed= 3 recommended=dry default=dry offered=dry/wet picked=wet applied=wet field_ok=true hold=10 
+PA GRID razorline_riot rain_front seed= 4 recommended=dry default=dry offered=dry/wet picked=wet applied=wet field_ok=true hold=10 
+PA GRID razorline_riot rain_front seed= 5 recommended=dry default=dry offered=dry/wet picked=wet applied=wet field_ok=true hold=10 
+PA GRID razorline_riot rain_front seed= 6 recommended=wet default=wet offered=dry/wet picked=wet applied=wet field_ok=true hold=10 
+PA GRID razorline_riot rain_front seed= 7 recommended=wet default=wet offered=dry/wet picked=wet applied=wet field_ok=true hold=10 
+PA GRID razorline_riot rain_front seed= 8 recommended=dry default=dry offered=dry/wet picked=wet applied=wet field_ok=true hold=10 
+PA GRID razorline_riot rain_front seed= 9 recommended=dry default=dry offered=dry/wet picked=wet applied=wet field_ok=true hold=10 
+PA GRID razorline_riot rain_front seed=10 recommended=wet default=wet offered=dry/wet picked=wet applied=wet field_ok=true hold=10 
+PA GRID razorline_riot rain_front seed=11 recommended=dry default=dry offered=dry/wet picked=wet applied=wet field_ok=true hold=10 
+PA GRID razorline_riot rain_front seed=12 recommended=dry default=dry offered=dry/wet picked=wet applied=wet field_ok=true hold=10 
+PA GRID SUMMARY razorline_riot rain_front violations=0 of 12
+PA GRID razorline_riot storm seed= 1 recommended=dry default=dry offered=dry/wet picked=wet applied=wet field_ok=true hold=10 
+PA GRID razorline_riot storm seed= 2 recommended=wet default=wet offered=dry/wet picked=wet applied=wet field_ok=true hold=10 
+PA GRID razorline_riot storm seed= 3 recommended=dry default=dry offered=dry/wet picked=wet applied=wet field_ok=true hold=10 
+PA GRID razorline_riot storm seed= 4 recommended=wet default=wet offered=dry/wet picked=wet applied=wet field_ok=true hold=10 
+PA GRID razorline_riot storm seed= 5 recommended=dry default=dry offered=dry/wet picked=wet applied=wet field_ok=true hold=10 
+PA GRID razorline_riot storm seed= 6 recommended=wet default=wet offered=dry/wet picked=wet applied=wet field_ok=true hold=10 
+PA GRID razorline_riot storm seed= 7 recommended=wet default=wet offered=dry/wet picked=wet applied=wet field_ok=true hold=10 
+PA GRID razorline_riot storm seed= 8 recommended=dry default=dry offered=dry/wet picked=wet applied=wet field_ok=true hold=10 
+PA GRID razorline_riot storm seed= 9 recommended=dry default=dry offered=dry/wet picked=wet applied=wet field_ok=true hold=10 
+PA GRID razorline_riot storm seed=10 recommended=wet default=wet offered=dry/wet picked=wet applied=wet field_ok=true hold=10 
+PA GRID razorline_riot storm seed=11 recommended=dry default=dry offered=dry/wet picked=wet applied=wet field_ok=true hold=10 
+PA GRID razorline_riot storm seed=12 recommended=dry default=dry offered=dry/wet picked=wet applied=wet field_ok=true hold=10 
+PA GRID SUMMARY razorline_riot storm violations=0 of 12
+PA ADVICE SUMMARY frostfire_run clearing_snow seed=1 rubber=dry seconds=260 advised=255 PA1_message_vs_call=97 PA2_message_vs_default=0 (of 246 road messages) PA3_call_flips=5 PA3b_default_flips=1 PA4_key_changes=3
+PA ADVICE SUMMARY frostfire_run clearing_snow seed=1 rubber=snow seconds=260 advised=12 PA1_message_vs_call=0 PA2_message_vs_default=0 (of 0 road messages) PA3_call_flips=7 PA3b_default_flips=7 PA4_key_changes=2
+PA ADVICE SUMMARY frostfire_run clearing_snow seed=2 rubber=dry seconds=260 advised=237 PA1_message_vs_call=145 PA2_message_vs_default=0 (of 216 road messages) PA3_call_flips=7 PA3b_default_flips=3 PA4_key_changes=5
+PA ADVICE SUMMARY frostfire_run clearing_snow seed=2 rubber=snow seconds=260 advised=97 PA1_message_vs_call=0 PA2_message_vs_default=0 (of 0 road messages) PA3_call_flips=7 PA3b_default_flips=7 PA4_key_changes=2
+PA ADVICE SUMMARY frostfire_run heavy_snow seed=1 rubber=dry seconds=260 advised=45 PA1_message_vs_call=0 PA2_message_vs_default=0 (of 45 road messages) PA3_call_flips=0 PA3b_default_flips=0 PA4_key_changes=4
+PA ADVICE SUMMARY frostfire_run heavy_snow seed=1 rubber=snow seconds=260 advised=196 PA1_message_vs_call=196 PA2_message_vs_default=0 (of 196 road messages) PA3_call_flips=0 PA3b_default_flips=1 PA4_key_changes=2
+PA ADVICE SUMMARY frostfire_run heavy_snow seed=2 rubber=dry seconds=260 advised=0 PA1_message_vs_call=0 PA2_message_vs_default=0 (of 0 road messages) PA3_call_flips=8 PA3b_default_flips=8 PA4_key_changes=1
+PA ADVICE SUMMARY frostfire_run heavy_snow seed=2 rubber=snow seconds=260 advised=260 PA1_message_vs_call=186 PA2_message_vs_default=0 (of 260 road messages) PA3_call_flips=8 PA3b_default_flips=0 PA4_key_changes=1
+PA ADVICE SUMMARY frostfire_run snow_front seed=1 rubber=dry seconds=260 advised=2 PA1_message_vs_call=0 PA2_message_vs_default=0 (of 2 road messages) PA3_call_flips=11 PA3b_default_flips=11 PA4_key_changes=3
+PA ADVICE SUMMARY frostfire_run snow_front seed=1 rubber=snow seconds=260 advised=227 PA1_message_vs_call=166 PA2_message_vs_default=0 (of 227 road messages) PA3_call_flips=11 PA3b_default_flips=3 PA4_key_changes=4
+PA ADVICE SUMMARY frostfire_run snow_front seed=2 rubber=dry seconds=260 advised=0 PA1_message_vs_call=0 PA2_message_vs_default=0 (of 0 road messages) PA3_call_flips=5 PA3b_default_flips=5 PA4_key_changes=1
+PA ADVICE SUMMARY frostfire_run snow_front seed=2 rubber=snow seconds=260 advised=260 PA1_message_vs_call=94 PA2_message_vs_default=0 (of 260 road messages) PA3_call_flips=5 PA3b_default_flips=0 PA4_key_changes=1
+PA ADVICE SUMMARY iron_chorus rain_front seed=1 rubber=dry seconds=260 advised=46 PA1_message_vs_call=0 PA2_message_vs_default=0 (of 46 road messages) PA3_call_flips=11 PA3b_default_flips=11 PA4_key_changes=4
+PA ADVICE SUMMARY iron_chorus rain_front seed=1 rubber=wet seconds=260 advised=203 PA1_message_vs_call=83 PA2_message_vs_default=0 (of 203 road messages) PA3_call_flips=13 PA3b_default_flips=3 PA4_key_changes=4
+PA ADVICE SUMMARY iron_chorus rain_front seed=2 rubber=dry seconds=260 advised=0 PA1_message_vs_call=0 PA2_message_vs_default=0 (of 0 road messages) PA3_call_flips=9 PA3b_default_flips=9 PA4_key_changes=1
+PA ADVICE SUMMARY iron_chorus rain_front seed=2 rubber=wet seconds=260 advised=260 PA1_message_vs_call=95 PA2_message_vs_default=0 (of 260 road messages) PA3_call_flips=9 PA3b_default_flips=0 PA4_key_changes=1
+PA ADVICE SUMMARY iron_chorus rain_front seed=3 rubber=dry seconds=260 advised=0 PA1_message_vs_call=0 PA2_message_vs_default=0 (of 0 road messages) PA3_call_flips=2 PA3b_default_flips=2 PA4_key_changes=1
+PA ADVICE SUMMARY iron_chorus rain_front seed=3 rubber=wet seconds=260 advised=254 PA1_message_vs_call=0 PA2_message_vs_default=0 (of 254 road messages) PA3_call_flips=0 PA3b_default_flips=0 PA4_key_changes=2
+PA ADVICE SUMMARY iron_chorus rain_front seed=4 rubber=dry seconds=260 advised=0 PA1_message_vs_call=0 PA2_message_vs_default=0 (of 0 road messages) PA3_call_flips=4 PA3b_default_flips=4 PA4_key_changes=1
+PA ADVICE SUMMARY iron_chorus rain_front seed=4 rubber=wet seconds=260 advised=260 PA1_message_vs_call=12 PA2_message_vs_default=0 (of 260 road messages) PA3_call_flips=6 PA3b_default_flips=0 PA4_key_changes=1
+PA ADVICE SUMMARY iron_chorus storm seed=1 rubber=dry seconds=260 advised=62 PA1_message_vs_call=0 PA2_message_vs_default=0 (of 62 road messages) PA3_call_flips=5 PA3b_default_flips=5 PA4_key_changes=2
+PA ADVICE SUMMARY iron_chorus storm seed=1 rubber=wet seconds=260 advised=260 PA1_message_vs_call=134 PA2_message_vs_default=0 (of 196 road messages) PA3_call_flips=3 PA3b_default_flips=1 PA4_key_changes=2
+PA ADVICE SUMMARY iron_chorus storm seed=2 rubber=dry seconds=260 advised=44 PA1_message_vs_call=0 PA2_message_vs_default=0 (of 44 road messages) PA3_call_flips=15 PA3b_default_flips=15 PA4_key_changes=4
+PA ADVICE SUMMARY iron_chorus storm seed=2 rubber=wet seconds=260 advised=205 PA1_message_vs_call=151 PA2_message_vs_default=0 (of 205 road messages) PA3_call_flips=15 PA3b_default_flips=5 PA4_key_changes=6
+PA ADVICE SUMMARY iron_chorus storm seed=3 rubber=dry seconds=260 advised=34 PA1_message_vs_call=0 PA2_message_vs_default=0 (of 34 road messages) PA3_call_flips=7 PA3b_default_flips=7 PA4_key_changes=4
+PA ADVICE SUMMARY iron_chorus storm seed=3 rubber=wet seconds=260 advised=215 PA1_message_vs_call=98 PA2_message_vs_default=0 (of 215 road messages) PA3_call_flips=7 PA3b_default_flips=1 PA4_key_changes=2
+PA ADVICE SUMMARY iron_chorus storm seed=4 rubber=dry seconds=260 advised=30 PA1_message_vs_call=0 PA2_message_vs_default=0 (of 30 road messages) PA3_call_flips=15 PA3b_default_flips=15 PA4_key_changes=4
+PA ADVICE SUMMARY iron_chorus storm seed=4 rubber=wet seconds=260 advised=209 PA1_message_vs_call=98 PA2_message_vs_default=0 (of 209 road messages) PA3_call_flips=17 PA3b_default_flips=3 PA4_key_changes=4
+PA ADVICE SUMMARY iron_chorus wet_day seed=1 rubber=dry seconds=260 advised=260 PA1_message_vs_call=0 PA2_message_vs_default=0 (of 260 road messages) PA3_call_flips=0 PA3b_default_flips=0 PA4_key_changes=1
+PA ADVICE SUMMARY iron_chorus wet_day seed=1 rubber=wet seconds=260 advised=7 PA1_message_vs_call=0 PA2_message_vs_default=0 (of 0 road messages) PA3_call_flips=0 PA3b_default_flips=0 PA4_key_changes=2
+PA ADVICE SUMMARY iron_chorus wet_day seed=2 rubber=dry seconds=260 advised=259 PA1_message_vs_call=0 PA2_message_vs_default=0 (of 259 road messages) PA3_call_flips=0 PA3b_default_flips=0 PA4_key_changes=2
+PA ADVICE SUMMARY iron_chorus wet_day seed=2 rubber=wet seconds=260 advised=0 PA1_message_vs_call=0 PA2_message_vs_default=0 (of 0 road messages) PA3_call_flips=0 PA3b_default_flips=0 PA4_key_changes=1
+PA ADVICE SUMMARY iron_chorus wet_day seed=3 rubber=dry seconds=260 advised=257 PA1_message_vs_call=0 PA2_message_vs_default=0 (of 257 road messages) PA3_call_flips=0 PA3b_default_flips=0 PA4_key_changes=2
+PA ADVICE SUMMARY iron_chorus wet_day seed=3 rubber=wet seconds=260 advised=192 PA1_message_vs_call=0 PA2_message_vs_default=0 (of 0 road messages) PA3_call_flips=0 PA3b_default_flips=0 PA4_key_changes=2
+PA ADVICE SUMMARY iron_chorus wet_day seed=4 rubber=dry seconds=260 advised=260 PA1_message_vs_call=0 PA2_message_vs_default=0 (of 260 road messages) PA3_call_flips=0 PA3b_default_flips=0 PA4_key_changes=1
+PA ADVICE SUMMARY iron_chorus wet_day seed=4 rubber=wet seconds=260 advised=84 PA1_message_vs_call=0 PA2_message_vs_default=0 (of 0 road messages) PA3_call_flips=0 PA3b_default_flips=0 PA4_key_changes=2

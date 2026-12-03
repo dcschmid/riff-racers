@@ -480,3 +480,83 @@ python3 tools/validation/run_lua.py tools/validation/pit_service_probe.lua timel
 python3 tools/validation/run_lua.py tools/validation/pit_service_probe.lua end razorline_riot 731     # PS-05/06, rund 1 min
 ./tools/defold pit-shots                                                                            # Engine, Bilder in build/evidence/pit/
 ```
+
+## 13. Vorrenn-Reifenwahl und Pit-Empfehlungen (S5-17): Datenfluss, Kriterien, Datenvertrag, Messung
+
+Start-Commit `b3359ccf`, Arbeitsbaum. Werkzeuge: `tests/pit_advice.lua` (Gate, 2755 Assertions, 148. Modul), `tools/validation/pit_advice_probe.lua` (PA-Zeilen, Ausgabe `baseline/S5-17-pit-advice-probe.txt`). Echte Sitzung der echten Laufzeit (zwölf Fahrer, der menschliche Teilnehmer vom Autoplay gesteuert, analytischer Boden des Rundentreibers), Lua 5.5, kein Mensch, keine Engine.
+
+### 13.1 Vorrenn-Wahl: der Weg vom Panel zum Reifen am Kart (aus dem Code)
+
+1. `runtime.new` ruft `tyre_choice.init` (`game/core/pit/choice.lua`). Für jeden Menschen: `forecast.panel(w, seed, "human:<i>", human_skill 0,5, 0, laps)`; `panel.pick` ist die Empfehlung und zugleich die Vorauswahl (`session.tyre_pick[i]` und `session.grid_tyres[i]`). Nichts tun ist eine gültige Wahl.
+2. Die Wahl: `choice.input` (Lenkung, Kante bei ±0,6, wieder scharf unter 0,3), `choice.cycle`, `choice.select` (Klick, Wiederholung). Angeboten wird, was die Strecke kennt (`choice.options`): Regenstrecke SPEED und RAIN, Schneestrecke SPEED und FROST. Eine nicht angebotene Sorte wird abgelehnt, ändert nichts.
+3. Gesperrt ab Phase `racing`: `cycle` und `select` liefern `false`.
+4. Wiederholung desselben Rennens: `options.tyre_picks = {seed, picks}` wird nur bei gleicher Saat und nur für angebotene Sorten übernommen.
+5. Die KI: `strategy.compound` mit der eigenen Prognose und dem eigenen Temperament, Begründung in `session.tyre_reason` (nicht verändert).
+6. Beim ersten Rennschritt legt `pit/manager.lua` den Satz an: `kart.tyres = tyres.new(session.grid_tyres[id] or "dry")`. Das ist der angewandte Reifen.
+7. Die Gittersperre: `choice.hold_seconds` (10 s) nur beim Solomenschen, dessen Prognose einen Wetterruf verlangt; endet von selbst.
+
+### 13.2 Kriterien der Empfehlung (`game/core/pit/advisor.lua`, in der Reihenfolge, in der sie geprüft werden)
+
+`left` = `laps - 1 - lap`, die noch zu fahrenden Runden nach der laufenden. Grenzen aus `pitstop.json` (`assistant`, `damage`). Eine Meldung ist ein Vorschlag, nie ein Befehl; es gibt keine Stoppflicht (§10.2).
+
+| Rang | Grund (`reason`) | Auslöser | Dringlichkeit (`status`) | Text / `key` | Reifen (`compound`) |
+|---|---|---|---|---|---|
+| 1 | `damage` | Schaden ≥ `damage.serious` 0,40 und `left` > 0 | `NOW` | `TYRE DAMAGE - PIT ADVISED` / `damage` | Aufruf der Gasse (`pick_compound`) |
+| 2 | `road` | Die Straße unter dem Kart (`kart.road_gameplay`, sonst Rennwetter) passt zu einer anderen Sorte um mehr als 0,03 (`tyres.fit`) und `left` ≥ 2 | `PLAN` | `<SORTE> TYRES RECOMMENDED` / `compound:<id>` | die genannte Sorte |
+| 3 | `wear` | `left` = 0 und Zustand ≤ `tyres_worn` 0,30 (kein Stopp, kein Reifen) | `PLAN` | `STAY OUT - FINAL LAP` / `final` | – |
+| 4 | `damage` | Schaden ≥ `damage.warn` 0,18 | `PLAN` | `TYRE DAMAGE` / `damage_minor` | Aufruf der Gasse |
+| 5 | `wear` | Zustand ≤ `recommend_condition` 0,30 | `NOW` | `PIT RECOMMENDED` / `pit` | Aufruf der Gasse |
+| 6 | `wear` | Zustand ≤ `plan_condition` 0,50 | `PLAN` | `TYRES WORN` / `worn` | Aufruf der Gasse |
+
+* **Wettertrend:** Der Berater liest nur die Straße jetzt; eine Prognose steht in keiner Meldung. Der Trend geht allein in den Aufruf der Gasse (`pick_compound`: Straße und geglaubtes Wetter des Fahrers) und damit in den Standardsatz.
+* **Letzte Runde:** ein Stopp wird nie empfohlen (auch nicht bei schwerem Schaden); nur Rang 3 spricht, und nur bei Reifen am Limit.
+* **Der Berater schreibt nichts:** außer `kart.assist_cache` kein Zustand, kein Satz, keine Uhr, kein Ereignis (Gate, Abschnitt 6).
+
+### 13.3 Datenvertrag und Sprint-2-Schnittstellenliste
+
+`advisor.advise` liefert `{status, text, key, pit, reason, compound}`; `advisor.assist` (was das HUD fragt, höchstens alle 0,4 s neu) liefert `{status, text, sub, key, compound, reason, time}`.
+
+| Feld | Inhalt | Neu mit S5-17 | Liest das HUD? |
+|---|---|---|---|
+| `status` | `PLAN` (gelb), `NOW` (eindringlich), `INFO` (nur die Zeile unter der Meldung) | nein | ja (`present.lua`: `warn`, `hot`) |
+| `text` | die Meldung in Worten | nein | ja (Zeile) |
+| `sub` | Eintrittsentfernung und `EST. REJOIN` | nein | ja |
+| `key` | Kennung für Halte- und Auffrischlogik; `present.ADVICE_ONLY` ordnet `final` und `info` als „kein Stopp“ ein | nein | ja |
+| `reason` | `road`, `wear`, `damage`: die Ursache | **ja** | nein (frei für Sprint 2) |
+| `compound` | der Reifen, den ein Stopp auflegen würde; bei Rang 2 der genannte; bei `final` und `info` keiner | **ja** | nein (frei für Sprint 2) |
+| `time` | Rennuhr (`session.clock.time`), zu der die Meldung gemacht wurde (Aktualität) | **ja** | nein |
+
+Das HUD (Sprint 2, `game/ui/hud/present.lua`) wurde nicht geändert: es liest dieselben vier Felder wie vorher. Lesbar für die Gasse: `manager.readout(...).pick` (NEXT SET), gespeist von `manager.next_set`. Ereignisse: der Berater sendet keine; `tyres_fitted` trägt den montierten Reifen (`compound`, `from`, `damage`) und ist die einzige Wahrheit über den angewandten Reifen.
+
+### 13.4 Gemessen (PA-Zeilen, echte Sitzung, zwölf Fahrer)
+
+* **Vorrennen** (`grid`): 9 Läufe (Iron Chorus, Razorline, Machine Reign je `rain_front` und `storm`, Cathedral `rain_front`, Frostfire `snow_front` und `light_snow`; Cathedral kennt `storm` nicht) × 12 Saaten = 108 Rennen. In allen 108: Vorauswahl gleich Empfehlung (82 × SPEED, 26 × RAIN, nie FROST), die gewählte (andere) Sorte steht beim Start am Kart, alle elf KI-Fahrer starten auf ihrem `grid_tyres`, 0 Verletzungen.
+* **Während des Rennens** (`advice`): 36 Rennen, 9360 s (Iron Chorus `storm`, `rain_front`, `wet_day`, Saaten 1 bis 4; Frostfire `snow_front`, `heavy_snow`, `clearing_snow`, Saaten 1 und 2; der Mensch je einmal auf SPEED und einmal auf der Regen-/Frostsorte, ohne Stopp).
+
+| Größe | vorher (`b3359ccf`) | nachher |
+|---|---|---|
+| PA1: Sekunden, in denen die Meldung über die Straße eine Sorte nennt, die der Aufruf der Gasse (geglaubtes Wetter) nicht auflegen würde | 1555 von 9360 s (16,6 %), in 13 von 36 Rennen, bis 196 s je Rennen | der Standardsatz folgt der Meldung: Meldung und Gasse widersprechen sich nicht mehr (PA2 = 0 von allen Straßenmeldungen) |
+| Wechsel des Standardsatzes der Gasse (PA3 / PA3b) | 212 Wechsel des Aufrufs in 36 Rennen (25 Rennen mit Wechsel, bis 17 je Rennen), jede Sekunde neu berechnet | 127 Wechsel (solange eine Straßenmeldung steht, folgt der Standard ihr, sonst dem Aufruf); während eines Besuchs in der Gasse genau einmal berechnet |
+| PA4: Wechsel der Meldungskennung | 85 in 36 Rennen | 85 (unverändert; die Regel der Meldung ist dieselbe) |
+| Satz, der montiert wird, gegenüber dem, der in der Gasse gezeigt wurde | konnte abweichen (Standard wurde zum Servicezeitpunkt neu berechnet) | gleich (Gate Abschnitt 5) |
+
+### 13.5 Befunde und Behebung
+
+* **S5-17-1 (Standard der Gasse flackert, gezeigt ≠ montiert).** `manager.next_set` rechnete den Standard höchstens jede Sekunde neu; `service()` rechnete ihn zum Servicezeitpunkt noch einmal. Der Aufruf springt mit dem geglaubten Wetter (bis 17 Wechsel in 260 s), also konnte NEXT SET zwischen SPEED und RAIN wechseln und ein anderer Satz aufgelegt werden als gezeigt. *Behebung:* `next_set` rechnet einmal je Besuch (`p.pick_cache`, vom nächsten `request` verworfen); `service()` nimmt Wahl des Menschen, sonst diesen Standard, sonst (KI, kein HUD) den eigenen Aufruf wie bisher.
+* **S5-17-2 (Meldung und Gasse widersprechen sich).** Der Berater sagt „SPEED TYRES RECOMMENDED“ (Straße trocken, Regenreifen drauf), die Gasse bietet als NEXT SET RAIN an (der Aufruf glaubt an Regen): 16,6 % der gemessenen Sekunden. *Behebung:* `manager.default_pick` – eine Straßenmeldung des Beraters ist der Standard; sonst der Aufruf. Der Berater selbst bleibt unverändert (siehe 13.6).
+* **S5-17-3 (veraltete Empfehlung nach Zustandswechsel).** Der Zwischenspeicher von `assist` galt 0,4 s, gleich was geschah: ein soeben aufgelegter Satz, ein Schaden über die Schwelle, eine gestellte oder zurückgenommene Anfrage, eine neue Runde, eine zurückgesetzte Uhr gaben bis zu 0,4 s die alte Meldung. *Behebung:* der Speicher gilt nur bei gleichem Stempel (Sorte, Satznummer, Gassenzustand, Runde, Schadens- und Verschleißband) und nie mit einer Uhr, die zurückging.
+* **S5-17-4 (Daten unvollständig).** Grund, Kandidatreifen und Aktualität fehlten an der Meldung (nur Text). *Behebung:* `reason`, `compound`, `time` (13.3).
+
+### 13.6 Was nicht geändert wurde, verworfene Alternative, Grenzen
+
+* **Verworfen:** den Berater dem Aufruf der Gasse folgen zu lassen (kein Widerspruch von der anderen Seite). Gemessen in 10 Rennen: die Meldung wechselte dann bis 18 Mal in 260 s (vorher 1 bis 6), weil der Aufruf mit dem geglaubten Wetter springt. Eine Meldung, die alle 15 s kippt, ist schlechter als der Widerspruch; deshalb folgt der Standard der stabilen Meldung.
+* **Nicht berührt:** `strategy.compound` und `forecast` (KI-Entscheidung, Grudges, Rivalitäten), die Stoppregeln (keine Pflicht), Zeiten, Pace, `game.project`. Die Abweichung des Aufrufs von Sekunde zu Sekunde bleibt (O-68).
+* **Grenzen:** Die Messung steuert den Menschen mit der Autoplay-KI, ohne Stopp; wie die Meldung auf dem Bildschirm aussieht, prüft `tests/hud_tactics.lua` im Modell, nicht in der Engine (O-70). Wettersaat = Rennsaat; die Wetterläufe sind die der Szenarien im Namen. Die Vorrennwahl wurde nur mit dem Autoplay, nicht mit einem Gamepad in der Engine geprüft (die Kantenlogik prüft `tests/grid_tyre_input.lua`).
+
+### 13.7 Repros
+
+```text
+python3 tools/validation/run_lua.py tests/pit_advice.lua                                                     # das Gate, rund 2 s
+python3 tools/validation/run_lua.py tools/validation/pit_advice_probe.lua grid iron_chorus rain_front          # PA GRID, rund 1 min
+python3 tools/validation/run_lua.py tools/validation/pit_advice_probe.lua advice iron_chorus storm 2 wet 260   # PA ADVICE, rund 5 min
+```

@@ -18,6 +18,7 @@ local events=require "game.core.audio.events"
 local tyres=require "game.core.pit.tyres"
 local ai_pit=require "game.core.ai.pit"
 local strategy=require "game.core.pit.strategy"
+local road_call=require "game.core.pit.road_call"
 local rejoin=require "game.core.pit.rejoin"
 local random=require "game.core.ai.random"
 local data=require "game.content.foundation.pitstop"
@@ -95,7 +96,7 @@ end
 -- The compound a service fits: by what the racer believes about the rest of the race (a driver's own forecast with its own error,
 -- the player's panel for a human), on top of the road it sees now. Without weather it is the road's best fit (as before).
 local function pick_compound(session,id,kart)
-    local ai=session.ai[id]
+    local ai=session.ai and session.ai[id]
     if session.weather and session.weather.enabled and session.race.drivers[id].progress then
         local human=session.participants[id].type=="human"
         local pers=(ai and ai.resolved) or {}
@@ -118,7 +119,8 @@ local function service(session,id,p)
     local kart=session.karts[id]
     kart.tyres=kart.tyres or tyres.new("dry")
     local from,damage=kart.tyres.compound,kart.tyres.damage or 0
-    local pick=p.pick or pick_compound(session,id,kart)          -- the human's choice in the lane, else the racer's own call
+    -- the human's choice in the lane, else the default the lane showed (next_set, frozen for the visit), else the racer's own call
+    local pick=p.pick or (p.pick_cache and p.pick_cache.value) or pick_compound(session,id,kart)
     tyres.reset(kart.tyres,pick)
     local entry=p.log
     if entry then entry.compound_to,entry.damage_repaired,entry.fitted_at=pick,damage,session.clock.time end
@@ -349,11 +351,18 @@ function M.step(session,id,kart,dt)
     return 0
 end
 local LANE_PICK={PIT_ENTRY=true,PIT_SPEED_LIMITED=true,PIT_APPROACH=true,PIT_WAITING=true}
--- The compound the stop will fit for a human: its pick, else the call the service would make now (cached for a second: the HUD asks every frame).
+-- The compound a stop fits when nobody picks. The racer's own call is made on the road and the believed weather (pick_compound); a human who is being told "RAIN TYRES RECOMMENDED"
+-- (the advisor's message about the road) gets exactly that compound as the default, so the message and the lane do not contradict each other (S5-17: the believed weather moved
+-- the call away from the message in 16 % of the measured seconds). The person's own press beats both.
+M.pick_compound=pick_compound
+function M.default_pick(session,id,kart)
+    return road_call.compound(session,id,kart) or pick_compound(session,id,kart)
+end
+-- The compound the stop will fit for a human: its pick, else the default, made ONCE per visit (S5-17): the believed weather moves every few seconds, and a default that was
+-- recomputed every second flipped SPEED/RAIN while the lane showed it, so the set that went on was not the one that had been shown. Reset by the next request.
 function M.next_set(session,id,kart,p)
     if p.pick then return p.pick end
-    local now=session.clock.time
-    if not p.pick_cache or now-p.pick_cache.time>1 then p.pick_cache={time=now,value=pick_compound(session,id,kart)} end
+    if not p.pick_cache then p.pick_cache={time=session.clock.time,value=M.default_pick(session,id,kart)} end
     return p.pick_cache.value
 end
 -- One press = the next compound the track offers (rain track: SPEED, RAIN; snow track: SPEED, FROST).

@@ -18,6 +18,7 @@ Stand: 2026-12-02. Dieses Register wächst mit den Paketen: pro Paket die Gate-M
 | S5-14 | `race_length` | Rennprofile und Boxenregeln | `tools/validation/race_length_probe.lua` |
 | S5-15 | `pit_lane` | Boxeneinfahrt, Stellplatz, Ausfahrt, Störfälle | `tools/validation/pit_lane_probe.lua` |
 | S5-16 | `pit_service` | Reifenwechsel, Servicezeit, Crew-Events | `tools/validation/pit_service_probe.lua` |
+| S5-17 | `pit_advice` | Vorrenn-Reifenwahl, Pit-Empfehlungen | `tools/validation/pit_advice_probe.lua` |
 
 ## 2. S5-14: die fünf Profiltests und die Boxenregeln (`tests/race_length.lua`, 330 Assertions, 10 s)
 
@@ -64,7 +65,22 @@ Synthetische Gasse und echter Manager für die Zeitleiste; eine echte Sitzung vo
 
 Mutationen, alle rot: `0,80` statt `0,74` in `manager.lua`; ohne `if p.fitted then return end`; ohne `release_check`.
 
-## 5. Befehle
+## 5. S5-17: Vorrenn-Wahl und Empfehlungen (`tests/pit_advice.lua`, 2755 Assertions, rund 3 s)
+
+Echte Sitzungen der echten Laufzeit für das Gitter und für das geglaubte Wetter; der Berater auf dem Prüfstand von `tests/pitstop.lua` für die Grenzen.
+
+| Test | Was er festhält |
+|---|---|
+| PA-T1 | Vorrennen (5 Strecken-/Szenario-Paare): Vorauswahl = Empfehlung und angeboten; jede Sorte wird genommen oder (nicht angeboten) abgelehnt, ohne etwas zu ändern; die gewählte Sorte steht beim Start am Kart; elf KI-Fahrer auf ihrem `grid_tyres`; ab GO gesperrt; Wiederholung (gleiche Saat) behält die Wahl, andere Saat und nicht angebotene Sorte nicht |
+| PA-T2 | Jede Meldungsart (7) hat Grund, Dringlichkeit, Text in Worten; eine Stoppmeldung nennt einen gültigen Reifen, `final` keinen; Grenzen aus `pitstop.json`; Rangfolge Schaden, Straße, Verschleiß; die letzte Runde ruft nie einen Stopp; gleiche Lage, gleiche Meldung |
+| PA-T3 | 960 Zustände einer echten Zeitleiste: der Standard der Gasse ist die von der Meldung genannte Sorte, sonst der Aufruf des Fahrers; jede genannte Sorte ist angeboten; Zustände, in denen Meldung und Aufruf auseinandergehen, kommen vor (80) |
+| PA-T4 | Zwischenspeicher: ein Satz im selben Tick, Schadensband, Anfrage, Runde, zurückgesetzte Uhr machen die alte Meldung ungültig; innerhalb 0,4 s bei gleichem Zustand dieselbe Antwort; danach neu; die Meldung trägt `reason`, `compound`, `time` |
+| PA-T5 | Der Standard der Gasse wird einmal je Besuch gerechnet, ändert sich nicht, wenn das geglaubte Wetter wechselt; aufgelegt wird der gezeigte Satz; die Wahl des Menschen schlägt ihn; eine neue Anfrage vergisst beide |
+| PA-T6 | Berater, Wahl, Prognose und `road_call.lua` schreiben weder Satz, Zustand, Uhr noch Ergebnis und senden kein Ereignis; der Berater schreibt nur `kart.assist_cache` |
+
+Mutationen, alle rot: Standard jede Sekunde neu gerechnet; der Service ignoriert den gezeigten Standard; der Standard ignoriert die Meldung; Zwischenspeicher ohne Stempel; Meldung ohne Sorte; schwerer Schaden nicht vor der Straße.
+
+## 6. Befehle
 
 ```text
 python3 tools/validation/run_lua.py tests/pit_lane.lua
@@ -74,3 +90,5 @@ python3 tools/validation/run_lua.py tools/validation/pit_lane_probe.lua stress i
 python3 tools/validation/run_lua.py tests/pit_service.lua
 python3 tools/validation/run_lua.py tools/validation/pit_service_probe.lua timeline iron_chorus 731   # S5-16, Probe
 ```
+python3 tools/validation/run_lua.py tests/pit_advice.lua
+python3 tools/validation/run_lua.py tools/validation/pit_advice_probe.lua advice iron_chorus storm 2 wet 260   # S5-17, Probe
