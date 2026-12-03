@@ -124,11 +124,10 @@ local function guidance(m,v,s,id,d,racing,dt)
     local route=s.routes and s.routes[id] and s.routes[id].active
     gd.on=(s.assists and s.assists.track_guidance and racing and not d.finished) and true or false
     gd.hold=route and ((route.label or "SOLO").."  /  "..copy.hold) or nil
-    if not gd.on then m.g_angle,gd.route=nil,nil;return end
+    if not gd.on then m.g_angle=nil;return end
     local rel,meters=derive.guidance(s,id)
     m.g_angle=m.g_angle and util.angle(m.g_angle+util.angle(rel-m.g_angle)*(1-math.exp(-dt/.08))) or rel
     gd.angle,gd.meters,gd.bright=m.g_angle,derive.round_distance(meters),math.abs(rel)>.35
-    gd.route=route and ((route.name or "ROUTE").." / "..copy.follow) or nil
 end
 local function start(m,v,s,d,ctx)
     local st,race=v.start,s.race

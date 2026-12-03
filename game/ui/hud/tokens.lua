@@ -36,7 +36,7 @@ M.copy={
     final_lap="FINAL LAP",final="FINAL",wrong_way="WRONG WAY",turn_around="TURN AROUND",recovered="BACK ON TRACK",
     stuck="STUCK",auto_recovery="AUTO RECOVERY",gained="POSITION GAINED",lost="POSITION LOST",
     new_best_lap="NEW BEST LAP",new_best_time="NEW BEST TIME",finish="FINISH",place="PLACE",
-    off_track="OFF TRACK",ready="READY",follow="FOLLOW THE ROUTE",hold="HOLD THE LINE",
+    off_track="OFF TRACK",ready="READY",hold="HOLD THE LINE",
     build_riff="BUILD THE RIFF",paused="PAUSED",resume="ENTER TO RESUME",start="PRESS ENTER / START TO RACE",
     time="TIME",lap="LAP",best="BEST",checkpoint="CHECKPOINT",kmh="KM/H",go="GO!",finished="FIN",
     -- Finish card: one trophy line per podium tier, a chip when the stored best changes, a crowd line for every result.
