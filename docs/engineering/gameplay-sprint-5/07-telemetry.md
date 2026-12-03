@@ -536,3 +536,22 @@ Start-Commit `230895f8`; kein Spielcode geändert. Engine: Defold 1.14.1 Debug, 
 | T-243 | ENGINE Pad: Kicker-Feinläufe `kicker_normal` 13/14, `kicker_risk` 19 m/s | normal 13 und 14 ohne Landezone, risk 19 perfekt |
 | T-244 | Bilder S5-21 neu: Iron Chorus, beide Größen, ein Bild je Lauf (26 Bilder, lokal) | Wegmarken aus 08 §2 bestätigt; HUD-Hinweis über dem Helm (O-86) |
 | T-245 | HUD-Prüfungen nach der Verschiebung (`hud_model`, `hud_ui`, `hud_shapes`, `hud_map`, `hud_detail`, `hud_tactics`) | PASS (hud_ui prüft BC/TC frei bei 1280 × 720) |
+
+## 33. S5-23: verwendete Test-IDs (Cathedral Circuit, Abkürzungen und Sprünge einzeln)
+
+Start-Commit `bcbd07a9`; kein Spielcode geändert. Engine: Defold 1.14.1 Debug, Xvfb (CPU-Rasterizer), virtuelles Xbox-Gamepad (uinput), Fixture `game/main/cut_probe.lua`, Fahrer 1 des Prüfstands, andere Karts geparkt, Trockenreifen ohne Verschleiß, Wetter klar oder erzwungener Starkregen. Rennen: Lua 5.5, zwölf Fahrer, Profil-Reifen mit Boxenstopps.
+
+| ID | Messung | Ergebnis |
+|---|---|---|
+| T-246 | ENGINE Pad: `cloister_cut` 22/25/18/14/10 m/s, Lenkwackeln, Versatz 1,5 bis 9 m, Schrägeinfahrt Versatz 2 bis 12 m, Straße als Referenz, Sturzbasis S5-20 | 23 von 23 complete, 0 Wände, 0 Wiedereinstiege; Gewinn +1,69 s (22 m/s) |
+| T-247 | ENGINE Pad Starkregen: `cloister_cut` 22/18/14 m/s, seitlich 3 m | complete, 0 Wände; Gewinn +1,65 / +1,92 s |
+| T-248 | ENGINE Pad: `broken_gallery` 22/25/18/17/16/15/14/10 m/s, Lenkwackeln, Versatz 1,5 bis 9 m, Schrägeinfahrt 2 bis 12 m, Sturzbasis S5-20 | complete ab 16 m/s (Absprung 16,4), `failed:deck` bei 15 und darunter; Gewinn +3,00 s; Sturz −2,00 / −4,45 s; Schrägeinfahrt 12 m: Route nicht gutgeschrieben, 1 Wand |
+| T-249 | ENGINE Pad Starkregen: `broken_gallery` 22/18/17/16/15/14 m/s, seitlich 3 m | complete ab 16 m/s, `failed:deck` bei 15 und 14; Gewinn +2,98 / +3,55 s |
+| T-250 | ENGINE Pad: `gap_normal`, `gap_risk`, `bell_normal`, `bell_risk` bei 12/14/15/16/17/18/19/20/21/22/23/25 m/s, `a10`, `a20`, `late`, Referenz Straße 22/25 m/s | Fenster Gap 16 / 20, Bell 18 / 20 m/s; normal ±0,0 s, Risiko Gap ±0,0 s und Bell −0,3 s; Flugzeit 1,13 / 1,57 und 1,15 / 1,63 s |
+| T-251 | ENGINE Pad Starkregen: beide Paare `s20 s22 a20 late` | normal 8 von 8 sauber, Risiko 8 von 8 perfekt, 0 Wiedereinstiege |
+| T-252 | ENGINE Pad: Anfahrt durch das Pendel (`RAMP_BEFORE=125`) zum Bell, normal und Risiko, Referenz | 10,7 / 10,3 / 10,6 s; keine Wand; Pendelwirkung nicht erhoben (NOT MEASURED) |
+| T-253 | ENGINE Regression: `track_elements_engine.py` und `./tools/defold cut-probe --track cathedral_of_ash` | PASS; Zahlen identisch zu S5-20 (+0,91 / +1,78 s, Sturz 4,84 / 3,37 s) |
+| T-254 | CENSUS: sechs Rennen Cathedral Circuit (Headliner 751/761/771 klar, 751/761 Regen, Encore 751) | 6 von 6 beendet; 0 Fehler in 395 Einfahrten am Kreuzgang; Broken Gallery 16 Stürze in den zwei Regenrennen (alle vor dem Absprung); Gap normal 418 von 418, Gap Risiko 95 von 108, Bell normal 396 von 396, Bell Risiko 93 von 96 |
+| T-255 | Bilder 1280 × 720 und 1280 × 800, ein Bild je Lauf (28 Bilder, lokal) | Wegmarken lesbar (08 §4); O-94 |
+| T-256 | `tests/track_elements.lua` mit Cathedral-Rampen-Pin (293 Assertions); Mutation Breite 8,5 | PASS; Mutation rot |
+

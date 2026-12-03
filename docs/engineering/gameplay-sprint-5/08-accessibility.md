@@ -54,3 +54,21 @@ Geprüft wird wie in §2, ob ein Mensch am Bildschirm erkennt, wo die Abkürzung
 
 Grenzen (NOT TESTED): kein zweiter Fahrer; keine Bilder im Regen oder ohne Assist; kein Bild bei Nacht; Größenbeurteilung aus dem Layout und CPU-Rasterizer-Bildern, nicht am Monitor; die Bilder aus S5-21 (§2) wurden am 2026-12-03 mit einem Bild je Lauf neu aufgenommen (26 Bilder, O-88): alle Wegmarken aus §2 (Schild und Pfeiltafel, Skull-Anzeige, Portal `BACKSTAGE`, orange Rampen mit blauen Landelinien) sind in den neuen Bildern zu sehen; die Aussage zur Flanke der Normal-Rampe stützt sich weiter auf den Referenzlauf, nicht auf ein Bild.
 
+## 4. S5-23: Streckenlesbarkeit auf Cathedral Circuit (1280 × 720 und 1280 × 800)
+
+Geprüft wird wie in §2 und §3, ob ein Mensch am Bildschirm erkennt, wo Abkürzungen und Rampen liegen, wie schmal sie sind und wohin er fahren muss. 28 echte Bilder des Spiels (Defold 1.14.1 Debug, Xvfb mit CPU-Rasterizer, Rennkamera, HUD an), **ein Bild je Lauf** aus `tools/validation/ramp_probe.py`, lokal unter `build/evidence/cathedral_of_ash/s5-21-shots/` (nicht versioniert). Die Strecke ist nachts, das Licht kühl-blau.
+
+| Element | Woran man es sieht (Wort, Form, Farbe) | Lesbar bei 1280 × 720 und 1280 × 800? | Anmerkung |
+|---|---|---|---|
+| Abkürzung A, Einfahrt (`cloister_cut`) | steinerner Spitzbogen mit goldener Spitze und Aufschrift `CLOISTER`, orange Randlinien, blau beleuchtete Pfeiler, kleine Pfeiltafeln (`>>>`) | ja ab rund 120 m (Bild 1,5 s); die Aufschrift am Bogen ist klein (rund 8 px) und kontrastarm | Form (Bogen) und Randlinien tragen, nicht das Wort |
+| Abkürzung A, im Korridor | enger Weg zwischen hellen Mauern mit orangenen Randlinien, Hinweis `CLOISTER CUT / HOLD THE LINE` | ja; der Hinweis steht über dem Helm, ist aber rosa auf heller Mauer und dünn | **O-94** |
+| Abkürzung B, Einfahrt (`broken_gallery`) | schmale Holzrampe mit weißen Pfeilmarken, große orange-blaue Pfeiltafel (`>>`) links, Bögen im Hintergrund | ja ab rund 200 m, bei 220 m (Bild 1,5 s) als kleine Rampe | die Rampe ist 5,8 m breit und hebt sich bei 200 m wenig vom Boden ab |
+| Abkürzung B, Brücke | Gitterdeck mit orangenen Linien, goldene Mittellinie, Hinweis `BROKEN GALLERY / HOLD THE LINE` | ja; Deck und Linien sind deutlich, der Hinweis liegt knapp über dem Helm | Lücke und Hof darunter im Bild bei 200 m nicht erkennbar (NOT TESTED) |
+| Sprung A (`gap`), Straße | zwei helle Rampen mit gelb-weißen Chevrons, links breit (normal) und rechts schmal (Risiko), orange Randlinien, Landeflächen mit gelben Markierungen davor | ja: bei 65 m und 40 m beide Rampen klar; bei 85 m erst als helle Fläche | die Rampen sind hell auf heller Straße, Chevrons und Randlinien tragen |
+| Sprung B (`bell`), Straße | Rampenpaar wie Gap, Glockenturm mit Fenstern und Fahne als Landmarke, gelbe Landestreifen | ja ab rund 65 m | das Pendel (kugelförmig, oben im Bild) ist nur kurz zu sehen |
+| Landestreifen | gelbe Querlinien und Pfeilspitzen auf dem Boden | ja im Anflug | der Streifen trägt kein Wort (`PERFECT` erst nach der Landung, Sprint 3) |
+
+**Befund O-94 (UI-Sprint):** der Hinweis `<NAME> / HOLD THE LINE` ist auf den hellen Decks von Cathedral Circuit (Mauern, Brücke) rosa auf hellem Grund und dünn: lesbar, aber der kontrastärmste Fall der vier Strecken. Die Aufschrift `CLOISTER` am Bogen ist klein. Empfehlung: Unterlegung für die Hinweiszeile; keine Änderung im Paket. Die Lage der Zeile über dem Helm (O-86) ist bei beiden Größen in Ordnung.
+
+Grenzen (NOT TESTED): kein zweiter Fahrer; keine Bilder im Regen oder ohne Assist; Größenbeurteilung aus Xvfb-Bildern, nicht am Monitor; das Pendel und die Gargoyles sind nicht gezielt aufgenommen.
+

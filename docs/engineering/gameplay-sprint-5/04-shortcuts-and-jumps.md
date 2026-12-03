@@ -93,7 +93,7 @@ Analytische Schätzung aus Impuls, Rampenhöhe und `9,81 × gravity_multiplier` 
 | `hammer` (Thunderforge) | 1,27 / 1,76 s | 13,8 – 32,8 | 19,4 – 33,0 |
 | `valhalla` (Frostfire Run) | 1,03 / 1,41 s | 13,1 – 38,3 | 16,3 – 37,5 |
 
-**Korrektur durch S5-21 (Engine, Iron Chorus, Abschnitt 10.3):** die gemessenen Flugzeiten des `speaker`-Paars sind 1,17 s (normal) und 1,57 s (risk), nicht 1,25 / 1,64 s; der Anfang des Landestreifens wird dadurch erst ab **18,5 m/s (normal)** und **21,0 m/s (risk)** erreicht (gemessen: normal 18 m/s ohne, 20 m/s mit sauberer Landung; risk 20 m/s ohne, 21 m/s mit perfekter Landung). **Korrektur durch S5-22 (Engine, Razorline Riot, Abschnitt 11.3):** `kicker` fliegt 1,00 / 1,38 s (statt 1,08 / 1,45 s); gemessen erreicht normal den Streifen ab 15 m/s (14 m/s nicht), risk ab 19 m/s (18 m/s 0,3 m zu kurz). Die Tabelle bleibt die analytische Schätzung; die übrigen vier Paare sind noch nicht in der Engine gemessen (S5-23 bis S5-25) und dürften um 1 bis 2 m/s höher liegen.
+**Korrektur durch S5-21 (Engine, Iron Chorus, Abschnitt 10.3):** die gemessenen Flugzeiten des `speaker`-Paars sind 1,17 s (normal) und 1,57 s (risk), nicht 1,25 / 1,64 s; der Anfang des Landestreifens wird dadurch erst ab **18,5 m/s (normal)** und **21,0 m/s (risk)** erreicht (gemessen: normal 18 m/s ohne, 20 m/s mit sauberer Landung; risk 20 m/s ohne, 21 m/s mit perfekter Landung). **Korrektur durch S5-23 (Engine, Cathedral Circuit, Abschnitt 12.4):** gemessen erreicht `gap` den Streifen normal ab 16 m/s, Risiko ab 20 m/s; `bell` normal ab 18 m/s, Risiko ab 20 m/s (Flugzeiten 1,13 / 1,57 und 1,15 / 1,63 s statt 1,21 / 1,64 und 1,24 / 1,70 s). **Korrektur durch S5-22 (Engine, Razorline Riot, Abschnitt 11.3):** `kicker` fliegt 1,00 / 1,38 s (statt 1,08 / 1,45 s); gemessen erreicht normal den Streifen ab 15 m/s (14 m/s nicht), risk ab 19 m/s (18 m/s 0,3 m zu kurz). Die Tabelle bleibt die analytische Schätzung; die übrigen vier Paare sind noch nicht in der Engine gemessen (S5-23 bis S5-25) und dürften um 1 bis 2 m/s höher liegen.
 
 Lesart: der Anfang des Streifens liegt für jede Rampe unter dem Höchsttempo (das Gate verlangt mindestens 5 m/s Reserve); den perfekten Streifen weit hinten erreicht nur ein schneller, sauber angefahrener Sprung (das ist die Belohnungsstufe).
 
@@ -195,7 +195,7 @@ Gemeinsamer Rahmen (S5-21 bis S5-25 je Strecke; Feld, Fahrer, Seeds festhalten):
 |---|---|---|---|---|
 | **S5-21** (ERLEDIGT 2026-12-03, Abschnitt 10) | `iron_chorus` | `amp_cut`, `backstage_cut`, `speaker` (Paar); **Sprung B FEHLT** | Engine: beide Korridore sauber (+1,19 / +2,24 s), schräg verfehlt/Wand; Census 70 / 74 % Nutzung, 1 Wandfall im Regen | Rampenpaar `speaker` in der Engine bei 14 / 18 / 22 / 25 m/s und 0,05–0,12 rad; Korridor im Regen mit hohem Verschleiß; dichter Verkehr am Bühnenkisten-Hindernis; 1280 × 800 / 720 |
 | **S5-22** (ERLEDIGT 2026-12-03, Abschnitt 11) | `razorline_riot` | `catwalk_cut`, `kicker` (Paar), `cut_kicker`; **Abkürzung B FEHLT** | `cut_probe` 17/17, Gewinn 2,16 s, Fall 2,32–4,54 s; Census 66 % | Rampenpaar `kicker` in der Engine; Catwalk Cut bei Regen; schräge Landung; Verkehr |
-| **S5-23** | `cathedral_of_ash` | `cloister_cut`, `broken_gallery`, `gap`, `bell`, `gallery_kicker` | `cut_probe` 17/17, Gewinn 1,78 s; Census: Gallery im Regen 8 Stürze | Rampenpaare `gap` und `bell` in der Engine; Gallery bei Regen (F-3); Cloister mit Verkehr; Namensregel O-01 |
+| **S5-23** (ERLEDIGT 2026-12-03, Abschnitt 12) | `cathedral_of_ash` | `cloister_cut`, `broken_gallery`, `gap`, `bell`, `gallery_kicker` | `cut_probe` 17/17, Gewinn 1,78 s; Census: Gallery im Regen 8 Stürze | Rampenpaare `gap` und `bell` in der Engine; Gallery bei Regen (F-3); Cloister mit Verkehr; Namensregel O-01 |
 | **S5-24** | `machine_reign` | `broken_bridge`, `furnace_cut`, `maintenance_cut`, `hammer`, `bridge_kicker` | `cut_probe` 17/17, Gewinn 1,77 s; Furnace: zwei Dampfdüsen; **F-1** | **O-78 umsetzen** (Vertrag in `11-open-issues.md` §4s.1: eine Bedingung in `special.think`, Rennen der vier anderen Strecken Bit für Bit gleich, Tunnelquote vorher/nachher); `hammer` in der Engine; Dampfdüsen im Verkehr; Tunnel mit Pilot und mit KI |
 | **S5-25** | `frostfire_run` | `high_road`, `hellfire_leap`, `glacier_cut`, `valhalla`, `leap_kicker` | `cut_probe` 17/17, Gewinn 3,29 s, Fall 7,2–11,4 s; Census Leap im Schnee 15 % Stürze (F-3) | `valhalla` in der Engine; Leap bei Schnee; High Road (F-2) |
 | **S5-26** | alle | alle 11 Abkürzungen, 16 Rampen | Register, Census, Engine (dieses Dokument) | Vergleichstabelle, Erfolgsquote über mehrere Seeds, Sichtbarkeit der Sprünge (keine unsichtbare Korrektur, keine Partikel-Verdeckung, vgl. `tests/vfx_jumps.lua`), Diff der geschützten KI-Dateien |
@@ -409,3 +409,117 @@ Nicht gefunden: ein falsches Race-Gate, ein Landeteleport, eine Rampe ohne errei
 ### 11.7 Nicht geprüft (NOT TESTED)
 
 Ein Mensch (Hand, Lenkrad, echtes Gamepad; das virtuelle Pad ist kein Mensch); ein Mensch mit der KI im Verkehr auf der Catwalk Cut oder an den Kickern (die Engine-Läufe parken die anderen Karts); Verschleiß und Reifenwahl in der Engine; Starkregen in den Rennen ohne Engine (nur Szenario `rain_front`); Schnee (Razorline Riot hat keine Schneelage); die Straße im Starkregen bei 14 m/s; die Streifenanfänge des Kicker-Paars feiner als 1 m/s; Bilder im Regen; Ort der Wände und Wiedereinstiege in den Rennen der KI; Lesbarkeit der Bilder auf einem Monitor (Xvfb, CPU-Rasterizer).
+
+## 12. S5-23: Cathedral Circuit („Into the Cathedral“), jedes Element einzeln (Engine, Gamepad-Pfad, Rennen mit der KI)
+
+Start-Commit `bcbd07a9`, Branch `0.2.0-alpha.1`. Kein Spielcode geändert; erweitert wurden nur die Entwicklungsprobe `tools/validation/ramp_probe.py` (Szenarien `s16 s17 s23`, `RAMP_BEFORE`) und `tests/track_elements.lua` (Rampen-Pin, 293 Assertions). Die Strecke heißt im Repository `cathedral_of_ash`, Anzeigename **Cathedral Circuit**; „Into the Cathedral“ ist nur ihr Musiktitel (O-01). Werkzeug, Pilot und Basis wie in 10.1 und 11 (virtuelles Xbox-Gamepad, Fahrer 1, andere Karts geparkt, Trockenreifen, Start 36 m vor dem Mundloch bis zum nächsten Race-Gate; Rampen 70 m vor dem Knoten). Straßenbreite 16 m.
+
+### 12.1 Bestand (Register, unverändert gegenüber Abschnitt 3.3)
+
+| Element des Pakets | Vorhanden | Anmerkung |
+|---|---|---|
+| Abkürzung A `cloister_cut` | ja | Korridor, 92 / 120 m, Gate 12 (Bestätigungs-Gate 3), Mundloch 6,0 m, Wand ab 6,5 × 0,50, Zeitlimit 9 s |
+| Abkürzung B `broken_gallery` | ja | Brücke mit Sprung (`gallery_kicker`), 142 / 201 m, Gate 15, 5,8 m breit, Lücke, `ai_min_speed` 17,0, Zeitlimit 10 s |
+| Sprung A `gap` (Paar) | ja | Knoten 274, normal Offset −5,0 (8,0 m breit, Streifen 22–44 m sauber), Risiko +5,5 (5,0 m breit, Streifen 36–58 m perfekt) |
+| Sprung B `bell` (Paar) | ja | Knoten 305, normal +5,0 (8,0 m breit, Streifen 24–46 m), Risiko −5,5 (5,0 m breit, Streifen 38–60 m) |
+| Fallen und Barrieren | ja, **nicht auf den Elementen** | `ruin_fall_1/2` (Knoten 39/48), `gargoyle_1/2` (Knoten 112/113, rund 70 bis 77 m vor dem Mundloch von `cloister_cut`), `bell_pendulum` (Knoten 293, rund 107 m vor den Bell-Rampen, Seite +, seitlich 4,2 m) |
+
+Freie Gasse zwischen den Rampen: Gap −1,0 bis +3,0 m (Mitte +1,0), Bell −3,0 bis +1,0 m (Mitte −1,0), je 4,0 m breit; sie ist die Straßenreferenz der Zeitläufe (Pin in `tests/track_elements.lua`, Mutation Breite 8,5 rot).
+
+### 12.2 Abkürzung A `cloister_cut` (Pad, Zeit bis zum Folge-Gate)
+
+| Fall | Ergebnis | Zeit (s) | Straße gleiches Tempo (s) | Gewinn (s) | Wand / Wiedereinstieg |
+|---|---|---|---|---|---|
+| Pad sauber, 22 m/s | complete | 5,33 | 7,02 | **+1,69** (Entwurf 1,2) | 0 / 0 |
+| Pad mit Lenkwackeln (0,07) | complete | 5,35 | 7,02 | +1,67 | 0 / 0 |
+| 25 / 18 / 14 / 10 m/s | complete (4 von 4) | 4,82 / 6,48 / 8,25 / 11,33 | 6,40 / 8,35 / 10,53 / 14,48 | +1,58 / +1,87 / +2,28 / +3,15 | 0 / 0 |
+| seitlich 1,5 bis 9 m versetzt | complete (5 von 5) | 5,33 bis 5,38 | – | +1,7 | 0 / 0 |
+| Schrägeinfahrt Versatz 2 bis 12 m auf 14 m (bis rund 40°) | complete (5 von 5) | 5,35 bis 5,40 | – | +1,6 bis +1,7 | 0 / 0 |
+| Sturz auf der Basis von S5-20 (`fall10`, `fall14`) | complete: einen Sturz gibt es nicht | 11,28 / 8,25 | – | – | 0 / 0 |
+| Starkregen 22 / 18 / 14 m/s, seitlich 3 m | complete | 5,35 / 6,48 / 8,25 / 5,35 | 7,00 / 8,40 / – / – | +1,65 / +1,92 | 0 / 0 |
+| KI-Pilot normal / langsam / schräg (S5-20, hier erneut gefahren, Zahlen identisch) | complete / complete / complete | 5,42 / 9,68 / 6,62 | Sicherheitsrunde 6,33 | +0,91 / −3,35 / **−0,29 (2 Wände)** | 0 / 0 / 2 |
+
+Lesart: **(1) Der Kreuzgang ist die fehlerverzeihendste Route** des Spiels: das Pad kann keinen Fehler machen, den es bei der Anfahrt nicht ausgleicht (auch 12 m Versatz 14 m vor dem Mundloch klappt), es gibt keine Lücke und keinen Sturz. Der einzige Preis eines Fehlers sind die Wandberührungen (S5-20: schräg, ohne Lenkung, zwei Wände, **−0,29 s** gegen die Sicherheitsrunde, die Strafe der Wand ist ein Tempofaktor 0,5 ab Schwere 6,5). **(2) Gewinn** +1,7 s (Pad, gegen eine Straße mit gleichem Tempo) und +0,8 bis +1,2 s (KI); ein langsamer Fahrer gewinnt mehr (+3,15 s bei 10 m/s), weil die Route 28 m kürzer ist. **(3) Gewicht des Bonus:** rund 1 % einer Runde (Headliner rund 100 s je Runde). Ein „unverhältnismäßiger Zeitbonus“ liegt nicht vor; ebenso kaum ein Risiko (Befund S23-1).
+
+### 12.3 Abkürzung B `broken_gallery` und Sprung `gallery_kicker` (Pad)
+
+| Fall | Ergebnis | Zeit (s) | Straße gleiches Tempo (s) | Gewinn (s) | Absprung / Landung (m/s), Flug (s), Aufprall (m/s) | Wand / Wiedereinstieg |
+|---|---|---|---|---|---|---|
+| Pad sauber, 22 m/s | complete | 8,42 | 11,42 | **+3,00** (Entwurf 2,8) | 21,9 / 22,4, 1,23 s, 10,8 | 0 / 0 |
+| Pad mit Lenkwackeln | complete | 8,42 | 11,42 | +3,00 | 22,2 / 22,6 | 0 / 0 |
+| 25 / 18 m/s | complete | 7,57 / 10,18 | 10,30 / 13,78 | +2,73 / +3,60 | 25,0 / 25,0; 18,9 / 18,1 | 0 / 0 |
+| 17 m/s | complete | 10,78 | – | – | 17,0 / 17,2, 1,30 s, 11,8 | 0 / 0 |
+| **16 m/s** | complete (ein Bild neben dem Deck bei der Landung, `deck_offroad` 1) | 11,42 | – | – | 16,4 / 15,5, 1,37 s, 12,9 | 0 / 0 |
+| **15 m/s** | `failed:deck` (Sturz auf den Hof, Flug 2,15 s, Aufprall 25,6) | 14,15 | – | – | 15,2 / 15,1 | 0 / 1 |
+| 14 / 10 m/s, Tempo gehalten | `failed:deck` | 14,62 / 18,68 | 17,42 / 24,10 | +2,80 / +5,42 (schneller als die gleich langsame Straße: das ist **kein** Maß für den Sturz, nicht die Basis von S5-20) | 14,8 / 10,5 | 0 / 1 |
+| **Sturz auf der Basis von S5-20** (Start mit 14 / 10 m/s, danach 22 m/s) | `failed:deck` | 13,42 / 15,87 | 11,42 | **−2,00 / −4,45** (S5-20: −3,37 / −4,84 gegen die Sicherheitsrunde der KI 10,28 s; die absoluten Zeiten 13,42 und 15,87 gegen 13,65 und 15,12 stimmen auf 0,2 bis 0,8 s) | 14,8 / 10,0 | 0 / 1 |
+| seitlich 1,5 bis 9 m versetzt | complete (5 von 5) | 8,40 bis 8,48 | – | +3,0 | 22,3 bis 23,1 | 0 / 0 |
+| Schrägeinfahrt Versatz 2 / 4 / 6 / 9 m | complete (4 von 4) | 8,42 / 8,47 / 8,53 / 8,90 | – | +3,0 / +2,95 / +2,89 / +2,52 | 22,1 bis 22,8 | 0 / 0 |
+| Schrägeinfahrt 12 m (rund 40°) | Route **nicht gutgeschrieben** (`open`): Wand am Eingang (Tempo 22 → 8 m/s), danach trotzdem über die Brücke und den Sprung | 9,53 | – | +1,89 | 23,4 / 22,0 | 1 / 0 |
+| Starkregen 22 / 18 / 17 / 16 m/s | complete (4 von 4, 16 m/s mit einem Bild neben dem Deck) | 8,42 / 10,18 / 10,75 / 11,33 | 11,40 / 13,73 | +2,98 / +3,55 | 21,9 / 19,4 / 18,4 / 16,5 | 0 / 0 |
+| Starkregen 15 / 14 m/s, seitlich 3 m | `failed:deck`, `failed:deck`, complete | 14,12 / 14,60 / 8,43 | – | – | 15,2 / 14,5 / 22,1 | 0 / 1 |
+| KI-Pilot normal / langsam / schräg (S5-20, erneut gefahren, Zahlen identisch) | complete / `failed:deck` / `failed:recovery` | 8,50 / 14,55 / 16,28 | Sicherheitsrunde 10,28 | +1,78 / −4,27 / −6,00 (1 Wand) | – | – |
+
+Lesart: **(1) Das Mindesttempo am Absprung liegt bei rund 16 m/s** (16,4 m/s gelingt, 15,2 m/s fällt; Entwurf und Register 17,7, Daten-Hinweis 17,0): die Reserve zum Höchsttempo 25 m/s beträgt rund 9 m/s. **(2) Gewinn und Preis:** +3,00 s (Pad gegen eine Straße mit 22 m/s), +1,8 bis +2,4 s (KI gegen ihre eigene Straße). Der Sturz kostet 2,00 s (14 m/s) und 4,45 s (10 m/s) gegen die Straße mit 22 m/s und stimmt in den absoluten Zeiten mit S5-20 überein; die Route ist erkennbar riskant (Lücke 2,15 s Flug, Hof darunter) und fahrbar zurück (ein Wiedereinstieg, Gate 15 und 16 gutgeschrieben). **(3) Der Eingang verzeiht** (Versatz bis 9 m, Schrägeinfahrt bis rund 33° sauber). **(4) Der Starkregen ändert das Ergebnis des Pads nicht** (Gewinn +2,98 s, dieselben Grenzen); die Sturzfälle der KI im Regen stehen in 12.6. **(5) Die Schrägeinfahrt um 12 m** zeigt eine Eigenschaft der Regel in `routes.lua` (Route nur gutgeschrieben, wenn das Eingangs-Gate auf dem Deck überfahren wird): wer das Deck seitlich erreicht, springt dieselbe Brücke, bekommt aber weder Gutschrift noch Ausgangsschub; kein zusätzlicher Gewinn gegenüber der Route, daher kein Eingriff.
+
+### 12.4 Sprung A `gap` und Sprung B `bell` (Pad, trocken)
+
+Zeitreferenz ohne Rampe auf der freien Spur (Gap +1,0 m, Bell −1,0 m): Gap 8,0 s bei 22 m/s und 7,1 s bei 25 m/s, Bell 8,4 und 7,5 s. Alle Läufe: ein Absprung, Race-Gates 17 und 18 (Gap) beziehungsweise 20 und 21 (Bell) in dieser Reihenfolge einmal gutgeschrieben, Ende erreicht, Wiedereinstieg 0, Wand 0 außer den genannten Fällen.
+
+| Rampe | Anfahrt (m/s) | Landung | Zeit (s) |
+|---|---|---|---|
+| `gap_normal` | 12 / 14 / 15 | keine Landezone (vor dem Streifen) | 14,0 / 12,0 / 11,3 |
+| | **16** / 17 / 18 / 19 / 20 / 21 | **sauber** | 10,6 / 10,1 / 9,6 / 9,0 / 8,7 / 8,3 |
+| | 22 / 23 / 25 | sauber | 8,0 (±0,0 gegen die Straße) / 7,6 / 7,1 (±0,0) |
+| | `a10`, `a20`, `late` (22) | sauber | 8,3 / 8,0 / 7,9 |
+| `gap_risk` | 12 bis 19 | keine (19 m/s: 9,6 s) | 14,2 / 12,8 / 12,0 / 11,3 / 10,7 / 10,1 / 9,6 |
+| | **20** / 21 / 22 / 23 / 25 | **perfekt** | 8,7 / 8,3 / 8,0 (**±0,0 gegen die Straße**) / 7,7 / 7,1 (±0,0) |
+| | `a10` / `a20` / `late` (22) | perfekt | 7,9 / 8,1 (1 Wand) / 8,4 (1 Wand) |
+| `bell_normal` | 12 / 14 / 15 / 16 / 17 | keine | 15,0 / 13,0 / 12,1 / 11,4 / 10,7 |
+| | **18** / 19 / 20 / 21 | **sauber** | 10,2 / 9,7 / 9,2 / 8,8 |
+| | 22 / 23 / 25 | sauber | 8,4 (±0,0) / 8,1 / 7,6 (+0,1) |
+| | `a10`, `a20`, `late` (22) | sauber | 8,4 / 8,4 / 8,4 |
+| `bell_risk` | 12 bis 19 | keine | 15,2 / 13,0 / 12,2 / 11,4 / 10,7 / 10,2 / 9,7 |
+| | **20** / 21 / 22 / 23 / 25 | **perfekt** | 8,9 / 8,4 / 8,1 (**−0,3**) / 7,7 / 7,3 (−0,2) |
+| | `a10` / `a20` / `late` (22) | perfekt | 8,0 / 8,4 (1 Wand) / 10,1 (**1 Wand, +1,7 s**) |
+
+Flugzeit: Gap 1,13 s (normal) und 1,57 s (Risiko), Bell 1,15 bis 1,17 s und 1,63 bis 1,65 s; Aufprall 10,3 bis 10,9 und 14,6 bis 15,5 m/s (analytisch 1,21 / 1,64 s und 1,24 / 1,70 s). **Starkregen (erzwungen):** beide Paare `s20 s22 a20 late`: normal 4 von 4 sauber ohne Wand, Risiko 4 von 4 perfekt (`a20` und `late` je 1 Wand, **0 Wiedereinstiege**); Zeiten wie trocken (Gap-Risiko `late` 9,0 statt 8,4 s, Bell-Risiko `late` 10,4 statt 10,1 s). Rohzeilen `baseline/S5-23-cathedral-{gap,bell}-{dry,rain}.txt`.
+
+**Pendel vor dem Bell** (Start 125 m vor dem Knoten, Lauf durch das Pendel, `RAMP_BEFORE=125`): normal 10,7 s, Risiko 10,3 s, Straße 10,6 s — dieselben Unterschiede wie ohne Pendel (+0,1 / −0,3 s), keine Wand, kein Wiedereinstieg. Ob das Pendel in diesen Läufen die Linie des Karts kreuzte, ist nicht erhoben (**NOT MEASURED**); es liegt auf der Seite +, wo die normale Bell-Rampe liegt.
+
+Lesart: **(1) Die Fenster** (erster gemessener Streifentreffer): Gap normal ab 16 m/s (15 nicht), Gap Risiko ab 20 m/s (19 nicht), Bell normal ab 18 m/s (17 nicht), Bell Risiko ab 20 m/s (19 nicht). Die analytische Tabelle (3.6) gibt 14,5 / 18,6 / 15,8 / 18,8 m/s, ist also 1,0 bis 2,2 m/s zu optimistisch, wie bei den Paaren von Iron Chorus und Razorline. **(2) Reserve zum Höchsttempo (25 m/s):** Gap normal 9 m/s, Bell normal 7 m/s, **beide Risiko-Rampen 5,0 bis 6,0 m/s** (genau an der Regel „mindestens 5 m/s“, Gate TE-T2, erfüllt). **(3) Zeitwirkung:** die normale Rampe ist zeitneutral (±0,0 bis +0,1 s), die Risiko-Rampe bringt am Bell −0,3 s (22 m/s) und −0,2 s (25 m/s), **am Gap ±0,0 s**: die Risiko-Rampe des Gap zahlt in der Zeit gar nichts, während ein später oder versetzter Eintritt eine Wand und bis zu 1,7 s kostet (Bell, `late`; Befund S23-4). **(4) Fehlerverhalten:** eine zu schwache Anfahrt endet auf der Straße vor dem Streifen, ohne Sturz oder Wiedereinstieg. **(5)** Das Pendel vor dem Bell: kein Einfluss in den zwei Läufen (siehe oben).
+
+### 12.5 Rennen mit der echten KI (sechs weitere Rennen, Cathedral Circuit)
+
+Wie 10.5 und 11.5: echte Laufzeit, zwölf Fahrer, Autoplay, analytischer Boden, Profil-Reifen mit Boxenstopps, Lua 5.5. Neue Seeds (S5-20: 731/741): Headliner (7 Runden) 751, 761, 771 klar (Wettersaat 11); Headliner 751, 761 `rain_front` (21); Encore 751 (9 Runden). Rohzeilen `baseline/S5-23-cathedral-census.txt`.
+
+| Rennen | `cloister_cut` Einfahrten / Fehler / Quote / Gewinn | `broken_gallery` Einfahrten / Fehler / Quote / Gewinn | Gap normal sauber / Gap Risiko perfekt | Bell normal sauber / Bell Risiko perfekt | Ende (Zeit s, Wände, Wiedereinstiege) |
+|---|---|---|---|---|---|
+| Headliner 751 klar | 61 / 0 / 73 % / +1,23 s | 59 / 0 / 70 % / +2,17 s | 72 von 72 / 9 von 12 | 67 von 67 / 12 von 14 | beendet, 702,7, 0, 0 |
+| Headliner 761 klar | 62 / 0 / 74 % / +1,12 s | 62 / 0 / 74 % / +2,18 s | 64 von 64 / 17 von 20 | 60 von 60 / 18 von 18 | beendet, 711,2, 2, 0 |
+| Headliner 771 klar | 63 / 0 / 75 % / +0,98 s | 56 / 0 / 67 % / +1,95 s | 63 von 63 / 16 von 20 | 70 von 70 / 8 von 8 | beendet, 705,5, 0, 0 |
+| Encore 751 klar (9 Runden) | 80 / 0 / 74 % / +1,08 s | 65 / 0 / 60 % / +2,02 s | 84 von 84 / 22 von 24 | 79 von 79 / 23 von 23 | beendet, 916,7, 4, 0 |
+| Headliner 751 Regen | 63 / 0 / 75 % / +1,12 s | 58 / **8 Sturz** / 69 % / Straße 12,08 gegen Route 9,17 s (Gelungene) | 71 von 71 / 12 von 12 | 62 von 62 / 16 von 17 | beendet, 725,9, 1, 0 |
+| Headliner 761 Regen | 66 / 0 / 79 % / +0,99 s | 57 / **8 Sturz** / 68 % / Straße 11,45 gegen Route 9,27 s (Gelungene) | 64 von 64 / 19 von 20 | 58 von 58 / 16 von 16 | beendet, 737,0, 5, 0 |
+
+Zusammen mit den sechs Cathedral-Rennen aus S5-20 (`baseline/S5-20-track-elements-census.txt`) sind das zwölf Rennen auf Cathedral Circuit, **alle beendet**: (1) **Nutzung** `cloister_cut` 73 bis 83 % in den Rennen mit Profil-Rundenzahl (Warm-up 36 %), **0 Fehler in 395 neuen und allen früheren Einfahrten**, Gewinn +0,8 bis +1,2 s; `broken_gallery` 60 bis 83 % (Warm-up 31 %), Gewinn +1,8 bis +2,4 s. (2) **Sprünge:** Gap normal 418 von 418 sauber, Gap Risiko 95 von 108 perfekt (88 %), Bell normal 396 von 396, Bell Risiko 93 von 96 perfekt (97 %); die übrigen Abflüge blieben ohne Wertung, kein Sturz. (3) **Regen an der Broken Gallery:** 8 von 58 und 8 von 57 Einfahrten enden in `failed:deck` (14 %); zusammen mit S5-20 (8 von 61) **24 von 176 (13,6 %)**, alle ohne Absprung (Einfahrten 357, Absprünge 341): die KI verliert das 5,8 m breite Deck vor dem Kicker. Die gescheiterte Durchfahrt braucht 13,5 bis 13,8 s gegen 9,2 s der gelungenen und 11,5 bis 12,1 s der Straße im Regen; sie kostet also 1,4 bis 2,2 s gegen die Straße. Das Pad bleibt im Regen auf dem Deck (12.3); die Ursache liegt in der KI-Entscheidung und ist nicht untersucht (geschützt, **O-90**). (4) Wände 0 bis 5 je Rennen, keine an `cloister_cut`; Wiedereinstiege 0.
+
+### 12.6 Befunde S5-23 und Übergaben
+
+| ID | Befund | Beleg | Maßnahme |
+|---|---|---|---|
+| S23-1 | **Der Kreuzgang hat fast kein Risiko:** das Pad kann keinen Fehler machen, den es nicht ausgleicht; die Wandstrafe kostet 0,29 s; kein Sturz, keine Lücke; Gewinn +1,7 s (Pad), +0,8 bis +1,2 s (KI), rund 1 % einer Runde. Kein unverhältnismäßiger Bonus, aber auch kein erkennbares Risiko | 12.2 | Keine Änderung (Streckenentwurf, Sprint 6); **O-92** |
+| S23-2 | **Die Broken Gallery gewinnt +3,0 s (Pad) und +1,8 bis +2,4 s (KI) bei erkennbarem Risiko:** Mindesttempo am Absprung rund 16 m/s (Register 17,7), Sturz −2,00 s (14 m/s) und −4,45 s (10 m/s), fahrbare Rückkehr | 12.3 | Keine Änderung; Zahl für das Register nachgetragen |
+| S23-3 | **Im Regen fällt die KI an der Broken Gallery in 13,6 % der Einfahrten vom Deck** (24 von 176, vor dem Absprung), das Pad in 0 von 5 | 12.5, 12.3 | Keine Änderung (geschützte KI); Daten für S5-26; **O-90** |
+| S23-4 | **Die Risiko-Rampe des Gap zahlt ±0,0 s** (Bell −0,3 s, Razorline und Iron Chorus −0,2 s); Reserve beider Risiko-Rampen 5,0 bis 6,0 m/s | 12.4 | Keine Änderung; Abstimmung der Belohnungen in S5-26 / Sprint 6; **O-91** |
+| S23-5 | Fenster der Rampen gemessen (Gap 16 / 20, Bell 18 / 20 m/s), 1,0 bis 2,2 m/s über der Rechnung; Flugzeiten 1,13 / 1,57 und 1,15 / 1,63 s | 12.4 | Dokument korrigiert (3.6) |
+| S23-6 | Eine Schrägeinfahrt von rund 40° auf die Broken Gallery wird nicht gutgeschrieben, die Brücke aber trotzdem befahren | 12.3 | Keine Änderung; Beobachtung |
+| S23-7 | **Pendel vor dem Bell und Gargoyles vor dem Kreuzgang:** in den Läufen kein Einfluss, ob sie die Linie kreuzten, ist nicht erhoben | 12.4 | **NOT MEASURED**; **O-93** |
+| S23-8 | Pfeiltafeln und Portale sind bei 1280 × 720 und 1280 × 800 lesbar, die helle Rampe liegt auf heller Straße (nur Chevrons und orange Linien tragen), die Aufschrift `CLOISTER` am Portal ist klein, der Hinweis `<NAME> / HOLD THE LINE` liegt über dem Helm, ist aber dünn auf hellem Deck | 08 §4 | **O-94** (UI-Sprint) |
+| S23-9 | Race-Gates: `17-18` (Gap) und `20-21` (Bell) in allen Rampenläufen einmal, Routen `complete` bis zum Folge-Gate; zwölf Rennen mit voller Rundenzahl; kein Landeteleport | 12.3, 12.4, 12.5 | bereits korrekt |
+
+Nicht gefunden: ein falsches Race-Gate, ein Landeteleport, eine Rampe ohne erreichbaren Landestreifen, ein Wiedereinstieg ohne Rückkehr, eine Route, die ein Rennen blockiert, ein Fehler der KI am Kreuzgang (0 von 395 neuen), eine sichere Abkürzung mit unverhältnismäßigem Bonus.
+
+### 12.7 Nicht geprüft (NOT TESTED)
+
+Ein Mensch (Hand, Lenkrad, echtes Gamepad); ein Mensch mit der KI im Verkehr auf den Routen und an den Rampen (die Engine-Läufe parken die anderen Karts; Verkehr nur über die zwölf-Fahrer-Rennen ohne Engine; „dichter Verkehr“ für Abkürzung B ist damit nicht auf Hand-Ebene belegt); Verschleiß und Reifenwahl in der Engine; Schnee; Wirkung des Pendels und der Gargoyles auf die Anfahrt (NOT MEASURED); Zustand der Wetter-Varianten außer erzwungenem Starkregen; Regen-Bilder; Lesbarkeit auf einem Monitor (Xvfb, CPU-Rasterizer); der Streifenanfang feiner als 1 m/s.

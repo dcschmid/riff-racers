@@ -86,6 +86,16 @@ for id, want in pairs(REGISTER) do
             check(math.abs(gap_from - -1.9) < 1e-6 and math.abs(gap_to - 2.7) < 1e-6, id .. ": the free lane between the ramps runs from -1.9 to +2.7 m (found " .. gap_from .. " to " .. gap_to .. ")")
             check(pair.risk.width == 4.4 and pair.normal.width == 6.2, id .. ": the ramps are 6.2 m (normal) and 4.4 m (risk) wide")
         end
+        -- Cathedral Circuit Gap (node 274) and Bell (node 305) jumps (S5-23, engine-measured): both ramps are 8.0 m (normal) and 5.0 m (risk) wide; the free lane between them is 4.0 m wide
+        -- (Gap -1.0 to +3.0 m, Bell -3.0 to +1.0 m) and is the road reference of the timing runs (centre +1.0 / -1.0 m).
+        if id == "cathedral_of_ash" then
+            local lo, hi
+            if pair.normal.offset < 0 then lo, hi = pair.normal.offset + pair.normal.width / 2, pair.risk.offset - pair.risk.width / 2
+            else lo, hi = pair.risk.offset + pair.risk.width / 2, pair.normal.offset - pair.normal.width / 2 end
+            local want_lo = node == 274 and -1.0 or -3.0
+            check(math.abs(lo - want_lo) < 1e-6 and math.abs(hi - (want_lo + 4.0)) < 1e-6, id .. " node " .. node .. ": the free lane between the ramps runs from " .. want_lo .. " to " .. (want_lo + 4.0) .. " m (found " .. lo .. " to " .. hi .. ")")
+            check(pair.risk.width == 5.0 and pair.normal.width == 8.0, id .. " node " .. node .. ": the ramps are 8.0 m (normal) and 5.0 m (risk) wide")
+        end
     end
     check(site_count == want.jump_sites, id .. ": " .. want.jump_sites .. " jump site(s) (found " .. site_count .. ")")
     local expected_kickers = set(want.route_kickers)

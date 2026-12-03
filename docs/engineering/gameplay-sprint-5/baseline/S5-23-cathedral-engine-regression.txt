@@ -1,0 +1,5 @@
+ENGINE TRACK cathedral_of_ash ROUTE cloister_cut | normal=complete gate_t=5.42 gain=+0.91s walls=0 | slow=complete gate_t=9.68 gain=-3.35s walls=0 | angle=complete gate_t=6.62 gain=-0.29s walls=2  | safe gate_t=6.33 outcome=open
+ENGINE TRACK cathedral_of_ash ROUTE broken_gallery | normal=complete gate_t=8.50 gain=+1.78s walls=0 | slow=failed:deck gate_t=14.55 gain=-4.27s walls=0 | angle=failed:recovery gate_t=16.28 gain=-6.00s walls=1  | safe gate_t=10.28 outcome=open
+TRACK ELEMENTS ENGINE PASS: 2 routes
+CUT TIMES safe loop 10.28 s, clean jump 8.50 s (gain 1.78 s), deliberate fall at 10 m/s 15.12 s (loss 4.84 s), at 14 m/s 13.65 s (loss 3.37 s)
+CUT PROBE PASS: 17 scenarios

@@ -37,14 +37,14 @@ STATE = re.compile(r'CUT_PAD x=(\S+) z=(\S+) yaw=(\S+) speed=(\S+) t=(\S+)(?: re
 TRACK_JSON = {'iron_chorus': 'game/worlds/metal/track.json', 'razorline_riot': 'game/worlds/metal/razorline_riot/track.json', 'cathedral_of_ash': 'game/worlds/metal/cathedral_of_ash/track.json',
               'machine_reign': 'game/worlds/metal/machine_reign/track.json', 'frostfire_run': 'game/worlds/metal/frostfire_run/track.json'}
 # name -> (approach speed, lateral error on the ramp in metres over the last 20 m, "from the centre" flag)
-SCENARIOS = {'s12': (12, 0, False), 's13': (13, 0, False), 's14': (14, 0, False), 's19': (19, 0, False), 's15': (15, 0, False), 's18': (18, 0, False), 's20': (20, 0, False), 's21': (21, 0, False), 's22': (22, 0, False), 's25': (25, 0, False),
+SCENARIOS = {'s12': (12, 0, False), 's16': (16, 0, False), 's17': (17, 0, False), 's23': (23, 0, False), 's13': (13, 0, False), 's14': (14, 0, False), 's19': (19, 0, False), 's15': (15, 0, False), 's18': (18, 0, False), 's20': (20, 0, False), 's21': (21, 0, False), 's22': (22, 0, False), 's25': (25, 0, False),
              'a10': (22, 2.2, False), 'a20': (22, 4.4, False), 'late': (22, 0, True),
              'road22': (22, 0, 'road'), 'road25': (25, 0, 'road')}      # road*: the racing line on the road centre, no ramp (the time reference of the jump)
 SIZE = tuple(int(v) for v in os.environ.get('RAMP_SIZE', '640x360').split('x'))                 # engine window (RAMP_SIZE=1280x720 under xvfb-run -s '-screen 0 1280x720x24')
 SHOT_TIMES = [float(v) for v in os.environ.get('RAMP_SHOTS', '').split(',') if v]                  # fixture seconds at which a picture is taken
 (OUTPUT / 's5-21-shots').mkdir(exist_ok=True)
 ROAD_LANE = float(os.environ.get('RAMP_ROAD_LANE', '0'))   # lane (m from the road centre) of the road reference runs
-BEFORE, AFTER = 70.0, 110.0           # metres of racing line before the ramp node and after it (the landing strips end 64 m behind the node at most)
+BEFORE, AFTER = float(os.environ.get('RAMP_BEFORE', '70')), 110.0   # RAMP_BEFORE=125: start further back (S5-23: the swinging bell reaches the approach lane 107 m before the Bell ramps)           # metres of racing line before the ramp node and after it (the landing strips end 64 m behind the node at most)
 
 
 def track_data():

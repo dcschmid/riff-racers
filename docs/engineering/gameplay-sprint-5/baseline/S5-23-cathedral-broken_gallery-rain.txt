@@ -1,0 +1,9 @@
+ROUTE heavy_rain cathedral_of_ash broken_gallery pad       v=22 | outcome=complete gate_t=8.42 walls=0 recovery=0 deck_offroad=0 jumps=1 takeoff_v=21.9 landing_v=22.1 air=1.23 impact=10.8
+ROUTE heavy_rain cathedral_of_ash broken_gallery road      v=22 | outcome=open gate_t=11.40 walls=0 recovery=0 deck_offroad=0 jumps=0 takeoff_v=- landing_v=- air=- impact=-
+ROUTE heavy_rain cathedral_of_ash broken_gallery pad18     v=18 | outcome=complete gate_t=10.18 walls=0 recovery=0 deck_offroad=0 jumps=1 takeoff_v=19.4 landing_v=18.6 air=1.23 impact=10.8
+ROUTE heavy_rain cathedral_of_ash broken_gallery road18    v=18 | outcome=open gate_t=13.73 walls=0 recovery=0 deck_offroad=0 jumps=0 takeoff_v=- landing_v=- air=- impact=-
+ROUTE heavy_rain cathedral_of_ash broken_gallery pad14     v=14 | outcome=failed:deck gate_t=14.60 walls=0 recovery=1 deck_offroad=0 jumps=1 takeoff_v=14.5 landing_v=14.6 air=2.15 impact=25.6
+ROUTE heavy_rain cathedral_of_ash broken_gallery lat30     v=22 | outcome=complete gate_t=8.43 walls=0 recovery=0 deck_offroad=0 jumps=1 takeoff_v=22.1 landing_v=22.1 air=1.23 impact=10.8
+ROUTE heavy_rain cathedral_of_ash broken_gallery pad15     v=15 | outcome=failed:deck gate_t=14.12 walls=0 recovery=1 deck_offroad=0 jumps=1 takeoff_v=15.2 landing_v=15.0 air=2.15 impact=25.6
+ROUTE heavy_rain cathedral_of_ash broken_gallery pad16     v=16 | outcome=complete gate_t=11.33 walls=0 recovery=0 deck_offroad=1 jumps=1 takeoff_v=16.5 landing_v=16.7 air=1.37 impact=12.9
+ROUTE heavy_rain cathedral_of_ash broken_gallery pad17     v=17 | outcome=complete gate_t=10.75 walls=0 recovery=0 deck_offroad=0 jumps=1 takeoff_v=18.4 landing_v=16.9 air=1.32 impact=12.1
