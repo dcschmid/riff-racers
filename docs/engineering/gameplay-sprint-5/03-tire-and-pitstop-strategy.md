@@ -403,3 +403,80 @@ python3 tools/validation/run_lua.py tools/validation/pit_lane_probe.lua stress i
 python3 tools/validation/run_lua.py tools/validation/pit_lane_probe.lua disturb machine_reign 731   # PL-03/04, rund 5 min
 python3 tools/validation/run_lua.py tools/validation/pit_lane_probe.lua entry iron_chorus 731 33    # PL-05 Einfahrt mit 33 m/s
 ```
+
+## 12. Reifenwechsel, Servicezeit und Crew-Events (S5-16): die Zeitleiste des Service, Messung, Fehlerfälle
+
+Quellen: `game/core/pit/manager.lua` (`PIT_STOPPED`/`PIT_SERVICING`/`PIT_RELEASE`, `service`, `release_clear`), `game/core/pit/tyres.lua` (`reset`), `game/core/racers/service_motion.lua` (Zeitkurven von Rädern, Werkzeug, Crew, Chef-Clip), `game/core/racers/pit_service.lua` (Engine: Techniker, Ersatzräder, Chef, höchstens zwei Dienste in Sichtweite), `game/core/audio/pit.lua` (Marker des sichtbaren Service, Sprint 4), Daten `pitstop.json`. Probe `tools/validation/pit_service_probe.lua` (Modi `timeline`, `end`), Gate `tests/pit_service.lua` (125 Assertions, 147. Modul). Rohdaten `baseline/S5-16-pit-service-probe.txt`. Echte Sitzung, echte Gassen der fünf Strecken, zwölf KI-Fahrer, 60 Hz, Lua 5.5; Engine nur `./tools/defold pit-shots` (§12.6).
+
+### 12.1 Die Zeitleiste eines Service aus dem Code
+
+Die Wahrheit ist die Maschine; die Crew liest sie, nie umgekehrt (Gate Abschnitt 5: die drei Crew-Module schreiben weder Zustand, Satz, Uhr noch Ergebnis).
+
+| Moment (Dauer `D`, 2,0 bis 4,0 s aus `random.choice(seed,"service:"id":"lap)`) | Maschine (`manager.lua`) | Bild und Ton (liest `p.service`) |
+|---|---|---|
+| `PIT_STOPPED` am Bay (Tempo < 0,8, Abstand < 1,2 m) | `p.duration` gesetzt (einmal, `if not p.duration`), Übergang → `PIT_SERVICING`, `p.due = t + D`, `p.service = 0` | Techniker, Ersatzräder und Chef stehen schon ab `PIT_APPROACH` bereit (`pit_service.lua`, nahe dem Bay), Chef `chief_ready` |
+| `0,14` | – | Werkzeug an (`tool`), Marker `tool_on_1` |
+| `0,28 / 0,44 / 0,50` | – | alte Räder ab / zurück / abgelegt (`old_out`, `old_back`) |
+| `0,56` | – | neues Rad an der Nabe (`new_at_hub`) |
+| **`0,74 · D`** | `service()`: `tyres.reset` (Zustand 1, `set` +1, Schaden, Scheuern, Überlast, Ursache, Zeit gelöscht), Mischung nach Wahl, Eintrag `compound_to/fitted_at`, Ereignis `tyres_fitted`, einmal (`p.fitted`) | Räder sitzen (`service_motion.sample(t).fitted`, Marker `new_seated`): **derselbe Tick** |
+| `0,76 / 0,88` | – | Werkzeug 2; Crew tritt zurück, Chef `chief_check` (auch solange eine volle Gasse die Freigabe hält) |
+| `D` (`p.due`) | Timer läuft ab; `p.service = 1` | – |
+| `D + release_check (0,5 s)` bis `+ release_hold_max (3 s)` | Freigabe sobald `release_clear` (12 m hinter, 6 m vor dem Bay frei) oder Haltegrenze; Übergang → `PIT_RELEASE`, `p.due = t + 1,5`, Ereignis `pit_release` | Chef `chief_release` (einmal): **derselbe Tick** wie Zustand und Ereignis |
+| `PIT_RELEASE` 1,5 s | `leave` gibt das Bay frei; Steuerung frei (`pit_halt` nur in `STOPPED`/`SERVICING`) | Ersatzräder weg, Crew räumt |
+| danach `PIT_EXIT`, `PIT_MERGE` | siehe §11 | – |
+
+Die Rennzeit kennt den Service nur als verlorene Zeit: das Kart steht, sein Fortschritt (`progress`) steht, die Uhr läuft. Der Rennmanager liest weder Reifen, Protokoll noch Service (Gate `race_length`), das Ergebnis ist die Zielzeit aus den Gates. `rejoin.learn` lernt aus der gemessenen Verlustzeit nur die Schätzung der Strategie, nie die Rennzeit.
+
+### 12.2 Gemessen: 7 Rennen, 54 bediente Besuche (PS-01..04; Iron Chorus, Razorline, Cathedral, Machine Reign, Frostfire mit Saat 731, Iron Chorus und Razorline auch 977; zwölf Fahrer fragen in Runde 1)
+
+| Strecke, Saat | bedient | Dauer min / Median / max (s) | Satz bei `0,74·D`: Abweichung max (s) | Freigabe nach `D` (s) min / Median / max | von voller Gasse gehalten |
+|---|---|---|---|---|---|
+| Iron Chorus 731 | 8 | 2,09 / 2,75 / 3,94 | 0,016 | 0,503 / 0,509 / 2,803 | 2 |
+| Razorline 731 | 7 | 2,14 / 3,06 / 3,94 | 0,014 | 0,503 / 1,615 / 3,010 | 4 |
+| Cathedral 731 | 7 | 2,09 / 2,73 / 3,53 | 0,014 | 0,501 / 0,509 / 3,504 | 2 |
+| Machine Reign 731 | 8 | 2,23 / 2,87 / 3,60 | 0,015 | 0,502 / 0,514 / 1,029 | 3 |
+| Frostfire 731 | 10 | 2,05 / 2,87 / 3,75 | 0,015 | 0,501 / 0,516 / 3,502 | 5 |
+| Iron Chorus 977 | 7 | 2,16 / 2,52 / 3,61 | 0,012 | 0,503 / 0,506 / 2,648 | 2 |
+| Razorline 977 | 7 | 2,14 / 2,73 / 3,45 | 0,016 | 0,501 / 0,508 / 3,103 | 2 |
+
+In allen 54 Besuchen: genau ein `tyres_fitted` und ein `pit_release`; Satz +1, Zustand 1, Schaden 0, Mischung gleich dem Eintrag; Freigabe nie vor `D + 0,5 s` und nie nach `D + 3,5 s` (die Grenze der Daten); der Chef spielt `chief_release` im Tick des Zustands `PIT_RELEASE`; die Steuerung ist in jedem Tick des Service gehalten (54/54); das Kart steht (Tempo unter 1 m/s, höchstens 0,6 m von der Stelle des Servicebeginns, Fortschritt unverändert, 54/54); in der Freigabe ist die Steuerung frei; die Markierung „Räder sitzen“ des Bildes fällt in den Tick des Ereignisses (Abweichung 0,000 s in allen 54); die Rundenzählung ist exakt (jeder Fahrer drei Runden, Zielzeit gleich Summe der Rundenzeiten, Fehler 0,000000 s). Keine Verletzung der Bedingungen S1 bis S5. Die längste Freigabe (3,504 s) ist die Haltegrenze (0,5 + 3,0 s) einer vollen Gasse; von der Freigabe bis zum Tempo über 5 m/s vergehen 1,50 bis 1,52 s (Razorline 731 und 977 in einzelnen Fällen bis 4,07 s und 3,32 s; die Ursache ist nicht zerlegt).
+
+### 12.3 Fehlerfälle und Verhalten (Gate und Probe)
+
+| Fall | Verhalten |
+|---|---|
+| Normale Stopp-Folge | Leiter einmal, Zeitleiste wie §12.1 (Gate 1, Probe PS-01..04) |
+| Zwei Fahrer fast zugleich | je ein Service, ein Satz, eine Freigabe, jeder gegen seine eigene Uhr (Gate 4; Probe: 12 Fahrer, §11.2) |
+| `tyres_fitted` doppelt gesendet | die Ereignisse ändern keinen Reifen (nur Beobachter hören sie: `devtools_events.lua`, `qa_observe.lua`); der Wechsel selbst läuft einmal (`p.fitted`), auch wenn der Service nach `0,74` 3,5 s lang gehalten wird (Gate 2: Satz einmal, Freigabe einmal) |
+| Doppelte Timer | `p.duration` nur bei fehlendem Wert gesetzt, `p.due` einmal beim Übergang; Dauer je Fahrer, Runde und Saat wiederholbar (Gate 3: 31 Runden zweimal gleich, 20 verschiedene Werte über das Fenster) |
+| Rennende während des Service | `runtime.step` kehrt zurück, sobald die Phase nicht `racing` ist, vor der Gasse: kein Satz, keine Freigabe, kein Ereignis (Gate 6; Probe PS-05 auf Iron Chorus, Razorline, Frostfire) |
+| Neustart während des Service | eine neue Sitzung ist sauber: alle `RACING`, Satz 1, kein Bay belegt, leeres Protokoll, keine gemeinsame Bay-Tabelle mit der alten (Gate 6; Probe PS-06) |
+| Verlust der Gasse im Service | siehe §11.5 (Eintrag seit S5-15 geschlossen); der Service läuft auf seiner Uhr weiter (O-62) |
+| Zu frühe Ausfahrt | nicht möglich: die Steuerung ist bis `PIT_RELEASE` leer, die Freigabe frühestens `D + 0,5 s` (Mutation ohne `release_check` macht das Gate rot) |
+| Endlosschleife | die Haltegrenze `release_hold_max` 3 s und `hold_time`/`approach_timeout` begrenzen jeden Zustand (§11.2) |
+| Anderer Moment des Satzes | die `0,74` stehen als Zahl in `manager.lua` und in `service_motion.lua` (`fitted=t>=.74`), verbunden nur durch das Gate (Mutation `0,80` macht Abschnitt 1 rot) (O-66) |
+
+### 12.4 Befund
+
+**Bereits erfüllt, kein Spielcode geändert.** Servicebeginn, Materialwechsel, Timerende und Freigabe sind eine einzige Kette, die Crew und der Ton lesen sie; Wear-Reset und Wechsel geschehen einmal; die Rennzeit ist nicht berührt. Zwei Beobachtungen ohne Änderung: (a) `tyres.reset` lässt den Zähler `damage_events` stehen (er zählt die Schäden des Rennens und dient nur als Stempel des Strategie-Zwischenspeichers, `strategy.lua`); (b) die Grenze `0,74` ist an zwei Stellen als Zahl geschrieben (O-66).
+
+### 12.5 Crew-Assets
+
+Alle Clips, die der Code abruft, sind vorhanden: `assets/processed/pit/pit-chief.glb` (`chief_ready`, `chief_check`, `chief_release`) und `pit-technician.glb` (`pit_service_low`, `pit_service_mid`, `pit_service`). Es fehlt kein Asset; es wurde keines hinzugefügt (Auftrag: keine neue Crew-Animation).
+
+### 12.6 Engine
+
+`./tools/defold pit-shots` (Iron Chorus, Headliner 7 Runden, `heavy_rain`, Saat 731, 1280x720; echtes Rennen mit einer Anfrage des Spielers): **PIT SHOTS ok**, Anfrage, Einfahrt und Freigabe beobachtet, 9 von 9 Zuständen, 7 Bilder. Die Bilder `05-service.png` und `06-release.png` zeigen das Kart noch mit 83 km/h in der Gasse (die Aufnahme unter Xvfb kommt mit Verzug nach dem Zustandswechsel): das Bild der Crew am Bay ist in diesem Paket **nicht belegt** (`NOT VERIFIED`, O-67). Smoke und Build siehe Paketbericht.
+
+### 12.7 Grenzen der Aussagen
+
+Reine Lua-Simulation für Zeitleiste und Zahlen; sieben Rennen, 54 Besuche, zwei Saaten auf zwei Strecken, eine auf den anderen drei: keine Konfidenzaussage. „Rennende“ ist die Phase `finished` von außen gesetzt (der Weg über den Rennmanager endet gleich: die Phase ist dann nicht `racing`). Der Handstopp eines Menschen, das Bild der Crew in der Engine und der Ton der Marker in der Engine sind nicht neu gemessen (Sprint 4 hat sie mit `audio_pit` und `test_audio_pit_events` gesichert).
+
+### 12.8 Repros
+
+```text
+python3 tools/validation/run_lua.py tests/pit_service.lua                                          # das Gate, rund 25 s
+python3 tools/validation/run_lua.py tools/validation/pit_service_probe.lua timeline iron_chorus 731   # PS-01..04, rund 3 min
+python3 tools/validation/run_lua.py tools/validation/pit_service_probe.lua end razorline_riot 731     # PS-05/06, rund 1 min
+./tools/defold pit-shots                                                                            # Engine, Bilder in build/evidence/pit/
+```

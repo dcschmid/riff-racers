@@ -408,3 +408,20 @@ Start-Commit `655e21c9`, Arbeitsbaum; Rohdaten `baseline/S5-15-pit-lane-probe.tx
 | T-169 | `tests/pit_lane.lua` (neu, 69 Assertions, 146. Modul in `lua_modules.py`; ohne den Fix in Abschnitt 4 rot) | **PASS** |
 | T-170 | Nachbarn `pitstop` 174, `pit_bay_route` 7763, `*_pit` je 77/78, `tactics_highlights` 31, `strategy` 33 | alle PASS |
 
+## 26. S5-16: verwendete Test-IDs (Reifenwechsel, Servicezeit und Crew-Events)
+
+Start-Commit `8666e824`, Arbeitsbaum; Rohdaten `baseline/S5-16-pit-service-probe.txt`. Echte Sitzung, echte Gassen der fünf Strecken, zwölf KI-Fahrer, 60 Hz, Lua 5.5; Rennsaaten 731 (und 977 auf Iron Chorus und Razorline), Wettersaat 11 `stable_clear`, Warm-Up, drei Runden; Engine nur `./tools/defold pit-shots`.
+
+Eventfolge eines Besuchs (Zeit relativ zum Beginn des Service `0`, Dauer `D` 2,0 bis 4,0 s): `RIFF_PIT state=PIT_SERVICING` (0) → `tyres_fitted` (`0,74·D`, derselbe Tick, in dem `service_motion.sample(t).fitted` kippt) → Timer `D` → `pit_release` (`D + 0,5` bis `D + 3,5`, derselbe Tick wie `RIFF_PIT state=PIT_RELEASE`, Chef-Clip `chief_release`) → `PIT_EXIT` (+1,5 s) → `PIT_MERGE` → `pit_stop_done` (§11). Je Besuch genau ein `tyres_fitted` und ein `pit_release`.
+
+| ID | Gegenstand | Ergebnis |
+|---|---|---|
+| T-171 | PS-01 Dauer und Zeitpunkt des Satzes (7 Rennen, 54 bediente Besuche) | Dauer 2,05 bis 3,94 s (Fenster 2 bis 4); Satz bei `0,74·D` auf 0,016 s (ein Tick) genau |
+| T-172 | PS-02 Ereignisse und Crew | 54/54: ein `tyres_fitted`, ein `pit_release`, Chef-Release im Tick des Zustands, Steuerung in jedem Tick des Service gehalten, Kart steht; Markierung „Räder sitzen“ gleich Ereignis (0,000 s) |
+| T-173 | PS-01 Freigabe | `D + 0,501` bis `D + 3,504` s (Haltegrenze 3,5 s); 20 von 54 Besuchen von einer vollen Gasse gehalten; Freigabe bis 5 m/s 1,50 bis 1,52 s (einzelne bis 4,07 s) |
+| T-174 | PS-03/04 Rennzeit | Rundenzählung exakt, Zielzeit gleich Summe der Rundenzeiten (Fehler 0,000000 s), Fortschritt im Service unverändert, 0 Verletzungen S1..S5 |
+| T-175 | PS-05 Rennende (Phase `finished`) mitten im Service (Iron Chorus, Razorline, Frostfire) | Zustand, Service und Satz stehen, 0 Ereignisse in 10 s Host-Schritten |
+| T-176 | PS-06 neue Sitzung nach einem im Service verlassenen Rennen | sauber: alle `RACING`, Satz 1, kein Bay belegt, leeres Protokoll, eigene Bay-Tabelle |
+| T-177 | `./tools/defold pit-shots` (Engine, Iron Chorus, Headliner, `heavy_rain`, Saat 731) | PASS: 9 von 9 Zuständen, Anfrage, Einfahrt, Freigabe beobachtet; Bild der Crew am Bay nicht belegt (O-67) |
+| T-178 | `tests/pit_service.lua` (neu, 125 Assertions, 147. Modul; Mutationen `0,80` statt `0,74`, ohne Einmal-Wache `p.fitted`, ohne `release_check`: alle rot) | **PASS** |
+

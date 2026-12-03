@@ -17,6 +17,7 @@ Stand: 2026-12-02. Dieses Register wächst mit den Paketen: pro Paket die Gate-M
 | S5-13 | `wet_line` | Wetter und abtrocknende Ideallinie | `tools/validation/wet_line_probe.lua` |
 | S5-14 | `race_length` | Rennprofile und Boxenregeln | `tools/validation/race_length_probe.lua` |
 | S5-15 | `pit_lane` | Boxeneinfahrt, Stellplatz, Ausfahrt, Störfälle | `tools/validation/pit_lane_probe.lua` |
+| S5-16 | `pit_service` | Reifenwechsel, Servicezeit, Crew-Events | `tools/validation/pit_service_probe.lua` |
 
 ## 2. S5-14: die fünf Profiltests und die Boxenregeln (`tests/race_length.lua`, 330 Assertions, 10 s)
 
@@ -48,11 +49,28 @@ Synthetische Gasse (240 m, zwei Bays) und echter Manager; ein Takt je Tick, das 
 
 Auf den fünf echten Gassen mit zwölf Fahrern läuft die Probe (Rohdaten `baseline/S5-15-pit-lane-probe.txt`, Befehle in `03-tire-and-pitstop-strategy.md` §11.8). Mutation: ohne die drei Zeilen des Fixes in `manager.lua` ist PL-T4 rot (Eintrag bleibt offen).
 
-## 4. Befehle
+## 4. S5-16: der Service und die Crew (`tests/pit_service.lua`, 125 Assertions, rund 25 s)
+
+Synthetische Gasse und echter Manager für die Zeitleiste; eine echte Sitzung von Iron Chorus für das Rennende und den Neustart.
+
+| Test | Was er festhält |
+|---|---|
+| PS-T1 | Ein Stopp Tick für Tick: Dauer im Fenster 2 bis 4 s; ein `tyres_fitted` bei `0,74·D` (auf zwei Ticks); das Bild („Räder sitzen“) kippt im selben Tick; neuer Satz (`set` +1, Zustand 1, Schaden, Scheuern, Überlast, Ursache gelöscht); Steuerung in jedem Tick des Service gehalten, in der Freigabe frei; Freigabe nicht vor `D + release_check` und nicht nach der Haltegrenze; Chef-Release im Tick des Ereignisses |
+| PS-T2 | Freigabe von einer vollen Gasse gehalten (Service lange über `0,74`): ein Satz, eine Freigabe; ein doppelt gesendetes `tyres_fitted` ändert keinen Reifen |
+| PS-T3 | Dauer je Fahrer, Runde und Saat wiederholbar (31 Runden), im Fenster, über das Fenster verteilt |
+| PS-T4 | Zwei Fahrer fast zugleich: je ein Satz, eine Freigabe, jeder nach seiner eigenen Uhr |
+| PS-T5 | Die Crew-Module (`pit_service`, `service_motion`, `audio/pit`) schreiben weder Zustand, Satz, Uhr noch Ergebnis; nur der Service des Managers ruft `tyres.reset` (Damage, Strategie, Berater, Wahl, KI, Rennmanager nicht) |
+| PS-T6 | Rennende (Phase nicht `racing`) mitten im Service: kein Satz, keine Freigabe, kein Ereignis (mit Gegenprobe: im laufenden Rennen derselbe Service fertig); neue Sitzung sauber |
+
+Mutationen, alle rot: `0,80` statt `0,74` in `manager.lua`; ohne `if p.fitted then return end`; ohne `release_check`.
+
+## 5. Befehle
 
 ```text
 python3 tools/validation/run_lua.py tests/pit_lane.lua
 ./tools/validate --quick                      # enthält alle Gates der Tabelle in Abschnitt 1
 tools/validation/race_length_probe.sh OUT 12  # die Feldrennen der Probe S5-14, parallel
 python3 tools/validation/run_lua.py tools/validation/pit_lane_probe.lua stress iron_chorus 731   # S5-15, Probe
+python3 tools/validation/run_lua.py tests/pit_service.lua
+python3 tools/validation/run_lua.py tools/validation/pit_service_probe.lua timeline iron_chorus 731   # S5-16, Probe
 ```

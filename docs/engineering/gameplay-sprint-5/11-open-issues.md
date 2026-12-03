@@ -202,6 +202,17 @@ S5-15 hat die Zustandsmaschine der Gasse mit zwölf Fahrern auf den fünf echten
 | O-64 | Der menschliche Handstopp in der Engine (Bullet-Kart, Taste, Gamepad, `./tools/defold pit-probe`) und der Stopp mit Service in der echten Engine sind in diesem Paket nicht gemessen (Engine-`pit-probe` Iron Chorus und Smoke laufen PASS, sie fahren die Gasse, nicht die Maschine mit Service) | Siehe O-12/O-15/O-60 | `NOT TESTED` |
 | O-65 | Anfahrt in den Spitzen 15 bis 25 s (6-Bay-Gassen: `approach_timeout` erreicht), obwohl der Weg 3 bis 17 s braucht; Wartezeit hinter Vordermännern auf dem Bay-Pfad nicht weiter zerlegt, Kontakte zwischen Karts im Bay-Pfad der Engine nicht gemessen | An Sprint 6 (Gassenkonflikte) übergeben | `OPEN` |
 
+## 4o. Offene Punkte aus S5-16 (Belege in `03-tire-and-pitstop-strategy.md` §12)
+
+S5-16 hat keinen Spielcode geändert: Servicebeginn, Materialwechsel, Timerende und Freigabe sind eine Kette der Maschine, die Crew und der Ton lesen sie; Wechsel und Wear-Reset geschehen einmal; die Rennzeit bleibt unberührt. Was bleibt:
+
+| Nr. | Punkt | Entscheidung / Stand | Status |
+|---|---|---|---|
+| O-66 | Der Moment des Satzes (`0,74` des Service) steht als Zahl in `manager.lua` und in `service_motion.lua` (`fitted=t>=.74`); verbunden nur durch das Gate `tests/pit_service.lua` | Nicht geändert (zwei Zeilen, jede Änderung an einer Stelle macht das Gate rot); eine gemeinsame Konstante wäre ein Umbau zweier Module von Sprint 4 und 5 | `OPEN` (gering) |
+| O-67 | Das Bild der Crew am Bay in der Engine ist nicht belegt: `./tools/defold pit-shots` (PASS, 9 von 9 Zuständen) nimmt die Bilder `05-service` und `06-release` mit Verzug unter Xvfb auf, das Kart fährt dort noch mit 83 km/h | Nicht nachgeprüft (Sprint 4 hat Bild und Ton mit eigenen Probes gesichert); ein Bild genau im Service bräuchte eine Aufnahme, die an den Tick des Zustands gebunden ist | `NOT VERIFIED` |
+| O-62 | siehe §4n: der Service läuft auf seiner Uhr weiter, wenn die Gasse den Fahrer verlor | unverändert | `OPEN` (Inhaber) |
+| O-64 | Handstopp eines Menschen und Gamepad in der Engine | unverändert; `pit-shots` zeigt einen Stopp mit Service in der Engine, aber über die Autoplay-Eingabe | `NOT TESTED` |
+
 ## 5. Nächste Schritte (nicht automatisch)
 
-Es ist nichts offen, was S5-16 blockiert; Entscheidungen sind keine offen (O-45 vom Inhaber bis Sprint 8 belassen, O-62 ist eine Spielregel für den Inhaber, blockiert aber nichts); offen sind der Engine-Befund O-41 (an Sprint 6), die Gassenfragen O-61 und O-65 (an Sprint 6) und die Prüfungen mit echter Pad-Hardware (O-24, O-29, O-37) und der Engine-Handstopp (O-64). Auf Auftrag des Inhabers startet **S5-16**. Dieses Paket startet kein weiteres Paket.
+Es ist nichts offen, was S5-17 blockiert; Entscheidungen sind keine offen (O-45 vom Inhaber bis Sprint 8 belassen, O-62 ist eine Spielregel für den Inhaber, blockiert aber nichts); offen sind der Engine-Befund O-41 (an Sprint 6), die Gassenfragen O-61 und O-65 (an Sprint 6) und die Prüfungen mit echter Pad-Hardware (O-24, O-29, O-37) und der Engine-Handstopp (O-64). Auf Auftrag des Inhabers startet **S5-17**. Dieses Paket startet kein weiteres Paket.
