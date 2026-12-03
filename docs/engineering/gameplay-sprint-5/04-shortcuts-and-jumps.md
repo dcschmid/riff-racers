@@ -93,6 +93,8 @@ Analytische Schätzung aus Impuls, Rampenhöhe und `9,81 × gravity_multiplier` 
 | `hammer` (Thunderforge) | 1,27 / 1,76 s | 13,8 – 32,8 | 19,4 – 33,0 |
 | `valhalla` (Frostfire Run) | 1,03 / 1,41 s | 13,1 – 38,3 | 16,3 – 37,5 |
 
+**Korrektur durch S5-21 (Engine, Iron Chorus, Abschnitt 10.3):** die gemessenen Flugzeiten des `speaker`-Paars sind 1,17 s (normal) und 1,57 s (risk), nicht 1,25 / 1,64 s; der Anfang des Landestreifens wird dadurch erst ab **18,5 m/s (normal)** und **21,0 m/s (risk)** erreicht (gemessen: normal 18 m/s ohne, 20 m/s mit sauberer Landung; risk 20 m/s ohne, 21 m/s mit perfekter Landung). Die Tabelle bleibt die analytische Schätzung; die übrigen fünf Paare sind noch nicht in der Engine gemessen (S5-22 bis S5-25) und dürften um 1 bis 2 m/s höher liegen.
+
 Lesart: der Anfang des Streifens liegt für jede Rampe unter dem Höchsttempo (das Gate verlangt mindestens 5 m/s Reserve); den perfekten Streifen weit hinten erreicht nur ein schneller, sauber angefahrener Sprung (das ist die Belohnungsstufe).
 
 ## 4. Wie die KI die Elemente benutzt (ohne Algorithmus zu ändern)
@@ -191,7 +193,7 @@ Gemeinsamer Rahmen (S5-21 bis S5-25 je Strecke; Feld, Fahrer, Seeds festhalten):
 
 | Paket | Strecke | Elemente | Schon da (Engine/Census, kein Eingriff) | Offen für das Paket |
 |---|---|---|---|---|
-| **S5-21** | `iron_chorus` | `amp_cut`, `backstage_cut`, `speaker` (Paar); **Sprung B FEHLT** | Engine: beide Korridore sauber (+1,19 / +2,24 s), schräg verfehlt/Wand; Census 70 / 74 % Nutzung, 1 Wandfall im Regen | Rampenpaar `speaker` in der Engine bei 14 / 18 / 22 / 25 m/s und 0,05–0,12 rad; Korridor im Regen mit hohem Verschleiß; dichter Verkehr am Bühnenkisten-Hindernis; 1280 × 800 / 720 |
+| **S5-21** (ERLEDIGT 2026-12-03, Abschnitt 10) | `iron_chorus` | `amp_cut`, `backstage_cut`, `speaker` (Paar); **Sprung B FEHLT** | Engine: beide Korridore sauber (+1,19 / +2,24 s), schräg verfehlt/Wand; Census 70 / 74 % Nutzung, 1 Wandfall im Regen | Rampenpaar `speaker` in der Engine bei 14 / 18 / 22 / 25 m/s und 0,05–0,12 rad; Korridor im Regen mit hohem Verschleiß; dichter Verkehr am Bühnenkisten-Hindernis; 1280 × 800 / 720 |
 | **S5-22** | `razorline_riot` | `catwalk_cut`, `kicker` (Paar), `cut_kicker`; **Abkürzung B FEHLT** | `cut_probe` 17/17, Gewinn 2,16 s, Fall 2,32–4,54 s; Census 66 % | Rampenpaar `kicker` in der Engine; Catwalk Cut bei Regen; schräge Landung; Verkehr |
 | **S5-23** | `cathedral_of_ash` | `cloister_cut`, `broken_gallery`, `gap`, `bell`, `gallery_kicker` | `cut_probe` 17/17, Gewinn 1,78 s; Census: Gallery im Regen 8 Stürze | Rampenpaare `gap` und `bell` in der Engine; Gallery bei Regen (F-3); Cloister mit Verkehr; Namensregel O-01 |
 | **S5-24** | `machine_reign` | `broken_bridge`, `furnace_cut`, `maintenance_cut`, `hammer`, `bridge_kicker` | `cut_probe` 17/17, Gewinn 1,77 s; Furnace: zwei Dampfdüsen; **F-1** | **O-78 umsetzen** (Vertrag in `11-open-issues.md` §4s.1: eine Bedingung in `special.think`, Rennen der vier anderen Strecken Bit für Bit gleich, Tunnelquote vorher/nachher); `hammer` in der Engine; Dampfdüsen im Verkehr; Tunnel mit Pilot und mit KI |
@@ -214,3 +216,96 @@ Fahrer/Kart: der Prüfstand der Läufe ist das normale Zwölferfeld des Laufzeit
 ## 9. Abgrenzung
 
 Was dieses Paket nicht tut und nicht darf: keine neue Abkürzung, keinen neuen Sprung, keine Geometrie; keine Änderung an `ai/special.lua`, `route_cost.lua`, `navigation.lua`, `quality.lua`, `pace.lua`; kein `game.project`. Baulicher Fehlbestand (F-1, F-2, F-5) und Designfragen gehören dem Sprint Track Engineering und stehen in `11-open-issues.md` §4s (O-78 bis O-82).
+
+## 10. S5-21: Iron Chorus, jedes Element einzeln (Engine, Gamepad-Pfad, Rennen mit der KI)
+
+Start-Commit `77857f7a`, Branch `0.2.0-alpha.1`. Kein Spielcode geändert (`git diff 77857f7a -- game/core game/app game/ui game/worlds game.project` leer); erweitert wurde nur das Opt-in-Fixture `game/main/cut_probe.lua` (Protokollfelder der Ergebniszeile, im Spiel ohne `racing.cut_probe` wirkungslos).
+
+### 10.1 Werkzeug und Rahmen
+
+`tools/validation/ramp_probe.py <dmengine> <Rampe> [Fall ...]` fährt eine Rampe der Straßen-Sprungstelle, `... route <Route> [pad pad_noisy road]` eine Abkürzung. Einzige Eingabe ist ein virtuelles Xbox-Gamepad (uinput, echter Joystick-Pfad des Spiels mit Totzone und Kurve), ein Pilot mit Pure-Pursuit-Lenkung bedient Stick und Trigger (wie `cut_gamepad_probe.py`); das Fixture setzt nur das Kart (Tempo, Position) und meldet `CUT_LINE_RESULT` / `CUT_PROBE_RESULT` (Absprung, Rampe, Landezone, Güte, Flugzeit, Aufprall, Wände, Wiedereinstiege mit Grund und Ort, Absprung- und Landeort). Umgebung: Defold 1.14.1 Debug, Xvfb (CPU-Rasterizer, Fenster 640 × 360, für die Bilder 1280 × 720 und 1280 × 800), echtes Bullet, Fahrer 1 des Prüfstands (Anzeige im Bild RHYTHM KAUR) und Standardkart, **alle anderen Karts geparkt (kein Verkehr)**, Trockenreifen ohne Verschleiß, Rennprofil des Fixtures (3 Runden), Wetter klar oder `racing.weather_state=heavy_rain` (erzwungen, in `RIFF_EXTRA_CONFIG`). Fälle (Anfahrtstempo = vom Piloten gehaltenes Tempo): `s12 s15 s18 s20 s21 s22 s25` geradeaus; `a10`/`a20` schräger Anlauf (2,2 / 4,4 m Spurfehler, am Ende der letzten 20 m ausgeglichen); `late` einzelne Diagonale aus der Straßenmitte über die letzten 20 m; `road22`/`road25` Zeitreferenz auf der freien Spur 2 (`RAMP_ROAD_LANE=2`) ohne Rampe. Ergebnisse: `build/evidence/ramp-probe.json`, Rohzeilen in `baseline/S5-21-iron-chorus-*.txt`. Ein virtuelles Pad ist kein Mensch (NOT TESTED: echte Hand, Lenkrad).
+
+### 10.2 Abkürzungen A und B (Pad, 22 m/s, Start 36 m vor dem Mundloch bis zum nächsten Race-Gate)
+
+| Strecke | Fall | Ergebnis | Zeit bis Gate (s) | Gewinn gegen Straße (s) | Wand / Wiedereinstieg |
+|---|---|---|---|---|---|
+| `amp_cut` (A) | Pad sauber | complete | 9,25 (Läufe 9,10 bis 9,30) | **+1,95** (Entwurf 2,2) | 0 / 0 |
+| | Pad mit Lenkwackeln (0,07) | complete | 9,23 | +1,97 | 0 / 0 |
+| | Pad im Starkregen | complete | 9,20 (Straße 11,20) | +2,00 | 0 / 0 |
+| | Straße (Referenz) | – | 11,20 | – | 0 / 0 |
+| | KI-Pilot normal / zu langsam / schräg (S5-20) | complete / complete / `failed:deck` | 9,08 / 14,90 / 11,42 | +1,19 / −4,63 / −1,15 | 0 |
+| `backstage_cut` (B) | Pad sauber | complete | 6,45 (Läufe 6,42 bis 6,48) | **+3,00** (Entwurf 2,5) | 0 / 0 |
+| | Pad mit Lenkwackeln | complete | 6,48 | +2,97 | 0 / 0 |
+| | Pad im Starkregen | complete | 6,48 (Straße 9,82) | +3,34 | 0 / 0 |
+| | Straße (Referenz) | – | 9,45 | – | 0 / 0 |
+| | KI-Pilot normal / zu langsam / schräg (S5-20) | complete / complete / `failed:wall` | 6,53 / 11,70 / 14,75 | +2,24 / −2,93 / −5,98 | 0 |
+
+Lesart: **A und B sind getrennt gemessen und nicht gleich** (A +1,95 s, B +3,00 s; B ist 57 m kürzer, A 35 m). Gewinn und Kosten: Der Erfolg bringt 2 bis 3,3 s, die Fehleinfahrt (Tempo zu niedrig, Winkel falsch) kostet 1,15 bis 5,98 s; B bestraft härter (Wand: Tempo × 0,50, Abbruch). Der Pad-Gewinn von B liegt um 0,5 s (20 %) über dem Entwurfswert, weil der Referenzpilot auf der Straße in den Kurven Zeit verliert (alles Tempo 22): bei 25 m/s Höchsttempo ist der Gewinn kleiner (57 m / 25 = 2,3 s). Unverhältnismäßig ist das nicht: der Gewinn liegt bei 2,6 % (A) und 3,9 % (B) einer Runde (Rennzeit Headliner 534,5 s für 7 Runden, rund 76 s je Runde einschließlich Boxenstopps), die KI nutzt beide Routen in mehr als der Hälfte der Durchfahrten und gewinnt dort 1,6 bis 2,5 s (Abschnitt 10.5). Der Regen ändert den Gewinn nicht zu Ungunsten der Route (die Straße ist im Regen langsamer, die Route nicht). Die Fenstergröße (1280 × 720 / 1280 × 800) ändert die Zeit nicht (9,10 / 9,12 s und 6,42 / 6,47 s).
+
+### 10.3 Sprung A: `speaker_normal` und `speaker_risk` (Pad, trocken)
+
+Zeitreferenz ohne Rampe (freie Spur 2): 8,1 s bei 22 m/s, 7,3 s bei 25 m/s. Alle Läufe: ein Absprung, Race-Gates 16 und 17 in dieser Reihenfolge gutgeschrieben (kein Auslassen, keine Doppelung), Ende erreicht.
+
+| Rampe | Fall | Landung (vorwärts / seitlich vom Knoten 329, m) | Landezone | Zeit (s) | Wand / Wiedereinstieg |
+|---|---|---|---|---|---|
+| normal (Offset −5,0; Streifen 26–50 m, Breite 10, sauber) | 12 m/s | 18,4 / −5,1 | keine (vor dem Streifen) | 14,6 | 0 / 0 |
+| | 15 | 22,4 / −4,6 | keine | 11,8 | 0 / 0 |
+| | 18 | 25,8 / −4,4 | keine (0,2 m zu kurz) | 9,8 | 0 / 0 |
+| | 20 | 27,9 / −4,2 | **sauber** | 8,9 | 0 / 0 |
+| | 21 | 29,2 / −4,1 | sauber | 8,5 | 0 / 0 |
+| | 22 | 30,5 / −4,1 | sauber | 8,1 (±0,0 gegen Straße) | 0 / 0 |
+| | 25 | 33,1 / −4,0 | sauber | 7,3 (±0,0) | 0 / 0 |
+| | a10 / a20 / late (22) | 30,4 / 30,0 / 30,1; seitlich −6,0 / −6,9 / −7,1 | sauber | 8,1 | 0 / 0 |
+| risk (Offset +6,5; Streifen 38–58 m, Breite 8, perfekt, Schub 9 / 1,0 s) | 12 | 24,7 / 6,4 | keine | 14,7 | 0 / 0 |
+| | 15 / 18 | 29,2 / 34,1 | keine | 11,8 / 9,9 | 0 / 0 |
+| | 20 | 37,0 / 5,6 | keine (1 m zu kurz) | 9,0 | 0 / 0 |
+| | 21 | 38,6 / 5,5 | **perfekt** | 8,2 | 0 / 0 |
+| | 22 | 40,1 / 5,5 | perfekt | 7,9 (**−0,2 s**) | 0 / 0 |
+| | 25 | 44,7 / 5,4 | perfekt | 7,1 (−0,2 s) | 0 / 0 |
+| | a10 (22) | 40,3 / 7,4 | perfekt | 7,9 | 0 / 0 |
+| | a20 (22) | 40,1 / 7,4 | perfekt | 8,0 | **1** / 0 |
+| | late (22), 4 Läufe | 38,8 / 7,3 | perfekt | 10,5 bis 11,3 | **1** / 0 |
+
+Befunde: (1) **Fenster:** der Anfang des Landestreifens wird bei 18,5 m/s (normal) und 21,0 m/s (risk) erreicht. Darunter landet das Kart ohne Zone auf der Straße: **keine Wirkung, keine Strafe, kein Wiedereinstieg, keine Wand**, die Gates bleiben richtig; man verliert nur die Belohnung (der normale Streifen zahlt ohnehin nichts, der riskante den Schub). Flugzeit 1,17 s (normal) und 1,57 s (risk), Aufprall 10,9 / 14,6 m/s; ein Teleport findet nicht statt. (2) **Zeit:** die normale Rampe ist zeitneutral (±0,0 s gegen die Straße), die riskante bringt bei perfekter Landung **0,2 s** (Schub 9 für 1,0 s). Der Bonus ist klein und nur mit mindestens 21 m/s (84 % des Höchsttempos) und genauem Anlauf zu holen: er ist **nicht unverhältnismäßig**. (3) **Fehlanlauf:** die riskante Rampe ist 5 m breit; ein Anlauf mit 4,4 m Spurfehler (`a20`) oder die Diagonale aus der Mitte (`late`) streift die Flanke (ein Wandkontakt), landet aber perfekt. Die normale Rampe (9,5 m breit) verzeiht alle drei Anläufe ohne Kontakt. (4) **Die Spur 0 (Straßenmitte) streift die Flanke der normalen Rampe** (Kante bei −0,25 m, ein Wandkontakt im Referenzlauf); Spur 2 ist frei gemessen (0 Wände); rechnerisch ist die Gasse zwischen den Rampen (−0,25 bis +4,0 m) für ein Kart von rund 2 m Breite von Spur +0,8 bis +3,0 frei. Vom Straßenaufbau gewollt, in den Bildern an der orangen Flanke erkennbar (`08-accessibility.md` §2).
+
+**Starkregen** (`racing.weather_state=heavy_rain`): `s22`, `s25`, `a20`, `late` auf beiden Rampen. Normal: in allen vier sauber, 0 Wände. Risk: `s22`, `s25` perfekt, `a20` perfekt mit einer Wand, **`late`: die vier Läufe enden alle mit einem Wiedereinstieg** (Grund `stationary`; im protokollierten Lauf bei x 134,8 z −17,7, 4 m vor dem Knoten, nach 6,2 s; das Kart blieb offenbar an der Flanke der schmalen Rampe hängen, Ursache nur aus Ort und Zeit geschlossen; danach fuhr der Pilot erneut an und sprang perfekt; Zeit 12,2 bis 12,4 s statt 10,5 bis 11,3 s trocken). Reproduzierbar, nicht zufällig (4 von 4). Das ist die einzige Fehlerfolge der Sprungstelle: eine absichtlich schlechte Diagonale auf die 5 m breite Risiko-Rampe im Starkregen kostet rund 1 bis 4 s und einen Wiedereinstieg nach der vorhandenen Regel mit anschließendem zweiten Anlauf (**erkennbares Risiko, fahrbare Rückkehr**). Keine Änderung: die Strafe ist die dokumentierte Wiedereinstiegsregel, und die Rampe soll schmal sein (O-84 hält fest, dass hier die Regel `stationary` greift, Bewertung für S5-26).
+
+### 10.4 Sprung B
+
+**Fehlt** (Abschnitt 2, O-81): Iron Chorus führt eine Sprungstelle mit zwei Rampen, keinen zweiten Sprung und keinen Routensprung. Es gibt nichts, was in der Engine als Flugbahn, Kollisionsgrenze oder Recovery eines „Sprungs B“ geprüft werden könnte; die Risiko-Rampe ist die zweite Variante derselben Stelle und wurde in 10.3 einzeln und vollständig geprüft. Kein Neubau (Regel, Designfreigabe, Sprint 6).
+
+### 10.5 Rennen mit der echten KI (sechs weitere Rennen, Iron Chorus)
+
+Echte Laufzeit, zwölf Fahrer, Autoplay, analytischer Boden, ohne Engine, Standardreifen mit den Boxenstopps der Profile, Lua 5.5; `track_elements_probe.lua census`. Neue Seeds (die Rennen von S5-20 liefen mit 731/741): Headliner (7 Runden) 751, 761, 771 klar (Wettersaat 11); Headliner 751 und 761 mit `rain_front` (Wettersaat 21); Encore (9 Runden) 751 klar. Rohzeilen: `baseline/S5-21-iron-chorus-census.txt`.
+
+| Rennen | `amp_cut` Einfahrten / Fehler / Quote / Gewinn je Durchfahrt | `backstage_cut` Einfahrten / Fehler / Quote / Gewinn | `speaker_normal` sauber | `speaker_risk` perfekt / Abflüge | Ende (Zeit s, Wände, Wiedereinstiege) |
+|---|---|---|---|---|---|
+| Headliner 751 klar | 59 / 0 / 70 % / +1,61 s | 54 / 0 / 64 % / +2,02 s | 74 von 74 | 8 / 10 | beendet, 536,2, 2, 0 |
+| Headliner 761 klar | 61 / 0 / 73 % / +1,48 s | 61 / 0 / 73 % / +2,14 s | 66 von 66 | 11 / 17 | beendet, 534,2, 4, 0 |
+| Headliner 771 klar | 53 / 0 / 63 % / +1,72 s | 62 / 0 / 74 % / +2,09 s | 64 von 64 | 16 / 20 | beendet, 536,7, 4, 1 |
+| Encore 751 klar (9 Runden) | 81 / 0 / 75 % / +1,62 s | 78 / 0 / 72 % / +2,13 s | 87 von 87 | 17 / 21 | beendet, 691,3, 11, 0 |
+| Headliner 751 Regen | 56 / 0 / 67 % / +1,76 s | 59 / **2 Wand** / 70 % / +1,88 s | 73 von 73 | 8 / 11 | beendet, 559,8, 37, 0 |
+| Headliner 761 Regen | 65 / 0 / 77 % / +1,87 s | 65 / **5 Wand** / 77 % / +2,18 s | 67 von 67 | 11 / 16 | beendet, 555,5, 33, 0 |
+
+Zusammen mit den sechs Rennen aus S5-20 (T-213 bis T-217) sind das zwölf Rennen auf Iron Chorus, **alle beendet** (zwölf Fahrer, Profil-Rundenzahl): (1) **Nutzung:** `amp_cut` 63 bis 77 %, `backstage_cut` 64 bis 80 % der Durchfahrten, kein Rennen ohne Nutzung. (2) **Gewinn:** +1,5 bis +1,9 s (A) und +1,9 bis +2,2 s (B) je Durchfahrt gegen die Straße, auch im Regen (die Straße ist dann 0,3 bis 0,4 s langsamer). (3) **Fehler nur im Regen und nur an B:** 0 Fehler bei Klarwetter in allen Rennen (A: keine Wand in 375 Einfahrten der neuen Rennen und in allen früheren; B: 0 in 255 + 352 Einfahrten), im Regen `backstage_cut` 1 von 58 (731), 2 von 59 (751), 5 von 65 (761): **8 von 182 (4,4 %)**, alle `failed:wall`. Eine Fehldurchfahrt (Teilzeit zwischen den Gates) dauert 7,9 bis 8,3 s gegen 6,9 s bei Erfolg und 9,1 s auf der Straße: **der Fehler kostet die KI 1,0 bis 1,4 s gegen die erfolgreiche Durchfahrt und sie liegt gegen die Straße immer noch rund 1 s vorn**. Das heißt: Im Regen ist die Wandstrafe für die KI kleiner als der Gewinn (der Hauptgrund ist, dass die Straße im Regen ebenfalls langsamer ist); für den Menschen mit schrägem Anlauf misst die Engine +1 s bis −6 s (10.2). Ob das ein Balanceproblem ist, bewertet S5-26 über alle Strecken; hier keine Änderung (KI geschützt). (4) **Sprungstelle:** die normale Rampe landet in jedem Abflug sauber (100 %); die riskante perfekt bei 76 % der Abflüge der neuen trockenen Rennen (52 von 68), 70 % im Regen (19 von 27), über alle zwölf Rennen im Trockenen 74 % (T-217), ein Fehlschlag ist die saubere Landung ohne Schub, kein Sturz. Die KI wählt in jeder Durchfahrt eine der beiden Rampen (Abflüge der Rennen = Durchfahrten). (5) **Wiedereinstiege:** 0 bis 1 je Rennen (Headliner 771: 1), Rennen nie blockiert. (6) **Race-Endzustand:** `finished=true`, zwölf Fahrer, Rundenzahl des Profils. (7) **Anfahrt:** die KI legt sich 18 m (A) und 39 m (B) vor dem Mundloch fest (Fenster zwischen Gate und Mundloch, `approach`, S5-20); anders als beim Maintenance Tunnel (O-78) liegt auf Iron Chorus kein Race-Gate am Mundloch.
+
+**Gates und Runden:** in allen Pad-Läufen der Rampen zählen die Race-Gates 16 und 17 genau einmal in Reihenfolge (`credited=16-17`, auch bei Wand und Wiedereinstieg), die Abkürzungsläufe erreichen das Gate nach der Route (`gate_t` gesetzt, Ergebnis `complete`); in den zwölf Rennen zählt jede Runde (Rundenzahl 7 / 9 / 11 / 3 des Profils erreicht). Die Route vergibt kein Race-Gate (Regel in `routes.lua`, Gate `tests/track_elements.lua`). Kein Teleport: die einzigen Ortswechsel sind die vorhandenen Wiedereinstiege (gesehen: `stationary`).
+
+### 10.6 Befunde S5-21 und Übergaben
+
+| ID | Befund | Beleg | Maßnahme |
+|---|---|---|---|
+| S21-1 | **HUD zeigt bei aktiver Route zwei Zeilen mit demselben Namen** (`<NAME> / HOLD THE LINE` und `<NAME> / FOLLOW THE ROUTE`), klein (rund 11 px bei 1280 × 800) und über dem Kart | Bilder `build/evidence/s5-21-shots/route-*-1280x*-t03.0.png`; `game/ui/hud/present.lua:125,131` | Keine Änderung (HUD, UI-Sprint, kein Gameplay-Trigger). **O-83** |
+| S21-2 | **Die analytischen Geschwindigkeitsfenster in 3.6 waren für `speaker` 1,4 bis 1,6 m/s zu optimistisch** (Flugzeit gemessen 1,17 / 1,57 s statt 1,25 / 1,64 s): Anfang des Landestreifens ab 18,5 (normal) und 21,0 m/s (risk). Die Reserve zum Höchsttempo ist 6,5 und 4,0 m/s | Pad-Läufe `s18 s20 s21` | Dokument korrigiert (3.6), Gate TE-T2 bleibt (Datenregel mit Entwurfsflugzeit). **O-84** |
+| S21-3 | **B gewinnt mit dem Pad +3,0 s, 20 % über dem Entwurfswert (2,5 s); Regen +3,3 s** | 10.2 | Keine Änderung, nicht unverhältnismäßig (3,9 % einer Runde, KI +2,0 s); vergleichen in S5-26 |
+| S21-4 | **Schmale Risiko-Rampe im Starkregen: schräge Diagonale aus der Mitte endet 4 von 4 im Wiedereinstieg `stationary`**, trocken in 4 von 4 mit einem Wandkontakt und perfekter Landung | 10.3, `baseline/S5-21-iron-chorus-risk-late.txt` | Keine Änderung (erkennbares Risiko, fahrbare Rückkehr). **O-84** |
+| S21-5 | Die Straßenmitte (Spur 0) streift die Flanke der normalen Rampe; Spur +2 ist die freie Gasse | Referenzlauf, Gate (neu) in `tests/track_elements.lua` | Pin gesetzt; keine Änderung |
+| S21-6 | **Im Regen verliert die KI an B in 4,4 % der Durchfahrten eine Wand** und gewinnt trotzdem gegen die Straße | 10.5 | Keine Änderung (geschützte KI); Daten für S5-26 |
+| S21-7 | **Sprung B fehlt** | 10.4 | O-81 (Track Engineering) |
+
+Nicht gefunden: ein falsches Race-Gate, ein Landeteleport, eine Rampe ohne erreichbaren Landestreifen, einen Wiedereinstieg ohne Rückkehr, eine Route, die ein Rennen blockiert, eine sichere Abkürzung mit unverhältnismäßigem Bonus.
+
+### 10.7 Nicht geprüft (NOT TESTED)
+
+Ein Mensch (Hand, Lenkrad, echtes Gamepad; das virtuelle Pad ist kein Mensch); ein Mensch mit der KI im Verkehr auf einer Route (die Engine-Läufe parken die anderen Karts; Verkehr nur über die zwölf-Fahrer-Rennen der KI ohne Engine); Verschleiß und Reifenwahl in der Engine (nur Rennen ohne Engine mit Verschleiß der Profile, Legendary Set 11 Runden); Starkregen in den Rennen ohne Engine (Szenario `rain_front` Wettersaat 21, nicht der erzwungene Starkregen der Engine); Schnee (Iron Chorus hat keine Schneelage); Bilder bei Regen; Spur-Fehler größer als 4,4 m auf der normalen Rampe.
+

@@ -21,7 +21,7 @@ Stand: 2026-12-03. Dieses Register wächst mit den Paketen: pro Paket die Gate-M
 | S5-17 | `pit_advice` | Vorrenn-Reifenwahl, Pit-Empfehlungen | `tools/validation/pit_advice_probe.lua` |
 | S5-18 | `pit_tactics` | Undercut, Overcut, Verkehr nach Pitout, Gassenzeit der Strategie | `tools/validation/pit_tactics_probe.lua` |
 | S5-19 | `pit_individual` | Individuelle Boxenentscheidungen der zwölf Fahrer, Schutz der Persönlichkeit | `tools/validation/pit_strategy_probe.lua` |
-| S5-20 | `track_elements` | Register der Abkürzungen und Sprünge der fünf Strecken, Landestreifen, Mundloch und Gate | `tools/validation/track_elements_probe.lua`, `tools/validation/track_elements_engine.py` |
+| S5-20 | `track_elements` | Register der Abkürzungen und Sprünge der fünf Strecken, Landestreifen, Mundloch und Gate; ab S5-21 zwei Zeilen zur Rampengeometrie der Speaker-Jump-Rampen (freie Gasse −0,25 bis +4,0 m, 9,5 / 5,0 m breit) | `tools/validation/track_elements_probe.lua`, `tools/validation/track_elements_engine.py`, `tools/validation/ramp_probe.py` (S5-21, Engine, kein Teil von validate) |
 
 ## 2. S5-14: die fünf Profiltests und die Boxenregeln (`tests/race_length.lua`, 330 Assertions, 10 s)
 
@@ -117,7 +117,7 @@ Konstruierte Zustände auf dem Zwölf-Fahrer-Prüfstand von `tests/strategy.lua`
 
 Mutationen, alle rot: zusätzliches Merkmal (`nerve`) gelesen; Wahrnehmungsrauschen auf 40 %; Schreiben in den Fahrer; Schaden eines Fahrers wirkt auf alle.
 
-## 8. S5-20: das Elementregister (`tests/track_elements.lua`, 285 Assertions, rund 1 s)
+## 8. S5-20: das Elementregister (`tests/track_elements.lua`, 287 Assertions seit S5-21, rund 1 s)
 
 Gegen die echten, von der Laufzeit gebauten Strecken (kein Rennen, keine Engine); schreibt den Bestand fest (Zahl und Namen), damit eine Änderung das Register (`04-shortcuts-and-jumps.md`) mitzieht, und prüft jedes Element gegen die Regeln, auf die der Routencode sich schon stützt.
 
@@ -128,6 +128,7 @@ Gegen die echten, von der Laufzeit gebauten Strecken (kein Rennen, keine Engine)
 | TE-T3 | Abkürzungen: Entry-Gate ist ein Race-Gate, Knoten auf der Straße, die Route kürzer als die Straße (nicht unter der Hälfte), Start und Rückkehr auf der Straße, Gates/Zeitlimit/Ausfahrtsschub, KI-Zahlen und Eigenschaft, genau die Routen mit Luftstück verlangen ein Sprungtempo, mindestens ein Wiedereinstiegspunkt auf der Strecke |
 | TE-T4 | Mundloch und Gate: kein Race-Gate am Mundloch und mindestens 10 m Anlauf zwischen dem Gate davor und dem Mundloch; **einzige festgeschriebene Ausnahme** `maintenance_cut` (Gate 16 am Mundloch, 0 m; O-78): ändert sich die Lage, schlägt das Gate an und Register und O-78 sind nachzuziehen |
 | TE-T5 | Fehlbestand: Razorline Riot B und Iron Chorus B sind benannt, Cathedral Circuit hat keine Lücke |
+| TE-T6 (S5-21) | Iron Chorus, Speaker Jump: freie Gasse zwischen den Rampen von −0,25 bis +4,0 m und Breiten 9,5 / 5,0 m (die Ergebnisse der Engine-Läufe in `04-shortcuts-and-jumps.md` §10 hängen daran); Mutation Breite 9,0: rot |
 
 Mutationen, alle rot: Mundloch-Ausnahme entfernt; eine zusätzliche Abkürzung erwartet; eine dritte Sprungstelle erwartet; Routenlänge umgekehrt; Landetempo-Grenze verschärft.
 
@@ -149,4 +150,8 @@ python3 tools/validation/run_lua.py tools/validation/pit_strategy_probe.lua flee
 python3 tools/validation/run_lua.py tests/track_elements.lua
 python3 tools/validation/run_lua.py tools/validation/track_elements_probe.lua register   # S5-20, Register; census/approach: 04-shortcuts-and-jumps.md Abschnitt 8
 xvfb-run -a python3 tools/validation/track_elements_engine.py build/engines/debug/combined/x86_64-linux/dmengine   # S5-20, Engine, elf Routen
+xvfb-run -a python3 tools/validation/ramp_probe.py build/engines/debug/combined/x86_64-linux/dmengine speaker_risk [s12 .. s25 a10 a20 late road22]   # S5-21, Rampe, Gamepad-Pfad; RIFF_TRACK=<strecke>, RAMP_ROAD_LANE=2 für die Referenz
+xvfb-run -a python3 tools/validation/ramp_probe.py build/engines/debug/combined/x86_64-linux/dmengine route amp_cut [pad pad_noisy road]   # S5-21, Abkürzung, Gamepad-Pfad
+RAMP_SIZE=1280x720 RAMP_SHOTS=1.5,2.4,3.6 xvfb-run -a -s '-screen 0 1280x720x24' python3 tools/validation/ramp_probe.py <dmengine> speaker_risk s22   # S5-21, Bilder in build/evidence/s5-21-shots/
+RIFF_EXTRA_CONFIG=racing.weather_state=heavy_rain xvfb-run -a python3 tools/validation/ramp_probe.py <dmengine> ...   # erzwungener Starkregen
 ```

@@ -73,6 +73,13 @@ for id, want in pairs(REGISTER) do
         check(pair.normal and pair.risk, id .. " node " .. node .. ": a jump site is a safe ramp and a risk ramp")
         check(pair.normal.offset * pair.risk.offset < 0, id .. " node " .. node .. ": the two ramps stand on opposite sides of the road")
         check(pair.normal.width > pair.risk.width and pair.normal.impulse < pair.risk.impulse, id .. " node " .. node .. ": the risk ramp is narrower and stronger")
+        -- Iron Chorus Speaker Jump (S5-21, engine-measured): the free lane between the two ramps is 4.25 m wide, so a kart on the road centre touches the flank of the
+        -- normal ramp (edge at -0.25 m) and the lane at +2 m is free; the risk ramp is 5 m wide. A change of offset or width moves these results.
+        if id == "iron_chorus" then
+            local gap_from, gap_to = pair.normal.offset + pair.normal.width / 2, pair.risk.offset - pair.risk.width / 2
+            check(math.abs(gap_from - -0.25) < 1e-6 and math.abs(gap_to - 4.0) < 1e-6, id .. ": the free lane between the ramps runs from -0.25 to +4.0 m (found " .. gap_from .. " to " .. gap_to .. ")")
+            check(pair.risk.width == 5.0 and pair.normal.width == 9.5, id .. ": the ramps are 9.5 m (normal) and 5.0 m (risk) wide")
+        end
     end
     check(site_count == want.jump_sites, id .. ": " .. want.jump_sites .. " jump site(s) (found " .. site_count .. ")")
     local expected_kickers = set(want.route_kickers)

@@ -42,7 +42,12 @@ local function line_run(session,o,spec)
     session.race.phase="racing"
     local p={spec=spec,o=o,line=true,time=0,tick=0,credited={},walls=0,recovery=0,last=d.passed,goal=track.points[o.end_node]}
     events.on(session.bus,"wall_contact",function(data) if data.driver_id==1 and (data.impact_speed or 0)>1.5 then p.walls=p.walls+1 end end)
-    events.on(session.bus,"recovery",function(data) if data.driver_id==1 then p.recovery=p.recovery+1 end end)
+    events.on(session.bus,"recovery",function(data) if data.driver_id==1 then p.recovery=p.recovery+1; p.rec=string.format("%s@%.1f,%.1f,%s,t%.1f",tostring(data.reason),data.x or 0,data.z or 0,tostring(data.surface),p.time) end end)
+    -- What the jumps of a racing-line run did (Sprint 5 S5-21, tools/validation/ramp_probe.py): takeoffs, the first landing's zone and quality, the first flight's air time and touch-down impact.
+    p.jumps,p.landings=0,{}
+    events.on(session.bus,"jump",function(data) if data.driver_id==1 then p.jumps=p.jumps+1; p.ramp=p.ramp or data.ramp_id; p.tx=p.tx or session.karts[1].x; p.tz=p.tz or session.karts[1].z end end)
+    events.on(session.bus,"jump_landing",function(data) if data.driver_id==1 then p.landings[#p.landings+1]=tostring(data.zone_id)..":"..tostring(data.quality) end end)
+    events.on(session.bus,"land",function(data) if data.driver_id==1 and p.jumps>0 and not p.air then p.air,p.impact=data.airtime,data.impact_speed; p.lx,p.lz=session.karts[1].x,session.karts[1].z end end)
     print("CUT_PROBE_START "..spec)
     return p
 end
@@ -146,8 +151,10 @@ function M.check(p,session,dt)
         if d.passed~=p.last then p.credited[#p.credited+1]=d.last_gate; p.last=d.passed end
         if (k.x-p.goal.x)^2+(k.z-p.goal.z)^2>=36 and p.time<(p.o.timeout or 60) then return end
         p.done=true
-        print(string.format("CUT_LINE_RESULT credited=%s recov=%d walls=%d reached=%d time=%.1f spec=%s",#p.credited>0 and table.concat(p.credited,"-") or "none",
-            p.recovery,p.walls,(k.x-p.goal.x)^2+(k.z-p.goal.z)^2<36 and 1 or 0,p.time,p.spec))
+        print(string.format("CUT_LINE_RESULT credited=%s recov=%d walls=%d reached=%d time=%.1f spec=%s jumps=%d ramp=%s landing=%s air=%s impact=%s take=%s,%s land=%s,%s rec=%s",#p.credited>0 and table.concat(p.credited,"-") or "none",
+            p.recovery,p.walls,(k.x-p.goal.x)^2+(k.z-p.goal.z)^2<36 and 1 or 0,p.time,p.spec,p.jumps,tostring(p.ramp),#p.landings>0 and p.landings[1] or "none",
+            p.air and string.format("%.2f",p.air) or "-",p.impact and string.format("%.1f",p.impact) or "-",
+            p.tx and string.format("%.2f",p.tx) or "-",p.tz and string.format("%.2f",p.tz) or "-",p.lx and string.format("%.2f",p.lx) or "-",p.lz and string.format("%.2f",p.lz) or "-",p.rec or "-"))
         sys.exit(0)
         return                                  -- sys.exit is asynchronous: nothing of the route trial below applies to a racing-line run
     end

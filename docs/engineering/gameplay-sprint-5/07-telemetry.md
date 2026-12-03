@@ -498,3 +498,21 @@ Alle Messungen: echte Strecken, echte Laufzeit, zwölf Fahrer, Autoplay; Start-C
 | T-219 | ENGINE: `cut_probe.py` auf den vier Sprungrouten | 4 von 4 PASS, 68 von 68 Szenarien; sauberer Sprung +2,16 / +1,78 / +1,77 / +3,29 s; absichtlicher Sturz bei 10 m/s kostet 4,54 / 4,84 / 5,82 / 11,35 s |
 | T-220 | TE APPROACH: Fenster zwischen Gate und Mundloch (Legendary Set, 731, 4 Runden, 48 Fenster je Route) | 18 bis 39 m bei zehn Routen, **6 m bei `maintenance_cut`** (geplant 45 von 48, auf der Route 4 von 48) |
 | T-221 | `tests/track_elements.lua` (neu, 285 Assertions, 151. Modul; Mutationen: Mundloch-Ausnahme entfernt, zusätzliche Abkürzung erwartet, dritte Sprungstelle erwartet, Routenlänge umgekehrt, Landetempo-Grenze verschärft: alle rot) | **PASS** |
+
+## 31. S5-21: verwendete Test-IDs (Iron Chorus, Abkürzungen und Sprünge einzeln)
+
+Start-Commit `77857f7a`; kein Spielcode geändert. Engine: Defold 1.14.1 Debug, Xvfb (CPU-Rasterizer), virtuelles Xbox-Gamepad (uinput), Fixture `game/main/cut_probe.lua`, Fahrer 1 des Prüfstands, andere Karts geparkt, Trockenreifen ohne Verschleiß, Wetter klar oder erzwungener Starkregen. Rennen: Lua 5.5, zwölf Fahrer, Autoplay, Rennsaat 751/761/771, Wettersaat 11 und 21 (`rain_front`). Rohzeilen in `baseline/S5-21-iron-chorus-{ramps,ramps-rain,risk-late,routes,routes-rain,census}.txt`; Auswertung in `04-shortcuts-and-jumps.md` §10.
+
+| ID | Messung | Ergebnis |
+|---|---|---|
+| T-222 | ENGINE Pad: `amp_cut`, `backstage_cut` (22 m/s, 36 m vor dem Mundloch; sauber, mit Lenkwackeln, Straße als Referenz) | beide `complete`, 0 Wände, 0 Wiedereinstiege; Gewinn +1,95 s (A) und +3,00 s (B); Lenkwackeln ±0,03 s |
+| T-223 | ENGINE Pad im Starkregen: dieselben Routen | `complete`, Gewinn +2,00 s (A) und +3,34 s (B) |
+| T-224 | ENGINE Pad: `speaker_normal` bei 12/15/18/20/21/22/25 m/s und `a10`/`a20`/`late` | Landezone ab 20 m/s (18 m/s: 25,8 m, 0,2 m zu kurz); sauber, 0 Wände, 0 Wiedereinstiege; Zeit ±0,0 s gegen die Straße; Flugzeit 1,17 s, Aufprall 10,9 m/s |
+| T-225 | ENGINE Pad: `speaker_risk`, dieselben Fälle | perfekt ab 21 m/s (20 m/s: 37,0 m, 1 m zu kurz); −0,2 s gegen die Straße; Flugzeit 1,57 s, Aufprall 14,6 m/s; `a20` und `late` je eine Wand, alle perfekt |
+| T-226 | ENGINE Pad Starkregen: beide Rampen `s22 s25 a20 late` | normal 4 von 4 sauber ohne Wand; risk `s22 s25 a20` perfekt (`a20` eine Wand); **`late` 4 von 4 mit Wiedereinstieg `stationary`** (trocken 4 von 4 ohne) |
+| T-227 | Gates/Runden: `credited` in allen Rampenläufen | `16-17` in allen Läufen; Routen `complete` bis zum Folge-Gate |
+| T-228 | CENSUS: sechs Rennen Iron Chorus (Headliner 751/761/771 klar, 751/761 Regen, Encore 751) | 6 von 6 beendet, zwölf Fahrer; `amp_cut` 63 bis 77 %, 0 Fehler in 375 Einfahrten; `backstage_cut` 64 bis 77 %, 7 Wandfehler in 379 Einfahrten (alle im Regen); Gewinn +1,5 bis +2,2 s |
+| T-229 | CENSUS Rampen: Abflüge | normale Rampe 100 % sauber; Risiko perfekt 76 % trocken (52 von 68), 70 % Regen (19 von 27) |
+| T-230 | Bilder 1280 × 720 und 1280 × 800: Rampen und Einfahrten beider Abkürzungen (28 Bilder, lokal) | Wegmarken lesbar (08 §2); HUD-Doppelzeile O-83 |
+| T-231 | `tests/track_elements.lua` mit Iron-Chorus-Pin (287 Assertions); Mutation Breite 9,0 | PASS; Mutation rot |
+

@@ -1,0 +1,222 @@
+#!/usr/bin/env python3
+"""Controller trials of one ramp of a road jump site (Sprint 5 S5-21): the real Linux joystick path, the real Bullet ground, the ramp, the flight, the landing strip.
+
+  RIFF_TRACK=<track id> python3 tools/validation/ramp_probe.py <dmengine> <ramp id> [scenario ...] [--timeout S]
+
+A uinput virtual Xbox pad (tools/validation/virtual_gamepad.py) is the only input, as in cut_gamepad_probe.py (its pilot is reused). The engine runs the opt-in fixture
+game/main/cut_probe.lua in racing-line mode (`start_node`, `end_node`, `pad=1`): it only places the kart at the given speed on the racing line before the ramp and reports what the jump did
+(CUT_LINE_RESULT: jumps, ramp id, landing zone and quality, air time, touch-down impact, walls, recoveries, whether the node behind the landing was reached). This script converts a pure-pursuit pilot
+into stick and triggers. The pilot's line is the racing line pulled onto the ramp's lane (its `offset` from the road centre), over 30 m, so the kart is straight on the ramp.
+
+  s12 s15 s18 s20 s21 s22 s25  straight at the approach speed (m/s) the pilot holds
+  a10 a20                22 m/s, the pilot reaches the ramp lane diagonally: heading error about 0.10 / 0.20 rad on the ramp (the air steering is only 0.38: it cannot be corrected in flight)
+  road22 road25          the reference: the road centre at 22 / 25 m/s, no ramp (time difference = what the jump gains or costs)
+  late                   22 m/s, the pilot comes from the road centre in a single diagonal over the last 20 m (the lane is reached on the ramp itself)
+
+  RIFF_TRACK=<track id> python3 tools/validation/ramp_probe.py <dmengine> route <route id> [pad pad_noisy ...]
+Controller trials of a shortcut (S5-21): the kart starts 36 m before the mouth at 22 m/s, the pilot follows the route polyline and then the road to the route's next gate; the result is the seconds
+until that gate is credited (`gate_t`, the number of cut_probe.py's AI trials), the outcome of the route rules and the wall contacts. pad = clean stick, pad_noisy = a slow steering weave (0.07) that
+imitates an imprecise analog stick.
+
+Results are appended to build/evidence/<track>/ramp-probe.json. A virtual pad is not a human hand: the result is the controller-path check of the jump, not a feel test.
+"""
+import json, math, os, re, subprocess, sys, time
+from pathlib import Path
+ROOT = Path(__file__).resolve().parents[2]
+os.chdir(ROOT)
+sys.path.insert(0, str(ROOT / 'tools/validation'))
+import engine_args
+from virtual_gamepad import Gamepad
+from pit_gamepad_probe import pilot
+
+OUTPUT = engine_args.evidence_dir(ROOT)
+STATE = re.compile(r'CUT_PAD x=(\S+) z=(\S+) yaw=(\S+) speed=(\S+) t=(\S+)')
+TRACK_JSON = {'iron_chorus': 'game/worlds/metal/track.json', 'razorline_riot': 'game/worlds/metal/razorline_riot/track.json', 'cathedral_of_ash': 'game/worlds/metal/cathedral_of_ash/track.json',
+              'machine_reign': 'game/worlds/metal/machine_reign/track.json', 'frostfire_run': 'game/worlds/metal/frostfire_run/track.json'}
+# name -> (approach speed, lateral error on the ramp in metres over the last 20 m, "from the centre" flag)
+SCENARIOS = {'s12': (12, 0, False), 's15': (15, 0, False), 's18': (18, 0, False), 's20': (20, 0, False), 's21': (21, 0, False), 's22': (22, 0, False), 's25': (25, 0, False),
+             'a10': (22, 2.2, False), 'a20': (22, 4.4, False), 'late': (22, 0, True),
+             'road22': (22, 0, 'road'), 'road25': (25, 0, 'road')}      # road*: the racing line on the road centre, no ramp (the time reference of the jump)
+SIZE = tuple(int(v) for v in os.environ.get('RAMP_SIZE', '640x360').split('x'))                 # engine window (RAMP_SIZE=1280x720 under xvfb-run -s '-screen 0 1280x720x24')
+SHOT_TIMES = [float(v) for v in os.environ.get('RAMP_SHOTS', '').split(',') if v]                  # fixture seconds at which a picture is taken
+(OUTPUT / 's5-21-shots').mkdir(exist_ok=True)
+ROAD_LANE = float(os.environ.get('RAMP_ROAD_LANE', '0'))   # lane (m from the road centre) of the road reference runs
+BEFORE, AFTER = 70.0, 110.0           # metres of racing line before the ramp node and after it (the landing strips end 64 m behind the node at most)
+
+
+def track_data():
+    return json.loads((ROOT / TRACK_JSON[engine_args.track_id()]).read_text())
+
+
+def smooth(x):
+    x = max(0.0, min(1.0, x))
+    return x * x * (3 - 2 * x)
+
+
+def build(track, ramp, speed, error, late):
+    """(line, start_node, end_node): the racing line from BEFORE m ahead of the ramp node to AFTER m behind it, pulled onto the ramp lane."""
+    pts = track['points']
+    n = len(pts)
+    node = ramp['node']
+    side = 1.0 if ramp['offset'] > 0 else -1.0
+    lane_final = ramp['offset']
+    # arc length along the racing line, 0 at the ramp node
+    def walk(direction, limit):
+        out, s, i = [], 0.0, node - 1
+        while s < limit:
+            j = (i + direction) % n
+            a, b = pts[i], pts[j]
+            s += math.hypot(b['x'] - a['x'], b['z'] - a['z'])
+            out.append((j, direction * s))
+            i = j
+        return out
+    before = list(reversed(walk(-1, BEFORE)))
+    after = walk(1, AFTER)
+    chain = before + [(node - 1, 0.0)] + after
+    line = []
+    for idx, s in chain:
+        p = pts[idx]
+        q = pts[(idx + 1) % n]
+        yaw = math.atan2(q['x'] - p['x'], q['z'] - p['z'])                    # as game/core/track/query.lua: the direction to the next node
+        if late == 'road':
+            lane = ROAD_LANE
+        elif late:
+            lane = lane_final * smooth((s + 20.0) / 20.0)                     # from the road centre, one diagonal over the last 20 m
+        else:
+            hold = lane_final - side * error                                  # parallel at a lane `error` m short of the ramp lane, then the diagonal over the last 20 m
+            lane = hold * smooth((s + 60.0) / 30.0) + side * error * smooth((s + 20.0) / 20.0) if error else lane_final * smooth((s + 60.0) / 30.0)
+        if s > 66.0: lane *= max(0.0, 1.0 - (s - 66.0) / 25.0)               # held through the flight and the landing strip (ends 58 m behind the node), then back to the road centre
+        line.append((p['x'] + math.cos(yaw) * lane, p['z'] - math.sin(yaw) * lane, speed))
+    start_node = chain[0][0] + 1
+    end_node = chain[-1][0] + 1
+    return line, start_node, end_node
+
+
+def drive(engine, spec, line, cap, noise, timeout, port, log, tag):
+    """One engine run with a virtual gamepad as the only input; returns the key=value pairs of the CUT_LINE_RESULT / CUT_PROBE_RESULT line."""
+    pad = Gamepad()
+    try:
+        command = [engine, '--config=racing.boot_mode=race', f'--config=racing.cut_probe={spec}', '--config=racing.input_debug=1', '--config=physics.max_fixed_timesteps=8',
+                   '--config=engine.max_time_step=0.2', '--config=sound.device=null', f'--config=engine.webserver_port={port}',
+                   f'--config=display.width={SIZE[0]}', f'--config=display.height={SIZE[1]}', *engine_args.track_config(), engine_args.project_file()]
+        sent, last_t = (None, None, None), -1.0
+        shots_left = sorted(SHOT_TIMES)
+        with log.open('w') as stream:
+            process = subprocess.Popen(command, stdout=stream, stderr=subprocess.STDOUT, env={**os.environ, 'LP_NUM_THREADS': os.environ.get('LP_NUM_THREADS', '2')})
+            started = time.monotonic()
+            while process.poll() is None:
+                text = log.read_text()
+                if 'ERROR:SCRIPT:' in text or 'ERROR:RESOURCE:' in text:
+                    process.terminate(); raise RuntimeError('engine script/resource error in ' + str(log))
+                if time.monotonic() - started > timeout:
+                    process.terminate(); raise RuntimeError(f'{tag}: ramp probe exceeded {timeout}s')
+                states = STATE.findall(text[-4000:])
+                if states and float(states[-1][4]) != last_t:
+                    x, z, yaw, v, last_t = (float(q) for q in states[-1])
+                    if shots_left and last_t >= shots_left[0]:                 # a picture of the real game frame (Xvfb root window), named by the fixture time of the request
+                        subprocess.run(['import', '-window', 'root', str(OUTPUT / 's5-21-shots' / f'{log.stem}-{SIZE[0]}x{SIZE[1]}-t{shots_left.pop(0):04.1f}.png')], check=True, timeout=30)
+                    steer, throttle, brake = pilot(line, x, z, yaw, v, cap)
+                    if noise: steer = max(-1.0, min(1.0, steer * .7 + noise * math.sin(last_t * 2 * math.pi / 1.7)))
+                    values = (int(-steer * 32767), int(-32768 + throttle * 65535), int(-32768 + brake * 65535))
+                    if values[0] != sent[0]: pad.event(3, 0, values[0])
+                    if values[1] != sent[1]: pad.event(3, 5, values[1])
+                    if values[2] != sent[2]: pad.event(3, 2, values[2])
+                    sent = values
+                time.sleep(.02)
+        text = log.read_text()
+        result = next((l for l in text.splitlines() if 'CUT_LINE_RESULT ' in l or 'CUT_PROBE_RESULT ' in l), None)
+        if process.returncode != 0 or not result:
+            raise RuntimeError(f'{tag}: ramp probe failed; inspect {log}')
+        return dict(item.split('=', 1) for item in result.split('RESULT ', 1)[1].split() if '=' in item)
+    finally:
+        pad.close()
+
+
+def run(engine, ramp_id, name, timeout, port):
+    speed, error, late = SCENARIOS[name]
+    track = track_data()
+    ramp = next(r for r in track['ramps'] if r['id'] == ramp_id)
+    line, start_node, end_node = build(track, ramp, speed, error, late)
+    spec = f'start_node={start_node},end_node={end_node},speed={speed},pad=1,timeout={timeout - 20}'
+    r = drive(engine, spec, line, speed, 0.0, timeout, port, OUTPUT / f'ramp-{ramp_id}-{name}.log', f'{ramp_id}/{name}')
+    r['scenario'], r['speed'], r['error_m'], r['late'] = name, speed, error, late
+    r['frame'] = frame(track, ramp, r)
+    return r
+
+
+ROUTE_SCENARIOS = {'pad': 0.0, 'pad_noisy': 0.07, 'road': 0.0}      # road: the reference, the same start and the same pad pilot on the main road (no route)
+
+
+def route_line(track, route, speed=22.0, back=36.0, road=False):
+    """The approach `back` m before the mouth (where cut_probe.lua places the kart), the route polyline, then the main road to the route's next gate and 6 m beyond it."""
+    pts = track['points']
+    a, b = route['points'][0], route['points'][1]
+    yaw = math.atan2(b['x'] - a['x'], b['z'] - a['z'])
+    line = [(a['x'] - math.sin(yaw) * back, a['z'] - math.cos(yaw) * back, speed)]
+    if road:                                    # the main road from the route's node on
+        i = route['node'] - 1
+        line += [(pts[j % len(pts)]['x'], pts[j % len(pts)]['z'], speed) for j in range(i, route['exit_node'])]
+    else:
+        line += [(p['x'], p['z'], speed) for p in route['points']]
+    gate_node = track['checkpoints'][route['entry_gate'] - 1]['node']
+    i = route['exit_node'] % len(pts)
+    while True:
+        i = (i + 1) % len(pts)
+        line.append((pts[i]['x'], pts[i]['z'], speed))
+        if (i + 1 - gate_node) % len(pts) < len(pts) // 2 and (i + 1) >= gate_node + 1: break
+    return line
+
+
+def run_route(engine, route_id, name, timeout, port, back=36.0):
+    track = track_data()
+    route = next(r for r in track['shortcuts'] if r['id'] == route_id)
+    line = route_line(track, route, 22.0, back, name == 'road')
+    spec = f'route={route_id},speed=22,pad=1,after=1,back={back:g}' + (',mode=safe' if name == 'road' else '')
+    r = drive(engine, spec, line, 22.0, ROUTE_SCENARIOS[name], timeout, port, OUTPUT / f'route-{route_id}-{name}.log', f'{route_id}/{name}')
+    r['scenario'] = name
+    return r
+
+
+def frame(track, ramp, r):
+    """Takeoff and first touch-down in the ramp's frame: forward metres from the site node along the road, side metres from the road centre (positive = the `offset` side)."""
+    pts = track['points']
+    p, q = pts[ramp['node'] - 1], pts[ramp['node'] % len(pts)]
+    yaw = math.atan2(q['x'] - p['x'], q['z'] - p['z'])
+    out = {}
+    for key, (kx, kz) in (('take', ('take', None)), ('land', ('land', None))):
+        a = r.get(key, '-,-').split(',')
+        if a[0] == '-': continue
+        dx, dz = float(a[0]) - p['x'], float(a[1]) - p['z']
+        out[key] = (round(dx * math.sin(yaw) + dz * math.cos(yaw), 1), round(dx * math.cos(yaw) - dz * math.sin(yaw), 1))
+    return out
+
+
+def main():
+    args = sys.argv[1:]
+    engine = args.pop(0)
+    timeout = int(args.pop(args.index('--timeout') + 1)) if '--timeout' in args else 180
+    if '--timeout' in args: args.remove('--timeout')
+    path = OUTPUT / 'ramp-probe.json'
+    merged = json.loads(path.read_text()) if path.is_file() else {}
+    if args and args[0] == 'route':
+        route_id = args[1]
+        for n, name in enumerate(args[2:] or list(ROUTE_SCENARIOS)):
+            r = run_route(engine, route_id, name, timeout, 8600 + n, 20.0 if route_id == 'cloister_cut' else 36.0)
+            merged[f'{route_id}/{name}'] = r
+            print(f"ROUTE {engine_args.track_id()} {route_id} {name:9s} | outcome={r['outcome']} gate_t={r['gate_t']} walls={r['walls']} recovery={r['recovery']} deck_offroad={r['deck_offroad']}", flush=True)
+        path.write_text(json.dumps(merged, indent=2) + '\n')
+        return
+    ramp_id = args.pop(0)
+    names = args or list(SCENARIOS)
+    for n, name in enumerate(names):
+        r = run(engine, ramp_id, name, timeout, 8500 + n)
+        merged[f'{ramp_id}/{name}'] = r
+        print(f"RAMP {engine_args.track_id()} {ramp_id} {name:5s} v={r['speed']:>2} err={r['error_m']} late={r['late'] if r['late'] == 'road' else int(r['late'])} | jumps={r['jumps']} ramp={r['ramp']} landing={r['landing']} air={r['air']} impact={r['impact']} frame={r['frame']} "
+              f"| reached={r['reached']} recov={r['recov']} walls={r['walls']} credited={r['credited']} time={r['time']}", flush=True)
+    path.write_text(json.dumps(merged, indent=2) + '\n')
+
+
+if __name__ == '__main__':
+    try: main()
+    except (RuntimeError, OSError, StopIteration) as error:
+        print('RAMP PROBE FAIL:', error); sys.exit(1)
