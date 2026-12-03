@@ -1,0 +1,159 @@
+-- Sprint 5 S5-20: the register of the shortcuts and jumps of the five demo tracks (docs/engineering/gameplay-sprint-5/04-shortcuts-and-jumps.md), pinned against the REAL tracks
+-- the runtime builds (track.json -> catalog -> overlay -> runtime.new: routes.prepare, special.prepare and the ramp frames have run). Pure Lua, no engine, no race.
+-- It states what exists (and what is missing) so that a changed count, a moved gate or a new element fails here and the register has to be updated with it, and it holds each
+-- element to the rules the existing route code already relies on: a jump has a landing strip, the mouth has a gate to wait for, the way back is the main road.
+-- Whole races and the engine: tools/validation/track_elements_probe.lua (census), tools/validation/cut_probe.py (engine).
+math.atan2 = math.atan2 or function(y, x) return math.atan(y, x) end
+local catalog = require "game.content.catalog"
+local overlay = require "game.core.overlay"
+local runtime = require "game.main.runtime"
+local harness = require "tests.lap_harness"
+local tuning = require "game.core.kart.tuning"
+local query = require "game.core.track.query"
+local count = 0
+local function check(ok, message) count = count + 1; assert(ok, message) end
+
+-- the register as it is in the repository (11 shortcuts, 16 ramps). `missing` names what the plan of two shortcuts and two jumps per track does not find.
+local REGISTER = {
+    iron_chorus      = {shortcuts = {"amp_cut", "backstage_cut"}, ramps = {"speaker_normal", "speaker_risk"}, route_kickers = {}, jump_sites = 1,
+                        missing = "Jump B (a second jump site)"},
+    razorline_riot   = {shortcuts = {"catwalk_cut"}, ramps = {"kicker_normal", "kicker_risk", "cut_kicker"}, route_kickers = {"cut_kicker"}, jump_sites = 1,
+                        missing = "Shortcut B (a second route)"},
+    cathedral_of_ash = {shortcuts = {"cloister_cut", "broken_gallery"}, ramps = {"gap_normal", "gap_risk", "bell_normal", "bell_risk", "gallery_kicker"}, route_kickers = {"gallery_kicker"}, jump_sites = 2,
+                        missing = nil},
+    machine_reign    = {shortcuts = {"broken_bridge", "furnace_cut", "maintenance_cut"}, ramps = {"hammer_normal", "hammer_risk", "bridge_kicker"}, route_kickers = {"bridge_kicker"}, jump_sites = 1,
+                        missing = nil},
+    frostfire_run    = {shortcuts = {"high_road", "hellfire_leap", "glacier_cut"}, ramps = {"valhalla_normal", "valhalla_risk", "leap_kicker"}, route_kickers = {"leap_kicker"}, jump_sites = 1,
+                        missing = nil},
+}
+-- A race gate sits at the mouth of this route (node of gate 16 = node 195): the AI plans a route only while `driver.next_gate == entry_gate` (ai/special.lua) and sees gate 16 as next
+-- until it has passed the mouth, so it (almost) never enters; a human crosses gate 16 first and then the mouth gate, which works. Open issue O-78 (Track Engineering).
+local MOUTH_ON_A_GATE = {maintenance_cut = 16}
+
+local function build(id)
+    local entry = catalog.track(id)
+    local world = overlay.apply(catalog.world(entry.world_id).config, entry.overlay)
+    return runtime.new(world, entry.runtime, harness.environment(entry.runtime), {difficulty = "headliner", seed = 731}).track, entry
+end
+local function dist(a, b) return math.sqrt((a.x - b.x) ^ 2 + (a.z - b.z) ^ 2) end
+local function set(list) local s = {} for _, v in ipairs(list) do s[v] = true end return s end
+
+local total_routes, total_ramps = 0, 0
+for id, want in pairs(REGISTER) do
+    local t, entry = build(id)
+    local n = #t.points
+    local gravity = 9.81 * tuning.gravity_multiplier
+    check(#t.checkpoints >= 18 and t.length > 1500, id .. ": the track loads with its gates and a lap of real length")
+    -- 1. the register is what the track holds: ids, counts, no stranger
+    local have = {}
+    for _, r in ipairs(t.shortcuts or {}) do have[#have + 1] = r.id end
+    table.sort(have)
+    local expect = {table.unpack(want.shortcuts)}
+    table.sort(expect)
+    check(table.concat(have, ",") == table.concat(expect, ","), id .. ": the shortcuts are " .. table.concat(expect, ",") .. " (found " .. table.concat(have, ",") .. ")")
+    local ramps = {}
+    for _, r in ipairs(t.ramps or {}) do ramps[#ramps + 1] = r.id end
+    table.sort(ramps)
+    local expect_ramps = {table.unpack(want.ramps)}
+    table.sort(expect_ramps)
+    check(table.concat(ramps, ",") == table.concat(expect_ramps, ","), id .. ": the ramps are " .. table.concat(expect_ramps, ",") .. " (found " .. table.concat(ramps, ",") .. ")")
+    total_routes, total_ramps = total_routes + #have, total_ramps + #ramps
+    -- 2. a jump site is a normal/risk pair on one node; a route kicker belongs to a route; nothing else
+    local sites, kickers = {}, {}
+    for _, r in ipairs(t.ramps) do
+        if r.route then kickers[r.id] = r
+        else
+            sites[r.node] = sites[r.node] or {}
+            sites[r.node][r.variant] = r
+        end
+    end
+    local site_count = 0
+    for node, pair in pairs(sites) do
+        site_count = site_count + 1
+        check(pair.normal and pair.risk, id .. " node " .. node .. ": a jump site is a safe ramp and a risk ramp")
+        check(pair.normal.offset * pair.risk.offset < 0, id .. " node " .. node .. ": the two ramps stand on opposite sides of the road")
+        check(pair.normal.width > pair.risk.width and pair.normal.impulse < pair.risk.impulse, id .. " node " .. node .. ": the risk ramp is narrower and stronger")
+    end
+    check(site_count == want.jump_sites, id .. ": " .. want.jump_sites .. " jump site(s) (found " .. site_count .. ")")
+    local expected_kickers = set(want.route_kickers)
+    for kid in pairs(kickers) do check(expected_kickers[kid], id .. ": " .. kid .. " is a registered route kicker") end
+    for kid in pairs(expected_kickers) do check(kickers[kid], id .. ": the registered route kicker " .. kid .. " exists") end
+    -- 3. every ramp of the road has a landing strip and the landing can be reached below the kart's maximum speed; every route kicker has a route that flies
+    for _, r in ipairs(t.ramps) do
+        check(r.frame and r.frame.x and r.length > 0 and r.width > 0 and r.impulse > 0, id .. "/" .. r.id .. ": the ramp has a frame and a size")
+        local zone
+        for _, z in ipairs(t.landing_zones or {}) do if z.ramp == r.id then zone = z end end
+        if r.route then
+            check(zone == nil, id .. "/" .. r.id .. ": a route kicker has no landing strip of its own (the route deck is the landing)")
+            local route
+            for _, s in ipairs(t.shortcuts) do if s.id == r.route then route = s end end
+            check(route and route.kind == "bridge", id .. "/" .. r.id .. ": the kicker belongs to a bridge route")
+            local air = 0
+            for _, p in ipairs(route.points) do if p.air then air = air + 1 end end
+            check(air >= 2, id .. "/" .. route.id .. ": the route has an airborne stretch (ramp centre to the lip) and a landing deck")
+            check(route.ai_info.jump_speed > 0 and route.ai_info.min_speed >= route.ai_info.jump_speed - 1e-9, id .. "/" .. route.id .. ": the AI knows the speed the jump needs")
+        else
+            check(zone, id .. "/" .. r.id .. ": the ramp has a landing strip")
+            check(zone.node and t.points[zone.node] and zone.finish > zone.start and zone.width > 0, id .. "/" .. zone.id .. ": the landing strip is real")
+            check((r.variant == "risk") == (zone.quality == "perfect") and (r.variant == "normal") == (zone.quality == "clean"), id .. "/" .. zone.id .. ": risk lands perfect, safe lands clean")
+            check((zone.boost_strength > 0) == (r.variant == "risk"), id .. "/" .. zone.id .. ": only the risk landing pays a boost")
+            local p = t.points[zone.node]
+            local fr = r.frame
+            local disc = r.impulse ^ 2 + 2 * gravity * ((fr.y or 0) + (r.height or 0) - (p.y or 0))
+            check(disc >= 0, id .. "/" .. r.id .. ": the jump has a flight")
+            local flight = (r.impulse + math.sqrt(disc)) / gravity
+            local lx = p.x + math.sin(p.yaw) * zone.start + math.cos(p.yaw) * zone.offset
+            local lz = p.z + math.cos(p.yaw) * zone.start - math.sin(p.yaw) * zone.offset
+            local launch_x = fr.x + math.sin(fr.yaw) * r.length / 2 + math.cos(fr.yaw) * (r.offset or 0)
+            local launch_z = fr.z + math.cos(fr.yaw) * r.length / 2 - math.sin(fr.yaw) * (r.offset or 0)
+            local need = math.sqrt((lx - launch_x) ^ 2 + (lz - launch_z) ^ 2) / flight
+            check(need <= tuning.maximum_speed - 5, id .. "/" .. r.id .. ": the near edge of the landing strip is reached well below the maximum speed (" .. string.format("%.1f", need) .. " m/s)")
+        end
+    end
+    -- 4. every shortcut: a real mouth and a way back on the main road, shorter than the road it replaces, a gate to wait for, known to the AI
+    for _, r in ipairs(t.shortcuts) do
+        check(r.entry_gate and r.entry_gate >= 2 and r.entry_gate <= #t.checkpoints, id .. "/" .. r.id .. ": the entry gate is one of the race gates")
+        check(r.node >= 1 and r.node <= n and r.exit_node >= 1 and r.exit_node <= n and r.node ~= r.exit_node, id .. "/" .. r.id .. ": entry and exit nodes are on the road")
+        local main = (t.points[r.exit_node].distance - t.points[r.node].distance) % t.length
+        local length = 0
+        for i = 1, #r.points - 1 do length = length + dist(r.points[i], r.points[i + 1]) end
+        check(length < main and length > main * .5, id .. "/" .. r.id .. ": the route is shorter than the road it replaces, by geometry, not absurdly (" .. string.format("%.0f of %.0f m", length, main) .. ")")
+        local first, last = r.points[1], r.points[#r.points]
+        local _, _, d_in = query.nearest(t, first.x, first.z, first.y)
+        local _, _, d_out = query.nearest(t, last.x, last.z, last.y)
+        check(d_in <= (r.entry_width or r.width) / 2 + (t.width or 12) / 2 and d_out <= (t.width or 12) / 2 + 1, id .. "/" .. r.id .. ": the route starts on the road and returns onto it (" .. string.format("%.1f / %.1f", d_in, d_out) .. " m)")
+        check(r.gates and #r.gates == #r.points and r.timeout > 0 and r.exit_strength > 0, id .. "/" .. r.id .. ": gates, timeout and the exit boost are set")
+        local info = r.ai_info
+        check(info and info.length > 0 and info.gain and info.risk and info.min_speed and info.jump_speed ~= nil, id .. "/" .. r.id .. ": the AI has its numbers for the route")
+        check(r.ai_trait or r.id == "amp_cut" or r.id == "backstage_cut", id .. "/" .. r.id .. ": the AI has a trait that decides how often the route is taken")
+        local air = 0
+        for _, p in ipairs(r.points) do if p.air then air = air + 1 end end
+        check((air > 0) == (info.jump_speed > 0), id .. "/" .. r.id .. ": exactly the routes with an airborne stretch ask for a jump speed")
+        check((r.kind == "bridge") == (air > 0 or r.id == "high_road"), id .. "/" .. r.id .. ": the bridge routes are the jump routes (and the High Road deck)")
+        -- the mouth and the gates: the AI waits for `next_gate == entry_gate` inside route_plan_distance; a gate AT the mouth makes that impossible
+        local at_mouth
+        for g, c in ipairs(t.checkpoints) do if math.abs((c.node or -99) - r.node) <= 1 then at_mouth = g end end
+        -- the window the AI has: the road between the gate before the entry gate and the mouth (the AI plans from 40 m before the mouth, `route_plan_distance`)
+        local before = t.checkpoints[r.entry_gate - 1]
+        local window = (t.points[r.node].distance - t.points[before.node].distance) % t.length
+        if MOUTH_ON_A_GATE[r.id] then
+            check(window < 5, id .. "/" .. r.id .. ": the known case leaves the AI a window of under 5 m between the gate and the mouth (" .. string.format("%.1f", window) .. " m)")
+        else
+            check(window >= 10, id .. "/" .. r.id .. ": the AI has at least 10 m between the gate before the entry gate and the mouth (" .. string.format("%.1f", window) .. " m)")
+        end
+        if MOUTH_ON_A_GATE[r.id] then
+            check(at_mouth == MOUTH_ON_A_GATE[r.id], id .. "/" .. r.id .. ": the known mouth-on-a-gate case (O-78) is still gate " .. MOUTH_ON_A_GATE[r.id] .. " (if this fails the placement changed: update 04-shortcuts-and-jumps.md and O-78)")
+            check(at_mouth == r.entry_gate - 1, id .. "/" .. r.id .. ": it is the gate before the entry gate")
+        else
+            check(at_mouth == nil, id .. "/" .. r.id .. ": no race gate at the route mouth (gate " .. tostring(at_mouth) .. ")")
+        end
+        -- the way back: some recovery point lies on the stretch, so a lost kart has a restart
+        local recoveries = 0
+        for _, rp in ipairs(t.respawns or {}) do if ((rp.node - r.node) % n) <= ((r.exit_node - r.node) % n) then recoveries = recoveries + 1 end end
+        check(recoveries >= 1, id .. "/" .. r.id .. ": a recovery point lies on the stretch (" .. recoveries .. ")")
+    end
+end
+check(total_routes == 11 and total_ramps == 16, "the register holds 11 shortcuts and 16 ramps (found " .. total_routes .. " and " .. total_ramps .. ")")
+check(REGISTER.iron_chorus.missing and REGISTER.razorline_riot.missing and not REGISTER.cathedral_of_ash.missing, "the missing slots of the register are named")
+
+print(string.format("TRACK ELEMENTS PASS: %d assertions (%d shortcuts, %d ramps on 5 tracks)", count, total_routes, total_ramps))

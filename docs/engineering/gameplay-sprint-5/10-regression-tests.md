@@ -1,6 +1,6 @@
 # Sprint 5 – Regressionstests (Register)
 
-Stand: 2026-12-02. Dieses Register wächst mit den Paketen: pro Paket die Gate-Module (`tools/validation/lua_modules.py`, Pins in `tests/test_validate_suite.py`), ihre Proben und die Befehle. Die Gates prüfen Regeln, nie ein Würfelergebnis. Wo ein Paket ein Verhalten nur beobachtet hat, steht die Messung im Paketdokument (`packages/S5-xx.md`) und in `baseline/`.
+Stand: 2026-12-03. Dieses Register wächst mit den Paketen: pro Paket die Gate-Module (`tools/validation/lua_modules.py`, Pins in `tests/test_validate_suite.py`), ihre Proben und die Befehle. Die Gates prüfen Regeln, nie ein Würfelergebnis. Wo ein Paket ein Verhalten nur beobachtet hat, steht die Messung im Paketdokument (`packages/S5-xx.md`) und in `baseline/`.
 
 ## 1. Gates der Pakete (Lua-Module des vollen und des schnellen Laufs)
 
@@ -21,6 +21,7 @@ Stand: 2026-12-02. Dieses Register wächst mit den Paketen: pro Paket die Gate-M
 | S5-17 | `pit_advice` | Vorrenn-Reifenwahl, Pit-Empfehlungen | `tools/validation/pit_advice_probe.lua` |
 | S5-18 | `pit_tactics` | Undercut, Overcut, Verkehr nach Pitout, Gassenzeit der Strategie | `tools/validation/pit_tactics_probe.lua` |
 | S5-19 | `pit_individual` | Individuelle Boxenentscheidungen der zwölf Fahrer, Schutz der Persönlichkeit | `tools/validation/pit_strategy_probe.lua` |
+| S5-20 | `track_elements` | Register der Abkürzungen und Sprünge der fünf Strecken, Landestreifen, Mundloch und Gate | `tools/validation/track_elements_probe.lua`, `tools/validation/track_elements_engine.py` |
 
 ## 2. S5-14: die fünf Profiltests und die Boxenregeln (`tests/race_length.lua`, 330 Assertions, 10 s)
 
@@ -116,7 +117,21 @@ Konstruierte Zustände auf dem Zwölf-Fahrer-Prüfstand von `tests/strategy.lua`
 
 Mutationen, alle rot: zusätzliches Merkmal (`nerve`) gelesen; Wahrnehmungsrauschen auf 40 %; Schreiben in den Fahrer; Schaden eines Fahrers wirkt auf alle.
 
-## 8. Befehle
+## 8. S5-20: das Elementregister (`tests/track_elements.lua`, 285 Assertions, rund 1 s)
+
+Gegen die echten, von der Laufzeit gebauten Strecken (kein Rennen, keine Engine); schreibt den Bestand fest (Zahl und Namen), damit eine Änderung das Register (`04-shortcuts-and-jumps.md`) mitzieht, und prüft jedes Element gegen die Regeln, auf die der Routencode sich schon stützt.
+
+| Test | Was er festhält |
+|---|---|
+| TE-T1 | Register: je Strecke die Abkürzungen und Rampen nach Namen (11 und 16), Rampenpaar = sichere und riskante Rampe auf einem Knoten, gegenüberliegende Seiten, die riskante schmaler und stärker, Zahl der Sprungstellen (1/1/2/1/1), Routensprünge nach Namen |
+| TE-T2 | Rampen: Rahmen und Größe; jede Straßenrampe hat einen Landestreifen mit Güte (sauber/perfekt, nur der riskante zahlt Schub); der Anfang des Streifens ist mit mindestens 5 m/s Reserve unter dem Höchsttempo erreichbar; ein Routensprung hat keinen eigenen Streifen und gehört zu einer Brücke mit Luftstück und Sprungtempo der KI |
+| TE-T3 | Abkürzungen: Entry-Gate ist ein Race-Gate, Knoten auf der Straße, die Route kürzer als die Straße (nicht unter der Hälfte), Start und Rückkehr auf der Straße, Gates/Zeitlimit/Ausfahrtsschub, KI-Zahlen und Eigenschaft, genau die Routen mit Luftstück verlangen ein Sprungtempo, mindestens ein Wiedereinstiegspunkt auf der Strecke |
+| TE-T4 | Mundloch und Gate: kein Race-Gate am Mundloch und mindestens 10 m Anlauf zwischen dem Gate davor und dem Mundloch; **einzige festgeschriebene Ausnahme** `maintenance_cut` (Gate 16 am Mundloch, 0 m; O-78): ändert sich die Lage, schlägt das Gate an und Register und O-78 sind nachzuziehen |
+| TE-T5 | Fehlbestand: Razorline Riot B und Iron Chorus B sind benannt, Cathedral Circuit hat keine Lücke |
+
+Mutationen, alle rot: Mundloch-Ausnahme entfernt; eine zusätzliche Abkürzung erwartet; eine dritte Sprungstelle erwartet; Routenlänge umgekehrt; Landetempo-Grenze verschärft.
+
+## 9. Befehle
 
 ```text
 python3 tools/validation/run_lua.py tests/pit_lane.lua
@@ -131,4 +146,7 @@ python3 tools/validation/run_lua.py tests/pit_tactics.lua
 python3 tools/validation/run_lua.py tools/validation/pit_tactics_probe.lua loss iron_chorus 731 7   # S5-18, Probe
 python3 tools/validation/run_lua.py tests/pit_individual.lua
 python3 tools/validation/run_lua.py tools/validation/pit_strategy_probe.lua fleet encore iron_chorus 731 11 stable_clear   # S5-19, Probe
+python3 tools/validation/run_lua.py tests/track_elements.lua
+python3 tools/validation/run_lua.py tools/validation/track_elements_probe.lua register   # S5-20, Register; census/approach: 04-shortcuts-and-jumps.md Abschnitt 8
+xvfb-run -a python3 tools/validation/track_elements_engine.py build/engines/debug/combined/x86_64-linux/dmengine   # S5-20, Engine, elf Routen
 ```

@@ -481,3 +481,20 @@ Alle Messungen: echte Sitzung der echten Laufzeit, zwölf Fahrer, Autoplay, anal
 | T-210 | Gate Abschnitt 3 bis 7: Schaden isoliert, Nachbarn, Warm-Up, Wettervertrauen, Gründe | Schaden von Fahrer 4 ändert nur die Entscheidung von 3 und 5; Warm-Up ohne Stopp (außer Schaden); vorsichtiger Fahrer vertraut der Prognose höchstens so weit wie der kühne; jeder Grund benannt, `pit` = Vorteil über Margin |
 | T-211 | `tests/pit_individual.lua` (neu, 141 Assertions, 150. Modul; Mutationen: zusätzliches Merkmal gelesen, großes Wahrnehmungsrauschen, Schreiben in den Fahrer, Schaden eines Fahrers wirkt auf alle: alle rot) | **PASS** |
 
+
+## 30. S5-20: verwendete Test-IDs (Streckeninventar und Elementkatalog)
+
+Alle Messungen: echte Strecken, echte Laufzeit, zwölf Fahrer, Autoplay; Start-Commit `f2eca270`; kein Spielcode geändert. Rennen: Lua 5.5, analytischer Boden, ohne Engine; Engine: Defold 1.14.1 Debug, Xvfb, Bullet. Rennsaat 731/741, Wettersaat 11 (klar), 21 (`rain_front`), 41 (`snow_front`). Rohzeilen in `baseline/S5-20-track-elements-{register,census,approach,engine}.txt`; Auswertung in `04-shortcuts-and-jumps.md`.
+
+| ID | Messung | Ergebnis |
+|---|---|---|
+| T-212 | TE TRACK/SHORTCUT/RAMP: Register aus den fünf gebauten Strecken | 11 Abkürzungen (4 Brücken mit Sprung, 1 Brücke ohne Sprung `high_road`, 6 Korridore), 16 Rampen = 6 Paare + 4 Routensprünge; Plätze A/B: 9 von 10 Abkürzungen, 9 von 10 Sprüngen; fehlt: Razorline Riot B (Abkürzung), Iron Chorus B (Sprung) |
+| T-213 | TE CENSUS RACE: 30 Rennen (Headliner 731/741 klar, Legendary Set 731/741, Warm-Up 731, Wetter Headliner 731 an fünf Strecken) | 30 von 30 beendet, zwölf Fahrer, Profil-Rundenzahl; 130 Wandkontakte, 18 Wiederherstellungen |
+| T-214 | TE CENSUS ROUTE: Nutzungsquote je Route (Summe 6 Rennen, 552 Durchfahrten) | 63 bis 83 % bei zehn Routen (Warm-Up 14 bis 89 %); `maintenance_cut` **1 %** (7 von 552) |
+| T-215 | Sektorzeit Straße gegen Route (Gate vor dem Einstieg bis Entry-Gate) | Unterschied +0,48 bis +3,68 s, `high_road` **−0,26 s**; Hellfire Leap Sturz-Sektor 19,68 s (+8,8 s gegen die Straße) |
+| T-216 | Fehlschläge nach Wetter | Hellfire Leap 16 von 424 (Schnee 9 von 60, klar 7 von 364); Broken Gallery 8 von 61 im Regen, 0 klar; Backstage Cut 1 (Regen); High Road 1 (Schnee) |
+| T-217 | TE CENSUS RAMP: Abflüge und Landungen | `*_normal` 98 bis 100 % sauber; `*_risk` perfekt: kicker 99 %, bell 98 %, valhalla 96 %, gap 89 %, hammer 78 %, speaker 74 % (Abflüge Risiko 26 bis 133 je Strecke) |
+| T-218 | ENGINE: `track_elements_engine.py`, 11 Routen × 4 Läufe | alle elf Routen sauber abgeschlossen (Gewinn +0,91 bis +3,29 s); jede Sprungroute fällt bei 12 m/s und bei schrägem Anlauf; Korridore bleiben langsam befahrbar |
+| T-219 | ENGINE: `cut_probe.py` auf den vier Sprungrouten | 4 von 4 PASS, 68 von 68 Szenarien; sauberer Sprung +2,16 / +1,78 / +1,77 / +3,29 s; absichtlicher Sturz bei 10 m/s kostet 4,54 / 4,84 / 5,82 / 11,35 s |
+| T-220 | TE APPROACH: Fenster zwischen Gate und Mundloch (Legendary Set, 731, 4 Runden, 48 Fenster je Route) | 18 bis 39 m bei zehn Routen, **6 m bei `maintenance_cut`** (geplant 45 von 48, auf der Route 4 von 48) |
+| T-221 | `tests/track_elements.lua` (neu, 285 Assertions, 151. Modul; Mutationen: Mundloch-Ausnahme entfernt, zusätzliche Abkürzung erwartet, dritte Sprungstelle erwartet, Routenlänge umgekehrt, Landetempo-Grenze verschärft: alle rot) | **PASS** |
