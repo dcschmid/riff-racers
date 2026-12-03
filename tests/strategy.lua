@@ -109,7 +109,9 @@ local laps_stopped={}
 for i=1,12 do
     local p={risk=.2+.06*i,patience=.9-.06*i,stubborn=.1+.07*i,composure=.5}
     for lap=1,9 do
-        local f=field({laps=11,condition=math.max(.05,1-.1*lap),lap=lap,seed=i*17})
+        -- wear of 0.08 a lap: the sweep was 0.10 while the authored lane loss was 24-30 s; the measured lane (S5-18, 13-16 s) makes a stop pay earlier, so the same
+        -- temperaments need a gentler wear to show the same spread (whole races: the spread of the stop laps is unchanged, 03 section 14)
+        local f=field({laps=11,condition=math.max(.05,1-.08*lap),lap=lap,seed=i*17})
         local r=strategy.evaluate(f,6,f.karts[6],f.ai[6],p)
         if r and r.pit then laps_stopped[i]=lap;break end
     end

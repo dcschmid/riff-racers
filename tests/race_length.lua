@@ -104,7 +104,7 @@ for _,id in ipairs(ORDER) do
     at_worn[#at_worn+1],at_very[#at_very+1]=stoppers(s,WORN,1,0),stoppers(s,VERY,1,0)
     if id=="warm_up" then
         -- Warm-Up asks nothing of its drivers: a short race is run on one set, however worn
-        -- (the exemption in strategy.lua is a second bar: the cost of a 24 s lane over at most three laps never pays an undamaged set either, measured with and without it)
+        -- (the exemption in strategy.lua is a second bar: the cost of the lane over at most three laps never pays an undamaged set either, measured with and without it)
         for _,c in ipairs({1,.5,.2,.1,0}) do
             for _,dm in ipairs({0,.15}) do
                 for _,done in ipairs({.1,.3,.5,.8,1,1.2,1.5}) do check(stoppers(s,c,done,dm)==0,"Warm-Up: a set of "..c.." (damage "..dm..") after "..done.." laps does not ask") end
@@ -112,7 +112,7 @@ for _,id in ipairs(ORDER) do
         end
     end
     -- damage is the one thing that asks at once, and the stop is then the driver's own cost decision (reason DAMAGE), never a rule: with laps to spare (five laps and more) a ruined set after one lap
-    -- asks; in Warm-Up the evaluation is allowed while 1.5 laps remain, and two laps to go do not pay a 24 s lane, so it stays out
+    -- asks; in Warm-Up the evaluation is allowed while 1.5 laps remain, and two laps to go do not pay the lane (14-15 s measured in S5-18, 24 s authored before), so it stays out
     local damaged,_,reasons=stoppers(s,1,1,data.damage.max)
     if laps>=5 then check(damaged>=10 and reasons.DAMAGE==damaged,id..": a ruined set (damage "..data.damage.max..") after one lap asks, for DAMAGE ("..damaged.." of 12)")
     else check(damaged==0 or reasons.DAMAGE==damaged,id..": a ruined set asks only for DAMAGE, if at all ("..damaged..")") end
@@ -124,7 +124,8 @@ for i=2,#ORDER do
     check(at_very[i]>=at_very[i-1],ORDER[i]..": a set of "..VERY.." after one lap asks no fewer drivers than in the shorter race ("..at_very[i].." against "..at_very[i-1]..")")
 end
 check(at_worn[1]==0 and at_very[1]==0,"Warm-Up: nobody asks, however worn")
-check(at_worn[2]<=6,"five laps: a set of "..WORN.." after one lap leaves most of the field out ("..at_worn[2].." of 12)")
+-- the lane costs 13-16 s (S5-18, measured; 24-30 s were authored before): a set of 0.3 after one lap, a state no real race reaches, asks 7 of 12 here (6 before), never the whole field
+check(at_worn[2]<=8,"five laps: a set of "..WORN.." after one lap does not ask the whole field ("..at_worn[2].." of 12)")
 check(at_worn[4]>=10 and at_worn[5]>=10,"nine and eleven laps: a set of "..WORN.." after one lap asks nearly everybody ("..at_worn[4]..", "..at_worn[5]..")")
 check(at_very[3]>=10,"seven laps: a very worn set asks nearly everybody ("..at_very[3]..")")
 

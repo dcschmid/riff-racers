@@ -443,3 +443,22 @@ Folge bis zum angewandten Reifen: `tyre_choice.init` (Panel, Empfehlung = Voraus
 | T-186 | Gate Abschnitt 3: Streuung (960 Zustände: 5 Strecken-/Szenario-Paare × 6 Saaten × 4 Rennfortschritte × 4 Straßen × beide Sorten) | 324 Straßenmeldungen, davon 80 in Zuständen, in denen der Aufruf der Gasse eine andere Sorte nennt: der Standard ist immer die genannte Sorte; jede genannte Sorte ist angeboten |
 | T-187 | `tests/pit_advice.lua` (neu, 2755 Assertions, 148. Modul; Mutationen: Standard jede Sekunde neu, Service ignoriert den gezeigten Standard, Standard ignoriert die Meldung, Zwischenspeicher ohne Stempel, Meldung ohne Sorte, Schwerer Schaden nicht vor allem: alle rot) | **PASS** |
 
+## 28. S5-18: verwendete Test-IDs (Undercut, Overcut und Verkehr nach Pitout)
+
+Alle Messungen: echte Sitzung der echten Laufzeit, zwölf Fahrer, Autoplay, analytischer Boden, ohne Engine; Wettersaat gleich Rennsaat; Rohzeilen in `baseline/S5-18-pit-tactics-probe.txt`. Die Fahrer der Verlustmessung sind 3, 7, 11 (Runden 2 bis 4), die KI-Strategie der Messung aus.
+
+| ID | Messung | Ergebnis |
+|---|---|---|
+| T-188 | PT LOSS: Verlust der Gasse (Besuchszeit minus dieselbe Strecke mit Rennpace), 21 Stopps, 5 Strecken, Saaten 731 und 977 | 12,8 bis 16,0 s, Mittel 14,4 s; Iron Chorus 13,7 (4), Razorline 15,0 (6), Cathedral 15,2 (2), Machine Reign 13,9 (6), Frostfire 14,5 (3) |
+| T-189 | PT LOSS: Wartezeit auf eine Bucht, Haltezeit der Crew | 0 s in allen 21 Einzelstopps (freie Gasse; Andrang NOT MEASURED, O-74) |
+| T-190 | PT LOSS: Verlust in den Rundenzeiten (Boxenrunde gegen Median der Nicht-Stopper, abzüglich der Vorrunde) | Mittel 14,8 s (9,0 bis 21,3); mit der Folgerunde 12,6 s |
+| T-191 | PT LOSS: geglaubter Verlust der Strategie minus gemessener Verlust, vorher | erster Stopp +12,8 s (+9,9 bis +14,7), zweiter +7,5 s, dritter +5,1 s |
+| T-192 | PT RACE SUMMARY: 20 Rennen, 9 und 11 Runden, `stable_clear`, Saaten 731/741, alte (24–30 s) gegen neue (14–15 s) Werte: Stopps | 162 → 178 |
+| T-193 | dasselbe: Fehler der Platzvorhersage (`expected_loss` minus Plätze 20 s nach dem Merge) | Mittel +0,18 → +0,07; Betrag 0,49 → 0,34; Fehler ≥ 3 Plätze 25 → 19 Stopps |
+| T-194 | dasselbe: Median der Zielzeit je Rennen, neu minus alt | −0,8 s im Mittel (9 schneller, 5 langsamer, 6 gleich) |
+| T-195 | dasselbe: Streuung der Stopprunden (Standardabweichung / verschiedene Runden je Rennen, 9 und 11 Runden) | 0,78 / 0,89 und 3,5 / 3,3 → 0,79 / 0,99 und 3,4 / 3,1 (unverändert) |
+| T-196 | 5- und 7-Runden-Rennen (10 + 10), alt gegen neu: Stopps | 5 Runden 0 → 4 (3 Rennen); 7 Runden 20 → 28 (`TYRES` 8 → 18); Zielzeit −0,8 s im Mittel (5 schneller, 2 langsamer, 13 gleich) |
+| T-197 | PT ROAD: Sortenwahl der Strategie auf der Rennstraße gegen die Kartstraße, 10 Läufe, alle 2 s jede KI | 44 von 34 018 Proben (0,13 %) unterschiedlich; Nässeunterschied bis 0,18 |
+| T-198 | Gate Abschnitte 1 bis 3: Werte der Strecken innerhalb des gemessenen Bandes, Lernen, früh gegen spät stoppen, Verkehr am Ausgang | alle Strecken 12,5 bis 16,5 s; drei Stopps ziehen den Glauben auf 1 s an 14,1; Schwelle früh > spät; Kostenunterschied = Verkehr · `traffic_cost` |
+| T-199 | Gate Abschnitte 4 bis 7: Undercut/Overcut, Wettersprung, Restschuld je Zustand, Protokoll | Rivale in der Bucht senkt den Vorteil; entfernter Rivale ändert nichts; nasse Straße: Bleiben teurer, Stopp wertvoller; Schuld nur fallend 1 → 0; Datensatz mit `plan_*` (KI), ohne (Mensch) |
+| T-200 | `tests/pit_tactics.lua` (neu, 48 Assertions, 149. Modul; Mutationen: alte Gassenwerte, Verkehr nicht gezählt, Gasse schuldet im Warten nichts, Plan nicht im Protokoll: alle rot) | **PASS** |

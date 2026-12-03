@@ -125,7 +125,7 @@ end
 s,m=racing("assist_requested")
 v=adv(m,s,.6)
 p=v.pit
-check(p.machine and p.line=="PIT ENTRY APPROACHING" and p.sub=="180 M  -  EST. REJOIN P6-12","requested, lane mouth 180 m ahead: the entry notice, the metres and the rejoin estimate ("..p.line.." | "..p.sub..")")
+check(p.machine and p.line=="PIT ENTRY APPROACHING" and p.sub=="180 M  -  EST. REJOIN P5-6","requested, lane mouth 180 m ahead: the entry notice, the metres and the rejoin estimate ("..p.line.." | "..p.sub..")")
 check(p.hint=="T: CANCEL" and p.kicker=="","the button that cancels is named; no OPTIONAL: the stop is already asked for")
 s.karts[1].track_distance=s.track.points[6].distance-1500
 s.karts[1].assist_cache=nil

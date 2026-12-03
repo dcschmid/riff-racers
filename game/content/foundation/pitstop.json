@@ -126,13 +126,13 @@
   },
   "tactics": {
     "pace_quadratic": 0.92,
-    "pit_loss_default": 24.0,
+    "pit_loss_default": 15.0,
     "pit_loss": {
-      "iron_chorus": 24.0,
-      "razorline_riot": 29.0,
-      "cathedral_of_ash": 30.0,
-      "machine_reign": 28.0,
-      "frostfire_run": 28.0
+      "iron_chorus": 14.0,
+      "razorline_riot": 15.0,
+      "cathedral_of_ash": 15.0,
+      "machine_reign": 14.0,
+      "frostfire_run": 14.5
     },
     "pit_loss_learn": 0.5,
     "traffic_window": 2.5,

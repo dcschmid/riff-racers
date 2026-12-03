@@ -19,6 +19,7 @@ Stand: 2026-12-02. Dieses Register wächst mit den Paketen: pro Paket die Gate-M
 | S5-15 | `pit_lane` | Boxeneinfahrt, Stellplatz, Ausfahrt, Störfälle | `tools/validation/pit_lane_probe.lua` |
 | S5-16 | `pit_service` | Reifenwechsel, Servicezeit, Crew-Events | `tools/validation/pit_service_probe.lua` |
 | S5-17 | `pit_advice` | Vorrenn-Reifenwahl, Pit-Empfehlungen | `tools/validation/pit_advice_probe.lua` |
+| S5-18 | `pit_tactics` | Undercut, Overcut, Verkehr nach Pitout, Gassenzeit der Strategie | `tools/validation/pit_tactics_probe.lua` |
 
 ## 2. S5-14: die fünf Profiltests und die Boxenregeln (`tests/race_length.lua`, 330 Assertions, 10 s)
 
@@ -80,7 +81,25 @@ Echte Sitzungen der echten Laufzeit für das Gitter und für das geglaubte Wette
 
 Mutationen, alle rot: Standard jede Sekunde neu gerechnet; der Service ignoriert den gezeigten Standard; der Standard ignoriert die Meldung; Zwischenspeicher ohne Stempel; Meldung ohne Sorte; schwerer Schaden nicht vor der Straße.
 
-## 6. Befehle
+## 6. S5-18: Taktik und Verkehr (`tests/pit_tactics.lua`, 48 Assertions, rund 1 s)
+
+Konstruierte Startlagen auf dem Zwölf-Fahrer-Prüfstand von `tests/strategy.lua` (ohne Engine, ohne Rennen); die Rechnung der Strategie gegen die Rechnung, der sie folgen muss.
+
+| Test | Was er festhält |
+|---|---|
+| PT-T1 | Die Gassenzeit der fünf Strecken und der Standard liegen im gemessenen Band (12,5 bis 16,5 s, Abstand zu 14,0 / 15,0 / 15,0 / 14,0 / 14,5 höchstens 2 s); drei gemessene Stopps ziehen den Glauben auf die Gasse |
+| PT-T2 | Früh stoppen und lang fahren: abgenutzter Satz früh stoppt (`TYRES`), brauchbarer Satz spät bleibt draußen; die Schwelle des Stopps liegt früh höher als spät |
+| PT-T3 | Freier gegen besetzter Ausgang: die Kostendifferenz ist genau `Anzahl · traffic_cost`, Bleiben ist gleich |
+| PT-T4 | Undercut: abgenutzter Rivale vorn hebt den Vorteil, außerhalb von `undercut_gap` ändert er nichts; Rivale in der Bucht senkt ihn; der Fahrer in der Gasse ist kein Nachbar auf der Straße |
+| PT-T5 | Wettersprung: nasse Straße unter dem trockenen Satz macht Bleiben teurer und den Stopp wertvoller |
+| PT-T6 | Zustandswechsel ohne Zeitgewinn: die Restschuld fällt entlang der Gasse von 1 auf 0, nie darunter oder darüber |
+| PT-T7 | Protokoll: der Stopp der KI trägt Grund und `plan_*`, der des Menschen keinen Plan |
+
+Mutationen, alle rot: alte Gassenwerte; Verkehr nicht gezählt; Gasse schuldet im Warten nichts; Plan nicht im Protokoll.
+
+Angepasst wurden drei Schranken, die die alte Gassenzeit einbauten: `tests/race_length.lua` (Satz 0,3 nach einer Runde im 5-Runden-Rennen: höchstens 8 statt 6 von 12 fragen; der Satz ist ein Zustand, den kein Rennen erreicht), `tests/strategy.lua` Abschnitt 8 (Verschleiß der Streuungsprobe 0,08 statt 0,10 je Runde: dieselbe Streuung der Stopprunden in ganzen Rennen, 03 §14.3) und `tests/hud_tactics.lua` (die Rejoin-Schätzung der Vorschau P5-6 statt P6-12: die Rechnung folgt der Gassenzeit).
+
+## 7. Befehle
 
 ```text
 python3 tools/validation/run_lua.py tests/pit_lane.lua
@@ -89,6 +108,8 @@ tools/validation/race_length_probe.sh OUT 12  # die Feldrennen der Probe S5-14, 
 python3 tools/validation/run_lua.py tools/validation/pit_lane_probe.lua stress iron_chorus 731   # S5-15, Probe
 python3 tools/validation/run_lua.py tests/pit_service.lua
 python3 tools/validation/run_lua.py tools/validation/pit_service_probe.lua timeline iron_chorus 731   # S5-16, Probe
-```
 python3 tools/validation/run_lua.py tests/pit_advice.lua
 python3 tools/validation/run_lua.py tools/validation/pit_advice_probe.lua advice iron_chorus storm 2 wet 260   # S5-17, Probe
+python3 tools/validation/run_lua.py tests/pit_tactics.lua
+python3 tools/validation/run_lua.py tools/validation/pit_tactics_probe.lua loss iron_chorus 731 7   # S5-18, Probe
+```

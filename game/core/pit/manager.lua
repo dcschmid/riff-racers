@@ -170,6 +170,11 @@ function M.open_log(session,id,kart,p)
         damage_cause=kart.tyres.damage_cause,weather_key=session.weather and session.weather.key or 0,
         wet=session.weather and session.weather.road_wetness or 0,progress=d.progress}
     if d.progress and session.race.track.checkpoints then entry.expected_loss=rejoin.estimate(session,id).place-d.position end
+    -- the decision's own numbers (the strategy's last plan for this racer, seconds): why it stopped, readable after the race. Scalars only.
+    local plan=ai and ai.plan
+    if plan and plan.pit and session.participants[id].type~="human" then
+        entry.plan_advantage,entry.plan_margin,entry.plan_stay,entry.plan_cost,entry.plan_loss=plan.advantage,plan.margin,plan.stay,plan.cost,plan.loss
+    end
     session.pit_log=session.pit_log or {}
     session.pit_log[#session.pit_log+1]=entry
     p.log,p.t_in=entry,session.clock.time

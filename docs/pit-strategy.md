@@ -74,7 +74,7 @@ Per decision a driver computes, with noisy beliefs:
 - `stay` and `pit` cost in seconds over the remaining laps from the grip curve, damage, the compound's fit to the believed road, the lane loss,
   queue (`queue_cost` above `queue_free` busy bays) and traffic at the rejoin point;
 - an **undercut** bonus (a rival ahead within `undercut_gap` seconds on a worse set), a **cover** bonus (a rival behind could do it), an **overcut** discount
-  (a rival ahead is in the lane), a **track position** penalty (a stop would cost `track_position_places`+ places on a set that still carries),
+  (a rival ahead is in the lane: it works through the gap table, where a racer in the lane still owes its share of the stop - `rejoin.gaps`; the explicit `OVERCUT` branch of `strategy.evaluate` is not reached, see `docs/engineering/gameplay-sprint-5/11-open-issues.md` O-72), a **track position** penalty (a stop would cost `track_position_places`+ places on a set that still carries),
   a **weather gamble** (the believed forecast changes the best compound; bold drivers trust it more);
 - rivalry (`rival_boost` when the other car is a rival with a grudge), patience/risk/stubbornness in the decision margin plus a seeded margin noise.
 
@@ -83,8 +83,9 @@ It runs on a slow clock: a new lap, a weather keyframe, new damage, somebody els
 Warm-Up runs on one set unless the damage is serious; the last lap belongs to the track; there is no forced stop anywhere.
 
 The lane loss is **measured**: every finished stop updates `session.pit_stats.loss` (lane time minus the racing time of the same distance);
-before the first stop the per-track estimate in `tactics.pit_loss` is used (derived from the earlier balance table plus the apron detour;
-estimates, not measurements).
+before the first stop the per-track estimate in `tactics.pit_loss` is used. Since Sprint 5 S5-18 these are measured values (14.0 / 15.0 / 15.0 / 14.0 / 14.5 s for Iron Chorus,
+Razorline Riot, Cathedral of Ash, Machine Reign, Frostfire Run; `tools/validation/pit_tactics_probe.lua loss`: 21 stops, 12.8 to 16.0 s); the earlier 24 to 30 s were
+estimates and ran 10 to 15 s too high until a driver had stopped twice.
 
 ## Feature 4 – pit crew
 

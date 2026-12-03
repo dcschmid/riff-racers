@@ -560,3 +560,83 @@ python3 tools/validation/run_lua.py tests/pit_advice.lua                        
 python3 tools/validation/run_lua.py tools/validation/pit_advice_probe.lua grid iron_chorus rain_front          # PA GRID, rund 1 min
 python3 tools/validation/run_lua.py tools/validation/pit_advice_probe.lua advice iron_chorus storm 2 wet 260   # PA ADVICE, rund 5 min
 ```
+
+## 14. Undercut, Overcut und Verkehr nach Pitout (S5-18): Inventar, Messung, Befunde, Behebung
+
+Start `c326d496`, Ziel: ob beide taktischen Wege (früh stoppen, lang fahren) in der richtigen Lage sinnvoll sind, ob die Entscheidung aus echten Werten kommt und ob veraltete oder doppelt gezählte Zeitgrößen in der Strategie stecken. Nur `game/core/pit/strategy.lua`, `rejoin.lua`, die Daten `pitstop.json` und das Stopp-Protokoll (`manager.open_log`) durften sich ändern; die allgemeine KI (Verkehr, Duelle, Grudges, Rivalitäten) nicht.
+
+### 14.1 Inventar (aus dem Code)
+
+* **Zeitverlust eines Stopps.** `rejoin.loss(session)`: der gelernte Wert dieses Rennens (`session.pit_stats.loss`), sonst der Wert der Strecke aus `tactics.pit_loss` (Standard `pit_loss_default`). Gelernt wird nach jedem Stopp (`manager.lua`, Merge): Gassenzeit minus dieselbe Strecke mit Rennpace, Gewicht `pit_loss_learn` 0,5, nur 3 bis 90 s.
+* **Reifenpace.** `stint_cost`: je Runde `lap_time · 0,92 · L²` (`pace_quadratic`, L = Gripverlust durch Verschleiß, Schaden und unpassende Sorte), die Straße der Runde k aus der geglaubten Prognose (`forecast.perceive`, nach Temperament gewichtet).
+* **Entscheidungspunkte.** `strategy.evaluate`: `advantage = stay − pit_cost`, dazu Undercut (`UNDERCUT`), Overcut (`OVERCUT`), Cover (`COVER`), Strafe für die Streckenposition (`TRACK POSITION`), Schaden (`DAMAGE`), Warten (`NOT YET`, der gleiche Stopp wäre später billiger). Sie fragt nur ein langsamer Takt (`think`, Stempel aus Runde, Wetterschlüssel, Schadenszahl, Länge von `pit_log`, 10-s-Scheibe).
+* **Wetterprognose.** `make_road`: Runde 1 ist die Straße unter dem Kart (`kart.road_gameplay`), spätere Runden die geglaubte Prognose. `M.compound` wählt die Sorte für den Rest des Rennens.
+* **Verkehr nach dem Pitout.** `rejoin.estimate` zählt die Fahrer, deren Abstand zum Wiedereinfädelpunkt kleiner als `traffic_window` (2,5 s) ist; sie kosten `traffic_cost` (0,9 s) je Fahrer. Die Gasse selbst (Warteschlange) kostet `queue_cost` je Bucht zu wenig. Die beiden sind getrennte Posten in `overhead`.
+* **Enge Zielabstände.** `left<1,25` oder Warm-Up: keine Entscheidung (die letzte Runde gehört der Strecke); sonst gilt der Margin `decision_margin + margin_patience·Geduld − …` (Schaden: 0).
+
+### 14.2 Gemessen: was ein Stopp wirklich kostet
+
+`tools/validation/pit_tactics_probe.lua loss` (echte Sitzung, zwölf Fahrer, Autoplay, KI-Strategie aus, drei gestaffelte Einzelstopps in den Runden 2 bis 4; 21 Stopps auf 5 Strecken, Rennsaat 731 und 977; Rohzeilen: `baseline/S5-18-pit-tactics-probe.txt`):
+
+| Strecke | Stopps | Verlust der Gasse (gemessen, s) | Wert vorher (s) | Wert nachher (s) |
+|---|---|---|---|---|
+| Iron Chorus | 4 | 12,8 bis 14,1 (Mittel 13,7) | 24,0 | 14,0 |
+| Razorline Riot | 6 | 14,0 bis 16,0 (15,0) | 29,0 | 15,0 |
+| Cathedral of Ash | 2 | 15,1 bis 15,3 (15,2) | 30,0 | 15,0 |
+| Machine Reign | 6 | 13,2 bis 14,3 (13,9) | 28,0 | 14,0 |
+| Frostfire Run | 3 | 14,4 bis 14,6 (14,5) | 28,0 | 14,5 |
+
+* Alle 21: Mittel **14,4 s**, Spanne 12,8 bis 16,0 s; Wartezeit auf eine Bucht und Haltezeit der Crew in diesen Einzelstopps 0 s (die Gasse war frei, das ist der Fall dieser Messung, nicht der der ganzen Läufe).
+* Der Verlust, der in den Rundenzeiten wirklich ankommt (Boxenrunde gegen den Median der Nicht-Stopper, abzüglich der eigenen Vorrunde): Mittel 14,8 s (9,0 bis 21,3, die Streuung ist die der Rennen); mit der Folgerunde zusammen 12,6 s im Mittel (frische Reifen holen auf). Gassenmessung und Rundenzeiten stimmen also im Mittel überein.
+* **Der Glaube der Strategie war zu hoch**, bis der Fahrer gestoppt hatte: erster Stopp +12,8 s (+9,9 bis +14,7) über dem gemessenen Wert, zweiter +7,5 s, dritter +5,1 s (das Lernen mit Gewicht 0,5 holt es nach, aber nicht vor dem ersten Stopp, der am häufigsten entscheidet).
+
+### 14.3 Gemessen: ganze Rennen vorher/nachher (Wertetausch allein)
+
+Dasselbe Rennen (Saat, Wetter `stable_clear`) mit den alten Werten (24 bis 30 s, per Ersatz im Probe) und mit den neuen. Gemessen wird: wie viele Plätze der Fahrer nach dem Merge hielt (20 s danach) gegen die Plätze, die die Strategie beim Stopp (`expected_loss` aus `rejoin.estimate`) vorhergesagt hatte.
+
+| Rennen (5 Strecken × 2 Saaten × 9 und 11 Runden = 20) | vorher (24–30 s) | nachher (14–15 s) |
+|---|---|---|
+| Stopps | 162 | 178 |
+| mittlerer Fehler (vorhergesagt minus beobachtet, Plätze) | +0,18 | +0,07 |
+| mittlerer Betrag des Fehlers | 0,49 | **0,34** |
+| Stopps mit Fehler ≥ 3 Plätze | 25 | **19** |
+| Median der Zielzeit je Rennen (nachher minus vorher) | | **−0,8 s** im Mittel (9 schneller, 5 langsamer, 6 gleich) |
+| Stoppgründe bei 9 / 11 Runden | TYRES 26 / 48, UNDERCUT 25 / 28, COVER 6 / 12, DAMAGE 5 / 12 | TYRES 38 / 49, UNDERCUT 24 / 26, COVER 8 / 17, DAMAGE 6 / 10 |
+| Streuung der Stopprunden (Standardabweichung, Rennen mit ≥ 3 Stopps) | 0,78 / 0,89 | 0,79 / 0,99 |
+| verschiedene Stopprunden je Rennen | 3,5 / 3,3 | 3,4 / 3,1 |
+
+Kurze Rennen (5 und 7 Runden, 10 + 10 Rennen mit alten und neuen Werten): 5 Runden 0 → 4 Stopps (in 3 von 10 Rennen; 2 `DAMAGE`, 2 `TYRES`); 7 Runden 20 → 28 Stopps (`TYRES` 8 → 18, `UNDERCUT` 7 → 6, `DAMAGE` 4 → 4, `COVER` 1 → 0). Zielzeit im Mittel −0,8 s (5 schneller, 2 langsamer, 13 gleich). Das ist die gewollte Folge eines billigeren, richtig gerechneten Stopps; er ist aber **eine Änderung der Stopphäufigkeit in 7-Runden-Rennen** und steht deshalb als Entscheidung in O-73 (Rücknahme: die sechs Zahlen in `pitstop.json`).
+
+### 14.4 Konstruierte Startlagen (Gate `tests/pit_tactics.lua`, 48 Assertions)
+
+* **Früh stoppen lohnt** (abgenutzter Satz 0,20, Runde 3 von 9): Stopp, Grund `TYRES`, Vorteil über dem Margin. **Lang fahren lohnt** (brauchbarer Satz 0,45, Runde 7 von 9): bleibt draußen. Die Schwelle, ab der ein Stopp sich lohnt, liegt bei 11 Runden früh (Runde 2) höher als spät (Runde 8): ein Satz, der früh noch gewechselt würde, trägt spät bis zur Flagge.
+* **Freier gegen besetzter Ausgang** als eigener Faktor: derselbe Stopp des Führenden mit dichtem Feld (Fahrer um den Wiedereinfädelpunkt) gegen gestrecktes Feld: der gesamte Kostenunterschied ist genau `Anzahl · traffic_cost`, das Bleiben draußen ist in beiden gleich (der Verkehr wird einmal gezählt, am Stopp).
+* **Undercut:** ein abgenutzter Rivale direkt vor dem Fahrer (< `undercut_gap`) erhöht den Vorteil des Stopps gegenüber einem frischen Rivalen; ein gleich abgenutzter Rivale außerhalb von `undercut_gap` ändert nichts (Differenz 0).
+* **Overcut:** steht der Rivale davor schon in der Bucht, sinkt der Vorteil des Stopps (der Fahrer behält die Position, wenn er draußen bleibt). Das wirkt über die Lückentabelle (`rejoin.gaps`: ein Fahrer in der Gasse schuldet noch seinen Anteil des Stopps), nicht über den Overcut-Zweig (O-72).
+* **Wettersprung während des Stints:** die Straße unter dem trockenen Satz wird nass: Bleiben wird teurer, der Stopp wertvoller.
+* **Kein Zeitgewinn durch den Zustandswechsel:** die Restschuld des Fahrers in der Gasse (`owed`) fällt von allem (Anfahrt/Warten) über den Service zu Release, Exit, Merge bis 0 und liegt immer zwischen 0 und 1; ein Stopp kostet immer Zeit.
+* **Protokoll:** der Datensatz eines Stopps der KI enthält Grund, Vorteil, Margin, Kosten des Bleibens und des Stopps sowie den geglaubten Verlust (`plan_*`); der Datensatz eines Menschen enthält keinen Plan.
+
+### 14.5 Befunde und Behebung
+
+* **S5-18-1 (veraltete Zeitgröße).** Der Strecken-Verlust in `tactics.pit_loss` (24 bis 30 s) war aus der Zeit vor der Gasse von S5-15/S5-16 geschätzt; gemessen sind 12,8 bis 16,0 s. Bis zum zweiten Stopp lag der Glaube 10 bis 15 s zu hoch; Stopps wurden zu spät oder gar nicht erwogen, und die vorhergesagte Platzfolge war schlechter (14.3). *Behebung:* `tactics.pit_loss` und `pit_loss_default` auf die gemessenen Werte (14.2), in `pitstop.json` und der erzeugten `pitstop.lua`. Die Lernregel bleibt unverändert.
+* **S5-18-2 (nicht begründbare Entscheidung).** Das Stopp-Protokoll (`session.pit_log`) hatte nur den Grund (`reason`), nicht die Zahlen der Entscheidung (sie standen nur in `ai.plan`, überschrieben beim nächsten Takt). *Behebung:* `manager.open_log` übernimmt die Skalare des letzten Plans der KI (`plan_advantage`, `plan_margin`, `plan_stay`, `plan_cost`, `plan_loss`); kein zweites Protokoll.
+* **Geprüft und nicht geändert:**
+  * **Overcut-Zweig tot (O-72).** `rejoin.neighbours` liefert nur Fahrer auf der Straße; der Zweig prüft, ob dieser Nachbar in der Gasse ist, und kann nie zutreffen. Die Wirkung, die er beschreibt, ist in der Lückentabelle schon enthalten (14.4); ihn zu beleben würde dieselbe Zeit zweimal zählen. Nicht angefasst, zur Entscheidung gemeldet.
+  * **Straße für die Sortenwahl.** `strategy.compound` liest die Straße des Rennens, die Kosten die Straße unter dem Kart. Gemessen (`pit_tactics_probe.lua road`, 10 Rennläufe: Regenfront, Sturm, wechselhaft auf drei Strecken, Schneefront auf Frostfire; alle zwei Sekunden jede KI): die Wahl unterscheidet sich in 44 von 34 018 Proben (0,13 %; je Lauf 0 bis 0,5 %, nur in den drei Regenfronten), größter Nässeunterschied zwischen Rennstraße und Kartstraße 0,18. Kein Befund; der Lauf Frostfire wechselhaft ergab keine Zeile (Szenario dort nicht lauffähig), also 10 statt 11 Läufe.
+  * **Nicht belebte Daten.** `overcut_out_lap`, `undercut_window`, `undercut_min_gain`, `rejoin_min_gain` stehen in `pitstop.json` und werden vom Code nicht gelesen (O-72).
+
+### 14.6 Was nicht geändert wurde, Grenzen
+
+* **Nicht berührt:** die allgemeine KI (Verkehr, Duelle, Grudges, Rivalitäten), `forecast`, die Stoppregeln, Zeiten, Pace, Tempo-Boni, `game.project`. Kein neues Verkehrsprogramm, keine Zeitgutschrift, kein Tempo für Gegner.
+* **Messgrenzen:** Pit-Läufe ohne Engine (analytischer Boden); die Einzelstopps der Verlustmessung sind ohne Warteschlange (Wartezeit 0 s), der Wert für die Gasse bei Andrang bleibt der von S5-15/S5-16 (Warteschlange `queue_cost`, nicht neu vermessen). Die Streckenwerte sind Mittelwerte aus zwei Saaten auf vier Strecken und einer auf Cathedral/Frostfire; Wetterläufe der A/B-Matrix sind alle `stable_clear` (die Wetterwirkung auf die Entscheidung prüft das Gate konstruiert, nicht in ganzen Rennen: NOT MEASURED in ganzen Regenrennen mit dem neuen Wert).
+* **Folge in 7-Runden-Rennen:** mehr verschleißbedingte Stopps (14.3), Entscheidung O-73; nicht Gemessenes O-74.
+
+### 14.7 Repros
+
+```text
+python3 tools/validation/run_lua.py tests/pit_tactics.lua                                                    # das Gate, rund 1 s
+python3 tools/validation/run_lua.py tools/validation/pit_tactics_probe.lua loss iron_chorus 731 7             # PT LOSS, rund 2 min
+python3 tools/validation/run_lua.py tools/validation/pit_tactics_probe.lua race iron_chorus 731 11 stable_clear [Verlust]   # PT STOP / RACE SUMMARY, rund 10 min
+python3 tools/validation/run_lua.py tools/validation/pit_tactics_probe.lua road machine_reign 731 7 rain_front   # PT ROAD, rund 5 min
+```
