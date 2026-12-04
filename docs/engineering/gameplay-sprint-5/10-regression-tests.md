@@ -213,3 +213,24 @@ python3 tools/validation/run_lua.py tools/validation/track_elements_probe.lua ce
 ```
 
 Erwartet: `fairness_compare.py` meldet `Verletzungen: … 0` in jeder Kategorie und `ungeklärt 0` bei den Flugabweichungen; die Fingerabdrücke der klaren Frostfire-Rennen sind 731 `2e835ab1`, 741 `eaf1fa4c`; ein Rennen dauert 11 bis 13 Minuten (CPU, `nice -n 5`), acht bis zwölf lassen sich parallel fahren. Fallen der Werkzeuge: kein `pkill -f` und kein `pgrep -f` mit dem eigenen Muster (beendet die eigene Shell); `sleep` ist in dieser Umgebung gesperrt; `xargs -L 1` hängt bei Leerzeichen am Zeilenende die nächste Zeile an.
+
+## 11. S5-27: die Schwierigkeitsmatrix (Messwerkzeug, kein Gate)
+
+| Test | Was er festhält |
+|---|---|
+| DM-T1 | `tests/test_difficulty_matrix_report.py` (5 Fälle, Python): Zellenzahlen (Median, Abstand 1.–2., 1.–12.), nicht gelaufene Zellen sind `NOT TESTED` und nie gefüllt, Varianten (Regen/Schnee, gedrehter Slot, `pack0`) stehen nicht in der Matrix, Blöcke gleichen Namens bleiben getrennt, Integritätsmeldung bei falscher Rundenzahl und fehlendem Fahrer |
+| DM-T2 | `tools/validation/difficulty_matrix_probe.lua` ist kein Gate: ein Rennen dauert 1 bis 15 Minuten (CPU); die 130 Rennen stehen in `baseline/S5-27-matrix-raw.txt`; die 25 Matrixzeilen DM-01..DM-25 stehen in `05-difficulty-balance.md` |
+| DM-T3 | Abdeckung der Matrix: fünf Strecken × fünf Profile × drei Saaten (75 Rennen), alle Zellen belegt; **nicht** abgedeckt: Mensch/Gamepad, Engine, Pack0 für Warm-Up bis Encore, Wetter außer Headliner |
+
+Befehle:
+
+```text
+python3 tools/validation/run_lua.py tools/validation/difficulty_matrix_probe.lua race headliner iron_chorus 731 11 -             # ein Rennen, letzte Zeile DM DIGEST
+python3 tools/validation/run_lua.py tools/validation/difficulty_matrix_probe.lua race headliner iron_chorus 731 11 - rhythm_kaur   # gedrehter Slot
+python3 tools/validation/run_lua.py tools/validation/difficulty_matrix_probe.lua race headliner cathedral_of_ash 731 21 rain_front  # Regen
+python3 tools/validation/run_lua.py tools/validation/difficulty_matrix_probe.lua race legendary_set iron_chorus 731 11 - - pack0     # Messung ohne Pack-Pace (O-02)
+python3 tools/validation/difficulty_matrix_report.py docs/engineering/gameplay-sprint-5/baseline/S5-27-matrix-raw.txt
+python3 -m unittest tests.test_difficulty_matrix_report
+```
+
+Erwartet: der Bericht endet mit `Verletzungen: 0`; `DM DIGEST warm_up iron_chorus 731 11 -` ist `dcee26dd`.

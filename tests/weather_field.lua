@@ -14,7 +14,7 @@ function M.run(o)
     local track=o.track
     if o.weather and o.laps then o.weather.laps=o.laps end        -- the timeline is generated for the race that is actually played
     local session=runtime.new(o.world,track,o.env or harness.environment(track),{difficulty=o.difficulty or "headliner",seed=o.seed or 731,
-        telemetry=o.telemetry~=false,weather=o.weather})
+        telemetry=o.telemetry~=false,weather=o.weather,humans=o.humans})
     if o.laps then session.track.laps=o.laps end       -- bounded tuning run, never a production race format
     local race=session.race
     local n=#session.karts
