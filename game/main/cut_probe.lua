@@ -149,7 +149,10 @@ function M.check(p,session,dt)
     if p.done then return end
     local k=session.karts[1]
     p.time=p.time+dt; p.tick=p.tick+1
-    if p.o.pad and p.tick%4==0 then print(string.format("CUT_PAD x=%.3f z=%.3f yaw=%.4f speed=%.2f t=%.2f rec=%d",k.x,k.z,k.yaw,k.speed,p.time,p.result and p.result.recovery or p.recovery or 0)) end
+    if p.o.pad and p.tick%4==0 then
+        local cam=go.get_position("/camera")            -- S5-24 (O-101): where the chase camera really stands (appended last, the readers match the leading fields)
+        print(string.format("CUT_PAD x=%.3f z=%.3f yaw=%.4f speed=%.2f t=%.2f rec=%d cam=%.2f,%.2f,%.2f ky=%.2f",k.x,k.z,k.yaw,k.speed,p.time,p.result and p.result.recovery or p.recovery or 0,cam.x,cam.y,cam.z,k.y))
+    end
     if p.line then
         local d=session.race.drivers[1]
         if d.passed~=p.last then p.credited[#p.credited+1]=d.last_gate; p.last=d.passed end

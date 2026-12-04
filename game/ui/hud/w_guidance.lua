@@ -23,7 +23,7 @@ function M.build(scene,g)
     w.dist=ui.text(scene,g,34,ARROW_Y,{scale=.82,shadow=true})
     w.plate=ui.shape(scene,g,"soft",0,HOLD_Y,PLATE_MIN_W,PLATE_H,{pivot=gui.PIVOT_CENTER})     -- built before the text, so it sits behind it
     ui.tint(w.plate,tokens.scrim,PLATE_ALPHA)
-    w.hold=ui.text(scene,g,0,HOLD_Y,{scale=1,maxw=340,shadow=true,pivot=gui.PIVOT_CENTER})
+    w.hold=ui.text(scene,g,0,HOLD_Y,{scale=1,maxw=400,shadow=true,pivot=gui.PIVOT_CENTER})
     ui.tint(w.hold,HOLD_COLOR)
     return w
 end
