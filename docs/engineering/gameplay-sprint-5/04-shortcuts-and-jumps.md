@@ -200,7 +200,7 @@ Gemeinsamer Rahmen (S5-21 bis S5-25 je Strecke; Feld, Fahrer, Seeds festhalten):
 | **S5-23** (ERLEDIGT 2026-12-03, Abschnitt 12) | `cathedral_of_ash` | `cloister_cut`, `broken_gallery`, `gap`, `bell`, `gallery_kicker` | `cut_probe` 17/17, Gewinn 1,78 s; Census: Gallery im Regen 8 Stürze | Rampenpaare `gap` und `bell` in der Engine; Gallery bei Regen (F-3); Cloister mit Verkehr; Namensregel O-01 |
 | **S5-24** (ERLEDIGT 2026-12-04, Abschnitt 13) | `machine_reign` | `broken_bridge`, `furnace_cut`, `maintenance_cut`, `hammer`, `bridge_kicker` | `cut_probe` 17/17, Gewinn 1,77 s; Furnace: zwei Dampfdüsen (stehen auf der Straße, nicht im Korridor, S5-24); **F-1** (O-78, in S5-24 behoben) | **O-78 umsetzen** (Vertrag in `11-open-issues.md` §4s.1: eine Bedingung in `special.think`, Rennen der vier anderen Strecken Bit für Bit gleich, Tunnelquote vorher/nachher); `hammer` in der Engine; Dampfdüsen im Verkehr; Tunnel mit Pilot und mit KI |
 | **S5-25** (ERLEDIGT 2026-12-04, Abschnitt 14) | `frostfire_run` | `high_road`, `hellfire_leap`, `glacier_cut`, `valhalla`, `leap_kicker` | `cut_probe` 17/17 (21 Szenarien je Route inkl. neuer Fenster 19–24 m/s), Gewinn Pad 2,60 / 4,18 / 2,05 s, Fall 7,2–11,4 s; Census Leap im Schnee 7,6 % Stürze | **keine Spieländerung** (bereits erfüllt); `valhalla` in der Engine; Leap bei Schnee; Fallen; Pin der freien Gasse; **O-103 bis O-105** |
-| **S5-26** | alle | alle 11 Abkürzungen, 16 Rampen | Register, Census, Engine (dieses Dokument) | Vergleichstabelle, Erfolgsquote über mehrere Seeds, Sichtbarkeit der Sprünge (keine unsichtbare Korrektur, keine Partikel-Verdeckung, vgl. `tests/vfx_jumps.lua`), Diff der geschützten KI-Dateien |
+| **S5-26** (ERLEDIGT 2026-12-04, Abschnitt 15) | alle | alle 11 Abkürzungen, 16 Rampen | Register, Census, Engine (dieses Dokument) | Vergleichstabelle, Erfolgsquote über mehrere Seeds, Sichtbarkeit der Sprünge (keine unsichtbare Korrektur, keine Partikel-Verdeckung, vgl. `tests/vfx_jumps.lua`), Diff der geschützten KI-Dateien: **erledigt**, Befunde S26-1 bis S26-8, O-107 bis O-112 |
 
 ## 8. Reproduktion
 
@@ -816,3 +816,156 @@ Nicht gefunden: ein falsches Race-Gate, ein Landeteleport, eine Rampe ohne errei
 ### 14.9 Nicht geprüft (NOT TESTED)
 
 Ein Mensch (Hand, Lenkrad, echtes Gamepad); ein Mensch mit der KI im Verkehr auf den Routen (die Engine-Läufe parken die anderen Karts, „dichter Verkehr“ für die Hellfire Leap nur über die zwölf-Fahrer-Rennen ohne Engine belegt: Nutzung 58 bis 81 %, Stürze 2,2 % trocken, 7,6 % im Schnee); Reifenwahl und Verschleiß in der Engine (die Engine-Läufe wählen keinen Reifen); Wetter außer erzwungenem Schnee (`heavy_snow`); eine schräge Landung der Hellfire Leap von Hand (nur `lat`/`dog` vor dem Absprung); Pad-Folge Valhalla → Glacier Cut; die Spuren zwischen den gemessenen an den Fallen; der Wiedereinstieg des Menschen nach `failed:wall` an der Glacier Cut mit echtem Gamepad.
+
+## 15. S5-26: Fairnessvergleich und KI-Routenregression (alle fünf Strecken)
+
+Stand 2026-12-04, Start-Commit `a5b54f53`, Branch `0.2.0-alpha.1`. **Kein Spieleingriff** (`game/` und `game.project` unverändert, alle 52 geschützten Hashes OK). Zahlen aus echten Rennen (zwölf Fahrer, echte KI, Headliner = 7 Runden), echten Strecken und den Engine-Läufen aus S5-21 bis S5-25; wo etwas fehlt, steht `-`, `NOT MEASURED` oder `NOT TESTED`. Rohdaten: `baseline/S5-26-*.txt`, Auswertung `baseline/S5-26-fairness-report.txt` (erzeugt von `tools/validation/fairness_compare.py`).
+
+### 15.1 Bestand, Werkzeuge, Methode
+
+- **Rennen (Census, analytischer Boden des Lap-Harness, ohne Engine):** 55 Hauptrennen = 20 trocken (fünf Strecken × Rennsaat 731/741/751/761, Wettersaat 11), 20 nass (Regen `rain_front`, Wettersaat 21, auf vier Strecken; Schnee `snow_front`, Wettersaat 41, auf der Frostfire Run; je vier Rennsaaten), 10 mit verschlissenen Reifen trocken (Saat 731/741), 5 verschlissen und nass (Saat 731). Dazu 8 Rennen der Verschleißstaffel (Frostfire Run, Zustand 0,50 / 0,40 / 0,30 / 0,20, Saat 731/741). **63 Rennen, alle beendet, 756 Fahrerplätze mit voller Rundenzahl.** Zusatzläufe derselben Rennen: 16 mit ENTRY-Zeilen, 22 mit Ursachenzuordnung der Flugabweichungen; **alle 38 sind bitgleich zum Hauptlauf** (`DIGEST`), die Beobachtung greift also nicht in das Rennen ein; dieselben Rennen der Frostfire Run wie in S5-25 geben dieselben Fingerabdrücke (731 trocken `2e835ab1`, 741 `eaf1fa4c`, 731 Schnee `6d7aeb21`).
+- **Engine:** die Läufe aus S5-21 bis S5-25 (`baseline/S5-2[1-5]-*routes*.txt`; Defold 1.14.1 Debug, Xvfb, virtuelles Gamepad, Pilot 22 m/s). In S5-26 wurde **kein** neuer Engine-Lauf gemacht: seit S5-20 hat sich am Spiel nur geändert, was die Pakete S5-21 bis S5-25 dokumentieren (O-78 in `ai/special.lua`, Hindernis- und Portalkorrekturen); `tools/validation/ramp_probe.py` und die Strecken der Engine-Läufe sind unberührt.
+- **Werkzeuge (nur Messung, kein Spielcode):** `tools/validation/track_elements_probe.lua census` um fünf Beobachtungsblöcke erweitert (`ORDER`, `ORDER_STEP`, `ORDER_PLACES`, `FLIGHT`/`FLIGHT_RAMP`, `ENTRY`) und eine Option `wear` (Testvoraussetzung: **an den Risikostellen** wird der Reifenzustand auf `min(echt, Wert)` gehalten, 150 m vor dem Mundloch bis 60 m hinter der Ausfahrt bzw. 150 m vor bis 120 m hinter der Rampenstelle, danach kommt der echte Wert zurück; Rest des Rennens mit eigenem Verschleiß und eigener Boxenlogik); neu `tools/validation/fairness_compare.py` (liest nur Rohdateien) und `tests/test_fairness_compare.py` (5 Tests).
+- **Größen:** Erfolgsquote = abgeschlossen / (abgeschlossen + gescheitert) mit Wilson-Intervall 95 %; Gewinn = Sektor Straße − Sektor abgeschlossen (n-gewichtet über alle Seeds, im selben Zustand); Verlust = Sektor gescheitert − Sektor Straße; Break-even `p* = L / (G + L)`: die Route zahlt sich aus, wenn die Erfolgsquote darüber liegt. **Es gibt keine Soll-Sekunden:** verglichen wird, was die Route bringt, mit dem, was ein Fehler kostet, und mit der Quote, die die Fahrer wirklich erreichen.
+- **Grenzen:** ein Rennen ist deterministisch zu Rennsaat und Wettersaat; die Streuung zwischen den Saaten (4 trocken, 4 nass) ist die belegbare Streuung, mehr nicht. Der Boden ist der analytische (Wände sind Klemmen des Lap-Harness, nicht Bullet); ein Mensch fährt nicht mit; die Fahrer sind die zwölf des Laufzeitmoduls, Reifen und Boxenstopps wählen sie selbst (S5-17 bis S5-19).
+
+### 15.2 Soll gegen Ist: zehn Abkürzungen, zehn Sprünge, mit Status
+
+| Strecke | Abkürzung A | Abkürzung B | Sprung A | Sprung B | Zusatz |
+|---|---|---|---|---|---|
+| `iron_chorus` | `amp_cut` **gemessen** (S5-21, S5-26) | `backstage_cut` **gemessen** | `speaker` (Paar) **gemessen** | **FEHLT** (O-81: nicht in Sprint 5) | – |
+| `razorline_riot` | `catwalk_cut` **gemessen** (S5-22, S5-26) | **FEHLT** (O-81) | `kicker` (Paar) **gemessen** | `cut_kicker` (Routensprung) **gemessen** | – |
+| `cathedral_of_ash` | `cloister_cut` **gemessen** (S5-23, S5-26) | `broken_gallery` **gemessen** | `gap` **gemessen** | `bell` **gemessen** | `gallery_kicker` (Routensprung) **gemessen** |
+| `machine_reign` | `broken_bridge` **gemessen** (S5-24, S5-26) | `furnace_cut` **gemessen** | `hammer` **gemessen** | `bridge_kicker` (Routensprung) **gemessen** | `maintenance_cut` **gemessen** |
+| `frostfire_run` | `high_road` **gemessen** (S5-25, S5-26) | `hellfire_leap` **gemessen** | `valhalla` **gemessen** | `leap_kicker` (Routensprung) **gemessen** | `glacier_cut` **gemessen** |
+
+**9 von 10 Abkürzungs- und 9 von 10 Sprungplätzen belegt und gemessen, zwei fehlen** (O-81, Entscheidung: nicht bauen, Übergabe in 15.11); **11 von 11 Routen und 16 von 16 Rampen** laufen in jedem der 63 Rennen mit (Zählung der Einfahrten und Abflüge in `baseline/S5-26-fairness-report.txt`).
+
+### 15.3 Vergleichstabelle der Abkürzungen (Rennen mit der echten KI, alle Saaten, Engine daneben)
+
+Zelle = Gewinn in Sekunden / Erfolgsquote (Stürze von Einfahrten). *trocken* 4 Rennen, *nass* 4 Rennen (Regen, auf der Frostfire Run Schnee), *verschlissen* 2 Rennen mit Reifenzustand 0,15 an den Risikostellen. Spalten *Engine*: sauberer Pad-Lauf mit 22 m/s gegen die Straße (S5-21 bis S5-25), Verlust der gescheiterten Szenarien gegen die Straße bei 22 m/s (Sturz auf der Basis, Mindesttempo-Unterschreitung; Zeit bis zum nächsten Pflicht-Gate), Break-even daraus.
+
+| Strecke / Route | trocken | nass | verschlissen 0,15 | Engine Gewinn | Engine Verlust (Fehler) | Break-even |
+|---|---|---|---|---|---|---|
+| `iron_chorus` / `amp_cut` | +1,61 s / 100,0 % (0 von 238) | +1,82 s / 100,0 % (0 von 233) | +2,47 s / 100,0 % (0 von 120) | +1,95 | keiner | – |
+| `iron_chorus` / `backstage_cut` | +2,06 s / 100,0 % (0 von 241) | +2,13 s / 96,3 % (9 von 245) | +3,15 s / 100,0 % (0 von 133) | +3,00 | keiner | – |
+| `razorline_riot` / `catwalk_cut` | +1,40 s / 100,0 % (0 von 233) | +1,72 s / 100,0 % (0 von 220) | +1,55 s / 100,0 % (0 von 127) | +1,75 | +5,37 .. +9,37 | 75 .. 84 % |
+| `cathedral_of_ash` / `cloister_cut` | +1,02 s / 100,0 % (0 von 255) | +1,05 s / 100,0 % (0 von 259) | +1,85 s / 100,0 % (0 von 134) | +1,69 | keiner | – |
+| `cathedral_of_ash` / `broken_gallery` | +2,19 s / 100,0 % (0 von 235) | +2,43 s / **87,7 %** (29 von 235) | +3,08 s / 98,4 % (2 von 127) | +3,00 | +2,00 .. +7,26 | 40 .. 71 % |
+| `machine_reign` / `broken_bridge` | +2,00 s / 100,0 % (0 von 213) | +2,45 s / 99,5 % (1 von 196) | +2,76 s / 100,0 % (0 von 74) | +3,02 | +2,13 .. +7,17 | 41 .. 70 % |
+| `machine_reign` / `furnace_cut` | +0,81 s / 100,0 % (0 von 248) | +0,91 s / 100,0 % (0 von 263) | +1,88 s / 100,0 % (0 von 112) | +1,76 | +6,47 | 79 % |
+| `machine_reign` / `maintenance_cut` | +1,56 s / 100,0 % (0 von 277) | +1,70 s / 100,0 % (0 von 282) | +1,57 s / 100,0 % (0 von 125) | +1,40 | keiner | – |
+| `frostfire_run` / `high_road` | −0,15 s / 100,0 % (0 von 279) | −0,19 s / 99,7 % (1 von 287) | +1,42 s / 100,0 % (0 von 143) | +2,60 | keiner | – |
+| `frostfire_run` / `hellfire_leap` | +3,32 s / 96,5 % (9 von 257) | +5,14 s / **90,7 %** (21 von 227) | +5,96 s / **1,9 %** (51 von 52) | +4,18 | +6,87 .. +21,12 | 62 .. 83 % |
+| `frostfire_run` / `glacier_cut` | +0,41 s / 100,0 % (0 von 269) | +0,63 s / 100,0 % (0 von 280) | +1,58 s / 100,0 % (0 von 127) | +2,05 | −1,71 (Wandfall schneller als die Straße) | 0 % |
+
+Die vollständige Tabelle (je Bedingung Durchfahrten, Einfahrten, Sektorzeiten Straße / abgeschlossen / gescheitert, Wilson-Intervall, Gewinn je Saat) steht in `baseline/S5-26-fairness-report.txt`. **Unabhängig vom Einzellauf:** das Vorzeichen des Gewinns gilt in jeder der vier trockenen und jeder der vier nassen Saaten für zehn der elf Routen; die Ausnahme ist die High Road (−0,19 bis −0,05 s trocken, in 0 von 4 Saaten positiv; nass 1 von 4), wie schon in S5-20 und S5-25 (O-79, O-103: beibehalten). Spanne des Gewinns je Saat trocken: amp +1,48..+1,72, backstage +2,01..+2,14, catwalk +1,37..+1,43, cloister +0,80..+1,23, gallery +1,98..+2,43, bridge +1,98..+2,02, furnace +0,79..+0,88, maintenance +1,53..+1,58, glacier +0,38..+0,45, hellfire +3,00..+3,52 s.
+
+### 15.4 Erfolgszeit, Fehlerzeit, Risiko ohne Soll-Sekunden
+
+- **Größte Belohnung** ist die Hellfire Leap (+3,32 s trocken je Einfahrt, +5,14 s im Schnee gegen die langsamere Straße), danach Broken Gallery und Backstage Cut (+2,1 bis +2,4 s); die kleinsten sind Glacier Cut (+0,41 s) und Furnace Cut (+0,81 s). **Kein Gewinn über +3,5 s je Durchfahrt, in keiner Saat und keinem Zustand außer dem Schnee-Straßenvergleich der Leap (+4,74 bis +5,42 s, weil die Straße im Schnee 1,9 s langsamer ist, die Brücke nicht).** Eine Route kann je Runde einmal gefahren werden (`state.done`, `routes.lua`).
+- **Fehlerzeit (Census):** Hellfire Leap Sturz 18,96 s gegen Straße 10,58 s (+8,37 s), im Schnee +7,58 s; Broken Gallery im Regen +1,95 s; Backstage Cut im Regen −1,04 s (die Wandstrafe kostet weniger als die nasse Straße), Broken Bridge im Regen +2,23 s (ein Fall), High Road im Schnee +0,70 s (ein Fall). In allen anderen Zuständen gab es keinen Fehlerfall.
+- **Break-even gegen die echte Quote (Census):** Hellfire Leap trocken `p* = 71,6 %`, Quote 96,5 % (Intervall 93,5 .. 98,1 %) → zahlt sich aus; Schnee `p* = 59,6 %`, Quote 90,7 % (86,3 .. 93,9 %) → zahlt sich aus; Broken Gallery im Regen `p* = 44,5 %`, Quote 87,7 % (82,8 .. 91,3 %) → zahlt sich aus. **Verschlissen (0,15): Hellfire Leap `p* = 66,5 %`, Quote 1,9 % (0,3 .. 10,1 %) → zahlt sich nicht aus, erwarteter Wert rund −6,4 s je Einfahrt.** Die Entscheidung Risiko gegen Belohnung bleibt damit eine Entscheidung, aber nur an **zwei Stellen** (Hellfire Leap, Broken Gallery nass); an acht der elf Routen hat die KI trocken **keinen einzigen Fehlerfall** in 1 991 bis 2 700 Einfahrten (Abschnitt 15.11, S26-6: Entwurfsfrage für Sprint 6, bereits in O-92, O-97, O-103, O-104 entschieden).
+- **Engine (Pilot, Pad 22 m/s):** Break-even-Bereiche 75 bis 84 % (Catwalk Cut), 40 bis 71 % (Broken Gallery), 41 bis 70 % (Broken Bridge), 79 % (Furnace Cut), 62 bis 83 % (Hellfire Leap): die Fehlerszenarien sind absichtliche Stürze (Tempo 10 bis 15 m/s, Versatz, Winkel), ihre Kosten gehen in `L` ein; Zahlen und Szenarien: `baseline/S5-26-fairness-report.txt`, Abschnitt Engine. Corridore ohne Fehlerszenario (amp, backstage, cloister, maintenance, high_road) haben **keinen** Verlust (nur Wandstrafe): `-`.
+
+### 15.5 Rampen (16 von 16, trocken, nass, verschlissen)
+
+Wahl und Landung der KI (Summen der trockenen Rennen; vollständig mit nass und verschlissen im Bericht): `speaker` 275 normal / 60 Risiko (18 %), Risiko perfekt 44 (73 %), ohne Streifen 16; `kicker` 275 / 57 (17 %), perfekt 56; `gap` 271 / 65 (19 %), perfekt 54, ohne Streifen 11; `bell` 259 / 57 (18 %), perfekt 54; `hammer` 268 / 68 (20 %), perfekt 63; `valhalla` 281 / 13 (4 %), perfekt 13. Die normalen Rampen landen in 99 bis 100 % sauber. **Eine Landung ohne Streifen kostet nur den Schub, keine Zeit und keinen Sturz** (`landings.lua` vergibt bei Treffer den Schub, sonst nichts): die Risikorampen zahlen weiter ±0,0 bis +0,1 s (O-84 a, O-91, O-99, O-105: beibehalten). Verschlissen (0,15) treffen die Risikorampen weniger: `hammer_risk` 0 von 34 perfekt (das Fenster verlangt 21 m/s, das Kart schafft mit dem Satz weniger), `speaker_risk` 15 von 35; die normalen Rampen bleiben sauber. Die Routensprünge (`cut_kicker`, `gallery_kicker`, `bridge_kicker`, `leap_kicker`) haben keinen eigenen Streifen; ihr Ergebnis ist das der Route (15.3).
+
+### 15.6 Regen, Schnee und hoher Verschleiß an den Risikopunkten
+
+1. **Nass allein ist kein Risiko, ein toter Satz Reifen ist es.** Die nassen Rennen zeigen Stürze an genau drei Stellen: Broken Gallery (29 von 235), Hellfire Leap (21 von 227, Schnee), Backstage Cut (9 von 245, Wandfall). Der Reifenzustand der Fahrer beim Einfahren (Läufe mit ENTRY-Zeilen, vier Saaten je Strecke und Wetter): **alle Gescheiterten fuhren mit fast leeren Sätzen**, die Abgeschlossenen im Mittel mit 0,56 bis 0,75.
+
+| Strecke / Route / Wetter | Ausgang | Einfahrten | Reifenzustand (Mittel / kleinster) | Tempo beim Einfahren (Mittel / kleinstes, m/s) |
+|---|---|---|---|---|
+| `hellfire_leap` trocken | abgeschlossen | 248 | 0,66 / 0,23 | 24,1 / 21,0 |
+| `hellfire_leap` trocken | `failed:deck` | 9 | **0,19** / 0,00 | **20,5** / 20,3 |
+| `hellfire_leap` Schnee | abgeschlossen | 206 | 0,75 / 0,21 | 24,1 / 21,5 |
+| `hellfire_leap` Schnee | `failed:deck` | 21 | **0,20** / 0,00 | **20,6** / 20,3 |
+| `broken_gallery` Regen | abgeschlossen | 206 | 0,63 / 0,08 | 22,9 / 18,3 |
+| `broken_gallery` Regen | `failed:deck` | 29 | **0,006** / 0,00 | 21,1 / 18,3 |
+| `backstage_cut` Regen | `failed:wall` | 9 | **0,02** / 0,00 | 18,7 / 17,3 |
+
+2. **Verschleißstaffel Hellfire Leap (Frostfire Run, trocken, Saat 731/741, Reifenzustand an den Risikostellen gehalten):**
+
+| Zustand | Einfahrten | abgeschlossen / gescheitert | Erfolgsquote (95 %) |
+|---|---|---|---|
+| 0,50 | 124 | 124 / 0 | 100 % (97,0 .. 100) |
+| 0,40 | 127 | 127 / 0 | 100 % (97,1 .. 100) |
+| 0,30 | 101 | 100 / 1 | 99,0 % (94,6 .. 99,8) |
+| **0,20** | 71 | **2 / 69** | **2,8 % (0,8 .. 9,7)** |
+| **0,15** | 52 | **1 / 51** | **1,9 % (0,3 .. 10,1)** |
+
+Die Brücke kippt zwischen 0,30 und 0,20: das Mindesttempo am Absprung ist 21 m/s (S5-25), der Satz bei Zustand 0,20 schafft höchstens `25 × (1 − 0,55 × 0,34) ≈ 20,3 m/s` (`pitstop.json`: `pace_speed` 0,55, `pace_loss_cap` 0,34; der Gripverlust erreicht die Kappe bei Zustand 0,15, bei 0,20 liegt er bei 0,30): die gemessenen Tempi der Gescheiterten (20,3 bis 20,6 m/s) sind genau diese Grenze. Das ist **dieselbe Schwelle, bei der der Assistent selbst `PIT RECOMMENDED` zeigt** (`assistant.recommend_condition` 0,30, `tyres_worn` 0,30).
+3. **Die KI wählt die Leap trotzdem** (Nutzung bei 0,20: 39 bis 45 % statt 76 %, Quote 3 %), weil `ai/special.lua` den Reifenzustand nicht kennt (kein Zugriff auf `tyres`); das trifft nur die KI selbst (Verlust +6,6 bis +8,4 s, kein Vorteil). Geschützt, nicht geändert: **O-108**.
+4. **Wert der Abkürzung steigt mit dem Verschleiß** (verschlissen 0,15 gegen trocken): Furnace Cut +0,81 → +1,88 s, Glacier Cut +0,41 → +1,58 s, High Road −0,15 → +1,42 s, Cloister Cut +1,02 → +1,85 s, Amp Cut +1,61 → +2,47 s; die Straße kostet mit abgefahrenen Reifen in den Kurven mehr, die Route ist gerader. Für alle zwölf gleich, kein Vorteil Einzelner: **O-109**.
+
+### 15.7 Sichtbarkeit der Sprünge: keine unsichtbare Korrektur, keine Verdeckung durch Partikel
+
+1. **Quelle:** der Flug ist reine Ballistik. `game/core/kart/controller.lua` setzt in der Luft nur `vy -= 9,81 × gravity_multiplier × dt`, `x/z` mit der Geschwindigkeit, `y` mit der neuen Fallgeschwindigkeit; eine Bodenhaftung (`ground_snap` 0,65 m) greift erst beim Aufsetzen, Lenkung in der Luft ist mit `air_steering` gedämpft (Eingabe, sichtbar). `landings.lua` hat keine Wirkung auf die Flugbahn: ein Treffer des Streifens gibt Schub und ein Ereignis, kein Versetzen. Außerhalb des Reglers schreibt nichts `vy`/`y` eines fliegenden Karts.
+2. **Messung:** in jedem Tick, in dem ein Kart zwei Ticks hintereinander fliegt, muss die Lage um genau `Geschwindigkeit × dt` weiterrücken. **631 697 Flug-Tick-Paare an 16 von 16 Rampen (8 672 Abflüge, 63 Rennen, zwölf Fahrer): keine Abweichung in der Höhe (`dy` 0,0000 m); 35 horizontale Abweichungen über 2 cm (größte 1,29 m), alle erklärt: 26 Kartkontakt (zwei fliegende Karts schieben sich auseinander, `race/contact.lua` rechnet das in der Luft wie am Boden), 9 Wandklemme des Harness; ungeklärt 0.** Die Prüfung ist nicht leer: eine Kopie der Probe, die jeden siebten Tick fliegende Karts um 0,3 m versetzt, findet 375 von 2 593 Paaren (größte Abweichung 0,3000 m; `baseline/S5-26-flight-mutation.txt`).
+3. **Partikel:** `tests/vfx_jumps.lua` (276 Prüfungen, PASS): der Flug erzeugt keinen Rauch und keinen Staub, der Absprung-Stoß ist auf `takeoff.hold` ≤ 0,25 s begrenzt und schwächer als der Aufsetz-Stoß, der Aufsetz-Stoß wächst mit der Fallgeschwindigkeit bis zur Kappe `landing.peak` ≤ 1, die Hüllkurve ist nach rund einer Sekunde weg, zwölf Landungen auf einmal erzeugen höchstens `max_active` Stöße (nur die nahen), und das Rennen ist mit und ohne die Stoß-Hörer **identisch** (Flugzeit, Aufschlag, Zeitpunkt). Der Stoß kommt erst **nach** dem Kontakt und kann die Anfahrt und die Luftphase nicht verdecken.
+4. **NOT TESTED:** ein Bild des Aufsetzmoments mit Stoß in der Engine bei 1280 × 720 / 1280 × 800 (S5-25 hat Absprung und Landestreifen als lesbar belegt, 08 §6, aber nicht den Stoß im Bild); wie viel der Stoß in der Kamera des Menschen verdeckt, ist damit gemessen nur als Hüllkurve, nicht als Bildanteil.
+
+### 15.8 Zwölfer-Feld: Gate-Reihenfolge, Plätze, Ein- und Ausstiegsereignisse
+
+Je Rennen in jedem Tick geprüft (ohne Eingriff): Gates der Fahrer **eines nach dem anderen in der Reihenfolge der Strecke** (`passed` wächst um genau 1, `last_gate` ist der Nachfolger), alle 0,5 s die Plätze (eine Permutation 1..12, Rang gegen Fortschritt, Fertige vor Unfertigen), am Ende Zielreihenfolge nach Zielzeit, volle Rundenzahl und `Runden × Gates` Überquerungen je Fahrer, die Routenereignisse (jedes `special_route_complete`/`failed` gehört zu einem `enter` derselben Route, kein zweites `enter` auf einer Route), Race-Gates auf einer Route.
+
+| Messgröße | Wert (63 Rennen) |
+|---|---|
+| Gate-Überquerungen | 119 868 |
+| Platz-Stichproben (je 0,5 s) | 84 824 |
+| Routeneinfahrten | 8 909 |
+| Verletzung der Gate-Reihenfolge / mehrere Gates in einem Tick | **0 / 0** |
+| Platzvergabe (doppelt, außerhalb 1..12) / Rang gegen Fortschritt | **0 / 0** |
+| Zielreihenfolge / Rundenzahl / Überquerungen je Fahrer | **0** |
+| Routenereignisse ohne Gegenstück / Route am Rennende offen | **0 / 0** |
+| Einfahrt bei einem anderen nächsten Gate als dem Entry-Gate | **0** |
+| Race-Gates, die auf einer Route überquert wurden | 0 |
+
+Eine Route vergibt keine Race-Gates; die Gutschrift der Gates folgt der Straße (Bestätigung zu 4. Punkt 5 in Abschnitt 4). **Keine Teleports** außer dem Wiedereinstieg (`recovery`), den jedes Kart gleich hat.
+
+### 15.9 Befund: der Fortschrittswert der Plätze springt an Routenübergängen
+
+Die Plätze entstehen aus `driver.progress = passed + (Entfernung − letztes Gate) / Abstand zum nächsten Gate` (`race/manager.lua` `rank`); auf einer aktiven Route ersetzt `routes.distance` die Straßenentfernung durch die **nächstliegende Stelle der Routenlinie, linear auf die Straßenstrecke Mundloch → Ausfahrt abgebildet**. Ergebnis: ein Sprung im Fortschrittswert an der Einfahrt (und bei der Leap an der Ausfahrt), gemessen in Metern pro Tick und je Route (ORDER_STEP, 63 Rennen):
+
+| Route | Einfahrt (Mittel, min..max) | davon sofort ein Platz besser | Ausfahrt |
+|---|---|---|---|
+| `high_road` | +5,7 m (5,0 .. 6,2), 1 345 Fälle | 3 % | – |
+| `catwalk_cut` | +13,8 m, 637 | 19 % | – |
+| `amp_cut` | +14,5 m, 650 | 9 % | – |
+| `broken_gallery` | +14,4 m, 659 | 7 % | −14,8 m (33) |
+| `broken_bridge` | +14,3 m, 512 | 16 % | – |
+| `cloister_cut` | +16,5 m, 715 | 12 % | – |
+| `maintenance_cut` | +17,9 m, 748 | 11 % | – |
+| `furnace_cut` | +18,5 m, 675 | 18 % | – |
+| `backstage_cut` | +21,4 m, 682 | 12 % | +16,5 m (9) |
+| `glacier_cut` | +32,3 m, 1 299 | 19 % | – |
+| `hellfire_leap` | **+67,9 m**, 987 | **40 %** | **+38,0 m** (177), 28 % sofort besser |
+
+Folgen: (a) **kein Zeitvorteil**: Zielzeit und Gutschrift laufen über Gate-Überquerungen, nicht über den Wert; (b) die **Platzanzeige** und alles, was `driver.position` liest, sehen den Routennehmer bei der Einfahrt um bis zu 68 m weiter vorn (die Leap gewinnt tatsächlich +3,3 s ≈ 76 m); lesende Stellen: HUD, `ai/driver.lua:105` (`lost_ground`), `ai/special.lua:163, 255` (Aufholdrang, Routenwahl), `environment/passes.lua` (Jubel der Tribüne bei einem „Überholen“, nur sichtbar); (c) auf der Route gewinnt ein Fahrer 2,2 bis 23 Plätze je 100 Fahrersekunden (Straße 2,7 bis 3,4), davon der Sprung bei der Einfahrt der sofortige Teil. **Zwei weitere Ursachen derselben Abbildung, beide ohne Routen:** feste Kurven (`cathedral_of_ash` Knoten 366: +20,4 bis +22,9 m, 73 Mal; `razorline_riot` Knoten 343 bis 346: +4,7 bis +13,6 m, 47 Mal; für alle Fahrer gleich, `baseline/S5-26-progress-step-debug.txt`) und der Rückholsprung nach einem Sturz der Leap (−173 m im Mittel, 161 von 183 Fällen; legitim, das Kart wird dorthin gesetzt). **Nicht geändert**: der Wert speist die geschützte KI und den Rennfluss; Vorschlag und Freigabefrage in **O-107**.
+
+### 15.10 Geschützte KI, Rivalitäten, `game.project`
+
+`sha256sum -c protected-paths.sha256`: **52 von 52 OK** (vor und nach den Messungen, `ai/special.lua` mit dem Hash von O-78); `git diff` gegen den Start-Commit auf `game/` und `game.project` leer, `game.project`-Hash `e2e0641a…` gleich. Die Messläufe sind bitgleich zu den Läufen ohne Beobachtung (38 von 38 `DIGEST` gleich, vier Fingerabdrücke aus S5-25 reproduziert): kein Eingriff in Rennlinie, Überholen, Verteidigung, Verkehr, Persönlichkeiten, Zweikämpfe, Grudges oder Rivalitäten. `./tools/validate --quick` rc 0 (265 s, 1417 Python-Tests, davon 5 neu; alle Lua-Module einschließlich der KI-Kalibrierung `ai_calibration`, `ai_race`, `rivalry`).
+
+### 15.11 Befunde S5-26 und Übergaben
+
+| ID | Befund | Beleg | Maßnahme |
+|---|---|---|---|
+| S26-1 | **Fortschrittswert springt an Routenübergängen** (+5,7 bis +67,9 m an der Einfahrt, die Leap +38,0 m an der Ausfahrt): Platzanzeige und `driver.position` weichen kurz von der Wirklichkeit ab, bei der Leap in 40 % der Einfahrten sofort ein Platz besser; kein Zeitvorteil | 15.9 | nicht geändert (geschützte Eingänge); Vorschlag und Freigabefrage **O-107** |
+| S26-2 | **Alle Stürze der nassen Rennen und der Leap trocken sind Stürze mit abgefahrenen Reifen** (Mittel 0,19 / 0,20 / 0,006 / 0,02, Tempo der Leap 20,3 bis 20,6 gegen 21 m/s nötig); die KI kennt den Reifenzustand bei der Routenwahl nicht | 15.6 | keine Änderung (geschützt); **O-108** |
+| S26-3 | **Die Hellfire Leap ist unter Reifenzustand 0,30 bis 0,20 nicht fahrbar** (Quote 2 bis 3 %), gleiche Schwelle wie `PIT RECOMMENDED` | 15.6 Tabelle | bereits erfüllt (erkennbares Risiko, Assistent warnt); Hinweisschild bleibt O-106 |
+| S26-4 | **Wert der Abkürzungen steigt mit dem Verschleiß** (bis +1,6 s mehr) | 15.6 Punkt 4 | beibehalten; **O-109** |
+| S26-5 | **Keine unzulässigen Zeitvorteile:** kein Gewinn über +3,5 s je Durchfahrt (Leap +3,32 s trocken), alle Gewinne in jeder Saat gleichen Vorzeichens (außer High Road), kein Landeteleport, kein Rubberband, keine Zeitkorrektur; Race-Gates nur nach der Route | 15.3, 15.7, 15.8 | bereits erfüllt, keine Änderung |
+| S26-6 | **Acht der elf Routen sind für die KI ohne Fehlerfall** (0 Stürze in 1 991 bis 2 700 trockenen Einfahrten, nur Wandstrafen); Risiko tragen nur Leap (96,5 %), Gallery nass (87,7 %), Backstage nass (96,3 %) | 15.3, 15.4 | Entwurfsfrage, in O-92, O-97, O-103, O-104 entschieden (beibehalten); Sprint-6-Übergabe **O-110** |
+| S26-7 | **Kein unsichtbar korrigierter Sprung:** Flug exakt ballistisch (631 697 Tick-Paare, 16 Rampen), 35 horizontale Abweichungen vollständig erklärt (26 Kartkontakt, 9 Wand), Mutation gefunden; Partikel nur nach dem Kontakt und gedeckelt (`vfx_jumps` 276) | 15.7 | bereits erfüllt; Kartkontakt in der Luft **O-111** (Beobachtung) |
+| S26-8 | **Rennintegrität im Zwölferfeld:** 63 Rennen, 0 Verletzungen (Gate-Reihenfolge, Plätze, Zielreihenfolge, Routenereignisse) | 15.8 | bereits erfüllt |
+
+Nicht gefunden: ein Rennen mit falscher Gate-Reihenfolge, doppelter Platzvergabe oder offener Route am Ende, ein unerklärter Versatz in der Luft, eine Route mit einem Gewinn über +3,5 s im Trockenen, eine Rampe ohne Landung.
+
+**Übergabe Sprint 6 (Track Engineering), baulich, nach Rang:** 1. die zwei fehlenden Plätze (Iron Chorus Sprung B, Razorline Riot Abkürzung B, O-81); 2. echtes Risiko in den acht fehlerfreien Routen (engerer Gang oder härtere Wandstrafe: Cloister O-92, Furnace O-97, Maintenance, Amp, Catwalk, High Road O-103, Glacier O-104; **O-110**); 3. Belohnung der Risikorampen (zeitneutral: O-84 a, O-91, O-99, O-105); 4. Hinweis auf das Mindesttempo der Leap (O-106) und Sichtbarkeit des Reifen-Zustands vor der Leap; 5. Hindernisse auf den Rampenspuren (Pendel O-95, Pressen O-100). Vollständig mit Begründung in `11-open-issues.md` §5a.
+
+### 15.12 Nicht geprüft (NOT TESTED)
+
+Ein Mensch (Hand, Lenkrad, echtes Gamepad) auf den Routen und Rampen mit abgefahrenen Reifen; Reifenwahl und Verschleiß in der Engine (der Verschleiß wurde im Rennen mit dem analytischen Boden gehalten, die Engine-Läufe der Pakete wählen keinen Reifen); Regen und Schnee in der Engine außer den Läufen der Pakete (`heavy_rain`, `heavy_snow`); ein Bild des Aufsetz-Stoßes im Spiel; die Fortschrittsabbildung (15.9) in der Engine (sie ist dieselbe Lua-Funktion); Rennen mit anderen Profilen als Headliner und Wetter außer klarem Himmel, Regenfront und Schneefront; eine Maschine mit anderer GPU (die Läufe sind CPU, keine Aussage zur Bildrate).

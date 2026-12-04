@@ -137,6 +137,21 @@ Gegen die echten, von der Laufzeit gebauten Strecken (kein Rennen, keine Engine)
 
 Mutationen, alle rot: Mundloch-Ausnahme entfernt; eine zusätzliche Abkürzung erwartet; eine dritte Sprungstelle erwartet; Routenlänge umgekehrt; Landetempo-Grenze verschärft.
 
+## 8a. S5-26: Fairnessvergleich und Regression (`tests/test_fairness_compare.py`, Census mit Beobachtung)
+
+Gegen die echten Strecken und die echte KI im Zwölferfeld (kein Spielcode geändert): vergleicht alle elf Abkürzungen und 16 Rampen unter denselben Bedingungen, belegt die Rennintegrität und prüft, dass kein Sprung unsichtbar korrigiert wird. Auswertung `04-shortcuts-and-jumps.md` §15, Rohdaten `baseline/S5-26-*.txt`.
+
+| Test | Was er festhält |
+|---|---|
+| FC-T1 | Gate-Reihenfolge je Fahrer (`passed` wächst um genau 1, Nachfolger des letzten Gates), höchstens ein Gate je Tick; Verletzungen müssen **0** sein |
+| FC-T2 | Platzvergabe alle 0,5 s: eine Permutation 1..12, Rang gegen Fortschritt, Fertige vor Unfertigen; Zielreihenfolge nach Zielzeit, volle Rundenzahl, `Runden × Gates` Überquerungen je Fahrer |
+| FC-T3 | Routenereignisse: jedes `complete`/`failed` gehört zu einem `enter` derselben Route, keine Route am Rennende offen, Einfahrt nur beim Entry-Gate |
+| FC-T4 | Flugbahn: jeder fliegende Kart rückt in zwei Ticks hintereinander um `Geschwindigkeit × dt` weiter; Abweichungen über 2 cm müssen einem Kartkontakt oder einer Wand zugeordnet sein (ungeklärt = 0); Mutation (Versatz 0,3 m) muss gefunden werden |
+| FC-T5 | Vergleich: Gewinn, Verlust, Erfolgsquote mit Wilson-Intervall und Break-even je Route und Bedingung (trocken, nass, verschlissen) aus den Rohdateien; `tests/test_fairness_compare.py` (5 Tests) hält Parser und Arithmetik an erfundenen Zeilen mit bekannten Antworten fest |
+| FC-T6 | Geschützte KI: `sha256sum -c docs/engineering/gameplay-sprint-5/protected-paths.sha256` (52 Dateien), `game.project`-Hash `e2e0641a…`, `git diff` auf `game/` leer; die Beobachtung ändert kein Rennen (`DIGEST` der Zusatzläufe gleich dem Hauptlauf) |
+
+Messmodi von `tools/validation/track_elements_probe.lua census <Profil> <Strecke> <Rennsaat> <Wettersaat> <Szenario|-> [Reifenzustand]`: Szenario `-` (klar), `rain_front`, `snow_front`; der letzte Parameter hält den Reifenzustand **nur an den Risikostellen** auf `min(echt, Wert)` (Testvoraussetzung für Verschleiß); Ausgabe `TE CENSUS … ROUTE | RAMP | ORDER | ORDER_STEP | ORDER_PLACES | FLIGHT | FLIGHT_RAMP | ENTRY | DIGEST`.
+
 ## 9. Befehle
 
 ```text
@@ -174,3 +189,18 @@ RIFF_TRACK=frostfire_run xvfb-run -a python3 tools/validation/ramp_probe.py <dme
 lua tools/validation/track_elements_probe.lua census headliner frostfire_run 731 41 snow_front   # S5-25, Schnee-Rennen (Aufruf über tools/validation/run_lua.py)
 python3 tools/validation/run_lua.py tools/validation/track_elements_probe.lua census headliner machine_reign 731 11   # S5-24: letzte Zeile DIGEST = Fingerabdruck des Rennens (Bit-Vergleich vor/nach einem KI-Eingriff)
 ```
+
+## 10. S5-26: Befehle
+
+```text
+python3 tools/validation/run_lua.py tools/validation/track_elements_probe.lua census headliner iron_chorus 731 11            # klar; letzte Zeile DIGEST
+python3 tools/validation/run_lua.py tools/validation/track_elements_probe.lua census headliner cathedral_of_ash 731 21 rain_front   # Regen
+python3 tools/validation/run_lua.py tools/validation/track_elements_probe.lua census headliner frostfire_run 731 41 snow_front     # Schnee
+python3 tools/validation/run_lua.py tools/validation/track_elements_probe.lua census headliner frostfire_run 731 11 - 0.15        # verschlissen (Zustand 0,15 an den Risikostellen)
+python3 tools/validation/fairness_compare.py census docs/engineering/gameplay-sprint-5/baseline/S5-26-census-*.txt --engine docs/engineering/gameplay-sprint-5/baseline/S5-2[1-5]-*routes*.txt docs/engineering/gameplay-sprint-5/baseline/S5-23-cathedral-*.txt
+python3 -m unittest tests.test_fairness_compare
+python3 tools/validation/run_lua.py tests/vfx_jumps.lua
+sha256sum -c docs/engineering/gameplay-sprint-5/protected-paths.sha256
+```
+
+Erwartet: `fairness_compare.py` meldet `Verletzungen: … 0` in jeder Kategorie und `ungeklärt 0` bei den Flugabweichungen; die Fingerabdrücke der klaren Frostfire-Rennen sind 731 `2e835ab1`, 741 `eaf1fa4c`; ein Rennen dauert 11 bis 13 Minuten (CPU, `nice -n 5`), acht bis zwölf lassen sich parallel fahren. Fallen der Werkzeuge: kein `pkill -f` und kein `pgrep -f` mit dem eigenen Muster (beendet die eigene Shell); `sleep` ist in dieser Umgebung gesperrt; `xargs -L 1` hängt bei Leerzeichen am Zeilenende die nächste Zeile an.

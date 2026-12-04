@@ -622,3 +622,21 @@ Start-Commit `cca32796`. **Kein Spieleingriff.** Engine: Defold 1.14.1 Debug, Xv
 | T-301 | Nachbar-Gates: `frostfire_cuts` 73, `frostfire_world`, `frostfire_exploit` | PASS (vor und nach den Änderungen, nichts am Spiel geändert) |
 | T-302 | `./tools/validate --quick` (kein Release-Gate), `frostfire_circuit` 217, `sha256sum -c protected-paths.sha256`, `game.project`-Hash | rc 0 (269 s, 137 Lua-Module, 1412 Python-Tests); `frostfire_circuit` PASS; alle geschützten Hashes OK; `game.project` e2e0641a6fb0 unverändert. `./tools/defold build` und `smoke` nicht gelaufen (am Spiel nichts geändert) |
 
+## 37. S5-26: verwendete Test-IDs (Fairnessvergleich und KI-Routenregression)
+
+Start-Commit `a5b54f53`, Branch `0.2.0-alpha.1`. **Kein Spieleingriff.** Lua 5.5 (`tools/validation/run_lua.py`), analytischer Boden des Lap-Harness, Profil Headliner (7 Runden), zwölf Fahrer mit echter KI, Wettersaat 11 klar / 21 `rain_front` / 41 `snow_front`, Rennsaat 731/741/751/761. Rohdaten `baseline/S5-26-*.txt`; Auswertung `python3 tools/validation/fairness_compare.py census … --engine …`.
+
+| ID | Messung | Ergebnis |
+|---|---|---|
+| T-303 | CENSUS trocken: fünf Strecken × vier Rennsaaten (20 Rennen), Zwölferfeld | 20 von 20 beendet; Rennintegrität 0 Verletzungen; alle Routen und Rampen belegt |
+| T-304 | CENSUS nass: Regen (vier Strecken) und Schnee (Frostfire Run), vier Rennsaaten (20 Rennen) | 20 von 20 beendet; Stürze nur Broken Gallery 29 / 235, Hellfire Leap 21 / 227, Backstage Cut 9 / 245 (Wand), Broken Bridge 1 / 196, High Road 1 / 287 |
+| T-305 | CENSUS verschlissen: Reifenzustand an den Risikostellen auf 0,15 gehalten, trocken (10 Rennen, Saat 731/741) und nass (5 Rennen, Saat 731) | 15 von 15 beendet; Hellfire Leap Quote 1,9 % (trocken) und 7,1 % (nass); alle anderen Routen 98 bis 100 % |
+| T-306 | CENSUS Verschleißstaffel: Frostfire Run trocken, Zustand 0,50 / 0,40 / 0,30 / 0,20, Saat 731/741 (8 Rennen) | Leap 100 % / 100 % / 99,0 % / 2,8 %: die Brücke kippt zwischen 0,30 und 0,20 |
+| T-307 | CENSUS ENTRY: Reifenzustand und Tempo beim Einfahren, Frostfire Run trocken und Schnee, Cathedral Circuit und Iron Chorus Regen, vier Saaten (16 Rennen) | gescheiterte Einfahrten im Mittel mit Zustand 0,006 bis 0,20, abgeschlossene 0,56 bis 0,75; `DIGEST` gleich dem Hauptlauf |
+| T-308 | CENSUS Integrität (jeder Tick): Gate-Reihenfolge, Plätze alle 0,5 s, Rang gegen Fortschritt, Zielreihenfolge, Routenereignisse | 63 Rennen, 119 868 Gate-Überquerungen, 84 824 Platz-Stichproben, 8 909 Einfahrten: **0 Verletzungen** |
+| T-309 | CENSUS Flugbahn: jeder fliegende Kart über zwei Ticks, Abweichung von `Geschwindigkeit × dt` (Höhe und Ebene), Ursachenzuordnung (Kartkontakt / Wand / ungeklärt) | 631 697 Tick-Paare, 16 Rampen, `dy` = 0; 35 Abweichungen über 2 cm erklärt (26 Kartkontakt, 9 Wand), 0 ungeklärt; Mutation (0,3 m alle sieben Ticks) gefunden |
+| T-310 | CENSUS Fortschrittswert: Sprung in Metern je Tick an Routeneinfahrt, -ausfahrt und auf der Straße | +5,7 bis +67,9 m an der Einfahrt, Leap +38,0 m an der Ausfahrt; zwei feste Kurven (Cathedral Knoten 366, Razorline Knoten 343 bis 346) mit Sprüngen ohne Route (O-107) |
+| T-311 | UNIT `tests/test_fairness_compare.py` (Parser, Gewinn, Verlust, Wilson-Intervall, Break-even, Integritätsmeldung); `tests/vfx_jumps.lua`, `tests/track_elements.lua` und die Nachbar-Gates `frostfire_cuts`, `frostfire_world`, `frostfire_exploit`, `thunderforge_cuts`, `cathedral_cuts`, `razorline_cut` | 5 Tests OK; `vfx_jumps` 276, `track_elements` 297, `frostfire_cuts` 73, `frostfire_world` 659, `frostfire_exploit` 29, `thunderforge_cuts` 83, `cathedral_cuts` 72, `razorline_cut` 71 Prüfungen PASS |
+| T-312 | `./tools/validate --quick`, `sha256sum -c protected-paths.sha256`, `game.project`-Hash, 38 Zusatzläufe gegen den Hauptlauf (`DIGEST`) | rc 0 (265 s, 1417 Python-Tests); 52 von 52 geschützte Hashes OK; `game.project` e2e0641a… unverändert; 38 von 38 `DIGEST` gleich. `./tools/defold build` und `smoke` nicht gelaufen (am Spiel nichts geändert) |
+
+Für jede Zeile: Start-Commit, Strecke, Fahrerfeld (zwölf Headliner-Fahrer der Laufzeit, Fahrer und Kart je Platz wie im Rennen), Schwierigkeit mit Rundenzahl (Headliner, 7 Runden), Reifen (die Wahl der Fahrer; in T-305 bis T-307 der gehaltene Zustand), Wetter, Saaten und Aufruf stehen im Kopf der Rohdatei und in 10 §10.

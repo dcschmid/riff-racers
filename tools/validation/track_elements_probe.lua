@@ -127,7 +127,13 @@ end
 -- split by what the driver did in it: took the route and completed it, failed it, or stayed on the road. Nothing is injected.
 local BRIEF = {warm_up = 3, opening_act = 5, headliner = 7, encore = 9, legendary_set = 11}
 local function mean(list) local n, sum = #list, 0 for _, v in ipairs(list) do sum = sum + v end return n > 0 and sum / n or nil end
-local function census(profile, track_id, seed, wseed, scenario)
+-- S5-26 additions (observation only, nothing is injected into the race unless `wear` is given):
+--   ORDER line: the integrity of the twelve-driver race: gate crossings strictly one by one in the track's gate order, the race's places a permutation 1..12 at every 0.5 s sample and consistent
+--   with progress, finishers in finish-time order, route events paired (enter -> complete|failed of the same route, at most one route per driver at a time), race gates crossed on a route,
+--   and a per-tick check of the progress score (a position can only jump if the score jumps).
+--   wear (optional, a tyre condition 0..1): a TEST PRECONDITION, not a game change: while a kart is within 150 m before the mouth and 60 m behind the exit of a route (or of a ramp site) its tyre
+--   condition is held at min(real, wear) and the real value is put back when it leaves: the risk points are driven on a worn set, the rest of the race keeps its own wear and pit logic.
+local function census(profile, track_id, seed, wseed, scenario, wear)
     local field = require "tests.weather_field"
     local entry = catalog.track(track_id)
     local world = overlay.apply(catalog.world(entry.world_id).config, entry.overlay)
@@ -138,8 +144,19 @@ local function census(profile, track_id, seed, wseed, scenario)
     local function bump(kind, id, sub, driver) local c = cell(kind, id); c.n = c.n + 1; c.by[sub] = (c.by[sub] or 0) + 1; if driver then c.drivers[driver] = true end end
     local last_passed, cross, events_in = {}, {}, {}
     local wired
+    local now_tick = 0
+    local EC, ECS = {}, {}      -- entry state per driver (tyre condition, speed) and its aggregate by route and result
+    local ORD = {gate = 0, gate_skip = 0, pos = 0, order = 0, finish = 0, event = 0, route_gate = 0, back = 0, fwd = 0, max_fwd = 0, max_back = 0, samples = 0, crossings = 0, notes = {}, route_gate_ok = 0, enter_gate_off = 0, enters = 0}
+    local ord_passed, ord_last, ord_progress, active, active_gates = {}, {}, {}, {}, {}
+    local ord_position, was_active, ord_prev_passed, JUMP, trans = {}, {}, {}, {}, {}
+    local FL = {prev = {}, ticks = 0, max = 0, bad = 0, notes = {}, by = {}, ramp = {}, jumps = 0, landed = 0, recov = {}, cause = {kart_contact = 0, wall = 0, route_wall = 0, other = 0}, wall_tick = {}}
+    local PL = {}                                           -- place changes of a driver per route state: [route or 'road'] = {seconds, gain, loss}
+    local function note(text) if #ORD.notes < 8 then ORD.notes[#ORD.notes + 1] = text end end
+    local held, saved = {}, {}                              -- wear fixture: held[i] = true while the kart is in a risk window, saved[i] = its real condition
+    local windows
     local r = field.run{world = world, track = entry.runtime, difficulty = profile, seed = seed, max_seconds = BRIEF[profile] * 260, telemetry = false, weather = weather,
         on_tick = function(s, tick)
+            now_tick = tick
             if not wired then
                 wired = true
                 for _, name in ipairs({"special_route_enter", "special_route_complete", "special_route_failed"}) do
@@ -147,9 +164,34 @@ local function census(profile, track_id, seed, wseed, scenario)
                         local kind = name:match("special_route_(%w+)")
                         bump("route", d.route_id, kind == "failed" and ("failed:" .. tostring(d.reason)) or kind, d.driver_id)
                         events_in[#events_in + 1] = {t = s.clock.time, driver = d.driver_id, route = d.route_id, kind = kind, reason = d.reason}
+                        do
+                            local kk = s.karts[d.driver_id]
+                            if kind == "enter" then EC[d.driver_id] = {route = d.route_id, cond = kk.tyres and kk.tyres.condition, speed = kk.speed}
+                            elseif EC[d.driver_id] and EC[d.driver_id].route == d.route_id then
+                                local key = d.route_id .. " " .. (kind == "failed" and ("failed:" .. tostring(d.reason)) or kind)
+                                local a = ECS[key] or {n = 0, c = 0, cmin = math.huge, v = 0, vmin = math.huge}
+                                ECS[key] = a
+                                local e = EC[d.driver_id]
+                                a.n = a.n + 1; a.c = a.c + (e.cond or 1); a.cmin = math.min(a.cmin, e.cond or 1); a.v = a.v + (e.speed or 0); a.vmin = math.min(a.vmin, e.speed or 0)
+                                EC[d.driver_id] = nil
+                            end
+                        end
+                        if kind == "enter" then
+                            ORD.enters = ORD.enters + 1
+                            if active[d.driver_id] then ORD.event = ORD.event + 1; note(string.format("t=%.1f driver %s entered %s while on %s", s.clock.time, tostring(d.driver_id), tostring(d.route_id), tostring(active[d.driver_id]))) end
+                            active[d.driver_id], active_gates[d.driver_id] = d.route_id, 0
+                            for _, x in ipairs(s.track.shortcuts or {}) do
+                                if x.id == d.route_id and s.race.drivers[d.driver_id].next_gate ~= x.entry_gate then ORD.enter_gate_off = ORD.enter_gate_off + 1 end
+                            end
+                        else
+                            if active[d.driver_id] ~= d.route_id then ORD.event = ORD.event + 1; note(string.format("t=%.1f driver %s %s %s without matching enter (active %s)", s.clock.time, tostring(d.driver_id), kind, tostring(d.route_id), tostring(active[d.driver_id]))) end
+                            active[d.driver_id] = nil
+                        end
                     end)
                 end
-                events.on(s.bus, "jump", function(d) bump("ramp", tostring(d.ramp_id or "none"), "takeoff", d.driver_id) end)
+                events.on(s.bus, "jump", function(d) bump("ramp", tostring(d.ramp_id or "none"), "takeoff", d.driver_id); FL.ramp[d.driver_id] = tostring(d.ramp_id or "none"); FL.jumps = FL.jumps + 1 end)
+                events.on(s.bus, "wall_contact", function(d) FL.wall_tick[d.driver_id] = now_tick end)
+                events.on(s.bus, "recovery", function(d) s.recoveries_seen = s.recoveries_seen or {}; s.recoveries_seen[d.driver_id] = (s.recoveries_seen[d.driver_id] or 0) + 1 end)
                 events.on(s.bus, "jump_landing", function(d) bump("ramp", tostring(d.ramp_id or "none"), "landing:" .. tostring(d.quality), d.driver_id) end)
                 events.on(s.bus, "land", function(d) end)
                 events.on(s.bus, "hazard_hit", function(d) bump("hazard", tostring(d.hazard_id), "hit", d.driver_id) end)   -- S5-23 O-93: which drivers a timed hazard really touches
@@ -159,6 +201,133 @@ local function census(profile, track_id, seed, wseed, scenario)
                     last_passed[i] = d.passed
                     cross[i] = cross[i] or {}
                     cross[i][#cross[i] + 1] = {gate = d.last_gate, t = s.clock.time, lap = d.laps}
+                end
+            end
+            -- ---- S5-26: integrity of the race (observation) ----
+            local race, n_gates = s.race, #s.track.checkpoints
+            for i, d in ipairs(race.drivers) do
+                local prev_passed, prev_last = ord_passed[i] or 0, ord_last[i] or 1
+                if d.passed ~= prev_passed then
+                    ORD.crossings = ORD.crossings + (d.passed - prev_passed)
+                    if d.passed - prev_passed ~= 1 then ORD.gate_skip = ORD.gate_skip + 1; note(string.format("tick %d driver %d passed %d -> %d in one tick", tick, i, prev_passed, d.passed)) end
+                    if d.last_gate ~= prev_last % n_gates + 1 then ORD.gate = ORD.gate + 1; note(string.format("tick %d driver %d gate %d after %d (of %d)", tick, i, d.last_gate, prev_last, n_gates)) end
+                    if active[i] then
+                        active_gates[i] = (active_gates[i] or 0) + 1
+                        ORD.route_gate = ORD.route_gate + 1
+                        for _, x in ipairs(s.track.shortcuts or {}) do if x.id == active[i] and x.entry_gate == d.last_gate then ORD.route_gate_ok = ORD.route_gate_ok + 1 end end
+                    end
+                    ord_passed[i], ord_last[i] = d.passed, d.last_gate
+                end
+                -- the progress score is what the places are made of (race/manager.lua rank): a step in it changes a place without anybody overtaking. Ticks in which the driver crossed a gate are skipped (the
+                -- score restarts there with the next gate's span); every other step is measured in metres and classified by the route state: onto a route (enter), off it (exit) or inside / outside one.
+                local pr = d.progress
+                local kind = (active[i] and not was_active[i]) and "enter" or ((not active[i] and was_active[i]) and "exit" or (active[i] and "on" or "road"))
+                if kind == "enter" or kind == "exit" then trans[i] = {kind = kind, tick = tick, route = active[i] or was_active[i]} end
+                local window = trans[i] and tick - trans[i].tick <= 1 and trans[i]    -- the score is ranked inside the step, the route events may come a tick later: the step belongs to the transition
+                local crossed = (d.passed ~= (ord_prev_passed[i] or d.passed))
+                if pr and ord_progress[i] and not d.finished and not crossed then
+                    local a, b = s.track.points[s.track.checkpoints[d.last_gate].node], s.track.points[s.track.checkpoints[d.next_gate].node]
+                    local span = (b.distance - a.distance) % s.track.length
+                    local meters = (pr - ord_progress[i]) * span
+                    if meters > ORD.max_fwd then ORD.max_fwd = meters end
+                    if meters < ORD.max_back then ORD.max_back = meters end
+                    local rid = active[i] or was_active[i]
+                    if window and math.abs(meters) > 1.0 or math.abs(meters) > 4 then
+                        local key = (window and (tostring(window.route) .. " " .. window.kind)) or (tostring(rid) .. " " .. kind)
+                        local j = JUMP[key] or {n = 0, sum = 0, max = -math.huge, min = math.huge, place_gain = 0, place_loss = 0}
+                        JUMP[key] = j
+                        j.n, j.sum, j.max, j.min = j.n + 1, j.sum + meters, math.max(j.max, meters), math.min(j.min, meters)
+                        if (ord_position[i] or d.position) > d.position then j.place_gain = j.place_gain + 1 elseif (ord_position[i] or d.position) < d.position then j.place_loss = j.place_loss + 1 end
+                    end
+                    if not window then
+                        if meters > 4 then ORD.fwd = ORD.fwd + 1; note(string.format("tick %d driver %d progress +%.1f m in one tick (%s)", tick, i, meters, kind)) end
+                        if meters < -4 then ORD.back = ORD.back + 1; note(string.format("tick %d driver %d progress %.1f m in one tick (%s)", tick, i, meters, kind)) end
+                    end
+                end
+                do   -- place changes while on a route against the same driver off one (a place can change by an overtake or by the score's own step)
+                    local key = active[i] or "road"
+                    local row = PL[key] or {ticks = 0, gain = 0, loss = 0}
+                    PL[key] = row
+                    row.ticks = row.ticks + 1
+                    if ord_position[i] and not d.finished then
+                        if d.position < ord_position[i] then row.gain = row.gain + 1 elseif d.position > ord_position[i] then row.loss = row.loss + 1 end
+                    end
+                end
+                ord_progress[i], ord_position[i], was_active[i], ord_prev_passed[i] = pr, d.position, active[i], d.passed
+            end
+            if tick % 30 == 0 then                               -- every 0.5 s: the places
+                ORD.samples = ORD.samples + 1
+                local seen, count = {}, 0
+                for _, d in ipairs(race.drivers) do
+                    count = count + 1
+                    if seen[d.position] or d.position < 1 or d.position > #race.drivers then ORD.pos = ORD.pos + 1; note(string.format("tick %d position %s twice/out of range", tick, tostring(d.position))) end
+                    seen[d.position] = true
+                end
+                for a = 1, #race.drivers do
+                    for b = 1, #race.drivers do
+                        local da, db = race.drivers[a], race.drivers[b]
+                        if da.position < db.position then
+                            if db.finished and not da.finished then ORD.order = ORD.order + 1; note(string.format("tick %d driver %d (unfinished) ahead of finished %d", tick, a, b))
+                            elseif not da.finished and not db.finished and (da.progress or 0) < (db.progress or 0) - 1e-9 then ORD.order = ORD.order + 1; note(string.format("tick %d driver %d ahead of %d with less progress", tick, a, b)) end
+                        end
+                    end
+                end
+            end
+            -- ---- S5-26: flight continuity (is a jump corrected invisibly?) ----
+            -- An airborne kart is a ballistic body (kart/controller.lua: gravity only, ground snap only on touch-down): from one airborne tick to the next its position must move by exactly
+            -- velocity x dt (the controller advances x/z with the new velocity and y with the new vertical speed). Anything else in the air is a correction nobody sees: a teleport, a snap, a clamp.
+            for i, k in ipairs(s.karts) do
+                local pf = FL.prev[i]
+                if pf and not k.grounded and not pf.grounded and not s.race.drivers[i].finished and (pf.recov == (s.recoveries_seen and s.recoveries_seen[i] or 0)) then
+                    local dx, dz, dy = k.x - pf.x - k.vx / 60, k.z - pf.z - k.vz / 60, k.y - pf.y - k.vy / 60
+                    local dev = math.max(math.abs(dx), math.abs(dz), math.abs(dy))
+                    FL.ticks = FL.ticks + 1
+                    if dev > FL.max then FL.max = dev end
+                    if dev > 0.02 then
+                        -- attribute: another kart within two kart radii (race/contact.lua pushes both apart, airborne or not), a barrier / corridor-wall hit of this driver in this tick or the one before, or nothing known
+                        local cause = "other"
+                        for j, o in ipairs(s.karts) do
+                            if j ~= i and math.abs(o.y - k.y) < 1.2 and math.sqrt((o.x - k.x) ^ 2 + (o.z - k.z) ^ 2) < 2 * tuning.radius + 0.05 + dev then cause = "kart_contact"; break end
+                        end
+                        if cause == "other" and FL.wall_tick[i] and tick - FL.wall_tick[i] <= 1 then cause = "wall" end
+                        FL.cause[cause] = FL.cause[cause] + 1
+                    end
+                    if dev > 0.02 then FL.bad = FL.bad + 1; if #FL.notes < 6 then FL.notes[#FL.notes + 1] = string.format("tick %d driver %d ramp %s dev %.3f m (dx %.3f dz %.3f dy %.3f) at (%.1f,%.1f,%.1f) air %.2f s", tick, i, tostring(FL.ramp[i]), dev, dx, dz, dy, k.x, k.y, k.z, k.airtime or 0) end end
+                    local r = FL.by[FL.ramp[i] or "none"] or {ticks = 0, max = 0, bad = 0}
+                    FL.by[FL.ramp[i] or "none"] = r
+                    r.ticks, r.max = r.ticks + 1, math.max(r.max, dev)
+                    if dev > 0.02 then r.bad = r.bad + 1 end
+                end
+                FL.prev[i] = {x = k.x, y = k.y, z = k.z, grounded = k.grounded, recov = (s.recoveries_seen and s.recoveries_seen[i] or 0)}
+            end
+            -- ---- S5-26: worn tyres at the risk points (test precondition, restored when the kart leaves the window) ----
+            if wear then
+                if not windows then
+                    windows = {}
+                    local L = s.track.length
+                    for _, route in ipairs(s.track.shortcuts or {}) do
+                        windows[#windows + 1] = {from = (s.track.points[route.node].distance - 150) % L, len = ((s.track.points[route.exit_node].distance - s.track.points[route.node].distance) % L) + 210}
+                    end
+                    local site = {}
+                    for _, ramp in ipairs(s.track.ramps or {}) do
+                        if ramp.node and not ramp.route and not site[ramp.node] then
+                            site[ramp.node] = true
+                            windows[#windows + 1] = {from = (s.track.points[ramp.node].distance - 150) % L, len = 150 + 120}
+                        end
+                    end
+                end
+                for i, ai in ipairs(s.ai) do
+                    local kart = s.karts[i]
+                    if kart.tyres and ai.node then
+                        local dist, inside = s.track.points[ai.node].distance, false
+                        for _, w in ipairs(windows) do if (dist - w.from) % s.track.length <= w.len then inside = true; break end end
+                        if inside then
+                            if not held[i] then held[i] = true; saved[i] = kart.tyres.condition end
+                            kart.tyres.condition = math.min(saved[i], wear)
+                        elseif held[i] then
+                            held[i] = false; kart.tyres.condition = saved[i]
+                        end
+                    end
                 end
             end
         end}
@@ -186,6 +355,7 @@ local function census(profile, track_id, seed, wseed, scenario)
         sectors[route.id] = rows
     end
     local tag = string.format("%s %s seed=%d w=%d %s", profile, track_id, seed, wseed, scenario or "-")
+    if wear then tag = tag .. string.format(" wear=%.2f", wear) end
     local faults = 0
     for _, ai in ipairs(s.ai) do faults = faults + ((ai.stats and ai.stats.launch_faults) or 0) end
     for _, route in ipairs(t.shortcuts or {}) do
@@ -216,6 +386,53 @@ local function census(profile, track_id, seed, wseed, scenario)
     end
     local walls, recov = 0, 0
     for _, d in ipairs(r.drivers) do walls = walls + d.walls; recov = recov + d.recoveries end
+    do   -- finishers: in finish-time order, places 1..n, every driver on the full lap count
+        local by_place = {}
+        for _, d in ipairs(s.race.drivers) do by_place[d.position] = d end
+        local last_time, finished = -1, 0
+        for place = 1, #s.race.drivers do
+            local d = by_place[place]
+            if d and d.finished then
+                finished = finished + 1
+                if d.finish_time < last_time then ORD.finish = ORD.finish + 1; note(string.format("place %d finished before place %d", place, place - 1)) end
+                last_time = d.finish_time
+                if d.laps ~= t.laps then ORD.finish = ORD.finish + 1; note(string.format("driver %d finished with %d laps of %d", d.id, d.laps, t.laps)) end
+                if d.passed ~= t.laps * #t.checkpoints then ORD.finish = ORD.finish + 1; note(string.format("driver %d passed %d gates, expected %d", d.id, d.passed, t.laps * #t.checkpoints)) end
+            end
+        end
+        local open = 0
+        for _ in pairs(active) do open = open + 1 end
+        out(string.format("CENSUS %s ORDER finished=%d crossings=%d gate_order_viol=%d gate_multi_viol=%d place_viol=%d rank_viol=%d finish_viol=%d route_event_viol=%d routes_open_at_end=%d enters=%d enter_with_other_next_gate=%d gates_on_route=%d(of_which_entry_gate=%d) progress_fwd_over_4m=%d progress_back_over_4m=%d max_step_fwd_m=%.2f max_step_back_m=%.2f samples=%d",
+            tag, finished, ORD.crossings, ORD.gate, ORD.gate_skip, ORD.pos, ORD.order, ORD.finish, ORD.event, open, ORD.enters, ORD.enter_gate_off, ORD.route_gate, ORD.route_gate_ok, ORD.fwd, ORD.back, ORD.max_fwd, ORD.max_back, ORD.samples))
+        out(string.format("CENSUS %s FLIGHT jumps=%d airborne_tick_pairs=%d max_deviation_m=%.4f over_2cm=%d cause_kart_contact=%d cause_wall=%d cause_other=%d", tag, FL.jumps, FL.ticks, FL.max, FL.bad, FL.cause.kart_contact, FL.cause.wall, FL.cause.other))
+        local ekeys = {}
+        for key in pairs(ECS) do ekeys[#ekeys + 1] = key end
+        table.sort(ekeys)
+        for _, key in ipairs(ekeys) do
+            local a = ECS[key]
+            out(string.format("CENSUS %s ENTRY %s n=%d tyre_condition_mean=%.3f tyre_condition_min=%.3f speed_mean=%.2f speed_min=%.2f", tag, key, a.n, a.c / a.n, a.cmin, a.v / a.n, a.vmin))
+        end
+        local fkeys = {}
+        for key in pairs(FL.by) do fkeys[#fkeys + 1] = key end
+        table.sort(fkeys)
+        for _, key in ipairs(fkeys) do out(string.format("CENSUS %s FLIGHT_RAMP %s airborne_tick_pairs=%d max_deviation_m=%.4f over_2cm=%d", tag, key, FL.by[key].ticks, FL.by[key].max, FL.by[key].bad)) end
+        for _, text in ipairs(FL.notes) do out(string.format("CENSUS %s FLIGHT_NOTE %s", tag, text)) end
+        local keys = {}
+        for key in pairs(JUMP) do keys[#keys + 1] = key end
+        table.sort(keys)
+        for _, key in ipairs(keys) do
+            local j = JUMP[key]
+            out(string.format("CENSUS %s ORDER_STEP %s n=%d mean_m=%.2f min_m=%.2f max_m=%.2f place_gain=%d place_loss=%d", tag, key, j.n, j.sum / j.n, j.min, j.max, j.place_gain, j.place_loss))
+        end
+        local pkeys = {}
+        for key in pairs(PL) do pkeys[#pkeys + 1] = key end
+        table.sort(pkeys)
+        for _, key in ipairs(pkeys) do
+            local row = PL[key]
+            out(string.format("CENSUS %s ORDER_PLACES %s seconds=%.1f gain=%d loss=%d", tag, key, row.ticks / 60, row.gain, row.loss))
+        end
+        for _, text in ipairs(ORD.notes) do out(string.format("CENSUS %s ORDER_NOTE %s", tag, text)) end
+    end
     out(string.format("CENSUS %s RACE drivers=%d finished=%s elapsed=%.1f laps=%d walls=%d recoveries=%d launch_faults=%d", tag, #s.karts, tostring(r.finished), r.elapsed or 0, t.laps, walls, recov, faults))
     -- S5-24: a full-precision fingerprint of the race (every driver's place, finish time, walls, recoveries, plus the tick count): two runs of the same seed are equal to the last bit or they are not.
     -- It is the proof that a change in one place leaves every other race unchanged (O-78: the four other tracks must stay bit for bit the same).
@@ -272,7 +489,7 @@ local mode = args[1]
 if mode == "approach" then
     approach(args[2] or "legendary_set", args[3], args[4], tonumber(args[5]) or 731, tonumber(args[6]) or 4)
 elseif mode == "census" then
-    census(args[2] or "headliner", args[3] or "iron_chorus", tonumber(args[4]) or 731, tonumber(args[5]) or 11, args[6])
+    census(args[2] or "headliner", args[3] or "iron_chorus", tonumber(args[4]) or 731, tonumber(args[5]) or 11, args[6], tonumber(args[7]))
 elseif mode == "register" then
     if args[2] then register(args[2]) else for _, id in ipairs(ORDER) do register(id) end end
 else
