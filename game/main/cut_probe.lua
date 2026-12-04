@@ -92,6 +92,8 @@ function M.new(session,spec)
     on("special_route_complete",function() p.result.complete=p.result.complete+1; p.ended=p.ended or p.time end)
     on("special_route_failed",function(data) p.result.failed=p.result.failed+1; p.result.reason=data.reason; p.ended=p.ended or p.time end)
     on("recovery",function() p.result.recovery=p.result.recovery+1; p.ended=p.ended or p.time end)
+    p.hazards={}        -- S5-24: which timed hazards touched the kart on the run (ids with the fixture time), as in the racing-line mode
+    on("hazard_hit",function(data) p.hazards[#p.hazards+1]=string.format("%s@%.1f",tostring(data.hazard_id),p.time) end)
     on("wall_contact",function(data)
         -- Only contacts before the verdict count: after a completed route the scripted pilot drives on into the far barrier of the main road.
         if not p.ended and (data.impact_speed or 0)>2 then
@@ -173,12 +175,12 @@ function M.check(p,session,dt)
         p.done=true
         local r=p.result
         local outcome=r.complete>0 and "complete" or (r.failed>0 and ("failed:"..tostring(r.reason)) or (r.recovery>0 and "recovery" or "open"))
-        print(string.format("CUT_PROBE_RESULT outcome=%s gate_t=%s deck_offroad=%d jumps=%d lands=%d recovery=%d walls=%d takeoff_s=%s takeoff_v=%s landing_s=%s landing_v=%s air=%s impact=%s min_y=%.1f max_y=%.1f end_s=%.1f end_y=%.1f end_surface=%s time=%.1f spec=%s",
+        print(string.format("CUT_PROBE_RESULT outcome=%s gate_t=%s deck_offroad=%d jumps=%d lands=%d recovery=%d walls=%d takeoff_s=%s takeoff_v=%s landing_s=%s landing_v=%s air=%s impact=%s min_y=%.1f max_y=%.1f end_s=%.1f end_y=%.1f end_surface=%s time=%.1f spec=%s hazards=%s",
             outcome,p.gate_t and string.format("%.2f",p.gate_t) or "-",r.deck_offroad or 0,r.jumps,r.lands,r.recovery,r.walls,
             p.takeoff and string.format("%.1f",p.takeoff.s) or "-",p.takeoff and string.format("%.1f",p.takeoff.v) or "-",
             p.landing and string.format("%.1f",p.landing.s) or "-",p.landing and string.format("%.1f",p.landing.v) or "-",
             p.landing and string.format("%.2f",p.landing.airtime or 0) or "-",p.landing and string.format("%.1f",p.landing.impact or 0) or "-",
-            r.min_y,r.max_y,p.s or 0,k.y,tostring(k.surface),p.time,p.spec))
+            r.min_y,r.max_y,p.s or 0,k.y,tostring(k.surface),p.time,p.spec,#p.hazards>0 and table.concat(p.hazards,",") or "none"))
         sys.exit(0)
     end
 end

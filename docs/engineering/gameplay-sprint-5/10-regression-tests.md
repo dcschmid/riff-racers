@@ -117,7 +117,7 @@ Konstruierte Zustände auf dem Zwölf-Fahrer-Prüfstand von `tests/strategy.lua`
 
 Mutationen, alle rot: zusätzliches Merkmal (`nerve`) gelesen; Wahrnehmungsrauschen auf 40 %; Schreiben in den Fahrer; Schaden eines Fahrers wirkt auf alle.
 
-## 8. S5-20: das Elementregister (`tests/track_elements.lua`, 293 Assertions seit S5-23, rund 1 s)
+## 8. S5-20: das Elementregister (`tests/track_elements.lua`, 295 Assertions seit S5-24, rund 1 s)
 
 Gegen die echten, von der Laufzeit gebauten Strecken (kein Rennen, keine Engine); schreibt den Bestand fest (Zahl und Namen), damit eine Änderung das Register (`04-shortcuts-and-jumps.md`) mitzieht, und prüft jedes Element gegen die Regeln, auf die der Routencode sich schon stützt.
 
@@ -132,6 +132,7 @@ Gegen die echten, von der Laufzeit gebauten Strecken (kein Rennen, keine Engine)
 | TE-T7 (S5-22) | Razorline Riot, Kicker: freie Gasse zwischen den Rampen von −1,9 bis +2,7 m und Breiten 6,2 / 4,4 m (die Ergebnisse in `04-shortcuts-and-jumps.md` §11 hängen daran); Mutation Breite 4,5: rot |
 | TE-T8 (S5-23) | Cathedral Circuit, Gap und Bell: freie Gasse zwischen den Rampen (Gap −1,0 bis +3,0 m, Bell −3,0 bis +1,0 m) und Breiten 8,0 / 5,0 m (die Ergebnisse in `04-shortcuts-and-jumps.md` §12 hängen daran); Mutation Breite 8,5: rot |
 | TE-T9 (S5-23 Nachtrag) | Pendel und Gargoyles: `RIFF_TRACK=cathedral_of_ash xvfb-run -a python3 tools/validation/ramp_probe.py <dmengine> hazard bell_pendulum 4.2 60 68 76 84 92 100 108 116 124` (und `gargoyle_1`, Spuren 0 / 6 / -6); `RAMP_HOLD_LANE=1 RAMP_BEFORE=125 … bell_normal s22`; Census zählt `hazard_hit` (`track_elements_probe.lua census`). Messwerkzeuge, keine Pass-Schwelle; Ergebnisse in `04-shortcuts-and-jumps.md` §12.8 |
+| TE-T10 (S5-24) | Thunderforge, Hammer: freie Gasse zwischen den Rampen von −1,0 bis +3,5 m und Breiten 9,0 / 5,0 m (die Ergebnisse in `04-shortcuts-and-jumps.md` §13 hängen daran); Mutation Breite 9,5: rot (295 Assertions). In `tests/thunderforge_cuts.lua` (83 Prüfungen, davor 70): **O-78**, `special.think` macht die KI am Mundloch bereit (`entry_ready`): nur `maintenance_cut` ist ein Gate früher bereit, jede andere Route nur beim Entry-Gate, zwei Gates davor und danach nie; ohne die Korrektur rot. Bit-Beweis der anderen Strecken: `census` zeigt `DIGEST`, 16 von 16 Rennen identisch (`baseline/S5-24-thunderforge-o78-bitcompare.txt`) |
 
 Mutationen, alle rot: Mundloch-Ausnahme entfernt; eine zusätzliche Abkürzung erwartet; eine dritte Sprungstelle erwartet; Routenlänge umgekehrt; Landetempo-Grenze verschärft.
 
@@ -163,4 +164,9 @@ RIFF_TRACK=cathedral_of_ash RAMP_ROAD_LANE=1.0 xvfb-run -a python3 tools/validat
 RIFF_TRACK=cathedral_of_ash RAMP_BEFORE=125 xvfb-run -a python3 tools/validation/ramp_probe.py <dmengine> bell_normal s22   # S5-23, Anfahrt durch das Pendel
 RAMP_SIZE=1280x720 RAMP_SHOTS=2.5 xvfb-run -a -s '-screen 0 1280x720x24' python3 tools/validation/ramp_probe.py <dmengine> route catwalk_cut pad   # S5-22: EIN Bild je Lauf
 RIFF_EXTRA_CONFIG=racing.weather_state=heavy_rain xvfb-run -a python3 tools/validation/ramp_probe.py <dmengine> ...   # erzwungener Starkregen
+RIFF_TRACK=machine_reign xvfb-run -a python3 tools/validation/ramp_probe.py <dmengine> route broken_bridge pad pad_noisy road pad25 road25 pad18 road18 pad17 pad16 pad15 pad14 road14 pad10 road10 lat15 lat30 lat60 lat90 dog20 dog40 dog60 dog90 dog120 fall10 fall14   # S5-24, Broken Bridge (Furnace Cut, Maintenance Tunnel: ohne pad17/pad16/pad15/fall*)
+RIFF_TRACK=machine_reign RAMP_ROAD_LANE=1.2 xvfb-run -a python3 tools/validation/ramp_probe.py <dmengine> hammer_normal s12 s14 s15 s16 s17 s18 s19 s20 s21 s22 s23 s25 a10 a20 late road22 road25   # S5-24, Hammer (hammer_risk ebenso)
+RIFF_TRACK=machine_reign xvfb-run -a python3 tools/validation/ramp_probe.py <dmengine> hazard hammer_1 6.0 60 76 92 108 124 140 --timeout 45   # S5-24, Pressen (hammer_2 -5.5, Freigasse 1.2; Spur -7 an den Düsen: Rückholschleife des Piloten, Lauf bis Zeitlimit)
+RIFF_TRACK=machine_reign RAMP_HOLD_LANE=1 RAMP_BEFORE=217 xvfb-run -a python3 tools/validation/ramp_probe.py <dmengine> hammer_risk s22 --timeout 60   # S5-24, Anfahrt durch die Pressen (RAMP_BEFORE 185 bis 265)
+python3 tools/validation/run_lua.py tools/validation/track_elements_probe.lua census headliner machine_reign 731 11   # S5-24: letzte Zeile DIGEST = Fingerabdruck des Rennens (Bit-Vergleich vor/nach einem KI-Eingriff)
 ```

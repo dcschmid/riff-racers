@@ -26,8 +26,9 @@ local REGISTER = {
     frostfire_run    = {shortcuts = {"high_road", "hellfire_leap", "glacier_cut"}, ramps = {"valhalla_normal", "valhalla_risk", "leap_kicker"}, route_kickers = {"leap_kicker"}, jump_sites = 1,
                         missing = nil},
 }
--- A race gate sits at the mouth of this route (node of gate 16 = node 195): the AI plans a route only while `driver.next_gate == entry_gate` (ai/special.lua) and sees gate 16 as next
--- until it has passed the mouth, so it (almost) never enters; a human crosses gate 16 first and then the mouth gate, which works. Open issue O-78 (Track Engineering).
+-- A race gate sits at the mouth of this route (node of gate 16 = node 195, the entry gate is 17): the road leaves the AI under 5 m between the gate before the entry gate and the mouth,
+-- so the plain rule `next_gate == entry_gate` (ai/special.lua) would let it commit only 6 m before the mouth. S5-24 (O-78) made special.think ready one gate earlier for exactly this
+-- case (`entry_ready`, pinned in tests/thunderforge_cuts.lua); the track data stay (gate 16 cannot move without falling into the Hammer landing). A human crosses gate 16 first, then the mouth.
 local MOUTH_ON_A_GATE = {maintenance_cut = 16}
 
 local function build(id)
@@ -95,6 +96,13 @@ for id, want in pairs(REGISTER) do
             local want_lo = node == 274 and -1.0 or -3.0
             check(math.abs(lo - want_lo) < 1e-6 and math.abs(hi - (want_lo + 4.0)) < 1e-6, id .. " node " .. node .. ": the free lane between the ramps runs from " .. want_lo .. " to " .. (want_lo + 4.0) .. " m (found " .. lo .. " to " .. hi .. ")")
             check(pair.risk.width == 5.0 and pair.normal.width == 8.0, id .. " node " .. node .. ": the ramps are 8.0 m (normal) and 5.0 m (risk) wide")
+        end
+        -- Thunderforge Hammer (node 188, S5-24, engine-measured): ramps 9.0 m (normal, offset -5.5, edge at -1.0 m) and 5.0 m (risk, offset +6.0, edge at +3.5 m) on a 20 m road; the free lane
+        -- (-1.0 to +3.5 m, centre +1.25 m) is the road reference of the timing runs.
+        if id == "machine_reign" then
+            local gap_from, gap_to = pair.normal.offset + pair.normal.width / 2, pair.risk.offset - pair.risk.width / 2
+            check(math.abs(gap_from - -1.0) < 1e-6 and math.abs(gap_to - 3.5) < 1e-6, id .. ": the free lane between the ramps runs from -1.0 to +3.5 m (found " .. gap_from .. " to " .. gap_to .. ")")
+            check(pair.risk.width == 5.0 and pair.normal.width == 9.0, id .. ": the ramps are 9.0 m (normal) and 5.0 m (risk) wide")
         end
     end
     check(site_count == want.jump_sites, id .. ": " .. want.jump_sites .. " jump site(s) (found " .. site_count .. ")")

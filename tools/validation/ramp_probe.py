@@ -257,7 +257,7 @@ def main():
         for n, name in enumerate(args[2:] or list(ROUTE_SCENARIOS)):
             r = run_route(engine, route_id, name, timeout, 19100 + n + (os.getpid() % 50) * 3, 20.0 if route_id == 'cloister_cut' else 36.0)
             merged[f'{route_id}/{name}'] = r
-            print(f"ROUTE {engine_args.track_id()} {route_id} {name:9s} v={r['speed']:>2} | outcome={r['outcome']} gate_t={r['gate_t']} walls={r['walls']} recovery={r['recovery']} deck_offroad={r['deck_offroad']} jumps={r['jumps']} takeoff_v={r['takeoff_v']} landing_v={r['landing_v']} air={r['air']} impact={r['impact']}", flush=True)
+            print(f"ROUTE {engine_args.track_id()} {route_id} {name:9s} v={r['speed']:>2} | outcome={r['outcome']} gate_t={r['gate_t']} walls={r['walls']} recovery={r['recovery']} deck_offroad={r['deck_offroad']} jumps={r['jumps']} takeoff_v={r['takeoff_v']} landing_v={r['landing_v']} air={r['air']} impact={r['impact']} hazards={r.get('hazards', '-')}", flush=True)
         path.write_text(json.dumps(merged, indent=2) + '\n')
         return
     if args and args[0] == 'hazard':                              # hazard <hazard id> <lane> <start distance m> [<start distance m> ...]

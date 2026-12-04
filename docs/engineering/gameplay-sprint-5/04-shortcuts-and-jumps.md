@@ -65,7 +65,7 @@ Spalten der Abkürzungen: **Einstieg** = Straßenknoten `node` (Mundloch) und da
 | Element | Typ / Einstieg | Start → Ende | Länge Route / Straße | Entwurfszeit Route / Straße | Breite / Mundloch | Risiken | Rückkehr | KI |
 |---|---|---|---|---|---|---|---|---|
 | **Abkürzung A** `broken_bridge` (BROKEN BRIDGE) | Brücke mit Sprung auf 22,4 m, Knoten 56 → 81, Gate 7 | (-242, 259, 22,4) → (-343, 159, 22,4) | 142 / 201 m (59 m) | 6,3 / 9,1 s (2,8 s) | 5,8 / 9,0 m | Lücke über die Schlucht (Mindesttempo 17,7 m/s); ein Sturz fällt 22 m und wird wiederhergestellt; Zeitlimit 10 s | Ausgang 81, Schub 7 für 0,8 s; 5 Punkte | `shortcut_usage`, 0,85, 2,98 |
-| **Abkürzung B** `furnace_cut` (FURNACE CUT) | Korridor auf 30 m, Knoten 111 → 131, Gate 10 | (-541, 31, 30,0) → (-541, -82, 30,0) | 114 / 146 m (33 m) | 6,0 / 7,3 s (1,2 s) | 6,2 / 9,5 m | **Zwei Dampfdüsen** (`steam_vent_1/2`) auf der Strecke; Wand ab 6,5 × 0,50; Zeitlimit 9 s | Ausgang 131; 2 Punkte (am wenigsten aller Routen) | `drift_skill`, 0,25, 1,29 |
+| **Abkürzung B** `furnace_cut` (FURNACE CUT) | Korridor auf 30 m, Knoten 111 → 131, Gate 10 | (-541, 31, 30,0) → (-541, -82, 30,0) | 114 / 146 m (33 m) | 6,0 / 7,3 s (1,2 s) | 6,2 / 9,5 m | Wand ab 6,5 × 0,50; Zeitlimit 9 s. Die zwei Dampfdüsen (`steam_vent_1/2`) stehen **nicht im Korridor**, sondern 32 m daneben am linken Rand der Straße, die der Korridor umgeht (Korrektur durch S5-24, 13.1 und 13.6) | Ausgang 131; 2 Punkte (am wenigsten aller Routen) | `drift_skill`, 0,25, 1,29 |
 | *Zusatz* `maintenance_cut` (MAINTENANCE TUNNEL) | Korridor auf 12 m, Knoten 195 → 211, Gate 17, Bestätigungs-Gate 3 | (-297, -301, 12,0) → (-297, -380, 12,0) | 79 / 102 m (23 m) | 4,3 / 5,9 s (1,6 s) | 5,6 / 9,0 m | Wand ab 6,0 × 0,45; Zeitlimit 9 s. **Race-Gate 16 liegt am Mundloch (Knoten 195): die KI hat 0 m Anlauf (Befund F-1, O-78)** | Ausgang 211, Schub 5 für 0,5 s; 5 Punkte | `shortcut_usage`, 0,25, 1,71 |
 | **Sprung A** `hammer` (Paar) | Straße, Knoten 188, Rahmen (-297, -233, 12,0) | – | – | – | normal: -5,5, 9 × 9,0, Höhe 2,6, Impuls 8,2; risk: +6,0, 12 × 5,0, Höhe 4,6, Impuls 11,6 | normal 22–46 m (sauber), risk 40–64 m (perfekt) | Straße | KI wählt beide |
 | **Sprung B** `bridge_kicker` (Routensprung der Broken Bridge) | Punkt 6, Rahmen (-282, 220, 24,4), 8 × 5,0, Höhe 1,9, Impuls 9,2 | – | – | – | – | Routendeck als Landung | wie Abkürzung A | 349 Sprünge = 348 abgeschlossene Routen + 1 Einstieg ohne Abschluss |
@@ -93,7 +93,7 @@ Analytische Schätzung aus Impuls, Rampenhöhe und `9,81 × gravity_multiplier` 
 | `hammer` (Thunderforge) | 1,27 / 1,76 s | 13,8 – 32,8 | 19,4 – 33,0 |
 | `valhalla` (Frostfire Run) | 1,03 / 1,41 s | 13,1 – 38,3 | 16,3 – 37,5 |
 
-**Korrektur durch S5-21 (Engine, Iron Chorus, Abschnitt 10.3):** die gemessenen Flugzeiten des `speaker`-Paars sind 1,17 s (normal) und 1,57 s (risk), nicht 1,25 / 1,64 s; der Anfang des Landestreifens wird dadurch erst ab **18,5 m/s (normal)** und **21,0 m/s (risk)** erreicht (gemessen: normal 18 m/s ohne, 20 m/s mit sauberer Landung; risk 20 m/s ohne, 21 m/s mit perfekter Landung). **Korrektur durch S5-23 (Engine, Cathedral Circuit, Abschnitt 12.4):** gemessen erreicht `gap` den Streifen normal ab 16 m/s, Risiko ab 20 m/s; `bell` normal ab 18 m/s, Risiko ab 20 m/s (Flugzeiten 1,13 / 1,57 und 1,15 / 1,63 s statt 1,21 / 1,64 und 1,24 / 1,70 s). **Korrektur durch S5-22 (Engine, Razorline Riot, Abschnitt 11.3):** `kicker` fliegt 1,00 / 1,38 s (statt 1,08 / 1,45 s); gemessen erreicht normal den Streifen ab 15 m/s (14 m/s nicht), risk ab 19 m/s (18 m/s 0,3 m zu kurz). Die Tabelle bleibt die analytische Schätzung; die übrigen vier Paare sind noch nicht in der Engine gemessen (S5-23 bis S5-25) und dürften um 1 bis 2 m/s höher liegen.
+**Korrektur durch S5-21 (Engine, Iron Chorus, Abschnitt 10.3):** die gemessenen Flugzeiten des `speaker`-Paars sind 1,17 s (normal) und 1,57 s (risk), nicht 1,25 / 1,64 s; der Anfang des Landestreifens wird dadurch erst ab **18,5 m/s (normal)** und **21,0 m/s (risk)** erreicht (gemessen: normal 18 m/s ohne, 20 m/s mit sauberer Landung; risk 20 m/s ohne, 21 m/s mit perfekter Landung). **Korrektur durch S5-23 (Engine, Cathedral Circuit, Abschnitt 12.4):** gemessen erreicht `gap` den Streifen normal ab 16 m/s, Risiko ab 20 m/s; `bell` normal ab 18 m/s, Risiko ab 20 m/s (Flugzeiten 1,13 / 1,57 und 1,15 / 1,63 s statt 1,21 / 1,64 und 1,24 / 1,70 s). **Korrektur durch S5-22 (Engine, Razorline Riot, Abschnitt 11.3):** `kicker` fliegt 1,00 / 1,38 s (statt 1,08 / 1,45 s); gemessen erreicht normal den Streifen ab 15 m/s (14 m/s nicht), risk ab 19 m/s (18 m/s 0,3 m zu kurz). **Korrektur durch S5-24 (Engine, Thunderforge, Abschnitt 13.5):** `hammer` fliegt 1,18 / 1,70 s (statt 1,27 / 1,76 s); gemessen erreicht normal den Streifen ab 15 m/s (14 nicht), Risiko ab 21 m/s (20 nicht). Die Tabelle bleibt die analytische Schätzung; das letzte Paar (`valhalla`) ist noch nicht in der Engine gemessen (S5-25) und dürfte um 1 bis 2 m/s höher liegen.
 
 Lesart: der Anfang des Streifens liegt für jede Rampe unter dem Höchsttempo (das Gate verlangt mindestens 5 m/s Reserve); den perfekten Streifen weit hinten erreicht nur ein schneller, sauber angefahrener Sprung (das ist die Belohnungsstufe).
 
@@ -196,7 +196,7 @@ Gemeinsamer Rahmen (S5-21 bis S5-25 je Strecke; Feld, Fahrer, Seeds festhalten):
 | **S5-21** (ERLEDIGT 2026-12-03, Abschnitt 10) | `iron_chorus` | `amp_cut`, `backstage_cut`, `speaker` (Paar); **Sprung B FEHLT** | Engine: beide Korridore sauber (+1,19 / +2,24 s), schräg verfehlt/Wand; Census 70 / 74 % Nutzung, 1 Wandfall im Regen | Rampenpaar `speaker` in der Engine bei 14 / 18 / 22 / 25 m/s und 0,05–0,12 rad; Korridor im Regen mit hohem Verschleiß; dichter Verkehr am Bühnenkisten-Hindernis; 1280 × 800 / 720 |
 | **S5-22** (ERLEDIGT 2026-12-03, Abschnitt 11) | `razorline_riot` | `catwalk_cut`, `kicker` (Paar), `cut_kicker`; **Abkürzung B FEHLT** | `cut_probe` 17/17, Gewinn 2,16 s, Fall 2,32–4,54 s; Census 66 % | Rampenpaar `kicker` in der Engine; Catwalk Cut bei Regen; schräge Landung; Verkehr |
 | **S5-23** (ERLEDIGT 2026-12-03, Abschnitt 12) | `cathedral_of_ash` | `cloister_cut`, `broken_gallery`, `gap`, `bell`, `gallery_kicker` | `cut_probe` 17/17, Gewinn 1,78 s; Census: Gallery im Regen 8 Stürze | Rampenpaare `gap` und `bell` in der Engine; Gallery bei Regen (F-3); Cloister mit Verkehr; Namensregel O-01 |
-| **S5-24** | `machine_reign` | `broken_bridge`, `furnace_cut`, `maintenance_cut`, `hammer`, `bridge_kicker` | `cut_probe` 17/17, Gewinn 1,77 s; Furnace: zwei Dampfdüsen; **F-1** | **O-78 umsetzen** (Vertrag in `11-open-issues.md` §4s.1: eine Bedingung in `special.think`, Rennen der vier anderen Strecken Bit für Bit gleich, Tunnelquote vorher/nachher); `hammer` in der Engine; Dampfdüsen im Verkehr; Tunnel mit Pilot und mit KI |
+| **S5-24** (ERLEDIGT 2026-12-04, Abschnitt 13) | `machine_reign` | `broken_bridge`, `furnace_cut`, `maintenance_cut`, `hammer`, `bridge_kicker` | `cut_probe` 17/17, Gewinn 1,77 s; Furnace: zwei Dampfdüsen (stehen auf der Straße, nicht im Korridor, S5-24); **F-1** (O-78, in S5-24 behoben) | **O-78 umsetzen** (Vertrag in `11-open-issues.md` §4s.1: eine Bedingung in `special.think`, Rennen der vier anderen Strecken Bit für Bit gleich, Tunnelquote vorher/nachher); `hammer` in der Engine; Dampfdüsen im Verkehr; Tunnel mit Pilot und mit KI |
 | **S5-25** | `frostfire_run` | `high_road`, `hellfire_leap`, `glacier_cut`, `valhalla`, `leap_kicker` | `cut_probe` 17/17, Gewinn 3,29 s, Fall 7,2–11,4 s; Census Leap im Schnee 15 % Stürze (F-3) | `valhalla` in der Engine; Leap bei Schnee; High Road (F-2) |
 | **S5-26** | alle | alle 11 Abkürzungen, 16 Rampen | Register, Census, Engine (dieses Dokument) | Vergleichstabelle, Erfolgsquote über mehrere Seeds, Sichtbarkeit der Sprünge (keine unsichtbare Korrektur, keine Partikel-Verdeckung, vgl. `tests/vfx_jumps.lua`), Diff der geschützten KI-Dateien |
 
@@ -548,3 +548,164 @@ Nicht gemessen: Spur zwischen +1,0 und +4,2 m und zwischen −4,7 und −1,0 m a
 **Ursache O-96 (untersucht am 2026-12-03):** 75 m vor `gargoyle_1` (zwischen den Knoten 100 und 102, Höhe 9,2 m) liegt der Schutthaufen `debris_2` (`cath-rubble-pile-a`, Kollisionsbox 7,0 × 5,0 × 3,3 m bei x=57,5 z=311,8, Drehung 3,14). Seine Ecke ragt in der Straßenachse gemessen bis Spur +6,1 bis +6,5 m (Knoten 100/101/102) in die Fahrbahn, deren Hälfte 7,5 m beträgt: 1,1 bis 1,4 m des Asphalts am äußeren Rand sind belegt. Das Kart (Radius 0,85 m) stößt auf Spur +6,0 an die Ecke und steht bei 22 m/s auf 0,3 m/s (Stillstand, Rückholung `stationary`, danach wieder dieselbe Linie: 19 bis 20 Rückholungen). Gegenprobe: Spur +5,0 fährt frei (9 von 9 am Ziel, keine Rückholung), Spur +5,6 trifft (1 bzw. 19 Rückholungen). Die Box deckt das sichtbare Netz (Netzmaße ±3,15 × ±2,4 m), es ist also ein sichtbares Hindernis und kein Geisterkörper. Die Suche über alle Kollisionsboxen der Strecke findet drei Fälle, in denen eine Box in die Fahrbahn ragt: `debris_2` (Knoten 102, 1,4 m), `debris_3` (Knoten 179, 1,1 m, Spur +6,4) und `debris_4` (Knoten 133, 1,6 m, Spur −5,4 bei Hälfte 7,0). Der Kommentar in `tools/asset_import/tracks/cathedral_hazards.py` (`dress_debris`) sagt dagegen: „The column pokes about a metre onto the asphalt edge; everything else stays on the shoulder.“ Die Racing Line und die freie Breite von mindestens 4,4 m bleiben unberührt (`docs/cathedral-integration-pass.md`). Nach der Freigabe des Inhabers am 2026-12-03 wurden `debris_2` und `debris_4` verschoben (unten); `debris_3` ist die Säule, die der Kommentar als gewollten Meter auf dem Asphalt beschreibt, und blieb.
 
 **Verschiebung der Schutthaufen (2026-12-03, auf Freigabe des Inhabers):** `tools/asset_import/tracks/cathedral_hazards.py` (`dress_debris`): `debris_2` (`cath-rubble-pile-a`) von Mitte `half + 3,1` auf `half + 4,8` m, `debris_4` (`cath-pew-wreck`) von `half + 3,0` auf `half + 4,9` m. Neu erzeugt mit `./tools/assets layout --track cathedral_of_ash --write` (nur zwei Landmarken-Positionen in `track.json` ändern sich: `debris_2` x 57,468 → 55,903, z 311,833 → 311,169; `debris_4` x 146,301 → 148,177, z 131,493 → 131,793), `./tools/assets data` (`track.lua`, `circuit.collection`) und `./tools/assets build --track cathedral_of_ash` (zwei Chunks neu: `c07_south_transept`, `c08_cloister`, dazu das Manifest). Der erste Neubau mit dem alten `track.json` hat dieselben Dateien byte-gleich erzeugt (Beleg der Reproduzierbarkeit; das Werkzeug meldet danach „GLB geometry stale“, bis der Neubau zur neuen `track.json` läuft). Messung der Boxen gegen die Fahrbahn (04 §12.8, T-265): `debris_2` liegt jetzt 0,6 m, `debris_4` 0,27 m, `debris_1` 0,25 m **außerhalb** des Asphalts; `debris_3` (Säule) ragt unverändert 1,13 m hinein (gewollt). Engine: Spur +6,0 an den Gargoyles, vorher 7 von 9 Läufen mit 19 bis 20 Rückholungen und ohne Ziel, jetzt 9 von 9 am Ziel mit einer Rückholung je Lauf **nach** dem Ziel-Knoten (die Messlinie endet dort, das Pad fährt geradeaus aus der Kurve; Messartefakt, kein Hindernis).
+
+## 13. S5-24: Thunderforge (`machine_reign`), jedes Element einzeln (Engine, Gamepad-Pfad, Rennen mit der KI) und die Korrektur O-78
+
+Start-Commit `b44cdf43`, Branch `0.2.0-alpha.1`. **Ein** Eingriff ins Spiel: die Bedingung `entry_ready` in `game/core/ai/special.lua` (O-78, 13.4; vom Inhaber in dieser Sitzung ausdrücklich freigegeben). Erweitert wurden nur Messwerkzeuge (`tools/validation/track_elements_probe.lua`: Zeile `DIGEST`; `tools/validation/ramp_probe.py` und das Opt-in-Fixture `game/main/cut_probe.lua`: `hazards=` im Routenergebnis) und Gates (`tests/thunderforge_cuts.lua`, `tests/track_elements.lua`). Die Strecke heißt im Repository `machine_reign`, Anzeigename **Thunderforge**. Werkzeug, Pilot und Basis wie in 10.1, 11 und 12 (virtuelles Xbox-Gamepad, Fahrer 1, andere Karts geparkt, Trockenreifen ohne Verschleiß, Start 36 m vor dem Mundloch bis zum nächsten Race-Gate; Rampen 70 m vor dem Knoten; Straßenbreite 16 m, am Hammer 20 m). Zuordnung zu den Plätzen des Pakets: Abkürzung A `broken_bridge`, Abkürzung B `furnace_cut`, Zusatz `maintenance_cut`, Sprung A `hammer` (Paar), Sprung B `bridge_kicker` (Routensprung der Broken Bridge).
+
+### 13.1 Bestand (Register, unverändert gegenüber Abschnitt 3.4, eine Korrektur)
+
+| Element des Pakets | Vorhanden | Anmerkung |
+|---|---|---|
+| Abkürzung A `broken_bridge` | ja | Brücke mit Sprung (`bridge_kicker`), 142 / 201 m, Gate 7 (Bestätigungs-Gate 4), 5,8 m breit, Lücke, `ai_min_speed` 17,0, Zeitlimit 10 s |
+| Abkürzung B `furnace_cut` | ja | Korridor, 114 / 146 m, Gate 10 (Bestätigungs-Gate 3), Mundloch 6,2 / 9,5 m, Wand ab 6,5 × 0,50, Zeitlimit 9 s |
+| Zusatz `maintenance_cut` | ja | Korridor, 79 / 102 m, Gate 17 (Bestätigungs-Gate 3), Mundloch 5,6 / 9,0 m, Wand ab 6,0 × 0,45, Zeitlimit 9 s; **Race-Gate 16 liegt am Mundloch (Knoten 195)** |
+| Sprung A `hammer` (Paar) | ja | Knoten 188, normal Offset −5,5 (9,0 m breit, Streifen 22–46 m sauber), Risiko +6,0 (5,0 m breit, Streifen 40–64 m perfekt); Straße 20 m breit, freie Gasse −1,0 bis +3,5 m (Mitte +1,25), Pin in `tests/track_elements.lua` (Mutation Breite 9,5 rot) |
+| Sprung B `bridge_kicker` | ja | Routensprung am Punkt 6 der Broken Bridge, das Routendeck ist die Landung |
+| Fallen und Barrieren | ja, **nicht auf den Elementen** | `arc_climb` (Knoten 45, 91 m von der Brücke), `rockfall_1/2` (Knoten 97/100, Presse, 104 bis 126 m vom Korridor), **`steam_vent_1/2` (Knoten 118/124) stehen am linken Rand der Straße, 32 m neben dem Korridor der Furnace Cut** (S5-20 führte sie als Risiko der Route; **korrigiert**), `hammer_1/2` (Knoten 166/167, Pressen, 176 m vor den Hammer-Rampen, Seite +1 und −1) |
+
+Abstände auf der Straße: Hammer-Rampen (Knoten 188) bis Mundloch des Tunnels (Knoten 195) 68 m; der perfekte Landestreifen des Risiko-Sprungs endet bei 64 m, also 4 m vor dem Mundloch. Race-Gate 15 liegt 88 m vor dem Mundloch.
+
+### 13.2 Abkürzung A `broken_bridge` und Sprung B `bridge_kicker` (Pad)
+
+Straßenreferenz = die Straße mit gleichem Tempo (`road*`). Zeit = bis das Folge-Gate gutgeschrieben ist (`gate_t`, wie in 12.2 und 12.3).
+
+| Fall | Ergebnis | Zeit (s) | Straße gleiches Tempo (s) | Gewinn (s) | Absprung / Landung (m/s), Flug (s), Aufprall (m/s) | Wand / Wiedereinstieg |
+|---|---|---|---|---|---|---|
+| Pad sauber, 22 m/s | complete | 8,68 | 11,70 | **+3,02** (Entwurf 2,8) | 21,9 / 22,9, 1,23 s, 10,8 | 0 / 0 |
+| Pad mit Lenkwackeln | complete | 8,70 | 11,70 | +3,00 | 22,5 / 22,4 | 0 / 0 |
+| 25 / 18 m/s | complete | 7,80 / 10,55 | 10,58 / 14,17 | +2,78 / +3,62 | 25,0 / 24,9; 18,1 / 18,3 | 0 / 0 |
+| 17 m/s | complete | 11,12 | – | – | 18,1 / 17,7, 1,28 s, 11,6 | 0 / 0 |
+| **16 m/s** | complete (ein Bild neben dem Deck, `deck_offroad` 1) | 11,80 | – | – | 16,1 / 15,5, 1,38 s, 13,2 | 0 / 0 |
+| **15 / 14 / 10 m/s** | `failed:deck` (Sturz in die Schlucht, Flug 2,43 s, Aufprall 30,2) | 14,38 / 15,07 / 18,87 | 17,95 (14) / 24,55 (10) | – (Tempo gehalten: kein Maß für den Sturz) | 15,7 / 14,7 / 11,2 | 0 / 1 |
+| **Sturz auf der Basis von S5-20** (Start mit 14 / 10 m/s, danach 22 m/s) | `failed:deck` | 13,83 / 16,08 | 11,70 | **−2,13 / −4,38** (S5-20: −3,38 / −5,82 gegen die Sicherheitsrunde der KI 10,50 s) | 14,4 / 10,8 | 0 / 1 |
+| seitlich 1,5 / 3,0 / 6,0 / 9,0 m versetzt | complete (4 von 4) | 8,68 / 8,68 / 8,73 / 8,73 | – | +3,0 | 22,1 bis 22,9 | 0 / 0 |
+| Schrägeinfahrt Versatz 2 / 4 / 6 / 9 m | complete (4 von 4) | 8,70 / 8,73 / 8,78 / 9,00 | – | +3,0 / +3,0 / +2,9 / +2,7 | 22,2 bis 22,3 | 0 / 0 |
+| Schrägeinfahrt 12 m (rund 40°) | Route **nicht gutgeschrieben** (`open`): Wand am Eingang, danach trotzdem über die Brücke und den Sprung | 9,70 | – | +2,00 | 23,1 / 22,3 | 1 / 0 |
+| Starkregen 22 / 18 / 17 m/s, seitlich 3 m | complete (4 von 4) | 8,68 / 10,52 / 11,08 / 8,68 | 11,82 / 14,20 | +3,14 / +3,68 | 22,9 / 18,1 / 17,3 / 21,9 | 0 / 0 |
+| **Starkregen 16 / 15 / 14 m/s** | `failed:deck` (3 von 3) | 13,87 / 14,42 / 15,10 | – | – | 16,8 / 15,1 / 14,5 | 0 / 1 |
+| KI-Pilot normal / langsam / schräg (S5-20, Zahlen dort) | complete / `failed:deck` / `failed:deck` | – | Sicherheitsrunde 10,50 | +1,77 / −4,48 / +0,25 (1 Wand) | – | – |
+
+Lesart: **(1) Das Mindesttempo am Absprung liegt trocken bei rund 16 m/s** (16,1 gelingt knapp, 15,7 fällt; Register 17,7, Daten-Hinweis und `ai_min_speed` 17,0) und **im Starkregen bei rund 17 m/s** (16 fällt): die Reserve zum Höchsttempo 25 m/s ist 8 bis 9 m/s. **(2) Gewinn und Preis:** +3,02 s (Pad), +1,65 bis +2,40 s (KI, 13.7); der Sturz kostet 2,13 s (14 m/s) und 4,38 s (10 m/s) gegen die Straße mit 22 m/s und stimmt in der Größe mit der Broken Gallery (−2,00 / −4,45 s) überein: erkennbar riskant (Lücke 2,43 s Flug, 22 m Fall), fahrbar zurück (ein Wiedereinstieg, Gates weiter gutgeschrieben). **(3) Der Eingang verzeiht** (Versatz bis 9 m, Schrägeinfahrt bis rund 33° sauber). **(4) Der Starkregen** ändert Gewinn und Eingang nicht, hebt aber das Mindesttempo um 1 m/s und die Sturzfälle der KI (13.7). **(5) Sprung B** `bridge_kicker` ist die Rampe vor der Lücke und wird mit der Route gefahren: in jedem `complete`-Lauf genau ein Absprung, Flug 1,23 s; in den Rennen sind Absprünge und abgeschlossene Routen gleich (13.7). Keine eigene Fahrbarkeitsfrage über Abschnitt (1) bis (4) hinaus.
+
+### 13.3 Abkürzung B `furnace_cut` (Pad)
+
+| Fall | Ergebnis | Zeit (s) | Straße gleiches Tempo (s) | Gewinn (s) | Wand / Wiedereinstieg / Düsen |
+|---|---|---|---|---|---|
+| Pad sauber, 22 m/s | complete | 7,37 | 9,13 | **+1,76** (Entwurf 1,2) | 0 / 0 / keine |
+| Pad mit Lenkwackeln | complete | 7,35 | 9,13 | +1,78 | 0 / 0 / keine |
+| 25 / 18 / 14 m/s | complete (3 von 3) | 6,58 / 8,93 / 11,27 | 8,27 / 10,90 / 13,70 | +1,69 / +1,97 / +2,43 | 0 / 0 / keine |
+| **10 m/s gehalten** | `failed:timeout` (114 m in 9 s sind nur mit rund 12,7 m/s zu schaffen): keine Gutschrift, kein Ausfahrtsschub; die Zeit bis zum Gate liegt trotzdem 3,2 s vor der Straße | 15,60 | 18,78 | +3,18 | 0 / 0 / keine |
+| seitlich 1,5 bis 9 m versetzt | complete (4 von 4) | 7,30 bis 7,45 | – | +1,7 | 0 / 0 / keine |
+| Schrägeinfahrt Versatz 2 / 4 / 6 / 9 m | complete (4 von 4) | 7,33 / 7,37 / 7,47 / 7,57 | – | +1,8 bis +1,6 | 0 / 0 / keine |
+| Schrägeinfahrt 12 m (rund 40°) | Route nicht gutgeschrieben (`open`): Wand am Eingang | 8,23 | – | +0,90 | 1 / 0 / keine |
+| Starkregen 22 / 18 m/s, seitlich 3 m, Schräge 6 m | complete (4 von 4) | 7,35 / 8,92 / 7,37 / 7,45 | 9,20 / 11,00 | +1,85 / +2,08 | 0 / 0 / keine |
+| KI-Pilot normal / langsam / schräg (S5-20, Zahlen dort) | complete / complete / complete (3 Wände) | – | Sicherheitsrunde 8,45 | +1,07 / −4,62 / −0,92 | – |
+
+Lesart: **(1) Die Furnace Cut ist die zweitgutmütigste Abkürzung des Spiels** (nach dem Kreuzgang): keine Lücke, kein Sturz, jeder Versatz und jede Schräge bis 9 m wird ausgeglichen; der einzige Preis eines Fehlers sind Wandberührungen (S5-20: schräg, ohne Lenkung, 3 Wände, −0,92 s gegen die Sicherheitsrunde) und eine **Mindestgeschwindigkeit durch das Zeitlimit** (unter rund 12,7 m/s keine Gutschrift). **(2) Gewinn:** +1,76 s (Pad), +0,65 bis +1,04 s (KI, 13.7), rund 1 bis 2 % einer Runde (Headliner rund 100 s je Runde): kein unverhältnismäßiger Bonus, aber auch kein erkennbares Risiko (Befund S24-3). **(3) Die Dampfdüsen berühren die Route nicht:** in allen 28 Pad-Läufen (trocken und Regen) kein einziger `hazard_hit`; die Düsen stehen am linken Rand der Straße, 32 m neben dem Korridor (13.6). Das Register aus S5-20 nannte sie ein Risiko der Route; richtig ist: sie sind ein Hindernis der **Straße**, die die Route umgeht, und machen die Route nur attraktiver.
+
+### 13.4 Zusatz `maintenance_cut` (Maintenance Tunnel) und die Korrektur O-78
+
+**Pad** (der Mensch kreuzt Race-Gate 16 am Mundloch vor dem Routen-Gate; Zeit = bis das Folge-Gate gutgeschrieben ist):
+
+| Fall | Ergebnis | Zeit (s) | Straße gleiches Tempo (s) | Gewinn (s) | Wand / Wiedereinstieg |
+|---|---|---|---|---|---|
+| Pad sauber, 22 m/s | complete | 5,62 | 7,02 | **+1,40** (Entwurf 1,6) | 0 / 0 |
+| Pad mit Lenkwackeln | complete | 5,58 | 7,02 | +1,44 | 0 / 0 |
+| 25 / 18 / 14 / 10 m/s | complete (4 von 4) | 5,03 / 6,78 / 8,62 / 11,82 | 6,50 / 8,30 / 10,57 / 14,47 | +1,47 / +1,52 / +1,95 / +2,65 | 0 / 0 |
+| seitlich 1,5 bis 9 m versetzt | complete (4 von 4) | 5,60 bis 5,65 | – | +1,4 | 0 / 0 |
+| Schrägeinfahrt Versatz 2 / 4 / 6 / 9 m | complete (4 von 4) | 5,60 / 5,63 / 5,68 / 5,83 | – | +1,4 bis +1,2 | 0 / 0 |
+| **Schrägeinfahrt 12 m (rund 40°)** | **`recovery`**: Wand am Mundloch und Wiedereinstieg | 11,93 | 7,02 | **−4,91** | 1 / 1 |
+| Starkregen 22 / 18 m/s, seitlich 3 m, Schräge 6 m | complete (4 von 4) | 5,60 / 6,80 / 5,60 / 5,68 | 7,75 / 8,42 | +2,15 / +1,62 | 0 / 0 |
+| KI-Pilot (S5-20) | complete / complete / complete | – | Sicherheitsrunde 7,17 | +1,50 / −2,90 / +1,50 | – |
+
+Das Mundloch (5,6 m) ist der engste Eingang der Strecke und der einzige Korridor von Thunderforge, in dem ein verfehlter Eingang (12 m seitlich, schräg) mit einem Wiedereinstieg und −4,9 s endet; die Furnace Cut und die Broken Bridge enden bei derselben Schräge nur mit einer Wand und ohne Gutschrift. Das ist ein erkennbares Risiko mit fahrbarer Rückkehr (Wiedereinstiegspunkte `respawn_195`, `respawn_197` an der Hammer-Landung, `respawn_203` `tunnel_mid`).
+
+**Befund und Korrektur O-78.** Vor dem Eingriff (vier Rennen, Saat 731/741, Headliner und Legendary Set, klar, zwölf Fahrer, Rohzeilen `baseline/S5-24-thunderforge-census-before-o78.txt`): der Tunnel wurde in **0 / 3 / 1 / 3 von 84 / 132 / 84 / 132 Durchfahrten** (0 bis 2 %) genommen, obwohl die KI ihn plant (S5-20: 45 von 48). Ursache wie in S5-20 gelesen und jetzt am Verhalten bestätigt: `special.think` legt die KI erst fest, wenn `driver.next_gate == route.entry_gate` (17); Gate 16 liegt auf dem Knoten des Mundlochs (195), das Routen-Gate 8 m dahinter, also steht das Gate 17 erst 6 m vor dem Mundloch an.
+
+Korrektur (`game/core/ai/special.lua`, 9 neue Zeilen): `entry_ready(driver, route, track)` ersetzt `driver.next_gate == route.entry_gate` an der einen Stelle in `think`; bereit ist die KI außerdem, wenn das Gate **vor** dem Entry-Gate liegt, **und** dieses Gate höchstens einen Knoten vom Routenknoten entfernt ist (Gate am Mundloch). Das trifft genau eine Route (`maintenance_cut`; Gate `tests/thunderforge_cuts.lua` und `tests/track_elements.lua`). Keine Änderung an Planung, Würfeln, Wahrscheinlichkeiten, Fahrlinie, Überholen, Duellen oder Rivalitäten; der Mensch ist nicht betroffen (`routes.step` unverändert).
+
+| Beweis (Vertrag O-78) | Ergebnis |
+|---|---|
+| Die Rennen der **vier anderen Strecken** Bit für Bit gleich: 16 Rennen (Iron Chorus, Razorline Riot, Cathedral Circuit, Frostfire Run × Saat 731/741 × Headliner/Legendary Set), Fingerabdruck `DIGEST` = Platz, Zielzeit (17 Stellen), Wände, Wiedereinstiege, Runden, beste Runde aller zwölf Fahrer plus Tickzahl | **16 von 16 identisch** (`baseline/S5-24-thunderforge-o78-bitcompare.txt`); die vier Rennen auf Thunderforge unterscheiden sich, wie vorgesehen. Die Vorher-Zahlen von Thunderforge stimmen mit denen aus S5-20 überein (Headliner 731: 696,8 s; Headliner 741: 688,6 s; Legendary Set 1097,5 s): die Rennen sind deterministisch |
+| Quote des Tunnels auf Thunderforge | Headliner 731 / 741: **77 % / 86 %** (65 / 72 Einfahrten von 84), Legendary Set 731 / 741: **84 % / 89 %** (111 / 117 von 132), vorher 0 / 1 / 2 / 2 %; alle Einfahrten `complete`, 0 Fehler. Die anderen Korridore liegen bei 56 bis 83 % (S5-20, 5.1): der Tunnel liegt am oberen Rand und leicht darüber, weil er der kürzeste und fehlerverzeihendste ist |
+| Gewinn je Einfahrt (Sektor Gate 15 bis 16, Straße gegen Route) | +1,29 bis +1,58 s (vorher 0,93 bis 1,38 s bei n = 1 bis 3) |
+| Wirkung auf das Rennen | Rennende Headliner 731: 696,8 → 684,6 s (−12,2 s in sieben Runden), Headliner 741: 688,6 → 678,2 s, Legendary Set 731: 1097,5 → 1090,9 s, Legendary Set 741: 1097,5 → 1093,6 s; alle vier beendet, zwölf Fahrer, volle Rundenzahl |
+| Nachbar-Gates | `thunderforge_circuit` 920, `thunderforge_cuts` 83 (neu: 13 Prüfungen zu `entry_ready`, vorher 70; ohne die Korrektur rot), `thunderforge_exploit` 29, `thunderforge_pit` 77, `competitive_ai` 160, `ai_random` 24107, `rivalry` 162, `track_elements` 295: PASS |
+| Manifest `protected-paths.sha256` | `special.lua` mit neuem Hash und Vermerk „freigegeben O-78, S5-24“ nachgeführt; **0 Abweichungen** |
+
+### 13.5 Sprung A: `hammer_normal` und `hammer_risk` (Pad, trocken)
+
+Zeitreferenz ohne Rampe auf der freien Gasse (Spur +1,2 m): 8,2 s bei 22 m/s, 7,4 s bei 25 m/s. Alle Läufe: ein Absprung, Race-Gates 15 und 16 einmal gutgeschrieben, Ende erreicht, Wiedereinstieg 0, Wand 0 außer den genannten Fällen.
+
+| Rampe | Anfahrt (m/s) | Landung | Zeit (s) |
+|---|---|---|---|
+| `hammer_normal` | 12 / 14 | keine Landezone (vor dem Streifen) | 14,7 / 12,6 |
+| | **15** / 16 / 17 / 18 / 19 / 20 / 21 | **sauber** | 11,8 / 11,1 / 10,5 / 9,9 / 9,4 / 9,0 / 8,5 |
+| | 22 / 23 / 25 | sauber | 8,2 (**±0,0 gegen die Straße**) / 7,8 / 7,4 (±0,0) |
+| | `a10`, `a20`, `late` (22) | sauber | 8,2 / 8,2 / 8,2 |
+| `hammer_risk` | 12 bis 20 | keine (20 m/s: 9,2 s) | 14,9 / 12,9 / 12,1 / 11,4 / 10,8 / 10,2 / 9,7 / 9,2 |
+| | **21** / 22 / 23 / 25 | **perfekt** | 8,6 / 8,2 (**±0,0**) / 7,9 / 7,4 (±0,0) |
+| | `a10` / `a20` / `late` (22) | perfekt | 8,1 / 8,5 (1 Wand) / **10,2 (1 Wand, +2,0 s)** |
+
+Flugzeit 1,18 s (normal) und 1,70 s (Risiko), Aufprall 11,0 und 15,9 m/s (analytisch 1,27 / 1,76 s). **Starkregen (erzwungen):** normal `s20 s22 a20 late` 4 von 4 sauber ohne Wand (Straße 8,3 s, Rampe 8,2 s); Risiko `s20` ohne Wertung (9,3 s), `s22` perfekt (8,4 s), `a20` perfekt (8,3 s, 1 Wand), `late` perfekt (**11,0 s, 1 Wand, +2,7 s**); 0 Wiedereinstiege.
+
+**Pressen vor der Rampe** (`hammer_1` Knoten 166, Seite +1; `hammer_2` Knoten 167, Seite −1, Versatz 2; Periode 4 s, Reichweite 8 m; 176 m vor der Rampe; Start 60 bis 140 m vor dem Knoten in 16-m-Schritten = 6 Phasen der Periode, `ramp_probe.py hazard`):
+
+| Spur | Treffer | Folge |
+|---|---|---|
+| +6,0 m (Spur der Risiko-Rampe) | `hammer_1` in **2 von 6** Phasen | das Kart steht danach (0,27 m/s) |
+| −5,5 m (Spur der normalen Rampe) | `hammer_2` in **2 von 6** Phasen | das Kart steht (0,28 m/s) |
+| +1,2 m (freie Gasse) | **0 von 12** (beide Pressen) | – |
+| Anfahrt mit gehaltener Rampenspur bis zur Rampe (`RAMP_HOLD_LANE=1`, `RAMP_BEFORE` 185 bis 265): `hammer_normal` | 1 von 6 (Start 185 m: +1,5 s gegen den Verlauf der Läufe ohne Treffer) | Landung sauber, 0 Wiedereinstiege |
+| dasselbe `hammer_risk` | 2 von 6 (217 m: +0,3 s; 233 m: +1,5 s) | Landung perfekt, 0 Wiedereinstiege |
+
+Die Läufe auf Spur −5,5 enden in allen sechs Phasen mit einem Wiedereinstieg `offtrack` bei x −333, z −172 (hinter der Presse, unabhängig von Phase und Treffer): das ist der Messpilot (die Linie endet im Knoten 172 am Beginn der Kurve), kein Fehler der Strecke; die Trefferzahl bleibt gültig.
+
+Lesart: **(1) Die Fenster** (erster gemessener Streifentreffer): normal ab 15 m/s (14 nicht), Risiko ab 21 m/s (20 nicht); die analytische Tabelle (3.6) gibt 13,8 / 19,4 m/s, ist also 1,2 bis 1,6 m/s zu optimistisch, wie bei den anderen Paaren. **(2) Reserve zum Höchsttempo (25 m/s):** normal 10 m/s, **Risiko 4,0 m/s**: das ist weniger als die Regel TE-T2 (mindestens 5 m/s, gerechnet mit der analytischen Tabelle) verlangt, gemessen und wie beim `speaker`-Paar von Iron Chorus (21,0 m/s, O-84 a). **(3) Zeitwirkung:** beide Rampen sind **zeitneutral** (±0,0 s bei 22 und 25 m/s); die Risiko-Rampe zahlt in der Zeit nichts, den perfekten Landeschub (Stärke 9, 1 s) nutzt der Pilot nicht in Sekunden aus, und ein später oder schräger Eintritt kostet bis zu 2,0 s (trocken) und 2,7 s (Regen) mit einer Wand (Befund S24-5). **(4) Fehlerverhalten:** eine zu schwache Anfahrt endet auf der Straße vor dem Streifen, ohne Sturz oder Wiedereinstieg. **(5) Die Pressen sind das eigentliche Risiko dieser Sprungstelle:** sie stehen genau auf den beiden Rampenspuren (je 2 von 6 Phasen, das Kart steht danach), nicht auf der freien Gasse; die KI trifft sie selten (13.7).
+
+### 13.6 Dampfdüsen und andere Fallen im Verkehr der Elemente
+
+`steam_vent_1` (Knoten 118, Seite −1, Versatz 0, Reichweite 7,5 m, Schub 3,0 m/s zur Seite, Periode 4 s) reicht nur von der linken Kante (Spur −8) bis rund Spur −0,5: **Spur 0: 0 Treffer in 11 Phasen**; **Spur −7: 7 von 7 Läufen mit Treffer.** Die Läufe auf Spur −7 sind als Fahrverhalten ungültig: der Messpilot hält die Spur, wird an `steam_vent_2` (Knoten 124) gegen die Wand gedrückt und nach dem Wiedereinstieg auf derselben Linie wieder gegen sie (23 Wiedereinstiege in 160 s, Lauf jeweils bis zum Zeitlimit); ein Mensch lenkt aus der Düse hinaus. Gültig ist die Aussage über die Reichweite: **die Furnace Cut und die Düsen sind getrennt**, die Düsen strafen nur, wer die Straße am linken Rand fährt. `arc_climb` (Knoten 45) liegt auf der Anfahrt der Broken Bridge, die Pad-Läufe haben ihn nicht berührt; in den zehn Rennen der KI (13.7) trafen Pressen und Düsen zusammen **4 Mal** (`rockfall_1` 1, `rockfall_2` 2, `hammer_1` 1), `steam_vent_*` und `arc_climb` 0 Mal.
+
+### 13.7 Rennen mit der echten KI (zehn Rennen, Thunderforge, mit der Korrektur)
+
+Wie 10.5, 11.5 und 12.5: echte Laufzeit, zwölf Fahrer, Autoplay, analytischer Boden, Profil-Reifen mit Boxenstopps, Lua 5.5. Seeds: Rennen 731/741 (die vier Rennen aus 13.4) und neu 751, 761, 771 Headliner klar (Wettersaat 11), 751, 761 `rain_front` (21), Encore 751 (9 Runden). Rohzeilen `baseline/S5-24-thunderforge-census-after-o78.txt` und `…-six-races.txt`.
+
+| Rennen | `broken_bridge` Einfahrten / Fehler / Quote / Gewinn | `furnace_cut` | `maintenance_cut` | Hammer normal sauber / Risiko perfekt | Ende (Zeit s, Wände, Wiedereinstiege) |
+|---|---|---|---|---|---|
+| Headliner 731 klar | 53 / 0 / 63 % / +1,98 s | 55 / 0 / 65 % / +0,81 s | 65 / 0 / 77 % / +1,56 s | 67 von 67 / 15 von 17 | beendet, 684,6, 1, 0 |
+| Headliner 741 klar | 53 / 0 / 63 % / +2,02 s | 60 / 0 / 71 % / +0,79 s | 72 / 0 / 86 % / +1,58 s | 67 von 67 / 17 von 17 | beendet, 678,2, 0, 0 |
+| Legendary Set 731 klar | 93 / 0 / 70 % / +1,86 s | 105 / 0 / 80 % / +1,04 s | 111 / 0 / 84 % / +1,29 s | 91 von 91 / 37 von 41 | beendet, 1090,9, 0, 0 |
+| Legendary Set 741 klar | 95 / 0 / 72 % / +1,65 s | 109 / 0 / 83 % / +0,82 s | 117 / 0 / 89 % / +1,35 s | 94 von 94 / 35 von 37 | beendet, 1093,6, 1, 0 |
+| Headliner 751 klar | 57 / 0 / 68 % / +1,98 s | 66 / 0 / 79 % / +0,88 s | 69 / 0 / 82 % / +1,57 s | 70 von 70 / 13 von 14 | beendet, 677,1, 0, 0 |
+| Headliner 761 klar | 50 / 0 / 60 % / +1,99 s | 67 / 0 / 80 % / +0,88 s | 71 / 0 / 85 % / +1,53 s | 64 von 64 / 18 von 20 | beendet, 683,4, 0, 0 |
+| Headliner 771 klar | 58 / 0 / 69 % / +1,73 s | 66 / 0 / 79 % / +0,93 s | 71 / 0 / 85 % / +1,45 s | 64 von 64 / 19 von 20 | beendet, 679,4, 0, 0 |
+| Encore 751 klar (9 Runden) | 75 / 0 / 69 % / +1,74 s | 82 / 0 / 76 % / +0,90 s | 93 / 0 / 86 % / +1,40 s | 84 von 84 / 22 von 24 | beendet, 875,8, 3, 0 |
+| Headliner 751 Regen | 45 / **1 Sturz** / 54 % / +2,40 s | 64 / 0 / 76 % / +0,65 s | 70 / 0 / 83 % / +1,60 s | 70 von 70 / 11 von 12 | beendet, 702,7, 20, 0 |
+| Headliner 761 Regen | 52 / 0 / 62 % / +2,19 s | 69 / 0 / 82 % / +0,83 s | 69 / 0 / 82 % / +1,57 s | 63 von 63 / 15 von 19 | beendet, 696,8, 24, 0 |
+
+Zusammen mit den sechs Thunderforge-Rennen aus S5-20 (vor der Korrektur, `baseline/S5-20-track-elements-census.txt`) sind das sechzehn Rennen auf Thunderforge, **alle beendet**. (1) **Nutzung** (Rennen mit Profil-Rundenzahl, nach der Korrektur): Broken Bridge 54 bis 72 %, Furnace Cut 65 bis 83 %, Maintenance Tunnel 77 bis 89 %; Gewinn +1,65 bis +2,40 s, +0,65 bis +1,04 s, +1,29 bis +1,60 s. (2) **Fehler:** ein Sturz der KI von der Broken Bridge in 10 Rennen (1 von 45 im Regen, 2,2 %; vor dem Absprung nicht zu erkennen, `failed:deck`), 0 an der Furnace Cut (743 Einfahrten) und am Tunnel (808 Einfahrten). Die Regen-Quote ist weit unter der der Broken Gallery (13,6 %, O-90). (3) **Sprünge:** Hammer normal 100 % sauber (734 von 734), Risiko 202 von 221 perfekt (91 %), die übrigen Abflüge ohne Wertung, kein Sturz; Routensprung `bridge_kicker`: Absprünge = abgeschlossene Routen in allen Rennen. (4) **Wände** 0 bis 3 je klares Rennen; die **Regenrennen 20 und 24 Wände** sind kein Effekt der Korrektur (S5-20 vor der Korrektur: 32 Wände im Regenrennen 731). (5) Wiedereinstiege 0 in allen zehn Rennen. (6) Die Rundenzählung ist in allen Rennen die des Profils (7, 9, 11 Runden, zwölf Fahrer im Ziel).
+
+### 13.8 Befunde S5-24 und Übergaben
+
+| ID | Befund | Beleg | Maßnahme |
+|---|---|---|---|
+| S24-1 | **O-78 behoben:** der Maintenance Tunnel wird von der KI genommen (0 bis 2 % → 77 bis 89 %, 0 Fehler); die Rennen der vier anderen Strecken sind Bit für Bit gleich | 13.4 | **erledigt** (ein Eingriff, Rollback `git revert`) |
+| S24-2 | **Die Broken Bridge gewinnt +3,02 s (Pad) und +1,65 bis +2,40 s (KI) bei erkennbarem Risiko:** Mindesttempo am Absprung trocken rund 16, im Regen rund 17 m/s (Register 17,7), Sturz −2,13 s (14 m/s) und −4,38 s (10 m/s), fahrbare Rückkehr; Regen-Sturz der KI 1 von 45 | 13.2, 13.7 | bereits erfüllt, keine Änderung |
+| S24-3 | **Die Furnace Cut hat fast kein Risiko:** keine Lücke, kein Sturz, +1,76 s (Pad), +0,65 bis +1,04 s (KI), kein Fehler der KI in 743 Einfahrten (zehn Rennen); nur Wandstrafe und ein Mindesttempo durch das Zeitlimit (unter rund 12,7 m/s keine Gutschrift). Kein unverhältnismäßiger Bonus | 13.3, 13.7 | Entwurfsfrage (Sprint 6); **O-97** |
+| S24-4 | **Der Tunnel ist die engste Einfahrt:** eine Schräge von 12 m (rund 40°) endet im Wiedereinstieg (−4,91 s), die Furnace Cut und die Broken Bridge nur in einer Wand; Gewinn +1,40 s (Pad) | 13.4 | bereits erfüllt (erkennbares Risiko, fahrbare Rückkehr); **O-98** als Beobachtung |
+| S24-5 | **Die Risiko-Rampe des Hammer zahlt ±0,0 s** (wie `gap`, O-91) und hat eine gemessene Reserve von **4,0 m/s** (21 m/s, wie `speaker`, O-84 a); die normale Rampe ist zeitneutral | 13.5 | keine Änderung; zu O-91 und O-84 a: **O-99** (S5-26, Sprint 6) |
+| S24-6 | **Die Pressen `hammer_1/2` stehen auf beiden Rampenspuren** (je 2 von 6 Phasen, danach Stillstand), nicht auf der freien Gasse; die KI trifft sie selten (`hammer_1` 1 Treffer in zehn Rennen, mit `rockfall_1/2` zusammen 4) | 13.5, 13.6 | keine Änderung; Entwurf; **O-100** |
+| S24-7 | **Die Dampfdüsen stehen nicht im Korridor der Furnace Cut** (32 m daneben am linken Rand der Straße): Register aus S5-20 korrigiert (3.4) | 13.1, 13.3, 13.6 | Dokument korrigiert |
+| S24-8 | Fenster des Hammer gemessen (15 / 21 m/s), 1,2 bis 1,6 m/s über der Rechnung; Flugzeiten 1,18 / 1,70 s | 13.5 | Dokument korrigiert (3.6) |
+| S24-9 | Die perfekte Landung des Risiko-Sprungs (Streifen bis 64 m) endet 4 m vor dem Mundloch des Tunnels (68 m); in den Rennen läuft das reibungslos (0 Fehler am Tunnel), als Pad-Folge Hammer-Risiko nach Tunnel nicht einzeln gefahren | 13.1 | NOT TESTED (Pad-Folge); Beobachtung für Sprint 6 |
+| S24-10 | **Messpilot:** auf Spur −7 in den Düsen und auf Spur −5,5 am Ende der Linie bei Knoten 172 Rückholschleifen (Pilot, nicht Spiel) | 13.5, 13.6 | dokumentiert; Pad-Läufe mit `--timeout 45` |
+| S24-11 | Race-Gates: `15-16` (Hammer-Läufe, einmal je Lauf), Routen `complete` bis zum Folge-Gate (Zeit `gate_t`); zehn Rennen mit voller Rundenzahl; kein Landeteleport; keine falschen Checkpoints (`thunderforge_circuit` 920 PASS) | 13.2 bis 13.7 | bereits korrekt |
+| S24-12 | Portale, Pfeiltafeln, Leitlinien und Hinweise bei 1280 × 720 und 1280 × 800 sind lesbar; **drei Befunde ohne Spieländerung:** die Kamera steht beim Einfahren in den Tunnel kurz im Portalblock (Bild fast schwarz, Kart nicht zu sehen, **O-101**), die HUD-Zeile `MAINTENANCE TUNNEL / HOLD THE...` ist abgeschnitten (**O-102**), die Tafel `RISK / HAMMER / SAFE` ist 35 m vor den Rampen oben abgeschnitten | 08 §5 | Übergabe: O-101 Sprint 6, O-102 UI-Arbeit |
+
+Nicht gefunden: ein falsches Race-Gate, ein Landeteleport, eine Rampe ohne erreichbaren Landestreifen, ein Wiedereinstieg ohne Rückkehr, eine Route, die ein Rennen blockiert, ein Fehler der KI am Tunnel, an der Furnace Cut und an den Hammer-Rampen, eine sichere Abkürzung mit unverhältnismäßigem Bonus.
+
+### 13.9 Nicht geprüft (NOT TESTED)
+
+Ein Mensch (Hand, Lenkrad, echtes Gamepad); ein Mensch mit der KI im Verkehr auf den Routen (die Engine-Läufe parken die anderen Karts; „dichter Verkehr“ für Abkürzung B ist nur über die zwölf-Fahrer-Rennen ohne Engine belegt: Furnace Cut 56 bis 83 % Nutzung bei 0 Fehlern, aber nicht auf Hand-Ebene); Verschleiß und Reifenwahl in der Engine; Schnee (Thunderforge kennt `rain_front`); Wetter-Varianten außer erzwungenem Starkregen; Pad-Folge Hammer-Risiko → Tunnel; die Spuren zwischen den gemessenen an den Pressen und Düsen; ein Mensch, der den Pressen ausweicht; der Streifenanfang feiner als 1 m/s; Lesbarkeit auf einem Monitor (Xvfb, CPU-Rasterizer).

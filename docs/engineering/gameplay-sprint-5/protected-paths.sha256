@@ -20,7 +20,8 @@ f5a70a252eb90c04e658e176887e2179c26315461a5a42e75439bb181d0090c3  game/core/ai/r
 c7aa69c13dffb7c35d47d867ab0c5b48571885b7a27a2a70987bb4b3dbe2dea8  game/core/ai/revenge.lua
 58858994a878a3cd51c03dead0eb48b30bf6b18d4bfcb2c47ef22c4c1f0e3f71  game/core/ai/rivalry.lua
 1e72242d428ac15181ad2eea8e80e35f78e0e36561fd1244bcb7d51122e39c04  game/core/ai/route_cost.lua
-6dc43e5051c65b418dff618307ce99596696f1ac8d622ba21efe3adeeb0a437c  game/core/ai/special.lua
+# game/core/ai/special.lua: released O-78, S5-24 (2026-12-04): one condition (entry_ready); previous hash 6dc43e5051c65b418dff618307ce99596696f1ac8d622ba21efe3adeeb0a437c
+fe54bab6bb70055a80047941b570b2aa76cf07c8b7ce873f12026a93768aaf82  game/core/ai/special.lua
 d67d4b9a16159a2d8b6169e73b5d19bb6c49e7396785e385664f336cb925da1f  game/core/ai/speed.lua
 4788f37b1775d4a8b2b73a028bedf531bf2dd1f86d0036638bed2a5647862011  game/core/ai/traffic.lua
 3a80ce9802700ee249f409f6be69f5cc35f1631a2b0fff3cacc95e5ef7a2f8f6  game/core/race/blame.lua

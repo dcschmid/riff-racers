@@ -217,6 +217,15 @@ local function census(profile, track_id, seed, wseed, scenario)
     local walls, recov = 0, 0
     for _, d in ipairs(r.drivers) do walls = walls + d.walls; recov = recov + d.recoveries end
     out(string.format("CENSUS %s RACE drivers=%d finished=%s elapsed=%.1f laps=%d walls=%d recoveries=%d launch_faults=%d", tag, #s.karts, tostring(r.finished), r.elapsed or 0, t.laps, walls, recov, faults))
+    -- S5-24: a full-precision fingerprint of the race (every driver's place, finish time, walls, recoveries, plus the tick count): two runs of the same seed are equal to the last bit or they are not.
+    -- It is the proof that a change in one place leaves every other race unchanged (O-78: the four other tracks must stay bit for bit the same).
+    local acc, parts = 0, {}
+    for _, d in ipairs(r.drivers) do
+        local piece = string.format("%d:%d:%.17g:%d:%d:%d:%.17g", d.id, d.position or 0, d.finish_time or 0, d.walls or 0, d.recoveries or 0, d.laps or 0, d.best_lap or 0)
+        parts[#parts + 1] = piece
+        for k = 1, #piece do acc = (acc * 31 + piece:byte(k)) % 4294967291 end
+    end
+    out(string.format("CENSUS %s DIGEST %08x ticks=%s elapsed=%.17g order=%s", tag, acc, tostring(r.ticks), r.elapsed or 0, table.concat(parts, ",")))
 end
 
 -- approach: why does the AI not take a route? Per driver and lap, the moment the kart is 40 m (route_plan_distance) before the route's entry node: what it plans (`ai.plan`), which gate the race
