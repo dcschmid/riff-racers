@@ -5861,9 +5861,9 @@
    "id": "debris_2",
    "asset": "assets/processed/metal/cath-rubble-pile-a.glb",
    "position": {
-    "x": 57.468,
+    "x": 55.903,
     "y": 9.18,
-    "z": 311.833
+    "z": 311.169
    },
    "yaw": 3.1402,
    "collision_boxes": [
@@ -5911,9 +5911,9 @@
    "id": "debris_4",
    "asset": "assets/processed/metal/cath-pew-wreck.glb",
    "position": {
-    "x": 146.301,
+    "x": 148.177,
     "y": 4.9,
-    "z": 131.493
+    "z": 131.793
    },
    "yaw": 3.1832,
    "collision_boxes": [
