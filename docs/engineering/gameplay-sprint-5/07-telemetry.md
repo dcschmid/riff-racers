@@ -602,3 +602,23 @@ Start-Commit `b44cdf43`. **Ein** Spieleingriff: `game/core/ai/special.lua` (`ent
 | T-288 | HUD O-102: Spalte der Routenzeile 340 → 400 (`w_guidance.lua`, `layout.lua`); `hud_ui` (1579: 7 Fenstergrößen × HUD-Maßstab 90 / 100 / 120 %), `hud_model` 192, `hud_detail` 23, `hud_tactics` 162; Bild 1280 × 720 bei 3,4 s | alle PASS; 460 war rot (`BC` und `GR` überlappen bei 120 %); die Zeile steht ganz |
 | T-289 | O-101 Modell: Blender 5.3.0 live (MCP), Import `tf-tunnel-portal.glb`, Öffnung, Export `export_vertex_color=ACTIVE` (mit `MATERIAL` ging der Alpha-Kanal verloren); Dreiecksvergleich Original / neu (`build/scratch/o101/cmp.py`); `./tools/assets build --track machine_reign` (16 min), `./tools/assets data`, `./tools/defold build`; Engine-Bilder 2,6 / 2,8 / 3,0 / 3,2 s | 4080 gemeinsame Dreiecke, Farb- und Alpha-Unterschied 0, 16 ersetzt, 18 neu; nur `metal-circuit-c13_tunnel.glb` geändert (+2 Dreiecke); Bild bei 3,2 s: Kart und Tunnel sichtbar (vorher schwarz); Pad-Läufe `complete` |
 | T-290 | nach O-101/O-102: `./tools/validate --quick`, `tests.test_collision_audit` und `tests.test_blender_art_pipeline` (51 Tests, die Quick-Läufe überspringen), `./tools/defold build`, `./tools/defold smoke`, Manifest, `game.project` | validate rc 0 (300 s, kein Release-Gate), 51 Tests OK, build rc 0, smoke PASS; 0 Abweichungen; `game.project` Hash `e2e0641a…` unverändert |
+
+## 36. S5-25: verwendete Test-IDs (Frostfire Run, Abkürzungen und Sprünge einzeln)
+
+Start-Commit `cca32796`. **Kein Spieleingriff.** Engine: Defold 1.14.1 Debug, Xvfb (CPU-Rasterizer), virtuelles Xbox-Gamepad (uinput), Fixture `game/main/cut_probe.lua`; Lua 5.5 für die Rennen. Rohdaten `baseline/S5-25-frostfire-*.txt`.
+
+| ID | Messung | Ergebnis |
+|---|---|---|
+| T-291 | ENGINE Pad trocken: `high_road` 22/25/18/14/10 m/s, Lenkwackeln, Versatz 1,5 bis 9 m, Winkeleintritt 2 bis 12 m, Straßenreferenzen | alle abgeschlossen; Gewinn +2,60 / +2,34 / +3,08 / +3,96 / +5,16 s |
+| T-292 | ENGINE Pad trocken: `hellfire_leap` 25/24/23/22/21/20/19/18/14/10 m/s, Sturzbasis 10/14, Versatz, Winkel, Straßenreferenzen (neue Szenarien `pad19/20/21/23/24`) | complete ab 21 m/s (Absprung 21,8), `failed:deck` ab 20 m/s, `failed:recovery` bei 10 m/s; Gewinn +4,18 s |
+| T-293 | ENGINE Pad trocken: `glacier_cut` wie T-291 | alle abgeschlossen außer `pad_noisy` (`failed:wall`, wie S5-20); Gewinn +2,05 s |
+| T-294 | ENGINE Rampen trocken: `valhalla_normal` und `valhalla_risk` 12 bis 25 m/s, Versatz 2,2 / 4,4 m, später Eintritt, Straßenreferenzen | normal sauber ab 14 m/s (−0,6 s gegen Straße), risk perfekt ab 16 m/s (+0,1 s); 0 Fehlversuche |
+| T-295 | ENGINE Schnee (`heavy_snow`): T-291/T-292/T-293 in Auswahl (22/18, `lat30`, `dog60`, `fall14`), Rampen 20/22 m/s, Versatz, später Eintritt | gleiche Grenze der Hellfire Leap (21 m/s); alle Rampen sauber/perfekt; Gewinn High Road +2,58 s, Glacier Cut +2,38 s |
+| T-296 | ENGINE Fallen: sechs Fallen, Spur 0 und ±6,0, Start 60 bis 140 m (je 6 Läufe, `--timeout 45`) | Mittelspur 0 Treffer in 36 Läufen; Randspur Treffer, Messpilot-Wiedereinstiege an den Düsen und an `lava_vent_2` |
+| T-297 | ENGINE Bilder: 29 Bilder 1280 × 720 / 1280 × 800 (Routen, Rampen) | lesbar (08 §6) |
+| T-298 | CENSUS trocken: Headliner 731/741/751/761, Legendary Set 731/741, Wettersaat 11 und 41 | 6 von 6 beendet; Hellfire Leap 10 Stürze in 465 Einfahrten; Wettersaat 11 und 41 bitgleich (`DIGEST` `2e835ab1`) |
+| T-299 | CENSUS Schnee (`snow_front`, Wettersaat 41): dieselben sechs Rennen | 6 von 6 beendet; Hellfire Leap 32 Stürze in 423 Einfahrten (7,6 %); High Road 1 Sturz |
+| T-300 | UNIT `tests/track_elements.lua` mit Pin der freien Gasse für Valhalla; Mutation Risiko-Breite 5,5 | 297 Assertions PASS; Mutation rot (`found -1.0 to 3.25`), zurückgesetzt |
+| T-301 | Nachbar-Gates: `frostfire_cuts` 73, `frostfire_world`, `frostfire_exploit` | PASS (vor und nach den Änderungen, nichts am Spiel geändert) |
+| T-302 | `./tools/validate --quick` (kein Release-Gate), `frostfire_circuit` 217, `sha256sum -c protected-paths.sha256`, `game.project`-Hash | rc 0 (269 s, 137 Lua-Module, 1412 Python-Tests); `frostfire_circuit` PASS; alle geschützten Hashes OK; `game.project` e2e0641a6fb0 unverändert. `./tools/defold build` und `smoke` nicht gelaufen (am Spiel nichts geändert) |
+

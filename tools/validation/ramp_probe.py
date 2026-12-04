@@ -159,6 +159,7 @@ ROUTE_SCENARIOS = {'pad': (0.0, 22, 0.0, False), 'pad_noisy': (0.07, 22, 0.0, Fa
                    'lat15': (0.0, 22, 1.5, False), 'lat30': (0.0, 22, 3.0, False), 'lat45': (0.0, 22, 4.5, False), 'lat60': (0.0, 22, 6.0, False), 'lat90': (0.0, 22, 9.0, False),
                    'dog20': (0.0, 22, 0.0, False, 2.0), 'dog40': (0.0, 22, 0.0, False, 4.0), 'dog60': (0.0, 22, 0.0, False, 6.0), 'dog90': (0.0, 22, 0.0, False, 9.0), 'dog120': (0.0, 22, 0.0, False, 12.0),
                    'pad15': (0.0, 15, 0.0, False), 'pad16': (0.0, 16, 0.0, False), 'pad17': (0.0, 17, 0.0, False),
+                   'pad19': (0.0, 19, 0.0, False), 'pad20': (0.0, 20, 0.0, False), 'pad21': (0.0, 21, 0.0, False), 'pad23': (0.0, 23, 0.0, False), 'pad24': (0.0, 24, 0.0, False),   # S5-25: the window of the Hellfire Leap (minimum speed 22.2 m/s by design)
                    'fall10': (0.0, 10, 0.0, False, 0.0, 22), 'fall14': (0.0, 14, 0.0, False, 0.0, 22)}   # fall*: start at that speed, after the recovery the pilot drives the road at 22 m/s (the basis of cut_probe.py's timed falls, S5-20)   # dog*: the line is pushed sideways 14 m before the mouth, so the kart meets the mouth at an angle      # lat*: the approach starts shifted sideways and must find the mouth
 
 

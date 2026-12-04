@@ -95,6 +95,8 @@ Analytische Schätzung aus Impuls, Rampenhöhe und `9,81 × gravity_multiplier` 
 
 **Korrektur durch S5-21 (Engine, Iron Chorus, Abschnitt 10.3):** die gemessenen Flugzeiten des `speaker`-Paars sind 1,17 s (normal) und 1,57 s (risk), nicht 1,25 / 1,64 s; der Anfang des Landestreifens wird dadurch erst ab **18,5 m/s (normal)** und **21,0 m/s (risk)** erreicht (gemessen: normal 18 m/s ohne, 20 m/s mit sauberer Landung; risk 20 m/s ohne, 21 m/s mit perfekter Landung). **Korrektur durch S5-23 (Engine, Cathedral Circuit, Abschnitt 12.4):** gemessen erreicht `gap` den Streifen normal ab 16 m/s, Risiko ab 20 m/s; `bell` normal ab 18 m/s, Risiko ab 20 m/s (Flugzeiten 1,13 / 1,57 und 1,15 / 1,63 s statt 1,21 / 1,64 und 1,24 / 1,70 s). **Korrektur durch S5-22 (Engine, Razorline Riot, Abschnitt 11.3):** `kicker` fliegt 1,00 / 1,38 s (statt 1,08 / 1,45 s); gemessen erreicht normal den Streifen ab 15 m/s (14 m/s nicht), risk ab 19 m/s (18 m/s 0,3 m zu kurz). **Korrektur durch S5-24 (Engine, Thunderforge, Abschnitt 13.5):** `hammer` fliegt 1,18 / 1,70 s (statt 1,27 / 1,76 s); gemessen erreicht normal den Streifen ab 15 m/s (14 nicht), Risiko ab 21 m/s (20 nicht). Die Tabelle bleibt die analytische Schätzung; das letzte Paar (`valhalla`) ist noch nicht in der Engine gemessen (S5-25) und dürfte um 1 bis 2 m/s höher liegen.
 
+**Bestätigung durch S5-25 (Engine, Frostfire Run, Abschnitt 14.3, 14.5):** `valhalla` landet normal ab **14 m/s** sauber (Rechnung 13,1; bei 12 m/s kurz, `none`) und risk ab **16 m/s** perfekt (Rechnung 16,3), Flugzeiten 1,07 / 1,48 s; die Rechnung stimmt hier auf 1 m/s. Die Routenbrücke `hellfire_leap` trägt ab **21 m/s** am Absprung (gemessen 20,5 bis 21,8 m/s; bei 20 m/s `failed:deck`), nicht erst ab dem Registerwert 22,2 m/s.
+
 Lesart: der Anfang des Streifens liegt für jede Rampe unter dem Höchsttempo (das Gate verlangt mindestens 5 m/s Reserve); den perfekten Streifen weit hinten erreicht nur ein schneller, sauber angefahrener Sprung (das ist die Belohnungsstufe).
 
 ## 4. Wie die KI die Elemente benutzt (ohne Algorithmus zu ändern)
@@ -197,7 +199,7 @@ Gemeinsamer Rahmen (S5-21 bis S5-25 je Strecke; Feld, Fahrer, Seeds festhalten):
 | **S5-22** (ERLEDIGT 2026-12-03, Abschnitt 11) | `razorline_riot` | `catwalk_cut`, `kicker` (Paar), `cut_kicker`; **Abkürzung B FEHLT** | `cut_probe` 17/17, Gewinn 2,16 s, Fall 2,32–4,54 s; Census 66 % | Rampenpaar `kicker` in der Engine; Catwalk Cut bei Regen; schräge Landung; Verkehr |
 | **S5-23** (ERLEDIGT 2026-12-03, Abschnitt 12) | `cathedral_of_ash` | `cloister_cut`, `broken_gallery`, `gap`, `bell`, `gallery_kicker` | `cut_probe` 17/17, Gewinn 1,78 s; Census: Gallery im Regen 8 Stürze | Rampenpaare `gap` und `bell` in der Engine; Gallery bei Regen (F-3); Cloister mit Verkehr; Namensregel O-01 |
 | **S5-24** (ERLEDIGT 2026-12-04, Abschnitt 13) | `machine_reign` | `broken_bridge`, `furnace_cut`, `maintenance_cut`, `hammer`, `bridge_kicker` | `cut_probe` 17/17, Gewinn 1,77 s; Furnace: zwei Dampfdüsen (stehen auf der Straße, nicht im Korridor, S5-24); **F-1** (O-78, in S5-24 behoben) | **O-78 umsetzen** (Vertrag in `11-open-issues.md` §4s.1: eine Bedingung in `special.think`, Rennen der vier anderen Strecken Bit für Bit gleich, Tunnelquote vorher/nachher); `hammer` in der Engine; Dampfdüsen im Verkehr; Tunnel mit Pilot und mit KI |
-| **S5-25** | `frostfire_run` | `high_road`, `hellfire_leap`, `glacier_cut`, `valhalla`, `leap_kicker` | `cut_probe` 17/17, Gewinn 3,29 s, Fall 7,2–11,4 s; Census Leap im Schnee 15 % Stürze (F-3) | `valhalla` in der Engine; Leap bei Schnee; High Road (F-2) |
+| **S5-25** (ERLEDIGT 2026-12-04, Abschnitt 14) | `frostfire_run` | `high_road`, `hellfire_leap`, `glacier_cut`, `valhalla`, `leap_kicker` | `cut_probe` 17/17 (21 Szenarien je Route inkl. neuer Fenster 19–24 m/s), Gewinn Pad 2,60 / 4,18 / 2,05 s, Fall 7,2–11,4 s; Census Leap im Schnee 7,6 % Stürze | **keine Spieländerung** (bereits erfüllt); `valhalla` in der Engine; Leap bei Schnee; Fallen; Pin der freien Gasse; **O-103 bis O-105** |
 | **S5-26** | alle | alle 11 Abkürzungen, 16 Rampen | Register, Census, Engine (dieses Dokument) | Vergleichstabelle, Erfolgsquote über mehrere Seeds, Sichtbarkeit der Sprünge (keine unsichtbare Korrektur, keine Partikel-Verdeckung, vgl. `tests/vfx_jumps.lua`), Diff der geschützten KI-Dateien |
 
 ## 8. Reproduktion
@@ -709,3 +711,108 @@ Nicht gefunden: ein falsches Race-Gate, ein Landeteleport, eine Rampe ohne errei
 ### 13.9 Nicht geprüft (NOT TESTED)
 
 Ein Mensch (Hand, Lenkrad, echtes Gamepad); ein Mensch mit der KI im Verkehr auf den Routen (die Engine-Läufe parken die anderen Karts; „dichter Verkehr“ für Abkürzung B ist nur über die zwölf-Fahrer-Rennen ohne Engine belegt: Furnace Cut 56 bis 83 % Nutzung bei 0 Fehlern, aber nicht auf Hand-Ebene); Verschleiß und Reifenwahl in der Engine; Schnee (Thunderforge kennt `rain_front`); Wetter-Varianten außer erzwungenem Starkregen; Pad-Folge Hammer-Risiko → Tunnel; die Spuren zwischen den gemessenen an den Pressen und Düsen; ein Mensch, der den Pressen ausweicht; der Streifenanfang feiner als 1 m/s; Lesbarkeit auf einem Monitor (Xvfb, CPU-Rasterizer).
+
+## 14. S5-25: Frostfire Run (`frostfire_run`), jedes Element einzeln (Engine, Gamepad-Pfad, Rennen mit der KI)
+
+Start-Commit `cca32796`, Branch `0.2.0-alpha.1`. **Kein Eingriff ins Spiel:** nichts in `game/` geändert, `game.project` unverändert, geschützte KI-Dateien unberührt. Erweitert wurden nur Messwerkzeuge (`tools/validation/ramp_probe.py`: Szenarien `pad19/20/21/23/24` für das Fenster der Hellfire Leap) und ein Gate (`tests/track_elements.lua`: Pin der freien Gasse der Valhalla-Rampen, 297 statt 295 Assertions). Methode wie 10 bis 13: Engine (Defold 1.14.1 Debug, Xvfb, virtuelles Xbox-Gamepad, Fixture `game/main/cut_probe.lua`) für jedes Element einzeln, danach zwölf Rennen mit zwölf Fahrern ohne Engine (`track_elements_probe.lua census`). Rohdaten: `baseline/S5-25-frostfire-*.txt`, Bilder `build/evidence/frostfire_run/s5-21-shots/` (29 Bilder, 1280 × 720 und 1280 × 800).
+
+### 14.1 Bestand (Register, unverändert gegenüber 3.4)
+
+| Element des Pakets | Vorhanden | Anmerkung |
+|---|---|---|
+| Abkürzung A `high_road` | ja | Brücke ohne Luftstück und ohne Sprung, Knoten 70 → 105, Gate 9, 8,0 / 11,5 m breit, Zeitlimit 18 s, keine Wandstrafe |
+| Abkürzung B `hellfire_leap` | ja | Brücke mit Sprung über Lava (`leap_kicker`, Sprung B), Knoten 145 → 184, Gate 13, Mindesttempo 22,2 m/s im Register |
+| Zusatz `glacier_cut` | ja | Korridor auf 13 m, 6,0 m breit, Mundloch 9,5 m, Knoten 220 → 251, Gate 16 (Bestätigungs-Gate 4), Wand ab 6,0 × 0,45, Zeitlimit 10 s; die Race-Gates liegen **nicht** an den Mundlöchern (kein Fall wie O-78) |
+| Sprung A `valhalla` (Paar) | ja | Knoten 283, Straße 24 m; normal −5,5 (9,0 m, Höhe 1,4, Impuls 7,0), Risiko +6,0 (5,0 m, Höhe 2,6, Impuls 9,6); freie Gasse −1,0 bis +3,5 m (jetzt gepinnt) |
+| Sprung B `leap_kicker` | ja | Routensprung am Punkt 4 der Hellfire Leap, das Routendeck ist die Landung |
+| Fallen und Barrieren | ja | sechs Fallen (`ice_fall_1/2`, `lava_vent_1/2`, `steam_vent_1/2`), keine auf einem Mundloch, keine Barriere auf einer Route |
+
+### 14.2 Abkürzung A `high_road` (Pad, trocken)
+
+| Szenario | Ergebnis |
+|---|---|
+| `pad` 22 m/s | abgeschlossen, Gate 10,32 s gegen Straße 12,92 s (**+2,60 s**) |
+| `pad25` / `pad18` / `pad14` / `pad10` | abgeschlossen, +2,34 / +3,08 / +3,96 / +5,16 s (der Gewinn wächst mit dem Weg, nicht mit dem Risiko) |
+| `pad_noisy`, `lat15..90`, `dog20..120` | alle abgeschlossen (10,37–11,62 s); die Brücke verzeiht jede Schräge, selbst der Winkeleintritt von 12 m (`dog120`) endet mit 1 Wand und 11,62 s |
+| Schnee (`heavy_snow`) | `pad` 10,45 s gegen Straße 13,03 s (+2,58 s), `pad18` +3,13 s: kein Unterschied zu trocken |
+
+Die Brücke ist **ohne Risiko**: kein Sprung, keine Wandstrafe, 8 m breit, Zeitlimit 18 s weit entfernt. Der Gewinn ist ein Wegvorteil (Register 0,6 s Zeit für ein 53 m kürzeres Stück bei der Planungsgeschwindigkeit, die Engine misst für einen fehlerfreien Piloten mehr: +2,60 s bei 22 m/s). Die KI nutzt sie in 77 bis 90 % der Fälle und gewinnt **−0,05 bis −0,34 s** (trocken), im Schnee −0,42 bis +0,03 s: **kein sicherer Bonus**, die KI bremst auf der Brücke mehr als auf der Straße. Entscheidung O-79 (High Road beibehalten) bleibt gültig; **O-103** hält fest, dass der menschliche Gewinn (+2,6 s je Durchfahrt, rund 2,5 % einer Runde von rund 103 s) über dem Register (0,6 s) liegt.
+
+### 14.3 Abkürzung B `hellfire_leap` und Sprung B `leap_kicker` (Pad)
+
+| Szenario (trocken) | Absprung | Landung | Ergebnis | Gate-Zeit |
+|---|---|---|---|---|
+| `pad` / `pad_noisy` 22 m/s | 22,3 m/s | 22,4 m/s, Flug 1,47 s | abgeschlossen | 8,75 / 8,68 s (Straße 12,93 s: **+4,18 s**) |
+| `pad25` / `pad24` / `pad23` | 24,9 / 24,1 / 23,7 | gleich | abgeschlossen | 7,83 / 8,07 / 8,35 s |
+| **`pad21`** | 21,8 m/s | 21,0 m/s, Flug 1,53 s | abgeschlossen | 9,08 s |
+| **`pad20`** | 20,5 m/s | **15,3 m/s**, Flug 1,83 s | **`failed:deck`**, 1 Wiedereinstieg | 19,80 s |
+| `pad19` / `pad18` / `pad14` | 19,2 / 18,0 / 14,3 | 15,3 / 15,5 / 14,6 | `failed:deck` | 20,58 / 21,47 / 25,88 s |
+| `pad10` / `fall10` | 10,0 / 10,5 | 10,4 / 10,6 | `failed:recovery` | 34,05 / 24,02 s |
+| `fall14` | 14,4 | 14,1 | `failed:deck`, Rückkehr, danach Straße mit 22 m/s | 21,02 s |
+| `lat15..90`, `dog20..90` | 22,5 bis 23,3 | 22,0 bis 22,9 | abgeschlossen | 8,68–8,97 s |
+| `dog120` (Winkeleintritt 12 m) | – | – | verfehlt, kein Eintritt (`open`), die Strecke bleibt auf der Straße | 8,77 s |
+
+**Mindesttempo am Absprung gemessen 20,5 bis 21,8 m/s, Fenster ab 21 m/s sauber, ab 20 m/s Fall** (Register 22,2 m/s; die Rechnung liegt 0,4 bis 1,2 m/s darüber, wie in 3.6). Schnee: dieselbe Grenze (`pad21` abgeschlossen 9,12 s, `pad20` und `pad18` `failed:deck` 20,03 / 21,65 s, `fall14` 21,32 s), Absprung bis 23,1 m/s bei 22 m/s Vorgabe. **Zeitwirkung:** +4,18 s bei sauberem Sprung gegen −5,9 s im Fall bei 18 m/s (`pad18` 21,47 s gegen Straße `road18` 15,58 s) und −7,5 bis −8,7 s im Fall der KI (Rennen, 14.7): Risiko und Gewinn stehen im Verhältnis, der Fall ist erkennbar (Lava, Flug 1,8 s) und fahrbar (Wiedereinstieg an der Strecke, `failed:deck`/`failed:recovery`, kein Landeteleport außerhalb der gesetzten Wiedereinstiegspunkte). Die Steuerbarkeit nach der Landung ist erhalten (`lat`/`dog`-Läufe laufen zum Folge-Gate weiter).
+
+### 14.4 Zusatz `glacier_cut` (Pad)
+
+| Szenario | Ergebnis |
+|---|---|
+| `pad` 22 m/s | abgeschlossen, 6,98 s gegen Straße 9,03 s (**+2,05 s**); Schnee 7,00 s gegen 9,38 s (+2,38 s) |
+| `pad25` / `pad18` / `pad14` / `pad10` | abgeschlossen, +1,93 / +2,33 / +2,93 / +3,75 s |
+| `lat15..90` | abgeschlossen (7,00 s): ein schräger Eintritt wird vom Korridor geführt |
+| `dog20..120` | abgeschlossen mit 0 bis 2 Wänden (6,98 bis 8,02 s) |
+| **`pad_noisy`** (Lenkwackeln 0,07) | **`failed:wall`** bei Gate-Zeit 7,32 s (Wandstrafe: Kontakt ab Schwere 6,0 löscht die Route, `routes.lua`): erwartetes Verhalten der Wandstrafe, steht seit S5-20 in der Tabelle (3.5, `failed:wall`, −1,46 s, 4 Wände bei 12 m/s) |
+
+Die Eisröhre ist die **engste fehlerfrei fahrbare** Route der Strecke (6,0 m), ein Wackeln des Piloten verliert sie, ein sauberer Pilot nicht. Das ist der Preis der Abkürzung (Wandstrafe 0,45 und Abbruch ab Schwere 6,0); die Rückkehr auf die Straße ist fahrbar (`failed:wall`, die Kontrolle bleibt beim Fahrer). Anders als alle acht Korridore der Strecken S5-21 bis S5-24 verliert hier der wackelnde Pilot die Route, weil die Röhre 6,0 m breit ist bei Wänden bis 13 m Höhe: **O-104** (Beobachtung, kein Fehler).
+
+### 14.5 Sprung A: `valhalla_normal` und `valhalla_risk` (Pad)
+
+| Rampe | Fenster (Landestreifen) | 22 m/s Flug / Aufprall | Zeit gegen Straße (7,8 s) | Fehlversuche |
+|---|---|---|---|---|
+| normal (9,0 m) | sauber ab 14 m/s (bei 12 m/s `none`: kurz gelandet, kein Fehler, kein Wiedereinstieg) | 1,07 s / 10,3 | 8,4 s (**−0,6 s**, bei 25 m/s −0,5 s) | 0 von 17 |
+| Risiko (5,0 m) | perfekt ab 16 m/s (12 bis 15 m/s `none`) | 1,48 s / 14,4 | 7,7 s (**+0,1 s**, bei 25 m/s +0,1 s) | 0 von 17; 1 Wand bei Versatz 4,4 m und bei spätem Eintritt |
+
+Beide Rampen tragen **Tempo, keine Rundenzeit**: die normale Rampe kostet 0,5 bis 0,6 s gegen die freie Gasse, die Risiko-Rampe ist zeitneutral und gibt die perfekte Landung; die Reserve gegen das Fenster ist bei 22 m/s 8 m/s (normal) und 6 m/s (Risiko). Schnee: identisch (alle `clean` / `perfect`, Aufprall 10,0–10,5 / 14,4–14,7). Das passt zu `hammer`, `gap` und `speaker` (O-84 a, O-91, O-99); **O-105** ordnet es dem Rampenvergleich in S5-26 zu.
+
+### 14.6 Fallen und Barrieren (Pad, sechs Fallen, Spur 0 und ±6)
+
+| Falle | Mittelspur (6 Anfangswerte) | Randspur | Wirkung |
+|---|---|---|---|
+| `ice_fall_1` / `ice_fall_2` (Pressen) | **0 Treffer in 12 Läufen** | +6,0: 4 von 6 und 4 von 6 Läufen treffen | Geschwindigkeit fällt auf unter 0,3 m/s (niedrigster Wert in 1,5 s danach 0,06–0,28 m/s), dann frei |
+| `lava_vent_1` / `lava_vent_2` | 0 Treffer in 12 Läufen | +6,0: 2 von 6 (`lava_vent_1`), −6,0: 0 von 6 | Verlangsamung 22,4 → 19,0 m/s, kein Stopp |
+| `steam_vent_1` / `steam_vent_2` | 0 Treffer in 12 Läufen | +6,0: Treffer mit Wandkontakt des Piloten | Verlangsamung bis 16,7 m/s, bei Wandkontakt Wiedereinstieg des Piloten (Messpilot, wie S5-24 S24-10) |
+
+Alle Fallen stehen am Rand oder vor Straßenabschnitten, **keine auf einem Mundloch, einem Absprung oder einer Landezone** der fünf Elemente; die freie Gasse der Straße ist sauber. Die KI trifft Fallen selten (zwölf Rennen: nur `ice_fall_2` ein- bis dreimal je Rennen, im Schnee zusätzlich einmal `lava_vent_1`). Der `lava_vent_2` bei −6,0 / 140 m endet mit 7 Wänden und 3 Wiedereinstiegen (`reached=0`): Messpilot an der Strecke vorbei, kein Fehler der Falle.
+
+### 14.7 Rennen mit der echten KI (zwölf Rennen, zwölf Fahrer)
+
+Headliner 731/741/751/761 und Legendary Set 731/741, trocken (Wettersaat 11) und Schnee (`snow_front`, Wettersaat 41); trockene Rennen mit Wettersaat 11 und 41 sind bitgleich (`DIGEST` `2e835ab1`). Alle zwölf Rennen enden mit voller Rundenzahl (7 bzw. 11 Runden).
+
+| Route | Trocken (6 Rennen) Einfahrten / abgeschlossen / Sturz | Nutzung | Gewinn (KI) | Schnee (6 Rennen) | Nutzung | Gewinn (KI) |
+|---|---|---|---|---|---|---|
+| `high_road` | 497 / 497 / 0 | 77–90 % | −0,34 bis −0,05 s | 503 / 502 / 1 | 80–90 % | −0,42 bis +0,03 s |
+| `hellfire_leap` | 465 / 455 / **10** (2,2 %), Sturz 18,7–19,1 s gegen Straße 10,3–10,8 s | 70–81 % | +3,00 bis +3,52 s | 423 / 391 / **32** (7,6 %), Sturz 19,4–20,3 s | 58–75 % | +4,74 bis +5,42 s |
+| `glacier_cut` | 482 / 482 / 0 | 76–83 % | +0,35 bis +0,48 s | 493 / 493 / 0 | 76–87 % | +0,27 bis +0,78 s |
+
+Rampen (Summe über die sechs Rennen): `valhalla_normal` sauber 66–97 von 67–97 Anläufen, `valhalla_risk` perfekt 2 bis 9 je Rennen (die KI wählt das Risiko selten, wie in S5-20), keine Fehlversuche; `leap_kicker` 59 bis 106 Absprünge je Rennen. Rennende: trocken 6 von 6 beendet (Wände 3, Wiedereinstiege 10); Schnee 6 von 6 beendet (Wände 4, Wiedereinstiege 41). Die Werte stimmen mit dem Stand aus S5-20 überein (Hellfire Leap +3,68 s, 77 % Nutzung, 16 Stürze; High Road −0,26 s; Glacier Cut +0,48 s): **kein Unterschied, weil nichts an der Strecke oder der KI geändert wurde**. Kein Landeteleport, keine falsche Gutschrift: Race-Gates 9, 13 und 16 nur nach Abschluss der Route (Stürze zählen das Folge-Gate erst nach der Rückkehr, `frostfire_cuts` 73 PASS).
+
+### 14.8 Befunde S5-25 und Übergaben
+
+| ID | Befund | Beleg | Maßnahme |
+|---|---|---|---|
+| S25-1 | **Keine sichere Abkürzung mit unverhältnismäßigem Bonus:** High Road +2,60 s (Pad, kein Risiko, KI −0,2 s), Glacier Cut +2,05 s (Wandstrafe), Hellfire Leap +4,18 s gegen −5,9 bis −8,7 s im Fall | 14.2–14.4, 14.7 | bereits erfüllt, keine Änderung |
+| S25-2 | **Hellfire Leap: Mindesttempo am Absprung 20,5 bis 21,8 m/s**, Fenster ab 21 m/s sauber (Register 22,2), im Schnee gleich; die KI stürzt im Schnee 7,6 % (32 von 423), trocken 2,2 % | 14.3, 14.7 | bereits erfüllt (erkennbares Risiko, fahrbare Rückkehr); Register korrigiert (3.6); **O-106** (kein Hinweis auf das Mindesttempo) |
+| S25-3 | High Road gewinnt für Menschen +2,6 s, nicht 0,6 s (Register) | 14.2 | Dokument; **O-103** |
+| S25-4 | Glacier Cut: Wackelpilot verliert die Route (6,0 m Röhre, Wandstrafe), wie in S5-20 | 14.4 | Beobachtung; **O-104** |
+| S25-5 | Valhalla: normal −0,6 s, Risiko +0,1 s (zeitneutral), Fenster 14 / 16 m/s, im Schnee gleich | 14.5 | keine Änderung; **O-105** |
+| S25-6 | Fallen sind nicht auf den Elementen; Mittelspur 0 Treffer in 36 Läufen | 14.6 | bereits erfüllt |
+| S25-7 | Race-Gates 13 und 16 liegen nicht an Mundlöchern (kein O-78); die Gutschrift gilt erst nach der Route; zwölf Rennen mit voller Rundenzahl; keine Teleports | 14.1, 14.7 | bereits korrekt |
+| S25-8 | Portale (`HIGH ROAD`, `HELLFIRE LEAP`, `GLACIER CUT`), Pfeiltafeln, Leitlinien, die Valhalla-Rampen (Chevrons, `VALHALLA DESCENT`-Banner) und der Absprung der Leap bei 1280 × 720 und 1280 × 800 sind lesbar; kein Befund | 08 §6 | keine |
+| S25-9 | Pin der freien Gasse (−1,0 bis +3,5 m, 9,0 / 5,0 m) für Valhalla in `tests/track_elements.lua` (297 Assertions) | 10 §8 | neu (nur Test) |
+
+Nicht gefunden: ein falsches Race-Gate, ein Landeteleport, eine Rampe ohne erreichbaren Landestreifen, ein Wiedereinstieg ohne Rückkehr, eine Route, die ein Rennen blockiert, ein bewiesener Fehler an einem der fünf Elemente.
+
+### 14.9 Nicht geprüft (NOT TESTED)
+
+Ein Mensch (Hand, Lenkrad, echtes Gamepad); ein Mensch mit der KI im Verkehr auf den Routen (die Engine-Läufe parken die anderen Karts, „dichter Verkehr“ für die Hellfire Leap nur über die zwölf-Fahrer-Rennen ohne Engine belegt: Nutzung 58 bis 81 %, Stürze 2,2 % trocken, 7,6 % im Schnee); Reifenwahl und Verschleiß in der Engine (die Engine-Läufe wählen keinen Reifen); Wetter außer erzwungenem Schnee (`heavy_snow`); eine schräge Landung der Hellfire Leap von Hand (nur `lat`/`dog` vor dem Absprung); Pad-Folge Valhalla → Glacier Cut; die Spuren zwischen den gemessenen an den Fallen; der Wiedereinstieg des Menschen nach `failed:wall` an der Glacier Cut mit echtem Gamepad.

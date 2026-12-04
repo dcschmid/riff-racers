@@ -117,7 +117,7 @@ Konstruierte Zustände auf dem Zwölf-Fahrer-Prüfstand von `tests/strategy.lua`
 
 Mutationen, alle rot: zusätzliches Merkmal (`nerve`) gelesen; Wahrnehmungsrauschen auf 40 %; Schreiben in den Fahrer; Schaden eines Fahrers wirkt auf alle.
 
-## 8. S5-20: das Elementregister (`tests/track_elements.lua`, 295 Assertions seit S5-24, rund 1 s)
+## 8. S5-20: das Elementregister (`tests/track_elements.lua`, 297 Assertions seit S5-25, rund 1 s)
 
 Gegen die echten, von der Laufzeit gebauten Strecken (kein Rennen, keine Engine); schreibt den Bestand fest (Zahl und Namen), damit eine Änderung das Register (`04-shortcuts-and-jumps.md`) mitzieht, und prüft jedes Element gegen die Regeln, auf die der Routencode sich schon stützt.
 
@@ -133,6 +133,7 @@ Gegen die echten, von der Laufzeit gebauten Strecken (kein Rennen, keine Engine)
 | TE-T8 (S5-23) | Cathedral Circuit, Gap und Bell: freie Gasse zwischen den Rampen (Gap −1,0 bis +3,0 m, Bell −3,0 bis +1,0 m) und Breiten 8,0 / 5,0 m (die Ergebnisse in `04-shortcuts-and-jumps.md` §12 hängen daran); Mutation Breite 8,5: rot |
 | TE-T9 (S5-23 Nachtrag) | Pendel und Gargoyles: `RIFF_TRACK=cathedral_of_ash xvfb-run -a python3 tools/validation/ramp_probe.py <dmengine> hazard bell_pendulum 4.2 60 68 76 84 92 100 108 116 124` (und `gargoyle_1`, Spuren 0 / 6 / -6); `RAMP_HOLD_LANE=1 RAMP_BEFORE=125 … bell_normal s22`; Census zählt `hazard_hit` (`track_elements_probe.lua census`). Messwerkzeuge, keine Pass-Schwelle; Ergebnisse in `04-shortcuts-and-jumps.md` §12.8 |
 | TE-T10 (S5-24) | Thunderforge, Hammer: freie Gasse zwischen den Rampen von −1,0 bis +3,5 m und Breiten 9,0 / 5,0 m (die Ergebnisse in `04-shortcuts-and-jumps.md` §13 hängen daran); Mutation Breite 9,5: rot (295 Assertions). In `tests/thunderforge_cuts.lua` (83 Prüfungen, davor 70): **O-78**, `special.think` macht die KI am Mundloch bereit (`entry_ready`): nur `maintenance_cut` ist ein Gate früher bereit, jede andere Route nur beim Entry-Gate, zwei Gates davor und danach nie; ohne die Korrektur rot. Bit-Beweis der anderen Strecken: `census` zeigt `DIGEST`, 16 von 16 Rennen identisch (`baseline/S5-24-thunderforge-o78-bitcompare.txt`) |
+| TE-T11 (S5-25) | Frostfire Run, Valhalla: freie Gasse zwischen den Rampen von −1,0 bis +3,5 m und Breiten 9,0 / 5,0 m (die Ergebnisse in `04-shortcuts-and-jumps.md` §14 hängen daran; der Pin ist der des Hammer, jetzt für beide Strecken); Mutation Risiko-Breite 5,5 in `track.lua`: rot (`found -1.0 to 3.25`), danach zurückgesetzt (297 Assertions) |
 
 Mutationen, alle rot: Mundloch-Ausnahme entfernt; eine zusätzliche Abkürzung erwartet; eine dritte Sprungstelle erwartet; Routenlänge umgekehrt; Landetempo-Grenze verschärft.
 
@@ -168,5 +169,8 @@ RIFF_TRACK=machine_reign xvfb-run -a python3 tools/validation/ramp_probe.py <dme
 RIFF_TRACK=machine_reign RAMP_ROAD_LANE=1.2 xvfb-run -a python3 tools/validation/ramp_probe.py <dmengine> hammer_normal s12 s14 s15 s16 s17 s18 s19 s20 s21 s22 s23 s25 a10 a20 late road22 road25   # S5-24, Hammer (hammer_risk ebenso)
 RIFF_TRACK=machine_reign xvfb-run -a python3 tools/validation/ramp_probe.py <dmengine> hazard hammer_1 6.0 60 76 92 108 124 140 --timeout 45   # S5-24, Pressen (hammer_2 -5.5, Freigasse 1.2; Spur -7 an den Düsen: Rückholschleife des Piloten, Lauf bis Zeitlimit)
 RIFF_TRACK=machine_reign RAMP_HOLD_LANE=1 RAMP_BEFORE=217 xvfb-run -a python3 tools/validation/ramp_probe.py <dmengine> hammer_risk s22 --timeout 60   # S5-24, Anfahrt durch die Pressen (RAMP_BEFORE 185 bis 265)
+RIFF_TRACK=frostfire_run RAMP_ROAD_LANE=1.2 xvfb-run -a python3 tools/validation/ramp_probe.py <dmengine> valhalla_normal s12 s14 s15 s16 s17 s18 s19 s20 s21 s22 s23 s25 a10 a20 late road22 road25   # S5-25, Valhalla (valhalla_risk ebenso)
+RIFF_TRACK=frostfire_run xvfb-run -a python3 tools/validation/ramp_probe.py <dmengine> route hellfire_leap pad pad25 pad24 pad23 pad21 pad20 pad19 pad18 pad14 pad10 fall10 fall14 road road25 road18 lat15 lat30 lat60 lat90 dog20 dog40 dog60 dog90 dog120   # S5-25, Fenster der Hellfire Leap (21 m/s); Schnee: RIFF_EXTRA_CONFIG=racing.weather_state=heavy_snow
+lua tools/validation/track_elements_probe.lua census headliner frostfire_run 731 41 snow_front   # S5-25, Schnee-Rennen (Aufruf über tools/validation/run_lua.py)
 python3 tools/validation/run_lua.py tools/validation/track_elements_probe.lua census headliner machine_reign 731 11   # S5-24: letzte Zeile DIGEST = Fingerabdruck des Rennens (Bit-Vergleich vor/nach einem KI-Eingriff)
 ```

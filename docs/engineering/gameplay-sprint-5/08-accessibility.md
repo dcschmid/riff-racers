@@ -91,3 +91,18 @@ Geprüft wird wie in §2 bis §4, ob ein Mensch am Bildschirm erkennt, wo Abkür
 **Befund O-101 (Kamera), behoben am 2026-12-04 auf Auftrag des Inhabers:** beim Einfahren in den Maintenance Tunnel war das Bild für rund 0,3 s schwarz und das Kart nicht zu sehen. Ursache (gemessen): das Portal-Modell `tf-tunnel-portal.glb` war ein geschlossener Block ohne Öffnung (Türplatte statt Tor); die Kollision ließ Kart und Kamera hindurch, die Sicht nicht (Kamera 5,2 m über der Straße, Protokoll `cam=`). Das Modell hat jetzt eine Öffnung 13,4 × 8,4 m (im Spiel 8,84 m) mit Laibung; Schild, Streifenrahmen und Sturz sind unverändert (11 §4w O-101). Bild 1280 × 720 nach der Änderung: bei 2,8 s Kart vor dem offenen Tor mit Blick in den Tunnel, bei 3,2 s Kart im Tunnel sichtbar. **Befund O-102 (HUD), behoben am 2026-12-04 auf Auftrag des Inhabers:** die Zeile `<NAME>  /  HOLD THE LINE` war für `MAINTENANCE TUNNEL` zu lang für ihre Spalte (340) und endete mit `...`; die Spalte ist jetzt 400 Einheiten breit (`w_guidance.lua`, `layout.lua` `BC`), die Zeile steht in der Engine ganz (1280 × 720, Bild bei 3,4 s). 400 ist die Grenze: bei HUD-Maßstab 120 % stieße eine breitere Spalte an das Reifenfeld rechts (`hud_ui`).
 
 Grenzen (NOT TESTED): kein zweiter Fahrer; keine Starkregen-Bilder; keine Bilder ohne Assist; keine Bilder der Pressen und Düsen; Größenbeurteilung aus dem Layout und CPU-Rasterizer-Bildern, nicht am Monitor; die Dauer der dunklen Phase im Tunnel ist nicht gemessen (nur Bilder bei 2,6 / 3,0 / 3,4 s).
+
+## 6. S5-25: Streckenlesbarkeit auf Frostfire Run (1280 × 720 und 1280 × 800)
+
+Wie §2 bis §5: 29 echte Bilder des Spiels (Defold 1.14.1 Debug, Xvfb mit CPU-Rasterizer, Rennkamera, HUD an, ein Bild je Lauf) aus `tools/validation/ramp_probe.py` in `build/evidence/frostfire_run/s5-21-shots/`, Zeiten ab dem Start der Route.
+
+| Element | Woran man es sieht (Wort, Form, Farbe) | Lesbar bei 1280 × 720 und 1280 × 800? | Anmerkung |
+|---|---|---|---|
+| High Road (Einfahrt, 1,6 s) | Portalbalken `HIGH ROAD` mit Hörnern, gelbe Leitplanken, Pfeil `260 M` | ja, beide Größen | Brücke wirkt als erhöhter, breiter Weg |
+| Hellfire Leap (Einfahrt 1,6 s; Absprung 3,0 / 3,4 s) | Portal `HELLFIRE LEAP` mit Flammen, orange Leitkanten, Checker-Kicker am Brückenende, Lava rechts und links | ja, beide Größen; Absprung 230 m / 220 m vor dem Ziel gut zu sehen | kein Hinweis auf das Mindesttempo (kein Schild, nur das Bild); **O-106** |
+| Glacier Cut (Einfahrt 1,6 s; Röhre 3,0 s) | Eisportal `GLACIER CUT`, Pfeiltafel `«`, gelb-schwarze Randstreifen, Röhre sichtbar schmal | ja, beide Größen | Portalschrift im Eis kontrastarm, Pfeiltafel und Randstreifen tragen die Lesbarkeit |
+| Valhalla-Rampen (1,2 und 2,7 s) | Chevrons auf beiden Rampen (breit links, schmal rechts), orange Leitkanten, Banner `VALHALLA DESCENT`, Landestreifen gelb/schwarz | ja, beide Größen | die schmale Risiko-Rampe ist erkennbar schmaler |
+| Fallen (Pressen, Düsen, Lava-Öffnungen) | – | **NOT TESTED** (nicht im Bild): die Bilder gelten den Elementen | die Fallen stehen nicht auf den Elementen |
+
+Beobachtung HUD: bei 1280 × 800 liegt die Beschriftung `KM/H` am unteren Bildrand (alle Strecken gleich, kein Streckenbefund). Grenzen (NOT TESTED): keine Schneebilder, keine Bilder ohne Assist, kein zweiter Fahrer, Größenbeurteilung aus CPU-Rasterizer-Bildern, nicht am Monitor.
+
