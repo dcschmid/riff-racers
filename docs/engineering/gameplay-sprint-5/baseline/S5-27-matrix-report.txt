@@ -1,6 +1,6 @@
 ## Läufe
 
-Rennen gelesen: 130; Matrixrennen (trocken, Standard-Mensch): 75; Varianten: 35; ohne Pack-Pace (Messung): 20
+Rennen gelesen: 175; Matrixrennen (trocken, Standard-Mensch): 75; Varianten: 35; ohne Pack-Pace (Messung): 20; Slot 1 als KI (Messung): 45
 
 ## Matrix 5 Strecken x 5 Profile
 
@@ -185,6 +185,16 @@ Rennen gelesen: 130; Matrixrennen (trocken, Standard-Mensch): 75; Varianten: 35;
 | `frostfire_run` | legendary_set | 741 | 1066.7 / 1066.8 | 1087.6 / 1094.7 | 103.0 / 116.7 | 2.18 / 9.55 | 11 / 11 | zoe_volt / luca_moretti |
 | **Median headliner** | | 10 Rennen | | | 19.2 / 28.0 | | | |
 | **Median legendary_set** | | 10 Rennen | | | 59.4 / 66.0 | | | |
+
+## Slot 1 als KI (O-115, nur Messung: Boxen- und Reifenentscheidungen der KI im Menschen-Slot)
+
+| Profil | Rennen | Platz Slot 1 Autopilot (Median) | Platz Slot 1 als KI (Median) | Stopps Slot 1 Autopilot / als KI (Rennen mit Stopp) | Abstand 1.-12. Autopilot / als KI (Median, s) | Abstand 1.-letzte KI Autopilot / als KI (Median, s) | Sieger gleich |
+|---|---|---|---|---|---|---|---|
+| warm_up | 0 | NOT TESTED | | | | | |
+| opening_act | 0 | NOT TESTED | | | | | |
+| headliner | 15 | 7.0 | 4.0 | 0 / 3 | 18.5 / 16.4 | 16.8 / 15.4 | 12 von 15 |
+| encore | 15 | 12.0 | 8.0 | 0 / 10 | 34.9 / 23.4 | 22.2 / 23.4 | 7 von 15 |
+| legendary_set | 15 | 12.0 | 6.0 | 0 / 15 | 60.2 / 34.7 | 25.9 / 32.0 | 7 von 15 |
 
 ## Integrität
 

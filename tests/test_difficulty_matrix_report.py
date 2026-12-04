@@ -9,10 +9,11 @@ sys.path[:0] = [str(ROOT / 'tools/validation')]
 import difficulty_matrix_report as dm
 
 
-def race_lines(profile, track, seed, scenario='-', human='-', times=(100.0, 101.0, 103.5), laps=3):
+def race_lines(profile, track, seed, scenario='-', human='-', times=(100.0, 101.0, 103.5), laps=3, slot=None):
     """A made-up race: len(times) drivers, driver i finishes at times[i] in `laps` equal laps."""
     tag = f'{profile} {track} {seed} 11 {scenario}'
-    lines = [f'DM RACE {tag} human={human} laps={laps} drivers={len(times)} finished={len(times)} elapsed={max(times)} ticks=1 phase=finished']
+    slot_field = f' slot={slot}' if slot else ''
+    lines = [f'DM RACE {tag}{slot_field} human={human} laps={laps} drivers={len(times)} finished={len(times)} elapsed={max(times)} ticks=1 phase=finished']
     for i, t in enumerate(times, 1):
         place = i
         lines.append(f'DM D {tag} #{i} driver=d{i} kart=k{i} grid={i} pos={place} finish={t:.3f} best={t / laps:.3f} laps={laps} tyre=dry stops={1 if i == 2 else 0} stop_laps={"2" if i == 2 else "-"} '
@@ -67,6 +68,16 @@ class DifficultyMatrixReport(unittest.TestCase):
         self.assertEqual(len(races), 2)
         winners = sorted(r.finishers[0]['finish'] for r in races.values())
         self.assertEqual(winners, [190.0, 200.0])
+
+    def test_slot_as_ai_is_compared_with_the_autopilot_slot_of_the_same_race(self):
+        base = race_lines('encore', 'iron_chorus', 731, times=(100.0, 101.0, 130.0), laps=9)
+        # the slot-as-AI race of the same track, profile and seed has another order
+        ai = race_lines('encore', 'iron_chorus', 731, times=(105.0, 101.0, 108.0), laps=9, slot='ai')
+        races = dm.parse([write(['### base'] + base + ['### slotai'] + ai)])
+        self.assertEqual(len(dm.base_races(races)), 1)             # the slot-as-AI race is not a matrix race
+        table = '\n'.join(dm.slot_table(races))
+        self.assertIn('| encore | 1 |', table)
+        self.assertIn('NOT TESTED', table)                         # profiles without a slot-as-AI race
 
     def test_integrity_flags_a_wrong_lap_count_and_a_missing_driver(self):
         lines = race_lines('encore', 'iron_chorus', 731, laps=8, times=(100.0, 101.0))

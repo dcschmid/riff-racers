@@ -218,8 +218,8 @@ Erwartet: `fairness_compare.py` meldet `Verletzungen: … 0` in jeder Kategorie 
 
 | Test | Was er festhält |
 |---|---|
-| DM-T1 | `tests/test_difficulty_matrix_report.py` (5 Fälle, Python): Zellenzahlen (Median, Abstand 1.–2., 1.–12.), nicht gelaufene Zellen sind `NOT TESTED` und nie gefüllt, Varianten (Regen/Schnee, gedrehter Slot, `pack0`) stehen nicht in der Matrix, Blöcke gleichen Namens bleiben getrennt, Integritätsmeldung bei falscher Rundenzahl und fehlendem Fahrer |
-| DM-T2 | `tools/validation/difficulty_matrix_probe.lua` ist kein Gate: ein Rennen dauert 1 bis 15 Minuten (CPU); die 130 Rennen stehen in `baseline/S5-27-matrix-raw.txt`; die 25 Matrixzeilen DM-01..DM-25 stehen in `05-difficulty-balance.md` |
+| DM-T1 | `tests/test_difficulty_matrix_report.py` (6 Fälle, Python): Zellenzahlen (Median, Abstand 1.–2., 1.–12.), nicht gelaufene Zellen sind `NOT TESTED` und nie gefüllt, Varianten (Regen/Schnee, gedrehter Slot, `pack0`) stehen nicht in der Matrix, Blöcke gleichen Namens bleiben getrennt, Integritätsmeldung bei falscher Rundenzahl und fehlendem Fahrer |
+| DM-T2 | `tools/validation/difficulty_matrix_probe.lua` ist kein Gate: ein Rennen dauert 1 bis 15 Minuten (CPU); die 175 Rennen stehen in `baseline/S5-27-matrix-raw.txt`; die 25 Matrixzeilen DM-01..DM-25 stehen in `05-difficulty-balance.md` |
 | DM-T3 | Abdeckung der Matrix: fünf Strecken × fünf Profile × drei Saaten (75 Rennen), alle Zellen belegt; **nicht** abgedeckt: Mensch/Gamepad, Engine, Pack0 für Warm-Up bis Encore, Wetter außer Headliner |
 
 Befehle:
@@ -229,6 +229,7 @@ python3 tools/validation/run_lua.py tools/validation/difficulty_matrix_probe.lua
 python3 tools/validation/run_lua.py tools/validation/difficulty_matrix_probe.lua race headliner iron_chorus 731 11 - rhythm_kaur   # gedrehter Slot
 python3 tools/validation/run_lua.py tools/validation/difficulty_matrix_probe.lua race headliner cathedral_of_ash 731 21 rain_front  # Regen
 python3 tools/validation/run_lua.py tools/validation/difficulty_matrix_probe.lua race legendary_set iron_chorus 731 11 - - pack0     # Messung ohne Pack-Pace (O-02)
+python3 tools/validation/run_lua.py tools/validation/difficulty_matrix_probe.lua race legendary_set iron_chorus 731 11 - - - slotai   # Slot 1 mit KI-Entscheidungen (O-115)
 python3 tools/validation/difficulty_matrix_report.py docs/engineering/gameplay-sprint-5/baseline/S5-27-matrix-raw.txt
 python3 -m unittest tests.test_difficulty_matrix_report
 ```

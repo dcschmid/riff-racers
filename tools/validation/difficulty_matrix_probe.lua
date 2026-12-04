@@ -1,8 +1,9 @@
 -- Sprint 5 S5-27: one whole race of the difficulty test matrix with the REAL runtime and its real AI (the analytic ground of the lap harness, no engine; the
 -- same stand-in as tools/validation/track_elements_probe.lua census). Read-only: it measures, it injects nothing.
---   python3 tools/validation/run_lua.py tools/validation/difficulty_matrix_probe.lua race <profile> <track> <race seed> <weather seed> <scenario|-> [human driver id|-] [pack0]
+--   python3 tools/validation/run_lua.py tools/validation/difficulty_matrix_probe.lua race <profile> <track> <race seed> <weather seed> <scenario|-> [human driver id|-] [pack0|-] [slotai]
 -- `pack0` is a MEASUREMENT only (O-02): the pack-pace strength `rubber_band` of the profile is set to 0 in memory for this process, so the field is the plain AI without the
 -- running-order coupling of ai/pace.lua. No data file is read differently or written; without the word the race is the shipped one.
+-- `slotai` is a MEASUREMENT only (O-115): slot 1 takes the AI's pit and tyre decisions (participant type "ai" in memory), because the autopilot of a human slot never requests a stop.
 -- Output (stdout, lines start with "DM"): RACE (the identity of the test and the field summary), D (one line per driver: finish, laps, stops, tyre, route and ramp events,
 -- walls, recoveries, mistakes), LAPS (every lap time of every driver). tools/validation/difficulty_matrix_report.py turns the raw lines into the matrix.
 -- The human slot (grid slot of entry 1) is driven by the same autopilot as every other kart in this harness: a rotation of `human driver id` changes the kart and driver
@@ -15,7 +16,7 @@ local args = ARGS or {}
 local function out(text) print("DM " .. text); io.stdout:flush() end
 local BRIEF = {warm_up = 3, opening_act = 5, headliner = 7, encore = 9, legendary_set = 11}
 
-local function race(profile, track_id, seed, wseed, scenario, human, pack0)
+local function race(profile, track_id, seed, wseed, scenario, human, pack0, slotai)
     if pack0 == "pack0" then require("game.core.race.difficulty").get(profile).rubber_band = 0 end
     local field = require "tests.weather_field"
     local entry = catalog.track(track_id)
@@ -24,7 +25,7 @@ local function race(profile, track_id, seed, wseed, scenario, human, pack0)
     local humans = human and human ~= "-" and {{driver_id = human}} or nil
     local E, wired, tyre = {}, false, {}
     local function row(id) E[id] = E[id] or {enter = 0, done = 0, failed = 0, takeoff = 0, landing = 0, perfect = 0}; return E[id] end
-    local r = field.run{world = world, track = entry.runtime, difficulty = profile, seed = seed, max_seconds = BRIEF[profile] * 260, telemetry = true, weather = weather, humans = humans,
+    local r = field.run{world = world, track = entry.runtime, difficulty = profile, seed = seed, max_seconds = BRIEF[profile] * 260, telemetry = true, weather = weather, humans = humans, slot_ai = slotai == "slotai",
         on_tick = function(s)
             for i, k in ipairs(s.karts) do if not tyre[i] and k.tyres then tyre[i] = k.tyres.compound end end      -- the set the driver started on (first tick the kart has one)
             if not wired then
@@ -41,7 +42,7 @@ local function race(profile, track_id, seed, wseed, scenario, human, pack0)
     local finished = 0
     for _, d in ipairs(r.drivers) do if d.finished then finished = finished + 1 end end
     local tag = string.format("%s %s %d %d %s", profile, track_id, seed, wseed, scenario or "-")
-    out(string.format("RACE %s pack=%s human=%s laps=%d drivers=%d finished=%d elapsed=%.3f ticks=%d phase=%s", tag, pack0 == "pack0" and "0" or "shipped", human or "-", laps, #r.drivers, finished, r.elapsed or 0, r.ticks or 0, s.race.phase))
+    out(string.format("RACE %s pack=%s slot=%s human=%s laps=%d drivers=%d finished=%d elapsed=%.3f ticks=%d phase=%s", tag, pack0 == "pack0" and "0" or "shipped", slotai == "slotai" and "ai" or "autopilot", human or "-", laps, #r.drivers, finished, r.elapsed or 0, r.ticks or 0, s.race.phase))
     local stops, parts, acc = {}, {}, 0
     for _, e in ipairs(s.pit_log or {}) do
         if not e.aborted then stops[e.id] = stops[e.id] or {}; stops[e.id][#stops[e.id] + 1] = e.lap + 1 end
@@ -65,7 +66,7 @@ local function race(profile, track_id, seed, wseed, scenario, human, pack0)
 end
 
 if args[1] == "race" then
-    race(args[2] or "headliner", args[3] or "iron_chorus", tonumber(args[4]) or 731, tonumber(args[5]) or 11, args[6], args[7], args[8])
+    race(args[2] or "headliner", args[3] or "iron_chorus", tonumber(args[4]) or 731, tonumber(args[5]) or 11, args[6], args[7], args[8], args[9])
 else
-    out("usage: race <profile> <track> <race seed> <weather seed> <scenario|-> [human driver id|-] [pack0]")
+    out("usage: race <profile> <track> <race seed> <weather seed> <scenario|-> [human driver id|-] [pack0|-] [slotai]")
 end

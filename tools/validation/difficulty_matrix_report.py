@@ -33,6 +33,7 @@ class Race:
         self.profile, self.track, self.seed, self.wseed, self.scenario = profile, track, int(seed), int(wseed), scenario
         self.fields = {k: num(v) for k, v in KV.findall(fields)}
         self.human = dict(KV.findall(fields)).get('human', '-')
+        self.slot = dict(KV.findall(fields)).get('slot', 'autopilot')       # 'autopilot' (human slot, never stops) or 'ai' (measurement: slot 1 takes the AI pit decisions, O-115)
         self.pack = dict(KV.findall(fields)).get('pack', 'shipped')       # 'shipped' or '0' (measurement without the pack-pace coupling, O-02)
         self.drivers = {}
         self.laps = {}
@@ -40,7 +41,7 @@ class Race:
 
     @property
     def key(self):
-        return (self.track, self.profile, self.seed, self.wseed, self.scenario, self.human, self.pack)
+        return (self.track, self.profile, self.seed, self.wseed, self.scenario, self.human, self.pack, self.slot)
 
     @property
     def finishers(self):
@@ -108,7 +109,7 @@ def f(v, digits=1, plus=False):
 
 def base_races(races):
     """The matrix proper: dry clear weather, the default human driver."""
-    return [r for r in races.values() if r.scenario == '-' and r.human == '-' and r.pack == 'shipped']
+    return [r for r in races.values() if r.scenario == '-' and r.human == '-' and r.pack == 'shipped' and r.slot == 'autopilot']
 
 
 def cell_rows(races):
@@ -250,7 +251,7 @@ def variants(races):
     """Rain / snow and the rotated human kart against the dry default race of the same track, profile and seed."""
     lines = ['| Strecke | Profil | Variante | Saat | Sieger (s) | Feld Median (s) | gegen trocken Standard (Feld Median, s) | Platz Slot 1 (Standard trocken) | beendet | Boxenbesuche | Stürze (Routen) | Wandkontakte |', '|' + '---|' * 12]
     base = {(r.track, r.profile, r.seed): r for r in base_races(races)}
-    for r in sorted((r for r in races.values() if (r.scenario != '-' or r.human != '-') and r.pack == 'shipped'), key=lambda r: (TRACKS.index(r.track), PROFILES.index(r.profile), r.scenario, r.human)):
+    for r in sorted((r for r in races.values() if (r.scenario != '-' or r.human != '-') and r.pack == 'shipped' and r.slot == 'autopilot'), key=lambda r: (TRACKS.index(r.track), PROFILES.index(r.profile), r.scenario, r.human)):
         ref = base.get((r.track, r.profile, r.seed))
         fm = median([d['finish'] for d in r.finishers])
         rm = median([d['finish'] for d in ref.finishers]) if ref else None
@@ -265,7 +266,7 @@ def pack_table(races):
     lines = ['| Strecke | Profil | Saat | Sieger ausgeliefert / ohne (s) | Feld Median ausgeliefert / ohne (s) | Abstand 1.-12. ausgeliefert / ohne (s) | Abstand 1.-2. ausgeliefert / ohne (s) | Stopps ausgeliefert / ohne | Sieger ausgeliefert / ohne |', '|' + '---|' * 9]
     base = {(r.track, r.profile, r.seed): r for r in base_races(races)}
     spreads = []
-    for r in sorted((r for r in races.values() if r.pack == '0'), key=lambda r: (TRACKS.index(r.track), PROFILES.index(r.profile), r.seed)):
+    for r in sorted((r for r in races.values() if r.pack == '0' and r.slot == 'autopilot'), key=lambda r: (TRACKS.index(r.track), PROFILES.index(r.profile), r.seed)):
         ref = base.get((r.track, r.profile, r.seed))
         if not ref:
             lines.append(f'| `{r.track}` | {r.profile} | {r.seed} | NOT MEASURED (kein ausgelieferter Vergleichslauf) | | | | | |')
@@ -282,6 +283,27 @@ def pack_table(races):
     for profile in PROFILES:
         if by[profile]:
             lines.append(f'| **Median {profile}** | | {len(by[profile])} Rennen | | | {f(median([a for a, _ in by[profile]]))} / {f(median([b for _, b in by[profile]]))} | | | |')
+    return lines
+
+
+def slot_table(races):
+    """O-115 as a measurement: the same race (track, profile, seed) once with the autopilot slot (never stops) and once with slot 1 on the AI's pit and tyre decisions (probe argument slotai)."""
+    lines = ['| Profil | Rennen | Platz Slot 1 Autopilot (Median) | Platz Slot 1 als KI (Median) | Stopps Slot 1 Autopilot / als KI (Rennen mit Stopp) | Abstand 1.-12. Autopilot / als KI (Median, s) | Abstand 1.-letzte KI Autopilot / als KI (Median, s) | Sieger gleich |', '|' + '---|' * 8]
+    base = {(r.track, r.profile, r.seed): r for r in base_races(races)}
+    for profile in PROFILES:
+        rs = [r for r in races.values() if r.slot == 'ai' and r.profile == profile and r.scenario == '-' and r.human == '-' and r.pack == 'shipped']
+        pairs = [(base[(r.track, r.profile, r.seed)], r) for r in rs if (r.track, r.profile, r.seed) in base]
+        if not pairs:
+            lines.append(f'| {profile} | 0 | NOT TESTED | | | | | |')
+            continue
+        def spread(x):
+            return x.finishers[-1]['finish'] - x.finishers[0]['finish']
+        def ai_spread(x):
+            ai = [d for d in x.finishers if d['id'] != 1]
+            return ai[-1]['finish'] - ai[0]['finish']
+        lines.append(f'| {profile} | {len(pairs)} | {f(median([int(a.drivers[1]["pos"]) for a, _ in pairs]), 1)} | {f(median([int(b.drivers[1]["pos"]) for _, b in pairs]), 1)} | '
+                     f'{sum(1 for a, _ in pairs if a.drivers[1]["stops"] > 0)} / {sum(1 for _, b in pairs if b.drivers[1]["stops"] > 0)} | {f(median([spread(a) for a, _ in pairs]))} / {f(median([spread(b) for _, b in pairs]))} | '
+                     f'{f(median([ai_spread(a) for a, _ in pairs]))} / {f(median([ai_spread(b) for _, b in pairs]))} | {sum(1 for a, b in pairs if a.finishers[0]["driver"] == b.finishers[0]["driver"])} von {len(pairs)} |')
     return lines
 
 
@@ -309,7 +331,7 @@ def main(argv):
         return 2
     races = parse(argv)
     rows = cell_rows(races)
-    print(f'## Läufe\n\nRennen gelesen: {len(races)}; Matrixrennen (trocken, Standard-Mensch): {len(base_races(races))}; Varianten: {sum(1 for r in races.values() if r.pack == 'shipped') - len(base_races(races))}; ohne Pack-Pace (Messung): {sum(1 for r in races.values() if r.pack != 'shipped')}\n')
+    print(f'## Läufe\n\nRennen gelesen: {len(races)}; Matrixrennen (trocken, Standard-Mensch): {len(base_races(races))}; Varianten: {sum(1 for r in races.values() if r.pack == 'shipped' and r.slot == 'autopilot') - len(base_races(races))}; ohne Pack-Pace (Messung): {sum(1 for r in races.values() if r.pack != 'shipped')}; Slot 1 als KI (Messung): {sum(1 for r in races.values() if r.slot == 'ai')}\n')
     print('## Matrix 5 Strecken x 5 Profile\n')
     print('\n'.join(matrix_table(rows)))
     print('\n## Ereignisse je Zelle (Summe über die Saaten)\n')
@@ -328,6 +350,8 @@ def main(argv):
     print('\n'.join(variants(races)))
     print('\n## Messung ohne Pack-Pace-Kopplung (O-02, nur Messung, `rubber_band` 0 im Speicher dieses Prozesses)\n')
     print('\n'.join(pack_table(races)))
+    print('\n## Slot 1 als KI (O-115, nur Messung: Boxen- und Reifenentscheidungen der KI im Menschen-Slot)\n')
+    print('\n'.join(slot_table(races)))
     bad = integrity(races)
     print(f'\n## Integrität\n\nVerletzungen: {len(bad)}')
     for key, why in bad:

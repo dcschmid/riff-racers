@@ -2,14 +2,14 @@
 
 Stand: 2026-12-04, Start-Commit `1d24da1f`, Branch `0.2.0-alpha.1`. Dieses Dokument ist die Matrix der 25 Grundkombinationen (5 Strecken × 5 Profile) mit Rohdatenverweis. Es bewertet **Daten**, ändert kein Spielverhalten und keine Datendatei. Die Rundenzahl je Profil (3 / 5 / 7 / 9 / 11) hat S5-14 bewiesen (`tests/race_length.lua`, `03-tire-and-pitstop-strategy.md` §10); hier wird gemessen, **was in diesen Rennen geschieht**.
 
-Paketstatus und Pflichtbericht: [`packages/S5-27.md`](packages/S5-27.md). Rohdaten: [`baseline/S5-27-matrix-raw.txt`](baseline/S5-27-matrix-raw.txt) (130 Blöcke `### <Profil>-<Strecke>-<Rennsaat>-w<Wettersaat>-<Szenario>-<Mensch>[-pack0]`), Auswertung: [`baseline/S5-27-matrix-report.txt`](baseline/S5-27-matrix-report.txt) (entsteht aus den Rohdaten mit `python3 tools/validation/difficulty_matrix_report.py baseline/S5-27-matrix-raw.txt`; jede Zahl unten steht dort).
+Paketstatus und Pflichtbericht: [`packages/S5-27.md`](packages/S5-27.md). Rohdaten: [`baseline/S5-27-matrix-raw.txt`](baseline/S5-27-matrix-raw.txt) (175 Blöcke `### <Profil>-<Strecke>-<Rennsaat>-w<Wettersaat>-<Szenario>-<Mensch>[-pack0]`), Auswertung: [`baseline/S5-27-matrix-report.txt`](baseline/S5-27-matrix-report.txt) (entsteht aus den Rohdaten mit `python3 tools/validation/difficulty_matrix_report.py baseline/S5-27-matrix-raw.txt`; jede Zahl unten steht dort).
 
 ## 1. Was gemessen wurde und womit
 
 - **Werkzeug:** `tools/validation/difficulty_matrix_probe.lua` (ein ganzes Rennen je Aufruf, nur lesend) auf dem analytischen Boden des Lap-Harness (`tests/weather_field.lua` → `tests/lap_harness.lua`): echte Laufzeit (`game/main/runtime.lua`), echte KI, echte Boxenstrecke, **zwölf aktive Fahrer** je Rennen, Schwierigkeit aus `game/content/foundation/difficulties.json`. **Keine Engine** (siehe §9, NOT TESTED).
 - **Auswertung:** `tools/validation/difficulty_matrix_report.py` (Test `tests/test_difficulty_matrix_report.py`, 5 Fälle).
 - **Einzige Änderung an bestehendem Code:** `tests/weather_field.lua` reicht die Option `humans` an `runtime.new` weiter (eine Zeile, rückwärtsverträglich; ohne die Option unverändert).
-- **Läufe:** 130 Rennen: 75 Matrixrennen (5 Strecken × 5 Profile × Saaten 731/741/751, Wettersaat 11 = klar), 10 gedrehte Menschen-Slots Headliner und 20 Encore/Legendary Set (Menschen-Slot `rhythm_kaur`, `imani_reed`, Saat 731), 5 Wetterläufe Headliner (Regen Wettersaat 21 auf vier Strecken, Schnee 41 auf Frostfire Run), 20 Messläufe ohne Pack-Pace-Kopplung (O-02, §7; Headliner und Legendary Set, Saaten 731/741). **130 von 130 Rennen mit 12 von 12 im Ziel** (Rundenzahl, Rundenzeiten = Zielzeit, Platzfolge = Zielzeitfolge: 0 Verletzungen).
+- **Läufe:** 130 Rennen: 75 Matrixrennen (5 Strecken × 5 Profile × Saaten 731/741/751, Wettersaat 11 = klar), 10 gedrehte Menschen-Slots Headliner und 20 Encore/Legendary Set (Menschen-Slot `rhythm_kaur`, `imani_reed`, Saat 731), 5 Wetterläufe Headliner (Regen Wettersaat 21 auf vier Strecken, Schnee 41 auf Frostfire Run), 20 Messläufe ohne Pack-Pace-Kopplung (O-02, §7; Headliner und Legendary Set, Saaten 731/741) und 45 Messläufe mit Slot 1 als KI (O-115, §7a; Headliner, Encore, Legendary Set × 5 Strecken × 3 Saaten). Zusammen 175 Rennen, **175 von 175 mit 12 von 12 im Ziel** (Rundenzahl, Rundenzeiten = Zielzeit, Platzfolge = Zielzeitfolge: 0 Verletzungen).
 - **Reifen:** die Wahl der Fahrer (Startsatz je Fahrer im Rohblock, `tyre=`: 1 548 Mal `dry`, 8 `snow`, 4 `wet` bei 1 560 Fahrer-Rennen); Stopps wählt die vorhandene Boxenlogik. **Wetter:** klar (Wettersaat 11) in der Matrix, sonst wie angegeben.
 - **Menschen-Slot:** Slot 1 (Standard `mika_blaze`) wird im Lauf vom selben Autopiloten gefahren (`runtime.step(…, autoplay)`); „Rotation“ tauscht nur Fahrer und Kart (§5). Ein echter Mensch oder ein echtes Gamepad ist **NOT TESTED**.
 - **Zählweise:** eine Strecke × ein Profil × eine Saat = ein Rennen; die Zelle (Zeile der Matrix) fasst drei Saaten zusammen. „Abstand 1.–letzte KI“ lässt Slot 1 weg (§4, H-1).
@@ -86,7 +86,7 @@ Lesehilfe: „Runde Median“ ist der Median **aller** Runden aller zwölf Fahre
 | `frostfire_run` | encore | 36 | 10/11/11 | 10/11/10 | 770 | 768 | 2 | 0 | 0 | 180 | 19 |
 | `frostfire_run` | legendary_set | 36 | 13/11/11 | 11/11/11 | 960 | 959 | 1 | 0 | 0 | 118 | 21 |
 
-Gescheiterte Routen: **3 von 10 186** Einfahrten in Matrixrennen (Frostfire Run Encore 2, Legendary Set 1; alle trocken), keine anderswo. Ausfälle (DNF): **0** — alle 130 Rennen enden mit 12 von 12 (der Befund O-10 „Fahrer 4 beendet die erste Runde nicht“ aus dem Engine-Lauf S5-04 trat in den analytischen Läufen nicht auf; er ist damit weder bestätigt noch widerlegt, siehe §9).
+Gescheiterte Routen: **3 von 10 186** Einfahrten in Matrixrennen (Frostfire Run Encore 2, Legendary Set 1; alle trocken), keine anderswo. Ausfälle (DNF): **0** — alle 175 Rennen enden mit 12 von 12 (der Befund O-10 „Fahrer 4 beendet die erste Runde nicht“ aus dem Engine-Lauf S5-04 trat in den analytischen Läufen nicht auf; er ist damit weder bestätigt noch widerlegt, siehe §9).
 
 ## 4. Auswertung und vorläufige Befunde (nur Hypothesen)
 
@@ -139,7 +139,7 @@ Gescheiterte Routen: **3 von 10 186** Einfahrten in Matrixrennen (Frostfire Run 
 
 Was die Daten zeigen und was nicht:
 
-1. **H-1 Menschen-Slot ist kein Maßstab (Hypothese, Messartefakt).** Slot 1 hat in **allen 130 Rennen null Boxenstopps**, die KI-Fahrer ab Encore fast alle einen (Encore 120 von 180, Legendary Set 158 von 180 Fahrer-Rennen). Der Slot fährt in Encore und Legendary Set mit abgenutzten Sätzen und landet fast immer auf Platz 12 (Median 12, +4,4 s und +8,0 s je Runde gegen das Feld), unabhängig vom Fahrer (`rhythm_kaur`, `imani_reed`, `mika_blaze`: §5). Ursache laut Code: Boxenanforderungen des Menschen-Slots kommen nur aus `controls.pit` (`game/main/runtime.lua`); der Autopilot des Slots bestellt keinen Stopp. Folge: die Spalte „Abstand 1.–12.“ ist ab Encore vom Slot aufgebläht; „Abstand 1.–letzte KI“ ist die belastbare Spanne. Wie ein **echter Mensch** im Feld abschneidet, ist **NOT TESTED** (Schlusspunkt in §9).
+1. **H-1 Menschen-Slot ist kein Maßstab (Hypothese, Messartefakt).** Slot 1 hat in **allen 130 Rennen der Autopilot-Messung null Boxenstopps**, die KI-Fahrer ab Encore fast alle einen (Encore 120 von 180, Legendary Set 158 von 180 Fahrer-Rennen). Der Slot fährt in Encore und Legendary Set mit abgenutzten Sätzen und landet fast immer auf Platz 12 (Median 12, +4,4 s und +8,0 s je Runde gegen das Feld), unabhängig vom Fahrer (`rhythm_kaur`, `imani_reed`, `mika_blaze`: §5). Ursache laut Code: Boxenanforderungen des Menschen-Slots kommen nur aus `controls.pit` (`game/main/runtime.lua`); der Autopilot des Slots bestellt keinen Stopp. Folge: die Spalte „Abstand 1.–12.“ ist ab Encore vom Slot aufgebläht; „Abstand 1.–letzte KI“ ist die belastbare Spanne. **Gegenmessung (§7a, 45 Rennen):** fährt Slot 1 mit den Boxen- und Reifenentscheidungen der KI, stoppt er in 28 von 45 Rennen (Encore 10 von 15, Legendary Set 15 von 15), landet im Median auf Platz 8 (Encore) und 6 (Legendary Set) und der Abstand 1.–12. sinkt von 34,9 auf 23,4 s (Encore) und von 60,2 auf 34,7 s (Legendary Set). Damit ist H-1 belegt: Das Feld ist ohne den stoppfreien Slot deutlich enger als die Matrixspalte „Abstand 1.–12.“ zeigt. Wie ein **echter Mensch** im Feld abschneidet, ist **NOT TESTED** (Schlusspunkt in §9).
 2. **H-2 Die Spanne des KI-Feldes wächst mit dem Profil, aber nicht je Runde.** Median Abstand Sieger – letzte KI: 8,2 / 13,6 / 18,4 / 21,8 / 26,6 s (Warm-Up bis Legendary Set). Je Runde: 2,7 / 2,7 / 2,6 / 2,4 / 2,4 s. Die Schwierigkeit verengt das Feld je Runde nur leicht; die Spanne wächst vor allem mit der Rennlänge (Hypothese: bei einem Feld, das enger zusammen sein soll, wäre das ein Thema für S5-28/S5-29, **nicht** von S5-27 gelöst).
 3. **H-3 Die schnellste Runde fällt mit dem Profil, der Rundenmedian nicht.** Beste Runde der KI sinkt auf vier von fünf Strecken streng (Razorline Riot 76,5 → 70,2 s, Cathedral 95,7 → 89,8 s, Machine Reign 95,3 → 86,6 s, Frostfire 96,0 → 92,3 s; Iron Chorus 73,4 → 68,8 s; Headliner und Encore sind gerundet gleich 69,77 s, der Bericht meldet dort NEIN, weil Encore um Hundertstel langsamer ist). Der Median aller Runden fällt nicht monoton: er enthält Boxenrunden, verschlissene Sätze und Fehler. Beispiel Frostfire Run: Median 96,4 / 97,5 / 97,7 / 97,5 / 97,2 s, aber beste Runde 96,0 → 92,3 s. Das ist kein Defekt, sondern der Unterschied zwischen Spitze und Feld.
 4. **H-4 Boxenstopps wachsen stark mit der Rennlänge (gemäß S5-14/S5-19).** Warm-Up 0 von 180 Fahrer-Rennen, Opening Act 3 (1,7 %), Headliner 37 (21 %), Encore 120 (67 %), Legendary Set 158 (88 %), dort 11 Fahrer-Rennen mit zwei Stopps (169 Stopps). Median Stopp-Runde 1,0 / 2,0 / 4,0 / 5,0. **Headliner streut stark nach Strecke:** Iron Chorus 1/0/0 Rennen mit Stopp je Saat, Cathedral Circuit 7/3/5, Frostfire Run 2/7/2: das ist der Bereich, in dem ein Stopp „gewählt“ statt „nötig“ ist. Ob das gewollt ist, ist offen (Hypothese; Zuständigkeit S5-28 bis S5-29 und Sprint-5-Boxenpakete, nicht S5-27).
@@ -234,9 +234,23 @@ Messauftrag aus `11-open-issues.md` §1a: je Strecke und Stufe mehrere Seeds mit
 
 Lesart: ohne Kopplung wird das Feld **breiter**: Abstand 1.–12. im Median 19,2 s → 28,0 s (Headliner) und 59,4 s → 66,0 s (Legendary Set); die Siegerzeit ändert sich im Median um −0,9 s (−13,5 bis +6,9 s), die Feldmedianzeit um +5,5 s (−10,3 bis +16,9 s). Die Kopplung verkleinert damit die Streuung des Feldes (vorhandene Pack-Pace-Kopplung, offen benannt wie in O-02 festgelegt), macht aber **keinen Sieger künstlich**: der Sieger (Fahrer) wechselt in 15 von 20 Paaren; die Siegerzeit streut zwischen −13,5 und +6,9 s, also ohne Richtung. Es ist kein Defekt im Sinn von O-02 gemessen (der Führende wird nicht spürbar künstlich eingeholt). Wetterläufe mit Pack0 und Encore/Opening Act ohne Kopplung: **NOT TESTED**.
 
+## 7a. O-115 als Messung: Slot 1 mit den Entscheidungen der KI
+
+Der Menschen-Slot bestellt im Autopiloten nie einen Boxenstopp (H-1). Messung: dieselben Rennen (Strecke, Profil, Saat) noch einmal mit `slotai` (Probe-Argument; `tests/weather_field.lua` setzt die Option `slot_ai`, der Teilnehmertyp von Slot 1 ist im Speicher dieses Prozesses `ai`, damit Boxen- und Reifenentscheidung wie bei den elf anderen laufen). Keine Datei und kein Spielcode ändert sich; ohne das Wort ist alles wie in §2. 45 Rennen: Headliner, Encore, Legendary Set × fünf Strecken × Saaten 731/741/751. Warm-Up und Opening Act haben praktisch keine Stopps (0 und 3 von 180) und wurden nicht wiederholt (**NOT TESTED**).
+
+| Profil | Rennen | Platz Slot 1 Autopilot (Median) | Platz Slot 1 als KI (Median) | Stopps Slot 1 Autopilot / als KI (Rennen mit Stopp) | Abstand 1.-12. Autopilot / als KI (Median, s) | Abstand 1.-letzte KI Autopilot / als KI (Median, s) | Sieger gleich |
+|---|---|---|---|---|---|---|---|
+| warm_up | 0 | NOT TESTED | | | | | |
+| opening_act | 0 | NOT TESTED | | | | | |
+| headliner | 15 | 7.0 | 4.0 | 0 / 3 | 18.5 / 16.4 | 16.8 / 15.4 | 12 von 15 |
+| encore | 15 | 12.0 | 8.0 | 0 / 10 | 34.9 / 23.4 | 22.2 / 23.4 | 7 von 15 |
+| legendary_set | 15 | 12.0 | 6.0 | 0 / 15 | 60.2 / 34.7 | 25.9 / 32.0 | 7 von 15 |
+
+Lesart: mit KI-Entscheidungen verteilt sich Slot 1 wie jeder andere Fahrer über das Feld (Plätze Encore 2 bis 12, Legendary Set 1 bis 10, Headliner 1 bis 12); der Abstand 1.–12. fällt auf 16,4 / 23,4 / 34,7 s (Headliner / Encore / Legendary Set) gegenüber 18,5 / 34,9 / 60,2 s mit Autopilot-Slot. Der Abstand 1.–letzte KI (elf Fahrer) ist in beiden Fassungen ähnlich (22,2 → 23,4 s Encore, 25,9 → 32,0 s Legendary Set); er schwankt mit dem veränderten Verkehr, weil derselbe Seed nach dem Stopp des Slots anders verläuft (der Sieger ist nur in 26 von 45 Paaren derselbe). **Die belastbare Feldspanne mit zwölf aktiven Fahrern ist also die Spalte „als KI“** (Median 1.–12.: Headliner 16,4 s, Encore 23,4 s, Legendary Set 34,7 s); die Matrix in §2 behält den Autopiloten, weil sie die Läufe von §2 unverändert belegt.
+
 ## 8. Rennintegrität
 
-130 Rennen: alle zwölf Fahrer im Ziel; Rundenzahl je Fahrer gleich der des Profils; Summe der Rundenzeiten = Zielzeit (±0,05 s); Plätze eine Permutation 1..12; Platzfolge = Zielzeitfolge. **Verletzungen: 0** (Bericht, Abschnitt Integrität).
+175 Rennen: alle zwölf Fahrer im Ziel; Rundenzahl je Fahrer gleich der des Profils; Summe der Rundenzeiten = Zielzeit (±0,05 s); Plätze eine Permutation 1..12; Platzfolge = Zielzeitfolge. **Verletzungen: 0** (Bericht, Abschnitt Integrität).
 
 ## 9. NOT TESTED / nicht gemessen
 
@@ -247,5 +261,5 @@ Lesart: ohne Kopplung wird das Feld **breiter**: Abstand 1.–12. im Median 19,2
 ## 10. Folgerungen für die nächsten Pakete (nur Vorschläge, nichts geändert)
 
 - S5-28 (3/5/7 Runden): H-5 (Razorline Riot Warm-Up Runde 2), H-4 (Headliner-Stopps streuen nach Strecke).
-- S5-29 (9/11 Runden): H-1 (Slot-Stopp im Harness: ein Autopilot-Slot mit Boxenlogik würde Encore/Legendary vergleichbar machen — das ist eine Messumgebungsfrage, keine Spieländerung), H-2.
+- S5-29 (9/11 Runden): H-1 ist als Messung erledigt (§7a, `slotai`); für Spannen und Plätze ab Encore die Spalte „als KI“ benutzen, H-2.
 - S5-30 (Fairnessaudit): O-02 Pack-Pace (Tabelle §7) als Eingangsdaten.
