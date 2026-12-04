@@ -8,6 +8,7 @@ local tuning=require "game.core.kart.tuning"
 local speed=require "game.core.ai.speed"
 local route_cost=require "game.core.ai.route_cost"
 local query=require "game.core.track.query"
+local tyres=require "game.core.pit.tyres"
 local M={}
 local function jump_speed(route,track)
     local required=0
@@ -186,6 +187,12 @@ function M.think(ai,kart,track,node,p,lap,driver,time)
                 end
                 if ai.plan[key] and distance<C.jump_boost_reserve_distance and distance>C.route_plan_distance and info.jump_speed>tuning.maximum_speed and not kart.boost_ready and kart.boost_time<distance/math.max(kart.speed,1) then ai.plan[key]=false end
                 if ai.plan[key] and info.jump_speed>tuning.maximum_speed then ai.boost_reserve=true end
+                -- Sprint 5 S5-26, open issue O-108: the speed a route needs is asked of what the driver's own tyre set can still hold, not of the speed of
+                -- the boost it happens to be riding. A set worn below that line (the Hellfire Leap at about 0.22) never reaches the launch, so the
+                -- driver keeps to the road for this lap: no new rule, the same pace formula (tyres.pace) every driver and the player already run on.
+                if ai.plan[key] and info.min_speed>0 and kart.tyres and tuning.maximum_speed*(tyres.pace(kart.tyres,ai.weather))<info.min_speed-C.jump_landing_speed_margin then
+                    ai.plan[key]=false;ai.reason="tyres cannot carry the route"
+                end
                 if distance<C.route_plan_distance and entry_ready(driver,r,track) then
                     local entry=r.points[1];local yaw=track.points[r.node].yaw
                     local lane=(entry.x-track.points[r.node].x)*math.cos(yaw)-(entry.z-track.points[r.node].z)*math.sin(yaw)

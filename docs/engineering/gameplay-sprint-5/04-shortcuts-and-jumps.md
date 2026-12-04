@@ -819,7 +819,7 @@ Ein Mensch (Hand, Lenkrad, echtes Gamepad); ein Mensch mit der KI im Verkehr auf
 
 ## 15. S5-26: Fairnessvergleich und KI-Routenregression (alle fünf Strecken)
 
-Stand 2026-12-04, Start-Commit `a5b54f53`, Branch `0.2.0-alpha.1`. **Kein Spieleingriff** (`game/` und `game.project` unverändert, alle 52 geschützten Hashes OK). Zahlen aus echten Rennen (zwölf Fahrer, echte KI, Headliner = 7 Runden), echten Strecken und den Engine-Läufen aus S5-21 bis S5-25; wo etwas fehlt, steht `-`, `NOT MEASURED` oder `NOT TESTED`. Rohdaten: `baseline/S5-26-*.txt`, Auswertung `baseline/S5-26-fairness-report.txt` (erzeugt von `tools/validation/fairness_compare.py`).
+Stand 2026-12-04, Start-Commit `a5b54f53`, Branch `0.2.0-alpha.1`. **Zum Zeitpunkt der Messung kein Spieleingriff** (`game/` und `game.project` unverändert, alle 52 geschützten Hashes OK); die beiden Befunde S26-1 und S26-2 wurden danach auf Auftrag des Inhabers umgesetzt, Abschnitt 16. Zahlen aus echten Rennen (zwölf Fahrer, echte KI, Headliner = 7 Runden), echten Strecken und den Engine-Läufen aus S5-21 bis S5-25; wo etwas fehlt, steht `-`, `NOT MEASURED` oder `NOT TESTED`. Rohdaten: `baseline/S5-26-*.txt`, Auswertung `baseline/S5-26-fairness-report.txt` (erzeugt von `tools/validation/fairness_compare.py`).
 
 ### 15.1 Bestand, Werkzeuge, Methode
 
@@ -897,7 +897,7 @@ Wahl und Landung der KI (Summen der trockenen Rennen; vollständig mit nass und 
 | **0,15** | 52 | **1 / 51** | **1,9 % (0,3 .. 10,1)** |
 
 Die Brücke kippt zwischen 0,30 und 0,20: das Mindesttempo am Absprung ist 21 m/s (S5-25), der Satz bei Zustand 0,20 schafft höchstens `25 × (1 − 0,55 × 0,34) ≈ 20,3 m/s` (`pitstop.json`: `pace_speed` 0,55, `pace_loss_cap` 0,34; der Gripverlust erreicht die Kappe bei Zustand 0,15, bei 0,20 liegt er bei 0,30): die gemessenen Tempi der Gescheiterten (20,3 bis 20,6 m/s) sind genau diese Grenze. Das ist **dieselbe Schwelle, bei der der Assistent selbst `PIT RECOMMENDED` zeigt** (`assistant.recommend_condition` 0,30, `tyres_worn` 0,30).
-3. **Die KI wählt die Leap trotzdem** (Nutzung bei 0,20: 39 bis 45 % statt 76 %, Quote 3 %), weil `ai/special.lua` den Reifenzustand nicht kennt (kein Zugriff auf `tyres`); das trifft nur die KI selbst (Verlust +6,6 bis +8,4 s, kein Vorteil). Geschützt, nicht geändert: **O-108**.
+3. **Die KI wählt die Leap trotzdem** (Nutzung bei 0,20: 39 bis 45 % statt 76 %, Quote 3 %), weil `ai/special.lua` den Reifenzustand nicht kennt (kein Zugriff auf `tyres`); das trifft nur die KI selbst (Verlust +6,6 bis +8,4 s, kein Vorteil). Zum Messzeitpunkt geschützt, nicht geändert; danach umgesetzt: **O-108**, §16.2.
 4. **Wert der Abkürzung steigt mit dem Verschleiß** (verschlissen 0,15 gegen trocken): Furnace Cut +0,81 → +1,88 s, Glacier Cut +0,41 → +1,58 s, High Road −0,15 → +1,42 s, Cloister Cut +1,02 → +1,85 s, Amp Cut +1,61 → +2,47 s; die Straße kostet mit abgefahrenen Reifen in den Kurven mehr, die Route ist gerader. Für alle zwölf gleich, kein Vorteil Einzelner: **O-109**.
 
 ### 15.7 Sichtbarkeit der Sprünge: keine unsichtbare Korrektur, keine Verdeckung durch Partikel
@@ -943,7 +943,7 @@ Die Plätze entstehen aus `driver.progress = passed + (Entfernung − letztes Ga
 | `glacier_cut` | +32,3 m, 1 299 | 19 % | – |
 | `hellfire_leap` | **+67,9 m**, 987 | **40 %** | **+38,0 m** (177), 28 % sofort besser |
 
-Folgen: (a) **kein Zeitvorteil**: Zielzeit und Gutschrift laufen über Gate-Überquerungen, nicht über den Wert; (b) die **Platzanzeige** und alles, was `driver.position` liest, sehen den Routennehmer bei der Einfahrt um bis zu 68 m weiter vorn (die Leap gewinnt tatsächlich +3,3 s ≈ 76 m); lesende Stellen: HUD, `ai/driver.lua:105` (`lost_ground`), `ai/special.lua:163, 255` (Aufholdrang, Routenwahl), `environment/passes.lua` (Jubel der Tribüne bei einem „Überholen“, nur sichtbar); (c) auf der Route gewinnt ein Fahrer 2,2 bis 23 Plätze je 100 Fahrersekunden (Straße 2,7 bis 3,4), davon der Sprung bei der Einfahrt der sofortige Teil. **Zwei weitere Ursachen derselben Abbildung, beide ohne Routen:** feste Kurven (`cathedral_of_ash` Knoten 366: +20,4 bis +22,9 m, 73 Mal; `razorline_riot` Knoten 343 bis 346: +4,7 bis +13,6 m, 47 Mal; für alle Fahrer gleich, `baseline/S5-26-progress-step-debug.txt`) und der Rückholsprung nach einem Sturz der Leap (−173 m im Mittel, 161 von 183 Fällen; legitim, das Kart wird dorthin gesetzt). **Nicht geändert**: der Wert speist die geschützte KI und den Rennfluss; Vorschlag und Freigabefrage in **O-107**.
+Folgen: (a) **kein Zeitvorteil**: Zielzeit und Gutschrift laufen über Gate-Überquerungen, nicht über den Wert; (b) die **Platzanzeige** und alles, was `driver.position` liest, sehen den Routennehmer bei der Einfahrt um bis zu 68 m weiter vorn (die Leap gewinnt tatsächlich +3,3 s ≈ 76 m); lesende Stellen: HUD, `ai/driver.lua:105` (`lost_ground`), `ai/special.lua:163, 255` (Aufholdrang, Routenwahl), `environment/passes.lua` (Jubel der Tribüne bei einem „Überholen“, nur sichtbar); (c) auf der Route gewinnt ein Fahrer 2,2 bis 23 Plätze je 100 Fahrersekunden (Straße 2,7 bis 3,4), davon der Sprung bei der Einfahrt der sofortige Teil. **Zwei weitere Ursachen derselben Abbildung, beide ohne Routen:** feste Kurven (`cathedral_of_ash` Knoten 366: +20,4 bis +22,9 m, 73 Mal; `razorline_riot` Knoten 343 bis 346: +4,7 bis +13,6 m, 47 Mal; für alle Fahrer gleich, `baseline/S5-26-progress-step-debug.txt`) und der Rückholsprung nach einem Sturz der Leap (−173 m im Mittel, 161 von 183 Fällen; legitim, das Kart wird dorthin gesetzt). Zum Messzeitpunkt nicht geändert (der Wert speist die geschützte KI und den Rennfluss); danach vom Inhaber freigegeben und umgesetzt: **O-107**, §16.1.
 
 ### 15.10 Geschützte KI, Rivalitäten, `game.project`
 
@@ -953,8 +953,8 @@ Folgen: (a) **kein Zeitvorteil**: Zielzeit und Gutschrift laufen über Gate-Übe
 
 | ID | Befund | Beleg | Maßnahme |
 |---|---|---|---|
-| S26-1 | **Fortschrittswert springt an Routenübergängen** (+5,7 bis +67,9 m an der Einfahrt, die Leap +38,0 m an der Ausfahrt): Platzanzeige und `driver.position` weichen kurz von der Wirklichkeit ab, bei der Leap in 40 % der Einfahrten sofort ein Platz besser; kein Zeitvorteil | 15.9 | nicht geändert (geschützte Eingänge); Vorschlag und Freigabefrage **O-107** |
-| S26-2 | **Alle Stürze der nassen Rennen und der Leap trocken sind Stürze mit abgefahrenen Reifen** (Mittel 0,19 / 0,20 / 0,006 / 0,02, Tempo der Leap 20,3 bis 20,6 gegen 21 m/s nötig); die KI kennt den Reifenzustand bei der Routenwahl nicht | 15.6 | keine Änderung (geschützt); **O-108** |
+| S26-1 | **Fortschrittswert springt an Routenübergängen** (+5,7 bis +67,9 m an der Einfahrt, die Leap +38,0 m an der Ausfahrt): Platzanzeige und `driver.position` weichen kurz von der Wirklichkeit ab, bei der Leap in 40 % der Einfahrten sofort ein Platz besser; kein Zeitvorteil | 15.9 | zum Messzeitpunkt nicht geändert (geschützte Eingänge); **O-107, danach vom Inhaber freigegeben und umgesetzt (§16.1)** |
+| S26-2 | **Alle Stürze der nassen Rennen und der Leap trocken sind Stürze mit abgefahrenen Reifen** (Mittel 0,19 / 0,20 / 0,006 / 0,02, Tempo der Leap 20,3 bis 20,6 gegen 21 m/s nötig); die KI kennt den Reifenzustand bei der Routenwahl nicht | 15.6 | zum Messzeitpunkt keine Änderung (geschützt); **O-108, danach vom Inhaber freigegeben und umgesetzt (§16.2)** |
 | S26-3 | **Die Hellfire Leap ist unter Reifenzustand 0,30 bis 0,20 nicht fahrbar** (Quote 2 bis 3 %), gleiche Schwelle wie `PIT RECOMMENDED` | 15.6 Tabelle | bereits erfüllt (erkennbares Risiko, Assistent warnt); Hinweisschild bleibt O-106 |
 | S26-4 | **Wert der Abkürzungen steigt mit dem Verschleiß** (bis +1,6 s mehr) | 15.6 Punkt 4 | beibehalten; **O-109** |
 | S26-5 | **Keine unzulässigen Zeitvorteile:** kein Gewinn über +3,5 s je Durchfahrt (Leap +3,32 s trocken), alle Gewinne in jeder Saat gleichen Vorzeichens (außer High Road), kein Landeteleport, kein Rubberband, keine Zeitkorrektur; Race-Gates nur nach der Route | 15.3, 15.7, 15.8 | bereits erfüllt, keine Änderung |
@@ -969,3 +969,58 @@ Nicht gefunden: ein Rennen mit falscher Gate-Reihenfolge, doppelter Platzvergabe
 ### 15.12 Nicht geprüft (NOT TESTED)
 
 Ein Mensch (Hand, Lenkrad, echtes Gamepad) auf den Routen und Rampen mit abgefahrenen Reifen; Reifenwahl und Verschleiß in der Engine (der Verschleiß wurde im Rennen mit dem analytischen Boden gehalten, die Engine-Läufe der Pakete wählen keinen Reifen); Regen und Schnee in der Engine außer den Läufen der Pakete (`heavy_rain`, `heavy_snow`); ein Bild des Aufsetz-Stoßes im Spiel; die Fortschrittsabbildung (15.9) in der Engine (sie ist dieselbe Lua-Funktion); Rennen mit anderen Profilen als Headliner und Wetter außer klarem Himmel, Regenfront und Schneefront; eine Maschine mit anderer GPU (die Läufe sind CPU, keine Aussage zur Bildrate).
+
+## 16. S5-26 Nachtrag: O-107 und O-108 umgesetzt (Freigabe des Inhabers: „mach das entscheide du“, 2026-12-04)
+
+Der Inhaber hat die beiden Freigaben aus 15.11 erteilt und die Ausführung mir überlassen. Entscheidung: **beide Befunde werden jetzt umgesetzt, jeweils so klein wie möglich**, weil beide belegt sind (15.6, 15.9), nur die Spielerin oder den Spieler der KI-Seite berühren (kein Zeitvorteil für irgendwen) und je ein Lesezugriff beziehungsweise eine Zeile Abbildung sind. Kein Rubberband, kein Teleport, keine neue KI-Logik.
+
+### 16.1 O-107: der Fortschrittswert springt nicht mehr (`game/core/track/routes.lua`, `M.distance`)
+
+**Ursache (an einem echten Lauf belegt, `trial`-Spur der Hellfire Leap):** die Route wird bei Abkürzungen mit Bestätigungs-Gate erst am Bestätigungs-Gate aktiv (Leap: 52 m hinter dem Mundloch). Dort ersetzte `routes.distance` die Straßenentfernung (1230 m) durch `Straßenbeginn der Route + Straßenstrecke × Anteil` mit `Straßenbeginn = node` und `Straßenende = exit_node`: im selben Tick sprang der Wert auf 1291 m (+61 m). Dieselbe Art von Sprung gab es an jeder Route und an jedem Routenende (die Rückkehr liegt nicht bei `exit_node`).
+
+**Änderung:** die Abbildung beginnt bei dem Straßenwert, den der Fahrer einen Tick vorher hatte (`k.track_distance`, vom letzten `rank`), und endet bei der Projektion des letzten Routenpunkts auf die Rennlinie (dort nimmt die Straße den Fahrer zurück); dazwischen wächst der Wert linear mit dem Weg entlang der Route. Eine Route, die nicht innerhalb einer halben Runde zurückkehrt, behält die alten Knoten. Eine Datei, rund 30 Zeilen; `race/manager.lua` und alle Leser (KI, Tribüne, HUD) sind unverändert und sehen jetzt einen stetigen Wert. Der Wert bleibt ein Anzeige- und Abstandswert: Gutschrift, Zielzeit und Gates laufen weiter über die Gate-Überquerungen.
+
+**Messung vorher / nachher** (acht Rennen, dieselben Saaten, Headliner, zwölf Fahrer; Rohdaten `baseline/S5-26-census-after-o107-o108.txt`, Auswertung `S5-26-fairness-report-after.txt`):
+
+| Rennen | Einfahrten v/n | Stürze v/n | Leap Einfahrten/Stürze v/n | Sprünge über 1 m an Routenübergängen v/n | Fortschritt über 4 m je Tick v/n | größter Sprung (m) v/n |
+|---|---|---|---|---|---|---|
+| Cathedral Circuit 731 klar | 128 / 124 | 0 / 0 | – | 128 / 0 | 5 / 7 | 22,88 / 22,89 |
+| Cathedral Circuit 731 Regen | 125 / 128 | 8 / 4 | – | 133 / 4 | 7 / 8 | 20,39 / 22,87 |
+| Frostfire Run 731 klar | 198 / 193 | 0 / 0 | 66/0 / 67/0 | 198 / 2 | 0 / 1 | 68,25 / 144,57 |
+| Frostfire Run 731, Reifen 0,20 | 181 / 132 | 37 / 0 | 38/37 / 0/0 | 218 / 0 | 1 / 0 | 144,61 / 1,67 |
+| Frostfire Run 731, Reifen 0,30 | 185 / 178 | 0 / 0 | 48/0 / 43/0 | 185 / 4 | 0 / 0 | 68,33 / 2,01 |
+| Frostfire Run 741 klar | 209 / 206 | 6 / 0 | 64/6 / 62/0 | 215 / 1 | 0 / 0 | 68,34 / 1,81 |
+| Iron Chorus 731 klar | 115 / 119 | 0 / 0 | – | 115 / 0 | 0 / 0 | 21,70 / 1,58 |
+| Razorline Riot 751 Regen | 60 / 56 | 0 / 0 | – | 60 / 0 | 6 / 0 | 14,29 / 1,75 |
+| **Summe** | 1 201 / 1 136 | 51 / **4** | | 1 252 / **11** | | |
+
+Die Sprünge an den Routenübergängen sinken von 1 252 auf 11 (jeder höchstens rund 2 m; ein Tick bei 30 m/s Boosttempo sind 0,5 m); die Leap-Einfahrt von +67,9 m auf +1,1 m, die Ausfahrt von +38,0 m auf +1,1 m, die Broken Gallery von −14,8 m auf −2,4 m. Die Spalte „über 4 m je Tick“ zählt die zwei Kurven ohne Route und die Sturzrückholung der Leap (144,6 m, ein Versatz der Rückholstelle, legitim); sie bleiben **bewusst unverändert** (siehe 16.4). Rennintegrität in den acht Rennen: 0 Verletzungen (15 456 Gate-Überquerungen, 11 018 Platz-Stichproben).
+
+### 16.2 O-108: die KI lässt eine Route aus, die ihr Reifensatz nicht trägt (`game/core/ai/special.lua`, `M.think`)
+
+**Ursache (an der Entscheidung belegt, Debug-Ausgabe der Commit-Tempi):** die KI prüft `kart.speed >= info.min_speed` mit dem **momentanen** Tempo. Ein Fahrer mit leerem Satz trägt beim Entschluss noch einen Schub (Leap: 29,9 bis 31,9 m/s, 0,5 bis 0,8 s Schub übrig), und fällt auf dem Weg zur Brücke auf das, was der Satz hält (20,3 bis 20,6 m/s bei Zustand 0,20) — unter die 21 m/s, die der Absprung braucht.
+
+**Änderung:** eine Bedingung im Planungsschritt: hat die Route ein Mindesttempo (`info.min_speed > 0`) und hält der Satz im Dauerbetrieb weniger als `Mindesttempo − jump_landing_speed_margin` (1,0 m/s), wird der Plan für diese Runde verworfen (`ai.reason = "tyres cannot carry the route"`). „Hält“ ist `tuning.maximum_speed × tyres.pace(...)`, dieselbe Formel, mit der die Laufzeit das Kart bremst (`main/runtime.lua`) und der Boxen-Assistent (`ai/pit.lua`) den Satz bewertet; kein neuer Wert, kein neues Datenfeld. Eine Datei, eine Bedingung, ein Lesezugriff (`kart.tyres`).
+
+**Wirkung** (Wert der Bedingung in Zustand: 0,50 → 23,6 m/s, 0,30 → 22,0, 0,25 → 21,4, 0,22 → 21,1, **0,20 → 20,9 (Leap ausgelassen)**, 0,15 → 20,3): Reifen 0,20: Leap-Einfahrten 38 → **0**, Stürze 37 → **0** (die Fahrer bleiben auf der Straße); Reifen 0,30: 48 → 43 Einfahrten, 0 → 0 Stürze (Quote 100 %, wie vorher); Frostfire 741 klar: 6 → 0 Stürze (die Fahrer mit schwachem Satz lassen die Leap aus), 731 klar 0 → 0; Gesamtstürze in den acht Rennen 51 → 4. Routen ohne Mindesttempo (alle Korridore) und alle Routen mit Mindesttempo, die ein Satz im ungünstigsten Fall noch trägt (Satz 20,3 m/s gegen 17,0 bis 17,7 am Absprung der anderen Brücken), sind nicht betroffen.
+
+**Was bleibt:** vier Stürze der Broken Gallery im Regen (Cathedral 731: 8 → 4). Dort ist der Absprungwert nicht das Tempo (Tempo beim Einfahren 21,1 gegen 17,0 nötig), sondern die Haftung des toten Satzes auf nassem Holz; **O-113**, nicht in dieser Änderung (kein belegter einfacher Schwellenwert, Daten in 15.6).
+
+### 16.3 Schutz: Test, geschützte Dateien, Spielstand
+
+- **Neu:** `tests/route_progress.lua` (72 Assertions, im Registrar `lua_modules.CORE`, 152. Modul): Fortschritt an der Aktivierung = Straßenwert vom Tick davor (alle elf Routen), Fortschritt am letzten Punkt = Straßenwert der Rückkehr (alle elf), wächst entlang der Route, kein Wert ohne aktive Route; Leap mit Satz 0,20 und 0,10 bleibt auf der Straße (Boost 31 m/s), Satz 0,30 / 0,50 / 1 und ein Kart ohne Satz entscheiden wie vorher. **Mutationen, beide rot:** `special.lua` auf den alten Stand zurück → „a driver on a set worn below the Hellfire Leap's line keeps to the road“; `routes.lua` auf den alten Stand → „cloister_cut progress at activation continues the road value (17.41)“ (Cathedral; die Leap sprang 61 m).
+- **Angepasst (Freigabe liegt vor):** `tests/competitive_ai.lua` (zwei Zeilen: die Abbildungsprüfung der Fixture übergibt den Straßenwert des Ticks davor), neuer Hash in `protected-paths.sha256` mit Vermerk; `ai/special.lua` ebenso (vorheriger Hash vermerkt, wie bei O-78). `race_polish` forderte, dass kein Wort `rubber` in den Dateien der KI steht: Kommentar umformuliert. `tests/test_validate_suite.py` zählt 152 statt 151 Module.
+- **Nicht angefasst:** `race/manager.lua`, `ai/driver.lua`, `ai/traffic.lua`, `ai/rivalry.lua`, `ai/pit.lua`, alle Rennlinien-, Überhol-, Verteidigungs-, Zweikampf-, Grudge- und Rivalitätsdateien; `game.project`; Strecken- und Inhaltsdaten.
+- Die Rennen der Frostfire Run haben neue Fingerabdrücke (731 klar `d126e705`, 741 klar `501b9a2b`, Reifen 0,20 `e94e828b`, Reifen 0,30 `295b0289`; Cathedral 731 klar `6560ff6a`, Regen `ccdc2330`; Iron Chorus 731 `607ab6c9`; Razorline 751 Regen `1586d9a0`): erwartet, weil die KI den Fortschritt anderer Karts liest (`traffic`, `rivalry`) und die Leap anders wählt; die KI-Module selbst sind bis auf die eine Bedingung unverändert.
+
+### 16.4 Was nicht geändert wurde, und warum
+
+- **Zwei feste Kurven mit Fortschrittssprung ohne Route** (Cathedral Knoten 366, +20,4 bis +22,9 m; Razorline Knoten 343 bis 346, bis +13,6 m): der Wert springt für alle Fahrer an derselben Stelle; die Quelle ist nicht `routes.distance`, sondern die Zuordnung zum nächsten Straßenstück (`query.nearest_local`) an einer Falte der Strecke. **O-114**, `NOT TESTED` an der Stelle; Behebung wäre eine Änderung der Straßenzuordnung aller Karts.
+- **Sturzrückholung der Leap** (−173 m im Mittel): das Kart wird dorthin gesetzt, der Wert folgt, legitim.
+- **Wetter-Stürze der Broken Gallery** (O-113).
+
+### 16.5 Prüfung nach der Änderung
+
+`./tools/validate` (voll, mit den 17 langsamen Simulationsmodulen): rc 0 (626 s, 517 Lua-Dateien, 1 468 Python-Tests; vorher zwei Befunde behoben, beide Folgen der Änderung: `race_polish` forderte, dass das Wort `rubber` in keiner KI-Datei steht, `test_validate_suite` zählt 152 statt 151 Lua-Module). `./tools/defold build` rc 0 und `./tools/defold smoke` PASS (fünf Fahrer, Bullet-Boden und Rampenabfragen, drei gültige Runden). `tests/route_progress.lua` 72, `tests/competitive_ai.lua` 160, `ai_calibration` 391, `rivalry` 162, `race_polish` 241, `frostfire_cuts` 73: PASS. `game.project` unverändert (Hash `e2e0641a…`); `sha256sum -c protected-paths.sha256` 52 von 52 OK (mit den zwei vermerkten neuen Hashes für `ai/special.lua` und `tests/competitive_ai.lua`). Nicht gelaufen: `./tools/defold input-smoke` (keine Eingabeänderung).
+
+**Rollback:** `git revert` des Nachtrag-Commits (nimmt `routes.lua`, `special.lua`, Test, Registrar, Hashes und Dokumente gemeinsam zurück; der Messcommit davor bleibt).

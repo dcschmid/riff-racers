@@ -190,6 +190,13 @@ lua tools/validation/track_elements_probe.lua census headliner frostfire_run 731
 python3 tools/validation/run_lua.py tools/validation/track_elements_probe.lua census headliner machine_reign 731 11   # S5-24: letzte Zeile DIGEST = Fingerabdruck des Rennens (Bit-Vergleich vor/nach einem KI-Eingriff)
 ```
 
+## 8b. S5-26 Nachtrag: `tests/route_progress.lua` (72 Assertions, O-107 und O-108)
+
+| Test | Was er festhält |
+|---|---|
+| RP-T1 | Fortschrittswert einer aktiven Route (alle elf Routen von Cathedral Circuit und Frostfire Run): bei der Aktivierung gleich dem Straßenwert des Ticks davor (höchstens 1 m Abweichung), am letzten Punkt gleich dem Straßenwert der Rückkehr (1,5 m), wächst entlang der Route, ohne aktive Route kein Wert; Mutation `routes.lua` alter Stand: rot |
+| RP-T2 | Reifen und Route: die Hellfire Leap wird mit Satz 0,20 und 0,10 nicht gewählt, auch bei 31 m/s (Schub); mit Satz 0,30 / 0,50 / 1 und ohne Satz wie vorher; Mutation `special.lua` alter Stand: rot |
+
 ## 10. S5-26: Befehle
 
 ```text
@@ -201,6 +208,8 @@ python3 tools/validation/fairness_compare.py census docs/engineering/gameplay-sp
 python3 -m unittest tests.test_fairness_compare
 python3 tools/validation/run_lua.py tests/vfx_jumps.lua
 sha256sum -c docs/engineering/gameplay-sprint-5/protected-paths.sha256
+python3 tools/validation/run_lua.py tests/route_progress.lua            # S5-26 Nachtrag: Fortschrittswert und Reifen-Entscheidung (152. Modul)
+python3 tools/validation/run_lua.py tools/validation/track_elements_probe.lua census headliner frostfire_run 731 11 - 0.20   # nach O-108: 0 Einfahrten der Hellfire Leap
 ```
 
 Erwartet: `fairness_compare.py` meldet `Verletzungen: … 0` in jeder Kategorie und `ungeklärt 0` bei den Flugabweichungen; die Fingerabdrücke der klaren Frostfire-Rennen sind 731 `2e835ab1`, 741 `eaf1fa4c`; ein Rennen dauert 11 bis 13 Minuten (CPU, `nice -n 5`), acht bis zwölf lassen sich parallel fahren. Fallen der Werkzeuge: kein `pkill -f` und kein `pgrep -f` mit dem eigenen Muster (beendet die eigene Shell); `sleep` ist in dieser Umgebung gesperrt; `xargs -L 1` hängt bei Leerzeichen am Zeilenende die nächste Zeile an.

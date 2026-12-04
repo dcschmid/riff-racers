@@ -1,0 +1,197 @@
+# S5-26 census AFTER the owner-released changes O-107 (routes.distance: progress score continuous at both route ends) and O-108 (ai/special.lua: the tyre set must carry the route's speed), start commit a5b54f53 + working tree, 8 races, headliner, compare with S5-26-census-dry/-wet/-worn-dry/-wear-sweep (same seeds, before the change)
+# Only TE CENSUS lines; one block per race.
+### headliner-cathedral_of_ash-731-w11---wear-
+TE CENSUS headliner cathedral_of_ash seed=731 w=11 - ROUTE cloister_cut enter=66 complete=66 failed=0 [] drivers=12 passages=84 take_rate=79% split_road=7.67 (n=18) split_complete=6.61 (n=66) split_failed=- (n=0) route_gain_s=1.06
+TE CENSUS headliner cathedral_of_ash seed=731 w=11 - ROUTE broken_gallery enter=58 complete=58 failed=0 [] drivers=12 passages=84 take_rate=69% split_road=11.31 (n=26) split_complete=9.17 (n=58) split_failed=- (n=0) route_gain_s=2.13
+TE CENSUS headliner cathedral_of_ash seed=731 w=11 - HAZARD:BELL_PENDULUM hit=1 drivers=1
+TE CENSUS headliner cathedral_of_ash seed=731 w=11 - HAZARD:GARGOYLE_2 hit=1 drivers=1
+TE CENSUS headliner cathedral_of_ash seed=731 w=11 - HAZARD:RUIN_FALL_2 hit=1 drivers=1
+TE CENSUS headliner cathedral_of_ash seed=731 w=11 - RAMP:BELL_NORMAL landing:clean=70 takeoff=70 drivers=12
+TE CENSUS headliner cathedral_of_ash seed=731 w=11 - RAMP:BELL_RISK landing:perfect=9 takeoff=9 drivers=7
+TE CENSUS headliner cathedral_of_ash seed=731 w=11 - RAMP:GALLERY_KICKER takeoff=58 drivers=12
+TE CENSUS headliner cathedral_of_ash seed=731 w=11 - RAMP:GAP_NORMAL landing:clean=66 takeoff=66 drivers=12
+TE CENSUS headliner cathedral_of_ash seed=731 w=11 - RAMP:GAP_RISK landing:perfect=16 takeoff=18 drivers=9
+TE CENSUS headliner cathedral_of_ash seed=731 w=11 - ORDER finished=12 crossings=2100 gate_order_viol=0 gate_multi_viol=0 place_viol=0 rank_viol=0 finish_viol=0 route_event_viol=0 routes_open_at_end=0 enters=124 enter_with_other_next_gate=0 gates_on_route=0(of_which_entry_gate=0) progress_fwd_over_4m=7 progress_back_over_4m=0 max_step_fwd_m=22.89 max_step_back_m=-0.05 samples=1446
+TE CENSUS headliner cathedral_of_ash seed=731 w=11 - FLIGHT jumps=221 airborne_tick_pairs=15996 max_deviation_m=0.0000 over_2cm=0 cause_kart_contact=0 cause_wall=0 cause_other=0
+TE CENSUS headliner cathedral_of_ash seed=731 w=11 - ENTRY broken_gallery complete n=58 tyre_condition_mean=0.545 tyre_condition_min=0.000 speed_mean=22.93 speed_min=18.72
+TE CENSUS headliner cathedral_of_ash seed=731 w=11 - ENTRY cloister_cut complete n=66 tyre_condition_mean=0.600 tyre_condition_min=0.000 speed_mean=18.82 speed_min=17.33
+TE CENSUS headliner cathedral_of_ash seed=731 w=11 - FLIGHT_RAMP bell_normal airborne_tick_pairs=4797 max_deviation_m=0.0000 over_2cm=0
+TE CENSUS headliner cathedral_of_ash seed=731 w=11 - FLIGHT_RAMP bell_risk airborne_tick_pairs=876 max_deviation_m=0.0000 over_2cm=0
+TE CENSUS headliner cathedral_of_ash seed=731 w=11 - FLIGHT_RAMP gallery_kicker airborne_tick_pairs=4237 max_deviation_m=0.0000 over_2cm=0
+TE CENSUS headliner cathedral_of_ash seed=731 w=11 - FLIGHT_RAMP gap_normal airborne_tick_pairs=4412 max_deviation_m=0.0000 over_2cm=0
+TE CENSUS headliner cathedral_of_ash seed=731 w=11 - FLIGHT_RAMP gap_risk airborne_tick_pairs=1674 max_deviation_m=0.0000 over_2cm=0
+TE CENSUS headliner cathedral_of_ash seed=731 w=11 - ORDER_STEP nil road n=7 mean_m=21.09 min_m=20.37 max_m=22.89 place_gain=3 place_loss=0
+TE CENSUS headliner cathedral_of_ash seed=731 w=11 - ORDER_PLACES broken_gallery seconds=301.4 gain=26 loss=0
+TE CENSUS headliner cathedral_of_ash seed=731 w=11 - ORDER_PLACES cloister_cut seconds=206.9 gain=20 loss=3
+TE CENSUS headliner cathedral_of_ash seed=731 w=11 - ORDER_PLACES road seconds=8171.9 gain=316 loss=375
+TE CENSUS headliner cathedral_of_ash seed=731 w=11 - ORDER_NOTE tick 6167 driver 4 progress +20.4 m in one tick (road)
+TE CENSUS headliner cathedral_of_ash seed=731 w=11 - ORDER_NOTE tick 6184 driver 6 progress +20.4 m in one tick (road)
+TE CENSUS headliner cathedral_of_ash seed=731 w=11 - ORDER_NOTE tick 11738 driver 8 progress +22.9 m in one tick (road)
+TE CENSUS headliner cathedral_of_ash seed=731 w=11 - ORDER_NOTE tick 11967 driver 11 progress +20.4 m in one tick (road)
+TE CENSUS headliner cathedral_of_ash seed=731 w=11 - ORDER_NOTE tick 12032 driver 9 progress +20.4 m in one tick (road)
+TE CENSUS headliner cathedral_of_ash seed=731 w=11 - ORDER_NOTE tick 23473 driver 7 progress +22.9 m in one tick (road)
+TE CENSUS headliner cathedral_of_ash seed=731 w=11 - ORDER_NOTE tick 23708 driver 12 progress +20.4 m in one tick (road)
+TE CENSUS headliner cathedral_of_ash seed=731 w=11 - RACE drivers=12 finished=true elapsed=720.3 laps=7 walls=2 recoveries=0 launch_faults=5
+TE CENSUS headliner cathedral_of_ash seed=731 w=11 - DIGEST 6560ff6a ticks=43401 elapsed=720.33333333300686 order=1:11:718.98241183573214:0:0:7:95.124828246304247,2:10:708.8007547401786:0:0:7:93.465918892576695,3:2:686.94221976402162:0:0:7:92.107892217649464,4:7:701.6470372826351:0:0:7:88.233399746377245,5:9:706.96846632372433:0:0:7:90.888521182224451,6:8:702.86821591648584:1:0:7:86.767582192866655,7:4:690.02254595092097:0:0:7:91.038397517514682,8:1:684.1864868432059:1:0:7:88.972030105409317,9:6:698.42453488061392:0:0:7:88.174050487101454,10:12:720.32272242043882:0:0:7:89.763681972723589,11:3:688.39578146428323:0:0:7:86.589850371268142,12:5:695.87001818685587:0:0:7:91.495974471325098
+### headliner-cathedral_of_ash-731-w21-rain_front-wear-
+TE CENSUS headliner cathedral_of_ash seed=731 w=21 rain_front ROUTE cloister_cut enter=68 complete=68 failed=0 [] drivers=12 passages=84 take_rate=81% split_road=7.73 (n=16) split_complete=6.62 (n=68) split_failed=- (n=0) route_gain_s=1.12
+TE CENSUS headliner cathedral_of_ash seed=731 w=21 rain_front ROUTE broken_gallery enter=60 complete=56 failed=4 [failed:deck=4] drivers=12 passages=84 take_rate=71% split_road=11.55 (n=24) split_complete=9.30 (n=56) split_failed=13.37 (n=4) route_gain_s=2.25
+TE CENSUS headliner cathedral_of_ash seed=731 w=21 rain_front HAZARD:RUIN_FALL_2 hit=1 drivers=1
+TE CENSUS headliner cathedral_of_ash seed=731 w=21 rain_front RAMP:BELL_NORMAL landing:clean=69 takeoff=69 drivers=12
+TE CENSUS headliner cathedral_of_ash seed=731 w=21 rain_front RAMP:BELL_RISK landing:perfect=13 takeoff=13 drivers=9
+TE CENSUS headliner cathedral_of_ash seed=731 w=21 rain_front RAMP:GALLERY_KICKER takeoff=56 drivers=12
+TE CENSUS headliner cathedral_of_ash seed=731 w=21 rain_front RAMP:GAP_NORMAL landing:clean=68 takeoff=68 drivers=12
+TE CENSUS headliner cathedral_of_ash seed=731 w=21 rain_front RAMP:GAP_RISK landing:perfect=15 takeoff=16 drivers=10
+TE CENSUS headliner cathedral_of_ash seed=731 w=21 rain_front ORDER finished=12 crossings=2100 gate_order_viol=0 gate_multi_viol=0 place_viol=0 rank_viol=0 finish_viol=0 route_event_viol=0 routes_open_at_end=0 enters=128 enter_with_other_next_gate=0 gates_on_route=0(of_which_entry_gate=0) progress_fwd_over_4m=8 progress_back_over_4m=0 max_step_fwd_m=22.87 max_step_back_m=-2.61 samples=1458
+TE CENSUS headliner cathedral_of_ash seed=731 w=21 rain_front FLIGHT jumps=222 airborne_tick_pairs=16104 max_deviation_m=0.0000 over_2cm=0 cause_kart_contact=0 cause_wall=0 cause_other=0
+TE CENSUS headliner cathedral_of_ash seed=731 w=21 rain_front ENTRY broken_gallery complete n=56 tyre_condition_mean=0.616 tyre_condition_min=0.026 speed_mean=22.62 speed_min=18.73
+TE CENSUS headliner cathedral_of_ash seed=731 w=21 rain_front ENTRY broken_gallery failed:deck n=4 tyre_condition_mean=0.009 tyre_condition_min=0.000 speed_mean=21.29 speed_min=21.24
+TE CENSUS headliner cathedral_of_ash seed=731 w=21 rain_front ENTRY cloister_cut complete n=68 tyre_condition_mean=0.577 tyre_condition_min=0.000 speed_mean=18.31 speed_min=16.91
+TE CENSUS headliner cathedral_of_ash seed=731 w=21 rain_front FLIGHT_RAMP bell_normal airborne_tick_pairs=4721 max_deviation_m=0.0000 over_2cm=0
+TE CENSUS headliner cathedral_of_ash seed=731 w=21 rain_front FLIGHT_RAMP bell_risk airborne_tick_pairs=1262 max_deviation_m=0.0000 over_2cm=0
+TE CENSUS headliner cathedral_of_ash seed=731 w=21 rain_front FLIGHT_RAMP gallery_kicker airborne_tick_pairs=4088 max_deviation_m=0.0000 over_2cm=0
+TE CENSUS headliner cathedral_of_ash seed=731 w=21 rain_front FLIGHT_RAMP gap_normal airborne_tick_pairs=4544 max_deviation_m=0.0000 over_2cm=0
+TE CENSUS headliner cathedral_of_ash seed=731 w=21 rain_front FLIGHT_RAMP gap_risk airborne_tick_pairs=1489 max_deviation_m=0.0000 over_2cm=0
+TE CENSUS headliner cathedral_of_ash seed=731 w=21 rain_front ORDER_STEP broken_gallery exit n=4 mean_m=-2.41 min_m=-2.61 max_m=-2.21 place_gain=0 place_loss=0
+TE CENSUS headliner cathedral_of_ash seed=731 w=21 rain_front ORDER_STEP nil road n=8 mean_m=21.00 min_m=20.37 max_m=22.87 place_gain=1 place_loss=0
+TE CENSUS headliner cathedral_of_ash seed=731 w=21 rain_front ORDER_PLACES broken_gallery seconds=291.9 gain=25 loss=1
+TE CENSUS headliner cathedral_of_ash seed=731 w=21 rain_front ORDER_PLACES cloister_cut seconds=216.4 gain=15 loss=2
+TE CENSUS headliner cathedral_of_ash seed=731 w=21 rain_front ORDER_PLACES road seconds=8239.8 gain=294 loss=343
+TE CENSUS headliner cathedral_of_ash seed=731 w=21 rain_front ORDER_NOTE tick 12226 driver 6 progress +20.4 m in one tick (road)
+TE CENSUS headliner cathedral_of_ash seed=731 w=21 rain_front ORDER_NOTE tick 12264 driver 3 progress +20.4 m in one tick (road)
+TE CENSUS headliner cathedral_of_ash seed=731 w=21 rain_front ORDER_NOTE tick 17652 driver 4 progress +20.4 m in one tick (road)
+TE CENSUS headliner cathedral_of_ash seed=731 w=21 rain_front ORDER_NOTE tick 17945 driver 9 progress +20.4 m in one tick (road)
+TE CENSUS headliner cathedral_of_ash seed=731 w=21 rain_front ORDER_NOTE tick 22785 driver 7 progress +22.9 m in one tick (road)
+TE CENSUS headliner cathedral_of_ash seed=731 w=21 rain_front ORDER_NOTE tick 22976 driver 10 progress +22.9 m in one tick (road)
+TE CENSUS headliner cathedral_of_ash seed=731 w=21 rain_front ORDER_NOTE tick 23054 driver 12 progress +20.4 m in one tick (road)
+TE CENSUS headliner cathedral_of_ash seed=731 w=21 rain_front ORDER_NOTE tick 23195 driver 8 progress +20.4 m in one tick (road)
+TE CENSUS headliner cathedral_of_ash seed=731 w=21 rain_front RACE drivers=12 finished=true elapsed=726.0 laps=7 walls=3 recoveries=0 launch_faults=2
+TE CENSUS headliner cathedral_of_ash seed=731 w=21 rain_front DIGEST ccdc2330 ticks=43741 elapsed=725.99999999966838 order=1:9:719.50579079591341:1:0:7:91.713399421413172,2:8:717.98220768291844:0:0:7:92.978358141282172,3:12:725.98799956844971:0:0:7:93.530218583853923,4:6:715.59769293147849:0:0:7:92.267516313007434,5:11:721.81733546391024:0:0:7:93.32314512091267,6:10:720.40536387165093:0:0:7:92.806316197818091,7:3:700.23137160650469:0:0:7:91.154067967201513,8:2:699.29545514746064:0:0:7:93.241078378266394,9:7:716.26610509891941:1:0:7:94.252307518814121,10:1:697.66783833479121:1:0:7:92.781224365683016,11:5:714.47735695109168:0:0:7:92.722897009231644,12:4:703.137147227691:0:0:7:91.88392596755142
+### headliner-frostfire_run-731-w11---wear-
+TE CENSUS headliner frostfire_run seed=731 w=11 - ROUTE high_road enter=57 complete=57 failed=0 [] drivers=12 passages=84 take_rate=68% split_road=10.84 (n=27) split_complete=10.88 (n=57) split_failed=- (n=0) route_gain_s=-0.04
+TE CENSUS headliner frostfire_run seed=731 w=11 - ROUTE hellfire_leap enter=67 complete=67 failed=0 [] drivers=12 passages=84 take_rate=80% split_road=10.39 (n=17) split_complete=7.25 (n=67) split_failed=- (n=0) route_gain_s=3.14
+TE CENSUS headliner frostfire_run seed=731 w=11 - ROUTE glacier_cut enter=69 complete=69 failed=0 [] drivers=12 passages=84 take_rate=82% split_road=8.77 (n=15) split_complete=8.39 (n=69) split_failed=- (n=0) route_gain_s=0.38
+TE CENSUS headliner frostfire_run seed=731 w=11 - HAZARD:ICE_FALL_2 hit=2 drivers=2
+TE CENSUS headliner frostfire_run seed=731 w=11 - RAMP:LEAP_KICKER takeoff=67 drivers=12
+TE CENSUS headliner frostfire_run seed=731 w=11 - RAMP:VALHALLA_NORMAL landing:clean=69 takeoff=69 drivers=12
+TE CENSUS headliner frostfire_run seed=731 w=11 - RAMP:VALHALLA_RISK landing:perfect=3 takeoff=3 drivers=2
+TE CENSUS headliner frostfire_run seed=731 w=11 - ORDER finished=12 crossings=1932 gate_order_viol=0 gate_multi_viol=0 place_viol=0 rank_viol=0 finish_viol=0 route_event_viol=0 routes_open_at_end=0 enters=193 enter_with_other_next_gate=0 gates_on_route=0(of_which_entry_gate=0) progress_fwd_over_4m=1 progress_back_over_4m=0 max_step_fwd_m=144.57 max_step_back_m=-0.00 samples=1411
+TE CENSUS headliner frostfire_run seed=731 w=11 - FLIGHT jumps=139 airborne_tick_pairs=10506 max_deviation_m=0.1589 over_2cm=1 cause_kart_contact=1 cause_wall=0 cause_other=0
+TE CENSUS headliner frostfire_run seed=731 w=11 - ENTRY glacier_cut complete n=69 tyre_condition_mean=0.611 tyre_condition_min=0.216 speed_mean=18.24 speed_min=18.02
+TE CENSUS headliner frostfire_run seed=731 w=11 - ENTRY hellfire_leap complete n=67 tyre_condition_mean=0.647 tyre_condition_min=0.258 speed_mean=24.16 speed_min=21.16
+TE CENSUS headliner frostfire_run seed=731 w=11 - ENTRY high_road complete n=57 tyre_condition_mean=0.653 tyre_condition_min=0.280 speed_mean=20.96 speed_min=16.52
+TE CENSUS headliner frostfire_run seed=731 w=11 - FLIGHT_RAMP leap_kicker airborne_tick_pairs=5793 max_deviation_m=0.0000 over_2cm=0
+TE CENSUS headliner frostfire_run seed=731 w=11 - FLIGHT_RAMP valhalla_normal airborne_tick_pairs=4445 max_deviation_m=0.1589 over_2cm=1
+TE CENSUS headliner frostfire_run seed=731 w=11 - FLIGHT_RAMP valhalla_risk airborne_tick_pairs=268 max_deviation_m=0.0000 over_2cm=0
+TE CENSUS headliner frostfire_run seed=731 w=11 - FLIGHT_NOTE tick 10606 driver 10 ramp valhalla_normal dev 0.159 m (dx 0.159 dz 0.148 dy 0.000) at (-17.9,26.1,-495.3) air 1.12 s
+TE CENSUS headliner frostfire_run seed=731 w=11 - ORDER_STEP hellfire_leap enter n=2 mean_m=1.10 min_m=1.08 max_m=1.13 place_gain=0 place_loss=0
+TE CENSUS headliner frostfire_run seed=731 w=11 - ORDER_STEP nil road n=1 mean_m=144.57 min_m=144.57 max_m=144.57 place_gain=0 place_loss=0
+TE CENSUS headliner frostfire_run seed=731 w=11 - ORDER_PLACES glacier_cut seconds=265.3 gain=26 loss=1
+TE CENSUS headliner frostfire_run seed=731 w=11 - ORDER_PLACES hellfire_leap seconds=238.4 gain=60 loss=0
+TE CENSUS headliner frostfire_run seed=731 w=11 - ORDER_PLACES high_road seconds=508.7 gain=6 loss=7
+TE CENSUS headliner frostfire_run seed=731 w=11 - ORDER_PLACES road seconds=7458.4 gain=241 loss=338
+TE CENSUS headliner frostfire_run seed=731 w=11 - ORDER_NOTE tick 15176 driver 5 progress +144.6 m in one tick (road)
+TE CENSUS headliner frostfire_run seed=731 w=11 - RACE drivers=12 finished=true elapsed=702.9 laps=7 walls=0 recoveries=0 launch_faults=5
+TE CENSUS headliner frostfire_run seed=731 w=11 - DIGEST d126e705 ticks=42354 elapsed=702.88333333302273 order=1:7:698.96249766829942:0:0:7:95.508420262820195,2:4:691.23515036258971:0:0:7:94.255445973034796,3:1:684.36165274204609:0:0:7:93.275227043528162,4:6:694.05596727704335:0:0:7:91.368947776750588,5:8:702.0029694865442:0:0:7:92.372044053363425,6:5:693.39363229402522:0:0:7:92.103240608410687,7:12:702.870323165061:0:0:7:93.794808133004807,8:2:687.3402888484718:0:0:7:92.876747647306658,9:10:702.64751183622388:0:0:7:93.553084466026107,10:3:687.83084384241431:0:0:7:92.414189025007573,11:9:702.03712999300637:0:0:7:94.708895031928989,12:11:702.78341884277302:0:0:7:94.523115711282486
+### headliner-frostfire_run-731-w11---wear0.20
+TE CENSUS headliner frostfire_run seed=731 w=11 - wear=0.20 ROUTE high_road enter=69 complete=69 failed=0 [] drivers=12 passages=84 take_rate=82% split_road=12.23 (n=15) split_complete=11.17 (n=69) split_failed=- (n=0) route_gain_s=1.06
+TE CENSUS headliner frostfire_run seed=731 w=11 - wear=0.20 ROUTE hellfire_leap enter=0 complete=0 failed=0 [] drivers=0 passages=84 take_rate=0% split_road=11.84 (n=84) split_complete=- (n=0) split_failed=- (n=0) route_gain_s=-
+TE CENSUS headliner frostfire_run seed=731 w=11 - wear=0.20 ROUTE glacier_cut enter=63 complete=63 failed=0 [] drivers=12 passages=84 take_rate=75% split_road=10.18 (n=21) split_complete=8.83 (n=63) split_failed=- (n=0) route_gain_s=1.35
+TE CENSUS headliner frostfire_run seed=731 w=11 - wear=0.20 HAZARD:ICE_FALL_1 hit=1 drivers=1
+TE CENSUS headliner frostfire_run seed=731 w=11 - wear=0.20 HAZARD:ICE_FALL_2 hit=2 drivers=2
+TE CENSUS headliner frostfire_run seed=731 w=11 - wear=0.20 RAMP:VALHALLA_NORMAL landing:clean=68 takeoff=68 drivers=12
+TE CENSUS headliner frostfire_run seed=731 w=11 - wear=0.20 RAMP:VALHALLA_RISK landing:perfect=9 takeoff=9 drivers=6
+TE CENSUS headliner frostfire_run seed=731 w=11 - wear=0.20 ORDER finished=12 crossings=1932 gate_order_viol=0 gate_multi_viol=0 place_viol=0 rank_viol=0 finish_viol=0 route_event_viol=0 routes_open_at_end=0 enters=132 enter_with_other_next_gate=0 gates_on_route=0(of_which_entry_gate=0) progress_fwd_over_4m=0 progress_back_over_4m=0 max_step_fwd_m=1.67 max_step_back_m=-0.11 samples=1544
+TE CENSUS headliner frostfire_run seed=731 w=11 - wear=0.20 FLIGHT jumps=77 airborne_tick_pairs=5065 max_deviation_m=0.0000 over_2cm=0 cause_kart_contact=0 cause_wall=0 cause_other=0
+TE CENSUS headliner frostfire_run seed=731 w=11 - wear=0.20 ENTRY glacier_cut complete n=63 tyre_condition_mean=0.200 tyre_condition_min=0.200 speed_mean=18.30 speed_min=18.03
+TE CENSUS headliner frostfire_run seed=731 w=11 - wear=0.20 ENTRY high_road complete n=69 tyre_condition_mean=0.200 tyre_condition_min=0.200 speed_mean=20.60 speed_min=19.31
+TE CENSUS headliner frostfire_run seed=731 w=11 - wear=0.20 FLIGHT_RAMP valhalla_normal airborne_tick_pairs=4273 max_deviation_m=0.0000 over_2cm=0
+TE CENSUS headliner frostfire_run seed=731 w=11 - wear=0.20 FLIGHT_RAMP valhalla_risk airborne_tick_pairs=792 max_deviation_m=0.0000 over_2cm=0
+TE CENSUS headliner frostfire_run seed=731 w=11 - wear=0.20 ORDER_PLACES glacier_cut seconds=246.6 gain=34 loss=2
+TE CENSUS headliner frostfire_run seed=731 w=11 - wear=0.20 ORDER_PLACES high_road seconds=629.9 gain=29 loss=6
+TE CENSUS headliner frostfire_run seed=731 w=11 - wear=0.20 ORDER_PLACES road seconds=8391.9 gain=243 loss=310
+TE CENSUS headliner frostfire_run seed=731 w=11 - wear=0.20 RACE drivers=12 finished=true elapsed=769.3 laps=7 walls=0 recoveries=0 launch_faults=0
+TE CENSUS headliner frostfire_run seed=731 w=11 - wear=0.20 DIGEST e94e828b ticks=46342 elapsed=769.34999999962895 order=1:1:741.95837997964145:0:0:7:102.81209026000096,2:8:759.97185347580387:0:0:7:102.15837462170055,3:7:757.57931977026954:0:0:7:102.56939455715656,4:6:755.3972459243364:0:0:7:104.79505616793853,5:11:768.43574703123966:0:0:7:101.74464493406339,6:5:752.69058331902511:0:0:7:103.02698238399921,7:4:745.23658984848782:0:0:7:102.43140002434916,8:2:742.2715278194006:0:0:7:105.03069709535464,9:3:744.87959250747394:0:0:7:104.18576903835128,10:12:769.34253227686372:0:0:7:103.73276584884411,11:9:763.73040793919574:0:0:7:102.33197574934741,12:10:766.78901974697749:0:0:7:103.25058416407819
+### headliner-frostfire_run-731-w11---wear0.30
+TE CENSUS headliner frostfire_run seed=731 w=11 - wear=0.30 ROUTE high_road enter=68 complete=68 failed=0 [] drivers=12 passages=84 take_rate=81% split_road=12.05 (n=16) split_complete=10.95 (n=68) split_failed=- (n=0) route_gain_s=1.11
+TE CENSUS headliner frostfire_run seed=731 w=11 - wear=0.30 ROUTE hellfire_leap enter=43 complete=43 failed=0 [] drivers=12 passages=84 take_rate=51% split_road=11.83 (n=41) split_complete=7.72 (n=43) split_failed=- (n=0) route_gain_s=4.11
+TE CENSUS headliner frostfire_run seed=731 w=11 - wear=0.30 ROUTE glacier_cut enter=67 complete=67 failed=0 [] drivers=12 passages=84 take_rate=80% split_road=9.61 (n=17) split_complete=8.62 (n=67) split_failed=- (n=0) route_gain_s=0.98
+TE CENSUS headliner frostfire_run seed=731 w=11 - wear=0.30 HAZARD:ICE_FALL_2 hit=2 drivers=2
+TE CENSUS headliner frostfire_run seed=731 w=11 - wear=0.30 RAMP:LEAP_KICKER takeoff=43 drivers=12
+TE CENSUS headliner frostfire_run seed=731 w=11 - wear=0.30 RAMP:VALHALLA_NORMAL landing:clean=67 takeoff=67 drivers=12
+TE CENSUS headliner frostfire_run seed=731 w=11 - wear=0.30 RAMP:VALHALLA_RISK landing:perfect=8 takeoff=8 drivers=6
+TE CENSUS headliner frostfire_run seed=731 w=11 - wear=0.30 ORDER finished=12 crossings=1932 gate_order_viol=0 gate_multi_viol=0 place_viol=0 rank_viol=0 finish_viol=0 route_event_viol=0 routes_open_at_end=0 enters=178 enter_with_other_next_gate=0 gates_on_route=0(of_which_entry_gate=0) progress_fwd_over_4m=0 progress_back_over_4m=0 max_step_fwd_m=2.01 max_step_back_m=-0.11 samples=1482
+TE CENSUS headliner frostfire_run seed=731 w=11 - wear=0.30 FLIGHT jumps=118 airborne_tick_pairs=8769 max_deviation_m=0.0000 over_2cm=0 cause_kart_contact=0 cause_wall=0 cause_other=0
+TE CENSUS headliner frostfire_run seed=731 w=11 - wear=0.30 ENTRY glacier_cut complete n=67 tyre_condition_mean=0.300 tyre_condition_min=0.300 speed_mean=18.28 speed_min=18.03
+TE CENSUS headliner frostfire_run seed=731 w=11 - wear=0.30 ENTRY hellfire_leap complete n=43 tyre_condition_mean=0.300 tyre_condition_min=0.300 speed_mean=22.38 speed_min=21.50
+TE CENSUS headliner frostfire_run seed=731 w=11 - wear=0.30 ENTRY high_road complete n=68 tyre_condition_mean=0.300 tyre_condition_min=0.300 speed_mean=21.14 speed_min=20.23
+TE CENSUS headliner frostfire_run seed=731 w=11 - wear=0.30 FLIGHT_RAMP leap_kicker airborne_tick_pairs=3832 max_deviation_m=0.0000 over_2cm=0
+TE CENSUS headliner frostfire_run seed=731 w=11 - wear=0.30 FLIGHT_RAMP valhalla_normal airborne_tick_pairs=4230 max_deviation_m=0.0000 over_2cm=0
+TE CENSUS headliner frostfire_run seed=731 w=11 - wear=0.30 FLIGHT_RAMP valhalla_risk airborne_tick_pairs=707 max_deviation_m=0.0000 over_2cm=0
+TE CENSUS headliner frostfire_run seed=731 w=11 - wear=0.30 ORDER_STEP hellfire_leap enter n=3 mean_m=1.12 min_m=1.12 max_m=1.12 place_gain=0 place_loss=0
+TE CENSUS headliner frostfire_run seed=731 w=11 - wear=0.30 ORDER_STEP hellfire_leap exit n=1 mean_m=1.07 min_m=1.07 max_m=1.07 place_gain=0 place_loss=0
+TE CENSUS headliner frostfire_run seed=731 w=11 - wear=0.30 ORDER_PLACES glacier_cut seconds=259.9 gain=27 loss=0
+TE CENSUS headliner frostfire_run seed=731 w=11 - wear=0.30 ORDER_PLACES hellfire_leap seconds=163.9 gain=58 loss=2
+TE CENSUS headliner frostfire_run seed=731 w=11 - wear=0.30 ORDER_PLACES high_road seconds=612.3 gain=18 loss=2
+TE CENSUS headliner frostfire_run seed=731 w=11 - wear=0.30 ORDER_PLACES road seconds=7857.9 gain=228 loss=340
+TE CENSUS headliner frostfire_run seed=731 w=11 - wear=0.30 RACE drivers=12 finished=true elapsed=738.1 laps=7 walls=0 recoveries=0 launch_faults=7
+TE CENSUS headliner frostfire_run seed=731 w=11 - wear=0.30 DIGEST 295b0289 ticks=44470 elapsed=738.14999999965733 order=1:6:719.22346256859612:0:0:7:98.216491977758324,2:4:718.75442150530216:0:0:7:98.070601392920423,3:9:724.56379206458314:0:0:7:96.388151438705336,4:1:714.99624948631879:0:0:7:99.623469507581149,5:12:738.14391468607926:0:0:7:98.70115470638325,6:8:722.70910205592031:0:0:7:95.878783943232293,7:11:737.90521440155396:0:0:7:97.762071768525175,8:3:718.34516273691781:0:0:7:99.092783925108449,9:10:733.93521609245079:0:0:7:97.061679328446644,10:7:720.68570578241531:0:0:7:99.53054870817752,11:2:715.95075385849611:0:0:7:96.352784963048293,12:5:719.0525690523092:0:0:7:99.077527238797359
+### headliner-frostfire_run-741-w11---wear-
+TE CENSUS headliner frostfire_run seed=741 w=11 - ROUTE high_road enter=74 complete=74 failed=0 [] drivers=12 passages=84 take_rate=88% split_road=10.93 (n=10) split_complete=10.94 (n=74) split_failed=- (n=0) route_gain_s=-0.01
+TE CENSUS headliner frostfire_run seed=741 w=11 - ROUTE hellfire_leap enter=62 complete=62 failed=0 [] drivers=12 passages=84 take_rate=74% split_road=10.72 (n=22) split_complete=7.23 (n=62) split_failed=- (n=0) route_gain_s=3.49
+TE CENSUS headliner frostfire_run seed=741 w=11 - ROUTE glacier_cut enter=70 complete=70 failed=0 [] drivers=12 passages=84 take_rate=83% split_road=8.85 (n=14) split_complete=8.33 (n=70) split_failed=- (n=0) route_gain_s=0.52
+TE CENSUS headliner frostfire_run seed=741 w=11 - HAZARD:ICE_FALL_2 hit=1 drivers=1
+TE CENSUS headliner frostfire_run seed=741 w=11 - RAMP:LEAP_KICKER takeoff=62 drivers=12
+TE CENSUS headliner frostfire_run seed=741 w=11 - RAMP:VALHALLA_NORMAL landing:clean=67 takeoff=67 drivers=12
+TE CENSUS headliner frostfire_run seed=741 w=11 - RAMP:VALHALLA_RISK landing:perfect=5 takeoff=5 drivers=5
+TE CENSUS headliner frostfire_run seed=741 w=11 - ORDER finished=12 crossings=1932 gate_order_viol=0 gate_multi_viol=0 place_viol=0 rank_viol=0 finish_viol=0 route_event_viol=0 routes_open_at_end=0 enters=206 enter_with_other_next_gate=0 gates_on_route=0(of_which_entry_gate=0) progress_fwd_over_4m=0 progress_back_over_4m=0 max_step_fwd_m=1.81 max_step_back_m=-0.22 samples=1449
+TE CENSUS headliner frostfire_run seed=741 w=11 - FLIGHT jumps=134 airborne_tick_pairs=10142 max_deviation_m=0.4183 over_2cm=2 cause_kart_contact=2 cause_wall=0 cause_other=0
+TE CENSUS headliner frostfire_run seed=741 w=11 - ENTRY glacier_cut complete n=70 tyre_condition_mean=0.663 tyre_condition_min=0.097 speed_mean=18.29 speed_min=18.03
+TE CENSUS headliner frostfire_run seed=741 w=11 - ENTRY hellfire_leap complete n=62 tyre_condition_mean=0.703 tyre_condition_min=0.248 speed_mean=24.23 speed_min=21.17
+TE CENSUS headliner frostfire_run seed=741 w=11 - ENTRY high_road complete n=74 tyre_condition_mean=0.699 tyre_condition_min=0.167 speed_mean=21.03 speed_min=18.80
+TE CENSUS headliner frostfire_run seed=741 w=11 - FLIGHT_RAMP leap_kicker airborne_tick_pairs=5346 max_deviation_m=0.0000 over_2cm=0
+TE CENSUS headliner frostfire_run seed=741 w=11 - FLIGHT_RAMP valhalla_normal airborne_tick_pairs=4350 max_deviation_m=0.4183 over_2cm=2
+TE CENSUS headliner frostfire_run seed=741 w=11 - FLIGHT_RAMP valhalla_risk airborne_tick_pairs=446 max_deviation_m=0.0000 over_2cm=0
+TE CENSUS headliner frostfire_run seed=741 w=11 - FLIGHT_NOTE tick 11029 driver 4 ramp valhalla_normal dev 0.418 m (dx -0.037 dz 0.418 dy -0.000) at (-17.7,26.5,-497.2) air 1.08 s
+TE CENSUS headliner frostfire_run seed=741 w=11 - FLIGHT_NOTE tick 35030 driver 8 ramp valhalla_normal dev 0.382 m (dx -0.382 dz 0.366 dy -0.000) at (-17.9,26.5,-498.2) air 1.08 s
+TE CENSUS headliner frostfire_run seed=741 w=11 - ORDER_STEP hellfire_leap exit n=1 mean_m=1.07 min_m=1.07 max_m=1.07 place_gain=0 place_loss=0
+TE CENSUS headliner frostfire_run seed=741 w=11 - ORDER_PLACES glacier_cut seconds=268.4 gain=15 loss=0
+TE CENSUS headliner frostfire_run seed=741 w=11 - ORDER_PLACES hellfire_leap seconds=220.4 gain=53 loss=1
+TE CENSUS headliner frostfire_run seed=741 w=11 - ORDER_PLACES high_road seconds=658.8 gain=5 loss=7
+TE CENSUS headliner frostfire_run seed=741 w=11 - ORDER_PLACES road seconds=7550.4 gain=220 loss=300
+TE CENSUS headliner frostfire_run seed=741 w=11 - RACE drivers=12 finished=true elapsed=721.8 laps=7 walls=0 recoveries=0 launch_faults=5
+TE CENSUS headliner frostfire_run seed=741 w=11 - DIGEST 501b9a2b ticks=43490 elapsed=721.81666666633885 order=1:12:721.80080490975172:0:0:7:93.947834142979389,2:8:703.85088236436013:0:0:7:92.855818734445563,3:4:697.48312297352697:0:0:7:91.880850140725101,4:2:695.41443704127164:0:0:7:92.490122781234277,5:5:699.00581752303026:0:0:7:92.519543348495574,6:10:712.0374061848172:0:0:7:95.845798445444103,7:6:702.90973238577499:0:0:7:92.01209703033436,8:7:703.66629523270183:0:0:7:92.523783472937623,9:1:692.18245618279377:0:0:7:92.716726111261409,10:11:714.46155920035653:0:0:7:94.097682452009451,11:3:697.44152903746658:0:0:7:93.52753709036034,12:9:705.76802977859188:0:0:7:93.960197172234359
+### headliner-iron_chorus-731-w11---wear-
+TE CENSUS headliner iron_chorus seed=731 w=11 - ROUTE amp_cut enter=59 complete=59 failed=0 [] drivers=12 passages=84 take_rate=70% split_road=9.14 (n=25) split_complete=7.39 (n=59) split_failed=- (n=0) route_gain_s=1.74
+TE CENSUS headliner iron_chorus seed=731 w=11 - ROUTE backstage_cut enter=60 complete=60 failed=0 [] drivers=12 passages=84 take_rate=71% split_road=8.77 (n=24) split_complete=6.61 (n=60) split_failed=- (n=0) route_gain_s=2.16
+TE CENSUS headliner iron_chorus seed=731 w=11 - RAMP:SPEAKER_NORMAL landing:clean=71 takeoff=71 drivers=12
+TE CENSUS headliner iron_chorus seed=731 w=11 - RAMP:SPEAKER_RISK landing:perfect=8 takeoff=12 drivers=8
+TE CENSUS headliner iron_chorus seed=731 w=11 - ORDER finished=12 crossings=1512 gate_order_viol=0 gate_multi_viol=0 place_viol=0 rank_viol=0 finish_viol=0 route_event_viol=0 routes_open_at_end=0 enters=119 enter_with_other_next_gate=0 gates_on_route=0(of_which_entry_gate=0) progress_fwd_over_4m=0 progress_back_over_4m=0 max_step_fwd_m=1.58 max_step_back_m=0.00 samples=1090
+TE CENSUS headliner iron_chorus seed=731 w=11 - FLIGHT jumps=83 airborne_tick_pairs=6040 max_deviation_m=0.4805 over_2cm=2 cause_kart_contact=2 cause_wall=0 cause_other=0
+TE CENSUS headliner iron_chorus seed=731 w=11 - ENTRY amp_cut complete n=59 tyre_condition_mean=0.612 tyre_condition_min=0.249 speed_mean=25.94 speed_min=20.94
+TE CENSUS headliner iron_chorus seed=731 w=11 - ENTRY backstage_cut complete n=60 tyre_condition_mean=0.595 tyre_condition_min=0.080 speed_mean=20.98 speed_min=20.02
+TE CENSUS headliner iron_chorus seed=731 w=11 - FLIGHT_RAMP speaker_normal airborne_tick_pairs=4901 max_deviation_m=0.4805 over_2cm=2
+TE CENSUS headliner iron_chorus seed=731 w=11 - FLIGHT_RAMP speaker_risk airborne_tick_pairs=1139 max_deviation_m=0.0000 over_2cm=0
+TE CENSUS headliner iron_chorus seed=731 w=11 - FLIGHT_NOTE tick 9205 driver 12 ramp speaker_normal dev 0.480 m (dx 0.302 dz -0.480 dy 0.000) at (102.5,5.4,-52.0) air 1.12 s
+TE CENSUS headliner iron_chorus seed=731 w=11 - FLIGHT_NOTE tick 13716 driver 5 ramp speaker_normal dev 0.334 m (dx -0.334 dz -0.197 dy 0.000) at (106.1,5.4,-48.8) air 1.12 s
+TE CENSUS headliner iron_chorus seed=731 w=11 - ORDER_PLACES amp_cut seconds=208.6 gain=25 loss=1
+TE CENSUS headliner iron_chorus seed=731 w=11 - ORDER_PLACES backstage_cut seconds=215.9 gain=30 loss=1
+TE CENSUS headliner iron_chorus seed=731 w=11 - ORDER_PLACES road seconds=6119.4 gain=213 loss=279
+TE CENSUS headliner iron_chorus seed=731 w=11 - RACE drivers=12 finished=true elapsed=542.3 laps=7 walls=6 recoveries=0 launch_faults=0
+TE CENSUS headliner iron_chorus seed=731 w=11 - DIGEST 607ab6c9 ticks=32719 elapsed=542.29999999983545 order=1:1:523.54977485280222:1:0:7:70.886510969448295,2:5:531.06127424655256:1:0:7:69.594429894540994,3:7:532.15095028535461:0:0:7:67.40150578567642,4:10:537.66267878923975:0:0:7:70.474586098784386,5:12:542.28637204619531:0:0:7:70.81877591124757,6:9:535.01016196495573:0:0:7:68.272636402302226,7:6:531.68724283923393:0:0:7:68.38284638098574,8:11:541.45605704123477:1:0:7:70.15004532971696,9:3:529.0127095473681:1:0:7:69.216900702262052,10:2:527.44615709825564:1:0:7:70.190284905241299,11:8:534.35323173090001:0:0:7:70.835958415873904,12:4:530.55803459563549:1:0:7:71.255015456896416
+### headliner-razorline_riot-751-w21-rain_front-wear-
+TE CENSUS headliner razorline_riot seed=751 w=21 rain_front ROUTE catwalk_cut enter=56 complete=56 failed=0 [] drivers=12 passages=84 take_rate=67% split_road=10.16 (n=28) split_complete=8.65 (n=56) split_failed=- (n=0) route_gain_s=1.51
+TE CENSUS headliner razorline_riot seed=751 w=21 rain_front HAZARD:ALLEY_JET_1 hit=5 drivers=4
+TE CENSUS headliner razorline_riot seed=751 w=21 rain_front RAMP:CUT_KICKER takeoff=56 drivers=12
+TE CENSUS headliner razorline_riot seed=751 w=21 rain_front RAMP:KICKER_NORMAL landing:clean=69 takeoff=70 drivers=12
+TE CENSUS headliner razorline_riot seed=751 w=21 rain_front RAMP:KICKER_RISK landing:perfect=10 takeoff=13 drivers=6
+TE CENSUS headliner razorline_riot seed=751 w=21 rain_front ORDER finished=12 crossings=2016 gate_order_viol=0 gate_multi_viol=0 place_viol=0 rank_viol=0 finish_viol=0 route_event_viol=0 routes_open_at_end=0 enters=56 enter_with_other_next_gate=0 gates_on_route=0(of_which_entry_gate=0) progress_fwd_over_4m=0 progress_back_over_4m=0 max_step_fwd_m=1.75 max_step_back_m=0.00 samples=1138
+TE CENSUS headliner razorline_riot seed=751 w=21 rain_front FLIGHT jumps=139 airborne_tick_pairs=9017 max_deviation_m=0.0000 over_2cm=0 cause_kart_contact=0 cause_wall=0 cause_other=0
+TE CENSUS headliner razorline_riot seed=751 w=21 rain_front ENTRY catwalk_cut complete n=56 tyre_condition_mean=0.602 tyre_condition_min=0.134 speed_mean=12.80 speed_min=10.61
+TE CENSUS headliner razorline_riot seed=751 w=21 rain_front FLIGHT_RAMP cut_kicker airborne_tick_pairs=3976 max_deviation_m=0.0000 over_2cm=0
+TE CENSUS headliner razorline_riot seed=751 w=21 rain_front FLIGHT_RAMP kicker_normal airborne_tick_pairs=3982 max_deviation_m=0.0000 over_2cm=0
+TE CENSUS headliner razorline_riot seed=751 w=21 rain_front FLIGHT_RAMP kicker_risk airborne_tick_pairs=1059 max_deviation_m=0.0000 over_2cm=0
+TE CENSUS headliner razorline_riot seed=751 w=21 rain_front ORDER_PLACES catwalk_cut seconds=262.8 gain=27 loss=0
+TE CENSUS headliner razorline_riot seed=751 w=21 rain_front ORDER_PLACES road seconds=6568.4 gain=151 loss=196
+TE CENSUS headliner razorline_riot seed=751 w=21 rain_front RACE drivers=12 finished=true elapsed=566.2 laps=7 walls=3 recoveries=0 launch_faults=3
+TE CENSUS headliner razorline_riot seed=751 w=21 rain_front DIGEST 1586d9a0 ticks=34156 elapsed=566.24999999981367 order=1:10:563.31038197355304:0:0:7:71.814494320795347,2:11:563.7575723135551:0:0:7:72.478727600358098,3:12:566.24883830389092:0:0:7:74.03619321440874,4:4:552.53165394628365:0:0:7:73.008627915880197,5:7:558.33288446245456:0:0:7:73.979373935649136,6:2:551.26270751651487:0:0:7:71.309985497488611,7:9:563.05707652262606:0:0:7:73.398305007811558,8:1:550.28131482185017:3:0:7:72.402249332879165,9:8:559.14874570492543:0:0:7:71.346595354591273,10:6:557.41650560776452:0:0:7:72.546753024142419,11:5:555.68122442217521:0:0:7:73.342479408155043,12:3:551.6450716709769:0:0:7:72.90571037614346
