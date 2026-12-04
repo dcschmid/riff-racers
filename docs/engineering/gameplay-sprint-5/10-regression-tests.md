@@ -255,3 +255,21 @@ python3 -m unittest tests.test_difficulty_matrix_report
 
 Erwartet: der Bericht endet mit `Verletzungen: 0`; `DM DIGEST warm_up razorline_riot 731 11 -` ist `7cfc6fb1` (ausgeliefert) und `5eaef1ff` (`pack0`).
 
+## 13. S5-29: die langen Profile (Messwerkzeug, kein Gate)
+
+| Test | Was er festhält |
+|---|---|
+| RL-T1 | `tests/test_difficulty_matrix_report.py` (14 Fälle): zusätzlich zu S5-28 die Stoppzeitpunkte (stärkste Runde, Anteil, NOT TESTED für fehlende Profile), die Endphase (Folge der Rundenenden unter 0,15), die Stoppgründe ohne abgebrochene Besuche, die Schrittzeit, der Gegenversuch `stoplap=k` (Zeit gegen das Rennen ohne Stopp) und der Aufruf `--long` |
+| RL-T2 | Wiederholung: `DIGEST` der 30 trockenen `slotai`-Rennen = die Fingerabdrücke aus `baseline/S5-27-matrix-raw.txt`; ein Abweichen heißt, das Werkzeug oder der Spielcode hat sich verändert |
+| RL-T3 | Schutz: `race_length` (330), `pit_individual` (141), `tyre_model` (1473), `tyre_damage` (53), `pit_tactics` (48), `competitive_ai` (160), `ai_calibration` (391), `rivalry` (162) PASS; `protected-paths.sha256` ohne Abweichung; `game.project` unverändert |
+
+Befehle:
+
+```text
+python3 tools/validation/run_lua.py tools/validation/difficulty_matrix_probe.lua race legendary_set cathedral_of_ash 731 11 - - - slotai          # ein langes Rennen (1 bis 15 Minuten)
+python3 tools/validation/run_lua.py tools/validation/difficulty_matrix_probe.lua race legendary_set cathedral_of_ash 731 11 - - - - stoplap=5     # Slot 1 bestellt genau einen Stopp in Runde 5
+python3 tools/validation/difficulty_matrix_report.py --long docs/engineering/gameplay-sprint-5/baseline/S5-29-long-raw.txt
+python3 -m unittest tests.test_difficulty_matrix_report
+```
+
+Hinweis: die Auswertung liest die Rennen nach (Strecke, Profil, Saat, Wettersaat, Szenario, Mensch, Pack, Slot); die Rohdaten der S5-27 `slotai`-Rennen dürfen nicht zusammen mit `S5-29-long-raw.txt` eingelesen werden (gleiche Schlüssel, ohne `COND`/`STOP`/`TICK`; sie würden die trockenen Rennen überschreiben). Die acht Autopilot-Vergleichsrennen des Gegenversuchs sind deshalb in die Rohdatei hineinkopiert.

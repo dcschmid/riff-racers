@@ -161,3 +161,16 @@ Der Inhaber hat den zram-Swap mit Root-Rechten **ausgeschaltet** (`SwapTotal` 0 
 Der Vergleich einer späteren Änderungsphase gegen diese Baseline geht so: Build des Kandidaten, dann **derselbe Befehl** (Abschnitt 4), derselbe Rechner, **Energieprofil und Fremdlast notieren** (Datei `conditions` je Lauf), mindestens drei Läufe je Auflösung. Ein Unterschied unter ungefähr 10 % in fps ist nicht belegbar; bei P99 ebenso. Der Kandidat gilt nur dann als verglichen, wenn die Felder `power`, `top_foreign` und `swap_free_mib` mit der Baseline vergleichbar sind (sonst ein Hinweis im Bericht).
 
 Metadaten-Vergleich vor der nächsten Änderungsphase: `commit`, `build_id`, `dirty`, `engine_path`, `power`, `quality`, `tier`, `racers`, `render_width`/`render_height`, `selected_device_log` stehen in jedem Lauf-JSON; die Baseline hat `racers=12`, `tier=HIGH`, `auto_changes=0`, `hardware=hardware`, `backend=vulkan`.
+
+## 8. S5-29: Hinweise zu Update-Spitzen in langen Rennen (Harness, keine Engine)
+
+Aus den 130 Rennen von S5-29 (`baseline/S5-29-long-raw.txt`, Zeile `DM TICK`). Gemessen ist die **Wandzeit eines Harness-Schritts** (`runtime.step` für zwölf Fahrer plus der analytische Boden und die Wandklemme von `tests/lap_harness.lua`, reines Lua 5.5, 14 Rennen gleichzeitig auf einer Maschine), **nicht** eine Engine-Zeit und nicht die Bildzeit.
+
+| Profil | Rennen mit `TICK` | Schritt Median | p99 | p99,9 | größter Schritt |
+|---|---|---|---|---|---|
+| Encore (9) | 39 | 10,82 ms | 15,79 ms | 16,32 ms | 53,7 ms (5,0-faches des Medians) |
+| Legendary Set (11) | 39 | 11,24 ms | 16,94 ms | 17,84 ms | 56,8 ms (5,0-faches) |
+
+* Hinweis: Median und Verteilung liegen in beiden langen Profilen eng beieinander (Legendary Set +4 % im Median), kein Hinweis auf eine Rennlängen-Abhängigkeit des Schritts. **Ob der Schritt innerhalb eines Rennens wächst, ist NOT MEASURED** (der Probe protokolliert Perzentile je Rennen, nicht den Verlauf).
+* Spitzen bis zum Fünffachen des Medians gibt es; sie liegen bei 0,1 % der Schritte (p99,9 nur 1,5 bis 1,6 ms über p99). Ursache nicht getrennt: bei 14 parallelen Läufen sind Betriebssystem- und Speicherbereinigung nicht ausgeschlossen. Keine Zuordnung zu Boxengasse, Wetterwechsel oder Zielflagge.
+* **Für die Engine:** Bildrate, Bildzeit-Spitzen, GPU und Speicher in langen Rennen sind **NOT MEASURED**; sie gehören an die Radeon-Läufe (S5-35) und den Langzeittest (S5-36). Die Zielzeit des Siegers eines langen Rennens liegt im Harness zwischen 689 s (Encore Iron Chorus) und 1 192 s (Legendary Set Frostfire Run `heavy_snow`), Median 871 s (Encore) und 1 079 s (Legendary Set), also 11 bis 20 Minuten; die Messreihen in der Engine müssen so lang laufen.

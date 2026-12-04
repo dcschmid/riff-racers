@@ -23,17 +23,18 @@ def race_lines(profile, track, seed, scenario='-', human='-', times=(100.0, 101.
     return lines
 
 
-def custom_race(profile, track, seed, drivers, pack='shipped', scenario='-'):
+def custom_race(profile, track, seed, drivers, pack='shipped', scenario='-', slot='autopilot', extra=()):
     """A made-up race with explicit lap times: drivers = [(laps, stops, stop_laps, tyre_end, vmax, best)], slot 1 first."""
     tag = f'{profile} {track} {seed} 11 {scenario}'
     n = len(drivers[0][0])
-    lines = [f'DM RACE {tag} pack={pack} slot=autopilot human=- laps={n} drivers={len(drivers)} finished={len(drivers)} elapsed=1 ticks=1 phase=finished']
+    lines = [f'DM RACE {tag} pack={pack} slot={slot} human=- laps={n} drivers={len(drivers)} finished={len(drivers)} elapsed=1 ticks=1 phase=finished']
     order = sorted(range(len(drivers)), key=lambda i: sum(drivers[i][0]))
     for i, (times, stops, stop_laps, tyre_end, vmax, best) in enumerate(drivers, 1):
         place = order.index(i - 1) + 1
         lines.append(f'DM D {tag} #{i} driver=d{i} kart=k{i} grid={i} pos={place} finish={sum(times):.3f} best={best:.3f} laps={n} tyre=dry stops={stops} stop_laps={stop_laps} '
                      f'walls=0 spins=0 recoveries=0 mistakes=0 severe=0 contacts=0 enter=1 done=1 failed=0 takeoffs=0 landings=0 perfect=0 tyre_end={tyre_end:.3f} set_end=1 vmax={vmax:.2f}')
         lines.append(f'DM LAPS {tag} #{i} ' + ','.join(f'{t:.3f}' for t in times))
+    lines.extend(extra)
     lines.append(f'DM DIGEST {tag} cafe')
     return lines
 
@@ -161,6 +162,57 @@ class DifficultyMatrixReport(unittest.TestCase):
         self.assertIn('| warm_up | `razorline_riot` | ausgeliefert | 1 | 0 | 1 | 2 |', table)
         none = dm.parse([write(race_lines('warm_up', 'razorline_riot', 731))])
         self.assertIn('NOT MEASURED', '\n'.join(dm.route_laps(none)))
+
+    def long_drivers(self, finish_offsets, stops, tyre_ends, laps=9):
+        """Made-up Encore drivers: lap i of driver d costs 100 + offset s; stops[d] = lap of the stop or '-'."""
+        out = []
+        for off, st, te in zip(finish_offsets, stops, tyre_ends):
+            out.append(([100.0 + off] * laps, 0 if st == '-' else 1, st, te, 30.0, 100.0 + off))
+        return out
+
+    def test_long_stop_timing_and_dominance(self):
+        drivers = self.long_drivers([0.0, 0.5, 1.0, 1.5, 2.0], ['4', '4', '5', '-', '4'], [0.5, 0.5, 0.4, 0.1, 0.5])
+        races = dm.parse([write(custom_race('encore', 'iron_chorus', 731, drivers, slot='ai'))])
+        table = '\n'.join(dm.stop_timing_table(races))
+        self.assertIn('| encore | 1 | 5 | 1 | 4 | 0 | 4:3 5:1 | 4 | 75 % |', table)           # one driver never stops; three of four stops are in lap 4
+        self.assertIn('NOT TESTED', table)                                                    # legendary_set has no race
+        timing = '\n'.join(dm.timing_matters(races))
+        self.assertIn('| encore | 1 |', timing)
+
+    def test_long_end_phase_counts_runs_below_the_plateau(self):
+        extra = ['DM COND encore iron_chorus 731 11 - #1 0.9,0.5,0.1,0.1,0.1,0.1,0.1,0.1']
+        drivers = self.long_drivers([0.0, 1.0, 2.0, 3.0, 4.0], ['-'] * 5, [0.10, 0.5, 0.5, 0.5, 0.5])
+        races = dm.parse([write(custom_race('encore', 'iron_chorus', 731, drivers, slot='ai', extra=extra))])
+        text = '\n'.join(dm.end_phase_table(races))
+        self.assertIn('| encore | 5 | 0.500 | 1 | 1 | 7 | 1 von 1 |', text)                  # six lap ends and the finish below 0.15: a run of seven
+
+    def test_long_reasons_ticks_and_sweep(self):
+        stop = ['DM STOP encore iron_chorus 731 11 - compound_from=dry compound_to=dry condition=0.2 damage=0 id=2 lap=3 reason=UNDERCUT',
+                'DM STOP encore iron_chorus 731 11 - aborted=true condition=0.9 id=3 lap=1 reason=PLAYER',
+                'DM TICK encore iron_chorus 731 11 - n=100 p50_ms=10.000 p99_ms=12.000 p999_ms=15.000 max_ms=40.000']
+        drivers = self.long_drivers([0.0, 1.0, 2.0, 3.0, 4.0], ['-', '4', '-', '-', '-'], [0.4] * 5)
+        ref = custom_race('encore', 'iron_chorus', 731, drivers)
+        sweep = custom_race('encore', 'iron_chorus', 731, [([100.0] * 8 + [115.0], 1, '5', 0.9, 30.0, 100.0)] + drivers[1:], slot='stop5', extra=stop[:1])
+        races = dm.parse([write(['### a'] + custom_race('encore', 'iron_chorus', 731, drivers, slot='ai', extra=stop) + ['### b'] + ref + ['### c'] + sweep)])
+        reasons = '\n'.join(dm.reason_table(races))
+        self.assertIn('UNDERCUT 1', reasons)                                                  # the aborted visit is not a stop
+        self.assertNotIn('PLAYER', reasons)
+        ticks = '\n'.join(dm.tick_table(races))
+        self.assertIn('| encore | 1 | 10.00 | 12.00 | 15.00 | 40.0 | 4.0-fach |', ticks)
+        table = '\n'.join(dm.sweep_table(races))
+        self.assertIn('| encore | `iron_chorus` | 5 | 1 | 5 |', table)
+        self.assertIn('+15.0', table)                                                          # 15 s more than the same race without a stop (900 against 915)
+        self.assertEqual(len(dm.long_races(races)), 1)                                         # sweeps and the autopilot race are not in the AI-slot set
+
+    def test_long_report_runs(self):
+        import io
+        import contextlib
+        path = write(race_lines('encore', 'iron_chorus', 731, laps=9, slot='ai'))
+        buffer = io.StringIO()
+        with contextlib.redirect_stdout(buffer):
+            code = dm.main(['--long', path])
+        self.assertEqual(code, 0)
+        self.assertIn('Stoppzeitpunkte', buffer.getvalue())
 
 
 if __name__ == '__main__':

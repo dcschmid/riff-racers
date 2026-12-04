@@ -344,3 +344,114 @@ Lesart (nur Messung): ohne die Pack-Pace-Kopplung ordnet die beste Runde die Pl�
 * Änderungen aus realer Statistik begründet: **erfüllt** (es gibt keine Änderung; der einzige Eingriff vorgeschlagen ist O-119, mit Zahlen).
 * Szenarien: 1 (3 Runden ohne Stopp) 180 von 180 und Gate; 2 (5 Runden mit und ohne Stopp) ohne Stopp 177 von 180, mit Stopp nur 3 Fahrer-Rennen (Stoppgründe nicht ausgewertet), ein Mensch-Stopp **NOT TESTED**; 3 (7 Runden, Wetter/Reifen) KI gemessen, Mensch **NOT TESTED**; 4 (Zieleinläufe) gemessen, Vorbehalt 11.6; 5 (kein künstlicher Tempovorteil der KI): Höchsttempo KI 35,93 m/s = Slot 1 35,93 m/s in allen drei Profilen, Tempo des Menschen-Slots im Feld +0,02 bis +0,65 s je Runde langsamer (S5-27 §5); die KI-Pace ist die vorhandene Pack-Pace (offen ausgewiesen).
 * **NOT TESTED:** echter Mensch/Gamepad, Engine, Bildrate, Headliner ohne Pack-Pace, Wetter außer Regen/Schnee, mehr als drei Saaten je Zelle.
+
+## 12. S5-29: Balance für 9 / 11 Runden (Encore, Legendary Set) — Langrennenprotokolle
+
+Stand: 2026-12-04, Start-Commit `7d3fffc0`, Branch `0.2.0-alpha.1`. **Ergebnis: bereits erfüllt, keine Spieländerung** (`git diff 7d3fffc0 -- game game.project` leer; nur Messwerkzeug und Dokumente). Paketstatus und Pflichtbericht: [`packages/S5-29.md`](packages/S5-29.md). Rohdaten: [`baseline/S5-29-long-raw.txt`](baseline/S5-29-long-raw.txt) (130 Rennen, nur `DM`-Zeilen), Auswertung: [`baseline/S5-29-long-report.txt`](baseline/S5-29-long-report.txt) (`python3 tools/validation/difficulty_matrix_report.py --long baseline/S5-29-long-raw.txt`). Strategiefolgen: `03` §17; Test-IDs: `07` §40; Offenes: `11` §4ab (O-121..O-124).
+
+### 12.1 Was gemessen wurde
+
+Dieselbe Probe wie in S5-27/S5-28 (`tools/validation/difficulty_matrix_probe.lua`, analytischer Boden des Lap-Harness, echte Laufzeit und KI, zwölf Fahrer, **keine Engine**), um vier lesende Ausgaben erweitert: `COND` (Satzzustand am Ende jeder Runde), `STOP` (alle Felder jedes Boxenprotokolls `session.pit_log`: Grund, Runde, Satzzustand, Schaden, Plan-Zahlen, Anfrage-, Wechsel- und Rückkehrzeit), `TICK` (Wandzeit je Harness-Schritt) und `dmg` (Schadensereignisse je Fahrer). In **allen** langen Läufen fährt Slot 1 mit den Stopp- und Reifenentscheidungen der KI (`slotai`, Begründung O-115: der Autopilot-Slot bestellt nie einen Stopp); der Mensch/das Gamepad ist **NOT TESTED**.
+
+| Block | Rennen | Inhalt |
+|---|---|---|
+| trocken | 30 | Encore und Legendary Set × 5 Strecken × Saaten 731/741/751, Wettersaat 11 klar |
+| gleichbleibendes Wetter | 20 | `wet_day` (vier Strecken ohne Schnee, Wettersaat 21) und `heavy_snow` (Frostfire Run, Wettersaat 41), Saaten 731/741 |
+| wechselndes Wetter | 20 | `rain_front` (vier Strecken) und `snow_front` (Frostfire Run), Saaten 731/741 |
+| aufklarend | 8 | `clearing_rain`, vier Strecken ohne Schnee, Saat 731 |
+| späte Stoppwahl (Gegenversuch) | 44 | Iron Chorus und Cathedral Circuit, Saaten 731/741: Slot 1 bestellt **genau einen** Stopp ab Runde k (Legendary Set k = 3..8, Encore k = 2..6), seine eigene Strategie ist im Prozess abgeschaltet (`stoplap=k`, nur Messung); die übrigen elf Fahrer fahren ihre normale Strategie |
+| Vergleich ohne Stopp | 8 | die Autopilot-Rennen derselben Strecke und Saat aus `baseline/S5-27-matrix-raw.txt` (Slot 1 stoppt nie), unverändert hineinkopiert |
+
+**Wiederholbarkeit:** alle 30 trockenen Rennen haben **denselben Fingerabdruck `DIGEST` wie die `slotai`-Rennen aus S5-27** (30 von 30 gleich, 0 abweichend). Das Werkzeug ändert also nichts am Rennen. 130 von 130 Rennen mit 12 von 12 im Ziel, Integrität 0 Verletzungen (Rundenzahl 9 bzw. 11, Rundenzeiten = Zielzeit, Plätze Permutation).
+
+### 12.2 Wann gestoppt wird (Schritt 2 und 3, trocken)
+
+| | Encore (9) | Legendary Set (11) |
+|---|---|---|
+| Fahrer-Rennen ohne / mit einem / mit zwei und mehr Stopps | 49 / 123 / 8 | 7 / 159 / 14 |
+| Stopps je Runde (Runde:Anzahl) | 1:10 2:7 3:37 **4:63** 5:16 6:1 7:5 | 1:1 2:1 3:5 4:34 **5:111** 6:24 7:4 8:6 9:1 |
+| Anteil der stärksten Runde an allen Stopps | 45 % (Runde 4) | 59 % (Runde 5) |
+| erster Stopp, Median je Strecke | Runde 3 (Iron Chorus, Razorline Riot) / 4 (Cathedral Circuit, Thunderforge, Frostfire Run) | Runde 5 auf allen fünf Strecken |
+| Stopprunde gegen die Runde davor (Median je Strecke) | +15,1 bis +18,4 s | +16,4 bis +20,6 s |
+| Stopps in den letzten zwei Runden | **0 von 139** | **0 von 187** |
+| Gründe | TYRES 76, DAMAGE 29, UNDERCUT 29, COVER 5 | TYRES 127, UNDERCUT 29, DAMAGE 20, COVER 11 |
+| Satz beim Stopp (Median / kleinster) | 0,536 / 0,253 | 0,420 / 0,014 |
+| Stopps mit Schaden am Satz | 83 von 139 | 92 von 187 |
+| Stopprunde je Grund (Median) | DAMAGE Runde **1**, TYRES/UNDERCUT/COVER Runde 3 | DAMAGE Runde 5, übrige Runde 4 |
+
+* **Stoppzahl streut nach Strecke (wie O-117, jetzt in den langen Profilen):** Encore Iron Chorus und Razorline Riot stoppen nur 13 von 36 Fahrer-Rennen, Cathedral Circuit, Thunderforge 36 von 36, Frostfire Run 33 von 36; Legendary Set 32 bis 36 von 36 auf jeder Strecke. Wer auf Iron Chorus / Razorline Riot Encore nicht stoppt, verliert im Median 46,6 / 43,2 s gegen die eigene beste Runde (Summe der Runden 2..N), die Stopprunde kostet +17,1 / +15,1 s. Das ist dieselbe Ursache wie O-117 (Reifenzustandskurve `pace_quadratic` 0,92 der Strategie, O-45, Inhaber: unverändert bis Sprint 8); als O-122 geführt.
+* **Die Bündelung in Runde 4 (Encore) und 5 (Legendary Set) ist kein fester Stopptermin im Code.** Es gibt keine Stoppregel nach Runde; die Gründe sind Reifenzustand, Schaden, Unterschneiden und Absichern (`03` §10.2). Der Gegenversuch (12.3) zeigt, dass diese Runde dort liegt, wo der Verschleiß des Satzes ihn am meisten kostet (Satz 0,2 bis 0,5), und dass eine Runde daneben 0,3 bis 11,4 s und zwei Runden daneben bis 21,5 s kosten (Cathedral Circuit Legendary Set).
+* **Der Stopp-Rundenanteil allein sagt nichts über den Platz:** die Rangkorrelation „erster Stopp gegen Platz“ ist −0,54 (Encore) und −0,17 (Legendary Set; negativ: wer später stoppt, wird eher besser), aber die früh Stoppenden sind überwiegend Schadensstopps in Runde 1 (die 29 DAMAGE-Stopps in Encore liegen im Median in Runde 1), also vermengt. Deshalb der kontrollierte Gegenversuch statt dieser Zahl.
+
+### 12.3 Gegenversuch: dominiert ein fester Stopptermin? (Schritt 3)
+
+Slot 1 bestellt genau einen Stopp ab Runde k; verglichen wird mit demselben Rennen (Strecke, Saat), in dem Slot 1 nie stoppt. Zeit = Zielzeit des Slots minus Zielzeit ohne Stopp (Median über die zwei Saaten, negativ = schneller). Ein Stopp wurde in jedem der 44 Rennen in der bestellten Runde ausgeführt.
+
+| Profil, Strecke | k | Satz beim Stopp | Zeit gegen ohne Stopp (s) | Platz (ohne Stopp) |
+|---|---|---|---|---|
+| Encore, Iron Chorus | 2 / 3 / 4 / 5 / 6 | 0,81 / 0,69 / 0,58 / 0,47 / 0,37 | −14,8 / −15,6 / −15,2 / −13,0 / −7,6 | 2,5 / 3,5 / 2,5 / 4,5 / 6,5 (9,5) |
+| Encore, Cathedral Circuit | 2 / 3 / 4 / 5 / 6 | 0,75 / 0,58 / 0,42 / 0,26 / 0,08 | −23,4 / −21,8 / −37,8 / **−41,2** / −34,5 | 11,0 / 11,0 / 5,5 / 4,5 / 6,0 (11,5) |
+| Legendary Set, Iron Chorus | 3 / 4 / 5 / 6 / 7 / 8 | 0,75 / 0,61 / 0,48 / 0,35 / 0,22 / 0,10 | −24,9 / −33,1 / **−36,8** / −36,5 / −32,0 / −23,8 | 11,0 / 6,0 / 3,0 / 5,5 / 7,0 / 9,0 (12,0) |
+| Legendary Set, Cathedral Circuit | 3 / 4 / 5 / 6 / 7 / 8 | 0,60 / 0,41 / 0,21 / 0,07 / 0,00 / 0,00 | −41,7 / −51,8 / **−63,2** / −56,3 / −50,6 / −33,1 | 11,5 / 10,0 / 7,5 / 10,0 / 11,0 / 12,0 (12,0) |
+
+* **Die Wahl des Stopptermins hat einen spürbaren Wert, ist aber nicht erzwungen.** Gegenüber „kein Stopp“ gewinnt ein Stopp 13 bis 15 s (Encore Iron Chorus) und bis 63 s (Legendary Set Cathedral Circuit); eine Runde neben dem besten Termin kostet 0,3 bis 11,4 s, zwei Runden bis 21,5 s. Das ist kleiner als der Abstand 1.–12. (Median 23,4 / 34,7 s), aber ein Platz oder mehr: Legendary Set Iron Chorus Platz 3,0 im besten Fall gegen 11,0 beim zu frühen Stopp in Runde 3.
+* **Es gibt kein „ein Termin gewinnt immer“:** der beste Termin verschiebt sich mit Strecke und Profil (Encore Iron Chorus: Runden 2 bis 5 innerhalb 2,6 s gleich; Encore Cathedral Circuit Runde 5; Legendary Set Runde 5 auf beiden Strecken, Runde 6 auf Iron Chorus fast gleich), und er hängt am Satzzustand (0,2 bis 0,5 beim Stopp). Ein zu später Stopp (Satz unter 0,1, Legendary Set Runde 7 bis 8 auf Cathedral Circuit) kostet mehr als ein zu früher.
+* **Die Boxengasse ist keine feste, alles dominierende Zeit.** Von der Anfrage bis zur Rückkehr in die Strecke (`merged_at − time`) 20,8 bis 38,9 s: Mediane je Strecke und Profil 23,2 bis 32,7 s (Iron Chorus 24,2 / 23,2, Frostfire Run 25,5 / 24,6, Machine Reign 25,7 / 25,5, Razorline Riot 29,1 / 30,0, Cathedral Circuit 31,6 / 32,7), Streuung innerhalb einer Strecke 4,8 bis 10,3 s (Verkehr/Warteschlange, O-59). Anfrage bis fertiger Wechsel 10,8 bis 29,3 s. Die Kosten sind für Spieler und KI gleich und hängen an der Strecke (Länge der Gasse), nicht an einer Reifenregel.
+* **Grenze:** zwei Strecken × zwei Saaten je Zelle (jeweils 2 Rennen); Razorline Riot, Thunderforge und Frostfire Run, Stopps später als Runde 8 (Legendary Set) bzw. 6 (Encore) und zwei Stopps in einem Rennen sind **NOT TESTED**; der Mensch auch.
+
+### 12.4 Hoher Verschleiß und späte Schäden gegen die fahrbare Restdistanz (Schritt 4)
+
+* **Verschleiß je Runde (Zeitverlust gegen die eigene beste Runde, Median, Runden 2..N−1 ohne Stopprunde und die Runde danach; Zustand am Rundenende):** Satz ab 0,5: +2,3 s (Encore) / +2,4 s (Legendary Set); 0,3 bis 0,5: +5,4 / +5,5 s; 0,15 bis 0,3: +9,5 / +9,3 s; unter 0,15: +15,8 / +13,3 s (nur 19 / 17 Runden, die Stufe wird selten erreicht). Die Kurve ist stetig, kein Absturz; der Satz bleibt auch auf dem Plateau fahrbar (letzte Runde gegen beste eigene Runde +11,2 / +10,3 s).
+* **Zustand am Ziel (trocken):** Median 0,254 (Encore) / 0,242 (Legendary Set); 114 / 111 von 180 unter 0,30, 60 / 55 unter 0,15. Längste Folge von Rundenenden unter 0,15: 3 (1 von 15 Rennen) / 4 (3 von 15). Also kommt ein Fahrer in der Endphase auf einen verbrauchten Satz, bleibt aber höchstens drei bis vier Runden darauf; ein Spiralmuster („immer schlechter ohne Ausweg“) tritt nicht auf, weil der Satz auf dem Plateau (0,15, `03` §3) aufhört, weiter zu kosten.
+* **Schäden:** 123 von 180 (Encore) und 109 von 180 (Legendary Set) Fahrer-Rennen haben mindestens ein Schadensereignis (Verteilung 0/1/2/3/4/5 Ereignisse: Encore 57/68/33/19/2/1, Legendary Set 71/65/29/12/2/1). Ursache laut Boxenprotokoll (`damage_cause`, 175 Stopps mit Schaden): COLLISION 126, TRACK HAZARD 43, ROUGH GROUND 3, FAILED SHORTCUT 3, **WORN OUT 0**: WORN OUT kommt in diesen Rennen als protokollierte Ursache nicht vor.
+* **Späte Schäden:** der Zeitpunkt der Schadensereignisse wird nicht je Runde protokolliert (nur die Anzahl `dmg`), **NOT MEASURED** (O-124). Beobachtet ist das Ergebnis: Fahrer mit Schaden, die stoppen (98 / 102), landen im Median auf Platz 7,0 (ohne Schaden 5,0); Fahrer mit Schaden, die nicht stoppen (25 / 7), auf Platz 10 / 11; kein Stopp beginnt in den letzten zwei Runden (harte Sperre `left < 1,25` in der letzten Runde und Gate `tests/race_length.lua`). Ob die 25 / 7 zu spät beschädigt wurden oder unter der KI-Schwelle 0,30 blieben, ist mit den vorliegenden Daten nicht zu trennen.
+
+### 12.5 Verteilungen und Zwangsspiralen (Schritt 5)
+
+| trocken (15 Rennen je Profil) | Encore | Legendary Set |
+|---|---|---|
+| Abstand 1.–2. (Median) / unter 0,5 s | 2,42 s / 1 | 2,68 s / 0 |
+| Abstand 1.–12. (Median / kleinster / größter) | 23,4 / 16,6 / 41,1 s | 34,7 / 16,9 / 45,8 s |
+| verschiedene Sieger (von 12 Fahrern) | 8 | 10 |
+| Platz mit / ohne Schadensereignis (Median) | 8,0 / 5,0 | 7,0 / 5,0 |
+| ein Fahrer in einer Strecke dreimal oder öfter Letzter | keiner | keiner |
+| Fahrer-Rennen nicht im Ziel | 0 von 180 | 0 von 180 |
+
+Die langen Rennen sind kein Selbstläufer für einen Fahrer (8 und 10 verschiedene Sieger) und kein Gefängnis für den Letzten (kein Fahrer wiederholt Letzter). Der Abstand 1.–12. wächst mit der Länge (16,4 → 23,4 → 34,7 s von Headliner bis Legendary Set, S5-27 Nachtrag und hier); die Ursache (Streuung der Fahrer, Verschleiß, Pack-Pace O-02/O-119) ist nicht zerlegt.
+
+### 12.6 Konstantes und wechselndes Wetter (Schritt 1)
+
+| Profil | Wetter | Rennen | Feld Median gegen trocken (gleiche Saat) | Fahrer mit Stopp | Stopps | Start auf Nass/Schnee | Wechsel auf Nass/Schnee | Stürze (Routen) | 12 von 12 im Ziel |
+|---|---|---|---|---|---|---|---|---|---|
+| Encore | `wet_day` | 8 | +55,4 s | 95 von 96 | 110 | 96 von 96 | 0 | 2 | 8 von 8 |
+| Encore | `rain_front` | 8 | +27,5 s | 83 von 96 | 96 | 0 von 96 | 68 | 17 | 8 von 8 |
+| Encore | `clearing_rain` | 4 | +14,7 s | 48 von 48 | 51 | 42 von 48 | 0 | 0 | 4 von 4 |
+| Encore | `heavy_snow` | 2 | +75,0 s | 24 von 24 | 25 | 15 von 24 | 9 | 0 | 2 von 2 |
+| Encore | `snow_front` | 2 | +35,9 s | 24 von 24 | 26 | 2 von 24 | 22 | 1 | 2 von 2 |
+| Legendary Set | `wet_day` | 8 | +78,2 s | 96 von 96 | 151 | 96 von 96 | 0 | 2 | 8 von 8 |
+| Legendary Set | `rain_front` | 8 | +33,1 s | 96 von 96 | 135 | 0 von 96 | 92 | 3 | 8 von 8 |
+| Legendary Set | `clearing_rain` | 4 | +25,6 s | 48 von 48 | 60 | 40 von 48 | 0 | 3 | 4 von 4 |
+| Legendary Set | `heavy_snow` | 2 | +78,7 s | 24 von 24 | 41 | 12 von 24 | 12 | 2 | 2 von 2 |
+| Legendary Set | `snow_front` | 2 | +55,8 s | 24 von 24 | 34 | 2 von 24 | 23 | 1 | 2 von 2 |
+
+* **Konstant nass/Schnee:** der Stoppzeitpunkt bleibt gebündelt (stärkste Runde 4 bzw. 5, Anteil 26 bis 81 %), Legendary Set stoppt öfter zweimal (`wet_day` 52 von 96, `heavy_snow` 17 von 24) als Encore (15 von 96, 1 von 24). Die Stoppgründe im Wetter sind zusätzlich WEATHER (Wechsel bei `rain_front`/`snow_front`: 101 + 39 Stopps mit Grund WEATHER, 58 bei `clearing_rain`, 16 bei `heavy_snow`).
+* **Wechselndes Wetter:** der Wechsel löst den Stopp aus (`rain_front` 68 / 92 Wechsel auf Nass in Encore / Legendary Set von je 96 Fahrer-Rennen, `snow_front` 22 / 23 von je 24); in Encore `rain_front` fahren 13 von 96 ohne Stopp durch. 12 von 12 im Ziel in allen 48 Wetterrennen.
+* **Encore `heavy_snow` (Frostfire Run): 23 von 24 Fahrer kommen mit einem verbrauchten Satz ins Ziel** (Median 0,000), Runden unter 0,15 kosten dort +20,0 s (Encore; Legendary Set +22,7 s) gegen +11,6 / +12,5 s bei `wet_day`, die letzte Runde +21,3 s gegen die beste eigene. 18 der 25 Stopps liegen in Runde 4, ein zweiter Stopp (Kosten etwa +17 s auf der Stopprunde) kommt nur 1 Mal vor; in Legendary Set mit mehr Restdistanz stoppen 17 von 24 zweimal. Das sieht nach der bekannten Unterschätzung des Verschleißes in der Strategiekurve (O-45) aus, ist aber **nicht** mit einem Gegenversuch (zwei bestellte Stopps) getrennt worden: O-123, Hypothese, kein Spieleingriff.
+* **Stürze der Routen im `rain_front` (Encore 17 in 96 Fahrer-Rennen):** bekanntes Muster aus S5-26 (Trackrisiko im Regen, S26-2), hier nicht neu untersucht.
+* **Ausreißer:** Legendary Set `rain_front` hat ein Rennen mit Abstand 1.–12. von 70,3 s (kleinster 15,4 s); ein Einzelrennen der 8, nicht weiter zerlegt.
+
+### 12.7 Vergleich mit der Abnahme (Schritt 6 und Testszenarien)
+
+| Abnahmekriterium / Szenario | Befund | Beleg |
+|---|---|---|
+| strategische Entscheidungen haben spürbaren, nicht erzwungenen Einfluss | **erfüllt** (Stopp gegen Bleiben 13 bis 63 s; Termin ± 1 Runde 0,3 bis 11,4 s; kein Pflichtstopp; Termin nicht festgelegt) | 12.2, 12.3 |
+| sehr schwere Rennen bleiben regelklar | **erfüllt** (130 von 130 Rennen 12 von 12 im Ziel, Integrität 0, kein Stopp in den letzten zwei Runden, keine Zwangsspirale, WORN OUT nie Ursache) | 12.1, 12.4, 12.5 |
+| keine künstliche Leistungssteigerung | **erfüllt** (kein Spielcode, keine Parameter geändert; `protected-paths.sha256` ohne Abweichung) | Paket |
+| 9 Runden trocken, 12 Fahrer | gemessen (15 Rennen) | 12.2 bis 12.5 |
+| 9 Runden mit Wetterwechsel | gemessen (`rain_front` 8, `snow_front` 2, `clearing_rain` 4) | 12.6 |
+| 11 Runden trocken und wechselnd | gemessen (15 + 14) | 12.2, 12.6 |
+| späte Box / späte Reifenwahl | gemessen bis Runde 8 (Legendary Set) und 6 (Encore); später **NOT TESTED**, die Sperre `left < 1,25` hält die letzte Runde frei | 12.3 |
+| Rennende ohne Platz-/Zeitfehler | **erfüllt** (Integrität 0 Verletzungen in 130 Rennen) | 12.1 |
+| geschützte KI/Rivalität unverändert | **erfüllt** (`competitive_ai`, `ai_calibration`, `rivalry` PASS) | Paket |
+
+**Änderung:** keine. Ein Eingriff in die Reifen-/Boxenwerte wäre nur bei einem belegten Defekt zulässig. Belegt ist keiner; die zwei Auffälligkeiten (unterbliebene Stopps auf Iron Chorus/Razorline Riot in Encore, verbrauchter Satz im Encore-Schnee) hängen an der Strategiekurve der KI, die der Inhaber bis Sprint 8 unverändert lässt (O-45), und die Gegenprüfung für den zweiten Fall fehlt. **Offen:** Mensch/Gamepad, Engine, Schadenszeitpunkt je Runde, mehr Strecken im Gegenversuch (O-121..O-124 in `11` §4ab).

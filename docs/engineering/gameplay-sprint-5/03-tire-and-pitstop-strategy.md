@@ -740,3 +740,18 @@ Was das für die Strategie heißt:
 * **Headliner ist die erste Stufe, in der der Stopp eine Taktikfrage ist:** Bleiben kostet 21 bis 42 s, ein Stopp +10 bis +16 s in der Stopprunde. Die KI wählt das nach `strategy.lua` (`§10.2`); auf Iron Chorus und Razorline Riot stoppt sie fast nie (je 1 von 36), obwohl der Verlust ohne Stopp dort 28,7 und 21,2 s ist. Ursache ist die ältere Reifenkurve im Strategiemodell (O-45, §5, §7), die der Inhaber am 2026-12-02 bis Sprint 8 belassen hat. Dieses Paket ändert sie nicht; die Zahlen oben sind die Eichgrundlage für Sprint 8.
 * **Wetter in den kurzen Profilen:** Regen/Schnee kostet das Feld im Warm-Up +5,3 bis +12,2 s, im Opening Act +14,5 bis +26,9 s, im Headliner +18,0 bis +31,0 s (jeweils gegen trocken, gleiche Rennsaat). Gestoppt wird im Warm-Up und Opening Act im Wetter nicht (0 von 120 Fahrer-Rennen), im Headliner in 2 bis 16 von 24 je Strecke. Ob ein Mensch mit der Reifenwahl und den Hinweisen der HUD diese Entscheidung nachvollziehen kann, ist **NOT TESTED** (kein Mensch, keine Engine).
 
+## 17. S5-29: Strategiefolgen für 9 / 11 Runden (Messung, keine Änderung)
+
+Start `7d3fffc0`. Ergebnis: **bereits erfüllt**, kein Reifen-, Strategie- oder Boxenwert geändert (`git diff 7d3fffc0 -- game` leer). Rohdaten `baseline/S5-29-long-raw.txt` (130 Rennen), Auswertung `baseline/S5-29-long-report.txt`, Beschreibung in `05-difficulty-balance.md` §12.
+
+| Profil | Fahrer-Rennen ohne / ein / zwei+ Stopps | stärkste Stopprunde (Anteil) | Satz am Ziel (Median, unter 0,30) | Stopp gegen Bleiben (Gegenversuch, beste Runde) | Termin ± 1 Runde |
+|---|---|---|---|---|---|
+| Encore (9) | 49 / 123 / 8 | 4 (45 %) | 0,254, 114 von 180 | −15,6 s (Iron Chorus), −41,2 s (Cathedral Circuit) | 0,4 bis 6,7 s |
+| Legendary Set (11) | 7 / 159 / 14 | 5 (59 %) | 0,242, 111 von 180 | −36,8 s (Iron Chorus), −63,2 s (Cathedral Circuit) | 0,3 bis 11,4 s |
+
+Was das für die Strategie heißt:
+
+* **Es gibt keinen Pflichtstopp und keinen festen Stopptermin** (`§10.2`; Gate `tests/race_length.lua` 330 Assertions PASS). Die Bündelung der KI-Stopps um Runde 4 (Encore) und 5 (Legendary Set) folgt dem Verschleißoptimum (Satz 0,2 bis 0,5 beim Stopp), nicht einer Regel; ein Spieler, der eine Runde früher oder später stoppt, verliert nur Sekunden, zwei Runden daneben bis 21,5 s.
+* **Die Boxengasse kostet je Strecke 23 bis 33 s (Anfrage bis Rückkehr, Median), gleich für Spieler und KI** (Iron Chorus 24, Razorline Riot 29/30, Cathedral Circuit 32/33); sie ist kein versteckter Reifenbonus.
+* **Der Satz bricht nicht ab:** Zeitverlust je Runde gegen die eigene beste 2,3 s (Satz ab 0,5), 5,4 s (0,3 bis 0,5), 9,5 s (0,15 bis 0,3), 13 bis 16 s unter 0,15; WORN OUT wird in diesen Rennen nie zur Schadensursache.
+* **Nicht verändert, offen ausgewiesen:** Encore auf Iron Chorus und Razorline Riot stoppt die KI nur in 13 von 36 Fahrer-Rennen, obwohl ein Stopp 13 bis 15 s gewinnt (O-122, Fortsetzung von O-117); im Encore-Schnee (Frostfire Run `heavy_snow`) erreichen 23 von 24 das Ziel auf einem verbrauchten Satz, ein zweiter Stopp kommt einmal vor (O-123). Beides hängt an der Strategiekurve `pace_quadratic` 0,92 (O-45, Inhaber: unverändert bis Sprint 8).
