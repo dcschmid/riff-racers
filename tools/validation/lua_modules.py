@@ -13,7 +13,7 @@ CORE=(
     'championship_commit', 'competitive_ai', 'final_polish', 'race_polish', 'race_intro', 'race_intro_shell',
     'ai_random', 'ai_calibration', 'rivalry', 'pitstop', 'pit_bay_route', 'surface_lines', 'forecast', 'tyre_damage', 'tyre_choice',
     'strategy', 'tactics_highlights', 'revenge', 'human_benchmark', 'automation_bridge', 'devtools', 'audio',
-    'elevation', 'hazards', 'zones', 'longitudinal_feel', 'steering_feel', 'grip_surfaces', 'drift_feel', 'impact_feel', 'feedback_sync', 'tyre_model', 'wet_line', 'race_length', 'pit_lane', 'pit_service', 'pit_advice', 'pit_tactics', 'pit_individual', 'track_elements', 'route_progress', 'tracks', 'razorline_cut', 'razorline_circuit', 'razorline_pit',
+    'elevation', 'hazards', 'zones', 'longitudinal_feel', 'steering_feel', 'grip_surfaces', 'drift_feel', 'impact_feel', 'feedback_sync', 'tyre_model', 'wet_line', 'race_length', 'pit_lane', 'pit_service', 'pit_advice', 'pit_tactics', 'pit_individual', 'track_elements', 'route_progress', 'fairness_audit', 'tracks', 'razorline_cut', 'razorline_circuit', 'razorline_pit',
     'razorline_exploit', 'cathedral_circuit', 'cathedral_cuts', 'cathedral_pit', 'cathedral_exploit',
     'thunderforge_circuit', 'thunderforge_cuts', 'thunderforge_pit', 'thunderforge_exploit', 'frostfire_circuit',
     'frostfire_cuts', 'frostfire_pit', 'frostfire_exploit', 'frostfire_world', 'iron_chorus', 'iron_chorus_pit',
@@ -35,6 +35,7 @@ UI=(
 SLOW={
     'tracks': 2903,
     'lap_budget': 231,
+    'fairness_audit': 105,
     'reactions_isolation': 179,
     'weather_dry_identity': 140,
     'cathedral_pit': 119,

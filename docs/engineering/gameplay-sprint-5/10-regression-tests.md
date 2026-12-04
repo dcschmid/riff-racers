@@ -273,3 +273,24 @@ python3 -m unittest tests.test_difficulty_matrix_report
 ```
 
 Hinweis: die Auswertung liest die Rennen nach (Strecke, Profil, Saat, Wettersaat, Szenario, Mensch, Pack, Slot); die Rohdaten der S5-27 `slotai`-Rennen dürfen nicht zusammen mit `S5-29-long-raw.txt` eingelesen werden (gleiche Schlüssel, ohne `COND`/`STOP`/`TICK`; sie würden die trockenen Rennen überschreiben). Die acht Autopilot-Vergleichsrennen des Gegenversuchs sind deshalb in die Rohdatei hineinkopiert.
+
+## 14. S5-30: der Fairnessvertrag (Gate und Messwerkzeug)
+
+| Test | Was er festhält |
+|---|---|
+| RL-F1 | `tests/fairness_audit.lua` (Gate, Modul 153 der Lua-Suite, 105 s, `SLOW`, nicht in `--quick`; 203 Prüfungen): **Quelltextprüfung** (Schreiber der Kart-Skalen nur in `zones`, `puddles`, `weather/gameplay`, `main/runtime`, `weather/response`, `main/automation_inspect`; Schreiber von Rennuhr, Rundenuhr und Gate-Tabellen nur `race/manager` und `coop/results`, `rewind/` ausgenommen; Typblindheit der Module für Kart, KI, Wetterwirkung, Pfützen, Linien, Reifen, Schaden, Zonen, Streckenabschnitte, Rennmanager und Kontakt) |
+| RL-F2 | dasselbe Gate: **12 Respawn-Proben** (alle Gründe, KI und Mensch): Gates, Rundenzähler und Uhr unverändert, Kart auf der Straße, Straßenmeter nie gewonnen (≤ 0,5 m), Wertungszahl höchstens +10 m (Abkürzung); **Zielintegrität** (Zielzeit = Gate-Durchgang, Platz = Reihenfolge der Zielzeiten, alle im Ziel); **Typunabhängigkeit** (Slot 1 „human“ gegen „ai“ ohne Respawns: gleiche zwölf Zustände bei Tick 2400) |
+| RL-F3 | Gegenprobe (einmal von Hand): +3 % Haftung für KI-Karts in `runtime.lua` lässt RL-F2 scheitern; danach zurückgesetzt, `git status --short game` leer |
+| RL-F4 | `tests/test_fairness_report.py` (10 Fälle): Zeilenformat, Sprung mit Respawn im selben Schritt ist erklärt, Zähler der Integrität, Respawn-Tabelle, Spitzenwechsel nur bei Wechsel des Führenden, Gegenprobe ohne Pack-Pace, Typtabelle, Wettertabelle |
+| RL-F5 | Wiederholbarkeit: ein Rennen achtmal gleicher `DIGEST` (`e56e5238`); 24 von 30 Fingerabdrücke der Warm-Up-Rennen nach der Neufahrt gleich zur ersten Fahrt, sechs nicht (erste Fahrt verfälscht, siehe 05 §13.1) |
+
+Befehle:
+
+```text
+python3 tools/validation/run_lua.py tests/fairness_audit.lua
+python3 tools/validation/run_lua.py tools/validation/fairness_probe.lua race headliner iron_chorus 731 11 - -          # ein Rennen, Slot 1 „human“
+python3 tools/validation/run_lua.py tools/validation/fairness_probe.lua race headliner iron_chorus 731 11 - slotai     # Slot 1 als KI
+python3 tools/validation/run_lua.py tools/validation/fairness_probe.lua race headliner iron_chorus 731 11 - pack0+fast1=1.08   # Pack-Pace aus, Slot 1 8 % schneller
+python3 tools/validation/fairness_report.py docs/engineering/gameplay-sprint-5/baseline/S5-30-fairness-raw.txt
+python3 -m unittest tests.test_fairness_report
+```

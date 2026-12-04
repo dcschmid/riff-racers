@@ -696,3 +696,23 @@ Start-Commit `7d3fffc0`, Branch `0.2.0-alpha.1`. **Kein Spieleingriff.** Lua 5.5
 | T-343 | Wandzeit je Harness-Schritt (alle Rennen mit `TICK`, Läufe parallel 14-fach, **kein Engine-Wert**) | Median 10,82 / 11,24 ms, p99 15,8 / 16,9 ms, größter Schritt 53,7 / 56,8 ms (5,0-faches des Medians) in Encore / Legendary Set |
 | T-344 | UNIT `tests/test_difficulty_matrix_report.py` (nun 14 Tests: Stoppzeitpunkte, Endphase mit Folge unter 0,15, Gründe ohne abgebrochene Besuche, Schrittzeit, Gegenversuch, `--long` läuft) | 14 Tests OK |
 | T-345 | Gates (nur Werkzeug geändert): `./tools/validate --quick`; `race_length` 330, `pit_individual` 141, `tyre_model` 1473, `tyre_damage` 53, `pit_tactics` 48, `competitive_ai` 160, `ai_calibration` 391, `rivalry` 162; `sha256sum -c protected-paths.sha256`; `game.project`-Hash | quick rc 0 (270 s, 1 431 Python-Tests, kein Release-Gate); alle Lua-Gates PASS; 52 von 52 geschützte Pfade ohne Abweichung; `game.project` e2e0641a6fb0; `./tools/defold build/smoke` nicht gelaufen (am Spiel nichts geändert) |
+
+## 41. S5-30: Fairnessaudit (T-346..T-358)
+
+Rohdaten `baseline/S5-30-fairness-raw.txt` (83 Rennen, 854 KB), Auswertung `baseline/S5-30-fairness-report.txt`; Zeilenarten `FA RACE/TIME/LAP/PACE/SPEED/RECOVERY/JUMP/SWAP/ORDER/DIGEST` (Kopf der Probe `tools/validation/fairness_probe.lua`). **Keine Engine, kein Mensch, kein Pad.**
+
+| ID | Messung | Ergebnis |
+|---|---|---|
+| T-346 | Zielzeit gegen Gate-Uhr, 83 Rennen × 12 Fahrer | Rundensumme = Zielzeit, letzter Gate = Zielzeit, Zielzeit im Schritt des Zieleinlaufs, Platz = Reihenfolge der Zielzeiten: je 996 von 996; 83 von 83 mit zwölf im Ziel; Zeitschritt immer 1/60 s |
+| T-347 | Sprünge (Bewegung über die Fahrmöglichkeit hinaus ohne Respawn im selben Schritt) | 0 unerklärte in 83 Rennen; 8 Zeilen, alle von einem Respawn im selben Schritt erklärt |
+| T-348 | Höchsttempo gegen die eigene Obergrenze | 0,946 (66 Rennen), 0,996 der skalierten Grenze von Slot 1 (17 Rennen mit `slow1`/`fast1`); 0 Ticks darüber |
+| T-349 | Respawns in den Läufen (8) | Gate-Zustand 0, Rundenuhr 0, Rangzahl-Gewinn über 0: 0; Median −42,4 (KI offtrack), −17,1 (Mensch offtrack), −182,8 m (Mensch fell) |
+| T-350 | Pack-Pace Umfang und Wirkung | Verfolgung 58,5 / 252,0 / 444,9 s (Median, Warm-Up / Headliner / Legendary Set), Heben 0,1 / 0,4 / 1,7 s; Verfolgungsrunden −0,47 %, Heben des Führenden +1,14 % gegen die eigene Median-Runde |
+| T-351 | Spieler weit hinten (`slow1=0.85`, 5 Strecken) | Platz 12 in 5 von 5, Rückstand 38,9 bis 127,4 s; Feld Rennzeit −3,6 bis +1,9 s gegen Grundrennen (kein System) |
+| T-352 | Spieler weit vorn (`fast1=1.08`, 9 Rennen) | Slot 1 Platz 1 in 7 von 9; Feld Median −4,2 s (Spanne −17,5 bis +3,6) |
+| T-353 | Gegenprobe ohne Pack-Pace (3 Rennen `pack0` gegen `pack0+fast1`) | mit −17,5 / −15,4 / −10,5 s, ohne −12,3 / −2,5 / +3,7 s (Median −15,4 gegen −2,5 s); nicht beweisend (Seed-Streuung 2,8 bis 9,8 s) |
+| T-354 | Spitze und letzte Runde (35 trockene Rennen) | Sieger Führender zu Beginn der letzten Runde 5 / 7 / 4 von 15 / 15 / 5; unter den ersten drei 13 / 14 / 5; Wechsel an der Spitze im ganzen Rennen 141 / 222 / 112, in der letzten Runde 51 / 22 / 1; 190 von 191 Wechseln mit Karts über 8 m auseinander haben Rangzahl-Abstand ≤ 2 m |
+| T-355 | Typ des Teilnehmers (Slot 1 „human“ gegen „ai“, 19 trockene Rennen) | 16 von 19 gleicher Fingerabdruck und gleiche zwölf Zielzeiten; 3 Abweichungen auf Cathedral Circuit (F-07) |
+| T-356 | Wetter (`wet_day`, 4 Strecken, `slotai` und Autopilot; `heavy_snow` Frostfire Run) | Feld +11,5 bis +57,5 s gegen trocken; Slot 1 (`slotai`) in 3 von 4 innerhalb der Spanne der KI, einmal 3,6 s darüber; Autopilot-Slot ohne Reifenwahl +17 bis +20 s gegen das Feld |
+| T-357 | Messung der Tabellenersetzung `ai.plan` (Headliner 731, drei Strecken, KI-Karts) | 659 bis 884 Ersetzungen je Rennen, 108 bis 206 mit verlorenen Routenentscheidungen, später gleich neu entschieden 29 bis 50, anders 1 bis 2 |
+| T-358 | Gates: `tests/fairness_audit.lua` PASS (203), `tests.test_fairness_report` 10 OK, `tests.test_validate_suite` OK (153 Module), `./tools/validate --quick` PASS (138 Module in 243 s, 1441 Python-Tests), `sha256sum -c protected-paths.sha256` ohne Abweichung, `git diff 3b24cae9 -- game game.project` leer | PASS |
