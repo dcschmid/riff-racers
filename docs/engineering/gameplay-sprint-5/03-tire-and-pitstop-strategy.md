@@ -723,3 +723,20 @@ python3 tools/validation/run_lua.py tools/validation/pit_strategy_probe.lua flee
 python3 tools/validation/run_lua.py tools/validation/pit_strategy_probe.lua fleet encore iron_chorus 731 21 rain_front nonoise  # ohne Wahrnehmungsfehler
 python3 tools/validation/run_lua.py tools/validation/pit_strategy_probe.lua fleet encore razorline_riot 731 11 stable_clear damage  # Schaden an Fahrer 4
 ```
+
+## 16. S5-28: Strategiefolgen für 3 / 5 / 7 Runden (Messung, keine Änderung)
+
+Start `4791f92a`. Ergebnis: **bereits erfüllt**, kein Reifen-, Strategie- oder Boxenwert geändert (`git diff 4791f92a -- game` leer). Rohdaten `baseline/S5-28-rounds-raw.txt` (95 Rennen), Auswertung `baseline/S5-28-rounds-report.txt`, Beschreibung in `05-difficulty-balance.md` §11. Rennen wie in `05`: echte Laufzeit und KI, zwölf Fahrer, Slot 1 Autopilot (stoppt nie), Reifen: Wahl der Fahrer.
+
+| Profil | Fahrer-Rennen mit Stopp | Satz am Ziel ohne Stopp (Median / schlechtester) | Verlust ohne Stopp (Summe Runden 2..N, Median je Strecke) | Stopprunde gegen vorige (Median, nur Strecken mit mehreren Stopps) |
+|---|---|---|---|---|
+| Warm-Up (3) | 0 von 180 | 0,685 / 0,444 | 1,5 bis 5,2 s | kein Stopp |
+| Opening Act (5) | 3 von 180 (Cathedral Circuit 2, Frostfire Run 1) | 0,437 / 0,156 | 7,0 bis 16,0 s | Cathedral Circuit +13,6 s (zwei Stopps) |
+| Headliner (7) | 37 von 180 (1 / 1 / 15 / 9 / 11 je Strecke) | 0,218 / 0,000 | 21,2 bis 41,5 s | +14,8 / +16,2 / +10,1 s (Cathedral Circuit, Thunderforge, Frostfire Run) |
+
+Was das für die Strategie heißt:
+
+* **Warm-Up und Opening Act brauchen keinen Stopp** (kein Pflichttrigger, `§10.2`; der Satz verliert in drei Runden höchstens etwa 0,13 Haftung, in fünf Runden bei 16 von 177 unter 0,30). Das ist die zugängliche Einstiegsstufe; der Spieler muss den Boxenknopf nie benutzen.
+* **Headliner ist die erste Stufe, in der der Stopp eine Taktikfrage ist:** Bleiben kostet 21 bis 42 s, ein Stopp +10 bis +16 s in der Stopprunde. Die KI wählt das nach `strategy.lua` (`§10.2`); auf Iron Chorus und Razorline Riot stoppt sie fast nie (je 1 von 36), obwohl der Verlust ohne Stopp dort 28,7 und 21,2 s ist. Ursache ist die ältere Reifenkurve im Strategiemodell (O-45, §5, §7), die der Inhaber am 2026-12-02 bis Sprint 8 belassen hat. Dieses Paket ändert sie nicht; die Zahlen oben sind die Eichgrundlage für Sprint 8.
+* **Wetter in den kurzen Profilen:** Regen/Schnee kostet das Feld im Warm-Up +5,3 bis +12,2 s, im Opening Act +14,5 bis +26,9 s, im Headliner +18,0 bis +31,0 s (jeweils gegen trocken, gleiche Rennsaat). Gestoppt wird im Warm-Up und Opening Act im Wetter nicht (0 von 120 Fahrer-Rennen), im Headliner in 2 bis 16 von 24 je Strecke. Ob ein Mensch mit der Reifenwahl und den Hinweisen der HUD diese Entscheidung nachvollziehen kann, ist **NOT TESTED** (kein Mensch, keine Engine).
+

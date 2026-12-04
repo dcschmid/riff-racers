@@ -260,6 +260,87 @@ Lesart: mit KI-Entscheidungen verteilt sich Slot 1 wie jeder andere Fahrer über
 
 ## 10. Folgerungen für die nächsten Pakete (nur Vorschläge, nichts geändert)
 
-- S5-28 (3/5/7 Runden): H-5 (Razorline Riot Warm-Up Runde 2), H-4 (Headliner-Stopps streuen nach Strecke).
+- S5-28 (3/5/7 Runden): H-5 (Razorline Riot Warm-Up Runde 2), H-4 (Headliner-Stopps streuen nach Strecke). **Erledigt als Messung, siehe §11** (H-5 erklärt: Mindesttempo der Catwalk Cut plus Pack-Pace in der letzten Runde; H-4 erklärt: O-45; Freigabeantrag O-119).
 - S5-29 (9/11 Runden): H-1 ist als Messung erledigt (§7a, `slotai`); für Spannen und Plätze ab Encore die Spalte „als KI“ benutzen, H-2.
 - S5-30 (Fairnessaudit): O-02 Pack-Pace (Tabelle §7) als Eingangsdaten.
+
+## 11. S5-28: Balance für 3 / 5 / 7 Runden (Warm-Up, Opening Act, Headliner)
+
+Stand: 2026-12-04, Start-Commit `4791f92a`, Branch `0.2.0-alpha.1`. **Ergebnis: bereits erfüllt, keine Spieländerung** (`git diff 4791f92a -- game game.project` leer). Paketstatus und Pflichtbericht: [`packages/S5-28.md`](packages/S5-28.md). Rohdaten: [`baseline/S5-28-rounds-raw.txt`](baseline/S5-28-rounds-raw.txt) (95 Rennen, nur `DM`-Zeilen), Auswertung: [`baseline/S5-28-rounds-report.txt`](baseline/S5-28-rounds-report.txt) (`python3 tools/validation/difficulty_matrix_report.py --rounds baseline/S5-28-rounds-raw.txt`), Ursache H-5: [`baseline/S5-28-h5-plan-reasons.txt`](baseline/S5-28-h5-plan-reasons.txt). Jede Zahl unten steht in einer dieser Dateien.
+
+### 11.1 Was gemessen wurde
+
+Dieselbe Probe wie in S5-27 (`tools/validation/difficulty_matrix_probe.lua`, analytischer Boden des Lap-Harness, echte Laufzeit und KI, zwölf Fahrer, Slot 1 = Autopilot, **keine Engine**), um drei lesende Felder je Fahrer erweitert (`tyre_end` = Zustand des Satzes bis zur Zielflagge, `set_end`, `vmax` = Höchsttempo) und um eine `ROUTE`-Zeile je Routeneinfahrt mit der Runde. Die Felder lesen nur; sie ändern kein Rennen.
+
+| Block | Rennen | Inhalt |
+|---|---|---|
+| Wiederholung der Matrix | 45 | Warm-Up, Opening Act, Headliner × 5 Strecken × Saaten 731/741/751, Wettersaat 11 klar (Test-IDs DM-01..03, 06..08, 11..13, 16..18, 21..23 aus S5-27) |
+| ohne Pack-Pace (nur Messung) | 30 | `pack0`, Warm-Up und Opening Act × 5 Strecken × 3 Saaten (`rubber_band` 0 im Speicher des Prozesses; `pace.lua` und `difficulties.json` unverändert) |
+| Wetter | 20 | Regen (Wettersaat 21; Iron Chorus, Razorline Riot, Cathedral Circuit, Thunderforge) und Schnee (41, Frostfire Run): Warm-Up und Opening Act Saat 731 (10), Headliner Saaten 741/751 (10) |
+
+**Wiederholbarkeit:** alle 45 trockenen Rennen haben **denselben Fingerabdruck `DIGEST` wie in S5-27** (45 von 45 gleich, 0 abweichend; auch die sechs Rennen, die mit den `ROUTE`-Zeilen ein zweites Mal liefen). Das Werkzeug ändert also nichts am Rennen, und die Ausgangslage ist dieselbe wie in S5-27. 95 von 95 Rennen mit 12 von 12 im Ziel, Integrität 0 Verletzungen.
+
+### 11.2 Die drei Profile sind unterscheidbar (Abnahme 1)
+
+| | Warm-Up (3) | Opening Act (5) | Headliner (7) | Quelle |
+|---|---|---|---|---|
+| Fahrer-Rennen mit Stopp | 0 von 180 | 3 von 180 | 37 von 180 | Bericht „Reifenzustand“ |
+| Satz am Ziel, Median (ohne Stopp) | 0,685 | 0,437 | 0,218 | dort |
+| schlechtester Satz am Ziel | 0,444 | 0,156 | 0,000 | dort |
+| unter 0,30 am Ziel | 0 | 16 von 177 | 108 von 143 | dort |
+| Verlust ohne Stopp gegen die eigene beste Runde, Summe Runden 2..N (Median je Strecke) | 1,5 bis 5,2 s | 7,0 bis 16,0 s | 21,2 bis 41,5 s | „Stoppaufwand gegen Bleiben“ |
+| Abstand 1.–2. (Median) / 1.–12. (Median), 15 Rennen | 0,59 / 8,2 s | 1,06 / 13,6 s | 1,79 / 18,5 s | „Zieleinläufe“ |
+| Höchsttempo der KI, größtes (Slot 1 größtes) | 35,93 (35,93) m/s | 35,93 (35,93) | 35,93 (35,93) | „Höchsttempo“ |
+
+Jede Zeile steigt von Warm-Up bis Headliner, nichts springt. Die Rundenleiter (Bericht, erste Tabelle) zeigt, wie der Verschleiß die Rennen trennt: Warm-Up bleibt ab Runde 2 flach (Iron Chorus 74,9 / 74,7 s), Opening Act wird auf der letzten Runde 1,1 bis 4,0 s langsamer, Headliner 1,0 bis 5,3 s (Runde 6/7: Iron Chorus 78,2 / 79,1 s gegen 71,3 s in Runde 3; Cathedral Circuit 103,0 / 108,3 s gegen 92,7 s).
+
+### 11.3 Warm-Up (3 Runden): kontrollierbarer Einstieg, kein Pflichtstopp
+
+* **Kein Stopp nötig und keiner verlangt:** 180 von 180 Fahrer-Rennen beenden ohne Stopp, der schlechteste Satz am Ziel hat 0,444 (nach der Verlustkurve in `03` §3 etwa 0,13 Haftungsverlust, kein Satz unter 0,30). Der Verlust ohne Stopp ist 1,5 bis 5,2 s über das ganze Rennen. Im Code gibt es keine Stoppflicht (`03` §10.2, Gate `tests/race_length.lua` 330 Assertions PASS).
+* **Mensch:** der Spieler bekommt dieselben Werte (Satz, Haftung, Tempo, `03` §6); das Tempo des Menschen-Slots (Autopilot) liegt im Warm-Up 0,64 s je Runde hinter dem Feld (S5-27 §5), nicht davor.
+* **H-5 / O-116 (Razorline Riot, Runde 2 etwa 5 s langsamer als Runde 3): erklärt, kein Defekt.** Es ist keine Verlangsamung in Runde 2, sondern eine Beschleunigung in Runde 3, und sie hängt an der Catwalk Cut. Belege:
+  * Rundenleiter Razorline Riot Warm-Up (Median, Fahrer ohne Stopp): ausgeliefert 86,7 / 81,9 / **76,5 s**, ohne Pack-Pace 87,6 / 83,5 / **81,5 s**; die anderen vier Strecken ±1,7 s von Runde 2 auf 3.
+  * Routeneinfahrten der Catwalk Cut (36 Fahrer-Rennen, 3 Saaten): ausgeliefert Runde 1: 3, Runde 2: 5, **Runde 3: 21**; ohne Pack-Pace **0 / 0 / 0**. Opening Act nimmt dieselbe Route 3,25 Mal je Fahrer-Rennen (0,65 je Runde), ohne Pack-Pace 3,08.
+  * Grund: der Plan wird gefasst (Wahrscheinlichkeit rund 1, `ai/special.lua`), fällt dann aber am **Mindesttempo 18,2 m/s** der Catwalk Cut (`jump_speed` = `min_speed` 18,2): „lost required jump speed“ bei 17,2 bis 18,2 m/s (Median 17,7). Ohne Kopplung 20 solche Abbrüche in drei Runden (Runde 3: 10), ausgeliefert 12 (Runde 3: 1). In der letzten Runde hebt die Pack-Pace (`pace_final_scale`, `ai/pace.lua`) die Ausführungswerte der Fahrer hinter dem Führenden Richtung „fehlerfrei“; damit nehmen sie die Route häufiger (21 der 29 Einfahrten in Runde 3). Die Route ist geplant mit 3,58 s Gewinn (`ai_info.gain`); gemessen ist ihr Torzeitvorteil nach `04` §11.5 +1,0 bis +1,4 s trocken. Wie viel des Unterschieds in Runde 3 an der Route und wie viel an der besseren Ausführung der verfolgenden Fahrer liegt, ist **NOT MEASURED**.
+  * Einordnung: die Warm-Up-KI ist per Daten nachsichtig (`throttle_execution` 0,78, `shortcut_competence` 0,55) und verfehlt das Tempo knapp; das ist die Folge der Nachsicht, nicht ein Fehler der Runde 2. Der Sprung in der letzten Runde ist die vorhandene Pack-Pace-Kopplung (O-02 entschieden: unverändert, offen ausgewiesen). Weder `ai/pace.lua` noch `shortcut_competence` noch `rubber_band` wurden geändert; die Wahl zwischen den Optionen steht als **O-119** beim Inhaber.
+
+### 11.4 Opening Act (5 Runden): faire Zielabstände, verständliche Reifen- und Wettereffekte
+
+* **Ohne Stopp ist der Normalfall:** 177 von 180 beenden ohne Stopp (Satz am Ziel 0,437, 16 darunter 0,30). Der Verlust ohne Stopp ist 7,0 bis 16,0 s (Median je Strecke). Der Stoppaufwand ist nur auf Cathedral Circuit messbar (zwei Stopps, Stopprunde +13,6 s gegen die Runde davor); dort ist es knapp: 22 von 34 Fahrern ohne Stopp verlieren mehr als diese +13,6 s, und genau dort stoppen zwei. Auf den anderen Strecken gab es keinen (Frostfire Run: einen, nicht auswertbar). Ein Stopp ist hier eine Wahl am Rand, kein Muss.
+* **Zielabstände:** Abstand 1.–2. Median 1,06 s, 3 von 15 Rennen unter 0,5 s, 6 unter 1 s, keines ab 3 s; 1.–12. Median 13,6 s. Die Rennen enden weder in Kolonne noch auseinandergerissen.
+* **Wetter (Wettersaat 21 Regen / 41 Schnee, Saat 731):** das Feld braucht im Median **+14,5 bis +24,7 s** (Regen) und +26,9 s (Schnee) gegen trocken (Warm-Up +5,3 bis +12,2 s, +11,8 s Schnee), alle Rennen mit 12 von 12 im Ziel. Beim Start fahren 0 von 12 auf RAIN, im Schnee 3 von 12 auf FROST; gestoppt hat in den fünf Opening-Act-Läufen niemand. Warum, ist nicht ausgewertet; plausibel (nicht gemessen) ist, dass ein Wechsel in fünf Runden nicht zurückbringt, was die Boxengasse kostet (`03` §4: RAIN gegen SPEED auf Machine Reign 1,6 / 6,1 / 7,7 / 4,8 s in den Runden 1 bis 4).
+* **Pack-Pace in dieser Länge:** Opening Act nimmt die Catwalk Cut mit und ohne Kopplung fast gleich (3,25 gegen 3,08 Einfahrten); die Kopplung verschiebt hier Runde 2 um 0,3 bis 3,5 s und die letzte Runde um 0,5 bis 2,3 s, nicht die Form der Leiter.
+
+### 11.5 Headliner (7 Runden): nachvollziehbare Taktik
+
+* **Die Taktik hat einen messbaren Preis:** Verlust ohne Stopp 21,2 bis 41,5 s je Fahrer-Rennen (Median je Strecke); Stopprunde gegen die Runde davor +14,8 s (Cathedral Circuit, 15 Stopps), +16,2 s (Thunderforge, 9), +10,1 s (Frostfire Run, 11); Iron Chorus und Razorline Riot haben je nur einen Stopp (+12,9 und +22,4 s, kein Median). Der Verschleiß bildet die Taktik: 108 von 143 Fahrern ohne Stopp kommen mit einem Satz unter 0,30 ins Ziel, und die letzte Runde ist auf Cathedral Circuit, Thunderforge und Frostfire Run 4,0 bis 5,3 s langsamer als die vorletzte.
+* **O-117 (Stoppzahl streut nach Strecke und Saat): erklärt, nicht verändert.** Stoppfahrer je Strecke (36 Fahrer-Rennen): Iron Chorus 1, Razorline Riot 1, Cathedral Circuit 15, Thunderforge 9, Frostfire Run 11. Auf Iron Chorus kostet das Bleiben 28,7 s (Median, 35 Fahrer ohne Stopp) und nach `03` §4 +44,8 s gegen eine Boxengasse von 24 s, die KI stoppt trotzdem nur einmal in 36 Rennen. Ursache ist die in O-45 benannte ältere Reifenkurve im Strategiemodell der KI (`pace_quadratic` 0,92, unterschätzt den Verlust bei Zustand 0,30 um 1,8-fach). Der Inhaber hat am 2026-12-02 entschieden, sie bis Sprint 8 zu belassen; S5-28 ändert sie nicht. Folge für das Profil: die Stoppzahl im Headliner ist heute vor allem von der Strecke bestimmt (1, 1, 15, 9, 11 von 36); die Streuung über die Saaten innerhalb einer Strecke (Frostfire Run 2 / 7 / 2) ist im Einzelnen nicht aufgeschlüsselt (**NOT MEASURED**).
+* **Wetter (Regen/Schnee, Saaten 741/751):** Feld +18,0 bis +31,0 s gegen trocken, Stopps 2 bis 16 von 24 Fahrer-Rennen (Thunderforge 14, Frostfire Run 16; im Schnee starten 11 von 24 auf FROST); alle 10 Rennen mit 12 von 12 im Ziel. Die Routenstürze im Regen (Iron Chorus 8, Cathedral Circuit 15 in je zwei Rennen) sind der bekannte Trackrisiko-Befund aus S5-26 (S26-2: Regen-Stürze mit abgefahrenen Reifen; Cathedral Circuit: O-113), kein neuer; hier nicht weiter aufgeschlüsselt.
+
+### 11.6 Zieleinläufe: spiegeln sie die Leistung? (Szenario 4, Abnahme: fair)
+
+| Profil | Abstand 1.–2. Median | unter 0,5 s | 3 s und mehr | Rang Platz gegen beste Runde (Spearman) | ohne Pack-Pace: Abstand 1.–2. / Spearman |
+|---|---|---|---|---|---|
+| Warm-Up | 0,59 s | 7 von 15 | 0 | **0,07** | 2,60 s / **0,76** |
+| Opening Act | 1,06 s | 3 von 15 | 0 | 0,37 | 2,36 s / 0,75 |
+| Headliner | 1,79 s | 3 von 15 | 3 | 0,23 | NOT TESTED |
+
+Lesart (nur Messung): ohne die Pack-Pace-Kopplung ordnet die beste Runde die Plätze deutlich (0,75 bis 0,76), mit ihr kaum (0,07 im Warm-Up). Knappe Ziele in Warm-Up und Opening Act entstehen also zu einem großen Teil aus der Kopplung, nicht aus gleicher Rundenleistung. Vorbehalt: die „beste Runde“ ist ein Näherungswert für das Tempo (sie enthält Routen, Fehler und die Verfolgungsrunde). Das verletzt keine der drei Abnahmepunkte und keine Schutzregel (kein Kart wird über sein Limit gehoben, `ai/pace.lua` Kopfkommentar, O-02), ist aber der Eingang für **S5-30** und der Grund für den Freigabeantrag **O-119**.
+
+### 11.7 Ursachen getrennt (Handling, Trackrisiko, Wear, Strategie)
+
+| Befund | Ursache | Zuständig | Aktion in S5-28 |
+|---|---|---|---|
+| H-5 Razorline Warm-Up letzte Runde −5 s | KI-Kompetenz (Tempo an der Catwalk Cut) + Pack-Pace in der letzten Runde | geschützte KI (O-02, O-119) | keine, dokumentiert |
+| O-117 Headliner-Stopps streuen | Strategiemodell (O-45) × Verschleiß je Strecke | Sprint 8 | keine, dokumentiert |
+| Regen-Stürze Iron Chorus, Cathedral Circuit | Trackrisiko (O-113, S26-2) | Track Engineering | keine, bestätigt |
+| Rundenverlust der letzten Headliner-Runden | Reifenverschleiß (`03` §3/§4, gemessen, gewollt) | Reifenmodell | keine |
+| Handling | kein Befund in den kurzen Profilen (Wandkontakte 0 bis 29 je Zelle, Iron Chorus Spitze, S5-27 H-6) | — | keine |
+
+### 11.8 Abnahme
+
+* Profile unterscheidbar und fair: **erfüllt** (11.2, 11.6; Vorbehalt O-119 für die Wirkung der Pack-Pace auf knappe Ziele).
+* Keine neu eingeführten Pflichtregeln: **erfüllt** (kein Code geändert; keine Stoppflicht, `03` §10.2).
+* Änderungen aus realer Statistik begründet: **erfüllt** (es gibt keine Änderung; der einzige Eingriff vorgeschlagen ist O-119, mit Zahlen).
+* Szenarien: 1 (3 Runden ohne Stopp) 180 von 180 und Gate; 2 (5 Runden mit und ohne Stopp) ohne Stopp 177 von 180, mit Stopp nur 3 Fahrer-Rennen (Stoppgründe nicht ausgewertet), ein Mensch-Stopp **NOT TESTED**; 3 (7 Runden, Wetter/Reifen) KI gemessen, Mensch **NOT TESTED**; 4 (Zieleinläufe) gemessen, Vorbehalt 11.6; 5 (kein künstlicher Tempovorteil der KI): Höchsttempo KI 35,93 m/s = Slot 1 35,93 m/s in allen drei Profilen, Tempo des Menschen-Slots im Feld +0,02 bis +0,65 s je Runde langsamer (S5-27 §5); die KI-Pace ist die vorhandene Pack-Pace (offen ausgewiesen).
+* **NOT TESTED:** echter Mensch/Gamepad, Engine, Bildrate, Headliner ohne Pack-Pace, Wetter außer Regen/Schnee, mehr als drei Saaten je Zelle.

@@ -235,3 +235,23 @@ python3 -m unittest tests.test_difficulty_matrix_report
 ```
 
 Erwartet: der Bericht endet mit `Verletzungen: 0`; `DM DIGEST warm_up iron_chorus 731 11 -` ist `dcee26dd`.
+
+## 12. S5-28: die kurzen Profile (Messwerkzeug, kein Gate)
+
+| Test | Was er festhält |
+|---|---|
+| RB-T1 | `tests/test_difficulty_matrix_report.py` (10 Fälle): zusätzlich zu S5-27 die Rundenleiter ohne Stoppfahrer, der Reifenzustand am Ziel, der Stoppaufwand gegen das Bleiben (Stopprunde gegen die vorige, Strenger-Vergleich), Abstand 1.–2. und Spearman, Höchsttempo KI gegen Slot 1, der `pack0`-Vergleich (NOT TESTED für fehlende Zellen), der Aufruf `--rounds` und die Zählung der `ROUTE`-Zeilen je Runde (fehlen sie, steht dort `NOT MEASURED`) |
+| RB-T2 | Wiederholung: `DIGEST` der 45 trockenen Rennen = die Fingerabdrücke aus `baseline/S5-27-matrix-raw.txt` (die Messfelder `tyre_end`, `set_end`, `vmax` und die `ROUTE`-Zeilen ändern kein Rennen); ein Abweichen heißt, das Werkzeug oder der Spielcode hat sich verändert |
+| RB-T3 | Schutz: `race_length` (330), `pit_individual` (141), `tyre_model` (1473), `competitive_ai` (160), `ai_calibration` (391), `rivalry` (162) PASS; `protected-paths.sha256` ohne Abweichung; `game.project` unverändert |
+
+Befehle:
+
+```text
+python3 tools/validation/run_lua.py tools/validation/difficulty_matrix_probe.lua race warm_up razorline_riot 731 11 -            # ein Rennen, `DM ROUTE` je Einfahrt, `DM D ... tyre_end= set_end= vmax=`
+python3 tools/validation/run_lua.py tools/validation/difficulty_matrix_probe.lua race warm_up razorline_riot 731 11 - - pack0     # dasselbe ohne Pack-Pace (Messung)
+python3 tools/validation/difficulty_matrix_report.py --rounds docs/engineering/gameplay-sprint-5/baseline/S5-28-rounds-raw.txt
+python3 -m unittest tests.test_difficulty_matrix_report
+```
+
+Erwartet: der Bericht endet mit `Verletzungen: 0`; `DM DIGEST warm_up razorline_riot 731 11 -` ist `7cfc6fb1` (ausgeliefert) und `5eaef1ff` (`pack0`).
+

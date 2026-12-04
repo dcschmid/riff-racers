@@ -23,14 +23,23 @@ local function race(profile, track_id, seed, wseed, scenario, human, pack0, slot
     local world = overlay.apply(catalog.world(entry.world_id).config, entry.overlay)
     local weather = scenario and scenario ~= "-" and {seed = wseed, scenario = scenario} or nil
     local humans = human and human ~= "-" and {{driver_id = human}} or nil
-    local E, wired, tyre = {}, false, {}
+    local E, wired, tyre, vmax, cond = {}, false, {}, {}, {}
     local function row(id) E[id] = E[id] or {enter = 0, done = 0, failed = 0, takeoff = 0, landing = 0, perfect = 0}; return E[id] end
     local r = field.run{world = world, track = entry.runtime, difficulty = profile, seed = seed, max_seconds = BRIEF[profile] * 260, telemetry = true, weather = weather, humans = humans, slot_ai = slotai == "slotai",
         on_tick = function(s)
-            for i, k in ipairs(s.karts) do if not tyre[i] and k.tyres then tyre[i] = k.tyres.compound end end      -- the set the driver started on (first tick the kart has one)
+            for i, k in ipairs(s.karts) do
+                if not tyre[i] and k.tyres then tyre[i] = k.tyres.compound end      -- the set the driver started on (first tick the kart has one)
+                -- S5-28 (measurement only): the set's condition up to the flag (not the coast after it) and the peak speed of the kart over the race
+                if k.tyres and not k.race_finished then cond[i] = k.tyres.condition end
+                if (k.speed or 0) > (vmax[i] or 0) then vmax[i] = k.speed end
+            end
             if not wired then
                 wired = true
-                events.on(s.bus, "special_route_enter", function(d) row(d.driver_id).enter = row(d.driver_id).enter + 1 end)
+                events.on(s.bus, "special_route_enter", function(d)
+                    row(d.driver_id).enter = row(d.driver_id).enter + 1
+                    -- S5-28 (measurement only): in which lap of the race each entry happens (lap = laps completed + 1)
+                    out(string.format("ROUTE %s %s %d %d %s driver=%d route=%s lap=%d t=%.1f", profile, track_id, seed, wseed, scenario or "-", d.driver_id, d.route_id, s.race.drivers[d.driver_id].laps + 1, s.race.elapsed))
+                end)
                 events.on(s.bus, "special_route_complete", function(d) row(d.driver_id).done = row(d.driver_id).done + 1 end)
                 events.on(s.bus, "special_route_failed", function(d) row(d.driver_id).failed = row(d.driver_id).failed + 1 end)
                 events.on(s.bus, "jump", function(d) row(d.driver_id).takeoff = row(d.driver_id).takeoff + 1 end)
@@ -51,10 +60,11 @@ local function race(profile, track_id, seed, wseed, scenario, human, pack0, slot
         local x = row(d.id)
         local st = stops[d.id] or {}
         local entrydata = s.entries[d.id]
-        out(string.format("D %s #%d driver=%s kart=%s grid=%s pos=%d finish=%.3f best=%.3f laps=%d tyre=%s stops=%d stop_laps=%s walls=%d spins=%d recoveries=%d mistakes=%d severe=%d contacts=%d enter=%d done=%d failed=%d takeoffs=%d landings=%d perfect=%d",
+        out(string.format("D %s #%d driver=%s kart=%s grid=%s pos=%d finish=%.3f best=%.3f laps=%d tyre=%s stops=%d stop_laps=%s walls=%d spins=%d recoveries=%d mistakes=%d severe=%d contacts=%d enter=%d done=%d failed=%d takeoffs=%d landings=%d perfect=%d tyre_end=%.3f set_end=%d vmax=%.2f",
             tag, d.id, tostring(d.driver), tostring(entrydata and entrydata.kart_id or entrydata and entrydata.kart or "-"), tostring(entrydata and entrydata.grid_slot or "-"), d.position or 0, d.finish_time or 0, d.best_lap or 0,
             d.laps or 0, tyre[d.id] or "-", #st, #st > 0 and table.concat(st, ",") or "-", d.walls or 0, d.spins or 0, d.recoveries or 0, d.mistakes or 0, d.severe or 0, d.contacts or 0,
-            x.enter, x.done, x.failed, x.takeoff, x.landing, x.perfect))
+            x.enter, x.done, x.failed, x.takeoff, x.landing, x.perfect,
+            cond[d.id] or -1, s.karts[d.id] and s.karts[d.id].tyres and s.karts[d.id].tyres.set or 0, vmax[d.id] or 0))
         local times = {}
         for _, t in ipairs(s.race.drivers[d.id].lap_times) do times[#times + 1] = string.format("%.3f", t) end
         out(string.format("LAPS %s #%d %s", tag, d.id, table.concat(times, ",")))

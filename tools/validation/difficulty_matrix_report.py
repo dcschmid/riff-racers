@@ -2,6 +2,7 @@
 """S5-27: the difficulty test matrix (5 tracks x 5 profiles) from the raw lines of tools/validation/difficulty_matrix_probe.lua.
 
     python3 tools/validation/difficulty_matrix_report.py <raw file> [<raw file> ...]
+    python3 tools/validation/difficulty_matrix_report.py --rounds <raw file> [...]      (S5-28: the 3 / 5 / 7 lap profiles only)
 
 A raw file holds `### <name>` headers (one per race) followed by the `DM ...` lines of that race; a bare probe output (no header) is one race.
 Everything printed is computed from those lines; a cell with no race prints `NOT TESTED`, a number the data cannot give prints `-`. Nothing is estimated.
@@ -18,6 +19,7 @@ KV = re.compile(r'(\w+)=(\S+)')
 RACE = re.compile(r'^DM RACE (\w+) (\w+) (\d+) (\d+) (\S+) (.*)$')
 DRV = re.compile(r'^DM D (\w+) (\w+) (\d+) (\d+) (\S+) #(\d+) (.*)$')
 LAPL = re.compile(r'^DM LAPS (\w+) (\w+) (\d+) (\d+) (\S+) #(\d+) (\S*)$')
+ROUTE = re.compile(r'^DM ROUTE (\w+) (\w+) (\d+) (\d+) (\S+) driver=(\d+) route=(\S+) lap=(\d+) t=([\d.]+)$')
 DIG = re.compile(r'^DM DIGEST (\w+) (\w+) (\d+) (\d+) (\S+) (\w+)$')
 
 
@@ -37,6 +39,7 @@ class Race:
         self.pack = dict(KV.findall(fields)).get('pack', 'shipped')       # 'shipped' or '0' (measurement without the pack-pace coupling, O-02)
         self.drivers = {}
         self.laps = {}
+        self.routes = []          # (driver, route id, lap of the race) per route entry, from the ROUTE lines (S5-28)
         self.digest = None
 
     @property
@@ -52,10 +55,12 @@ def parse(paths):
     races = {}
     for path in paths:
         current = {}
+        pending = []
         with open(path) as handle:
             for line in handle:
                 line = line.rstrip('\n')
                 if line.startswith('### '):
+                    pending = []
                     current = {}          # one block per race: the DM lines of two blocks never meet (same profile/track/seed can come with another human or pack setting)
                     continue
                 m = RACE.match(line)
@@ -63,6 +68,9 @@ def parse(paths):
                     race = Race(m.group(1), m.group(2), m.group(3), m.group(4), m.group(5), m.group(6))
                     current[(race.profile, race.track, race.seed, race.wseed, race.scenario)] = race
                     races[race.key] = race
+                    mine = [x for x in pending if x[:5] == (race.profile, race.track, race.seed, race.wseed, race.scenario)]
+                    race.routes = [(x[5], x[6], x[7]) for x in mine]
+                    pending = [x for x in pending if x not in mine]
                     continue
                 m = DRV.match(line)
                 if m:
@@ -79,6 +87,10 @@ def parse(paths):
                     race = current.get((m.group(1), m.group(2), int(m.group(3)), int(m.group(4)), m.group(5)))
                     if race and m.group(7):
                         race.laps[int(m.group(6))] = [float(x) for x in m.group(7).split(',')]
+                    continue
+                m = ROUTE.match(line)
+                if m:
+                    pending.append((m.group(1), m.group(2), int(m.group(3)), int(m.group(4)), m.group(5), int(m.group(6)), m.group(7), int(m.group(8))))
                     continue
                 m = DIG.match(line)
                 if m:
@@ -325,11 +337,245 @@ def integrity(races):
     return bad
 
 
+# ---------------------------------------------------------------------------------------------------------------------------------------------------------
+# S5-28 (balance for 3 / 5 / 7 laps): read-only views over the same raw lines. `--rounds` prints only these sections.
+SHORT = ['warm_up', 'opening_act', 'headliner']
+
+
+def short_races(races, pack='shipped', scenario='-'):
+    return [r for r in races.values() if r.profile in SHORT and r.pack == pack and r.scenario == scenario and r.human == '-' and r.slot == 'autopilot']
+
+
+def clean_laps(race):
+    """Per lap index the lap times of the drivers that never stopped in this race (a stop lap and the laps on a new set are not the wear of one stint)."""
+    n = LAPS[race.profile]
+    out = [[] for _ in range(n)]
+    for d in race.drivers.values():
+        if d['stops'] == 0 and len(race.laps.get(d['id'], [])) == n:
+            for i, t in enumerate(race.laps[d['id']]):
+                out[i].append(t)
+    return out
+
+
+def ladder_of(races_, profile):
+    per = [[] for _ in range(LAPS[profile])]
+    for r in races_:
+        for i, xs in enumerate(clean_laps(r)):
+            per[i].extend(xs)
+    return per
+
+
+def lap_ladder(races, pack='shipped'):
+    """Median lap time per lap index (non-stoppers), per profile and track, over the seeds present. Lap 1 is the standing start."""
+    lines = ['| Profil | Strecke | Rennen | Fahrer ohne Stopp | ' + ' | '.join(f'Runde {i}' for i in range(1, 8)) + ' | letzte gegen vorletzte (s) |', '|---|---|---|---|' + '---|' * 8]
+    for profile in SHORT:
+        for track in TRACKS:
+            rs = [r for r in short_races(races, pack) if r.profile == profile and r.track == track]
+            if not rs:
+                lines.append(f'| {profile} | `{track}` | 0 | NOT TESTED |' + ' |' * 8)
+                continue
+            per_lap = ladder_of(rs, profile)
+            meds = [median(xs) for xs in per_lap]
+            cells = [f(m) for m in meds] + ['-'] * (7 - len(meds))
+            last = f(meds[-1] - meds[-2], 1, True) if len(meds) > 1 and meds[-1] is not None and meds[-2] is not None else '-'
+            lines.append(f'| {profile} | `{track}` | {len(rs)} | {len(per_lap[0])} | ' + ' | '.join(cells) + f' | {last} |')
+    return lines
+
+
+def wear_table(races):
+    """The condition of the set at the flag (tyre_end, read up to the finish) of the drivers that never stopped, and what share is past the grip breakpoints."""
+    lines = ['| Profil | Fahrer-Rennen | ohne Stopp | Zustand am Ziel (Median) | schlechtester | unter 0,70 (Haftungsverlust beginnt) | unter 0,30 | mit Stopp |', '|---|---|---|---|---|---|---|---|']
+    for profile in SHORT:
+        rs = [r for r in short_races(races) if r.profile == profile]
+        if not rs:
+            lines.append(f'| {profile} | NOT TESTED | | | | | | |')
+            continue
+        drivers = [d for r in rs for d in r.drivers.values()]
+        clean = [d['tyre_end'] for d in drivers if d['stops'] == 0 and d.get('tyre_end') is not None and d['tyre_end'] >= 0]
+        if not clean:
+            lines.append(f'| {profile} | {len(drivers)} | 0 | NOT MEASURED | | | | {sum(1 for d in drivers if d["stops"] > 0)} |')
+            continue
+        lines.append(f'| {profile} | {len(drivers)} | {len(clean)} | {f(median(clean), 3)} | {f(min(clean), 3)} | {sum(1 for c in clean if c < 0.70)} | {sum(1 for c in clean if c < 0.30)} | {sum(1 for d in drivers if d["stops"] > 0)} |')
+    return lines
+
+
+def stop_laps(d):
+    """The laps in which the driver's stops begin: one stop reads as a number (2.0), several as a list text (2,4), none as '-'."""
+    value = d.get('stop_laps', '-')
+    if isinstance(value, float):
+        return [int(value)]
+    return [int(x) for x in str(value).split(',') if x.isdigit()]
+
+
+def stop_cost_table(races):
+    """Per profile and track: how many drivers stop, what the stop lap costs against the lap before it, and what the drivers that stay out lose to their own best lap
+    (sum over the laps 2..N). A stop 'pays' where the second number exceeds the first; nothing here decides for the driver."""
+    lines = ['| Profil | Strecke | Fahrer-Rennen | mit Stopp | Stopp-Runde gegen vorige (s, Median) | Verlust ohne Stopp gegen eigene beste Runde 2..N (s, Median) | davon über dem Stoppaufwand |', '|---|---|---|---|---|---|---|']
+    for profile in SHORT:
+        for track in TRACKS:
+            rs = [r for r in short_races(races) if r.profile == profile and r.track == track]
+            if not rs:
+                lines.append(f'| {profile} | `{track}` | NOT TESTED | | | | |')
+                continue
+            stop_pen, stay_loss, total, stopped = [], [], 0, 0
+            for r in rs:
+                for d in r.drivers.values():
+                    total += 1
+                    times = r.laps.get(d['id'], [])
+                    if d['stops'] > 0:
+                        stopped += 1
+                        for lap in stop_laps(d):
+                            if 2 <= lap <= len(times):
+                                stop_pen.append(times[lap - 1] - times[lap - 2])
+                    elif len(times) > 2:
+                        body = times[1:]
+                        stay_loss.append(sum(t - min(body) for t in body))
+            cost = median(stop_pen)
+            over = f'{sum(1 for x in stay_loss if x > cost)} von {len(stay_loss)}' if cost is not None and stay_loss else '-'
+            lines.append(f'| {profile} | `{track}` | {total} | {stopped} | {f(cost, 1, True)} | {f(median(stay_loss))} | {over} |')
+    return lines
+
+
+def spearman(race):
+    ai = [d for d in race.drivers.values() if d['id'] != 1 and d['best'] > 0]
+    if len(ai) < 4:
+        return None
+    place = {d['id']: i for i, d in enumerate(sorted(ai, key=lambda d: d['pos']))}
+    best = {d['id']: i for i, d in enumerate(sorted(ai, key=lambda d: d['best']))}
+    n = len(ai)
+    return 1 - 6 * sum((place[i] - best[i]) ** 2 for i in place) / (n * (n * n - 1))
+
+
+def finish_table(races, pack='shipped'):
+    """Close and clear finishes: the gap of first to second and of first to last over all races of the profile, and how much of the final order the pace explains
+    (Spearman rank correlation of the finishing place with the rank of the driver's best lap, the AI drivers of that race)."""
+    lines = ['| Profil | Rennen | Abstand 1.-2. Median (s) | unter 0,5 s | unter 1 s | 3 s und mehr | Abstand 1.-12. Median (s) | Rang Platz gegen beste Runde (Spearman, Median) |', '|---|---|---|---|---|---|---|---|']
+    for profile in SHORT:
+        rs = [r for r in short_races(races, pack) if r.profile == profile and len(r.finishers) > 1]
+        if not rs:
+            lines.append(f'| {profile} | NOT TESTED | | | | | | |')
+            continue
+        gaps = [r.finishers[1]['finish'] - r.finishers[0]['finish'] for r in rs]
+        spreads = [r.finishers[-1]['finish'] - r.finishers[0]['finish'] for r in rs]
+        rhos = [x for x in (spearman(r) for r in rs) if x is not None]
+        lines.append(f'| {profile} | {len(rs)} | {f(median(gaps), 2)} | {sum(1 for g in gaps if g < 0.5)} | {sum(1 for g in gaps if g < 1.0)} | {sum(1 for g in gaps if g >= 3.0)} | {f(median(spreads))} | {f(median(rhos), 2)} |')
+    return lines
+
+
+def speed_table(races):
+    """No hidden speed: the peak speed of the AI karts against the human slot (slot 1, same physics, the autopilot stands in for a driver) per profile."""
+    lines = ['| Profil | Rennen | Höchsttempo KI (Median der Rennen, m/s) | Höchsttempo KI (größtes, m/s) | Höchsttempo Slot 1 (Median, m/s) | Slot 1 (größtes, m/s) |', '|---|---|---|---|---|---|']
+    for profile in SHORT:
+        rs = [r for r in short_races(races) if r.profile == profile]
+        if not rs or not any('vmax' in d for r in rs for d in r.drivers.values()):
+            lines.append(f'| {profile} | NOT MEASURED | | | | |')
+            continue
+        ai_peak = [max(d['vmax'] for d in r.drivers.values() if d['id'] != 1) for r in rs]
+        ai_all = [d['vmax'] for r in rs for d in r.drivers.values() if d['id'] != 1]
+        slot = [r.drivers[1]['vmax'] for r in rs if 1 in r.drivers]
+        lines.append(f'| {profile} | {len(rs)} | {f(median(ai_peak), 2)} | {f(max(ai_all), 2)} | {f(median(slot), 2)} | {f(max(slot), 2)} |')
+    return lines
+
+
+def pack_ladder(races):
+    """H-5: the lap ladder of the shipped race against the same race without the pack-pace coupling (measurement only), for the short profiles."""
+    lines = ['| Profil | Strecke | Runde 2 ausgeliefert / ohne (s) | letzte Runde ausgeliefert / ohne (s) | letzte minus vorletzte ausgeliefert / ohne (s) | Routeneinfahrten je Fahrer-Rennen ausgeliefert / ohne |', '|---|---|---|---|---|---|']
+    for profile in SHORT[:2]:
+        for track in TRACKS:
+            a = [r for r in short_races(races, 'shipped') if r.profile == profile and r.track == track]
+            b = [r for r in short_races(races, '0') if r.profile == profile and r.track == track]
+            if not a or not b:
+                lines.append(f'| {profile} | `{track}` | NOT TESTED | | | |')
+                continue
+            la = [median(x) for x in ladder_of(a, profile)]
+            lb = [median(x) for x in ladder_of(b, profile)]
+
+            def enter(rs):
+                ds = [d for r in rs for d in r.drivers.values()]
+                return sum(int(d['enter']) for d in ds) / len(ds)
+            lines.append(f'| {profile} | `{track}` | {f(la[1])} / {f(lb[1])} | {f(la[-1])} / {f(lb[-1])} | {f(la[-1] - la[-2], 1, True)} / {f(lb[-1] - lb[-2], 1, True)} | {enter(a):.2f} / {enter(b):.2f} |')
+    return lines
+
+
+def route_laps(races):
+    """H-5: in which lap of the race the route entries happen (all seeds of the cell), shipped against the measurement without the pack-pace coupling."""
+    lines = ['| Profil | Strecke | Pack-Pace | Rennen | Einfahrten Runde 1 | Runde 2 | Runde 3 | je Fahrer-Rennen |', '|---|---|---|---|---|---|---|---|']
+    found = False
+    for profile in SHORT[:1]:
+        for track in TRACKS:
+            for pack in ('shipped', '0'):
+                rs_all = [r for r in short_races(races, pack) if r.profile == profile and r.track == track]
+                entered = sum(int(d['enter']) for r in rs_all for d in r.drivers.values())
+                if not rs_all or (entered and not any(r.routes for r in rs_all)):
+                    continue                                 # no race, or entries without ROUTE lines (the S5-27 format): the lap of an entry is NOT MEASURED; no entry at all is a measured 0
+                found = True
+                counts = [sum(1 for r in rs_all for x in r.routes if x[2] == lap) for lap in (1, 2, 3)]
+                n = sum(len(r.drivers) for r in rs_all)
+                lines.append(f'| {profile} | `{track}` | {"ausgeliefert" if pack == "shipped" else "0 (Messung)"} | {len(rs_all)} | {counts[0]} | {counts[1]} | {counts[2]} | {sum(counts) / n:.2f} |')
+    return lines if found else ['NOT MEASURED (die Rohdaten enthalten keine ROUTE-Zeilen)']
+
+
+def weather_short(races):
+    lines = ['| Profil | Strecke | Wetter (Wettersaat) | Rennen | Feld Median gegen trocken (s, gleiche Rennsaat) | Satz beim Start nass/Schnee | Fahrer mit Stopp | Stürze (Routen) | alle 12 im Ziel |', '|---|---|---|---|---|---|---|---|---|']
+    for profile in SHORT:
+        for track in TRACKS:
+            wet = [r for r in races.values() if r.profile == profile and r.track == track and r.scenario != '-' and r.pack == 'shipped' and r.human == '-' and r.slot == 'autopilot']
+            if not wet:
+                lines.append(f'| {profile} | `{track}` | NOT TESTED | | | | | | |')
+                continue
+            deltas, start_wet, stops, falls, ok, n = [], 0, 0, 0, 0, 0
+            for r in wet:
+                dry = races.get((track, profile, r.seed, 11, '-', '-', 'shipped', 'autopilot'))
+                if dry:
+                    deltas.append(median([d['finish'] for d in r.finishers]) - median([d['finish'] for d in dry.finishers]))
+                start_wet += sum(1 for d in r.drivers.values() if d['tyre'] in ('wet', 'snow'))
+                n += len(r.drivers)
+                stops += sum(1 for d in r.drivers.values() if d['stops'] > 0)
+                falls += sum(int(d['failed']) for d in r.drivers.values())
+                ok += int(r.fields['finished']) == int(r.fields['drivers'])
+            lines.append(f'| {profile} | `{track}` | {wet[0].scenario} ({wet[0].wseed}) | {len(wet)} | {f(median(deltas), 1, True)} | {start_wet} von {n} | {stops} von {n} | {falls} | {ok} von {len(wet)} |')
+    return lines
+
+
+def rounds_main(races):
+    print(f'## S5-28 Läufe\n\nRennen gelesen: {len(races)}; davon Profile 3/5/7 trocken ausgeliefert: {len(short_races(races))}; ohne Pack-Pace (Messung): {len(short_races(races, "0"))}\n')
+    print('## Rundenleiter (Median je Runde, Fahrer ohne Stopp, s)\n')
+    print('\n'.join(lap_ladder(races)))
+    print('\n## Rundenleiter ohne Pack-Pace-Kopplung (nur Messung, `rubber_band` 0 im Speicher des Prozesses)\n')
+    print('\n'.join(lap_ladder(races, '0')))
+    print('\n## H-5: ausgeliefert gegen ohne Kopplung\n')
+    print('\n'.join(pack_ladder(races)))
+    print('\n## H-5: Routeneinfahrten je Runde (Warm-Up)\n')
+    print('\n'.join(route_laps(races)))
+    print('\n## Reifenzustand am Ziel (Fahrer ohne Stopp)\n')
+    print('\n'.join(wear_table(races)))
+    print('\n## Stoppaufwand gegen Bleiben (trockene Läufe)\n')
+    print('\n'.join(stop_cost_table(races)))
+    print('\n## Zieleinläufe\n')
+    print('\n'.join(finish_table(races)))
+    print('\n## Zieleinläufe ohne Pack-Pace-Kopplung (nur Messung)\n')
+    print('\n'.join(finish_table(races, '0')))
+    print('\n## Höchsttempo KI gegen Menschen-Slot\n')
+    print('\n'.join(speed_table(races)))
+    print('\n## Wetter (Regen/Schnee) in den kurzen Profilen\n')
+    print('\n'.join(weather_short(races)))
+    bad = integrity(races)
+    print(f'\n## Integrität\n\nVerletzungen: {len(bad)}')
+    for key, why in bad:
+        print(f'- {key}: {why}')
+    return 0
+
+
 def main(argv):
     if not argv:
         print(__doc__)
         return 2
+    rounds = argv[0] == '--rounds'
+    if rounds:
+        argv = argv[1:]
     races = parse(argv)
+    if rounds:
+        return rounds_main(races)
     rows = cell_rows(races)
     print(f'## Läufe\n\nRennen gelesen: {len(races)}; Matrixrennen (trocken, Standard-Mensch): {len(base_races(races))}; Varianten: {sum(1 for r in races.values() if r.pack == 'shipped' and r.slot == 'autopilot') - len(base_races(races))}; ohne Pack-Pace (Messung): {sum(1 for r in races.values() if r.pack != 'shipped')}; Slot 1 als KI (Messung): {sum(1 for r in races.values() if r.slot == 'ai')}\n')
     print('## Matrix 5 Strecken x 5 Profile\n')

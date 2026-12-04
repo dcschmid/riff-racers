@@ -662,3 +662,20 @@ Start-Commit `1d24da1f`, Branch `0.2.0-alpha.1`. **Kein Spieleingriff.** Lua 5.5
 | T-322 | UNIT `tests/test_difficulty_matrix_report.py` (Zellenzahlen, NOT TESTED für nicht gelaufene Zellen, Varianten außerhalb der Matrix, getrennte Blöcke gleichen Namens, Slot-Vergleichstabelle, Integritätsmeldung) | 6 Tests OK |
 | T-323 | Gates nach der Änderung (nur Werkzeug, `tests/weather_field.lua`): `./tools/validate --quick`, `weather_dry_identity`, `weather_ai`, `drift_feel`, `sha256sum -c protected-paths.sha256`, `game.project`-Hash | quick rc 0 (310 s, 1 422 Python-Tests); 204 / 229 / 511 Assertions PASS; Hashes ohne Abweichung; `game.project` e2e0641a… unverändert |
 
+## 39. S5-28: verwendete Test-IDs (Balance für 3 / 5 / 7 Runden)
+
+Start-Commit `4791f92a`, Branch `0.2.0-alpha.1`. **Kein Spieleingriff.** Lua 5.5, analytischer Boden des Lap-Harness, echte Laufzeit und KI, zwölf Fahrer, Eingabe Autopilot, Reifen: Wahl der Fahrer, keine Engine. Rohdaten `baseline/S5-28-rounds-raw.txt` (95 Blöcke), Auswertung `baseline/S5-28-rounds-report.txt` (`difficulty_matrix_report.py --rounds`), Ursache H-5 `baseline/S5-28-h5-plan-reasons.txt`. Matrix-IDs wie in S5-27: DM-01..03, 06..08, 11..13, 16..18, 21..23 (Warm-Up, Opening Act, Headliner je Strecke).
+
+| ID | Messung | Ergebnis |
+|---|---|---|
+| T-325 | Wiederholung der 15 Matrixzellen × Saaten 731/741/751 (45 Rennen) mit den drei neuen lesenden Feldern (`tyre_end`, `set_end`, `vmax`) | 45 von 45 mit **gleichem `DIGEST` wie in S5-27**, 12 von 12 im Ziel, Integrität 0 Verletzungen |
+| T-326 | H-5 / O-116: Routeneinfahrten je Runde (`ROUTE`-Zeilen) Razorline Riot Warm-Up, 3 Saaten, ausgeliefert und `pack0` (6 Rennen, gleiche Fingerabdrücke wie im ersten Lauf) | ausgeliefert 3 / 5 / 21 Einfahrten in Runde 1 / 2 / 3 (0,81 je Fahrer-Rennen), ohne Pack-Pace 0 / 0 / 0; Rundenleiter 86,7 / 81,9 / 76,5 s gegen 87,6 / 83,5 / 81,5 s |
+| T-327 | H-5 Ursache: Planwechsel der Catwalk-Cut-Entscheidung (Hülle um `special.think`, nur Messung, Saat 731) | Abbruch „lost required jump speed“ bei 17,2 bis 18,2 m/s (Mindesttempo 18,2): ohne Pack-Pace 20 (Runde 3: 10), ausgeliefert 12 (Runde 3: 1) |
+| T-328 | Reifenzustand am Ziel, Fahrer ohne Stopp, 3 Profile × 5 Strecken × 3 Saaten (540 Fahrer-Rennen) | Warm-Up Median 0,685 (schlechtester 0,444, keiner unter 0,30), Opening Act 0,437 (0,156; 16 unter 0,30), Headliner 0,218 (0,000; 108 von 143 unter 0,30) |
+| T-329 | Stoppaufwand gegen Bleiben (Stopprunde gegen die vorige, Verlust ohne Stopp gegen eigene beste Runde) | Stopps 0 / 3 / 37 von 180; Verlust ohne Stopp 1,5–5,2 / 7,0–16,0 / 21,2–41,5 s (Warm-Up / Opening Act / Headliner); Stopprunde +13,6 (Opening Act Cathedral) und +14,8 / +16,2 / +10,1 s (Headliner) |
+| T-330 | Zieleinläufe und Rang Platz gegen beste Runde (Spearman), ausgeliefert und `pack0` | Abstand 1.–2. 0,59 / 1,06 / 1,79 s; Spearman 0,07 / 0,37 / 0,23; ohne Pack-Pace 2,60 / 2,36 s und 0,76 / 0,75 (Warm-Up / Opening Act; Headliner NOT TESTED) |
+| T-331 | Höchsttempo KI gegen Menschen-Slot (`vmax`), 45 Rennen | KI und Slot 1 beide bis 35,93 m/s in allen Profilen; Median der KI-Spitze 35,77 / 35,80 / 35,80, des Slots 35,43 / 35,61 / 35,67 m/s |
+| T-332 | Wetter in den kurzen Profilen (Regen 21 / Schnee 41): Warm-Up und Opening Act Saat 731 (10 Rennen), Headliner Saaten 741/751 (10 Rennen) | 20 von 20 beendet; Feld gegen trocken Warm-Up +5,3 bis +12,2 s, Opening Act +14,5 bis +26,9 s, Headliner +18,0 bis +31,0 s; Stopps im Wetter 0 / 0 / 2–16 von 24 |
+| T-333 | UNIT `tests/test_difficulty_matrix_report.py` (nun 10 Tests: Rundenleiter, Reifenzustand, Stoppaufwand, Zieleinläufe und Spearman, Höchsttempo, `pack0`-Vergleich, `--rounds` läuft, `ROUTE`-Zeilen je Runde) | 10 Tests OK |
+| T-334 | Gates (nur Werkzeug geändert): `./tools/validate --quick`; `race_length` 330, `pit_individual` 141, `tyre_model` 1473, `competitive_ai` 160, `ai_calibration` 391, `rivalry` 162; `sha256sum -c protected-paths.sha256`; `game.project`-Hash | quick rc 0 (284 s, 1 427 Python-Tests, kein Release-Gate); alle Lua-Gates PASS; Hashes ohne Abweichung; `game.project` `e2e0641a…` unverändert |
+
