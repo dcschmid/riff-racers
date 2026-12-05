@@ -1,0 +1,491 @@
+{
+  "hardware": "hardware",
+  "pressure": 0,
+  "auto_changes": 0,
+  "race_elapsed_end": 92.000004798174,
+  "race_elapsed_start": 32.00000166893,
+  "debug": true,
+  "sample_scope": "racing",
+  "mode": "solo",
+  "worst": [
+    {
+      "race_t": 83.633337695152,
+      "ms": 36.738157272339
+    },
+    {
+      "race_t": 78.933337450027,
+      "ms": 35.76397895813
+    },
+    {
+      "race_t": 75.016670579091,
+      "ms": 35.285949707031
+    },
+    {
+      "race_t": 54.750002855435,
+      "ms": 34.703016281128
+    },
+    {
+      "race_t": 49.266669236124,
+      "ms": 33.827066421509
+    },
+    {
+      "race_t": 49.300002571195,
+      "ms": 32.52911567688
+    },
+    {
+      "race_t": 54.85000286065,
+      "ms": 32.428979873657
+    },
+    {
+      "race_t": 77.483337374404,
+      "ms": 32.368183135986
+    }
+  ],
+  "over_33_ms": 5,
+  "frames": 4969,
+  "over_20_ms": 183,
+  "p999_ms": 33.827066421509,
+  "max_ms": 36.738157272339,
+  "p99_ms": 24.308919906616,
+  "median_ms": 12.192964553833,
+  "height": 800,
+  "width": 1280,
+  "racers": 12,
+  "fps": 82.800557854523,
+  "seconds": 60.011672973633,
+  "p95_ms": 19.078016281128,
+  "tier": "HIGH",
+  "backend": "vulkan",
+  "render_scale": 1,
+  "warmup_seconds": 30,
+  "engine": "1.14.1",
+  "views": 1,
+  "quality": "HIGH",
+  "static": false,
+  "render_height": 800,
+  "render_width": 1280,
+  "racing_valid": true,
+  "over_25_ms": 40,
+  "selected_device_log": [
+    "INFO:GRAPHICS: Vulkan device selected: AMD Radeon 890M Graphics (RADV STRIX1)",
+    "INFO:GRAPHICS: Device: Vulkan 1.4.354  AMD Radeon 890M Graphics (RADV STRIX1)",
+    "INFO:GRAPHICS: Device ID: 0x150e  Type: integrated_gpu"
+  ],
+  "label": "VFX-01_before_r3",
+  "requested_backend": "vulkan",
+  "requested_resolution": "1280x800",
+  "vsync": false,
+  "software_diagnostic": false,
+  "config": [
+    "racing.track=iron_chorus",
+    "racing.benchmark_seconds=90",
+    "racing.benchmark_warmup=30",
+    "racing.benchmark_racing=1",
+    "racing.race_seed=731",
+    "racing.difficulty=headliner"
+  ],
+  "runner_exit": 0,
+  "track": "iron_chorus",
+  "requested_warmup_s": 30,
+  "requested_measure_s": 60,
+  "engine_path": "/home/danielschmid/dev/github/riff-racers/build/engines/debug/combined/x86_64-linux/dmengine",
+  "project_root": "/home/danielschmid/dev/github/riff-racers/build/s535/before",
+  "display": ":90",
+  "wall_seconds": 97.9,
+  "runner_stdout_tail": [
+    "{\"hardware\": \"hardware\", \"pressure\": 0, \"auto_changes\": 0, \"race_elapsed_end\": 92.000004798174, \"race_elapsed_start\": 32.00000166893, \"debug\": true, \"sample_scope\": \"racing\", \"mode\": \"solo\", \"worst\": [{\"race_t\": 83.633337695152, \"ms\": 36.738157272339}, {\"race_t\": 78.933337450027, \"ms\": 35.76397895813}, {\"race_t\": 75.016670579091, \"ms\": 35.285949707031}, {\"race_t\": 54.750002855435, \"ms\": 34.703016281128}, {\"race_t\": 49.266669236124, \"ms\": 33.827066421509}, {\"race_t\": 49.300002571195, \"ms\": 32.52911567688}, {\"race_t\": 54.85000286065, \"ms\": 32.428979873657}, {\"race_t\": 77.483337374404, \"ms\": 32.368183135986}], \"over_33_ms\": 5, \"frames\": 4969, \"over_20_ms\": 183, \"p999_ms\": 33.827066421509, \"max_ms\": 36.738157272339, \"p99_ms\": 24.308919906616, \"median_ms\": 12.192964553833, \"height\": 800, \"width\": 1280, \"racers\": 12, \"fps\": 82.800557854523, \"seconds\": 60.011672973633, \"p95_ms\": 19.078016281128, \"tier\": \"HIGH\", \"backend\": \"vulkan\", \"render_scale\": 1, \"warmup_seconds\": 30, \"engine\": \"1.14.1\", \"views\": 1, \"quality\": \"HIGH\", \"static\": false, \"render_height\": 800, \"render_width\": 1280, \"racing_valid\": true, \"over_25_ms\": 40, \"selected_device_log\": [\"INFO:GRAPHICS: Vulkan device selected: AMD Radeon 890M Graphics (RADV STRIX1)\", \"INFO:GRAPHICS: Device: Vulkan 1.4.354  AMD Radeon 890M Graphics (RADV STRIX1)\", \"INFO:GRAPHICS: Device ID: 0x150e  Type: integrated_gpu\"], \"label\": \"VFX-01_before_r3\", \"requested_backend\": \"vulkan\", \"requested_resolution\": \"1280x800\", \"vsync\": false, \"software_diagnostic\": false, \"config\": [\"racing.track=iron_chorus\", \"racing.benchmark_seconds=90\", \"racing.benchmark_warmup=30\", \"racing.benchmark_racing=1\", \"racing.race_seed=731\", \"racing.difficulty=headliner\"]}"
+  ],
+  "host": {
+    "samples": 118,
+    "proc_cpu_pct": 101.95,
+    "system_cpu_pct": 7.65,
+    "other_cpu_pct": 3.35,
+    "loadavg1_end": 2.53,
+    "foreign_engines_max": 0,
+    "rss_kb_mean": 409269.39,
+    "rss_kb_max": 417020,
+    "pss_kb_mean": 376205.949,
+    "pss_kb_max": 383929,
+    "pss_anon_kb_mean": 293938.441,
+    "pss_anon_kb_max": 301048,
+    "pss_file_kb_mean": 81227.644,
+    "pss_file_kb_max": 81841,
+    "drm_vram_kib_mean": 184456,
+    "drm_vram_kib_max": 184456,
+    "drm_gtt_kib_mean": 258841.949,
+    "drm_gtt_kib_max": 259780,
+    "drm_cpu_kib_mean": 0,
+    "drm_cpu_kib_max": 0,
+    "drm_total_vram_kib_mean": 184456,
+    "drm_total_vram_kib_max": 184456,
+    "drm_total_gtt_kib_mean": 258841.949,
+    "drm_total_gtt_kib_max": 259780,
+    "gpu_busy_sys_pct_mean": 37.008,
+    "gpu_busy_sys_pct_max": 49,
+    "cpu_mhz_mean": 1276.969,
+    "cpu_mhz_max": 1604.274,
+    "cpu_temp_c_mean": 56.783,
+    "cpu_temp_c_max": 58.875,
+    "gpu_temp_c_mean": 53.466,
+    "gpu_temp_c_max": 57.0,
+    "gpu_power_w_mean": 22.656,
+    "gpu_power_w_max": 26.966,
+    "vm_hwm_kb": 417020,
+    "rss_slope_kb_per_min": -764.9,
+    "top_threads_cpu_pct": {
+      "Main": 96.4,
+      "sound": 4.0,
+      "Remotery": 1.0
+    },
+    "sample_interval_s": 0.5,
+    "gpu_engine_gfx_busy_pct": 29.75,
+    "gpu_busy_source": "amdgpu fdinfo drm-engine-gfx of the engine process, first/last sample row of the window that carries it (117 rows, 59.4 s)"
+  },
+  "valid": true,
+  "per_second": [
+    {
+      "t": 32,
+      "median": 10.99,
+      "max": 20.19
+    },
+    {
+      "t": 33,
+      "median": 6.43,
+      "max": 18.98
+    },
+    {
+      "t": 34,
+      "median": 10.03,
+      "max": 25.66
+    },
+    {
+      "t": 35,
+      "median": 11.29,
+      "max": 22.44
+    },
+    {
+      "t": 36,
+      "median": 11.15,
+      "max": 21.75
+    },
+    {
+      "t": 37,
+      "median": 10.61,
+      "max": 19.72
+    },
+    {
+      "t": 38,
+      "median": 9.9,
+      "max": 19.76
+    },
+    {
+      "t": 39,
+      "median": 9.22,
+      "max": 22.51
+    },
+    {
+      "t": 40,
+      "median": 10.99,
+      "max": 18.86
+    },
+    {
+      "t": 41,
+      "median": 11.76,
+      "max": 28.16
+    },
+    {
+      "t": 42,
+      "median": 12.37,
+      "max": 23.23
+    },
+    {
+      "t": 43,
+      "median": 13.38,
+      "max": 21.57
+    },
+    {
+      "t": 44,
+      "median": 13.02,
+      "max": 22.15
+    },
+    {
+      "t": 45,
+      "median": 16.18,
+      "max": 30.39
+    },
+    {
+      "t": 46,
+      "median": 13.27,
+      "max": 24.19
+    },
+    {
+      "t": 47,
+      "median": 12.97,
+      "max": 25.55
+    },
+    {
+      "t": 48,
+      "median": 13.4,
+      "max": 24.38
+    },
+    {
+      "t": 49,
+      "median": 15.73,
+      "max": 33.83
+    },
+    {
+      "t": 50,
+      "median": 15.66,
+      "max": 26.73
+    },
+    {
+      "t": 51,
+      "median": 14.87,
+      "max": 30.31
+    },
+    {
+      "t": 52,
+      "median": 11.92,
+      "max": 20.39
+    },
+    {
+      "t": 53,
+      "median": 14.08,
+      "max": 25.44
+    },
+    {
+      "t": 54,
+      "median": 13.28,
+      "max": 34.7
+    },
+    {
+      "t": 55,
+      "median": 12.99,
+      "max": 18.08
+    },
+    {
+      "t": 56,
+      "median": 13.79,
+      "max": 24.72
+    },
+    {
+      "t": 57,
+      "median": 13.91,
+      "max": 24.83
+    },
+    {
+      "t": 58,
+      "median": 14.4,
+      "max": 26.68
+    },
+    {
+      "t": 59,
+      "median": 12.11,
+      "max": 19.33
+    },
+    {
+      "t": 60,
+      "median": 11.28,
+      "max": 20.49
+    },
+    {
+      "t": 61,
+      "median": 11.18,
+      "max": 29.08
+    },
+    {
+      "t": 62,
+      "median": 13.19,
+      "max": 21.08
+    },
+    {
+      "t": 63,
+      "median": 15.11,
+      "max": 27.75
+    },
+    {
+      "t": 64,
+      "median": 11.95,
+      "max": 22.27
+    },
+    {
+      "t": 65,
+      "median": 11.37,
+      "max": 27.26
+    },
+    {
+      "t": 66,
+      "median": 11.3,
+      "max": 21.4
+    },
+    {
+      "t": 67,
+      "median": 11.73,
+      "max": 28.59
+    },
+    {
+      "t": 68,
+      "median": 10.67,
+      "max": 22.76
+    },
+    {
+      "t": 69,
+      "median": 10.8,
+      "max": 16.83
+    },
+    {
+      "t": 70,
+      "median": 11.75,
+      "max": 22.79
+    },
+    {
+      "t": 71,
+      "median": 11.87,
+      "max": 22.2
+    },
+    {
+      "t": 72,
+      "median": 13.04,
+      "max": 31.65
+    },
+    {
+      "t": 73,
+      "median": 12.86,
+      "max": 19.94
+    },
+    {
+      "t": 74,
+      "median": 15.67,
+      "max": 27.89
+    },
+    {
+      "t": 75,
+      "median": 15.43,
+      "max": 35.29
+    },
+    {
+      "t": 76,
+      "median": 15.19,
+      "max": 22.61
+    },
+    {
+      "t": 77,
+      "median": 15.66,
+      "max": 32.37
+    },
+    {
+      "t": 78,
+      "median": 15.29,
+      "max": 35.76
+    },
+    {
+      "t": 79,
+      "median": 15.28,
+      "max": 29.78
+    },
+    {
+      "t": 80,
+      "median": 14.34,
+      "max": 24.84
+    },
+    {
+      "t": 81,
+      "median": 15.11,
+      "max": 26.67
+    },
+    {
+      "t": 82,
+      "median": 10.96,
+      "max": 21.57
+    },
+    {
+      "t": 83,
+      "median": 11.34,
+      "max": 36.74
+    },
+    {
+      "t": 84,
+      "median": 11.37,
+      "max": 19.87
+    },
+    {
+      "t": 85,
+      "median": 11.45,
+      "max": 28.22
+    },
+    {
+      "t": 86,
+      "median": 11.74,
+      "max": 23.9
+    },
+    {
+      "t": 87,
+      "median": 13.79,
+      "max": 21.59
+    },
+    {
+      "t": 88,
+      "median": 9.77,
+      "max": 19.89
+    },
+    {
+      "t": 89,
+      "median": 10.62,
+      "max": 28.56
+    },
+    {
+      "t": 90,
+      "median": 10.42,
+      "max": 20.44
+    },
+    {
+      "t": 91,
+      "median": 11.04,
+      "max": 21.82
+    },
+    {
+      "t": 92,
+      "median": 13.42,
+      "max": 13.42
+    }
+  ],
+  "nvidia_probes": [
+    {
+      "t": 53.0,
+      "nvidia_pci": "0000:c1:00.0",
+      "runtime_status": "active",
+      "runtime_active_time": "14959268",
+      "runtime_suspended_time": "0",
+      "engine_holds_nvidia_files": []
+    },
+    {
+      "t": 83.0,
+      "nvidia_pci": "0000:c1:00.0",
+      "runtime_status": "active",
+      "runtime_active_time": "14989288",
+      "runtime_suspended_time": "0",
+      "engine_holds_nvidia_files": []
+    }
+  ],
+  "loader": "VK_DRIVER_FILES=/usr/share/vulkan/icd.d/radeon_icd.x86_64.json",
+  "scenario_id": "BL-P01",
+  "scenario_title": "Iron Chorus dry (reference scene)",
+  "rep": 3,
+  "attempt": 1,
+  "gate": {
+    "waited_s": 6,
+    "quiet": true,
+    "busy_pct": 2.0
+  },
+  "gpu_proof": {
+    "vulkan": true,
+    "radeon_890m": true,
+    "hardware": true,
+    "amdgpu_fdinfo": true,
+    "size_ok": true,
+    "nvidia_not_used_by_engine": true
+  },
+  "screen_after": true,
+  "contaminated": false,
+  "accepted": true
+}

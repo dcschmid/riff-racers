@@ -1,0 +1,8 @@
+{"label": "VFX-01_before_r1", "attempt": 1, "valid": true, "accepted": true, "fps": 73.143117244405, "other_cpu": 5.21, "gpu_proof": true, "seconds": 98}
+{"label": "VFX-01_after_r1", "attempt": 1, "valid": true, "accepted": true, "fps": 78.741272538188, "other_cpu": 3.96, "gpu_proof": true, "seconds": 98}
+{"label": "VFX-01_after_r2", "attempt": 1, "valid": true, "accepted": true, "fps": 72.062081074054, "other_cpu": 5.33, "gpu_proof": true, "seconds": 98}
+{"label": "VFX-01_before_r2", "attempt": 1, "valid": true, "accepted": true, "fps": 82.763445690524, "other_cpu": 3.12, "gpu_proof": true, "seconds": 98}
+{"label": "VFX-01_before_r3", "attempt": 1, "valid": true, "accepted": true, "fps": 82.800557854523, "other_cpu": 3.35, "gpu_proof": true, "seconds": 98}
+{"label": "VFX-01_after_r3", "attempt": 1, "valid": true, "accepted": true, "fps": 75.403729836497, "other_cpu": 5.58, "gpu_proof": true, "seconds": 98}
+{"label": "VFX-01_after_r4", "attempt": 1, "valid": true, "accepted": true, "fps": 88.315208140809, "other_cpu": 1.72, "gpu_proof": true, "seconds": 98}
+{"label": "VFX-01_before_r4", "attempt": 1, "valid": true, "accepted": true, "fps": 77.094318678526, "other_cpu": 2.75, "gpu_proof": true, "seconds": 98}

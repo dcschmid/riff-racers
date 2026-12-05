@@ -811,3 +811,19 @@ Rohdaten `baseline/S5-33-rewind-raw.txt.gz` (50 Rennen, `RW`-Zeilen), Auswertung
 | T-404 | O-139: Hinweis `BRAKE TO STOP` in den letzten 45 m zur Box (HUD-Modell, `bay_distance` im Readout) | `tests/hud_tactics.lua` 167 Prüfungen, `tests/pitstop.lua` 176 Prüfungen PASS; Bilder 1280 × 720 und 1280 × 800 aus der Engine |
 | T-405 | Farbsimulation der 42 Bilder (Deuteranopie, Protanopie, Tritanopie, Graustufen) | 42 Blätter, HUD-Texte in allen Fassungen lesbar, Rampen erkennbar (schwächster Fall O-142) |
 | T-406 | REDUCED MOTION im Rennen (`racing.menu_reduced=1`, Iron Chorus, `CAPCOMFORT`) | Partikelanteil 1,0 gegen 0,5; Quellen 18 bis 20 gegen 8 bis 9; 2 Rennbilder der Rampe |
+
+
+## 46. S5-35: Leistung auf der Radeon 890M, Nachher gegen Vorher (T-407..T-414)
+
+Belege und Zahlen: `09-performance.md` §9, Rohdaten `baseline/perf-s535/`. Messwerte stammen aus echten Engine-Läufen (Debug-Engine Defold 1.14.1, Radeon 890M); keine Zeile gilt für eine andere GPU.
+
+| ID | Messung | Ergebnis |
+|---|---|---|
+| T-407 | Iron Chorus, 12 Fahrer, trocken, drei Läufe je Auflösung, wie S5-04 (`perf_baseline.py`) | 800: 76,7 fps (74,2 bis 78,1), Median 13,0 ms, P95 20,8, P99 26,3; 720: 73,0 fps (69,2 bis 75,9), Median 13,6 ms, P95 22,0, P99 28,6; innerhalb 10 % der Baseline |
+| T-408 | Iron Chorus Starkregen (Wetter-Seed 483927), vier Läufe je Auflösung | 800: 57,9 fps (54,5 bis 60,8); 720: 59,9 fps (58,6 bis 61,6); die drei ungestörten Läufe 60,8 bis 61,6 fps; S5-04 Reihe 5: 59,4 / 61,9 |
+| T-409 | Verschränkter A/B `cccd5911` gegen `148ca0a5`, Seed 731, `headliner`: VFX-01 (7 Paare), VFX-06 (3), VFX-10 (3) | Median der Bildzeit +9,7 % (−7,7 bis +13,6 %, 4 von 7 langsamer) / +0,1 % / −3,2 %; P99 +5,9 / −0,9 / +1,6 % |
+| T-410 | Engine-Profiler bei Rennsekunde 41, 85, 160, vier Läufe je Arm | Step 12,01 → 10,83 ms, Skripte 5,85 → 4,62 ms; kein gewachsenes Skript außer `bootstrap.script update` (+0,06 ms) |
+| T-411 | Langes Rennen: Legendary Set, 11 Runden, 12 Fahrer, Fenster Rennsekunde 32 bis 853, drei Läufe | 800 Seed 731: 76,5 fps, P99 28,7 ms; 720 Seed 731: 74,6 fps, P99 29,3 ms; 800 zufälliger Seed bei 14,4 % Fremdlast: 67,6 fps |
+| T-412 | Speicher im langen Rennen (fünf Abschnitte) | RSS 452 → 471 MiB (+19 MiB in 14 min, die Hälfte in den ersten zwei Minuten), HWM 474 bis 476; VRAM 179 / 173 MiB und GTT 251 bis 254 MiB flach |
+| T-413 | Pitstop-Welle, zehn Profilerbilder je Lauf, zwei Läufe je Arm (`pit_wave_profile.py`) | Bilder mit Boxenaktivität nicht teurer (Nachher 11,4 gegen 13,7 ms Step, Vorher 13,5 gegen 14,4); Nachher beginnt die Welle um Sekunde 300 statt vor 170; Höchstwert je Sekunde in der ersten Welle +5 bis 10 % gegen ruhige Abschnitte |
+| T-414 | Debug-Telemetrie an/aus | `NOT TESTED` |

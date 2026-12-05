@@ -369,3 +369,18 @@ python3 tools/validation/run_lua.py tests/pit_input.lua
 RIFF_TRACK=<strecke> python3 tools/validation/pit_pad_stop_probe.py build/engines/debug/combined/x86_64-linux/dmengine [szenario ...] --timeout 300     # unter xvfb-run -a, einzeln, nie parallel zu anderen Engine-Läufen
 PAD_SIZE=1280x720 PAD_SHOT=PIT_APPROACH+1.0 PAD_HUD=1 xvfb-run -a -s "-screen 0 1280x720x24" python3 tools/validation/pit_pad_stop_probe.py <engine> stop --timeout 300
 ```
+
+
+## 19. S5-35: Leistungsszenarien auf der Radeon 890M (Belege `09-performance.md` §9)
+
+| ID | Szenario |
+|---|---|
+| RC-F1 | Gleiche Szene wie S5-04: `python3 "$PWD/tools/validation/perf_baseline.py" <Ordner> --rain` (trocken und Starkregen, 1280×800 und 1280×720, Iron Chorus, 12 Fahrer, drei Läufe, Zustand vor und nach jedem Lauf); Vergleichsregel: unter etwa 10 % nicht belegbar (09 §7) |
+| RC-F2 | Verschränkter A/B: `tools/vfx_baseline.py ab … --before-root <git-archive-Baum> --only BL-P01,BL-P06,BL-P10 --radeon-only`, danach `compare`, `seconds` und `pool`; Auswertung nach Median, gepaart, P99 und Flag W/C |
+| RC-F3 | Engine-Profiler vorher/nachher bei festen Rennsekunden: `tools/vfx_perf_isolate.py run … --arms before,after --at 41,85,160,240` und `report` |
+| RC-F4 | Langes Rennen: `benchmarks/defold-1.14.1/run-benchmark.py … --measure 840 --config racing.difficulty=legendary_set --config racing.race_seed=731`, beide Auflösungen |
+| RC-F5 | Pitstop-Welle: `tools/validation/pit_wave_profile.py <Ordner> --before-root <Baum> --reps 2` |
+| RC-F6 | Vor jedem Lauf und jeder Wiederholung: Bildschirm entsperrt (`kscreenlocker_greet`, `dpms`), Läufe unter `systemd-inhibit --what=idle:sleep`, nie zwei Engines gleichzeitig, Fremdlast notieren; Läufe bei gesperrtem Bildschirm sind ungültig |
+| RC-F7 | Im Lauf dieses Pakets keine Spiel-, `game.project`- oder KI-Änderung: `git diff 148ca0a5 -- game game.project assets` leer, `protected-paths.sha256` unverändert |
+
+Es gibt keinen Lua-Test dieses Pakets: es wurde keine Spiellogik verändert.

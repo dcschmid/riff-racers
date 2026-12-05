@@ -48,7 +48,8 @@ def power_state():
     cpu = '/sys/devices/system/cpu/cpu0/cpufreq/'
     return {'governor': read(cpu + 'scaling_governor'), 'epp': read(cpu + 'energy_performance_preference'), 'scaling_max_khz': read(cpu + 'scaling_max_freq'),
             'cpuinfo_max_khz': read(cpu + 'cpuinfo_max_freq'), 'platform_profile': read('/sys/firmware/acpi/platform_profile'), 'amd_pstate': read('/sys/devices/system/cpu/amd_pstate/status'),
-            'boost': read('/sys/devices/system/cpu/cpufreq/boost'), 'ac_online': read('/sys/class/power_supply/ACAD/online')}
+            'boost': read('/sys/devices/system/cpu/cpufreq/boost'), 'ac_online': read('/sys/class/power_supply/ACAD/online'),
+            'kernel': read('/proc/sys/kernel/osrelease'), 'mesa_vulkan': subprocess.run(['rpm', '-q', '--qf', '%{VERSION}-%{RELEASE}', 'mesa-vulkan-drivers.x86_64'], capture_output=True, text=True).stdout.strip() or None}     # (S5-35) kernel and Mesa: S5-04 did not record them and both changed since
 
 
 def screen_ok():

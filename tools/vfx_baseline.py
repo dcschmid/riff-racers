@@ -608,6 +608,7 @@ def nested_display():
         time.sleep(.1)
     if xway.poll() is not None:
         raise Blocked('nested Xwayland did not start')
+    time.sleep(2.0)          # (S5-35) the socket file exists before the server accepts: an engine started at once could not open the display
     return display, xway
 
 
