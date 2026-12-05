@@ -314,3 +314,21 @@ python3 -m unittest tests.test_variation_report
 ```
 
 Hinweis: Rohdateien mit `variation-events` im Namen liest der Bericht als `VE`-Zeilen, alle anderen als `DM`-Zeilen.
+
+## 16. S5-32: Ergebnisintegrität (Foto-Finish)
+
+| Test | Was er festhält |
+|---|---|
+| RL-F7 | `tests/finish_integrity.lua` (43 Prüfungen, Modul 154 in `./tools/validate`): echter Rennmanager mit exakten Sub-Tick-Zielzeiten: Reihenfolge und Zeiten, strikte Grenzen 0,05 / 0,4 s im Detektor und auf der Ergebnisseite, gleicher Tick, exakt gleiche Zeit (niedrigere ID), Mensch im Foto-Finish, zweiter Gate-Durchgang ohne Wirkung, zwölf Fahrer mit Kontakt und Neustart nahe der Linie, frische Sitzung, `restart` und `retry` im Quelltext |
+| RL-F8 | `tests/test_finish_integrity_report.py` (7 Fälle): die Auswertung findet fehlende, falsche und überzählige Aufrufe, falsche Plätze, eine zu zeigende Ergebnisseite ohne Aufruf, Fingerabdruck-Widersprüche und ordnet Clips (eigener, aufgegangen, nicht aufgenommen) richtig zu |
+| RL-F9 | Ganze Rennen: `finish_integrity_probe.lua` + `finish_integrity_report.py` über `baseline/S5-32-finish-raw.txt`: Abschnitt „Widersprüche“ muss `keine` sagen; Fingerabdrücke zweier Läufe gleich |
+
+Befehle:
+
+```text
+python3 tools/validation/run_lua.py tests/finish_integrity.lua
+python3 -m unittest tests.test_finish_integrity_report
+python3 tools/validation/run_lua.py tools/validation/finish_integrity_probe.lua race warm_up iron_chorus 901 11 - slotai     # ein ganzes Rennen
+python3 tools/validation/finish_integrity_report.py docs/engineering/gameplay-sprint-5/baseline/S5-32-finish-raw.txt
+```
+

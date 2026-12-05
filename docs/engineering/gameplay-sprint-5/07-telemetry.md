@@ -738,3 +738,21 @@ Rohdaten `baseline/S5-31-variation-raw.txt` (79 Rennen, `DM`-Zeilen), `baseline/
 | T-371 | Rivalitäten und zwölf Fahrer | 31 von 35 Rennen mit Rivalitätsereignissen (88 aufwärts, 0 abwärts, 1 gelöst im Median), 396 von 396 Rennen mit zwölf im Ziel, jeder Fahrer mit Podien in jedem trockenen Profil |
 | T-373 | O-129 nachgemessen: 90 zusätzliche Rennen (262 gleich gefahrene), Test je Fahrer (Bonferroni 0,05 / 12) | 0 von 48 auffällig; Startplatz gegen Platz +0,05 bis +0,18 (Zufallsstreuung ±0,03 bis ±0,05), vordere vier Plätze gegen hintere vier 0,4 bis 1,6 Plätze im Mittel |
 | T-372 | Gates: `fairness_audit` 205 Prüfungen PASS (neu: kein `math.random`/Uhrzeit in Rennmodulen), `tests.test_variation_report` 9 OK, `./tools/validate --quick` PASS (268 s, die langsamen Module wie `fairness_audit` einzeln gefahren), `protected-paths.sha256` ohne Abweichung, `git diff ce33d12a -- game game.project` leer | PASS |
+
+## 43. S5-32: Foto-Finish und Ergebnisintegrität (T-374..T-383)
+
+Rohdaten `baseline/S5-32-finish-raw.txt` (85 Rennen, `FI`-Zeilen), Auswertung `baseline/S5-32-finish-report.txt`; Werkzeug `tools/validation/finish_integrity_probe.lua` und `finish_integrity_report.py`. **Keine Engine, kein Mensch, kein Pad.** Details und Befunde: `06-race-variation.md` §15, §16.
+
+| ID | Messung | Ergebnis |
+|---|---|---|
+| T-374 | Zeitauflösung der Zielzeiten (1 020 Fahrer-Zeiten) | 0 auf dem 1/60-s-Raster, Sub-Tick-Interpolation; kleinster Abstand zweier Nachbarn 0,0012 s |
+| T-375 | Platz gegen Zielzeit, `finish_order`, Ergebniszeilen (85 Rennen) | 0 Widersprüche, 0 Gleichstände |
+| T-376 | Detektor gegen die aus den Zeiten neu berechnete Einordnung (alle Paare, strikte Grenzen) | jedes Paar unter 0,4 s hat einen Aufruf der richtigen Art; 0 Aufrufe für Paare darüber (313 Aufrufe, 311 Paare) |
+| T-377 | Ergebnisseite gegen die Zeiten | 36 von 36 Aufrufen richtig (Art, Platz, Lücke); 0 Aufrufe ohne Podiumskampf unter 0,4 s |
+| T-378 | Doppelter Aufruf desselben Paares | 2 von 311 Paaren, beide im selben Tick; ein Clip (harmlos, O-131) |
+| T-379 | Verbleib im Rewind-Pool: Foto-Finish Podium 2 / übriges Feld 12; knapp Podium 41 / übriges Feld 256 | eigener Clip 0 / 9 / 22 / 36; aufgegangen 1 / 2 / 16 / 175; nicht aufgenommen 1 / 1 / 3 / 45 (O-132) |
+| T-380 | Kontakt oder Neustart zwischen erstem und letztem Einlauf | 11 Rennen, in allen 11 Platz, Zeit, Detektor, Ergebnisseite widerspruchsfrei |
+| T-381 | Wiederholung der 85 Rennen | 85 von 85 gleiche Fingerabdrücke |
+| T-382 | Häufigkeit natürlicher Foto-Finishes | 13 von 85 Rennen irgendwo (<0,05 s), 2 im Podiumskampf; in 486 älteren Rennen 61 / 94 (Zeit auf 1 ms) |
+| T-383 | Gates: `finish_integrity` 43 Prüfungen, `tests.test_finish_integrity_report` 7 OK, `tests.test_validate_suite` (154 Module), `protected-paths.sha256`, `git diff bac7c332 -- game game.project` leer | siehe `packages/S5-32.md` |
+

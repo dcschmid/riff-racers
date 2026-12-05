@@ -141,3 +141,65 @@ Zusätzlich gefahren: Headliner 8 Saaten, Encore 5, Legendary Set 5, je fünf St
 
 * **O-129 geprüft und geschlossen, keine Spieländerung** (siehe 13).
 * **O-130 NOT TESTED:** Variation mit **Mensch** und **Gamepad**, **Engine** (Wiederholbarkeit in der Engine ist in S5-03 für Zielzeiten gezeigt, Bahn auf Zentimeter nicht), Ereignisläufe für Encore und Legendary Set, Co-op.
+
+## 15. S5-32: Foto-Finish und Ergebnisintegrität (Finish-Testfälle)
+
+Stand: 2026-12-05, Paket **S5-32**, Start-Commit `bac7c332`. **Ergebnis: bereits erfüllt, keine Spieländerung** (`git diff bac7c332 -- game game.project` leer). Paketstatus: [`packages/S5-32.md`](packages/S5-32.md); Rohdaten `baseline/S5-32-finish-raw.txt`, Auswertung `baseline/S5-32-finish-report.txt`.
+
+### 15.1 Ist-Zustand (belegt am Code)
+
+| Stufe | Datei | Verhalten |
+|---|---|---|
+| Ziellinien-Erkennung | `game/core/race/manager.lua` `progress` (Zeilen 51 bis 84) | Der Gate-Durchgang wird als Bruchteil des Schritts aus der Strecke zwischen zwei Tick-Positionen bestimmt (`query.crossed`). Zielzeit = `race.elapsed - step_dt * (1 - fraction)`: **zwischen den Ticks interpoliert**, nicht auf 1/60 s gerastert (0 von 1 020 Zeiten fielen auf das Raster). Der Zieleinlauf zählt beim Durchgang der letzten Runde; ein Fahrer, der schon `finished` ist, wird nicht noch einmal gewertet (`if ... d.finished then return`). |
+| Sortierregel | `manager.lua` Zeilen 73 bis 77 | `finish_order` wird nach `finish_time` sortiert, bei exakt gleicher Zeit gewinnt die **niedrigere Fahrer-ID** (`ta==tb and a<b`); danach `position = Index`. Mehrere Karts im selben Tick werden erst nach ihren Bruchteilen sortiert. |
+| Ergebniszeilen | `game/core/results/standings.lua` `snapshot` | `total_time = finish_time`, `position = d.position`, Status `finished` nur bei `d.finished`. |
+| Knappe-Läufe-Grenze | `game/core/rewind/config.lua` | `photo_seconds = .05`, `close_finish_seconds = .4`, beide **strikt** (`gap<limit`); eine Konfiguration, keine zweite. |
+| Detektor | `game/core/rewind/detect.lua` `step` (Zeilen 58 bis 70) | Beim Einlauf eines Fahrers (`d.finished and not r.finish[i]`) wird jeder andere Fahrer mit gesetzter Zielzeit verglichen; Abstand unter `photo_seconds` gibt `photo`, unter `close_finish_seconds` gibt `finish`. Der Fokus ist der Mensch, sonst der gerade einlaufende Fahrer. |
+| Aufnahme | `game/core/rewind/recorder.lua` `event` | Mindestwert 55, höchstens 6 Clips, 2 je Art, ein Clip je überlappendem Zeitfenster (der stärkere gewinnt), `finish` schließt den Schnitt. |
+| Ergebnisseite | `game/ui/championship/close_finish.lua` | Liest nur die klassifizierten Zeilen und dieselben zwei Grenzen und Beschriftungen, nur die zwei Podiumskämpfe (1. gegen 2., 2. gegen 3.); ein Foto-Finish geht vor einem knappen. |
+| Neustart | `game/main/bootstrap.script` `restart` | verwirft den Recorder der alten Sitzung (`recorder.discard`) und baut `runtime.new(...)`: neues Rennen, neuer Recorder, leeres `r.finish`/`r.cooldown`. `retry` in `game/main/shell.lua` ruft sie vor dem Start. |
+| Abbruch | `game/app/rewind_flow.lua` `leaving` | Wer die Rewind-Seiten verlässt, verwirft den Recorder (`discard`); `close_finish.of` nimmt nur `finished`-Zeilen, ein Abbruch ohne Einläufe nennt keinen Foto-Finish. |
+
+### 15.2 Testfälle und Ergebnis
+
+**A. Deterministischer Test `tests/finish_integrity.lua` (43 Prüfungen, `./tools/validate`)**, echter `race/manager.lua`, `rewind/detect.lua`, `rewind/recorder.lua`, `results/standings.lua`, `close_finish.lua`; Zielzeiten durch exakte Gate-Durchgänge im Tick gesetzt (1/60 s, Zeit auf Bruchteile des Ticks genau):
+
+| Fall | Erwartung | Ergebnis |
+|---|---|---|
+| 1 Zwei Fahrer 0,031 s auseinander | ein `photo`-Clip, Reihenfolge nach Zeit, Ergebnisseite nennt dasselbe Paar und die echte Lücke | PASS |
+| 2 Grenzen ±2 ms um 0,05 und ±10 ms um 0,4 s; 2,5 s | Detektor und Ergebnisseite stimmen in der Art überein; über 0,4 s keine Aufrufe | PASS |
+| 3 gleicher Tick (5 ms) und exakt gleiche Zeit | der frühere Bruchteil gewinnt; bei Gleichheit die niedrigere ID; „SAME FINISHING TIME“ ohne erfundene Lücke; ein Clip | PASS |
+| 4 Mensch im Foto-Finish | Fokus ist der Mensch, ein Clip | PASS |
+| 5 doppelter Einlauf | zweiter Gate-Durchgang eines Fertigen ändert weder Zeit, Runden, Gates noch `finish_order`; der Detektor legt nach dem Ziel keinen weiteren Eintrag an | PASS |
+| 6 zwölf Fahrer 0,18 s auseinander, Kontakt und Neustart nahe der Linie | Plätze und Zeiten unverändert, mindestens ein Finish-Highlight, höchstens 6 Clips | PASS |
+| 7 neue Sitzung; Abbruch ohne Einläufe | leeres Finish-Gedächtnis, kein Aufruf | PASS |
+| 8 `restart` in `bootstrap.script` und `retry` in `shell.lua` | Recorder verworfen, neue Sitzung | PASS (Quelltext-Prüfung) |
+
+**B. Ganze Rennen** (`tools/validation/finish_integrity_probe.lua`, `finish_integrity_report.py`): 85 Rennen mit zwölf Fahrern, echte Laufzeit und KI, Fingerabdruck der Rennen in zwei unabhängigen Läufen **85 von 85 gleich**: Warm-Up 60 (Saaten 901 bis 912, fünf Strecken), Headliner trocken 20 (Saaten 921 bis 924), Headliner mit Regenfront 4 (Wettersaat 21, Saat 931), Headliner mit Schneefront 1 (Wettersaat 41), Slot 1 in 40 Rennen als KI, in 45 als Mensch-Autopilot:
+
+* **Platz und Zeit:** in 85 von 85 Rennen Platz gleich der Reihenfolge der Zielzeiten, `finish_order` gleich Platz, Ergebniszeilen gleich Zielzeiten auf 9 Stellen, kein Gleichstand, 0 Widersprüche.
+* **Einordnung:** Aus den Zielzeiten selbst neu berechnet (alle 66 Paare je Rennen, strikte Grenzen) gegen den Detektor: **jedes Paar unter 0,4 s hat mindestens einen Aufruf der richtigen Art, kein Aufruf gilt einem Paar über 0,4 s** (313 Aufrufe: 16 `photo`, 297 `finish`; 311 verschiedene Paare). Gegen die Ergebnisseite: in 36 von 36 Rennen mit Podiumskampf unter 0,4 s nennt sie die richtige Art, den richtigen Platz und die Lücke auf 1 µs genau; in 49 Rennen ohne Podiumskampf nennt sie nichts.
+* **Natürliche Häufigkeit:** 13 von 85 Rennen haben irgendwo im Feld einen Einlauf unter 0,05 s, 80 einen unter 0,4 s; 2 haben ihn im Podiumskampf unter 0,05 s, 34 unter 0,4 s. Kleinster Abstand zweier Nachbarn 0,0012 s. Zur Einordnung: in den 486 Rennen von S5-27 bis S5-31 (Zeit auf 1 ms) 61 mit Foto-Finish irgendwo, 358 mit knappem, 94 mit Podiumskampf unter 0,4 s, 0 Reihenfolgen gegen die Zeit.
+* **Kontakt, Neustart, Zwischenfall:** in 11 Rennen gab es zwischen 8 s vor dem ersten Einlauf und dem letzten Einlauf einen `significant_collision` oder `recovery`; in allen 11 stimmen Platz, Zeit, Detektor und Ergebnisseite überein.
+* **Wiederholung:** dieselben 85 Rennen noch einmal gefahren, 85 von 85 gleiche Fingerabdrücke.
+
+### 15.3 Befunde (keine Änderung)
+
+1. **Doppelter Aufruf im selben Tick (harmlos).** Laufen zwei Karts im selben Tick über die Linie, ruft `detect.step` `emit` zweimal für dasselbe Paar (je Fahrer einmal, `r.finish[i]` ist erst nach der Schleife gesetzt, und die Cooldown-Schlüssel `photo:<id>` unterscheiden sich). 2 von 311 Paaren (beide Foto-Finish, Abstand 0,0038 und 0,0012 s). Der Recorder fasst beide zu **einem** Clip zusammen (überlappendes Fenster, gleicher Wert; der erste Fokus bleibt), kein sichtbarer Defekt; getestet (Fall 3). Keine Änderung: Eingriff in `detect.lua` wäre ein Rewind-Thema (Sprint 9) ohne Wirkung auf den Spieler. Notiert als O-131.
+2. **Das Rewind-Fenster kann einen Foto-Finish nicht aufnehmen (Redaktion, Sprint 9).** Klassifikation und Aufruf stimmen immer; ob ein Clip bleibt, entscheidet die Redaktion des Recorders (6 Clips, 2 je Art, ein Clip je Zeitfenster). Verbleib der engen Einläufe in den 85 Rennen: Foto-Finish im Podiumskampf 2: 1 in einem überlappenden anderen Clip aufgegangen, **1 nicht aufgenommen** (Headliner Cathedral Circuit, Regenfront, Saat 931: Sieg mit 0,046 s Vorsprung, alle vier Aufrufe vom Recorder abgewiesen, der Pool war mit höher bewerteten Clips gefüllt); Foto-Finish im übrigen Feld 12: 9 eigener Clip, 2 aufgegangen, 1 nicht aufgenommen; knapp im Podiumskampf 41: 22 eigener Clip, 16 aufgegangen, 3 nicht aufgenommen; knapp im übrigen Feld 256: 36, 175, 45. Die Ergebnisseite nennt den Foto-Finish also immer (aus den Zeiten), Riff Rewind bietet ihn nicht immer als Clip an. Das ist Redaktion, kein Zeit- oder Eventdefekt; `recorder.finish` kommentiert „a verified finish always closes the edit“, die Aufnahme (`recorder.event`) hält dieses Versprechen nur, wenn im Pool Platz ist. **Übergabe an Sprint 9** (siehe 16), notiert als O-132.
+
+### 15.4 Nicht getestet
+
+Mensch am Pad oder mit Tastatur (kein Mensch in diesen Läufen, Slot 1 ist Autopilot oder KI), Engine (die Bahn der Karts über die Linie, die Bullet-Physik, der echte Zeitschritt; ob die Engine dieselben Zielzeiten liefert, ist hier NOT MEASURED), Co-op, die Rewind-Wiedergabe und das HUD (Eventfolge dort: NOT TESTED), die Abnahme der 3D-Siegerehrung (UI-Paket 13), Klassifikation nach Ablauf der 20 s `classification_timeout` mit unfertigen Fahrern im Podiumskampf (unveränderter Pfad in `app/results_flow.lua`).
+
+## 16. Eventvertrag für Sprint 9 (Riff Rewind): Zieleinläufe
+
+Diese Notiz hält fest, worauf sich Sprint 9 für Zieleinläufe verlassen kann und was dort noch zu entscheiden ist. Nichts davon ist in S5-32 geändert.
+
+* **Quelle der Wahrheit** sind `race.drivers[i].finish_time` (zwischen den Ticks interpolierte Gate-Zeit, Sekunden seit dem Start), `position` und `race.finish_order`. Dieselben Werte stehen in den Ergebniszeilen (`standings.snapshot`, `total_time`, `position`). Wer eine Wiederholung, ein Event oder eine Anzeige erzeugt, darf diese Zahlen nur lesen.
+* **Sortierregel:** Zeit aufsteigend, bei exakt gleicher Zeit die niedrigere Fahrer-ID. Eine Anzeige „gleiche Zeit“ (`SAME FINISHING TIME`) ist nur bei Lücke 0 erlaubt.
+* **Grenzen:** `photo_seconds .05` und `close_finish_seconds .4` aus `core/rewind/config.lua`, strikt; Ergebnisseite und Detektor lesen sie beide dort. Eine neue Grenze gehört nur dorthin.
+* **Event:** Es gibt kein eigenes Bus-Event für den Zieleinlauf; der Detektor vergleicht im `step` und ruft `detect.emit(s,"photo"|"finish",fokus,anderer)`. Pro Fahrerpaar mindestens ein, im selben Tick zwei Aufrufe (O-131); Sprint 9 darf auf „höchstens ein Clip je Paar“ bauen, nicht auf „genau ein Aufruf“.
+* **Offen für Sprint 9 (O-132):** Der Clip-Pool kann einen Foto-Finish verwerfen, auch den um den Sieg (1 von 2 Podiums-Foto-Finishes in den 85 Rennen), wenn der Pool voll ist und die Clips darin höher bewertet sind. Zwei Wege, beide Redaktion: ein Platz im Pool für einen geprüften Zieleinlauf freihalten (passt zu dem Kommentar in `recorder.finish`), oder die Wertung von `photo`/`finish` bei Podiumskämpfen anheben (KI-Abzug `ai_penalty 20` gilt auch hier). Vor jeder Änderung `tools/validation/finish_integrity_report.py` gegen `baseline/S5-32-finish-raw.txt` laufen lassen: die Tabelle „Verbleib der engen Einläufe“ zeigt den Effekt.
+* **Neustart und Abbruch:** `restart` baut eine neue Sitzung samt neuem Recorder; ein Replay aus einem früheren Rennen kann nicht in das neue Rennen laufen (Test Fall 8).
+
