@@ -42,7 +42,7 @@ end
 function M.reset(t,compound)
     t.condition=1.0
     t.set=(t.set or 0)+1
-    t.damage=0;t.damage_cause=nil;t.damage_time=nil;t.scrub=0;t.overload=0
+    t.damage=0;t.damage_cause=nil;t.damage_time=nil;t.damage_incident=nil;t.scrub=0;t.overload=0
     if compound then t.compound=compound end
 end
 -- One fixed step of wear for one racer. `kart` is the controller state (speed/visual_steer/drifting/brake/grounded),
@@ -64,6 +64,10 @@ function M.step(t,kart,gameplay,dt)
     local hurt=1+D.wear_gain*(t.damage or 0)
     t.condition=clamp(t.condition-T.base_wear*wear*hurt*(1+(T.wrong_compound_load-1)*wrong)*dt,0,1)
 end
+-- How new the rubber is: 1 for a new set, 0 at the first breakpoint of the grip curve (0.70) and below (S5-05: the fresh-set bonus of the brakes fades over the same stretch).
+function M.freshness(t)
+    return clamp((t.condition-BREAKS[1])/(1-BREAKS[1]),0,1)
+end
 -- The grip lost at a condition, 0 .. the table maximum. Linear between the breakpoints.
 function M.lose(t)
     local c=t.condition
@@ -82,11 +86,13 @@ function M.scale(t,gameplay)
 end
 -- The pace a set costs: grip alone barely changes a lap (measured, docs/pit-strategy.md), so the whole loss of a set - wear, damage and a
 -- compound that does not fit the road - also reaches the kart as a top-speed and a traction multiplier. One formula, identical for the
--- player and every driver; (1,1) for a set that costs nothing. Returns the speed and traction multipliers.
+-- player and every driver; (1,1,x) for a set that costs nothing. Returns the speed, traction and brake multipliers (S5-05: the brake one is above 1 on a fresh set, a little less every
+-- hundredth of condition down to the grip curve's first breakpoint, and falls below 1 with the same pace loss as the traction, so a worn set stops a kart later).
 function M.pace(t,gameplay)
     local loss=math.min(1-M.scale(t,gameplay),T.pace_loss_cap)       -- the cap: a driver who never stops is slow, never stranded
-    if loss<=0 then return 1,1 end
-    return 1-T.pace_speed*loss,1-T.pace_traction*loss
+    local fresh=1+(T.fresh_brake or 0)*M.freshness(t)
+    if loss<=0 then return 1,1,fresh end
+    return 1-T.pace_speed*loss,1-T.pace_traction*loss,fresh*(1-(T.pace_brake or 0)*loss)
 end
 -- The damaged set also slips earlier and steers a little less (still fully controllable: the losses are capped by data).
 -- Returns slide and steer multipliers; (1,1) for an undamaged set, so a healthy racer is untouched.

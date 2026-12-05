@@ -1,0 +1,94 @@
+DP DP-01 entry speed=7.0 threshold_steer=0.18 min_speed=8.0 start_by_steer 0.00:none 0.15:none 0.19:none 0.30:none 0.60:none 1.00:none
+DP DP-01 entry speed=8.5 threshold_steer=0.18 min_speed=8.0 start_by_steer 0.00:none 0.15:none 0.19:drift 0.30:drift 0.60:drift 1.00:drift
+DP DP-01 entry speed=12.0 threshold_steer=0.18 min_speed=8.0 start_by_steer 0.00:none 0.15:none 0.19:drift 0.30:drift 0.60:drift 1.00:drift
+DP DP-01 entry speed=18.0 threshold_steer=0.18 min_speed=8.0 start_by_steer 0.00:none 0.15:none 0.19:drift 0.30:drift 0.60:drift 1.00:drift
+DP DP-01 entry speed=24.0 threshold_steer=0.18 min_speed=8.0 start_by_steer 0.00:none 0.15:none 0.19:drift 0.30:drift 0.60:drift 1.00:drift
+DP DP-02 hold speed0=12.0 steer=0.4 peak_slip=7.2 steady_slip=-7.2 settle_s=0.40 speed_end=24.99 turned_deg=134 charge_end=3.00 tier_events=3
+DP DP-02 hold speed0=12.0 steer=0.7 peak_slip=12.5 steady_slip=-12.5 settle_s=0.42 speed_end=24.98 turned_deg=-123 charge_end=3.00 tier_events=3
+DP DP-02 hold speed0=12.0 steer=1.0 peak_slip=18.9 steady_slip=-18.5 settle_s=0.48 speed_end=21.59 turned_deg=-4 charge_end=3.00 tier_events=3
+DP DP-02 hold speed0=16.0 steer=0.4 peak_slip=7.2 steady_slip=-7.2 settle_s=0.48 speed_end=24.99 turned_deg=132 charge_end=3.00 tier_events=3
+DP DP-02 hold speed0=16.0 steer=0.7 peak_slip=12.5 steady_slip=-12.5 settle_s=0.52 speed_end=24.98 turned_deg=-128 charge_end=3.00 tier_events=3
+DP DP-02 hold speed0=16.0 steer=1.0 peak_slip=18.5 steady_slip=-18.3 settle_s=0.52 speed_end=22.54 turned_deg=-14 charge_end=3.00 tier_events=3
+DP DP-02 hold speed0=20.0 steer=0.4 peak_slip=7.2 steady_slip=-7.2 settle_s=0.50 speed_end=24.99 turned_deg=130 charge_end=3.00 tier_events=3
+DP DP-02 hold speed0=20.0 steer=0.7 peak_slip=12.5 steady_slip=-12.5 settle_s=0.60 speed_end=24.98 turned_deg=-131 charge_end=3.00 tier_events=3
+DP DP-02 hold speed0=20.0 steer=1.0 peak_slip=18.0 steady_slip=-18.0 settle_s=0.62 speed_end=23.72 turned_deg=-25 charge_end=3.00 tier_events=3
+DP DP-02 hold speed0=24.0 steer=0.4 peak_slip=7.2 steady_slip=-7.2 settle_s=0.45 speed_end=24.99 turned_deg=130 charge_end=3.00 tier_events=3
+DP DP-02 hold speed0=24.0 steer=0.7 peak_slip=12.5 steady_slip=-12.5 settle_s=0.53 speed_end=24.98 turned_deg=-132 charge_end=3.00 tier_events=3
+DP DP-02 hold speed0=24.0 steer=1.0 peak_slip=17.9 steady_slip=-17.9 settle_s=0.65 speed_end=24.31 turned_deg=-31 charge_end=3.00 tier_events=3
+DP DP-02 straight_hold speed0=20 steer=0 drift button held 3.2 s: drift_start=0 slip=0.00 charge=0.00 tier_events=0 (the steering threshold applies only to the start)
+DP DP-02 straight_charge: stick 0.3 for 0.1 s, then centred, button held 3.2 s, released: drift_boost tiers=3 (a boost from a drift that never turned)
+DP DP-03 exit hold=0.3s slip_at_release=-5.4 slip_0.1s_later=-0.1 time_to_under_2deg=0.03 speed_at_release=23.28 speed_1s_later=25.00 boost_tier=none charge_at_release=0.00
+DP DP-03 exit hold=0.7s slip_at_release=-6.4 slip_0.1s_later=-0.1 time_to_under_2deg=0.03 speed_at_release=25.20 speed_1s_later=25.00 boost_tier=1 charge_at_release=0.00
+DP DP-03 exit hold=1.0s slip_at_release=-6.5 slip_0.1s_later=-0.1 time_to_under_2deg=0.03 speed_at_release=25.20 speed_1s_later=25.00 boost_tier=1 charge_at_release=0.00
+DP DP-03 exit hold=1.5s slip_at_release=-6.5 slip_0.1s_later=-0.1 time_to_under_2deg=0.03 speed_at_release=25.20 speed_1s_later=25.00 boost_tier=1 charge_at_release=0.00
+DP DP-03 exit hold=2.2s slip_at_release=-6.5 slip_0.1s_later=-0.1 time_to_under_2deg=0.03 speed_at_release=25.20 speed_1s_later=34.00 boost_tier=2 charge_at_release=0.00
+DP DP-03 exit hold=3.0s slip_at_release=-6.5 slip_0.1s_later=-0.1 time_to_under_2deg=0.03 speed_at_release=25.20 speed_1s_later=35.50 boost_tier=3 charge_at_release=0.00
+DP DP-03 counter_steer stick 0.0 for 0.3 s before the release at 1.8 s: peak_slip=11.3 slip_at_release=-1.1 time_to_under_2deg_after=0.02 speed_1s_after=34.00
+DP DP-03 counter_steer stick -0.3 for 0.3 s before the release at 1.8 s: peak_slip=10.8 slip_at_release=1.3 time_to_under_2deg_after=0.02 speed_1s_after=34.00
+DP DP-03 counter_steer stick -0.6 for 0.3 s before the release at 1.8 s: peak_slip=10.3 slip_at_release=3.6 time_to_under_2deg_after=0.02 speed_1s_after=34.00
+DP DP-03 counter_steer stick -1.0 for 0.3 s before the release at 1.8 s: peak_slip=13.0 slip_at_release=6.8 time_to_under_2deg_after=0.03 speed_1s_after=34.00
+DP DP-03 load_change after 1 s of drift: full throttle peak_slip_while_moving=13.3 speed_after_2.5s=24.98 drift_ended=false
+DP DP-03 load_change after 1 s of drift: lift peak_slip_while_moving=16.6 speed_after_2.5s=9.20 drift_ended=false
+DP DP-03 load_change after 1 s of drift: brake 0.5 peak_slip_while_moving=19.8 speed_after_2.5s=0.81 drift_ended=true
+DP DP-03 load_change after 1 s of drift: brake 1.0 peak_slip_while_moving=22.3 speed_after_2.5s=0.00 drift_ended=true
+DP DP-04 abort hold=0.02s drift_start=1 boost=none flanks=2 final_slip=-2.6 speed_end=24.93 still_drifting=false
+DP DP-04 abort hold=0.05s drift_start=1 boost=none flanks=2 final_slip=-2.6 speed_end=24.93 still_drifting=false
+DP DP-04 abort hold=0.10s drift_start=1 boost=none flanks=2 final_slip=-2.6 speed_end=24.93 still_drifting=false
+DP DP-04 abort hold=0.20s drift_start=1 boost=none flanks=2 final_slip=-2.6 speed_end=24.93 still_drifting=false
+DP DP-04 abort hold=0.40s drift_start=1 boost=none flanks=2 final_slip=-2.6 speed_end=24.93 still_drifting=false
+DP DP-04 abort hold=0.65s drift_start=1 boost=none flanks=2 final_slip=-2.6 speed_end=24.93 still_drifting=false
+DP DP-04 abort hold=0.70s drift_start=1 boost=1 flanks=2 final_slip=-2.7 speed_end=24.94 still_drifting=false
+DP DP-05 conditions road="dry" tyre="none" drift_started=true peak_slip=12.5 turned_deg_in_1.5s=114 speed_at_release=25.2 time_to_under_2deg=0.03 boost=yes
+DP DP-05 conditions road="dry" tyre="fresh dry" drift_started=true peak_slip=12.5 turned_deg_in_1.5s=114 speed_at_release=25.2 time_to_under_2deg=0.03 boost=yes
+DP DP-05 conditions road="dry" tyre="half dry" drift_started=true peak_slip=14.1 turned_deg_in_1.5s=116 speed_at_release=23.7 time_to_under_2deg=0.03 boost=yes
+DP DP-05 conditions road="dry" tyre="spent dry" drift_started=true peak_slip=24.4 turned_deg_in_1.5s=122 speed_at_release=19.2 time_to_under_2deg=0.05 boost=yes
+DP DP-05 conditions road="dry" tyre="fresh wet" drift_started=true peak_slip=14.5 turned_deg_in_1.5s=116 speed_at_release=23.4 time_to_under_2deg=0.05 boost=yes
+DP DP-05 conditions road="wet 0.50" tyre="none" drift_started=true peak_slip=13.9 turned_deg_in_1.5s=113 speed_at_release=25.2 time_to_under_2deg=0.05 boost=yes
+DP DP-05 conditions road="wet 0.50" tyre="fresh dry" drift_started=true peak_slip=14.4 turned_deg_in_1.5s=113 speed_at_release=24.7 time_to_under_2deg=0.05 boost=yes
+DP DP-05 conditions road="wet 0.50" tyre="half dry" drift_started=true peak_slip=16.3 turned_deg_in_1.5s=115 speed_at_release=23.3 time_to_under_2deg=0.05 boost=yes
+DP DP-05 conditions road="wet 0.50" tyre="spent dry" drift_started=true peak_slip=28.3 turned_deg_in_1.5s=121 speed_at_release=18.2 time_to_under_2deg=0.07 boost=yes
+DP DP-05 conditions road="wet 0.50" tyre="fresh wet" drift_started=true peak_slip=14.3 turned_deg_in_1.5s=113 speed_at_release=24.8 time_to_under_2deg=0.05 boost=yes
+DP DP-05 conditions road="wet 0.85" tyre="none" drift_started=true peak_slip=15.4 turned_deg_in_1.5s=111 speed_at_release=25.2 time_to_under_2deg=0.05 boost=yes
+DP DP-05 conditions road="wet 0.85" tyre="fresh dry" drift_started=true peak_slip=17.7 turned_deg_in_1.5s=113 speed_at_release=23.5 time_to_under_2deg=0.05 boost=yes
+DP DP-05 conditions road="wet 0.85" tyre="half dry" drift_started=true peak_slip=19.9 turned_deg_in_1.5s=115 speed_at_release=22.2 time_to_under_2deg=0.07 boost=yes
+DP DP-05 conditions road="wet 0.85" tyre="spent dry" drift_started=true peak_slip=34.6 turned_deg_in_1.5s=120 speed_at_release=16.8 time_to_under_2deg=0.08 boost=yes
+DP DP-05 conditions road="wet 0.85" tyre="fresh wet" drift_started=true peak_slip=15.4 turned_deg_in_1.5s=111 speed_at_release=25.2 time_to_under_2deg=0.05 boost=yes
+DP DP-05 conditions road="rain 1.0 + wet 1.0" tyre="none" drift_started=true peak_slip=16.8 turned_deg_in_1.5s=110 speed_at_release=25.2 time_to_under_2deg=0.07 boost=yes
+DP DP-05 conditions road="rain 1.0 + wet 1.0" tyre="fresh dry" drift_started=true peak_slip=21.1 turned_deg_in_1.5s=114 speed_at_release=22.5 time_to_under_2deg=0.07 boost=yes
+DP DP-05 conditions road="rain 1.0 + wet 1.0" tyre="half dry" drift_started=true peak_slip=23.9 turned_deg_in_1.5s=116 speed_at_release=20.7 time_to_under_2deg=0.07 boost=yes
+DP DP-05 conditions road="rain 1.0 + wet 1.0" tyre="spent dry" drift_started=true peak_slip=41.0 turned_deg_in_1.5s=120 speed_at_release=15.7 time_to_under_2deg=0.10 boost=yes
+DP DP-05 conditions road="rain 1.0 + wet 1.0" tyre="fresh wet" drift_started=true peak_slip=18.2 turned_deg_in_1.5s=111 speed_at_release=24.2 time_to_under_2deg=0.07 boost=yes
+DP DP-05 conditions road="loose snow 0.75" tyre="none" drift_started=true peak_slip=17.1 turned_deg_in_1.5s=110 speed_at_release=25.2 time_to_under_2deg=0.07 boost=yes
+DP DP-05 conditions road="loose snow 0.75" tyre="fresh dry" drift_started=true peak_slip=19.9 turned_deg_in_1.5s=113 speed_at_release=23.5 time_to_under_2deg=0.07 boost=yes
+DP DP-05 conditions road="loose snow 0.75" tyre="half dry" drift_started=true peak_slip=22.3 turned_deg_in_1.5s=115 speed_at_release=22.1 time_to_under_2deg=0.07 boost=yes
+DP DP-05 conditions road="loose snow 0.75" tyre="spent dry" drift_started=true peak_slip=39.2 turned_deg_in_1.5s=120 speed_at_release=15.8 time_to_under_2deg=0.08 boost=yes
+DP DP-05 conditions road="loose snow 0.75" tyre="fresh wet" drift_started=true peak_slip=20.0 turned_deg_in_1.5s=113 speed_at_release=23.4 time_to_under_2deg=0.07 boost=yes
+DP DP-05 conditions road="packed snow 0.75" tyre="none" drift_started=true peak_slip=19.1 turned_deg_in_1.5s=97 speed_at_release=25.4 time_to_under_2deg=0.07 boost=yes
+DP DP-05 conditions road="packed snow 0.75" tyre="fresh dry" drift_started=true peak_slip=22.9 turned_deg_in_1.5s=103 speed_at_release=23.7 time_to_under_2deg=0.08 boost=yes
+DP DP-05 conditions road="packed snow 0.75" tyre="half dry" drift_started=true peak_slip=27.5 turned_deg_in_1.5s=109 speed_at_release=21.6 time_to_under_2deg=0.08 boost=yes
+DP DP-05 conditions road="packed snow 0.75" tyre="spent dry" drift_started=true peak_slip=48.6 turned_deg_in_1.5s=120 speed_at_release=14.7 time_to_under_2deg=0.10 boost=yes
+DP DP-05 conditions road="packed snow 0.75" tyre="fresh wet" drift_started=true peak_slip=23.1 turned_deg_in_1.5s=103 speed_at_release=23.6 time_to_under_2deg=0.08 boost=yes
+DP DP-05 conditions road="slush" tyre="none" drift_started=true peak_slip=16.3 turned_deg_in_1.5s=111 speed_at_release=23.2 time_to_under_2deg=0.05 boost=yes
+DP DP-05 conditions road="slush" tyre="fresh dry" drift_started=true peak_slip=17.3 turned_deg_in_1.5s=112 speed_at_release=22.5 time_to_under_2deg=0.05 boost=yes
+DP DP-05 conditions road="slush" tyre="half dry" drift_started=true peak_slip=19.4 turned_deg_in_1.5s=113 speed_at_release=21.2 time_to_under_2deg=0.07 boost=yes
+DP DP-05 conditions road="slush" tyre="spent dry" drift_started=true peak_slip=34.7 turned_deg_in_1.5s=119 speed_at_release=14.8 time_to_under_2deg=0.08 boost=yes
+DP DP-05 conditions road="slush" tyre="fresh wet" drift_started=true peak_slip=17.4 turned_deg_in_1.5s=112 speed_at_release=22.4 time_to_under_2deg=0.05 boost=yes
+DP DP-05 entry_threshold road="dry" smallest_stick_that_starts_a_drift=0.19 (0.18 x drift_steer_scale 1.000)
+DP DP-05 entry_threshold road="wet 0.50" smallest_stick_that_starts_a_drift=0.17 (0.18 x drift_steer_scale 0.939)
+DP DP-05 entry_threshold road="wet 0.85" smallest_stick_that_starts_a_drift=0.16 (0.18 x drift_steer_scale 0.885)
+DP DP-05 entry_threshold road="rain 1.0 + wet 1.0" smallest_stick_that_starts_a_drift=0.16 (0.18 x drift_steer_scale 0.839)
+DP DP-05 entry_threshold road="loose snow 0.75" smallest_stick_that_starts_a_drift=0.16 (0.18 x drift_steer_scale 0.840)
+DP DP-05 entry_threshold road="packed snow 0.75" smallest_stick_that_starts_a_drift=0.15 (0.18 x drift_steer_scale 0.781)
+DP DP-05 entry_threshold road="slush" smallest_stick_that_starts_a_drift=0.16 (0.18 x drift_steer_scale 0.869)
+DP DP-06 flanks button toggled at 5 Hz for 2 s drift_start=11 state_on=11 state_off=10 drift_charge=0 drift_boost=0
+DP DP-06 flanks button toggled at 10 Hz for 2 s drift_start=21 state_on=21 state_off=20 drift_charge=0 drift_boost=0
+DP DP-06 flanks button toggled at 30 Hz for 2 s drift_start=60 state_on=60 state_off=59 drift_charge=0 drift_boost=0
+DP DP-06 flanks braking through the minimum speed with the button held drift_start=1 state_on=1 state_off=1 drift_charge=0 drift_boost=0
+DP DP-06 flanks grounded flag flipping every 3 ticks with the button held drift_start=20 state_on=20 state_off=20 drift_charge=0 drift_boost=0
+DP DP-06 flanks off the road for 0.67 s and back with the button held drift_start=2 state_on=2 state_off=1 drift_charge=2 drift_boost=0
+DP DP-06 flanks one clean 2 s drift drift_start=1 state_on=1 state_off=1 drift_charge=2 drift_boost=1
+DP DP-06 tiers one clean 2 s drift: drift_charge tiers in order = 1,2; drift_boost tier = 2
+DP DP-07 continuity steering only (stick 0 -> 0.7 at 1 s, no drift): max_change_of_nose_rate_per_tick=1.05 rad/s max_path_turn_rate=1.05 rad/s max_acceleration=20.9 m/s^2
+DP DP-07 continuity entry (stick 0.7 and the button at 1 s): max_change_of_nose_rate_per_tick=1.42 rad/s max_path_turn_rate=1.43 rad/s max_acceleration=28.3 m/s^2
+DP DP-07 continuity exit (drift held 1 s, button released at 2 s, stick centred): max_change_of_nose_rate_per_tick=1.43 rad/s max_path_turn_rate=6.68 rad/s max_acceleration=133.0 m/s^2
+DP DP-07 continuity exit with the stick held (button released at 2 s): max_change_of_nose_rate_per_tick=1.42 rad/s max_path_turn_rate=6.96 rad/s max_acceleration=138.5 m/s^2

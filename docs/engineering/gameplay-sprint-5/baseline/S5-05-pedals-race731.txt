@@ -1,0 +1,2 @@
+Iron Chorus, headliner, 1 lap, seed 731, 12 AI karts, build before the controller changes (devcap pedal columns only), 10 Hz samples
+kart samples 6168, throttle>0 5014 (81.3%), brake>0 565 (9.2%), both pedals>0 0, samples above 25.05 m/s (boost) 869, of them with brake>0 291 (33%)

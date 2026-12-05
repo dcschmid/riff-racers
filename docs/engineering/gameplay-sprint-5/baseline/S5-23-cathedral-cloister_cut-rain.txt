@@ -1,0 +1,6 @@
+ROUTE heavy_rain cathedral_of_ash cloister_cut pad       v=22 | outcome=complete gate_t=5.35 walls=0 recovery=0 deck_offroad=0 jumps=0 takeoff_v=- landing_v=- air=- impact=-
+ROUTE heavy_rain cathedral_of_ash cloister_cut road      v=22 | outcome=open gate_t=7.00 walls=0 recovery=0 deck_offroad=0 jumps=0 takeoff_v=- landing_v=- air=- impact=-
+ROUTE heavy_rain cathedral_of_ash cloister_cut pad18     v=18 | outcome=complete gate_t=6.48 walls=0 recovery=0 deck_offroad=0 jumps=0 takeoff_v=- landing_v=- air=- impact=-
+ROUTE heavy_rain cathedral_of_ash cloister_cut road18    v=18 | outcome=open gate_t=8.40 walls=0 recovery=0 deck_offroad=0 jumps=0 takeoff_v=- landing_v=- air=- impact=-
+ROUTE heavy_rain cathedral_of_ash cloister_cut pad14     v=14 | outcome=complete gate_t=8.25 walls=0 recovery=0 deck_offroad=0 jumps=0 takeoff_v=- landing_v=- air=- impact=-
+ROUTE heavy_rain cathedral_of_ash cloister_cut lat30     v=22 | outcome=complete gate_t=5.35 walls=0 recovery=0 deck_offroad=0 jumps=0 takeoff_v=- landing_v=- air=- impact=-

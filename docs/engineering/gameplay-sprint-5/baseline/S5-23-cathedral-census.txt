@@ -1,0 +1,48 @@
+TE CENSUS encore cathedral_of_ash seed=751 w=11 - ROUTE cloister_cut enter=80 complete=80 failed=0 [] drivers=12 passages=108 take_rate=74% split_road=7.49 (n=28) split_complete=6.42 (n=80) split_failed=- (n=0) route_gain_s=1.08
+TE CENSUS encore cathedral_of_ash seed=751 w=11 - ROUTE broken_gallery enter=65 complete=65 failed=0 [] drivers=12 passages=108 take_rate=60% split_road=11.03 (n=43) split_complete=9.02 (n=65) split_failed=- (n=0) route_gain_s=2.02
+TE CENSUS encore cathedral_of_ash seed=751 w=11 - RAMP:BELL_NORMAL landing:clean=79 takeoff=79 drivers=12
+TE CENSUS encore cathedral_of_ash seed=751 w=11 - RAMP:BELL_RISK landing:perfect=23 takeoff=23 drivers=11
+TE CENSUS encore cathedral_of_ash seed=751 w=11 - RAMP:GALLERY_KICKER takeoff=65 drivers=12
+TE CENSUS encore cathedral_of_ash seed=751 w=11 - RAMP:GAP_NORMAL landing:clean=84 takeoff=84 drivers=12
+TE CENSUS encore cathedral_of_ash seed=751 w=11 - RAMP:GAP_RISK landing:perfect=22 takeoff=24 drivers=11
+TE CENSUS encore cathedral_of_ash seed=751 w=11 - RACE drivers=12 finished=true elapsed=916.7 laps=9 walls=4 recoveries=0 launch_faults=2
+TE CENSUS headliner cathedral_of_ash seed=751 w=11 - ROUTE cloister_cut enter=61 complete=61 failed=0 [] drivers=12 passages=84 take_rate=73% split_road=7.81 (n=23) split_complete=6.58 (n=61) split_failed=- (n=0) route_gain_s=1.23
+TE CENSUS headliner cathedral_of_ash seed=751 w=11 - ROUTE broken_gallery enter=59 complete=59 failed=0 [] drivers=12 passages=84 take_rate=70% split_road=11.35 (n=25) split_complete=9.18 (n=59) split_failed=- (n=0) route_gain_s=2.17
+TE CENSUS headliner cathedral_of_ash seed=751 w=11 - RAMP:BELL_NORMAL landing:clean=67 takeoff=67 drivers=12
+TE CENSUS headliner cathedral_of_ash seed=751 w=11 - RAMP:BELL_RISK landing:perfect=12 takeoff=14 drivers=8
+TE CENSUS headliner cathedral_of_ash seed=751 w=11 - RAMP:GALLERY_KICKER takeoff=59 drivers=12
+TE CENSUS headliner cathedral_of_ash seed=751 w=11 - RAMP:GAP_NORMAL landing:clean=72 takeoff=72 drivers=12
+TE CENSUS headliner cathedral_of_ash seed=751 w=11 - RAMP:GAP_RISK landing:perfect=9 takeoff=12 drivers=10
+TE CENSUS headliner cathedral_of_ash seed=751 w=11 - RACE drivers=12 finished=true elapsed=702.7 laps=7 walls=0 recoveries=0 launch_faults=1
+TE CENSUS headliner cathedral_of_ash seed=751 w=21 rain_front ROUTE cloister_cut enter=63 complete=63 failed=0 [] drivers=12 passages=84 take_rate=75% split_road=7.81 (n=21) split_complete=6.69 (n=63) split_failed=- (n=0) route_gain_s=1.12
+TE CENSUS headliner cathedral_of_ash seed=751 w=21 rain_front ROUTE broken_gallery enter=58 complete=50 failed=8 [failed:deck=8] drivers=12 passages=84 take_rate=69% split_road=12.08 (n=26) split_complete=9.17 (n=50) split_failed=13.49 (n=8) route_gain_s=2.91
+TE CENSUS headliner cathedral_of_ash seed=751 w=21 rain_front RAMP:BELL_NORMAL landing:clean=62 takeoff=62 drivers=12
+TE CENSUS headliner cathedral_of_ash seed=751 w=21 rain_front RAMP:BELL_RISK landing:perfect=16 takeoff=17 drivers=8
+TE CENSUS headliner cathedral_of_ash seed=751 w=21 rain_front RAMP:GALLERY_KICKER takeoff=50 drivers=12
+TE CENSUS headliner cathedral_of_ash seed=751 w=21 rain_front RAMP:GAP_NORMAL landing:clean=71 takeoff=71 drivers=12
+TE CENSUS headliner cathedral_of_ash seed=751 w=21 rain_front RAMP:GAP_RISK landing:perfect=12 takeoff=12 drivers=10
+TE CENSUS headliner cathedral_of_ash seed=751 w=21 rain_front RACE drivers=12 finished=true elapsed=725.9 laps=7 walls=1 recoveries=0 launch_faults=2
+TE CENSUS headliner cathedral_of_ash seed=761 w=11 - ROUTE cloister_cut enter=62 complete=62 failed=0 [] drivers=12 passages=84 take_rate=74% split_road=7.70 (n=22) split_complete=6.59 (n=62) split_failed=- (n=0) route_gain_s=1.12
+TE CENSUS headliner cathedral_of_ash seed=761 w=11 - ROUTE broken_gallery enter=62 complete=62 failed=0 [] drivers=12 passages=84 take_rate=74% split_road=11.35 (n=22) split_complete=9.17 (n=62) split_failed=- (n=0) route_gain_s=2.18
+TE CENSUS headliner cathedral_of_ash seed=761 w=11 - RAMP:BELL_NORMAL landing:clean=60 takeoff=60 drivers=12
+TE CENSUS headliner cathedral_of_ash seed=761 w=11 - RAMP:BELL_RISK landing:perfect=18 takeoff=18 drivers=9
+TE CENSUS headliner cathedral_of_ash seed=761 w=11 - RAMP:GALLERY_KICKER takeoff=62 drivers=12
+TE CENSUS headliner cathedral_of_ash seed=761 w=11 - RAMP:GAP_NORMAL landing:clean=64 takeoff=64 drivers=12
+TE CENSUS headliner cathedral_of_ash seed=761 w=11 - RAMP:GAP_RISK landing:perfect=17 takeoff=20 drivers=11
+TE CENSUS headliner cathedral_of_ash seed=761 w=11 - RACE drivers=12 finished=true elapsed=711.2 laps=7 walls=2 recoveries=0 launch_faults=1
+TE CENSUS headliner cathedral_of_ash seed=761 w=21 rain_front ROUTE cloister_cut enter=66 complete=66 failed=0 [] drivers=12 passages=84 take_rate=79% split_road=7.67 (n=18) split_complete=6.67 (n=66) split_failed=- (n=0) route_gain_s=0.99
+TE CENSUS headliner cathedral_of_ash seed=761 w=21 rain_front ROUTE broken_gallery enter=57 complete=49 failed=8 [failed:deck=8] drivers=12 passages=84 take_rate=68% split_road=11.45 (n=27) split_complete=9.27 (n=49) split_failed=13.63 (n=8) route_gain_s=2.17
+TE CENSUS headliner cathedral_of_ash seed=761 w=21 rain_front RAMP:BELL_NORMAL landing:clean=58 takeoff=58 drivers=12
+TE CENSUS headliner cathedral_of_ash seed=761 w=21 rain_front RAMP:BELL_RISK landing:perfect=16 takeoff=16 drivers=10
+TE CENSUS headliner cathedral_of_ash seed=761 w=21 rain_front RAMP:GALLERY_KICKER takeoff=49 drivers=12
+TE CENSUS headliner cathedral_of_ash seed=761 w=21 rain_front RAMP:GAP_NORMAL landing:clean=64 takeoff=64 drivers=12
+TE CENSUS headliner cathedral_of_ash seed=761 w=21 rain_front RAMP:GAP_RISK landing:perfect=19 takeoff=20 drivers=10
+TE CENSUS headliner cathedral_of_ash seed=761 w=21 rain_front RACE drivers=12 finished=true elapsed=737.0 laps=7 walls=5 recoveries=0 launch_faults=3
+TE CENSUS headliner cathedral_of_ash seed=771 w=11 - ROUTE cloister_cut enter=63 complete=63 failed=0 [] drivers=12 passages=84 take_rate=75% split_road=7.47 (n=21) split_complete=6.48 (n=63) split_failed=- (n=0) route_gain_s=0.98
+TE CENSUS headliner cathedral_of_ash seed=771 w=11 - ROUTE broken_gallery enter=56 complete=56 failed=0 [] drivers=12 passages=84 take_rate=67% split_road=11.07 (n=28) split_complete=9.13 (n=56) split_failed=- (n=0) route_gain_s=1.95
+TE CENSUS headliner cathedral_of_ash seed=771 w=11 - RAMP:BELL_NORMAL landing:clean=70 takeoff=70 drivers=12
+TE CENSUS headliner cathedral_of_ash seed=771 w=11 - RAMP:BELL_RISK landing:perfect=8 takeoff=8 drivers=5
+TE CENSUS headliner cathedral_of_ash seed=771 w=11 - RAMP:GALLERY_KICKER takeoff=56 drivers=12
+TE CENSUS headliner cathedral_of_ash seed=771 w=11 - RAMP:GAP_NORMAL landing:clean=63 takeoff=63 drivers=12
+TE CENSUS headliner cathedral_of_ash seed=771 w=11 - RAMP:GAP_RISK landing:perfect=16 takeoff=20 drivers=10
+TE CENSUS headliner cathedral_of_ash seed=771 w=11 - RACE drivers=12 finished=true elapsed=705.5 laps=7 walls=0 recoveries=0 launch_faults=4

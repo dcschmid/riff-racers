@@ -10,6 +10,13 @@ local M={}
 local MAIN_Y=-66
 local FLANK=90
 local TICKS=3
+-- S5-23 (O-94): the quiet info line (section names such as CLOISTER, checkpoints) was the accent colour at 18 px, dark purple on a night sky. It now stands on the same soft
+-- navy plate as the route hint line, in a lighter colour, one step larger (20 px, above the 18 px floor). Position unchanged.
+local INFO_Y=-134
+local INFO_SCALE=20/22
+local INFO_PLATE_H,INFO_MIN_W,INFO_PLATE_PAD,INFO_PLATE_ALPHA=34,150,64,.8
+local INFO_LIGHT=.5
+local tint={1,1,1,1}
 function M.build(scene,g)
     local w={last={},lt={},rt={}}
     w.main=ui.group(scene,g,0,MAIN_Y)
@@ -24,8 +31,9 @@ function M.build(scene,g)
         w.lt[i]=ui.box(scene,w.main,0,0,3,6,{pivot=gui.PIVOT_S})
         w.rt[i]=ui.box(scene,w.main,0,0,3,6,{pivot=gui.PIVOT_S})
     end
-    w.info=ui.text(scene,g,0,-134,{scale=18/22,maxw=400,pivot=gui.PIVOT_CENTER,shadow=true})
-    ui.show(w.main,false);ui.show(w.info,false)
+    w.info_plate=ui.shape(scene,g,"soft",0,INFO_Y,INFO_MIN_W,INFO_PLATE_H,{pivot=gui.PIVOT_CENTER})     -- built before the text, so it sits behind it
+    w.info=ui.text(scene,g,0,INFO_Y,{scale=INFO_SCALE,maxw=400,pivot=gui.PIVOT_CENTER,shadow=true})
+    ui.show(w.main,false);ui.show(w.info,false);ui.show(w.info_plate,false)
     return w
 end
 local function main(w,s,t,accent)
@@ -75,11 +83,15 @@ function M.apply(w,v,t)
     local c=v.callouts
     main(w,c.main,t,v.accent)
     local s=c.info
-    ui.show(w.info,s~=nil)
+    ui.show(w.info,s~=nil);ui.show(w.info_plate,s~=nil)
     if s then
-        if w.last.info~=s.title then w.last.info=s.title;ui.put(w.info,s.title) end
-        ui.tint(w.info,s.color or tokens.muted,s.alpha)
-        ui.at(w.info,0,-134+s.dy)
+        if w.last.info~=s.title then
+            w.last.info=s.title;ui.put(w.info,s.title)
+            ui.size(w.info_plate,math.max(INFO_MIN_W,ui.width(w.info)+INFO_PLATE_PAD),INFO_PLATE_H)
+        end
+        ui.tint(w.info,ui.mix(tint,s.color or tokens.muted,tokens.white,INFO_LIGHT),s.alpha)
+        ui.tint(w.info_plate,tokens.scrim,s.alpha*INFO_PLATE_ALPHA)
+        ui.at(w.info,0,INFO_Y+s.dy);ui.at(w.info_plate,0,INFO_Y+s.dy)
     end
 end
 return M

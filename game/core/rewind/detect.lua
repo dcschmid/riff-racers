@@ -60,11 +60,15 @@ function M.step(s,dt)
         if d.finished and not r.finish[i] then
             r.finish[i]=true
             for j,other in ipairs(s.race.drivers) do
-                if j~=i and other.finish_time and d.finish_time then
+                -- A pair is named once: by the later of the two in this loop (the other one has been seen already, r.finish[j]), so two karts across the line in the same
+                -- tick give one call, not two. A photo finish inside the podium (both places 1 to 3) is never an "AI only" moment: it is the result of the race, so it
+                -- does not take the AI discount and cannot lose its place in the clip pool to lower rated moments.
+                if j~=i and r.finish[j] and other.finish_time and d.finish_time then
                     local gap=math.abs(other.finish_time-d.finish_time)
                     local focus,second=i,j
                     if s.participants[j].type=="human" then focus,second=j,i end
-                    if gap<C.photo_seconds then M.emit(s,"photo",focus,second)
+                    local podium=(d.position or 99)<=3 and (other.position or 99)<=3
+                    if gap<C.photo_seconds then M.emit(s,"photo",focus,second,podium and C.ai_penalty or nil)
                     elseif gap<C.close_finish_seconds then M.emit(s,"finish",focus,second) end
                 end
             end

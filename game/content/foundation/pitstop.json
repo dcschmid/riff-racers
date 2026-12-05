@@ -33,6 +33,8 @@
     "fit_loss": 0.22,
     "pace_speed": 0.55,
     "pace_traction": 0.85,
+    "pace_brake": 0.5,
+    "fresh_brake": 0.06,
     "pace_loss_cap": 0.34,
     "grip_loss": [0.0, 0.10, 0.22, 0.34, 0.46],
     "labels": { "dry": "SPEED", "wet": "RAIN", "snow": "FROST" },
@@ -124,13 +126,13 @@
   },
   "tactics": {
     "pace_quadratic": 0.92,
-    "pit_loss_default": 24.0,
+    "pit_loss_default": 15.0,
     "pit_loss": {
-      "iron_chorus": 24.0,
-      "razorline_riot": 29.0,
-      "cathedral_of_ash": 30.0,
-      "machine_reign": 28.0,
-      "frostfire_run": 28.0
+      "iron_chorus": 14.0,
+      "razorline_riot": 15.0,
+      "cathedral_of_ash": 15.0,
+      "machine_reign": 14.0,
+      "frostfire_run": 14.5
     },
     "pit_loss_learn": 0.5,
     "traffic_window": 2.5,

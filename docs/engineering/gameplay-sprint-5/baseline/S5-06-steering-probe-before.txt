@@ -1,0 +1,45 @@
+SP ST-01 step_response kart=hard_rock_kart speed0=4.0 steer=0.25 yaw_rate_tick1=0.457 yaw_rate_steady=0.457 tick1_share=0.999 path_rate_tick1=0.083 path_90pct_s=0.117 speed_after=4.03 radius=8.82 lat_accel=1.84 slip_deg=1.10
+SP ST-01 step_response kart=hard_rock_kart speed0=4.0 steer=0.50 yaw_rate_tick1=0.914 yaw_rate_steady=0.914 tick1_share=0.999 path_rate_tick1=0.166 path_90pct_s=0.117 speed_after=4.07 radius=4.45 lat_accel=3.72 slip_deg=2.19
+SP ST-01 step_response kart=hard_rock_kart speed0=4.0 steer=1.00 yaw_rate_tick1=1.827 yaw_rate_steady=1.825 tick1_share=1.001 path_rate_tick1=0.331 path_90pct_s=0.100 speed_after=4.22 radius=2.31 lat_accel=7.70 slip_deg=4.25
+SP ST-01 step_response kart=hard_rock_kart speed0=8.0 steer=0.25 yaw_rate_tick1=0.436 yaw_rate_steady=0.436 tick1_share=1.000 path_rate_tick1=0.079 path_90pct_s=0.100 speed_after=8.07 radius=18.50 lat_accel=3.52 slip_deg=1.04
+SP ST-01 step_response kart=hard_rock_kart speed0=8.0 steer=0.50 yaw_rate_tick1=0.873 yaw_rate_steady=0.872 tick1_share=1.001 path_rate_tick1=0.158 path_90pct_s=0.100 speed_after=8.18 radius=9.39 lat_accel=7.13 slip_deg=2.06
+SP ST-01 step_response kart=hard_rock_kart speed0=8.0 steer=1.00 yaw_rate_tick1=1.745 yaw_rate_steady=1.746 tick1_share=0.999 path_rate_tick1=0.316 path_90pct_s=0.117 speed_after=8.03 radius=4.60 lat_accel=14.03 slip_deg=4.17
+SP ST-01 step_response kart=hard_rock_kart speed0=12.0 steer=0.25 yaw_rate_tick1=0.416 yaw_rate_steady=0.415 tick1_share=1.001 path_rate_tick1=0.075 path_90pct_s=0.117 speed_after=12.11 radius=29.14 lat_accel=5.03 slip_deg=0.99
+SP ST-01 step_response kart=hard_rock_kart speed0=12.0 steer=0.50 yaw_rate_tick1=0.831 yaw_rate_steady=0.832 tick1_share=1.000 path_rate_tick1=0.151 path_90pct_s=0.117 speed_after=12.03 radius=14.46 lat_accel=10.00 slip_deg=1.98
+SP ST-01 step_response kart=hard_rock_kart speed0=12.0 steer=1.00 yaw_rate_tick1=1.663 yaw_rate_steady=1.664 tick1_share=0.999 path_rate_tick1=0.301 path_90pct_s=0.117 speed_after=11.99 radius=7.20 lat_accel=19.96 slip_deg=3.96
+SP ST-01 step_response kart=hard_rock_kart speed0=18.0 steer=0.25 yaw_rate_tick1=0.385 yaw_rate_steady=0.385 tick1_share=1.000 path_rate_tick1=0.070 path_90pct_s=0.117 speed_after=18.01 radius=46.79 lat_accel=6.93 slip_deg=0.91
+SP ST-01 step_response kart=hard_rock_kart speed0=18.0 steer=0.50 yaw_rate_tick1=0.770 yaw_rate_steady=0.770 tick1_share=1.000 path_rate_tick1=0.140 path_90pct_s=0.117 speed_after=17.99 radius=23.36 lat_accel=13.85 slip_deg=1.83
+SP ST-01 step_response kart=hard_rock_kart speed0=18.0 steer=1.00 yaw_rate_tick1=1.540 yaw_rate_steady=1.537 tick1_share=1.002 path_rate_tick1=0.279 path_90pct_s=0.117 speed_after=18.16 radius=11.82 lat_accel=27.91 slip_deg=3.64
+SP ST-01 step_response kart=hard_rock_kart speed0=24.0 steer=0.25 yaw_rate_tick1=0.354 yaw_rate_steady=0.354 tick1_share=0.999 path_rate_tick1=0.064 path_90pct_s=0.100 speed_after=24.02 radius=67.87 lat_accel=8.50 slip_deg=0.84
+SP ST-01 step_response kart=hard_rock_kart speed0=24.0 steer=0.50 yaw_rate_tick1=0.707 yaw_rate_steady=0.706 tick1_share=1.001 path_rate_tick1=0.128 path_90pct_s=0.117 speed_after=24.17 radius=34.23 lat_accel=17.07 slip_deg=1.67
+SP ST-01 step_response kart=hard_rock_kart speed0=24.0 steer=1.00 yaw_rate_tick1=1.414 yaw_rate_steady=1.413 tick1_share=1.001 path_rate_tick1=0.256 path_90pct_s=0.117 speed_after=24.14 radius=17.09 lat_accel=34.11 slip_deg=3.35
+SP ST-02 steady kart=hard_rock_kart speed=2.0 formula_yaw_rate=1.247 measured_yaw_rate=1.347 radius=1.61
+SP ST-02 steady kart=hard_rock_kart speed=4.0 formula_yaw_rate=1.830 measured_yaw_rate=1.826 radius=2.29
+SP ST-02 steady kart=hard_rock_kart speed=8.0 formula_yaw_rate=1.747 measured_yaw_rate=1.744 radius=4.68
+SP ST-02 steady kart=hard_rock_kart speed=12.0 formula_yaw_rate=1.664 measured_yaw_rate=1.664 radius=7.23
+SP ST-02 steady kart=hard_rock_kart speed=18.0 formula_yaw_rate=1.540 measured_yaw_rate=1.539 radius=11.72
+SP ST-02 steady kart=hard_rock_kart speed=24.0 formula_yaw_rate=1.416 measured_yaw_rate=1.414 radius=17.03
+SP ST-02 standstill kart=hard_rock_kart steer=1 yaw_after_1s_deg=0.0000 (no spinning on the spot)
+SP ST-03 reversal kart=hard_rock_kart speed=20 yaw_rate_flips_at_tick=1 path_rate_flips_at_tick=3 lateral_velocity_before=1.24 peak_in_first_0.5s=1.25 at_s=0.467 lateral_velocity_after_2s=1.24
+SP ST-03 neutral kart=hard_rock_kart speed=20 yaw_rate_tick1_after_release=0.000 lateral_velocity_at_release=0.834 lateral_below_0.1_after_s=0.117 path_turn_after_release_deg=3.53 nose_turn_after_release_deg=0.00
+SP ST-03 turn_speed_cost kart=hard_rock_kart speed_before=20.026 speed_after_3s_full_lock=20.011
+SP ST-04 analog response=LINEAR deadzone=0.20 sensitivity=1.00 stick:steer 0.05:0.000 0.10:0.000 0.15:0.000 0.19:0.000 0.20:0.000 0.21:0.210 0.25:0.250 0.30:0.300 0.40:0.400 0.50:0.500 0.60:0.600 0.75:0.750 0.90:0.900 1.00:1.000
+SP ST-04 analog response=SMOOTH deadzone=0.20 sensitivity=1.00 stick:steer 0.05:0.000 0.10:0.000 0.15:0.000 0.19:0.000 0.20:0.000 0.21:0.082 0.25:0.109 0.30:0.146 0.40:0.231 0.50:0.330 0.60:0.442 0.75:0.631 0.90:0.845 1.00:1.000
+SP ST-04 analog response=QUICK deadzone=0.20 sensitivity=1.00 stick:steer 0.05:0.000 0.10:0.000 0.15:0.000 0.19:0.000 0.20:0.000 0.21:0.335 0.25:0.379 0.30:0.431 0.40:0.527 0.50:0.616 0.60:0.699 0.75:0.818 0.90:0.929 1.00:1.000
+SP ST-04 deadzone_edge deadzone=0.00 first_stick_value_with_steering=0.0025 steer_there=0.003 yaw_rate_there_at_12ms=0.004 of_full=0.003
+SP ST-04 deadzone_edge deadzone=0.10 first_stick_value_with_steering=0.1025 steer_there=0.102 yaw_rate_there_at_12ms=0.171 of_full=0.102
+SP ST-04 deadzone_edge deadzone=0.20 first_stick_value_with_steering=0.2025 steer_there=0.203 yaw_rate_there_at_12ms=0.337 of_full=0.203
+SP ST-04 deadzone_edge deadzone=0.30 first_stick_value_with_steering=0.3025 steer_there=0.302 yaw_rate_there_at_12ms=0.503 of_full=0.302
+SP ST-04 deadzone_edge deadzone=0.40 first_stick_value_with_steering=0.4025 steer_there=0.403 yaw_rate_there_at_12ms=0.670 of_full=0.403
+SP ST-04 sensitivity sens=0.50 stick0.5=0.250 stick1.0=0.500 (LINEAR, deadzone 0.20; full input is clamped)
+SP ST-04 sensitivity sens=1.00 stick0.5=0.500 stick1.0=1.000 (LINEAR, deadzone 0.20; full input is clamped)
+SP ST-04 sensitivity sens=1.50 stick0.5=0.750 stick1.0=1.000 (LINEAR, deadzone 0.20; full input is clamped)
+SP ST-04 variant_rescaled_NOT_APPLIED deadzone=0.20 stick:steer 0.20:0.000 0.21:0.012 0.25:0.062 0.30:0.125 0.40:0.250 0.50:0.375 0.60:0.500 0.75:0.688 0.90:0.875 1.00:1.000
+SP ST-05 chain events_to_nose_ticks=0 steer_read=1.00 yaw_change_first_step_deg=1.5241 (digital pad value 1.0)
+SP ST-05 keyboard key_a_press steer_in_first_read=1.00 (digital: full lock at once)
+SP ST-05 keyboard key_a_release steer_in_first_read=0.00
+SP ST-06 air_half_second kart=hard_rock_kart nose_turn_deg=16.42 path_turn_deg=12.81
+SP ST-06 air kart=hard_rock_kart ground_yaw_rate=1.498 air_yaw_rate=0.567 share=0.379 air_steering=0.38
+SP ST-06 respawn yaw_rate_with_stick_held_at_standstill=0.0000 speed_after_reset=0.000
+SP ST-06 both_keys steer=0.00
+SP ST-06 yaw_scale scale=0.9 ratio=0.900

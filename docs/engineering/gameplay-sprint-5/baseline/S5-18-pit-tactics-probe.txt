@@ -1,0 +1,151 @@
+# S5-18 pit tactics probe (tools/validation/pit_tactics_probe.lua), start commit c326d496
+# 1. LANE LOSS (loss mode): three staggered single stops per race, AI strategy off; authored = tactics.pit_loss before the change
+PT LOSS cathedral_of_ash seed=731 driver=11 lap=3 place_in=10 believed_loss=23.5 authored=30.0 | lane: visit=30.1s lane_length=354m measured_loss=15.1s waiting=0.0s held=0.0s | observed: pit lap 17.7s, with the lap after 5.8s | fitted=true
+PT LOSS cathedral_of_ash seed=731 driver=3 lap=1 place_in=8 believed_loss=30.0 authored=30.0 | lane: visit=30.3s lane_length=354m measured_loss=15.3s waiting=0.0s held=0.0s | observed: pit lap 21.3s, with the lap after 19.8s | fitted=true
+PT LOSS frostfire_run seed=731 driver=11 lap=3 place_in=5 believed_loss=18.6 authored=28.0 | lane: visit=23.6s lane_length=221m measured_loss=14.4s waiting=0.0s held=0.0s | observed: pit lap 10.8s, with the lap after 10.7s | fitted=true
+PT LOSS frostfire_run seed=731 driver=3 lap=1 place_in=6 believed_loss=28.0 authored=28.0 | lane: visit=23.8s lane_length=221m measured_loss=14.6s waiting=0.0s held=0.0s | observed: pit lap 12.4s, with the lap after 13.5s | fitted=true
+PT LOSS frostfire_run seed=731 driver=7 lap=2 place_in=3 believed_loss=21.8 authored=28.0 | lane: visit=23.6s lane_length=221m measured_loss=14.4s waiting=0.0s held=0.0s | observed: pit lap 9.7s, with the lap after 9.1s | fitted=true
+PT LOSS iron_chorus seed=731 driver=3 lap=1 place_in=11 believed_loss=24.0 authored=24.0 | lane: visit=22.3s lane_length=208m measured_loss=14.1s waiting=0.0s held=0.0s | observed: pit lap 20.5s, with the lap after 19.9s | fitted=true
+PT LOSS iron_chorus seed=731 driver=7 lap=2 place_in=11 believed_loss=19.3 authored=24.0 | lane: visit=21.9s lane_length=208m measured_loss=13.7s waiting=0.0s held=0.0s | observed: pit lap 9.5s, with the lap after 2.2s | fitted=true
+PT LOSS iron_chorus seed=977 driver=3 lap=1 place_in=7 believed_loss=24.0 authored=24.0 | lane: visit=22.5s lane_length=208m measured_loss=14.0s waiting=0.0s held=0.0s | observed: pit lap 17.1s, with the lap after 18.2s | fitted=true
+PT LOSS iron_chorus seed=977 driver=7 lap=2 place_in=7 believed_loss=19.4 authored=24.0 | lane: visit=21.3s lane_length=208m measured_loss=12.8s waiting=0.0s held=0.0s | observed: pit lap 17.1s, with the lap after 19.5s | fitted=true
+PT LOSS machine_reign seed=731 driver=11 lap=3 place_in=4 believed_loss=18.5 authored=28.0 | lane: visit=23.5s lane_length=222m measured_loss=14.1s waiting=0.0s held=0.0s | observed: pit lap 16.3s, with the lap after 11.0s | fitted=true
+PT LOSS machine_reign seed=731 driver=3 lap=1 place_in=9 believed_loss=28.0 authored=28.0 | lane: visit=23.8s lane_length=222m measured_loss=14.3s waiting=0.0s held=0.0s | observed: pit lap 12.7s, with the lap after 12.2s | fitted=true
+PT LOSS machine_reign seed=731 driver=7 lap=2 place_in=4 believed_loss=21.8 authored=28.0 | lane: visit=23.4s lane_length=222m measured_loss=13.9s waiting=0.0s held=0.0s | observed: pit lap 16.7s, with the lap after 17.5s | fitted=true
+PT LOSS machine_reign seed=977 driver=11 lap=3 place_in=1 believed_loss=18.1 authored=28.0 | lane: visit=22.9s lane_length=222m measured_loss=13.5s waiting=0.0s held=0.0s | observed: pit lap 9.0s, with the lap after 1.5s | fitted=true
+PT LOSS machine_reign seed=977 driver=3 lap=1 place_in=11 believed_loss=28.0 authored=28.0 | lane: visit=23.6s lane_length=222m measured_loss=14.2s waiting=0.0s held=0.0s | observed: pit lap 16.8s, with the lap after 18.3s | fitted=true
+PT LOSS machine_reign seed=977 driver=7 lap=2 place_in=2 believed_loss=21.7 authored=28.0 | lane: visit=22.6s lane_length=222m measured_loss=13.2s waiting=0.0s held=0.0s | observed: pit lap 13.7s, with the lap after 10.5s | fitted=true
+PT LOSS razorline_riot seed=731 driver=11 lap=3 place_in=3 believed_loss=19.3 authored=29.0 | lane: visit=28.8s lane_length=334m measured_loss=15.2s waiting=0.0s held=0.0s | observed: pit lap 11.5s, with the lap after 8.0s | fitted=true
+PT LOSS razorline_riot seed=731 driver=3 lap=1 place_in=4 believed_loss=29.0 authored=29.0 | lane: visit=29.6s lane_length=334m measured_loss=16.0s waiting=0.0s held=0.0s | observed: pit lap 15.4s, with the lap after 14.8s | fitted=true
+PT LOSS razorline_riot seed=731 driver=7 lap=2 place_in=11 believed_loss=22.7 authored=29.0 | lane: visit=28.8s lane_length=334m measured_loss=15.2s waiting=0.0s held=0.0s | observed: pit lap 11.0s, with the lap after 4.2s | fitted=true
+PT LOSS razorline_riot seed=977 driver=11 lap=3 place_in=3 believed_loss=18.9 authored=29.0 | lane: visit=28.0s lane_length=334m measured_loss=14.1s waiting=0.0s held=0.0s | observed: pit lap 15.8s, with the lap after 14.2s | fitted=true
+PT LOSS razorline_riot seed=977 driver=3 lap=1 place_in=6 believed_loss=29.0 authored=29.0 | lane: visit=29.4s lane_length=334m measured_loss=15.4s waiting=0.0s held=0.0s | observed: pit lap 18.3s, with the lap after 17.2s | fitted=true
+PT LOSS razorline_riot seed=977 driver=7 lap=2 place_in=10 believed_loss=22.8 authored=29.0 | lane: visit=28.0s lane_length=334m measured_loss=14.0s waiting=0.0s held=0.0s | observed: pit lap 16.6s, with the lap after 16.5s | fitted=true
+PT LOSS SUMMARY cathedral_of_ash seed=731 stops=2 learned_at_end=20.1 authored=30.0
+PT LOSS SUMMARY frostfire_run seed=731 stops=3 learned_at_end=16.9 authored=28.0
+PT LOSS SUMMARY iron_chorus seed=731 stops=2 learned_at_end=16.8 authored=24.0
+PT LOSS SUMMARY iron_chorus seed=977 stops=2 learned_at_end=16.6 authored=24.0
+PT LOSS SUMMARY machine_reign seed=731 stops=3 learned_at_end=16.7 authored=28.0
+PT LOSS SUMMARY machine_reign seed=977 stops=3 learned_at_end=16.2 authored=28.0
+PT LOSS SUMMARY razorline_riot seed=731 stops=3 learned_at_end=17.6 authored=29.0
+PT LOSS SUMMARY razorline_riot seed=977 stops=3 learned_at_end=17.1 authored=29.0
+
+# 2. ROAD SOURCE (road mode): choice of strategy.compound on the race road vs the kart's own band, every 2 s per AI, 7 laps, seed 731
+PT ROAD frostfire_run snow_front seed=731 laps=7 samples=4166 choice_differs=0 (0.0%) max_wet_difference_global_vs_local=0.00
+PT ROAD iron_chorus rain_front seed=731 laps=7 samples=2986 choice_differs=11 (0.4%) max_wet_difference_global_vs_local=0.11
+PT ROAD iron_chorus storm seed=731 laps=7 samples=3150 choice_differs=0 (0.0%) max_wet_difference_global_vs_local=0.18
+PT ROAD iron_chorus unstable seed=731 laps=7 samples=2898 choice_differs=0 (0.0%) max_wet_difference_global_vs_local=0.14
+PT ROAD machine_reign rain_front seed=731 laps=7 samples=3802 choice_differs=19 (0.5%) max_wet_difference_global_vs_local=0.11
+PT ROAD machine_reign storm seed=731 laps=7 samples=4013 choice_differs=0 (0.0%) max_wet_difference_global_vs_local=0.14
+PT ROAD machine_reign unstable seed=731 laps=7 samples=3782 choice_differs=0 (0.0%) max_wet_difference_global_vs_local=0.15
+PT ROAD razorline_riot rain_front seed=731 laps=7 samples=3038 choice_differs=14 (0.5%) max_wet_difference_global_vs_local=0.11
+PT ROAD razorline_riot storm seed=731 laps=7 samples=3221 choice_differs=0 (0.0%) max_wet_difference_global_vs_local=0.18
+PT ROAD razorline_riot unstable seed=731 laps=7 samples=2962 choice_differs=0 (0.0%) max_wet_difference_global_vs_local=0.13
+
+# 3. RACES before the change (authored 24-30 s), 9 and 11 laps, stable_clear, seeds 731 / 741
+PT RACE SUMMARY cathedral_of_ash stable_clear seed=731 laps=11 authored=data stops=13 place_error_mean=0.23 (expected minus observed places lost, 13 stops) bad_by_3_or_more=0 field_median_finish=1086.7s
+PT RACE SUMMARY cathedral_of_ash stable_clear seed=731 laps=9 authored=data stops=13 place_error_mean=-0.08 (expected minus observed places lost, 13 stops) bad_by_3_or_more=2 field_median_finish=881.9s
+PT RACE SUMMARY cathedral_of_ash stable_clear seed=741 laps=11 authored=data stops=12 place_error_mean=0.67 (expected minus observed places lost, 12 stops) bad_by_3_or_more=2 field_median_finish=1086.8s
+PT RACE SUMMARY cathedral_of_ash stable_clear seed=741 laps=9 authored=data stops=10 place_error_mean=0.00 (expected minus observed places lost, 10 stops) bad_by_3_or_more=0 field_median_finish=882.9s
+PT RACE SUMMARY frostfire_run stable_clear seed=731 laps=11 authored=data stops=11 place_error_mean=1.18 (expected minus observed places lost, 11 stops) bad_by_3_or_more=5 field_median_finish=1089.7s
+PT RACE SUMMARY frostfire_run stable_clear seed=731 laps=9 authored=data stops=6 place_error_mean=-0.50 (expected minus observed places lost, 6 stops) bad_by_3_or_more=1 field_median_finish=896.1s
+PT RACE SUMMARY frostfire_run stable_clear seed=741 laps=11 authored=data stops=11 place_error_mean=0.27 (expected minus observed places lost, 11 stops) bad_by_3_or_more=0 field_median_finish=1097.7s
+PT RACE SUMMARY frostfire_run stable_clear seed=741 laps=9 authored=data stops=11 place_error_mean=-0.45 (expected minus observed places lost, 11 stops) bad_by_3_or_more=1 field_median_finish=898.0s
+PT RACE SUMMARY iron_chorus stable_clear seed=731 laps=11 authored=data stops=7 place_error_mean=0.43 (expected minus observed places lost, 7 stops) bad_by_3_or_more=0 field_median_finish=839.1s
+PT RACE SUMMARY iron_chorus stable_clear seed=731 laps=9 authored=data stops=0 place_error_mean=- (expected minus observed places lost, 0 stops) bad_by_3_or_more=0 field_median_finish=693.7s
+PT RACE SUMMARY iron_chorus stable_clear seed=741 laps=11 authored=data stops=9 place_error_mean=-1.11 (expected minus observed places lost, 9 stops) bad_by_3_or_more=3 field_median_finish=832.4s
+PT RACE SUMMARY iron_chorus stable_clear seed=741 laps=9 authored=data stops=0 place_error_mean=- (expected minus observed places lost, 0 stops) bad_by_3_or_more=0 field_median_finish=683.8s
+PT RACE SUMMARY machine_reign stable_clear seed=731 laps=11 authored=data stops=12 place_error_mean=0.83 (expected minus observed places lost, 12 stops) bad_by_3_or_more=2 field_median_finish=1062.5s
+PT RACE SUMMARY machine_reign stable_clear seed=731 laps=9 authored=data stops=11 place_error_mean=0.64 (expected minus observed places lost, 11 stops) bad_by_3_or_more=4 field_median_finish=864.4s
+PT RACE SUMMARY machine_reign stable_clear seed=741 laps=11 authored=data stops=11 place_error_mean=0.91 (expected minus observed places lost, 11 stops) bad_by_3_or_more=2 field_median_finish=1071.3s
+PT RACE SUMMARY machine_reign stable_clear seed=741 laps=9 authored=data stops=10 place_error_mean=-0.50 (expected minus observed places lost, 10 stops) bad_by_3_or_more=3 field_median_finish=862.8s
+PT RACE SUMMARY razorline_riot stable_clear seed=731 laps=11 authored=data stops=6 place_error_mean=0.50 (expected minus observed places lost, 6 stops) bad_by_3_or_more=0 field_median_finish=863.6s
+PT RACE SUMMARY razorline_riot stable_clear seed=731 laps=9 authored=data stops=0 place_error_mean=- (expected minus observed places lost, 0 stops) bad_by_3_or_more=0 field_median_finish=702.2s
+PT RACE SUMMARY razorline_riot stable_clear seed=741 laps=11 authored=data stops=8 place_error_mean=0.00 (expected minus observed places lost, 8 stops) bad_by_3_or_more=0 field_median_finish=859.2s
+PT RACE SUMMARY razorline_riot stable_clear seed=741 laps=9 authored=data stops=1 place_error_mean=0.00 (expected minus observed places lost, 1 stops) bad_by_3_or_more=0 field_median_finish=708.4s
+
+# 3b. RACES with the measured values as override (A/B)
+PT RACE SUMMARY cathedral_of_ash stable_clear seed=731 laps=11 authored=15.2 stops=13 place_error_mean=0.15 (expected minus observed places lost, 13 stops) bad_by_3_or_more=0 field_median_finish=1086.7s
+PT RACE SUMMARY cathedral_of_ash stable_clear seed=731 laps=9 authored=15.2 stops=12 place_error_mean=-0.42 (expected minus observed places lost, 12 stops) bad_by_3_or_more=1 field_median_finish=883.3s
+PT RACE SUMMARY cathedral_of_ash stable_clear seed=741 laps=11 authored=15.2 stops=12 place_error_mean=0.25 (expected minus observed places lost, 12 stops) bad_by_3_or_more=1 field_median_finish=1086.8s
+PT RACE SUMMARY cathedral_of_ash stable_clear seed=741 laps=9 authored=15.2 stops=11 place_error_mean=0.09 (expected minus observed places lost, 11 stops) bad_by_3_or_more=3 field_median_finish=875.0s
+PT RACE SUMMARY frostfire_run stable_clear seed=731 laps=11 authored=14.5 stops=11 place_error_mean=0.00 (expected minus observed places lost, 11 stops) bad_by_3_or_more=0 field_median_finish=1088.5s
+PT RACE SUMMARY frostfire_run stable_clear seed=731 laps=9 authored=14.5 stops=10 place_error_mean=-1.10 (expected minus observed places lost, 10 stops) bad_by_3_or_more=2 field_median_finish=892.6s
+PT RACE SUMMARY frostfire_run stable_clear seed=741 laps=11 authored=14.5 stops=11 place_error_mean=0.64 (expected minus observed places lost, 11 stops) bad_by_3_or_more=2 field_median_finish=1105.3s
+PT RACE SUMMARY frostfire_run stable_clear seed=741 laps=9 authored=14.5 stops=11 place_error_mean=-0.64 (expected minus observed places lost, 11 stops) bad_by_3_or_more=1 field_median_finish=898.0s
+PT RACE SUMMARY iron_chorus stable_clear seed=731 laps=11 authored=14.0 stops=7 place_error_mean=0.14 (expected minus observed places lost, 7 stops) bad_by_3_or_more=0 field_median_finish=841.2s
+PT RACE SUMMARY iron_chorus stable_clear seed=731 laps=9 authored=14.0 stops=2 place_error_mean=0.00 (expected minus observed places lost, 2 stops) bad_by_3_or_more=0 field_median_finish=693.2s
+PT RACE SUMMARY iron_chorus stable_clear seed=741 laps=11 authored=14.0 stops=10 place_error_mean=-0.20 (expected minus observed places lost, 10 stops) bad_by_3_or_more=0 field_median_finish=825.7s
+PT RACE SUMMARY iron_chorus stable_clear seed=741 laps=9 authored=14.0 stops=2 place_error_mean=0.00 (expected minus observed places lost, 2 stops) bad_by_3_or_more=0 field_median_finish=682.7s
+PT RACE SUMMARY machine_reign stable_clear seed=731 laps=11 authored=14.0 stops=12 place_error_mean=0.17 (expected minus observed places lost, 12 stops) bad_by_3_or_more=2 field_median_finish=1062.5s
+PT RACE SUMMARY machine_reign stable_clear seed=731 laps=9 authored=14.0 stops=11 place_error_mean=1.36 (expected minus observed places lost, 11 stops) bad_by_3_or_more=3 field_median_finish=859.5s
+PT RACE SUMMARY machine_reign stable_clear seed=741 laps=11 authored=14.0 stops=11 place_error_mean=0.64 (expected minus observed places lost, 11 stops) bad_by_3_or_more=2 field_median_finish=1071.3s
+PT RACE SUMMARY machine_reign stable_clear seed=741 laps=9 authored=14.0 stops=11 place_error_mean=0.09 (expected minus observed places lost, 11 stops) bad_by_3_or_more=1 field_median_finish=870.9s
+PT RACE SUMMARY razorline_riot stable_clear seed=731 laps=11 authored=15.2 stops=7 place_error_mean=0.57 (expected minus observed places lost, 7 stops) bad_by_3_or_more=1 field_median_finish=858.6s
+PT RACE SUMMARY razorline_riot stable_clear seed=731 laps=9 authored=15.2 stops=4 place_error_mean=0.00 (expected minus observed places lost, 4 stops) bad_by_3_or_more=0 field_median_finish=700.4s
+PT RACE SUMMARY razorline_riot stable_clear seed=741 laps=11 authored=15.2 stops=8 place_error_mean=-0.38 (expected minus observed places lost, 8 stops) bad_by_3_or_more=0 field_median_finish=861.9s
+PT RACE SUMMARY razorline_riot stable_clear seed=741 laps=9 authored=15.2 stops=2 place_error_mean=0.00 (expected minus observed places lost, 2 stops) bad_by_3_or_more=0 field_median_finish=703.4s
+
+# 4. RACES after the change (data file)
+PT RACE SUMMARY cathedral_of_ash stable_clear seed=731 laps=11 authored=data stops=13 place_error_mean=0.15 (expected minus observed places lost, 13 stops) bad_by_3_or_more=0 field_median_finish=1086.7s
+PT RACE SUMMARY cathedral_of_ash stable_clear seed=731 laps=9 authored=data stops=12 place_error_mean=-0.42 (expected minus observed places lost, 12 stops) bad_by_3_or_more=1 field_median_finish=883.3s
+PT RACE SUMMARY cathedral_of_ash stable_clear seed=741 laps=11 authored=data stops=12 place_error_mean=0.25 (expected minus observed places lost, 12 stops) bad_by_3_or_more=1 field_median_finish=1086.8s
+PT RACE SUMMARY cathedral_of_ash stable_clear seed=741 laps=9 authored=data stops=11 place_error_mean=0.09 (expected minus observed places lost, 11 stops) bad_by_3_or_more=3 field_median_finish=875.0s
+PT RACE SUMMARY frostfire_run stable_clear seed=731 laps=11 authored=data stops=11 place_error_mean=0.00 (expected minus observed places lost, 11 stops) bad_by_3_or_more=0 field_median_finish=1088.5s
+PT RACE SUMMARY frostfire_run stable_clear seed=731 laps=9 authored=data stops=10 place_error_mean=-1.10 (expected minus observed places lost, 10 stops) bad_by_3_or_more=2 field_median_finish=892.6s
+PT RACE SUMMARY frostfire_run stable_clear seed=741 laps=11 authored=data stops=11 place_error_mean=0.64 (expected minus observed places lost, 11 stops) bad_by_3_or_more=2 field_median_finish=1105.3s
+PT RACE SUMMARY frostfire_run stable_clear seed=741 laps=9 authored=data stops=11 place_error_mean=-0.64 (expected minus observed places lost, 11 stops) bad_by_3_or_more=1 field_median_finish=898.0s
+PT RACE SUMMARY iron_chorus stable_clear seed=731 laps=11 authored=data stops=7 place_error_mean=0.14 (expected minus observed places lost, 7 stops) bad_by_3_or_more=0 field_median_finish=841.2s
+PT RACE SUMMARY iron_chorus stable_clear seed=731 laps=9 authored=data stops=2 place_error_mean=0.00 (expected minus observed places lost, 2 stops) bad_by_3_or_more=0 field_median_finish=693.2s
+PT RACE SUMMARY iron_chorus stable_clear seed=741 laps=11 authored=data stops=10 place_error_mean=-0.20 (expected minus observed places lost, 10 stops) bad_by_3_or_more=0 field_median_finish=825.7s
+PT RACE SUMMARY iron_chorus stable_clear seed=741 laps=9 authored=data stops=2 place_error_mean=0.00 (expected minus observed places lost, 2 stops) bad_by_3_or_more=0 field_median_finish=682.7s
+PT RACE SUMMARY machine_reign stable_clear seed=731 laps=11 authored=data stops=12 place_error_mean=0.17 (expected minus observed places lost, 12 stops) bad_by_3_or_more=2 field_median_finish=1062.5s
+PT RACE SUMMARY machine_reign stable_clear seed=731 laps=9 authored=data stops=11 place_error_mean=1.36 (expected minus observed places lost, 11 stops) bad_by_3_or_more=3 field_median_finish=859.5s
+PT RACE SUMMARY machine_reign stable_clear seed=741 laps=11 authored=data stops=11 place_error_mean=0.64 (expected minus observed places lost, 11 stops) bad_by_3_or_more=2 field_median_finish=1071.3s
+PT RACE SUMMARY machine_reign stable_clear seed=741 laps=9 authored=data stops=11 place_error_mean=0.09 (expected minus observed places lost, 11 stops) bad_by_3_or_more=1 field_median_finish=870.9s
+PT RACE SUMMARY razorline_riot stable_clear seed=731 laps=11 authored=data stops=7 place_error_mean=0.57 (expected minus observed places lost, 7 stops) bad_by_3_or_more=1 field_median_finish=858.6s
+PT RACE SUMMARY razorline_riot stable_clear seed=731 laps=9 authored=data stops=4 place_error_mean=0.00 (expected minus observed places lost, 4 stops) bad_by_3_or_more=0 field_median_finish=700.4s
+PT RACE SUMMARY razorline_riot stable_clear seed=741 laps=11 authored=data stops=8 place_error_mean=-0.38 (expected minus observed places lost, 8 stops) bad_by_3_or_more=0 field_median_finish=861.9s
+PT RACE SUMMARY razorline_riot stable_clear seed=741 laps=9 authored=data stops=2 place_error_mean=0.00 (expected minus observed places lost, 2 stops) bad_by_3_or_more=0 field_median_finish=703.4s
+
+# 5. SHORT RACES 5 and 7 laps (old override and new data)
+PT RACE SUMMARY cathedral_of_ash stable_clear seed=731 laps=5 authored=30.0 stops=0 place_error_mean=- (expected minus observed places lost, 0 stops) bad_by_3_or_more=0 field_median_finish=483.8s
+PT RACE SUMMARY cathedral_of_ash stable_clear seed=731 laps=5 authored=data stops=1 place_error_mean=0.00 (expected minus observed places lost, 1 stops) bad_by_3_or_more=0 field_median_finish=483.8s
+PT RACE SUMMARY cathedral_of_ash stable_clear seed=731 laps=7 authored=30.0 stops=5 place_error_mean=-0.40 (expected minus observed places lost, 5 stops) bad_by_3_or_more=0 field_median_finish=692.1s
+PT RACE SUMMARY cathedral_of_ash stable_clear seed=731 laps=7 authored=data stops=5 place_error_mean=-0.20 (expected minus observed places lost, 5 stops) bad_by_3_or_more=0 field_median_finish=692.6s
+PT RACE SUMMARY cathedral_of_ash stable_clear seed=741 laps=5 authored=30.0 stops=0 place_error_mean=- (expected minus observed places lost, 0 stops) bad_by_3_or_more=0 field_median_finish=485.3s
+PT RACE SUMMARY cathedral_of_ash stable_clear seed=741 laps=5 authored=data stops=1 place_error_mean=0.00 (expected minus observed places lost, 1 stops) bad_by_3_or_more=0 field_median_finish=485.3s
+PT RACE SUMMARY cathedral_of_ash stable_clear seed=741 laps=7 authored=30.0 stops=3 place_error_mean=0.00 (expected minus observed places lost, 3 stops) bad_by_3_or_more=0 field_median_finish=693.2s
+PT RACE SUMMARY cathedral_of_ash stable_clear seed=741 laps=7 authored=data stops=3 place_error_mean=-0.33 (expected minus observed places lost, 3 stops) bad_by_3_or_more=0 field_median_finish=691.0s
+PT RACE SUMMARY frostfire_run stable_clear seed=731 laps=5 authored=28.0 stops=0 place_error_mean=- (expected minus observed places lost, 0 stops) bad_by_3_or_more=0 field_median_finish=483.4s
+PT RACE SUMMARY frostfire_run stable_clear seed=731 laps=5 authored=data stops=0 place_error_mean=- (expected minus observed places lost, 0 stops) bad_by_3_or_more=0 field_median_finish=487.4s
+PT RACE SUMMARY frostfire_run stable_clear seed=731 laps=7 authored=28.0 stops=2 place_error_mean=0.00 (expected minus observed places lost, 2 stops) bad_by_3_or_more=0 field_median_finish=691.3s
+PT RACE SUMMARY frostfire_run stable_clear seed=731 laps=7 authored=data stops=2 place_error_mean=-0.50 (expected minus observed places lost, 2 stops) bad_by_3_or_more=0 field_median_finish=691.3s
+PT RACE SUMMARY frostfire_run stable_clear seed=741 laps=5 authored=28.0 stops=0 place_error_mean=- (expected minus observed places lost, 0 stops) bad_by_3_or_more=0 field_median_finish=498.1s
+PT RACE SUMMARY frostfire_run stable_clear seed=741 laps=5 authored=data stops=2 place_error_mean=0.00 (expected minus observed places lost, 2 stops) bad_by_3_or_more=0 field_median_finish=497.1s
+PT RACE SUMMARY frostfire_run stable_clear seed=741 laps=7 authored=28.0 stops=6 place_error_mean=0.00 (expected minus observed places lost, 6 stops) bad_by_3_or_more=1 field_median_finish=707.9s
+PT RACE SUMMARY frostfire_run stable_clear seed=741 laps=7 authored=data stops=7 place_error_mean=0.29 (expected minus observed places lost, 7 stops) bad_by_3_or_more=0 field_median_finish=700.5s
+PT RACE SUMMARY iron_chorus stable_clear seed=731 laps=5 authored=24.0 stops=0 place_error_mean=- (expected minus observed places lost, 0 stops) bad_by_3_or_more=0 field_median_finish=370.9s
+PT RACE SUMMARY iron_chorus stable_clear seed=731 laps=5 authored=data stops=0 place_error_mean=- (expected minus observed places lost, 0 stops) bad_by_3_or_more=0 field_median_finish=370.9s
+PT RACE SUMMARY iron_chorus stable_clear seed=731 laps=7 authored=24.0 stops=0 place_error_mean=- (expected minus observed places lost, 0 stops) bad_by_3_or_more=0 field_median_finish=527.7s
+PT RACE SUMMARY iron_chorus stable_clear seed=731 laps=7 authored=data stops=1 place_error_mean=0.00 (expected minus observed places lost, 1 stops) bad_by_3_or_more=0 field_median_finish=527.7s
+PT RACE SUMMARY iron_chorus stable_clear seed=741 laps=5 authored=24.0 stops=0 place_error_mean=- (expected minus observed places lost, 0 stops) bad_by_3_or_more=0 field_median_finish=366.2s
+PT RACE SUMMARY iron_chorus stable_clear seed=741 laps=5 authored=data stops=0 place_error_mean=- (expected minus observed places lost, 0 stops) bad_by_3_or_more=0 field_median_finish=366.2s
+PT RACE SUMMARY iron_chorus stable_clear seed=741 laps=7 authored=24.0 stops=0 place_error_mean=- (expected minus observed places lost, 0 stops) bad_by_3_or_more=0 field_median_finish=519.0s
+PT RACE SUMMARY iron_chorus stable_clear seed=741 laps=7 authored=data stops=0 place_error_mean=- (expected minus observed places lost, 0 stops) bad_by_3_or_more=0 field_median_finish=519.0s
+PT RACE SUMMARY machine_reign stable_clear seed=731 laps=5 authored=28.0 stops=0 place_error_mean=- (expected minus observed places lost, 0 stops) bad_by_3_or_more=0 field_median_finish=476.5s
+PT RACE SUMMARY machine_reign stable_clear seed=731 laps=5 authored=data stops=0 place_error_mean=- (expected minus observed places lost, 0 stops) bad_by_3_or_more=0 field_median_finish=476.5s
+PT RACE SUMMARY machine_reign stable_clear seed=731 laps=7 authored=28.0 stops=3 place_error_mean=0.00 (expected minus observed places lost, 3 stops) bad_by_3_or_more=0 field_median_finish=682.4s
+PT RACE SUMMARY machine_reign stable_clear seed=731 laps=7 authored=data stops=5 place_error_mean=-0.60 (expected minus observed places lost, 5 stops) bad_by_3_or_more=0 field_median_finish=683.2s
+PT RACE SUMMARY machine_reign stable_clear seed=741 laps=5 authored=28.0 stops=0 place_error_mean=- (expected minus observed places lost, 0 stops) bad_by_3_or_more=0 field_median_finish=472.1s
+PT RACE SUMMARY machine_reign stable_clear seed=741 laps=5 authored=data stops=0 place_error_mean=- (expected minus observed places lost, 0 stops) bad_by_3_or_more=0 field_median_finish=472.1s
+PT RACE SUMMARY machine_reign stable_clear seed=741 laps=7 authored=28.0 stops=1 place_error_mean=0.00 (expected minus observed places lost, 1 stops) bad_by_3_or_more=0 field_median_finish=688.7s
+PT RACE SUMMARY machine_reign stable_clear seed=741 laps=7 authored=data stops=4 place_error_mean=0.50 (expected minus observed places lost, 4 stops) bad_by_3_or_more=0 field_median_finish=681.6s
+PT RACE SUMMARY razorline_riot stable_clear seed=731 laps=5 authored=29.0 stops=0 place_error_mean=- (expected minus observed places lost, 0 stops) bad_by_3_or_more=0 field_median_finish=381.0s
+PT RACE SUMMARY razorline_riot stable_clear seed=731 laps=5 authored=data stops=0 place_error_mean=- (expected minus observed places lost, 0 stops) bad_by_3_or_more=0 field_median_finish=381.0s
+PT RACE SUMMARY razorline_riot stable_clear seed=731 laps=7 authored=29.0 stops=0 place_error_mean=- (expected minus observed places lost, 0 stops) bad_by_3_or_more=0 field_median_finish=535.8s
+PT RACE SUMMARY razorline_riot stable_clear seed=731 laps=7 authored=data stops=0 place_error_mean=- (expected minus observed places lost, 0 stops) bad_by_3_or_more=0 field_median_finish=535.8s
+PT RACE SUMMARY razorline_riot stable_clear seed=741 laps=5 authored=29.0 stops=0 place_error_mean=- (expected minus observed places lost, 0 stops) bad_by_3_or_more=0 field_median_finish=386.2s
+PT RACE SUMMARY razorline_riot stable_clear seed=741 laps=5 authored=data stops=0 place_error_mean=- (expected minus observed places lost, 0 stops) bad_by_3_or_more=0 field_median_finish=386.2s
+PT RACE SUMMARY razorline_riot stable_clear seed=741 laps=7 authored=29.0 stops=0 place_error_mean=- (expected minus observed places lost, 0 stops) bad_by_3_or_more=0 field_median_finish=540.7s
+PT RACE SUMMARY razorline_riot stable_clear seed=741 laps=7 authored=data stops=1 place_error_mean=0.00 (expected minus observed places lost, 1 stops) bad_by_3_or_more=0 field_median_finish=537.1s

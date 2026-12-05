@@ -1,0 +1,178 @@
+GP GP-01 road="dry" grip=1.000 slide=1.000 exit=1.000 brake=1.000 traction=1.000 steer=1.000 speed=1.000 lat_limit=none snow_share=0.00
+GP GP-01 road="damp 0.25" grip=0.974 slide=0.973 exit=0.962 brake=0.977 traction=0.992 steer=0.994 speed=1.000 lat_limit=33.13 snow_share=0.00
+GP GP-01 road="wet 0.50" grip=0.941 slide=0.939 exit=0.913 brake=0.948 traction=0.983 steer=0.987 speed=1.000 lat_limit=28.11 snow_share=0.00
+GP GP-01 road="wet 0.85" grip=0.889 slide=0.885 exit=0.835 brake=0.901 traction=0.967 steer=0.975 speed=1.000 lat_limit=25.20 snow_share=0.00
+GP GP-01 road="rain 1.0 + wet 1.0" grip=0.845 slide=0.839 exit=0.770 brake=0.862 traction=0.954 steer=0.966 speed=1.000 lat_limit=23.96 snow_share=0.00
+GP GP-01 road="loose snow 0.30" grip=0.931 slide=0.947 exit=0.926 brake=0.952 traction=0.981 steer=0.989 speed=1.000 lat_limit=26.82 snow_share=1.00
+GP GP-01 road="loose snow 0.75" grip=0.811 slide=0.854 exit=0.796 brake=0.869 traction=0.949 steer=0.971 speed=1.000 lat_limit=22.98 snow_share=1.00
+GP GP-01 road="packed snow 0.75" grip=0.709 slide=0.752 exit=0.723 brake=0.752 traction=0.971 steer=0.964 speed=1.000 lat_limit=20.09 snow_share=1.00
+GP GP-01 road="slush 0.75/0.65" grip=0.847 slide=0.876 exit=0.825 brake=0.869 traction=0.781 steer=0.949 speed=0.927 lat_limit=24.01 snow_share=0.60
+GP GP-01 road="heavy snow 1.0" grip=0.740 slide=0.800 exit=0.720 brake=0.820 traction=0.930 steer=0.960 speed=1.000 lat_limit=20.98 snow_share=1.00
+GP GP-01 offroad top_speed_factor=0.62 (controller: maximum_speed x off_road_multiplier; the grip is not changed, only the cap)
+GP GP-01 track=iron_chorus grip_zones=none
+GP GP-01 track=razorline_riot grip_zones=none
+GP GP-01 track=cathedral_of_ash grip_zones=none
+GP GP-01 track=machine_reign grip_zones=none
+GP GP-01 track=frostfire_run grip_zones=ice_lake(grip=0.74,steer=1.12,charge=1.40,nodes=27..46) ice_shelf(grip=0.70,steer=1.12,charge=1.40,nodes=211..219) ice_glaze(grip=0.72,steer=1.12,charge=1.40,nodes=298..300)
+GP GP-01 tyre compound=dry road="dry" grip_scale by condition 1.0:1.000 0.7:1.000 0.5:0.900 0.3:0.780 0.0:0.540
+GP GP-01 tyre compound=dry road="wet 0.85" grip_scale by condition 1.0:0.885 0.7:0.885 0.5:0.796 0.3:0.690 0.0:0.478
+GP GP-01 tyre compound=dry road="snow 0.75" grip_scale by condition 1.0:0.884 0.7:0.884 0.5:0.795 0.3:0.689 0.0:0.477
+GP GP-01 tyre compound=wet road="dry" grip_scale by condition 1.0:0.879 0.7:0.879 0.5:0.791 0.3:0.686 0.0:0.475
+GP GP-01 tyre compound=wet road="wet 0.85" grip_scale by condition 1.0:1.000 0.7:1.000 0.5:0.900 0.3:0.780 0.0:0.540
+GP GP-01 tyre compound=wet road="snow 0.75" grip_scale by condition 1.0:0.879 0.7:0.879 0.5:0.791 0.3:0.686 0.0:0.475
+GP GP-01 tyre compound=snow road="dry" grip_scale by condition 1.0:0.912 0.7:0.912 0.5:0.821 0.3:0.711 0.0:0.492
+GP GP-01 tyre compound=snow road="wet 0.85" grip_scale by condition 1.0:0.912 0.7:0.912 0.5:0.821 0.3:0.711 0.0:0.492
+GP GP-01 tyre compound=snow road="snow 0.75" grip_scale by condition 1.0:0.956 0.7:0.956 0.5:0.860 0.3:0.746 0.0:0.516
+GP GP-02 corner=mid(steer 0.6 at 18 m/s) road="dry" tyre="none" radius=19.74 lat_accel=16.32 speed=17.95 slip_deg=2.19
+GP GP-02 corner=mid(steer 0.6 at 18 m/s) road="dry" tyre="fresh dry" radius=19.74 lat_accel=16.32 speed=17.95 slip_deg=2.19
+GP GP-02 corner=mid(steer 0.6 at 18 m/s) road="dry" tyre="half dry" radius=19.73 lat_accel=16.31 speed=17.94 slip_deg=2.44
+GP GP-02 corner=mid(steer 0.6 at 18 m/s) road="dry" tyre="spent dry" radius=19.63 lat_accel=16.27 speed=17.87 slip_deg=4.08
+GP GP-02 corner=mid(steer 0.6 at 18 m/s) road="dry" tyre="fresh wet" radius=19.72 lat_accel=16.31 speed=17.94 slip_deg=2.50
+GP GP-02 corner=mid(steer 0.6 at 18 m/s) road="dry" tyre="fresh snow" radius=19.73 lat_accel=16.31 speed=17.94 slip_deg=2.41
+GP GP-02 corner=mid(steer 0.6 at 18 m/s) road="damp 0.25" tyre="none" radius=19.86 lat_accel=16.23 speed=17.95 slip_deg=2.24
+GP GP-02 corner=mid(steer 0.6 at 18 m/s) road="damp 0.25" tyre="fresh dry" radius=19.86 lat_accel=16.23 speed=17.95 slip_deg=2.24
+GP GP-02 corner=mid(steer 0.6 at 18 m/s) road="damp 0.25" tyre="half dry" radius=19.84 lat_accel=16.22 speed=17.94 slip_deg=2.49
+GP GP-02 corner=mid(steer 0.6 at 18 m/s) road="damp 0.25" tyre="spent dry" radius=19.74 lat_accel=16.18 speed=17.87 slip_deg=4.16
+GP GP-02 corner=mid(steer 0.6 at 18 m/s) road="damp 0.25" tyre="fresh wet" radius=19.84 lat_accel=16.22 speed=17.94 slip_deg=2.43
+GP GP-02 corner=mid(steer 0.6 at 18 m/s) road="damp 0.25" tyre="fresh snow" radius=19.84 lat_accel=16.22 speed=17.94 slip_deg=2.46
+GP GP-02 corner=mid(steer 0.6 at 18 m/s) road="wet 0.50" tyre="none" radius=20.00 lat_accel=16.11 speed=17.95 slip_deg=2.30
+GP GP-02 corner=mid(steer 0.6 at 18 m/s) road="wet 0.50" tyre="fresh dry" radius=20.00 lat_accel=16.10 speed=17.95 slip_deg=2.37
+GP GP-02 corner=mid(steer 0.6 at 18 m/s) road="wet 0.50" tyre="half dry" radius=19.98 lat_accel=16.10 speed=17.93 slip_deg=2.64
+GP GP-02 corner=mid(steer 0.6 at 18 m/s) road="wet 0.50" tyre="spent dry" radius=19.88 lat_accel=16.05 speed=17.86 slip_deg=4.41
+GP GP-02 corner=mid(steer 0.6 at 18 m/s) road="wet 0.50" tyre="fresh wet" radius=20.00 lat_accel=16.10 speed=17.95 slip_deg=2.36
+GP GP-02 corner=mid(steer 0.6 at 18 m/s) road="wet 0.50" tyre="fresh snow" radius=19.99 lat_accel=16.10 speed=17.94 slip_deg=2.52
+GP GP-02 corner=mid(steer 0.6 at 18 m/s) road="wet 0.85" tyre="none" radius=20.24 lat_accel=15.92 speed=17.95 slip_deg=2.41
+GP GP-02 corner=mid(steer 0.6 at 18 m/s) road="wet 0.85" tyre="fresh dry" radius=20.22 lat_accel=15.91 speed=17.93 slip_deg=2.72
+GP GP-02 corner=mid(steer 0.6 at 18 m/s) road="wet 0.85" tyre="half dry" radius=20.19 lat_accel=15.90 speed=17.92 slip_deg=3.03
+GP GP-02 corner=mid(steer 0.6 at 18 m/s) road="wet 0.85" tyre="spent dry" radius=20.09 lat_accel=15.86 speed=17.85 slip_deg=5.06
+GP GP-02 corner=mid(steer 0.6 at 18 m/s) road="wet 0.85" tyre="fresh wet" radius=20.24 lat_accel=15.92 speed=17.95 slip_deg=2.41
+GP GP-02 corner=mid(steer 0.6 at 18 m/s) road="wet 0.85" tyre="fresh snow" radius=20.22 lat_accel=15.91 speed=17.94 slip_deg=2.64
+GP GP-02 corner=mid(steer 0.6 at 18 m/s) road="rain 1.0 + wet 1.0" tyre="none" radius=20.44 lat_accel=15.75 speed=17.94 slip_deg=2.51
+GP GP-02 corner=mid(steer 0.6 at 18 m/s) road="rain 1.0 + wet 1.0" tyre="fresh dry" radius=20.40 lat_accel=15.74 speed=17.92 slip_deg=3.09
+GP GP-02 corner=mid(steer 0.6 at 18 m/s) road="rain 1.0 + wet 1.0" tyre="half dry" radius=20.37 lat_accel=15.73 speed=17.90 slip_deg=3.44
+GP GP-02 corner=mid(steer 0.6 at 18 m/s) road="rain 1.0 + wet 1.0" tyre="spent dry" radius=20.27 lat_accel=15.69 speed=17.83 slip_deg=5.74
+GP GP-02 corner=mid(steer 0.6 at 18 m/s) road="rain 1.0 + wet 1.0" tyre="fresh wet" radius=20.43 lat_accel=15.75 speed=17.94 slip_deg=2.69
+GP GP-02 corner=mid(steer 0.6 at 18 m/s) road="rain 1.0 + wet 1.0" tyre="fresh snow" radius=20.41 lat_accel=15.74 speed=17.92 slip_deg=2.93
+GP GP-02 corner=mid(steer 0.6 at 18 m/s) road="loose snow 0.30" tyre="none" radius=19.95 lat_accel=16.15 speed=17.95 slip_deg=2.33
+GP GP-02 corner=mid(steer 0.6 at 18 m/s) road="loose snow 0.30" tyre="fresh dry" radius=19.95 lat_accel=16.14 speed=17.95 slip_deg=2.37
+GP GP-02 corner=mid(steer 0.6 at 18 m/s) road="loose snow 0.30" tyre="half dry" radius=19.93 lat_accel=16.14 speed=17.93 slip_deg=2.63
+GP GP-02 corner=mid(steer 0.6 at 18 m/s) road="loose snow 0.30" tyre="spent dry" radius=19.83 lat_accel=16.09 speed=17.86 slip_deg=4.40
+GP GP-02 corner=mid(steer 0.6 at 18 m/s) road="loose snow 0.30" tyre="fresh wet" radius=19.93 lat_accel=16.14 speed=17.93 slip_deg=2.66
+GP GP-02 corner=mid(steer 0.6 at 18 m/s) road="loose snow 0.30" tyre="fresh snow" radius=19.94 lat_accel=16.14 speed=17.94 slip_deg=2.44
+GP GP-02 corner=mid(steer 0.6 at 18 m/s) road="loose snow 0.75" tyre="none" radius=20.32 lat_accel=15.84 speed=17.94 slip_deg=2.63
+GP GP-02 corner=mid(steer 0.6 at 18 m/s) road="loose snow 0.75" tyre="fresh dry" radius=20.30 lat_accel=15.83 speed=17.92 slip_deg=2.98
+GP GP-02 corner=mid(steer 0.6 at 18 m/s) road="loose snow 0.75" tyre="half dry" radius=20.27 lat_accel=15.82 speed=17.91 slip_deg=3.32
+GP GP-02 corner=mid(steer 0.6 at 18 m/s) road="loose snow 0.75" tyre="spent dry" radius=20.16 lat_accel=15.78 speed=17.84 slip_deg=5.53
+GP GP-02 corner=mid(steer 0.6 at 18 m/s) road="loose snow 0.75" tyre="fresh wet" radius=20.30 lat_accel=15.83 speed=17.92 slip_deg=3.00
+GP GP-02 corner=mid(steer 0.6 at 18 m/s) road="loose snow 0.75" tyre="fresh snow" radius=20.31 lat_accel=15.84 speed=17.94 slip_deg=2.75
+GP GP-02 corner=mid(steer 0.6 at 18 m/s) road="packed snow 0.75" tyre="none" radius=20.47 lat_accel=15.72 speed=17.94 slip_deg=2.99
+GP GP-02 corner=mid(steer 0.6 at 18 m/s) road="packed snow 0.75" tyre="fresh dry" radius=20.44 lat_accel=15.71 speed=17.92 slip_deg=3.39
+GP GP-02 corner=mid(steer 0.6 at 18 m/s) road="packed snow 0.75" tyre="half dry" radius=20.42 lat_accel=15.70 speed=17.90 slip_deg=3.77
+GP GP-02 corner=mid(steer 0.6 at 18 m/s) road="packed snow 0.75" tyre="spent dry" radius=20.30 lat_accel=15.66 speed=17.83 slip_deg=6.28
+GP GP-02 corner=mid(steer 0.6 at 18 m/s) road="packed snow 0.75" tyre="fresh wet" radius=20.44 lat_accel=15.71 speed=17.92 slip_deg=3.41
+GP GP-02 corner=mid(steer 0.6 at 18 m/s) road="packed snow 0.75" tyre="fresh snow" radius=20.46 lat_accel=15.71 speed=17.93 slip_deg=3.13
+GP GP-02 corner=mid(steer 0.6 at 18 m/s) road="slush 0.75/0.65" tyre="none" radius=20.77 lat_accel=15.48 speed=17.93 slip_deg=2.46
+GP GP-02 corner=mid(steer 0.6 at 18 m/s) road="slush 0.75/0.65" tyre="fresh dry" radius=20.76 lat_accel=15.47 speed=17.92 slip_deg=2.60
+GP GP-02 corner=mid(steer 0.6 at 18 m/s) road="slush 0.75/0.65" tyre="half dry" radius=20.74 lat_accel=15.46 speed=17.90 slip_deg=2.89
+GP GP-02 corner=mid(steer 0.6 at 18 m/s) road="slush 0.75/0.65" tyre="spent dry" radius=20.56 lat_accel=15.39 speed=17.79 slip_deg=4.83
+GP GP-02 corner=mid(steer 0.6 at 18 m/s) road="slush 0.75/0.65" tyre="fresh wet" radius=20.76 lat_accel=15.47 speed=17.92 slip_deg=2.61
+GP GP-02 corner=mid(steer 0.6 at 18 m/s) road="slush 0.75/0.65" tyre="fresh snow" radius=20.77 lat_accel=15.48 speed=17.93 slip_deg=2.46
+GP GP-02 corner=mid(steer 0.6 at 18 m/s) road="heavy snow 1.0" tyre="none" radius=20.54 lat_accel=15.66 speed=17.94 slip_deg=2.85
+GP GP-02 corner=mid(steer 0.6 at 18 m/s) road="heavy snow 1.0" tyre="fresh dry" radius=20.50 lat_accel=15.64 speed=17.91 slip_deg=3.47
+GP GP-02 corner=mid(steer 0.6 at 18 m/s) road="heavy snow 1.0" tyre="half dry" radius=20.47 lat_accel=15.63 speed=17.89 slip_deg=3.85
+GP GP-02 corner=mid(steer 0.6 at 18 m/s) road="heavy snow 1.0" tyre="spent dry" radius=20.36 lat_accel=15.60 speed=17.82 slip_deg=6.43
+GP GP-02 corner=mid(steer 0.6 at 18 m/s) road="heavy snow 1.0" tyre="fresh wet" radius=20.51 lat_accel=15.64 speed=17.91 slip_deg=3.38
+GP GP-02 corner=mid(steer 0.6 at 18 m/s) road="heavy snow 1.0" tyre="fresh snow" radius=20.53 lat_accel=15.65 speed=17.93 slip_deg=3.06
+GP GP-02 corner=mid(steer 0.6 at 18 m/s) road="dry + zone(grip .6, steer .9)" tyre="none" radius=21.92 lat_accel=14.68 speed=17.94 slip_deg=3.30
+GP GP-02 corner=full(steer 1.0 at 24 m/s) road="dry" tyre="none" radius=17.08 lat_accel=33.27 speed=23.84 slip_deg=3.36
+GP GP-02 corner=full(steer 1.0 at 24 m/s) road="dry" tyre="fresh dry" radius=17.08 lat_accel=33.27 speed=23.84 slip_deg=3.36
+GP GP-02 corner=full(steer 1.0 at 24 m/s) road="dry" tyre="half dry" radius=16.55 lat_accel=32.76 speed=23.28 slip_deg=3.77
+GP GP-02 corner=full(steer 1.0 at 24 m/s) road="dry" tyre="spent dry" radius=13.63 lat_accel=29.59 speed=20.08 slip_deg=6.59
+GP GP-02 corner=full(steer 1.0 at 24 m/s) road="dry" tyre="fresh wet" radius=16.34 lat_accel=32.56 speed=23.07 slip_deg=3.87
+GP GP-02 corner=full(steer 1.0 at 24 m/s) road="dry" tyre="fresh snow" radius=16.65 lat_accel=32.86 speed=23.39 slip_deg=3.72
+GP GP-02 corner=full(steer 1.0 at 24 m/s) road="damp 0.25" tyre="none" radius=17.43 lat_accel=32.59 speed=23.84 slip_deg=3.38
+GP GP-02 corner=full(steer 1.0 at 24 m/s) road="damp 0.25" tyre="fresh dry" radius=17.43 lat_accel=32.59 speed=23.84 slip_deg=3.38
+GP GP-02 corner=full(steer 1.0 at 24 m/s) road="damp 0.25" tyre="half dry" radius=16.64 lat_accel=32.57 speed=23.28 slip_deg=3.85
+GP GP-02 corner=full(steer 1.0 at 24 m/s) road="damp 0.25" tyre="spent dry" radius=13.70 lat_accel=29.42 speed=20.08 slip_deg=6.73
+GP GP-02 corner=full(steer 1.0 at 24 m/s) road="damp 0.25" tyre="fresh wet" radius=16.88 lat_accel=32.60 speed=23.46 slip_deg=3.74
+GP GP-02 corner=full(steer 1.0 at 24 m/s) road="damp 0.25" tyre="fresh snow" radius=16.78 lat_accel=32.60 speed=23.39 slip_deg=3.78
+GP GP-02 corner=full(steer 1.0 at 24 m/s) road="wet 0.50" tyre="none" radius=20.61 lat_accel=27.65 speed=23.87 slip_deg=2.97
+GP GP-02 corner=full(steer 1.0 at 24 m/s) road="wet 0.50" tyre="fresh dry" radius=20.47 lat_accel=27.66 speed=23.80 slip_deg=3.07
+GP GP-02 corner=full(steer 1.0 at 24 m/s) road="wet 0.50" tyre="half dry" radius=19.20 lat_accel=27.66 speed=23.05 slip_deg=3.53
+GP GP-02 corner=full(steer 1.0 at 24 m/s) road="wet 0.50" tyre="spent dry" radius=14.54 lat_accel=27.76 speed=20.09 slip_deg=6.77
+GP GP-02 corner=full(steer 1.0 at 24 m/s) road="wet 0.50" tyre="fresh wet" radius=20.50 lat_accel=27.66 speed=23.81 slip_deg=3.05
+GP GP-02 corner=full(steer 1.0 at 24 m/s) road="wet 0.50" tyre="fresh snow" radius=19.88 lat_accel=27.66 speed=23.45 slip_deg=3.32
+GP GP-02 corner=full(steer 1.0 at 24 m/s) road="wet 0.85" tyre="none" radius=23.01 lat_accel=24.79 speed=23.89 slip_deg=2.82
+GP GP-02 corner=full(steer 1.0 at 24 m/s) road="wet 0.85" tyre="fresh dry" radius=21.71 lat_accel=24.80 speed=23.20 slip_deg=3.28
+GP GP-02 corner=full(steer 1.0 at 24 m/s) road="wet 0.85" tyre="half dry" radius=19.67 lat_accel=24.81 speed=22.09 slip_deg=3.83
+GP GP-02 corner=full(steer 1.0 at 24 m/s) road="wet 0.85" tyre="spent dry" radius=16.25 lat_accel=24.91 speed=20.12 slip_deg=7.04
+GP GP-02 corner=full(steer 1.0 at 24 m/s) road="wet 0.85" tyre="fresh wet" radius=23.01 lat_accel=24.79 speed=23.89 slip_deg=2.82
+GP GP-02 corner=full(steer 1.0 at 24 m/s) road="wet 0.85" tyre="fresh snow" radius=22.22 lat_accel=24.80 speed=23.47 slip_deg=3.15
+GP GP-02 corner=full(steer 1.0 at 24 m/s) road="rain 1.0 + wet 1.0" tyre="none" radius=24.22 lat_accel=23.57 speed=23.89 slip_deg=2.82
+GP GP-02 corner=full(steer 1.0 at 24 m/s) road="rain 1.0 + wet 1.0" tyre="fresh dry" radius=21.15 lat_accel=23.58 speed=22.33 slip_deg=3.71
+GP GP-02 corner=full(steer 1.0 at 24 m/s) road="rain 1.0 + wet 1.0" tyre="half dry" radius=19.02 lat_accel=23.59 speed=21.19 slip_deg=4.35
+GP GP-02 corner=full(steer 1.0 at 24 m/s) road="rain 1.0 + wet 1.0" tyre="spent dry" radius=17.09 lat_accel=23.71 speed=20.13 slip_deg=7.66
+GP GP-02 corner=full(steer 1.0 at 24 m/s) road="rain 1.0 + wet 1.0" tyre="fresh wet" radius=23.74 lat_accel=23.57 speed=23.65 slip_deg=3.05
+GP GP-02 corner=full(steer 1.0 at 24 m/s) road="rain 1.0 + wet 1.0" tyre="fresh snow" radius=22.22 lat_accel=23.58 speed=22.89 slip_deg=3.44
+GP GP-02 corner=full(steer 1.0 at 24 m/s) road="loose snow 0.30" tyre="none" radius=21.62 lat_accel=26.38 speed=23.88 slip_deg=2.86
+GP GP-02 corner=full(steer 1.0 at 24 m/s) road="loose snow 0.30" tyre="fresh dry" radius=21.56 lat_accel=26.38 speed=23.85 slip_deg=2.91
+GP GP-02 corner=full(steer 1.0 at 24 m/s) road="loose snow 0.30" tyre="half dry" radius=20.42 lat_accel=26.39 speed=23.21 slip_deg=3.33
+GP GP-02 corner=full(steer 1.0 at 24 m/s) road="loose snow 0.30" tyre="spent dry" radius=15.28 lat_accel=26.47 speed=20.11 slip_deg=6.42
+GP GP-02 corner=full(steer 1.0 at 24 m/s) road="loose snow 0.30" tyre="fresh wet" radius=20.27 lat_accel=26.39 speed=23.13 slip_deg=3.37
+GP GP-02 corner=full(steer 1.0 at 24 m/s) road="loose snow 0.30" tyre="fresh snow" radius=21.39 lat_accel=26.38 speed=23.75 slip_deg=3.01
+GP GP-02 corner=full(steer 1.0 at 24 m/s) road="loose snow 0.75" tyre="none" radius=25.25 lat_accel=22.61 speed=23.89 slip_deg=2.82
+GP GP-02 corner=full(steer 1.0 at 24 m/s) road="loose snow 0.75" tyre="fresh dry" radius=23.80 lat_accel=22.61 speed=23.20 slip_deg=3.29
+GP GP-02 corner=full(steer 1.0 at 24 m/s) road="loose snow 0.75" tyre="half dry" radius=21.55 lat_accel=22.62 speed=22.08 slip_deg=3.84
+GP GP-02 corner=full(steer 1.0 at 24 m/s) road="loose snow 0.75" tyre="spent dry" radius=17.86 lat_accel=22.72 speed=20.14 slip_deg=7.04
+GP GP-02 corner=full(steer 1.0 at 24 m/s) road="loose snow 0.75" tyre="fresh wet" radius=23.69 lat_accel=22.61 speed=23.15 slip_deg=3.32
+GP GP-02 corner=full(steer 1.0 at 24 m/s) road="loose snow 0.75" tyre="fresh snow" radius=25.00 lat_accel=22.61 speed=23.77 slip_deg=2.97
+GP GP-02 corner=full(steer 1.0 at 24 m/s) road="packed snow 0.75" tyre="none" radius=28.93 lat_accel=19.76 speed=23.91 slip_deg=2.82
+GP GP-02 corner=full(steer 1.0 at 24 m/s) road="packed snow 0.75" tyre="fresh dry" radius=27.29 lat_accel=19.77 speed=23.23 slip_deg=3.29
+GP GP-02 corner=full(steer 1.0 at 24 m/s) road="packed snow 0.75" tyre="half dry" radius=24.70 lat_accel=19.78 speed=22.10 slip_deg=3.84
+GP GP-02 corner=full(steer 1.0 at 24 m/s) road="packed snow 0.75" tyre="spent dry" radius=20.52 lat_accel=19.86 speed=20.19 slip_deg=7.03
+GP GP-02 corner=full(steer 1.0 at 24 m/s) road="packed snow 0.75" tyre="fresh wet" radius=27.16 lat_accel=19.77 speed=23.17 slip_deg=3.31
+GP GP-02 corner=full(steer 1.0 at 24 m/s) road="packed snow 0.75" tyre="fresh snow" radius=28.66 lat_accel=19.77 speed=23.80 slip_deg=2.97
+GP GP-02 corner=full(steer 1.0 at 24 m/s) road="slush 0.75/0.65" tyre="none" radius=22.42 lat_accel=23.62 speed=23.01 slip_deg=2.93
+GP GP-02 corner=full(steer 1.0 at 24 m/s) road="slush 0.75/0.65" tyre="fresh dry" radius=21.25 lat_accel=23.63 speed=22.41 slip_deg=3.17
+GP GP-02 corner=full(steer 1.0 at 24 m/s) road="slush 0.75/0.65" tyre="half dry" radius=18.97 lat_accel=23.64 speed=21.18 slip_deg=3.73
+GP GP-02 corner=full(steer 1.0 at 24 m/s) road="slush 0.75/0.65" tyre="spent dry" radius=14.53 lat_accel=23.74 speed=18.57 slip_deg=7.12
+GP GP-02 corner=full(steer 1.0 at 24 m/s) road="slush 0.75/0.65" tyre="fresh wet" radius=21.14 lat_accel=23.63 speed=22.35 slip_deg=3.20
+GP GP-02 corner=full(steer 1.0 at 24 m/s) road="slush 0.75/0.65" tyre="fresh snow" radius=22.42 lat_accel=23.62 speed=23.01 slip_deg=2.93
+GP GP-02 corner=full(steer 1.0 at 24 m/s) road="heavy snow 1.0" tyre="none" radius=27.68 lat_accel=20.64 speed=23.90 slip_deg=2.82
+GP GP-02 corner=full(steer 1.0 at 24 m/s) road="heavy snow 1.0" tyre="fresh dry" radius=24.48 lat_accel=20.65 speed=22.48 slip_deg=3.64
+GP GP-02 corner=full(steer 1.0 at 24 m/s) road="heavy snow 1.0" tyre="half dry" radius=22.03 lat_accel=20.66 speed=21.34 slip_deg=4.27
+GP GP-02 corner=full(steer 1.0 at 24 m/s) road="heavy snow 1.0" tyre="spent dry" radius=19.58 lat_accel=20.76 speed=20.16 slip_deg=7.55
+GP GP-02 corner=full(steer 1.0 at 24 m/s) road="heavy snow 1.0" tyre="fresh wet" radius=25.09 lat_accel=20.65 speed=22.76 slip_deg=3.51
+GP GP-02 corner=full(steer 1.0 at 24 m/s) road="heavy snow 1.0" tyre="fresh snow" radius=27.14 lat_accel=20.64 speed=23.67 slip_deg=3.05
+GP GP-02 corner=full(steer 1.0 at 24 m/s) road="dry + zone(grip .6, steer .9)" tyre="none" radius=18.92 lat_accel=29.93 speed=23.80 slip_deg=5.07
+GP GP-03 sweep=wet 0..1 max_step_per_0.005 grip=0.0008@1.000 slide=0.0008@1.000 exit=0.0012@1.000 brake=0.0007@1.000 traction=0.0002@1.000 steer=0.0002@1.000 speed=0.0000@0.000 lat_limit=0.1093@0.430
+GP GP-03 sweep=wet 0..1 + rain 1 max_step_per_0.005 grip=0.0008@1.000 slide=0.0008@1.000 exit=0.0012@1.000 brake=0.0007@1.000 traction=0.0002@1.000 steer=0.0002@1.000 speed=0.0000@0.000 lat_limit=0.1002@0.290
+GP GP-03 sweep=rain intensity 0..1 on dry max_step_per_0.005 grip=0.0001@0.030 slide=0.0001@0.005 exit=0.0001@0.010 brake=0.0001@0.005 traction=0.0000@0.010 steer=0.0000@0.005 speed=0.0000@0.000 lat_limit=0.0104@1.000
+GP GP-03 sweep=snow 0..1 max_step_per_0.005 grip=0.0014@1.000 slide=0.0011@1.000 exit=0.0015@1.000 brake=0.0010@1.000 traction=0.0004@1.000 steer=0.0002@1.000 speed=0.0000@0.000 lat_limit=0.1967@0.215
+GP GP-03 sweep=snow .75 packed 0..1 max_step_per_0.005 grip=0.0005@0.020 slide=0.0005@0.015 exit=0.0004@0.015 brake=0.0006@0.010 traction=0.0001@0.015 steer=0.0000@0.005 speed=0.0000@0.000 lat_limit=0.0145@0.020
+GP GP-03 sweep=snow .75 wet 0..1 (slush) max_step_per_0.005 grip=0.0012@0.370 slide=0.0010@0.380 exit=0.0013@0.380 brake=0.0005@0.400 traction=0.0032@0.305 steer=0.0004@0.260 speed=0.0014@0.310 lat_limit=0.0339@0.370
+GP GP-03 sweep=snowing 0..1 on dry max_step_per_0.005 grip=0.0002@0.020 slide=0.0001@0.005 exit=0.0002@0.015 brake=0.0001@0.005 traction=0.0000@0.010 steer=0.0000@0.015 speed=0.0000@0.000 lat_limit=0.0208@1.000
+GP GP-03 sweep=tyre condition 1..0 (3 compounds x 3 roads) max_step_per_0.005 grip_scale=0.0040 pace_speed=0.0022 pace_traction=0.0034 pace_brake=0.0020
+GP GP-03 sweep=compound fit over wet x snow (0.01 grid) max_step=0.0022 at wet=0.00 snow=0.22
+GP GP-04 switch dry->wet 0.85 at_90_ticks max_accel=0.02 m/s^2 max_yaw_rate_change=0.00 rad/s^2 max_lateral_accel=0.77 m/s^2 position_error_vs_speed_dt=0.000000 m
+GP GP-04 switch wet 0.85->dry at_90_ticks max_accel=0.02 m/s^2 max_yaw_rate_change=0.00 rad/s^2 max_lateral_accel=0.81 m/s^2 position_error_vs_speed_dt=0.000000 m
+GP GP-04 switch dry->heavy rain at_90_ticks max_accel=0.03 m/s^2 max_yaw_rate_change=0.00 rad/s^2 max_lateral_accel=1.10 m/s^2 position_error_vs_speed_dt=0.000000 m
+GP GP-04 switch dry->packed snow at_90_ticks max_accel=0.05 m/s^2 max_yaw_rate_change=0.00 rad/s^2 max_lateral_accel=2.52 m/s^2 position_error_vs_speed_dt=0.000000 m
+GP GP-04 switch loose snow->slush at_90_ticks max_accel=0.07 m/s^2 max_yaw_rate_change=0.00 rad/s^2 max_lateral_accel=0.59 m/s^2 position_error_vs_speed_dt=0.000000 m
+GP GP-04 switch dry->wet, fresh dry set at_90_ticks max_accel=0.06 m/s^2 max_yaw_rate_change=0.00 rad/s^2 max_lateral_accel=1.78 m/s^2 position_error_vs_speed_dt=0.000000 m
+GP GP-04 switch dry->wet, spent dry set at_90_ticks max_accel=0.08 m/s^2 max_yaw_rate_change=0.00 rad/s^2 max_lateral_accel=2.18 m/s^2 position_error_vs_speed_dt=0.000000 m
+GP GP-04 road->offroad at 24 m/s with full throttle: speed every 5 ticks from tick 10: 24.41 22.24 20.08 17.91 15.74 15.50 15.50 (cap 15.50 m/s; the ease-down is the braking force, 26.0 m/s^2)
+GP GP-04 offroad cornering: yaw after 0.5 s at steer 1: road 40.10 deg, off road 44.11 deg (the grip and the steering are the road's; off the road the drift is not available)
+GP GP-05 track=iron_chorus phase=rain sections=43 section_length=45.3 grip_range=0.869..0.869 max_step_along_line_per_0.5m=0.0000 at_distance=0.0 (per tick at 25 m/s, 0.42 m: same step) max_step_across_per_0.05m=0.0000
+GP GP-05 track=iron_chorus phase=drying sections=43 section_length=45.3 grip_range=0.983..0.983 max_step_along_line_per_0.5m=0.0000 at_distance=0.0 (per tick at 25 m/s, 0.42 m: same step) max_step_across_per_0.05m=0.0004
+GP GP-05 track=razorline_riot phase=rain sections=42 section_length=45.4 grip_range=0.869..0.869 max_step_along_line_per_0.5m=0.0000 at_distance=0.0 (per tick at 25 m/s, 0.42 m: same step) max_step_across_per_0.05m=0.0000
+GP GP-05 track=razorline_riot phase=drying sections=42 section_length=45.4 grip_range=0.983..0.983 max_step_along_line_per_0.5m=0.0000 at_distance=0.0 (per tick at 25 m/s, 0.42 m: same step) max_step_across_per_0.05m=0.0004
+GP GP-05 track=cathedral_of_ash phase=rain sections=56 section_length=45.0 grip_range=0.869..1.000 max_step_along_line_per_0.5m=0.1174 at_distance=90.5 (per tick at 25 m/s, 0.42 m: same step) max_step_across_per_0.05m=0.0000
+GP GP-05 track=cathedral_of_ash phase=drying sections=56 section_length=45.0 grip_range=0.961..1.000 max_step_along_line_per_0.5m=0.0394 at_distance=90.5 (per tick at 25 m/s, 0.42 m: same step) max_step_across_per_0.05m=0.0003
+GP GP-05 track=machine_reign phase=rain sections=54 section_length=45.7 grip_range=0.869..0.869 max_step_along_line_per_0.5m=0.0000 at_distance=0.0 (per tick at 25 m/s, 0.42 m: same step) max_step_across_per_0.05m=0.0000
+GP GP-05 track=machine_reign phase=drying sections=54 section_length=45.7 grip_range=0.983..0.983 max_step_along_line_per_0.5m=0.0000 at_distance=0.0 (per tick at 25 m/s, 0.42 m: same step) max_step_across_per_0.05m=0.0003
+GP GP-05 track=frostfire_run phase=rain sections=57 section_length=45.1 grip_range=0.554..0.767 max_step_along_line_per_0.5m=0.2127 at_distance=361.0 (per tick at 25 m/s, 0.42 m: same step) max_step_across_per_0.05m=0.0000
+GP GP-05 track=frostfire_run phase=drying sections=57 section_length=45.1 grip_range=0.600..0.896 max_step_along_line_per_0.5m=0.2960 at_distance=361.0 (per tick at 25 m/s, 0.42 m: same step) max_step_across_per_0.05m=0.0000
+GP GP-06 default table (weather.new) equals the dry road: yaw 0.358336661 vs 0.358336661
+GP GP-06 tyres.scale(set, nil)=1.000 tyres.fit(unknown compound, 0, 0)=1.000 tyres.road(nil)=0,0
+GP GP-06 a kart with no multiplier slot set: speed 20.233 (the controller reads an absent slot as 1)

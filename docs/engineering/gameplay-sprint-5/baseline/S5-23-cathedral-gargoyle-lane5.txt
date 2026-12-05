@@ -1,0 +1,11 @@
+HAZARD cathedral_of_ash gargoyle_1 lane=+5.0 start=60m | hits=gargoyle_1@2.6 walls=0 speed_before=17.1 lowest_1.5s_after=0.27 recov=0 reached=1
+HAZARD cathedral_of_ash gargoyle_1 lane=+5.0 start=68m | hits=gargoyle_1@2.9 walls=0 speed_before=22.05 lowest_1.5s_after=14.78 recov=0 reached=1
+HAZARD cathedral_of_ash gargoyle_1 lane=+5.0 start=76m | hits=none walls=0 speed_before=None lowest_1.5s_after=None recov=0 reached=1
+HAZARD cathedral_of_ash gargoyle_1 lane=+5.0 start=84m | hits=none walls=0 speed_before=None lowest_1.5s_after=None recov=0 reached=1
+HAZARD cathedral_of_ash gargoyle_1 lane=+5.0 start=92m | hits=none walls=0 speed_before=None lowest_1.5s_after=None recov=0 reached=1
+HAZARD cathedral_of_ash gargoyle_1 lane=+5.0 start=100m | hits=none walls=0 speed_before=None lowest_1.5s_after=None recov=0 reached=1
+HAZARD cathedral_of_ash gargoyle_1 lane=+5.0 start=108m | hits=gargoyle_1@5.3 walls=1 speed_before=22.02 lowest_1.5s_after=14.71 recov=0 reached=1
+HAZARD cathedral_of_ash gargoyle_1 lane=+5.0 start=116m | hits=none walls=1 speed_before=None lowest_1.5s_after=None recov=0 reached=1
+HAZARD cathedral_of_ash gargoyle_1 lane=+5.0 start=124m | hits=none walls=1 speed_before=None lowest_1.5s_after=None recov=0 reached=1
+HAZARD cathedral_of_ash gargoyle_1 lane=+5.6 start=108m | hits=none walls=2 speed_before=None lowest_1.5s_after=None recov=1 reached=1
+HAZARD cathedral_of_ash gargoyle_1 lane=+5.6 start=116m | hits=none walls=20 speed_before=None lowest_1.5s_after=None recov=19 reached=0

@@ -1,0 +1,414 @@
+### repeat-warm_up-iron_chorus-801-w11---slotai
+DM ROUTE warm_up iron_chorus 801 11 - driver=11 route=amp_cut lap=1 t=21.7
+DM ROUTE warm_up iron_chorus 801 11 - driver=9 route=amp_cut lap=1 t=22.4
+DM ROUTE warm_up iron_chorus 801 11 - driver=1 route=amp_cut lap=1 t=23.6
+DM ROUTE warm_up iron_chorus 801 11 - driver=11 route=backstage_cut lap=1 t=60.4
+DM ROUTE warm_up iron_chorus 801 11 - driver=9 route=backstage_cut lap=1 t=60.7
+DM ROUTE warm_up iron_chorus 801 11 - driver=4 route=backstage_cut lap=1 t=61.1
+DM ROUTE warm_up iron_chorus 801 11 - driver=8 route=backstage_cut lap=1 t=62.3
+DM ROUTE warm_up iron_chorus 801 11 - driver=5 route=backstage_cut lap=1 t=63.2
+DM ROUTE warm_up iron_chorus 801 11 - driver=10 route=backstage_cut lap=1 t=63.8
+DM ROUTE warm_up iron_chorus 801 11 - driver=2 route=backstage_cut lap=1 t=64.3
+DM ROUTE warm_up iron_chorus 801 11 - driver=11 route=amp_cut lap=2 t=98.1
+DM ROUTE warm_up iron_chorus 801 11 - driver=9 route=amp_cut lap=2 t=99.0
+DM ROUTE warm_up iron_chorus 801 11 - driver=4 route=amp_cut lap=2 t=99.3
+DM ROUTE warm_up iron_chorus 801 11 - driver=5 route=amp_cut lap=2 t=101.2
+DM ROUTE warm_up iron_chorus 801 11 - driver=10 route=amp_cut lap=2 t=102.5
+DM ROUTE warm_up iron_chorus 801 11 - driver=1 route=amp_cut lap=2 t=103.2
+DM ROUTE warm_up iron_chorus 801 11 - driver=2 route=amp_cut lap=2 t=103.9
+DM ROUTE warm_up iron_chorus 801 11 - driver=6 route=amp_cut lap=2 t=104.9
+DM ROUTE warm_up iron_chorus 801 11 - driver=7 route=amp_cut lap=2 t=105.8
+DM ROUTE warm_up iron_chorus 801 11 - driver=3 route=amp_cut lap=2 t=106.7
+DM ROUTE warm_up iron_chorus 801 11 - driver=9 route=backstage_cut lap=2 t=135.2
+DM ROUTE warm_up iron_chorus 801 11 - driver=4 route=backstage_cut lap=2 t=136.3
+DM ROUTE warm_up iron_chorus 801 11 - driver=5 route=backstage_cut lap=2 t=137.2
+DM ROUTE warm_up iron_chorus 801 11 - driver=8 route=backstage_cut lap=2 t=138.2
+DM ROUTE warm_up iron_chorus 801 11 - driver=2 route=backstage_cut lap=2 t=139.9
+DM ROUTE warm_up iron_chorus 801 11 - driver=6 route=backstage_cut lap=2 t=140.8
+DM ROUTE warm_up iron_chorus 801 11 - driver=7 route=backstage_cut lap=2 t=141.3
+DM ROUTE warm_up iron_chorus 801 11 - driver=12 route=backstage_cut lap=2 t=141.8
+DM ROUTE warm_up iron_chorus 801 11 - driver=10 route=backstage_cut lap=2 t=142.4
+DM ROUTE warm_up iron_chorus 801 11 - driver=4 route=amp_cut lap=3 t=174.0
+DM ROUTE warm_up iron_chorus 801 11 - driver=11 route=amp_cut lap=3 t=175.4
+DM ROUTE warm_up iron_chorus 801 11 - driver=8 route=amp_cut lap=3 t=175.8
+DM ROUTE warm_up iron_chorus 801 11 - driver=2 route=amp_cut lap=3 t=177.7
+DM ROUTE warm_up iron_chorus 801 11 - driver=6 route=amp_cut lap=3 t=178.5
+DM ROUTE warm_up iron_chorus 801 11 - driver=7 route=amp_cut lap=3 t=180.0
+DM ROUTE warm_up iron_chorus 801 11 - driver=12 route=amp_cut lap=3 t=180.3
+DM ROUTE warm_up iron_chorus 801 11 - driver=11 route=backstage_cut lap=3 t=211.7
+DM ROUTE warm_up iron_chorus 801 11 - driver=5 route=backstage_cut lap=3 t=213.2
+DM ROUTE warm_up iron_chorus 801 11 - driver=2 route=backstage_cut lap=3 t=214.1
+DM ROUTE warm_up iron_chorus 801 11 - driver=6 route=backstage_cut lap=3 t=214.7
+DM ROUTE warm_up iron_chorus 801 11 - driver=12 route=backstage_cut lap=3 t=215.8
+DM ROUTE warm_up iron_chorus 801 11 - driver=10 route=backstage_cut lap=3 t=217.1
+DM ROUTE warm_up iron_chorus 801 11 - driver=1 route=backstage_cut lap=3 t=218.0
+DM ROUTE warm_up iron_chorus 801 11 - driver=3 route=backstage_cut lap=3 t=218.9
+DM RACE warm_up iron_chorus 801 11 - pack=shipped slot=ai human=- laps=3 drivers=12 finished=12 elapsed=237.267 ticks=14417 phase=finished
+DM D warm_up iron_chorus 801 11 - #1 driver=mika_blaze kart=hard_rock_kart grid=12 pos=12 finish=237.251 best=76.683 laps=3 tyre=dry stops=0 stop_laps=- walls=0 spins=1 recoveries=0 mistakes=7 severe=1 contacts=2 enter=3 done=3 failed=0 takeoffs=3 landings=3 perfect=0 tyre_end=0.690 set_end=1 vmax=35.93 dmg=1
+DM LAPS warm_up iron_chorus 801 11 - #1 82.047,78.521,76.683
+DM COND warm_up iron_chorus 801 11 - #1 0.912,0.810
+DM D warm_up iron_chorus 801 11 - #2 driver=leo_cruz kart=latin_pop_kart grid=3 pos=3 finish=231.072 best=73.464 laps=3 tyre=dry stops=0 stop_laps=- walls=0 spins=0 recoveries=0 mistakes=3 severe=0 contacts=1 enter=5 done=5 failed=0 takeoffs=3 landings=3 perfect=0 tyre_end=0.746 set_end=1 vmax=35.93 dmg=0
+DM LAPS warm_up iron_chorus 801 11 - #2 83.321,74.287,73.464
+DM COND warm_up iron_chorus 801 11 - #2 0.920,0.834
+DM D warm_up iron_chorus 801 11 - #3 driver=nia_solara kart=indie_pop_kart grid=10 pos=11 finish=236.455 best=74.514 laps=3 tyre=dry stops=0 stop_laps=- walls=0 spins=0 recoveries=0 mistakes=0 severe=0 contacts=0 enter=2 done=2 failed=0 takeoffs=3 landings=3 perfect=0 tyre_end=0.712 set_end=1 vmax=35.46 dmg=0
+DM LAPS warm_up iron_chorus 801 11 - #3 87.101,74.840,74.514
+DM COND warm_up iron_chorus 801 11 - #3 0.918,0.819
+DM D warm_up iron_chorus 801 11 - #4 driver=luca_moretti kart=italo_disco_kart grid=2 pos=4 finish=231.717 best=75.096 laps=3 tyre=dry stops=0 stop_laps=- walls=0 spins=0 recoveries=0 mistakes=6 severe=1 contacts=1 enter=4 done=4 failed=0 takeoffs=3 landings=3 perfect=0 tyre_end=0.709 set_end=1 vmax=35.43 dmg=0
+DM LAPS warm_up iron_chorus 801 11 - #4 79.924,75.096,76.696
+DM COND warm_up iron_chorus 801 11 - #4 0.912,0.809
+DM D warm_up iron_chorus 801 11 - #5 driver=valen_koa kart=percussion_kart grid=6 pos=2 finish=230.132 best=73.354 laps=3 tyre=dry stops=0 stop_laps=- walls=0 spins=0 recoveries=0 mistakes=5 severe=0 contacts=0 enter=4 done=4 failed=0 takeoffs=3 landings=3 perfect=0 tyre_end=0.726 set_end=1 vmax=35.93 dmg=0
+DM LAPS warm_up iron_chorus 801 11 - #5 81.856,73.354,74.922
+DM COND warm_up iron_chorus 801 11 - #5 0.920,0.826
+DM D warm_up iron_chorus 801 11 - #6 driver=tex_rivers kart=backroad_kart grid=5 pos=5 finish=232.457 best=72.618 laps=3 tyre=dry stops=0 stop_laps=- walls=0 spins=0 recoveries=0 mistakes=5 severe=1 contacts=1 enter=4 done=4 failed=0 takeoffs=3 landings=3 perfect=1 tyre_end=0.706 set_end=1 vmax=35.43 dmg=1
+DM LAPS warm_up iron_chorus 801 11 - #6 85.709,72.618,74.130
+DM COND warm_up iron_chorus 801 11 - #6 0.912,0.808
+DM D warm_up iron_chorus 801 11 - #7 driver=sage_chen kart=lofi_kart grid=8 pos=10 finish=235.880 best=73.026 laps=3 tyre=dry stops=0 stop_laps=- walls=0 spins=0 recoveries=0 mistakes=5 severe=0 contacts=0 enter=3 done=3 failed=0 takeoffs=3 landings=3 perfect=0 tyre_end=0.695 set_end=1 vmax=35.42 dmg=0
+DM LAPS warm_up iron_chorus 801 11 - #7 86.788,73.026,76.067
+DM COND warm_up iron_chorus 801 11 - #7 0.913,0.801
+DM D warm_up iron_chorus 801 11 - #8 driver=imani_reed kart=neo_soul_kart grid=4 pos=7 finish=234.151 best=76.450 laps=3 tyre=dry stops=0 stop_laps=- walls=0 spins=0 recoveries=0 mistakes=4 severe=0 contacts=0 enter=3 done=3 failed=0 takeoffs=3 landings=3 perfect=0 tyre_end=0.724 set_end=1 vmax=35.47 dmg=0
+DM LAPS warm_up iron_chorus 801 11 - #8 80.464,76.450,77.237
+DM COND warm_up iron_chorus 801 11 - #8 0.916,0.822
+DM D warm_up iron_chorus 801 11 - #9 driver=jax_monroe kart=punk_rock_kart grid=7 pos=6 finish=232.876 best=74.842 laps=3 tyre=dry stops=0 stop_laps=- walls=0 spins=0 recoveries=0 mistakes=9 severe=0 contacts=2 enter=4 done=4 failed=0 takeoffs=3 landings=3 perfect=0 tyre_end=0.718 set_end=1 vmax=35.93 dmg=0
+DM LAPS warm_up iron_chorus 801 11 - #9 79.449,74.842,78.585
+DM COND warm_up iron_chorus 801 11 - #9 0.917,0.827
+DM D warm_up iron_chorus 801 11 - #10 driver=zoe_volt kart=drum_bass_kart grid=9 pos=9 finish=234.984 best=75.740 laps=3 tyre=dry stops=0 stop_laps=- walls=0 spins=0 recoveries=0 mistakes=7 severe=0 contacts=0 enter=4 done=4 failed=0 takeoffs=3 landings=2 perfect=0 tyre_end=0.739 set_end=1 vmax=35.87 dmg=0
+DM LAPS warm_up iron_chorus 801 11 - #10 82.574,76.669,75.740
+DM COND warm_up iron_chorus 801 11 - #10 0.920,0.833
+DM D warm_up iron_chorus 801 11 - #11 driver=kira_pulse kart=pulse_kart grid=1 pos=1 finish=229.726 best=74.141 laps=3 tyre=dry stops=0 stop_laps=- walls=0 spins=0 recoveries=0 mistakes=3 severe=0 contacts=0 enter=5 done=5 failed=0 takeoffs=3 landings=3 perfect=0 tyre_end=0.712 set_end=1 vmax=35.43 dmg=0
+DM LAPS warm_up iron_chorus 801 11 - #11 78.427,77.157,74.141
+DM COND warm_up iron_chorus 801 11 - #11 0.911,0.801
+DM D warm_up iron_chorus 801 11 - #12 driver=rhythm_kaur kart=dance_fusion_kart grid=11 pos=8 finish=234.401 best=73.634 laps=3 tyre=dry stops=0 stop_laps=- walls=0 spins=0 recoveries=0 mistakes=2 severe=0 contacts=1 enter=3 done=3 failed=0 takeoffs=3 landings=3 perfect=0 tyre_end=0.722 set_end=1 vmax=35.43 dmg=0
+DM LAPS warm_up iron_chorus 801 11 - #12 84.812,75.956,73.634
+DM COND warm_up iron_chorus 801 11 - #12 0.908,0.808
+DM TICK warm_up iron_chorus 801 11 - n=14417 p50_ms=12.466 p99_ms=18.694 p999_ms=19.552 max_ms=20.168
+DM DIGEST warm_up iron_chorus 801 11 - 1f3daea5
+### repeat-warm_up-cathedral_of_ash-802-w11---slotai
+DM ROUTE warm_up cathedral_of_ash 802 11 - driver=3 route=cloister_cut lap=1 t=40.1
+DM ROUTE warm_up cathedral_of_ash 802 11 - driver=5 route=broken_gallery lap=1 t=56.3
+DM ROUTE warm_up cathedral_of_ash 802 11 - driver=12 route=broken_gallery lap=1 t=59.1
+DM ROUTE warm_up cathedral_of_ash 802 11 - driver=5 route=cloister_cut lap=2 t=137.8
+DM ROUTE warm_up cathedral_of_ash 802 11 - driver=3 route=cloister_cut lap=2 t=138.2
+DM ROUTE warm_up cathedral_of_ash 802 11 - driver=7 route=cloister_cut lap=2 t=138.9
+DM ROUTE warm_up cathedral_of_ash 802 11 - driver=12 route=cloister_cut lap=2 t=144.0
+DM ROUTE warm_up cathedral_of_ash 802 11 - driver=8 route=cloister_cut lap=2 t=144.7
+DM ROUTE warm_up cathedral_of_ash 802 11 - driver=11 route=cloister_cut lap=2 t=145.5
+DM ROUTE warm_up cathedral_of_ash 802 11 - driver=2 route=cloister_cut lap=2 t=145.9
+DM ROUTE warm_up cathedral_of_ash 802 11 - driver=10 route=cloister_cut lap=2 t=146.5
+DM ROUTE warm_up cathedral_of_ash 802 11 - driver=4 route=cloister_cut lap=2 t=147.0
+DM ROUTE warm_up cathedral_of_ash 802 11 - driver=3 route=broken_gallery lap=2 t=152.8
+DM ROUTE warm_up cathedral_of_ash 802 11 - driver=1 route=broken_gallery lap=2 t=154.6
+DM ROUTE warm_up cathedral_of_ash 802 11 - driver=12 route=broken_gallery lap=2 t=156.8
+DM ROUTE warm_up cathedral_of_ash 802 11 - driver=8 route=broken_gallery lap=2 t=158.3
+DM ROUTE warm_up cathedral_of_ash 802 11 - driver=9 route=broken_gallery lap=2 t=161.1
+DM ROUTE warm_up cathedral_of_ash 802 11 - driver=4 route=broken_gallery lap=2 t=162.7
+DM ROUTE warm_up cathedral_of_ash 802 11 - driver=3 route=cloister_cut lap=3 t=233.2
+DM ROUTE warm_up cathedral_of_ash 802 11 - driver=1 route=cloister_cut lap=3 t=234.8
+DM ROUTE warm_up cathedral_of_ash 802 11 - driver=8 route=cloister_cut lap=3 t=237.2
+DM ROUTE warm_up cathedral_of_ash 802 11 - driver=12 route=cloister_cut lap=3 t=238.4
+DM ROUTE warm_up cathedral_of_ash 802 11 - driver=9 route=cloister_cut lap=3 t=239.4
+DM ROUTE warm_up cathedral_of_ash 802 11 - driver=4 route=cloister_cut lap=3 t=241.0
+DM ROUTE warm_up cathedral_of_ash 802 11 - driver=10 route=cloister_cut lap=3 t=243.3
+DM ROUTE warm_up cathedral_of_ash 802 11 - driver=2 route=cloister_cut lap=3 t=244.9
+DM ROUTE warm_up cathedral_of_ash 802 11 - driver=7 route=broken_gallery lap=3 t=250.0
+DM ROUTE warm_up cathedral_of_ash 802 11 - driver=8 route=broken_gallery lap=3 t=251.0
+DM ROUTE warm_up cathedral_of_ash 802 11 - driver=9 route=broken_gallery lap=3 t=252.4
+DM ROUTE warm_up cathedral_of_ash 802 11 - driver=4 route=broken_gallery lap=3 t=254.5
+DM ROUTE warm_up cathedral_of_ash 802 11 - driver=10 route=broken_gallery lap=3 t=256.3
+DM ROUTE warm_up cathedral_of_ash 802 11 - driver=2 route=broken_gallery lap=3 t=257.9
+DM ROUTE warm_up cathedral_of_ash 802 11 - driver=6 route=broken_gallery lap=3 t=260.4
+DM RACE warm_up cathedral_of_ash 802 11 - pack=shipped slot=ai human=- laps=3 drivers=12 finished=12 elapsed=302.433 ticks=18327 phase=finished
+DM D warm_up cathedral_of_ash 802 11 - #1 driver=mika_blaze kart=hard_rock_kart grid=4 pos=2 finish=295.323 best=94.994 laps=3 tyre=dry stops=0 stop_laps=- walls=0 spins=0 recoveries=0 mistakes=9 severe=1 contacts=1 enter=2 done=2 failed=0 takeoffs=7 landings=6 perfect=1 tyre_end=0.628 set_end=1 vmax=35.79 dmg=0
+DM LAPS warm_up cathedral_of_ash 802 11 - #1 104.372,94.994,95.957
+DM COND warm_up cathedral_of_ash 802 11 - #1 0.897,0.758
+DM D warm_up cathedral_of_ash 802 11 - #2 driver=zoe_volt kart=drum_bass_kart grid=11 pos=11 finish=301.044 best=92.611 laps=3 tyre=dry stops=0 stop_laps=- walls=0 spins=0 recoveries=0 mistakes=4 severe=1 contacts=3 enter=3 done=3 failed=0 takeoffs=7 landings=6 perfect=0 tyre_end=0.613 set_end=1 vmax=35.57 dmg=1
+DM LAPS warm_up cathedral_of_ash 802 11 - #2 107.388,101.044,92.611
+DM COND warm_up cathedral_of_ash 802 11 - #2 0.898,0.773
+DM D warm_up cathedral_of_ash 802 11 - #3 driver=tex_rivers kart=backroad_kart grid=2 pos=4 finish=296.640 best=95.861 laps=3 tyre=dry stops=0 stop_laps=- walls=0 spins=0 recoveries=0 mistakes=2 severe=1 contacts=0 enter=4 done=4 failed=0 takeoffs=7 landings=6 perfect=1 tyre_end=0.590 set_end=1 vmax=35.43 dmg=0
+DM LAPS warm_up cathedral_of_ash 802 11 - #3 101.650,95.861,99.129
+DM COND warm_up cathedral_of_ash 802 11 - #3 0.877,0.737
+DM D warm_up cathedral_of_ash 802 11 - #4 driver=imani_reed kart=neo_soul_kart grid=12 pos=9 finish=299.775 best=93.419 laps=3 tyre=dry stops=0 stop_laps=- walls=0 spins=1 recoveries=0 mistakes=6 severe=0 contacts=3 enter=4 done=4 failed=0 takeoffs=8 landings=6 perfect=0 tyre_end=0.613 set_end=1 vmax=35.24 dmg=1
+DM LAPS warm_up cathedral_of_ash 802 11 - #4 106.899,99.457,93.419
+DM COND warm_up cathedral_of_ash 802 11 - #4 0.899,0.780
+DM D warm_up cathedral_of_ash 802 11 - #5 driver=luca_moretti kart=italo_disco_kart grid=1 pos=3 finish=296.353 best=97.441 laps=3 tyre=dry stops=0 stop_laps=- walls=0 spins=0 recoveries=0 mistakes=8 severe=0 contacts=1 enter=2 done=2 failed=0 takeoffs=7 landings=6 perfect=0 tyre_end=0.588 set_end=1 vmax=35.46 dmg=0
+DM LAPS warm_up cathedral_of_ash 802 11 - #5 100.910,97.441,98.003
+DM COND warm_up cathedral_of_ash 802 11 - #5 0.892,0.739
+DM D warm_up cathedral_of_ash 802 11 - #6 driver=kira_pulse kart=pulse_kart grid=3 pos=12 finish=302.431 best=93.179 laps=3 tyre=dry stops=0 stop_laps=- walls=0 spins=1 recoveries=0 mistakes=8 severe=0 contacts=1 enter=1 done=1 failed=0 takeoffs=7 landings=6 perfect=0 tyre_end=0.591 set_end=1 vmax=35.32 dmg=1
+DM LAPS warm_up cathedral_of_ash 802 11 - #6 108.493,100.759,93.179
+DM COND warm_up cathedral_of_ash 802 11 - #6 0.892,0.749
+DM D warm_up cathedral_of_ash 802 11 - #7 driver=jax_monroe kart=punk_rock_kart grid=8 pos=1 finish=294.558 best=94.257 laps=3 tyre=dry stops=0 stop_laps=- walls=0 spins=0 recoveries=0 mistakes=8 severe=1 contacts=0 enter=2 done=2 failed=0 takeoffs=7 landings=6 perfect=0 tyre_end=0.621 set_end=1 vmax=35.57 dmg=0
+DM LAPS warm_up cathedral_of_ash 802 11 - #7 102.325,97.976,94.257
+DM COND warm_up cathedral_of_ash 802 11 - #7 0.891,0.763
+DM D warm_up cathedral_of_ash 802 11 - #8 driver=valen_koa kart=percussion_kart grid=5 pos=5 finish=297.301 best=94.517 laps=3 tyre=dry stops=0 stop_laps=- walls=0 spins=0 recoveries=0 mistakes=5 severe=0 contacts=0 enter=4 done=4 failed=0 takeoffs=8 landings=6 perfect=1 tyre_end=0.677 set_end=1 vmax=35.43 dmg=0
+DM LAPS warm_up cathedral_of_ash 802 11 - #8 106.045,94.517,96.739
+DM COND warm_up cathedral_of_ash 802 11 - #8 0.900,0.790
+DM D warm_up cathedral_of_ash 802 11 - #9 driver=rhythm_kaur kart=dance_fusion_kart grid=10 pos=7 finish=298.998 best=95.836 laps=3 tyre=dry stops=0 stop_laps=- walls=0 spins=0 recoveries=0 mistakes=7 severe=0 contacts=3 enter=3 done=3 failed=0 takeoffs=8 landings=6 perfect=0 tyre_end=0.588 set_end=1 vmax=34.71 dmg=2
+DM LAPS warm_up cathedral_of_ash 802 11 - #9 105.796,97.366,95.836
+DM COND warm_up cathedral_of_ash 802 11 - #9 0.895,0.752
+DM D warm_up cathedral_of_ash 802 11 - #10 driver=sage_chen kart=lofi_kart grid=7 pos=10 finish=300.014 best=92.642 laps=3 tyre=dry stops=0 stop_laps=- walls=0 spins=1 recoveries=0 mistakes=3 severe=0 contacts=2 enter=3 done=3 failed=0 takeoffs=7 landings=6 perfect=2 tyre_end=0.591 set_end=1 vmax=35.20 dmg=1
+DM LAPS warm_up cathedral_of_ash 802 11 - #10 107.828,99.544,92.642
+DM COND warm_up cathedral_of_ash 802 11 - #10 0.897,0.760
+DM D warm_up cathedral_of_ash 802 11 - #11 driver=leo_cruz kart=latin_pop_kart grid=6 pos=6 finish=298.112 best=93.991 laps=3 tyre=dry stops=0 stop_laps=- walls=0 spins=0 recoveries=0 mistakes=4 severe=0 contacts=0 enter=1 done=1 failed=0 takeoffs=6 landings=6 perfect=0 tyre_end=0.635 set_end=1 vmax=35.86 dmg=0
+DM LAPS warm_up cathedral_of_ash 802 11 - #11 106.613,97.508,93.991
+DM COND warm_up cathedral_of_ash 802 11 - #11 0.899,0.780
+DM D warm_up cathedral_of_ash 802 11 - #12 driver=nia_solara kart=indie_pop_kart grid=9 pos=8 finish=299.187 best=95.885 laps=3 tyre=dry stops=0 stop_laps=- walls=0 spins=0 recoveries=0 mistakes=5 severe=0 contacts=1 enter=4 done=4 failed=0 takeoffs=8 landings=6 perfect=0 tyre_end=0.619 set_end=1 vmax=34.58 dmg=1
+DM LAPS warm_up cathedral_of_ash 802 11 - #12 105.356,95.885,97.946
+DM COND warm_up cathedral_of_ash 802 11 - #12 0.898,0.770
+DM TICK warm_up cathedral_of_ash 802 11 - n=18327 p50_ms=12.943 p99_ms=14.566 p999_ms=15.008 max_ms=15.737
+DM DIGEST warm_up cathedral_of_ash 802 11 - ea5a76d1
+### repeat-warm_up-machine_reign-803-w11---slotai
+DM ROUTE warm_up machine_reign 803 11 - driver=4 route=furnace_cut lap=1 t=42.5
+DM ROUTE warm_up machine_reign 803 11 - driver=11 route=furnace_cut lap=1 t=44.3
+DM ROUTE warm_up machine_reign 803 11 - driver=12 route=maintenance_cut lap=1 t=71.0
+DM ROUTE warm_up machine_reign 803 11 - driver=9 route=maintenance_cut lap=1 t=72.0
+DM ROUTE warm_up machine_reign 803 11 - driver=7 route=maintenance_cut lap=1 t=72.8
+DM ROUTE warm_up machine_reign 803 11 - driver=11 route=maintenance_cut lap=1 t=73.3
+DM ROUTE warm_up machine_reign 803 11 - driver=1 route=maintenance_cut lap=1 t=74.5
+DM ROUTE warm_up machine_reign 803 11 - driver=8 route=maintenance_cut lap=1 t=75.2
+DM ROUTE warm_up machine_reign 803 11 - driver=5 route=broken_bridge lap=2 t=124.9
+DM ROUTE warm_up machine_reign 803 11 - driver=6 route=broken_bridge lap=2 t=126.1
+DM ROUTE warm_up machine_reign 803 11 - driver=12 route=furnace_cut lap=2 t=140.0
+DM ROUTE warm_up machine_reign 803 11 - driver=9 route=furnace_cut lap=2 t=141.0
+DM ROUTE warm_up machine_reign 803 11 - driver=7 route=furnace_cut lap=2 t=141.7
+DM ROUTE warm_up machine_reign 803 11 - driver=5 route=furnace_cut lap=2 t=142.1
+DM ROUTE warm_up machine_reign 803 11 - driver=1 route=furnace_cut lap=2 t=145.6
+DM ROUTE warm_up machine_reign 803 11 - driver=8 route=furnace_cut lap=2 t=146.7
+DM ROUTE warm_up machine_reign 803 11 - driver=2 route=furnace_cut lap=2 t=147.8
+DM ROUTE warm_up machine_reign 803 11 - driver=12 route=maintenance_cut lap=2 t=167.4
+DM ROUTE warm_up machine_reign 803 11 - driver=9 route=maintenance_cut lap=2 t=168.4
+DM ROUTE warm_up machine_reign 803 11 - driver=5 route=maintenance_cut lap=2 t=170.7
+DM ROUTE warm_up machine_reign 803 11 - driver=4 route=maintenance_cut lap=2 t=171.3
+DM ROUTE warm_up machine_reign 803 11 - driver=8 route=maintenance_cut lap=2 t=172.8
+DM ROUTE warm_up machine_reign 803 11 - driver=3 route=maintenance_cut lap=2 t=173.7
+DM ROUTE warm_up machine_reign 803 11 - driver=2 route=maintenance_cut lap=2 t=174.5
+DM ROUTE warm_up machine_reign 803 11 - driver=10 route=maintenance_cut lap=2 t=175.3
+DM ROUTE warm_up machine_reign 803 11 - driver=8 route=broken_bridge lap=3 t=220.2
+DM ROUTE warm_up machine_reign 803 11 - driver=4 route=broken_bridge lap=3 t=222.6
+DM ROUTE warm_up machine_reign 803 11 - driver=3 route=broken_bridge lap=3 t=223.5
+DM ROUTE warm_up machine_reign 803 11 - driver=11 route=broken_bridge lap=3 t=224.4
+DM ROUTE warm_up machine_reign 803 11 - driver=1 route=broken_bridge lap=3 t=225.3
+DM ROUTE warm_up machine_reign 803 11 - driver=12 route=furnace_cut lap=3 t=237.4
+DM ROUTE warm_up machine_reign 803 11 - driver=8 route=furnace_cut lap=3 t=237.9
+DM ROUTE warm_up machine_reign 803 11 - driver=7 route=furnace_cut lap=3 t=238.1
+DM ROUTE warm_up machine_reign 803 11 - driver=5 route=furnace_cut lap=3 t=238.4
+DM ROUTE warm_up machine_reign 803 11 - driver=3 route=furnace_cut lap=3 t=239.1
+DM ROUTE warm_up machine_reign 803 11 - driver=1 route=furnace_cut lap=3 t=240.9
+DM ROUTE warm_up machine_reign 803 11 - driver=2 route=furnace_cut lap=3 t=242.4
+DM ROUTE warm_up machine_reign 803 11 - driver=6 route=furnace_cut lap=3 t=243.9
+DM ROUTE warm_up machine_reign 803 11 - driver=10 route=furnace_cut lap=3 t=244.8
+DM ROUTE warm_up machine_reign 803 11 - driver=12 route=maintenance_cut lap=3 t=264.9
+DM ROUTE warm_up machine_reign 803 11 - driver=9 route=maintenance_cut lap=3 t=266.3
+DM ROUTE warm_up machine_reign 803 11 - driver=5 route=maintenance_cut lap=3 t=268.5
+DM ROUTE warm_up machine_reign 803 11 - driver=2 route=maintenance_cut lap=3 t=269.7
+DM RACE warm_up machine_reign 803 11 - pack=shipped slot=ai human=- laps=3 drivers=12 finished=12 elapsed=302.450 ticks=18328 phase=finished
+DM D warm_up machine_reign 803 11 - #1 driver=mika_blaze kart=hard_rock_kart grid=12 pos=11 finish=302.229 best=97.966 laps=3 tyre=dry stops=0 stop_laps=- walls=0 spins=0 recoveries=0 mistakes=7 severe=0 contacts=2 enter=4 done=4 failed=0 takeoffs=4 landings=3 perfect=0 tyre_end=0.675 set_end=1 vmax=35.00 dmg=1
+DM LAPS warm_up machine_reign 803 11 - #1 104.936,99.327,97.966
+DM COND warm_up machine_reign 803 11 - #1 0.901,0.787
+DM D warm_up machine_reign 803 11 - #2 driver=zoe_volt kart=drum_bass_kart grid=5 pos=6 finish=297.643 best=93.427 laps=3 tyre=dry stops=0 stop_laps=- walls=0 spins=0 recoveries=0 mistakes=10 severe=0 contacts=2 enter=4 done=4 failed=0 takeoffs=3 landings=3 perfect=0 tyre_end=0.642 set_end=1 vmax=35.76 dmg=0
+DM LAPS warm_up machine_reign 803 11 - #2 106.703,97.514,93.427
+DM COND warm_up machine_reign 803 11 - #2 0.899,0.783
+DM D warm_up machine_reign 803 11 - #3 driver=luca_moretti kart=italo_disco_kart grid=4 pos=7 finish=298.742 best=95.683 laps=3 tyre=dry stops=0 stop_laps=- walls=0 spins=1 recoveries=0 mistakes=10 severe=0 contacts=3 enter=3 done=3 failed=0 takeoffs=4 landings=3 perfect=0 tyre_end=0.638 set_end=1 vmax=35.62 dmg=1
+DM LAPS warm_up machine_reign 803 11 - #3 105.823,97.237,95.683
+DM COND warm_up machine_reign 803 11 - #3 0.897,0.779
+DM D warm_up machine_reign 803 11 - #4 driver=rhythm_kaur kart=dance_fusion_kart grid=2 pos=8 finish=300.725 best=99.131 laps=3 tyre=dry stops=0 stop_laps=- walls=0 spins=0 recoveries=0 mistakes=8 severe=0 contacts=3 enter=3 done=3 failed=0 takeoffs=4 landings=3 perfect=0 tyre_end=0.664 set_end=1 vmax=35.43 dmg=0
+DM LAPS warm_up machine_reign 803 11 - #4 102.075,99.518,99.131
+DM COND warm_up machine_reign 803 11 - #4 0.887,0.775
+DM D warm_up machine_reign 803 11 - #5 driver=leo_cruz kart=latin_pop_kart grid=10 pos=5 finish=296.696 best=93.089 laps=3 tyre=dry stops=0 stop_laps=- walls=0 spins=1 recoveries=0 mistakes=5 severe=0 contacts=4 enter=5 done=5 failed=0 takeoffs=4 landings=3 perfect=1 tyre_end=0.640 set_end=1 vmax=35.45 dmg=2
+DM LAPS warm_up machine_reign 803 11 - #5 104.529,93.089,99.078
+DM COND warm_up machine_reign 803 11 - #5 0.902,0.777
+DM D warm_up machine_reign 803 11 - #6 driver=nia_solara kart=indie_pop_kart grid=6 pos=9 finish=301.232 best=96.552 laps=3 tyre=dry stops=0 stop_laps=- walls=0 spins=0 recoveries=0 mistakes=5 severe=0 contacts=1 enter=2 done=2 failed=0 takeoffs=4 landings=3 perfect=1 tyre_end=0.669 set_end=1 vmax=35.32 dmg=0
+DM LAPS warm_up machine_reign 803 11 - #6 104.736,99.944,96.552
+DM COND warm_up machine_reign 803 11 - #6 0.901,0.796
+DM D warm_up machine_reign 803 11 - #7 driver=tex_rivers kart=backroad_kart grid=7 pos=4 finish=296.384 best=95.808 laps=3 tyre=dry stops=0 stop_laps=- walls=0 spins=0 recoveries=0 mistakes=3 severe=0 contacts=3 enter=3 done=3 failed=0 takeoffs=3 landings=3 perfect=1 tyre_end=0.619 set_end=1 vmax=35.56 dmg=2
+DM LAPS warm_up machine_reign 803 11 - #7 100.904,95.808,99.671
+DM COND warm_up machine_reign 803 11 - #7 0.890,0.757
+DM D warm_up machine_reign 803 11 - #8 driver=valen_koa kart=percussion_kart grid=3 pos=3 finish=295.511 best=94.126 laps=3 tyre=dry stops=0 stop_laps=- walls=0 spins=0 recoveries=0 mistakes=8 severe=0 contacts=1 enter=5 done=5 failed=0 takeoffs=4 landings=3 perfect=1 tyre_end=0.662 set_end=1 vmax=35.71 dmg=0
+DM LAPS warm_up machine_reign 803 11 - #8 105.426,95.959,94.126
+DM COND warm_up machine_reign 803 11 - #8 0.903,0.782
+DM D warm_up machine_reign 803 11 - #9 driver=kira_pulse kart=pulse_kart grid=8 pos=2 finish=295.303 best=96.139 laps=3 tyre=dry stops=0 stop_laps=- walls=0 spins=0 recoveries=0 mistakes=1 severe=0 contacts=1 enter=4 done=4 failed=0 takeoffs=3 landings=3 perfect=0 tyre_end=0.641 set_end=1 vmax=35.56 dmg=1
+DM LAPS warm_up machine_reign 803 11 - #9 100.639,96.139,98.525
+DM COND warm_up machine_reign 803 11 - #9 0.892,0.770
+DM D warm_up machine_reign 803 11 - #10 driver=sage_chen kart=lofi_kart grid=9 pos=12 finish=302.442 best=97.977 laps=3 tyre=dry stops=0 stop_laps=- walls=0 spins=0 recoveries=0 mistakes=4 severe=0 contacts=2 enter=2 done=2 failed=0 takeoffs=3 landings=3 perfect=1 tyre_end=0.642 set_end=1 vmax=35.49 dmg=0
+DM LAPS warm_up machine_reign 803 11 - #10 106.488,97.977,97.977
+DM COND warm_up machine_reign 803 11 - #10 0.893,0.782
+DM D warm_up machine_reign 803 11 - #11 driver=jax_monroe kart=punk_rock_kart grid=11 pos=10 finish=301.489 best=97.702 laps=3 tyre=dry stops=0 stop_laps=- walls=0 spins=0 recoveries=0 mistakes=13 severe=2 contacts=2 enter=3 done=3 failed=0 takeoffs=4 landings=3 perfect=0 tyre_end=0.654 set_end=1 vmax=35.48 dmg=1
+DM LAPS warm_up machine_reign 803 11 - #11 103.025,100.762,97.702
+DM COND warm_up machine_reign 803 11 - #11 0.901,0.778
+DM D warm_up machine_reign 803 11 - #12 driver=imani_reed kart=neo_soul_kart grid=1 pos=1 finish=294.494 best=96.873 laps=3 tyre=dry stops=0 stop_laps=- walls=0 spins=0 recoveries=0 mistakes=2 severe=0 contacts=0 enter=5 done=5 failed=0 takeoffs=3 landings=3 perfect=1 tyre_end=0.600 set_end=1 vmax=35.49 dmg=0
+DM LAPS warm_up machine_reign 803 11 - #12 99.620,96.873,98.001
+DM COND warm_up machine_reign 803 11 - #12 0.882,0.740
+DM TICK warm_up machine_reign 803 11 - n=18328 p50_ms=10.031 p99_ms=11.577 p999_ms=11.924 max_ms=12.396
+DM DIGEST warm_up machine_reign 803 11 - fa0cdc62
+### repeat-headliner-iron_chorus-801-w21-rain_front-slotai
+DM ROUTE headliner iron_chorus 801 21 rain_front driver=11 route=amp_cut lap=1 t=21.0
+DM ROUTE headliner iron_chorus 801 21 rain_front driver=1 route=amp_cut lap=1 t=22.5
+DM ROUTE headliner iron_chorus 801 21 rain_front driver=12 route=amp_cut lap=1 t=23.2
+DM ROUTE headliner iron_chorus 801 21 rain_front driver=11 route=backstage_cut lap=1 t=57.3
+DM ROUTE headliner iron_chorus 801 21 rain_front driver=9 route=backstage_cut lap=1 t=58.5
+DM ROUTE headliner iron_chorus 801 21 rain_front driver=2 route=backstage_cut lap=1 t=59.3
+DM ROUTE headliner iron_chorus 801 21 rain_front driver=5 route=backstage_cut lap=1 t=60.3
+DM ROUTE headliner iron_chorus 801 21 rain_front driver=6 route=backstage_cut lap=1 t=60.6
+DM ROUTE headliner iron_chorus 801 21 rain_front driver=10 route=backstage_cut lap=1 t=61.7
+DM ROUTE headliner iron_chorus 801 21 rain_front driver=11 route=amp_cut lap=2 t=92.2
+DM ROUTE headliner iron_chorus 801 21 rain_front driver=9 route=amp_cut lap=2 t=94.1
+DM ROUTE headliner iron_chorus 801 21 rain_front driver=2 route=amp_cut lap=2 t=95.3
+DM ROUTE headliner iron_chorus 801 21 rain_front driver=5 route=amp_cut lap=2 t=97.2
+DM ROUTE headliner iron_chorus 801 21 rain_front driver=6 route=amp_cut lap=2 t=99.5
+DM ROUTE headliner iron_chorus 801 21 rain_front driver=10 route=amp_cut lap=2 t=100.1
+DM ROUTE headliner iron_chorus 801 21 rain_front driver=4 route=amp_cut lap=2 t=100.7
+DM ROUTE headliner iron_chorus 801 21 rain_front driver=11 route=backstage_cut lap=2 t=127.4
+DM ROUTE headliner iron_chorus 801 21 rain_front driver=9 route=backstage_cut lap=2 t=128.1
+DM ROUTE headliner iron_chorus 801 21 rain_front driver=2 route=backstage_cut lap=2 t=129.2
+DM ROUTE headliner iron_chorus 801 21 rain_front driver=5 route=backstage_cut lap=2 t=130.7
+DM ROUTE headliner iron_chorus 801 21 rain_front driver=6 route=backstage_cut lap=2 t=133.4
+DM ROUTE headliner iron_chorus 801 21 rain_front driver=10 route=backstage_cut lap=2 t=135.4
+DM ROUTE headliner iron_chorus 801 21 rain_front driver=7 route=backstage_cut lap=2 t=139.2
+DM ROUTE headliner iron_chorus 801 21 rain_front driver=12 route=backstage_cut lap=2 t=139.4
+DM ROUTE headliner iron_chorus 801 21 rain_front driver=11 route=amp_cut lap=3 t=163.1
+DM ROUTE headliner iron_chorus 801 21 rain_front driver=9 route=amp_cut lap=3 t=164.8
+DM ROUTE headliner iron_chorus 801 21 rain_front driver=5 route=amp_cut lap=3 t=168.1
+DM ROUTE headliner iron_chorus 801 21 rain_front driver=10 route=amp_cut lap=3 t=170.3
+DM ROUTE headliner iron_chorus 801 21 rain_front driver=4 route=amp_cut lap=3 t=173.0
+DM ROUTE headliner iron_chorus 801 21 rain_front driver=7 route=amp_cut lap=3 t=175.3
+DM ROUTE headliner iron_chorus 801 21 rain_front driver=12 route=amp_cut lap=3 t=176.8
+DM ROUTE headliner iron_chorus 801 21 rain_front driver=1 route=amp_cut lap=3 t=177.1
+DM ROUTE headliner iron_chorus 801 21 rain_front driver=3 route=amp_cut lap=3 t=177.5
+DM ROUTE headliner iron_chorus 801 21 rain_front driver=9 route=backstage_cut lap=3 t=199.2
+DM ROUTE headliner iron_chorus 801 21 rain_front driver=11 route=backstage_cut lap=3 t=200.2
+DM ROUTE headliner iron_chorus 801 21 rain_front driver=10 route=backstage_cut lap=3 t=204.1
+DM ROUTE headliner iron_chorus 801 21 rain_front driver=6 route=backstage_cut lap=3 t=206.4
+DM ROUTE headliner iron_chorus 801 21 rain_front driver=4 route=backstage_cut lap=3 t=207.6
+DM ROUTE headliner iron_chorus 801 21 rain_front driver=7 route=backstage_cut lap=3 t=208.9
+DM ROUTE headliner iron_chorus 801 21 rain_front driver=1 route=backstage_cut lap=3 t=212.4
+DM ROUTE headliner iron_chorus 801 21 rain_front driver=3 route=backstage_cut lap=3 t=213.7
+DM ROUTE headliner iron_chorus 801 21 rain_front driver=9 route=amp_cut lap=4 t=235.3
+DM ROUTE headliner iron_chorus 801 21 rain_front driver=11 route=amp_cut lap=4 t=236.0
+DM ROUTE headliner iron_chorus 801 21 rain_front driver=2 route=amp_cut lap=4 t=238.6
+DM ROUTE headliner iron_chorus 801 21 rain_front driver=5 route=amp_cut lap=4 t=239.7
+DM ROUTE headliner iron_chorus 801 21 rain_front driver=10 route=amp_cut lap=4 t=241.3
+DM ROUTE headliner iron_chorus 801 21 rain_front driver=6 route=amp_cut lap=4 t=242.5
+DM ROUTE headliner iron_chorus 801 21 rain_front driver=4 route=amp_cut lap=4 t=243.0
+DM ROUTE headliner iron_chorus 801 21 rain_front driver=7 route=amp_cut lap=4 t=244.1
+DM ROUTE headliner iron_chorus 801 21 rain_front driver=1 route=amp_cut lap=4 t=246.9
+DM ROUTE headliner iron_chorus 801 21 rain_front driver=12 route=amp_cut lap=4 t=249.2
+DM ROUTE headliner iron_chorus 801 21 rain_front driver=3 route=amp_cut lap=4 t=250.4
+DM ROUTE headliner iron_chorus 801 21 rain_front driver=8 route=amp_cut lap=4 t=252.8
+DM ROUTE headliner iron_chorus 801 21 rain_front driver=9 route=backstage_cut lap=4 t=270.6
+DM ROUTE headliner iron_chorus 801 21 rain_front driver=11 route=backstage_cut lap=4 t=270.8
+DM ROUTE headliner iron_chorus 801 21 rain_front driver=2 route=backstage_cut lap=4 t=272.6
+DM ROUTE headliner iron_chorus 801 21 rain_front driver=5 route=backstage_cut lap=4 t=273.9
+DM ROUTE headliner iron_chorus 801 21 rain_front driver=10 route=backstage_cut lap=4 t=276.3
+DM ROUTE headliner iron_chorus 801 21 rain_front driver=6 route=backstage_cut lap=4 t=277.2
+DM ROUTE headliner iron_chorus 801 21 rain_front driver=7 route=backstage_cut lap=4 t=277.9
+DM ROUTE headliner iron_chorus 801 21 rain_front driver=4 route=backstage_cut lap=4 t=279.1
+DM ROUTE headliner iron_chorus 801 21 rain_front driver=1 route=backstage_cut lap=4 t=280.7
+DM ROUTE headliner iron_chorus 801 21 rain_front driver=12 route=backstage_cut lap=4 t=282.8
+DM ROUTE headliner iron_chorus 801 21 rain_front driver=3 route=backstage_cut lap=4 t=285.7
+DM ROUTE headliner iron_chorus 801 21 rain_front driver=8 route=backstage_cut lap=4 t=287.1
+DM ROUTE headliner iron_chorus 801 21 rain_front driver=11 route=amp_cut lap=5 t=307.7
+DM ROUTE headliner iron_chorus 801 21 rain_front driver=9 route=amp_cut lap=5 t=308.6
+DM ROUTE headliner iron_chorus 801 21 rain_front driver=5 route=amp_cut lap=5 t=310.4
+DM ROUTE headliner iron_chorus 801 21 rain_front driver=10 route=amp_cut lap=5 t=313.3
+DM ROUTE headliner iron_chorus 801 21 rain_front driver=4 route=amp_cut lap=5 t=314.5
+DM ROUTE headliner iron_chorus 801 21 rain_front driver=7 route=amp_cut lap=5 t=315.3
+DM ROUTE headliner iron_chorus 801 21 rain_front driver=6 route=amp_cut lap=5 t=316.7
+DM ROUTE headliner iron_chorus 801 21 rain_front driver=1 route=amp_cut lap=5 t=316.9
+DM ROUTE headliner iron_chorus 801 21 rain_front driver=12 route=amp_cut lap=5 t=318.9
+DM ROUTE headliner iron_chorus 801 21 rain_front driver=3 route=amp_cut lap=5 t=322.7
+DM ROUTE headliner iron_chorus 801 21 rain_front driver=8 route=amp_cut lap=5 t=324.0
+DM ROUTE headliner iron_chorus 801 21 rain_front driver=11 route=backstage_cut lap=5 t=346.1
+DM ROUTE headliner iron_chorus 801 21 rain_front driver=9 route=backstage_cut lap=5 t=346.5
+DM ROUTE headliner iron_chorus 801 21 rain_front driver=5 route=backstage_cut lap=5 t=349.3
+DM ROUTE headliner iron_chorus 801 21 rain_front driver=2 route=backstage_cut lap=5 t=350.8
+DM ROUTE headliner iron_chorus 801 21 rain_front driver=4 route=backstage_cut lap=5 t=352.1
+DM ROUTE headliner iron_chorus 801 21 rain_front driver=10 route=backstage_cut lap=5 t=353.5
+DM ROUTE headliner iron_chorus 801 21 rain_front driver=7 route=backstage_cut lap=5 t=354.7
+DM ROUTE headliner iron_chorus 801 21 rain_front driver=1 route=backstage_cut lap=5 t=355.1
+DM ROUTE headliner iron_chorus 801 21 rain_front driver=12 route=backstage_cut lap=5 t=357.7
+DM ROUTE headliner iron_chorus 801 21 rain_front driver=6 route=backstage_cut lap=5 t=359.0
+DM ROUTE headliner iron_chorus 801 21 rain_front driver=3 route=backstage_cut lap=5 t=361.3
+DM ROUTE headliner iron_chorus 801 21 rain_front driver=8 route=backstage_cut lap=5 t=362.5
+DM ROUTE headliner iron_chorus 801 21 rain_front driver=11 route=amp_cut lap=6 t=387.5
+DM ROUTE headliner iron_chorus 801 21 rain_front driver=9 route=amp_cut lap=6 t=389.4
+DM ROUTE headliner iron_chorus 801 21 rain_front driver=5 route=amp_cut lap=6 t=390.0
+DM ROUTE headliner iron_chorus 801 21 rain_front driver=2 route=amp_cut lap=6 t=391.3
+DM ROUTE headliner iron_chorus 801 21 rain_front driver=4 route=amp_cut lap=6 t=393.3
+DM ROUTE headliner iron_chorus 801 21 rain_front driver=7 route=amp_cut lap=6 t=396.8
+DM ROUTE headliner iron_chorus 801 21 rain_front driver=1 route=amp_cut lap=6 t=398.4
+DM ROUTE headliner iron_chorus 801 21 rain_front driver=12 route=amp_cut lap=6 t=399.1
+DM ROUTE headliner iron_chorus 801 21 rain_front driver=6 route=amp_cut lap=6 t=400.0
+DM ROUTE headliner iron_chorus 801 21 rain_front driver=3 route=amp_cut lap=6 t=402.6
+DM ROUTE headliner iron_chorus 801 21 rain_front driver=8 route=amp_cut lap=6 t=404.3
+DM ROUTE headliner iron_chorus 801 21 rain_front driver=10 route=amp_cut lap=6 t=413.5
+DM ROUTE headliner iron_chorus 801 21 rain_front driver=11 route=backstage_cut lap=6 t=428.4
+DM ROUTE headliner iron_chorus 801 21 rain_front driver=9 route=backstage_cut lap=6 t=428.9
+DM ROUTE headliner iron_chorus 801 21 rain_front driver=5 route=backstage_cut lap=6 t=431.1
+DM ROUTE headliner iron_chorus 801 21 rain_front driver=2 route=backstage_cut lap=6 t=433.1
+DM ROUTE headliner iron_chorus 801 21 rain_front driver=4 route=backstage_cut lap=6 t=434.4
+DM ROUTE headliner iron_chorus 801 21 rain_front driver=7 route=backstage_cut lap=6 t=436.7
+DM ROUTE headliner iron_chorus 801 21 rain_front driver=1 route=backstage_cut lap=6 t=437.8
+DM ROUTE headliner iron_chorus 801 21 rain_front driver=12 route=backstage_cut lap=6 t=439.8
+DM ROUTE headliner iron_chorus 801 21 rain_front driver=6 route=backstage_cut lap=6 t=441.5
+DM ROUTE headliner iron_chorus 801 21 rain_front driver=3 route=backstage_cut lap=6 t=444.0
+DM ROUTE headliner iron_chorus 801 21 rain_front driver=8 route=backstage_cut lap=6 t=445.8
+DM ROUTE headliner iron_chorus 801 21 rain_front driver=10 route=backstage_cut lap=6 t=448.5
+DM ROUTE headliner iron_chorus 801 21 rain_front driver=11 route=amp_cut lap=7 t=472.2
+DM ROUTE headliner iron_chorus 801 21 rain_front driver=9 route=amp_cut lap=7 t=473.9
+DM ROUTE headliner iron_chorus 801 21 rain_front driver=5 route=amp_cut lap=7 t=474.4
+DM ROUTE headliner iron_chorus 801 21 rain_front driver=2 route=amp_cut lap=7 t=475.9
+DM ROUTE headliner iron_chorus 801 21 rain_front driver=1 route=amp_cut lap=7 t=478.9
+DM ROUTE headliner iron_chorus 801 21 rain_front driver=7 route=amp_cut lap=7 t=480.4
+DM ROUTE headliner iron_chorus 801 21 rain_front driver=12 route=amp_cut lap=7 t=482.2
+DM ROUTE headliner iron_chorus 801 21 rain_front driver=6 route=amp_cut lap=7 t=485.2
+DM ROUTE headliner iron_chorus 801 21 rain_front driver=10 route=amp_cut lap=7 t=486.4
+DM ROUTE headliner iron_chorus 801 21 rain_front driver=3 route=amp_cut lap=7 t=487.1
+DM ROUTE headliner iron_chorus 801 21 rain_front driver=8 route=amp_cut lap=7 t=488.5
+DM ROUTE headliner iron_chorus 801 21 rain_front driver=11 route=backstage_cut lap=7 t=515.7
+DM ROUTE headliner iron_chorus 801 21 rain_front driver=2 route=backstage_cut lap=7 t=516.7
+DM ROUTE headliner iron_chorus 801 21 rain_front driver=9 route=backstage_cut lap=7 t=517.2
+DM ROUTE headliner iron_chorus 801 21 rain_front driver=1 route=backstage_cut lap=7 t=519.6
+DM ROUTE headliner iron_chorus 801 21 rain_front driver=10 route=backstage_cut lap=7 t=522.1
+DM ROUTE headliner iron_chorus 801 21 rain_front driver=4 route=backstage_cut lap=7 t=523.8
+DM ROUTE headliner iron_chorus 801 21 rain_front driver=12 route=backstage_cut lap=7 t=524.5
+DM ROUTE headliner iron_chorus 801 21 rain_front driver=6 route=backstage_cut lap=7 t=527.3
+DM ROUTE headliner iron_chorus 801 21 rain_front driver=3 route=backstage_cut lap=7 t=528.6
+DM ROUTE headliner iron_chorus 801 21 rain_front driver=8 route=backstage_cut lap=7 t=531.1
+DM RACE headliner iron_chorus 801 21 rain_front pack=shipped slot=ai human=- laps=7 drivers=12 finished=12 elapsed=553.083 ticks=33366 phase=finished
+DM STOP headliner iron_chorus 801 21 rain_front compound_from=dry compound_to=wet condition=0.3711 damage=0.1438 damage_cause=collision damage_repaired=0.1438 expected_loss=6 fitted_at=383.1 id=10 lap=4 merged_at=393.4 merged_progress=90.46 place=6 place_merge=12 plan_advantage=2.063 plan_cost=17.77 plan_loss=14 plan_margin=0.1803 plan_stay=16.43 progress=88.73 reason=COVER time=369.7 weather_key=5 wet=0.85
+DM D headliner iron_chorus 801 21 rain_front #1 driver=mika_blaze kart=hard_rock_kart grid=12 pos=4 finish=540.377 best=68.385 laps=7 tyre=dry stops=0 stop_laps=- walls=3 spins=0 recoveries=0 mistakes=10 severe=0 contacts=1 enter=11 done=11 failed=0 takeoffs=7 landings=7 perfect=2 tyre_end=0.116 set_end=1 vmax=35.93 dmg=0
+DM LAPS headliner iron_chorus 801 21 rain_front #1 80.525,77.253,71.287,68.385,77.924,81.314,83.690
+DM COND headliner iron_chorus 801 21 rain_front #1 0.916,0.820,0.728,0.616,0.458,0.288
+DM D headliner iron_chorus 801 21 rain_front #2 driver=leo_cruz kart=latin_pop_kart grid=3 pos=2 finish=538.930 best=68.273 laps=7 tyre=dry stops=0 stop_laps=- walls=3 spins=0 recoveries=0 mistakes=4 severe=0 contacts=2 enter=10 done=9 failed=1 takeoffs=7 landings=6 perfect=1 tyre_end=0.009 set_end=1 vmax=35.52 dmg=2
+DM LAPS headliner iron_chorus 801 21 rain_front #2 77.138,68.273,74.842,69.619,80.336,83.419,85.303
+DM COND headliner iron_chorus 801 21 rain_front #2 0.917,0.810,0.696,0.581,0.424,0.227
+DM D headliner iron_chorus 801 21 rain_front #3 driver=nia_solara kart=indie_pop_kart grid=10 pos=11 finish=551.263 best=71.496 laps=7 tyre=dry stops=0 stop_laps=- walls=4 spins=0 recoveries=0 mistakes=0 severe=0 contacts=1 enter=10 done=9 failed=1 takeoffs=7 landings=7 perfect=1 tyre_end=0.000 set_end=1 vmax=35.64 dmg=3
+DM LAPS headliner iron_chorus 801 21 rain_front #3 80.759,78.136,71.496,72.333,78.276,83.181,87.083
+DM COND headliner iron_chorus 801 21 rain_front #3 0.910,0.805,0.701,0.577,0.368,0.146
+DM D headliner iron_chorus 801 21 rain_front #4 driver=luca_moretti kart=italo_disco_kart grid=2 pos=7 finish=544.414 best=68.796 laps=7 tyre=dry stops=0 stop_laps=- walls=4 spins=0 recoveries=0 mistakes=5 severe=1 contacts=0 enter=10 done=10 failed=0 takeoffs=7 landings=5 perfect=1 tyre_end=0.011 set_end=1 vmax=35.73 dmg=1
+DM LAPS headliner iron_chorus 801 21 rain_front #4 79.669,75.549,68.796,72.263,75.280,83.993,88.863
+DM COND headliner iron_chorus 801 21 rain_front #4 0.916,0.814,0.699,0.608,0.435,0.232
+DM D headliner iron_chorus 801 21 rain_front #5 driver=valen_koa kart=percussion_kart grid=6 pos=6 finish=541.700 best=70.606 laps=7 tyre=dry stops=0 stop_laps=- walls=3 spins=0 recoveries=0 mistakes=7 severe=1 contacts=2 enter=11 done=11 failed=0 takeoffs=6 landings=6 perfect=0 tyre_end=0.050 set_end=1 vmax=35.93 dmg=1
+DM LAPS headliner iron_chorus 801 21 rain_front #5 78.684,70.754,72.004,70.606,76.389,83.074,90.189
+DM COND headliner iron_chorus 801 21 rain_front #5 0.919,0.808,0.704,0.600,0.430,0.253
+DM D headliner iron_chorus 801 21 rain_front #6 driver=tex_rivers kart=backroad_kart grid=5 pos=10 finish=550.092 best=70.799 laps=7 tyre=dry stops=0 stop_laps=- walls=3 spins=1 recoveries=0 mistakes=4 severe=0 contacts=2 enter=12 done=11 failed=1 takeoffs=7 landings=6 perfect=0 tyre_end=0.000 set_end=1 vmax=35.50 dmg=4
+DM LAPS headliner iron_chorus 801 21 rain_front #6 79.191,70.799,72.482,72.503,83.380,83.730,88.007
+DM COND headliner iron_chorus 801 21 rain_front #6 0.908,0.803,0.670,0.557,0.390,0.163
+DM D headliner iron_chorus 801 21 rain_front #7 driver=sage_chen kart=lofi_kart grid=8 pos=9 finish=546.178 best=69.278 laps=7 tyre=dry stops=0 stop_laps=- walls=2 spins=0 recoveries=0 mistakes=5 severe=0 contacts=1 enter=10 done=10 failed=0 takeoffs=7 landings=6 perfect=0 tyre_end=0.058 set_end=1 vmax=35.49 dmg=1
+DM LAPS headliner iron_chorus 801 21 rain_front #7 81.318,74.800,69.278,69.726,79.991,82.802,88.265
+DM COND headliner iron_chorus 801 21 rain_front #7 0.917,0.831,0.727,0.610,0.452,0.268
+DM D headliner iron_chorus 801 21 rain_front #8 driver=imani_reed kart=neo_soul_kart grid=4 pos=12 finish=553.078 best=69.665 laps=7 tyre=dry stops=0 stop_laps=- walls=3 spins=0 recoveries=0 mistakes=4 severe=0 contacts=0 enter=8 done=7 failed=1 takeoffs=7 landings=6 perfect=0 tyre_end=0.000 set_end=1 vmax=35.52 dmg=2
+DM LAPS headliner iron_chorus 801 21 rain_front #8 81.525,78.149,74.736,69.665,79.327,83.686,85.990
+DM COND headliner iron_chorus 801 21 rain_front #8 0.902,0.809,0.690,0.573,0.401,0.204
+DM D headliner iron_chorus 801 21 rain_front #9 driver=jax_monroe kart=punk_rock_kart grid=7 pos=3 finish=539.766 best=68.587 laps=7 tyre=dry stops=0 stop_laps=- walls=2 spins=0 recoveries=0 mistakes=15 severe=4 contacts=0 enter=13 done=13 failed=0 takeoffs=7 landings=7 perfect=0 tyre_end=0.150 set_end=1 vmax=35.93 dmg=0
+DM LAPS headliner iron_chorus 801 21 rain_front #9 76.221,68.587,71.436,71.674,78.536,83.501,89.811
+DM COND headliner iron_chorus 801 21 rain_front #9 0.916,0.809,0.711,0.595,0.465,0.300
+DM D headliner iron_chorus 801 21 rain_front #10 driver=zoe_volt kart=drum_bass_kart grid=9 pos=5 finish=541.228 best=71.293 laps=7 tyre=dry stops=1 stop_laps=5 walls=1 spins=0 recoveries=0 mistakes=8 severe=0 contacts=3 enter=13 done=13 failed=0 takeoffs=7 landings=3 perfect=0 tyre_end=0.705 set_end=2 vmax=35.04 dmg=1
+DM LAPS headliner iron_chorus 801 21 rain_front #10 79.927,71.293,71.382,71.821,96.547,75.155,75.103
+DM COND headliner iron_chorus 801 21 rain_front #10 0.905,0.805,0.676,0.550,0.997,0.840
+DM D headliner iron_chorus 801 21 rain_front #11 driver=kira_pulse kart=pulse_kart grid=1 pos=1 finish=538.058 best=70.067 laps=7 tyre=dry stops=0 stop_laps=- walls=4 spins=0 recoveries=0 mistakes=5 severe=3 contacts=1 enter=14 done=14 failed=0 takeoffs=7 landings=7 perfect=0 tyre_end=0.036 set_end=1 vmax=35.43 dmg=1
+DM LAPS headliner iron_chorus 801 21 rain_front #11 73.905,70.067,72.943,72.280,76.440,83.519,88.905
+DM COND headliner iron_chorus 801 21 rain_front #11 0.904,0.791,0.695,0.596,0.437,0.237
+DM D headliner iron_chorus 801 21 rain_front #12 driver=rhythm_kaur kart=dance_fusion_kart grid=11 pos=8 finish=545.096 best=69.163 laps=7 tyre=dry stops=0 stop_laps=- walls=3 spins=0 recoveries=0 mistakes=2 severe=0 contacts=2 enter=11 done=11 failed=0 takeoffs=7 landings=6 perfect=0 tyre_end=0.076 set_end=1 vmax=35.93 dmg=1
+DM LAPS headliner iron_chorus 801 21 rain_front #12 81.331,75.346,73.639,69.163,76.978,84.108,84.532
+DM COND headliner iron_chorus 801 21 rain_front #12 0.920,0.837,0.740,0.622,0.439,0.274
+DM TICK headliner iron_chorus 801 21 rain_front n=33366 p50_ms=11.200 p99_ms=19.072 p999_ms=20.326 max_ms=37.867
+DM DIGEST headliner iron_chorus 801 21 rain_front b151ed23

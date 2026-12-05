@@ -1,0 +1,18 @@
+TY TY-01 compounds dry(label SPEED, wet_ideal 0.15, snow_ideal 0.05) wet(label RAIN, wet_ideal 0.70, snow_ideal 0.15) snow(label FROST, wet_ideal 0.35, snow_ideal 0.55); fit_slack 0.15 fit_loss 0.22; wrong_compound_load 1.60
+TY TY-01 loss_curve condition 0.70/0.50/0.30/0.15/0.00 -> grip loss 0.00/0.10/0.22/0.34/0.46; pace_speed 0.55 pace_traction 0.85 pace_brake 0.00 fresh_brake 0.00 pace_loss_cap 0.34
+TY TY-01 wear_data base_wear 0.0008 /s, speed_reference 25 m/s, steer_load 1.0, drift_load 2.0, brake_load 0.6, wet_load 1.35, snow_load 1.60, damage wear_gain 1.20
+TY TY-01 wear_source straight at 20 m/s: 0.00064 per second = 0.0550 per 86 s lap
+TY TY-01 wear_source straight at 25 m/s: 0.00080 per second = 0.0688 per 86 s lap
+TY TY-01 wear_source cornering at 20 m/s, stick 0.6: 0.00095 per second = 0.0815 per 86 s lap
+TY TY-01 wear_source drifting at 20 m/s, stick 0.7: 0.00228 per second = 0.1959 per 86 s lap
+TY TY-01 wear_source braking at 20 m/s: 0.00095 per second = 0.0815 per 86 s lap
+TY TY-01 wear_source straight at 20 m/s on a wet road (dry set): 0.00108 per second = 0.0931 per 86 s lap
+TY TY-01 wear_source straight at 20 m/s on a wet road (wet set): 0.00082 per second = 0.0709 per 86 s lap
+TY TY-01 wear_source straight at 20 m/s on snow (dry set): 0.00121 per second = 0.1042 per 86 s lap
+TY TY-01 wear_source straight at 20 m/s on snow (frost set): 0.00103 per second = 0.0886 per 86 s lap
+TY TY-01 wear_source in the air or under 1 m/s: 0.00000 per second = 0.0000 per 86 s lap
+TY TY-01 wear_source a fully damaged set at 20 m/s straight: 0.1211 per 86 s lap (x2.20 the clean set: wear_gain)
+TY TY-02 stint dry iron_chorus solo AI, no stops: condition after each lap 1:0.852 2:0.719 3:0.571 4:0.423 5:0.277 6:0.131 7:0.000 8:0.000 9:0.000 10:0.000 11:0.000
+TY TY-02 stint dry iron_chorus lap times 1:76.85 2:73.50 3:76.13 4:78.55 5:81.32 6:86.32 7:88.97 8:89.58 9:85.67 10:89.33 11:89.22
+TY TY-03 pace dry set on a dry road iron_chorus: fresh lap 73.50s, extra seconds per lap by condition 0.85:+0.00 0.70:+0.00 0.60:+1.03 0.50:+2.88 0.45:+3.47 0.30:+6.35 0.15:+11.80 0.00:+12.27
+TY TY-03 pace wrong compound on a dry road iron_chorus: extra seconds per lap wet set, fresh:+3.47 snow set, fresh:+2.53 wet set, 0.5:+6.35

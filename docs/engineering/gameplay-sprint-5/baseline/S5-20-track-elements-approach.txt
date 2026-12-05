@@ -1,0 +1,13 @@
+# S5-20 AI approach (tools/validation/track_elements_probe.lua approach legendary_set <track> <route> 731 4), start commit f2eca270, no game file changed
+# 4 laps, twelve drivers, 48 windows (driver x lap) per route; windows = passages within 40 m (route_plan_distance) before the mouth
+APPROACH legendary_set cathedral_of_ash route=broken_gallery seed=731 laps=4 entry_gate=15 windows=48 plan_true=45 on_route=27 gate_window_m(mean/min/max)=31/31/31
+APPROACH legendary_set cathedral_of_ash route=cloister_cut seed=731 laps=4 entry_gate=12 windows=48 plan_true=47 on_route=32 gate_window_m(mean/min/max)=37/37/37
+APPROACH legendary_set frostfire_run route=glacier_cut seed=731 laps=4 entry_gate=16 windows=48 plan_true=48 on_route=32 gate_window_m(mean/min/max)=39/39/39
+APPROACH legendary_set frostfire_run route=hellfire_leap seed=731 laps=4 entry_gate=13 windows=48 plan_true=48 on_route=38 gate_window_m(mean/min/max)=25/25/25
+APPROACH legendary_set frostfire_run route=high_road seed=731 laps=4 entry_gate=9 windows=48 plan_true=44 on_route=36 gate_window_m(mean/min/max)=30/30/30
+APPROACH legendary_set iron_chorus route=amp_cut seed=731 laps=4 entry_gate=7 windows=48 plan_true=47 on_route=26 gate_window_m(mean/min/max)=18/18/18
+APPROACH legendary_set iron_chorus route=backstage_cut seed=731 laps=4 entry_gate=15 windows=48 plan_true=46 on_route=31 gate_window_m(mean/min/max)=39/39/39
+APPROACH legendary_set machine_reign route=broken_bridge seed=731 laps=4 entry_gate=7 windows=48 plan_true=47 on_route=31 gate_window_m(mean/min/max)=37/37/37
+APPROACH legendary_set machine_reign route=furnace_cut seed=731 laps=4 entry_gate=10 windows=48 plan_true=48 on_route=33 gate_window_m(mean/min/max)=38/38/38
+APPROACH legendary_set machine_reign route=maintenance_cut seed=731 laps=4 entry_gate=17 windows=48 plan_true=45 on_route=4 gate_window_m(mean/min/max)=6/6/6
+APPROACH legendary_set razorline_riot route=catwalk_cut seed=731 laps=4 entry_gate=17 windows=48 plan_true=46 on_route=34 gate_window_m(mean/min/max)=38/38/38

@@ -1,0 +1,2 @@
+AIDRIFT iron_chorus drifting_ticks=20020 with_|steer|<0.18=888 share=0.044
+AIDRIFT razorline_riot drifting_ticks=18098 with_|steer|<0.18=5139 share=0.284

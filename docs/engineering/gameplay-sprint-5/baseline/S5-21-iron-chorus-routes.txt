@@ -1,0 +1,6 @@
+ROUTE iron_chorus amp_cut pad       | outcome=complete gate_t=9.25 walls=0 recovery=0 deck_offroad=0
+ROUTE iron_chorus amp_cut pad_noisy | outcome=complete gate_t=9.23 walls=0 recovery=0 deck_offroad=0
+ROUTE iron_chorus amp_cut road      | outcome=open gate_t=11.20 walls=0 recovery=0 deck_offroad=0
+ROUTE iron_chorus backstage_cut pad       | outcome=complete gate_t=6.45 walls=0 recovery=0 deck_offroad=0
+ROUTE iron_chorus backstage_cut pad_noisy | outcome=complete gate_t=6.48 walls=0 recovery=0 deck_offroad=0
+ROUTE iron_chorus backstage_cut road      | outcome=open gate_t=9.45 walls=0 recovery=0 deck_offroad=0

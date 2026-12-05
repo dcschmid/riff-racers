@@ -56,7 +56,8 @@ function M.read(state,out)
     local x=state[hash("pad_left")]-state[hash("pad_right")]
     local y=(state[hash("pad_up")] or 0)-(state[hash("pad_down")] or 0)
     local deadzone=runtime.get("controls.steering_deadzone")
-    if x*x+y*y<=deadzone*deadzone then x=0 end
+    -- S5-06: the travel past the dead zone fills the whole range (like the triggers' M.axis rescale), so the first steering value past the edge is near 0, not the dead zone itself.
+    if x*x+y*y<=deadzone*deadzone then x=0 else x=(x<0 and -1 or 1)*math.max(0,math.abs(x)-deadzone)/math.max(.0001,1-deadzone) end
     local curve=runtime.get("controls.response")
     local power=curve=="SMOOTH" and 1.6 or curve=="QUICK" and .7 or 1
     x=(x<0 and -1 or 1)*math.abs(x)^power*runtime.get("controls.sensitivity")

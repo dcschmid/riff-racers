@@ -1,0 +1,191 @@
+# S5-28 H-5 Ursache: Planwechsel der Catwalk-Cut-Entscheidung (Warm-Up, Razorline Riot, Saat 731, Wettersaat 11), nur Messung.
+# Erzeugt mit einer Hülle um ai/special.lua M.think (nur in der Probe, kein Repositorycode): sie vergleicht ai.plan vor und nach dem Aufruf und schreibt jeden Wechsel.
+# Die Hülle (in eine Kopie von tools/validation/difficulty_matrix_probe.lua vor 'local function race' eingefügt):
+#   do
+#     local special=require "game.core.ai.special"
+#     local orig=special.think
+#     local last={}
+#     special.think=function(ai,kart,track,node,p,lap,driver,time)
+#       local before={}
+#       for k,v in pairs(ai.plan) do before[k]=v end
+#       local r=orig(ai,kart,track,node,p,lap,driver,time)
+#       for k,v in pairs(ai.plan) do
+#         if before[k]~=v then
+#           local info=nil
+#           for _,rt in ipairs(track.shortcuts or {}) do if k:find(rt.id,1,true)==1 then info=rt.ai_info end end
+#           io.stdout:write(string.format("DM PLANCHG d=%d key=%s %s->%s reason=%s speed=%.1f min_speed=%.1f jump_speed=%.1f boost_ready=%s\n",ai.id,k,tostring(before[k]),tostring(v),tostring(ai.reason),kart.speed or 0,info and info.min_speed or -1,info and info.jump_speed or -1,tostring(kart.boost_ready)))
+#         end
+#       end
+#       return r
+#     end
+#   end
+# Aufrufe: ... race warm_up razorline_riot 731 11 -            (ausgeliefert)   und   ... race warm_up razorline_riot 731 11 - - pack0   (ohne Kopplung)
+### ausgeliefert
+DM PLANCHG d=1 key=catwalk_cut:0 nil->true reason=clear road speed=17.9 min_speed=18.2 jump_speed=18.2 boost_ready=false
+DM PLANCHG d=11 key=catwalk_cut:0 nil->true reason=wait for passing room speed=17.8 min_speed=18.2 jump_speed=18.2 boost_ready=false
+DM PLANCHG d=7 key=catwalk_cut:0 nil->true reason=wait for passing room speed=17.8 min_speed=18.2 jump_speed=18.2 boost_ready=false
+DM PLANCHG d=3 key=catwalk_cut:0 nil->true reason=wait for passing room speed=18.0 min_speed=18.2 jump_speed=18.2 boost_ready=false
+DM PLANCHG d=2 key=catwalk_cut:0 nil->true reason=wait for passing room speed=16.7 min_speed=18.2 jump_speed=18.2 boost_ready=false
+DM PLANCHG d=12 key=catwalk_cut:0 nil->true reason=committed pass speed=16.8 min_speed=18.2 jump_speed=18.2 boost_ready=false
+DM PLANCHG d=6 key=catwalk_cut:0 nil->true reason=wait for passing room speed=16.9 min_speed=18.2 jump_speed=18.2 boost_ready=false
+DM PLANCHG d=4 key=catwalk_cut:0 nil->true reason=wait for passing room speed=16.6 min_speed=18.2 jump_speed=18.2 boost_ready=false
+DM PLANCHG d=8 key=catwalk_cut:0 nil->true reason=committed pass speed=16.9 min_speed=18.2 jump_speed=18.2 boost_ready=false
+DM PLANCHG d=10 key=catwalk_cut:0 nil->true reason=committed pass speed=17.8 min_speed=18.2 jump_speed=18.2 boost_ready=false
+DM PLANCHG d=2 key=catwalk_cut:0 nil->true reason=wait for passing room speed=24.7 min_speed=18.2 jump_speed=18.2 boost_ready=false
+DM PLANCHG d=5 key=catwalk_cut:0 nil->true reason=committed pass speed=17.8 min_speed=18.2 jump_speed=18.2 boost_ready=false
+DM PLANCHG d=3 key=catwalk_cut:0 nil->true reason=shade the line to look for a pass speed=25.0 min_speed=18.2 jump_speed=18.2 boost_ready=false
+DM PLANCHG d=9 key=catwalk_cut:0 nil->true reason=wait for passing room speed=17.9 min_speed=18.2 jump_speed=18.2 boost_ready=false
+DM PLANCHG d=4 key=catwalk_cut:0 nil->true reason=wait for passing room speed=24.9 min_speed=18.2 jump_speed=18.2 boost_ready=false
+DM PLANCHG d=5 key=catwalk_cut:0 nil->true reason=wait for passing room speed=23.6 min_speed=18.2 jump_speed=18.2 boost_ready=false
+DM PLANCHG d=1 key=catwalk_cut:0 true->false reason=lost required jump speed speed=17.3 min_speed=18.2 jump_speed=18.2 boost_ready=false
+DM PLANCHG d=6 key=catwalk_cut:0 nil->true reason=wait for passing room speed=25.0 min_speed=18.2 jump_speed=18.2 boost_ready=false
+DM PLANCHG d=11 key=catwalk_cut:0 true->false reason=lost required jump speed speed=17.4 min_speed=18.2 jump_speed=18.2 boost_ready=false
+DM PLANCHG d=3 key=catwalk_cut:0 true->false reason=respect side overlap speed=19.2 min_speed=18.2 jump_speed=18.2 boost_ready=false
+DM PLANCHG d=7 key=catwalk_cut:0 nil->false reason=lost required jump speed speed=18.0 min_speed=18.2 jump_speed=18.2 boost_ready=false
+DM PLANCHG d=8 key=catwalk_cut:0 nil->true reason=committed pass speed=25.0 min_speed=18.2 jump_speed=18.2 boost_ready=false
+DM PLANCHG d=9 key=catwalk_cut:0 nil->true reason=shade the line to look for a pass speed=24.4 min_speed=18.2 jump_speed=18.2 boost_ready=false
+DM PLANCHG d=12 key=catwalk_cut:0 true->false reason=committed pass speed=18.2 min_speed=18.2 jump_speed=18.2 boost_ready=false
+DM PLANCHG d=2 key=catwalk_cut:0 true->false reason=lost required jump speed speed=18.2 min_speed=18.2 jump_speed=18.2 boost_ready=false
+DM PLANCHG d=6 key=catwalk_cut:0 true->false reason=committed pass speed=16.5 min_speed=18.2 jump_speed=18.2 boost_ready=false
+DM PLANCHG d=4 key=catwalk_cut:0 true->false reason=committed pass speed=15.5 min_speed=18.2 jump_speed=18.2 boost_ready=false
+DM PLANCHG d=8 key=catwalk_cut:0 true->false reason=committed pass speed=14.2 min_speed=18.2 jump_speed=18.2 boost_ready=false
+DM PLANCHG d=10 key=catwalk_cut:0 nil->false reason=lost required jump speed speed=14.5 min_speed=18.2 jump_speed=18.2 boost_ready=false
+DM PLANCHG d=9 key=catwalk_cut:0 true->false reason=unsure of the launch speed=22.3 min_speed=18.2 jump_speed=18.2 boost_ready=false
+DM PLANCHG d=5 key=catwalk_cut:0 true->false reason=lost required jump speed speed=18.2 min_speed=18.2 jump_speed=18.2 boost_ready=false
+DM PLANCHG d=1 key=catwalk_cut:1 nil->true reason=clear road speed=17.9 min_speed=18.2 jump_speed=18.2 boost_ready=true
+DM PLANCHG d=11 key=catwalk_cut:1 nil->true reason=wait for passing room speed=17.8 min_speed=18.2 jump_speed=18.2 boost_ready=false
+DM PLANCHG d=7 key=catwalk_cut:1 nil->true reason=wait for passing room speed=17.9 min_speed=18.2 jump_speed=18.2 boost_ready=false
+DM PLANCHG d=2 key=catwalk_cut:1 nil->true reason=committed pass speed=18.1 min_speed=18.2 jump_speed=18.2 boost_ready=false
+DM PLANCHG d=3 key=catwalk_cut:1 nil->true reason=wait for passing room speed=17.9 min_speed=18.2 jump_speed=18.2 boost_ready=false
+DM PLANCHG d=7 key=catwalk_cut:1 nil->true reason=wait for passing room speed=24.8 min_speed=18.2 jump_speed=18.2 boost_ready=false
+DM PLANCHG d=8 key=catwalk_cut:1 nil->true reason=wait for passing room speed=18.3 min_speed=18.2 jump_speed=18.2 boost_ready=false
+DM PLANCHG d=8 key=catwalk_cut:1 nil->true reason=wait for passing room speed=18.3 min_speed=18.2 jump_speed=18.2 boost_ready=false
+DM PLANCHG d=10 key=catwalk_cut:1 nil->true reason=wait for passing room speed=17.8 min_speed=18.2 jump_speed=18.2 boost_ready=false
+DM PLANCHG d=6 key=catwalk_cut:1 nil->true reason=respect side overlap speed=17.5 min_speed=18.2 jump_speed=18.2 boost_ready=false
+DM PLANCHG d=12 key=catwalk_cut:1 nil->true reason=wait for passing room speed=17.8 min_speed=18.2 jump_speed=18.2 boost_ready=false
+DM PLANCHG d=10 key=catwalk_cut:1 nil->true reason=wait for passing room speed=20.7 min_speed=18.2 jump_speed=18.2 boost_ready=false
+DM PLANCHG d=4 key=catwalk_cut:1 nil->true reason=wait for passing room speed=17.8 min_speed=18.2 jump_speed=18.2 boost_ready=false
+DM PLANCHG d=1 key=catwalk_cut:1 true->false reason=lost required jump speed speed=17.1 min_speed=18.2 jump_speed=18.2 boost_ready=false
+DM PLANCHG d=5 key=catwalk_cut:1 nil->true reason=wait for passing room speed=17.8 min_speed=18.2 jump_speed=18.2 boost_ready=false
+DM PLANCHG d=9 key=catwalk_cut:1 nil->true reason=wait for passing room speed=17.7 min_speed=18.2 jump_speed=18.2 boost_ready=false
+DM PLANCHG d=7 key=catwalk_cut:1 true->false reason=unsure of the launch speed=22.4 min_speed=18.2 jump_speed=18.2 boost_ready=false
+DM PLANCHG d=12 key=catwalk_cut:1 nil->true reason=wait for passing room speed=22.1 min_speed=18.2 jump_speed=18.2 boost_ready=false
+DM PLANCHG d=3 key=catwalk_cut:1 true->false reason=lost required jump speed speed=17.9 min_speed=18.2 jump_speed=18.2 boost_ready=false
+DM PLANCHG d=10 key=catwalk_cut:1 true->false reason=unsure of the launch speed=22.3 min_speed=18.2 jump_speed=18.2 boost_ready=false
+DM PLANCHG d=6 key=catwalk_cut:1 true->false reason=unsure of the launch speed=22.4 min_speed=18.2 jump_speed=18.2 boost_ready=false
+DM PLANCHG d=8 key=catwalk_cut:1 true->false reason=lost required jump speed speed=17.9 min_speed=18.2 jump_speed=18.2 boost_ready=false
+DM PLANCHG d=12 key=catwalk_cut:1 true->false reason=wait for passing room speed=17.2 min_speed=18.2 jump_speed=18.2 boost_ready=false
+DM PLANCHG d=4 key=catwalk_cut:1 true->false reason=wait for passing room speed=16.3 min_speed=18.2 jump_speed=18.2 boost_ready=false
+DM PLANCHG d=5 key=catwalk_cut:1 true->false reason=lost required jump speed speed=15.6 min_speed=18.2 jump_speed=18.2 boost_ready=false
+DM PLANCHG d=9 key=catwalk_cut:1 true->false reason=lost required jump speed speed=14.6 min_speed=18.2 jump_speed=18.2 boost_ready=false
+DM PLANCHG d=11 key=catwalk_cut:2 nil->true reason=clear road speed=16.0 min_speed=18.2 jump_speed=18.2 boost_ready=false
+DM PLANCHG d=1 key=catwalk_cut:2 nil->true reason=wait for passing room speed=20.7 min_speed=18.2 jump_speed=18.2 boost_ready=false
+DM PLANCHG d=7 key=catwalk_cut:2 nil->true reason=clear road speed=18.3 min_speed=18.2 jump_speed=18.2 boost_ready=false
+DM PLANCHG d=2 key=catwalk_cut:2 nil->true reason=wait for passing room speed=18.0 min_speed=18.2 jump_speed=18.2 boost_ready=false
+DM PLANCHG d=3 key=catwalk_cut:2 nil->true reason=committed pass speed=18.0 min_speed=18.2 jump_speed=18.2 boost_ready=false
+DM PLANCHG d=2 key=catwalk_cut:2 nil->true reason=shade the line to look for a pass speed=24.6 min_speed=18.2 jump_speed=18.2 boost_ready=false
+DM PLANCHG d=3 key=catwalk_cut:2 nil->true reason=clear road speed=18.7 min_speed=18.2 jump_speed=18.2 boost_ready=false
+DM PLANCHG d=8 key=catwalk_cut:2 nil->true reason=clear road speed=23.8 min_speed=18.2 jump_speed=18.2 boost_ready=true
+DM PLANCHG d=12 key=catwalk_cut:2 nil->true reason=clear road speed=21.7 min_speed=18.2 jump_speed=18.2 boost_ready=true
+DM PLANCHG d=7 key=catwalk_cut:2 nil->true reason=committed pass speed=24.4 min_speed=18.2 jump_speed=18.2 boost_ready=false
+DM PLANCHG d=1 key=catwalk_cut:2 true->false reason=committed pass speed=18.2 min_speed=18.2 jump_speed=18.2 boost_ready=false
+DM PLANCHG d=11 key=catwalk_cut:2 true->false reason=lost required jump speed speed=17.4 min_speed=18.2 jump_speed=18.2 boost_ready=false
+DM PLANCHG d=8 key=catwalk_cut:2 nil->true reason=clear road speed=23.2 min_speed=18.2 jump_speed=18.2 boost_ready=false
+DM PLANCHG d=7 key=catwalk_cut:2 true->false reason=committed pass speed=22.8 min_speed=18.2 jump_speed=18.2 boost_ready=false
+DM PLANCHG d=10 key=catwalk_cut:2 nil->true reason=clear road speed=21.0 min_speed=18.2 jump_speed=18.2 boost_ready=false
+DM PLANCHG d=2 key=catwalk_cut:2 true->false reason=committed pass speed=21.5 min_speed=18.2 jump_speed=18.2 boost_ready=false
+DM PLANCHG d=10 key=catwalk_cut:2 nil->true reason=clear road speed=24.6 min_speed=18.2 jump_speed=18.2 boost_ready=false
+DM PLANCHG d=4 key=catwalk_cut:2 nil->true reason=clear road speed=23.5 min_speed=18.2 jump_speed=18.2 boost_ready=false
+DM PLANCHG d=12 key=catwalk_cut:2 nil->true reason=wait for passing room speed=23.1 min_speed=18.2 jump_speed=18.2 boost_ready=false
+DM PLANCHG d=6 key=catwalk_cut:2 nil->true reason=clear road speed=22.4 min_speed=18.2 jump_speed=18.2 boost_ready=false
+DM PLANCHG d=12 key=catwalk_cut:2 true->false reason=wait for passing room speed=21.4 min_speed=18.2 jump_speed=18.2 boost_ready=false
+DM PLANCHG d=5 key=catwalk_cut:2 nil->true reason=wait for passing room speed=18.5 min_speed=18.2 jump_speed=18.2 boost_ready=false
+DM PLANCHG d=9 key=catwalk_cut:2 nil->true reason=wait for passing room speed=18.7 min_speed=18.2 jump_speed=18.2 boost_ready=false
+### pack0
+DM PLANCHG d=1 key=catwalk_cut:0 nil->true reason=clear road speed=17.8 min_speed=18.2 jump_speed=18.2 boost_ready=false
+DM PLANCHG d=11 key=catwalk_cut:0 nil->true reason=committed pass speed=17.8 min_speed=18.2 jump_speed=18.2 boost_ready=false
+DM PLANCHG d=7 key=catwalk_cut:0 nil->true reason=committed pass speed=17.8 min_speed=18.2 jump_speed=18.2 boost_ready=false
+DM PLANCHG d=3 key=catwalk_cut:0 nil->true reason=clear road speed=17.9 min_speed=18.2 jump_speed=18.2 boost_ready=false
+DM PLANCHG d=2 key=catwalk_cut:0 nil->true reason=wait for passing room speed=17.2 min_speed=18.2 jump_speed=18.2 boost_ready=false
+DM PLANCHG d=6 key=catwalk_cut:0 nil->true reason=wait for passing room speed=17.3 min_speed=18.2 jump_speed=18.2 boost_ready=false
+DM PLANCHG d=4 key=catwalk_cut:0 nil->true reason=wait for passing room speed=17.8 min_speed=18.2 jump_speed=18.2 boost_ready=false
+DM PLANCHG d=8 key=catwalk_cut:0 nil->true reason=committed pass speed=17.8 min_speed=18.2 jump_speed=18.2 boost_ready=false
+DM PLANCHG d=12 key=catwalk_cut:0 nil->true reason=wait for passing room speed=17.8 min_speed=18.2 jump_speed=18.2 boost_ready=false
+DM PLANCHG d=2 key=catwalk_cut:0 nil->true reason=shade the line to look for a pass speed=24.5 min_speed=18.2 jump_speed=18.2 boost_ready=false
+DM PLANCHG d=10 key=catwalk_cut:0 nil->true reason=committed pass speed=17.8 min_speed=18.2 jump_speed=18.2 boost_ready=false
+DM PLANCHG d=3 key=catwalk_cut:0 nil->true reason=shade the line to look for a pass speed=24.9 min_speed=18.2 jump_speed=18.2 boost_ready=false
+DM PLANCHG d=4 key=catwalk_cut:0 nil->true reason=wait for passing room speed=24.8 min_speed=18.2 jump_speed=18.2 boost_ready=false
+DM PLANCHG d=5 key=catwalk_cut:0 nil->true reason=wait for passing room speed=17.8 min_speed=18.2 jump_speed=18.2 boost_ready=false
+DM PLANCHG d=9 key=catwalk_cut:0 nil->true reason=committed pass speed=16.8 min_speed=18.2 jump_speed=18.2 boost_ready=false
+DM PLANCHG d=5 key=catwalk_cut:0 nil->true reason=wait for passing room speed=17.8 min_speed=18.2 jump_speed=18.2 boost_ready=false
+DM PLANCHG d=1 key=catwalk_cut:0 true->false reason=lost required jump speed speed=17.3 min_speed=18.2 jump_speed=18.2 boost_ready=false
+DM PLANCHG d=6 key=catwalk_cut:0 nil->true reason=wait for passing room speed=25.0 min_speed=18.2 jump_speed=18.2 boost_ready=false
+DM PLANCHG d=11 key=catwalk_cut:0 true->false reason=lost required jump speed speed=18.1 min_speed=18.2 jump_speed=18.2 boost_ready=false
+DM PLANCHG d=7 key=catwalk_cut:0 nil->false reason=lost required jump speed speed=17.8 min_speed=18.2 jump_speed=18.2 boost_ready=false
+DM PLANCHG d=3 key=catwalk_cut:0 true->false reason=wait for passing room speed=16.8 min_speed=18.2 jump_speed=18.2 boost_ready=false
+DM PLANCHG d=8 key=catwalk_cut:0 nil->true reason=wait for passing room speed=17.3 min_speed=18.2 jump_speed=18.2 boost_ready=false
+DM PLANCHG d=9 key=catwalk_cut:0 nil->true reason=clear road speed=13.0 min_speed=18.2 jump_speed=18.2 boost_ready=false
+DM PLANCHG d=6 key=catwalk_cut:0 true->false reason=committed pass speed=18.5 min_speed=18.2 jump_speed=18.2 boost_ready=false
+DM PLANCHG d=2 key=catwalk_cut:0 true->false reason=lost required jump speed speed=18.0 min_speed=18.2 jump_speed=18.2 boost_ready=false
+DM PLANCHG d=10 key=catwalk_cut:0 nil->true reason=wait for passing room speed=25.0 min_speed=18.2 jump_speed=18.2 boost_ready=false
+DM PLANCHG d=8 key=catwalk_cut:0 true->false reason=wait for passing room speed=18.8 min_speed=18.2 jump_speed=18.2 boost_ready=false
+DM PLANCHG d=4 key=catwalk_cut:0 true->false reason=lost required jump speed speed=17.3 min_speed=18.2 jump_speed=18.2 boost_ready=false
+DM PLANCHG d=12 key=catwalk_cut:0 true->false reason=respect side overlap speed=16.8 min_speed=18.2 jump_speed=18.2 boost_ready=false
+DM PLANCHG d=12 key=catwalk_cut:0 nil->false reason=wait for passing room speed=17.1 min_speed=18.2 jump_speed=18.2 boost_ready=false
+DM PLANCHG d=10 key=catwalk_cut:0 true->false reason=wait for passing room speed=15.7 min_speed=18.2 jump_speed=18.2 boost_ready=false
+DM PLANCHG d=9 key=catwalk_cut:0 true->false reason=unsure of the launch speed=22.4 min_speed=18.2 jump_speed=18.2 boost_ready=false
+DM PLANCHG d=5 key=catwalk_cut:0 true->false reason=lost required jump speed speed=18.0 min_speed=18.2 jump_speed=18.2 boost_ready=false
+DM PLANCHG d=1 key=catwalk_cut:1 nil->true reason=clear road speed=17.9 min_speed=18.2 jump_speed=18.2 boost_ready=false
+DM PLANCHG d=11 key=catwalk_cut:1 nil->true reason=clear road speed=17.8 min_speed=18.2 jump_speed=18.2 boost_ready=false
+DM PLANCHG d=7 key=catwalk_cut:1 nil->true reason=committed pass speed=17.8 min_speed=18.2 jump_speed=18.2 boost_ready=false
+DM PLANCHG d=1 key=catwalk_cut:1 true->false reason=lost required jump speed speed=18.0 min_speed=18.2 jump_speed=18.2 boost_ready=false
+DM PLANCHG d=6 key=catwalk_cut:1 nil->true reason=clear road speed=18.4 min_speed=18.2 jump_speed=18.2 boost_ready=true
+DM PLANCHG d=6 key=catwalk_cut:1 nil->true reason=clear road speed=17.9 min_speed=18.2 jump_speed=18.2 boost_ready=true
+DM PLANCHG d=2 key=catwalk_cut:1 nil->true reason=wait for passing room speed=17.8 min_speed=18.2 jump_speed=18.2 boost_ready=false
+DM PLANCHG d=7 key=catwalk_cut:1 nil->true reason=clear road speed=24.9 min_speed=18.2 jump_speed=18.2 boost_ready=false
+DM PLANCHG d=3 key=catwalk_cut:1 nil->true reason=committed pass speed=17.9 min_speed=18.2 jump_speed=18.2 boost_ready=false
+DM PLANCHG d=8 key=catwalk_cut:1 nil->true reason=wait for passing room speed=17.8 min_speed=18.2 jump_speed=18.2 boost_ready=false
+DM PLANCHG d=7 key=catwalk_cut:1 true->false reason=unsure of the launch speed=22.4 min_speed=18.2 jump_speed=18.2 boost_ready=false
+DM PLANCHG d=12 key=catwalk_cut:1 nil->true reason=wait for passing room speed=17.8 min_speed=18.2 jump_speed=18.2 boost_ready=false
+DM PLANCHG d=6 key=catwalk_cut:1 true->false reason=unsure of the launch speed=34.9 min_speed=18.2 jump_speed=18.2 boost_ready=false
+DM PLANCHG d=10 key=catwalk_cut:1 nil->true reason=wait for passing room speed=17.8 min_speed=18.2 jump_speed=18.2 boost_ready=false
+DM PLANCHG d=9 key=catwalk_cut:1 nil->true reason=wait for passing room speed=17.8 min_speed=18.2 jump_speed=18.2 boost_ready=false
+DM PLANCHG d=11 key=catwalk_cut:1 nil->false reason=lost required jump speed speed=17.5 min_speed=18.2 jump_speed=18.2 boost_ready=false
+DM PLANCHG d=12 key=catwalk_cut:1 nil->true reason=clear road speed=22.2 min_speed=18.2 jump_speed=18.2 boost_ready=false
+DM PLANCHG d=5 key=catwalk_cut:1 nil->true reason=wait for passing room speed=17.8 min_speed=18.2 jump_speed=18.2 boost_ready=false
+DM PLANCHG d=4 key=catwalk_cut:1 nil->true reason=committed pass speed=17.8 min_speed=18.2 jump_speed=18.2 boost_ready=false
+DM PLANCHG d=2 key=catwalk_cut:1 true->false reason=unsure of the launch speed=22.3 min_speed=18.2 jump_speed=18.2 boost_ready=false
+DM PLANCHG d=8 key=catwalk_cut:1 true->false reason=wait for passing room speed=20.4 min_speed=18.2 jump_speed=18.2 boost_ready=false
+DM PLANCHG d=10 key=catwalk_cut:1 true->false reason=unsure of the launch speed=22.4 min_speed=18.2 jump_speed=18.2 boost_ready=false
+DM PLANCHG d=12 key=catwalk_cut:1 true->false reason=wait for passing room speed=19.3 min_speed=18.2 jump_speed=18.2 boost_ready=false
+DM PLANCHG d=3 key=catwalk_cut:1 true->false reason=lost required jump speed speed=17.7 min_speed=18.2 jump_speed=18.2 boost_ready=false
+DM PLANCHG d=9 key=catwalk_cut:1 true->false reason=committed pass speed=17.0 min_speed=18.2 jump_speed=18.2 boost_ready=false
+DM PLANCHG d=5 key=catwalk_cut:1 true->false reason=wait for passing room speed=15.2 min_speed=18.2 jump_speed=18.2 boost_ready=false
+DM PLANCHG d=4 key=catwalk_cut:1 nil->false reason=lost required jump speed speed=17.6 min_speed=18.2 jump_speed=18.2 boost_ready=false
+DM PLANCHG d=1 key=catwalk_cut:2 nil->true reason=clear road speed=17.9 min_speed=18.2 jump_speed=18.2 boost_ready=false
+DM PLANCHG d=11 key=catwalk_cut:2 nil->true reason=clear road speed=17.8 min_speed=18.2 jump_speed=18.2 boost_ready=false
+DM PLANCHG d=1 key=catwalk_cut:2 true->false reason=lost required jump speed speed=17.2 min_speed=18.2 jump_speed=18.2 boost_ready=false
+DM PLANCHG d=7 key=catwalk_cut:2 nil->true reason=wait for passing room speed=17.8 min_speed=18.2 jump_speed=18.2 boost_ready=false
+DM PLANCHG d=6 key=catwalk_cut:2 nil->true reason=clear road speed=17.8 min_speed=18.2 jump_speed=18.2 boost_ready=false
+DM PLANCHG d=7 key=catwalk_cut:2 nil->true reason=wait for passing room speed=24.9 min_speed=18.2 jump_speed=18.2 boost_ready=false
+DM PLANCHG d=2 key=catwalk_cut:2 nil->true reason=clear road speed=17.8 min_speed=18.2 jump_speed=18.2 boost_ready=true
+DM PLANCHG d=8 key=catwalk_cut:2 nil->true reason=clear road speed=17.8 min_speed=18.2 jump_speed=18.2 boost_ready=false
+DM PLANCHG d=11 key=catwalk_cut:2 nil->false reason=lost required jump speed speed=17.5 min_speed=18.2 jump_speed=18.2 boost_ready=false
+DM PLANCHG d=3 key=catwalk_cut:2 nil->true reason=clear road speed=17.9 min_speed=18.2 jump_speed=18.2 boost_ready=false
+DM PLANCHG d=12 key=catwalk_cut:2 nil->true reason=wait for passing room speed=17.8 min_speed=18.2 jump_speed=18.2 boost_ready=false
+DM PLANCHG d=7 key=catwalk_cut:2 true->false reason=lost required jump speed speed=18.2 min_speed=18.2 jump_speed=18.2 boost_ready=false
+DM PLANCHG d=10 key=catwalk_cut:2 nil->true reason=clear road speed=17.8 min_speed=18.2 jump_speed=18.2 boost_ready=true
+DM PLANCHG d=6 key=catwalk_cut:2 true->false reason=lost required jump speed speed=18.2 min_speed=18.2 jump_speed=18.2 boost_ready=false
+DM PLANCHG d=9 key=catwalk_cut:2 nil->true reason=wait for passing room speed=17.8 min_speed=18.2 jump_speed=18.2 boost_ready=false
+DM PLANCHG d=2 key=catwalk_cut:2 true->false reason=lost required jump speed speed=17.4 min_speed=18.2 jump_speed=18.2 boost_ready=false
+DM PLANCHG d=4 key=catwalk_cut:2 nil->true reason=committed pass speed=17.8 min_speed=18.2 jump_speed=18.2 boost_ready=false
+DM PLANCHG d=5 key=catwalk_cut:2 nil->true reason=wait for passing room speed=17.8 min_speed=18.2 jump_speed=18.2 boost_ready=true
+DM PLANCHG d=8 key=catwalk_cut:2 true->false reason=lost required jump speed speed=17.7 min_speed=18.2 jump_speed=18.2 boost_ready=false
+DM PLANCHG d=10 key=catwalk_cut:2 true->false reason=unsure of the launch speed=22.7 min_speed=18.2 jump_speed=18.2 boost_ready=false
+DM PLANCHG d=12 key=catwalk_cut:2 true->false reason=respect side overlap speed=20.0 min_speed=18.2 jump_speed=18.2 boost_ready=false
+DM PLANCHG d=3 key=catwalk_cut:2 nil->false reason=lost required jump speed speed=17.7 min_speed=18.2 jump_speed=18.2 boost_ready=false
+DM PLANCHG d=4 key=catwalk_cut:2 nil->true reason=clear road speed=24.9 min_speed=18.2 jump_speed=18.2 boost_ready=false
+DM PLANCHG d=5 key=catwalk_cut:2 nil->true reason=wait for passing room speed=25.1 min_speed=18.2 jump_speed=18.2 boost_ready=false
+DM PLANCHG d=9 key=catwalk_cut:2 true->false reason=lost required jump speed speed=18.1 min_speed=18.2 jump_speed=18.2 boost_ready=false
+DM PLANCHG d=5 key=catwalk_cut:2 true->false reason=lost required jump speed speed=17.7 min_speed=18.2 jump_speed=18.2 boost_ready=false
+DM PLANCHG d=4 key=catwalk_cut:2 true->false reason=lost required jump speed speed=17.7 min_speed=18.2 jump_speed=18.2 boost_ready=false

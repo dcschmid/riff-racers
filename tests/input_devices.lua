@@ -10,7 +10,7 @@ check(devices.join(b)==1 and devices.join(a)==2,'joining determines slots, not g
 check(not devices.join(b) and not devices.join(devices.devices.keyboard),'device exclusivity')
 devices.toggle_ready(1);devices.toggle_ready(2);check(devices.ready(),'two ready players')
 devices.handle('pad_throttle',{gamepad=7,value=.35});devices.handle('pad_right',{gamepad=4,value=.73})
-local states=devices.read();check(states[1].throttle==.35 and states[2].steer==-.73 and states[1].steer==0,'independent analog axes')
+local states=devices.read();check(states[1].throttle==.35 and math.abs(states[2].steer+(.73-.2)/.8)<1e-9 and states[1].steer==0,'independent analog axes (steering rescaled past the 0.2 dead zone)')
 devices.handle('pad_confirm',{gamepad=7,pressed=true});check(devices.read()[1].boost,'logical boost')
 check(not devices.read()[1].boost,'boost consumed once')
 devices.handle('pad_back',{gamepad=4,value=1});check(devices.read()[2].drift,'east face button drifts')

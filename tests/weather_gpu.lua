@@ -436,6 +436,20 @@ for name,value in pairs(saved) do _G[name]=value end
 package.loaded["game.render.quality"]=saved_quality
 for _,name in ipairs({"game.render.weather_fx","game.render.weather_spray","game.render.weather_marks","game.core.weather.puddles","game.core.weather.shelter"}) do package.loaded[name]=nil end
 
+-- S5-13 (O-53): the spray reads the road under THAT kart (k.road_local, the numbers its grip and its marks read), not the one road of the whole sky: 60 s after a rain the racing line is dry
+-- (0.01) while the side and the sky are still wet (0.33): the kart on the line throws nothing, the kart beside it still does, a kart without a local road reads the sky as before.
+do
+    local state=spray.new()
+    local w=weather({wet=.33,rain=0})
+    local on,beside=kart(0,0,24),kart(3,0,24)
+    on.road_local={road_wetness=.01,snow_amount=0,snow_packed=0}
+    beside.road_local={road_wetness=.33,snow_amount=0,snow_packed=0}
+    local plain=kart(6,0,24,{})
+    local clock=0
+    for _=1,60 do clock=clock+1/60;spray.sample(state,session_of({on,beside,plain},w),clock) end
+    check(state.power[1]<.05,"the kart on the dry line throws no spray while the sky is wet ("..state.power[1]..")")
+    check(state.power[2]>.25 and math.abs(state.power[2]-state.power[3])<1e-9,"the kart on the wet side, and the one without a local road, throw the spray of the sky ("..state.power[2].." / "..state.power[3]..")")
+end
 -- AP-08: the spray of a wheel is born with the spray it was thrown with. Every kart keeps the last 1.75 s of its spray power (render/weather_spray.lua, game/core/racers/trail.lua), and the vertex
 -- program of wx_spray.vp reads the moment a puff left the wheel: a kart that lands, takes off or leaves the road starts or ends its cloud at the wheels, along no path it never sprayed on.
 do

@@ -42,7 +42,14 @@ local function line_run(session,o,spec)
     session.race.phase="racing"
     local p={spec=spec,o=o,line=true,time=0,tick=0,credited={},walls=0,recovery=0,last=d.passed,goal=track.points[o.end_node]}
     events.on(session.bus,"wall_contact",function(data) if data.driver_id==1 and (data.impact_speed or 0)>1.5 then p.walls=p.walls+1 end end)
-    events.on(session.bus,"recovery",function(data) if data.driver_id==1 then p.recovery=p.recovery+1 end end)
+    events.on(session.bus,"recovery",function(data) if data.driver_id==1 then p.recovery=p.recovery+1; p.rec=string.format("%s@%.1f,%.1f,%s,t%.1f",tostring(data.reason),data.x or 0,data.z or 0,tostring(data.surface),p.time) end end)
+    -- What the jumps of a racing-line run did (Sprint 5 S5-21, tools/validation/ramp_probe.py): takeoffs, the first landing's zone and quality, the first flight's air time and touch-down impact.
+    p.jumps,p.landings=0,{}
+    events.on(session.bus,"jump",function(data) if data.driver_id==1 then p.jumps=p.jumps+1; p.ramp=p.ramp or data.ramp_id; p.tx=p.tx or session.karts[1].x; p.tz=p.tz or session.karts[1].z end end)
+    p.hazards={}
+    events.on(session.bus,"hazard_hit",function(data) if data.driver_id==1 then p.hazards[#p.hazards+1]=string.format("%s@%.1f",tostring(data.hazard_id),p.time) end end)
+    events.on(session.bus,"jump_landing",function(data) if data.driver_id==1 then p.landings[#p.landings+1]=tostring(data.zone_id)..":"..tostring(data.quality) end end)
+    events.on(session.bus,"land",function(data) if data.driver_id==1 and p.jumps>0 and not p.air then p.air,p.impact=data.airtime,data.impact_speed; p.lx,p.lz=session.karts[1].x,session.karts[1].z end end)
     print("CUT_PROBE_START "..spec)
     return p
 end
@@ -85,6 +92,8 @@ function M.new(session,spec)
     on("special_route_complete",function() p.result.complete=p.result.complete+1; p.ended=p.ended or p.time end)
     on("special_route_failed",function(data) p.result.failed=p.result.failed+1; p.result.reason=data.reason; p.ended=p.ended or p.time end)
     on("recovery",function() p.result.recovery=p.result.recovery+1; p.ended=p.ended or p.time end)
+    p.hazards={}        -- S5-24: which timed hazards touched the kart on the run (ids with the fixture time), as in the racing-line mode
+    on("hazard_hit",function(data) p.hazards[#p.hazards+1]=string.format("%s@%.1f",tostring(data.hazard_id),p.time) end)
     on("wall_contact",function(data)
         -- Only contacts before the verdict count: after a completed route the scripted pilot drives on into the far barrier of the main road.
         if not p.ended and (data.impact_speed or 0)>2 then
@@ -140,14 +149,19 @@ function M.check(p,session,dt)
     if p.done then return end
     local k=session.karts[1]
     p.time=p.time+dt; p.tick=p.tick+1
-    if p.o.pad and p.tick%4==0 then print(string.format("CUT_PAD x=%.3f z=%.3f yaw=%.4f speed=%.2f t=%.2f",k.x,k.z,k.yaw,k.speed,p.time)) end
+    if p.o.pad and p.tick%4==0 then
+        local cam=go.get_position("/camera")            -- S5-24 (O-101): where the chase camera really stands (appended last, the readers match the leading fields)
+        print(string.format("CUT_PAD x=%.3f z=%.3f yaw=%.4f speed=%.2f t=%.2f rec=%d cam=%.2f,%.2f,%.2f ky=%.2f",k.x,k.z,k.yaw,k.speed,p.time,p.result and p.result.recovery or p.recovery or 0,cam.x,cam.y,cam.z,k.y))
+    end
     if p.line then
         local d=session.race.drivers[1]
         if d.passed~=p.last then p.credited[#p.credited+1]=d.last_gate; p.last=d.passed end
         if (k.x-p.goal.x)^2+(k.z-p.goal.z)^2>=36 and p.time<(p.o.timeout or 60) then return end
         p.done=true
-        print(string.format("CUT_LINE_RESULT credited=%s recov=%d walls=%d reached=%d time=%.1f spec=%s",#p.credited>0 and table.concat(p.credited,"-") or "none",
-            p.recovery,p.walls,(k.x-p.goal.x)^2+(k.z-p.goal.z)^2<36 and 1 or 0,p.time,p.spec))
+        print(string.format("CUT_LINE_RESULT credited=%s recov=%d walls=%d reached=%d time=%.1f spec=%s jumps=%d ramp=%s landing=%s air=%s impact=%s take=%s,%s land=%s,%s rec=%s hazards=%s",#p.credited>0 and table.concat(p.credited,"-") or "none",
+            p.recovery,p.walls,(k.x-p.goal.x)^2+(k.z-p.goal.z)^2<36 and 1 or 0,p.time,p.spec,p.jumps,tostring(p.ramp),#p.landings>0 and p.landings[1] or "none",
+            p.air and string.format("%.2f",p.air) or "-",p.impact and string.format("%.1f",p.impact) or "-",
+            p.tx and string.format("%.2f",p.tx) or "-",p.tz and string.format("%.2f",p.tz) or "-",p.lx and string.format("%.2f",p.lx) or "-",p.lz and string.format("%.2f",p.lz) or "-",p.rec or "-",#p.hazards>0 and table.concat(p.hazards,",") or "none"))
         sys.exit(0)
         return                                  -- sys.exit is asynchronous: nothing of the route trial below applies to a racing-line run
     end
@@ -164,12 +178,12 @@ function M.check(p,session,dt)
         p.done=true
         local r=p.result
         local outcome=r.complete>0 and "complete" or (r.failed>0 and ("failed:"..tostring(r.reason)) or (r.recovery>0 and "recovery" or "open"))
-        print(string.format("CUT_PROBE_RESULT outcome=%s gate_t=%s deck_offroad=%d jumps=%d lands=%d recovery=%d walls=%d takeoff_s=%s takeoff_v=%s landing_s=%s landing_v=%s air=%s impact=%s min_y=%.1f max_y=%.1f end_s=%.1f end_y=%.1f end_surface=%s time=%.1f spec=%s",
+        print(string.format("CUT_PROBE_RESULT outcome=%s gate_t=%s deck_offroad=%d jumps=%d lands=%d recovery=%d walls=%d takeoff_s=%s takeoff_v=%s landing_s=%s landing_v=%s air=%s impact=%s min_y=%.1f max_y=%.1f end_s=%.1f end_y=%.1f end_surface=%s time=%.1f spec=%s hazards=%s",
             outcome,p.gate_t and string.format("%.2f",p.gate_t) or "-",r.deck_offroad or 0,r.jumps,r.lands,r.recovery,r.walls,
             p.takeoff and string.format("%.1f",p.takeoff.s) or "-",p.takeoff and string.format("%.1f",p.takeoff.v) or "-",
             p.landing and string.format("%.1f",p.landing.s) or "-",p.landing and string.format("%.1f",p.landing.v) or "-",
             p.landing and string.format("%.2f",p.landing.airtime or 0) or "-",p.landing and string.format("%.1f",p.landing.impact or 0) or "-",
-            r.min_y,r.max_y,p.s or 0,k.y,tostring(k.surface),p.time,p.spec))
+            r.min_y,r.max_y,p.s or 0,k.y,tostring(k.surface),p.time,p.spec,#p.hazards>0 and table.concat(p.hazards,",") or "none"))
         sys.exit(0)
     end
 end

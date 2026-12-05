@@ -1,0 +1,30 @@
+TE CENSUS encore razorline_riot seed=751 w=11 - ROUTE catwalk_cut enter=74 complete=74 failed=0 [] drivers=12 passages=108 take_rate=69% split_road=9.43 (n=34) split_complete=8.41 (n=74) split_failed=- (n=0) route_gain_s=1.02
+TE CENSUS encore razorline_riot seed=751 w=11 - RAMP:CUT_KICKER takeoff=74 drivers=12
+TE CENSUS encore razorline_riot seed=751 w=11 - RAMP:KICKER_NORMAL landing:clean=86 takeoff=88 drivers=12
+TE CENSUS encore razorline_riot seed=751 w=11 - RAMP:KICKER_RISK landing:perfect=16 takeoff=19 drivers=7
+TE CENSUS encore razorline_riot seed=751 w=11 - RACE drivers=12 finished=true elapsed=716.8 laps=9 walls=2 recoveries=0 launch_faults=5
+TE CENSUS headliner razorline_riot seed=751 w=11 - ROUTE catwalk_cut enter=58 complete=58 failed=0 [] drivers=12 passages=84 take_rate=69% split_road=9.62 (n=26) split_complete=8.25 (n=58) split_failed=- (n=0) route_gain_s=1.37
+TE CENSUS headliner razorline_riot seed=751 w=11 - RAMP:CUT_KICKER takeoff=58 drivers=12
+TE CENSUS headliner razorline_riot seed=751 w=11 - RAMP:KICKER_NORMAL landing:clean=69 takeoff=71 drivers=12
+TE CENSUS headliner razorline_riot seed=751 w=11 - RAMP:KICKER_RISK landing:perfect=9 takeoff=9 drivers=7
+TE CENSUS headliner razorline_riot seed=751 w=11 - RACE drivers=12 finished=true elapsed=541.2 laps=7 walls=1 recoveries=0 launch_faults=3
+TE CENSUS headliner razorline_riot seed=751 w=21 rain_front ROUTE catwalk_cut enter=60 complete=60 failed=0 [] drivers=12 passages=84 take_rate=71% split_road=10.40 (n=24) split_complete=8.56 (n=60) split_failed=- (n=0) route_gain_s=1.83
+TE CENSUS headliner razorline_riot seed=751 w=21 rain_front RAMP:CUT_KICKER takeoff=60 drivers=12
+TE CENSUS headliner razorline_riot seed=751 w=21 rain_front RAMP:KICKER_NORMAL landing:clean=72 takeoff=73 drivers=12
+TE CENSUS headliner razorline_riot seed=751 w=21 rain_front RAMP:KICKER_RISK landing:perfect=8 takeoff=8 drivers=6
+TE CENSUS headliner razorline_riot seed=751 w=21 rain_front RACE drivers=12 finished=true elapsed=565.4 laps=7 walls=10 recoveries=1 launch_faults=2
+TE CENSUS headliner razorline_riot seed=761 w=11 - ROUTE catwalk_cut enter=62 complete=62 failed=0 [] drivers=12 passages=84 take_rate=74% split_road=9.62 (n=22) split_complete=8.23 (n=62) split_failed=- (n=0) route_gain_s=1.38
+TE CENSUS headliner razorline_riot seed=761 w=11 - RAMP:CUT_KICKER takeoff=62 drivers=12
+TE CENSUS headliner razorline_riot seed=761 w=11 - RAMP:KICKER_NORMAL landing:clean=66 takeoff=66 drivers=12
+TE CENSUS headliner razorline_riot seed=761 w=11 - RAMP:KICKER_RISK landing:perfect=18 takeoff=18 drivers=6
+TE CENSUS headliner razorline_riot seed=761 w=11 - RACE drivers=12 finished=true elapsed=541.2 laps=7 walls=1 recoveries=0 launch_faults=7
+TE CENSUS headliner razorline_riot seed=761 w=21 rain_front ROUTE catwalk_cut enter=59 complete=59 failed=0 [] drivers=12 passages=84 take_rate=70% split_road=10.28 (n=25) split_complete=8.54 (n=59) split_failed=- (n=0) route_gain_s=1.74
+TE CENSUS headliner razorline_riot seed=761 w=21 rain_front RAMP:CUT_KICKER takeoff=59 drivers=12
+TE CENSUS headliner razorline_riot seed=761 w=21 rain_front RAMP:KICKER_NORMAL landing:clean=59 takeoff=59 drivers=11
+TE CENSUS headliner razorline_riot seed=761 w=21 rain_front RAMP:KICKER_RISK landing:perfect=21 takeoff=21 drivers=7
+TE CENSUS headliner razorline_riot seed=761 w=21 rain_front RACE drivers=12 finished=true elapsed=565.3 laps=7 walls=6 recoveries=0 launch_faults=5
+TE CENSUS headliner razorline_riot seed=771 w=11 - ROUTE catwalk_cut enter=58 complete=58 failed=0 [] drivers=12 passages=84 take_rate=69% split_road=9.58 (n=26) split_complete=8.36 (n=58) split_failed=- (n=0) route_gain_s=1.23
+TE CENSUS headliner razorline_riot seed=771 w=11 - RAMP:CUT_KICKER takeoff=58 drivers=12
+TE CENSUS headliner razorline_riot seed=771 w=11 - RAMP:KICKER_NORMAL landing:clean=61 takeoff=62 drivers=12
+TE CENSUS headliner razorline_riot seed=771 w=11 - RAMP:KICKER_RISK landing:perfect=20 takeoff=21 drivers=8
+TE CENSUS headliner razorline_riot seed=771 w=11 - RACE drivers=12 finished=true elapsed=548.2 laps=7 walls=1 recoveries=0 launch_faults=4

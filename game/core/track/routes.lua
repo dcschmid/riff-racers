@@ -122,9 +122,19 @@ function M.step(session,id,ax,az,dt)
         end
     end
 end
--- Map an active alternate corridor to the main route's distance, without granting gates.
+-- The road's own distance at a point (the racing line's nearest segment), what the progress score uses for a driver on the road.
+local function road_distance(track,x,z,y)
+    local node,along=query.nearest(track,x,z,y);local p=track.points[node]
+    return p.distance+p.length*along
+end
+-- Map an active alternate corridor to the main route's distance, without granting gates. The mapping starts where the driver was on the
+-- road a tick before the route became active (`k.track_distance`, the previous rank) and ends where the road takes the driver back (the route's
+-- last point projected onto the racing line), so the progress score runs on without a step at either end (S5-26, O-107; before, the span was
+-- `node` .. `exit_node`: up to 68 m ahead of the driver at the entry, 38 m away from the rejoin). A route that does not rejoin the road within
+-- half a lap keeps the authored nodes.
 function M.distance(track,k,state)
-    local r=state and state.active;if not r then return end
+    local r=state and state.active
+    if not r then if state then state.map=nil end return end
     local best,along,total=math.huge,0,0
     for i=1,#r.points-1 do
         local a,b=r.points[i],r.points[i+1];local dx,dz=b.x-a.x,b.z-a.z
@@ -134,8 +144,18 @@ function M.distance(track,k,state)
         if distance<best then best,along=distance,total+u*length end
         total=total+length
     end
-    local start=track.points[r.node].distance
-    local span=(track.points[r.exit_node].distance-start)%track.length
-    return (start+span*along/math.max(total,1))%track.length
+    local m=state.map
+    if not m or m.route~=r then
+        local last=r.points[#r.points]
+        local from=k.track_distance or road_distance(track,k.x,k.z,k.y)
+        local span=(road_distance(track,last.x,last.z,last.y)-from)%track.length
+        m={route=r,along=along,from=from,span=span}
+        if span<=0 or span>track.length/2 then
+            m.from=track.points[r.node].distance;m.span=(track.points[r.exit_node].distance-m.from)%track.length;m.along=0
+        end
+        state.map=m
+    end
+    local fraction=util.clamp((along-m.along)/math.max(total-m.along,1),0,1)
+    return (m.from+m.span*fraction)%track.length
 end
 return M

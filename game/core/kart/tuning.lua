@@ -11,4 +11,5 @@ return {
     rotation_stabilization = 10, coast_drag = 1.5, radius = 0.85,
     ride_height = 0.28, ground_snap = 0.65, recovery_timeout = 3.0,
     maximum_boost_speed = 38,
+    top_speed_taper = 1.2,
 }

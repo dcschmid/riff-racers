@@ -230,8 +230,9 @@ function M.step(session,input,dt,autoplay,player_inputs)
         end
         if kart.tyres then
             kart.grip_scale=(kart.grip_scale or 1)*tyres.scale(kart.tyres,road)
-            local fast,traction=tyres.pace(kart.tyres,road)             -- what the set costs in pace (wear, damage, a compound that does not fit)
+            local fast,traction,stopping=tyres.pace(kart.tyres,road)    -- what the set costs in pace (wear, damage, a compound that does not fit)
             if fast<1 then kart.speed_scale,kart.traction_scale=(kart.speed_scale or 1)*fast,(kart.traction_scale or 1)*traction end
+            kart.tyre_brake=stopping
             local slide,steer=tyres.damage_scales(kart.tyres)           -- a damaged set slips earlier and steers a little less (1,1 when healthy)
             if slide<1 then kart.slide_scale,kart.yaw_scale=(kart.slide_scale or 1)*slide,(kart.yaw_scale or 1)*steer end
             damage.step(session,i,kart,dt)

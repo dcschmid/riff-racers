@@ -1,0 +1,134 @@
+# Fairnessvergleich (Rohdaten: 1 Dateien, 8 Rennen)
+
+## Abkürzungen im Rennen (zwölf Fahrer, echte KI), alle Seeds zusammen
+
+| Strecke / Route | Bedingung | Rennen (Seeds) | Durchfahrten | Einfahrten (Quote) | abgeschlossen / gescheitert | Erfolgsquote (95 %-Intervall) | Straße | abgeschlossen | gescheitert | Gewinn | Verlust | Gewinn je Seed (min..max, Seeds > 0) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| `iron_chorus` / `amp_cut` | dry | 1 (731) | 84 | 59 (70 %) | 59 / 0 | 100.0 % (93.9..100.0) | 9.14 (n=25) | 7.39 (n=59) | - (n=0) | +1.75 | - | +1.74..+1.74 (1/1) |
+| `iron_chorus` / `backstage_cut` | dry | 1 (731) | 84 | 60 (71 %) | 60 / 0 | 100.0 % (94.0..100.0) | 8.77 (n=24) | 6.61 (n=60) | - (n=0) | +2.16 | - | +2.16..+2.16 (1/1) |
+| `razorline_riot` / `catwalk_cut` | wet | 1 (751) | 84 | 56 (67 %) | 56 / 0 | 100.0 % (93.6..100.0) | 10.16 (n=28) | 8.65 (n=56) | - (n=0) | +1.51 | - | +1.51..+1.51 (1/1) |
+| `cathedral_of_ash` / `broken_gallery` | dry | 1 (731) | 84 | 58 (69 %) | 58 / 0 | 100.0 % (93.8..100.0) | 11.31 (n=26) | 9.17 (n=58) | - (n=0) | +2.14 | - | +2.13..+2.13 (1/1) |
+| `cathedral_of_ash` / `broken_gallery` | wet | 1 (731) | 84 | 60 (71 %) | 56 / 4 | 93.3 % (84.1..97.4) | 11.55 (n=24) | 9.30 (n=56) | 13.37 (n=4) | +2.25 | +1.82 | +2.25..+2.25 (1/1) |
+| `cathedral_of_ash` / `cloister_cut` | dry | 1 (731) | 84 | 66 (79 %) | 66 / 0 | 100.0 % (94.5..100.0) | 7.67 (n=18) | 6.61 (n=66) | - (n=0) | +1.06 | - | +1.06..+1.06 (1/1) |
+| `cathedral_of_ash` / `cloister_cut` | wet | 1 (731) | 84 | 68 (81 %) | 68 / 0 | 100.0 % (94.7..100.0) | 7.73 (n=16) | 6.62 (n=68) | - (n=0) | +1.11 | - | +1.12..+1.12 (1/1) |
+| `frostfire_run` / `glacier_cut` | dry | 2 (731,741) | 168 | 139 (83 %) | 139 / 0 | 100.0 % (97.3..100.0) | 8.81 (n=29) | 8.36 (n=139) | - (n=0) | +0.45 | - | +0.38..+0.52 (2/2) |
+| `frostfire_run` / `glacier_cut` | worn@0.30 | 1 (731) | 84 | 67 (80 %) | 67 / 0 | 100.0 % (94.6..100.0) | 9.61 (n=17) | 8.62 (n=67) | - (n=0) | +0.99 | - | +0.98..+0.98 (1/1) |
+| `frostfire_run` / `glacier_cut` | worn@0.20 | 1 (731) | 84 | 63 (75 %) | 63 / 0 | 100.0 % (94.3..100.0) | 10.18 (n=21) | 8.83 (n=63) | - (n=0) | +1.35 | - | +1.35..+1.35 (1/1) |
+| `frostfire_run` / `hellfire_leap` | dry | 2 (731,741) | 168 | 129 (77 %) | 129 / 0 | 100.0 % (97.1..100.0) | 10.58 (n=39) | 7.24 (n=129) | - (n=0) | +3.34 | - | +3.14..+3.49 (2/2) |
+| `frostfire_run` / `hellfire_leap` | worn@0.30 | 1 (731) | 84 | 43 (51 %) | 43 / 0 | 100.0 % (91.8..100.0) | 11.83 (n=41) | 7.72 (n=43) | - (n=0) | +4.11 | - | +4.11..+4.11 (1/1) |
+| `frostfire_run` / `hellfire_leap` | worn@0.20 | 1 (731) | 84 | 0 (0 %) | 0 / 0 | - | 11.84 (n=84) | - (n=0) | - (n=0) | - | - | - |
+| `frostfire_run` / `high_road` | dry | 2 (731,741) | 168 | 131 (78 %) | 131 / 0 | 100.0 % (97.2..100.0) | 10.86 (n=37) | 10.91 (n=131) | - (n=0) | -0.05 | - | -0.04..-0.01 (0/2) |
+| `frostfire_run` / `high_road` | worn@0.30 | 1 (731) | 84 | 68 (81 %) | 68 / 0 | 100.0 % (94.7..100.0) | 12.05 (n=16) | 10.95 (n=68) | - (n=0) | +1.10 | - | +1.11..+1.11 (1/1) |
+| `frostfire_run` / `high_road` | worn@0.20 | 1 (731) | 84 | 69 (82 %) | 69 / 0 | 100.0 % (94.7..100.0) | 12.23 (n=15) | 11.17 (n=69) | - (n=0) | +1.06 | - | +1.06..+1.06 (1/1) |
+
+## Rampen
+
+| Strecke / Rampe | Bedingung | Abflüge | sauber | perfekt | ohne Landestreifen | perfekt-Quote der Landungen |
+|---|---|---|---|---|---|---|
+| `iron_chorus` / `speaker_normal` | dry | 71 | 71 | 0 | 0 | 0 % |
+| `iron_chorus` / `speaker_risk` | dry | 12 | 0 | 8 | 4 | 100 % |
+| `razorline_riot` / `cut_kicker` | wet | 56 | 0 | 0 | 56 | 0 % |
+| `razorline_riot` / `kicker_normal` | wet | 70 | 69 | 0 | 1 | 0 % |
+| `razorline_riot` / `kicker_risk` | wet | 13 | 0 | 10 | 3 | 100 % |
+| `cathedral_of_ash` / `bell_normal` | dry | 70 | 70 | 0 | 0 | 0 % |
+| `cathedral_of_ash` / `bell_normal` | wet | 69 | 69 | 0 | 0 | 0 % |
+| `cathedral_of_ash` / `bell_risk` | dry | 9 | 0 | 9 | 0 | 100 % |
+| `cathedral_of_ash` / `bell_risk` | wet | 13 | 0 | 13 | 0 | 100 % |
+| `cathedral_of_ash` / `gallery_kicker` | dry | 58 | 0 | 0 | 58 | 0 % |
+| `cathedral_of_ash` / `gallery_kicker` | wet | 56 | 0 | 0 | 56 | 0 % |
+| `cathedral_of_ash` / `gap_normal` | dry | 66 | 66 | 0 | 0 | 0 % |
+| `cathedral_of_ash` / `gap_normal` | wet | 68 | 68 | 0 | 0 | 0 % |
+| `cathedral_of_ash` / `gap_risk` | dry | 18 | 0 | 16 | 2 | 100 % |
+| `cathedral_of_ash` / `gap_risk` | wet | 16 | 0 | 15 | 1 | 100 % |
+| `frostfire_run` / `leap_kicker` | dry | 129 | 0 | 0 | 129 | 0 % |
+| `frostfire_run` / `leap_kicker` | worn@0.30 | 43 | 0 | 0 | 43 | 0 % |
+| `frostfire_run` / `valhalla_normal` | dry | 136 | 136 | 0 | 0 | 0 % |
+| `frostfire_run` / `valhalla_normal` | worn@0.30 | 67 | 67 | 0 | 0 | 0 % |
+| `frostfire_run` / `valhalla_normal` | worn@0.20 | 68 | 68 | 0 | 0 | 0 % |
+| `frostfire_run` / `valhalla_risk` | dry | 8 | 0 | 8 | 0 | 100 % |
+| `frostfire_run` / `valhalla_risk` | worn@0.30 | 8 | 0 | 8 | 0 | 100 % |
+| `frostfire_run` / `valhalla_risk` | worn@0.20 | 9 | 0 | 9 | 0 | 100 % |
+
+## Rennintegrität (Zwölferfeld)
+
+Rennen mit Prüfung: 8; ins Ziel gekommen: 96 Fahrerplätze; Gate-Überquerungen: 15456; Platz-Stichproben: 11018; Routeneinfahrten: 1136
+Verletzungen: Gate-Reihenfolge 0, mehrere Gates in einem Tick 0, Platzvergabe 0, Rang gegen Fortschritt 0, Zielreihenfolge/Rundenzahl 0, Routenereignisse 0, Einfahrt bei anderem nächsten Gate 0; Routen offen am Rennende 0
+
+## Fortschrittswert an Routenübergängen (aus ihm entstehen die Plätze)
+
+| Strecke / Route | Übergang | Fälle | Sprung im Fortschrittswert (Mittel / min..max, m) | davon mit sofortigem Platzgewinn | mit Platzverlust |
+|---|---|---|---|---|---|
+| `cathedral_of_ash` / `broken_gallery` | exit | 4 | -2.4 / -2.6..-2.2 | 0 (0 %) | 0 |
+| `cathedral_of_ash` / `nil` | road | 15 | +21.0 / +20.4..+22.9 | 4 (27 %) | 0 |
+| `frostfire_run` / `hellfire_leap` | enter | 5 | +1.1 / +1.1..+1.1 | 0 (0 %) | 0 |
+| `frostfire_run` / `hellfire_leap` | exit | 2 | +1.1 / +1.1..+1.1 | 0 (0 %) | 0 |
+| `frostfire_run` / `nil` | road | 1 | +144.6 / +144.6..+144.6 | 0 (0 %) | 0 |
+
+## Platzwechsel auf der Route gegen auf der Straße
+
+| Strecke / Zustand | Fahrer-Sekunden | Platzgewinne je 100 s | Platzverluste je 100 s |
+|---|---|---|---|
+| `iron_chorus` / Straße | 6119 | 3.48 | 4.56 |
+| `iron_chorus` / auf `amp_cut` | 209 | 11.98 | 0.48 |
+| `iron_chorus` / auf `backstage_cut` | 216 | 13.90 | 0.46 |
+| `razorline_riot` / Straße | 6568 | 2.30 | 2.98 |
+| `razorline_riot` / auf `catwalk_cut` | 263 | 10.27 | 0.00 |
+| `cathedral_of_ash` / Straße | 16412 | 3.72 | 4.37 |
+| `cathedral_of_ash` / auf `broken_gallery` | 593 | 8.60 | 0.17 |
+| `cathedral_of_ash` / auf `cloister_cut` | 423 | 8.27 | 1.18 |
+| `frostfire_run` / Straße | 31259 | 2.98 | 4.12 |
+| `frostfire_run` / auf `glacier_cut` | 1040 | 9.81 | 0.29 |
+| `frostfire_run` / auf `hellfire_leap` | 623 | 27.46 | 0.48 |
+| `frostfire_run` / auf `high_road` | 2410 | 2.41 | 0.91 |
+
+## Flugbahn (ist ein Sprung unsichtbar korrigiert?), 1133 Abflüge
+
+| Strecke / Rampe | Flugtick-Paare | größte Abweichung von der freien Flugbahn (m) | Abweichungen über 2 cm |
+|---|---|---|---|
+| `iron_chorus` / `speaker_normal` | 4901 | 0.4805 | 2 |
+| `iron_chorus` / `speaker_risk` | 1139 | 0.0000 | 0 |
+| `razorline_riot` / `cut_kicker` | 3976 | 0.0000 | 0 |
+| `razorline_riot` / `kicker_normal` | 3982 | 0.0000 | 0 |
+| `razorline_riot` / `kicker_risk` | 1059 | 0.0000 | 0 |
+| `cathedral_of_ash` / `bell_normal` | 9518 | 0.0000 | 0 |
+| `cathedral_of_ash` / `bell_risk` | 2138 | 0.0000 | 0 |
+| `cathedral_of_ash` / `gallery_kicker` | 8325 | 0.0000 | 0 |
+| `cathedral_of_ash` / `gap_normal` | 8956 | 0.0000 | 0 |
+| `cathedral_of_ash` / `gap_risk` | 3163 | 0.0000 | 0 |
+| `frostfire_run` / `leap_kicker` | 14971 | 0.0000 | 0 |
+| `frostfire_run` / `valhalla_normal` | 17298 | 0.4183 | 3 |
+| `frostfire_run` / `valhalla_risk` | 2213 | 0.0000 | 0 |
+
+Ursachen der Abweichungen über 2 cm (nur Rennen mit Zuordnung): Kartkontakt 5, Barriere/Korridorwand 0, ungeklärt 0
+
+## Reifenzustand und Tempo beim Einfahren (Rennen mit ENTRY-Zeilen)
+
+| Strecke / Route | Bedingung | Ausgang | Einfahrten | Reifenzustand beim Einfahren (Mittel / kleinster) | Tempo beim Einfahren (Mittel / kleinstes, m/s) |
+|---|---|---|---|---|---|
+| `iron_chorus` / `amp_cut` | dry | complete | 59 | 0.61 / 0.25 | 25.9 / 20.9 |
+| `iron_chorus` / `backstage_cut` | dry | complete | 60 | 0.59 / 0.08 | 21.0 / 20.0 |
+| `razorline_riot` / `catwalk_cut` | wet | complete | 56 | 0.60 / 0.13 | 12.8 / 10.6 |
+| `cathedral_of_ash` / `broken_gallery` | dry | complete | 58 | 0.55 / 0.00 | 22.9 / 18.7 |
+| `cathedral_of_ash` / `broken_gallery` | wet | complete | 56 | 0.62 / 0.03 | 22.6 / 18.7 |
+| `cathedral_of_ash` / `broken_gallery` | wet | failed:deck | 4 | 0.01 / 0.00 | 21.3 / 21.2 |
+| `cathedral_of_ash` / `cloister_cut` | dry | complete | 66 | 0.60 / 0.00 | 18.8 / 17.3 |
+| `cathedral_of_ash` / `cloister_cut` | wet | complete | 68 | 0.58 / 0.00 | 18.3 / 16.9 |
+| `frostfire_run` / `glacier_cut` | dry | complete | 139 | 0.64 / 0.10 | 18.3 / 18.0 |
+| `frostfire_run` / `glacier_cut` | worn@0.30 | complete | 67 | 0.30 / 0.30 | 18.3 / 18.0 |
+| `frostfire_run` / `glacier_cut` | worn@0.20 | complete | 63 | 0.20 / 0.20 | 18.3 / 18.0 |
+| `frostfire_run` / `hellfire_leap` | dry | complete | 129 | 0.67 / 0.25 | 24.2 / 21.2 |
+| `frostfire_run` / `hellfire_leap` | worn@0.30 | complete | 43 | 0.30 / 0.30 | 22.4 / 21.5 |
+| `frostfire_run` / `high_road` | dry | complete | 131 | 0.68 / 0.17 | 21.0 / 16.5 |
+| `frostfire_run` / `high_road` | worn@0.30 | complete | 68 | 0.30 / 0.30 | 21.1 / 20.2 |
+| `frostfire_run` / `high_road` | worn@0.20 | complete | 69 | 0.20 / 0.20 | 20.6 / 19.3 |
+
+## Fingerabdrücke (DIGEST) der Rennen
+
+headliner cathedral_of_ash seed=731 w=11 - 6560ff6a
+headliner cathedral_of_ash seed=731 w=21 rain_front ccdc2330
+headliner frostfire_run seed=731 w=11 - d126e705
+headliner frostfire_run seed=731 w=11 - wear=0.20 e94e828b
+headliner frostfire_run seed=731 w=11 - wear=0.30 295b0289
+headliner frostfire_run seed=741 w=11 - 501b9a2b
+headliner iron_chorus seed=731 w=11 - 607ab6c9
+headliner razorline_riot seed=751 w=21 rain_front 1586d9a0

@@ -421,8 +421,9 @@ local function slope_target(slope)
 end
 check(slope_target(.05)>17,"skilled execution carries speed through a moderate technical descent")
 check(slope_target(.077)<=13.001,"a steeper technical descent retains its conservative authored speed")
+local alternate_state={active=alternate}   -- S5-26, O-107: the mapping starts at the road distance the driver had a tick before (node 5 = 24)
 for z=0,100,10 do
-    local progress=routes.distance(mapped,{x=20,z=z},{active=alternate})
+    local progress=routes.distance(mapped,{x=20,z=z,track_distance=24},alternate_state)
     check(progress>=previous,"alternate route maps monotonically into common track progress");previous=progress
 end
 local r={records={}}

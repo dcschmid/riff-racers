@@ -1,0 +1,44 @@
+{
+ "recorded": "2026-12-01",
+ "commit": "cccd5911299b70f43f64df5b645c163b0b2c4171",
+ "game_tree_dirty_for_game_files": false,
+ "engine": "Defold 1.14.1 debug dmengine (build/engines/debug/combined/x86_64-linux/dmengine)",
+ "graphics": {
+  "backend": "vulkan",
+  "device": [
+   "INFO:GRAPHICS: Vulkan device selected: AMD Radeon 890M Graphics (RADV STRIX1)",
+   "INFO:GRAPHICS: Device: Vulkan 1.4.354  AMD Radeon 890M Graphics (RADV STRIX1)",
+   "INFO:GRAPHICS: Device ID: 0x150e  Type: integrated_gpu"
+  ],
+  "hardware_confirmed": "hardware",
+  "quality": "HIGH",
+  "dynamic_resolution": "OFF",
+  "vsync": "off (benchmark), frame limit 0"
+ },
+ "cpu": "AMD Ryzen AI 9 HX 370 w/ Radeon 890M",
+ "threads": "24",
+ "kernel": "7.3.4-200.fc44.x86_64",
+ "os": "Fedora Linux 44 (KDE Plasma Desktop Edition)",
+ "gpus_present": [
+  "VGA compatible controller: NVIDIA Corporation GB206M [GeForce RTX 5070 Max-Q / Mobile] (rev a1)",
+  "Display controller: Advanced Micro Devices, Inc. [AMD/ATI] Strix [Radeon 880M / 890M] (rev c1)"
+ ],
+ "measured_gpu": "AMD Radeon 890M (RADV STRIX1), the NVIDIA GPU was not used",
+ "memory": {
+  "total_mib": 47939,
+  "note": "46 GiB visible; the Sprint 5 text names a 64 GB reference system: NOT the same RAM size"
+ },
+ "power_state": {
+  "governor": "powersave",
+  "epp": "power",
+  "scaling_max_khz": "2000000",
+  "cpuinfo_max_khz": "2000000",
+  "platform_profile": "low-power",
+  "amd_pstate": "active",
+  "boost": "1",
+  "ac_online": "1"
+ },
+ "foreign_load_during_series": "llama-server (sampled at 339 and 357 % CPU, i.e. about 3.4 cores, 9 to 12 GiB resident) plus desktop applications; swap about full (0 to 2 of 8191 MiB free) in every run",
+ "display": "private nested Xwayland per resolution (exact render size asserted by the harness, no desktop scaling, no vsync)",
+ "game_options": "racing.autoplay=1, racing.benchmark_racing=1, Iron Chorus, 12 drivers, difficulty and seed as the harness sets them (see run JSON config)"
+}

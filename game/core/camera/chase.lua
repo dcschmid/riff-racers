@@ -31,6 +31,8 @@ function M.step(state,kart,dt,config)
     go.set_position(state.position,state.object)
     go.set_rotation(vmath.quat_matrix4(vmath.inv(view)),state.object)
     local mode=require("game.core.preferences.runtime").get("gameplay.speed_effects")
+    -- S5-10 (O-43): REDUCED MOTION calms the lens too: a FULL speed camera runs as LOW, the stored choice stays what the player picked (a chosen LOW or OFF is never raised).
+    if mode~="OFF" and mode~="LOW" and require("game.core.environment.comfort").motion() then mode="LOW" end
     local strength=mode=="OFF" and 0 or mode=="LOW" and .5 or 1
     -- A racer standing at its bay gets the wider frame: the crew and the four wheels read in view, no cut,
     -- the same follow math (fov_follow smooths in and out; speed effects leave the pit window alone).

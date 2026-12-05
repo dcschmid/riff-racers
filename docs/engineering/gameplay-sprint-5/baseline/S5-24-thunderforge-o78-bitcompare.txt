@@ -1,0 +1,64 @@
+# O-78 bit comparison: 20 races (5 tracks x seeds 731/741 x headliner/legendary_set), weather 11 clear; DIGEST = place/finish time (17 digits)/walls/recoveries/laps/best lap of all 12 drivers + tick count
+IDENTICAL cathedral_of_ash-731-headliner.txt  13ac3bbb
+IDENTICAL cathedral_of_ash-731-legendary_set.txt  bb03d62d
+IDENTICAL cathedral_of_ash-741-headliner.txt  f358d213
+IDENTICAL cathedral_of_ash-741-legendary_set.txt  b898862b
+IDENTICAL frostfire_run-731-headliner.txt  2e835ab1
+IDENTICAL frostfire_run-731-legendary_set.txt  30d43877
+IDENTICAL frostfire_run-741-headliner.txt  eaf1fa4c
+IDENTICAL frostfire_run-741-legendary_set.txt  82726607
+IDENTICAL iron_chorus-731-headliner.txt  e2f1af1b
+IDENTICAL iron_chorus-731-legendary_set.txt  50438bf3
+IDENTICAL iron_chorus-741-headliner.txt  7128b102
+IDENTICAL iron_chorus-741-legendary_set.txt  843b29f3
+DIFFERENT machine_reign-731-headliner.txt  9f871283 -> d608d7b7
+DIFFERENT machine_reign-731-legendary_set.txt  f3412753 -> a20c54ef
+DIFFERENT machine_reign-741-headliner.txt  f5efae0d -> 8db87f65
+DIFFERENT machine_reign-741-legendary_set.txt  601dd477 -> 17a2e5d4
+IDENTICAL razorline_riot-731-headliner.txt  d583f8fb
+IDENTICAL razorline_riot-731-legendary_set.txt  38e151c3
+IDENTICAL razorline_riot-741-headliner.txt  6facd7fe
+IDENTICAL razorline_riot-741-legendary_set.txt  22ef3d95
+
+## before
+cathedral_of_ash-731-headliner 13ac3bbb ticks=42335
+cathedral_of_ash-731-legendary_set bb03d62d ticks=66726
+cathedral_of_ash-741-headliner f358d213 ticks=43323
+cathedral_of_ash-741-legendary_set b898862b ticks=68515
+frostfire_run-731-headliner 2e835ab1 ticks=42363
+frostfire_run-731-legendary_set 30d43877 ticks=68417
+frostfire_run-741-headliner eaf1fa4c ticks=44683
+frostfire_run-741-legendary_set 82726607 ticks=71674
+iron_chorus-731-headliner e2f1af1b ticks=32251
+iron_chorus-731-legendary_set 50438bf3 ticks=51354
+iron_chorus-741-headliner 7128b102 ticks=31876
+iron_chorus-741-legendary_set 843b29f3 ticks=51125
+machine_reign-731-headliner 9f871283 ticks=41987
+machine_reign-731-legendary_set f3412753 ticks=66030
+machine_reign-741-headliner f5efae0d ticks=41496
+machine_reign-741-legendary_set 601dd477 ticks=66029
+razorline_riot-731-headliner d583f8fb ticks=33149
+razorline_riot-731-legendary_set 38e151c3 ticks=52601
+razorline_riot-741-headliner 6facd7fe ticks=32911
+razorline_riot-741-legendary_set 22ef3d95 ticks=53667
+## after
+cathedral_of_ash-731-headliner 13ac3bbb ticks=42335
+cathedral_of_ash-731-legendary_set bb03d62d ticks=66726
+cathedral_of_ash-741-headliner f358d213 ticks=43323
+cathedral_of_ash-741-legendary_set b898862b ticks=68515
+frostfire_run-731-headliner 2e835ab1 ticks=42363
+frostfire_run-731-legendary_set 30d43877 ticks=68417
+frostfire_run-741-headliner eaf1fa4c ticks=44683
+frostfire_run-741-legendary_set 82726607 ticks=71674
+iron_chorus-731-headliner e2f1af1b ticks=32251
+iron_chorus-731-legendary_set 50438bf3 ticks=51354
+iron_chorus-741-headliner 7128b102 ticks=31876
+iron_chorus-741-legendary_set 843b29f3 ticks=51125
+machine_reign-731-headliner d608d7b7 ticks=41258
+machine_reign-731-legendary_set a20c54ef ticks=65636
+machine_reign-741-headliner 8db87f65 ticks=40876
+machine_reign-741-legendary_set 17a2e5d4 ticks=65795
+razorline_riot-731-headliner d583f8fb ticks=33149
+razorline_riot-731-legendary_set 38e151c3 ticks=52601
+razorline_riot-741-headliner 6facd7fe ticks=32911
+razorline_riot-741-legendary_set 22ef3d95 ticks=53667
