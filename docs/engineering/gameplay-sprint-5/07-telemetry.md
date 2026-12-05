@@ -756,3 +756,40 @@ Rohdaten `baseline/S5-32-finish-raw.txt` (85 Rennen, `FI`-Zeilen), Auswertung `b
 | T-382 | Häufigkeit natürlicher Foto-Finishes | 13 von 85 Rennen irgendwo (<0,05 s), 2 im Podiumskampf; in 486 älteren Rennen 61 / 94 (Zeit auf 1 ms) |
 | T-383 | Gates: `finish_integrity` 62 Prüfungen, `rewind` 191 Prüfungen, `tests.test_finish_integrity_report` 7 OK, `tests.test_validate_suite` (154 Module), `protected-paths.sha256`, `git diff bac7c332 -- game` nur `game/core/rewind/detect.lua`, `game.project` leer | siehe `packages/S5-32.md` |
 
+## 44. S5-33: Riff-Rewind-Event-Payloads (T-384..T-393)
+
+Rohdaten `baseline/S5-33-rewind-raw.txt.gz` (50 Rennen, `RW`-Zeilen), Auswertung `baseline/S5-33-rewind-report.txt`; Werkzeug `tools/validation/rewind_events_probe.lua` und `rewind_events_report.py`. **Keine Engine, kein Mensch, kein Pad.** Matrix und Befunde: `06-race-variation.md` §17.
+
+### 44.1 Bus-Ereignisse, die ein Highlight auslösen (Felder, die gelesen werden)
+
+| Ereignis | Sender | Payload |
+|---|---|---|
+| `significant_collision` | `core/race/contact.lua` | `{driver_id, other_id, kind="kart", contact_id, impact_speed, severity}` (je Seite einmal) |
+| `land` | `core/kart/controller.lua` (mit Rampe ergänzt) | `{driver_id, airtime, impact_speed, ramp_id}` |
+| `jump_landing` | `core/track/landings.lua` | `{driver_id, ramp_id, zone_id, quality}` |
+| `special_route_complete` | `core/track/routes.lua` | `{driver_id, route_id, reward}` |
+| `special_route_failed` | `core/track/routes.lua`, `main/runtime.lua` | `{driver_id, route_id, reason, x, z, y}` (`reason="recovery"` aus der Wiederherstellung, zählt nicht) |
+| `pit_release` | `core/pit/manager.lua` | `{driver_id, bay}` |
+| `pit_stop_done` | `core/pit/manager.lua` | `{driver_id, entry}`, `entry` = Eintrag aus `session.pit_log`: `{id, lap, time, place, place_merge, merged_at, compound_from, compound_to, condition, damage, damage_cause, damage_repaired, expected_loss, reason, plan_*}` |
+| `tyre_damage` | `core/pit/damage.lua` | `{driver_id, amount, total, cause, serious, lap, position}` |
+| `rivalry_resolved` | `core/ai/rivalry.lua` | `{holder, target}` |
+| `recovery` | `main/runtime.lua` | `{driver_id, reason}` (leert Drift und Regelungsverlust des Fahrers) |
+
+### 44.2 Der Aufruf und der Clip
+
+* `detect.emit(s, kind, id, other, bonus, moment) -> accepted`: Wert = `config.scores[kind] + bonus − 20` (KI; der Mensch oder ein Mensch als Gegner keinen Abzug), höchstens 100. `moment` ist die Zeit des Clips (sonst die Rennzeit des Aufrufs). Rückgabe wahr, wenn der Recorder aufgenommen oder in einen überlappenden Clip zusammengelegt hat; `nil`, wenn der Recorder geschlossen ist oder der Cooldown (8 s je `art:fahrer`) läuft.
+* Clip (`session.rewind.clips[i]`): `{kind, score, driver, other, time, lap, start, stop, frames[], provisional, strategy, reaction}`; `start = time − 3`, `stop = time + 4`; `frames[j] = {t, k[1..#karts], clock, weather, puddles, section}`; je Kart `{x, y, z, yaw, pitch, roll, speed, visual_steer, vx, vz, brake, boost_time, grounded, drifting, compound, pit, ...}`.
+
+| ID | Messung | Ergebnis |
+|---|---|---|
+| T-384 | Aufrufe gegen Quelle (alle Arten, 50 Rennen, 23 517 Aufrufe) | 0 ohne Quelle; Aufrufe je Art siehe 06 §17.2 |
+| T-385 | Quell-Ereignisse ohne Aufruf (Kontakt ≥ 7, perfekte Landung, Shortcut, Pit-Freigabe) | 0 von 6 044 |
+| T-386 | Clips: Fahrer, Gegner, Runde, Fenster, Bilder, nächstes Bild, Kartposition im Bild gegen die Position beim Ereignis | 247 Clips, 0 Abweichungen |
+| T-387 | Doppelte Ereignisse | Cooldown und Fenster: 2 139 angenommene Aufrufe zu 247 Clips; keine Art über 2 Clips |
+| T-388 | Pool: Clips, Sekunden, Bytes, Art je Rennen | 5 (größte Zahl), 35,0 s, 5 767 168 Bytes, 2 je Art; Grenzen 6, 36 s, 16 777 216, 2 |
+| T-389 | Recorder nach dem Ziel | 50 von 50 geschlossen, Ring leer, späterer Aufruf abgewiesen |
+| T-390 | Wiederholung | 4 von 4 gleiche Fingerabdrücke |
+| T-391 | Wiederholte Aufrufe `drift` und `rivalry` | 5 874 und 4 624 Aufrufe, 99 % abgewiesen (O-134) |
+| T-392 | Deterministischer Test `tests/rewind_events.lua`: Shortcut nur mit Ereignis, Position und Zeit von Sprung, Luftzeit und Pit, doppelte Ereignisse, Ziel, Abbruch, Neustart, Speichern nur auf Wunsch, Art-Matrix | 94 Prüfungen PASS |
+| T-393 | Gates: `tests.test_rewind_events_report` 5 OK, `tests.test_validate_suite` (155 Module), `tests/rewind.lua` 191 Prüfungen, `protected-paths.sha256`, `git diff eaecf627 -- game game.project` leer | siehe `packages/S5-33.md` |
+

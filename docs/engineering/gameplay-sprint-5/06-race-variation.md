@@ -206,3 +206,64 @@ Diese Notiz hält fest, worauf sich Sprint 9 für Zieleinläufe verlassen kann u
 * **Offen für Sprint 9 (Rest von O-132):** Der Clip-Pool kann weiterhin knappe Einläufe (`finish`) und Foto-Finishes außerhalb des Podiums verwerfen, wenn er voll ist und die Clips darin höher bewertet sind (knapp im Podiumskampf 3 von 41, im übrigen Feld 42 von 256, Foto-Finish im übrigen Feld 1 von 12 nicht aufgenommen). Mögliche Wege, beide Redaktion: ein Platz im Pool für einen geprüften Zieleinlauf freihalten (passt zu dem Kommentar in `recorder.finish`) oder die Wertung der knappen Podiumskämpfe anheben. Vor jeder Änderung `tools/validation/finish_integrity_report.py` gegen `baseline/S5-32-finish-raw.txt` laufen lassen: die Tabelle „Verbleib der engen Einläufe“ zeigt den Effekt.
 * **Neustart und Abbruch:** `restart` baut eine neue Sitzung samt neuem Recorder; ein Replay aus einem früheren Rennen kann nicht in das neue Rennen laufen (Test Fall 8).
 
+## 17. S5-33: Riff-Rewind-Highlight-Matrix
+
+Stand: 2026-12-05, Paket **S5-33**, Start-Commit `eaecf627`. **Ergebnis: bereits erfüllt, keine Spieländerung** (`git diff eaecf627 -- game game.project` leer). Paketstatus: [`packages/S5-33.md`](packages/S5-33.md); Rohdaten `baseline/S5-33-rewind-raw.txt.gz` (50 Rennen), Auswertung `baseline/S5-33-rewind-report.txt`; Event-Payloads in `07-telemetry.md` §44; Übergabe an Sprint 9 in `11-open-issues.md` §4af.
+
+### 17.1 Lebenszyklus (belegt am Code)
+
+| Stufe | Datei | Verhalten |
+|---|---|---|
+| Anlegen | `game/main/runtime.lua` Zeilen 139 bis 140 | Jede Sitzung bekommt einen neuen Recorder (`recorder.new()`) und bindet den Detektor (`detect.bind`): Cooldowns, Paare, Pit-Marken leer. |
+| Aufnahme | `core/rewind/recorder.lua` `step` / `event` | Ring von Schnappschüssen mit 20 Hz (`snapshot.capture`: Karts, Wetter, Pfützen, Abschnitt), nur Zahlen. Ein Highlight wird nur aus einem Ereignis (`emit`) geboren und hält die 3 s davor und 4 s danach. Pool: höchstens 6 Clips, 2 je Art, ein Clip je überlappendem Zeitfenster (der stärkere gewinnt), Mindestwert 55, Speicherbudget 16 MiB. |
+| Erzeuger | `core/rewind/detect.lua` (`bind`, `step`), `tactics.lua`, `strategy.lua` | siehe 17.2. Alle gehen durch `detect.emit(s,kind,id,other,bonus,moment)`: Wert = Tabellenwert + Bonus − 20 (KI) und Cooldown 8 s je Art und Fahrer. |
+| Abschluss | `recorder.finish` (aufgerufen von `app/rewind_flow.lua` `finish`) | schließt den Recorder (`closed`), leert den Ring, wählt aus (Wert, Art-Grenze, 36 s, nur geprüfte Boxenstopps), stuft ein `winning_pass` eines Nicht-Siegers zu `pass` herab, schreibt Reaktions-Metadaten. |
+| Angebot | `app/rewind_flow.lua` | Ohne Clips kein Angebot. Sonst `REWIND_OFFER` (ansehen oder überspringen) → `REWIND_PLAY` → `REWIND_SAVE` (speichern oder verwerfen) → Ergebnisse. Überspringen oder Verwerfen ruft `recorder.discard`. |
+| Speichern | `core/rewind/storage.lua` `save` | Einziger Aufrufer `rewind_flow.lua`, Befehl `rewind_save`, nur auf der Seite `REWIND_SAVE` (SAVE HIGHLIGHTS); acht Plätze, 6 MiB je Datei. |
+| Verlassen, Abbruch, Neustart | `rewind_flow.leaving`, `bootstrap.script` `restart` | Wer die Rewind-Seiten verlässt, verwirft den Recorder; ein Neustart verwirft ihn und baut eine neue Sitzung. |
+
+### 17.2 Matrix: Erzeuger, Quelle, Verbraucher (50 ganze Rennen)
+
+Quelle = das Bus-Ereignis oder der Zustand, der laut Code die Art auslösen muss. „Aufrufe“ = Aufrufe von `detect.emit`; „angenommen“ = vom Recorder aufgenommen; „behalten“ = Clips am Ende. 0 Falschpositive heißt: jeder Aufruf hat seine Quelle im selben Schritt (Ereignisarten) bzw. den geforderten Zustand.
+
+| Art | Quelle (Datei) | Aufrufe | angenommen | behalten | Falschpositive |
+|---|---|---|---|---|---|
+| `collision`, `pileup` | `significant_collision`, Aufprallgeschwindigkeit ≥ 7 (`detect.lua`, Ereignis aus `race/contact.lua`) | 363 / 47 | 236 / 37 | 1 / 3 | 0 |
+| `airtime` | `land` mit Rampe, Luftzeit > 1,2 s, Aufprall < 7 (`detect.lua`, Ereignis `kart/controller.lua`) | 0 | 0 | 0 | NOT OBSERVED in den Rennen, Test Fall 2 |
+| `jump` | `jump_landing` perfect (`detect.lua`, `track/landings.lua`) | 552 | 9 | 1 | 0 |
+| `shortcut` | `special_route_complete` (`detect.lua`, `track/routes.lua`) | 4 944 | 938 | 55 | 0 |
+| `close` | `special_route_failed` (nicht `recovery`) oder Beinahe-Überholung (Zustand) | 1 345 | 26 | 1 | 0 |
+| `rivalry` | `rivalry_resolved` oder Überholung / langer Zweikampf mit Groll (Zustand) | 4 624 | 42 | 28 | 0 |
+| `pass`, `multi_pass`, `winning_pass` | Zustand: stabiler Seitenwechsel zweier Karts unter 15 m (`detect.lua` `step`) | 4 056 / 1 109 / 54 | 104 / 472 / 51 | 13 / 32 / 15 | 0 |
+| `drift` | Zustand: Drift über 2,5 s | 5 874 | 0 | 0 | 0 |
+| `save` | Zustand: Kontrolle verloren und zurückgewonnen | 0 | 0 | 0 | NOT OBSERVED in den Rennen, Test Fall 4b |
+| `pit` | `pit_release` (`strategy.lua`, `pit/manager.lua`) | 138 | 0 | 0 | 0 |
+| `undercut`, `overcut`, `bad_stop` | `pit_stop_done` (`tactics.lua`) | 115 / 0 / 16 | 62 / 0 / 0 | 23 / 0 / 0 | 0 |
+| `gamble`, `rival_split`, `damage_loss` | `pit_stop_done` bzw. `tyre_damage` serious, Ergebnis später beurteilt (`tactics.lua`) | 0 / 0 / 4 | 0 / 0 / 0 | 0 | 0 (nur 5 Wetterrennen: NOT OBSERVED) |
+| `tyre_pass` | Überholung in der letzten Runde mit frischeren Reifen | 136 | 60 | 39 | 0 |
+| `photo`, `finish` | Zielzeiten, siehe 15 (S5-32) | 6 / 134 | 6 / 96 | 4 / 32 | 0 |
+
+Verbraucher der Clips (nur Lesen, in S5-33 nicht geändert): `ui/rewind/model.lua` (Beschriftung aus `config.labels`, `SLOW` für `photo`, `jump`, `airtime`, `collision`, `pileup`, `winning_pass`), `core/rewind/director.lua` (Kamera-Stil; `undercut`, `overcut`, `gamble`, `bad_stop`, `damage_loss`, `tyre_pass`, `rival_split` haben keinen eigenen Stil und bekommen `chase`), `core/rewind/audio.lua` (ein Ton nur für `collision`, `pileup`, `shortcut`), `core/rewind/playback.lua` (Zeitlupe), `core/rewind/storage.lua` (Datei), `app/devtools_events.lua` (Zähler `rewind_highlight`).
+
+### 17.3 Ergebnisse der 50 Rennen
+
+Warm-Up 25 (Saaten 951 bis 955, fünf Strecken, Slot 1 in 15 Rennen Mensch-Autopilot, in 10 KI), Headliner trocken 10 (961, 962), Regenfront 4 (963, Wettersaat 21), Schneefront 1 (Wettersaat 41), Encore 10 (971, 972); alle mit zwölf Fahrern, echte Laufzeit und KI, kein Engine-Lauf:
+
+* **Quellentreue:** 0 Widersprüche in 50 Rennen. Kein Aufruf ohne Quelle. Umgekehrt hat **jedes Quell-Ereignis seinen Aufruf**: 4 944 `special_route_complete` gleich 4 944 `shortcut`-Aufrufe, 552 perfekte Landungen gleich 552 `jump`, 410 harte Kontakte gleich 363 `collision` plus 47 `pileup`, 138 `pit_release` gleich 138 `pit`; 0 Quell-Ereignisse ohne Aufruf.
+* **Clips:** 247 Clips am Ende (5 in 47 Rennen, 4 in 3): Fahrer-ID, Gegner-ID und Runde innerhalb des Rennens, Bilder sortiert und zahlreich, Zeit im eigenen Fenster, nächstes Bild höchstens 0,06 s vom Moment entfernt, **das Kart im Bild liegt dort, wo es beim Ereignis war** (Abstand höchstens 3 m plus Fahrstrecke eines Bildes) für alle Clips; 0 Abweichungen.
+* **Doppelte und unterdrückte Ereignisse:** der Cooldown (8 s je Art und Fahrer) und das überlappende Fenster verhindern doppelte Highlights: 2 139 angenommene Aufrufe wurden zu 247 Clips (überlappend zusammengelegt, durch die Pool-Grenzen verdrängt oder am Ende entfernt). Keine Art überschreitet 2 Clips, kein Rennen mehr als 35,0 s oder 5,8 MB.
+* **Nach dem Ziel:** in 50 von 50 Rennen ist der Recorder geschlossen, der Ring leer und ein späterer Aufruf wird abgewiesen.
+* **Wiederholung:** 4 Rennen noch einmal gefahren, 4 von 4 gleiche Fingerabdrücke.
+
+### 17.4 Befunde (keine Änderung)
+
+1. **Nur Mensch-Momente, starke KI-Momente.** Der KI-Abzug (20) setzt die Werte von `close`, `pass`, `drift`, `pit` (50), `bad_stop` (52) und einem schwachen `jump` unter den Mindestwert 55: in den 35 Rennen ohne Menschen werden sie nie aufgenommen (`drift` 5 874 Aufrufe, 0 angenommen; `pit` 138, 0; `jump` nur beim Mensch-Autopilot: 9). Das ist die Absicht der Tabelle (Riff Rewind erzählt das Rennen des Spielers); Sprint 9 sollte sie bewusst übernehmen. **Der Pit-Highlight des Menschen ist hier NOT MEASURED** (der Autopilot des Menschen fährt keinen Boxenstopp); Test Fall 2 zeigt den Weg mit Ereignis.
+2. **Wiederholte Aufrufe als Dauerzustand.** `detect.step` ruft `emit` für `drift` und `rivalry` (Zweikampf mit Groll) in jedem Schritt erneut, solange die Bedingung gilt und der Recorder den letzten Aufruf abgewiesen hat (`drift_claimed`/`duel_claimed` sind dann leer): 5 874 und 4 624 Aufrufe in 50 Rennen, 99 % abgewiesen (Cooldown oder Wert). Ohne Folge für das Ergebnis, nur unnötige Arbeit je Schritt; nicht geändert. O-134.
+3. **Der Pool hat effektiv 5 Clips.** `max_clips = 6`, aber 6 Clips à 7 s sind 42 s und `max_seconds = 36`: das Endergebnis hat höchstens 5 Clips (47 von 50 Rennen genau 5). Die Zahl 6 wirkt nur während des Rennens. O-135.
+4. **Strategie-Arten ohne eigene Darstellung.** `undercut`, `overcut`, `gamble`, `bad_stop`, `damage_loss`, `tyre_pass`, `rival_split` haben keinen Kamera-Stil im Director und keinen Ton. O-136 (Sprint 9).
+5. **Nicht beobachtet:** `airtime` (Rampen mit Luftzeit > 1,2 s kamen in 50 KI-Rennen nicht vor), `save`, `gamble`, `overcut`, `rival_split`: der Weg ist im Test belegt (94 Prüfungen, Fälle 2 und 4b), nicht in ganzen Rennen.
+
+### 17.5 Was es nicht gibt (Anforderung an Sprint 9)
+
+Vorhandenes (nicht verändert): Ring von 7 s Vorlauf, höchstens 5 Clips am Ende, ein Angebot nach dem Rennen, einmaliges Ansehen, Speichern nur auf Wunsch (8 Plätze). **Nicht vorhanden und hier nicht gebaut:** eine Aufzeichnung des ganzen Rennens oder von drei Minuten, eine Auswahl des Spielers einzelner Clips, ein Clip-Bezeichner oder eine Quellenangabe im Clip (der Clip trägt Art, Fahrer, Gegner, Zeit, Runde, Wert, Fenster, aber nicht, welches Ereignis ihn ausgelöst hat), eine Wiedergabe außerhalb des Ergebnisablaufs, ein Event „Highlight angenommen/verworfen“ für HUD oder Audio (nur `app/devtools_events.lua` zählt). Die Schnittstellenanforderungen stehen in `11-open-issues.md` §4af.
+

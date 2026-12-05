@@ -332,3 +332,20 @@ python3 tools/validation/run_lua.py tools/validation/finish_integrity_probe.lua 
 python3 tools/validation/finish_integrity_report.py docs/engineering/gameplay-sprint-5/baseline/S5-32-finish-raw.txt
 ```
 
+## 17. S5-33: Highlight-Ereignisse (Quellentreue)
+
+| Test | Was er festhält |
+|---|---|
+| RL-H1 | `tests/rewind_events.lua` (94 Prüfungen, Modul 155 in `./tools/validate`): Shortcut, Nahe-Verfehlung, Sprung, Luftzeit, Pit, Kontakt, `save` und `winning_pass` nur mit ihrem Ereignis oder Zustand; Position und Zeit des Clips gleich dem Ereignis (Bild des Clips enthält das Kart an der Stelle); ein Ereignis, ein Highlight (Cooldown, Fenster, 2 je Art); Ziel, Abbruch, Neustart, Phase `finished` mischen nichts; `storage.save` hat genau einen Aufrufer (`rewind_save` auf der Seite SAVE HIGHLIGHTS) und `core/rewind/*` schreibt keine Datei; jede gesendete Art hat Wert und Beschriftung (22 Arten) |
+| RL-H2 | `tests/test_rewind_events_report.py` (5 Fälle): die Auswertung findet Aufrufe ohne Quelle, falschen Gegner, leichten Kontakt, nicht perfekte Landung, falschen Luftzeit-Moment, fehlendes frühes Ereignis, Runde und Fahrer außerhalb des Rennens, unsortierte oder zu wenige Bilder, Pool-Grenzen, einen nach dem Ziel nicht geschlossenen Recorder; liest `.gz` |
+| RL-H3 | Ganze Rennen: `rewind_events_probe.lua` + `rewind_events_report.py` über `baseline/S5-33-rewind-raw.txt.gz`: Abschnitt „Widersprüche“ muss `keine` sagen |
+
+Befehle:
+
+```text
+python3 tools/validation/run_lua.py tests/rewind_events.lua
+python3 -m unittest tests.test_rewind_events_report
+python3 tools/validation/run_lua.py tools/validation/rewind_events_probe.lua race warm_up iron_chorus 951 11 - slotai     # ein ganzes Rennen
+python3 tools/validation/rewind_events_report.py docs/engineering/gameplay-sprint-5/baseline/S5-33-rewind-raw.txt.gz
+```
+

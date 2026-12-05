@@ -357,6 +357,8 @@ S5-20 hat das Register der Abkürzungen und Sprünge gebaut und nichts am Spiel 
 
 ## 5. Nächste Schritte (nicht automatisch)
 
+Stand nach S5-33 (2026-12-05): **keine Spieländerung**; 50 ganze Rennen und ein deterministischer Test (94 Prüfungen): jeder Aufruf des Riff-Rewind-Detektors hat seine Quelle, jedes Quell-Ereignis seinen Aufruf, Clips verweisen auf den richtigen Fahrer, die richtige Zeit und Position, der Recorder ist nach dem Ziel sauber, Speichern nur auf Wunsch; neu O-134 bis O-137, Übergabe an Sprint 9 in §4af; nächstes Paket S5-34 nicht begonnen.
+
 Stand nach S5-32 (2026-12-05): 85 ganze Rennen und ein deterministischer Test (62 Prüfungen): Platz und Zeit widerspruchsfrei, Detektor und Ergebnisseite stimmen mit den Zielzeiten überein; zwei kleine Korrekturen in `core/rewind/detect.lua` (O-131 ein Aufruf je Paar, O-132 Podiums-Foto-Finish ohne KI-Abzug), Zielzeiten und Plätze bitgleich; Rest von O-132 an Sprint 9, O-133 (nicht getestet); nächstes Paket S5-33 nicht begonnen.
 
 Stand nach S5-31 (2026-12-05): **keine Spieländerung**; Variation in 172 gleich gefahrenen Rennen, 295 Saatenpaaren und 35 Ereignisläufen gemessen: gleiche Saat gleiches Rennen (87 Wiederholungen), keine identischen Ergebnisse, keine Fahrerdominanz in Warm-Up und Headliner, Überholungen überwiegend ohne Ereignis in der Nähe, alle 1 243 Stopps mit Grund; neu O-129 (Beobachtung) und O-130 (nicht getestet); nächstes Paket S5-32 nicht begonnen.
@@ -410,4 +412,23 @@ Stand nach S5-26 (2026-12-04): Fairnessvergleich aller elf Abkürzungen und 16 R
 | O-131 | Im selben Tick einlaufende Karts riefen `detect.emit` zweimal (je Fahrer einmal) für dasselbe Paar; der Recorder fasste beide zu einem Clip zusammen (2 von 311 Paaren). | behoben in S5-32: ein Aufruf je Paar (`r.finish[j]`), Test Fall 9, 0 von 311 Paaren mit zwei Aufrufen | **behoben** 2026-12-05 |
 | O-132 | Der Riff-Rewind-Clip-Pool (6 Clips, 2 je Art, ein Clip je Fenster) konnte einen Foto-Finish verwerfen: 1 von 2 Podiums-Foto-Finishes in 85 Rennen (Sieg mit 0,046 s, Pool voll mit höher bewerteten Clips), 3 von 41 knappen Podiumskämpfen; die Ergebnisseite nennt ihn trotzdem (aus den Zeiten). | Podiums-Foto-Finish: behoben in S5-32 (kein KI-Abzug im Podiumskampf, Wert 100, Test Fall 10; 2 von 2 mit eigenem Clip). Rest (knappe Einläufe 3 von 41, Foto-Finish im übrigen Feld 1 von 12): Redaktion für Sprint 9, `finish_integrity_report.py` zeigt den Effekt | Podium **behoben**, Rest an Sprint 9 übergeben |
 | O-133 | Nicht getestet: Zieleinläufe mit **Mensch** und **Gamepad**, **Engine** (Bahn über die Linie, Bullet), Co-op, Rewind-Wiedergabe und HUD-Eventfolge, 3D-Siegerehrung, `classification_timeout` mit unfertigen Fahrern im Podiumskampf. | S5-34 (Controller), S5-35 (Radeon-Performance), S5-36 (Langzeittest), Sprint 9 | **NOT TESTED** |
+
+## 4af. Offene Punkte und Sprint-9-Übergabe aus S5-33 (Belege in `06-race-variation.md` §17, `07-telemetry.md` §44)
+
+| ID | Befund | Maßnahme / Empfehlung | Status |
+|---|---|---|---|
+| O-134 | `detect.step` ruft `emit` für `drift` und für den Zweikampf mit Groll (`rivalry`) in jedem Schritt erneut, solange der letzte Aufruf abgewiesen wurde (`drift_claimed`, `duel_claimed` bleiben leer): 5 874 und 4 624 Aufrufe in 50 Rennen, 99 % abgewiesen. Ohne Wirkung auf das Ergebnis. | Sprint 9: den Anspruch auch bei Abweisung für die Dauer des Cooldowns merken; kein Eingriff in Sprint 5 | Beobachtung |
+| O-135 | `max_clips = 6`, aber 6 Clips à 7 s sind mehr als `max_seconds = 36`: das Endergebnis hat höchstens 5 Clips (47 von 50 Rennen genau 5). | Sprint 9 entscheidet: 6 Clips (dann 42 s) oder 5 (dann `max_clips` anpassen); beide Zahlen gehören zusammen | Beobachtung |
+| O-136 | `undercut`, `overcut`, `gamble`, `bad_stop`, `damage_loss`, `tyre_pass`, `rival_split` haben keinen Kamera-Stil im Director (Standard `chase`) und keinen Ton; Strategie-Highlights sind sonst voll angebunden. | Sprint 9 (Riff Rewind) und Sprint 8 (Boxentaktik) | an Sprint 9 übergeben |
+| O-137 | Nicht getestet: Highlights mit **Mensch** und **Gamepad** (Pit-Highlight des Menschen, `save`, `airtime` in ganzen Rennen), **Engine** (Aufnahme-Last, Wiedergabe, Speicher auf Platte, Bibliothek), Co-op, Legendary Set und Opening Act, Wetterrennen mit `gamble` und `rival_split`. | S5-34 (Controller), S5-35 (Radeon-Performance), S5-36 (Langzeittest), Sprint 9 | **NOT TESTED** |
+
+**Schnittstellenanforderungen an Sprint 9 (Riff Rewind), nicht in Sprint 5 gebaut:**
+
+1. **Quellenangabe im Clip:** ein Feld, welches Ereignis den Clip ausgelöst hat (Bus-Ereignisart, Rennzeit, Fahrer), damit eine spätere Anzeige oder ein Export nicht aus Art und Zeit raten muss. Heute: Art, Fahrer, Gegner, Zeit, Runde, Wert, Fenster.
+2. **Ereignis „Highlight angenommen“ und „verworfen“** auf dem Bus (heute nur `app/devtools_events.lua` zählt über `#session.rewind.clips`), falls HUD oder Audio darauf reagieren sollen; die Schnittstelle (`detect.emit` und `recorder.event`) gibt die Antwort bereits zurück.
+3. **Aufzeichnung bis zu drei Minuten:** nicht vorhanden. Der Ring hält heute 7 s je Clip und höchstens 5 Clips am Ende (O-135); der Speicher (16 MiB, `frame_bytes` 8 192, 20 Hz) und die Auswahl (Wert, Art, 36 s) sind für Kurzclips gebaut. Eine längere Aufzeichnung ist eine Architekturentscheidung von Sprint 9 und wird hier nicht vorweggenommen.
+4. **Auswahl des Spielers** einzelner Clips beim Speichern und Löschen einzelner Clips in der Bibliothek (heute: ein Speichern aller Clips, ein Löschen je Platz, `rewind_flow.lua`).
+5. **Bewertung der KI-Momente** (O-132, S5-32, und Absatz 17.4 Nr. 1): Wert und Abzug für Momente, an denen der Spieler nicht beteiligt ist, bewusst festlegen; heute werden `pit`, `drift`, `close`, `pass`, `bad_stop` der KI nie aufgenommen.
+6. **Eventvertrag Zieleinlauf** siehe `06-race-variation.md` §16: ein Aufruf je Paar, Podiums-Foto-Finish voll bewertet.
+7. **Messwerkzeug:** `tools/validation/rewind_events_report.py` gegen `baseline/S5-33-rewind-raw.txt.gz` zeigt jede Änderung der Zuordnung Quelle zu Clip; `tests/rewind_events.lua` bleibt das Gate.
 
