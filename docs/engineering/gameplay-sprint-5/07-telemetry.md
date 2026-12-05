@@ -793,3 +793,18 @@ Rohdaten `baseline/S5-33-rewind-raw.txt.gz` (50 Rennen, `RW`-Zeilen), Auswertung
 | T-392 | Deterministischer Test `tests/rewind_events.lua`: Shortcut nur mit Ereignis, Position und Zeit von Sprung, Luftzeit und Pit, doppelte Ereignisse, Ziel, Abbruch, Neustart, Speichern nur auf Wunsch, Art-Matrix | 94 Prüfungen PASS |
 | T-393 | Gates: `tests.test_rewind_events_report` 5 OK, `tests.test_validate_suite` (155 Module), `tests/rewind.lua` 191 Prüfungen, `protected-paths.sha256`, `git diff eaecf627 -- game game.project` leer | siehe `packages/S5-33.md` |
 
+
+## 45. S5-34: Controller im Boxenstopp (T-394..T-403)
+
+| ID | Messung | Ergebnis |
+|---|---|---|
+| T-394 | Zustandsfolge des menschlichen Stopps über das Pad (`stop`, `pick`, `drift`, `double`, fünf Strecken) | REQUESTED, ENTRY, SPEED_LIMITED, APPROACH, STOPPED, SERVICING, RELEASE, EXIT, MERGE, RACING je einmal |
+| T-395 | Satz vor und nach dem Stopp, Zustand des Gummis | Satz +1, Zustand 0,96 bis 0,99 nach dem Service |
+| T-396 | Anforderung im Drift (`dr=1`), zwei schnelle Drücke, Drücke in der Gasse und im Service | je Stopp genau eine Anforderung; ein Druck in der Gasse gleich ein NEXT-SET-Wechsel; Druck im Service ohne Wirkung |
+| T-397 | Zugang ohne Bremse (`nobrake`): kleinster Abstand zur Box und Tempo dort | 0,86 bis 1,19 m bei 1,7 bis 2,4 m/s, kein Service, kein Satz (O-139) |
+| T-398 | Remix, Recover, Stopp auf der Straße (`actions`) | Remix-Zeit über 0 und Groove verbraucht, genau ein Respawn, Anforderung angenommen |
+| T-399 | Zieleinlauf nach einem Stopp (`finish`) | Satz erneuert vor dem Ziel, Ziel in RACING (5 von 5 Strecken) |
+| T-400 | Bilder des HUD im Stopp und der Berater (`pit-pad-shots-gp`) | 16 Bilder bei 1280 × 720 und 1280 × 800 |
+| T-401 | Bilder der Rampen bei Starkregen, Starkschnee, dichtem Nebel | 24 Bilder, fünf Strecken, beide Größen |
+| T-402 | Reduzierte Kamera: Sichtfeld über einen Boost mit REDUCED MOTION, Landefederung | 2,76° (FULL 5,52°), 0,000 m; `feedback_probe` unverändert |
+| T-403 | Gates: `tests/pit_input.lua` 39 Prüfungen, `tests.test_validate_suite` (156 Module) | siehe `packages/S5-34.md` |

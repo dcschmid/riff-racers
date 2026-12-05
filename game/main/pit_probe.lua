@@ -15,6 +15,8 @@ local events=require "game.core.audio.events"
 local util=require "game.core.math"
 local query=require "game.core.track.query"
 local pitlane=require "game.core.track.pitlane"
+local bay_path=require "game.core.pit.bay_path"
+local pit_manager=require "game.core.pit.manager"
 local M={}
 local function parse(spec)
     local out={}
@@ -131,7 +133,8 @@ function M.new(session,spec)
             session.karts[i].x,session.karts[i].z=3000+i*20,3000
         end
     end
-    track.laps=3
+    if o.groove then k.groove=math.min(o.groove,session.world.groove.maximum) end      -- S5-34: groove to spend, so that the pad's AMPLIFY button can be pressed in the engine
+    track.laps=o.laps or 3          -- S5-34: laps=1 lets the first crossing of the line (inside the lane on most tracks) END the race
     session.race.phase="racing"
     local p={convoy=convoy,spec=spec,o=o,mode=mode,line=line,speed=o.speed or 22,pace=o.pace or 1,time=0,credited={},gate_time={},walls=0,maxwall=0,recovery=0,
         laps0=d.laps,passed0=d.passed,next0=d.next_gate,min_speed=99}
@@ -206,9 +209,31 @@ function M.check(p,session,dt)
         local s=pitlane.progress(track,k.x,k.z)
         print(string.format("PIT_PROBE_STUCK t=%.1f x=%.2f z=%.2f yaw=%.2f s=%s",p.time,k.x,k.z,k.yaw,s and string.format("%.1f",s) or "off"))
     end
+    if p.o.pad and k.tyres and not p.tyre_set then      -- S5-34: opt-in start state of the rubber (wear=<condition>, cmp=dry|wet|snow), for the pictures of the advisor's messages
+        p.tyre_set=true
+        if p.o.wear then k.tyres.condition=p.o.wear end
+        if p.o.cmp then k.tyres.compound=p.o.cmp end
+    end
+    if p.o.pad and d.finished and not p.fin_logged then      -- S5-34: the race ended under the pilot (laps=1); the game pauses itself right after, so this is the last line the fixture prints
+        p.fin_logged=true
+        print(string.format("PIT_PAD_FINISH st=%s bay=%d set=%d speed=%.2f t=%.2f",k.pit and k.pit.state or "RACING",k.pit and k.pit.bay or 0,k.tyres and k.tyres.set or 0,k.speed,p.time))
+    end
     if p.o.pad then
         p.tick=(p.tick or 0)+1
-        if p.tick%4==0 then print(string.format("PIT_PAD x=%.3f z=%.3f yaw=%.4f speed=%.2f t=%.2f",k.x,k.z,k.yaw,k.speed,p.time)) end
+        -- S5-34: the stop's own state rides along (the Python pilot of pit_gamepad_probe.py presses the PIT button and follows the bay route from it); old readers match the first five fields only.
+        local pt=k.pit
+        if pt and pt.bay>0 and p.route_bay~=pt.bay then
+            p.route_bay=pt.bay
+            local points={}
+            for _,q in ipairs(bay_path.route(track,pt.bay).points) do points[#points+1]=string.format("%.2f:%.2f:%.1f",q.x,q.z,q.speed or 15) end
+            local anchor=pit_manager.anchors(track).bays[pt.bay]
+            print(string.format("PIT_ROUTE bay=%d bx=%.2f bz=%.2f %s",pt.bay,anchor.x,anchor.z,table.concat(points,";")))
+        end
+        if p.tick%4==0 then
+            local ty,ed=k.tyres,pit_manager.entry_distance(session,k)
+            print(string.format("PIT_PAD x=%.3f z=%.3f yaw=%.4f speed=%.2f t=%.2f st=%s bay=%d cond=%.3f cmp=%s fit=%d set=%d dr=%d fin=%d rt=%.2f gr=%.2f dist=%s",k.x,k.z,k.yaw,k.speed,p.time,pt and pt.state or "RACING",pt and pt.bay or 0,
+                ty and ty.condition or 1,ty and ty.compound or "none",pt and pt.fitted and 1 or 0,ty and ty.set or 0,k.drifting and 1 or 0,d.finished and 1 or 0,k.remix_time or 0,k.groove or 0,ed and string.format("%.1f",ed) or "nil"))
+        end
     end
     if d.passed~=p.passed_last then
         if p.passed_last then p.credited[#p.credited+1]=d.last_gate; p.gate_time[d.last_gate]=session.race.elapsed end

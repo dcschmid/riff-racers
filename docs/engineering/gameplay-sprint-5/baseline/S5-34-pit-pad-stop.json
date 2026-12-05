@@ -1,0 +1,1520 @@
+{
+ "iron_chorus": {
+  "stop": {
+   "pass": true,
+   "checks": {
+    "no recovery during the stop, at most 6 wall contacts (the lane is 4 to 6 m wide)": true,
+    "every state of the stop visited once, in order": true,
+    "the set was renewed exactly once": true,
+    "fresh rubber (condition above 0.9 shortly after the service)": true,
+    "the stop ended in RACING": true,
+    "one lap, the lane gates credited once in order": true,
+    "one request only (the later presses did not start a second stop)": true
+   },
+   "notes": {
+    "states": [
+     "PIT_REQUESTED",
+     "PIT_ENTRY",
+     "PIT_SPEED_LIMITED",
+     "PIT_APPROACH",
+     "PIT_STOPPED",
+     "PIT_SERVICING",
+     "PIT_RELEASE",
+     "PIT_EXIT",
+     "PIT_MERGE",
+     "RACING"
+    ],
+    "set_before_after": [
+     1,
+     2
+    ],
+    "cond_after": 0.99,
+    "compound_after": "dry",
+    "recoveries_in_the_stop": 0,
+    "recoveries_after_the_stop": 0,
+    "closest_to_bay_m": null,
+    "speed_there_mps": null,
+    "finished_in_state": null,
+    "set_at_finish": null,
+    "next_set": [],
+    "fitted": [
+     "service=tyres compound=dry from=dry lap=0 damage=0.00"
+    ]
+   }
+  },
+  "cancel": {
+   "pass": true,
+   "checks": {
+    "no recovery during the stop, at most 6 wall contacts (the lane is 4 to 6 m wide)": true,
+    "REQUESTED, then RACING (cancelled), never the lane": true,
+    "the set is untouched": true,
+    "the pilot passed the mouth on the road: one lap": true
+   },
+   "notes": {
+    "states": [
+     "PIT_REQUESTED",
+     "RACING"
+    ],
+    "set_before_after": [
+     1,
+     1
+    ],
+    "cond_after": 0.984,
+    "compound_after": "dry",
+    "recoveries_in_the_stop": 0,
+    "recoveries_after_the_stop": 0,
+    "closest_to_bay_m": null,
+    "speed_there_mps": null,
+    "finished_in_state": null,
+    "set_at_finish": null,
+    "next_set": [],
+    "fitted": []
+   }
+  },
+  "pick": {
+   "pass": true,
+   "checks": {
+    "no recovery during the stop, at most 6 wall contacts (the lane is 4 to 6 m wide)": true,
+    "every state of the stop visited once, in order": true,
+    "the set was renewed exactly once": true,
+    "fresh rubber (condition above 0.9 shortly after the service)": true,
+    "the stop ended in RACING": true,
+    "one lap, the lane gates credited once in order": true,
+    "one request only (the later presses did not start a second stop)": true,
+    "one press in the lane = one NEXT SET change (not a second request)": true,
+    "the lane press came inside the lane states": true,
+    "the press during the service changed nothing": true,
+    "the fitted compound is the last pick": true
+   },
+   "notes": {
+    "states": [
+     "PIT_REQUESTED",
+     "PIT_ENTRY",
+     "PIT_SPEED_LIMITED",
+     "PIT_APPROACH",
+     "PIT_STOPPED",
+     "PIT_SERVICING",
+     "PIT_RELEASE",
+     "PIT_EXIT",
+     "PIT_MERGE",
+     "RACING"
+    ],
+    "set_before_after": [
+     1,
+     2
+    ],
+    "cond_after": 0.979,
+    "compound_after": "dry",
+    "recoveries_in_the_stop": 0,
+    "recoveries_after_the_stop": 0,
+    "closest_to_bay_m": null,
+    "speed_there_mps": null,
+    "finished_in_state": null,
+    "set_at_finish": null,
+    "next_set": [
+     "next_set=dry driver=1"
+    ],
+    "fitted": [
+     "service=tyres compound=dry from=wet lap=0 damage=0.00"
+    ]
+   }
+  },
+  "drift": {
+   "pass": true,
+   "checks": {
+    "no recovery during the stop, at most 6 wall contacts (the lane is 4 to 6 m wide)": true,
+    "every state of the stop visited once, in order": true,
+    "the set was renewed exactly once": true,
+    "fresh rubber (condition above 0.9 shortly after the service)": true,
+    "the stop ended in RACING": true,
+    "one lap, the lane gates credited once in order": true,
+    "one request only (the later presses did not start a second stop)": true,
+    "the request press came while the kart drifted": true
+   },
+   "notes": {
+    "states": [
+     "PIT_REQUESTED",
+     "PIT_ENTRY",
+     "PIT_SPEED_LIMITED",
+     "PIT_APPROACH",
+     "PIT_STOPPED",
+     "PIT_SERVICING",
+     "PIT_RELEASE",
+     "PIT_EXIT",
+     "PIT_MERGE",
+     "RACING"
+    ],
+    "set_before_after": [
+     1,
+     2
+    ],
+    "cond_after": 0.99,
+    "compound_after": "dry",
+    "recoveries_in_the_stop": 0,
+    "recoveries_after_the_stop": 0,
+    "closest_to_bay_m": null,
+    "speed_there_mps": null,
+    "finished_in_state": null,
+    "set_at_finish": null,
+    "next_set": [],
+    "fitted": [
+     "service=tyres compound=dry from=dry lap=0 damage=0.00"
+    ]
+   }
+  },
+  "double": {
+   "pass": true,
+   "checks": {
+    "no recovery during the stop, at most 6 wall contacts (the lane is 4 to 6 m wide)": true,
+    "a double tap before the lane is request + cancel": true,
+    "the third press requests again and the stop completes": true,
+    "no recovery during the stop, at most 6 wall contacts": true
+   },
+   "notes": {
+    "states": [
+     "PIT_REQUESTED",
+     "RACING",
+     "PIT_REQUESTED",
+     "PIT_ENTRY",
+     "PIT_SPEED_LIMITED",
+     "PIT_APPROACH",
+     "PIT_STOPPED",
+     "PIT_SERVICING",
+     "PIT_RELEASE",
+     "PIT_EXIT",
+     "PIT_MERGE",
+     "RACING"
+    ],
+    "set_before_after": [
+     1,
+     2
+    ],
+    "cond_after": 0.99,
+    "compound_after": "dry",
+    "recoveries_in_the_stop": 0,
+    "recoveries_after_the_stop": 0,
+    "closest_to_bay_m": null,
+    "speed_there_mps": null,
+    "finished_in_state": null,
+    "set_at_finish": null,
+    "next_set": [],
+    "fitted": [
+     "service=tyres compound=dry from=dry lap=0 damage=0.00"
+    ]
+   }
+  },
+  "finish": {
+   "pass": true,
+   "checks": {
+    "no recovery during the stop, at most 6 wall contacts (the lane is 4 to 6 m wide)": true,
+    "the race ended (finished flag seen)": true,
+    "the stop was complete before the finish (set renewed)": true,
+    "no engine error after the finish": true
+   },
+   "notes": {
+    "states": [
+     "PIT_REQUESTED",
+     "PIT_ENTRY",
+     "PIT_SPEED_LIMITED",
+     "PIT_APPROACH",
+     "PIT_STOPPED",
+     "PIT_SERVICING",
+     "PIT_RELEASE",
+     "PIT_EXIT"
+    ],
+    "set_before_after": [
+     1,
+     2
+    ],
+    "cond_after": 0.998,
+    "compound_after": "dry",
+    "recoveries_in_the_stop": 0,
+    "recoveries_after_the_stop": 0,
+    "closest_to_bay_m": null,
+    "speed_there_mps": null,
+    "finished_in_state": "PIT_EXIT",
+    "set_at_finish": 2,
+    "next_set": [],
+    "fitted": [
+     "service=tyres compound=dry from=dry lap=0 damage=0.00"
+    ]
+   }
+  },
+  "actions": {
+   "pass": true,
+   "checks": {
+    "AMPLIFY (A) switched the boost on: remix time above 0 and groove spent": true,
+    "RECOVER (Y) respawned exactly once": true,
+    "PIT (X) on the road requested a stop": true
+   },
+   "notes": {
+    "states": [
+     "PIT_REQUESTED",
+     "PIT_ENTRY"
+    ],
+    "set_before_after": [
+     1,
+     1
+    ],
+    "cond_after": 0.982,
+    "compound_after": "dry",
+    "recoveries_in_the_stop": 1,
+    "recoveries_after_the_stop": 0,
+    "closest_to_bay_m": null,
+    "speed_there_mps": null,
+    "finished_in_state": null,
+    "set_at_finish": null,
+    "next_set": [],
+    "fitted": []
+   }
+  },
+  "nobrake": {
+   "pass": true,
+   "checks": {
+    "no recovery during the stop, at most 6 wall contacts (the lane is 4 to 6 m wide)": true,
+    "with the throttle held the kart is released from PIT_APPROACH without a stop or a service (the documented behaviour)": true,
+    "no set was fitted": true
+   },
+   "notes": {
+    "states": [
+     "PIT_REQUESTED",
+     "PIT_ENTRY",
+     "PIT_SPEED_LIMITED",
+     "PIT_APPROACH",
+     "PIT_RELEASE",
+     "PIT_EXIT",
+     "PIT_MERGE",
+     "RACING"
+    ],
+    "set_before_after": [
+     1,
+     1
+    ],
+    "cond_after": 0.984,
+    "compound_after": "dry",
+    "recoveries_in_the_stop": 0,
+    "recoveries_after_the_stop": 0,
+    "closest_to_bay_m": 1.19,
+    "speed_there_mps": 2.38,
+    "finished_in_state": null,
+    "set_at_finish": null,
+    "next_set": [],
+    "fitted": []
+   }
+  }
+ },
+ "razorline_riot": {
+  "stop": {
+   "pass": true,
+   "checks": {
+    "no recovery during the stop, at most 6 wall contacts (the lane is 4 to 6 m wide)": true,
+    "every state of the stop visited once, in order": true,
+    "the set was renewed exactly once": true,
+    "fresh rubber (condition above 0.9 shortly after the service)": true,
+    "the stop ended in RACING": true,
+    "one lap, the lane gates credited once in order": true,
+    "one request only (the later presses did not start a second stop)": true
+   },
+   "notes": {
+    "states": [
+     "PIT_REQUESTED",
+     "PIT_ENTRY",
+     "PIT_SPEED_LIMITED",
+     "PIT_APPROACH",
+     "PIT_STOPPED",
+     "PIT_SERVICING",
+     "PIT_RELEASE",
+     "PIT_EXIT",
+     "PIT_MERGE",
+     "RACING"
+    ],
+    "set_before_after": [
+     1,
+     2
+    ],
+    "cond_after": 0.991,
+    "compound_after": "dry",
+    "recoveries_in_the_stop": 0,
+    "recoveries_after_the_stop": 0,
+    "closest_to_bay_m": null,
+    "speed_there_mps": null,
+    "finished_in_state": null,
+    "set_at_finish": null,
+    "next_set": [],
+    "fitted": [
+     "service=tyres compound=dry from=dry lap=0 damage=0.00"
+    ]
+   }
+  },
+  "cancel": {
+   "pass": true,
+   "checks": {
+    "no recovery during the stop, at most 6 wall contacts (the lane is 4 to 6 m wide)": true,
+    "REQUESTED, then RACING (cancelled), never the lane": true,
+    "the set is untouched": true,
+    "the pilot passed the mouth on the road: one lap": true
+   },
+   "notes": {
+    "states": [
+     "PIT_REQUESTED",
+     "RACING"
+    ],
+    "set_before_after": [
+     1,
+     1
+    ],
+    "cond_after": 0.983,
+    "compound_after": "dry",
+    "recoveries_in_the_stop": 0,
+    "recoveries_after_the_stop": 0,
+    "closest_to_bay_m": null,
+    "speed_there_mps": null,
+    "finished_in_state": null,
+    "set_at_finish": null,
+    "next_set": [],
+    "fitted": []
+   }
+  },
+  "pick": {
+   "pass": true,
+   "checks": {
+    "no recovery during the stop, at most 6 wall contacts (the lane is 4 to 6 m wide)": true,
+    "every state of the stop visited once, in order": true,
+    "the set was renewed exactly once": true,
+    "fresh rubber (condition above 0.9 shortly after the service)": true,
+    "the stop ended in RACING": true,
+    "one lap, the lane gates credited once in order": true,
+    "one request only (the later presses did not start a second stop)": true,
+    "one press in the lane = one NEXT SET change (not a second request)": true,
+    "the lane press came inside the lane states": true,
+    "the press during the service changed nothing": true,
+    "the fitted compound is the last pick": true
+   },
+   "notes": {
+    "states": [
+     "PIT_REQUESTED",
+     "PIT_ENTRY",
+     "PIT_SPEED_LIMITED",
+     "PIT_APPROACH",
+     "PIT_STOPPED",
+     "PIT_SERVICING",
+     "PIT_RELEASE",
+     "PIT_EXIT",
+     "PIT_MERGE",
+     "RACING"
+    ],
+    "set_before_after": [
+     1,
+     2
+    ],
+    "cond_after": 0.982,
+    "compound_after": "dry",
+    "recoveries_in_the_stop": 0,
+    "recoveries_after_the_stop": 0,
+    "closest_to_bay_m": null,
+    "speed_there_mps": null,
+    "finished_in_state": null,
+    "set_at_finish": null,
+    "next_set": [
+     "next_set=dry driver=1"
+    ],
+    "fitted": [
+     "service=tyres compound=dry from=wet lap=0 damage=0.00"
+    ]
+   }
+  },
+  "drift": {
+   "pass": true,
+   "checks": {
+    "no recovery during the stop, at most 6 wall contacts (the lane is 4 to 6 m wide)": true,
+    "every state of the stop visited once, in order": true,
+    "the set was renewed exactly once": true,
+    "fresh rubber (condition above 0.9 shortly after the service)": true,
+    "the stop ended in RACING": true,
+    "one lap, the lane gates credited once in order": true,
+    "one request only (the later presses did not start a second stop)": true,
+    "the request press came while the kart drifted": true
+   },
+   "notes": {
+    "states": [
+     "PIT_REQUESTED",
+     "PIT_ENTRY",
+     "PIT_SPEED_LIMITED",
+     "PIT_APPROACH",
+     "PIT_STOPPED",
+     "PIT_SERVICING",
+     "PIT_RELEASE",
+     "PIT_EXIT",
+     "PIT_MERGE",
+     "RACING"
+    ],
+    "set_before_after": [
+     1,
+     2
+    ],
+    "cond_after": 0.991,
+    "compound_after": "dry",
+    "recoveries_in_the_stop": 0,
+    "recoveries_after_the_stop": 0,
+    "closest_to_bay_m": null,
+    "speed_there_mps": null,
+    "finished_in_state": null,
+    "set_at_finish": null,
+    "next_set": [],
+    "fitted": [
+     "service=tyres compound=dry from=dry lap=0 damage=0.00"
+    ]
+   }
+  },
+  "double": {
+   "pass": true,
+   "checks": {
+    "no recovery during the stop, at most 6 wall contacts (the lane is 4 to 6 m wide)": true,
+    "a double tap before the lane is request + cancel": true,
+    "the third press requests again and the stop completes": true,
+    "no recovery during the stop, at most 6 wall contacts": true
+   },
+   "notes": {
+    "states": [
+     "PIT_REQUESTED",
+     "RACING",
+     "PIT_REQUESTED",
+     "PIT_ENTRY",
+     "PIT_SPEED_LIMITED",
+     "PIT_APPROACH",
+     "PIT_STOPPED",
+     "PIT_SERVICING",
+     "PIT_RELEASE",
+     "PIT_EXIT",
+     "PIT_MERGE",
+     "RACING"
+    ],
+    "set_before_after": [
+     1,
+     2
+    ],
+    "cond_after": 0.991,
+    "compound_after": "dry",
+    "recoveries_in_the_stop": 0,
+    "recoveries_after_the_stop": 0,
+    "closest_to_bay_m": null,
+    "speed_there_mps": null,
+    "finished_in_state": null,
+    "set_at_finish": null,
+    "next_set": [],
+    "fitted": [
+     "service=tyres compound=dry from=dry lap=0 damage=0.00"
+    ]
+   }
+  },
+  "finish": {
+   "pass": true,
+   "checks": {
+    "no recovery during the stop, at most 6 wall contacts (the lane is 4 to 6 m wide)": true,
+    "the race ended (finished flag seen)": true,
+    "the stop was complete before the finish (set renewed)": true,
+    "no engine error after the finish": true
+   },
+   "notes": {
+    "states": [
+     "PIT_REQUESTED",
+     "PIT_ENTRY",
+     "PIT_SPEED_LIMITED",
+     "PIT_APPROACH",
+     "PIT_STOPPED",
+     "PIT_SERVICING",
+     "PIT_RELEASE",
+     "PIT_EXIT"
+    ],
+    "set_before_after": [
+     1,
+     2
+    ],
+    "cond_after": 0.999,
+    "compound_after": "dry",
+    "recoveries_in_the_stop": 0,
+    "recoveries_after_the_stop": 0,
+    "closest_to_bay_m": null,
+    "speed_there_mps": null,
+    "finished_in_state": "PIT_EXIT",
+    "set_at_finish": 2,
+    "next_set": [],
+    "fitted": [
+     "service=tyres compound=dry from=dry lap=0 damage=0.00"
+    ]
+   }
+  },
+  "actions": {
+   "pass": true,
+   "checks": {
+    "AMPLIFY (A) switched the boost on: remix time above 0 and groove spent": true,
+    "RECOVER (Y) respawned exactly once": true,
+    "PIT (X) on the road requested a stop": true
+   },
+   "notes": {
+    "states": [
+     "PIT_REQUESTED"
+    ],
+    "set_before_after": [
+     1,
+     1
+    ],
+    "cond_after": 0.98,
+    "compound_after": "dry",
+    "recoveries_in_the_stop": 1,
+    "recoveries_after_the_stop": 0,
+    "closest_to_bay_m": null,
+    "speed_there_mps": null,
+    "finished_in_state": null,
+    "set_at_finish": null,
+    "next_set": [],
+    "fitted": []
+   }
+  },
+  "nobrake": {
+   "pass": true,
+   "checks": {
+    "no recovery during the stop, at most 6 wall contacts (the lane is 4 to 6 m wide)": true,
+    "with the throttle held the kart is released from PIT_APPROACH without a stop or a service (the documented behaviour)": true,
+    "no set was fitted": true
+   },
+   "notes": {
+    "states": [
+     "PIT_REQUESTED",
+     "PIT_ENTRY",
+     "PIT_SPEED_LIMITED",
+     "PIT_APPROACH",
+     "PIT_RELEASE",
+     "PIT_EXIT",
+     "PIT_MERGE",
+     "RACING"
+    ],
+    "set_before_after": [
+     1,
+     1
+    ],
+    "cond_after": 0.981,
+    "compound_after": "dry",
+    "recoveries_in_the_stop": 0,
+    "recoveries_after_the_stop": 0,
+    "closest_to_bay_m": 1.18,
+    "speed_there_mps": 2.37,
+    "finished_in_state": null,
+    "set_at_finish": null,
+    "next_set": [],
+    "fitted": []
+   }
+  }
+ },
+ "cathedral_of_ash": {
+  "stop": {
+   "pass": true,
+   "checks": {
+    "no recovery during the stop, at most 6 wall contacts (the lane is 4 to 6 m wide)": true,
+    "every state of the stop visited once, in order": true,
+    "the set was renewed exactly once": true,
+    "fresh rubber (condition above 0.9 shortly after the service)": true,
+    "the stop ended in RACING": true,
+    "one lap, the lane gates credited once in order": true,
+    "one request only (the later presses did not start a second stop)": true
+   },
+   "notes": {
+    "states": [
+     "PIT_REQUESTED",
+     "PIT_ENTRY",
+     "PIT_SPEED_LIMITED",
+     "PIT_APPROACH",
+     "PIT_STOPPED",
+     "PIT_SERVICING",
+     "PIT_RELEASE",
+     "PIT_EXIT",
+     "PIT_MERGE",
+     "RACING"
+    ],
+    "set_before_after": [
+     1,
+     2
+    ],
+    "cond_after": 0.989,
+    "compound_after": "dry",
+    "recoveries_in_the_stop": 0,
+    "recoveries_after_the_stop": 0,
+    "closest_to_bay_m": null,
+    "speed_there_mps": null,
+    "finished_in_state": null,
+    "set_at_finish": null,
+    "next_set": [],
+    "fitted": [
+     "service=tyres compound=dry from=dry lap=0 damage=0.00"
+    ]
+   }
+  },
+  "cancel": {
+   "pass": true,
+   "checks": {
+    "no recovery during the stop, at most 6 wall contacts (the lane is 4 to 6 m wide)": true,
+    "REQUESTED, then RACING (cancelled), never the lane": true,
+    "the set is untouched": true,
+    "the pilot passed the mouth on the road: one lap": true
+   },
+   "notes": {
+    "states": [
+     "PIT_REQUESTED",
+     "RACING"
+    ],
+    "set_before_after": [
+     1,
+     1
+    ],
+    "cond_after": 0.978,
+    "compound_after": "dry",
+    "recoveries_in_the_stop": 0,
+    "recoveries_after_the_stop": 0,
+    "closest_to_bay_m": null,
+    "speed_there_mps": null,
+    "finished_in_state": null,
+    "set_at_finish": null,
+    "next_set": [],
+    "fitted": []
+   }
+  },
+  "pick": {
+   "pass": true,
+   "checks": {
+    "no recovery during the stop, at most 6 wall contacts (the lane is 4 to 6 m wide)": true,
+    "every state of the stop visited once, in order": true,
+    "the set was renewed exactly once": true,
+    "fresh rubber (condition above 0.9 shortly after the service)": true,
+    "the stop ended in RACING": true,
+    "one lap, the lane gates credited once in order": true,
+    "one request only (the later presses did not start a second stop)": true,
+    "one press in the lane = one NEXT SET change (not a second request)": true,
+    "the lane press came inside the lane states": true,
+    "the press during the service changed nothing": true,
+    "the fitted compound is the last pick": true
+   },
+   "notes": {
+    "states": [
+     "PIT_REQUESTED",
+     "PIT_ENTRY",
+     "PIT_SPEED_LIMITED",
+     "PIT_APPROACH",
+     "PIT_STOPPED",
+     "PIT_SERVICING",
+     "PIT_RELEASE",
+     "PIT_EXIT",
+     "PIT_MERGE",
+     "RACING"
+    ],
+    "set_before_after": [
+     1,
+     2
+    ],
+    "cond_after": 0.985,
+    "compound_after": "wet",
+    "recoveries_in_the_stop": 0,
+    "recoveries_after_the_stop": 0,
+    "closest_to_bay_m": null,
+    "speed_there_mps": null,
+    "finished_in_state": null,
+    "set_at_finish": null,
+    "next_set": [
+     "next_set=wet driver=1"
+    ],
+    "fitted": [
+     "service=tyres compound=wet from=dry lap=0 damage=0.00"
+    ]
+   }
+  },
+  "drift": {
+   "pass": true,
+   "checks": {
+    "no recovery during the stop, at most 6 wall contacts (the lane is 4 to 6 m wide)": true,
+    "every state of the stop visited once, in order": true,
+    "the set was renewed exactly once": true,
+    "fresh rubber (condition above 0.9 shortly after the service)": true,
+    "the stop ended in RACING": true,
+    "one lap, the lane gates credited once in order": true,
+    "one request only (the later presses did not start a second stop)": true,
+    "the request press came while the kart drifted": true
+   },
+   "notes": {
+    "states": [
+     "PIT_REQUESTED",
+     "PIT_ENTRY",
+     "PIT_SPEED_LIMITED",
+     "PIT_APPROACH",
+     "PIT_STOPPED",
+     "PIT_SERVICING",
+     "PIT_RELEASE",
+     "PIT_EXIT",
+     "PIT_MERGE",
+     "RACING"
+    ],
+    "set_before_after": [
+     1,
+     2
+    ],
+    "cond_after": 0.989,
+    "compound_after": "dry",
+    "recoveries_in_the_stop": 0,
+    "recoveries_after_the_stop": 0,
+    "closest_to_bay_m": null,
+    "speed_there_mps": null,
+    "finished_in_state": null,
+    "set_at_finish": null,
+    "next_set": [],
+    "fitted": [
+     "service=tyres compound=dry from=dry lap=0 damage=0.00"
+    ]
+   }
+  },
+  "double": {
+   "pass": true,
+   "checks": {
+    "no recovery during the stop, at most 6 wall contacts (the lane is 4 to 6 m wide)": true,
+    "a double tap before the lane is request + cancel": true,
+    "the third press requests again and the stop completes": true,
+    "no recovery during the stop, at most 6 wall contacts": true
+   },
+   "notes": {
+    "states": [
+     "PIT_REQUESTED",
+     "RACING",
+     "PIT_REQUESTED",
+     "PIT_ENTRY",
+     "PIT_SPEED_LIMITED",
+     "PIT_APPROACH",
+     "PIT_STOPPED",
+     "PIT_SERVICING",
+     "PIT_RELEASE",
+     "PIT_EXIT",
+     "PIT_MERGE",
+     "RACING"
+    ],
+    "set_before_after": [
+     1,
+     2
+    ],
+    "cond_after": 0.989,
+    "compound_after": "dry",
+    "recoveries_in_the_stop": 0,
+    "recoveries_after_the_stop": 0,
+    "closest_to_bay_m": null,
+    "speed_there_mps": null,
+    "finished_in_state": null,
+    "set_at_finish": null,
+    "next_set": [],
+    "fitted": [
+     "service=tyres compound=dry from=dry lap=0 damage=0.00"
+    ]
+   }
+  },
+  "finish": {
+   "pass": true,
+   "checks": {
+    "no recovery during the stop, at most 6 wall contacts (the lane is 4 to 6 m wide)": true,
+    "the race ended (finished flag seen)": true,
+    "the stop was complete before the finish (set renewed)": true,
+    "no engine error after the finish": true
+   },
+   "notes": {
+    "states": [
+     "PIT_REQUESTED",
+     "PIT_ENTRY",
+     "PIT_SPEED_LIMITED",
+     "PIT_APPROACH",
+     "PIT_STOPPED",
+     "PIT_SERVICING",
+     "PIT_RELEASE",
+     "PIT_EXIT"
+    ],
+    "set_before_after": [
+     1,
+     2
+    ],
+    "cond_after": 0.999,
+    "compound_after": "dry",
+    "recoveries_in_the_stop": 0,
+    "recoveries_after_the_stop": 0,
+    "closest_to_bay_m": null,
+    "speed_there_mps": null,
+    "finished_in_state": "PIT_EXIT",
+    "set_at_finish": 2,
+    "next_set": [],
+    "fitted": [
+     "service=tyres compound=dry from=dry lap=0 damage=0.00"
+    ]
+   }
+  },
+  "actions": {
+   "pass": true,
+   "checks": {
+    "AMPLIFY (A) switched the boost on: remix time above 0 and groove spent": true,
+    "RECOVER (Y) respawned exactly once": true,
+    "PIT (X) on the road requested a stop": true
+   },
+   "notes": {
+    "states": [
+     "PIT_REQUESTED"
+    ],
+    "set_before_after": [
+     1,
+     1
+    ],
+    "cond_after": 0.976,
+    "compound_after": "dry",
+    "recoveries_in_the_stop": 1,
+    "recoveries_after_the_stop": 0,
+    "closest_to_bay_m": null,
+    "speed_there_mps": null,
+    "finished_in_state": null,
+    "set_at_finish": null,
+    "next_set": [],
+    "fitted": []
+   }
+  },
+  "nobrake": {
+   "pass": true,
+   "checks": {
+    "no recovery during the stop, at most 6 wall contacts (the lane is 4 to 6 m wide)": true,
+    "with the throttle held the kart is released from PIT_APPROACH without a stop or a service (the documented behaviour)": true,
+    "no set was fitted": true
+   },
+   "notes": {
+    "states": [
+     "PIT_REQUESTED",
+     "PIT_ENTRY",
+     "PIT_SPEED_LIMITED",
+     "PIT_APPROACH",
+     "PIT_RELEASE",
+     "PIT_EXIT",
+     "PIT_MERGE",
+     "RACING"
+    ],
+    "set_before_after": [
+     1,
+     1
+    ],
+    "cond_after": 0.977,
+    "compound_after": "dry",
+    "recoveries_in_the_stop": 0,
+    "recoveries_after_the_stop": 0,
+    "closest_to_bay_m": 1.17,
+    "speed_there_mps": 2.33,
+    "finished_in_state": null,
+    "set_at_finish": null,
+    "next_set": [],
+    "fitted": []
+   }
+  }
+ },
+ "machine_reign": {
+  "stop": {
+   "pass": true,
+   "checks": {
+    "no recovery during the stop, at most 6 wall contacts (the lane is 4 to 6 m wide)": true,
+    "every state of the stop visited once, in order": true,
+    "the set was renewed exactly once": true,
+    "fresh rubber (condition above 0.9 shortly after the service)": true,
+    "the stop ended in RACING": true,
+    "one lap, the lane gates credited once in order": true,
+    "one request only (the later presses did not start a second stop)": true
+   },
+   "notes": {
+    "states": [
+     "PIT_REQUESTED",
+     "PIT_ENTRY",
+     "PIT_SPEED_LIMITED",
+     "PIT_APPROACH",
+     "PIT_STOPPED",
+     "PIT_SERVICING",
+     "PIT_RELEASE",
+     "PIT_EXIT",
+     "PIT_MERGE",
+     "RACING"
+    ],
+    "set_before_after": [
+     1,
+     2
+    ],
+    "cond_after": 0.987,
+    "compound_after": "dry",
+    "recoveries_in_the_stop": 0,
+    "recoveries_after_the_stop": 0,
+    "closest_to_bay_m": null,
+    "speed_there_mps": null,
+    "finished_in_state": null,
+    "set_at_finish": null,
+    "next_set": [],
+    "fitted": [
+     "service=tyres compound=dry from=dry lap=0 damage=0.00"
+    ]
+   }
+  },
+  "cancel": {
+   "pass": true,
+   "checks": {
+    "no recovery during the stop, at most 6 wall contacts (the lane is 4 to 6 m wide)": true,
+    "REQUESTED, then RACING (cancelled), never the lane": true,
+    "the set is untouched": true,
+    "the pilot passed the mouth on the road: one lap": true
+   },
+   "notes": {
+    "states": [
+     "PIT_REQUESTED",
+     "RACING"
+    ],
+    "set_before_after": [
+     1,
+     1
+    ],
+    "cond_after": 0.979,
+    "compound_after": "dry",
+    "recoveries_in_the_stop": 0,
+    "recoveries_after_the_stop": 0,
+    "closest_to_bay_m": null,
+    "speed_there_mps": null,
+    "finished_in_state": null,
+    "set_at_finish": null,
+    "next_set": [],
+    "fitted": []
+   }
+  },
+  "pick": {
+   "pass": true,
+   "checks": {
+    "no recovery during the stop, at most 6 wall contacts (the lane is 4 to 6 m wide)": true,
+    "every state of the stop visited once, in order": true,
+    "the set was renewed exactly once": true,
+    "fresh rubber (condition above 0.9 shortly after the service)": true,
+    "the stop ended in RACING": true,
+    "one lap, the lane gates credited once in order": true,
+    "one request only (the later presses did not start a second stop)": true,
+    "one press in the lane = one NEXT SET change (not a second request)": true,
+    "the lane press came inside the lane states": true,
+    "the press during the service changed nothing": true,
+    "the fitted compound is the last pick": true
+   },
+   "notes": {
+    "states": [
+     "PIT_REQUESTED",
+     "PIT_ENTRY",
+     "PIT_SPEED_LIMITED",
+     "PIT_APPROACH",
+     "PIT_STOPPED",
+     "PIT_SERVICING",
+     "PIT_RELEASE",
+     "PIT_EXIT",
+     "PIT_MERGE",
+     "RACING"
+    ],
+    "set_before_after": [
+     1,
+     2
+    ],
+    "cond_after": 0.972,
+    "compound_after": "dry",
+    "recoveries_in_the_stop": 0,
+    "recoveries_after_the_stop": 0,
+    "closest_to_bay_m": null,
+    "speed_there_mps": null,
+    "finished_in_state": null,
+    "set_at_finish": null,
+    "next_set": [
+     "next_set=dry driver=1"
+    ],
+    "fitted": [
+     "service=tyres compound=dry from=wet lap=0 damage=0.00"
+    ]
+   }
+  },
+  "drift": {
+   "pass": true,
+   "checks": {
+    "no recovery during the stop, at most 6 wall contacts (the lane is 4 to 6 m wide)": true,
+    "every state of the stop visited once, in order": true,
+    "the set was renewed exactly once": true,
+    "fresh rubber (condition above 0.9 shortly after the service)": true,
+    "the stop ended in RACING": true,
+    "one lap, the lane gates credited once in order": true,
+    "one request only (the later presses did not start a second stop)": true,
+    "the request press came while the kart drifted": true
+   },
+   "notes": {
+    "states": [
+     "PIT_REQUESTED",
+     "PIT_ENTRY",
+     "PIT_SPEED_LIMITED",
+     "PIT_APPROACH",
+     "PIT_STOPPED",
+     "PIT_SERVICING",
+     "PIT_RELEASE",
+     "PIT_EXIT",
+     "PIT_MERGE",
+     "RACING"
+    ],
+    "set_before_after": [
+     1,
+     2
+    ],
+    "cond_after": 0.987,
+    "compound_after": "dry",
+    "recoveries_in_the_stop": 0,
+    "recoveries_after_the_stop": 0,
+    "closest_to_bay_m": null,
+    "speed_there_mps": null,
+    "finished_in_state": null,
+    "set_at_finish": null,
+    "next_set": [],
+    "fitted": [
+     "service=tyres compound=dry from=dry lap=0 damage=0.00"
+    ]
+   }
+  },
+  "double": {
+   "pass": true,
+   "checks": {
+    "no recovery during the stop, at most 6 wall contacts (the lane is 4 to 6 m wide)": true,
+    "a double tap before the lane is request + cancel": true,
+    "the third press requests again and the stop completes": true,
+    "no recovery during the stop, at most 6 wall contacts": true
+   },
+   "notes": {
+    "states": [
+     "PIT_REQUESTED",
+     "RACING",
+     "PIT_REQUESTED",
+     "PIT_ENTRY",
+     "PIT_SPEED_LIMITED",
+     "PIT_APPROACH",
+     "PIT_STOPPED",
+     "PIT_SERVICING",
+     "PIT_RELEASE",
+     "PIT_EXIT",
+     "PIT_MERGE",
+     "RACING"
+    ],
+    "set_before_after": [
+     1,
+     2
+    ],
+    "cond_after": 0.987,
+    "compound_after": "dry",
+    "recoveries_in_the_stop": 0,
+    "recoveries_after_the_stop": 0,
+    "closest_to_bay_m": null,
+    "speed_there_mps": null,
+    "finished_in_state": null,
+    "set_at_finish": null,
+    "next_set": [],
+    "fitted": [
+     "service=tyres compound=dry from=dry lap=0 damage=0.00"
+    ]
+   }
+  },
+  "finish": {
+   "pass": true,
+   "checks": {
+    "no recovery during the stop, at most 6 wall contacts (the lane is 4 to 6 m wide)": true,
+    "the race ended (finished flag seen)": true,
+    "the stop was complete before the finish (set renewed)": true,
+    "no engine error after the finish": true
+   },
+   "notes": {
+    "states": [
+     "PIT_REQUESTED",
+     "PIT_ENTRY",
+     "PIT_SPEED_LIMITED",
+     "PIT_APPROACH",
+     "PIT_STOPPED",
+     "PIT_SERVICING",
+     "PIT_RELEASE",
+     "PIT_EXIT"
+    ],
+    "set_before_after": [
+     1,
+     2
+    ],
+    "cond_after": 0.999,
+    "compound_after": "dry",
+    "recoveries_in_the_stop": 0,
+    "recoveries_after_the_stop": 0,
+    "closest_to_bay_m": null,
+    "speed_there_mps": null,
+    "finished_in_state": "PIT_EXIT",
+    "set_at_finish": 2,
+    "next_set": [],
+    "fitted": [
+     "service=tyres compound=dry from=dry lap=0 damage=0.00"
+    ]
+   }
+  },
+  "actions": {
+   "pass": true,
+   "checks": {
+    "AMPLIFY (A) switched the boost on: remix time above 0 and groove spent": true,
+    "RECOVER (Y) respawned exactly once": true,
+    "PIT (X) on the road requested a stop": true
+   },
+   "notes": {
+    "states": [
+     "PIT_REQUESTED",
+     "PIT_ENTRY"
+    ],
+    "set_before_after": [
+     1,
+     1
+    ],
+    "cond_after": 0.977,
+    "compound_after": "dry",
+    "recoveries_in_the_stop": 1,
+    "recoveries_after_the_stop": 0,
+    "closest_to_bay_m": null,
+    "speed_there_mps": null,
+    "finished_in_state": null,
+    "set_at_finish": null,
+    "next_set": [],
+    "fitted": []
+   }
+  },
+  "nobrake": {
+   "pass": true,
+   "checks": {
+    "no recovery during the stop, at most 6 wall contacts (the lane is 4 to 6 m wide)": true,
+    "with the throttle held the kart is released from PIT_APPROACH without a stop or a service (the documented behaviour)": true,
+    "no set was fitted": true
+   },
+   "notes": {
+    "states": [
+     "PIT_REQUESTED",
+     "PIT_ENTRY",
+     "PIT_SPEED_LIMITED",
+     "PIT_APPROACH",
+     "PIT_RELEASE",
+     "PIT_EXIT",
+     "PIT_MERGE",
+     "RACING"
+    ],
+    "set_before_after": [
+     1,
+     1
+    ],
+    "cond_after": 0.977,
+    "compound_after": "dry",
+    "recoveries_in_the_stop": 0,
+    "recoveries_after_the_stop": 0,
+    "closest_to_bay_m": 0.88,
+    "speed_there_mps": 1.76,
+    "finished_in_state": null,
+    "set_at_finish": null,
+    "next_set": [],
+    "fitted": []
+   }
+  }
+ },
+ "frostfire_run": {
+  "stop": {
+   "pass": true,
+   "checks": {
+    "no recovery during the stop, at most 6 wall contacts (the lane is 4 to 6 m wide)": true,
+    "every state of the stop visited once, in order": true,
+    "the set was renewed exactly once": true,
+    "fresh rubber (condition above 0.9 shortly after the service)": true,
+    "the stop ended in RACING": true,
+    "one lap, the lane gates credited once in order": true,
+    "one request only (the later presses did not start a second stop)": true
+   },
+   "notes": {
+    "states": [
+     "PIT_REQUESTED",
+     "PIT_ENTRY",
+     "PIT_SPEED_LIMITED",
+     "PIT_APPROACH",
+     "PIT_STOPPED",
+     "PIT_SERVICING",
+     "PIT_RELEASE",
+     "PIT_EXIT",
+     "PIT_MERGE",
+     "RACING"
+    ],
+    "set_before_after": [
+     1,
+     2
+    ],
+    "cond_after": 0.983,
+    "compound_after": "dry",
+    "recoveries_in_the_stop": 0,
+    "recoveries_after_the_stop": 0,
+    "closest_to_bay_m": null,
+    "speed_there_mps": null,
+    "finished_in_state": null,
+    "set_at_finish": null,
+    "next_set": [],
+    "fitted": [
+     "service=tyres compound=dry from=dry lap=0 damage=0.00"
+    ]
+   }
+  },
+  "cancel": {
+   "pass": true,
+   "checks": {
+    "no recovery during the stop, at most 6 wall contacts (the lane is 4 to 6 m wide)": true,
+    "REQUESTED, then RACING (cancelled), never the lane": true,
+    "the set is untouched": true,
+    "the pilot passed the mouth on the road: one lap": true
+   },
+   "notes": {
+    "states": [
+     "PIT_REQUESTED",
+     "RACING"
+    ],
+    "set_before_after": [
+     1,
+     1
+    ],
+    "cond_after": 0.98,
+    "compound_after": "dry",
+    "recoveries_in_the_stop": 0,
+    "recoveries_after_the_stop": 0,
+    "closest_to_bay_m": null,
+    "speed_there_mps": null,
+    "finished_in_state": null,
+    "set_at_finish": null,
+    "next_set": [],
+    "fitted": []
+   }
+  },
+  "pick": {
+   "pass": true,
+   "checks": {
+    "no recovery during the stop, at most 6 wall contacts (the lane is 4 to 6 m wide)": true,
+    "every state of the stop visited once, in order": true,
+    "the set was renewed exactly once": true,
+    "fresh rubber (condition above 0.9 shortly after the service)": true,
+    "the stop ended in RACING": true,
+    "one lap, the lane gates credited once in order": true,
+    "one request only (the later presses did not start a second stop)": true,
+    "one press in the lane = one NEXT SET change (not a second request)": true,
+    "the lane press came inside the lane states": true,
+    "the press during the service changed nothing": true,
+    "the fitted compound is the last pick": true
+   },
+   "notes": {
+    "states": [
+     "PIT_REQUESTED",
+     "PIT_ENTRY",
+     "PIT_SPEED_LIMITED",
+     "PIT_APPROACH",
+     "PIT_STOPPED",
+     "PIT_SERVICING",
+     "PIT_RELEASE",
+     "PIT_EXIT",
+     "PIT_MERGE",
+     "RACING"
+    ],
+    "set_before_after": [
+     1,
+     2
+    ],
+    "cond_after": 0.963,
+    "compound_after": "dry",
+    "recoveries_in_the_stop": 0,
+    "recoveries_after_the_stop": 1,
+    "closest_to_bay_m": null,
+    "speed_there_mps": null,
+    "finished_in_state": null,
+    "set_at_finish": null,
+    "next_set": [
+     "next_set=dry driver=1"
+    ],
+    "fitted": [
+     "service=tyres compound=dry from=dry lap=0 damage=0.00"
+    ]
+   }
+  },
+  "drift": {
+   "pass": true,
+   "checks": {
+    "no recovery during the stop, at most 6 wall contacts (the lane is 4 to 6 m wide)": true,
+    "every state of the stop visited once, in order": true,
+    "the set was renewed exactly once": true,
+    "fresh rubber (condition above 0.9 shortly after the service)": true,
+    "the stop ended in RACING": true,
+    "one lap, the lane gates credited once in order": true,
+    "one request only (the later presses did not start a second stop)": true,
+    "the request press came while the kart drifted": true
+   },
+   "notes": {
+    "states": [
+     "PIT_REQUESTED",
+     "PIT_ENTRY",
+     "PIT_SPEED_LIMITED",
+     "PIT_APPROACH",
+     "PIT_STOPPED",
+     "PIT_SERVICING",
+     "PIT_RELEASE",
+     "PIT_EXIT",
+     "PIT_MERGE",
+     "RACING"
+    ],
+    "set_before_after": [
+     1,
+     2
+    ],
+    "cond_after": 0.982,
+    "compound_after": "dry",
+    "recoveries_in_the_stop": 0,
+    "recoveries_after_the_stop": 0,
+    "closest_to_bay_m": null,
+    "speed_there_mps": null,
+    "finished_in_state": null,
+    "set_at_finish": null,
+    "next_set": [],
+    "fitted": [
+     "service=tyres compound=dry from=dry lap=0 damage=0.00"
+    ]
+   }
+  },
+  "double": {
+   "pass": true,
+   "checks": {
+    "no recovery during the stop, at most 6 wall contacts (the lane is 4 to 6 m wide)": true,
+    "a double tap before the lane is request + cancel": true,
+    "the third press requests again and the stop completes": true,
+    "no recovery during the stop, at most 6 wall contacts": true
+   },
+   "notes": {
+    "states": [
+     "PIT_REQUESTED",
+     "RACING",
+     "PIT_REQUESTED",
+     "PIT_ENTRY",
+     "PIT_SPEED_LIMITED",
+     "PIT_APPROACH",
+     "PIT_STOPPED",
+     "PIT_SERVICING",
+     "PIT_RELEASE",
+     "PIT_EXIT",
+     "PIT_MERGE",
+     "RACING"
+    ],
+    "set_before_after": [
+     1,
+     2
+    ],
+    "cond_after": 0.982,
+    "compound_after": "dry",
+    "recoveries_in_the_stop": 0,
+    "recoveries_after_the_stop": 0,
+    "closest_to_bay_m": null,
+    "speed_there_mps": null,
+    "finished_in_state": null,
+    "set_at_finish": null,
+    "next_set": [],
+    "fitted": [
+     "service=tyres compound=dry from=dry lap=0 damage=0.00"
+    ]
+   }
+  },
+  "finish": {
+   "pass": true,
+   "checks": {
+    "no recovery during the stop, at most 6 wall contacts (the lane is 4 to 6 m wide)": true,
+    "the race ended (finished flag seen)": true,
+    "the stop was complete before the finish (set renewed)": true,
+    "no engine error after the finish": true
+   },
+   "notes": {
+    "states": [
+     "PIT_REQUESTED",
+     "PIT_ENTRY",
+     "PIT_SPEED_LIMITED",
+     "PIT_APPROACH",
+     "PIT_STOPPED",
+     "PIT_SERVICING",
+     "PIT_RELEASE",
+     "PIT_EXIT"
+    ],
+    "set_before_after": [
+     1,
+     2
+    ],
+    "cond_after": 0.999,
+    "compound_after": "dry",
+    "recoveries_in_the_stop": 0,
+    "recoveries_after_the_stop": 0,
+    "closest_to_bay_m": null,
+    "speed_there_mps": null,
+    "finished_in_state": "PIT_EXIT",
+    "set_at_finish": 2,
+    "next_set": [],
+    "fitted": [
+     "service=tyres compound=dry from=dry lap=0 damage=0.00"
+    ]
+   }
+  },
+  "actions": {
+   "pass": true,
+   "checks": {
+    "AMPLIFY (A) switched the boost on: remix time above 0 and groove spent": true,
+    "RECOVER (Y) respawned exactly once": true,
+    "PIT (X) on the road requested a stop": true
+   },
+   "notes": {
+    "states": [
+     "PIT_REQUESTED",
+     "PIT_ENTRY"
+    ],
+    "set_before_after": [
+     1,
+     1
+    ],
+    "cond_after": 0.978,
+    "compound_after": "dry",
+    "recoveries_in_the_stop": 1,
+    "recoveries_after_the_stop": 0,
+    "closest_to_bay_m": null,
+    "speed_there_mps": null,
+    "finished_in_state": null,
+    "set_at_finish": null,
+    "next_set": [],
+    "fitted": []
+   }
+  },
+  "nobrake": {
+   "pass": true,
+   "checks": {
+    "no recovery during the stop, at most 6 wall contacts (the lane is 4 to 6 m wide)": true,
+    "with the throttle held the kart is released from PIT_APPROACH without a stop or a service (the documented behaviour)": true,
+    "no set was fitted": true
+   },
+   "notes": {
+    "states": [
+     "PIT_REQUESTED",
+     "PIT_ENTRY",
+     "PIT_SPEED_LIMITED",
+     "PIT_APPROACH",
+     "PIT_RELEASE",
+     "PIT_EXIT",
+     "PIT_MERGE",
+     "RACING"
+    ],
+    "set_before_after": [
+     1,
+     1
+    ],
+    "cond_after": 0.975,
+    "compound_after": "dry",
+    "recoveries_in_the_stop": 0,
+    "recoveries_after_the_stop": 0,
+    "closest_to_bay_m": 0.86,
+    "speed_there_mps": 1.72,
+    "finished_in_state": null,
+    "set_at_finish": null,
+    "next_set": [],
+    "fitted": []
+   }
+  }
+ }
+}

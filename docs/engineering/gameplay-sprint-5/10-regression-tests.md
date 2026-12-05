@@ -349,3 +349,21 @@ python3 tools/validation/run_lua.py tools/validation/rewind_events_probe.lua rac
 python3 tools/validation/rewind_events_report.py docs/engineering/gameplay-sprint-5/baseline/S5-33-rewind-raw.txt.gz
 ```
 
+
+## 18. S5-34: Controller und Barrierefreiheit im Rennen
+
+| Test | Was er festhält |
+|---|---|
+| RC-P1 | `tests/pit_input.lua` (39 Prüfungen, Modul 156 in `./tools/validate`): Standardbelegung LEFT FACE gleich `pad_west`, keine doppelt belegte Taste, ein Druck gleich eine Anforderung, kein Wiederholen beim Halten, andere Tasten fordern nichts an, zwei Pads unabhängig, Pause löscht den Druck, Trennen und Verbinden neutral, Maschinenregel (fordert an, bricht ab, wählt den nächsten Satz, ignoriert in den späten Zuständen) |
+| RC-P2 | `tools/validation/pit_pad_stop_probe.py` (Engine, virtuelles Pad): acht Szenarien je Strecke (`stop`, `cancel`, `pick`, `drift`, `double`, `finish`, `actions`, `nobrake`), fünf Strecken, 40 Läufe, jeder prüft Zustandsfolge, Satz, Zähler und Berührungen; `nobrake` hält das dokumentierte Verhalten fest (kein Service bei durchgehendem Gas) |
+| RC-P3 | dieselbe Probe mit `PAD_SHOT=<ZUSTAND>[+Sekunden]`, `PAD_SIZE=<B>x<H>`, `PAD_HUD=1`: ein Bild des HUD je Lauf (`build/evidence/pit-pad-shots/`), Szenarien `advice_wear`, `advice_rain` ohne Stopp |
+| RC-P4 | `ramp_probe.py` mit `RIFF_EXTRA_CONFIG` (Wetter, Nebel), `RAMP_SIZE`, `RAMP_SHOTS`: ein Bild je Lauf bei Starkregen, Starkschnee und dichtem Nebel |
+| RC-P5 | im Lauf dieses Pakets unverändert PASS: `./tools/defold pit-shots --sizes <B>x<H>`, `pre-race-view-smoke` (`grid-rain-skip`, `grid-snow-skip`, `pad-rain`, `commit-snow`), `menu-gamepad-smoke`, `input-smoke`, `show-input --device gamepad` |
+
+Befehle:
+
+```text
+python3 tools/validation/run_lua.py tests/pit_input.lua
+RIFF_TRACK=<strecke> python3 tools/validation/pit_pad_stop_probe.py build/engines/debug/combined/x86_64-linux/dmengine [szenario ...] --timeout 300     # unter xvfb-run -a, einzeln, nie parallel zu anderen Engine-Läufen
+PAD_SIZE=1280x720 PAD_SHOT=PIT_APPROACH+1.0 PAD_HUD=1 xvfb-run -a -s "-screen 0 1280x720x24" python3 tools/validation/pit_pad_stop_probe.py <engine> stop --timeout 300
+```

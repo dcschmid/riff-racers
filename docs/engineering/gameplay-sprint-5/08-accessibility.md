@@ -106,3 +106,88 @@ Wie §2 bis §5: 29 echte Bilder des Spiels (Defold 1.14.1 Debug, Xvfb mit CPU-R
 
 Beobachtung HUD: bei 1280 × 800 liegt die Beschriftung `KM/H` am unteren Bildrand (alle Strecken gleich, kein Streckenbefund). Grenzen (NOT TESTED): keine Schneebilder, keine Bilder ohne Assist, kein zweiter Fahrer, Größenbeurteilung aus CPU-Rasterizer-Bildern, nicht am Monitor.
 
+
+## 7. S5-34: Controller und Barrierefreiheit im Rennen (1280 × 720 und 1280 × 800)
+
+Stand: 2026-12-05. Geprüft mit dem **virtuellen** Xbox-Pad (uinput, `tools/validation/virtual_gamepad.py`) im echten Linux-Treiberweg und im echten Rennen (Defold 1.14.1 Debug, Xvfb mit CPU-Rasterizer). **Kein physisches Gamepad, kein Monitor, keine Farbfehlsichtigkeits-Simulation, kein Screenreader** (NOT TESTED). Das Paket ändert **keinen Spielcode**: neu sind eine Prüfschaltung im Test-Fixture (`game/main/pit_probe.lua`, nur mit `racing.pit_probe`), die Fahrer-Probe `tools/validation/pit_pad_stop_probe.py` und das Gate `tests/pit_input.lua` (39 Prüfungen, Modul 156).
+
+### 7.1 Aktionen im Rennen mit dem Controller
+
+Belegung (Standard, `game/core/preferences/bindings.lua` und `game/main/controls.input_binding`): RT Gas, LT Bremse/Rückwärts, linker Stick Lenken, RB oder RIGHT FACE Drift, LB oder BOTTOM FACE Remix (AMPLIFY), TOP FACE Recover, **LEFT FACE Boxenstopp**, Start Pause. Keine Taste ist doppelt belegt (`tests/pit_input.lua` §1).
+
+| Aktion | Wie geprüft | Ergebnis |
+|---|---|---|
+| Gas, Bremse, Lenken | alle Probe-Läufe fahren nur über das Pad (Stick und Trigger als Achsen), fünf Strecken, Gasse und Straße | PASS (kein Eingriff der Tastatur) |
+| Drift (RB) | Szenario `drift`: Drift ab 0,3 s, Stopp-Anforderung **im** Drift (`dr=1` im Protokoll) | PASS auf allen fünf Strecken |
+| Remix / AMPLIFY (BOTTOM FACE) | Szenario `actions` (Groove 100): Remix-Zeit über 0, Groove verbraucht | PASS (fünf Strecken) |
+| Recover (TOP FACE) | Szenario `actions`: genau ein Respawn | PASS (fünf Strecken) |
+| Boxenstopp (LEFT FACE) | Szenarien `stop`, `cancel`, `pick`, `drift`, `double`, `finish`, `actions`, `nobrake` | Tabelle 7.2 |
+| Pause im Rennen, Menüs, Ergebnis, Riff Rewind, Settings per Pad | vorhandene Sprint-2-Proben im Lauf dieses Pakets: `menu-gamepad-smoke`, `show-input --device gamepad`, `input-smoke`, `pre-race-view-smoke` (`pad-rain`, `commit-snow`) | PASS |
+
+### 7.2 Eingabe im Boxenstopp: Drift, Anforderung, Gasse, Stopp, Service, Ausfahrt, Rennende
+
+Neu in diesem Paket: **der menschliche Boxenstopp über die echte Eingabe war vorher in keiner Probe gefahren** (`pit-gamepad-probe` fährt nur die Gassengeometrie, S5-26 den Autopiloten). `pit_pad_stop_probe.py` drückt LEFT FACE am virtuellen Pad und folgt dem, was die Maschine vom Menschen verlangt (Gasse, Servicepfad zur gebuchten Box, Halt unter 0,8 m/s innerhalb 1,2 m).
+
+| Szenario | Was gedrückt wird | Erwartung | Ergebnis (5 Strecken) |
+|---|---|---|---|
+| `stop` | ein Druck vor der Gasse | REQUESTED, ENTRY, SPEED_LIMITED, APPROACH, STOPPED, SERVICING, RELEASE, EXIT, MERGE, RACING je einmal; Satz genau einmal erneuert; Gummi über 0,9 | PASS |
+| `cancel` | Druck, zweiter Druck vor der Gasse | REQUESTED, dann RACING; Satz unberührt; Fahrt vorbei an der Einfahrt | PASS |
+| `pick` | Druck, Druck in der Gasse, Druck im Service | ein Druck in der Gasse = ein NEXT-SET-Wechsel (keine zweite Anforderung); Druck im Service ändert nichts; aufgezogen wird die letzte Wahl | PASS |
+| `drift` | Anforderung während des Drifts | wie `stop` | PASS |
+| `double` | zwei schnelle Drücke, später ein dritter | zwei Drücke = Anforderung und Abbruch, dritter fordert erneut, Stopp läuft vollständig | PASS |
+| `finish` | ein Stopp in einem Einrunden-Rennen | Stopp vor dem Ziel fertig, Zieleinlauf in RACING, Satz erneuert | PASS |
+| `actions` | Remix, Recover, Stopp auf der Straße | siehe 7.1 | PASS |
+| `nobrake` | Stopp mit durchgehendem Gas (Charakterisierung, **keine** Fehlerprüfung) | kein Halt, kein Service: die Probe belegt das dokumentierte Verhalten | PASS (siehe Befund unten) |
+
+Ergebnis je Strecke: siehe `packages/S5-34.md`. Zählung: Iron Chorus 8/8, Razorline Riot 8/8, Cathedral Circuit 8/8, Thunderforge 8/8 (nach Probe-Korrektur, siehe Paketdatei), Frostfire Run 8/8.
+
+**Befund 1 (O-139, kein Spielfehler, Sprint 2 / Sprint 8):** wer in der Zufahrt zur Box durchgehend Gas hält, fährt mit 1,7 bis 2,4 m/s in 0,9 bis 1,2 m an der Box vorbei und bekommt **keinen Service**: der Halt verlangt unter 0,8 m/s innerhalb 1,2 m (`pitstop.json` `stop_speed`, `stop_radius`), der Zustand geht nach `PIT_RELEASE` (kein Satz, keine Meldung). Die Gasse deckelt das Tempo auf `min(Grenze, 2 × Abstand)`, bremst aber nicht auf null. Das HUD zeigt in der Zufahrt `T/LEFT FACE: CHANGE SET`, `BOX 01 / <FAHRER>` und `NEXT SET <SORTE>`, **keine Anweisung zu bremsen oder anzuhalten**. Der Stopp ist freiwillig, der Fehlschlag folgenlos außer dem verlorenen Zeitaufwand; für einen Spieler ohne Vorwissen ist er ohne Hinweis nicht zu erkennen. Dazu `approach_timeout` 25 s: wer auf einer langen Gasse mit 6 m/s fährt, verliert den Service ebenfalls (Razorline, Probe-Lauf mit 6 m/s: RELEASE nach 25 s ohne Halt).
+
+**Kein Zustands- oder Fokusfehler gefunden:** in allen 40 Läufen kein zweiter Stopp durch spätere Drücke, kein Druck in `PIT_STOPPED` bis `PIT_MERGE` mit Wirkung (`tests/pit_input.lua` §7 und `pick`/`double`), Halten des Knopfs wiederholt nicht (§2), Pause löscht den Eingang, ein beim Fortsetzen noch gehaltener Knopf löst nichts aus (§5), ein getrenntes und wieder verbundenes Pad startet neutral (§6).
+
+### 7.3 Reifen-, Wetter- und Dringlichkeitshinweise ohne Ton und ohne Farbe
+
+Bilder der Engine (Pad-Fahrt, `racing.hud_input=gamepad`, damit das HUD das Wort des Controllers zeigt, siehe Hinweis unten): `build/evidence/s5-34/pit-pad-shots-gp/` (16 Bilder, je acht bei 1280 × 720 und 1280 × 800).
+
+| Hinweis | Worte im Bild | Zusätzliches Signal ohne Farbe | Ton nötig? |
+|---|---|---|---|
+| Gummi bei 25 % auf trockener Straße | Zeile `OPTIONAL`, Meldung `PIT RECOMMENDED`, `EST. REJOIN P5`, Taste `LEFT FACE: PIT` | Anzeige `25%` und ein Balken mit 1 von 6 gefüllten Segmenten | nein |
+| Trockene Reifen im Starkregen | `OPTIONAL`, `RAIN TYRES RECOMMENDED`, Taste; Wetterzeile `HEAVY RAIN` und `WET ROAD`; Tachoetikett `RAIN 100%` | Segmente 6 von 6, Wort statt Farbe, Regen im Bild | nein |
+| Anforderung quittiert | `PIT ENTRY APPROACHING`, `50 M - EST. REJOIN P5`, Kopfzeile `LEFT FACE: CANCEL` | Entfernungszahl, Wortwechsel PIT zu CANCEL | nein (Ton gehört Sprint 4) |
+| Gasse | `BOX 01 / <FAHRER>`, `NEXT SET SPEED`, `LEFT FACE: CHANGE SET` | Boxnummer, Pfeil und Entfernung `100 M` | nein |
+| Service | `BOX 01 / SERVICE 35%`, `FITTING SPEED` | Prozentzahl, sichtbare Crew und Reifenwechsel | nein |
+| Ausfahrt | `SERVICE COMPLETE` | Wort | nein |
+
+Dringlichkeit steht in den Worten (`PIT RECOMMENDED` gegen `TYRES WORN`, Gate `tests/pit_advice.lua`, S5-17), der Zusatz `OPTIONAL` sagt, dass der Stopp freiwillig ist. Farbe (Gelb, Orange, Blau) kommt dazu, trägt aber keine Information allein: eine Graustufen-Betrachtung der Bilder ändert keine Aussage (**keine Simulation gelaufen**, nur die Zusammenstellung der Worte und Zahlen im Bild geprüft, NOT TESTED für Farbfehlsichtigkeit). Das schließt O-70 für das Bild der Meldung in der Engine; die Prüfung ohne Farbe bleibt offen.
+
+**Hinweis zur Taste im Bild:** die Fixture `pit_probe` fügt dem Rennen kein Pad hinzu; ohne den Schalter `racing.hud_input=gamepad` zeigt das HUD das Tastaturwort (`T`). In einem Rennen mit beigetretenem Pad liest das HUD das Gerät des ersten Fahrers (`game/ui/hud/keys.lua` `device_kind`), das Wort stammt aus den Einstellungen; `tests/hud_tactics.lua` prüft jedes Wort. Der Pfad mit einem **echt beigetretenen** Pad ist über den Schalter, nicht über einen Beitritt, abgedeckt.
+
+### 7.4 Sprungrampen in Partikeln und Dunkelheit (Starkregen, Schnee, dichter Nebel)
+
+Bilder: `build/evidence/s5-34/jump-shots/` (24 Bilder, je eines pro Lauf, Rennkamera, HUD an, mit `RIFF_EXTRA_CONFIG` `racing.weather=on`, `heavy_rain` beziehungsweise `heavy_snow`, `racing.atmosphere=dense_fog` mit `racing.atmosphere_force=1`; Cathedral Circuit erlaubt höchstens `rain`).
+
+| Rampe | Strecke und Wetter | Lesbar bei 1280 × 720 und 1280 × 800? | Anmerkung |
+|---|---|---|---|
+| Speaker Risk | Iron Chorus, Starkregen und Regen + Nebel | ja, beide Größen | breite Rampe mit Pfeilen, zwei Leitlinien in Orange und Blau, Landestreifen gelb/schwarz; im Nebel bleibt die rote Rampenfläche aus 60 m erkennbar |
+| Kicker Risk | Razorline Riot, Starkregen | ja, beide Größen | zwei Rampen (Orange, Blau), Pfeile auf der Fläche, Wort `CHECKPOINT` als Orientierung |
+| Gap Risk | Cathedral Circuit, Regen | ja, beide Größen | Pfeile und gelbe Leitlinien; die Zone liegt in der Dunkelheit, die gelben Linien tragen |
+| Hammer Risk | Thunderforge, Starkregen und Regen + Nebel | ja, beide Größen | die Rampenkante ist im Nebel dunkel, die orangen und blauen Leitlinien und die gelben Landestreifen tragen die Lesbarkeit |
+| Valhalla Risk | Frostfire Run, Starkschnee | ja, beide Größen | Pfeilzeichen auf der Rampe, orange Leitkanten, Banner `VALHALLA DESCENT`; Schneeflocken verdecken die Kartmitte nicht |
+
+Ohne Farbe: jede Rampe trägt Pfeil-/Chevron-Zeichen auf der Fläche, eine **breite und eine schmale** Variante (Form), die Zeile `RAIN + FOG / WET ROAD` und das Etikett am Tacho. Was nicht erkennbar ist: das **Mindesttempo** der Sprünge steht nirgends im Bild (O-106). Die Partikelmenge (Gischt hinter dem Kart) verdeckt die Rampe in keinem der Bilder; Bilder des Sprungs selbst (Luftphase) wurden nicht aufgenommen (NOT TESTED).
+
+### 7.5 Kamera mit reduzierten Effekten
+
+Der Kamerapfad ist derselbe Lua-Code in Engine und Probe. `tools/validation/feedback_probe.lua` (S5-10) in diesem Paket neu gelaufen: **unverändert** (nur die CPU-Zeiten weichen ab): Kamera ohne Schütteln und ohne Zufall (FB-03), Sichtfeld über einen Boost mit REDUCED MOTION **2,76°** statt 5,52°, Landefederung mit REDUCED MOTION 0,000 m, `tests/vfx_comfort.lua` 210 Prüfungen PASS, `tests/ui_calm.lua` 544 Prüfungen PASS. **Nicht getestet:** ein Rennbild in der Engine mit eingeschalteter Einstellung (es gibt keinen Entwickler-Schalter, die Einstellung liegt im Profil; die Menü-Proben `calm-smoke` decken Menüs, nicht die Rennkamera).
+
+### 7.6 Verdeckung aus der Fahrerperspektive und Zuständigkeit
+
+| Beobachtung (aus den Bildern) | Größe | Zuständig |
+|---|---|---|
+| Boxenmeldung rechts unten: die Geschwindigkeitszahl steht in beiden Größen unmittelbar unter der letzten Zeile (`EST. REJOIN P5`), bei 1280 × 800 mit dem geringsten Abstand; nichts ist verdeckt | Layout | Sprint 2 (O-139b) |
+| `KM/H` am unteren Rand bei 1280 × 800 abgeschnitten (alle Strecken gleich) | Layout, bereits bekannt (§6) | Sprint 2 |
+| Boxengassen-Meldung in der Service-Ansicht liegt über einem Crew-Mitglied; die Zahl `0` und der Fortschritt bleiben lesbar | Layout | Sprint 2 |
+| Der Hinweis `CHECKPOINT x / y` liegt in der Bildmitte hinter dem Kart und wird in hellen Szenen blass | Layout | Sprint 2 |
+| Keine Anweisung zum Bremsen in der Boxenzufahrt (Befund 1) | Spielinformation | Sprint 8 / Sprint 2 (O-139) |
+| Streckenführung, Rampenlesbarkeit | – | Sprint 6 (nur Beobachtung: kein Befund) |
+| Partikelgischt hinter dem Kart | – | Sprint 3 (nur Beobachtung: verdeckt nichts Wesentliches) |
