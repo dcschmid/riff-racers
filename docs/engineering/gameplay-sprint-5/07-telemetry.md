@@ -808,3 +808,4 @@ Rohdaten `baseline/S5-33-rewind-raw.txt.gz` (50 Rennen, `RW`-Zeilen), Auswertung
 | T-401 | Bilder der Rampen bei Starkregen, Starkschnee, dichtem Nebel | 24 Bilder, fünf Strecken, beide Größen |
 | T-402 | Reduzierte Kamera: Sichtfeld über einen Boost mit REDUCED MOTION, Landefederung | 2,76° (FULL 5,52°), 0,000 m; `feedback_probe` unverändert |
 | T-403 | Gates: `tests/pit_input.lua` 39 Prüfungen, `tests.test_validate_suite` (156 Module) | siehe `packages/S5-34.md` |
+| T-404 | O-139: Hinweis `BRAKE TO STOP` in den letzten 45 m zur Box (HUD-Modell, `bay_distance` im Readout) | `tests/hud_tactics.lua` 167 Prüfungen, `tests/pitstop.lua` 176 Prüfungen PASS; Bilder 1280 × 720 und 1280 × 800 aus der Engine |

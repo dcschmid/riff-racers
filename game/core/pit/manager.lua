@@ -401,7 +401,10 @@ end
 function M.readout(session,kart,id)
     local p=kart.pit
     if not p or p.state=="RACING" then return end
+    -- bay_distance: how far the kart still is from its booked box (read only: the HUD says "BRAKE TO STOP" in the last stretch, S5-34 O-139; nothing in the machine reads it)
+    local bay=p.state=="PIT_APPROACH" and p.bay and p.bay>0 and session.track.pitlane and M.anchors(session.track).bays[p.bay]
     return {state=p.state,service=p.service or 0,bay=p.bay,service_done=p.fitted and true or false,held=p.held and true or false,
+        bay_distance=bay and bay.x and math.sqrt((kart.x-bay.x)^2+(kart.z-bay.z)^2) or nil,
         pick=id and LANE_PICK[p.state] and session.participants and session.participants[id] and session.participants[id].type=="human" and M.next_set(session,id,kart,p) or nil}
 end
 return M

@@ -109,7 +109,7 @@ Beobachtung HUD: bei 1280 × 800 liegt die Beschriftung `KM/H` am unteren Bildra
 
 ## 7. S5-34: Controller und Barrierefreiheit im Rennen (1280 × 720 und 1280 × 800)
 
-Stand: 2026-12-05. Geprüft mit dem **virtuellen** Xbox-Pad (uinput, `tools/validation/virtual_gamepad.py`) im echten Linux-Treiberweg und im echten Rennen (Defold 1.14.1 Debug, Xvfb mit CPU-Rasterizer). **Kein physisches Gamepad, kein Monitor, keine Farbfehlsichtigkeits-Simulation, kein Screenreader** (NOT TESTED). Das Paket ändert **keinen Spielcode**: neu sind eine Prüfschaltung im Test-Fixture (`game/main/pit_probe.lua`, nur mit `racing.pit_probe`), die Fahrer-Probe `tools/validation/pit_pad_stop_probe.py` und das Gate `tests/pit_input.lua` (39 Prüfungen, Modul 156).
+Stand: 2026-12-05. Geprüft mit dem **virtuellen** Xbox-Pad (uinput, `tools/validation/virtual_gamepad.py`) im echten Linux-Treiberweg und im echten Rennen (Defold 1.14.1 Debug, Xvfb mit CPU-Rasterizer). **Kein physisches Gamepad, kein Monitor, keine Farbfehlsichtigkeits-Simulation, kein Screenreader** (NOT TESTED). Das Paket ändert Spielcode **an einer Stelle** (O-139: ein Hinweiswort im HUD und ein nur lesendes Feld im Pit-Readout, §7.2); sonst neu sind eine Prüfschaltung im Test-Fixture (`game/main/pit_probe.lua`, nur mit `racing.pit_probe`), die Fahrer-Probe `tools/validation/pit_pad_stop_probe.py` und das Gate `tests/pit_input.lua` (39 Prüfungen, Modul 156).
 
 ### 7.1 Aktionen im Rennen mit dem Controller
 
@@ -141,7 +141,7 @@ Neu in diesem Paket: **der menschliche Boxenstopp über die echte Eingabe war vo
 
 Ergebnis je Strecke: siehe `packages/S5-34.md`. Zählung: Iron Chorus 8/8, Razorline Riot 8/8, Cathedral Circuit 8/8, Thunderforge 8/8 (nach Probe-Korrektur, siehe Paketdatei), Frostfire Run 8/8.
 
-**Befund 1 (O-139, kein Spielfehler, Sprint 2 / Sprint 8):** wer in der Zufahrt zur Box durchgehend Gas hält, fährt mit 1,7 bis 2,4 m/s in 0,9 bis 1,2 m an der Box vorbei und bekommt **keinen Service**: der Halt verlangt unter 0,8 m/s innerhalb 1,2 m (`pitstop.json` `stop_speed`, `stop_radius`), der Zustand geht nach `PIT_RELEASE` (kein Satz, keine Meldung). Die Gasse deckelt das Tempo auf `min(Grenze, 2 × Abstand)`, bremst aber nicht auf null. Das HUD zeigt in der Zufahrt `T/LEFT FACE: CHANGE SET`, `BOX 01 / <FAHRER>` und `NEXT SET <SORTE>`, **keine Anweisung zu bremsen oder anzuhalten**. Der Stopp ist freiwillig, der Fehlschlag folgenlos außer dem verlorenen Zeitaufwand; für einen Spieler ohne Vorwissen ist er ohne Hinweis nicht zu erkennen. Dazu `approach_timeout` 25 s: wer auf einer langen Gasse mit 6 m/s fährt, verliert den Service ebenfalls (Razorline, Probe-Lauf mit 6 m/s: RELEASE nach 25 s ohne Halt).
+**Befund 1 (O-139, behoben am Hinweis, Regel unverändert):** wer in der Zufahrt zur Box durchgehend Gas hält, fährt mit 1,7 bis 2,4 m/s in 0,9 bis 1,2 m an der Box vorbei und bekommt **keinen Service**: der Halt verlangt unter 0,8 m/s innerhalb 1,2 m (`pitstop.json` `stop_speed`, `stop_radius`), der Zustand geht nach `PIT_RELEASE` (kein Satz, keine Meldung). Die Gasse deckelt das Tempo auf `min(Grenze, 2 × Abstand)`, bremst aber nicht auf null. Das HUD sagte in der Zufahrt nichts darüber. **Entscheidung 2026-12-05 (Inhaber: „entscheide, was das Beste für das Spiel ist“):** die Regel bleibt (sie gilt auch für die KI, geschützt), der Hinweis kommt: in den letzten 45 m zur gebuchten Box steht in der Namenszeile `BOX 01 / BRAKE TO STOP` statt des Fahrernamens (`game/ui/hud/present.lua`, `BRAKE_ZONE`; die Entfernung liefert das nur lesende Feld `bay_distance` in `manager.readout`); die Zeilen `NEXT SET …` und `<TASTE>: CHANGE SET` bleiben. Belege: `tests/hud_tactics.lua` (5 neue Prüfungen, Mutation geprüft: Zone 0 lässt sie fallen), `tests/pitstop.lua` (2 neue), Bilder `build/evidence/s5-34/pit-pad-shots-gp/brake-1280x720.png` und `brake-1280x800.png` (Engine, Pad-Fahrt). `approach_timeout` 25 s bleibt: mit 13 m/s erreichen alle fünf Strecken die Box (6 bis 17 s), nur ein Fahrer mit 6 m/s auf der langen Razorline-Gasse verliert den Service, und das Wort `BRAKE TO STOP` steht erst im letzten Abschnitt, nicht im Tempo davor.
 
 **Kein Zustands- oder Fokusfehler gefunden:** in allen 40 Läufen kein zweiter Stopp durch spätere Drücke, kein Druck in `PIT_STOPPED` bis `PIT_MERGE` mit Wirkung (`tests/pit_input.lua` §7 und `pick`/`double`), Halten des Knopfs wiederholt nicht (§2), Pause löscht den Eingang, ein beim Fortsetzen noch gehaltener Knopf löst nichts aus (§5), ein getrenntes und wieder verbundenes Pad startet neutral (§6).
 
@@ -154,7 +154,7 @@ Bilder der Engine (Pad-Fahrt, `racing.hud_input=gamepad`, damit das HUD das Wort
 | Gummi bei 25 % auf trockener Straße | Zeile `OPTIONAL`, Meldung `PIT RECOMMENDED`, `EST. REJOIN P5`, Taste `LEFT FACE: PIT` | Anzeige `25%` und ein Balken mit 1 von 6 gefüllten Segmenten | nein |
 | Trockene Reifen im Starkregen | `OPTIONAL`, `RAIN TYRES RECOMMENDED`, Taste; Wetterzeile `HEAVY RAIN` und `WET ROAD`; Tachoetikett `RAIN 100%` | Segmente 6 von 6, Wort statt Farbe, Regen im Bild | nein |
 | Anforderung quittiert | `PIT ENTRY APPROACHING`, `50 M - EST. REJOIN P5`, Kopfzeile `LEFT FACE: CANCEL` | Entfernungszahl, Wortwechsel PIT zu CANCEL | nein (Ton gehört Sprint 4) |
-| Gasse | `BOX 01 / <FAHRER>`, `NEXT SET SPEED`, `LEFT FACE: CHANGE SET` | Boxnummer, Pfeil und Entfernung `100 M` | nein |
+| Gasse | `BOX 01 / <FAHRER>`, `NEXT SET SPEED`, `LEFT FACE: CHANGE SET`; in den letzten 45 m zur Box `BOX 01 / BRAKE TO STOP` | Boxnummer, Pfeil und Entfernung `100 M` | nein |
 | Service | `BOX 01 / SERVICE 35%`, `FITTING SPEED` | Prozentzahl, sichtbare Crew und Reifenwechsel | nein |
 | Ausfahrt | `SERVICE COMPLETE` | Wort | nein |
 
@@ -188,6 +188,6 @@ Der Kamerapfad ist derselbe Lua-Code in Engine und Probe. `tools/validation/feed
 | `KM/H` am unteren Rand bei 1280 × 800 abgeschnitten (alle Strecken gleich) | Layout, bereits bekannt (§6) | Sprint 2 |
 | Boxengassen-Meldung in der Service-Ansicht liegt über einem Crew-Mitglied; die Zahl `0` und der Fortschritt bleiben lesbar | Layout | Sprint 2 |
 | Der Hinweis `CHECKPOINT x / y` liegt in der Bildmitte hinter dem Kart und wird in hellen Szenen blass | Layout | Sprint 2 |
-| Keine Anweisung zum Bremsen in der Boxenzufahrt (Befund 1) | Spielinformation | Sprint 8 / Sprint 2 (O-139) |
+| Keine Anweisung zum Bremsen in der Boxenzufahrt (Befund 1) | Spielinformation | hier behoben (O-139: `BRAKE TO STOP`); Regelentscheidung zum Halt Sprint 8 |
 | Streckenführung, Rampenlesbarkeit | – | Sprint 6 (nur Beobachtung: kein Befund) |
 | Partikelgischt hinter dem Kart | – | Sprint 3 (nur Beobachtung: verdeckt nichts Wesentliches) |

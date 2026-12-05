@@ -359,6 +359,7 @@ python3 tools/validation/rewind_events_report.py docs/engineering/gameplay-sprin
 | RC-P3 | dieselbe Probe mit `PAD_SHOT=<ZUSTAND>[+Sekunden]`, `PAD_SIZE=<B>x<H>`, `PAD_HUD=1`: ein Bild des HUD je Lauf (`build/evidence/pit-pad-shots/`), Szenarien `advice_wear`, `advice_rain` ohne Stopp |
 | RC-P4 | `ramp_probe.py` mit `RIFF_EXTRA_CONFIG` (Wetter, Nebel), `RAMP_SIZE`, `RAMP_SHOTS`: ein Bild je Lauf bei Starkregen, Starkschnee und dichtem Nebel |
 | RC-P5 | im Lauf dieses Pakets unverändert PASS: `./tools/defold pit-shots --sizes <B>x<H>`, `pre-race-view-smoke` (`grid-rain-skip`, `grid-snow-skip`, `pad-rain`, `commit-snow`), `menu-gamepad-smoke`, `input-smoke`, `show-input --device gamepad` |
+| RC-P6 | O-139: `tests/hud_tactics.lua` (167 Prüfungen, 5 für `BRAKE TO STOP`: 120 m Name, 44 m Hinweis mit unveränderter Zeile `NEXT SET`, 46 m Name, im Halt weg) und `tests/pitstop.lua` (176 Prüfungen, `bay_distance` im Readout) |
 
 Befehle:
 
