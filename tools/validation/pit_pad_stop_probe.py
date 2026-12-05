@@ -85,7 +85,7 @@ def run(engine, scenario, track, track_id, timeout):
         spec = f'mode=lane,speed=22,pad=1,start=14,timeout={50 if scenario == "finish" else timeout - 20},first={gates[0]},last={gates[-1]}' + (',laps=1' if scenario == 'finish' else '') + (',groove=100' if scenario == 'actions' else '') + (',wear=0.25' if scenario == 'advice_wear' else ',cmp=dry' if scenario == 'advice_rain' else '')
         command = [engine, '--config=racing.boot_mode=race', f'--config=racing.pit_probe={spec}', '--config=racing.input_debug=1', '--config=physics.max_fixed_timesteps=8',
                    '--config=engine.max_time_step=0.2', '--config=sound.device=null', '--config=engine.webserver_port=8291',
-                   f'--config=display.width={SIZE[0]}', f'--config=display.height={SIZE[1]}', *(RAIN if scenario in ('pick', 'advice_rain') else []), *(['--config=racing.menu_probe=1', '--config=racing.hud_input=gamepad'] if os.environ.get('PAD_HUD') else []), *engine_args.track_config(), engine_args.project_file()]
+                   f'--config=display.width={SIZE[0]}', f'--config=display.height={SIZE[1]}', *(RAIN if scenario in ('pick', 'advice_rain') else []), *(['--config=racing.menu_probe=1', '--config=racing.hud_input=gamepad'] if os.environ.get('PAD_HUD') else []), *['--config=' + c for c in os.environ.get('PAD_EXTRA', '').split(',') if c], *engine_args.track_config(), engine_args.project_file()]
         sent, last_t = (None, None, None), -1.0
         routed, bay_xz = None, None
         fin_t, fin_wall = None, None

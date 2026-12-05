@@ -359,6 +359,7 @@ python3 tools/validation/rewind_events_report.py docs/engineering/gameplay-sprin
 | RC-P3 | dieselbe Probe mit `PAD_SHOT=<ZUSTAND>[+Sekunden]`, `PAD_SIZE=<B>x<H>`, `PAD_HUD=1`: ein Bild des HUD je Lauf (`build/evidence/pit-pad-shots/`), Szenarien `advice_wear`, `advice_rain` ohne Stopp |
 | RC-P4 | `ramp_probe.py` mit `RIFF_EXTRA_CONFIG` (Wetter, Nebel), `RAMP_SIZE`, `RAMP_SHOTS`: ein Bild je Lauf bei Starkregen, Starkschnee und dichtem Nebel |
 | RC-P5 | im Lauf dieses Pakets unverändert PASS: `./tools/defold pit-shots --sizes <B>x<H>`, `pre-race-view-smoke` (`grid-rain-skip`, `grid-snow-skip`, `pad-rain`, `commit-snow`), `menu-gamepad-smoke`, `input-smoke`, `show-input --device gamepad` |
+| RC-P7 | Farbsimulation: `python3 -I tools/validation/colour_sim.py <Ordner> <Bild> ...` (ein Blatt je Bild mit Deuteranopie, Protanopie, Tritanopie, Graustufen); REDUCED MOTION im Rennen: `PAD_EXTRA="racing.cap_log=1,racing.cap_plan=0:chase,racing.cap_comfort=1,racing.menu_reduced=1"` an `pit_pad_stop_probe.py` (Zeilen `CAPCOMFORT`: `share` 1 gegen 0,5) oder `RIFF_EXTRA_CONFIG="…,racing.menu_probe=1,racing.menu_reduced=3"` an `ramp_probe.py` für das Bild |
 | RC-P6 | O-139: `tests/hud_tactics.lua` (167 Prüfungen, 5 für `BRAKE TO STOP`: 120 m Name, 44 m Hinweis mit unveränderter Zeile `NEXT SET`, 46 m Name, im Halt weg) und `tests/pitstop.lua` (176 Prüfungen, `bay_distance` im Readout) |
 
 Befehle:
