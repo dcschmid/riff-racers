@@ -85,6 +85,26 @@ class VariationReport(unittest.TestCase):
         repeated, differing = vr.repeat_table([one, three])
         self.assertEqual((len(repeated), len(differing)), (1, 0))
 
+    def test_binomial_tails_and_the_driver_test(self):
+        self.assertAlmostEqual(vr.binom_tail_low(0, 40), (11 / 12) ** 40)
+        self.assertAlmostEqual(vr.binom_tail_low(40, 40), 1.0)
+        self.assertAlmostEqual(vr.binom_tail_high(0, 10), 1.0)
+        # ten races, the first driver always wins and always leads: flagged; the table names it
+        order = list(DRIVERS)
+        races = parsed(*[race(seed, order) for seed in range(1, 11)])
+        lines, flagged = vr.driver_test_table(races)
+        self.assertGreaterEqual(flagged, 1)
+        row = next(x for x in lines if '| mika_blaze |' in x)
+        self.assertIn('| 10 (0.8) |', row)
+        self.assertTrue(row.rstrip().endswith('| JA |'), row)
+
+    def test_grid_table_finds_a_start_position_effect(self):
+        # the driver on grid slot k always finishes k-th: correlation +1, slope +1
+        order = list(DRIVERS)
+        races = parsed(*[race(seed, order) for seed in range(1, 8)])
+        table = '\n'.join(vr.grid_table(races))
+        self.assertIn('+1.000', table)
+
     def test_event_probe_lines_are_parsed_and_grouped_by_cause(self):
         raw = tempfile.NamedTemporaryFile('w', suffix='-variation-events.txt', delete=False)
         raw.write('\n'.join([

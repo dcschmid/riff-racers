@@ -128,7 +128,16 @@ Siegerzeit gegen trocken (Median, Headliner): Iron Chorus +20,9 s, Razorline Rio
 
 **Änderung:** keine. Es gibt keinen belegten Gameplay-Fehler, den dieses Paket zu beheben hätte (Schritt 5): keine identischen Ergebnisse, keine Dominanz, kein Stopp ohne Grund.
 
-## 13. Offen
+## 13. O-129 nachgemessen (90 zusätzliche Rennen, Saaten 811 bis 818 und 821 bis 825)
 
-* **O-129** Beobachtung, keine Maßnahme: zwei Fahrer gewinnen in 40 Headliner-Rennen nie; der Startplatz erklärt auf den langen Rennen etwas mehr der Platzvarianz als Zufall (Legendary Set `wet_day` 24 % bei Zufall 11,6 %, nur 8 Rennen). Mehr Saaten auf den langen Profilen nötig.
+Zusätzlich gefahren: Headliner 8 Saaten, Encore 5, Legendary Set 5, je fünf Strecken, trocken, alle zwölf gleich gefahren; damit 262 gleich gefahrene Rennen (Headliner trocken 80, Encore trocken 40, Legendary Set trocken 40, Warm-Up 30). Rohdaten `baseline/S5-31-o129-raw.txt`, neue Tabellen „Fahrer gegen Zufall“ und „Startplatz gegen Platz“ in `baseline/S5-31-variation-report.txt`.
+
+* **Fahrer:** Test je Fahrer (Siege gegen 1 in 12, exakte Binomialschwänze, mittlerer Platz gegen 6,5, Schwelle 0,05 / 12 nach Bonferroni): **0 von 48 Fahrer-Profil-Paaren auffällig.** valen_koa gewinnt in 80 Headliner-Rennen 3 Mal (erwartet 6,7; P(höchstens 3) = 0,09), leo_cruz 5 Mal; beide mit 15 und 18 Podien. Die Beobachtung aus dem kleinen Lauf („zwei Fahrer gewinnen nie“) war Rauschen. Der größte Abstand im mittleren Platz: kira_pulse in Legendary Set +2,3 Standardfehler (7,78), mika_blaze −2,2 (5,33), beide unter der Schwelle.
+* **Startplatz:** schwache, aber echte Wirkung. Rangkorrelation Startplatz zu Platz: Warm-Up +0,15, Headliner trocken +0,08, Headliner Regenfront +0,18, Encore trocken +0,05, Legendary Set trocken +0,16 (Zufallsstreuung ±0,03 bis ±0,05; in den Wetterzellen mit 8 Rennen alles im Rauschen). Mittlerer Platz der Startplätze 1 bis 4 gegen 9 bis 12: Legendary Set 5,5 gegen 7,1; Headliner 6,1 gegen 6,9; Encore 6,2 gegen 6,6. Ein Platz auf dem Raster ist also etwa 0,05 bis 0,16 Plätze im Ziel wert.
+* **Entscheidung: keine Änderung.** Ein Vorteil für die vordere Startreihe ist bei einem Rennspiel mit Verkehr und kostspieligen Überholungen natürlich und gewollt; er ist klein (höchstens 1,6 Plätze im Mittel zwischen vorderen und hinteren vier Startplätzen, gegen eine Streuung der Plätze von rund 3,4), und die Startaufstellung wird je Saat zufällig gemischt, nicht nach Leistung vergeben. Jeder Eingriff (Pack-Pace, Startfenster, Verkehr) würde geschützte KI- und Pace-Systeme berühren und die kalibrierten Profile (S5-27 bis S5-29) verschieben, ohne einen Fehler zu beheben. Persönlichkeiten bleiben unverändert.
+* **Grenzen:** Wetterzellen haben weiter nur 8 Rennen (Encore, Legendary Set `rain_front`, `wet_day`) bzw. 2 bis 4 (Schnee, aufklarender Regen); Aussagen dort sind **NOT MEASURED** über das Rauschen hinaus. Kein Mensch, keine Engine.
+
+## 14. Offen
+
+* **O-129 geprüft und geschlossen, keine Spieländerung** (siehe 13).
 * **O-130 NOT TESTED:** Variation mit **Mensch** und **Gamepad**, **Engine** (Wiederholbarkeit in der Engine ist in S5-03 für Zielzeiten gezeigt, Bahn auf Zentimeter nicht), Ereignisläufe für Encore und Legendary Set, Co-op.

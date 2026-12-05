@@ -221,6 +221,65 @@ def dominance_summary(races):
     return lines if len(lines) > 2 else ['NOT TESTED (keine Rennen)']
 
 
+def binom_tail_low(k, n, p=1 / 12):
+    """P(X <= k) for X ~ Binomial(n, p)."""
+    return sum(math.comb(n, i) * p ** i * (1 - p) ** (n - i) for i in range(k + 1))
+
+
+def binom_tail_high(k, n, p=1 / 12):
+    """P(X >= k) for X ~ Binomial(n, p)."""
+    return sum(math.comb(n, i) * p ** i * (1 - p) ** (n - i) for i in range(k, n + 1))
+
+
+def driver_test_table(races, weather='dry'):
+    """Is a driver's result different from the other eleven's by more than chance? Per profile (dry): wins against the 1 in 12 expectation (exact binomial tails) and the mean place against
+    6.5 with the standard error of that profile's own places. A driver is flagged only when it passes the Bonferroni limit over all 12 drivers (alpha 0.05 / 12) in either test."""
+    lines = ['| Profil | Rennen | Fahrer | Siege (Erwartung) | P(höchstens so viele Siege) | P(mindestens so viele Siege) | mittlerer Platz | Abstand zu 6,5 in Standardfehlern | Podien | auffällig (Bonferroni 0,05 / 12) |', '|---|---|---|---|---|---|---|---|---|---|']
+    alpha = 0.05 / 12
+    flagged = 0
+    for (profile, wx), rs in sorted(group(ai_races(races)).items(), key=lambda kv: (dm.PROFILES.index(kv[0][0]), kv[0][1])):
+        if wx != weather or len(rs) < 10:
+            continue
+        n = len(rs)
+        per = defaultdict(list)
+        for r in rs:
+            for d in r.drivers.values():
+                per[d['driver']].append(d['pos'])
+        sd = statistics.pstdev([x for v in per.values() for x in v])
+        for name, places in sorted(per.items(), key=lambda kv: statistics.mean(kv[1])):
+            wins = sum(1 for x in places if x == 1)
+            low, high = binom_tail_low(wins, n), binom_tail_high(wins, n)
+            z = (statistics.mean(places) - 6.5) / (sd / math.sqrt(len(places)))
+            bad = low < alpha or high < alpha or abs(z) > 3.0
+            flagged += bad
+            lines.append(f'| {profile} | {n} | {name} | {wins} ({n / 12:.1f}) | {low:.3f} | {high:.3f} | {statistics.mean(places):.2f} | {z:+.2f} | {sum(1 for x in places if x <= 3)} | {"JA" if bad else "nein"} |')
+    return (lines, flagged) if len(lines) > 2 else (['NOT TESTED (zu wenige Rennen)'], 0)
+
+
+def grid_table(races):
+    """The start position against the finishing place: Spearman correlation of the two over all driver-races, the places gained per grid slot (least squares) and the mean place of the front
+    four, middle four and back four on the grid. Chance level of a correlation over N driver-races: about 0 +- 1 / sqrt(N - 1)."""
+    lines = ['| Profil | Wetter | Rennen | Rangkorrelation Startplatz zu Platz (Zufallsstreuung) | Plätze je Startplatz (Steigung) | mittlerer Platz: Startplätze 1-4 | 5-8 | 9-12 |', '|---|---|---|---|---|---|---|---|']
+    for (profile, wx), rs in sorted(group(ai_races(races)).items(), key=lambda kv: (dm.PROFILES.index(kv[0][0]), kv[0][1])):
+        if len(rs) < 6:
+            continue
+        grid, pos = [], []
+        for r in rs:
+            for d in r.drivers.values():
+                grid.append(d['grid'])
+                pos.append(d['pos'])
+        n = len(grid)
+        rho = spearman(grid, pos)
+        mg, mp = sum(grid) / n, sum(pos) / n
+        slope = sum((g - mg) * (q - mp) for g, q in zip(grid, pos)) / sum((g - mg) ** 2 for g in grid)
+        thirds = []
+        for lo, hi in ((1, 4), (5, 8), (9, 12)):
+            part = [q for g, q in zip(grid, pos) if lo <= g <= hi]
+            thirds.append(statistics.mean(part) if part else float('nan'))
+        lines.append(f'| {profile} | {wx} | {len(rs)} | {rho:+.3f} (±{1 / math.sqrt(n - 1):.3f}) | {slope:+.3f} | {thirds[0]:.2f} | {thirds[1]:.2f} | {thirds[2]:.2f} |')
+    return lines if len(lines) > 2 else ['NOT TESTED (keine Rennen)']
+
+
 # ---- 4. strategy diversity ----------------------------------------------------------------------------------------------------------------------------------------
 def strategy_table(races):
     lines = ['| Profil | Wetter | Fahrer-Rennen | ohne Stopp | ein Stopp | zwei und mehr | Stopprunden (Median, kleinste bis größte) | Rennen mit gleichem Stoppmuster aller zwölf wie ein anderes Rennen derselben Strecke | Rennen |', '|---|---|---|---|---|---|---|---|---|']
@@ -424,7 +483,11 @@ def main(argv):
     repeated, differing = repeat_table(dm_paths)
     print('## Gleiche Saat\n')
     print(f'Rennen, die in mehr als einer Rohdatei stehen (dasselbe Rennen in einem anderen Paket noch einmal gefahren): {len(repeated)}; davon mit abweichendem Fingerabdruck: {len(differing)}.\n')
+    print('## Fahrer gegen Zufall (trocken)\n')
+    table, flagged = driver_test_table(races)
+    print('\n'.join(table) + f'\n\nAuffällige Fahrer: {flagged}\n')
     for title, table in (('Streuung über die Saaten (je Strecke)', spread_table), ('Fahrer: Siege, Podien, Platz', dominance_table), ('Was die Plätze erklärt', dominance_summary),
+                         ('Startplatz gegen Platz', grid_table),
                          ('Strategie: Stopps und ihre Vielfalt', strategy_table), ('Strategie: Gründe der Stopps', stop_cause_table), ('Wetterwechsel gegen trocken', weather_table), ('Die Wettersaat allein', weather_seed_table)):
         print(f'## {title}\n')
         print('\n'.join(table(races)))

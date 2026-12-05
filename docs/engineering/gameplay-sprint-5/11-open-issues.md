@@ -398,5 +398,5 @@ Stand nach S5-26 (2026-12-04): Fairnessvergleich aller elf Abkürzungen und 16 R
 
 | ID | Befund | Maßnahme / Empfehlung | Status |
 |---|---|---|---|
-| O-129 | Zwei Fahrer (valen_koa, leo_cruz) gewinnen in 40 Headliner-Rennen nie (beide mit Podien, 8 und 5); auf den langen Profilen erklären Fahrer (12,1 %, Zufall 6,1 %) und Startplatz (11,0 % bis 24,2 % bei 8 Rennen) etwas mehr Platzvarianz als Rauschen. | mehr Saaten auf Encore und Legendary Set (mindestens 10 je Zelle); keine Änderung der Persönlichkeiten (geschützt) | Beobachtung, **NOT MEASURED** (zu wenige Rennen) |
+| O-129 | Zwei Fahrer (valen_koa, leo_cruz) gewannen in 40 Headliner-Rennen nie; auf den langen Profilen erklärten Fahrer und Startplatz etwas mehr Platzvarianz als Rauschen. | mit 90 zusätzlichen Rennen (262 gleich gefahrene) nachgemessen: 0 von 48 Fahrer-Profil-Paaren auffällig (valen_koa 3 Siege in 80 Headliner-Rennen, P = 0,09); Startplatz-Korrelation +0,05 bis +0,18, ein kleiner, natürlicher Vorteil der vorderen Startreihe. Keine Änderung (06 §13). | **geschlossen** 2026-12-05 |
 | O-130 | Nicht getestet: Variation mit **Mensch** und **Gamepad**, **Engine** (Bahn auf Zentimeter), Ereignisläufe (`VE`) für Encore und Legendary Set, Opening Act (nur S5-28), Co-op. | S5-34 (Controller), S5-35 (Radeon-Performance), S5-36 (Langzeittest) | **NOT TESTED** |

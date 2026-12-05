@@ -561,4 +561,6 @@ Stand: 2026-12-05, Start-Commit `ce33d12a`. **Ergebnis: bereits erfüllt, keine 
 | Encore (9) | 15 trocken, 24 Wetter (S5-29) | 2 bis 3 Sieger in 3 Saaten | Fahrer 8,4 % (Zufall 6,1 %) | 123 ein, 8 zwei+ von 180 |
 | Legendary Set (11) | 15 trocken, 24 Wetter (S5-29) | 3 von 3 Siegern auf allen fünf Strecken | Fahrer 12,1 % (Zufall 6,1 %), Startplatz 11,0 % | 159 ein, 14 zwei+ von 180 |
 
+Nachtrag O-129 (06 §13): 90 weitere Rennen (Headliner trocken 80, Encore trocken 40, Legendary Set trocken 40 insgesamt) zeigen keinen auffälligen Fahrer (0 von 48) und einen kleinen Startplatz-Vorteil (Korrelation +0,05 bis +0,18); keine Zahl geändert.
+
 Es wurde keine Zahl (Profil, Pack-Pace, Verschleiß, Boxen) geändert; die Aussagen von S5-27 bis S5-29 bleiben gültig. Neu ist nur: Variation zwischen Saaten gemessen, keine identischen Ergebnisse, keine Fahrerdominanz in Warm-Up und Headliner, schwacher Fahrer- und Startplatzeinfluss auf den langen Profilen (O-129).
