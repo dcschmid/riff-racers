@@ -548,3 +548,17 @@ Der Inhaber hat die Entscheidung über die drei offenen Punkte an mich übergebe
 * **O-126, geschlossen.** Mit zehn gekoppelten Paaren (Slot 1 8 % schneller, mit und ohne Pack-Pace, fünf Strecken): Feld Median **−2,6 s mit** und **−2,5 s ohne** Pack-Pace (Spanne mit −17,5 bis +3,6 s, ohne −14,8 bis +3,7 s). Es gibt keinen von der Pack-Pace abhängigen Beschleunigungseffekt; die früheren 3 Paare (−15,4 gegen −2,5 s) waren Streuung durch Verkehr. Pack-Pace bleibt, wie vom Inhaber in O-119 entschieden.
 * **O-127, entschieden: keine Änderung jetzt.** Die Wertungszahl wechselt bei Gleichstand (Abstand höchstens 2 m), das ist die richtige Abbildung zweier gleichauf liegender Karts; Zeit und Zielreihenfolge hängen nicht daran. Eine Hysterese der Anzeige wäre eine Entscheidung der HUD-Gestaltung (Sprint 6/8), kein Fairnessthema, und würde `race.order` berühren, das die KI liest. Übergabe an Sprint 6/8.
 * **Gates:** `./tools/validate` (voll, nicht `--quick`) PASS in 590 s (alle 18 langsamen Module, 204 Prüfungen `fairness_audit`), `sha256sum -c protected-paths.sha256` ohne Abweichung (die zwei geänderten Spieldateien stehen nicht in der Liste), `game.project` unverändert.
+
+## 14. S5-31: natürliche Rennvariation (betroffene Profile)
+
+Stand: 2026-12-05, Start-Commit `ce33d12a`. **Ergebnis: bereits erfüllt, keine Spieländerung.** Auswertung und Rohdaten: [`06-race-variation.md`](06-race-variation.md), `baseline/S5-31-variation-*.txt`, Paketstatus [`packages/S5-31.md`](packages/S5-31.md).
+
+| Profil | Rennen (12 gleich gefahren) | Streuung über Saaten | Dominanz | Stopps |
+|---|---|---|---|---|
+| Warm-Up (3) | 30 trocken | 4 bis 6 Sieger in 6 Saaten je Strecke, Rangkorrelation −0,15 bis +0,18 | Fahrer 3,1 % der Platzvarianz (Zufall 3,1 %) | 0 von 360 (gewollt) |
+| Opening Act (5) | nicht erneut gefahren (S5-28: 15 Rennen) | NOT TESTED in S5-31 | NOT TESTED | 3 von 180 (S5-28) |
+| Headliner (7) | 40 trocken, 20 `rain_front`, 4 `snow_front` | 6 bis 7 Sieger in 8 Saaten (trocken), 3 bis 4 in 4 (Regenfront) | Fahrer 0,6 % (Zufall 2,3 %), kein Sieganteil über 15 % (trocken) | 21 % der Fahrer-Rennen trocken, alle mit Grund |
+| Encore (9) | 15 trocken, 24 Wetter (S5-29) | 2 bis 3 Sieger in 3 Saaten | Fahrer 8,4 % (Zufall 6,1 %) | 123 ein, 8 zwei+ von 180 |
+| Legendary Set (11) | 15 trocken, 24 Wetter (S5-29) | 3 von 3 Siegern auf allen fünf Strecken | Fahrer 12,1 % (Zufall 6,1 %), Startplatz 11,0 % | 159 ein, 14 zwei+ von 180 |
+
+Es wurde keine Zahl (Profil, Pack-Pace, Verschleiß, Boxen) geändert; die Aussagen von S5-27 bis S5-29 bleiben gültig. Neu ist nur: Variation zwischen Saaten gemessen, keine identischen Ergebnisse, keine Fahrerdominanz in Warm-Up und Headliner, schwacher Fahrer- und Startplatzeinfluss auf den langen Profilen (O-129).

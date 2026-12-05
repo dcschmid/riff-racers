@@ -720,3 +720,20 @@ Rohdaten `baseline/S5-30-fairness-raw.txt` (83 Rennen, 854 KB), Auswertung `base
 | T-360 | Typ des Teilnehmers nach dem Fix (19 trockene Rennen) | 18 von 19 gleich; Rest Headliner Cathedral 731: Boxenstopp des KI-Slots in Runde 2 (114,1 s), bewusst (F-04) |
 | T-361 | Spieler weit vorn, zehn gekoppelte Paare (`fast1=1.08`, mit und ohne Pack-Pace, fünf Strecken) | Feld Median −2,6 s mit, −2,5 s ohne Pack-Pace; kein Pack-Pace-Effekt (O-126 geschlossen) |
 | T-362 | Gates nach dem Fix: `./tools/validate` voll PASS (590 s), `fairness_audit` 204 Prüfungen, `race_length` und `pit_tactics` mit dem neuen Feld PASS, `protected-paths.sha256` ohne Abweichung | PASS |
+
+## 42. S5-31: natürliche Rennvariation (T-363..T-372)
+
+Rohdaten `baseline/S5-31-variation-raw.txt` (79 Rennen, `DM`-Zeilen), `baseline/S5-31-variation-events-raw.txt` (35 Rennen, `VE`-Zeilen), `baseline/S5-31-variation-repeat-raw.txt` (4 Wiederholungen), Auswertung `baseline/S5-31-variation-report.txt`. Werkzeug: `tools/validation/variation_events_probe.lua` (`VE RACE/OVT/EVT/RIV/LAPPOS`) und `variation_report.py`. **Keine Engine, kein Mensch, kein Pad.**
+
+| ID | Messung | Ergebnis |
+|---|---|---|
+| T-363 | gleiche Saat: 87 Rennen in mehreren Rohdateien, 4 neue Wiederholungen | 0 abweichende Fingerabdrücke |
+| T-364 | verschiedene Saaten: 295 Paare auf derselben Strecke (172 Rennen, alle zwölf gleich gefahren) | 0 gleiche Zielreihenfolgen, 0 gleiche Siegerzeiten (1 ms), 0 gleiche Fingerabdrücke |
+| T-365 | Streuung je Profil und Strecke | Warm-Up 4 bis 6 Sieger in 6 Saaten, Headliner trocken 6 bis 7 in 8, Legendary Set 3 in 3; Rangkorrelation −0,37 bis +0,41 |
+| T-366 | Dominanz (Fahrer, Startplatz, Strecke, Zwischenfälle, Stopps als Anteil der Platzvarianz mit Zufallsniveau) | Fahrer 0,6 bis 23,6 % (Zufall 2,3 bis 11,6 %; 23,6 % Legendary Set `wet_day`, 8 Rennen), Startplatz 2,9 bis 24,2 %, Strecke 0 %, Zwischenfälle 0 bis 2 %, Stopps 0 bis 3 % |
+| T-367 | Überholungen nach Ursache (35 Rennen, 5 380 Überholungen) | kein Ereignis in der Nähe 41 %, Abkürzung/Sprung 29 %, Start 14 %, Kontakt 9 %, Box 5 %, Hindernis/Schaden 2 %, Neustart 0 % |
+| T-368 | Ereignisse in der Nähe der Überholungen gegen Zufall | Kontakt 9 bis 12 % gegen 10 bis 18 %, Abkürzung/Sprung 32 bis 50 % gegen 36 bis 49 %, Hindernis/Schaden 2 bis 5 % gegen 2 bis 4 %: kaum über Zufall |
+| T-369 | Stopps mit Protokoll (1 243), Gründe | 0 ohne Grund, alle mit Plan-Vorteil über dem Spielraum; Wechsel auf Nass/Schnee nur bei Wetterwechsel |
+| T-370 | Wetter: Siegerzeit gegen trocken (Headliner) und Wettersaat allein | +15,1 bis +30,0 s; Wettersaaten 21/22/23 bei Rennsaat 801: Cathedral 3 Sieger, Iron Chorus 1 Sieger |
+| T-371 | Rivalitäten und zwölf Fahrer | 31 von 35 Rennen mit Rivalitätsereignissen (88 aufwärts, 0 abwärts, 1 gelöst im Median), 396 von 396 Rennen mit zwölf im Ziel, jeder Fahrer mit Podien in jedem trockenen Profil |
+| T-372 | Gates: `fairness_audit` 205 Prüfungen PASS (neu: kein `math.random`/Uhrzeit in Rennmodulen), `tests.test_variation_report` 9 OK, `./tools/validate --quick` PASS (268 s, die langsamen Module wie `fairness_audit` einzeln gefahren), `protected-paths.sha256` ohne Abweichung, `git diff ce33d12a -- game game.project` leer | PASS |

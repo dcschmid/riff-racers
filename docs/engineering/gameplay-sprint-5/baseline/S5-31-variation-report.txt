@@ -1,0 +1,255 @@
+## S5-31 Läufe
+
+DM-Rennen gelesen: 396, davon mit allen zwölf Karts gleich gefahren (`slot=ai`, Pack-Pace wie ausgeliefert): 172; Ereignisläufe: 35
+
+## Gleiche Saat
+
+Rennen, die in mehr als einer Rohdatei stehen (dasselbe Rennen in einem anderen Paket noch einmal gefahren): 87; davon mit abweichendem Fingerabdruck: 0.
+
+## Streuung über die Saaten (je Strecke)
+
+| Profil | Wetter | Strecke | Saaten | verschiedene Sieger | häufigster Sieger (Anteil) | verschiedene Podien | Sieger-Zeit Streuung (Variationskoeffizient %) | Abstand 1.–2. (s, Median) | mittlere Rangkorrelation der Zielreihenfolgen | gleiche Zielreihenfolge |
+|---|---|---|---|---|---|---|---|---|---|---|
+| warm_up | dry | `iron_chorus` | 6 | 6 | 1 von 6 (kira_pulse) | 6 | 0.82 | 0.6 | 0.18 | 0 |
+| warm_up | dry | `razorline_riot` | 6 | 5 | 2 von 6 (sage_chen) | 6 | 1.55 | 0.3 | 0.08 | 0 |
+| warm_up | dry | `cathedral_of_ash` | 6 | 4 | 2 von 6 (imani_reed) | 6 | 0.72 | 0.7 | 0.15 | 0 |
+| warm_up | dry | `machine_reign` | 6 | 6 | 1 von 6 (kira_pulse) | 6 | 0.34 | 0.7 | -0.06 | 0 |
+| warm_up | dry | `frostfire_run` | 6 | 5 | 2 von 6 (tex_rivers) | 6 | 0.53 | 0.4 | -0.15 | 0 |
+| headliner | dry | `iron_chorus` | 8 | 6 | 2 von 8 (imani_reed) | 8 | 0.64 | 1.9 | -0.10 | 0 |
+| headliner | dry | `razorline_riot` | 8 | 6 | 2 von 8 (tex_rivers) | 8 | 0.51 | 1.2 | -0.01 | 0 |
+| headliner | dry | `cathedral_of_ash` | 8 | 6 | 2 von 8 (luca_moretti) | 8 | 0.59 | 1.5 | -0.08 | 0 |
+| headliner | dry | `machine_reign` | 8 | 7 | 2 von 8 (nia_solara) | 8 | 0.53 | 0.9 | -0.14 | 0 |
+| headliner | dry | `frostfire_run` | 8 | 6 | 2 von 8 (kira_pulse) | 8 | 0.46 | 2.4 | 0.01 | 0 |
+| headliner | rain_front | `iron_chorus` | 4 | 3 | 2 von 4 (jax_monroe) | 4 | 1.60 | 0.6 | 0.14 | 0 |
+| headliner | rain_front | `razorline_riot` | 4 | 4 | 1 von 4 (jax_monroe) | 4 | 0.35 | 0.7 | 0.27 | 0 |
+| headliner | rain_front | `cathedral_of_ash` | 4 | 3 | 2 von 4 (zoe_volt) | 4 | 0.90 | 5.7 | -0.14 | 0 |
+| headliner | rain_front | `machine_reign` | 4 | 4 | 1 von 4 (kira_pulse) | 4 | 0.15 | 0.2 | 0.01 | 0 |
+| headliner | snow_front | `frostfire_run` | 4 | 2 | 3 von 4 (jax_monroe) | 4 | 1.56 | 1.6 | 0.21 | 0 |
+| encore | dry | `iron_chorus` | 3 | 2 | 2 von 3 (sage_chen) | 3 | 0.25 | 4.9 | 0.30 | 0 |
+| encore | dry | `razorline_riot` | 3 | 2 | 2 von 3 (leo_cruz) | 3 | 0.34 | 2.2 | 0.07 | 0 |
+| encore | dry | `cathedral_of_ash` | 3 | 3 | 1 von 3 (valen_koa) | 3 | 0.61 | 0.6 | 0.00 | 0 |
+| encore | dry | `machine_reign` | 3 | 2 | 2 von 3 (luca_moretti) | 3 | 0.45 | 5.8 | -0.37 | 0 |
+| encore | dry | `frostfire_run` | 3 | 2 | 2 von 3 (rhythm_kaur) | 3 | 0.36 | 2.4 | 0.41 | 0 |
+| legendary_set | dry | `iron_chorus` | 3 | 3 | 1 von 3 (nia_solara) | 3 | 0.67 | 2.4 | -0.13 | 0 |
+| legendary_set | dry | `razorline_riot` | 3 | 3 | 1 von 3 (zoe_volt) | 3 | 0.38 | 5.3 | 0.07 | 0 |
+| legendary_set | dry | `cathedral_of_ash` | 3 | 3 | 1 von 3 (imani_reed) | 3 | 0.09 | 1.3 | 0.15 | 0 |
+| legendary_set | dry | `machine_reign` | 3 | 3 | 1 von 3 (kira_pulse) | 3 | 0.04 | 1.3 | 0.10 | 0 |
+| legendary_set | dry | `frostfire_run` | 3 | 3 | 1 von 3 (rhythm_kaur) | 3 | 0.32 | 3.3 | 0.10 | 0 |
+
+## Fahrer: Siege, Podien, Platz
+
+| Profil | Wetter | Rennen | Fahrer | Siege | Siege (Anteil, Erwartung 8,3 %) | Podien | mittlerer Platz | Streuung des Platzes (Standardabweichung) | bester / schlechtester Platz |
+|---|---|---|---|---|---|---|---|---|---|
+| warm_up | dry | 30 | tex_rivers | 5 | 16.7 % | 10 | 5.50 | 3.55 | 1.0 / 12.0 |
+| warm_up | dry | 30 | sage_chen | 4 | 13.3 % | 10 | 5.53 | 3.68 | 1.0 / 12.0 |
+| warm_up | dry | 30 | imani_reed | 3 | 10.0 % | 10 | 5.67 | 3.46 | 1.0 / 12.0 |
+| warm_up | dry | 30 | rhythm_kaur | 2 | 6.7 % | 7 | 6.30 | 2.77 | 1.0 / 12.0 |
+| warm_up | dry | 30 | nia_solara | 1 | 3.3 % | 7 | 6.53 | 3.01 | 1.0 / 11.0 |
+| warm_up | dry | 30 | jax_monroe | 5 | 16.7 % | 8 | 6.63 | 3.89 | 1.0 / 12.0 |
+| warm_up | dry | 30 | kira_pulse | 3 | 10.0 % | 9 | 6.67 | 3.81 | 1.0 / 12.0 |
+| warm_up | dry | 30 | leo_cruz | 3 | 10.0 % | 8 | 6.83 | 3.74 | 1.0 / 12.0 |
+| warm_up | dry | 30 | mika_blaze | 2 | 6.7 % | 5 | 6.87 | 3.36 | 1.0 / 12.0 |
+| warm_up | dry | 30 | luca_moretti | 1 | 3.3 % | 6 | 6.97 | 3.53 | 1.0 / 12.0 |
+| warm_up | dry | 30 | valen_koa | 1 | 3.3 % | 6 | 7.03 | 2.93 | 1.0 / 12.0 |
+| warm_up | dry | 30 | zoe_volt | 0 | 0.0 % | 4 | 7.47 | 2.80 | 2.0 / 12.0 |
+| headliner | dry | 40 | kira_pulse | 4 | 10.0 % | 14 | 6.05 | 3.58 | 1.0 / 12.0 |
+| headliner | dry | 40 | zoe_volt | 3 | 7.5 % | 9 | 6.20 | 3.04 | 1.0 / 12.0 |
+| headliner | dry | 40 | sage_chen | 3 | 7.5 % | 11 | 6.30 | 3.36 | 1.0 / 12.0 |
+| headliner | dry | 40 | jax_monroe | 4 | 10.0 % | 13 | 6.35 | 3.58 | 1.0 / 12.0 |
+| headliner | dry | 40 | mika_blaze | 4 | 10.0 % | 10 | 6.40 | 3.50 | 1.0 / 12.0 |
+| headliner | dry | 40 | tex_rivers | 4 | 10.0 % | 12 | 6.40 | 3.72 | 1.0 / 12.0 |
+| headliner | dry | 40 | imani_reed | 4 | 10.0 % | 9 | 6.53 | 3.26 | 1.0 / 12.0 |
+| headliner | dry | 40 | luca_moretti | 6 | 15.0 % | 8 | 6.55 | 3.32 | 1.0 / 12.0 |
+| headliner | dry | 40 | rhythm_kaur | 4 | 10.0 % | 13 | 6.62 | 3.98 | 1.0 / 12.0 |
+| headliner | dry | 40 | nia_solara | 4 | 10.0 % | 8 | 6.65 | 3.48 | 1.0 / 12.0 |
+| headliner | dry | 40 | valen_koa | 0 | 0.0 % | 8 | 6.88 | 3.29 | 2.0 / 12.0 |
+| headliner | dry | 40 | leo_cruz | 0 | 0.0 % | 5 | 7.08 | 3.06 | 2.0 / 12.0 |
+| headliner | rain_front | 20 | jax_monroe | 3 | 15.0 % | 10 | 5.20 | 3.88 | 1.0 / 12.0 |
+| headliner | rain_front | 20 | kira_pulse | 5 | 25.0 % | 8 | 5.20 | 3.70 | 1.0 / 12.0 |
+| headliner | rain_front | 20 | leo_cruz | 0 | 0.0 % | 5 | 5.85 | 3.10 | 2.0 / 12.0 |
+| headliner | rain_front | 20 | sage_chen | 1 | 5.0 % | 4 | 6.00 | 2.98 | 1.0 / 12.0 |
+| headliner | rain_front | 20 | zoe_volt | 2 | 10.0 % | 5 | 6.20 | 3.30 | 1.0 / 12.0 |
+| headliner | rain_front | 20 | luca_moretti | 1 | 5.0 % | 5 | 6.40 | 3.17 | 1.0 / 12.0 |
+| headliner | rain_front | 20 | tex_rivers | 2 | 10.0 % | 6 | 6.55 | 3.43 | 1.0 / 11.0 |
+| headliner | rain_front | 20 | nia_solara | 1 | 5.0 % | 3 | 6.95 | 3.11 | 1.0 / 11.0 |
+| headliner | rain_front | 20 | valen_koa | 1 | 5.0 % | 2 | 6.95 | 2.85 | 1.0 / 12.0 |
+| headliner | rain_front | 20 | rhythm_kaur | 2 | 10.0 % | 5 | 7.30 | 3.44 | 1.0 / 12.0 |
+| headliner | rain_front | 20 | mika_blaze | 1 | 5.0 % | 3 | 7.55 | 3.50 | 1.0 / 12.0 |
+| headliner | rain_front | 20 | imani_reed | 1 | 5.0 % | 4 | 7.85 | 3.62 | 1.0 / 12.0 |
+| encore | dry | 15 | nia_solara | 1 | 6.7 % | 7 | 4.87 | 2.92 | 1.0 / 10.0 |
+| encore | dry | 15 | leo_cruz | 2 | 13.3 % | 4 | 5.07 | 3.09 | 1.0 / 11.0 |
+| encore | dry | 15 | sage_chen | 3 | 20.0 % | 5 | 5.40 | 3.28 | 1.0 / 12.0 |
+| encore | dry | 15 | rhythm_kaur | 3 | 20.0 % | 6 | 5.80 | 3.53 | 1.0 / 11.0 |
+| encore | dry | 15 | kira_pulse | 0 | 0.0 % | 4 | 6.33 | 2.94 | 2.0 / 11.0 |
+| encore | dry | 15 | jax_monroe | 2 | 13.3 % | 4 | 6.33 | 3.50 | 1.0 / 11.0 |
+| encore | dry | 15 | luca_moretti | 2 | 13.3 % | 3 | 6.73 | 3.57 | 1.0 / 12.0 |
+| encore | dry | 15 | imani_reed | 0 | 0.0 % | 2 | 6.93 | 3.07 | 2.0 / 12.0 |
+| encore | dry | 15 | tex_rivers | 1 | 6.7 % | 3 | 7.40 | 3.86 | 1.0 / 12.0 |
+| encore | dry | 15 | zoe_volt | 0 | 0.0 % | 2 | 7.47 | 3.01 | 2.0 / 12.0 |
+| encore | dry | 15 | mika_blaze | 0 | 0.0 % | 2 | 7.67 | 2.70 | 2.0 / 12.0 |
+| encore | dry | 15 | valen_koa | 1 | 6.7 % | 3 | 8.00 | 3.93 | 1.0 / 12.0 |
+| encore | rain_front | 8 | kira_pulse | 0 | 0.0 % | 3 | 4.62 | 2.39 | 2.0 / 8.0 |
+| encore | rain_front | 8 | mika_blaze | 2 | 25.0 % | 3 | 5.38 | 3.71 | 1.0 / 11.0 |
+| encore | rain_front | 8 | rhythm_kaur | 1 | 12.5 % | 2 | 5.50 | 2.87 | 1.0 / 9.0 |
+| encore | rain_front | 8 | nia_solara | 1 | 12.5 % | 3 | 6.12 | 3.79 | 1.0 / 12.0 |
+| encore | rain_front | 8 | jax_monroe | 1 | 12.5 % | 3 | 6.25 | 3.96 | 1.0 / 12.0 |
+| encore | rain_front | 8 | sage_chen | 1 | 12.5 % | 2 | 6.50 | 2.92 | 1.0 / 10.0 |
+| encore | rain_front | 8 | luca_moretti | 0 | 0.0 % | 1 | 6.62 | 3.00 | 3.0 / 12.0 |
+| encore | rain_front | 8 | imani_reed | 1 | 12.5 % | 3 | 6.75 | 3.70 | 1.0 / 11.0 |
+| encore | rain_front | 8 | zoe_volt | 0 | 0.0 % | 1 | 6.88 | 3.06 | 3.0 / 12.0 |
+| encore | rain_front | 8 | leo_cruz | 0 | 0.0 % | 2 | 7.38 | 3.74 | 2.0 / 12.0 |
+| encore | rain_front | 8 | valen_koa | 1 | 12.5 % | 1 | 7.75 | 3.42 | 1.0 / 12.0 |
+| encore | rain_front | 8 | tex_rivers | 0 | 0.0 % | 0 | 8.25 | 2.73 | 4.0 / 12.0 |
+| encore | wet_day | 8 | zoe_volt | 2 | 25.0 % | 3 | 4.88 | 3.06 | 1.0 / 9.0 |
+| encore | wet_day | 8 | sage_chen | 2 | 25.0 % | 4 | 5.50 | 3.87 | 1.0 / 12.0 |
+| encore | wet_day | 8 | mika_blaze | 2 | 25.0 % | 3 | 6.00 | 3.71 | 1.0 / 11.0 |
+| encore | wet_day | 8 | luca_moretti | 1 | 12.5 % | 3 | 6.00 | 3.74 | 1.0 / 12.0 |
+| encore | wet_day | 8 | jax_monroe | 0 | 0.0 % | 2 | 6.00 | 3.39 | 2.0 / 11.0 |
+| encore | wet_day | 8 | rhythm_kaur | 0 | 0.0 % | 2 | 6.12 | 2.71 | 2.0 / 10.0 |
+| encore | wet_day | 8 | nia_solara | 0 | 0.0 % | 1 | 7.00 | 3.24 | 2.0 / 11.0 |
+| encore | wet_day | 8 | kira_pulse | 0 | 0.0 % | 0 | 7.00 | 2.69 | 4.0 / 12.0 |
+| encore | wet_day | 8 | leo_cruz | 0 | 0.0 % | 2 | 7.12 | 3.69 | 2.0 / 12.0 |
+| encore | wet_day | 8 | valen_koa | 1 | 12.5 % | 2 | 7.25 | 3.96 | 1.0 / 12.0 |
+| encore | wet_day | 8 | tex_rivers | 0 | 0.0 % | 1 | 7.25 | 2.86 | 3.0 / 12.0 |
+| encore | wet_day | 8 | imani_reed | 0 | 0.0 % | 1 | 7.88 | 2.89 | 3.0 / 12.0 |
+| legendary_set | dry | 15 | luca_moretti | 0 | 0.0 % | 9 | 4.07 | 2.38 | 2.0 / 8.0 |
+| legendary_set | dry | 15 | zoe_volt | 4 | 26.7 % | 7 | 5.00 | 3.81 | 1.0 / 12.0 |
+| legendary_set | dry | 15 | leo_cruz | 0 | 0.0 % | 7 | 5.40 | 3.03 | 2.0 / 12.0 |
+| legendary_set | dry | 15 | mika_blaze | 1 | 6.7 % | 3 | 5.87 | 2.60 | 1.0 / 10.0 |
+| legendary_set | dry | 15 | imani_reed | 1 | 6.7 % | 3 | 6.20 | 3.27 | 1.0 / 12.0 |
+| legendary_set | dry | 15 | valen_koa | 1 | 6.7 % | 3 | 6.80 | 3.10 | 1.0 / 12.0 |
+| legendary_set | dry | 15 | nia_solara | 1 | 6.7 % | 5 | 6.87 | 3.48 | 1.0 / 12.0 |
+| legendary_set | dry | 15 | sage_chen | 2 | 13.3 % | 2 | 6.87 | 3.56 | 1.0 / 12.0 |
+| legendary_set | dry | 15 | kira_pulse | 2 | 13.3 % | 3 | 7.27 | 3.94 | 1.0 / 12.0 |
+| legendary_set | dry | 15 | rhythm_kaur | 1 | 6.7 % | 1 | 7.27 | 3.07 | 1.0 / 12.0 |
+| legendary_set | dry | 15 | tex_rivers | 1 | 6.7 % | 1 | 7.93 | 3.07 | 1.0 / 12.0 |
+| legendary_set | dry | 15 | jax_monroe | 1 | 6.7 % | 1 | 8.47 | 3.18 | 1.0 / 12.0 |
+| legendary_set | rain_front | 8 | imani_reed | 3 | 37.5 % | 5 | 4.62 | 4.03 | 1.0 / 12.0 |
+| legendary_set | rain_front | 8 | kira_pulse | 0 | 0.0 % | 2 | 4.88 | 2.15 | 2.0 / 8.0 |
+| legendary_set | rain_front | 8 | leo_cruz | 0 | 0.0 % | 3 | 5.38 | 2.74 | 2.0 / 9.0 |
+| legendary_set | rain_front | 8 | luca_moretti | 0 | 0.0 % | 3 | 5.88 | 3.30 | 2.0 / 12.0 |
+| legendary_set | rain_front | 8 | zoe_volt | 2 | 25.0 % | 2 | 5.88 | 4.11 | 1.0 / 12.0 |
+| legendary_set | rain_front | 8 | jax_monroe | 0 | 0.0 % | 2 | 6.12 | 2.98 | 2.0 / 11.0 |
+| legendary_set | rain_front | 8 | mika_blaze | 1 | 12.5 % | 2 | 6.75 | 3.53 | 1.0 / 12.0 |
+| legendary_set | rain_front | 8 | rhythm_kaur | 0 | 0.0 % | 1 | 7.12 | 3.30 | 2.0 / 11.0 |
+| legendary_set | rain_front | 8 | sage_chen | 1 | 12.5 % | 1 | 7.25 | 3.03 | 1.0 / 11.0 |
+| legendary_set | rain_front | 8 | nia_solara | 0 | 0.0 % | 1 | 7.50 | 3.32 | 2.0 / 12.0 |
+| legendary_set | rain_front | 8 | tex_rivers | 0 | 0.0 % | 1 | 7.88 | 2.71 | 3.0 / 12.0 |
+| legendary_set | rain_front | 8 | valen_koa | 1 | 12.5 % | 1 | 8.75 | 3.15 | 1.0 / 11.0 |
+| legendary_set | wet_day | 8 | jax_monroe | 2 | 25.0 % | 4 | 3.75 | 2.44 | 1.0 / 8.0 |
+| legendary_set | wet_day | 8 | tex_rivers | 0 | 0.0 % | 4 | 5.12 | 2.98 | 2.0 / 10.0 |
+| legendary_set | wet_day | 8 | rhythm_kaur | 2 | 25.0 % | 2 | 5.38 | 3.35 | 1.0 / 12.0 |
+| legendary_set | wet_day | 8 | leo_cruz | 1 | 12.5 % | 2 | 5.38 | 2.34 | 1.0 / 8.0 |
+| legendary_set | wet_day | 8 | nia_solara | 2 | 25.0 % | 2 | 5.75 | 3.15 | 1.0 / 10.0 |
+| legendary_set | wet_day | 8 | luca_moretti | 0 | 0.0 % | 1 | 5.75 | 2.77 | 2.0 / 11.0 |
+| legendary_set | wet_day | 8 | mika_blaze | 1 | 12.5 % | 3 | 6.00 | 3.81 | 1.0 / 12.0 |
+| legendary_set | wet_day | 8 | zoe_volt | 0 | 0.0 % | 3 | 6.25 | 3.27 | 2.0 / 11.0 |
+| legendary_set | wet_day | 8 | valen_koa | 0 | 0.0 % | 1 | 8.00 | 3.08 | 3.0 / 12.0 |
+| legendary_set | wet_day | 8 | imani_reed | 0 | 0.0 % | 0 | 8.12 | 2.47 | 4.0 / 11.0 |
+| legendary_set | wet_day | 8 | sage_chen | 0 | 0.0 % | 1 | 8.88 | 3.33 | 2.0 / 12.0 |
+| legendary_set | wet_day | 8 | kira_pulse | 0 | 0.0 % | 1 | 9.62 | 2.87 | 3.0 / 12.0 |
+
+## Was die Plätze erklärt
+
+| Profil | Wetter | Rennen | Siege des erfolgreichsten Fahrers (Anteil) | Spanne der mittleren Plätze (bester bis schlechtester) | Zufallsniveau der erklärten Varianz (12 Gruppen, nur Rauschen) | Erklärte Platzvarianz: Fahrer | Startplatz | Strecke | Zwischenfälle (Kontakte, Drehungen, Neustarts, Wände) | Boxenstopps |
+|---|---|---|---|---|---|---|---|---|---|---|
+| warm_up | dry | 30 | 5 von 30 (tex_rivers, 17 %) | 5.50 bis 7.47 | 3.1 % | 3.1 % | 6.8 % | 0.0 % | 1.3 % | 0.0 % |
+| headliner | dry | 40 | 6 von 40 (luca_moretti, 15 %) | 6.05 bis 7.08 | 2.3 % | 0.6 % | 2.9 % | 0.0 % | 0.5 % | 0.5 % |
+| headliner | rain_front | 20 | 5 von 20 (kira_pulse, 25 %) | 5.20 bis 7.85 | 4.6 % | 5.7 % | 9.2 % | 0.0 % | 0.6 % | 0.5 % |
+| encore | dry | 15 | 3 von 15 (rhythm_kaur, 20 %) | 4.87 bis 8.00 | 6.1 % | 8.4 % | 9.6 % | 0.0 % | 2.0 % | 0.2 % |
+| encore | rain_front | 8 | 2 von 8 (mika_blaze, 25 %) | 4.62 bis 8.25 | 11.6 % | 8.1 % | 14.3 % | 0.0 % | 0.0 % | 1.8 % |
+| encore | wet_day | 8 | 2 von 8 (mika_blaze, 25 %) | 4.88 bis 7.88 | 11.6 % | 5.9 % | 6.4 % | 0.0 % | 0.0 % | 0.0 % |
+| legendary_set | dry | 15 | 4 von 15 (zoe_volt, 27 %) | 4.07 bis 8.47 | 6.1 % | 12.1 % | 11.0 % | 0.0 % | 0.3 % | 3.0 % |
+| legendary_set | rain_front | 8 | 3 von 8 (imani_reed, 38 %) | 4.62 bis 8.75 | 11.6 % | 12.1 % | 10.4 % | 0.0 % | 0.6 % | 0.5 % |
+| legendary_set | wet_day | 8 | 2 von 8 (jax_monroe, 25 %) | 3.75 bis 9.62 | 11.6 % | 23.6 % | 24.2 % | 0.0 % | 0.2 % | 1.4 % |
+
+## Strategie: Stopps und ihre Vielfalt
+
+| Profil | Wetter | Fahrer-Rennen | ohne Stopp | ein Stopp | zwei und mehr | Stopprunden (Median, kleinste bis größte) | Rennen mit gleichem Stoppmuster aller zwölf wie ein anderes Rennen derselben Strecke | Rennen |
+|---|---|---|---|---|---|---|---|---|
+| warm_up | dry | 360 | 360 | 0 | 0 | kein Stopp | 25 | 30 |
+| headliner | dry | 480 | 381 | 99 | 0 | 2 (1 bis 5) | 7 | 40 |
+| headliner | rain_front | 240 | 139 | 101 | 0 | 3 (1 bis 5) | 1 | 20 |
+| headliner | snow_front | 48 | 23 | 25 | 0 | 3 (1 bis 4) | 0 | 4 |
+| encore | clearing_rain | 48 | 0 | 45 | 3 | 4 (1 bis 6) | 0 | 4 |
+| encore | dry | 180 | 49 | 123 | 8 | 4 (1 bis 7) | 0 | 15 |
+| encore | heavy_snow | 24 | 0 | 23 | 1 | 4 (3 bis 7) | 0 | 2 |
+| encore | rain_front | 96 | 13 | 70 | 13 | 4 (1 bis 7) | 0 | 8 |
+| encore | snow_front | 24 | 0 | 22 | 2 | 4 (3 bis 6) | 0 | 2 |
+| encore | wet_day | 96 | 1 | 80 | 15 | 4 (1 bis 7) | 0 | 8 |
+| legendary_set | clearing_rain | 48 | 0 | 36 | 12 | 5 (2 bis 8) | 0 | 4 |
+| legendary_set | dry | 180 | 7 | 159 | 14 | 5 (1 bis 9) | 0 | 15 |
+| legendary_set | heavy_snow | 24 | 0 | 7 | 17 | 5 (4 bis 9) | 0 | 2 |
+| legendary_set | rain_front | 96 | 0 | 58 | 38 | 5 (1 bis 9) | 0 | 8 |
+| legendary_set | snow_front | 24 | 0 | 14 | 10 | 5 (4 bis 8) | 0 | 2 |
+| legendary_set | wet_day | 96 | 0 | 44 | 52 | 5 (1 bis 9) | 0 | 8 |
+
+## Strategie: Gründe der Stopps
+
+| Profil | Wetter | Stopps (Rennen mit Protokoll) | Gründe (Anzahl) | mit Plan-Vorteil über dem Spielraum | Satzzustand beim Stopp (Median / kleinster) | Schaden beim Stopp > 0 | Wechsel auf Nass oder Schnee | Stopps ohne Grund |
+|---|---|---|---|---|---|---|---|---|
+| warm_up | dry | 0 in 30 Rennen | | | | | | |
+| headliner | dry | 62 (25) | TYRES 42, DAMAGE 13, UNDERCUT 6, COVER 1 | 62 von 62 | 0.729 / 0.400 | 54 | 0 | 0 |
+| headliner | rain_front | 101 (20) | WEATHER 51, UNDERCUT 20, TYRES 19, DAMAGE 7, COVER 4 | 101 von 101 | 0.596 / 0.266 | 49 | 64 | 0 |
+| headliner | snow_front | 25 (4) | WEATHER 10, TYRES 10, UNDERCUT 4, COVER 1 | 25 von 25 | 0.595 / 0.466 | 7 | 11 | 0 |
+| encore | clearing_rain | 51 (4) | WEATHER 32, TYRES 7, DAMAGE 5, UNDERCUT 5, COVER 2 | 51 von 51 | 0.436 / 0.000 | 35 | 0 | 0 |
+| encore | dry | 139 (15) | TYRES 76, DAMAGE 29, UNDERCUT 29, COVER 5 | 139 von 139 | 0.536 / 0.253 | 83 | 0 | 0 |
+| encore | heavy_snow | 25 (2) | TYRES 14, WEATHER 7, UNDERCUT 2, COVER 1, DAMAGE 1 | 25 von 25 | 0.485 / 0.000 | 7 | 9 | 0 |
+| encore | rain_front | 96 (8) | WEATHER 34, UNDERCUT 19, TYRES 18, DAMAGE 14, COVER 11 | 96 von 96 | 0.487 / 0.212 | 51 | 68 | 0 |
+| encore | snow_front | 26 (2) | WEATHER 18, UNDERCUT 4, TYRES 3, COVER 1 | 26 von 26 | 0.545 / 0.415 | 10 | 22 | 0 |
+| encore | wet_day | 110 (8) | TYRES 41, DAMAGE 33, UNDERCUT 21, COVER 15 | 110 von 110 | 0.340 / 0.000 | 97 | 0 | 0 |
+| legendary_set | clearing_rain | 60 (4) | WEATHER 26, DAMAGE 12, COVER 9, UNDERCUT 8, TYRES 5 | 60 von 60 | 0.332 / 0.000 | 49 | 0 | 0 |
+| legendary_set | dry | 187 (15) | TYRES 127, UNDERCUT 29, DAMAGE 20, COVER 11 | 187 von 187 | 0.420 / 0.014 | 92 | 0 | 0 |
+| legendary_set | heavy_snow | 41 (2) | TYRES 12, WEATHER 9, DAMAGE 8, COVER 7, UNDERCUT 5 | 41 von 41 | 0.299 / 0.000 | 15 | 12 | 0 |
+| legendary_set | rain_front | 135 (8) | WEATHER 67, UNDERCUT 27, DAMAGE 19, TYRES 16, COVER 6 | 135 von 135 | 0.423 / 0.000 | 63 | 92 | 0 |
+| legendary_set | snow_front | 34 (2) | WEATHER 21, TYRES 7, UNDERCUT 4, COVER 1, DAMAGE 1 | 34 von 34 | 0.411 / 0.262 | 14 | 23 | 0 |
+| legendary_set | wet_day | 151 (8) | DAMAGE 55, TYRES 38, UNDERCUT 34, COVER 24 | 151 von 151 | 0.247 / 0.000 | 135 | 0 | 0 |
+
+## Wetterwechsel gegen trocken
+
+| Profil | Strecke | Wetter | Rennen | verschiedene Sieger | Abstand 1.–2. (s, Median) | Siegerzeit gegen trocken (s, Median) | Fahrer mit Stopp | Anteil der Stopps vor der Hälfte der Runden | verschiedene Podien |
+|---|---|---|---|---|---|---|---|---|---|
+| headliner | `iron_chorus` | rain_front | 6 | 3 | 0.6 | +20.9 | 14 von 72 | - % | 6 |
+| headliner | `razorline_riot` | rain_front | 4 | 4 | 0.7 | +23.5 | 7 von 48 | - % | 4 |
+| headliner | `cathedral_of_ash` | rain_front | 6 | 5 | 5.7 | +15.1 | 41 von 72 | - % | 6 |
+| headliner | `machine_reign` | rain_front | 4 | 4 | 0.2 | +17.4 | 39 von 48 | - % | 4 |
+| headliner | `frostfire_run` | snow_front | 4 | 2 | 1.6 | +30.0 | 25 von 48 | - % | 4 |
+
+## Die Wettersaat allein
+
+| Profil | Strecke | Wetter | Rennsaat | Wettersaaten | Sieger je Wettersaat | Siegerzeit (s) | Rangkorrelation der Zielreihenfolgen (Paare, Median) |
+|---|---|---|---|---|---|---|---|
+| headliner | `cathedral_of_ash` | rain_front | 801 | 21, 22, 23 | rhythm_kaur, mika_blaze, kira_pulse | 697.9, 695.1, 705.5 | -0.20 |
+| headliner | `iron_chorus` | rain_front | 801 | 21, 22, 23 | kira_pulse, kira_pulse, kira_pulse | 538.1, 538.4, 559.1 | 0.47 |
+
+## Gleiche Ergebnisse bei verschiedenen Saaten
+
+Paare verschiedener Saaten auf derselben Strecke: 295; mit gleicher Zielreihenfolge, gleicher Siegerzeit oder gleichem Fingerabdruck: 0
+
+## Woher die Überholungen kommen
+
+| Profil | Wetter | Rennen | Überholungen je Rennen (Median) | Start (erste 15 s; Summe, Anteil) | Boxengasse | Neustart | Kontakt | Hindernis/Reifenschaden | Abkürzung/Sprung | kein Ereignis in der Nähe (Tempo, Linie) | Rangwechsel je Fahrer zwischen Rundenenden (Median) |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| warm_up | dry | 10 | 104 | 208 (21 %) | 0 (0 %) | 0 (0 %) | 92 (9 %) | 18 (2 %) | 333 (33 %) | 357 (35 %) | 1.0 |
+| headliner | dry | 15 | 175 | 333 (13 %) | 89 (4 %) | 2 (0 %) | 226 (9 %) | 28 (1 %) | 761 (30 %) | 1076 (43 %) | 1.0 |
+| headliner | rain_front | 8 | 172 | 180 (13 %) | 119 (8 %) | 2 (0 %) | 122 (9 %) | 35 (2 %) | 305 (22 %) | 654 (46 %) | 1.0 |
+| headliner | snow_front | 2 | 220 | 38 (9 %) | 38 (9 %) | 0 (0 %) | 32 (7 %) | 6 (1 %) | 187 (42 %) | 139 (32 %) | 1.5 |
+
+## Ereignisse in der Nähe der Überholungen gegen Zufall
+
+| Profil | Wetter | Überholungen (ohne Start) | Kontakt (5 s): beobachtet / Zufall | Hindernis oder Reifenschaden (8 s) | Abkürzung oder Sprung (8 s) | Neustart (8 s) | Boxengasse |
+|---|---|---|---|---|---|---|---|
+| warm_up | dry | 800 | 12 % / 10 % | 5 % / 2 % | 49 % / 36 % | 0 % / 0 % | 0 % (Zufall nicht bestimmt) |
+| headliner | dry | 2182 | 11 % / 15 % | 5 % / 3 % | 42 % / 44 % | 0 % / 0 % | 4 % (Zufall nicht bestimmt) |
+| headliner | rain_front | 1237 | 11 % / 15 % | 5 % / 4 % | 32 % / 40 % | 0 % / 0 % | 10 % (Zufall nicht bestimmt) |
+| headliner | snow_front | 402 | 9 % / 18 % | 2 % / 2 % | 50 % / 49 % | 0 % / 0 % | 9 % (Zufall nicht bestimmt) |
+
+## Ereignisse und Rivalitäten je Rennen (Median)
+
+| Profil | Wetter | Rennen | significant_collision | recovery | hazard_hit | tyre_damage | special_route_enter | special_route_complete | special_route_failed | pit_stop_done | weather_change | Rivalität: Stufenwechsel | gelöst | Paare | Rennen mit Rivalitätsereignis |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| warm_up | dry | 10 | 30 | 0 | 0 | 4 | 43 | 43 | 0 | 0 | 0 | 2 | 0 | 2 | 7 von 10 |
+| headliner | dry | 15 | 58 | 0 | 1 | 10 | 130 | 130 | 0 | 2 | 0 | 2 | 1 | 2 | 14 von 15 |
+| headliner | rain_front | 8 | 82 | 0 | 2 | 17 | 128 | 124 | 1 | 6 | 4 | 2 | 1 | 2 | 8 von 8 |
+| headliner | snow_front | 2 | 186 | 0 | 0 | 8 | 190 | 190 | 0 | 7 | 4 | 2 | 1 | 2 | 2 von 2 |
+

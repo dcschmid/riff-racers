@@ -357,6 +357,8 @@ S5-20 hat das Register der Abkürzungen und Sprünge gebaut und nichts am Spiel 
 
 ## 5. Nächste Schritte (nicht automatisch)
 
+Stand nach S5-31 (2026-12-05): **keine Spieländerung**; Variation in 172 gleich gefahrenen Rennen, 295 Saatenpaaren und 35 Ereignisläufen gemessen: gleiche Saat gleiches Rennen (87 Wiederholungen), keine identischen Ergebnisse, keine Fahrerdominanz in Warm-Up und Headliner, Überholungen überwiegend ohne Ereignis in der Nähe, alle 1 243 Stopps mit Grund; neu O-129 (Beobachtung) und O-130 (nicht getestet); nächstes Paket S5-32 nicht begonnen.
+
 Stand nach S5-30 (2026-12-04): **eine KI-Planungskorrektur (O-125, ohne Wirkung auf Tempo, Haftung, Zeit)**; Fairnessaudit in 83 Rennen und im Gate `fairness_audit` (203 Prüfungen): kein Tempo über der Kartgrenze, keine Teleports außer dem Respawn, Zielzeit = Gate-Durchgang, Wetter und Reifen für alle auf demselben Pfad; O-125 (KI-Fehler `ai.plan`) am 2026-12-05 nach Freigabe behoben (drei Zeilen in `pit/`), O-126 geschlossen (kein Pack-Pace-Effekt, zehn Paare), O-127 übergeben, O-128 offen (nicht getestet: Mensch, Pad, Engine, Co-op, Rewind-Wiedergabe); nächstes Paket S5-31 nicht begonnen.
 
 Stand nach S5-29 (2026-12-04): **keine Spieländerung**; lange Profile (Encore, Legendary Set) in 130 Rennen ausgewertet, Stopptermin nicht fest (Gegenversuch), keine Zwangsspirale, Integrität 0 Verletzungen; neu O-121 (erklärt), O-122 (Sprint 8), O-123 (Hypothese), O-124 (nicht gemessen); nächstes Paket S5-30 nicht begonnen.
@@ -391,3 +393,10 @@ Stand nach S5-26 (2026-12-04): Fairnessvergleich aller elf Abkürzungen und 16 R
 | O-126 | Feld schneller bei enteiltem Spieler? Zehn gekoppelte Paare: −2,6 s mit, −2,5 s ohne Pack-Pace. | kein Pack-Pace-Effekt, Streuung durch Verkehr; Pack-Pace bleibt (O-119) | **geschlossen** |
 | O-127 | Die Wertungszahl wechselt bei Gleichstand an der Spitze oft; Zeit und Zielreihenfolge hängen nicht daran. | entschieden: keine Änderung (richtige Abbildung des Gleichstands; `race.order` wird von der KI gelesen); Anzeige-Hysterese als HUD-Frage an Sprint 6/8 | **übergeben** |
 | O-128 | Nicht gemessen: **Mensch und Gamepad** (Reifenwahl und Boxenentscheidung im Regen, Respawn von Hand), **Engine** (Bildrate, `physics`-Schritt), **Co-op** (`coop/results.lua`), **Rewind-Wiedergabe** (`rewind/` ist von der Uhr-Prüfung ausgenommen), die Fingerabdrücke der zwei weiteren Cathedral-Abweichungen (Warm-Up 751, Headliner 731) einzeln zerlegt, 12-Fahrer-Rennen mit echtem Menschen im Ziel | an S5-34 (Controller/Accessibility), S5-35 (Radeon-Performance), S5-36 (Langzeittest) | **NOT TESTED** |
+
+## 4ad. Offene Punkte aus S5-31 (Belege in `06-race-variation.md`)
+
+| ID | Befund | Maßnahme / Empfehlung | Status |
+|---|---|---|---|
+| O-129 | Zwei Fahrer (valen_koa, leo_cruz) gewinnen in 40 Headliner-Rennen nie (beide mit Podien, 8 und 5); auf den langen Profilen erklären Fahrer (12,1 %, Zufall 6,1 %) und Startplatz (11,0 % bis 24,2 % bei 8 Rennen) etwas mehr Platzvarianz als Rauschen. | mehr Saaten auf Encore und Legendary Set (mindestens 10 je Zelle); keine Änderung der Persönlichkeiten (geschützt) | Beobachtung, **NOT MEASURED** (zu wenige Rennen) |
+| O-130 | Nicht getestet: Variation mit **Mensch** und **Gamepad**, **Engine** (Bahn auf Zentimeter), Ereignisläufe (`VE`) für Encore und Legendary Set, Opening Act (nur S5-28), Co-op. | S5-34 (Controller), S5-35 (Radeon-Performance), S5-36 (Langzeittest) | **NOT TESTED** |

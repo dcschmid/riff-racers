@@ -68,6 +68,12 @@ check(#clocks == 0, "a new writer of the race clock, the lap clock or a finish t
 -- `ai.plan` is the table of the route decisions ("<route>:<lap>"); nothing replaces it as a whole (the pit strategy kept its own plan there until S5-30, O-125, and lost the decisions with every re-evaluation)
 local replaced = scan(sim, {"ai%.plan%s*=[^=]", "ai%.plan%s*,"})
 check(#replaced == 0, "a module replaces the route decision table ai.plan: " .. (replaced[1] or ""))
+-- S5-31: the variation of a race comes from the seeded streams (core/ai/random.lua, core/weather/rng.lua: the race seed and the driver's identity), never from the global dice or the wall clock;
+-- the same seed is the same race. No module of the race, the AI, the karts, the pit, the track or the weather draws from math.random or reads the time of day.
+local dice_paths = {"game/main/runtime.lua"}
+for _, dir in ipairs({"game/core/race", "game/core/ai", "game/core/kart", "game/core/pit", "game/core/track", "game/core/weather"}) do for _, p in ipairs(files(dir)) do dice_paths[#dice_paths + 1] = p end end
+local dice = scan(dice_paths, {"math%.random", "os%.time", "os%.clock", "os%.date"})
+check(#dice == 0, "a race module draws from the global dice or the wall clock (the same seed must be the same race): " .. (dice[1] or ""))
 -- code that decides a kart's pace, grip, contact or recovery position never asks who is human
 local blind = {}
 for _, dir in ipairs({"game/core/kart", "game/core/ai"}) do for _, p in ipairs(files(dir)) do blind[#blind + 1] = p end end

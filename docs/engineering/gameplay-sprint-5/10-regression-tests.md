@@ -295,3 +295,22 @@ python3 tools/validation/run_lua.py tools/validation/fairness_probe.lua race hea
 python3 tools/validation/fairness_report.py docs/engineering/gameplay-sprint-5/baseline/S5-30-fairness-raw.txt
 python3 -m unittest tests.test_fairness_report
 ```
+
+## 15. S5-31: Variation (Gate und Messwerkzeug)
+
+| Test | Was er festhält |
+|---|---|
+| RL-V1 | `tests/fairness_audit.lua` (205 Prüfungen): in `game/core/{race,ai,kart,pit,track,weather}` und `game/main/runtime.lua` kein `math.random`, `os.time`, `os.clock`, `os.date`; die Variation kommt aus den gesäten Strömen (`ai/random.lua`, `weather/rng.lua`), gleiche Saat gleiches Rennen |
+| RL-V2 | `tests/test_variation_report.py` (9 Fälle): Rangkorrelation, Anteil der erklärten Varianz, Streuung über Saaten (verschiedene Sieger, gleiche Zielreihenfolge), identische Ergebnisse gefunden und verschiedene nicht, Stoppmuster, Fingerabdruck-Widerspruch zwischen Dateien, Ereigniszeilen und Ursachentabelle, Zufallsvergleich der Nähe |
+| RL-V3 | Wiederholbarkeit: `DM DIGEST` gleicher Schlüssel in mehreren Rohdateien gleich (87 Rennen); ein Widerspruch heißt, Werkzeug oder Spielcode haben sich verändert |
+
+Befehle:
+
+```text
+python3 tools/validation/run_lua.py tools/validation/difficulty_matrix_probe.lua race headliner iron_chorus 801 11 - - - slotai     # ein Rennen mit gleich gefahrenen Karts
+python3 tools/validation/run_lua.py tools/validation/variation_events_probe.lua race headliner iron_chorus 801 21 rain_front       # Ereignisse und Überholungen
+python3 tools/validation/variation_report.py docs/engineering/gameplay-sprint-5/baseline/S5-27-matrix-raw.txt docs/engineering/gameplay-sprint-5/baseline/S5-28-rounds-raw.txt docs/engineering/gameplay-sprint-5/baseline/S5-29-long-raw.txt docs/engineering/gameplay-sprint-5/baseline/S5-31-variation-raw.txt docs/engineering/gameplay-sprint-5/baseline/S5-31-variation-repeat-raw.txt docs/engineering/gameplay-sprint-5/baseline/S5-31-variation-events-raw.txt
+python3 -m unittest tests.test_variation_report
+```
+
+Hinweis: Rohdateien mit `variation-events` im Namen liest der Bericht als `VE`-Zeilen, alle anderen als `DM`-Zeilen.
