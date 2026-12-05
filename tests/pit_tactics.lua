@@ -133,7 +133,7 @@ check(rejoin.loss(field()) > 0, "a stop always costs time")
 local logged = field({lap = 3, condition = .2})
 local ai = logged.ai[6]
 ai.pit = true; ai.pit_reason = "TYRES"
-ai.plan = {pit = true, reason = "TYRES", advantage = 7.5, margin = 2, stay = 20, cost = 12.5, loss = 14}
+ai.pit_plan = {pit = true, reason = "TYRES", advantage = 7.5, margin = 2, stay = 20, cost = 12.5, loss = 14}
 logged.participants[6] = {type = "ai"}
 logged.pit_log = {}
 logged.pit.anchors = logged.pit.anchors

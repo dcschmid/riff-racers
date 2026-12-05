@@ -76,7 +76,7 @@ local function stoppers(s,condition,done,damage)
             k.tyres=tyres.new("dry");k.tyres.condition=condition;k.tyres.damage=damage or 0
             local d=s.race.drivers[id]
             d.laps=math.floor(done);d.progress=done*per;d.position=id
-            ai.stint,ai.pit_lap,ai.plan=nil,nil,nil
+            ai.stint,ai.pit_lap,ai.pit_plan=nil,nil,nil
             local plan=strategy.evaluate(s,id,k,ai,personality)
             asked=asked+1
             if plan and plan.pit then pits=pits+1;reasons[plan.reason]=(reasons[plan.reason] or 0)+1 end
@@ -140,7 +140,7 @@ do
         if ai and ai.resolved then
             local k=s.karts[id];k.tyres=tyres.new("dry");k.tyres.condition=.2
             s.race.drivers[id].laps=1;s.race.drivers[id].progress=#s.race.track.checkpoints*1.2
-            ai.plan=nil;ai.pit=nil
+            ai.pit_plan=nil;ai.pit=nil
             ai_pit.decide(s,id,k,ai,ai.resolved)
         end
     end

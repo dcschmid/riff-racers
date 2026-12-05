@@ -65,6 +65,9 @@ for _, p in ipairs(game) do if p:find("^game/core/") and not p:find("^game/core/
 local clocks = scan(sim, {"race%.elapsed%s*=[^=]", "%.finish_time%s*=[^=]", "%.lap_start%s*=[^=]", "gate_times%[[^%]]*%]%s*=[^=]", "%.lap_times%[[^%]]*%]%s*=[^=]"}, {
     ["game/core/race/manager.lua"] = true, ["game/core/coop/results.lua"] = true})      -- coop/results builds the result record of a finished race from the manager's values
 check(#clocks == 0, "a new writer of the race clock, the lap clock or a finish time: " .. (clocks[1] or ""))
+-- `ai.plan` is the table of the route decisions ("<route>:<lap>"); nothing replaces it as a whole (the pit strategy kept its own plan there until S5-30, O-125, and lost the decisions with every re-evaluation)
+local replaced = scan(sim, {"ai%.plan%s*=[^=]", "ai%.plan%s*,"})
+check(#replaced == 0, "a module replaces the route decision table ai.plan: " .. (replaced[1] or ""))
 -- code that decides a kart's pace, grip, contact or recovery position never asks who is human
 local blind = {}
 for _, dir in ipairs({"game/core/kart", "game/core/ai"}) do for _, p in ipairs(files(dir)) do blind[#blind + 1] = p end end

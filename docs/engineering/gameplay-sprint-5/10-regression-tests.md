@@ -282,6 +282,7 @@ Hinweis: die Auswertung liest die Rennen nach (Strecke, Profil, Saat, Wettersaat
 | RL-F2 | dasselbe Gate: **12 Respawn-Proben** (alle Gründe, KI und Mensch): Gates, Rundenzähler und Uhr unverändert, Kart auf der Straße, Straßenmeter nie gewonnen (≤ 0,5 m), Wertungszahl höchstens +10 m (Abkürzung); **Zielintegrität** (Zielzeit = Gate-Durchgang, Platz = Reihenfolge der Zielzeiten, alle im Ziel); **Typunabhängigkeit** (Slot 1 „human“ gegen „ai“ ohne Respawns: gleiche zwölf Zustände bei Tick 2400) |
 | RL-F3 | Gegenprobe (einmal von Hand): +3 % Haftung für KI-Karts in `runtime.lua` lässt RL-F2 scheitern; danach zurückgesetzt, `git status --short game` leer |
 | RL-F4 | `tests/test_fairness_report.py` (10 Fälle): Zeilenformat, Sprung mit Respawn im selben Schritt ist erklärt, Zähler der Integrität, Respawn-Tabelle, Spitzenwechsel nur bei Wechsel des Führenden, Gegenprobe ohne Pack-Pace, Typtabelle, Wettertabelle |
+| RL-F6 | Quelltextprüfung in `tests/fairness_audit.lua` (204 Prüfungen): kein Modul ersetzt `ai.plan` als Ganzes (die Strategie nutzt `ai.pit_plan`); `tests/race_length.lua` und `tests/pit_tactics.lua` setzen und löschen `ai.pit_plan` |
 | RL-F5 | Wiederholbarkeit: ein Rennen achtmal gleicher `DIGEST` (`e56e5238`); 24 von 30 Fingerabdrücke der Warm-Up-Rennen nach der Neufahrt gleich zur ersten Fahrt, sechs nicht (erste Fahrt verfälscht, siehe 05 §13.1) |
 
 Befehle:
