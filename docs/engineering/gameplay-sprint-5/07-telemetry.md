@@ -749,10 +749,10 @@ Rohdaten `baseline/S5-32-finish-raw.txt` (85 Rennen, `FI`-Zeilen), Auswertung `b
 | T-375 | Platz gegen Zielzeit, `finish_order`, Ergebniszeilen (85 Rennen) | 0 Widersprüche, 0 Gleichstände |
 | T-376 | Detektor gegen die aus den Zeiten neu berechnete Einordnung (alle Paare, strikte Grenzen) | jedes Paar unter 0,4 s hat einen Aufruf der richtigen Art; 0 Aufrufe für Paare darüber (313 Aufrufe, 311 Paare) |
 | T-377 | Ergebnisseite gegen die Zeiten | 36 von 36 Aufrufen richtig (Art, Platz, Lücke); 0 Aufrufe ohne Podiumskampf unter 0,4 s |
-| T-378 | Doppelter Aufruf desselben Paares | 2 von 311 Paaren, beide im selben Tick; ein Clip (harmlos, O-131) |
-| T-379 | Verbleib im Rewind-Pool: Foto-Finish Podium 2 / übriges Feld 12; knapp Podium 41 / übriges Feld 256 | eigener Clip 0 / 9 / 22 / 36; aufgegangen 1 / 2 / 16 / 175; nicht aufgenommen 1 / 1 / 3 / 45 (O-132) |
+| T-378 | Doppelter Aufruf desselben Paares | vor der Korrektur 2 von 311 Paaren (beide im selben Tick, ein Clip); nach der Korrektur 0 von 311 (O-131 behoben) |
+| T-379 | Verbleib im Rewind-Pool: Foto-Finish Podium 2 / übriges Feld 12; knapp Podium 41 / übriges Feld 256 | vorher: eigener Clip 0 / 9 / 22 / 36; aufgegangen 1 / 2 / 16 / 175; nicht aufgenommen 1 / 1 / 3 / 45. Nachher (Korrektur O-132): 2 / 9 / 22 / 35; 0 / 2 / 16 / 179; 0 / 1 / 3 / 42 |
 | T-380 | Kontakt oder Neustart zwischen erstem und letztem Einlauf | 11 Rennen, in allen 11 Platz, Zeit, Detektor, Ergebnisseite widerspruchsfrei |
-| T-381 | Wiederholung der 85 Rennen | 85 von 85 gleiche Fingerabdrücke |
+| T-381 | Wiederholung der 85 Rennen; danach vor/nach der Korrektur | 85 von 85 gleiche Fingerabdrücke; nach der Korrektur `FIN`- und `ROW`-Zeilen (Zielzeiten, Plätze, Ergebniszeilen) in 85 von 85 Rennen **bitgleich**, Fingerabdrücke von 3 Rennen ändern sich (Clips) |
 | T-382 | Häufigkeit natürlicher Foto-Finishes | 13 von 85 Rennen irgendwo (<0,05 s), 2 im Podiumskampf; in 486 älteren Rennen 61 / 94 (Zeit auf 1 ms) |
-| T-383 | Gates: `finish_integrity` 43 Prüfungen, `tests.test_finish_integrity_report` 7 OK, `tests.test_validate_suite` (154 Module), `protected-paths.sha256`, `git diff bac7c332 -- game game.project` leer | siehe `packages/S5-32.md` |
+| T-383 | Gates: `finish_integrity` 62 Prüfungen, `rewind` 191 Prüfungen, `tests.test_finish_integrity_report` 7 OK, `tests.test_validate_suite` (154 Module), `protected-paths.sha256`, `git diff bac7c332 -- game` nur `game/core/rewind/detect.lua`, `game.project` leer | siehe `packages/S5-32.md` |
 

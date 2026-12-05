@@ -12,7 +12,6 @@ FI FIN warm_up frostfire_run 901 11 - - #9 place=2 finish=296.806200724 laps=3 f
 FI FIN warm_up frostfire_run 901 11 - - #10 place=7 finish=297.753785249 laps=3 finished=true order=7
 FI FIN warm_up frostfire_run 901 11 - - #11 place=11 finish=302.033411505 laps=3 finished=true order=11
 FI FIN warm_up frostfire_run 901 11 - - #12 place=3 finish=296.810023962 laps=3 finished=true order=3
-FI EMIT warm_up frostfire_run 901 11 - - kind=photo focus=9 other=12 t=296.8167 accepted=true human=false
 FI EMIT warm_up frostfire_run 901 11 - - kind=photo focus=12 other=9 t=296.8167 accepted=true human=false
 FI EMIT warm_up frostfire_run 901 11 - - kind=finish focus=6 other=12 t=297.2167 accepted=true human=false
 FI EMIT warm_up frostfire_run 901 11 - - kind=finish focus=8 other=6 t=297.4500 accepted=true human=false
@@ -38,9 +37,9 @@ FI CLIP warm_up frostfire_run 901 11 - - kind=rivalry driver=2 other=5 time=150.
 FI CLIP warm_up frostfire_run 901 11 - - kind=shortcut driver=1 other=0 time=40.7333 score=80 start=37.7333 stop=44.7333
 FI CLIP warm_up frostfire_run 901 11 - - kind=multi_pass driver=11 other=1 time=31.1500 score=80 start=28.1500 stop=35.1500
 FI CLIP warm_up frostfire_run 901 11 - - kind=shortcut driver=1 other=0 time=177.2833 score=80 start=174.2833 stop=181.2833
-FI CLIP warm_up frostfire_run 901 11 - - kind=finish driver=1 other=5 time=299.8667 score=90 start=296.8667 stop=303.8667
+FI CLIP warm_up frostfire_run 901 11 - - kind=photo driver=12 other=9 time=296.8167 score=100 start=293.8167 stop=300.8167
 FI CLIPS warm_up frostfire_run 901 11 - - total=5
-FI DIGEST warm_up frostfire_run 901 11 - - 7a699c26
+FI DIGEST warm_up frostfire_run 901 11 - - 89c61605
 ### warm_up-cathedral_of_ash-901-w11----
 FI RACE warm_up cathedral_of_ash 901 11 - - laps=3 drivers=12 finished=12 elapsed=304.200 phase=finished slot1=human
 FI FIN warm_up cathedral_of_ash 901 11 - - #1 place=12 finish=304.188940780 laps=3 finished=true order=12
@@ -872,7 +871,6 @@ FI FIN warm_up machine_reign 905 11 - - #12 place=10 finish=297.602881859 laps=3
 FI EMIT warm_up machine_reign 905 11 - - kind=finish focus=4 other=11 t=294.4167 accepted=true human=false
 FI EMIT warm_up machine_reign 905 11 - - kind=finish focus=2 other=10 t=296.4167 accepted=true human=false
 FI EMIT warm_up machine_reign 905 11 - - kind=finish focus=6 other=2 t=296.6833 accepted=true human=false
-FI EMIT warm_up machine_reign 905 11 - - kind=photo focus=6 other=9 t=296.6833 accepted=true human=false
 FI EMIT warm_up machine_reign 905 11 - - kind=finish focus=9 other=2 t=296.6833 accepted=true human=false
 FI EMIT warm_up machine_reign 905 11 - - kind=photo focus=9 other=6 t=296.6833 accepted=true human=false
 FI EMIT warm_up machine_reign 905 11 - - kind=finish focus=5 other=3 t=297.3333 accepted=true human=false
@@ -894,9 +892,9 @@ FI CLIP warm_up machine_reign 905 11 - - kind=pass driver=11 other=7 time=276.61
 FI CLIP warm_up machine_reign 905 11 - - kind=multi_pass driver=5 other=11 time=98.4167 score=60 start=95.4167 stop=102.4167
 FI CLIP warm_up machine_reign 905 11 - - kind=shortcut driver=1 other=0 time=177.7333 score=80 start=174.7333 stop=181.7333
 FI CLIP warm_up machine_reign 905 11 - - kind=shortcut driver=1 other=0 time=79.0000 score=80 start=76.0000 stop=83.0000
-FI CLIP warm_up machine_reign 905 11 - - kind=photo driver=6 other=9 time=296.6833 score=80 start=293.6833 stop=300.6833
+FI CLIP warm_up machine_reign 905 11 - - kind=photo driver=9 other=6 time=296.6833 score=80 start=293.6833 stop=300.6833
 FI CLIPS warm_up machine_reign 905 11 - - total=5
-FI DIGEST warm_up machine_reign 905 11 - - 199a05c5
+FI DIGEST warm_up machine_reign 905 11 - - 199a05c8
 ### warm_up-iron_chorus-905-w11----
 FI RACE warm_up iron_chorus 905 11 - - laps=3 drivers=12 finished=12 elapsed=236.600 phase=finished slot1=human
 FI FIN warm_up iron_chorus 905 11 - - #1 place=5 finish=232.652013426 laps=3 finished=true order=5
@@ -3069,10 +3067,10 @@ FI FIN headliner cathedral_of_ash 931 21 rain_front - #9 place=10 finish=715.318
 FI FIN headliner cathedral_of_ash 931 21 rain_front - #10 place=1 finish=711.634287769 laps=7 finished=true order=1
 FI FIN headliner cathedral_of_ash 931 21 rain_front - #11 place=11 finish=724.221850959 laps=7 finished=true order=11
 FI FIN headliner cathedral_of_ash 931 21 rain_front - #12 place=8 finish=714.153711879 laps=7 finished=true order=8
-FI EMIT headliner cathedral_of_ash 931 21 rain_front - kind=photo focus=2 other=10 t=711.6833 accepted=false human=false
-FI EMIT headliner cathedral_of_ash 931 21 rain_front - kind=finish focus=6 other=5 t=712.6000 accepted=false human=false
-FI EMIT headliner cathedral_of_ash 931 21 rain_front - kind=finish focus=12 other=3 t=714.1667 accepted=false human=false
-FI EMIT headliner cathedral_of_ash 931 21 rain_front - kind=finish focus=9 other=8 t=715.3333 accepted=false human=false
+FI EMIT headliner cathedral_of_ash 931 21 rain_front - kind=photo focus=2 other=10 t=711.6833 accepted=true human=false
+FI EMIT headliner cathedral_of_ash 931 21 rain_front - kind=finish focus=6 other=5 t=712.6000 accepted=true human=false
+FI EMIT headliner cathedral_of_ash 931 21 rain_front - kind=finish focus=12 other=3 t=714.1667 accepted=true human=false
+FI EMIT headliner cathedral_of_ash 931 21 rain_front - kind=finish focus=9 other=8 t=715.3333 accepted=true human=false
 FI ROW headliner cathedral_of_ash 931 21 rain_front - valen_koa place=1 status=finished total=711.634287769
 FI ROW headliner cathedral_of_ash 931 21 rain_front - luca_moretti place=2 status=finished total=711.680479891
 FI ROW headliner cathedral_of_ash 931 21 rain_front - imani_reed place=3 status=finished total=712.361516389
@@ -3086,13 +3084,13 @@ FI ROW headliner cathedral_of_ash 931 21 rain_front - rhythm_kaur place=10 statu
 FI ROW headliner cathedral_of_ash 931 21 rain_front - nia_solara place=11 status=finished total=724.221850959
 FI ROW headliner cathedral_of_ash 931 21 rain_front - sage_chen place=12 status=finished total=738.009005610
 FI CALL headliner cathedral_of_ash 931 21 rain_front - kind=photo place=1 gap=0.046192122 winner=valen_koa other=luca_moretti detail=WIN BY 0.046 S
-FI CLIP headliner cathedral_of_ash 931 21 rain_front - kind=pass driver=1 other=6 time=613.9500 score=60 start=610.9500 stop=617.9500
 FI CLIP headliner cathedral_of_ash 931 21 rain_front - kind=pass driver=6 other=1 time=664.8667 score=60 start=661.8667 stop=668.8667
 FI CLIP headliner cathedral_of_ash 931 21 rain_front - kind=shortcut driver=1 other=0 time=319.6500 score=80 start=316.6500 stop=323.6500
 FI CLIP headliner cathedral_of_ash 931 21 rain_front - kind=shortcut driver=1 other=0 time=58.4167 score=80 start=55.4167 stop=62.4167
 FI CLIP headliner cathedral_of_ash 931 21 rain_front - kind=tyre_pass driver=2 other=1 time=692.2500 score=96 start=689.2500 stop=696.2500
+FI CLIP headliner cathedral_of_ash 931 21 rain_front - kind=photo driver=2 other=10 time=711.6833 score=100 start=708.6833 stop=715.6833
 FI CLIPS headliner cathedral_of_ash 931 21 rain_front - total=5
-FI DIGEST headliner cathedral_of_ash 931 21 rain_front - b407a0e9
+FI DIGEST headliner cathedral_of_ash 931 21 rain_front - 7ad5f1fa
 ### headliner-machine_reign-931-w21-rain_front--
 FI RACE headliner machine_reign 931 21 rain_front - laps=7 drivers=12 finished=12 elapsed=708.183 phase=finished slot1=human
 FI FIN headliner machine_reign 931 21 rain_front - #1 place=9 finish=704.637310758 laps=7 finished=true order=9

@@ -38,7 +38,8 @@ end
 local function cross(s,id,t)
     local r=s.race
     local f=1-(r.elapsed-t)/DT
-    assert(f>=0 and f<=1,"time not inside this tick: "..tostring(f))
+    assert(f>=-1e-6 and f<=1+1e-6,"time not inside this tick: "..tostring(f))
+    f=math.min(1,math.max(0,f))
     local L=.5
     manager.progress(r,id,gate.x-gate.nx*f*L,gate.z-gate.nz*f*L,gate.x+gate.nx*(1-f)*L,gate.z+gate.nz*(1-f)*L,.28)
 end
@@ -207,5 +208,43 @@ do
     check(body:find("bridge.current=runtime.new(",1,true)~=nil,"8: a restart builds a new runtime session")
     local g=assert(io.open("game/main/shell.lua","r"));local shell=g:read("a");g:close()
     check(shell:match('command=="retry" then(.-)\n    end')~=nil and shell:find("restart(self);session=bridge.current",1,true)~=nil,"8: the shell retry command calls restart before it starts the race")
+end
+-- ---- 9. a pair is named ONCE, also when both karts cross in the same tick (O-131) ----------------------------------------------------------------------------
+do
+    local calls=0
+    local orig=detect.emit
+    detect.emit=function(...) local k=select(2,...);if k=="photo" or k=="finish" then calls=calls+1 end;return orig(...) end
+    local s=session(12);warm(s,4)
+    local base=s.race.elapsed+.5
+    finish_all(s,{[4]=base,[5]=base})                 -- exactly equal times: the same tick for sure
+    detect.emit=orig
+    check(calls==1,"9: two karts over the line in the same tick are named once, not twice (calls "..calls..")")
+    check(s.race.finish_order[1]==4,"9: and the order is untouched")
+end
+-- ---- 10. a photo finish inside the podium keeps its place when the clip pool is full of better rated moments (O-132) -----------------------------------------------
+local function full_pool_session()
+    local s=session(12);warm(s,4)
+    for _,kind in ipairs({"rivalry","tyre_pass","gamble","pileup","undercut","shortcut"}) do
+        check(detect.emit(s,kind,1,2),"10: filler clip "..kind.." is accepted")
+        run_ticks(s,8)
+    end
+    check(#s.rewind.clips==C.max_clips,"10: the pool is full ("..#s.rewind.clips..")")
+    return s
+end
+do
+    local s=full_pool_session()
+    local base=s.race.elapsed+.5
+    finish_all(s,{[2]=base,[3]=base+.02})             -- places 1 and 2, AI against AI, a photo finish
+    local list=recorder.finish(s.rewind,s)
+    local found
+    for _,c in ipairs(list) do if c.kind=="photo" then found=c end end
+    check(found and found.score==100,"10: a podium photo finish of two AI karts is kept with the full score even when the pool is full of better rated moments")
+    check(#list<=C.max_clips,"10: the pool stays inside its limit")
+    local t=full_pool_session()
+    local b2=t.race.elapsed+.5
+    -- places 1 to 6 first, then a photo finish for places 7 and 8: not a podium contest, the AI discount and the pool limit apply as before
+    finish_all(t,{[2]=b2,[3]=b2+1,[4]=b2+2,[5]=b2+3,[6]=b2+4,[7]=b2+5,[8]=b2+5.02})
+    local photo=0;for _,c in ipairs(recorder.finish(t.rewind,t)) do if c.kind=="photo" then photo=photo+1 end end
+    check(photo==0,"10: a photo finish outside the podium still gives way to better rated moments in a full pool")
 end
 print("FINISH INTEGRITY PASS: "..checks.." assertions")

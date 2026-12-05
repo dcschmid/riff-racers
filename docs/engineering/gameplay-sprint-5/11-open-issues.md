@@ -357,7 +357,7 @@ S5-20 hat das Register der Abkürzungen und Sprünge gebaut und nichts am Spiel 
 
 ## 5. Nächste Schritte (nicht automatisch)
 
-Stand nach S5-32 (2026-12-05): **keine Spieländerung**; 85 ganze Rennen und ein deterministischer Test (43 Prüfungen): Platz und Zeit widerspruchsfrei, Detektor und Ergebnisseite stimmen mit den Zielzeiten überein; neu O-131 (harmlos), O-132 (Sprint 9: Clip-Pool kann einen Foto-Finish verwerfen), O-133 (nicht getestet); nächstes Paket S5-33 nicht begonnen.
+Stand nach S5-32 (2026-12-05): 85 ganze Rennen und ein deterministischer Test (62 Prüfungen): Platz und Zeit widerspruchsfrei, Detektor und Ergebnisseite stimmen mit den Zielzeiten überein; zwei kleine Korrekturen in `core/rewind/detect.lua` (O-131 ein Aufruf je Paar, O-132 Podiums-Foto-Finish ohne KI-Abzug), Zielzeiten und Plätze bitgleich; Rest von O-132 an Sprint 9, O-133 (nicht getestet); nächstes Paket S5-33 nicht begonnen.
 
 Stand nach S5-31 (2026-12-05): **keine Spieländerung**; Variation in 172 gleich gefahrenen Rennen, 295 Saatenpaaren und 35 Ereignisläufen gemessen: gleiche Saat gleiches Rennen (87 Wiederholungen), keine identischen Ergebnisse, keine Fahrerdominanz in Warm-Up und Headliner, Überholungen überwiegend ohne Ereignis in der Nähe, alle 1 243 Stopps mit Grund; neu O-129 (Beobachtung) und O-130 (nicht getestet); nächstes Paket S5-32 nicht begonnen.
 
@@ -407,7 +407,7 @@ Stand nach S5-26 (2026-12-04): Fairnessvergleich aller elf Abkürzungen und 16 R
 
 | ID | Befund | Maßnahme / Empfehlung | Status |
 |---|---|---|---|
-| O-131 | Im selben Tick einlaufende Karts rufen `detect.emit` zweimal (je Fahrer einmal) für dasselbe Paar; der Recorder fasst beide zu einem Clip zusammen (2 von 311 Paaren). | keine; als Nebenwirkung in den Eventvertrag aufgenommen (Sprint 9 darf auf „höchstens ein Clip je Paar“ bauen) | Beobachtung, kein Defekt |
-| O-132 | Der Riff-Rewind-Clip-Pool (6 Clips, 2 je Art, ein Clip je Fenster) kann einen Foto-Finish verwerfen: 1 von 2 Podiums-Foto-Finishes in 85 Rennen (Sieg mit 0,046 s, Pool voll mit höher bewerteten Clips), 3 von 41 knappen Podiumskämpfen; die Ergebnisseite nennt ihn trotzdem (aus den Zeiten). | Sprint 9 (Riff Rewind): Platz für geprüfte Zieleinläufe freihalten oder Wertung bei Podiumskämpfen anheben; `finish_integrity_report.py` zeigt den Effekt | an Sprint 9 übergeben |
+| O-131 | Im selben Tick einlaufende Karts riefen `detect.emit` zweimal (je Fahrer einmal) für dasselbe Paar; der Recorder fasste beide zu einem Clip zusammen (2 von 311 Paaren). | behoben in S5-32: ein Aufruf je Paar (`r.finish[j]`), Test Fall 9, 0 von 311 Paaren mit zwei Aufrufen | **behoben** 2026-12-05 |
+| O-132 | Der Riff-Rewind-Clip-Pool (6 Clips, 2 je Art, ein Clip je Fenster) konnte einen Foto-Finish verwerfen: 1 von 2 Podiums-Foto-Finishes in 85 Rennen (Sieg mit 0,046 s, Pool voll mit höher bewerteten Clips), 3 von 41 knappen Podiumskämpfen; die Ergebnisseite nennt ihn trotzdem (aus den Zeiten). | Podiums-Foto-Finish: behoben in S5-32 (kein KI-Abzug im Podiumskampf, Wert 100, Test Fall 10; 2 von 2 mit eigenem Clip). Rest (knappe Einläufe 3 von 41, Foto-Finish im übrigen Feld 1 von 12): Redaktion für Sprint 9, `finish_integrity_report.py` zeigt den Effekt | Podium **behoben**, Rest an Sprint 9 übergeben |
 | O-133 | Nicht getestet: Zieleinläufe mit **Mensch** und **Gamepad**, **Engine** (Bahn über die Linie, Bullet), Co-op, Rewind-Wiedergabe und HUD-Eventfolge, 3D-Siegerehrung, `classification_timeout` mit unfertigen Fahrern im Podiumskampf. | S5-34 (Controller), S5-35 (Radeon-Performance), S5-36 (Langzeittest), Sprint 9 | **NOT TESTED** |
 

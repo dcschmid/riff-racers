@@ -13,25 +13,24 @@ Rennen gelesen: 85, davon alle Fahrer im Ziel: 85
 
 | Aufrufe | davon `photo` | davon `finish` | angenommen | vom Cooldown/Recorder abgewiesen | Paare mit mindestens einem Aufruf | Paare mit mehr als einem Aufruf | davon im selben Tick |
 |---|---|---|---|---|---|---|---|
-| 313 | 16 | 297 | 250 | 63 | 311 | 2 | 2 |
+| 311 | 14 | 297 | 252 | 59 | 311 | 0 | 0 |
 
 ### Behaltene Clips und Aufruf der Ergebnisseite
 
 | Rennen mit Fotofinish-Paar | davon mit `photo`-Clip | Rennen mit knappem Paar | davon mit `finish`-Clip | Clips `photo`/`finish`, die ohne passendes Paar entstanden wären |
 |---|---|---|---|---|
-| 13 | 9 | 80 | 54 | 0 |
+| 13 | 11 | 80 | 53 | 0 |
 
 ### Verbleib der engen Einläufe im Riff-Rewind-Clip-Pool (Redaktion nach der Einordnung)
 
 | Gruppe | Paare | davon eigener Clip der Art | in einem überlappenden anderen Clip aufgegangen | nicht aufgenommen (Pool voll, Art-Grenze oder Mindestwert) |
 |---|---|---|---|---|
-| Fotofinish, Podiumskampf | 2 | 0 | 1 | 1 |
+| Fotofinish, Podiumskampf | 2 | 2 | 0 | 0 |
 | Fotofinish, übriges Feld | 12 | 9 | 2 | 1 |
 | knapp, Podiumskampf | 41 | 22 | 16 | 3 |
-| knapp, übriges Feld | 256 | 36 | 175 | 45 |
+| knapp, übriges Feld | 256 | 35 | 179 | 42 |
 
 - nicht aufgenommen: headliner frostfire_run 923 11 - -, Fotofinish, übriges Feld, Paar [11, 12], Abstand 0.0232 s, Aufrufe angenommen: ['true']
-- nicht aufgenommen: headliner cathedral_of_ash 931 21 rain_front -, Fotofinish, Podiumskampf, Paar [2, 10], Abstand 0.0462 s, Aufrufe angenommen: ['false']
 
 ### Kontakt oder Neustart in den letzten 8 s vor dem ersten Einlauf bis zum letzten
 
