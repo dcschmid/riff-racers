@@ -34,6 +34,42 @@
    "status": "pushed",
    "note": "rehearsal waived: owner decision 2026-11-30: rehearsal on the test page not needed, release directly",
    "at": "2026-11-30T20:47:58Z"
+  },
+  {
+   "project": "brimframe/riff-racers",
+   "version": "0.2.0-alpha.1",
+   "channel": "windows",
+   "manifest_sha256": "e807cdc913b699aed05733ba877c71aa811335a72be986fc5f5ee0c86bf9a517",
+   "status": "pushed",
+   "note": "rehearsal waived: owner waived: the test page riff-racers-upload-test does not exist (butler: invalid game), approved in chat 2026-12-06",
+   "at": "2026-12-06T20:37:53Z"
+  },
+  {
+   "project": "brimframe/riff-racers",
+   "version": "0.2.0-alpha.1",
+   "channel": "linux",
+   "manifest_sha256": "e807cdc913b699aed05733ba877c71aa811335a72be986fc5f5ee0c86bf9a517",
+   "status": "pushed",
+   "note": "rehearsal waived: owner waived: the test page riff-racers-upload-test does not exist (butler: invalid game), approved in chat 2026-12-06",
+   "at": "2026-12-06T20:38:22Z"
+  },
+  {
+   "project": "brimframe/riff-racers",
+   "version": "0.2.0-alpha.1",
+   "channel": "macos-arm64",
+   "manifest_sha256": "e807cdc913b699aed05733ba877c71aa811335a72be986fc5f5ee0c86bf9a517",
+   "status": "pushed",
+   "note": "rehearsal waived: owner waived: the test page riff-racers-upload-test does not exist (butler: invalid game), approved in chat 2026-12-06",
+   "at": "2026-12-06T20:39:32Z"
+  },
+  {
+   "project": "brimframe/riff-racers",
+   "version": "0.2.0-alpha.1",
+   "channel": "macos-intel",
+   "manifest_sha256": "e807cdc913b699aed05733ba877c71aa811335a72be986fc5f5ee0c86bf9a517",
+   "status": "pushed",
+   "note": "rehearsal waived: owner waived: the test page riff-racers-upload-test does not exist (butler: invalid game), approved in chat 2026-12-06",
+   "at": "2026-12-06T20:40:32Z"
   }
  ]
 }

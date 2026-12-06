@@ -1,0 +1,23 @@
+VALIDATE: 0.2.0-alpha.1 beta, commit 7c36f2c9ff4e, all 4 bundles complete, packages match the release manifest
+REHEARSAL WAIVED by the owner: owner waived: the test page riff-racers-upload-test does not exist (butler: invalid game), approved in chat 2026-12-06
+PUSH windows -> brimframe/riff-racers:windows (0.2.0-alpha.1)
+  butler: • Build is now processing, should be up in a bit.
+  butler: 
+  butler: Use the `butler status brimframe/riff-racers:windows` for more information.
+CONFIRMED windows: butler status shows the processed build at 0.2.0-alpha.1
+PUSH linux -> brimframe/riff-racers:linux (0.2.0-alpha.1)
+  butler: • Build is now processing, should be up in a bit.
+  butler: 
+  butler: Use the `butler status brimframe/riff-racers:linux` for more information.
+CONFIRMED linux: butler status shows the processed build at 0.2.0-alpha.1
+PUSH macos-arm64 -> brimframe/riff-racers:macos-arm64 (0.2.0-alpha.1)
+  butler: • Build is now processing, should be up in a bit.
+  butler: 
+  butler: Use the `butler status brimframe/riff-racers:macos-arm64` for more information.
+CONFIRMED macos-arm64: butler status shows the processed build at 0.2.0-alpha.1
+PUSH macos-intel -> brimframe/riff-racers:macos-intel (0.2.0-alpha.1)
+  butler: • Build is now processing, should be up in a bit.
+  butler: 
+  butler: Use the `butler status brimframe/riff-racers:macos-intel` for more information.
+CONFIRMED macos-intel: butler status shows the processed build at 0.2.0-alpha.1
+RELEASE COMPLETE: linux, macos-arm64, macos-intel, windows
