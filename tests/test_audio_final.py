@@ -111,7 +111,7 @@ class Freeze(unittest.TestCase):
         report = fa.freeze_audit(names, fa.scope_regex(), prot, game)
         self.assertEqual(report['violations'], [])
         self.assertEqual(report['protected_or_gameplay_violations'], [])
-        self.assertEqual(fa.game_project_diff(), ['+max_sound_data = 160'])
+        self.assertEqual(fa.game_project_diff(SPRINT_END), ['+max_sound_data = 160'])      # Sprint 4 ended here; later approved changes (S5U-03 [windows] app_icon) belong to their own sprint
 
 
 class Assets(unittest.TestCase):

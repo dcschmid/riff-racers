@@ -452,3 +452,52 @@ class Releases(unittest.TestCase):
                 self.assertEqual(versioning.read_version(root)['GAME_VERSION'],version)
             path.write_text('return {GAME_VERSION="1.0.0-beta.01",SAVE_VERSION=4,BUILD_CHANNEL="beta"}')
             with self.assertRaises(ValueError): versioning.read_version(root)
+
+
+class LinuxDesktopIntegration(unittest.TestCase):
+    """S5U-04: the Linux package carries a PNG icon and an optional per-user menu entry; nothing is installed unless the player runs the installer."""
+    META = dict(version='0.1.0-alpha.9', rc='', save_version=5, channel='beta', distribution='itch', build_id='b', commit='a' * 40, dirty=False, source_fingerprint='f' * 64)
+
+    def _bundle(self, directory):
+        from release import runtime
+        bundle = Path(directory) / 'RiffRacers'; bundle.mkdir()
+        runtime.common_files(bundle, self.META, 'linux')
+        return bundle
+
+    def test_linux_common_files_carry_icon_template_and_installer(self):
+        with tempfile.TemporaryDirectory() as directory:
+            bundle = self._bundle(directory)
+            self.assertEqual((bundle / 'riff-racers.png').read_bytes()[:8], b'\x89PNG\r\n\x1a\n')
+            self.assertTrue((bundle / 'install-desktop-entry').stat().st_mode & 0o111)
+            self.assertFalse((bundle / 'riff-racers.desktop.in').stat().st_mode & 0o111)
+            self.assertIn('install-desktop-entry', (bundle / 'README.txt').read_text())
+            self.assertIn('StartupWMClass=RIFF RACERS', (bundle / 'riff-racers.desktop.in').read_text())      # measured: the window's WM_CLASS is the project title
+            from release import runtime
+            windows = Path(directory) / 'win'; windows.mkdir(); runtime.common_files(windows, self.META, 'windows')
+            self.assertFalse((windows / 'riff-racers.png').exists())
+
+    def test_the_installer_writes_only_the_per_user_entry_with_the_real_folder(self):
+        import subprocess
+        with tempfile.TemporaryDirectory() as directory:
+            bundle = self._bundle(directory)
+            (bundle / 'riff-racers').write_text('#!/bin/sh\n'); (bundle / 'riff-racers').chmod(0o755)
+            data = Path(directory) / 'xdg'
+            env = dict(os.environ, XDG_DATA_HOME=str(data), HOME=str(Path(directory) / 'home'))
+            run = lambda *a: subprocess.run([str(bundle / 'install-desktop-entry'), *a], env=env, capture_output=True, text=True, cwd='/')
+            result = run(); self.assertEqual(result.returncode, 0, result.stderr)
+            entry = (data / 'applications/riff-racers.desktop').read_text()
+            self.assertIn('Exec=' + str(bundle) + '/riff-racers', entry)
+            self.assertIn('Icon=' + str(bundle) + '/riff-racers.png', entry)
+            self.assertNotIn('@', entry)
+            self.assertEqual(sorted(p.name for p in data.rglob('*') if p.is_file()), ['riff-racers.desktop'])
+            self.assertEqual(run('--remove').returncode, 0); self.assertFalse((data / 'applications/riff-racers.desktop').exists())
+            (bundle / 'riff-racers.png').unlink()
+            self.assertEqual(run().returncode, 2)
+
+    def test_linux_bundle_check_rejects_a_missing_icon(self):
+        with tempfile.TemporaryDirectory() as directory:
+            bundle = self._bundle(directory)
+            for name in ('game.projectc', 'game.arci', 'game.arcd', 'game.dmanifest'): (bundle / name).write_bytes(b'data')
+            for name in ('RIFFRACERS.x86_64', 'RIFFRACERS.opengl.x86_64', 'riff-racers'): (bundle / name).write_bytes(b'\x7fELF'); (bundle / name).chmod(0o755)
+            (bundle / 'riff-racers.png').unlink()
+            with self.assertRaisesRegex(ValueError, 'icon'): validation.inspect_bundle(bundle, 'linux')

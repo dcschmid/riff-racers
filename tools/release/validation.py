@@ -93,6 +93,9 @@ def inspect_bundle(bundle, platform):
         for engine in engines:
             if engine.read_bytes()[:4] != b'\x7fELF' or not engine.stat().st_mode & 0o111:
                 raise ValueError('Invalid Linux executable: ' + engine.name)
+        icon, installer, template = bundle / 'riff-racers.png', bundle / 'install-desktop-entry', bundle / 'riff-racers.desktop.in'
+        if not (icon.is_file() and installer.is_file() and template.is_file()) or icon.read_bytes()[:8] != b'\x89PNG\r\n\x1a\n' or not installer.stat().st_mode & 0o111:
+            raise ValueError('Linux icon, desktop template or installer missing or invalid')
         for name in ('libopenal.so.1', 'libGLU.so.1', 'libOpenGL.so.0', 'libsndio.so.7', 'libbsd.so.0', 'libmd.so.0'):
             if not (bundle / 'lib' / name).is_file(): raise ValueError('Missing Linux runtime library: ' + name)
     elif platform == 'windows':

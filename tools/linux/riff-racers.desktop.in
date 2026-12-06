@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Riff Racers
+Comment=Arcade kart racing with a rock soundtrack (early alpha test build)
+Exec=@EXEC@
+Icon=@ICON@
+Terminal=false
+Categories=Game;
+StartupWMClass=RIFF RACERS

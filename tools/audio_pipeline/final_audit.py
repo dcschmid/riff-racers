@@ -159,9 +159,9 @@ def freeze_audit(names, regex, protected_hits=None, gameplay_hits=None):
             'protected_or_gameplay_violations': bad, 'ok': not violations and not bad}
 
 
-def game_project_diff():
-    """The lines `game.project` gained or lost since the base: the approval A-13 allows exactly one line."""
-    diff = git('diff', '-U0', BASE, 'HEAD', '--', 'game.project').stdout
+def game_project_diff(end='HEAD'):
+    """The lines `game.project` gained or lost between the base and `end` (default HEAD): the approval A-13 allows exactly one line for Sprint 4."""
+    diff = git('diff', '-U0', BASE, end, '--', 'game.project').stdout
     return [l for l in diff.splitlines() if l[:1] in '+-' and not l.startswith(('+++', '---'))]
 
 

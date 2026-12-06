@@ -92,9 +92,15 @@ def common_files(bundle, metadata, platform):
         'BUILD_ID=' + metadata['build_id'], 'COMMIT=' + metadata['commit'],
         'DIRTY=' + str(metadata['dirty']).lower(), 'SOURCE_FINGERPRINT=' + metadata['source_fingerprint']))
     (bundle / 'build-info.txt').write_text(text + '\n')
+    if platform == 'linux':
+        # S5U-04: a PNG icon and an optional per-user menu entry; nothing is installed unless the player runs install-desktop-entry
+        shutil.copy2(ROOT / 'assets/branding/icon/png/riff_racers_icon_512.png', bundle / 'riff-racers.png')
+        shutil.copy2(ROOT / 'tools/linux/riff-racers.desktop.in', bundle / 'riff-racers.desktop.in')
+        shutil.copy2(ROOT / 'tools/linux/install-desktop-entry', bundle / 'install-desktop-entry')
+        (bundle / 'install-desktop-entry').chmod(0o755)
     (bundle / 'README.txt').write_text(
         'Riff Racers Alpha v' + metadata['version'] + ('+rc.' + str(metadata['rc']) if metadata.get('rc') else '') + ' (early test build)\n' +
-        {'linux': 'Launch ./riff-racers from this folder. Ubuntu 22.04+ x86_64 and graphics drivers required.\n',
+        {'linux': 'Launch ./riff-racers from this folder. Ubuntu 22.04+ x86_64 and graphics drivers required.\nOptional: ./install-desktop-entry adds a menu entry with the game icon for your user only (./install-desktop-entry --remove undoes it).\n',
          'windows': 'Launch RiffRacers.exe. This Windows build has not been tested on real Windows hardware yet.\n',
          'html5': 'Serve this folder over HTTP(S); open index.html. Click or press a key to enable audio.\n'}[platform] +
         'Player saves/settings are outside the application files; never delete them when replacing this folder.\n'
