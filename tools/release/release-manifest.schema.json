@@ -61,6 +61,12 @@
         },
         "html5": {
           "$ref": "#/$defs/artifact"
+        },
+        "macos-x86_64": {
+          "$ref": "#/$defs/artifact"
+        },
+        "macos-arm64": {
+          "$ref": "#/$defs/artifact"
         }
       }
     },

@@ -1,0 +1,13 @@
+ROUTE razorline_riot catwalk_cut pad       v=22 | outcome=complete gate_t=7.18 walls=0 recovery=0 deck_offroad=0 jumps=1 takeoff_v=22.4 landing_v=22.1 air=1.20 impact=10.4
+ROUTE razorline_riot catwalk_cut pad_noisy v=22 | outcome=complete gate_t=7.17 walls=0 recovery=0 deck_offroad=0 jumps=1 takeoff_v=22.2 landing_v=22.5 air=1.20 impact=10.4
+ROUTE razorline_riot catwalk_cut road      v=22 | outcome=open gate_t=8.93 walls=0 recovery=0 deck_offroad=0 jumps=0 takeoff_v=- landing_v=- air=- impact=-
+ROUTE razorline_riot catwalk_cut pad25     v=25 | outcome=complete gate_t=6.48 walls=0 recovery=0 deck_offroad=0 jumps=1 takeoff_v=25.0 landing_v=25.0 air=1.20 impact=10.4
+ROUTE razorline_riot catwalk_cut road25    v=25 | outcome=open gate_t=8.05 walls=0 recovery=0 deck_offroad=0 jumps=0 takeoff_v=- landing_v=- air=- impact=-
+ROUTE razorline_riot catwalk_cut pad18     v=18 | outcome=complete gate_t=8.62 walls=0 recovery=0 deck_offroad=0 jumps=1 takeoff_v=18.6 landing_v=19.1 air=1.23 impact=11.0
+ROUTE razorline_riot catwalk_cut road18    v=18 | outcome=open gate_t=10.67 walls=0 recovery=0 deck_offroad=0 jumps=0 takeoff_v=- landing_v=- air=- impact=-
+ROUTE razorline_riot catwalk_cut pad14     v=14 | outcome=failed:recovery gate_t=- walls=1 recovery=9 deck_offroad=59 jumps=1 takeoff_v=14.6 landing_v=0.3 air=1.45 impact=14.5
+ROUTE razorline_riot catwalk_cut road14    v=14 | outcome=open gate_t=13.45 walls=0 recovery=0 deck_offroad=0 jumps=0 takeoff_v=- landing_v=- air=- impact=-
+ROUTE razorline_riot catwalk_cut pad10     v=10 | outcome=failed:recovery gate_t=- walls=1 recovery=9 deck_offroad=59 jumps=1 takeoff_v=10.4 landing_v=10.0 air=1.45 impact=14.5
+ROUTE razorline_riot catwalk_cut road10    v=10 | outcome=open gate_t=18.35 walls=0 recovery=0 deck_offroad=0 jumps=0 takeoff_v=- landing_v=- air=- impact=-
+ROUTE razorline_riot catwalk_cut lat15     v=22 | outcome=complete gate_t=7.18 walls=0 recovery=0 deck_offroad=0 jumps=1 takeoff_v=22.2 landing_v=23.0 air=1.20 impact=10.4
+ROUTE razorline_riot catwalk_cut lat30     v=22 | outcome=complete gate_t=7.18 walls=0 recovery=0 deck_offroad=0 jumps=1 takeoff_v=22.5 landing_v=22.2 air=1.20 impact=10.4

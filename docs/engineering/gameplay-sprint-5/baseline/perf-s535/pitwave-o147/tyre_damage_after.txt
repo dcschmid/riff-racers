@@ -1,0 +1,6 @@
+RR_EV {"amount":0.298,"cause":"collision","driver_id":3,"event":"tyre_damage","lap":1,"position":6,"serious":false,"t":135.133,"total":0.298,"w":1796536438.549}
+RR_EV {"amount":0.298,"cause":"collision","driver_id":9,"event":"tyre_damage","lap":1,"position":5,"serious":false,"t":135.133,"total":0.298,"w":1796536438.549}
+RR_EV {"amount":0.132,"cause":"collision","driver_id":2,"event":"tyre_damage","lap":1,"position":11,"serious":false,"t":141.75,"total":0.132,"w":1796536445.168}
+RR_EV {"amount":0.132,"cause":"collision","driver_id":11,"event":"tyre_damage","lap":1,"position":12,"serious":false,"t":141.75,"total":0.132,"w":1796536445.168}
+RR_EV {"amount":0.149,"cause":"collision","driver_id":2,"event":"tyre_damage","lap":3,"position":11,"serious":false,"t":249.583,"total":0.281,"w":1796536553.072}
+RR_EV {"amount":0.149,"cause":"collision","driver_id":11,"event":"tyre_damage","lap":3,"position":12,"serious":false,"t":249.583,"total":0.281,"w":1796536553.073}

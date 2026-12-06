@@ -1,0 +1,71 @@
+LP L-01 accel_window kart=hard_rock_kart from=0.0 dv_1s=15.81 mean_accel=15.81 accel_first_step=17.00 accel_last_step=14.67 formula_at_from=17.00 speed_end=15.81
+LP L-01 accel_window kart=hard_rock_kart from=5.0 dv_1s=15.11 mean_accel=15.11 accel_first_step=16.25 accel_last_step=14.03 formula_at_from=16.25 speed_end=20.11
+LP L-01 accel_window kart=hard_rock_kart from=10.0 dv_1s=14.42 mean_accel=14.42 accel_first_step=15.50 accel_last_step=13.38 formula_at_from=15.50 speed_end=24.42
+LP L-01 accel_window kart=hard_rock_kart from=15.0 dv_1s=10.00 mean_accel=10.00 accel_first_step=14.76 accel_last_step=0.00 formula_at_from=14.76 speed_end=25.00
+LP L-01 accel_window kart=hard_rock_kart from=20.0 dv_1s=5.00 mean_accel=5.00 accel_first_step=14.01 accel_last_step=0.00 formula_at_from=14.01 speed_end=25.00
+LP L-01 accel_window kart=hard_rock_kart from=23.0 dv_1s=2.00 mean_accel=2.00 accel_first_step=13.56 accel_last_step=0.00 formula_at_from=13.56 speed_end=25.00
+LP L-01 accel_window kart=hard_rock_kart from=24.5 dv_1s=0.50 mean_accel=0.50 accel_first_step=13.33 accel_last_step=0.00 formula_at_from=13.33 speed_end=25.00
+LP L-01 analog_throttle kart=hard_rock_kart pedal=0.25 accel_at_10=3.88 ratio_to_full=0.250
+LP L-01 analog_throttle kart=hard_rock_kart pedal=0.50 accel_at_10=7.75 ratio_to_full=0.500
+LP L-01 analog_throttle kart=hard_rock_kart pedal=0.75 accel_at_10=11.63 ratio_to_full=0.750
+LP L-01 analog_throttle kart=hard_rock_kart pedal=1.00 accel_at_10=15.50 ratio_to_full=1.000
+LP L-01 top_edge kart=hard_rock_kart top=25.00 accel_last_step_below_cap=13.311 first_step_at_cap_t=1.67 accel_there=6.988
+LP L-02 braking kart=hard_rock_kart case=dry from=15.0 pedal=1.0 time_to_stop=0.58 distance=4.2 decel_mean=25.71 brake_scale=1.000
+LP L-02 braking kart=hard_rock_kart case=dry from=15.0 pedal=0.5 time_to_stop=1.15 distance=8.5 decel_mean=13.04 brake_scale=1.000
+LP L-02 braking kart=hard_rock_kart case=dry from=25.0 pedal=1.0 time_to_stop=0.97 distance=11.8 decel_mean=25.86 brake_scale=1.000
+LP L-02 braking kart=hard_rock_kart case=dry from=25.0 pedal=0.5 time_to_stop=1.92 distance=23.8 decel_mean=13.04 brake_scale=1.000
+LP L-02 braking kart=hard_rock_kart case=wet0.85 from=15.0 pedal=1.0 time_to_stop=0.65 distance=4.7 decel_mean=23.08 brake_scale=0.901
+LP L-02 braking kart=hard_rock_kart case=wet0.85 from=15.0 pedal=0.5 time_to_stop=1.28 distance=9.5 decel_mean=11.69 brake_scale=0.901
+LP L-02 braking kart=hard_rock_kart case=wet0.85 from=25.0 pedal=1.0 time_to_stop=1.07 distance=13.1 decel_mean=23.44 brake_scale=0.901
+LP L-02 braking kart=hard_rock_kart case=wet0.85 from=25.0 pedal=0.5 time_to_stop=2.13 distance=26.5 decel_mean=11.72 brake_scale=0.901
+LP L-02 braking kart=hard_rock_kart case=rain1.0 from=15.0 pedal=1.0 time_to_stop=0.67 distance=4.8 decel_mean=22.50 brake_scale=0.880
+LP L-02 braking kart=hard_rock_kart case=rain1.0 from=15.0 pedal=0.5 time_to_stop=1.32 distance=9.7 decel_mean=11.39 brake_scale=0.880
+LP L-02 braking kart=hard_rock_kart case=rain1.0 from=25.0 pedal=1.0 time_to_stop=1.10 distance=13.4 decel_mean=22.73 brake_scale=0.880
+LP L-02 braking kart=hard_rock_kart case=rain1.0 from=25.0 pedal=0.5 time_to_stop=2.18 distance=27.1 decel_mean=11.45 brake_scale=0.880
+LP L-02 braking kart=hard_rock_kart case=dry+tyre0.3 from=15.0 pedal=1.0 time_to_stop=0.58 distance=4.2 decel_mean=25.71 brake_scale=1.000
+LP L-02 braking kart=hard_rock_kart case=dry+tyre0.3 from=15.0 pedal=0.5 time_to_stop=1.15 distance=8.5 decel_mean=13.04 brake_scale=1.000
+LP L-02 braking kart=hard_rock_kart case=dry+tyre0.3 from=25.0 pedal=1.0 time_to_stop=0.92 distance=10.6 decel_mean=27.27 brake_scale=1.000
+LP L-02 braking kart=hard_rock_kart case=dry+tyre0.3 from=25.0 pedal=0.5 time_to_stop=1.77 distance=20.3 decel_mean=14.15 brake_scale=1.000
+LP L-02 braking kart=hard_rock_kart case=dry+tyre0.0 from=15.0 pedal=1.0 time_to_stop=0.58 distance=4.2 decel_mean=25.71 brake_scale=1.000
+LP L-02 braking kart=hard_rock_kart case=dry+tyre0.0 from=15.0 pedal=0.5 time_to_stop=1.15 distance=8.5 decel_mean=13.04 brake_scale=1.000
+LP L-02 braking kart=hard_rock_kart case=dry+tyre0.0 from=25.0 pedal=1.0 time_to_stop=0.88 distance=9.9 decel_mean=28.30 brake_scale=1.000
+LP L-02 braking kart=hard_rock_kart case=dry+tyre0.0 from=25.0 pedal=0.5 time_to_stop=1.68 distance=18.5 decel_mean=14.85 brake_scale=1.000
+LP L-02 braking kart=hard_rock_kart case=rain1.0+tyre0.3 from=15.0 pedal=1.0 time_to_stop=0.67 distance=4.8 decel_mean=22.50 brake_scale=0.880
+LP L-02 braking kart=hard_rock_kart case=rain1.0+tyre0.3 from=15.0 pedal=0.5 time_to_stop=1.32 distance=9.7 decel_mean=11.39 brake_scale=0.880
+LP L-02 braking kart=hard_rock_kart case=rain1.0+tyre0.3 from=25.0 pedal=1.0 time_to_stop=1.02 distance=11.7 decel_mean=24.59 brake_scale=0.880
+LP L-02 braking kart=hard_rock_kart case=rain1.0+tyre0.3 from=25.0 pedal=0.5 time_to_stop=1.98 distance=22.5 decel_mean=12.61 brake_scale=0.880
+LP L-02 tyre_effect kart=hard_rock_kart dist_25_new=11.81 dist_25_spent=9.91 difference=-1.903
+LP L-03 gas_to_brake kart=hard_rock_kart from=20.0 max_speed_step=0.433 at_t=1.02 (limit_by_force=0.433) max_accel_change_per_s=1560 at_t=1.02 speed_end=-7.00
+LP L-03 brake_to_gas kart=hard_rock_kart from=20.0 max_speed_step=0.433 at_t=0.02 (limit_by_force=0.433) max_accel_change_per_s=2580 at_t=1.02 speed_end=24.84
+LP L-03 toggle_0.1s kart=hard_rock_kart from=15.0 max_speed_step=0.433 at_t=0.12 (limit_by_force=0.433) max_accel_change_per_s=2575 at_t=2.82 speed_end=-0.34
+LP L-03 both_pedals_from_20 kart=hard_rock_kart from=20.0 max_speed_step=0.200 at_t=0.02 (limit_by_force=0.433) max_accel_change_per_s=343 at_t=2.72 speed_end=-7.00
+LP L-03 both_pedals_from_0 kart=hard_rock_kart from=0.0 max_speed_step=0.150 at_t=0.25 (limit_by_force=0.433) max_accel_change_per_s=360 at_t=0.80 speed_end=-7.00
+LP L-03 gas_full_brake_half_from_20 kart=hard_rock_kart from=20.0 max_speed_step=0.017 at_t=0.02 (limit_by_force=0.433) max_accel_change_per_s=0 at_t=0.03 speed_end=22.44
+LP L-03 lift_off_coast kart=hard_rock_kart from=20.0 max_speed_step=0.233 at_t=0.02 (limit_by_force=0.433) max_accel_change_per_s=783 at_t=0.38 speed_end=22.00
+LP L-03 hold_brake_after_stop kart=hard_rock_kart from=10.0 max_speed_step=0.433 at_t=0.02 (limit_by_force=0.433) max_accel_change_per_s=1200 at_t=0.67 speed_end=-7.00
+LP L-03 both_pedals_stuck_timer kart=hard_rock_kart stuck_after_3s=0.00 speed=7.00 forward=-7.00
+LP L-04 landing kart=hard_rock_kart pedals=gas landed_step=30 speed_before=19.098 speed_after=19.334 dv_landing_step=0.2357 dv_expected_for_pedal=0.2335 dv_next_step=0.2351
+LP L-04 landing kart=hard_rock_kart pedals=brake landed_step=30 speed_before=-0.567 speed_after=-1.000 dv_landing_step=-0.4333 dv_expected_for_pedal=-0.4333 dv_next_step=-0.4333
+LP L-04 landing kart=hard_rock_kart pedals=coast landed_step=30 speed_before=11.275 speed_after=11.250 dv_landing_step=-0.0250 dv_expected_for_pedal=-0.0250 dv_next_step=-0.0250
+LP L-04 landing kart=hard_rock_kart pedals=gas_then_brake_at_landing landed_step=30 speed_before=19.098 speed_after=19.334 dv_landing_step=0.2357 dv_expected_for_pedal=0.0000 dv_next_step=-0.4333
+LP L-04 ramp_jump_gas kart=hard_rock_kart landed_t=0.88 accel_min_around_landing=0.000 accel_max_around_landing=13.421 speed_end=25.00
+LP L-05 limits kart=hard_rock_kart maximum_speed=25.00 speed_multiplier=1.000 top=25.00 offroad=15.50 boost_cap=38.0 reverse=7.0 acceleration=17.0 falloff=0.22 braking_force=26.0 coast_drag=1.50
+LP L-05 top_by_condition kart=hard_rock_kart case=dry speed_40s=25.00 traction_scale=1.000 speed_scale=1.000 t_to_95pct_of_dry_top=1.57
+LP L-05 top_by_condition kart=hard_rock_kart case=wet0.85 speed_40s=25.00 traction_scale=0.967 speed_scale=1.000 t_to_95pct_of_dry_top=1.63
+LP L-05 top_by_condition kart=hard_rock_kart case=rain1.0 speed_40s=25.00 traction_scale=0.960 speed_scale=1.000 t_to_95pct_of_dry_top=1.63
+LP L-05 top_by_condition kart=hard_rock_kart case=dry+tyre0.3 speed_40s=21.98 traction_scale=0.813 speed_scale=0.879 t_to_95pct_of_dry_top=never
+LP L-05 top_by_condition kart=hard_rock_kart case=dry+tyre0.0 speed_40s=20.32 traction_scale=0.711 speed_scale=0.813 t_to_95pct_of_dry_top=never
+LP L-05 boost kart=hard_rock_kart peak_speed_1s=33.00 speed_after_0.5s_brake_under_boost=12.00
+LP L-06 above_cap case=offroad_from_25_brake current_time=0.78 current_dist=8.1 current_v_0.5s=7.27 variant_time=0.97 variant_dist=11.8 variant_v_0.5s=12.00
+LP L-06 above_cap case=offroad_from_25_coast current_time=0.35 current_dist=7.0 current_v_0.5s=15.27 variant_time=0.37 variant_dist=7.3 variant_v_0.5s=15.30
+LP L-06 above_cap case=offroad_from_25_gas current_time=0.37 current_dist=7.3 current_v_0.5s=15.50 variant_time=0.37 variant_dist=7.3 variant_v_0.5s=15.50
+LP L-06 above_cap case=spent_tyres_from_25_brake current_time=0.88 current_dist=9.9 current_v_0.5s=9.83 variant_time=0.97 variant_dist=11.8 variant_v_0.5s=12.00
+LP L-06 above_cap case=spent_tyres_from_25_coast current_time=0.18 current_dist=4.1 current_v_0.5s=19.85 variant_time=0.18 variant_dist=4.1 variant_v_0.5s=19.85
+LP L-06 above_cap case=pit_pace_16_from_25_brake current_time=0.80 current_dist=8.4 current_v_0.5s=7.67 variant_time=0.97 variant_dist=11.8 variant_v_0.5s=12.00
+LP L-06 above_cap case=pit_pace_16_from_25_coast current_time=0.33 current_dist=6.7 current_v_0.5s=15.75 variant_time=0.35 variant_dist=7.1 variant_v_0.5s=15.77
+LP L-06 above_cap case=after_boost_33_brake current_time=1.12 current_dist=16.3 current_v_0.5s=16.10 variant_time=1.27 variant_dist=20.7 variant_v_0.5s=20.00
+LP L-06 above_cap case=after_boost_33_coast current_time=0.30 current_dist=8.6 current_v_0.5s=24.70 variant_time=0.32 variant_dist=9.1 variant_v_0.5s=24.73
+LP L-06 above_cap case=dry_from_25_brake current_time=0.97 current_dist=11.8 current_v_0.5s=12.00 variant_time=0.97 variant_dist=11.8 variant_v_0.5s=12.00
+LP L-07 contact kart=hard_rock_kart case=glancing_15deg_incidence speed_before=20.00 speed_after_push=17.39 accel_first_step_gas=14.49 accel_min_during_1s_gas=13.48 speed_after_1s=25.00
+LP L-07 contact kart=hard_rock_kart case=oblique_45deg_incidence speed_before=20.00 speed_after_push=12.73 accel_first_step_gas=15.65 accel_min_during_1s_gas=13.51 speed_after_1s=23.56
+LP L-07 contact kart=hard_rock_kart case=head_on speed_before=20.00 speed_after_push=0.00 accel_first_step_gas=17.00 accel_min_during_1s_gas=14.67 speed_after_1s=15.81

@@ -1,0 +1,17 @@
+#!/bin/sh
+# Optional, per-user: adds a Riff Racers entry (with icon) to your application menu.
+# Run it from the unpacked game folder; it writes only ~/.local/share/applications/riff-racers.desktop
+# (or $XDG_DATA_HOME/applications). It never needs root and never touches the game files.
+# Remove the entry again with:  ./install-desktop-entry --remove
+set -eu
+base=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+target="${XDG_DATA_HOME:-$HOME/.local/share}/applications/riff-racers.desktop"
+if [ "${1:-}" = '--remove' ]; then rm -f -- "$target"; printf 'Removed %s\n' "$target"; exit 0; fi
+[ -x "$base/riff-racers" ] || { printf 'Run this from the unpacked game folder (riff-racers not found next to it)\n' >&2; exit 2; }
+[ -f "$base/riff-racers.png" ] || { printf 'riff-racers.png not found next to it\n' >&2; exit 2; }
+[ -f "$base/riff-racers.desktop.in" ] || { printf 'riff-racers.desktop.in not found next to it\n' >&2; exit 2; }
+case "$base" in *[!A-Za-z0-9_./+-]*) printf 'The folder path contains characters a menu entry cannot quote safely; move the folder to a simple path first\n' >&2; exit 2 ;; esac
+mkdir -p -- "$(dirname -- "$target")"
+sed -e "s|@EXEC@|$base/riff-racers|" -e "s|@ICON@|$base/riff-racers.png|" "$base/riff-racers.desktop.in" > "$target"
+chmod 644 -- "$target"
+printf 'Installed %s\nThe game folder must stay where it is; run this again after moving it.\n' "$target"

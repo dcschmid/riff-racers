@@ -176,7 +176,7 @@ function fixed_update(self,dt)
         sound.play("#music"); self.music_started=true
     end
     for i,k in ipairs(session.karts) do
-        go.set_position(vmath.vector3(k.x,k.y,k.z),self.objects[i])
+        go.set_position(vmath.vector3(k.x,k.y+racer_view.lift(self.racer_view,i),k.z),self.objects[i])        -- the landing spring (S5-10): model height only, kart.y stays the physics
         go.set_rotation(vmath.quat_rotation_y(k.yaw)*vmath.quat_rotation_x(k.pitch+racer_view.pitch(self.racer_view,i))*vmath.quat_rotation_z(k.roll),self.objects[i])
     end
     require("game.main.smoke_feedback").step(self,session,dt)

@@ -1,0 +1,23 @@
+INFO:TEXC: Selected AVX-512 (F+BW)
+2026-12-06 18:47:46 INFO     
+2026-12-06 18:47:47 INFO    Engine build took 0,405000 s 
+2026-12-06 18:47:52 INFO    Creating task builder with a fixed thread pool executor using 22 threads 
+2026-12-06 18:47:52 INFO    Build tasks 
+2026-12-06 18:48:05 INFO    Generating the resource graph 
+2026-12-06 18:48:09 INFO    Generating the resource graph took 3,909000 s 
+2026-12-06 18:48:09 INFO    Creation of the excluded resources list. 
+2026-12-06 18:48:09 INFO    Creation of the excluded resources list took 0,000000 s 
+2026-12-06 18:48:09 INFO    GameProjectBuilder.createArchive 
+2026-12-06 18:48:09 INFO    Creating archive entries with a fixed thread pool executor using 22 threads 
+2026-12-06 18:48:13 INFO    GameProjectBuilder.createArchive took 4,400000 
+2026-12-06 18:48:13 INFO    buildManifestData begin 
+2026-12-06 18:48:13 INFO    ManifestBuilder.buildManifestData took 0,023000 
+2026-12-06 18:48:13 INFO    buildManifestData begin 
+2026-12-06 18:48:13 INFO    ManifestBuilder.buildManifestData took 0,018000 
+2026-12-06 18:48:13 INFO    Writing the resource graph to json 
+2026-12-06 18:48:14 INFO    Writing the resource graph to json took 0,031000 s 
+2026-12-06 18:48:14 INFO    Build tasks took 21,947000 s 
+2026-12-06 18:48:14 INFO    Using extender binary for x86_64-macos 
+2026-12-06 18:48:14 INFO    x86_64-macos exe: /tmp/claude-1000/s/627413336361/scratchpad/s5u06/src/build/x86_64-osx/dmengine (7161640 bytes) 
+2026-12-06 18:48:14 INFO    Bundle binary: /tmp/claude-1000/s/627413336361/scratchpad/s5u06/intel/bundle/RIFF RACERS.app/Contents/MacOS/RIFFRACERS (7161640 bytes) 
+Time profiler report creation took 0,10 seconds

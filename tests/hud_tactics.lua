@@ -125,7 +125,7 @@ end
 s,m=racing("assist_requested")
 v=adv(m,s,.6)
 p=v.pit
-check(p.machine and p.line=="PIT ENTRY APPROACHING" and p.sub=="180 M  -  EST. REJOIN P6-12","requested, lane mouth 180 m ahead: the entry notice, the metres and the rejoin estimate ("..p.line.." | "..p.sub..")")
+check(p.machine and p.line=="PIT ENTRY APPROACHING" and p.sub=="180 M  -  EST. REJOIN P5-6","requested, lane mouth 180 m ahead: the entry notice, the metres and the rejoin estimate ("..p.line.." | "..p.sub..")")
 check(p.hint=="T: CANCEL" and p.kicker=="","the button that cancels is named; no OPTIONAL: the stop is already asked for")
 s.karts[1].track_distance=s.track.points[6].distance-1500
 s.karts[1].assist_cache=nil
@@ -142,6 +142,22 @@ s,m=racing("assist_pick")
 v=adv(m,s,.6,{pit_key="LEFT FACE"})
 check(v.pit.sub=="NEXT SET RAIN" and v.pit.hint=="LEFT FACE: CHANGE SET" and v.pit.line:find("BOX 01",1,true),"next set: "..v.pit.sub.." | "..v.pit.hint)
 check(not v.pit.sub:find("PIT KEY",1,true),"the placeholder 'PIT KEY' is gone")
+-- S5-34 (O-139): in the last 45 m to the booked box the name line says what the box wants (the stop needs the kart almost still), before that it names the driver
+s.track.pitlane=s.track.pitlane or {};s.track.pitlane.anchors={bays={{x=0,z=0,s=100}}}
+local kart=s.karts[1]
+kart.x,kart.z=120,0;s.clock.time=s.clock.time+1;kart.assist_cache=nil
+v=adv(m,s,.6,{pit_key="LEFT FACE"})
+check(v.pit.line:find("BOX 01 / ",1,true) and not v.pit.line:find("BRAKE",1,true),"120 m from the box: the driver's name, no brake word ("..v.pit.line..")")
+kart.x=44;s.clock.time=s.clock.time+1;kart.assist_cache=nil
+v=adv(m,s,.6,{pit_key="LEFT FACE"})
+check(v.pit.line=="BOX 01 / BRAKE TO STOP" and v.pit.sub=="NEXT SET RAIN" and v.pit.hint=="LEFT FACE: CHANGE SET","44 m from the box: BRAKE TO STOP, the next-set row stays ("..v.pit.line..")")
+kart.x=46;s.clock.time=s.clock.time+1;kart.assist_cache=nil
+v=adv(m,s,.6,{pit_key="LEFT FACE"})
+check(not v.pit.line:find("BRAKE",1,true),"46 m: still the name (the zone is 45 m)")
+kart.x=10;kart.pit.state="PIT_STOPPED";s.clock.time=s.clock.time+1;kart.assist_cache=nil
+v=adv(m,s,.6,{pit_key="LEFT FACE"})
+check(not v.pit.line:find("BRAKE",1,true),"stopped in the box: the brake word is gone ("..v.pit.line..")")
+check(not ("BRAKE TO STOP"):upper():find("MUST"),"the brake word is a hint, not an order word")
 
 -- 5. The advice is held, then the plain line returns, and it does not blink. -------------------------------------------------------------
 s,m=racing("assist_dry")

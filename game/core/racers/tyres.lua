@@ -70,9 +70,11 @@ function M.reset(t)
 end
 -- How dry the road is, 0..1 (1 = dry, also with the weather system off). A wet or snowy road locks no wheel and makes no tyre smoke:
 -- there the spray (render/weather_spray.lua) takes over.
-function M.dry(session)
+-- With a kart, the road under THAT kart (its band of the local surface, k.road_local: the racing line dries before its side, a roof stays drier): the numbers the grip and the spray read.
+function M.dry(session,kart)
     local w=session and session.weather
     if not (w and w.enabled) then return 1 end
+    w=kart and kart.road_local or w
     return clamp(1-math.max((w.road_wetness or 0)/.3,(w.snow_amount or 0)/.1),0,1)
 end
 -- The glow of a disc (0..1, the shader's `heat`) for a raw heat.

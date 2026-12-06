@@ -69,6 +69,17 @@ PLANS = {
     'pits': [
         dict(track='iron_chorus', difficulty='encore', finish=True, after='track_select', limit=1500, checks=6, check_every=100, leave=None),
     ],
+    # Sprint 5 / S5-36: THE LONG RACE: legendary set (11 laps, twelve karts, the AI's own stops) with the weather on, to the flag, results, RETRY from the results, a different track straight after
+    's536_long': [
+        dict(track='iron_chorus', difficulty='legendary_set', finish=True, after='retry', limit=2700, checks=8, check_every=100, hold=20, pauses=1, leave='track_select'),
+        dict(track='frostfire_run', difficulty='warm_up', finish=True, after='track_select', limit=900, leave=None),
+    ],
+    # Sprint 5 / S5-36: RETRY WHILE A KART IS IN THE PIT LANE (the lane holds a bay and a request), then a different track, then the same again: restart, track change and leaving with a lane in use
+    's536_pit_restart': [
+        dict(track='iron_chorus', difficulty='legendary_set', retry_in_pit=2, hold=10, leave='track_select'),
+        dict(track='razorline_riot', difficulty='legendary_set', retry_in_pit=1, hold=10, leave='track_select'),
+        dict(track='iron_chorus', difficulty='legendary_set', retry_in_pit=1, hold=10, leave='main_menu'),
+    ],
     # `--all-drivers`: one cycle per engine, the track is the driver's (the plan keeps the cycle of the track `--tracks` names)
     'drivers': [dict(track=t, hold=15, pauses=1, retries=1, leave='track_select') for t in TRACKS],
 }
@@ -336,6 +347,23 @@ class Soak(Driver):
                 return
         raise TimeoutError('the race did not advance %s s in %d s of wall time (from %.2f)' % (seconds, seconds * 3 + 40, start))
 
+    def lane_in_use(self, since=0):
+        """Karts that are in the pit lane right now: the lane's own debug trail (RIFF_PIT state=PIT_ENTRY ... state=RACING released) counted from `since`; a restart rebuilds the session, so the count restarts with the mark."""
+        text = self.text(since)
+        return len(re.findall(r'RIFF_PIT state=PIT_ENTRY', text)) - len(re.findall(r'RIFF_PIT state=RACING released', text))
+
+    def wait_lane_busy(self, since, limit=900, states=('PIT_SERVICING', 'PIT_STOPPED', 'PIT_RELEASE', 'PIT_EXIT', 'PIT_APPROACH')):
+        """Race on (checking the race clock, never pausing) until a kart sits in the lane in one of `states`, then return that state. A race that does not open its lane inside `limit` wall seconds is a finding."""
+        deadline = time.monotonic() + limit
+        while time.monotonic() < deadline:
+            self.lock_ok()
+            if self.lane_in_use(since) > 0:
+                seen = re.findall(r'RIFF_PIT state=(PIT_\w+)', self.text(since))
+                if seen and seen[-1] in states:
+                    return seen[-1]
+            time.sleep(.4)
+        raise TimeoutError('no kart in the pit lane within %d s of wall time' % limit)
+
     def leave(self, how):
         """From a running race: Pause -> TRACK SELECT (YES); `main_menu` goes on with Esc to the main menu."""
         self.pause_open()
@@ -396,6 +424,18 @@ class Soak(Driver):
                 time.sleep(1.5)
             self.snapshot('menu after cycle', track=track, settle=2.0, menu=True)
             return
+        for n in range(1, spec.get('retry_in_pit', 0) + 1):
+            mark = self.mark()
+            state = self.wait_lane_busy(mark)
+            self.pause_open()                                         # the pause menu stops the race; the lane keeps its state (bay, request, service) under it
+            busy_at_retry = self.lane_in_use(mark)
+            self.step('RETRY with the lane in use', retry_in_pit=n, state=state, karts_in_lane=busy_at_retry)
+            again = self.pause_command('retry', None)
+            self.wait(r'RACE_INTRO phase=fly', again, 60, 'the opening after RETRY in the pit lane')
+            self.skip_to_race(again)
+            time.sleep(3.0)
+            self.snapshot('restart in pit %d racing +3' % n, track=track, retry_state=state, karts_in_lane=busy_at_retry, lane_in_use_after=self.lane_in_use(again))
+            self.hold_racing(6)
         self.hold_racing(spec.get('hold', 20))
         self.snapshot('racing +%d s' % spec.get('hold', 20), track=track)
         self.pause_resume(track, spec.get('pauses', 0))
@@ -463,7 +503,7 @@ def run(args):
     configs += list(args.extra or [])                                  # more engine configurations (a development switch of one part of the sprint, for a same-build A/B)
     if args.driver:
         configs.append('racing.review_driver=' + args.driver)
-    if args.plan in ('rain', 'snow', 'pits'):
+    if args.plan in ('rain', 'snow', 'pits', 's536_long', 's536_pit_restart'):
         configs += ['racing.weather=on', 'racing.weather_preset=' + (args.preset or ('heavy_snow' if args.plan == 'snow' else 'heavy_rain')), 'racing.graphics_quality=MEDIUM']
     project = Path(args.project) if args.project else None            # a game tree built elsewhere (the baseline of the comparison): the same engine binary, the same steps
     result: dict = dict(plan=args.plan, driver=args.driver, backend=args.backend, extra=list(args.extra or []), project=str(project) if project else 'build/default (the tree under test)', cycles=plan, errors=[], configs=configs)

@@ -188,7 +188,7 @@ function M.think(session,id,kart,ai,pers)
     local d=session.race.drivers[id]
     local w=session.weather
     local stamp=(d.laps or 0)*1000+(w.key or 0)*10+(kart.tyres.damage_events or 0)+#(session.pit_log or {})*100000+math.floor(session.clock.time/10)*7
-    local plan=ai.plan
+    local plan=ai.pit_plan
     -- One full evaluation per slice of the clock for the whole field: twelve drivers that all notice a weather change in the same tick
     -- are served one after the other (a decision tick later each), never in one frame.
     local stale=not plan or plan.stamp~=stamp
@@ -203,7 +203,7 @@ function M.think(session,id,kart,ai,pers)
         plan=ok and M.evaluate(session,id,kart,ai,pers) or {pit=false,reason="STAY OUT"}
         plan=plan or {pit=false,reason="STAY OUT"}
         plan.stamp=stamp
-        ai.plan=plan
+        ai.pit_plan=plan          -- its own field: `ai.plan` holds the route decisions of ai/navigation and ai/special ("<route>:<lap>"), which a replaced table lost (S5-30, O-125)
     end
     return plan.pit and plan or nil
 end

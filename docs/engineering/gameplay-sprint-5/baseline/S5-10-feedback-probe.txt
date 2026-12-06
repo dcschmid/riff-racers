@@ -1,0 +1,33 @@
+FB FB-01 weight_transfer brake 0.5 s from 25 m/s: peak_dive=2.86 deg at 1.57s (limit 2.86 deg); full throttle 1.5 s: peak_squat=2.86 deg; swing_past_the_limit=0.000 deg
+FB FB-01 weight_transfer time_to_settle (|pitch| under 0.17 deg, the kart holding a steady speed): after the brake ends at 1.5 s = 0.53s; after the throttle phase ends at 6.5 s = 0.00s; pitch_at_the_end=-0.0003 deg; response PITCH_RESPONSE=10 ACCEL_RESPONSE=8 (first order filters)
+FB FB-01 weight_transfer after view.reset pitch=0.0000
+FB FB-02 roll stick 1 full lock: -3.44 deg; in a drift: -7.45 deg (limits: 0.06 rad = 3.44 deg, 0.13 rad = 7.45 deg)
+FB FB-02 landing small hop: pitch_in_the_air_peak=7.27 deg pitch_on_the_landing_tick=6.16 deg time_to_level_again=0.37s drop_on_the_landing_tick=0.76 m (the kart snaps to its ride height) pitch_end=0.0000 roll_end=0.0000
+FB FB-02 landing ramp jump: pitch_in_the_air_peak=4.80 deg pitch_on_the_landing_tick=3.81 deg time_to_level_again=0.32s drop_on_the_landing_tick=0.73 m (the kart snaps to its ride height) pitch_end=0.0000 roll_end=0.0000
+FB FB-02 landing drop from 3 m: pitch_in_the_air_peak=8.50 deg pitch_on_the_landing_tick=7.20 deg time_to_level_again=0.38s drop_on_the_landing_tick=0.70 m (the kart snaps to its ride height) pitch_end=0.0000 roll_end=0.0000
+FB FB-02b landing_spring small hop: snap_of_the_controller=0.71 m model_offset_peak=0.321 m compression_below_ride_height=-0.047 m level_within=0.32s
+FB FB-02b landing_spring small hop (REDUCED MOTION): snap_of_the_controller=0.71 m model_offset_peak=0.000 m compression_below_ride_height=0.000 m level_within=0.07s
+FB FB-02b landing_spring ramp jump: snap_of_the_controller=0.73 m model_offset_peak=0.321 m compression_below_ride_height=-0.047 m level_within=0.32s
+FB FB-02b landing_spring ramp jump (REDUCED MOTION): snap_of_the_controller=0.73 m model_offset_peak=0.000 m compression_below_ride_height=0.000 m level_within=0.07s
+FB FB-02b landing_spring drop from 3 m: snap_of_the_controller=0.70 m model_offset_peak=0.277 m compression_below_ride_height=-0.040 m level_within=0.22s
+FB FB-02b landing_spring drop from 3 m (REDUCED MOTION): snap_of_the_controller=0.70 m model_offset_peak=0.000 m compression_below_ride_height=0.000 m level_within=0.07s
+FB FB-03 camera cruise 20 m/s straight: max_motion_against_the_kart=0.00 m/s (in the kart's frame) max_world_acceleration=0.0 m/s^2 max_sideways_offset=0.00 m max_fov_change=0.00 deg/s
+FB FB-03 camera full brake from 20 m/s at 3 s: max_motion_against_the_kart=4.72 m/s (in the kart's frame) max_world_acceleration=48.6 m/s^2 max_sideways_offset=0.00 m max_fov_change=4.07 deg/s
+FB FB-03 camera drift 3 s .. 6 s (stick 0.7): max_motion_against_the_kart=19.60 m/s (in the kart's frame) max_world_acceleration=102.6 m/s^2 max_sideways_offset=4.77 m max_fov_change=14.56 deg/s
+FB FB-03 camera left-right at 20 m/s every 0.5 s from 3 s: max_motion_against_the_kart=29.22 m/s (in the kart's frame) max_world_acceleration=53.0 m/s^2 max_sideways_offset=3.82 m max_fov_change=0.05 deg/s
+FB FB-03 camera a jump at 3 s: max_motion_against_the_kart=40.15 m/s (in the kart's frame) max_world_acceleration=57.2 m/s^2 max_sideways_offset=0.00 m max_fov_change=0.00 deg/s
+FB FB-03 camera a wall stop at 3 s (speed to 0 in one tick): max_motion_against_the_kart=33.66 m/s (in the kart's frame) max_world_acceleration=252.1 m/s^2 max_sideways_offset=0.00 m max_fov_change=18.97 deg/s
+FB FB-03 camera a respawn teleport 40 m back at 3 s: max_motion_against_the_kart=271.67 m/s (in the kart's frame) max_world_acceleration=143979.0 m/s^2 max_sideways_offset=0.00 m max_fov_change=18.97 deg/s
+FB FB-03 camera boost (to 36 m/s) at 3 s: max_motion_against_the_kart=6.21 m/s (in the kart's frame) max_world_acceleration=40.8 m/s^2 max_sideways_offset=0.00 m max_fov_change=14.89 deg/s
+FB FB-03 speed_camera FULL: field of view over a boost run 61.24 .. 66.76 deg (range 5.52 deg); the camera position tracking is the same in every mode
+FB FB-03 speed_camera LOW: field of view over a boost run 59.62 .. 62.38 deg (range 2.76 deg); the camera position tracking is the same in every mode
+FB FB-03 speed_camera OFF: field of view over a boost run 58.00 .. 58.00 deg (range 0.00 deg); the camera position tracking is the same in every mode
+FB FB-03 speed_camera FULL under REDUCED MOTION: field of view over a boost run 59.62 .. 62.38 deg (range 2.76 deg: the same as LOW)
+FB FB-04 a jump at 22 m/s on the road: events {jump=1 land=1} audio cues {jump=1 landing_medium=1} spark requests {} jump puffs=2 voices_sfx_peak=0 starts_refused=0 race_step_cpu_mean=5.78ms worst_tick=9.73ms
+FB FB-04 a drift held 2.2 s and released: events {drift_start=1 drift_charge=2 drift_boost=1} audio cues {boost_end=1 boost_start=1 drift_boost=1 drift_charge_1=1 drift_charge_2=1 drift_release=1 drift_start=1} spark requests {} jump puffs=0 voices_sfx_peak=0 starts_refused=0 race_step_cpu_mean=5.93ms worst_tick=7.46ms
+FB FB-04 the drift button toggled at 5 Hz for 2 s: events {drift_start=10} audio cues {drift_release=10 drift_start=1} spark requests {} jump puffs=0 voices_sfx_peak=0 starts_refused=0 race_step_cpu_mean=5.98ms worst_tick=7.65ms
+FB FB-04 the drift button toggled at 10 Hz for 2 s: events {drift_start=19} audio cues {drift_release=19 drift_start=1} spark requests {} jump puffs=0 voices_sfx_peak=0 starts_refused=0 race_step_cpu_mean=5.57ms worst_tick=7.26ms
+FB FB-04 the drift button toggled at 30 Hz for 2 s: events {drift_start=53} audio cues {drift_release=53 drift_start=1} spark requests {} jump puffs=0 voices_sfx_peak=0 starts_refused=0 race_step_cpu_mean=5.98ms worst_tick=8.82ms
+FB FB-04 full brake from 22 m/s, then full throttle: events {} audio cues {} spark requests {} jump puffs=0 voices_sfx_peak=0 starts_refused=0 race_step_cpu_mean=6.55ms worst_tick=10.31ms
+FB FB-04 one wall impact (3 contact messages in a frame) and a scrape of 1 s (2 per frame): events {wall_contact=123 significant_collision=1} audio cues {collision_heavy=1} spark requests {collision_wall=1 wall_scrape=1} jump puffs=0 voices_sfx_peak=0 starts_refused=0 race_step_cpu_mean=6.07ms worst_tick=8.66ms
+FB FB-04 a kart contact of two racers (the resolver emits one event per kart and overlapping tick): events {significant_collision=1} audio cues {collision_medium=1} spark requests {collision_kart=1} jump puffs=0 voices_sfx_peak=0 starts_refused=0 race_step_cpu_mean=6.26ms worst_tick=8.64ms

@@ -1,0 +1,72 @@
+# hazard-hammer_1-1.2.txt
+HAZARD machine_reign hammer_1 lane=+1.2 start=60m | hits=none walls=0 speed_before=None lowest_1.5s_after=None recov=0 reached=1
+HAZARD machine_reign hammer_1 lane=+1.2 start=76m | hits=none walls=0 speed_before=None lowest_1.5s_after=None recov=0 reached=1
+HAZARD machine_reign hammer_1 lane=+1.2 start=92m | hits=none walls=0 speed_before=None lowest_1.5s_after=None recov=0 reached=1
+HAZARD machine_reign hammer_1 lane=+1.2 start=108m | hits=none walls=0 speed_before=None lowest_1.5s_after=None recov=0 reached=1
+HAZARD machine_reign hammer_1 lane=+1.2 start=124m | hits=none walls=0 speed_before=None lowest_1.5s_after=None recov=0 reached=1
+HAZARD machine_reign hammer_1 lane=+1.2 start=140m | hits=none walls=0 speed_before=None lowest_1.5s_after=None recov=0 reached=1
+# hazard-hammer_1-6.0.txt
+HAZARD machine_reign hammer_1 lane=+6.0 start=60m | hits=hammer_1@2.9 walls=0 speed_before=22.93 lowest_1.5s_after=0.27 recov=0 reached=1
+HAZARD machine_reign hammer_1 lane=+6.0 start=76m | hits=none walls=0 speed_before=None lowest_1.5s_after=None recov=0 reached=1
+HAZARD machine_reign hammer_1 lane=+6.0 start=92m | hits=none walls=0 speed_before=None lowest_1.5s_after=None recov=0 reached=1
+HAZARD machine_reign hammer_1 lane=+6.0 start=108m | hits=none walls=0 speed_before=None lowest_1.5s_after=None recov=0 reached=1
+HAZARD machine_reign hammer_1 lane=+6.0 start=124m | hits=none walls=0 speed_before=None lowest_1.5s_after=None recov=0 reached=1
+HAZARD machine_reign hammer_1 lane=+6.0 start=140m | hits=hammer_1@7.0,hammer_1@7.0 walls=0 speed_before=15.69 lowest_1.5s_after=0.27 recov=0 reached=1
+# hazard-hammer_2-1.2.txt
+HAZARD machine_reign hammer_2 lane=+1.2 start=60m | hits=none walls=0 speed_before=None lowest_1.5s_after=None recov=0 reached=1
+HAZARD machine_reign hammer_2 lane=+1.2 start=76m | hits=none walls=0 speed_before=None lowest_1.5s_after=None recov=0 reached=1
+HAZARD machine_reign hammer_2 lane=+1.2 start=92m | hits=none walls=0 speed_before=None lowest_1.5s_after=None recov=0 reached=1
+HAZARD machine_reign hammer_2 lane=+1.2 start=108m | hits=none walls=0 speed_before=None lowest_1.5s_after=None recov=0 reached=1
+HAZARD machine_reign hammer_2 lane=+1.2 start=124m | hits=none walls=0 speed_before=None lowest_1.5s_after=None recov=0 reached=1
+HAZARD machine_reign hammer_2 lane=+1.2 start=140m | hits=none walls=0 speed_before=None lowest_1.5s_after=None recov=0 reached=1
+# hazard-hammer_2--5.5.txt
+HAZARD machine_reign hammer_2 lane=-5.5 start=60m | hits=none walls=2 speed_before=None lowest_1.5s_after=None recov=1 reached=1
+HAZARD machine_reign hammer_2 lane=-5.5 start=76m | hits=none walls=2 speed_before=None lowest_1.5s_after=None recov=1 reached=1
+HAZARD machine_reign hammer_2 lane=-5.5 start=92m | hits=none walls=2 speed_before=None lowest_1.5s_after=None recov=1 reached=1
+HAZARD machine_reign hammer_2 lane=-5.5 start=108m | hits=hammer_2@4.5,hammer_2@4.5 walls=2 speed_before=22.23 lowest_1.5s_after=0.28 recov=1 reached=1
+HAZARD machine_reign hammer_2 lane=-5.5 start=124m | hits=hammer_2@5.2,hammer_2@5.2 walls=2 speed_before=0.26 lowest_1.5s_after=0.28 recov=1 reached=1
+HAZARD machine_reign hammer_2 lane=-5.5 start=140m | hits=none walls=2 speed_before=None lowest_1.5s_after=None recov=1 reached=1
+# hazard-steam_vent_1-road0.txt
+HAZARD machine_reign steam_vent_1 lane=+0.0 start=60m | hits=none walls=0 speed_before=None lowest_1.5s_after=None recov=0 reached=1
+HAZARD machine_reign steam_vent_1 lane=+0.0 start=68m | hits=none walls=0 speed_before=None lowest_1.5s_after=None recov=0 reached=1
+HAZARD machine_reign steam_vent_1 lane=+0.0 start=76m | hits=none walls=0 speed_before=None lowest_1.5s_after=None recov=0 reached=1
+HAZARD machine_reign steam_vent_1 lane=+0.0 start=84m | hits=none walls=0 speed_before=None lowest_1.5s_after=None recov=0 reached=1
+HAZARD machine_reign steam_vent_1 lane=+0.0 start=92m | hits=none walls=0 speed_before=None lowest_1.5s_after=None recov=0 reached=1
+HAZARD machine_reign steam_vent_1 lane=+0.0 start=100m | hits=none walls=0 speed_before=None lowest_1.5s_after=None recov=0 reached=1
+HAZARD machine_reign steam_vent_1 lane=+0.0 start=108m | hits=none walls=0 speed_before=None lowest_1.5s_after=None recov=0 reached=1
+HAZARD machine_reign steam_vent_1 lane=+0.0 start=116m | hits=none walls=0 speed_before=None lowest_1.5s_after=None recov=0 reached=1
+HAZARD machine_reign steam_vent_1 lane=+0.0 start=124m | hits=none walls=0 speed_before=None lowest_1.5s_after=None recov=0 reached=1
+HAZARD machine_reign steam_vent_1 lane=+0.0 start=132m | hits=none walls=0 speed_before=None lowest_1.5s_after=None recov=0 reached=1
+HAZARD machine_reign steam_vent_1 lane=+0.0 start=140m | hits=none walls=0 speed_before=None lowest_1.5s_after=None recov=0 reached=1
+# hazard-steam_vent_1-road-7.txt
+HAZARD machine_reign steam_vent_1 lane=-7.0 start=60m | hits=steam_vent_1@2.9,steam_vent_2@12.6,steam_vent_2@32.6,steam_vent_2@52.6,steam_vent_2@72.7,steam_vent_2@92.7,steam_vent_2@112.7,steam_vent_2@132.7,steam_vent_2@152.8 walls=23 speed_before=22.14 lowest_1.5s_after=15.11 recov=23 reached=0
+HAZARD machine_reign steam_vent_1 lane=-7.0 start=68m | hits=steam_vent_1@3.3,steam_vent_2@13.1,steam_vent_2@33.1,steam_vent_2@53.0,steam_vent_2@73.0,steam_vent_2@93.1,steam_vent_2@113.0,steam_vent_2@133.0,steam_vent_2@153.0 walls=24 speed_before=23.36 lowest_1.5s_after=15.1 recov=23 reached=0
+HAZARD machine_reign steam_vent_1 lane=-7.0 start=76m | hits=steam_vent_1@3.3,steam_vent_2@13.0,steam_vent_2@33.0,steam_vent_2@53.1,steam_vent_2@73.1,steam_vent_2@93.2,steam_vent_2@113.2,steam_vent_2@133.2,steam_vent_2@153.3 walls=23 speed_before=22.58 lowest_1.5s_after=15.11 recov=23 reached=0
+HAZARD machine_reign steam_vent_1 lane=-7.0 start=84m | hits=steam_vent_2@13.3,steam_vent_2@33.2,steam_vent_2@53.3,steam_vent_2@73.2,steam_vent_2@93.3,steam_vent_2@113.4,steam_vent_2@120.5,steam_vent_2@133.4,steam_vent_2@140.5,steam_vent_2@153.4 walls=23 speed_before=14.83 lowest_1.5s_after=13.24 recov=23 reached=0
+HAZARD machine_reign steam_vent_1 lane=-7.0 start=92m | hits=steam_vent_2@20.5,steam_vent_2@40.5,steam_vent_2@60.5,steam_vent_2@80.5,steam_vent_2@100.5,steam_vent_2@120.5,steam_vent_2@140.6 walls=23 speed_before=14.04 lowest_1.5s_after=0.72 recov=23 reached=0
+HAZARD machine_reign steam_vent_1 lane=-7.0 start=100m | hits=steam_vent_2@20.7,steam_vent_2@40.7,steam_vent_2@60.7,steam_vent_2@80.7,steam_vent_2@100.6,steam_vent_2@120.7,steam_vent_2@140.7 walls=24 speed_before=14.02 lowest_1.5s_after=12.12 recov=23 reached=0
+HAZARD machine_reign steam_vent_1 lane=-7.0 start=108m | hits=steam_vent_2@21.1,steam_vent_2@41.2,steam_vent_2@61.2,steam_vent_2@81.2,steam_vent_2@101.2,steam_vent_2@121.3,steam_vent_2@141.3 walls=23 speed_before=14.09 lowest_1.5s_after=12.58 recov=23 reached=0
+# approach-hammer_normal-185.txt
+RAMP machine_reign hammer_normal s22   v=22 err=0 late=0 | jumps=1 ramp=hammer_normal landing=hammer_normal_landing:clean air=1.18 impact=11.0 frame={'take': (3.6, -4.8), 'land': (29.9, -4.8)} | reached=1 recov=0 walls=0 credited=14-15-16 time=15.5 hazards=hammer_2@1.0
+# approach-hammer_normal-201.txt
+RAMP machine_reign hammer_normal s22   v=22 err=0 late=0 | jumps=1 ramp=hammer_normal landing=hammer_normal_landing:clean air=1.18 impact=11.0 frame={'take': (3.7, -4.8), 'land': (30.1, -4.8)} | reached=1 recov=0 walls=0 credited=13-14-15-16 time=14.7 hazards=none
+# approach-hammer_normal-217.txt
+RAMP machine_reign hammer_normal s22   v=22 err=0 late=0 | jumps=1 ramp=hammer_normal landing=hammer_normal_landing:clean air=1.18 impact=11.0 frame={'take': (3.7, -4.8), 'land': (30.4, -4.8)} | reached=1 recov=0 walls=0 credited=13-14-15-16 time=15.3 hazards=none
+# approach-hammer_normal-233.txt
+RAMP machine_reign hammer_normal s22   v=22 err=0 late=0 | jumps=1 ramp=hammer_normal landing=hammer_normal_landing:clean air=1.18 impact=11.0 frame={'take': (3.7, -4.8), 'land': (30.4, -4.8)} | reached=1 recov=0 walls=0 credited=13-14-15-16 time=16.0 hazards=none
+# approach-hammer_normal-249.txt
+RAMP machine_reign hammer_normal s22   v=22 err=0 late=0 | jumps=1 ramp=hammer_normal landing=hammer_normal_landing:clean air=1.18 impact=11.0 frame={'take': (3.7, -4.8), 'land': (30.7, -4.8)} | reached=1 recov=0 walls=0 credited=13-14-15-16 time=16.6 hazards=none
+# approach-hammer_normal-265.txt
+RAMP machine_reign hammer_normal s22   v=22 err=0 late=0 | jumps=1 ramp=hammer_normal landing=hammer_normal_landing:clean air=1.18 impact=11.0 frame={'take': (3.6, -4.9), 'land': (30.4, -4.7)} | reached=1 recov=0 walls=0 credited=13-14-15-16 time=17.3 hazards=none
+# approach-hammer_risk-185.txt
+RAMP machine_reign hammer_risk s22   v=22 err=0 late=0 | jumps=1 ramp=hammer_risk landing=hammer_risk_landing:perfect air=1.70 impact=15.9 frame={'take': (5.3, 6.8), 'land': (43.4, 6.2)} | reached=1 recov=0 walls=0 credited=14-15-16 time=12.6 hazards=none
+# approach-hammer_risk-201.txt
+RAMP machine_reign hammer_risk s22   v=22 err=0 late=0 | jumps=1 ramp=hammer_risk landing=hammer_risk_landing:perfect air=1.70 impact=15.9 frame={'take': (5.3, 6.8), 'land': (43.8, 6.3)} | reached=1 recov=0 walls=0 credited=13-14-15-16 time=13.4 hazards=none
+# approach-hammer_risk-217.txt
+RAMP machine_reign hammer_risk s22   v=22 err=0 late=0 | jumps=1 ramp=hammer_risk landing=hammer_risk_landing:perfect air=1.70 impact=15.9 frame={'take': (5.3, 6.8), 'land': (43.8, 6.3)} | reached=1 recov=0 walls=0 credited=13-14-15-16 time=14.4 hazards=hammer_1@2.5
+# approach-hammer_risk-233.txt
+RAMP machine_reign hammer_risk s22   v=22 err=0 late=0 | jumps=1 ramp=hammer_risk landing=hammer_risk_landing:perfect air=1.70 impact=15.9 frame={'take': (5.3, 6.8), 'land': (43.4, 6.2)} | reached=1 recov=0 walls=0 credited=13-14-15-16 time=16.3 hazards=hammer_1@3.0
+# approach-hammer_risk-249.txt
+RAMP machine_reign hammer_risk s22   v=22 err=0 late=0 | jumps=1 ramp=hammer_risk landing=hammer_risk_landing:perfect air=1.70 impact=15.9 frame={'take': (5.4, 6.8), 'land': (43.4, 6.2)} | reached=1 recov=0 walls=0 credited=13-14-15-16 time=15.9 hazards=none
+# approach-hammer_risk-265.txt
+RAMP machine_reign hammer_risk s22   v=22 err=0 late=0 | jumps=1 ramp=hammer_risk landing=hammer_risk_landing:perfect air=1.70 impact=15.9 frame={'take': (5.1, 6.8), 'land': (42.9, 6.3)} | reached=1 recov=0 walls=0 credited=13-14-15-16 time=16.6 hazards=none

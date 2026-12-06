@@ -46,6 +46,7 @@ def validate(root):
     ps=data['pitstop']
     need(set(ps['tyres'].get('labels',{}))=={'dry','wet','snow'} and all(isinstance(v,str) and v.isupper() and len(v)<=6 for v in ps['tyres']['labels'].values()),'tyres.labels needs SPEED/RAIN/FROST style names for dry/wet/snow')
     need(number(ps['tyres'].get('fit_slack',-1),0,.6) and number(ps['tyres'].get('fit_loss',-1),0,.5),'tyres.fit_slack 0..0.6 and fit_loss 0..0.5')
+    need(number(ps['tyres'].get('pace_brake',0),0,1) and number(ps['tyres'].get('fresh_brake',0),0,.3),'tyres.pace_brake must be 0..1 (the share of the pace loss that lengthens the braking distance) and fresh_brake 0..0.3 (the extra braking force of a new set)')
     need(number(ps['tyres'].get('pace_speed',-1),0,1) and number(ps['tyres'].get('pace_traction',-1),0,1) and number(ps['tyres'].get('pace_loss_cap',-1),.05,.6),'tyres.pace_speed/pace_traction must be 0..1 and pace_loss_cap 0.05..0.6 (a driver who never stops stays finishable)')
     fc=ps.get('forecast',{})
     need(all(number(fc.get(k,-1),0,1) for k in ('error_base','error_lead','skill_relief','human_skill','chance_cap','confident_error','stint_share')) and type(fc.get('samples')) is int and 2<=fc['samples']<=12,'invalid forecast block')

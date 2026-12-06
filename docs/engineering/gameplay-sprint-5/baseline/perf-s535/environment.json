@@ -1,0 +1,16 @@
+{
+ "recorded": "2026-12-05",
+ "commit_after": "148ca0a5947b (game files clean, RIFF_BUILD dirty=false)",
+ "commit_before": "cccd5911299b (git archive, built with ./tools/defold build in build/s535/before; benchmark module render_benchmark.lua identical in both trees)",
+ "engine": "Defold 1.14.1 debug dmengine (build/engines/debug/combined/x86_64-linux/dmengine), the same binary for both arms",
+ "graphics": "Vulkan on AMD Radeon 890M (RADV STRIX1), HIGH, dynamic resolution OFF, vsync off, frame limit 0; the A/B and profile runs restrict the loader to the Radeon driver (the NVIDIA driver is never opened)",
+ "cpu": "AMD Ryzen AI 9 HX 370, 24 threads",
+ "memory": "46 GiB visible (the Sprint 5 text names 64 GB: not the same); UMA, RSS/PSS/VRAM/GTT are different views of the same memory and are never added",
+ "power": "platform profile low-power, governor powersave, EPP power, CPU cap 2.0 GHz, amd_pstate active, boost on, AC online (unchanged since S5-04)",
+ "changed_since_s5_04": {"os": "Fedora 44 -> Fedora 45", "kernel": "7.3.4-200.fc44 -> 7.3.6-300.fc45", "mesa_vulkan_drivers": "26.2.8-1.fc45 now; the S5-04 version was NOT recorded"},
+ "swap": "8191 MiB total, 8191 MiB free at the start of every series (S5-04 reihe 1 to 4: nearly full)",
+ "foreign_load": "blender -b jobs of another project (forma-test, up to 6 cores) ran during parts of the series; every run carries host.other_cpu_pct, the dry/rain series flag runs over 8 %, the A/B tool accepted up to 50 % (series 1) and 30 % (series 2) and keeps the value per run",
+ "screen": "unlocked in every accepted run; the A/B, profile and pit-wave series ran under systemd-inhibit --what=idle:sleep; two rain runs taken while the screen was locked were discarded (invalid)",
+ "display": "series 1 (dry/rain): private nested Xwayland per resolution (perf_baseline.py); A/B, long 720 and profile series: tools/vfx_baseline.py nested Xwayland 1280x800 or tools/dev_lib (window size set by the harness)",
+ "seeds": "dry/rain series: harness default as S5-04, rain: racing.weather_seed=483927; A/B, profile: racing.race_seed=731, difficulty headliner (12 drivers); long races: racing.race_seed=731 (the first long run: random seed), racing.difficulty=legendary_set (11 laps, 12 drivers), racing.weather=off"
+}

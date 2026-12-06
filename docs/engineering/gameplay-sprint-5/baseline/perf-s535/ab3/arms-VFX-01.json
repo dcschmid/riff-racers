@@ -1,0 +1,56 @@
+[
+  {
+    "arm": "before",
+    "cpu_mhz": 1288.9944999999998,
+    "delta_p99_vs_after_pct": 0.49,
+    "delta_vs_after_pct": 0.31,
+    "delta_vs_before_pct": 0.0,
+    "median_ms": 12.415,
+    "median_range": [
+      10.61,
+      13.4
+    ],
+    "n": 10,
+    "p99_ms": 25.68,
+    "paired_vs_after_pct": -1.77,
+    "paired_vs_before_pct": 0.0,
+    "pairs_after": 10,
+    "pairs_before": 10
+  },
+  {
+    "arm": "after",
+    "cpu_mhz": 1261.581,
+    "delta_p99_vs_after_pct": 0.0,
+    "delta_vs_after_pct": 0.0,
+    "delta_vs_before_pct": -0.31,
+    "median_ms": 12.376,
+    "median_range": [
+      10.96,
+      14.11
+    ],
+    "n": 10,
+    "p99_ms": 25.554,
+    "paired_vs_after_pct": 0.0,
+    "paired_vs_before_pct": 1.82,
+    "pairs_after": 10,
+    "pairs_before": 10
+  },
+  {
+    "arm": "telemetry_on",
+    "cpu_mhz": 1270.559,
+    "delta_p99_vs_after_pct": 1.04,
+    "delta_vs_after_pct": 5.13,
+    "delta_vs_before_pct": 4.81,
+    "median_ms": 13.012,
+    "median_range": [
+      10.92,
+      13.58
+    ],
+    "n": 10,
+    "p99_ms": 25.82,
+    "paired_vs_after_pct": 3.43,
+    "paired_vs_before_pct": 3.88,
+    "pairs_after": 10,
+    "pairs_before": 10
+  }
+]

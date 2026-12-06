@@ -1,0 +1,9 @@
+{"i": 1, "of": 8, "label": "race_1280x800_r1", "attempt": 1, "valid": true, "fps": 78.118190106606, "p99": 25.104999542236, "disturbed": []}
+{"i": 2, "of": 8, "label": "race_1280x720_r1", "attempt": 1, "valid": true, "fps": 73.78211754768, "p99": 28.342962265015, "disturbed": []}
+{"i": 3, "of": 8, "label": "race_1280x800_r2", "attempt": 1, "valid": true, "fps": 74.183114866405, "p99": 27.703046798706, "disturbed": []}
+{"i": 4, "of": 8, "label": "race_1280x720_r2", "attempt": 1, "valid": false, "fps": null, "p99": null, "disturbed": []}
+{"i": 4, "of": 8, "label": "race_1280x720_r2", "attempt": 2, "valid": true, "fps": 75.891310405297, "p99": 28.646945953369, "disturbed": ["other CPU 24.7 % > 8"]}
+{"i": 5, "of": 8, "label": "race_1280x800_r3", "attempt": 1, "valid": true, "fps": 77.735884441092, "p99": 26.288032531738, "disturbed": ["other CPU 8.6 % > 8"]}
+{"i": 6, "of": 8, "label": "race_1280x720_r3", "attempt": 1, "valid": true, "fps": 69.235070584852, "p99": 32.52911567688, "disturbed": ["other CPU 14.2 % > 8"]}
+{"i": 7, "of": 8, "label": "rain_1280x800_r1", "attempt": 1, "valid": true, "fps": 54.461289317938, "p99": 38.516998291016, "disturbed": ["other CPU 38.4 % > 8"]}
+{"i": 8, "of": 8, "label": "rain_1280x720_r1", "attempt": 1, "valid": true, "fps": 58.573513601069, "p99": 36.204814910889, "disturbed": ["other CPU 18.8 % > 8"]}

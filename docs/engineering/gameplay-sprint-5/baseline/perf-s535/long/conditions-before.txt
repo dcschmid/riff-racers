@@ -1,0 +1,5 @@
+before: 19:58:56 swapfree=8191 lock=0
+%CPU   RSS COMMAND
+11.4 893860 firefox
+ 7.6 418140 kwin_wayland
+ 5.0 597856 Isolated Web Co

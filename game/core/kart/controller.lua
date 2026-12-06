@@ -25,7 +25,7 @@ end
 -- Optional per-tick multipliers set by track zones (default 1): k.grip_scale, k.yaw_scale, k.charge_scale.
 -- The weather adds more (core/weather/gameplay.lua, same for every kart, absent on a dry road): k.slide_scale (drift grip),
 -- k.exit_scale / k.exit_time_scale (grip and duration of the drift exit), k.brake_scale, k.traction_scale, k.drift_steer_scale
--- (the steering it takes to start a drift), k.lat_limit (the lateral acceleration the surface allows in m/s^2, absent = unlimited) k.speed_scale (the road's drag on the top speed) and k.yaw_kick (an extra yaw rate in rad/s, from aquaplaning). A missing multiplier is 1
+-- (the steering it takes to start a drift), k.tyre_brake (the rubber's share of the braking force: above 1 on a fresh set, below 1 on a worn one; set by game/main/runtime.lua for karts with a tyre set, absent = 1), k.lat_limit (the lateral acceleration the surface allows in m/s^2, absent = unlimited) k.speed_scale (the road's drag on the top speed) and k.yaw_kick (an extra yaw rate in rad/s, from aquaplaning). A missing multiplier is 1
 -- and a missing limit is none, so dry handling is unchanged.
 function M.step(k, input, t, world, env, dt, emit)
     k.throttle=input.throttle
@@ -63,26 +63,38 @@ function M.step(k, input, t, world, env, dt, emit)
     k.drift_exit=math.max(0,k.drift_exit-dt)
     if not k.grounded then grip=grip*t.air_steering end
     lateral = lateral*math.exp(-grip*dt)
+    -- The cap of this kart right now (its top speed, the road's drag, the grass, a boost). It is known before the pedals act, so the acceleration can ease out toward it.
+    local maximum = t.maximum_speed*world.speed_multiplier*(k.speed_scale or 1)
+    if k.surface == "offroad" then maximum = maximum*t.off_road_multiplier end
+    if k.boost_time > 0 then maximum = maximum + k.boost_strength end
+    maximum = math.min(maximum, t.maximum_boost_speed)
+    -- S5-05: the last `top_speed_taper` m/s below the cap take a shrinking share of the acceleration, so the speed settles on the cap instead of hitting it (a step of the
+    -- acceleration from about 13 m/s^2 to 0). 0 or absent = the old hard edge. Far from the cap the factor is exactly 1.
+    local taper = (t.top_speed_taper or 0) > 0 and util.clamp((maximum-forward)/t.top_speed_taper,0,1) or 1
     if input.throttle > 0 then
         local curve=1-t.acceleration_falloff*util.clamp(forward/t.maximum_speed,0,1)
-        forward = forward + t.acceleration*(k.traction_scale or 1)*curve*input.throttle*dt
+        forward = forward + t.acceleration*(k.traction_scale or 1)*curve*input.throttle*taper*dt
     end
     if input.brake > 0 then
-        forward = math.max(-t.reverse_speed, forward - t.braking_force*(k.brake_scale or 1)*input.brake*dt)
+        local pull = t.braking_force*(k.brake_scale or 1)*(k.tyre_brake or 1)*input.brake*dt      -- brake_scale is the road's (weather), tyre_brake the rubber's (core/pit/tyres.lua pace)
+        if input.throttle > 0 then
+            -- Both pedals: the brake holds the kart and stops it, it does not drive it backwards (the reverse is the brake alone, as the AI's recovery uses it).
+            forward = forward > 0 and math.max(0, forward-pull) or math.min(0, forward+pull)
+        else
+            forward = math.max(-t.reverse_speed, forward - pull)
+        end
     elseif input.throttle == 0 then
         local drag = t.coast_drag*dt
         forward = forward > 0 and math.max(0, forward-drag) or math.min(0, forward+drag)
     end
-    local maximum = t.maximum_speed*world.speed_multiplier*(k.speed_scale or 1)
-    if k.surface == "offroad" then maximum = maximum*t.off_road_multiplier end
     if k.boost_time > 0 then
         k.boost_time = math.max(0, k.boost_time-dt)
-        maximum = maximum + k.boost_strength
-        forward = forward + t.acceleration*1.5*(1-input.brake)*dt
+        forward = forward + t.acceleration*1.5*(1-input.brake)*taper*dt
     else k.boost_strength = 0 end
-    maximum = math.min(maximum, t.maximum_boost_speed)
     -- Ease down from a boost or onto offroad, without abrupt speed snaps.
-    if forward > maximum then forward = math.max(maximum, math.min(forward,previous_forward) - t.braking_force*dt) end
+    -- S5-06 follow-up (O-20): the ease-down is one deceleration of at most braking_force from the speed the step started at. It was `math.min(forward,previous_forward) - braking_force*dt`, which stacked on top
+    -- of the brake that had already acted (a braking kart above its cap slowed at twice the force; worn rubber braked shorter from the top speed than a fresh set).
+    if forward > maximum then forward = math.max(maximum, math.min(forward, previous_forward - t.braking_force*dt)) end
     forward = math.max(-t.reverse_speed, forward)
     local ratio = util.clamp(math.abs(forward)/t.maximum_speed, 0, 1)
     local curve = t.steering_low_speed + (t.steering_high_speed-t.steering_low_speed)*ratio

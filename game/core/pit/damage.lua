@@ -19,18 +19,31 @@ local function eligible(session,id)
     local kart=session.karts[id]
     return D.enabled and kart and kart.tyres and not kart.pit_halt and session.race.phase=="racing" and not session.race.drivers[id].finished
 end
+-- The gravity of a discrete cause within one incident (default 2): the failed shortcut is the mildest, the wall the gravest.
+local RANK={["failed shortcut"]=1,["wall hit"]=3}
 -- Adds damage to a racer's set. `cooldown` makes a continuing contact one event, not sixty per second. `gradual` damage (scrub, overload)
 -- accumulates in small steps and reports only when it crosses the warning or the serious level.
 function M.hurt(session,id,amount,cause,cooldown,gradual)
     if not eligible(session,id) or amount<=0 then return 0 end
     local t=session.karts[id].tyres
     local now=session.clock.time
-    if cooldown and t.damage_time and now-t.damage_time<cooldown then return 0 end
+    local inside=cooldown and t.damage_time and now-t.damage_time<cooldown
+    if inside then
+        -- One incident, one damage: inside the quiet gap the causes do not add up. A graver cause of the same incident (a wall hit after the failed shortcut it
+        -- caused, a wall after a touch of a kart) only tops the damage up to its own amount and takes the name; a milder or equal one costs nothing. (S5-12: a hard wall hit on
+        -- a shortcut used to cost the 0.1 of the failed shortcut and nothing more, because that event comes first and the gap swallowed the wall.)
+        local top=amount-(t.damage_incident or 0)
+        if gradual or (RANK[cause] or 2)<=(RANK[t.damage_cause] or 2) or top<=0 then return 0 end
+        amount=top
+    end
     local before=t.damage or 0
     t.damage=clamp(before+amount,0,D.max)
     local gained=t.damage-before
     if gained<=0 then return 0 end
-    t.damage_time,t.damage_cause=now,cause
+    -- Only a discrete event starts the quiet gap and fixes the cause: a slow cause (rough ground, a worn-out set) adds damage every tick and must neither swallow the next real hit
+    -- (S5-12: a wall hit within 1.5 s of a cut across the grass, or on a spent set, cost nothing) nor overwrite the name of a hit.
+    if not gradual then t.damage_time,t.damage_cause=now,cause;t.damage_incident=(inside and t.damage_incident or 0)+gained
+    elseif not t.damage_time then t.damage_cause=cause end
     if gradual and not ((before<D.warn and t.damage>=D.warn) or (before<D.serious and t.damage>=D.serious)) then return gained end
     t.damage_events=(t.damage_events or 0)+1
     events.emit(session.bus,"tyre_damage",{driver_id=id,amount=gained,total=t.damage,cause=cause,serious=t.damage>=D.serious,

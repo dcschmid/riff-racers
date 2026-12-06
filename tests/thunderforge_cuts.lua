@@ -189,5 +189,37 @@ local function committed(speed,personality_id)
 end
 check(not committed(10,3) and not committed(14,3),'a slow bot stays on the safe loop')
 check(committed(20,3) and committed(24,3),'a fast bot takes the shortcut')
+-- O-78 (Sprint 5 S5-24): the Maintenance Tunnel's mouth lies ON race gate 16 and its first route gate is race gate 17, so the road leaves the AI about six metres before the mouth to find
+-- `driver.next_gate == entry_gate`. special.think must treat the gate at the mouth as the signal to commit (a human crosses it first, too), and nothing else: a route whose mouth is
+-- not on a gate keeps the plain rule (the gate before the entry gate is NOT enough), and a driver two gates away or past the route is not ready either.
+do
+    local special=require 'game.core.ai.special'
+    local s=runtime.new(world,track,env)
+    manager.start(s.race); manager.step(s.race,3.1)
+    local t=s.track
+    local ai,k,d=s.ai[2],s.karts[2],s.race.drivers[2]
+    local function ready(r,gate)
+        local need,n=25,r.node                          -- 25 m before the mouth on the road centre, at racing speed (inside route_plan_distance, 40 m)
+        while need>0 do n=(n-2)%#t.points+1; need=need-t.points[n].length end
+        local p=t.points[n]
+        k.x,k.z,k.y,k.yaw,k.speed=p.x,p.z,p.y or 0,p.yaw,22
+        ai.plan={}; ai.route=nil; ai.route_candidate=nil
+        ai.plan[r.id..':'..d.laps]=true                 -- the plan (a fixed dice roll) is not what is under test, the gate condition is
+        d.next_gate=gate
+        special.think(ai,k,t,n,s.profiles[2],d.laps,d,10)
+        return ai.route_candidate~=nil and ai.route_candidate.id==r.id
+    end
+    local mouth_gate
+    for _,r in ipairs(t.shortcuts) do
+        local g=t.checkpoints[r.entry_gate-1]
+        local on_a_gate=math.abs(g.node-r.node)<=1
+        check(on_a_gate==(r.id=='maintenance_cut'),r.id..': only the Maintenance Tunnel has a race gate at its mouth')
+        if on_a_gate then mouth_gate=r.entry_gate-1 end
+        check(ready(r,r.entry_gate),r.id..': the AI commits when the entry gate is the next gate')
+        check(ready(r,r.entry_gate-1)==on_a_gate,r.id..': the gate before the entry gate makes the AI ready exactly when that gate is at the mouth')
+        check(not ready(r,r.entry_gate-2) and not ready(r,r.entry_gate+1),r.id..': two gates before or one after the entry gate is never ready')
+    end
+    check(mouth_gate==16,'the gate at the Maintenance Tunnel mouth is race gate 16')
+end
 print('THUNDERFORGE BRIDGE PASS: '..checks..' route structure, jump, speed, angle, credit and AI assertions')
 return checks

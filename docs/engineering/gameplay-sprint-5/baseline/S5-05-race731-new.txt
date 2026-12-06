@@ -1,0 +1,12 @@
+id=1 driver=mika_blaze time=75.491 position=1 contacts=0
+id=2 driver=nia_solara time=79.141 position=7 contacts=1
+id=3 driver=kira_pulse time=81.165 position=10 contacts=2
+id=4 driver=imani_reed time=79.287 position=8 contacts=1
+id=5 driver=luca_moretti time=80.278 position=9 contacts=1
+id=6 driver=jax_monroe time=77.581 position=4 contacts=1
+id=7 driver=rhythm_kaur time=81.293 position=11 contacts=0
+id=8 driver=valen_koa time=77.966 position=5 contacts=1
+id=9 driver=leo_cruz time=76.326 position=3 contacts=0
+id=10 driver=sage_chen time=81.379 position=12 contacts=0
+id=11 driver=zoe_volt time=78.681 position=6 contacts=0
+id=12 driver=tex_rivers time=76.046 position=2 contacts=1

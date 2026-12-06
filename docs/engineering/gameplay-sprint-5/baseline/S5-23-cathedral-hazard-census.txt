@@ -1,0 +1,9 @@
+TE CENSUS encore cathedral_of_ash seed=751 w=11 - HAZARD:RUIN_FALL_2 hit=1 drivers=1
+TE CENSUS encore cathedral_of_ash seed=751 w=11 - RAMP:BELL_NORMAL landing:clean=79 takeoff=79 drivers=12
+TE CENSUS headliner cathedral_of_ash seed=751 w=11 - HAZARD:GARGOYLE_2 hit=1 drivers=1
+TE CENSUS headliner cathedral_of_ash seed=751 w=11 - HAZARD:RUIN_FALL_2 hit=1 drivers=1
+TE CENSUS headliner cathedral_of_ash seed=751 w=11 - RAMP:BELL_NORMAL landing:clean=67 takeoff=67 drivers=12
+TE CENSUS headliner cathedral_of_ash seed=761 w=11 - RAMP:BELL_NORMAL landing:clean=60 takeoff=60 drivers=12
+TE CENSUS headliner cathedral_of_ash seed=771 w=11 - HAZARD:BELL_PENDULUM hit=1 drivers=1
+TE CENSUS headliner cathedral_of_ash seed=771 w=11 - HAZARD:RUIN_FALL_2 hit=1 drivers=1
+TE CENSUS headliner cathedral_of_ash seed=771 w=11 - RAMP:BELL_NORMAL landing:clean=70 takeoff=70 drivers=12

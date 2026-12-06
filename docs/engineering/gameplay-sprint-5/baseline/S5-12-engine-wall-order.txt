@@ -1,0 +1,10 @@
+# S5-12 engine evidence (./tools/defold collision-probe, COLLISION_KINDS=wall, 263 wall trials, Defold 1.14.1 debug engine under Xvfb; game/main/collision_probe.lua logs the event order of driver 1)
+# summary: 263 trials with wall events; significant_collision before wall_contact in 0 trials; tyre_damage events 3 (the set reaches the cap 1.0 within the first trials, the probe does not change sets, so no further gain is possible)
+# the trials with a tyre_damage event:
+id=wall_a_0 tyre_damage=0.335 order=wall_contact@17.2>tyre_damage[wall hit 0.335]>significant_collision@17.2>wall_contact@1.8>wall_contact@1.4>wall_contact@1.0>significant_collision@0.4>significant_collision@0.3>significant_collision@0.3>significant_collision@0.3
+id=wall_a_8 tyre_damage=0.671 order=wall_contact@17.2>tyre_damage[wall hit 0.335]>significant_collision@17.2>wall_contact@1.7>wall_contact@1.3>significant_collision@1.0
+id=wall_a_42 tyre_damage=1.000 order=wall_contact@17.2>tyre_damage[wall hit 0.129]>significant_collision@17.2>wall_contact@1.5>wall_contact@1.2>significant_collision@1.2>significant_collision@0.6>significant_collision@0.4>significant_collision@0.3>significant_collision@0.3
+# first 3 trials:
+id=wall_a_0 tyre_damage=0.335 order=wall_contact@17.2>tyre_damage[wall hit 0.335]>significant_collision@17.2>wall_contact@1.8>wall_contact@1.4>wall_contact@1.0>significant_collision@0.4>significant_collision@0.3>significant_collision@0.3>significant_collision@0.3
+id=wall_a_2 tyre_damage=0.335 order=wall_contact@17.2>significant_collision@17.2>wall_contact@1.8>wall_contact@1.4>wall_contact@1.0>significant_collision@1.0>significant_collision@0.8>significant_collision@0.6>significant_collision@0.5>significant_collision@0.4
+id=wall_a_8 tyre_damage=0.671 order=wall_contact@17.2>tyre_damage[wall hit 0.335]>significant_collision@17.2>wall_contact@1.7>wall_contact@1.3>significant_collision@1.0

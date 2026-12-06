@@ -106,7 +106,7 @@
     "assets/processed/metal/tf-start-gate.glb": "d148a9af107aaaf8b4b118e89462f155a46d0effb66b1d5fd0b6dc6588c2cd22",
     "assets/processed/metal/tf-tank-farm.glb": "fb596830414ec46e0b497dd27cf191f9dbfa25838e2298fea8731acbba2668ee",
     "assets/processed/metal/tf-trestle.glb": "bd429c606d9c458444f30a219382e63fd1dd4734b112147fd1988571f9ec159c",
-    "assets/processed/metal/tf-tunnel-portal.glb": "ce668be58647e7db70f5a5e13613134bc3806c4ea678cbf45205a29e72804e99",
+    "assets/processed/metal/tf-tunnel-portal.glb": "e8e9ee600563c8985337beacd5660c28dfda3cc27ce9f76294ac527c0f431793",
     "assets/processed/metal/tf-tunnel-segment.glb": "6ce392e6a5fd61d221cdff059a0cc74127fceb2cc70469c6854a393a1f916c3b",
     "assets/processed/metal/tf-vent-stack.glb": "8b7fea256031a416bf728d06629d0ea88b22bab8936f750a3e8ba791afdcbd71",
     "assets/processed/metal/tf-warehouse.glb": "6504ef529fb9eda5673f18928d4f7df5fcdf62d2c43b8b0af200121993a28065"
@@ -134,7 +134,7 @@
     "c10_drop": 21824,
     "c11_hammer": 33668,
     "c12_hammer": 30784,
-    "c13_tunnel": 42800,
+    "c13_tunnel": 42802,
     "c14_tunnel": 16752,
     "c15_thunder": 26848,
     "c16_thunder": 24524,

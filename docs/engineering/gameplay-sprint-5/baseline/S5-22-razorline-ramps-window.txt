@@ -1,0 +1,3 @@
+RAMP razorline_riot kicker_normal s13   v=13 err=0 late=0 | jumps=1 ramp=kicker_normal landing=none air=1.00 impact=9.2 frame={'take': (3.2, -4.9), 'land': (16.6, -4.3)} | reached=1 recov=0 walls=0 credited=2-3 time=12.4
+RAMP razorline_riot kicker_normal s14   v=14 err=0 late=0 | jumps=1 ramp=kicker_normal landing=none air=0.98 impact=8.9 frame={'take': (3.1, -5.0), 'land': (17.2, -4.3)} | reached=1 recov=0 walls=0 credited=2-3 time=11.6
+RAMP razorline_riot kicker_risk s19   v=19 err=0 late=0 | jumps=1 ramp=kicker_risk landing=kicker_risk_landing:perfect air=1.37 impact=12.6 frame={'take': (4.1, 4.9), 'land': (30.5, 3.9)} | reached=1 recov=0 walls=0 credited=2-3 time=8.5

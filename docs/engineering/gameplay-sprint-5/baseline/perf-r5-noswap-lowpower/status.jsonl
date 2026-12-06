@@ -1,0 +1,8 @@
+{"i": 1, "of": 8, "label": "race_1280x800_r1", "attempt": 1, "valid": true, "fps": 72.422133235123, "p99": 28.751850128174, "disturbed": []}
+{"i": 2, "of": 8, "label": "race_1280x720_r1", "attempt": 1, "valid": true, "fps": 76.998190080679, "p99": 26.760101318359, "disturbed": []}
+{"i": 3, "of": 8, "label": "race_1280x800_r2", "attempt": 1, "valid": true, "fps": 74.192220445031, "p99": 29.49595451355, "disturbed": []}
+{"i": 4, "of": 8, "label": "race_1280x720_r2", "attempt": 1, "valid": true, "fps": 83.118180964645, "p99": 24.656772613525, "disturbed": []}
+{"i": 5, "of": 8, "label": "race_1280x800_r3", "attempt": 1, "valid": true, "fps": 71.541388876397, "p99": 27.822017669678, "disturbed": []}
+{"i": 6, "of": 8, "label": "race_1280x720_r3", "attempt": 1, "valid": true, "fps": 72.039161703029, "p99": 29.058218002319, "disturbed": []}
+{"i": 7, "of": 8, "label": "rain_1280x800_r1", "attempt": 1, "valid": true, "fps": 59.418262738152, "p99": 34.562110900879, "disturbed": []}
+{"i": 8, "of": 8, "label": "rain_1280x720_r1", "attempt": 1, "valid": true, "fps": 61.940670158375, "p99": 32.041072845459, "disturbed": []}

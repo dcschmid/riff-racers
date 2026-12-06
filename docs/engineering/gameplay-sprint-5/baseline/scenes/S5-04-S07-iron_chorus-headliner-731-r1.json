@@ -1,0 +1,2560 @@
+{
+ "schema": "riff-telemetry-export/1",
+ "test_id": "S5-04-S07-iron_chorus-headliner-731-r1",
+ "conditions": {
+  "track": "iron_chorus",
+  "difficulty": "headliner",
+  "laps": 7,
+  "track_length_m": 1948.6,
+  "seed": 731,
+  "seed_source": "MEASURED (CAPINFO)",
+  "active_drivers": 12,
+  "input_method": "AI autoplay (racing.autoplay=1), no human input",
+  "weather": "dry",
+  "weather_source": "DECLARED (runner)",
+  "resolution": "320x180"
+ },
+ "build": {
+  "commit": "cccd5911299b",
+  "version": "0.1.0-alpha.1",
+  "channel": "dev",
+  "platform": "Linux",
+  "architecture": "x86_64",
+  "build_id": "0.1.0-alpha.1-dev-cccd591-003bb29628ca",
+  "dirty": "true",
+  "engine_version": "1.14.1",
+  "graphics_backend": "opengl",
+  "gpu": "NOT MEASURED (not in the engine log)"
+ },
+ "host": {
+  "os": "Fedora Linux 44 (KDE Plasma Desktop Edition)",
+  "kernel": "7.3.4-200.fc44.x86_64",
+  "machine": "x86_64"
+ },
+ "grid": [
+  {
+   "driver_id": 1,
+   "driver": "mika_blaze",
+   "kart": "hard_rock_kart",
+   "grid_slot": 2,
+   "type": "human"
+  },
+  {
+   "driver_id": 2,
+   "driver": "nia_solara",
+   "kart": "indie_pop_kart",
+   "grid_slot": 3,
+   "type": "ai"
+  },
+  {
+   "driver_id": 3,
+   "driver": "kira_pulse",
+   "kart": "pulse_kart",
+   "grid_slot": 11,
+   "type": "ai"
+  },
+  {
+   "driver_id": 4,
+   "driver": "imani_reed",
+   "kart": "neo_soul_kart",
+   "grid_slot": 12,
+   "type": "ai"
+  },
+  {
+   "driver_id": 5,
+   "driver": "luca_moretti",
+   "kart": "italo_disco_kart",
+   "grid_slot": 10,
+   "type": "ai"
+  },
+  {
+   "driver_id": 6,
+   "driver": "jax_monroe",
+   "kart": "punk_rock_kart",
+   "grid_slot": 6,
+   "type": "ai"
+  },
+  {
+   "driver_id": 7,
+   "driver": "rhythm_kaur",
+   "kart": "dance_fusion_kart",
+   "grid_slot": 7,
+   "type": "ai"
+  },
+  {
+   "driver_id": 8,
+   "driver": "valen_koa",
+   "kart": "percussion_kart",
+   "grid_slot": 8,
+   "type": "ai"
+  },
+  {
+   "driver_id": 9,
+   "driver": "leo_cruz",
+   "kart": "latin_pop_kart",
+   "grid_slot": 4,
+   "type": "ai"
+  },
+  {
+   "driver_id": 10,
+   "driver": "sage_chen",
+   "kart": "lofi_kart",
+   "grid_slot": 1,
+   "type": "ai"
+  },
+  {
+   "driver_id": 11,
+   "driver": "zoe_volt",
+   "kart": "drum_bass_kart",
+   "grid_slot": 9,
+   "type": "ai"
+  },
+  {
+   "driver_id": 12,
+   "driver": "tex_rivers",
+   "kart": "backroad_kart",
+   "grid_slot": 5,
+   "type": "ai"
+  }
+ ],
+ "columns": [
+  {
+   "name": "driver_id",
+   "unit": "1"
+  },
+  {
+   "name": "position",
+   "unit": "place"
+  },
+  {
+   "name": "laps_completed",
+   "unit": "laps"
+  },
+  {
+   "name": "track_distance_m",
+   "unit": "m"
+  },
+  {
+   "name": "track_lateral_m",
+   "unit": "m"
+  },
+  {
+   "name": "speed_m_s",
+   "unit": "m/s"
+  },
+  {
+   "name": "airborne",
+   "unit": "0/1"
+  },
+  {
+   "name": "drifting",
+   "unit": "0/1"
+  },
+  {
+   "name": "boost_active",
+   "unit": "0/1"
+  },
+  {
+   "name": "finished",
+   "unit": "0/1"
+  },
+  {
+   "name": "x_m",
+   "unit": "m"
+  },
+  {
+   "name": "z_m",
+   "unit": "m"
+  },
+  {
+   "name": "y_m",
+   "unit": "m"
+  },
+  {
+   "name": "finish_time_s",
+   "unit": "s (0 until finished)"
+  },
+  {
+   "name": "pit_state",
+   "unit": "state"
+  },
+  {
+   "name": "pit_service_progress",
+   "unit": "0..1"
+  },
+  {
+   "name": "tyre_condition",
+   "unit": "0..1"
+  },
+  {
+   "name": "tyre_compound",
+   "unit": "id"
+  }
+ ],
+ "sample_rate": "about 10 Hz of race time; the spacing follows the frames (see the doc)",
+ "sample_count": 518,
+ "events": [
+  {
+   "name": "boost_pad",
+   "t_race_s": 4.22,
+   "wall_s": 1796127817.277,
+   "data": {
+    "pad_id": "arena_boost",
+    "driver_id": 1
+   }
+  },
+  {
+   "name": "boost_pad",
+   "t_race_s": 4.32,
+   "wall_s": 1796127817.443,
+   "data": {
+    "pad_id": "arena_boost",
+    "driver_id": 10
+   }
+  },
+  {
+   "name": "boost_pad",
+   "t_race_s": 4.48,
+   "wall_s": 1796127817.612,
+   "data": {
+    "pad_id": "arena_boost",
+    "driver_id": 2
+   }
+  },
+  {
+   "name": "boost_pad",
+   "t_race_s": 4.5,
+   "wall_s": 1796127817.614,
+   "data": {
+    "pad_id": "arena_boost",
+    "driver_id": 9
+   }
+  },
+  {
+   "name": "boost_pad",
+   "t_race_s": 4.7,
+   "wall_s": 1796127817.937,
+   "data": {
+    "pad_id": "arena_boost",
+    "driver_id": 6
+   }
+  },
+  {
+   "name": "boost_pad",
+   "t_race_s": 4.75,
+   "wall_s": 1796127817.948,
+   "data": {
+    "pad_id": "arena_boost",
+    "driver_id": 12
+   }
+  },
+  {
+   "name": "special_route_enter",
+   "t_race_s": 21,
+   "wall_s": 1796127836.196,
+   "data": {
+    "driver_id": 1,
+    "route_id": "amp_cut"
+   }
+  },
+  {
+   "name": "recovery",
+   "t_race_s": 21.35,
+   "wall_s": 1796127836.432,
+   "data": {
+    "y": 0.202,
+    "ai_state": "RACE_LINE",
+    "driver_id": 11,
+    "z": 214.919,
+    "x": -149.917,
+    "airtime": 0,
+    "surface": "offroad",
+    "node": 83,
+    "speed": 15.39,
+    "reason": "offtrack"
+   }
+  },
+  {
+   "name": "special_route_enter",
+   "t_race_s": 21.37,
+   "wall_s": 1796127836.437,
+   "data": {
+    "driver_id": 9,
+    "route_id": "amp_cut"
+   }
+  },
+  {
+   "name": "special_route_enter",
+   "t_race_s": 22.07,
+   "wall_s": 1796127837.279,
+   "data": {
+    "driver_id": 3,
+    "route_id": "amp_cut"
+   }
+  },
+  {
+   "name": "race_incident",
+   "t_race_s": 22.23,
+   "wall_s": 1796127837.628,
+   "data": {
+    "hazard": false,
+    "lost": 0,
+    "off": false,
+    "speed_loss": 0.23,
+    "confidence": 0.75,
+    "a": 4,
+    "ambiguous": false,
+    "pass_attempt": false,
+    "rank": 3,
+    "swapped": false,
+    "reason": "rear quarter",
+    "offender": 4,
+    "duration": 0,
+    "class": "meaningful",
+    "peak": 7.997,
+    "b": 6,
+    "victim": 6
+   }
+  },
+  {
+   "name": "drift_start",
+   "t_race_s": 22.57,
+   "wall_s": 1796127837.86,
+   "data": {
+    "driver_id": 10
+   }
+  },
+  {
+   "name": "special_route_enter",
+   "t_race_s": 22.58,
+   "wall_s": 1796127837.862,
+   "data": {
+    "driver_id": 5,
+    "route_id": "amp_cut"
+   }
+  },
+  {
+   "name": "drift_start",
+   "t_race_s": 23.27,
+   "wall_s": 1796127838.633,
+   "data": {
+    "driver_id": 11
+   }
+  },
+  {
+   "name": "special_route_enter",
+   "t_race_s": 23.57,
+   "wall_s": 1796127839.03,
+   "data": {
+    "driver_id": 12,
+    "route_id": "amp_cut"
+   }
+  },
+  {
+   "name": "drift_start",
+   "t_race_s": 23.58,
+   "wall_s": 1796127839.035,
+   "data": {
+    "driver_id": 8
+   }
+  },
+  {
+   "name": "race_incident",
+   "t_race_s": 23.68,
+   "wall_s": 1796127839.126,
+   "data": {
+    "hazard": false,
+    "lost": 0,
+    "off": false,
+    "speed_loss": 0.033,
+    "confidence": 0.9,
+    "a": 7,
+    "ambiguous": false,
+    "pass_attempt": false,
+    "rank": 3,
+    "swapped": false,
+    "reason": "rear end",
+    "offender": 7,
+    "duration": 0,
+    "class": "meaningful",
+    "peak": 5.531,
+    "b": 12,
+    "victim": 12
+   }
+  },
+  {
+   "name": "drift_boost",
+   "t_race_s": 23.7,
+   "wall_s": 1796127839.129,
+   "data": {
+    "tier": 1,
+    "driver_id": 10
+   }
+  },
+  {
+   "name": "special_route_enter",
+   "t_race_s": 23.82,
+   "wall_s": 1796127839.385,
+   "data": {
+    "driver_id": 6,
+    "route_id": "amp_cut"
+   }
+  },
+  {
+   "name": "drift_start",
+   "t_race_s": 23.98,
+   "wall_s": 1796127839.484,
+   "data": {
+    "driver_id": 7
+   }
+  },
+  {
+   "name": "drift_boost",
+   "t_race_s": 24.07,
+   "wall_s": 1796127839.56,
+   "data": {
+    "tier": 1,
+    "driver_id": 11
+   }
+  },
+  {
+   "name": "drift_start",
+   "t_race_s": 24.15,
+   "wall_s": 1796127839.782,
+   "data": {
+    "driver_id": 4
+   }
+  },
+  {
+   "name": "special_route_complete",
+   "t_race_s": 24.5,
+   "wall_s": 1796127839.956,
+   "data": {
+    "route_id": "amp_cut",
+    "driver_id": 1,
+    "reward": "amp"
+   }
+  },
+  {
+   "name": "special_route_complete",
+   "t_race_s": 24.85,
+   "wall_s": 1796127840.504,
+   "data": {
+    "route_id": "amp_cut",
+    "driver_id": 9,
+    "reward": "amp"
+   }
+  },
+  {
+   "name": "boost_pad",
+   "t_race_s": 25.2,
+   "wall_s": 1796127840.695,
+   "data": {
+    "pad_id": "canyon_boost",
+    "driver_id": 1
+   }
+  },
+  {
+   "name": "drift_boost",
+   "t_race_s": 25.2,
+   "wall_s": 1796127840.696,
+   "data": {
+    "tier": 1,
+    "driver_id": 4
+   }
+  },
+  {
+   "name": "special_route_complete",
+   "t_race_s": 25.55,
+   "wall_s": 1796127841.033,
+   "data": {
+    "route_id": "amp_cut",
+    "driver_id": 3,
+    "reward": "amp"
+   }
+  },
+  {
+   "name": "boost_pad",
+   "t_race_s": 25.55,
+   "wall_s": 1796127841.034,
+   "data": {
+    "pad_id": "canyon_boost",
+    "driver_id": 9
+   }
+  },
+  {
+   "name": "boost_pad",
+   "t_race_s": 26.27,
+   "wall_s": 1796127841.833,
+   "data": {
+    "pad_id": "canyon_boost",
+    "driver_id": 3
+   }
+  },
+  {
+   "name": "drift_boost",
+   "t_race_s": 26.28,
+   "wall_s": 1796127841.838,
+   "data": {
+    "tier": 2,
+    "driver_id": 7
+   }
+  },
+  {
+   "name": "drift_start",
+   "t_race_s": 26.37,
+   "wall_s": 1796127841.896,
+   "data": {
+    "driver_id": 1
+   }
+  },
+  {
+   "name": "special_route_complete",
+   "t_race_s": 26.37,
+   "wall_s": 1796127841.897,
+   "data": {
+    "route_id": "amp_cut",
+    "driver_id": 5,
+    "reward": "amp"
+   }
+  },
+  {
+   "name": "drift_start",
+   "t_race_s": 26.58,
+   "wall_s": 1796127842.125,
+   "data": {
+    "driver_id": 7
+   }
+  },
+  {
+   "name": "boost_pad",
+   "t_race_s": 26.9,
+   "wall_s": 1796127842.414,
+   "data": {
+    "pad_id": "canyon_boost",
+    "driver_id": 10
+   }
+  },
+  {
+   "name": "drift_start",
+   "t_race_s": 26.95,
+   "wall_s": 1796127842.454,
+   "data": {
+    "driver_id": 4
+   }
+  },
+  {
+   "name": "special_route_complete",
+   "t_race_s": 27.07,
+   "wall_s": 1796127842.635,
+   "data": {
+    "route_id": "amp_cut",
+    "driver_id": 12,
+    "reward": "amp"
+   }
+  },
+  {
+   "name": "boost_pad",
+   "t_race_s": 27.1,
+   "wall_s": 1796127842.643,
+   "data": {
+    "pad_id": "canyon_boost",
+    "driver_id": 5
+   }
+  },
+  {
+   "name": "drift_boost",
+   "t_race_s": 27.28,
+   "wall_s": 1796127842.782,
+   "data": {
+    "tier": 1,
+    "driver_id": 7
+   }
+  },
+  {
+   "name": "boost_pad",
+   "t_race_s": 27.3,
+   "wall_s": 1796127842.786,
+   "data": {
+    "pad_id": "canyon_boost",
+    "driver_id": 2
+   }
+  },
+  {
+   "name": "special_route_complete",
+   "t_race_s": 27.32,
+   "wall_s": 1796127842.917,
+   "data": {
+    "route_id": "amp_cut",
+    "driver_id": 6,
+    "reward": "amp"
+   }
+  },
+  {
+   "name": "boost_pad",
+   "t_race_s": 27.57,
+   "wall_s": 1796127843.159,
+   "data": {
+    "pad_id": "canyon_boost",
+    "driver_id": 8
+   }
+  },
+  {
+   "name": "special_route_enter",
+   "t_race_s": 27.67,
+   "wall_s": 1796127843.176,
+   "data": {
+    "driver_id": 11,
+    "route_id": "amp_cut"
+   }
+  },
+  {
+   "name": "boost_pad",
+   "t_race_s": 27.77,
+   "wall_s": 1796127843.265,
+   "data": {
+    "pad_id": "canyon_boost",
+    "driver_id": 12
+   }
+  },
+  {
+   "name": "boost_pad",
+   "t_race_s": 28.03,
+   "wall_s": 1796127843.531,
+   "data": {
+    "pad_id": "canyon_boost",
+    "driver_id": 6
+   }
+  },
+  {
+   "name": "drift_boost",
+   "t_race_s": 28.05,
+   "wall_s": 1796127843.535,
+   "data": {
+    "tier": 1,
+    "driver_id": 4
+   }
+  },
+  {
+   "name": "drift_start",
+   "t_race_s": 28.23,
+   "wall_s": 1796127843.754,
+   "data": {
+    "driver_id": 7
+   }
+  },
+  {
+   "name": "race_incident",
+   "t_race_s": 28.43,
+   "wall_s": 1796127843.948,
+   "data": {
+    "hazard": false,
+    "lost": 0,
+    "off": false,
+    "speed_loss": 0.503,
+    "b": 10,
+    "a": 5,
+    "ambiguous": true,
+    "pass_attempt": false,
+    "swapped": false,
+    "peak": 12.767,
+    "duration": 0.033,
+    "class": "severe",
+    "confidence": 0,
+    "rank": 4,
+    "reason": "converging"
+   }
+  },
+  {
+   "name": "drift_start",
+   "t_race_s": 28.85,
+   "wall_s": 1796127844.327,
+   "data": {
+    "driver_id": 3
+   }
+  },
+  {
+   "name": "drift_start",
+   "t_race_s": 28.93,
+   "wall_s": 1796127844.487,
+   "data": {
+    "driver_id": 1
+   }
+  },
+  {
+   "name": "boost_pad",
+   "t_race_s": 29.23,
+   "wall_s": 1796127844.822,
+   "data": {
+    "pad_id": "canyon_boost",
+    "driver_id": 7
+   }
+  },
+  {
+   "name": "boost_pad",
+   "t_race_s": 29.8,
+   "wall_s": 1796127845.42,
+   "data": {
+    "pad_id": "canyon_boost",
+    "driver_id": 4
+   }
+  },
+  {
+   "name": "drift_start",
+   "t_race_s": 30.42,
+   "wall_s": 1796127846.129,
+   "data": {
+    "driver_id": 12
+   }
+  },
+  {
+   "name": "special_route_complete",
+   "t_race_s": 31.2,
+   "wall_s": 1796127847.041,
+   "data": {
+    "route_id": "amp_cut",
+    "driver_id": 11,
+    "reward": "amp"
+   }
+  },
+  {
+   "name": "drift_boost",
+   "t_race_s": 31.32,
+   "wall_s": 1796127847.366,
+   "data": {
+    "tier": 1,
+    "driver_id": 12
+   }
+  },
+  {
+   "name": "drift_start",
+   "t_race_s": 31.38,
+   "wall_s": 1796127847.373,
+   "data": {
+    "driver_id": 7
+   }
+  },
+  {
+   "name": "drift_start",
+   "t_race_s": 31.85,
+   "wall_s": 1796127847.987,
+   "data": {
+    "driver_id": 4
+   }
+  },
+  {
+   "name": "boost_pad",
+   "t_race_s": 31.9,
+   "wall_s": 1796127847.997,
+   "data": {
+    "pad_id": "canyon_boost",
+    "driver_id": 11
+   }
+  },
+  {
+   "name": "drift_boost",
+   "t_race_s": 31.98,
+   "wall_s": 1796127848.009,
+   "data": {
+    "tier": 3,
+    "driver_id": 1
+   }
+  },
+  {
+   "name": "drift_boost",
+   "t_race_s": 32.25,
+   "wall_s": 1796127848.273,
+   "data": {
+    "tier": 3,
+    "driver_id": 3
+   }
+  },
+  {
+   "name": "drift_start",
+   "t_race_s": 32.9,
+   "wall_s": 1796127849.036,
+   "data": {
+    "driver_id": 11
+   }
+  },
+  {
+   "name": "drift_boost",
+   "t_race_s": 33.98,
+   "wall_s": 1796127850.174,
+   "data": {
+    "tier": 3,
+    "driver_id": 7
+   }
+  },
+  {
+   "name": "boost_pad",
+   "t_race_s": 35.08,
+   "wall_s": 1796127851.335,
+   "data": {
+    "pad_id": "canyon_boost",
+    "driver_id": 5
+   }
+  },
+  {
+   "name": "boost_pad",
+   "t_race_s": 35.63,
+   "wall_s": 1796127851.948,
+   "data": {
+    "pad_id": "canyon_boost",
+    "driver_id": 8
+   }
+  },
+  {
+   "name": "drift_boost",
+   "t_race_s": 36.52,
+   "wall_s": 1796127852.749,
+   "data": {
+    "tier": 3,
+    "driver_id": 4
+   }
+  },
+  {
+   "name": "drift_boost",
+   "t_race_s": 38.78,
+   "wall_s": 1796127855.004,
+   "data": {
+    "tier": 3,
+    "driver_id": 11
+   }
+  },
+  {
+   "name": "boost_pad",
+   "t_race_s": 39.35,
+   "wall_s": 1796127855.558,
+   "data": {
+    "kind": "fire",
+    "pad_id": "fret_pad_1",
+    "driver_id": 3
+   }
+  },
+  {
+   "name": "boost_pad",
+   "t_race_s": 41.47,
+   "wall_s": 1796127857.678,
+   "data": {
+    "kind": "fire",
+    "pad_id": "fret_pad_1",
+    "driver_id": 6
+   }
+  },
+  {
+   "name": "boost_pad",
+   "t_race_s": 42.17,
+   "wall_s": 1796127858.422,
+   "data": {
+    "kind": "fire",
+    "pad_id": "fret_pad_2",
+    "driver_id": 8
+   }
+  },
+  {
+   "name": "drift_start",
+   "t_race_s": 43.5,
+   "wall_s": 1796127859.707,
+   "data": {
+    "driver_id": 1
+   }
+  },
+  {
+   "name": "drift_boost",
+   "t_race_s": 46.33,
+   "wall_s": 1796127862.768,
+   "data": {
+    "tier": 3,
+    "driver_id": 1
+   }
+  },
+  {
+   "name": "drift_start",
+   "t_race_s": 47.07,
+   "wall_s": 1796127863.413,
+   "data": {
+    "driver_id": 7
+   }
+  },
+  {
+   "name": "drift_start",
+   "t_race_s": 47.77,
+   "wall_s": 1796127864.149,
+   "data": {
+    "driver_id": 4
+   }
+  },
+  {
+   "name": "drift_boost",
+   "t_race_s": 48.88,
+   "wall_s": 1796127865.386,
+   "data": {
+    "tier": 2,
+    "driver_id": 7
+   }
+  },
+  {
+   "name": "drift_start",
+   "t_race_s": 49.45,
+   "wall_s": 1796127865.925,
+   "data": {
+    "driver_id": 4
+   }
+  },
+  {
+   "name": "drift_start",
+   "t_race_s": 50.05,
+   "wall_s": 1796127866.52,
+   "data": {
+    "driver_id": 11
+   }
+  },
+  {
+   "name": "drift_boost",
+   "t_race_s": 52.8,
+   "wall_s": 1796127869.559,
+   "data": {
+    "tier": 3,
+    "driver_id": 11
+   }
+  },
+  {
+   "name": "boost_pad",
+   "t_race_s": 53,
+   "wall_s": 1796127869.791,
+   "data": {
+    "pad_id": "forge_exit_boost",
+    "driver_id": 1
+   }
+  },
+  {
+   "name": "boost_pad",
+   "t_race_s": 53.52,
+   "wall_s": 1796127870.377,
+   "data": {
+    "pad_id": "forge_exit_boost",
+    "driver_id": 3
+   }
+  },
+  {
+   "name": "boost_pad",
+   "t_race_s": 53.68,
+   "wall_s": 1796127870.551,
+   "data": {
+    "pad_id": "forge_exit_boost",
+    "driver_id": 9
+   }
+  },
+  {
+   "name": "drift_start",
+   "t_race_s": 53.78,
+   "wall_s": 1796127870.7,
+   "data": {
+    "driver_id": 1
+   }
+  },
+  {
+   "name": "drift_start",
+   "t_race_s": 54.15,
+   "wall_s": 1796127871.086,
+   "data": {
+    "driver_id": 3
+   }
+  },
+  {
+   "name": "drift_start",
+   "t_race_s": 54.65,
+   "wall_s": 1796127871.644,
+   "data": {
+    "driver_id": 1
+   }
+  },
+  {
+   "name": "boost_pad",
+   "t_race_s": 55.23,
+   "wall_s": 1796127872.14,
+   "data": {
+    "pad_id": "forge_exit_boost",
+    "driver_id": 8
+   }
+  },
+  {
+   "name": "boost_pad",
+   "t_race_s": 55.9,
+   "wall_s": 1796127872.791,
+   "data": {
+    "pad_id": "forge_exit_boost",
+    "driver_id": 5
+   }
+  },
+  {
+   "name": "boost_pad",
+   "t_race_s": 55.93,
+   "wall_s": 1796127872.866,
+   "data": {
+    "pad_id": "forge_exit_boost",
+    "driver_id": 6
+   }
+  },
+  {
+   "name": "boost_pad",
+   "t_race_s": 56.33,
+   "wall_s": 1796127873.21,
+   "data": {
+    "pad_id": "forge_exit_boost",
+    "driver_id": 10
+   }
+  },
+  {
+   "name": "boost_pad",
+   "t_race_s": 56.5,
+   "wall_s": 1796127873.408,
+   "data": {
+    "pad_id": "forge_exit_boost",
+    "driver_id": 2
+   }
+  },
+  {
+   "name": "boost_pad",
+   "t_race_s": 56.7,
+   "wall_s": 1796127873.606,
+   "data": {
+    "pad_id": "forge_exit_boost",
+    "driver_id": 12
+   }
+  },
+  {
+   "name": "special_route_enter",
+   "t_race_s": 56.83,
+   "wall_s": 1796127873.798,
+   "data": {
+    "driver_id": 1,
+    "route_id": "backstage_cut"
+   }
+  },
+  {
+   "name": "boost_pad",
+   "t_race_s": 56.85,
+   "wall_s": 1796127873.803,
+   "data": {
+    "pad_id": "forge_exit_boost",
+    "driver_id": 7
+   }
+  },
+  {
+   "name": "drift_start",
+   "t_race_s": 57.07,
+   "wall_s": 1796127873.976,
+   "data": {
+    "driver_id": 3
+   }
+  },
+  {
+   "name": "boost_pad",
+   "t_race_s": 57.38,
+   "wall_s": 1796127874.305,
+   "data": {
+    "pad_id": "forge_exit_boost",
+    "driver_id": 4
+   }
+  },
+  {
+   "name": "drift_boost",
+   "t_race_s": 58.18,
+   "wall_s": 1796127875.145,
+   "data": {
+    "tier": 1,
+    "driver_id": 3
+   }
+  },
+  {
+   "name": "special_route_enter",
+   "t_race_s": 58.83,
+   "wall_s": 1796127875.816,
+   "data": {
+    "driver_id": 8,
+    "route_id": "backstage_cut"
+   }
+  },
+  {
+   "name": "boost_pad",
+   "t_race_s": 58.88,
+   "wall_s": 1796127875.824,
+   "data": {
+    "pad_id": "forge_exit_boost",
+    "driver_id": 11
+   }
+  },
+  {
+   "name": "drift_start",
+   "t_race_s": 59.47,
+   "wall_s": 1796127876.36,
+   "data": {
+    "driver_id": 11
+   }
+  },
+  {
+   "name": "special_route_enter",
+   "t_race_s": 59.58,
+   "wall_s": 1796127876.533,
+   "data": {
+    "driver_id": 5,
+    "route_id": "backstage_cut"
+   }
+  },
+  {
+   "name": "drift_start",
+   "t_race_s": 59.6,
+   "wall_s": 1796127876.535,
+   "data": {
+    "driver_id": 3
+   }
+  },
+  {
+   "name": "special_route_enter",
+   "t_race_s": 60.13,
+   "wall_s": 1796127877.066,
+   "data": {
+    "driver_id": 10,
+    "route_id": "backstage_cut"
+   }
+  },
+  {
+   "name": "special_route_enter",
+   "t_race_s": 60.3,
+   "wall_s": 1796127877.281,
+   "data": {
+    "driver_id": 2,
+    "route_id": "backstage_cut"
+   }
+  },
+  {
+   "name": "drift_start",
+   "t_race_s": 60.37,
+   "wall_s": 1796127877.292,
+   "data": {
+    "driver_id": 11
+   }
+  },
+  {
+   "name": "special_route_complete",
+   "t_race_s": 60.42,
+   "wall_s": 1796127877.297,
+   "data": {
+    "route_id": "backstage_cut",
+    "driver_id": 1,
+    "reward": "backstage"
+   }
+  },
+  {
+   "name": "drift_boost",
+   "t_race_s": 60.45,
+   "wall_s": 1796127877.345,
+   "data": {
+    "tier": 1,
+    "driver_id": 3
+   }
+  },
+  {
+   "name": "drift_start",
+   "t_race_s": 61.35,
+   "wall_s": 1796127878.222,
+   "data": {
+    "driver_id": 6
+   }
+  },
+  {
+   "name": "boost_pad",
+   "t_race_s": 61.77,
+   "wall_s": 1796127878.649,
+   "data": {
+    "pad_id": "backstage_boost",
+    "driver_id": 1
+   }
+  },
+  {
+   "name": "special_route_complete",
+   "t_race_s": 62.33,
+   "wall_s": 1796127879.236,
+   "data": {
+    "route_id": "backstage_cut",
+    "driver_id": 8,
+    "reward": "backstage"
+   }
+  },
+  {
+   "name": "drift_start",
+   "t_race_s": 62.38,
+   "wall_s": 1796127879.313,
+   "data": {
+    "driver_id": 12
+   }
+  },
+  {
+   "name": "special_route_enter",
+   "t_race_s": 62.65,
+   "wall_s": 1796127879.568,
+   "data": {
+    "driver_id": 11,
+    "route_id": "backstage_cut"
+   }
+  },
+  {
+   "name": "drift_boost",
+   "t_race_s": 63.07,
+   "wall_s": 1796127879.985,
+   "data": {
+    "tier": 2,
+    "driver_id": 6
+   }
+  },
+  {
+   "name": "special_route_complete",
+   "t_race_s": 63.1,
+   "wall_s": 1796127880.083,
+   "data": {
+    "route_id": "backstage_cut",
+    "driver_id": 5,
+    "reward": "backstage"
+   }
+  },
+  {
+   "name": "boost_pad",
+   "t_race_s": 63.65,
+   "wall_s": 1796127880.565,
+   "data": {
+    "pad_id": "backstage_boost",
+    "driver_id": 8
+   }
+  },
+  {
+   "name": "special_route_complete",
+   "t_race_s": 63.7,
+   "wall_s": 1796127880.677,
+   "data": {
+    "route_id": "backstage_cut",
+    "driver_id": 10,
+    "reward": "backstage"
+   }
+  },
+  {
+   "name": "special_route_complete",
+   "t_race_s": 63.9,
+   "wall_s": 1796127880.893,
+   "data": {
+    "route_id": "backstage_cut",
+    "driver_id": 2,
+    "reward": "backstage"
+   }
+  },
+  {
+   "name": "drift_boost",
+   "t_race_s": 63.92,
+   "wall_s": 1796127880.896,
+   "data": {
+    "tier": 2,
+    "driver_id": 12
+   }
+  },
+  {
+   "name": "boost_pad",
+   "t_race_s": 64.35,
+   "wall_s": 1796127881.392,
+   "data": {
+    "pad_id": "backstage_boost",
+    "driver_id": 9
+   }
+  },
+  {
+   "name": "boost_pad",
+   "t_race_s": 64.43,
+   "wall_s": 1796127881.406,
+   "data": {
+    "pad_id": "backstage_boost",
+    "driver_id": 5
+   }
+  },
+  {
+   "name": "boost_pad",
+   "t_race_s": 65.02,
+   "wall_s": 1796127881.942,
+   "data": {
+    "pad_id": "backstage_boost",
+    "driver_id": 10
+   }
+  },
+  {
+   "name": "boost_pad",
+   "t_race_s": 65.23,
+   "wall_s": 1796127882.235,
+   "data": {
+    "pad_id": "backstage_boost",
+    "driver_id": 2
+   }
+  },
+  {
+   "name": "special_route_complete",
+   "t_race_s": 66.63,
+   "wall_s": 1796127883.624,
+   "data": {
+    "route_id": "backstage_cut",
+    "driver_id": 11,
+    "reward": "backstage"
+   }
+  },
+  {
+   "name": "jump",
+   "t_race_s": 66.9,
+   "wall_s": 1796127884.055,
+   "data": {
+    "ramp_id": "speaker_normal",
+    "driver_id": 1
+   }
+  },
+  {
+   "name": "boost_pad",
+   "t_race_s": 68.02,
+   "wall_s": 1796127885.095,
+   "data": {
+    "pad_id": "backstage_boost",
+    "driver_id": 11
+   }
+  },
+  {
+   "name": "land",
+   "t_race_s": 68.07,
+   "wall_s": 1796127885.1,
+   "data": {
+    "ramp_id": "speaker_normal",
+    "airtime": 1.167,
+    "impact_speed": 10.884,
+    "driver_id": 1
+   }
+  },
+  {
+   "name": "jump_landing",
+   "t_race_s": 68.07,
+   "wall_s": 1796127885.1,
+   "data": {
+    "ramp_id": "speaker_normal",
+    "driver_id": 1,
+    "quality": "clean",
+    "zone_id": "speaker_normal_landing"
+   }
+  },
+  {
+   "name": "jump",
+   "t_race_s": 68.57,
+   "wall_s": 1796127885.659,
+   "data": {
+    "ramp_id": "speaker_normal",
+    "driver_id": 8
+   }
+  },
+  {
+   "name": "rivalry_change",
+   "t_race_s": 68.6,
+   "wall_s": 1796127885.665,
+   "data": {
+    "holder": 7,
+    "target": 11,
+    "value": 22.671,
+    "time": 68.6,
+    "from": 1,
+    "class": "severe",
+    "to": 2,
+    "reason": "rear quarter"
+   }
+  },
+  {
+   "name": "race_incident",
+   "t_race_s": 68.6,
+   "wall_s": 1796127885.665,
+   "data": {
+    "hazard": false,
+    "lost": 0,
+    "off": false,
+    "speed_loss": 0.011,
+    "confidence": 0.75,
+    "a": 7,
+    "ambiguous": false,
+    "pass_attempt": false,
+    "rank": 4,
+    "swapped": false,
+    "reason": "rear quarter",
+    "offender": 11,
+    "duration": 0,
+    "class": "severe",
+    "peak": 11.752,
+    "b": 11,
+    "victim": 7
+   }
+  },
+  {
+   "name": "race_incident",
+   "t_race_s": 68.9,
+   "wall_s": 1796127885.989,
+   "data": {
+    "hazard": false,
+    "lost": 1,
+    "off": false,
+    "speed_loss": 0.806,
+    "b": 11,
+    "a": 4,
+    "ambiguous": true,
+    "pass_attempt": false,
+    "swapped": true,
+    "peak": 18.665,
+    "duration": 0,
+    "class": "severe",
+    "confidence": 0,
+    "rank": 4,
+    "reason": "pile-up"
+   }
+  },
+  {
+   "name": "jump",
+   "t_race_s": 69.18,
+   "wall_s": 1796127886.295,
+   "data": {
+    "ramp_id": "speaker_risk",
+    "driver_id": 5
+   }
+  },
+  {
+   "name": "jump",
+   "t_race_s": 69.35,
+   "wall_s": 1796127886.464,
+   "data": {
+    "ramp_id": "speaker_normal",
+    "driver_id": 3
+   }
+  },
+  {
+   "name": "drift_start",
+   "t_race_s": 69.65,
+   "wall_s": 1796127886.788,
+   "data": {
+    "driver_id": 1
+   }
+  },
+  {
+   "name": "land",
+   "t_race_s": 69.73,
+   "wall_s": 1796127886.885,
+   "data": {
+    "ramp_id": "speaker_normal",
+    "airtime": 1.167,
+    "impact_speed": 10.884,
+    "driver_id": 8
+   }
+  },
+  {
+   "name": "jump_landing",
+   "t_race_s": 69.73,
+   "wall_s": 1796127886.885,
+   "data": {
+    "ramp_id": "speaker_normal",
+    "driver_id": 8,
+    "quality": "clean",
+    "zone_id": "speaker_normal_landing"
+   }
+  },
+  {
+   "name": "jump",
+   "t_race_s": 70.12,
+   "wall_s": 1796127887.29,
+   "data": {
+    "ramp_id": "speaker_normal",
+    "driver_id": 10
+   }
+  },
+  {
+   "name": "jump",
+   "t_race_s": 70.35,
+   "wall_s": 1796127887.499,
+   "data": {
+    "ramp_id": "speaker_normal",
+    "driver_id": 2
+   }
+  },
+  {
+   "name": "land",
+   "t_race_s": 70.52,
+   "wall_s": 1796127887.7,
+   "data": {
+    "ramp_id": "speaker_normal",
+    "airtime": 1.167,
+    "impact_speed": 10.884,
+    "driver_id": 3
+   }
+  },
+  {
+   "name": "jump_landing",
+   "t_race_s": 70.52,
+   "wall_s": 1796127887.7,
+   "data": {
+    "ramp_id": "speaker_normal",
+    "driver_id": 3,
+    "quality": "clean",
+    "zone_id": "speaker_normal_landing"
+   }
+  },
+  {
+   "name": "land",
+   "t_race_s": 70.77,
+   "wall_s": 1796127887.958,
+   "data": {
+    "ramp_id": "speaker_risk",
+    "airtime": 1.583,
+    "impact_speed": 14.829,
+    "driver_id": 5
+   }
+  },
+  {
+   "name": "jump_landing",
+   "t_race_s": 70.77,
+   "wall_s": 1796127887.958,
+   "data": {
+    "ramp_id": "speaker_risk",
+    "driver_id": 5,
+    "quality": "perfect",
+    "zone_id": "speaker_risk_landing"
+   }
+  },
+  {
+   "name": "jump",
+   "t_race_s": 71.2,
+   "wall_s": 1796127888.593,
+   "data": {
+    "ramp_id": "speaker_risk",
+    "driver_id": 6
+   }
+  },
+  {
+   "name": "land",
+   "t_race_s": 71.28,
+   "wall_s": 1796127888.61,
+   "data": {
+    "ramp_id": "speaker_normal",
+    "airtime": 1.167,
+    "impact_speed": 10.884,
+    "driver_id": 10
+   }
+  },
+  {
+   "name": "jump_landing",
+   "t_race_s": 71.28,
+   "wall_s": 1796127888.61,
+   "data": {
+    "ramp_id": "speaker_normal",
+    "driver_id": 10,
+    "quality": "clean",
+    "zone_id": "speaker_normal_landing"
+   }
+  },
+  {
+   "name": "boost_pad",
+   "t_race_s": 71.48,
+   "wall_s": 1796127888.783,
+   "data": {
+    "pad_id": "finale_boost",
+    "driver_id": 1
+   }
+  },
+  {
+   "name": "land",
+   "t_race_s": 71.52,
+   "wall_s": 1796127888.789,
+   "data": {
+    "ramp_id": "speaker_normal",
+    "airtime": 1.167,
+    "impact_speed": 10.884,
+    "driver_id": 2
+   }
+  },
+  {
+   "name": "jump_landing",
+   "t_race_s": 71.52,
+   "wall_s": 1796127888.789,
+   "data": {
+    "ramp_id": "speaker_normal",
+    "driver_id": 2,
+    "quality": "clean",
+    "zone_id": "speaker_normal_landing"
+   }
+  },
+  {
+   "name": "jump",
+   "t_race_s": 71.72,
+   "wall_s": 1796127888.968,
+   "data": {
+    "ramp_id": "speaker_normal",
+    "driver_id": 9
+   }
+  },
+  {
+   "name": "drift_start",
+   "t_race_s": 72.17,
+   "wall_s": 1796127889.564,
+   "data": {
+    "driver_id": 8
+   }
+  },
+  {
+   "name": "drift_boost",
+   "t_race_s": 72.37,
+   "wall_s": 1796127889.822,
+   "data": {
+    "tier": 3,
+    "driver_id": 1
+   }
+  },
+  {
+   "name": "jump",
+   "t_race_s": 72.7,
+   "wall_s": 1796127890.215,
+   "data": {
+    "ramp_id": "speaker_normal",
+    "driver_id": 12
+   }
+  },
+  {
+   "name": "land",
+   "t_race_s": 72.78,
+   "wall_s": 1796127890.232,
+   "data": {
+    "ramp_id": "speaker_risk",
+    "airtime": 1.583,
+    "impact_speed": 14.829,
+    "driver_id": 6
+   }
+  },
+  {
+   "name": "jump_landing",
+   "t_race_s": 72.78,
+   "wall_s": 1796127890.232,
+   "data": {
+    "ramp_id": "speaker_risk",
+    "driver_id": 6,
+    "quality": "perfect",
+    "zone_id": "speaker_risk_landing"
+   }
+  },
+  {
+   "name": "land",
+   "t_race_s": 72.88,
+   "wall_s": 1796127890.25,
+   "data": {
+    "ramp_id": "speaker_normal",
+    "airtime": 1.167,
+    "impact_speed": 10.884,
+    "driver_id": 9
+   }
+  },
+  {
+   "name": "jump_landing",
+   "t_race_s": 72.88,
+   "wall_s": 1796127890.25,
+   "data": {
+    "ramp_id": "speaker_normal",
+    "driver_id": 9,
+    "quality": "clean",
+    "zone_id": "speaker_normal_landing"
+   }
+  },
+  {
+   "name": "jump",
+   "t_race_s": 73.07,
+   "wall_s": 1796127890.51,
+   "data": {
+    "ramp_id": "speaker_normal",
+    "driver_id": 7
+   }
+  },
+  {
+   "name": "jump",
+   "t_race_s": 73.27,
+   "wall_s": 1796127890.69,
+   "data": {
+    "ramp_id": "speaker_normal",
+    "driver_id": 11
+   }
+  },
+  {
+   "name": "drift_boost",
+   "t_race_s": 73.28,
+   "wall_s": 1796127890.845,
+   "data": {
+    "tier": 1,
+    "driver_id": 8
+   }
+  },
+  {
+   "name": "drift_start",
+   "t_race_s": 73.68,
+   "wall_s": 1796127891.263,
+   "data": {
+    "driver_id": 8
+   }
+  },
+  {
+   "name": "land",
+   "t_race_s": 73.87,
+   "wall_s": 1796127891.459,
+   "data": {
+    "ramp_id": "speaker_normal",
+    "airtime": 1.167,
+    "impact_speed": 10.884,
+    "driver_id": 12
+   }
+  },
+  {
+   "name": "jump_landing",
+   "t_race_s": 73.87,
+   "wall_s": 1796127891.46,
+   "data": {
+    "ramp_id": "speaker_normal",
+    "driver_id": 12,
+    "quality": "clean",
+    "zone_id": "speaker_normal_landing"
+   }
+  },
+  {
+   "name": "jump",
+   "t_race_s": 74.12,
+   "wall_s": 1796127891.724,
+   "data": {
+    "ramp_id": "speaker_normal",
+    "driver_id": 4
+   }
+  },
+  {
+   "name": "land",
+   "t_race_s": 74.23,
+   "wall_s": 1796127891.884,
+   "data": {
+    "ramp_id": "speaker_normal",
+    "airtime": 1.167,
+    "impact_speed": 10.884,
+    "driver_id": 7
+   }
+  },
+  {
+   "name": "jump_landing",
+   "t_race_s": 74.23,
+   "wall_s": 1796127891.884,
+   "data": {
+    "ramp_id": "speaker_normal",
+    "driver_id": 7,
+    "quality": "clean",
+    "zone_id": "speaker_normal_landing"
+   }
+  },
+  {
+   "name": "boost_pad",
+   "t_race_s": 74.35,
+   "wall_s": 1796127891.905,
+   "data": {
+    "pad_id": "finale_boost",
+    "driver_id": 8
+   }
+  },
+  {
+   "name": "drift_start",
+   "t_race_s": 74.43,
+   "wall_s": 1796127892.062,
+   "data": {
+    "driver_id": 6
+   }
+  },
+  {
+   "name": "land",
+   "t_race_s": 74.43,
+   "wall_s": 1796127892.063,
+   "data": {
+    "ramp_id": "speaker_normal",
+    "airtime": 1.167,
+    "impact_speed": 10.884,
+    "driver_id": 11
+   }
+  },
+  {
+   "name": "jump_landing",
+   "t_race_s": 74.43,
+   "wall_s": 1796127892.063,
+   "data": {
+    "ramp_id": "speaker_normal",
+    "driver_id": 11,
+    "quality": "clean",
+    "zone_id": "speaker_normal_landing"
+   }
+  },
+  {
+   "name": "boost_pad",
+   "t_race_s": 74.52,
+   "wall_s": 1796127892.072,
+   "data": {
+    "pad_id": "finale_boost",
+    "driver_id": 5
+   }
+  },
+  {
+   "name": "drift_start",
+   "t_race_s": 75.18,
+   "wall_s": 1796127892.848,
+   "data": {
+    "driver_id": 8
+   }
+  },
+  {
+   "name": "land",
+   "t_race_s": 75.28,
+   "wall_s": 1796127893.004,
+   "data": {
+    "ramp_id": "speaker_normal",
+    "airtime": 1.167,
+    "impact_speed": 10.884,
+    "driver_id": 4
+   }
+  },
+  {
+   "name": "jump_landing",
+   "t_race_s": 75.28,
+   "wall_s": 1796127893.004,
+   "data": {
+    "ramp_id": "speaker_normal",
+    "driver_id": 4,
+    "quality": "clean",
+    "zone_id": "speaker_normal_landing"
+   }
+  },
+  {
+   "name": "drift_start",
+   "t_race_s": 75.35,
+   "wall_s": 1796127893.015,
+   "data": {
+    "driver_id": 3
+   }
+  },
+  {
+   "name": "drift_start",
+   "t_race_s": 75.4,
+   "wall_s": 1796127893.022,
+   "data": {
+    "driver_id": 10
+   }
+  },
+  {
+   "name": "boost_pad",
+   "t_race_s": 76.02,
+   "wall_s": 1796127893.705,
+   "data": {
+    "pad_id": "finale_boost",
+    "driver_id": 10
+   }
+  },
+  {
+   "name": "boost_pad",
+   "t_race_s": 76.17,
+   "wall_s": 1796127893.916,
+   "data": {
+    "pad_id": "finale_boost",
+    "driver_id": 2
+   }
+  },
+  {
+   "name": "drift_start",
+   "t_race_s": 76.28,
+   "wall_s": 1796127893.931,
+   "data": {
+    "driver_id": 12
+   }
+  },
+  {
+   "name": "drift_start",
+   "t_race_s": 76.3,
+   "wall_s": 1796127893.932,
+   "data": {
+    "driver_id": 10
+   }
+  },
+  {
+   "name": "boost_pad",
+   "t_race_s": 76.48,
+   "wall_s": 1796127894.216,
+   "data": {
+    "pad_id": "finale_boost",
+    "driver_id": 6
+   }
+  },
+  {
+   "name": "boost_pad",
+   "t_race_s": 76.5,
+   "wall_s": 1796127894.221,
+   "data": {
+    "pad_id": "arena_boost",
+    "driver_id": 1
+   }
+  },
+  {
+   "name": "drift_start",
+   "t_race_s": 76.57,
+   "wall_s": 1796127894.239,
+   "data": {
+    "driver_id": 6
+   }
+  },
+  {
+   "name": "drift_boost",
+   "t_race_s": 77.43,
+   "wall_s": 1796127895.146,
+   "data": {
+    "tier": 1,
+    "driver_id": 6
+   }
+  },
+  {
+   "name": "boost_pad",
+   "t_race_s": 77.45,
+   "wall_s": 1796127895.148,
+   "data": {
+    "pad_id": "finale_boost",
+    "driver_id": 9
+   }
+  },
+  {
+   "name": "race_incident",
+   "t_race_s": 77.63,
+   "wall_s": 1796127895.496,
+   "data": {
+    "hazard": false,
+    "lost": 0,
+    "off": false,
+    "speed_loss": 0,
+    "confidence": 0.9,
+    "a": 7,
+    "ambiguous": false,
+    "pass_attempt": false,
+    "rank": 1,
+    "swapped": false,
+    "reason": "rear end",
+    "offender": 11,
+    "duration": 0,
+    "class": "brush",
+    "peak": 2.119,
+    "b": 11,
+    "victim": 7
+   }
+  },
+  {
+   "name": "drift_start",
+   "t_race_s": 78.32,
+   "wall_s": 1796127896.168,
+   "data": {
+    "driver_id": 4
+   }
+  },
+  {
+   "name": "boost_pad",
+   "t_race_s": 78.5,
+   "wall_s": 1796127896.32,
+   "data": {
+    "pad_id": "finale_boost",
+    "driver_id": 12
+   }
+  },
+  {
+   "name": "boost_pad",
+   "t_race_s": 78.62,
+   "wall_s": 1796127896.332,
+   "data": {
+    "pad_id": "finale_boost",
+    "driver_id": 11
+   }
+  },
+  {
+   "name": "boost_pad",
+   "t_race_s": 78.87,
+   "wall_s": 1796127896.652,
+   "data": {
+    "pad_id": "finale_boost",
+    "driver_id": 4
+   }
+  },
+  {
+   "name": "drift_boost",
+   "t_race_s": 79.05,
+   "wall_s": 1796127896.788,
+   "data": {
+    "tier": 1,
+    "driver_id": 4
+   }
+  },
+  {
+   "name": "boost_pad",
+   "t_race_s": 80.33,
+   "wall_s": 1796127898.07,
+   "data": {
+    "pad_id": "arena_boost",
+    "driver_id": 8
+   }
+  },
+  {
+   "name": "boost_pad",
+   "t_race_s": 80.47,
+   "wall_s": 1796127898.23,
+   "data": {
+    "pad_id": "arena_boost",
+    "driver_id": 5
+   }
+  },
+  {
+   "name": "boost_pad",
+   "t_race_s": 80.75,
+   "wall_s": 1796127898.573,
+   "data": {
+    "pad_id": "arena_boost",
+    "driver_id": 3
+   }
+  }
+ ],
+ "pit_transitions": [],
+ "results": [
+  {
+   "driver_id": 1,
+   "position": 1,
+   "laps_completed": 1,
+   "finished": true,
+   "finish_time_s": 73.53
+  },
+  {
+   "driver_id": 2,
+   "position": 6,
+   "laps_completed": 1,
+   "finished": true,
+   "finish_time_s": 78.7
+  },
+  {
+   "driver_id": 3,
+   "position": 4,
+   "laps_completed": 1,
+   "finished": true,
+   "finish_time_s": 77.17
+  },
+  {
+   "driver_id": 4,
+   "position": 12,
+   "laps_completed": 0,
+   "finished": false,
+   "finish_time_s": null
+  },
+  {
+   "driver_id": 5,
+   "position": 3,
+   "laps_completed": 1,
+   "finished": true,
+   "finish_time_s": 77.02
+  },
+  {
+   "driver_id": 6,
+   "position": 7,
+   "laps_completed": 1,
+   "finished": true,
+   "finish_time_s": 78.88
+  },
+  {
+   "driver_id": 7,
+   "position": 9,
+   "laps_completed": 1,
+   "finished": true,
+   "finish_time_s": 80.81
+  },
+  {
+   "driver_id": 8,
+   "position": 2,
+   "laps_completed": 1,
+   "finished": true,
+   "finish_time_s": 76.84
+  },
+  {
+   "driver_id": 9,
+   "position": 8,
+   "laps_completed": 1,
+   "finished": true,
+   "finish_time_s": 79.9
+  },
+  {
+   "driver_id": 10,
+   "position": 5,
+   "laps_completed": 1,
+   "finished": true,
+   "finish_time_s": 78.56
+  },
+  {
+   "driver_id": 11,
+   "position": 11,
+   "laps_completed": 1,
+   "finished": true,
+   "finish_time_s": 81.08
+  },
+  {
+   "driver_id": 12,
+   "position": 10,
+   "laps_completed": 1,
+   "finished": true,
+   "finish_time_s": 81.01
+  }
+ ],
+ "ai_telemetry": [
+  {
+   "id": 1.0,
+   "driver": "mika_blaze",
+   "difficulty": "headliner",
+   "position": 1.0,
+   "laps": 1.0,
+   "time": 73.53,
+   "best": 73.53,
+   "attempts": 0.0,
+   "passes": 0.0,
+   "defenses": 3.0,
+   "mistakes": 3.0,
+   "contacts": 0.0,
+   "impacts": 0.0,
+   "offtrack": 0.0,
+   "shortcuts": "2/2",
+   "jumps": "0/0",
+   "recoveries": 0.0,
+   "resets": 0.0,
+   "decisions": 736.0,
+   "boosts": 1.0,
+   "profile": "mika_blaze",
+   "kart_contacts": 0.0,
+   "wall_contacts": 0.0,
+   "leading": 65.6,
+   "battles": 52.22,
+   "gains": 6.0,
+   "late_gains": 0.0,
+   "aborted": 0.0,
+   "start_contacts": 0.0,
+   "severe": 1.0,
+   "declined": 0.0
+  },
+  {
+   "id": 2.0,
+   "driver": "nia_solara",
+   "difficulty": "headliner",
+   "position": 6.0,
+   "laps": 1.0,
+   "time": 78.701,
+   "best": 78.701,
+   "attempts": 5.0,
+   "passes": 0.0,
+   "defenses": 0.0,
+   "mistakes": 1.0,
+   "contacts": 0.0,
+   "impacts": 0.0,
+   "offtrack": 0.0,
+   "shortcuts": "1/1",
+   "jumps": "0/0",
+   "recoveries": 0.0,
+   "resets": 0.0,
+   "decisions": 787.0,
+   "boosts": 0.0,
+   "profile": "nia_solara",
+   "kart_contacts": 0.0,
+   "wall_contacts": 0.0,
+   "leading": 0.0,
+   "battles": 78.2,
+   "gains": 10.0,
+   "late_gains": 0.0,
+   "aborted": 4.0,
+   "start_contacts": 0.0,
+   "severe": 0.0,
+   "declined": 0.0
+  },
+  {
+   "id": 3.0,
+   "driver": "kira_pulse",
+   "difficulty": "headliner",
+   "position": 4.0,
+   "laps": 1.0,
+   "time": 77.166,
+   "best": 77.166,
+   "attempts": 4.0,
+   "passes": 0.0,
+   "defenses": 0.0,
+   "mistakes": 2.0,
+   "contacts": 0.0,
+   "impacts": 0.0,
+   "offtrack": 0.0,
+   "shortcuts": "1/1",
+   "jumps": "0/0",
+   "recoveries": 0.0,
+   "resets": 0.0,
+   "decisions": 772.0,
+   "boosts": 1.0,
+   "profile": "kira_pulse",
+   "kart_contacts": 0.0,
+   "wall_contacts": 0.0,
+   "leading": 0.0,
+   "battles": 74.15,
+   "gains": 18.0,
+   "late_gains": 0.0,
+   "aborted": 4.0,
+   "start_contacts": 0.0,
+   "severe": 0.0,
+   "declined": 0.0
+  },
+  {
+   "id": 4.0,
+   "driver": "imani_reed",
+   "difficulty": "headliner",
+   "position": 12.0,
+   "laps": 1.0,
+   "time": 81.347,
+   "best": 81.347,
+   "attempts": 9.0,
+   "passes": 0.0,
+   "defenses": 0.0,
+   "mistakes": 0.0,
+   "contacts": 2.0,
+   "impacts": 2.0,
+   "offtrack": 0.0,
+   "shortcuts": "0/0",
+   "jumps": "0/0",
+   "recoveries": 0.0,
+   "resets": 0.0,
+   "decisions": 814.0,
+   "boosts": 1.0,
+   "profile": "imani_reed",
+   "kart_contacts": 2.0,
+   "wall_contacts": 0.0,
+   "leading": 0.0,
+   "battles": 64.13,
+   "gains": 8.0,
+   "late_gains": 0.0,
+   "aborted": 8.0,
+   "start_contacts": 0.0,
+   "severe": 0.0,
+   "declined": 0.0
+  },
+  {
+   "id": 5.0,
+   "driver": "luca_moretti",
+   "difficulty": "headliner",
+   "position": 3.0,
+   "laps": 1.0,
+   "time": 77.018,
+   "best": 77.018,
+   "attempts": 4.0,
+   "passes": 0.0,
+   "defenses": 0.0,
+   "mistakes": 0.0,
+   "contacts": 1.0,
+   "impacts": 1.0,
+   "offtrack": 2.0,
+   "shortcuts": "2/2",
+   "jumps": "1/1",
+   "recoveries": 0.0,
+   "resets": 0.0,
+   "decisions": 770.0,
+   "boosts": 0.0,
+   "profile": "luca_moretti",
+   "kart_contacts": 1.0,
+   "wall_contacts": 0.0,
+   "leading": 0.0,
+   "battles": 74.32,
+   "gains": 18.0,
+   "late_gains": 0.0,
+   "aborted": 3.0,
+   "start_contacts": 0.0,
+   "severe": 0.0,
+   "declined": 0.0
+  },
+  {
+   "id": 6.0,
+   "driver": "jax_monroe",
+   "difficulty": "headliner",
+   "position": 7.0,
+   "laps": 1.0,
+   "time": 78.882,
+   "best": 78.882,
+   "attempts": 4.0,
+   "passes": 1.0,
+   "defenses": 0.0,
+   "mistakes": 3.0,
+   "contacts": 1.0,
+   "impacts": 1.0,
+   "offtrack": 0.0,
+   "shortcuts": "1/1",
+   "jumps": "1/1",
+   "recoveries": 0.0,
+   "resets": 0.0,
+   "decisions": 789.0,
+   "boosts": 0.0,
+   "profile": "jax_monroe",
+   "kart_contacts": 1.0,
+   "wall_contacts": 0.0,
+   "leading": 0.0,
+   "battles": 71.57,
+   "gains": 18.0,
+   "late_gains": 0.0,
+   "aborted": 2.0,
+   "start_contacts": 0.0,
+   "severe": 0.0,
+   "declined": 0.0
+  },
+  {
+   "id": 7.0,
+   "driver": "rhythm_kaur",
+   "difficulty": "headliner",
+   "position": 9.0,
+   "laps": 1.0,
+   "time": 80.808,
+   "best": 80.808,
+   "attempts": 4.0,
+   "passes": 1.0,
+   "defenses": 1.0,
+   "mistakes": 4.0,
+   "contacts": 3.0,
+   "impacts": 2.0,
+   "offtrack": 0.0,
+   "shortcuts": "0/0",
+   "jumps": "0/0",
+   "recoveries": 0.0,
+   "resets": 0.0,
+   "decisions": 808.0,
+   "boosts": 1.0,
+   "profile": "rhythm_kaur",
+   "kart_contacts": 3.0,
+   "wall_contacts": 0.0,
+   "leading": 0.0,
+   "battles": 77.0,
+   "gains": 17.0,
+   "late_gains": 0.0,
+   "aborted": 3.0,
+   "start_contacts": 0.0,
+   "severe": 0.0,
+   "declined": 0.0
+  },
+  {
+   "id": 8.0,
+   "driver": "valen_koa",
+   "difficulty": "headliner",
+   "position": 2.0,
+   "laps": 1.0,
+   "time": 76.843,
+   "best": 76.843,
+   "attempts": 5.0,
+   "passes": 1.0,
+   "defenses": 0.0,
+   "mistakes": 3.0,
+   "contacts": 0.0,
+   "impacts": 0.0,
+   "offtrack": 0.0,
+   "shortcuts": "1/1",
+   "jumps": "0/0",
+   "recoveries": 0.0,
+   "resets": 0.0,
+   "decisions": 768.0,
+   "boosts": 0.0,
+   "profile": "valen_koa",
+   "kart_contacts": 0.0,
+   "wall_contacts": 0.0,
+   "leading": 0.0,
+   "battles": 72.23,
+   "gains": 18.0,
+   "late_gains": 0.0,
+   "aborted": 4.0,
+   "start_contacts": 0.0,
+   "severe": 0.0,
+   "declined": 0.0
+  },
+  {
+   "id": 9.0,
+   "driver": "leo_cruz",
+   "difficulty": "headliner",
+   "position": 8.0,
+   "laps": 1.0,
+   "time": 79.902,
+   "best": 79.902,
+   "attempts": 7.0,
+   "passes": 0.0,
+   "defenses": 0.0,
+   "mistakes": 1.0,
+   "contacts": 0.0,
+   "impacts": 0.0,
+   "offtrack": 0.0,
+   "shortcuts": "1/1",
+   "jumps": "0/0",
+   "recoveries": 0.0,
+   "resets": 0.0,
+   "decisions": 799.0,
+   "boosts": 0.0,
+   "profile": "leo_cruz",
+   "kart_contacts": 0.0,
+   "wall_contacts": 0.0,
+   "leading": 0.0,
+   "battles": 71.88,
+   "gains": 11.0,
+   "late_gains": 0.0,
+   "aborted": 5.0,
+   "start_contacts": 0.0,
+   "severe": 0.0,
+   "declined": 1.0
+  },
+  {
+   "id": 10.0,
+   "driver": "sage_chen",
+   "difficulty": "headliner",
+   "position": 5.0,
+   "laps": 1.0,
+   "time": 78.559,
+   "best": 78.559,
+   "attempts": 1.0,
+   "passes": 0.0,
+   "defenses": 0.0,
+   "mistakes": 0.0,
+   "contacts": 1.0,
+   "impacts": 1.0,
+   "offtrack": 0.0,
+   "shortcuts": "1/1",
+   "jumps": "0/0",
+   "recoveries": 0.0,
+   "resets": 0.0,
+   "decisions": 785.0,
+   "boosts": 0.0,
+   "profile": "sage_chen",
+   "kart_contacts": 1.0,
+   "wall_contacts": 0.0,
+   "leading": 7.92,
+   "battles": 78.25,
+   "gains": 6.0,
+   "late_gains": 0.0,
+   "aborted": 1.0,
+   "start_contacts": 0.0,
+   "severe": 0.0,
+   "declined": 0.0
+  },
+  {
+   "id": 11.0,
+   "driver": "zoe_volt",
+   "difficulty": "headliner",
+   "position": 11.0,
+   "laps": 1.0,
+   "time": 81.084,
+   "best": 81.084,
+   "attempts": 2.0,
+   "passes": 1.0,
+   "defenses": 0.0,
+   "mistakes": 1.0,
+   "contacts": 2.0,
+   "impacts": 1.0,
+   "offtrack": 2.0,
+   "shortcuts": "2/2",
+   "jumps": "0/0",
+   "recoveries": 0.0,
+   "resets": 1.0,
+   "decisions": 810.0,
+   "boosts": 1.0,
+   "profile": "zoe_volt",
+   "kart_contacts": 2.0,
+   "wall_contacts": 0.0,
+   "leading": 0.0,
+   "battles": 38.08,
+   "gains": 16.0,
+   "late_gains": 0.0,
+   "aborted": 1.0,
+   "start_contacts": 0.0,
+   "severe": 0.0,
+   "declined": 0.0
+  },
+  {
+   "id": 12.0,
+   "driver": "tex_rivers",
+   "difficulty": "headliner",
+   "position": 10.0,
+   "laps": 1.0,
+   "time": 81.01,
+   "best": 81.01,
+   "attempts": 3.0,
+   "passes": 0.0,
+   "defenses": 1.0,
+   "mistakes": 1.0,
+   "contacts": 1.0,
+   "impacts": 1.0,
+   "offtrack": 0.0,
+   "shortcuts": "1/1",
+   "jumps": "0/0",
+   "recoveries": 0.0,
+   "resets": 0.0,
+   "decisions": 810.0,
+   "boosts": 0.0,
+   "profile": "tex_rivers",
+   "kart_contacts": 1.0,
+   "wall_contacts": 0.0,
+   "leading": 0.0,
+   "battles": 79.9,
+   "gains": 9.0,
+   "late_gains": 0.0,
+   "aborted": 3.0,
+   "start_contacts": 0.0,
+   "severe": 0.0,
+   "declined": 0.0
+  }
+ ],
+ "field_status": {
+  "speed": {
+   "status": "MEASURED",
+   "source": "CAP column speed_m_s, 10 Hz"
+  },
+  "steering_value": {
+   "status": "NOT MEASURED",
+   "source": "the kart does not keep the steering input (only throttle and brake, core/kart/controller.lua:31-32)"
+  },
+  "drift_phase": {
+   "status": "MEASURED",
+   "source": "CAP column drifting (0/1) plus CAPEV drift_start / drift_boost; the charge tier is not sampled"
+  },
+  "ground_contact": {
+   "status": "MEASURED",
+   "source": "CAP column airborne (0/1)"
+  },
+  "tyre_state": {
+   "status": "MEASURED",
+   "source": "CAP columns tyre_condition and tyre_compound (1 / \"dry\" when the kart has no tyre set: not distinguishable)"
+  },
+  "weather": {
+   "status": "DECLARED",
+   "source": "not in the samples; the runner declares it (a race without weather options is dry and clear, game/main/runtime.lua)"
+  },
+  "pit_events": {
+   "status": "DERIVED",
+   "source": "pit_state transitions of the 10 Hz samples (game bus events pit_release / pit_stop_done / tyres_fitted are not in CAPEV)"
+  },
+  "shortcuts": {
+   "status": "MEASURED",
+   "source": "CAPEV special_route_enter / complete / failed"
+  },
+  "jumps": {
+   "status": "MEASURED",
+   "source": "CAPEV jump / land / jump_landing"
+  },
+  "collisions": {
+   "status": "PARTIAL",
+   "source": "CAPEV race_incident (consolidated episodes); single contacts only in RIFF_TELEMETRY counters (ai_telemetry=1)"
+  },
+  "result_time": {
+   "status": "MEASURED",
+   "source": "CAP column finish_time_s (the kart's exact finish time, rounded to 0.01 s)"
+  }
+ },
+ "export": {
+  "script": "tools/validation/telemetry_export.py",
+  "created_utc": "20261201T122517Z",
+  "source_log": "fs3.log"
+ },
+ "missing_required": []
+}

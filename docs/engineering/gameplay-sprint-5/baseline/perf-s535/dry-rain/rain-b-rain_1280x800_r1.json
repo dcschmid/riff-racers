@@ -1,0 +1,226 @@
+{
+  "warmup_seconds": 30,
+  "render_height": 800,
+  "over_33_ms": 54,
+  "over_25_ms": 322,
+  "over_20_ms": 751,
+  "hardware": "hardware",
+  "max_ms": 49.514055252075,
+  "p95_ms": 28.151035308838,
+  "racers": 12,
+  "quality": "HIGH",
+  "fps": 58.49005078814,
+  "views": 1,
+  "mode": "solo",
+  "median_ms": 16.277074813843,
+  "frames": 3511,
+  "worst": [
+    {
+      "ms": 49.514055252075,
+      "race_t": 64.666670039296
+    },
+    {
+      "ms": 46.010971069336,
+      "race_t": 89.033337976784
+    },
+    {
+      "ms": 43.428897857666,
+      "race_t": 73.183337150142
+    },
+    {
+      "ms": 42.647123336792,
+      "race_t": 39.666668735445
+    },
+    {
+      "ms": 42.220115661621,
+      "race_t": 74.45000388287
+    },
+    {
+      "ms": 41.774034500122,
+      "race_t": 55.58333623223
+    },
+    {
+      "ms": 41.239976882935,
+      "race_t": 46.383335752413
+    },
+    {
+      "ms": 40.817022323608,
+      "race_t": 39.516668727621
+    }
+  ],
+  "width": 1280,
+  "tier": "HIGH",
+  "debug": true,
+  "seconds": 60.027302980423,
+  "height": 800,
+  "render_width": 1280,
+  "render_scale": 1,
+  "racing_valid": true,
+  "backend": "vulkan",
+  "p999_ms": 42.647123336792,
+  "p99_ms": 34.892797470093,
+  "static": false,
+  "auto_changes": 0,
+  "race_elapsed_end": 91.750004785135,
+  "race_elapsed_start": 31.916668331251,
+  "engine": "1.14.1",
+  "sample_scope": "racing",
+  "pressure": 0,
+  "selected_device_log": [
+    "INFO:GRAPHICS: Vulkan device selected: AMD Radeon 890M Graphics (RADV STRIX1)",
+    "INFO:GRAPHICS: Device: Vulkan 1.4.354  AMD Radeon 890M Graphics (RADV STRIX1)",
+    "INFO:GRAPHICS: Device ID: 0x150e  Type: integrated_gpu"
+  ],
+  "label": "rain_1280x800_r1",
+  "requested_backend": "vulkan",
+  "requested_resolution": "1280x800",
+  "vsync": false,
+  "software_diagnostic": false,
+  "config": [
+    "racing.track=iron_chorus",
+    "racing.benchmark_seconds=90",
+    "racing.benchmark_warmup=30",
+    "racing.benchmark_racing=1",
+    "racing.weather_state=heavy_rain",
+    "racing.weather_seed=483927"
+  ],
+  "runner_exit": 0,
+  "track": "iron_chorus",
+  "requested_warmup_s": 30,
+  "requested_measure_s": 60,
+  "engine_path": "/home/danielschmid/dev/github/riff-racers/build/engines/debug/combined/x86_64-linux/dmengine",
+  "project_root": "/home/danielschmid/dev/github/riff-racers",
+  "display": ":95",
+  "wall_seconds": 98.3,
+  "runner_stdout_tail": [
+    "{\"warmup_seconds\": 30, \"render_height\": 800, \"over_33_ms\": 54, \"over_25_ms\": 322, \"over_20_ms\": 751, \"hardware\": \"hardware\", \"max_ms\": 49.514055252075, \"p95_ms\": 28.151035308838, \"racers\": 12, \"quality\": \"HIGH\", \"fps\": 58.49005078814, \"views\": 1, \"mode\": \"solo\", \"median_ms\": 16.277074813843, \"frames\": 3511, \"worst\": [{\"ms\": 49.514055252075, \"race_t\": 64.666670039296}, {\"ms\": 46.010971069336, \"race_t\": 89.033337976784}, {\"ms\": 43.428897857666, \"race_t\": 73.183337150142}, {\"ms\": 42.647123336792, \"race_t\": 39.666668735445}, {\"ms\": 42.220115661621, \"race_t\": 74.45000388287}, {\"ms\": 41.774034500122, \"race_t\": 55.58333623223}, {\"ms\": 41.239976882935, \"race_t\": 46.383335752413}, {\"ms\": 40.817022323608, \"race_t\": 39.516668727621}], \"width\": 1280, \"tier\": \"HIGH\", \"debug\": true, \"seconds\": 60.027302980423, \"height\": 800, \"render_width\": 1280, \"render_scale\": 1, \"racing_valid\": true, \"backend\": \"vulkan\", \"p999_ms\": 42.647123336792, \"p99_ms\": 34.892797470093, \"static\": false, \"auto_changes\": 0, \"race_elapsed_end\": 91.750004785135, \"race_elapsed_start\": 31.916668331251, \"engine\": \"1.14.1\", \"sample_scope\": \"racing\", \"pressure\": 0, \"selected_device_log\": [\"INFO:GRAPHICS: Vulkan device selected: AMD Radeon 890M Graphics (RADV STRIX1)\", \"INFO:GRAPHICS: Device: Vulkan 1.4.354  AMD Radeon 890M Graphics (RADV STRIX1)\", \"INFO:GRAPHICS: Device ID: 0x150e  Type: integrated_gpu\"], \"label\": \"rain_1280x800_r1\", \"requested_backend\": \"vulkan\", \"requested_resolution\": \"1280x800\", \"vsync\": false, \"software_diagnostic\": false, \"config\": [\"racing.track=iron_chorus\", \"racing.benchmark_seconds=90\", \"racing.benchmark_warmup=30\", \"racing.benchmark_racing=1\", \"racing.weather_state=heavy_rain\", \"racing.weather_seed=483927\"]}"
+  ],
+  "host": {
+    "samples": 118,
+    "proc_cpu_pct": 102.79,
+    "system_cpu_pct": 17.04,
+    "other_cpu_pct": 12.64,
+    "loadavg1_end": 4.39,
+    "foreign_engines_max": 0,
+    "rss_kb_mean": 471964.342,
+    "rss_kb_max": 478320,
+    "pss_kb_mean": 406443.709,
+    "pss_kb_max": 412799,
+    "pss_anon_kb_mean": 312872.684,
+    "pss_anon_kb_max": 319228,
+    "pss_file_kb_mean": 92531.026,
+    "pss_file_kb_max": 92532,
+    "drm_vram_kib_mean": 188585.607,
+    "drm_vram_kib_max": 188588,
+    "drm_gtt_kib_mean": 261391.761,
+    "drm_gtt_kib_max": 263580,
+    "drm_cpu_kib_mean": 0,
+    "drm_cpu_kib_max": 0,
+    "drm_total_vram_kib_mean": 188585.607,
+    "drm_total_vram_kib_max": 188588,
+    "drm_total_gtt_kib_mean": 261391.761,
+    "drm_total_gtt_kib_max": 263580,
+    "gpu_busy_sys_pct_mean": 37.051,
+    "gpu_busy_sys_pct_max": 49,
+    "cpu_mhz_mean": 1551.748,
+    "cpu_mhz_max": 2006.273,
+    "cpu_temp_c_mean": 59.248,
+    "cpu_temp_c_max": 62.25,
+    "gpu_temp_c_mean": 54.449,
+    "gpu_temp_c_max": 58.0,
+    "gpu_power_w_mean": 26.639,
+    "gpu_power_w_max": 34.859,
+    "vm_hwm_kb": 478320,
+    "rss_slope_kb_per_min": 14534.4,
+    "top_threads_cpu_pct": {
+      "Main": 96.1,
+      "sound": 5.0,
+      "Remotery": 1.1
+    },
+    "sample_interval_s": 0.5
+  },
+  "valid": true,
+  "scene": "rain",
+  "resolution": "1280x800",
+  "rep": 1,
+  "attempt": 1,
+  "commit": "148ca0a5947b3bbd2ba6bfa2a5fcce613f8fad4f",
+  "game_tree_dirty": false,
+  "conditions": {
+    "power": {
+      "governor": "powersave",
+      "epp": "power",
+      "scaling_max_khz": "2000000",
+      "cpuinfo_max_khz": "2000000",
+      "platform_profile": "low-power",
+      "amd_pstate": "active",
+      "boost": "1",
+      "ac_online": "1"
+    },
+    "before": {
+      "screen_ok": true,
+      "mem_total_mib": 47939,
+      "mem_available_mib": 39362,
+      "swap_total_mib": 8191,
+      "swap_free_mib": 8191,
+      "psi_memory_some_avg10": 0.0,
+      "psi_cpu_some_avg10": 4.19,
+      "loadavg1": 5.67,
+      "top_foreign": [
+        {
+          "cpu_pct": 931.0,
+          "rss_mib": 398,
+          "name": "blender"
+        },
+        {
+          "cpu_pct": 8.2,
+          "rss_mib": 803,
+          "name": "firefox"
+        },
+        {
+          "cpu_pct": 6.9,
+          "rss_mib": 403,
+          "name": "kwin_wayland"
+        }
+      ]
+    },
+    "after": {
+      "screen_ok": true,
+      "mem_total_mib": 47939,
+      "mem_available_mib": 37033,
+      "swap_total_mib": 8191,
+      "swap_free_mib": 8191,
+      "psi_memory_some_avg10": 0.0,
+      "psi_cpu_some_avg10": 0.01,
+      "loadavg1": 4.39,
+      "top_foreign": [
+        {
+          "cpu_pct": 28.5,
+          "rss_mib": 371,
+          "name": "heroic"
+        },
+        {
+          "cpu_pct": 27.9,
+          "rss_mib": 1796,
+          "name": "plasma-discover"
+        },
+        {
+          "cpu_pct": 23.6,
+          "rss_mib": 208,
+          "name": "heroic"
+        }
+      ]
+    },
+    "quiet_gate": {
+      "waited_s": 120,
+      "quiet": false,
+      "busy_pct": null,
+      "foreign_engines": 1
+    },
+    "disturbed": true,
+    "reasons": [
+      "other CPU 12.6 % > 8"
+    ],
+    "wall_s": 98
+  }
+}

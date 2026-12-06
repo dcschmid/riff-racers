@@ -180,6 +180,18 @@ class SpikeTest(unittest.TestCase):
 
 
 class SecondsAndArmsTest(unittest.TestCase):
+    def test_per_second_from_log_reads_the_parts_of_a_long_window_and_the_single_line_of_a_short_one(self):
+        # S5-35, O-146: the engine log cuts a line at about 3.9 kB; a window of more than 100 seconds is printed in parts of 60 seconds
+        short = 'x\nRENDER_BENCHMARK_SECONDS {"first":30,"median":[8.5,8.6],"max":[9.0,12.5]}\ny'
+        self.assertEqual(vb.per_second_from_log(short), [{'t': 30, 'median': 8.5, 'max': 9.0}, {'t': 31, 'median': 8.6, 'max': 12.5}])
+        cut = 'RENDER_BENCHMARK_SECONDS {"first":30,"median":[8.5,8.6,8.'          # the cut line does not parse and is not used
+        self.assertEqual(vb.per_second_from_log(cut), [])
+        long = cut + '\n' + '\n'.join('RENDER_BENCHMARK_SECONDS_PART {"first":%d,"median":[%s],"max":[%s]}' % (first, ','.join(['8.0'] * n), ','.join(['9.0'] * n))
+                                      for first, n in ((30, 60), (90, 60), (150, 5)))
+        rows = vb.per_second_from_log(long)
+        self.assertEqual([r['t'] for r in rows], list(range(30, 155)))
+        self.assertEqual(vb.per_second_from_log('nothing printed'), [])
+
     def test_per_second_report_finds_the_seconds_where_every_after_run_is_slower(self):
         s = Series()
         for rep in (1, 2, 3):

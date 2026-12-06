@@ -1,0 +1,4 @@
+ROUTE heavy_rain iron_chorus amp_cut pad       | outcome=complete gate_t=9.20 walls=0 recovery=0 deck_offroad=0
+ROUTE heavy_rain iron_chorus amp_cut road      | outcome=open gate_t=11.20 walls=0 recovery=0 deck_offroad=0
+ROUTE heavy_rain iron_chorus backstage_cut pad       | outcome=complete gate_t=6.48 walls=0 recovery=0 deck_offroad=0
+ROUTE heavy_rain iron_chorus backstage_cut road      | outcome=open gate_t=9.82 walls=0 recovery=0 deck_offroad=0

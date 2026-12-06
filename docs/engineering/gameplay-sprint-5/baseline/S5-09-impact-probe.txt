@@ -1,0 +1,47 @@
+IP IP-01 wall graze=90 speed=5 contact_at=1.22s speed_before=5.00 after_0.1s=0.28 after_0.5s=0.28 after_1.0s=0.28 contact_ticks=168 max_penetration=0.081 crossed=false path_turn=0.0 nose_turn=0.0
+IP IP-01 wall graze=90 speed=10 contact_at=0.62s speed_before=10.00 after_0.1s=0.28 after_0.5s=0.28 after_1.0s=0.28 contact_ticks=204 max_penetration=0.164 crossed=false path_turn=0.0 nose_turn=0.0
+IP IP-01 wall graze=90 speed=15 contact_at=0.42s speed_before=15.00 after_0.1s=0.28 after_0.5s=0.28 after_1.0s=0.28 contact_ticks=216 max_penetration=0.247 crossed=false path_turn=0.0 nose_turn=0.0
+IP IP-01 wall graze=90 speed=25 contact_at=0.25s speed_before=24.98 after_0.1s=0.28 after_0.5s=0.28 after_1.0s=0.28 contact_ticks=226 max_penetration=0.244 crossed=false path_turn=0.0 nose_turn=0.0
+IP IP-01 wall graze=60 speed=5 contact_at=1.40s speed_before=5.00 after_0.1s=0.72 after_0.5s=0.53 after_1.0s=0.53 contact_ticks=157 max_penetration=0.060 crossed=false path_turn=60.0 nose_turn=-0.0
+IP IP-01 wall graze=60 speed=10 contact_at=0.70s speed_before=10.00 after_0.1s=0.96 after_0.5s=0.53 after_1.0s=0.53 contact_ticks=199 max_penetration=0.060 crossed=false path_turn=60.0 nose_turn=-0.0
+IP IP-01 wall graze=60 speed=15 contact_at=0.47s speed_before=15.00 after_0.1s=1.20 after_0.5s=0.53 after_1.0s=0.53 contact_ticks=213 max_penetration=0.060 crossed=false path_turn=60.0 nose_turn=-0.0
+IP IP-01 wall graze=60 speed=25 contact_at=0.28s speed_before=24.98 after_0.1s=1.68 after_0.5s=0.53 after_1.0s=0.53 contact_ticks=224 max_penetration=0.128 crossed=false path_turn=60.0 nose_turn=-0.0
+IP IP-01 wall graze=30 speed=5 contact_at=2.42s speed_before=5.00 after_0.1s=2.36 after_0.5s=1.44 after_1.0s=1.43 contact_ticks=96 max_penetration=0.040 crossed=false path_turn=30.0 nose_turn=-0.0
+IP IP-01 wall graze=30 speed=10 contact_at=1.22s speed_before=10.00 after_0.1s=3.73 after_0.5s=1.45 after_1.0s=1.43 contact_ticks=168 max_penetration=0.082 crossed=false path_turn=30.0 nose_turn=-0.0
+IP IP-01 wall graze=30 speed=15 contact_at=0.82s speed_before=15.00 after_0.1s=5.11 after_0.5s=1.47 after_1.0s=1.43 contact_ticks=192 max_penetration=0.124 crossed=false path_turn=30.0 nose_turn=-0.0
+IP IP-01 wall graze=30 speed=25 contact_at=0.48s speed_before=24.98 after_0.1s=7.84 after_0.5s=1.49 after_1.0s=1.43 contact_ticks=212 max_penetration=0.048 crossed=false path_turn=30.0 nose_turn=-0.0
+IP IP-01 wall graze=20 speed=5 contact_at=3.52s speed_before=5.00 after_0.1s=3.04 after_0.5s=-1.00 after_1.0s=-1.00 contact_ticks=30 max_penetration=0.013 crossed=false path_turn=20.0 nose_turn=0.0
+IP IP-01 wall graze=20 speed=10 contact_at=1.77s speed_before=10.00 after_0.1s=5.07 after_0.5s=2.06 after_1.0s=1.97 contact_ticks=135 max_penetration=0.041 crossed=false path_turn=20.0 nose_turn=0.0
+IP IP-01 wall graze=20 speed=15 contact_at=1.18s speed_before=15.00 after_0.1s=7.03 after_0.5s=2.12 after_1.0s=1.97 contact_ticks=170 max_penetration=0.071 crossed=false path_turn=20.0 nose_turn=0.0
+IP IP-01 wall graze=20 speed=25 contact_at=0.72s speed_before=24.98 after_0.1s=10.93 after_0.5s=2.23 after_1.0s=1.97 contact_ticks=198 max_penetration=0.123 crossed=false path_turn=20.0 nose_turn=0.0
+IP IP-01 wall graze=10 speed=5 no contact in 4 s
+IP IP-01 wall graze=10 speed=10 contact_at=3.47s speed_before=10.00 after_0.1s=6.11 after_0.5s=2.73 after_1.0s=-1.00 contact_ticks=33 max_penetration=0.019 crossed=false path_turn=10.0 nose_turn=0.0
+IP IP-01 wall graze=10 speed=15 contact_at=2.32s speed_before=15.00 after_0.1s=8.57 after_0.5s=2.88 after_1.0s=2.53 contact_ticks=102 max_penetration=0.034 crossed=false path_turn=10.0 nose_turn=0.0
+IP IP-01 wall graze=10 speed=25 contact_at=1.38s speed_before=24.98 after_0.1s=13.43 after_0.5s=3.16 after_1.0s=2.54 contact_ticks=158 max_penetration=0.021 crossed=false path_turn=10.0 nose_turn=0.0
+IP IP-01 wall graze=5 speed=5 no contact in 4 s
+IP IP-01 wall graze=5 speed=10 no contact in 4 s
+IP IP-01 wall graze=5 speed=15 no contact in 4 s
+IP IP-01 wall graze=5 speed=25 contact_at=2.77s speed_before=24.98 after_0.1s=14.15 after_0.5s=3.51 after_1.0s=2.73 contact_ticks=75 max_penetration=0.023 crossed=false path_turn=5.0 nose_turn=0.0
+IP IP-01 scrape 10 degrees at 25 m/s stick centred: speed_before=25.0 after_0.5s=3.2 after_1.0s=2.5 end_4s=2.5 contact_ticks=158 crossed=false
+IP IP-01 scrape 10 degrees at 25 m/s stick away for 0.25 s from the first contact, then centred: speed_before=25.0 after_0.5s=17.1 after_1.0s=23.9 end_4s=24.9 contact_ticks=8 crossed=false
+IP IP-01 scrape 10 degrees at 25 m/s stick away for 0.1 s from the first contact: speed_before=25.0 after_0.5s=3.6 after_1.0s=2.8 end_4s=2.8 contact_ticks=158 crossed=false
+IP IP-01 scrape 10 degrees at 25 m/s stick into the wall: speed_before=24.6 after_0.5s=0.4 after_1.0s=0.3 end_4s=0.3 contact_ticks=209 crossed=false
+IP IP-01 boost speed head on at 36 m/s: max_penetration=0.12 crossed=false (one tick moves 0.60 m)
+IP IP-01 boost speed 60 degrees off the normal at 36 m/s: max_penetration=0.12 crossed=false (one tick moves 0.60 m)
+IP IP-01 stopped head on: throttle held 6 s -> stuck=5.65 speed=0.28; the brake alone backs the kart 1 m off the wall in 0.27s
+IP IP-02 pair side graze (parallel at 20 m/s, 0.25 m lateral overlap): speeds before 20.0 / 20.0 after 20.0 / 20.0 heading change 0.0 / 0.0 deg overlap_ticks=1 events=2 (2.0 per overlapping tick) max_overlap=0.250 time_to_clear=0.02
+IP IP-02 pair side swipe (a steers into b for 0.3 s at 20 m/s): speeds before 20.0 / 20.0 after 20.0 / 20.0 heading change 25.5 / 0.0 deg overlap_ticks=4 events=8 (2.0 per overlapping tick) max_overlap=0.028 time_to_clear=0.05
+IP IP-02 pair rear bump (a at 25 behind b at 18): speeds before 25.0 / 18.0 after 21.3 / 18.0 heading change 0.0 / 0.0 deg overlap_ticks=1 events=2 (2.0 per overlapping tick) max_overlap=0.005 time_to_clear=0.02
+IP IP-02 pair head-on (a 15 / b -15 facing each other): speeds before 15.0 / 15.0 after 0.0 / 0.0 heading change 0.0 / 0.0 deg overlap_ticks=1 events=2 (2.0 per overlapping tick) max_overlap=0.007 time_to_clear=0.02
+IP IP-02 pair two karts spawned on the same spot: speeds before 0.0 / 0.0 after 0.0 / 0.0 heading change 0.0 / 0.0 deg overlap_ticks=1 events=2 (2.0 per overlapping tick) max_overlap=1.700 time_to_clear=0.02
+IP IP-03 landing normal (nose with the path, vy 0 start): airtime=0.27 impact_speed=4.32 land_events=1 speed_before=20.00 speed_at_landing=23.67 slip_at_landing=0.0 deg slip_2_ticks_later=0.0 time_to_under_2deg=0.02 end_grounded=true pitch_end=0.000 roll_end=0.000
+IP IP-03 landing normal after a ramp jump (vy 7): airtime=0.93 impact_speed=8.11 land_events=1 speed_before=20.00 speed_at_landing=25.00 slip_at_landing=0.0 deg slip_2_ticks_later=0.0 time_to_under_2deg=0.02 end_grounded=true pitch_end=0.000 roll_end=0.000
+IP IP-03 landing slanted 20 deg: airtime=0.27 impact_speed=4.32 land_events=1 speed_before=20.00 speed_at_landing=22.52 slip_at_landing=1.5 deg slip_2_ticks_later=0.7 time_to_under_2deg=0.02 end_grounded=true pitch_end=0.000 roll_end=0.000
+IP IP-03 landing slanted 40 deg: airtime=0.27 impact_speed=4.32 land_events=1 speed_before=20.00 speed_at_landing=19.20 slip_at_landing=3.4 deg slip_2_ticks_later=1.5 time_to_under_2deg=0.05 end_grounded=true pitch_end=0.000 roll_end=0.000
+IP IP-03 landing slanted 70 deg: airtime=0.27 impact_speed=4.32 land_events=1 speed_before=22.00 speed_at_landing=11.82 slip_at_landing=8.8 deg slip_2_ticks_later=3.8 time_to_under_2deg=0.08 end_grounded=true pitch_end=0.000 roll_end=0.000
+IP IP-03 landing slanted 40 deg, stick 1 after the landing: airtime=0.27 impact_speed=4.32 land_events=1 speed_before=20.00 speed_at_landing=19.20 slip_at_landing=3.4 deg slip_2_ticks_later=3.4 time_to_under_2deg=never end_grounded=true pitch_end=0.000 roll_end=-0.060
+IP IP-03 landing sideways 90 deg: airtime=0.27 impact_speed=4.32 land_events=1 speed_before=22.00 speed_at_landing=4.85 slip_at_landing=23.5 deg slip_2_ticks_later=9.9 time_to_under_2deg=0.12 end_grounded=true pitch_end=0.000 roll_end=0.000
+IP IP-03 input_on_landing: yaw rate in the first tick after the landing 1.465 rad/s, on the ground 1.461 rad/s (the flight steering is 38 % of the ground)
+IP IP-04 stuck head on, throttle held: stuck_timer_after_6_s=5.60 (limit 3.0 s: the shared recovery triggers for the AI always and for a human with the assist AUTO RECOVERY)
+IP IP-04 stuck free standing start: stuck_timer=0.000 speed=15.8 (a start is not stuck: the timer needs speed under 2 m/s with the throttle held, and the kart leaves 2 m/s within 0.2 s)
+IP IP-04 standing with the stick only: yaw=0.00 deg (nothing turns on the spot, the stuck timer is 0.00)

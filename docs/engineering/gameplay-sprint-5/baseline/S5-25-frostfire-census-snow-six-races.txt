@@ -1,0 +1,795 @@
+### ffs-headliner-731.txt
+RIFF_PIT state=PIT_REQUESTED driver=9
+RIFF_PIT state=PIT_REQUESTED driver=9
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT state=PIT_SPEED_LIMITED s=41.3 bay=0
+RIFF_PIT state=PIT_APPROACH s=41.6 bay=1
+RIFF_PIT state=PIT_STOPPED s=97.3 bay=1
+RIFF_PIT state=PIT_SERVICING s=97.3 bay=1
+RIFF_PIT service=tyres compound=dry from=snow lap=0 damage=0.00
+RIFF_PIT state=PIT_RELEASE s=97.3 bay=1
+RIFF_PIT state=PIT_EXIT s=103.9 bay=1
+RIFF_PIT state=PIT_MERGE s=218.6 bay=1
+RIFF_PIT state=RACING released lap=1
+RIFF_PIT state=PIT_REQUESTED driver=11
+RIFF_PIT state=PIT_REQUESTED driver=6
+RIFF_PIT state=PIT_REQUESTED driver=4
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT state=PIT_REQUESTED driver=11
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT state=PIT_SPEED_LIMITED s=41.2 bay=0
+RIFF_PIT state=PIT_APPROACH s=41.5 bay=1
+RIFF_PIT state=PIT_REQUESTED driver=4
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT state=PIT_SPEED_LIMITED s=41.1 bay=0
+RIFF_PIT state=PIT_APPROACH s=41.4 bay=2
+RIFF_PIT state=PIT_SPEED_LIMITED s=41.3 bay=0
+RIFF_PIT state=PIT_APPROACH s=41.6 bay=3
+RIFF_PIT state=PIT_STOPPED s=97.3 bay=1
+RIFF_PIT state=PIT_SERVICING s=97.3 bay=1
+RIFF_PIT service=tyres compound=snow from=dry lap=1 damage=0.16
+RIFF_PIT state=PIT_RELEASE s=97.4 bay=1
+RIFF_PIT state=PIT_EXIT s=103.7 bay=1
+RIFF_PIT state=PIT_STOPPED s=117.2 bay=3
+RIFF_PIT state=PIT_SERVICING s=117.2 bay=3
+RIFF_PIT service=tyres compound=snow from=snow lap=1 damage=0.10
+RIFF_PIT state=PIT_RELEASE s=117.2 bay=3
+RIFF_PIT state=PIT_STOPPED s=107.2 bay=2
+RIFF_PIT state=PIT_SERVICING s=107.2 bay=2
+RIFF_PIT state=PIT_EXIT s=124.1 bay=3
+RIFF_PIT service=tyres compound=dry from=snow lap=1 damage=0.16
+RIFF_PIT state=PIT_RELEASE s=107.2 bay=2
+RIFF_PIT state=PIT_EXIT s=114.2 bay=2
+RIFF_PIT state=PIT_MERGE s=218.7 bay=1
+RIFF_PIT state=RACING released lap=2
+RIFF_PIT state=PIT_MERGE s=218.7 bay=3
+RIFF_PIT state=RACING released lap=2
+RIFF_PIT state=PIT_MERGE s=218.6 bay=2
+RIFF_PIT state=RACING released lap=2
+RIFF_PIT state=PIT_REQUESTED driver=10
+RIFF_PIT state=PIT_REQUESTED driver=5
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT state=PIT_SPEED_LIMITED s=41.0 bay=0
+RIFF_PIT state=PIT_APPROACH s=41.3 bay=1
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT state=PIT_SPEED_LIMITED s=41.1 bay=0
+RIFF_PIT state=PIT_APPROACH s=41.4 bay=2
+RIFF_PIT state=PIT_STOPPED s=97.3 bay=1
+RIFF_PIT state=PIT_SERVICING s=97.3 bay=1
+RIFF_PIT service=tyres compound=dry from=dry lap=2 damage=0.16
+RIFF_PIT state=PIT_RELEASE s=97.3 bay=1
+RIFF_PIT state=PIT_EXIT s=103.8 bay=1
+RIFF_PIT state=PIT_STOPPED s=107.2 bay=2
+RIFF_PIT state=PIT_SERVICING s=107.2 bay=2
+RIFF_PIT service=tyres compound=snow from=snow lap=2 damage=0.00
+RIFF_PIT state=PIT_RELEASE s=107.2 bay=2
+RIFF_PIT state=PIT_EXIT s=114.1 bay=2
+RIFF_PIT state=PIT_MERGE s=218.6 bay=1
+RIFF_PIT state=RACING released lap=3
+RIFF_PIT state=PIT_MERGE s=218.7 bay=2
+RIFF_PIT state=RACING released lap=3
+RIFF_PIT state=PIT_REQUESTED driver=3
+RIFF_PIT state=PIT_REQUESTED driver=3
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT state=PIT_SPEED_LIMITED s=41.1 bay=0
+RIFF_PIT state=PIT_APPROACH s=41.3 bay=1
+RIFF_PIT state=PIT_STOPPED s=97.2 bay=1
+RIFF_PIT state=PIT_SERVICING s=97.2 bay=1
+RIFF_PIT service=tyres compound=snow from=snow lap=4 damage=0.33
+RIFF_PIT state=PIT_RELEASE s=97.2 bay=1
+RIFF_PIT state=PIT_EXIT s=103.3 bay=1
+RIFF_PIT state=PIT_MERGE s=218.7 bay=1
+RIFF_PIT state=RACING released lap=5
+TE CENSUS headliner frostfire_run seed=731 w=41 snow_front ROUTE high_road enter=71 complete=70 failed=1 [failed:deck=1] drivers=12 passages=84 take_rate=85% split_road=11.07 (n=13) split_complete=11.30 (n=70) split_failed=11.82 (n=1) route_gain_s=-0.24
+TE CENSUS headliner frostfire_run seed=731 w=41 snow_front ROUTE hellfire_leap enter=60 complete=51 failed=9 [failed:deck=9] drivers=12 passages=84 take_rate=71% split_road=12.72 (n=24) split_complete=7.30 (n=51) split_failed=20.25 (n=9) route_gain_s=5.42
+TE CENSUS headliner frostfire_run seed=731 w=41 snow_front ROUTE glacier_cut enter=64 complete=64 failed=0 [] drivers=12 passages=84 take_rate=76% split_road=9.55 (n=20) split_complete=8.77 (n=64) split_failed=- (n=0) route_gain_s=0.78
+TE CENSUS headliner frostfire_run seed=731 w=41 snow_front RAMP:LEAP_KICKER takeoff=60 drivers=12
+TE CENSUS headliner frostfire_run seed=731 w=41 snow_front RAMP:VALHALLA_NORMAL landing:clean=67 takeoff=67 drivers=12
+TE CENSUS headliner frostfire_run seed=731 w=41 snow_front RAMP:VALHALLA_RISK landing:perfect=5 takeoff=5 drivers=4
+TE CENSUS headliner frostfire_run seed=731 w=41 snow_front RACE drivers=12 finished=true elapsed=765.0 laps=7 walls=0 recoveries=10 launch_faults=4
+TE CENSUS headliner frostfire_run seed=731 w=41 snow_front DIGEST 6d7aeb21 ticks=46079 elapsed=764.9666666662996 order=1:11:756.93158861213385:0:3:7:95.23012942077149,2:2:739.51509075221054:0:0:7:96.037877831312272,3:6:748.66859260912884:0:1:7:98.573460078565716,4:12:764.95355863324642:0:2:7:94.770723431809301,5:1:719.7652496073157:0:0:7:94.491198990156803,6:3:741.07307649021504:0:1:7:94.564749088360657,7:9:751.81152730401357:0:1:7:92.063156506003907,8:5:748.49489403125972:0:1:7:97.410530004261915,9:10:752.05818439064399:0:1:7:94.215560481386319,10:4:743.4984225122821:0:0:7:95.281157713245051,11:8:750.86319458762421:0:0:7:96.605849429027671,12:7:749.18963568368144:0:0:7:98.905113388275481
+### ffs-headliner-741.txt
+RIFF_PIT state=PIT_REQUESTED driver=4
+RIFF_PIT state=PIT_REQUESTED driver=5
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT state=PIT_SPEED_LIMITED s=41.2 bay=0
+RIFF_PIT state=PIT_APPROACH s=41.5 bay=1
+RIFF_PIT state=PIT_REQUESTED driver=9
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT state=PIT_SPEED_LIMITED s=41.1 bay=0
+RIFF_PIT state=PIT_APPROACH s=41.4 bay=2
+RIFF_PIT state=PIT_REQUESTED driver=9
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT state=PIT_STOPPED s=97.3 bay=1
+RIFF_PIT state=PIT_SERVICING s=97.3 bay=1
+RIFF_PIT service=tyres compound=dry from=dry lap=1 damage=0.13
+RIFF_PIT state=PIT_SPEED_LIMITED s=41.0 bay=0
+RIFF_PIT state=PIT_APPROACH s=41.3 bay=3
+RIFF_PIT state=PIT_RELEASE s=97.3 bay=1
+RIFF_PIT state=PIT_EXIT s=103.8 bay=1
+RIFF_PIT state=PIT_STOPPED s=107.2 bay=2
+RIFF_PIT state=PIT_SERVICING s=107.2 bay=2
+RIFF_PIT service=tyres compound=snow from=snow lap=1 damage=0.18
+RIFF_PIT state=PIT_RELEASE s=107.2 bay=2
+RIFF_PIT state=PIT_EXIT s=114.2 bay=2
+RIFF_PIT state=PIT_STOPPED s=117.2 bay=3
+RIFF_PIT state=PIT_SERVICING s=117.2 bay=3
+RIFF_PIT state=PIT_MERGE s=218.7 bay=1
+RIFF_PIT state=RACING released lap=2
+RIFF_PIT service=tyres compound=snow from=snow lap=1 damage=0.14
+RIFF_PIT state=PIT_RELEASE s=117.2 bay=3
+RIFF_PIT state=PIT_EXIT s=124.2 bay=3
+RIFF_PIT state=PIT_MERGE s=218.6 bay=2
+RIFF_PIT state=RACING released lap=2
+RIFF_PIT state=PIT_MERGE s=218.6 bay=3
+RIFF_PIT state=RACING released lap=2
+RIFF_PIT state=PIT_REQUESTED driver=12
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT state=PIT_SPEED_LIMITED s=41.2 bay=0
+RIFF_PIT state=PIT_APPROACH s=41.4 bay=1
+RIFF_PIT state=PIT_REQUESTED driver=3
+RIFF_PIT state=PIT_REQUESTED driver=10
+RIFF_PIT state=PIT_STOPPED s=97.3 bay=1
+RIFF_PIT state=PIT_SERVICING s=97.3 bay=1
+RIFF_PIT state=PIT_REQUESTED driver=11
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT service=tyres compound=snow from=dry lap=2 damage=0.13
+RIFF_PIT state=PIT_REQUESTED driver=8
+RIFF_PIT state=PIT_REQUESTED driver=10
+RIFF_PIT state=PIT_RELEASE s=97.3 bay=1
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT state=PIT_SPEED_LIMITED s=41.2 bay=0
+RIFF_PIT state=PIT_APPROACH s=41.5 bay=1
+RIFF_PIT state=PIT_EXIT s=103.8 bay=1
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT state=PIT_SPEED_LIMITED s=41.1 bay=0
+RIFF_PIT state=PIT_APPROACH s=41.4 bay=2
+RIFF_PIT state=PIT_SPEED_LIMITED s=41.2 bay=0
+RIFF_PIT state=PIT_APPROACH s=41.5 bay=3
+RIFF_PIT state=PIT_REQUESTED driver=8
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT state=PIT_STOPPED s=97.3 bay=1
+RIFF_PIT state=PIT_SERVICING s=97.3 bay=1
+RIFF_PIT state=PIT_SPEED_LIMITED s=41.0 bay=0
+RIFF_PIT state=PIT_APPROACH s=41.3 bay=4
+RIFF_PIT service=tyres compound=snow from=dry lap=2 damage=0.18
+RIFF_PIT state=PIT_MERGE s=218.7 bay=1
+RIFF_PIT state=RACING released lap=3
+RIFF_PIT state=PIT_STOPPED s=117.2 bay=3
+RIFF_PIT state=PIT_SERVICING s=117.2 bay=3
+RIFF_PIT state=PIT_RELEASE s=97.4 bay=1
+RIFF_PIT service=tyres compound=dry from=snow lap=2 damage=0.13
+RIFF_PIT state=PIT_EXIT s=103.7 bay=1
+RIFF_PIT state=PIT_STOPPED s=107.1 bay=2
+RIFF_PIT state=PIT_SERVICING s=107.2 bay=2
+RIFF_PIT state=PIT_RELEASE s=117.2 bay=3
+RIFF_PIT service=tyres compound=snow from=snow lap=2 damage=0.23
+RIFF_PIT state=PIT_EXIT s=124.1 bay=3
+RIFF_PIT state=PIT_RELEASE s=107.2 bay=2
+RIFF_PIT state=PIT_STOPPED s=127.2 bay=4
+RIFF_PIT state=PIT_SERVICING s=127.2 bay=4
+RIFF_PIT state=PIT_EXIT s=114.0 bay=2
+RIFF_PIT service=tyres compound=snow from=snow lap=2 damage=0.00
+RIFF_PIT state=PIT_RELEASE s=127.2 bay=4
+RIFF_PIT state=PIT_MERGE s=218.6 bay=1
+RIFF_PIT state=RACING released lap=3
+RIFF_PIT state=PIT_EXIT s=134.1 bay=4
+RIFF_PIT state=PIT_MERGE s=218.8 bay=3
+RIFF_PIT state=RACING released lap=3
+RIFF_PIT state=PIT_MERGE s=218.7 bay=2
+RIFF_PIT state=RACING released lap=3
+RIFF_PIT state=PIT_MERGE s=218.6 bay=4
+RIFF_PIT state=RACING released lap=3
+RIFF_PIT state=PIT_REQUESTED driver=7
+RIFF_PIT state=PIT_REQUESTED driver=7
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT state=PIT_SPEED_LIMITED s=41.2 bay=0
+RIFF_PIT state=PIT_APPROACH s=41.5 bay=1
+RIFF_PIT state=PIT_STOPPED s=97.2 bay=1
+RIFF_PIT state=PIT_SERVICING s=97.3 bay=1
+RIFF_PIT service=tyres compound=snow from=dry lap=3 damage=0.10
+RIFF_PIT state=PIT_RELEASE s=97.3 bay=1
+RIFF_PIT state=PIT_EXIT s=103.4 bay=1
+RIFF_PIT state=PIT_MERGE s=218.7 bay=1
+RIFF_PIT state=RACING released lap=4
+TE CENSUS headliner frostfire_run seed=741 w=41 snow_front ROUTE high_road enter=71 complete=71 failed=0 [] drivers=12 passages=84 take_rate=85% split_road=11.35 (n=13) split_complete=11.32 (n=71) split_failed=- (n=0) route_gain_s=0.03
+TE CENSUS headliner frostfire_run seed=741 w=41 snow_front ROUTE hellfire_leap enter=57 complete=56 failed=1 [failed:deck=1] drivers=12 passages=84 take_rate=68% split_road=12.41 (n=27) split_complete=7.29 (n=56) split_failed=19.38 (n=1) route_gain_s=5.12
+TE CENSUS headliner frostfire_run seed=741 w=41 snow_front ROUTE glacier_cut enter=72 complete=72 failed=0 [] drivers=12 passages=84 take_rate=86% split_road=9.45 (n=12) split_complete=8.70 (n=72) split_failed=- (n=0) route_gain_s=0.75
+TE CENSUS headliner frostfire_run seed=741 w=41 snow_front RAMP:LEAP_KICKER takeoff=57 drivers=12
+TE CENSUS headliner frostfire_run seed=741 w=41 snow_front RAMP:VALHALLA_NORMAL landing:clean=67 takeoff=69 drivers=12
+TE CENSUS headliner frostfire_run seed=741 w=41 snow_front RAMP:VALHALLA_RISK landing:perfect=3 takeoff=3 drivers=3
+TE CENSUS headliner frostfire_run seed=741 w=41 snow_front RACE drivers=12 finished=true elapsed=748.7 laps=7 walls=1 recoveries=1 launch_faults=4
+TE CENSUS headliner frostfire_run seed=741 w=41 snow_front DIGEST 173eef7f ticks=45105 elapsed=748.73333333298103 order=1:11:748.39038395692091:0:0:7:94.076048962855879,2:9:747.96961856540463:0:0:7:93.363549961406335,3:3:727.51293622044693:0:0:7:96.44114688167241,4:6:735.65894751021006:0:0:7:96.409835932730914,5:12:748.72020366742879:0:1:7:94.03103572400812,6:8:744.44873178780347:0:0:7:94.43848538407633,7:1:713.73619704195573:0:0:7:95.428266977438682,8:5:733.31336134166679:0:0:7:98.388058919925982,9:7:740.43469131306585:0:0:7:97.413430091992041,10:4:730.31477097419111:0:0:7:98.682022852825838,11:10:748.13439899874959:0:0:7:95.434548933006255,12:2:719.48920443279076:1:0:7:95.841503970976362
+### ffs-headliner-751.txt
+RIFF_PIT state=PIT_REQUESTED driver=3
+RIFF_PIT state=PIT_REQUESTED driver=3
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT state=PIT_SPEED_LIMITED s=41.2 bay=0
+RIFF_PIT state=PIT_APPROACH s=41.5 bay=1
+RIFF_PIT state=PIT_REQUESTED driver=8
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT state=PIT_SPEED_LIMITED s=41.2 bay=0
+RIFF_PIT state=PIT_APPROACH s=41.5 bay=2
+RIFF_PIT state=PIT_STOPPED s=97.3 bay=1
+RIFF_PIT state=PIT_SERVICING s=97.3 bay=1
+RIFF_PIT service=tyres compound=snow from=snow lap=1 damage=0.00
+RIFF_PIT state=PIT_RELEASE s=97.3 bay=1
+RIFF_PIT state=PIT_EXIT s=103.8 bay=1
+RIFF_PIT state=PIT_STOPPED s=107.2 bay=2
+RIFF_PIT state=PIT_SERVICING s=107.2 bay=2
+RIFF_PIT service=tyres compound=snow from=snow lap=1 damage=0.08
+RIFF_PIT state=PIT_RELEASE s=107.2 bay=2
+RIFF_PIT state=PIT_EXIT s=114.2 bay=2
+RIFF_PIT state=PIT_MERGE s=218.6 bay=1
+RIFF_PIT state=RACING released lap=2
+RIFF_PIT state=PIT_MERGE s=218.6 bay=2
+RIFF_PIT state=RACING released lap=2
+RIFF_PIT state=PIT_REQUESTED driver=2
+RIFF_PIT state=PIT_REQUESTED driver=7
+RIFF_PIT state=PIT_REQUESTED driver=2
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT state=PIT_REQUESTED driver=7
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT state=PIT_SPEED_LIMITED s=41.2 bay=0
+RIFF_PIT state=PIT_APPROACH s=41.5 bay=1
+RIFF_PIT state=PIT_SPEED_LIMITED s=41.2 bay=0
+RIFF_PIT state=PIT_APPROACH s=41.5 bay=2
+RIFF_PIT state=PIT_STOPPED s=97.3 bay=1
+RIFF_PIT state=PIT_SERVICING s=97.3 bay=1
+RIFF_PIT service=tyres compound=snow from=snow lap=2 damage=0.00
+RIFF_PIT state=PIT_RELEASE s=97.3 bay=1
+RIFF_PIT state=PIT_EXIT s=103.8 bay=1
+RIFF_PIT state=PIT_STOPPED s=107.2 bay=2
+RIFF_PIT state=PIT_SERVICING s=107.2 bay=2
+RIFF_PIT service=tyres compound=dry from=snow lap=2 damage=0.00
+RIFF_PIT state=PIT_RELEASE s=107.2 bay=2
+RIFF_PIT state=PIT_EXIT s=114.2 bay=2
+RIFF_PIT state=PIT_MERGE s=218.8 bay=1
+RIFF_PIT state=RACING released lap=3
+RIFF_PIT state=PIT_MERGE s=218.6 bay=2
+RIFF_PIT state=RACING released lap=3
+RIFF_PIT state=PIT_REQUESTED driver=5
+RIFF_PIT state=PIT_REQUESTED driver=6
+RIFF_PIT state=PIT_REQUESTED driver=6
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT state=PIT_SPEED_LIMITED s=41.0 bay=0
+RIFF_PIT state=PIT_APPROACH s=41.3 bay=1
+RIFF_PIT state=PIT_STOPPED s=97.2 bay=1
+RIFF_PIT state=PIT_SERVICING s=97.2 bay=1
+RIFF_PIT service=tyres compound=snow from=dry lap=3 damage=0.08
+RIFF_PIT state=PIT_RELEASE s=97.2 bay=1
+RIFF_PIT state=PIT_EXIT s=103.3 bay=1
+RIFF_PIT state=PIT_MERGE s=218.8 bay=1
+RIFF_PIT state=RACING released lap=4
+TE CENSUS headliner frostfire_run seed=751 w=41 snow_front ROUTE high_road enter=76 complete=76 failed=0 [] drivers=12 passages=84 take_rate=90% split_road=11.20 (n=8) split_complete=11.31 (n=76) split_failed=- (n=0) route_gain_s=-0.11
+TE CENSUS headliner frostfire_run seed=751 w=41 snow_front ROUTE hellfire_leap enter=49 complete=43 failed=6 [failed:deck=6] drivers=12 passages=84 take_rate=58% split_road=12.54 (n=35) split_complete=7.31 (n=43) split_failed=19.76 (n=6) route_gain_s=5.23
+TE CENSUS headliner frostfire_run seed=751 w=41 snow_front ROUTE glacier_cut enter=71 complete=71 failed=0 [] drivers=12 passages=84 take_rate=85% split_road=9.39 (n=13) split_complete=8.82 (n=71) split_failed=- (n=0) route_gain_s=0.56
+TE CENSUS headliner frostfire_run seed=751 w=41 snow_front RAMP:LEAP_KICKER takeoff=49 drivers=12
+TE CENSUS headliner frostfire_run seed=751 w=41 snow_front RAMP:VALHALLA_NORMAL landing:clean=72 takeoff=72 drivers=12
+TE CENSUS headliner frostfire_run seed=751 w=41 snow_front RAMP:VALHALLA_RISK landing:perfect=2 takeoff=2 drivers=2
+TE CENSUS headliner frostfire_run seed=751 w=41 snow_front RACE drivers=12 finished=true elapsed=752.1 laps=7 walls=0 recoveries=6 launch_faults=1
+TE CENSUS headliner frostfire_run seed=751 w=41 snow_front DIGEST 7c96a477 ticks=45307 elapsed=752.09999999964464 order=1:11:751.86286955431819:0:2:7:96.53316074121625,2:1:728.8121401763367:0:0:7:96.522017763371181,3:3:740.72293709902817:0:1:7:97.008670595067599,4:7:745.20468200639516:0:0:7:93.782404861356824,5:9:747.89102868961891:0:0:7:95.144740568302609,6:2:737.42509513193636:0:1:7:96.018966250903389,7:10:748.53068221657918:0:0:7:101.30467084832986,8:12:752.09807531945034:0:1:7:94.646084732989038,9:4:741.6618784623347:0:0:7:95.362196638752266,10:6:743.46518258843594:0:0:7:94.396308444582701,11:5:742.43305850912748:0:0:7:93.193934313012491,12:8:747.56909320355908:0:1:7:95.938112620657833
+### ffs-headliner-761.txt
+RIFF_PIT state=PIT_REQUESTED driver=6
+RIFF_PIT state=PIT_REQUESTED driver=10
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT state=PIT_REQUESTED driver=6
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT state=PIT_SPEED_LIMITED s=41.2 bay=0
+RIFF_PIT state=PIT_APPROACH s=41.5 bay=1
+RIFF_PIT state=PIT_SPEED_LIMITED s=41.2 bay=0
+RIFF_PIT state=PIT_APPROACH s=41.5 bay=2
+RIFF_PIT state=PIT_STOPPED s=97.3 bay=1
+RIFF_PIT state=PIT_SERVICING s=97.3 bay=1
+RIFF_PIT service=tyres compound=snow from=snow lap=1 damage=0.00
+RIFF_PIT state=PIT_RELEASE s=97.3 bay=1
+RIFF_PIT state=PIT_EXIT s=103.8 bay=1
+RIFF_PIT state=PIT_STOPPED s=107.2 bay=2
+RIFF_PIT state=PIT_SERVICING s=107.2 bay=2
+RIFF_PIT service=tyres compound=snow from=snow lap=1 damage=0.08
+RIFF_PIT state=PIT_RELEASE s=107.2 bay=2
+RIFF_PIT state=PIT_EXIT s=114.2 bay=2
+RIFF_PIT state=PIT_MERGE s=218.8 bay=1
+RIFF_PIT state=RACING released lap=2
+RIFF_PIT state=PIT_MERGE s=218.6 bay=2
+RIFF_PIT state=RACING released lap=2
+RIFF_PIT state=PIT_REQUESTED driver=5
+RIFF_PIT state=PIT_REQUESTED driver=9
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT state=PIT_SPEED_LIMITED s=41.2 bay=0
+RIFF_PIT state=PIT_APPROACH s=41.5 bay=1
+RIFF_PIT state=PIT_SPEED_LIMITED s=41.1 bay=0
+RIFF_PIT state=PIT_APPROACH s=41.4 bay=2
+RIFF_PIT state=PIT_REQUESTED driver=3
+RIFF_PIT state=PIT_REQUESTED driver=12
+RIFF_PIT state=PIT_STOPPED s=97.3 bay=1
+RIFF_PIT state=PIT_SERVICING s=97.3 bay=1
+RIFF_PIT service=tyres compound=snow from=dry lap=2 damage=0.00
+RIFF_PIT state=PIT_RELEASE s=97.3 bay=1
+RIFF_PIT state=PIT_REQUESTED driver=3
+RIFF_PIT state=PIT_REQUESTED driver=12
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT state=PIT_EXIT s=103.8 bay=1
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT state=PIT_STOPPED s=107.2 bay=2
+RIFF_PIT state=PIT_SERVICING s=107.2 bay=2
+RIFF_PIT state=PIT_SPEED_LIMITED s=41.2 bay=0
+RIFF_PIT state=PIT_APPROACH s=41.5 bay=1
+RIFF_PIT state=PIT_SPEED_LIMITED s=41.2 bay=0
+RIFF_PIT state=PIT_APPROACH s=41.5 bay=3
+RIFF_PIT service=tyres compound=snow from=dry lap=2 damage=0.08
+RIFF_PIT state=PIT_RELEASE s=107.2 bay=2
+RIFF_PIT state=PIT_EXIT s=114.2 bay=2
+RIFF_PIT state=PIT_MERGE s=218.8 bay=1
+RIFF_PIT state=RACING released lap=3
+RIFF_PIT state=PIT_STOPPED s=97.2 bay=1
+RIFF_PIT state=PIT_SERVICING s=97.3 bay=1
+RIFF_PIT state=PIT_STOPPED s=117.2 bay=3
+RIFF_PIT state=PIT_SERVICING s=117.2 bay=3
+RIFF_PIT service=tyres compound=snow from=snow lap=2 damage=0.08
+RIFF_PIT state=PIT_RELEASE s=97.3 bay=1
+RIFF_PIT service=tyres compound=snow from=snow lap=2 damage=0.00
+RIFF_PIT state=PIT_EXIT s=103.7 bay=1
+RIFF_PIT state=PIT_MERGE s=218.7 bay=2
+RIFF_PIT state=RACING released lap=3
+RIFF_PIT state=PIT_RELEASE s=117.2 bay=3
+RIFF_PIT state=PIT_EXIT s=124.1 bay=3
+RIFF_PIT state=PIT_MERGE s=218.8 bay=1
+RIFF_PIT state=RACING released lap=3
+RIFF_PIT state=PIT_MERGE s=218.6 bay=3
+RIFF_PIT state=RACING released lap=3
+RIFF_PIT state=PIT_REQUESTED driver=8
+RIFF_PIT state=PIT_REQUESTED driver=2
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT state=PIT_SPEED_LIMITED s=41.3 bay=0
+RIFF_PIT state=PIT_APPROACH s=41.5 bay=1
+RIFF_PIT state=PIT_REQUESTED driver=8
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT state=PIT_SPEED_LIMITED s=41.1 bay=0
+RIFF_PIT state=PIT_APPROACH s=41.4 bay=2
+RIFF_PIT state=PIT_STOPPED s=97.2 bay=1
+RIFF_PIT state=PIT_SERVICING s=97.2 bay=1
+RIFF_PIT service=tyres compound=snow from=dry lap=3 damage=0.00
+RIFF_PIT state=PIT_RELEASE s=97.2 bay=1
+RIFF_PIT state=PIT_EXIT s=103.7 bay=1
+RIFF_PIT state=PIT_STOPPED s=107.1 bay=2
+RIFF_PIT state=PIT_SERVICING s=107.1 bay=2
+RIFF_PIT service=tyres compound=snow from=dry lap=3 damage=0.00
+RIFF_PIT state=PIT_RELEASE s=107.1 bay=2
+RIFF_PIT state=PIT_EXIT s=113.9 bay=2
+RIFF_PIT state=PIT_MERGE s=218.7 bay=1
+RIFF_PIT state=RACING released lap=4
+RIFF_PIT state=PIT_MERGE s=218.8 bay=2
+RIFF_PIT state=RACING released lap=4
+TE CENSUS headliner frostfire_run seed=761 w=41 snow_front ROUTE high_road enter=69 complete=69 failed=0 [] drivers=12 passages=84 take_rate=82% split_road=10.92 (n=15) split_complete=11.30 (n=69) split_failed=- (n=0) route_gain_s=-0.39
+TE CENSUS headliner frostfire_run seed=761 w=41 snow_front ROUTE hellfire_leap enter=61 complete=56 failed=5 [failed:deck=5] drivers=12 passages=84 take_rate=73% split_road=12.01 (n=23) split_complete=7.28 (n=56) split_failed=20.01 (n=5) route_gain_s=4.74
+TE CENSUS headliner frostfire_run seed=761 w=41 snow_front ROUTE glacier_cut enter=73 complete=73 failed=0 [] drivers=12 passages=84 take_rate=87% split_road=8.99 (n=11) split_complete=8.73 (n=73) split_failed=- (n=0) route_gain_s=0.27
+TE CENSUS headliner frostfire_run seed=761 w=41 snow_front RAMP:LEAP_KICKER takeoff=61 drivers=12
+TE CENSUS headliner frostfire_run seed=761 w=41 snow_front RAMP:VALHALLA_NORMAL landing:clean=68 takeoff=69 drivers=12
+TE CENSUS headliner frostfire_run seed=761 w=41 snow_front RAMP:VALHALLA_RISK landing:perfect=3 takeoff=3 drivers=3
+TE CENSUS headliner frostfire_run seed=761 w=41 snow_front RACE drivers=12 finished=true elapsed=755.1 laps=7 walls=0 recoveries=5 launch_faults=4
+TE CENSUS headliner frostfire_run seed=761 w=41 snow_front DIGEST 96d38e84 ticks=45487 elapsed=755.09999999964191 order=1:11:743.42283536997149:0:1:7:94.375027132316987,2:2:710.92203871195557:0:0:7:93.664434604897792,3:6:731.17805735099944:0:0:7:96.870419593713962,4:12:755.08975929750648:0:1:7:96.08223840177584,5:4:714.55707172212908:0:0:7:93.297810533505228,6:10:743.16354412182079:0:1:7:95.384311939001464,7:8:738.92448715152273:0:0:7:93.002293458103907,8:1:707.93076023559581:0:0:7:93.005320818073983,9:3:714.16505967851651:0:0:7:93.339950133604532,10:7:736.62226475153273:0:1:7:95.084918234260215,11:9:739.67479921771621:0:1:7:94.681968205967053,12:5:730.00122885928329:0:0:7:97.064386165846599
+### ffs-legendary_set-731.txt
+RIFF_PIT state=PIT_REQUESTED driver=6
+RIFF_PIT state=PIT_REQUESTED driver=6
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT state=PIT_SPEED_LIMITED s=41.1 bay=0
+RIFF_PIT state=PIT_APPROACH s=41.4 bay=1
+RIFF_PIT state=PIT_STOPPED s=97.3 bay=1
+RIFF_PIT state=PIT_SERVICING s=97.3 bay=1
+RIFF_PIT service=tyres compound=snow from=dry lap=3 damage=0.20
+RIFF_PIT state=PIT_RELEASE s=97.3 bay=1
+RIFF_PIT state=PIT_EXIT s=103.8 bay=1
+RIFF_PIT state=PIT_MERGE s=218.8 bay=1
+RIFF_PIT state=RACING released lap=4
+RIFF_PIT state=PIT_REQUESTED driver=8
+RIFF_PIT state=PIT_REQUESTED driver=7
+RIFF_PIT state=PIT_REQUESTED driver=8
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT state=PIT_SPEED_LIMITED s=41.2 bay=0
+RIFF_PIT state=PIT_APPROACH s=41.5 bay=1
+RIFF_PIT state=PIT_REQUESTED driver=3
+RIFF_PIT state=PIT_REQUESTED driver=7
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT state=PIT_REQUESTED driver=9
+RIFF_PIT state=PIT_SPEED_LIMITED s=41.1 bay=0
+RIFF_PIT state=PIT_APPROACH s=41.4 bay=2
+RIFF_PIT state=PIT_REQUESTED driver=3
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT state=PIT_STOPPED s=97.3 bay=1
+RIFF_PIT state=PIT_SERVICING s=97.3 bay=1
+RIFF_PIT state=PIT_REQUESTED driver=9
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT service=tyres compound=snow from=dry lap=4 damage=0.00
+RIFF_PIT state=PIT_SPEED_LIMITED s=41.0 bay=0
+RIFF_PIT state=PIT_APPROACH s=41.3 bay=3
+RIFF_PIT state=PIT_RELEASE s=97.3 bay=1
+RIFF_PIT state=PIT_REQUESTED driver=2
+RIFF_PIT state=PIT_REQUESTED driver=5
+RIFF_PIT state=PIT_SPEED_LIMITED s=41.3 bay=0
+RIFF_PIT state=PIT_APPROACH s=41.5 bay=1
+RIFF_PIT state=PIT_REQUESTED driver=12
+RIFF_PIT state=PIT_EXIT s=103.7 bay=1
+RIFF_PIT state=PIT_REQUESTED driver=4
+RIFF_PIT state=PIT_STOPPED s=107.2 bay=2
+RIFF_PIT state=PIT_SERVICING s=107.2 bay=2
+RIFF_PIT state=PIT_REQUESTED driver=10
+RIFF_PIT service=tyres compound=snow from=dry lap=4 damage=0.00
+RIFF_PIT state=PIT_REQUESTED driver=11
+RIFF_PIT state=PIT_RELEASE s=107.2 bay=2
+RIFF_PIT state=PIT_REQUESTED driver=2
+RIFF_PIT state=PIT_REQUESTED driver=5
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT state=PIT_REQUESTED driver=12
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT state=PIT_EXIT s=114.1 bay=2
+RIFF_PIT state=PIT_STOPPED s=97.2 bay=1
+RIFF_PIT state=PIT_SERVICING s=97.3 bay=1
+RIFF_PIT state=PIT_REQUESTED driver=4
+RIFF_PIT state=PIT_STOPPED s=117.2 bay=3
+RIFF_PIT state=PIT_SERVICING s=117.2 bay=3
+RIFF_PIT state=PIT_SPEED_LIMITED s=41.1 bay=0
+RIFF_PIT state=PIT_APPROACH s=41.4 bay=2
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT state=PIT_SPEED_LIMITED s=41.2 bay=0
+RIFF_PIT state=PIT_APPROACH s=41.5 bay=4
+RIFF_PIT state=PIT_SPEED_LIMITED s=41.0 bay=0
+RIFF_PIT state=PIT_APPROACH s=41.3 bay=5
+RIFF_PIT state=PIT_REQUESTED driver=10
+RIFF_PIT service=tyres compound=snow from=dry lap=4 damage=0.08
+RIFF_PIT state=PIT_MERGE s=218.6 bay=1
+RIFF_PIT state=RACING released lap=5
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT state=PIT_REQUESTED driver=11
+RIFF_PIT service=tyres compound=snow from=dry lap=4 damage=0.00
+RIFF_PIT state=PIT_RELEASE s=97.3 bay=1
+RIFF_PIT state=PIT_SPEED_LIMITED s=41.2 bay=0
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT state=PIT_APPROACH s=41.5 bay=1
+RIFF_PIT state=PIT_RELEASE s=117.2 bay=3
+RIFF_PIT state=PIT_EXIT s=103.7 bay=1
+RIFF_PIT state=PIT_SPEED_LIMITED s=41.1 bay=0
+RIFF_PIT state=PIT_APPROACH s=41.3 bay=3
+RIFF_PIT state=PIT_EXIT s=124.1 bay=3
+RIFF_PIT state=PIT_SPEED_LIMITED s=41.1 bay=0
+RIFF_PIT state=PIT_APPROACH s=41.4 bay=6
+RIFF_PIT state=PIT_MERGE s=218.7 bay=2
+RIFF_PIT state=RACING released lap=5
+RIFF_PIT state=PIT_STOPPED s=107.1 bay=2
+RIFF_PIT state=PIT_SERVICING s=107.2 bay=2
+RIFF_PIT service=tyres compound=snow from=dry lap=4 damage=0.09
+RIFF_PIT state=PIT_STOPPED s=127.1 bay=4
+RIFF_PIT state=PIT_SERVICING s=127.1 bay=4
+RIFF_PIT state=PIT_STOPPED s=97.2 bay=1
+RIFF_PIT state=PIT_SERVICING s=97.2 bay=1
+RIFF_PIT state=PIT_RELEASE s=107.2 bay=2
+RIFF_PIT state=PIT_STOPPED s=137.1 bay=5
+RIFF_PIT state=PIT_SERVICING s=137.2 bay=5
+RIFF_PIT service=tyres compound=snow from=dry lap=4 damage=0.20
+RIFF_PIT service=tyres compound=snow from=dry lap=4 damage=0.20
+RIFF_PIT state=PIT_EXIT s=114.0 bay=2
+RIFF_PIT state=PIT_MERGE s=218.7 bay=3
+RIFF_PIT state=RACING released lap=5
+RIFF_PIT state=PIT_MERGE s=218.6 bay=1
+RIFF_PIT state=PIT_RELEASE s=97.2 bay=1
+RIFF_PIT state=RACING released lap=5
+RIFF_PIT service=tyres compound=snow from=dry lap=4 damage=0.00
+RIFF_PIT state=PIT_STOPPED s=117.1 bay=3
+RIFF_PIT state=PIT_SERVICING s=117.1 bay=3
+RIFF_PIT state=PIT_EXIT s=103.7 bay=1
+RIFF_PIT state=PIT_RELEASE s=127.1 bay=4
+RIFF_PIT service=tyres compound=snow from=dry lap=4 damage=0.16
+RIFF_PIT state=PIT_EXIT s=134.0 bay=4
+RIFF_PIT state=PIT_RELEASE s=117.1 bay=3
+RIFF_PIT state=PIT_RELEASE s=137.2 bay=5
+RIFF_PIT state=PIT_EXIT s=124.0 bay=3
+RIFF_PIT state=PIT_EXIT s=144.0 bay=5
+RIFF_PIT state=PIT_MERGE s=218.8 bay=2
+RIFF_PIT state=RACING released lap=5
+RIFF_PIT state=PIT_STOPPED s=147.1 bay=6
+RIFF_PIT state=PIT_SERVICING s=147.1 bay=6
+RIFF_PIT state=PIT_MERGE s=218.8 bay=4
+RIFF_PIT service=tyres compound=snow from=snow lap=5 damage=0.00
+RIFF_PIT state=RACING released lap=5
+RIFF_PIT state=PIT_MERGE s=218.8 bay=1
+RIFF_PIT state=RACING released lap=5
+RIFF_PIT state=PIT_RELEASE s=147.1 bay=6
+RIFF_PIT state=PIT_MERGE s=218.7 bay=5
+RIFF_PIT state=RACING released lap=5
+RIFF_PIT state=PIT_EXIT s=154.1 bay=6
+RIFF_PIT state=PIT_MERGE s=218.7 bay=3
+RIFF_PIT state=RACING released lap=5
+RIFF_PIT state=PIT_MERGE s=218.7 bay=6
+RIFF_PIT state=RACING released lap=5
+RIFF_PIT state=PIT_REQUESTED driver=6
+RIFF_PIT state=PIT_REQUESTED driver=6
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT state=PIT_SPEED_LIMITED s=41.0 bay=0
+RIFF_PIT state=PIT_APPROACH s=41.3 bay=1
+RIFF_PIT state=PIT_STOPPED s=97.3 bay=1
+RIFF_PIT state=PIT_SERVICING s=97.3 bay=1
+RIFF_PIT service=tyres compound=snow from=snow lap=6 damage=0.00
+RIFF_PIT state=PIT_RELEASE s=97.3 bay=1
+RIFF_PIT state=PIT_EXIT s=103.7 bay=1
+RIFF_PIT state=PIT_MERGE s=218.7 bay=1
+RIFF_PIT state=RACING released lap=7
+RIFF_PIT state=PIT_REQUESTED driver=7
+RIFF_PIT state=PIT_REQUESTED driver=8
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT state=PIT_REQUESTED driver=7
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT state=PIT_SPEED_LIMITED s=41.2 bay=0
+RIFF_PIT state=PIT_APPROACH s=41.5 bay=1
+RIFF_PIT state=PIT_SPEED_LIMITED s=41.1 bay=0
+RIFF_PIT state=PIT_APPROACH s=41.4 bay=2
+RIFF_PIT state=PIT_STOPPED s=97.2 bay=1
+RIFF_PIT state=PIT_SERVICING s=97.3 bay=1
+RIFF_PIT service=tyres compound=snow from=snow lap=7 damage=0.01
+RIFF_PIT state=PIT_REQUESTED driver=10
+RIFF_PIT state=PIT_RELEASE s=97.3 bay=1
+RIFF_PIT state=PIT_EXIT s=103.4 bay=1
+RIFF_PIT state=PIT_REQUESTED driver=12
+RIFF_PIT state=PIT_STOPPED s=107.1 bay=2
+RIFF_PIT state=PIT_SERVICING s=107.2 bay=2
+RIFF_PIT state=PIT_REQUESTED driver=10
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT state=PIT_REQUESTED driver=11
+RIFF_PIT service=tyres compound=snow from=snow lap=7 damage=0.00
+RIFF_PIT state=PIT_SPEED_LIMITED s=41.2 bay=0
+RIFF_PIT state=PIT_APPROACH s=41.5 bay=1
+RIFF_PIT state=PIT_REQUESTED driver=12
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT state=PIT_RELEASE s=107.2 bay=2
+RIFF_PIT state=PIT_EXIT s=113.7 bay=2
+RIFF_PIT state=PIT_MERGE s=218.7 bay=1
+RIFF_PIT state=RACING released lap=8
+RIFF_PIT state=PIT_SPEED_LIMITED s=41.0 bay=0
+RIFF_PIT state=PIT_APPROACH s=41.3 bay=2
+RIFF_PIT state=PIT_REQUESTED driver=11
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT state=PIT_SPEED_LIMITED s=41.3 bay=0
+RIFF_PIT state=PIT_APPROACH s=41.5 bay=3
+RIFF_PIT state=PIT_STOPPED s=97.3 bay=1
+RIFF_PIT state=PIT_SERVICING s=97.3 bay=1
+RIFF_PIT service=tyres compound=snow from=snow lap=7 damage=0.00
+RIFF_PIT state=PIT_MERGE s=218.7 bay=2
+RIFF_PIT state=RACING released lap=8
+RIFF_PIT state=PIT_RELEASE s=97.3 bay=1
+RIFF_PIT state=PIT_EXIT s=103.3 bay=1
+RIFF_PIT state=PIT_STOPPED s=117.1 bay=3
+RIFF_PIT state=PIT_SERVICING s=117.2 bay=3
+RIFF_PIT state=PIT_STOPPED s=107.1 bay=2
+RIFF_PIT state=PIT_SERVICING s=107.1 bay=2
+RIFF_PIT service=tyres compound=snow from=snow lap=7 damage=0.00
+RIFF_PIT service=tyres compound=snow from=snow lap=7 damage=0.00
+RIFF_PIT state=PIT_RELEASE s=107.1 bay=2
+RIFF_PIT state=PIT_EXIT s=113.7 bay=2
+RIFF_PIT state=PIT_RELEASE s=117.2 bay=3
+RIFF_PIT state=PIT_EXIT s=123.9 bay=3
+RIFF_PIT state=PIT_MERGE s=218.6 bay=1
+RIFF_PIT state=RACING released lap=8
+RIFF_PIT state=PIT_MERGE s=218.7 bay=2
+RIFF_PIT state=RACING released lap=8
+RIFF_PIT state=PIT_MERGE s=218.7 bay=3
+RIFF_PIT state=RACING released lap=8
+TE CENSUS legendary_set frostfire_run seed=731 w=41 snow_front ROUTE high_road enter=106 complete=106 failed=0 [] drivers=12 passages=132 take_rate=80% split_road=10.70 (n=26) split_complete=11.11 (n=106) split_failed=- (n=0) route_gain_s=-0.42
+TE CENSUS legendary_set frostfire_run seed=731 w=41 snow_front ROUTE hellfire_leap enter=97 complete=92 failed=5 [failed:deck=5] drivers=12 passages=132 take_rate=73% split_road=12.18 (n=35) split_complete=7.32 (n=92) split_failed=19.82 (n=5) route_gain_s=4.86
+TE CENSUS legendary_set frostfire_run seed=731 w=41 snow_front ROUTE glacier_cut enter=103 complete=103 failed=0 [] drivers=12 passages=132 take_rate=78% split_road=9.21 (n=29) split_complete=8.61 (n=103) split_failed=- (n=0) route_gain_s=0.59
+TE CENSUS legendary_set frostfire_run seed=731 w=41 snow_front HAZARD:ICE_FALL_2 hit=3 drivers=3
+TE CENSUS legendary_set frostfire_run seed=731 w=41 snow_front RAMP:LEAP_KICKER takeoff=97 drivers=12
+TE CENSUS legendary_set frostfire_run seed=731 w=41 snow_front RAMP:VALHALLA_NORMAL landing:clean=94 takeoff=94 drivers=12
+TE CENSUS legendary_set frostfire_run seed=731 w=41 snow_front RAMP:VALHALLA_RISK landing:perfect=8 takeoff=8 drivers=6
+TE CENSUS legendary_set frostfire_run seed=731 w=41 snow_front RACE drivers=12 finished=true elapsed=1206.0 laps=11 walls=2 recoveries=10 launch_faults=2
+TE CENSUS legendary_set frostfire_run seed=731 w=41 snow_front DIGEST 0038e8e7 ticks=72544 elapsed=1206.0499999992319 order=1:12:1206.0401862158076:1:7:11:93.290121285720474,2:9:1151.9875852548819:0:0:11:96.210804237634306,3:10:1152.2673993750304:0:1:11:94.320131040208594,4:11:1155.5800695709218:0:0:11:95.564012609374615,5:8:1149.3431971072705:0:0:11:94.461958772558646,6:5:1132.2646129473235:1:0:11:95.852309487435832,7:2:1122.8307664158392:0:0:11:92.418957026945478,8:1:1116.8638375916146:0:1:11:92.344190347654774,9:7:1147.6069403920978:0:1:11:92.517109412514728,10:3:1127.8218315049112:0:0:11:95.357263733990791,11:6:1136.595272607366:0:0:11:95.060883628453155,12:4:1131.0795075539922:0:0:11:94.394247464115097
+### ffs-legendary_set-741.txt
+RIFF_PIT state=PIT_REQUESTED driver=12
+RIFF_PIT state=PIT_REQUESTED driver=12
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT state=PIT_SPEED_LIMITED s=41.2 bay=0
+RIFF_PIT state=PIT_APPROACH s=41.5 bay=1
+RIFF_PIT state=PIT_STOPPED s=97.3 bay=1
+RIFF_PIT state=PIT_SERVICING s=97.3 bay=1
+RIFF_PIT service=tyres compound=dry from=dry lap=0 damage=0.48
+RIFF_PIT state=PIT_RELEASE s=97.3 bay=1
+RIFF_PIT state=PIT_EXIT s=103.9 bay=1
+RIFF_PIT state=PIT_MERGE s=218.6 bay=1
+RIFF_PIT state=RACING released lap=1
+RIFF_PIT state=PIT_REQUESTED driver=8
+RIFF_PIT state=PIT_REQUESTED driver=8
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT state=PIT_SPEED_LIMITED s=41.1 bay=0
+RIFF_PIT state=PIT_APPROACH s=41.4 bay=1
+RIFF_PIT state=PIT_STOPPED s=97.3 bay=1
+RIFF_PIT state=PIT_SERVICING s=97.3 bay=1
+RIFF_PIT service=tyres compound=snow from=snow lap=2 damage=0.28
+RIFF_PIT state=PIT_RELEASE s=97.3 bay=1
+RIFF_PIT state=PIT_EXIT s=103.8 bay=1
+RIFF_PIT state=PIT_MERGE s=218.8 bay=1
+RIFF_PIT state=RACING released lap=3
+RIFF_PIT state=PIT_REQUESTED driver=9
+RIFF_PIT state=PIT_REQUESTED driver=5
+RIFF_PIT state=PIT_REQUESTED driver=9
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT state=PIT_REQUESTED driver=2
+RIFF_PIT state=PIT_SPEED_LIMITED s=41.0 bay=0
+RIFF_PIT state=PIT_APPROACH s=41.3 bay=1
+RIFF_PIT state=PIT_REQUESTED driver=5
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT state=PIT_REQUESTED driver=7
+RIFF_PIT state=PIT_SPEED_LIMITED s=41.2 bay=0
+RIFF_PIT state=PIT_APPROACH s=41.5 bay=2
+RIFF_PIT state=PIT_REQUESTED driver=3
+RIFF_PIT state=PIT_REQUESTED driver=2
+RIFF_PIT state=PIT_REQUESTED driver=6
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT state=PIT_STOPPED s=97.3 bay=1
+RIFF_PIT state=PIT_SERVICING s=97.3 bay=1
+RIFF_PIT state=PIT_REQUESTED driver=10
+RIFF_PIT state=PIT_SPEED_LIMITED s=41.2 bay=0
+RIFF_PIT state=PIT_APPROACH s=41.5 bay=3
+RIFF_PIT state=PIT_REQUESTED driver=7
+RIFF_PIT state=PIT_REQUESTED driver=12
+RIFF_PIT state=PIT_REQUESTED driver=4
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT service=tyres compound=snow from=dry lap=4 damage=0.00
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT state=PIT_RELEASE s=97.3 bay=1
+RIFF_PIT state=PIT_SPEED_LIMITED s=41.1 bay=0
+RIFF_PIT state=PIT_APPROACH s=41.4 bay=1
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT state=PIT_EXIT s=103.7 bay=1
+RIFF_PIT state=PIT_SPEED_LIMITED s=41.3 bay=0
+RIFF_PIT state=PIT_APPROACH s=41.6 bay=4
+RIFF_PIT state=PIT_REQUESTED driver=10
+RIFF_PIT state=PIT_STOPPED s=107.1 bay=2
+RIFF_PIT state=PIT_SERVICING s=107.1 bay=2
+RIFF_PIT state=PIT_REQUESTED driver=11
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT state=PIT_SPEED_LIMITED s=41.0 bay=0
+RIFF_PIT state=PIT_APPROACH s=41.3 bay=5
+RIFF_PIT state=PIT_REQUESTED driver=12
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT state=PIT_REQUESTED driver=4
+RIFF_PIT service=tyres compound=snow from=dry lap=4 damage=0.15
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT state=PIT_SPEED_LIMITED s=41.2 bay=0
+RIFF_PIT state=PIT_APPROACH s=41.5 bay=6
+RIFF_PIT state=PIT_SPEED_LIMITED s=41.2 bay=0
+RIFF_PIT state=PIT_APPROACH s=41.5 bay=7
+RIFF_PIT state=PIT_SPEED_LIMITED s=41.1 bay=0
+RIFF_PIT state=PIT_APPROACH s=41.4 bay=8
+RIFF_PIT state=PIT_STOPPED s=97.2 bay=1
+RIFF_PIT state=PIT_SERVICING s=97.3 bay=1
+RIFF_PIT state=PIT_RELEASE s=107.2 bay=2
+RIFF_PIT state=PIT_REQUESTED driver=11
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT state=PIT_EXIT s=114.1 bay=2
+RIFF_PIT service=tyres compound=snow from=dry lap=4 damage=0.11
+RIFF_PIT state=PIT_MERGE s=218.6 bay=1
+RIFF_PIT state=RACING released lap=5
+RIFF_PIT state=PIT_STOPPED s=127.1 bay=4
+RIFF_PIT state=PIT_SERVICING s=127.2 bay=4
+RIFF_PIT state=PIT_STOPPED s=117.1 bay=3
+RIFF_PIT state=PIT_SERVICING s=117.2 bay=3
+RIFF_PIT state=PIT_RELEASE s=97.3 bay=1
+RIFF_PIT state=PIT_SPEED_LIMITED s=41.2 bay=0
+RIFF_PIT state=PIT_APPROACH s=41.5 bay=1
+RIFF_PIT service=tyres compound=snow from=dry lap=4 damage=0.11
+RIFF_PIT state=PIT_EXIT s=103.7 bay=1
+RIFF_PIT service=tyres compound=snow from=dry lap=4 damage=0.00
+RIFF_PIT state=PIT_RELEASE s=127.2 bay=4
+RIFF_PIT state=PIT_RELEASE s=117.2 bay=3
+RIFF_PIT state=PIT_EXIT s=134.0 bay=4
+RIFF_PIT state=PIT_STOPPED s=147.1 bay=6
+RIFF_PIT state=PIT_SERVICING s=147.1 bay=6
+RIFF_PIT state=PIT_EXIT s=124.0 bay=3
+RIFF_PIT state=PIT_STOPPED s=137.2 bay=5
+RIFF_PIT state=PIT_SERVICING s=137.2 bay=5
+RIFF_PIT state=PIT_STOPPED s=157.2 bay=7
+RIFF_PIT state=PIT_SERVICING s=157.2 bay=7
+RIFF_PIT state=PIT_MERGE s=218.8 bay=2
+RIFF_PIT service=tyres compound=snow from=dry lap=5 damage=0.15
+RIFF_PIT state=RACING released lap=5
+RIFF_PIT state=PIT_STOPPED s=97.2 bay=1
+RIFF_PIT state=PIT_SERVICING s=97.2 bay=1
+RIFF_PIT state=PIT_RELEASE s=147.1 bay=6
+RIFF_PIT service=tyres compound=snow from=dry lap=5 damage=0.00
+RIFF_PIT service=tyres compound=snow from=dry lap=4 damage=0.00
+RIFF_PIT state=PIT_EXIT s=154.0 bay=6
+RIFF_PIT service=tyres compound=snow from=dry lap=4 damage=0.20
+RIFF_PIT state=PIT_RELEASE s=97.3 bay=1
+RIFF_PIT state=PIT_RELEASE s=137.2 bay=5
+RIFF_PIT state=PIT_RELEASE s=157.2 bay=7
+RIFF_PIT state=PIT_MERGE s=218.7 bay=4
+RIFF_PIT state=RACING released lap=5
+RIFF_PIT state=PIT_MERGE s=218.7 bay=1
+RIFF_PIT state=PIT_EXIT s=103.7 bay=1
+RIFF_PIT state=PIT_EXIT s=144.0 bay=5
+RIFF_PIT state=RACING released lap=5
+RIFF_PIT state=PIT_EXIT s=164.1 bay=7
+RIFF_PIT state=PIT_MERGE s=218.8 bay=6
+RIFF_PIT state=RACING released lap=5
+RIFF_PIT state=PIT_MERGE s=218.8 bay=3
+RIFF_PIT state=RACING released lap=5
+RIFF_PIT state=PIT_STOPPED s=167.1 bay=8
+RIFF_PIT state=PIT_SERVICING s=167.1 bay=8
+RIFF_PIT state=PIT_MERGE s=218.8 bay=7
+RIFF_PIT state=RACING released lap=5
+RIFF_PIT service=tyres compound=snow from=dry lap=5 damage=0.20
+RIFF_PIT state=PIT_MERGE s=218.6 bay=5
+RIFF_PIT state=RACING released lap=5
+RIFF_PIT state=PIT_RELEASE s=167.1 bay=8
+RIFF_PIT state=PIT_MERGE s=218.8 bay=1
+RIFF_PIT state=PIT_EXIT s=174.0 bay=8
+RIFF_PIT state=RACING released lap=5
+RIFF_PIT state=PIT_MERGE s=218.8 bay=8
+RIFF_PIT state=RACING released lap=5
+RIFF_PIT state=PIT_REQUESTED driver=8
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT state=PIT_SPEED_LIMITED s=41.2 bay=0
+RIFF_PIT state=PIT_APPROACH s=41.4 bay=1
+RIFF_PIT state=PIT_STOPPED s=97.3 bay=1
+RIFF_PIT state=PIT_SERVICING s=97.3 bay=1
+RIFF_PIT service=tyres compound=snow from=snow lap=5 damage=0.00
+RIFF_PIT state=PIT_RELEASE s=97.3 bay=1
+RIFF_PIT state=PIT_EXIT s=103.7 bay=1
+RIFF_PIT state=PIT_MERGE s=218.7 bay=1
+RIFF_PIT state=RACING released lap=6
+RIFF_PIT state=PIT_REQUESTED driver=11
+RIFF_PIT state=PIT_REQUESTED driver=6
+RIFF_PIT state=PIT_REQUESTED driver=4
+RIFF_PIT state=PIT_REQUESTED driver=2
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT state=PIT_REQUESTED driver=11
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT state=PIT_SPEED_LIMITED s=41.3 bay=0
+RIFF_PIT state=PIT_APPROACH s=41.5 bay=1
+RIFF_PIT state=PIT_SPEED_LIMITED s=41.2 bay=0
+RIFF_PIT state=PIT_APPROACH s=41.5 bay=2
+RIFF_PIT state=PIT_REQUESTED driver=6
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT state=PIT_SPEED_LIMITED s=41.2 bay=0
+RIFF_PIT state=PIT_APPROACH s=41.5 bay=3
+RIFF_PIT state=PIT_SPEED_LIMITED s=41.1 bay=0
+RIFF_PIT state=PIT_APPROACH s=41.3 bay=4
+RIFF_PIT state=PIT_STOPPED s=97.3 bay=1
+RIFF_PIT state=PIT_SERVICING s=97.3 bay=1
+RIFF_PIT service=tyres compound=snow from=snow lap=7 damage=0.00
+RIFF_PIT state=PIT_RELEASE s=97.3 bay=1
+RIFF_PIT state=PIT_STOPPED s=117.1 bay=3
+RIFF_PIT state=PIT_SERVICING s=117.1 bay=3
+RIFF_PIT state=PIT_EXIT s=103.4 bay=1
+RIFF_PIT state=PIT_STOPPED s=127.1 bay=4
+RIFF_PIT state=PIT_SERVICING s=127.1 bay=4
+RIFF_PIT service=tyres compound=snow from=snow lap=7 damage=0.20
+RIFF_PIT service=tyres compound=snow from=snow lap=7 damage=0.15
+RIFF_PIT state=PIT_STOPPED s=107.1 bay=2
+RIFF_PIT state=PIT_SERVICING s=107.1 bay=2
+RIFF_PIT state=PIT_RELEASE s=117.1 bay=3
+RIFF_PIT state=PIT_EXIT s=123.7 bay=3
+RIFF_PIT service=tyres compound=snow from=snow lap=7 damage=0.19
+RIFF_PIT state=PIT_RELEASE s=107.1 bay=2
+RIFF_PIT state=PIT_RELEASE s=127.1 bay=4
+RIFF_PIT state=PIT_EXIT s=113.6 bay=2
+RIFF_PIT state=PIT_EXIT s=133.6 bay=4
+RIFF_PIT state=PIT_MERGE s=218.6 bay=1
+RIFF_PIT state=RACING released lap=8
+RIFF_PIT state=PIT_MERGE s=218.8 bay=3
+RIFF_PIT state=RACING released lap=8
+RIFF_PIT state=PIT_MERGE s=218.7 bay=4
+RIFF_PIT state=RACING released lap=8
+RIFF_PIT state=PIT_MERGE s=218.6 bay=2
+RIFF_PIT state=RACING released lap=8
+TE CENSUS legendary_set frostfire_run seed=741 w=41 snow_front ROUTE high_road enter=110 complete=110 failed=0 [] drivers=12 passages=132 take_rate=83% split_road=10.80 (n=22) split_complete=11.19 (n=110) split_failed=- (n=0) route_gain_s=-0.40
+TE CENSUS legendary_set frostfire_run seed=741 w=41 snow_front ROUTE hellfire_leap enter=99 complete=93 failed=6 [failed:deck=6] drivers=12 passages=132 take_rate=75% split_road=12.32 (n=33) split_complete=7.27 (n=93) split_failed=19.66 (n=6) route_gain_s=5.05
+TE CENSUS legendary_set frostfire_run seed=741 w=41 snow_front ROUTE glacier_cut enter=110 complete=110 failed=0 [] drivers=12 passages=132 take_rate=83% split_road=9.20 (n=22) split_complete=8.64 (n=110) split_failed=- (n=0) route_gain_s=0.56
+TE CENSUS legendary_set frostfire_run seed=741 w=41 snow_front HAZARD:ICE_FALL_2 hit=2 drivers=2
+TE CENSUS legendary_set frostfire_run seed=741 w=41 snow_front HAZARD:LAVA_VENT_1 hit=1 drivers=1
+TE CENSUS legendary_set frostfire_run seed=741 w=41 snow_front RAMP:LEAP_KICKER takeoff=99 drivers=12
+TE CENSUS legendary_set frostfire_run seed=741 w=41 snow_front RAMP:VALHALLA_NORMAL landing:clean=97 takeoff=98 drivers=12
+TE CENSUS legendary_set frostfire_run seed=741 w=41 snow_front RAMP:VALHALLA_RISK landing:perfect=9 takeoff=10 drivers=5
+TE CENSUS legendary_set frostfire_run seed=741 w=41 snow_front RACE drivers=12 finished=true elapsed=1198.0 laps=11 walls=1 recoveries=9 launch_faults=2
+TE CENSUS legendary_set frostfire_run seed=741 w=41 snow_front DIGEST 570542a5 ticks=72063 elapsed=1198.0333333325725 order=1:12:1198.0265278617223:1:5:11:94.395124885916729,2:4:1137.8911109771263:0:0:11:94.228004860506985,3:10:1155.6365115356814:0:1:11:95.651576854711038,4:1:1131.4045839909977:0:0:11:96.277438311336653,5:3:1135.3336226335111:0:0:11:92.928326894703019,6:5:1141.2789417100669:0:0:11:93.776180384561485,7:7:1146.5221239572832:0:0:11:95.044556181779413,8:9:1154.7027319338079:0:1:11:94.028395311787961,9:6:1142.8963800763395:0:1:11:92.513837629640733,10:8:1152.9145805998212:0:0:11:95.157614416562808,11:2:1131.5521726404181:0:0:11:95.831107560635928,12:11:1161.1663346421267:0:1:11:92.633674413134059

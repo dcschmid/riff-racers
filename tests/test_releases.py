@@ -294,7 +294,7 @@ class Releases(unittest.TestCase):
             (folder / 'game').write_bytes(b'engine'); (folder / 'game').chmod(0o755); (folder / 'data.bin').write_bytes(b'data')
             self.assertEqual(verify_download.compare(manifest, 'linux-x86_64', folder)[0], [])
 
-    def _itch_fixture(self, root):
+    def _itch_fixture(self, root, macos=False):
         """A synthetic release 0.1.0-alpha.9+rc.1 (both bundles, ZIPs, release manifest, RC manifests, config, gate) under root."""
         import hashlib
         import zipfile
@@ -303,16 +303,25 @@ class Releases(unittest.TestCase):
         out = root / 'dist/beta' / version
         (out / 'manifests').mkdir(parents=True); (out / 'packages').mkdir()
         platforms, archives, bundles = {}, [], {}
-        for channel, key in (('windows', 'windows-x86_64'), ('linux', 'linux-x86_64')):
+        every = (('windows', 'windows-x86_64'), ('linux', 'linux-x86_64')) + ((('macos-intel', 'macos-x86_64'), ('macos-arm64', 'macos-arm64')) if macos else ())
+        for channel, key in every:
             folder = out / channel / 'RiffRacers'; folder.mkdir(parents=True)
-            for name in ('game.arcd', 'game.projectc', 'game.dmanifest', 'README.txt', 'THIRD_PARTY_NOTICES.txt', 'LICENSE.txt', 'FEEDBACK.txt'): (folder / name).write_bytes(name.encode())
+            if channel.startswith('macos'):
+                import struct
+                app = folder / 'RIFF RACERS.app'
+                for name in ('Info.plist', 'Resources/game.projectc', 'Resources/game.arcd', 'Resources/game.dmanifest'): (app / 'Contents' / name).parent.mkdir(parents=True, exist_ok=True); (app / 'Contents' / name).write_bytes(name.encode())
+                program = app / 'Contents/MacOS/dmengine'; program.parent.mkdir(parents=True)
+                program.write_bytes(struct.pack('<Ii', 0xFEEDFACF, 0x01000007 if channel == 'macos-intel' else 0x0100000C) + b'code'); program.chmod(0o755)
+                for name in ('README.txt', 'THIRD_PARTY_NOTICES.txt', 'LICENSE.txt', 'FEEDBACK.txt'): (folder / name).write_bytes(name.encode())
+            else:
+              for name in ('game.arcd', 'game.projectc', 'game.dmanifest', 'README.txt', 'THIRD_PARTY_NOTICES.txt', 'LICENSE.txt', 'FEEDBACK.txt'): (folder / name).write_bytes(name.encode())
             (folder / 'build-info.txt').write_text('GAME_VERSION=%s\nPLATFORM=%s\nCOMMIT=%s\n' % (version, channel, commit))
             if channel == 'linux':
                 for name in ('RIFFRACERS.x86_64', 'riff-racers'): (folder / name).write_bytes(b'\x7fELF' + name.encode()); (folder / name).chmod(0o755)
-            else: (folder / 'RiffRacers.exe').write_bytes(b'MZ' + b'exe')
+            elif channel == 'windows': (folder / 'RiffRacers.exe').write_bytes(b'MZ' + b'exe')
             package = out / 'packages' / ('Riff-%s.zip' % channel)
             with zipfile.ZipFile(package, 'w') as archive:
-                for path in sorted(folder.rglob('*')):
+                for path in sorted(p for p in folder.rglob('*') if p.is_file()):
                     info = zipfile.ZipInfo('RiffRacers/' + path.relative_to(folder).as_posix()); info.external_attr = (0o100000 | (path.stat().st_mode & 0o777)) << 16; archive.writestr(info, path.read_bytes())
             digest = hashlib.sha256(package.read_bytes()).hexdigest()
             platforms[key] = {'distribution': 'itch', 'filename': package.name, 'sha256': digest, 'size': package.stat().st_size}
@@ -321,9 +330,9 @@ class Releases(unittest.TestCase):
         (out / 'manifests/release.json').write_text(json.dumps({'version': version, 'version_full': version + '+rc.1', 'channel': 'beta', 'commit': commit, 'build_id': 'b1', 'dirty': False, 'platforms': platforms}))
         for status in ('frozen', 'stale'):
             (root / ('rc-%s.json' % status)).write_text(json.dumps({'status': status, 'version': version, 'channel': 'beta', 'commit': commit, 'build_id': 'b1', 'archives': archives, 'bundles': bundles}))
-        (root / 'targets.json').write_text(json.dumps({'channels': {'windows': 'windows-x86_64', 'linux': 'linux-x86_64'}, 'targets': {'public': {'project': 'acct/page'}, 'test': {'project': 'acct/page-test'}}}))
+        (root / 'targets.json').write_text(json.dumps({'channels': dict(every if macos else every[:2]), 'targets': {'public': {'project': 'acct/page'}, 'test': {'project': 'acct/page-test'}}}))
         (root / 'gate.md').write_text('**Entscheidung: BLOCKED**\n**Entwicklerfreigabe:** nicht erteilt\n')
-        return version + '+rc.1', commit, {c: platforms[k]['sha256'] for c, k in (('windows', 'windows-x86_64'), ('linux', 'linux-x86_64'))}
+        return version + '+rc.1', commit, {c: platforms[k]['sha256'] for c, k in every}
 
     def test_itch_deploy_script_refuses_everything_unapproved_and_pushes_in_order(self):
         """ALPHA-12: no push without approval, wrong target/channel/version, missing or swapped bundle, hash drift, stale or duplicate content; network failure leaves INCOMPLETE."""
@@ -407,6 +416,52 @@ class Releases(unittest.TestCase):
             finally:
                 rc_manifest.ROOT = old
 
+    def test_itch_deploy_knows_the_two_macos_channels(self):
+        """S5U-11: a release with macOS builds pushes windows, linux, macos-arm64, macos-intel in that order; every channel needs its own approved hash; a bad Mach-O or a missing .app is refused."""
+        import tempfile
+        import types
+        from pathlib import Path
+        from release import publish_itch, rc_manifest
+        with tempfile.TemporaryDirectory() as raw:
+            root = Path(raw)
+            full, commit, hashes = self._itch_fixture(root, macos=True)
+            self.assertEqual(sorted(hashes), ['linux', 'macos-arm64', 'macos-intel', 'windows'])
+            calls = []
+            def butler(command):
+                calls.append(command)
+                if command[1] == 'status': return types.SimpleNamespace(returncode=0, stdout='\n'.join('| %s | #1 | \u2713 #2 | %s |' % (c, full) for c in hashes), stderr='')
+                return types.SimpleNamespace(returncode=0, stdout='', stderr='')
+            old = rc_manifest.ROOT; rc_manifest.ROOT = root
+            def go(extra, ledger_file=root / 'ledger.json'):
+                return publish_itch.main(['0.1.0-alpha.9', 'beta'] + extra, run=butler, root=root, config=root / 'targets.json', ledger_path=ledger_file, gate=root / 'gate.md', check_binary=False, sleep=lambda s: None)
+            ok = ['--approve-version', full, '--approve-commit', commit[:12], '--approve-hash-windows', hashes['windows'], '--approve-hash-linux', hashes['linux'],
+                  '--approve-hash-macos-intel', hashes['macos-intel'], '--approve-hash-macos-arm64', hashes['macos-arm64']]
+            push = ['--mode', 'push', '--target', 'test', '--rc-manifest', str(root / 'rc-frozen.json')]
+            try:
+                self.assertEqual(go([]), 0); self.assertEqual(calls, [])
+                no_mac = [a for i, a in enumerate(ok) if not (a.startswith('--approve-hash-macos') or ok[i - 1].startswith('--approve-hash-macos'))]
+                with self.assertRaises(publish_itch.Refusal): go(push + no_mac)                     # the macOS hashes are missing
+                with self.assertRaises(publish_itch.Refusal): go(push + ok + ['--approve-hash-macos-arm64', hashes['linux']])
+                with self.assertRaises(publish_itch.Refusal): go(push + ok + ['--only', 'macos-intel'])      # not a retry: nothing is pushed yet
+                self.assertEqual(calls, [])
+                app = root / 'dist/beta/0.1.0-alpha.9/macos-intel/RiffRacers/RIFF RACERS.app'
+                program = app / 'Contents/MacOS/dmengine'; good = program.read_bytes()
+                program.write_bytes(good.replace(good[4:8], b'\x0c\x00\x00\x01', 1))               # arm64 code in the Intel folder
+                with self.assertRaises(publish_itch.Refusal): go([])
+                program.write_bytes(good); program.chmod(0o644)
+                with self.assertRaises(publish_itch.Refusal): go([])                                   # lost the executable bit
+                program.chmod(0o755)
+                (app / 'Contents/Resources/game.arcd').unlink()
+                with self.assertRaises(publish_itch.Refusal): go([])
+                (app / 'Contents/Resources/game.arcd').write_bytes(b'Resources/game.arcd')
+                self.assertEqual(go([]), 0)
+                self.assertEqual(go(push + ok), 0)
+                pushes = [c[4].split(':')[1] for c in calls if c[1] == 'push']
+                self.assertEqual(pushes, ['windows', 'linux', 'macos-arm64', 'macos-intel'])
+                self.assertEqual(go(push + ok), 0)                                                       # a rerun pushes nothing twice
+                self.assertEqual(len([c for c in calls if c[1] == 'push']), 4)
+            finally: rc_manifest.ROOT = old
+
     def test_itch_status_confirmation_reads_the_real_table_and_waits_a_bounded_time(self):
         """ALPHA-12 (found in the first real upload): butler status prints a table; a fresh build is pending until it shows a check mark."""
         import types
@@ -452,3 +507,141 @@ class Releases(unittest.TestCase):
                 self.assertEqual(versioning.read_version(root)['GAME_VERSION'],version)
             path.write_text('return {GAME_VERSION="1.0.0-beta.01",SAVE_VERSION=4,BUILD_CHANNEL="beta"}')
             with self.assertRaises(ValueError): versioning.read_version(root)
+
+
+class LinuxDesktopIntegration(unittest.TestCase):
+    """S5U-04: the Linux package carries a PNG icon and an optional per-user menu entry; nothing is installed unless the player runs the installer."""
+    META = dict(version='0.1.0-alpha.9', rc='', save_version=5, channel='beta', distribution='itch', build_id='b', commit='a' * 40, dirty=False, source_fingerprint='f' * 64)
+
+    def _bundle(self, directory):
+        from release import runtime
+        bundle = Path(directory) / 'RiffRacers'; bundle.mkdir()
+        runtime.common_files(bundle, self.META, 'linux')
+        return bundle
+
+    def test_linux_common_files_carry_icon_template_and_installer(self):
+        with tempfile.TemporaryDirectory() as directory:
+            bundle = self._bundle(directory)
+            self.assertEqual((bundle / 'riff-racers.png').read_bytes()[:8], b'\x89PNG\r\n\x1a\n')
+            self.assertTrue((bundle / 'install-desktop-entry').stat().st_mode & 0o111)
+            self.assertFalse((bundle / 'riff-racers.desktop.in').stat().st_mode & 0o111)
+            self.assertIn('install-desktop-entry', (bundle / 'README.txt').read_text())
+            self.assertIn('StartupWMClass=RIFF RACERS', (bundle / 'riff-racers.desktop.in').read_text())      # measured: the window's WM_CLASS is the project title
+            from release import runtime
+            windows = Path(directory) / 'win'; windows.mkdir(); runtime.common_files(windows, self.META, 'windows')
+            self.assertFalse((windows / 'riff-racers.png').exists())
+
+    def test_the_installer_writes_only_the_per_user_entry_with_the_real_folder(self):
+        import subprocess
+        with tempfile.TemporaryDirectory() as directory:
+            bundle = self._bundle(directory)
+            (bundle / 'riff-racers').write_text('#!/bin/sh\n'); (bundle / 'riff-racers').chmod(0o755)
+            data = Path(directory) / 'xdg'
+            env = dict(os.environ, XDG_DATA_HOME=str(data), HOME=str(Path(directory) / 'home'))
+            run = lambda *a: subprocess.run([str(bundle / 'install-desktop-entry'), *a], env=env, capture_output=True, text=True, cwd='/')
+            result = run(); self.assertEqual(result.returncode, 0, result.stderr)
+            entry = (data / 'applications/riff-racers.desktop').read_text()
+            self.assertIn('Exec=' + str(bundle) + '/riff-racers', entry)
+            self.assertIn('Icon=' + str(bundle) + '/riff-racers.png', entry)
+            self.assertNotIn('@', entry)
+            self.assertEqual(sorted(p.name for p in data.rglob('*') if p.is_file()), ['riff-racers.desktop'])
+            self.assertEqual(run('--remove').returncode, 0); self.assertFalse((data / 'applications/riff-racers.desktop').exists())
+            (bundle / 'riff-racers.png').unlink()
+            self.assertEqual(run().returncode, 2)
+
+    def test_linux_bundle_check_rejects_a_missing_icon(self):
+        with tempfile.TemporaryDirectory() as directory:
+            bundle = self._bundle(directory)
+            for name in ('game.projectc', 'game.arci', 'game.arcd', 'game.dmanifest'): (bundle / name).write_bytes(b'data')
+            for name in ('RIFFRACERS.x86_64', 'RIFFRACERS.opengl.x86_64', 'riff-racers'): (bundle / name).write_bytes(b'\x7fELF'); (bundle / name).chmod(0o755)
+            (bundle / 'riff-racers.png').unlink()
+            with self.assertRaisesRegex(ValueError, 'icon'): validation.inspect_bundle(bundle, 'linux')
+
+
+class MacosStaging(unittest.TestCase):
+    """S5U-08: a Bob-built .app is staged next to the notices, checked against game.project/version.lua and its own settings, and zipped with its Unix modes."""
+
+    @staticmethod
+    def _macho(cpu):
+        import struct
+        return struct.pack('<IiiIIIII', 0xFEEDFACF, cpu, 0, 2, 1, 24, 0, 0) + struct.pack('<IIIIII', 0x32, 24, 1, 12 << 16, 27 << 16, 0)
+
+    def _app(self, root, arch='intel', identifier=None, version=None, dirty='0', cpu=None):
+        import plistlib
+        from release import stage_macos
+        want = stage_macos.ARCH[arch]
+        app = Path(root) / 'RIFF RACERS.app'
+        (app / 'Contents/MacOS').mkdir(parents=True); (app / 'Contents/Resources').mkdir()
+        current = versioning.read_version()['GAME_VERSION']
+        (app / 'Contents/Info.plist').write_bytes(plistlib.dumps({'CFBundleIdentifier': identifier or stage_macos.root_setting('osx', 'bundle_identifier'), 'CFBundleExecutable': 'RIFFRACERS',
+                                                                  'CFBundleShortVersionString': version or current, 'CFBundleIconFile': 'icon.icns'}))
+        (app / 'Contents/MacOS/RIFFRACERS').write_bytes(self._macho(want['cpu'] if cpu is None else cpu)); (app / 'Contents/MacOS/RIFFRACERS').chmod(0o744)
+        (app / 'Contents/Resources/icon.icns').write_bytes(b'icns')
+        (app / 'Contents/Resources/game.projectc').write_text('[project]\nversion = %s\n\n[release]\nchannel = beta\narchitecture = %s\ncommit = %s\ndirty = %s\nbuild_id = b1\nsource_fingerprint = %s\ndistribution = itch\n' % (
+            version or current, want['name'], 'a' * 40, dirty, 'f' * 64))
+        return app
+
+    def test_a_good_app_is_staged_with_the_program_file_executable_and_a_zip_that_keeps_it(self):
+        from release import stage_macos
+        with tempfile.TemporaryDirectory() as directory:
+            app = self._app(directory)
+            out, metadata = stage_macos.stage(app, 'intel', Path(directory) / 'stage')
+            self.assertEqual(sorted(p.name for p in out.glob('*.app')), ['RIFF RACERS.app'])
+            self.assertEqual((out / 'RIFF RACERS.app/Contents/MacOS/RIFFRACERS').stat().st_mode & 0o777, 0o755)
+            self.assertEqual((out / 'RIFF RACERS.app/Contents/Resources/game.projectc').stat().st_mode & 0o777, app.joinpath('Contents/Resources/game.projectc').stat().st_mode & 0o777)
+            self.assertIn('Open Anyway', (out / 'README.txt').read_text())
+            self.assertIn('ARCHITECTURE=x86_64', (out / 'build-info.txt').read_text())
+            self.assertIn('PLATFORM=macos-intel', (out / 'build-info.txt').read_text())
+            self.assertEqual(stage_macos.checksums(out), len([p for p in out.rglob('*') if p.is_file()]) - 1)
+            archive = Path(directory) / 'x.zip'; stage_macos.archive(out, archive, 0)
+            with zipfile.ZipFile(archive) as z:
+                modes = {i.filename: (i.external_attr >> 16) & 0o777 for i in z.infolist()}
+            self.assertEqual(modes['RIFF RACERS.app/Contents/MacOS/RIFFRACERS'], 0o755)
+            with self.assertRaisesRegex(ValueError, 'refusing to overwrite'): stage_macos.stage(app, 'intel', out)
+
+    def test_an_app_that_does_not_match_is_refused_with_the_reason(self):
+        from release import stage_macos
+        cases = (('arm64 program file in an intel staging', dict(cpu=0x0100000C), 'CPU'), ('other bundle id', dict(identifier='example.unnamed'), 'CFBundleIdentifier'),
+                 ('other version', dict(version='9.9.9'), 'CFBundleShortVersionString'), ('dirty build', dict(dirty='1'), 'dirty'))
+        for name, kwargs, word in cases:
+            with self.subTest(name), tempfile.TemporaryDirectory() as directory:
+                problems = stage_macos.check(self._app(directory, **kwargs), 'intel')
+                self.assertTrue(any(word in p for p in problems), problems)
+        with tempfile.TemporaryDirectory() as directory:
+            app = self._app(directory)
+            (app / 'Contents/Resources/dangling').symlink_to('missing')
+            self.assertTrue(any('broken symlink' in p for p in stage_macos.check(app, 'intel')))
+            with self.assertRaises(ValueError): stage_macos.stage(app, 'intel', Path(directory) / 'stage')
+
+    def test_the_other_platforms_keep_their_build_info(self):
+        from release import runtime
+        with tempfile.TemporaryDirectory() as directory:
+            bundle = Path(directory); runtime.common_files(bundle, dict(version='0.1.0', rc='', save_version=5, channel='beta', build_id='b', commit='a' * 40, dirty=False, source_fingerprint='f' * 64), 'windows')
+            self.assertIn('ARCHITECTURE=x86_64', (bundle / 'build-info.txt').read_text())
+
+    def test_an_app_is_added_to_a_built_release_only_when_it_is_that_build(self):
+        """S5U-11: the app joins `dist/<channel>/<version>` as its own folder, ZIP, manifest entry and checksum line; a foreign build or a second add is refused."""
+        from release import stage_macos
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            version = versioning.read_version()['GAME_VERSION']
+            output = root / 'release'; (output / 'manifests').mkdir(parents=True); (output / 'packages').mkdir(); (output / 'checksums').mkdir()
+            (output / 'checksums/SHA256SUMS.txt').write_text('')
+            manifest = dict(version=version, channel='beta', commit='a' * 40, build_id='b1', source_fingerprint='f' * 64, distribution='itch', source_date_epoch=1_700_000_000, platforms={})
+            versioning.dump(output / 'manifests/release.json', manifest)
+            app = self._app(root / 'one', arch='arm64') if (root / 'one').mkdir() is None else None
+            folder, artifact = stage_macos.into_release(app, 'arm64', output)
+            self.assertEqual(folder, output / 'macos-arm64' / 'RiffRacers')
+            self.assertTrue(artifact['filename'].endswith('-macOS-AppleSilicon.zip'))
+            recorded = json.loads((output / 'manifests/release.json').read_text())['platforms']
+            self.assertEqual(list(recorded), ['macos-arm64']); self.assertEqual(recorded['macos-arm64']['distribution'], 'itch')
+            self.assertIn(artifact['sha256'] + '  packages/' + artifact['filename'], (output / 'checksums/SHA256SUMS.txt').read_text())
+            with zipfile.ZipFile(output / 'packages' / artifact['filename']) as z:
+                modes = {i.filename: (i.external_attr >> 16) & 0o777 for i in z.infolist()}
+            self.assertEqual(modes['RiffRacers/RIFF RACERS.app/Contents/MacOS/RIFFRACERS'], 0o755)
+            self.assertEqual(modes['RiffRacers/RIFF RACERS.app/Contents/Resources/game.projectc'], 0o644)
+            with self.assertRaisesRegex(ValueError, 'already part'): stage_macos.into_release(app, 'arm64', output)
+            (root / 'two').mkdir(); other = self._app(root / 'two', arch='intel')
+            text = (other / 'Contents/Resources/game.projectc'); text.write_text(text.read_text().replace('build_id = b1', 'build_id = other'))
+            with self.assertRaisesRegex(ValueError, 'build_id'): stage_macos.into_release(other, 'intel', output)
+            self.assertFalse((output / 'macos-intel').exists())

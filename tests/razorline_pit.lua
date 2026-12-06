@@ -179,7 +179,10 @@ do
         local lane_ticks,used=0,false
         local r=harness.run({world=world,track=track,ai=cfg,laps=2,max_time=260,on_tick=function(session,k)
             local d,ai=session.race.drivers[1],session.ai[1]
-            if use_pit and d.laps==0 and not used and not ai.route and (route.node-(d.node or 1))%#track.points<=1 then
+            -- inject the route only once the bot is inside the route's own tolerance of its first points (S5-07 follow-up: the follower drops a route farther than width/2+3 = 7 m and the bot
+            -- was 6.89 / 7.01 / 7.15 m away at the first tick of the window for three paces; the pass or fail of the test was a tenth of a metre)
+            local _,_,route_distance=require('game.core.ai.navigation').nearest_on_route(route,k.x,k.z)
+            if use_pit and d.laps==0 and not used and not ai.route and (route.node-(d.node or 1))%#track.points<=1 and route_distance<=route.width/2+1 then
                 ai.route,ai.route_entered,ai.route_validated,ai.route_since=route,true,true,session.clock.time; used=true
             end
             local node,_,distance=query.nearest(track,k.x,k.z,k.y)

@@ -1,0 +1,2 @@
+13219ba15a8ce065557ee6d574c1f96b255beb8dc6cfc1a9f044009574977b1c  RiffRacers-Alpha-v0.2.0-alpha.1-beta-macOS-AppleSilicon.zip
+8e0bb8badb6f698bade0d9a22e72677abd331b9eab5b046f21d2a880b0fe42fa  RiffRacers-Alpha-v0.2.0-alpha.1-beta-macOS-Intel.zip

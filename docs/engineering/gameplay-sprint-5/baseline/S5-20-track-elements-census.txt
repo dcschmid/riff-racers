@@ -1,0 +1,194 @@
+# S5-20 census (tools/validation/track_elements_probe.lua census <profile> <track> <race seed> <weather seed> <scenario|->), start commit f2eca270, no game file changed
+# 30 whole races with the real runtime and AI, twelve drivers, analytic ground of the lap harness, no engine. headliner (7 laps) 731 + 741 + rain_front/snow_front (w=21/41; Frostfire has no rain_front: snow_front), legendary_set (11 laps) 731 + 741, warm_up (3 laps) 731; weather seed 11 = constant clear
+# passages = driver x lap passages at the entry gate; take_rate = routes entered / passages; split_* = gate-to-gate split (s) containing the route, by what the driver did in it
+TE CENSUS headliner cathedral_of_ash seed=731 w=11 - ROUTE cloister_cut enter=70 complete=70 failed=0 [] drivers=12 passages=84 take_rate=83% split_road=7.53 (n=14) split_complete=6.61 (n=70) split_failed=- (n=0) route_gain_s=0.92
+TE CENSUS headliner cathedral_of_ash seed=731 w=11 - ROUTE broken_gallery enter=58 complete=58 failed=0 [] drivers=12 passages=84 take_rate=69% split_road=11.57 (n=26) split_complete=9.15 (n=58) split_failed=- (n=0) route_gain_s=2.43
+TE CENSUS headliner cathedral_of_ash seed=731 w=11 - RAMP:BELL_NORMAL landing:clean=69 takeoff=69 drivers=12
+TE CENSUS headliner cathedral_of_ash seed=731 w=11 - RAMP:BELL_RISK landing:perfect=11 takeoff=11 drivers=8
+TE CENSUS headliner cathedral_of_ash seed=731 w=11 - RAMP:GALLERY_KICKER takeoff=58 drivers=12
+TE CENSUS headliner cathedral_of_ash seed=731 w=11 - RAMP:GAP_NORMAL landing:clean=69 takeoff=69 drivers=12
+TE CENSUS headliner cathedral_of_ash seed=731 w=11 - RAMP:GAP_RISK landing:perfect=10 takeoff=15 drivers=9
+TE CENSUS headliner cathedral_of_ash seed=731 w=11 - RACE drivers=12 finished=true elapsed=702.6 laps=7 walls=0 recoveries=0 launch_faults=5
+TE CENSUS headliner cathedral_of_ash seed=731 w=21 rain_front ROUTE cloister_cut enter=64 complete=64 failed=0 [] drivers=12 passages=84 take_rate=76% split_road=7.80 (n=20) split_complete=6.72 (n=64) split_failed=- (n=0) route_gain_s=1.09
+TE CENSUS headliner cathedral_of_ash seed=731 w=21 rain_front ROUTE broken_gallery enter=61 complete=53 failed=8 [failed:deck=8] drivers=12 passages=84 take_rate=73% split_road=11.52 (n=23) split_complete=9.30 (n=53) split_failed=13.75 (n=8) route_gain_s=2.21
+TE CENSUS headliner cathedral_of_ash seed=731 w=21 rain_front RAMP:BELL_NORMAL landing:clean=69 takeoff=69 drivers=12
+TE CENSUS headliner cathedral_of_ash seed=731 w=21 rain_front RAMP:BELL_RISK landing:perfect=10 takeoff=10 drivers=8
+TE CENSUS headliner cathedral_of_ash seed=731 w=21 rain_front RAMP:GALLERY_KICKER takeoff=53 drivers=12
+TE CENSUS headliner cathedral_of_ash seed=731 w=21 rain_front RAMP:GAP_NORMAL landing:clean=67 takeoff=67 drivers=12
+TE CENSUS headliner cathedral_of_ash seed=731 w=21 rain_front RAMP:GAP_RISK landing:perfect=13 takeoff=17 drivers=10
+TE CENSUS headliner cathedral_of_ash seed=731 w=21 rain_front RACE drivers=12 finished=true elapsed=737.9 laps=7 walls=6 recoveries=0 launch_faults=2
+TE CENSUS headliner cathedral_of_ash seed=741 w=11 - ROUTE cloister_cut enter=62 complete=62 failed=0 [] drivers=12 passages=84 take_rate=74% split_road=7.38 (n=22) split_complete=6.58 (n=62) split_failed=- (n=0) route_gain_s=0.80
+TE CENSUS headliner cathedral_of_ash seed=741 w=11 - ROUTE broken_gallery enter=56 complete=56 failed=0 [] drivers=12 passages=84 take_rate=67% split_road=11.30 (n=28) split_complete=9.32 (n=56) split_failed=- (n=0) route_gain_s=1.98
+TE CENSUS headliner cathedral_of_ash seed=741 w=11 - RAMP:BELL_NORMAL landing:clean=63 takeoff=63 drivers=12
+TE CENSUS headliner cathedral_of_ash seed=741 w=11 - RAMP:BELL_RISK landing:perfect=13 takeoff=14 drivers=8
+TE CENSUS headliner cathedral_of_ash seed=741 w=11 - RAMP:GALLERY_KICKER takeoff=56 drivers=12
+TE CENSUS headliner cathedral_of_ash seed=741 w=11 - RAMP:GAP_NORMAL landing:clean=66 takeoff=66 drivers=12
+TE CENSUS headliner cathedral_of_ash seed=741 w=11 - RAMP:GAP_RISK landing:perfect=18 takeoff=18 drivers=9
+TE CENSUS headliner cathedral_of_ash seed=741 w=11 - RACE drivers=12 finished=true elapsed=719.0 laps=7 walls=2 recoveries=0 launch_faults=4
+TE CENSUS headliner frostfire_run seed=731 w=11 - ROUTE high_road enter=68 complete=68 failed=0 [] drivers=12 passages=84 take_rate=81% split_road=10.62 (n=16) split_complete=10.81 (n=68) split_failed=- (n=0) route_gain_s=-0.19
+TE CENSUS headliner frostfire_run seed=731 w=11 - ROUTE hellfire_leap enter=66 complete=66 failed=0 [] drivers=12 passages=84 take_rate=79% split_road=10.32 (n=18) split_complete=7.32 (n=66) split_failed=- (n=0) route_gain_s=3.00
+TE CENSUS headliner frostfire_run seed=731 w=11 - ROUTE glacier_cut enter=64 complete=64 failed=0 [] drivers=12 passages=84 take_rate=76% split_road=8.84 (n=20) split_complete=8.39 (n=64) split_failed=- (n=0) route_gain_s=0.45
+TE CENSUS headliner frostfire_run seed=731 w=11 - RAMP:LEAP_KICKER takeoff=66 drivers=12
+TE CENSUS headliner frostfire_run seed=731 w=11 - RAMP:VALHALLA_NORMAL landing:clean=71 takeoff=71 drivers=12
+TE CENSUS headliner frostfire_run seed=731 w=11 - RAMP:VALHALLA_RISK landing:perfect=2 takeoff=2 drivers=2
+TE CENSUS headliner frostfire_run seed=731 w=11 - RACE drivers=12 finished=true elapsed=703.0 laps=7 walls=0 recoveries=0 launch_faults=6
+TE CENSUS headliner frostfire_run seed=731 w=41 snow_front ROUTE high_road enter=71 complete=70 failed=1 [failed:deck=1] drivers=12 passages=84 take_rate=85% split_road=11.07 (n=13) split_complete=11.30 (n=70) split_failed=11.82 (n=1) route_gain_s=-0.24
+TE CENSUS headliner frostfire_run seed=731 w=41 snow_front ROUTE hellfire_leap enter=60 complete=51 failed=9 [failed:deck=9] drivers=12 passages=84 take_rate=71% split_road=12.72 (n=24) split_complete=7.30 (n=51) split_failed=20.25 (n=9) route_gain_s=5.42
+TE CENSUS headliner frostfire_run seed=731 w=41 snow_front ROUTE glacier_cut enter=64 complete=64 failed=0 [] drivers=12 passages=84 take_rate=76% split_road=9.55 (n=20) split_complete=8.77 (n=64) split_failed=- (n=0) route_gain_s=0.78
+TE CENSUS headliner frostfire_run seed=731 w=41 snow_front RAMP:LEAP_KICKER takeoff=60 drivers=12
+TE CENSUS headliner frostfire_run seed=731 w=41 snow_front RAMP:VALHALLA_NORMAL landing:clean=67 takeoff=67 drivers=12
+TE CENSUS headliner frostfire_run seed=731 w=41 snow_front RAMP:VALHALLA_RISK landing:perfect=5 takeoff=5 drivers=4
+TE CENSUS headliner frostfire_run seed=731 w=41 snow_front RACE drivers=12 finished=true elapsed=765.0 laps=7 walls=0 recoveries=10 launch_faults=4
+TE CENSUS headliner frostfire_run seed=741 w=11 - ROUTE high_road enter=76 complete=76 failed=0 [] drivers=12 passages=84 take_rate=90% split_road=10.78 (n=8) split_complete=10.94 (n=76) split_failed=- (n=0) route_gain_s=-0.16
+TE CENSUS headliner frostfire_run seed=741 w=11 - ROUTE hellfire_leap enter=64 complete=58 failed=6 [failed:deck=6] drivers=12 passages=84 take_rate=76% split_road=10.51 (n=20) split_complete=7.22 (n=58) split_failed=18.98 (n=6) route_gain_s=3.29
+TE CENSUS headliner frostfire_run seed=741 w=11 - ROUTE glacier_cut enter=69 complete=69 failed=0 [] drivers=12 passages=84 take_rate=82% split_road=8.74 (n=15) split_complete=8.36 (n=69) split_failed=- (n=0) route_gain_s=0.38
+TE CENSUS headliner frostfire_run seed=741 w=11 - RAMP:LEAP_KICKER takeoff=64 drivers=12
+TE CENSUS headliner frostfire_run seed=741 w=11 - RAMP:VALHALLA_NORMAL landing:clean=69 takeoff=70 drivers=12
+TE CENSUS headliner frostfire_run seed=741 w=11 - RAMP:VALHALLA_RISK landing:perfect=3 takeoff=3 drivers=3
+TE CENSUS headliner frostfire_run seed=741 w=11 - RACE drivers=12 finished=true elapsed=741.7 laps=7 walls=0 recoveries=6 launch_faults=9
+TE CENSUS headliner iron_chorus seed=731 w=11 - ROUTE amp_cut enter=56 complete=56 failed=0 [] drivers=12 passages=84 take_rate=67% split_road=8.92 (n=28) split_complete=7.20 (n=56) split_failed=- (n=0) route_gain_s=1.72
+TE CENSUS headliner iron_chorus seed=731 w=11 - ROUTE backstage_cut enter=59 complete=59 failed=0 [] drivers=12 passages=84 take_rate=70% split_road=8.58 (n=25) split_complete=6.58 (n=59) split_failed=- (n=0) route_gain_s=2.01
+TE CENSUS headliner iron_chorus seed=731 w=11 - RAMP:SPEAKER_NORMAL landing:clean=69 takeoff=69 drivers=12
+TE CENSUS headliner iron_chorus seed=731 w=11 - RAMP:SPEAKER_RISK landing:perfect=12 takeoff=15 drivers=9
+TE CENSUS headliner iron_chorus seed=731 w=11 - RACE drivers=12 finished=true elapsed=534.5 laps=7 walls=4 recoveries=0 launch_faults=0
+TE CENSUS headliner iron_chorus seed=731 w=21 rain_front ROUTE amp_cut enter=55 complete=55 failed=0 [] drivers=12 passages=84 take_rate=65% split_road=9.28 (n=29) split_complete=7.64 (n=55) split_failed=- (n=0) route_gain_s=1.63
+TE CENSUS headliner iron_chorus seed=731 w=21 rain_front ROUTE backstage_cut enter=58 complete=57 failed=1 [failed:wall=1] drivers=12 passages=84 take_rate=69% split_road=9.07 (n=26) split_complete=6.94 (n=57) split_failed=8.33 (n=1) route_gain_s=2.13
+TE CENSUS headliner iron_chorus seed=731 w=21 rain_front RAMP:SPEAKER_NORMAL landing:clean=68 takeoff=68 drivers=12
+TE CENSUS headliner iron_chorus seed=731 w=21 rain_front RAMP:SPEAKER_RISK landing:perfect=14 takeoff=16 drivers=9
+TE CENSUS headliner iron_chorus seed=731 w=21 rain_front RACE drivers=12 finished=true elapsed=558.8 laps=7 walls=29 recoveries=0 launch_faults=0
+TE CENSUS headliner iron_chorus seed=741 w=11 - ROUTE amp_cut enter=62 complete=62 failed=0 [] drivers=12 passages=84 take_rate=74% split_road=8.88 (n=22) split_complete=7.24 (n=62) split_failed=- (n=0) route_gain_s=1.64
+TE CENSUS headliner iron_chorus seed=741 w=11 - ROUTE backstage_cut enter=67 complete=67 failed=0 [] drivers=12 passages=84 take_rate=80% split_road=8.60 (n=17) split_complete=6.53 (n=67) split_failed=- (n=0) route_gain_s=2.07
+TE CENSUS headliner iron_chorus seed=741 w=11 - RAMP:SPEAKER_NORMAL landing:clean=66 takeoff=66 drivers=12
+TE CENSUS headliner iron_chorus seed=741 w=11 - RAMP:SPEAKER_RISK landing:perfect=13 takeoff=18 drivers=10
+TE CENSUS headliner iron_chorus seed=741 w=11 - RACE drivers=12 finished=true elapsed=528.2 laps=7 walls=5 recoveries=1 launch_faults=0
+TE CENSUS headliner machine_reign seed=731 w=11 - ROUTE broken_bridge enter=49 complete=49 failed=0 [] drivers=12 passages=84 take_rate=58% split_road=11.64 (n=35) split_complete=9.41 (n=49) split_failed=- (n=0) route_gain_s=2.23
+TE CENSUS headliner machine_reign seed=731 w=11 - ROUTE furnace_cut enter=58 complete=58 failed=0 [] drivers=12 passages=84 take_rate=69% split_road=9.74 (n=26) split_complete=8.85 (n=58) split_failed=- (n=0) route_gain_s=0.89
+TE CENSUS headliner machine_reign seed=731 w=11 - ROUTE maintenance_cut enter=0 complete=0 failed=0 [] drivers=0 passages=84 take_rate=0% split_road=5.43 (n=84) split_complete=- (n=0) split_failed=- (n=0) route_gain_s=-
+TE CENSUS headliner machine_reign seed=731 w=11 - RAMP:BRIDGE_KICKER takeoff=49 drivers=12
+TE CENSUS headliner machine_reign seed=731 w=11 - RAMP:HAMMER_NORMAL landing:clean=65 takeoff=65 drivers=12
+TE CENSUS headliner machine_reign seed=731 w=11 - RAMP:HAMMER_RISK landing:perfect=14 takeoff=19 drivers=10
+TE CENSUS headliner machine_reign seed=731 w=11 - RACE drivers=12 finished=true elapsed=696.8 laps=7 walls=2 recoveries=0 launch_faults=2
+TE CENSUS headliner machine_reign seed=731 w=21 rain_front ROUTE broken_bridge enter=51 complete=51 failed=0 [] drivers=12 passages=84 take_rate=61% split_road=12.01 (n=33) split_complete=9.53 (n=51) split_failed=- (n=0) route_gain_s=2.48
+TE CENSUS headliner machine_reign seed=731 w=21 rain_front ROUTE furnace_cut enter=67 complete=67 failed=0 [] drivers=12 passages=84 take_rate=80% split_road=9.89 (n=17) split_complete=9.06 (n=67) split_failed=- (n=0) route_gain_s=0.84
+TE CENSUS headliner machine_reign seed=731 w=21 rain_front ROUTE maintenance_cut enter=0 complete=0 failed=0 [] drivers=0 passages=84 take_rate=0% split_road=5.67 (n=84) split_complete=- (n=0) split_failed=- (n=0) route_gain_s=-
+TE CENSUS headliner machine_reign seed=731 w=21 rain_front RAMP:BRIDGE_KICKER takeoff=51 drivers=12
+TE CENSUS headliner machine_reign seed=731 w=21 rain_front RAMP:HAMMER_NORMAL landing:clean=64 takeoff=64 drivers=12
+TE CENSUS headliner machine_reign seed=731 w=21 rain_front RAMP:HAMMER_RISK landing:perfect=15 takeoff=18 drivers=10
+TE CENSUS headliner machine_reign seed=731 w=21 rain_front RACE drivers=12 finished=true elapsed=713.1 laps=7 walls=32 recoveries=0 launch_faults=1
+TE CENSUS headliner machine_reign seed=741 w=11 - ROUTE broken_bridge enter=51 complete=51 failed=0 [] drivers=12 passages=84 take_rate=61% split_road=11.43 (n=33) split_complete=9.52 (n=51) split_failed=- (n=0) route_gain_s=1.91
+TE CENSUS headliner machine_reign seed=741 w=11 - ROUTE furnace_cut enter=61 complete=61 failed=0 [] drivers=12 passages=84 take_rate=73% split_road=9.75 (n=23) split_complete=8.95 (n=61) split_failed=- (n=0) route_gain_s=0.80
+TE CENSUS headliner machine_reign seed=741 w=11 - ROUTE maintenance_cut enter=1 complete=1 failed=0 [] drivers=1 passages=84 take_rate=1% split_road=5.41 (n=83) split_complete=4.20 (n=1) split_failed=- (n=0) route_gain_s=1.21
+TE CENSUS headliner machine_reign seed=741 w=11 - RAMP:BRIDGE_KICKER takeoff=51 drivers=12
+TE CENSUS headliner machine_reign seed=741 w=11 - RAMP:HAMMER_NORMAL landing:clean=68 takeoff=68 drivers=12
+TE CENSUS headliner machine_reign seed=741 w=11 - RAMP:HAMMER_RISK landing:perfect=13 takeoff=16 drivers=9
+TE CENSUS headliner machine_reign seed=741 w=11 - RACE drivers=12 finished=true elapsed=688.6 laps=7 walls=1 recoveries=0 launch_faults=5
+TE CENSUS headliner razorline_riot seed=731 w=11 - ROUTE catwalk_cut enter=58 complete=58 failed=0 [] drivers=12 passages=84 take_rate=69% split_road=9.77 (n=26) split_complete=8.34 (n=58) split_failed=- (n=0) route_gain_s=1.43
+TE CENSUS headliner razorline_riot seed=731 w=11 - RAMP:CUT_KICKER takeoff=58 drivers=12
+TE CENSUS headliner razorline_riot seed=731 w=11 - RAMP:KICKER_NORMAL landing:clean=69 takeoff=71 drivers=12
+TE CENSUS headliner razorline_riot seed=731 w=11 - RAMP:KICKER_RISK landing:perfect=15 takeoff=15 drivers=6
+TE CENSUS headliner razorline_riot seed=731 w=11 - RACE drivers=12 finished=true elapsed=549.5 laps=7 walls=0 recoveries=0 launch_faults=4
+TE CENSUS headliner razorline_riot seed=731 w=21 rain_front ROUTE catwalk_cut enter=49 complete=49 failed=0 [] drivers=12 passages=84 take_rate=58% split_road=10.35 (n=35) split_complete=8.61 (n=49) split_failed=- (n=0) route_gain_s=1.74
+TE CENSUS headliner razorline_riot seed=731 w=21 rain_front RAMP:CUT_KICKER takeoff=49 drivers=12
+TE CENSUS headliner razorline_riot seed=731 w=21 rain_front RAMP:KICKER_NORMAL landing:clean=68 takeoff=68 drivers=12
+TE CENSUS headliner razorline_riot seed=731 w=21 rain_front RAMP:KICKER_RISK landing:perfect=14 takeoff=14 drivers=6
+TE CENSUS headliner razorline_riot seed=731 w=21 rain_front RACE drivers=12 finished=true elapsed=571.8 laps=7 walls=4 recoveries=0 launch_faults=4
+TE CENSUS headliner razorline_riot seed=741 w=11 - ROUTE catwalk_cut enter=55 complete=55 failed=0 [] drivers=12 passages=84 take_rate=65% split_road=9.68 (n=29) split_complete=8.29 (n=55) split_failed=- (n=0) route_gain_s=1.39
+TE CENSUS headliner razorline_riot seed=741 w=11 - RAMP:CUT_KICKER takeoff=55 drivers=12
+TE CENSUS headliner razorline_riot seed=741 w=11 - RAMP:KICKER_NORMAL landing:clean=64 takeoff=67 drivers=12
+TE CENSUS headliner razorline_riot seed=741 w=11 - RAMP:KICKER_RISK landing:perfect=14 takeoff=15 drivers=9
+TE CENSUS headliner razorline_riot seed=741 w=11 - RACE drivers=12 finished=true elapsed=545.5 laps=7 walls=0 recoveries=0 launch_faults=5
+TE CENSUS legendary_set cathedral_of_ash seed=731 w=11 - ROUTE cloister_cut enter=100 complete=100 failed=0 [] drivers=12 passages=132 take_rate=76% split_road=7.41 (n=32) split_complete=6.41 (n=100) split_failed=- (n=0) route_gain_s=1.01
+TE CENSUS legendary_set cathedral_of_ash seed=731 w=11 - ROUTE broken_gallery enter=94 complete=94 failed=0 [] drivers=12 passages=132 take_rate=71% split_road=10.98 (n=38) split_complete=9.10 (n=94) split_failed=- (n=0) route_gain_s=1.88
+TE CENSUS legendary_set cathedral_of_ash seed=731 w=11 - RAMP:BELL_NORMAL landing:clean=100 takeoff=100 drivers=12
+TE CENSUS legendary_set cathedral_of_ash seed=731 w=11 - RAMP:BELL_RISK landing:perfect=22 takeoff=22 drivers=10
+TE CENSUS legendary_set cathedral_of_ash seed=731 w=11 - RAMP:GALLERY_KICKER takeoff=94 drivers=12
+TE CENSUS legendary_set cathedral_of_ash seed=731 w=11 - RAMP:GAP_NORMAL landing:clean=91 takeoff=91 drivers=12
+TE CENSUS legendary_set cathedral_of_ash seed=731 w=11 - RAMP:GAP_RISK landing:perfect=38 takeoff=41 drivers=12
+TE CENSUS legendary_set cathedral_of_ash seed=731 w=11 - RACE drivers=12 finished=true elapsed=1109.1 laps=11 walls=4 recoveries=0 launch_faults=4
+TE CENSUS legendary_set cathedral_of_ash seed=741 w=11 - ROUTE cloister_cut enter=104 complete=104 failed=0 [] drivers=12 passages=132 take_rate=79% split_road=7.38 (n=28) split_complete=6.47 (n=104) split_failed=- (n=0) route_gain_s=0.91
+TE CENSUS legendary_set cathedral_of_ash seed=741 w=11 - ROUTE broken_gallery enter=110 complete=110 failed=0 [] drivers=12 passages=132 take_rate=83% split_road=10.95 (n=22) split_complete=9.11 (n=110) split_failed=- (n=0) route_gain_s=1.84
+TE CENSUS legendary_set cathedral_of_ash seed=741 w=11 - RAMP:BELL_NORMAL landing:clean=93 takeoff=93 drivers=12
+TE CENSUS legendary_set cathedral_of_ash seed=741 w=11 - RAMP:BELL_RISK landing:perfect=26 takeoff=26 drivers=9
+TE CENSUS legendary_set cathedral_of_ash seed=741 w=11 - RAMP:GALLERY_KICKER takeoff=110 drivers=12
+TE CENSUS legendary_set cathedral_of_ash seed=741 w=11 - RAMP:GAP_NORMAL landing:clean=97 takeoff=97 drivers=12
+TE CENSUS legendary_set cathedral_of_ash seed=741 w=11 - RAMP:GAP_RISK landing:perfect=33 takeoff=35 drivers=11
+TE CENSUS legendary_set cathedral_of_ash seed=741 w=11 - RACE drivers=12 finished=true elapsed=1138.9 laps=11 walls=4 recoveries=0 launch_faults=4
+TE CENSUS legendary_set frostfire_run seed=731 w=11 - ROUTE high_road enter=108 complete=108 failed=0 [] drivers=12 passages=132 take_rate=82% split_road=10.55 (n=24) split_complete=10.66 (n=108) split_failed=- (n=0) route_gain_s=-0.11
+TE CENSUS legendary_set frostfire_run seed=731 w=11 - ROUTE hellfire_leap enter=106 complete=106 failed=0 [] drivers=12 passages=132 take_rate=80% split_road=10.52 (n=26) split_complete=7.18 (n=106) split_failed=- (n=0) route_gain_s=3.34
+TE CENSUS legendary_set frostfire_run seed=731 w=11 - ROUTE glacier_cut enter=109 complete=109 failed=0 [] drivers=12 passages=132 take_rate=83% split_road=8.55 (n=23) split_complete=8.21 (n=109) split_failed=- (n=0) route_gain_s=0.35
+TE CENSUS legendary_set frostfire_run seed=731 w=11 - RAMP:LEAP_KICKER takeoff=106 drivers=12
+TE CENSUS legendary_set frostfire_run seed=731 w=11 - RAMP:VALHALLA_NORMAL landing:clean=95 takeoff=95 drivers=12
+TE CENSUS legendary_set frostfire_run seed=731 w=11 - RAMP:VALHALLA_RISK landing:perfect=6 takeoff=7 drivers=6
+TE CENSUS legendary_set frostfire_run seed=731 w=11 - RACE drivers=12 finished=true elapsed=1137.3 laps=11 walls=0 recoveries=0 launch_faults=5
+TE CENSUS legendary_set frostfire_run seed=741 w=11 - ROUTE high_road enter=110 complete=110 failed=0 [] drivers=12 passages=132 take_rate=83% split_road=10.37 (n=22) split_complete=10.71 (n=110) split_failed=- (n=0) route_gain_s=-0.34
+TE CENSUS legendary_set frostfire_run seed=741 w=11 - ROUTE hellfire_leap enter=102 complete=101 failed=1 [failed:deck=1] drivers=12 passages=132 take_rate=77% split_road=10.56 (n=30) split_complete=7.21 (n=101) split_failed=18.70 (n=1) route_gain_s=3.36
+TE CENSUS legendary_set frostfire_run seed=741 w=11 - ROUTE glacier_cut enter=104 complete=104 failed=0 [] drivers=12 passages=132 take_rate=79% split_road=8.75 (n=28) split_complete=8.27 (n=104) split_failed=- (n=0) route_gain_s=0.48
+TE CENSUS legendary_set frostfire_run seed=741 w=11 - RAMP:LEAP_KICKER takeoff=102 drivers=12
+TE CENSUS legendary_set frostfire_run seed=741 w=11 - RAMP:VALHALLA_NORMAL landing:clean=97 takeoff=97 drivers=12
+TE CENSUS legendary_set frostfire_run seed=741 w=11 - RAMP:VALHALLA_RISK landing:perfect=9 takeoff=9 drivers=6
+TE CENSUS legendary_set frostfire_run seed=741 w=11 - RACE drivers=12 finished=true elapsed=1191.5 laps=11 walls=3 recoveries=1 launch_faults=5
+TE CENSUS legendary_set iron_chorus seed=731 w=11 - ROUTE amp_cut enter=95 complete=95 failed=0 [] drivers=12 passages=132 take_rate=72% split_road=8.86 (n=37) split_complete=7.24 (n=95) split_failed=- (n=0) route_gain_s=1.62
+TE CENSUS legendary_set iron_chorus seed=731 w=11 - ROUTE backstage_cut enter=101 complete=101 failed=0 [] drivers=12 passages=132 take_rate=77% split_road=8.54 (n=31) split_complete=6.54 (n=101) split_failed=- (n=0) route_gain_s=2.00
+TE CENSUS legendary_set iron_chorus seed=731 w=11 - RAMP:SPEAKER_NORMAL landing:clean=99 takeoff=99 drivers=12
+TE CENSUS legendary_set iron_chorus seed=731 w=11 - RAMP:SPEAKER_RISK landing:perfect=22 takeoff=33 drivers=12
+TE CENSUS legendary_set iron_chorus seed=731 w=11 - RACE drivers=12 finished=true elapsed=852.9 laps=11 walls=16 recoveries=0 launch_faults=0
+TE CENSUS legendary_set iron_chorus seed=741 w=11 - ROUTE amp_cut enter=97 complete=97 failed=0 [] drivers=12 passages=132 take_rate=73% split_road=8.76 (n=35) split_complete=7.13 (n=97) split_failed=- (n=0) route_gain_s=1.63
+TE CENSUS legendary_set iron_chorus seed=741 w=11 - ROUTE backstage_cut enter=106 complete=106 failed=0 [] drivers=12 passages=132 take_rate=80% split_road=8.48 (n=26) split_complete=6.53 (n=106) split_failed=- (n=0) route_gain_s=1.95
+TE CENSUS legendary_set iron_chorus seed=741 w=11 - RAMP:SPEAKER_NORMAL landing:clean=98 takeoff=98 drivers=12
+TE CENSUS legendary_set iron_chorus seed=741 w=11 - RAMP:SPEAKER_RISK landing:perfect=25 takeoff=34 drivers=12
+TE CENSUS legendary_set iron_chorus seed=741 w=11 - RACE drivers=12 finished=true elapsed=849.1 laps=11 walls=17 recoveries=0 launch_faults=0
+TE CENSUS legendary_set machine_reign seed=731 w=11 - ROUTE broken_bridge enter=97 complete=97 failed=0 [] drivers=12 passages=132 take_rate=73% split_road=11.11 (n=35) split_complete=9.40 (n=97) split_failed=- (n=0) route_gain_s=1.71
+TE CENSUS legendary_set machine_reign seed=731 w=11 - ROUTE furnace_cut enter=106 complete=106 failed=0 [] drivers=12 passages=132 take_rate=80% split_road=9.67 (n=26) split_complete=8.81 (n=106) split_failed=- (n=0) route_gain_s=0.86
+TE CENSUS legendary_set machine_reign seed=731 w=11 - ROUTE maintenance_cut enter=3 complete=3 failed=0 [] drivers=3 passages=132 take_rate=2% split_road=5.18 (n=129) split_complete=4.25 (n=3) split_failed=- (n=0) route_gain_s=0.93
+TE CENSUS legendary_set machine_reign seed=731 w=11 - RAMP:BRIDGE_KICKER takeoff=97 drivers=12
+TE CENSUS legendary_set machine_reign seed=731 w=11 - RAMP:HAMMER_NORMAL landing:clean=90 takeoff=90 drivers=12
+TE CENSUS legendary_set machine_reign seed=731 w=11 - RAMP:HAMMER_RISK landing:perfect=32 takeoff=42 drivers=11
+TE CENSUS legendary_set machine_reign seed=731 w=11 - RACE drivers=12 finished=true elapsed=1097.5 laps=11 walls=0 recoveries=0 launch_faults=3
+TE CENSUS legendary_set machine_reign seed=741 w=11 - ROUTE broken_bridge enter=95 complete=95 failed=0 [] drivers=12 passages=132 take_rate=72% split_road=11.12 (n=37) split_complete=9.46 (n=95) split_failed=- (n=0) route_gain_s=1.67
+TE CENSUS legendary_set machine_reign seed=741 w=11 - ROUTE furnace_cut enter=106 complete=106 failed=0 [] drivers=12 passages=132 take_rate=80% split_road=9.65 (n=26) split_complete=8.75 (n=106) split_failed=- (n=0) route_gain_s=0.90
+TE CENSUS legendary_set machine_reign seed=741 w=11 - ROUTE maintenance_cut enter=3 complete=3 failed=0 [] drivers=2 passages=132 take_rate=2% split_road=5.19 (n=129) split_complete=3.81 (n=3) split_failed=- (n=0) route_gain_s=1.38
+TE CENSUS legendary_set machine_reign seed=741 w=11 - RAMP:BRIDGE_KICKER takeoff=95 drivers=12
+TE CENSUS legendary_set machine_reign seed=741 w=11 - RAMP:HAMMER_NORMAL landing:clean=97 takeoff=97 drivers=12
+TE CENSUS legendary_set machine_reign seed=741 w=11 - RAMP:HAMMER_RISK landing:perfect=26 takeoff=34 drivers=12
+TE CENSUS legendary_set machine_reign seed=741 w=11 - RACE drivers=12 finished=true elapsed=1097.5 laps=11 walls=0 recoveries=0 launch_faults=4
+TE CENSUS legendary_set razorline_riot seed=731 w=11 - ROUTE catwalk_cut enter=101 complete=101 failed=0 [] drivers=12 passages=132 take_rate=77% split_road=9.25 (n=31) split_complete=8.26 (n=101) split_failed=- (n=0) route_gain_s=1.00
+TE CENSUS legendary_set razorline_riot seed=731 w=11 - RAMP:CUT_KICKER takeoff=101 drivers=12
+TE CENSUS legendary_set razorline_riot seed=731 w=11 - RAMP:KICKER_NORMAL landing:clean=83 takeoff=84 drivers=12
+TE CENSUS legendary_set razorline_riot seed=731 w=11 - RAMP:KICKER_RISK landing:perfect=40 takeoff=40 drivers=10
+TE CENSUS legendary_set razorline_riot seed=731 w=11 - RACE drivers=12 finished=true elapsed=873.7 laps=11 walls=1 recoveries=0 launch_faults=2
+TE CENSUS legendary_set razorline_riot seed=741 w=11 - ROUTE catwalk_cut enter=95 complete=95 failed=0 [] drivers=12 passages=132 take_rate=72% split_road=9.17 (n=37) split_complete=8.23 (n=95) split_failed=- (n=0) route_gain_s=0.94
+TE CENSUS legendary_set razorline_riot seed=741 w=11 - RAMP:CUT_KICKER takeoff=95 drivers=12
+TE CENSUS legendary_set razorline_riot seed=741 w=11 - RAMP:KICKER_NORMAL landing:clean=88 takeoff=90 drivers=12
+TE CENSUS legendary_set razorline_riot seed=741 w=11 - RAMP:KICKER_RISK landing:perfect=27 takeoff=27 drivers=10
+TE CENSUS legendary_set razorline_riot seed=741 w=11 - RACE drivers=12 finished=true elapsed=891.4 laps=11 walls=0 recoveries=0 launch_faults=4
+TE CENSUS warm_up cathedral_of_ash seed=731 w=11 - ROUTE cloister_cut enter=13 complete=13 failed=0 [] drivers=9 passages=36 take_rate=36% split_road=8.40 (n=23) split_complete=6.82 (n=13) split_failed=- (n=0) route_gain_s=1.58
+TE CENSUS warm_up cathedral_of_ash seed=731 w=11 - ROUTE broken_gallery enter=11 complete=11 failed=0 [] drivers=9 passages=36 take_rate=31% split_road=11.52 (n=25) split_complete=9.40 (n=11) split_failed=- (n=0) route_gain_s=2.11
+TE CENSUS warm_up cathedral_of_ash seed=731 w=11 - RAMP:BELL_NORMAL landing:clean=30 takeoff=30 drivers=12
+TE CENSUS warm_up cathedral_of_ash seed=731 w=11 - RAMP:BELL_RISK landing:perfect=2 takeoff=3 drivers=3
+TE CENSUS warm_up cathedral_of_ash seed=731 w=11 - RAMP:GALLERY_KICKER takeoff=11 drivers=9
+TE CENSUS warm_up cathedral_of_ash seed=731 w=11 - RAMP:GAP_NORMAL landing:clean=31 takeoff=31 drivers=12
+TE CENSUS warm_up cathedral_of_ash seed=731 w=11 - RAMP:GAP_RISK landing:perfect=5 takeoff=5 drivers=4
+TE CENSUS warm_up cathedral_of_ash seed=731 w=11 - RACE drivers=12 finished=true elapsed=306.2 laps=3 walls=0 recoveries=0 launch_faults=5
+TE CENSUS warm_up frostfire_run seed=731 w=11 - ROUTE high_road enter=26 complete=26 failed=0 [] drivers=12 passages=36 take_rate=72% split_road=10.73 (n=10) split_complete=11.62 (n=26) split_failed=- (n=0) route_gain_s=-0.88
+TE CENSUS warm_up frostfire_run seed=731 w=11 - ROUTE hellfire_leap enter=26 complete=26 failed=0 [] drivers=12 passages=36 take_rate=72% split_road=10.55 (n=10) split_complete=7.21 (n=26) split_failed=- (n=0) route_gain_s=3.34
+TE CENSUS warm_up frostfire_run seed=731 w=11 - ROUTE glacier_cut enter=32 complete=32 failed=0 [] drivers=12 passages=36 take_rate=89% split_road=8.65 (n=4) split_complete=8.63 (n=32) split_failed=- (n=0) route_gain_s=0.03
+TE CENSUS warm_up frostfire_run seed=731 w=11 - RAMP:LEAP_KICKER takeoff=26 drivers=12
+TE CENSUS warm_up frostfire_run seed=731 w=11 - RAMP:VALHALLA_NORMAL landing:clean=33 takeoff=33 drivers=12
+TE CENSUS warm_up frostfire_run seed=731 w=11 - RACE drivers=12 finished=true elapsed=298.8 laps=3 walls=0 recoveries=0 launch_faults=5
+TE CENSUS warm_up iron_chorus seed=731 w=11 - ROUTE amp_cut enter=20 complete=20 failed=0 [] drivers=11 passages=36 take_rate=56% split_road=10.13 (n=16) split_complete=7.59 (n=20) split_failed=- (n=0) route_gain_s=2.53
+TE CENSUS warm_up iron_chorus seed=731 w=11 - ROUTE backstage_cut enter=19 complete=19 failed=0 [] drivers=12 passages=36 take_rate=53% split_road=9.31 (n=17) split_complete=6.85 (n=19) split_failed=- (n=0) route_gain_s=2.47
+TE CENSUS warm_up iron_chorus seed=731 w=11 - RAMP:SPEAKER_NORMAL landing:clean=31 takeoff=31 drivers=12
+TE CENSUS warm_up iron_chorus seed=731 w=11 - RAMP:SPEAKER_RISK landing:perfect=4 takeoff=5 drivers=4
+TE CENSUS warm_up iron_chorus seed=731 w=11 - RACE drivers=12 finished=true elapsed=240.2 laps=3 walls=0 recoveries=0 launch_faults=0
+TE CENSUS warm_up machine_reign seed=731 w=11 - ROUTE broken_bridge enter=5 complete=5 failed=0 [] drivers=4 passages=36 take_rate=14% split_road=12.03 (n=31) split_complete=9.52 (n=5) split_failed=- (n=0) route_gain_s=2.51
+TE CENSUS warm_up machine_reign seed=731 w=11 - ROUTE furnace_cut enter=21 complete=21 failed=0 [] drivers=12 passages=36 take_rate=58% split_road=10.42 (n=15) split_complete=9.88 (n=21) split_failed=- (n=0) route_gain_s=0.54
+TE CENSUS warm_up machine_reign seed=731 w=11 - ROUTE maintenance_cut enter=0 complete=0 failed=0 [] drivers=0 passages=36 take_rate=0% split_road=6.40 (n=36) split_complete=- (n=0) split_failed=- (n=0) route_gain_s=-
+TE CENSUS warm_up machine_reign seed=731 w=11 - RAMP:BRIDGE_KICKER takeoff=6 drivers=5
+TE CENSUS warm_up machine_reign seed=731 w=11 - RAMP:HAMMER_NORMAL landing:clean=32 takeoff=32 drivers=12
+TE CENSUS warm_up machine_reign seed=731 w=11 - RAMP:HAMMER_RISK landing:perfect=4 takeoff=4 drivers=3
+TE CENSUS warm_up machine_reign seed=731 w=11 - RACE drivers=12 finished=true elapsed=305.8 laps=3 walls=0 recoveries=0 launch_faults=1
+TE CENSUS warm_up razorline_riot seed=731 w=11 - ROUTE catwalk_cut enter=7 complete=7 failed=0 [] drivers=7 passages=36 take_rate=19% split_road=11.60 (n=29) split_complete=8.57 (n=7) split_failed=- (n=0) route_gain_s=3.03
+TE CENSUS warm_up razorline_riot seed=731 w=11 - RAMP:CUT_KICKER takeoff=7 drivers=7
+TE CENSUS warm_up razorline_riot seed=731 w=11 - RAMP:KICKER_NORMAL landing:clean=30 takeoff=30 drivers=12
+TE CENSUS warm_up razorline_riot seed=731 w=11 - RAMP:KICKER_RISK landing:perfect=5 takeoff=5 drivers=4
+TE CENSUS warm_up razorline_riot seed=731 w=11 - RACE drivers=12 finished=true elapsed=250.3 laps=3 walls=0 recoveries=0 launch_faults=4

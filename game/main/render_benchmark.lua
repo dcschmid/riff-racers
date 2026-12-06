@@ -131,6 +131,15 @@ function M.step(state)
         local first,med,max={},{},{}
         for i,e in ipairs(per) do med[i]=math.floor(e.median*100+.5)/100;max[i]=math.floor(e.max*100+.5)/100 end
         print('RENDER_BENCHMARK_SECONDS '..json.encode({first=per[1] and per[1].t,median=med,max=max}))
+        -- (S5-35, O-146) The engine log keeps about 3.9 kB of a printed line: the line above is whole for a window of up to roughly 150 seconds, a longer one (a race of eleven laps) is cut and no longer parses.
+        -- A window of more than 100 seconds is therefore printed again in parts of 60 seconds, each a whole line of its own: `first` is the race second of the part's first entry. The line above is unchanged.
+        if #per>100 then
+            for from=1,#per,60 do
+                local part_med,part_max={},{}
+                for i=from,math.min(from+59,#per) do part_med[#part_med+1]=med[i];part_max[#part_max+1]=max[i] end
+                print('RENDER_BENCHMARK_SECONDS_PART '..json.encode({first=per[from].t,median=part_med,max=part_max}))
+            end
+        end
         sys.exit(0)
     end
 end

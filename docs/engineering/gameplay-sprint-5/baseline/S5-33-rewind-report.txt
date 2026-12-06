@@ -1,0 +1,56 @@
+## S5-33 Riff-Rewind-Highlight-Ereignisse
+
+Rennen gelesen: 50, davon alle Fahrer im Ziel: 50
+
+| Profil | Wetter | Rennen |
+|---|---|---|
+| encore | dry | 10 |
+| headliner | dry | 10 |
+| headliner | rain_front | 4 |
+| headliner | snow_front | 1 |
+| warm_up | dry | 25 |
+
+### Highlight-Matrix: Aufrufe je Art gegen ihre Quelle
+
+| Art | Quelle | Aufrufe | angenommen | abgewiesen (Cooldown, Wert, Pool) | als Clip behalten | gegen die Quelle geprüft | ohne Quelle (Falschpositive) |
+|---|---|---|---|---|---|---|---|
+| airtime | Bus land (Rampe, Luftzeit) | 0 | 0 | 0 | 0 | 0 | 0 |
+| bad_stop | Bus pit_stop_done | 16 | 0 | 16 | 0 | 16 | 0 |
+| close | Bus special_route_failed oder Beinahe-Überholung (Zustand) | 1345 | 26 | 1319 | 1 | 1345 | 0 |
+| collision | Bus significant_collision | 363 | 236 | 127 | 1 | 363 | 0 |
+| damage_loss | Bus tyre_damage (später beurteilt) | 4 | 0 | 4 | 0 | 4 | 0 |
+| drift | Zustand: Drift über 2,5 s | 5874 | 0 | 5874 | 0 | 5874 | 0 |
+| finish | Zielzeiten (S5-32) | 134 | 96 | 38 | 32 | 0 | 0 |
+| gamble | Bus pit_stop_done (später beurteilt) | 0 | 0 | 0 | 0 | 0 | 0 |
+| jump | Bus jump_landing perfect | 552 | 9 | 543 | 1 | 552 | 0 |
+| multi_pass | Zustand: Seitenwechsel | 1109 | 472 | 637 | 32 | 1109 | 0 |
+| overcut | Bus pit_stop_done | 0 | 0 | 0 | 0 | 0 | 0 |
+| pass | Zustand: Seitenwechsel | 4056 | 104 | 3952 | 13 | 4056 | 0 |
+| photo | Zielzeiten (S5-32) | 6 | 6 | 0 | 4 | 0 | 0 |
+| pileup | Bus significant_collision (zwei Karts) | 47 | 37 | 10 | 3 | 47 | 0 |
+| pit | Bus pit_release | 138 | 0 | 138 | 0 | 138 | 0 |
+| rival_split | Bus pit_stop_done (später beurteilt) | 0 | 0 | 0 | 0 | 0 | 0 |
+| rivalry | Bus rivalry_resolved oder Zweikampf mit Groll (Zustand) | 4624 | 42 | 4582 | 28 | 4624 | 0 |
+| save | Zustand: Kontrolle zurückgewonnen | 0 | 0 | 0 | 0 | 0 | 0 |
+| shortcut | Bus special_route_complete | 4944 | 938 | 4006 | 55 | 4944 | 0 |
+| tyre_pass | Zustand: Überholung in der letzten Runde | 136 | 60 | 76 | 39 | 136 | 0 |
+| undercut | Bus pit_stop_done | 115 | 62 | 53 | 23 | 115 | 0 |
+| winning_pass | Zustand: Seitenwechsel in der letzten Runde | 54 | 51 | 3 | 15 | 54 | 0 |
+
+### Doppelte und unterdrückte Ereignisse
+
+Arten-Paare mit mehr als einem Aufruf (derselbe Fahrer-Pärchen und dieselbe Art im Rennen): 2363, davon mindestens zwei im selben Schritt: 156.
+
+Angenommene Aufrufe: 2139; am Ende behaltene Clips: 247; in einem überlappenden Clip aufgegangen, verdrängt oder durch Art-, Zeit- und Wertgrenze am Ende entfernt: 1892.
+
+### Pool und Aufräumen nach dem Ziel
+
+| Rennen | Clips Median | Clips größte Zahl | Sekunden größter Wert | Bytes größter Wert | Art je Rennen höchstens | Recorder nach dem Ziel geschlossen, Ring leer, späterer Aufruf abgewiesen |
+|---|---|---|---|---|---|---|
+| 50 | 5 | 5 | 35.0 (Grenze 36) | 5767168 (Grenze 16777216) | 2 (Grenze 2) | 50 von 50 |
+
+### Widersprüche
+
+keine
+
+Fingerabdruck-Widersprüche gleicher Rennen: 0

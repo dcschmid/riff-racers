@@ -70,16 +70,18 @@ local function report(name,id,laps,r)
     end
     return r
 end
+-- S5-06 follow-up (O-26): STRATEGY_SEED=N replaces the race seed 731 of every scenario (the weather seeds stay), for multi-seed comparisons.
+local SEED=tonumber(os.getenv("STRATEGY_SEED")) or 731
 M.scenarios={
-    dry_warmup=function() return report("dry_warmup","iron_chorus",3,setup("iron_chorus",3,"warm_up",{seed=11,scenario="stable_clear"},731)) end,
-    changeable=function() return report("changeable","razorline_riot",5,setup("razorline_riot",5,"opening_act",{seed=3,scenario="unstable"},731)) end,
-    headliner=function() return report("headliner","cathedral_of_ash",7,setup("cathedral_of_ash",7,"headliner",{seed=5},731)) end,
-    encore=function() return report("encore","machine_reign",9,setup("machine_reign",9,"encore",{seed=42},731)) end,
-    legendary=function() return report("legendary","razorline_riot",11,setup("razorline_riot",11,"legendary_set",{seed=99,scenario="rain_front"},731)) end,
-    frost=function() return report("frost","frostfire_run",9,setup("frostfire_run",9,"encore",{seed=17,scenario="heavy_snow"},731)) end,
+    dry_warmup=function() return report("dry_warmup","iron_chorus",3,setup("iron_chorus",3,"warm_up",{seed=11,scenario="stable_clear"},SEED)) end,
+    changeable=function() return report("changeable","razorline_riot",5,setup("razorline_riot",5,"opening_act",{seed=3,scenario="unstable"},SEED)) end,
+    headliner=function() return report("headliner","cathedral_of_ash",7,setup("cathedral_of_ash",7,"headliner",{seed=5},SEED)) end,
+    encore=function() return report("encore","machine_reign",9,setup("machine_reign",9,"encore",{seed=42},SEED)) end,
+    legendary=function() return report("legendary","razorline_riot",11,setup("razorline_riot",11,"legendary_set",{seed=99,scenario="rain_front"},SEED)) end,
+    frost=function() return report("frost","frostfire_run",9,setup("frostfire_run",9,"encore",{seed=17,scenario="heavy_snow"},SEED)) end,
     damage=function()
         local victim=7
-        local r=setup("iron_chorus",9,"encore",{seed=11,scenario="stable_clear"},731,function(s,tick,stats)
+        local r=setup("iron_chorus",9,"encore",{seed=11,scenario="stable_clear"},SEED,function(s,tick,stats)
             if tick==60*100 then events.emit(s.bus,"significant_collision",{driver_id=victim,kind="barrier",impact_speed=22,severity=22}) end
             if tick==60*100+2 then stats.before=s.karts[victim].tyres and s.karts[victim].tyres.damage end
         end)

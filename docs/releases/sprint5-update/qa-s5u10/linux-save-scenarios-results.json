@@ -1,0 +1,506 @@
+{
+ "first-install": [
+  {
+   "scenario": "first install: starts on defaults; the first start saves the intro flag (profile and recovery copy)",
+   "expect": "version 5, not protected, fans 0, preferences + preferences.backup",
+   "observed": {
+    "version": "5",
+    "read_only": "false",
+    "kind": "nil",
+    "recovery": "false",
+    "master": "1",
+    "fans": "0",
+    "quality": "AUTO",
+    "campaign": "nil",
+    "banner": "none",
+    "save_error": false,
+    "protected_log": false,
+    "files": {
+     "preferences": "9501c56ddfe50682",
+     "preferences.backup": "9501c56ddfe50682"
+    }
+   },
+   "ok": true
+  },
+  {
+   "scenario": "a changed setting is saved: both files change",
+   "expect": "new hashes for preferences and preferences.backup",
+   "observed": {
+    "preferences": "264f125705e27ba4",
+    "preferences.backup": "264f125705e27ba4"
+   },
+   "ok": true
+  },
+  {
+   "scenario": "restart: the choice is read back and no file is touched",
+   "expect": "master below 1, same hashes",
+   "observed": {
+    "master": "0.8",
+    "same": true
+   },
+   "ok": true
+  }
+ ],
+ "new-profile": [
+  {
+   "scenario": "NEW PROFILE for a save from a newer game: asks, keeps every old file byte for byte, starts empty, the next start is healthy",
+   "expect": "kept copies of ['preferences']; a new profile exists; restart: not protected, fans 0",
+   "observed": {
+    "kept": [
+     "preferences.kept-1796584450"
+    ],
+    "new": [
+     "preferences",
+     "preferences.backup"
+    ],
+    "restart": {
+     "version": "5",
+     "read_only": "false",
+     "kind": "nil",
+     "recovery": "false",
+     "master": "1",
+     "fans": "0",
+     "quality": "AUTO",
+     "campaign": "nil",
+     "banner": "none",
+     "save_error": false,
+     "protected_log": false
+    }
+   },
+   "ok": true
+  },
+  {
+   "scenario": "NEW PROFILE for a damaged save that has a recovery copy: asks, keeps every old file byte for byte, starts empty, the next start is healthy",
+   "expect": "kept copies of ['preferences', 'preferences.backup']; a new profile exists; restart: not protected, fans 0",
+   "observed": {
+    "kept": [
+     "preferences.backup.kept-1796584542",
+     "preferences.kept-1796584542"
+    ],
+    "new": [
+     "preferences",
+     "preferences.backup"
+    ],
+    "restart": {
+     "version": "5",
+     "read_only": "false",
+     "kind": "nil",
+     "recovery": "false",
+     "master": "1",
+     "fans": "0",
+     "quality": "AUTO",
+     "campaign": "nil",
+     "banner": "none",
+     "save_error": false,
+     "protected_log": false
+    }
+   },
+   "ok": true
+  }
+ ],
+ "upgrade": [
+  {
+   "scenario": "upgrade from schema 1: migrates and keeps the data",
+   "expect": "version 5, master 0.42, fans 0, an upgrade backup appears",
+   "observed": {
+    "version": "5",
+    "read_only": "false",
+    "kind": "nil",
+    "recovery": "false",
+    "master": "0.42",
+    "fans": "0",
+    "quality": "AUTO",
+    "campaign": "nil",
+    "banner": "none",
+    "save_error": false,
+    "protected_log": false,
+    "files": {
+     "preferences": "c1c60f40d2085a7a",
+     "preferences.migration-backup": "bc36484fcc42e7f1"
+    }
+   },
+   "ok": true
+  },
+  {
+   "scenario": "schema 1: the upgrade backup is a valid copy of the old file (starting from it gives the same state)",
+   "expect": "same version, master, fans, campaign",
+   "observed": {
+    "size_backup": 152,
+    "size_old": 152,
+    "state": [
+     "5",
+     "0.42",
+     "0",
+     "nil",
+     "AUTO"
+    ]
+   },
+   "ok": true
+  },
+  {
+   "scenario": "schema 1: a restart does not migrate again and touches no file",
+   "expect": "identical hashes",
+   "observed": {
+    "state": "5",
+    "same": true
+   },
+   "ok": true
+  },
+  {
+   "scenario": "upgrade from schema 2: migrates and keeps the data",
+   "expect": "version 5, master 0.42, fans 1500, an upgrade backup appears",
+   "observed": {
+    "version": "5",
+    "read_only": "false",
+    "kind": "nil",
+    "recovery": "false",
+    "master": "0.42",
+    "fans": "1500",
+    "quality": "AUTO",
+    "campaign": "nil",
+    "banner": "none",
+    "save_error": false,
+    "protected_log": false,
+    "files": {
+     "preferences": "8f928e8e541345b1",
+     "preferences.migration-backup": "ec6ba6e9cdcb993d"
+    }
+   },
+   "ok": true
+  },
+  {
+   "scenario": "schema 2: the upgrade backup is a valid copy of the old file (starting from it gives the same state)",
+   "expect": "same version, master, fans, campaign",
+   "observed": {
+    "size_backup": 774,
+    "size_old": 784,
+    "state": [
+     "5",
+     "0.42",
+     "1500",
+     "nil",
+     "AUTO"
+    ]
+   },
+   "ok": true
+  },
+  {
+   "scenario": "schema 2: a restart does not migrate again and touches no file",
+   "expect": "identical hashes",
+   "observed": {
+    "state": "5",
+    "same": true
+   },
+   "ok": true
+  },
+  {
+   "scenario": "upgrade from schema 3: migrates and keeps the data",
+   "expect": "version 5, master 0.42, fans 1500, an upgrade backup appears",
+   "observed": {
+    "version": "5",
+    "read_only": "false",
+    "kind": "nil",
+    "recovery": "false",
+    "master": "0.42",
+    "fans": "1500",
+    "quality": "AUTO",
+    "campaign": "nil",
+    "banner": "none",
+    "save_error": false,
+    "protected_log": false,
+    "files": {
+     "preferences": "e32696b010ba6277",
+     "preferences.migration-backup": "1052d6efc74052c2"
+    }
+   },
+   "ok": true
+  },
+  {
+   "scenario": "schema 3: the upgrade backup is a valid copy of the old file (starting from it gives the same state)",
+   "expect": "same version, master, fans, campaign",
+   "observed": {
+    "size_backup": 876,
+    "size_old": 871,
+    "state": [
+     "5",
+     "0.42",
+     "1500",
+     "nil",
+     "AUTO"
+    ]
+   },
+   "ok": true
+  },
+  {
+   "scenario": "schema 3: a restart does not migrate again and touches no file",
+   "expect": "identical hashes",
+   "observed": {
+    "state": "5",
+    "same": true
+   },
+   "ok": true
+  },
+  {
+   "scenario": "upgrade from schema 4: migrates and keeps the data",
+   "expect": "version 5, master 0.42, fans 1500, an upgrade backup appears",
+   "observed": {
+    "version": "5",
+    "read_only": "false",
+    "kind": "nil",
+    "recovery": "false",
+    "master": "0.42",
+    "fans": "1500",
+    "quality": "AUTO",
+    "campaign": "2",
+    "banner": "none",
+    "save_error": false,
+    "protected_log": false,
+    "files": {
+     "preferences": "c56a49a9779818b2",
+     "preferences.migration-backup": "9ffd921c19372455"
+    }
+   },
+   "ok": true
+  },
+  {
+   "scenario": "schema 4: the upgrade backup is a valid copy of the old file (starting from it gives the same state)",
+   "expect": "same version, master, fans, campaign",
+   "observed": {
+    "size_backup": 1012,
+    "size_old": 1011,
+    "state": [
+     "5",
+     "0.42",
+     "1500",
+     "2",
+     "AUTO"
+    ]
+   },
+   "ok": true
+  },
+  {
+   "scenario": "schema 4: a restart does not migrate again and touches no file",
+   "expect": "identical hashes",
+   "observed": {
+    "state": "5",
+    "same": true
+   },
+   "ok": true
+  }
+ ],
+ "damaged": [
+  {
+   "scenario": "damaged file, no copy: protected, defaults, the file stays byte for byte, the menu says so",
+   "expect": "read_only, unreadable, banner (no restore), same hash",
+   "observed": {
+    "version": "5",
+    "read_only": "true",
+    "kind": "unreadable",
+    "recovery": "false",
+    "master": "1",
+    "fans": "0",
+    "quality": "AUTO",
+    "campaign": "nil",
+    "banner": "unreadable",
+    "save_error": false,
+    "protected_log": true,
+    "same": true
+   },
+   "ok": true
+  },
+  {
+   "scenario": "damaged file with recovery copy: the copy is shown, protected, nothing written, the menu offers the restore",
+   "expect": "read_only, recovery, banner restore, master from the copy, same hashes",
+   "observed": {
+    "version": "5",
+    "read_only": "true",
+    "kind": "unreadable",
+    "recovery": "true",
+    "master": "0.8",
+    "fans": "0",
+    "quality": "AUTO",
+    "campaign": "nil",
+    "banner": "unreadable restore",
+    "save_error": false,
+    "protected_log": true,
+    "same": true
+   },
+   "ok": true
+  }
+ ],
+ "protected": [
+  {
+   "scenario": "newer schema: protected, a changed setting in this session writes nothing",
+   "expect": "read_only, kind newer, banner, same hashes",
+   "observed": {
+    "version": "5",
+    "read_only": "true",
+    "kind": "newer",
+    "recovery": "false",
+    "master": "0.25",
+    "fans": "4242",
+    "quality": "AUTO",
+    "campaign": "2",
+    "banner": "newer",
+    "save_error": false,
+    "protected_log": true,
+    "same": true
+   },
+   "ok": true
+  },
+  {
+   "scenario": "invalid schema: protected, a changed setting in this session writes nothing",
+   "expect": "read_only, kind invalid, banner, same hashes",
+   "observed": {
+    "version": "5",
+    "read_only": "true",
+    "kind": "invalid",
+    "recovery": "false",
+    "master": "0.25",
+    "fans": "1500",
+    "quality": "AUTO",
+    "campaign": "2",
+    "banner": "invalid",
+    "save_error": false,
+    "protected_log": true,
+    "same": true
+   },
+   "ok": true
+  }
+ ],
+ "permission": [
+  {
+   "scenario": "save directory not writable: the game keeps running, reports the failure, writes nothing",
+   "expect": "SAVE ERROR, no files, run completed",
+   "observed": {
+    "save_error": true,
+    "files": {}
+   },
+   "ok": true
+  },
+  {
+   "scenario": "upgrade without write permission: protected, the old file stays, the old progress is still shown",
+   "expect": "read_only, migration, same hash, fans 1500",
+   "observed": {
+    "version": "5",
+    "read_only": "true",
+    "kind": "migration",
+    "recovery": "false",
+    "master": "0.42",
+    "fans": "1500",
+    "quality": "AUTO",
+    "campaign": "nil",
+    "banner": "none",
+    "save_error": false,
+    "protected_log": true,
+    "same": true
+   },
+   "ok": true
+  }
+ ],
+ "killed": [
+  {
+   "scenario": "process killed while writing the upgrade backup: the next start recovers everything",
+   "expect": "a temp file was seen, restart: version 5, fans 1500, not protected",
+   "observed": {
+    "killed": [
+     "preferences.migration-backup.defoldtmp_50b31542_0"
+    ],
+    "leftovers": [],
+    "after": {
+     "version": "5",
+     "read_only": "false",
+     "kind": "nil",
+     "recovery": "false",
+     "master": "0.42",
+     "fans": "1500",
+     "quality": "AUTO",
+     "campaign": "nil",
+     "banner": "none",
+     "save_error": false,
+     "protected_log": false
+    }
+   },
+   "ok": true
+  },
+  {
+   "scenario": "process killed while writing the replacement of the profile: the next start recovers everything",
+   "expect": "a temp file was seen, restart: version 5, fans 1500, not protected",
+   "observed": {
+    "killed": [
+     "preferences.defoldtmp_22de86ff_1"
+    ],
+    "leftovers": [],
+    "after": {
+     "version": "5",
+     "read_only": "false",
+     "kind": "nil",
+     "recovery": "false",
+     "master": "0.42",
+     "fans": "1500",
+     "quality": "AUTO",
+     "campaign": "nil",
+     "banner": "none",
+     "save_error": false,
+     "protected_log": false
+    }
+   },
+   "ok": true
+  }
+ ],
+ "manual-restore": [
+  {
+   "scenario": "manual restore (copy preferences.backup over preferences): everything is back",
+   "expect": "not protected, master below 1",
+   "observed": {
+    "version": "5",
+    "read_only": "false",
+    "kind": "nil",
+    "recovery": "false",
+    "master": "0.8",
+    "fans": "0",
+    "quality": "AUTO",
+    "campaign": "nil",
+    "banner": "none",
+    "save_error": false,
+    "protected_log": false
+   },
+   "ok": true
+  }
+ ],
+ "release": [
+  {
+   "scenario": "build A (release candidate) writes the profile, build B (this source) reads it",
+   "expect": "files from A; B not protected, master below 1",
+   "observed": {
+    "files_a": {
+     "preferences": "5bb09b8db00c9309",
+     "preferences.backup": "5bb09b8db00c9309"
+    },
+    "b": {
+     "version": "5",
+     "read_only": "false",
+     "kind": "nil",
+     "recovery": "false",
+     "master": "0.8",
+     "fans": "0",
+     "quality": "AUTO",
+     "campaign": "nil",
+     "banner": "none",
+     "save_error": false,
+     "protected_log": false
+    }
+   },
+   "ok": true
+  },
+  {
+   "scenario": "rollback: build A starts on the profile build B left, reports no protection and touches nothing",
+   "expect": "same hashes, no SAVE PROTECTED in its log",
+   "observed": {
+    "same": true,
+    "protected": false
+   },
+   "ok": true
+  }
+ ]
+}

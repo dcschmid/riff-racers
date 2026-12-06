@@ -315,6 +315,15 @@ do
     check(h.karts[1].pit.state~="RACING" and h.karts[1].pit.state~="PIT_REQUESTED","a press in the lane is not a cancel")
     local picked=manager.readout(h,h.karts[1],1).pick
     check(picked~=before,"one press picks the next compound: "..tostring(before).." -> "..tostring(picked))
+    -- S5-34 (O-139): the readout carries the distance to the booked box (read only; the HUD says BRAKE TO STOP in the last 45 m)
+    do
+        local r=manager.readout(h,h.karts[1],1)
+        local bay=manager.anchors(h.track).bays[h.karts[1].pit.bay]
+        check(h.karts[1].pit.state=="PIT_APPROACH" and r.bay_distance and math.abs(r.bay_distance-math.sqrt((h.karts[1].x-bay.x)^2+(h.karts[1].z-bay.z)^2))<1e-6,"the readout names the distance to the box: "..tostring(r.bay_distance))
+        h.karts[1].pit.state="PIT_STOPPED"
+        check(manager.readout(h,h.karts[1],1).bay_distance==nil,"no distance once the kart stands in the box")
+        h.karts[1].pit.state="PIT_APPROACH"
+    end
     drive(h,1,37,96,15);drive(h,1,97,100.4,0.5)
     idle(h,1,8)
     check(h.karts[1].tyres.compound==picked,"the service fits the compound the human chose")

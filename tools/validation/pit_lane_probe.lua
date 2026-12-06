@@ -1,0 +1,417 @@
+-- Sprint 5 S5-15: the pit lane through the machine of game/core/pit/manager.lua, on the REAL lanes of the five tracks with twelve drivers (real runtime, analytic ground of the lap harness, no engine).
+-- Read-only: nothing in the game is changed; the probe only asks for stops the way the strategy does (the request flag ai.pit) and injects the faults a race can produce.
+--   python3 tools/validation/run_lua.py tools/validation/pit_lane_probe.lua layout
+--   python3 tools/validation/run_lua.py tools/validation/pit_lane_probe.lua stress <track> <race seed>        every driver wants a stop in the first lap (the pack reaches the lane together)
+--   python3 tools/validation/run_lua.py tools/validation/pit_lane_probe.lua disturb <track> <race seed>       lane lost in three states, button spam, an immediate second stop, a contact without a request
+-- Lines start with "PL". The invariants watched on every tick of every kart (a violation is counted and named, never repaired):
+--   V1 a visit starts with a request and the states only move forward (the lane is a ladder; leaving it is only ever "back to racing")
+--   V2 a bay has one holder; busy[bay] belongs to a racer that is in the lane and names that bay; nobody holds a bay while racing
+--   V3 a racer that is stopped or serviced stands at its own bay; the service is fitted once per visit (events tyres_fitted == visits that were served)
+--   V4 no state lasts for ever (the longest time in each state is reported against the data's limits)
+--   V5 the lane's pace is kept (speed against the lane's own cap) and a racer that races again is not left on the lane's route
+--   V6 progress never runs backwards through the lane, the race still counts every lap and the finish times add up
+math.atan2 = math.atan2 or function(y, x) return math.atan(y, x) end
+local catalog = require "game.content.catalog"
+local overlay = require "game.core.overlay"
+local harness = require "tests.lap_harness"
+local field = require "tests.weather_field"
+local events = require "game.core.audio.events"
+local manager = require "game.core.pit.manager"
+local pitlane = require "game.core.track.pitlane"
+local data = require "game.content.foundation.pitstop"
+local P = data.pitstop
+local args = ARGS or {}
+local function f(v, d) return string.format("%." .. (d or 1) .. "f", v) end
+local function out(text) print("PL " .. text); io.stdout:flush() end
+local RANK = {RACING = 0, PIT_REQUESTED = 1, PIT_ENTRY = 2, PIT_SPEED_LIMITED = 3, PIT_APPROACH = 4, PIT_WAITING = 4, PIT_STOPPED = 5, PIT_SERVICING = 6, PIT_RELEASE = 7, PIT_EXIT = 8, PIT_MERGE = 9}
+local LIMITED = {PIT_ENTRY = true, PIT_SPEED_LIMITED = true, PIT_EXIT = true, PIT_MERGE = true}
+local function build(track_id)
+    local entry = catalog.track(track_id)
+    return entry, overlay.apply(catalog.world(entry.world_id).config, entry.overlay)
+end
+
+-- PL-01: the lane of every track as the machine sees it.
+local function layout()
+    local runtime = require "game.main.runtime"
+    for _, t in ipairs(catalog.tracks) do
+        local entry, world = build(t.id)
+        local session = runtime.new(world, entry.runtime, harness.environment(entry.runtime), {difficulty = "warm_up", seed = 731})
+        local track = session.track
+        local a = track.pitlane and manager.anchors(track)
+        if not a then out(string.format("PL-01 %s: no pit lane", t.id))
+        else
+            local bays = {}
+            for i, b in ipairs(a.bays) do bays[#bays + 1] = string.format("%d@%.0f", i, b.s) end
+            local caps = {}
+            for _, s in ipairs({0, a.speed_start - 1, a.speed_start + 1, (a.speed_start + a.speed_end) / 2, a.speed_end, a.merge, a.exit}) do caps[#caps + 1] = f(manager.cap(track, math.min(s, a.length)), 1) end
+            out(string.format("PL-01 %s: lane %.0f m, entry %.0f, speed zone %.0f..%.0f, merge %.0f, exit %.0f; %d bays [%s]; cap m/s at entry / zone start-1 / +1 / middle / zone end / merge / exit: %s; gates the lane crosses are in the track tests",
+                t.id, a.length, a.entry, a.speed_start, a.speed_end, a.merge, a.exit, #a.bays, table.concat(bays, " "), table.concat(caps, " ")))
+        end
+    end
+end
+
+-- The watcher: all invariants on every tick (see the header), plus the numbers the report wants.
+local function watcher(s)
+    local W = {viol = {}, trans = {}, maxdur = {}, visits = {}, fitted = 0, fitted_by = {}, prev = {}, enter = {}, since = {}, route_left = {}, back_at = {}, bay_dist = {}, entry_speed = {}, slow_at = {},
+        ratio_max = 0, ratio_where = "", prog = {}, back = {lane = 0, lane_max = 0, after = 0, after_max = 0, racing = 0, racing_max = 0}, pos_prev = {}, pos_changes = {lane = 0, after = 0, racing = 0}, ticks = {lane = 0, after = 0, racing = 0}, profile = {}, route_gone = {}, merges = {}, done_visits = 0, start_t = {}, after = {}}
+    events.on(s.bus, "tyres_fitted", function(d) W.fitted = W.fitted + 1; W.fitted_by[d.driver_id] = (W.fitted_by[d.driver_id] or 0) + 1 end)
+    function W.bad(name, detail)
+        W.viol[name] = (W.viol[name] or 0) + 1
+        W.first = W.first or {}
+        if not W.first[name] then W.first[name] = detail end
+    end
+    function W.tick(s)
+        local t, owner = s.clock.time, s.pit
+        local holder = {}
+        local still = {}
+        for i, k in ipairs(s.karts) do
+            local p = k.pit
+            local st = p and p.state or "RACING"
+            local prev = W.prev[i] or "RACING"
+            local d = s.race.drivers[i]
+            if st ~= prev then
+                local key = prev .. ">" .. st
+                W.trans[key] = (W.trans[key] or 0) + 1
+                local dur = t - (W.enter[i] or t)
+                W.maxdur[prev] = math.max(W.maxdur[prev] or 0, dur)
+                if prev == "RACING" and st ~= "PIT_REQUESTED" then W.bad("V1 visit does not start with a request", string.format("driver %d %s>%s", i, prev, st)) end
+                if prev ~= "RACING" and st ~= "RACING" and RANK[st] < RANK[prev] then W.bad("V1 state went backwards", string.format("driver %d %s>%s", i, prev, st)) end
+                if prev == "RACING" then W.start_t[i] = t; W.visits[i] = (W.visits[i] or 0) + 1 end
+                if st == "RACING" then
+                    local total = t - (W.start_t[i] or t)
+                    W.maxdur.VISIT = math.max(W.maxdur.VISIT or 0, total)
+                    W.done_visits = W.done_visits + 1
+                    if prev == "PIT_MERGE" then W.back_at[i] = {t = t, lap = d.laps}; W.merges[i] = (W.merges[i] or 0) + 1 end
+                end
+                if st == "PIT_ENTRY" then W.entry_speed[i] = k.speed; W.entry_t = W.entry_t or {}; W.entry_t[i] = t end
+                W.enter[i] = t
+                W.prev[i] = st
+            end
+            if st ~= "RACING" then
+                if p.bay > 0 and RANK[st] <= RANK.PIT_SERVICING then holder[p.bay] = holder[p.bay] or {}; table.insert(holder[p.bay], i) end
+                if (st == "PIT_STOPPED" or st == "PIT_SERVICING") and p.bay > 0 and not (W.faulted and W.faulted[i]) then
+                    local bay = owner.anchors.bays[p.bay]
+                    local dist = math.sqrt((k.x - bay.x) ^ 2 + (k.z - bay.z) ^ 2)
+                    W.bay_dist[i] = math.max(W.bay_dist[i] or 0, dist)
+                    if dist > P.stop_radius + 1 then W.bad("V3 stopped away from its bay", string.format("driver %d bay %d %.1f m", i, p.bay, dist)) end
+                end
+                if LIMITED[st] and t - (W.enter[i] or t) > 2.5 and p.s then
+                    local cap = manager.cap(s.track, p.s)
+                    local ratio = k.speed / math.max(1, cap)
+                    if ratio > W.ratio_max then W.ratio_max = ratio; W.ratio_where = string.format("driver %d %s s=%.0f speed %.1f cap %.1f", i, st, p.s, k.speed, cap) end
+                end
+                if st == "PIT_SPEED_LIMITED" and W.entry_t and W.entry_t[i] and not W.slow_at[i] then
+                    local cap = manager.cap(s.track, p.s)
+                    if k.speed <= cap * 1.1 then W.slow_at[i] = t - W.entry_t[i] end
+                end
+            end
+            if st == "RACING" and s.ai[i] and s.ai[i].route and s.ai[i].route.kind == "pit" and W.back_at[i] then
+                W.route_left[i] = (W.route_left[i] or 0) + 1
+            end
+            -- progress and position through the lane: a step backwards, and a change of place, in the lane / in the 20 s after it / racing
+            local b0 = W.back_at[i]
+            local class = st ~= "RACING" and "lane" or (b0 and t - b0.t < 20 and "after" or "racing")
+            if st == "PIT_REQUESTED" then class = "racing" end
+            W.ticks[class] = W.ticks[class] + 1
+            local last = W.prog[i]
+            if last and d.progress then
+                local step = d.progress - last
+                if step < -1e-6 then
+                    local c = W.back[class]; W.back[class] = c + 1
+                    W.back[class .. "_max"] = math.max(W.back[class .. "_max"], -step)
+                end
+            end
+            W.prog[i] = d.progress
+            if W.pos_prev[i] and d.position ~= W.pos_prev[i] and not d.finished then W.pos_changes[class] = W.pos_changes[class] + 1 end
+            W.pos_prev[i] = d.position
+            -- the first seconds after the merge: speed of the racer against the racing field, and the lane's route on the AI
+            if b0 and not b0.done then
+                local dt_ = t - b0.t
+                for _, mark in ipairs({0, 2, 4, 8, 12}) do
+                    if dt_ >= mark and not b0["m" .. mark] then
+                        b0["m" .. mark] = true
+                        local sum, n = 0, 0
+                        for j, o in ipairs(s.karts) do if j ~= i and (not o.pit or o.pit.state == "RACING") and not s.race.drivers[j].finished then sum = sum + o.speed; n = n + 1 end end
+                        W.profile[mark] = W.profile[mark] or {}
+                        table.insert(W.profile[mark], {ratio = n > 0 and k.speed / (sum / n) or 1, route = s.ai[i] and s.ai[i].route and s.ai[i].route.kind or "-"})
+                    end
+                end
+                if st == "RACING" and s.ai[i] and not (s.ai[i].route and s.ai[i].route.kind == "pit") and not W.route_gone[i] then W.route_gone[i] = dt_ end
+                if dt_ > 20 then b0.done = true end
+            end
+            -- the speed a racer has some seconds after it raced again (against the field's racing karts)
+            local b = W.back_at[i]
+            if b and not b.sampled and t - b.t >= 8 and st == "RACING" then
+                b.sampled = true
+                local sum, n = 0, 0
+                for j, o in ipairs(s.karts) do if j ~= i and (not o.pit or o.pit.state == "RACING") and not s.race.drivers[j].finished then sum = sum + o.speed; n = n + 1 end end
+                W.after[#W.after + 1] = {id = i, speed = k.speed, field = n > 0 and sum / n or 0, halt = k.pit_halt and true or false}
+            end
+        end
+        for bay, ids in pairs(holder) do
+            if #ids > 1 then W.bad("V2 one bay, two holders", string.format("bay %d: %s", bay, table.concat(ids, ","))) end
+        end
+        for bay, id in pairs(owner.busy) do
+            local q = s.karts[id] and s.karts[id].pit
+            if not q or q.state == "RACING" or q.bay ~= bay then W.bad("V2 bay held by a racer that is not in the lane or names another bay", string.format("bay %d holder %s state %s bay %s", bay, tostring(id), q and q.state or "?", q and tostring(q.bay) or "?")) end
+        end
+    end
+    return W
+end
+
+local function races_summary(r, laps)
+    local s = r.session
+    local laps_ok, err, order_ok, prev = true, 0, true, -1
+    local by = {}
+    for _, d in ipairs(s.race.drivers) do
+        by[d.position] = d
+        local sum = 0; for _, t in ipairs(d.lap_times) do sum = sum + t end
+        err = math.max(err, d.finish_time and math.abs(sum - d.finish_time) or 0)
+        if d.laps ~= laps or not d.finished then laps_ok = false end
+    end
+    for p = 1, #s.karts do local d = by[p]; if not d or (d.finish_time or math.huge) < prev then order_ok = false end; prev = d and d.finish_time or prev end
+    return laps_ok, err, order_ok
+end
+
+local function report(tag, label, r, W, laps)
+    local s = r.session
+    local laps_ok, err, order_ok = races_summary(r, laps)
+    local served, aborted, unmerged, lost, open = 0, 0, 0, 0, 0
+    for _, e in ipairs(s.pit_log) do
+        if e.lane_lost_at then lost = lost + 1 end
+        if e.aborted then aborted = aborted + 1 else served = served + 1; if not e.merged_at then unmerged = unmerged + 1; if not e.lane_lost_at then open = open + 1 end end end
+    end
+    for _, e in ipairs(s.pit_log) do
+        if not e.aborted and not e.merged_at and not e.lane_lost_at then
+            local k = s.karts[e.id]
+            out(string.format("%s %s: record left open: driver %d, lap %d, opened at %.1f s; at the end of the run the racer is in %s, finished=%s (finish %s s), service %s", tag, label, e.id, e.lap, e.time, k.pit and k.pit.state or "RACING",
+                tostring(s.race.drivers[e.id].finished), tostring(s.race.drivers[e.id].finish_time), e.compound_to and "done" or "not done"))
+        end
+    end
+    local trans = {}
+    for k, v in pairs(W.trans) do trans[#trans + 1] = k .. ":" .. v end
+    table.sort(trans)
+    local dur = {}
+    for _, k in ipairs({"PIT_REQUESTED", "PIT_ENTRY", "PIT_SPEED_LIMITED", "PIT_APPROACH", "PIT_WAITING", "PIT_STOPPED", "PIT_SERVICING", "PIT_RELEASE", "PIT_EXIT", "PIT_MERGE", "VISIT"}) do
+        if W.maxdur[k] then dur[#dur + 1] = k:gsub("PIT_", "") .. "=" .. f(W.maxdur[k]) end
+    end
+    local viol = {}
+    for k, v in pairs(W.viol) do viol[#viol + 1] = string.format("%s x%d (%s)", k, v, W.first[k]) end
+    table.sort(viol)
+    local visits = 0; for _, v in pairs(W.visits) do visits = visits + v end
+    local fitted_by_ok = true
+    for id, n in pairs(W.fitted_by) do
+        local mine = 0
+        for _, e in ipairs(s.pit_log) do if e.id == id and not e.aborted and e.compound_to then mine = mine + 1 end end
+        if mine ~= n then fitted_by_ok = false end
+    end
+    local slow = {}; for _, v in pairs(W.slow_at) do slow[#slow + 1] = v end; table.sort(slow)
+    local entry_speeds = {}; for _, v in pairs(W.entry_speed) do entry_speeds[#entry_speeds + 1] = v end; table.sort(entry_speeds)
+    local after_ratio, halt = {}, 0
+    for _, a in ipairs(W.after) do after_ratio[#after_ratio + 1] = a.field > 0 and a.speed / a.field or 1; if a.halt then halt = halt + 1 end end
+    table.sort(after_ratio)
+    local left, left_max = 0, 0
+    for _, v in pairs(W.route_left) do left = left + v; left_max = math.max(left_max, v) end
+    local bd = 0; for _, v in pairs(W.bay_dist) do bd = math.max(bd, v) end
+    out(string.format("%s %s: finished=%s phase=%s elapsed=%s; visits %d (served %d, unserved %d, served but never merged %d; closed by a lane loss %d, records left open %d); bays used by %d racers; fitted events %d, one per served visit %s; laps counted ok %s, finish times add up (max error %.6f s) %s, order follows finish time %s",
+        tag, label, tostring(r.finished), s.race.phase, f(r.elapsed), visits, served, aborted, unmerged, lost, open, (function() local n = 0; for _ in pairs(W.bay_dist) do n = n + 1 end; return n end)(), W.fitted, tostring(fitted_by_ok),
+        tostring(laps_ok), err, tostring(err < 1e-6), tostring(order_ok)))
+    out(string.format("%s %s: transitions {%s}", tag, label, table.concat(trans, " ")))
+    out(string.format("%s %s: longest time in a state (s) %s; limits in the data: hold_time %.0f, queue_wait_max %.0f, approach_timeout %.0f, release_check+release_hold_max %.1f",
+        tag, label, table.concat(dur, " "), P.hold_time, P.queue_wait_max, P.approach_timeout, P.release_check + P.release_hold_max))
+    out(string.format("%s %s: lane pace: highest speed / cap after 2.5 s in a limited state %.2f (%s); entry speed m/s min/median/max %s/%s/%s; seconds from entry to the lane's pace (speed within 10 %% of the cap) min/median/max %s/%s/%s; farthest from its bay while stopped %.2f m",
+        tag, label, W.ratio_max, W.ratio_where, #entry_speeds > 0 and f(entry_speeds[1]) or "-", #entry_speeds > 0 and f(entry_speeds[math.ceil(#entry_speeds / 2)]) or "-", #entry_speeds > 0 and f(entry_speeds[#entry_speeds]) or "-",
+        #slow > 0 and f(slow[1]) or "-", #slow > 0 and f(slow[math.ceil(#slow / 2)]) or "-", #slow > 0 and f(slow[#slow]) or "-", bd))
+    out(string.format("%s %s: after the merge: %d racers sampled 8 s later, speed against the racing field min/median %s/%s, controls held %d; ticks still on the lane's route after racing again: total %d, longest of one racer %d",
+        tag, label, #W.after, #after_ratio > 0 and f(after_ratio[1], 2) or "-", #after_ratio > 0 and f(after_ratio[math.ceil(#after_ratio / 2)], 2) or "-", halt, left, left_max))
+    local prof = {}
+    for _, mark in ipairs({0, 2, 4, 8, 12}) do
+        local list = W.profile[mark] or {}
+        local ratios, route = {}, 0
+        for _, e in ipairs(list) do ratios[#ratios + 1] = e.ratio; if e.route == "pit" then route = route + 1 end end
+        table.sort(ratios)
+        prof[#prof + 1] = string.format("+%ds: n=%d speed/field min %s median %s, on the lane's route %d", mark, #ratios, #ratios > 0 and f(ratios[1], 2) or "-", #ratios > 0 and f(ratios[math.ceil(#ratios / 2)], 2) or "-", route)
+    end
+    local gone = {}; for _, v in pairs(W.route_gone) do gone[#gone + 1] = v end; table.sort(gone)
+    out(string.format("%s %s: speed of a racer after its merge against the racing field: %s; seconds until the AI no longer follows the lane's route (after the merge) min/median/max %s/%s/%s",
+        tag, label, table.concat(prof, "; "), #gone > 0 and f(gone[1]) or "-", #gone > 0 and f(gone[math.ceil(#gone / 2)]) or "-", #gone > 0 and f(gone[#gone]) or "-"))
+    out(string.format("%s %s: progress steps backwards (count, largest in gates) in the lane %d (%.3f), in the 20 s after the merge %d (%.3f), racing %d (%.3f); ticks in each class %d / %d / %d; changes of place per 1000 ticks: lane %.1f, after %.1f, racing %.1f",
+        tag, label, W.back.lane, W.back.lane_max, W.back.after, W.back.after_max, W.back.racing, W.back.racing_max, W.ticks.lane, W.ticks.after, W.ticks.racing,
+        1000 * W.pos_changes.lane / math.max(1, W.ticks.lane), 1000 * W.pos_changes.after / math.max(1, W.ticks.after), 1000 * W.pos_changes.racing / math.max(1, W.ticks.racing)))
+    out(string.format("%s %s: INVARIANT VIOLATIONS: %s", tag, label, #viol == 0 and "none" or table.concat(viol, " | ")))
+end
+
+-- PL-02..05: every driver wants a stop in the first lap, so the pack reaches the lane together.
+local function stress(track_id, seed, calm)
+    local entry, world = build(track_id)
+    local laps = 3
+    local W
+    local wants, tries, done = {}, {}, {}
+    local t0 = os.clock()
+    local r = field.run{world = world, track = entry.runtime, difficulty = "warm_up", seed = seed, max_seconds = laps * 300, telemetry = false, weather = {seed = 11, scenario = "stable_clear"},
+        on_tick = function(s, tick)
+            if tick == 1 then W = watcher(s) end
+            W.tick(s)
+            for i, k in ipairs(s.karts) do
+                local st = k.pit and k.pit.state or "RACING"
+                if not done[i] and s.ai[i] then
+                    if (W.merges[i] or 0) >= 1 then done[i] = true end
+                    if not calm and not done[i] and st == "RACING" and not s.race.drivers[i].finished and s.race.drivers[i].laps < 2 then s.ai[i].pit = true; s.ai[i].pit_reason = "STRESS" end
+                end
+            end
+        end}
+    report(calm and "PL-02c" or "PL-02", string.format("%s seed %d, %s (%d bays)", track_id, seed, calm and "nobody asks (reference)" or "twelve drivers all ask in lap 1", #manager.anchors(entry.runtime).bays), r, W, laps)
+    out(string.format("PL-02 %s cpu %s s", track_id, f(os.clock() - t0, 0)))
+end
+
+-- PL-03..05: faults. Driver numbers are grid slots of the same twelve; each fault has its own driver so the watcher sees them side by side.
+local function disturb(track_id, seed)
+    local entry, world = build(track_id)
+    local laps = 3
+    local W
+    local script = {loss_approach = 2, loss_service = 3, loss_exit = 4, spam = 5, again = 6, contact = 7}
+    local state = {}
+    local report_lines = {}
+    local function say(text) report_lines[#report_lines + 1] = text end
+    local track = entry.runtime
+    local count = #track.points
+    local far = track.points[(track.pitlane.entry_node + math.floor(count / 2) - 1) % count + 1]
+    local lane_mid
+    local r = field.run{world = world, track = track, difficulty = "warm_up", seed = seed, max_seconds = 420, telemetry = false, weather = {seed = 11, scenario = "stable_clear"},
+        on_tick = function(s, tick)
+            if tick == 1 then W = watcher(s) end
+            W.tick(s)
+            local t = s.clock.time
+            for _, name in ipairs({"loss_approach", "loss_service", "loss_exit"}) do
+                local id = script[name]
+                local k = s.karts[id]
+                local st = k.pit and k.pit.state or "RACING"
+                local S = state[name] or {}
+                state[name] = S
+                if not S.hit and not S.cut and t > 5 and s.race.drivers[id].laps < 2 and st == "RACING" and not S.asked then S.asked = true end
+                if S.asked and st == "RACING" and not S.hit and not S.cut then s.ai[id].pit = true; s.ai[id].pit_reason = "FAULT" end
+                local at = ({loss_approach = "PIT_APPROACH", loss_service = "PIT_SERVICING", loss_exit = "PIT_EXIT"})[name]
+                if st == at and not S.hit then
+                    S.hit = {t = t, bay = k.pit.bay, fitted = k.pit.fitted and true or false, log = #s.pit_log}
+                    W.faulted = W.faulted or {}; W.faulted[id] = true
+                    k.x, k.z, k.y = far.x, far.z, far.y or .28           -- the lane loses the racer (a recovery onto the racing line)
+                    k.vx, k.vz, k.speed = 0, 0, 0
+                    S.holder_before = s.pit.busy[S.hit.bay]
+                end
+                if S.hit and not S.back and st == "RACING" then
+                    S.back = t - S.hit.t
+                    local entry_log = s.pit_log[#s.pit_log]
+                    for _, e in ipairs(s.pit_log) do if e.id == id then entry_log = e end end
+                    S.log = entry_log
+                    S.busy_after = s.pit.busy[S.hit.bay]
+                    S.cut = true
+                end
+            end
+            -- button spam far from the lane: odd and even presses
+            local spam = s.karts[script.spam]
+            spam.pit = spam.pit or manager.new()
+            if not state.spam and t > 8 then
+                state.spam = {n = 0}
+                for _ = 1, 201 do manager.request(s, script.spam, spam); state.spam.n = state.spam.n + 1 end
+                state.spam.after = spam.pit and spam.pit.state or "RACING"
+            elseif state.spam and not state.spam.timeout and spam.pit and spam.pit.state == "PIT_REQUESTED" then
+                state.spam.seen = (state.spam.seen or t)
+            elseif state.spam and state.spam.seen and not state.spam.timeout and spam.pit.state == "RACING" then
+                state.spam.timeout = t - state.spam.seen
+            end
+            -- an immediate second stop: the moment the racer races again after its first stop it asks again
+            local ag = s.karts[script.again]
+            ag.pit = ag.pit or manager.new()
+            local merges = W.merges[script.again] or 0
+            local A = state.again or {}
+            state.again = A
+            if ag.pit.state == "RACING" and not s.race.drivers[script.again].finished and t > 5 and s.race.drivers[script.again].laps < 3 then
+                if merges == 0 and s.race.drivers[script.again].laps < 2 then s.ai[script.again].pit = true; s.ai[script.again].pit_reason = "AGAIN"
+                elseif merges == 1 then A.second = A.second or t; s.ai[script.again].pit = true; s.ai[script.again].pit_reason = "AGAIN2" end
+            end
+            A.merges = merges
+            -- a contact without a request: the racer is put on the lane's middle, driving along it at speed
+            local C = state.contact or {}
+            state.contact = C
+            local ck = s.karts[script.contact]
+            if not C.done and t > 12 and ck.grounded then
+                C.done = true
+                local sg = s.track.pitlane.segments[math.max(1, math.floor(#s.track.pitlane.segments / 2))]
+                ck.x, ck.z = sg.x + sg.dx * sg.length * .5, sg.z + sg.dz * sg.length * .5
+                ck.yaw = sg.yaw
+                ck.vx, ck.vz, ck.speed = math.sin(sg.yaw) * 20, math.cos(sg.yaw) * 20, 20
+                C.t = t; C.log0 = #s.pit_log
+            end
+            if C.done and not C.end_t and t - C.t > 25 then
+                C.end_t = t
+                C.state = ck.pit and ck.pit.state or "RACING"
+                C.visits = (W.visits[script.contact] or 0)
+                C.log1 = #s.pit_log
+                C.pace = ck.pit_pace
+            elseif C.done and not C.end_t then
+                local stt = ck.pit and ck.pit.state or "RACING"
+                if stt ~= "RACING" then C.ever = stt end
+            end
+        end}
+    report("PL-03", string.format("%s seed %d, faults injected (3 laps, run stopped at 420 s)", track_id, seed), r, W, laps)
+    for _, name in ipairs({"loss_approach", "loss_service", "loss_exit"}) do
+        local S = state[name] or {}
+        local e = S.log
+        out(string.format("PL-04 %s: the lane loses driver %d in %s at %s s (bay %s held by %s, service already fitted %s): races again after %s s (hold_time %.0f), the bay is %s, its log entry is %s",
+            track_id, script[name], ({loss_approach = "PIT_APPROACH", loss_service = "PIT_SERVICING", loss_exit = "PIT_EXIT"})[name], S.hit and f(S.hit.t) or "-", S.hit and tostring(S.hit.bay) or "-", tostring(S.holder_before), S.hit and tostring(S.hit.fitted) or "-",
+            S.back and f(S.back) or "NEVER", P.hold_time, S.back and (S.busy_after == nil and "free" or "STILL HELD by " .. tostring(S.busy_after)) or "?",
+            e and string.format("aborted=%s fitted=%s merged=%s lane_lost_at=%s", tostring(e.aborted), tostring(e.compound_to ~= nil), tostring(e.merged_at ~= nil), tostring(e.lane_lost_at ~= nil)) or "none"))
+    end
+    local sp = state.spam or {}
+    out(string.format("PL-04 %s: driver %d presses the pit button %d times far from the lane: state afterwards %s; a request without the lane ends after %s s (hold_time %.0f); stops started %d",
+        track_id, script.spam, sp.n or 0, tostring(sp.after), sp.timeout and f(sp.timeout) or "-", P.hold_time, W.visits[script.spam] or 0))
+    local A = state.again or {}
+    out(string.format("PL-04 %s: driver %d asks again the moment it races after a stop: stops finished %d, visits %d, fitted events %d, bay table empty at the end %s",
+        track_id, script.again, A.merges or 0, W.visits[script.again] or 0, W.fitted_by[script.again] or 0, tostring(next(r.session.pit.busy) == nil)))
+    local C = state.contact or {}
+    out(string.format("PL-04 %s: driver %d put on the lane's middle at 20 m/s without a request: state after 25 s %s (ever left RACING: %s), stops started %d, lane pace written %s",
+        track_id, script.contact, tostring(C.state), tostring(C.ever), C.visits or -1, tostring(C.pace)))
+end
+
+-- PL-05: a racer that reaches the lane at racing speed (a human does): put at the mouth heading along the lane at `speed`, request; the speed against the lane's own cap along the first 120 m.
+local function entry_speed(track_id, seed, speed)
+    local entry, world = build(track_id)
+    local rows, started = {}, nil
+    local marks = {0, 10, 20, 30, 37, 50, 70, 90, 120}
+    local got = {}
+    local r = field.run{world = world, track = entry.runtime, difficulty = "warm_up", seed = seed, max_seconds = 40, telemetry = false, weather = {seed = 11, scenario = "stable_clear"},
+        on_tick = function(s, tick)
+            local k = s.karts[8]
+            local t = s.clock.time
+            if not started and t > 8 then
+                started = t
+                local pit = s.track.pitlane
+                local sg = pit.segments[1]
+                k.x, k.z, k.y = sg.x + sg.dx * 1, sg.z + sg.dz * 1, pit.points[1].y or .28
+                k.yaw = sg.yaw
+                k.vx, k.vz, k.speed = math.sin(sg.yaw) * speed, math.cos(sg.yaw) * speed, speed
+                k.pit = k.pit or manager.new()
+                manager.request(s, 8, k)
+                rows.t0 = t
+                return
+            end
+            if started and k.pit and k.pit.state ~= "RACING" and k.pit.state ~= "PIT_REQUESTED" then
+                local sp = k.pit.s or 0
+                for _, m in ipairs(marks) do
+                    if sp >= m and not got[m] then got[m] = {speed = k.speed, cap = manager.cap(s.track, sp), t = t - started, state = k.pit.state} end
+                end
+            end
+        end}
+    local parts = {}
+    for _, m in ipairs(marks) do
+        local g = got[m]
+        parts[#parts + 1] = g and string.format("s=%d: %.1f m/s (cap %.1f, ratio %.2f, %s s, %s)", m, g.speed, g.cap, g.speed / g.cap, f(g.t), g.state:gsub("PIT_", "")) or string.format("s=%d: -", m)
+    end
+    out(string.format("PL-05 %s: a racer put at the lane's mouth at %.0f m/s with a request (human-like entry): %s", track_id, speed, table.concat(parts, " | ")))
+end
+
+if args[1] == "layout" then layout()
+elseif args[1] == "stress" then stress(args[2], tonumber(args[3]) or 731, args[4] == "calm")
+elseif args[1] == "entry" then entry_speed(args[2], tonumber(args[3]) or 731, tonumber(args[4]) or 33)
+elseif args[1] == "disturb" then disturb(args[2], tonumber(args[3]) or 731)
+else out("usage: layout | stress <track> <seed> | disturb <track> <seed>") end

@@ -8,6 +8,7 @@ local tuning=require "game.core.kart.tuning"
 local speed=require "game.core.ai.speed"
 local route_cost=require "game.core.ai.route_cost"
 local query=require "game.core.track.query"
+local tyres=require "game.core.pit.tyres"
 local M={}
 local function jump_speed(route,track)
     local required=0
@@ -138,6 +139,14 @@ function M.prepare(track)
         r.ai_obstacles=route_obstacles(track,r)
     end
 end
+-- The race expects the entry gate next while a driver is on the road between the gate before it and the route's mouth. When that earlier gate lies AT the mouth (the Maintenance Tunnel:
+-- gate 16 on node 195, entry gate 17 eight metres inside) the road leaves the AI six metres before the mouth, so it must be ready one gate earlier. Every other route keeps the plain rule.
+-- Sprint 5 S5-24, open issue O-78: a human crosses the gate at the mouth first and the route gate next, the AI now commits the same way.
+local function entry_ready(driver,r,track)
+    if not driver or driver.next_gate==r.entry_gate then return true end
+    local mouth=track.checkpoints[r.entry_gate-1]
+    return driver.next_gate==r.entry_gate-1 and mouth~=nil and math.abs(mouth.node-r.node)<=1
+end
 function M.think(ai,kart,track,node,p,lap,driver,time)
     ai.jump_approach=nil
     ai.ramp_speed=nil
@@ -178,7 +187,13 @@ function M.think(ai,kart,track,node,p,lap,driver,time)
                 end
                 if ai.plan[key] and distance<C.jump_boost_reserve_distance and distance>C.route_plan_distance and info.jump_speed>tuning.maximum_speed and not kart.boost_ready and kart.boost_time<distance/math.max(kart.speed,1) then ai.plan[key]=false end
                 if ai.plan[key] and info.jump_speed>tuning.maximum_speed then ai.boost_reserve=true end
-                if distance<C.route_plan_distance and (not driver or driver.next_gate==r.entry_gate) then
+                -- Sprint 5 S5-26, open issue O-108: the speed a route needs is asked of what the driver's own tyre set can still hold, not of the speed of
+                -- the boost it happens to be riding. A set worn below that line (the Hellfire Leap at about 0.22) never reaches the launch, so the
+                -- driver keeps to the road for this lap: no new rule, the same pace formula (tyres.pace) every driver and the player already run on.
+                if ai.plan[key] and info.min_speed>0 and kart.tyres and tuning.maximum_speed*(tyres.pace(kart.tyres,ai.weather))<info.min_speed-C.jump_landing_speed_margin then
+                    ai.plan[key]=false;ai.reason="tyres cannot carry the route"
+                end
+                if distance<C.route_plan_distance and entry_ready(driver,r,track) then
                     local entry=r.points[1];local yaw=track.points[r.node].yaw
                     local lane=(entry.x-track.points[r.node].x)*math.cos(yaw)-(entry.z-track.points[r.node].z)*math.sin(yaw)
                     local safe=traffic.clear(ai,lane,math.min(C.route_entry_ahead,distance+5),C.route_entry_behind,ai.clearance or C.kart_clearance)

@@ -1,0 +1,30 @@
+TE CENSUS encore iron_chorus seed=751 w=11 - ROUTE amp_cut enter=81 complete=81 failed=0 [] drivers=12 passages=108 take_rate=75% split_road=8.94 (n=27) split_complete=7.32 (n=81) split_failed=- (n=0) route_gain_s=1.62
+TE CENSUS encore iron_chorus seed=751 w=11 - ROUTE backstage_cut enter=78 complete=78 failed=0 [] drivers=12 passages=108 take_rate=72% split_road=8.70 (n=30) split_complete=6.58 (n=78) split_failed=- (n=0) route_gain_s=2.13
+TE CENSUS encore iron_chorus seed=751 w=11 - RAMP:SPEAKER_NORMAL landing:clean=87 takeoff=87 drivers=12
+TE CENSUS encore iron_chorus seed=751 w=11 - RAMP:SPEAKER_RISK landing:perfect=17 takeoff=21 drivers=11
+TE CENSUS encore iron_chorus seed=751 w=11 - RACE drivers=12 finished=true elapsed=691.3 laps=9 walls=11 recoveries=0 launch_faults=0
+TE CENSUS headliner iron_chorus seed=751 w=11 - ROUTE amp_cut enter=59 complete=59 failed=0 [] drivers=12 passages=84 take_rate=70% split_road=8.91 (n=25) split_complete=7.30 (n=59) split_failed=- (n=0) route_gain_s=1.61
+TE CENSUS headliner iron_chorus seed=751 w=11 - ROUTE backstage_cut enter=54 complete=54 failed=0 [] drivers=12 passages=84 take_rate=64% split_road=8.62 (n=30) split_complete=6.60 (n=54) split_failed=- (n=0) route_gain_s=2.02
+TE CENSUS headliner iron_chorus seed=751 w=11 - RAMP:SPEAKER_NORMAL landing:clean=74 takeoff=74 drivers=12
+TE CENSUS headliner iron_chorus seed=751 w=11 - RAMP:SPEAKER_RISK landing:perfect=8 takeoff=10 drivers=10
+TE CENSUS headliner iron_chorus seed=751 w=11 - RACE drivers=12 finished=true elapsed=536.2 laps=7 walls=2 recoveries=0 launch_faults=0
+TE CENSUS headliner iron_chorus seed=751 w=21 rain_front ROUTE amp_cut enter=56 complete=56 failed=0 [] drivers=12 passages=84 take_rate=67% split_road=9.31 (n=28) split_complete=7.55 (n=56) split_failed=- (n=0) route_gain_s=1.76
+TE CENSUS headliner iron_chorus seed=751 w=21 rain_front ROUTE backstage_cut enter=59 complete=57 failed=2 [failed:wall=2] drivers=12 passages=84 take_rate=70% split_road=8.84 (n=25) split_complete=6.96 (n=57) split_failed=8.04 (n=2) route_gain_s=1.88
+TE CENSUS headliner iron_chorus seed=751 w=21 rain_front RAMP:SPEAKER_NORMAL landing:clean=73 takeoff=73 drivers=12
+TE CENSUS headliner iron_chorus seed=751 w=21 rain_front RAMP:SPEAKER_RISK landing:perfect=8 takeoff=11 drivers=11
+TE CENSUS headliner iron_chorus seed=751 w=21 rain_front RACE drivers=12 finished=true elapsed=559.8 laps=7 walls=37 recoveries=0 launch_faults=0
+TE CENSUS headliner iron_chorus seed=761 w=11 - ROUTE amp_cut enter=61 complete=61 failed=0 [] drivers=12 passages=84 take_rate=73% split_road=8.77 (n=23) split_complete=7.29 (n=61) split_failed=- (n=0) route_gain_s=1.48
+TE CENSUS headliner iron_chorus seed=761 w=11 - ROUTE backstage_cut enter=61 complete=61 failed=0 [] drivers=12 passages=84 take_rate=73% split_road=8.73 (n=23) split_complete=6.59 (n=61) split_failed=- (n=0) route_gain_s=2.14
+TE CENSUS headliner iron_chorus seed=761 w=11 - RAMP:SPEAKER_NORMAL landing:clean=66 takeoff=66 drivers=12
+TE CENSUS headliner iron_chorus seed=761 w=11 - RAMP:SPEAKER_RISK landing:perfect=11 takeoff=17 drivers=9
+TE CENSUS headliner iron_chorus seed=761 w=11 - RACE drivers=12 finished=true elapsed=534.2 laps=7 walls=4 recoveries=0 launch_faults=0
+TE CENSUS headliner iron_chorus seed=761 w=21 rain_front ROUTE amp_cut enter=65 complete=65 failed=0 [] drivers=12 passages=84 take_rate=77% split_road=9.33 (n=19) split_complete=7.45 (n=65) split_failed=- (n=0) route_gain_s=1.87
+TE CENSUS headliner iron_chorus seed=761 w=21 rain_front ROUTE backstage_cut enter=65 complete=60 failed=5 [failed:wall=5] drivers=12 passages=84 take_rate=77% split_road=9.07 (n=19) split_complete=6.89 (n=60) split_failed=7.93 (n=5) route_gain_s=2.18
+TE CENSUS headliner iron_chorus seed=761 w=21 rain_front RAMP:SPEAKER_NORMAL landing:clean=67 takeoff=67 drivers=12
+TE CENSUS headliner iron_chorus seed=761 w=21 rain_front RAMP:SPEAKER_RISK landing:perfect=11 takeoff=16 drivers=9
+TE CENSUS headliner iron_chorus seed=761 w=21 rain_front RACE drivers=12 finished=true elapsed=555.5 laps=7 walls=33 recoveries=0 launch_faults=0
+TE CENSUS headliner iron_chorus seed=771 w=11 - ROUTE amp_cut enter=53 complete=53 failed=0 [] drivers=12 passages=84 take_rate=63% split_road=9.00 (n=31) split_complete=7.29 (n=53) split_failed=- (n=0) route_gain_s=1.72
+TE CENSUS headliner iron_chorus seed=771 w=11 - ROUTE backstage_cut enter=62 complete=62 failed=0 [] drivers=12 passages=84 take_rate=74% split_road=8.67 (n=22) split_complete=6.58 (n=62) split_failed=- (n=0) route_gain_s=2.09
+TE CENSUS headliner iron_chorus seed=771 w=11 - RAMP:SPEAKER_NORMAL landing:clean=64 takeoff=64 drivers=12
+TE CENSUS headliner iron_chorus seed=771 w=11 - RAMP:SPEAKER_RISK landing:perfect=16 takeoff=20 drivers=9
+TE CENSUS headliner iron_chorus seed=771 w=11 - RACE drivers=12 finished=true elapsed=536.7 laps=7 walls=4 recoveries=1 launch_faults=0

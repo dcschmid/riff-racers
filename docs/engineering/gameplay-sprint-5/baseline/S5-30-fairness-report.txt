@@ -1,0 +1,121 @@
+## S5-30 Läufe
+
+Rennen gelesen: 83
+
+## Integrität (Zeit, Reihenfolge, Bewegung, Obergrenze)
+
+| Profil | Rennen | alle 12 im Ziel | Sprünge (unerklärte Bewegung) | Zeitschritt nicht genau 1/60 s | Rundensumme = Zielzeit | letzter Gate = Zielzeit | Zielzeit im Schritt des Zieleinlaufs | Platz = Reihenfolge der Zielzeiten | Höchsttempo gegen eigene Obergrenze | Ticks über der Obergrenze |
+|---|---|---|---|---|---|---|---|---|---|---|
+| warm_up | 30 | 30 von 30 | 0 | 0 | 360 von 360 | 360 von 360 | 360 von 360 | 360 von 360 | 0.946 | 0 |
+| headliner | 48 | 48 von 48 | 0 | 0 | 576 von 576 | 576 von 576 | 576 von 576 | 576 von 576 | 0.996 | 0 |
+| legendary_set | 5 | 5 von 5 | 0 | 0 | 60 von 60 | 60 von 60 | 60 von 60 | 60 von 60 | 0.946 | 0 |
+
+## Respawns
+
+| Grund | Typ von Slot | Respawns | Gate-Zustand geändert | Rundenuhr verschoben | Gewinn der Rangzahl (m, Median) | größter Gewinn (m) | Respawns mit Gewinn über 0 |
+|---|---|---|---|---|---|---|---|
+| offtrack | ai | 4 | 0 | 0 | -42.4 | -8.9 | 0 |
+| offtrack | human | 3 | 0 | 0 | -17.1 | -16.7 | 0 |
+| fell | human | 1 | 0 | 0 | -182.8 | -182.8 | 0 |
+
+## Pack-Pace: Umfang
+
+| Profil | Rennen | Fahrer-Rennen | Sekunden in Verfolgung (Median je Fahrer) | Sekunden im Gas-Heben (Median) | größter Verfolgungsgrad einer Runde | größtes Heben einer Runde |
+|---|---|---|---|---|---|---|
+| warm_up | 15 | 165 | 58.5 | 0.1 | 0.82 | 0.63 |
+| headliner | 15 | 165 | 252.0 | 0.4 | 1.00 | 1.00 |
+| legendary_set | 5 | 55 | 444.9 | 1.7 | 1.00 | 1.00 |
+
+## Pack-Pace: Wirkung auf die Rundenzeit
+
+| Wirkung | Runden mit Wert (Verhältnis zur eigenen Median-Runde, Median) | Runden ohne (Median) | Unterschied |
+|---|---|---|---|
+| Verfolgung (Grad ab 0,5 gegen unter 0,1) | 0.9942 (508) | 0.9988 (82) | -0.47 % |
+| Gas-Heben des Führenden (Grad ab 0,5 gegen unter 0,05) | 1.0117 (38) | 1.0003 (896) | +1.14 % |
+
+## Spieler weit hinten / weit vorn (Slot 1 skaliert)
+
+| Strecke | Slot 1 | Platz Slot 1 | Rückstand/Vorsprung Slot 1 am Ziel (s) | KI-Feld Median-Runde (s) | gegen Grundrennen (s) | KI-Feld Median Verfolgungsgrad | KI-Feld Median Heben | KI-Feld Rennzeit Median (s) | gegen Grundrennen (s) |
+|---|---|---|---|---|---|---|---|---|---|
+| `cathedral_of_ash` | Grundrennen | 11 | +20.6 | 96.47 | +0.00 | 45.8 | 0.2 | 698.4 | +0.0 |
+| `cathedral_of_ash` | 15 % langsamer | 12 | +93.9 | 97.19 | +0.71 | 43.9 | 0.1 | 694.9 | -3.6 |
+| `cathedral_of_ash` | 8 % schneller | 1 | -21.6 | 97.86 | +1.39 | 53.1 | 0.1 | 689.3 | -9.1 |
+| `frostfire_run` | Grundrennen | 7 | +4.9 | 97.56 | +0.00 | 36.0 | 0.0 | 694.1 | +0.0 |
+| `frostfire_run` | 15 % langsamer | 12 | +127.4 | 97.19 | -0.37 | 38.5 | 0.2 | 695.9 | +1.9 |
+| `frostfire_run` | 8 % schneller | 1 | -26.3 | 96.57 | -0.98 | 55.6 | 0.0 | 689.9 | -4.2 |
+| `iron_chorus` | Grundrennen | 1 | -8.6 | 75.20 | +0.00 | 31.9 | 0.1 | 532.2 | +0.0 |
+| `iron_chorus` | 15 % langsamer | 12 | +38.9 | 74.54 | -0.66 | 23.1 | 0.1 | 530.1 | -2.1 |
+| `iron_chorus` | 8 % schneller | 1 | -15.6 | 72.29 | -2.92 | 37.7 | 0.1 | 514.6 | -17.5 |
+| `machine_reign` | Grundrennen | 4 | -4.1 | 94.65 | +0.00 | 41.7 | 0.1 | 674.5 | +0.0 |
+| `machine_reign` | 15 % langsamer | 12 | +75.2 | 94.52 | -0.13 | 42.4 | 0.1 | 672.4 | -2.1 |
+| `machine_reign` | 8 % schneller | 1 | -34.1 | 93.56 | -1.09 | 47.2 | 0.0 | 673.5 | -1.0 |
+| `razorline_riot` | Grundrennen | 1 | -8.8 | 75.80 | +0.00 | 28.9 | 0.1 | 534.3 | +0.0 |
+| `razorline_riot` | 15 % langsamer | 12 | +91.1 | 75.70 | -0.10 | 31.5 | 0.1 | 533.7 | -0.7 |
+| `razorline_riot` | 8 % schneller | 5 | -3.4 | 75.51 | -0.29 | 25.6 | 0.0 | 536.3 | +2.0 |
+
+## Spieler weit vorn über mehrere Saaten, mit und ohne Pack-Pace
+
+| Strecke | Saat | Feld Median-Rennzeit Grundrennen (s) | mit Slot 1 8 % schneller (s) | Unterschied (s) | ohne Pack-Pace: Grundrennen (s) | ohne Pack-Pace, Slot 1 8 % schneller (s) | Unterschied (s) | Platz Slot 1 (mit / ohne) |
+|---|---|---|---|---|---|---|---|---|
+| `cathedral_of_ash` | 731 | 698.4 | 689.3 | -9.1 | - | - | - | 1 / - |
+| `cathedral_of_ash` | 741 | 696.9 | 681.5 | -15.4 | 699.3 | 696.8 | -2.5 | 1 / 1 |
+| `frostfire_run` | 731 | 694.1 | 689.9 | -4.2 | - | - | - | 1 / - |
+| `iron_chorus` | 731 | 532.2 | 514.6 | -17.5 | 538.4 | 526.1 | -12.3 | 1 / 1 |
+| `iron_chorus` | 741 | 525.4 | 525.3 | -0.1 | - | - | - | 1 / - |
+| `iron_chorus` | 751 | 525.5 | 529.1 | +3.6 | - | - | - | 1 / - |
+| `machine_reign` | 731 | 674.5 | 673.5 | -1.0 | - | - | - | 1 / - |
+| `machine_reign` | 741 | 674.9 | 664.4 | -10.5 | 670.6 | 674.2 | +3.7 | 3 / 1 |
+| `razorline_riot` | 731 | 534.3 | 536.3 | +2.0 | - | - | - | 5 / - |
+
+Alle 9 Rennen mit Pack-Pace: Median -4.2 s, Spanne -17.5 bis +3.6 s. Die 3 Rennen mit Gegenprobe: mit Pack-Pace Median -15.4 s, ohne Pack-Pace Median -2.5 s
+
+## Die Spitze und die letzte Runde
+
+| Profil | Rennen | Sieger war Führender zu Beginn der letzten Runde | Sieger unter den ersten drei zu Beginn der letzten Runde | Abstand 1.–2. zu Beginn der letzten Runde (m, Median) | Wechsel an der Spitze im ganzen Rennen | Wechsel an der Spitze in der letzten Runde | davon innerhalb der letzten 5 % der Runde | davon mit den zwei Karts weiter als 8 m auseinander | Wechsel im ganzen Rennen mit den zwei Karts weiter als 8 m auseinander | davon mit Rangzahl-Abstand höchstens 2 m |
+|---|---|---|---|---|---|---|---|---|---|---|
+| warm_up | 15 | 5 von 15 | 13 von 15 | 30.4 | 141 | 51 | 0 | 37 | 72 | 71 |
+| headliner | 15 | 7 von 15 | 14 von 15 | 34.2 | 222 | 22 | 1 | 6 | 87 | 87 |
+| legendary_set | 5 | 4 von 5 | 5 von 5 | 64.5 | 112 | 1 | 0 | 0 | 32 | 32 |
+
+## Typ des Teilnehmers (Slot 1 als Mensch gegen als KI)
+
+| Profil | Strecke | Saat | Wetter | Fingerabdruck Slot 1 als Mensch | Slot 1 als KI | gleich | Zielzeiten aller zwölf gleich |
+|---|---|---|---|---|---|---|---|
+| headliner | `cathedral_of_ash` | 731 | - | e0b8f626 | 40f31e0e | NEIN | NEIN |
+| headliner | `cathedral_of_ash` | 731 | wet_day | 8a9d36d2 | 631ea0f3 | NEIN | NEIN |
+| headliner | `iron_chorus` | 731 | - | ba02c295 | ba02c295 | ja | ja |
+| headliner | `iron_chorus` | 731 | wet_day | 2517755b | 0f8cc4d9 | NEIN | NEIN |
+| headliner | `machine_reign` | 731 | - | fc0bd35d | fc0bd35d | ja | ja |
+| headliner | `machine_reign` | 731 | wet_day | 83e54e09 | 153605ee | NEIN | NEIN |
+| headliner | `razorline_riot` | 731 | - | e828a708 | e828a708 | ja | ja |
+| headliner | `razorline_riot` | 731 | wet_day | d37c6441 | 0fe0a437 | NEIN | NEIN |
+| warm_up | `cathedral_of_ash` | 731 | - | faf9471d | 37a8b274 | NEIN | NEIN |
+| warm_up | `cathedral_of_ash` | 741 | - | 043125fe | 043125fe | ja | ja |
+| warm_up | `cathedral_of_ash` | 751 | - | 7f844174 | b8efee21 | NEIN | NEIN |
+| warm_up | `frostfire_run` | 731 | - | 81807774 | 81807774 | ja | ja |
+| warm_up | `frostfire_run` | 741 | - | 59993411 | 59993411 | ja | ja |
+| warm_up | `frostfire_run` | 751 | - | f5e73483 | f5e73483 | ja | ja |
+| warm_up | `iron_chorus` | 731 | - | 70955769 | 70955769 | ja | ja |
+| warm_up | `iron_chorus` | 741 | - | e56e5238 | e56e5238 | ja | ja |
+| warm_up | `iron_chorus` | 751 | - | a6b6ae7b | a6b6ae7b | ja | ja |
+| warm_up | `machine_reign` | 731 | - | 9e03a2a2 | 9e03a2a2 | ja | ja |
+| warm_up | `machine_reign` | 741 | - | 944c03c8 | 944c03c8 | ja | ja |
+| warm_up | `machine_reign` | 751 | - | 3606ac28 | 3606ac28 | ja | ja |
+| warm_up | `razorline_riot` | 731 | - | 1bf20bf3 | 1bf20bf3 | ja | ja |
+| warm_up | `razorline_riot` | 741 | - | c3492f92 | c3492f92 | ja | ja |
+| warm_up | `razorline_riot` | 751 | - | 21ff6a00 | 21ff6a00 | ja | ja |
+
+## Wetter
+
+| Strecke | Wetter | Slot 1 | Feld Median gegen trocken (s) | Slot 1 gegen trocken (s) | Slot 1 gegen Feld (s) | Spanne der KI (s) | Slot 1 Platz trocken / Wetter | Höchsttempo gegen Obergrenze |
+|---|---|---|---|---|---|---|---|---|
+| `cathedral_of_ash` | wet_day | Autopilot (Mensch-Slot) | +24.5 | +16.8 | -7.8 | +3.9..+46.3 | 11 / 12 | 0.941 |
+| `cathedral_of_ash` | wet_day | KI-Entscheidungen | +11.5 | +46.4 | +34.9 | +0.8..+54.5 | 1 / 9 | 0.939 |
+| `frostfire_run` | heavy_snow | Autopilot (Mensch-Slot) | +57.2 | +55.8 | -1.4 | +34.3..+69.3 | 7 / 7 | 0.946 |
+| `iron_chorus` | wet_day | Autopilot (Mensch-Slot) | +38.1 | +58.0 | +20.0 | +26.0..+53.7 | 1 / 11 | 0.940 |
+| `iron_chorus` | wet_day | KI-Entscheidungen | +42.8 | +53.5 | +10.8 | +29.3..+49.9 | 1 / 8 | 0.940 |
+| `machine_reign` | wet_day | Autopilot (Mensch-Slot) | +47.5 | +64.8 | +17.3 | +35.5..+72.1 | 4 / 10 | 0.937 |
+| `machine_reign` | wet_day | KI-Entscheidungen | +49.8 | +50.3 | +0.5 | +38.6..+65.6 | 4 / 5 | 0.937 |
+| `razorline_riot` | wet_day | Autopilot (Mensch-Slot) | +54.3 | +72.6 | +18.3 | +42.0..+71.9 | 1 / 11 | 0.933 |
+| `razorline_riot` | wet_day | KI-Entscheidungen | +57.5 | +64.2 | +6.7 | +45.7..+73.8 | 1 / 1 | 0.932 |
+

@@ -1,0 +1,11 @@
+# S5-26 mutation of the flight check: a copy of the probe that moves every airborne kart by 0.3 m every 7th tick before the check (an invisible correction), warm_up razorline_riot 731, start commit a5b54f53. The check must see it.
+TE CENSUS warm_up razorline_riot seed=731 w=11 - FLIGHT jumps=41 airborne_tick_pairs=2593 max_deviation_m=0.3000 over_2cm=375
+TE CENSUS warm_up razorline_riot seed=731 w=11 - FLIGHT_RAMP cut_kicker airborne_tick_pairs=426 max_deviation_m=0.3000 over_2cm=61
+TE CENSUS warm_up razorline_riot seed=731 w=11 - FLIGHT_RAMP kicker_normal airborne_tick_pairs=1759 max_deviation_m=0.3000 over_2cm=255
+TE CENSUS warm_up razorline_riot seed=731 w=11 - FLIGHT_RAMP kicker_risk airborne_tick_pairs=408 max_deviation_m=0.3000 over_2cm=59
+TE CENSUS warm_up razorline_riot seed=731 w=11 - FLIGHT_NOTE tick 567 driver 7 ramp kicker_normal dev 0.300 m (dx 0.300 dz 0.000 dy 0.000) at (-4.7,2.2,122.7) air 0.02 s
+TE CENSUS warm_up razorline_riot seed=731 w=11 - FLIGHT_NOTE tick 574 driver 7 ramp kicker_normal dev 0.300 m (dx 0.300 dz 0.000 dy 0.000) at (-4.4,2.8,125.6) air 0.13 s
+TE CENSUS warm_up razorline_riot seed=731 w=11 - FLIGHT_NOTE tick 581 driver 1 ramp kicker_risk dev 0.300 m (dx 0.300 dz -0.000 dy -0.000) at (5.2,4.0,125.3) air 0.08 s
+TE CENSUS warm_up razorline_riot seed=731 w=11 - FLIGHT_NOTE tick 581 driver 7 ramp kicker_normal dev 0.300 m (dx 0.300 dz -0.000 dy -0.000) at (-4.1,3.3,128.5) air 0.25 s
+TE CENSUS warm_up razorline_riot seed=731 w=11 - FLIGHT_NOTE tick 588 driver 1 ramp kicker_risk dev 0.300 m (dx 0.300 dz 0.000 dy -0.000) at (5.5,4.8,128.2) air 0.20 s
+TE CENSUS warm_up razorline_riot seed=731 w=11 - FLIGHT_NOTE tick 588 driver 7 ramp kicker_normal dev 0.300 m (dx 0.300 dz 0.000 dy -0.000) at (-3.8,3.5,131.4) air 0.37 s

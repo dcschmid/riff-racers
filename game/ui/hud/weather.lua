@@ -14,7 +14,9 @@ function M.describe(out,w)
     end
     if w.snow_amount>.18 and w.road_wetness>=.30 then out.road="SLUSH"
     elseif w.snow_amount>.22 then out.road=(w.snow_packed or 0)>=.60 and "PACKED SNOW" or "SNOW ON ROAD"
-    else out.road=w.road_wetness>.22 and "WET ROAD" or "" end
+    -- the road is "wet" from the same 0.25 of water as the band word DAMP (weather/lines.lua word, the tyre panel's road now and the "WET ROAD" announcement): from 0.22 the HUD named a wet road
+    -- while the words under the kart still said DRY (S5-13: up to 17 s of a race)
+    else out.road=w.road_wetness>.25 and "WET ROAD" or "" end
     return out
 end
 return M
