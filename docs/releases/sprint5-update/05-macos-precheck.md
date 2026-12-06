@@ -33,6 +33,27 @@ Aus dem Standard-`Info.plist` der Engine (aus `bob.jar` gelesen): `CFBundleIdent
 
 Das App-Manifest enthält bereits macOS-Einträge für beide Architekturen (`x86_64-osx`, `arm64-osx`): Metal und OpenGL, `MoltenVK`/Vulkan ausgeschlossen. Der Kopf der Datei sagt, sie sei aus den Grafikentscheidungen von Defold **1.13.2** erzeugt; ob die Metal-Bibliotheken dieses Manifests mit dem Engine-Stand 1.14.1 sauber linken, ist **nicht** gemessen (das zeigt erst ein Build, S5U-06).
 
+**Nachgeprüft in der Defold-Quelle (Tags 1.13.2 und 1.14.1, `editor/src/clj/editor/app_manifest.clj`, öffentlich gelesen) und im Handbuch (`defold.com/manuals/app-manifest/`, das teils neuer als 1.14.1 ist):**
+
+| Befund | Folge |
+|---|---|
+| In 1.13.2 schrieb die Auswahl „Metal“/„OpenGL & Metal“ für macOS **ausdrücklich** `libs: graphics_metal`, `engineLibs: platform`, Symbole und Frameworks Metal/IOSurface/QuartzCore und schloss Vulkan/MoltenVK aus. Genau das steht in `desktop.appmanifest` | der Eintrag ist ein gültiger Altstand |
+| In 1.14.1 schreibt der Editor für **Metal nichts mehr** („Metal and its frameworks/platform library are provided by the engine defaults“) und für „OpenGL & Metal“ nur noch die OpenGL-Teile (`libs: graphics`, Symbol `GraphicsAdapterOpenGL`, Framework `OpenGL`); der Editor räumt beim Speichern die alten Einträge ausdrücklich weg („redundant entries written by older editors“) | die alten Metal-Zeilen sind dort **redundant**, nicht dokumentiert falsch |
+| Das Handbuch nennt für macOS Metal als Standard („macOS uses the native Metal backend by default“) | die Absicht unseres Manifests (OpenGL + Metal, kein MoltenVK) entspricht der 1.14.1-Auswahl „OpenGL & Metal“ |
+| `bob.jar` 1.14.1 enthält eine `AppManifestMigration`; sie benennt nur alte Bibliotheksnamen um (`dmglfw`→`platform`, `dmglfw_vulkan`→`platform_vulkan`), `platform` steht bereits so in unserer Datei | keine automatische Umstellung nötig oder zu erwarten |
+
+**Bewertung:** Dass der Build wegen der Metal-Zeilen scheitert, ist weder belegt noch ausgeschlossen (doppelte Einträge werden vom Build-Server normalerweise zusammengeführt, das ist **nicht** gemessen). Vorgehen in S5U-06: **zuerst unverändert bauen** (das ist das Manifest, mit dem Linux und Windows nachweislich laufen). Scheitert der Mac-Build an den Metal-Einträgen, ist die dokumentierte Umstellung auf die 1.14.1-Form (nur OpenGL-Teile, Metal aus den Engine-Standards) ein **eigener Änderungsvorschlag mit Freigabe**, kein stilles Zurechtbiegen.
+
+**Handbuchseiten macOS und Windows (`defold.com/manuals/macos/`, `/windows/`, 2026-12-06 gelesen):**
+
+| Aussage des Handbuchs | Folge für das Update |
+|---|---|
+| macOS: Vor der Veröffentlichung braucht die Startdatei Ausführungsrechte für alle (`chmod +x Game.app/Contents/MacOS/Game`); standardmäßig hat nur der Eigentümer sie | in S5U-06 die Rechte der Mach-O-Datei im erzeugten `.app` prüfen, in S5U-08 beim ZIP erhalten (Rechte und Symlinks), nicht nachträglich „reparieren“ ohne Befund |
+| macOS: Software außerhalb des Mac App Store muss von Apple notarisiert sein, damit sie ab Catalina standardmäßig läuft (Signieren mit Developer-ID, `notarytool`/`stapler`) | ohne Developer-ID-Konto ist der Build **unsigniert und nicht notarisiert**; Gatekeeper blockiert ihn dann beim ersten Start. Das gehört als Spielerhinweis in S5U-08/09 und macht den Mac-Release höchstens zu einer „Testversion mit Freigabe von Hand“ |
+| macOS: empfohlene Entitlements `allow-jit`, `allow-unsigned-executable-memory`, `allow-dyld-environment-variables`; bobs eigene `entitlements-release.plist` (aus `bob.jar` gelesen) enthält `allow-jit`, `allow-unsigned-executable-memory` und `disable-library-validation` | nur relevant, wenn signiert wird; kein Bestandteil dieses Updates, aber für eine spätere Signierung festgehalten |
+| macOS: Datenschutz-Manifest wird mit dem Standardwert der Engine in das Bundle eingebunden | keine Änderung nötig |
+| Windows: `.ico` mit mindestens 16, 24, 32, 48 und 256 px; das Handbuch erzeugt sie mit `magick … -compress None -define icon:auto-resize=256,128,96,64,48,32,24,16` | stimmt mit S5U-03 überein: unsere Datei hat genau diese acht Größen, und **unkomprimierte (BMP-)Frames** waren die Voraussetzung dafür, dass bob die Slots ersetzt |
+
 ## 3. Vorschlag zur Konfiguration (Schritt 3, **nicht angewandt**)
 
 Ein vorhandener Wert wird nirgends überschrieben, weil nichts vorhanden ist. Die Kennung ist **nicht frei erfunden**, sondern aus der in den Repository-Dateien tatsächlich genannten Domäne des Studios abgeleitet (`brimframe.de` in `LICENSE.txt`, die itch-Seite `brimframe.itch.io/riff-racers`). **Das ist eine Entscheidung für dich:** eine Bundle-ID ist nach der Veröffentlichung kaum zu ändern (Gatekeeper-/TCC-Zuordnung, Einstellungen, spätere Signierung).
