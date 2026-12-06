@@ -1312,6 +1312,14 @@
       "source": "assets/source/kenney/car-kit.zip (pack kenney-car-kit)",
       "output": "assets/processed/kart.glb",
       "modifications": "Normalized, palette baked to vertex colours, meshes joined (see kenney-car-kit). Registry row added in ALPHA-06 to match assets/licenses/ASSETS.md (provenance was documented there and in the generator scripts; the row was missing)."
+    },
+    {
+      "id": "riff-racers-game-icon",
+      "creator": "Project contributors",
+      "license": "LicenseRef-Project-Original",
+      "source": "New AI-generated image draft made for the Sprint 5 Update 01 desktop release (S5U-02); no stock icon, no purchased asset. Master: assets/branding/icon/riff_racers_icon_master_1024.png, sha256 7be5c063f3e5d605a743806fb061b3eb2781008793f1978cac2f9c12569fc0bc",
+      "output": "assets/branding/icon/",
+      "modifications": "Design approved as delivered by the owner on 2026-12-06 (docs/releases/sprint5-update/02-icon-review.md). PNG sizes, riff_racers_windows.ico and riff_racers_macos.icns are exports of the master (hashes in docs/releases/sprint5-update/icon-review/SHA256SUMS.txt); riff_racers_windows_defold.ico was added in S5U-03: the same approved PNG sizes re-packed as 32-bit BMP frames (16, 24, 32, 48, 64, 96, 128, 256) because Defold's Windows bundler only replaces the template icon slots with BMP frames of exactly those sizes. Nothing else was changed."
     }
   ]
 }

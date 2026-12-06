@@ -246,3 +246,7 @@ No external mesh, texture, font or downloaded model was used.
 ## Championship show
 
 `riff-championship-show`: original stage, physical three-step podium, universal trophy and supplementary per-skeleton trophy animation, authored through live Blender MCP. `assets/blender/championship-presentation.blend` preserves the new production scene; `assets/processed/presentation/manifest.json` records original character/idle inputs and new outputs. No character mesh or race animation was replaced. Jax's supplemental portrait uses his own existing production model; unproduced drivers are marked as missing rather than shown as a generic substitute.
+
+## Game icon
+
+`riff-racers-game-icon`: a new AI-generated image draft for the desktop release (Sprint 5 Update 01, S5U-02), a low-poly tyre with guitar pick and lightning, chequered flag and equaliser bars. It is not a stock icon and uses no purchased asset. The owner approved the design as delivered on 2026-12-06. Files: `assets/branding/icon/` (1024 px master, PNG sizes 16–1024, `riff_racers_windows.ico`, `riff_racers_windows_defold.ico` (the same approved PNGs as BMP frames for Defold's bundler, S5U-03), `riff_racers_macos.icns`, `macos_iconset/`); the SHA-256 of every file is in `docs/releases/sprint5-update/icon-review/SHA256SUMS.txt`. Project original, all rights reserved. The official logo (`RIFF-LOGO.txt`) is unchanged and remains the title-screen wordmark.
