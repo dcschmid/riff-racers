@@ -8,7 +8,7 @@ Stand: 2026-12-06 (Paket S5-37). Jede Zahl stammt aus einem Befehl in diesem Pak
 |---|---|---|
 | Branch | `0.2.0-alpha.1`, gepusht (`origin/0.2.0-alpha.1` = `HEAD`) | `git status -sb` |
 | Sprint-Start | `4a6bfc69` (= `main` = `origin/main`) | `git rev-parse` |
-| Stand vor S5-37 | `a8c5e54f` (S5-36 Folge-Commit) | `git log` |
+| Stand vor S5-37 | `a8c5e54f` (S5-36 Folge-Commit); S5-37 selbst: `bf4189e4` (nur Dokumentation, gepusht). Die Zahlen unten (72 Commits) zählen bis `a8c5e54f` | `git log` |
 | Commits seit dem Start | **72** (36 Pakete S5-01..S5-36 plus drei Commits ohne Paketnummer: `f4d6a822` O-26, `e9b6cdb6` O-20, `d6655e52` Validierungsläufer) | `git log 4a6bfc69..HEAD` |
 | `main` gegenüber Branch | 0 hinter, 72 voraus: ein Fast-Forward wäre möglich | `git rev-list --left-right --count main...HEAD` |
 | **Integration in `main`** | **nicht erfolgt, nicht freigegeben.** Der Merge ist eine Entscheidung des Inhabers (04 Handover: kein ungefragter Eingriff in Branches laufender Sprints; Sprint-3-Regel: nichts geht in `main`, bis der Inhaber es sagt) | – |
