@@ -41,12 +41,14 @@ local function run(samples,stamps,racing)
     local ok,err=pcall(benchmark.step,state)
     print=old_print;if old_exit then sys.exit=old_exit end
     assert(ok,tostring(err))
-    local result,seconds
+    local result,seconds,parts
+    parts={}
     for _,line in ipairs(lines) do
         local text=line:match("^RENDER_BENCHMARK (.*)$");if text then result=text end
         local sec=line:match("^RENDER_BENCHMARK_SECONDS (.*)$");if sec then seconds=sec end
+        local part=line:match("^RENDER_BENCHMARK_SECONDS_PART (.*)$");if part then parts[#parts+1]=part end
     end
-    return result,seconds
+    return result,seconds,parts
 end
 local function field(text,name) return tonumber(text:match('"'..name..'":(-?[%d%.e%-%+]+)')) end
 -- 1. a scripted window: 240 frames over four race seconds (10 .. 13), 8 ms each, one slow frame of 40 ms in race second 11, a 21 ms and a 26 ms frame, a 34 ms frame in second 12
@@ -92,4 +94,23 @@ check(result2~=nil,"the old measurement still prints its result")
 close(field(result2,"median_ms"),16,1e-9,"median_ms without race seconds")
 close(field(result2,"over_20_ms"),0,0,"no slow frame")
 check(seconds2~=nil and not seconds2:match('"first":%d'),"no race second is invented for the per-second line")
+-- 3. (S5-35, O-146) a race of eleven laps: 130 race seconds. The engine log cuts a printed line at about 3.9 kB, so a window of more than 100 seconds is printed again in whole parts of 60 seconds;
+--    a short window (case 1) has no part
+local _,_,short_parts=run(samples,stamps,true)
+close(#short_parts,0,0,"a window of four seconds prints no parts")
+local long,long_stamps={},{}
+for i=1,260 do long[i]=8;long_stamps[i]=10+(i-1)/2 end
+long[200]=40          -- race second 109 (stamp 10+199/2 = 109.5)
+local _,long_seconds,long_parts=run(long,long_stamps,true)
+check(long_seconds~=nil,"the whole line is still printed")
+close(#long_parts,3,0,"130 seconds: parts of 60, 60 and 10 seconds")
+local firsts,count_med,max_all={},0,0
+for _,part in ipairs(long_parts) do
+    firsts[#firsts+1]=tonumber(part:match('"first":(%d+)'))
+    for _ in part:match('"median":(%b[])'):gmatch("[%d%.]+") do count_med=count_med+1 end
+    for v in part:match('"max":(%b[])'):gmatch("[%d%.]+") do max_all=math.max(max_all,tonumber(v)) end
+end
+check(firsts[1]==10 and firsts[2]==70 and firsts[3]==130,"each part names the race second of its first entry")
+close(count_med,130,0,"all 130 whole race seconds (10 .. 139) are in the parts")
+close(max_all,40,1e-9,"the slow frame is in one of the parts")
 print(string.format("perf_benchmark PASS: %d checks",checks))

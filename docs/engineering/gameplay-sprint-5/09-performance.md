@@ -180,17 +180,17 @@ Aus den 130 Rennen von S5-29 (`baseline/S5-29-long-raw.txt`, Zeile `DM TICK`). G
 
 ## 9. S5-35: Nachher gegen Vorher auf der Radeon 890M (Rohdaten `baseline/perf-s535/`, Umgebung `baseline/perf-s535/environment.json`)
 
-Stand: 2026-12-05. Paket **S5-35**. „Nachher“ ist Commit `148ca0a5` (Spieldateien sauber), „Vorher“ ist die S5-04-Baseline `cccd5911`. Debug-Engine Defold 1.14.1, Vulkan auf der **AMD Radeon 890M (RADV STRIX1)**, HIGH, dynamische Auflösung aus, vsync aus. Keine Spieldatei, kein `game.project`, keine KI, keine Grafikeinstellung und keine Fahrerzahl wurde geändert; neu sind nur Messwerkzeuge (`tools/validation/pit_wave_profile.py`, kleine Ergänzungen in `tools/vfx_baseline.py` und `tools/validation/perf_baseline.py`).
+Stand: 2026-12-05, Nachtrag 2026-12-06 (Abschnitt 9.11: O-143, O-146, O-147, Telemetrie an/aus). Paket **S5-35**. „Nachher“ ist Commit `148ca0a5` (Spieldateien sauber), „Vorher“ ist die S5-04-Baseline `cccd5911`. Debug-Engine Defold 1.14.1, Vulkan auf der **AMD Radeon 890M (RADV STRIX1)**, HIGH, dynamische Auflösung aus, vsync aus. Keine Spieldatei, kein `game.project`, keine KI, keine Grafikeinstellung und keine Fahrerzahl wurde geändert; neu sind nur Messwerkzeuge (`tools/validation/pit_wave_profile.py`, kleine Ergänzungen in `tools/vfx_baseline.py` und `tools/validation/perf_baseline.py`).
 
 ### 9.1 Ergebnis in Kürze
 
 - **Gleiche Szenen wie S5-04, gleiche Einstellungen (Abschnitt 9.3):** Iron Chorus, 12 Fahrer, trocken: 1280×800 **76,7 fps** (74,2 bis 78,1) gegen 73,0 (S5-04, Swap voll) und 72,7 (Swap aus); 1280×720 **73,0 fps** (69,2 bis 75,9) gegen 72,7 und 77,4. Regen (`heavy_rain`, Wetter-Seed 483927): 800 **57,9 fps** (vier Läufe, 54,5 bis 60,8), 720 **59,9 fps** (58,6 bis 61,6) gegen 59,4 und 61,9 in der ruhigen S5-04-Reihe 5. **Alle Unterschiede liegen unter 10 %, also nicht belegbar** (Regel aus Abschnitt 7).
-- **Verschränkter Vorher/Nachher-Vergleich (Abschnitt 9.4):** derselbe Rechner, dieselbe Engine, derselbe Seed 731, abwechselnd Vorher-Baum und Nachher-Baum. Iron Chorus 800 trocken: gepoolt über 7 Paare Bildzeit-Median **+9,7 %** (95-%-Intervall −7,7 bis +13,6 %), langsamer in 4 von 7 Paaren; Iron Chorus 720 trocken **+0,1 %**; Iron Chorus 800 Starkregen **−3,2 %**. **Eine Regression ist nicht belegt, und bis etwa +13 % ist sie nicht ausgeschlossen** (offen als O-143).
+- **Verschränkter Vorher/Nachher-Vergleich (Abschnitt 9.4):** derselbe Rechner, dieselbe Engine, derselbe Seed 731, abwechselnd Vorher-Baum und Nachher-Baum. Iron Chorus 800 trocken: gepoolt über 7 Paare Bildzeit-Median **+9,7 %** (95-%-Intervall −7,7 bis +13,6 %), langsamer in 4 von 7 Paaren; Iron Chorus 720 trocken **+0,1 %**; Iron Chorus 800 Starkregen **−3,2 %**. **Eine Regression ist nicht belegt, und bis etwa +13 % war sie nicht ausgeschlossen** (O-143). **Nachtrag 9.11:** zehn weitere Paare auf ruhigerem Rechner +1,8 % (−4,3 bis +6,1 %), gepoolt über 17 Paare +2,9 % (−4,3 bis +9,7 %); zwei volle Rennen je Arm (Seed 731, 800) auf ruhigem Rechner 85,6 / 86,5 fps (Vorher) gegen 85,9 fps (Nachher). Keine Regression gefunden.
 - **Updateprofil der Engine (Abschnitt 9.5):** bei denselben Rennsekunden (41, 85, 160) ist die Hauptschleife im Nachher-Stand **nicht teurer**, sondern im Median **1,2 ms kleiner** (Step 10,8 ms gegen 12,0 ms; Skript 4,6 gegen 5,8 ms). Kein Skript, das gewachsen wäre, außer `bootstrap.script update` (+0,06 ms).
 - **Langes Rennen (Abschnitt 9.6):** Legendary Set, 11 Runden, 12 Fahrer, Iron Chorus, Seed 731, **das ganze Rennen im Messfenster** (Rennsekunde 32 bis 853): 800 **76,5 fps**, P95 21,6 ms, P99 28,7 ms; 720 **74,6 fps**, P95 22,1 ms, P99 29,3 ms. Das ist so schnell wie das 60-s-Fenster; das lange Rennen bremst nicht erkennbar. Speicher (RSS) wächst über 14 Minuten von 452 auf 471 MiB (+19 MiB, am meisten in den ersten zwei Minuten), VRAM und GTT bleiben flach.
 - **Pitstop-Welle (Abschnitt 9.7):** zehn Profilerbilder je Lauf über Runde 2 bis 5 (Rennsekunde 60 bis 340), zwei Läufe je Arm: **Bilder mit Boxenaktivität sind nicht teurer als solche ohne** (Nachher: Step 11,4 gegen 13,7 ms Median; Vorher: 13,5 gegen 14,4 ms). Das sind Einzelbilder mit großer Streuung (6 bis 25 ms); es ist **keine Dauerlast der Welle gemessen**.
 - **Weder Fahrerzahl noch Grafikqualität wurden reduziert.** Es gab keinen Eingriff am Spiel, deshalb keine Optimierung (Befund „bereits erfüllt“, soweit gemessen).
-- **Status PARTIAL.** Gründe: der Fall Iron Chorus 800 trocken lässt sich weder als Regression belegen noch bis +13 % ausschließen; die Läufe waren teilweise durch Fremdlast gestört (siehe unten); die optionale Debug-Telemetrie an/aus ist `NOT TESTED`; ein ruhiger Rechner, 64 GB und Akkubetrieb bleiben `NOT MEASURED`.
+- **Status PARTIAL.** Gründe: ein ruhiger Rechner im strengen Sinn, 64 GB RAM und Akkubetrieb bleiben `NOT MEASURED`; ein Teil der Läufe war durch Fremdlast gestört (siehe unten); der GPU-Anteil des 800-Befunds ist nicht gemessen. Der Fall Iron Chorus 800 trocken ist nach dem Nachtrag 9.11 **keine belegte Regression** (Obergrenze der gepaarten Messung etwa +6 %, gepoolt +10 %); die Debug-Telemetrie an/aus ist gemessen (kein belegbarer Einfluss, 9.11).
 
 ### 9.2 Umgebung und was sich seit S5-04 geändert hat
 
@@ -274,7 +274,7 @@ Je Rennmoment (Step, Median über vier Läufe): Sekunde 41 Vorher 13,3 → Nachh
 
 `tools/validation/pit_wave_profile.py build/s535/pitwave --before-root build/s535/before --reps 2`: Legendary Set, 12 Fahrer, Iron Chorus, Seed 731, Profiler an, ein Bild bei den Rennsekunden 60, 120, 170, 190, 210, 230, 250, 270, 300, 340, vier Läufe (zwei je Arm, abwechselnd). Je Bild: Zeit der Engine-Bereiche und die Zahl der Boxenanfragen minus Freigaben (`RIFF_PIT`-Zeilen im Log vor dem Bild).
 
-- **Im Nachher-Stand beginnt die Welle später als im Vorher-Stand:** erste KI-Anfragen Vorher vor Sekunde 170 (drei Fahrer in der Boxenphase), Nachher erst um Sekunde 300 (elf Fahrer, 0 Reifenwechsel fertig), bei 340 s fünf Fahrer in der Boxenphase und sechs fertige Wechsel. Das ist eine Folge der Sprint-5-Daten (Reifen, Strategie), **kein Leistungsbefund**; die Ursache im Einzelnen wurde hier nicht untersucht.
+- **Im Nachher-Stand beginnt die Welle später als im Vorher-Stand:** erste KI-Anfragen Vorher vor Sekunde 170 (drei Fahrer in der Boxenphase), Nachher erst um Sekunde 300 (elf Fahrer, 0 Reifenwechsel fertig), bei 340 s fünf Fahrer in der Boxenphase und sechs fertige Wechsel. Das ist eine Folge der Sprint-5-Daten (Reifen, Strategie), **kein Leistungsbefund**; die Ursache ist im Nachtrag 9.11 eingegrenzt (frühe Zusammenstöße in Runde 1, kein Strategie- oder Datenwechsel).
 - **Zeit je Bild (Median über alle zehn Bilder mal zwei Läufe):** Step Vorher 13,5 ms, Nachher 12,7 ms; Skripte 7,6 gegen 6,2 ms; GUI 1,10 gegen 1,12 ms; Rigs 0,13 gegen 0,14 ms; Zeichnen 2,3 gegen 2,5 ms.
 - **Bilder mit Boxenaktivität gegen Bilder ohne:** Nachher 11,4 ms (vier Bilder) gegen 13,7 ms (sechzehn); Vorher 13,5 ms (sechzehn) gegen 14,4 ms (vier). **Die Boxenaktivität macht ein Bild nicht erkennbar teurer.**
 - **Streuung:** Einzelbilder reichen von 6 bis 25 ms Step (Kameraansicht und Feldlage wechseln); das größte Nachher-Bild (25,3 ms, Skripte 17,3 ms) liegt bei Rennsekunde 170, **vor** der ersten Boxenanfrage. Eine Ursache ist nicht getrennt; die Harness-Messung aus S5-29 (§8) kennt dieselben Einzelspitzen (0,1 % der Schritte bis zum Fünffachen des Medians).
@@ -297,15 +297,62 @@ Je Rennmoment (Step, Median über vier Läufe): Sekunde 41 Vorher 13,3 → Nachh
 
 | Punkt | Status | Grund / Weg |
 |---|---|---|
-| Optionale Debug-Telemetrie an/aus | `NOT TESTED` | Entwicklungsschalter (`racing.weather_log`, `racing.cap_log`) schreiben Logzeilen; ihr Einfluss auf die Bildzeit wurde nicht gegen einen Lauf ohne gemessen. VFX-10 lief mit `racing.weather_log=1` in beiden Armen |
+| Optionale Debug-Telemetrie an/aus | `MEASURED` (Nachtrag 9.11) | `racing.ai_telemetry=1` und `racing.cap_log=1`, zehn Paare: +3,4 % Median (−1,5 bis +8,1 %), P99 −1,5 %; kein belegbarer Einfluss. Nicht gemessen: `racing.devtools`, `racing.weather_log` allein |
 | Ruhiger Rechner | `NOT MEASURED` | Fremdlast aus einem anderen Projekt trat in beiden Reihen auf (siehe 9.2); die gewerteten A/B-Läufe liegen bei 1 bis 6 % bis auf drei (26 bis 31 %) und zwei weitere bei 9 bis 11 % |
 | Ursache der Abweichung 720 zwischen `perf_baseline.py` und dem A/B-Werkzeug | `NOT MEASURED` | O-145 |
 | GPU- oder Compositing-Anteil des 800-Befunds | `NOT MEASURED` | der Profiler misst die CPU-Skopen; ein Lauf mit GPU-Zeitstempeln wurde nicht gemacht |
 | Mesa, Kernel von S5-04 | `NOT MEASURED` | nicht festgehalten; ab jetzt schreibt `perf_baseline.py` beides in `conditions.power` |
-| Durchgehende Zeit je Bild über die Boxenwelle | `NOT MEASURED` | nur Profilerbilder bei zehn Rennsekunden |
-| Sekunden-Mediane der Läufe 2 und 3 des langen Rennens | `NOT MEASURED` | Logzeile abgeschnitten (O-146) |
+| Durchgehende Zeit je Bild über die Boxenwelle | `MEASURED` (Nachtrag 9.11) | zwei volle Rennen je Arm, Sekunden-Mediane Rennsekunde 32 bis 852; die Welle als eigene Last ist nicht abgrenzbar |
+| Sekunden-Mediane der Läufe 2 und 3 des langen Rennens (Abschnitt 9.6) | `NOT MEASURED` | Logzeile abgeschnitten; die Zeile wird seit Nachtrag 9.11 in Teilen gedruckt (O-146), die vier neuen Rennen haben vollständige Reihen |
 | 64 GB RAM, Akkubetrieb, Gehäuse, Lüfter, 1920×1080, Release-Engine, Frame-Pacing der Anzeige | `NOT MEASURED` | wie Abschnitt 6 |
 | Andere GPU | nicht gemessen | die RTX 5070 ist eingebaut und wurde nicht benutzt (die A/B-, Profil- und Boxenwellen-Läufe sperren den NVIDIA-Treiber aus); kein Wert dieses Abschnitts gilt für eine andere GPU |
+
+### 9.11 Nachtrag 2026-12-06: O-143, Telemetrie an/aus, O-146, O-147 (Rohdaten `baseline/perf-s535/ab3/`, `pitwave-o147/`, `long-{after,before,before2,after2}-per-second.json`)
+
+Gleiche Bäume wie oben (Vorher `cccd5911` als `git archive`, Nachher `148ca0a5`), dieselbe Engine, nur die Radeon sichtbar, Läufe einzeln unter `systemd-inhibit --what=idle:sleep`. Seit dem Hauptteil ist **eine Spieldatei** hinzugekommen: `game/main/render_benchmark.lua` (nur Entwicklungswerkzeug, O-146); `game.project`, KI und Spielregeln sind unverändert.
+
+**O-143: zehn weitere Paare, Iron Chorus 1280×800 trocken, Seed 731, `headliner`** (`vfx_baseline.py arms … --arms before,after,telemetry_on --reps 10`; Fremdlast je Lauf 1,1 bis 10,4 %, alle 30 Läufe angenommen, kein Lauf wiederholt).
+
+| Vergleich | Paare | Median der Bildzeit | 95-%-Intervall | langsamer | P99 |
+|---|---:|---:|---|---:|---|
+| Vorher → Nachher (diese Serie) | 10 | **+1,8 %** (12,42 gegen 12,38 ms im Arm-Median) | −4,3 bis +6,1 % | 6 von 10 | +1,5 % (−4,2 bis +5,7) |
+| Vorher → Nachher, **gepoolt mit Serie 1 und 2** | 17 | **+2,9 %** | −4,3 bis +9,7 % | 10 von 17 | +2,0 % (−4,2 bis +7,4) |
+
+- Die große Abweichung der ersten Serien (+9,7 % über 7 Paare, Intervall bis +13,6 %) bestätigt sich nicht: die zehn neuen Paare liegen im Rauschen (Einzelpaare −7,0 bis +11,8 %). **Keine Regression belegt; die Obergrenze liegt jetzt bei etwa +6 % (diese Serie) und etwa +10 % (alle 17 Paare).** Unter der Regel aus Abschnitt 7 (unter 10 % nicht belegbar) bleibt es ein Befund ohne Beleg; es wurde nichts optimiert.
+- **Volle Rennen auf ruhigem Rechner** (Legendary Set, 11 Runden, Iron Chorus, Seed 731, 1280×800, Fenster Rennsekunde 32 bis 852; Reihenfolge Nachher, Vorher, Vorher, Nachher):
+
+| Lauf | fps | Median | P95 | P99 | `other_cpu` | RSS Mittel / max (MiB) |
+|---|---:|---:|---:|---:|---:|---|
+| Nachher 1 | 80,9 | 12,34 ms | 20,3 | 26,5 | 5,2 % | 464 / 476 |
+| Vorher 1 | 85,6 | 11,54 ms | 19,4 | 25,0 | 1,2 % | 464 / 475 |
+| Vorher 2 | 86,5 | 11,40 ms | 19,2 | 24,7 | 1,2 % | 465 / 480 |
+| Nachher 2 | 85,9 | 11,47 ms | 19,3 | 24,7 | 1,1 % | 464 / 478 |
+
+  Bei gleicher Fremdlast (1,1 bis 1,2 %) sind Vorher (85,6 und 86,5 fps) und Nachher (85,9 fps) **gleich**; der einzige langsamere Lauf (Nachher 1, 80,9 fps) hatte 5,2 % Fremdlast. `racing_valid=false` ist wie in 9.6 die Folge der letzten Bilder nach der Zielflagge. Alle vier Rennen haben 18 Boxenanfragen (Vorher 11, Nachher 10 fertige Reifenwechsel).
+
+**Durchgehende Zeit je Bild über die Boxenwelle** (Sekunden-Mediane, Mittel je Fenster in ms; erste Zahl Median, zweite Höchstwert):
+
+| Fenster (Rennsekunde) | Nachher 1 | Vorher 1 | Vorher 2 | Nachher 2 |
+|---|---|---|---|---|
+| 60 bis 160 | 12,6 / 25,9 | 12,4 / 25,0 | 11,6 / 24,6 | 11,5 / 23,6 |
+| 160 bis 280 (Vorher: Welle ab ≈ 170) | 13,0 / 26,6 | 12,6 / 26,0 | 11,7 / 24,4 | 12,1 / 24,7 |
+| 280 bis 340 (Nachher: Welle ab ≈ 300) | 14,5 / 28,0 | 12,2 / 25,5 | 11,5 / 25,6 | 12,6 / 26,0 |
+| 340 bis 420 | 14,3 / 29,0 | 12,4 / 25,6 | 11,8 / 25,1 | 12,5 / 24,9 |
+| 420 bis 600 | 13,4 / 25,3 | 12,3 / 24,7 | 12,5 / 25,2 | 13,5 / 26,1 |
+| 600 bis 852 | 11,8 / 24,5 | 12,0 / 24,8 | 12,5 / 25,3 | 11,5 / 24,5 |
+
+  Im ersten Nachher-Lauf (mit 5,2 % Fremdlast) liegt das Fenster der Welle 1,5 bis 2 ms über den ruhigen Abschnitten; im zweiten Nachher-Lauf nur etwa 1 ms und **gleich hoch wie 420 bis 600 s**, in den Vorher-Läufen gibt es kein Fenster. Eine Last, die an der Boxenwelle hängt, ist damit **nicht belegt**: die Zeit je Bild folgt im Wesentlichen der Lage des Feldes (Pulk, Kameraansicht) und schwankt um ±1 ms je Minute. Größte Sekunden-Höchstwerte: 92 bis 97 ms in der Sekunde der Zielflagge (850 bis 852 s), sonst 40 bis 50 ms. Im Lauf Nachher 1 liegen vier der fünf größten (337, 362, 370, 373 s; 44 bis 50 ms) in der Welle; in Nachher 2 (698, 527, 226, 265, 453 s) und in beiden Vorher-Läufen (z. B. 397, 221, 527 s und 199, 294, 356 s) liegen sie verstreut. Grenze: ein Lauf je Anordnung der Reihenfolge, vier Läufe, kein Test auf Gleichheit.
+
+**Debug-Telemetrie an/aus (T-414):** dritter Arm der Serie, der Nachher-Baum mit `racing.ai_telemetry=1 racing.cap_log=1` (Zähler je Fahrer und die Zeitreihe `CAP`, eine Zeile je Kart etwa alle 0,1 s Rennzeit, in den Engine-Log). Gegen den Nachher-Arm: Median der Bildzeit **+3,4 %** (−1,5 bis +8,1 %, langsamer in 7 von 10 Paaren; Arm-Median 13,01 gegen 12,38 ms), P99 **−1,5 %** (−3,7 bis +3,9 %, 4 von 10). Gegen den Vorher-Arm +3,9 % (+0,7 bis +10,2 %, 9 von 10). **Kein belegbarer Einfluss auf den P99; im Median kleiner als die 10-%-Schwelle, aber ein kleiner Mehraufwand (etwa 0,6 ms) ist nicht ausgeschlossen.** Die Telemetrie ist ein Entwicklungsschalter (`dev_config`, in Release-Engines aus) und gehört nicht zur Spielerfahrung. Nicht gemessen: `racing.devtools=1`, `racing.weather_log=1` allein.
+
+**O-146: abgeschnittene Zeile.** `game/main/render_benchmark.lua` druckt jetzt zusätzlich zur unveränderten Zeile `RENDER_BENCHMARK_SECONDS` (sie bleibt für kurze Fenster die Quelle) bei mehr als 100 Sekunden Fenster `RENDER_BENCHMARK_SECONDS_PART` in Teilen zu 60 Sekunden; `tools/vfx_baseline.py` liest die Teile (`per_second_from_log`), sonst die Einzelzeile. **Gemessen im Engine-Lauf:** ein volles Rennen (Fenster 32 bis 852) hat eine Einzelzeile, die bei 3892 Zeichen endet und nicht mehr als JSON lesbar ist, und 14 Teile, die zusammen **821 Sekunden ohne Lücke** ergeben (vier Läufe, 820 bis 821 Werte). Geprüft in `tests/perf_benchmark.lua` (32 Prüfungen, Fall 3: 130 Sekunden in Teilen zu 60, 60 und 10; kurzes Fenster ohne Teile) und `tests/test_vfx_perf_compare.py` (23 Tests). Der Befehl `vfx_baseline.py perf` schreibt die Sekunden-Reihe auch jetzt nicht in seine JSON (anderer, älterer Pfad; `ab`, `arms` und `measure` tun es). Die Reihen der vier Rennen liegen als `baseline/perf-s535/long-{after,before,before2,after2}-per-second.json`.
+
+**O-147: warum die Welle später beginnt (Legendary Set, Seed 731, Iron Chorus).**
+
+- Die frühen Boxenanfragen des Vorher-Stands (vier Anfragen bis Rennsekunde 170, zwei fertige Wechsel in Runde 1 mit Schaden 0,41 und 0,30) sind **keine Verschleißstopps, sondern Schadensstopps nach einem Zusammenstoß in Runde 1**; `pit_threshold` ist 0,30. Die Verschleißwelle (Runde 3 und 4) ist in beiden Ständen vorhanden und beginnt um Rennsekunde 300: Vorher stehen dort 8 Anfragen insgesamt (4 davon schon vor 170 s), Nachher 11 (0 vor 270 s). Über das ganze Rennen gibt es in allen vier langen Läufen 18 Anfragen.
+- Mit Ereignissen (`racing.devtools=1`, RR_EV `tyre_damage`, `baseline/perf-s535/pitwave-o147/tyre_damage_*.txt`): **Vorher** Zusammenstoß zweier Karts bei 130,9 s mit je **0,300** Schaden (Fahrer 9 und 11, Fahrer 11 hatte schon 0,114 vom Start, Summe 0,414); **Nachher** ein Zusammenstoß bei 135,1 s mit je **0,298** (Fahrer 3 und 9) und kein Startschaden. 0,298 liegt knapp unter der Schwelle 0,30, 0,300 knapp darüber.
+- **Ausgeschlossen durch Gegenproben** (Nachher-Baum mit je einem Stück des Vorher-Stands, Seed 731, ein Lauf; in allen drei Fällen kam die frühe Welle **nicht** zurück, 0 Anfragen bis 190 s): `game/core/pit/damage.lua` (S5-12), `game/core/kart/controller.lua` und `tuning.lua` (S5-05, Bremsgefühl), `game/core/ai/special.lua` und `game/core/track/routes.lua` (S5-24 bis S5-26, Abkürzungen). Die beiden Rennen laufen schon in Runde 0 nicht mehr gleich (anderer Startzusammenstoß im Vorher-Stand): der Seed legt das Feld fest, nicht den Verlauf zwischen Bäumen mit geändertem Fahrverhalten.
+- **Folgerung:** Der Unterschied ist **kein Strategie- und kein Datenwechsel**, sondern ein Rennverlauf (ein Zusammenstoß mit 0,300 gegen 0,298 an der Schwelle). Das Verhalten der Strategie ist in beiden Ständen gleich (Verschleißwelle in Runde 3 und 4). Eine Bestätigung durch den Inhaber der Strategiepakete ist nicht mehr nötig; eine Folge für die Leistung gibt es nicht (oben). Das ist eine Aussage für diesen Seed; andere Seeds wurden nicht geprüft.
 
 ### 9.10 Wiederholung
 
@@ -319,6 +366,15 @@ python3 tools/vfx_baseline.py pool --scenario VFX-01 --series build/s535/ab,buil
 systemd-inhibit --what=idle:sleep python3 tools/vfx_perf_isolate.py run --out build/s535/iso --before-root build/s535/before --track iron_chorus --arms before,after --reps 4 --at 41,85,160,240
 systemd-inhibit --what=idle:sleep python3 benchmarks/defold-1.14.1/run-benchmark.py --project-root "$PWD" --engine "$PWD/build/engines/debug/combined/x86_64-linux/dmengine" --label long --out build/evidence/perf-s535-long --track iron_chorus --resolution 1280x800 --warmup 30 --measure 840 --display :95 --tool-root "$PWD" --config racing.difficulty=legendary_set --config racing.weather=off --config racing.race_seed=731
 systemd-inhibit --what=idle:sleep python3 tools/validation/pit_wave_profile.py build/s535/pitwave --before-root build/s535/before --reps 2
+```
+
+Nachtrag 9.11:
+
+```sh
+systemd-inhibit --what=idle:sleep python3 tools/vfx_baseline.py arms --out build/s535/ab3 --scenario VFX-01 --before-root build/s535/before --arms before,after,telemetry_on --reps 10 --radeon-only --max-other-cpu 20 --quiet-threshold 30
+python3 tools/vfx_baseline.py pool --scenario VFX-01 --series build/s535/ab,build/s535/ab2,build/s535/ab3 --a before --b after        # und --a after --b telemetry_on mit --series build/s535/ab3
+python3 tools/validation/pit_wave_profile.py build/s535/pitwave-ev --before-root build/s535/before --reps 1 --at 170 --config racing.devtools=1   # RR_EV-Zeilen mit den Reifenschäden
+# vier lange Rennen: run-benchmark.py wie oben, --project-root einmal build/s535/before (mit dem Benchmark-Modul des Nachher-Baums, neu gebaut), einmal der Arbeitsbaum; die Sekunden-Reihe:  vb.per_second_from_log(log_text)
 ```
 
 Alle Läufe einzeln nacheinander, nie zwei Engines gleichzeitig; vor und nach jedem Lauf Bildschirm (`kscreenlocker_greet`, `dpms`) und Fremdlast (`ps -eo pcpu,comm --sort=-pcpu`) prüfen; ein verschachteltes Xwayland braucht nach dem Start zwei Sekunden, bevor die Engine sich verbinden kann (`nested_display` wartet seit diesem Paket).

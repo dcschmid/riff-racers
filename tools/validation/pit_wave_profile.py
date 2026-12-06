@@ -50,7 +50,7 @@ def run(args):
             if not machine_state()['screen_ok']:
                 raise Blocked('screen locked')
             configs = ['racing.boot_mode=race', 'racing.autoplay=1', 'racing.track=iron_chorus', 'racing.profile_dump=1', 'racing.race_seed=' + SEED, 'racing.difficulty=legendary_set',
-                       'racing.weather=off', *BENCH, 'racing.profile_at=' + args.at]
+                       'racing.weather=off', *BENCH, 'racing.profile_at=' + args.at, *args.config]
             configs = ['%s=%s' % kv for kv in dict(c.split('=', 1) for c in configs).items()]
             project = (before_root if arm == 'before' else ROOT) / 'build/default/game.projectc'
             row: dict[str, Any] = dict(arm=arm, rep=rep, project=str(project))
@@ -98,6 +98,7 @@ def main():
     parser.add_argument('--reps', type=int, default=2)
     parser.add_argument('--at', default='60,120,170,190,210,230,250,270,300,340')
     parser.add_argument('--timeout', type=int, default=480)
+    parser.add_argument('--config', action='append', default=[], help='an extra engine option, e.g. racing.devtools=1 (RR_EV lines with the tyre damage events); repeatable')
     args = parser.parse_args()
     try:
         ensure_private_netns([sys.executable, *sys.argv])

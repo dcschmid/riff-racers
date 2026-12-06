@@ -512,6 +512,21 @@ def nvidia_probe_safe(pid):
     return probe
 
 
+def per_second_from_log(log_text):
+    """The median and the largest frame time of every race second of the window, from the engine log. A long window (an eleven-lap race) is printed in parts of 60 seconds
+    (`RENDER_BENCHMARK_SECONDS_PART`, S5-35 O-146) because the engine log cuts a line at about 3.9 kB; a short one is one `RENDER_BENCHMARK_SECONDS` line. [] if neither parses."""
+    parts = re.findall(r'RENDER_BENCHMARK_SECONDS_PART (\{[^\n]+\})', log_text)
+    lines = parts or re.findall(r'RENDER_BENCHMARK_SECONDS (\{[^\n]+\})', log_text)[:1]
+    out = []
+    try:
+        for line in lines:
+            packed = json.loads(line)
+            out += [dict(t=packed['first'] + i, median=m, max=x) for i, (m, x) in enumerate(zip(packed['median'], packed['max']))]
+    except (ValueError, KeyError, TypeError):
+        return []
+    return out
+
+
 def measure(scenario, label, root, out, display, args, status):
     """One scenario run on the game tree `root`, accepted only with the full GPU proof, a quiet machine and an unlocked screen; retried up to args.retries times."""
     done = out / (label + '.json')
@@ -552,13 +567,9 @@ def measure(scenario, label, root, out, display, args, status):
         stdout, stderr = proc.communicate()
         data = json.loads(done.read_text()) if done.exists() else {}
         log_text = (out / (label + '.log')).read_text(errors='replace') if (out / (label + '.log')).exists() else ''
-        seconds_line = re.search(r'RENDER_BENCHMARK_SECONDS (\{[^\n]+\})', log_text)
-        if seconds_line:
-            try:
-                packed = json.loads(seconds_line.group(1))
-                data['per_second'] = [dict(t=packed['first'] + i, median=m, max=x) for i, (m, x) in enumerate(zip(packed['median'], packed['max']))]
-            except (ValueError, KeyError, TypeError):
-                pass
+        per_second = per_second_from_log(log_text)
+        if per_second:
+            data['per_second'] = per_second
         recompute_gpu_busy(out / (label + '.samples.csv'), data)
         after = machine_state()
         host = data.get('host') or {}
@@ -954,6 +965,7 @@ ARM_CONFIGS = {
     'no_particles': ['racing.quality_override=particles=0'],      # the start smoke, the confetti, the density of the tyre smoke and the wheel spray (their field never goes below 0.45)
     'no_sparks': ['racing.quality_override=sparks=0'],            # the contact sparks and the spark emitters
     'no_smoke': ['racing.quality_override=smoke=0'],              # the smoke emitters of fx.lua
+    'telemetry_on': ['racing.ai_telemetry=1', 'racing.cap_log=1'],      # (S5-35, T-414) the debug telemetry: per-driver counters and the CAP time series (a line per kart about every 0.1 s race time); the after tree with it on against `after` with it off
 }
 
 

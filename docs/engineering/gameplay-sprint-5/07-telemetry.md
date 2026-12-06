@@ -813,7 +813,7 @@ Rohdaten `baseline/S5-33-rewind-raw.txt.gz` (50 Rennen, `RW`-Zeilen), Auswertung
 | T-406 | REDUCED MOTION im Rennen (`racing.menu_reduced=1`, Iron Chorus, `CAPCOMFORT`) | Partikelanteil 1,0 gegen 0,5; Quellen 18 bis 20 gegen 8 bis 9; 2 Rennbilder der Rampe |
 
 
-## 46. S5-35: Leistung auf der Radeon 890M, Nachher gegen Vorher (T-407..T-414)
+## 46. S5-35: Leistung auf der Radeon 890M, Nachher gegen Vorher (T-407..T-419)
 
 Belege und Zahlen: `09-performance.md` §9, Rohdaten `baseline/perf-s535/`. Messwerte stammen aus echten Engine-Läufen (Debug-Engine Defold 1.14.1, Radeon 890M); keine Zeile gilt für eine andere GPU.
 
@@ -826,4 +826,9 @@ Belege und Zahlen: `09-performance.md` §9, Rohdaten `baseline/perf-s535/`. Mess
 | T-411 | Langes Rennen: Legendary Set, 11 Runden, 12 Fahrer, Fenster Rennsekunde 32 bis 853, drei Läufe | 800 Seed 731: 76,5 fps, P99 28,7 ms; 720 Seed 731: 74,6 fps, P99 29,3 ms; 800 zufälliger Seed bei 14,4 % Fremdlast: 67,6 fps |
 | T-412 | Speicher im langen Rennen (fünf Abschnitte) | RSS 452 → 471 MiB (+19 MiB in 14 min, die Hälfte in den ersten zwei Minuten), HWM 474 bis 476; VRAM 179 / 173 MiB und GTT 251 bis 254 MiB flach |
 | T-413 | Pitstop-Welle, zehn Profilerbilder je Lauf, zwei Läufe je Arm (`pit_wave_profile.py`) | Bilder mit Boxenaktivität nicht teurer (Nachher 11,4 gegen 13,7 ms Step, Vorher 13,5 gegen 14,4); Nachher beginnt die Welle um Sekunde 300 statt vor 170; Höchstwert je Sekunde in der ersten Welle +5 bis 10 % gegen ruhige Abschnitte |
-| T-414 | Debug-Telemetrie an/aus | `NOT TESTED` |
+| T-414 | Debug-Telemetrie an/aus: Nachher-Baum mit `racing.ai_telemetry=1 racing.cap_log=1` gegen ohne, Iron Chorus 800 trocken, Seed 731, zehn Paare (`vfx_baseline.py arms`, Arm `telemetry_on`) | Median +3,4 % (−1,5 bis +8,1 %, 7 von 10 langsamer), P99 −1,5 % (−3,7 bis +3,9 %); kein belegbarer Einfluss (unter 10 %) |
+| T-415 | Vorher/Nachher, zehn weitere Paare VFX-01 und gepoolt mit den 7 früheren (Nachtrag 2026-12-06) | 10 Paare: Median +1,8 % (−4,3 bis +6,1 %), P99 +1,5 %; 17 Paare: +2,9 % (−4,3 bis +9,7 %), P99 +2,0 %; keine Regression belegt |
+| T-416 | Vier volle Rennen (Legendary Set, 11 Runden, Seed 731, 800, Fenster 32 bis 852 s; Nachher, Vorher, Vorher, Nachher) | Vorher 85,6 und 86,5 fps (Median 11,54 / 11,40 ms, P99 25,0 / 24,7), Nachher 85,9 fps (11,47 ms, P99 24,7) bei 1,1 bis 1,2 % Fremdlast; Nachher 1: 80,9 fps bei 5,2 % |
+| T-417 | Sekunden-Reihe der vier Rennen, Fenster der Boxenwelle gegen ruhige Fenster | Nachher 1: Welle 280 bis 420 s 1,5 bis 2 ms über 60 bis 160 s; Nachher 2: ≈ 1 ms, gleich hoch wie 420 bis 600 s; Vorher: keine Erhöhung; keine Last an der Welle belegt |
+| T-418 | Ereignisse `tyre_damage` (RR_EV) bis Rennsekunde 170 und Gegenproben (`damage.lua`, `controller.lua` und `tuning.lua`, `special.lua` und `routes.lua` aus dem Vorher-Stand) | Vorher: Zusammenstoß bei 130,9 s mit 0,300 Schaden (Schwelle 0,30) → Schadensstopp in Runde 1; Nachher: 0,298 bei 135,1 s → kein Stopp; die drei Gegenproben bringen die frühe Welle nicht zurück |
+| T-419 | O-146: Sekunden-Zeile im Engine-Log eines vollen Rennens | Einzelzeile bei 3892 Zeichen abgeschnitten; 14 Teile `RENDER_BENCHMARK_SECONDS_PART` ergeben 821 Sekunden ohne Lücke |

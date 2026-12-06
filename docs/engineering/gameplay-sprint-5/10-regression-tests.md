@@ -381,6 +381,9 @@ PAD_SIZE=1280x720 PAD_SHOT=PIT_APPROACH+1.0 PAD_HUD=1 xvfb-run -a -s "-screen 0 
 | RC-F4 | Langes Rennen: `benchmarks/defold-1.14.1/run-benchmark.py … --measure 840 --config racing.difficulty=legendary_set --config racing.race_seed=731`, beide Auflösungen |
 | RC-F5 | Pitstop-Welle: `tools/validation/pit_wave_profile.py <Ordner> --before-root <Baum> --reps 2` |
 | RC-F6 | Vor jedem Lauf und jeder Wiederholung: Bildschirm entsperrt (`kscreenlocker_greet`, `dpms`), Läufe unter `systemd-inhibit --what=idle:sleep`, nie zwei Engines gleichzeitig, Fremdlast notieren; Läufe bei gesperrtem Bildschirm sind ungültig |
-| RC-F7 | Im Lauf dieses Pakets keine Spiel-, `game.project`- oder KI-Änderung: `git diff 148ca0a5 -- game game.project assets` leer, `protected-paths.sha256` unverändert |
+| RC-F7 | Im Lauf dieses Pakets keine Spiel-, `game.project`- oder KI-Änderung: `git diff 148ca0a5 -- game game.project assets` leer (seit dem Nachtrag 2026-12-06 mit der einen Ausnahme `game/main/render_benchmark.lua`, O-146), `protected-paths.sha256` unverändert |
+| RC-F8 | Telemetrie an/aus: `tools/vfx_baseline.py arms … --arms before,after,telemetry_on --reps 10` (Arm `telemetry_on` = `racing.ai_telemetry=1 racing.cap_log=1`), danach `pool --a after --b telemetry_on` |
+| RC-F9 | Sekunden-Reihe eines langen Rennens: `run-benchmark.py … --measure 840`, danach `vfx_baseline.per_second_from_log(log)` muss die Sekunden ohne Lücke liefern (Teile `RENDER_BENCHMARK_SECONDS_PART`); Lua-Test `tests/perf_benchmark.lua` (Fall 3), Python-Test `tests/test_vfx_perf_compare.py` |
+| RC-F10 | Boxenwelle mit Ereignissen: `pit_wave_profile.py … --config racing.devtools=1`, danach `RR_EV`-Zeilen `tyre_damage` (Ursache früher Schadensstopps) |
 
-Es gibt keinen Lua-Test dieses Pakets: es wurde keine Spiellogik verändert.
+Lua-Test dieses Pakets: nur `tests/perf_benchmark.lua` (Fall 3, Teile der Sekunden-Zeile); es wurde keine Spiellogik verändert.
