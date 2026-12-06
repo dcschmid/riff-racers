@@ -2,6 +2,7 @@
 """S5U-08: stage one Bob-built macOS `.app` for testers and for butler, apart from the build system. Nothing is uploaded.
 
     python3 tools/release/stage_macos.py --arch intel|arm64 --app "<dir>/RIFF RACERS.app" [--out dist/s5u08-macos-<arch>]
+    python3 tools/release/stage_macos.py --arch intel|arm64 --app "<dir>/RIFF RACERS.app" --release dist/beta/<version>     # S5U-11: add it to a built release
 
 The staging folder holds exactly one `.app` next to the notices of the other desktop packages; the build settings are read back from the app itself
 (game.projectc), never recomputed from the working tree. Only the real executable gets 0755. A ZIP with the Unix modes is written beside the folder.
@@ -9,6 +10,7 @@ The staging folder holds exactly one `.app` next to the notices of the other des
 import argparse
 import configparser
 import hashlib
+import json
 import plistlib
 import shutil
 import struct
@@ -18,8 +20,8 @@ import zipfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from release import runtime
-from release.versioning import ROOT, identity, read_version
+from release import packaging, runtime
+from release.versioning import ROOT, dump, identity, read_version
 
 ARCH = {'intel': dict(cpu=0x01000007, name='x86_64', label='macOS-Intel', key='macos-intel'),
         'arm64': dict(cpu=0x0100000C, name='arm64', label='macOS-AppleSilicon', key='macos-arm64')}
@@ -89,6 +91,31 @@ def stage(app, arch, out):
     return out, metadata
 
 
+def into_release(app, arch, output):
+    """S5U-11: stage the app as `<release>/macos-<arch>/RiffRacers`, zip it like the other platforms and record it in the release manifest.
+    The app must come from the very build the release manifest describes (commit, build id, fingerprint, version, channel, distribution)."""
+    output = Path(output)
+    path = output / 'manifests/release.json'
+    release = json.loads(path.read_text())
+    key = ARCH[arch]['key']
+    if packaging.KEYS[key] in release['platforms']: raise ValueError(key + ' is already part of this release; rebuild the release to replace it')
+    if not (app / 'Contents/Resources/game.projectc').is_file(): raise ValueError('not a built app: Contents/Resources/game.projectc is missing')
+    built = dict(settings(app)['release'])
+    version = plistlib.loads((app / 'Contents/Info.plist').read_bytes()).get('CFBundleShortVersionString')
+    wanted = dict(commit=release['commit'], build_id=release['build_id'], source_fingerprint=release['source_fingerprint'], channel=release['channel'], distribution=release['distribution'])
+    problems = ['%s: the app says %r, the release says %r' % (name, built.get(name), value) for name, value in wanted.items() if built.get(name) != value]
+    if version != release['version']: problems.append('version: the app says %r, the release says %r' % (version, release['version']))
+    if problems: raise ValueError('the app does not belong to this release: ' + '; '.join(problems))
+    folder, metadata = stage(app, arch, output / key / 'RiffRacers')
+    artifact = packaging.package(folder, output / 'packages' / packaging.filename(release['version'], release['channel'], key), release['source_date_epoch'], key)
+    artifact['distribution'] = release['distribution']
+    release['platforms'][packaging.KEYS[key]] = artifact
+    release['platforms'] = dict(sorted(release['platforms'].items()))
+    dump(path, release)
+    with (output / 'checksums/SHA256SUMS.txt').open('a') as sums: sums.write(artifact['sha256'] + '  packages/' + artifact['filename'] + '\n')
+    return folder, artifact
+
+
 def checksums(folder):
     lines = ['%s  %s' % (hashlib.sha256(p.read_bytes()).hexdigest(), p.relative_to(folder).as_posix()) for p in sorted(folder.rglob('*')) if p.is_file() and p.name != 'SHA256SUMS.txt']
     (folder / 'SHA256SUMS.txt').write_text('\n'.join(lines) + '\n')
@@ -113,7 +140,11 @@ def main(argv=None):
     parser.add_argument('--arch', choices=ARCH, required=True)
     parser.add_argument('--app', required=True, type=Path)
     parser.add_argument('--out', type=Path)
+    parser.add_argument('--release', type=Path, help='add the app to this built release folder (dist/<channel>/<version>) instead of a free staging folder')
     args = parser.parse_args(argv)
+    if args.release:
+        folder, artifact = into_release(args.app, args.arch, args.release)
+        print('added %s to %s (%s, %d bytes)' % (args.arch, args.release, artifact['filename'], artifact['size'])); return
     out = args.out or ROOT / 'dist' / ('s5u08-macos-' + args.arch)
     folder, metadata = stage(args.app, args.arch, out)
     count = checksums(folder)

@@ -3,7 +3,9 @@
   "_comment": "Allowlist of the only itch.io projects and channels the deploy script may push to. No secrets belong here: the API key stays in the owner's butler login (~/.config/itch) or in BUTLER_API_KEY and is never read, printed or stored by the script.",
   "channels": {
     "windows": "windows-x86_64",
-    "linux": "linux-x86_64"
+    "linux": "linux-x86_64",
+    "macos-intel": "macos-x86_64",
+    "macos-arm64": "macos-arm64"
   },
   "targets": {
     "public": {

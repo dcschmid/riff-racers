@@ -7,8 +7,9 @@ from release.runtime import sha256
 from release.versioning import ROOT, dump
 
 EDITION = 'alpha'   # E-3: the public wordmark is "Alpha" (was "Demo"); the launcher/updater contract still reads the old "RiffRacers-Demo-v" prefix (launcher/src/manifest.rs) and is not part of the alpha ZIPs (E-4)
-LABELS = {'linux': 'Linux-x86_64', 'windows': 'Windows-x86_64', 'html5': 'HTML5'}
-KEYS = {'linux': 'linux-x86_64', 'windows': 'windows-x86_64', 'html5': 'html5'}
+LABELS = {'linux': 'Linux-x86_64', 'windows': 'Windows-x86_64', 'html5': 'HTML5', 'macos-intel': 'macOS-Intel', 'macos-arm64': 'macOS-AppleSilicon'}
+KEYS = {'linux': 'linux-x86_64', 'windows': 'windows-x86_64', 'html5': 'html5', 'macos-intel': 'macos-x86_64', 'macos-arm64': 'macos-arm64'}
+MAC = ('macos-intel', 'macos-arm64')       # S5U-11: bundles built by Bob on Linux and staged by stage_macos.py; they are not part of build.py's PLATFORMS
 
 
 def filename(version, channel, platform):
@@ -32,7 +33,7 @@ def package(bundle, destination, epoch, platform):
                 name = relative if platform == 'html5' else 'RiffRacers/' + relative
                 info = zipfile.ZipInfo(name, date)
                 info.create_system = 3
-                mode = 0o755 if platform == 'linux' and (path.stat().st_mode & 0o111) else 0o644
+                mode = 0o755 if (platform == 'linux' or platform in MAC) and (path.stat().st_mode & 0o111) else 0o644
                 info.external_attr = (0o100000 | mode) << 16
                 info.compress_type = zipfile.ZIP_DEFLATED
                 archive.writestr(info, path.read_bytes(), compress_type=zipfile.ZIP_DEFLATED, compresslevel=9)
@@ -54,7 +55,7 @@ def inventory(bundle, platform):
         if path.is_symlink(): raise ValueError('Inventory cannot contain symlinks')
         if path.is_file() and path != bundle / 'package-files.json':
             entries.append(dict(path=path.relative_to(bundle).as_posix(), size=path.stat().st_size,
-                                sha256=sha256(path), executable=bool(platform == 'linux' and path.stat().st_mode & 0o111)))
+                                sha256=sha256(path), executable=bool((platform == 'linux' or platform in MAC) and path.stat().st_mode & 0o111)))
     dump(bundle / 'package-files.json', dict(schema_version=1, files=entries))
 
 

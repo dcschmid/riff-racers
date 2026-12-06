@@ -4,7 +4,8 @@
     publish_itch.py <version> <channel>                          # validate: local checks only, no network, no butler (default)
     publish_itch.py <version> <channel> --mode dry-run           # plus `butler push --dry-run` for both bundles (offline, no login)
     publish_itch.py <version> <channel> --mode push --target test|public --rc-manifest FILE \
-        --approve-version V --approve-commit C --approve-hash-windows H --approve-hash-linux H [--confirm-public] [--only windows|linux] [--hidden]
+        --approve-version V --approve-commit C --approve-hash-windows H --approve-hash-linux H [--approve-hash-macos-intel H --approve-hash-macos-arm64 H] \
+        [--confirm-public] [--only windows|linux|macos-arm64|macos-intel] [--hidden]
 
 What is pushed: the unpacked bundle folder `dist/<channel>/<version>/<linux|windows>/RiffRacers`, never a ZIP, to the fixed itch.io channels `windows` and
 `linux` (no version in the channel name) of a project from `itch-targets.json` (the allowlist). `--version` is the release manifest's `version_full`, e.g.
@@ -22,6 +23,7 @@ import json
 import os
 import re
 import shutil
+import struct
 import subprocess
 import sys
 import time
@@ -36,10 +38,30 @@ CONFIG = ROOT / 'tools/release/itch-targets.json'
 LOCK = ROOT / 'tools/release/butler-lock.json'
 LEDGER = ROOT / 'docs/releases/alpha/artifacts/ledger/deploy-ledger.json'
 GATE = ROOT / 'docs/releases/alpha/release-gate.md'
-ORDER = ('windows', 'linux')                                   # itch channel names, in push order
+ORDER = ('windows', 'linux', 'macos-arm64', 'macos-intel')     # itch channel names, in push order; Windows and Linux are required, the macOS ones only when the release holds them (S5U-11)
+REQUIRED = ('windows', 'linux')
+CHANNEL_PLATFORM = {'windows': 'windows-x86_64', 'linux': 'linux-x86_64', 'macos-intel': 'macos-x86_64', 'macos-arm64': 'macos-arm64'}
 PROJECT = re.compile(r'[a-z0-9_-]+/[a-z0-9_-]+')
 COMMON = ('game.arcd', 'game.projectc', 'game.dmanifest', 'build-info.txt', 'README.txt', 'THIRD_PARTY_NOTICES.txt')
+MAC_COMMON = ('build-info.txt', 'README.txt', 'THIRD_PARTY_NOTICES.txt')                # the engine data lives inside the .app
 PUBLIC_ONLY = ('LICENSE.txt', 'FEEDBACK.txt')
+MAC_CPU = {'macos-intel': 0x01000007, 'macos-arm64': 0x0100000C}                           # Mach-O cpu type of the program file
+
+
+def mac_problems(folder, name):
+    """A staged macOS bundle holds exactly one .app whose program file is a thin Mach-O of the right CPU and is executable (the ZIP keeps the Unix mode)."""
+    apps = [p for p in folder.iterdir() if p.suffix == '.app']
+    if len(apps) != 1: return ['the folder must hold exactly one .app, found %d' % len(apps)]
+    app = apps[0]
+    problems = []
+    for needed in ('Contents/Info.plist', 'Contents/Resources/game.projectc', 'Contents/Resources/game.arcd', 'Contents/Resources/game.dmanifest'):
+        if not (app / needed).is_file(): problems.append('app file missing: ' + needed)
+    programs = [p for p in (app / 'Contents/MacOS').glob('*') if p.is_file()] if (app / 'Contents/MacOS').is_dir() else []
+    if len(programs) != 1: return problems + ['Contents/MacOS must hold exactly one program file']
+    head = programs[0].read_bytes()[:8]
+    if len(head) < 8 or struct.unpack('<I', head[:4])[0] != 0xFEEDFACF or struct.unpack('<i', head[4:8])[0] & 0xFFFFFFFF != MAC_CPU[name]: problems.append('program file is not a 64-bit Mach-O file for %s' % name)
+    if not programs[0].stat().st_mode & 0o111: problems.append('program file is not executable')
+    return problems
 
 
 class Refusal(ValueError):
@@ -48,7 +70,7 @@ class Refusal(ValueError):
 
 def load_config(path=CONFIG):
     config = json.loads(Path(path).read_text())
-    if config.get('channels') != {'windows': 'windows-x86_64', 'linux': 'linux-x86_64'}: raise Refusal('itch-targets.json: channels must be exactly windows and linux')
+    if config.get('channels') not in ({'windows': 'windows-x86_64', 'linux': 'linux-x86_64'}, CHANNEL_PLATFORM): raise Refusal('itch-targets.json: channels must be windows and linux, optionally macos-intel and macos-arm64')
     projects = {}
     for name in ('public', 'test'):
         project = config['targets'][name]['project']
@@ -70,7 +92,8 @@ def inspect(version, channel, public=False, root=ROOT):
     if release.get('version') != base_version or release.get('channel') != channel: problems.append('release manifest names another version or channel')
     if version not in (base_version, release.get('version_full', base_version)): problems.append('version %s is not the manifest version %s' % (version, release.get('version_full')))
     if release.get('dirty'): problems.append('the build was made from a dirty working tree')
-    if set(release.get('platforms', {})) != set(KEYS.values()) - {'html5'}: problems.append('the manifest must hold exactly Windows and Linux')
+    held = set(release.get('platforms', {}))
+    if not {CHANNEL_PLATFORM[c] for c in REQUIRED} <= held or held - set(CHANNEL_PLATFORM.values()): problems.append('the manifest must hold Windows and Linux and may hold the two macOS builds, nothing else')
     for key, artifact in sorted(release.get('platforms', {}).items()):
         name = rc_manifest.DIRECTORY.get(key)
         if artifact.get('distribution') != 'itch': problems.append('%s: not an itch distribution build' % key)
@@ -79,13 +102,17 @@ def inspect(version, channel, public=False, root=ROOT):
         if sha256(package) != artifact['sha256'] or package.stat().st_size != artifact['size']: problems.append('%s: package does not match the release manifest' % key)
         folder = output / str(name) / 'RiffRacers'
         if not folder.is_dir() or not any(folder.iterdir()): problems.append('%s: bundle folder missing or empty' % key); continue
-        for needed in COMMON + (PUBLIC_ONLY if public else ()):
+        mac = name.startswith('macos')
+        for needed in (MAC_COMMON if mac else COMMON) + (PUBLIC_ONLY if public else ()):
             if not (folder / needed).is_file(): problems.append('%s: required file missing: %s' % (key, needed))
         info = {}
         if (folder / 'build-info.txt').is_file():
             info = dict(line.split('=', 1) for line in (folder / 'build-info.txt').read_text().splitlines() if '=' in line)
         if info.get('PLATFORM') != name: problems.append('%s: build-info.txt says platform %r (swapped bundles?)' % (key, info.get('PLATFORM')))
         if info.get('COMMIT') != release.get('commit') or info.get('GAME_VERSION') != base_version: problems.append('%s: build-info.txt does not match the release manifest' % key)
+        if mac:
+            problems += ['%s: %s' % (key, p) for p in mac_problems(folder, name)]
+            continue
         executable = folder / ('RIFFRACERS.x86_64' if name == 'linux' else 'RiffRacers.exe')
         if not executable.is_file(): problems.append('%s: game executable missing' % key)
         else:
@@ -174,6 +201,7 @@ def main(argv=None, run=execute, root=ROOT, config=CONFIG, ledger_path=LEDGER, g
     parser.add_argument('--rc-manifest'); parser.add_argument('--butler', default=shutil.which('butler'))
     parser.add_argument('--approve-version'); parser.add_argument('--approve-commit')
     parser.add_argument('--approve-hash-windows'); parser.add_argument('--approve-hash-linux')
+    parser.add_argument('--approve-hash-macos-intel'); parser.add_argument('--approve-hash-macos-arm64')
     parser.add_argument('--confirm-public', action='store_true'); parser.add_argument('--allow-stale', action='store_true')
     parser.add_argument('--waive-rehearsal', metavar='REASON', help='public pushes only: the owner waives the rehearsal on the test target; the reason is printed and written into the ledger')
     parser.add_argument('--only', choices=ORDER); parser.add_argument('--hidden', action='store_true')
@@ -187,8 +215,9 @@ def main(argv=None, run=execute, root=ROOT, config=CONFIG, ledger_path=LEDGER, g
         manifest, more = check_manifest(release, args.rc_manifest, root); problems += more
     for line in problems: print('PROBLEM', line)
     if problems: raise Refusal('validation failed (%d problems); nothing was pushed' % len(problems))
-    folders = {c: root / 'dist' / args.channel / release['version'] / rc_manifest.DIRECTORY[KEYS[c]] / 'RiffRacers' for c in ORDER}
-    print('VALIDATE: %s %s, commit %s, both bundles complete, packages match the release manifest' % (release.get('version_full') or release['version'], args.channel, release['commit'][:12]))
+    channels = tuple(c for c in ORDER if KEYS[c] in release['platforms'])                  # the channels this release holds, in push order
+    folders = {c: root / 'dist' / args.channel / release['version'] / rc_manifest.DIRECTORY[KEYS[c]] / 'RiffRacers' for c in channels}
+    print('VALIDATE: %s %s, commit %s, all %d bundles complete, packages match the release manifest' % (release.get('version_full') or release['version'], args.channel, release['commit'][:12], len(channels)))
     if mode == 'validate':
         print('Nothing was pushed; no network and no butler used.'); return 0
     project = (projects[args.target] if args.target else None) or 'example/project'       # a dry run contacts nobody; the name is only printed
@@ -197,7 +226,7 @@ def main(argv=None, run=execute, root=ROOT, config=CONFIG, ledger_path=LEDGER, g
     if check_binary: check_butler(args.butler)
     version = release.get('version_full', release['version'])
     if mode == 'dry-run':
-        for channel in ORDER:
+        for channel in channels:
             result = run([args.butler, 'push', '--dry-run', '--assume-yes', str(folders[channel]), '%s:%s' % (project, channel), '--userversion', version])
             found = re.search(r'Would push .*? \((\d+) files', result.stdout + result.stderr)
             if result.returncode != 0 or not found: raise Refusal('butler dry run failed for %s' % channel)
@@ -206,11 +235,13 @@ def main(argv=None, run=execute, root=ROOT, config=CONFIG, ledger_path=LEDGER, g
             if int(found[1]) != expected: raise Refusal('butler would push %s files but the folder holds %d (ignore rules?)' % (found[1], expected))
         print('Nothing was pushed.'); return 0
     # ---- real push: every gate before the first byte leaves the machine
-    asked = {'version': args.approve_version, 'commit': args.approve_commit, 'windows': args.approve_hash_windows, 'linux': args.approve_hash_linux}
-    if None in asked.values(): raise Refusal('a push needs --approve-version, --approve-commit, --approve-hash-windows and --approve-hash-linux')
+    given = {'windows': args.approve_hash_windows, 'linux': args.approve_hash_linux, 'macos-intel': args.approve_hash_macos_intel, 'macos-arm64': args.approve_hash_macos_arm64}
+    asked = {'version': args.approve_version, 'commit': args.approve_commit, **{c: given[c] for c in channels}}
+    if None in asked.values(): raise Refusal('a push needs --approve-version, --approve-commit and one --approve-hash-<channel> for every channel of the release (%s)' % ', '.join(channels))
+    if {c for c, h in given.items() if h} - set(channels): raise Refusal('a hash was approved for a channel this release does not hold')
     if asked['version'] != version: raise Refusal('approved version %r is not the manifest version %r' % (asked['version'], version))
     if len(asked['commit']) < 12 or not release['commit'].startswith(asked['commit']): raise Refusal('approved commit does not match the build commit %s' % release['commit'][:12])
-    for channel in ORDER:
+    for channel in channels:
         if asked[channel] != release['platforms'][KEYS[channel]]['sha256']: raise Refusal('approved %s hash does not match the package hash' % channel)
     if not manifest: raise Refusal('a push needs --rc-manifest (the recorded manifest of the tested files)')
     if manifest['status'] != 'frozen' and not (args.target == 'test' and args.allow_stale): raise Refusal('the RC manifest is %s, not frozen' % manifest['status'])
@@ -224,10 +255,11 @@ def main(argv=None, run=execute, root=ROOT, config=CONFIG, ledger_path=LEDGER, g
             print('REHEARSAL WAIVED by the owner: %s' % args.waive_rehearsal)
         else:
             rehearsal = pushed(ledger, projects['test'] or '', version, manifest_sha) if projects['test'] else {}
-            if set(rehearsal) != set(ORDER): raise Refusal('no finished rehearsal of this exact content on the test target (both channels) in the ledger')
+            if set(rehearsal) != set(channels): raise Refusal('no finished rehearsal of this exact content on the test target (every channel of the release) in the ledger')
     done = pushed(ledger, project, version, manifest_sha)
-    todo = [c for c in ORDER if c not in done and (not args.only or c == args.only)]
-    if args.only and args.only == 'linux' and 'windows' not in done: raise Refusal('--only linux needs windows already pushed with this content (a retry, not a new release)')
+    if args.only and args.only not in channels: raise Refusal('--only %s: this release does not hold that channel' % args.only)
+    todo = [c for c in channels if c not in done and (not args.only or c == args.only)]
+    if args.only and any(c not in done for c in channels[:channels.index(args.only)]): raise Refusal('--only %s needs every channel before it already pushed with this content (a retry, not a new release)' % args.only)
     for channel in done: print('SKIP %s: already pushed with this content' % channel)
     for channel in todo:
         command = [args.butler, 'push', '--assume-yes', str(folders[channel]), '%s:%s' % (project, channel), '--userversion', version] + (['--hidden'] if args.hidden else [])
@@ -244,7 +276,7 @@ def main(argv=None, run=execute, root=ROOT, config=CONFIG, ledger_path=LEDGER, g
             return 2
         print('CONFIRMED %s: butler status shows the processed build at %s' % (channel, version))
     final = pushed(load_ledger(ledger_path), project, version, manifest_sha)
-    complete = set(final) == set(ORDER)
+    complete = set(final) == set(channels)
     print('RELEASE %s: %s' % ('COMPLETE' if complete else 'INCOMPLETE', ', '.join(sorted(final)) or 'no channel'))
     return 0 if complete else 2
 
