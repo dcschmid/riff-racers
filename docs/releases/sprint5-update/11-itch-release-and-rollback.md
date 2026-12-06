@@ -49,8 +49,9 @@ Linux und Windows wurden als Differenz zum Vorgänger (`0.1.0-alpha.1`) hochgela
 
 | Punkt | Stand |
 |---|---|
-| Download aus itch.io (itch-App und manuell), Entpacken, Start, `verify_download.py` | **NOT RUN** (kein Download nach dem Push; `verify_download.py` kennt macOS nicht) |
-| Update von `0.1.0-alpha.1` über die itch-App und der Ingame-Update-Hinweis | **NOT RUN** |
+| Download aus itch.io, `verify_download.py` | **PASS** für alle vier Kanäle (§9) |
+| Ingame-Update-Hinweis des ausgelieferten `0.1.0-alpha.1` | **PASS** auf Linux (§9) |
+| Installieren und Aktualisieren **mit der itch-App** (Flatpak `io.itch.itch` ist installiert, wurde nicht bedient), manueller ZIP-Download von der Seite | **NOT RUN** |
 | Windows auf echter Hardware | **NOT TESTED** (nur Wine, S5U-10) |
 | macOS Intel und Apple Silicon: Start, Gatekeeper, Rendering, Eingabe, Audio | **NOT TESTED**; Testblatt `macos-tester-checklist.md` offen |
 | Itch-Seite: Plattform-Haken, Seitentext, macOS-Hinweis | **Inhaber im Dashboard**, offen |
@@ -71,3 +72,19 @@ Linux und Windows wurden als Differenz zum Vorgänger (`0.1.0-alpha.1`) hochgela
 ## 8. Nach dem Push
 
 Die Datei `docs/releases/alpha/release-gate.md` und das Ledger wurden erst **nach** dem Einfrieren geändert; der Commit dieser Dokumente verschiebt `HEAD`, die Builds bleiben `7c36f2c9`. Pull-Request #5 ist **nicht** gemergt und es gibt **keinen** GitHub-Release; beides nur auf Anweisung des Inhabers.
+
+## 9. Nachtrag: Download-Probe (2026-12-06, nach dem Push)
+
+Alle Läufe auf dieser Maschine; `butler fetch` lädt über den Konto-Zugang des Inhabers den neuesten Build des Kanals von itch.io (kein Browser, keine itch-App).
+
+| Prüfung | Ergebnis |
+|---|---|
+| `butler fetch brimframe/riff-racers:<Kanal>` für `windows`, `linux`, `macos-arm64`, `macos-intel` | alle vier erfolgreich (57, 103, 57, 57 Dateien) |
+| `verify_download.py rc-manifest.json --platform <…>` je Kanal (jede Datei: Größe, SHA-256, Ausführbit; keine fremden, keine fehlenden Dateien) | **PASS** ×4 („every file matches“). Dafür kennt `verify_download.py` jetzt auch `macos-x86_64` und `macos-arm64` |
+| `https://api.itch.io/wharf/latest?target=brimframe/riff-racers&channel_name=<Kanal>` | `{"latest":"0.2.0-alpha.1"}` für alle vier Kanäle |
+| Das **ausgelieferte `0.1.0-alpha.1`** (Linux, aus dem Archiv, Commit `1db484ef`) startet gegen die echte itch.io-API | Hauptmenü zeigt **„UPDATE AVAILABLE — 0.2.0-alpha.1 is out. You have 0.1.0-alpha.1.“** mit „VISIT DOWNLOAD PAGE“ und „LATER“ (`update-notice-0.1.0-alpha.1.jpg`) |
+| Der von itch.io heruntergeladene Linux-Build startet über `riff-racers` | Hauptmenü ohne Hinweis, da aktuell (`downloaded-linux-0.2.0-alpha.1-mainmenu.jpg`); keine Fehlerzeile im Engine-Log |
+
+**Befund F-5 (kein Fehler im Ausgelieferten, aber eine Lücke):** `game/core/update_check.lua` kennt nur die Kanäle `windows` und `linux` (`channel_for`). Die macOS-Builds fragen daher **nie** nach einem Update und zeigen keinen Hinweis; sie melden „no itch.io channel for this platform“, schaden also nicht. Eine spätere Version könnte `Darwin` und die Architektur (`[release] architecture`) auf `macos-arm64`/`macos-intel` abbilden. Geändert wurde das nicht (Spielcode, nicht beauftragt, und es würde den eingefrorenen Build verändern).
+
+**Offen:** das Aktualisieren **mit der itch-App** (Wharf-Patch von Build #2554711 auf #2619743) und der manuelle ZIP-Download der Seite. `butler status` zeigt, dass itch.io die Linux- und Windows-Builds als Patch zum Vorgänger angelegt hat; ob die App ihn anwendet, ist nicht gesehen. Sinnvoller Ablauf für den Inhaber: App öffnen, `RIFF RACERS` aktualisieren lassen, starten, Versionszeile prüfen.
