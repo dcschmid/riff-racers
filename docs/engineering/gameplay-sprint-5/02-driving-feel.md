@@ -387,7 +387,7 @@ Beobachtungen B-2, B-3 und B-4 sollten angegangen werden, und ein frischer Satz 
 
 ## 10. S5-06: Lenkung und Controller-Latenz (Messung, Befund, Entscheidung)
 
-Stand: 2026-12-02, Start-Commit `6a98dbe7`. Werkzeuge: `tools/validation/steering_probe.lua` (Messung, Ausgabe `baseline/S5-06-steering-probe.txt`), `tools/validation/steering_demand.lua` (Lenkbedarf der Strecken, `baseline/S5-06-track-steer-demand.txt`), `tests/steering_feel.lua` (175 Assertions, Lua 5.4 und LuaJIT, in `lua_modules.py` CORE). Alle Szenen ohne Zufall, 60 Hz, ebener Boden, derselbe Controller wie im Rennen (`game/core/kart/controller.lua`), die Eingaben durch das echte `game/core/kart/input.lua` und `input_preferences.lua`.
+Stand: 2026-12-02, Start-Commit `6a98dbe7`. Werkzeuge: `tools/validation/steering_probe.lua` (Messung, Ausgabe `baseline/S5-06-steering-probe-before.txt` (vor dem Totbereich, O-27) und `baseline/S5-06-steering-probe-after.txt` (danach)), `tools/validation/steering_demand.lua` (Lenkbedarf der Strecken, `baseline/S5-06-track-steer-demand.txt`), `tests/steering_feel.lua` (175 Assertions, Lua 5.4 und LuaJIT, in `lua_modules.py` CORE). Alle Szenen ohne Zufall, 60 Hz, ebener Boden, derselbe Controller wie im Rennen (`game/core/kart/controller.lua`), die Eingaben durch das echte `game/core/kart/input.lua` und `input_preferences.lua`.
 
 ### 10.1 Ist-Zustand (belegt am Quelltext)
 
@@ -400,7 +400,7 @@ Der Weg einer Lenkung: `on_input` (`game/main/bootstrap.script`) → `input.even
 * Pit und Respawn: `runtime.lua:194` setzt die Steuerung eines gehaltenen Kart (`kart.pit_halt`: `PIT_STOPPED`, `PIT_SERVICING`) auf `idle`, sonst fährt der Spieler die Boxengasse selbst (die Gasse begrenzt nur das Tempo über `kart.pit_pace` → `speed_scale`). Kein Modul der Box, des Respawns oder der Reifen schreibt die Gierung eines Kart; nur `controller.step` und `controller.reset` tun es (geprüft im Test).
 * Die zwölf Karts lenken **gleich** (`steering_*` stammt aus `tuning.lua`, die Probe ergibt für alle zwölf dieselben Zahlen bis auf den Kartnamen).
 
-### 10.2 Gemessene Werte (`baseline/S5-06-steering-probe.txt`)
+### 10.2 Gemessene Werte (`baseline/S5-06-steering-probe-before.txt` (vor dem Totbereich, O-27) und `baseline/S5-06-steering-probe-after.txt` (danach))
 
 | Szene | Messwert |
 |---|---|

@@ -1,6 +1,6 @@
 # Sprint 5 — Offene Punkte, Risiken, Freigaben (`11-open-issues.md`)
 
-Stand: 2026-12-01, nach S5-04. Jede Zeile hat eine Fundstelle im Repository oder im Sprint-5-Paket. Nichts wurde bereinigt; wo ein Konflikt liegt, steht ein `BLOCKED`- oder `OPEN`-Vermerk statt einer Änderung. Statuswörter: `OPEN` (Entscheidung des Inhabers), `BLOCKED` (Voraussetzung fehlt), `NOT TESTED`, `NOT MEASURED`.
+Stand: 2026-12-06, nach S5-37 (Sprint-Übergabe in §6; die Abschnitte davor sind je Paket fortgeschrieben). Jede Zeile hat eine Fundstelle im Repository oder im Sprint-5-Paket. Nichts wurde bereinigt; wo ein Konflikt liegt, steht ein `BLOCKED`- oder `OPEN`-Vermerk statt einer Änderung. Statuswörter: `OPEN` (Entscheidung des Inhabers), `BLOCKED` (Voraussetzung fehlt), `NOT TESTED`, `NOT MEASURED`.
 
 Übergabeformat nach `00_START_HIER/04_Handover_und_Sprintgrenzen.md`: Issue-ID, Paket, System, Beleg, erwartet/tatsächlich, Zuständigkeit, Status.
 
@@ -476,3 +476,77 @@ Das Paket hat **keine Spieldatei geändert**. Kein kritischer Race-Blocker gefun
 | O-120, O-124 (kurze und lange Profile in der Engine) | Legendary Set in der Engine einmal bis zur Flagge (Iron Chorus), Stopps in Prüfstand und Engine ohne Stillstand; Zeitpunkt der Schäden je Runde bleibt offen | `PARTIAL` |
 | O-128, O-130, O-133, O-137 | Engine, Neustart, Streckenwechsel und Ziel-Ablauf in der Engine gefahren; Mensch, Gamepad, Co-op, Wiedergabe nicht | `PARTIAL` (Mensch/Gamepad/Co-op `NOT TESTED`, O-153) |
 | O-148 (Dauerlauf) | Ein Rennen über 957 Rennsekunden (16 min) in der Engine, PSS 363 → 390 MiB in den ersten 280 s, danach 390 → 397 MiB in 665 s (§9.12) | `PARTIAL` (ein Lauf; ruhiger Rechner, 64 GB, Akku, 1080p weiter `NOT MEASURED`) |
+
+## 6. Sprint-Übergabe (S5-37, Stand 2026-12-06)
+
+Keine neue Messung, kein Spielcode: die Tabellen ordnen die offenen Punkte aus §1 bis §4ai den Sprints zu, die sie nach Sprint-5-Paket und Sprint-Namen (O-03) tragen. **Zuordnung ist ein Vorschlag**; dass ein Sprint sie annimmt, entscheidet der Inhaber. Kein Punkt nimmt Ziele eines späteren Sprints vorweg, und kein Sprint gilt durch diese Liste als freigegeben. Die Zahl der Punkte: 154 Kennungen im Dokument, davon 81 erledigt, geklärt oder entschieden; 73 tragen eine offene Wortmarke (`OPEN`, `NOT TESTED`, `NOT MEASURED`, übergeben, Beobachtung, Regel). Diese 73 sind unten gruppiert; die Zählung ist maschinell nach Wortmarken (Heuristik), die Einzelstatus stehen in den Zeilen.
+
+### 6.1 Track Engineering (Sprint 6 laut Sprint-5-Paket)
+
+| Rang | ID | Befund | Beleg | Status |
+|---|---|---|---|---|
+| 1 | O-110 | acht der elf Routen sind für die KI ohne Fehlerfall: kein echtes Risiko | `04` §15, 5a Nr. 4 | übergeben |
+| 2 | O-113 | Broken Gallery im Regen: Stürze mit totem Satz bleiben | `04` §15 | übergeben |
+| 3 | O-114 | zwei feste Kurven mit Fortschrittssprung ohne Route (Cathedral Circuit Knoten 366) | `04` §15 | übergeben |
+| 4 | O-81 | fehlende Plätze: Iron Chorus Sprung B, Razorline Riot Abkürzung B (neuer Bau) | `04` §13, 5a Nr. 3 | übergeben |
+| 5 | O-84, O-91, O-99, O-105, O-106 | Risikorampen zeitneutral, Hinweis auf das Mindesttempo der Leap (Gestaltung) | 5a Nr. 5 | übergeben |
+| 6 | O-111 | Kartkontakt im Flug | `04` §15 | übergeben |
+| 7 | O-41 | Boost-Versuch von außen `wallout_438` flackert in `collision_probe.py --abuse --boost` | `10` | `OPEN` |
+| 8 | O-65 | Anfahrt in den Boxenspitzen 15 bis 25 s (6-Bay-Gassen, `approach_timeout`) | `03` | `OPEN` (Wegführung der Gasse gehört auch zu Sprint 8) |
+| 9 | O-149 | Frostfire Run: Rücksetzungen „fell below road“ an einer Stelle (Legendary Set, `heavy_snow`) | `10` §20 | `OPEN` (Beobachtung) |
+| 10 | O-142, O-51 | Rampenflächen im dichten Nebel in Graustufen kaum unterscheidbar; Wand auf Abkürzung kostet, daneben nicht | `08` | Beobachtung |
+
+### 6.2 Tactical Pitstop (Sprint 8)
+
+| Rang | ID | Befund | Status |
+|---|---|---|---|
+| 1 | O-139 | Boxenzufahrt: Hinweis „BRAKE TO STOP“ ist da; die **Regel** (kein Service bei Vollgas, kein Bremshinweis vor dem Bereich) bleibt offen | Hinweis `FIXED`, Regel `OPEN` |
+| 2 | O-75, O-76 | Bündel an der Einfahrt (45 % der Stopps in Bündeln ab vier Fahrern); Wette auf die Wetterprognose (3,2 % Fehlgriffe) | `OPEN` |
+| 3 | O-122, O-123 | Encore: KI stoppt nur in 13 von 36 Fahrer-Rennen; Encore `heavy_snow` Hypothese | offen / Hypothese |
+| 4 | O-59, O-68, O-69 | 11 von 12 Fahrern stoppen in den Runden 3 bis 5 (Machine Reign, Saat 732); Wechsel der Reifenwahl im Aufruf; Berater ohne Wettertrend | `OPEN` |
+| 5 | O-47, O-57, O-66 | `docs/pit-strategy.md` mit veralteten Zahlen; `two_stop_laps` nirgends gelesen; Satzmoment (0,74) doppelt als Zahl | `OPEN` |
+| 6 | O-61, O-62, O-63 | Merge-Nachlauf der KI auf der Gasse; Service läuft nach Verlust der Gasse weiter (O-62: Entscheidung des Inhabers); verlorener Besuch zählt nicht als Stopp | `OPEN` |
+| 7 | O-150 | Boxenstau in Randfällen (bis 11 von 12 Karts in der Gasse; Warteschlange gibt auf) | Beobachtung, Regel erfüllt |
+
+### 6.3 Riff Rewind (Sprint 9) und Character Reactions & Rivalries (Sprint 7)
+
+| ID | Befund | Zuständig | Status |
+|---|---|---|---|
+| O-136 | `undercut`, `overcut`, `gamble`, `bad_stop`, `damage_loss`, `tyre_pass`, `rival_split` haben keinen Kamera-Stichwortgeber | Sprint 9 | übergeben |
+| O-132 (Rest) | knappe Einläufe außerhalb des Podiums (3 von 41) und Foto-Finish im übrigen Feld (1 von 12) können verworfen werden; Podiums-Foto-Finish ist seit S5-32 behoben | Sprint 9 | übergeben (Redaktion) |
+| O-134, O-135, O-136 | Detektor-Aufrufe je Schritt, höchstens 5 Clips am Ende, Stichwortgeber der Strategie-Highlights (O-135: Entscheidung 2026-12-05 nicht ändern) | Sprint 9 | siehe §4af; sechs Schnittstellenanforderungen dort |
+| O-137 | Highlights mit Mensch und Gamepad, Engine-Aufnahmelast | Sprint 9 | `NOT TESTED` |
+| Sprint 7 | **Keine Übergabe.** Grudges, Rivalitäten, Reaktionen, Persönlichkeiten, Schwierigkeitsregeln: Sprint 5 hat sie nicht geändert (`12-rollback.md` §6); die allgemeine KI wurde nur an zwei freigegebenen Stellen berührt (`ai/special.lua`, S5-24 und S5-26) | – | – |
+
+### 6.4 Sprint 2/3/4 (UI, Effekte, Audio) und Querschnitt
+
+| ID | Befund | Sprint | Status |
+|---|---|---|---|
+| O-138 | Einstellungen > Controls: Pad-Zeilen aus `bindings.pad_actions` | Sprint 2 | `NOT TESTED` |
+| O-151, O-152 | Soak-Regeln R4/R7 mit Anmerkung; Prozessspeicher +1,0 bis 3,2 MiB je Besuch derselben Strecke | Sprint 3 | `OPEN` (Beobachtung) |
+| O-28, O-31 | Tastatur/D-Pad digital; Abseits-Obergrenze 0,62 fällt sofort | Fahrgefühl | `OPEN` (keine Aktion) |
+| O-144, O-145, O-148 | Fremdlast, 720-Werte der zwei Werkzeuge um 35 % verschieden, ruhiger Rechner | Messumgebung | `OPEN` / `NOT MEASURED` |
+| O-62 | Entscheidung zum Service nach Verlust der Gasse | Inhaber | `OPEN` |
+
+### 6.5 Nicht getestet, nicht gemessen (einheitlich über alle Pakete)
+
+Diese Lücken sind **nicht** geschlossen und stehen in jedem Paketstatus:
+
+| Lücke | IDs | Wirkung |
+|---|---|---|
+| **Mensch am Lenkrad, echtes Gamepad** (physisch; nur das virtuelle uinput-Pad und der Autopilot liefen) | O-24, O-29, O-37, O-60, O-64, O-77, O-120, O-128, O-130, O-133, O-137, O-140, O-153 | Fahrgefühl, Latenz, Pit-Entscheidung, HUD-Verständnis für Menschen bleiben ohne Messung am Menschen |
+| **Engine-Läufe für die Balance** (analytischer Boden, keine Bullet-Physik) | O-112, O-124, O-148 | Zeiten und Plätze der Matrix sind Rechenläufe |
+| **Co-op, Rewind-Wiedergabe in Engine** | O-133, O-137, O-153 | nicht geprüft |
+| **Windows, andere GPUs, Treiber** | O-145, O-148 | nur Radeon 890M unter Linux |
+| **Schnee/Tauwetter-Neumessung** | O-56 | seit S5-07 nicht erneut gemessen |
+| **Reifen-/Pit-Bilder in der Engine** | O-12, O-15, O-67, O-74 | Gassenzeit bei Andrang `NOT MEASURED` |
+
+### 6.6 Freigaben, die offen sind
+
+| Frage | Wer | Stand |
+|---|---|---|
+| **Integration von `0.2.0-alpha.1` in `main`** (72 Commits, Fast-Forward möglich, `main` 0 Commits voraus) | Inhaber | **offen, nichts integriert** |
+| Annahme der Übergaben §6.1 bis §6.3 durch den jeweiligen Sprint | Inhaber | offen |
+| O-62 Service nach Verlust der Gasse | Inhaber | offen |
+| `game.project` (Modell- und Factory-Grenzen) | Inhaber | **kein Antrag gestellt, keine Änderung** (O-06) |
+| Pack-Pace-Kopplung (O-02, O-119) | Inhaber | auf „belassen“ entschieden 2026-12-01 und 2026-12-04 |
