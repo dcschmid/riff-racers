@@ -53,8 +53,12 @@ check(update.url("brimframe/riff-racers","linux"):find("channel_name=linux",1,tr
 for _,target in ipairs({"","Brimframe/riff-racers","brimframe","brimframe/","/riff","a/b/c","a/b&x=1","a/b?x=1","a b/c","a/b#c","a/b\n","../x","https://evil/x",("a"):rep(90).."/b"}) do
     check(update.url(target,"windows")==nil and update.page_url(target)==nil and not update.valid_target(target),"invalid target refused: '"..target.."'")
 end
-check(update.url("a/b","macos")==nil and update.url("a/b","windows-beta")==nil and update.url("a/b",nil)==nil,"only the two stable channels")
+check(update.url("a/b","macos")==nil and update.url("a/b","windows-beta")==nil and update.url("a/b","macos-arm64-beta")==nil and update.url("a/b",nil)==nil,"only the four stable channels")
+check(update.url("brimframe/riff-racers","macos-arm64")=="https://api.itch.io/wharf/latest?target=brimframe%2Friff-racers&channel_name=macos-arm64" and update.url("brimframe/riff-racers","macos-intel"):find("channel_name=macos-intel",1,true),"the two macOS channels")
 check(update.channel_for("Windows")=="windows" and update.channel_for("Linux")=="linux","platform to channel")
+check(update.channel_for("Darwin","arm64")=="macos-arm64" and update.channel_for("Darwin","x86_64")=="macos-intel","macOS: channel by the build architecture")
+check(update.channel_for("Darwin")==nil and update.channel_for("Darwin","")==nil and update.channel_for("Darwin","unknown")==nil and update.channel_for("Darwin","aarch64")==nil,"macOS without a known architecture: no check")
+check(update.channel_for("Windows","arm64")=="windows" and update.channel_for("Linux","arm64")=="linux" and update.channel_for("Android","arm64")==nil,"the architecture changes nothing outside macOS")
 check(update.channel_for("Darwin")==nil and update.channel_for("Android")==nil and update.channel_for("HTML5")==nil and update.channel_for(nil)==nil,"other platforms: no check")
 check(update.page_url("brimframe/riff-racers")=="https://brimframe.itch.io/riff-racers","the fixed https product page")
 
@@ -90,6 +94,15 @@ check(update.begin(env())==false,"after the answer there is still no second quer
 -- Windows build -> windows channel
 fresh();e=env({system_name="Windows"});update.begin(e)
 check(e.calls[1].url:find("channel_name=windows",1,true),"Windows build asks the windows channel")
+
+-- macOS builds -> the channel of their own architecture (S5U-11); an unknown architecture stays silent
+fresh();e=env({system_name="Darwin",architecture="arm64"});update.begin(e)
+check(#e.calls==1 and e.calls[1].url:find("channel_name=macos-arm64",1,true),"Apple Silicon build asks the macos-arm64 channel")
+fresh();e=env({system_name="Darwin",architecture="x86_64"});update.begin(e)
+check(#e.calls==1 and e.calls[1].url:find("channel_name=macos-intel",1,true),"Intel Mac build asks the macos-intel channel")
+for _,arch in ipairs({"","unknown","aarch64",false}) do
+    fresh();e=env({system_name="Darwin",architecture=arch});check(update.begin(e)==false and #e.calls==0,"Mac build with architecture '"..tostring(arch).."': no request")
+end
 
 -- Verdicts of every kind of answer
 local verdicts={

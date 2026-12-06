@@ -1,6 +1,6 @@
 -- Ingame update notification (ALPHA-14). Pure Lua: every engine function (http.request, json.decode, sys) comes in through `env`, so a plain Lua host tests it.
 --
--- What it does, once per start and only in an itch.io desktop build with the setting ON: one GET to https://api.itch.io/wharf/latest?target=<account>/<slug>&channel_name=<windows|linux>
+-- What it does, once per start and only in an itch.io desktop build with the setting ON: one GET to https://api.itch.io/wharf/latest?target=<account>/<slug>&channel_name=<windows|linux|macos-arm64|macos-intel>
 -- (the documented, key-less update endpoint of itch.io; the answer is {"latest":"<user version>"}), compares that version with this build's SemVer and, only when it is newer,
 -- lets the main menu show a small notice. It never downloads anything, never installs, never forces an update, never polls, never runs while a race is loading, running or paused.
 --
@@ -79,14 +79,20 @@ function M.valid_target(target)
     local account,slug=target:match("^([a-z0-9_%-]+)/([a-z0-9_%-]+)$")
     return account~=nil
 end
--- Defold reports sys_info.system_name as "Windows" or "Linux"; the itch.io channels are the stable names windows and linux (ALPHA-12). Anything else: no check.
-function M.channel_for(system_name)
+-- Defold reports sys_info.system_name as "Windows", "Linux" or "Darwin"; the itch.io channels are the stable names windows, linux, macos-arm64 and macos-intel (ALPHA-12, S5U-11).
+-- sys_info has no CPU architecture, so macOS uses the build's own `release.architecture` (arm64 or x86_64, written by the release settings). Anything else: no check.
+local CHANNELS={windows=true,linux=true,["macos-arm64"]=true,["macos-intel"]=true}
+function M.channel_for(system_name,architecture)
     if system_name=="Windows" then return "windows" end
     if system_name=="Linux" then return "linux" end
+    if system_name=="Darwin" then
+        if architecture=="arm64" then return "macos-arm64" end
+        if architecture=="x86_64" then return "macos-intel" end
+    end
 end
 local function encode(s) return (s:gsub("[^%w%-_%.~]",function(c) return string.format("%%%02X",c:byte()) end)) end
 function M.url(target,channel)
-    if not M.valid_target(target) or (channel~="windows" and channel~="linux") then return nil end
+    if not M.valid_target(target) or CHANNELS[channel]~=true then return nil end
     return M.API.."?target="..encode(target).."&channel_name="..encode(channel)
 end
 -- The product page opened by "Visit download page": fixed https, derived from the validated build target, never from a server answer.
@@ -102,7 +108,7 @@ function M.eligible(env)
     if env.distribution~="itch" then return false,"not an itch.io build" end
     if env.channel=="dev" then return false,"development build" end
     if not env.enabled then return false,"switched off in the settings" end
-    if not M.channel_for(env.system_name) then return false,"no itch.io channel for this platform" end
+    if not M.channel_for(env.system_name,env.architecture) then return false,"no itch.io channel for this platform" end
     if not M.valid_target(env.target) then return false,"no valid update target in the build configuration" end
     if M.parse(env.current)==nil then return false,"this build has no valid version" end
     return true
@@ -140,7 +146,7 @@ function M.begin(env)
     if not ok then s.status="idle";return false end
     if env.in_race and env.in_race() then return false end
     s.started=true;s.status="pending";s.current=env.current
-    local url=M.url(env.target,M.channel_for(env.system_name))
+    local url=M.url(env.target,M.channel_for(env.system_name,env.architecture))
     local sent=pcall(env.http,url,"GET",function(_,_,response)
         if M.state.status~="pending" then return end
         local status,latest,reason=M.interpret(response,env.current,env.decode)
@@ -180,7 +186,7 @@ function M.system_env()
     local state=require "game.app.state"
     local racing={RACE=true,RACE_LOADING=true,RACE_FINISH=true,PAUSE=true}
     local env={enabled=require("game.core.preferences.runtime").get("gameplay.update_check")==true,
-        distribution=build.distribution(),channel=build.channel(),system_name=info.system_name,
+        distribution=build.distribution(),channel=build.channel(),system_name=info.system_name,architecture=sys.get_config_string("release.architecture",""),
         target=sys.get_config_string("release.update_target",""),current=build.GAME_VERSION,
         http=http.request,decode=json.decode,in_race=function() return racing[state.current]==true end}
     -- Development builds only: ask the real endpoint as if this were the itch.io build, and log the verdict (the engine's http, TLS and callback in one go).
