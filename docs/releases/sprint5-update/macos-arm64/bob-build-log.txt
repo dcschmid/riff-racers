@@ -1,0 +1,33 @@
+INFO:TEXC: Selected AVX-512 (F+BW)
+2026-12-06 18:57:56 INFO     
+Dez. 06, 2026 6:57:58 PM com.defold.extender.client.ExtenderClient log
+INFORMATION: Sending async build request to https://build.defold.com/build_async/arm64-osx/ee283d4dad9fa451dd6399d83602e1dc25133681
+Dez. 06, 2026 6:57:58 PM com.defold.extender.client.ExtenderClient log
+INFORMATION: Async build request was accepted as job job13362555858050827588 (traceId: 6b15a2265648fc38bc8a4c397697a527)
+2026-12-06 18:58:02 INFO    Creating task builder with a fixed thread pool executor using 22 threads 
+2026-12-06 18:58:02 INFO    Build tasks 
+Dez. 06, 2026 6:58:03 PM com.defold.extender.client.ExtenderClient log
+INFORMATION: Waiting for job job13362555858050827588 to finish
+Dez. 06, 2026 6:58:08 PM com.defold.extender.client.ExtenderClient log
+INFORMATION: Checking job result for job job13362555858050827588
+Dez. 06, 2026 6:58:08 PM com.defold.extender.client.ExtenderClient log
+INFORMATION: Job job13362555858050827588 completed successfully. Writing result to /tmp/defold-bob-invoke-8134011138864449021/build_ee283d4dad9fa451dd6399d83602e1dc2513368111429593580642171166.zip
+2026-12-06 18:58:08 INFO    Engine build took 11,308000 s 
+2026-12-06 18:58:15 INFO    Generating the resource graph 
+2026-12-06 18:58:19 INFO    Generating the resource graph took 3,839000 s 
+2026-12-06 18:58:19 INFO    Creation of the excluded resources list. 
+2026-12-06 18:58:19 INFO    Creation of the excluded resources list took 0,000000 s 
+2026-12-06 18:58:19 INFO    GameProjectBuilder.createArchive 
+2026-12-06 18:58:19 INFO    Creating archive entries with a fixed thread pool executor using 22 threads 
+2026-12-06 18:58:23 INFO    GameProjectBuilder.createArchive took 4,379000 
+2026-12-06 18:58:23 INFO    buildManifestData begin 
+2026-12-06 18:58:23 INFO    ManifestBuilder.buildManifestData took 0,025000 
+2026-12-06 18:58:23 INFO    buildManifestData begin 
+2026-12-06 18:58:23 INFO    ManifestBuilder.buildManifestData took 0,022000 
+2026-12-06 18:58:23 INFO    Writing the resource graph to json 
+2026-12-06 18:58:23 INFO    Writing the resource graph to json took 0,029000 s 
+2026-12-06 18:58:23 INFO    Build tasks took 21,540000 s 
+2026-12-06 18:58:23 INFO    Using extender binary for arm64-macos 
+2026-12-06 18:58:23 INFO    arm64-macos exe: /tmp/claude-1000/s/627413336361/scratchpad/s5u07/src/build/arm64-osx/dmengine (6280680 bytes) 
+2026-12-06 18:58:23 INFO    Bundle binary: /tmp/claude-1000/s/627413336361/scratchpad/s5u07/arm64/bundle/RIFF RACERS.app/Contents/MacOS/RIFFRACERS (6280680 bytes) 
+Time profiler report creation took 0,07 seconds
