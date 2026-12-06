@@ -148,7 +148,7 @@ Der Inhaber hat den zram-Swap mit Root-Rechten **ausgeschaltet** (`SwapTotal` 0 
 | Vollständig ruhiger Rechner (Swap frei, keine Desktop-Anwendungen) | `NOT MEASURED` | Reihe 2 lief ohne `llama-server`-Worker, aber mit vollem Swap und laufendem Desktop (Abschnitt 5.2); Swap lässt sich ohne Root nicht leeren (O-13) |
 | 64 GB RAM der Referenz | `NOT MEASURED` | Gerät hat 46 GiB sichtbar |
 | Akkubetrieb, Gehäusetemperatur, Lüfter, Paketleistung der CPU | `NOT MEASURED` | nicht lesbar oder nicht aufgenommen |
-| Lange Rennphase (mehr als 2 Minuten Messfenster, 11 Runden) | `NOT MEASURED` | das Werkzeug begrenzt das Einschwingen auf 60 s; Dauerlauf gehört zu S5-36 |
+| Lange Rennphase (mehr als 2 Minuten Messfenster, 11 Runden) | `MEASURED` (S5-35 Bildrate, §9.6; S5-36 Speicher und Zähler, §9.12) | das Werkzeug begrenzte das Einschwingen auf 60 s; der Dauerlauf S5-36 hat ein Rennen über 957 Rennsekunden und zehn Besuche derselben Strecke gefahren |
 | Last eines Boxenstopps mit zwölf Fahrern in der Engine | `NOT MEASURED` | keine Engine-Szene mit Boxenstopp unter Messung (S5-14 bis S5-19); analytisch siehe `01-baseline.md` §9 |
 | Update-Kosten je Lua-System | `NOT MEASURED` | vorhandene Wege: `racing.profile_dump=1` (Defold-Scopes), `tests/ai_perf.lua` (nur analytisch, Lua 5.4), nicht ausgeführt |
 | Release-Engine im Rennen | `NOT MEASURED` | nicht startbar (Sprint 6) |
@@ -378,3 +378,42 @@ python3 tools/validation/pit_wave_profile.py build/s535/pitwave-ev --before-root
 ```
 
 Alle Läufe einzeln nacheinander, nie zwei Engines gleichzeitig; vor und nach jedem Lauf Bildschirm (`kscreenlocker_greet`, `dpms`) und Fremdlast (`ps -eo pcpu,comm --sort=-pcpu`) prüfen; ein verschachteltes Xwayland braucht nach dem Start zwei Sekunden, bevor die Engine sich verbinden kann (`nested_display` wartet seit diesem Paket).
+
+### 9.12 Dauerlauf S5-36: Speicher und Zähler über lange Rennen und viele Starts (Rohdaten `baseline/S5-36-soak/`, `baseline/S5-36-long-race-probe.txt`)
+
+Gemessen mit dem Soak-Werkzeug von Sprint 3 (`tools/vfx_soak_run.py`, Bericht `tools/vfx_soak_report.py`; **eine** Engine, der echte Shell-Weg mit Tastendrücken im privaten Xwayland), Engine Defold 1.14.1 (Debug), Radeon 890M (RADV, Mesa 26.2.8, NVIDIA-Treiber ausgesperrt), Fedora 45, Kernel 7.3.6, Bildschirm entsperrt, `systemd-inhibit`, 1280×720, `sound.device=null`, zwölf Karts, Autoplay, `racing.race_seed=731`. **Keine Bildzeit gemessen** (die Läufe sind kein Leistungstest; Zahlen dazu stehen in §9.6, §9.11). Gebaut war `build/default` vom 2026-12-06 06:59, also **vor** dem Nachtrag-Commit `ae6799cf` (08:14), der nur `game/main/render_benchmark.lua` (Entwicklungswerkzeug, in diesen Läufen nicht geladen) ergänzt hat; nach den Läufen wurde mit `./tools/defold build` neu gebaut (PASS). Im Lauf dieses Pakets wurde keine Spieldatei geändert (`git diff ae6799cf -- game game.project assets` leer). Alle zehn Läufe: Engine lebt am Ende, 0 Fehler des Treibers, **0 ERROR/WARNING-Zeilen** der Arten Shader, Factory, Particle, Script, Graphics.
+
+**Das lange Rennen in der Engine** (`--plan s536_long`, 1 469 s Wand): Iron Chorus, Legendary Set, 11 Runden, Wetter an (`heavy_rain`), zwölf Karts, **15 Boxenstopps** im Rennen, Flagge bei Rennsekunde 957, Ergebnis, RETRY aus dem Ergebnis, Pause, Fortsetzen, Verlassen, danach Frostfire Run (Warm-Up, drei Runden, bis zur Flagge und zurück zur Streckenwahl). PSS des Engine-Prozesses (MiB), Rennsekunden 7, 57, 167, 282, 392, 502, 612, 722, 837, 947: **363, 380, 389, 390, 391, 391, 391, 392, 394, 397**; die ersten 280 s laden den Rest der Effekte (+27 MiB), danach **+7 MiB in 665 s**. GPU-Speicher (VRAM + GTT) 419 bis 423 MiB, flach. Zähler: Spielobjekte 2 025 (2 026 an einem Messpunkt), Modelle 270, Hörer am Ereignisbus 108 in jedem Messpunkt, Effekte 0 bis 20 (nie über 64). Die Lua-Halde schwankt 27 bis 53 MB (Müllsammlung). Der Ablauf danach (RETRY, Pause, Fortsetzen, Streckenwechsel) hat dieselben Zähler wie der erste Start. Regeln R1 bis R4, R8, R8b, R9: **PASS**.
+
+**Neustart bei belegter Gasse** (`--plan s536_pit_restart`, drei Besuche, vier RETRY, 1 451 s): bei jedem RETRY stand ein Kart in der Gasse im Zustand `PIT_APPROACH`; nach dem Neustart ist die Gasse leer (`lane_in_use_after` 0), die Szene gleich (2 025 / 2 092 Spielobjekte), 108 Hörer. Regeln R1 bis R5, R9 **PASS**, **R7 FAIL in einem von vier Neustarts** (O-151: Messmoment Rennsekunde 4,4 statt 7,1, Effektzahl beim Anlauf des Feldes 23 gegen 14; dieselbe Zahl fällt danach auf 9 bis 12).
+
+**Wiederholung über alle Strecken** (`--plan repeat`, 15 Besuche, fünf Strecken dreimal, jeder Besuch mit Pause, Fortsetzen, RETRY, Verlassen; 1 651 s): R1 bis R3, R5, R8, R8b, R9 **PASS**; **R4 FAIL** (Menü hat 13 oder 14 Spielobjekte, schwankt ohne Trend: Besuche 1, 3, 6, 10 bis 13 haben 13, die übrigen 14; derselbe Befund steht in den Vorher-Läufen unten, er ist **vorhanden vor Sprint 5**), **R6 WARN** an einer Stelle (Razorline Riot, Besuch 2 → 3, PSS am Rennstart +7,4 %, im Menü −3,5 %), alle anderen R6 der Besuche 2 → 3: PASS (−3,5 bis +4,8 %), GPU-Speicher −3,3 bis +0,6 %; **R7 FAIL** in einem von 15 Neustarts (O-151).
+
+**Dieselbe Strecke zehnmal** (`--plan same`, Cathedral Circuit, je 499 s): zur Entscheidung, ob das Wachstum des Prozessspeichers neu ist, vier Läufe des Stands `ae6799cf` (HEAD) und drei Läufe des Standes `cccd5911` (`build/s535/before`, derselbe Engine-Binär, `--project`), abwechselnd gefahren (vorher, nachher, vorher, nachher, vorher; die beiden ersten HEAD-Läufe liefen davor). Trend der kleinsten Quadrate von PSS am Rennstart ab dem zweiten Besuch (R10):
+
+| Lauf | Stand | Trend MiB je Besuch | Anteil am Mittel | R10 PSS | Lua-Halde (R10) | R4 |
+|---|---|---|---|---|---|---|
+| `same` | HEAD | +1,17 | +3,1 % | PASS | **FAIL** (+29,9 %, ein Ausreißer von 24 MiB im zehnten Besuch, Werte 15, 15, 15, 18, 14, 15, 15, 16, 17, 24) | PASS |
+| `same2` | HEAD | +3,16 | +8,0 % | **WARN** | PASS (−2,6 %) | PASS |
+| `same-head3` | HEAD | +0,97 | +2,5 % | PASS | PASS (+7,8 %) | FAIL (13/14) |
+| `same-head4` | HEAD | +2,67 | +6,9 % | **WARN** | PASS (−2,7 %) | FAIL (13/14) |
+| `same-before1` | `cccd5911` | +0,81 | +2,1 % | PASS | PASS (+4,1 %) | FAIL (13/14) |
+| `same-before2` | `cccd5911` | +0,79 | +2,0 % | PASS | PASS (+2,8 %) | FAIL (13/14) |
+| `same-before3` | `cccd5911` | +1,31 | +3,4 % | PASS | PASS (−18,5 %) | PASS |
+
+Der Sprint-3-Wert (AP-23, `vfx-sprint-3/10-regression-tests.md` RT-13): Basis +0,3 / +2,5 / +3,4 %, HEAD damals +2,7 / +1,8 / +1,8 % (Lua-Halde WARN +18 % in einem von drei Läufen). **Lesart:** Der Prozessspeicher wächst bei jedem Neustart derselben Strecke um **etwa 1 MiB (Vorher: 0,8 bis 1,3) bis 3 MiB (Nachher: 1,0 bis 3,2)**, also nach zehn Besuchen **+6 bis +25 MiB** auf rund 300 MiB; GPU-Speicher und Lua-Halde wachsen nicht, Objekte, Modelle, Hörer und Szene sind in jedem Besuch gleich. Im Mittel liegt Nachher (vier Läufe: +2,0 MiB je Besuch) über Vorher (drei Läufe: +1,0), **zwei von vier** Nachher-Läufen liegen im WARN-Band (6,9 und 8,0 %), kein Vorher-Lauf; bei vier und drei Läufen ist der Unterschied **nicht belegbar** (Streuung innerhalb der Nachher-Läufe 0,97 bis 3,16) und er ist für ein Spiel mit einem Besuch je Rennen ohne Folgen. **Kein Leck belegt, ein kleines Mehr an Wachstum seit `cccd5911` nicht auszuschließen** (O-152). R4 FAIL steht in vier der sieben Läufe, in beiden Ständen, und ist vorhanden vor Sprint 5.
+
+**Analytische Langrennen** (`tools/validation/long_race_probe.lua`, Legendary Set, 11 Runden, zwölf KI-Fahrer, Wetter wechselt, `baseline/S5-36-long-race-probe.txt`): acht verschiedene Rennen auf fünf Strecken, **96 von 96 Fahrern im Ziel**, **137 Boxenstopps** in 8 Rennen, 2 aufgegebene Warteschlangen, 0 offene Einfahrten, 0 Verstöße gegen eine Regel der Probe. Größen: Rennzeit des Letzten 831 bis 1 213 s; **längstes Stehen im Umkreis von 2 m** (ohne Service) höchstens **5,3 s** (Grenze der Probe 20 s); **längste Zeit ohne Gate** (je Rennen der größte Wert) 19,3 bis 27,7 s (Grenze 120 s); Aufenthalt in der Gasse höchstens 38,3 s (Normalfall 21 bis 27 s); gleichzeitig in der Gasse höchstens 11 von 12 Karts. Rücksetzungen: 0 in sechs Rennen, 1 und 4 in den beiden Frostfire-Rennen (O-149). Vier Rennen wurden wiederholt (beide Male gleicher `digest`), fünf zweite Rennen nach einem Abbruch in `PIT_REQUESTED`, `PIT_ENTRY`, `PIT_SERVICING`, `PIT_RELEASE`, `PIT_MERGE` haben alle den `digest` des sauberen Starts (`6c65dd87`).
+
+| Rennen (Legendary Set) | Wetter (Seed) | Rennzeit | Stopps | aufgegeben | Gasse max. | Stehen max. | ohne Gate max. | Rücksetzungen |
+|---|---|---|---|---|---|---|---|---|
+| Iron Chorus 731 | stable_clear (11) | 830,7 s | 14 | 0 | 5 | 3,9 s | 22,5 s | 0 |
+| Razorline Riot 732 | rain_front (99) | 889,5 s | 15 | 2 | 9 | 4,7 s | 19,3 s | 0 |
+| Cathedral Circuit 733 | wet_day (5) | 1 140,1 s | 19 | 0 | 7 | 3,6 s | 24,5 s | 0 |
+| Thunderforge 734 | storm (8) | 1 109,9 s | 21 | 0 | 11 | 3,6 s | 26,5 s | 0 |
+| Frostfire Run 735 | snow_front (42) | 1 176,9 s | 22 | 0 | 6 | 4,4 s | 24,3 s | 1 |
+| Iron Chorus 736 | clearing_rain (3) | 862,5 s | 12 | 0 | 8 | 4,2 s | 27,7 s | 0 |
+| Iron Chorus 737, Schadensprobe | unstable (21) | 845,2 s | 15 | 0 | 10 | 5,3 s | 26,0 s | 0 |
+| Frostfire Run 738, Schadensprobe | heavy_snow (7) | 1 212,9 s | 19 | 0 | 9 | 4,8 s | 26,1 s | 4 |
+
+Nicht gemessen und nicht getestet: Bildzeit, Bildrate und Spitzen der langen Rennen mit dieser Messung (siehe §9.6 und §9.11), ein Mensch im Rennen, Co-op, 64 GB, Akku, 1920×1080, Release-Engine (O-148, O-153).

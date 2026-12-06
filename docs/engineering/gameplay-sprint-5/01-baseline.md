@@ -137,7 +137,7 @@ Alle Szenen nutzen vorhandene Werkzeuge. „Analytisch“ = Lua-Prüfstand ohne 
 | S-05 | Boxenstopp | synthetische Lane aus `tests/pitstop.lua`, Seed 7, trocken, ein Stopp | dasselbe (G-06); strategische Rennen siehe 9.4 | MEASURED, analytisch; **Engine mit Service NOT TESTED** |
 | S-06 | Regen | `heavy_rain` (Straße 1,0), Handlingtabelle über alle Untergründe; Leistung `heavy_rain`, Wetter-Seed 483927 | `python3 tools/validation/run_lua.py tests/weather_handling_report.lua report`; Leistung `perf_baseline.py --rain` | MEASURED, analytisch und Leistung; Fahrt im Regen in der Engine NOT TESTED |
 | S-07 | 12-Fahrer-Rennen | Iron Chorus, Headliner (7 Runden, Probe stoppt nach 1), **Seed 731**, Autoplay (alle KI), trocken, 320×180, `racing.cap_log=1` | `RIFF_EXTRA_CONFIG=racing.cap_log=1 ./tools/defold foundation-smoke --difficulties headliner --laps 1`, dann `tools/validation/telemetry_export.py` | MEASURED, Engine |
-| S-08 | Lange Rennphase | 11 Runden Legendary Set, zwölf Fahrer | — | **NOT MEASURED** (Dauerlauf: S5-36) |
+| S-08 | Lange Rennphase | 11 Runden Legendary Set, zwölf Fahrer | `tools/validation/long_race_probe.lua`, `tools/vfx_soak_run.py run --plan s536_long` | **MEASURED seit S5-36** (analytisch 19 Läufe, Engine ein Rennen mit 15 Stopps; Speicher und Zähler, keine Bildzeit): `09-performance.md` §9.12; Bildzeit des langen Rennens: §9.6 (S5-35) |
 
 ### 9.2 Fahrwerte des Reglers (`baseline/gameplay-baseline.txt`, zweimal byte-gleich)
 

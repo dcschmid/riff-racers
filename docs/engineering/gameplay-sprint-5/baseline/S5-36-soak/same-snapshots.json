@@ -1,0 +1,303 @@
+{
+ "plan": "same",
+ "project": "build/default (the tree under test)",
+ "errors": [],
+ "log_problems": 0,
+ "wall_seconds": 499.4,
+ "snapshots": [
+  {
+   "cycle": 0,
+   "label": "start (track select)",
+   "pss_kib": 82651,
+   "gpu_kib": 145888,
+   "lua_kb": null
+  },
+  {
+   "cycle": 1,
+   "label": "racing +0",
+   "pss_kib": 288194,
+   "gpu_kib": 303212,
+   "lua_kb": 23405
+  },
+  {
+   "cycle": 1,
+   "label": "racing +8 s",
+   "pss_kib": 293090,
+   "gpu_kib": 303668,
+   "lua_kb": 29751
+  },
+  {
+   "cycle": 1,
+   "label": "before leaving",
+   "pss_kib": 295010,
+   "gpu_kib": 303784,
+   "lua_kb": 15420
+  },
+  {
+   "cycle": 1,
+   "label": "menu after cycle",
+   "pss_kib": 304474,
+   "gpu_kib": 146384,
+   "lua_kb": null
+  },
+  {
+   "cycle": 2,
+   "label": "racing +0",
+   "pss_kib": 305446,
+   "gpu_kib": 303244,
+   "lua_kb": 21501
+  },
+  {
+   "cycle": 2,
+   "label": "racing +8 s",
+   "pss_kib": 304998,
+   "gpu_kib": 303264,
+   "lua_kb": 15399
+  },
+  {
+   "cycle": 2,
+   "label": "before leaving",
+   "pss_kib": 304774,
+   "gpu_kib": 303032,
+   "lua_kb": 22821
+  },
+  {
+   "cycle": 2,
+   "label": "menu after cycle",
+   "pss_kib": 309302,
+   "gpu_kib": 146400,
+   "lua_kb": null
+  },
+  {
+   "cycle": 3,
+   "label": "racing +0",
+   "pss_kib": 310286,
+   "gpu_kib": 303212,
+   "lua_kb": 15744
+  },
+  {
+   "cycle": 3,
+   "label": "racing +8 s",
+   "pss_kib": 309834,
+   "gpu_kib": 303300,
+   "lua_kb": 29004
+  },
+  {
+   "cycle": 3,
+   "label": "before leaving",
+   "pss_kib": 310730,
+   "gpu_kib": 303140,
+   "lua_kb": 18559
+  },
+  {
+   "cycle": 3,
+   "label": "menu after cycle",
+   "pss_kib": 309882,
+   "gpu_kib": 146404,
+   "lua_kb": null
+  },
+  {
+   "cycle": 4,
+   "label": "racing +0",
+   "pss_kib": 310546,
+   "gpu_kib": 303212,
+   "lua_kb": 18340
+  },
+  {
+   "cycle": 4,
+   "label": "racing +8 s",
+   "pss_kib": 310810,
+   "gpu_kib": 303668,
+   "lua_kb": 20836
+  },
+  {
+   "cycle": 4,
+   "label": "before leaving",
+   "pss_kib": 310708,
+   "gpu_kib": 303752,
+   "lua_kb": 24717
+  },
+  {
+   "cycle": 4,
+   "label": "menu after cycle",
+   "pss_kib": 309822,
+   "gpu_kib": 146380,
+   "lua_kb": null
+  },
+  {
+   "cycle": 5,
+   "label": "racing +0",
+   "pss_kib": 310504,
+   "gpu_kib": 302752,
+   "lua_kb": 13870
+  },
+  {
+   "cycle": 5,
+   "label": "racing +8 s",
+   "pss_kib": 310269,
+   "gpu_kib": 303668,
+   "lua_kb": 22617
+  },
+  {
+   "cycle": 5,
+   "label": "before leaving",
+   "pss_kib": 310644,
+   "gpu_kib": 303032,
+   "lua_kb": 25843
+  },
+  {
+   "cycle": 5,
+   "label": "menu after cycle",
+   "pss_kib": 312276,
+   "gpu_kib": 146380,
+   "lua_kb": null
+  },
+  {
+   "cycle": 6,
+   "label": "racing +0",
+   "pss_kib": 313152,
+   "gpu_kib": 303244,
+   "lua_kb": 16786
+  },
+  {
+   "cycle": 6,
+   "label": "racing +8 s",
+   "pss_kib": 313009,
+   "gpu_kib": 303668,
+   "lua_kb": 31164
+  },
+  {
+   "cycle": 6,
+   "label": "before leaving",
+   "pss_kib": 313165,
+   "gpu_kib": 303784,
+   "lua_kb": 15191
+  },
+  {
+   "cycle": 6,
+   "label": "menu after cycle",
+   "pss_kib": 313373,
+   "gpu_kib": 146380,
+   "lua_kb": null
+  },
+  {
+   "cycle": 7,
+   "label": "racing +0",
+   "pss_kib": 313102,
+   "gpu_kib": 303212,
+   "lua_kb": 15213
+  },
+  {
+   "cycle": 7,
+   "label": "racing +8 s",
+   "pss_kib": 312765,
+   "gpu_kib": 303668,
+   "lua_kb": 22897
+  },
+  {
+   "cycle": 7,
+   "label": "before leaving",
+   "pss_kib": 313325,
+   "gpu_kib": 303752,
+   "lua_kb": 21694
+  },
+  {
+   "cycle": 7,
+   "label": "menu after cycle",
+   "pss_kib": 312741,
+   "gpu_kib": 145608,
+   "lua_kb": null
+  },
+  {
+   "cycle": 8,
+   "label": "racing +0",
+   "pss_kib": 315724,
+   "gpu_kib": 303212,
+   "lua_kb": 21321
+  },
+  {
+   "cycle": 8,
+   "label": "racing +8 s",
+   "pss_kib": 315572,
+   "gpu_kib": 303668,
+   "lua_kb": 16060
+  },
+  {
+   "cycle": 8,
+   "label": "before leaving",
+   "pss_kib": 315416,
+   "gpu_kib": 303752,
+   "lua_kb": 15954
+  },
+  {
+   "cycle": 8,
+   "label": "menu after cycle",
+   "pss_kib": 315401,
+   "gpu_kib": 146380,
+   "lua_kb": null
+  },
+  {
+   "cycle": 9,
+   "label": "racing +0",
+   "pss_kib": 315797,
+   "gpu_kib": 303212,
+   "lua_kb": 17563
+  },
+  {
+   "cycle": 9,
+   "label": "racing +8 s",
+   "pss_kib": 315812,
+   "gpu_kib": 303792,
+   "lua_kb": 18585
+  },
+  {
+   "cycle": 9,
+   "label": "before leaving",
+   "pss_kib": 315616,
+   "gpu_kib": 303876,
+   "lua_kb": 17361
+  },
+  {
+   "cycle": 9,
+   "label": "menu after cycle",
+   "pss_kib": 315256,
+   "gpu_kib": 146404,
+   "lua_kb": null
+  },
+  {
+   "cycle": 10,
+   "label": "racing +0",
+   "pss_kib": 316021,
+   "gpu_kib": 303212,
+   "lua_kb": 26277
+  },
+  {
+   "cycle": 10,
+   "label": "racing +8 s",
+   "pss_kib": 315995,
+   "gpu_kib": 303668,
+   "lua_kb": 24480
+  },
+  {
+   "cycle": 10,
+   "label": "before leaving",
+   "pss_kib": 315538,
+   "gpu_kib": 303784,
+   "lua_kb": 26074
+  },
+  {
+   "cycle": 10,
+   "label": "menu after cycle",
+   "pss_kib": 318578,
+   "gpu_kib": 146408,
+   "lua_kb": null
+  },
+  {
+   "cycle": 10,
+   "label": "end",
+   "pss_kib": 318578,
+   "gpu_kib": 145616,
+   "lua_kb": null
+  }
+ ]
+}

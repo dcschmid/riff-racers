@@ -687,6 +687,18 @@ class SourceGuards(unittest.TestCase):
         self.assertLess(block.index("self.snapshot('restart %d racing +3'"), block.index('self.picture(shot, track)'))
         self.assertIn("taken['picture_facts']", block)
 
+    def test_the_s5_36_plans_and_the_lane_wait_never_pause_the_race(self):
+        # Sprint 5 / S5-36: a RETRY while a kart is in the pit lane, and the long race with RETRY from the results. The wait for a busy lane only reads the log and sleeps, never presses a key,
+        # so the lane is what the race left it; the plans are in the plan table and use the weather set-up of the other long plans
+        self.assertEqual(run.PLANS['s536_pit_restart'][0]['retry_in_pit'], 2)
+        self.assertTrue(all(c['difficulty'] == 'legendary_set' for c in run.PLANS['s536_pit_restart']))
+        self.assertTrue(run.PLANS['s536_long'][0]['finish'] and run.PLANS['s536_long'][0]['after'] == 'retry')
+        text = (ROOT / 'tools/vfx_soak_run.py').read_text()
+        body = text[text.index('def wait_lane_busy'):text.index('    def leave(self, how):')]
+        self.assertNotIn('self.tap(', body)
+        self.assertNotIn('pause_open', body)
+        self.assertIn("'s536_long', 's536_pit_restart'", text)
+
     def test_the_freeze_script_is_read_only_towards_the_race(self):
         text = (ROOT / 'tools/vfx_freeze_hash.lua').read_text()
         self.assertNotRegex(text, r'session\.(race|karts|ai|weather|pit)[\w\.\[\]]*\s*=[^=]')

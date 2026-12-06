@@ -1,0 +1,602 @@
+# S5-36 long_race_probe.lua, legendary_set (11 laps), 12 drivers, analytic ground; commit ae6799cf (+ the new probe); one block per job. Lines start with LR.
+## job A1 (batch lr)
+LR DRIVER legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=1 name=mika_blaze place=3 finished=true finish=815.36 laps=11 gates=198 stuck_max=0.8 gate_gap_max=17.6 recoveries=0 hard_resets=0 time_stuck=0.1 walls=0 contacts=4
+LR DRIVER legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=2 name=nia_solara place=4 finished=true finish=815.49 laps=11 gates=198 stuck_max=1.8 gate_gap_max=19.7 recoveries=0 hard_resets=0 time_stuck=0.1 walls=2 contacts=1
+LR DRIVER legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=3 name=kira_pulse place=9 finished=true finish=820.26 laps=11 gates=198 stuck_max=3.9 gate_gap_max=22.5 recoveries=0 hard_resets=0 time_stuck=0.1 walls=1 contacts=2
+LR DRIVER legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=4 name=imani_reed place=10 finished=true finish=822.85 laps=11 gates=198 stuck_max=0.7 gate_gap_max=20.1 recoveries=0 hard_resets=0 time_stuck=0.2 walls=0 contacts=3
+LR DRIVER legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=5 name=luca_moretti place=6 finished=true finish=818.15 laps=11 gates=198 stuck_max=0.7 gate_gap_max=17.5 recoveries=0 hard_resets=0 time_stuck=0.1 walls=2 contacts=4
+LR DRIVER legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=6 name=jax_monroe place=11 finished=true finish=825.08 laps=11 gates=198 stuck_max=0.6 gate_gap_max=18.1 recoveries=0 hard_resets=0 time_stuck=0.2 walls=0 contacts=2
+LR DRIVER legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=7 name=rhythm_kaur place=1 finished=true finish=812.62 laps=11 gates=198 stuck_max=0.5 gate_gap_max=19.1 recoveries=0 hard_resets=0 time_stuck=0.1 walls=1 contacts=0
+LR DRIVER legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=8 name=valen_koa place=7 finished=true finish=818.31 laps=11 gates=198 stuck_max=0.7 gate_gap_max=17.2 recoveries=0 hard_resets=0 time_stuck=0.1 walls=1 contacts=7
+LR DRIVER legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=9 name=leo_cruz place=2 finished=true finish=813.97 laps=11 gates=198 stuck_max=1.2 gate_gap_max=19.6 recoveries=0 hard_resets=0 time_stuck=0.2 walls=1 contacts=2
+LR DRIVER legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=10 name=sage_chen place=5 finished=true finish=816.10 laps=11 gates=198 stuck_max=0.5 gate_gap_max=18.4 recoveries=0 hard_resets=0 time_stuck=0.1 walls=1 contacts=2
+LR DRIVER legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=11 name=zoe_volt place=8 finished=true finish=819.47 laps=11 gates=198 stuck_max=0.6 gate_gap_max=17.2 recoveries=0 hard_resets=0 time_stuck=0.1 walls=1 contacts=1
+LR DRIVER legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=12 name=tex_rivers place=12 finished=true finish=830.71 laps=11 gates=198 stuck_max=0.8 gate_gap_max=17.2 recoveries=0 hard_resets=0 time_stuck=0.2 walls=0 contacts=2
+LR STOP legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=6 time=223.0 lap=3 reason=TYRES dry->dry inside=22.6 damage=0.00
+LR STOP legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=1 time=285.6 lap=4 reason=TYRES dry->dry inside=22.1 damage=0.00
+LR STOP legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=9 time=286.7 lap=4 reason=UNDERCUT dry->dry inside=24.1 damage=0.00
+LR STOP legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=4 time=288.6 lap=4 reason=TYRES dry->dry inside=24.6 damage=0.13
+LR STOP legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=8 time=296.5 lap=4 reason=TYRES dry->dry inside=21.7 damage=0.00
+LR STOP legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=11 time=296.8 lap=4 reason=TYRES dry->dry inside=21.9 damage=0.00
+LR STOP legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=10 time=353.9 lap=5 reason=TYRES dry->dry inside=23.0 damage=0.00
+LR STOP legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=2 time=354.9 lap=5 reason=TYRES dry->dry inside=24.4 damage=0.00
+LR STOP legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=7 time=357.8 lap=5 reason=TYRES dry->dry inside=23.8 damage=0.00
+LR STOP legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=3 time=360.9 lap=5 reason=TYRES dry->dry inside=27.0 damage=0.00
+LR STOP legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=5 time=366.3 lap=5 reason=TYRES dry->dry inside=22.2 damage=0.13
+LR STOP legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=6 time=455.7 lap=6 reason=TYRES dry->dry inside=21.2 damage=0.26
+LR STOP legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=4 time=523.4 lap=7 reason=UNDERCUT dry->dry inside=22.7 damage=0.26
+LR STOP legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=12 time=603.3 lap=8 reason=COVER dry->dry inside=22.0 damage=0.01
+LR RACE legendary_set iron_chorus seed=731 w=11 stable_clear slotai result=OK finished=12/12 elapsed=830.7 ticks=50024 stops=14 aborted=0 open=0 lane_max=5 lane_inside_max=27.0 stuck_max=3.9 gate_gap_max=22.5 recoveries=0 hard_resets=0 weather_keys=1 violations=0 digest=6c65dd87
+## job A2 (batch lr)
+LR DRIVER legendary_set razorline_riot seed=732 w=99 rain_front slotai driver=1 name=mika_blaze place=12 finished=true finish=889.49 laps=11 gates=264 stuck_max=4.7 gate_gap_max=18.6 recoveries=0 hard_resets=0 time_stuck=1.5 walls=3 contacts=4
+LR DRIVER legendary_set razorline_riot seed=732 w=99 rain_front slotai driver=2 name=sage_chen place=10 finished=true finish=887.13 laps=11 gates=264 stuck_max=4.3 gate_gap_max=19.3 recoveries=0 hard_resets=0 time_stuck=0.1 walls=2 contacts=0
+LR DRIVER legendary_set razorline_riot seed=732 w=99 rain_front slotai driver=3 name=rhythm_kaur place=1 finished=true finish=854.38 laps=11 gates=264 stuck_max=0.8 gate_gap_max=11.0 recoveries=0 hard_resets=0 time_stuck=0.1 walls=3 contacts=1
+LR DRIVER legendary_set razorline_riot seed=732 w=99 rain_front slotai driver=4 name=valen_koa place=2 finished=true finish=864.37 laps=11 gates=264 stuck_max=0.6 gate_gap_max=12.7 recoveries=0 hard_resets=0 time_stuck=0.1 walls=0 contacts=2
+LR DRIVER legendary_set razorline_riot seed=732 w=99 rain_front slotai driver=5 name=kira_pulse place=8 finished=true finish=883.12 laps=11 gates=264 stuck_max=0.8 gate_gap_max=11.2 recoveries=0 hard_resets=0 time_stuck=0.1 walls=1 contacts=1
+LR DRIVER legendary_set razorline_riot seed=732 w=99 rain_front slotai driver=6 name=jax_monroe place=5 finished=true finish=879.46 laps=11 gates=264 stuck_max=0.9 gate_gap_max=11.4 recoveries=0 hard_resets=0 time_stuck=0.1 walls=5 contacts=2
+LR DRIVER legendary_set razorline_riot seed=732 w=99 rain_front slotai driver=7 name=zoe_volt place=6 finished=true finish=880.44 laps=11 gates=264 stuck_max=4.2 gate_gap_max=16.1 recoveries=0 hard_resets=0 time_stuck=0.2 walls=5 contacts=1
+LR DRIVER legendary_set razorline_riot seed=732 w=99 rain_front slotai driver=8 name=nia_solara place=7 finished=true finish=882.26 laps=11 gates=264 stuck_max=0.8 gate_gap_max=11.5 recoveries=0 hard_resets=0 time_stuck=0.1 walls=0 contacts=2
+LR DRIVER legendary_set razorline_riot seed=732 w=99 rain_front slotai driver=9 name=tex_rivers place=3 finished=true finish=866.07 laps=11 gates=264 stuck_max=2.6 gate_gap_max=16.4 recoveries=0 hard_resets=0 time_stuck=0.1 walls=3 contacts=5
+LR DRIVER legendary_set razorline_riot seed=732 w=99 rain_front slotai driver=10 name=luca_moretti place=9 finished=true finish=883.25 laps=11 gates=264 stuck_max=0.9 gate_gap_max=12.9 recoveries=0 hard_resets=0 time_stuck=0.3 walls=2 contacts=5
+LR DRIVER legendary_set razorline_riot seed=732 w=99 rain_front slotai driver=11 name=imani_reed place=11 finished=true finish=889.45 laps=11 gates=264 stuck_max=2.5 gate_gap_max=16.2 recoveries=0 hard_resets=0 time_stuck=0.3 walls=3 contacts=3
+LR DRIVER legendary_set razorline_riot seed=732 w=99 rain_front slotai driver=12 name=leo_cruz place=4 finished=true finish=872.27 laps=11 gates=264 stuck_max=0.8 gate_gap_max=10.2 recoveries=0 hard_resets=0 time_stuck=0.1 walls=1 contacts=3
+LR STOP legendary_set razorline_riot seed=732 w=99 rain_front slotai driver=8 time=216.0 lap=3 reason=DAMAGE dry->wet inside=29.5 damage=0.38
+LR STOP legendary_set razorline_riot seed=732 w=99 rain_front slotai driver=12 time=289.8 lap=4 reason=WEATHER dry->wet inside=28.3 damage=0.18
+LR STOP legendary_set razorline_riot seed=732 w=99 rain_front slotai driver=10 time=295.9 lap=4 reason=WEATHER dry->wet inside=30.3 damage=0.21
+LR STOP legendary_set razorline_riot seed=732 w=99 rain_front slotai driver=3 time=357.3 lap=5 reason=WEATHER dry->wet inside=29.3 damage=0.00
+LR STOP legendary_set razorline_riot seed=732 w=99 rain_front slotai driver=9 time=358.1 lap=5 reason=COVER dry->wet inside=34.2 damage=0.00
+LR STOP legendary_set razorline_riot seed=732 w=99 rain_front slotai driver=2 time=359.8 lap=5 reason=WEATHER dry->wet inside=38.3 damage=0.00
+LR STOP legendary_set razorline_riot seed=732 w=99 rain_front slotai driver=11 time=362.2 lap=5 reason=WEATHER dry->wet inside=37.5 damage=0.00
+LR STOP legendary_set razorline_riot seed=732 w=99 rain_front slotai driver=4 time=365.8 lap=5 reason=WEATHER dry->wet inside=30.0 damage=0.00
+LR STOP legendary_set razorline_riot seed=732 w=99 rain_front slotai driver=5 time=373.1 lap=5 reason=UNDERCUT dry->wet inside=29.7 damage=0.21
+LR STOP legendary_set razorline_riot seed=732 w=99 rain_front slotai driver=7 time=373.2 lap=5 reason=WEATHER dry->wet inside=35.0 damage=0.00
+LR STOP legendary_set razorline_riot seed=732 w=99 rain_front slotai driver=6 time=452.3 lap=6 reason=WEATHER dry->wet inside=29.7 damage=0.00
+LR STOP legendary_set razorline_riot seed=732 w=99 rain_front slotai driver=1 time=461.1 lap=6 reason=COVER dry->wet inside=30.1 damage=0.00
+LR STOP legendary_set razorline_riot seed=732 w=99 rain_front slotai driver=7 time=624.5 lap=8 reason=TYRES wet->wet inside=30.8 damage=0.20
+LR STOP legendary_set razorline_riot seed=732 w=99 rain_front slotai driver=10 time=626.9 lap=8 reason=DAMAGE wet->wet inside=32.0 damage=0.38
+LR STOP legendary_set razorline_riot seed=732 w=99 rain_front slotai driver=11 time=710.3 lap=9 reason=DAMAGE wet->wet inside=32.0 damage=0.41
+LR RACE legendary_set razorline_riot seed=732 w=99 rain_front slotai result=OK finished=12/12 elapsed=889.5 ticks=53551 stops=15 aborted=2 open=0 lane_max=9 lane_inside_max=38.3 stuck_max=4.7 gate_gap_max=19.3 recoveries=0 hard_resets=0 weather_keys=10 violations=0 digest=fe44e7c6
+## job A3 (batch lr)
+LR DRIVER legendary_set cathedral_of_ash seed=733 w=5 wet_day slotai driver=1 name=mika_blaze place=1 finished=true finish=1099.07 laps=11 gates=275 stuck_max=0.9 gate_gap_max=22.2 recoveries=0 hard_resets=0 time_stuck=0.2 walls=8 contacts=5
+LR DRIVER legendary_set cathedral_of_ash seed=733 w=5 wet_day slotai driver=2 name=sage_chen place=7 finished=true finish=1124.60 laps=11 gates=275 stuck_max=0.9 gate_gap_max=19.9 recoveries=0 hard_resets=0 time_stuck=0.4 walls=2 contacts=3
+LR DRIVER legendary_set cathedral_of_ash seed=733 w=5 wet_day slotai driver=3 name=valen_koa place=5 finished=true finish=1122.27 laps=11 gates=275 stuck_max=3.1 gate_gap_max=24.5 recoveries=0 hard_resets=0 time_stuck=0.2 walls=0 contacts=1
+LR DRIVER legendary_set cathedral_of_ash seed=733 w=5 wet_day slotai driver=4 name=kira_pulse place=9 finished=true finish=1127.29 laps=11 gates=275 stuck_max=3.6 gate_gap_max=24.5 recoveries=0 hard_resets=0 time_stuck=0.4 walls=1 contacts=4
+LR DRIVER legendary_set cathedral_of_ash seed=733 w=5 wet_day slotai driver=5 name=jax_monroe place=2 finished=true finish=1109.24 laps=11 gates=275 stuck_max=1.3 gate_gap_max=20.4 recoveries=0 hard_resets=0 time_stuck=0.4 walls=1 contacts=3
+LR DRIVER legendary_set cathedral_of_ash seed=733 w=5 wet_day slotai driver=6 name=imani_reed place=12 finished=true finish=1140.11 laps=11 gates=275 stuck_max=1.8 gate_gap_max=17.1 recoveries=0 hard_resets=0 time_stuck=0.2 walls=0 contacts=7
+LR DRIVER legendary_set cathedral_of_ash seed=733 w=5 wet_day slotai driver=7 name=zoe_volt place=3 finished=true finish=1111.15 laps=11 gates=275 stuck_max=1.1 gate_gap_max=19.3 recoveries=0 hard_resets=0 time_stuck=0.3 walls=0 contacts=6
+LR DRIVER legendary_set cathedral_of_ash seed=733 w=5 wet_day slotai driver=8 name=tex_rivers place=6 finished=true finish=1122.80 laps=11 gates=275 stuck_max=0.9 gate_gap_max=20.7 recoveries=0 hard_resets=0 time_stuck=0.3 walls=3 contacts=4
+LR DRIVER legendary_set cathedral_of_ash seed=733 w=5 wet_day slotai driver=9 name=rhythm_kaur place=11 finished=true finish=1129.26 laps=11 gates=275 stuck_max=1.5 gate_gap_max=18.7 recoveries=0 hard_resets=0 time_stuck=0.2 walls=0 contacts=4
+LR DRIVER legendary_set cathedral_of_ash seed=733 w=5 wet_day slotai driver=10 name=luca_moretti place=8 finished=true finish=1126.97 laps=11 gates=275 stuck_max=3.1 gate_gap_max=22.4 recoveries=0 hard_resets=0 time_stuck=0.2 walls=1 contacts=1
+LR DRIVER legendary_set cathedral_of_ash seed=733 w=5 wet_day slotai driver=11 name=nia_solara place=10 finished=true finish=1129.04 laps=11 gates=275 stuck_max=1.0 gate_gap_max=19.4 recoveries=0 hard_resets=0 time_stuck=0.4 walls=0 contacts=5
+LR DRIVER legendary_set cathedral_of_ash seed=733 w=5 wet_day slotai driver=12 name=leo_cruz place=4 finished=true finish=1119.95 laps=11 gates=275 stuck_max=0.9 gate_gap_max=18.5 recoveries=0 hard_resets=0 time_stuck=0.1 walls=1 contacts=4
+LR STOP legendary_set cathedral_of_ash seed=733 w=5 wet_day slotai driver=1 time=381.3 lap=4 reason=TYRES wet->wet inside=34.8 damage=0.00
+LR STOP legendary_set cathedral_of_ash seed=733 w=5 wet_day slotai driver=5 time=385.1 lap=4 reason=UNDERCUT wet->wet inside=33.2 damage=0.00
+LR STOP legendary_set cathedral_of_ash seed=733 w=5 wet_day slotai driver=4 time=388.3 lap=4 reason=COVER wet->wet inside=38.2 damage=0.01
+LR STOP legendary_set cathedral_of_ash seed=733 w=5 wet_day slotai driver=12 time=390.3 lap=4 reason=UNDERCUT wet->wet inside=32.6 damage=0.01
+LR STOP legendary_set cathedral_of_ash seed=733 w=5 wet_day slotai driver=7 time=396.4 lap=4 reason=TYRES wet->wet inside=33.2 damage=0.13
+LR STOP legendary_set cathedral_of_ash seed=733 w=5 wet_day slotai driver=6 time=400.0 lap=4 reason=UNDERCUT wet->wet inside=36.1 damage=0.29
+LR STOP legendary_set cathedral_of_ash seed=733 w=5 wet_day slotai driver=8 time=404.3 lap=4 reason=COVER wet->wet inside=32.8 damage=0.28
+LR STOP legendary_set cathedral_of_ash seed=733 w=5 wet_day slotai driver=2 time=496.0 lap=5 reason=COVER wet->wet inside=31.9 damage=0.00
+LR STOP legendary_set cathedral_of_ash seed=733 w=5 wet_day slotai driver=10 time=497.5 lap=5 reason=DAMAGE wet->wet inside=35.7 damage=0.50
+LR STOP legendary_set cathedral_of_ash seed=733 w=5 wet_day slotai driver=3 time=500.4 lap=5 reason=COVER wet->wet inside=38.3 damage=0.00
+LR STOP legendary_set cathedral_of_ash seed=733 w=5 wet_day slotai driver=9 time=510.3 lap=5 reason=COVER wet->wet inside=33.4 damage=0.00
+LR STOP legendary_set cathedral_of_ash seed=733 w=5 wet_day slotai driver=11 time=510.5 lap=5 reason=DAMAGE wet->wet inside=35.9 damage=0.44
+LR STOP legendary_set cathedral_of_ash seed=733 w=5 wet_day slotai driver=1 time=691.6 lap=7 reason=UNDERCUT wet->wet inside=30.9 damage=0.00
+LR STOP legendary_set cathedral_of_ash seed=733 w=5 wet_day slotai driver=7 time=694.7 lap=7 reason=UNDERCUT wet->dry inside=31.4 damage=0.00
+LR STOP legendary_set cathedral_of_ash seed=733 w=5 wet_day slotai driver=8 time=809.8 lap=8 reason=COVER wet->wet inside=33.2 damage=0.01
+LR STOP legendary_set cathedral_of_ash seed=733 w=5 wet_day slotai driver=11 time=816.8 lap=8 reason=TYRES wet->dry inside=31.8 damage=0.20
+LR STOP legendary_set cathedral_of_ash seed=733 w=5 wet_day slotai driver=5 time=891.9 lap=9 reason=DAMAGE wet->wet inside=32.1 damage=0.30
+LR STOP legendary_set cathedral_of_ash seed=733 w=5 wet_day slotai driver=2 time=901.0 lap=9 reason=DAMAGE wet->wet inside=33.1 damage=0.40
+LR STOP legendary_set cathedral_of_ash seed=733 w=5 wet_day slotai driver=4 time=917.1 lap=9 reason=DAMAGE wet->wet inside=31.5 damage=0.51
+LR RACE legendary_set cathedral_of_ash seed=733 w=5 wet_day slotai result=OK finished=12/12 elapsed=1140.1 ticks=68588 stops=19 aborted=0 open=0 lane_max=7 lane_inside_max=38.3 stuck_max=3.6 gate_gap_max=24.5 recoveries=0 hard_resets=0 weather_keys=3 violations=0 digest=e2f2677c
+## job A4 (batch lr)
+LR DRIVER legendary_set machine_reign seed=734 w=8 storm slotai driver=1 name=mika_blaze place=12 finished=true finish=1109.93 laps=11 gates=253 stuck_max=0.6 gate_gap_max=19.4 recoveries=0 hard_resets=0 time_stuck=0.2 walls=12 contacts=8
+LR DRIVER legendary_set machine_reign seed=734 w=8 storm slotai driver=2 name=zoe_volt place=1 finished=true finish=1090.87 laps=11 gates=253 stuck_max=2.5 gate_gap_max=26.5 recoveries=0 hard_resets=0 time_stuck=1.7 walls=19 contacts=7
+LR DRIVER legendary_set machine_reign seed=734 w=8 storm slotai driver=3 name=valen_koa place=2 finished=true finish=1091.90 laps=11 gates=253 stuck_max=2.9 gate_gap_max=19.8 recoveries=0 hard_resets=0 time_stuck=0.3 walls=9 contacts=6
+LR DRIVER legendary_set machine_reign seed=734 w=8 storm slotai driver=4 name=imani_reed place=7 finished=true finish=1100.84 laps=11 gates=253 stuck_max=2.4 gate_gap_max=25.7 recoveries=0 hard_resets=0 time_stuck=1.7 walls=13 contacts=11
+LR DRIVER legendary_set machine_reign seed=734 w=8 storm slotai driver=5 name=rhythm_kaur place=6 finished=true finish=1099.04 laps=11 gates=253 stuck_max=0.9 gate_gap_max=21.3 recoveries=0 hard_resets=0 time_stuck=0.3 walls=11 contacts=9
+LR DRIVER legendary_set machine_reign seed=734 w=8 storm slotai driver=6 name=luca_moretti place=8 finished=true finish=1101.51 laps=11 gates=253 stuck_max=1.0 gate_gap_max=19.4 recoveries=0 hard_resets=0 time_stuck=0.3 walls=3 contacts=8
+LR DRIVER legendary_set machine_reign seed=734 w=8 storm slotai driver=7 name=nia_solara place=4 finished=true finish=1097.55 laps=11 gates=253 stuck_max=0.9 gate_gap_max=22.0 recoveries=0 hard_resets=0 time_stuck=0.4 walls=10 contacts=5
+LR DRIVER legendary_set machine_reign seed=734 w=8 storm slotai driver=8 name=sage_chen place=10 finished=true finish=1104.18 laps=11 gates=253 stuck_max=0.7 gate_gap_max=20.0 recoveries=0 hard_resets=0 time_stuck=0.2 walls=4 contacts=6
+LR DRIVER legendary_set machine_reign seed=734 w=8 storm slotai driver=9 name=jax_monroe place=5 finished=true finish=1098.90 laps=11 gates=253 stuck_max=0.8 gate_gap_max=20.6 recoveries=0 hard_resets=0 time_stuck=0.3 walls=15 contacts=4
+LR DRIVER legendary_set machine_reign seed=734 w=8 storm slotai driver=10 name=leo_cruz place=9 finished=true finish=1103.23 laps=11 gates=253 stuck_max=2.7 gate_gap_max=24.3 recoveries=0 hard_resets=0 time_stuck=1.2 walls=7 contacts=12
+LR DRIVER legendary_set machine_reign seed=734 w=8 storm slotai driver=11 name=kira_pulse place=11 finished=true finish=1108.84 laps=11 gates=253 stuck_max=1.8 gate_gap_max=21.7 recoveries=0 hard_resets=0 time_stuck=0.2 walls=7 contacts=5
+LR DRIVER legendary_set machine_reign seed=734 w=8 storm slotai driver=12 name=tex_rivers place=3 finished=true finish=1094.23 laps=11 gates=253 stuck_max=3.6 gate_gap_max=24.7 recoveries=0 hard_resets=0 time_stuck=1.6 walls=11 contacts=7
+LR STOP legendary_set machine_reign seed=734 w=8 storm slotai driver=9 time=358.6 lap=4 reason=UNDERCUT dry->wet inside=23.9 damage=0.00
+LR STOP legendary_set machine_reign seed=734 w=8 storm slotai driver=8 time=452.8 lap=5 reason=WEATHER dry->wet inside=25.4 damage=0.00
+LR STOP legendary_set machine_reign seed=734 w=8 storm slotai driver=2 time=454.8 lap=5 reason=UNDERCUT dry->wet inside=31.5 damage=0.00
+LR STOP legendary_set machine_reign seed=734 w=8 storm slotai driver=7 time=455.9 lap=5 reason=UNDERCUT dry->wet inside=27.6 damage=0.00
+LR STOP legendary_set machine_reign seed=734 w=8 storm slotai driver=11 time=462.1 lap=5 reason=WEATHER dry->wet inside=28.2 damage=0.20
+LR STOP legendary_set machine_reign seed=734 w=8 storm slotai driver=5 time=463.5 lap=5 reason=WEATHER dry->wet inside=28.7 damage=0.00
+LR STOP legendary_set machine_reign seed=734 w=8 storm slotai driver=12 time=464.1 lap=5 reason=WEATHER dry->wet inside=25.9 damage=0.00
+LR STOP legendary_set machine_reign seed=734 w=8 storm slotai driver=4 time=465.9 lap=5 reason=UNDERCUT dry->wet inside=28.3 damage=0.00
+LR STOP legendary_set machine_reign seed=734 w=8 storm slotai driver=3 time=467.5 lap=5 reason=UNDERCUT dry->wet inside=28.0 damage=0.00
+LR STOP legendary_set machine_reign seed=734 w=8 storm slotai driver=1 time=472.1 lap=5 reason=COVER dry->wet inside=24.7 damage=0.29
+LR STOP legendary_set machine_reign seed=734 w=8 storm slotai driver=10 time=474.0 lap=5 reason=WEATHER dry->wet inside=27.9 damage=0.09
+LR STOP legendary_set machine_reign seed=734 w=8 storm slotai driver=6 time=475.3 lap=5 reason=WEATHER dry->wet inside=26.2 damage=0.00
+LR STOP legendary_set machine_reign seed=734 w=8 storm slotai driver=9 time=670.8 lap=7 reason=DAMAGE wet->wet inside=25.6 damage=0.30
+LR STOP legendary_set machine_reign seed=734 w=8 storm slotai driver=3 time=781.8 lap=8 reason=COVER wet->wet inside=24.8 damage=0.16
+LR STOP legendary_set machine_reign seed=734 w=8 storm slotai driver=4 time=784.5 lap=8 reason=COVER wet->wet inside=30.8 damage=0.16
+LR STOP legendary_set machine_reign seed=734 w=8 storm slotai driver=6 time=785.9 lap=8 reason=COVER wet->wet inside=24.9 damage=0.00
+LR STOP legendary_set machine_reign seed=734 w=8 storm slotai driver=10 time=787.9 lap=8 reason=TYRES wet->wet inside=30.4 damage=0.02
+LR STOP legendary_set machine_reign seed=734 w=8 storm slotai driver=2 time=873.0 lap=9 reason=DAMAGE wet->wet inside=27.5 damage=0.30
+LR STOP legendary_set machine_reign seed=734 w=8 storm slotai driver=12 time=877.8 lap=9 reason=DAMAGE wet->wet inside=30.1 damage=0.31
+LR STOP legendary_set machine_reign seed=734 w=8 storm slotai driver=7 time=880.8 lap=9 reason=DAMAGE wet->wet inside=25.2 damage=0.51
+LR STOP legendary_set machine_reign seed=734 w=8 storm slotai driver=5 time=886.4 lap=9 reason=DAMAGE wet->wet inside=25.0 damage=0.30
+LR RACE legendary_set machine_reign seed=734 w=8 storm slotai result=OK finished=12/12 elapsed=1109.9 ticks=66777 stops=21 aborted=0 open=0 lane_max=11 lane_inside_max=31.5 stuck_max=3.6 gate_gap_max=26.5 recoveries=0 hard_resets=0 weather_keys=6 violations=0 digest=6b68be2a
+## job A5 (batch lr)
+LR DRIVER legendary_set frostfire_run seed=735 w=42 snow_front slotai driver=1 name=mika_blaze place=2 finished=true finish=1132.94 laps=11 gates=253 stuck_max=0.6 gate_gap_max=17.5 recoveries=0 hard_resets=0 time_stuck=0.2 walls=0 contacts=7
+LR DRIVER legendary_set frostfire_run seed=735 w=42 snow_front slotai driver=2 name=luca_moretti place=6 finished=true finish=1149.24 laps=11 gates=253 stuck_max=3.4 gate_gap_max=24.3 recoveries=0 hard_resets=0 time_stuck=1.7 walls=0 contacts=11
+LR DRIVER legendary_set frostfire_run seed=735 w=42 snow_front slotai driver=3 name=jax_monroe place=8 finished=true finish=1151.88 laps=11 gates=253 stuck_max=2.4 gate_gap_max=19.2 recoveries=1 hard_resets=1 time_stuck=0.3 walls=0 contacts=6
+LR DRIVER legendary_set frostfire_run seed=735 w=42 snow_front slotai driver=4 name=tex_rivers place=12 finished=true finish=1176.85 laps=11 gates=253 stuck_max=0.7 gate_gap_max=17.7 recoveries=0 hard_resets=0 time_stuck=0.1 walls=0 contacts=7
+LR DRIVER legendary_set frostfire_run seed=735 w=42 snow_front slotai driver=5 name=leo_cruz place=1 finished=true finish=1124.21 laps=11 gates=253 stuck_max=0.9 gate_gap_max=18.2 recoveries=0 hard_resets=0 time_stuck=0.3 walls=0 contacts=1
+LR DRIVER legendary_set frostfire_run seed=735 w=42 snow_front slotai driver=6 name=rhythm_kaur place=7 finished=true finish=1150.80 laps=11 gates=253 stuck_max=4.3 gate_gap_max=22.8 recoveries=0 hard_resets=0 time_stuck=3.1 walls=0 contacts=14
+LR DRIVER legendary_set frostfire_run seed=735 w=42 snow_front slotai driver=7 name=sage_chen place=10 finished=true finish=1166.71 laps=11 gates=253 stuck_max=0.8 gate_gap_max=21.1 recoveries=0 hard_resets=0 time_stuck=0.1 walls=0 contacts=7
+LR DRIVER legendary_set frostfire_run seed=735 w=42 snow_front slotai driver=8 name=imani_reed place=9 finished=true finish=1164.12 laps=11 gates=253 stuck_max=0.6 gate_gap_max=19.1 recoveries=0 hard_resets=0 time_stuck=0.3 walls=0 contacts=4
+LR DRIVER legendary_set frostfire_run seed=735 w=42 snow_front slotai driver=9 name=kira_pulse place=5 finished=true finish=1146.39 laps=11 gates=253 stuck_max=4.4 gate_gap_max=23.4 recoveries=0 hard_resets=0 time_stuck=1.5 walls=0 contacts=12
+LR DRIVER legendary_set frostfire_run seed=735 w=42 snow_front slotai driver=10 name=valen_koa place=4 finished=true finish=1145.65 laps=11 gates=253 stuck_max=4.0 gate_gap_max=21.4 recoveries=0 hard_resets=0 time_stuck=1.0 walls=0 contacts=15
+LR DRIVER legendary_set frostfire_run seed=735 w=42 snow_front slotai driver=11 name=zoe_volt place=3 finished=true finish=1141.13 laps=11 gates=253 stuck_max=0.8 gate_gap_max=18.1 recoveries=0 hard_resets=0 time_stuck=0.3 walls=0 contacts=5
+LR DRIVER legendary_set frostfire_run seed=735 w=42 snow_front slotai driver=12 name=nia_solara place=11 finished=true finish=1169.63 laps=11 gates=253 stuck_max=0.8 gate_gap_max=19.0 recoveries=0 hard_resets=0 time_stuck=0.2 walls=0 contacts=10
+LR STOP legendary_set frostfire_run seed=735 w=42 snow_front slotai driver=12 time=191.5 lap=2 reason=DAMAGE dry->snow inside=22.5 damage=0.34
+LR STOP legendary_set frostfire_run seed=735 w=42 snow_front slotai driver=1 time=385.9 lap=4 reason=UNDERCUT dry->snow inside=23.8 damage=0.09
+LR STOP legendary_set frostfire_run seed=735 w=42 snow_front slotai driver=9 time=386.2 lap=4 reason=UNDERCUT dry->snow inside=29.9 damage=0.28
+LR STOP legendary_set frostfire_run seed=735 w=42 snow_front slotai driver=8 time=386.5 lap=4 reason=UNDERCUT dry->snow inside=25.8 damage=0.00
+LR STOP legendary_set frostfire_run seed=735 w=42 snow_front slotai driver=3 time=392.5 lap=4 reason=UNDERCUT dry->snow inside=26.3 damage=0.00
+LR STOP legendary_set frostfire_run seed=735 w=42 snow_front slotai driver=11 time=400.0 lap=4 reason=TYRES snow->snow inside=23.0 damage=0.14
+LR STOP legendary_set frostfire_run seed=735 w=42 snow_front slotai driver=5 time=475.1 lap=5 reason=WEATHER dry->snow inside=23.7 damage=0.00
+LR STOP legendary_set frostfire_run seed=735 w=42 snow_front slotai driver=7 time=484.9 lap=5 reason=WEATHER dry->snow inside=27.9 damage=0.19
+LR STOP legendary_set frostfire_run seed=735 w=42 snow_front slotai driver=6 time=489.7 lap=5 reason=WEATHER dry->snow inside=29.5 damage=0.14
+LR STOP legendary_set frostfire_run seed=735 w=42 snow_front slotai driver=4 time=490.8 lap=5 reason=UNDERCUT dry->snow inside=24.9 damage=0.00
+LR STOP legendary_set frostfire_run seed=735 w=42 snow_front slotai driver=10 time=493.1 lap=5 reason=COVER dry->snow inside=29.4 damage=0.14
+LR STOP legendary_set frostfire_run seed=735 w=42 snow_front slotai driver=2 time=494.0 lap=5 reason=COVER dry->snow inside=24.7 damage=0.20
+LR STOP legendary_set frostfire_run seed=735 w=42 snow_front slotai driver=12 time=604.3 lap=6 reason=TYRES snow->snow inside=26.2 damage=0.00
+LR STOP legendary_set frostfire_run seed=735 w=42 snow_front slotai driver=1 time=695.8 lap=7 reason=TYRES snow->snow inside=24.1 damage=0.00
+LR STOP legendary_set frostfire_run seed=735 w=42 snow_front slotai driver=11 time=713.6 lap=7 reason=UNDERCUT snow->snow inside=25.1 damage=0.00
+LR STOP legendary_set frostfire_run seed=735 w=42 snow_front slotai driver=3 time=726.7 lap=7 reason=COVER snow->snow inside=24.7 damage=0.24
+LR STOP legendary_set frostfire_run seed=735 w=42 snow_front slotai driver=5 time=803.3 lap=8 reason=TYRES snow->snow inside=25.1 damage=0.00
+LR STOP legendary_set frostfire_run seed=735 w=42 snow_front slotai driver=10 time=824.0 lap=8 reason=UNDERCUT snow->dry inside=25.7 damage=0.00
+LR STOP legendary_set frostfire_run seed=735 w=42 snow_front slotai driver=2 time=824.9 lap=8 reason=UNDERCUT snow->dry inside=31.1 damage=0.00
+LR STOP legendary_set frostfire_run seed=735 w=42 snow_front slotai driver=9 time=827.2 lap=8 reason=COVER snow->dry inside=25.8 damage=0.00
+LR STOP legendary_set frostfire_run seed=735 w=42 snow_front slotai driver=6 time=828.4 lap=8 reason=UNDERCUT snow->dry inside=30.6 damage=0.00
+LR STOP legendary_set frostfire_run seed=735 w=42 snow_front slotai driver=8 time=941.5 lap=9 reason=DAMAGE snow->dry inside=23.7 damage=0.30
+LR RACE legendary_set frostfire_run seed=735 w=42 snow_front slotai result=OK finished=12/12 elapsed=1176.9 ticks=70793 stops=22 aborted=0 open=0 lane_max=6 lane_inside_max=31.1 stuck_max=4.4 gate_gap_max=24.3 recoveries=1 hard_resets=1 weather_keys=10 violations=0 digest=f7f7ce2c
+## job A6 (batch lr)
+LR DRIVER legendary_set iron_chorus seed=736 w=3 clearing_rain slotai driver=1 name=mika_blaze place=5 finished=true finish=842.69 laps=11 gates=198 stuck_max=0.8 gate_gap_max=17.4 recoveries=0 hard_resets=0 time_stuck=0.1 walls=2 contacts=2
+LR DRIVER legendary_set iron_chorus seed=736 w=3 clearing_rain slotai driver=2 name=valen_koa place=7 finished=true finish=844.18 laps=11 gates=198 stuck_max=0.7 gate_gap_max=18.3 recoveries=0 hard_resets=0 time_stuck=0.1 walls=2 contacts=3
+LR DRIVER legendary_set iron_chorus seed=736 w=3 clearing_rain slotai driver=3 name=tex_rivers place=6 finished=true finish=843.56 laps=11 gates=198 stuck_max=0.8 gate_gap_max=18.1 recoveries=0 hard_resets=0 time_stuck=0.1 walls=1 contacts=1
+LR DRIVER legendary_set iron_chorus seed=736 w=3 clearing_rain slotai driver=4 name=rhythm_kaur place=12 finished=true finish=862.45 laps=11 gates=198 stuck_max=0.7 gate_gap_max=18.2 recoveries=0 hard_resets=0 time_stuck=0.1 walls=3 contacts=5
+LR DRIVER legendary_set iron_chorus seed=736 w=3 clearing_rain slotai driver=5 name=luca_moretti place=3 finished=true finish=840.01 laps=11 gates=198 stuck_max=1.0 gate_gap_max=23.7 recoveries=0 hard_resets=0 time_stuck=0.1 walls=2 contacts=4
+LR DRIVER legendary_set iron_chorus seed=736 w=3 clearing_rain slotai driver=6 name=jax_monroe place=10 finished=true finish=849.20 laps=11 gates=198 stuck_max=0.6 gate_gap_max=18.6 recoveries=0 hard_resets=0 time_stuck=0.1 walls=3 contacts=3
+LR DRIVER legendary_set iron_chorus seed=736 w=3 clearing_rain slotai driver=7 name=sage_chen place=9 finished=true finish=846.49 laps=11 gates=198 stuck_max=2.5 gate_gap_max=27.7 recoveries=0 hard_resets=0 time_stuck=1.5 walls=1 contacts=7
+LR DRIVER legendary_set iron_chorus seed=736 w=3 clearing_rain slotai driver=8 name=kira_pulse place=4 finished=true finish=841.38 laps=11 gates=198 stuck_max=3.9 gate_gap_max=26.6 recoveries=0 hard_resets=0 time_stuck=1.5 walls=2 contacts=6
+LR DRIVER legendary_set iron_chorus seed=736 w=3 clearing_rain slotai driver=9 name=nia_solara place=8 finished=true finish=844.66 laps=11 gates=198 stuck_max=4.2 gate_gap_max=21.3 recoveries=0 hard_resets=0 time_stuck=0.6 walls=1 contacts=4
+LR DRIVER legendary_set iron_chorus seed=736 w=3 clearing_rain slotai driver=10 name=imani_reed place=11 finished=true finish=860.71 laps=11 gates=198 stuck_max=0.9 gate_gap_max=18.6 recoveries=0 hard_resets=0 time_stuck=0.1 walls=3 contacts=3
+LR DRIVER legendary_set iron_chorus seed=736 w=3 clearing_rain slotai driver=11 name=zoe_volt place=1 finished=true finish=829.77 laps=11 gates=198 stuck_max=2.9 gate_gap_max=21.5 recoveries=0 hard_resets=0 time_stuck=0.1 walls=1 contacts=3
+LR DRIVER legendary_set iron_chorus seed=736 w=3 clearing_rain slotai driver=12 name=leo_cruz place=2 finished=true finish=838.75 laps=11 gates=198 stuck_max=0.7 gate_gap_max=17.7 recoveries=0 hard_resets=0 time_stuck=0.1 walls=2 contacts=0
+LR STOP legendary_set iron_chorus seed=736 w=3 clearing_rain slotai driver=12 time=298.6 lap=4 reason=WEATHER wet->dry inside=22.4 damage=0.01
+LR STOP legendary_set iron_chorus seed=736 w=3 clearing_rain slotai driver=2 time=306.2 lap=4 reason=WEATHER wet->dry inside=22.9 damage=0.11
+LR STOP legendary_set iron_chorus seed=736 w=3 clearing_rain slotai driver=1 time=311.0 lap=4 reason=UNDERCUT dry->dry inside=22.1 damage=0.08
+LR STOP legendary_set iron_chorus seed=736 w=3 clearing_rain slotai driver=4 time=315.2 lap=4 reason=WEATHER wet->dry inside=22.9 damage=0.21
+LR STOP legendary_set iron_chorus seed=736 w=3 clearing_rain slotai driver=3 time=371.5 lap=5 reason=WEATHER wet->dry inside=22.9 damage=0.01
+LR STOP legendary_set iron_chorus seed=736 w=3 clearing_rain slotai driver=11 time=373.4 lap=5 reason=WEATHER wet->dry inside=26.2 damage=0.03
+LR STOP legendary_set iron_chorus seed=736 w=3 clearing_rain slotai driver=7 time=374.3 lap=5 reason=WEATHER wet->dry inside=32.5 damage=0.00
+LR STOP legendary_set iron_chorus seed=736 w=3 clearing_rain slotai driver=5 time=378.1 lap=5 reason=WEATHER wet->dry inside=28.5 damage=0.01
+LR STOP legendary_set iron_chorus seed=736 w=3 clearing_rain slotai driver=8 time=381.4 lap=5 reason=WEATHER wet->dry inside=31.8 damage=0.03
+LR STOP legendary_set iron_chorus seed=736 w=3 clearing_rain slotai driver=10 time=383.7 lap=5 reason=WEATHER wet->dry inside=23.4 damage=0.02
+LR STOP legendary_set iron_chorus seed=736 w=3 clearing_rain slotai driver=6 time=385.7 lap=5 reason=TYRES dry->dry inside=24.5 damage=0.00
+LR STOP legendary_set iron_chorus seed=736 w=3 clearing_rain slotai driver=9 time=388.6 lap=5 reason=WEATHER wet->dry inside=28.4 damage=0.06
+LR RACE legendary_set iron_chorus seed=736 w=3 clearing_rain slotai result=OK finished=12/12 elapsed=862.5 ticks=51929 stops=12 aborted=0 open=0 lane_max=8 lane_inside_max=32.5 stuck_max=4.2 gate_gap_max=27.7 recoveries=0 hard_resets=0 weather_keys=4 violations=0 digest=c1dfd0e3
+## job A7 (batch lr)
+LR DRIVER legendary_set iron_chorus seed=737 w=21 unstable damage driver=1 name=mika_blaze place=8 finished=true finish=840.38 laps=11 gates=198 stuck_max=0.6 gate_gap_max=18.6 recoveries=0 hard_resets=0 time_stuck=0.1 walls=2 contacts=3
+LR DRIVER legendary_set iron_chorus seed=737 w=21 unstable damage driver=2 name=kira_pulse place=6 finished=true finish=837.33 laps=11 gates=198 stuck_max=5.3 gate_gap_max=26.0 recoveries=0 hard_resets=0 time_stuck=1.5 walls=0 contacts=6
+LR DRIVER legendary_set iron_chorus seed=737 w=21 unstable damage driver=3 name=zoe_volt place=1 finished=true finish=824.02 laps=11 gates=198 stuck_max=0.7 gate_gap_max=22.0 recoveries=0 hard_resets=0 time_stuck=0.1 walls=5 contacts=1
+LR DRIVER legendary_set iron_chorus seed=737 w=21 unstable damage driver=4 name=jax_monroe place=10 finished=true finish=842.31 laps=11 gates=198 stuck_max=2.6 gate_gap_max=19.5 recoveries=0 hard_resets=0 time_stuck=0.2 walls=0 contacts=1
+LR DRIVER legendary_set iron_chorus seed=737 w=21 unstable damage driver=5 name=nia_solara place=5 finished=true finish=835.95 laps=11 gates=198 stuck_max=0.9 gate_gap_max=21.6 recoveries=0 hard_resets=0 time_stuck=0.1 walls=0 contacts=5
+LR DRIVER legendary_set iron_chorus seed=737 w=21 unstable damage driver=6 name=valen_koa place=2 finished=true finish=824.89 laps=11 gates=198 stuck_max=2.8 gate_gap_max=23.4 recoveries=0 hard_resets=0 time_stuck=0.2 walls=1 contacts=2
+LR DRIVER legendary_set iron_chorus seed=737 w=21 unstable damage driver=7 name=leo_cruz place=4 finished=true finish=831.11 laps=11 gates=198 stuck_max=0.8 gate_gap_max=19.0 recoveries=0 hard_resets=0 time_stuck=0.1 walls=2 contacts=2
+LR DRIVER legendary_set iron_chorus seed=737 w=21 unstable damage driver=8 name=rhythm_kaur place=7 finished=true finish=837.73 laps=11 gates=198 stuck_max=0.9 gate_gap_max=16.8 recoveries=0 hard_resets=0 time_stuck=0.1 walls=0 contacts=2
+LR DRIVER legendary_set iron_chorus seed=737 w=21 unstable damage driver=9 name=luca_moretti place=9 finished=true finish=841.89 laps=11 gates=198 stuck_max=0.8 gate_gap_max=18.0 recoveries=0 hard_resets=0 time_stuck=0.2 walls=0 contacts=4
+LR DRIVER legendary_set iron_chorus seed=737 w=21 unstable damage driver=10 name=sage_chen place=3 finished=true finish=829.14 laps=11 gates=198 stuck_max=1.6 gate_gap_max=21.9 recoveries=0 hard_resets=0 time_stuck=0.1 walls=2 contacts=1
+LR DRIVER legendary_set iron_chorus seed=737 w=21 unstable damage driver=11 name=tex_rivers place=11 finished=true finish=843.36 laps=11 gates=198 stuck_max=2.9 gate_gap_max=14.4 recoveries=0 hard_resets=0 time_stuck=0.1 walls=1 contacts=4
+LR DRIVER legendary_set iron_chorus seed=737 w=21 unstable damage driver=12 name=imani_reed place=12 finished=true finish=845.21 laps=11 gates=198 stuck_max=3.2 gate_gap_max=23.4 recoveries=0 hard_resets=0 time_stuck=0.2 walls=1 contacts=3
+LR STOP legendary_set iron_chorus seed=737 w=21 unstable damage driver=9 time=147.3 lap=2 reason=DAMAGE dry->dry inside=22.5 damage=0.30
+LR STOP legendary_set iron_chorus seed=737 w=21 unstable damage driver=12 time=147.5 lap=2 reason=DAMAGE dry->dry inside=27.9 damage=0.30
+LR STOP legendary_set iron_chorus seed=737 w=21 unstable damage driver=4 time=156.4 lap=2 reason=DAMAGE dry->dry inside=24.1 damage=0.80
+LR STOP legendary_set iron_chorus seed=737 w=21 unstable damage driver=3 time=364.4 lap=5 reason=TYRES dry->dry inside=26.8 damage=0.00
+LR STOP legendary_set iron_chorus seed=737 w=21 unstable damage driver=6 time=368.3 lap=5 reason=TYRES dry->dry inside=28.2 damage=0.00
+LR STOP legendary_set iron_chorus seed=737 w=21 unstable damage driver=10 time=371.4 lap=5 reason=TYRES dry->dry inside=26.8 damage=0.00
+LR STOP legendary_set iron_chorus seed=737 w=21 unstable damage driver=7 time=372.5 lap=5 reason=TYRES dry->dry inside=23.8 damage=0.00
+LR STOP legendary_set iron_chorus seed=737 w=21 unstable damage driver=5 time=373.6 lap=5 reason=TYRES dry->dry inside=26.8 damage=0.00
+LR STOP legendary_set iron_chorus seed=737 w=21 unstable damage driver=2 time=375.5 lap=5 reason=TYRES dry->dry inside=31.7 damage=0.01
+LR STOP legendary_set iron_chorus seed=737 w=21 unstable damage driver=8 time=379.3 lap=5 reason=TYRES dry->dry inside=24.0 damage=0.17
+LR STOP legendary_set iron_chorus seed=737 w=21 unstable damage driver=1 time=379.9 lap=5 reason=TYRES dry->dry inside=23.7 damage=0.18
+LR STOP legendary_set iron_chorus seed=737 w=21 unstable damage driver=11 time=383.3 lap=5 reason=TYRES dry->dry inside=26.8 damage=0.05
+LR STOP legendary_set iron_chorus seed=737 w=21 unstable damage driver=12 time=393.8 lap=5 reason=TYRES dry->dry inside=22.4 damage=0.20
+LR STOP legendary_set iron_chorus seed=737 w=21 unstable damage driver=9 time=461.0 lap=6 reason=TYRES dry->dry inside=21.5 damage=0.00
+LR STOP legendary_set iron_chorus seed=737 w=21 unstable damage driver=4 time=469.2 lap=6 reason=TYRES dry->dry inside=21.5 damage=0.00
+LR RACE legendary_set iron_chorus seed=737 w=21 unstable damage result=OK finished=12/12 elapsed=845.2 ticks=50894 stops=15 aborted=0 open=0 lane_max=10 lane_inside_max=31.7 stuck_max=5.3 gate_gap_max=26.0 recoveries=0 hard_resets=0 weather_keys=10 violations=0 digest=06a15bd4
+## job A8 (batch lr)
+LR DRIVER legendary_set frostfire_run seed=738 w=7 heavy_snow damage driver=1 name=mika_blaze place=7 finished=true finish=1195.54 laps=11 gates=253 stuck_max=0.8 gate_gap_max=18.9 recoveries=0 hard_resets=0 time_stuck=0.2 walls=1 contacts=6
+LR DRIVER legendary_set frostfire_run seed=738 w=7 heavy_snow damage driver=2 name=valen_koa place=6 finished=true finish=1189.60 laps=11 gates=253 stuck_max=2.5 gate_gap_max=21.2 recoveries=0 hard_resets=0 time_stuck=0.3 walls=1 contacts=6
+LR DRIVER legendary_set frostfire_run seed=738 w=7 heavy_snow damage driver=3 name=imani_reed place=10 finished=true finish=1201.33 laps=11 gates=253 stuck_max=4.6 gate_gap_max=26.1 recoveries=0 hard_resets=0 time_stuck=1.5 walls=1 contacts=6
+LR DRIVER legendary_set frostfire_run seed=738 w=7 heavy_snow damage driver=4 name=sage_chen place=3 finished=true finish=1184.26 laps=11 gates=253 stuck_max=0.8 gate_gap_max=20.1 recoveries=0 hard_resets=0 time_stuck=0.3 walls=0 contacts=3
+LR DRIVER legendary_set frostfire_run seed=738 w=7 heavy_snow damage driver=5 name=tex_rivers place=11 finished=true finish=1201.46 laps=11 gates=253 stuck_max=4.8 gate_gap_max=24.2 recoveries=1 hard_resets=1 time_stuck=2.0 walls=1 contacts=9
+LR DRIVER legendary_set frostfire_run seed=738 w=7 heavy_snow damage driver=6 name=luca_moretti place=8 finished=true finish=1196.54 laps=11 gates=253 stuck_max=0.9 gate_gap_max=18.1 recoveries=0 hard_resets=0 time_stuck=0.2 walls=0 contacts=7
+LR DRIVER legendary_set frostfire_run seed=738 w=7 heavy_snow damage driver=7 name=leo_cruz place=2 finished=true finish=1178.47 laps=11 gates=253 stuck_max=0.9 gate_gap_max=20.4 recoveries=0 hard_resets=0 time_stuck=0.3 walls=0 contacts=1
+LR DRIVER legendary_set frostfire_run seed=738 w=7 heavy_snow damage driver=8 name=zoe_volt place=4 finished=true finish=1184.78 laps=11 gates=253 stuck_max=0.8 gate_gap_max=19.1 recoveries=0 hard_resets=0 time_stuck=0.3 walls=1 contacts=6
+LR DRIVER legendary_set frostfire_run seed=738 w=7 heavy_snow damage driver=9 name=jax_monroe place=1 finished=true finish=1158.37 laps=11 gates=253 stuck_max=1.5 gate_gap_max=19.9 recoveries=1 hard_resets=1 time_stuck=0.3 walls=0 contacts=0
+LR DRIVER legendary_set frostfire_run seed=738 w=7 heavy_snow damage driver=10 name=rhythm_kaur place=9 finished=true finish=1197.23 laps=11 gates=253 stuck_max=0.7 gate_gap_max=21.5 recoveries=0 hard_resets=0 time_stuck=0.2 walls=0 contacts=6
+LR DRIVER legendary_set frostfire_run seed=738 w=7 heavy_snow damage driver=11 name=kira_pulse place=12 finished=true finish=1212.93 laps=11 gates=253 stuck_max=1.5 gate_gap_max=19.5 recoveries=1 hard_resets=1 time_stuck=0.2 walls=0 contacts=8
+LR DRIVER legendary_set frostfire_run seed=738 w=7 heavy_snow damage driver=12 name=nia_solara place=5 finished=true finish=1187.32 laps=11 gates=253 stuck_max=4.4 gate_gap_max=24.6 recoveries=1 hard_resets=1 time_stuck=1.4 walls=1 contacts=4
+LR STOP legendary_set frostfire_run seed=738 w=7 heavy_snow damage driver=4 time=194.3 lap=2 reason=DAMAGE dry->snow inside=23.5 damage=0.80
+LR STOP legendary_set frostfire_run seed=738 w=7 heavy_snow damage driver=9 time=380.9 lap=4 reason=WEATHER dry->snow inside=23.9 damage=0.00
+LR STOP legendary_set frostfire_run seed=738 w=7 heavy_snow damage driver=2 time=405.0 lap=4 reason=COVER snow->snow inside=25.5 damage=0.00
+LR STOP legendary_set frostfire_run seed=738 w=7 heavy_snow damage driver=10 time=506.7 lap=5 reason=TYRES snow->snow inside=29.3 damage=0.00
+LR STOP legendary_set frostfire_run seed=738 w=7 heavy_snow damage driver=3 time=509.7 lap=5 reason=TYRES snow->snow inside=33.6 damage=0.00
+LR STOP legendary_set frostfire_run seed=738 w=7 heavy_snow damage driver=8 time=513.1 lap=5 reason=TYRES snow->snow inside=25.4 damage=0.00
+LR STOP legendary_set frostfire_run seed=738 w=7 heavy_snow damage driver=12 time=513.7 lap=5 reason=TYRES snow->snow inside=34.6 damage=0.00
+LR STOP legendary_set frostfire_run seed=738 w=7 heavy_snow damage driver=6 time=514.0 lap=5 reason=COVER snow->snow inside=27.9 damage=0.00
+LR STOP legendary_set frostfire_run seed=738 w=7 heavy_snow damage driver=5 time=515.2 lap=5 reason=COVER snow->snow inside=35.3 damage=0.00
+LR STOP legendary_set frostfire_run seed=738 w=7 heavy_snow damage driver=11 time=515.7 lap=5 reason=COVER snow->snow inside=29.4 damage=0.00
+LR STOP legendary_set frostfire_run seed=738 w=7 heavy_snow damage driver=7 time=516.5 lap=5 reason=COVER snow->snow inside=31.6 damage=0.00
+LR STOP legendary_set frostfire_run seed=738 w=7 heavy_snow damage driver=1 time=518.3 lap=5 reason=COVER snow->snow inside=29.5 damage=0.00
+LR STOP legendary_set frostfire_run seed=738 w=7 heavy_snow damage driver=4 time=625.6 lap=6 reason=TYRES snow->snow inside=27.6 damage=0.00
+LR STOP legendary_set frostfire_run seed=738 w=7 heavy_snow damage driver=9 time=704.7 lap=7 reason=TYRES snow->snow inside=25.2 damage=0.00
+LR STOP legendary_set frostfire_run seed=738 w=7 heavy_snow damage driver=7 time=854.4 lap=8 reason=TYRES snow->snow inside=25.1 damage=0.00
+LR STOP legendary_set frostfire_run seed=738 w=7 heavy_snow damage driver=2 time=857.5 lap=8 reason=DAMAGE snow->snow inside=28.3 damage=0.30
+LR STOP legendary_set frostfire_run seed=738 w=7 heavy_snow damage driver=12 time=865.0 lap=8 reason=TYRES snow->snow inside=26.4 damage=0.01
+LR STOP legendary_set frostfire_run seed=738 w=7 heavy_snow damage driver=8 time=957.2 lap=9 reason=UNDERCUT snow->snow inside=26.1 damage=0.09
+LR STOP legendary_set frostfire_run seed=738 w=7 heavy_snow damage driver=5 time=963.0 lap=9 reason=UNDERCUT snow->snow inside=27.5 damage=0.00
+LR RACE legendary_set frostfire_run seed=738 w=7 heavy_snow damage result=OK finished=12/12 elapsed=1212.9 ticks=72957 stops=19 aborted=0 open=0 lane_max=9 lane_inside_max=35.3 stuck_max=4.8 gate_gap_max=26.1 recoveries=4 hard_resets=4 weather_keys=6 violations=0 digest=b0107db1
+## job B1 (batch lr2)
+LR DRIVER legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=1 name=mika_blaze place=3 finished=true finish=815.36 laps=11 gates=198 stuck_max=0.8 gate_gap_max=17.6 recoveries=0 hard_resets=0 time_stuck=0.1 walls=0 contacts=4
+LR DRIVER legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=2 name=nia_solara place=4 finished=true finish=815.49 laps=11 gates=198 stuck_max=1.8 gate_gap_max=19.7 recoveries=0 hard_resets=0 time_stuck=0.1 walls=2 contacts=1
+LR DRIVER legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=3 name=kira_pulse place=9 finished=true finish=820.26 laps=11 gates=198 stuck_max=3.9 gate_gap_max=22.5 recoveries=0 hard_resets=0 time_stuck=0.1 walls=1 contacts=2
+LR DRIVER legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=4 name=imani_reed place=10 finished=true finish=822.85 laps=11 gates=198 stuck_max=0.7 gate_gap_max=20.1 recoveries=0 hard_resets=0 time_stuck=0.2 walls=0 contacts=3
+LR DRIVER legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=5 name=luca_moretti place=6 finished=true finish=818.15 laps=11 gates=198 stuck_max=0.7 gate_gap_max=17.5 recoveries=0 hard_resets=0 time_stuck=0.1 walls=2 contacts=4
+LR DRIVER legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=6 name=jax_monroe place=11 finished=true finish=825.08 laps=11 gates=198 stuck_max=0.6 gate_gap_max=18.1 recoveries=0 hard_resets=0 time_stuck=0.2 walls=0 contacts=2
+LR DRIVER legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=7 name=rhythm_kaur place=1 finished=true finish=812.62 laps=11 gates=198 stuck_max=0.5 gate_gap_max=19.1 recoveries=0 hard_resets=0 time_stuck=0.1 walls=1 contacts=0
+LR DRIVER legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=8 name=valen_koa place=7 finished=true finish=818.31 laps=11 gates=198 stuck_max=0.7 gate_gap_max=17.2 recoveries=0 hard_resets=0 time_stuck=0.1 walls=1 contacts=7
+LR DRIVER legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=9 name=leo_cruz place=2 finished=true finish=813.97 laps=11 gates=198 stuck_max=1.2 gate_gap_max=19.6 recoveries=0 hard_resets=0 time_stuck=0.2 walls=1 contacts=2
+LR DRIVER legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=10 name=sage_chen place=5 finished=true finish=816.10 laps=11 gates=198 stuck_max=0.5 gate_gap_max=18.4 recoveries=0 hard_resets=0 time_stuck=0.1 walls=1 contacts=2
+LR DRIVER legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=11 name=zoe_volt place=8 finished=true finish=819.47 laps=11 gates=198 stuck_max=0.6 gate_gap_max=17.2 recoveries=0 hard_resets=0 time_stuck=0.1 walls=1 contacts=1
+LR DRIVER legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=12 name=tex_rivers place=12 finished=true finish=830.71 laps=11 gates=198 stuck_max=0.8 gate_gap_max=17.2 recoveries=0 hard_resets=0 time_stuck=0.2 walls=0 contacts=2
+LR STOP legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=6 time=223.0 lap=3 reason=TYRES dry->dry inside=22.6 damage=0.00
+LR STOP legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=1 time=285.6 lap=4 reason=TYRES dry->dry inside=22.1 damage=0.00
+LR STOP legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=9 time=286.7 lap=4 reason=UNDERCUT dry->dry inside=24.1 damage=0.00
+LR STOP legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=4 time=288.6 lap=4 reason=TYRES dry->dry inside=24.6 damage=0.13
+LR STOP legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=8 time=296.5 lap=4 reason=TYRES dry->dry inside=21.7 damage=0.00
+LR STOP legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=11 time=296.8 lap=4 reason=TYRES dry->dry inside=21.9 damage=0.00
+LR STOP legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=10 time=353.9 lap=5 reason=TYRES dry->dry inside=23.0 damage=0.00
+LR STOP legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=2 time=354.9 lap=5 reason=TYRES dry->dry inside=24.4 damage=0.00
+LR STOP legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=7 time=357.8 lap=5 reason=TYRES dry->dry inside=23.8 damage=0.00
+LR STOP legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=3 time=360.9 lap=5 reason=TYRES dry->dry inside=27.0 damage=0.00
+LR STOP legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=5 time=366.3 lap=5 reason=TYRES dry->dry inside=22.2 damage=0.13
+LR STOP legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=6 time=455.7 lap=6 reason=TYRES dry->dry inside=21.2 damage=0.26
+LR STOP legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=4 time=523.4 lap=7 reason=UNDERCUT dry->dry inside=22.7 damage=0.26
+LR STOP legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=12 time=603.3 lap=8 reason=COVER dry->dry inside=22.0 damage=0.01
+LR RACE legendary_set iron_chorus seed=731 w=11 stable_clear slotai result=OK finished=12/12 elapsed=830.7 ticks=50024 stops=14 aborted=0 open=0 lane_max=5 lane_inside_max=27.0 stuck_max=3.9 gate_gap_max=22.5 recoveries=0 hard_resets=0 weather_keys=1 violations=0 digest=6c65dd87
+## job B2 (batch lr2)
+LR DRIVER legendary_set razorline_riot seed=732 w=99 rain_front slotai driver=1 name=mika_blaze place=12 finished=true finish=889.49 laps=11 gates=264 stuck_max=4.7 gate_gap_max=18.6 recoveries=0 hard_resets=0 time_stuck=1.5 walls=3 contacts=4
+LR DRIVER legendary_set razorline_riot seed=732 w=99 rain_front slotai driver=2 name=sage_chen place=10 finished=true finish=887.13 laps=11 gates=264 stuck_max=4.3 gate_gap_max=19.3 recoveries=0 hard_resets=0 time_stuck=0.1 walls=2 contacts=0
+LR DRIVER legendary_set razorline_riot seed=732 w=99 rain_front slotai driver=3 name=rhythm_kaur place=1 finished=true finish=854.38 laps=11 gates=264 stuck_max=0.8 gate_gap_max=11.0 recoveries=0 hard_resets=0 time_stuck=0.1 walls=3 contacts=1
+LR DRIVER legendary_set razorline_riot seed=732 w=99 rain_front slotai driver=4 name=valen_koa place=2 finished=true finish=864.37 laps=11 gates=264 stuck_max=0.6 gate_gap_max=12.7 recoveries=0 hard_resets=0 time_stuck=0.1 walls=0 contacts=2
+LR DRIVER legendary_set razorline_riot seed=732 w=99 rain_front slotai driver=5 name=kira_pulse place=8 finished=true finish=883.12 laps=11 gates=264 stuck_max=0.8 gate_gap_max=11.2 recoveries=0 hard_resets=0 time_stuck=0.1 walls=1 contacts=1
+LR DRIVER legendary_set razorline_riot seed=732 w=99 rain_front slotai driver=6 name=jax_monroe place=5 finished=true finish=879.46 laps=11 gates=264 stuck_max=0.9 gate_gap_max=11.4 recoveries=0 hard_resets=0 time_stuck=0.1 walls=5 contacts=2
+LR DRIVER legendary_set razorline_riot seed=732 w=99 rain_front slotai driver=7 name=zoe_volt place=6 finished=true finish=880.44 laps=11 gates=264 stuck_max=4.2 gate_gap_max=16.1 recoveries=0 hard_resets=0 time_stuck=0.2 walls=5 contacts=1
+LR DRIVER legendary_set razorline_riot seed=732 w=99 rain_front slotai driver=8 name=nia_solara place=7 finished=true finish=882.26 laps=11 gates=264 stuck_max=0.8 gate_gap_max=11.5 recoveries=0 hard_resets=0 time_stuck=0.1 walls=0 contacts=2
+LR DRIVER legendary_set razorline_riot seed=732 w=99 rain_front slotai driver=9 name=tex_rivers place=3 finished=true finish=866.07 laps=11 gates=264 stuck_max=2.6 gate_gap_max=16.4 recoveries=0 hard_resets=0 time_stuck=0.1 walls=3 contacts=5
+LR DRIVER legendary_set razorline_riot seed=732 w=99 rain_front slotai driver=10 name=luca_moretti place=9 finished=true finish=883.25 laps=11 gates=264 stuck_max=0.9 gate_gap_max=12.9 recoveries=0 hard_resets=0 time_stuck=0.3 walls=2 contacts=5
+LR DRIVER legendary_set razorline_riot seed=732 w=99 rain_front slotai driver=11 name=imani_reed place=11 finished=true finish=889.45 laps=11 gates=264 stuck_max=2.5 gate_gap_max=16.2 recoveries=0 hard_resets=0 time_stuck=0.3 walls=3 contacts=3
+LR DRIVER legendary_set razorline_riot seed=732 w=99 rain_front slotai driver=12 name=leo_cruz place=4 finished=true finish=872.27 laps=11 gates=264 stuck_max=0.8 gate_gap_max=10.2 recoveries=0 hard_resets=0 time_stuck=0.1 walls=1 contacts=3
+LR STOP legendary_set razorline_riot seed=732 w=99 rain_front slotai driver=8 time=216.0 lap=3 reason=DAMAGE dry->wet inside=29.5 damage=0.38
+LR STOP legendary_set razorline_riot seed=732 w=99 rain_front slotai driver=12 time=289.8 lap=4 reason=WEATHER dry->wet inside=28.3 damage=0.18
+LR STOP legendary_set razorline_riot seed=732 w=99 rain_front slotai driver=10 time=295.9 lap=4 reason=WEATHER dry->wet inside=30.3 damage=0.21
+LR STOP legendary_set razorline_riot seed=732 w=99 rain_front slotai driver=3 time=357.3 lap=5 reason=WEATHER dry->wet inside=29.3 damage=0.00
+LR STOP legendary_set razorline_riot seed=732 w=99 rain_front slotai driver=9 time=358.1 lap=5 reason=COVER dry->wet inside=34.2 damage=0.00
+LR ABORT legendary_set razorline_riot seed=732 w=99 rain_front slotai driver=1 time=359.0 lap=5 reason=UNDERCUT lane_lost_at=nil damage=0.00
+LR STOP legendary_set razorline_riot seed=732 w=99 rain_front slotai driver=2 time=359.8 lap=5 reason=WEATHER dry->wet inside=38.3 damage=0.00
+LR STOP legendary_set razorline_riot seed=732 w=99 rain_front slotai driver=11 time=362.2 lap=5 reason=WEATHER dry->wet inside=37.5 damage=0.00
+LR STOP legendary_set razorline_riot seed=732 w=99 rain_front slotai driver=4 time=365.8 lap=5 reason=WEATHER dry->wet inside=30.0 damage=0.00
+LR ABORT legendary_set razorline_riot seed=732 w=99 rain_front slotai driver=6 time=366.2 lap=5 reason=UNDERCUT lane_lost_at=nil damage=0.00
+LR STOP legendary_set razorline_riot seed=732 w=99 rain_front slotai driver=5 time=373.1 lap=5 reason=UNDERCUT dry->wet inside=29.7 damage=0.21
+LR STOP legendary_set razorline_riot seed=732 w=99 rain_front slotai driver=7 time=373.2 lap=5 reason=WEATHER dry->wet inside=35.0 damage=0.00
+LR STOP legendary_set razorline_riot seed=732 w=99 rain_front slotai driver=6 time=452.3 lap=6 reason=WEATHER dry->wet inside=29.7 damage=0.00
+LR STOP legendary_set razorline_riot seed=732 w=99 rain_front slotai driver=1 time=461.1 lap=6 reason=COVER dry->wet inside=30.1 damage=0.00
+LR STOP legendary_set razorline_riot seed=732 w=99 rain_front slotai driver=7 time=624.5 lap=8 reason=TYRES wet->wet inside=30.8 damage=0.20
+LR STOP legendary_set razorline_riot seed=732 w=99 rain_front slotai driver=10 time=626.9 lap=8 reason=DAMAGE wet->wet inside=32.0 damage=0.38
+LR STOP legendary_set razorline_riot seed=732 w=99 rain_front slotai driver=11 time=710.3 lap=9 reason=DAMAGE wet->wet inside=32.0 damage=0.41
+LR RACE legendary_set razorline_riot seed=732 w=99 rain_front slotai result=OK finished=12/12 elapsed=889.5 ticks=53551 stops=15 aborted=2 open=0 lane_max=9 lane_inside_max=38.3 stuck_max=4.7 gate_gap_max=19.3 recoveries=0 hard_resets=0 weather_keys=10 violations=0 digest=fe44e7c6
+## job B5 (batch lr2)
+LR DRIVER legendary_set frostfire_run seed=735 w=42 snow_front slotai driver=1 name=mika_blaze place=2 finished=true finish=1132.94 laps=11 gates=253 stuck_max=0.6 gate_gap_max=17.5 recoveries=0 hard_resets=0 time_stuck=0.2 walls=0 contacts=7
+LR DRIVER legendary_set frostfire_run seed=735 w=42 snow_front slotai driver=2 name=luca_moretti place=6 finished=true finish=1149.24 laps=11 gates=253 stuck_max=3.4 gate_gap_max=24.3 recoveries=0 hard_resets=0 time_stuck=1.7 walls=0 contacts=11
+LR DRIVER legendary_set frostfire_run seed=735 w=42 snow_front slotai driver=3 name=jax_monroe place=8 finished=true finish=1151.88 laps=11 gates=253 stuck_max=2.4 gate_gap_max=19.2 recoveries=1 hard_resets=1 time_stuck=0.3 walls=0 contacts=6
+LR DRIVER legendary_set frostfire_run seed=735 w=42 snow_front slotai driver=4 name=tex_rivers place=12 finished=true finish=1176.85 laps=11 gates=253 stuck_max=0.7 gate_gap_max=17.7 recoveries=0 hard_resets=0 time_stuck=0.1 walls=0 contacts=7
+LR DRIVER legendary_set frostfire_run seed=735 w=42 snow_front slotai driver=5 name=leo_cruz place=1 finished=true finish=1124.21 laps=11 gates=253 stuck_max=0.9 gate_gap_max=18.2 recoveries=0 hard_resets=0 time_stuck=0.3 walls=0 contacts=1
+LR DRIVER legendary_set frostfire_run seed=735 w=42 snow_front slotai driver=6 name=rhythm_kaur place=7 finished=true finish=1150.80 laps=11 gates=253 stuck_max=4.3 gate_gap_max=22.8 recoveries=0 hard_resets=0 time_stuck=3.1 walls=0 contacts=14
+LR DRIVER legendary_set frostfire_run seed=735 w=42 snow_front slotai driver=7 name=sage_chen place=10 finished=true finish=1166.71 laps=11 gates=253 stuck_max=0.8 gate_gap_max=21.1 recoveries=0 hard_resets=0 time_stuck=0.1 walls=0 contacts=7
+LR DRIVER legendary_set frostfire_run seed=735 w=42 snow_front slotai driver=8 name=imani_reed place=9 finished=true finish=1164.12 laps=11 gates=253 stuck_max=0.6 gate_gap_max=19.1 recoveries=0 hard_resets=0 time_stuck=0.3 walls=0 contacts=4
+LR DRIVER legendary_set frostfire_run seed=735 w=42 snow_front slotai driver=9 name=kira_pulse place=5 finished=true finish=1146.39 laps=11 gates=253 stuck_max=4.4 gate_gap_max=23.4 recoveries=0 hard_resets=0 time_stuck=1.5 walls=0 contacts=12
+LR DRIVER legendary_set frostfire_run seed=735 w=42 snow_front slotai driver=10 name=valen_koa place=4 finished=true finish=1145.65 laps=11 gates=253 stuck_max=4.0 gate_gap_max=21.4 recoveries=0 hard_resets=0 time_stuck=1.0 walls=0 contacts=15
+LR DRIVER legendary_set frostfire_run seed=735 w=42 snow_front slotai driver=11 name=zoe_volt place=3 finished=true finish=1141.13 laps=11 gates=253 stuck_max=0.8 gate_gap_max=18.1 recoveries=0 hard_resets=0 time_stuck=0.3 walls=0 contacts=5
+LR DRIVER legendary_set frostfire_run seed=735 w=42 snow_front slotai driver=12 name=nia_solara place=11 finished=true finish=1169.63 laps=11 gates=253 stuck_max=0.8 gate_gap_max=19.0 recoveries=0 hard_resets=0 time_stuck=0.2 walls=0 contacts=10
+LR STOP legendary_set frostfire_run seed=735 w=42 snow_front slotai driver=12 time=191.5 lap=2 reason=DAMAGE dry->snow inside=22.5 damage=0.34
+LR STOP legendary_set frostfire_run seed=735 w=42 snow_front slotai driver=1 time=385.9 lap=4 reason=UNDERCUT dry->snow inside=23.8 damage=0.09
+LR STOP legendary_set frostfire_run seed=735 w=42 snow_front slotai driver=9 time=386.2 lap=4 reason=UNDERCUT dry->snow inside=29.9 damage=0.28
+LR STOP legendary_set frostfire_run seed=735 w=42 snow_front slotai driver=8 time=386.5 lap=4 reason=UNDERCUT dry->snow inside=25.8 damage=0.00
+LR STOP legendary_set frostfire_run seed=735 w=42 snow_front slotai driver=3 time=392.5 lap=4 reason=UNDERCUT dry->snow inside=26.3 damage=0.00
+LR STOP legendary_set frostfire_run seed=735 w=42 snow_front slotai driver=11 time=400.0 lap=4 reason=TYRES snow->snow inside=23.0 damage=0.14
+LR STOP legendary_set frostfire_run seed=735 w=42 snow_front slotai driver=5 time=475.1 lap=5 reason=WEATHER dry->snow inside=23.7 damage=0.00
+LR STOP legendary_set frostfire_run seed=735 w=42 snow_front slotai driver=7 time=484.9 lap=5 reason=WEATHER dry->snow inside=27.9 damage=0.19
+LR STOP legendary_set frostfire_run seed=735 w=42 snow_front slotai driver=6 time=489.7 lap=5 reason=WEATHER dry->snow inside=29.5 damage=0.14
+LR STOP legendary_set frostfire_run seed=735 w=42 snow_front slotai driver=4 time=490.8 lap=5 reason=UNDERCUT dry->snow inside=24.9 damage=0.00
+LR STOP legendary_set frostfire_run seed=735 w=42 snow_front slotai driver=10 time=493.1 lap=5 reason=COVER dry->snow inside=29.4 damage=0.14
+LR STOP legendary_set frostfire_run seed=735 w=42 snow_front slotai driver=2 time=494.0 lap=5 reason=COVER dry->snow inside=24.7 damage=0.20
+LR STOP legendary_set frostfire_run seed=735 w=42 snow_front slotai driver=12 time=604.3 lap=6 reason=TYRES snow->snow inside=26.2 damage=0.00
+LR STOP legendary_set frostfire_run seed=735 w=42 snow_front slotai driver=1 time=695.8 lap=7 reason=TYRES snow->snow inside=24.1 damage=0.00
+LR STOP legendary_set frostfire_run seed=735 w=42 snow_front slotai driver=11 time=713.6 lap=7 reason=UNDERCUT snow->snow inside=25.1 damage=0.00
+LR STOP legendary_set frostfire_run seed=735 w=42 snow_front slotai driver=3 time=726.7 lap=7 reason=COVER snow->snow inside=24.7 damage=0.24
+LR STOP legendary_set frostfire_run seed=735 w=42 snow_front slotai driver=5 time=803.3 lap=8 reason=TYRES snow->snow inside=25.1 damage=0.00
+LR STOP legendary_set frostfire_run seed=735 w=42 snow_front slotai driver=10 time=824.0 lap=8 reason=UNDERCUT snow->dry inside=25.7 damage=0.00
+LR STOP legendary_set frostfire_run seed=735 w=42 snow_front slotai driver=2 time=824.9 lap=8 reason=UNDERCUT snow->dry inside=31.1 damage=0.00
+LR STOP legendary_set frostfire_run seed=735 w=42 snow_front slotai driver=9 time=827.2 lap=8 reason=COVER snow->dry inside=25.8 damage=0.00
+LR STOP legendary_set frostfire_run seed=735 w=42 snow_front slotai driver=6 time=828.4 lap=8 reason=UNDERCUT snow->dry inside=30.6 damage=0.00
+LR STOP legendary_set frostfire_run seed=735 w=42 snow_front slotai driver=8 time=941.5 lap=9 reason=DAMAGE snow->dry inside=23.7 damage=0.30
+LR RECOVERY legendary_set frostfire_run seed=735 w=42 snow_front slotai driver=3 time=695.1 lap=7 gate=16 speed=0.0 pit=RACING x=131.6 z=-559.7 stuck=0.0
+LR RACE legendary_set frostfire_run seed=735 w=42 snow_front slotai result=OK finished=12/12 elapsed=1176.9 ticks=70793 stops=22 aborted=0 open=0 lane_max=6 lane_inside_max=31.1 stuck_max=4.4 gate_gap_max=24.3 recoveries=1 hard_resets=1 weather_keys=10 violations=0 digest=f7f7ce2c
+## job B8 (batch lr2)
+LR DRIVER legendary_set frostfire_run seed=738 w=7 heavy_snow damage driver=1 name=mika_blaze place=7 finished=true finish=1195.54 laps=11 gates=253 stuck_max=0.8 gate_gap_max=18.9 recoveries=0 hard_resets=0 time_stuck=0.2 walls=1 contacts=6
+LR DRIVER legendary_set frostfire_run seed=738 w=7 heavy_snow damage driver=2 name=valen_koa place=6 finished=true finish=1189.60 laps=11 gates=253 stuck_max=2.5 gate_gap_max=21.2 recoveries=0 hard_resets=0 time_stuck=0.3 walls=1 contacts=6
+LR DRIVER legendary_set frostfire_run seed=738 w=7 heavy_snow damage driver=3 name=imani_reed place=10 finished=true finish=1201.33 laps=11 gates=253 stuck_max=4.6 gate_gap_max=26.1 recoveries=0 hard_resets=0 time_stuck=1.5 walls=1 contacts=6
+LR DRIVER legendary_set frostfire_run seed=738 w=7 heavy_snow damage driver=4 name=sage_chen place=3 finished=true finish=1184.26 laps=11 gates=253 stuck_max=0.8 gate_gap_max=20.1 recoveries=0 hard_resets=0 time_stuck=0.3 walls=0 contacts=3
+LR DRIVER legendary_set frostfire_run seed=738 w=7 heavy_snow damage driver=5 name=tex_rivers place=11 finished=true finish=1201.46 laps=11 gates=253 stuck_max=4.8 gate_gap_max=24.2 recoveries=1 hard_resets=1 time_stuck=2.0 walls=1 contacts=9
+LR DRIVER legendary_set frostfire_run seed=738 w=7 heavy_snow damage driver=6 name=luca_moretti place=8 finished=true finish=1196.54 laps=11 gates=253 stuck_max=0.9 gate_gap_max=18.1 recoveries=0 hard_resets=0 time_stuck=0.2 walls=0 contacts=7
+LR DRIVER legendary_set frostfire_run seed=738 w=7 heavy_snow damage driver=7 name=leo_cruz place=2 finished=true finish=1178.47 laps=11 gates=253 stuck_max=0.9 gate_gap_max=20.4 recoveries=0 hard_resets=0 time_stuck=0.3 walls=0 contacts=1
+LR DRIVER legendary_set frostfire_run seed=738 w=7 heavy_snow damage driver=8 name=zoe_volt place=4 finished=true finish=1184.78 laps=11 gates=253 stuck_max=0.8 gate_gap_max=19.1 recoveries=0 hard_resets=0 time_stuck=0.3 walls=1 contacts=6
+LR DRIVER legendary_set frostfire_run seed=738 w=7 heavy_snow damage driver=9 name=jax_monroe place=1 finished=true finish=1158.37 laps=11 gates=253 stuck_max=1.5 gate_gap_max=19.9 recoveries=1 hard_resets=1 time_stuck=0.3 walls=0 contacts=0
+LR DRIVER legendary_set frostfire_run seed=738 w=7 heavy_snow damage driver=10 name=rhythm_kaur place=9 finished=true finish=1197.23 laps=11 gates=253 stuck_max=0.7 gate_gap_max=21.5 recoveries=0 hard_resets=0 time_stuck=0.2 walls=0 contacts=6
+LR DRIVER legendary_set frostfire_run seed=738 w=7 heavy_snow damage driver=11 name=kira_pulse place=12 finished=true finish=1212.93 laps=11 gates=253 stuck_max=1.5 gate_gap_max=19.5 recoveries=1 hard_resets=1 time_stuck=0.2 walls=0 contacts=8
+LR DRIVER legendary_set frostfire_run seed=738 w=7 heavy_snow damage driver=12 name=nia_solara place=5 finished=true finish=1187.32 laps=11 gates=253 stuck_max=4.4 gate_gap_max=24.6 recoveries=1 hard_resets=1 time_stuck=1.4 walls=1 contacts=4
+LR STOP legendary_set frostfire_run seed=738 w=7 heavy_snow damage driver=4 time=194.3 lap=2 reason=DAMAGE dry->snow inside=23.5 damage=0.80
+LR STOP legendary_set frostfire_run seed=738 w=7 heavy_snow damage driver=9 time=380.9 lap=4 reason=WEATHER dry->snow inside=23.9 damage=0.00
+LR STOP legendary_set frostfire_run seed=738 w=7 heavy_snow damage driver=2 time=405.0 lap=4 reason=COVER snow->snow inside=25.5 damage=0.00
+LR STOP legendary_set frostfire_run seed=738 w=7 heavy_snow damage driver=10 time=506.7 lap=5 reason=TYRES snow->snow inside=29.3 damage=0.00
+LR STOP legendary_set frostfire_run seed=738 w=7 heavy_snow damage driver=3 time=509.7 lap=5 reason=TYRES snow->snow inside=33.6 damage=0.00
+LR STOP legendary_set frostfire_run seed=738 w=7 heavy_snow damage driver=8 time=513.1 lap=5 reason=TYRES snow->snow inside=25.4 damage=0.00
+LR STOP legendary_set frostfire_run seed=738 w=7 heavy_snow damage driver=12 time=513.7 lap=5 reason=TYRES snow->snow inside=34.6 damage=0.00
+LR STOP legendary_set frostfire_run seed=738 w=7 heavy_snow damage driver=6 time=514.0 lap=5 reason=COVER snow->snow inside=27.9 damage=0.00
+LR STOP legendary_set frostfire_run seed=738 w=7 heavy_snow damage driver=5 time=515.2 lap=5 reason=COVER snow->snow inside=35.3 damage=0.00
+LR STOP legendary_set frostfire_run seed=738 w=7 heavy_snow damage driver=11 time=515.7 lap=5 reason=COVER snow->snow inside=29.4 damage=0.00
+LR STOP legendary_set frostfire_run seed=738 w=7 heavy_snow damage driver=7 time=516.5 lap=5 reason=COVER snow->snow inside=31.6 damage=0.00
+LR STOP legendary_set frostfire_run seed=738 w=7 heavy_snow damage driver=1 time=518.3 lap=5 reason=COVER snow->snow inside=29.5 damage=0.00
+LR STOP legendary_set frostfire_run seed=738 w=7 heavy_snow damage driver=4 time=625.6 lap=6 reason=TYRES snow->snow inside=27.6 damage=0.00
+LR STOP legendary_set frostfire_run seed=738 w=7 heavy_snow damage driver=9 time=704.7 lap=7 reason=TYRES snow->snow inside=25.2 damage=0.00
+LR STOP legendary_set frostfire_run seed=738 w=7 heavy_snow damage driver=7 time=854.4 lap=8 reason=TYRES snow->snow inside=25.1 damage=0.00
+LR STOP legendary_set frostfire_run seed=738 w=7 heavy_snow damage driver=2 time=857.5 lap=8 reason=DAMAGE snow->snow inside=28.3 damage=0.30
+LR STOP legendary_set frostfire_run seed=738 w=7 heavy_snow damage driver=12 time=865.0 lap=8 reason=TYRES snow->snow inside=26.4 damage=0.01
+LR STOP legendary_set frostfire_run seed=738 w=7 heavy_snow damage driver=8 time=957.2 lap=9 reason=UNDERCUT snow->snow inside=26.1 damage=0.09
+LR STOP legendary_set frostfire_run seed=738 w=7 heavy_snow damage driver=5 time=963.0 lap=9 reason=UNDERCUT snow->snow inside=27.5 damage=0.00
+LR RECOVERY legendary_set frostfire_run seed=738 w=7 heavy_snow damage driver=12 time=610.6 lap=6 gate=13 speed=0.0 pit=RACING x=349.9 z=-286.0 stuck=0.0
+LR RECOVERY legendary_set frostfire_run seed=738 w=7 heavy_snow damage driver=11 time=913.6 lap=9 gate=13 speed=0.0 pit=RACING x=349.9 z=-286.0 stuck=0.0
+LR RECOVERY legendary_set frostfire_run seed=738 w=7 heavy_snow damage driver=5 time=1048.1 lap=10 gate=13 speed=0.0 pit=RACING x=350.6 z=-286.9 stuck=0.0
+LR RECOVERY legendary_set frostfire_run seed=738 w=7 heavy_snow damage driver=9 time=1095.2 lap=11 gate=13 speed=0.0 pit=RACING x=349.9 z=-286.0 stuck=0.0
+LR RACE legendary_set frostfire_run seed=738 w=7 heavy_snow damage result=OK finished=12/12 elapsed=1212.9 ticks=72957 stops=19 aborted=0 open=0 lane_max=9 lane_inside_max=35.3 stuck_max=4.8 gate_gap_max=26.1 recoveries=4 hard_resets=4 weather_keys=6 violations=0 digest=b0107db1
+## job C5 (batch lr3)
+LR DRIVER legendary_set frostfire_run seed=735 w=42 snow_front slotai driver=1 name=mika_blaze place=2 finished=true finish=1132.94 laps=11 gates=253 stuck_max=0.6 gate_gap_max=17.5 recoveries=0 hard_resets=0 time_stuck=0.2 walls=0 contacts=7
+LR DRIVER legendary_set frostfire_run seed=735 w=42 snow_front slotai driver=2 name=luca_moretti place=6 finished=true finish=1149.24 laps=11 gates=253 stuck_max=3.4 gate_gap_max=24.3 recoveries=0 hard_resets=0 time_stuck=1.7 walls=0 contacts=11
+LR DRIVER legendary_set frostfire_run seed=735 w=42 snow_front slotai driver=3 name=jax_monroe place=8 finished=true finish=1151.88 laps=11 gates=253 stuck_max=2.4 gate_gap_max=19.2 recoveries=1 hard_resets=1 time_stuck=0.3 walls=0 contacts=6
+LR DRIVER legendary_set frostfire_run seed=735 w=42 snow_front slotai driver=4 name=tex_rivers place=12 finished=true finish=1176.85 laps=11 gates=253 stuck_max=0.7 gate_gap_max=17.7 recoveries=0 hard_resets=0 time_stuck=0.1 walls=0 contacts=7
+LR DRIVER legendary_set frostfire_run seed=735 w=42 snow_front slotai driver=5 name=leo_cruz place=1 finished=true finish=1124.21 laps=11 gates=253 stuck_max=0.9 gate_gap_max=18.2 recoveries=0 hard_resets=0 time_stuck=0.3 walls=0 contacts=1
+LR DRIVER legendary_set frostfire_run seed=735 w=42 snow_front slotai driver=6 name=rhythm_kaur place=7 finished=true finish=1150.80 laps=11 gates=253 stuck_max=4.3 gate_gap_max=22.8 recoveries=0 hard_resets=0 time_stuck=3.1 walls=0 contacts=14
+LR DRIVER legendary_set frostfire_run seed=735 w=42 snow_front slotai driver=7 name=sage_chen place=10 finished=true finish=1166.71 laps=11 gates=253 stuck_max=0.8 gate_gap_max=21.1 recoveries=0 hard_resets=0 time_stuck=0.1 walls=0 contacts=7
+LR DRIVER legendary_set frostfire_run seed=735 w=42 snow_front slotai driver=8 name=imani_reed place=9 finished=true finish=1164.12 laps=11 gates=253 stuck_max=0.6 gate_gap_max=19.1 recoveries=0 hard_resets=0 time_stuck=0.3 walls=0 contacts=4
+LR DRIVER legendary_set frostfire_run seed=735 w=42 snow_front slotai driver=9 name=kira_pulse place=5 finished=true finish=1146.39 laps=11 gates=253 stuck_max=4.4 gate_gap_max=23.4 recoveries=0 hard_resets=0 time_stuck=1.5 walls=0 contacts=12
+LR DRIVER legendary_set frostfire_run seed=735 w=42 snow_front slotai driver=10 name=valen_koa place=4 finished=true finish=1145.65 laps=11 gates=253 stuck_max=4.0 gate_gap_max=21.4 recoveries=0 hard_resets=0 time_stuck=1.0 walls=0 contacts=15
+LR DRIVER legendary_set frostfire_run seed=735 w=42 snow_front slotai driver=11 name=zoe_volt place=3 finished=true finish=1141.13 laps=11 gates=253 stuck_max=0.8 gate_gap_max=18.1 recoveries=0 hard_resets=0 time_stuck=0.3 walls=0 contacts=5
+LR DRIVER legendary_set frostfire_run seed=735 w=42 snow_front slotai driver=12 name=nia_solara place=11 finished=true finish=1169.63 laps=11 gates=253 stuck_max=0.8 gate_gap_max=19.0 recoveries=0 hard_resets=0 time_stuck=0.2 walls=0 contacts=10
+LR STOP legendary_set frostfire_run seed=735 w=42 snow_front slotai driver=12 time=191.5 lap=2 reason=DAMAGE dry->snow inside=22.5 damage=0.34
+LR STOP legendary_set frostfire_run seed=735 w=42 snow_front slotai driver=1 time=385.9 lap=4 reason=UNDERCUT dry->snow inside=23.8 damage=0.09
+LR STOP legendary_set frostfire_run seed=735 w=42 snow_front slotai driver=9 time=386.2 lap=4 reason=UNDERCUT dry->snow inside=29.9 damage=0.28
+LR STOP legendary_set frostfire_run seed=735 w=42 snow_front slotai driver=8 time=386.5 lap=4 reason=UNDERCUT dry->snow inside=25.8 damage=0.00
+LR STOP legendary_set frostfire_run seed=735 w=42 snow_front slotai driver=3 time=392.5 lap=4 reason=UNDERCUT dry->snow inside=26.3 damage=0.00
+LR STOP legendary_set frostfire_run seed=735 w=42 snow_front slotai driver=11 time=400.0 lap=4 reason=TYRES snow->snow inside=23.0 damage=0.14
+LR STOP legendary_set frostfire_run seed=735 w=42 snow_front slotai driver=5 time=475.1 lap=5 reason=WEATHER dry->snow inside=23.7 damage=0.00
+LR STOP legendary_set frostfire_run seed=735 w=42 snow_front slotai driver=7 time=484.9 lap=5 reason=WEATHER dry->snow inside=27.9 damage=0.19
+LR STOP legendary_set frostfire_run seed=735 w=42 snow_front slotai driver=6 time=489.7 lap=5 reason=WEATHER dry->snow inside=29.5 damage=0.14
+LR STOP legendary_set frostfire_run seed=735 w=42 snow_front slotai driver=4 time=490.8 lap=5 reason=UNDERCUT dry->snow inside=24.9 damage=0.00
+LR STOP legendary_set frostfire_run seed=735 w=42 snow_front slotai driver=10 time=493.1 lap=5 reason=COVER dry->snow inside=29.4 damage=0.14
+LR STOP legendary_set frostfire_run seed=735 w=42 snow_front slotai driver=2 time=494.0 lap=5 reason=COVER dry->snow inside=24.7 damage=0.20
+LR STOP legendary_set frostfire_run seed=735 w=42 snow_front slotai driver=12 time=604.3 lap=6 reason=TYRES snow->snow inside=26.2 damage=0.00
+LR STOP legendary_set frostfire_run seed=735 w=42 snow_front slotai driver=1 time=695.8 lap=7 reason=TYRES snow->snow inside=24.1 damage=0.00
+LR STOP legendary_set frostfire_run seed=735 w=42 snow_front slotai driver=11 time=713.6 lap=7 reason=UNDERCUT snow->snow inside=25.1 damage=0.00
+LR STOP legendary_set frostfire_run seed=735 w=42 snow_front slotai driver=3 time=726.7 lap=7 reason=COVER snow->snow inside=24.7 damage=0.24
+LR STOP legendary_set frostfire_run seed=735 w=42 snow_front slotai driver=5 time=803.3 lap=8 reason=TYRES snow->snow inside=25.1 damage=0.00
+LR STOP legendary_set frostfire_run seed=735 w=42 snow_front slotai driver=10 time=824.0 lap=8 reason=UNDERCUT snow->dry inside=25.7 damage=0.00
+LR STOP legendary_set frostfire_run seed=735 w=42 snow_front slotai driver=2 time=824.9 lap=8 reason=UNDERCUT snow->dry inside=31.1 damage=0.00
+LR STOP legendary_set frostfire_run seed=735 w=42 snow_front slotai driver=9 time=827.2 lap=8 reason=COVER snow->dry inside=25.8 damage=0.00
+LR STOP legendary_set frostfire_run seed=735 w=42 snow_front slotai driver=6 time=828.4 lap=8 reason=UNDERCUT snow->dry inside=30.6 damage=0.00
+LR STOP legendary_set frostfire_run seed=735 w=42 snow_front slotai driver=8 time=941.5 lap=9 reason=DAMAGE snow->dry inside=23.7 damage=0.30
+LR RECOVERY legendary_set frostfire_run seed=735 w=42 snow_front slotai driver=3 time=695.1 lap=7 gate=16 reason=offtrack from x=166.4 z=-580.3 speed=13.2 surface=offroad ramp=nil route=glacier_cut airtime=0 ai_state=SHORTCUT pit=RACING
+LR RACE legendary_set frostfire_run seed=735 w=42 snow_front slotai result=OK finished=12/12 elapsed=1176.9 ticks=70793 stops=22 aborted=0 open=0 lane_max=6 lane_inside_max=31.1 stuck_max=4.4 gate_gap_max=24.3 recoveries=1 hard_resets=1 weather_keys=10 violations=0 digest=f7f7ce2c
+## job C8 (batch lr3)
+LR DRIVER legendary_set frostfire_run seed=738 w=7 heavy_snow damage driver=1 name=mika_blaze place=7 finished=true finish=1195.54 laps=11 gates=253 stuck_max=0.8 gate_gap_max=18.9 recoveries=0 hard_resets=0 time_stuck=0.2 walls=1 contacts=6
+LR DRIVER legendary_set frostfire_run seed=738 w=7 heavy_snow damage driver=2 name=valen_koa place=6 finished=true finish=1189.60 laps=11 gates=253 stuck_max=2.5 gate_gap_max=21.2 recoveries=0 hard_resets=0 time_stuck=0.3 walls=1 contacts=6
+LR DRIVER legendary_set frostfire_run seed=738 w=7 heavy_snow damage driver=3 name=imani_reed place=10 finished=true finish=1201.33 laps=11 gates=253 stuck_max=4.6 gate_gap_max=26.1 recoveries=0 hard_resets=0 time_stuck=1.5 walls=1 contacts=6
+LR DRIVER legendary_set frostfire_run seed=738 w=7 heavy_snow damage driver=4 name=sage_chen place=3 finished=true finish=1184.26 laps=11 gates=253 stuck_max=0.8 gate_gap_max=20.1 recoveries=0 hard_resets=0 time_stuck=0.3 walls=0 contacts=3
+LR DRIVER legendary_set frostfire_run seed=738 w=7 heavy_snow damage driver=5 name=tex_rivers place=11 finished=true finish=1201.46 laps=11 gates=253 stuck_max=4.8 gate_gap_max=24.2 recoveries=1 hard_resets=1 time_stuck=2.0 walls=1 contacts=9
+LR DRIVER legendary_set frostfire_run seed=738 w=7 heavy_snow damage driver=6 name=luca_moretti place=8 finished=true finish=1196.54 laps=11 gates=253 stuck_max=0.9 gate_gap_max=18.1 recoveries=0 hard_resets=0 time_stuck=0.2 walls=0 contacts=7
+LR DRIVER legendary_set frostfire_run seed=738 w=7 heavy_snow damage driver=7 name=leo_cruz place=2 finished=true finish=1178.47 laps=11 gates=253 stuck_max=0.9 gate_gap_max=20.4 recoveries=0 hard_resets=0 time_stuck=0.3 walls=0 contacts=1
+LR DRIVER legendary_set frostfire_run seed=738 w=7 heavy_snow damage driver=8 name=zoe_volt place=4 finished=true finish=1184.78 laps=11 gates=253 stuck_max=0.8 gate_gap_max=19.1 recoveries=0 hard_resets=0 time_stuck=0.3 walls=1 contacts=6
+LR DRIVER legendary_set frostfire_run seed=738 w=7 heavy_snow damage driver=9 name=jax_monroe place=1 finished=true finish=1158.37 laps=11 gates=253 stuck_max=1.5 gate_gap_max=19.9 recoveries=1 hard_resets=1 time_stuck=0.3 walls=0 contacts=0
+LR DRIVER legendary_set frostfire_run seed=738 w=7 heavy_snow damage driver=10 name=rhythm_kaur place=9 finished=true finish=1197.23 laps=11 gates=253 stuck_max=0.7 gate_gap_max=21.5 recoveries=0 hard_resets=0 time_stuck=0.2 walls=0 contacts=6
+LR DRIVER legendary_set frostfire_run seed=738 w=7 heavy_snow damage driver=11 name=kira_pulse place=12 finished=true finish=1212.93 laps=11 gates=253 stuck_max=1.5 gate_gap_max=19.5 recoveries=1 hard_resets=1 time_stuck=0.2 walls=0 contacts=8
+LR DRIVER legendary_set frostfire_run seed=738 w=7 heavy_snow damage driver=12 name=nia_solara place=5 finished=true finish=1187.32 laps=11 gates=253 stuck_max=4.4 gate_gap_max=24.6 recoveries=1 hard_resets=1 time_stuck=1.4 walls=1 contacts=4
+LR STOP legendary_set frostfire_run seed=738 w=7 heavy_snow damage driver=4 time=194.3 lap=2 reason=DAMAGE dry->snow inside=23.5 damage=0.80
+LR STOP legendary_set frostfire_run seed=738 w=7 heavy_snow damage driver=9 time=380.9 lap=4 reason=WEATHER dry->snow inside=23.9 damage=0.00
+LR STOP legendary_set frostfire_run seed=738 w=7 heavy_snow damage driver=2 time=405.0 lap=4 reason=COVER snow->snow inside=25.5 damage=0.00
+LR STOP legendary_set frostfire_run seed=738 w=7 heavy_snow damage driver=10 time=506.7 lap=5 reason=TYRES snow->snow inside=29.3 damage=0.00
+LR STOP legendary_set frostfire_run seed=738 w=7 heavy_snow damage driver=3 time=509.7 lap=5 reason=TYRES snow->snow inside=33.6 damage=0.00
+LR STOP legendary_set frostfire_run seed=738 w=7 heavy_snow damage driver=8 time=513.1 lap=5 reason=TYRES snow->snow inside=25.4 damage=0.00
+LR STOP legendary_set frostfire_run seed=738 w=7 heavy_snow damage driver=12 time=513.7 lap=5 reason=TYRES snow->snow inside=34.6 damage=0.00
+LR STOP legendary_set frostfire_run seed=738 w=7 heavy_snow damage driver=6 time=514.0 lap=5 reason=COVER snow->snow inside=27.9 damage=0.00
+LR STOP legendary_set frostfire_run seed=738 w=7 heavy_snow damage driver=5 time=515.2 lap=5 reason=COVER snow->snow inside=35.3 damage=0.00
+LR STOP legendary_set frostfire_run seed=738 w=7 heavy_snow damage driver=11 time=515.7 lap=5 reason=COVER snow->snow inside=29.4 damage=0.00
+LR STOP legendary_set frostfire_run seed=738 w=7 heavy_snow damage driver=7 time=516.5 lap=5 reason=COVER snow->snow inside=31.6 damage=0.00
+LR STOP legendary_set frostfire_run seed=738 w=7 heavy_snow damage driver=1 time=518.3 lap=5 reason=COVER snow->snow inside=29.5 damage=0.00
+LR STOP legendary_set frostfire_run seed=738 w=7 heavy_snow damage driver=4 time=625.6 lap=6 reason=TYRES snow->snow inside=27.6 damage=0.00
+LR STOP legendary_set frostfire_run seed=738 w=7 heavy_snow damage driver=9 time=704.7 lap=7 reason=TYRES snow->snow inside=25.2 damage=0.00
+LR STOP legendary_set frostfire_run seed=738 w=7 heavy_snow damage driver=7 time=854.4 lap=8 reason=TYRES snow->snow inside=25.1 damage=0.00
+LR STOP legendary_set frostfire_run seed=738 w=7 heavy_snow damage driver=2 time=857.5 lap=8 reason=DAMAGE snow->snow inside=28.3 damage=0.30
+LR STOP legendary_set frostfire_run seed=738 w=7 heavy_snow damage driver=12 time=865.0 lap=8 reason=TYRES snow->snow inside=26.4 damage=0.01
+LR STOP legendary_set frostfire_run seed=738 w=7 heavy_snow damage driver=8 time=957.2 lap=9 reason=UNDERCUT snow->snow inside=26.1 damage=0.09
+LR STOP legendary_set frostfire_run seed=738 w=7 heavy_snow damage driver=5 time=963.0 lap=9 reason=UNDERCUT snow->snow inside=27.5 damage=0.00
+LR RECOVERY legendary_set frostfire_run seed=738 w=7 heavy_snow damage driver=12 time=610.6 lap=6 gate=13 reason=fell below road from x=385.7 z=-401.7 speed=12.6 surface=offroad ramp=nil route=nil airtime=0 ai_state=RACE_LINE pit=RACING
+LR RECOVERY legendary_set frostfire_run seed=738 w=7 heavy_snow damage driver=11 time=913.6 lap=9 gate=13 reason=fell below road from x=375.6 z=-384.5 speed=13.0 surface=offroad ramp=nil route=nil airtime=0 ai_state=RACE_LINE pit=RACING
+LR RECOVERY legendary_set frostfire_run seed=738 w=7 heavy_snow damage driver=5 time=1048.1 lap=10 gate=13 reason=fell below road from x=388.1 z=-399.4 speed=8.3 surface=offroad ramp=nil route=nil airtime=0 ai_state=RACE_LINE pit=RACING
+LR RECOVERY legendary_set frostfire_run seed=738 w=7 heavy_snow damage driver=9 time=1095.2 lap=11 gate=13 reason=fell below road from x=375.4 z=-383.9 speed=12.9 surface=offroad ramp=nil route=nil airtime=0 ai_state=RACE_LINE pit=RACING
+LR RACE legendary_set frostfire_run seed=738 w=7 heavy_snow damage result=OK finished=12/12 elapsed=1212.9 ticks=72957 stops=19 aborted=0 open=0 lane_max=9 lane_inside_max=35.3 stuck_max=4.8 gate_gap_max=26.1 recoveries=4 hard_resets=4 weather_keys=6 violations=0 digest=b0107db1
+## job D_PIT_ENTRY (batch lr4)
+LR RESTART legendary_set iron_chorus seed=731 w=11 stable_clear: first race abandoned at driver=6 state=PIT_ENTRY time=223.0 lap=3 bay=0 busy=0
+LR DRIVER legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=1 name=mika_blaze place=3 finished=true finish=815.36 laps=11 gates=198 stuck_max=0.8 gate_gap_max=17.6 recoveries=0 hard_resets=0 time_stuck=0.1 walls=0 contacts=4
+LR DRIVER legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=2 name=nia_solara place=4 finished=true finish=815.49 laps=11 gates=198 stuck_max=1.8 gate_gap_max=19.7 recoveries=0 hard_resets=0 time_stuck=0.1 walls=2 contacts=1
+LR DRIVER legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=3 name=kira_pulse place=9 finished=true finish=820.26 laps=11 gates=198 stuck_max=3.9 gate_gap_max=22.5 recoveries=0 hard_resets=0 time_stuck=0.1 walls=1 contacts=2
+LR DRIVER legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=4 name=imani_reed place=10 finished=true finish=822.85 laps=11 gates=198 stuck_max=0.7 gate_gap_max=20.1 recoveries=0 hard_resets=0 time_stuck=0.2 walls=0 contacts=3
+LR DRIVER legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=5 name=luca_moretti place=6 finished=true finish=818.15 laps=11 gates=198 stuck_max=0.7 gate_gap_max=17.5 recoveries=0 hard_resets=0 time_stuck=0.1 walls=2 contacts=4
+LR DRIVER legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=6 name=jax_monroe place=11 finished=true finish=825.08 laps=11 gates=198 stuck_max=0.6 gate_gap_max=18.1 recoveries=0 hard_resets=0 time_stuck=0.2 walls=0 contacts=2
+LR DRIVER legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=7 name=rhythm_kaur place=1 finished=true finish=812.62 laps=11 gates=198 stuck_max=0.5 gate_gap_max=19.1 recoveries=0 hard_resets=0 time_stuck=0.1 walls=1 contacts=0
+LR DRIVER legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=8 name=valen_koa place=7 finished=true finish=818.31 laps=11 gates=198 stuck_max=0.7 gate_gap_max=17.2 recoveries=0 hard_resets=0 time_stuck=0.1 walls=1 contacts=7
+LR DRIVER legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=9 name=leo_cruz place=2 finished=true finish=813.97 laps=11 gates=198 stuck_max=1.2 gate_gap_max=19.6 recoveries=0 hard_resets=0 time_stuck=0.2 walls=1 contacts=2
+LR DRIVER legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=10 name=sage_chen place=5 finished=true finish=816.10 laps=11 gates=198 stuck_max=0.5 gate_gap_max=18.4 recoveries=0 hard_resets=0 time_stuck=0.1 walls=1 contacts=2
+LR DRIVER legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=11 name=zoe_volt place=8 finished=true finish=819.47 laps=11 gates=198 stuck_max=0.6 gate_gap_max=17.2 recoveries=0 hard_resets=0 time_stuck=0.1 walls=1 contacts=1
+LR DRIVER legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=12 name=tex_rivers place=12 finished=true finish=830.71 laps=11 gates=198 stuck_max=0.8 gate_gap_max=17.2 recoveries=0 hard_resets=0 time_stuck=0.2 walls=0 contacts=2
+LR STOP legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=6 time=223.0 lap=3 reason=TYRES dry->dry inside=22.6 damage=0.00
+LR STOP legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=1 time=285.6 lap=4 reason=TYRES dry->dry inside=22.1 damage=0.00
+LR STOP legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=9 time=286.7 lap=4 reason=UNDERCUT dry->dry inside=24.1 damage=0.00
+LR STOP legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=4 time=288.6 lap=4 reason=TYRES dry->dry inside=24.6 damage=0.13
+LR STOP legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=8 time=296.5 lap=4 reason=TYRES dry->dry inside=21.7 damage=0.00
+LR STOP legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=11 time=296.8 lap=4 reason=TYRES dry->dry inside=21.9 damage=0.00
+LR STOP legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=10 time=353.9 lap=5 reason=TYRES dry->dry inside=23.0 damage=0.00
+LR STOP legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=2 time=354.9 lap=5 reason=TYRES dry->dry inside=24.4 damage=0.00
+LR STOP legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=7 time=357.8 lap=5 reason=TYRES dry->dry inside=23.8 damage=0.00
+LR STOP legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=3 time=360.9 lap=5 reason=TYRES dry->dry inside=27.0 damage=0.00
+LR STOP legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=5 time=366.3 lap=5 reason=TYRES dry->dry inside=22.2 damage=0.13
+LR STOP legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=6 time=455.7 lap=6 reason=TYRES dry->dry inside=21.2 damage=0.26
+LR STOP legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=4 time=523.4 lap=7 reason=UNDERCUT dry->dry inside=22.7 damage=0.26
+LR STOP legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=12 time=603.3 lap=8 reason=COVER dry->dry inside=22.0 damage=0.01
+LR RACE legendary_set iron_chorus seed=731 w=11 stable_clear slotai result=OK finished=12/12 elapsed=830.7 ticks=50024 stops=14 aborted=0 open=0 lane_max=5 lane_inside_max=27.0 stuck_max=3.9 gate_gap_max=22.5 recoveries=0 hard_resets=0 weather_keys=1 violations=0 digest=6c65dd87
+## job D_PIT_MERGE (batch lr4)
+LR RESTART legendary_set iron_chorus seed=731 w=11 stable_clear: first race abandoned at driver=6 state=PIT_MERGE time=245.4 lap=4 bay=1 busy=0
+LR DRIVER legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=1 name=mika_blaze place=3 finished=true finish=815.36 laps=11 gates=198 stuck_max=0.8 gate_gap_max=17.6 recoveries=0 hard_resets=0 time_stuck=0.1 walls=0 contacts=4
+LR DRIVER legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=2 name=nia_solara place=4 finished=true finish=815.49 laps=11 gates=198 stuck_max=1.8 gate_gap_max=19.7 recoveries=0 hard_resets=0 time_stuck=0.1 walls=2 contacts=1
+LR DRIVER legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=3 name=kira_pulse place=9 finished=true finish=820.26 laps=11 gates=198 stuck_max=3.9 gate_gap_max=22.5 recoveries=0 hard_resets=0 time_stuck=0.1 walls=1 contacts=2
+LR DRIVER legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=4 name=imani_reed place=10 finished=true finish=822.85 laps=11 gates=198 stuck_max=0.7 gate_gap_max=20.1 recoveries=0 hard_resets=0 time_stuck=0.2 walls=0 contacts=3
+LR DRIVER legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=5 name=luca_moretti place=6 finished=true finish=818.15 laps=11 gates=198 stuck_max=0.7 gate_gap_max=17.5 recoveries=0 hard_resets=0 time_stuck=0.1 walls=2 contacts=4
+LR DRIVER legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=6 name=jax_monroe place=11 finished=true finish=825.08 laps=11 gates=198 stuck_max=0.6 gate_gap_max=18.1 recoveries=0 hard_resets=0 time_stuck=0.2 walls=0 contacts=2
+LR DRIVER legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=7 name=rhythm_kaur place=1 finished=true finish=812.62 laps=11 gates=198 stuck_max=0.5 gate_gap_max=19.1 recoveries=0 hard_resets=0 time_stuck=0.1 walls=1 contacts=0
+LR DRIVER legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=8 name=valen_koa place=7 finished=true finish=818.31 laps=11 gates=198 stuck_max=0.7 gate_gap_max=17.2 recoveries=0 hard_resets=0 time_stuck=0.1 walls=1 contacts=7
+LR DRIVER legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=9 name=leo_cruz place=2 finished=true finish=813.97 laps=11 gates=198 stuck_max=1.2 gate_gap_max=19.6 recoveries=0 hard_resets=0 time_stuck=0.2 walls=1 contacts=2
+LR DRIVER legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=10 name=sage_chen place=5 finished=true finish=816.10 laps=11 gates=198 stuck_max=0.5 gate_gap_max=18.4 recoveries=0 hard_resets=0 time_stuck=0.1 walls=1 contacts=2
+LR DRIVER legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=11 name=zoe_volt place=8 finished=true finish=819.47 laps=11 gates=198 stuck_max=0.6 gate_gap_max=17.2 recoveries=0 hard_resets=0 time_stuck=0.1 walls=1 contacts=1
+LR DRIVER legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=12 name=tex_rivers place=12 finished=true finish=830.71 laps=11 gates=198 stuck_max=0.8 gate_gap_max=17.2 recoveries=0 hard_resets=0 time_stuck=0.2 walls=0 contacts=2
+LR STOP legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=6 time=223.0 lap=3 reason=TYRES dry->dry inside=22.6 damage=0.00
+LR STOP legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=1 time=285.6 lap=4 reason=TYRES dry->dry inside=22.1 damage=0.00
+LR STOP legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=9 time=286.7 lap=4 reason=UNDERCUT dry->dry inside=24.1 damage=0.00
+LR STOP legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=4 time=288.6 lap=4 reason=TYRES dry->dry inside=24.6 damage=0.13
+LR STOP legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=8 time=296.5 lap=4 reason=TYRES dry->dry inside=21.7 damage=0.00
+LR STOP legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=11 time=296.8 lap=4 reason=TYRES dry->dry inside=21.9 damage=0.00
+LR STOP legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=10 time=353.9 lap=5 reason=TYRES dry->dry inside=23.0 damage=0.00
+LR STOP legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=2 time=354.9 lap=5 reason=TYRES dry->dry inside=24.4 damage=0.00
+LR STOP legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=7 time=357.8 lap=5 reason=TYRES dry->dry inside=23.8 damage=0.00
+LR STOP legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=3 time=360.9 lap=5 reason=TYRES dry->dry inside=27.0 damage=0.00
+LR STOP legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=5 time=366.3 lap=5 reason=TYRES dry->dry inside=22.2 damage=0.13
+LR STOP legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=6 time=455.7 lap=6 reason=TYRES dry->dry inside=21.2 damage=0.26
+LR STOP legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=4 time=523.4 lap=7 reason=UNDERCUT dry->dry inside=22.7 damage=0.26
+LR STOP legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=12 time=603.3 lap=8 reason=COVER dry->dry inside=22.0 damage=0.01
+LR RACE legendary_set iron_chorus seed=731 w=11 stable_clear slotai result=OK finished=12/12 elapsed=830.7 ticks=50024 stops=14 aborted=0 open=0 lane_max=5 lane_inside_max=27.0 stuck_max=3.9 gate_gap_max=22.5 recoveries=0 hard_resets=0 weather_keys=1 violations=0 digest=6c65dd87
+## job D_PIT_RELEASE (batch lr4)
+LR RESTART legendary_set iron_chorus seed=731 w=11 stable_clear: first race abandoned at driver=6 state=PIT_RELEASE time=236.9 lap=3 bay=1 busy=1
+LR DRIVER legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=1 name=mika_blaze place=3 finished=true finish=815.36 laps=11 gates=198 stuck_max=0.8 gate_gap_max=17.6 recoveries=0 hard_resets=0 time_stuck=0.1 walls=0 contacts=4
+LR DRIVER legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=2 name=nia_solara place=4 finished=true finish=815.49 laps=11 gates=198 stuck_max=1.8 gate_gap_max=19.7 recoveries=0 hard_resets=0 time_stuck=0.1 walls=2 contacts=1
+LR DRIVER legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=3 name=kira_pulse place=9 finished=true finish=820.26 laps=11 gates=198 stuck_max=3.9 gate_gap_max=22.5 recoveries=0 hard_resets=0 time_stuck=0.1 walls=1 contacts=2
+LR DRIVER legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=4 name=imani_reed place=10 finished=true finish=822.85 laps=11 gates=198 stuck_max=0.7 gate_gap_max=20.1 recoveries=0 hard_resets=0 time_stuck=0.2 walls=0 contacts=3
+LR DRIVER legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=5 name=luca_moretti place=6 finished=true finish=818.15 laps=11 gates=198 stuck_max=0.7 gate_gap_max=17.5 recoveries=0 hard_resets=0 time_stuck=0.1 walls=2 contacts=4
+LR DRIVER legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=6 name=jax_monroe place=11 finished=true finish=825.08 laps=11 gates=198 stuck_max=0.6 gate_gap_max=18.1 recoveries=0 hard_resets=0 time_stuck=0.2 walls=0 contacts=2
+LR DRIVER legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=7 name=rhythm_kaur place=1 finished=true finish=812.62 laps=11 gates=198 stuck_max=0.5 gate_gap_max=19.1 recoveries=0 hard_resets=0 time_stuck=0.1 walls=1 contacts=0
+LR DRIVER legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=8 name=valen_koa place=7 finished=true finish=818.31 laps=11 gates=198 stuck_max=0.7 gate_gap_max=17.2 recoveries=0 hard_resets=0 time_stuck=0.1 walls=1 contacts=7
+LR DRIVER legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=9 name=leo_cruz place=2 finished=true finish=813.97 laps=11 gates=198 stuck_max=1.2 gate_gap_max=19.6 recoveries=0 hard_resets=0 time_stuck=0.2 walls=1 contacts=2
+LR DRIVER legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=10 name=sage_chen place=5 finished=true finish=816.10 laps=11 gates=198 stuck_max=0.5 gate_gap_max=18.4 recoveries=0 hard_resets=0 time_stuck=0.1 walls=1 contacts=2
+LR DRIVER legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=11 name=zoe_volt place=8 finished=true finish=819.47 laps=11 gates=198 stuck_max=0.6 gate_gap_max=17.2 recoveries=0 hard_resets=0 time_stuck=0.1 walls=1 contacts=1
+LR DRIVER legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=12 name=tex_rivers place=12 finished=true finish=830.71 laps=11 gates=198 stuck_max=0.8 gate_gap_max=17.2 recoveries=0 hard_resets=0 time_stuck=0.2 walls=0 contacts=2
+LR STOP legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=6 time=223.0 lap=3 reason=TYRES dry->dry inside=22.6 damage=0.00
+LR STOP legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=1 time=285.6 lap=4 reason=TYRES dry->dry inside=22.1 damage=0.00
+LR STOP legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=9 time=286.7 lap=4 reason=UNDERCUT dry->dry inside=24.1 damage=0.00
+LR STOP legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=4 time=288.6 lap=4 reason=TYRES dry->dry inside=24.6 damage=0.13
+LR STOP legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=8 time=296.5 lap=4 reason=TYRES dry->dry inside=21.7 damage=0.00
+LR STOP legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=11 time=296.8 lap=4 reason=TYRES dry->dry inside=21.9 damage=0.00
+LR STOP legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=10 time=353.9 lap=5 reason=TYRES dry->dry inside=23.0 damage=0.00
+LR STOP legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=2 time=354.9 lap=5 reason=TYRES dry->dry inside=24.4 damage=0.00
+LR STOP legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=7 time=357.8 lap=5 reason=TYRES dry->dry inside=23.8 damage=0.00
+LR STOP legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=3 time=360.9 lap=5 reason=TYRES dry->dry inside=27.0 damage=0.00
+LR STOP legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=5 time=366.3 lap=5 reason=TYRES dry->dry inside=22.2 damage=0.13
+LR STOP legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=6 time=455.7 lap=6 reason=TYRES dry->dry inside=21.2 damage=0.26
+LR STOP legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=4 time=523.4 lap=7 reason=UNDERCUT dry->dry inside=22.7 damage=0.26
+LR STOP legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=12 time=603.3 lap=8 reason=COVER dry->dry inside=22.0 damage=0.01
+LR RACE legendary_set iron_chorus seed=731 w=11 stable_clear slotai result=OK finished=12/12 elapsed=830.7 ticks=50024 stops=14 aborted=0 open=0 lane_max=5 lane_inside_max=27.0 stuck_max=3.9 gate_gap_max=22.5 recoveries=0 hard_resets=0 weather_keys=1 violations=0 digest=6c65dd87
+## job D_PIT_REQUESTED (batch lr4)
+LR RESTART legendary_set iron_chorus seed=731 w=11 stable_clear: first race abandoned at driver=6 state=PIT_REQUESTED time=217.0 lap=3 bay=0 busy=0
+LR DRIVER legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=1 name=mika_blaze place=3 finished=true finish=815.36 laps=11 gates=198 stuck_max=0.8 gate_gap_max=17.6 recoveries=0 hard_resets=0 time_stuck=0.1 walls=0 contacts=4
+LR DRIVER legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=2 name=nia_solara place=4 finished=true finish=815.49 laps=11 gates=198 stuck_max=1.8 gate_gap_max=19.7 recoveries=0 hard_resets=0 time_stuck=0.1 walls=2 contacts=1
+LR DRIVER legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=3 name=kira_pulse place=9 finished=true finish=820.26 laps=11 gates=198 stuck_max=3.9 gate_gap_max=22.5 recoveries=0 hard_resets=0 time_stuck=0.1 walls=1 contacts=2
+LR DRIVER legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=4 name=imani_reed place=10 finished=true finish=822.85 laps=11 gates=198 stuck_max=0.7 gate_gap_max=20.1 recoveries=0 hard_resets=0 time_stuck=0.2 walls=0 contacts=3
+LR DRIVER legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=5 name=luca_moretti place=6 finished=true finish=818.15 laps=11 gates=198 stuck_max=0.7 gate_gap_max=17.5 recoveries=0 hard_resets=0 time_stuck=0.1 walls=2 contacts=4
+LR DRIVER legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=6 name=jax_monroe place=11 finished=true finish=825.08 laps=11 gates=198 stuck_max=0.6 gate_gap_max=18.1 recoveries=0 hard_resets=0 time_stuck=0.2 walls=0 contacts=2
+LR DRIVER legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=7 name=rhythm_kaur place=1 finished=true finish=812.62 laps=11 gates=198 stuck_max=0.5 gate_gap_max=19.1 recoveries=0 hard_resets=0 time_stuck=0.1 walls=1 contacts=0
+LR DRIVER legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=8 name=valen_koa place=7 finished=true finish=818.31 laps=11 gates=198 stuck_max=0.7 gate_gap_max=17.2 recoveries=0 hard_resets=0 time_stuck=0.1 walls=1 contacts=7
+LR DRIVER legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=9 name=leo_cruz place=2 finished=true finish=813.97 laps=11 gates=198 stuck_max=1.2 gate_gap_max=19.6 recoveries=0 hard_resets=0 time_stuck=0.2 walls=1 contacts=2
+LR DRIVER legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=10 name=sage_chen place=5 finished=true finish=816.10 laps=11 gates=198 stuck_max=0.5 gate_gap_max=18.4 recoveries=0 hard_resets=0 time_stuck=0.1 walls=1 contacts=2
+LR DRIVER legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=11 name=zoe_volt place=8 finished=true finish=819.47 laps=11 gates=198 stuck_max=0.6 gate_gap_max=17.2 recoveries=0 hard_resets=0 time_stuck=0.1 walls=1 contacts=1
+LR DRIVER legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=12 name=tex_rivers place=12 finished=true finish=830.71 laps=11 gates=198 stuck_max=0.8 gate_gap_max=17.2 recoveries=0 hard_resets=0 time_stuck=0.2 walls=0 contacts=2
+LR STOP legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=6 time=223.0 lap=3 reason=TYRES dry->dry inside=22.6 damage=0.00
+LR STOP legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=1 time=285.6 lap=4 reason=TYRES dry->dry inside=22.1 damage=0.00
+LR STOP legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=9 time=286.7 lap=4 reason=UNDERCUT dry->dry inside=24.1 damage=0.00
+LR STOP legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=4 time=288.6 lap=4 reason=TYRES dry->dry inside=24.6 damage=0.13
+LR STOP legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=8 time=296.5 lap=4 reason=TYRES dry->dry inside=21.7 damage=0.00
+LR STOP legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=11 time=296.8 lap=4 reason=TYRES dry->dry inside=21.9 damage=0.00
+LR STOP legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=10 time=353.9 lap=5 reason=TYRES dry->dry inside=23.0 damage=0.00
+LR STOP legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=2 time=354.9 lap=5 reason=TYRES dry->dry inside=24.4 damage=0.00
+LR STOP legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=7 time=357.8 lap=5 reason=TYRES dry->dry inside=23.8 damage=0.00
+LR STOP legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=3 time=360.9 lap=5 reason=TYRES dry->dry inside=27.0 damage=0.00
+LR STOP legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=5 time=366.3 lap=5 reason=TYRES dry->dry inside=22.2 damage=0.13
+LR STOP legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=6 time=455.7 lap=6 reason=TYRES dry->dry inside=21.2 damage=0.26
+LR STOP legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=4 time=523.4 lap=7 reason=UNDERCUT dry->dry inside=22.7 damage=0.26
+LR STOP legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=12 time=603.3 lap=8 reason=COVER dry->dry inside=22.0 damage=0.01
+LR RACE legendary_set iron_chorus seed=731 w=11 stable_clear slotai result=OK finished=12/12 elapsed=830.7 ticks=50024 stops=14 aborted=0 open=0 lane_max=5 lane_inside_max=27.0 stuck_max=3.9 gate_gap_max=22.5 recoveries=0 hard_resets=0 weather_keys=1 violations=0 digest=6c65dd87
+## job D_PIT_SERVICING (batch lr4)
+LR RESTART legendary_set iron_chorus seed=731 w=11 stable_clear: first race abandoned at driver=6 state=PIT_SERVICING time=232.6 lap=3 bay=1 busy=1
+LR DRIVER legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=1 name=mika_blaze place=3 finished=true finish=815.36 laps=11 gates=198 stuck_max=0.8 gate_gap_max=17.6 recoveries=0 hard_resets=0 time_stuck=0.1 walls=0 contacts=4
+LR DRIVER legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=2 name=nia_solara place=4 finished=true finish=815.49 laps=11 gates=198 stuck_max=1.8 gate_gap_max=19.7 recoveries=0 hard_resets=0 time_stuck=0.1 walls=2 contacts=1
+LR DRIVER legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=3 name=kira_pulse place=9 finished=true finish=820.26 laps=11 gates=198 stuck_max=3.9 gate_gap_max=22.5 recoveries=0 hard_resets=0 time_stuck=0.1 walls=1 contacts=2
+LR DRIVER legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=4 name=imani_reed place=10 finished=true finish=822.85 laps=11 gates=198 stuck_max=0.7 gate_gap_max=20.1 recoveries=0 hard_resets=0 time_stuck=0.2 walls=0 contacts=3
+LR DRIVER legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=5 name=luca_moretti place=6 finished=true finish=818.15 laps=11 gates=198 stuck_max=0.7 gate_gap_max=17.5 recoveries=0 hard_resets=0 time_stuck=0.1 walls=2 contacts=4
+LR DRIVER legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=6 name=jax_monroe place=11 finished=true finish=825.08 laps=11 gates=198 stuck_max=0.6 gate_gap_max=18.1 recoveries=0 hard_resets=0 time_stuck=0.2 walls=0 contacts=2
+LR DRIVER legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=7 name=rhythm_kaur place=1 finished=true finish=812.62 laps=11 gates=198 stuck_max=0.5 gate_gap_max=19.1 recoveries=0 hard_resets=0 time_stuck=0.1 walls=1 contacts=0
+LR DRIVER legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=8 name=valen_koa place=7 finished=true finish=818.31 laps=11 gates=198 stuck_max=0.7 gate_gap_max=17.2 recoveries=0 hard_resets=0 time_stuck=0.1 walls=1 contacts=7
+LR DRIVER legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=9 name=leo_cruz place=2 finished=true finish=813.97 laps=11 gates=198 stuck_max=1.2 gate_gap_max=19.6 recoveries=0 hard_resets=0 time_stuck=0.2 walls=1 contacts=2
+LR DRIVER legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=10 name=sage_chen place=5 finished=true finish=816.10 laps=11 gates=198 stuck_max=0.5 gate_gap_max=18.4 recoveries=0 hard_resets=0 time_stuck=0.1 walls=1 contacts=2
+LR DRIVER legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=11 name=zoe_volt place=8 finished=true finish=819.47 laps=11 gates=198 stuck_max=0.6 gate_gap_max=17.2 recoveries=0 hard_resets=0 time_stuck=0.1 walls=1 contacts=1
+LR DRIVER legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=12 name=tex_rivers place=12 finished=true finish=830.71 laps=11 gates=198 stuck_max=0.8 gate_gap_max=17.2 recoveries=0 hard_resets=0 time_stuck=0.2 walls=0 contacts=2
+LR STOP legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=6 time=223.0 lap=3 reason=TYRES dry->dry inside=22.6 damage=0.00
+LR STOP legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=1 time=285.6 lap=4 reason=TYRES dry->dry inside=22.1 damage=0.00
+LR STOP legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=9 time=286.7 lap=4 reason=UNDERCUT dry->dry inside=24.1 damage=0.00
+LR STOP legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=4 time=288.6 lap=4 reason=TYRES dry->dry inside=24.6 damage=0.13
+LR STOP legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=8 time=296.5 lap=4 reason=TYRES dry->dry inside=21.7 damage=0.00
+LR STOP legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=11 time=296.8 lap=4 reason=TYRES dry->dry inside=21.9 damage=0.00
+LR STOP legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=10 time=353.9 lap=5 reason=TYRES dry->dry inside=23.0 damage=0.00
+LR STOP legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=2 time=354.9 lap=5 reason=TYRES dry->dry inside=24.4 damage=0.00
+LR STOP legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=7 time=357.8 lap=5 reason=TYRES dry->dry inside=23.8 damage=0.00
+LR STOP legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=3 time=360.9 lap=5 reason=TYRES dry->dry inside=27.0 damage=0.00
+LR STOP legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=5 time=366.3 lap=5 reason=TYRES dry->dry inside=22.2 damage=0.13
+LR STOP legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=6 time=455.7 lap=6 reason=TYRES dry->dry inside=21.2 damage=0.26
+LR STOP legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=4 time=523.4 lap=7 reason=UNDERCUT dry->dry inside=22.7 damage=0.26
+LR STOP legendary_set iron_chorus seed=731 w=11 stable_clear slotai driver=12 time=603.3 lap=8 reason=COVER dry->dry inside=22.0 damage=0.01
+LR RACE legendary_set iron_chorus seed=731 w=11 stable_clear slotai result=OK finished=12/12 elapsed=830.7 ticks=50024 stops=14 aborted=0 open=0 lane_max=5 lane_inside_max=27.0 stuck_max=3.9 gate_gap_max=22.5 recoveries=0 hard_resets=0 weather_keys=1 violations=0 digest=6c65dd87
