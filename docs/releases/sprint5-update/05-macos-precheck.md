@@ -84,7 +84,7 @@ Das passt zu `LSMinimumSystemVersion = 12.0` im Standard-`Info.plist`. Die eigen
 
 ## 6. Freigabediff (Schritt 6)
 
-Siehe §3. **Bisher keine Freigabe erteilt, keine Mutation.** Die Bundle-ID ist entschieden (`brimframe.riffracers`). Es fehlt noch die ausdrückliche Freigabe, `game.project` mit genau diesem Diff zu ändern (Wort „Freigabe `[osx]`“). Eine frühere Freigabe gilt **nicht** dafür: `b39af9e0` betraf ausdrücklich nur `[windows]`.
+Siehe §3. **Freigabe erteilt am 2026-12-06** (Eigentümer: „ja mach das und gebe ich so frei“) für genau diesen Diff mit `bundle_identifier = brimframe.riffracers`. Angewandt in einem eigenen Commit nach diesem Protokoll: vier Zeilen in einer neuen Sektion `[osx]` am Dateiende, sonst nichts. `bob --platform x86_64-macos resolve` liest die Datei ohne Fehler. Die Freigabe gilt nur für diese vier Zeilen (kein `high_dpi`, kein eigener `Info.plist`).
 
 ## 7. Arbeitsverzeichnisse (Schritt 7, Plan für S5U-06)
 
@@ -114,7 +114,7 @@ Defold schreibt pro Plattform in `<output>/<platform>/` und `bob distclean`/`cle
 | Freigabe | Stand |
 |---|---|
 | (a) Design | erteilt (S5U-02) |
-| (b) `game.project` | `[windows]` erteilt; **`[osx]` offen** (Diff in §3) |
+| (b) `game.project` | `[windows]` erteilt (S5U-03); `[osx]` erteilt und angewandt (§6) |
 | (c) Butler-Push | offen, nicht Teil dieses Pakets |
 
 Rücknahme: `git revert <Commit>` (nur dieses Dokument).

@@ -82,3 +82,9 @@ max_count = 12
 
 [windows]
 app_icon = /assets/branding/icon/riff_racers_windows_defold.ico
+
+[osx]
+app_icon = /assets/branding/icon/riff_racers_macos.icns
+bundle_identifier = brimframe.riffracers
+bundle_name = RIFF RACERS
+bundle_version = 1
