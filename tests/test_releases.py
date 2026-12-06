@@ -501,3 +501,65 @@ class LinuxDesktopIntegration(unittest.TestCase):
             for name in ('RIFFRACERS.x86_64', 'RIFFRACERS.opengl.x86_64', 'riff-racers'): (bundle / name).write_bytes(b'\x7fELF'); (bundle / name).chmod(0o755)
             (bundle / 'riff-racers.png').unlink()
             with self.assertRaisesRegex(ValueError, 'icon'): validation.inspect_bundle(bundle, 'linux')
+
+
+class MacosStaging(unittest.TestCase):
+    """S5U-08: a Bob-built .app is staged next to the notices, checked against game.project/version.lua and its own settings, and zipped with its Unix modes."""
+
+    @staticmethod
+    def _macho(cpu):
+        import struct
+        return struct.pack('<IiiIIIII', 0xFEEDFACF, cpu, 0, 2, 1, 24, 0, 0) + struct.pack('<IIIIII', 0x32, 24, 1, 12 << 16, 27 << 16, 0)
+
+    def _app(self, root, arch='intel', identifier=None, version=None, dirty='0', cpu=None):
+        import plistlib
+        from release import stage_macos
+        want = stage_macos.ARCH[arch]
+        app = Path(root) / 'RIFF RACERS.app'
+        (app / 'Contents/MacOS').mkdir(parents=True); (app / 'Contents/Resources').mkdir()
+        current = versioning.read_version()['GAME_VERSION']
+        (app / 'Contents/Info.plist').write_bytes(plistlib.dumps({'CFBundleIdentifier': identifier or stage_macos.root_setting('osx', 'bundle_identifier'), 'CFBundleExecutable': 'RIFFRACERS',
+                                                                  'CFBundleShortVersionString': version or current, 'CFBundleIconFile': 'icon.icns'}))
+        (app / 'Contents/MacOS/RIFFRACERS').write_bytes(self._macho(want['cpu'] if cpu is None else cpu)); (app / 'Contents/MacOS/RIFFRACERS').chmod(0o744)
+        (app / 'Contents/Resources/icon.icns').write_bytes(b'icns')
+        (app / 'Contents/Resources/game.projectc').write_text('[project]\nversion = %s\n\n[release]\nchannel = beta\narchitecture = %s\ncommit = %s\ndirty = %s\nbuild_id = b1\nsource_fingerprint = %s\ndistribution = itch\n' % (
+            version or current, want['name'], 'a' * 40, dirty, 'f' * 64))
+        return app
+
+    def test_a_good_app_is_staged_with_the_program_file_executable_and_a_zip_that_keeps_it(self):
+        from release import stage_macos
+        with tempfile.TemporaryDirectory() as directory:
+            app = self._app(directory)
+            out, metadata = stage_macos.stage(app, 'intel', Path(directory) / 'stage')
+            self.assertEqual(sorted(p.name for p in out.glob('*.app')), ['RIFF RACERS.app'])
+            self.assertEqual((out / 'RIFF RACERS.app/Contents/MacOS/RIFFRACERS').stat().st_mode & 0o777, 0o755)
+            self.assertEqual((out / 'RIFF RACERS.app/Contents/Resources/game.projectc').stat().st_mode & 0o777, app.joinpath('Contents/Resources/game.projectc').stat().st_mode & 0o777)
+            self.assertIn('Open Anyway', (out / 'README.txt').read_text())
+            self.assertIn('ARCHITECTURE=x86_64', (out / 'build-info.txt').read_text())
+            self.assertIn('PLATFORM=macos-intel', (out / 'build-info.txt').read_text())
+            self.assertEqual(stage_macos.checksums(out), len([p for p in out.rglob('*') if p.is_file()]) - 1)
+            archive = Path(directory) / 'x.zip'; stage_macos.archive(out, archive, 0)
+            with zipfile.ZipFile(archive) as z:
+                modes = {i.filename: (i.external_attr >> 16) & 0o777 for i in z.infolist()}
+            self.assertEqual(modes['RIFF RACERS.app/Contents/MacOS/RIFFRACERS'], 0o755)
+            with self.assertRaisesRegex(ValueError, 'refusing to overwrite'): stage_macos.stage(app, 'intel', out)
+
+    def test_an_app_that_does_not_match_is_refused_with_the_reason(self):
+        from release import stage_macos
+        cases = (('arm64 program file in an intel staging', dict(cpu=0x0100000C), 'CPU'), ('other bundle id', dict(identifier='example.unnamed'), 'CFBundleIdentifier'),
+                 ('other version', dict(version='9.9.9'), 'CFBundleShortVersionString'), ('dirty build', dict(dirty='1'), 'dirty'))
+        for name, kwargs, word in cases:
+            with self.subTest(name), tempfile.TemporaryDirectory() as directory:
+                problems = stage_macos.check(self._app(directory, **kwargs), 'intel')
+                self.assertTrue(any(word in p for p in problems), problems)
+        with tempfile.TemporaryDirectory() as directory:
+            app = self._app(directory)
+            (app / 'Contents/Resources/dangling').symlink_to('missing')
+            self.assertTrue(any('broken symlink' in p for p in stage_macos.check(app, 'intel')))
+            with self.assertRaises(ValueError): stage_macos.stage(app, 'intel', Path(directory) / 'stage')
+
+    def test_the_other_platforms_keep_their_build_info(self):
+        from release import runtime
+        with tempfile.TemporaryDirectory() as directory:
+            bundle = Path(directory); runtime.common_files(bundle, dict(version='0.1.0', rc='', save_version=5, channel='beta', build_id='b', commit='a' * 40, dirty=False, source_fingerprint='f' * 64), 'windows')
+            self.assertIn('ARCHITECTURE=x86_64', (bundle / 'build-info.txt').read_text())
