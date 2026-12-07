@@ -61,6 +61,7 @@ Reset of rubber or damage happens in exactly one place (`manager.service` → `t
   unchanged `weather_gameplay.apply`. A locked road (developer override) is the global table. Dry weather and lane-less sessions are untouched.
 - Tyres read the same table: the fit of a compound is computed against the local road, so a dried line favours SPEED while the wet side
   favours RAIN; overtaking off-line on a damp road costs real grip.
+- The ice of a Frostfire frost zone counts as snow for the fitted set, under any sky ([grip-contract](grip-contract.md)).
 - Visual = grip: puddles fill and empty with the wetness of their own section/lateral place, the tyre-mark ribbons are decided from the kart's
   local numbers, the HUD road line reads `LINE DRY/SIDE DAMP` from the same section. **Not done:** a dedicated shader layer that paints the dry
   line itself (the world shader still draws the global wetness; the existing ribbon marks show where karts dried the road).

@@ -31,10 +31,10 @@ function M.pad_inside(track,pad,k)
     local p=track.points[pad.node]
     return (k.x-p.x)^2+(k.z-p.z)^2<pad.radius^2 and k.grounded
 end
--- Sets the grip/steering/charge multipliers for this tick (1 outside every zone). Call before controller.step.
+-- Sets the grip/steering/charge multipliers for this tick (1 outside every zone) and `on_ice` inside a frost zone. Call before controller.step.
 function M.grip(session,id)
     local k=session.karts[id]
-    k.grip_scale,k.yaw_scale,k.charge_scale=nil,nil,nil
+    k.grip_scale,k.yaw_scale,k.charge_scale,k.on_ice=nil,nil,nil,nil
     local zones=session.track.grip_zones
     if not zones then return end
     local entered=session.zone_state[id]
@@ -44,6 +44,7 @@ function M.grip(session,id)
             k.grip_scale=(k.grip_scale or 1)*(zone.grip or 1)
             k.yaw_scale=(k.yaw_scale or 1)*(zone.steer or 1)
             k.charge_scale=(k.charge_scale or 1)*(zone.charge or 1)
+            if zone.kind=="frost" then k.on_ice=true end
             if not entered[zone.id] then
                 events.emit(session.bus,"zone_enter",{driver_id=id,zone_id=zone.id,kind=zone.kind})
             end

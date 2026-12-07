@@ -26,6 +26,8 @@ function M.fit(compound,wet,snow)
     local sm=clamp(math.abs(snow-ideal.snow_ideal)-T.fit_slack,0,1)
     return 1-T.fit_loss*math.max(wm,sm)
 end
+-- The ice of a track's frost zone, as a road table: a set is judged on it as on a snow-covered road, whatever the sky does.
+M.ICE={dry=false,term=1,snow_share=1}
 -- The road's own numbers from the weather gameplay table (wet and snowy share of the road's grip loss).
 function M.road(gameplay)
     if not gameplay or gameplay.dry then return 0,0 end
