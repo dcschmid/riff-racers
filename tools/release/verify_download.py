@@ -41,14 +41,14 @@ def compare(manifest, platform, path, allow_extra=()):
     for p in sorted(recorded.keys() & found.keys()):
         size, digest, executable = found[p]
         if digest != recorded[p]['sha256'] or size != recorded[p]['size']: problems.append('changed %s' % p)
-        elif executable is not None and platform.startswith('linux') and recorded[p]['executable'] and not executable: problems.append('lost the executable bit: %s' % p)
+        elif executable is not None and platform.startswith(('linux', 'macos')) and recorded[p]['executable'] and not executable: problems.append('lost the executable bit: %s' % p)
     return problems, len(recorded)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('manifest'); parser.add_argument('path')
-    parser.add_argument('--platform', required=True, choices=('linux-x86_64', 'windows-x86_64'))
+    parser.add_argument('--platform', required=True, choices=('linux-x86_64', 'windows-x86_64', 'macos-x86_64', 'macos-arm64'))
     parser.add_argument('--allow-extra', action='append', default=[], help='glob of files the itch app adds (repeatable)')
     args = parser.parse_args()
     manifest = json.loads(Path(args.manifest).read_text())
