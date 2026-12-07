@@ -147,8 +147,8 @@ local function violations(track,entries,out,table_out)
     return out
 end
 
--- Open gap (G04 report), not an accepted design: the gargoyles warn only with a pilot flame that grows from 5 to 9 % of the jet. Remove the lines once fixed.
-local KNOWN={'cathedral_of_ash/gargoyle_1:no lamp or shadow','cathedral_of_ash/gargoyle_2:no lamp or shadow'}
+-- Open gaps, as 'track/hazard:rule' in sorted order. None at present; a gap listed here must be removed once it is fixed.
+local KNOWN={}
 local found={}
 for _,entry in ipairs(TRACKS) do
     local id,prefix=entry[1],entry[2]

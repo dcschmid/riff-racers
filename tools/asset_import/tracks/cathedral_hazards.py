@@ -2,8 +2,8 @@
 
   RUBBLE FALL (`press`, North Transept, two stones on the inside of the S): a loose block of a ruined gallery hangs over the road edge, shakes and sheds dust while a shadow patch grows
   under it (2 beats), then drops; it lies there for a second and crumbles. It covers the outer 6 m of the road beside its wall; the rest of the road stays open.
-  GARGOYLE JETS (`piston`, South Transept, one pair on opposite walls, half a cycle apart): a pilot flame glows in a stone beast's mouth, grows for a second, then a jet spits across the
-  outer 7 m of the road. Contact scorches (speed x .75) and pushes the kart out.
+  GARGOYLE JETS (`piston`, South Transept, one pair on opposite walls, half a cycle apart): a pilot flame glows in a stone beast's mouth, grows for a second while a warning beacon on the
+  barrier before it lights, then a jet spits across the outer 7 m of the road. Contact scorches (speed x .75) and pushes the kart out.
   BELL PENDULUM (`swing`, Bell Tower, after the Ruin Gap): a bronze bell on an 8 m chain hangs from a stone portal over the left lane and swings along the road every four beats. Only the
   middle of the arc is low enough to hit a kart (about 40 % of the time), and the other 9 m of the road is always free.
 
@@ -76,6 +76,10 @@ def dress_hazards(P, ctx, track_hazards):
             x, z, _ = at(ctx.nodes, node, 0, side * (w - .9))
             life.append(entry(h['id'] + '_flame', 'flame-jet', x, round(y + 2.45, 3), z, yaw, scale=1.0,
                               environment_animation=dict(type='timed', hazard=h['id'], grow=True, min=.05)))
+            # a beacon post on the barrier line 8 m ahead of the jet, lit while it warns and fires: the pilot flame alone looked like one of the track's torches (Sprint 6 G04)
+            x, z, ahead = at(ctx.nodes, node, -(h['length'] / 2 + 8.0), side * (w + .1))
+            life.append(entry(h['id'] + '_beacon', 'cath-beacon-lamp', x, y, z, ahead, scale=1.5,
+                              environment_animation=dict(type='timed', hazard=h['id'], lamp=True, fixed=True)))
         else:
             # the portal spans the road and its beam carries the pendulum's axle over the bell lane
             P.at_node('bell_portal', 'cath-bell-beam', node, 0, face='forward', spans=True)

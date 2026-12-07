@@ -1451,6 +1451,12 @@
     "factory": "env_ff_ice_shadow",
     "track": "frostfire_run"
   },
+  "cath-beacon-lamp": {
+    "category": "environment",
+    "model": "assets/processed/metal/tf-beacon.glb",
+    "factory": "env_cath_beacon_lamp",
+    "track": "cathedral_of_ash"
+  },
   "ff-beacon-lamp": {
     "category": "environment",
     "model": "assets/processed/metal/tf-beacon.glb",

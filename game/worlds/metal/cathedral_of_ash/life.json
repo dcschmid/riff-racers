@@ -91,6 +91,23 @@
   }
  },
  {
+  "id": "gargoyle_1_beacon",
+  "asset": "cath-beacon-lamp",
+  "position": [
+   83.891,
+   7.367,
+   256.281
+  ],
+  "yaw": -3.1067,
+  "scale": 1.5,
+  "environment_animation": {
+   "type": "timed",
+   "hazard": "gargoyle_1",
+   "lamp": true,
+   "fixed": true
+  }
+ },
+ {
   "id": "gargoyle_2_flame",
   "asset": "flame-jet",
   "position": [
@@ -105,6 +122,23 @@
    "hazard": "gargoyle_2",
    "grow": true,
    "min": 0.05
+  }
+ },
+ {
+  "id": "gargoyle_2_beacon",
+  "asset": "cath-beacon-lamp",
+  "position": [
+   105.551,
+   7.1,
+   249.809
+  ],
+  "yaw": 3.0892,
+  "scale": 1.5,
+  "environment_animation": {
+   "type": "timed",
+   "hazard": "gargoyle_2",
+   "lamp": true,
+   "fixed": true
   }
  },
  {
