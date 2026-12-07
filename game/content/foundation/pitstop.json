@@ -39,9 +39,9 @@
     "grip_loss": [0.0, 0.10, 0.22, 0.34, 0.46],
     "labels": { "dry": "SPEED", "wet": "RAIN", "snow": "FROST" },
     "compounds": {
-      "dry":  { "wet_ideal": 0.15, "snow_ideal": 0.05 },
-      "wet":  { "wet_ideal": 0.70, "snow_ideal": 0.15 },
-      "snow": { "wet_ideal": 0.35, "snow_ideal": 0.55 }
+      "dry":  { "wet_ideal": 0.15, "snow_ideal": 0.0, "ice": 0.67, "snow_rate": 0.48, "snow_cap": 0.14 },
+      "wet":  { "wet_ideal": 0.70, "snow_ideal": 0.15, "ice": 0.75 },
+      "snow": { "wet_ideal": 0.35, "snow_ideal": 0.55, "ice": 0.93 }
     }
   },
   "strategy": {

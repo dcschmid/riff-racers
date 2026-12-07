@@ -20,8 +20,9 @@ Models and numbers: [weather](weather.md), [weather-3.0](weather-3.0.md), [pit-s
 * Player and AI drivers get the same road. The AI's weather response (`core/weather/response.lua`) changes decisions only.
 * Without weather, or on a dry road, the road slots stay empty and the handling is the dry handling.
 * Missing data is neutral: no road table reads as dry, an unknown compound as the dry one.
-* On the ice of a frost zone the tyre set is judged as on a snow-covered road (`tyres.ICE`), under any sky: grip, traction and braking. The top speed follows
-  the road only, so that driving onto the ice does not brake the kart. New sets: frost 0.69, rain 0.63, speed 0.61 grip on the ice under a clear sky.
+* On the ice of a frost zone the tyre set fits as its compound's `ice` value says (`tyres.ICE`), under any sky: grip, traction and braking. The top speed follows
+  the road only, so that driving onto the ice does not brake the kart. New sets: frost 0.69, rain 0.55, speed 0.50 grip on the ice under a clear sky.
+* The speed set has no tread: it pays on any snow, so the frost set fits better from flurries on.
 * A new road or tyre state multiplies the slots inside this window. It does not write grip anywhere else and does not add a second formula.
 
 ## Test paths
@@ -37,9 +38,8 @@ A race in the game always has weather, drawn from the track's profile. Automated
 ## Known properties
 
 * The ice does not change the recommendation: over a whole lap on the otherwise bare road the speed set stays fastest under a clear cold sky (twelve drivers,
-  three laps, about 11 s ahead of the frost set). The forecast, the AI's stops and the road call read the weather only.
-* On a thin dusting (flurries, a fifth of the road covered) the speed set still fits best; from light snow on the frost set does.
-* Ice zones and snow multiply: heavy snow on the ice lake brings a new dry set to about 0.43, the lowest value the contract measures.
+  three laps, about 11 s ahead of the frost set), the way slicks are a fair gamble on a patchy road. The forecast, the AI's stops and the road call read the weather only.
+* Ice zones and snow multiply: heavy snow on the ice lake brings a new speed set to about 0.35, the lowest value the contract measures.
 
 ## Check
 

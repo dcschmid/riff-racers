@@ -98,6 +98,8 @@ for _,entry in ipairs(TRACKS) do
     if cold then
         best(off,spots[3],id..' ice, no weather','snow');best(dry,spots[3],id..' ice, clear sky','snow')
         check(feel(off,1,spots[3],'dry').speed_scale==nil,id..': the ice does not lower the top speed')
+        check(feel(off,1,spots[3],'dry').grip_scale<=.75*feel(off,1,spots[3],'snow').grip_scale,id..': on the ice the speed set has at least a quarter less grip than the frost set')
+        best(race(track,'flurries'),plain,id..' flurries','snow')          -- a thin cover is enough
     end
     if rain then
         local wet=race(track,rain)

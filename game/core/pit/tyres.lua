@@ -24,10 +24,13 @@ function M.fit(compound,wet,snow)
     local ideal=T.compounds[compound] or T.compounds.dry
     local wm=clamp(math.abs(wet-ideal.wet_ideal)-T.fit_slack,0,1)
     local sm=clamp(math.abs(snow-ideal.snow_ideal)-T.fit_slack,0,1)
-    return 1-T.fit_loss*math.max(wm,sm)
+    local lost=T.fit_loss*math.max(wm,sm)
+    -- a tyre without tread (`snow_rate`) pays on any snow, long before the slack of the others is used up
+    if ideal.snow_rate then lost=math.max(lost,math.min(ideal.snow_cap,ideal.snow_rate*(snow-ideal.snow_ideal))) end
+    return 1-lost
 end
--- The ice of a track's frost zone, as a road table: a set is judged on it as on a snow-covered road, whatever the sky does.
-M.ICE={dry=false,term=1,snow_share=1}
+-- The ice of a track's frost zone, as a road table: on it a set fits as its compound's `ice` says, whatever the sky does.
+M.ICE={ice=true}
 -- The road's own numbers from the weather gameplay table (wet and snowy share of the road's grip loss).
 function M.road(gameplay)
     if not gameplay or gameplay.dry then return 0,0 end
@@ -83,8 +86,8 @@ end
 -- The per-tick multiplier the kart gets for its rubber (worn rubber and an ill-chosen compound both cost grip,
 -- both gently). Written onto the kart in the same window as weather (runtime), read by the controller.
 function M.scale(t,gameplay)
-    local wet,snow=M.road(gameplay)
-    return (1-M.lose(t))*M.fit(t.compound,wet,snow)*(1-D.grip_loss*(t.damage or 0))
+    local fit=gameplay and gameplay.ice and (T.compounds[t.compound] or T.compounds.dry).ice or M.fit(t.compound,M.road(gameplay))
+    return (1-M.lose(t))*fit*(1-D.grip_loss*(t.damage or 0))
 end
 -- The pace a set costs: grip alone barely changes a lap (measured, docs/pit-strategy.md), so the whole loss of a set - wear, damage and a
 -- compound that does not fit the road - also reaches the kart as a top-speed and a traction multiplier. One formula, identical for the
