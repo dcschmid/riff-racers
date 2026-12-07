@@ -1,9 +1,10 @@
 -- Recovery spots on all five tracks (Sprint 6 G03), with the game's own recovery and hazard code: every spot any of the 12 drivers can be put on is on the
--- road (never behind a barrier, where the crowd stands) and in no timed hazard at any moment of its cycle.
--- NOT covered: opponents. Recovery does not look for another kart on the spot, and drivers 7 to 12 share one spot.
+-- road (never behind a barrier, where the crowd stands) and in no timed hazard at any moment of its cycle. A spot another kart is on, or is about to
+-- drive over, is left for a free one beside it (race/free_spot.lua), also never further ahead.
 math.atan2=math.atan2 or function(y,x) return math.atan(y,x) end
 local query=require 'game.core.track.query'
 local manager=require 'game.core.race.manager'
+local free_spot=require 'game.core.race.free_spot'
 local runtime=require 'game.main.runtime'
 local events=require 'game.core.audio.events'
 local gimmicks=require 'game.core.track.gimmicks'
@@ -15,6 +16,42 @@ local function check(v,m) assert(v,m); checks=checks+1 end
 local function recovery_spots(track,s)
     local race=manager.new(track,12)
     local spots={}
+    local function away() local field={} for i=1,12 do field[i]={x=9000+i*20,y=.28,z=9000,vx=0,vz=0} end return field end
+    local function aside(a,b) return math.abs((a.x-b.x)*math.sin(b.yaw)+(a.z-b.z)*math.cos(b.yaw)) end     -- metres along the road between two spots
+    -- drivers 7 to 11 share one usual spot: one after another they get `room` different ones, side by side
+    local function crowd(gate,kart,name,room)
+        local field,first=away(),nil
+        for n=1,room do
+            local id=6+n
+            race.drivers[id].last_gate,race.drivers[id].next_gate=gate,gate%#track.checkpoints+1
+            local spot=manager.recovery_spawn(race,id,kart,field)
+            first=first or spot
+            for other=7,id-1 do
+                local o=field[other]
+                check((spot.x-o.x)^2+(spot.z-o.z)^2>=free_spot.CLEAR^2,track.id..': drivers '..other..' and '..id..' share a spot at '..name)
+            end
+            check(query.surface(track,spot.x,spot.z,spot.y)=='road',track.id..': side spot off the road at '..name)
+            check(aside(spot,first)<.01,track.id..': a side spot is further along than the usual one at '..name)
+            field[id]={x=spot.x,y=spot.y,z=spot.z,vx=0,vz=0}
+            spots[#spots+1]={p=spot,name=name..' crowded, driver '..id}
+        end
+    end
+    local function taken(gate,kart,name)
+        local d=race.drivers[1];d.last_gate,d.next_gate=gate,gate%#track.checkpoints+1
+        local usual=manager.recovery_spawn(race,1,kart)
+        local field=away()
+        local function same(a) return math.abs(a.x-usual.x)<.01 and math.abs(a.z-usual.z)<.01 end
+        check(same(manager.recovery_spawn(race,1,kart,field)),track.id..': a free spot must not move at '..name)
+        -- 12 m behind at 30 m/s: it is on the spot within half a second
+        local s,c=math.sin(usual.yaw),math.cos(usual.yaw)
+        field[2]={x=usual.x-s*12,y=usual.y,z=usual.z-c*12,vx=s*30,vz=c*30}
+        check(not same(manager.recovery_spawn(race,1,kart,field)),track.id..': a kart about to arrive is ignored at '..name)
+        field[2]={x=usual.x,y=usual.y,z=usual.z,vx=0,vz=0}
+        check(not same(manager.recovery_spawn(race,1,kart,field)),track.id..': a standing kart is ignored at '..name)
+        race.drivers[2].finished=true
+        check(same(manager.recovery_spawn(race,1,kart,field)),track.id..': a finished kart blocks nobody at '..name)
+        race.drivers[2].finished=false
+    end
     local function add(gate,kart,name)
         for id=1,12 do
             local d=race.drivers[id]
@@ -28,8 +65,13 @@ local function recovery_spots(track,s)
         local gate=1
         for i,g in ipairs(track.checkpoints) do if g.node<=r.node then gate=i end end
         add(gate,query.spawn(track,r.node,0),'node '..r.node)
+        crowd(gate,query.spawn(track,r.node,0),'node '..r.node,5)
+        taken(gate,query.spawn(track,r.node,0),'node '..r.node)
     end
-    for _,r in ipairs(track.pitlane.respawns) do add(r.gate,{x=r.x,y=.28,z=r.z},'pit '..tostring(r.id)) end
+    for _,r in ipairs(track.pitlane.respawns) do
+        add(r.gate,{x=r.x,y=.28,z=r.z},'pit '..tostring(r.id))
+        crowd(r.gate,{x=r.x,y=.28,z=r.z},'pit '..tostring(r.id),3)
+    end
     local hit
     events.on(s.bus,'hazard_hit',function(d) hit=d.hazard_id end)
     local k=s.karts[1]

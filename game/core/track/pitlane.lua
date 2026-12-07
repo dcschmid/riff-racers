@@ -97,8 +97,8 @@ function M.progress(track,x,z)
 end
 -- Where a racer in the lane goes back to: the latest pit respawn behind it that belongs to its validated gate interval (the gate it has passed
 -- last), so a recovery in the lane never skips a gate and never lands on the racing line. Right after a gate no respawn of its interval lies behind the
--- racer yet: it then gets the first one of that interval (a few metres ahead, still inside the lane). nil when the racer is not in the lane.
-function M.recovery(track,driver,kart,id)
+-- racer yet: it then gets the first one of that interval (a few metres ahead, still inside the lane). `lane` metres right of the lane line. nil when the racer is not in the lane.
+function M.recovery(track,driver,kart,lane)
     local pit=track.pitlane
     if not pit or not M.contains(track,kart.x,kart.z,3) then return end
     local s=M.progress(track,kart.x,kart.z)
@@ -111,7 +111,6 @@ function M.recovery(track,driver,kart,id)
     end
     local r=best or first
     if not r then return end
-    local lane=util.clamp((id-3)*.6,-2.4,2.4)
     return {x=r.x+math.cos(r.yaw)*lane,y=.28,z=r.z-math.sin(r.yaw)*lane,yaw=r.yaw}
 end
 return M

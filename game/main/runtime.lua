@@ -148,7 +148,7 @@ function M.respawn(session,id,reason)
         route_id=ai.route and ai.route.id,surface=kart.surface}
     local active=session.routes[id].active
     if active then events.emit(session.bus,"special_route_failed",{driver_id=id,route_id=active.id,reason="recovery"}) end
-    controller.reset(session.karts[id],race_manager.recovery_spawn(session.race,id,session.karts[id]))
+    controller.reset(session.karts[id],race_manager.recovery_spawn(session.race,id,session.karts[id],session.karts))
     offtrack.reset(session.offtrack[id])
     session.routes[id].active=nil
     ai.route,ai.node=nil,nil

@@ -1,5 +1,6 @@
 local query = require "game.core.track.query"
 local pitlane = require "game.core.track.pitlane"
+local free_spot = require "game.core.race.free_spot"
 local M = {}
 function M.new(track, count)
     local race = {track=track, phase="ready", countdown=3, elapsed=0, paused=false,
@@ -118,8 +119,9 @@ function M.rank(race, karts,route_states)
 end
 -- Recovery picks the latest authored respawn point at or behind the kart inside the
 -- validated gate interval, so long laps never send a driver far backwards. Gate state is
--- untouched: recovery never grants checkpoint credit.
-function M.recovery_spawn(race, id, kart)
+-- untouched: recovery never grants checkpoint credit. With `karts` (the field) a taken spot is left for a free one beside it (race/free_spot.lua).
+local ROAD_LANES, PIT_LANES = {0,-2.1,2.1,-4.5,4.5}, {0,-2.1,2.1}      -- metres right of the middle; the pit lane is narrower
+function M.recovery_spawn(race, id, kart, karts)
     local d = race.drivers[id]
     local track = race.track
     -- A racer in the pit lane returns to a pit respawn of its gate interval, never to the racing line. Where the lane shares its footprint with the
@@ -127,8 +129,10 @@ function M.recovery_spawn(race, id, kart)
     if kart and track.pitlane then
         local node, _, distance = query.nearest(track, kart.x, kart.z, kart.y)
         if distance > (track.points[node].width or track.width) / 2 then
-            local pit = pitlane.recovery(track, d, kart, id)
-            if pit then return pit end
+            local usual = math.max(-2.4,math.min(2.4,(id-3)*0.6))
+            if pitlane.recovery(track, d, kart, usual) then
+                return free_spot.pick(race,karts,id,function(lane) return pitlane.recovery(track,d,kart,lane) end,usual,PIT_LANES)
+            end
         end
     end
     local count = #track.points
@@ -149,6 +153,6 @@ function M.recovery_spawn(race, id, kart)
             if o <= here and o < span and o > best then best, node = o, point.node end
         end
     end
-    return query.spawn(track,node,math.max(-2.4,math.min(2.4,(id-3)*0.6)))
+    return free_spot.pick(race,karts,id,function(lane) return query.spawn(track,node,lane) end,math.max(-2.4,math.min(2.4,(id-3)*0.6)),ROAD_LANES)
 end
 return M
