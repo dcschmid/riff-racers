@@ -290,7 +290,7 @@ def stills(args):
 # --- engine profiler frames -------------------------------------------------------------------------------------------------------------------
 
 PROP = re.compile(r"'(rmtp_\w+)': ([\d.]+)\s*$")
-KEYS = ['rmtp_DrawCalls', 'rmtp_ParticlesAlive', 'rmtp_ParticleVertexCount', 'rmtp_ParticleFx', 'rmtp_ModelVertexCount', 'rmtp_Model', 'rmtp_Factory', 'rmtp_GOInstances',
+KEYS = ['rmtp_ModelIndexCount', 'rmtp_DrawCalls', 'rmtp_ParticlesAlive', 'rmtp_ParticleVertexCount', 'rmtp_ParticleFx', 'rmtp_ModelVertexCount', 'rmtp_Model', 'rmtp_Factory', 'rmtp_GOInstances',
         'rmtp_Components', 'rmtp_ComponentsAnim', 'rmtp_CollectionFactory', 'rmtp_Memory', 'rmtp_LuaMem', 'rmtp_Resource', 'rmtp_ScriptCount']
 
 
@@ -318,20 +318,28 @@ def parse_profile(log):
 
 def profile(args):
     out = Path(args.out) / 'profile'
+    width, height = (int(v) for v in args.size.split('x'))
+    wanted = [v for v in args.at.split(',') if v]        # (Sprint 6 G02) dump at these race seconds: the same moment of the seeded race in every run
     results = []
     scenes = [(t, 'dry', []) for t in TRACKS] + [('frostfire_run', 'heavy_snow', ['racing.weather_preset=heavy_snow']), ('machine_reign', 'heavy_rain', ['racing.weather_preset=heavy_rain']),
                                                  ('iron_chorus', 'heavy_rain', ['racing.weather_preset=heavy_rain'])]
+    fixed = []
+    if args.like_perf:        # (Sprint 6 G02) the scenes of validation/perf_baseline.py with its settings: the preference default AUTO changes what is drawn
+        fixed = ['racing.graphics_quality=HIGH', 'racing.dynamic_resolution=OFF', 'racing.vsync=0', 'racing.frame_limit=0', 'racing.display_sync=0', 'display.high_dpi=0', 'display.vsync=0', 'display.swap_interval=0', 'racing.graphics_probe=1']      # the probe prints the view size into the log
+        scenes = [(t, 'dry', []) for t in TRACKS] + [(t, w.split('=')[1], ['racing.weather_state=' + w.split('=')[1], 'racing.weather_seed=483927']) for t, w in WEATHER.items()]
     for track, label, extra in scenes:
         for rep in range(1, args.reps + 1):
             folder = out / ('%s_%s_r%d' % (track, label, rep))
             if not machine_state()['screen_ok']:
                 raise Blocked('screen locked')
-            configs = ['racing.boot_mode=race', 'racing.autoplay=1', 'racing.preferences=dev-baseline-profile', 'racing.track=' + track, 'racing.profile_dump=1', *COMMON, *extra]
-            row = dict(track=track, scene=label, rep=rep)
+            configs = ['racing.boot_mode=race', 'racing.autoplay=1', 'racing.preferences=dev-baseline-profile', 'racing.track=' + track, 'racing.profile_dump=1', *COMMON, *extra, *fixed, 'display.width=%d' % width, 'display.height=%d' % height]
+            if wanted:
+                configs.append('racing.profile_at=' + args.at)
+            row = dict(track=track, scene=label, rep=rep, size=args.size, race_seconds=wanted)
             try:
-                with Engine(folder, configs=configs, size=(1280, 720)) as engine:
+                with Engine(folder, configs=configs, size=(width, height)) as engine:
                     deadline = time.time() + 150
-                    while engine.alive() and time.time() < deadline:
+                    while engine.alive() and time.time() < deadline and not (wanted and engine.log().count('PROFILE_STATS') >= len(wanted)):
                         time.sleep(.5)
                     log = engine.log()
                 row['frames'] = parse_profile(log)
@@ -1120,6 +1128,10 @@ def main():
             p.add_argument('--redo', help='session names to take again, e.g. pit,crowd')
         if name in ('profile', 'loadtime'):
             p.add_argument('--reps', type=int, default=2 if name == 'profile' else 3)
+        if name == 'profile':
+            p.add_argument('--size', default='1280x720')
+            p.add_argument('--like-perf', action='store_true', help='scenes and graphics settings of validation/perf_baseline.py (HIGH, dynamic resolution off, dry and weather)')
+            p.add_argument('--at', default='', help='race seconds to dump at, e.g. 10,20,30,40 (default: wall-clock seconds as in AP-03)')
         if name == 'ab':
             p.add_argument('--before-root', required=True, help='a tree with the archive of the BEFORE code in build/default (git archive of the baseline commit, built with ./tools/defold build)')
             p.add_argument('--only')
