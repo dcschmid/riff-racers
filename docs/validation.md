@@ -19,6 +19,18 @@ Options: `--jobs N` (parallel workers; default `RIFF_VALIDATE_JOBS` or a third o
    modules are independent (each passes on its own); the old gate concatenated them into two long chunks and ran them one after another.
 3. **Python tests** (`tools/validation/run_unittests.py`): one process per `tests/test_*.py`, four at a time, alongside the stages above.
 
+## Track geometry and navigation contract
+
+Source of truth is `game/worlds/metal[/<id>]/track.json` (written from the layout spec `tools/asset_import/tracks/<id>.py`); `track.lua` and
+`circuit.collection` are generated from it. There is no separate schema file: the rules are the code in `tools/validation/validate.py`,
+`expanded.py`, `pitlane.py` and `track_contract.py`.
+
+`track_contract.py` runs per registered track in the content stage (also with `--quick`): closed centre line, road width and shoulder, barrier
+joints and holes in the raised road, and a walk of the racing line, every shortcut and the pit lane over the generated colliders (steps beyond
+`ride_height` / `ground_snap`, walls closer than the kart `radius`, pit lane ends on the road). Existing findings are listed with their measured
+value in `track_contract_known.json`; fix the data and remove the entry together. `python3 tools/validation/track_contract.py [track_id]` prints
+the report. It is a static check: engine behaviour is still proven by `collision-probe`, `pit-probe`, `cut-probe` and `lap-probe`.
+
 ## What is faster and why nothing is lost
 
 * **Parallel.** Lua modules, track checks, GLB inspection and Python test files run in process pools. The longest modules start first.
