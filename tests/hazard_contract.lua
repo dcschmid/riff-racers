@@ -40,41 +40,48 @@ local function phases(h)
     return {warning=warning or 0,active=active or 0,cooldown=h.period-(warning or 0)-(active or 0),period=h.period,start=start}
 end
 
--- Which warnings the scene shows for a non-swing hazard between the quiet moment before its telegraph and the last frame before it can hurt.
-local function signals(track,entries,h,p)
+-- Which warnings the scene shows for a non-swing hazard between the quiet moment before its telegraph and the last frame before it can hurt. `loud` plays the
+-- same race moment in another musical state (tempo, section energy, remix); also returns everything seen except the shading value that carries the music.
+local lamps={dark=0,lit=math.huge,heard={}}
+local function signals(track,entries,h,p,loud)
     local parts={}
     for _,e in ipairs(entries) do if e.environment_animation and e.environment_animation.hazard==h.id then parts[#parts+1]=e end end
     shown={}
     local state=life.new(parts,vec(0,0,0,1),nil,{})
     local node=track.points[h.node]
     local session={track=track,race={paused=false,phase='racing',elapsed=20,drivers={{laps=0,finished=false,position=1}}},humans={{entrant_id=1}},
-        karts={{x=node.x,z=node.z,y=node.y or 0,remix_time=0,grounded=true}},clock={time=0},world={environment={section_energy={},solo_energy={}},music={bpm=148}},section='chorus'}
+        karts={{x=node.x,z=node.z,y=node.y or 0,remix_time=loud and 1 or 0,grounded=true}},clock={time=0},section='chorus',
+        world={environment={section_energy={chorus=.1},solo_energy={},remix_energy=1.4},music={bpm=loud and 190 or 60}}}
+    local trace={}
     local function look(t)
         session.clock.time=t;life.step(state,session,STEP)
         local seen={}
         for i,item in ipairs(state.objects) do
             local own,model=shown[item.id] or {},shown[item.model] or {}
             local s,v=own.scale,own.position
-            seen[i]={tint=model.tint and model.tint.x,size=type(s)=='table' and math.max(s.x,s.y,s.z) or s,x=v and v.x,y=v and v.y,z=v and v.z,turn=own.rotation and own.rotation.a}
+            local e={tint=model.tint and model.tint.x,size=type(s)=='table' and math.max(s.x,s.y,s.z) or s,x=v and v.x,y=v and v.y,z=v and v.z,turn=own.rotation and own.rotation.a}
+            seen[i]=e
+            trace[#trace+1]=table.concat({tostring(e.tint),tostring(e.size),tostring(e.x),tostring(e.y),tostring(e.z),tostring(e.turn)},',')
+            if model.tint and model.concert then lamps.heard[model.concert.x]=true end
         end
         return seen
     end
     if h.kind=='swing' then
         local a,b,found=look(0),look(h.period/4),{}
         for i in ipairs(parts) do if a[i].turn~=b[i].turn then found.swinging=true end end
-        return found
+        return found,table.concat(trace,';')
     end
     local quiet,late,found=look(p.start-.05),look(p.start+p.warning-STEP),{}
     for i,e in ipairs(parts) do
         local c,a,b=e.environment_animation,quiet[i],late[i]
-        if c.lamp and a.tint and b.tint and b.tint>a.tint*4 then found.lamp=true
+        if c.lamp and a.tint and b.tint and b.tint>a.tint*4 then found.lamp=true;lamps.dark,lamps.lit=math.max(lamps.dark,a.tint),math.min(lamps.lit,b.tint)
         elseif c.shadow and a.size and b.size and b.size>a.size*3 then found.shadow=true
         elseif (a.size~=b.size) or a.x~=b.x or a.y~=b.y or a.z~=b.z then found.motion=true end
     end
-    return found
+    return found,table.concat(trace,';')
 end
 
--- Hazards less than ROW_GAP metres apart along the road are one row: the driver has no room to change lanes between them.
+-- Hazards under ROW_GAP metres apart along the road are one row: the driver has no room to change lanes between them.
 local function rows(track)
     local sorted={}
     for _,h in ipairs(track.timed_hazards or {}) do sorted[#sorted+1]=h end
@@ -86,7 +93,6 @@ local function rows(track)
     end
     return out
 end
-
 -- The widest strip of lateral positions that no hazard of the row ever hits, whatever the race clock says: a line that can be held without watching the warnings.
 local function safe_line(track,row)
     local half=math.huge
@@ -125,7 +131,9 @@ local function violations(track,entries,out,table_out)
     local function expect(ok,who,rule) checks=checks+1;if not ok then out[#out+1]=who..':'..rule end end
     for _,h in ipairs(track.timed_hazards or {}) do
         local p=phases(h)
-        local found=signals(track,entries,h,p)
+        local found,calm=signals(track,entries,h,p)
+        local _,loud=signals(track,entries,h,p,true)
+        expect(calm==loud,h.id,'warning follows the music')
         if h.kind=='swing' then expect(found.swinging,h.id,'bell does not move')
         else
             expect(p.warning>=MIN_WARNING,h.id,'warning too short')
@@ -157,9 +165,22 @@ for _,entry in ipairs(TRACKS) do
     for _,v in ipairs(violations(track,require(prefix..'life'),{},table_out)) do found[#found+1]=id..'/'..v end
     if table_out then print('== '..id);print(table.concat(table_out,'\n')) end
 end
-table.sort(found)
-assert(table.concat(found,'\n')==table.concat(KNOWN,'\n'),'hazard contract:\n'..table.concat(found,'\n'))
+table.sort(found);assert(table.concat(found,'\n')==table.concat(KNOWN,'\n'),'hazard contract:\n'..table.concat(found,'\n'))
 
+-- The music may shade a lamp (lowpoly.fp), never decide it: the dimmest lit lamp stays four times brighter than the brightest dark one.
+local shader=assert(io.open('game/render/lowpoly.fp')):read('*a')
+assert(shader:find('float glow = 1.0 + energy * (0.3 + concert.y * comfort.x * 0.35) * comfort.y;',1,true),'the lamp shading changed: check the contrast rule again')
+local loudest=0
+local catalog,overlay=require 'game.content.catalog',require 'game.core.overlay'
+for _,entry in ipairs(catalog.tracks) do
+    local env=overlay.apply(catalog.world(entry.world_id).config,entry.overlay).environment
+    loudest=math.max(loudest,env.remix_energy or 1)
+    for _,set in ipairs({env.section_energy or {},env.solo_energy or {}}) do for _,v in pairs(set) do loudest=math.max(loudest,v) end end
+end
+local contrast=lamps.lit/(lamps.dark*(1+loudest*.65))
+local states=0;for _ in pairs(lamps.heard) do states=states+1 end;checks=checks+2
+assert(states>=2,'the two musical states did not reach the lamps')
+assert(contrast>=4,'lit lamps are only '..contrast..' times brighter than dark ones')
 -- The indicators indicate: each broken copy of a real hazard is reported under its own name.
 local track,entries=require 'game.worlds.metal.track',require 'game.worlds.metal.life'
 local function broken(change,parts)
@@ -172,4 +193,4 @@ reports(broken(function(h) h.telegraph=.3 end),'warning too short','a short tele
 reports(broken(function(h) h.period=h.telegraph+h.strike+h.extended+h.retract+.05 end),'cooldown too short','a hazard without pause')
 reports(broken(function(h) h.reach=40 end),'no safe line','a hazard over the whole road')
 reports(broken(function() end,{}),'no lamp or shadow','a hazard without any warning object')
-print('HAZARD CONTRACT PASS: '..checks..' checks, '..#KNOWN..' known gaps')
+print(string.format('HAZARD CONTRACT PASS: %d checks, %d known gaps, lit/dark lamp at least %.1fx',checks,#KNOWN,contrast))

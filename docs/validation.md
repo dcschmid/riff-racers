@@ -61,6 +61,7 @@ next levers are listed in "Scaling".
 * **Active**: the time the hazard can hurt. **Cooldown**: the harmless rest until the next telegraph, at least 0.5 s.
 * **Safe line**: each row (hazards less than 40 m apart) leaves at least 1.0 m of kart-centre positions that are never hit at any time.
 * A swinging bell has no telegraph: the moving bell is its warning.
+* **Music**: lamps, shadows and movement are the same in any musical state, and a lit lamp stays four times brighter than a dark one ([av-contract](av-contract.md)).
 
 A broken rule is reported as `track/hazard:rule`. Open gaps are listed in `KNOWN` in the test and must be removed once fixed.
 Hazards are checked in Lua geometry; they have no Bullet collision object. At run time a hit emits `hazard_hit` once per contact.
