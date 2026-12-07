@@ -42,6 +42,23 @@
   }
  },
  {
+  "id": "ruin_fall_1_beacon",
+  "asset": "cath-beacon-lamp",
+  "position": [
+   -42.987,
+   2.467,
+   266.972
+  ],
+  "yaw": -1.15,
+  "scale": 1.5,
+  "environment_animation": {
+   "type": "timed",
+   "hazard": "ruin_fall_1",
+   "lamp": true,
+   "fixed": true
+  }
+ },
+ {
   "id": "ruin_fall_2_shadow",
   "asset": "cath-rubble-shadow",
   "position": [
@@ -71,6 +88,23 @@
    "hazard": "ruin_fall_2",
    "fall": true,
    "travel": 9.8
+  }
+ },
+ {
+  "id": "ruin_fall_2_beacon",
+  "asset": "cath-beacon-lamp",
+  "position": [
+   -84.872,
+   3.25,
+   274.107
+  ],
+  "yaw": -1.0181,
+  "scale": 1.5,
+  "environment_animation": {
+   "type": "timed",
+   "hazard": "ruin_fall_2",
+   "lamp": true,
+   "fixed": true
   }
  },
  {

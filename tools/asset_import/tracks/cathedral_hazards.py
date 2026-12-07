@@ -1,7 +1,7 @@
 """CATHEDRAL CIRCUIT traps: three kinds, five hazards, every cycle a whole number of beats of the 74 BPM Doom Metal (one beat is 0.811 s). The lap stays a race.
 
   RUBBLE FALL (`press`, North Transept, two stones on the inside of the S): a loose block of a ruined gallery hangs over the road edge, shakes and sheds dust while a shadow patch grows
-  under it (2 beats), then drops; it lies there for a second and crumbles. It covers the outer 6 m of the road beside its wall; the rest of the road stays open.
+  under it (2 beats) and a warning beacon on the barrier before it lights, then drops; it lies there for a second and crumbles. It covers the outer 6 m of the road beside its wall; the rest of the road stays open.
   GARGOYLE JETS (`piston`, South Transept, one pair on opposite walls, half a cycle apart): a pilot flame glows in a stone beast's mouth, grows for a second while a warning beacon on the
   barrier before it lights, then a jet spits across the outer 7 m of the road. Contact scorches (speed x .75) and pushes the kart out.
   BELL PENDULUM (`swing`, Bell Tower, after the Ruin Gap): a bronze bell on an 8 m chain hangs from a stone portal over the left lane and swings along the road every four beats. Only the
@@ -53,6 +53,13 @@ def hazards(ctx):
     return out + [bell]
 
 
+def beacon(ctx, h, y):
+    """A warning post on the barrier line 8 m ahead of the footprint, lit while the hazard warns and is live. At night a pilot flame looked like one of the track's
+    torches and a shadow patch on the road was faint (Sprint 6, G04 and G05)."""
+    x, z, heading = at(ctx.nodes, h['node'], -(h['length'] / 2 + 8.0), h['side'] * (wall(ctx, h['node']) + .1))
+    return entry(h['id'] + '_beacon', 'cath-beacon-lamp', x, y, z, heading, scale=1.5, environment_animation=dict(type='timed', hazard=h['id'], lamp=True, fixed=True))
+
+
 def dress_hazards(P, ctx, track_hazards):
     """Hardware of every hazard: static landmarks through the Placer, animated parts as life entries (returned)."""
     life = []
@@ -70,16 +77,14 @@ def dress_hazards(P, ctx, track_hazards):
             life.append(entry(h['id'] + '_shadow', 'cath-rubble-shadow', x, round(y + .04, 3), z, yaw, environment_animation=dict(type='timed', hazard=h['id'], shadow=True)))
             life.append(entry(h['id'] + '_block', 'cath-rubble-block', x, y, z, yaw, scale=BLOCK_SCALE,
                               environment_animation=dict(type='timed', hazard=h['id'], fall=True, travel=LEDGE_HEIGHT)))
+            life.append(beacon(ctx, h, y))
         elif h['kind'] == 'piston':
             # the gargoyle sits behind the barrier with its jaw over the barrier top; the flame is a life entry that grows along the road
             P.at_node('gargoyle', 'cath-gargoyle-jet', node, side * (w + .25), face='road', spans=True)
             x, z, _ = at(ctx.nodes, node, 0, side * (w - .9))
             life.append(entry(h['id'] + '_flame', 'flame-jet', x, round(y + 2.45, 3), z, yaw, scale=1.0,
                               environment_animation=dict(type='timed', hazard=h['id'], grow=True, min=.05)))
-            # a beacon post on the barrier line 8 m ahead of the jet, lit while it warns and fires: the pilot flame alone looked like one of the track's torches (Sprint 6 G04)
-            x, z, ahead = at(ctx.nodes, node, -(h['length'] / 2 + 8.0), side * (w + .1))
-            life.append(entry(h['id'] + '_beacon', 'cath-beacon-lamp', x, y, z, ahead, scale=1.5,
-                              environment_animation=dict(type='timed', hazard=h['id'], lamp=True, fixed=True)))
+            life.append(beacon(ctx, h, y))
         else:
             # the portal spans the road and its beam carries the pendulum's axle over the bell lane
             P.at_node('bell_portal', 'cath-bell-beam', node, 0, face='forward', spans=True)
