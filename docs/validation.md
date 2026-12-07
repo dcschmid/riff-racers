@@ -51,6 +51,11 @@ drive **one lap**: the whole grid still leaves, uses the road and gates, finishe
 Cost grows with the number of tracks: a track is about 184 s of CPU in the default run (about 668 s with `--deep`). With many more tracks the
 next levers are listed in "Scaling".
 
+## Navigation contract
+
+`tools/validation/nav_graph.py` (content stage, also with `--quick`) holds branches, rejoins, pit markers and the pinned waypoint ids; `tests/step_guard.lua` fails
+the track and pit simulations on an unannounced move of a kart. Elements, rules and the twelve-kart test plan: [nav-contract](nav-contract.md).
+
 ## Grip contract
 
 `tests/grip_contract.lua` reads, in the real race step on all five tracks, what grip reaches a kart; `tests/test_grip_contract.py` keeps the list of modules that
