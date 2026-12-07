@@ -1,0 +1,54 @@
+# Grip contract (Sprint 6, G06)
+
+How weather, track surface and tyres reach a kart. No physics of its own: this names what exists and what a further system has to keep.
+Models and numbers: [weather](weather.md), [weather-3.0](weather-3.0.md), [pit-strategy](pit-strategy.md).
+
+## One window per tick
+
+`game/main/runtime.lua`, for every kart, before `controller.step`. All values are multipliers on the kart; a missing one counts as 1.
+
+| Order | Source | Module | Writes |
+|---|---|---|---|
+| 1 | Track grip zones (`track.json` `grip_zones`) | `core/track/zones.lua` | resets and sets `grip_scale`, `yaw_scale`, `charge_scale`; `on_ice` in a frost zone |
+| 2 | Road under this kart (global weather, or its band of the local surface) | `core/weather/gameplay.lua`, `lines.lua` | `grip_scale`, `yaw_scale`, `slide_scale`, `exit_scale`, `exit_time_scale`, `brake_scale`, `traction_scale`, `drift_steer_scale`, `lat_limit`, `speed_scale` |
+| 3 | Standing water | `core/weather/puddles.lua` | further loss inside a puddle, `yaw_kick` |
+| 4 | Pit lane pace, tyre set (wear, compound, damage) | `main/runtime.lua` with `core/pit/tyres.lua` | `grip_scale`, `speed_scale`, `traction_scale`, `tyre_brake`, `slide_scale`, `yaw_scale` |
+
+## Rules
+
+* Grip is zone x road x tyre set, each once. Nothing carries over from the tick before.
+* Player and AI drivers get the same road. The AI's weather response (`core/weather/response.lua`) changes decisions only.
+* Without weather, or on a dry road, the road slots stay empty and the handling is the dry handling.
+* Missing data is neutral: no road table reads as dry, an unknown compound as the dry one.
+* On the ice of a frost zone the tyre set is judged as on a snow-covered road (`tyres.ICE`), under any sky: grip, traction and braking. The top speed follows
+  the road only, so that driving onto the ice does not brake the kart. New sets: frost 0.69, rain 0.63, speed 0.61 grip on the ice under a clear sky.
+* A new road or tyre state multiplies the slots inside this window. It does not write grip anywhere else and does not add a second formula.
+
+## Test paths
+
+| Path | What it is in the game | Covered |
+|---|---|---|
+| Wet | Rain profiles of Iron Chorus, Razorline Riot, Cathedral of Ash (no heavy rain) and Machine Reign | composition, the wet set grips best, a rain track takes no snow |
+| Cold | Frostfire's snow profile and its three ice zones | composition on snow and on ice, the snow set grips best in snow, the snow track takes no rain |
+| Hot | **Does not exist.** No road or tyre temperature; brake disc glow is visual only | burning places grip like any other road |
+
+A race in the game always has weather, drawn from the track's profile. Automated runs stay dry unless they ask (`app/race_options.lua`).
+
+## Known properties
+
+* The ice does not change the recommendation: over a whole lap on the otherwise bare road the speed set stays fastest under a clear cold sky (twelve drivers,
+  three laps, about 11 s ahead of the frost set). The forecast, the AI's stops and the road call read the weather only.
+* On a thin dusting (flurries, a fifth of the road covered) the speed set still fits best; from light snow on the frost set does.
+* Ice zones and snow multiply: heavy snow on the ice lake brings a new dry set to about 0.43, the lowest value the contract measures.
+
+## Check
+
+`tests/grip_contract.lua` (`GRIP_TABLE=1` prints the values) and `tests/test_grip_contract.py`, both part of `./tools/validate`.
+In the engine: `tools/validation/weather_probe.py <debug engine> --track <id> --state heavy_rain` (see its header).
+
+## Later sprints
+
+Neither has an interface yet; this is only where they connect.
+
+* Sprint 14 (day and night, race day atmosphere): look only. If it ever changes the road, it goes through the weather's road table, not through a kart.
+* Sprint 20 (new drift and physics, after the demo): a new controller has to keep reading the slots above, or move this contract with them.

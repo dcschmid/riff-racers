@@ -51,6 +51,11 @@ drive **one lap**: the whole grid still leaves, uses the road and gates, finishe
 Cost grows with the number of tracks: a track is about 184 s of CPU in the default run (about 668 s with `--deep`). With many more tracks the
 next levers are listed in "Scaling".
 
+## Grip contract
+
+`tests/grip_contract.lua` reads, in the real race step on all five tracks, what grip reaches a kart; `tests/test_grip_contract.py` keeps the list of modules that
+may write it. Rules, owners and the wet, cold and hot paths: [grip-contract](grip-contract.md).
+
 ## Hazard contract
 
 `tests/hazard_contract.lua` holds every timed hazard of the five tracks to the same rules. It uses the game's own functions only
