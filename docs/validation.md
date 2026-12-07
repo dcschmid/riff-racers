@@ -51,6 +51,20 @@ drive **one lap**: the whole grid still leaves, uses the road and gates, finishe
 Cost grows with the number of tracks: a track is about 184 s of CPU in the default run (about 668 s with `--deep`). With many more tracks the
 next levers are listed in "Scaling".
 
+## Hazard contract
+
+`tests/hazard_contract.lua` holds every timed hazard of the five tracks to the same rules. It uses the game's own functions only
+(`gimmicks.extent`/`collide`, `environment/life.lua`), so it is not a second hazard model.
+
+* **Warning**: from the start of the telegraph until the hazard can first hurt, at least 1.0 s, shown by a lamp that lights or a shadow that grows.
+  It must show without sound: the audio cues are an extra, because cooldowns drop some of them and pistons have none before the strike.
+* **Active**: the time the hazard can hurt. **Cooldown**: the harmless rest until the next telegraph, at least 0.5 s.
+* **Safe line**: each row (hazards less than 40 m apart) leaves at least 1.0 m of kart-centre positions that are never hit at any time.
+* A swinging bell has no telegraph: the moving bell is its warning.
+
+A broken rule is reported as `track/hazard:rule`. Open gaps are listed in `KNOWN` in the test and must be removed once fixed.
+Hazards are checked in Lua geometry; they have no Bullet collision object. At run time a hit emits `hazard_hit` once per contact.
+
 ## `--quick` is not a release gate
 
 It skips what takes 30 s or more per module (`lua_modules.SLOW`: the track simulations and a few soak tests), the GLB pass and the two long Python
