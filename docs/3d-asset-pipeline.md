@@ -128,6 +128,26 @@ Anime, realistic, voxel, PSX, horror or other style skills need a concrete world
 reason; do not mix them automatically. The project's anime character direction
 does not make the optional external `anime-style` a universal extra step.
 
+## Own skill collection and Forma
+
+Checked 2026-12-07 (Sprint 6 G08). The owner's skills live in `~/dev/github/skillset/skills/` and are linked into `~/.claude/skills/`.
+
+| Tool | Use here |
+| --- | --- |
+| `forma-character-production` (workflow V2.0) | Drivers and karts only; its description excludes single props and environments, so track assets, stage modules, pit kit and crowd do not use it. |
+| `lowpoly-reference-to-blender` | Modelling from reference images, props and environments included. |
+| `game-asset-pipeline-shaders` | Material, texture and GLB audits. |
+| Forma 0.4.2 (`~/.local/bin/forma`, `forma-mcp`) | Optional. The MCP server is configured for `~/dev/github/forma-test` only, not for this repository. |
+
+All of them stay below `riff-racers-3d`. Where the two modelling skills allow background Blender scripts when the MCP is not connected, that does not apply here.
+
+**Blender alone is the normal path; no step requires Forma.** Forma may supply technical base shapes (brackets, trusses, housings). Its GLB has the same metres and
+axes but only positions, normals and UVs, no material and no `COLOR_0`: it passes through Blender for the `Surface` slot, colours and response codes before delivery.
+
+Import gate for a new static module, passed by a test model on that date: material `Surface`; `FLOAT_COLOR` corner attribute `Color`; export with
+`export_format='GLB', use_selection=True, export_materials='EXPORT', export_vertex_color='NAME', export_vertex_color_name='Color', export_yup=True`; origin on the
+ground, forward +Z in the GLB; `python3 tools/validation/art_quality.py <glb>`; a look in the engine with `game/render/lowpoly.material`.
+
 ## Asset-specific requirements
 
 Drivers must preserve silhouette, body/head proportions, face, hair, clothing,
