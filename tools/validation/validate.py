@@ -9,6 +9,7 @@ import time
 import expanded
 import track_contract
 import nav_graph
+import crowd_contract
 import asset_checks
 import lua_suite
 from lua import run  # kept: tests/test_validation.py runs Lua snippets through validator.run
@@ -135,6 +136,7 @@ def check_track(paths,registry,errors):
         broken,notes=track_contract.check(track,paths.id)
         errors.extend(broken)
         errors.extend(nav_graph.check(track,paths.id))
+        errors.extend(crowd_contract.check(track,json.loads((ROOT/paths.life_json).read_text()),paths.id))
         for note in notes: print(note)
     if not QUICK: errors.extend(tag+e for e in expanded.layout_sync(track,paths))   # regenerates the whole layout: skipped by --quick
     from presentation_assets import validate_content

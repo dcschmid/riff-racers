@@ -76,6 +76,11 @@ may write it. Rules, owners and the wet, cold and hot paths: [grip-contract](gri
 A broken rule is reported as `track/hazard:rule`. Open gaps are listed in `KNOWN` in the test and must be removed once fixed.
 Hazards are checked in Lua geometry; they have no Bullet collision object. At run time a hit emits `hazard_hit` once per contact.
 
+## Spectator contract
+
+`tools/validation/crowd_contract.py` keeps every crowd block and stand, with the surface of its real model, out of the road up to the barrier line, the
+shortcut routes and the pit lane, and holds each track to the triangle budgets of [crowd-lod](crowd-lod.md). Run it alone to see all five tracks.
+
 ## `--quick` is not a release gate
 
 It skips what takes 30 s or more per module (`lua_modules.SLOW`: the track simulations and a few soak tests), the GLB pass and the two long Python
