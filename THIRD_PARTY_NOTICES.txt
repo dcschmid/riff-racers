@@ -25,6 +25,14 @@ Use: Source for the Iron Chorus stage modules
 Source: https://opengameart.org/content/lowpoly-concert-props
 License file: licenses/audio/CC0-1.0.txt
 
+tevy pit garage and pit wall
+Creator: tevy.dev (GitHub iruizsalinas)
+License: CC0-1.0
+Use: Source for the pit lane garage and team stand modules
+Source: https://tevy.dev/models/pit-garage
+Source: https://tevy.dev/models/pit-wall
+License file: licenses/audio/CC0-1.0.txt
+
 Racing car engine sound loops
 Creator: domasx2
 License: CC0-1.0

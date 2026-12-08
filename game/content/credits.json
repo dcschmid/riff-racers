@@ -119,6 +119,16 @@
       ]
     },
     {
+      "id": "tevy",
+      "name": "tevy pit garage and pit wall",
+      "type": "3D ASSET",
+      "usage": "Source for the pit lane garage and team stand modules",
+      "packs": [
+        "tevy-pit-garage",
+        "tevy-pit-wall"
+      ]
+    },
+    {
       "id": "engine",
       "name": "Racing car engine sound loops",
       "type": "SOUND EFFECTS",

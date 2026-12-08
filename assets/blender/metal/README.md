@@ -16,6 +16,26 @@ so either can replace it in place. No external geometry (the tevy grandstand is 
 The names keep both under `tools/validation/crowd_contract.py` (corridor and stand-triangle checks). A `crowd-` name would count as a moving block (limit 20 per track), so use one only if the layer is animated.
 Replacing all 19 Iron Chorus stands by both layers gives 245,442 stand triangles (today 256,846, including one detailed `grandstand-tall-a`); without the crowd layer 45,828.
 
+## Pit garage and team stand kit from tevy (2026-12-08, Sprint 6 A06)
+
+One garage and one pit-wall team stand per track palette, built in the live Blender session from tevy.dev's Pit Garage Block and Pit Wall Section (CC0, originals in
+`assets/source/tevy/`, licence evidence and its limits in `assets/licenses/tevy-pit-models.txt`). **Prepared, not placed on any track.** Visual only: no collider
+(lane walls come from the track data). One `Surface` material, COLOR_0, flat shaded, front = glTF +Z.
+
+| Module | W x H x D in m | Triangles | Changes against the source |
+| --- | --- | ---: | --- |
+| `{iron,razor,cath,tf,ff}-garage` | 10.0 x 8.4 x 8.2 | 1,532 | open door, empty middle shortened, scaled to the 10 m bay pitch, two light strips |
+| `{iron,razor,cath,tf,ff}-pit-stand` | 6.0 x 4.0 x 3.8 | 740 | size unchanged |
+
+Placement rules (measured with the modules standing in all five lanes):
+
+* **Garage:** position and yaw of the bay's current garage; its front then stays 4.6 to 5.2 m behind the lane edge. On Iron Chorus and Razorline Riot the number sign
+  has to move 0.6 m towards the lane, or the balcony hides it.
+* **Team stand:** replaces one 6 m piece of the road-side pit wall. **Its front always faces the lane; never take over the yaw of the piece it replaces** (on
+  Thunderforge those pieces have yaw 0, and a stand with that yaw reaches 2.55 m into the lane). Turned correctly only the canopy overhangs, 0.25 m at 3.7 m height.
+* In the engine the plain modern building reads weaker than the themed garages that are on Iron Chorus, Razorline Riot, Cathedral of Ash and Frostfire Run today;
+  Thunderforge is closest. Replacing them is the owner's call.
+
 ## Iron Chorus crowd pilots (2026-12-08, Sprint 6 A05)
 
 Built in the live Blender session from the parts of `grandstand-iron-crowd`; no external geometry (the Quaternius packs AS06 to AS08 are not used). **Prepared, not placed.**

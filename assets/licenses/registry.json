@@ -993,6 +993,26 @@
       "source": "assets/source/ipoly3d/lowpoly_concert_pack.zip",
       "sha256": "d62ff561818f52a1075debb5f71a7785200d9c7e8e0f6d2340f770f5113a57cd",
       "modifications": "Speakers (speaker.004/005/006), stage deck (stage.004) and barricade taken from the glTF export: textures, UVs and materials dropped, recoloured to the Iron Chorus vertex palette, zero-area faces removed, edges from 45 degrees sharp, assembled with original project geometry (trusses, lamps, cone rings, plinth, mast, backdrop) into iron-pa-stack, iron-pa-truss and iron-side-stage (masters in assets/blender/metal, GLB in assets/processed/metal). The pack's own trusses are not used. The pack's README with its license statement is kept unchanged as assets/licenses/ipoly3d-concert-props.txt."
+    },
+    {
+      "id": "tevy-pit-garage",
+      "creator": "tevy.dev (GitHub iruizsalinas)",
+      "url": "https://tevy.dev/models/pit-garage",
+      "license": "CC0-1.0",
+      "license_file": "assets/audio/licenses/CC0-1.0.txt",
+      "source": "assets/source/tevy/pit-garage-v1-lod0.glb",
+      "sha256": "3466da70d1fdcec6f0673059cf5d8e6a04d156ef5dec82992c8cc6ceb1164696",
+      "modifications": "Door panel removed (open bay), textures, UVs and materials dropped, empty middle of the building shortened and the model scaled by 0.8333 to a 10 x 8.2 m bay, flat shaded, recoloured per track as vertex colours, door drum and two light strips added. Result: iron-garage, razor-garage, cath-garage, tf-garage, ff-garage. Licence evidence: assets/licenses/tevy-pit-models.txt."
+    },
+    {
+      "id": "tevy-pit-wall",
+      "creator": "tevy.dev (GitHub iruizsalinas)",
+      "url": "https://tevy.dev/models/pit-wall",
+      "license": "CC0-1.0",
+      "license_file": "assets/audio/licenses/CC0-1.0.txt",
+      "source": "assets/source/tevy/pit-wall-v1-lod2.glb",
+      "sha256": "a47743dbb7517311a02161cf6d5bc01d43075f598e705056f918977b3829cd1c",
+      "modifications": "Textures, UVs and materials dropped, flat shaded, recoloured per track as vertex colours, size unchanged. Result: iron-pit-stand, razor-pit-stand, cath-pit-stand, tf-pit-stand, ff-pit-stand. Licence evidence: assets/licenses/tevy-pit-models.txt."
     }
   ],
   "local_assets": [

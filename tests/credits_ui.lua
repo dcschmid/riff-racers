@@ -56,7 +56,7 @@ for _,line in ipairs(multi) do check(utf8_ok(line) and #line%3==0,"multi-byte ch
 -- Six sections and hierarchical Back, without retaining loaded legal bodies.
 local data=require "game.content.credits"
 check(#data.sections==6,"six real sections")
-check(#data.third_party==12,"grouped external entries")      -- 12 since the iPoly3D concert props (Sprint 6 A03); 11 since the kerb recording (Sprint 4, S4-16 follow-up)
+check(#data.third_party==13,"grouped external entries")      -- 13 since the tevy pit models (Sprint 6 A06); 12 since the iPoly3D concert props (Sprint 6 A03); 11 since the kerb recording (Sprint 4, S4-16 follow-up)
 local c={section=1,mode="sections"}
 model.section(c,#data.sections,-1);check(c.section==1,"first section clamps")
 model.section(c,#data.sections,99);check(c.section==6,"last section clamps")
