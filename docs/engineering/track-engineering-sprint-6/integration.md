@@ -21,7 +21,8 @@ How a work package reaches the branch and how it is taken back. Facts as of `867
 | Circuit chunk GLB, `circuit-report.json`, `build-manifest.json` | `./tools/assets build --track <id>` | yes |
 | Kit module GLB | live Blender through the MCP | yes, with a licence registry entry |
 | `build/` (game build, evidence), `captures/`, `bugreports/` | tools | no |
-| Package reports and their pictures | agent | **no**, in the sprint package folder outside the repository |
+| Package reports | agent | yes, a copy under [reports/](reports/README.md) |
+| Pictures, logs and data of the reports | agent | yes up to G11, under `reports/G??_evidence/`; later packages: only when the owner asks |
 
 After switching branches run `./tools/defold build`: `build/` does not follow the branch. Evidence does not belong in `/tmp`.
 
@@ -83,5 +84,4 @@ Owner: who has to decide or do it. None of them blocks starting another package.
 | `track-briefs/World-01/*.md` not found; performance and draw call limits; target hardware | project owner | G00 and G02 reports |
 | Frame times on the player's hardware, controller feel, the real monitor not tested | F02, F03; project owner | G09 and G10 reports |
 | Version number for this branch | F04, project owner | G00 report, R-08 |
-| Reports are not versioned and exist once | project owner | table above |
 | The two regeneration traps above | next package that regenerates those tracks | this file |

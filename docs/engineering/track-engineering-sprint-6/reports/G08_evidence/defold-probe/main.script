@@ -1,0 +1,13 @@
+function init(self)
+    for _,name in ipairs({'blender','forma'}) do
+        local ok,box=pcall(model.get_aabb,name..'#model')
+        if ok then print(string.format('G08 AABB %s min %.3f %.3f %.3f max %.3f %.3f %.3f',name,box.min.x,box.min.y,box.min.z,box.max.x,box.max.y,box.max.z))
+        else print('G08 AABB '..name..' unavailable: '..tostring(box)) end
+    end
+    local eye,target=vmath.vector3(3.6,3.2,6.2),vmath.vector3(0,1.0,0)
+    local d=vmath.normalize(target-eye)
+    go.set_position(eye,'camera')
+    go.set_rotation(vmath.quat_rotation_y(math.atan2(-d.x,-d.z))*vmath.quat_rotation_x(math.asin(d.y)),'camera')
+    msg.post('camera#camera','acquire_camera_focus')
+    print('G08 PROBE READY')
+end

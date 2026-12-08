@@ -1,0 +1,1152 @@
+known geometry finding: iron_chorus main at (135.3, -22.9): a wall collider 0.25 m from the line (kart radius 0.85 m)
+known geometry finding: cathedral_of_ash pit at (-15.3, 56.5): ground steps +0.32 m (kart follows +0.28 / -0.65 m)
+known geometry finding: cathedral_of_ash pit at (-19.7, 45.6): a wall collider 0.76 m from the line (kart radius 0.85 m)
+TRACK CHECK: 16 s (8 at a time)
+GLB CHECK: 1381 assets, 1381 from the cache, 0 inspected, 8 at a time, 0 s
+GAMEPLAY PASS: 34 assertions; five AI drivers finish in 259.60s
+POLISH PASS: 31 Groove, Remix and shortcut assertions
+WORLD LIFE PASS: eight motion modes, music gating and valid content
+RACERS PASS: five unique starter entries, 144 free driver/kart combinations, unchanged baseline, bounded profiles
+ROSTER PASS: 1822 assertions: twelve official drivers, stable ids and slots, placeholders, unique fields, AI control and save fallbacks
+FEATURES PASS: 38 respawn, gimmick, landing, Groove and AI-route assertions
+LAP BUDGET PASS: 12 checks; novice 86.4 normal 78.7 expert 68.3; safe AI 86.4 aggressive AI 72.1; Amp Cut -2.15 Backstage Cut -2.68
+SAVE PROTECTED: primary save unreadable; using recovery copy if available; original retained, writes disabled
+SAVE PROTECTED: unsupported save schema; original retained, writes disabled
+FOUNDATION PASS: 115 scoring, farming, grids, results, migration and persistence assertions
+CHAMPIONSHIP PASS: 159 scoring, classifications, progression, career, migration and content assertions
+CHAMPIONSHIP COMMIT PASS: finalized transaction, save failure, reload, stale instance, Quick Race and all countback places
+COMPETITIVE AI PASS: 160 format, deterministic grid, traffic, pass, defense and record assertions
+FINAL POLISH PASS: 286 format, profile and occupied-space assertions
+RACE POLISH PASS: 241 pairing, launch, shortcut, scenery, severity, final-lap and pack-pace assertions
+RACE INTRO PASS 9531 assertions
+RACE INTRO SHELL PASS: missing-anchor skip/retry fallback and repeated start
+AI RANDOM PASS: 24107 SplitMix64 stream, independence, identity-keying and reproducibility assertions
+AI CALIBRATION PASS: 391 drift opportunity, execution, temperament, launch-fault and no-special-casing assertions
+RIVALRY PASS: 162 blame, incident consolidation, grudge memory, decay, symmetry and difficulty assertions
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT state=PIT_SPEED_LIMITED s=30.0 bay=0
+RIFF_PIT state=PIT_APPROACH s=31.0 bay=1
+RIFF_PIT state=PIT_STOPPED s=99.0 bay=1
+RIFF_PIT state=PIT_SERVICING s=100.0 bay=1
+RIFF_PIT service=tyres compound=dry from=dry lap=1 damage=0.00
+RIFF_PIT state=PIT_RELEASE s=100.0 bay=1
+RIFF_PIT state=PIT_EXIT s=100.0 bay=1
+RIFF_PIT state=PIT_MERGE s=218.0 bay=1
+RIFF_PIT state=RACING released lap=1
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT state=PIT_SPEED_LIMITED s=30.0 bay=0
+RIFF_PIT state=PIT_APPROACH s=31.0 bay=1
+RIFF_PIT state=PIT_STOPPED s=100.0 bay=1
+RIFF_PIT state=PIT_SERVICING s=100.0 bay=1
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT state=PIT_SPEED_LIMITED s=30.0 bay=0
+RIFF_PIT state=PIT_APPROACH s=31.0 bay=1
+RIFF_PIT state=PIT_STOPPED s=99.0 bay=1
+RIFF_PIT state=PIT_SERVICING s=100.0 bay=1
+RIFF_PIT service=tyres compound=wet from=dry lap=1 damage=0.00
+RIFF_PIT state=PIT_RELEASE s=100.0 bay=1
+RIFF_PIT state=PIT_EXIT s=100.0 bay=1
+RIFF_PIT state=PIT_MERGE s=218.0 bay=1
+RIFF_PIT state=RACING released lap=1
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=PIT_REQUESTED driver=2
+RIFF_PIT state=PIT_REQUESTED driver=3
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT state=PIT_SPEED_LIMITED s=30.0 bay=0
+RIFF_PIT state=PIT_APPROACH s=31.0 bay=1
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT state=PIT_SPEED_LIMITED s=30.0 bay=0
+RIFF_PIT state=PIT_APPROACH s=31.0 bay=2
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT state=PIT_SPEED_LIMITED s=30.0 bay=0
+RIFF_PIT state=PIT_WAITING s=31.0 bay=0
+RIFF_PIT state=PIT_STOPPED s=99.0 bay=1
+RIFF_PIT state=PIT_SERVICING s=100.0 bay=1
+RIFF_PIT state=PIT_STOPPED s=109.0 bay=2
+RIFF_PIT state=PIT_SERVICING s=110.0 bay=2
+RIFF_PIT state=PIT_RELEASE s=96.0 bay=0
+RIFF_PIT state=PIT_EXIT s=96.0 bay=0
+RIFF_PIT state=PIT_MERGE s=218.0 bay=0
+RIFF_PIT state=RACING released lap=1
+RIFF_PIT service=tyres compound=dry from=dry lap=1 damage=0.00
+RIFF_PIT state=PIT_RELEASE s=101.0 bay=1
+RIFF_PIT state=PIT_EXIT s=192.0 bay=1
+RIFF_PIT state=PIT_MERGE s=218.0 bay=1
+RIFF_PIT state=RACING released lap=1
+RIFF_PIT service=tyres compound=dry from=dry lap=1 damage=0.00
+RIFF_PIT state=PIT_RELEASE s=111.0 bay=2
+RIFF_PIT state=PIT_EXIT s=202.0 bay=2
+RIFF_PIT state=PIT_MERGE s=218.0 bay=2
+RIFF_PIT state=RACING released lap=1
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=PIT_RELEASE s=100.0 bay=1
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=PIT_RELEASE s=100.0 bay=1
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=PIT_REQUESTED driver=2
+RIFF_PIT state=PIT_REQUESTED driver=3
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT state=PIT_SPEED_LIMITED s=30.0 bay=0
+RIFF_PIT state=PIT_APPROACH s=31.0 bay=1
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT state=PIT_SPEED_LIMITED s=30.0 bay=0
+RIFF_PIT state=PIT_APPROACH s=31.0 bay=2
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT state=PIT_SPEED_LIMITED s=30.0 bay=0
+RIFF_PIT state=PIT_WAITING s=31.0 bay=0
+RIFF_PIT state=PIT_STOPPED s=99.0 bay=1
+RIFF_PIT state=PIT_SERVICING s=100.0 bay=1
+RIFF_PIT state=PIT_STOPPED s=109.0 bay=2
+RIFF_PIT state=PIT_SERVICING s=110.0 bay=2
+RIFF_PIT service=tyres compound=dry from=dry lap=1 damage=0.00
+RIFF_PIT service=tyres compound=dry from=dry lap=1 damage=0.00
+RIFF_PIT state=PIT_RELEASE s=100.0 bay=1
+RIFF_PIT state=PIT_APPROACH s=96.0 bay=1
+RIFF_PIT state=PIT_RELEASE s=110.0 bay=2
+RIFF_PIT state=PIT_EXIT s=100.0 bay=1
+RIFF_PIT state=PIT_EXIT s=110.0 bay=2
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT state=PIT_SPEED_LIMITED s=30.0 bay=0
+RIFF_PIT state=PIT_APPROACH s=31.0 bay=1
+RIFF_PIT state=PIT_RELEASE s=96.0 bay=1
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=RACING driver=1 cancelled
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT state=PIT_SPEED_LIMITED s=30.0 bay=0
+RIFF_PIT state=PIT_APPROACH s=31.0 bay=1
+RIFF_PIT next_set=wet driver=1
+RIFF_PIT state=PIT_STOPPED s=99.0 bay=1
+RIFF_PIT state=PIT_SERVICING s=100.0 bay=1
+RIFF_PIT service=tyres compound=wet from=dry lap=1 damage=0.00
+RIFF_PIT state=PIT_RELEASE s=100.0 bay=1
+RIFF_PIT state=PIT_EXIT s=100.0 bay=1
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT state=PIT_SPEED_LIMITED s=30.0 bay=0
+RIFF_PIT state=PIT_APPROACH s=31.0 bay=1
+PITSTOP PASS: 176 assertions
+cathedral_of_ash 6 bays, closest route point to a pit wall 2.50 m (bay 2)
+frostfire_run 12 bays, closest route point to a pit wall 2.51 m (bay 1)
+iron_chorus 10 bays, closest route point to a pit wall 2.51 m (bay 2)
+machine_reign 12 bays, closest route point to a pit wall 2.51 m (bay 1)
+razorline_riot 6 bays, closest route point to a pit wall 2.50 m (bay 2)
+PIT BAY ROUTE PASS: 7763 checks, five tracks
+SURFACE LINES PASS: 61 assertions
+FORECAST PASS: 21 assertions
+TYRE DAMAGE PASS: 53 assertions
+TYRE CHOICE PASS: 2836 assertions
+STRATEGY PASS: 33 assertions
+TACTICS HIGHLIGHTS PASS: 31 assertions
+REVENGE PASS: 541 style, priority, hazard-limit and hazard-wait assertions
+HUMAN BENCHMARK PASS: 19 recorder, single-line and dev-flag assertions
+AUTOMATION BRIDGE PASS: 152 registration, read-only, JSON, size, event-once, no-effect and no-eval assertions
+RR_DEVTOOLS {"event":"ready","recorder":false,"debugger":false,"profile":"bug","perf":false}
+RR_REC {"event":"rejected","state":"IDLE","serial":0,"reason":"Recorder unavailable (release engine or excluded by the app manifest)"}
+DEVTOOLS PASS 54 assertions
+AUDIO CONTRACT PASS lifecycle, voice limits, pause, contacts, engine smoothing, two human engines and shared soundtrack hooks
+ELEVATION PASS: 19 spawn, surface, slope-following, fall-recovery and route-ramp assertions
+HAZARDS PASS: 1450 phase, footprint, collision and AI-dodge assertions
+HAZARD CONTRACT PASS: 227 checks, 0 known gaps, lit/dark lamp at least 4.4x
+ZONES PASS: 24 frost, pad, belt, wall-penalty, drop, overlay and AI-trait assertions
+LONGITUDINAL FEEL PASS: 189 pedal, cap-approach, tyre-brake, above-cap and unchanged-start assertions
+STEERING FEEL PASS: 186 assertions
+GRIP SURFACES PASS: 22761 assertions (3561 wet-race samples, 300 of them the human racer)
+GRIP CONTRACT PASS: 1410 checks on five tracks
+DRIFT FEEL PASS: 511 assertions (field: 54 drifts, 56 tier events, 28 boosts)
+IMPACT FEEL PASS: 148 assertions
+FEEDBACK SYNC PASS: 616 assertions (listeners on land: 7, drift_start: 1, drift_boost: 4, wall_contact: 4, significant_collision: 7)
+TYRE MODEL PASS: 1473 assertions
+WET LINE PASS: 354 assertions
+RIFF_PIT state=PIT_REQUESTED driver=4
+RIFF_PIT state=RACING driver=4 cancelled
+RACE LENGTH PASS: 330 assertions (5 profiles x 5 tracks, pit rules, strategy at constructed states)
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT state=PIT_SPEED_LIMITED s=30.0 bay=0
+RIFF_PIT state=PIT_APPROACH s=30.2 bay=1
+RIFF_PIT state=PIT_STOPPED s=99.6 bay=1
+RIFF_PIT state=PIT_SERVICING s=99.6 bay=1
+RIFF_PIT service=tyres compound=dry from=dry lap=1 damage=0.00
+RIFF_PIT state=PIT_RELEASE s=99.6 bay=1
+RIFF_PIT state=PIT_EXIT s=116.6 bay=1
+RIFF_PIT state=PIT_MERGE s=218.1 bay=1
+RIFF_PIT state=RACING released lap=1
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=PIT_REQUESTED driver=2
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT state=PIT_SPEED_LIMITED s=30.0 bay=0
+RIFF_PIT state=PIT_APPROACH s=30.2 bay=1
+RIFF_PIT state=PIT_SPEED_LIMITED s=30.0 bay=0
+RIFF_PIT state=PIT_APPROACH s=30.2 bay=2
+RIFF_PIT state=PIT_STOPPED s=99.6 bay=1
+RIFF_PIT state=PIT_SERVICING s=99.6 bay=1
+RIFF_PIT state=PIT_STOPPED s=109.6 bay=2
+RIFF_PIT state=PIT_SERVICING s=109.6 bay=2
+RIFF_PIT service=tyres compound=dry from=dry lap=1 damage=0.00
+RIFF_PIT state=PIT_RELEASE s=99.6 bay=1
+RIFF_PIT service=tyres compound=dry from=dry lap=1 damage=0.00
+RIFF_PIT state=PIT_EXIT s=116.6 bay=1
+RIFF_PIT state=PIT_RELEASE s=109.6 bay=2
+RIFF_PIT state=PIT_EXIT s=126.6 bay=2
+RIFF_PIT state=PIT_MERGE s=218.1 bay=1
+RIFF_PIT state=RACING released lap=1
+RIFF_PIT state=PIT_MERGE s=218.1 bay=2
+RIFF_PIT state=RACING released lap=1
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=PIT_REQUESTED driver=2
+RIFF_PIT state=PIT_REQUESTED driver=3
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT state=PIT_SPEED_LIMITED s=30.0 bay=0
+RIFF_PIT state=PIT_APPROACH s=30.2 bay=1
+RIFF_PIT state=PIT_SPEED_LIMITED s=30.0 bay=0
+RIFF_PIT state=PIT_APPROACH s=30.2 bay=2
+RIFF_PIT state=PIT_SPEED_LIMITED s=30.0 bay=0
+RIFF_PIT state=PIT_WAITING s=30.2 bay=0
+RIFF_PIT state=PIT_STOPPED s=99.6 bay=1
+RIFF_PIT state=PIT_SERVICING s=99.6 bay=1
+RIFF_PIT state=PIT_STOPPED s=109.6 bay=2
+RIFF_PIT state=PIT_SERVICING s=109.6 bay=2
+RIFF_PIT service=tyres compound=dry from=dry lap=1 damage=0.00
+RIFF_PIT state=PIT_RELEASE s=99.6 bay=1
+RIFF_PIT state=PIT_APPROACH s=93.0 bay=1
+RIFF_PIT service=tyres compound=dry from=dry lap=1 damage=0.00
+RIFF_PIT state=PIT_STOPPED s=99.6 bay=1
+RIFF_PIT state=PIT_SERVICING s=99.6 bay=1
+RIFF_PIT state=PIT_EXIT s=116.6 bay=1
+RIFF_PIT state=PIT_RELEASE s=109.6 bay=2
+RIFF_PIT service=tyres compound=dry from=dry lap=1 damage=0.00
+RIFF_PIT state=PIT_EXIT s=126.6 bay=2
+RIFF_PIT state=PIT_RELEASE s=99.6 bay=1
+RIFF_PIT state=PIT_EXIT s=116.6 bay=1
+RIFF_PIT state=PIT_MERGE s=218.1 bay=1
+RIFF_PIT state=RACING released lap=1
+RIFF_PIT state=PIT_MERGE s=218.1 bay=2
+RIFF_PIT state=RACING released lap=1
+RIFF_PIT state=PIT_MERGE s=218.1 bay=1
+RIFF_PIT state=RACING released lap=1
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT state=PIT_SPEED_LIMITED s=30.0 bay=0
+RIFF_PIT state=PIT_APPROACH s=30.2 bay=1
+RIFF_PIT state=PIT_STOPPED s=99.6 bay=1
+RIFF_PIT state=PIT_SERVICING s=99.6 bay=1
+RIFF_PIT service=tyres compound=dry from=dry lap=1 damage=0.00
+RIFF_PIT state=PIT_RELEASE s=99.6 bay=1
+RIFF_PIT state=PIT_EXIT s=116.6 bay=1
+RIFF_PIT state=PIT_MERGE s=218.1 bay=1
+RIFF_PIT state=RACING released lap=1
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT state=PIT_SPEED_LIMITED s=30.0 bay=0
+RIFF_PIT state=PIT_APPROACH s=30.2 bay=1
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT state=PIT_SPEED_LIMITED s=30.0 bay=0
+RIFF_PIT state=PIT_APPROACH s=30.2 bay=1
+RIFF_PIT state=PIT_STOPPED s=99.6 bay=1
+RIFF_PIT state=PIT_SERVICING s=99.6 bay=1
+RIFF_PIT service=tyres compound=dry from=dry lap=1 damage=0.00
+RIFF_PIT state=PIT_RELEASE s=99.6 bay=1
+RIFF_PIT state=PIT_EXIT s=116.6 bay=1
+RIFF_PIT state=PIT_MERGE s=218.1 bay=1
+RIFF_PIT state=RACING released lap=1
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT state=PIT_SPEED_LIMITED s=30.0 bay=0
+RIFF_PIT state=PIT_APPROACH s=30.2 bay=1
+RIFF_PIT state=PIT_STOPPED s=99.6 bay=1
+RIFF_PIT state=PIT_SERVICING s=99.6 bay=1
+RIFF_PIT service=tyres compound=dry from=dry lap=1 damage=0.00
+RIFF_PIT state=PIT_RELEASE s=99.6 bay=1
+RIFF_PIT state=PIT_EXIT s=99.6 bay=1
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT state=PIT_SPEED_LIMITED s=30.0 bay=0
+RIFF_PIT state=PIT_APPROACH s=30.2 bay=1
+RIFF_PIT state=PIT_STOPPED s=99.6 bay=1
+RIFF_PIT state=PIT_SERVICING s=99.6 bay=1
+RIFF_PIT service=tyres compound=dry from=dry lap=1 damage=0.00
+RIFF_PIT state=PIT_RELEASE s=99.6 bay=1
+RIFF_PIT state=PIT_EXIT s=116.6 bay=1
+RIFF_PIT state=PIT_MERGE s=218.1 bay=1
+RIFF_PIT state=RACING released lap=1
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT state=PIT_SPEED_LIMITED s=30.0 bay=0
+RIFF_PIT state=PIT_APPROACH s=30.2 bay=1
+RIFF_PIT state=PIT_STOPPED s=99.6 bay=1
+RIFF_PIT state=PIT_SERVICING s=99.6 bay=1
+RIFF_PIT service=tyres compound=dry from=dry lap=1 damage=0.00
+RIFF_PIT state=PIT_RELEASE s=99.6 bay=1
+RIFF_PIT state=PIT_EXIT s=116.6 bay=1
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT state=PIT_SPEED_LIMITED s=30.0 bay=0
+RIFF_PIT state=PIT_APPROACH s=30.2 bay=1
+RIFF_PIT state=PIT_STOPPED s=99.6 bay=1
+RIFF_PIT state=PIT_SERVICING s=99.6 bay=1
+RIFF_PIT service=tyres compound=dry from=dry lap=1 damage=0.00
+RIFF_PIT state=PIT_RELEASE s=99.6 bay=1
+RIFF_PIT state=PIT_EXIT s=116.6 bay=1
+RIFF_PIT state=PIT_MERGE s=218.1 bay=1
+RIFF_PIT state=RACING released lap=1
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=RACING driver=1 cancelled
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=RACING driver=1 cancelled
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=RACING driver=1 cancelled
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=RACING driver=1 cancelled
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=RACING driver=1 cancelled
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=RACING driver=1 cancelled
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=RACING driver=1 cancelled
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=RACING driver=1 cancelled
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=RACING driver=1 cancelled
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=RACING driver=1 cancelled
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=RACING driver=1 cancelled
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=RACING driver=1 cancelled
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=RACING driver=1 cancelled
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=RACING driver=1 cancelled
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=RACING driver=1 cancelled
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=RACING driver=1 cancelled
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=RACING driver=1 cancelled
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=RACING driver=1 cancelled
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=RACING driver=1 cancelled
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=RACING driver=1 cancelled
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=RACING driver=1 cancelled
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=RACING driver=1 cancelled
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=RACING driver=1 cancelled
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=RACING driver=1 cancelled
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=RACING driver=1 cancelled
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=RACING driver=1 cancelled
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=RACING driver=1 cancelled
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=RACING driver=1 cancelled
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=RACING driver=1 cancelled
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=RACING driver=1 cancelled
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=RACING driver=1 cancelled
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=RACING driver=1 cancelled
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=RACING driver=1 cancelled
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=RACING driver=1 cancelled
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=RACING driver=1 cancelled
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=RACING driver=1 cancelled
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=RACING driver=1 cancelled
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=RACING driver=1 cancelled
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=RACING driver=1 cancelled
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=RACING driver=1 cancelled
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=RACING driver=1 cancelled
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=RACING driver=1 cancelled
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=RACING driver=1 cancelled
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=RACING driver=1 cancelled
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=RACING driver=1 cancelled
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=RACING driver=1 cancelled
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=RACING driver=1 cancelled
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=RACING driver=1 cancelled
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=RACING driver=1 cancelled
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=RACING driver=1 cancelled
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=RACING driver=1 cancelled
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=RACING driver=1 cancelled
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=RACING driver=1 cancelled
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=RACING driver=1 cancelled
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=RACING driver=1 cancelled
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=RACING driver=1 cancelled
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=RACING driver=1 cancelled
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=RACING driver=1 cancelled
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=RACING driver=1 cancelled
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=RACING driver=1 cancelled
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=RACING driver=1 cancelled
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=RACING driver=1 cancelled
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=RACING driver=1 cancelled
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=RACING driver=1 cancelled
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=RACING driver=1 cancelled
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=RACING driver=1 cancelled
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=RACING driver=1 cancelled
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=RACING driver=1 cancelled
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=RACING driver=1 cancelled
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=RACING driver=1 cancelled
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=RACING driver=1 cancelled
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=RACING driver=1 cancelled
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=RACING driver=1 cancelled
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=RACING driver=1 cancelled
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=RACING driver=1 cancelled
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=RACING driver=1 cancelled
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=RACING driver=1 cancelled
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=RACING driver=1 cancelled
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=RACING driver=1 cancelled
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=RACING driver=1 cancelled
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=RACING driver=1 cancelled
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=RACING driver=1 cancelled
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=RACING driver=1 cancelled
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=RACING driver=1 cancelled
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=RACING driver=1 cancelled
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=RACING driver=1 cancelled
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=RACING driver=1 cancelled
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=RACING driver=1 cancelled
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=RACING driver=1 cancelled
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=RACING driver=1 cancelled
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=RACING driver=1 cancelled
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=RACING driver=1 cancelled
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=RACING driver=1 cancelled
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=RACING driver=1 cancelled
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=RACING driver=1 cancelled
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=RACING driver=1 cancelled
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=RACING driver=1 cancelled
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=RACING driver=1 cancelled
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=RACING driver=1 cancelled
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=RACING driver=1 cancelled
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=RACING driver=1 cancelled
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT state=PIT_SPEED_LIMITED s=30.0 bay=0
+RIFF_PIT state=PIT_APPROACH s=30.2 bay=1
+RIFF_PIT state=PIT_STOPPED s=99.6 bay=1
+RIFF_PIT state=PIT_SERVICING s=99.6 bay=1
+RIFF_PIT service=tyres compound=dry from=dry lap=1 damage=0.00
+RIFF_PIT state=PIT_RELEASE s=99.6 bay=1
+RIFF_PIT state=PIT_EXIT s=116.6 bay=1
+RIFF_PIT state=PIT_MERGE s=218.1 bay=1
+RIFF_PIT state=RACING released lap=1
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT state=PIT_SPEED_LIMITED s=30.0 bay=0
+RIFF_PIT state=PIT_APPROACH s=30.2 bay=1
+RIFF_PIT state=PIT_STOPPED s=99.6 bay=1
+RIFF_PIT state=PIT_SERVICING s=99.6 bay=1
+RIFF_PIT service=tyres compound=dry from=dry lap=1 damage=0.00
+RIFF_PIT state=PIT_RELEASE s=99.6 bay=1
+RIFF_PIT state=PIT_EXIT s=116.6 bay=1
+RIFF_PIT state=PIT_MERGE s=218.1 bay=1
+RIFF_PIT state=RACING released lap=1
+PIT LANE PASS: 69 assertions
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT state=PIT_SPEED_LIMITED s=30.0 bay=0
+RIFF_PIT state=PIT_APPROACH s=30.2 bay=1
+RIFF_PIT state=PIT_STOPPED s=99.6 bay=1
+RIFF_PIT state=PIT_SERVICING s=99.6 bay=1
+RIFF_PIT service=tyres compound=dry from=dry lap=1 damage=0.30
+RIFF_PIT state=PIT_RELEASE s=99.6 bay=1
+RIFF_PIT state=PIT_EXIT s=116.6 bay=1
+RIFF_PIT state=PIT_MERGE s=218.1 bay=1
+RIFF_PIT state=RACING released lap=1
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT state=PIT_SPEED_LIMITED s=30.0 bay=0
+RIFF_PIT state=PIT_APPROACH s=30.2 bay=1
+RIFF_PIT state=PIT_STOPPED s=99.6 bay=1
+RIFF_PIT state=PIT_SERVICING s=99.6 bay=1
+RIFF_PIT service=tyres compound=dry from=dry lap=1 damage=0.00
+RIFF_PIT state=PIT_RELEASE s=99.6 bay=1
+RIFF_PIT state=PIT_EXIT s=116.6 bay=1
+RIFF_PIT state=PIT_RELEASE s=111.1 bay=2
+RIFF_PIT state=PIT_EXIT s=111.3 bay=2
+RIFF_PIT state=PIT_MERGE s=218.1 bay=1
+RIFF_PIT state=RACING released lap=1
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT state=PIT_SPEED_LIMITED s=30.0 bay=0
+RIFF_PIT state=PIT_APPROACH s=30.2 bay=1
+RIFF_PIT state=PIT_STOPPED s=99.6 bay=1
+RIFF_PIT state=PIT_SERVICING s=99.6 bay=1
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT state=PIT_SPEED_LIMITED s=30.0 bay=0
+RIFF_PIT state=PIT_APPROACH s=30.2 bay=1
+RIFF_PIT state=PIT_STOPPED s=99.6 bay=1
+RIFF_PIT state=PIT_SERVICING s=99.6 bay=1
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT state=PIT_SPEED_LIMITED s=30.0 bay=0
+RIFF_PIT state=PIT_APPROACH s=30.2 bay=1
+RIFF_PIT state=PIT_STOPPED s=99.6 bay=1
+RIFF_PIT state=PIT_SERVICING s=99.6 bay=1
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT state=PIT_SPEED_LIMITED s=30.0 bay=0
+RIFF_PIT state=PIT_APPROACH s=30.2 bay=1
+RIFF_PIT state=PIT_STOPPED s=99.6 bay=1
+RIFF_PIT state=PIT_SERVICING s=99.6 bay=1
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT state=PIT_SPEED_LIMITED s=30.0 bay=0
+RIFF_PIT state=PIT_APPROACH s=30.2 bay=1
+RIFF_PIT state=PIT_STOPPED s=99.6 bay=1
+RIFF_PIT state=PIT_SERVICING s=99.6 bay=1
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT state=PIT_SPEED_LIMITED s=30.0 bay=0
+RIFF_PIT state=PIT_APPROACH s=30.2 bay=1
+RIFF_PIT state=PIT_STOPPED s=99.6 bay=1
+RIFF_PIT state=PIT_SERVICING s=99.6 bay=1
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT state=PIT_SPEED_LIMITED s=30.0 bay=0
+RIFF_PIT state=PIT_APPROACH s=30.2 bay=1
+RIFF_PIT state=PIT_STOPPED s=99.6 bay=1
+RIFF_PIT state=PIT_SERVICING s=99.6 bay=1
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT state=PIT_SPEED_LIMITED s=30.0 bay=0
+RIFF_PIT state=PIT_APPROACH s=30.2 bay=1
+RIFF_PIT state=PIT_STOPPED s=99.6 bay=1
+RIFF_PIT state=PIT_SERVICING s=99.6 bay=1
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT state=PIT_SPEED_LIMITED s=30.0 bay=0
+RIFF_PIT state=PIT_APPROACH s=30.2 bay=1
+RIFF_PIT state=PIT_STOPPED s=99.6 bay=1
+RIFF_PIT state=PIT_SERVICING s=99.6 bay=1
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT state=PIT_SPEED_LIMITED s=30.0 bay=0
+RIFF_PIT state=PIT_APPROACH s=30.2 bay=1
+RIFF_PIT state=PIT_STOPPED s=99.6 bay=1
+RIFF_PIT state=PIT_SERVICING s=99.6 bay=1
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT state=PIT_SPEED_LIMITED s=30.0 bay=0
+RIFF_PIT state=PIT_APPROACH s=30.2 bay=1
+RIFF_PIT state=PIT_STOPPED s=99.6 bay=1
+RIFF_PIT state=PIT_SERVICING s=99.6 bay=1
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT state=PIT_SPEED_LIMITED s=30.0 bay=0
+RIFF_PIT state=PIT_APPROACH s=30.2 bay=1
+RIFF_PIT state=PIT_STOPPED s=99.6 bay=1
+RIFF_PIT state=PIT_SERVICING s=99.6 bay=1
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT state=PIT_SPEED_LIMITED s=30.0 bay=0
+RIFF_PIT state=PIT_APPROACH s=30.2 bay=1
+RIFF_PIT state=PIT_STOPPED s=99.6 bay=1
+RIFF_PIT state=PIT_SERVICING s=99.6 bay=1
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT state=PIT_SPEED_LIMITED s=30.0 bay=0
+RIFF_PIT state=PIT_APPROACH s=30.2 bay=1
+RIFF_PIT state=PIT_STOPPED s=99.6 bay=1
+RIFF_PIT state=PIT_SERVICING s=99.6 bay=1
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT state=PIT_SPEED_LIMITED s=30.0 bay=0
+RIFF_PIT state=PIT_APPROACH s=30.2 bay=1
+RIFF_PIT state=PIT_STOPPED s=99.6 bay=1
+RIFF_PIT state=PIT_SERVICING s=99.6 bay=1
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT state=PIT_SPEED_LIMITED s=30.0 bay=0
+RIFF_PIT state=PIT_APPROACH s=30.2 bay=1
+RIFF_PIT state=PIT_STOPPED s=99.6 bay=1
+RIFF_PIT state=PIT_SERVICING s=99.6 bay=1
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT state=PIT_SPEED_LIMITED s=30.0 bay=0
+RIFF_PIT state=PIT_APPROACH s=30.2 bay=1
+RIFF_PIT state=PIT_STOPPED s=99.6 bay=1
+RIFF_PIT state=PIT_SERVICING s=99.6 bay=1
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT state=PIT_SPEED_LIMITED s=30.0 bay=0
+RIFF_PIT state=PIT_APPROACH s=30.2 bay=1
+RIFF_PIT state=PIT_STOPPED s=99.6 bay=1
+RIFF_PIT state=PIT_SERVICING s=99.6 bay=1
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT state=PIT_SPEED_LIMITED s=30.0 bay=0
+RIFF_PIT state=PIT_APPROACH s=30.2 bay=1
+RIFF_PIT state=PIT_STOPPED s=99.6 bay=1
+RIFF_PIT state=PIT_SERVICING s=99.6 bay=1
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT state=PIT_SPEED_LIMITED s=30.0 bay=0
+RIFF_PIT state=PIT_APPROACH s=30.2 bay=1
+RIFF_PIT state=PIT_STOPPED s=99.6 bay=1
+RIFF_PIT state=PIT_SERVICING s=99.6 bay=1
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT state=PIT_SPEED_LIMITED s=30.0 bay=0
+RIFF_PIT state=PIT_APPROACH s=30.2 bay=1
+RIFF_PIT state=PIT_STOPPED s=99.6 bay=1
+RIFF_PIT state=PIT_SERVICING s=99.6 bay=1
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT state=PIT_SPEED_LIMITED s=30.0 bay=0
+RIFF_PIT state=PIT_APPROACH s=30.2 bay=1
+RIFF_PIT state=PIT_STOPPED s=99.6 bay=1
+RIFF_PIT state=PIT_SERVICING s=99.6 bay=1
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT state=PIT_SPEED_LIMITED s=30.0 bay=0
+RIFF_PIT state=PIT_APPROACH s=30.2 bay=1
+RIFF_PIT state=PIT_STOPPED s=99.6 bay=1
+RIFF_PIT state=PIT_SERVICING s=99.6 bay=1
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT state=PIT_SPEED_LIMITED s=30.0 bay=0
+RIFF_PIT state=PIT_APPROACH s=30.2 bay=1
+RIFF_PIT state=PIT_STOPPED s=99.6 bay=1
+RIFF_PIT state=PIT_SERVICING s=99.6 bay=1
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT state=PIT_SPEED_LIMITED s=30.0 bay=0
+RIFF_PIT state=PIT_APPROACH s=30.2 bay=1
+RIFF_PIT state=PIT_STOPPED s=99.6 bay=1
+RIFF_PIT state=PIT_SERVICING s=99.6 bay=1
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT state=PIT_SPEED_LIMITED s=30.0 bay=0
+RIFF_PIT state=PIT_APPROACH s=30.2 bay=1
+RIFF_PIT state=PIT_STOPPED s=99.6 bay=1
+RIFF_PIT state=PIT_SERVICING s=99.6 bay=1
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT state=PIT_SPEED_LIMITED s=30.0 bay=0
+RIFF_PIT state=PIT_APPROACH s=30.2 bay=1
+RIFF_PIT state=PIT_STOPPED s=99.6 bay=1
+RIFF_PIT state=PIT_SERVICING s=99.6 bay=1
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT state=PIT_SPEED_LIMITED s=30.0 bay=0
+RIFF_PIT state=PIT_APPROACH s=30.2 bay=1
+RIFF_PIT state=PIT_STOPPED s=99.6 bay=1
+RIFF_PIT state=PIT_SERVICING s=99.6 bay=1
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT state=PIT_SPEED_LIMITED s=30.0 bay=0
+RIFF_PIT state=PIT_APPROACH s=30.2 bay=1
+RIFF_PIT state=PIT_STOPPED s=99.6 bay=1
+RIFF_PIT state=PIT_SERVICING s=99.6 bay=1
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT state=PIT_SPEED_LIMITED s=30.0 bay=0
+RIFF_PIT state=PIT_APPROACH s=30.2 bay=1
+RIFF_PIT state=PIT_STOPPED s=99.6 bay=1
+RIFF_PIT state=PIT_SERVICING s=99.6 bay=1
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT state=PIT_SPEED_LIMITED s=30.0 bay=0
+RIFF_PIT state=PIT_APPROACH s=30.2 bay=1
+RIFF_PIT state=PIT_STOPPED s=99.6 bay=1
+RIFF_PIT state=PIT_SERVICING s=99.6 bay=1
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT state=PIT_SPEED_LIMITED s=30.0 bay=0
+RIFF_PIT state=PIT_APPROACH s=30.2 bay=1
+RIFF_PIT state=PIT_STOPPED s=99.6 bay=1
+RIFF_PIT state=PIT_SERVICING s=99.6 bay=1
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT state=PIT_SPEED_LIMITED s=30.0 bay=0
+RIFF_PIT state=PIT_APPROACH s=30.2 bay=1
+RIFF_PIT state=PIT_STOPPED s=99.6 bay=1
+RIFF_PIT state=PIT_SERVICING s=99.6 bay=1
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT state=PIT_SPEED_LIMITED s=30.0 bay=0
+RIFF_PIT state=PIT_APPROACH s=30.2 bay=1
+RIFF_PIT state=PIT_STOPPED s=99.6 bay=1
+RIFF_PIT state=PIT_SERVICING s=99.6 bay=1
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT state=PIT_SPEED_LIMITED s=30.0 bay=0
+RIFF_PIT state=PIT_APPROACH s=30.2 bay=1
+RIFF_PIT state=PIT_STOPPED s=99.6 bay=1
+RIFF_PIT state=PIT_SERVICING s=99.6 bay=1
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT state=PIT_SPEED_LIMITED s=30.0 bay=0
+RIFF_PIT state=PIT_APPROACH s=30.2 bay=1
+RIFF_PIT state=PIT_STOPPED s=99.6 bay=1
+RIFF_PIT state=PIT_SERVICING s=99.6 bay=1
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT state=PIT_SPEED_LIMITED s=30.0 bay=0
+RIFF_PIT state=PIT_APPROACH s=30.2 bay=1
+RIFF_PIT state=PIT_STOPPED s=99.6 bay=1
+RIFF_PIT state=PIT_SERVICING s=99.6 bay=1
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT state=PIT_SPEED_LIMITED s=30.0 bay=0
+RIFF_PIT state=PIT_APPROACH s=30.2 bay=1
+RIFF_PIT state=PIT_STOPPED s=99.6 bay=1
+RIFF_PIT state=PIT_SERVICING s=99.6 bay=1
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT state=PIT_SPEED_LIMITED s=30.0 bay=0
+RIFF_PIT state=PIT_APPROACH s=30.2 bay=1
+RIFF_PIT state=PIT_STOPPED s=99.6 bay=1
+RIFF_PIT state=PIT_SERVICING s=99.6 bay=1
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT state=PIT_SPEED_LIMITED s=30.0 bay=0
+RIFF_PIT state=PIT_APPROACH s=30.2 bay=1
+RIFF_PIT state=PIT_STOPPED s=99.6 bay=1
+RIFF_PIT state=PIT_SERVICING s=99.6 bay=1
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT state=PIT_SPEED_LIMITED s=30.0 bay=0
+RIFF_PIT state=PIT_APPROACH s=30.2 bay=1
+RIFF_PIT state=PIT_STOPPED s=99.6 bay=1
+RIFF_PIT state=PIT_SERVICING s=99.6 bay=1
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT state=PIT_SPEED_LIMITED s=30.0 bay=0
+RIFF_PIT state=PIT_APPROACH s=30.2 bay=1
+RIFF_PIT state=PIT_STOPPED s=99.6 bay=1
+RIFF_PIT state=PIT_SERVICING s=99.6 bay=1
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT state=PIT_SPEED_LIMITED s=30.0 bay=0
+RIFF_PIT state=PIT_APPROACH s=30.2 bay=1
+RIFF_PIT state=PIT_STOPPED s=99.6 bay=1
+RIFF_PIT state=PIT_SERVICING s=99.6 bay=1
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT state=PIT_SPEED_LIMITED s=30.0 bay=0
+RIFF_PIT state=PIT_APPROACH s=30.2 bay=1
+RIFF_PIT state=PIT_STOPPED s=99.6 bay=1
+RIFF_PIT state=PIT_SERVICING s=99.6 bay=1
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT state=PIT_SPEED_LIMITED s=30.0 bay=0
+RIFF_PIT state=PIT_APPROACH s=30.2 bay=1
+RIFF_PIT state=PIT_STOPPED s=99.6 bay=1
+RIFF_PIT state=PIT_SERVICING s=99.6 bay=1
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT state=PIT_SPEED_LIMITED s=30.0 bay=0
+RIFF_PIT state=PIT_APPROACH s=30.2 bay=1
+RIFF_PIT state=PIT_STOPPED s=99.6 bay=1
+RIFF_PIT state=PIT_SERVICING s=99.6 bay=1
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT state=PIT_SPEED_LIMITED s=30.0 bay=0
+RIFF_PIT state=PIT_APPROACH s=30.2 bay=1
+RIFF_PIT state=PIT_STOPPED s=99.6 bay=1
+RIFF_PIT state=PIT_SERVICING s=99.6 bay=1
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT state=PIT_SPEED_LIMITED s=30.0 bay=0
+RIFF_PIT state=PIT_APPROACH s=30.2 bay=1
+RIFF_PIT state=PIT_STOPPED s=99.6 bay=1
+RIFF_PIT state=PIT_SERVICING s=99.6 bay=1
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT state=PIT_SPEED_LIMITED s=30.0 bay=0
+RIFF_PIT state=PIT_APPROACH s=30.2 bay=1
+RIFF_PIT state=PIT_STOPPED s=99.6 bay=1
+RIFF_PIT state=PIT_SERVICING s=99.6 bay=1
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT state=PIT_SPEED_LIMITED s=30.0 bay=0
+RIFF_PIT state=PIT_APPROACH s=30.2 bay=1
+RIFF_PIT state=PIT_STOPPED s=99.6 bay=1
+RIFF_PIT state=PIT_SERVICING s=99.6 bay=1
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT state=PIT_SPEED_LIMITED s=30.0 bay=0
+RIFF_PIT state=PIT_APPROACH s=30.2 bay=1
+RIFF_PIT state=PIT_STOPPED s=99.6 bay=1
+RIFF_PIT state=PIT_SERVICING s=99.6 bay=1
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT state=PIT_SPEED_LIMITED s=30.0 bay=0
+RIFF_PIT state=PIT_APPROACH s=30.2 bay=1
+RIFF_PIT state=PIT_STOPPED s=99.6 bay=1
+RIFF_PIT state=PIT_SERVICING s=99.6 bay=1
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT state=PIT_SPEED_LIMITED s=30.0 bay=0
+RIFF_PIT state=PIT_APPROACH s=30.2 bay=1
+RIFF_PIT state=PIT_STOPPED s=99.6 bay=1
+RIFF_PIT state=PIT_SERVICING s=99.6 bay=1
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT state=PIT_SPEED_LIMITED s=30.0 bay=0
+RIFF_PIT state=PIT_APPROACH s=30.2 bay=1
+RIFF_PIT state=PIT_STOPPED s=99.6 bay=1
+RIFF_PIT state=PIT_SERVICING s=99.6 bay=1
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT state=PIT_SPEED_LIMITED s=30.0 bay=0
+RIFF_PIT state=PIT_APPROACH s=30.2 bay=1
+RIFF_PIT state=PIT_STOPPED s=99.6 bay=1
+RIFF_PIT state=PIT_SERVICING s=99.6 bay=1
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT state=PIT_SPEED_LIMITED s=30.0 bay=0
+RIFF_PIT state=PIT_APPROACH s=30.2 bay=1
+RIFF_PIT state=PIT_STOPPED s=99.6 bay=1
+RIFF_PIT state=PIT_SERVICING s=99.6 bay=1
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT state=PIT_SPEED_LIMITED s=30.0 bay=0
+RIFF_PIT state=PIT_APPROACH s=30.2 bay=1
+RIFF_PIT state=PIT_STOPPED s=99.6 bay=1
+RIFF_PIT state=PIT_SERVICING s=99.6 bay=1
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT state=PIT_SPEED_LIMITED s=30.0 bay=0
+RIFF_PIT state=PIT_APPROACH s=30.2 bay=1
+RIFF_PIT state=PIT_STOPPED s=99.6 bay=1
+RIFF_PIT state=PIT_SERVICING s=99.6 bay=1
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT state=PIT_SPEED_LIMITED s=30.0 bay=0
+RIFF_PIT state=PIT_APPROACH s=30.2 bay=1
+RIFF_PIT state=PIT_STOPPED s=99.6 bay=1
+RIFF_PIT state=PIT_SERVICING s=99.6 bay=1
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT state=PIT_SPEED_LIMITED s=30.0 bay=0
+RIFF_PIT state=PIT_APPROACH s=30.2 bay=1
+RIFF_PIT state=PIT_STOPPED s=99.6 bay=1
+RIFF_PIT state=PIT_SERVICING s=99.6 bay=1
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT state=PIT_SPEED_LIMITED s=30.0 bay=0
+RIFF_PIT state=PIT_APPROACH s=30.2 bay=1
+RIFF_PIT state=PIT_STOPPED s=99.6 bay=1
+RIFF_PIT state=PIT_SERVICING s=99.6 bay=1
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT state=PIT_SPEED_LIMITED s=30.0 bay=0
+RIFF_PIT state=PIT_APPROACH s=30.2 bay=1
+RIFF_PIT state=PIT_STOPPED s=99.6 bay=1
+RIFF_PIT state=PIT_SERVICING s=99.6 bay=1
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=PIT_REQUESTED driver=2
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT state=PIT_SPEED_LIMITED s=30.0 bay=0
+RIFF_PIT state=PIT_APPROACH s=30.2 bay=1
+RIFF_PIT state=PIT_SPEED_LIMITED s=30.0 bay=0
+RIFF_PIT state=PIT_APPROACH s=30.2 bay=2
+RIFF_PIT state=PIT_STOPPED s=99.6 bay=1
+RIFF_PIT state=PIT_SERVICING s=99.6 bay=1
+RIFF_PIT state=PIT_STOPPED s=109.6 bay=2
+RIFF_PIT state=PIT_SERVICING s=109.6 bay=2
+RIFF_PIT service=tyres compound=dry from=dry lap=1 damage=0.00
+RIFF_PIT state=PIT_RELEASE s=99.6 bay=1
+RIFF_PIT service=tyres compound=dry from=dry lap=1 damage=0.00
+RIFF_PIT state=PIT_EXIT s=116.6 bay=1
+RIFF_PIT state=PIT_RELEASE s=109.6 bay=2
+RIFF_PIT state=PIT_EXIT s=126.6 bay=2
+RIFF_PIT state=PIT_MERGE s=218.1 bay=1
+RIFF_PIT state=RACING released lap=1
+RIFF_PIT state=PIT_MERGE s=218.1 bay=2
+RIFF_PIT state=RACING released lap=1
+RIFF_PIT service=tyres compound=dry from=dry lap=0 damage=0.00
+PIT SERVICE PASS: 125 assertions
+RIFF_PIT service=tyres compound=dry from=dry lap=0 damage=0.00
+RIFF_PIT state=PIT_REQUESTED driver=1
+PIT ADVICE PASS: 2827 assertions (960 sweeps, 360 road messages, 88 states in which the message and the call differ)
+PIT TACTICS PASS: 48 assertions
+PIT INDIVIDUAL PASS: 141 assertions
+TRACK ELEMENTS PASS: 297 assertions (11 shortcuts, 16 ramps on 5 tracks)
+ROUTE PROGRESS PASS: 72 progress-score and tyre-capability assertions
+LAP INTEGRITY PASS: 827 checks on five tracks
+RECOVERY ZONES PASS: 10741 checks on five tracks
+FAIRNESS AUDIT PASS: 205 assertions (source scan, 12 respawn probes, finish integrity, type independence)
+FINISH INTEGRITY PASS: 62 assertions
+REWIND EVENTS PASS: 94 assertions
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT state=RACING driver=1 cancelled
+RIFF_PIT state=PIT_REQUESTED driver=1
+RIFF_PIT next_set=wet driver=1
+RIFF_PIT next_set=wet driver=1
+RIFF_PIT next_set=wet driver=1
+RIFF_PIT next_set=wet driver=1
+PIT INPUT PASS: 39 assertions
+iron_chorus pace: novice 86.4 normal 78.7 expert 68.3
+TRACKS PASS: 426 registry-wide gate, grid, AI field, route, recovery and pace assertions over 1 tracks; longest game step 0.60 m in 52561 steps
+razorline_riot pace: novice 85.6 normal 78.3 expert 72.3
+TRACKS PASS: 428 registry-wide gate, grid, AI field, route, recovery and pace assertions over 1 tracks; longest game step 0.59 m in 43534 steps
+cathedral_of_ash pace: novice 109.9 normal 100.7 expert 92.1
+TRACKS PASS: 433 registry-wide gate, grid, AI field, route, recovery and pace assertions over 1 tracks; longest game step 0.69 m in 67882 steps
+machine_reign pace: novice 105.5 normal 99.3 expert 92.3
+TRACKS PASS: 435 registry-wide gate, grid, AI field, route, recovery and pace assertions over 1 tracks; longest game step 0.59 m in 78532 steps
+frostfire_run pace: novice 108.5 normal 102.4 expert 94.4
+TRACKS PASS: 435 registry-wide gate, grid, AI field, route, recovery and pace assertions over 1 tracks; longest game step 0.60 m in 80598 steps
+TRACKS PASS: 11 registry-wide gate, grid, AI field, route, recovery and pace assertions over 0 tracks; longest game step 0.00 m in 0 steps
+RAZORLINE CUT PASS: 71 route structure, jump, speed, angle, credit and AI assertions
+RAZORLINE CIRCUIT PASS: 976 section, hazard, budget, barrier-line and recovery assertions
+RAZORLINE PIT PASS: 77 lane structure, gate credit, anti-exploit, recovery and AI separation assertions
+RAZORLINE EXPLOIT PASS: 37 gate-level finish, span, oscillation, order and finished-race assertions
+CATHEDRAL CIRCUIT PASS: 1278 sections, levels, Cloister Cut, twin-ramp jumps, recoveries and bot lap assertions; flying lap 98.6 s
+CATHEDRAL GALLERY PASS: 72 route structure, jump, speed, angle, credit and AI assertions
+CATHEDRAL PIT PASS: 77 lane structure, gate credit, anti-exploit, recovery and AI separation assertions
+CATHEDRAL EXPLOIT PASS: 29 gate-level finish, span, oscillation, order and finished-race assertions
+THUNDERFORGE PASS: 920 sections, levels, Furnace Cut, Maintenance Tunnel, hammer jump, recoveries and bot lap assertions; flying lap 100.4 s
+THUNDERFORGE BRIDGE PASS: 83 route structure, jump, speed, angle, credit and AI assertions
+THUNDERFORGE PIT PASS: 77 lane structure, gate credit, anti-exploit, recovery and AI separation assertions
+THUNDERFORGE EXPLOIT PASS: 29 gate-level finish, span, oscillation, order and finished-race assertions
+FROSTFIRE PASS: 217 sections, levels, High Road, Glacier Cut, Valhalla kickers, recoveries and bot lap assertions; flying lap 103.8 s
+FROSTFIRE LEAP PASS: 73 route structure, jump, speed, angle, credit and AI assertions
+FROSTFIRE RUN PIT PASS: 78 lane structure, gate credit, anti-exploit, recovery and AI separation assertions
+FROSTFIRE RUN EXPLOIT PASS: 29 gate-level finish, span, oscillation, order and finished-race assertions
+FROSTFIRE WORLD PASS: 659 forks, hazards, route abuse and steel architecture assertions; flying lap 103.8 s, hazard hits 0
+IRON CHORUS PASS: 781 press, shortcut, guitar deck, overpass, jump and recovery assertions
+IRON CHORUS PIT PASS: 77 lane structure, gate credit, anti-exploit, recovery and AI separation assertions
+IRON CHORUS PIT EXPLOIT PASS: 29 gate-level finish, span, oscillation, order and finished-race assertions
+OFFTRACK PASS: 14 watchdog assertions
+CO-OP PASS: 117 five-track/five-tier, results, persistence, tour and viewport assertions
+SAVE PROTECTED: primary save unreadable; using recovery copy if available; original retained, writes disabled
+SAVE PROTECTED: unsupported save schema; original retained, writes disabled
+CAMPAIGN PASS: 117 unlock, trophy, upgrade, content-change, sanitize, persistence and commit assertions
+SAVE PROTECTED: migration backup failed: save write failed; original retained, writes disabled
+SAVE PROTECTED: migration commit failed: save write failed; original retained, writes disabled
+SAVE PROTECTED: migration v2 failed: ./tests/releases.lua:45: migration failure; original retained, writes disabled
+SAVE PROTECTED: unsupported save schema; original retained, writes disabled
+SAVE PROTECTED: unsupported save schema; original retained, writes disabled
+SAVE PROTECTED: unsupported save schema; original retained, writes disabled
+SAVE PROTECTED: unsupported save schema; original retained, writes disabled
+SAVE PROTECTED: primary save unreadable; using recovery copy if available; original retained, writes disabled
+SAVE ERROR: staged save rename failed: fixture error
+RELEASE CONTRACT PASS channel gates, sequential migrations, backup/failure/future/corrupt protection and staged web saves
+LAUNCHER BRIDGE PASS explicit distribution, session identity and startup readiness; no save writes
+DRIVER MOTION PASS: steering, hard steering, one-shots, hits, spin and recover, results, optional start/boost/airborne/landing, drift, side hits, rival bumps, hand brake, graded results, result holds
+REACTIONS PASS: 2437 checks - twelve profiles, six draft relationships, 66 pairs, seeded choice, driver-clip arbitration, event adapter, finish clips, podium plan, read-only
+REACTIONS_ISOLATION track=iron_chorus seconds=40 racers=12 result=bit_identical reactions_played=35 evaluated=146
+REACTIONS_ISOLATION track=razorline_riot seconds=40 racers=12 result=bit_identical reactions_played=26 evaluated=112
+REACTIONS_ISOLATION track=cathedral_of_ash seconds=40 racers=12 result=bit_identical reactions_played=34 evaluated=136
+REACTIONS_ISOLATION track=machine_reign seconds=40 racers=12 result=bit_identical reactions_played=25 evaluated=89
+REACTIONS_ISOLATION track=frostfire_run seconds=40 racers=12 result=bit_identical reactions_played=28 evaluated=96
+REACTIONS ISOLATION PASS: five tracks, twelve racers, kart/race/score/AI/grudge state bit-identical with the controller bound (148 reactions played)
+RACERS VIEW PASS: hero wheel, scaled kart, front tyres, steering wheel, weight transfer, locking wheels and glowing discs, steering, hit from the race bus, pause, result clips, restart
+RACERS TYRES PASS: lock, smoke, release, hold of short pulses, hand brake, heat and glow, cooling, wet and off-road, reverse, dryness
+RACERS TYRES DRIFT PASS: soft start, tier and slide intensity, run-out, flicker, standstill, air/grass/wet, trail time base and frame rate, respawn and restart, twelve karts
+RACERS TYRES DUST PASS: dust beside the road, ramps, no dust standing, flying, reversing, on road or wet, slide, respawn, restart, ground height of the trail
+RACERS TYRES MATERIAL PASS: full dust on the ground, a light grit on the shoulder deck, none on kerb, asphalt, pit, metal, route; the generic default without a material
+iron_chorus        asphalt   417 kerb   446 deck   160 ground   328  metal routes 0  dust 0.67 0.59 0.55
+razorline_riot     asphalt   394 kerb   474 deck   140 ground   352  metal routes 1  dust 0.49 0.46 0.48
+cathedral_of_ash   asphalt   434 kerb   490 deck   464 ground    59  metal routes 0  dust 0.48 0.48 0.51
+machine_reign      asphalt   317 kerb   345 deck   304 ground    68  metal routes 2  dust 0.47 0.47 0.48
+frostfire_run      asphalt   391 kerb   423 deck   395 ground    55  metal routes 1  dust 0.57 0.60 0.66
+TRACK MATERIAL PASS: 18966 checks over five tracks (road, kerb, deck, ground, pit, route, metal, dust colour, the kart is left alone)
+twelve karts, 14 s: 6 spark requests, payload sum 0.0
+   live: kart 1 landing 6 wall 0 | derived from the recorded states: kart 2 landing 6 wall 0 (clamped corridor of the harness)
+VFX SPARKS PASS: 1587 checks: wall style and wall point on five tracks, kart contact (one burst per episode, midpoint, sliding direction), light touch / overtake / finished / far throw nothing, wall hit and scrape, stone, hard landing and metal, quality and reduced flashing, the pool (no new object, short life, arc, parked), pause / restart / playback, the race unchanged
+twelve karts landing at once: 6 puffs asked for, refused: far=6
+   twelve karts, 60 s on Razorline Riot: 17 jumps, 15 landings (15 on a ramp), 22 puff requests, refused: far=10
+VFX JUMPS PASS: 276 checks: data, the puff on each material (own envelopes, the audio's squeal silent), flight emits nothing and runs out, take-off and touch-down requests (strength with the vertical speed, cooldown, far, slow, quality, reduced motion), twelve at once, the playback derivation, the real ramps, the flight and the race unchanged
+pack of twelve at the kicker, 14 s: requests hits/jumps with the reserve 2/13, without 2/13; lost for lack of room (own/near/far): with 0/0/0, without 0/0/0; pool peak 10 / 10; own events 2
+VFX PRIORITY PASS: 160 checks: who matters, the room held back for the player in the gate (shares, never the last slot, tiers, budget), the spark pool never takes the sparks of a kart that matters more, the twelve-kart smoke picture (continuous fade, kept history, runs out), a pack of twelve at the kicker
+Iron Chorus, twelve karts, three laps: go 0.00, final_lap 153.08, finish 230.87, peak swell 0.87, most confetti alive 14, human finished true
+VFX ARENA PASS: 89 checks: Iron Chorus has the profile (and Razorline Riot its own, AP-13), the swell on GO / last lap / flag (rise, fall, cap, calm, pause, restart, once), what the arena reads (energy, crowd, flames, no beat pulse change), the confetti (finish, palette, leaves before landing, tier, co-op, other tracks, playback), the real twelve-kart race
+Razorline Riot, twelve karts, 75 s: 9 strikes accepted, 108 sparks asked for, refused far=96, most sparks alive 18, GO swell 0.38
+VFX RAZOR PASS: 423 checks: the profile (own numbers, no tempo), the press cycle found exactly where the ram arrives, the face the sparks start on, the strike through the real pool and gate (once per cycle, near humans only, tiers, calm, pause, playback, restart, clock jumps, the player's sparks kept), the riot's swell (GO, route landing, no pit, no AI, energy share, no beat change) and the real twelve-kart race
+VFX DEPTH PASS: 247 checks: only the Cathedral has the parts, no tempo, sources low and over the road inside the monumental sections, pools cool or amber and never red, resolved from the real nodes (also before the session prepares the track), the development switch, the extra embers inside fx.lua (made once, tinted once, range, density, one shared emitter budget, reduced motion, restart) and a track that nothing here changes
+vfx_forge PASS: 16112 checks
+vfx_frost PASS: 37890 checks
+vfx_fall_dust PASS: 69 checks
+vfx_crowd PASS: 2005 checks
+vfx_stage PASS: 766 checks
+vfx_lod PASS: 287 checks
+vfx_comfort PASS: 210 checks
+vfx_visibility PASS: 227 checks (fastest native blink or pulse 0.90 per second; bolts: at most 5 flash starts in any second among the bolts in range of one place of the road)
+perf_benchmark PASS: 32 checks
+VFX PLAYBACK PASS: 280 checks: the real playback scene of every track (drivers with no laps and no places) through life.step, presentation and effects for six seconds, no error, no swell, the live race untouched
+AUDIO TYRES PASS: squeal, chirp, sizzle, fade out, field in earshot, nearest only, stop, co-op
+GRAPHICS QUALITY PASS: 262 preset, adaptation and hysteresis assertions
+DISPLAY MODE PASS: 35 first launch, persistence, restart and window-manager fullscreen assertions
+LOOK PASS: 87 per-track look assertions
+WEATHER MODEL PASS: 674473 transition, wetness, drying, snow, grip, override and performance assertions
+WEATHER TIMELINE PASS: 139363 seed, profile, variation, fairness and transition assertions
+WEATHER GAMEPLAY PASS: 1568 dry-identity, drift, braking, traction and fairness assertions
+WEATHER ISOLATION PASS: 409 isolation assertions
+WEATHER AI PASS: 229 response, neutrality, fairness and full-field assertions
+WEATHER FX PASS: 8 emitter assertions
+WEATHER GPU PASS: 729 volume, spray, puddle, shelter and tyre-mark assertions
+WEATHER AUDIO PASS: 20 loop, splash and wind assertions
+WEATHER DRY IDENTITY PASS: 204 bit-identity assertions over four tracks
+WEATHER PUDDLE AI PASS: 193 decision, hold, chain, limit, neutrality and fairness assertions
+WEATHER SNOW KINDS PASS: 2821 packed snow, slush, thaw, grip-blend and planning assertions
+WEATHER HYDRO PASS: 24 aquaplaning, symmetry, determinism and event assertions
+WEATHER LOOK PASS: 10 shader-constant assertions
+WEATHER PERF (Lua, per frame, 12 karts, 2 minutes of heavy rain):
+  weather step                          3.22 us/frame   memory growth     0.0 KB over 7200 frames
+  kart multipliers x12                  2.38 us/frame   memory growth     4.5 KB over 7200 frames
+  AI weather terms x2 per frame         2.76 us/frame   memory growth    10.0 KB over 7200 frames
+  shader constants + puddles            1.55 us/frame   memory growth     0.5 KB over 7200 frames
+  puddles: fill, 12 karts, events      26.40 us/frame   memory growth     3.2 KB over 7200 frames
+  rain, snow, spray x12 (sample)       40.37 us/frame   memory growth     0.5 KB over 7200 frames
+  per view: constants                   4.23 us/frame   memory growth     0.5 KB over 7200 frames
+  tyre marks x24 wheels                40.67 us/frame   memory growth    21.3 KB over 7200 frames
+  TOTAL                               121.56 us/frame
+  one-off: driver response 1.9 us, timeline 169 us
+WEATHER PERF PASS: 11 cost and allocation assertions
+WEATHER PROGRESSION PASS: 27 lap record and lap-time challenge assertions
+WEATHER SCENARIOS PASS: 3601562 scenario x race-length assertions
+WEATHER DEBUG PASS: 58 override, lock, seed and overlay assertions
+WEATHER ATMOSPHERE RENDER PASS: 10 quality, comfort, pause and co-op contracts
+WEATHER ATMOSPHERE PASS: 17087 seed, timing, combination, override and surface-isolation assertions
+SHELL CONTRACT PASS registries, preferences, ownership, analog threshold, repeat, disconnect, proxy cancellation
+DEVICE PASS: 33 assignment, analog, held inputs, hot-plug and navigation assertions
+CHAMPIONSHIP NAVIGATION PASS: Pause/Track Select and Main Menu leave a resumable run and clear the next Quick Race context
+CHAMPIONSHIP SETUP PASS: 84 driver-grid and keyboard/controller navigation assertions
+CHAMPIONSHIP HUB PASS: 265 hub, route, focus, standing, notice and driver-fact assertions
+CHAMPIONSHIP FINISH PASS: 1634 podium, stage-data and finish-model assertions
+SETUP MOTION PASS: safe areas, stable camera and premultiplied clipped surfaces
+UI_THEME 438 checks passed
+UI_FEEDBACK 51 checks passed
+UI ACCESSIBILITY PASS: 22 type-scale, reduced-motion and preference assertions
+UI CONTRAST PASS: 60 WCAG contrast assertions
+SELECT MODEL PASS: 55 lock state, copy, summary, developer switch, wrapping and probe-seed assertions
+SETUP MODEL PASS: 245 difficulty tiers, racers/Fans, preview/commit, assists, copy fit and progression-promise assertions
+RESULTS MODEL PASS: 382 trophy, upgrade, unlock-once, world complete, perfect set, persistence, stats, standings, timeline, audio and navigation assertions
+HUD UI PASS: 1579 token, layout, callout and derivation assertions
+HUD MODEL PASS: 192 trigger, debounce, restart-safety and real-race assertions (74.2s of real races)
+HUD MAP PASS: 129 outline, dot and cache assertions
+HUD SHAPES PASS: 53 size, border, premultiplication and coverage assertions
+HUD DETAIL PASS: 23 checks
+HUD TACTICS flicker sweep: the road crossed the compound threshold about 19 times in 240 s, the corner changed its message 20 times
+HUD TACTICS race length report (synthetic laps through tyres.step, real model and advisor):
+  Warm-Up         3 laps clean wear/lap 0.076  first message: lap nil (nil)  PIT RECOMMENDED: lap nil
+  Warm-Up         3 laps hard  wear/lap 0.144  first message: lap nil (nil)  PIT RECOMMENDED: lap nil
+  Opening Act     5 laps clean wear/lap 0.076  first message: lap nil (nil)  PIT RECOMMENDED: lap nil
+  Opening Act     5 laps hard  wear/lap 0.144  first message: lap 4 (TYRES WORN)  PIT RECOMMENDED: lap nil
+  Headliner       7 laps clean wear/lap 0.076  first message: lap nil (nil)  PIT RECOMMENDED: lap nil
+  Headliner       7 laps hard  wear/lap 0.144  first message: lap 4 (TYRES WORN)  PIT RECOMMENDED: lap 6
+  Encore          9 laps clean wear/lap 0.076  first message: lap 8 (TYRES WORN)  PIT RECOMMENDED: lap nil
+  Encore          9 laps hard  wear/lap 0.144  first message: lap 4 (TYRES WORN)  PIT RECOMMENDED: lap 6
+  Legendary Set  11 laps clean wear/lap 0.076  first message: lap 8 (TYRES WORN)  PIT RECOMMENDED: lap 10
+  Legendary Set  11 laps hard  wear/lap 0.144  first message: lap 4 (TYRES WORN)  PIT RECOMMENDED: lap 6
+HUD TACTICS PASS: 167 checks
+PAUSE MODEL PASS: 71 assertions
+SETTINGS MODEL PASS: 112 migration, reset, presets, remapping and analog-effect assertions
+SAVE PROTECTED: primary save unreadable; using recovery copy if available; original retained, writes disabled
+SAVE ERROR: save write failed
+SAVE PROTECTED: unsupported save schema; original retained, writes disabled
+SETTINGS PERSISTENCE PASS: 2161 default, damaged-value, old-save, restart, recovery and reachability assertions
+CONTROLS MODEL PASS: 100 assertions
+CREDITS UI PASS: 58 assertions, six sections and lazy reader
+LOBBY MODEL PASS: 70 lobby and mode-select assertions
+LOBBY ROUTER PASS: 50 lobby input assertions
+UI KIT 185 checks passed
+UI FOCUS 179
+UI LAYOUT 159 checks passed
+UI TEXT FIT 21079 checks passed
+UI MAIN MENU 114
+UI DRIVER SELECT 327
+GRID TYRE INPUT PASS: 15 assertions
+GRID HOLD PASS: 74 assertions
+UI CALM PASS: 544 reduction assertions (intro flash/sweep/slam, results beat, slides, focus halo, backdrop bars, credits notice)
+UPDATE CHECK PASS: 682 assertions (semver order 22x22, 24 answer kinds, 10 eligibility refusals)
+SAVE COMPAT PASS: 307 assertions (S1-S16: first install, current, v1-v4 upgrades, restart, damaged, newer, no permission, interruption, restore, update preference, new profile)
+LUA SUITE PASS: 168 modules in 585 s wall (3489 s of CPU time, 8 at a time); slowest: lap_budget 249 s, tracks:frostfire_run 219 s, vfx_arena 211 s
+TRACKS: AI field race over ONE lap per track (default; --deep runs the production length)
+VALIDATION PASS: track, licenses, source hashes, 518 Lua files, world config and gameplay
+Ran 1557 tests in 330s (127 files, 4 at a time; slowest: test_audio_slide 212 s, test_audio_air 165 s, test_audio_contact 130 s)
+OK
+VALIDATE: 608 s wall; content/Lua exit 0, Python tests exit 0
+validate exit 0

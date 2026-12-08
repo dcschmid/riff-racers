@@ -1,0 +1,32 @@
+  0% Downloading 0 archives
+ 33% Downloading 0 archives
+INFO:TEXC: Selected AVX-512 (F+BW)
+ 33% Working
+ 33% Reading classes
+2026-12-07 23:18:22 INFO     
+ 56% Reading classes
+ 78% Reading classes
+ 85% Reading classes
+ 85% Building engine
+ 85% Reading tasks
+ 93% Reading tasks
+2026-12-07 23:18:29 INFO    Engine build took 4,841000 s 
+ 95% Reading tasks
+ 95% Building
+2026-12-07 23:18:33 INFO    Creating task builder with a fixed thread pool executor using 22 threads 
+2026-12-07 23:18:33 INFO    Build tasks 
+2026-12-07 23:18:34 INFO    Generating the resource graph 
+2026-12-07 23:18:39 INFO    Generating the resource graph took 5,553000 s 
+2026-12-07 23:18:39 INFO    Creation of the excluded resources list. 
+2026-12-07 23:18:39 INFO    Creation of the excluded resources list took 0,000000 s 
+2026-12-07 23:18:39 INFO    GameProjectBuilder.createArchive 
+2026-12-07 23:18:39 INFO    Creating archive entries with a fixed thread pool executor using 22 threads 
+2026-12-07 23:18:44 INFO    GameProjectBuilder.createArchive took 4,247000 
+2026-12-07 23:18:44 INFO    buildManifestData begin 
+2026-12-07 23:18:44 INFO    ManifestBuilder.buildManifestData took 0,026000 
+2026-12-07 23:18:44 INFO    buildManifestData begin 
+2026-12-07 23:18:44 INFO    ManifestBuilder.buildManifestData took 0,025000 
+2026-12-07 23:18:44 INFO    Writing the resource graph to json 
+2026-12-07 23:18:44 INFO    Writing the resource graph to json took 0,030000 s 
+2026-12-07 23:18:44 INFO    Build tasks took 10,690000 s 
+100% Building

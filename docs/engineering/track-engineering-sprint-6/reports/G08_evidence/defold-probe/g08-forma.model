@@ -1,0 +1,2 @@
+mesh: "/g08-forma.glb"
+materials { name: "default" material: "/game/render/lowpoly.material" }
