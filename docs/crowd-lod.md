@@ -9,7 +9,7 @@ What exists, what it costs, which limits hold, and what to change only when a me
 | Moving crowd blocks | `life.json` (`asset: crowd-*`), `game/core/environment/life.lua` | one game object per terrace of about 16 m, one model, one primitive, material `lowpoly`: one draw call each |
 | Reactions | `game/core/environment/crowd.lua` | groups of blocks answer race events; no extra objects |
 | Built-in stands | `track.json` `landmarks`, baked into the circuit chunks | no draw calls of their own, always as detailed as near |
-| Distance | `life.lua` | reach 280 m x `prop_distance`, 30 m shrink band, distance to the nearest human viewer |
+| Distance | `life.lua` | reach 280 m x `prop_distance`, 30 m shrink band, then the model is disabled; distance to the nearest human viewer |
 | Share and rate | `game/render/quality_presets.lua` | PERFORMANCE to ULTRA: share of blocks .35/.50/.70/1/1, updates per second 8/12/20/30/60, `prop_distance` .60/.75/.90/1/1.25 |
 | AUTO pressure | same file | step 4 halves the crowd rate, step 5 shortens the reach by a quarter |
 | Frustum culling | `game/render/world_pass.lua` | per object, `use_frustum` |
@@ -38,15 +38,24 @@ The larger value is a frame that also redraws the static shadows (HIGH does so e
 
 | Track | grid draw calls | grid vertices (M) | crowd draw calls | crowd vertices (M) |
 |---|---|---|---|---|
-| Iron Chorus | 201 / 355 | 4.47 / 7.59 | 101 / 159 | 1.83 / 4.60 |
-| Razorline Riot | 174 / 338 | 4.09 / 6.95 | 133 / 203 | 3.79 / 5.84 |
-| Cathedral of Ash | 182 / 333 | 1.58 / 2.92 | 164 / 222 | 1.29 / 2.16 |
-| Thunderforge | 133 / 283 | 1.11 / 2.14 | 242 / 272 | 1.70 / 2.45 |
-| Frostfire Run | 127 / 266 | 0.88 / 1.84 | 142 / 196 | 1.35 / 2.25 |
+| Iron Chorus | 180 / 334 | 4.45 / 7.57 | 101 / 159 | 1.83 / 4.60 |
+| Razorline Riot | 160 / 324 | 4.07 / 6.93 | 117 / 187 | 3.69 / 5.74 |
+| Cathedral of Ash | 178 / 329 | 1.50 / 2.84 | 159 / 217 | 1.14 / 2.02 |
+| Thunderforge | 128 / 278 | 1.11 / 2.13 | 218 / 248 | 1.59 / 2.33 |
+| Frostfire Run | 127 / 266 | 0.88 / 1.84 | 138 / 192 | 1.23 / 2.14 |
 
-**Hiding a block saves no draw call and no vertex.** `life.lua` shrinks a hidden prop to scale 0.001 and leaves its model enabled. Proven on Cathedral at node 262:
-with `racing.quality_override=crowd=0` the terraces are gone from the picture, the counters are the same (193 draw calls, 1 996 230 vertices). So the tier share and
-the reach save pixels only. The same code hides the fire, deco and storm props (their counters were not compared).
+**A hidden prop's model is disabled** (`life.lua`, all four classes: crowd, fire, deco, storm). Shrinking it to scale 0.001 alone saved pixels only: the engine still
+drew it with every vertex. What disabling saved, draw calls and vertices (M), before → after; quality PERFORMANCE hides the most and has no shadow pass:
+
+| Track (PERFORMANCE) | grid draw calls | grid vertices | crowd draw calls | crowd vertices |
+|---|---|---|---|---|
+| Iron Chorus | 195 → 155 | 4.47 → 4.25 | 95 → 88 | 1.83 → 1.72 |
+| Razorline Riot | 168 → 141 | 4.09 → 4.05 | 128 → 93 | 3.79 → 3.63 |
+| Cathedral of Ash | 173 → 166 | 1.54 → 1.37 | 157 → 146 | 1.29 → 0.99 |
+| Thunderforge | 126 → 114 | 1.11 → 1.05 | 236 → 202 | 1.70 → 1.46 |
+| Frostfire Run | 121 → 121 | 0.88 → 0.88 | 136 → 128 | 1.35 → 1.23 |
+
+On HIGH the same views lost 0 to 24 draw calls.
 
 A change that raises a view's draw calls or model vertices by more than 10 % needs a reason. This is a manual gate: it needs an engine run.
 Frame time keeps the 60 fps target of `docs/RENDERING_2_0.md`; counters say nothing about it.
@@ -60,8 +69,7 @@ Frame time keeps the 60 fps target of `docs/RENDERING_2_0.md`; counters say noth
   (`mtx_world` is a uniform in `lowpoly.vp`) and the same constants and textures for all instances (`life.lua` sets `fog_color` and `concert` per object).
   It would take a second material and shader for the crowd. Whether equal per-object constants still batch is untested.
 * Order of levers if a view gets too expensive:
-  1. disable the model of a hidden prop in `life.lua` (`msg.post(model, "disable")`, `"enable"` on return), so that share and reach save draw calls and vertices.
-     Proposed, **not built**; it needs a test of the native crowd animations after re-enabling;
+  1. the tier shares and reach that exist;
   2. fewer or simpler **built-in stands** (by far the larger part of the spectator triangles on Iron Chorus and Razorline Riot);
   3. a second, coarse crowd mesh swapped by the existing distance band;
   4. instancing.

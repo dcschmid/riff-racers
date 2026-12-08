@@ -12,7 +12,7 @@ local function vec(x,y,z,w) return {x=x,y=y,z=z,w=w} end
 vmath={vector3=vec,vector4=vec,quat=quat,quat_rotation_x=quat,quat_rotation_y=quat,quat_rotation_z=quat}
 go={get=function() return 0 end,set=function(url,property,v) record(url,property,v) end,set_position=function(v,id) record(id,'position',v) end,
     set_scale=function(v,id) record(id,'scale',v) end,set_rotation=function(v,id) record(id,'rotation',v) end,set_parent=function() end,animate=function() end,cancel_animations=function() end}
-msg={url=function(_,id) return 'model:'..id end}
+msg={url=function(_,id) return 'model:'..id end,post=function() end}
 local made=0
 factory={create=function() made=made+1;return made end}
 particlefx={play=function() end,stop=function() end,set_constant=function() end}

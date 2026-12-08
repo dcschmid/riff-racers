@@ -34,7 +34,7 @@ end
 -- thinned, hidden or put to a quality share, only their native sweep is told how wide to go.
 -- The reach of the classed props (fire, deco, storm, crowd) is 280 m times the tier's `prop_distance`. Sprint 3 AP-19: a prop does not pop out at that distance any more: its size runs from 1 to 0 over the last
 -- LOD_BAND metres (smoothstep), and the size it shows moves toward that target by at most LOD_RATE per second (a quality tier or an AUTO pressure step changes the reach of a whole ring of props at once:
--- they shrink away in a quarter of a second instead of vanishing in one frame). A prop below LOD_OFF is hidden as before (scale .001). The distance is the one to the NEAREST human kart (viewers.lua).
+-- they shrink away in a quarter of a second instead of vanishing in one frame). A prop below LOD_OFF is hidden (scale .001) and its model disabled (G09: a tiny model is still drawn, with every vertex). The distance is the one to the NEAREST human kart (viewers.lua).
 local LOD_BAND,LOD_RATE,LOD_OFF=30,4,.02
 function M.banner(asset) return asset~=nil and asset:find("%-flag%-")~=nil end
 -- A banner's flutter (cheer.lua `flutter`): a second, quicker sway ON TOP of its own native sweep, turned on the banner's stationary pivot. The sweep's animation is never restarted or touched (a first version that
@@ -161,10 +161,11 @@ function M.step(state,session,dt)
             if current<=LOD_OFF then
                 skip=true
                 lod=0
-                if not item.hidden then item.hidden=true;go.set_scale(.001,item.id) end
+                if not item.hidden then item.hidden=true;go.set_scale(.001,item.id);msg.post(item.model,"disable") end
             else
                 -- (native animations never set the scale: a prop that is in the band, or has just left it or come back, gets its size here; the others multiply their own size by `lod` below)
                 if item.hidden or current<1 or item.banded then go.set_scale((entry.scale or 1)*current,item.id) end
+                if item.hidden then msg.post(item.model,"enable") end
                 item.banded=current<1
                 item.hidden=false
                 skip=item.class=="crowd" and not crowd_due
