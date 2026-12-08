@@ -80,3 +80,47 @@ Frame time keeps the 60 fps target of `docs/RENDERING_2_0.md`; counters say noth
 
 Near and far show the **same mesh**: close up single spectators with heads and arms, far off (about 80 m) a coloured, textured band on the stand. Beyond the reach a block
 shrinks away over 30 m. Built-in stands never change.
+
+## Clothing families (Sprint 6, A05)
+
+One family per track, so a stand reads as that track's audience. A family only changes vertex colours (tops and dyed hair; skin and legs stay), so it costs nothing at
+runtime. Values are `COLOR_0` as stored in the mesh.
+
+| Track | Tops |
+|---|---|
+| Iron Chorus | gold .95/.75/.10, orange .95/.42/.05, crimson .60/.05/.12, red .85/.10/.08, steel .35/.37/.42, white .88/.86/.82 |
+| Razorline Riot | yellow .95/.78/.03, crimson .60/.05/.12, red .85/.10/.08, white .88/.86/.82, silver .50/.56/.64, black .05/.05/.07 |
+| Cathedral of Ash | gold .95/.68/.20, plum .28/.06/.30, violet .45/.20/.70, indigo .12/.10/.42, moon silver .62/.66/.75 |
+| Thunderforge | orange .95/.36/.03, steel blue .10/.22/.50, light steel .25/.45/.75, black .06/.06/.08, cold white .90/.93/1.0 |
+| Frostfire Run | cyan .25/.75/.90, ice .45/.82/.92, pale ice .65/.88/.95, fire orange .95/.30/.03, navy .03/.07/.22, black .09/.09/.10, snow .90/.93/.95 |
+
+**Applied so far to one prepared layer only** (`grandstand-iron-crowd`). The crowds on the five tracks keep their old colours.
+
+## Prepared far layer and standing group (Sprint 6, A05)
+
+Both are Iron Chorus pilots in `assets/processed/metal/`, **not in the catalog and not placed**.
+
+| Module | Triangles | Vertices | Use |
+|---|---|---|---|
+| `grandstand-iron-crowd` (near) | 10 506 | 13 287 | stands the player passes |
+| `grandstand-iron-crowd-far` | 3 502 | 7 004 | same people and colours, block heads, no backs; for stands only ever seen from the front |
+| `crowd-iron-group` | 684 | 1 476 | six standing fans, three poses, for the safe infield; animated by the existing crowd motion and reactions |
+
+* The far layer is a coarse mesh, not a billboard. A first version with flat figures (1 236 triangles) turned into thin strips from along the stand and was dropped.
+* Nothing swaps near and far by distance; it is chosen at placement. A runtime swap would need a change in `life.lua`.
+* The group hops as one object (`oscillate`), so all six move together. It is named `crowd-*` and counts against the 20 blocks per track.
+
+## Benchmark base (Sprint 6, A05)
+
+What the moving crowd of each track costs today: `tools/vfx_lod_profile.py run --scene crowd --arms base,no_crowd`, quality HIGH, software Vulkan, frames that also
+redraw the static shadows. Counters only, no frame-time claim.
+
+| Track | draw calls with → without | model vertices with → without | blocks |
+|---|---|---|---|
+| Iron Chorus | 159 → 142 | 4 599 621 → 4 311 063 | 11 |
+| Razorline Riot | 187 → 185 | 5 742 579 → 5 691 987 | 4 |
+| Cathedral of Ash | 217 → 203 | 2 016 102 → 1 662 102 | 19 |
+| Thunderforge | 248 → 238 | 2 328 891 → 2 082 363 | 10 |
+| Frostfire Run | 193 → 188 | 2 141 853 → 1 998 753 | 14 |
+
+Compare like with like: one repeat can set a shadow frame against a plain one. A single run did that on Thunderforge and Frostfire; their rows come from three repeats.

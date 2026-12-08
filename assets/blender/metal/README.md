@@ -11,10 +11,20 @@ so either can replace it in place. No external geometry (the tevy grandstand is 
 | Module | W x H x D in m | Triangles | Contents |
 | --- | --- | ---: | --- |
 | `grandstand-iron` | 16.8 x 13.0 x 15.6 | 2,412 | the existing terraces, benches and lamps in the Iron Chorus colours, plus a truss back wall, lit header and chevrons on the cheeks (visible at the ends of a row only) |
-| `grandstand-iron-crowd` | 16.7 x 11.0 x 13.9 | 10,506 | the spectators of `grandstand-lite-a`, unchanged |
+| `grandstand-iron-crowd` | 16.7 x 11.0 x 13.9 | 10,506 | the spectators of `grandstand-lite-a`; same geometry, clothing in the Iron Chorus family since A05 |
 
 The names keep both under `tools/validation/crowd_contract.py` (corridor and stand-triangle checks). A `crowd-` name would count as a moving block (limit 20 per track), so use one only if the layer is animated.
 Replacing all 19 Iron Chorus stands by both layers gives 245,442 stand triangles (today 256,846, including one detailed `grandstand-tall-a`); without the crowd layer 45,828.
+
+## Iron Chorus crowd pilots (2026-12-08, Sprint 6 A05)
+
+Built in the live Blender session from the parts of `grandstand-iron-crowd`; no external geometry (the Quaternius packs AS06 to AS08 are not used). **Prepared, not placed.**
+One `Surface` material, COLOR_0 only, no rig, no collider, front = glTF +Z. Clothing families and measurements: `docs/crowd-lod.md`.
+
+| Module | W x H x D in m | Triangles | Contents |
+| --- | --- | ---: | --- |
+| `grandstand-iron-crowd-far` | 16.7 x 10.0 x 13.5 | 3,502 | the same 103 people as the near layer, coarse; same origin, so it can stand in for it |
+| `crowd-iron-group` | 4.2 x 2.4 x 1.7 | 684 | six standing fans in three poses, origin on the ground |
 
 ## Iron Chorus stage modules from CC0 concert props (2026-12-08, Sprint 6 A03)
 
