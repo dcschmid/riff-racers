@@ -34,7 +34,7 @@ SIZE = {
     (6.1, 1.2), 'ff-pit-wall-b': (6.2, 1.2), 'ff-pit-wall-c': (6, 1.1), 'ff-pit-wall-nose': (4, 1.2), 'ff-platform-a': (12.2, 6.6), 'ff-platform-b':
     (12.2, 6.6), 'ff-rock-pillar-a': (16.0, 13.1), 'ff-rock-pillar-b': (17.7, 15.4), 'ff-rock-pillar-c': (20.3, 15.9), 'ff-rock-wall-a': (34.7, 12.2),
     'ff-rock-wall-b': (33.8, 12.7), 'ff-rock-wall-c': (34.5, 11.7), 'ff-rune-monolith-a': (4.8, 2.8), 'ff-rune-monolith-b': (4.8, 2.8), 'ff-rune-post-a':
-    (0.9, 0.9), 'ff-rune-post-b': (0.9, 0.9), 'ff-sign-glacier': (8.5, 0.7), 'ff-sign-high': (8.3, 0.7), 'ff-sign-leap': (8.6, 0.7), 'ff-sign-low': (8.3,
+    (0.9, 0.9), 'ff-rune-post-b': (0.9, 0.9), 'ff-sign-glacier': (8.5, 0.7), 'ff-sign-ice': (4.0, 0.5), 'ff-sign-high': (8.3, 0.7), 'ff-sign-leap': (8.6, 0.7), 'ff-sign-low': (8.3,
     0.7), 'ff-snow-bank-a': (13.7, 4.2), 'ff-snow-bank-b': (14.5, 4.8), 'ff-spire-a': (9.5, 8.3), 'ff-spire-b': (10.1, 9.1), 'ff-stand-a': (22, 8.8),
     'ff-stand-b': (22, 8.8), 'ff-start-gate': (65.1, 11.2), 'ff-steam-vent-a': (7.3, 6.5), 'ff-steam-vent-b': (7.3, 6.6), 'ff-torch-post': (0.8, 3.6),
     'ff-totem-a': (2.2, 2.2), 'ff-totem-b': (2.2, 2.2), 'ff-trestle': (11.7, 2), 'ff-valhalla-hall': (114.0, 56.2), 'ff-volcano-a': (208.1, 149.1),
@@ -153,6 +153,7 @@ def dress(P, ctx):
     if gone:                                                     # a ground plate or a peak whose body reaches over the pit lane (its centre stood 40 m away, which the placer's clearance does not see): the kart drove through a mountain
         P.items = [item for item in P.items if item['id'] not in gone]
         P.skips['pit_intruder'] = len(gone)
+    road.ice_signs(P, ctx)                                       # last: they take a gap between what stands there and move nothing else
     from tracks import frostfire_run_dress_life as background
     background.life_background(P, ctx)                           # the far field moves: the dragon's eyes, avalanches, the plumes of the volcanoes
     return P

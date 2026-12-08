@@ -1,5 +1,5 @@
 {
-  "track_geometry_sha256": "7cfaa2af6537d544ba71fd4069d94107bd3abf4c2ffecd6068c3f6b4bf241a48",
+  "track_geometry_sha256": "126f18b5a4f4ba137da8440b276d9e77488dfa84315f1b59981072c69cb1c5e3",
   "landmark_sources_sha256": {
     "assets/processed/metal/ff-banner-a.glb": "5e23d359373618c0d894a99aa5bc399328f72263c3280f445f11fdc0bc8373b0",
     "assets/processed/metal/ff-banner-b.glb": "4cbac983a39adf7542eaef0f9d1d8ef22bf3252361cb31640adfff581f56db6a",
@@ -106,6 +106,7 @@
     "assets/processed/metal/ff-rune-post-b.glb": "0d7a6b2809438c71dd36415d44bbaf22bda3505f8207baf77d2b6d286c0b653a",
     "assets/processed/metal/ff-sign-glacier.glb": "2d483fa8f291c52d164e1590a747f7f2cea970d7698689062d2294fdc78ea9ad",
     "assets/processed/metal/ff-sign-high.glb": "7c30ac2f873b4db9a1a077935c911675648b1f762adb25bdab01b090604884f0",
+    "assets/processed/metal/ff-sign-ice.glb": "2df0259269f9ed3d03525b044cc09bab2005b6061a4eed4b0a3b2db165185bc9",
     "assets/processed/metal/ff-sign-leap.glb": "c86e071cc1fec928ed07a37187bca308dfb0329b201b71aae52a6253abdb0988",
     "assets/processed/metal/ff-sign-low.glb": "daf9168126ad21d609f07c10ebd5ee5d03f65651940fc44d4098b61c183a1280",
     "assets/processed/metal/ff-snow-bank-a.glb": "ad43641b7dd4b00c10e7d791276409e638b77049bf5304e815143cf9de6be67b",
@@ -146,7 +147,7 @@
   },
   "chunk_triangles": {
     "c01_start": 51125,
-    "c02_fang": 21027,
+    "c02_fang": 21539,
     "c03_fang": 20955,
     "c04_fang": 23890,
     "c05_split": 32944,
@@ -156,11 +157,11 @@
     "c09_rift": 29296,
     "c10_rift": 23569,
     "c11_rift": 26895,
-    "c12_collapse": 24580,
+    "c12_collapse": 25092,
     "c13_collapse": 36265,
     "c14_collapse": 34436,
     "c15_collapse": 22595,
-    "c16_valhalla": 26466,
+    "c16_valhalla": 26978,
     "c17_valhalla": 28161,
     "c18_valhalla": 30298,
     "c19_pit": 17585,

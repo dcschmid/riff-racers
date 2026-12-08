@@ -2,7 +2,7 @@
 """Sprint 6 G05: can a hazard's warning be seen at night? One pair of engine pictures per distinct warning build and track, from the road about 30 m before
 it: the quiet moment before the telegraph and the last moment before the hazard can hurt. The race clock is held (racing.review_clock), no sound is played.
 
-  python3 tools/validation/warning_shots.py --out DIR [--tracks a,b] [--size 1280x720] [--all]      needs ./tools/defold build; runs under Xvfb, private network
+  python3 tools/validation/warning_shots.py --out DIR [--tracks a,b] [--size 1280x720] [--all] [--weather heavy_snow]      needs ./tools/defold build; runs under Xvfb, private network
 
 Writes DIR/warnings.csv (how many pixels of the warning object's screen window change by more than THRESHOLD in brightness, and the brightest part of the
 window before and during the warning), DIR/sheet.png (quiet left, warning right) and the full pictures. It measures a difference, not a judgement: look at
@@ -90,7 +90,7 @@ def window(case, width, height):
     return left, upper, right, lower
 
 
-def shoot(track, name, case, clock, size, out):
+def shoot(track, name, case, clock, size, out, weather=None):
     """One engine picture through the track photo runner, on the display this process already has."""
     code = ('import sys,os;sys.path.insert(0,%r);import track_photos as t\n'
             "class Here:\n    env={k:v for k,v in os.environ.items() if k!='WAYLAND_DISPLAY'}\n    def __init__(s,*a): pass\n    def close(s): pass\n"
@@ -98,7 +98,8 @@ def shoot(track, name, case, clock, size, out):
     eye, target = (','.join('%.3f' % v for v in point) for point in camera(case))
     photo = 'pos=%s;look=%s;fov=%d;freeze=1' % (eye, target, FOV)
     command = [sys.executable, '-B', '-c', code, 'track_photos', '--track', track, '--name', name, '--size', size, '--photo', photo,
-               '--review-node', '%d:0:0' % case['node'], '--review-clock', '%.3f' % clock, '--config', 'racing.autoplay=0', '--config', 'racing.weather=off',
+               '--review-node', '%d:0:0' % case['node'], '--review-clock', '%.3f' % clock, '--config', 'racing.autoplay=0',
+               '--config', 'racing.weather_preset=%s' % weather if weather else 'racing.weather=off',
                '--config', 'racing.graphics_quality=HIGH', '--out', str(out)]
     for _ in range(3):                # the debug engine sometimes aborts while starting
         done = subprocess.run(command, cwd=ROOT, capture_output=True, text=True, timeout=420)
@@ -113,6 +114,7 @@ def main():
     p.add_argument('--tracks', default=','.join(TRACKS))
     p.add_argument('--size', default='1280x720')
     p.add_argument('--all', action='store_true', help='every hazard, not only each warning build once')
+    p.add_argument('--weather', help='a weather preset of the game, for example heavy_snow or heavy_rain (default: none)')
     a = p.parse_args()
     width, height = (int(v) for v in a.size.split('x'))
     from dev_lib.common import ensure_private_netns
@@ -128,7 +130,7 @@ def main():
         listing = subprocess.run(['luajit', '-', track, 'all' if a.all else 'builds'], input=LUA.replace('%AHEAD%', str(AHEAD)), cwd=ROOT, capture_output=True, text=True, check=True).stdout
         for case in map(json.loads, listing.splitlines()):
             box = window(case, width, height)
-            pictures = [Image.open(shoot(track, '%s-%s-%s' % (track, case['hazard'], label), case, case[label], a.size, out)).convert('L') for label in ('quiet', 'warn')]
+            pictures = [Image.open(shoot(track, '%s-%s-%s' % (track, case['hazard'], label), case, case[label], a.size, out, a.weather)).convert('L') for label in ('quiet', 'warn')]
             quiet, warn = (image.crop(box) for image in pictures)
             changed = sum(ImageChops.difference(quiet, warn).histogram()[THRESHOLD + 1:])
 

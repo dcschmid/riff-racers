@@ -1,5 +1,6 @@
 """ROAD FURNITURE: bend boards, torch posts, rune posts, the route boards at every fork and the beacons at the mouths of the three alternative routes."""
 import math
+from layout_features import at
 from layout_props import turn_at
 from tracks.frostfire_run_dress import stations, heat, flame, walk
 
@@ -56,6 +57,27 @@ def runes(P, ctx):
             name = 'ff-rune-post-b' if heat(ctx, node) > .55 else 'ff-rune-post-a'
             for side in (1, -1):
                 P.at_node('rune_post', name, node, side * (P.edge(node) + 2.3), along=along, face='road')
+
+
+def ice_signs(P, ctx):
+    """A warning triangle with a snowflake on both sides, about 45 m before every frost zone: the ice on the road is hard to tell from the asphalt (docs/visibility.md).
+    A sign keeps its distance from the warning lamps and the tall posts, so it neither hides one nor stands inside one."""
+    posts = []
+    for i in P.items + P.hardware:                              # landmarks carry {x,y,z}, the hazard hardware (life entries) a list
+        if any(k in i['asset'] for k in ('beacon', 'torch', 'banner', 'rune', 'chevron', 'sign')):
+            q = i['position']
+            x, z = (q[0], q[2]) if isinstance(q, list) else (q['x'], q['z'])
+            posts.append((x, z, 6.0 if 'beacon' in i['asset'] else 4.0))
+    for zone in P.track['grip_zones']:
+        node = ctx.node_before(zone['from'], 45.0)
+        for along in (0.0, 4.0, -4.0, 8.0, -8.0, 12.0):
+            spots = [at(ctx.nodes, node, along, side * (P.edge(node) + 2.6))[:2] for side in (-1, 1)]
+            if all(math.hypot(x - px, z - pz) >= gap for x, z in spots for px, pz, gap in posts):
+                break
+        else:
+            raise AssertionError(f"no clear spot for the ice signs of {zone['id']}")
+        for side in (-1, 1):
+            P.at_node('sign_ice', 'ff-sign-ice', node, side * (P.edge(node) + 2.6), along=along, face='back', spans=True)
 
 
 def mouths(P, ctx):

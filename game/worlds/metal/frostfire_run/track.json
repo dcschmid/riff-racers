@@ -18715,6 +18715,66 @@
     1.474538253244944,
     1.474538253244944
    ]
+  },
+  {
+   "id": "sign_ice_1",
+   "asset": "assets/processed/metal/ff-sign-ice.glb",
+   "position": {
+    "x": -4.146,
+    "y": 0.818,
+    "z": 246.702
+   },
+   "yaw": 3.6816
+  },
+  {
+   "id": "sign_ice_2",
+   "asset": "assets/processed/metal/ff-sign-ice.glb",
+   "position": {
+    "x": 27.762,
+    "y": 0.818,
+    "z": 227.577
+   },
+   "yaw": 3.6816
+  },
+  {
+   "id": "sign_ice_3",
+   "asset": "assets/processed/metal/ff-sign-ice.glb",
+   "position": {
+    "x": 309.642,
+    "y": 10.176,
+    "z": -538.867
+   },
+   "yaw": 1.501
+  },
+  {
+   "id": "sign_ice_4",
+   "asset": "assets/processed/metal/ff-sign-ice.glb",
+   "position": {
+    "x": 307.466,
+    "y": 10.176,
+    "z": -507.743
+   },
+   "yaw": 1.501
+  },
+  {
+   "id": "sign_ice_5",
+   "asset": "assets/processed/metal/ff-sign-ice.glb",
+   "position": {
+    "x": -7.803,
+    "y": 20.05,
+    "z": -429.308
+   },
+   "yaw": 3.3472
+  },
+  {
+   "id": "sign_ice_6",
+   "asset": "assets/processed/metal/ff-sign-ice.glb",
+   "position": {
+    "x": 26.656,
+    "y": 20.05,
+    "z": -436.493
+   },
+   "yaw": 3.3472
   }
  ],
  "marks": {
@@ -18842,6 +18902,7 @@
   "assets/processed/metal/ff-rune-post-b.glb",
   "assets/processed/metal/ff-sign-glacier.glb",
   "assets/processed/metal/ff-sign-high.glb",
+  "assets/processed/metal/ff-sign-ice.glb",
   "assets/processed/metal/ff-sign-leap.glb",
   "assets/processed/metal/ff-sign-low.glb",
   "assets/processed/metal/ff-snow-bank-a.glb",

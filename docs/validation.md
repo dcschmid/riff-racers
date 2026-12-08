@@ -81,6 +81,11 @@ Hazards are checked in Lua geometry; they have no Bullet collision object. At ru
 `tools/validation/crowd_contract.py` keeps every crowd block and stand, with the surface of its real model, out of the road up to the barrier line, the
 shortcut routes and the pit lane, and holds each track to the triangle budgets of [crowd-lod](crowd-lod.md). Run it alone to see all five tracks.
 
+## Ice announcement
+
+`tests/test_ice_signs.py` requires a warning sign on both sides of the road, 25 to 70 m before every ice zone of every track. The whole standard for warnings,
+flashing and the low-poly look is in [visibility](visibility.md).
+
 ## `--quick` is not a release gate
 
 It skips what takes 30 s or more per module (`lua_modules.SLOW`: the track simulations and a few soak tests), the GLB pass and the two long Python
