@@ -983,6 +983,16 @@
       "candidate_sha256": "483b4b95dcfcd806f2e41a0189b5b299de65e2e0fb7794e8d7c2185edeb48e87",
       "generation_method": "text",
       "gaf_commit": "96e642555faf4f75c5d92f3a768c1263cffa381f"
+    },
+    {
+      "id": "ipoly3d-lowpoly-concert-props",
+      "creator": "iPoly3D",
+      "url": "https://opengameart.org/content/lowpoly-concert-props",
+      "license": "CC0-1.0",
+      "license_file": "assets/audio/licenses/CC0-1.0.txt",
+      "source": "assets/source/ipoly3d/lowpoly_concert_pack.zip",
+      "sha256": "d62ff561818f52a1075debb5f71a7785200d9c7e8e0f6d2340f770f5113a57cd",
+      "modifications": "Speakers (speaker.004/005/006), stage deck (stage.004) and barricade taken from the glTF export: textures, UVs and materials dropped, recoloured to the Iron Chorus vertex palette, zero-area faces removed, edges from 45 degrees sharp, assembled with original project geometry (trusses, lamps, cone rings, plinth, mast, backdrop) into iron-pa-stack, iron-pa-truss and iron-side-stage (masters in assets/blender/metal, GLB in assets/processed/metal). The pack's own trusses are not used. The pack's README with its license statement is kept unchanged as assets/licenses/ipoly3d-concert-props.txt."
     }
   ],
   "local_assets": [

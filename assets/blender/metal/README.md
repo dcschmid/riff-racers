@@ -3,6 +3,18 @@
 
 # Metal world reusable production kits
 
+## Iron Chorus stage modules from CC0 concert props (2026-12-08, Sprint 6 A03)
+
+Three modules at human scale (the track's own towers are 17 to 35 m), built in the live Blender session from iPoly3D's LowPoly Concert Props (CC0, `assets/licenses/registry.json`) plus original geometry.
+**Prepared, not placed on any track.** One `Surface` material, COLOR_0 only, colours taken from the Iron Chorus speaker towers, edges from 45 degrees sharp, origin on the ground at the footprint centre,
+front = glTF +Z. No collider: a placement keeps them outside every drivable surface. Masters keep the parts as separate objects.
+
+| Module | W x H x D in m | Triangles | From the pack | Own geometry |
+| --- | --- | ---: | --- | --- |
+| `iron-pa-stack` | 3.1 x 3.8 x 1.3 | 4,942 | two bass cabinets, two columns | plinth, cone rings, bands |
+| `iron-pa-truss` | 4.0 x 7.8 x 2.0 | 3,408 | two hung double cabinets | truss mast and arm, chains, two amber blinders |
+| `iron-side-stage` | 9.4 x 6.6 x 7.1 | 6,052 | deck with stairs, three barricades, two cabinets | truss portal, five lamps, chevron backdrop, cone rings |
+
 ## Thunderforge integration kit: pit bays, loading dock, deck trestle, sector signs, cableway (2026-10-14)
 
 Fifteen original, project-authored CC0 modules (12,600 triangles in total) for the integration pass of `machine_reign`, modelled interactively through the Blender MCP in the live session, one scene per module (box, cylinder and beam builders with per-face colours written to a `FLOAT_COLOR` `Color` attribute, the

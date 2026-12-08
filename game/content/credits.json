@@ -110,6 +110,15 @@
       ]
     },
     {
+      "id": "ipoly3d",
+      "name": "LowPoly Concert Props",
+      "type": "3D ASSET",
+      "usage": "Source for the Iron Chorus stage modules",
+      "packs": [
+        "ipoly3d-lowpoly-concert-props"
+      ]
+    },
+    {
       "id": "engine",
       "name": "Racing car engine sound loops",
       "type": "SOUND EFFECTS",
