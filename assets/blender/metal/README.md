@@ -3,6 +3,19 @@
 
 # Metal world reusable production kits
 
+## Modular Iron Chorus grandstand segment (2026-12-08, Sprint 6 A04)
+
+`grandstand-lite-a` is one joined mesh: 636 triangles of structure, 1,296 of benches, 96 of lamps and 10,506 of spectators. It is split here into two layers with the same origin and footprint,
+so either can replace it in place. No external geometry (the tevy grandstand is not used). **Prepared, not placed on any track.** No collider, like the stands today; no mesh LOD.
+
+| Module | W x H x D in m | Triangles | Contents |
+| --- | --- | ---: | --- |
+| `grandstand-iron` | 16.8 x 13.0 x 15.6 | 2,412 | the existing terraces, benches and lamps in the Iron Chorus colours, plus a truss back wall, lit header and chevrons on the cheeks (visible at the ends of a row only) |
+| `grandstand-iron-crowd` | 16.7 x 11.0 x 13.9 | 10,506 | the spectators of `grandstand-lite-a`, unchanged |
+
+The names keep both under `tools/validation/crowd_contract.py` (corridor and stand-triangle checks). A `crowd-` name would count as a moving block (limit 20 per track), so use one only if the layer is animated.
+Replacing all 19 Iron Chorus stands by both layers gives 245,442 stand triangles (today 256,846, including one detailed `grandstand-tall-a`); without the crowd layer 45,828.
+
 ## Iron Chorus stage modules from CC0 concert props (2026-12-08, Sprint 6 A03)
 
 Three modules at human scale (the track's own towers are 17 to 35 m), built in the live Blender session from iPoly3D's LowPoly Concert Props (CC0, `assets/licenses/registry.json`) plus original geometry.
