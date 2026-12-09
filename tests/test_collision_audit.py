@@ -304,7 +304,7 @@ class FrostfireAuditTest(unittest.TestCase):
     def test_no_mountain_stands_over_the_pit_lane(self):
         """The pit lane lay under the snow: the ground plates (80 x 80 m, up to 3 m high) and a peak were placed by their centre, 40 m from the lane, and their bodies reached over it (the kart drove through a
         mountain, found by the pit-lane review captures of 2026-10-15). The audit looks at every vertex of every landmark against the lane's footprint (lane plus apron) up to 4.5 m above it."""
-        own = ('ff-pit-', 'tf-pit-', 'ff-barrier-a')
+        own = ('ff-pit-', 'tf-pit-', 'ff-garage', 'ff-barrier-a')
         self.assertEqual(audit.pit_intruders(self.track, own=own), [], 'a prop of the world stands over the pit lane')
         moved = json.loads(json.dumps(self.track))
         plate = next(i for i in moved['landmarks'] if i['asset'].endswith('ff-ground-snow-a.glb'))

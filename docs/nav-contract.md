@@ -20,9 +20,9 @@ classifies them. Until then the repository ids count.
 
 | Track | Main nodes / gates | Shortcuts (branch → rejoin node, entry gate) | Road jump sites (node) | Route jumps | Pit lane (in → out, bays) |
 |---|---|---|---|---|---|
-| `iron_chorus` | 368 / 18 | `amp_cut` 88→120 (7), `backstage_cut` 268→300 (15) | 329 | none | `iron_pit` 347→18, 10 |
-| `razorline_riot` | 372 / 24 | `catwalk_cut` 221→254 (17), bridge | 21 | `cut_kicker` on `catwalk_cut` | `riot_pit` 333→17, 6 |
-| `cathedral_of_ash` | 394 / 25 | `cloister_cut` 122→147 (12), `broken_gallery` 188→229 (15), bridge | 274, 305 | `gallery_kicker` on `broken_gallery` | `cathedral_pit` 355→15, 6 |
+| `iron_chorus` | 368 / 18 | `amp_cut` 88→120 (7), `backstage_cut` 268→300 (15) | 329 | none | `iron_pit` 347→21, 12 |
+| `razorline_riot` | 372 / 24 | `catwalk_cut` 221→254 (17), bridge | 25 | `cut_kicker` on `catwalk_cut` | `riot_pit` 333→22, 12 |
+| `cathedral_of_ash` | 394 / 25 | `cloister_cut` 122→147 (12), `broken_gallery` 188→229 (15), bridge | 274, 305 | `gallery_kicker` on `broken_gallery` | `cathedral_pit` 355→15, 12 |
 | `machine_reign` | 282 / 23 | `broken_bridge` 56→81 (7), bridge; `furnace_cut` 111→131 (10); `maintenance_cut` 195→211 (17) | 188 | `bridge_kicker` on `broken_bridge` | `forge_pit` 273→14, 12 |
 | `frostfire_run` | 344 / 23 | `high_road` 70→105 (9), bridge; `hellfire_leap` 145→184 (13), bridge; `glacier_cut` 220→251 (16) | 283 | `leap_kicker` on `hellfire_leap` | `frostfire_pit` 330→14, 12 |
 

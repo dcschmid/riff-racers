@@ -1,7 +1,7 @@
 """IRON CHORUS pit lane: the Festival Service Lane beside the start straight, as data (infrastructure for later pit stops).
 
 The lane leaves the racing line right after the Speaker Jump landing (on the ground, `PIT['entry_after']` nodes behind the jump's end), runs around the OUTSIDE of the finale U-turn
-and up the west side of the start straight (ten service bays on its outer side) and merges into the left edge of the straight before the arena sweep. Main grandstand on the
+and up the west side of the start straight (twelve service bays on its outer side) and merges into the left edge of the straight before the arena sweep. Main grandstand on the
 east side, then the racing road, the pit wall, the lane and the bays: the service area gives the start arena more depth.
 
 It is deliberately not a route: routes never straddle a checkpoint gate, a pit lane has to. The lane crosses the planes of the gates it passes (`pit_data.gate_spans` makes those
@@ -17,7 +17,7 @@ from pit_data import merge
 
 PIT = dict(id='iron_pit', entry_after=2, lane=8.0, offset=27.2, apron=5.2, wall=.9, stop=6.0, stop_depth=3.8,
            radius=40.0, diversion=20.0, loop=30.0, south=-100.0,
-           bays=10, pitch=10.0, merge_gap=8.0, merge_extent=62.0, merge_radius=45.0, merge_lateral=-4.0, exit_z=104.0,
+           bays=12, pitch=10.0, merge_gap=8.0, merge_extent=62.0, merge_radius=45.0, merge_lateral=-4.0, exit_z=124.0,
            flare=(7.0, 6.0, 5.2, 4.6), min_ratio=1.1, markers_extended=True)
 SPEEDS = dict(entry=19.0, lane=15.0, bay=12.5, merge=16.0, exit=21.0)
 STEP = 4.0

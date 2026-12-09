@@ -17,7 +17,7 @@ from track_geometry import main_distance
 
 SIZE.update({'tf-rail-piece': (3.4, 20.0), 'tf-cargo-train': (3.3, 56.3), 'tf-ingot-cart': (2.2, 6.3), 'vent-rotor': (3.4, 3.4), 'tf-cableway': (127.6, 8.0), 'tf-cable-car': (10.8, 4.6)})
 RAIL_PIECE = 20.0
-ROOF = 7.1                                   # top of the service bay roofs (tf-pit-bay-a/b/c)
+ROOF = 7.45                                  # top of the service garage roof (tf-garage)
 
 
 def line_spot(P, axis, length, lo, hi, seed, taken=()):
@@ -128,5 +128,5 @@ def pit_life(P, lane, bays, front, depth):
     for k, bay in enumerate(bays):
         if k % 3:
             continue                                 # every third bay: four fans (the model budget of the race collection is 256 components)
-        x, z, yaw = lane.at(bay['s'], -(front + depth / 2))
+        x, z, yaw = lane.at(bay['s'] - 2.5, -(front + depth / 2))          # on the free half of the roof, beside the garage's own roof unit
         P.deco.append(('vent-rotor', x, ROOF, z, yaw, dict(type='rotate', axis='y', speed=round(.55 + (k % 3) * .12, 3), music_gain=0, phase=round(k * .17, 3), rank=.9)))

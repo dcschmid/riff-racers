@@ -19,22 +19,30 @@ Replacing all 19 Iron Chorus stands by both layers gives 245,442 stand triangles
 ## Pit garage and team stand kit from tevy (2026-12-08, Sprint 6 A06)
 
 One garage and one pit-wall team stand per track palette, built in the live Blender session from tevy.dev's Pit Garage Block and Pit Wall Section (CC0, originals in
-`assets/source/tevy/`, licence evidence and its limits in `assets/licenses/tevy-pit-models.txt`). **Prepared, not placed on any track.** Visual only: no collider
+`assets/source/tevy/`, licence evidence and its limits in `assets/licenses/tevy-pit-models.txt`). **Placed on all five tracks** (2026-12-08, follow-up to A06). Visual only: no collider
 (lane walls come from the track data). One `Surface` material, COLOR_0, flat shaded, front = glTF +Z.
 
 | Module | W x H x D in m | Triangles | Changes against the source |
 | --- | --- | ---: | --- |
-| `{iron,razor,cath,tf,ff}-garage` | 10.0 x 8.4 x 8.2 | 1,532 | open door, empty middle shortened, scaled to the 10 m bay pitch, two light strips |
+| `iron-garage` | 10.0 x 9.75 x 8.2 | 2,552 | the shared body below plus: two speaker stacks (three cabinets with cones each) beside the bay, a stage-light truss with five lamps on the roof, a guitar pick sign |
+| `razor-garage` | 10.0 x 9.87 x 8.2 | 2,096 | shared body plus: a half-lowered roller shutter over the bay, yellow-black hazard band on the counter, a row of 20 spikes along the roof edge, two neon lightning bolts |
+| `cath-garage` | 10.0 x 8.8 x 8.2 | 2,132 | shared body plus: four stone buttress piers with pinnacles, three pointed arches over the bay, a battlement along the roof edge, six ember lanterns; the violet fascia is ash stone |
+| `tf-garage` | 10.0 x 10.65 x 8.2 | 2,696 | shared body plus: two riveted steel columns, a copper pipe run with clamps and valves along the bay, two roof chimneys (one with a glowing top), a gear sign on the roof |
+| `ff-garage` | 10.0 x 8.4 x 8.2 | 2,382 | shared body plus: a snow cap with drifts and 25 icicles, four log posts with a log header and braces, three lanterns, snow on the counter |
 | `{iron,razor,cath,tf,ff}-pit-stand` | 6.0 x 4.0 x 3.8 | 740 | size unchanged |
 
-Placement rules (measured with the modules standing in all five lanes):
+Shared body of all five (1,568 triangles): open door, empty middle shortened, scaled to the 10 m bay pitch, two light strips, a 1.1 m front counter (it stands on the lane's collision line). The track themes are added on top in the live Blender session (2026-12-09): every addition stays inside the 10 x 8.2 m footprint (front face at -4.1 m, so the counter stays the collision line), vertex colours only, alpha codes as in the surface contract (lamps and neon 0, chrome 0.5, paint 0.75, stone and rubber 1). Only the five palette recolours of the shared body differ per track.
 
-* **Garage:** position and yaw of the bay's current garage; its front then stays 4.6 to 5.2 m behind the lane edge. On Iron Chorus and Razorline Riot the number sign
-  has to move 0.6 m towards the lane, or the balcony hides it.
-* **Team stand:** replaces one 6 m piece of the road-side pit wall. **Its front always faces the lane; never take over the yaw of the piece it replaces** (on
-  Thunderforge those pieces have yaw 0, and a stand with that yaw reaches 2.55 m into the lane). Turned correctly only the canopy overhangs, 0.25 m at 3.7 m height.
-* In the engine the plain modern building reads weaker than the themed garages that are on Iron Chorus, Razorline Riot, Cathedral of Ash and Frostfire Run today;
-  Thunderforge is closest. Replacing them is the owner's call.
+Placement (`tools/asset_import/tracks/*_dress_pit.py`, `pit_dress.team_stands`):
+
+* **Garage:** 8.2 m deep, front at lateral -9.2 m (the counter is the collision line); number signs unchanged. The older `*-pit-bay-a/b/c` modules stay in the repository
+  and are no longer placed. Interior props stand in front of the back-wall benches; Thunderforge's roof fans sit at 7.45 m beside the roof unit.
+* **Team stand:** six per track, each replaces one 6 m piece of the road-side pit wall near every second bay post, or the next free piece when something stands there
+  (finish gantry). **Its front always faces the lane; never take over the yaw of the piece it replaces** (on Thunderforge those pieces have yaw 0, and a stand with
+  that yaw reaches 2.55 m into the lane). They take the place of the Iron Chorus and Razorline crew platforms.
+* **Number signs** for the new bays: `iron-pit-bay-sign-11/12`, `pit-bay-sign-7..12` (Razorline), `cath-pit-bay-sign-7..12`, same design as the existing ones.
+* The plain shared body alone made the five pit lanes look alike (owner's observation); the themed additions above give each track its own face again. The older themed `*-pit-bay-a/b/c` modules still carry more detail and stay in the repository.
+* The `.blend` masters were written from the final GLBs (one object, one `Surface` material); the file-browser path remnant in them was overwritten with `//`.
 
 ## Iron Chorus crowd pilots (2026-12-08, Sprint 6 A05)
 
@@ -262,7 +270,7 @@ magenta, all alpha 0 so they bloom; none hits the shader's amber accent code). T
 | cath-far-tower-a / -b, cath-far-nave-a / -b, cath-far-spire | 13.4 x 91.8 / 55.3 / 60.0 x 74 / 12.0 x 59.0 | 302 / 288 / 992 / 992 / 182 | far ring: towers, nave silhouettes and a spire for the horizon |
 | cath-ground-plate-a / -b | 28.0 x 0.1 x 28.0 | 100 / 52 | flat flagstone plates on the ground so it has form instead of a flat floor |
 | cath-pit-wall-a / -b / -c / -nose | 6.2 x 1.3 / 3.4 / 2.1 / 3.2 x 1.2 | 48 / 92 / 208 / 46 | pit lane wall in three heights and the nose |
-| cath-pit-bay-a / -b / -c / -end, cath-pit-bay-sign-1..6 | 10.5 x 9.6 x 8.5 / 0.8 x 7.6 x 8.2 / 3.0 x 1.8 x 0.4 | 316 / 352 / 348 / 22 / 60-114 | pit bays (three variants), the end cap and six numbered bay signs (digits as geometry) |
+| cath-pit-bay-a / -b / -c / -end, cath-pit-bay-sign-1..12 | 10.5 x 9.6 x 8.5 / 0.8 x 7.6 x 8.2 / 3.0 x 1.8 x 0.4 | 316 / 352 / 348 / 22 / 60-114 | pit bays (three variants), the end cap and twelve numbered bay signs (digits as geometry) |
 | cath-pit-gantry-entry / -exit, cath-pit-sign-entry / -lane | 13.3 x 15.9 x 1.9 / 6.0 x 6.8 x 1.1 / 3.6 x 2.7 x 0.6 | 622 / 536 / 177 / 256 | entry and exit gantries with lit text, the PIT sign at the entry and the lane sign |
 | cath-pit-lamp, cath-pit-post, cath-pit-crew-a / -b | 2.3 x 11.8 x 1.6 / 0.4 x 1.0 x 0.4 / 0.8 x 1.7 x 1.2 | 136 / 32 / 144 / 92 | lamp mast, post, pit crew figures |
 
@@ -339,7 +347,7 @@ Emissive parts use cold white, electric blue, violet, red and green, never the s
 | iron-pit-wall-nose | 4.0 x 2.1 x 1.0 | 184 | stepped, tapered end piece with hazard blocks and a red beacon where a pit wall meets the racing barrier (tall end at the wall, low end at the barrier) |
 | iron-pit-bay-a / -b / -c | 10.5 x 7.6-9.1 x 8.2 | 7,252 / 6,488 / 6,092 | service bay, 10 m wide, 7 m deep, open front behind a flight-case counter that is also the collision line: an amp-cabinet back wall (twelve cones), a truss roof with corrugated sheets, a red fascia, work lights, PA clusters, corner columns and a lit IRON CHORUS plate. a: tool cabinets, a monitor desk, a tyre rack, a jack, a drum, vent stack and AC units. b: a workbench with a vise and crates, parts shelves, a compressor, a cable reel, a battery cart, an antenna mast with a beacon. c: an engine hoist, a flight-case speaker stack, a loft with a ladder, roof horns and a flag |
 | iron-pit-bay-end | 0.9 x 6.0 x 8.2 | 184 | closing post, divider and roof end of the bay row (used at both ends) |
-| iron-pit-bay-sign-1 ... -10 | 2.9 x 1.6 x 0.2 | 576 ... 1,336 | hanging BAY n plates with extruded, emissive numerals |
+| iron-pit-bay-sign-1 ... -12 | 2.9 x 1.6 x 0.2 | 576 ... 1,336 | hanging BAY n plates with extruded, emissive numerals |
 | iron-pit-gantry-entry / -exit | 12.7 x 9.7 x 1.3 | 2,544 / 2,156 | truss gantries over the lane: lattice pylons (the two collision boxes per gantry come from the track data), a lit PIT ENTRY / PIT EXIT sign with red / green triangles and a lamp row, a spot rig and a skull crest with horns |
 | iron-pit-truss-light | 16.2 x 8.7 x 1.0 | 1,480 | overhead service truss from the post of a bay across the lane to a pylon in the pit wall zone (clear height 7.2 m), three work lamps, two PA cabinets and a beacon |
 | iron-pit-crew-platform | 6.6 x 3.5 x 4.5 | 1,116 | the pit wall deck in the pocket between the racing barrier and the lane: canopy, a strategy desk with three monitors, stools, rails, steps, a lit PIT WALL plate on the track side |
@@ -366,7 +374,7 @@ face that looks at the lane / the driver. Everything is placed from the lane dat
 | pit-wall-nose | 4.0 × 1.9 × 0.9 | 552 | stepped, tapered end piece with hazard blocks and a red beacon where a pit wall meets the racing barrier (mouth and tail) |
 | pit-bay-a / -b / -c | 10.5-11.2 × 6.6-9.1 × 8.2 | 5,456 / 4,012 / 5,072 | service bay, 10 m wide, 7 m deep, open front behind a counter-high wall that is also the collision line: fascia (crimson or graphite), cross trusses, work lamps, back wall with a poster, ribs, louvres, service door and riser pipe, roof furniture (vent stack, AC units, an antenna mast with a beacon, speaker horns, a flag). a: tool cabinets, monitor desk, tyre rack, jack, drum. b: workbench with vise and crates, parts shelves, compressor, cable reel, battery cart. c: tyre stacks, engine hoist, speaker stack, a loft with a ladder |
 | pit-bay-end | 0.9 × 5.7 × 8.2 | 576 | closing post, divider and roof end of the bay row |
-| pit-bay-sign-1 ... -6 | 2.9 × 1.2 × 0.3 | 668 ... 1,240 | hanging BAY n plates with extruded, emissive numerals |
+| pit-bay-sign-1 ... -12 | 2.9 × 1.2 × 0.3 | 668 ... 1,240 | hanging BAY n plates with extruded, emissive numerals |
 | pit-gantry-entry / -exit | 12.7 × 8.2 × 1.3 | 2,192 / 1,804 | truss gantries over the lane (8 m clear), lit PIT ENTRY / PIT EXIT sign with red / green triangles and status lamps; two collision boxes per gantry come from the track data |
 | pit-truss-light | 16.2 × 8.5 × 1.0 | 1,188 | overhead service truss from the post of a bay across the lane to a pylon in the pit wall zone (clear height 7.2 m), three work lamps and a beacon |
 | pit-crew-platform | 6.4 × 3.6 × 4.4 | 1,776 | the pit wall deck in the pocket between the racing barrier and the lane: canopy, a strategy desk with three monitors, stools, rails, stairs, a lit PIT WALL plate on the track side |

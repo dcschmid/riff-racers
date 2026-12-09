@@ -1,7 +1,7 @@
 """RAZORLINE RIOT pit lane (Round 4): the service lane beside the start straight, as data.
 
 The lane leaves the racing line on the Riot Finale straight (`PIT['entry_before']` m before the chicane), loops OUTSIDE the last right-hander, runs parallel to the start
-straight beside the Riot Arena (six service bays on the outer side) and merges into the left edge of the straight before the Riot Kicker.
+straight beside the Riot Arena (twelve service bays on the outer side) and merges into the left edge of the straight before the Riot Kicker.
 
 It is deliberately not a route: routes never straddle a checkpoint gate, a pit lane has to. The lane crosses the planes of gates 23, 24, 1 and 2
 instead, so those four gates carry a lateral `span` that covers the lane (`razorline_pit_data.gate_spans`); the racing line and the lane share
@@ -17,7 +17,7 @@ from pit_data import merge
 
 PIT = dict(id='riot_pit', entry_before=90.0, lane=8.0, offset=26.2, apron=5.2, wall=.9, stop=6.0, stop_depth=3.8,
            radius=40.0, loop=36.0, south=-103.0, diversion=24.0,
-           bays=6, pitch=10.0, first_bay=-40.0, merge_start=20.0, merge_end=94.0, merge_radius=50.0, merge_lateral=-4.0,
+           bays=12, pitch=10.0, first_bay=-66.0, merge_start=55.0, merge_end=122.0, merge_radius=50.0, merge_lateral=-4.0,
            flare=(7.0, 6.0, 5.2, 4.6), min_ratio=1.1)
 SPEEDS = dict(entry=19.0, lane=15.0, bay=12.5, merge=16.0, exit=21.0)
 STEP = 4.0

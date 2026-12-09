@@ -47,7 +47,8 @@ end
 local ALLOWED={
     -- the ramps and exits of the shortcut routes are narrow decks (5.8 to 9 m) with a gap in them: the flame towers stand beside the deck by design (Razorline's Catwalk Cut: the towers flank the landing deck
     -- 2.7 to 3 m outside its edge, the fire pit lies 4 m BELOW the gap, `over` 22 at -4 m: not at deck height; Frostfire Run's Hellfire Leap is named after the flames at its sides)
-    ["razorline_riot:route_ramp:cut_kicker"]={over_low=0,at_edge=10},
+    -- (11, was 10, since the twelve-bay pit lane: the same flame towers stand there; the inner core of a small flame goes to every third one by its running number, which moved by one)
+    ["razorline_riot:route_ramp:cut_kicker"]={over_low=0,at_edge=11},
     ["frostfire_run:route_ramp:leap_kicker"]={over_low=0,at_edge=7},
     ["frostfire_run:route_exit:hellfire_leap"]={over_low=0,at_edge=1},
 }

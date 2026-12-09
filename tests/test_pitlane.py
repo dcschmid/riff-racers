@@ -83,19 +83,19 @@ class RazorlinePitLane(PitLaneValidation, unittest.TestCase):
     TRACK = 'game/worlds/metal/razorline_riot/track.json'
     GATES = [22, 23, 24, 1, 2]
     SPAN_GATE = 'gate_24'
-    BAYS = 6
+    BAYS = 12
 
 
 class IronChorusPitLane(PitLaneValidation, unittest.TestCase):
     TRACK = 'game/worlds/metal/track.json'
     GATES = [18, 1, 2]
     SPAN_GATE = 'gate_18'
-    BAYS = 10
+    BAYS = 12
     SHORTCUT_ENTRY = 200
 
     def test_extended_markers_for_the_pit_stop_task(self):
         ids = [m['id'] for m in self.track['pitlane']['markers']]
-        for name in ('pit_lane_begin', 'pit_lane_end', 'pit_merge') + tuple(f'pit_bay_{k:02d}' for k in range(1, 11)):
+        for name in ('pit_lane_begin', 'pit_lane_end', 'pit_merge') + tuple(f'pit_bay_{k:02d}' for k in range(1, 13)):
             self.assertIn(name, ids)
         order = {m['id']: m['s'] for m in self.track['pitlane']['markers']}
         self.assertTrue(order['pit_entry'] < order['pit_lane_begin'] < order['pit_bay_01'] < order['pit_bay_10'] < order['pit_lane_end'] <= order['pit_merge'] < order['pit_exit'])

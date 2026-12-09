@@ -1,7 +1,7 @@
 {
   "c01_start": {
     "objects": 459,
-    "triangles": 69278
+    "triangles": 82618
   },
   "c02_climb": {
     "objects": 173,
@@ -69,7 +69,7 @@
   },
   "c18_pit": {
     "objects": 283,
-    "triangles": 42462
+    "triangles": 49322
   },
   "ground": {
     "objects": 1,

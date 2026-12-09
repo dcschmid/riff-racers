@@ -49,8 +49,8 @@ The sides swap between the two jumps. `special.lua` lets the AI choose by skill 
 
 ## Pit lane
 
-A pit lane in the finale (`cathedral_pit.py`, `pit_data.build`): the entry 90 m before the finale chicane, a one-way lane with six bays (pitch 10 m) and a merge back onto the start
-straight with a flared exit. The lane description is the Razorline one (`PIT` dict), adapted: entry/exit gantries with lit text, bay signs 1-6, walls, lamps and crew.
+A pit lane in the finale (`cathedral_pit.py`, `pit_data.build`): the entry 90 m before the finale chicane, a one-way lane with twelve bays (pitch 10 m; since 2026-12-08 the south loop lies 36 m further out so the bay row can grow backwards, 420 m of lane, merge unchanged) and a merge back onto the start
+straight with a flared exit. The lane description is the Razorline one (`PIT` dict), adapted: entry/exit gantries with lit text, bay signs 1-12, walls, lamps and crew.
 It has no pit-stop gameplay yet (later hooks only); `tests/cathedral_pit.lua` (75 assertions) checks the entry and exit windows and the bay geometry,
 `tests/cathedral_exploit.lua` (29) the anti-exploit rules (the lane cannot be used to gain a lap or skip a gate). `./tools/defold pit-probe --track cathedral_of_ash` drives the lane in the real engine.
 

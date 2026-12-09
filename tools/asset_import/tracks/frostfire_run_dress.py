@@ -149,7 +149,7 @@ def dress(P, ctx):
     if gone:                                                     # a mesh that reaches into the kart volume of a deck or a corridor (a peak's flank, an ice slab, a crystal) is not drawn
         P.items = [item for item in P.items if item['id'] not in gone]
         P.skips['route_intruder'] = len(gone)
-    gone = {hit[0] for hit in collision_audit.pit_intruders(dict(P.track, landmarks=P.items), own=('ff-pit-', 'tf-pit-', 'ff-barrier-a'))}
+    gone = {hit[0] for hit in collision_audit.pit_intruders(dict(P.track, landmarks=P.items), own=('ff-pit-', 'tf-pit-', 'ff-garage', 'ff-barrier-a'))}
     if gone:                                                     # a ground plate or a peak whose body reaches over the pit lane (its centre stood 40 m away, which the placer's clearance does not see): the kart drove through a mountain
         P.items = [item for item in P.items if item['id'] not in gone]
         P.skips['pit_intruder'] = len(gone)

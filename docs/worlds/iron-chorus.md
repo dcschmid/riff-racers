@@ -120,16 +120,16 @@ Infrastructure for later pit stops; **no pit-stop mechanics, speed limit or AI u
 - **Entry.** The lane leaves the racing line on the ground, 2 nodes after the Speaker Jump landing deck has come down (node 347, x 47.6 z -81.2), before the finale U-turn.
   The mouth is flared; an entry board stands in the pocket behind the fork facing the oncoming road, a `PIT LANE` board at the mouth, the `PIT ENTRY` gantry on
   `pit_speed_start` and marker posts along the flare.
-- **Route.** It runs around the *outside* of the finale U-turn and up the west side of the start straight and never crosses the racing line. It is 276 m long and 8 m wide
-  (the straight is 18 m); the racing line it replaces is 219 m, so the lane is 1.26 times as long and can never be the shortcut (`PIT['min_ratio']` 1.1, validator rule).
+- **Route.** It runs around the *outside* of the finale U-turn and up the west side of the start straight and never crosses the racing line. It is 296 m long and 8 m wide
+  (the straight is 18 m); the racing line it replaces is 237 m, so the lane is 1.25 times as long and can never be the shortcut (`PIT['min_ratio']` 1.1, validator rule).
   A 0.9 m pit wall with a barrier separates it from the road.
-- **Bays.** Ten service bays (`pit_bay_01` ... `pit_bay_10`, pitch 10 m, 6 x 3.8 m stop zones, a 5.2 m apron, garages 10 x 5.2 m) on the outer (west) side, numbered on the
-  asphalt and on signs. Bay 1 sits at z -61, bay 10 at z 29, on the lane axis x -27.2. Modular kit: `iron-pit-*` assets (32 GLBs, see `assets/blender/metal/README.md`).
-- **Merge.** After the bay row and an 8 m merge gap a 62 m merge eases the lane into the left edge of the start straight before the arena sweep (`pit_merge`, `pit_exit`, node 18);
+- **Bays.** Twelve service bays (`pit_bay_01` ... `pit_bay_12`, pitch 10 m, 6 x 3.8 m stop zones, a 5.2 m apron, garages 10 x 5.2 m) on the outer (west) side, numbered on the
+  asphalt and on signs. Bay 1 sits at z -61, bay 12 at z 49, on the lane axis x -27.2. Modular kit: `iron-pit-*` assets (32 GLBs, see `assets/blender/metal/README.md`).
+- **Merge.** After the bay row and an 8 m merge gap a 62 m merge eases the lane into the left edge of the start straight before the arena sweep (`pit_merge`, `pit_exit`, node 21);
   the `PIT EXIT` gantry stands on `pit_speed_end` and a `MERGE` board before the tail.
 - **Hooks (`track.pitlane.markers`, `track.pitlane.bays`, `track.pitlane.ai_route`; nothing reads them yet).** Brief name -> data: `PIT_ENTRY` = `pit_entry` (s 0), `PIT_SPEED_LIMIT_START` = `pit_speed_start`
-  (under the entry gantry), `PIT_LANE_BEGIN` = `pit_lane_begin`, `PIT_STALL_01..10` = `pit_bay_01..10` (ten stalls built; the bay count is `PIT['bays']` and the generator
-  raises if the loop no longer fits before the bay row, a count of 12 was not tried), `SERVICE_POINT` = per bay the `lane` point beside the stop and its `zone` (6 x 3.8 m) and `garage` box, `PIT_LANE_END` = `pit_lane_end`,
+  (under the entry gantry), `PIT_LANE_BEGIN` = `pit_lane_begin`, `PIT_STALL_01..12` = `pit_bay_01..12` (twelve stalls since 2026-12-08; the bay count is `PIT['bays']` and the generator
+  raises if the loop no longer fits before the bay row), `SERVICE_POINT` = per bay the `lane` point beside the stop and its `zone` (6 x 3.8 m) and `garage` box, `PIT_LANE_END` = `pit_lane_end`,
   `PIT_SPEED_LIMIT_END` = `pit_speed_end` (under the exit gantry), `PIT_MERGE` = `pit_merge`, `PIT_EXIT` = `pit_exit`; `pit_timing` is the finish line seen from the lane.
   The AI pit line is `pitlane.ai_route` (authored speeds 19 / 15 / 12.5 / 16 / 21 m/s); the race AI does not use it (only the `lap-probe` profile `pit:<laps>` and the `convoy` pit probe do); 8 pit respawns.
 - **Checkpoints.** The lane is a second way through the same gates (`18 -> 1 -> 2`): the gates it crosses carry a lateral `span` (`gate_1` and `gate_18` are wider than their road), there is

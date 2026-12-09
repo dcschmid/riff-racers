@@ -1,7 +1,7 @@
 {
   "c01_start": {
     "objects": 496,
-    "triangles": 51125
+    "triangles": 70649
   },
   "c02_fang": {
     "objects": 160,
@@ -73,7 +73,7 @@
   },
   "c19_pit": {
     "objects": 146,
-    "triangles": 17585
+    "triangles": 27457
   },
   "ground": {
     "objects": 1,
