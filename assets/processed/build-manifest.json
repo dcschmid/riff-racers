@@ -1,5 +1,5 @@
 {
-  "track_geometry_sha256": "8128009516b726f6ca8b084cfb5d1199b64579c1a437c4881e99f470c2870015",
+  "track_geometry_sha256": "88a97d53db540bb09cd87b55faab569b6c458c1d1b979660bdafd453f921bcb9",
   "landmark_sources_sha256": {
     "assets/processed/metal/amp-gantry.glb": "b85fcccac0463118c6385233055ddc09033ca7962ddef9400cca0ab52903a695",
     "assets/processed/metal/amp-rack-tower.glb": "de3508aa0cfe9ccbefb5253e03f7b639b40f50108d0e4bcb9d65d04da66817f0",
@@ -118,7 +118,7 @@
     "c11_backstage": 60148,
     "c12_backstage": 69896,
     "c13_jump": 42884,
-    "c14_jump": 98124,
+    "c14_jump": 100056,
     "c15_finale": 200282,
     "ground": 12,
     "far_ne": 1833,

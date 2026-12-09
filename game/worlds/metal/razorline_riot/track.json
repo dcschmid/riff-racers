@@ -12163,6 +12163,16 @@
    "yaw": 1.4362
   },
   {
+   "id": "pit_sign_approach_1",
+   "asset": "assets/processed/metal/pit-sign-entry.glb",
+   "position": {
+    "x": 186.315,
+    "y": 0.0,
+    "z": -96.111
+   },
+   "yaw": 1.7104
+  },
+  {
    "id": "pit_marker_1",
    "asset": "assets/processed/metal/pit-marker-post.glb",
    "position": {

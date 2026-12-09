@@ -14,7 +14,7 @@ lateral from the straight, the west side), the pocket between the racing barrier
 import math
 from tracks.iron_chorus_pit import PIT
 from pit_data import at_s, barrier_distance
-from pit_dress import Lane, put, pylon_boxes, team_stands
+from pit_dress import Lane, put, pylon_boxes, team_stands, mouth_sign
 from ghost_colliders import vertices
 
 GARAGE_DEPTH = 8.2
@@ -177,6 +177,7 @@ def approach(P, ctx, lane):
                 placed = (x, z)
     if placed:
         put(P, 'pit_sign_entry', 'iron-pit-sign-entry', placed[0], placed[1], lane.h[0] + math.pi, radius=4.0)
+    mouth_sign(P, ctx, lane, 'iron-pit-sign-entry')
     for k in range(6):
         x, z, yaw = lane.at(16.0 + k * 6.0, -(lane.pit['points'][min(len(lane.pts) - 1, 4 + k * 2)]['left'] + 1.3))
         if barrier_distance(ctx, x, z) > 1.4:

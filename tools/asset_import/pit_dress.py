@@ -80,3 +80,34 @@ def team_stands(P, lane, name, pieces, pitch, bays):
                 out.add(i)
                 break
     return out
+
+
+def mouth_sign(P, ctx, lane, asset, reach=14.0):
+    """The pit board on the racing road itself, 20 to 65 m before the lane's mouth, outside the barrier on the side the lane leaves to, facing the oncoming field (Sprint 6 P01).
+    The spot with the most free ground around it wins (landmarks already on the track count with their reserved radius, so a speaker tower never hides the board); `reach` is the
+    clearance in metres from every reserved footprint that ends the search."""
+    from pit_data import barrier_distance
+    node = lane.pit['entry_node']
+    mx, mz, _ = ctx.frame(node)
+    probe = lane.at(min(lane.s[-1], 40.0))
+    best = None
+    for meters in (45.0, 40.0, 35.0, 50.0, 30.0, 55.0, 25.0, 60.0, 20.0, 65.0):
+        back = ctx.node_before(node, meters)
+        x0, z0, yaw = ctx.frame(back)
+        side = 1.0 if (probe[0] - mx) * math.cos(yaw) - (probe[1] - mz) * math.sin(yaw) > 0 else -1.0     # right-positive lateral, like the frame helpers
+        if P.elev and P.node_y(back) > 1.5:               # on a bridge, jump deck or descent the ground beside the road is not at the road's height: the board would hang or sink
+            continue
+        n = ctx.nodes[back - 1]
+        edge = n['width'] / 2 + n.get('shoulder', ctx.meta['shoulder'])
+        for extra in (4.5, 5.5, 6.5, 8.0, 10.0, 12.0):
+            x, z, _ = ctx.frame(back, 0.0, side * (edge + extra))
+            if barrier_distance(ctx, x, z) < extra - 1.0:
+                continue
+            free = min((math.hypot(x - ox, z - oz) - orad for ox, oz, orad in P.occupied), default=math.inf)
+            if best is None or free > best[0]:
+                best = (free, x, z, yaw, P.node_y(back) if P.elev else 0.0)
+            if free >= reach:
+                return put(P, 'pit_sign_approach', asset, x, z, yaw + math.pi, y=P.node_y(back) if P.elev else 0.0, radius=3.0)
+    if best:
+        return put(P, 'pit_sign_approach', asset, best[1], best[2], best[3] + math.pi, y=best[4], radius=3.0)
+    return None

@@ -11071,6 +11071,16 @@
       "yaw": 1.2495
     },
     {
+      "id": "pit_sign_approach_1",
+      "asset": "assets/processed/metal/iron-pit-sign-entry.glb",
+      "position": {
+        "x": 55.214,
+        "y": 0.505,
+        "z": -55.527
+      },
+      "yaw": 0.9721
+    },
+    {
       "id": "pit_marker_1",
       "asset": "assets/processed/metal/iron-pit-marker-post.glb",
       "position": {

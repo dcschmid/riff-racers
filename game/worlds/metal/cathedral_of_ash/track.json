@@ -12949,6 +12949,16 @@
    "yaw": 1.2624
   },
   {
+   "id": "pit_sign_approach_1",
+   "asset": "assets/processed/metal/cath-pit-sign-entry.glb",
+   "position": {
+    "x": 193.669,
+    "y": 1.127,
+    "z": -78.396
+   },
+   "yaw": 1.6057
+  },
+  {
    "id": "pit_marker_1",
    "asset": "assets/processed/metal/cath-pit-post.glb",
    "position": {

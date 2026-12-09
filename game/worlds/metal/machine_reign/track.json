@@ -7204,6 +7204,16 @@
    "yaw": 3.0783
   },
   {
+   "id": "pit_sign_approach_1",
+   "asset": "assets/processed/metal/tf-pit-sign-entry.glb",
+   "position": {
+    "x": -19.5,
+    "y": 0.0,
+    "z": -169.473
+   },
+   "yaw": 3.1416
+  },
+  {
    "id": "pit_marker_1",
    "asset": "assets/processed/metal/tf-pit-post.glb",
    "position": {
@@ -11179,16 +11189,6 @@
    "yaw": 1.5708
   },
   {
-   "id": "floodlight_3",
-   "asset": "assets/processed/metal/tf-floodlight-tower.glb",
-   "position": {
-    "x": -23.5,
-    "y": 0.0,
-    "z": -168.105
-   },
-   "yaw": 1.5708
-  },
-  {
    "id": "containers_3",
    "asset": "assets/processed/metal/tf-container-stack-a.glb",
    "position": {
@@ -11199,7 +11199,7 @@
    "yaw": 1.5708
   },
   {
-   "id": "floodlight_4",
+   "id": "floodlight_3",
    "asset": "assets/processed/metal/tf-floodlight-tower.glb",
    "position": {
     "x": -23.5,

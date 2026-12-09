@@ -131,6 +131,21 @@ class PitLaneValidation:
         self.assertTrue(any('entry gantry landmark' in e for e in self.errors(no_gantry)))
         self.assertTrue(any('not on the speed_start marker' in e for e in self.errors(moved)))
 
+    def test_reject_a_missing_or_misplaced_approach_board(self):
+        def none(t): t['landmarks'] = [m for m in t['landmarks'] if not m['id'].startswith('pit_sign_approach')]
+        def on_road(t):
+            for m in t['landmarks']:
+                if m['id'].startswith('pit_sign_approach'):
+                    i = min(range(len(t['points'])), key=lambda k: (t['points'][k]['x'] - m['position']['x']) ** 2 + (t['points'][k]['z'] - m['position']['z']) ** 2)
+                    m['position']['x'], m['position']['z'] = t['points'][i]['x'], t['points'][i]['z']
+        def too_close(t):
+            e = t['points'][t['pitlane']['entry_node'] - 1]
+            for m in t['landmarks']:
+                if m['id'].startswith('pit_sign_approach'): m['position']['x'], m['position']['z'] = e['x'] + 6.0, e['z'] + 6.0
+        self.assertTrue(any('pit_sign_approach' in e for e in self.errors(none)))
+        self.assertTrue(any('stands on the racing road' in e for e in self.errors(on_road)))
+        self.assertTrue(any('approach board is' in e for e in self.errors(too_close)))
+
 
 class RazorlinePitLane(PitLaneValidation, unittest.TestCase):
     TRACK = 'game/worlds/metal/razorline_riot/track.json'

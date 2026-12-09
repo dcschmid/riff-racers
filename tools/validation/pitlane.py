@@ -21,6 +21,7 @@ LIMIT_LEAD = 21.0                    # the enforced limit is reached at most thi
 GANTRY_REACH = 1.0                   # the entry gantry stands on the speed_start marker (it cannot stand earlier: its pylons would be in the racing road)
 WALL_START = 10.0                    # the wall between lane and racing road starts at most this far behind the gantry (the gantry's pylons close the mouth up to there)
 SIGN_REACH = 60.0                    # the entry sign stands within this many metres of the lane along the lane's first stretch
+BOARD_MIN, BOARD_MAX = 18.0, 70.0    # the approach board stands this far before the mouth along the road, metres
 
 
 def _length(points, key=lambda p: p):
@@ -231,3 +232,17 @@ def entry_rules(track, need):
         p = signs[0]['position']
         near = min(math.hypot(p['x'] - q['x'], p['z'] - q['z']) for q in pts[: max(2, int(SIGN_REACH // 4))])
         need(near <= 20.0, f'pit entry: the entry sign is {near:.0f} m from the first {SIGN_REACH:.0f} m of the lane')
+    # A board on the racing road itself, 18 to 70 m before the mouth, outside the barrier: the first thing a driver reads of the lane.
+    boards = [m for m in marks if m.get('id', '').startswith('pit_sign_approach')]
+    need(len(boards) == 1, f'pit entry: expected one pit_sign_approach landmark before the mouth, found {len(boards)}')
+    if boards:
+        p = boards[0]['position']
+        road = track['points']
+        n, mouth = len(road), pit['entry_node'] - 1
+        i = _nearest_node(track, p['x'], p['z'])
+        behind = (road[mouth].get('distance', 0.0) - road[i].get('distance', 0.0)) % track.get('length', 1e9) if 'distance' in road[mouth] else None
+        if behind is None:
+            behind = sum(math.hypot(road[(k + 1) % n]['x'] - road[k % n]['x'], road[(k + 1) % n]['z'] - road[k % n]['z']) for k in range(i, i + (mouth - i) % n))
+        need(BOARD_MIN <= behind <= BOARD_MAX, f'pit entry: the approach board is {behind:.0f} m before the mouth, expected {BOARD_MIN:.0f} to {BOARD_MAX:.0f} m')
+        edge = road[i]['width'] / 2 + road[i].get('shoulder', track.get('shoulder', 0.0))
+        need(math.hypot(p['x'] - road[i]['x'], p['z'] - road[i]['z']) >= edge + 2.0, 'pit entry: the approach board stands on the racing road')

@@ -13,7 +13,7 @@ LEFT of the start straight (negative lateral from the straight), the pocket betw
 import math
 from tracks.razorline_pit import PIT
 from tracks.razorline_pit_data import at_s, arclength, headings, barrier_distance
-from pit_dress import right_xz, Lane, put, pylon_boxes, team_stands
+from pit_dress import right_xz, Lane, put, pylon_boxes, team_stands, mouth_sign
 from ghost_colliders import vertices
 from tracks import razorline_dress_life as life_dress
 
@@ -167,6 +167,7 @@ def approach(P, ctx, lane):
                 placed = (x, z)
     if placed:
         put(P, 'pit_sign_entry', asset('pit-sign-entry'), placed[0], placed[1], lane.h[0] + math.pi, radius=4.0)
+    mouth_sign(P, ctx, lane, asset('pit-sign-entry'))
     for k in range(6):
         x, z, yaw = lane.at(16.0 + k * 6.0, -(lane.pit['points'][min(len(lane.pts) - 1, 4 + k * 2)]['left'] + 1.3))
         if barrier_distance(ctx, x, z) > 1.4:

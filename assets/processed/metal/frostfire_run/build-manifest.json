@@ -1,5 +1,5 @@
 {
-  "track_geometry_sha256": "a87314bbe8d868625d7ebefdefc51e014b4764444d5018a1c7ad56bfe8fccbab",
+  "track_geometry_sha256": "45dac939a80dff3ecb66d76255f67909fea69cca1b8c6c791570c00996a1ca9c",
   "landmark_sources_sha256": {
     "assets/processed/metal/ff-banner-a.glb": "5e23d359373618c0d894a99aa5bc399328f72263c3280f445f11fdc0bc8373b0",
     "assets/processed/metal/ff-banner-b.glb": "4cbac983a39adf7542eaef0f9d1d8ef22bf3252361cb31640adfff581f56db6a",
@@ -162,7 +162,7 @@
     "c15_collapse": 22595,
     "c16_valhalla": 26978,
     "c17_valhalla": 28161,
-    "c18_valhalla": 30298,
+    "c18_valhalla": 30634,
     "c19_pit": 27457,
     "ground": 12,
     "far_ne": 4282,

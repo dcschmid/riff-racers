@@ -8987,6 +8987,16 @@
    "yaw": 3.0783
   },
   {
+   "id": "pit_sign_approach_1",
+   "asset": "assets/processed/metal/ff-pit-sign-entry.glb",
+   "position": {
+    "x": -15.636,
+    "y": 0.0,
+    "z": -165.034
+   },
+   "yaw": 2.9471
+  },
+  {
    "id": "pit_marker_1",
    "asset": "assets/processed/metal/ff-pit-post.glb",
    "position": {
