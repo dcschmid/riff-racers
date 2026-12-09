@@ -131,6 +131,29 @@ class PitLaneValidation:
         self.assertTrue(any('entry gantry landmark' in e for e in self.errors(no_gantry)))
         self.assertTrue(any('not on the speed_start marker' in e for e in self.errors(moved)))
 
+    def test_reject_slots_that_break_the_twelve_slot_contract(self):
+        def eleven(t): t['pitlane']['bays'].pop()
+        def renamed(t): t['pitlane']['bays'][3]['id'] = 'pit_bay_99'
+        def swapped(t): t['pitlane']['bays'][0]['id'], t['pitlane']['bays'][1]['id'] = t['pitlane']['bays'][1]['id'], t['pitlane']['bays'][0]['id']
+        def uneven(t): t['pitlane']['bays'][5]['s'] += 1.5
+        def shallow(t): t['pitlane']['bays'][2]['zone']['depth'] = 3.0
+        def wide_garage(t): t['pitlane']['bays'][2]['garage']['width'] = 11.5
+        def no_marker(t): t['pitlane']['markers'] = [m for m in t['pitlane']['markers'] if m['id'] != 'pit_bay_04']
+        def narrow(t):
+            for q in t['pitlane']['points']: q['right'] = 1.0
+        def short_run_in(t):
+            for m in t['pitlane']['markers']:
+                if m['id'] == 'pit_speed_start': m['s'] = t['pitlane']['bays'][0]['s'] - 8.0
+        self.assertTrue(any('expected 12 bays' in e for e in self.errors(eleven)))
+        self.assertTrue(any('bay ids must be pit_bay_01' in e for e in self.errors(renamed)))
+        self.assertTrue(any('bay ids must be pit_bay_01' in e for e in self.errors(swapped)))
+        self.assertTrue(any('not evenly spaced' in e for e in self.errors(uneven)))
+        self.assertTrue(any('service pocket is 3.0 m deep' in e for e in self.errors(shallow)))
+        self.assertTrue(any('wider than the bay pitch' in e for e in self.errors(wide_garage)))
+        self.assertTrue(any('exactly one marker of its name' in e for e in self.errors(no_marker)))
+        self.assertTrue(any('stay free beside a stopped kart' in e for e in self.errors(narrow)))
+        self.assertTrue(any('run-in to the first bay' in e for e in self.errors(short_run_in)))
+
     def test_reject_a_missing_or_misplaced_approach_board(self):
         def none(t): t['landmarks'] = [m for m in t['landmarks'] if not m['id'].startswith('pit_sign_approach')]
         def on_road(t):

@@ -41,7 +41,8 @@ function M.anchors(track)
         elseif m.kind=="merge" then a.merge=m.s
         elseif m.kind=="exit" then a.exit=m.s end
     end
-    for i,bay in ipairs(pit.bays or {}) do a.bays[i]={s=bay.s,x=bay.x or bay.lane.x,z=bay.z or bay.lane.z,yaw=bay.yaw or 0} end
+    -- `id` is the slot's stable name from the track data (pit_bay_01..), the index is its place in the lane
+    for i,bay in ipairs(pit.bays or {}) do a.bays[i]={id=bay.id,s=bay.s,x=bay.x or bay.lane.x,z=bay.z or bay.lane.z,yaw=bay.yaw or 0} end
     pit.anchors=a
     return a
 end
@@ -70,6 +71,11 @@ function M.cap(track,s)
         v=math.max(v,v0+(vg-v0)*math.max(0,s)/gate)
     end
     return v*P.speed_cap_multiplier
+end
+-- The stable slot identity of a booked bay (its id from the track data, e.g. "pit_bay_07"); nil while the racer holds none. The index `p.bay` is the bay's place in the lane.
+function M.slot_id(session,p)
+    local bay=p and p.bay and p.bay>0 and session.pit and session.pit.anchors.bays[p.bay]
+    return bay and bay.id or nil
 end
 function M.new()
     return {state="RACING",bay=0,stop=0,due=0,service=0,duration=nil,fitted=nil,s=0,off=0,wait=0}
@@ -424,7 +430,7 @@ function M.readout(session,kart,id)
     if not p or p.state=="RACING" then return end
     -- bay_distance: how far the kart still is from its booked box (read only: the HUD says "BRAKE TO STOP" in the last stretch, S5-34 O-139; nothing in the machine reads it)
     local bay=p.state=="PIT_APPROACH" and p.bay and p.bay>0 and session.track.pitlane and M.anchors(session.track).bays[p.bay]
-    return {state=p.state,service=p.service or 0,bay=p.bay,service_done=p.fitted and true or false,held=p.held and true or false,
+    return {state=p.state,service=p.service or 0,bay=p.bay,slot_id=M.slot_id(session,p),service_done=p.fitted and true or false,held=p.held and true or false,
         bay_distance=bay and bay.x and math.sqrt((kart.x-bay.x)^2+(kart.z-bay.z)^2) or nil,
         pick=id and LANE_PICK[p.state] and session.participants and session.participants[id] and session.participants[id].type=="human" and M.next_set(session,id,kart,p) or nil}
 end

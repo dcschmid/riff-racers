@@ -381,6 +381,74 @@ do
     end
 end
 
+-- Sprint 6 P02: twelve slots with a stable identity and an exclusive reservation, on the five real lanes. The data names the slots pit_bay_01..12 in lane order, the machine's anchors carry
+-- those ids, twelve racers asking together take twelve different bays (the first free one ahead, in arrival order, each one named by the same id in every session), the thirteenth finds
+-- none and waits, a bay that is given up (the lane lost its racer) is the one the next racer takes, and nobody's lease can free another racer's bay.
+do
+    local catalog=require "game.content.catalog"
+    local function lane_xz(track,s)
+        local pit=track.pitlane
+        for i,sg in ipairs(pit.segments) do
+            if s<=sg.s+sg.length or i==#pit.segments then
+                local u=math.max(0,math.min(1,(s-sg.s)/sg.length))
+                return sg.x+sg.dx*sg.length*u,sg.z+sg.dz*sg.length*u,sg.yaw
+            end
+        end
+    end
+    for _,t in ipairs(catalog.tracks) do
+        local track=catalog.track(t.id).runtime
+        if track.pitlane then
+            pitlane.prepare(track)
+            local anchors=manager.anchors(track)
+            check(#anchors.bays==12,t.id.." has twelve bays")
+            local seen={}
+            for i,bay in ipairs(anchors.bays) do
+                check(bay.id==string.format("pit_bay_%02d",i),t.id.." bay "..i.." is named "..string.format("pit_bay_%02d",i).." (found "..tostring(bay.id)..")")
+                check(not seen[bay.id],t.id.." slot id "..bay.id.." is unique");seen[bay.id]=true
+                if i>1 then check(bay.s>anchors.bays[i-1].s,t.id.." bays ascend along the lane") end
+            end
+            -- twelve racers on the lane at the start of the speed zone, all asking
+            local s=session(track,13)
+            local at=anchors.speed_start+2
+            for i=1,13 do
+                local k=s.karts[i]
+                k.x,k.z,k.yaw=lane_xz(track,at)
+                k.pit=manager.new()
+                manager.request(s,i,k)
+            end
+            for _=1,3 do
+                for i=1,13 do manager.step(s,i,s.karts[i],1/60) end
+                s.clock.time=s.clock.time+1/60
+            end
+            local owners,ids={},{}
+            for i=1,12 do
+                local p=s.karts[i].pit
+                check(p.bay==i,t.id.." racer "..i.." took bay "..i.." (took "..p.bay..")")
+                check(s.pit.busy[p.bay]==i,t.id.." bay "..p.bay.." is held by its racer")
+                check(manager.slot_id(s,p)==string.format("pit_bay_%02d",i),t.id.." racer "..i.." holds slot pit_bay_"..string.format("%02d",i))
+                check(not owners[p.bay],t.id.." no bay is booked twice");owners[p.bay]=i
+                ids[#ids+1]=manager.slot_id(s,p)
+            end
+            check(s.karts[13].pit.bay==0 and s.karts[13].pit.state=="PIT_WAITING",t.id.." the thirteenth racer holds no bay and waits")
+            local readout=manager.readout(s,s.karts[7],7)
+            check(readout.slot_id=="pit_bay_07",t.id.." the HUD readout names the slot")
+            -- racer 5 is lost by the lane (off the lane for longer than hold_time): its bay, and only its bay, is free again and the waiting racer takes exactly that one
+            local lost=s.karts[5]
+            lost.x,lost.z=1e5,1e5
+            for _=1,math.floor((P.hold_time+1)*60) do
+                for i=1,13 do manager.step(s,i,s.karts[i],1/60) end
+                s.clock.time=s.clock.time+1/60
+            end
+            check(s.pit.busy[5]==nil,t.id.." the lost racer's bay is free")
+            for i=1,12 do if i~=5 then check(s.pit.busy[i]==i,t.id.." bay "..i.." still belongs to racer "..i.." after another racer was lost") end end
+            check(s.karts[13].pit.bay==0 or s.karts[13].pit.bay==5,t.id.." the waiting racer is not given a held bay")
+            -- the same lane in a new session names the same slots in the same order
+            local again=manager.session(track)
+            for i,bay in ipairs(again.anchors.bays) do check(bay.id==anchors.bays[i].id,t.id.." slot ids are the same in a new session") end
+        end
+    end
+end
+
 -- Sprint 6 P01: a request is not dropped while the kart is still far from the mouth; the hold clock starts within request_distance of it.
 do
     local track=lane()

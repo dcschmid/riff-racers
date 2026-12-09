@@ -6,7 +6,9 @@ The rules are the anti-exploit contract, written as data checks so a retune cann
   * the lane is longer than the racing line it replaces (`MIN_RATIO`): it can never be the fast way round;
   * walls, openings, bays, markers and respawns are consistent with the lane (a respawn lies inside the lane and in the interval of its gate).
 """
+import json
 import math
+from pathlib import Path
 
 MIN_RATIO = 1.1
 MIN_WIDTH = 6.0
@@ -22,6 +24,16 @@ GANTRY_REACH = 1.0                   # the entry gantry stands on the speed_star
 WALL_START = 10.0                    # the wall between lane and racing road starts at most this far behind the gantry (the gantry's pylons close the mouth up to there)
 SIGN_REACH = 60.0                    # the entry sign stands within this many metres of the lane along the lane's first stretch
 BOARD_MIN, BOARD_MAX = 18.0, 70.0    # the approach board stands this far before the mouth along the road, metres
+# Slot contract (Sprint 6 P02): twelve named bays per lane, each with room for a kart, for the kart beside it and for the traffic that passes it.
+# Kart numbers: half width 1.6 m (a kart rests 2.05 m from a pit wall's centre line, the wall is 0.9 m thick: tuning radius 0.85 m is only the wall sensor), length 3.4 m (the longest
+# kart body of the twelve is 3.22 m; the wheels' protrusion is UNKNOWN and covered by the margins below). They are conservative, not measured per kart.
+BAYS = 12
+KART_WIDTH, KART_LENGTH = 3.2, 3.4
+POCKET_MARGIN = 0.4                  # the service pocket is at least this much deeper than the kart is wide
+NEIGHBOUR_GAP = 1.0                  # two karts that both stop as far from their bay as stop_radius allows, towards each other, still leave this much between them
+PASS_MARGIN = 0.8                    # the free lane beside a stopped kart is two kart widths plus this
+MIN_LANE_RADIUS = 25.0               # smallest radius of the lane's centre line from the mouth to the last bay (measured 30 m on all five)
+RUN_IN_SLOTS = 3                     # the run-in from the speed zone to the first bay holds at least this many queue gaps
 
 
 def _length(points, key=lambda p: p):
@@ -130,6 +142,7 @@ def check(track, need):
     need(all(len(w.get('points', [])) >= 2 for w in pit.get('walls', [])) and bool(pit.get('walls')), 'pit lane: walls missing')
     need(all(o.get('side') in (-1, 1) and o.get('from', 0) <= o.get('to', -1) for o in pit.get('openings', [])), 'pit lane: invalid barrier opening')
     entry_rules(track, need)
+    slot_rules(track, need)
 
 
 def _segment_cross(p, q, a, b):
@@ -246,3 +259,62 @@ def entry_rules(track, need):
         need(BOARD_MIN <= behind <= BOARD_MAX, f'pit entry: the approach board is {behind:.0f} m before the mouth, expected {BOARD_MIN:.0f} to {BOARD_MAX:.0f} m')
         edge = road[i]['width'] / 2 + road[i].get('shoulder', track.get('shoulder', 0.0))
         need(math.hypot(p['x'] - road[i]['x'], p['z'] - road[i]['z']) >= edge + 2.0, 'pit entry: the approach board stands on the racing road')
+
+
+def _pitstop_numbers():
+    data = json.loads((Path(__file__).resolve().parents[2] / 'game/content/foundation/pitstop.json').read_text())
+    return data['pitstop']
+
+
+def _circumradius(a, b, c):
+    ab, bc, ca = math.hypot(b['x'] - a['x'], b['z'] - a['z']), math.hypot(c['x'] - b['x'], c['z'] - b['z']), math.hypot(a['x'] - c['x'], a['z'] - c['z'])
+    area = abs((b['x'] - a['x']) * (c['z'] - a['z']) - (c['x'] - a['x']) * (b['z'] - a['z'])) / 2
+    return math.inf if area < 1e-9 else ab * bc * ca / (4 * area)
+
+
+def slot_rules(track, need):
+    """Twelve stable, separate, drivable slots (Sprint 6 P02): names, spacing, footprint, passing room, steering radius and the run-in."""
+    pit = track['pitlane']
+    bays, pts = pit.get('bays', []), pit['points']
+    need(len(bays) == BAYS, f'pit slots: expected {BAYS} bays, found {len(bays)}')
+    names = [f'pit_bay_{i + 1:02d}' for i in range(len(bays))]
+    need([b.get('id') for b in bays] == names, 'pit slots: the bay ids must be pit_bay_01.. in lane order (the slot id is its name and its place)')
+    markers = [m for m in pit.get('markers', []) if str(m.get('id', '')).startswith('pit_bay_')]
+    need(sorted(m['id'] for m in markers) == sorted(names), 'pit slots: every bay has exactly one marker of its name')
+    need(all(abs(m['s'] - b['s']) < 0.5 for b in bays for m in markers if m['id'] == b['id']), 'pit slots: a bay marker is not at its bay station')
+    if len(bays) < 2:
+        return
+    data = _pitstop_numbers()
+    pitch = [b2['s'] - b1['s'] for b1, b2 in zip(bays, bays[1:])]
+    need(max(pitch) - min(pitch) < 0.5, 'pit slots: the bays are not evenly spaced')
+    need(min(pitch) - 2 * data['stop_radius'] - KART_LENGTH >= NEIGHBOUR_GAP,
+         f'pit slots: two karts stopping {data["stop_radius"]} m off their bay towards each other leave {min(pitch) - 2 * data["stop_radius"] - KART_LENGTH:.1f} m, need {NEIGHBOUR_GAP} m')
+    for b in bays:
+        zone, garage = b['zone'], b['garage']
+        need(zone['depth'] >= KART_WIDTH + POCKET_MARGIN, f'{b["id"]}: the service pocket is {zone["depth"]} m deep for a {KART_WIDTH} m kart')
+        need(zone['width'] >= KART_LENGTH, f'{b["id"]}: the service pocket is {zone["width"]} m long for a {KART_LENGTH} m kart')
+        need(garage['width'] <= min(pitch) + 1e-6, f'{b["id"]}: the garage ({garage["width"]} m) is wider than the bay pitch ({min(pitch):.1f} m)')
+        need(math.hypot(b['x'] - b['lane']['x'], b['z'] - b['lane']['z']) > zone['depth'] / 2, f'{b["id"]}: the pocket is not beside the lane')
+    # Passing room: beside a kart stopped in its pocket the rest of the drivable lane holds two karts side by side.
+    run, stations = 0.0, [0.0]
+    for a, b in zip(pts, pts[1:]):
+        run += math.hypot(b['x'] - a['x'], b['z'] - a['z'])
+        stations.append(run)
+    for b in bays:
+        i = max(0, min(len(pts) - 2, max(k for k in range(len(stations) - 1) if stations[k] <= b['s'])))
+        a, c = pts[i], pts[i + 1]
+        yaw = math.atan2(c['x'] - a['x'], c['z'] - a['z'])
+        lateral = (b['x'] - b['lane']['x']) * math.cos(yaw) - (b['z'] - b['lane']['z']) * math.sin(yaw)     # right-positive
+        u = (b['s'] - stations[i]) / max(1e-9, stations[i + 1] - stations[i])
+        left, right = a['left'] + (c['left'] - a['left']) * u, a['right'] + (c['right'] - a['right']) * u
+        if lateral < 0:                                       # pocket on the left: the pocket's inner edge, then the rest of the lane up to the right edge
+            free = right - (lateral + b['zone']['depth'] / 2)
+        else:
+            free = (lateral - b['zone']['depth'] / 2) + left
+        need(free >= 2 * KART_WIDTH + PASS_MARGIN, f'{b["id"]}: {free:.1f} m of lane stay free beside a stopped kart, two karts need {2 * KART_WIDTH + PASS_MARGIN:.1f} m')
+    # Steering radius: the lane's centre line between the mouth and the last bay is no tighter than the kart can follow.
+    last = bays[-1]['s']
+    radii = [_circumradius(pts[k - 1], pts[k], pts[k + 1]) for k in range(1, len(pts) - 1) if stations[k] <= last]
+    need(not radii or min(radii) >= MIN_LANE_RADIUS, f'pit slots: the lane bends with a radius of {min(radii) if radii else 0:.0f} m before the last bay, the kart needs {MIN_LANE_RADIUS:.0f} m')
+    start = next((m['s'] for m in pit.get('markers', []) if m.get('id') == 'pit_speed_start'), 0.0)
+    need(bays[0]['s'] - start >= RUN_IN_SLOTS * data['queue_gap'], f'pit slots: the run-in to the first bay is {bays[0]["s"] - start:.0f} m, it holds {RUN_IN_SLOTS} queue gaps ({RUN_IN_SLOTS * data["queue_gap"]:.0f} m)')

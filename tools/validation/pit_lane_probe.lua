@@ -3,6 +3,8 @@
 --   python3 tools/validation/run_lua.py tools/validation/pit_lane_probe.lua layout
 --   python3 tools/validation/run_lua.py tools/validation/pit_lane_probe.lua stress <track> <race seed> [calm|N]   every driver wants a stop in the first lap (the pack reaches the lane together);
 --                                                                                                              N (1..12): only the first N AI drivers in grid order ask, the rest race (P01: 1, 2, 6 and 12 stops together)
+--   python3 tools/validation/run_lua.py tools/validation/pit_lane_probe.lua bays <track> <race seed> [k]      P02: one AI racer drives the lane to ONE bay (k = 1..12, default all twelve one after the other): the bays
+--                                                                                                              before it are held by others, so the machine must give exactly bay k; reports bay name, stop error, wall clearance
 --   python3 tools/validation/run_lua.py tools/validation/pit_lane_probe.lua disturb <track> <race seed>       lane lost in three states, button spam, an immediate second stop, a contact without a request
 -- Lines start with "PL". The invariants watched on every tick of every kart (a violation is counted and named, never repaired):
 --   V1 a visit starts with a request and the states only move forward (the lane is a ladder; leaving it is only ever "back to racing")
@@ -417,8 +419,89 @@ local function entry_speed(track_id, seed, speed)
     out(string.format("PL-05 %s: a racer put at the lane's mouth at %.0f m/s with a request (human-like entry): %s", track_id, speed, table.concat(parts, " | ")))
 end
 
+-- PL-06 (P02): every bay on its own. One AI racer is put on the lane's mouth at racing pace with a request; the bays before bay k are held by phantom owners, so the first free bay ahead is bay k.
+-- Measured: the bay and slot id it was given, its stop (distance and heading against the pocket), the closest it came to a pit wall (kart half width 1.6 m + half the wall's thickness = contact), the
+-- service (fitted once), the merge back into the race and the time. Nothing else on the lane: this is the slot's own drivability, the crowd is P05 / P07.
+local function wall_distance(track, x, z)
+    local best = math.huge
+    for _, wall in ipairs(track.pitlane.walls or {}) do
+        for i = 1, #wall.points - 1 do
+            local a, b = wall.points[i], wall.points[i + 1]
+            local ax, az, bx, bz = a[1] or a.x, a[2] or a.z, b[1] or b.x, b[2] or b.z
+            local dx, dz = bx - ax, bz - az
+            local len2 = dx * dx + dz * dz
+            local u = len2 > 0 and math.max(0, math.min(1, ((x - ax) * dx + (z - az) * dz) / len2)) or 0
+            best = math.min(best, math.sqrt((x - (ax + dx * u)) ^ 2 + (z - (az + dz * u)) ^ 2))
+        end
+    end
+    return best
+end
+local function one_bay(track_id, seed, k)
+    local entry, world = build(track_id)
+    local R = {k = k, started = nil, ratio = 0}
+    local names = {}
+    local r = field.run{world = world, track = entry.runtime, difficulty = "warm_up", seed = seed, max_seconds = 150, telemetry = false, weather = {seed = 11, scenario = "stable_clear"},
+        on_tick = function(s, tick)
+            local kart = s.karts[8]
+            local t = s.clock.time
+            if not R.started and t > 8 then
+                R.started = t
+                local pit = s.track.pitlane
+                local sg = pit.segments[1]
+                kart.x, kart.z, kart.y = sg.x + sg.dx * 1, sg.z + sg.dz * 1, pit.points[1].y or .28
+                kart.yaw = sg.yaw
+                kart.vx, kart.vz, kart.speed = math.sin(sg.yaw) * 22, math.cos(sg.yaw) * 22, 22
+                kart.pit = kart.pit or manager.new()
+                for i = 1, k - 1 do s.pit.busy[i] = "phantom" end
+                R.anchors = manager.anchors(s.track)
+                events.on(s.bus, "tyres_fitted", function(d) if d.driver_id == 8 then R.fitted = (R.fitted or 0) + 1 end end)
+                manager.request(s, 8, kart)
+                return
+            end
+            if not R.started then return end
+            local p = kart.pit
+            local st = p and p.state or "RACING"
+            if args[5] == "trace" and R.visited and math.floor(t * 4) ~= R.tq then
+                R.tq = math.floor(t * 4)
+                local sgx = s.track.pitlane.segments[math.min(#s.track.pitlane.segments, math.max(1, (pitlane.locate(s.track, kart.x, kart.z))))]
+                out(string.format("TRACE t+%.2f %s s=%.1f v=%.1f yaw-lane=%.0f", t - R.started, st, p.s or 0, kart.speed, math.deg((kart.yaw - sgx.yaw + math.pi) % (2 * math.pi) - math.pi)))
+            end
+            if st ~= R.last then R.states = (R.states or "") .. (R.states and ">" or "") .. st:gsub("PIT_", ""); R.last = st end
+            if st ~= "RACING" and st ~= "PIT_REQUESTED" then
+                R.visited = true
+                if p.bay > 0 then R.bay = p.bay; R.slot = manager.slot_id(s, p) end
+                local gate = R.anchors.speed_start
+                if (p.s or 0) >= gate then                               -- from the entry gantry on: the lane's own pace and the walls beside it
+                    local w = wall_distance(s.track, kart.x, kart.z)
+                    if w < (R.wall or math.huge) then R.wall = w; R.wall_at = string.format("%s s=%.0f", st:gsub("PIT_", ""), p.s or 0) end
+                    local cap = manager.cap(s.track, p.s or 0)
+                    if (st == "PIT_SPEED_LIMITED" or st == "PIT_EXIT" or st == "PIT_MERGE") and kart.speed / math.max(cap, 1) > R.ratio then R.ratio = kart.speed / cap end
+                end
+                if (st == "PIT_STOPPED" or st == "PIT_SERVICING") and not R.stop then
+                    local a = R.anchors.bays[p.bay]
+                    local sg = s.track.pitlane.segments[math.min(#s.track.pitlane.segments, math.max(1, (pitlane.locate(s.track, kart.x, kart.z))))]
+                    local dyaw = math.abs((kart.yaw - sg.yaw + math.pi) % (2 * math.pi) - math.pi)       -- against the lane's heading there
+                    R.stop = {along = math.sqrt((kart.x - a.x) ^ 2 + (kart.z - a.z) ^ 2), yaw = math.deg(dyaw), t = t - R.started}
+                end
+            end
+            if R.visited and st == "RACING" and not R.merged then R.merged = t - R.started; R.fitted_at_merge = R.fitted end
+        end}
+    local want = string.format("pit_bay_%02d", k)
+    local ok = R.bay == k and R.slot == want and R.fitted == 1 and R.merged ~= nil and R.stop ~= nil and (R.wall or 0) >= 1.30 and R.ratio <= 1.05       -- 1.30 m = the kart's wall sensor (radius 0.85 m) plus half the wall's thickness (0.45 m)
+    out(string.format("PL-06 %s bay %02d: %s | given %s/%s | stop %.2f m from the bay point, heading error against the lane %.0f deg at t+%.1f s | closest to a pit wall %.2f m at %s (sensor contact 1.30, body contact %.2f) | speed/cap max %.2f | fitted %s | merged %s | %s",
+        track_id, k, ok and "OK" or "FAIL", tostring(R.bay), tostring(R.slot), R.stop and R.stop.along or -1, R.stop and R.stop.yaw or -1, R.stop and R.stop.t or -1, R.wall or -1, R.wall_at or "-", 2.05,
+        R.ratio, tostring(R.fitted), R.merged and f(R.merged) .. " s" or "never", R.states or "-"))
+    return ok
+end
+local function bays(track_id, seed, only)
+    local t0, bad = os.clock(), 0
+    for k = (only or 1), (only or 12) do if not one_bay(track_id, seed, k) then bad = bad + 1 end end
+    out(string.format("PL-06 %s: %s (%d of %d bays failed), cpu %s s", track_id, bad == 0 and "ALL BAYS DRIVABLE" or "FAIL", bad, only and 1 or 12, f(os.clock() - t0, 0)))
+end
+
 if args[1] == "layout" then layout()
 elseif args[1] == "stress" then stress(args[2], tonumber(args[3]) or 731, args[4])
 elseif args[1] == "entry" then entry_speed(args[2], tonumber(args[3]) or 731, tonumber(args[4]) or 33)
+elseif args[1] == "bays" then bays(args[2], tonumber(args[3]) or 731, tonumber(args[4]))
 elseif args[1] == "disturb" then disturb(args[2], tonumber(args[3]) or 731)
 else out("usage: layout | stress <track> <seed> | disturb <track> <seed>") end
