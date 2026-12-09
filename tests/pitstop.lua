@@ -345,7 +345,8 @@ do
 end
 
 -- Sprint 6 P01: on the five real lanes the limit the machine enforces IS the lane's authored profile (it was a flat 19 m/s because the prepared segments carried no speed):
--- the cap equals the point speed on every point, moves linearly between two points, is below the entry speed at the entry gantry (speed_start) and never rises before the first bay.
+-- from the entry gantry (speed_start) on the cap equals the point speed on every point and moves linearly between two points; before the gantry it eases down from the entry speed
+-- and is never below the profile, so the limit is reached AT the gantry and not before it; it never rises before the first bay.
 do
     local catalog=require "game.content.catalog"
     for _,t in ipairs(catalog.tracks) do
@@ -357,16 +358,44 @@ do
             local first=pit.points[1].speed*P.speed_cap_multiplier
             for i,sg in ipairs(pit.segments) do
                 local want=pit.points[i].speed*P.speed_cap_multiplier
-                check(close(manager.cap(track,sg.s),want),t.id.." the cap at lane point "..i.." is the authored speed "..want)
-                local lo,hi=math.min(want,pit.points[i+1].speed*P.speed_cap_multiplier),math.max(want,pit.points[i+1].speed*P.speed_cap_multiplier)
-                local mid=manager.cap(track,sg.s+sg.length/2)
-                check(mid>=lo-1e-6 and mid<=hi+1e-6,t.id.." the cap runs between the two points of segment "..i)
+                if sg.s>=anchors.speed_start then
+                    check(close(manager.cap(track,sg.s),want),t.id.." the cap at lane point "..i.." is the authored speed "..want)
+                    local lo,hi=math.min(want,pit.points[i+1].speed*P.speed_cap_multiplier),math.max(want,pit.points[i+1].speed*P.speed_cap_multiplier)
+                    local mid=manager.cap(track,sg.s+sg.length/2)
+                    check(mid>=lo-1e-6 and mid<=hi+1e-6,t.id.." the cap runs between the two points of segment "..i)
+                else
+                    check(manager.cap(track,sg.s)>=want-1e-6,t.id.." the cap before the gantry is not below the authored speed at point "..i)
+                    check(manager.cap(track,sg.s)<=first+1e-6,t.id.." the cap before the gantry is not above the entry speed at point "..i)
+                end
                 if anchors.bays[1] and sg.s<=anchors.bays[1].s then check(manager.cap(track,sg.s)<=first+1e-6,t.id.." the cap never rises above the entry speed before the first bay") end
             end
             check(manager.cap(track,anchors.speed_start)<first,t.id.." the cap at the entry gantry is below the entry speed")
+            check(close(manager.cap(track,anchors.speed_start),manager.profile_at(pit.segments,anchors.speed_start)*P.speed_cap_multiplier),t.id.." the limit is reached at the gantry")
+            local previous=math.huge
+            for s=0,anchors.speed_start,1 do
+                local c=manager.cap(track,s)
+                check(c<=previous+1e-6,t.id.." the cap never rises on the way to the gantry (s="..s..")");previous=c
+            end
             check(manager.cap(track,anchors.bays[1].s)<manager.cap(track,anchors.speed_start)+1e-6,t.id.." the cap at the first bay is not above the cap at the gantry")
         end
     end
+end
+
+-- Sprint 6 P01: a request is not dropped while the kart is still far from the mouth; the hold clock starts within request_distance of it.
+do
+    local track=lane()
+    track.length=400
+    for i,point in ipairs(track.points) do point.distance=(i-1)*10 end
+    local mouth=track.points[track.pitlane.entry_node].distance
+    local s=session(track,1)
+    local kart=s.karts[1]
+    kart.track_distance=(mouth-(P.request_distance+250))%track.length
+    manager.request(s,1,kart)
+    idle(s,1,P.hold_time+4)
+    check(kart.pit.state=="PIT_REQUESTED",      "a request made far from the mouth stays requested after hold_time")
+    kart.track_distance=(mouth-P.request_distance+5)%track.length
+    idle(s,1,P.hold_time+1)
+    check(kart.pit.state=="RACING",             "within request_distance of the mouth and off the lane the request ends after hold_time")
 end
 
 print("PITSTOP PASS: "..count.." assertions")

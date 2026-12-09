@@ -45,6 +45,14 @@ function M.anchors(track)
     pit.anchors=a
     return a
 end
+-- The authored speed at lane station `s` (continuous between lane points, no scaling).
+function M.profile_at(sg,s)
+    local i=1
+    while i<#sg and sg[i+1].s<=s do i=i+1 end
+    local a,b=sg[i],sg[math.min(i+1,#sg)]
+    local t=(a==b) and 0 or math.min(1,math.max(0,(s-a.s)/math.max(1e-3,b.s-a.s)))
+    return (a.speed or 19)+((b.speed or 19)-(a.speed or 19))*t
+end
 -- The lane's authored pace at `s` (its own speed profile through the prepared segments, measured against
 -- the arcade kart, continuous between lane points) scaled by the cap from the data.
 function M.cap(track,s)
@@ -53,7 +61,15 @@ function M.cap(track,s)
     while i<#sg and sg[i+1].s<=s do i=i+1 end
     local a,b=sg[i],sg[math.min(i+1,#sg)]
     local t=(a==b) and 0 or math.min(1,math.max(0,(s-a.s)/math.max(1e-3,b.s-a.s)))
-    return ((a.speed or 19)+((b.speed or 19)-(a.speed or 19))*t)*P.speed_cap_multiplier
+    local v=(a.speed or 19)+((b.speed or 19)-(a.speed or 19))*t
+    -- The limit is announced by the PIT ENTRY gantry (the speed_start marker): the lane's own profile may reach it earlier (Iron Chorus, Razorline,
+    -- Cathedral 14-20 m before), but the enforced pace eases down to it linearly from the lane's first speed, so the limiter never bites before the sign.
+    local gate=M.anchors(track).speed_start
+    if gate and gate>0 and s<gate then
+        local v0,vg=sg[1].speed or 19,M.profile_at(sg,gate)
+        v=math.max(v,v0+(vg-v0)*math.max(0,s)/gate)
+    end
+    return v*P.speed_cap_multiplier
 end
 function M.new()
     return {state="RACING",bay=0,stop=0,due=0,service=0,duration=nil,fitted=nil,s=0,off=0,wait=0}
@@ -204,6 +220,11 @@ function M.step(session,id,kart,dt)
         local sg=session.track.pitlane.segments[index]
         s=sg.s+sg.length*fraction
         p.s,p.off=s,0
+    elseif p.state=="PIT_REQUESTED" and not p.near then
+        -- A requested racer that has not yet come within `request_distance` of the mouth is still racing towards it: the hold clock starts there
+        -- (a human who presses the button early is not dropped back to racing after hold_time seconds on the road).
+        local d=M.entry_distance(session,kart)
+        if not d or d<=P.request_distance then p.near=true;p.off=p.off+dt else p.off=0 end
     else p.off=p.off+dt end
     -- The lane lost this racer (a recovery onto the racing line): it races again.
     if p.off>P.hold_time and p.state~="RACING" then
@@ -394,7 +415,7 @@ function M.request(session,id,kart)
     if LANE_PICK[p.state] and session.participants and session.participants[id].type=="human" then M.cycle_pick(session,id,kart,p);return end
     if p.state~="RACING" then return end
     p.pick,p.pick_cache=nil,nil
-    p.state="PIT_REQUESTED";p.stop,p.bay,p.off,p.wait,p.approach=0,0,0,0,0
+    p.state="PIT_REQUESTED";p.stop,p.bay,p.off,p.wait,p.approach=0,0,0,0,0;p.near=nil
     print(string.format("RIFF_PIT state=PIT_REQUESTED driver=%d",id))
 end
 -- What the HUD reads for one racer (nil while it races).
