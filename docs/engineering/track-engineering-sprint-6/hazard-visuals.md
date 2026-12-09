@@ -1,0 +1,54 @@
+# Hazard visuals: what exists, what is missing, the state pattern (A07)
+
+Measured on `c2f08649` (2026-12-09). Subordinate to [art-standard.md](art-standard.md) and [hazard contract](../../validation.md) (`tests/hazard_contract.lua`).
+Gameplay (timing, footprints, grip) stays in `game/core/track/gimmicks.lua`, `zones.lua` and the track packages `T09` to `T12`; this file is only about what a hazard looks like.
+
+## The state pattern that already exists
+
+A hazard is a `track.json` `timed_hazards` entry. Its look is `life.json` entries with `environment_animation {type: "timed", hazard: <id>, ...}`, driven by `game/core/environment/life.lua` from the same race clock as the gameplay.
+No new visual API is needed for any state:
+
+| State (gimmicks.stage) | What a life entry can show | Option |
+|---|---|---|
+| idle (cooldown) | hardware dark, a footprint or base stays visible | static entry (no animation) |
+| telegraph (warning) | lamp on, creeping, a growing patch, shaking | `lamp`, `axis` + creep, `shadow`, `fall` |
+| strike / extended (active) | full extent, full glow | same options at their end value |
+| retract | shrinks, sinks, crumbles | same options, reversed |
+
+Visual warnings never depend on audio and are not thinned out by the quality tier (`life.lua`, hazard parts).
+
+## Distinct hazard looks per track today
+
+Counted by hardware: one look = one set of modules (the two presses of one row are one look). Target of the sprint package: 4.
+
+| Track | Hazards (instances) | Looks | Which |
+|---|---:|---:|---|
+| Iron Chorus | 9 | 3 | forge press ram, stage flame jet, lifting road barrier |
+| Razorline Riot | 8 | 2 | core press, alley flame jet |
+| Cathedral of Ash | 5 | 3 | falling rubble, gargoyle flame, bell pendulum |
+| Thunderforge | 7 | 4 | arc bolt, falling rock, steam vent, hammer |
+| Frostfire Run | 6 | 3 | falling ice, lava vent, steam vent |
+
+All 35 hazards have animated hardware and a warning lamp or shadow. The gap to four looks is Iron 1, Razorline 2, Cathedral 1, Frostfire 1.
+
+## Planned set H1 to H4 against the meshes (hardware only; behaviour is T09 to T12)
+
+Status after A07 (2026-12-09). "Kit" = a prepared module set in `assets/blender/metal` (see its README: sizes, states, y offsets), not placed on any track. "Exists" = already on the track.
+
+| Track | H1 | H2 | H3 | H4 |
+|---|---|---|---|---|
+| Iron Chorus | Resonance Hammers: kit (`iron-resonance-hammer`, `iron-hammer-boom`) | Hot Grates: kit (`iron-hot-grate`, `-glow`) | Scaffold Sweeps: kit (`iron-scaffold-sweeper`, `iron-sweeper-base`) | Forge Grates: kit (`iron-forge-grate`, `-warn`) |
+| Razorline Riot | Shutters: kit (`razor-shutter`, `-frame`) | Gravel & Dust: kit (`razor-gravel-patch`, `-warn`) | Cargo Sliders: kit (`razor-cargo-slider`, `razor-slider-track`) | Deck Rivets: kit (`razor-deck-rivets`, `-warn`) |
+| Cathedral | Bell Pendulums: exists (`cath-bell-pendulum`) | Stage Fog: no mesh (a fog effect) | Organ Shutters: kit (`cath-organ-shutter`, `-frame`) | Stone Drips: kit (`cath-stone-drip`, `-warn`, `cath-drip-spout`) |
+| Thunderforge | Thunder Coils: exists (`tf-arc-coil`, `tf-arc-bolt`) | Steam Vents: exists | Hammer Sweepers: kit (`tf-hammer-sweeper`, `tf-sweeper-base`) | Storm Crosswind: no mesh (a gust effect) |
+| Frostfire Run | Thermal Vent Sequence: kit (`ff-thermal-vent-plate`) next to the lava vents that exist | Ice Bridge Winds: no mesh (a gust effect) | Icefall Signals: exists (`ff-ice-fall`, shadow, beacon) | Cinder Drifts: kit (`ff-cinder-drift`, `-warn`) |
+
+Looks per track once the kit is placed: Iron Chorus 3 now (press, jet, lift) plus four planned, Razorline 2 plus four, Cathedral 3 plus two, Thunderforge 4 plus one, Frostfire 3 plus two. Every track reaches four distinct looks as soon as T09 to T12 create the hazards;
+until then the count of looks actually on a track is the table at the top. The three effects (fog, two winds) are the only planned hazards without a mesh.
+
+Open for the gameplay packages: a `swing` hazard for the hammer and for each sweeper (today only `bell_pendulum` swings; the sweepers turn about a vertical axis, which `life.lua` supports as `swing` with `axis: "y"`), and the grip numbers of every surface strip (`grip_zones`).
+
+## How the kit is built
+
+Surface strips share one construction: a static base that is always visible, a `-warn` layer bound with `shadow`, and a grip zone. Movers are a static frame or track plus a panel or stopper bound with `axis x`. The probe of 2026-12-09
+rendered every module on its own track with an existing hazard of that track driving it (idle, late telegraph, active); the swinging hardware was checked in its rest pose only. Pictures and scripts are in the package report folder `A07_evidence`.

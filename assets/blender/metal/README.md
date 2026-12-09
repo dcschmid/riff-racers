@@ -66,6 +66,64 @@ front = glTF +Z. No collider: a placement keeps them outside every drivable surf
 | `iron-pa-truss` | 4.0 x 7.8 x 2.0 | 3,408 | two hung double cabinets | truss mast and arm, chains, two amber blinders |
 | `iron-side-stage` | 9.4 x 6.6 x 7.1 | 6,052 | deck with stairs, three barricades, two cabinets | truss portal, five lamps, chevron backdrop, cone rings |
 
+## Hazard module kit: surface strips, swinging and sliding hardware (2026-12-09, Sprint 6 A07)
+
+26 original modules (8,928 triangles in total) for the planned hazards H1 to H4 of the five tracks, modelled in the live Blender session (prism and tube builders, per-face colours in the `Color` attribute, no `.blend` masters: the GLB is the source of truth).
+**Prepared, not placed on any track and not in the catalog.** One `Surface` material, COLOR_0 only, alpha = surface code (0 emissive, .5 metal, .75 paint, 1 matte), origin on the ground at the footprint centre (except where the table says so), front = glTF +Z.
+Colours are those of the track's own palette (`docs/engineering/track-engineering-sprint-6/art-standard.md`). No module has a collider: strips are 0.05 to 0.3 m high and a kart rolls over them; a grip change is a `grip_zones` entry (`game/core/track/zones.lua`, `docs/grip-contract.md`), solid hardware is the shared `timed_hazards` footprint.
+Wind and fog hazards (Storm Crosswind, Ice Bridge Winds, Stage Fog) need an effect, not a mesh, and are not part of this kit.
+
+| Track | Hazard | Module | W x H x D in m | Triangles | What |
+| --- | --- | --- | --- | ---: | --- |
+| Iron Chorus | H1 Resonance Hammers | `iron-resonance-hammer` | 2.72 x 6.95 x 2.08 | 344 | the hammer (swing entry, `timed` + `swing`, axis x): pivot drum at the origin, arm, a bass-cabinet head with speaker-cone faces. Hangs 6.95 m down; arm 5.0 m, head 1.6 m |
+|  |  | `iron-hammer-boom` | 3.60 x 9.00 x 2.40 | 248 | static boom: plinth, column, brace, lamp. Pivot height 8.0 m above its origin |
+|  | H2 Hot Grates | `iron-hot-grate` | 6.00 x 0.05 x 4.00 | 588 | static base: hazard-striped frame, ten steel bars over nine open slots |
+|  |  | `iron-hot-grate-glow` | 5.30 x 0.01 x 2.94 | 108 | glow layer (`shadow`): nine emissive strips, origin on the glow plane |
+|  | H3 Scaffold Sweeps | `iron-scaffold-sweeper` | 9.06 x 1.65 x 1.40 | 520 | a low light truss that turns about its origin (swing entry, axis y): hub, two-chord truss with zig-zag struts, three amber lamps, a danger-red bumper, a counterweight. 0.3 to 1.3 m above the road, reaches 6.6 m |
+|  |  | `iron-sweeper-base` | 13.80 x 0.10 x 13.80 | 376 | ground ring marking the swept circle (radius 6.9 m), hazard-striped, with a hub plinth |
+|  | H4 Forge Grates | `iron-forge-grate` | 6.00 x 0.08 x 4.00 | 440 | static base: charcoal frame with ember edge lines, a steel lattice (nine bars along X over fourteen along Z) on a dark floor, gold bolts |
+|  |  | `iron-forge-grate-warn` | 5.60 x 0.01 x 3.60 | 96 | warning outline (`shadow`) with four corner brackets |
+| Razorline Riot | H1 Shutters | `razor-shutter-frame` | 6.80 x 3.24 x 0.82 | 432 | static frame: two posts with red lamps, header, guide rail; opening 5.6 m |
+|  |  | `razor-shutter` | 5.00 x 2.80 x 0.38 | 328 | the sliding panel (`timed` + `axis x`): corrugated steel, hazard band on both faces, red header and lamps. 5.0 m wide |
+|  | H2 Gravel & Dust | `razor-gravel-patch` | 8.00 x 0.20 x 4.00 | 876 | static: a dust slab with 54 low stones (seed 7) |
+|  |  | `razor-gravel-warn` | 8.40 x 0.01 x 4.40 | 96 | warning outline (`shadow`) in amber with red corner marks |
+|  | H3 Cargo Sliders | `razor-slider-track` | 9.00 x 0.10 x 2.80 | 252 | static: a 9 m floor track with two rails and hazard-striped end zones (the marked side field) |
+|  |  | `razor-cargo-slider` | 2.86 x 1.48 x 2.12 | 304 | the stopper (`timed` + `axis x`): a crimson container block with ribs, corner posts and end chevrons |
+|  | H4 Deck Rivets | `razor-deck-rivets` | 10.00 x 0.10 x 1.60 | 736 | static: five riveted deck plates with seams and crimson edge lines, 10 m long |
+|  |  | `razor-deck-rivets-warn` | 10.40 x 0.01 x 1.90 | 48 | warning outline (`shadow`) in red |
+| Cathedral of Ash | H3 Organ Shutters | `cath-organ-shutter-frame` | 7.40 x 5.70 x 1.10 | 136 | static stone frame: two pillars with gold capitals and candle lamps, a header with a pointed gable and a glowing tracery |
+|  |  | `cath-organ-shutter` | 5.00 x 3.72 x 0.60 | 876 | the sliding lamellae (`timed` + `axis x`): nine organ pipes of rising and falling height on a stone rail, silver with gold mouths |
+|  | H4 Stone Drips | `cath-stone-drip` | 5.02 x 0.07 x 3.46 | 256 | static: twelve flagstones with four wet puddles |
+|  |  | `cath-stone-drip-warn` | 4.64 x 0.01 x 4.64 | 432 | three expanding ripple rings (`shadow`) in amethyst |
+|  |  | `cath-drip-spout` | 1.20 x 2.00 x 0.60 | 72 | the stalactite spout (static, hangs from its origin at the ceiling hook); not placed in the probe |
+| Thunderforge | H3 Hammer Sweepers | `tf-hammer-sweeper` | 9.90 x 1.85 x 1.70 | 216 | a sweeping hammer arm that turns about its origin (swing entry, axis y): hub, storm-blue arm, an iron head with a glowing die face, a counterweight. Reaches 7.5 m |
+|  |  | `tf-sweeper-base` | 14.00 x 0.10 x 14.00 | 376 | ground ring (radius 7.0 m) in molten orange and iron black with a hub plinth |
+| Frostfire Run | H1 Thermal Vent Sequence | `ff-thermal-vent-plate` | 4.00 x 0.11 x 4.00 | 328 | a floor field (`lamp`): basalt plate, ice-cyan edge, a lava ring and an ice ring around a navy centre. Dim while idle, lit while it telegraphs and is live; the whole model is tinted, so the frame dims too |
+|  | H4 Cinder Drifts | `ff-cinder-drift` | 8.00 x 0.30 x 4.00 | 396 | static: a two-lump basalt dune (0.30 m high) with eighteen glowing cinders |
+|  |  | `ff-cinder-drift-warn` | 8.40 x 0.01 x 4.40 | 48 | warning outline (`shadow`) in lava orange |
+
+**States** come from the shared hazard clock (`gimmicks.stage`, `life.lua`); a `-warn` layer is an outline or ring that `shadow` grows from the middle (25 % to 100 %) while the hazard telegraphs, holds at full size while it is live and shrinks while it retracts; the base stays visible in the cooldown. Movers use `axis x` (slide, `travel` = metres) or `swing` (axis x pendulum, axis y sweeper). No audio, no colour-only cue.
+
+**Placement rules** (the entry `position.y` is the road height plus):
+
+| Module | y offset | Why |
+| --- | ---: | --- |
+| bases and statics | 0 | origin on the ground |
+| `iron-hot-grate-glow` | +0.035 | origin on the glow plane, above the slot floor, under the bar tops (0.05) |
+| `iron-forge-grate-warn` | +0.062 | above the lattice (0.06) |
+| `razor-gravel-warn` | +0.07 | above the slab (0.06); stones poke through |
+| `razor-deck-rivets-warn` | +0.08 | above the plates (0.07) |
+| `ff-cinder-drift-warn` | +0.08 | above the dune edge |
+| `cath-stone-drip-warn` | +0.06 | above the flagstones (0.05) |
+| `iron-resonance-hammer` | +8.0 | on the boom's pivot (`iron-hammer-boom` stands at 0) |
+| `iron-scaffold-sweeper`, `tf-hammer-sweeper` | +0.1 | on the ring's hub plinth |
+| `razor-cargo-slider` | +0.06 | on the track floor; its rest position is 3.0 m to one side, `travel` 6.0 |
+| `razor-shutter`, `cath-organ-shutter` | 0 | rest position one panel width beside the opening (x -5.5 / -5.2), 0.75 / 0.85 m in front of the posts, `travel` 5.5 / 5.2 |
+
+Each warn layer shares x, z and yaw with its base. A pendulum or sweeper entry needs a `swing` hazard in `track.json` (`arm`, `pivot`, `drop`, `amplitude`, `period`; today only `bell_pendulum` exists): that is the package's gameplay work (`T09`, `T11`).
+Probe 2026-12-09: every module except `cath-drip-spout` stood on its own track, animated ones bound to an existing hazard of that track (`shadow`, `axis x`, `lamp`), the pendulum and sweepers in their rest pose; idle, late telegraph and active rendered in the engine at 1280x720, then removed again.
+`iron-hot-grate` was also rendered at 1280x800 with the field.
+
 ## Thunderforge integration kit: pit bays, loading dock, deck trestle, sector signs, cableway (2026-10-14)
 
 Fifteen original, project-authored CC0 modules (12,600 triangles in total) for the integration pass of `machine_reign`, modelled interactively through the Blender MCP in the live session, one scene per module (box, cylinder and beam builders with per-face colours written to a `FLOAT_COLOR` `Color` attribute, the

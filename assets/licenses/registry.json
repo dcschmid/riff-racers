@@ -1205,6 +1205,14 @@
       "modifications": "Original modules for the gameplay pass of Iron Chorus: the stage pyro nozzle plate and gas rack, the lifting road barrier and its hydraulic unit; 4 GLBs with one Surface material and COLOR_0 vertex colours, no textures. assets/source unchanged."
     },
     {
+      "id": "hazard-module-kit-a07",
+      "creator": "Project contributors",
+      "license": "LicenseRef-Project-Original",
+      "source": "modelled interactively through the Blender MCP in the live session (Sprint 6 A07), one scene per module (prism and tube builders with per-face colours written to the Color attribute; no generator scripts, no third-party geometry, no .blend master (safe mode forbids library writes; the GLB is the source of truth))",
+      "output": "assets/processed/metal/{cath-drip-spout,cath-organ-shutter,cath-organ-shutter-frame,cath-stone-drip,cath-stone-drip-warn,ff-cinder-drift,ff-cinder-drift-warn,ff-thermal-vent-plate,iron-forge-grate,iron-forge-grate-warn,iron-hammer-boom,iron-hot-grate,iron-hot-grate-glow,iron-resonance-hammer,iron-scaffold-sweeper,iron-sweeper-base,razor-cargo-slider,razor-deck-rivets,razor-deck-rivets-warn,razor-gravel-patch,razor-gravel-warn,razor-shutter,razor-shutter-frame,razor-slider-track,tf-hammer-sweeper,tf-sweeper-base}.glb",
+      "modifications": "Original modules for the planned hazards H1 to H4 of the five World 1 tracks: surface strips with a state layer (hot and forge grates, gravel, deck rivets, stone drips, cinder drifts, thermal vent plate), sliding panels and a stopper (shutters, organ lamellae, cargo slider), a pendulum hammer and two sweeping arms with their ground rings and booms. 26 GLBs with one Surface material and COLOR_0 vertex colours, no textures. Prepared, not placed on any track and not in the catalog. assets/source unchanged."
+    },
+    {
       "id": "thunderforge-integration-kit",
       "creator": "Project contributors",
       "license": "LicenseRef-Project-Original",
