@@ -25,8 +25,7 @@ SIZE = {
     'ff-iceglow-wall-b': (33.7, 11.7), 'ff-landing-light': (1.3, 1.3), 'ff-lava-pool-a': (53.5, 41.6), 'ff-lava-pool-b': (39.4, 51.7), 'ff-lava-pool-c':
     (34.4, 34.9), 'ff-lavafall-a': (16.6, 12.9), 'ff-lavafall-b': (13.4, 12.9), 'ff-leap-gate': (21.8, 3.8), 'ff-leap-torch': (2.4, 2.4), 'ff-longship':
     (8.4, 26.0), 'ff-mesa-a': (162.3, 86.7), 'ff-mesa-b': (96.9, 62.6), 'ff-peak-a': (132.6, 109.6), 'ff-peak-b': (162.6, 113.6), 'ff-peak-c': (181.1,
-    132.8), 'ff-pennant-line': (40.6, 0.6), 'ff-pine-a': (5.1, 5.1), 'ff-pine-b': (6.0, 6.0), 'ff-pit-bay-a': (11.2, 9.1), 'ff-pit-bay-b': (10.8, 9.4),
-    'ff-pit-bay-c': (10.8, 9.3), 'ff-pit-bay-end': (1.1, 8.6), 'ff-pit-bay-sign-1': (2.9, 0.4), 'ff-pit-bay-sign-10': (2.9, 0.4), 'ff-pit-bay-sign-11':
+    132.8), 'ff-pennant-line': (40.6, 0.6), 'ff-pine-a': (5.1, 5.1), 'ff-pine-b': (6.0, 6.0),     'ff-pit-bay-end': (1.1, 8.6), 'ff-pit-bay-sign-1': (2.9, 0.4), 'ff-pit-bay-sign-10': (2.9, 0.4), 'ff-pit-bay-sign-11':
     (2.9, 0.4), 'ff-pit-bay-sign-12': (2.9, 0.4), 'ff-pit-bay-sign-2': (2.9, 0.4), 'ff-pit-bay-sign-3': (2.9, 0.4), 'ff-pit-bay-sign-4': (2.9, 0.4),
     'ff-pit-bay-sign-5': (2.9, 0.4), 'ff-pit-bay-sign-6': (2.9, 0.4), 'ff-pit-bay-sign-7': (2.9, 0.4), 'ff-pit-bay-sign-8': (2.9, 0.4),
     'ff-pit-bay-sign-9': (2.9, 0.4), 'ff-pit-crew-a': (1.4, 0.7), 'ff-pit-crew-b': (1.1, 0.5), 'ff-pit-gantry-entry': (13.6, 2.3), 'ff-pit-gantry-exit':
