@@ -12,6 +12,15 @@ MIN_RATIO = 1.1
 MIN_WIDTH = 6.0
 MIN_BAYS = 4
 MARKERS = ('pit_entry', 'pit_speed_start', 'pit_speed_end', 'pit_exit')
+# Entry contract (Sprint 6 P01). Thresholds are the measured data of the five lanes (heading difference at the mouth <= 3.6 deg, turn per lane point <= 7.5 deg,
+# limit reached 2.9..20.2 m before the gantry) with a little room, not a wish: a retune that crosses them changes how the mouth drives.
+ENTRY_HEADING = math.radians(10)     # the lane leaves the racing line along its own heading: nobody turns round to pit
+LANE_TURN = math.radians(30)         # largest change of heading between two lane segments (no hairpin, no reversing)
+LIMIT_LEAD = 21.0                    # the enforced limit is reached at most this far before the gantry that announces it, never after it (Iron Chorus 18.2, Razorline 14.4, Cathedral 20.2: ideal is under 8 m,
+#                                      but the lane speeds are generated (tools/asset_import/tracks/*_pit.py) and part of the GLB geometry signature: moving them is a spec change plus a Blender rebuild of the track)
+GANTRY_REACH = 1.0                   # the entry gantry stands on the speed_start marker (it cannot stand earlier: its pylons would be in the racing road)
+WALL_START = 10.0                    # the wall between lane and racing road starts at most this far behind the gantry (the gantry's pylons close the mouth up to there)
+SIGN_REACH = 60.0                    # the entry sign stands within this many metres of the lane along the lane's first stretch
 
 
 def _length(points, key=lambda p: p):
@@ -119,3 +128,106 @@ def check(track, need):
         need(r.get('gate') == want, f'pit lane: respawn {r.get("id")} belongs to gate {r.get("gate")}, the lane has passed gate {want} there')
     need(all(len(w.get('points', [])) >= 2 for w in pit.get('walls', [])) and bool(pit.get('walls')), 'pit lane: walls missing')
     need(all(o.get('side') in (-1, 1) and o.get('from', 0) <= o.get('to', -1) for o in pit.get('openings', [])), 'pit lane: invalid barrier opening')
+    entry_rules(track, need)
+
+
+def _segment_cross(p, q, a, b):
+    """True when the segment p-q touches or crosses a-b (a point exactly on a wall vertex still counts: the walls are polylines with round vertices)."""
+    def o(u, v, w):
+        return (v[0] - u[0]) * (w[1] - u[1]) - (v[1] - u[1]) * (w[0] - u[0])
+    d1, d2, d3, d4 = o(p, q, a), o(p, q, b), o(a, b, p), o(a, b, q)
+    return d1 * d2 <= 0 and d3 * d4 <= 0
+
+
+def _nearest_node(track, x, z):
+    pts = track['points']
+    return min(range(len(pts)), key=lambda i: (pts[i]['x'] - x) ** 2 + (pts[i]['z'] - z) ** 2)
+
+
+def lane_station(pit, s):
+    """(x, z) at arclength s of the lane centre line."""
+    pts, run = pit['points'], 0.0
+    for a, b in zip(pts, pts[1:]):
+        seg = math.hypot(b['x'] - a['x'], b['z'] - a['z'])
+        if run + seg >= s:
+            u = (s - run) / seg if seg else 0.0
+            return a['x'] + (b['x'] - a['x']) * u, a['z'] + (b['z'] - a['z']) * u
+        run += seg
+    return pts[-1]['x'], pts[-1]['z']
+
+
+def unwalled(track, pit, s0, s1, step=2.0):
+    """Lane stations in [s0, s1] from which a straight line to the nearest racing-line node meets no pit wall: where a kart could cross between lane and road."""
+    walls = [[tuple(q) for q in w['points']] for w in pit.get('walls', [])]
+    points, out, s = track['points'], [], s0
+    while s <= s1:
+        x, z = lane_station(pit, s)
+        n = points[_nearest_node(track, x, z)]
+        if not any(_segment_cross((x, z), (n['x'], n['z']), w[k], w[k + 1]) for w in walls for k in range(len(w) - 1)):
+            out.append(round(s, 1))
+        s += step
+    return out
+
+
+def limit_start(pit):
+    """Arclength of the first lane point whose speed is below the speed the lane starts with: where the limit is reached."""
+    pts, run, first = pit['points'], 0.0, pit['points'][0]['speed']
+    for a, b in zip(pts, pts[1:]):
+        run += math.hypot(b['x'] - a['x'], b['z'] - a['z'])
+        if b['speed'] < first - 1e-6:
+            return run
+    return None
+
+
+def entry_rules(track, need):
+    """The way into the lane: it starts on the racing line, never needs a reversal, announces the limit it enforces, and is walled off from the road after the mouth."""
+    pit = track['pitlane']
+    points, pts = track['points'], pit['points']
+    count = len(points)
+    node, nxt = points[pit['entry_node'] - 1], points[pit['entry_node'] % count]
+    road_yaw = math.atan2(nxt['x'] - node['x'], nxt['z'] - node['z'])
+    lane_yaw = math.atan2(pts[1]['x'] - pts[0]['x'], pts[1]['z'] - pts[0]['z'])
+    mouth = math.hypot(pts[0]['x'] - node['x'], pts[0]['z'] - node['z'])
+    need(mouth <= .5, f'pit entry: the lane starts {mouth:.1f} m from the racing line at its entry node')
+    turn = abs((lane_yaw - road_yaw + math.pi) % (2 * math.pi) - math.pi)
+    need(turn <= ENTRY_HEADING, f'pit entry: the lane leaves the racing line at {math.degrees(turn):.0f} degrees, a kart would have to turn round')
+    yaws = _headings(pts)
+    worst = max((abs((b - a + math.pi) % (2 * math.pi) - math.pi) for a, b in zip(yaws, yaws[1:])), default=0)
+    need(worst <= LANE_TURN, f'pit entry: the lane turns {math.degrees(worst):.0f} degrees between two points (a hairpin: reversing)')
+    need(pts[0]['speed'] <= node.get('speed', pts[0]['speed']), f'pit entry: the lane starts at {pts[0]["speed"]:.1f} m/s, faster than the racing line ({node.get("speed")}) it leaves')
+    # The limit: a monotone profile into the bays, reached at the gantry that announces it (the marker), never earlier than the gantry's reach.
+    bays = pit.get('bays', [])
+    markers = {m.get('id'): m for m in pit.get('markers', [])}
+    start = markers.get('pit_speed_start')
+    run, previous, rising = 0.0, pts[0]['speed'], False
+    for a, b in zip(pts, pts[1:]):
+        run += math.hypot(b['x'] - a['x'], b['z'] - a['z'])
+        if bays and run <= bays[0]['s'] and b['speed'] > previous + 1e-6:
+            rising = True
+        previous = b['speed']
+    need(not rising, 'pit entry: the lane speeds up again before the first bay')
+    if start:
+        reached = limit_start(pit)
+        need(reached is not None, 'pit entry: the lane never lowers its speed, there is no limit')
+        if reached is not None:
+            lead = start['s'] - reached
+            need(-.5 <= lead <= LIMIT_LEAD, f'pit entry: the limit is reached {lead:.1f} m before the speed_start marker (gantry); it must be within 0..{LIMIT_LEAD:.0f} m')
+        # Walls: from just behind the gantry to the exit limit nothing lets a kart cross between the lane and the racing road.
+        end = markers.get('pit_speed_end', {}).get('s')
+        if end:
+            gaps = unwalled(track, pit, start['s'], end, 1.0)
+            late = [g for g in gaps if g > start['s'] + WALL_START]
+            need(not late, f'pit entry: no wall between lane and racing road at lane stations {late[:3]} (more than {WALL_START:.0f} m behind the gantry)')
+    # Signage: the gantry stands on the marker, the entry sign close to the mouth.
+    marks = track.get('landmarks', [])
+    gantry = [m for m in marks if 'pit_gantry_entry' in m.get('id', '')]
+    need(len(gantry) == 1, f'pit entry: expected one entry gantry landmark, found {len(gantry)}')
+    if gantry and start:
+        g = gantry[0]['position']
+        need(math.hypot(g['x'] - start['x'], g['z'] - start['z']) <= GANTRY_REACH, 'pit entry: the entry gantry is not on the speed_start marker')
+    signs = [m for m in marks if m.get('id', '').startswith('pit_sign_entry')]
+    need(len(signs) == 1, f'pit entry: expected one pit_sign_entry landmark, found {len(signs)}')
+    if signs:
+        p = signs[0]['position']
+        near = min(math.hypot(p['x'] - q['x'], p['z'] - q['z']) for q in pts[: max(2, int(SIGN_REACH // 4))])
+        need(near <= 20.0, f'pit entry: the entry sign is {near:.0f} m from the first {SIGN_REACH:.0f} m of the lane')

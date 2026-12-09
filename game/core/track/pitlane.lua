@@ -18,7 +18,7 @@ function M.prepare(track)
         local a,b=pit.points[i],pit.points[i+1]
         local dx,dz=b.x-a.x,b.z-a.z
         local len=math.sqrt(dx*dx+dz*dz)
-        pit.segments[i]={x=a.x,z=a.z,dx=dx/len,dz=dz/len,length=len,yaw=util.atan2(dx,dz),s=length,left=a.left,right=a.right}
+        pit.segments[i]={x=a.x,z=a.z,dx=dx/len,dz=dz/len,length=len,yaw=util.atan2(dx,dz),s=length,left=a.left,right=a.right,speed=a.speed}   -- speed: the authored limit at the segment's start; pit/manager.lua `cap` reads it (P01: without it the cap was a flat 19 m/s)
         length=length+len
         reach=math.max(reach,a.left,a.right)
         x0,x1,z0,z1=math.min(x0,a.x,b.x),math.max(x1,a.x,b.x),math.min(z0,a.z,b.z),math.max(z1,a.z,b.z)

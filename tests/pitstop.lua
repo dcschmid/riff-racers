@@ -344,4 +344,29 @@ do
     check(clip("PIT_RELEASE",1)=="chief_release/once","the release signal plays once")
 end
 
+-- Sprint 6 P01: on the five real lanes the limit the machine enforces IS the lane's authored profile (it was a flat 19 m/s because the prepared segments carried no speed):
+-- the cap equals the point speed on every point, moves linearly between two points, is below the entry speed at the entry gantry (speed_start) and never rises before the first bay.
+do
+    local catalog=require "game.content.catalog"
+    for _,t in ipairs(catalog.tracks) do
+        local track=catalog.track(t.id).runtime
+        local pit=track.pitlane
+        if pit then
+            pitlane.prepare(track)
+            local anchors=manager.anchors(track)
+            local first=pit.points[1].speed*P.speed_cap_multiplier
+            for i,sg in ipairs(pit.segments) do
+                local want=pit.points[i].speed*P.speed_cap_multiplier
+                check(close(manager.cap(track,sg.s),want),t.id.." the cap at lane point "..i.." is the authored speed "..want)
+                local lo,hi=math.min(want,pit.points[i+1].speed*P.speed_cap_multiplier),math.max(want,pit.points[i+1].speed*P.speed_cap_multiplier)
+                local mid=manager.cap(track,sg.s+sg.length/2)
+                check(mid>=lo-1e-6 and mid<=hi+1e-6,t.id.." the cap runs between the two points of segment "..i)
+                if anchors.bays[1] and sg.s<=anchors.bays[1].s then check(manager.cap(track,sg.s)<=first+1e-6,t.id.." the cap never rises above the entry speed before the first bay") end
+            end
+            check(manager.cap(track,anchors.speed_start)<first,t.id.." the cap at the entry gantry is below the entry speed")
+            check(manager.cap(track,anchors.bays[1].s)<manager.cap(track,anchors.speed_start)+1e-6,t.id.." the cap at the first bay is not above the cap at the gantry")
+        end
+    end
+end
+
 print("PITSTOP PASS: "..count.." assertions")

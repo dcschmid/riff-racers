@@ -12,7 +12,7 @@
     "approach_timeout": 25.0,
     "retry_wait": 12.0,
     "merge_guard": 2.0,
-    "request_distance": 150.0,
+    "request_distance": 100.0,
     "release_check": 0.5,
     "release_clear_behind": 12.0,
     "release_clear_ahead": 6.0,

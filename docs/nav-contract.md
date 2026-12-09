@@ -36,6 +36,9 @@ Current numbers: `python3 tools/validation/nav_graph.py`.
 | The rejoin is further along the lap, at most half a lap | same |
 | Legs 1 to 40 m, no corner over 40 degrees; only a bridge route with a kicker leaves the ground, never at its ends | same |
 | Pit markers in driving order, pit-in and pit-out at the two ends | same |
+| **Pit entry (P01):** the lane starts on the racing line at its entry node, leaves it within 10 degrees and never turns more than 30 degrees between two points (nobody reverses or turns round to pit); it never enters faster than the road it leaves and never speeds up before the first bay | `tools/validation/pitlane.py` `entry_rules`, called from `expanded.py`; counter-cases in `tests/test_pitlane.py` |
+| **Pit limit (P01):** the speed the lane enforces (the authored profile since P01) is reached at the entry gantry or at most 21 m before it (measured 2.9 to 20.2 m; ideal under 8 m is open, see pitstop.md), the gantry standing on the `pit_speed_start` marker. The gantry cannot stand earlier: its pylons would be inside the racing road (they clear it only from the marker on) | same |
+| **Pit separation (P01):** from 10 m behind the gantry to the `pit_speed_end` marker a straight line from the lane centre to the nearest racing-line node always meets a pit wall; one entry gantry on the marker and one `pit_sign_entry` close to the mouth | same |
 | Waypoint ids and positions are the pinned ones (`tools/validation/nav_ids.json`) | same |
 | No hole or wall on a line, both pit ends on the road | `tools/validation/track_contract.py` |
 | Jumps, landings, route kickers | `tests/track_elements.lua` |
@@ -61,7 +64,8 @@ For every change of a line, in this order:
 | 2 | `./tools/defold cut-probe --track <id>` (tracks with a route jump) | Bullet: takeoff, landing, fall and recovery |
 | 3 | `./tools/defold pit-probe --track <id>` | Bullet: pit-in, service, pit-out |
 | 4 | `tools/validation/track_elements_engine.py <engine> [route]` (under `xvfb-run`) | Bullet: every shortcut, clean, slow and at an angle |
-| 5 | `python3 tools/validation/run_lua.py tools/validation/pit_lane_probe.lua stress <id> 731` | twelve drivers at the lane together (analytic) |
+| 5 | `python3 tools/validation/run_lua.py tools/validation/pit_lane_probe.lua stress <id> 731 [N]` (`RIFF_QA_LUA='luajit -joff'` makes it about 10 times faster) | N AI drivers (default all twelve) ask for a stop in lap 1 and reach the lane together (analytic); P01 ran N = 1, 2, 6, 12 |
+| 5b | `... pit_lane_probe.lua entry <id> 731 26` | one racer put at the mouth at 26 m/s with a request: its speed against the lane's cap at 0, 10, 20, 30, 37, 50 m |
 | 6 | A race on the changed track with a controller | feel, sight lines, traffic at the rejoin (not automated) |
 
 Engine probes start a debug engine whose service listens on every interface: run them under `unshare -rn`.

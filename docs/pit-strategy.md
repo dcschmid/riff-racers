@@ -168,7 +168,7 @@ rubber), `rival_split`. Another author's `rewind/strategy.lua` (fast-service and
 | pace coupling | `pace_speed` 0.55, `pace_traction` 0.85 (top speed / traction multipliers from the total grip loss) |
 | strategy model | `pace_quadratic` 0.92, `position_value` 2.2 s, `undercut_gap` 4 s, `decision_margin` 1.5 s, `delay_hysteresis` 1.0 s (x 0.3..2.5 by temperament), `eval_spacing` 0.05 s, lane loss estimates 24 / 29 / 30 / 28 / 28 s (Iron Chorus / Razorline / Cathedral / Thunderforge / Frostfire), learned per race |
 | damage | collision >= 11 m/s (full at 22), landing >= 17.5 m/s (full at 24; authored landings measured 9.2-15.9 m/s), hazard 0.20, failed shortcut 0.10, scrub cap 0.12 per set, overload below 12 % condition; grip -22 %, slide -16 %, steer -10 %, wear +120 % at full damage; warn 0.18, serious 0.40, AI pit threshold 0.30 |
-| lane | `request_distance` 150 m (AI commits near the mouth), `queue_wait_max` 20 s while the bays are served, `release_check` 0.5 s, `release_hold_max` 3 s |
+| lane | `request_distance` 100 m (AI commits near the mouth; 150 m until Sprint 6 P01, see pitstop.md), `queue_wait_max` 20 s while the bays are served, `release_check` 0.5 s, `release_hold_max` 3 s |
 | surface | sections 45 m, 4 Hz; line gain 0.8, side drying 0.8, traffic drying x1.8, roofed drying 0.5, traffic +0.04 / s on the line (decay 0.004 / s), snow clear 0.0035 / s, ice spots at 17 / 52 / 81 % of the lap |
 
 Race length vs wear (Iron Chorus, 0.108 -> 0.079 spent per lap after the change): Warm-Up (3) and Opening Act (5) never need a set, Headliner (7) is the first race where a stop can pay,

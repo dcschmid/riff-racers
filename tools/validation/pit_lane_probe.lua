@@ -1,7 +1,8 @@
 -- Sprint 5 S5-15: the pit lane through the machine of game/core/pit/manager.lua, on the REAL lanes of the five tracks with twelve drivers (real runtime, analytic ground of the lap harness, no engine).
 -- Read-only: nothing in the game is changed; the probe only asks for stops the way the strategy does (the request flag ai.pit) and injects the faults a race can produce.
 --   python3 tools/validation/run_lua.py tools/validation/pit_lane_probe.lua layout
---   python3 tools/validation/run_lua.py tools/validation/pit_lane_probe.lua stress <track> <race seed>        every driver wants a stop in the first lap (the pack reaches the lane together)
+--   python3 tools/validation/run_lua.py tools/validation/pit_lane_probe.lua stress <track> <race seed> [calm|N]   every driver wants a stop in the first lap (the pack reaches the lane together);
+--                                                                                                              N (1..12): only the first N AI drivers in grid order ask, the rest race (P01: 1, 2, 6 and 12 stops together)
 --   python3 tools/validation/run_lua.py tools/validation/pit_lane_probe.lua disturb <track> <race seed>       lane lost in three states, button spam, an immediate second stop, a contact without a request
 -- Lines start with "PL". The invariants watched on every tick of every kart (a violation is counted and named, never repaired):
 --   V1 a visit starts with a request and the states only move forward (the lane is a ladder; leaving it is only ever "back to racing")
@@ -242,25 +243,31 @@ local function report(tag, label, r, W, laps)
 end
 
 -- PL-02..05: every driver wants a stop in the first lap, so the pack reaches the lane together.
-local function stress(track_id, seed, calm)
+local function stress(track_id, seed, mode)
+    local calm = mode == "calm"
+    local askers = tonumber(mode) or 12
     local entry, world = build(track_id)
     local laps = 3
     local W
-    local wants, tries, done = {}, {}, {}
+    local wants, tries, done, rank = {}, {}, {}, {}
     local t0 = os.clock()
     local r = field.run{world = world, track = entry.runtime, difficulty = "warm_up", seed = seed, max_seconds = laps * 300, telemetry = false, weather = {seed = 11, scenario = "stable_clear"},
         on_tick = function(s, tick)
-            if tick == 1 then W = watcher(s) end
+            if tick == 1 then
+                W = watcher(s)
+                local n = 0                                          -- slot 1 is the human (the machine only takes a request from an AI driver's own flag): "N asks" counts the AI drivers in grid order
+                for i = 1, #s.karts do if s.ai[i] and s.participants[i].type == "ai" then n = n + 1; rank[i] = n end end
+            end
             W.tick(s)
             for i, k in ipairs(s.karts) do
                 local st = k.pit and k.pit.state or "RACING"
                 if not done[i] and s.ai[i] then
                     if (W.merges[i] or 0) >= 1 then done[i] = true end
-                    if not calm and not done[i] and st == "RACING" and not s.race.drivers[i].finished and s.race.drivers[i].laps < 2 then s.ai[i].pit = true; s.ai[i].pit_reason = "STRESS" end
+                    if not calm and (rank[i] or math.huge) <= askers and not done[i] and st == "RACING" and not s.race.drivers[i].finished and s.race.drivers[i].laps < 2 then s.ai[i].pit = true; s.ai[i].pit_reason = "STRESS" end
                 end
             end
         end}
-    report(calm and "PL-02c" or "PL-02", string.format("%s seed %d, %s (%d bays)", track_id, seed, calm and "nobody asks (reference)" or "twelve drivers all ask in lap 1", #manager.anchors(entry.runtime).bays), r, W, laps)
+    report(calm and "PL-02c" or "PL-02", string.format("%s seed %d, %s (%d bays)", track_id, seed, calm and "nobody asks (reference)" or (askers == 12 and "twelve drivers all ask in lap 1" or string.format("the first %d AI drivers ask in lap 1", askers)), #manager.anchors(entry.runtime).bays), r, W, laps)
     out(string.format("PL-02 %s cpu %s s", track_id, f(os.clock() - t0, 0)))
 end
 
@@ -411,7 +418,7 @@ local function entry_speed(track_id, seed, speed)
 end
 
 if args[1] == "layout" then layout()
-elseif args[1] == "stress" then stress(args[2], tonumber(args[3]) or 731, args[4] == "calm")
+elseif args[1] == "stress" then stress(args[2], tonumber(args[3]) or 731, args[4])
 elseif args[1] == "entry" then entry_speed(args[2], tonumber(args[3]) or 731, tonumber(args[4]) or 33)
 elseif args[1] == "disturb" then disturb(args[2], tonumber(args[3]) or 731)
 else out("usage: layout | stress <track> <seed> | disturb <track> <seed>") end
