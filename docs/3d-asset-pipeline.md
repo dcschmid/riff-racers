@@ -169,6 +169,31 @@ Fallback: if `forma` is missing, record `FORMA_UNAVAILABLE` in the task report a
 Forma is GPL-3.0-or-later. Under GPLv3 section 2, output is covered only if the output itself is a covered work; plain primitives such as boxes and
 cylinders are not, and no Forma code is shipped. Keep Forma shapes to generic technical forms and rework them in Blender.
 
+### Export QA of the shipped GLBs (A09)
+
+`./tools/validate` runs `tools/validation/asset_export_qa.py` over every GLB in `assets/processed/` (not `weather/`, which is GPU data). It reads only the
+JSON chunk and accessor headers, about 4 s for 1,422 files, and writes `build/evidence/asset-list.csv`: path, sha256, bytes, triangles, vertices, nodes, meshes,
+materials, bounding box, provenance (`REGISTRY`, `AMBIGUOUS`, `UNMAPPED`), registry ids, licence, source link.
+
+| Check | Where | Result |
+| --- | --- | --- |
+| Material `Surface`, opaque, `COLOR_0` codes, textures, skins, clips | `art_quality.py` (existing) | fails the run |
+| LOD manifests, master checksums | `art_quality.check_lods` (existing) | fails the run |
+| Licence allow-list, licence file, source checksum, unregistered ZIPs | `validate.py` (existing) | fails the run |
+| Collider or LOD names (`UCX_`, `UBX_`, `col`, `collision`, `collider`, `hitbox`, `phys`, `LOD0..`) on a node or mesh | `asset_export_qa.py` | fails the run: a collider or LOD copy would render as visible mesh |
+| Static mesh node whose world transform is not identity (unapplied scale/rotation/location, mirrored, also through a parent) | `asset_export_qa.py` | fails the run |
+| Registry entry or licence text naming the Quaternius Asset License (QAL) | `asset_export_qa.py` | fails the run ([asset-rules.md](asset-rules.md) rule 5) |
+| Triangle counts above 20,000 outside circuit chunks | `asset_export_qa.py` | note only: low-poly is no quota |
+| A GLB that no registry entry names (`UNMAPPED`) | `asset_export_qa.py` | fails the run: add the file to an entry of `assets/licenses/registry.json` ([asset-rules.md](asset-rules.md) rule 4) |
+
+What stays unchecked on purpose: **origin on the floor** (pendulum, hammer, sweeper and hanging props keep their pivot at the joint; 144 prop GLBs start more
+than 5 cm off the ground; filter `bbox_min` in the CSV), **mesh colliders** (the engine builds none from a GLB; road and wall boxes come from track data, so a
+collider mesh in a GLB is only ever a mistake) and **runtime LOD** (none exists; see "Performance, LOD and collision").
+
+Provenance is matched from the registry text: a path named in `output`/`source`/`master`, a manifest or readme under `assets/processed`, or, for multi-word
+props in `assets/processed/metal/`, the module name written anywhere in an entry. `AMBIGUOUS` means several entries share a folder (two track kits that
+each list it); both are project originals. `UNMAPPED` was a documentation gap for 58 project-original modules until the entry `metal-modules-unlisted-a09` named them (2026-12-09; it records git history and builders, not an originality audit); since then it fails the run.
+
 ## Asset-specific requirements
 
 Drivers must preserve silhouette, body/head proportions, face, hair, clothing,

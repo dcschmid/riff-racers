@@ -219,6 +219,13 @@ def main():
     for path in (ROOT/'assets/blender').rglob('*.lods.json'):
         try: check_lods(json.loads(path.read_text()))
         except (ValueError,KeyError,OSError) as exc: errors.append('invalid LOD manifest: '+str(exc))
+    # Export QA (docs/3d-asset-pipeline.md, A09): collider/LOD names, unapplied transforms, QAL; writes build/evidence/asset-list.csv (sha256 + provenance).
+    import asset_export_qa
+    export_started=time.monotonic()
+    export_records,export_errors,_=asset_export_qa.scan(ROOT)
+    errors.extend('export QA: '+e for e in export_errors)
+    asset_export_qa.write_csv(export_records,ROOT/'build/evidence/asset-list.csv')
+    print('EXPORT QA: %d GLBs, %.1f s; %s'%(len(export_records),time.monotonic()-export_started,'; '.join(asset_export_qa.advisories_for(export_records)[:1])))
     report_path=ROOT/'build/evidence/art-quality.json'
     report_path.parent.mkdir(parents=True,exist_ok=True)
     report_path.write_text(json.dumps(reports,indent=2)+'\n')
