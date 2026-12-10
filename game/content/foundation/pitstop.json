@@ -18,6 +18,8 @@
     "hold_time": 6.0,
     "queue_wait_max": 20.0,
     "approach_timeout": 25.0,
+    "approach_progress": 1.0,
+    "approach_cap": 120.0,
     "retry_wait": 12.0,
     "merge_guard": 2.0,
     "request_distance": 100.0,

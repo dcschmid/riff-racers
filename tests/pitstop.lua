@@ -301,6 +301,47 @@ do
     check(ap.karts[1].pit.state=="PIT_RELEASE" and seconds<=P.approach_timeout+.1 and not ap.karts[1].pit.fitted,"the approach ends at approach_timeout without a service: "..seconds)
 end
 
+-- Sprint 6 P05: the approach is bounded by getting nowhere, not by the length of the lane. A racer that keeps coming closer is never sent out by the clock, a racer that waits behind a
+-- bay that is being served does not run the stall clock, and nothing runs for ever: the stall limit, the cap on the whole approach and the release of the blocker all end it.
+do
+    local function crawl(ap,i,seconds,speed,x0)
+        local k=ap.karts[i];k.x=x0;k.speed=speed
+        local t=0
+        while t<seconds and k.pit.state=="PIT_APPROACH" do
+            k.x=k.x+speed/60;manager.step(ap,i,k,1/60);ap.ctime=ap.clock.time;ap.clock.time=ap.clock.time+1/60;t=t+1/60
+        end
+        return t
+    end
+    -- (a) a long, slow approach that always gets closer outlasts the old flat 25 s
+    local ap=session(lane(),1)
+    manager.request(ap,1,ap.karts[1]);drive(ap,1,-9,40,15)
+    check(ap.karts[1].pit.state=="PIT_APPROACH","approach: the racer is on its way")
+    local t=crawl(ap,1,45,.5,ap.karts[1].x)
+    check(ap.karts[1].pit.state=="PIT_APPROACH" and t>P.approach_timeout+10,"a racer that keeps closing on its bay is not sent out by a flat clock ("..t.." s)")
+    -- (b) the cap ends even that
+    local saved=P.approach_cap
+    P.approach_cap=20
+    local capped=session(lane(),1)
+    manager.request(capped,1,capped.karts[1]);drive(capped,1,-9,40,15)
+    local before=capped.karts[1].pit.approach
+    local tc=crawl(capped,1,45,.5,capped.karts[1].x)
+    P.approach_cap=saved
+    check(capped.karts[1].pit.state=="PIT_RELEASE" and not capped.karts[1].pit.fitted and tc+before<=20.2,"approach_cap ends a slow approach without a service ("..tc.." s)")
+    -- (c) behind a served bay the stall clock stands; once nobody is served it runs and ends the wait within approach_timeout
+    local q=session(lane(),2)
+    q.karts[1].pit=manager.new()
+    local h=q.karts[1].pit
+    h.state,h.bay,h.due=("PIT_SERVICING"),1,q.clock.time+1000
+    q.pit.busy[1]=1
+    manager.request(q,2,q.karts[2]);drive(q,2,-9,60,15)
+    check(q.karts[2].pit.state=="PIT_APPROACH" and q.karts[2].pit.bay==2,"behind a served bay: the racer holds the next bay and approaches it")
+    local w=crawl(q,2,40,0,q.karts[2].x)
+    check(q.karts[2].pit.state=="PIT_APPROACH" and w>=39.9 and (q.karts[2].pit.stall or 0)==0,"a queue that is being served on does not run the stall clock ("..w.." s, stall "..tostring(q.karts[2].pit.stall)..")")
+    h.state="RACING";q.pit.busy[1]=nil
+    local w2=crawl(q,2,60,0,q.karts[2].x)
+    check(q.karts[2].pit.state=="PIT_RELEASE" and w2>=P.approach_timeout-.2 and w2<=P.approach_timeout+.2,"nobody served and no headway: the wait ends at approach_timeout ("..w2.." s)")
+end
+
 -- A human picks the next set inside the lane with the same button: one press = the next compound the track offers; the service fits it.
 do
     local h=session(lane(),1)

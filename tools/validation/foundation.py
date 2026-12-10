@@ -26,6 +26,7 @@ def validate(root):
     need(number(pit.get('stop_speed',-1),.1,3) and number(pit.get('halt_speed',-1),0,.5) and pit['halt_speed']<pit['stop_speed'],'pitstop.halt_speed must be below pitstop.stop_speed (the service starts after the halt)')
     need(number(pit.get('stop_heading_deg',-1),1,15) and number(pit.get('stop_across',-1),.05,1) and number(pit.get('stop_along',-1),.1,2),'invalid pitstop stop pose window (heading 1..15 deg, across .05..1 m, along .1..2 m)')
     need(number(pit.get('dock_floor',-1),.1,3) and number(pit.get('dock_gain',-1),.1,3) and number(pit.get('dock_look',-1),1,8) and number(pit.get('halt_wait_max',-1),.2,5) and pit['dock_floor']<pit['stop_speed'],'invalid pitstop docking pace (dock_floor below stop_speed)')
+    need(number(pit.get('approach_timeout',-1),5,60) and number(pit.get('approach_progress',-1),.2,5) and number(pit.get('approach_cap',-1),30,300) and pit['approach_cap']>=pit['approach_timeout'],'invalid pitstop approach limits (stall timeout 5..60 s, progress .2..5 m, cap 30..300 s and not below the stall timeout)')
     need(type(pit.get('request_cancel')) is bool,'pitstop.request_cancel must be boolean')
     tyres=data['pitstop']['tyres']
     need(type(tyres.get('enabled')) is bool,'tyres.enabled must be boolean')

@@ -257,7 +257,7 @@ function M.step(session,id,kart,dt)
         -- The visit ends here and its record is closed with it (S5-15): a visit the lane lost before the service is a visit, not a stop (aborted, as at the merge);
         -- one lost after the service keeps its fitted set but never merged. Without this the entry stayed open for the whole race and counted as a served stop.
         if p.log then p.log.lane_lost_at=session.clock.time;p.log.aborted=not p.fitted or nil;p.log=nil end
-        p.state="RACING";p.bay,p.wait,p.approach=0,0,0;p.duration,p.service,p.fitted=nil,nil,nil
+        p.state="RACING";p.bay,p.wait,p.approach,p.stall,p.nearest=0,0,0,0,nil;p.duration,p.service,p.fitted=nil,nil,nil
         -- An AI that was handed the pit route on its approach and never reached the lane (the request timed out in traffic) races again: it must not go on
         -- along the lane's route at racing speed without the machine (Frostfire Run, Encore, seed 606: a kart drove the lane's entry at 18 m/s).
         if ai and ai.route and ai.route.kind=="pit" then ai.route,ai.route_state=nil,nil end
@@ -317,6 +317,12 @@ function M.step(session,id,kart,dt)
             if book(session,p,id,s) then p.stop=a.bays[p.bay].s end         -- the booking holds while it is free
             local bay=a.bays[p.bay]
             p.approach=(p.approach or 0)+dt
+            -- The approach is bounded by getting nowhere, not by the length of the lane (Sprint 6 P05): the clock `p.stall` runs while the racer comes no closer to its
+            -- bay (`approach_progress` metres better than ever before resets it) AND no served bay is moving the queue on; a racer behind other services is waiting its
+            -- turn, not stuck. `approach_cap` bounds the whole approach whatever happens. (A flat 25 s from the speed limit marker sent the tail of a full lane out unserved.)
+            local gap=math.sqrt((kart.x-bay.x)^2+(kart.z-bay.z)^2)
+            if not p.nearest or gap<p.nearest-P.approach_progress then p.nearest,p.stall=gap,0
+            elseif not M.queue_moves(session) then p.stall=(p.stall or 0)+dt end
             if p.stop-p.s<P.stop_radius and M.pose_ok(M.pose(bay,kart),kart.speed) then
                 transit(session,p,"PIT_STOPPED");p.halt=0
                 if p.log then p.log.bay,p.log.slot_id,p.log.stopped_at=p.bay,M.slot_id(session,p),session.clock.time end
@@ -325,7 +331,7 @@ function M.step(session,id,kart,dt)
                     p.duration=P.service_time_min+(P.service_time_max-P.service_time_min)*
                         random.choice(session.seed,"service:"..id..":"..lap,0,0)
                 end
-            elseif p.stop-p.s<-1 or p.approach>P.approach_timeout then      -- swept past, or the bay is not reached in time: drive out (no service)
+            elseif p.stop-p.s<-1 or p.stall>P.approach_timeout or p.approach>P.approach_cap then      -- swept past, or the bay is not getting any closer (or never reached): drive out (no service)
                 transit(session,p,"PIT_RELEASE")
             end
         else
@@ -378,7 +384,7 @@ function M.step(session,id,kart,dt)
             end
             p.log=nil
         end
-        p.state="RACING";p.bay,p.wait,p.approach=0,0,0;p.duration,p.service,p.fitted=nil,nil,nil
+        p.state="RACING";p.bay,p.wait,p.approach,p.stall,p.nearest=0,0,0,0,nil;p.duration,p.service,p.fitted=nil,nil,nil
         if ai and session.participants[id].type=="ai" then
             if p_fitted then
                 ai.pit_lap=session.race.drivers[id] and session.race.drivers[id].laps or 0
@@ -447,7 +453,7 @@ function M.request(session,id,kart)
     if LANE_PICK[p.state] and session.participants and session.participants[id].type=="human" then M.cycle_pick(session,id,kart,p);return end
     if p.state~="RACING" then return end
     p.pick,p.pick_cache=nil,nil
-    p.state="PIT_REQUESTED";p.stop,p.bay,p.off,p.wait,p.approach=0,0,0,0,0;p.near=nil
+    p.state="PIT_REQUESTED";p.stop,p.bay,p.off,p.wait,p.approach,p.stall,p.nearest=0,0,0,0,0,0,nil;p.near=nil
     print(string.format("RIFF_PIT state=PIT_REQUESTED driver=%d",id))
 end
 -- What the HUD reads for one racer (nil while it races).

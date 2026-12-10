@@ -58,7 +58,7 @@ end
 -- The watcher: all invariants on every tick (see the header), plus the numbers the report wants.
 local function watcher(s)
     local W = {viol = {}, trans = {}, maxdur = {}, visits = {}, fitted = 0, fitted_by = {}, prev = {}, enter = {}, since = {}, route_left = {}, back_at = {}, bay_dist = {}, entry_speed = {}, slow_at = {},
-        ratio_max = 0, ratio_where = "", prog = {}, back = {lane = 0, lane_max = 0, after = 0, after_max = 0, racing = 0, racing_max = 0}, pos_prev = {}, pos_changes = {lane = 0, after = 0, racing = 0}, ticks = {lane = 0, after = 0, racing = 0}, profile = {}, route_gone = {}, merges = {}, done_visits = 0, start_t = {}, after = {}}
+        ratio_max = 0, ratio_where = "", prog = {}, back = {lane = 0, lane_max = 0, after = 0, after_max = 0, racing = 0, racing_max = 0}, pos_prev = {}, pos_changes = {lane = 0, after = 0, racing = 0}, ticks = {lane = 0, after = 0, racing = 0}, profile = {}, route_gone = {}, merges = {}, done_visits = 0, start_t = {}, after = {}, overlap = 0, mind = 99, mind_where = "", rec = 0, rev = 0, longest_approach = 0}
     events.on(s.bus, "tyres_fitted", function(d) W.fitted = W.fitted + 1; W.fitted_by[d.driver_id] = (W.fitted_by[d.driver_id] or 0) + 1 end)
     function W.bad(name, detail)
         W.viol[name] = (W.viol[name] or 0) + 1
@@ -93,6 +93,18 @@ local function watcher(s)
                 W.prev[i] = st
             end
             if st ~= "RACING" then
+                -- (Sprint 6 P05) bodies in the lane: two racers in the lane closer than two collider radii (1.7 m) touch; the AI's own recovery (reverse) while it is in the lane
+                local ai_i = s.ai[i]
+                if ai_i and ai_i.recovering then W.rec = W.rec + 1 end
+                if ai_i and ai_i.reverse_until and ai_i.time < ai_i.reverse_until then W.rev = W.rev + 1 end
+                for j = i + 1, #s.karts do
+                    local o = s.karts[j]
+                    if o.pit and o.pit.state ~= "RACING" and o.pit.state ~= "PIT_REQUESTED" and st ~= "PIT_REQUESTED" then
+                        local dd = math.sqrt((k.x - o.x) ^ 2 + (k.z - o.z) ^ 2)
+                        if dd < W.mind then W.mind = dd; W.mind_where = string.format("drivers %d (%s) and %d (%s) t=%.1f", i, st, j, o.pit.state, t) end
+                        if dd < 1.7 then W.overlap = W.overlap + 1 end
+                    end
+                end
                 if p.bay > 0 and RANK[st] <= RANK.PIT_SERVICING then holder[p.bay] = holder[p.bay] or {}; table.insert(holder[p.bay], i) end
                 if (st == "PIT_STOPPED" or st == "PIT_SERVICING") and p.bay > 0 and not (W.faulted and W.faulted[i]) then
                     local bay = owner.anchors.bays[p.bay]
@@ -224,6 +236,8 @@ local function report(tag, label, r, W, laps)
     out(string.format("%s %s: transitions {%s}", tag, label, table.concat(trans, " ")))
     out(string.format("%s %s: longest time in a state (s) %s; limits in the data: hold_time %.0f, queue_wait_max %.0f, approach_timeout %.0f, release_check+release_hold_max %.1f",
         tag, label, table.concat(dur, " "), P.hold_time, P.queue_wait_max, P.approach_timeout, P.release_check + P.release_hold_max))
+    out(string.format("%s %s: bodies in the lane (P05): racers closer than 1.7 m (two collider radii) %d ticks, closest centres %.2f m (%s); AI recovery ticks in the lane %d, of them reversing %d",
+        tag, label, W.overlap, W.mind, W.mind_where, W.rec, W.rev))
     out(string.format("%s %s: lane pace: highest speed / cap after 2.5 s in a limited state %.2f (%s); entry speed m/s min/median/max %s/%s/%s; seconds from entry to the lane's pace (speed within 10 %% of the cap) min/median/max %s/%s/%s; farthest from its bay while stopped %.2f m",
         tag, label, W.ratio_max, W.ratio_where, #entry_speeds > 0 and f(entry_speeds[1]) or "-", #entry_speeds > 0 and f(entry_speeds[math.ceil(#entry_speeds / 2)]) or "-", #entry_speeds > 0 and f(entry_speeds[#entry_speeds]) or "-",
         #slow > 0 and f(slow[1]) or "-", #slow > 0 and f(slow[math.ceil(#slow / 2)]) or "-", #slow > 0 and f(slow[#slow]) or "-", bd))
