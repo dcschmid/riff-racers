@@ -13,6 +13,7 @@
     "halt_wait_max": 1.5,
     "dock_floor": 0.7,
     "dock_gain": 1.0,
+    "dock_hold": 0.5,
     "dock_look": 2.0,
     "queue_gap": 7.0,
     "hold_time": 6.0,

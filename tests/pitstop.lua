@@ -318,6 +318,18 @@ do
     check(ap.karts[1].pit.state=="PIT_APPROACH","approach: the racer is on its way")
     local t=crawl(ap,1,45,.5,ap.karts[1].x)
     check(ap.karts[1].pit.state=="PIT_APPROACH" and t>P.approach_timeout+10,"a racer that keeps closing on its bay is not sent out by a flat clock ("..t.." s)")
+    -- (a2) Sprint 6 P07: rolling up the column is not "stuck" for the AI's recovery (it reverses a kart that has the throttle down below 2 m/s for 0.4 s): inside the approach the machine
+    -- holds the counter at zero and ends the state itself; in any other lane state the counter is the controller's
+    local st=session(lane(),1)
+    manager.request(st,1,st.karts[1]);drive(st,1,-9,40,15)
+    local sk=st.karts[1]
+    check(sk.pit.state=="PIT_APPROACH","(stuck test) the racer approaches its bay")
+    sk.stuck=1.0;manager.step(st,1,sk,1/60)
+    check(sk.stuck==0,"in the approach the stuck counter is held at zero")
+    sk.pit.state="PIT_WAITING";sk.stuck=1.0;manager.step(st,1,sk,1/60)
+    check(sk.stuck==0,"... and while it waits for a bay")
+    sk.pit.state="PIT_SPEED_LIMITED";sk.stuck=1.0;manager.step(st,1,sk,1/60)
+    check(sk.stuck==1.0,"in the speed zone before the approach the counter is left alone")
     -- (b) the cap ends even that
     local saved=P.approach_cap
     P.approach_cap=20
@@ -630,6 +642,8 @@ do
     check(k2.pit.state=="PIT_SERVICING","a kart that never quite stops is served after halt_wait_max: no state lasts for ever")
     -- the hand-off pace: floor at the bay, linear in the distance, never above the lane's cap, and it lets a kart reach the stop window
     check(close(manager.dock_pace(100,0),P.dock_floor),"the dock pace at the bay point is the floor")
+    check(close(manager.dock_pace(100,P.dock_hold),P.dock_floor),"the floor holds from dock_hold metres before the bay point (P07)")
+    check(manager.dock_pace(100,P.dock_hold+(P.stop_speed-P.dock_floor)/P.dock_gain*.9)<P.stop_speed,"the pace is under the stop speed over more than the last 0.1 m (the window the kart has to stop in)")
     check(P.dock_floor<P.stop_speed,"the floor is below the stop speed, so the lane lets the kart reach the window")
     check(close(manager.dock_pace(100,10)-manager.dock_pace(100,5),5*P.dock_gain),"the dock pace is linear in the distance")
     check(manager.dock_pace(6,50)==6,"it never exceeds the lane's own limit")

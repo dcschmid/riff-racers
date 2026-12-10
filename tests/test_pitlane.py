@@ -207,6 +207,7 @@ class PitLaneValidation:
         self.assertTrue(any('along the lane' in e for e in pose_errors(short_pocket)))
         self.assertTrue(any('dock pace floor' in e for e in pose_errors(dock_floor=1.2)))
         self.assertTrue(any('halt_speed' in e for e in pose_errors(halt_speed=0.9)))
+        self.assertTrue(any('dock_hold' in e for e in pose_errors(dock_hold=3.0)))
 
     def test_reject_a_missing_or_misplaced_approach_board(self):
         def none(t): t['landmarks'] = [m for m in t['landmarks'] if not m['id'].startswith('pit_sign_approach')]

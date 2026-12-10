@@ -13,6 +13,7 @@
 --   V4 no state lasts for ever (the longest time in each state is reported against the data's limits)
 --   V5 the lane's pace is kept (speed against the lane's own cap) and a racer that races again is not left on the lane's route
 --   V6 progress never runs backwards through the lane, the race still counts every lap and the finish times add up
+--   python3 tools/validation/run_lua.py tools/validation/pit_lane_probe.lua p07 <track> <seed> <dry|wet|dark> <together|stagger|reentry> [N] [log]   P07: twelve stops, see p07 below
 --   V7 (P06) a racer in the lane is never set down: its position never steps further in one tick than its speed allows
 --   python3 tools/validation/run_lua.py tools/validation/pit_lane_probe.lua merge <track> <race seed> [blind]   P06: six racers pit one after the other and, as each reaches the merge, a racing kart is put on the racing line behind the join so that it
 --                                                                                                             arrives from 3 s before to 3.5 s after the merging racer ('blind' = the merge without the look at the traffic, P05's behaviour)
@@ -27,8 +28,10 @@ local pitlane = require "game.core.track.pitlane"
 local data = require "game.content.foundation.pitstop"
 local P = data.pitstop
 local args = ARGS or {}
-if args[6] then P.dock_look = tonumber(args[6]) end      -- experiments: dock_look / dock_gain / stop numbers without regenerating the data
-if args[7] then P.dock_gain = tonumber(args[7]) end
+if args[1] ~= "p07" then                                  -- (p07 uses its own 6th and 7th arguments)
+    if args[6] then P.dock_look = tonumber(args[6]) end    -- experiments: dock_look / dock_gain / stop numbers without regenerating the data
+    if args[7] then P.dock_gain = tonumber(args[7]) end
+end
 local function f(v, d) return string.format("%." .. (d or 1) .. "f", v) end
 local function out(text) print("PL " .. text); io.stdout:flush() end
 local RANK = {RACING = 0, PIT_REQUESTED = 1, PIT_ENTRY = 2, PIT_SPEED_LIMITED = 3, PIT_APPROACH = 4, PIT_WAITING = 4, PIT_STOPPED = 5, PIT_SERVICING = 6, PIT_RELEASE = 7, PIT_EXIT = 8, PIT_MERGE = 9}
@@ -104,7 +107,14 @@ local function watcher(s)
             if st ~= "RACING" then
                 -- (Sprint 6 P05) bodies in the lane: two racers in the lane closer than two collider radii (1.7 m) touch; the AI's own recovery (reverse) while it is in the lane
                 local ai_i = s.ai[i]
-                if ai_i and ai_i.recovering then W.rec = W.rec + 1 end
+                if ai_i and ai_i.recovering then
+                    W.rec = W.rec + 1
+                    W.rec_by = W.rec_by or {}
+                    local key = string.format("%s bay %d%s", st, p.bay or 0, (p.state == "PIT_APPROACH" or p.state == "PIT_WAITING") and "" or "")
+                    W.rec_by[key] = (W.rec_by[key] or 0) + 1
+                    W.rec_who = W.rec_who or {}
+                    W.rec_who[i] = (W.rec_who[i] or 0) + 1
+                end
                 if ai_i and ai_i.reverse_until and ai_i.time < ai_i.reverse_until then W.rev = W.rev + 1 end
                 for j = i + 1, #s.karts do
                     local o = s.karts[j]
@@ -685,7 +695,120 @@ local function merge_test(track_id, seed, blind)
         track_id, blind and "BLIND" or "LOOK", n, touched, waits, tostring(r.finished), #lines == 0 and "none" or table.concat(lines, " | ")))
 end
 
+-- PL-P07 (Sprint 6 P07): twelve stops, simultaneous and staggered, dry / wet / dark, with a second stop (re-entry). All twelve slots are AI here (the lap harness' `slot_ai`: the human slot never asks by itself),
+-- so twelve racers ask. Patterns: `together` (the first N ask at once, N = 1, 2, 6, 12), `stagger` (two waves of six, one wave per lap), `reentry` (together in lap 1, and every racer asks again in its second lap: 24 stops).
+-- Scenarios: `dry` = stable_clear, `wet` = rain_front (Frostfire Run: snow_front), `dark` = storm (Cathedral of Ash: wet_day, Frostfire Run: heavy_snow), the darkest weather state a track can run (darkness 0.4; the repository
+-- has no night / time of day, docs/av-contract.md: this is a proxy, never a night).
+-- Checks printed as one verdict line: every ask served and merged (no stop aborted, none left open), no state without an end, V1-V7, the race finishes with all laps counted, one bay per racer at a time, and the slot
+-- id of a stop is the same for the same bay on every visit and the one the events carried; on `together` with 12: twelve different bays. The replay log (every state change with the kart, the bay and the slot id, and the
+-- finishing order) is hashed (FNV-1a, 32 bit); two runs of the same arguments must print the same hash. `log` as 7th argument prints the whole log ("PLOG" lines).
+-- which weather a track can run is its own profile (game/core/weather/profile.lua): Cathedral of Ash has no storm, Frostfire Run has no rain, so the aliases resolve per track
+local SCEN = {dry = {"stable_clear"}, wet = {"rain_front", frostfire_run = "snow_front"}, dark = {"storm", cathedral_of_ash = "wet_day", frostfire_run = "heavy_snow"}}
+local function scenario_of(alias, track_id)
+    local e = SCEN[alias]
+    return e and (e[track_id] or e[1]) or alias
+end
+local function p07(track_id, seed, scen, pattern, askers, show_log)
+    askers = askers or 12
+    local entry, world = build(track_id)
+    local laps = 3
+    local W
+    local log, last, fitted_ev, compounds = {}, {}, {}, {}
+    local t0 = os.clock()
+    local r = field.run{world = world, track = entry.runtime, difficulty = "warm_up", seed = seed, max_seconds = laps * 300 + 120, telemetry = false, weather = {seed = 11, scenario = scenario_of(scen, track_id)}, slot_ai = true,
+        on_tick = function(s, tick)
+            if tick == 1 then
+                W = watcher(s)
+                events.on(s.bus, "tyres_fitted", function(d)
+                    fitted_ev[d.driver_id] = fitted_ev[d.driver_id] or {}
+                    table.insert(fitted_ev[d.driver_id], d.slot_id)
+                    compounds[d.compound] = (compounds[d.compound] or 0) + 1
+                end)
+            end
+            W.tick(s)
+            for i, k in ipairs(s.karts) do
+                local st = k.pit and k.pit.state or "RACING"
+                local d = s.race.drivers[i]
+                if st ~= (last[i] or "RACING") then
+                    table.insert(log, string.format("%.2f d%02d %s>%s bay%d %s", s.clock.time, i, last[i] or "RACING", st, k.pit and k.pit.bay or 0, k.pit and manager.slot_id(s, k.pit) or "-"))
+                    last[i] = st
+                end
+                local merges = W.merges[i] or 0
+                -- together: every one of the first N asks at once (the whole pack reaches the lane within seconds); stagger: two waves of six, one wave per lap (laps 1 and 2 of the race; a stop asked in the last lap ends with the race, so there is none);
+                -- reentry: together in lap 1, and the same twelve ask again in lap 2
+                local wave = pattern == "stagger" and (i - 1) // 6 or 0
+                local first = i <= askers and merges == 0 and d.laps == wave
+                local second = pattern == "reentry" and merges == 1 and d.laps == 1
+                if (first or second) and st == "RACING" and not d.finished then s.ai[i].pit = true; s.ai[i].pit_reason = "STRESS" end
+            end
+        end}
+    local s = r.session
+    local expected = askers * (pattern == "reentry" and 2 or 1)
+    local served, aborted, open, merged = 0, 0, 0, 0
+    local by_bay, bay_slot, slot_bay, firsts, seen, bad = {}, {}, {}, {}, {}, {}
+    local per_driver = {}
+    for _, e in ipairs(s.pit_log) do
+        if e.aborted then aborted = aborted + 1
+        else
+            served = served + 1
+            if e.merged_at then merged = merged + 1 else open = open + 1 end
+            if e.bay then by_bay[e.bay] = (by_bay[e.bay] or 0) + 1 end
+            if e.bay and e.slot_id then
+                if bay_slot[e.bay] and bay_slot[e.bay] ~= e.slot_id then bad[#bad + 1] = string.format("bay %d has the slot ids %s and %s", e.bay, bay_slot[e.bay], e.slot_id) end
+                if slot_bay[e.slot_id] and slot_bay[e.slot_id] ~= e.bay then bad[#bad + 1] = string.format("slot id %s names the bays %d and %d", e.slot_id, slot_bay[e.slot_id], e.bay) end
+                bay_slot[e.bay], slot_bay[e.slot_id] = e.slot_id, e.bay
+            end
+            per_driver[e.id] = per_driver[e.id] or {}
+            table.insert(per_driver[e.id], e.slot_id)
+            if not seen[e.id] then seen[e.id] = true; if e.bay then firsts[e.bay] = true end end
+        end
+    end
+    local bays_used, first_bays = 0, 0
+    for _ in pairs(by_bay) do bays_used = bays_used + 1 end
+    for _ in pairs(firsts) do first_bays = first_bays + 1 end
+    for id, list in pairs(per_driver) do
+        local ev = fitted_ev[id] or {}
+        for n, slot in ipairs(list) do if ev[n] ~= slot then bad[#bad + 1] = string.format("driver %d visit %d: record slot %s, event slot %s", id, n, tostring(slot), tostring(ev[n])) end end
+    end
+    local laps_ok, err = races_summary(r, laps)
+    local fail = {}
+    if served ~= expected then fail[#fail + 1] = string.format("served %d of %d", served, expected) end
+    if aborted > 0 then fail[#fail + 1] = aborted .. " aborted" end
+    if open > 0 then fail[#fail + 1] = open .. " left open" end
+    if not r.finished then fail[#fail + 1] = "race did not finish" end
+    if not laps_ok or err > 1e-6 then fail[#fail + 1] = "laps or finish times" end
+    for k_, v in pairs(W.viol) do fail[#fail + 1] = string.format("%s x%d", k_, v) end
+    if pattern == "together" and first_bays ~= askers then fail[#fail + 1] = string.format("%d different bays for %d racers", first_bays, askers) end
+    for _, b in ipairs(bad) do fail[#fail + 1] = b end
+    for i = 1, #s.karts do table.insert(log, string.format("final d%02d position %d finish %.2f laps %d", i, s.race.drivers[i].position, s.race.drivers[i].finish_time or -1, s.race.drivers[i].laps)) end
+    local h = 2166136261
+    for _, line in ipairs(log) do
+        for n = 1, #line do h = ((h ~ line:byte(n)) * 16777619) % 4294967296 end
+        h = ((h ~ 10) * 16777619) % 4294967296
+    end
+    if show_log then for _, line in ipairs(log) do out("PLOG " .. line) end end
+    local comp = {}
+    for c, n in pairs(compounds) do comp[#comp + 1] = c .. ":" .. n end
+    table.sort(comp)
+    local per_bay = {}
+    for b = 1, 12 do per_bay[#per_bay + 1] = string.format("%d", by_bay[b] or 0) end
+    out(string.format("PL-P07 %s %s(%s) %s N=%d: %s; expected %d stops: served %d, merged %d, aborted %d, open %d; bays used %d (first stops in %d different bays), visits per bay 1..12 [%s]; compounds fitted {%s}; finished=%s elapsed=%s; "
+        .. "bodies closer than 1.7 m %d ticks (closest centres %.2f m, %s), recovery ticks in the lane %d; log %d lines hash %08x; cpu %s s%s",
+        track_id, scen, scenario_of(scen, track_id), pattern, askers, #fail == 0 and "PASS" or "FAIL", expected, served, merged, aborted, open, bays_used, first_bays, table.concat(per_bay, " "), table.concat(comp, " "), tostring(r.finished), f(r.elapsed),
+        W.overlap, W.mind, W.mind_where, W.rec, #log, h, f(os.clock() - t0, 0), #fail == 0 and "" or ("; FAILED: " .. table.concat(fail, " | "))))
+    if W.rec_by then
+        local parts = {}
+        for key, n in pairs(W.rec_by) do parts[#parts + 1] = string.format("%s: %d", key, n) end
+        table.sort(parts)
+        local who = {}
+        for i, n in pairs(W.rec_who) do who[#who + 1] = string.format("d%d:%d", i, n) end
+        table.sort(who)
+        out(string.format("PL-P07 %s %s %s N=%d: AI recovery ticks in the lane by state and bay {%s}; by driver {%s}", track_id, scen, pattern, askers, table.concat(parts, "; "), table.concat(who, " ")))
+    end
+end
+
 if args[1] == "layout" then layout()
+elseif args[1] == "p07" then p07(args[2], tonumber(args[3]) or 731, args[4] or "dry", args[5] or "together", tonumber(args[6]), args[7] == "log")
 elseif args[1] == "merge" then merge_test(args[2], tonumber(args[3]) or 731, args[4] == "blind")
 elseif args[1] == "stress" then stress(args[2], tonumber(args[3]) or 731, args[4])
 elseif args[1] == "entry" then entry_speed(args[2], tonumber(args[3]) or 731, tonumber(args[4]) or 33)

@@ -382,6 +382,7 @@ def pose_rules(track, need, data=None):
     need(0 < data['halt_speed'] < data['stop_speed'], f'stop pose: halt_speed {data["halt_speed"]} must be below stop_speed {data["stop_speed"]} (the service starts only after the halt)')
     need(0 < data['dock_floor'] < data['stop_speed'], f'stop pose: the dock pace floor {data["dock_floor"]} m/s must be below the stop speed {data["stop_speed"]} m/s, or the lane never lets a kart reach the stop window')
     need(data['dock_gain'] > 0 and data['dock_look'] > 0, 'stop pose: dock_gain and dock_look must be positive')
+    need(0 <= data['dock_hold'] <= data['stop_along'], f'stop pose: dock_hold {data["dock_hold"]} m must lie within the along window (stop_along {data["stop_along"]} m), or the stop happens at its edge')
     reach = (KART_WIDTH * math.cos(heading) + KART_LENGTH * math.sin(heading)) / 2 + across      # half depth the body can reach from the bay's axis
     extent = (KART_LENGTH * math.cos(heading) + KART_WIDTH * math.sin(heading)) / 2 + along      # half length along the lane
     bays = pit.get('bays', [])

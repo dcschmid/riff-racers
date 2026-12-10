@@ -94,7 +94,9 @@ end
 -- The pace the lane allows a kart `distance` metres from its bay point: it falls to a crawl exactly at the bay (the hand-off from the driver's brake to the lane's), so a kart
 -- arrives slow enough to steer into the pose and to halt without the lane pushing it. Never above the lane's own limit.
 function M.dock_pace(cap,distance)
-    return math.min(cap,P.dock_floor+P.dock_gain*distance)
+    -- (Sprint 6 P07) the floor holds from `dock_hold` metres before the bay point: the stop needs a speed under stop_speed, and a pace that only reached its floor AT the point left a window of 0.1 m
+    -- (measured: lone racers on Cathedral of Ash rolled through it at 0.81-0.84 m/s and were sent out without service; the AI's recovery reverse, now ended, had been turning them round)
+    return math.min(cap,P.dock_floor+P.dock_gain*math.max(0,distance-(P.dock_hold or 0)))
 end
 function M.new()
     return {state="RACING",bay=0,stop=0,due=0,service=0,duration=nil,fitted=nil,s=0,off=0,wait=0}
@@ -351,6 +353,9 @@ function M.step(session,id,kart,dt)
         -- Book on entering the speed zone so the approach can stop at a bay ahead.
         if book(session,p,id,s) then transit(session,p,"PIT_APPROACH") else transit(session,p,"PIT_WAITING") end
     elseif p.state=="PIT_APPROACH" or p.state=="PIT_WAITING" then
+        -- (Sprint 6 P07) a racer that rolls up the column or waits for its bay is not stuck: the AI's recovery counts "throttle down, speed under 2 m/s" and reversed a kart in the middle of the
+        -- lane (measured: one reverse of 1.7 s at bay 3, Iron Chorus, 12 asking). The machine ends these two states itself (stall clock, approach cap, queue wait), so the counter is held at zero here.
+        kart.stuck=0
         if p.bay==0 and book(session,p,id,s) then transit(session,p,"PIT_APPROACH") end
         if p.bay>0 then
             p.wait=0
