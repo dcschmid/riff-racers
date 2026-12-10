@@ -186,6 +186,46 @@ function M.queue_moves(session)
     end
     return false
 end
+-- Seconds a kart at `speed` needs to cover `distance` metres while it accelerates at `merge_accel`. With a `track` and the lane station `s` it starts from, the lane's own speed cap
+-- (M.cap) limits it on the way, 2 m at a time: the racer does not get faster than the lane lets it (measured: the plain formula was 0.3-2.1 s too optimistic on Iron Chorus).
+function M.merge_eta(speed,distance,track,s)
+    local a=P.merge_accel
+    local v=math.max(0,speed or 0)
+    distance=math.max(0,distance)
+    if not track then return (math.sqrt(v*v+2*a*distance)-v)/a end
+    local t,done,step=0,0,2
+    while done<distance do
+        local ds=math.min(step,distance-done)
+        local nxt=math.min(math.sqrt(v*v+2*a*ds),M.cap(track,s+done+ds))
+        nxt=math.max(nxt,.5)
+        t=t+2*ds/(math.max(v,.5)+nxt)
+        v=nxt;done=done+ds
+    end
+    return t
+end
+-- The merge (Sprint 6 P06): racing traffic keeps its line and its right of way; the racer that leaves the lane yields. A racer that races (not in the lane, not finished)
+-- and would reach the lane's join with the racing line from `merge_ahead` seconds before the merging racer to `merge_guard` seconds after it (or is alongside the join, `merge_alongside`
+-- metres past it) makes the merge unsafe. Racers more than `merge_look` metres behind the join are not looked at. Returns the verdict, the racer and its time gap (s, + = behind).
+function M.merge_conflict(session,id,kart,p)
+    local track=session.track
+    local node=track.pitlane.exit_node and track.points[track.pitlane.exit_node]
+    local length=track.length
+    if P.merge_look<=0 or not node or not node.distance or not length then return false end
+    local t_pit=M.merge_eta(kart.speed,M.anchors(track).exit-p.s,track,p.s)
+    for j,other in ipairs(session.karts) do
+        local q=other.pit
+        local d=session.race.drivers[j]
+        if j~=id and (not q or q.state=="RACING") and other.track_distance and not (d and d.finished) then
+            local ahead=(node.distance-other.track_distance)%length
+            if ahead>length-P.merge_alongside then ahead=ahead-length end
+            if ahead<P.merge_look then
+                local gap=math.max(0,ahead)/math.max(other.speed or 0,8)-t_pit
+                if gap>=-P.merge_ahead and gap<=P.merge_guard then return true,j,gap end
+            end
+        end
+    end
+    return false
+end
 -- The crew chief's check before the let-go: nobody may be rolling through the lane right behind or beside the bay. A racer in the lane
 -- (any state but waiting/stopped/servicing in its own bay) within `release_clear_behind` metres behind or `release_clear_ahead` ahead of
 -- this bay and still moving makes the release unsafe. The wait is bounded (`release_hold_max`), so a busy lane never strands a racer.
@@ -257,7 +297,7 @@ function M.step(session,id,kart,dt)
         -- The visit ends here and its record is closed with it (S5-15): a visit the lane lost before the service is a visit, not a stop (aborted, as at the merge);
         -- one lost after the service keeps its fitted set but never merged. Without this the entry stayed open for the whole race and counted as a served stop.
         if p.log then p.log.lane_lost_at=session.clock.time;p.log.aborted=not p.fitted or nil;p.log=nil end
-        p.state="RACING";p.bay,p.wait,p.approach,p.stall,p.nearest=0,0,0,0,nil;p.duration,p.service,p.fitted=nil,nil,nil
+        p.state="RACING";p.bay,p.wait,p.approach,p.stall,p.nearest=0,0,0,0,nil;p.duration,p.service,p.fitted=nil,nil,nil;p.merge_wait,p.merge_hold,p.merge_go=nil,nil,nil
         -- An AI that was handed the pit route on its approach and never reached the lane (the request timed out in traffic) races again: it must not go on
         -- along the lane's route at racing speed without the machine (Frostfire Run, Encore, seed 606: a kart drove the lane's entry at 18 m/s).
         if ai and ai.route and ai.route.kind=="pit" then ai.route,ai.route_state=nil,nil end
@@ -368,10 +408,21 @@ function M.step(session,id,kart,dt)
     elseif p.state=="PIT_RELEASE" then
         leave(session,p,id)                                                 -- the bay serves the next racer
         if session.clock.time>=p.due then transit(session,p,"PIT_EXIT") end
-    elseif p.state=="PIT_EXIT" and s>=a.merge-2 then transit(session,p,"PIT_MERGE")
+    elseif p.state=="PIT_EXIT" then
+        -- Release is not the merge: at the line before the merge marker the racer looks at the racing traffic and waits for a gap (`merge_guard`), at most `merge_hold_max` seconds in all.
+        -- Once the gap is there the racer is committed (no stop-and-go while it accelerates).
+        p.merge_wait=nil
+        local to_line=a.merge-P.merge_line-p.s
+        if not p.merge_go and to_line<P.merge_zone then
+            if M.merge_conflict(session,id,kart,p) and (p.merge_hold or 0)<P.merge_hold_max then
+                p.merge_wait=true;p.merge_hold=(p.merge_hold or 0)+dt
+            elseif to_line<P.merge_commit then p.merge_go=true end                            -- the gap is looked for again until the racer is too near the line to stop for it
+        end
+        if s>=a.merge-2 and not p.merge_wait then transit(session,p,"PIT_MERGE") end
     elseif p.state=="PIT_MERGE" and s>a.merge then
         leave(session,p,id)
         local p_fitted=p.fitted
+        if p.log then p.log.merge_held=p.merge_hold or 0 end
         if p.log then
             if p.fitted then
                 -- the measured lane loss of this race (everybody's estimate follows it) and the stop's record for the highlights
@@ -384,7 +435,7 @@ function M.step(session,id,kart,dt)
             end
             p.log=nil
         end
-        p.state="RACING";p.bay,p.wait,p.approach,p.stall,p.nearest=0,0,0,0,nil;p.duration,p.service,p.fitted=nil,nil,nil
+        p.state="RACING";p.bay,p.wait,p.approach,p.stall,p.nearest=0,0,0,0,nil;p.duration,p.service,p.fitted=nil,nil,nil;p.merge_wait,p.merge_hold,p.merge_go=nil,nil,nil
         if ai and session.participants[id].type=="ai" then
             if p_fitted then
                 ai.pit_lap=session.race.drivers[id] and session.race.drivers[id].laps or 0
@@ -400,8 +451,9 @@ function M.step(session,id,kart,dt)
         ai.route=bay_path.route(session.track,p.bay);ai.route_state=nil
     end
     -- The lane governs the racer: pace by state, controls held at the bay.
-    kart.pit_halt=p.state=="PIT_STOPPED" or p.state=="PIT_SERVICING"
+    kart.pit_halt=p.state=="PIT_STOPPED" or p.state=="PIT_SERVICING" or (p.merge_wait and (kart.speed or 0)<2) or nil      -- at the merge line nobody drives it either (the AI would push, then reverse)
     tyres.step(kart.tyres,kart,gameplay,dt)
+    if p.state=="PIT_EXIT" and p.merge_wait then return math.min(M.cap(session.track,p.s),math.max(0,(a.merge-P.merge_line-p.s)*2)) end
     if p.state=="PIT_ENTRY" or p.state=="PIT_SPEED_LIMITED" or p.state=="PIT_EXIT" or p.state=="PIT_MERGE" then
         return M.cap(session.track,p.s)
     end
@@ -453,7 +505,7 @@ function M.request(session,id,kart)
     if LANE_PICK[p.state] and session.participants and session.participants[id].type=="human" then M.cycle_pick(session,id,kart,p);return end
     if p.state~="RACING" then return end
     p.pick,p.pick_cache=nil,nil
-    p.state="PIT_REQUESTED";p.stop,p.bay,p.off,p.wait,p.approach,p.stall,p.nearest=0,0,0,0,0,0,nil;p.near=nil
+    p.state="PIT_REQUESTED";p.stop,p.bay,p.off,p.wait,p.approach,p.stall,p.nearest=0,0,0,0,0,0,nil;p.near=nil;p.merge_wait,p.merge_hold,p.merge_go=nil,nil,nil
     print(string.format("RIFF_PIT state=PIT_REQUESTED driver=%d",id))
 end
 -- What the HUD reads for one racer (nil while it races).
@@ -467,7 +519,7 @@ function M.readout(session,kart,id)
     -- P03: close to the box with the kart turned past the stop window the HUD says so (read only; the machine decides by the pose alone)
     local straighten=distance and distance<=ALIGN_ZONE and math.abs(M.pose(bay,kart).heading)>math.rad(P.stop_heading_deg) or nil
     return {state=p.state,service=p.service or 0,bay=p.bay,slot_id=M.slot_id(session,p),service_done=p.fitted and true or false,held=p.held and true or false,
-        bay_distance=distance,straighten=straighten,
+        bay_distance=distance,straighten=straighten,merge_wait=p.merge_wait or nil,
         pick=id and LANE_PICK[p.state] and session.participants and session.participants[id] and session.participants[id].type=="human" and M.next_set(session,id,kart,p) or nil}
 end
 return M

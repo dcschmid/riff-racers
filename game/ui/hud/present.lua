@@ -184,6 +184,7 @@ local keys=require "game.ui.hud.keys"
 local PIT_WORDS={PIT_REQUESTED="PIT STOP ASKED",PIT_ENTRY="PIT IN",PIT_SPEED_LIMITED="SLOW DOWN",
     PIT_APPROACH="TO THE BAY",PIT_WAITING="IN QUEUE",PIT_STOPPED="STOPPED",PIT_RELEASE="SERVICE COMPLETE",
     PIT_EXIT="PIT OUT",PIT_MERGE="MERGE"}
+PIT_WORDS.HOLD_TRAFFIC="HOLD - TRAFFIC"          -- (Sprint 6 P06) at the merge line, racing traffic has the road
 -- The last stretch to the box (S5-34, O-139): the stop needs the kart almost still (pitstop.json stop_speed 0.8 m/s inside stop_radius), the lane only caps the pace at dock_floor + dock_gain times
 -- the distance, so a driver who holds the throttle rolls past the box at 1-2 m/s and is served nothing, silently. Inside BRAKE_ZONE metres the name line says what the box wants.
 local BRAKE_ZONE=45
@@ -230,6 +231,7 @@ local function pit(v,s,k,id,now,key)
         out.line=read.state=="PIT_SERVICING" and (read.held and "HOLD - LANE BUSY" or (read.service or 0)>=1 and "CHIEF CHECK" or string.format("SERVICE %d%%",math.floor((read.service or 0)*100+.5)))
             or read.service_done and "SERVICE COMPLETE"
             or PIT_WORDS[read.state] or ""
+        if read.state=="PIT_EXIT" and read.merge_wait then out.line=PIT_WORDS.HOLD_TRAFFIC end
         if read.bay and read.bay>0 and (read.state=="PIT_APPROACH" or read.state=="PIT_STOPPED" or read.state=="PIT_SERVICING") then
             out.line=string.format("BOX %02d / %s",read.bay,out.line)
         end

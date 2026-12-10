@@ -342,6 +342,91 @@ do
     check(q.karts[2].pit.state=="PIT_RELEASE" and w2>=P.approach_timeout-.2 and w2<=P.approach_timeout+.2,"nobody served and no headway: the wait ends at approach_timeout ("..w2.." s)")
 end
 
+-- Sprint 6 P06: the merge. Racing traffic keeps the road; the racer that leaves the lane looks at it at the merge line, waits for a gap of `merge_guard` seconds behind it (a racer already past is no
+-- reason to wait), and never longer than `merge_hold_max`; once the gap is there it is committed and does not stop again.
+do
+    local function merge_world(racers)
+        local ms=session(lane(),1+racers)
+        ms.track.length=400;ms.track.points[2].distance=100          -- the lane's join with the racing line is 100 m along a 400 m road
+        for i=2,1+racers do ms.karts[i].pit=manager.new();ms.karts[i].speed=24;ms.karts[i].track_distance=0 end
+        local k=ms.karts[1];k.x=186;k.z=0;k.speed=12;k.pit=manager.new()
+        local p=k.pit;p.state,p.bay,p.s="PIT_EXIT",0,186
+        return ms,k,p
+    end
+    local a=manager.anchors(session(lane(),1).track)
+    local line=a.merge-P.merge_line
+    -- the arithmetic of a gap
+    check(close(manager.merge_eta(0,20),math.sqrt(2*P.merge_accel*20)/P.merge_accel,1e-9),"merge_eta: a standing start over 20 m at merge_accel")
+    check(manager.merge_eta(15,0)==0 and manager.merge_eta(15,30)<manager.merge_eta(5,30),"merge_eta: nothing to cover takes no time, a faster racer is sooner there")
+    local ltrack=session(lane(),1).track
+    check(manager.merge_eta(0,60,ltrack,a.exit-60)>=manager.merge_eta(0,60)-1e-9,"merge_eta with the lane's cap is never sooner than the free pull")
+    check(manager.merge_eta(15,0,ltrack,a.exit)==0,"merge_eta with the lane's cap: nothing to cover takes no time")
+    -- who is a reason to wait: time at the join against the merging racer's own
+    local ms,k,p=merge_world(1)
+    local r=ms.karts[2]
+    local t_pit=manager.merge_eta(k.speed,a.exit-p.s,ms.track,p.s)
+    local function at(seconds) r.track_distance=100-r.speed*seconds end            -- the racer reaches the join `seconds` from now
+    local function verdict() return (manager.merge_conflict(ms,1,k,p)) end
+    at(t_pit+.2);check(verdict(),"a racer that arrives just behind the merging racer is a reason to wait")
+    at(t_pit+P.merge_guard-.1);check(verdict(),"... up to merge_guard behind it")
+    at(t_pit+P.merge_guard+.3);check(not verdict(),"... a gap of more than merge_guard is a gap")
+    at(t_pit-P.merge_ahead-.3);check(not verdict(),"a racer that is well ahead of it at the join is gone: no reason to wait")
+    at(t_pit-P.merge_ahead+.2);check(verdict(),"a racer that arrives side by side with it is a reason to wait")
+    r.track_distance=100-r.speed*(P.merge_look/r.speed+3)             -- a racer farther back than merge_look is not looked at
+    check(not verdict(),"a racer farther behind than merge_look is not looked at")
+    at(t_pit+.2);r.pit.state="PIT_EXIT";check(not verdict(),"another racer in the lane is the release check's business, not the merge's")
+    r.pit.state="RACING";ms.race.drivers[2].finished=true;check(not verdict(),"a racer that has finished does not hold a merge")
+    ms.race.drivers[2].finished=nil;check(verdict(),"(and it does again once it races)")
+    local saved=P.merge_look;P.merge_look=0;check(not verdict(),"merge_look 0 is the merge without a look (the behaviour before P06)");P.merge_look=saved
+
+    -- the wait itself, step by step: the kart stops at the line, waits no longer than merge_hold_max, and then goes
+    local function walk(ms,k,seconds,racer_at)
+        local waited,stopped_before_line,max_speed_in_wait=0,true,0
+        for _=1,math.floor(seconds*60) do
+            if racer_at then at(racer_at()) end
+            local pace=manager.step(ms,1,k,1/60)
+            if k.pit_halt then k.speed=0 else k.speed=math.min(15,pace or 15) end
+            k.x=k.x+k.speed/60;ms.clock.time=ms.clock.time+1/60
+            if k.pit.merge_wait then waited=waited+1/60;max_speed_in_wait=math.max(max_speed_in_wait,k.speed);if k.x>line+.5 then stopped_before_line=false end end
+            if k.pit.state~="PIT_EXIT" then return waited,stopped_before_line,max_speed_in_wait end
+        end
+        return waited,stopped_before_line,max_speed_in_wait
+    end
+    -- (1) traffic that never clears: held at the line, then bounded
+    ms,k,p=merge_world(1);r=ms.karts[2]
+    local waited,before_line=walk(ms,k,40,function() return manager.merge_eta(k.speed,a.exit-k.pit.s,ms.track,k.pit.s)+.2 end)
+    check(waited>=P.merge_hold_max-.2 and waited<=P.merge_hold_max+.2,"traffic that never clears holds the racer for merge_hold_max, no longer ("..waited.." s)")
+    check(before_line,"... and it waits at the line, not past it")
+    check(k.pit.state=="PIT_MERGE" or k.pit.state=="RACING","... then it merges: nobody is held for ever ("..k.pit.state..")")
+    -- a driver who holds the throttle through HOLD - TRAFFIC meets the lane's pace, which is a ceiling on the kart's speed (speed_scale in runtime.lua), not a hint: nothing left to drive with at the line
+    ms,k,p=merge_world(1);r=ms.karts[2];p.merge_wait=true;k.x=line;p.s=line;k.speed=0
+    at(manager.merge_eta(0,a.exit-line,ms.track,line)+.2)
+    check(manager.step(ms,1,k,1/60)<=.01 and p.merge_wait,"at the line with traffic coming the lane's pace is zero: the throttle has nothing to push")
+    k.x=line+3;p.s=line+3;check(manager.step(ms,1,k,1/60)<=.01,"... and a kart that is past the line is held at zero pace as well")
+    -- (2) nobody there: no wait at all
+    ms,k,p=merge_world(1);r=ms.karts[2];r.track_distance=0
+    waited=walk(ms,k,40,function() return 40 end)
+    check(waited==0 and k.pit.state~="PIT_EXIT","an empty road: no wait ("..waited.." s)")
+    -- (2b) a gap seen early is not a promise: until the racer is within merge_commit of the line a racer that turns up still holds it
+    ms,k,p=merge_world(1);r=ms.karts[2];k.x=line-20;p.s=line-20;k.speed=12;r.track_distance=300       -- 200 m behind the join: a gap of several seconds
+    manager.step(ms,1,k,1/60)
+    check(not p.merge_go and not p.merge_wait,"20 m before the line with an empty road: not committed yet (go "..tostring(p.merge_go)..", wait "..tostring(p.merge_wait)..", s "..p.s..", line "..line..", state "..p.state..")")
+    at(manager.merge_eta(k.speed,a.exit-p.s,ms.track,p.s)+.3);manager.step(ms,1,k,1/60)
+    check(p.merge_wait==true,"... and a racer that turns up now holds it")
+    r.track_distance=300;k.x=line-5;p.s=line-5;manager.step(ms,1,k,1/60)
+    check(p.merge_go==true and not p.merge_wait,"within merge_commit of the line with an empty road: committed")
+    -- (3) traffic that clears after two seconds: a wait of about that long, and committed after the gap
+    ms,k,p=merge_world(1);r=ms.karts[2]
+    local began
+    waited=walk(ms,k,40,function() began=began or ms.clock.time;return (ms.clock.time-began<2 and 0 or 40)+manager.merge_eta(k.speed,a.exit-k.pit.s,ms.track,k.pit.s)+(ms.clock.time-began<2 and .2 or 6) end)
+    check(waited>0 and waited<P.merge_hold_max-.5,"traffic that goes by: the wait ends with it ("..waited.." s)")
+    check(k.pit.state=="PIT_MERGE" or k.pit.state=="RACING","... and the racer merges")
+    -- (4) the record and the readout say what happened
+    check(manager.readout(ms,k,1)==nil or manager.readout(ms,k,1).merge_wait==nil,"nothing to read while the gap is there")
+    ms,k,p=merge_world(1);r=ms.karts[2];p.merge_wait=true
+    check(manager.readout(ms,k,1).merge_wait==true,"the HUD can read the wait")
+end
+
 -- A human picks the next set inside the lane with the same button: one press = the next compound the track offers; the service fits it.
 do
     local h=session(lane(),1)

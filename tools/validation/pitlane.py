@@ -38,6 +38,11 @@ RUN_IN_SLOTS = 3                     # the run-in from the speed zone to the fir
 BACK_CLEAR = 0.5                     # the kart body at the edge of its pose window stays this far from the garage's back wall
 LANE_PROTRUDE = 0.5                  # ... and may reach this far past the garage's lane-side edge into the lane (the lane keeps its passing room, see PASS_MARGIN)
 WALL_CONTACT = 2.05                  # a kart pressed against a pit wall rests this far from the wall's centre line (measured in the engine, see game/core/pit/bay_path.lua)
+# Exit contract (Sprint 6 P06), from the five lanes (lane ends 4.5..7.2 m from the racing line, joins at 2.2..2.6 degrees, wall-free last stretch 38..53 m, lane end speed 0.78..0.88 of the road's).
+EXIT_HEADING = math.radians(10)      # the lane's last segment joins the racing line within this angle of the road's own heading (nobody is pushed across it)
+EXIT_REACH = 8.0                     # the lane ends this close to the racing line (the merge lands on the road, not beside it)
+EXIT_OPEN = 30.0                     # the last stretch of the lane has no wall towards the road for at least this long (room to join; the kart does not leave the lane through a wall)
+EXIT_SPEED = 0.7                     # the lane's last point is at least this share of the racing line's speed there (the speed transition at the merge is not a cliff)
 MAX_STOP_HEADING = 15.0              # degrees: a kart turned more than this is not parked, whatever the pocket allows
 
 
@@ -147,6 +152,7 @@ def check(track, need):
     need(all(len(w.get('points', [])) >= 2 for w in pit.get('walls', [])) and bool(pit.get('walls')), 'pit lane: walls missing')
     need(all(o.get('side') in (-1, 1) and o.get('from', 0) <= o.get('to', -1) for o in pit.get('openings', [])), 'pit lane: invalid barrier opening')
     entry_rules(track, need)
+    exit_rules(track, need)
     slot_rules(track, need)
     pose_rules(track, need)
 
@@ -276,6 +282,30 @@ def _circumradius(a, b, c):
     ab, bc, ca = math.hypot(b['x'] - a['x'], b['z'] - a['z']), math.hypot(c['x'] - b['x'], c['z'] - b['z']), math.hypot(a['x'] - c['x'], a['z'] - c['z'])
     area = abs((b['x'] - a['x']) * (c['z'] - a['z']) - (c['x'] - a['x']) * (b['z'] - a['z'])) / 2
     return math.inf if area < 1e-9 else ab * bc * ca / (4 * area)
+
+
+def exit_rules(track, need):
+    """The way out of the lane (P06): it joins the racing line along the road's heading, ends on the road, is open towards it over a stretch, and does not drop the kart in at a crawl."""
+    pit = track['pitlane']
+    points, pts = track['points'], pit['points']
+    count = len(points)
+    node = points[pit['exit_node'] - 1]
+    prev, nxt = points[(pit['exit_node'] - 2) % count], points[pit['exit_node'] % count]
+    road_yaw = math.atan2(nxt['x'] - prev['x'], nxt['z'] - prev['z'])
+    lane_yaw = math.atan2(pts[-1]['x'] - pts[-2]['x'], pts[-1]['z'] - pts[-2]['z'])
+    turn = abs((lane_yaw - road_yaw + math.pi) % (2 * math.pi) - math.pi)
+    need(turn <= EXIT_HEADING, f'pit exit: the lane joins the racing line at {math.degrees(turn):.0f} degrees, a kart would be pushed across it')
+    reach = math.hypot(pts[-1]['x'] - node['x'], pts[-1]['z'] - node['z'])
+    need(reach <= EXIT_REACH, f'pit exit: the lane ends {reach:.1f} m from the racing line at its exit node (at most {EXIT_REACH:.0f} m)')
+    run = sum(math.hypot(b['x'] - a['x'], b['z'] - a['z']) for a, b in zip(pts, pts[1:]))
+    open_ = unwalled(track, pit, max(0.0, run - 80.0), run, 1.0)
+    tail = 0.0
+    for a, b in zip(reversed(open_[:-1]), reversed(open_[1:])) if open_ else []:
+        if abs((b - a) - 1.0) > 1e-6: break
+        tail += 1.0
+    need(open_ and abs(open_[-1] - run) <= 1.5 and tail >= EXIT_OPEN, f'pit exit: only {tail:.0f} m of the lane end are open towards the racing line (at least {EXIT_OPEN:.0f} m)')
+    if node.get('speed'):
+        need(pts[-1]['speed'] >= EXIT_SPEED * node['speed'], f'pit exit: the lane ends at {pts[-1]["speed"]:.1f} m/s, below {EXIT_SPEED:.0%} of the racing line ({node["speed"]:.1f} m/s)')
 
 
 def slot_rules(track, need):

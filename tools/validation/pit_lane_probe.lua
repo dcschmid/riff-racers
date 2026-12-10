@@ -13,6 +13,9 @@
 --   V4 no state lasts for ever (the longest time in each state is reported against the data's limits)
 --   V5 the lane's pace is kept (speed against the lane's own cap) and a racer that races again is not left on the lane's route
 --   V6 progress never runs backwards through the lane, the race still counts every lap and the finish times add up
+--   V7 (P06) a racer in the lane is never set down: its position never steps further in one tick than its speed allows
+--   python3 tools/validation/run_lua.py tools/validation/pit_lane_probe.lua merge <track> <race seed> [blind]   P06: six racers pit one after the other and, as each reaches the merge, a racing kart is put on the racing line behind the join so that it
+--                                                                                                             arrives from 3 s before to 3.5 s after the merging racer ('blind' = the merge without the look at the traffic, P05's behaviour)
 math.atan2 = math.atan2 or function(y, x) return math.atan(y, x) end
 local catalog = require "game.content.catalog"
 local overlay = require "game.core.overlay"
@@ -58,7 +61,7 @@ end
 -- The watcher: all invariants on every tick (see the header), plus the numbers the report wants.
 local function watcher(s)
     local W = {viol = {}, trans = {}, maxdur = {}, visits = {}, fitted = 0, fitted_by = {}, prev = {}, enter = {}, since = {}, route_left = {}, back_at = {}, bay_dist = {}, entry_speed = {}, slow_at = {},
-        ratio_max = 0, ratio_where = "", prog = {}, back = {lane = 0, lane_max = 0, after = 0, after_max = 0, racing = 0, racing_max = 0}, pos_prev = {}, pos_changes = {lane = 0, after = 0, racing = 0}, ticks = {lane = 0, after = 0, racing = 0}, profile = {}, route_gone = {}, merges = {}, done_visits = 0, start_t = {}, after = {}, overlap = 0, mind = 99, mind_where = "", rec = 0, rev = 0, longest_approach = 0}
+        ratio_max = 0, ratio_where = "", prog = {}, back = {lane = 0, lane_max = 0, after = 0, after_max = 0, racing = 0, racing_max = 0}, pos_prev = {}, pos_changes = {lane = 0, after = 0, racing = 0}, ticks = {lane = 0, after = 0, racing = 0}, profile = {}, route_gone = {}, merges = {}, done_visits = 0, start_t = {}, after = {}, overlap = 0, mind = 99, mind_where = "", rec = 0, rev = 0, longest_approach = 0, mg = {}, mg_ticks = 0}
     events.on(s.bus, "tyres_fitted", function(d) W.fitted = W.fitted + 1; W.fitted_by[d.driver_id] = (W.fitted_by[d.driver_id] or 0) + 1 end)
     function W.bad(name, detail)
         W.viol[name] = (W.viol[name] or 0) + 1
@@ -92,6 +95,12 @@ local function watcher(s)
                 W.enter[i] = t
                 W.prev[i] = st
             end
+            if st ~= "RACING" and prev ~= "RACING" and W.xz and W.xz[i] and not (W.faulted and W.faulted[i]) then
+                local step = math.sqrt((k.x - W.xz[i][1]) ^ 2 + (k.z - W.xz[i][2]) ^ 2)
+                if step > 1.2 * (k.speed or 0) / 60 + 0.5 then W.bad("V7 a racer in the lane was set down", string.format("driver %d %s stepped %.2f m in one tick at %.1f m/s", i, st, step, k.speed or 0)) end
+            end
+            W.xz = W.xz or {}
+            W.xz[i] = {k.x, k.z}
             if st ~= "RACING" then
                 -- (Sprint 6 P05) bodies in the lane: two racers in the lane closer than two collider radii (1.7 m) touch; the AI's own recovery (reverse) while it is in the lane
                 local ai_i = s.ai[i]
@@ -121,6 +130,34 @@ local function watcher(s)
                     local cap = manager.cap(s.track, p.s)
                     if k.speed <= cap * 1.1 then W.slow_at[i] = t - W.entry_t[i] end
                 end
+            end
+            -- (Sprint 6 P06) the merge: from the exit of the lane to 2 s after the racer races again, the closest approach to the racing traffic (racers that are neither in the lane nor finished):
+            -- time to and distance at the closest point of the two straight-line motions, the worst one within 3 s counts
+            if st == "PIT_EXIT" or st == "PIT_MERGE" or (st == "RACING" and W.back_at[i] and t - W.back_at[i].t < 2 and (W.prev[i] == "RACING")) then
+                local m = W.mg[i]
+                if not m or m.done then m = {visit = (W.visits[i] or 0), best = 99, tstar = 0, vr = 0, vp = 0, who = 0, ticks = 0, hard = 0, lowest = 99}; W.mg[i] = m end
+                m.visit = W.visits[i] or 0
+                for j, o in ipairs(s.karts) do
+                    local q = o.pit
+                    if j ~= i and (not q or q.state == "RACING") and not s.race.drivers[j].finished then
+                        local rx, rz = o.x - k.x, o.z - k.z
+                        if rx * rx + rz * rz < 3600 then
+                            local wx, wz = (o.vx or 0) - (k.vx or 0), (o.vz or 0) - (k.vz or 0)
+                            local ww = wx * wx + wz * wz
+                            local ts = ww > 1e-6 and -(rx * wx + rz * wz) / ww or 0
+                            local dist_now = math.sqrt(rx * rx + rz * rz)
+                            if dist_now < m.lowest then m.lowest = dist_now end
+                            if dist_now < 1.7 then m.ticks = m.ticks + 1 end
+                            if ts > 0 and ts < 3 then
+                                local cx, cz = rx + wx * ts, rz + wz * ts
+                                local dm = math.sqrt(cx * cx + cz * cz)
+                                if dm < m.best then m.best, m.tstar, m.vr, m.vp, m.who = dm, ts, o.speed or 0, k.speed or 0, j end
+                            end
+                        end
+                    end
+                end
+            elseif W.mg[i] and not W.mg[i].done and st == "RACING" then
+                W.mg[i].done = true; W.mg_list = W.mg_list or {}; table.insert(W.mg_list, {driver = i, m = W.mg[i]})
             end
             if st == "RACING" and s.ai[i] and s.ai[i].route and s.ai[i].route.kind == "pit" and W.back_at[i] then
                 W.route_left[i] = (W.route_left[i] or 0) + 1
@@ -236,6 +273,21 @@ local function report(tag, label, r, W, laps)
     out(string.format("%s %s: transitions {%s}", tag, label, table.concat(trans, " ")))
     out(string.format("%s %s: longest time in a state (s) %s; limits in the data: hold_time %.0f, queue_wait_max %.0f, approach_timeout %.0f, release_check+release_hold_max %.1f",
         tag, label, table.concat(dur, " "), P.hold_time, P.queue_wait_max, P.approach_timeout, P.release_check + P.release_hold_max))
+    do
+        local list = W.mg_list or {}
+        local conflict, worst, blind, hits = 0, 99, 0, 0
+        local lines = {}
+        for _, e in ipairs(list) do
+            local m = e.m
+            if m.best < 2.5 then conflict = conflict + 1 end
+            if m.best < 2.5 and m.tstar < 1.5 then blind = blind + 1 end
+            if m.ticks > 0 then hits = hits + 1 end
+            worst = math.min(worst, m.best)
+            lines[#lines + 1] = string.format("%d:%.1fm@%.1fs(racer %.0f vs %.0f m/s)%s", e.driver, m.best, m.tstar, m.vr, m.vp, m.ticks > 0 and "!" or "")
+        end
+        out(string.format("%s %s: merges (P06) %d: racing traffic that would meet the merging racer within 3 s closer than 2.5 m: %d, of them within 1.5 s: %d; worst closest approach %.1f m; racers within 1.7 m of a merging racer: %d merges; per merge (driver:closest approach@time, speeds) %s",
+            tag, label, #list, conflict, blind, worst, hits, table.concat(lines, " ")))
+    end
     out(string.format("%s %s: bodies in the lane (P05): racers closer than 1.7 m (two collider radii) %d ticks, closest centres %.2f m (%s); AI recovery ticks in the lane %d, of them reversing %d",
         tag, label, W.overlap, W.mind, W.mind_where, W.rec, W.rev))
     out(string.format("%s %s: lane pace: highest speed / cap after 2.5 s in a limited state %.2f (%s); entry speed m/s min/median/max %s/%s/%s; seconds from entry to the lane's pace (speed within 10 %% of the cap) min/median/max %s/%s/%s; farthest from its bay while stopped %.2f m",
@@ -532,7 +584,109 @@ local function bays(track_id, seed, only)
     out(string.format("PL-06 %s: %s (%d of %d bays failed), cpu %s s", track_id, bad == 0 and "ALL BAYS DRIVABLE" or "FAIL", bad, only and 1 or 12, f(os.clock() - t0, 0)))
 end
 
+-- PL-07 (Sprint 6 P06): racing traffic at the merge. Six racers ask for a stop one after the other; when one has reached the stretch before the merge line, a racing kart is taken out of the field and sent along the racing line
+-- at the speed racers have there (24 m/s, by its position alone: it does not look, it does not brake, it does not steer round anything: the worst a human racer can be), timed to reach the join `delta` seconds after the
+-- merging racer would (by its own acceleration, without a wait). Measured per case: the real time gap at the join, how close the two come (centres, two collider radii are 1.7 m), how long the merging racer waited.
+-- The racing kart is a test injection, it is never part of a race; it is handed back to its driver when the case is over.
+local function merge_test(track_id, seed, blind)
+    if blind then P.merge_look = 0 end
+    local entry, world = build(track_id)
+    local track = entry.runtime
+    local node = track.points[track.pitlane.exit_node]
+    local deltas = {-3.0, -1.2, 0.0, 0.8, 1.6, 3.5}
+    local W
+    local px, pz = track.points[track.pitlane.exit_node % #track.points + 1], track.points[(track.pitlane.exit_node - 2) % #track.points + 1]
+    local jx, jz = px.x - pz.x, px.z - pz.z
+    local jl = math.sqrt(jx * jx + jz * jz)
+    jx, jz = jx / jl, jz / jl
+    local rank, state, used, cases = {}, {}, {}, {}
+    local V0, DT = 24, 1 / 60
+    local function place(s, k, g)
+        -- the point of the racing line at distance g, interpolated between its nodes
+        local pts, L = s.track.points, s.track.length
+        local lo = #pts
+        for n = 1, #pts do if pts[n].distance > g then lo = n - 1; break end end
+        if lo < 1 then lo = #pts end
+        local a, b = pts[lo], pts[lo % #pts + 1]
+        local span = (b.distance - a.distance) % L
+        local u = span > 0 and ((g - a.distance) % L) / span or 0
+        local yaw = math.atan2(b.x - a.x, b.z - a.z)
+        k.x, k.z, k.y, k.yaw = a.x + (b.x - a.x) * u, a.z + (b.z - a.z) * u, a.y or k.y, yaw
+        k.vx, k.vz, k.speed = math.sin(yaw) * V0, math.cos(yaw) * V0, V0
+        k.track_distance = g
+    end
+    local r = field.run{world = world, track = track, difficulty = "warm_up", seed = seed, max_seconds = 420, telemetry = false, weather = {seed = 11, scenario = "stable_clear"},
+        on_tick = function(s, tick)
+            if tick == 1 then
+                W = watcher(s)
+                local n = 0
+                for i = 1, #s.karts do if s.ai[i] and s.participants[i].type == "ai" then n = n + 1; if n <= #deltas then rank[i] = n end end end
+            end
+            W.tick(s)
+            local a = manager.anchors(s.track)
+            local L = s.track.length
+            for i, k in ipairs(s.karts) do
+                local st = k.pit and k.pit.state or "RACING"
+                if rank[i] then
+                    local S = state[i] or {}; state[i] = S
+                    if not S.asked and st == "RACING" and s.race.drivers[i].laps < 2 and s.clock.time > 5 + 6 * rank[i] then S.asked = true end
+                    if S.asked and st == "RACING" and not S.case then s.ai[i].pit = true; s.ai[i].pit_reason = "STRESS" end
+                    if not S.case and st == "PIT_EXIT" and a.merge - 3 - k.pit.s < 45 then
+                        local t_pit = manager.merge_eta(k.speed, a.exit - k.pit.s, s.track, k.pit.s)
+                        local hunter
+                        for j, o in ipairs(s.karts) do
+                            if not hunter and j ~= i and not rank[j] and s.participants[j].type == "ai" and not used[j] and (not o.pit or o.pit.state == "RACING") and not s.race.drivers[j].finished then hunter = j end
+                        end
+                        if hunter then
+                            used[hunter] = true
+                            local c = {driver = i, hunter = hunter, delta = deltas[rank[i]], t0 = s.clock.time, closest = 99, g = (node.distance - V0 * (t_pit + deltas[rank[i]])) % L}
+                            S.case = c; cases[#cases + 1] = c
+                        end
+                    end
+                    local c = S.case
+                    if c and not c.done then
+                        local h = s.karts[c.hunter]
+                        c.g = (c.g + V0 * DT) % L
+                        place(s, h, c.g)
+                        local d = math.sqrt((k.x - h.x) ^ 2 + (k.z - h.z) ^ 2)
+                        if d < c.closest then c.closest = d; c.closest_t = s.clock.time - c.t0 end
+                        if k.pit and k.pit.merge_wait then c.waited = (c.waited or 0) + DT end
+                        -- the join: the plane across the racing line at the lane's exit node. Both the ghost and the racer are timed by the sign of their position along the road there
+                        -- (+ = past the plane); the racer's own time is the first change from before to past after the case began
+                        local function along(o) return (o.x - node.x) * jx + (o.z - node.z) * jz end
+                        local ga, ka = along(h), along(k)
+                        if not c.t_ghost and c.pg and c.pg < 0 and ga >= 0 then c.t_ghost = s.clock.time end
+                        if not c.t_kart and c.pk and c.pk < 0 and ka >= 0 then c.t_kart = s.clock.time end
+                        c.pg, c.pk = ga, ka
+                        -- the forecast against what happened: at the moment the racer is let go (merge_go) the manager's own estimate of its time to the lane end
+                        if k.pit and k.pit.merge_go and not c.dec_t then c.dec_t, c.dec_pred = s.clock.time, manager.merge_eta(k.speed, a.exit - k.pit.s, s.track, k.pit.s); c.dec_v = k.speed end
+                        if k.pit and k.pit.merge_wait then c.over = math.max(c.over or -99, k.pit.s - (a.merge - P.merge_line)) end
+                        if c.t_kart and c.t_ghost then c.done = true end
+                        if s.clock.time - c.t0 > 40 then c.done = true end
+                    end
+                end
+            end
+        end}
+    local touched, waits, n = 0, 0, 0
+    for _, c in ipairs(cases) do
+        n = n + 1
+        if c.closest < 1.7 then touched = touched + 1 end
+        if (c.waited or 0) > 0 then waits = waits + 1 end
+        local gap = (c.t_ghost and c.t_kart) and (c.t_ghost - c.t_kart) or nil
+        local real = (c.dec_t and c.t_kart) and (c.t_kart - c.dec_t) or nil
+        out(string.format("PL-07 %s %s: driver %d, racing kart %d aimed %+.1f s from the merging racer: at the lane end the racing kart is %s s behind it (- = ahead); closest %.1f m after %.1f s%s; the merging racer waited %.1f s; forecast to the lane end %s s, real %s s; overshoot of the line while waiting %s m",
+            track_id, blind and "BLIND" or "LOOK", c.driver, c.hunter, c.delta, gap and string.format("%+.1f", gap) or "?", c.closest, c.closest_t or -1, c.closest < 1.7 and " CONTACT" or "", c.waited or 0,
+            c.dec_pred and string.format("%.1f", c.dec_pred) or "?", real and string.format("%.1f", real) or "?", c.over and string.format("%.1f", c.over) or "-"))
+    end
+    local lines = {}
+    for k_, v in pairs(W.viol) do lines[#lines + 1] = string.format("%s x%d (%s)", k_, v, W.first[k_]) end
+    table.sort(lines)
+    out(string.format("PL-07 %s %s: %d injected cases: %d contacts (closer than 1.7 m), %d merging racers waited; finished=%s; INVARIANT VIOLATIONS: %s",
+        track_id, blind and "BLIND" or "LOOK", n, touched, waits, tostring(r.finished), #lines == 0 and "none" or table.concat(lines, " | ")))
+end
+
 if args[1] == "layout" then layout()
+elseif args[1] == "merge" then merge_test(args[2], tonumber(args[3]) or 731, args[4] == "blind")
 elseif args[1] == "stress" then stress(args[2], tonumber(args[3]) or 731, args[4])
 elseif args[1] == "entry" then entry_speed(args[2], tonumber(args[3]) or 731, tonumber(args[4]) or 33)
 elseif args[1] == "bays" then bays(args[2], tonumber(args[3]) or 731, tonumber(args[4]))

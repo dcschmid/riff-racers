@@ -1,4 +1,4 @@
-import copy, json, sys, unittest
+import copy, json, math, sys, unittest
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools/validation'))
@@ -83,6 +83,34 @@ class PitLaneValidation:
         def moved(t):
             for p in t['pitlane']['points']: p['x'] += 6.0
         self.assertTrue(any('from the racing line' in e for e in self.errors(moved)))
+
+    def test_reject_an_exit_that_pushes_across_the_racing_line(self):
+        def swung(t):
+            pts = t['pitlane']['points']
+            pts[-1]['x'] += 6.0 * math.cos(math.pi / 3); pts[-1]['z'] += 6.0 * math.sin(math.pi / 3)
+        self.assertTrue(any('pushed across' in e for e in self.errors(swung)))
+
+    def test_reject_an_exit_that_ends_off_the_road(self):
+        def far(t):
+            for p in t['pitlane']['points'][-3:]: p['x'] += 14.0
+        self.assertTrue(any('pit exit: the lane ends' in e for e in self.errors(far)))
+
+    def test_reject_an_exit_walled_in_to_its_end(self):
+        def walled(t):
+            pit = t['pitlane']
+            run = sum(math.hypot(b['x'] - a['x'], b['z'] - a['z']) for a, b in zip(pit['points'], pit['points'][1:]))
+            wall = []
+            for k in range(0, 46, 3):
+                x, z = pitlane.lane_station(pit, run - 45 + k)
+                n = t['points'][pitlane._nearest_node(t, x, z)]
+                wall.append([x + .5 * (n['x'] - x), z + .5 * (n['z'] - z)])
+            pit.setdefault('walls', []).append({'id': 'test_wall', 'points': wall})
+        self.assertTrue(any('open towards the racing line' in e for e in self.errors(walled)))
+
+    def test_reject_an_exit_that_drops_the_kart_in_at_a_crawl(self):
+        def slow(t):
+            for p in t['pitlane']['points'][-4:]: p['speed'] = 5.0
+        self.assertTrue(any('below 70%' in e for e in self.errors(slow)))
 
     def test_reject_an_entry_that_needs_a_turn_round(self):
         def back(t):
