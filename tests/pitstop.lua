@@ -24,7 +24,7 @@ local function lane()
         points=points,markers={
             {kind="entry",s=0},{kind="speed_start",s=30},{kind="speed_end",s=180},
             {kind="merge",s=220},{kind="exit",s=236}},
-        bays={{s=100,lane={x=100,z=0}},{s=110,lane={x=110,z=0}}}}}
+        bays={{s=100,yaw=math.pi/2,lane={x=100,z=0}},{s=110,yaw=math.pi/2,lane={x=110,z=0}}}}}      -- the lane runs along +x: yaw pi/2
     for i=1,40 do track.points[i]={x=0,z=0,width=10,yaw=0,length=10,speed=24} end
     pitlane.prepare(track)
     return track
@@ -40,15 +40,17 @@ local function session(track,count)
     return s
 end
 -- One fixed step per metre: the machine sees the lane exactly like a driving kart would.
+-- A held kart (kart.pit_halt: the lane's pace is zero and the controls are idle) stands still, like the real controller makes it (Sprint 6 P03: the service starts after the halt).
 local function drive(s,i,from,to,speed)
     local kart=s.karts[i]
     for s_=from,to,1 do
-        kart.x=s_;kart.z=0;kart.speed=speed
+        kart.x=s_;kart.z=0;kart.speed=kart.pit_halt and 0 or speed
         manager.step(s,i,kart,1/60);s.clock.time=s.clock.time+1/60
     end
 end
-local function idle(s,i,seconds)
+local function idle(s,i,seconds,rolling)
     for _=1,math.floor(seconds*60) do
+        if s.karts[i].pit_halt and not rolling then s.karts[i].speed=0 end
         manager.step(s,i,s.karts[i],1/60);s.clock.time=s.clock.time+1/60
     end
 end
@@ -69,7 +71,7 @@ drive(s,1,31,96,15)
 check(s.karts[1].pit.state=="PIT_APPROACH","inside the speed zone the racer books and approaches its bay before the exit marker")
 check(s.pit.busy[1]==1,"the bay belongs to the racer")
 drive(s,1,97,100.4,0.5)
-check(s.karts[1].pit.state=="PIT_SERVICING","a stopped racer at its bay is served at once")
+check(s.karts[1].pit.state=="PIT_SERVICING","a racer inside the stop window is stopped by the lane and, standing, served")
 check(s.karts[1].pit_halt,"the bay holds the controls (nobody drives it, player or AI)")
 idle(s,1,8)                                            -- service (2-4 s) + fit + release + exit clock
 drive(s,1,101,221,15)
@@ -85,7 +87,7 @@ manager.request(apron,1,apron.karts[1]);drive(apron,1,-9,100,0.5)
 check(apron.karts[1].pit.state=="PIT_APPROACH" and not apron.karts[1].pit_halt,
     "stopping on the pitlane center cannot start the service")
 apron.karts[1].z=-6;apron.karts[1].speed=0
-idle(apron,1,.1)
+idle(apron,1,.2)
 check(apron.karts[1].pit.state=="PIT_SERVICING" and apron.karts[1].pit_halt,
     "service begins only after the racer actually reaches its reserved apron box")
 
@@ -114,7 +116,7 @@ for i=1,3 do drive(three,i,-9,96,15) end
 check(three.pit.busy[1]==1 and three.pit.busy[2]==2,"the first two take the two bays")
 check(three.karts[3].pit.state=="PIT_WAITING","the third queues: every bay is held")
 check(three.karts[3].pit.stop<100 and three.karts[3].pit.stop>=three.karts[3].pit.s,"the queue holds before the nearest occupied bay without reversing")
-drive(three,1,97,100.4,0.5);drive(three,2,107,110.4,0.5)
+drive(three,1,97,100.4,0.5);drive(three,2,107,110.4,0.5);idle(three,1,.1);idle(three,2,.1)       -- both halt: the services start
 idle(three,3,8)
 drive(three,3,97,221,15)
 check(three.karts[3].pit.state=="RACING","a queued racer that never gets a bay leaves with the lane")
@@ -464,6 +466,87 @@ do
     kart.track_distance=(mouth-P.request_distance+5)%track.length
     idle(s,1,P.hold_time+1)
     check(kart.pit.state=="RACING",             "within request_distance of the mouth and off the lane the request ends after hold_time")
+end
+
+-- Sprint 6 P03: the stop pose. A racer is stopped only inside the window of the bay's own frame (heading, centring, speed), the service (and every animation that reads it) starts only after the
+-- kart stands, and the lane's pace falls to a crawl exactly at the bay (the hand-off from the driver's brake to the lane's), never above the lane's own limit.
+do
+    local function at_bay(speed,dx,dz,yaw)
+        local s=session(lane(),1)
+        local kart=s.karts[1]
+        manager.request(s,1,kart)
+        drive(s,1,-9,96,15)
+        kart.x,kart.z,kart.yaw,kart.speed=100+(dx or 0),dz or 0,math.pi/2+(yaw or 0),speed
+        idle(s,1,.05,true)                       -- the kart keeps the speed it was given: nothing here brakes it
+        return s,kart
+    end
+    local function state(speed,dx,dz,yaw) local _,k=at_bay(speed,dx,dz,yaw) return k.pit.state end
+    local deg=math.rad
+    check(state(.3,0,0,0)=="PIT_STOPPED","centred, straight and slow: stopped")
+    check(state(.3,.9,0,0)=="PIT_STOPPED","1.0 m along the lane is inside the pocket window")
+    check(state(.3,0,0,deg(P.stop_heading_deg-.5))=="PIT_STOPPED","a kart turned just under the window is stopped")
+    check(state(.3,0,0,deg(-P.stop_heading_deg+.5))=="PIT_STOPPED","the window is symmetric")
+    check(state(.3,0,0,deg(P.stop_heading_deg+.5))=="PIT_APPROACH","a kart turned past the window is not stopped: it must straighten")
+    check(state(.3,0,0,deg(40))=="PIT_APPROACH","a kart pointing into the pocket (the 42 degrees bay 01 used to stand at) is not served")
+    check(state(.3,0,P.stop_across+.15,0)=="PIT_APPROACH","a kart too far off the bay's axis is not stopped")
+    local past=state(.3,P.stop_along+.2,0,0);check(past~="PIT_STOPPED" and past~="PIT_SERVICING","a kart past the along window is not stopped (it drives out unserved), got "..past)
+    check(state(P.stop_speed+.2,0,0,0)=="PIT_APPROACH","a kart that still rolls faster than the stop speed is not stopped")
+    check(state(0,0,0,deg(P.stop_heading_deg+.5)+math.pi)=="PIT_APPROACH","a kart pointing backwards is not stopped")
+    -- the animation clock: STOPPED -> SERVICING only after the halt (or after halt_wait_max, so nothing waits for ever)
+    local s,k=at_bay(.5,0,0,0)
+    check(k.pit.state=="PIT_STOPPED","rolling at 0.5 m/s: stopped, not yet serviced")
+    idle(s,1,P.halt_wait_max*.5,true)
+    check(k.pit.state=="PIT_STOPPED" and (k.pit.service or 0)==0,"the service does not start while the kart rolls")
+    k.speed=P.halt_speed*.5;idle(s,1,.05,true)
+    check(k.pit.state=="PIT_SERVICING","it starts the moment the kart stands")
+    local s2,k2=at_bay(.5,0,0,0)
+    idle(s2,1,P.halt_wait_max+.2,true)
+    check(k2.pit.state=="PIT_SERVICING","a kart that never quite stops is served after halt_wait_max: no state lasts for ever")
+    -- the hand-off pace: floor at the bay, linear in the distance, never above the lane's cap, and it lets a kart reach the stop window
+    check(close(manager.dock_pace(100,0),P.dock_floor),"the dock pace at the bay point is the floor")
+    check(P.dock_floor<P.stop_speed,"the floor is below the stop speed, so the lane lets the kart reach the window")
+    check(close(manager.dock_pace(100,10)-manager.dock_pace(100,5),5*P.dock_gain),"the dock pace is linear in the distance")
+    check(manager.dock_pace(6,50)==6,"it never exceeds the lane's own limit")
+    check(manager.dock_pace(100,3)<manager.dock_pace(100,6),"the lane asks for less speed the closer the bay")
+end
+
+-- Sprint 6 P03 on the five real lanes: the pose window is a rectangle around every one of the 60 bay points; every corner of it is a pose the machine accepts, one step outside any side is not.
+do
+    local TRACKS={iron_chorus="game.worlds.metal.track",razorline_riot="game.worlds.metal.razorline_riot.track",cathedral_of_ash="game.worlds.metal.cathedral_of_ash.track",
+        machine_reign="game.worlds.metal.machine_reign.track",frostfire_run="game.worlds.metal.frostfire_run.track"}
+    local ids={} for id in pairs(TRACKS) do ids[#ids+1]=id end table.sort(ids)
+    local heading=math.rad(P.stop_heading_deg)
+    for _,id in ipairs(ids) do
+        local track=require(TRACKS[id])
+        pitlane.prepare(track)
+        local anchors=manager.anchors(track)
+        check(#anchors.bays==12,id..": twelve bays")
+        for i,bay in ipairs(anchors.bays) do
+            local yaw=bay.yaw or 0
+            local function kart(along,across,turn,speed)
+                return {x=bay.x+math.sin(yaw)*along+math.cos(yaw)*across,z=bay.z+math.cos(yaw)*along-math.sin(yaw)*across,yaw=yaw+turn,speed=speed}
+            end
+            local label=id.." "..tostring(bay.id)
+            local pose=manager.pose(bay,kart(.7,-.2,.1,0))
+            check(close(pose.along,.7,1e-9) and close(pose.across,-.2,1e-9) and close(pose.heading,.1,1e-9),label..": the pose is read in the bay's own frame")
+            for _,a in ipairs({-P.stop_along,P.stop_along}) do for _,c in ipairs({-P.stop_across,P.stop_across}) do for _,h in ipairs({-heading,heading}) do
+                local k=kart(a*.999,c*.999,h*.999,P.stop_speed*.9)
+                check(manager.pose_ok(manager.pose(bay,k),k.speed),label..": a corner of the window is accepted")
+            end end end
+            check(not manager.pose_ok(manager.pose(bay,kart(P.stop_along*1.05,0,0,0)),0),label..": past the along window")
+            check(not manager.pose_ok(manager.pose(bay,kart(0,P.stop_across*1.05,0,0)),0),label..": past the across window")
+            check(not manager.pose_ok(manager.pose(bay,kart(0,0,heading*1.05,0)),0),label..": past the heading window")
+            check(not manager.pose_ok(manager.pose(bay,kart(0,0,0,P.stop_speed*1.05)),P.stop_speed*1.05),label..": past the speed window")
+            check(manager.dock_pace(100,0)<P.stop_speed,label..": the lane's pace at the bay point is inside the stop window")
+            -- the docking aim point lies on the bay's own axis (no sideways offset), dock_look ahead of the kart
+            local bay_path=require "game.core.pit.bay_path"
+            local ax,az=bay_path.dock_aim(bay,kart(-3,1.5,0,0))
+            local aim=manager.pose(bay,{x=ax,z=az,yaw=yaw})
+            check(close(aim.across,0,1e-9) and close(aim.along,-3+P.dock_look,1e-9),label..": the docking aim is on the bay's axis, dock_look ahead of the kart")
+            local fx,fz=bay_path.dock_aim(bay,kart(20,0,0,0))
+            check(close(manager.pose(bay,{x=fx,z=fz,yaw=yaw}).along,12,1e-9),label..": and never farther than 12 m past the bay point")
+        end
+    end
 end
 
 print("PITSTOP PASS: "..count.." assertions")

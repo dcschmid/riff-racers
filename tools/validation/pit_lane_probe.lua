@@ -24,6 +24,8 @@ local pitlane = require "game.core.track.pitlane"
 local data = require "game.content.foundation.pitstop"
 local P = data.pitstop
 local args = ARGS or {}
+if args[6] then P.dock_look = tonumber(args[6]) end      -- experiments: dock_look / dock_gain / stop numbers without regenerating the data
+if args[7] then P.dock_gain = tonumber(args[7]) end
 local function f(v, d) return string.format("%." .. (d or 1) .. "f", v) end
 local function out(text) print("PL " .. text); io.stdout:flush() end
 local RANK = {RACING = 0, PIT_REQUESTED = 1, PIT_ENTRY = 2, PIT_SPEED_LIMITED = 3, PIT_APPROACH = 4, PIT_WAITING = 4, PIT_STOPPED = 5, PIT_SERVICING = 6, PIT_RELEASE = 7, PIT_EXIT = 8, PIT_MERGE = 9}
@@ -464,7 +466,10 @@ local function one_bay(track_id, seed, k)
             if args[5] == "trace" and R.visited and math.floor(t * 4) ~= R.tq then
                 R.tq = math.floor(t * 4)
                 local sgx = s.track.pitlane.segments[math.min(#s.track.pitlane.segments, math.max(1, (pitlane.locate(s.track, kart.x, kart.z))))]
-                out(string.format("TRACE t+%.2f %s s=%.1f v=%.1f yaw-lane=%.0f", t - R.started, st, p.s or 0, kart.speed, math.deg((kart.yaw - sgx.yaw + math.pi) % (2 * math.pi) - math.pi)))
+                local ai_ = s.ai[8]
+                local pz = R.anchors.bays[R.bay or k]
+                out(string.format("TRACE t+%.2f %s s=%.1f v=%.1f yaw-lane=%.0f pos=(%.2f,%.2f) bay=(%.2f,%.2f) aim=(%s,%s) steer=%.2f route=%s", t - R.started, st, p.s or 0, kart.speed, math.deg((kart.yaw - sgx.yaw + math.pi) % (2 * math.pi) - math.pi),
+                    kart.x, kart.z, pz.x, pz.z, ai_.target_x and f(ai_.target_x, 2) or "-", ai_.target_z and f(ai_.target_z, 2) or "-", ai_.steer or 0, ai_.route and ai_.route.kind or "-"))
             end
             if st ~= R.last then R.states = (R.states or "") .. (R.states and ">" or "") .. st:gsub("PIT_", ""); R.last = st end
             if st ~= "RACING" and st ~= "PIT_REQUESTED" then
@@ -481,15 +486,29 @@ local function one_bay(track_id, seed, k)
                     local a = R.anchors.bays[p.bay]
                     local sg = s.track.pitlane.segments[math.min(#s.track.pitlane.segments, math.max(1, (pitlane.locate(s.track, kart.x, kart.z))))]
                     local dyaw = math.abs((kart.yaw - sg.yaw + math.pi) % (2 * math.pi) - math.pi)       -- against the lane's heading there
-                    R.stop = {along = math.sqrt((kart.x - a.x) ^ 2 + (kart.z - a.z) ^ 2), yaw = math.deg(dyaw), t = t - R.started}
+                    local pose = manager.pose(a, kart)                                                    -- P03: the pose in the bay's own frame
+                    R.stop = {along = math.sqrt((kart.x - a.x) ^ 2 + (kart.z - a.z) ^ 2), yaw = math.deg(dyaw), t = t - R.started, pa = pose.along, pc = pose.across, ph = math.deg(math.abs(pose.heading)), pv = kart.speed, state = st}
+                end
+                -- P03: the service starts only when the kart stands, and the kart does not move during it (nothing pushes it)
+                if st == "PIT_SERVICING" then
+                    if not R.serve0 then R.serve0 = {x = kart.x, z = kart.z, yaw = kart.yaw, speed = kart.speed}; R.serve_move, R.serve_turn, R.serve_speed = 0, 0, 0 end
+                    R.serve_move = math.max(R.serve_move, math.sqrt((kart.x - R.serve0.x) ^ 2 + (kart.z - R.serve0.z) ^ 2))
+                    R.serve_turn = math.max(R.serve_turn, math.deg(math.abs((kart.yaw - R.serve0.yaw + math.pi) % (2 * math.pi) - math.pi)))
+                    R.serve_speed = math.max(R.serve_speed, kart.speed)
                 end
             end
             if R.visited and st == "RACING" and not R.merged then R.merged = t - R.started; R.fitted_at_merge = R.fitted end
         end}
     local want = string.format("pit_bay_%02d", k)
-    local ok = R.bay == k and R.slot == want and R.fitted == 1 and R.merged ~= nil and R.stop ~= nil and (R.wall or 0) >= 1.30 and R.ratio <= 1.05       -- 1.30 m = the kart's wall sensor (radius 0.85 m) plus half the wall's thickness (0.45 m)
-    out(string.format("PL-06 %s bay %02d: %s | given %s/%s | stop %.2f m from the bay point, heading error against the lane %.0f deg at t+%.1f s | closest to a pit wall %.2f m at %s (sensor contact 1.30, body contact %.2f) | speed/cap max %.2f | fitted %s | merged %s | %s",
-        track_id, k, ok and "OK" or "FAIL", tostring(R.bay), tostring(R.slot), R.stop and R.stop.along or -1, R.stop and R.stop.yaw or -1, R.stop and R.stop.t or -1, R.wall or -1, R.wall_at or "-", 2.05,
+    local st0 = R.stop
+    -- P03: the pose the service needs (centred, parallel, still), and the service does not move the kart
+    local pose_ok = st0 ~= nil and math.abs(st0.pc) <= P.stop_across and math.abs(st0.pa) <= P.stop_along and st0.ph <= P.stop_heading_deg
+    local still_ok = R.serve0 ~= nil and R.serve0.speed <= P.halt_speed and R.serve_move <= 0.05 and R.serve_turn <= 1
+    local ok = R.bay == k and R.slot == want and R.fitted == 1 and R.merged ~= nil and st0 ~= nil and (R.wall or 0) >= 1.30 and R.ratio <= 1.05 and pose_ok and still_ok       -- 1.30 m = the kart's wall sensor (radius 0.85 m) plus half the wall's thickness (0.45 m)
+    out(string.format("PL-06 %s bay %02d: %s | given %s/%s | pose along %+.2f across %+.2f m, heading %.1f deg (limits %.2f / %.2f / %.0f) %s | service starts at %.2f m/s, moves %.3f m, turns %.2f deg %s | stop %.2f m from the bay point at t+%.1f s | closest to a pit wall %.2f m at %s (sensor contact 1.30, body contact %.2f) | speed/cap max %.2f | fitted %s | merged %s | %s",
+        track_id, k, ok and "OK" or "FAIL", tostring(R.bay), tostring(R.slot), st0 and st0.pa or 0, st0 and st0.pc or 0, st0 and st0.ph or -1, P.stop_along, P.stop_across, P.stop_heading_deg, pose_ok and "in pose" or "OUT OF POSE",
+        R.serve0 and R.serve0.speed or -1, R.serve_move or -1, R.serve_turn or -1, still_ok and "still" or "NOT STILL",
+        st0 and st0.along or -1, st0 and st0.t or -1, R.wall or -1, R.wall_at or "-", 2.05,
         R.ratio, tostring(R.fitted), R.merged and f(R.merged) .. " s" or "never", R.states or "-"))
     return ok
 end

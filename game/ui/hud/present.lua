@@ -184,10 +184,11 @@ local keys=require "game.ui.hud.keys"
 local PIT_WORDS={PIT_REQUESTED="PIT STOP ASKED",PIT_ENTRY="PIT IN",PIT_SPEED_LIMITED="SLOW DOWN",
     PIT_APPROACH="TO THE BAY",PIT_WAITING="IN QUEUE",PIT_STOPPED="STOPPED",PIT_RELEASE="SERVICE COMPLETE",
     PIT_EXIT="PIT OUT",PIT_MERGE="MERGE"}
--- The last stretch to the box (S5-34, O-139): the stop needs the kart almost still (pitstop.json stop_speed 0.8 m/s inside stop_radius), the lane only caps the pace at twice the
--- distance, so a driver who holds the throttle rolls past the box at 2 m/s and is served nothing, silently. Inside BRAKE_ZONE metres the name line says what the box wants.
+-- The last stretch to the box (S5-34, O-139): the stop needs the kart almost still (pitstop.json stop_speed 0.8 m/s inside stop_radius), the lane only caps the pace at dock_floor + dock_gain times
+-- the distance, so a driver who holds the throttle rolls past the box at 1-2 m/s and is served nothing, silently. Inside BRAKE_ZONE metres the name line says what the box wants.
 local BRAKE_ZONE=45
 PIT_WORDS.BRAKE="BRAKE TO STOP"
+PIT_WORDS.STRAIGHTEN="STRAIGHTEN"      -- Sprint 6 P03: the stop needs the kart within 10 degrees of the lane inside the box
 M.PIT_WORDS=PIT_WORDS     -- read by tests/ui_text_fit.lua: every machine line must fit the pit band
 local tyres_core=require "game.core.pit.tyres"
 local choice=require "game.core.pit.choice"
@@ -240,6 +241,7 @@ local function pit(v,s,k,id,now,key)
         elseif read.state=="PIT_SERVICING" and k.tyres then
             out.sub="FITTING "..tyres_core.label(k.tyres.compound)..(read.held and "" or "")      -- the compound goes on at 74 % of the service
         end
+        if read.state=="PIT_APPROACH" and read.straighten and read.bay and read.bay>0 then out.line=string.format("BOX %02d / %s",read.bay,PIT_WORDS.STRAIGHTEN) end
         -- the stop was asked for and the lane has not taken the racer yet: the advisor's entry notice (the lane mouth within `entry_distance`, with the metres) and the estimate of
         -- where the racer rejoins, which it computes for exactly this state; the same button cancels it. Until package 10 this state never reached the advisor (the readout is
         -- non-nil from PIT_REQUESTED on), so PIT ENTRY APPROACHING, the distance and the estimate could not show.

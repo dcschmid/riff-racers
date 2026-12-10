@@ -22,6 +22,15 @@ local function ease(a,b,t)
     local u=math.max(0,math.min(1,(t-a)/(b-a)))
     return u*u*(3-2*u)
 end
+-- The point a docking kart steers at (Sprint 6 P03): on the bay's own axis `dock_look` metres ahead of the kart (never farther than DOCK_END past the bay point), not at the bay centre, so the
+-- kart closes on the axis and arrives parallel to the lane instead of pointing at the pocket (bay 01 stood 42 degrees off the lane). A short look-ahead makes the last half metre a sharp turn.
+local DOCK_END=12.0
+function M.dock_aim(bay,kart)
+    local yaw=bay.yaw or 0
+    local along=(kart.x-bay.x)*math.sin(yaw)+(kart.z-bay.z)*math.cos(yaw)
+    local a=math.min(along+require("game.content.foundation.pitstop").pitstop.dock_look,DOCK_END)
+    return bay.x+math.sin(yaw)*a,bay.z+math.cos(yaw)*a
+end
 function M.route(track,index)
     local pit=track.pitlane
     pit.service_routes=pit.service_routes or {}

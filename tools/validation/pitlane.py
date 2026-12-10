@@ -34,6 +34,11 @@ NEIGHBOUR_GAP = 1.0                  # two karts that both stop as far from thei
 PASS_MARGIN = 0.8                    # the free lane beside a stopped kart is two kart widths plus this
 MIN_LANE_RADIUS = 25.0               # smallest radius of the lane's centre line from the mouth to the last bay (measured 30 m on all five)
 RUN_IN_SLOTS = 3                     # the run-in from the speed zone to the first bay holds at least this many queue gaps
+# Stop pose contract (Sprint 6 P03): the pose the service needs (pitstop.json stop_heading_deg / stop_across / stop_along, all in the bay's own frame) leaves the kart's body inside the garage.
+BACK_CLEAR = 0.5                     # the kart body at the edge of its pose window stays this far from the garage's back wall
+LANE_PROTRUDE = 0.5                  # ... and may reach this far past the garage's lane-side edge into the lane (the lane keeps its passing room, see PASS_MARGIN)
+WALL_CONTACT = 2.05                  # a kart pressed against a pit wall rests this far from the wall's centre line (measured in the engine, see game/core/pit/bay_path.lua)
+MAX_STOP_HEADING = 15.0              # degrees: a kart turned more than this is not parked, whatever the pocket allows
 
 
 def _length(points, key=lambda p: p):
@@ -143,6 +148,7 @@ def check(track, need):
     need(all(o.get('side') in (-1, 1) and o.get('from', 0) <= o.get('to', -1) for o in pit.get('openings', [])), 'pit lane: invalid barrier opening')
     entry_rules(track, need)
     slot_rules(track, need)
+    pose_rules(track, need)
 
 
 def _segment_cross(p, q, a, b):
@@ -318,3 +324,49 @@ def slot_rules(track, need):
     need(not radii or min(radii) >= MIN_LANE_RADIUS, f'pit slots: the lane bends with a radius of {min(radii) if radii else 0:.0f} m before the last bay, the kart needs {MIN_LANE_RADIUS:.0f} m')
     start = next((m['s'] for m in pit.get('markers', []) if m.get('id') == 'pit_speed_start'), 0.0)
     need(bays[0]['s'] - start >= RUN_IN_SLOTS * data['queue_gap'], f'pit slots: the run-in to the first bay is {bays[0]["s"] - start:.0f} m, it holds {RUN_IN_SLOTS} queue gaps ({RUN_IN_SLOTS * data["queue_gap"]:.0f} m)')
+
+
+def _wall_distance(walls, x, z):
+    best = math.inf
+    for wall in walls or []:
+        pts = wall['points']
+        for p, q in zip(pts, pts[1:]):
+            ax, az, bx, bz = (p[0], p[1], q[0], q[1]) if isinstance(p, (list, tuple)) else (p['x'], p['z'], q['x'], q['z'])
+            dx, dz = bx - ax, bz - az
+            len2 = dx * dx + dz * dz
+            u = max(0.0, min(1.0, ((x - ax) * dx + (z - az) * dz) / len2)) if len2 > 0 else 0.0
+            best = min(best, math.hypot(x - (ax + dx * u), z - (az + dz * u)))
+    return best
+
+
+def pose_rules(track, need, data=None):
+    """The stop pose of a bay (Sprint 6 P03): the window of heading, centring and speed the service needs fits the pocket, the garage and the lane around it.
+
+    The kart is the conservative 3.2 x 3.4 m body of the slot contract. At the edge of the window (turned by `stop_heading_deg`, `stop_across` off the bay's axis, `stop_along` along it) the body stays
+    inside the garage with BACK_CLEAR to its back wall and reaches at most LANE_PROTRUDE into the lane, two karts at the along edges of neighbouring bays keep NEIGHBOUR_GAP apart, and the kart's
+    centre keeps the measured wall contact distance from every pit wall. The speed numbers must let the lane's pace reach the stop speed."""
+    pit = track['pitlane']
+    data = data or _pitstop_numbers()
+    heading, across, along = math.radians(data['stop_heading_deg']), data['stop_across'], data['stop_along']
+    need(0 < data['stop_heading_deg'] <= MAX_STOP_HEADING, f'stop pose: the heading window {data["stop_heading_deg"]} deg must be 0..{MAX_STOP_HEADING:.0f} deg')
+    need(0 < data['halt_speed'] < data['stop_speed'], f'stop pose: halt_speed {data["halt_speed"]} must be below stop_speed {data["stop_speed"]} (the service starts only after the halt)')
+    need(0 < data['dock_floor'] < data['stop_speed'], f'stop pose: the dock pace floor {data["dock_floor"]} m/s must be below the stop speed {data["stop_speed"]} m/s, or the lane never lets a kart reach the stop window')
+    need(data['dock_gain'] > 0 and data['dock_look'] > 0, 'stop pose: dock_gain and dock_look must be positive')
+    reach = (KART_WIDTH * math.cos(heading) + KART_LENGTH * math.sin(heading)) / 2 + across      # half depth the body can reach from the bay's axis
+    extent = (KART_LENGTH * math.cos(heading) + KART_WIDTH * math.sin(heading)) / 2 + along      # half length along the lane
+    bays = pit.get('bays', [])
+    pitch = [b2['s'] - b1['s'] for b1, b2 in zip(bays, bays[1:])]
+    if pitch:
+        need(min(pitch) - 2 * extent >= NEIGHBOUR_GAP, f'stop pose: two karts at the along edge of neighbouring bays leave {min(pitch) - 2 * extent:.1f} m, need {NEIGHBOUR_GAP} m')
+    for b in bays:
+        zone, garage = b['zone'], b['garage']
+        yaw = b.get('yaw', 0.0)
+        side = 1.0 if (b['x'] - b['lane']['x']) * math.cos(yaw) - (b['z'] - b['lane']['z']) * math.sin(yaw) > 0 else -1.0     # which side of the lane the pocket is on
+        offset = ((garage['x'] - b['x']) * math.cos(yaw) - (garage['z'] - b['z']) * math.sin(yaw)) * side                    # garage centre, away from the lane
+        back, lane_edge = garage['depth'] / 2 + offset, garage['depth'] / 2 - offset
+        need(reach <= back - BACK_CLEAR, f'{b["id"]}: a kart at the edge of the stop pose reaches {reach:.2f} m from the axis, the garage wall is {back:.2f} m away (needs {BACK_CLEAR} m clear)')
+        need(reach - lane_edge <= LANE_PROTRUDE, f'{b["id"]}: a kart at the edge of the stop pose reaches {reach - lane_edge:.2f} m into the lane, at most {LANE_PROTRUDE} m')
+        need(extent <= zone['width'] / 2, f'{b["id"]}: a kart at the edge of the stop pose reaches {extent:.2f} m along the lane, the pocket holds {zone["width"] / 2:.1f} m')
+        worst = min(_wall_distance(pit.get('walls'), b['x'] + dx * math.cos(yaw) * across + dz * math.sin(yaw) * along, b['z'] - dx * math.sin(yaw) * across + dz * math.cos(yaw) * along)
+                    for dx in (-1, 1) for dz in (-1, 1))
+        need(worst >= WALL_CONTACT, f'{b["id"]}: the kart centre at the edge of the stop pose is {worst:.2f} m from a pit wall, a kart rests {WALL_CONTACT} m from it')

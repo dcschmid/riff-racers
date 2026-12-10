@@ -77,6 +77,25 @@ function M.slot_id(session,p)
     local bay=p and p.bay and p.bay>0 and session.pit and session.pit.anchors.bays[p.bay]
     return bay and bay.id or nil
 end
+-- The pose of a kart in a bay's own frame (Sprint 6 P03): `along` metres past the bay point in the lane's direction, `across` metres sideways (positive towards the
+-- lane's right), `heading` radians the kart is turned from the bay's axis (-pi..pi). The bay's yaw is the lane's heading there; the same frame the route uses.
+function M.pose(bay,kart)
+    local yaw=bay.yaw or 0
+    local dx,dz=kart.x-bay.x,kart.z-bay.z
+    local heading=((kart.yaw or yaw)-yaw+math.pi)%(2*math.pi)-math.pi
+    return {along=dx*math.sin(yaw)+dz*math.cos(yaw),across=dx*math.cos(yaw)-dz*math.sin(yaw),heading=heading}
+end
+-- The stop pose the service needs: centred on the bay point (along and across), the kart's axis within `stop_heading_deg` of the bay's axis, and almost still.
+-- The numbers are the pocket's: a 3.2 m kart turned by 10 degrees is 3.74 m deep in a pocket of 3.8 m (tools/validation/pitlane.py keeps that fit).
+function M.pose_ok(pose,speed)
+    return math.abs(pose.across)<=P.stop_across and math.abs(pose.along)<=P.stop_along
+        and math.abs(pose.heading)<=math.rad(P.stop_heading_deg) and (speed or 0)<P.stop_speed
+end
+-- The pace the lane allows a kart `distance` metres from its bay point: it falls to a crawl exactly at the bay (the hand-off from the driver's brake to the lane's), so a kart
+-- arrives slow enough to steer into the pose and to halt without the lane pushing it. Never above the lane's own limit.
+function M.dock_pace(cap,distance)
+    return math.min(cap,P.dock_floor+P.dock_gain*distance)
+end
 function M.new()
     return {state="RACING",bay=0,stop=0,due=0,service=0,duration=nil,fitted=nil,s=0,off=0,wait=0}
 end
@@ -297,10 +316,14 @@ function M.step(session,id,kart,dt)
             p.wait=0
             if book(session,p,id,s) then p.stop=a.bays[p.bay].s end         -- the booking holds while it is free
             local bay=a.bays[p.bay]
-            local distance=math.sqrt((kart.x-bay.x)^2+(kart.z-bay.z)^2)
             p.approach=(p.approach or 0)+dt
-            if p.stop-p.s<P.stop_radius and distance<1.2 and kart.speed<P.stop_speed then
-                transit(session,p,"PIT_STOPPED")
+            if p.stop-p.s<P.stop_radius and M.pose_ok(M.pose(bay,kart),kart.speed) then
+                transit(session,p,"PIT_STOPPED");p.halt=0
+                if not p.duration then
+                    local lap=session.race.drivers[id] and session.race.drivers[id].laps or 0
+                    p.duration=P.service_time_min+(P.service_time_max-P.service_time_min)*
+                        random.choice(session.seed,"service:"..id..":"..lap,0,0)
+                end
             elseif p.stop-p.s<-1 or p.approach>P.approach_timeout then      -- swept past, or the bay is not reached in time: drive out (no service)
                 transit(session,p,"PIT_RELEASE")
             end
@@ -315,12 +338,12 @@ function M.step(session,id,kart,dt)
             end
         end
     elseif p.state=="PIT_STOPPED" then
-        if not p.duration then
-            local lap=session.race.drivers[id] and session.race.drivers[id].laps or 0
-            p.duration=P.service_time_min+(P.service_time_max-P.service_time_min)*
-                random.choice(session.seed,"service:"..id..":"..lap,0,0)
+        -- The service (and with it every crew animation) starts when the kart stands: the lane has set the pace to zero and the controls are held (below), the kart brakes the last
+        -- of its rolling. Bounded by halt_wait_max: no state waits for ever.
+        p.halt=(p.halt or 0)+dt
+        if kart.speed<=P.halt_speed or p.halt>=P.halt_wait_max then
+            transit(session,p,"PIT_SERVICING");p.due=session.clock.time+p.duration;p.service=0
         end
-        transit(session,p,"PIT_SERVICING");p.due=session.clock.time+p.duration;p.service=0
     elseif p.state=="PIT_SERVICING" then
         p.service=math.min(1,math.max(0,1-(p.due-session.clock.time)/math.max(.1,p.duration)))
         -- Rubber becomes fresh when the visible replacement has reached all four hubs.
@@ -376,7 +399,7 @@ function M.step(session,id,kart,dt)
     if p.state=="PIT_APPROACH" then
         local bay=a.bays[p.bay]
         local distance=math.sqrt((kart.x-bay.x)^2+(kart.z-bay.z)^2)
-        return math.min(M.cap(session.track,p.s),distance*2)
+        return M.dock_pace(M.cap(session.track,p.s),distance)
     end
     if p.state=="PIT_WAITING" then return math.min(M.cap(session.track,p.s),math.max(0,(p.stop-p.s)*2)) end
     if p.state=="PIT_RELEASE" then return M.cap(session.track,p.s)*math.min(1,(session.clock.time-(p.due-1.5))/1.5)+3 end
@@ -425,13 +448,17 @@ function M.request(session,id,kart)
     print(string.format("RIFF_PIT state=PIT_REQUESTED driver=%d",id))
 end
 -- What the HUD reads for one racer (nil while it races).
+local ALIGN_ZONE=6        -- metres from the bay point inside which a kart turned past the stop window is told to straighten
 function M.readout(session,kart,id)
     local p=kart.pit
     if not p or p.state=="RACING" then return end
     -- bay_distance: how far the kart still is from its booked box (read only: the HUD says "BRAKE TO STOP" in the last stretch, S5-34 O-139; nothing in the machine reads it)
     local bay=p.state=="PIT_APPROACH" and p.bay and p.bay>0 and session.track.pitlane and M.anchors(session.track).bays[p.bay]
+    local distance=bay and bay.x and math.sqrt((kart.x-bay.x)^2+(kart.z-bay.z)^2) or nil
+    -- P03: close to the box with the kart turned past the stop window the HUD says so (read only; the machine decides by the pose alone)
+    local straighten=distance and distance<=ALIGN_ZONE and math.abs(M.pose(bay,kart).heading)>math.rad(P.stop_heading_deg) or nil
     return {state=p.state,service=p.service or 0,bay=p.bay,slot_id=M.slot_id(session,p),service_done=p.fitted and true or false,held=p.held and true or false,
-        bay_distance=bay and bay.x and math.sqrt((kart.x-bay.x)^2+(kart.z-bay.z)^2) or nil,
+        bay_distance=distance,straighten=straighten,
         pick=id and LANE_PICK[p.state] and session.participants and session.participants[id] and session.participants[id].type=="human" and M.next_set(session,id,kart,p) or nil}
 end
 return M

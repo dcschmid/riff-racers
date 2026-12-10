@@ -23,6 +23,9 @@ def validate(root):
     need(pit.get('speed_cap_multiplier') is not None and number(pit['speed_cap_multiplier'],.5,1.5),'pitstop.speed_cap_multiplier must be .5..1.5')
     need(number(pit.get('service_time_min',-1),.5,20) and number(pit.get('service_time_max',-1),.5,30) and pit['service_time_min']<=pit['service_time_max'],'invalid pitstop service time window')
     need(number(pit.get('stop_radius',-1),1,10) and number(pit.get('queue_gap',-1),3,20) and number(pit.get('hold_time',-1),2,30),'invalid pitstop geometry/timeout')
+    need(number(pit.get('stop_speed',-1),.1,3) and number(pit.get('halt_speed',-1),0,.5) and pit['halt_speed']<pit['stop_speed'],'pitstop.halt_speed must be below pitstop.stop_speed (the service starts after the halt)')
+    need(number(pit.get('stop_heading_deg',-1),1,15) and number(pit.get('stop_across',-1),.05,1) and number(pit.get('stop_along',-1),.1,2),'invalid pitstop stop pose window (heading 1..15 deg, across .05..1 m, along .1..2 m)')
+    need(number(pit.get('dock_floor',-1),.1,3) and number(pit.get('dock_gain',-1),.1,3) and number(pit.get('dock_look',-1),1,8) and number(pit.get('halt_wait_max',-1),.2,5) and pit['dock_floor']<pit['stop_speed'],'invalid pitstop docking pace (dock_floor below stop_speed)')
     need(type(pit.get('request_cancel')) is bool,'pitstop.request_cancel must be boolean')
     tyres=data['pitstop']['tyres']
     need(type(tyres.get('enabled')) is bool,'tyres.enabled must be boolean')

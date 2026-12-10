@@ -154,6 +154,32 @@ class PitLaneValidation:
         self.assertTrue(any('stay free beside a stopped kart' in e for e in self.errors(narrow)))
         self.assertTrue(any('run-in to the first bay' in e for e in self.errors(short_run_in)))
 
+    def test_reject_a_stop_pose_the_pocket_cannot_hold(self):
+        base = json.loads((ROOT / 'game/content/foundation/pitstop.json').read_text())['pitstop']
+
+        def pose_errors(mutate_track=None, **numbers):
+            track = copy.deepcopy(self.track)
+            if mutate_track: mutate_track(track)
+            errors = []
+            pitlane.pose_rules(track, lambda ok, message: ok or errors.append(message), dict(base, **numbers))
+            return errors
+
+        def shallow_garage(t): t['pitlane']['bays'][4]['garage']['depth'] = 3.6
+        def near_wall(t):
+            b = t['pitlane']['bays'][2]
+            t['pitlane']['walls'].append({'id': 'stray', 'points': [[b['x'] + 1.0, b['z'] - 3], [b['x'] + 1.0, b['z'] + 3]]})
+        def short_pocket(t): t['pitlane']['bays'][1]['zone']['width'] = 4.0
+        self.assertEqual(pose_errors(), [])
+        self.assertTrue(any('heading window' in e for e in pose_errors(stop_heading_deg=25.0)))
+        self.assertTrue(any('into the lane' in e or 'garage wall' in e for e in pose_errors(stop_across=0.9)))
+        self.assertTrue(any('along the lane' in e for e in pose_errors(stop_along=2.0)))
+        self.assertTrue(any('neighbouring bays' in e for e in pose_errors(stop_along=4.5)))
+        self.assertTrue(any('garage wall' in e for e in pose_errors(shallow_garage)))
+        self.assertTrue(any('pit wall' in e for e in pose_errors(near_wall)))
+        self.assertTrue(any('along the lane' in e for e in pose_errors(short_pocket)))
+        self.assertTrue(any('dock pace floor' in e for e in pose_errors(dock_floor=1.2)))
+        self.assertTrue(any('halt_speed' in e for e in pose_errors(halt_speed=0.9)))
+
     def test_reject_a_missing_or_misplaced_approach_board(self):
         def none(t): t['landmarks'] = [m for m in t['landmarks'] if not m['id'].startswith('pit_sign_approach')]
         def on_road(t):
