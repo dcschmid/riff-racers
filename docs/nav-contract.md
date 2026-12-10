@@ -70,6 +70,7 @@ For every change of a line, in this order:
 | 5b | `... pit_lane_probe.lua entry <id> 731 26` | one racer put at the mouth at 26 m/s with a request: its speed against the lane's cap at 0, 10, 20, 30, 37, 50 m |
 | 5c | `... pit_lane_probe.lua bays <id> 731 [k]` | one racer drives to each of the twelve bays in turn (the earlier ones held by others): bay and slot id given, stop distance, one service, merge, pace against the cap, distance to the pit walls (at least the 1.30 m wall sensor) |
 | 5d | `... pit_lane_probe.lua bays <id> 731 [k]` (same run) | P03: the pose at the halt in the bay's own frame (along, across, heading) against the window, the speed the service starts at, and what the kart does during it (moves, turns) |
+| 5e | `... pit_service_probe.lua timeline <id> 731 [N]` for N = 1, 2, 6, 11 AI racers (plus the human kart: 12) | P04: the service as the events alone tell it - slot id on `tyres_fitted` / `pit_release`, the stop's record against the machine (stopped, service, fitted, released, merged), one slot never held by two visits at once, one `pit_stop_done` per merged served visit |
 | 6 | A race on the changed track with a controller | feel, sight lines, traffic at the rejoin (not automated) |
 
 Engine probes start a debug engine whose service listens on every interface: run them under `unshare -rn`.

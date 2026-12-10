@@ -167,7 +167,7 @@ local function service(session,id,p)
     if entry then entry.compound_to,entry.damage_repaired,entry.fitted_at=pick,damage,session.clock.time end
     print(string.format("RIFF_PIT service=tyres compound=%s from=%s lap=%d damage=%.2f",pick,from,
         session.race.drivers[id] and session.race.drivers[id].laps or 0,damage))
-    if session.bus then events.emit(session.bus,"tyres_fitted",{driver_id=id,compound=pick,from=from,damage=damage}) end
+    if session.bus then events.emit(session.bus,"tyres_fitted",{driver_id=id,compound=pick,from=from,damage=damage,bay=p.bay,slot_id=M.slot_id(session,p)}) end
 end
 -- Metres along the road from a kart to the lane mouth (nil without a lane or a position yet).
 function M.entry_distance(session,kart)
@@ -319,6 +319,7 @@ function M.step(session,id,kart,dt)
             p.approach=(p.approach or 0)+dt
             if p.stop-p.s<P.stop_radius and M.pose_ok(M.pose(bay,kart),kart.speed) then
                 transit(session,p,"PIT_STOPPED");p.halt=0
+                if p.log then p.log.bay,p.log.slot_id,p.log.stopped_at=p.bay,M.slot_id(session,p),session.clock.time end
                 if not p.duration then
                     local lap=session.race.drivers[id] and session.race.drivers[id].laps or 0
                     p.duration=P.service_time_min+(P.service_time_max-P.service_time_min)*
@@ -343,6 +344,7 @@ function M.step(session,id,kart,dt)
         p.halt=(p.halt or 0)+dt
         if kart.speed<=P.halt_speed or p.halt>=P.halt_wait_max then
             transit(session,p,"PIT_SERVICING");p.due=session.clock.time+p.duration;p.service=0
+            if p.log then p.log.service_at,p.log.service_duration=session.clock.time,p.duration end
         end
     elseif p.state=="PIT_SERVICING" then
         p.service=math.min(1,math.max(0,1-(p.due-session.clock.time)/math.max(.1,p.duration)))
@@ -353,8 +355,9 @@ function M.step(session,id,kart,dt)
         p.held=ready and not M.release_clear(session,id,p) and session.clock.time<p.due+P.release_check+P.release_hold_max
         if ready and not p.held then
             transit(session,p,"PIT_RELEASE");p.due=session.clock.time+1.5;p.held=nil
+            if p.log then p.log.released_at=session.clock.time end
             -- the let-go moment: visuals and the mechanic's ear ride the same event the machine crossed
-            if session.bus then events.emit(session.bus,"pit_release",{driver_id=id,bay=p.bay}) end
+            if session.bus then events.emit(session.bus,"pit_release",{driver_id=id,bay=p.bay,slot_id=M.slot_id(session,p)}) end
         end
     elseif p.state=="PIT_RELEASE" then
         leave(session,p,id)                                                 -- the bay serves the next racer

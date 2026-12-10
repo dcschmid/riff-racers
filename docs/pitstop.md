@@ -144,3 +144,21 @@ The service used to start when the kart was within 1.2 m of the bay point and sl
 - **The hand-off** is the pace the lane allows near the bay: `manager.dock_pace` = `dock_floor` (0.7 m/s, below the stop speed) + `dock_gain` (1.0 m/s per metre) times the distance to the bay point, never above the lane's own limit. It replaces `2 x distance`; a kart that holds the throttle still rolls past at about 1.5 m/s and is served nothing (the HUD's `BRAKE TO STOP`). The AI's final aim point is no longer the bay centre but a point on the bay's own axis `dock_look` (2.0 m) ahead of the kart (`ai/special.lua`, only for the route to a service bay), so it closes on the axis and arrives parallel.
 - **No push, no early animation:** `PIT_STOPPED` holds the controls and the lane's pace at zero; `PIT_SERVICING` (the only state the crew animation, the wheel swap, the service HUD and the fitted rubber read) begins when the kart's speed is at most `halt_speed` (0.05 m/s), or after `halt_wait_max` (1.5 s), so no state waits for ever. The probe measures the kart's speed at the start of the service and how far it moves and turns during it.
 - **HUD:** inside 6 m of the box a kart turned past the window reads `BOX 01 / STRAIGHTEN` instead of the brake word (read only; `readout.straighten`).
+
+## Service events and the stop's record (Sprint 6 P04, 2026-12-10)
+
+There is one service and one set of events; P04 added no second implementation. What a stop emits, all from `game/core/pit/manager.lua` on the race's bus (`game/core/audio/events.lua`), is unchanged in kind, count and tick:
+
+| moment | event / record field | tick |
+|---|---|---|
+| the pose gate holds, `PIT_STOPPED` | record `stopped_at`, `bay`, `slot_id` | the tick the pose is in the window |
+| the kart has halted (`halt_speed`, or `halt_wait_max`), `PIT_SERVICING` | record `service_at`, `service_duration` | the tick of the state; the crew, wheel swap and sounds read `p.service` from here |
+| the wheels sit, `p.service >= 0.74` | **`tyres_fitted`** `{driver_id, compound, from, damage, bay, slot_id}`; record `fitted_at` | exactly the tick `service_motion.sample(t).fitted` turns true (error 0.000 s on all five lanes) |
+| the chief lets the kart go, `PIT_RELEASE` | **`pit_release`** `{driver_id, bay, slot_id}`; record `released_at` | not before `service_at + service_duration + release_check`, at most `release_hold_max` later |
+| the kart passes the merge point | **`pit_stop_done`** `{driver_id, entry}`; record `merged_at` | only for a visit that was served (`fitted`); a visit the queue gave up is `aborted` and emits nothing |
+
+P04 added only these fields: `slot_id` and `bay` on `tyres_fitted`, `slot_id` on `pit_release` and `bay`, `slot_id`, `stopped_at`, `service_at`, `service_duration`, `released_at` in the stop's record (`session.pit_log`, also carried by `pit_stop_done`). They are read-only scalars written at transitions that already existed; no state, pace, clock or random draw depends on them, the order of the transitions is untouched. Every existing consumer (`audio/feedback.lua`, `rewind/strategy.lua`, `app/devtools_events.lua`, the vfx bindings, `qa_observe.lua`) reads other fields and ignores these.
+
+Contract, checked from the events and the record alone (`tools/validation/pit_service_probe.lua timeline <track> <seed> [N]`, checks S6-S8, `tests/pit_service.lua`): the slot id on both events is the booked bay's id; `stopped_at <= service_at` (at most `halt_wait_max` apart); `service_duration` is the duration the machine drew; `fitted_at = service_at + 0.74 * service_duration` (two ticks); `released_at` is the tick of `pit_release`; `merged_at` is later; no two visits hold one slot id over an overlapping `stopped_at .. released_at`; one `pit_stop_done` per merged served visit and none for an aborted one.
+
+Known and left as it is: a racer the lane loses **after** the fit (a recovery onto the racing line in the lane) has had `tyres_fitted` and `pit_release` but gets no `pit_stop_done` (its record is closed with `lane_lost_at`); the probe counts these (`lost after the fit`, 0 in every measured run). Visits the queue gives up are the occupancy rule of P05.
