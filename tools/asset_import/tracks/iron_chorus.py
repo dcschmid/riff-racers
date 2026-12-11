@@ -37,8 +37,13 @@ GUESS = (10.0, 10.0, -65.7)
 BOUNDS = [(0, 300), (0, 300), (-90, 90)]
 
 
+DESCENT_EASE = 24.0                             # m of grade ramp at the top and at the foot of the descent (the grade used to jump 0 -> -8.3 % in one node)
+
+
 def descent(p, total=13.0):
-    """The guitar leaves the headstock (13 m) in a straight, an S on piers and the north-east corner; one constant grade (about 7 %)."""
+    """The guitar leaves the headstock (13 m) in a straight, an S on piers and the north-east corner. The plan view is unchanged; the height follows one
+    grade profile: it ramps in over DESCENT_EASE metres, holds (about 9 %) and ramps out onto the forge straight, so that neither end has a grade step."""
+    first = len(p.nodes)                                       # the headstock's last node (y = total) is p.nodes[first - 1]
     pieces = [('straight', LAYOUT['descent'] * .22), ('arc', -LAYOUT['bend'], 90, 'bend'), ('straight', LAYOUT['descent'] * .12), ('arc', LAYOUT['bend'], 90, 'bend'), ('straight', LAYOUT['descent'] * .46),
               ('arc', LAYOUT['corner'], LAYOUT['corner_r'], 'corner')]
     lengths = [piece[1] if piece[0] == 'straight' else math.radians(abs(piece[1])) * piece[2] for piece in pieces]
@@ -52,6 +57,26 @@ def descent(p, total=13.0):
             p.arc(piece[1], piece[2], 16, 23, rise=drop, drift=True)
         else:
             p.arc(piece[1], piece[2], 16, 22, rise=drop, drift=True)
+    ease_grade(p.nodes[first - 1:], total, DESCENT_EASE)
+
+
+def ease_grade(nodes, total, ramp):
+    """Re-profile the heights of a descent of `total` m: grade 0 -> G over `ramp` m, constant G, G -> 0 over `ramp` m (G = total / (length - ramp)).
+    Only `y` changes; node positions, counts and numbers stay as they were."""
+    cumulative = [0.0]
+    for a, b in zip(nodes, nodes[1:]):
+        cumulative.append(cumulative[-1] + math.hypot(b['x'] - a['x'], b['z'] - a['z']))
+    length = cumulative[-1]
+    grade = total / (length - ramp)
+    top = nodes[0]['y']
+    for node, s in zip(nodes[1:-1], cumulative[1:-1]):
+        if s < ramp:
+            drop = grade * s * s / (2 * ramp)
+        elif s <= length - ramp:
+            drop = grade * ramp / 2 + grade * (s - ramp)
+        else:
+            drop = total - grade * (length - s) ** 2 / (2 * ramp)
+        node['y'] = round(top - drop, 3)
 
 
 def build(free):
@@ -80,7 +105,7 @@ def build(free):
     # GUITAR BRIDGE: the canyon exit runs north on the ground, then the road winds up the loading spiral around the guitar body and comes back
     # over its own canyon exit (the overpass), runs east along the flat body, the rising neck and the headstock, then curves down on piers
     # around the north-east corner into the steelworks.
-    p.straight(RUN_UP, 16, 24, section='guitar')                               # fast run-up north, later passed over
+    p.straight(RUN_UP, (14, 16), 24, section='guitar')                         # fast run-up north, later passed over (the road widens from the canyon's 14 m instead of stepping 2 m in one node)
     p.mark('guitar_start')
     p.arc(-280, LOOP_R, 16, 22, rise=9.0, ease='smooth', drift=True)               # loading spiral, climbing around the guitar body
     p.mark('spiral_end')

@@ -30,6 +30,16 @@ Full report: [../iron-chorus-gameplay-pass.md](../iron-chorus-gameplay-pass.md).
 - **Shortcuts and ramps.** `palette.masonry = 'steel'`: the mouths of the Amp Cut and the Backstage Cut are a painted lane that splits off the road (no dark patch), the barrier ends in striped terminals, the Speaker Jump ramps stand on steel bodies with solid cheeks and a repaved, painted approach.
 - **Life.** The gantry crane and the ladle gantry roll on their rails, four pit mechanics turn, the forge gear turns (a negative animation speed used to stand still).
 
+## Flow pass: grade and width transitions (Sprint 6 I01-T01, 2026-12-11)
+
+Plan view, node numbers, gates, routes, hazards, ramps and the lap length (1948.6 m) are unchanged; only two transitions were smoothed in `iron_chorus.py`:
+
+- **Descent off the headstock (nodes 190-223).** The height used to fall at one constant grade per piece, so the grade jumped 0 % -> -8.3 % at node 191 and -8.2 % -> 0 % at node 223, twice the largest step anywhere else.
+  `ease_grade()` now re-profiles only the heights: the grade ramps in over `DESCENT_EASE` (24 m), holds at about 9.3 % (steepest segment 9.7 %, under the 12 % limit) and ramps out onto the forge straight. The largest grade step of the lap is now 4.0 percentage points (the Speaker Jump climb and descent, by design), the descent's is 2.6. The `descent_pier_*` scales and `descent_banner_*` heights follow the new heights.
+- **Canyon exit -> guitar run-up (nodes 125-130).** The road was 14 m wide at node 124 and 16 m at node 125 (a 2 m step in one segment); it now widens over the run-up (14 -> 16 m).
+- Measured, not changed: the loading spiral (R 27 m, constant, entered in two nodes) and the authored speed caps. The engine lap probe drives the spiral without a hit or a recovery; a human drive is still `NOT_RUN`.
+- `tools/validation/nav_ids.json`: only the `main` digest of `iron_chorus` was re-pinned (heights and widths are part of the digest); node counts, gate, route, ramp and pit ids are the old ones.
+
 ## Competitive AI calibration update (2026-10-09)
 
 The historical V4/V5 measurements below predate the shared boost correction.
