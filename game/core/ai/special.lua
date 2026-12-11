@@ -367,7 +367,7 @@ function M.route(ai,kart,track,node,p,maximum,profile)
     local x,z,target=nav.route_point(r,index,u,look)
     if r.kind=="pit" and r.service_bay and kart.pit and kart.pit.state=="PIT_APPROACH" then
         local bay=track.pitlane.bays[r.service_bay]
-        if kart.pit.stop-kart.pit.s<7 then x,z=require("game.core.pit.bay_path").dock_aim(bay,kart) end      -- docking: along the bay's axis, not at its centre
+        if kart.pit.stop-kart.pit.s<7 then x,z=require("game.core.pit.bay_path").dock_aim(bay,kart,track.pitlane) end      -- docking: along the bay's axis, not at its centre
     end
     if r.ai_obstacles and #r.ai_obstacles>0 then
         local shift=obstacle_offset(r,r.ai_station[index]+u*r.ai_path[index].length,look,kart.speed)

@@ -10403,7 +10403,7 @@
       "id": "pit_apron_prop_2",
       "asset": "assets/processed/metal/flight-case-stack-a.glb",
       "position": {
-        "x": -35.14,
+        "x": -35.54,
         "y": 0.0,
         "z": -45.999
       },
@@ -10538,7 +10538,7 @@
       "id": "pit_apron_prop_5",
       "asset": "assets/processed/metal/flight-case-stack-a.glb",
       "position": {
-        "x": -35.14,
+        "x": -35.54,
         "y": 0.0,
         "z": -15.999
       },
@@ -10628,7 +10628,7 @@
       "id": "pit_apron_prop_7",
       "asset": "assets/processed/metal/flight-case-stack-a.glb",
       "position": {
-        "x": -35.14,
+        "x": -35.54,
         "y": 0.0,
         "z": 4.001
       },
@@ -10743,7 +10743,7 @@
       "id": "pit_apron_prop_10",
       "asset": "assets/processed/metal/flight-case-stack-a.glb",
       "position": {
-        "x": -35.14,
+        "x": -35.54,
         "y": 0.0,
         "z": 34.001
       },

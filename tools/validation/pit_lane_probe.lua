@@ -74,6 +74,7 @@ local function watcher(s)
     -- (Sprint 6 P08) solid things beside the lane, from the same data the collision scene is built from: the authored boxes of landmarks (gantry pylons, nose pieces, barrier connectors) and the pit wall polylines
     -- (0.9 m thick). A racer in the lane touches one when its centre is nearer than the kart's collision radius (0.85 m) to the box edge.
     W.solids, W.solid, W.solid_min, W.solid_where, W.solid_by = nil, 0, math.huge, "", {}
+    W.post, W.post_min, W.post_where = {}, math.huge, ""
     local function solid_list(track)
         local list = {}
         for _, m in ipairs(track.landmarks or {}) do
@@ -83,7 +84,17 @@ local function watcher(s)
             end
         end
         for _, run in ipairs((track.pitlane or {}).walls or {}) do
-            for n = 1, #run.points - 1 do list[#list + 1] = {name = (run.id or "pit_wall") .. "_" .. n, a = run.points[n], b = run.points[n + 1], thick = (track.pitlane.wall or 0.9)} end
+            -- the collider of a wall piece is a box: `wall` thick, the polyline's length plus 0.25 m at each end (tools/asset_import/track_geometry.py pit_walls), so the end of a wall is square, not a
+            -- rounded cap (P09: the capsule model of P08 over-reported the contacts at the ends of the walls)
+            for n = 1, #run.points - 1 do
+                local a, b = run.points[n], run.points[n + 1]
+                local dx, dz = b[1] - a[1], b[2] - a[2]
+                local len = math.sqrt(dx * dx + dz * dz)
+                if len > 1e-6 then
+                    local yaw = math.atan2(dx, dz)
+                    list[#list + 1] = {name = (run.id or "pit_wall") .. "_" .. n, x = (a[1] + b[1]) / 2, z = (a[2] + b[2]) / 2, w = (track.pitlane.wall or 0.9), d = len + 0.5, c = math.cos(yaw), s = math.sin(yaw)}
+                end
+            end
         end
         return list
     end
@@ -118,7 +129,7 @@ local function watcher(s)
                     local total = t - (W.start_t[i] or t)
                     W.maxdur.VISIT = math.max(W.maxdur.VISIT or 0, total)
                     W.done_visits = W.done_visits + 1
-                    if prev == "PIT_MERGE" then W.back_at[i] = {t = t, lap = d.laps}; W.merges[i] = (W.merges[i] or 0) + 1 end
+                    if prev == "PIT_MERGE" then W.back_at[i] = {t = t, lap = d.laps}; W.merges[i] = (W.merges[i] or 0) + 1; W.post[i] = t end
                 end
                 if st == "PIT_ENTRY" then W.entry_speed[i] = k.speed; W.entry_t = W.entry_t or {}; W.entry_t[i] = t end
                 W.enter[i] = t
@@ -128,13 +139,39 @@ local function watcher(s)
                 local step = math.sqrt((k.x - W.xz[i][1]) ^ 2 + (k.z - W.xz[i][2]) ^ 2)
                 if step > 1.2 * (k.speed or 0) / 60 + 0.5 then W.bad("V7 a racer in the lane was set down", string.format("driver %d %s stepped %.2f m in one tick at %.1f m/s", i, st, step, k.speed or 0)) end
             end
+            -- (P09) the closest another racer comes to a racer that has just merged, in the 6 s after it is back on the road (centre to centre)
+            if W.post[i] and t - W.post[i] <= 6 then
+                for j, o in ipairs(s.karts) do
+                    if j ~= i and not (s.race.drivers[j] and s.race.drivers[j].finished) then
+                        local dist = math.sqrt((o.x - k.x) ^ 2 + (o.z - k.z) ^ 2)
+                        if dist < W.post_min then W.post_min, W.post_where = dist, string.format("driver %d and %d at t=%.1f, %.1f s after the merge", i, j, t, t - W.post[i]) end
+                    end
+                end
+            elseif W.post[i] then W.post[i] = nil end
             W.xz = W.xz or {}
             W.xz[i] = {k.x, k.z}
             if st ~= "RACING" then
                 for _, o in ipairs(W.solids) do
                     local gap = solid_gap(o, k.x, k.z)
                     if gap < W.solid_min then W.solid_min, W.solid_where = gap, string.format("%s, driver %d %s t=%.1f", o.name, i, st, t) end
-                    if gap < 0.85 then W.solid = W.solid + 1; W.solid_by[o.name] = (W.solid_by[o.name] or 0) + 1 end
+                    if gap < 0.85 then
+                        W.solid = W.solid + 1; W.solid_by[o.name] = (W.solid_by[o.name] or 0) + 1
+                        local key = o.name .. " d" .. i
+                        W.solid_detail = W.solid_detail or {}
+                        local row = W.solid_detail[key]
+                        if not row then
+                            local bay = p and p.bay and p.bay > 0 and s.track.pitlane.bays[p.bay]
+                            local along, across = 0, 0
+                            if bay then
+                                local yaw = bay.yaw or 0
+                                along = (k.x - bay.x) * math.sin(yaw) + (k.z - bay.z) * math.cos(yaw)
+                                across = (k.x - bay.x) * math.cos(yaw) - (k.z - bay.z) * math.sin(yaw)
+                            end
+                            row = {n = 0, first = string.format("t=%.1f %s bay %s at %.1f m/s, %.1f m before the bay point, %.1f m beside its axis", t, st, tostring(p and p.bay), k.speed or 0, -along, across), min = gap}
+                            W.solid_detail[key] = row
+                        end
+                        row.n = row.n + 1; row.min = math.min(row.min, gap)
+                    end
                 end
                 -- (Sprint 6 P05) bodies in the lane: two racers in the lane closer than two collider radii (1.7 m) touch; the AI's own recovery (reverse) while it is in the lane
                 local ai_i = s.ai[i]
@@ -152,7 +189,18 @@ local function watcher(s)
                     if o.pit and o.pit.state ~= "RACING" and o.pit.state ~= "PIT_REQUESTED" and st ~= "PIT_REQUESTED" then
                         local dd = math.sqrt((k.x - o.x) ^ 2 + (k.z - o.z) ^ 2)
                         if dd < W.mind then W.mind = dd; W.mind_where = string.format("drivers %d (%s) and %d (%s) t=%.1f", i, st, j, o.pit.state, t) end
-                        if dd < 1.7 then W.overlap = W.overlap + 1 end
+                        if dd < 1.7 then
+                            W.overlap = W.overlap + 1
+                            -- (P09) which pairs: first contact of each pair, with both racers' state, bay, station and speed, and the ticks it lasted
+                            W.pairs = W.pairs or {}
+                            local key = i .. "/" .. j
+                            local row = W.pairs[key]
+                            if not row then
+                                row = {n = 0, min = 9, t = t, text = string.format("drivers %d (%s bay %d s=%.1f %.1f m/s) and %d (%s bay %d s=%.1f %.1f m/s)", i, st, p.bay or 0, p.s or -1, k.speed or 0, j, o.pit.state, o.pit.bay or 0, o.pit.s or -1, o.speed or 0)}
+                                W.pairs[key] = row
+                            end
+                            row.n = row.n + 1; row.min = math.min(row.min, dd)
+                        end
                     end
                 end
                 if p.bay > 0 and RANK[st] <= RANK.PIT_SERVICING then holder[p.bay] = holder[p.bay] or {}; table.insert(holder[p.bay], i) end
@@ -629,19 +677,20 @@ end
 -- at the speed racers have there (24 m/s, by its position alone: it does not look, it does not brake, it does not steer round anything: the worst a human racer can be), timed to reach the join `delta` seconds after the
 -- merging racer would (by its own acceleration, without a wait). Measured per case: the real time gap at the join, how close the two come (centres, two collider radii are 1.7 m), how long the merging racer waited.
 -- The racing kart is a test injection, it is never part of a race; it is handed back to its driver when the case is over.
-local function merge_test(track_id, seed, blind)
+local function merge_test(track_id, seed, blind, slow)
     if blind then P.merge_look = 0 end
     local entry, world = build(track_id)
     local track = entry.runtime
     local node = track.points[track.pitlane.exit_node]
     local deltas = {-3.0, -1.2, 0.0, 0.8, 1.6, 3.5}
+    if slow then deltas = {9, 12, 16, 22, 30, 40} end      -- (P09) "slow": the racing kart is a ghost at 7 m/s that is this many metres PAST the join when the merging racer reaches it
     local W
     local px, pz = track.points[track.pitlane.exit_node % #track.points + 1], track.points[(track.pitlane.exit_node - 2) % #track.points + 1]
     local jx, jz = px.x - pz.x, px.z - pz.z
     local jl = math.sqrt(jx * jx + jz * jz)
     jx, jz = jx / jl, jz / jl
     local rank, state, used, cases = {}, {}, {}, {}
-    local V0, DT = 24, 1 / 60
+    local V0, DT = slow and 7 or 24, 1 / 60
     local function place(s, k, g)
         -- the point of the racing line at distance g, interpolated between its nodes
         local pts, L = s.track.points, s.track.length
@@ -680,7 +729,7 @@ local function merge_test(track_id, seed, blind)
                         end
                         if hunter then
                             used[hunter] = true
-                            local c = {driver = i, hunter = hunter, delta = deltas[rank[i]], t0 = s.clock.time, closest = 99, g = (node.distance - V0 * (t_pit + deltas[rank[i]])) % L}
+                            local c = {driver = i, hunter = hunter, delta = deltas[rank[i]], t0 = s.clock.time, closest = 99, g = slow and (node.distance + deltas[rank[i]] - V0 * t_pit) % L or (node.distance - V0 * (t_pit + deltas[rank[i]])) % L}
                             S.case = c; cases[#cases + 1] = c
                         end
                     end
@@ -833,6 +882,20 @@ local function p07(track_id, seed, scen, pattern, askers, show_log)
         table.sort(by)
         out(string.format("PL-P08 %s %s %s N=%d: %d solids (pit wall pieces and prop boxes) checked every tick for every racer in the lane; ticks with a centre nearer than 0.85 m to one: %d {%s}; closest centre-to-solid gap %.2f m (%s)",
             track_id, scen, pattern, askers, #W.solids, W.solid, table.concat(by, " "), W.solid_min, W.solid_where))
+        if show_log and W.pairs then
+            local keys = {}
+            for key in pairs(W.pairs) do keys[#keys + 1] = key end
+            table.sort(keys, function(x, y) return W.pairs[x].t < W.pairs[y].t end)
+            for _, key in ipairs(keys) do local r = W.pairs[key]; out(string.format("PL-P09O first at t=%.1f, %d ticks, closest %.2f m: %s", r.t, r.n, r.min, r.text)) end
+        end
+        out(string.format("PL-P09 %s %s %s N=%d: closest centre-to-centre distance between a racer and any other racer in the 6 s after it was back on the road: %.2f m (%s)",
+            track_id, scen, pattern, askers, W.post_min, W.post_where))
+        if show_log then                                  -- the 7th argument "log" also lists every (solid, racer) pair that touched, with the first contact
+            local rows = {}
+            for key, row in pairs(W.solid_detail or {}) do rows[#rows + 1] = string.format("PL-P08D %s: %d ticks, closest gap %.2f m; first %s", key, row.n, row.min, row.first) end
+            table.sort(rows)
+            for _, line in ipairs(rows) do out(line) end
+        end
     end
     if W.rec_by then
         local parts = {}
@@ -847,7 +910,7 @@ end
 
 if args[1] == "layout" then layout()
 elseif args[1] == "p07" then p07(args[2], tonumber(args[3]) or 731, args[4] or "dry", args[5] or "together", tonumber(args[6]), args[7] == "log")
-elseif args[1] == "merge" then merge_test(args[2], tonumber(args[3]) or 731, args[4] == "blind")
+elseif args[1] == "merge" then merge_test(args[2], tonumber(args[3]) or 731, args[4] == "blind", args[4] == "slow")
 elseif args[1] == "stress" then stress(args[2], tonumber(args[3]) or 731, args[4])
 elseif args[1] == "entry" then entry_speed(args[2], tonumber(args[3]) or 731, tonumber(args[4]) or 33)
 elseif args[1] == "bays" then bays(args[2], tonumber(args[3]) or 731, tonumber(args[4]))

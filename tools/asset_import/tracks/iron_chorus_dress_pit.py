@@ -125,13 +125,43 @@ def apron_prop(P, lane, base, name, s, yaw):
     """An apron prop (tool cart, tyre rack, case stack) standing flush against the counter wall with its own box: solid-looking equipment on the apron is solid, and it does not lean
     into the stop zone (the old placement turned it by 35 degrees and left it half on the apron without a collider)."""
     cx, cz, w, d, h, back = footprint(name)
-    x, z, _ = lane.at(s, -(FRONT - .12 + back))                 # `back` is negative: the origin sits that far in front of the rear face
     box = dict(id='body', position=dict(x=round(cx, 3), y=round(h / 2, 3), z=round(cz, 3)), size=[round(w + .1, 3), round(h, 3), round(d + .1, 3)])
+    # (P09) A kart that docks drives the axis of its bay (the last 12 m, bay_path.dock_aim) and is a 0.85 m sphere. The case stacks (2.4 m deep) beside bays 2, 5, 7 and 10 stood with their front
+    # face 0.73 m from the axis of the next bay: a docking kart scraped them. A prop that comes nearer than AXIS_KEEP is moved back into the counter wall (its rear face sinks into the wall,
+    # which hides it; the box moves with it) until it is clear.
+    sink = 0.0
+    while True:
+        x, z, _ = lane.at(s, -(FRONT - .12 + back + sink))      # `back` is negative: the origin sits that far in front of the rear face
+        if axis_gap(lane, axis_bays, x, z, yaw, box) >= AXIS_KEEP or sink > .8:
+            break
+        sink += .02
     return put(P, base, name, x, z, yaw, boxes=[box])
+
+
+AXIS_KEEP = 1.0                                              # a prop's edge keeps this far from every bay's dock axis (ghost_colliders.LANE_KEEP)
+AXIS_BEFORE, AXIS_AFTER = 12.0, 2.0                          # the dock axis: 12 m before the stop point (bay_path.DOCK_END) to 2 m after it
+axis_bays = []                                               # the bay markers of the lane being dressed (set by `apron`)
+
+
+def axis_gap(lane, bays, x, z, yaw, box):
+    """Smallest distance between a prop's box (placed at x, z, yaw) and the dock axes of `bays`."""
+    c, sn = math.cos(yaw), math.sin(yaw)
+    bx, bz = x + c * box['position']['x'] + sn * box['position']['z'], z - sn * box['position']['x'] + c * box['position']['z']
+    w, d = box['size'][0], box['size'][2]
+    best = math.inf
+    for bay in bays:
+        a = -AXIS_BEFORE
+        while a <= AXIS_AFTER:
+            px, pz, _ = lane.at(bay['s'] + a, -PIT['stop'])
+            lx, lz = (px - bx) * c - (pz - bz) * sn, (px - bx) * sn + (pz - bz) * c
+            best = min(best, math.hypot(max(abs(lx) - w / 2, 0), max(abs(lz) - d / 2, 0)))
+            a += .5
+    return best
 
 
 def apron(P, lane, bays):
     """Service crew on the apron, tool carts, case stacks and screens between the bays, a kart on a stand in some bays, yard props behind the row."""
+    axis_bays[:] = list(bays)
     for k, bay in enumerate(bays):
         yaw = at_s(lane.pts, lane.h, lane.s, bay['s'])[2] + math.pi / 2
         for j, name in enumerate(CREW):

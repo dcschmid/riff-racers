@@ -104,6 +104,10 @@ end
 -- The session's lane table: the bays and the decision clock. On the session, never global.
 function M.session(track)
     if not track.pitlane then return end
+    -- (Sprint 6 P09) The service route of a bay is built on its first use and cached on the lane (`bay_path.route`). It walks every wall piece and the whole racing line, and cost 1.3-18 ms per bay
+    -- in the reference Lua (bays 1 and 2 of Machine Reign and Frostfire Run: 18 / 9 ms), so the first stop of a race landed as one slow tick. The route depends on the track data only, so it is
+    -- built here, while the race is made. A route that cannot be built (a synthetic lane in a test) is left to its first use, which then fails or not exactly as before.
+    for index=1,#(track.pitlane.bays or {}) do pcall(bay_path.route,track,index) end
     return {anchors=M.anchors(track),busy={},decide={}}
 end
 local function transit(session,p,state)

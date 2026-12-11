@@ -198,7 +198,7 @@ function M.controls(p,session,dt)
     local pt=k.pit
     if session.track and pt and pt.state=="PIT_APPROACH" and pt.bay>0 and pt.stop-pt.s<7 then
         local bay=pit_manager.anchors(session.track).bays[pt.bay]
-        tx,tz=bay_path.dock_aim(bay,k)
+        tx,tz=bay_path.dock_aim(bay,k,session.track.pitlane)
         target=math.min(target,pit_manager.dock_pace(99,math.sqrt((k.x-bay.x)^2+(k.z-bay.z)^2)))
     end
     local steer=util.clamp(util.angle(util.atan2(tx-k.x,tz-k.z)-k.yaw)*2,-1,1)
