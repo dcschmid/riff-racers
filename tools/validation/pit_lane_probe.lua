@@ -71,8 +71,34 @@ local function watcher(s)
         W.first = W.first or {}
         if not W.first[name] then W.first[name] = detail end
     end
+    -- (Sprint 6 P08) solid things beside the lane, from the same data the collision scene is built from: the authored boxes of landmarks (gantry pylons, nose pieces, barrier connectors) and the pit wall polylines
+    -- (0.9 m thick). A racer in the lane touches one when its centre is nearer than the kart's collision radius (0.85 m) to the box edge.
+    W.solids, W.solid, W.solid_min, W.solid_where, W.solid_by = nil, 0, math.huge, "", {}
+    local function solid_list(track)
+        local list = {}
+        for _, m in ipairs(track.landmarks or {}) do
+            local c, sn = math.cos(m.yaw or 0), math.sin(m.yaw or 0)
+            for _, b in ipairs(m.collision_boxes or {}) do
+                list[#list + 1] = {name = m.id .. "_" .. b.id, x = m.position.x + c * b.position.x + sn * b.position.z, z = m.position.z - sn * b.position.x + c * b.position.z, w = b.size[1], d = b.size[3], c = c, s = sn}
+            end
+        end
+        for _, run in ipairs((track.pitlane or {}).walls or {}) do
+            for n = 1, #run.points - 1 do list[#list + 1] = {name = (run.id or "pit_wall") .. "_" .. n, a = run.points[n], b = run.points[n + 1], thick = (track.pitlane.wall or 0.9)} end
+        end
+        return list
+    end
+    local function solid_gap(o, x, z)
+        if o.a then
+            local dx, dz = o.b[1] - o.a[1], o.b[2] - o.a[2]
+            local u = math.max(0, math.min(1, ((x - o.a[1]) * dx + (z - o.a[2]) * dz) / math.max(dx * dx + dz * dz, 1e-9)))
+            return math.sqrt((x - o.a[1] - dx * u) ^ 2 + (z - o.a[2] - dz * u) ^ 2) - o.thick / 2
+        end
+        local lx, lz = (x - o.x) * o.c - (z - o.z) * o.s, (x - o.x) * o.s + (z - o.z) * o.c
+        return math.sqrt(math.max(math.abs(lx) - o.w / 2, 0) ^ 2 + math.max(math.abs(lz) - o.d / 2, 0) ^ 2)
+    end
     function W.tick(s)
         local t, owner = s.clock.time, s.pit
+        W.solids = W.solids or solid_list(s.track)
         local holder = {}
         local still = {}
         for i, k in ipairs(s.karts) do
@@ -105,6 +131,11 @@ local function watcher(s)
             W.xz = W.xz or {}
             W.xz[i] = {k.x, k.z}
             if st ~= "RACING" then
+                for _, o in ipairs(W.solids) do
+                    local gap = solid_gap(o, k.x, k.z)
+                    if gap < W.solid_min then W.solid_min, W.solid_where = gap, string.format("%s, driver %d %s t=%.1f", o.name, i, st, t) end
+                    if gap < 0.85 then W.solid = W.solid + 1; W.solid_by[o.name] = (W.solid_by[o.name] or 0) + 1 end
+                end
                 -- (Sprint 6 P05) bodies in the lane: two racers in the lane closer than two collider radii (1.7 m) touch; the AI's own recovery (reverse) while it is in the lane
                 local ai_i = s.ai[i]
                 if ai_i and ai_i.recovering then
@@ -796,6 +827,13 @@ local function p07(track_id, seed, scen, pattern, askers, show_log)
         .. "bodies closer than 1.7 m %d ticks (closest centres %.2f m, %s), recovery ticks in the lane %d; log %d lines hash %08x; cpu %s s%s",
         track_id, scen, scenario_of(scen, track_id), pattern, askers, #fail == 0 and "PASS" or "FAIL", expected, served, merged, aborted, open, bays_used, first_bays, table.concat(per_bay, " "), table.concat(comp, " "), tostring(r.finished), f(r.elapsed),
         W.overlap, W.mind, W.mind_where, W.rec, #log, h, f(os.clock() - t0, 0), #fail == 0 and "" or ("; FAILED: " .. table.concat(fail, " | "))))
+    do
+        local by = {}
+        for name, n in pairs(W.solid_by) do by[#by + 1] = string.format("%s:%d", name, n) end
+        table.sort(by)
+        out(string.format("PL-P08 %s %s %s N=%d: %d solids (pit wall pieces and prop boxes) checked every tick for every racer in the lane; ticks with a centre nearer than 0.85 m to one: %d {%s}; closest centre-to-solid gap %.2f m (%s)",
+            track_id, scen, pattern, askers, #W.solids, W.solid, table.concat(by, " "), W.solid_min, W.solid_where))
+    end
     if W.rec_by then
         local parts = {}
         for key, n in pairs(W.rec_by) do parts[#parts + 1] = string.format("%s: %d", key, n) end

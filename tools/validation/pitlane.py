@@ -43,6 +43,10 @@ EXIT_HEADING = math.radians(10)      # the lane's last segment joins the racing 
 EXIT_REACH = 8.0                     # the lane ends this close to the racing line (the merge lands on the road, not beside it)
 EXIT_OPEN = 30.0                     # the last stretch of the lane has no wall towards the road for at least this long (room to join; the kart does not leave the lane through a wall)
 EXIT_SPEED = 0.7                     # the lane's last point is at least this share of the racing line's speed there (the speed transition at the merge is not a cliff)
+KART_RADIUS = 0.85                   # the kart's collision sphere (game/core/kart/kart.collisionobject)
+LANE_KEEP = 1.0                      # P08: no solid prop closer than this to the lane's centre line: a kart that drives the middle never touches decor (tools/asset_import/ghost_colliders.py trims to it)
+RESPAWN_CLEAR = KART_RADIUS + 0.3    # P08: a respawned kart stands at least this far from every solid (pit wall piece or prop box), centre to box edge
+RESPAWN_HEADING = math.radians(5)    # P08: and faces along the lane
 MAX_STOP_HEADING = 15.0              # degrees: a kart turned more than this is not parked, whatever the pocket allows
 
 
@@ -155,6 +159,62 @@ def check(track, need):
     exit_rules(track, need)
     slot_rules(track, need)
     pose_rules(track, need)
+    boundary_rules(track, need)
+
+
+def _box_gap(box, x, z):
+    """Metres from (x, z) to the edge of a collision box (x, y, z, width, height, depth, yaw, pitch) in the ground plane; 0 inside it."""
+    bx, _, bz, w, _, d, yaw = box[:7]
+    lx = (x - bx) * math.cos(yaw) - (z - bz) * math.sin(yaw)
+    lz = (x - bx) * math.sin(yaw) + (z - bz) * math.cos(yaw)
+    return math.hypot(max(abs(lx) - w / 2, 0), max(abs(lz) - d / 2, 0))
+
+
+def lane_samples(pit, step=0.5):
+    pts, out = pit['points'], []
+    for a, b in zip(pts, pts[1:]):
+        n = max(1, int(math.hypot(b['x'] - a['x'], b['z'] - a['z']) / step))
+        out += [(a['x'] + (b['x'] - a['x']) * i / n, a['z'] + (b['z'] - a['z']) * i / n) for i in range(n)]
+    return out + [(pts[-1]['x'], pts[-1]['z'])]
+
+
+def boundary_rules(track, need):
+    """Boundary and collision contract of the lane (Sprint 6 P08).
+
+    * The bay zone is closed towards the racing road: between the first and the last bay no station of the lane sees the road without a pit wall in between (no pit cut).
+    * Decor is not in the way: every collision box of a landmark (gantry pylons, nose pieces, barrier connectors) stays LANE_KEEP away from the lane's centre line.
+    * A respawn stands clear of every solid, faces along the lane and sits on its centre line."""
+    from track_geometry import landmark_geometry, pit_walls
+    pit = track['pitlane']
+    bays = pit.get('bays', [])
+    if bays:
+        open_ = unwalled(track, pit, bays[0]['s'], bays[-1]['s'], 1.0)
+        need(not open_, f'pit lane: the bay zone is open towards the racing road at lane station {open_[:3]} m (a kart could cut across)')
+    try:
+        named = [(g[0], g[1:]) for g in landmark_geometry(track)]
+    except (KeyError, TypeError, ValueError):
+        named = []                                            # a malformed landmark is reported by its own check; no box rule on broken data
+    named = [(n, b) for n, b in named if all(isinstance(v, (int, float)) and math.isfinite(v) for v in b)]
+    solids = [b for _, b in named]
+    centre = lane_samples(pit)
+    near = sorted((min(_box_gap(b, x, z) for x, z in centre), n) for n, b in named)
+    if near:
+        need(near[0][0] >= LANE_KEEP, f'pit lane: collision box {near[0][1]} is {near[0][0]:.2f} m from the lane centre line (at least {LANE_KEEP:.1f} m: a kart would scrape decor)')
+    boxes = solids + list(pit_walls(track))
+    for r in pit.get('respawns', []):
+        gap = min(_box_gap(b, r['x'], r['z']) for b in boxes)
+        need(gap >= RESPAWN_CLEAR, f'pit lane: respawn {r.get("id")} stands {gap:.2f} m from a solid (at least {RESPAWN_CLEAR:.2f} m)')
+        best = min(range(len(pit['points']) - 1), key=lambda i: _seg_gap(pit['points'], i, r['x'], r['z']))
+        a, b = pit['points'][best], pit['points'][best + 1]
+        turn = abs((math.atan2(b['x'] - a['x'], b['z'] - a['z']) - r['yaw'] + math.pi) % (2 * math.pi) - math.pi)
+        need(turn <= RESPAWN_HEADING, f'pit lane: respawn {r.get("id")} faces {math.degrees(turn):.0f} degrees off the lane')
+
+
+def _seg_gap(pts, i, x, z):
+    a, b = pts[i], pts[i + 1]
+    dx, dz = b['x'] - a['x'], b['z'] - a['z']
+    u = max(0, min(1, ((x - a['x']) * dx + (z - a['z']) * dz) / ((dx * dx + dz * dz) or 1)))
+    return math.hypot(x - a['x'] - dx * u, z - a['z'] - dz * u)
 
 
 def _segment_cross(p, q, a, b):
