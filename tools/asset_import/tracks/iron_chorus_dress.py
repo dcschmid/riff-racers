@@ -621,6 +621,13 @@ def light_pools(P, ctx):
         if h['id'].startswith('stage_jet'):                                    # the pyro lights the sweep: a warm accent over each nozzle plate
             pools.append(pool(h['node'], 0, h['side']*(P.edge(h['node']) - .25 - h['reach']/2), 5.5, [1, .50, .18], 12, 2.4, 2.2, .45, .35))
     pools.append(pool(ctx.node_after(m['cut_entry'], 40), 0, 0, 5.0, [1, .62, .22], 14, 2.2, 2.0, .3, .2))
+    # Sprint 6 I01-T02: concert lighting in three places (data only, no geometry). Gold and amber, kept near the road edge or low
+    # intensity so lane markings stay below the white-out threshold; no pulse stronger than the existing pools (.15 to .3).
+    for side in (-1, 1):                                  # entrance: the two light axes of a double-guitar rig cross the start straight toward the stage
+        pools.append(pool(1, 46, side*(P.edge(1) + 4.5), 6.5, [1, .80, .38], 16, 1.3, 2.5, .3, .15))
+    pools.append(pool(m['neck_start'] + 8, 0, 0, 4.5, [1, .78, .30], 15, 1.4, 2.4, .25, .1))     # setpiece: gold light on the fretboard neck
+    pools.append(pool(m['headstock'] + 3, 0, 0, 4.5, [1, .55, .18], 14, 1.5, 2.4, .3, .15))      # setpiece: amber over the crest, the brake point of the descent
+    pools.append(pool(m['finale_end'] - 8, 0, 0, 5.0, [1, .74, .40], 18, 1.8, 2.6, .3, .15))      # finish: warm gold on the closing sweep into the line
     return pools + pit_light_pools(P, ctx)
 
 

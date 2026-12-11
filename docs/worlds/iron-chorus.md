@@ -40,6 +40,16 @@ Plan view, node numbers, gates, routes, hazards, ramps and the lap length (1948.
 - Measured, not changed: the loading spiral (R 27 m, constant, entered in two nodes) and the authored speed caps. The engine lap probe drives the spiral without a hit or a recovery; a human drive is still `NOT_RUN`.
 - `tools/validation/nav_ids.json`: only the `main` digest of `iron_chorus` was re-pinned (heights and widths are part of the digest); node counts, gate, route, ramp and pit ids are the old ones.
 
+## Concert light pass (Sprint 6 I01-T02, 2026-12-11)
+
+Five warm light pools were added to `light_pools()` in `tools/asset_import/tracks/iron_chorus_dress.py` (generated into `track.json` / `track.lua`; shader-only pools of the existing rig, no geometry, no new code, no beat logic):
+
+- **Entrance:** two gold pools either side of the start straight, 46 m past the line, outside the barrier (the two axes of a double-guitar rig pointing at the stage).
+- **Setpiece (Guitar Bridge):** gold pool on the fretboard neck (`neck_start` + 8) and an amber pool over the crest (`headstock` + 3), where the descent brake point is.
+- **Finish:** one warm gold pool on the closing sweep (`finale_end` - 8).
+
+Intensity 1.3-1.8, radius 14-18 m, music entry energy .1-.3 / pulse .1-.15 (the existing data switch, lower than the older pools). They are static glows, no strobe, and they sit away from the blue jump-landing pool, the hazard lamps and the pit signage, which are untouched. The effect is subtle by day and shows most on the road and the fretboard; there is no night mode in this build (heavy rain is the darkest weather). Evidence: `REPORTS/I01_T02_evidence/`.
+
 ## Competitive AI calibration update (2026-10-09)
 
 The historical V4/V5 measurements below predate the shared boost correction.
