@@ -65,7 +65,9 @@ shows the layer of a stand within 24 m (`NEIGHBOUR`). Stand triangles 244,618 ->
 Eight standing fan groups (`crowd-iron-group`, six fans, moving crowd blocks) stand on the inside of bends 5.5 m behind the barrier line, at ground level only, at
 least 30 m apart (`FAN_ZONES`, `FAN_SPACING`, `fan_groups()`, placed after every other prop so nothing else moves): two in the stage sweep, two in Amp Canyon,
 three around the backstage and Speaker Jump loop, one in the finale U-turn. They bob with the beat and join the group reactions; with the 11 stage pit blocks the
-track has 19 of the 20 allowed crowd blocks in 7 reaction areas. The stage pit blocks (`crowd-block-a/-b`) keep their old clothing colours. Counters and pictures:
+track has 19 of the 20 allowed crowd blocks in 7 reaction areas. The groups alternate between `crowd-iron-group` and its mirrored variant
+`crowd-iron-group-b` (`FAN_GROUPS`). The stage pit blocks (`crowd-block-a/-b`) wear the Iron Chorus clothing family since the same follow-up (teal, blue, violet and pink
+tops recoloured, geometry unchanged). Counters and pictures:
 `REPORTS/I01_T04_evidence/` of the Sprint 6 package.
 
 ## Competitive AI calibration update (2026-10-09)

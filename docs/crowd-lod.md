@@ -94,12 +94,12 @@ runtime. Values are `COLOR_0` as stored in the mesh.
 | Thunderforge | orange .95/.36/.03, steel blue .10/.22/.50, light steel .25/.45/.75, black .06/.06/.08, cold white .90/.93/1.0 |
 | Frostfire Run | cyan .25/.75/.90, ice .45/.82/.92, pale ice .65/.88/.95, fire orange .95/.30/.03, navy .03/.07/.22, black .09/.09/.10, snow .90/.93/.95 |
 
-**Applied on Iron Chorus stands only** (since I01-T04: `grandstand-iron-crowd` and its variants `-b`, `-c` on all 18 stands). The moving crowd blocks of all five tracks, Iron Chorus's
-`crowd-block-a/-b` included (teal and violet tops), keep their old colours.
+**Applied on Iron Chorus stands only** (since I01-T04: `grandstand-iron-crowd` and its variants `-b`, `-c` on all 18 stands). Iron Chorus's stage pit blocks `crowd-block-a/-b`
+were recoloured into the family too (I01-T04 follow-up: teal, blue, violet and pink tops). The moving crowd blocks of the other four tracks keep their old colours.
 
 ## Prepared far layer and standing group (Sprint 6, A05)
 
-Both are Iron Chorus modules in `assets/processed/metal/`. Since I01-T04 `crowd-iron-group` is in the catalog and placed eight times on the inside of bends (`fan_groups` in
+Both are Iron Chorus modules in `assets/processed/metal/`. Since I01-T04 `crowd-iron-group` and its mirrored variant `crowd-iron-group-b` (tops and hair swapped between the fans) are in the catalog and placed eight times, alternating, on the inside of bends (`fan_groups` in
 `iron_chorus_dress.py`, at least 30 m apart); the far layer is still **not placed** (every Iron Chorus stand is passed at about 6.5 m from the barrier).
 
 | Module | Triangles | Vertices | Use |

@@ -1068,6 +1068,12 @@
     "factory": "env_crowd_iron_group",
     "track": "iron_chorus"
   },
+  "crowd-iron-group-b": {
+    "category": "environment",
+    "model": "assets/processed/metal/crowd-iron-group-b.glb",
+    "factory": "env_crowd_iron_group_b",
+    "track": "iron_chorus"
+  },
   "ferris-wheel": {
     "category": "environment",
     "model": "assets/processed/metal/ferris-wheel.glb",

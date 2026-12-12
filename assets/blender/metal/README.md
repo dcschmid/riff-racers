@@ -26,6 +26,11 @@ Built in the live Blender session from the A05 near layer (same 103 people, no e
 | --- | --- | ---: | --- |
 | `grandstand-iron-crowd-b` | 16.7 x 11.0 x 13.9 | 10,506 | mirrored left to right (winding flipped, all 6,180 faces checked outward), tops recoloured inside the Iron Chorus family (seed 11) |
 | `grandstand-iron-crowd-c` | 16.7 x 11.0 x 13.9 | 10,506 | same layout, tops recoloured (seed 29) |
+| `crowd-iron-group-b` | 4.2 x 2.4 x 1.7 | 684 | the A05 standing group mirrored left to right (396/396 faces outward), tops and hair swapped between the six fans; alternates with `crowd-iron-group` |
+
+The stage pit blocks `crowd-block-a` and `crowd-block-b` (Iron Chorus V2 kit) had their off-palette tops (teal, blue, violet, pink: 46 and 48 parts) recoloured inside the
+Iron Chorus family in their own masters (owner approval 2026-12-12, seeds 41 and 43); positions, normals and indices of the GLBs are bit-identical to before.
+These two masters are datablock files without a window layout: open them in one MCP call and export in the next, or the exporter finds no context.
 
 Export: glTF 5.3.43, selection only, `export_vertex_color='ACTIVE'`, `export_all_vertex_colors=False`, `export_attributes=False`, Y up, after setting the
 `Color` attribute active (the A05 master has no active colour attribute; without it the exporter drops COLOR_0). The same settings re-export the A05

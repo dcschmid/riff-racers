@@ -35,7 +35,8 @@ SIZE.update({'iron-pa-truss': (4.0, 2.0), 'iron-pa-stack': (3.1, 1.3)})
 # module keeps the footprint of the old grandstand-lite/-tall stands, so the clearance rules place it exactly where they stood.
 # Three spectator layers with the same 103 people (A: as built, B: mirrored, C: other clothing) alternate along a row, so two
 # neighbouring stands never show the same crowd.
-SIZE.update({'grandstand-iron': (16.6, 14.5), 'crowd-iron-group': (4.2, 1.7)})
+SIZE.update({'grandstand-iron': (16.6, 14.5), 'crowd-iron-group': (4.2, 1.7), 'crowd-iron-group-b': (4.2, 1.7)})
+FAN_GROUPS = ('crowd-iron-group', 'crowd-iron-group-b')      # A as built, B mirrored with tops and hair swapped between the six fans: they alternate
 STAND = ('grandstand-iron', 16.6, 14.5)
 STAND_CROWDS = ('grandstand-iron-crowd', 'grandstand-iron-crowd-b', 'grandstand-iron-crowd-c')
 NEIGHBOUR = 24.0            # stands closer than this (centre to centre; a row repeats every 17-19 m) never share a spectator layer
@@ -378,7 +379,7 @@ def fill_stands(P):
 
 
 def fan_groups(P, ctx):
-    """I01-T04: small standing fan groups (crowd-iron-group, six fans) on the safe infield, the inside of bends, behind the barrier
+    """I01-T04: small standing fan groups (crowd-iron-group A/B alternating, six fans each) on the safe infield, the inside of bends, behind the barrier
     line, at ground level only. They are moving crowd blocks (life entries `crowd-*`): they bob with the beat, answer race events
     with the stands near them and are culled by distance like every block. Placed with the clearance rules of every other prop."""
     spots = []                                          # groups already placed: two identical groups side by side would read as clones
@@ -394,7 +395,7 @@ def fan_groups(P, ctx):
             x, z, _ = at(P.nodes, node, 0, side*(P.edge(node) + FAN_GAP + .85))
             if any(math.hypot(x - a, z - b) < FAN_SPACING for a, b in spots):
                 continue
-            if moving(P, 'fan_group', 'crowd-iron-group', node, side*(P.edge(node) + FAN_GAP + .85),
+            if moving(P, 'fan_group', FAN_GROUPS[len(spots) % len(FAN_GROUPS)], node, side*(P.edge(node) + FAN_GAP + .85),
                       dict(type='oscillate', axis='y', speed=.9, bpm_sync=True, amplitude=.09, music_gain=1.6, phase=round((node*.37) % 1, 2))):
                 spots.append((x, z))
                 placed += 1

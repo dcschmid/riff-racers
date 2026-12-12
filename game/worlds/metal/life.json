@@ -2071,7 +2071,7 @@
  },
  {
   "id": "fan_group_2",
-  "asset": "crowd-iron-group",
+  "asset": "crowd-iron-group-b",
   "position": [
    -39.212,
    0.0,
@@ -2109,7 +2109,7 @@
  },
  {
   "id": "fan_group_4",
-  "asset": "crowd-iron-group",
+  "asset": "crowd-iron-group-b",
   "position": [
    -148.222,
    0.0,
@@ -2147,7 +2147,7 @@
  },
  {
   "id": "fan_group_6",
-  "asset": "crowd-iron-group",
+  "asset": "crowd-iron-group-b",
   "position": [
    179.532,
    0.0,
@@ -2185,7 +2185,7 @@
  },
  {
   "id": "fan_group_8",
-  "asset": "crowd-iron-group",
+  "asset": "crowd-iron-group-b",
   "position": [
    40.546,
    0.0,
