@@ -4,7 +4,7 @@ The lap follows the track map of the Iron Chorus concept card (docs/worlds/iron-
 straight and every section circles it. ARENA (start straight, left sweep under the LED wall) -> AMP CANYON (west bank: amp hairpin, a long run north,
 the big S with the Amp Cut) -> GUITAR BRIDGE (north-west: loading spiral over the canyon exit, then body, neck and headstock run east along the top, a
 curving descent on piers around the north-east corner) -> STEELWORKS (a long diagonal south-west across the infield: presses, slag belt, forge twist) ->
-BACKSTAGE (left turn at the centre, loop around the crew compound with the Backstage Cut) -> SPEAKER JUMP (an outer sweep and the long diagonal
+BACKSTAGE (left turn at the centre, loop around the crew compound with the Backstage Bridge) -> SPEAKER JUMP (an outer sweep and the long diagonal
 back to the south-west, twin ramps on a plateau) -> MAIN STAGE FINALE (the U-turn at the bottom onto the start straight in front of the stands).
 """
 import math
@@ -19,7 +19,7 @@ SECTIONS = {
     'canyon': ('AMP CANYON', 'A hairpin, a fast run and a big S between towering amplifier walls'),
     'guitar': ('GUITAR BRIDGE', 'Climb over the giant guitar and race along its neck'),
     'forge': ('STEELWORKS', 'Forge presses, conveyor lanes and a technical twist'),
-    'backstage': ('BACKSTAGE', 'A loop around the crew compound and a crate-slalom shortcut through it'),
+    'backstage': ('BACKSTAGE', 'A loop around the crew compound and an open service bridge across it'),
     'jump': ('SPEAKER JUMP', 'Twin ramps between giant speaker towers'),
     'finale': ('MAIN STAGE FINALE', 'The closing sweep back onto the Main Stage straight'),
     'pit': ('START GRID', 'Grid in front of the Main Stage'),
@@ -40,6 +40,38 @@ BOUNDS = [(0, 300), (0, 300), (-90, 90)]
 # (u along the chord, v lateral right+, y, AI speed) of the Foundry Lane (Amp Cut) corridor, Sprint 6 I01-T05 follow-up: behind the 29 m mouth leg
 # (unchanged, so the entry gate stays put) an S of 5-8 m legs swings 4.5 m east, 3 m west and back onto the chord 25 m before the merge.
 FOUNDRY_LANE = [(0, 0, 0, 21), (0.25, 0, 0, 21), (0.318, 1.5, 0, 21), (0.386, 4.0, 0, 20), (0.455, 4.5, 0, 20), (0.524, 2.0, 0, 20), (0.584, -1.5, 0, 20), (0.635, -2.9, 0, 20), (0.687, -2.9, 0, 20), (0.73, -1.7, 0, 20), (0.781, -0.3, 0, 20.5), (0.876, 0, 0, 21), (1, 0, 0, 21)]
+# Sprint 6 I01-T06, BACKSTAGE BRIDGE (route id backstage_cut, the chord is 100.2 m): (s m, v m right+, y m, AI speed[, flags]). Walled mouth, a solid
+# 14 % ramp (s 26-36), the OPEN deck over the crew yard (s 36-66, a 2.3 m crest, a gentle 0.7 m bend), a solid ramp down (66-76) and a walled run
+# into the merge. Off the open deck the kart falls into a closed pit: the route fails (routes.lua "deck") and the kart is recovered.
+BACKSTAGE_BRIDGE_M = [(0, 0, 0, 21), (16, 0, 0, 21), (26, 0, 0, 20.5), (31, 0, .4, 20), (36, 0, 1.1, 19.5, dict(open=True)),
+                      (41, .3, 1.75, 19.5, dict(open=True)), (46, .6, 2.15, 19.5, dict(open=True)), (51, .7, 2.3, 19.5, dict(open=True)),
+                      (56, .6, 2.15, 19.5, dict(open=True)), (61, .3, 1.75, 19.5, dict(open=True)), (66, 0, 1.1, 19.5), (71, 0, .4, 19.5),
+                      (76, 0, 0, 19), (84, 0, 0, 19), (92, 0, 0, 20), (100.2, 0, 0, 21)]
+
+
+def chord_rows(rows_m, length):
+    """Profile rows in metres along a chord -> ctx.route rows (u = s / length); the last row is pinned to u = 1."""
+    out = [(round(s / length, 4),) + tuple(row) for s, *row in rows_m]
+    out[-1] = (1,) + out[-1][1:]
+    return out
+
+
+def confirm_gate(ctx, route):
+    """The first route gate (1-based, gate i stands on point i) wholly beyond the main road: the rule routes.lua applies to corridors, written into the
+    data for a bridge (a kart that only passes the mouth on the road never starts the route)."""
+    for i in range(2, len(route['points']) + 1):
+        q = route['points'][i - 1]
+        best, width = math.inf, None
+        for k, a in enumerate(ctx.nodes):
+            b = ctx.nodes[(k + 1) % len(ctx.nodes)]
+            dx, dz = b['x'] - a['x'], b['z'] - a['z']
+            u = max(0, min(1, ((q['x'] - a['x']) * dx + (q['z'] - a['z']) * dz) / (dx * dx + dz * dz)))
+            d = math.hypot(q['x'] - a['x'] - dx * u, q['z'] - a['z'] - dz * u)
+            if d < best:
+                best, width = d, a.get('width', ctx.meta['width'])
+        if best > (width + route['width']) / 2:
+            return i
+    return None
 DESCENT_EASE = 24.0                             # m of grade ramp at the top and at the foot of the descent (the grade used to jump 0 -> -8.3 % in one node)
 
 
@@ -137,7 +169,7 @@ def build(free):
     p.straight(52, 14, 25)
     p.mark('forge_end')
     # BACKSTAGE: a left turn at the centre of the map, then the wide road loops out around the crew compound (south of the road);
-    # the Backstage Cut corridor goes straight through.
+    # the Backstage Bridge (Sprint 6 I01-T06) crosses it.
     p.arc(-LAYOUT['left'], LAYOUT['left_r'], 15, 21, section='backstage', drift=True)
     p.straight(14, 15, 21)
     p.mark('cut_entry')
@@ -226,12 +258,17 @@ def features(ctx):
                     quality='perfect', boost_strength=9, boost_duration=1.0),
                dict(id='speaker_normal_landing', ramp='speaker_normal', node=ramp, offset=-5.0, width=10.0, start=26.0, finish=50.0,
                     quality='clean', boost_strength=0, boost_duration=0)]
-    backstage = ctx.route('backstage_cut', 'BACKSTAGE CUT', 'cut_entry', 'cut_exit',
-                          [(0, 0, 0, 21), (.16, 0, 0, 21), (.26, 0, 0, 20), (.32, .6, 0, 19), (.39, 0, 0, 19.5), (.46, -.6, 0, 19), (.53, 0, 0, 19.5),
-                           (.60, .6, 0, 19), (.67, 0, 0, 19.5), (.74, -.6, 0, 19.5), (.82, 0, 0, 20.5), (.92, 0, 0, 21), (1, 0, 0, 22)],
-                          6.0, kind='corridor', timeout=9, exit_strength=6, exit_duration=.6, reward='backstage', label='BACKSTAGE CUT',
-                          ai_trait='shortcut_usage', entry_width=7.0, entry_u=.94,
+    a, b = ctx.nodes[m['cut_entry'] - 1], ctx.nodes[m['cut_exit'] - 1]
+    backstage = ctx.route('backstage_cut', 'BACKSTAGE BRIDGE', 'cut_entry', 'cut_exit', chord_rows(BACKSTAGE_BRIDGE_M, math.hypot(b['x'] - a['x'], b['z'] - a['z'])),
+                          5.6, kind='bridge', timeout=9, exit_strength=6, exit_duration=.6, reward='backstage', label='BACKSTAGE BRIDGE',
+                          ai_trait='shortcut_usage', entry_width=7.0, entry_u=.94, ai_line_mistakes=2.0,
+                          # no gap, no launch: the deck is a road with open edges, its risk lies in the line (ai_line_mistakes), not in a jump
+                          ai_hint=dict(risk=.5),
+                          deck_pit=dict(offset=2.6, height=1.6),
                           wall_penalty=dict(min_severity=6.5, speed_factor=.5, cooldown=1.0))
+    # the barrier openings of the old corridor (6.0 m with a 0.6 m slalom): margin 3.0 keeps nodes 270-273 / 294-296, so the main barrier and its module pattern stay as they were
+    backstage['openings'] = ctx.corridor_walls(backstage, 3.0)
+    backstage['confirm_gate'] = confirm_gate(ctx, backstage)
     # Sprint 6 I01-T05, FOUNDRY LANE (route id amp_cut): the corridor no longer continues the straight but runs the S of FOUNDRY_LANE (the walls
     # follow the points). A hit from 4 m/s fails the route and takes 45 % of the speed; ai_line_mistakes lets the AI's own line slips reach the
     # corridor (x3, game/core/ai/special.lua), so it fails now and then too (census: 2 of 418 entries, 0 before).

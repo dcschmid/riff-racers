@@ -27,7 +27,7 @@ Full report: [../iron-chorus-gameplay-pass.md](../iron-chorus-gameplay-pass.md).
   the guitar monolith's flame towers stand clear of every road. Static audit 0 / 0 / 0, `collision-probe` 373 of 373.
 - **Traps.** Next to the five forge presses: **stage pyro** (`stage_jet_1`, `stage_jet_2`: `burst`, cue `flame`, ten beats, on the inside of the arena sweep) and **two lifting road barriers** (`canyon_lift_1`, `canyon_lift_2`: `press`, eight beats, the Amp Canyon straight before the S). Hardware: `iron-flame-grate`, `iron-pyro-rack`, `iron-lift-barrier`, `iron-lift-pump`
   (`tools/asset_import/tracks/iron_chorus_hazards.py`).
-- **Shortcuts and ramps.** `palette.masonry = 'steel'`: the mouths of the Amp Cut and the Backstage Cut are a painted lane that splits off the road (no dark patch), the barrier ends in striped terminals, the Speaker Jump ramps stand on steel bodies with solid cheeks and a repaved, painted approach.
+- **Shortcuts and ramps.** `palette.masonry = 'steel'`: the mouths of the Foundry Lane and the Backstage Bridge are a painted lane that splits off the road (no dark patch), the barrier ends in striped terminals, the Speaker Jump ramps stand on steel bodies with solid cheeks and a repaved, painted approach.
 - **Life.** The gantry crane and the ladle gantry roll on their rails, four pit mechanics turn, the forge gear turns (a negative animation speed used to stand still).
 
 ## Flow pass: grade and width transitions (Sprint 6 I01-T01, 2026-12-11)
@@ -112,7 +112,7 @@ FINAL SPRINT. Section names appear briefly in the HUD when the player enters the
 | 2 | AMP CANYON | 54-124 | 363 m | 0 m | West bank: the amp hairpin (R32, 174 degrees) out of the sweep, a 70 m run north, a big rhythmic S (R31, drift) between walls of giant amplifiers, **Amp Cut** corridor through the S, alternating pulse lanes; the canyon exit runs north **under** the guitar deck |
 | 3 | GUITAR BRIDGE | 125-223 | 524 m | 13 m | NW corner: 32 m run-up, then the **loading spiral** (R27, 280 degrees, +9 m) winds around the guitar body and crosses **over** the canyon exit; flat body (40 m), 100 m neck that rises 2.5 m (strings and frets on the road), flat headstock with fire pads, then a descent on piers (two bends and the north-east corner) |
 | 4 | STEELWORKS | 224-259 | 194 m | 0 m | The long diagonal south-west across the infield: two press rows, the slag belt, the forge twist, a gauntlet of three presses; industrial walls, furnaces, crane, lava |
-| 5 | BACKSTAGE | 260-304 | 225 m | 0 m | A left turn at the centre of the map (R26), then a loop around the crew compound (containers, flight cases, banners); **Backstage Cut** corridor with a crate slalom through the backstage hall |
+| 5 | BACKSTAGE | 260-304 | 225 m | 0 m | A left turn at the centre of the map (R26), then a loop around the crew compound (containers, flight cases, banners); **Backstage Bridge**: walled ramps up to an open steel deck through the backstage hall, over a closed pit (Sprint 6 I01-T06) |
 | 6 | SPEAKER JUMP | 305-345 | 232 m | 4 m | The outer sweep (R30), the long diagonal back south-west, a climb to a plateau, jump arch, two ramps between speaker monoliths with fire jets, long landing deck between stands; the pit lane leaves the road here |
 | 7 | MAIN STAGE FINALE | 346-362 | 83 m | 0 m | The U-turn at the bottom of the map (R35) and the closing sweep (R50) back onto the start straight, stands on both sides |
 | 0 | START GRID | 363-368 | 36 m | 0 m | Grid in front of the stands, the Main Stage ahead |
@@ -202,21 +202,52 @@ clean landing without bonus. The landing deck lies on the +4 m plateau and the f
 jump arch, fire jets and the stands. Nothing is fatal; a missed strip only loses the bonus.
 
 ### Shortcuts
-Both are ground-level walled corridors between the same two mandatory gates, never spanning a checkpoint (the validator
-rejects that). Signboards stand before the forks, the corridors are narrower and harder than the main line, and a hard wall
-hit costs speed (`wall_penalty`), so a sloppy run is slower than the main road.
+The Foundry Lane is a ground-level walled corridor, the Backstage Bridge a bridge with walled ramps and an open deck (Sprint 6
+I01-T06). Both lie between mandatory gates and never span a checkpoint (the validator rejects that). Signboards stand before the
+forks, the routes are narrower and harder than the main line, and a hard wall hit costs speed (`wall_penalty`), so a sloppy run
+is slower than the main road.
 
-| Route | Nodes | Width | Main line | Corridor | Exit boost | Reward |
+| Route | Nodes | Width | Main line | Route | Exit boost | Reward |
 | --- | --- | ---: | ---: | ---: | --- | ---: |
 | `amp_cut` FOUNDRY LANE (the old Amp Cut; S between walls, Sprint 6 I01-T05) | 88 -> 120 | 6.4 m | 151 m | 119 m | 5 m/s, 0.5 s | 8 Groove per lap |
-| `backstage_cut` BACKSTAGE CUT (the real shortcut) | 239 -> 274 | 6.0 m | 163 m | 105 m | 6 m/s, 0.6 s | 16 Groove per lap |
+| `backstage_cut` BACKSTAGE BRIDGE (the old Backstage Cut; open deck over a pit, Sprint 6 I01-T06) | 268 -> 300 | 5.6 m | 157 m | 100 m | 6 m/s, 0.6 s | 16 Groove per lap |
 
-**The Backstage Cut has real obstacles**: four stage crates (`stage-crate`, 3.4 x 2.4 m, 2.0 m across, with collision boxes)
-hug alternating walls of the 6 m corridor and force a slalom. Each leaves a free lane of 4 m; the route line weaves +-0.6 m
-around them, so a clean bot drives it without touching a crate while a sloppy line hits one, fails the route and loses time
-(`tests/test_validation.py` pins the geometry, `tests/lap_budget.lua` and the engine lap probe the behaviour). The Backstage Cut
-is the harder, bigger shortcut (narrower than the road, bigger exit boost); AI uses the `drift_skill` (Foundry Lane) and
-`shortcut_usage` (Backstage Cut) traits.
+**BACKSTAGE BRIDGE: the Backstage Cut became an open service bridge (Sprint 6 I01-T06)**: before, the route was a walled
+ground corridor with four stage crates as a slalom. The package asked for a second shortcut with its own risk, an elevated
+service bridge with care at the re-entry, unlike the walled S of the Foundry Lane. The route keeps its id `backstage_cut`, its
+gates, entry gate 15 and the barrier openings (nodes 270-273 / 294-296). It is now:
+
+- **Line.** `BACKSTAGE_BRIDGE_M` in `iron_chorus.py` (metres along the 100.2 m chord): the walled mouth at road level (0-26 m),
+  a solid ramp up at no more than 14 % (26-36 m), the OPEN deck over the crew yard (36-66 m: at least 1.1 m high, crest 2.3 m at
+  51 m, a gentle 0.7 m bend), a solid ramp down (66-76 m) and 24 m of walled road into the merge. 5.6 m wide (was 6.0). The
+  deck runs through the backstage hall (ceiling 8.8 m; the chase camera stays about 1.6 m below it). Kind `bridge`.
+- **Pit, not infield.** `deck_pit=dict(offset=2.6, height=1.6)` (generator `route_walls` / `route_geometry`, opt-in): every leg
+  that is not `open` is walled like a corridor, the raised ones are solid blocks down to the ground; under the open legs the
+  walls stand on the ground 2.6 m beyond the deck edge, and a cross piece at each end of the span joins them to the ramp walls.
+  A kart that drops off the deck lands in this closed pit: the route fails (`routes.lua` reason `deck`) and the kart is
+  recovered; it can never drive across the infield toward the pit lane. `tests/lap_harness.lua` models the ramp walls and
+  the pit too, so the analytic census and the validation see the same rule as Bullet.
+- **Risk.** No gap, no launch: `ai_hint.risk=.5` keeps the route in the "safe shortcut" class the AI takes when it is competent
+  (`tests/ai_calibration.lua`). The risk lies in the line: the route opts in to `ai_line_mistakes=2.0` (the Foundry Lane
+  mechanism, now also for a bridge in `special.lua`), so a missed apex or an overdrive can carry an AI kart off the deck.
+  The AI decides by the `shortcut_usage` trait (the Foundry Lane by `drift_skill`). `wall_penalty` (from 6.5 m/s) stays for the ramp walls. `confirm_gate=3`: a kart that only passes the mouth on the road
+  never starts the route.
+- **Look.** The crates left the lane (no route of the five tracks carries a solid obstacle now; the detour logic stays tested on
+  a copy in `tests/race_polish.lua`). The hall stands on the ground, the crew yard (wagons, flight-case stacks, two truss
+  lights) lines its walls outside the pit. On the open legs the deck edge is a flat yellow and black hazard band, a striped
+  orange girder hangs under each edge, steel piers carry it, and the pit floor is a dark plate with yellow lines
+  (`circuit_masonry.open_deck`, only for `deck_pit`). Route name and HUD label `BACKSTAGE BRIDGE`, results entry
+  "Backstage Bridge".
+
+Measured (analytic census, 12 karts, the seven races of I01-T05, 438 entries): the AI drops off the deck 2 times (opening act 1,
+rain front seed 741 1), before 0. A clean run gains 1.9-2.2 s (3.2 s on worn tyres), as the old corridor did (2.0 s); a fall
+costs 1.7-3.0 s against the main road. Merge contacts route vs. road (5 races): 8 before, 8 after. The lap-budget bot saves
+2.70 s (was 2.68 s). Before, 5 of 413 entries failed too (crate hits in rain), but such a run was still faster than the road;
+now a failure costs time. Engine (Bullet): four 12-kart races (headliner and legendary set, a dry and a heavy-rain race) completed
+145 of 145 shortcut runs, no route failure; the expert lap probe takes the bridge 3 of 3 (69.81 s with the old corridor at 2/1, now
+68.73 s); the gamepad pilot completes it at 18, 22 and 25 m/s and with a noisy hand, gaining 3.0 s at 22 m/s, and in heavy rain a
+9 m sideways jink before the mouth ends in a wall hit and a recovery. The scripted AI pilot gains 2.2-2.4 s. A precise driver risks
+little; the deck punishes a sloppy line.
 
 **FOUNDRY LANE: the Amp Cut became an S (Sprint 6 I01-T05 and its follow-up)**: before, the corridor simply continued the
 straight at node 88, so every line got in and out without steering (gamepad pilot: a 9 m sideways jink 14 m before the mouth
@@ -243,7 +274,7 @@ never failed. Engine (Bullet), two 12-kart races: 0 of 88 shortcut runs failed; 
 The AI pays mostly in time: a clean run gains 0.6-1.0 s on the main line (1.7 s on worn tyres), was 1.6-2.6 s, and a failed run is no
 faster than the road. Players carry the bigger risk: the gamepad pilot gains 1.9 s at 22 m/s and 2.1 s at 18 m/s, but fails at 25 m/s
 flat out, with a noisy hand, and in heavy rain already at 22 m/s. The lap-budget bot saves 1.82 s (`tests/lap_budget.lua`, band
-0.7-2.4 s), the Backstage Cut 2.68 s.
+0.7-2.4 s), the Backstage Cut 2.68 s (the Backstage Bridge 2.70 s, I01-T06).
 `tests/test_validation.py` pins the S, the towers behind the walls and the board; `tests/race_polish.lua` pins the opt-in.
 A respawn on an active shortcut now picks its point by the road distance the running order counts for that kart, not by the road node
 nearest to where it stands (`race/manager.lua` `recovery_spawn`): inside the road loop the nearest node can lie up to 38 m further along
@@ -276,7 +307,7 @@ repeating a trigger cannot farm Groove.
 | Releasing drift boosts 1 / 2 / 3 | 4 / 7 / 10 | same budget |
 | Landing a ramp jump (>= 0.45 s air) | 8 | once per ramp per lap |
 | Perfect landing in the strip | 14 | once per zone per lap, plus a short boost |
-| Foundry Lane (Amp Cut) / Backstage Cut | 8 / 16 | once per route per lap |
+| Foundry Lane (Amp Cut) / Backstage Bridge (Backstage Cut) | 8 / 16 | once per route per lap |
 | Boost chains | 3 / 5 / 8 | second, third, fourth *different* boost within 1.8 s; 16 per section per lap |
 
 At 60 Groove, Q spends it on AMPLIFY (4.5 s), unchanged.

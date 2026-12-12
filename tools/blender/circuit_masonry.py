@@ -101,8 +101,13 @@ def gallery(track, cube, col):
     for route in track.get('shortcuts', []):
         if route.get('kind') not in ('bridge', 'drop'):
             continue
-        for x, y, z, w, h, d, yaw, pitch in route_geometry({'shortcuts': [route]}):
+        pit = route.get('deck_pit')
+        legs = [a for a, _ in zip(route['points'], route['points'][1:]) if not a.get('air')]       # route_geometry: one piece per leg that is not airborne
+        for leg, (x, y, z, w, h, d, yaw, pitch) in zip(legs, route_geometry({'shortcuts': [route]})):
             if main_distance(track, x, z) < -(w / 2 + .4):
+                continue
+            if pit and leg.get('open'):
+                open_deck(cube, col, pit, x, y, z, w, h, d, yaw, pitch)
                 continue
             if lift and main_distance(track, x, z) < w / 2 + 1.0:
                 y += lift                                       # the piece still overlaps the asphalt of the main road: lifted a hand's breadth, so deck and road never share a plane (z-fighting)
@@ -131,6 +136,45 @@ def gallery(track, cube, col):
             spot = None if steel(track) else clear_route_spot(track, route, from_end, leg=route['width'] / 2 + 1.6)       # a steel track stands its gates as kit props (the beacons and gates of the dressing)
             if spot is not None:
                 gate_tower(cube, spot, route['width'], col)
+
+
+def open_deck(cube, col, pit, x, y, z, w, h, d, yaw, pitch):
+    """An open leg of a bridge over a closed pit (`deck_pit`, Sprint 6 I01-T06, the Backstage Bridge): the drop must read from the chase camera. The deck edge is a flat
+    yellow and black hazard band (no kerb that looks like a parapet), a striped orange girder hangs under each edge, and the pit floor below is a dark plate with yellow
+    lines along its walls, so the eye finds the ground two metres down."""
+    deck, center = col('bridge_deck', (.2, .2, .28)), col('bridge_center', (.82, .72, .52))
+    yellow, black, girder = col('kerb_a', (.95, .74, .10)), col('kerb_b', (.07, .07, .08)), col('bridge_edge', GOLD)
+    floor, line = col('corridor_seam', STONE_DARK), col('kerb_a', (.95, .74, .10))
+    cube('solo-deck', x, y, z, w, h, d, deck, yaw, pitch)
+    emissive(cube('ember-glow-centre', x, y + h / 2 + .03, z, .2, .05, d * .6, center, yaw, pitch))
+    blocks = max(1, int(d // 1.0))
+    for sign in (-1, 1):
+        ox, oz = lateral(yaw, sign * (w / 2 - .3))
+        for k in range(blocks):
+            along = -d / 2 + (k + .5) * d / blocks
+            flat = along * math.cos(pitch)
+            cube('deck-edge-hazard', x + ox + math.sin(yaw) * flat, y + h / 2 + .02 - along * math.sin(pitch), z + oz + math.cos(yaw) * flat,
+                 .6, .04, d / blocks + .02, yellow if k % 2 == 0 else black, yaw, pitch)
+        gx, gz = lateral(yaw, sign * (w / 2 - .2))
+        cube('deck-girder', x + gx, y - h / 2 - .3, z + gz, .4, .6, d, girder, yaw, pitch)
+        sx, sz = lateral(yaw, sign * (w / 2 + .02))
+        for k in range(blocks):
+            if k % 2:
+                continue
+            along = -d / 2 + (k + .5) * d / blocks
+            flat = along * math.cos(pitch)
+            cube('deck-girder-stripe', x + sx + math.sin(yaw) * flat, y - h / 2 - .3 - along * math.sin(pitch), z + sz + math.cos(yaw) * flat,
+                 .04, .62, d / blocks * .5, black, yaw, pitch)
+    reach = w / 2 + pit['offset'] - .25                     # the inner face of the pit wall
+    flat_length = d * math.cos(pitch)
+    cube('pit-floor', x, .02, z, 2 * reach, .04, flat_length + .1, floor, yaw)
+    for sign in (-1, 1):
+        lx, lz = lateral(yaw, sign * (reach - .5))
+        cube('pit-line', x + lx, .05, z + lz, .25, .03, flat_length + .1, line, yaw)
+        top = y - h / 2 - .6                                 # a steel pier under each deck edge at the leg's middle (the gallery's masonry pier in steel)
+        if top > .8:
+            px, pz = lateral(yaw, sign * w * .38)
+            cube('deck-pier', x + px, top / 2, z + pz, .5, top, .5, girder, yaw)
 
 
 def gate_tower(cube, spot, width, col):

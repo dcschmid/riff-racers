@@ -388,10 +388,10 @@ function M.route(ai,kart,track,node,p,maximum,profile)
             x,z=x+math.cos(yaw)*shift,z-math.sin(yaw)*shift
         end
     end
-    -- A corridor that opts in (`ai_line_mistakes`, Sprint 6 I01-T05: the Foundry Lane) lets the driver's own line slip reach it (ai/mistakes.lua: a missed
+    -- A corridor or a bridge that opts in (`ai_line_mistakes`, Sprint 6 I01-T05: the Foundry Lane; I01-T06: the Backstage Bridge, where a slip can drop the kart off the open deck) lets the driver's own line slip reach it (ai/mistakes.lua: a missed
     -- apex, a severe overdrive), scaled by the value: in a chain of bends a slip compounds. Elsewhere a route keeps the exact line. An overdrive runs
     -- wide toward the outside of the bend ahead.
-    if r.ai_line_mistakes and r.kind=="corridor" then
+    if r.ai_line_mistakes and (r.kind=="corridor" or r.kind=="bridge") then
         local slip=mistakes.line(ai,0)*(tonumber(r.ai_line_mistakes) or 1)
         if slip~=0 then
             local turn=r.ai_path[index].turn or 0

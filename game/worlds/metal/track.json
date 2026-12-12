@@ -3387,10 +3387,10 @@
     },
     {
       "id": "backstage_cut",
-      "name": "BACKSTAGE CUT",
+      "name": "BACKSTAGE BRIDGE",
       "node": 268,
       "exit_node": 300,
-      "width": 6.0,
+      "width": 5.6,
       "points": [
         {
           "x": 116.46450452149584,
@@ -3408,79 +3408,111 @@
           "x": 135.937,
           "z": 132.718,
           "y": 0.0,
+          "speed": 20.5
+        },
+        {
+          "x": 139.682,
+          "z": 129.405,
+          "y": 0.4,
           "speed": 20
         },
         {
-          "x": 140.034,
-          "z": 128.293,
+          "x": 143.427,
+          "z": 126.092,
+          "y": 1.1,
+          "speed": 19.5,
+          "open": true
+        },
+        {
+          "x": 146.973,
+          "z": 122.554,
+          "y": 1.75,
+          "speed": 19.5,
+          "open": true
+        },
+        {
+          "x": 150.519,
+          "z": 119.016,
+          "y": 2.15,
+          "speed": 19.5,
+          "open": true
+        },
+        {
+          "x": 154.197,
+          "z": 115.628,
+          "y": 2.3,
+          "speed": 19.5,
+          "open": true
+        },
+        {
+          "x": 158.008,
+          "z": 112.39,
+          "y": 2.15,
+          "speed": 19.5,
+          "open": true
+        },
+        {
+          "x": 161.952,
+          "z": 109.302,
+          "y": 1.75,
+          "speed": 19.5,
+          "open": true
+        },
+        {
+          "x": 165.896,
+          "z": 106.213,
+          "y": 1.1,
+          "speed": 19.5
+        },
+        {
+          "x": 169.64,
+          "z": 102.9,
+          "y": 0.4,
+          "speed": 19.5
+        },
+        {
+          "x": 173.385,
+          "z": 99.587,
           "y": 0.0,
           "speed": 19
         },
         {
-          "x": 145.674,
-          "z": 124.104,
-          "y": 0.0,
-          "speed": 19.5
-        },
-        {
-          "x": 151.314,
-          "z": 119.915,
+          "x": 179.377,
+          "z": 94.286,
           "y": 0.0,
           "speed": 19
-        },
-        {
-          "x": 156.159,
-          "z": 114.827,
-          "y": 0.0,
-          "speed": 19.5
-        },
-        {
-          "x": 161.004,
-          "z": 109.74,
-          "y": 0.0,
-          "speed": 19
-        },
-        {
-          "x": 166.645,
-          "z": 105.551,
-          "y": 0.0,
-          "speed": 19.5
-        },
-        {
-          "x": 172.285,
-          "z": 101.362,
-          "y": 0.0,
-          "speed": 19.5
-        },
-        {
-          "x": 177.879,
-          "z": 95.612,
-          "y": 0.0,
-          "speed": 20.5
         },
         {
           "x": 185.368,
           "z": 88.985,
           "y": 0.0,
-          "speed": 21
+          "speed": 20
         },
         {
           "x": 191.36007660039616,
           "z": 83.68435236634355,
           "y": 0.0,
-          "speed": 22
+          "speed": 21
         }
       ],
       "entry_gate": 15,
-      "kind": "corridor",
+      "kind": "bridge",
       "timeout": 9,
       "exit_strength": 6,
       "exit_duration": 0.6,
       "reward": "backstage",
-      "label": "BACKSTAGE CUT",
+      "label": "BACKSTAGE BRIDGE",
       "ai_trait": "shortcut_usage",
       "entry_width": 7.0,
       "entry_u": 0.94,
+      "ai_line_mistakes": 2.0,
+      "ai_hint": {
+        "risk": 0.5
+      },
+      "deck_pit": {
+        "offset": 2.6,
+        "height": 1.6
+      },
       "wall_penalty": {
         "min_severity": 6.5,
         "speed_factor": 0.5,
@@ -3497,7 +3529,8 @@
           "from": 294,
           "to": 296
         }
-      ]
+      ],
+      "confirm_gate": 3
     }
   ],
   "respawns": [
@@ -3798,7 +3831,7 @@
         260,
         304
       ],
-      "idea": "A loop around the crew compound and a crate-slalom shortcut through it"
+      "idea": "A loop around the crew compound and an open service bridge across it"
     },
     {
       "id": "jump",
@@ -8457,239 +8490,119 @@
       "id": "backstage_hall_1",
       "asset": "assets/processed/metal/backstage-hall.glb",
       "position": {
-        "x": 154.087,
+        "x": 153.912,
         "y": 0.0,
-        "z": 117.002
+        "z": 116.815
       },
-      "yaw": 2.3807
-    },
-    {
-      "id": "cut_crate_1",
-      "asset": "assets/processed/metal/stage-crate.glb",
-      "position": {
-        "x": 141.756,
-        "y": 0.0,
-        "z": 130.24
-      },
-      "yaw": 3.8659,
-      "scale": [
-        1.0,
-        1.0,
-        0.87
-      ],
-      "collision_boxes": [
-        {
-          "id": "body",
-          "position": {
-            "x": 0.0,
-            "y": 1.2,
-            "z": 0.0
-          },
-          "size": [
-            3.4,
-            2.4,
-            2.0
-          ]
-        }
-      ]
-    },
-    {
-      "id": "cut_crate_2",
-      "asset": "assets/processed/metal/stage-crate.glb",
-      "position": {
-        "x": 149.591,
-        "y": 0.0,
-        "z": 117.968
-      },
-      "yaw": 3.8659,
-      "scale": [
-        1.0,
-        1.0,
-        0.87
-      ],
-      "collision_boxes": [
-        {
-          "id": "body",
-          "position": {
-            "x": 0.0,
-            "y": 1.2,
-            "z": 0.0
-          },
-          "size": [
-            3.4,
-            2.4,
-            2.0
-          ]
-        }
-      ]
-    },
-    {
-      "id": "cut_crate_3",
-      "asset": "assets/processed/metal/stage-crate.glb",
-      "position": {
-        "x": 162.727,
-        "y": 0.0,
-        "z": 111.687
-      },
-      "yaw": 3.8659,
-      "scale": [
-        1.0,
-        1.0,
-        0.87
-      ],
-      "collision_boxes": [
-        {
-          "id": "body",
-          "position": {
-            "x": 0.0,
-            "y": 1.2,
-            "z": 0.0
-          },
-          "size": [
-            3.4,
-            2.4,
-            2.0
-          ]
-        }
-      ]
-    },
-    {
-      "id": "cut_crate_4",
-      "asset": "assets/processed/metal/stage-crate.glb",
-      "position": {
-        "x": 170.562,
-        "y": 0.0,
-        "z": 99.415
-      },
-      "yaw": 3.8659,
-      "scale": [
-        1.0,
-        1.0,
-        0.87
-      ],
-      "collision_boxes": [
-        {
-          "id": "body",
-          "position": {
-            "x": 0.0,
-            "y": 1.2,
-            "z": 0.0
-          },
-          "size": [
-            3.4,
-            2.4,
-            2.0
-          ]
-        }
-      ]
+      "yaw": 2.2951
     },
     {
       "id": "hall_gear_1",
-      "asset": "assets/processed/metal/backstage-rack-wall.glb",
+      "asset": "assets/processed/metal/backstage-wagon.glb",
       "position": {
-        "x": 142.909,
+        "x": 143.745,
         "y": 0.0,
-        "z": 134.561
+        "z": 135.49
       },
       "yaw": 3.8159
     },
     {
       "id": "hall_gear_2",
-      "asset": "assets/processed/metal/backstage-cases.glb",
+      "asset": "assets/processed/metal/flight-case-stack-a.glb",
       "position": {
-        "x": 148.901,
+        "x": 149.974,
         "y": 0.0,
-        "z": 129.261
+        "z": 129.802
       },
-      "yaw": 3.9159
+      "yaw": 3.9759
     },
     {
       "id": "hall_gear_3",
-      "asset": "assets/processed/metal/backstage-rack-wall.glb",
+      "asset": "assets/processed/metal/backstage-wagon.glb",
       "position": {
-        "x": 140.949,
+        "x": 139.732,
         "y": 0.0,
-        "z": 120.273
+        "z": 119.537
       },
-      "yaw": 0.7743
+      "yaw": 0.8343
     },
     {
       "id": "hall_gear_4",
       "asset": "assets/processed/metal/backstage-wagon.glb",
       "position": {
-        "x": 154.892,
+        "x": 155.639,
         "y": 0.0,
-        "z": 123.96
+        "z": 124.149
       },
-      "yaw": 3.8159
+      "yaw": 3.8759
     },
     {
       "id": "hall_gear_5",
-      "asset": "assets/processed/metal/backstage-wagon.glb",
+      "asset": "assets/processed/metal/flight-case-stack-a.glb",
       "position": {
-        "x": 146.941,
+        "x": 145.398,
         "y": 0.0,
-        "z": 114.972
+        "z": 113.884
       },
-      "yaw": 0.6743
+      "yaw": 0.7343
     },
     {
       "id": "hall_gear_6",
-      "asset": "assets/processed/metal/backstage-cases.glb",
+      "asset": "assets/processed/metal/flight-case-stack-a.glb",
       "position": {
-        "x": 160.884,
+        "x": 161.179,
         "y": 0.0,
-        "z": 118.659
+        "z": 119.21
       },
-      "yaw": 3.9159
+      "yaw": 3.8959
     },
     {
       "id": "hall_gear_7",
-      "asset": "assets/processed/metal/backstage-rack-wall.glb",
+      "asset": "assets/processed/metal/backstage-wagon.glb",
       "position": {
-        "x": 152.932,
+        "x": 151.79,
         "y": 0.0,
-        "z": 109.671
+        "z": 108.16
       },
-      "yaw": 0.7743
+      "yaw": 0.7543
     },
     {
       "id": "hall_gear_8",
-      "asset": "assets/processed/metal/backstage-rack-wall.glb",
+      "asset": "assets/processed/metal/backstage-wagon.glb",
       "position": {
-        "x": 166.875,
+        "x": 167.205,
         "y": 0.0,
-        "z": 113.358
+        "z": 114.396
       },
-      "yaw": 3.8159
+      "yaw": 3.756
     },
     {
       "id": "hall_gear_9",
-      "asset": "assets/processed/metal/backstage-cases.glb",
+      "asset": "assets/processed/metal/flight-case-stack-a.glb",
       "position": {
-        "x": 158.924,
+        "x": 158.265,
         "y": 0.0,
-        "z": 104.37
+        "z": 102.981
       },
-      "yaw": 0.6743
+      "yaw": 0.6144
     },
     {
       "id": "hall_gear_10",
-      "asset": "assets/processed/metal/backstage-wagon.glb",
+      "asset": "assets/processed/metal/flight-case-stack-a.glb",
       "position": {
-        "x": 172.867,
+        "x": 173.687,
         "y": 0.0,
-        "z": 108.057
+        "z": 109.0
       },
-      "yaw": 3.9159
+      "yaw": 3.916
     },
     {
       "id": "hall_light_1",
       "asset": "assets/processed/metal/backstage-truss-lights.glb",
       "position": {
-        "x": 138.218,
+        "x": 137.002,
         "y": 0.0,
-        "z": 123.223
+        "z": 121.829
       },
       "yaw": 0.7243
     },
@@ -8697,11 +8610,11 @@
       "id": "hall_light_2",
       "asset": "assets/processed/metal/backstage-truss-lights.glb",
       "position": {
-        "x": 162.185,
+        "x": 161.292,
         "y": 0.0,
-        "z": 102.019
+        "z": 100.356
       },
-      "yaw": 0.7243
+      "yaw": 0.6644
     },
     {
       "id": "stage_case_in_1",
@@ -11678,15 +11591,15 @@
       "id": "mouth_wall_6",
       "asset": "assets/processed/metal/iron-barrier-a.glb",
       "position": {
-        "x": 135.552,
+        "x": 135.573,
         "y": 0.0,
-        "z": 138.647
+        "z": 138.52
       },
       "yaw": 2.9823,
       "scale": [
         1.0,
         1.0,
-        0.411
+        0.468
       ],
       "collision_boxes": [
         {
@@ -11699,13 +11612,43 @@
           "size": [
             0.5,
             1.5,
-            2.148
+            2.406
           ]
         }
       ]
     },
     {
       "id": "mouth_wall_7",
+      "asset": "assets/processed/metal/iron-barrier-a.glb",
+      "position": {
+        "x": 136.168,
+        "y": 0.0,
+        "z": 127.554
+      },
+      "yaw": -3.1045,
+      "scale": [
+        1.0,
+        1.0,
+        0.124
+      ],
+      "collision_boxes": [
+        {
+          "id": "body",
+          "position": {
+            "x": 0.0,
+            "y": 0.65,
+            "z": 0.0
+          },
+          "size": [
+            0.5,
+            1.5,
+            0.858
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mouth_wall_8",
       "asset": "assets/processed/metal/iron-barrier-a.glb",
       "position": {
         "x": 135.292,
@@ -11735,7 +11678,7 @@
       ]
     },
     {
-      "id": "mouth_wall_8",
+      "id": "mouth_wall_9",
       "asset": "assets/processed/metal/iron-barrier-a.glb",
       "position": {
         "x": 162.128,
@@ -11765,18 +11708,18 @@
       ]
     },
     {
-      "id": "mouth_wall_9",
+      "id": "mouth_wall_10",
       "asset": "assets/processed/metal/iron-barrier-a.glb",
       "position": {
-        "x": 166.86,
+        "x": 166.733,
         "y": 0.0,
-        "z": 100.532
+        "z": 100.512
       },
       "yaw": 1.4115,
       "scale": [
         1.0,
         1.0,
-        0.181
+        0.124
       ],
       "collision_boxes": [
         {
@@ -11789,43 +11732,43 @@
           "size": [
             0.5,
             1.5,
-            1.116
-          ]
-        }
-      ]
-    },
-    {
-      "id": "mouth_wall_10",
-      "asset": "assets/processed/metal/iron-barrier-a.glb",
-      "position": {
-        "x": 178.077,
-        "y": 0.0,
-        "z": 101.243
-      },
-      "yaw": 1.6079,
-      "scale": [
-        1.0,
-        1.0,
-        0.296
-      ],
-      "collision_boxes": [
-        {
-          "id": "body",
-          "position": {
-            "x": 0.0,
-            "y": 0.65,
-            "z": 0.0
-          },
-          "size": [
-            0.5,
-            1.5,
-            1.632
+            0.858
           ]
         }
       ]
     },
     {
       "id": "mouth_wall_11",
+      "asset": "assets/processed/metal/iron-barrier-a.glb",
+      "position": {
+        "x": 177.69,
+        "y": 0.0,
+        "z": 101.258
+      },
+      "yaw": 1.6079,
+      "scale": [
+        1.0,
+        1.0,
+        0.468
+      ],
+      "collision_boxes": [
+        {
+          "id": "body",
+          "position": {
+            "x": 0.0,
+            "y": 0.65,
+            "z": 0.0
+          },
+          "size": [
+            0.5,
+            1.5,
+            2.406
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mouth_wall_12",
       "asset": "assets/processed/metal/iron-barrier-a.glb",
       "position": {
         "x": -12.72,
@@ -11855,7 +11798,7 @@
       ]
     },
     {
-      "id": "mouth_wall_12",
+      "id": "mouth_wall_13",
       "asset": "assets/processed/metal/iron-barrier-a.glb",
       "position": {
         "x": -12.555,
@@ -11885,7 +11828,7 @@
       ]
     },
     {
-      "id": "mouth_wall_13",
+      "id": "mouth_wall_14",
       "asset": "assets/processed/metal/iron-barrier-a.glb",
       "position": {
         "x": 30.993,
@@ -11915,7 +11858,7 @@
       ]
     },
     {
-      "id": "mouth_wall_14",
+      "id": "mouth_wall_15",
       "asset": "assets/processed/metal/iron-barrier-a.glb",
       "position": {
         "x": 16.893,
@@ -13346,7 +13289,6 @@
     "assets/processed/metal/speaker-tower-giant-a.glb",
     "assets/processed/metal/speaker-tower-giant-b.glb",
     "assets/processed/metal/speaker-tower-giant-c.glb",
-    "assets/processed/metal/stage-crate.glb",
     "assets/processed/metal/start-grid.glb",
     "assets/processed/metal/tour-bus.glb",
     "assets/processed/metal/circuit/metal-circuit-c01_arena.glb",

@@ -7,7 +7,7 @@ per-track menu code, preview or loader branch. Per-track pages: [Razorline Riot]
 
 | Track (registry order) | Genre / BPM | Length | Height | Signature | Shortcut |
 | --- | --- | --- | --- | --- | --- |
-| Iron Chorus `iron_chorus` | Metal / 148 (world tempo) | 1949 m | 13 m (guitar bridge spiral and deck), 4 m (jump plateau) | LED-wall Main Stage, guitar bridge overpass, forge presses, speaker jump | Backstage Cut (crate slalom), Amp Cut (corridors) |
+| Iron Chorus `iron_chorus` | Metal / 148 (world tempo) | 1949 m | 13 m (guitar bridge spiral and deck), 4 m (jump plateau) | LED-wall Main Stage, guitar bridge overpass, forge presses, speaker jump | Backstage Bridge (open deck over a pit, Sprint 6 I01-T06), Foundry Lane (corridor S) |
 | Razorline Riot `razorline_riot` | Thrash / 176 | 1906 m (V2 rebuild, 2026-10-08) | 8 m (Razor Bridge) | Press rows (hanging presses in a roofed pit) | Catwalk Cut (raised bridge route) |
 | Cathedral Circuit `cathedral_of_ash` | Doom / 74 | 2521 m (rebuilt 2026-10-11) | 15.4 m (gallery climb, gap plateau and bell tower) | Grand Apse, Ruin Gap and Bell Tower jumps, pit lane | Cloister Cut (corridor), Broken Gallery (raised deck over a collapsed bay) |
 | Thunderforge `machine_reign` | Industrial / 120 | 2467 m (rebuilt 2026-10-11) | 30 m (climb plateau, cliff run and forge level; the drop to 12 m) | Thunderstorm over a mountain forge: start gate, Lightning Climb, the Forge hall, the Hammer twin ramps, rain and lightning, pit lane | Furnace Cut and Maintenance Tunnel (corridors), Broken Bridge (jump over the gorge) |

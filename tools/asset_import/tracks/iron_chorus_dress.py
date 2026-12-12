@@ -612,30 +612,26 @@ def dress(P, ctx):
         side = P.outside(node)
         P.at_node('twist_chevron', chevron(side), node, side*(P.edge(node) + 2.2), face='road')
     P.chimneys = chimneys
-    # --- BACKSTAGE: the hall on the corridor, case stacks and towers around the detour
+    # --- BACKSTAGE: the hall over the BACKSTAGE BRIDGE (Sprint 6 I01-T06), the crew yard in it, case stacks and towers around the detour
     cut_b = next(r for r in track['shortcuts'] if r['id'] == 'backstage_cut')
-    x, z, y, heading = route_frame(cut_b, .5)
+    x, z, y, heading = chord_frame(cut_b, .5)                 # on the ground: the bridge deck runs through the hall above its floor
     P.put('backstage_hall', 'backstage-hall', x, z, heading, y=y, spans=True)
-    # Real obstacles: flight crates hug alternating walls of the Backstage Cut and force a slalom (the route line weaves around them).
-    for u, side in ((.32, -1), (.46, 1), (.60, -1), (.74, 1)):
-        cx, cz, cy, ch = chord_frame(cut_b, u)             # the corridor centre line, not the weaving route line
-        lat = side*2.0                                       # 2.0 m wide crate hugging the wall of the 6.0 m corridor
-        P.put('cut_crate', 'stage-crate', cx + math.cos(ch)*lat, cz - math.sin(ch)*lat, ch + math.pi/2, y=cy, spans=True,
-              scale=[1.0, 1.0, 0.87], boxes=[dict(id='body', position=dict(x=0.0, y=1.2, z=0.0), size=[3.4, 2.4, 2.0])])
-    # Inside the hall, behind the corridor walls: racks, case clusters, wagons and truss lights give the tunnel a working crew.
-    hall_kit = ['backstage-rack-wall', 'backstage-cases', 'backstage-wagon', 'backstage-cases', 'backstage-rack-wall', 'backstage-wagon']
+    # The crew yard: wagons and flight-case stacks along the hall walls, outside the pit walls under the open deck (route_walls: deck_pit).
+    pit = cut_b['deck_pit']
     for k, u in enumerate((.30, .38, .46, .54, .62, .70)):
-        cx, cz, cy, ch = chord_frame(cut_b, u)
+        rx, rz, _, rh = route_frame(cut_b, u)
+        cy = chord_frame(cut_b, u)[2]
         for side in (-1, 1):
-            asset = hall_kit[(k + (side > 0)*3) % 6]
-            lat = side*6.0
-            gx, gz = cx + math.cos(ch)*lat, cz - math.sin(ch)*lat
+            asset = ('backstage-wagon', 'flight-case-stack-a')[(k + (side > 0)) % 2]
+            lat = side*(cut_b['width']/2 + pit['offset'] + .25 + 1.6)
+            gx, gz = rx + math.cos(rh)*lat, rz - math.sin(rh)*lat
             if main_distance(track, gx, gz) < track['shoulder'] + 1.0:           # the main road passes the hall: no case stack or wagon stands on its asphalt or shoulder
                 continue
-            P.put('hall_gear', asset, gx, gz, face_yaw(ch, side, 'road') + (k % 2 - .5)*.1, y=cy, spans=True)
+            P.put('hall_gear', asset, gx, gz, face_yaw(rh, side, 'road') + (k % 2 - .5)*.1, y=cy, spans=True)
     for u in (.34, .66):
-        cx, cz, cy, ch = chord_frame(cut_b, u)
-        P.put('hall_light', 'backstage-truss-lights', cx + math.cos(ch)*5.6, cz - math.sin(ch)*5.6, face_yaw(ch, 1, 'road'), y=cy, spans=True)
+        rx, rz, _, rh = route_frame(cut_b, u)
+        lat = cut_b['width']/2 + pit['offset'] + .25 + 1.8
+        P.put('hall_light', 'backstage-truss-lights', rx + math.cos(rh)*lat, rz - math.sin(rh)*lat, face_yaw(rh, 1, 'road'), y=chord_frame(cut_b, u)[2], spans=True)
     for u in (.05, .95):
         x, z, y, heading = route_frame(cut_b, u)
         for side in (-1, 1):
@@ -697,7 +693,7 @@ def dress(P, ctx):
     a_lo, _ = ctx.zone('arena')
     p_lo, _ = ctx.zone('pit')
     wall_seq(P, ctx, 'pit_back_stand', lite, p_lo + 2, a_lo + 12, 46.0, sides=(-1,))      # a second tier of stands behind the service yard keeps the west side of the arena full
-    seal_mouths(P, track, pit=True)
+    seal_mouths(P, track, pit=True, kinds=('corridor', 'bridge'))       # the Backstage Bridge (I01-T06) keeps its mouth seals
     fill_stands(P)
     infield(P, track, rng)
     far_field(P, track, rng)

@@ -56,7 +56,7 @@
     },
     {
       "id": "backstage_cut_completion",
-      "name": "Backstage Cut",
+      "name": "Backstage Bridge",
       "points": 200,
       "condition": "route",
       "target": "backstage_cut"

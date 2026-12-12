@@ -128,34 +128,56 @@ do
     cut.ai_info.risk=saved
 end
 
--- Backstage Cut has solid stage crates inside its corridor: the route driver detours around them on the roomier side.
-check(cut.ai_obstacles and #cut.ai_obstacles==4,"the four stage crates are known route obstacles")
-for i,o in ipairs(cut.ai_obstacles) do
-    check(math.abs(o.offset)<cut.width/2-tuning.radius,"a detour stays inside the corridor")
-    if i>1 then check(o.offset*cut.ai_obstacles[i-1].offset<0,"the crates alternate sides, so the detours alternate too") end
+-- Sprint 6 I01-T06: the Backstage Cut became the BACKSTAGE BRIDGE and its four stage crates left the lane, so no route of the five tracks carries a solid
+-- obstacle now. The detour logic (route_obstacles, obstacle_offset) stays covered on a ground-level copy of the old corridor: the chord of the route, 6 m wide,
+-- with the four crates where they stood (2 m wide boxes hugging alternate walls).
+check(#cut.ai_obstacles==0 and cut.kind=="bridge","nothing solid stands on the Backstage Bridge")
+local crated
+do
+    local a,b=cut.points[1],cut.points[#cut.points]
+    local copy={id="crated_corridor",kind="corridor",width=6.0,node=cut.node,exit_node=cut.exit_node,entry_gate=cut.entry_gate,points={}}
+    for i,p in ipairs(cut.points) do
+        local u=((p.x-a.x)*(b.x-a.x)+(p.z-a.z)*(b.z-a.z))/((b.x-a.x)^2+(b.z-a.z)^2)
+        copy.points[i]={x=a.x+(b.x-a.x)*u,z=a.z+(b.z-a.z)*u,y=0,speed=p.speed}
+    end
+    local ch=math.atan(b.x-a.x,b.z-a.z)
+    local crates={}
+    for i,row in ipairs({{.32,-1},{.46,1},{.60,-1},{.74,1}}) do
+        local cx,cz=a.x+(b.x-a.x)*row[1],a.z+(b.z-a.z)*row[1]
+        crates[i]={id="cut_crate_"..i,yaw=ch+math.pi/2,position={x=cx+math.cos(ch)*row[2]*2.0,y=0,z=cz-math.sin(ch)*row[2]*2.0},
+                   collision_boxes={{id="body",position={x=0,y=1.2,z=0},size={3.4,2.4,2.0}}}}
+    end
+    special.prepare(setmetatable({shortcuts={copy},landmarks=crates},{__index=circuit}))
+    crated=copy
+end
+check(crated.ai_obstacles and #crated.ai_obstacles==4,"the four stage crates are known route obstacles")
+for i,o in ipairs(crated.ai_obstacles) do
+    check(math.abs(o.offset)<crated.width/2-tuning.radius,"a detour stays inside the corridor")
+    if i>1 then check(o.offset*crated.ai_obstacles[i-1].offset<0,"the crates alternate sides, so the detours alternate too") end
 end
 -- Sprint 6 I01-T05 follow-up (FOUNDRY LANE): the corridor is an S between its walls; its rack towers stand behind them, so the route has no detours.
 local amp;for _,r in ipairs(circuit.shortcuts) do if r.id=="amp_cut" then amp=r end end
 check(#amp.ai_obstacles==0,"nothing solid stands inside the Foundry Lane")
 do
-    local crate=cut.ai_obstacles[3]
+    local crate=crated.ai_obstacles[3]
     local here=crate.station-14;local index=1
-    while cut.ai_station[index+1] and cut.ai_station[index+1]<here do index=index+1 end
-    local a,b=cut.points[index],cut.points[index+1]
-    local u=(here-cut.ai_station[index])/cut.ai_path[index].length
+    while crated.ai_station[index+1] and crated.ai_station[index+1]<here do index=index+1 end
+    local a,b=crated.points[index],crated.points[index+1]
+    local u=(here-crated.ai_station[index])/crated.ai_path[index].length
     local yaw=math.atan(b.x-a.x,b.z-a.z)
     local k=controller.new{x=a.x+(b.x-a.x)*u,z=a.z+(b.z-a.z)*u,y=.28,yaw=yaw};k.speed=19.5
-    local ai=driver.new(1);ai.route=cut;ai.time=1;ai.route_entered=true
+    local ai=driver.new(1);ai.route=crated;ai.time=1;ai.route_entered=true
     local resolved=quality.config(world.ai,difficulty.get("legendary_set"),entries,731,circuit).personalities[1]
-    local x,z=special.route(ai,k,circuit,cut.node,resolved,25,{tuning=tuning,handling={speed_multiplier=1,grip_multiplier=1}})
+    local x,z=special.route(ai,k,circuit,crated.node,resolved,25,{tuning=tuning,handling={speed_multiplier=1,grip_multiplier=1}})
     local lateral=(x-k.x)*math.cos(yaw)-(z-k.z)*math.sin(yaw)
     check(lateral*crate.offset>0 and math.abs(lateral)>.3,"the route target leans away from a crate that is about to be reached")
 end
 
 -- Sprint 6 I01-T05 follow-up: the Foundry Lane opts in to line mistakes. A severe overdrive on its S runs wide toward the outside of the bend ahead,
--- a route without the flag (the Backstage Cut) keeps the exact line for the same mistake.
+-- a route without the flag (the ground copy of the old Backstage corridor) keeps the exact line for the same mistake. Sprint 6 I01-T06: the BACKSTAGE BRIDGE opts
+-- in too; there a slip can carry the kart off the open deck.
 do
-    check((tonumber(amp.ai_line_mistakes) or 0)>=1 and not cut.ai_line_mistakes,"only the Foundry Lane lets a line mistake reach the route")
+    check((tonumber(amp.ai_line_mistakes) or 0)>=1 and (tonumber(cut.ai_line_mistakes) or 0)>=1 and not crated.ai_line_mistakes,"the Foundry Lane and the Backstage Bridge let a line mistake reach the route")
     local bend;for i,leg in ipairs(amp.ai_path) do if not bend and i>1 and math.abs(leg.turn or 0)>.2 then bend=i end end
     check(bend~=nil,"the Foundry Lane S has a real bend")
     local resolved=quality.config(world.ai,difficulty.get("legendary_set"),entries,731,circuit).personalities[1]
@@ -170,7 +192,9 @@ do
     end
     local outside=(amp.ai_path[bend].turn>0) and -1 or 1
     check((aim(amp,bend,true)-aim(amp,bend,false))*outside>1.5,"an overdrive in the Foundry Lane aims toward the outside wall")
-    check(math.abs(aim(cut,2,true)-aim(cut,2,false))<1e-6,"a route without the flag ignores the line mistake")
+    check(math.abs(aim(crated,2,true)-aim(crated,2,false))<1e-6,"a route without the flag ignores the line mistake")
+    local deck;for i,p in ipairs(cut.points) do if not deck and p.open then deck=i end end
+    check(deck~=nil and math.abs(aim(cut,deck,true)-aim(cut,deck,false))>1.5,"an overdrive on the open deck of the Backstage Bridge shifts the line by more than 1.5 m")
 end
 
 -- Sharp kinks in a narrow corridor (Frostfire's Glacier Cut): the target leans to the inside, because a kart that holds the centre line swings wide.

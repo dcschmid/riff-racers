@@ -99,10 +99,56 @@ function M.clamp_walls(track,kart,session,id)
     end
 end
 
--- Corridor side walls (generator route_walls): kart centre stays inside the corridor while it is on the route.
+-- The pit under the open deck of a bridge with `deck_pit` (Sprint 6 I01-T06, generator route_walls): a kart below the deck near its open legs stays between the
+-- ground walls (deck_pit.offset beyond the deck edge) and between the cross pieces at both ends of the span, whatever its route state (it fell, the route failed).
+local function clamp_pit(track,kart,session,id)
+    for _,r in ipairs(track.shortcuts or {}) do
+        local pit=r.deck_pit
+        if pit then
+            local best,seg,raw=math.huge,nil,0
+            for i=1,#r.points-1 do
+                local a,b=r.points[i],r.points[i+1]
+                if a.open then
+                    local dx,dz=b.x-a.x,b.z-a.z
+                    local q=((kart.x-a.x)*dx+(kart.z-a.z)*dz)/(dx*dx+dz*dz)
+                    local u=util.clamp(q,0,1)
+                    local d=(kart.x-a.x-dx*u)^2+(kart.z-a.z-dz*u)^2
+                    if d<best then best,seg,raw=d,i,q end
+                end
+            end
+            if seg then
+                local a,b=r.points[seg],r.points[seg+1]
+                local u=util.clamp(raw,0,1)
+                local outer=r.width/2+pit.offset
+                local first=not r.points[seg-1] or not r.points[seg-1].open
+                local last=not r.points[seg+1].open
+                -- before the first open point or past the last one the kart is on a solid ramp (or beyond the cross pieces), not in the pit
+                local inside=not (first and raw<0) and not (last and raw>1)
+                if inside and kart.y<a.y+(b.y-a.y)*u-.5 and best<(outer+1.5)^2 then
+                    local len=math.sqrt((b.x-a.x)^2+(b.z-a.z)^2)
+                    local fx,fz=(b.x-a.x)/len,(b.z-a.z)/len
+                    local rx,rz=fz,-fx
+                    local lat=(kart.x-a.x)*rx+(kart.z-a.z)*rz
+                    local limit=outer-.25-tuning.radius
+                    if math.abs(lat)>limit and math.abs(lat)<outer+1.5 then
+                        local sign=lat>0 and 1 or -1
+                        wall_hit(session,kart,-sign*rx,-sign*rz,math.abs(lat)-limit,id)
+                    end
+                    local along=raw*len
+                    if first and along<tuning.radius then wall_hit(session,kart,fx,fz,tuning.radius-along,id) end
+                    if last and along>len-tuning.radius then wall_hit(session,kart,-fx,-fz,along-len+tuning.radius,id) end
+                end
+            end
+        end
+    end
+end
+
+-- Corridor side walls (generator route_walls): kart centre stays inside the corridor while it is on the route. A bridge with `deck_pit` is walled the same
+-- way on its legs that are not open; below its open deck the pit holds a kart that fell.
 function M.clamp_corridor(session,kart,id)
+    clamp_pit(session.track,kart,session,id)
     local r=session.routes[id or 1].active
-    if not r or r.kind~="corridor" then return end
+    if not r or not (r.kind=="corridor" or r.deck_pit) then return end
     local best,seg=math.huge,1
     for i=1,#r.points-1 do
         local a,b=r.points[i],r.points[i+1]
@@ -111,6 +157,7 @@ function M.clamp_corridor(session,kart,id)
         local d=(kart.x-a.x-dx*u)^2+(kart.z-a.z-dz*u)^2
         if d<best then best,seg=d,i end
     end
+    if r.deck_pit and r.points[seg].open then return end
     local a,b=r.points[seg],r.points[seg+1]
     local len=math.sqrt((b.x-a.x)^2+(b.z-a.z)^2)
     local rx,rz=(b.z-a.z)/len,-(b.x-a.x)/len           -- right of travel
