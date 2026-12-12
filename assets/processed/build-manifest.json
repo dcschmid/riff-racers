@@ -1,5 +1,5 @@
 {
-  "track_geometry_sha256": "1563eb308ad0fe1ac04728047344ca14b6e9c654d9d9d1e26e5a1bb75fe4257f",
+  "track_geometry_sha256": "fda0a674c1fd43b1061249a67b8cf49c85e4451f6812aaf31696b65302b1b159",
   "landmark_sources_sha256": {
     "assets/processed/metal/amp-gantry.glb": "b85fcccac0463118c6385233055ddc09033ca7962ddef9400cca0ab52903a695",
     "assets/processed/metal/amp-rack-tower.glb": "de3508aa0cfe9ccbefb5253e03f7b639b40f50108d0e4bcb9d65d04da66817f0",
@@ -32,6 +32,7 @@
     "assets/processed/metal/forge-press-frame.glb": "c83afd2ec2234679d08beb640408716ba85d1155e56cc69bcb68dc9d92753a40",
     "assets/processed/metal/forge-wall-a.glb": "fabb76cf22dbc6f983ffa5b0ecd86b949a2e0297a2d2dac93b23d9a84f347dac",
     "assets/processed/metal/forge-wall-b.glb": "46ed865285f793a89d5b2e6e54ed7cfcb40970ae8c19d0a8df18d0ff0884ab93",
+    "assets/processed/metal/foundry-lane-board.glb": "7fae3ea45ae2bb037f3131ccb4abff8e35b2e073796215f69c0f73dac2d8bf1f",
     "assets/processed/metal/giant-guitar.glb": "0778a0dfa433a5ae09c2ce4ae6f87a1c6ec2c172905606af1df2cf5a84ca1d16",
     "assets/processed/metal/grandstand-iron-crowd-b.glb": "82bb81278c3037a76ac3974eac66d7f65e5e30c0d58161f791b4e7689b89ad53",
     "assets/processed/metal/grandstand-iron-crowd-c.glb": "13ef25b41269eb9618927f43725768a079f27959827717ff137ba327c1a09179",
@@ -111,8 +112,8 @@
     "c01_arena": 266202,
     "c02_arena": 97324,
     "c03_canyon": 110248,
-    "c04_canyon": 132030,
-    "c05_canyon": 66016,
+    "c04_canyon": 125506,
+    "c05_canyon": 76284,
     "c06_guitar": 53880,
     "c07_guitar": 42476,
     "c08_guitar": 64916,

@@ -23,7 +23,7 @@ SIZE.update({
     'backstage-hall': (16.0, 44.0), 'flight-case-stack-a': (3.4, 2.4), 'stage-crate': (3.4, 2.3), 'flight-case-stack-b': (6.2, 2.4),
     'rock-mesa-a': (60.0, 30.0), 'rock-spire-cluster': (30.0, 30.0), 'rock-butte': (36.0, 28.0), 'start-grid': (12.0, 14.0), 'vent-rotor': (3.2, 3.2), 'ferris-base': (36.0, 20.0), 'festival-tent-a': (17.0, 17.0),
     'festival-tent-b': (17.0, 17.0), 'festival-tent-c': (17.0, 17.0), 'tour-bus': (3.4, 12.0), 'ground-yard': (70.0, 46.0), 'ground-dirt': (64.0, 50.0),
-    'forge-gear': (13.0, 2.0), 'finish-gantry': (41.0, 6.0), 'forge-silo': (22.0, 11.2), 'backstage-cases': (6.6, 4.0), 'backstage-rack-wall': (6.8, 3.8), 'backstage-truss-lights': (7.8, 3.4), 'backstage-wagon': (3.6, 2.2), 'forge-pipe-bridge': (32.0, 4.0), 'forge-conveyor': (5.2, 30.0), 'forge-ladle': (21.6, 8.0), 'shortcut-board': (8.4, .6),
+    'forge-gear': (13.0, 2.0), 'finish-gantry': (41.0, 6.0), 'forge-silo': (22.0, 11.2), 'backstage-cases': (6.6, 4.0), 'backstage-rack-wall': (6.8, 3.8), 'backstage-truss-lights': (7.8, 3.4), 'backstage-wagon': (3.6, 2.2), 'foundry-lane-board': (8.4, .7), 'forge-pipe-bridge': (32.0, 4.0), 'forge-conveyor': (5.2, 30.0), 'forge-ladle': (21.6, 8.0), 'shortcut-board': (8.4, .6),
     'main-stage-titan': (124.0, 34.0), 'amp-gantry': (38.0, 4.0), 'grandstand-tall-a': (16.6, 14.5), 'grandstand-tall-b': (16.6, 14.5),
     'guitar-monolith': (26.0, 26.0),
     'bridge-pier': (24.0, 5.2), 'grandstand-lite-a': (16.6, 14.5), 'grandstand-lite-b': (16.6, 14.5), 'container-stack-a': (16.6, 3.6), 'container-stack-b': (16.6, 3.6), 'forge-wall-a': (16.0, 9.0), 'forge-wall-b': (16.0, 9.0), 'stage-crate': (3.4, 2.3), 'metal-banner-c': (3.4, 1.6), 'metal-banner-d': (3.4, 1.6), 'light-mast': (6.6, 1.2),
@@ -36,7 +36,6 @@ SIZE.update({'iron-pa-truss': (4.0, 2.0), 'iron-pa-stack': (3.1, 1.3)})
 # Three spectator layers with the same 103 people (A: as built, B: mirrored, C: other clothing) alternate along a row, so two
 # neighbouring stands never show the same crowd.
 SIZE.update({'grandstand-iron': (16.6, 14.5), 'crowd-iron-group': (4.2, 1.7), 'crowd-iron-group-b': (4.2, 1.7)})
-AMP_RACKS = ((.36, 1), (.68, -1))      # I01-T05 Foundry Lane: (corridor u, wall side) of the two rack towers in the Amp Cut (entry right, exit left)
 FAN_GROUPS = ('crowd-iron-group', 'crowd-iron-group-b')      # A as built, B mirrored with tops and hair swapped between the six fans: they alternate
 STAND = ('grandstand-iron', 16.6, 14.5)
 STAND_CROWDS = ('grandstand-iron-crowd', 'grandstand-iron-crowd-b', 'grandstand-iron-crowd-c')
@@ -198,6 +197,45 @@ def route_frame(route, u):
         run += ln
     b = pts[-1]
     return b['x'], b['z'], b.get('y', 0), math.atan2(b['x'] - pts[-2]['x'], b['z'] - pts[-2]['z'])
+
+
+def foundry_lane(P, cut):
+    """Sprint 6 I01-T05: the FOUNDRY LANE (route amp_cut) dressing. A name board spans the corridor where the first leg ends (posts on the walls,
+    3 m clearance), and an amp rack tower stands behind the outside wall of each bend of the S with its lit front to the lane, so the
+    turns read from far and a kart running wide sees what it would hit. No collision boxes: the towers stand behind the corridor walls."""
+    pts = cut['points']
+    a, b, c = pts[0], pts[1], pts[2]
+    h0, h1 = math.atan2(b['x'] - a['x'], b['z'] - a['z']), math.atan2(c['x'] - b['x'], c['z'] - b['z'])
+    half = math.atan2(math.sin(h1 - h0), math.cos(h1 - h0))/2      # along the mitre of the first kink, so both posts stand on the wall joints
+    reach = (cut['width']/2 + .35)/math.cos(half)/3.36              # board posts stand 3.36 m off its centre: scale them onto the wall centre lines
+    P.put('foundry_gate', 'foundry-lane-board', b['x'], b['z'], h0 + half + math.pi, y=b.get('y', 0), spans=True, scale=[round(reach, 3), 1, 1])
+    turns = []                                           # (point index, signed turn) at every inner point of the polyline
+    for i in range(1, len(pts) - 1):
+        p, q, r = pts[i - 1], pts[i], pts[i + 1]
+        h0, h1 = math.atan2(q['x'] - p['x'], q['z'] - p['z']), math.atan2(r['x'] - q['x'], r['z'] - q['z'])
+        turns.append((i, math.atan2(math.sin(h1 - h0), math.cos(h1 - h0)), h0, h1))
+    arcs, run = [], []                                   # runs of kinks turning the same way are one bend; its tower stands where half of the bend is turned
+    for t in turns:
+        if abs(t[1]) < .1:
+            continue
+        if run and (run[-1][1] > 0) != (t[1] > 0):
+            arcs.append(run); run = []
+        run.append(t)
+    arcs += [run] if run else []
+    for arc in arcs:
+        if abs(sum(t[1] for t in arc)) < .3:
+            continue
+        total, acc = sum(t[1] for t in arc), 0.0
+        for t in arc:
+            acc += t[1]
+            if abs(acc) >= abs(total)/2 - 1e-6:
+                break
+        i, turn, h0, h1 = t
+        q = pts[i]
+        side = 1 if turn < 0 else -1                     # the outside of a left turn is the right wall
+        mid = h0 + turn/2
+        lat = side*(cut['width']/2 + 2.5 + 1.4 + .15)           # the layout keeps props 2.5 m beyond the corridor half width plus their own half depth
+        P.put('foundry_rack', 'amp-rack-tower', q['x'] + math.cos(mid)*lat, q['z'] - math.sin(mid)*lat, face_yaw(mid, side, 'road'), y=q.get('y', 0))
 
 
 def chord_frame(route, u):
@@ -475,6 +513,7 @@ def dress(P, ctx):
         for back in (3, 7):
             node = ctx.node_before(entry_node, back*4.8)
             P.at_node('shortcut_board', 'shortcut-board', node, (P.edge(node) + 3.4), face='back')
+    foundry_lane(P, next(r for r in track['shortcuts'] if r['id'] == 'amp_cut'))      # before the filler walls, so they keep clear of its towers
     canyon_walls(P, ctx, lo + 1, hi - 1, random.Random(4711))
     cut = next(r for r in track['shortcuts'] if r['id'] == 'amp_cut')
     for side in (-1, 1):
@@ -483,15 +522,6 @@ def dress(P, ctx):
             lat = side*(cut['width']/2 + .35 + 2.2 + 3.5)
             P.put('cut_amp', ['amp-wall-a', 'amp-wall-b'][(k + (side > 0)) % 2], x + math.cos(heading)*lat, z - math.sin(heading)*lat,
                   face_yaw(heading, side, 'road'), y=y)
-    # Sprint 6 I01-T05, Foundry Lane: real obstacles at the entry and at the exit of the Amp Cut. A rack tower (3.3 m long, 7.5 m tall, so it is seen
-    # from the fork; 2.0 m deep at 0.74 depth scale) stands against one wall and leaves a 4.4 m lane. The corridor walls follow the route points, so the
-    # line stays straight and the towers reach into it: the line passes 1.2 m from a tower, the AI detours around it from its collision box
-    # (game/core/ai/special.lua route_obstacles), a late or crooked entry or exit meets it, fails the route and costs the impact.
-    for u, side in AMP_RACKS:
-        cx, cz, cy, ch = chord_frame(cut, u)
-        lat = side*(cut['width']/2 - 1.0)
-        P.put('foundry_rack', 'amp-rack-tower', cx + math.cos(ch)*lat, cz - math.sin(ch)*lat, face_yaw(ch, side, 'road'), y=cy, spans=True,
-              scale=[1.0, 1.0, 0.74], boxes=[dict(id='body', position=dict(x=0.0, y=1.2, z=0.0), size=[3.3, 2.4, 2.0])])
     x, z, y, heading = route_frame(cut, .02)
     for side in (-1, 1):
         P.put('cut_mouth_rack', 'amp-rack-tower', x + math.cos(heading)*side*8.0, z - math.sin(heading)*side*8.0, face_yaw(heading, side, 'road'), y=y)
@@ -693,6 +723,9 @@ def light_pools(P, ctx):
         if h['id'].startswith('stage_jet'):                                    # the pyro lights the sweep: a warm accent over each nozzle plate
             pools.append(pool(h['node'], 0, h['side']*(P.edge(h['node']) - .25 - h['reach']/2), 5.5, [1, .50, .18], 12, 2.4, 2.2, .45, .35))
     pools.append(pool(ctx.node_after(m['cut_entry'], 40), 0, 0, 5.0, [1, .62, .22], 14, 2.2, 2.0, .3, .2))
+    lane = next(r for r in P.track['shortcuts'] if r['id'] == 'amp_cut')['points'][4]     # Sprint 6 I01-T05: forge glow in the middle of the Foundry Lane S
+    pools.append(dict(position=[round(lane['x'], 2), round(lane.get('y', 0) + 5.0, 2), round(lane['z'], 2)], color=[1, .45, .12], radius=14, intensity=2.0,
+                      priority=2.0, music=dict(energy=.35, pulse=.2)))
     # Sprint 6 I01-T02: concert lighting in three places (data only, no geometry). Gold and amber, kept near the road edge or low
     # intensity so lane markings stay below the white-out threshold; no pulse stronger than the existing pools (.15 to .3).
     for side in (-1, 1):                                  # entrance: the two light axes of a double-guitar rig cross the start straight toward the stage

@@ -120,8 +120,15 @@ end
 -- Recovery picks the latest authored respawn point at or behind the kart inside the
 -- validated gate interval, so long laps never send a driver far backwards. Gate state is
 -- untouched: recovery never grants checkpoint credit. With `karts` (the field) a taken spot is left for a free one beside it (race/free_spot.lua).
+-- `route_distance` (a kart on an active shortcut: the road distance its running-order score counts, track/routes.lua distance) caps the point at
+-- that distance when it lies inside the interval, so a respawn off a shortcut never moves it further along than its score (Sprint 6 I01-T05).
 local ROAD_LANES, PIT_LANES = {0,-2.1,2.1,-4.5,4.5}, {0,-2.1,2.1}      -- metres right of the middle; the pit lane is narrower
-function M.recovery_spawn(race, id, kart, karts)
+local function node_at(track, distance)
+    local found = 1
+    for i, point in ipairs(track.points) do if point.distance <= distance then found = i else break end end
+    return found
+end
+function M.recovery_spawn(race, id, kart, karts, route_distance)
     local d = race.drivers[id]
     local track = race.track
     -- A racer in the pit lane returns to a pit respawn of its gate interval, never to the racing line. Where the lane shares its footprint with the
@@ -143,6 +150,10 @@ function M.recovery_spawn(race, id, kart, karts)
         local function offset(n) return (n-gate_node) % count end
         local span = offset(limit)
         local here = offset((query.nearest(track,kart.x,kart.z,kart.y)))
+        if route_distance then
+            local counted = offset(node_at(track, route_distance % track.length))
+            if counted < span and counted < here then here = counted end        -- only ever further back, and only a score inside the interval
+        end
         if here > span then
             -- Outside the interval: behind the last gate resets to it, ahead snaps to the last point.
             here = (count-here) < (here-span) and 0 or span-1

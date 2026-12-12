@@ -208,28 +208,46 @@ hit costs speed (`wall_penalty`), so a sloppy run is slower than the main road.
 
 | Route | Nodes | Width | Main line | Corridor | Exit boost | Reward |
 | --- | --- | ---: | ---: | ---: | --- | ---: |
-| `amp_cut` AMP CUT, "Foundry Lane" in the Sprint 6 package (risk at entry and exit) | 88 -> 120 | 6.4 m (4.4 m at the racks) | 151 m | 117 m | 5 m/s, 0.5 s | 8 Groove per lap |
+| `amp_cut` FOUNDRY LANE (the old Amp Cut; S between walls, Sprint 6 I01-T05) | 88 -> 120 | 6.4 m | 151 m | 119 m | 5 m/s, 0.5 s | 8 Groove per lap |
 | `backstage_cut` BACKSTAGE CUT (the real shortcut) | 239 -> 274 | 6.0 m | 163 m | 105 m | 6 m/s, 0.6 s | 16 Groove per lap |
 
 **The Backstage Cut has real obstacles**: four stage crates (`stage-crate`, 3.4 x 2.4 m, 2.0 m across, with collision boxes)
 hug alternating walls of the 6 m corridor and force a slalom. Each leaves a free lane of 4 m; the route line weaves +-0.6 m
 around them, so a clean bot drives it without touching a crate while a sloppy line hits one, fails the route and loses time
 (`tests/test_validation.py` pins the geometry, `tests/lap_budget.lua` and the engine lap probe the behaviour). The Backstage Cut
-is the harder, bigger shortcut (narrower than the road, bigger exit boost); AI uses the `drift_skill` (Amp Cut) and
+is the harder, bigger shortcut (narrower than the road, bigger exit boost); AI uses the `drift_skill` (Foundry Lane) and
 `shortcut_usage` (Backstage Cut) traits.
 
-**The Amp Cut pinches its entry and its exit (Sprint 6 I01-T05, "Foundry Lane")**: before, the corridor simply continued the
+**FOUNDRY LANE: the Amp Cut became an S (Sprint 6 I01-T05 and its follow-up)**: before, the corridor simply continued the
 straight at node 88, so every line got in and out without steering (gamepad pilot: a 9 m sideways jink 14 m before the mouth
-still completed it, the AI never failed it in any race; Sprint 5 O-110). Now two rack towers (`amp-rack-tower`, 3.3 m long,
-2.0 m deep at 0.74 depth scale, 7.5 m tall, so they are seen from the fork; landmarks `foundry_rack_1/2` with collision boxes)
-stand against the right wall 42 m behind the mouth and against the left wall 37 m before the merge (`AMP_RACKS` in
-`iron_chorus_dress.py`). Each reaches 2.0 m into the corridor and leaves a 4.4 m lane; the route line stays the straight corridor
-centre (the corridor walls follow the route points, a weaving line would move the walls with it) and passes 1.2 m from a tower,
-the AI detours 0.9 m around each from its collision box (`route_obstacles`). The exit tower keeps a kart off the road side, so it
-rejoins along the right half after 37 m of free corridor. Engine (Bullet): a clean run gains as before (+1.19 s AI pilot,
-+1.94 s gamepad pilot at 22 m/s, +1.78 s at 25 m/s, +2.33 s at 18 m/s), the expert AI completes it 3 of 3 laps without a hit; a crooked entry
-(0.12 rad, uncorrected) or a late 9 m jink hits the entry tower, fails the route and is 0.75 to 2.48 s slower than the road.
-`tests/test_validation.py` pins the towers (inside the corridor, free lane, line clearance, entry and exit on opposite walls).
+still completed it; the AI never failed it in any race; Sprint 5 O-110). T05 first put two rack towers into the lane. The owner
+asked for a curvy corridor instead, more AI risk, the in-game name and better looking towers, so now:
+
+- **Line.** `FOUNDRY_LANE` in `iron_chorus.py`: the 29 m mouth leg is unchanged (the flared entry gate stays put). Then an S of
+  5-8 m legs swings 4.5 m east (away from the road) and 3 m west, with kinks up to about 21 degrees, and runs straight on the chord
+  for the last 25 m into the merge. A single 24 degree kink at the end of the west swing threw the engine's expert bot into the wall in
+  every lap (4.3-4.7 m/s); it is now two kinks of 13 degrees. The walls and the deck follow the points. Nothing solid stands in the lane (`ai_obstacles` empty).
+- **Risk.** `wall_penalty` reacts from 4.0 m/s (was 7.0): a real hit fails the route and takes 45 % of the speed, light scraping
+  stays free. The route opts in to `ai_line_mistakes=3.0` (`game/core/ai/special.lua`): the driver's own mistakes from
+  `ai/mistakes.lua` (a missed apex, a severe overdrive, more often in rain and for bold drivers) now reach the corridor line,
+  scaled by 3 because a slip compounds in a chain of bends. An overdrive runs toward the outside of the bend ahead. Every other route keeps the
+  exact line. No new AI: the same mistakes, only no longer swallowed by the route follower.
+- **Name and look.** Route name and HUD label `FOUNDRY LANE`, results entry "Foundry Lane". A `foundry-lane-board` (new master,
+  made from `shortcut-board`) spans the corridor at the first kink, its posts on the wall joints (3 m clear). An `amp-rack-tower` stands
+  behind the outside wall of each S bend with its lit front to the lane (`foundry_lane()` in `iron_chorus_dress.py`, no
+  collision boxes), and a forge-orange light pool hangs over the middle of the S.
+
+Measured (final line). Analytic census, 12 karts, seeds 731/741, headliner, opening act, legendary set, rain front, worn tyres, 418
+entries: the AI fails the route 2 times (headliner 1, opening act 1; rain 0 of 119, legendary set 0 of 97); on the straight corridor it
+never failed. Engine (Bullet), two 12-kart races: 0 of 88 shortcut runs failed; the expert lap probe completes it 3 of 3 (69.81 s).
+The AI pays mostly in time: a clean run gains 0.6-1.0 s on the main line (1.7 s on worn tyres), was 1.6-2.6 s, and a failed run is no
+faster than the road. Players carry the bigger risk: the gamepad pilot gains 1.9 s at 22 m/s and 2.1 s at 18 m/s, but fails at 25 m/s
+flat out, with a noisy hand, and in heavy rain already at 22 m/s. The lap-budget bot saves 1.82 s (`tests/lap_budget.lua`, band
+0.7-2.4 s), the Backstage Cut 2.68 s.
+`tests/test_validation.py` pins the S, the towers behind the walls and the board; `tests/race_polish.lua` pins the opt-in.
+A respawn on an active shortcut now picks its point by the road distance the running order counts for that kart, not by the road node
+nearest to where it stands (`race/manager.lua` `recovery_spawn`): inside the road loop the nearest node can lie up to 38 m further along
+than the score (`tests/fairness_audit.lua`, limit 10 m).
 
 ### Timed machines (`game/core/track/gimmicks.lua`)
 The five forge presses below are joined by the stage pyro and the two canyon lifts of the gameplay pass above (ten and eight beats; a `burst` and two `press` hazards).
@@ -258,7 +276,7 @@ repeating a trigger cannot farm Groove.
 | Releasing drift boosts 1 / 2 / 3 | 4 / 7 / 10 | same budget |
 | Landing a ramp jump (>= 0.45 s air) | 8 | once per ramp per lap |
 | Perfect landing in the strip | 14 | once per zone per lap, plus a short boost |
-| Amp Cut / Backstage Cut | 8 / 16 | once per route per lap |
+| Foundry Lane (Amp Cut) / Backstage Cut | 8 / 16 | once per route per lap |
 | Boost chains | 3 / 5 / 8 | second, third, fourth *different* boost within 1.8 s; 16 per section per lap |
 
 At 60 Groove, Q spends it on AMPLIFY (4.5 s), unchanged.

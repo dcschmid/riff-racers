@@ -6,6 +6,7 @@ local random=require "game.core.ai.random"
 local traffic=require "game.core.ai.traffic"
 local tuning=require "game.core.kart.tuning"
 local speed=require "game.core.ai.speed"
+local mistakes=require "game.core.ai.mistakes"
 local route_cost=require "game.core.ai.route_cost"
 local query=require "game.core.track.query"
 local tyres=require "game.core.pit.tyres"
@@ -385,6 +386,19 @@ function M.route(ai,kart,track,node,p,maximum,profile)
             local yaw=util.atan2(b.x-a.x,b.z-a.z)
             local shift=(turn>0 and 1 or -1)*C.corridor_kink_aim*math.min(1,math.abs(turn)/.4)
             x,z=x+math.cos(yaw)*shift,z-math.sin(yaw)*shift
+        end
+    end
+    -- A corridor that opts in (`ai_line_mistakes`, Sprint 6 I01-T05: the Foundry Lane) lets the driver's own line slip reach it (ai/mistakes.lua: a missed
+    -- apex, a severe overdrive), scaled by the value: in a chain of bends a slip compounds. Elsewhere a route keeps the exact line. An overdrive runs
+    -- wide toward the outside of the bend ahead.
+    if r.ai_line_mistakes and r.kind=="corridor" then
+        local slip=mistakes.line(ai,0)*(tonumber(r.ai_line_mistakes) or 1)
+        if slip~=0 then
+            local turn=r.ai_path[index].turn or 0
+            if ai.mistake=="overdrive" and math.abs(turn)>.05 then slip=(turn>0 and -1 or 1)*math.abs(slip) end
+            local a,b=r.points[index],r.points[index+1]
+            local yaw=util.atan2(b.x-a.x,b.z-a.z)
+            x,z=x+math.cos(yaw)*slip,z-math.sin(yaw)*slip
         end
     end
     ai.state="SHORTCUT";ai.reason="follow committed route";ai.target=r.id

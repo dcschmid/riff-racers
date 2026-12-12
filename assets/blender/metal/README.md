@@ -612,6 +612,7 @@ counts are measurements, not limits. The daylight sky master is `sky-iron-day.bl
 | forge-press-head | 4.6 × 10.6 × 6.2 | 352 | press ram (animated) |
 | forge-wall-a | 16.6 × 21.9 × 9.6 | 888 | industrial wall with furnace mouth |
 | forge-wall-b | 16.6 × 20.0 × 9.6 | 1,212 | industrial wall with tanks |
+| foundry-lane-board | 8.4 × 6.8 × 0.7 | 632 | Foundry Lane name board over the corridor (Sprint 6 I01-T05) |
 | giant-guitar | 57.0 × 9.8 × 236.6 | 5,324 | Guitar Bridge |
 | grandstand-lite-a | 16.6 × 10.6 × 14.5 | 6,868 | packed stands, far field |
 | grandstand-lite-b | 16.6 × 10.6 × 14.5 | 7,060 | packed stands, far field |

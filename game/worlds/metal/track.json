@@ -3272,7 +3272,7 @@
   "shortcuts": [
     {
       "id": "amp_cut",
-      "name": "AMP CUT",
+      "name": "FOUNDRY LANE",
       "node": 88,
       "exit_node": 120,
       "width": 6.4,
@@ -3287,25 +3287,73 @@
           "x": -134.182,
           "z": 267.03,
           "y": 0.0,
-          "speed": 22
+          "speed": 21
         },
         {
-          "x": -129.474,
-          "z": 295.778,
+          "x": -131.421,
+          "z": 274.607,
           "y": 0.0,
-          "speed": 22
+          "speed": 21
         },
         {
-          "x": -124.767,
-          "z": 324.525,
+          "x": -127.674,
+          "z": 282.023,
           "y": 0.0,
-          "speed": 22
+          "speed": 20
+        },
+        {
+          "x": -125.881,
+          "z": 289.876,
+          "y": 0.0,
+          "speed": 20
+        },
+        {
+          "x": -127.049,
+          "z": 298.214,
+          "y": 0.0,
+          "speed": 20
+        },
+        {
+          "x": -129.373,
+          "z": 305.679,
+          "y": 0.0,
+          "speed": 20
+        },
+        {
+          "x": -129.794,
+          "z": 311.77,
+          "y": 0.0,
+          "speed": 20
+        },
+        {
+          "x": -128.815,
+          "z": 317.75,
+          "y": 0.0,
+          "speed": 20
+        },
+        {
+          "x": -126.821,
+          "z": 322.5,
+          "y": 0.0,
+          "speed": 20
+        },
+        {
+          "x": -124.479,
+          "z": 328.139,
+          "y": 0.0,
+          "speed": 20.5
+        },
+        {
+          "x": -122.394,
+          "z": 339.014,
+          "y": 0.0,
+          "speed": 21
         },
         {
           "x": -120.05930487648068,
           "z": 353.27297465536594,
           "y": 0.0,
-          "speed": 22
+          "speed": 21
         }
       ],
       "entry_gate": 7,
@@ -3314,12 +3362,13 @@
       "exit_strength": 5,
       "exit_duration": 0.5,
       "reward": "amp",
-      "label": "AMP CUT",
+      "label": "FOUNDRY LANE",
       "ai_trait": "drift_skill",
       "entry_width": 9.0,
       "entry_u": 0.8,
+      "ai_line_mistakes": 3.0,
       "wall_penalty": {
-        "min_severity": 7.0,
+        "min_severity": 4.0,
         "speed_factor": 0.55,
         "cooldown": 1.0
       },
@@ -6645,6 +6694,41 @@
       "yaw": 6.0991
     },
     {
+      "id": "foundry_gate_1",
+      "asset": "assets/processed/metal/foundry-lane-board.glb",
+      "position": {
+        "x": -134.182,
+        "y": 0.0,
+        "z": 267.03
+      },
+      "yaw": 3.3975,
+      "scale": [
+        1.061,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "foundry_rack_1",
+      "asset": "assets/processed/metal/amp-rack-tower.glb",
+      "position": {
+        "x": -118.638,
+        "y": 0.0,
+        "z": 289.567
+      },
+      "yaw": -1.5281
+    },
+    {
+      "id": "foundry_rack_2",
+      "asset": "assets/processed/metal/amp-rack-tower.glb",
+      "position": {
+        "x": -137.036,
+        "y": 0.0,
+        "z": 312.108
+      },
+      "yaw": 1.6174
+    },
+    {
       "id": "canyon_amp_1",
       "asset": "assets/processed/metal/speaker-tower-giant-b.glb",
       "position": {
@@ -7128,91 +7212,31 @@
       "id": "cut_amp_1",
       "asset": "assets/processed/metal/amp-wall-b.glb",
       "position": {
-        "x": -123.359,
+        "x": -121.732,
         "y": 0.0,
-        "z": 275.884
+        "z": 273.271
       },
-      "yaw": -1.4085
+      "yaw": -1.103
     },
     {
       "id": "cut_amp_2",
       "asset": "assets/processed/metal/amp-wall-a.glb",
       "position": {
-        "x": -120.346,
+        "x": -117.527,
         "y": 0.0,
-        "z": 294.283
+        "z": 296.915
       },
-      "yaw": -1.4085
+      "yaw": -1.71
     },
     {
       "id": "cut_amp_3",
       "asset": "assets/processed/metal/amp-wall-b.glb",
       "position": {
-        "x": -117.333,
+        "x": -120.267,
         "y": 0.0,
-        "z": 312.682
+        "z": 312.71
       },
       "yaw": -1.4085
-    },
-    {
-      "id": "foundry_rack_1",
-      "asset": "assets/processed/metal/amp-rack-tower.glb",
-      "position": {
-        "x": -129.94,
-        "y": 0.0,
-        "z": 279.324
-      },
-      "yaw": -1.4085,
-      "scale": [
-        1.0,
-        1.0,
-        0.74
-      ],
-      "collision_boxes": [
-        {
-          "id": "body",
-          "position": {
-            "x": 0.0,
-            "y": 1.2,
-            "z": 0.0
-          },
-          "size": [
-            3.3,
-            2.4,
-            2.0
-          ]
-        }
-      ]
-    },
-    {
-      "id": "foundry_rack_2",
-      "asset": "assets/processed/metal/amp-rack-tower.glb",
-      "position": {
-        "x": -128.256,
-        "y": 0.0,
-        "z": 316.832
-      },
-      "yaw": 1.7331,
-      "scale": [
-        1.0,
-        1.0,
-        0.74
-      ],
-      "collision_boxes": [
-        {
-          "id": "body",
-          "position": {
-            "x": 0.0,
-            "y": 1.2,
-            "z": 0.0
-          },
-          "size": [
-            3.3,
-            2.4,
-            2.0
-          ]
-        }
-      ]
     },
     {
       "id": "canyon_chevron_1",
@@ -11534,15 +11558,15 @@
       "id": "mouth_wall_2",
       "asset": "assets/processed/metal/iron-barrier-a.glb",
       "position": {
-        "x": -137.985,
+        "x": -137.82,
         "y": 0.0,
-        "z": 271.0
+        "z": 270.796
       },
       "yaw": -0.6776,
       "scale": [
         1.0,
         1.0,
-        0.3
+        0.417
       ],
       "collision_boxes": [
         {
@@ -11555,7 +11579,7 @@
           "size": [
             0.5,
             1.5,
-            1.651
+            2.177
           ]
         }
       ]
@@ -11564,71 +11588,11 @@
       "id": "mouth_wall_3",
       "asset": "assets/processed/metal/iron-barrier-a.glb",
       "position": {
-        "x": -133.723,
+        "x": -133.843,
         "y": 0.0,
-        "z": 319.944
+        "z": 319.891
       },
       "yaw": 1.155,
-      "scale": [
-        1.0,
-        1.0,
-        1.118
-      ],
-      "collision_boxes": [
-        {
-          "id": "body",
-          "position": {
-            "x": 0.0,
-            "y": 0.65,
-            "z": 0.0
-          },
-          "size": [
-            0.5,
-            1.5,
-            5.33
-          ]
-        }
-      ]
-    },
-    {
-      "id": "mouth_wall_4",
-      "asset": "assets/processed/metal/iron-barrier-a.glb",
-      "position": {
-        "x": -129.638,
-        "y": 0.0,
-        "z": 321.976
-      },
-      "yaw": 1.0023,
-      "scale": [
-        1.0,
-        1.0,
-        0.3
-      ],
-      "collision_boxes": [
-        {
-          "id": "body",
-          "position": {
-            "x": 0.0,
-            "y": 0.65,
-            "z": 0.0
-          },
-          "size": [
-            0.5,
-            1.5,
-            1.651
-          ]
-        }
-      ]
-    },
-    {
-      "id": "mouth_wall_5",
-      "asset": "assets/processed/metal/iron-barrier-a.glb",
-      "position": {
-        "x": -118.428,
-        "y": 0.0,
-        "z": 331.486
-      },
-      "yaw": 0.6968,
       "scale": [
         1.0,
         1.0,
@@ -11651,7 +11615,37 @@
       ]
     },
     {
-      "id": "mouth_wall_6",
+      "id": "mouth_wall_4",
+      "asset": "assets/processed/metal/iron-barrier-a.glb",
+      "position": {
+        "x": -118.512,
+        "y": 0.0,
+        "z": 331.386
+      },
+      "yaw": 0.6968,
+      "scale": [
+        1.0,
+        1.0,
+        1.118
+      ],
+      "collision_boxes": [
+        {
+          "id": "body",
+          "position": {
+            "x": 0.0,
+            "y": 0.65,
+            "z": 0.0
+          },
+          "size": [
+            0.5,
+            1.5,
+            5.33
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mouth_wall_5",
       "asset": "assets/processed/metal/iron-barrier-a.glb",
       "position": {
         "x": 134.003,
@@ -11681,7 +11675,7 @@
       ]
     },
     {
-      "id": "mouth_wall_7",
+      "id": "mouth_wall_6",
       "asset": "assets/processed/metal/iron-barrier-a.glb",
       "position": {
         "x": 135.552,
@@ -11711,7 +11705,7 @@
       ]
     },
     {
-      "id": "mouth_wall_8",
+      "id": "mouth_wall_7",
       "asset": "assets/processed/metal/iron-barrier-a.glb",
       "position": {
         "x": 135.292,
@@ -11741,7 +11735,7 @@
       ]
     },
     {
-      "id": "mouth_wall_9",
+      "id": "mouth_wall_8",
       "asset": "assets/processed/metal/iron-barrier-a.glb",
       "position": {
         "x": 162.128,
@@ -11771,7 +11765,7 @@
       ]
     },
     {
-      "id": "mouth_wall_10",
+      "id": "mouth_wall_9",
       "asset": "assets/processed/metal/iron-barrier-a.glb",
       "position": {
         "x": 166.86,
@@ -11801,7 +11795,7 @@
       ]
     },
     {
-      "id": "mouth_wall_11",
+      "id": "mouth_wall_10",
       "asset": "assets/processed/metal/iron-barrier-a.glb",
       "position": {
         "x": 178.077,
@@ -11831,7 +11825,7 @@
       ]
     },
     {
-      "id": "mouth_wall_12",
+      "id": "mouth_wall_11",
       "asset": "assets/processed/metal/iron-barrier-a.glb",
       "position": {
         "x": -12.72,
@@ -11861,7 +11855,7 @@
       ]
     },
     {
-      "id": "mouth_wall_13",
+      "id": "mouth_wall_12",
       "asset": "assets/processed/metal/iron-barrier-a.glb",
       "position": {
         "x": -12.555,
@@ -11891,7 +11885,7 @@
       ]
     },
     {
-      "id": "mouth_wall_14",
+      "id": "mouth_wall_13",
       "asset": "assets/processed/metal/iron-barrier-a.glb",
       "position": {
         "x": 30.993,
@@ -11921,7 +11915,7 @@
       ]
     },
     {
-      "id": "mouth_wall_15",
+      "id": "mouth_wall_14",
       "asset": "assets/processed/metal/iron-barrier-a.glb",
       "position": {
         "x": 16.893,
@@ -13290,6 +13284,7 @@
     "assets/processed/metal/forge-press-frame.glb",
     "assets/processed/metal/forge-wall-a.glb",
     "assets/processed/metal/forge-wall-b.glb",
+    "assets/processed/metal/foundry-lane-board.glb",
     "assets/processed/metal/giant-guitar.glb",
     "assets/processed/metal/grandstand-iron-crowd-b.glb",
     "assets/processed/metal/grandstand-iron-crowd-c.glb",
@@ -13702,6 +13697,25 @@
       "priority": 2.0,
       "music": {
         "energy": 0.3,
+        "pulse": 0.2
+      }
+    },
+    {
+      "position": [
+        -125.88,
+        5.0,
+        289.88
+      ],
+      "color": [
+        1,
+        0.45,
+        0.12
+      ],
+      "radius": 14,
+      "intensity": 2.0,
+      "priority": 2.0,
+      "music": {
+        "energy": 0.35,
         "pulse": 0.2
       }
     },

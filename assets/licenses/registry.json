@@ -1374,6 +1374,14 @@
       "source": "Blender masters assets/blender/metal/grandstand-iron-crowd-b.blend, assets/blender/metal/grandstand-iron-crowd-c.blend and assets/blender/metal/crowd-iron-group-b.blend, made in the live Blender MCP session (Sprint 6 I01-T04) from the project's own A05 spectator modules; no third-party geometry",
       "output": "assets/processed/metal/grandstand-iron-crowd-b.glb; assets/processed/metal/grandstand-iron-crowd-c.glb; assets/processed/metal/crowd-iron-group-b.glb",
       "modifications": "Two variants of the same 103 spectators so neighbouring Iron Chorus stands never show the same crowd: grandstand-iron-crowd-b is mirrored left to right (winding flipped, normals outward) with the tops recoloured inside the Iron Chorus clothing family (seed 11); grandstand-iron-crowd-c keeps the layout with another recolouring (seed 29). Triangle count, origin and footprint unchanged (10,506 triangles); skin, hair and legs unchanged. Follow-up on the owner's approval (2026-12-12): crowd-iron-group-b is the A05 standing group mirrored left to right with tops and hair swapped between its six fans (684 triangles, unchanged)."
+    },
+    {
+      "id": "iron-chorus-foundry-lane-board-i01-t05",
+      "creator": "Project contributors",
+      "license": "LicenseRef-Project-Original",
+      "source": "Blender master assets/blender/metal/foundry-lane-board.blend, made in the live Blender MCP session (Sprint 6 I01-T05 follow-up) from the project's own shortcut-board master; no third-party geometry",
+      "output": "assets/processed/metal/foundry-lane-board.glb",
+      "modifications": "Name board of the Foundry Lane (route amp_cut): the shortcut-board frame and posts, the board raised to 3.4 m (frame 3.8 m), its SHORTCUT letters replaced by FOUNDRY / LANE in the same slanted stroke style (gold), dark board face, orange frame, two orange chevrons; one Surface material with COLOR_0 vertex colours, no textures, 632 triangles, joined into one mesh for export. shortcut-board itself is unchanged; assets/source unchanged."
     }
   ]
 }

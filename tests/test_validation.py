@@ -131,26 +131,40 @@ class ContentValidation(unittest.TestCase):
             gap=abs(lateral(nearest['x'],nearest['z'])-lateral(crate['position']['x'],crate['position']['z']))-half
             self.assertGreaterEqual(gap,1.2,crate['id']+': the route line clears the crate')
 
-    def test_amp_cut_racks_pinch_entry_and_exit(self):
-        # Sprint 6 I01-T05 (Foundry Lane = the Amp Cut): one rack tower on the right wall behind the mouth, one on the left wall before the merge.
-        # Each carries a collision box inside the corridor, leaves a lane a kart fits through and stays clear of the route line (the corridor centre).
+    def test_foundry_lane_is_a_walled_s_with_its_towers_outside(self):
+        # Sprint 6 I01-T05 follow-up (FOUNDRY LANE = route amp_cut): the corridor is an S between its walls, nothing solid stands in the lane.
+        # The mouth leg keeps its length (the flared entry gate stays put), the S turns both ways by 15+ degrees, and the last legs run on the chord.
+        # The rack towers stand behind the outside walls, no collision box, front to the lane; the name board spans the corridor on the wall line.
         route=next(r for r in self.track['shortcuts'] if r['id']=='amp_cut')
-        racks=sorted((l for l in self.track['landmarks'] if l['id'].startswith('foundry_rack')),key=lambda l:l['id'])
-        self.assertEqual(len(racks),2)
-        pts=route['points']; a,b=pts[0],pts[-1]; dx,dz=b['x']-a['x'],b['z']-a['z']; length=math.hypot(dx,dz)
-        def lateral(x,z): return ((x-a['x'])*dz-(z-a['z'])*dx)/length
-        def along(x,z): return ((x-a['x'])*dx+(z-a['z'])*dz)/length/length
-        sides=[]
+        self.assertEqual((route['name'],route['label']),('FOUNDRY LANE','FOUNDRY LANE'))
+        pts=route['points']
+        a,b=pts[0],pts[-1]; dx,dz=b['x']-a['x'],b['z']-a['z']; chord=math.hypot(dx,dz)
+        self.assertAlmostEqual(math.hypot(pts[1]['x']-a['x'],pts[1]['z']-a['z']),chord/4,delta=.2)
+        heads=[math.atan2(q['x']-p['x'],q['z']-p['z']) for p,q in zip(pts,pts[1:])]
+        rel=[math.degrees(math.atan2(math.sin(h-heads[0]),math.cos(h-heads[0]))) for h in heads]
+        self.assertGreater(max(rel),15); self.assertLess(min(rel),-15)
+        self.assertLess(abs(rel[-1]),.5); self.assertLess(abs(rel[-2]),2.0)
+        def corridor_distance(x,z):
+            best=1e9
+            for p,q in zip(pts,pts[1:]):
+                ex,ez=q['x']-p['x'],q['z']-p['z']; u=max(0,min(1,((x-p['x'])*ex+(z-p['z'])*ez)/(ex*ex+ez*ez)))
+                best=min(best,math.hypot(x-p['x']-ex*u,z-p['z']-ez*u))
+            return best
+        racks=[l for l in self.track['landmarks'] if l['id'].startswith('foundry_rack')]
+        self.assertGreaterEqual(len(racks),2)
         for rack in racks:
-            box=rack['collision_boxes'][0]; half=box['size'][2]/2
-            x,z=rack['position']['x'],rack['position']['z']; lat=lateral(x,z); sides.append((along(x,z),lat>0))
-            self.assertLessEqual(abs(lat)+half,route['width']/2+.15,rack['id']+': inside the corridor')
-            self.assertGreaterEqual(route['width']/2+(abs(lat)-half),3.2,rack['id']+': a kart-wide lane stays free')
+            x,z=rack['position']['x'],rack['position']['z']
+            self.assertNotIn('collision_boxes',rack)
+            self.assertGreaterEqual(corridor_distance(x,z)-1.4,route['width']/2+.35+.25+1.0,rack['id']+': behind the corridor wall')
+            facing=(math.sin(rack['yaw']),math.cos(rack['yaw']))
             nearest=min(pts,key=lambda q:math.hypot(q['x']-x,q['z']-z))
-            self.assertGreaterEqual(abs(lateral(nearest['x'],nearest['z'])-lat)-half,1.19,rack['id']+': the route line clears the rack (1.2 m, positions in mm)')
-        sides.sort()
-        self.assertTrue(.25<sides[0][0]<.5 and .5<sides[1][0]<.8,sides)
-        self.assertNotEqual(sides[0][1],sides[1][1],'entry and exit pinch from opposite walls')
+            self.assertGreater(facing[0]*(nearest['x']-x)+facing[1]*(nearest['z']-z),0,rack['id']+': its front faces the lane')
+        gates=[l for l in self.track['landmarks'] if l['id'].startswith('foundry_gate')]
+        self.assertEqual(len(gates),1)
+        gate=gates[0]; self.assertNotIn('collision_boxes',gate)
+        self.assertAlmostEqual(math.hypot(gate['position']['x']-pts[1]['x'],gate['position']['z']-pts[1]['z']),0,delta=.01)
+        self.assertGreater(gate['scale'][0]*3.36,route['width']/2+.3,'the board posts stand on the corridor walls, not in the lane')
+        self.assertFalse(any(l['id'].startswith('foundry') and l.get('collision_boxes') for l in self.track['landmarks']))
 
     def test_landmark_source_fingerprint(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -181,8 +195,8 @@ class ContentValidation(unittest.TestCase):
             return True
         main=geometry(self.track)[0]; surfaces=main+route_geometry(self.track)
         for name,x,y,z,w,h,d,yaw,pitch in landmark_geometry(self.track):
-            # The Backstage Cut crates and the Foundry Lane rack towers stand in their corridors on purpose (see the obstacle tests): they only keep off the main road.
-            for rx,ry,rz,rw,rh,rd,ra,rp in (main if name.startswith(('cut_crate','foundry_rack')) else surfaces):
+            # The Backstage Cut crates stand in their corridor on purpose (see the obstacle test): they only keep off the main road.
+            for rx,ry,rz,rw,rh,rd,ra,rp in (main if name.startswith('cut_crate') else surfaces):
                 self.assertFalse(overlaps((x,z,w,d,yaw),(rx,rz,rw,rd,ra)),name)
 
     def test_music_palette_controls_use_section_and_remix(self):

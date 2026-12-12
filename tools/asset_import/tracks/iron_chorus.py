@@ -37,6 +37,9 @@ GUESS = (10.0, 10.0, -65.7)
 BOUNDS = [(0, 300), (0, 300), (-90, 90)]
 
 
+# (u along the chord, v lateral right+, y, AI speed) of the Foundry Lane (Amp Cut) corridor, Sprint 6 I01-T05 follow-up: behind the 29 m mouth leg
+# (unchanged, so the entry gate stays put) an S of 5-8 m legs swings 4.5 m east, 3 m west and back onto the chord 25 m before the merge.
+FOUNDRY_LANE = [(0, 0, 0, 21), (0.25, 0, 0, 21), (0.318, 1.5, 0, 21), (0.386, 4.0, 0, 20), (0.455, 4.5, 0, 20), (0.524, 2.0, 0, 20), (0.584, -1.5, 0, 20), (0.635, -2.9, 0, 20), (0.687, -2.9, 0, 20), (0.73, -1.7, 0, 20), (0.781, -0.3, 0, 20.5), (0.876, 0, 0, 21), (1, 0, 0, 21)]
 DESCENT_EASE = 24.0                             # m of grade ramp at the top and at the foot of the descent (the grade used to jump 0 -> -8.3 % in one node)
 
 
@@ -229,11 +232,14 @@ def features(ctx):
                           6.0, kind='corridor', timeout=9, exit_strength=6, exit_duration=.6, reward='backstage', label='BACKSTAGE CUT',
                           ai_trait='shortcut_usage', entry_width=7.0, entry_u=.94,
                           wall_penalty=dict(min_severity=6.5, speed_factor=.5, cooldown=1.0))
-    amp = ctx.route('amp_cut', 'AMP CUT', 'cut_a_entry', 'cut_a_exit',
-                    [(0, 0, 0, 21), (.25, 0, 0, 22), (.5, 0, 0, 22), (.75, 0, 0, 22), (1, 0, 0, 22)],
-                    6.4, kind='corridor', timeout=8, exit_strength=5, exit_duration=.5, reward='amp', label='AMP CUT',
-                    ai_trait='drift_skill', entry_width=9.0, entry_u=.8,
-                    wall_penalty=dict(min_severity=7.0, speed_factor=.55, cooldown=1.0))
+    # Sprint 6 I01-T05, FOUNDRY LANE (route id amp_cut): the corridor no longer continues the straight but runs the S of FOUNDRY_LANE (the walls
+    # follow the points). A hit from 4 m/s fails the route and takes 45 % of the speed; ai_line_mistakes lets the AI's own line slips reach the
+    # corridor (x3, game/core/ai/special.lua), so it fails now and then too (census: 2 of 418 entries, 0 before).
+    amp = ctx.route('amp_cut', 'FOUNDRY LANE', 'cut_a_entry', 'cut_a_exit',
+                    FOUNDRY_LANE,
+                    6.4, kind='corridor', timeout=8, exit_strength=5, exit_duration=.5, reward='amp', label='FOUNDRY LANE',
+                    ai_trait='drift_skill', entry_width=9.0, entry_u=.8, ai_line_mistakes=3.0,
+                    wall_penalty=dict(min_severity=4.0, speed_factor=.55, cooldown=1.0))
     lane_row = m['cut_a_exit'] + 3
     lanes = [dict(id=f'amp_lane_{k}', node=ctx.node_after(lane_row, meters), offset=off, width=3.4, length=6.0, period=4, phase=ph,
                   duty=.5, strength=10, duration=.9)
