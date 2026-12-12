@@ -228,6 +228,15 @@ def route_geometry(track):
                 before = yaws[i - 1] if i and not legs[i - 1][0].get('air') else yaws[i]
                 after = yaws[i + 1] if i + 1 < len(legs) and not legs[i + 1][0].get('air') else yaws[i]
                 x, z, box = widen(x, z, length, yaws[i], route['width'] / 2, before, yaws[i], yaws[i], after, cap=1.2)
+            if route.get('deck_pit') and not a.get('open') and max(a.get('y', 0), b.get('y', 0)) > .05:
+                # A solid ramp (Sprint 6 I01-T06, `deck_pit`): the leg is a block from below the ground up to the deck plane, so nothing gets under it
+                # and its end face closes the pit beneath the open legs. The block hangs from the deck plane along its normal.
+                tall, slope = max(a.get('y', 0), b.get('y', 0)) + .4, math.atan2(dy, length)
+                shift = tall / 2 * math.sin(slope)
+                pieces.append((x + math.sin(math.atan2(dx, dz)) * shift, (a.get('y', 0) + b.get('y', 0)) / 2 - tall / 2 * math.cos(slope),
+                               z + math.cos(math.atan2(dx, dz)) * shift, route['width'], tall, math.hypot(box, dy) + .4,
+                               math.atan2(dx, dz), -slope))
+                continue
             pieces.append((x, (a.get('y', 0) + b.get('y', 0)) / 2 - .12,
                            z, route['width'], .24, math.hypot(box, dy) + .4,
                            math.atan2(dx, dz), -math.atan2(dy, length)))
@@ -337,13 +346,20 @@ def ramp_supports(track):
 
 
 def route_walls(track):
-    """Both side walls of ground-level corridors, except where they would sit on the main road."""
+    """Both side walls of ground-level corridors, except where they would sit on the main road.
+
+    A bridge route with `deck_pit` (Sprint 6 I01-T06, BACKSTAGE BRIDGE) is walled the same way on every leg that is not flagged `open` (its mouth, its solid
+    ramps, its merge); under the open legs the walls stand on the ground `deck_pit.offset` metres beyond the deck edge, `deck_pit.height` high, and a
+    cross piece at each change joins the two lines: a kart that falls off the deck lands in a closed pit (route failed, recovered) and never reaches the
+    infield."""
     pieces = []
     for route in track.get('shortcuts', []):
-        if route.get('kind') != 'corridor':
+        pit = route.get('deck_pit')
+        if route.get('kind') != 'corridor' and not pit:
             continue
         legs = list(zip(route['points'], route['points'][1:]))
         yaws = [math.atan2(b['x'] - a['x'], b['z'] - a['z']) for a, b in legs]
+        opened = [bool(pit and a.get('open')) for a, _ in legs]
         for i, (a, b) in enumerate(legs):
             dx, dz = b['x'] - a['x'], b['z'] - a['z']
             length = math.hypot(dx, dz)
@@ -352,16 +368,27 @@ def route_walls(track):
             for k in range(count):
                 cx, cz = a['x'] + dx / length * step * (k + .5), a['z'] + dz / length * step * (k + .5)
                 for sign in (-1, 1):
-                    offset = sign * (route['width'] / 2 + .35)
+                    offset = sign * (route['width'] / 2 + (pit['offset'] if opened[i] else .35))
                     # a kinked corridor leaves a gap on the outside of every kink (see geometry(): wall_miter): the first / last piece of a leg reaches to the mitre
-                    start = mitre(yaws[i - 1], yaw, offset) if track.get('corner_miter') and k == 0 and i else 0.0
-                    end = mitre(yaw, yaws[i + 1], offset) if track.get('corner_miter') and k == count - 1 and i + 1 < len(legs) else 0.0
+                    start = mitre(yaws[i - 1], yaw, offset) if track.get('corner_miter') and k == 0 and i and opened[i - 1] == opened[i] else 0.0
+                    end = mitre(yaw, yaws[i + 1], offset) if track.get('corner_miter') and k == count - 1 and i + 1 < len(legs) and opened[i + 1] == opened[i] else 0.0
                     px, pz = cx + math.sin(yaw) * (end - start) / 2, cz + math.cos(yaw) * (end - start) / 2
                     x, z = px + math.cos(yaw) * offset, pz - math.sin(yaw) * offset
                     if main_distance(track, x, z) <= .6:
                         continue
+                    if opened[i]:
+                        pieces.append((x, pit['height'] / 2, z, .5, pit['height'], step + .3 + start + end, yaw, 0))
+                        continue
                     base = (a.get('y', 0) + b.get('y', 0)) / 2
                     pieces.append((x, .65 + base if base else .65, z, .5, 1.5, step + .3 + start + end, yaw, 0))
+        for i in range(1, len(legs)):
+            if opened[i] == opened[i - 1]:
+                continue
+            p, yaw = legs[i][0], yaws[i] if opened[i] else yaws[i - 1]
+            inner, outer = route['width'] / 2, route['width'] / 2 + pit['offset'] + .25
+            for sign in (-1, 1):
+                mid = sign * (inner + outer) / 2
+                pieces.append((p['x'] + math.cos(yaw) * mid, pit['height'] / 2, p['z'] - math.sin(yaw) * mid, .5, pit['height'], outer - inner, yaw + math.pi / 2, 0))
     return pieces
 
 

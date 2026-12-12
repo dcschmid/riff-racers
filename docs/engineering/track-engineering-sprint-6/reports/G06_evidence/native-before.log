@@ -1,0 +1,46 @@
+=== iron_chorus heavy_rain
+FIELD PASS iron_chorus headliner 731 12 racers 177.2 wall seconds
+FIELD PASS iron_chorus headliner 731 12 racers 195.5 wall seconds
+
+case             scenario        changes peak p peak w peak s     mean     d%  gap12  spread recov walls cont warn err
+dry              dry                   -      -      -      -   151.84  +0.00   1.01   13.76     0     0   10    1  36
+state-heavy_rain forced                0   1.00   1.00   0.00   165.66  +9.11   1.62   19.25     0    14   37    1  40
+
+2 races, 0 failed
+=== razorline_riot heavy_rain
+FIELD PASS razorline_riot headliner 731 12 racers 187.2 wall seconds
+FIELD PASS razorline_riot headliner 731 12 racers 204.5 wall seconds
+
+case             scenario        changes peak p peak w peak s     mean     d%  gap12  spread recov walls cont warn err
+dry              dry                   -      -      -      -   158.55  +0.00   1.63   10.37     0     0   18    1  38
+state-heavy_rain forced                0   1.00   1.00   0.00   167.83  +5.86   2.64   14.58     0    10   17    1  41
+
+2 races, 0 failed
+=== cathedral_of_ash rain
+FIELD PASS cathedral_of_ash headliner 731 12 racers 211.0 wall seconds
+FIELD PASS cathedral_of_ash headliner 731 12 racers 223.3 wall seconds
+
+case             scenario        changes peak p peak w peak s     mean     d%  gap12  spread recov walls cont warn err
+dry              dry                   -      -      -      -   197.73  +0.00   2.06   13.14     0     2   16    1  43
+state-rain       forced                0   0.65   0.85   0.00   206.77  +4.57   3.25   19.76     3    23   23    1  46
+
+2 races, 0 failed
+=== machine_reign heavy_rain
+FIELD PASS machine_reign headliner 731 12 racers 203.8 wall seconds
+FIELD PASS machine_reign headliner 731 12 racers 216.0 wall seconds
+
+case             scenario        changes peak p peak w peak s     mean     d%  gap12  spread recov walls cont warn err
+dry              dry                   -      -      -      -   191.28  +0.00   0.50   13.46     0     0   17    1  42
+state-heavy_rain forced                0   1.00   1.00   0.00   206.77  +8.10   1.03    7.36     0     7   37    1  44
+
+2 races, 0 failed
+=== frostfire_run heavy_snow
+FIELD PASS frostfire_run headliner 731 12 racers 204.3 wall seconds
+FIELD PASS frostfire_run headliner 731 12 racers 228.0 wall seconds
+
+case             scenario        changes peak p peak w peak s     mean     d%  gap12  spread recov walls cont warn err
+dry              dry                   -      -      -      -   194.75  +0.00   0.52    9.69     0     0   17    1  42
+state-heavy_snow forced                0   1.00   0.00   1.00   214.20  +9.99   2.76   16.44     1     5   34    1  46
+
+2 races, 0 failed
+native series fail=1

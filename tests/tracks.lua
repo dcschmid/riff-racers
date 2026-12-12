@@ -5,6 +5,7 @@ local content=require 'game.content.catalog'
 local overlay=require 'game.core.overlay'
 local harness=require 'tests.lap_harness'
 local runtime=require 'game.main.runtime'
+local guard=require 'tests.step_guard'      -- no unannounced move in any step (G07)
 local manager=require 'game.core.race.manager'
 local query=require 'game.core.track.query'
 local events=require 'game.core.audio.events'
@@ -126,5 +127,6 @@ for cid,cup in pairs((shard==nil or shard=='cups') and cups or {}) do
         check(championship.add(c,{race_id=cid..'_'..i,track_id=rid,standings={{entrant_id=1,driver_id='mika_blaze',status='finished',position=1,championship_points=25}}}),cid..': cup accepts '..rid)
     end
 end
-print(string.format('TRACKS PASS: %d registry-wide gate, grid, AI field, route, recovery and pace assertions over %d tracks',checks,#selected))
+if #selected>0 then check(guard.steps>0,'the step guard watched the races') end
+print(string.format('TRACKS PASS: %d registry-wide gate, grid, AI field, route, recovery and pace assertions over %d tracks; longest game step %.2f m in %d steps',checks,#selected,guard.worst,guard.steps))
 return checks

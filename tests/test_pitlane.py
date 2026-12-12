@@ -1,4 +1,4 @@
-import copy, json, sys, unittest
+import copy, json, math, sys, unittest
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools/validation'))
@@ -78,24 +78,170 @@ class PitLaneValidation:
         self.assertTrue(any('bays' in e for e in self.errors(bays)))
         self.assertTrue(any('marker' in e for e in self.errors(hook)))
 
+    # Sprint 6 P01: the way into the lane.
+    def test_reject_a_lane_that_does_not_start_on_the_racing_line(self):
+        def moved(t):
+            for p in t['pitlane']['points']: p['x'] += 6.0
+        self.assertTrue(any('from the racing line' in e for e in self.errors(moved)))
+
+    def test_reject_an_exit_that_pushes_across_the_racing_line(self):
+        def swung(t):
+            pts = t['pitlane']['points']
+            pts[-1]['x'] += 6.0 * math.cos(math.pi / 3); pts[-1]['z'] += 6.0 * math.sin(math.pi / 3)
+        self.assertTrue(any('pushed across' in e for e in self.errors(swung)))
+
+    def test_reject_an_exit_that_ends_off_the_road(self):
+        def far(t):
+            for p in t['pitlane']['points'][-3:]: p['x'] += 14.0
+        self.assertTrue(any('pit exit: the lane ends' in e for e in self.errors(far)))
+
+    def test_reject_an_exit_walled_in_to_its_end(self):
+        def walled(t):
+            pit = t['pitlane']
+            run = sum(math.hypot(b['x'] - a['x'], b['z'] - a['z']) for a, b in zip(pit['points'], pit['points'][1:]))
+            wall = []
+            for k in range(0, 46, 3):
+                x, z = pitlane.lane_station(pit, run - 45 + k)
+                n = t['points'][pitlane._nearest_node(t, x, z)]
+                wall.append([x + .5 * (n['x'] - x), z + .5 * (n['z'] - z)])
+            pit.setdefault('walls', []).append({'id': 'test_wall', 'points': wall})
+        self.assertTrue(any('open towards the racing line' in e for e in self.errors(walled)))
+
+    def test_reject_an_exit_that_drops_the_kart_in_at_a_crawl(self):
+        def slow(t):
+            for p in t['pitlane']['points'][-4:]: p['speed'] = 5.0
+        self.assertTrue(any('below 70%' in e for e in self.errors(slow)))
+
+    def test_reject_an_entry_that_needs_a_turn_round(self):
+        def back(t):
+            pts = t['pitlane']['points']
+            pts[1]['x'], pts[1]['z'] = 2 * pts[0]['x'] - pts[1]['x'], 2 * pts[0]['z'] - pts[1]['z']
+        self.assertTrue(any('turn round' in e for e in self.errors(back)))
+
+    def test_reject_a_hairpin_in_the_lane(self):
+        def hairpin(t):
+            pts = t['pitlane']['points']
+            pts[10]['x'], pts[10]['z'] = pts[8]['x'], pts[8]['z']
+        self.assertTrue(any('hairpin' in e for e in self.errors(hairpin)))
+
+    def test_reject_a_lane_that_enters_faster_than_the_road(self):
+        def fast(t): t['pitlane']['points'][0]['speed'] = 60.0
+        self.assertTrue(any('faster than the racing line' in e for e in self.errors(fast)))
+
+    def test_reject_a_lane_without_a_limit(self):
+        def free(t):
+            for p in t['pitlane']['points']: p['speed'] = 19.0
+        self.assertTrue(any('no limit' in e for e in self.errors(free)))
+
+    def test_reject_a_limit_that_starts_long_before_its_gantry(self):
+        def early(t):
+            pit = t['pitlane']
+            gate = next(m for m in pit['markers'] if m['kind'] == 'speed_start')
+            gate['s'] += 30.0
+        self.assertTrue(any('before the speed_start marker' in e for e in self.errors(early)))
+
+    def test_reject_a_lane_that_speeds_up_before_the_bays(self):
+        def faster(t): t['pitlane']['points'][14]['speed'] = 25.0
+        self.assertTrue(any('speeds up again' in e for e in self.errors(faster)))
+
+    def test_reject_a_missing_wall_between_lane_and_road(self):
+        def open_side(t):
+            t['pitlane']['walls'] = [w for w in t['pitlane']['walls'] if w.get('side') != 1]
+        self.assertTrue(any('no wall between lane and racing road' in e for e in self.errors(open_side)))
+
+    def test_reject_missing_or_moved_entry_signs(self):
+        def no_sign(t): t['landmarks'] = [m for m in t['landmarks'] if not m['id'].startswith('pit_sign_entry')]
+        def no_gantry(t): t['landmarks'] = [m for m in t['landmarks'] if 'pit_gantry_entry' not in m['id']]
+        def moved(t):
+            for m in t['landmarks']:
+                if 'pit_gantry_entry' in m['id']: m['position']['x'] += 12.0
+        self.assertTrue(any('pit_sign_entry' in e for e in self.errors(no_sign)))
+        self.assertTrue(any('entry gantry landmark' in e for e in self.errors(no_gantry)))
+        self.assertTrue(any('not on the speed_start marker' in e for e in self.errors(moved)))
+
+    def test_reject_slots_that_break_the_twelve_slot_contract(self):
+        def eleven(t): t['pitlane']['bays'].pop()
+        def renamed(t): t['pitlane']['bays'][3]['id'] = 'pit_bay_99'
+        def swapped(t): t['pitlane']['bays'][0]['id'], t['pitlane']['bays'][1]['id'] = t['pitlane']['bays'][1]['id'], t['pitlane']['bays'][0]['id']
+        def uneven(t): t['pitlane']['bays'][5]['s'] += 1.5
+        def shallow(t): t['pitlane']['bays'][2]['zone']['depth'] = 3.0
+        def wide_garage(t): t['pitlane']['bays'][2]['garage']['width'] = 11.5
+        def no_marker(t): t['pitlane']['markers'] = [m for m in t['pitlane']['markers'] if m['id'] != 'pit_bay_04']
+        def narrow(t):
+            for q in t['pitlane']['points']: q['right'] = 1.0
+        def short_run_in(t):
+            for m in t['pitlane']['markers']:
+                if m['id'] == 'pit_speed_start': m['s'] = t['pitlane']['bays'][0]['s'] - 8.0
+        self.assertTrue(any('expected 12 bays' in e for e in self.errors(eleven)))
+        self.assertTrue(any('bay ids must be pit_bay_01' in e for e in self.errors(renamed)))
+        self.assertTrue(any('bay ids must be pit_bay_01' in e for e in self.errors(swapped)))
+        self.assertTrue(any('not evenly spaced' in e for e in self.errors(uneven)))
+        self.assertTrue(any('service pocket is 3.0 m deep' in e for e in self.errors(shallow)))
+        self.assertTrue(any('wider than the bay pitch' in e for e in self.errors(wide_garage)))
+        self.assertTrue(any('exactly one marker of its name' in e for e in self.errors(no_marker)))
+        self.assertTrue(any('stay free beside a stopped kart' in e for e in self.errors(narrow)))
+        self.assertTrue(any('run-in to the first bay' in e for e in self.errors(short_run_in)))
+
+    def test_reject_a_stop_pose_the_pocket_cannot_hold(self):
+        base = json.loads((ROOT / 'game/content/foundation/pitstop.json').read_text())['pitstop']
+
+        def pose_errors(mutate_track=None, **numbers):
+            track = copy.deepcopy(self.track)
+            if mutate_track: mutate_track(track)
+            errors = []
+            pitlane.pose_rules(track, lambda ok, message: ok or errors.append(message), dict(base, **numbers))
+            return errors
+
+        def shallow_garage(t): t['pitlane']['bays'][4]['garage']['depth'] = 3.6
+        def near_wall(t):
+            b = t['pitlane']['bays'][2]
+            t['pitlane']['walls'].append({'id': 'stray', 'points': [[b['x'] + 1.0, b['z'] - 3], [b['x'] + 1.0, b['z'] + 3]]})
+        def short_pocket(t): t['pitlane']['bays'][1]['zone']['width'] = 4.0
+        self.assertEqual(pose_errors(), [])
+        self.assertTrue(any('heading window' in e for e in pose_errors(stop_heading_deg=25.0)))
+        self.assertTrue(any('into the lane' in e or 'garage wall' in e for e in pose_errors(stop_across=0.9)))
+        self.assertTrue(any('along the lane' in e for e in pose_errors(stop_along=2.0)))
+        self.assertTrue(any('neighbouring bays' in e for e in pose_errors(stop_along=4.5)))
+        self.assertTrue(any('garage wall' in e for e in pose_errors(shallow_garage)))
+        self.assertTrue(any('pit wall' in e for e in pose_errors(near_wall)))
+        self.assertTrue(any('along the lane' in e for e in pose_errors(short_pocket)))
+        self.assertTrue(any('dock pace floor' in e for e in pose_errors(dock_floor=1.2)))
+        self.assertTrue(any('halt_speed' in e for e in pose_errors(halt_speed=0.9)))
+        self.assertTrue(any('dock_hold' in e for e in pose_errors(dock_hold=3.0)))
+
+    def test_reject_a_missing_or_misplaced_approach_board(self):
+        def none(t): t['landmarks'] = [m for m in t['landmarks'] if not m['id'].startswith('pit_sign_approach')]
+        def on_road(t):
+            for m in t['landmarks']:
+                if m['id'].startswith('pit_sign_approach'):
+                    i = min(range(len(t['points'])), key=lambda k: (t['points'][k]['x'] - m['position']['x']) ** 2 + (t['points'][k]['z'] - m['position']['z']) ** 2)
+                    m['position']['x'], m['position']['z'] = t['points'][i]['x'], t['points'][i]['z']
+        def too_close(t):
+            e = t['points'][t['pitlane']['entry_node'] - 1]
+            for m in t['landmarks']:
+                if m['id'].startswith('pit_sign_approach'): m['position']['x'], m['position']['z'] = e['x'] + 6.0, e['z'] + 6.0
+        self.assertTrue(any('pit_sign_approach' in e for e in self.errors(none)))
+        self.assertTrue(any('stands on the racing road' in e for e in self.errors(on_road)))
+        self.assertTrue(any('approach board is' in e for e in self.errors(too_close)))
+
 
 class RazorlinePitLane(PitLaneValidation, unittest.TestCase):
     TRACK = 'game/worlds/metal/razorline_riot/track.json'
     GATES = [22, 23, 24, 1, 2]
     SPAN_GATE = 'gate_24'
-    BAYS = 6
+    BAYS = 12
 
 
 class IronChorusPitLane(PitLaneValidation, unittest.TestCase):
     TRACK = 'game/worlds/metal/track.json'
     GATES = [18, 1, 2]
     SPAN_GATE = 'gate_18'
-    BAYS = 10
+    BAYS = 12
     SHORTCUT_ENTRY = 200
 
     def test_extended_markers_for_the_pit_stop_task(self):
         ids = [m['id'] for m in self.track['pitlane']['markers']]
-        for name in ('pit_lane_begin', 'pit_lane_end', 'pit_merge') + tuple(f'pit_bay_{k:02d}' for k in range(1, 11)):
+        for name in ('pit_lane_begin', 'pit_lane_end', 'pit_merge') + tuple(f'pit_bay_{k:02d}' for k in range(1, 13)):
             self.assertIn(name, ids)
         order = {m['id']: m['s'] for m in self.track['pitlane']['markers']}
         self.assertTrue(order['pit_entry'] < order['pit_lane_begin'] < order['pit_bay_01'] < order['pit_bay_10'] < order['pit_lane_end'] <= order['pit_merge'] < order['pit_exit'])

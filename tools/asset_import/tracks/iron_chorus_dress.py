@@ -6,7 +6,7 @@ far-field ring. Kit assets live in assets/processed/metal and are authored in Bl
 import math
 import random
 from layout_features import at
-from layout_props import SIZE, face_yaw, turn_at
+from layout_props import KIT, SIZE, face_yaw, turn_at
 from layout_life import entry
 from track_geometry import main_distance, pit_clearance
 from track_mouths import mouth_walls
@@ -23,11 +23,26 @@ SIZE.update({
     'backstage-hall': (16.0, 44.0), 'flight-case-stack-a': (3.4, 2.4), 'stage-crate': (3.4, 2.3), 'flight-case-stack-b': (6.2, 2.4),
     'rock-mesa-a': (60.0, 30.0), 'rock-spire-cluster': (30.0, 30.0), 'rock-butte': (36.0, 28.0), 'start-grid': (12.0, 14.0), 'vent-rotor': (3.2, 3.2), 'ferris-base': (36.0, 20.0), 'festival-tent-a': (17.0, 17.0),
     'festival-tent-b': (17.0, 17.0), 'festival-tent-c': (17.0, 17.0), 'tour-bus': (3.4, 12.0), 'ground-yard': (70.0, 46.0), 'ground-dirt': (64.0, 50.0),
-    'forge-gear': (13.0, 2.0), 'finish-gantry': (41.0, 6.0), 'forge-silo': (22.0, 11.2), 'backstage-cases': (6.6, 4.0), 'backstage-rack-wall': (6.8, 3.8), 'backstage-truss-lights': (7.8, 3.4), 'backstage-wagon': (3.6, 2.2), 'forge-pipe-bridge': (32.0, 4.0), 'forge-conveyor': (5.2, 30.0), 'forge-ladle': (21.6, 8.0), 'shortcut-board': (8.4, .6),
+    'forge-gear': (13.0, 2.0), 'finish-gantry': (41.0, 6.0), 'forge-silo': (22.0, 11.2), 'backstage-cases': (6.6, 4.0), 'backstage-rack-wall': (6.8, 3.8), 'backstage-truss-lights': (7.8, 3.4), 'backstage-wagon': (3.6, 2.2), 'foundry-lane-board': (8.4, .7), 'forge-pipe-bridge': (32.0, 4.0), 'forge-conveyor': (5.2, 30.0), 'forge-ladle': (21.6, 8.0), 'shortcut-board': (8.4, .6),
     'main-stage-titan': (124.0, 34.0), 'amp-gantry': (38.0, 4.0), 'grandstand-tall-a': (16.6, 14.5), 'grandstand-tall-b': (16.6, 14.5),
     'guitar-monolith': (26.0, 26.0),
     'bridge-pier': (24.0, 5.2), 'grandstand-lite-a': (16.6, 14.5), 'grandstand-lite-b': (16.6, 14.5), 'container-stack-a': (16.6, 3.6), 'container-stack-b': (16.6, 3.6), 'forge-wall-a': (16.0, 9.0), 'forge-wall-b': (16.0, 9.0), 'stage-crate': (3.4, 2.3), 'metal-banner-c': (3.4, 1.6), 'metal-banner-d': (3.4, 1.6), 'light-mast': (6.6, 1.2),
 })
+PA_WING = (84.0, 241.0)     # hung PA array at each end of the stage front (x mirrored, z); the stack wall runs outward from it
+PA_SCALE = 1.6              # the modules are 3-8 m: scaled up to read against the 85 m stage from the grid
+SIZE.update({'iron-pa-truss': (4.0, 2.0), 'iron-pa-stack': (3.1, 1.3)})
+# Sprint 6 I01-T04: every stand is the Iron Chorus module (A04) with its spectators as a second landmark at the same origin. The
+# module keeps the footprint of the old grandstand-lite/-tall stands, so the clearance rules place it exactly where they stood.
+# Three spectator layers with the same 103 people (A: as built, B: mirrored, C: other clothing) alternate along a row, so two
+# neighbouring stands never show the same crowd.
+SIZE.update({'grandstand-iron': (16.6, 14.5), 'crowd-iron-group': (4.2, 1.7), 'crowd-iron-group-b': (4.2, 1.7)})
+FAN_GROUPS = ('crowd-iron-group', 'crowd-iron-group-b')      # A as built, B mirrored with tops and hair swapped between the six fans: they alternate
+STAND = ('grandstand-iron', 16.6, 14.5)
+STAND_CROWDS = ('grandstand-iron-crowd', 'grandstand-iron-crowd-b', 'grandstand-iron-crowd-c')
+NEIGHBOUR = 24.0            # stands closer than this (centre to centre; a row repeats every 17-19 m) never share a spectator layer
+FAN_ZONES = (('arena', 2), ('canyon', 2), ('backstage', 2), ('jump', 2), ('finale', 2))      # standing fan groups on the inside of bends: zone, how many
+FAN_SPACING = 30.0          # metres between two groups at least
+FAN_GAP = 5.5               # metres behind the barrier line: clear of the torches (3.8) and banners (2.6), group depth 1.7 m
 STAGE_SCALE = 1.3           # the stage is scaled up so the LED wall and the skull dominate the start straight
 STAGE = (0.0, 252.0)        # Main Stage front-centre origin; the LED wall faces south toward the start straight and the sweep
 # Flame burners on the Main Stage model (model x, depth y, height z, flame scale, inner core): tower tops, outer stacks, deck-front jets.
@@ -182,6 +197,45 @@ def route_frame(route, u):
         run += ln
     b = pts[-1]
     return b['x'], b['z'], b.get('y', 0), math.atan2(b['x'] - pts[-2]['x'], b['z'] - pts[-2]['z'])
+
+
+def foundry_lane(P, cut):
+    """Sprint 6 I01-T05: the FOUNDRY LANE (route amp_cut) dressing. A name board spans the corridor where the first leg ends (posts on the walls,
+    3 m clearance), and an amp rack tower stands behind the outside wall of each bend of the S with its lit front to the lane, so the
+    turns read from far and a kart running wide sees what it would hit. No collision boxes: the towers stand behind the corridor walls."""
+    pts = cut['points']
+    a, b, c = pts[0], pts[1], pts[2]
+    h0, h1 = math.atan2(b['x'] - a['x'], b['z'] - a['z']), math.atan2(c['x'] - b['x'], c['z'] - b['z'])
+    half = math.atan2(math.sin(h1 - h0), math.cos(h1 - h0))/2      # along the mitre of the first kink, so both posts stand on the wall joints
+    reach = (cut['width']/2 + .35)/math.cos(half)/3.36              # board posts stand 3.36 m off its centre: scale them onto the wall centre lines
+    P.put('foundry_gate', 'foundry-lane-board', b['x'], b['z'], h0 + half + math.pi, y=b.get('y', 0), spans=True, scale=[round(reach, 3), 1, 1])
+    turns = []                                           # (point index, signed turn) at every inner point of the polyline
+    for i in range(1, len(pts) - 1):
+        p, q, r = pts[i - 1], pts[i], pts[i + 1]
+        h0, h1 = math.atan2(q['x'] - p['x'], q['z'] - p['z']), math.atan2(r['x'] - q['x'], r['z'] - q['z'])
+        turns.append((i, math.atan2(math.sin(h1 - h0), math.cos(h1 - h0)), h0, h1))
+    arcs, run = [], []                                   # runs of kinks turning the same way are one bend; its tower stands where half of the bend is turned
+    for t in turns:
+        if abs(t[1]) < .1:
+            continue
+        if run and (run[-1][1] > 0) != (t[1] > 0):
+            arcs.append(run); run = []
+        run.append(t)
+    arcs += [run] if run else []
+    for arc in arcs:
+        if abs(sum(t[1] for t in arc)) < .3:
+            continue
+        total, acc = sum(t[1] for t in arc), 0.0
+        for t in arc:
+            acc += t[1]
+            if abs(acc) >= abs(total)/2 - 1e-6:
+                break
+        i, turn, h0, h1 = t
+        q = pts[i]
+        side = 1 if turn < 0 else -1                     # the outside of a left turn is the right wall
+        mid = h0 + turn/2
+        lat = side*(cut['width']/2 + 2.5 + 1.4 + .15)           # the layout keeps props 2.5 m beyond the corridor half width plus their own half depth
+        P.put('foundry_rack', 'amp-rack-tower', q['x'] + math.cos(mid)*lat, q['z'] - math.sin(mid)*lat, face_yaw(mid, side, 'road'), y=q.get('y', 0))
 
 
 def chord_frame(route, u):
@@ -348,6 +402,44 @@ def guitar_monolith(P, ctx):
             P.occupied.append((wx, wz, 4.0))
 
 
+def fill_stands(P):
+    """I01-T04: the spectator layer of every Iron Chorus stand, a second landmark at the stand's origin and heading. It claims no
+    ground (the stand did). A stand takes the next layer in turn that no stand within NEIGHBOUR metres already shows (placement order
+    jumps between the two sides of a road, so a plain cycle would put the same crowd side by side)."""
+    stand = KIT + STAND[0] + '.glb'
+    done = []                                           # (x, z, layer index)
+    for k, item in enumerate([i for i in P.items if i['asset'] == stand]):
+        x, z = item['position']['x'], item['position']['z']
+        taken = {j for (a, b, j) in done if math.hypot(a - x, b - z) < NEIGHBOUR}
+        layer = next((j % 3 for j in range(k, k + 3) if j % 3 not in taken), k % 3)
+        done.append((x, z, layer))
+        P.items.append(dict(id=item['id'] + '_crowd', asset=KIT + STAND_CROWDS[layer] + '.glb',
+                            position=dict(item['position']), yaw=item['yaw']))
+
+
+def fan_groups(P, ctx):
+    """I01-T04: small standing fan groups (crowd-iron-group A/B alternating, six fans each) on the safe infield, the inside of bends, behind the barrier
+    line, at ground level only. They are moving crowd blocks (life entries `crowd-*`): they bob with the beat, answer race events
+    with the stands near them and are culled by distance like every block. Placed with the clearance rules of every other prop."""
+    spots = []                                          # groups already placed: two identical groups side by side would read as clones
+    for zone, count in FAN_ZONES:
+        lo, hi = ctx.zone(zone)
+        placed = 0
+        for node in bends(ctx, lo + 2, hi - 2, 8, .02):
+            if placed >= count:
+                break
+            if abs(P.node_y(node)) > .3:                # beside a raised deck the group would float: skip
+                continue
+            side = -P.outside(node)
+            x, z, _ = at(P.nodes, node, 0, side*(P.edge(node) + FAN_GAP + .85))
+            if any(math.hypot(x - a, z - b) < FAN_SPACING for a, b in spots):
+                continue
+            if moving(P, 'fan_group', FAN_GROUPS[len(spots) % len(FAN_GROUPS)], node, side*(P.edge(node) + FAN_GAP + .85),
+                      dict(type='oscillate', axis='y', speed=.9, bpm_sync=True, amplitude=.09, music_gain=1.6, phase=round((node*.37) % 1, 2))):
+                spots.append((x, z))
+                placed += 1
+
+
 def dress(P, ctx):
     m, track, nodes = ctx.marks, P.track, ctx.nodes
     rng = random.Random(1977)
@@ -359,6 +451,13 @@ def dress(P, ctx):
     # --- landmarks first so every filler rule respects them
     k = STAGE_SCALE
     P.put('main_stage', 'main-stage-titan', STAGE[0], STAGE[1], math.pi, scale=[k, k, k], spans=True)
+    # Sprint 6 I01-T03: PA wings at both ends of the Main Stage front (the prepared A03/A04 modules): a hung PA array with its amber
+    # blinders at the deck corner and two bass stacks beside it, angled toward the start straight. Placed before the stage
+    # footprint is reserved, about 30 m from the nearest road, so they never reach a driving surface or hide the stage from the grid.
+    for sx in (-1, 1):
+        P.put('pa_truss', 'iron-pa-truss', sx*PA_WING[0], PA_WING[1], math.pi + sx*.18, scale=[PA_SCALE]*3)
+        for j in range(2):                              # two stacks per side: the east end stays at least one road width (16 m) from the road edge
+            P.put('pa_stack', 'iron-pa-stack', sx*(PA_WING[0] + 5.5 + 3.9*PA_SCALE*j), PA_WING[1] + 1.5*j, math.pi + sx*.30, scale=[PA_SCALE]*3)
     P.occupied.append((STAGE[0], STAGE[1] + 14.0*k, 90))
     for xm, ym, zm, fs, core in STAGE_BURNERS:           # burners: model x mirrors under the yaw-pi placement, depth y maps to +z
         P.flames.append((STAGE[0] - xm*k, zm*k, STAGE[1] + ym*k, fs*k, core))
@@ -380,9 +479,9 @@ def dress(P, ctx):
     pit_lo, pit_hi = ctx.zone('pit')
     # Three entries so the two sides start on different variants: the slot at the line is taken by the pit stands, so the
     # left side places tall-b and the right side tall-a (both detailed near-field stands are used, the start is not a mirror image).
-    stands = [('grandstand-tall-a', 16.6, 14.5), ('grandstand-tall-b', 16.6, 14.5), ('grandstand-tall-a', 16.6, 14.5)]
-    P.crowds = []                                                  # the big stands carry their fans in the mesh
-    lite = [('grandstand-lite-a', 16.6, 14.5), ('grandstand-lite-b', 16.6, 14.5)]        # same stands with simpler fans for the far field
+    stands = [STAND]*3                                             # I01-T04: was grandstand-tall-a/-b; the crowd layer is added by fill_stands
+    P.crowds = []                                                  # the stands carry their fans as a baked layer
+    lite = [STAND]*2                                               # I01-T04: was grandstand-lite-a/-b
     wall_seq(P, ctx, 'pit_stand', lite, pit_lo - 7, pit_hi, 6.5)
     wall_seq(P, ctx, 'arena_stand', stands, lo, lo + 5, 6.5)           # the two detailed pairs closest to the line
     wall_seq(P, ctx, 'arena_stand_far', lite, lo + 6, lo + 22, 6.5)
@@ -414,6 +513,7 @@ def dress(P, ctx):
         for back in (3, 7):
             node = ctx.node_before(entry_node, back*4.8)
             P.at_node('shortcut_board', 'shortcut-board', node, (P.edge(node) + 3.4), face='back')
+    foundry_lane(P, next(r for r in track['shortcuts'] if r['id'] == 'amp_cut'))      # before the filler walls, so they keep clear of its towers
     canyon_walls(P, ctx, lo + 1, hi - 1, random.Random(4711))
     cut = next(r for r in track['shortcuts'] if r['id'] == 'amp_cut')
     for side in (-1, 1):
@@ -512,30 +612,26 @@ def dress(P, ctx):
         side = P.outside(node)
         P.at_node('twist_chevron', chevron(side), node, side*(P.edge(node) + 2.2), face='road')
     P.chimneys = chimneys
-    # --- BACKSTAGE: the hall on the corridor, case stacks and towers around the detour
+    # --- BACKSTAGE: the hall over the BACKSTAGE BRIDGE (Sprint 6 I01-T06), the crew yard in it, case stacks and towers around the detour
     cut_b = next(r for r in track['shortcuts'] if r['id'] == 'backstage_cut')
-    x, z, y, heading = route_frame(cut_b, .5)
+    x, z, y, heading = chord_frame(cut_b, .5)                 # on the ground: the bridge deck runs through the hall above its floor
     P.put('backstage_hall', 'backstage-hall', x, z, heading, y=y, spans=True)
-    # Real obstacles: flight crates hug alternating walls of the Backstage Cut and force a slalom (the route line weaves around them).
-    for u, side in ((.32, -1), (.46, 1), (.60, -1), (.74, 1)):
-        cx, cz, cy, ch = chord_frame(cut_b, u)             # the corridor centre line, not the weaving route line
-        lat = side*2.0                                       # 2.0 m wide crate hugging the wall of the 6.0 m corridor
-        P.put('cut_crate', 'stage-crate', cx + math.cos(ch)*lat, cz - math.sin(ch)*lat, ch + math.pi/2, y=cy, spans=True,
-              scale=[1.0, 1.0, 0.87], boxes=[dict(id='body', position=dict(x=0.0, y=1.2, z=0.0), size=[3.4, 2.4, 2.0])])
-    # Inside the hall, behind the corridor walls: racks, case clusters, wagons and truss lights give the tunnel a working crew.
-    hall_kit = ['backstage-rack-wall', 'backstage-cases', 'backstage-wagon', 'backstage-cases', 'backstage-rack-wall', 'backstage-wagon']
+    # The crew yard: wagons and flight-case stacks along the hall walls, outside the pit walls under the open deck (route_walls: deck_pit).
+    pit = cut_b['deck_pit']
     for k, u in enumerate((.30, .38, .46, .54, .62, .70)):
-        cx, cz, cy, ch = chord_frame(cut_b, u)
+        rx, rz, _, rh = route_frame(cut_b, u)
+        cy = chord_frame(cut_b, u)[2]
         for side in (-1, 1):
-            asset = hall_kit[(k + (side > 0)*3) % 6]
-            lat = side*6.0
-            gx, gz = cx + math.cos(ch)*lat, cz - math.sin(ch)*lat
+            asset = ('backstage-wagon', 'flight-case-stack-a')[(k + (side > 0)) % 2]
+            lat = side*(cut_b['width']/2 + pit['offset'] + .25 + 1.6)
+            gx, gz = rx + math.cos(rh)*lat, rz - math.sin(rh)*lat
             if main_distance(track, gx, gz) < track['shoulder'] + 1.0:           # the main road passes the hall: no case stack or wagon stands on its asphalt or shoulder
                 continue
-            P.put('hall_gear', asset, gx, gz, face_yaw(ch, side, 'road') + (k % 2 - .5)*.1, y=cy, spans=True)
+            P.put('hall_gear', asset, gx, gz, face_yaw(rh, side, 'road') + (k % 2 - .5)*.1, y=cy, spans=True)
     for u in (.34, .66):
-        cx, cz, cy, ch = chord_frame(cut_b, u)
-        P.put('hall_light', 'backstage-truss-lights', cx + math.cos(ch)*5.6, cz - math.sin(ch)*5.6, face_yaw(ch, 1, 'road'), y=cy, spans=True)
+        rx, rz, _, rh = route_frame(cut_b, u)
+        lat = cut_b['width']/2 + pit['offset'] + .25 + 1.8
+        P.put('hall_light', 'backstage-truss-lights', rx + math.cos(rh)*lat, rz - math.sin(rh)*lat, face_yaw(rh, 1, 'road'), y=chord_frame(cut_b, u)[2], spans=True)
     for u in (.05, .95):
         x, z, y, heading = route_frame(cut_b, u)
         for side in (-1, 1):
@@ -597,9 +693,11 @@ def dress(P, ctx):
     a_lo, _ = ctx.zone('arena')
     p_lo, _ = ctx.zone('pit')
     wall_seq(P, ctx, 'pit_back_stand', lite, p_lo + 2, a_lo + 12, 46.0, sides=(-1,))      # a second tier of stands behind the service yard keeps the west side of the arena full
-    seal_mouths(P, track, pit=True)
+    seal_mouths(P, track, pit=True, kinds=('corridor', 'bridge'))       # the Backstage Bridge (I01-T06) keeps its mouth seals
+    fill_stands(P)
     infield(P, track, rng)
     far_field(P, track, rng)
+    fan_groups(P, ctx)                                         # last, so the groups take only ground nothing else claimed (no other prop moves)
     return P
 
 
@@ -621,6 +719,16 @@ def light_pools(P, ctx):
         if h['id'].startswith('stage_jet'):                                    # the pyro lights the sweep: a warm accent over each nozzle plate
             pools.append(pool(h['node'], 0, h['side']*(P.edge(h['node']) - .25 - h['reach']/2), 5.5, [1, .50, .18], 12, 2.4, 2.2, .45, .35))
     pools.append(pool(ctx.node_after(m['cut_entry'], 40), 0, 0, 5.0, [1, .62, .22], 14, 2.2, 2.0, .3, .2))
+    lane = next(r for r in P.track['shortcuts'] if r['id'] == 'amp_cut')['points'][4]     # Sprint 6 I01-T05: forge glow in the middle of the Foundry Lane S
+    pools.append(dict(position=[round(lane['x'], 2), round(lane.get('y', 0) + 5.0, 2), round(lane['z'], 2)], color=[1, .45, .12], radius=14, intensity=2.0,
+                      priority=2.0, music=dict(energy=.35, pulse=.2)))
+    # Sprint 6 I01-T02: concert lighting in three places (data only, no geometry). Gold and amber, kept near the road edge or low
+    # intensity so lane markings stay below the white-out threshold; no pulse stronger than the existing pools (.15 to .3).
+    for side in (-1, 1):                                  # entrance: the two light axes of a double-guitar rig cross the start straight toward the stage
+        pools.append(pool(1, 46, side*(P.edge(1) + 4.5), 6.5, [1, .80, .38], 16, 1.3, 2.5, .3, .15))
+    pools.append(pool(m['neck_start'] + 8, 0, 0, 4.5, [1, .78, .30], 15, 1.4, 2.4, .25, .1))     # setpiece: gold light on the fretboard neck
+    pools.append(pool(m['headstock'] + 3, 0, 0, 4.5, [1, .55, .18], 14, 1.5, 2.4, .3, .15))      # setpiece: amber over the crest, the brake point of the descent
+    pools.append(pool(m['finale_end'] - 8, 0, 0, 5.0, [1, .74, .40], 18, 1.8, 2.6, .3, .15))      # finish: warm gold on the closing sweep into the line
     return pools + pit_light_pools(P, ctx)
 
 

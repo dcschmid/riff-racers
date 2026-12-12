@@ -1,0 +1,21 @@
+name: "main"
+embedded_instances {
+  id: "main"
+  data: "components {\n  id: \"script\"\n  component: \"/main.script\"\n}\n"
+  position { x: 0 }
+}
+embedded_instances {
+  id: "blender"
+  data: "components {\n  id: \"model\"\n  component: \"/g08-test-module.model\"\n}\n"
+  position { x: -1.4 }
+}
+embedded_instances {
+  id: "forma"
+  data: "components {\n  id: \"model\"\n  component: \"/g08-forma.model\"\n}\n"
+  position { x: 1.4 }
+}
+embedded_instances {
+  id: "camera"
+  data: "embedded_components {\n  id: \"camera\"\n  type: \"camera\"\n  data: \"aspect_ratio: 1.7778\\nfov: 0.6\\nnear_z: 0.1\\nfar_z: 100.0\\nauto_aspect_ratio: 1\\n\"\n}\n"
+  position { x: 0 }
+}

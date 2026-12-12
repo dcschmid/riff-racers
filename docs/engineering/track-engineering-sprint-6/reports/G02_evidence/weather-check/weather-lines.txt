@@ -1,0 +1,5 @@
+snow_frostfire_run_1280x720_r1.log:DEBUG:SCRIPT: [WEATHER] scenario=FORCED seed=483927 scenario=forced laps=7 [0.00 heavy_snow]
+rain_razorline_riot_1280x720_r1.log:DEBUG:SCRIPT: [WEATHER] scenario=FORCED seed=483927 scenario=forced laps=7 [0.00 heavy_rain]
+rain_machine_reign_1280x720_r1.log:DEBUG:SCRIPT: [WEATHER] scenario=FORCED seed=483927 scenario=forced laps=7 [0.00 heavy_rain]
+rain_cathedral_of_ash_1280x720_r1.log:DEBUG:SCRIPT: [WEATHER] scenario=FORCED seed=483927 scenario=forced laps=7 [0.00 rain]
+rain_iron_chorus_1280x720_r1.log:DEBUG:SCRIPT: [WEATHER] scenario=FORCED seed=483927 scenario=forced laps=7 [0.00 heavy_rain]

@@ -174,7 +174,7 @@ def features(ctx):
             dict(id='core_exit_boost', node=m['core_end'] - 2, radius=4, strength=8, duration=.9),
             dict(id='ring_boost', node=m['ring_end'] - 6, radius=4, strength=9, duration=1.1)]
     # RIOT KICKER on the start straight (flat, 18 m wide): a wide safe ramp on the left, a narrow high one on the right with a perfect-landing strip
-    ramp = ctx.node_after(m['arena_mid'], 66)
+    ramp = ctx.node_after(m['arena_mid'], 90)      # far enough up the straight that the pit exit (razorline_pit) merges ~20 m before it
     # The twin ramps stand on solid steel bodies (palette.masonry = 'steel'), so the strip between them is a lane of its own: it is 4.6 m wide between the two bodies (it was 2.6 m: the racing
     # line down the middle of the start straight clipped a cheek at 22 m/s), and the road beside the ramps (shoulders up to the barrier) stays open.
     ramps = [dict(id='kicker_normal', variant='normal', node=ramp, offset=-5.0, length=8, width=6.2, height=1.9, impulse=7.0),

@@ -1,8 +1,10 @@
 """CATHEDRAL CIRCUIT pit lane: the Sacristy Service Lane beside the nave straight, as data (infrastructure for later pit stops).
 
 The lane leaves the racing line on the Final Nave run (`PIT['entry_before']` m before the knife chicane), loops OUTSIDE the last right-hander through the old sacristy
-passage, runs parallel to the nave straight on its west side (six service bays under the arcade) and merges into the left edge of the straight only after the grid, past the
+passage, runs parallel to the nave straight on its west side (twelve service bays under the arcade) and merges into the left edge of the straight only after the grid, past the
 start sector (`merge_start` / `merge_end`).
+
+The bay row grows towards the loop, not towards the merge: the nave straight climbs from the finish line on, the lane is flat, and a later merge would meet the road at a step.
 
 It is deliberately not a route: routes never straddle a checkpoint gate, a pit lane has to. The lane crosses the planes of the gates it passes
 instead, so those gates carry a lateral `span` that covers the lane (`pit_data.gate_spans`); the racing line and the lane share
@@ -17,8 +19,8 @@ from layout_path import Path
 from pit_data import merge
 
 PIT = dict(id='cathedral_pit', entry_before=90.0, lane=8.0, offset=26.2, apron=5.2, wall=.9, stop=6.0, stop_depth=3.8,
-           radius=40.0, loop=36.0, south=-103.0, diversion=24.0,
-           bays=6, pitch=10.0, first_bay=-40.0, merge_start=20.0, merge_end=94.0, merge_radius=50.0, merge_lateral=-4.0,
+           radius=40.0, loop=36.0, south=-139.0, diversion=24.0,
+           bays=12, pitch=10.0, first_bay=-100.0, merge_start=20.0, merge_end=94.0, merge_radius=50.0, merge_lateral=-4.0,
            flare=(7.0, 6.0, 5.2, 4.6), min_ratio=1.1)
 SPEEDS = dict(entry=19.0, lane=15.0, bay=12.5, merge=16.0, exit=21.0)
 STEP = 4.0

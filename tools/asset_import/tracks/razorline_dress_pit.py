@@ -4,22 +4,22 @@ Every module of the `pit-*` kit (assets/blender/metal/README.md) is placed from 
 lane moves walls, garages, gantries and crew with it. Lateral offsets are measured from the lane centre line, right-positive; the pit lane stands on the
 LEFT of the start straight (negative lateral from the straight), the pocket between the racing barrier and the lane is the pit wall zone.
 
-  pocket (lateral +4.9 ... +14.4)   crew platforms with a strategy desk, light masts, overhead truss pylons
-  pit wall   (+4.45)                steel wall modules (a: plain band, b: catch fence and lamp), nose pieces where it meets the racing barrier
+  pocket (lateral +4.9 ... +14.4)   light masts, overhead truss pylons
+  pit wall   (+4.45)                steel wall modules (a: plain band, b: catch fence and lamp), six team stands, nose pieces where it meets the racing barrier
   lane       (-4 ... +4)            the service lane; gantries over its mouth and its tail; the timing line is painted on the floor
   apron      (-4 ... -9.2)          service boxes, crew, carts and tyre stacks
-  garages    (-9.2 ... -16.2)       six open service bays behind a counter wall (the collision line), signs with the bay numbers, an end cap
+  garages    (-9.2 ... -17.4)       twelve open service bays behind a counter wall (the collision line), signs with the bay numbers, an end cap
 """
 import math
 from tracks.razorline_pit import PIT
 from tracks.razorline_pit_data import at_s, arclength, headings, barrier_distance
-from pit_dress import right_xz, Lane, put, pylon_boxes
+from pit_dress import right_xz, Lane, put, pylon_boxes, team_stands, mouth_sign
 from ghost_colliders import vertices
 from tracks import razorline_dress_life as life_dress
 
-GARAGE_DEPTH = 7.0
+GARAGE_DEPTH = 8.2
 FRONT = PIT['lane'] / 2 + PIT['apron']                        # lateral of the counter wall face: 9.2 m
-BAY_VARIANTS = ('pit-bay-a', 'pit-bay-b', 'pit-bay-c')
+BAY_VARIANTS = ('razor-garage',)
 CREW = ('pit-crew-a', 'pit-crew-b')
 CART_PROPS = ('pit-crew-cart', 'pit-equipment-cases', 'pit-tire-stack')
 TURNING_CREW = (1, 3, 5)                                      # bays whose first mechanic turns (life entries)
@@ -33,7 +33,7 @@ def asset(name):
 
 def wall_pieces(P, ctx, lane):
     """Pit wall along the authored polylines (road-side wall, outer wall); the bay row replaces the outer wall in the bay zone; nose pieces meet the racing barrier."""
-    bays_lo, bays_hi = (next(m for m in lane.pit['markers'] if m['id'] == name)['s'] for name in ('pit_bay_01', 'pit_bay_06'))
+    bays_lo, bays_hi = (next(m for m in lane.pit['markers'] if m['id'] == name)['s'] for name in ('pit_bay_01', f"pit_bay_{PIT['bays']:02d}"))
     bays_lo, bays_hi = bays_lo - PIT['pitch'] / 2 - 1.0, bays_hi + PIT['pitch'] / 2 + 1.0
     count = 0
     for run in lane.pit['walls']:
@@ -50,10 +50,13 @@ def wall_pieces(P, ctx, lane):
                     return a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u, math.atan2(b[0] - a[0], b[1] - a[1])
                 s -= ln
         n = max(1, round((hi - lo) / 6.0))
-        for i in range(n):
-            s = lo + (i + .5) * (hi - lo) / n
-            x, z, d = point(s)
+        pieces = [point(lo + (i + .5) * (hi - lo) / n) for i in range(n)]
+        stands = team_stands(P, lane, 'razor-pit-stand', [(x, z, d - math.pi / 2) for x, z, d in pieces], PIT['pitch'], PIT['bays']) if run['side'] > 0 else set()
+        for i, (x, z, d) in enumerate(pieces):
             if run['side'] < 0 and bays_lo <= lane.nearest_s(x, z) <= bays_hi:
+                continue
+            if i in stands:                                                            # a team stand instead of a wall piece, its front to the lane (local +Z)
+                put(P, 'pit_team_stand', 'razor-pit-stand', x, z, d - math.pi / 2, radius=3.5)
                 continue
             if run['side'] > 0:
                 name, yaw = ('pit-wall-b' if i % 3 == 1 else 'pit-wall-a'), d - math.pi / 2
@@ -74,36 +77,31 @@ def wall_pieces(P, ctx, lane):
 
 
 def garages(P, lane, bays):
-    """Six service bays behind the counter wall, an end cap, a number sign over every bay and a truss over the lane at every second post."""
+    """Twelve service bays behind the counter wall, an end cap, a number sign over every bay and a truss over the lane at every second post."""
     s0 = bays[0]['s'] - PIT['pitch'] / 2
     for k, bay in enumerate(bays):
         x, z, yaw = lane.at(bay['s'], -(FRONT + GARAGE_DEPTH / 2))
         face = at_s(lane.pts, lane.h, lane.s, bay['s'])[2] + math.pi / 2                            # front toward the lane
-        put(P, f'pit_bay_{k + 1}', asset(BAY_VARIANTS[k % 3]), x, z, face, radius=7.0)
+        put(P, f'pit_bay_{k + 1}', asset(BAY_VARIANTS[k % len(BAY_VARIANTS)]), x, z, face, radius=7.0)
         sx, sz, _ = lane.at(bay['s'], -(FRONT - .08))
         put(P, f'pit_bay_sign_{k + 1}', asset(f'pit-bay-sign-{k + 1}'), sx, sz, face, y=4.98)
     x, z, yaw = lane.at(s0, -(FRONT + GARAGE_DEPTH / 2))
     put(P, 'pit_bay_end', asset('pit-bay-end'), x, z, yaw + math.pi / 2, radius=3.0)
-    for k in (2, 4, 6):                                                                           # trusses stand on the forward post of bay k
+    for k in range(2, PIT['bays'] + 1, 2):                                                                           # trusses stand on the forward post of bay k
+        fx, fz, _ = lane.at(s0 + PIT['pitch'] * k, -(FRONT + .45) + TRUSS_SPAN)
+        if any(i['id'].startswith('pit_team_stand') and math.hypot(i['position']['x'] - fx, i['position']['z'] - fz) < 4.0 for i in P.items):
+            continue                                                  # the stand that moved away from the finish gantry takes this post's pocket
         x, z, yaw = lane.at(s0 + PIT['pitch'] * k, -(FRONT + .45))
         put(P, 'pit_truss', asset('pit-truss-light'), x, z, yaw, y=5.3)
-        fx, fz, _ = lane.at(s0 + PIT['pitch'] * k, -(FRONT + .45) + TRUSS_SPAN)
         P.occupied.append((fx, fz, 1.0))
     return s0
 
 
 def pocket(P, lane, s0):
-    """The pit wall zone between the racing barrier and the lane: three crew platforms, light masts, a power box, a cart."""
+    """The pit wall zone between the racing barrier and the lane: light masts, a power box, a cart (the team stands are part of the wall, see `wall_pieces`)."""
     def yaw_lane(s):
         return at_s(lane.pts, lane.h, lane.s, s)[2]
-    for k in range(3):
-        s = s0 + PIT['pitch'] * (1 + 2 * k) + (5.0 if k == 2 else 0.0)          # the third one clears the finish gantry's tower
-        x, z, _ = lane.at(s, 8.4)
-        face = yaw_lane(s) - math.pi / 2
-        put(P, f'pit_platform_{k + 1}', asset('pit-crew-platform'), x, z, face, radius=4.2)
-        cx, cz, _ = lane.at(s + 1.0, 8.4 - .3)
-        put(P, 'pit_chief', asset('pit-crew-c'), cx, cz, face, y=.57)
-    for k in range(4):
+    for k in range(PIT['bays'] // 2):
         x, z, _ = lane.at(s0 + PIT['pitch'] * 2 * k, 11.2)
         put(P, f'pit_mast_{k + 1}', asset('pit-light-mast'), x, z, yaw_lane(s0) - math.pi / 2, radius=2.0)
     for k, name in enumerate(('pit-power-box', 'pit-equipment-cases')):
@@ -169,6 +167,7 @@ def approach(P, ctx, lane):
                 placed = (x, z)
     if placed:
         put(P, 'pit_sign_entry', asset('pit-sign-entry'), placed[0], placed[1], lane.h[0] + math.pi, radius=4.0)
+    mouth_sign(P, ctx, lane, asset('pit-sign-entry'))
     for k in range(6):
         x, z, yaw = lane.at(16.0 + k * 6.0, -(lane.pit['points'][min(len(lane.pts) - 1, 4 + k * 2)]['left'] + 1.3))
         if barrier_distance(ctx, x, z) > 1.4:

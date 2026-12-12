@@ -42,6 +42,23 @@
   }
  },
  {
+  "id": "ruin_fall_1_beacon",
+  "asset": "cath-beacon-lamp",
+  "position": [
+   -42.987,
+   2.467,
+   266.972
+  ],
+  "yaw": -1.15,
+  "scale": 1.5,
+  "environment_animation": {
+   "type": "timed",
+   "hazard": "ruin_fall_1",
+   "lamp": true,
+   "fixed": true
+  }
+ },
+ {
   "id": "ruin_fall_2_shadow",
   "asset": "cath-rubble-shadow",
   "position": [
@@ -74,6 +91,23 @@
   }
  },
  {
+  "id": "ruin_fall_2_beacon",
+  "asset": "cath-beacon-lamp",
+  "position": [
+   -84.872,
+   3.25,
+   274.107
+  ],
+  "yaw": -1.0181,
+  "scale": 1.5,
+  "environment_animation": {
+   "type": "timed",
+   "hazard": "ruin_fall_2",
+   "lamp": true,
+   "fixed": true
+  }
+ },
+ {
   "id": "gargoyle_1_flame",
   "asset": "flame-jet",
   "position": [
@@ -91,6 +125,23 @@
   }
  },
  {
+  "id": "gargoyle_1_beacon",
+  "asset": "cath-beacon-lamp",
+  "position": [
+   83.891,
+   7.367,
+   256.281
+  ],
+  "yaw": -3.1067,
+  "scale": 1.5,
+  "environment_animation": {
+   "type": "timed",
+   "hazard": "gargoyle_1",
+   "lamp": true,
+   "fixed": true
+  }
+ },
+ {
   "id": "gargoyle_2_flame",
   "asset": "flame-jet",
   "position": [
@@ -105,6 +156,23 @@
    "hazard": "gargoyle_2",
    "grow": true,
    "min": 0.05
+  }
+ },
+ {
+  "id": "gargoyle_2_beacon",
+  "asset": "cath-beacon-lamp",
+  "position": [
+   105.551,
+   7.1,
+   249.809
+  ],
+  "yaw": 3.0892,
+  "scale": 1.5,
+  "environment_animation": {
+   "type": "timed",
+   "hazard": "gargoyle_2",
+   "lamp": true,
+   "fixed": true
   }
  },
  {
@@ -462,7 +530,7 @@
   "position": [
    -34.7,
    0.0,
-   -36.902
+   -96.903
   ],
   "yaw": 1.5708,
   "environment_animation": {
@@ -479,7 +547,7 @@
   "position": [
    -34.7,
    0.0,
-   -26.902
+   -86.903
   ],
   "yaw": 1.5708,
   "environment_animation": {
@@ -496,7 +564,7 @@
   "position": [
    -34.7,
    0.0,
-   -16.902
+   -76.903
   ],
   "yaw": 1.5708,
   "environment_animation": {
@@ -513,7 +581,7 @@
   "position": [
    -34.7,
    0.0,
-   -6.902
+   -66.903
   ],
   "yaw": 1.5708,
   "environment_animation": {
@@ -530,7 +598,7 @@
   "position": [
    -34.7,
    0.0,
-   3.098
+   -56.903
   ],
   "yaw": 1.5708,
   "environment_animation": {
@@ -547,7 +615,7 @@
   "position": [
    -34.7,
    0.0,
-   13.098
+   -46.903
   ],
   "yaw": 1.5708,
   "environment_animation": {
@@ -556,6 +624,108 @@
    "amplitude": 0.66,
    "speed": 0.31,
    "phase": 0.15
+  }
+ },
+ {
+  "id": "pit_crew_7_0_1",
+  "asset": "cath-pit-crew-a",
+  "position": [
+   -34.7,
+   0.0,
+   -36.903
+  ],
+  "yaw": 1.5708,
+  "environment_animation": {
+   "type": "sweep",
+   "axis": "y",
+   "amplitude": 0.5,
+   "speed": 0.36,
+   "phase": 0.38
+  }
+ },
+ {
+  "id": "pit_crew_8_0_1",
+  "asset": "cath-pit-crew-a",
+  "position": [
+   -34.7,
+   0.0,
+   -26.903
+  ],
+  "yaw": 1.5708,
+  "environment_animation": {
+   "type": "sweep",
+   "axis": "y",
+   "amplitude": 0.58,
+   "speed": 0.41,
+   "phase": 0.61
+  }
+ },
+ {
+  "id": "pit_crew_9_0_1",
+  "asset": "cath-pit-crew-a",
+  "position": [
+   -34.7,
+   0.0,
+   -16.903
+  ],
+  "yaw": 1.5708,
+  "environment_animation": {
+   "type": "sweep",
+   "axis": "y",
+   "amplitude": 0.66,
+   "speed": 0.26,
+   "phase": 0.84
+  }
+ },
+ {
+  "id": "pit_crew_10_0_1",
+  "asset": "cath-pit-crew-a",
+  "position": [
+   -34.7,
+   0.0,
+   -6.903
+  ],
+  "yaw": 1.5708,
+  "environment_animation": {
+   "type": "sweep",
+   "axis": "y",
+   "amplitude": 0.5,
+   "speed": 0.31,
+   "phase": 0.07
+  }
+ },
+ {
+  "id": "pit_crew_11_0_1",
+  "asset": "cath-pit-crew-a",
+  "position": [
+   -34.7,
+   0.0,
+   3.097
+  ],
+  "yaw": 1.5708,
+  "environment_animation": {
+   "type": "sweep",
+   "axis": "y",
+   "amplitude": 0.58,
+   "speed": 0.36,
+   "phase": 0.3
+  }
+ },
+ {
+  "id": "pit_crew_12_0_1",
+  "asset": "cath-pit-crew-a",
+  "position": [
+   -34.7,
+   0.0,
+   13.097
+  ],
+  "yaw": 1.5708,
+  "environment_animation": {
+   "type": "sweep",
+   "axis": "y",
+   "amplitude": 0.66,
+   "speed": 0.41,
+   "phase": 0.53
   }
  },
  {

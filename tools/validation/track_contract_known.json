@@ -1,0 +1,6 @@
+[
+ {"track": "iron_chorus", "kind": "blocked", "line": "main", "x": 135.3, "z": -22.9, "value": 0.25,
+  "note": "Speaker Jump (nodes ~329): the stone cheek of ramp speaker_normal stands 0.25 m beside the centre line (track_geometry.ramp_supports). Found 2026-12-07 (Sprint 6 G01), not engine-tested."},
+ {"track": "cathedral_of_ash", "kind": "step", "line": "pit", "x": -15.3, "z": 56.5, "value": 0.32,
+  "note": "Pit exit: the deck slab of the rising main straight overhangs the flat pit lane, the kart snaps up 0.32 m. Found 2026-12-07 (Sprint 6 G01); fix belongs to a Cathedral track package."}
+]

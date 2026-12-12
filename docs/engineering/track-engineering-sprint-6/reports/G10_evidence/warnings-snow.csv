@@ -1,0 +1,4 @@
+track,hazard,marker,changed_pixels,window,bright_quiet,bright_warning
+frostfire_run,ice_fall_1,ff-beacon-lamp,5618,100x107,203,229
+frostfire_run,lava_vent_1,ff-beacon-lamp,4345,92x96,218,219
+frostfire_run,steam_vent_1,ff-beacon-lamp,4009,77x91,208,222

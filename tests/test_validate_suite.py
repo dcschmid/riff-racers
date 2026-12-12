@@ -26,14 +26,15 @@ class LuaSuiteLists(unittest.TestCase):
         self.assertEqual(set(lua_modules.SLOW) - known, set())
 
     def test_old_coverage_is_kept(self):
+        # (Sprint 6 G06: grip_contract is the 160th module; Sprint 6 G04: hazard_contract is the 159th module; Sprint 6 G03: lap_integrity and recovery_zones are the 157th and 158th module
         # (Sprint 5 S5-34: pit_input is the 156th module; Sprint 5 S5-33: rewind_events is the 155th module; Sprint 5 S5-32: finish_integrity is the 154th module; Sprint 5 S5-30: fairness_audit is the 153rd module; Sprint 5 S5-26: route_progress is the 152nd module; Sprint 5 S5-20: track_elements is the 151st module; Sprint 5 S5-19: pit_individual is the 150th module; Sprint 5 S5-18: pit_tactics is the 149th module; Sprint 5 S5-17: pit_advice is the 148th module; Sprint 5 S5-16: pit_service is the 147th module; Sprint 5 S5-15: pit_lane is the 146th module; Sprint 5 S5-14: race_length is the 145th module; Sprint 5 S5-13: wet_line is the 144th module; Sprint 5 S5-11: tyre_model is the 143rd module; Sprint 5 S5-10: feedback_sync is the 142nd module; Sprint 5 S5-09: impact_feel is the 141st module; Sprint 5 S5-08: drift_feel is the 140th module; Sprint 5 S5-07: grip_surfaces is the 139th module; Sprint 5 S5-06: steering_feel is the 138th module; Sprint 5 S5-05: longitudinal_feel is the 137th module; Alpha 15: save_compat is the 136th module; Alpha 14: update_check is the 135th module; Alpha 02: pit_bay_route is the 134th module; Sprint 3 AP-15: vfx_forge is the 124th module, AP-16: vfx_frost the 125th, AP-16 follow-up: vfx_fall_dust the 126th, AP-17: vfx_crowd the 127th, AP-18: vfx_stage the 128th, AP-19: vfx_lod the 129th, AP-20: vfx_comfort the 130th, AP-21: vfx_visibility the 131st, AP-22: perf_benchmark the 132nd, AP-23: vfx_playback the 133rd)
         # 104 modules + tests/gameplay.lua + the two shell contract files made the old 106-module gate; hud_detail (UI sprint 2b) is the 105th, ui_kit (UI sprint 2, package 01) the 106th, ui_focus (package 02) the 107th and ui_layout (package 03) the 108th and ui_text_fit (package 03 follow-up) the 109th and ui_main_menu (package 04) the 110th and ui_driver_select (package 05) the 111th and grid_tyre_input (package 07) the 112th and grid_hold (package 07 follow-up) the 113th and hud_tactics (package 10) the 114th and settings_persistence (package 16) the 115th and ui_calm (package 17) the 116th and track_material (Sprint 3 / AP-08) the 117th and vfx_sparks (Sprint 3 / AP-09) the 118th and vfx_jumps (Sprint 3 / AP-10) the 119th and vfx_priority (Sprint 3 / AP-11) the 120th and vfx_arena (Sprint 3 / AP-12) the 121st and vfx_razor (Sprint 3 / AP-13) the 122nd and vfx_depth (Sprint 3 / AP-14) the 123rd.
-        self.assertEqual(len(lua_modules.CORE) + len(lua_modules.UI), 156)
+        self.assertEqual(len(lua_modules.CORE) + len(lua_modules.UI), 160)
         labels = [job[0] for job in lua_suite.build_jobs([], "", quick=False)]
         self.assertIn("gameplay", labels)
         self.assertIn("shell", labels)
         # syntax+world, gameplay, shell and 133 modules, of which `tracks` is the six shard jobs instead of one.
-        self.assertEqual(len(labels), 3 + 156 - 1 + len(lua_modules.TRACK_SHARDS))
+        self.assertEqual(len(labels), 3 + 160 - 1 + len(lua_modules.TRACK_SHARDS))
 
     def test_quick_leaves_out_only_the_slow_set(self):
         full = {job[0].split(":")[0] for job in lua_suite.build_jobs([], "", quick=False)}

@@ -1,0 +1,530 @@
+10:42:14 | INFO: Data are loaded, start creating Blender stuff
+10:42:14 | INFO: Blender create Mesh node ff-barrier-b
+10:42:14 | INFO: glTF import finished in 0.09s
+10:42:14 | INFO: Data are loaded, start creating Blender stuff
+10:42:14 | INFO: Blender create Mesh node ff-barrier-a
+10:42:14 | INFO: glTF import finished in 0.09s
+10:42:15 | INFO: Data are loaded, start creating Blender stuff
+10:42:15 | INFO: Blender create Mesh node ff-start-gate
+10:42:15 | INFO: glTF import finished in 0.29s
+10:42:16 | INFO: Data are loaded, start creating Blender stuff
+10:42:16 | INFO: Blender create Mesh node ff-brazier-big
+10:42:16 | INFO: glTF import finished in 0.26s
+10:42:16 | INFO: Data are loaded, start creating Blender stuff
+10:42:16 | INFO: Blender create Mesh node ff-stand-a
+10:42:17 | INFO: glTF import finished in 0.27s
+10:42:17 | INFO: Data are loaded, start creating Blender stuff
+10:42:17 | INFO: Blender create Mesh node ff-stand-b
+10:42:17 | INFO: glTF import finished in 0.27s
+10:42:17 | INFO: Data are loaded, start creating Blender stuff
+10:42:17 | INFO: Blender create Mesh node ff-platform-a
+10:42:18 | INFO: glTF import finished in 0.26s
+10:42:18 | INFO: Data are loaded, start creating Blender stuff
+10:42:18 | INFO: Blender create Mesh node ff-platform-b
+10:42:18 | INFO: glTF import finished in 0.26s
+10:42:19 | INFO: Data are loaded, start creating Blender stuff
+10:42:19 | INFO: Blender create Mesh node ff-banner-a
+10:42:19 | INFO: glTF import finished in 0.26s
+10:42:19 | INFO: Data are loaded, start creating Blender stuff
+10:42:19 | INFO: Blender create Mesh node ff-banner-b
+10:42:19 | INFO: glTF import finished in 0.26s
+10:42:20 | INFO: Data are loaded, start creating Blender stuff
+10:42:20 | INFO: Blender create Mesh node ff-banner-c
+10:42:20 | INFO: glTF import finished in 0.28s
+10:42:20 | INFO: Data are loaded, start creating Blender stuff
+10:42:20 | INFO: Blender create Mesh node ff-ice-ledge
+10:42:20 | INFO: glTF import finished in 0.31s
+10:42:21 | INFO: Data are loaded, start creating Blender stuff
+10:42:21 | INFO: Blender create Mesh node ff-vent-grate
+10:42:21 | INFO: glTF import finished in 0.29s
+10:42:21 | INFO: Data are loaded, start creating Blender stuff
+10:42:21 | INFO: Blender create Mesh node ff-vent-stack
+10:42:22 | INFO: glTF import finished in 0.27s
+10:42:22 | INFO: Data are loaded, start creating Blender stuff
+10:42:22 | INFO: Blender create Mesh node ff-steam-grate
+10:42:22 | INFO: glTF import finished in 0.30s
+10:42:22 | INFO: Data are loaded, start creating Blender stuff
+10:42:22 | INFO: Blender create Mesh node ff-dragon-maw
+10:42:23 | INFO: glTF import finished in 0.33s
+10:42:23 | INFO: Data are loaded, start creating Blender stuff
+10:42:23 | INFO: Blender create Mesh node ff-bone-arch
+10:42:23 | INFO: glTF import finished in 0.29s
+10:42:24 | INFO: Data are loaded, start creating Blender stuff
+10:42:24 | INFO: Blender create Mesh node ff-totem-b
+10:42:24 | INFO: glTF import finished in 0.31s
+10:42:24 | INFO: Data are loaded, start creating Blender stuff
+10:42:24 | INFO: Blender create Mesh node ff-lava-pool-c
+10:42:25 | INFO: glTF import finished in 0.33s
+10:42:25 | INFO: Data are loaded, start creating Blender stuff
+10:42:25 | INFO: Blender create Mesh node ff-steam-vent-a
+10:42:25 | INFO: glTF import finished in 0.33s
+10:42:26 | INFO: Data are loaded, start creating Blender stuff
+10:42:26 | INFO: Blender create Mesh node ff-mesa-a
+10:42:26 | INFO: glTF import finished in 0.32s
+10:42:26 | INFO: Data are loaded, start creating Blender stuff
+10:42:26 | INFO: Blender create Mesh node ff-valhalla-hall
+10:42:27 | INFO: glTF import finished in 0.33s
+10:42:27 | INFO: Data are loaded, start creating Blender stuff
+10:42:27 | INFO: Blender create Mesh node ff-longship
+10:42:27 | INFO: glTF import finished in 0.32s
+10:42:28 | INFO: Data are loaded, start creating Blender stuff
+10:42:28 | INFO: Blender create Mesh node ff-totem-a
+10:42:28 | INFO: glTF import finished in 0.31s
+10:42:28 | INFO: Data are loaded, start creating Blender stuff
+10:42:28 | INFO: Blender create Mesh node ff-mesa-b
+10:42:29 | INFO: glTF import finished in 0.36s
+10:42:29 | INFO: Data are loaded, start creating Blender stuff
+10:42:29 | INFO: Blender create Mesh node ff-valhalla-arch
+10:42:29 | INFO: glTF import finished in 0.32s
+10:42:30 | INFO: Data are loaded, start creating Blender stuff
+10:42:30 | INFO: Blender create Mesh node ff-crystal-b
+10:42:30 | INFO: glTF import finished in 0.29s
+10:42:30 | INFO: Data are loaded, start creating Blender stuff
+10:42:30 | INFO: Blender create Mesh node ff-crystal-c
+10:42:30 | INFO: glTF import finished in 0.29s
+10:42:31 | INFO: Data are loaded, start creating Blender stuff
+10:42:31 | INFO: Blender create Mesh node ff-ice-slab-a
+10:42:31 | INFO: glTF import finished in 0.28s
+10:42:31 | INFO: Data are loaded, start creating Blender stuff
+10:42:31 | INFO: Blender create Mesh node ff-icefall-grand
+10:42:32 | INFO: glTF import finished in 0.36s
+10:42:32 | INFO: Data are loaded, start creating Blender stuff
+10:42:32 | INFO: Blender create Mesh node ff-icefall-a
+10:42:32 | INFO: glTF import finished in 0.38s
+10:42:33 | INFO: Data are loaded, start creating Blender stuff
+10:42:33 | INFO: Blender create Mesh node ff-icefall-b
+10:42:33 | INFO: glTF import finished in 0.35s
+10:42:33 | INFO: Data are loaded, start creating Blender stuff
+10:42:33 | INFO: Blender create Mesh node ff-high-portal
+10:42:34 | INFO: glTF import finished in 0.34s
+10:42:34 | INFO: Data are loaded, start creating Blender stuff
+10:42:34 | INFO: Blender create Mesh node ff-high-post
+10:42:34 | INFO: glTF import finished in 0.29s
+10:42:35 | INFO: Data are loaded, start creating Blender stuff
+10:42:35 | INFO: Blender create Mesh node ff-trestle
+10:42:35 | INFO: glTF import finished in 0.28s
+10:42:35 | INFO: Data are loaded, start creating Blender stuff
+10:42:35 | INFO: Blender create Mesh node ff-rune-monolith-a
+10:42:36 | INFO: glTF import finished in 0.30s
+10:42:36 | INFO: Data are loaded, start creating Blender stuff
+10:42:36 | INFO: Blender create Mesh node ff-leap-gate
+10:42:36 | INFO: glTF import finished in 0.31s
+10:42:36 | INFO: Data are loaded, start creating Blender stuff
+10:42:36 | INFO: Blender create Mesh node ff-leap-takeoff
+10:42:37 | INFO: glTF import finished in 0.29s
+10:42:37 | INFO: Data are loaded, start creating Blender stuff
+10:42:37 | INFO: Blender create Mesh node ff-leap-landing
+10:42:37 | INFO: glTF import finished in 0.28s
+10:42:38 | INFO: Data are loaded, start creating Blender stuff
+10:42:38 | INFO: Blender create Mesh node ff-leap-torch
+10:42:38 | INFO: glTF import finished in 0.30s
+10:42:38 | INFO: Data are loaded, start creating Blender stuff
+10:42:38 | INFO: Blender create Mesh node ff-landing-light
+10:42:38 | INFO: glTF import finished in 0.28s
+10:42:39 | INFO: Data are loaded, start creating Blender stuff
+10:42:39 | INFO: Blender create Mesh node ff-basalt-pillar-a-mesh
+10:42:39 | INFO: glTF import finished in 0.28s
+10:42:39 | INFO: Data are loaded, start creating Blender stuff
+10:42:39 | INFO: Blender create Mesh node ff-basalt-pillar-b-mesh
+10:42:40 | INFO: glTF import finished in 0.30s
+10:42:40 | INFO: Data are loaded, start creating Blender stuff
+10:42:40 | INFO: Blender create Mesh node ff-glacier-gate
+10:42:40 | INFO: glTF import finished in 0.31s
+10:42:41 | INFO: Data are loaded, start creating Blender stuff
+10:42:41 | INFO: Blender create Mesh node ff-iceglow-wall-a-mesh
+10:42:41 | INFO: glTF import finished in 0.29s
+10:42:41 | INFO: Data are loaded, start creating Blender stuff
+10:42:41 | INFO: Blender create Mesh node ff-iceglow-wall-b-mesh
+10:42:41 | INFO: glTF import finished in 0.29s
+10:42:42 | INFO: Data are loaded, start creating Blender stuff
+10:42:42 | INFO: Blender create Mesh node ff-crystal-a
+10:42:42 | INFO: glTF import finished in 0.29s
+10:42:42 | INFO: Data are loaded, start creating Blender stuff
+10:42:42 | INFO: Blender create Mesh node ff-pit-wall-a
+10:42:43 | INFO: glTF import finished in 0.28s
+10:42:43 | INFO: Data are loaded, start creating Blender stuff
+10:42:43 | INFO: Blender create Mesh node ff-pit-wall-b
+10:42:43 | INFO: glTF import finished in 0.28s
+10:42:43 | INFO: Data are loaded, start creating Blender stuff
+10:42:43 | INFO: Blender create Mesh node ff-pit-wall-nose
+10:42:44 | INFO: glTF import finished in 0.28s
+10:42:44 | INFO: Data are loaded, start creating Blender stuff
+10:42:44 | INFO: Blender create Mesh node ff-pit-wall-c
+10:42:44 | INFO: glTF import finished in 0.28s
+10:42:45 | INFO: Data are loaded, start creating Blender stuff
+10:42:45 | INFO: Blender create Mesh node ff-pit-bay-a
+10:42:45 | INFO: glTF import finished in 0.29s
+10:42:45 | INFO: Data are loaded, start creating Blender stuff
+10:42:45 | INFO: Blender create Mesh node ff-pit-bay-sign-1
+10:42:45 | INFO: glTF import finished in 0.28s
+10:42:46 | INFO: Data are loaded, start creating Blender stuff
+10:42:46 | INFO: Blender create Mesh node ff-pit-bay-b
+10:42:46 | INFO: glTF import finished in 0.28s
+10:42:46 | INFO: Data are loaded, start creating Blender stuff
+10:42:46 | INFO: Blender create Mesh node ff-pit-bay-sign-2
+10:42:46 | INFO: glTF import finished in 0.28s
+10:42:47 | INFO: Data are loaded, start creating Blender stuff
+10:42:47 | INFO: Blender create Mesh node ff-pit-bay-c
+10:42:47 | INFO: glTF import finished in 0.28s
+10:42:47 | INFO: Data are loaded, start creating Blender stuff
+10:42:47 | INFO: Blender create Mesh node ff-pit-bay-sign-3
+10:42:48 | INFO: glTF import finished in 0.29s
+10:42:48 | INFO: Data are loaded, start creating Blender stuff
+10:42:48 | INFO: Blender create Mesh node ff-pit-bay-sign-4
+10:42:48 | INFO: glTF import finished in 0.28s
+10:42:48 | INFO: Data are loaded, start creating Blender stuff
+10:42:48 | INFO: Blender create Mesh node ff-pit-bay-sign-5
+10:42:49 | INFO: glTF import finished in 0.28s
+10:42:49 | INFO: Data are loaded, start creating Blender stuff
+10:42:49 | INFO: Blender create Mesh node ff-pit-bay-sign-6
+10:42:49 | INFO: glTF import finished in 0.28s
+10:42:50 | INFO: Data are loaded, start creating Blender stuff
+10:42:50 | INFO: Blender create Mesh node ff-pit-bay-sign-7
+10:42:50 | INFO: glTF import finished in 0.28s
+10:42:50 | INFO: Data are loaded, start creating Blender stuff
+10:42:50 | INFO: Blender create Mesh node ff-pit-bay-sign-8
+10:42:50 | INFO: glTF import finished in 0.29s
+10:42:51 | INFO: Data are loaded, start creating Blender stuff
+10:42:51 | INFO: Blender create Mesh node ff-pit-bay-sign-9
+10:42:51 | INFO: glTF import finished in 0.28s
+10:42:51 | INFO: Data are loaded, start creating Blender stuff
+10:42:51 | INFO: Blender create Mesh node ff-pit-bay-sign-10
+10:42:52 | INFO: glTF import finished in 0.28s
+10:42:52 | INFO: Data are loaded, start creating Blender stuff
+10:42:52 | INFO: Blender create Mesh node ff-pit-bay-sign-11
+10:42:52 | INFO: glTF import finished in 0.29s
+10:42:52 | INFO: Data are loaded, start creating Blender stuff
+10:42:52 | INFO: Blender create Mesh node ff-pit-bay-sign-12
+10:42:53 | INFO: glTF import finished in 0.30s
+10:42:53 | INFO: Data are loaded, start creating Blender stuff
+10:42:53 | INFO: Blender create Mesh node ff-pit-bay-end
+10:42:53 | INFO: glTF import finished in 0.29s
+10:42:54 | INFO: Data are loaded, start creating Blender stuff
+10:42:54 | INFO: Blender create Mesh node ff-pit-lamp
+10:42:54 | INFO: glTF import finished in 0.29s
+10:42:54 | INFO: Data are loaded, start creating Blender stuff
+10:42:54 | INFO: Blender create Mesh node ff-pit-crew-a
+10:42:54 | INFO: glTF import finished in 0.28s
+10:42:55 | INFO: Data are loaded, start creating Blender stuff
+10:42:55 | INFO: Blender create Mesh node ff-pit-crew-b
+10:42:55 | INFO: glTF import finished in 0.28s
+10:42:55 | INFO: Data are loaded, start creating Blender stuff
+10:42:55 | INFO: Blender create Mesh node tf-pit-cart
+10:42:56 | INFO: glTF import finished in 0.28s
+10:42:56 | INFO: Data are loaded, start creating Blender stuff
+10:42:56 | INFO: Blender create Mesh node tf-pit-tyres
+10:42:56 | INFO: glTF import finished in 0.29s
+10:42:56 | INFO: Data are loaded, start creating Blender stuff
+10:42:56 | INFO: Blender create Mesh node tf-pit-display
+10:42:57 | INFO: glTF import finished in 0.28s
+10:42:57 | INFO: Data are loaded, start creating Blender stuff
+10:42:57 | INFO: Blender create Mesh node ff-pit-gantry-entry
+10:42:57 | INFO: glTF import finished in 0.30s
+10:42:58 | INFO: Data are loaded, start creating Blender stuff
+10:42:58 | INFO: Blender create Mesh node ff-pit-gantry-exit
+10:42:58 | INFO: glTF import finished in 0.29s
+10:42:58 | INFO: Data are loaded, start creating Blender stuff
+10:42:58 | INFO: Blender create Mesh node ff-pit-sign-entry
+10:42:58 | INFO: glTF import finished in 0.29s
+10:42:59 | INFO: Data are loaded, start creating Blender stuff
+10:42:59 | INFO: Blender create Mesh node ff-pit-post
+10:42:59 | INFO: glTF import finished in 0.29s
+10:42:59 | INFO: Data are loaded, start creating Blender stuff
+10:42:59 | INFO: Blender create Mesh node ff-pit-sign-lane
+10:43:00 | INFO: glTF import finished in 0.32s
+10:43:00 | INFO: Data are loaded, start creating Blender stuff
+10:43:00 | INFO: Blender create Mesh node ff-boulder-a
+10:43:00 | INFO: glTF import finished in 0.33s
+10:43:01 | INFO: Data are loaded, start creating Blender stuff
+10:43:01 | INFO: Blender create Mesh node ff-barrier-a
+10:43:01 | INFO: glTF import finished in 0.35s
+10:43:01 | INFO: Data are loaded, start creating Blender stuff
+10:43:01 | INFO: Blender create Mesh node ff-lava-pool-a
+10:43:02 | INFO: glTF import finished in 0.30s
+10:43:02 | INFO: Data are loaded, start creating Blender stuff
+10:43:02 | INFO: Blender create Mesh node ff-lavafall-a-mesh
+10:43:02 | INFO: glTF import finished in 0.29s
+10:43:03 | INFO: Data are loaded, start creating Blender stuff
+10:43:03 | INFO: Blender create Mesh node ff-boulder-c
+10:43:03 | INFO: glTF import finished in 0.30s
+10:43:03 | INFO: Data are loaded, start creating Blender stuff
+10:43:03 | INFO: Blender create Mesh node ff-lavafall-b-mesh
+10:43:03 | INFO: glTF import finished in 0.31s
+10:43:04 | INFO: Data are loaded, start creating Blender stuff
+10:43:04 | INFO: Blender create Mesh node ff-steam-vent-b
+10:43:04 | INFO: glTF import finished in 0.29s
+10:43:04 | INFO: Data are loaded, start creating Blender stuff
+10:43:04 | INFO: Blender create Mesh node ff-ice-slab-b
+10:43:05 | INFO: glTF import finished in 0.30s
+10:43:05 | INFO: Data are loaded, start creating Blender stuff
+10:43:05 | INFO: Blender create Mesh node ff-ice-slab-c
+10:43:05 | INFO: glTF import finished in 0.30s
+10:43:05 | INFO: Data are loaded, start creating Blender stuff
+10:43:05 | INFO: Blender create Mesh node ff-lava-pool-b
+10:43:06 | INFO: glTF import finished in 0.31s
+10:43:06 | INFO: Data are loaded, start creating Blender stuff
+10:43:06 | INFO: Blender create Mesh node ff-bridge-broken-a
+10:43:06 | INFO: glTF import finished in 0.34s
+10:43:07 | INFO: Data are loaded, start creating Blender stuff
+10:43:07 | INFO: Blender create Mesh node ff-bridge-broken-b
+10:43:07 | INFO: glTF import finished in 0.34s
+10:43:07 | INFO: Data are loaded, start creating Blender stuff
+10:43:07 | INFO: Blender create Mesh node ff-ground-ice-a
+10:43:08 | INFO: glTF import finished in 0.36s
+10:43:08 | INFO: Data are loaded, start creating Blender stuff
+10:43:08 | INFO: Blender create Mesh node ff-ground-ice-b
+10:43:08 | INFO: glTF import finished in 0.33s
+10:43:09 | INFO: Data are loaded, start creating Blender stuff
+10:43:09 | INFO: Blender create Mesh node ff-chevron-r
+10:43:09 | INFO: glTF import finished in 0.31s
+10:43:09 | INFO: Data are loaded, start creating Blender stuff
+10:43:09 | INFO: Blender create Mesh node ff-chevron-l
+10:43:10 | INFO: glTF import finished in 0.36s
+10:43:10 | INFO: Data are loaded, start creating Blender stuff
+10:43:10 | INFO: Blender create Mesh node ff-pennant-line
+10:43:10 | INFO: glTF import finished in 0.34s
+10:43:11 | INFO: Data are loaded, start creating Blender stuff
+10:43:11 | INFO: Blender create Mesh node ff-torch-post
+10:43:11 | INFO: glTF import finished in 0.33s
+10:43:12 | INFO: Data are loaded, start creating Blender stuff
+10:43:12 | INFO: Blender create Mesh node ff-rune-post-a
+10:43:12 | INFO: glTF import finished in 0.35s
+10:43:12 | INFO: Data are loaded, start creating Blender stuff
+10:43:12 | INFO: Blender create Mesh node ff-rune-post-b
+10:43:13 | INFO: glTF import finished in 0.35s
+10:43:13 | INFO: Data are loaded, start creating Blender stuff
+10:43:13 | INFO: Blender create Mesh node ff-sign-high
+10:43:13 | INFO: glTF import finished in 0.33s
+10:43:14 | INFO: Data are loaded, start creating Blender stuff
+10:43:14 | INFO: Blender create Mesh node ff-sign-low
+10:43:14 | INFO: glTF import finished in 0.32s
+10:43:14 | INFO: Data are loaded, start creating Blender stuff
+10:43:14 | INFO: Blender create Mesh node ff-sign-leap
+10:43:15 | INFO: glTF import finished in 0.33s
+10:43:15 | INFO: Data are loaded, start creating Blender stuff
+10:43:15 | INFO: Blender create Mesh node ff-sign-glacier
+10:43:15 | INFO: glTF import finished in 0.32s
+10:43:16 | INFO: Data are loaded, start creating Blender stuff
+10:43:16 | INFO: Blender create Mesh node ff-beacon
+10:43:16 | INFO: glTF import finished in 0.31s
+10:43:16 | INFO: Data are loaded, start creating Blender stuff
+10:43:16 | INFO: Blender create Mesh node ff-rock-wall-b
+10:43:17 | INFO: glTF import finished in 0.32s
+10:43:17 | INFO: Data are loaded, start creating Blender stuff
+10:43:17 | INFO: Blender create Mesh node ff-rock-wall-c
+10:43:17 | INFO: glTF import finished in 0.32s
+10:43:18 | INFO: Data are loaded, start creating Blender stuff
+10:43:18 | INFO: Blender create Mesh node ff-rock-wall-a
+10:43:18 | INFO: glTF import finished in 0.32s
+10:43:18 | INFO: Data are loaded, start creating Blender stuff
+10:43:18 | INFO: Blender create Mesh node ff-basalt-wall-b-mesh
+10:43:18 | INFO: glTF import finished in 0.31s
+10:43:19 | INFO: Data are loaded, start creating Blender stuff
+10:43:19 | INFO: Blender create Mesh node ff-basalt-wall-c-mesh
+10:43:19 | INFO: glTF import finished in 0.31s
+10:43:19 | INFO: Data are loaded, start creating Blender stuff
+10:43:19 | INFO: Blender create Mesh node ff-basalt-wall-a-mesh
+10:43:20 | INFO: glTF import finished in 0.31s
+10:43:20 | INFO: Data are loaded, start creating Blender stuff
+10:43:20 | INFO: Blender create Mesh node ff-rock-pillar-c
+10:43:20 | INFO: glTF import finished in 0.31s
+10:43:21 | INFO: Data are loaded, start creating Blender stuff
+10:43:21 | INFO: Blender create Mesh node ff-rock-pillar-a
+10:43:21 | INFO: glTF import finished in 0.31s
+10:43:21 | INFO: Data are loaded, start creating Blender stuff
+10:43:21 | INFO: Blender create Mesh node ff-rock-pillar-b
+10:43:22 | INFO: glTF import finished in 0.31s
+10:43:22 | INFO: Data are loaded, start creating Blender stuff
+10:43:22 | INFO: Blender create Mesh node ff-ground-snow-b
+10:43:22 | INFO: glTF import finished in 0.33s
+10:43:23 | INFO: Data are loaded, start creating Blender stuff
+10:43:23 | INFO: Blender create Mesh node ff-ground-snow-c
+10:43:23 | INFO: glTF import finished in 0.32s
+10:43:23 | INFO: Data are loaded, start creating Blender stuff
+10:43:23 | INFO: Blender create Mesh node ff-ground-snow-a
+10:43:24 | INFO: glTF import finished in 0.33s
+10:43:24 | INFO: Data are loaded, start creating Blender stuff
+10:43:24 | INFO: Blender create Mesh node ff-ground-basalt-b
+10:43:24 | INFO: glTF import finished in 0.36s
+10:43:25 | INFO: Data are loaded, start creating Blender stuff
+10:43:25 | INFO: Blender create Mesh node ff-ground-basalt-a
+10:43:25 | INFO: glTF import finished in 0.40s
+10:43:25 | INFO: Data are loaded, start creating Blender stuff
+10:43:25 | INFO: Blender create Mesh node ff-pine-b
+10:43:26 | INFO: glTF import finished in 0.39s
+10:43:26 | INFO: Data are loaded, start creating Blender stuff
+10:43:26 | INFO: Blender create Mesh node ff-pine-a
+10:43:27 | INFO: glTF import finished in 0.34s
+10:43:27 | INFO: Data are loaded, start creating Blender stuff
+10:43:27 | INFO: Blender create Mesh node ff-snow-bank-b
+10:43:27 | INFO: glTF import finished in 0.34s
+10:43:28 | INFO: Data are loaded, start creating Blender stuff
+10:43:28 | INFO: Blender create Mesh node ff-snow-bank-a
+10:43:28 | INFO: glTF import finished in 0.33s
+10:43:28 | INFO: Data are loaded, start creating Blender stuff
+10:43:28 | INFO: Blender create Mesh node ff-spire-a
+10:43:29 | INFO: glTF import finished in 0.35s
+10:43:29 | INFO: Data are loaded, start creating Blender stuff
+10:43:29 | INFO: Blender create Mesh node ff-spire-b
+10:43:29 | INFO: glTF import finished in 0.34s
+10:43:30 | INFO: Data are loaded, start creating Blender stuff
+10:43:30 | INFO: Blender create Mesh node ff-vspire-b-mesh
+10:43:30 | INFO: glTF import finished in 0.34s
+10:43:30 | INFO: Data are loaded, start creating Blender stuff
+10:43:30 | INFO: Blender create Mesh node ff-vspire-a-mesh
+10:43:31 | INFO: glTF import finished in 0.34s
+10:43:31 | INFO: Data are loaded, start creating Blender stuff
+10:43:31 | INFO: Blender create Mesh node ff-peak-a
+10:43:31 | INFO: glTF import finished in 0.34s
+10:43:32 | INFO: Data are loaded, start creating Blender stuff
+10:43:32 | INFO: Blender create Mesh node ff-peak-b
+10:43:32 | INFO: glTF import finished in 0.34s
+10:43:32 | INFO: Data are loaded, start creating Blender stuff
+10:43:32 | INFO: Blender create Mesh node ff-peak-c
+10:43:33 | INFO: glTF import finished in 0.34s
+10:43:33 | INFO: Data are loaded, start creating Blender stuff
+10:43:33 | INFO: Blender create Mesh node ff-volcano-a-mesh
+10:43:33 | INFO: glTF import finished in 0.33s
+10:43:34 | INFO: Data are loaded, start creating Blender stuff
+10:43:34 | INFO: Blender create Mesh node ff-volcano-b-mesh
+10:43:34 | INFO: glTF import finished in 0.34s
+10:43:34 | INFO: Data are loaded, start creating Blender stuff
+10:43:34 | INFO: Blender create Mesh node ff-far-tower-a
+10:43:35 | INFO: glTF import finished in 0.34s
+10:43:35 | INFO: Data are loaded, start creating Blender stuff
+10:43:35 | INFO: Blender create Mesh node ff-far-tower-b
+10:43:35 | INFO: glTF import finished in 0.33s
+10:43:36 | INFO: Data are loaded, start creating Blender stuff
+10:43:36 | INFO: Blender create Mesh node ff-far-fortress-a
+10:43:36 | INFO: glTF import finished in 0.33s
+10:43:36 | INFO: Data are loaded, start creating Blender stuff
+10:43:36 | INFO: Blender create Mesh node ff-sign-ice
+10:43:37 | INFO: glTF import finished in 0.34s
+INFO Draco is available, use library at ~/.local/opt/blender-5.3.0-linux-x64/lib/libbf_intern_draco_bridge.so
+INFO MeshOptimizer is available, use library at ~/.local/opt/blender-5.3.0-linux-x64/lib/libbf_intern_meshopt_bridge.so
+10:47:00 | INFO: Starting glTF 2.0 export
+10:47:00 | INFO: Extracting primitive: asphalt
+10:47:00 | INFO: Primitives created: 1
+10:47:00 | INFO: Finished glTF 2.0 export in 0.2109971046447754 s
+
+10:47:34 | INFO: Starting glTF 2.0 export
+10:47:34 | INFO: Extracting primitive: asphalt.006
+10:47:34 | INFO: Primitives created: 1
+10:47:34 | INFO: Finished glTF 2.0 export in 0.12486004829406738 s
+
+10:48:35 | INFO: Starting glTF 2.0 export
+10:48:35 | INFO: Extracting primitive: asphalt.017
+10:48:35 | INFO: Primitives created: 1
+10:48:35 | INFO: Finished glTF 2.0 export in 0.11907100677490234 s
+
+10:49:26 | INFO: Starting glTF 2.0 export
+10:49:27 | INFO: Extracting primitive: asphalt.031
+10:49:27 | INFO: Primitives created: 1
+10:49:27 | INFO: Finished glTF 2.0 export in 0.12236356735229492 s
+
+10:51:18 | INFO: Starting glTF 2.0 export
+10:51:18 | INFO: Extracting primitive: asphalt.044
+10:51:18 | INFO: Primitives created: 1
+10:51:18 | INFO: Finished glTF 2.0 export in 0.13438844680786133 s
+
+10:52:56 | INFO: Starting glTF 2.0 export
+10:52:56 | INFO: Extracting primitive: asphalt.068
+10:52:56 | INFO: Primitives created: 1
+10:52:56 | INFO: Finished glTF 2.0 export in 0.12159943580627441 s
+
+10:53:54 | INFO: Starting glTF 2.0 export
+10:53:54 | INFO: Extracting primitive: asphalt.086
+10:53:54 | INFO: Primitives created: 1
+10:53:54 | INFO: Finished glTF 2.0 export in 0.09466266632080078 s
+
+10:54:08 | INFO: Starting glTF 2.0 export
+10:54:08 | INFO: Extracting primitive: asphalt.102
+10:54:09 | INFO: Primitives created: 1
+10:54:09 | INFO: Finished glTF 2.0 export in 0.09675192832946777 s
+
+10:55:16 | INFO: Starting glTF 2.0 export
+10:55:16 | INFO: Extracting primitive: asphalt.108
+10:55:16 | INFO: Primitives created: 1
+10:55:16 | INFO: Finished glTF 2.0 export in 0.1121220588684082 s
+
+10:56:26 | INFO: Starting glTF 2.0 export
+10:56:26 | INFO: Extracting primitive: asphalt.128
+10:56:26 | INFO: Primitives created: 1
+10:56:26 | INFO: Finished glTF 2.0 export in 0.0925912857055664 s
+
+10:57:34 | INFO: Starting glTF 2.0 export
+10:57:34 | INFO: Extracting primitive: asphalt.149
+10:57:34 | INFO: Primitives created: 1
+10:57:34 | INFO: Finished glTF 2.0 export in 0.1201024055480957 s
+
+10:58:01 | INFO: Starting glTF 2.0 export
+10:58:01 | INFO: Extracting primitive: asphalt.176
+10:58:01 | INFO: Primitives created: 1
+10:58:01 | INFO: Finished glTF 2.0 export in 0.0886223316192627 s
+
+10:59:44 | INFO: Starting glTF 2.0 export
+10:59:44 | INFO: Extracting primitive: asphalt.190
+10:59:44 | INFO: Primitives created: 1
+10:59:44 | INFO: Finished glTF 2.0 export in 0.10198831558227539 s
+
+11:00:58 | INFO: Starting glTF 2.0 export
+11:00:58 | INFO: Extracting primitive: asphalt.217
+11:00:58 | INFO: Primitives created: 1
+11:00:58 | INFO: Finished glTF 2.0 export in 0.09171819686889648 s
+
+11:01:22 | INFO: Starting glTF 2.0 export
+11:01:22 | INFO: Extracting primitive: asphalt.247
+11:01:22 | INFO: Primitives created: 1
+11:01:22 | INFO: Finished glTF 2.0 export in 0.06256628036499023 s
+
+11:01:29 | INFO: Starting glTF 2.0 export
+11:01:29 | INFO: Extracting primitive: asphalt.263
+11:01:29 | INFO: Primitives created: 1
+11:01:29 | INFO: Finished glTF 2.0 export in 0.06798219680786133 s
+
+11:01:37 | INFO: Starting glTF 2.0 export
+11:01:37 | INFO: Extracting primitive: asphalt.275
+11:01:37 | INFO: Primitives created: 1
+11:01:37 | INFO: Finished glTF 2.0 export in 0.0702812671661377 s
+
+11:01:44 | INFO: Starting glTF 2.0 export
+11:01:44 | INFO: Extracting primitive: asphalt.289
+11:01:44 | INFO: Primitives created: 1
+11:01:44 | INFO: Finished glTF 2.0 export in 0.06449055671691895 s
+
+11:01:46 | INFO: Starting glTF 2.0 export
+11:01:46 | INFO: Extracting primitive: asphalt.308
+11:01:46 | INFO: Primitives created: 1
+11:01:46 | INFO: Finished glTF 2.0 export in 0.04211068153381348 s
+
+Warning: No mesh data to join
+11:01:46 | INFO: Starting glTF 2.0 export
+11:01:46 | INFO: Extracting primitive: ash-field
+11:01:46 | INFO: Primitives created: 1
+11:01:46 | INFO: Finished glTF 2.0 export in 0.006995201110839844 s
+
+11:01:46 | INFO: Starting glTF 2.0 export
+11:01:46 | INFO: Extracting primitive: ff-icefall-grand.001
+11:01:46 | INFO: Primitives created: 1
+11:01:46 | INFO: Finished glTF 2.0 export in 0.016610145568847656 s
+
+11:01:46 | INFO: Starting glTF 2.0 export
+11:01:46 | INFO: Extracting primitive: ff-steam-vent-a.001
+11:01:46 | INFO: Primitives created: 1
+11:01:46 | INFO: Finished glTF 2.0 export in 0.024029970169067383 s
+
+11:01:46 | INFO: Starting glTF 2.0 export
+11:01:46 | INFO: Extracting primitive: ff-ground-basalt-b.001
+11:01:46 | INFO: Primitives created: 1
+11:01:46 | INFO: Finished glTF 2.0 export in 0.03264451026916504 s
+
+11:01:46 | INFO: Starting glTF 2.0 export
+11:01:46 | INFO: Extracting primitive: ff-mesa-a.001
+11:01:46 | INFO: Primitives created: 1
+11:01:46 | INFO: Finished glTF 2.0 export in 0.03318142890930176 s
+
+CIRCUIT CHUNKS frostfire_run {"c01_start": {"objects": 496, "triangles": 51125}, "c02_fang": {"objects": 160, "triangles": 21539}, "c03_fang": {"objects": 215, "triangles": 20955}, "c04_fang": {"objects": 214, "triangles": 23890}, "c05_split": {"objects": 343, "triangles": 32944}, "c06_split": {"objects": 337, "triangles": 28616}, "c07_split": {"objects": 206, "triangles": 16924}, "c08_maw": {"objects": 102, "triangles": 18890}, "c09_rift": {"objects": 270, "triangles": 29296}, "c10_rift": {"objects": 299, "triangles": 23569}, "c11_rift": {"objects": 316, "triangles": 26895}, "c12_collapse": {"objects": 187, "triangles": 25092}, "c13_collapse": {"objects": 504, "triangles": 36265}, "c14_collapse": {"objects": 489, "triangles": 34436}, "c15_collapse": {"objects": 287, "triangles": 22595}, "c16_valhalla": {"objects": 184, "triangles": 26978}, "c17_valhalla": {"objects": 222, "triangles": 28161}, "c18_valhalla": {"objects": 269, "triangles": 30298}, "c19_pit": {"objects": 146, "triangles": 17585}, "ground": {"objects": 1, "triangles": 12}, "far_ne": {"objects": 15, "triangles": 4282}, "far_nw": {"objects": 31, "triangles": 8873}, "far_se": {"objects": 50, "triangles": 12547}, "far_sw": {"objects": 51, "triangles": 14133}}
+ASSET BUILD COMPLETE: tracks frostfire_run
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:31:18)
+
+Blender quit

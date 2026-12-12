@@ -10,7 +10,7 @@ local function vec(x,y,z,w) return {x=x,y=y,z=z,w=w} end
 local function quat(x,y) return setmetatable({ay=y or 0,ax=x or 0},{__mul=function(a,b) return setmetatable({ay=a.ay+b.ay,ax=a.ax+b.ax},getmetatable(a)) end}) end
 vmath={vector3=function(x,y,z) return vec(x,y,z) end,vector4=function(x,y,z,w) return vec(x,y,z,w) end,quat_rotation_y=function(a) return quat(0,a) end,quat_rotation_x=function(a) return quat(a,0) end,quat_rotation_z=function(a) return quat(0,a) end,
     quat=function() return quat(0,0) end}
-msg={url=function(_,id) return id end}
+msg={url=function(_,id) return id end,post=function() end}
 local positions={}
 go={set_position=function(p,id) if type(id)=="table" then id.pos=p end end,set=function() end,set_rotation=function() end,set_scale=function() end,set_parent=function() end}
 factory={create=function(url,pos) local o={url=url,x=pos.x,y=pos.y,z=pos.z};return o end}
@@ -66,7 +66,7 @@ check(data.tracks.default.atmosphere==nil,"no crowd profile on the default entry
 -- 2. Areas: every block is in exactly one area; the tribunes are what the track data puts together (measured, pinned).
 -- (Iron Chorus: all eleven blocks stand in ONE row, 16.4 m apart, a 164 m tribune beside the start straight)
 -- (the cathedral has 19 crowd entries, four of them native `sweep` terraces that nothing can lift: 15 blocks)
-local AREAS={iron_chorus={entries=11,blocks=11,areas=1},razorline_riot={entries=4,blocks=4,areas=3},cathedral_of_ash={entries=19,blocks=15,areas=7},machine_reign={entries=10,blocks=10,areas=6},frostfire_run={entries=14,blocks=14,areas=12}}
+local AREAS={iron_chorus={entries=19,blocks=19,areas=7},razorline_riot={entries=4,blocks=4,areas=3},cathedral_of_ash={entries=19,blocks=15,areas=7},machine_reign={entries=10,blocks=10,areas=6},frostfire_run={entries=14,blocks=14,areas=12}}
 local states={}
 for _,id in ipairs(IDS) do
     local items=crowd_items(id)
@@ -267,7 +267,11 @@ end
 do
     local id="iron_chorus"
     local p=data.tracks[id].atmosphere.crowd
-    local items=crowd_items(id)
+    -- one tribune as the fixture: the stage pit blocks (crowd-block-*). Since Sprint 6 I01-T04 the track also has fan groups in six
+    -- other areas; a second event would reach those (they are not in cooldown), which is right but not what these checks are about.
+    local items={}
+    for _,it in ipairs(crowd_items(id)) do if it.config.asset:find("^crowd%-block%-") then items[#items+1]=it end end
+    check(#items==11,"the stage pit tribune has its 11 blocks ("..#items..")")
     local b1=items[1].config.position
     local function fresh() local st=crowd.new(items);local s=session_for(id,b1[1]+10,b1[3]);crowd.step(st,s,1/60,0);return st,s end
     local function reacting(st) local n=0 for _,b in ipairs(st.blocks) do if b.r then n=n+1 end end return n end

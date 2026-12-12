@@ -20,7 +20,7 @@ hazards, shortcut) and `tools/asset_import/tracks/razorline_dress.py` (scenery, 
 > share of the kit from 26 % to 6 %, and added the review and test tooling for jumps (`cut-probe`, `tests/razorline_cut.lua`). Details: "Polish pass 3" below.
 
 > **ROUND 4 (2026-10-09): PIT LANE.** Not a new section and not a gameplay system: the infrastructure for pit stops. A service lane (the "Underground Riot Service Area") leaves the Riot Finale before
-> the last chicane, loops outside the last corner and runs beside the start straight with six service bays; it is part of START / RIOT ARENA + FINALE. The racing line, every gate, hazard,
+> the last chicane, loops outside the last corner and runs beside the start straight with six service bays (twelve since 2026-12-08); it is part of START / RIOT ARENA + FINALE. The racing line, every gate, hazard,
 > route, pace band and the Catwalk Cut are unchanged. No speed limit, no stops, no service, no AI use: only the lane, its hooks and its anti-exploit contract. Details: "Pit lane" below.
 
 > **FINAL / FROZEN (ROUND 5, 2026-10-10).** Razorline Riot is the second finished Metal demo track. Layout, the seven sections, the gates, hazards, the Catwalk Cut with its risk jump, the pit lane, the kit, lighting, crowd and skyline are done:
@@ -99,7 +99,7 @@ never a stop. Hardware (`razorline_hazards.py`): the `iron-flame-grate` nozzle p
 
 ## Jump: RIOT KICKER
 
-Two ramps on the flat start straight (node 21, 66 m after the first grid mark) between burner pylons, both on steel bodies with a 4.6 m free strip between them (corrective pass: a wide safe ramp on the left (6.2 m wide,
+Two ramps on the flat start straight (node 25, 90 m after the first grid mark; node 21 until 2026-12-08, moved so the longer pit lane merges ahead of them) between burner pylons, both on steel bodies with a 4.6 m free strip between them (corrective pass: a wide safe ramp on the left (6.2 m wide,
 1.9 m high, impulse 7.0, clean landing) and a narrow one on the right (4.4 m wide, 3.2 m high, impulse 9.5) whose landing strip 30-48 m later pays a
 *perfect landing* (14 Groove and a 9 m/s, 1 s boost). Nothing is fatal; a missed strip only loses the bonus. It gives the race the one jump the shared race
 smoke requires (`jumps > 0`) and a risk/reward choice in the first seconds.
@@ -163,26 +163,26 @@ Source of truth: `tools/asset_import/tracks/razorline_pit.py` (the numbers `PIT`
 `track.json`), `razorline_dress_pit.py` (the dressing, placed from that data only) and `circuit_features.pit_lane` (the painted floor). Runtime: `game/core/track/pitlane.lua`.
 
 **Layout.** The lane leaves the racing line 90 m before the finale chicane (`entry_node`, finale straight), swings out to the outside of the last corner (a 24 degree left arc, a straight, a
-right arc), runs west of the start straight 26.2 m from its centre line, passes six bays (10 m pitch, `PIT.bays`, 60 m of bays beside the Riot Arena) and merges into the left edge of the start
-straight before the Riot Kicker (`exit_node` 17). 352 m long against 299 m of racing line between the same two nodes (a validator rule requires at least 110 %). 8 m wide (the flared mouth 14 m for its first 16 m),
+right arc), runs west of the start straight 26.2 m from its centre line, passes twelve bays (10 m pitch, `PIT.bays`, 120 m of bays beside the Riot Arena) and merges into the left edge of the start
+straight about 20 m before the Riot Kicker (`exit_node` 22). 381 m long against 329 m of racing line between the same two nodes (a validator rule requires at least 110 %). 8 m wide (the flared mouth 14 m for its first 16 m),
 a 5.2 m apron in front of the bays, the stop box of each bay 3.8 m x 6 m. The crew sees the track side (stands, crowd, pyro) across the pit wall zone; the pit side has the service area.
 
 | s (m along the lane) | What | Hooks (`pitlane.markers`) |
 | --- | --- | --- |
 | 0 - 16 | the mouth: flared, orange edge lines, painted chevrons, hazard nose pieces where the walls meet the racing barrier | `pit_entry` |
 | 35 | the PIT ENTRY gantry over the lane (lit sign, red triangles, status lamps), the PIT arrow board in the pocket behind it, a PIT LANE board | `pit_speed_start` (35 m) |
-| 35 - 215 | the lane: south run and the loop around the last corner, scaffold crowd towers, banners and masts outside | |
-| 217 - 272 | the bays: counter wall (collision line), crimson / graphite fascia, trusses, numbered signs, crew, carts, tyre stacks; truss spans over the lane; crew platforms in the pocket | `pit_bay_01` ... `pit_bay_06`, `pit_timing` (the finish line crosses the lane here) |
-| 286 - 352 | the PIT EXIT gantry (green), the tail, the merge, nose pieces at the racing barrier | `pit_speed_end` (286 m), `pit_exit` (352 m) |
+| 35 - 192 | the lane: south run and the loop around the last corner, scaffold crowd towers, banners and masts outside | |
+| 189 - 309 | the bays: twelve garages behind a counter (collision line), numbered signs, crew, carts, tyre stacks; truss spans over the lane; six team stands in the pit wall | `pit_bay_01` ... `pit_bay_12`, `pit_timing` (the finish line crosses the lane here) |
+| 321 - 381 | the PIT EXIT gantry (green), the tail, the merge, nose pieces at the racing barrier | `pit_speed_end` (321 m), `pit_exit` (381 m) |
 
-**Not a route.** A route (shortcut) never straddles a checkpoint gate; a pit lane crosses five of them (22, 23, 24, the finish line and 2). The lane therefore shares the checkpoints: gates 23, 24 and 1 carry a lateral `span`
-(`checkpoints[].span`, metres around the gate node, left negative) that covers the lane (gate 1: 40.7 m to the left, so the finish line continues across the lane and the timing line is painted there); gates 22 and 2 are crossed
+**Not a route.** A route (shortcut) never straddles a checkpoint gate; a pit lane crosses five of them (22, 23, 24, the finish line and 2). The lane therefore shares the checkpoints: gates 23, 24, 1 and 2 carry a lateral `span`
+(`checkpoints[].span`, metres around the gate node, left negative) that covers the lane (gate 1: 40.7 m to the left, so the finish line continues across the lane and the timing line is painted there); gate 22 is crossed
 inside the road width, where the lane still overlaps the racing road. `query.crossed` tests the plane against `[gate.lo, gate.hi]`. A lap through the lane credits 22, 23, 24, 1, 2 in order, exactly like the racing line:
 no second finish line, no double count, no missed lap.
 
 **Anti-exploit contract** (`tools/validation/pitlane.py`, `tests/test_pitlane.py`, `tests/razorline_pit.lua`, `./tools/defold pit-probe`):
 - the lane crosses exactly the gates that lie on the racing line between its entry and its exit, once each, in lap order, inside their span (no skipped gate, no early or second finish);
-- it is longer than the racing line it replaces (>= 110 %) and slower by geometry alone: the same pilot at the same speed cap needs 21.8 s between gates 22 and 2 on the lane against 12.9 s on the racing line (loss 8.9 s, the target is 5-10 s; no braking fields, no timers, no speed hacks);
+- it is longer than the racing line it replaces (>= 110 %) and slower by geometry alone: the same pilot at the same speed cap needs 22.6 s between gates 22 and 2 on the lane against 12.9 s on the racing line (loss 9.7 s, the target is 5-10 s; no braking fields, no timers, no speed hacks);
 - a reverse run, a pass without gate 21, a second pass in the same lap and a recovery grant nothing; the road-side pit wall, the counter wall of the bay row and the racing barrier hold a kart that tries to cut between lane and track;
 - the pocket between the racing barrier and the pit wall is not road (`query.surface` offroad): nothing drivable lies between them.
 
@@ -311,7 +311,7 @@ never faster than the safe loop. 18 / 22 / 25 m/s and a boosted 25 m/s land, 10 
 **Controller** (`cut_gamepad_probe.py`, uinput virtual Xbox pad, the game's own deadzone and curve): Knife Alley without and with the drift button and with an imprecise-stick weave, the shortcut entry and
 the jump at 22 m/s, with and without a weave of 0.05: all 5 pass (0 walls, 0 recoveries, the jump lands with an impact of 10.4). The pit lane passes the same way (`pit-gamepad-probe`, 21.4 s through the lane).
 **Pit lane anti-exploit, gate level** (`tests/razorline_exploit.lua`, 37 assertions, mutation-checked): forward / backward / back-and-forth passes of the finish line, the gates 23 and 24 and the span edges in the lane
-and on the road count once; outside the span nothing counts; lane and road mixed at the line count one lap; a finished racer cannot finish again. Engine side: `pit-probe` 10 of 10 (lane 21.83 s against 12.90 s on the racing line, loss 8.93 s).
+and on the road count once; outside the span nothing counts; lane and road mixed at the line count one lap; a finished racer cannot finish again. Engine side: `pit-probe` 11 of 11 with the twelve-bay lane (lane 22.63 s against 12.90 s on the racing line, loss 9.73 s).
 
 **Pace (final, real engine, parked field, flying lap):** normal 78.26 s, novice 85.63 s, expert 72.18 s (3 of 3 shortcuts), route-only 75.71 s, a lap that takes the lane 83.95 s (against 78.28 s the same lap: +5.7 s; both laps
 of `pit:010` together +7.4 s). Inside the 1:00-1:30 band and in the 1:10-1:20 target for a normal driver. Pure-Lua pace bands unchanged (85.6 / 78.3 / 72.2).

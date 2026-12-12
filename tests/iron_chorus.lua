@@ -70,11 +70,13 @@ check(presses>=5,'the Steelworks has at least five presses')
 check(lifts==2,'two lifting road barriers stand in the Amp Canyon')
 check(jets==2,'two stage pyro jets stand in the arena sweep')
 
--- Shortcuts: both ground corridors sit between mandatory gates, never skip one and save time on the map.
+-- Shortcuts: the Foundry Lane (a walled ground corridor) and the Backstage Bridge (Sprint 6 I01-T06: walled ramps, an open deck over a closed pit) sit between
+-- mandatory gates, never skip one and save time on the map.
 local backstage,amp=route('backstage_cut'),route('amp_cut')
-check(backstage and amp,'Amp Cut and Backstage Cut exist')
+check(backstage and amp,'Foundry Lane and Backstage Bridge exist')
+check(amp.kind=='corridor' and backstage.kind=='bridge' and backstage.deck_pit~=nil,'the Foundry Lane is a corridor, the Backstage Bridge a bridge over a pit')
 for _,r in ipairs({backstage,amp}) do
-    check(r.kind=='corridor' and r.wall_penalty~=nil,r.id..': a walled ground corridor with a wall penalty')
+    check(r.wall_penalty~=nil,r.id..': its walls carry a wall penalty')
     for _,g in ipairs(track.checkpoints) do check(not (g.node>r.node and g.node<r.exit_node),r.id..': no mandatory gate inside the route') end
     local main=0
     for n=r.node,r.exit_node-1 do main=main+track.points[n].length end
@@ -82,7 +84,7 @@ for _,r in ipairs({backstage,amp}) do
     for i=1,#r.points-1 do cut=cut+math.sqrt((r.points[i+1].x-r.points[i].x)^2+(r.points[i+1].z-r.points[i].z)^2) end
     check(cut<main*.9,r.id..': the corridor is a real shortcut ('..string.format('%.0f',cut)..' m against '..string.format('%.0f',main)..' m)')
 end
-check(backstage.width<=amp.width and backstage.exit_strength>=amp.exit_strength,'the Backstage Cut is the harder, bigger shortcut')
+check(backstage.width<=amp.width and backstage.exit_strength>=amp.exit_strength,'the Backstage Bridge is the narrower, bigger shortcut')
 
 -- The elevated Guitar Bridge: climbs gently, never exceeds the grade rule and is a deck, not terrain.
 local guitar_lo,guitar_hi

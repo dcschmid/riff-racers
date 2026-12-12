@@ -4,6 +4,7 @@
 -- a lap through it counts once, the gates stay in order, a reverse run, a skipped gate or a shortcut grants nothing, a crash in it returns to the lane.
 math.atan2=math.atan2 or function(y,x) return math.atan(y,x) end
 local runtime=require 'game.main.runtime'
+require 'tests.step_guard'                  -- no unannounced move in any step (G07)
 local manager=require 'game.core.race.manager'
 local events=require 'game.core.audio.events'
 local query=require 'game.core.track.query'
@@ -21,12 +22,12 @@ check(pit and #pit.points>=20 and pit.segments and #pit.segments==#pit.points-1,
 -- Structure: named hooks for the future pit logic, bays on the outer side, spans only where the lane leaves the racing road.
 local marks={}
 for _,m in ipairs(pit.markers) do marks[m.id]=m end
-for _,name in ipairs({'pit_entry','pit_speed_start','pit_lane_begin','pit_bay_01','pit_bay_10','pit_lane_end','pit_merge','pit_speed_end','pit_exit','pit_timing'}) do check(marks[name],'hook '..name) end
-check(#pit.bays==10,'ten service bays')
-check(marks.pit_entry.s<marks.pit_speed_start.s and marks.pit_speed_start.s<marks.pit_bay_01.s and marks.pit_bay_10.s<marks.pit_speed_end.s and marks.pit_speed_end.s<marks.pit_exit.s,'markers run entry, speed zone, bays, speed zone end, exit')
+for _,name in ipairs({'pit_entry','pit_speed_start','pit_lane_begin','pit_bay_01','pit_bay_12','pit_lane_end','pit_merge','pit_speed_end','pit_exit','pit_timing'}) do check(marks[name],'hook '..name) end
+check(#pit.bays==12,'twelve service bays')
+check(marks.pit_entry.s<marks.pit_speed_start.s and marks.pit_speed_start.s<marks.pit_bay_01.s and marks.pit_bay_12.s<marks.pit_speed_end.s and marks.pit_speed_end.s<marks.pit_exit.s,'markers run entry, speed zone, bays, speed zone end, exit')
 local spans=0
 for _,g in ipairs(gates) do if g.span then spans=spans+1; check(g.lo<0 and g.hi>0 and g.lo==g.span[1] and g.hi==g.span[2],'a gate span reaches both sides of the gate node') end end
-check(spans==2,'two gates are wider than their road: the lane leaves the racing road on both sides of the finish line')
+check(spans==3,'three gates are wider than their road: the lane leaves the racing road on both sides of the finish line')
 -- Surface: the lane and its apron are road, the pocket between the racing barrier and the pit wall and the area behind the garages are not.
 local function on(path) return query.surface(track,path.x,path.z,0) end
 for i=1,#pit.points,6 do check(on(pit.points[i])=='road','the lane centre is road at point '..i) end

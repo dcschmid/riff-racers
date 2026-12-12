@@ -161,7 +161,8 @@ for id, want in pairs(REGISTER) do
         local air = 0
         for _, p in ipairs(r.points) do if p.air then air = air + 1 end end
         check((air > 0) == (info.jump_speed > 0), id .. "/" .. r.id .. ": exactly the routes with an airborne stretch ask for a jump speed")
-        check((r.kind == "bridge") == (air > 0 or r.id == "high_road"), id .. "/" .. r.id .. ": the bridge routes are the jump routes (and the High Road deck)")
+        -- raised decks without a jump: Frostfire's High Road and the Backstage Bridge (Sprint 6 I01-T06: an open deck over a closed pit, `deck_pit`)
+        check((r.kind == "bridge") == (air > 0 or r.id == "high_road" or r.deck_pit ~= nil), id .. "/" .. r.id .. ": the bridge routes are the jump routes (and the High Road and Backstage Bridge decks)")
         -- the mouth and the gates: the AI waits for `next_gate == entry_gate` inside route_plan_distance; a gate AT the mouth makes that impossible
         local at_mouth
         for g, c in ipairs(t.checkpoints) do if math.abs((c.node or -99) - r.node) <= 1 then at_mouth = g end end

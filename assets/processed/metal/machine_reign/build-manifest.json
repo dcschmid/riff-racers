@@ -1,5 +1,5 @@
 {
-  "track_geometry_sha256": "51d2dbb90b18db2b8c7fc6f8cb01b0f2822a783d929dd0657040350462188ebf",
+  "track_geometry_sha256": "ff34aa3b83ffd776ed8472a69fadf0736c06559eb50870354e67815ec7419cd5",
   "landmark_sources_sha256": {
     "assets/processed/metal/marshal-post-a.glb": "540669b674b5ee2f674a0ab783dbef054b643ca72aa546111c1072e0b5e40c21",
     "assets/processed/metal/tf-arc-coil.glb": "e3f0fba88aa7db18fc12e188102c752e289cde402bddf682952a3f55e6a125df",
@@ -33,6 +33,7 @@
     "assets/processed/metal/tf-forge-rib.glb": "ed195eeb727dc08e41ab829e0c854da165e0b0354d5dedad4153dfd82c51e745",
     "assets/processed/metal/tf-forge-wall-a.glb": "4a86d29565de06a324b88009e5d41713cef944566d699f2333230d4dd19ba57a",
     "assets/processed/metal/tf-foundry-deck.glb": "7f93a899a7171b8318d2d64d33c28d8989212289fb48f90ada8ad9ef591eb83a",
+    "assets/processed/metal/tf-garage.glb": "072b8696fdef50147e06a15c33504f7408b1d8893a4cb03d9f8c20cc0b7262ea",
     "assets/processed/metal/tf-ground-slag-a.glb": "8d7fd22063a9d53d8fc92663d5d7705b0ad38ccf540c28717135cf20356b1847",
     "assets/processed/metal/tf-ground-slag-b.glb": "13fe21759953381bd6f78231dfbac36cf16f149da20973bd0dfb9f2b87c5d714",
     "assets/processed/metal/tf-ground-wet-a.glb": "3cd487321aaf5fed1be2b9042a1be0b23779f9842118799cfc96fc4231ea6e0c",
@@ -50,9 +51,6 @@
     "assets/processed/metal/tf-peak-c.glb": "a275b1b7b4f12062e5c774e1d59b24f24a178407acfdbff2e68656a04d10878f",
     "assets/processed/metal/tf-pipe-bridge.glb": "d2326e5116479eda1aacfded36faddcfde2c22ba7485ab8ab0d8970358832215",
     "assets/processed/metal/tf-pipe-rack.glb": "f8cee45a59c2942c4e7df8e68821c648e1aacfe4e14cf200654805d15c115eb2",
-    "assets/processed/metal/tf-pit-bay-a.glb": "ed9e1141efdbedb9f67c11887dc9a3aba6c9fe9882cbdec52a285957dff3e22f",
-    "assets/processed/metal/tf-pit-bay-b.glb": "f41ba0401f4b819db33445a39fc98b59dafe7971ec7126952b2d9bfc74357bdb",
-    "assets/processed/metal/tf-pit-bay-c.glb": "ac8e35312ca48624d7df92210a7fd19904d9955efb55b89635881101d19cf0b0",
     "assets/processed/metal/tf-pit-bay-end.glb": "a372d6bbb396725396a097737f249380f54f7db7081813297a30d4df4241f5bd",
     "assets/processed/metal/tf-pit-bay-sign-1.glb": "6e605d6918e32519e00934ad093771a319a329d2fb0a680b7d7e51f7fc06947c",
     "assets/processed/metal/tf-pit-bay-sign-10.glb": "3a9e34fc8547c31c3e393fb694a7b73cc0efe0bdb802c7befbf51823c7150035",
@@ -75,6 +73,7 @@
     "assets/processed/metal/tf-pit-post.glb": "6f7940b8b2e0d88b0c35014ac93d3f4bafd6b1842542071c821223700db7c826",
     "assets/processed/metal/tf-pit-sign-entry.glb": "8fe4d5a7e263135da5e768f13d85fc923af558a50a9b40bb64c7c59899f1d491",
     "assets/processed/metal/tf-pit-sign-lane.glb": "a89c4e769fe2ce87f60f2b9ef8902a6ccee22a89f3e86a8f505b5e8c8b6560e5",
+    "assets/processed/metal/tf-pit-stand.glb": "459ad705d0dc0ec03165f348f6b12545ecdc569f255628b26558841c4d2e5aa1",
     "assets/processed/metal/tf-pit-tyres.glb": "c299db3dbd3b55aab15a0fd3db5f9fa75ea3f3138135ec303193ff8e2e48c87d",
     "assets/processed/metal/tf-pit-wall-a.glb": "873595c3281110c4e18a703b19fb6ab04b28b844ff47975a888072864a338768",
     "assets/processed/metal/tf-pit-wall-b.glb": "a76dff71d3288c110072b59cac1300604af8b4c8075ac8dee5b2b9777e8946d8",
@@ -118,11 +117,11 @@
     "circuit_features": "3289b713b3023b9f7630612444cc5b1d05aed0690ba8ef1e601a96570506566e",
     "circuit_chunks": "7035600792a18bbb0ae6c3a0dfb61073429fbf002ce6b4d28af9819dd7843de9",
     "circuit_wear": "1a06c996f1f9a618e0a3e033347e4abc35f05d006d5ef0f9325e6e3712faf1c5",
-    "circuit_masonry": "ee9e37eadf6038182ae4d0b6467d5f842f52bb5591e0832a69ef5b1bdb0e644e",
-    "track_geometry": "784a5b2207e317c7f694479193170aebfef8b412a92df88d6d5d56ce26b0ec4c"
+    "circuit_masonry": "02c6d0fe03d99d54cb3db9985bd75c24c319d6f5dde116d85532eefad7404555",
+    "track_geometry": "185b24cf9c16647881c6b89a19671e9a02cbc9c3fb467d33119921ed0355b60a"
   },
   "chunk_triangles": {
-    "c01_start": 69278,
+    "c01_start": 82618,
     "c02_climb": 24412,
     "c03_climb": 27956,
     "c04_bridge": 28860,
@@ -138,8 +137,8 @@
     "c14_tunnel": 16752,
     "c15_thunder": 26848,
     "c16_thunder": 24524,
-    "c17_pit": 16864,
-    "c18_pit": 42462,
+    "c17_pit": 16516,
+    "c18_pit": 49322,
     "ground": 12,
     "far_ne": 7345,
     "far_nw": 14147,

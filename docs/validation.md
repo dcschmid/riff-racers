@@ -19,6 +19,18 @@ Options: `--jobs N` (parallel workers; default `RIFF_VALIDATE_JOBS` or a third o
    modules are independent (each passes on its own); the old gate concatenated them into two long chunks and ran them one after another.
 3. **Python tests** (`tools/validation/run_unittests.py`): one process per `tests/test_*.py`, four at a time, alongside the stages above.
 
+## Track geometry and navigation contract
+
+Source of truth is `game/worlds/metal[/<id>]/track.json` (written from the layout spec `tools/asset_import/tracks/<id>.py`); `track.lua` and
+`circuit.collection` are generated from it. There is no separate schema file: the rules are the code in `tools/validation/validate.py`,
+`expanded.py`, `pitlane.py` and `track_contract.py`.
+
+`track_contract.py` runs per registered track in the content stage (also with `--quick`): closed centre line, road width and shoulder, barrier
+joints and holes in the raised road, and a walk of the racing line, every shortcut and the pit lane over the generated colliders (steps beyond
+`ride_height` / `ground_snap`, walls closer than the kart `radius`, pit lane ends on the road). Existing findings are listed with their measured
+value in `track_contract_known.json`; fix the data and remove the entry together. `python3 tools/validation/track_contract.py [track_id]` prints
+the report. It is a static check: engine behaviour is still proven by `collision-probe`, `pit-probe`, `cut-probe` and `lap-probe`.
+
 ## What is faster and why nothing is lost
 
 * **Parallel.** Lua modules, track checks, GLB inspection and Python test files run in process pools. The longest modules start first.
@@ -38,6 +50,41 @@ drive **one lap**: the whole grid still leaves, uses the road and gates, finishe
 
 Cost grows with the number of tracks: a track is about 184 s of CPU in the default run (about 668 s with `--deep`). With many more tracks the
 next levers are listed in "Scaling".
+
+## Navigation contract
+
+`tools/validation/nav_graph.py` (content stage, also with `--quick`) holds branches, rejoins, pit markers and the pinned waypoint ids; `tests/step_guard.lua` fails
+the track and pit simulations on an unannounced move of a kart. Elements, rules and the twelve-kart test plan: [nav-contract](nav-contract.md).
+
+## Grip contract
+
+`tests/grip_contract.lua` reads, in the real race step on all five tracks, what grip reaches a kart; `tests/test_grip_contract.py` keeps the list of modules that
+may write it. Rules, owners and the wet, cold and hot paths: [grip-contract](grip-contract.md).
+
+## Hazard contract
+
+`tests/hazard_contract.lua` holds every timed hazard of the five tracks to the same rules. It uses the game's own functions only
+(`gimmicks.extent`/`collide`, `environment/life.lua`), so it is not a second hazard model.
+
+* **Warning**: from the start of the telegraph until the hazard can first hurt, at least 1.0 s, shown by a lamp that lights or a shadow that grows.
+  It must show without sound: the audio cues are an extra, because cooldowns drop some of them and pistons have none before the strike.
+* **Active**: the time the hazard can hurt. **Cooldown**: the harmless rest until the next telegraph, at least 0.5 s.
+* **Safe line**: each row (hazards less than 40 m apart) leaves at least 1.0 m of kart-centre positions that are never hit at any time.
+* A swinging bell has no telegraph: the moving bell is its warning.
+* **Music**: lamps, shadows and movement are the same in any musical state, and a lit lamp stays four times brighter than a dark one ([av-contract](av-contract.md)).
+
+A broken rule is reported as `track/hazard:rule`. Open gaps are listed in `KNOWN` in the test and must be removed once fixed.
+Hazards are checked in Lua geometry; they have no Bullet collision object. At run time a hit emits `hazard_hit` once per contact.
+
+## Spectator contract
+
+`tools/validation/crowd_contract.py` keeps every crowd block and stand, with the surface of its real model, out of the road up to the barrier line, the
+shortcut routes and the pit lane, and holds each track to the triangle budgets of [crowd-lod](crowd-lod.md). Run it alone to see all five tracks.
+
+## Ice announcement
+
+`tests/test_ice_signs.py` requires a warning sign on both sides of the road, 25 to 70 m before every ice zone of every track. The whole standard for warnings,
+flashing and the low-poly look is in [visibility](visibility.md).
 
 ## `--quick` is not a release gate
 

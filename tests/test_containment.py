@@ -112,7 +112,8 @@ class IronChorusContainment(unittest.TestCase):
         sealed = [i for i in track['landmarks'] if i['id'].startswith('mouth_wall')]
         self.assertGreaterEqual(len(sealed), 4, 'every corridor opening gets its outside walls back')
         self.assertTrue(all(i.get('collision_boxes') for i in sealed), 'the seals are solid')
-        self.assertEqual(len(sealed), len(mouth_walls(track, pit=True)), 'one landmark per sealed piece')
+        # the dressing seals the corridor openings and the Backstage Bridge's (Sprint 6 I01-T06: a bridge mouth leaves the same pocket)
+        self.assertEqual(len(sealed), len(mouth_walls(track, pit=True, kinds=('corridor', 'bridge'))), 'one landmark per sealed piece')
         found, _ = leaks(track, sealed=False)
         self.assertTrue(found, 'without the mouth walls the openings leak (the test would not notice a regression otherwise)')
 

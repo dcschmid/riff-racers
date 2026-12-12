@@ -110,6 +110,25 @@
       ]
     },
     {
+      "id": "ipoly3d",
+      "name": "LowPoly Concert Props",
+      "type": "3D ASSET",
+      "usage": "Source for the Iron Chorus stage modules",
+      "packs": [
+        "ipoly3d-lowpoly-concert-props"
+      ]
+    },
+    {
+      "id": "tevy",
+      "name": "tevy pit garage and pit wall",
+      "type": "3D ASSET",
+      "usage": "Source for the pit lane garage and team stand modules",
+      "packs": [
+        "tevy-pit-garage",
+        "tevy-pit-wall"
+      ]
+    },
+    {
       "id": "engine",
       "name": "Racing car engine sound loops",
       "type": "SOUND EFFECTS",

@@ -19,7 +19,7 @@ local function lane()
     for i=1,25 do points[i]={x=(i-1)*10,z=0,speed=19,left=7,right=7} end
     local track={points={},pitlane={path_length=240,entry_node=35,exit_node=2,width=8,points=points,
         markers={{kind="entry",s=0},{kind="speed_start",s=30},{kind="speed_end",s=180},{kind="merge",s=220},{kind="exit",s=236}},
-        bays={{s=100,lane={x=100,z=0}},{s=110,lane={x=110,z=0}}}}}
+        bays={{id="pit_bay_01",s=100,lane={x=100,z=0}},{id="pit_bay_02",s=110,lane={x=110,z=0}}}}}
     for i=1,40 do track.points[i]={x=0,z=0,width=10,yaw=0,length=10,speed=24} end
     pitlane.prepare(track)
     return track
@@ -31,8 +31,10 @@ local function session(n)
         s.participants[i]={type="ai"};s.ai[i]={};s.race.drivers[i]={laps=1,position=i}
         s.karts[i]={x=-60-i*6,z=0,speed=15,pit=manager.new()}
     end
-    events.on(s.bus,"tyres_fitted",function(d) s.fit[d.driver_id]=s.fit[d.driver_id] or {};table.insert(s.fit[d.driver_id],s.clock.time) end)
-    events.on(s.bus,"pit_release",function(d) s.rel[d.driver_id]=s.rel[d.driver_id] or {};table.insert(s.rel[d.driver_id],s.clock.time) end)
+    s.slots,s.done={},{}
+    events.on(s.bus,"tyres_fitted",function(d) s.fit[d.driver_id]=s.fit[d.driver_id] or {};table.insert(s.fit[d.driver_id],s.clock.time);s.slots.fit=d.slot_id end)
+    events.on(s.bus,"pit_release",function(d) s.rel[d.driver_id]=s.rel[d.driver_id] or {};table.insert(s.rel[d.driver_id],s.clock.time);s.slots.rel=d.slot_id end)
+    events.on(s.bus,"pit_stop_done",function(d) s.done[d.driver_id]=s.done[d.driver_id] or {};table.insert(s.done[d.driver_id],d.entry) end)
     return s
 end
 -- One fixed tick of every racer (the kart drives at the lane's pace, stands while the bay holds it); `watch(i,state)` after each racer's step.
@@ -87,6 +89,14 @@ do
     check(rel_at-(t_serv+duration)<=P.release_check+P.release_hold_max+2*TICK,"and not later than the hold the data allows")
     check(chief_release_at and math.abs(chief_release_at-rel_at)<=TICK+1e-9,"the chief's release clip starts in the tick of the release event")
     check(not halt_release,"the controls are free in the release")
+    -- (Sprint 6 P04) the events alone tell the whole visit: slot id on the two events, the record the stop leaves carries the times of the stop, the service and the let-go
+    local e=s.pit_log[1]
+    check(s.slots.fit=="pit_bay_01" and s.slots.rel=="pit_bay_01" and e.slot_id=="pit_bay_01" and e.bay==1,"tyres_fitted, pit_release and the record name the same slot id")
+    check(#(s.done[1] or {})==1 and s.done[1][1]==e,"one pit_stop_done carries the stop's record")
+    check(e.stopped_at and e.stopped_at<=e.service_at and e.service_at-e.stopped_at<=P.halt_wait_max+2*TICK,"the record: stopped, then (after at most halt_wait_max) the service began")
+    check(math.abs(e.service_at-t_serv)<=1e-9 and e.service_duration==duration,"the record's service start and duration are the machine's")
+    check(math.abs((e.fitted_at-e.service_at)-.74*duration)<=2*TICK,"fitted_at lies at 0.74 of the recorded service")
+    check(e.released_at==rel_at and e.released_at>=e.service_at+e.service_duration+P.release_check-2*TICK and e.merged_at>e.released_at,"released_at is the event's tick, after the service and its check; the merge is later")
     check(motion.chief_clip("PIT_SERVICING",.5,false)=="chief_ready" and motion.chief_clip("PIT_SERVICING",.9,false)=="chief_check" and motion.chief_clip("PIT_SERVICING",.3,true)=="chief_check","the chief readies, checks at 0.88 or while a busy lane holds the release")
 end
 

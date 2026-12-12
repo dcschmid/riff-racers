@@ -19,7 +19,7 @@
       {
         "id": "take_the_cut",
         "display_name": "Take the Cut",
-        "description": "Complete the Backstage Cut.",
+        "description": "Complete the Backstage Bridge.",
         "condition": "route",
         "target": "backstage_cut",
         "reward": {

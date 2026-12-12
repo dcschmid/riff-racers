@@ -154,10 +154,24 @@ check(v.pit.line=="BOX 01 / BRAKE TO STOP" and v.pit.sub=="NEXT SET RAIN" and v.
 kart.x=46;s.clock.time=s.clock.time+1;kart.assist_cache=nil
 v=adv(m,s,.6,{pit_key="LEFT FACE"})
 check(not v.pit.line:find("BRAKE",1,true),"46 m: still the name (the zone is 45 m)")
+-- Sprint 6 P03: inside 6 m of the box a kart turned past the stop window is told to straighten; a straight one keeps the brake word
+kart.x,kart.yaw=3,1.0;s.clock.time=s.clock.time+1;kart.assist_cache=nil
+v=adv(m,s,.6,{pit_key="LEFT FACE"})
+check(v.pit.line=="BOX 01 / STRAIGHTEN","3 m from the box, turned 57 degrees: STRAIGHTEN ("..v.pit.line..")")
+kart.yaw=0;s.clock.time=s.clock.time+1;kart.assist_cache=nil
+v=adv(m,s,.6,{pit_key="LEFT FACE"})
+check(v.pit.line=="BOX 01 / BRAKE TO STOP","3 m from the box and straight: the brake word ("..v.pit.line..")")
 kart.x=10;kart.pit.state="PIT_STOPPED";s.clock.time=s.clock.time+1;kart.assist_cache=nil
 v=adv(m,s,.6,{pit_key="LEFT FACE"})
 check(not v.pit.line:find("BRAKE",1,true),"stopped in the box: the brake word is gone ("..v.pit.line..")")
 check(not ("BRAKE TO STOP"):upper():find("MUST"),"the brake word is a hint, not an order word")
+-- Sprint 6 P06: at the merge line a racer that waits for a gap in the racing traffic is told so; leaving the line brings the plain word back
+kart.pit.state="PIT_EXIT";kart.pit.merge_wait=true;s.clock.time=s.clock.time+1;kart.assist_cache=nil
+v=adv(m,s,.6,{pit_key="LEFT FACE"})
+check(v.pit.line=="HOLD - TRAFFIC","waiting at the merge line: HOLD - TRAFFIC ("..v.pit.line..")")
+kart.pit.merge_wait=nil;s.clock.time=s.clock.time+1;kart.assist_cache=nil
+v=adv(m,s,.6,{pit_key="LEFT FACE"})
+check(v.pit.line=="PIT OUT","the gap is there: the plain word ("..v.pit.line..")")
 
 -- 5. The advice is held, then the plain line returns, and it does not blink. -------------------------------------------------------------
 s,m=racing("assist_dry")

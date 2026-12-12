@@ -10,7 +10,8 @@ local function vec(x,y,z,w) return {x=x,y=y,z=z,w=w} end
 local function quat(x,y) return setmetatable({ay=y or 0,ax=x or 0},{__mul=function(a,b) return setmetatable({ay=a.ay+b.ay,ax=a.ax+b.ax},getmetatable(a)) end}) end
 vmath={vector3=function(x,y,z) return vec(x,y,z) end,vector4=function(x,y,z,w) return vec(x,y,z,w) end,quat_rotation_y=function(a) return quat(0,a) end,quat_rotation_x=function(a) return quat(a,0) end,quat_rotation_z=function(a) return quat(0,a) end,
     quat=function() return quat(0,0) end,vector=function(t) return t end}
-msg={url=function(_,id) return id end}
+local sent={}                                        -- (G09) the messages every model component got, in order
+msg={url=function(_,id) return id end,post=function(url,message) sent[url]=(sent[url] or "")..message..";" end}
 -- the engine as far as the code uses it: the scale every game object got last (a number, or a vector: its y), and every scale write in order
 local scales,writes,concerts={}, {}, {}
 local function scale_value(v) if type(v)=="table" then return v.y or v.x end return v end
@@ -105,6 +106,11 @@ for _,class in ipairs({"crowd","fire","deco"}) do
     -- far beyond the reach: hidden (scale .001), as before
     at(400);step(state,s,40)
     check(item.hidden==true and scales[item.id]==.001,class..": 400 m away: hidden as before")
+    check(sent[item.model]=="disable;",class..": and its model disabled, once ("..tostring(sent[item.model])..")")
+    at(100);step(state,s,40)
+    check(item.hidden==false and sent[item.model]=="disable;enable;",class..": back in reach: enabled again, once ("..tostring(sent[item.model])..")")
+    at(400);step(state,s,40);life.reset(state);at(100);step(state,s,3)
+    check(sent[item.model]=="disable;enable;disable;enable;",class..": a restart beside a hidden prop shows it again ("..tostring(sent[item.model])..")")
     -- in the middle of the band: about half size, shown
     local state2=fresh(one);local item2=state2.objects[1]
     local s2=make_session(tk,{1})

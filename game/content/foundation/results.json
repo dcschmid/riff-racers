@@ -56,14 +56,14 @@
     },
     {
       "id": "backstage_cut_completion",
-      "name": "Backstage Cut",
+      "name": "Backstage Bridge",
       "points": 200,
       "condition": "route",
       "target": "backstage_cut"
     },
     {
       "id": "amp_cut_completion",
-      "name": "Amp Cut",
+      "name": "Foundry Lane",
       "points": 150,
       "condition": "route",
       "target": "amp_cut"

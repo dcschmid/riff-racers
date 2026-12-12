@@ -9,7 +9,7 @@ import random
 from layout_features import at
 from layout_props import SIZE, face_yaw
 from layout_life import entry, crowd_entries, flag_entries
-from track_geometry import main_distance
+from track_geometry import main_distance, pit_clearance
 from tracks.iron_chorus_dress import along, bends, wall_seq, seal_mouths, route_frame, straight_nodes       # noqa: F401  (pure placement helpers)
 from tracks.razorline_dress_bridge import bridge, piers, arches
 from tracks.razorline_dress_core import machine_walls, roof_rigging, wall_at, WALLS
@@ -32,6 +32,19 @@ GANTRY_TOWER = 17.3          # lateral offset of the riot-gantry towers; burner 
 PYLON_TOP = 9.2              # nozzle height of riot-flame-pylon
 BRIDGE_PIER_SCALE = 24.2     # width of razor-bridge-pier as built (scaled to the deck width), height 10.05 m
 WAVING = 3                   # banner pairs of the arena straight that wave in the wind (one model component each)
+
+
+def out_of_pit_lane(track, stands, half_width=9.0, half_depth=4.2):
+    """A terrace whose real outline (18 m by 8.4 m) reaches the pit lane is pulled toward the road, its front, until it is clear (G09: finale_stand_4 stood 1.5 m
+    inside the lane; the Placer checks the centre only). Its claim on the ground stays where it was, so nothing else moves."""
+    edge = [(half_width * (i / 18 - 1), sz) for i in range(37) for sz in (-half_depth, half_depth)] + [(sx, half_depth * (j / 4 - 1)) for j in range(9) for sx in (-half_width, half_width)]
+    for item in stands:
+        p, s, c = item['position'], math.sin(item['yaw']), math.cos(item['yaw'])
+        for step in range(9):
+            x, z = p['x'] + s * step * .5, p['z'] + c * step * .5
+            if all(pit_clearance(track, x + c * lx + s * lz, z - s * lx + c * lz) > .5 for lx, lz in edge):
+                break
+        p['x'], p['z'] = round(x, 3), round(z, 3)
 CORE_MIN = .9                # flames at least this big keep their bright core model
 
 
@@ -239,7 +252,7 @@ def dress(P, ctx):
         pylon(P, 'ring_pylon', node, -P.outside(node) * (P.edge(node) + 4.6), 1.15)
     # --- RIOT FINALE: stands, banners and flames lead back into the arena
     lo, hi = ctx.zone('finale')
-    wall_seq(P, ctx, 'finale_stand', STANDS, lo + 6, hi - 4, 6.0)
+    out_of_pit_lane(track, wall_seq(P, ctx, 'finale_stand', STANDS, lo + 6, hi - 4, 6.0))
     for k, node in enumerate(bends(ctx, lo + 1, hi - 1, 13, minimum=.02)):
         side = P.outside(node)
         chevron(P, 'finale_chevron', node, side, 2.4, k)

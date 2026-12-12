@@ -3,6 +3,147 @@
 
 # Metal world reusable production kits
 
+## Modular Iron Chorus grandstand segment (2026-12-08, Sprint 6 A04)
+
+`grandstand-lite-a` is one joined mesh: 636 triangles of structure, 1,296 of benches, 96 of lamps and 10,506 of spectators. It is split here into two layers with the same origin and footprint,
+so either can replace it in place. No external geometry (the tevy grandstand is not used). **Prepared, not placed on any track.** No collider, like the stands today; no mesh LOD.
+
+| Module | W x H x D in m | Triangles | Contents |
+| --- | --- | ---: | --- |
+| `grandstand-iron` | 16.8 x 13.0 x 15.6 | 2,412 | the existing terraces, benches and lamps in the Iron Chorus colours, plus a truss back wall, lit header and chevrons on the cheeks (visible at the ends of a row only) |
+| `grandstand-iron-crowd` | 16.7 x 11.0 x 13.9 | 10,506 | the spectators of `grandstand-lite-a`; same geometry, clothing in the Iron Chorus family since A05 |
+
+The names keep both under `tools/validation/crowd_contract.py` (corridor and stand-triangle checks). A `crowd-` name would count as a moving block (limit 20 per track), so use one only if the layer is animated.
+Replacing all 19 Iron Chorus stands by both layers gives 245,442 stand triangles (today 256,846, including one detailed `grandstand-tall-a`); without the crowd layer 45,828.
+
+## Iron Chorus spectator variants (2026-12-12, Sprint 6 I01-T04)
+
+Built in the live Blender session from the A05 near layer (same 103 people, no external geometry). **Placed on Iron Chorus**: every stand there is now
+`grandstand-iron` with one of the three spectator layers at the same origin, chosen so that stands within 24 m never show the same layer
+(`fill_stands` in `tools/asset_import/tracks/iron_chorus_dress.py`). One `Surface` material, COLOR_0 only, smooth figures as in the source.
+
+| Module | W x H x D in m | Triangles | Change against the near layer |
+| --- | --- | ---: | --- |
+| `grandstand-iron-crowd-b` | 16.7 x 11.0 x 13.9 | 10,506 | mirrored left to right (winding flipped, all 6,180 faces checked outward), tops recoloured inside the Iron Chorus family (seed 11) |
+| `grandstand-iron-crowd-c` | 16.7 x 11.0 x 13.9 | 10,506 | same layout, tops recoloured (seed 29) |
+| `crowd-iron-group-b` | 4.2 x 2.4 x 1.7 | 684 | the A05 standing group mirrored left to right (396/396 faces outward), tops and hair swapped between the six fans; alternates with `crowd-iron-group` |
+
+The stage pit blocks `crowd-block-a` and `crowd-block-b` (Iron Chorus V2 kit) had their off-palette tops (teal, blue, violet, pink: 46 and 48 parts) recoloured inside the
+Iron Chorus family in their own masters (owner approval 2026-12-12, seeds 41 and 43); positions, normals and indices of the GLBs are bit-identical to before.
+These two masters are datablock files without a window layout: open them in one MCP call and export in the next, or the exporter finds no context.
+
+Export: glTF 5.3.43, selection only, `export_vertex_color='ACTIVE'`, `export_all_vertex_colors=False`, `export_attributes=False`, Y up, after setting the
+`Color` attribute active (the A05 master has no active colour attribute; without it the exporter drops COLOR_0). The same settings re-export the A05
+master bit-identical in positions, normals, colours and indices.
+
+## Pit garage and team stand kit from tevy (2026-12-08, Sprint 6 A06)
+
+One garage and one pit-wall team stand per track palette, built in the live Blender session from tevy.dev's Pit Garage Block and Pit Wall Section (CC0, originals in
+`assets/source/tevy/`, licence evidence and its limits in `assets/licenses/tevy-pit-models.txt`). **Placed on all five tracks** (2026-12-08, follow-up to A06). Visual only: no collider
+(lane walls come from the track data). One `Surface` material, COLOR_0, flat shaded, front = glTF +Z.
+
+| Module | W x H x D in m | Triangles | Changes against the source |
+| --- | --- | ---: | --- |
+| `iron-garage` | 10.0 x 9.75 x 8.2 | 2,552 | the shared body below plus: two speaker stacks (three cabinets with cones each) beside the bay, a stage-light truss with five lamps on the roof, a guitar pick sign |
+| `razor-garage` | 10.0 x 9.87 x 8.2 | 2,096 | shared body plus: a half-lowered roller shutter over the bay, yellow-black hazard band on the counter, a row of 20 spikes along the roof edge, two neon lightning bolts |
+| `cath-garage` | 10.0 x 8.8 x 8.2 | 2,132 | shared body plus: four stone buttress piers with pinnacles, three pointed arches over the bay, a battlement along the roof edge, six ember lanterns; the violet fascia is ash stone |
+| `tf-garage` | 10.0 x 10.65 x 8.2 | 2,696 | shared body plus: two riveted steel columns, a copper pipe run with clamps and valves along the bay, two roof chimneys (one with a glowing top), a gear sign on the roof |
+| `ff-garage` | 10.0 x 8.4 x 8.2 | 2,382 | shared body plus: a snow cap with drifts and 25 icicles, four log posts with a log header and braces, three lanterns, snow on the counter |
+| `{iron,razor,cath,tf,ff}-pit-stand` | 6.0 x 4.0 x 3.8 | 740 | size unchanged |
+
+Shared body of all five (1,568 triangles): open door, empty middle shortened, scaled to the 10 m bay pitch, two light strips, a 1.1 m front counter (it stands on the lane's collision line). The track themes are added on top in the live Blender session (2026-12-09): every addition stays inside the 10 x 8.2 m footprint (front face at -4.1 m, so the counter stays the collision line), vertex colours only, alpha codes as in the surface contract (lamps and neon 0, chrome 0.5, paint 0.75, stone and rubber 1). Only the five palette recolours of the shared body differ per track.
+
+Placement (`tools/asset_import/tracks/*_dress_pit.py`, `pit_dress.team_stands`):
+
+* **Garage:** 8.2 m deep, front at lateral -9.2 m (the counter is the collision line); number signs unchanged. The older `*-pit-bay-a/b/c` modules are removed (see below).
+  Interior props stand in front of the back-wall benches; Thunderforge's roof fans sit at 7.45 m beside the roof unit.
+* **Team stand:** six per track, each replaces one 6 m piece of the road-side pit wall near every second bay post, or the next free piece when something stands there
+  (finish gantry). **Its front always faces the lane; never take over the yaw of the piece it replaces** (on Thunderforge those pieces have yaw 0, and a stand with
+  that yaw reaches 2.55 m into the lane). They take the place of the Iron Chorus and Razorline crew platforms.
+* **Number signs** for the new bays: `iron-pit-bay-sign-11/12`, `pit-bay-sign-7..12` (Razorline), `cath-pit-bay-sign-7..12`, same design as the existing ones.
+* The plain shared body alone made the five pit lanes look alike (owner's observation); the themed additions above give each track its own face again. The older themed garages `*-pit-bay-a/b/c` (15 modules) and the two crew platforms were removed from the repository on 2026-12-09 once nothing placed them; they remain in git history (commit `aa01324c` and earlier).
+* The `.blend` masters were written from the final GLBs (one object, one `Surface` material); the file-browser path remnant in them was overwritten with `//`.
+
+## Iron Chorus crowd pilots (2026-12-08, Sprint 6 A05)
+
+Built in the live Blender session from the parts of `grandstand-iron-crowd`; no external geometry (the Quaternius packs AS06 to AS08 are not used). **Prepared, not placed.**
+One `Surface` material, COLOR_0 only, no rig, no collider, front = glTF +Z. Clothing families and measurements: `docs/crowd-lod.md`.
+
+| Module | W x H x D in m | Triangles | Contents |
+| --- | --- | ---: | --- |
+| `grandstand-iron-crowd-far` | 16.7 x 10.0 x 13.5 | 3,502 | the same 103 people as the near layer, coarse; same origin, so it can stand in for it |
+| `crowd-iron-group` | 4.2 x 2.4 x 1.7 | 684 | six standing fans in three poses, origin on the ground |
+
+## Iron Chorus stage modules from CC0 concert props (2026-12-08, Sprint 6 A03)
+
+Three modules at human scale (the track's own towers are 17 to 35 m), built in the live Blender session from iPoly3D's LowPoly Concert Props (CC0, `assets/licenses/registry.json`) plus original geometry.
+**Prepared, not placed on any track.** One `Surface` material, COLOR_0 only, colours taken from the Iron Chorus speaker towers, edges from 45 degrees sharp, origin on the ground at the footprint centre,
+front = glTF +Z. No collider: a placement keeps them outside every drivable surface. Masters keep the parts as separate objects.
+
+| Module | W x H x D in m | Triangles | From the pack | Own geometry |
+| --- | --- | ---: | --- | --- |
+| `iron-pa-stack` | 3.1 x 3.8 x 1.3 | 4,942 | two bass cabinets, two columns | plinth, cone rings, bands |
+| `iron-pa-truss` | 4.0 x 7.8 x 2.0 | 3,408 | two hung double cabinets | truss mast and arm, chains, two amber blinders |
+| `iron-side-stage` | 9.4 x 6.6 x 7.1 | 6,052 | deck with stairs, three barricades, two cabinets | truss portal, five lamps, chevron backdrop, cone rings |
+
+## Hazard module kit: surface strips, swinging and sliding hardware (2026-12-09, Sprint 6 A07)
+
+26 original modules (8,928 triangles in total) for the planned hazards H1 to H4 of the five tracks, modelled in the live Blender session (prism and tube builders, per-face colours in the `Color` attribute, no `.blend` masters: the GLB is the source of truth).
+**Prepared, not placed on any track and not in the catalog.** One `Surface` material, COLOR_0 only, alpha = surface code (0 emissive, .5 metal, .75 paint, 1 matte), origin on the ground at the footprint centre (except where the table says so), front = glTF +Z.
+Colours are those of the track's own palette (`docs/engineering/track-engineering-sprint-6/art-standard.md`). No module has a collider: strips are 0.05 to 0.3 m high and a kart rolls over them; a grip change is a `grip_zones` entry (`game/core/track/zones.lua`, `docs/grip-contract.md`), solid hardware is the shared `timed_hazards` footprint.
+Wind and fog hazards (Storm Crosswind, Ice Bridge Winds, Stage Fog) need an effect, not a mesh, and are not part of this kit.
+
+| Track | Hazard | Module | W x H x D in m | Triangles | What |
+| --- | --- | --- | --- | ---: | --- |
+| Iron Chorus | H1 Resonance Hammers | `iron-resonance-hammer` | 2.72 x 6.95 x 2.08 | 344 | the hammer (swing entry, `timed` + `swing`, axis x): pivot drum at the origin, arm, a bass-cabinet head with speaker-cone faces. Hangs 6.95 m down; arm 5.0 m, head 1.6 m |
+|  |  | `iron-hammer-boom` | 3.60 x 9.00 x 2.40 | 248 | static boom: plinth, column, brace, lamp. Pivot height 8.0 m above its origin |
+|  | H2 Hot Grates | `iron-hot-grate` | 6.00 x 0.05 x 4.00 | 588 | static base: hazard-striped frame, ten steel bars over nine open slots |
+|  |  | `iron-hot-grate-glow` | 5.30 x 0.01 x 2.94 | 108 | glow layer (`shadow`): nine emissive strips, origin on the glow plane |
+|  | H3 Scaffold Sweeps | `iron-scaffold-sweeper` | 9.06 x 1.65 x 1.40 | 520 | a low light truss that turns about its origin (swing entry, axis y): hub, two-chord truss with zig-zag struts, three amber lamps, a danger-red bumper, a counterweight. 0.3 to 1.3 m above the road, reaches 6.6 m |
+|  |  | `iron-sweeper-base` | 13.80 x 0.10 x 13.80 | 376 | ground ring marking the swept circle (radius 6.9 m), hazard-striped, with a hub plinth |
+|  | H4 Forge Grates | `iron-forge-grate` | 6.00 x 0.08 x 4.00 | 440 | static base: charcoal frame with ember edge lines, a steel lattice (nine bars along X over fourteen along Z) on a dark floor, gold bolts |
+|  |  | `iron-forge-grate-warn` | 5.60 x 0.01 x 3.60 | 96 | warning outline (`shadow`) with four corner brackets |
+| Razorline Riot | H1 Shutters | `razor-shutter-frame` | 6.80 x 3.24 x 0.82 | 432 | static frame: two posts with red lamps, header, guide rail; opening 5.6 m |
+|  |  | `razor-shutter` | 5.00 x 2.80 x 0.38 | 328 | the sliding panel (`timed` + `axis x`): corrugated steel, hazard band on both faces, red header and lamps. 5.0 m wide |
+|  | H2 Gravel & Dust | `razor-gravel-patch` | 8.00 x 0.20 x 4.00 | 876 | static: a dust slab with 54 low stones (seed 7) |
+|  |  | `razor-gravel-warn` | 8.40 x 0.01 x 4.40 | 96 | warning outline (`shadow`) in amber with red corner marks |
+|  | H3 Cargo Sliders | `razor-slider-track` | 9.00 x 0.10 x 2.80 | 252 | static: a 9 m floor track with two rails and hazard-striped end zones (the marked side field) |
+|  |  | `razor-cargo-slider` | 2.86 x 1.48 x 2.12 | 304 | the stopper (`timed` + `axis x`): a crimson container block with ribs, corner posts and end chevrons |
+|  | H4 Deck Rivets | `razor-deck-rivets` | 10.00 x 0.10 x 1.60 | 736 | static: five riveted deck plates with seams and crimson edge lines, 10 m long |
+|  |  | `razor-deck-rivets-warn` | 10.40 x 0.01 x 1.90 | 48 | warning outline (`shadow`) in red |
+| Cathedral of Ash | H3 Organ Shutters | `cath-organ-shutter-frame` | 7.40 x 5.70 x 1.10 | 136 | static stone frame: two pillars with gold capitals and candle lamps, a header with a pointed gable and a glowing tracery |
+|  |  | `cath-organ-shutter` | 5.00 x 3.72 x 0.60 | 876 | the sliding lamellae (`timed` + `axis x`): nine organ pipes of rising and falling height on a stone rail, silver with gold mouths |
+|  | H4 Stone Drips | `cath-stone-drip` | 5.02 x 0.07 x 3.46 | 256 | static: twelve flagstones with four wet puddles |
+|  |  | `cath-stone-drip-warn` | 4.64 x 0.01 x 4.64 | 432 | three expanding ripple rings (`shadow`) in amethyst |
+|  |  | `cath-drip-spout` | 1.20 x 2.00 x 0.60 | 72 | the stalactite spout (static, hangs from its origin at the ceiling hook); not placed in the probe |
+| Thunderforge | H3 Hammer Sweepers | `tf-hammer-sweeper` | 9.90 x 1.85 x 1.70 | 216 | a sweeping hammer arm that turns about its origin (swing entry, axis y): hub, storm-blue arm, an iron head with a glowing die face, a counterweight. Reaches 7.5 m |
+|  |  | `tf-sweeper-base` | 14.00 x 0.10 x 14.00 | 376 | ground ring (radius 7.0 m) in molten orange and iron black with a hub plinth |
+| Frostfire Run | H1 Thermal Vent Sequence | `ff-thermal-vent-plate` | 4.00 x 0.11 x 4.00 | 328 | a floor field (`lamp`): basalt plate, ice-cyan edge, a lava ring and an ice ring around a navy centre. Dim while idle, lit while it telegraphs and is live; the whole model is tinted, so the frame dims too |
+|  | H4 Cinder Drifts | `ff-cinder-drift` | 8.00 x 0.30 x 4.00 | 396 | static: a two-lump basalt dune (0.30 m high) with eighteen glowing cinders |
+|  |  | `ff-cinder-drift-warn` | 8.40 x 0.01 x 4.40 | 48 | warning outline (`shadow`) in lava orange |
+
+**States** come from the shared hazard clock (`gimmicks.stage`, `life.lua`); a `-warn` layer is an outline or ring that `shadow` grows from the middle (25 % to 100 %) while the hazard telegraphs, holds at full size while it is live and shrinks while it retracts; the base stays visible in the cooldown. Movers use `axis x` (slide, `travel` = metres) or `swing` (axis x pendulum, axis y sweeper). No audio, no colour-only cue.
+
+**Placement rules** (the entry `position.y` is the road height plus):
+
+| Module | y offset | Why |
+| --- | ---: | --- |
+| bases and statics | 0 | origin on the ground |
+| `iron-hot-grate-glow` | +0.035 | origin on the glow plane, above the slot floor, under the bar tops (0.05) |
+| `iron-forge-grate-warn` | +0.062 | above the lattice (0.06) |
+| `razor-gravel-warn` | +0.07 | above the slab (0.06); stones poke through |
+| `razor-deck-rivets-warn` | +0.08 | above the plates (0.07) |
+| `ff-cinder-drift-warn` | +0.08 | above the dune edge |
+| `cath-stone-drip-warn` | +0.06 | above the flagstones (0.05) |
+| `iron-resonance-hammer` | +8.0 | on the boom's pivot (`iron-hammer-boom` stands at 0) |
+| `iron-scaffold-sweeper`, `tf-hammer-sweeper` | +0.1 | on the ring's hub plinth |
+| `razor-cargo-slider` | +0.06 | on the track floor; its rest position is 3.0 m to one side, `travel` 6.0 |
+| `razor-shutter`, `cath-organ-shutter` | 0 | rest position one panel width beside the opening (x -5.5 / -5.2), 0.75 / 0.85 m in front of the posts, `travel` 5.5 / 5.2 |
+
+Each warn layer shares x, z and yaw with its base. A pendulum or sweeper entry needs a `swing` hazard in `track.json` (`arm`, `pivot`, `drop`, `amplitude`, `period`; today only `bell_pendulum` exists): that is the package's gameplay work (`T09`, `T11`).
+Probe 2026-12-09: every module except `cath-drip-spout` stood on its own track, animated ones bound to an existing hazard of that track (`shadow`, `axis x`, `lamp`), the pendulum and sweepers in their rest pose; idle, late telegraph and active rendered in the engine at 1280x720, then removed again.
+`iron-hot-grate` was also rendered at 1280x800 with the field.
+
 ## Thunderforge integration kit: pit bays, loading dock, deck trestle, sector signs, cableway (2026-10-14)
 
 Fifteen original, project-authored CC0 modules (12,600 triangles in total) for the integration pass of `machine_reign`, modelled interactively through the Blender MCP in the live session, one scene per module (box, cylinder and beam builders with per-face colours written to a `FLOAT_COLOR` `Color` attribute, the
@@ -129,8 +270,8 @@ Placement is in `tools/asset_import/tracks/cathedral_dress_crowd.py` and `cathed
 | Ground plates | `ff-ground-snow-a` 80.0 x 2.9 x 80.0, 200; `ff-ground-snow-b` 80.0 x 2.3 x 80.0, 200; `ff-ground-snow-c` 80.0 x 3.0 x 80.0, 200; `ff-ground-ice-a` 70.0 x 0.5 x 70.0, 144; `ff-ground-ice-b` 70.0 x 0.5 x 78.6, 144; `ff-ground-basalt-a` 83.8 x 1.7 x 80.0, 308; `ff-ground-basalt-b` 87.8 x 1.4 x 80.0, 308 (flat, tapered edges, so the ground has form instead of a flat floor) |
 | Landmarks | `ff-dragon-maw` 129.7 x 121.1 x 97.1, 3,156; `ff-valhalla-hall` 114.0 x 78.0 x 56.2, 1,934; `ff-icefall-grand` 90.6 x 72.0 x 52.8, 1,046; `ff-bone-arch` 12.8 x 11.2 x 2.4, 252; `ff-longship` 8.4 x 12.7 x 26.0, 466; `ff-brazier-big` 7.6 x 9.8 x 7.6, 200; `ff-totem-a` 2.2 x 6.2 x 2.2, 260; `ff-totem-b` 2.2 x 6.2 x 2.2, 260 (the Dragon's Maw is a horned skull the road runs through: ribs in frost-blue at the mouth turn ember-orange in the throat) |
 | Routes | `ff-sign-high` 8.3 x 8.5 x 0.7, 3,120; `ff-sign-low` 8.3 x 8.5 x 0.7, 2,876; `ff-sign-leap` 8.6 x 8.5 x 0.7, 3,900; `ff-sign-glacier` 8.5 x 8.5 x 0.7, 4,460; `ff-high-portal` 19.9 x 15.6 x 2.0, 3,306; `ff-high-post` 0.5 x 3.2 x 0.6, 60; `ff-trestle` 11.7 x 11.2 x 2.0, 132; `ff-leap-gate` 21.8 x 19.4 x 3.8, 2,308; `ff-leap-torch` 2.4 x 9.4 x 2.4, 102; `ff-landing-light` 1.3 x 3.8 x 1.3, 64; `ff-glacier-gate` 18.2 x 12.1 x 4.5, 4,298; `ff-rune-monolith-a` 4.8 x 12.4 x 2.8, 242; `ff-rune-monolith-b` 4.8 x 12.4 x 2.8, 242; `ff-bridge-norse` 7.0 x 8.5 x 30.4, 776; `ff-bridge-iron` 10.0 x 9.8 x 40.0, 636; `ff-bridge-broken-a` 7.2 x 3.6 x 15.5, 240; `ff-bridge-broken-b` 7.2 x 3.6 x 11.4, 216 |
-| Road furniture | `ff-chevron-l` 3.4 x 4.2 x 0.3, 148; `ff-chevron-r` 3.4 x 4.2 x 0.3, 148; `ff-torch-post` 0.8 x 9.9 x 3.6, 216; `ff-rune-post-a` 0.9 x 3.3 x 0.9, 120; `ff-rune-post-b` 0.9 x 3.3 x 0.9, 120; `ff-beacon` 0.6 x 2.4 x 0.6, 56; `ff-brazier` 1.6 x 2.2 x 1.6, 184; `ff-banner-a` 3.2 x 11.9 x 0.3, 180; `ff-banner-b` 3.2 x 11.9 x 0.3, 156; `ff-banner-c` 3.2 x 11.9 x 0.3, 180; `ff-pennant-line` 40.6 x 15.0 x 0.6, 404 (two poles with a catenary of pennants, the bunting over the road); `ff-snow-bank-a` 13.7 x 2.0 x 4.2, 115 and `ff-snow-bank-b` 14.5 x 2.0 x 4.8, 115 (drifted snow along the guard rails, no collision) |
-| Pit lane | `ff-pit-wall-a` 6.1 x 1.5 x 1.2, 84; `ff-pit-wall-b` 6.2 x 3.4 x 1.2, 144; `ff-pit-wall-c` 6.0 x 1.0 x 1.1, 36; `ff-pit-wall-nose` 4.0 x 1.2 x 1.2, 36; `ff-pit-bay-a` 11.2 x 8.1 x 9.1, 232; `ff-pit-bay-b` 10.8 x 6.9 x 9.4, 216; `ff-pit-bay-c` 10.8 x 7.4 x 9.3, 288; `ff-pit-bay-end` 1.1 x 6.0 x 8.6, 24; `ff-pit-gantry-entry` 13.6 x 11.1 x 2.3, 1,668; `ff-pit-gantry-exit` 13.6 x 11.1 x 2.3, 892; `ff-pit-sign-entry` 5.8 x 4.8 x 0.5, 336; `ff-pit-sign-lane` 3.2 x 2.7 x 0.3, 432; `ff-pit-lamp` 3.1 x 11.7 x 1.2, 68; `ff-pit-post` 0.3 x 1.2 x 0.3, 32; `ff-pit-crew-a` 1.4 x 1.8 x 0.7, 120; `ff-pit-crew-b` 1.1 x 1.8 x 0.5, 112; `ff-pit-bay-sign-1..12` 2.9 x 1.9 x 0.3, 60-820 (digits as geometry) |
+| Road furniture | `ff-chevron-l` 3.4 x 4.2 x 0.3, 148; `ff-chevron-r` 3.4 x 4.2 x 0.3, 148; `ff-torch-post` 0.8 x 9.9 x 3.6, 216; `ff-rune-post-a` 0.9 x 3.3 x 0.9, 120; `ff-rune-post-b` 0.9 x 3.3 x 0.9, 120; `ff-beacon` 0.6 x 2.4 x 0.6, 56; `ff-sign-ice` 4.0 x 5.7 x 0.5, 256 (warning triangle with a snowflake before every ice zone, docs/visibility.md; added 2026-12-08); `ff-brazier` 1.6 x 2.2 x 1.6, 184; `ff-banner-a` 3.2 x 11.9 x 0.3, 180; `ff-banner-b` 3.2 x 11.9 x 0.3, 156; `ff-banner-c` 3.2 x 11.9 x 0.3, 180; `ff-pennant-line` 40.6 x 15.0 x 0.6, 404 (two poles with a catenary of pennants, the bunting over the road); `ff-snow-bank-a` 13.7 x 2.0 x 4.2, 115 and `ff-snow-bank-b` 14.5 x 2.0 x 4.8, 115 (drifted snow along the guard rails, no collision) |
+| Pit lane | `ff-pit-wall-a` 6.1 x 1.5 x 1.2, 84; `ff-pit-wall-b` 6.2 x 3.4 x 1.2, 144; `ff-pit-wall-c` 6.0 x 1.0 x 1.1, 36; `ff-pit-wall-nose` 4.0 x 1.2 x 1.2, 36; `ff-pit-bay-end` 1.1 x 6.0 x 8.6, 24; `ff-pit-gantry-entry` 13.6 x 11.1 x 2.3, 1,668; `ff-pit-gantry-exit` 13.6 x 11.1 x 2.3, 892; `ff-pit-sign-entry` 5.8 x 4.8 x 0.5, 336; `ff-pit-sign-lane` 3.2 x 2.7 x 0.3, 432; `ff-pit-lamp` 3.1 x 11.7 x 1.2, 68; `ff-pit-post` 0.3 x 1.2 x 0.3, 32; `ff-pit-crew-a` 1.4 x 1.8 x 0.7, 120; `ff-pit-crew-b` 1.1 x 1.8 x 0.5, 112; `ff-pit-bay-sign-1..12` 2.9 x 1.9 x 0.3, 60-820 (digits as geometry) |
 | Far field | `ff-far-tower-a` 13.0 x 85.0 x 13.0, 224; `ff-far-tower-b` 10.4 x 109.3 x 10.4, 218; `ff-far-fortress-a` 82.4 x 54.0 x 14.4, 450 (watch towers and a fortress for the horizon, no collision) |
 
 Composition notes: the lap is dressed by climate (`heat`, 0 frost to 1 fire, see `frostfire_run_dress.py`): the start gate, stands, banners and pit complex; the Frozen Fang (ice walls, icefalls, crystals, frozen lake plates, rune posts, pines); the Split Rune Pass (route boards, rune monoliths, the grand icefall behind the Low Road's outer bend, the High Road's portals, lantern posts and timber trestles); the Dragon's Maw (the skull, bone ribs, braziers, totems, stands, lava and steam at the throat); the Inferno Rift (basalt walls, lava lake under the gap, lava falls, the Hellfire gate, torches and landing lights, piers, stands on the rim); the Collapse (glowing ice walls, slabs, crystals, vents, the Glacier gate and crevasse walls); Valhalla (the hall on its mesa, the stranded longship, banners, braziers, stands on plinths along the descent); the world (ground plates, cliffs, pillars, spires, mountains, volcanoes, far towers). Everything is placed node-relative by the generator, so retuning the lap moves the scenery with it. The sky is the generated `frostfire-dual` cubemap (`tools/render_audit/skyboxes.py frostfire_dual`), the snow sprite `assets/processed/fx/snow.png` comes from `tools/render_audit/fx_sprites.py`.
@@ -164,7 +305,7 @@ placement footprints are the `SIZE` table in `tools/asset_import/tracks/machine_
 | Start | `tf-start-gate` 44.6 x 32.1 x 7.0, 9,332 (steel gate with a lit THUNDERFORGE sign on both faces and the bolt emblem, the sign side faces the grid); `tf-barrier-a / -b` 0.6 x 1.5 x 4.5, 264 / 300 (road wall kit) |
 | Rock and mountains | `tf-rock-column-a / -b / -c` 17.6 x 24 x 19.2 / 22.6 x 24 x 24.7 / 14.3 x 24 x 13.5, about 100 each; `tf-rock-wall-a / -b / -c` 26 x 30-38 x 14-19, 208 each; `tf-rock-boulder-b` 4.1 x 2.2 x 4.2, 20; `tf-peak-a / -b / -c` 186 / 168 / 221 m wide, 313-410 (far peaks, scaled per distance) |
 | Road furniture | `tf-chevron-l / -r` 3.3 x 4.3 x 0.7, 132; `tf-lamp-post` 1.0 x 10 x 3.4, 116; `tf-pylon` 18 x 37.3 x 5.8, 1,016 (lightning pylon); `tf-beacon` 0.8 x 2 x 0.8, 140 (warning light); `tf-sign-jump` 4.3 x 4.5 x 0.6, 2,612 |
-| Pit lane | `tf-pit-wall-a / -b / -c / -nose` 252 / 372 / 156 / 108; `tf-pit-bay-a / -b / -c / -end` 11.2 x 8.8 x 9.0, 1,100 / 1,524 / 1,056 / 120; `tf-pit-bay-sign-1..12` 2.9 x 1.9 x 0.3, 600-1,376 (digits as geometry); `tf-pit-gantry-entry / -exit` 13.2 x 10.8 x 2.0, 1,404 / 1,008; `tf-pit-sign-entry / -lane` 408 / 468; `tf-pit-lamp` 176; `tf-pit-post` 96; `tf-pit-crew-a / -b` 260 / 204 |
+| Pit lane | `tf-pit-wall-a / -b / -c / -nose` 252 / 372 / 156 / 108; `tf-pit-bay-end` 120; `tf-pit-bay-sign-1..12` 2.9 x 1.9 x 0.3, 600-1,376 (digits as geometry); `tf-pit-gantry-entry / -exit` 13.2 x 10.8 x 2.0, 1,404 / 1,008; `tf-pit-sign-entry / -lane` 408 / 468; `tf-pit-lamp` 176; `tf-pit-post` 96; `tf-pit-crew-a / -b` 260 / 204 |
 | The Forge | `tf-forge-portal` 36.8 x 36.6 x 8.4, 4,036; `tf-forge-rib` 28.4 x 17.2 x 2.4, 960; `tf-forge-wall-a` 1.7 x 7.8 x 12.2, 276; `tf-cut-gate` 12.6 x 10 x 4.0, 2,180 (Furnace Cut gate); `tf-forge-machine-a / -b / -c` 204 / 512 / 280; `tf-crucible` 25.4 x 46.5 x 28.6, 2,496; `tf-blast-furnace` 45.4 x 52.6 x 41.7, 1,936; `tf-stack-a / -b` 10 x 71 / 8.4 x 55, 512 each; `tf-silo-cluster` 1,428; `tf-hall-block` 420; `tf-pipe-bridge` 53 x 26.6 x 8, 2,184; `tf-crane-gantry` 46.4 x 37.1 x 5.8, 860; `tf-slag-heap` 456; `tf-lava-pool-a / -b` 424 each; `tf-lava-fall` 744; `tf-foundry-deck` 60 x 32.5 x 36.2, 3,336 |
 | Cuts and jumps | `tf-bridge-truss` 576; `tf-bridge-broken-a / -b` 10.9 x 8.4 x 12.9, 480 each; `tf-bridge-pier` 8.8 x 22 x 8.8, 240; `tf-hammer-gantry` 31 x 22.1 x 4.0, 3,032; `tf-trestle` 192; `tf-tunnel-portal` 30 x 17.3 x 5.8, 4,096 ("MAINTENANCE - AUTHORIZED CREW ONLY"); `tf-tunnel-segment` 9.7 x 7.2 x 10, 376 |
 | Far field and storm | `tf-far-forge-a / -b` 30 x 43.6 x 18.1, 244; `tf-far-crane` 60.9 x 49.6 x 4.7, 156; `tf-bolt-a / -b / -c` about 75 x 150 x 3.2, 408 / 432 / 384 (emissive bolt sheets, blink life entries, thinned by the `storm` quality key) |
@@ -207,7 +348,7 @@ magenta, all alpha 0 so they bloom; none hits the shader's amber accent code). T
 | cath-far-tower-a / -b, cath-far-nave-a / -b, cath-far-spire | 13.4 x 91.8 / 55.3 / 60.0 x 74 / 12.0 x 59.0 | 302 / 288 / 992 / 992 / 182 | far ring: towers, nave silhouettes and a spire for the horizon |
 | cath-ground-plate-a / -b | 28.0 x 0.1 x 28.0 | 100 / 52 | flat flagstone plates on the ground so it has form instead of a flat floor |
 | cath-pit-wall-a / -b / -c / -nose | 6.2 x 1.3 / 3.4 / 2.1 / 3.2 x 1.2 | 48 / 92 / 208 / 46 | pit lane wall in three heights and the nose |
-| cath-pit-bay-a / -b / -c / -end, cath-pit-bay-sign-1..6 | 10.5 x 9.6 x 8.5 / 0.8 x 7.6 x 8.2 / 3.0 x 1.8 x 0.4 | 316 / 352 / 348 / 22 / 60-114 | pit bays (three variants), the end cap and six numbered bay signs (digits as geometry) |
+| cath-pit-bay-end, cath-pit-bay-sign-1..12 | 0.8 x 7.6 x 8.2 / 3.0 x 1.8 x 0.4 | 22 / 60-114 | the end cap and twelve numbered bay signs (digits as geometry) |
 | cath-pit-gantry-entry / -exit, cath-pit-sign-entry / -lane | 13.3 x 15.9 x 1.9 / 6.0 x 6.8 x 1.1 / 3.6 x 2.7 x 0.6 | 622 / 536 / 177 / 256 | entry and exit gantries with lit text, the PIT sign at the entry and the lane sign |
 | cath-pit-lamp, cath-pit-post, cath-pit-crew-a / -b | 2.3 x 11.8 x 1.6 / 0.4 x 1.0 x 0.4 / 0.8 x 1.7 x 1.2 | 136 / 32 / 144 / 92 | lamp mast, post, pit crew figures |
 
@@ -282,12 +423,10 @@ Emissive parts use cold white, electric blue, violet, red and green, never the s
 | iron-pit-wall-b | 6.0 x 3.7 x 1.3 | 724 | the same wall with a catch fence (posts, five wires, braces) and a work lamp on an arm over the lane; every third piece of the road-side wall |
 | iron-pit-wall-c | 6.0 x 1.1 x 0.9 | 180 | low plain wall for the outer side of the lane |
 | iron-pit-wall-nose | 4.0 x 2.1 x 1.0 | 184 | stepped, tapered end piece with hazard blocks and a red beacon where a pit wall meets the racing barrier (tall end at the wall, low end at the barrier) |
-| iron-pit-bay-a / -b / -c | 10.5 x 7.6-9.1 x 8.2 | 7,252 / 6,488 / 6,092 | service bay, 10 m wide, 7 m deep, open front behind a flight-case counter that is also the collision line: an amp-cabinet back wall (twelve cones), a truss roof with corrugated sheets, a red fascia, work lights, PA clusters, corner columns and a lit IRON CHORUS plate. a: tool cabinets, a monitor desk, a tyre rack, a jack, a drum, vent stack and AC units. b: a workbench with a vise and crates, parts shelves, a compressor, a cable reel, a battery cart, an antenna mast with a beacon. c: an engine hoist, a flight-case speaker stack, a loft with a ladder, roof horns and a flag |
 | iron-pit-bay-end | 0.9 x 6.0 x 8.2 | 184 | closing post, divider and roof end of the bay row (used at both ends) |
-| iron-pit-bay-sign-1 ... -10 | 2.9 x 1.6 x 0.2 | 576 ... 1,336 | hanging BAY n plates with extruded, emissive numerals |
+| iron-pit-bay-sign-1 ... -12 | 2.9 x 1.6 x 0.2 | 576 ... 1,336 | hanging BAY n plates with extruded, emissive numerals |
 | iron-pit-gantry-entry / -exit | 12.7 x 9.7 x 1.3 | 2,544 / 2,156 | truss gantries over the lane: lattice pylons (the two collision boxes per gantry come from the track data), a lit PIT ENTRY / PIT EXIT sign with red / green triangles and a lamp row, a spot rig and a skull crest with horns |
 | iron-pit-truss-light | 16.2 x 8.7 x 1.0 | 1,480 | overhead service truss from the post of a bay across the lane to a pylon in the pit wall zone (clear height 7.2 m), three work lamps, two PA cabinets and a beacon |
-| iron-pit-crew-platform | 6.6 x 3.5 x 4.5 | 1,116 | the pit wall deck in the pocket between the racing barrier and the lane: canopy, a strategy desk with three monitors, stools, rails, steps, a lit PIT WALL plate on the track side |
 | iron-pit-light-mast | 3.6 x 12.7 x 1.1 | 400 | 12 m floodlight mast with six lamps, a PA cabinet and a beacon |
 | iron-pit-tire-rack, iron-pit-kart-stand, iron-pit-tool-cart, iron-pit-service-rack, iron-pit-screen | see GLBs | 1,188 / 664 / 412 / 704 / 1,604 | apron and yard props: a three-shelf tyre rack, a kart on a service stand, a red tool cart, a flight rack with status LEDs and cables, a two-screen service display |
 | iron-pit-marker-post | 0.3 x 1.2 x 0.3 | 180 | striped delineator with a red lamp |
@@ -309,12 +448,10 @@ face that looks at the lane / the driver. Everything is placed from the lane dat
 | pit-wall-b | 6.0 × 3.6 × 1.4 | 1,144 | the same wall with a catch fence (posts, wires, braces) and a work lamp on an arm; every third piece of the road-side wall |
 | pit-wall-c | 6.0 × 1.2 × 1.1 | 304 | low plain wall for the outer side of the lane |
 | pit-wall-nose | 4.0 × 1.9 × 0.9 | 552 | stepped, tapered end piece with hazard blocks and a red beacon where a pit wall meets the racing barrier (mouth and tail) |
-| pit-bay-a / -b / -c | 10.5-11.2 × 6.6-9.1 × 8.2 | 5,456 / 4,012 / 5,072 | service bay, 10 m wide, 7 m deep, open front behind a counter-high wall that is also the collision line: fascia (crimson or graphite), cross trusses, work lamps, back wall with a poster, ribs, louvres, service door and riser pipe, roof furniture (vent stack, AC units, an antenna mast with a beacon, speaker horns, a flag). a: tool cabinets, monitor desk, tyre rack, jack, drum. b: workbench with vise and crates, parts shelves, compressor, cable reel, battery cart. c: tyre stacks, engine hoist, speaker stack, a loft with a ladder |
 | pit-bay-end | 0.9 × 5.7 × 8.2 | 576 | closing post, divider and roof end of the bay row |
-| pit-bay-sign-1 ... -6 | 2.9 × 1.2 × 0.3 | 668 ... 1,240 | hanging BAY n plates with extruded, emissive numerals |
+| pit-bay-sign-1 ... -12 | 2.9 × 1.2 × 0.3 | 668 ... 1,240 | hanging BAY n plates with extruded, emissive numerals |
 | pit-gantry-entry / -exit | 12.7 × 8.2 × 1.3 | 2,192 / 1,804 | truss gantries over the lane (8 m clear), lit PIT ENTRY / PIT EXIT sign with red / green triangles and status lamps; two collision boxes per gantry come from the track data |
 | pit-truss-light | 16.2 × 8.5 × 1.0 | 1,188 | overhead service truss from the post of a bay across the lane to a pylon in the pit wall zone (clear height 7.2 m), three work lamps and a beacon |
-| pit-crew-platform | 6.4 × 3.6 × 4.4 | 1,776 | the pit wall deck in the pocket between the racing barrier and the lane: canopy, a strategy desk with three monitors, stools, rails, stairs, a lit PIT WALL plate on the track side |
 | pit-light-mast | 3.6 × 12.7 × 1.1 | 748 | 12 m floodlight mast with six lamps and a beacon |
 | pit-tire-stack, pit-equipment-cases, pit-crew-cart, pit-power-box | see GLBs | 848 / 728 / 692 / 420 | apron and yard props: tyre pallet, flight cases with an open toolbox and cable roll, red tool cart with an air tank, utility cabinet with a cable reel |
 | pit-marker-post | 0.3 × 1.2 × 0.3 | 184 | striped delineator with a red lamp |
@@ -475,6 +612,7 @@ counts are measurements, not limits. The daylight sky master is `sky-iron-day.bl
 | forge-press-head | 4.6 × 10.6 × 6.2 | 352 | press ram (animated) |
 | forge-wall-a | 16.6 × 21.9 × 9.6 | 888 | industrial wall with furnace mouth |
 | forge-wall-b | 16.6 × 20.0 × 9.6 | 1,212 | industrial wall with tanks |
+| foundry-lane-board | 8.4 × 6.8 × 0.7 | 632 | Foundry Lane name board over the corridor (Sprint 6 I01-T05) |
 | giant-guitar | 57.0 × 9.8 × 236.6 | 5,324 | Guitar Bridge |
 | grandstand-lite-a | 16.6 × 10.6 × 14.5 | 6,868 | packed stands, far field |
 | grandstand-lite-b | 16.6 × 10.6 × 14.5 | 7,060 | packed stands, far field |
