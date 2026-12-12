@@ -6046,7 +6046,7 @@
     },
     {
       "id": "pit_stand_1",
-      "asset": "assets/processed/metal/grandstand-lite-a.glb",
+      "asset": "assets/processed/metal/grandstand-iron.glb",
       "position": {
         "x": 31.065,
         "y": 0.0,
@@ -6056,7 +6056,7 @@
     },
     {
       "id": "pit_stand_2",
-      "asset": "assets/processed/metal/grandstand-lite-a.glb",
+      "asset": "assets/processed/metal/grandstand-iron.glb",
       "position": {
         "x": 26.75,
         "y": 0.0,
@@ -6066,7 +6066,7 @@
     },
     {
       "id": "pit_stand_3",
-      "asset": "assets/processed/metal/grandstand-lite-b.glb",
+      "asset": "assets/processed/metal/grandstand-iron.glb",
       "position": {
         "x": 26.75,
         "y": 0.0,
@@ -6076,7 +6076,7 @@
     },
     {
       "id": "arena_stand_1",
-      "asset": "assets/processed/metal/grandstand-tall-a.glb",
+      "asset": "assets/processed/metal/grandstand-iron.glb",
       "position": {
         "x": 26.75,
         "y": 0.0,
@@ -6086,7 +6086,7 @@
     },
     {
       "id": "arena_stand_far_1",
-      "asset": "assets/processed/metal/grandstand-lite-a.glb",
+      "asset": "assets/processed/metal/grandstand-iron.glb",
       "position": {
         "x": -26.25,
         "y": 0.0,
@@ -6096,7 +6096,7 @@
     },
     {
       "id": "arena_stand_far_2",
-      "asset": "assets/processed/metal/grandstand-lite-b.glb",
+      "asset": "assets/processed/metal/grandstand-iron.glb",
       "position": {
         "x": -26.085,
         "y": 0.0,
@@ -6106,7 +6106,7 @@
     },
     {
       "id": "arena_stand_far_3",
-      "asset": "assets/processed/metal/grandstand-lite-a.glb",
+      "asset": "assets/processed/metal/grandstand-iron.glb",
       "position": {
         "x": 26.75,
         "y": 0.0,
@@ -6116,7 +6116,7 @@
     },
     {
       "id": "arena_stand_far_4",
-      "asset": "assets/processed/metal/grandstand-lite-b.glb",
+      "asset": "assets/processed/metal/grandstand-iron.glb",
       "position": {
         "x": 26.75,
         "y": 0.0,
@@ -6126,7 +6126,7 @@
     },
     {
       "id": "arena_stand_far_5",
-      "asset": "assets/processed/metal/grandstand-lite-a.glb",
+      "asset": "assets/processed/metal/grandstand-iron.glb",
       "position": {
         "x": 26.585,
         "y": 0.0,
@@ -6136,7 +6136,7 @@
     },
     {
       "id": "arena_stand_far_6",
-      "asset": "assets/processed/metal/grandstand-lite-b.glb",
+      "asset": "assets/processed/metal/grandstand-iron.glb",
       "position": {
         "x": 26.415,
         "y": 0.0,
@@ -6146,7 +6146,7 @@
     },
     {
       "id": "arena_stand_far_7",
-      "asset": "assets/processed/metal/grandstand-lite-a.glb",
+      "asset": "assets/processed/metal/grandstand-iron.glb",
       "position": {
         "x": 26.25,
         "y": 0.0,
@@ -6156,7 +6156,7 @@
     },
     {
       "id": "arena_stand_far_8",
-      "asset": "assets/processed/metal/grandstand-lite-b.glb",
+      "asset": "assets/processed/metal/grandstand-iron.glb",
       "position": {
         "x": 26.085,
         "y": 0.0,
@@ -6166,7 +6166,7 @@
     },
     {
       "id": "sweep_stand_1",
-      "asset": "assets/processed/metal/grandstand-lite-a.glb",
+      "asset": "assets/processed/metal/grandstand-iron.glb",
       "position": {
         "x": -25.36,
         "y": 0.0,
@@ -6176,7 +6176,7 @@
     },
     {
       "id": "sweep_stand_2",
-      "asset": "assets/processed/metal/grandstand-lite-a.glb",
+      "asset": "assets/processed/metal/grandstand-iron.glb",
       "position": {
         "x": -28.135,
         "y": 0.0,
@@ -9196,7 +9196,7 @@
     },
     {
       "id": "landing_stand_1",
-      "asset": "assets/processed/metal/grandstand-lite-a.glb",
+      "asset": "assets/processed/metal/grandstand-iron.glb",
       "position": {
         "x": 90.824,
         "y": 0.0,
@@ -9206,7 +9206,7 @@
     },
     {
       "id": "landing_stand_2",
-      "asset": "assets/processed/metal/grandstand-lite-b.glb",
+      "asset": "assets/processed/metal/grandstand-iron.glb",
       "position": {
         "x": 75.941,
         "y": 0.0,
@@ -9216,7 +9216,7 @@
     },
     {
       "id": "landing_stand_3",
-      "asset": "assets/processed/metal/grandstand-lite-a.glb",
+      "asset": "assets/processed/metal/grandstand-iron.glb",
       "position": {
         "x": 59.17,
         "y": 0.0,
@@ -9416,7 +9416,7 @@
     },
     {
       "id": "finale_stand_1",
-      "asset": "assets/processed/metal/grandstand-lite-a.glb",
+      "asset": "assets/processed/metal/grandstand-iron.glb",
       "position": {
         "x": 38.24,
         "y": 0.0,
@@ -11891,6 +11891,186 @@
       ]
     },
     {
+      "id": "pit_stand_1_crowd",
+      "asset": "assets/processed/metal/grandstand-iron-crowd.glb",
+      "position": {
+        "x": 31.065,
+        "y": 0.0,
+        "z": -54.837
+      },
+      "yaw": -2.1963
+    },
+    {
+      "id": "pit_stand_2_crowd",
+      "asset": "assets/processed/metal/grandstand-iron-crowd-b.glb",
+      "position": {
+        "x": 26.75,
+        "y": 0.0,
+        "z": -30.0
+      },
+      "yaw": -1.5708
+    },
+    {
+      "id": "pit_stand_3_crowd",
+      "asset": "assets/processed/metal/grandstand-iron-crowd-c.glb",
+      "position": {
+        "x": 26.75,
+        "y": 0.0,
+        "z": -12.0
+      },
+      "yaw": -1.5708
+    },
+    {
+      "id": "arena_stand_1_crowd",
+      "asset": "assets/processed/metal/grandstand-iron-crowd.glb",
+      "position": {
+        "x": 26.75,
+        "y": 0.0,
+        "z": 18.667
+      },
+      "yaw": -1.5708
+    },
+    {
+      "id": "arena_stand_far_1_crowd",
+      "asset": "assets/processed/metal/grandstand-iron-crowd-b.glb",
+      "position": {
+        "x": -26.25,
+        "y": 0.0,
+        "z": 110.0
+      },
+      "yaw": 1.5708
+    },
+    {
+      "id": "arena_stand_far_2_crowd",
+      "asset": "assets/processed/metal/grandstand-iron-crowd-c.glb",
+      "position": {
+        "x": -26.085,
+        "y": 0.0,
+        "z": 128.0
+      },
+      "yaw": 1.5708
+    },
+    {
+      "id": "arena_stand_far_3_crowd",
+      "asset": "assets/processed/metal/grandstand-iron-crowd-b.glb",
+      "position": {
+        "x": 26.75,
+        "y": 0.0,
+        "z": 37.333
+      },
+      "yaw": -1.5708
+    },
+    {
+      "id": "arena_stand_far_4_crowd",
+      "asset": "assets/processed/metal/grandstand-iron-crowd-c.glb",
+      "position": {
+        "x": 26.75,
+        "y": 0.0,
+        "z": 56.0
+      },
+      "yaw": -1.5708
+    },
+    {
+      "id": "arena_stand_far_5_crowd",
+      "asset": "assets/processed/metal/grandstand-iron-crowd.glb",
+      "position": {
+        "x": 26.585,
+        "y": 0.0,
+        "z": 74.0
+      },
+      "yaw": -1.5708
+    },
+    {
+      "id": "arena_stand_far_6_crowd",
+      "asset": "assets/processed/metal/grandstand-iron-crowd-b.glb",
+      "position": {
+        "x": 26.415,
+        "y": 0.0,
+        "z": 92.0
+      },
+      "yaw": -1.5708
+    },
+    {
+      "id": "arena_stand_far_7_crowd",
+      "asset": "assets/processed/metal/grandstand-iron-crowd-c.glb",
+      "position": {
+        "x": 26.25,
+        "y": 0.0,
+        "z": 110.0
+      },
+      "yaw": -1.5708
+    },
+    {
+      "id": "arena_stand_far_8_crowd",
+      "asset": "assets/processed/metal/grandstand-iron-crowd.glb",
+      "position": {
+        "x": 26.085,
+        "y": 0.0,
+        "z": 128.0
+      },
+      "yaw": -1.5708
+    },
+    {
+      "id": "sweep_stand_1_crowd",
+      "asset": "assets/processed/metal/grandstand-iron-crowd.glb",
+      "position": {
+        "x": -25.36,
+        "y": 0.0,
+        "z": 152.0
+      },
+      "yaw": 1.5708
+    },
+    {
+      "id": "sweep_stand_2_crowd",
+      "asset": "assets/processed/metal/grandstand-iron-crowd-b.glb",
+      "position": {
+        "x": -28.135,
+        "y": 0.0,
+        "z": 173.584
+      },
+      "yaw": 0.8221
+    },
+    {
+      "id": "landing_stand_1_crowd",
+      "asset": "assets/processed/metal/grandstand-iron-crowd-c.glb",
+      "position": {
+        "x": 90.824,
+        "y": 0.0,
+        "z": -87.222
+      },
+      "yaw": -0.5986
+    },
+    {
+      "id": "landing_stand_2_crowd",
+      "asset": "assets/processed/metal/grandstand-iron-crowd.glb",
+      "position": {
+        "x": 75.941,
+        "y": 0.0,
+        "z": -96.164
+      },
+      "yaw": -0.5986
+    },
+    {
+      "id": "landing_stand_3_crowd",
+      "asset": "assets/processed/metal/grandstand-iron-crowd-b.glb",
+      "position": {
+        "x": 59.17,
+        "y": 0.0,
+        "z": -40.82
+      },
+      "yaw": -3.7402
+    },
+    {
+      "id": "finale_stand_1_crowd",
+      "asset": "assets/processed/metal/grandstand-iron-crowd-c.glb",
+      "position": {
+        "x": 38.24,
+        "y": 0.0,
+        "z": -109.797
+      },
+      "yaw": 0.0055
+    },
+    {
       "id": "ferris_base_1",
       "asset": "assets/processed/metal/ferris-base.glb",
       "position": {
@@ -13051,9 +13231,10 @@
     "assets/processed/metal/forge-wall-a.glb",
     "assets/processed/metal/forge-wall-b.glb",
     "assets/processed/metal/giant-guitar.glb",
-    "assets/processed/metal/grandstand-lite-a.glb",
-    "assets/processed/metal/grandstand-lite-b.glb",
-    "assets/processed/metal/grandstand-tall-a.glb",
+    "assets/processed/metal/grandstand-iron-crowd-b.glb",
+    "assets/processed/metal/grandstand-iron-crowd-c.glb",
+    "assets/processed/metal/grandstand-iron-crowd.glb",
+    "assets/processed/metal/grandstand-iron.glb",
     "assets/processed/metal/ground-yard.glb",
     "assets/processed/metal/guitar-monolith.glb",
     "assets/processed/metal/iron-barrier-a.glb",

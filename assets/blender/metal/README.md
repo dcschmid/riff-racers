@@ -16,6 +16,21 @@ so either can replace it in place. No external geometry (the tevy grandstand is 
 The names keep both under `tools/validation/crowd_contract.py` (corridor and stand-triangle checks). A `crowd-` name would count as a moving block (limit 20 per track), so use one only if the layer is animated.
 Replacing all 19 Iron Chorus stands by both layers gives 245,442 stand triangles (today 256,846, including one detailed `grandstand-tall-a`); without the crowd layer 45,828.
 
+## Iron Chorus spectator variants (2026-12-12, Sprint 6 I01-T04)
+
+Built in the live Blender session from the A05 near layer (same 103 people, no external geometry). **Placed on Iron Chorus**: every stand there is now
+`grandstand-iron` with one of the three spectator layers at the same origin, chosen so that stands within 24 m never show the same layer
+(`fill_stands` in `tools/asset_import/tracks/iron_chorus_dress.py`). One `Surface` material, COLOR_0 only, smooth figures as in the source.
+
+| Module | W x H x D in m | Triangles | Change against the near layer |
+| --- | --- | ---: | --- |
+| `grandstand-iron-crowd-b` | 16.7 x 11.0 x 13.9 | 10,506 | mirrored left to right (winding flipped, all 6,180 faces checked outward), tops recoloured inside the Iron Chorus family (seed 11) |
+| `grandstand-iron-crowd-c` | 16.7 x 11.0 x 13.9 | 10,506 | same layout, tops recoloured (seed 29) |
+
+Export: glTF 5.3.43, selection only, `export_vertex_color='ACTIVE'`, `export_all_vertex_colors=False`, `export_attributes=False`, Y up, after setting the
+`Color` attribute active (the A05 master has no active colour attribute; without it the exporter drops COLOR_0). The same settings re-export the A05
+master bit-identical in positions, normals, colours and indices.
+
 ## Pit garage and team stand kit from tevy (2026-12-08, Sprint 6 A06)
 
 One garage and one pit-wall team stand per track palette, built in the live Blender session from tevy.dev's Pit Garage Block and Pit Wall Section (CC0, originals in

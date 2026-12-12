@@ -1,5 +1,5 @@
 {
-  "track_geometry_sha256": "8b4ec944357d768fb657d8cdecd4c6ef599c4c21eafc8ffc5617d4327bff95fa",
+  "track_geometry_sha256": "58818335ded50ddfc5e04b6cc5bd16baf5fc0a8ebf0e2153addc73b9734fe13f",
   "landmark_sources_sha256": {
     "assets/processed/metal/amp-gantry.glb": "b85fcccac0463118c6385233055ddc09033ca7962ddef9400cca0ab52903a695",
     "assets/processed/metal/amp-rack-tower.glb": "de3508aa0cfe9ccbefb5253e03f7b639b40f50108d0e4bcb9d65d04da66817f0",
@@ -33,9 +33,10 @@
     "assets/processed/metal/forge-wall-a.glb": "fabb76cf22dbc6f983ffa5b0ecd86b949a2e0297a2d2dac93b23d9a84f347dac",
     "assets/processed/metal/forge-wall-b.glb": "46ed865285f793a89d5b2e6e54ed7cfcb40970ae8c19d0a8df18d0ff0884ab93",
     "assets/processed/metal/giant-guitar.glb": "0778a0dfa433a5ae09c2ce4ae6f87a1c6ec2c172905606af1df2cf5a84ca1d16",
-    "assets/processed/metal/grandstand-lite-a.glb": "f5a85b99ba360e51db053668aba0f77328c51ec45843337cfa82f90be984d7f3",
-    "assets/processed/metal/grandstand-lite-b.glb": "5d531c915288ef26485a144aae76035c7ed851cf214a79d7808ecd86239cdf11",
-    "assets/processed/metal/grandstand-tall-a.glb": "d1d19250d422ad2f085e04f5a7f5647c65476c3c1367687f0465befa2ab092bf",
+    "assets/processed/metal/grandstand-iron-crowd-b.glb": "82bb81278c3037a76ac3974eac66d7f65e5e30c0d58161f791b4e7689b89ad53",
+    "assets/processed/metal/grandstand-iron-crowd-c.glb": "13ef25b41269eb9618927f43725768a079f27959827717ff137ba327c1a09179",
+    "assets/processed/metal/grandstand-iron-crowd.glb": "0e6576ab5739c663fadb35caaee03aaffaa39a184e91918044577c1c28da92cf",
+    "assets/processed/metal/grandstand-iron.glb": "73c7ebbe810c960528f3ddcf626bc1659310fc80d8ed124a308cdc2879d64bc4",
     "assets/processed/metal/ground-yard.glb": "8da89ebb64dbde1be3245aaa980bf16e1b1aae739b07f4d4121bb9d66c700086",
     "assets/processed/metal/guitar-monolith.glb": "603273bdefcddb96784b3e5170a1e905b2b5506ae489afc4610037ec4e4d7707",
     "assets/processed/metal/iron-barrier-a.glb": "cc34de347d9b2513fb806da15cf64932edda2818f3742ee809f9567f2044328b",
@@ -107,8 +108,8 @@
     "track_geometry": "784a5b2207e317c7f694479193170aebfef8b412a92df88d6d5d56ce26b0ec4c"
   },
   "chunk_triangles": {
-    "c01_arena": 282364,
-    "c02_arena": 96556,
+    "c01_arena": 266202,
+    "c02_arena": 97324,
     "c03_canyon": 110248,
     "c04_canyon": 131442,
     "c05_canyon": 65428,
@@ -120,8 +121,8 @@
     "c11_backstage": 73440,
     "c12_backstage": 69928,
     "c13_jump": 42852,
-    "c14_jump": 100072,
-    "c15_finale": 200298,
+    "c14_jump": 101530,
+    "c15_finale": 202140,
     "ground": 12,
     "far_ne": 1833,
     "far_nw": 2673,

@@ -2051,6 +2051,158 @@
   }
  },
  {
+  "id": "fan_group_1",
+  "asset": "crowd-iron-group",
+  "position": [
+   -18.355,
+   0.0,
+   165.672
+  ],
+  "yaw": 1.398,
+  "environment_animation": {
+   "type": "oscillate",
+   "axis": "y",
+   "speed": 0.9,
+   "bpm_sync": true,
+   "amplitude": 0.09,
+   "music_gain": 1.6,
+   "phase": 0.73
+  }
+ },
+ {
+  "id": "fan_group_2",
+  "asset": "crowd-iron-group",
+  "position": [
+   -39.212,
+   0.0,
+   187.539
+  ],
+  "yaw": 0.0157,
+  "environment_animation": {
+   "type": "oscillate",
+   "axis": "y",
+   "speed": 0.9,
+   "bpm_sync": true,
+   "amplitude": 0.09,
+   "music_gain": 1.6,
+   "phase": 0.17
+  }
+ },
+ {
+  "id": "fan_group_3",
+  "asset": "crowd-iron-group",
+  "position": [
+   -108.171,
+   0.0,
+   153.446
+  ],
+  "yaw": -3.7661,
+  "environment_animation": {
+   "type": "oscillate",
+   "axis": "y",
+   "speed": 0.9,
+   "bpm_sync": true,
+   "amplitude": 0.09,
+   "music_gain": 1.6,
+   "phase": 0.2
+  }
+ },
+ {
+  "id": "fan_group_4",
+  "asset": "crowd-iron-group",
+  "position": [
+   -148.222,
+   0.0,
+   287.017
+  ],
+  "yaw": -2.2484,
+  "environment_animation": {
+   "type": "oscillate",
+   "axis": "y",
+   "speed": 0.9,
+   "bpm_sync": true,
+   "amplitude": 0.09,
+   "music_gain": 1.6,
+   "phase": 0.26
+  }
+ },
+ {
+  "id": "fan_group_5",
+  "asset": "crowd-iron-group",
+  "position": [
+   117.807,
+   0.0,
+   172.592
+  ],
+  "yaw": 3.8659,
+  "environment_animation": {
+   "type": "oscillate",
+   "axis": "y",
+   "speed": 0.9,
+   "bpm_sync": true,
+   "amplitude": 0.09,
+   "music_gain": 1.6,
+   "phase": 0.42
+  }
+ },
+ {
+  "id": "fan_group_6",
+  "asset": "crowd-iron-group",
+  "position": [
+   179.532,
+   0.0,
+   70.315
+  ],
+  "yaw": 0.7243,
+  "environment_animation": {
+   "type": "oscillate",
+   "axis": "y",
+   "speed": 0.9,
+   "bpm_sync": true,
+   "amplitude": 0.09,
+   "music_gain": 1.6,
+   "phase": 0.0
+  }
+ },
+ {
+  "id": "fan_group_7",
+  "asset": "crowd-iron-group",
+  "position": [
+   196.518,
+   0.0,
+   42.375
+  ],
+  "yaw": -3.9882,
+  "environment_animation": {
+   "type": "oscillate",
+   "axis": "y",
+   "speed": 0.9,
+   "bpm_sync": true,
+   "amplitude": 0.09,
+   "music_gain": 1.6,
+   "phase": 0.81
+  }
+ },
+ {
+  "id": "fan_group_8",
+  "asset": "crowd-iron-group",
+  "position": [
+   40.546,
+   0.0,
+   -63.257
+  ],
+  "yaw": -3.2703,
+  "environment_animation": {
+   "type": "oscillate",
+   "axis": "y",
+   "speed": 0.9,
+   "bpm_sync": true,
+   "amplitude": 0.09,
+   "music_gain": 1.6,
+   "phase": 0.76
+  }
+ },
+ {
   "id": "ferris_wheel",
   "asset": "ferris-wheel",
   "position": [

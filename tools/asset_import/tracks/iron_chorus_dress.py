@@ -6,7 +6,7 @@ far-field ring. Kit assets live in assets/processed/metal and are authored in Bl
 import math
 import random
 from layout_features import at
-from layout_props import SIZE, face_yaw, turn_at
+from layout_props import KIT, SIZE, face_yaw, turn_at
 from layout_life import entry
 from track_geometry import main_distance, pit_clearance
 from track_mouths import mouth_walls
@@ -31,6 +31,17 @@ SIZE.update({
 PA_WING = (84.0, 241.0)     # hung PA array at each end of the stage front (x mirrored, z); the stack wall runs outward from it
 PA_SCALE = 1.6              # the modules are 3-8 m: scaled up to read against the 85 m stage from the grid
 SIZE.update({'iron-pa-truss': (4.0, 2.0), 'iron-pa-stack': (3.1, 1.3)})
+# Sprint 6 I01-T04: every stand is the Iron Chorus module (A04) with its spectators as a second landmark at the same origin. The
+# module keeps the footprint of the old grandstand-lite/-tall stands, so the clearance rules place it exactly where they stood.
+# Three spectator layers with the same 103 people (A: as built, B: mirrored, C: other clothing) alternate along a row, so two
+# neighbouring stands never show the same crowd.
+SIZE.update({'grandstand-iron': (16.6, 14.5), 'crowd-iron-group': (4.2, 1.7)})
+STAND = ('grandstand-iron', 16.6, 14.5)
+STAND_CROWDS = ('grandstand-iron-crowd', 'grandstand-iron-crowd-b', 'grandstand-iron-crowd-c')
+NEIGHBOUR = 24.0            # stands closer than this (centre to centre; a row repeats every 17-19 m) never share a spectator layer
+FAN_ZONES = (('arena', 2), ('canyon', 2), ('backstage', 2), ('jump', 2), ('finale', 2))      # standing fan groups on the inside of bends: zone, how many
+FAN_SPACING = 30.0          # metres between two groups at least
+FAN_GAP = 5.5               # metres behind the barrier line: clear of the torches (3.8) and banners (2.6), group depth 1.7 m
 STAGE_SCALE = 1.3           # the stage is scaled up so the LED wall and the skull dominate the start straight
 STAGE = (0.0, 252.0)        # Main Stage front-centre origin; the LED wall faces south toward the start straight and the sweep
 # Flame burners on the Main Stage model (model x, depth y, height z, flame scale, inner core): tower tops, outer stacks, deck-front jets.
@@ -351,6 +362,44 @@ def guitar_monolith(P, ctx):
             P.occupied.append((wx, wz, 4.0))
 
 
+def fill_stands(P):
+    """I01-T04: the spectator layer of every Iron Chorus stand, a second landmark at the stand's origin and heading. It claims no
+    ground (the stand did). A stand takes the next layer in turn that no stand within NEIGHBOUR metres already shows (placement order
+    jumps between the two sides of a road, so a plain cycle would put the same crowd side by side)."""
+    stand = KIT + STAND[0] + '.glb'
+    done = []                                           # (x, z, layer index)
+    for k, item in enumerate([i for i in P.items if i['asset'] == stand]):
+        x, z = item['position']['x'], item['position']['z']
+        taken = {j for (a, b, j) in done if math.hypot(a - x, b - z) < NEIGHBOUR}
+        layer = next((j % 3 for j in range(k, k + 3) if j % 3 not in taken), k % 3)
+        done.append((x, z, layer))
+        P.items.append(dict(id=item['id'] + '_crowd', asset=KIT + STAND_CROWDS[layer] + '.glb',
+                            position=dict(item['position']), yaw=item['yaw']))
+
+
+def fan_groups(P, ctx):
+    """I01-T04: small standing fan groups (crowd-iron-group, six fans) on the safe infield, the inside of bends, behind the barrier
+    line, at ground level only. They are moving crowd blocks (life entries `crowd-*`): they bob with the beat, answer race events
+    with the stands near them and are culled by distance like every block. Placed with the clearance rules of every other prop."""
+    spots = []                                          # groups already placed: two identical groups side by side would read as clones
+    for zone, count in FAN_ZONES:
+        lo, hi = ctx.zone(zone)
+        placed = 0
+        for node in bends(ctx, lo + 2, hi - 2, 8, .02):
+            if placed >= count:
+                break
+            if abs(P.node_y(node)) > .3:                # beside a raised deck the group would float: skip
+                continue
+            side = -P.outside(node)
+            x, z, _ = at(P.nodes, node, 0, side*(P.edge(node) + FAN_GAP + .85))
+            if any(math.hypot(x - a, z - b) < FAN_SPACING for a, b in spots):
+                continue
+            if moving(P, 'fan_group', 'crowd-iron-group', node, side*(P.edge(node) + FAN_GAP + .85),
+                      dict(type='oscillate', axis='y', speed=.9, bpm_sync=True, amplitude=.09, music_gain=1.6, phase=round((node*.37) % 1, 2))):
+                spots.append((x, z))
+                placed += 1
+
+
 def dress(P, ctx):
     m, track, nodes = ctx.marks, P.track, ctx.nodes
     rng = random.Random(1977)
@@ -390,9 +439,9 @@ def dress(P, ctx):
     pit_lo, pit_hi = ctx.zone('pit')
     # Three entries so the two sides start on different variants: the slot at the line is taken by the pit stands, so the
     # left side places tall-b and the right side tall-a (both detailed near-field stands are used, the start is not a mirror image).
-    stands = [('grandstand-tall-a', 16.6, 14.5), ('grandstand-tall-b', 16.6, 14.5), ('grandstand-tall-a', 16.6, 14.5)]
-    P.crowds = []                                                  # the big stands carry their fans in the mesh
-    lite = [('grandstand-lite-a', 16.6, 14.5), ('grandstand-lite-b', 16.6, 14.5)]        # same stands with simpler fans for the far field
+    stands = [STAND]*3                                             # I01-T04: was grandstand-tall-a/-b; the crowd layer is added by fill_stands
+    P.crowds = []                                                  # the stands carry their fans as a baked layer
+    lite = [STAND]*2                                               # I01-T04: was grandstand-lite-a/-b
     wall_seq(P, ctx, 'pit_stand', lite, pit_lo - 7, pit_hi, 6.5)
     wall_seq(P, ctx, 'arena_stand', stands, lo, lo + 5, 6.5)           # the two detailed pairs closest to the line
     wall_seq(P, ctx, 'arena_stand_far', lite, lo + 6, lo + 22, 6.5)
@@ -608,8 +657,10 @@ def dress(P, ctx):
     p_lo, _ = ctx.zone('pit')
     wall_seq(P, ctx, 'pit_back_stand', lite, p_lo + 2, a_lo + 12, 46.0, sides=(-1,))      # a second tier of stands behind the service yard keeps the west side of the arena full
     seal_mouths(P, track, pit=True)
+    fill_stands(P)
     infield(P, track, rng)
     far_field(P, track, rng)
+    fan_groups(P, ctx)                                         # last, so the groups take only ground nothing else claimed (no other prop moves)
     return P
 
 

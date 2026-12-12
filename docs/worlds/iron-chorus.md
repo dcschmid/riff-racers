@@ -54,6 +54,20 @@ Intensity 1.3-1.8, radius 14-18 m, music entry energy .1-.3 / pulse .1-.15 (the 
 
 The prepared modules `iron-pa-truss` (hung PA array with two amber blinders, 3,408 tris) and `iron-pa-stack` (two bass cabinets and two columns, 4,942 tris) are placed for the first time, in `dress()` of `tools/asset_import/tracks/iron_chorus_dress.py` (`PA_WING`, `PA_SCALE` 1.6): at each end of the Main Stage front one hung array at x = +-84, z = 241 and two stacks beside it, angled toward the start straight. Both modules are original geometry recoloured from the CC0 `LowPoly Concert Props` pack already listed in `assets/licenses/ASSETS.md` (no new import, no register change). Six props in total (2 trusses, 4 stacks): the stage, its burners, the skull and the grandstands are unchanged. Clearance: the nearest PA prop is 16.7 m from the road edge plus shoulder (one road width is 16 m), so it needs no collider beyond the default prop footprint and never hides the stage from the grid (`REPORTS/I01_T03_evidence/`).
 
+## Stands, spectators and fan groups (Sprint 6 I01-T04, 2026-12-12)
+
+All 18 stands (the main grandstand along the east side of the start straight, the pair west of it, the sweep, landing and finale stands) are now the Iron Chorus
+module `grandstand-iron` with its spectators as a second landmark at the same origin: `STAND`, `STAND_CROWDS`, `fill_stands()` in `iron_chorus_dress.py`. The module
+keeps the footprint of the old `grandstand-lite-a/-b` and `grandstand-tall-a`, so every stand stands where it stood (same 119 skipped placements apart from the
+new fan groups). The spectators come in three layers with the same 103 people in the Iron Chorus clothing family: as built, mirrored, and recoloured; a stand never
+shows the layer of a stand within 24 m (`NEIGHBOUR`). Stand triangles 244,618 -> 232,524 (the detailed `grandstand-tall-a` at the line is gone).
+
+Eight standing fan groups (`crowd-iron-group`, six fans, moving crowd blocks) stand on the inside of bends 5.5 m behind the barrier line, at ground level only, at
+least 30 m apart (`FAN_ZONES`, `FAN_SPACING`, `fan_groups()`, placed after every other prop so nothing else moves): two in the stage sweep, two in Amp Canyon,
+three around the backstage and Speaker Jump loop, one in the finale U-turn. They bob with the beat and join the group reactions; with the 11 stage pit blocks the
+track has 19 of the 20 allowed crowd blocks in 7 reaction areas. The stage pit blocks (`crowd-block-a/-b`) keep their old clothing colours. Counters and pictures:
+`REPORTS/I01_T04_evidence/` of the Sprint 6 package.
+
 ## Competitive AI calibration update (2026-10-09)
 
 The historical V4/V5 measurements below predate the shared boost correction.

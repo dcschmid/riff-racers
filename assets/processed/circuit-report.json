@@ -1,11 +1,11 @@
 {
   "c01_arena": {
-    "objects": 439,
-    "triangles": 282364
+    "objects": 448,
+    "triangles": 266202
   },
   "c02_arena": {
-    "objects": 144,
-    "triangles": 96556
+    "objects": 146,
+    "triangles": 97324
   },
   "c03_canyon": {
     "objects": 224,
@@ -52,12 +52,12 @@
     "triangles": 42852
   },
   "c14_jump": {
-    "objects": 113,
-    "triangles": 100072
+    "objects": 116,
+    "triangles": 101530
   },
   "c15_finale": {
-    "objects": 430,
-    "triangles": 200298
+    "objects": 434,
+    "triangles": 202140
   },
   "ground": {
     "objects": 1,
