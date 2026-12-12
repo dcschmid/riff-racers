@@ -36,6 +36,7 @@ SIZE.update({'iron-pa-truss': (4.0, 2.0), 'iron-pa-stack': (3.1, 1.3)})
 # Three spectator layers with the same 103 people (A: as built, B: mirrored, C: other clothing) alternate along a row, so two
 # neighbouring stands never show the same crowd.
 SIZE.update({'grandstand-iron': (16.6, 14.5), 'crowd-iron-group': (4.2, 1.7), 'crowd-iron-group-b': (4.2, 1.7)})
+AMP_RACKS = ((.36, 1), (.68, -1))      # I01-T05 Foundry Lane: (corridor u, wall side) of the two rack towers in the Amp Cut (entry right, exit left)
 FAN_GROUPS = ('crowd-iron-group', 'crowd-iron-group-b')      # A as built, B mirrored with tops and hair swapped between the six fans: they alternate
 STAND = ('grandstand-iron', 16.6, 14.5)
 STAND_CROWDS = ('grandstand-iron-crowd', 'grandstand-iron-crowd-b', 'grandstand-iron-crowd-c')
@@ -482,6 +483,15 @@ def dress(P, ctx):
             lat = side*(cut['width']/2 + .35 + 2.2 + 3.5)
             P.put('cut_amp', ['amp-wall-a', 'amp-wall-b'][(k + (side > 0)) % 2], x + math.cos(heading)*lat, z - math.sin(heading)*lat,
                   face_yaw(heading, side, 'road'), y=y)
+    # Sprint 6 I01-T05, Foundry Lane: real obstacles at the entry and at the exit of the Amp Cut. A rack tower (3.3 m long, 7.5 m tall, so it is seen
+    # from the fork; 2.0 m deep at 0.74 depth scale) stands against one wall and leaves a 4.4 m lane. The corridor walls follow the route points, so the
+    # line stays straight and the towers reach into it: the line passes 1.2 m from a tower, the AI detours around it from its collision box
+    # (game/core/ai/special.lua route_obstacles), a late or crooked entry or exit meets it, fails the route and costs the impact.
+    for u, side in AMP_RACKS:
+        cx, cz, cy, ch = chord_frame(cut, u)
+        lat = side*(cut['width']/2 - 1.0)
+        P.put('foundry_rack', 'amp-rack-tower', cx + math.cos(ch)*lat, cz - math.sin(ch)*lat, face_yaw(ch, side, 'road'), y=cy, spans=True,
+              scale=[1.0, 1.0, 0.74], boxes=[dict(id='body', position=dict(x=0.0, y=1.2, z=0.0), size=[3.3, 2.4, 2.0])])
     x, z, y, heading = route_frame(cut, .02)
     for side in (-1, 1):
         P.put('cut_mouth_rack', 'amp-rack-tower', x + math.cos(heading)*side*8.0, z - math.sin(heading)*side*8.0, face_yaw(heading, side, 'road'), y=y)

@@ -7155,6 +7155,66 @@
       "yaw": -1.4085
     },
     {
+      "id": "foundry_rack_1",
+      "asset": "assets/processed/metal/amp-rack-tower.glb",
+      "position": {
+        "x": -129.94,
+        "y": 0.0,
+        "z": 279.324
+      },
+      "yaw": -1.4085,
+      "scale": [
+        1.0,
+        1.0,
+        0.74
+      ],
+      "collision_boxes": [
+        {
+          "id": "body",
+          "position": {
+            "x": 0.0,
+            "y": 1.2,
+            "z": 0.0
+          },
+          "size": [
+            3.3,
+            2.4,
+            2.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "foundry_rack_2",
+      "asset": "assets/processed/metal/amp-rack-tower.glb",
+      "position": {
+        "x": -128.256,
+        "y": 0.0,
+        "z": 316.832
+      },
+      "yaw": 1.7331,
+      "scale": [
+        1.0,
+        1.0,
+        0.74
+      ],
+      "collision_boxes": [
+        {
+          "id": "body",
+          "position": {
+            "x": 0.0,
+            "y": 1.2,
+            "z": 0.0
+          },
+          "size": [
+            3.3,
+            2.4,
+            2.0
+          ]
+        }
+      ]
+    },
+    {
       "id": "canyon_chevron_1",
       "asset": "assets/processed/metal/chevron-board-l.glb",
       "position": {

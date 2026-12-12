@@ -1,5 +1,5 @@
 {
-  "track_geometry_sha256": "58818335ded50ddfc5e04b6cc5bd16baf5fc0a8ebf0e2153addc73b9734fe13f",
+  "track_geometry_sha256": "1563eb308ad0fe1ac04728047344ca14b6e9c654d9d9d1e26e5a1bb75fe4257f",
   "landmark_sources_sha256": {
     "assets/processed/metal/amp-gantry.glb": "b85fcccac0463118c6385233055ddc09033ca7962ddef9400cca0ab52903a695",
     "assets/processed/metal/amp-rack-tower.glb": "de3508aa0cfe9ccbefb5253e03f7b639b40f50108d0e4bcb9d65d04da66817f0",
@@ -111,8 +111,8 @@
     "c01_arena": 266202,
     "c02_arena": 97324,
     "c03_canyon": 110248,
-    "c04_canyon": 131442,
-    "c05_canyon": 65428,
+    "c04_canyon": 132030,
+    "c05_canyon": 66016,
     "c06_guitar": 53880,
     "c07_guitar": 42476,
     "c08_guitar": 64916,

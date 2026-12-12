@@ -131,6 +131,27 @@ class ContentValidation(unittest.TestCase):
             gap=abs(lateral(nearest['x'],nearest['z'])-lateral(crate['position']['x'],crate['position']['z']))-half
             self.assertGreaterEqual(gap,1.2,crate['id']+': the route line clears the crate')
 
+    def test_amp_cut_racks_pinch_entry_and_exit(self):
+        # Sprint 6 I01-T05 (Foundry Lane = the Amp Cut): one rack tower on the right wall behind the mouth, one on the left wall before the merge.
+        # Each carries a collision box inside the corridor, leaves a lane a kart fits through and stays clear of the route line (the corridor centre).
+        route=next(r for r in self.track['shortcuts'] if r['id']=='amp_cut')
+        racks=sorted((l for l in self.track['landmarks'] if l['id'].startswith('foundry_rack')),key=lambda l:l['id'])
+        self.assertEqual(len(racks),2)
+        pts=route['points']; a,b=pts[0],pts[-1]; dx,dz=b['x']-a['x'],b['z']-a['z']; length=math.hypot(dx,dz)
+        def lateral(x,z): return ((x-a['x'])*dz-(z-a['z'])*dx)/length
+        def along(x,z): return ((x-a['x'])*dx+(z-a['z'])*dz)/length/length
+        sides=[]
+        for rack in racks:
+            box=rack['collision_boxes'][0]; half=box['size'][2]/2
+            x,z=rack['position']['x'],rack['position']['z']; lat=lateral(x,z); sides.append((along(x,z),lat>0))
+            self.assertLessEqual(abs(lat)+half,route['width']/2+.15,rack['id']+': inside the corridor')
+            self.assertGreaterEqual(route['width']/2+(abs(lat)-half),3.2,rack['id']+': a kart-wide lane stays free')
+            nearest=min(pts,key=lambda q:math.hypot(q['x']-x,q['z']-z))
+            self.assertGreaterEqual(abs(lateral(nearest['x'],nearest['z'])-lat)-half,1.19,rack['id']+': the route line clears the rack (1.2 m, positions in mm)')
+        sides.sort()
+        self.assertTrue(.25<sides[0][0]<.5 and .5<sides[1][0]<.8,sides)
+        self.assertNotEqual(sides[0][1],sides[1][1],'entry and exit pinch from opposite walls')
+
     def test_landmark_source_fingerprint(self):
         with tempfile.TemporaryDirectory() as directory:
             root=Path(directory); asset=root/'prop.glb'; asset.write_bytes(b'first export')
@@ -160,8 +181,8 @@ class ContentValidation(unittest.TestCase):
             return True
         main=geometry(self.track)[0]; surfaces=main+route_geometry(self.track)
         for name,x,y,z,w,h,d,yaw,pitch in landmark_geometry(self.track):
-            # The Backstage Cut crates stand in the corridor on purpose (see the obstacle test): they only keep off the main road.
-            for rx,ry,rz,rw,rh,rd,ra,rp in (main if name.startswith('cut_crate') else surfaces):
+            # The Backstage Cut crates and the Foundry Lane rack towers stand in their corridors on purpose (see the obstacle tests): they only keep off the main road.
+            for rx,ry,rz,rw,rh,rd,ra,rp in (main if name.startswith(('cut_crate','foundry_rack')) else surfaces):
                 self.assertFalse(overlaps((x,z,w,d,yaw),(rx,rz,rw,rd,ra)),name)
 
     def test_music_palette_controls_use_section_and_remix(self):

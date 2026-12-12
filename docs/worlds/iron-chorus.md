@@ -208,7 +208,7 @@ hit costs speed (`wall_penalty`), so a sloppy run is slower than the main road.
 
 | Route | Nodes | Width | Main line | Corridor | Exit boost | Reward |
 | --- | --- | ---: | ---: | ---: | --- | ---: |
-| `amp_cut` AMP CUT (small risk/reward line) | 71 -> 106 | 6.4 m | 166 m | 128 m | 5 m/s, 0.5 s | 8 Groove per lap |
+| `amp_cut` AMP CUT, "Foundry Lane" in the Sprint 6 package (risk at entry and exit) | 88 -> 120 | 6.4 m (4.4 m at the racks) | 151 m | 117 m | 5 m/s, 0.5 s | 8 Groove per lap |
 | `backstage_cut` BACKSTAGE CUT (the real shortcut) | 239 -> 274 | 6.0 m | 163 m | 105 m | 6 m/s, 0.6 s | 16 Groove per lap |
 
 **The Backstage Cut has real obstacles**: four stage crates (`stage-crate`, 3.4 x 2.4 m, 2.0 m across, with collision boxes)
@@ -217,6 +217,19 @@ around them, so a clean bot drives it without touching a crate while a sloppy li
 (`tests/test_validation.py` pins the geometry, `tests/lap_budget.lua` and the engine lap probe the behaviour). The Backstage Cut
 is the harder, bigger shortcut (narrower than the road, bigger exit boost); AI uses the `drift_skill` (Amp Cut) and
 `shortcut_usage` (Backstage Cut) traits.
+
+**The Amp Cut pinches its entry and its exit (Sprint 6 I01-T05, "Foundry Lane")**: before, the corridor simply continued the
+straight at node 88, so every line got in and out without steering (gamepad pilot: a 9 m sideways jink 14 m before the mouth
+still completed it, the AI never failed it in any race; Sprint 5 O-110). Now two rack towers (`amp-rack-tower`, 3.3 m long,
+2.0 m deep at 0.74 depth scale, 7.5 m tall, so they are seen from the fork; landmarks `foundry_rack_1/2` with collision boxes)
+stand against the right wall 42 m behind the mouth and against the left wall 37 m before the merge (`AMP_RACKS` in
+`iron_chorus_dress.py`). Each reaches 2.0 m into the corridor and leaves a 4.4 m lane; the route line stays the straight corridor
+centre (the corridor walls follow the route points, a weaving line would move the walls with it) and passes 1.2 m from a tower,
+the AI detours 0.9 m around each from its collision box (`route_obstacles`). The exit tower keeps a kart off the road side, so it
+rejoins along the right half after 37 m of free corridor. Engine (Bullet): a clean run gains as before (+1.19 s AI pilot,
++1.94 s gamepad pilot at 22 m/s, +1.78 s at 25 m/s, +2.33 s at 18 m/s), the expert AI completes it 3 of 3 laps without a hit; a crooked entry
+(0.12 rad, uncorrected) or a late 9 m jink hits the entry tower, fails the route and is 0.75 to 2.48 s slower than the road.
+`tests/test_validation.py` pins the towers (inside the corridor, free lane, line clearance, entry and exit on opposite walls).
 
 ### Timed machines (`game/core/track/gimmicks.lua`)
 The five forge presses below are joined by the stage pyro and the two canyon lifts of the gameplay pass above (ten and eight beats; a `burst` and two `press` hazards).

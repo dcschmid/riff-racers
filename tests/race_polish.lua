@@ -134,8 +134,11 @@ for i,o in ipairs(cut.ai_obstacles) do
     check(math.abs(o.offset)<cut.width/2-tuning.radius,"a detour stays inside the corridor")
     if i>1 then check(o.offset*cut.ai_obstacles[i-1].offset<0,"the crates alternate sides, so the detours alternate too") end
 end
+-- Sprint 6 I01-T05 (Foundry Lane): the Amp Cut pinches its entry and its exit with a rack tower each, on opposite walls.
 local amp;for _,r in ipairs(circuit.shortcuts) do if r.id=="amp_cut" then amp=r end end
-check(#amp.ai_obstacles==0,"a corridor without solid scenery has no detours")
+check(#amp.ai_obstacles==2,"the two Amp Cut rack towers are known route obstacles")
+check(amp.ai_obstacles[1].offset*amp.ai_obstacles[2].offset<0,"entry and exit tower stand on opposite walls, so the detours do too")
+for _,o in ipairs(amp.ai_obstacles) do check(math.abs(o.offset)<amp.width/2-tuning.radius,"an Amp Cut detour stays inside the corridor") end
 do
     local crate=cut.ai_obstacles[3]
     local here=crate.station-14;local index=1
@@ -177,6 +180,8 @@ end
 
 -- Stone ramp cheeks: a kart that cannot line up declines the ramp, and a kart over the flanks leaves them on the nearer side, braking if it is close.
 query.prepare(cathedral);routes.prepare(cathedral);special.prepare(cathedral)
+local cloister;for _,r in ipairs(cathedral.shortcuts) do if r.id=="cloister_cut" then cloister=r end end
+check(#cloister.ai_obstacles==0,"a corridor without solid scenery has no detours")
 local normal;for _,r in ipairs(cathedral.ramps) do if r.id=="gap_normal" then normal=r end end
 local frame=cathedral.points[normal.node]
 local function at(node,lateral,speed_value)
