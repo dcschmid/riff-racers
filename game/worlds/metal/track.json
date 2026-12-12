@@ -5850,6 +5850,96 @@
       ]
     },
     {
+      "id": "pa_truss_1",
+      "asset": "assets/processed/metal/iron-pa-truss.glb",
+      "position": {
+        "x": -84.0,
+        "y": 0.0,
+        "z": 241.0
+      },
+      "yaw": 2.9616,
+      "scale": [
+        1.6,
+        1.6,
+        1.6
+      ]
+    },
+    {
+      "id": "pa_stack_1",
+      "asset": "assets/processed/metal/iron-pa-stack.glb",
+      "position": {
+        "x": -89.5,
+        "y": 0.0,
+        "z": 241.0
+      },
+      "yaw": 2.8416,
+      "scale": [
+        1.6,
+        1.6,
+        1.6
+      ]
+    },
+    {
+      "id": "pa_stack_2",
+      "asset": "assets/processed/metal/iron-pa-stack.glb",
+      "position": {
+        "x": -95.74,
+        "y": 0.0,
+        "z": 242.5
+      },
+      "yaw": 2.8416,
+      "scale": [
+        1.6,
+        1.6,
+        1.6
+      ]
+    },
+    {
+      "id": "pa_truss_2",
+      "asset": "assets/processed/metal/iron-pa-truss.glb",
+      "position": {
+        "x": 84.0,
+        "y": 0.0,
+        "z": 241.0
+      },
+      "yaw": 3.3216,
+      "scale": [
+        1.6,
+        1.6,
+        1.6
+      ]
+    },
+    {
+      "id": "pa_stack_3",
+      "asset": "assets/processed/metal/iron-pa-stack.glb",
+      "position": {
+        "x": 89.5,
+        "y": 0.0,
+        "z": 241.0
+      },
+      "yaw": 3.4416,
+      "scale": [
+        1.6,
+        1.6,
+        1.6
+      ]
+    },
+    {
+      "id": "pa_stack_4",
+      "asset": "assets/processed/metal/iron-pa-stack.glb",
+      "position": {
+        "x": 95.74,
+        "y": 0.0,
+        "z": 242.5
+      },
+      "yaw": 3.4416,
+      "scale": [
+        1.6,
+        1.6,
+        1.6
+      ]
+    },
+    {
       "id": "start_grid_1",
       "asset": "assets/processed/metal/start-grid.glb",
       "position": {
@@ -12971,6 +13061,8 @@
     "assets/processed/metal/iron-flame-grate.glb",
     "assets/processed/metal/iron-garage.glb",
     "assets/processed/metal/iron-lift-pump.glb",
+    "assets/processed/metal/iron-pa-stack.glb",
+    "assets/processed/metal/iron-pa-truss.glb",
     "assets/processed/metal/iron-pit-bay-end.glb",
     "assets/processed/metal/iron-pit-bay-sign-1.glb",
     "assets/processed/metal/iron-pit-bay-sign-10.glb",

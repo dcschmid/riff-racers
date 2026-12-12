@@ -28,6 +28,9 @@ SIZE.update({
     'guitar-monolith': (26.0, 26.0),
     'bridge-pier': (24.0, 5.2), 'grandstand-lite-a': (16.6, 14.5), 'grandstand-lite-b': (16.6, 14.5), 'container-stack-a': (16.6, 3.6), 'container-stack-b': (16.6, 3.6), 'forge-wall-a': (16.0, 9.0), 'forge-wall-b': (16.0, 9.0), 'stage-crate': (3.4, 2.3), 'metal-banner-c': (3.4, 1.6), 'metal-banner-d': (3.4, 1.6), 'light-mast': (6.6, 1.2),
 })
+PA_WING = (84.0, 241.0)     # hung PA array at each end of the stage front (x mirrored, z); the stack wall runs outward from it
+PA_SCALE = 1.6              # the modules are 3-8 m: scaled up to read against the 85 m stage from the grid
+SIZE.update({'iron-pa-truss': (4.0, 2.0), 'iron-pa-stack': (3.1, 1.3)})
 STAGE_SCALE = 1.3           # the stage is scaled up so the LED wall and the skull dominate the start straight
 STAGE = (0.0, 252.0)        # Main Stage front-centre origin; the LED wall faces south toward the start straight and the sweep
 # Flame burners on the Main Stage model (model x, depth y, height z, flame scale, inner core): tower tops, outer stacks, deck-front jets.
@@ -359,6 +362,13 @@ def dress(P, ctx):
     # --- landmarks first so every filler rule respects them
     k = STAGE_SCALE
     P.put('main_stage', 'main-stage-titan', STAGE[0], STAGE[1], math.pi, scale=[k, k, k], spans=True)
+    # Sprint 6 I01-T03: PA wings at both ends of the Main Stage front (the prepared A03/A04 modules): a hung PA array with its amber
+    # blinders at the deck corner and two bass stacks beside it, angled toward the start straight. Placed before the stage
+    # footprint is reserved, about 30 m from the nearest road, so they never reach a driving surface or hide the stage from the grid.
+    for sx in (-1, 1):
+        P.put('pa_truss', 'iron-pa-truss', sx*PA_WING[0], PA_WING[1], math.pi + sx*.18, scale=[PA_SCALE]*3)
+        for j in range(2):                              # two stacks per side: the east end stays at least one road width (16 m) from the road edge
+            P.put('pa_stack', 'iron-pa-stack', sx*(PA_WING[0] + 5.5 + 3.9*PA_SCALE*j), PA_WING[1] + 1.5*j, math.pi + sx*.30, scale=[PA_SCALE]*3)
     P.occupied.append((STAGE[0], STAGE[1] + 14.0*k, 90))
     for xm, ym, zm, fs, core in STAGE_BURNERS:           # burners: model x mirrors under the yaw-pi placement, depth y maps to +z
         P.flames.append((STAGE[0] - xm*k, zm*k, STAGE[1] + ym*k, fs*k, core))

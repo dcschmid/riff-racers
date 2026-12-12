@@ -4,16 +4,16 @@
     "triangles": 282364
   },
   "c02_arena": {
-    "objects": 142,
-    "triangles": 88206
+    "objects": 144,
+    "triangles": 96556
   },
   "c03_canyon": {
     "objects": 224,
     "triangles": 110248
   },
   "c04_canyon": {
-    "objects": 368,
-    "triangles": 126500
+    "objects": 369,
+    "triangles": 131442
   },
   "c05_canyon": {
     "objects": 302,
@@ -40,8 +40,8 @@
     "triangles": 47892
   },
   "c11_backstage": {
-    "objects": 336,
-    "triangles": 60148
+    "objects": 339,
+    "triangles": 73440
   },
   "c12_backstage": {
     "objects": 381,

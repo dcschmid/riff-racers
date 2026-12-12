@@ -50,6 +50,10 @@ Five warm light pools were added to `light_pools()` in `tools/asset_import/track
 
 Intensity 1.3-1.8, radius 14-18 m, music entry energy .1-.3 / pulse .1-.15 (the existing data switch, lower than the older pools). They are static glows, no strobe, and they sit away from the blue jump-landing pool, the hazard lamps and the pit signage, which are untouched. The effect is subtle by day and shows most on the road and the fretboard; there is no night mode in this build (heavy rain is the darkest weather). Evidence: `REPORTS/I01_T02_evidence/`.
 
+## Main Stage PA wings (Sprint 6 I01-T03, 2026-12-11)
+
+The prepared modules `iron-pa-truss` (hung PA array with two amber blinders, 3,408 tris) and `iron-pa-stack` (two bass cabinets and two columns, 4,942 tris) are placed for the first time, in `dress()` of `tools/asset_import/tracks/iron_chorus_dress.py` (`PA_WING`, `PA_SCALE` 1.6): at each end of the Main Stage front one hung array at x = +-84, z = 241 and two stacks beside it, angled toward the start straight. Both modules are original geometry recoloured from the CC0 `LowPoly Concert Props` pack already listed in `assets/licenses/ASSETS.md` (no new import, no register change). Six props in total (2 trusses, 4 stacks): the stage, its burners, the skull and the grandstands are unchanged. Clearance: the nearest PA prop is 16.7 m from the road edge plus shoulder (one road width is 16 m), so it needs no collider beyond the default prop footprint and never hides the stage from the grid (`REPORTS/I01_T03_evidence/`).
+
 ## Competitive AI calibration update (2026-10-09)
 
 The historical V4/V5 measurements below predate the shared boost correction.
