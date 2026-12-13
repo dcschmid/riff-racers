@@ -21,10 +21,10 @@ local gimmicks=require "game.core.track.gimmicks"
 
 -- which cue names can a hazard of this track use (the same table ambience.lua reads, through the same rules)
 local function cue_names(hazard)
-    if hazard.kind=="swing" then return {"bell_toll"} end
+    if hazard.kind=="swing" and not hazard.telegraph then return {"bell_toll"} end          -- a held hammer (a swing with a telegraph) uses the press cues
     local names={}
     local sets={press={"structure_creak","press_thud"},piston={"steam_vent"},steam={"steam_vent"},flame={"spark_zap","steam_vent"},arc={"spark_zap"}}
-    local set=sets[hazard.kind=="burst" and (hazard.cue or "steam") or (hazard.kind=="press" and "press" or "piston")]
+    local set=sets[hazard.kind=="burst" and (hazard.cue or "steam") or ((hazard.kind=="press" or hazard.kind=="swing") and "press" or "piston")]
     for _,name in ipairs(set or {}) do names[#names+1]=name end
     return names
 end

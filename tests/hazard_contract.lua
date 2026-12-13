@@ -1,7 +1,8 @@
 -- Sprint 6 G04: the contract every timed hazard of the five tracks keeps. Nothing here is a second hazard engine: the phases come from gimmicks.extent/stage,
 -- the safe line from the real gimmicks.collide, the warning from the real scene module (environment/life.lua) running without any sound API.
 --   warning  from the start of the telegraph until the hazard can first hurt     active  while it can hurt     cooldown  the rest, until the next telegraph
---   (a swinging bell has no telegraph: the bell itself is the warning, and the cooldown is the pause between two low passes)
+--   (a swinging bell has no telegraph: the bell itself is the warning, and the cooldown is the pause between two low passes; a held hammer, a swing with a telegraph (I01-T09),
+--   keeps the full contract: lamp, wind-up, at least 1 s of warning, cooldown)
 -- HAZARD_TABLE=1 luajit -e 'package.path="./?.lua;"..package.path' tests/hazard_contract.lua   prints the phase and safe-line tables.
 math.atan2=math.atan2 or function(y,x) return math.atan(y,x) end
 local MIN_WARNING,MIN_COOLDOWN,MIN_LINE,ROW_GAP,STEP=1.0,.5,1.0,40,1/60          -- s, s, m of kart-centre positions, m along the road, s
@@ -27,7 +28,7 @@ local TRACKS={{'iron_chorus','game.worlds.metal.'},{'razorline_riot','game.world
     {'machine_reign','game.worlds.metal.machine_reign.'},{'frostfire_run','game.worlds.metal.frostfire_run.'}}
 
 local function phases(h)
-    if h.kind=='swing' then
+    if h.kind=='swing' and not h.telegraph then
         local low=0
         for t=0,h.period-1e-9,STEP/4 do if gimmicks.extent(h,t)>0 then low=low+STEP/4 end end
         return {warning=0,active=low/2,cooldown=(h.period-low)/2,period=h.period}
@@ -66,7 +67,7 @@ local function signals(track,entries,h,p,loud)
         end
         return seen
     end
-    if h.kind=='swing' then
+    if h.kind=='swing' and not h.telegraph then
         local a,b,found=look(0),look(h.period/4),{}
         for i in ipairs(parts) do if a[i].turn~=b[i].turn then found.swinging=true end end
         return found,table.concat(trace,';')
@@ -76,7 +77,7 @@ local function signals(track,entries,h,p,loud)
         local c,a,b=e.environment_animation,quiet[i],late[i]
         if c.lamp and a.tint and b.tint and b.tint>a.tint*4 then found.lamp=true;lamps.dark,lamps.lit=math.max(lamps.dark,a.tint),math.min(lamps.lit,b.tint)
         elseif c.shadow and a.size and b.size and b.size>a.size*3 then found.shadow=true
-        elseif (a.size~=b.size) or a.x~=b.x or a.y~=b.y or a.z~=b.z then found.motion=true end
+        elseif (a.size~=b.size) or a.x~=b.x or a.y~=b.y or a.z~=b.z or a.turn~=b.turn then found.motion=true end
     end
     return found,table.concat(trace,';')
 end
@@ -134,7 +135,7 @@ local function violations(track,entries,out,table_out)
         local found,calm=signals(track,entries,h,p)
         local _,loud=signals(track,entries,h,p,true)
         expect(calm==loud,h.id,'warning follows the music')
-        if h.kind=='swing' then expect(found.swinging,h.id,'bell does not move')
+        if h.kind=='swing' and not h.telegraph then expect(found.swinging,h.id,'bell does not move')
         else
             expect(p.warning>=MIN_WARNING,h.id,'warning too short')
             expect(found.lamp or found.shadow,h.id,'no lamp or shadow')

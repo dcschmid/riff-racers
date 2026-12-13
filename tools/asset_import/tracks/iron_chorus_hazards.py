@@ -8,6 +8,11 @@ The lap stays a race, not an obstacle course: each trap belongs to its zone, is 
     bumper sinks flush into the road; its footprint is painted on the asphalt and the beacon blinks while it creeps up 0.3 m, then it rises in a fraction of a second, stays up and sinks again.
     Solid; each covers the 6.5 m next to its wall, so the road keeps more than 4.4 m free and the pair forces a gentle S that leads into the Amp Cut fork on the right.
 
+  RESONANCE HAMMERS (`swing` with a telegraph, Sprint 6 I01-T09 H1, BACKSTAGE, the right sweep behind the Backstage Bridge merge, one on each side, half a cycle apart): a gallows boom
+    stands behind the barrier and holds a bass-cabinet hammer over the outer lane. Through the cooldown the hammer hangs cocked forward, 3.4 m above the road; its beacon lights, the
+    rigging creaks and it winds up a little further (1.2 s), then it makes one full swing along the road, down through the outer 5 m (shoulder and 2 m of asphalt), up behind the
+    boom and down again, and is caught cocked. Solid only near the low point (about 1.2 s of the 6.5 s cycle); the middle 11 m of the road, with the boost pad, are never touched.
+
 The timing, footprints and the AI's dodging are the shared gimmicks (game/core/track/gimmicks.lua); the hardware here is what you read from the road: the nozzle plate, the gas rack, the lifts,
 the hydraulic units and the blinking beacons. The visuals sample the same race clock as the gameplay (environment/life.lua). The painted footprints come from tools/blender/circuit_masonry.hazard_marks.
 Colour language of the lap: red-orange = danger (the footprints, the flames, the risky ramp), yellow and black = a warning or a shortcut, blue = the safe ramp and the hydraulics.
@@ -18,11 +23,18 @@ from layout_life import entry
 from layout_props import SIZE, face_yaw, turn_at
 
 BEAT = 60.0 / 148
-SIZE.update({'iron-flame-grate': (4.6, 5.2), 'iron-pyro-rack': (3.1, 1.9), 'iron-lift-pump': (2.7, 1.6), 'iron-lift-barrier': (4.8, 6.6), 'iron-beacon': (.8, .8)})
+SIZE.update({'iron-hammer-boom': (3.0, 3.0), 'iron-flame-grate': (4.6, 5.2), 'iron-pyro-rack': (3.1, 1.9), 'iron-lift-pump': (2.7, 1.6), 'iron-lift-barrier': (4.8, 6.6), 'iron-beacon': (.8, .8)})
 
 JET = dict(kind='burst', cue='flame', period=round(10 * BEAT, 3), telegraph=round(3 * BEAT, 3), strike=.25, extended=.85, retract=.45, creep=.9, length=6.0, penalty=.85, push=3.0)
 LIFT = dict(kind='press', period=round(8 * BEAT, 3), telegraph=round(3 * BEAT, 3), strike=.20, extended=.60, retract=.45, creep=1.2, length=4.6, solid=.9)
 REACH = dict(jet=7.0, lift=6.5)
+# the hammer (iron-resonance-hammer, origin = pivot): head 4.0 m across, 3.06 m along the road, 2.35 m tall, its bottom 9.78 m below the pivot; the boom (iron-hammer-boom, origin under
+# the pivot) holds the pivot 10.16 m up and stands its column 5.8 m further out, so the plinth (out to 4.28 m from the pivot) stays behind the barrier
+HAMMER = dict(kind='swing', period=round(16 * BEAT, 3), telegraph=round(3 * BEAT, 3), strike=round(2 * BEAT, 3), extended=round(4 * BEAT, 3), retract=round(2 * BEAT, 3),
+              amplitude=.873, windup=.12, arm=8.6, pivot=10.16, drop=1.18, radius=1.75, clear=1.4, penalty=.7)
+HAMMER_IN = 3.45               # metres from the barrier face to the hammer's axis: the head (radius 1.75) leaves no gap a kart (radius .85) fits through at the wall
+BOOM_COLUMN = 5.8              # metres from the pivot out to the boom's column
+
 
 # hardware measured from the modules (assets/blender/metal/README.md, "Iron Chorus gameplay kit")
 NOZZLE_TOP = .23               # height of the nozzle caps of iron-flame-grate above the road (floor nozzles, nothing a kart can hit): the flame starts there
@@ -47,7 +59,8 @@ def sites(ctx):
     """Nodes of the hazards, found by marks and metres so retuning the lap moves them."""
     m = ctx.marks
     return dict(jet_a=m['arena_end'] - 15, jet_b=m['arena_end'] - 6,                   # the sweep: the jets stand 43 m apart, the interval's gate behind the first and the next gate beyond the second are clear
-                lift_a=ctx.node_before(m['cut_a_entry'], 45.0), lift_b=ctx.node_before(m['cut_a_entry'], 25.0))
+                lift_a=ctx.node_before(m['cut_a_entry'], 45.0), lift_b=ctx.node_before(m['cut_a_entry'], 25.0),
+                hammer_a=ctx.node_after(m['cut_exit'], 25.0), hammer_b=ctx.node_after(m['cut_exit'], 55.0))      # the backstage sweep: outside at its entry, inside at its exit, the boost pad between
 
 
 def hazards(ctx):
@@ -55,7 +68,19 @@ def hazards(ctx):
     return [dict(id='stage_jet_1', node=s['jet_a'], side=inside_of(ctx, s['jet_a']), offset=0.0, reach=REACH['jet'], **JET),
             dict(id='stage_jet_2', node=s['jet_b'], side=inside_of(ctx, s['jet_b']), offset=round(5 * BEAT, 3), reach=REACH['jet'], **JET),
             dict(id='canyon_lift_1', node=s['lift_a'], side=1, offset=0.0, reach=REACH['lift'], **LIFT),
-            dict(id='canyon_lift_2', node=s['lift_b'], side=-1, offset=round(4 * BEAT, 3), reach=REACH['lift'], **LIFT)]
+            dict(id='canyon_lift_2', node=s['lift_b'], side=-1, offset=round(4 * BEAT, 3), reach=REACH['lift'], **LIFT),
+            hammer(ctx, 'resonance_hammer_1', s['hammer_a'], -inside_of(ctx, s['hammer_a']), 0.0),
+            hammer(ctx, 'resonance_hammer_2', s['hammer_b'], inside_of(ctx, s['hammer_b']), round(8 * BEAT, 3))]
+
+
+def hammer(ctx, ident, node, side, offset):
+    """A Resonance Hammer: its axis hangs HAMMER_IN inside the barrier face; `reach` (metres from the wall to the inner edge of its head) and `length` (the stretch of road its low arc
+    covers) are what the AI and the painted footprint use."""
+    lateral = wall(ctx, node) - HAMMER_IN
+    h = dict(id=ident, node=node, side=side, offset=offset, lateral=round(side * lateral, 3), **HAMMER)
+    h['reach'] = round(HAMMER_IN + HAMMER['radius'], 2)
+    h['length'] = round(2 * (HAMMER['arm'] * math.sin(math.acos((HAMMER['pivot'] - HAMMER['drop'] - HAMMER['clear']) / HAMMER['arm'])) + HAMMER['radius']), 1)
+    return h
 
 
 def beacon(ctx, h, y, out):
@@ -74,7 +99,21 @@ def dress_hazards(P, ctx, track_hazards):
         w = wall(ctx, node)
         middle = w - h['reach'] / 2
         x, z, heading = at(ctx.nodes, node, 0, side * middle)
-        if ident.startswith('stage_jet'):
+        if h['kind'] == 'swing':
+            # the boom: its origin is under the pivot and its arm points at the middle of the road; the column's ground is claimed by hand, because the arm overhangs the road
+            heading = at(ctx.nodes, node, 0, 0)[2]
+            turn = math.pi if side == 1 else 0.0                     # the model's +x (column -> pivot) must point at the middle of the road
+            px, pz, _ = at(ctx.nodes, node, 0, h['lateral'])
+            cx, cz, _ = at(ctx.nodes, node, 0, side * (abs(h['lateral']) + BOOM_COLUMN))
+            if any(math.hypot(cx - ox, cz - oz) < 2.2 + orad - 1.0 for ox, oz, orad in P.occupied):
+                raise RuntimeError(f'{ident}: the boom column has no room behind the barrier')
+            P.occupied.append((cx, cz, 2.2))
+            P.put('hammer_boom', 'iron-hammer-boom', px, pz, heading + turn, y, spans=True)
+            # the hammer swings about its own x axis; `sign` turns the model's swing so that a positive angle moves the head forward, as gimmicks.swing_state has it
+            life.append(entry(ident, 'iron-resonance-hammer', px, round(y + h['pivot'], 3), pz, round(heading + turn, 4),
+                              environment_animation=dict(type='timed', hazard=ident, swing=True, axis='x', sign=side)))
+            beacon(ctx, h, y, life)
+        elif ident.startswith('stage_jet'):
             if not P.at_node('jet_grate', 'iron-flame-grate', node, side * middle, face='road', spans=True):
                 raise RuntimeError(f'{ident}: the nozzle plate has no room')
             if not P.at_node('jet_rack', 'iron-pyro-rack', node, side * (w + 2.9), face='road'):

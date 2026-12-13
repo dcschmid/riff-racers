@@ -47,10 +47,11 @@ function M.cue_sound(bank,name)
         if def and def.bank==bank then return id end
     end
 end
--- The name of the cue set of a hazard (CUES key): a burst hazard names it itself (`cue`), a press is a press, everything else that is not a swing is a piston.
+-- The name of the cue set of a hazard (CUES key): a burst hazard names it itself (`cue`), a press is a press, a held hammer (a swing with a telegraph, I01-T09) creaks while it winds up and
+-- thuds as it passes the low point like a press, everything else that is not a swing is a piston.
 local function set_name(h)
     if h.kind=="burst" then return h.cue or "steam" end
-    return h.kind=="press" and "press" or "piston"
+    return (h.kind=="press" or h.kind=="swing") and "press" or "piston"
 end
 local function cue_set(h) return CUES[set_name(h)] end
 local function hazard_cues(state,session)
@@ -68,7 +69,7 @@ local function hazard_cues(state,session)
         local node=track.points[h.node]
         local memory=state.hazards[h.id] or {};state.hazards[h.id]=memory
         local gain,pan=M.spatial(p,node,HAZARD_RANGE)
-        if h.kind=="swing" then
+        if h.kind=="swing" and not h.telegraph then
             local angle=gimmicks.swing_angle(h,t)
             local over=overrides and overrides.swing and overrides.swing.swing          -- the profile's own sound and level for the toll (S4-24: the Cathedral's bell rings 4.6 s on a period of 3.2 s and rose the engine's bands by 3.6 dB)
             local bell=M.cue_sound(state.bank,over and over[1] or "bell_toll") or M.cue_sound(state.bank,"bell_toll")

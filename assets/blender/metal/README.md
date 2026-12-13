@@ -95,8 +95,8 @@ Wind and fog hazards (Storm Crosswind, Ice Bridge Winds, Stage Fog) need an effe
 
 | Track | Hazard | Module | W x H x D in m | Triangles | What |
 | --- | --- | --- | --- | ---: | --- |
-| Iron Chorus | H1 Resonance Hammers | `iron-resonance-hammer` | 2.72 x 6.95 x 2.08 | 344 | the hammer (swing entry, `timed` + `swing`, axis x): pivot drum at the origin, arm, a bass-cabinet head with speaker-cone faces. Hangs 6.95 m down; arm 5.0 m, head 1.6 m |
-|  |  | `iron-hammer-boom` | 3.60 x 9.00 x 2.40 | 248 | static boom: plinth, column, brace, lamp. Pivot height 8.0 m above its origin |
+| Iron Chorus | H1 Resonance Hammers | `iron-resonance-hammer` | 4.00 x 10.23 x 3.06 | 344 | the hammer (swing entry, `timed` + `swing`, axis x): pivot drum at the origin, arm, a bass-cabinet head with speaker-cone faces. Hangs 9.78 m down; arm 7.35 m, head 2.35 m. Sprint 6 I01-T09: scaled x1.47 from the A07 module (at 6.65 m its head never came down to a kart) |
+|  |  | `iron-hammer-boom` | 7.83 x 11.43 x 3.04 | 248 | static gallows boom: plinth, column, brace, lamp. Pivot 10.16 m above its origin, column 5.8 m out along -x (I01-T09: scaled x1.27 and the column moved out, so it stands behind the 4 m shoulder and the barrier while the hammer hangs over the outer lane) |
 |  | H2 Hot Grates | `iron-hot-grate` | 6.00 x 0.05 x 4.00 | 588 | static base: hazard-striped frame, ten steel bars over nine open slots |
 |  |  | `iron-hot-grate-glow` | 5.30 x 0.01 x 2.94 | 108 | glow layer (`shadow`): nine emissive strips, origin on the glow plane |
 |  | H3 Scaffold Sweeps | `iron-scaffold-sweeper` | 9.06 x 1.65 x 1.40 | 520 | a low light truss that turns about its origin (swing entry, axis y): hub, two-chord truss with zig-zag struts, three amber lamps, a danger-red bumper, a counterweight. 0.3 to 1.3 m above the road, reaches 6.6 m |
@@ -135,7 +135,7 @@ Wind and fog hazards (Storm Crosswind, Ice Bridge Winds, Stage Fog) need an effe
 | `razor-deck-rivets-warn` | +0.08 | above the plates (0.07) |
 | `ff-cinder-drift-warn` | +0.08 | above the dune edge |
 | `cath-stone-drip-warn` | +0.06 | above the flagstones (0.05) |
-| `iron-resonance-hammer` | +8.0 | on the boom's pivot (`iron-hammer-boom` stands at 0) |
+| `iron-resonance-hammer` | +10.16 | on the boom's pivot (`iron-hammer-boom` stands at 0, origin under the pivot) |
 | `iron-scaffold-sweeper`, `tf-hammer-sweeper` | +0.1 | on the ring's hub plinth |
 | `razor-cargo-slider` | +0.06 | on the track floor; its rest position is 3.0 m to one side, `travel` 6.0 |
 | `razor-shutter`, `cath-organ-shutter` | 0 | rest position one panel width beside the opening (x -5.5 / -5.2), 0.75 / 0.85 m in front of the posts, `travel` 5.5 / 5.2 |

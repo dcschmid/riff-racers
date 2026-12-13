@@ -362,6 +362,74 @@
   }
  },
  {
+  "id": "resonance_hammer_1",
+  "asset": "iron-resonance-hammer",
+  "position": [
+   219.857,
+   10.16,
+   66.452
+  ],
+  "yaw": 2.7084,
+  "environment_animation": {
+   "type": "timed",
+   "hazard": "resonance_hammer_1",
+   "swing": true,
+   "axis": "x",
+   "sign": -1
+  }
+ },
+ {
+  "id": "resonance_hammer_1_beacon",
+  "asset": "iron-beacon",
+  "position": [
+   217.922,
+   0.0,
+   80.761
+  ],
+  "yaw": 2.7084,
+  "scale": 1.5,
+  "environment_animation": {
+   "type": "timed",
+   "hazard": "resonance_hammer_1",
+   "lamp": true,
+   "fixed": true
+  }
+ },
+ {
+  "id": "resonance_hammer_2",
+  "asset": "iron-resonance-hammer",
+  "position": [
+   205.852,
+   10.16,
+   38.82
+  ],
+  "yaw": 0.5588,
+  "environment_animation": {
+   "type": "timed",
+   "hazard": "resonance_hammer_2",
+   "swing": true,
+   "axis": "x",
+   "sign": 1
+  }
+ },
+ {
+  "id": "resonance_hammer_2_beacon",
+  "asset": "iron-beacon",
+  "position": [
+   209.565,
+   0.0,
+   52.774
+  ],
+  "yaw": -2.5828,
+  "scale": 1.5,
+  "environment_animation": {
+   "type": "timed",
+   "hazard": "resonance_hammer_2",
+   "lamp": true,
+   "fixed": true
+  }
+ },
+ {
   "id": "flame_0",
   "asset": "flame-big",
   "position": [
@@ -1403,9 +1471,9 @@
   "id": "flame_33",
   "asset": "flame-big",
   "position": [
-   200.197,
+   212.036,
    12.48,
-   45.053
+   10.335
   ],
   "yaw": 29.7,
   "scale": 1.2,
@@ -1420,30 +1488,12 @@
   "unlit": true
  },
  {
-  "id": "flame_core_33",
-  "asset": "flame-core",
-  "position": [
-   200.197,
-   12.48,
-   45.053
-  ],
-  "yaw": 0,
-  "scale": 1.62,
-  "environment_animation": {
-   "type": "rotate",
-   "axis": "y",
-   "speed": 0.92,
-   "phase": 0.6
-  },
-  "unlit": true
- },
- {
   "id": "flame_34",
   "asset": "flame-big",
   "position": [
-   212.036,
+   194.229,
    12.48,
-   10.335
+   36.44
   ],
   "yaw": 30.6,
   "scale": 1.2,
@@ -1458,12 +1508,30 @@
   "unlit": true
  },
  {
-  "id": "flame_35",
-  "asset": "flame-big",
+  "id": "flame_core_34",
+  "asset": "flame-core",
   "position": [
    194.229,
    12.48,
    36.44
+  ],
+  "yaw": 0,
+  "scale": 1.62,
+  "environment_animation": {
+   "type": "rotate",
+   "axis": "y",
+   "speed": 1.04,
+   "phase": 0.8
+  },
+  "unlit": true
+ },
+ {
+  "id": "flame_35",
+  "asset": "flame-big",
+  "position": [
+   5.733,
+   12.48,
+   -89.924
   ],
   "yaw": 31.5,
   "scale": 1.2,
@@ -1481,9 +1549,9 @@
   "id": "flame_core_35",
   "asset": "flame-core",
   "position": [
-   194.229,
+   5.733,
    12.48,
-   36.44
+   -89.924
   ],
   "yaw": 0,
   "scale": 1.62,
@@ -1499,9 +1567,9 @@
   "id": "flame_36",
   "asset": "flame-big",
   "position": [
-   5.733,
+   -11.227,
    12.48,
-   -89.924
+   -68.668
   ],
   "yaw": 32.4,
   "scale": 1.2,
@@ -1519,9 +1587,9 @@
   "id": "flame_core_36",
   "asset": "flame-core",
   "position": [
-   5.733,
+   -11.227,
    12.48,
-   -89.924
+   -68.668
   ],
   "yaw": 0,
   "scale": 1.62,
@@ -1530,44 +1598,6 @@
    "axis": "y",
    "speed": 0.8,
    "phase": 0.2
-  },
-  "unlit": true
- },
- {
-  "id": "flame_37",
-  "asset": "flame-big",
-  "position": [
-   -11.227,
-   12.48,
-   -68.668
-  ],
-  "yaw": 33.3,
-  "scale": 1.2,
-  "environment_animation": {
-   "type": "flicker",
-   "speed": 1.21,
-   "amplitude": 0.17,
-   "squash": 0.55,
-   "music_gain": 0.6,
-   "phase": 0.274
-  },
-  "unlit": true
- },
- {
-  "id": "flame_core_37",
-  "asset": "flame-core",
-  "position": [
-   -11.227,
-   12.48,
-   -68.668
-  ],
-  "yaw": 0,
-  "scale": 1.62,
-  "environment_animation": {
-   "type": "rotate",
-   "axis": "y",
-   "speed": 0.92,
-   "phase": 0.4
   },
   "unlit": true
  },
@@ -2168,11 +2198,11 @@
   "id": "fan_group_7",
   "asset": "crowd-iron-group",
   "position": [
-   196.518,
+   197.842,
    0.0,
-   42.375
+   46.03
   ],
-  "yaw": -3.9882,
+  "yaw": -4.3189,
   "environment_animation": {
    "type": "oscillate",
    "axis": "y",
@@ -2180,7 +2210,7 @@
    "bpm_sync": true,
    "amplitude": 0.09,
    "music_gain": 1.6,
-   "phase": 0.81
+   "phase": 0.07
   }
  },
  {

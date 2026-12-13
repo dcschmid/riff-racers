@@ -5,6 +5,7 @@ local runtime=require 'game.main.runtime'
 local manager=require 'game.core.race.manager'
 local events=require 'game.core.audio.events'
 local gimmicks=require 'game.core.track.gimmicks'
+local tuning=require 'game.core.kart.tuning'
 local query=require 'game.core.track.query'
 local world=require 'game.worlds.metal.world'
 local track=require 'game.worlds.metal.track'
@@ -24,9 +25,9 @@ check(track.length>=1750 and track.length<=2000,'the lap is about 1.9 km long')
 
 -- Forge presses, canyon lifts and stage pyro: every trap leaves a free lane, telegraphs before it can hurt and stays on the beat grid.
 -- The presses and the lifts are solid `press` hazards (eight beats, 0.9 s lamp and creep); the pyro is a `burst` (ten beats, a telegraph of more than a second, a cost in speed and never a stop).
-local presses,lifts,jets=0,0,0
+local presses,lifts,jets,hammers=0,0,0,0
 for _,h in ipairs(track.timed_hazards) do
-    check(h.kind=='press' or h.kind=='burst','Iron Chorus hazards are presses, lifts and flame jets')
+    check(h.kind=='press' or h.kind=='burst' or h.kind=='swing','Iron Chorus hazards are presses, lifts, flame jets and the Resonance Hammers')
     local p=track.points[h.node]
     local wall=(p.width or track.width)/2+(p.shoulder or track.shoulder)-.25
     check((p.width or track.width)-math.max(0,h.reach-(wall-(p.width or track.width)/2))>=4.4,h.id..': a free lane of at least 4.4 m remains')
@@ -49,6 +50,43 @@ for _,h in ipairs(track.timed_hazards) do
         check(math.abs(k.x-x)+math.abs(k.z-z)<1e-9,h.id..': the centre lane stays open while the press is down')
         stand(h.side*(wall-h.reach/2)); x,z=k.x,k.z; gimmicks.collide(s,1)
         check(math.sqrt((k.x-x)^2+(k.z-z)^2)<=.351,h.id..': a pressed footprint pushes at most a soft 0.35 m per step')
+    elseif h.kind=='swing' then
+        -- Sprint 6 I01-T09 H1 Resonance Hammers: a held hammer (a swing with a telegraph) over the outer lane of the backstage sweep. It hangs cocked high through the cooldown,
+        -- winds up while its lamp is lit, and only the low part of its one swing hits; the middle of the road is never touched, and the wall side leaves no gap to squeeze through.
+        hammers=hammers+1
+        check(h.telegraph>=1.0 and math.abs(h.period*world.music.bpm/60-16)<.03,h.id..': sixteen beats with a telegraph of at least a second')
+        check((p.y or 0)<.5,h.id..': on flat ground')
+        local start=h.offset+h.period-h.telegraph-h.strike-h.extended-h.retract
+        local _,bottom=gimmicks.swing_state(h,start-.05)
+        check(bottom>3 and gimmicks.extent(h,start-.05)==0,h.id..': cocked high above the karts through the cooldown ('..string.format('%.1f',bottom)..' m)')
+        local first
+        for t=0,h.period,.005 do if gimmicks.extent(h,start+t)>0 then first=t;break end end
+        check(first and first>=1.0,h.id..': harmless for at least 1 s after its lamp lights')
+        local _,lit=gimmicks.piston(h,start+.1)
+        check(lit,h.id..': the lamp is lit while it winds up')
+        local live=0
+        for t=0,h.period,.005 do if gimmicks.extent(h,t)>0 then live=live+.005 end end
+        check(live>.8 and live<1.6,h.id..': low for '..string.format('%.2f',live)..' s per cycle (two passes)')
+        -- at the low point: the outer lane is hit, the middle and the inner lane are not, and a kart cannot slip past at the wall
+        local low=start+h.telegraph+h.strike
+        local _,rim=gimmicks.swing_state(h,low)
+        check(rim<.6,h.id..': at the low point the head is down at kart height ('..string.format('%.2f',rim)..' m)')
+        local function hit(lateral,t)
+            s.clock.time=t or low;s.hazard_hits[1]={};stand(lateral);k.speed=20;k.vx,k.vz=math.sin(p.yaw)*20,math.cos(p.yaw)*20;k.grounded=true
+            local before=k.speed;gimmicks.collide(s,1);return k.speed<before
+        end
+        check(hit(h.lateral) and hit(h.side*(wall-tuning.radius)),h.id..': the low hammer hits under it and at the wall')
+        check(not hit(0) and not hit(-h.side*4),h.id..': the middle and the far lane stay open')
+        check(not hit(h.lateral,start-.05),h.id..': a kart passes under the cocked hammer')
+        -- what you see is what hits: the life entry turns the model (origin = pivot, head hanging along -y) about its x axis by angle*sign on top of its yaw, which puts the head
+        -- -sin(angle*sign)*cos(yaw-heading) along the road; gimmicks.swing_state puts the solid head +sin(angle) along it
+        local part
+        for _,e in ipairs(require('game.worlds.metal.life')) do if e.id==h.id then part=e end end
+        check(part and part.environment_animation.swing and part.environment_animation.axis=='x',h.id..': a swinging life entry drives the hammer')
+        local seen=-math.sin(.5*(part.environment_animation.sign or 1))*math.cos(part.yaw-p.yaw)
+        check(seen>.45,h.id..': the hammer model swings the same way as its solid head')
+        check(math.abs(part.position[2]-((p.y or 0)+h.pivot))<.01 and math.abs(math.sqrt((part.position[1]-p.x)^2+(part.position[3]-p.z)^2)-math.abs(h.lateral))<.05,h.id..': the model hangs at the pivot of its footprint')
+        s.clock.time=0;s.hazard_hits[1]={}
     else
         jets=jets+1
         check(h.cue=='flame' and h.penalty and h.penalty>=.8 and (h.push or 0)<=6,h.id..': a flame jet costs a little speed and kicks softly')
@@ -69,6 +107,7 @@ end
 check(presses>=5,'the Steelworks has at least five presses')
 check(lifts==2,'two lifting road barriers stand in the Amp Canyon')
 check(jets==2,'two stage pyro jets stand in the arena sweep')
+check(hammers==2,'two Resonance Hammers stand in the backstage sweep')
 
 -- Shortcuts: the Foundry Lane (a walled ground corridor) and the Backstage Bridge (Sprint 6 I01-T06: walled ramps, an open deck over a closed pit) sit between
 -- mandatory gates, never skip one and save time on the map.

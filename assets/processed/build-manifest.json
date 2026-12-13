@@ -1,5 +1,5 @@
 {
-  "track_geometry_sha256": "35d93a19a6c4fed6b8281576f991a7c27ad4ff6bf3010163535bd09bac1e10b4",
+  "track_geometry_sha256": "78405b19dc86d3d45b93b05430799a09c26c3b2b6b826c73c72ca9e50a2d4668",
   "landmark_sources_sha256": {
     "assets/processed/metal/amp-gantry.glb": "b85fcccac0463118c6385233055ddc09033ca7962ddef9400cca0ab52903a695",
     "assets/processed/metal/amp-rack-tower.glb": "de3508aa0cfe9ccbefb5253e03f7b639b40f50108d0e4bcb9d65d04da66817f0",
@@ -45,6 +45,7 @@
     "assets/processed/metal/iron-barrier-b.glb": "9f81db9bd5411cdd4255465bd65af633e11752fe567bea8078341c6dafbae434",
     "assets/processed/metal/iron-flame-grate.glb": "21fc9b8c453e6df3cffa4d05c7a50de111b4d3dc78e497d193fc0b94316fb163",
     "assets/processed/metal/iron-garage.glb": "39913672a43e2aa5539b01630f13eb027ff8345f4096806319ed71aa7722b543",
+    "assets/processed/metal/iron-hammer-boom.glb": "4a67fbd0c07679fda6353ea3d6a875ea2c9f43673dde07a5fbcb3e3adba8d9c5",
     "assets/processed/metal/iron-leap-board.glb": "e68e47121821727d6e69aca0ebde1f05bf88a6a6ab421100f55480d39f14dfdf",
     "assets/processed/metal/iron-lift-pump.glb": "42a47736b84f9bcf2e7ceacf6cc878e831fb8231e324d437f9a3cf76f30132be",
     "assets/processed/metal/iron-pa-stack.glb": "944baac1c11d593b8d43ed971e37034e6909af638b917d0c41dd50c2849b71d1",
@@ -100,7 +101,7 @@
     "assets/processed/metal/tour-bus.glb": "527079d9b73554d1da081ae9397b0b7bb37e6b4a91d4fc9f56cd1373bb3ba21e"
   },
   "builder_sha256": "ddd1fd38a778caf115ac059fff873aa53accffb7a8779103fdcecb7f57153550",
-  "props_sha256": "751b5334947d4ae859127d9a3667e89ab5c8dc91e93da897aae27ecb42c5c084",
+  "props_sha256": "b20c81d32dae5a50a72c936c6da54d85ec13a68c800905ed04dc6a96cceac8da",
   "generator_sha256": "fc834f0af98e6f7ea72c326feb6208e1b814aa4ae56376cc86074fe17bbeb1a4",
   "modules_sha256": {
     "circuit_features": "3289b713b3023b9f7630612444cc5b1d05aed0690ba8ef1e601a96570506566e",
@@ -110,19 +111,19 @@
     "track_geometry": "eb6c64dcc3f42592bea8363a97046bc9c5f4bdb5aae706f06468fb0b4983fa3e"
   },
   "chunk_triangles": {
-    "c01_arena": 266210,
-    "c02_arena": 97288,
-    "c03_canyon": 110260,
-    "c04_canyon": 125510,
-    "c05_canyon": 76320,
+    "c01_arena": 266198,
+    "c02_arena": 97324,
+    "c03_canyon": 110332,
+    "c04_canyon": 125546,
+    "c05_canyon": 76332,
     "c06_guitar": 53880,
     "c07_guitar": 42476,
     "c08_guitar": 64916,
-    "c09_guitar": 49813,
-    "c10_forge": 57168,
-    "c11_backstage": 74152,
-    "c12_backstage": 63468,
-    "c13_jump": 46312,
+    "c09_guitar": 49801,
+    "c10_forge": 57108,
+    "c11_backstage": 74092,
+    "c12_backstage": 63588,
+    "c13_jump": 45320,
     "c14_jump": 102510,
     "c15_finale": 202124,
     "ground": 12,

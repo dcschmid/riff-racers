@@ -35,9 +35,11 @@ def place_landmarks(track, extra=()):
         obj.name=item['id']+'-visual'; obj.matrix_world=placement @ obj.matrix_world
 
 def piston_mouths(track):
-    """World centres of piston housing fronts: barrier modules there are replaced by the housing."""
+    """World centres of piston housing fronts: barrier modules there are replaced by the housing.
+    A held hammer (a swing with a telegraph, Iron Chorus Resonance Hammers, Sprint 6 I01-T09) hangs from a boom behind the barrier and has no housing: its barrier stays."""
     points,out=track['points'],[]
     for h in track.get('timed_hazards',[]):
+        if h.get('kind')=='swing' and h.get('telegraph'): continue
         p,q=points[h['node']-1],points[h['node']%len(points)]
         yaw=math.atan2(q['x']-p['x'],q['z']-p['z'])
         edge=p.get('width',track['width'])/2+p.get('shoulder',track['shoulder'])

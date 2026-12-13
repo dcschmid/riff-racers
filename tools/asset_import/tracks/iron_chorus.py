@@ -366,7 +366,9 @@ def features(ctx):
                         'amp_mid': (m['cut_a_entry'] + m['cut_a_exit']) // 2, 'guitar_top': m['headstock'] + 2,
                         'forge_approach': m['guitar_end'] - 2, 'forge_gauntlet': m['press_b'] - 6,
                         # the pyro and the lifts clear the interval recovery points around them: a mid point for the two long intervals they sit in (between the jets, and before the first lift)
-                        'sweep_mid': m['arena_end'] - 12, 'canyon_run': ctx.node_after(m['canyon_start'], 82.0)},
+                        'sweep_mid': m['arena_end'] - 12, 'canyon_run': ctx.node_after(m['canyon_start'], 82.0),
+                        # Sprint 6 I01-T09: the Resonance Hammers clear the interval point of the backstage sweep; its mid point stands just behind the second hammer
+                        'hammer_exit': traps.sites(ctx)['hammer_b'] + 3},
         palette=dict(asphalt=[.48, .46, .49], curb_a=[.93, .17, .10], curb_b=[.94, .91, .86], ground=[.50, .34, .27],
                      ramp_deck=[.62, .17, .10], ramp_edge=[1.0, .80, .10], ramp_mark=[.96, .93, .86],
                      deck=[.36, .20, .14], dash=[.92, .88, .74], pier=[.46, .40, .40], fascia=[.66, .12, .09],

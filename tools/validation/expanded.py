@@ -43,9 +43,24 @@ def hazard_extent(h, t):
     return e * h['reach'] if e > h.get('creep', 0) / h['reach'] + .02 else 0.0
 
 
+def swing_angle(h, t):
+    """Python twin of gimmicks.swing_angle: a free pendulum, or a held hammer (a swing with a telegraph) that hangs cocked, winds up and makes one full swing."""
+    if not h.get('telegraph'):
+        return h['amplitude'] * math.sin((t - h.get('offset', 0)) / h['period'] * math.tau)
+    idle = h['period'] - h['telegraph'] - h['strike'] - h['extended'] - h['retract']
+    u = (t - h.get('offset', 0)) % h['period']
+    if u < idle:
+        return h['amplitude']
+    u -= idle
+    if u < h['telegraph']:
+        return h['amplitude'] + h.get('windup', 0) * math.sin(u / h['telegraph'] * math.pi)
+    u -= h['telegraph']
+    return h['amplitude'] * math.cos(u / (h['strike'] + h['extended'] + h['retract']) * math.tau)
+
+
 def swing_state(h, t):
     """Python twin of gimmicks.swing_state: (metres along the road from the pivot line, rim height above the road)."""
-    angle = h['amplitude'] * math.sin((t - h.get('offset', 0)) / h['period'] * math.tau)
+    angle = swing_angle(h, t)
     return h['arm'] * math.sin(angle), h['pivot'] - h['arm'] * math.cos(angle) - h['drop']
 
 
@@ -61,7 +76,20 @@ def check_swing(h, track, points, count, need):
     clear = h.get('clear', 1.4)
     low = sum(1 for k in range(400) if swing_state(h, h['period'] * k / 400)[1] < clear) / 400
     need(.1 <= low <= .5, f'{name}: the bell hangs low {low * 100:.0f} % of the time (design range 10-50 %)')
-    need(swing_state(h, h.get('offset', 0))[1] < clear, f'{name}: the lowest point of the arc must be below the kart clearance ({clear} m) or the bell is decoration')
+    if h.get('telegraph'):
+        # a held hammer: the press cycle's timing rules, the hammer is high while it is cocked and winds up, and its swing reaches the karts
+        parts = ('telegraph', 'strike', 'extended', 'retract')
+        need(all(isinstance(h.get(k), (int, float)) and h[k] > 0 for k in parts), f'{name}: invalid held swing timing')
+        if not all(isinstance(h.get(k), (int, float)) and h[k] > 0 for k in parts):
+            return
+        need(sum(h[k] for k in parts) < h['period'] - .5, f'{name}: a held swing needs >= 0.5 s idle time per cycle')
+        need(h['telegraph'] >= 1.0, f'{name}: a held swing needs a telegraph of at least 1.0 s')
+        need(0 <= h.get('windup', 0) <= .3, f'{name}: wind-up outside 0-0.3 rad')
+        start = h.get('offset', 0) + h['period'] - sum(h[k] for k in parts)
+        warn = next((k / 200 for k in range(int(h['period'] * 200)) if swing_state(h, start + k / 200)[1] < clear), None)
+        need(warn is not None and warn >= 1.0, f'{name}: a held swing must stay above the karts for at least 1 s after its lamp lights')
+    else:
+        need(swing_state(h, h.get('offset', 0))[1] < clear, f'{name}: the lowest point of the arc must be below the kart clearance ({clear} m) or the bell is decoration')
     # the longest span the bell stays above the kart clearance must let a kart through: arc length of the low zone plus kart and bell, at 18 m/s
     ts = [h['period'] * k / 800 for k in range(800)]
     run = best = 0

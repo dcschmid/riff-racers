@@ -3231,6 +3231,52 @@
    "creep": 1.2,
    "length": 4.6,
    "solid": 0.9
+  },
+  {
+   "id": "resonance_hammer_1",
+   "node": 306,
+   "side": -1,
+   "offset": 0.0,
+   "lateral": -8.3,
+   "kind": "swing",
+   "period": 6.486,
+   "telegraph": 1.216,
+   "strike": 0.811,
+   "extended": 1.622,
+   "retract": 0.811,
+   "amplitude": 0.873,
+   "windup": 0.12,
+   "arm": 8.6,
+   "pivot": 10.16,
+   "drop": 1.18,
+   "radius": 1.75,
+   "clear": 1.4,
+   "penalty": 0.7,
+   "reach": 5.2,
+   "length": 11.6
+  },
+  {
+   "id": "resonance_hammer_2",
+   "node": 312,
+   "side": 1,
+   "offset": 3.243,
+   "lateral": 8.3,
+   "kind": "swing",
+   "period": 6.486,
+   "telegraph": 1.216,
+   "strike": 0.811,
+   "extended": 1.622,
+   "retract": 0.811,
+   "amplitude": 0.873,
+   "windup": 0.12,
+   "arm": 8.6,
+   "pivot": 10.16,
+   "drop": 1.18,
+   "radius": 1.75,
+   "clear": 1.4,
+   "penalty": 0.7,
+   "reach": 5.2,
+   "length": 11.6
   }
  ],
  "pulse_lanes": [
@@ -3875,9 +3921,9 @@
    "kind": "gate"
   },
   {
-   "id": "respawn_311",
-   "node": 311,
-   "kind": "interval"
+   "id": "respawn_315",
+   "node": 315,
+   "kind": "hammer_exit"
   },
   {
    "id": "respawn_320",
@@ -6079,6 +6125,26 @@
     "z": 215.883
    },
    "yaw": 1.7331
+  },
+  {
+   "id": "hammer_boom_1",
+   "asset": "assets/processed/metal/iron-hammer-boom.glb",
+   "position": {
+    "x": 219.857,
+    "y": 0.0,
+    "z": 66.452
+   },
+   "yaw": 2.7084
+  },
+  {
+   "id": "hammer_boom_2",
+   "asset": "assets/processed/metal/iron-hammer-boom.glb",
+   "position": {
+    "x": 205.852,
+    "y": 0.0,
+    "z": 38.82
+   },
+   "yaw": 0.5588
   },
   {
    "id": "main_stage_1",
@@ -9469,21 +9535,6 @@
    "id": "jump_torch_4",
    "asset": "assets/processed/metal/flame-brazier-tower.glb",
    "position": {
-    "x": 200.197,
-    "y": 0.0,
-    "z": 45.053
-   },
-   "yaw": -4.3189,
-   "scale": [
-    1.2,
-    1.2,
-    1.2
-   ]
-  },
-  {
-   "id": "jump_torch_5",
-   "asset": "assets/processed/metal/flame-brazier-tower.glb",
-   "position": {
     "x": 212.036,
     "y": 0.0,
     "z": 10.335
@@ -9496,7 +9547,7 @@
    ]
   },
   {
-   "id": "jump_torch_6",
+   "id": "jump_torch_5",
    "asset": "assets/processed/metal/flame-brazier-tower.glb",
    "position": {
     "x": 194.229,
@@ -13649,6 +13700,7 @@
   "assets/processed/metal/iron-barrier-b.glb",
   "assets/processed/metal/iron-flame-grate.glb",
   "assets/processed/metal/iron-garage.glb",
+  "assets/processed/metal/iron-hammer-boom.glb",
   "assets/processed/metal/iron-leap-board.glb",
   "assets/processed/metal/iron-lift-pump.glb",
   "assets/processed/metal/iron-pa-stack.glb",

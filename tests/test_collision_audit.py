@@ -454,7 +454,7 @@ class IronChorusAuditTest(unittest.TestCase):
     def test_hazards_pass_the_fairness_gate(self):
         self.assertEqual(expanded.check(self.track), [])
         kinds = sorted(h['kind'] for h in self.track['timed_hazards'])
-        self.assertEqual(kinds, ['burst'] * 2 + ['press'] * 7)
+        self.assertEqual(kinds, ['burst'] * 2 + ['press'] * 7 + ['swing'] * 2)          # Sprint 6 I01-T09: the two Resonance Hammers
         beat = 60 / 148
         for h in self.track['timed_hazards']:
             self.assertAlmostEqual(h['period'] / beat, round(h['period'] / beat), delta=.02, msg=h['id'] + ' is off the beat grid')
@@ -467,7 +467,7 @@ class IronChorusAuditTest(unittest.TestCase):
 
     def test_the_new_hazards_have_their_hardware(self):
         ids = [i['id'] for i in self.track['landmarks']]
-        for prefix, count in (('jet_grate', 2), ('jet_rack', 2), ('lift_pump', 2)):
+        for prefix, count in (('jet_grate', 2), ('jet_rack', 2), ('lift_pump', 2), ('hammer_boom', 2)):
             self.assertEqual(len([i for i in ids if i.startswith(prefix)]), count, prefix)
         life = json.loads((ROOT / audit.track_paths.for_id('iron_chorus').life_json).read_text())
         by_id = {e['id']: e for e in life}

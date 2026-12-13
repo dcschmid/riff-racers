@@ -95,6 +95,22 @@ class ContentValidation(unittest.TestCase):
             with self.subTest(case=mutate.__name__):
                 self.assertTrue(any(message in e for e in errors(mutate)),mutate.__name__)
 
+    def test_a_held_hammer_keeps_its_warning_and_pause(self):
+        # Sprint 6 I01-T09: a swing with a telegraph (the Resonance Hammers) must warn for a second while it is still high and keep a pause in every cycle
+        hammers=[i for i,h in enumerate(self.track['timed_hazards']) if h.get('kind')=='swing' and h.get('telegraph')]
+        self.assertEqual(len(hammers),2)
+        def errors(change):
+            track=copy.deepcopy(self.track); change(track['timed_hazards'][hammers[0]])
+            return validator.validate(track,self.registry)
+        self.assertEqual(errors(lambda h:None),[])
+        def short(h): h['telegraph']=.5
+        def no_pause(h): h['period']=h['telegraph']+h['strike']+h['extended']+h['retract']+.2
+        def early(h): h['amplitude']=.4                                  # cocked so low that the head already hangs at kart height while the lamp lights
+        def windup(h): h['windup']=.6
+        for change,message in [(short,'telegraph of at least 1.0 s'),(no_pause,'idle time'),(early,'stay above the karts'),(windup,'wind-up')]:
+            with self.subTest(case=change.__name__):
+                self.assertTrue(any(message in e for e in errors(change)),(change.__name__,errors(change)))
+
     def test_expanded_geometry_stays_within_collision_budget(self):
         road,walls,ramps=geometry(self.track)
         total=1+len(road)+len(walls)+len(ramps)+len(route_geometry(self.track))+len(landmark_geometry(self.track))

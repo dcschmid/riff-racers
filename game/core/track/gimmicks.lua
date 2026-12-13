@@ -44,12 +44,21 @@ function M.stage(h,t)
     return "retract",u/h.retract
 end
 -- Pendulum: angle (rad) from the vertical, zero at the lowest point of the arc.
+-- A swing with a `telegraph` is a held hammer (Sprint 6 I01-T09, Iron Chorus Resonance Hammers): it uses the press cycle of M.stage. Through the idle it hangs cocked forward at
+-- `amplitude` (high above the karts), through the telegraph it winds up `windup` rad further and settles back, and through strike + extended + retract it makes one full swing:
+-- down through the low point (the end of the strike), up behind the pivot, down through the low point again (the end of the extended stage) and back to the cocked angle.
 function M.swing_angle(h,t)
-    return h.amplitude*math.sin((t-(h.offset or 0))/h.period*math.pi*2)
+    if not h.telegraph then return h.amplitude*math.sin((t-(h.offset or 0))/h.period*math.pi*2) end
+    local stage,u=M.stage(h,t)
+    if stage=="idle" then return h.amplitude end
+    if stage=="telegraph" then return h.amplitude+(h.windup or 0)*math.sin(u*math.pi) end
+    local swing=h.strike+h.extended+h.retract
+    local done=stage=="strike" and u*h.strike or stage=="extended" and h.strike+u*h.extended or h.strike+h.extended+u*h.retract
+    return h.amplitude*math.cos(done/swing*math.pi*2)
 end
 -- Where the bell is: metres along the road from the pivot line (+forward) and the height of its rim above the road.
 function M.swing_state(h,t)
-    local angle=h.amplitude*math.sin((t-(h.offset or 0))/h.period*math.pi*2)
+    local angle=M.swing_angle(h,t)
     return h.arm*math.sin(angle),h.pivot-h.arm*math.cos(angle)-h.drop
 end
 -- How far (metres from the wall) a hazard's solid reaches at time t; 0 while it is harmless.

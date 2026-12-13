@@ -27,6 +27,12 @@ Full report: [../iron-chorus-gameplay-pass.md](../iron-chorus-gameplay-pass.md).
   the guitar monolith's flame towers stand clear of every road. Static audit 0 / 0 / 0, `collision-probe` 373 of 373.
 - **Traps.** Next to the five forge presses: **stage pyro** (`stage_jet_1`, `stage_jet_2`: `burst`, cue `flame`, ten beats, on the inside of the arena sweep) and **two lifting road barriers** (`canyon_lift_1`, `canyon_lift_2`: `press`, eight beats, the Amp Canyon straight before the S). Hardware: `iron-flame-grate`, `iron-pyro-rack`, `iron-lift-barrier`, `iron-lift-pump`
   (`tools/asset_import/tracks/iron_chorus_hazards.py`).
+- **Resonance Hammers (Sprint 6 I01-T09, H1).** `resonance_hammer_1` (node 306, outside) and `resonance_hammer_2` (node 312, inside, half a cycle later) in the right sweep behind
+  the Backstage Bridge merge: a `swing` with a telegraph (a held hammer, `gimmicks.swing_angle`). Sixteen beats: cocked forward 3.4 m above the road (cooldown, 2.0 s), beacon lit and a
+  wind-up of 7 degrees (1.2 s), then one full swing along the road through the outer lane (3.2 s; solid only while its head is below 1.4 m, 1.2 s of the cycle). The head (4.0 m wide,
+  collider radius 1.75 m) hangs 3.45 m inside the barrier face: it covers the shoulder and 2 m of asphalt and leaves no gap at the wall; the middle 11.4 m with the `backstage_boost`
+  pad are never touched (`tests/hazard_contract.lua` safe line). Hardware: `iron-hammer-boom` (gallows behind the barrier), `iron-resonance-hammer`, `iron-beacon`; cues of the press set
+  (creak while it winds up, thud at the low point). The interval recovery point of the sweep moved behind the second hammer (`hammer_exit`, node 315).
 - **Shortcuts and ramps.** `palette.masonry = 'steel'`: the mouths of the Foundry Lane and the Backstage Bridge are a painted lane that splits off the road (no dark patch), the barrier ends in striped terminals, the Speaker Jump ramps stand on steel bodies with solid cheeks and a repaved, painted approach.
 - **Life.** The gantry crane and the ladle gantry roll on their rails, four pit mechanics turn, the forge gear turns (a negative animation speed used to stand still).
 

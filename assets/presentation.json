@@ -1415,6 +1415,12 @@
     "factory": "env_iron_lift_barrier",
     "track": "iron_chorus"
   },
+  "iron-resonance-hammer": {
+    "category": "environment",
+    "model": "assets/processed/metal/iron-resonance-hammer.glb",
+    "factory": "env_iron_resonance_hammer",
+    "track": "iron_chorus"
+  },
   "iron-beacon": {
     "category": "environment",
     "model": "assets/processed/metal/tf-beacon.glb",

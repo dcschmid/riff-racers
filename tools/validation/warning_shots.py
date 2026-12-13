@@ -22,7 +22,7 @@ sys.path[:0] = [str(ROOT / 'tools'), str(ROOT / 'tools/render_audit')]
 TRACKS = ['iron_chorus', 'razorline_riot', 'cathedral_of_ash', 'machine_reign', 'frostfire_run']
 CAMERA, LOOK, FOV, THRESHOLD, AHEAD = (0, 3.2, -6), (0, 1.6, 24), 55, 32, 30.0
 
-# One line of JSON per distinct warning build (the set of animated parts) of each track, with `all` per hazard; swings have no telegraph and are left out.
+# One line of JSON per distinct warning build (the set of animated parts) of each track, with `all` per hazard; free swings (a bell) have no telegraph and are left out, a held hammer (I01-T09) is in.
 LUA = r"""
 package.path="./?.lua;"..package.path
 math.atan2=math.atan2 or function(y,x) return math.atan(y,x) end
@@ -43,7 +43,7 @@ for _,h in ipairs(track.timed_hazards or {}) do
     end
     table.sort(names)
     local build=table.concat(names,'+')
-    if h.kind~='swing' and marker and (arg[2]=='all' or not seen[build]) then
+    if (h.kind~='swing' or h.telegraph) and marker and (arg[2]=='all' or not seen[build]) then
         seen[build]=true
         local start=h.period-h.telegraph-h.strike-h.extended-h.retract+(h.offset or 0)
         local warning=0
