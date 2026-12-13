@@ -1382,6 +1382,14 @@
       "source": "Blender master assets/blender/metal/foundry-lane-board.blend, made in the live Blender MCP session (Sprint 6 I01-T05 follow-up) from the project's own shortcut-board master; no third-party geometry",
       "output": "assets/processed/metal/foundry-lane-board.glb",
       "modifications": "Name board of the Foundry Lane (route amp_cut): the shortcut-board frame and posts, the board raised to 3.4 m (frame 3.8 m), its SHORTCUT letters replaced by FOUNDRY / LANE in the same slanted stroke style (gold), dark board face, orange frame, two orange chevrons; one Surface material with COLOR_0 vertex colours, no textures, 632 triangles, joined into one mesh for export. shortcut-board itself is unchanged; assets/source unchanged."
+    },
+    {
+      "id": "iron-chorus-iron-leap-board-i01-t07",
+      "creator": "Project contributors",
+      "license": "LicenseRef-Project-Original",
+      "source": "Blender master assets/blender/metal/iron-leap-board.blend, made in the live Blender MCP session (Sprint 6 I01-T07) from the project's own foundry-lane-board master; no third-party geometry",
+      "output": "assets/processed/metal/iron-leap-board.glb",
+      "modifications": "Name board of the Iron Leap (the risk ramp speaker_risk of the Speaker Jump): the foundry-lane-board frame and posts narrowed to 5.0 m (posts 3.75 m apart), its letters rearranged to IRON / LEAP in the same slanted stroke style (gold; I is the F stem, P the R without its leg), no chevrons, dark board face, orange frame; one Surface material with COLOR_0 vertex colours, no textures, 436 triangles, joined into one mesh for export. foundry-lane-board itself is unchanged; assets/source unchanged."
     }
   ]
 }

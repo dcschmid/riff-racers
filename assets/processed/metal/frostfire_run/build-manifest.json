@@ -134,15 +134,15 @@
     "assets/processed/metal/tf-pit-display.glb": "0e3d6464345522d42c0e0ca4626f1f6c78ff3c0fa8d7f8295c8c5dac0459e2ce",
     "assets/processed/metal/tf-pit-tyres.glb": "c299db3dbd3b55aab15a0fd3db5f9fa75ea3f3138135ec303193ff8e2e48c87d"
   },
-  "builder_sha256": "dc35c62ec9d02649f0b5b30e3c10f99612dc2f4fdd68d2edc48867e2500db60e",
+  "builder_sha256": "ddd1fd38a778caf115ac059fff873aa53accffb7a8779103fdcecb7f57153550",
   "props_sha256": "751b5334947d4ae859127d9a3667e89ab5c8dc91e93da897aae27ecb42c5c084",
-  "generator_sha256": "9a39d93aab9b7e49f78dc3bbd8be4891cfdd83da2385d56af49517fafaf7a305",
+  "generator_sha256": "fc834f0af98e6f7ea72c326feb6208e1b814aa4ae56376cc86074fe17bbeb1a4",
   "modules_sha256": {
     "circuit_features": "3289b713b3023b9f7630612444cc5b1d05aed0690ba8ef1e601a96570506566e",
     "circuit_chunks": "7035600792a18bbb0ae6c3a0dfb61073429fbf002ce6b4d28af9819dd7843de9",
     "circuit_wear": "1a06c996f1f9a618e0a3e033347e4abc35f05d006d5ef0f9325e6e3712faf1c5",
-    "circuit_masonry": "02c6d0fe03d99d54cb3db9985bd75c24c319d6f5dde116d85532eefad7404555",
-    "track_geometry": "185b24cf9c16647881c6b89a19671e9a02cbc9c3fb467d33119921ed0355b60a"
+    "circuit_masonry": "95ffd57bacead35114e52634fabc64cea04950080b104bbeba490531d3220a74",
+    "track_geometry": "1d7e739057446e5109b69e2a24ce98ccb88c3d59a70a85fb760d7fb465be385c"
   },
   "chunk_triangles": {
     "c01_start": 70649,

@@ -26,7 +26,7 @@ sys.path.insert(0, str(ROOT / 'tools/validation'))
 sys.path.insert(0, str(ROOT / 'tools/asset_import'))
 import engine_args
 import track_paths
-from track_geometry import geometry, route_walls, pit_walls, landmark_geometry, ramp_supports, main_distance, pit_clearance
+from track_geometry import geometry, route_walls, pit_walls, landmark_geometry, ramp_supports, main_distance, pit_clearance, in_deck_gap
 
 OUTPUT = engine_args.evidence_dir(ROOT)
 SPACING = 35.0
@@ -413,6 +413,12 @@ def judge(track, trial, result):
         return True, ''
     if trial['kind'] == 'jump':
         ramp = next(r for r in track['ramps'] if r['id'] == trial['ramp'])
+        # Sprint 6 I01-T07: a ramp that launches over a declared deck gap (track.deck_gaps, the Iron Leap pit) may drop a slow kart into the pit: that is the
+        # risk, not a collision fault. The kart must touch down inside the pit and either be recovered or stand on its floor (never below it: no fall-through).
+        if any(g['ramp'] == ramp['id'] for g in track.get('deck_gaps', [])) and result['land_x'] != '-' and in_deck_gap(track, float(result['land_x']), float(result['land_z'])):
+            if not int(result['recov']) and float(result['end_y']) < -.5:
+                return False, f"fell through the pit floor: ended {float(result['end_y']):.1f} m"
+            return True, 'dropped into the declared pit' + (' and was recovered' if int(result['recov']) else '')
         if int(result['recov']):
             return False, 'recovered'
         if int(result['walls']):

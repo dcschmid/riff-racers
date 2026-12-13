@@ -166,6 +166,7 @@ def check(track, collider_count=None):
         need(z.get('ramp') in ramp_ids and z.get('start', 0) < z.get('finish', 0), f'{z.get("id")}: invalid landing zone')
         need(z.get('quality') in ('perfect', 'clean'), f'{z.get("id")}: unknown landing quality')
     check_elevation(track, need)
+    check_deck_gaps(track, need)
     for pad in track.get('boost_pads', []):
         name = pad.get('id')
         need(pad.get('kind') in PAD_KINDS, f'{name}: unknown boost pad kind')
@@ -245,6 +246,39 @@ def point_to_segment_min(belt, route):
         u = max(0, min(1, ((belt['x'] - a['x']) * dx + (belt['z'] - a['z']) * dz) / (dx * dx + dz * dz)))
         best = min(best, math.hypot(belt['x'] - a['x'] - dx * u, belt['z'] - a['z'] - dz * u))
     return best
+
+
+def check_deck_gaps(track, need):
+    """A deck gap (Sprint 6 I01-T07, track_geometry.deck_gap) must be a real pit that only a ramp leads across: its deck stands at least 3.2 m above the ground (a kart
+    in the pit counts as off the road, query.surface, and the off-track watchdog recovers it), its ramp lies on the gap's side with the lip at the first node of the
+    gap and covers the lane from `inner` to the road edge, the funnel ends before the gap, and the ramp's landing zones begin beyond the far end of the pit."""
+    points, count = track['points'], len(track['points'])
+    ramps = {r['id']: r for r in track.get('ramps', [])}
+    for g in track.get('deck_gaps', []):
+        name = g.get('id')
+        ok = all(isinstance(g.get(k), int) for k in ('from_node', 'to_node')) and 1 <= g['from_node'] < g['to_node'] <= count and g.get('side') in (-1, 1)
+        need(ok, f'{name}: invalid deck gap nodes / side')
+        if not ok:
+            continue
+        nodes = range(g['from_node'], g['to_node'] + 1)
+        need(min(points[n - 1].get('y', 0) for n in nodes) >= 3.2, f'{name}: the deck over a gap must stand at least 3.2 m high (a kart in the pit is off the road)')
+        need(all(0 < g.get('inner', 0) < points[n - 1].get('width', track['width']) / 2 - 2 for n in nodes), f'{name}: the safe bridge must end inside the road')
+        r = ramps.get(g.get('ramp'))
+        need(r is not None and r.get('node'), f'{name}: a deck gap needs its launch ramp')
+        if not r or not r.get('node'):
+            continue
+        half = points[r['node'] - 1].get('width', track['width']) / 2
+        inner_edge, outer_edge = g['side'] * r.get('offset', 0) - r['width'] / 2, g['side'] * r.get('offset', 0) + r['width'] / 2
+        need(abs(inner_edge - g['inner']) <= .05 and outer_edge >= half - .05, f'{name}: the ramp must cover the lane from `inner` to the road edge (nothing passes beside it into the pit)')
+        frame = points[r['node'] - 1]
+        lip = math.hypot(points[g['from_node'] - 1]['x'] - frame['x'], points[g['from_node'] - 1]['z'] - frame['z'])
+        need(abs(lip - r['length'] / 2) <= .5, f'{name}: the gap must begin at the lip of {r["id"]}')
+        far = math.hypot(points[g['to_node'] - 1]['x'] - frame['x'], points[g['to_node'] - 1]['z'] - frame['z'])
+        for z in track.get('landing_zones', []):
+            if z.get('ramp') == r['id']:
+                need(z.get('start', 0) >= far, f'{name}: landing zone {z.get("id")} begins inside the pit')
+        f = g.get('funnel')
+        need(f is None or (f.get('start', 0) < f.get('full', 0) <= g['from_node'] and f.get('full', 0) <= r['node']), f'{name}: the funnel must close before the ramp')
 
 
 def check_elevation(track, need):

@@ -23,7 +23,7 @@ checked-in output; never hand-edit generated arrays (see "Authoring").
 
 Full report: [../iron-chorus-gameplay-pass.md](../iron-chorus-gameplay-pass.md). Layout, sections, gates, routes, ramp data, the pit lane's authored numbers and the pace are unchanged (`record_layout` stays 5; the normal bot flies 78.5 s). What changed:
 
-- **Collision.** `corner_miter` is on (no gap in the barrier of a bend, no hole in the raised road), the landing deck behind the Speaker Jump widens over 30 m instead of in one step, the apron props and crew of the pit lane are flush against the counter wall with a box each, a pit wall nose lies on its wall,
+- **Collision.** `corner_miter` is on (no gap in the barrier of a bend, no hole in the raised road except the declared Iron Leap pit, `deck_gaps`), the landing deck behind the Speaker Jump widens over 30 m instead of in one step, the apron props and crew of the pit lane are flush against the counter wall with a box each, a pit wall nose lies on its wall,
   the guitar monolith's flame towers stand clear of every road. Static audit 0 / 0 / 0, `collision-probe` 373 of 373.
 - **Traps.** Next to the five forge presses: **stage pyro** (`stage_jet_1`, `stage_jet_2`: `burst`, cue `flame`, ten beats, on the inside of the arena sweep) and **two lifting road barriers** (`canyon_lift_1`, `canyon_lift_2`: `press`, eight beats, the Amp Canyon straight before the S). Hardware: `iron-flame-grate`, `iron-pyro-rack`, `iron-lift-barrier`, `iron-lift-pump`
   (`tools/asset_import/tracks/iron_chorus_hazards.py`).
@@ -194,12 +194,33 @@ place where the runtime has to tell two levels apart:
 - No gate or respawn sits inside the overlap, recovery places the kart on the level of its last gate, and a kart that falls
   onto the canyon exit simply drives the spiral again (no checkpoint credit is ever granted by changing level).
 
-### Speaker Jump
-Two ramps share one flat approach at node 304. **Normal**: 9.5 m wide on the left, 2.6 m high, impulse 8, landing strip
-26-50 m after the lip. **Risk**: 5 m wide on the right, 4.0 m high, impulse 10.8, landing strip 38-58 m after the lip. A
-landing inside the strip pays a *perfect landing* (14 Groove and a 9 m/s, 1 s boost) on the risk ramp; the normal ramp is a
-clean landing without bonus. The landing deck lies on the +4 m plateau and the flight is framed by the speaker monoliths, the
-jump arch, fire jets and the stands. Nothing is fatal; a missed strip only loses the bonus.
+### Speaker Jump and the Iron Leap
+Two ramps share one flat approach at node 329 on the +4 m plateau. **Normal**: 8.5 m wide on the right (offset -5.75 m), 2.6 m high,
+impulse 8, landing strip 26-50 m after the ramp centre, a clean landing without bonus. **Risk, the IRON LEAP** (Sprint 6 I01-T07, the
+track's jump J1): 6 m wide on the left (offset +7 m, from 4 m beside the centre line to the road edge), 4.0 m high, impulse 10.8,
+landing strip 38-58 m; a landing inside it pays a *perfect landing* (14 Groove and a 9 m/s, 1 s boost). Seen from the kart the
+narrow red ramp has the IRON LEAP name board beside it (`iron-leap-board`, on the funnel wall and the barrier).
+
+**The pit.** Behind the lip of the risk ramp the inside of the plateau is a sunken concert pit, 24 m long (nodes 330-334, 6-30 m
+after the ramp centre) and 4 m deep, from 4 m beside the centre line to the infield barrier (`track.deck_gaps`, generator
+`track_geometry.deck_gap`: the deck and road slabs of those segments end at `inner`). The rest of the plateau is the safe bridge:
+the normal ramp and the free lane between the ramps (-1.5 to +4.0 m, 5.5 m wide) continue on it; a steel rail with a hazard cap and
+a red glow strip stands at its edge. Nothing passes beside the risk ramp into the pit: its outer edge is the road edge, and the
+infield barrier comes in from the shoulder to the road edge over the 13 m before the ramp (the funnel). The pit is closed by a wall
+under the barrier and an end wall under each end of the deck; its floor is a dark plate with yellow lines and amber floor lights,
+the end wall the jump flies at is striped, and both deck ends carry a hazard band.
+
+**The risk.** Engine-measured with the virtual gamepad (`ramp_probe.py`, Sprint 6 I01-T07): at 12-14 m/s the kart touches down
+28-29 m after the ramp centre, in the pit; at 15 m/s it reaches the far deck edge (29.9 m), at 16 / 18 / 20 m/s 30.9 / 34.2 / 37.0 m,
+the perfect strip from 22 m/s (air time 1.57 s). A kart that drops in counts as off the road (4 m below the deck, `query.surface`),
+the off-track watchdog puts it back on the plateau before the ramps (respawn 327) and it drives on over the bridge: the fall costs
+about 9 s (`fall12`: 17.4 s against 8.1 s on the road centre). The AI takes the risk ramp only at 19 m/s or more
+(`ai_hint.min_speed`; below that it chooses the normal ramp). The normal ramp moved 0.75 m outward: its cheek used to stand
+0.25 m beside the centre line (Sprint 6 G01 finding), so a kart on the road centre clipped it; now the centre line keeps 1.5 m.
+In the analytical census (7 races of 12 AI drivers, `track_elements_probe.lua census`, Sprint 6 I01-T07) the AI took the risk ramp
+9-34 times per race and never dropped into the pit (`GAP iron_leap_pit falls=0`): it only chooses the ramp at 19 m/s, well above the
+15 m/s it needs. The analytical lap model (`tests/lap_harness.lua`) knows the pit: the deck beyond `inner` is a hole, the rail, the end
+walls and the funnel act only inside the pit section.
 
 ### Shortcuts
 The Foundry Lane is a ground-level walled corridor, the Backstage Bridge a bridge with walled ramps and an open deck (Sprint 6

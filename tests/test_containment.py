@@ -11,7 +11,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools/asset_import'))
-from track_geometry import geometry, route_walls, landmark_geometry, pit_walls   # noqa: E402
+from track_geometry import geometry, route_walls, landmark_geometry, pit_walls, deck_gap_walls   # noqa: E402
 from track_mouths import mouth_walls                                   # noqa: E402
 
 RES = .5
@@ -56,7 +56,7 @@ class Band:
 
 def leaks(track, sealed=True, pit=True):
     road, walls, _ramps = geometry(track)
-    boxes = [(w[0], w[2], w[3], w[5], w[6]) for w in walls + route_walls(track) + (pit_walls(track) if pit else [])]
+    boxes = [(w[0], w[2], w[3], w[5], w[6]) for w in walls + route_walls(track) + deck_gap_walls(track) + (pit_walls(track) if pit else [])]
     boxes += [(x, z, w, d, yaw) for _id, x, y, z, w, h, d, yaw, _pitch in landmark_geometry(track)
               if y - h / 2 < 3.0 and (sealed or 'mouth_wall' not in _id)]
     pts = track['points']

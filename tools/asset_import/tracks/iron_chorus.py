@@ -49,6 +49,15 @@ BACKSTAGE_BRIDGE_M = [(0, 0, 0, 21), (16, 0, 0, 21), (26, 0, 0, 20.5), (31, 0, .
                       (76, 0, 0, 19), (84, 0, 0, 19), (92, 0, 0, 20), (100.2, 0, 0, 21)]
 
 
+# IRON LEAP (Sprint 6 I01-T07): the deck gap behind the risk ramp of the Speaker Jump, in nodes after the ramp node (the plateau nodes are 6 m apart there: the lip of
+# the 12 m ramp is node +1, the gap ends 30 m after the ramp centre, node +5), `inner` = where the safe bridge ends (metres from the centre line toward the infield),
+# `funnel` = the infield barrier comes in to the road edge from node -3 (full shoulder) to node -1 (road edge), so nobody drives past the ramp into the pit.
+# Engine-measured (I01-T07, tools/validation/ramp_probe.py): at 14 m/s the kart drops into the 24 m pit, from 15 m/s it reaches the far deck (air time 1.57 s);
+# the AI takes the risk ramp only from IRON_LEAP_AI_MIN_SPEED, with margin for a slower kart in the flight.
+IRON_LEAP_PIT = dict(nodes=(1, 5), inner=4.0, funnel=(-3, -1))
+IRON_LEAP_AI_MIN_SPEED = 19.0
+
+
 def chord_rows(rows_m, length):
     """Profile rows in metres along a chord -> ctx.route rows (u = s / length); the last row is pinned to u = 1."""
     out = [(round(s / length, 4),) + tuple(row) for s, *row in rows_m]
@@ -252,12 +261,19 @@ def features(ctx):
     pads.append(dict(id='backstage_boost', node=m['cut_exit'] + 8, radius=4, strength=9, duration=1.1))
     pads.append(dict(id='finale_boost', node=m['jump_end'] + 12, radius=4, strength=9, duration=1.1))
     ramp = m['ramp']
-    ramps = [dict(id='speaker_normal', variant='normal', node=ramp, offset=-5.0, length=10, width=9.5, height=2.6, impulse=8.0),
-             dict(id='speaker_risk', variant='risk', node=ramp, offset=6.5, length=12, width=5.0, height=4.0, impulse=10.8)]
-    landing = [dict(id='speaker_risk_landing', ramp='speaker_risk', node=ramp, offset=6.5, width=8.0, start=38.0, finish=58.0,
+    # Sprint 6 I01-T07, IRON LEAP (J1): the risk ramp fills the inside lane from 4 m to the road edge and launches over a sunken concert pit (IRON_LEAP_PIT, a deck gap
+    # behind its lip); the outer half of the plateau stays the safe bridge with the normal ramp. The normal ramp moved out (its inner cheek stood 0.25 m beside the centre
+    # line, Sprint 6 G01 / I01-T00 finding 3): the line through the middle, between the ramps, is now 5.5 m wide.
+    ramps = [dict(id='speaker_normal', variant='normal', node=ramp, offset=-5.75, length=10, width=8.5, height=2.6, impulse=8.0),
+             dict(id='speaker_risk', variant='risk', node=ramp, offset=7.0, length=12, width=6.0, height=4.0, impulse=10.8,
+                  ai_hint=dict(min_speed=IRON_LEAP_AI_MIN_SPEED))]
+    landing = [dict(id='speaker_risk_landing', ramp='speaker_risk', node=ramp, offset=7.0, width=8.0, start=38.0, finish=58.0,
                     quality='perfect', boost_strength=9, boost_duration=1.0),
-               dict(id='speaker_normal_landing', ramp='speaker_normal', node=ramp, offset=-5.0, width=10.0, start=26.0, finish=50.0,
+               dict(id='speaker_normal_landing', ramp='speaker_normal', node=ramp, offset=-5.75, width=10.0, start=26.0, finish=50.0,
                     quality='clean', boost_strength=0, boost_duration=0)]
+    gaps = [dict(id='iron_leap_pit', ramp='speaker_risk', side=1, inner=IRON_LEAP_PIT['inner'],
+                 from_node=ramp + IRON_LEAP_PIT['nodes'][0], to_node=ramp + IRON_LEAP_PIT['nodes'][1],
+                 funnel=dict(start=ramp + IRON_LEAP_PIT['funnel'][0], full=ramp + IRON_LEAP_PIT['funnel'][1]))]
     a, b = ctx.nodes[m['cut_entry'] - 1], ctx.nodes[m['cut_exit'] - 1]
     backstage = ctx.route('backstage_cut', 'BACKSTAGE BRIDGE', 'cut_entry', 'cut_exit', chord_rows(BACKSTAGE_BRIDGE_M, math.hypot(b['x'] - a['x'], b['z'] - a['z'])),
                           5.6, kind='bridge', timeout=9, exit_strength=6, exit_duration=.6, reward='backstage', label='BACKSTAGE BRIDGE',
@@ -285,7 +301,7 @@ def features(ctx):
     belts = [dict(id='slag_belt', node=belt_node, offset=-4.2, length=26, width=4.4, push=7, rail='steel')]
     pit = pit_data.build(ctx, iron_chorus_pit)                       # the service lane beside the start straight (data only) and the spans of the gates it crosses
     return dict(
-        timed_hazards=hazards, boost_pads=pads, ramps=ramps, landing_zones=landing, shortcuts=[amp, backstage], conveyors=belts, pulse_lanes=lanes,
+        timed_hazards=hazards, boost_pads=pads, ramps=ramps, landing_zones=landing, shortcuts=[amp, backstage], conveyors=belts, pulse_lanes=lanes, deck_gaps=gaps,
         pitlane=pit['pitlane'], gate_spans=pit['gate_spans'],
         music_triggers=[dict(id='stage_marker', node=m['jump_end'] + 20, event='stage_approach')],
         respawn_avoid=[(h['node'] - 6, h['node'] + 2) for h in hazards],

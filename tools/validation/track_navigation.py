@@ -8,7 +8,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'tools/asset_import'))
-from track_geometry import (angle_diff, collision_slabs, geometry, ground_box, landmark_geometry, pit_road, pit_walls, ramp_supports,    # noqa: E402
+from track_geometry import (angle_diff, collision_slabs, geometry, ground_box, landmark_geometry, pit_road, pit_walls, deck_gap_walls, ramp_supports,    # noqa: E402
                             route_geometry, route_walls, segments)
 
 MAX_JOINT_ANGLE = 10.0                      # shipped tracks: <= 3.6 deg
@@ -58,7 +58,7 @@ class Scene:
     def __init__(self, track):
         road, deck = collision_slabs(track)
         self.ground = index(road + deck + route_geometry(track) + pit_road(track))
-        self.walls = index(geometry(track)[1] + route_walls(track) + pit_walls(track) + ramp_supports(track) + [p[1:] for p in landmark_geometry(track)])
+        self.walls = index(geometry(track)[1] + route_walls(track) + pit_walls(track) + deck_gap_walls(track) + ramp_supports(track) + [p[1:] for p in landmark_geometry(track)])
         self.box = ground_box(track)
 
     def height(self, px, pz, below, above):

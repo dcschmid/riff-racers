@@ -205,5 +205,31 @@ do
         check(d.next_gate==i and d.passed==i-1,'gate '..i..': a respawn never validates the gate')
     end
 end
+-- Sprint 6 I01-T07: the IRON LEAP pit (track.deck_gaps) in the analytical model: the deck beyond `inner` is a hole down to the terrain, the safe bridge
+-- beside it is deck, and the pit walls act only inside the pit (a strip without an outer bound once caught every kart on the track).
+do
+    local harness=require 'tests.lap_harness'
+    local g=track.deck_gaps and track.deck_gaps[1]
+    check(g and g.id=='iron_leap_pit' and g.ramp=='speaker_risk','iron leap: the pit behind the risk ramp is declared')
+    local m=track.points[g.from_node+2]
+    local c,sn=math.cos(m.yaw),math.sin(m.yaw)
+    local function at(lat) return m.x+c*g.side*lat,m.z-sn*g.side*lat end
+    local deck=m.y or 0
+    local bx,bz=at(g.inner-1.5)
+    check(math.abs(environment.ground(bx,deck+.3,bz)-deck)<.05,'iron leap: the safe bridge beside the pit is deck')
+    local px,pz=at(g.inner+3)
+    check(environment.ground(px,deck+.3,pz)<deck-3,'iron leap: the pit is a hole in the deck, down to the terrain')
+    local kart={x=px,z=pz,y=0,vx=0,vz=0,vy=0,speed=0,grounded=true}
+    local rx,rz=at(g.inner+.2)
+    kart.x,kart.z=rx,rz
+    harness.clamp_walls(track,kart,nil,1)
+    local lat=g.side*((kart.x-m.x)*c-(kart.z-m.z)*sn)
+    check(lat>=g.inner+.5,'iron leap: a kart in the pit is held off the rail of the bridge')
+    local a0=track.points[g.from_node]                 -- 0.3 m into the pit along, where the end wall acts
+    local far={x=a0.x+math.sin(a0.yaw)*.3+math.cos(a0.yaw)*g.side*60,z=a0.z+math.cos(a0.yaw)*.3-math.sin(a0.yaw)*g.side*60,y=0,vx=0,vz=0,vy=0,speed=0,grounded=true}
+    local fx,fz=far.x,far.z
+    harness.clamp_walls(track,far,nil,1)
+    check(far.x==fx and far.z==fz,'iron leap: the pit walls do not act 60 m beside the track')
+end
 print('IRON CHORUS PASS: '..checks..' press, shortcut, guitar deck, overpass, jump and recovery assertions')
 return checks

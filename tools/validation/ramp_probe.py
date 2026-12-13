@@ -12,6 +12,7 @@ into stick and triggers. The pilot's line is the racing line pulled onto the ram
   a10 a20                22 m/s, the pilot reaches the ramp lane diagonally: heading error about 0.10 / 0.20 rad on the ramp (the air steering is only 0.38: it cannot be corrected in flight)
   road22 road25          the reference: the road centre at 22 / 25 m/s, no ramp (time difference = what the jump gains or costs)
   late                   22 m/s, the pilot comes from the road centre in a single diagonal over the last 20 m (the lane is reached on the ramp itself)
+  fall12 fall14          (Sprint 6 I01-T07) straight at 12 / 14 m/s, too slow for a deck gap behind the ramp: after the recovery the pilot drives the road centre at 22 m/s
 
   RIFF_TRACK=<track id> python3 tools/validation/ramp_probe.py <dmengine> route <route id> [pad pad_noisy road pad25 pad18 pad14 pad10 lat15 lat30 road18 ...]
 Controller trials of a shortcut (S5-21): the kart starts 36 m before the mouth at 22 m/s, the pilot follows the route polyline and then the road to the route's next gate; the result is the seconds
@@ -39,7 +40,8 @@ TRACK_JSON = {'iron_chorus': 'game/worlds/metal/track.json', 'razorline_riot': '
 # name -> (approach speed, lateral error on the ramp in metres over the last 20 m, "from the centre" flag)
 SCENARIOS = {'s12': (12, 0, False), 's16': (16, 0, False), 's17': (17, 0, False), 's23': (23, 0, False), 's13': (13, 0, False), 's14': (14, 0, False), 's19': (19, 0, False), 's15': (15, 0, False), 's18': (18, 0, False), 's20': (20, 0, False), 's21': (21, 0, False), 's22': (22, 0, False), 's25': (25, 0, False),
              'a10': (22, 2.2, False), 'a20': (22, 4.4, False), 'late': (22, 0, True),
-             'road22': (22, 0, 'road'), 'road25': (25, 0, 'road')}      # road*: the racing line on the road centre, no ramp (the time reference of the jump)
+             'road22': (22, 0, 'road'), 'road25': (25, 0, 'road'),       # road*: the racing line on the road centre, no ramp (the time reference of the jump)
+             'fall12': (12, 0, False), 'fall14': (14, 0, False)}         # Sprint 6 I01-T07: too slow for a deck gap (Iron Leap pit); after the recovery the pilot drives the road centre at 22 m/s
 SIZE = tuple(int(v) for v in os.environ.get('RAMP_SIZE', '640x360').split('x'))                 # engine window (RAMP_SIZE=1280x720 under xvfb-run -s '-screen 0 1280x720x24')
 SHOT_TIMES = [float(v) for v in os.environ.get('RAMP_SHOTS', '').split(',') if v]                  # fixture seconds at which a picture is taken
 (OUTPUT / 's5-21-shots').mkdir(exist_ok=True)
@@ -145,7 +147,8 @@ def run(engine, ramp_id, name, timeout, port):
     ramp = next(r for r in track['ramps'] if r['id'] == ramp_id)
     line, start_node, end_node = build(track, ramp, speed, error, late)
     spec = f'start_node={start_node},end_node={end_node},speed={speed},pad=1,timeout={timeout - 20}'
-    r = drive(engine, spec, line, speed, 0.0, timeout, port, OUTPUT / f'ramp-{ramp_id}-{name}.log', f'{ramp_id}/{name}')
+    after = (build(track, ramp, 22.0, 0, 'road')[0], 22.0) if name.startswith('fall') else None
+    r = drive(engine, spec, line, speed, 0.0, timeout, port, OUTPUT / f'ramp-{ramp_id}-{name}.log', f'{ramp_id}/{name}', after)
     r['scenario'], r['speed'], r['error_m'], r['late'] = name, speed, error, late
     r['frame'] = frame(track, ramp, r)
     return r

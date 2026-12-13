@@ -3026,9 +3026,9 @@
       "id": "speaker_normal",
       "variant": "normal",
       "node": 329,
-      "offset": -5.0,
+      "offset": -5.75,
       "length": 10,
-      "width": 9.5,
+      "width": 8.5,
       "height": 2.6,
       "impulse": 8.0
     },
@@ -3036,11 +3036,14 @@
       "id": "speaker_risk",
       "variant": "risk",
       "node": 329,
-      "offset": 6.5,
+      "offset": 7.0,
       "length": 12,
-      "width": 5.0,
+      "width": 6.0,
       "height": 4.0,
-      "impulse": 10.8
+      "impulse": 10.8,
+      "ai_hint": {
+        "min_speed": 19.0
+      }
     }
   ],
   "landing_zones": [
@@ -3048,7 +3051,7 @@
       "id": "speaker_risk_landing",
       "ramp": "speaker_risk",
       "node": 329,
-      "offset": 6.5,
+      "offset": 7.0,
       "width": 8.0,
       "start": 38.0,
       "finish": 58.0,
@@ -3060,7 +3063,7 @@
       "id": "speaker_normal_landing",
       "ramp": "speaker_normal",
       "node": 329,
-      "offset": -5.0,
+      "offset": -5.75,
       "width": 10.0,
       "start": 26.0,
       "finish": 50.0,
@@ -3870,6 +3873,20 @@
       "width": 4.4,
       "push": 7,
       "rail": "steel"
+    }
+  ],
+  "deck_gaps": [
+    {
+      "id": "iron_leap_pit",
+      "ramp": "speaker_risk",
+      "side": 1,
+      "inner": 4.0,
+      "from_node": 330,
+      "to_node": 334,
+      "funnel": {
+        "start": 326,
+        "full": 328
+      }
     }
   ],
   "pitlane": {
@@ -9150,9 +9167,9 @@
       "id": "plateau_pier_3",
       "asset": "assets/processed/metal/bridge-pier.glb",
       "position": {
-        "x": 128.602,
+        "x": 133.558,
         "y": 0.0,
-        "z": -27.454
+        "z": -24.073
       },
       "yaw": -2.1694,
       "scale": [
@@ -9165,13 +9182,13 @@
       "id": "plateau_pier_4",
       "asset": "assets/processed/metal/bridge-pier.glb",
       "position": {
-        "x": 108.775,
+        "x": 103.819,
         "y": 0.0,
-        "z": -40.979
+        "z": -44.36
       },
       "yaw": -2.1694,
       "scale": [
-        1.256,
+        1.289,
         0.328,
         1.0
       ]
@@ -9190,6 +9207,16 @@
         0.278,
         1.0
       ]
+    },
+    {
+      "id": "iron_leap_board_1",
+      "asset": "assets/processed/metal/iron-leap-board.glb",
+      "position": {
+        "x": 129.754,
+        "y": 4.0,
+        "z": -11.991
+      },
+      "yaw": 0.9721
     },
     {
       "id": "landing_stand_1",
@@ -13239,6 +13266,7 @@
     "assets/processed/metal/iron-barrier-b.glb",
     "assets/processed/metal/iron-flame-grate.glb",
     "assets/processed/metal/iron-garage.glb",
+    "assets/processed/metal/iron-leap-board.glb",
     "assets/processed/metal/iron-lift-pump.glb",
     "assets/processed/metal/iron-pa-stack.glb",
     "assets/processed/metal/iron-pa-truss.glb",

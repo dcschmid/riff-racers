@@ -150,6 +150,7 @@ local function census(profile, track_id, seed, wseed, scenario, wear)
     local ord_passed, ord_last, ord_progress, active, active_gates = {}, {}, {}, {}, {}
     local ord_position, was_active, ord_prev_passed, JUMP, trans = {}, {}, {}, {}, {}
     local FL = {prev = {}, ticks = 0, max = 0, bad = 0, notes = {}, by = {}, ramp = {}, jumps = 0, landed = 0, recov = {}, cause = {kart_contact = 0, wall = 0, route_wall = 0, other = 0}, wall_tick = {}}
+    local GAP = {}                                     -- Sprint 6 I01-T07: pit falls per deck gap
     local PL = {}                                           -- place changes of a driver per route state: [route or 'road'] = {seconds, gain, loss}
     local function note(text) if #ORD.notes < 8 then ORD.notes[#ORD.notes + 1] = text end end
     local held, saved = {}, {}                              -- wear fixture: held[i] = true while the kart is in a risk window, saved[i] = its real condition
@@ -299,6 +300,20 @@ local function census(profile, track_id, seed, wseed, scenario, wear)
                     if dev > 0.02 then r.bad = r.bad + 1 end
                 end
                 FL.prev[i] = {x = k.x, y = k.y, z = k.z, grounded = k.grounded, recov = (s.recoveries_seen and s.recoveries_seen[i] or 0)}
+                -- Sprint 6 I01-T07: a kart that ends up in the pit of a deck gap (track_geometry.deck_gap: in the band beyond `inner`, a metre below the deck), once per driver and lap
+                for _, g in ipairs(s.track.deck_gaps or {}) do
+                    local a = s.track.points[g.from_node]
+                    local lat = g.side * ((k.x - a.x) * math.cos(a.yaw) - (k.z - a.z) * math.sin(a.yaw))
+                    local along = (k.x - a.x) * math.sin(a.yaw) + (k.z - a.z) * math.cos(a.yaw)
+                    local length = s.track.points[g.to_node].distance - a.distance
+                    local e = s.track.points[g.to_node]
+                    local outer = (e.width or s.track.width) / 2 + (e.shoulder or s.track.shoulder) + 1
+                    if along > 0 and along < length and lat > g.inner and lat < outer and k.y < (a.y or 0) - 1 and k.grounded then
+                        GAP[g.id] = GAP[g.id] or {falls = 0, seen = {}}
+                        local key = i .. ":" .. s.race.drivers[i].laps
+                        if not GAP[g.id].seen[key] then GAP[g.id].seen[key] = true; GAP[g.id].falls = GAP[g.id].falls + 1 end
+                    end
+                end
             end
             -- ---- S5-26: worn tyres at the risk points (test precondition, restored when the kart leaves the window) ----
             if wear then
@@ -416,6 +431,7 @@ local function census(profile, track_id, seed, wseed, scenario, wear)
         for key in pairs(FL.by) do fkeys[#fkeys + 1] = key end
         table.sort(fkeys)
         for _, key in ipairs(fkeys) do out(string.format("CENSUS %s FLIGHT_RAMP %s airborne_tick_pairs=%d max_deviation_m=%.4f over_2cm=%d", tag, key, FL.by[key].ticks, FL.by[key].max, FL.by[key].bad)) end
+        for _, g in ipairs(s.track.deck_gaps or {}) do out(string.format("CENSUS %s GAP %s falls=%d", tag, g.id, GAP[g.id] and GAP[g.id].falls or 0)) end
         for _, text in ipairs(FL.notes) do out(string.format("CENSUS %s FLIGHT_NOTE %s", tag, text)) end
         local keys = {}
         for key in pairs(JUMP) do keys[#keys + 1] = key end

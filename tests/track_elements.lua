@@ -74,12 +74,16 @@ for id, want in pairs(REGISTER) do
         check(pair.normal and pair.risk, id .. " node " .. node .. ": a jump site is a safe ramp and a risk ramp")
         check(pair.normal.offset * pair.risk.offset < 0, id .. " node " .. node .. ": the two ramps stand on opposite sides of the road")
         check(pair.normal.width > pair.risk.width and pair.normal.impulse < pair.risk.impulse, id .. " node " .. node .. ": the risk ramp is narrower and stronger")
-        -- Iron Chorus Speaker Jump (S5-21, engine-measured): the free lane between the two ramps is 4.25 m wide, so a kart on the road centre touches the flank of the
-        -- normal ramp (edge at -0.25 m) and the lane at +2 m is free; the risk ramp is 5 m wide. A change of offset or width moves these results.
+        -- Iron Chorus Speaker Jump / IRON LEAP (Sprint 6 I01-T07, engine-measured): the free lane between the two ramps runs from -1.5 to +4.0 m, so the road centre
+        -- keeps 1.5 m to the flank of the normal ramp (before: 0.25 m, the S5-21 / G01 finding), and continues as the safe bridge beside the pit; the risk ramp fills
+        -- the lane from +4.0 m to the road edge and launches over the pit (deck_gaps). A change of offset or width moves these results.
         if id == "iron_chorus" then
             local gap_from, gap_to = pair.normal.offset + pair.normal.width / 2, pair.risk.offset - pair.risk.width / 2
-            check(math.abs(gap_from - -0.25) < 1e-6 and math.abs(gap_to - 4.0) < 1e-6, id .. ": the free lane between the ramps runs from -0.25 to +4.0 m (found " .. gap_from .. " to " .. gap_to .. ")")
-            check(pair.risk.width == 5.0 and pair.normal.width == 9.5, id .. ": the ramps are 9.5 m (normal) and 5.0 m (risk) wide")
+            check(math.abs(gap_from - -1.5) < 1e-6 and math.abs(gap_to - 4.0) < 1e-6, id .. ": the free lane between the ramps runs from -1.5 to +4.0 m (found " .. gap_from .. " to " .. gap_to .. ")")
+            check(pair.risk.width == 6.0 and pair.normal.width == 8.5, id .. ": the ramps are 8.5 m (normal) and 6.0 m (risk) wide")
+            local pit = t.deck_gaps and t.deck_gaps[1]
+            check(pit and pit.ramp == pair.risk.id and math.abs(pit.inner - gap_to) < 1e-6 and pit.from_node == node + 1, id .. ": the Iron Leap pit begins at the lip of the risk ramp and at the edge of the free lane")
+            check(pair.risk.ai_hint and pair.risk.ai_hint.min_speed and pair.risk.ai_hint.min_speed >= 15, id .. ": the AI takes the risk ramp only above the speed that clears the pit")
         end
         -- Razorline Kicker (S5-22, engine-measured): ramps 6.2 m (normal, edge at -1.9 m) and 4.4 m (risk, edge at +2.7 m); the free lane (-1.9 to +2.7 m, centre +0.4) is the road reference.
         if id == "razorline_riot" then

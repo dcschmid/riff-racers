@@ -26,7 +26,7 @@ SIZE.update({
     'forge-gear': (13.0, 2.0), 'finish-gantry': (41.0, 6.0), 'forge-silo': (22.0, 11.2), 'backstage-cases': (6.6, 4.0), 'backstage-rack-wall': (6.8, 3.8), 'backstage-truss-lights': (7.8, 3.4), 'backstage-wagon': (3.6, 2.2), 'foundry-lane-board': (8.4, .7), 'forge-pipe-bridge': (32.0, 4.0), 'forge-conveyor': (5.2, 30.0), 'forge-ladle': (21.6, 8.0), 'shortcut-board': (8.4, .6),
     'main-stage-titan': (124.0, 34.0), 'amp-gantry': (38.0, 4.0), 'grandstand-tall-a': (16.6, 14.5), 'grandstand-tall-b': (16.6, 14.5),
     'guitar-monolith': (26.0, 26.0),
-    'bridge-pier': (24.0, 5.2), 'grandstand-lite-a': (16.6, 14.5), 'grandstand-lite-b': (16.6, 14.5), 'container-stack-a': (16.6, 3.6), 'container-stack-b': (16.6, 3.6), 'forge-wall-a': (16.0, 9.0), 'forge-wall-b': (16.0, 9.0), 'stage-crate': (3.4, 2.3), 'metal-banner-c': (3.4, 1.6), 'metal-banner-d': (3.4, 1.6), 'light-mast': (6.6, 1.2),
+    'bridge-pier': (24.0, 5.2), 'iron-leap-board': (5.0, .7), 'grandstand-lite-a': (16.6, 14.5), 'grandstand-lite-b': (16.6, 14.5), 'container-stack-a': (16.6, 3.6), 'container-stack-b': (16.6, 3.6), 'forge-wall-a': (16.0, 9.0), 'forge-wall-b': (16.0, 9.0), 'stage-crate': (3.4, 2.3), 'metal-banner-c': (3.4, 1.6), 'metal-banner-d': (3.4, 1.6), 'light-mast': (6.6, 1.2),
 })
 PA_WING = (84.0, 241.0)     # hung PA array at each end of the stage front (x mirrored, z); the stack wall runs outward from it
 PA_SCALE = 1.6              # the modules are 3-8 m: scaled up to read against the 85 m stage from the grid
@@ -662,11 +662,19 @@ def dress(P, ctx):
     P.at_node('jump_arch', 'jump-arch', ramp - 9, 0, face='back', spans=True)
     for side in (-1, 1):                                       # fire towers flank the flight path between the monoliths, on the terrain beside the plateau
         fire_tower(P, 'jump_fire', ramp + 5, side*(P.edge(ramp + 5) + 4.4), 1.5, ground=True)
+    gap = track['deck_gaps'][0]                               # Sprint 6 I01-T07: IRON LEAP, the pit behind the risk ramp (iron_chorus.IRON_LEAP_PIT)
     for node in along(ctx, m['jump_start'] - 4, m['jump_end'] - 2, 22):          # supports under the raised plateau, its climb and its descent
+        if gap['from_node'] - 1 <= node <= gap['to_node'] + 1:                    # a 24 m pier would stand in the pit: under the solid deck before or behind it
+            node = gap['from_node'] - 1 if node - gap['from_node'] < gap['to_node'] - node else gap['to_node'] + 1
         top = P.node_y(node) - 0.7
         if top > 1.4:
             deck = nodes[node - 1].get('width', track['width']) + 2*track['shoulder']
             P.at_node('plateau_pier', 'bridge-pier', node, 0, face='forward', ground=True, spans=True, scale=[round(deck/24.2, 3), round(top/10.05, 3), 1.0])
+    # The IRON LEAP name board: on the dead deck behind the funnel (track_geometry.deck_gap_parts), its posts on the funnel wall and on the barrier, the
+    # board 3.2 m over the deck, facing the karts that come up to the risk ramp (its panel reaches 0.45 m over the ramp's outer edge, 2.4 m above a kart there).
+    board = (gap['funnel']['full'], 3.0)
+    edge = nodes[board[0] - 1].get('width', track['width'])/2
+    P.at_node('iron_leap_board', 'iron-leap-board', board[0], gap['side']*(edge + .25 + 1.875), along=board[1], face='back', spans=True)
     wall_seq(P, ctx, 'landing_stand', lite, ramp + 12, m['landing_end'] + 10, 6.5, ground=True)
     for node in along(ctx, lo + 2, ramp - 12, 16):
         for side in (-1, 1):

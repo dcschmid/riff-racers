@@ -18,7 +18,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'tools/asset_import'))
 import ghost_colliders                      # noqa: E402
 import track_paths                          # noqa: E402
-from track_geometry import (geometry, deck_geometry, collision_slabs, route_walls, route_geometry, pit_walls, pit_road, landmark_geometry, ramp_supports, segments, main_distance, pit_clearance)   # noqa: E402
+from track_geometry import (geometry, deck_geometry, collision_slabs, route_walls, route_geometry, pit_walls, deck_gap_walls, pit_road, landmark_geometry, ramp_supports, segments, main_distance, pit_clearance, in_deck_gap)   # noqa: E402
 
 KART = .85
 KART_TOP = 1.75                          # the sphere of a kart reaches this high: a part of a prop that starts above it can only overhang
@@ -121,7 +121,7 @@ def road_holes(track, cell=.6):
                     d = math.hypot(px - p['x'] - dx * u, pz - p['z'] - dz * u) - t['width'] / 2
                     if d < best:
                         best, shoulder, height = d, t['shoulder'], t['y'] + t['dy'] * u
-                if best < shoulder - 1.0 and height >= 1.0:             # the road at the sample itself, not at the segment whose neighbourhood is probed: the first metre of a climb is caught by the terrain
+                if best < shoulder - 1.0 and height >= 1.0 and not in_deck_gap(track, px, pz):     # the road at the sample itself, not at the segment whose neighbourhood is probed: the first metre of a climb is caught by the terrain; a declared deck gap is a pit, not a hole
                     total += 1
                     if not covered(px, pz):
                         found.setdefault(s['node'], (s['node'], round(px, 1), round(pz, 1)))
@@ -130,7 +130,7 @@ def road_holes(track, cell=.6):
 
 def colliders(track):
     """Every wall-group box of the generated scene as (x, z, half width, half depth, yaw)."""
-    pieces = geometry(track)[1] + route_walls(track) + pit_walls(track) + ramp_supports(track) + [p[1:] for p in landmark_geometry(track)]
+    pieces = geometry(track)[1] + route_walls(track) + pit_walls(track) + deck_gap_walls(track) + ramp_supports(track) + [p[1:] for p in landmark_geometry(track)]
     return [corners(p) for p in pieces]
 
 

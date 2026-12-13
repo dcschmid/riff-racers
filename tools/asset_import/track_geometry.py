@@ -35,8 +35,41 @@ def segments(track):
         dx, dz = q['x'] - p['x'], q['z'] - p['z']
         out.append(dict(node=i + 1, p=p, q=q, length=math.hypot(dx, dz), yaw=math.atan2(dx, dz),
                         width=p.get('width', track['width']), shoulder=shoulder_at(track, p),
-                        y=p.get('y', 0), dy=q.get('y', 0) - p.get('y', 0)))
+                        y=p.get('y', 0), dy=q.get('y', 0) - p.get('y', 0), gap=deck_gap(track, i + 1)))
     return out
+
+
+def deck_gap(track, node):
+    """The `deck_gaps` entry segment `node` (1-based segment start) lies in, or None.
+
+    A deck gap (Sprint 6 I01-T07, Iron Chorus' Iron Leap) cuts the raised road deck on one `side` (+1 / -1, the lateral sign of ramp offsets) between `from_node` and
+    `to_node`: the deck keeps the band from the far edge to `inner` metres beyond the centre line (the safe bridge), the rest is a pit down to the ground. Only a ramp
+    leads across it; `funnel` (`start`, `full`: nodes) moves the barrier of that side in from the shoulder to the road edge before the gap, so nobody drives past the
+    ramp into the pit (deck_gap_walls)."""
+    for g in track.get('deck_gaps', []):
+        if g['from_node'] <= node < g['to_node']:
+            return g
+    return None
+
+
+def in_deck_gap(track, x, z):
+    """True when (x, z) lies over the pit of a deck gap: on a gap segment, beyond `inner` on the gap's side (the declared hole of the raised road)."""
+    points, count = track['points'], len(track['points'])
+    for g in track.get('deck_gaps', []):
+        for n in range(g['from_node'], g['to_node']):
+            p, q = points[n - 1], points[n % count]
+            dx, dz = q['x'] - p['x'], q['z'] - p['z']
+            length = math.hypot(dx, dz)
+            along = ((x - p['x']) * dx + (z - p['z']) * dz) / length
+            lateral = ((x - p['x']) * dz - (z - p['z']) * dx) / length
+            if 0 <= along <= length and g['side'] * lateral > g['inner']:
+                return True
+    return False
+
+
+def gap_band(g, half):
+    """(centre offset, width) of the band a deck gap leaves of a slab reaching `half` metres either side of the centre line."""
+    return g['side'] * (g['inner'] - half) / 2, half + g['inner']
 
 
 def grade(s):
@@ -98,14 +131,18 @@ def road_slabs(track, segs=None):
     """[(piece, raised)] road slabs of the lap: one per merged run (raised: the run lies above the ground, so a deck slab lies under it)."""
     segs = segs or segments(track)
     out = []
-    groups = merge(segs, lambda s: s['width'])
+    groups = merge(segs, lambda s: (s['width'], s['gap'] and s['gap']['id']))
     for gi, g in enumerate(groups):
         x, z, length, yaw = chord(g)
         if track.get('corner_miter'):
             x, z, length = widen(x, z, length, yaw, g[0]['width'] / 2, groups[gi - 1][-1]['yaw'], g[0]['yaw'], g[-1]['yaw'], groups[(gi + 1) % len(groups)][0]['yaw'])
         if elevated(g):
             ym, dy = rise(g)
-            out.append(((x, ym - .16, z, g[0]['width'], .32, math.hypot(length, dy) + .45, yaw, pitch_of(length, dy)), True))
+            width = g[0]['width']
+            if g[0]['gap']:                     # the safe bridge beside a deck gap: only the band up to `inner` on the gap's side
+                shift, width = gap_band(g[0]['gap'], g[0]['width'] / 2)
+                x, z = x + math.cos(yaw) * shift, z - math.sin(yaw) * shift
+            out.append(((x, ym - .16, z, width, .32, math.hypot(length, dy) + .45, yaw, pitch_of(length, dy)), True))
             continue
         out.append(((x, -.16, z, g[0]['width'], .32, length + .45, yaw, 0), False))
     return out
@@ -177,7 +214,7 @@ def deck_geometry(track):
     out = []
     if not has_elevation(track):
         return out
-    groups = merge(segments(track), lambda s: (s['width'], s['shoulder']))
+    groups = merge(segments(track), lambda s: (s['width'], s['shoulder'], s['gap'] and s['gap']['id']))
     for gi, g in enumerate(groups):
         if not elevated(g):
             continue
@@ -185,8 +222,66 @@ def deck_geometry(track):
         if track.get('corner_miter'):
             x, z, length = widen(x, z, length, yaw, g[0]['width'] / 2 + g[0]['shoulder'] + .5, groups[gi - 1][-1]['yaw'], g[0]['yaw'], g[-1]['yaw'], groups[(gi + 1) % len(groups)][0]['yaw'])
         ym, dy = rise(g)
-        out.append((x, ym - .34, z, g[0]['width'] + 2 * g[0]['shoulder'] + 1.0, .6,
+        width = g[0]['width'] + 2 * g[0]['shoulder'] + 1.0
+        if g[0]['gap']:                         # a deck gap (deck_gap): the deck ends at `inner` on the gap's side
+            shift, width = gap_band(g[0]['gap'], width / 2)
+            x, z = x + math.cos(yaw) * shift, z - math.sin(yaw) * shift
+        out.append((x, ym - .34, z, width, .6,
                     math.hypot(length, dy) + .45, yaw, pitch_of(length, dy)))
+    return out
+
+
+def deck_gap_walls(track):
+    """Every wall of every deck gap (deck_gap_parts), one list: rails, walls under the barrier, end walls, funnel."""
+    parts = deck_gap_parts(track)
+    return parts['rail'] + parts['under'] + parts['ends'] + parts['funnel']
+
+
+def deck_gap_parts(track):
+    """The walls of every deck gap (deck_gap), a list of their own so the barrier pieces of geometry() and the modules placed along them stay as they are:
+    the rail of the safe bridge at `inner` (from the ground to 1.4 m above the deck, standing in the pit), a wall from the ground up to the deck under the barrier
+    of the gap's side (the barrier itself stays on its deck line), an end wall under each end of the deck across the pit, and the funnel: from `funnel.start` to
+    `funnel.full` the barrier of that side comes in from the shoulder to the road edge, and stays there up to the gap (the risk ramp fills the lane beside it).
+    Returns {rail, under, ends, funnel}: lists of pieces (x, y, z, width, height, length, yaw, pitch)."""
+    out = dict(rail=[], under=[], ends=[], funnel=[])
+    points, count = track['points'], len(track['points'])
+    for g in track.get('deck_gaps', []):
+        side, inner = g['side'], g['inner']
+        def frame(node):
+            p, q = points[node - 1], points[node % count]
+            return p, math.atan2(q['x'] - p['x'], q['z'] - p['z'])
+        def piece(a, b, oa, ob, bottom, top_a, top_b, thick=.5):
+            # a wall from node a at lateral oa to node b at lateral ob (each measured on its own node's frame), from `bottom` up to the tops
+            (pa, ya), (pb, yb) = frame(a), frame(b)
+            ax, az = pa['x'] + math.cos(ya) * oa, pa['z'] - math.sin(ya) * oa
+            bx, bz = pb['x'] + math.cos(yb) * ob, pb['z'] - math.sin(yb) * ob
+            yaw, length = math.atan2(bx - ax, bz - az), math.hypot(bx - ax, bz - az)
+            top = max(top_a, top_b)
+            return ((ax + bx) / 2, (bottom + top) / 2, (az + bz) / 2, thick, top - bottom, length + .3, yaw, 0)
+        for n in range(g['from_node'], g['to_node']):
+            p, q = points[n - 1], points[n % count]
+            yp, yq = p.get('y', 0), q.get('y', 0)
+            half_p = p.get('width', track['width']) / 2 + shoulder_at(track, p)
+            half_q = q.get('width', track['width']) / 2 + shoulder_at(track, q)
+            out['rail'].append(piece(n, n + 1, side * (inner + .25), side * (inner + .25), 0, yp + 1.4, yq + 1.4))          # the rail of the safe bridge
+            out['under'].append(piece(n, n + 1, side * half_p, side * half_q, 0, yp - .05, yq - .05))                       # under the barrier
+        for node, into in ((g['from_node'], 1), (g['to_node'], -1)):
+            p, yaw = frame(node)
+            edge = p.get('width', track['width']) / 2 + shoulder_at(track, p) + .5
+            mid = side * (inner + edge) / 2
+            x = p['x'] + math.cos(yaw) * mid + math.sin(yaw) * .25 * into
+            z = p['z'] - math.sin(yaw) * mid + math.cos(yaw) * .25 * into
+            top = p.get('y', 0) - .05
+            out['ends'].append((x, top / 2, z, edge - inner, top, .5, yaw, 0))
+        funnel = g.get('funnel')
+        if funnel:
+            def inset(node):
+                p = points[node - 1]
+                f = 1.0 if node <= funnel['start'] else 0.0 if node >= funnel['full'] else (funnel['full'] - node) / (funnel['full'] - funnel['start'])
+                return side * (p.get('width', track['width']) / 2 + .25 + shoulder_at(track, p) * f)
+            for n in range(funnel['start'], g['from_node']):
+                p, q = points[n - 1], points[n % count]
+                out['funnel'].append(piece(n, n + 1, inset(n), inset(n + 1), p.get('y', 0) - .1, p.get('y', 0) + 1.4, q.get('y', 0) + 1.4))
     return out
 
 
