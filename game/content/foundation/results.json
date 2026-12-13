@@ -69,6 +69,13 @@
       "target": "amp_cut"
     },
     {
+      "id": "backstage_step_completion",
+      "name": "Backstage Step",
+      "points": 200,
+      "condition": "route",
+      "target": "backstage_step"
+    },
+    {
       "id": "catwalk_cut_completion",
       "name": "Catwalk Cut",
       "points": 200,

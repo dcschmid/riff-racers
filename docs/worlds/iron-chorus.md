@@ -111,7 +111,7 @@ FINAL SPRINT. Section names appear briefly in the HUD when the player enters the
 | 1 | FESTIVAL ARENA | 1-53 | 292 m | 0 m | 164 m start straight between tall packed stands, banners, light masts and flame towers, straight at the Main Stage, then a wide left sweep (R42, 165 degrees) in front of its LED wall; fan pit, boost pad |
 | 2 | AMP CANYON | 54-124 | 363 m | 0 m | West bank: the amp hairpin (R32, 174 degrees) out of the sweep, a 70 m run north, a big rhythmic S (R31, drift) between walls of giant amplifiers, **Amp Cut** corridor through the S, alternating pulse lanes; the canyon exit runs north **under** the guitar deck |
 | 3 | GUITAR BRIDGE | 125-223 | 524 m | 13 m | NW corner: 32 m run-up, then the **loading spiral** (R27, 280 degrees, +9 m) winds around the guitar body and crosses **over** the canyon exit; flat body (40 m), 100 m neck that rises 2.5 m (strings and frets on the road), flat headstock with fire pads, then a descent on piers (two bends and the north-east corner) |
-| 4 | STEELWORKS | 224-259 | 194 m | 0 m | The long diagonal south-west across the infield: two press rows, the slag belt, the forge twist, a gauntlet of three presses; industrial walls, furnaces, crane, lava |
+| 4 | STEELWORKS | 224-259 | 194 m | 0 m | The long diagonal south-west across the infield: two press rows, the slag belt, the forge twist, a gauntlet of three presses; industrial walls, furnaces, crane, lava; **Backstage Step**: a service route right of the forge twist with a small jump over a cable trench (Sprint 6 I01-T08) |
 | 5 | BACKSTAGE | 260-304 | 225 m | 0 m | A left turn at the centre of the map (R26), then a loop around the crew compound (containers, flight cases, banners); **Backstage Bridge**: walled ramps up to an open steel deck through the backstage hall, over a closed pit (Sprint 6 I01-T06) |
 | 6 | SPEAKER JUMP | 305-345 | 232 m | 4 m | The outer sweep (R30), the long diagonal back south-west, a climb to a plateau, jump arch, two ramps between speaker monoliths with fire jets, long landing deck between stands; the pit lane leaves the road here |
 | 7 | MAIN STAGE FINALE | 346-362 | 83 m | 0 m | The U-turn at the bottom of the map (R35) and the closing sweep (R50) back onto the start straight, stands on both sides |
@@ -222,9 +222,36 @@ In the analytical census (7 races of 12 AI drivers, `track_elements_probe.lua ce
 15 m/s it needs. The analytical lap model (`tests/lap_harness.lua`) knows the pit: the deck beyond `inner` is a hole, the rail, the end
 walls and the funnel act only inside the pit section.
 
+### Backstage Step (jump J2)
+The track's second jump (Sprint 6 I01-T08) is independent of the Speaker Jump: a short optional service route on the right of the
+forge twist (`backstage_step`, a `kind='bridge'` route with its own kicker `step_kicker`, data in `iron_chorus.BACKSTAGE_STEP`). The
+twist bulges 9.6 m to the left; the route forks at node 233 (`twist_start`, leaving the road at 10 degrees) and merges at node 250
+(`press_b`, at 7 degrees, before the second press row). Along the chord it has: a flat mouth, a 6 m kicker straight from the ground
+(1.4 m, lip 27.5 m after the fork), a 7.5 m gap over the **cable trench**, a 3 m landing platform at the lip's height, a 22 % descent
+and a long flat S back onto the road (no kink over 10 degrees). The trench is a closed pit (`deck_pit`, offset 1.0 m, walls 1.4 m):
+ground walls beside the airborne legs and an end wall across the trench under the platform's face (`track_geometry.route_walls`:
+the karts' ground model does not stop a kart under a deck more than 1 m above it, so the face is a wall). The main barrier opens
+on the right along nodes 235-245; the route's walls are the run-off edge of the twist's first bend there. A BACKSTAGE STEP name
+board (`backstage-step-board`) spans the route 1 m up the kicker (posts on the route walls, 3 m over the deck), and two SHORTCUT
+boards stand before the fork.
+
+Gate 13 used to stand at node 236, inside the twist; it moved to node 231, 12.6 m before the fork, so every other gate and the 18
+checkpoints stay (the route's entry gate is gate 14; from gate 13 to the mouth the AI has the 10 m it needs to commit). Respawn
+`respawn_231` follows the gate; `respawn_239` is a new interval point beside the route.
+
+**The risk.** Engine-measured with the virtual gamepad (`ramp_probe.py route backstage_step`, Sprint 6 I01-T08): from 15 m/s the
+kart lands cleanly on the platform (0 wall contacts; air 0.53 s at 15 m/s, 0.38 s at 22 m/s, 0.35 s at 25 m/s); at 14 m/s and below
+it drops into the trench, stops at the end wall and the off-track watchdog recovers it (route failed, about 3-10 s lost). The road
+beside it stays free (`road`, `road18`: 0 wall contacts). Clean, the route saves about 0.4 s at 22 m/s (7.60 s against 7.97 s on the
+road to the next gate); in the 12-driver AI census the gain was 0.3-0.56 s per pass with no AI failure. The AI takes it from
+18 m/s (`ai_min_speed`, trait `jump_confidence`) and sometimes backs out at the mouth (the existing launch-fault roll for jump routes).
+The slag conveyor beside the route (`forge_set_2`) stands 5 m further out than the other forge conveyors so its posts clear the
+trench; its belt head still reaches over the route's outer edge, 6 m above the deck line.
+Completing it pays the results bonus "Backstage Step" (200) and 10 Groove per lap (`groove.routes.step`).
+
 ### Shortcuts
 The Foundry Lane is a ground-level walled corridor, the Backstage Bridge a bridge with walled ramps and an open deck (Sprint 6
-I01-T06). Both lie between mandatory gates and never span a checkpoint (the validator rejects that). Signboards stand before the
+I01-T06), the Backstage Step a jump route (I01-T08, see above). All lie between mandatory gates and never span a checkpoint (the validator rejects that). Signboards stand before the
 forks, the routes are narrower and harder than the main line, and a hard wall hit costs speed (`wall_penalty`), so a sloppy run
 is slower than the main road.
 
@@ -232,6 +259,7 @@ is slower than the main road.
 | --- | --- | ---: | ---: | ---: | --- | ---: |
 | `amp_cut` FOUNDRY LANE (the old Amp Cut; S between walls, Sprint 6 I01-T05) | 88 -> 120 | 6.4 m | 151 m | 119 m | 5 m/s, 0.5 s | 8 Groove per lap |
 | `backstage_cut` BACKSTAGE BRIDGE (the old Backstage Cut; open deck over a pit, Sprint 6 I01-T06) | 268 -> 300 | 5.6 m | 157 m | 100 m | 6 m/s, 0.6 s | 16 Groove per lap |
+| `backstage_step` BACKSTAGE STEP (jump J2 over a cable trench, Sprint 6 I01-T08; see above) | 233 -> 250 | 5.6 m | 82 m | 80 m | 6 m/s, 0.6 s | 10 Groove per lap |
 
 **BACKSTAGE BRIDGE: the Backstage Cut became an open service bridge (Sprint 6 I01-T06)**: before, the route was a walled
 ground corridor with four stage crates as a slalom. The package asked for a second shortcut with its own risk, an elevated

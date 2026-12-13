@@ -484,6 +484,12 @@ def route_walls(track):
             for sign in (-1, 1):
                 mid = sign * (inner + outer) / 2
                 pieces.append((p['x'] + math.cos(yaw) * mid, pit['height'] / 2, p['z'] - math.sin(yaw) * mid, .5, pit['height'], outer - inner, yaw + math.pi / 2, 0))
+            if opened[i - 1] and legs[i - 1][0].get('air') and max(p.get('y', 0), legs[i][1].get('y', 0)) > .05:
+                # Sprint 6 I01-T08 (BACKSTAGE STEP): a pit under an airborne leg (no deck) ends at a solid landing block; the karts' ground model does not stop a
+                # kart below the block's top, so the block's face across the whole deck width is a wall: a kart that falls short stays in the closed pit. The wall
+                # stands in the pit against the face and ends .3 m under the deck plane, so a kart that just reaches the edge lands instead of hitting it.
+                top = min(pit['height'], p.get('y', 0) - .3)
+                pieces.append((p['x'] - math.sin(yaw) * .25, top / 2, p['z'] - math.cos(yaw) * .25, .5, top, 2 * outer, yaw + math.pi / 2, 0))
     return pieces
 
 

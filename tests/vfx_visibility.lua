@@ -25,8 +25,8 @@ for _,id in ipairs(TRACKS) do
     end
     check(o.things>=60,id..": the census found its decorative things ("..o.things..")")
 end
--- the shortcut routes with a ramp of their own (the `ramps` entries that name a `route`): one on each track but Iron Chorus
-local ROUTE_RAMP={razorline_riot=1,cathedral_of_ash=1,machine_reign=1,frostfire_run=1,iron_chorus=0}
+-- the shortcut routes with a ramp of their own (the `ramps` entries that name a `route`): one on each track (Iron Chorus since Sprint 6 I01-T08: the Backstage Step's step_kicker)
+local ROUTE_RAMP={razorline_riot=1,cathedral_of_ash=1,machine_reign=1,frostfire_run=1,iron_chorus=1}
 for _,id in ipairs(TRACKS) do
     local n=0
     for _,f in ipairs(by[id].features) do if f.kind=="route_ramp" then n=n+1 end end

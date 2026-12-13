@@ -1390,6 +1390,14 @@
       "source": "Blender master assets/blender/metal/iron-leap-board.blend, made in the live Blender MCP session (Sprint 6 I01-T07) from the project's own foundry-lane-board master; no third-party geometry",
       "output": "assets/processed/metal/iron-leap-board.glb",
       "modifications": "Name board of the Iron Leap (the risk ramp speaker_risk of the Speaker Jump): the foundry-lane-board frame and posts narrowed to 5.0 m (posts 3.75 m apart), its letters rearranged to IRON / LEAP in the same slanted stroke style (gold; I is the F stem, P the R without its leg), no chevrons, dark board face, orange frame; one Surface material with COLOR_0 vertex colours, no textures, 436 triangles, joined into one mesh for export. foundry-lane-board itself is unchanged; assets/source unchanged."
+    },
+    {
+      "id": "iron-chorus-backstage-step-board-i01-t08",
+      "creator": "Project contributors",
+      "license": "LicenseRef-Project-Original",
+      "source": "Blender master assets/blender/metal/backstage-step-board.blend, made in the live Blender MCP session (Sprint 6 I01-T08) from the project's own foundry-lane-board master; no third-party geometry",
+      "output": "assets/processed/metal/backstage-step-board.glb",
+      "modifications": "Name board of the Backstage Step (route backstage_step, jump B of Iron Chorus), spanning the route over its kicker: the foundry-lane-board frame, posts and two orange chevrons kept (8.4 m), its letters replaced by BACKSTAGE (0.8 scale) / STEP in the same slanted stroke style (gold; new strokes for B, A, C, K, S, T, G, E, P), dark board face, orange frame; one Surface material with COLOR_0 vertex colours, no textures, 764 triangles, joined into one mesh for export. foundry-lane-board itself is unchanged; assets/source unchanged."
     }
   ]
 }

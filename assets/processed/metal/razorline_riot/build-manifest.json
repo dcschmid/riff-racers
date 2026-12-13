@@ -109,7 +109,7 @@
     "circuit_chunks": "7035600792a18bbb0ae6c3a0dfb61073429fbf002ce6b4d28af9819dd7843de9",
     "circuit_wear": "1a06c996f1f9a618e0a3e033347e4abc35f05d006d5ef0f9325e6e3712faf1c5",
     "circuit_masonry": "95ffd57bacead35114e52634fabc64cea04950080b104bbeba490531d3220a74",
-    "track_geometry": "1d7e739057446e5109b69e2a24ce98ccb88c3d59a70a85fb760d7fb465be385c"
+    "track_geometry": "eb6c64dcc3f42592bea8363a97046bc9c5f4bdb5aae706f06468fb0b4983fa3e"
   },
   "chunk_triangles": {
     "c01_arena": 267314,

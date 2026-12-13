@@ -150,7 +150,7 @@ check(within(progress_at(deck.x,deck.z,(lowp.y or 0)+.28),cross.lower),'ranking 
 
 -- Speaker Jump: two ramps on one flat approach, the risk ramp pays only with a perfect landing.
 local normal,risk
-for _,r in ipairs(track.ramps) do if r.variant=='normal' then normal=r else risk=r end end
+for _,r in ipairs(track.ramps) do if r.route then elseif r.variant=='normal' then normal=r else risk=r end end      -- road ramps only (the Backstage Step kicker is a route ramp)
 check(normal and risk and risk.height>normal.height and risk.width<normal.width,'a wide safe ramp and a narrow high risk ramp')
 check(#track.landing_zones==2,'one landing strip per ramp')
 for _,z in ipairs(track.landing_zones) do
@@ -230,6 +230,40 @@ do
     local fx,fz=far.x,far.z
     harness.clamp_walls(track,far,nil,1)
     check(far.x==fx and far.z==fz,'iron leap: the pit walls do not act 60 m beside the track')
+end
+-- Sprint 6 I01-T08: the BACKSTAGE STEP (jump J2), a bridge route beside the forge twist with its own kicker over a closed cable trench. Gate 13 moved from the
+-- twist to two nodes before the fork (18 gates stay); a kart that falls short stays in the trench (the end wall under the platform's face), a kart on the
+-- platform is not touched by it.
+do
+    local harness=require 'tests.lap_harness'
+    local step=route('backstage_step')
+    check(step and step.kind=='bridge' and step.deck_pit~=nil and step.label=='BACKSTAGE STEP','backstage step: a bridge route over a closed pit')
+    local kicker
+    for _,r in ipairs(track.ramps) do if r.route=='backstage_step' then kicker=r end end
+    check(kicker and kicker.id=='step_kicker' and step.points[kicker.point+1].air,'backstage step: its kicker launches into the airborne legs')
+    local airs={}
+    for i,p in ipairs(step.points) do if p.air then airs[#airs+1]=i; check(p.open,'backstage step: an airborne leg lies over the open trench') end end
+    check(#airs==2,'backstage step: two airborne legs, the kicker and the gap')
+    check(step.ai_min_speed>=18 and step.ai_trait=='jump_confidence','backstage step: the AI takes it only fast and confident')
+    local gates={}
+    for _,g in ipairs(track.checkpoints) do gates[g.node]=true end
+    check(#track.checkpoints==18 and gates[step.node-2] and not gates[236],'backstage step: gate 13 stands two nodes before the fork, 18 gates stay')
+    local run=0
+    for n=step.node-2,step.node-1 do run=run+track.points[n].length end
+    check(run>=10,'backstage step: the AI has 10 m from gate 13 to the mouth ('..string.format('%.1f',run)..' m)')
+    local a,b=step.points[airs[2]],step.points[airs[2]+1]
+    local len=math.sqrt((b.x-a.x)^2+(b.z-a.z)^2)
+    local fx,fz=(b.x-a.x)/len,(b.z-a.z)/len
+    local mx,mz=a.x+fx*len*.5,a.z+fz*len*.5
+    check(environment.ground(mx,b.y+.3,mz)<.5,'backstage step: the trench under the gap is the ground, no deck')
+    check(environment.ground(b.x+fx*1.5,b.y+.3,b.z+fz*1.5)>b.y-.1,'backstage step: the landing platform is a deck at the lip height')
+    local low={x=a.x+fx*(len-.3),z=a.z+fz*(len-.3),y=.3,vx=fx*10,vz=fz*10,vy=0,speed=10,grounded=true}
+    harness.clamp_corridor(s,low,1)
+    check(((low.x-a.x)*fx+(low.z-a.z)*fz)<len-.3-1e-3,'backstage step: a kart in the trench is held by the wall under the platform face')
+    local high={x=a.x+fx*(len-.3),z=a.z+fz*(len-.3),y=b.y+.28,vx=fx*10,vz=fz*10,vy=-1,speed=10,grounded=false}
+    local hx,hz=high.x,high.z
+    harness.clamp_corridor(s,high,1)
+    check(high.x==hx and high.z==hz,'backstage step: a kart flying onto the platform is not stopped by the trench wall')
 end
 print('IRON CHORUS PASS: '..checks..' press, shortcut, guitar deck, overpass, jump and recovery assertions')
 return checks

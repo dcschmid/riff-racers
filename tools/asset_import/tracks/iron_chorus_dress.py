@@ -26,7 +26,7 @@ SIZE.update({
     'forge-gear': (13.0, 2.0), 'finish-gantry': (41.0, 6.0), 'forge-silo': (22.0, 11.2), 'backstage-cases': (6.6, 4.0), 'backstage-rack-wall': (6.8, 3.8), 'backstage-truss-lights': (7.8, 3.4), 'backstage-wagon': (3.6, 2.2), 'foundry-lane-board': (8.4, .7), 'forge-pipe-bridge': (32.0, 4.0), 'forge-conveyor': (5.2, 30.0), 'forge-ladle': (21.6, 8.0), 'shortcut-board': (8.4, .6),
     'main-stage-titan': (124.0, 34.0), 'amp-gantry': (38.0, 4.0), 'grandstand-tall-a': (16.6, 14.5), 'grandstand-tall-b': (16.6, 14.5),
     'guitar-monolith': (26.0, 26.0),
-    'bridge-pier': (24.0, 5.2), 'iron-leap-board': (5.0, .7), 'grandstand-lite-a': (16.6, 14.5), 'grandstand-lite-b': (16.6, 14.5), 'container-stack-a': (16.6, 3.6), 'container-stack-b': (16.6, 3.6), 'forge-wall-a': (16.0, 9.0), 'forge-wall-b': (16.0, 9.0), 'stage-crate': (3.4, 2.3), 'metal-banner-c': (3.4, 1.6), 'metal-banner-d': (3.4, 1.6), 'light-mast': (6.6, 1.2),
+    'bridge-pier': (24.0, 5.2), 'iron-leap-board': (5.0, .7), 'backstage-step-board': (8.4, .7), 'grandstand-lite-a': (16.6, 14.5), 'grandstand-lite-b': (16.6, 14.5), 'container-stack-a': (16.6, 3.6), 'container-stack-b': (16.6, 3.6), 'forge-wall-a': (16.0, 9.0), 'forge-wall-b': (16.0, 9.0), 'stage-crate': (3.4, 2.3), 'metal-banner-c': (3.4, 1.6), 'metal-banner-d': (3.4, 1.6), 'light-mast': (6.6, 1.2),
 })
 PA_WING = (84.0, 241.0)     # hung PA array at each end of the stage front (x mirrored, z); the stack wall runs outward from it
 PA_SCALE = 1.6              # the modules are 3-8 m: scaled up to read against the 85 m stage from the grid
@@ -236,6 +236,17 @@ def foundry_lane(P, cut):
         mid = h0 + turn/2
         lat = side*(cut['width']/2 + 2.5 + 1.4 + .15)           # the layout keeps props 2.5 m beyond the corridor half width plus their own half depth
         P.put('foundry_rack', 'amp-rack-tower', q['x'] + math.cos(mid)*lat, q['z'] - math.sin(mid)*lat, face_yaw(mid, side, 'road'), y=q.get('y', 0))
+
+
+def backstage_step_board(P, step):
+    """Sprint 6 I01-T08: the BACKSTAGE STEP name board spans the route 1 m up the kicker (its posts on the route walls, 3 m over the deck, both walls
+    stand there), facing the karts that take the fork: the chevrons on it point up, the jump follows."""
+    a, b = step['points'][3], step['points'][4]                 # the kicker leg (iron_chorus.BACKSTAGE_STEP_M: s 21.5 -> 24.5)
+    t = 1/3
+    heading = math.atan2(b['x'] - a['x'], b['z'] - a['z'])
+    reach = (step['width']/2 + .35)/3.36                          # the posts stand 3.36 m off the board centre: onto the wall centre lines
+    P.put('step_board', 'backstage-step-board', a['x'] + (b['x'] - a['x'])*t, a['z'] + (b['z'] - a['z'])*t, heading + math.pi,
+          y=a.get('y', 0) + (b.get('y', 0) - a.get('y', 0))*t, spans=True, scale=[round(reach, 3), 1, 1])
 
 
 def chord_frame(route, u):
@@ -509,7 +520,7 @@ def dress(P, ctx):
         for sx in (-1, 1):
             gx, gz, _ = at(nodes, node, 0, sx*17.0)
             P.occupied.append((gx, gz, 6.5))
-    for entry_node in (m['cut_a_entry'], m['cut_entry']):             # SHORTCUT boards on the outside of the fork, facing oncoming karts: placed before the filler walls, so a wall never takes their spot
+    for entry_node in (m['cut_a_entry'], m['cut_entry'], m['twist_start']):     # SHORTCUT boards on the outside of the fork, facing oncoming karts: placed before the filler walls, so a wall never takes their spot (the last: the Backstage Step, I01-T08)
         for back in (3, 7):
             node = ctx.node_before(entry_node, back*4.8)
             P.at_node('shortcut_board', 'shortcut-board', node, (P.edge(node) + 3.4), face='back')
@@ -573,11 +584,14 @@ def dress(P, ctx):
             gx, gz, _ = at(nodes, node, 0, sx*14.0)
             P.occupied.append((gx, gz, 5.0))
     set_nodes = along(ctx, lo + 3, hi - 3, 33)
+    step = next((s for s in track['shortcuts'] if s['id'] == 'backstage_step'), None)
     for k, node in enumerate(set_nodes):
         side = 1 if k % 2 == 0 else -1
         if any(abs(node - bn) <= 1 for bn in bridge_nodes):
             continue
         asset, lat = [('forge-silo', 22.0), ('forge-ladle', 24.0), ('forge-conveyor', 18.0), ('forge-silo', 22.0)][k % 4]
+        if asset == 'forge-conveyor' and step and step['node'] <= node <= step['exit_node']:
+            lat += 5.0  # Sprint 6 I01-T08: its two head posts stood in the Backstage Step trench; 5 m out they clear the pit, the belt still spans the service road 6 m up
         if asset == 'forge-ladle' and moving(P, 'forge_set', asset, node, side*(P.edge(node) + lat), dict(type='oscillate', axis='z', local_axis=True, amplitude=3.5, speed=.035, phase=.55)):
             continue                                              # the ladle gantry rolls along its rails
         P.at_node('forge_set', asset, node, side*(P.edge(node) + lat), face='road')
@@ -611,6 +625,7 @@ def dress(P, ctx):
     for node in bends(ctx, m['twist_start'], m['twist_end'], 11, minimum=.1):        # real bends only: the S-twist inflection has no outside
         side = P.outside(node)
         P.at_node('twist_chevron', chevron(side), node, side*(P.edge(node) + 2.2), face='road')
+    backstage_step_board(P, next(r for r in track['shortcuts'] if r['id'] == 'backstage_step'))
     P.chimneys = chimneys
     # --- BACKSTAGE: the hall over the BACKSTAGE BRIDGE (Sprint 6 I01-T06), the crew yard in it, case stacks and towers around the detour
     cut_b = next(r for r in track['shortcuts'] if r['id'] == 'backstage_cut')

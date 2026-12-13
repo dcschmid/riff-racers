@@ -13,10 +13,11 @@ local query = require "game.core.track.query"
 local count = 0
 local function check(ok, message) count = count + 1; assert(ok, message) end
 
--- the register as it is in the repository (11 shortcuts, 16 ramps). `missing` names what the plan of two shortcuts and two jumps per track does not find.
+-- the register as it is in the repository (12 shortcuts, 17 ramps). `missing` names what the plan of two shortcuts and two jumps per track does not find.
+-- Sprint 6 I01-T08: Iron Chorus jump B is the BACKSTAGE STEP, a bridge route with its own kicker (step_kicker) beside the forge twist of the Steelworks.
 local REGISTER = {
-    iron_chorus      = {shortcuts = {"amp_cut", "backstage_cut"}, ramps = {"speaker_normal", "speaker_risk"}, route_kickers = {}, jump_sites = 1,
-                        missing = "Jump B (a second jump site)"},
+    iron_chorus      = {shortcuts = {"amp_cut", "backstage_cut", "backstage_step"}, ramps = {"speaker_normal", "speaker_risk", "step_kicker"}, route_kickers = {"step_kicker"}, jump_sites = 1,
+                        missing = nil},
     razorline_riot   = {shortcuts = {"catwalk_cut"}, ramps = {"kicker_normal", "kicker_risk", "cut_kicker"}, route_kickers = {"cut_kicker"}, jump_sites = 1,
                         missing = "Shortcut B (a second route)"},
     cathedral_of_ash = {shortcuts = {"cloister_cut", "broken_gallery"}, ramps = {"gap_normal", "gap_risk", "bell_normal", "bell_risk", "gallery_kicker"}, route_kickers = {"gallery_kicker"}, jump_sites = 2,
@@ -190,7 +191,7 @@ for id, want in pairs(REGISTER) do
         check(recoveries >= 1, id .. "/" .. r.id .. ": a recovery point lies on the stretch (" .. recoveries .. ")")
     end
 end
-check(total_routes == 11 and total_ramps == 16, "the register holds 11 shortcuts and 16 ramps (found " .. total_routes .. " and " .. total_ramps .. ")")
-check(REGISTER.iron_chorus.missing and REGISTER.razorline_riot.missing and not REGISTER.cathedral_of_ash.missing, "the missing slots of the register are named")
+check(total_routes == 12 and total_ramps == 17, "the register holds 12 shortcuts and 17 ramps (found " .. total_routes .. " and " .. total_ramps .. ")")
+check(not REGISTER.iron_chorus.missing and REGISTER.razorline_riot.missing and not REGISTER.cathedral_of_ash.missing, "the missing slots of the register are named")
 
 print(string.format("TRACK ELEMENTS PASS: %d assertions (%d shortcuts, %d ramps on 5 tracks)", count, total_routes, total_ramps))

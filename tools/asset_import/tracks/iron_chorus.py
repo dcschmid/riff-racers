@@ -57,6 +57,57 @@ BACKSTAGE_BRIDGE_M = [(0, 0, 0, 21), (16, 0, 0, 21), (26, 0, 0, 20.5), (31, 0, .
 IRON_LEAP_PIT = dict(nodes=(1, 5), inner=4.0, funnel=(-3, -1))
 IRON_LEAP_AI_MIN_SPEED = 19.0
 
+# BACKSTAGE STEP (Sprint 6 I01-T08, J2): a small service jump of its own, a bridge route beside the forge twist (the rhythm chicane of the Steelworks, the last
+# section before the Backstage). The twist bulges 9.6 m to the left; the route forks at `twist_start` (the road starts its left bend, the route leaves it at
+# 10 degrees to the right), jumps where it is furthest from the road and merges at `press_b`, in front of the second press row. (s m along the chord, v m right+,
+# y m, AI speed[, flags]): flat mouth, a 6 m kicker straight from the ground (1.4 m, lip at s 27.5), a 7.5 m gap over the low CABLE TRENCH (a closed pit,
+# `deck_pit`: walls on the ground beside the airborne legs), a 3 m landing platform at the lip's height, down (22 %) and back onto the road in a long flat S
+# (no kink over 10 degrees, the last leg meets the road at 7 degrees). Falling short lands in the trench: the route fails, the platform's face is a wall across the
+# trench (track_geometry.route_walls) and the off-track watchdog recovers the kart. The platform stands 1.4 m over the trench floor: the ground model lifts a
+# kart onto any deck less than 1 m above it (engine-measured: at 0.8 m a kart in the trench was put back onto the platform).
+# The twist is shallow: along the raised part the route edge stays at least 2.3 m from the road edge, so the main barrier opens there and the route's own walls
+# (and the trench walls) are the run-off edge of the twist's first bend.
+BACKSTAGE_STEP = dict(entry='twist_start', exit='press_b', width=5.6, entry_width=8.0, gate=7.0, mouth=8.0, ramp=(21.5, 27.5), ramp_height=1.4, ramp_width=5.0,
+                      impulse=5.0, gap=(27.5, 35.0), ai_min_speed=18.0, pit=dict(offset=1.0, height=1.4))
+# v of the straight body: the mouth leaves the road at 10 degrees (6 to the chord, the road turns 4.4 the other way there), the body runs at 12 degrees
+_V = lambda s: round(8 * math.tan(math.radians(6.0)) + (s - 8) * math.tan(math.radians(12.0)), 3)
+BACKSTAGE_STEP_M = [(0, 0, 0, 21), (8, _V(8), 0, 21), (16, _V(16), 0, 20.5), (21.5, _V(21.5), 0, 20),
+                    (24.5, _V(24.5), 0, 20, dict(air=True, open=True)),   # kicker centre: the ramp box is the surface, the trench starts under its high half
+                    (27.5, _V(27.5), 1.4, 20, dict(air=True, open=True)), # lip: airborne up to the landing platform
+                    (35, _V(35), 1.4, 20), (38, _V(38), 1.4, 20.5),
+                    # down and the S back to the road: headings 9, -1, -11, -21, -25, -16, -7 degrees to the chord, no kink over 10 degrees. The descent keeps
+                    # nearly the line of the flight (3 degrees at the platform's end): a kart that lands fast has the descent to steer, the S starts on the ground
+                    # (census, AI on worn tyres: a 9 degree kink at the platform's end put four landings into the outer wall)
+                    (44.5, 8.247, 0, 21), (50.07, 8.15, 0, 21), (55.65, 7.066, 0, 20.5), (61.22, 4.926, 0, 20.5), (66.8, 2.327, 0, 21), (72.37, .729, 0, 21),
+                    (None, 0, 0, 21)]
+
+
+def step_window(ctx):
+    """(fork, merge) nodes of the Backstage Step."""
+    return ctx.marks[BACKSTAGE_STEP['entry']], ctx.marks[BACKSTAGE_STEP['exit']]
+
+
+def backstage_step(ctx):
+    """The BACKSTAGE STEP route (bridge with a route ramp) and its kicker."""
+    entry, exit_ = step_window(ctx)
+    a, b = ctx.nodes[entry - 1], ctx.nodes[exit_ - 1]
+    length = math.hypot(b['x'] - a['x'], b['z'] - a['z'])
+    c = BACKSTAGE_STEP
+    rows = chord_rows([(length if s is None else s,) + tuple(row) for s, *row in BACKSTAGE_STEP_M], length)
+    # ctx.route adds the main-road height blended from fork to merge: the flat rows lie on the ground or on the asphalt, 2.5 cm above it (no shared plane
+    # with the road, no step a kart of the main line could feel)
+    rise = b.get('y', 0) - a.get('y', 0)
+    rows = [row if row[2] or k in (0, len(rows) - 1) else (row[0], row[1], round(.025 - rise * row[0], 3)) + tuple(row[3:]) for k, row in enumerate(rows)]
+    route = ctx.route('backstage_step', 'BACKSTAGE STEP', c['entry'], c['exit'], rows, c['width'],
+                      kind='bridge', timeout=8, exit_strength=6, exit_duration=.6, reward='step', label='BACKSTAGE STEP', ai_trait='jump_confidence',
+                      entry_width=c['entry_width'], entry_u=c['gate'] / c['mouth'], ai_min_speed=c['ai_min_speed'], deck_pit=dict(c['pit']))
+    route['openings'] = ctx.corridor_walls(route, 1.4)
+    route['confirm_gate'] = confirm_gate(ctx, route)
+    index = next(i for i, p in enumerate(route['points']) if p.get('air'))
+    kicker = dict(id='step_kicker', variant='risk', route=route['id'], point=index, offset=0, length=c['ramp'][1] - c['ramp'][0], width=c['ramp_width'],
+                  height=c['ramp_height'], impulse=c['impulse'])
+    return route, kicker
+
 
 def chord_rows(rows_m, length):
     """Profile rows in metres along a chord -> ctx.route rows (u = s / length); the last row is pinned to u = 1."""
@@ -238,7 +289,10 @@ def gate_nodes(ctx):
     windows = [(m['cut_a_entry'], m['cut_a_exit'] + 2), (m['cut_entry'], m['cut_exit'] + 2)]
     windows += [(h['node'] - 7, h['node'] + 3) for h in press_rows(ctx)]
     windows += [(c[k][0] + 8, c[k][1] - 8) for c in ctx.crossings for k in ('upper', 'lower')]    # no gate inside an overpass footprint
-    return auto_gates(ctx, 90.0, avoid=windows)
+    # Sprint 6 I01-T08: no gate inside the Backstage Step either. Its window lies between two press rows, where no gate may stand: the gate that stood in the
+    # twist (node 236) moves to two nodes before the fork (12.6 m, the mouth keeps the AI's 10 m), every other gate stays where it was.
+    fork, merge = step_window(ctx)
+    return sorted({fork - 2 if fork < g < merge + 2 else g for g in auto_gates(ctx, 90.0, avoid=windows)})
 
 
 def features(ctx):
@@ -293,6 +347,8 @@ def features(ctx):
                     6.4, kind='corridor', timeout=8, exit_strength=5, exit_duration=.5, reward='amp', label='FOUNDRY LANE',
                     ai_trait='drift_skill', entry_width=9.0, entry_u=.8, ai_line_mistakes=3.0,
                     wall_penalty=dict(min_severity=4.0, speed_factor=.55, cooldown=1.0))
+    step, kicker = backstage_step(ctx)                  # Sprint 6 I01-T08: BACKSTAGE STEP (J2), the service jump over the cable trench
+    ramps.append(kicker)
     lane_row = m['cut_a_exit'] + 3
     lanes = [dict(id=f'amp_lane_{k}', node=ctx.node_after(lane_row, meters), offset=off, width=3.4, length=6.0, period=4, phase=ph,
                   duty=.5, strength=10, duration=.9)
@@ -301,7 +357,7 @@ def features(ctx):
     belts = [dict(id='slag_belt', node=belt_node, offset=-4.2, length=26, width=4.4, push=7, rail='steel')]
     pit = pit_data.build(ctx, iron_chorus_pit)                       # the service lane beside the start straight (data only) and the spans of the gates it crosses
     return dict(
-        timed_hazards=hazards, boost_pads=pads, ramps=ramps, landing_zones=landing, shortcuts=[amp, backstage], conveyors=belts, pulse_lanes=lanes, deck_gaps=gaps,
+        timed_hazards=hazards, boost_pads=pads, ramps=ramps, landing_zones=landing, shortcuts=[amp, backstage, step], conveyors=belts, pulse_lanes=lanes, deck_gaps=gaps,
         pitlane=pit['pitlane'], gate_spans=pit['gate_spans'],
         music_triggers=[dict(id='stage_marker', node=m['jump_end'] + 20, event='stage_approach')],
         respawn_avoid=[(h['node'] - 6, h['node'] + 2) for h in hazards],

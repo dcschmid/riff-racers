@@ -586,6 +586,7 @@ counts are measurements, not limits. The daylight sky master is `sky-iron-day.bl
 | amp-wall-b | 16.5 × 20.2 × 8.0 | 4,308 | Amp Canyon wall |
 | amp-wall-c | 8.5 × 28.2 × 6.8 | 3,880 | Amp Canyon wall |
 | backstage-hall | 16.5 × 14.1 × 46.0 | 3,160 | Backstage Cut hall |
+| backstage-step-board | 8.4 × 6.8 × 0.7 | 764 | Backstage Step name board over the route's kicker (Sprint 6 I01-T08) |
 | blimp | 21.8 × 21.8 × 44.0 | 2,352 | sky life (orbit) |
 | bridge-pier | 24.3 × 10.1 × 5.2 | 204 | piers under the guitar descent |
 | chevron-board-l | 9.0 × 4.9 × 0.6 | 452 | corner boards |

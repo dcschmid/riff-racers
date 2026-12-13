@@ -45,6 +45,17 @@ class ContentValidation(unittest.TestCase):
                 track=copy.deepcopy(self.track); track['shortcuts'][0][key]=value
                 self.assertTrue(any(message in e for e in validator.validate(track,self.registry)))
 
+    def test_only_a_route_with_its_own_kicker_may_trade_distance_for_air(self):
+        # Sprint 6 I01-T08: Backstage Step is 2 % shorter than the road and legal only because the step_kicker sits on it
+        message='no distance advantage'
+        def errors(track): return [e for e in validator.validate(track,self.registry) if e.startswith('backstage_step') and message in e]
+        self.assertEqual(errors(self.track),[])
+        no_kicker=copy.deepcopy(self.track); no_kicker['ramps']=[r for r in no_kicker['ramps'] if r.get('route')!='backstage_step']
+        self.assertTrue(errors(no_kicker),'without its kicker the route must be 5 % shorter')
+        longer=copy.deepcopy(self.track); route=next(r for r in longer['shortcuts'] if r['id']=='backstage_step')
+        mid=route['points'][len(route['points'])//2]; route['points'].insert(len(route['points'])//2,dict(mid,x=mid['x']+6.0))
+        self.assertTrue(errors(longer),'a kicker route longer than the road is still rejected')
+
     def test_route_endpoints_sit_on_the_road_or_in_the_lane_the_route_declares(self):
         """Frostfire Run's routes start in a lane of the widened road (`start_lane`): the validator accepts that, and nothing else off the road's centre line."""
         track=copy.deepcopy(self.track); route=track['shortcuts'][0]
