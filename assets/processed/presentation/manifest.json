@@ -125,7 +125,7 @@
     "workflow": "Live Blender MCP 2.1.9, original geometry modelled directly (no generator, no library asset); one opaque Surface material with COLOR_0 (alpha = surface code)",
     "license": "CC0-1.0 (project-authored)",
     "master": "assets/blender/championship-stage-v2.blend",
-    "master_sha256": "e2bc6d1126e8a6e287fac0107cfd79b0d744cbf6cd2a0a256caee3ee859f14b5",
+    "master_sha256": "e4c56577ccc0f399a609e85c098dbe8606f0bdbec56eb07d08bcd9c4bb819a9c",
     "replaces": "previous stage (1,714 triangles) and trophy (1,224 triangles); the old master assets/blender/championship-presentation.blend is unchanged",
     "contract": "metres, glTF Y-up / +Z front; stage footprint 18 x 12 m, podium steps and standing heights unchanged (winner .95+.05, second .62+.05, third .40+.05, x 0/-2.1/+2.1); trophy origin at the stem, grip offset unchanged",
     "triangles": {

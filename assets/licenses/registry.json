@@ -1251,7 +1251,7 @@
       "license": "LicenseRef-Project-Original",
       "license_file": "assets/licenses/CHAMPIONSHIP-SHOW.txt",
       "source": "assets/blender/championship-presentation.blend",
-      "sha256": "aed51ea8e76e1bfaf16f899dc99475123716f9f9bc9e6b7fc1d3042a9a89f61c",
+      "sha256": "17f96748ef34cbe726ddd2602f7b1bbd6e2e63bfcd5eff390231ecf8195b25cd",
       "modifications": "Original props; baked per-skeleton trophy_raise and trophy_hold. Character meshes and existing clips unchanged. Output and input hashes in assets/processed/presentation/manifest.json."
     },
     {
@@ -1262,8 +1262,8 @@
       "license": "LicenseRef-Project-Original",
       "license_file": "assets/licenses/PIT-SERVICE.txt",
       "source": "assets/blender/pit-crew-chief.blend",
-      "sha256": "b1dd2fec5f73e7c51862da43972031b011a464c3c5137c02b36190d7c0c81b00",
-      "modifications": "Adapted registered pit-crew-a identity; 2026-11-09 rebuilt with rounded forms (helmet with visor, comm pods, simple face, shoulder pads, stripes, gloves, knee/elbow pads, boots) as rigid sections weighted to the same 15 bones and rest pose; original impact wrench kept; the 121-frame service clips unchanged. Runtime vertex colors and Surface contract retained. Earlier editable scene assets/blender/pit-service.blend (sha256 7f4d09339d6773da9c289db6bdf1f29c733c59c85027f4bc1f923ebf1204f974) is kept unchanged. Output assets/processed/pit/pit-technician.glb sha256 54bdcf8909e62ce7f163b480338cad076074d701f0c6b1bda7f789af786da08c. Immutable assets/source unchanged."
+      "sha256": "8215b5d05c504c293b0f1c042a279826655843bd1289de73121a7de40e0f7969",
+      "modifications": "Adapted registered pit-crew-a identity; 2026-11-09 rebuilt with rounded forms (helmet with visor, comm pods, simple face, shoulder pads, stripes, gloves, knee/elbow pads, boots) as rigid sections weighted to the same 15 bones and rest pose; original impact wrench kept; the 121-frame service clips unchanged. Runtime vertex colors and Surface contract retained. Earlier editable scene assets/blender/pit-service.blend (sha256 7f4d09339d6773da9c289db6bdf1f29c733c59c85027f4bc1f923ebf1204f974) is kept unchanged. Output assets/processed/pit/pit-technician.glb sha256 54bdcf8909e62ce7f163b480338cad076074d701f0c6b1bda7f789af786da08c. Immutable assets/source unchanged. 2026-12-13: re-saved in Blender 5.3 only to clear a home path from UI and render path buffers (sha256 4ce0eccc62426c733fa3929ffb0a42726254011bd6a93754773057a14faca7d1); scene content unchanged."
     },
     {
       "id": "riff-pit-chief",
@@ -1273,7 +1273,7 @@
       "license": "LicenseRef-Project-Original",
       "license_file": "assets/licenses/PIT-SERVICE.txt",
       "source": "assets/blender/pit-crew-chief.blend",
-      "sha256": "b1dd2fec5f73e7c51862da43972031b011a464c3c5137c02b36190d7c0c81b00",
+      "sha256": "8215b5d05c504c293b0f1c042a279826655843bd1289de73121a7de40e0f7969",
       "modifications": "Built with the same rounded-form figure as the technician (white suit, hi-vis bib, white helmet), impact wrench removed, original signal board added (weighted to handR), arm chain parented for posing, three baked clips (chief_ready, chief_check, chief_release). Runtime vertex colors and Surface contract retained. Output assets/processed/pit/pit-chief.glb sha256 3848947a1fd8a656127e80be32f5e18a1c816d2be632df26a2cbdd53fb7cde72. Immutable assets/source unchanged."
     },
     {
