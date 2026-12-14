@@ -288,6 +288,8 @@ def gate_nodes(ctx):
     m = ctx.marks
     windows = [(m['cut_a_entry'], m['cut_a_exit'] + 2), (m['cut_entry'], m['cut_exit'] + 2)]
     windows += [(h['node'] - 7, h['node'] + 3) for h in press_rows(ctx)]
+    forge = traps.sites(ctx)['forge']                    # Sprint 6 I01-T12: no gate (and so no recovery point) in or right before the Forge Grate on the finale apex
+    windows.append((forge - 7, forge + 3))
     windows += [(c[k][0] + 8, c[k][1] - 8) for c in ctx.crossings for k in ('upper', 'lower')]    # no gate inside an overpass footprint
     # Sprint 6 I01-T08: no gate inside the Backstage Step either. Its window lies between two press rows, where no gate may stand: the gate that stood in the
     # twist (node 236) moves to two nodes before the fork (12.6 m, the mouth keeps the AI's 10 m), every other gate stays where it was.

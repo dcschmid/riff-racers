@@ -1439,6 +1439,18 @@
     "factory": "env_iron_hot_grate_glow",
     "track": "iron_chorus"
   },
+  "iron-forge-grate": {
+    "category": "environment",
+    "model": "assets/processed/metal/iron-forge-grate.glb",
+    "factory": "env_iron_forge_grate",
+    "track": "iron_chorus"
+  },
+  "iron-forge-grate-warn": {
+    "category": "environment",
+    "model": "assets/processed/metal/iron-forge-grate-warn.glb",
+    "factory": "env_iron_forge_grate_warn",
+    "track": "iron_chorus"
+  },
   "iron-scaffold-sweeper": {
     "category": "environment",
     "model": "assets/processed/metal/iron-scaffold-sweeper.glb",

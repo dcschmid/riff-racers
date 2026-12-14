@@ -66,6 +66,23 @@ Full report: [../iron-chorus-gameplay-pass.md](../iron-chorus-gameplay-pass.md).
   (`circuit_masonry.hazard_marks`, on the grade for a sweep) and a closed barrier (`metal_props.piston_mouths`). The A07 ring `iron-sweeper-base` is not used (half of it would hang
   beside the deck). Cues of the press set (creak while it warns, clank as it stands out). Recovery: `respawn_158` and `respawn_174` fell inside the hazard windows
   (`respawn_avoid`); `respawn_157` (extra point `scaffold_entry`, the spiral exit) and `respawn_178` (`scaffold_exit`, behind the second truss) replace them.
+- **Forge Grates (Sprint 6 I01-T12, H4): the closing hazard.** `forge_grate` (node 353, side +1) on the apex of the Main Stage finale U's first arc, between the pit lane mouth and the
+  `finale_boost` pad (owner 2026-12-14: the inside of the finale, a steering lock; then the apex, with the gate moved). Kind `grate` with `cue` "forge": the Hot Grates' cycle,
+  footprint and grip window (`zones.grates`), other numbers and another look. Ten beats: still (cooldown, 0.9 s), beacon on the inside barrier lit, an outline grows round each
+  plate, pulsing dull red, and the lattice trembles (warning, 1.2 s), then the outlines turn full amber and the plates shake hard (live, about 1.5 s) and settle. Footprint 16.25 m from the inside barrier face and 16.25 m along the road:
+  it covers the inside, the middle and the AI's apex line (-2.6 m, `REPORTS/I01_T12_evidence/probe/finale_lines.txt`; a kart's centre is on it from 3.93 m left of the centre line);
+  the outside 5.5 m of asphalt are never shaken. The marked pit lane covers the middle of the road from node 345 to 349 and has left it by node 351, so the plates lie behind it,
+  and they end 7 m before the boost pad. While live a grounded kart on it keeps 40 % of its steering (`steer` .4, `yaw_scale`) and 85 % of its top speed (`speed`); grip, traction,
+  drift charge and the cornering limit stay, so it is a lock and a drag, not the Hot Grates' slide. Never a hit, never a push, no reset (`tests/iron_chorus.lua`,
+  `tests/hazard_contract.lua`; validator `expanded.py`: a forge grate keeps grip, traction and charge 1 and steer .3-.7).
+  Gate: the last gate stood at node 352, and `tests/iron_chorus.lua` forbids a recovery point in or right before a footprint; `gate_nodes` now keeps gates out of nodes 346-356 like
+  the press rows, so it stands at node 356 (respawns `respawn_352`/`respawn_361` became `respawn_356`/`respawn_364`, `pit_respawn_02` now belongs to gate 17, nav pin renewed).
+  The landing zones of the Speaker Jump end 66-74 m before the first plate. Hardware: six `iron-forge-grate` plates of the A07 kit (2 across x 3 along, scale 1.35417, GLB unchanged)
+  with the new life `judder` (position only, upward only, 2 cm while warning, 5 cm live), six `iron-forge-grate-warn` outlines (`shadow` + `lamp` + `glow`, unlit: a still picture shows no shake, so warning and live differ in colour like the Hot Grates) and an `iron-beacon` (13 model
+  components). Sound: the press set (creak while it starts to tremble, thud as it shakes; `ambience.lua` set_name and its twins in `world_mix.py` / `content.py`); the
+  player's tyres do not hiss on it (`feedback.lua` plays `grate_sizzle` only for a grate without `cue`).
+  Measured cost (2026-12-14): 0.07 s on the AI line, 0.14-0.15 s through the middle or the inside per live pass (line probe, 24 m/s, no wall contact); engine lap probe
+  86.19 / 78.47 / 69.00 s for novice / normal / expert (I01-T11: 86.08 / 78.07 / 68.71 s), 0 hits, 0 recoveries.
 - **Shortcuts and ramps.** `palette.masonry = 'steel'`: the mouths of the Foundry Lane and the Backstage Bridge are a painted lane that splits off the road (no dark patch), the barrier ends in striped terminals, the Speaker Jump ramps stand on steel bodies with solid cheeks and a repaved, painted approach.
 - **Life.** The gantry crane and the ladle gantry roll on their rails, four pit mechanics turn, the forge gear turns (a negative animation speed used to stand still).
 

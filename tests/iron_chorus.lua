@@ -26,9 +26,9 @@ check(track.length>=1750 and track.length<=2000,'the lap is about 1.9 km long')
 
 -- Forge presses, canyon lifts and stage pyro: every trap leaves a free lane, telegraphs before it can hurt and stays on the beat grid.
 -- The presses and the lifts are solid `press` hazards (eight beats, 0.9 s lamp and creep); the pyro is a `burst` (ten beats, a telegraph of more than a second, a cost in speed and never a stop).
-local presses,lifts,jets,hammers,grates,sweeps=0,0,0,0,0,0
+local presses,lifts,jets,hammers,grates,sweeps,forges=0,0,0,0,0,0,0
 for _,h in ipairs(track.timed_hazards) do
-    check(h.kind=='press' or h.kind=='burst' or h.kind=='swing' or h.kind=='grate' or h.kind=='sweep','Iron Chorus hazards are presses, lifts, flame jets, the Resonance Hammers, the Hot Grates and the Scaffold Sweeps')
+    check(h.kind=='press' or h.kind=='burst' or h.kind=='swing' or h.kind=='grate' or h.kind=='sweep','Iron Chorus hazards are presses, lifts, flame jets, the Resonance Hammers, the Hot Grates, the Scaffold Sweeps and the Forge Grate')
     local p=track.points[h.node]
     local wall=(p.width or track.width)/2+(p.shoulder or track.shoulder)-.25
     check((p.width or track.width)-math.max(0,h.reach-(wall-(p.width or track.width)/2))>=4.4,h.id..': a free lane of at least 4.4 m remains')
@@ -88,6 +88,64 @@ for _,h in ipairs(track.timed_hazards) do
         check(seen>.45,h.id..': the hammer model swings the same way as its solid head')
         check(math.abs(part.position[2]-((p.y or 0)+h.pivot))<.01 and math.abs(math.sqrt((part.position[1]-p.x)^2+(part.position[3]-p.z)^2)-math.abs(h.lateral))<.05,h.id..': the model hangs at the pivot of its footprint')
         s.clock.time=0;s.hazard_hits[1]={}
+    elseif h.kind=='grate' and h.cue=='forge' then
+        -- Sprint 6 I01-T12 H4 Forge Grates, the closing hazard: a steel lattice at the turn-in of the finale U, from the inside barrier over the middle. While it shakes a
+        -- grounded kart on it keeps 40 % of its steering and 85 % of its top speed; grip, traction, drift and cornering limit stay (a lock, not the Hot Grates' slide).
+        -- Never a hit, never a push, no reset; cold, in the air or on the outside lanes it changes nothing.
+        forges=forges+1
+        check(math.abs(h.period*world.music.bpm/60-10)<.03 and h.telegraph>=1.0,h.id..': ten beats with a telegraph of at least a second')
+        check(h.steer==.4 and h.speed==.85 and h.grip==1 and h.traction==1 and h.lat==nil and (h.charge or 1)==1 and h.penalty==nil and h.push==nil,
+            h.id..': a steering lock (steer .4) and a drag (top speed .85), nothing else, never a hit')
+        check(h.node>track.marks.jump_end and h.node<track.marks.finale_end and h.side==1,h.id..': on the inside of the finale U')
+        local exit=track.pitlane.entry_node
+        check(h.node>exit,h.id..': behind the pit lane entry')
+        for _,g in ipairs(track.pitlane.openings) do
+            if g.from<=h.node+2 and g.to>=h.node-2 then check(g.side==-h.side,h.id..': the pit lane mouth is on the free side') end
+        end
+        local live,t_live=0
+        for t=0,h.period,.01 do if gimmicks.extent(h,t+h.offset)>0 then live=live+.01;t_live=t_live or t end end
+        check(live>=.6 and live<=2.0 and h.period-live-h.telegraph>=1.2,h.id..': live for '..string.format('%.2f',live)..' s per cycle with at least 1.2 s of quiet')
+        local function on(lateral,t,air)
+            s.clock.time=t;s.hazard_hits[1]={};stand(lateral);k.speed=20;k.vx,k.vz=math.sin(p.yaw)*20,math.cos(p.yaw)*20;k.grounded=not air
+            k.grip_scale,k.yaw_scale,k.traction_scale,k.lat_limit,k.speed_scale,k.charge_scale=nil,nil,nil,nil,nil,nil
+            local x,z,hit=k.x,k.z,false
+            events.on(s.bus,'hazard_hit',function(d) if d.hazard_id==h.id then hit=true end end)
+            gimmicks.collide(s,1);zones.grates(s,1)
+            check(not hit and k.speed==20 and k.x==x and k.z==z,h.id..': a forge grate is never a hit and never moves or slows a kart by itself')
+            return k.yaw_scale,k.speed_scale,k.grip_scale,k.traction_scale,k.lat_limit,k.charge_scale
+        end
+        local live_t=t_live+h.offset+.2
+        local cue
+        events.on(s.bus,'grate_enter',function(d) if d.hazard_id==h.id then cue=d.cue end end)
+        s.zone_state[1]={}
+        local st,sp,g,tr,lat,ch=on(h.side*(wall-h.reach/2),live_t)
+        check(math.abs(st-.4)<1e-9 and math.abs(sp-.85)<1e-9 and g==1 and tr==1 and lat==nil and ch==1,h.id..': a shaking grate locks the steering and drags, grip and traction stay')
+        check(cue=='forge',h.id..': grate_enter names the forge cue (no hot-grate sizzle)')
+        local edge=wall-h.reach-tuning.radius*.5          -- the kart centre is on the plates from here (side frame)
+        check(on(0,live_t)~=nil and on(-h.side*2.6,live_t)~=nil,h.id..': the middle of the road and the AI line at the apex (2.6 m outside) are on the grate')
+        check(on(h.side*(edge-.05),live_t)==nil and on(-h.side*6,live_t)==nil,h.id..': the outside lanes stay normal road')
+        check((p.width or track.width)/2+wall-h.reach>=4.4,h.id..': at least 4.4 m of the asphalt on the outside stay free')
+        check(on(h.side*(wall-h.reach/2),h.offset+.2)==nil,h.id..': a still grate is normal road')
+        check(on(h.side*(wall-h.reach/2),live_t,true)==nil,h.id..': a kart in the air over it is not touched')
+        -- what you see is where it shakes: the plates cover the footprint, each with its outline, the plates judder on the cycle and the outline grows with the warning
+        local plates,warns,beacon,lo,hi,left,right=0,0,false,math.huge,-math.huge,math.huge,-math.huge
+        for _,e in ipairs(require('game.worlds.metal.life')) do
+            local c=e.environment_animation
+            if c and c.hazard==h.id then
+                local dx,dz=e.position[1]-p.x,e.position[3]-p.z
+                local along,lateral=dx*math.sin(p.yaw)+dz*math.cos(p.yaw),dx*math.cos(p.yaw)-dz*math.sin(p.yaw)
+                if e.asset=='iron-forge-grate' then
+                    plates=plates+1;lo,hi=math.min(lo,along),math.max(hi,along);left,right=math.min(left,h.side*lateral),math.max(right,h.side*lateral)
+                    check(c.judder and c.fixed and math.abs(e.position[2]-.005-(p.y or 0))<.05,h.id..': a plate lies on the road and shakes on the cycle')
+                elseif e.asset=='iron-forge-grate-warn' then warns=warns+1;check(c.shadow and c.lamp and c.glow and e.unlit,h.id..': the outline grows with the warning, red while it warns and amber while it shakes')
+                elseif e.asset=='iron-beacon' then beacon=c.lamp==true end
+            end
+        end
+        check(plates==6 and warns==6 and beacon,h.id..': six plates, six outlines and a beacon')
+        local tile,across=h.length/3,h.reach/2
+        check(math.abs(lo-tile/2+h.length/2)<.05 and math.abs(hi+tile/2-h.length/2)<.05,h.id..': the plates cover the length of the footprint')
+        check(math.abs(right+across/2-wall)<.05 and math.abs(left-across/2-(wall-h.reach))<.05,h.id..': the plates cover the footprint across the road')
+        s.clock.time=0;s.hazard_hits[1]={};k.grip_scale,k.yaw_scale,k.traction_scale,k.lat_limit,k.speed_scale,k.charge_scale=nil,nil,nil,nil,nil,nil
     elseif h.kind=='grate' then
         -- Sprint 6 I01-T10 H2 Hot Grates, the heat slalom: a surface on the apex of each bend of the guitar descent S, over the middle of the road. While it glows a grounded
         -- kart on it loses grip and traction, runs wide, scrubs top speed and charges a drift faster (zones.grates, the grip window), nothing else: no hit, no push, no speed
@@ -232,6 +290,7 @@ check(jets==2,'two stage pyro jets stand in the arena sweep')
 check(hammers==2,'two Resonance Hammers stand in the backstage sweep')
 check(grates==2,'two Hot Grates lie in the guitar descent S')
 check(sweeps==2,'two Scaffold Sweeps stand on the guitar body')
+check(forges==1,'one Forge Grate lies at the turn-in of the finale')
 do      -- the wave: both trusses on the same side, at the first and the third light mast of the body, the second six beats behind the first
     local w={}
     for _,h in ipairs(track.timed_hazards) do if h.kind=='sweep' then w[#w+1]=h end end

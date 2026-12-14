@@ -264,6 +264,12 @@ function M.step(state,session,dt)
                                 -- `up`: the visual is a column (a steam jet, an arc) that rises from the floor instead of running along its facing
                                 if c.up then go.set_scale(vmath.vector3(width*s,length*s,width*s),item.id)
                                 else go.set_scale(vmath.vector3(width*s,width*s,length*s),item.id) end
+                            elseif c.judder then
+                                -- `judder` (a Forge Grate's plate, Sprint 6 I01-T12): still through the cooldown, a tremble that grows to 2 cm while the grate warns, a 5 cm shake while it is live,
+                                -- settling on the retract. Only the position moves and only upward (the plate never sinks into the road); the rotation is the entry's own.
+                                local stage,u=gimmicks.stage(h,t)
+                                local a=stage=="telegraph" and .02*u or (stage=="strike" or stage=="extended") and .05 or stage=="retract" and .05*(1-u) or 0
+                                go.set_position(vmath.vector3(p[1]+math.sin(t*53)*a*.4,p[2]+a*(.5+.5*math.sin(t*71)),p[3]+math.cos(t*61)*a*.4),item.id)
                             elseif not c.fixed then
                                 local extension=phase*(c.travel or h.reach)*(c.sign or 1)
                                 local yaw=entry.yaw or 0

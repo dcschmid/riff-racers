@@ -136,7 +136,7 @@ class ContentValidation(unittest.TestCase):
 
     def test_a_hot_grate_stays_a_drivable_surface(self):
         # Sprint 6 I01-T10: a grate (the Hot Grates) is a surface: no penalty or push, multipliers that leave a kart drivable, the burst's timing rules
-        grates=[i for i,h in enumerate(self.track['timed_hazards']) if h.get('kind')=='grate']
+        grates=[i for i,h in enumerate(self.track['timed_hazards']) if h.get('kind')=='grate' and h.get('cue') is None]
         self.assertEqual(len(grates),2)
         def errors(change):
             track=copy.deepcopy(self.track); change(track['timed_hazards'][grates[0]])
@@ -152,6 +152,30 @@ class ContentValidation(unittest.TestCase):
         def drain(h): h['charge']=.5
         for change,message in [(hit,'no penalty'),(no_turn,'lateral limit'),(ice,'grate grip'),(stall,'grate traction'),(short,'telegraph of at least 1.0 s'),(long_live,'design range'),
                                (brake,'top speed scrub'),(drain,'drift charge')]:
+            with self.subTest(case=change.__name__):
+                self.assertTrue(any(message in e for e in errors(change)),(change.__name__,errors(change)))
+
+    def test_a_forge_grate_only_locks_the_steering(self):
+        # Sprint 6 I01-T12: a forge grate (`cue` forge, the Forge Grates) shakes: a steering lock and a drag inside the grate rules, never a slide, a hit or a stop
+        forge=[i for i,h in enumerate(self.track['timed_hazards']) if h.get('kind')=='grate' and h.get('cue')=='forge']
+        self.assertEqual(len(forge),1)
+        def errors(change):
+            track=copy.deepcopy(self.track); change(track['timed_hazards'][forge[0]])
+            return validator.validate(track,self.registry)
+        self.assertEqual(errors(lambda h:None),[])
+        def slide(h): h['grip']=.7
+        def stall(h): h['traction']=.8
+        def reward(h): h['charge']=1.5
+        def corner(h): h['lat']=8.0
+        def frozen(h): h['steer']=.1
+        def loose(h): h['steer']=.9
+        def unknown(h): h['cue']='lava'
+        def hit(h): h['penalty']=.8
+        def brake(h): h['speed']=.5
+        def short(h): h['telegraph']=.8
+        for change,message in [(slide,'only locks the steering'),(stall,'only locks the steering'),(reward,'only locks the steering'),(corner,'only locks the steering'),
+                               (frozen,'forge grate steer'),(loose,'forge grate steer'),(unknown,'unknown grate cue'),(hit,'no penalty'),(brake,'top speed scrub'),
+                               (short,'telegraph of at least 1.0 s')]:
             with self.subTest(case=change.__name__):
                 self.assertTrue(any(message in e for e in errors(change)),(change.__name__,errors(change)))
 

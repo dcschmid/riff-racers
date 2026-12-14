@@ -70,7 +70,7 @@ may write it. Rules, owners and the wet, cold and hot paths: [grip-contract](gri
   It must show without sound: the audio cues are an extra, because cooldowns drop some of them and pistons have none before the strike.
 * **Active**: the time the hazard can hurt. **Cooldown**: the harmless rest until the next telegraph, at least 0.5 s.
 * **Safe line**: each row (hazards less than 40 m apart) leaves at least 1.0 m of kart-centre positions that are never hit at any time.
-* A hot grate (kind `grate`, Iron Chorus Hot Grates) is a surface and never a hit: its safe line is where `zones.grates` takes no grip or traction, at any time.
+* A hot grate (kind `grate`, Iron Chorus Hot Grates) is a surface and never a hit: its safe line is where `zones.grates` takes no grip or traction, at any time. A forge grate (kind `grate`, `cue` "forge", Sprint 6 I01-T12) is the same surface with a steering lock and a drag instead (`expanded.py`: grip, traction and charge 1, no lateral limit, steer .3-.7).
 * A scaffold sweep (kind `sweep`, Iron Chorus Scaffold Sweeps) turns through a quarter circle: its safe line is tried at every metre along the arc, from the tip of the parked truss to the hub.
   The parked truss on the shoulder is a fixture (contact, never a hit). `expanded.py check_sweep` adds: telegraph >= 1 s, idle >= 0.5 s, angle 30-90 degrees, a creep that never reaches the asphalt,
   hub and parked truss on the shoulder with room for a kart at the wall, `reach`/`length` equal to the swept arc, at least 4.4 m of road free, a hit penalty.

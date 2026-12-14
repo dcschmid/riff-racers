@@ -27,6 +27,13 @@ The lap stays a race, not an obstacle course: each trap belongs to its zone, is 
     30 % of its speed; the parked truss is a fixture like the barrier. The second truss (57 m on, at the third mast) follows six beats later, the time a kart at the 24 m/s pace needs
     between them: the wave runs down the straight with the pack. The other 10 m of the road are never touched.
 
+  FORGE GRATES (`grate` with `cue='forge'`, Sprint 6 I01-T12 H4, MAIN STAGE FINALE, the apex of the closing U in front of the stands, on its inside): six plates of the
+    A07 brushed-steel lattice (two across, three one behind the other) lie in the road from the inside barrier to 3.5 m past the centre line, 16.25 m along it, between the pit
+    lane mouth and the finale boost pad. Through the cooldown the steel lies still; the beacon on the inside barrier lights, an outline grows round every plate, pulsing dull red, and the
+    lattice starts to tremble (1.2 s), then the outlines turn full amber and the plates shake hard for about 1.5 s and settle. Not solid and never a hit: while it shakes a kart on it has 40 % of its steering (the chattering
+    wheels will not bite, the kart runs straight on) and 85 % of its top speed; grip, traction and drift are untouched, so it is no slide (the Hot Grates) but a lock: turn in
+    before the plates or take the outside of the apex; 5.5 m of the road on the outside are never shaken.
+
 The timing, footprints and the AI's dodging are the shared gimmicks (game/core/track/gimmicks.lua); the hardware here is what you read from the road: the nozzle plate, the gas rack, the lifts,
 the hydraulic units and the blinking beacons. The visuals sample the same race clock as the gameplay (environment/life.lua). The painted footprints come from tools/blender/circuit_masonry.hazard_marks.
 Colour language of the lap: red-orange = danger (the footprints, the flames, the risky ramp), yellow and black = a warning or a shortcut, blue = the safe ramp and the hydraulics.
@@ -62,6 +69,15 @@ GRATE = dict(kind='grate', period=round(12 * BEAT, 3), telegraph=round(3 * BEAT,
 # it stands out 3 beats and swings back in 2; `open` 85 degrees. `arm` is the collision length (the bumper's front), `radius` the truss's half depth, `hub` the column.
 SWEEP = dict(kind='sweep', period=round(16 * BEAT, 3), telegraph=round(3 * BEAT, 3), strike=round(1.5 * BEAT, 3), extended=round(3 * BEAT, 3), retract=round(2 * BEAT, 3),
              creep=.1, open=round(math.radians(85), 4), arm=6.75, radius=.4, hub=.55, top=1.1, penalty=.7)
+# a forge grate (Sprint 6 I01-T12, the closing hazard; owner 2026-12-14: the inside of the finale, the steering lock): ten beats (the Hot Grates have twelve), a 3-beat warning,
+# live about 1.5 s. `steer` .4 and `speed` .85 go through the Hot Grates' slots (zones.grates), grip and traction stay 1: the cost is a line the kart cannot tighten, not a slide.
+# The footprint covers the line the AI drives here (-2.6 m at the apex, I01_T12_evidence/probe/finale_lines.txt): 16.25 m from the inside barrier face, so a kart's
+# centre is on it from 3.93 m left of the centre line; the outside 5.5 m of asphalt stay free (the pit lane has left the road there: its inner edge is beyond -6.5 m from node 351).
+FORGE = dict(kind='grate', cue='forge', period=round(10 * BEAT, 3), telegraph=round(3 * BEAT, 3), strike=.30, extended=1.20, retract=.40, creep=0.0, solid=.7,
+             grip=1.0, traction=1.0, steer=.4, speed=.85)
+FORGE_COLUMNS, FORGE_ROWS = 2, 3   # the A07 module iron-forge-grate is 6 m across and 4 m along the road: at FORGE_SCALE six plates cover 16.25 x 16.25 m (= `reach` x `length`)
+FORGE_SCALE = round(16.25 / (6 * FORGE_COLUMNS), 5)
+FORGE_WARN_UP = .062           # the outline's origin above the base (README placement rules: above the lattice), scaled with the plate
 SWEEP_HUB_IN = 2.6             # metres from the barrier face to the hub's axis: the column (2.05-3.15 m) and the parked truss (2.2-3.0 m) stay on the 4 m shoulder, 2.2 m free behind it
 SWEEP_MAST_GAP = 2.35          # the hub stands this far before the centre of its light mast (bridge_mast, collision box 3 x 3 m) along the road
 GRATE_SCALE = 2.0625           # the A07 module iron-hot-grate is 6 m across and 4 m along the road (bars across it): a plate is 12.375 m (= `reach`) by 8.25 m
@@ -104,7 +120,12 @@ def sites(ctx):
                 grate_a=ctx.node_after(m['headstock'], 40.0), grate_b=ctx.node_after(m['headstock'], 87.0),     # the apexes of the S (nodes 194 and 204)
                 # the first and the third light mast of the body (iron_chorus_dress places them every 24 m from body_start + 2): each truss's footprint is centred on the node before
                 # its mast. Not the second: its truss would stand right after gate 167, whose recovery point (a gate always has one) must not lie right before a hazard
-                mast_a=m['body_start'] + 2, mast_b=ctx.node_after(ctx.node_after(m['body_start'] + 2, 24.0), 24.0))
+                mast_a=m['body_start'] + 2, mast_b=ctx.node_after(ctx.node_after(m['body_start'] + 2, 24.0), 24.0),
+                # the apex of the finale U's first arc, 37 m into it (node 353; owner 2026-12-14: the apex, the gate moves): behind the pit lane mouth (the marked lane covers the middle
+                # of the road up to node 349 and has left it by node 351) and before the finale_boost pad (node 357). The gate that stood at node 352 moves out of the footprint
+                # (iron_chorus.gate_nodes, like the press rows: tests/iron_chorus.lua forbids a recovery point in or right before a footprint); the landing zones of the Speaker
+                # Jump end 66-74 m before the plates
+                forge=ctx.node_after(m['jump_end'], 37.0))
 
 
 def hazards(ctx):
@@ -118,7 +139,9 @@ def hazards(ctx):
             dict(id='hot_grate_1', node=s['grate_a'], side=inside_of(ctx, s['grate_a']), offset=0.0, **GRATE),
             dict(id='hot_grate_2', node=s['grate_b'], side=inside_of(ctx, s['grate_b']), offset=round(5 * BEAT, 3), **GRATE),
             sweep(ctx, 'scaffold_sweep_1', s['mast_a'], 0.0),
-            sweep(ctx, 'scaffold_sweep_2', s['mast_b'], round(6 * BEAT, 3))]
+            sweep(ctx, 'scaffold_sweep_2', s['mast_b'], round(6 * BEAT, 3)),
+            dict(id='forge_grate', node=s['forge'], side=inside_of(ctx, s['forge']), offset=0.0, reach=round(6 * FORGE_SCALE * FORGE_COLUMNS, 3),
+                 length=round(4 * FORGE_SCALE * FORGE_ROWS, 3), **FORGE)]
 
 
 def sweep(ctx, ident, mast, offset):
@@ -192,6 +215,32 @@ def hot_grate(P, ctx, h, out):
                      environment_animation=dict(type='timed', hazard=ident, lamp=True, fixed=True)))
 
 
+def forge_grate(P, ctx, h, out):
+    """A Forge Grate from the A07 kit: FORGE_COLUMNS x FORGE_ROWS plates (iron-forge-grate, `judder`: still through the cooldown, trembling while it warns, shaking while it is live)
+    cover exactly the footprint the grip window uses, each with its amber outline (iron-forge-grate-warn, emissive, `shadow`: it grows while the grate warns and stays while it
+    shakes; `lamp` + `glow`: a dull red pulse while it warns, full amber while it shakes, the Hot Grates' colour language, because a still picture shows no shake).
+    The beacon stands on the inside barrier 8 m before the first plate."""
+    node, side, ident, half = h['node'], h['side'], h['id'], h['length'] / 2
+    across, tile = h['reach'] / FORGE_COLUMNS, h['length'] / FORGE_ROWS
+    k = 0
+    for row in range(FORGE_ROWS):
+        along = -half + (row + .5) * tile
+        front, back = road_y(P, node, along + tile / 2), road_y(P, node, along - tile / 2)
+        y, pitch = (front + back) / 2 + .005, round(math.atan2(back - front, tile), 4)
+        tip = dict(pitch=pitch) if abs(pitch) > 1e-3 else {}
+        for column in range(FORGE_COLUMNS):
+            k += 1
+            x, z, heading = at(ctx.nodes, node, along, side * (wall(ctx, node) - (column + .5) * across))
+            out.append(entry(f'{ident}_plate_{k}', 'iron-forge-grate', x, round(y, 3), z, heading, scale=FORGE_SCALE,
+                             environment_animation=dict(type='timed', hazard=ident, fixed=True, judder=True), **tip))
+            out.append(entry(f'{ident}_warn_{k}', 'iron-forge-grate-warn', x, round(y + FORGE_WARN_UP * FORGE_SCALE, 3), z, heading, scale=FORGE_SCALE, unlit=True,
+                             environment_animation=dict(type='timed', hazard=ident, shadow=True, fixed=True, lamp=True, glow=True), **tip))
+    there = ctx.node_before(node, half + 8.0)
+    bx, bz, heading = at(ctx.nodes, there, 0, side * (wall(ctx, there) + .35))
+    out.append(entry(ident + '_beacon', 'iron-beacon', bx, round(P.node_y(there) + BARRIER_TOP, 3), bz, heading, scale=1.5,
+                     environment_animation=dict(type='timed', hazard=ident, lamp=True, fixed=True)))
+
+
 def scaffold_sweep(P, ctx, h, out):
     """A Scaffold Sweep from the A07 kit: the truss (iron-scaffold-sweeper, turned about y by the sweep angle; its +x points back up the road while parked, `sign` = side turns it
     toward the middle) and the light fan (iron-sweeper-warn, emissive, `shadow`: it grows from the hub while the hazard warns, stays while it is out). The fan's quarter lies on
@@ -241,6 +290,8 @@ def dress_hazards(P, ctx, track_hazards):
             life.append(entry(ident, 'iron-resonance-hammer', px, round(y + h['pivot'], 3), pz, round(heading + turn, 4),
                               environment_animation=dict(type='timed', hazard=ident, swing=True, axis='x', sign=side)))
             beacon(ctx, h, y, life)
+        elif h['kind'] == 'grate' and h.get('cue') == 'forge':
+            forge_grate(P, ctx, h, life)
         elif h['kind'] == 'grate':
             hot_grate(P, ctx, h, life)
         elif h['kind'] == 'sweep':

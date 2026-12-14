@@ -2892,9 +2892,9 @@
   {
    "id": "gate_18",
    "order": 18,
-   "node": 352,
+   "node": 356,
    "span": [
-    -24.34,
+    -39.26,
     13.0
    ]
   }
@@ -3369,6 +3369,27 @@
    "penalty": 0.7,
    "reach": 9.72,
    "length": 8.2
+  },
+  {
+   "id": "forge_grate",
+   "node": 353,
+   "side": 1,
+   "offset": 0.0,
+   "reach": 16.25,
+   "length": 16.25,
+   "kind": "grate",
+   "cue": "forge",
+   "period": 4.054,
+   "telegraph": 1.216,
+   "strike": 0.3,
+   "extended": 1.2,
+   "retract": 0.4,
+   "creep": 0.0,
+   "solid": 0.7,
+   "grip": 1.0,
+   "traction": 1.0,
+   "steer": 0.4,
+   "speed": 0.85
   }
  ],
  "pulse_lanes": [
@@ -4038,13 +4059,13 @@
    "kind": "interval"
   },
   {
-   "id": "respawn_352",
-   "node": 352,
+   "id": "respawn_356",
+   "node": 356,
    "kind": "gate"
   },
   {
-   "id": "respawn_361",
-   "node": 361,
+   "id": "respawn_364",
+   "node": 364,
    "kind": "interval"
   }
  ],
@@ -5592,7 +5613,7 @@
     "x": 6.186,
     "z": -99.887,
     "yaw": -1.6218,
-    "gate": 18
+    "gate": 17
    },
    {
     "id": "pit_respawn_03",

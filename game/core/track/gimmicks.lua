@@ -9,6 +9,7 @@
 -- A hazard may carry `penalty` (a speed factor applied once per hit) on top of the push of the contact.
 -- `grate` (Sprint 6 I01-T10, Iron Chorus Hot Grates) is a strip of steel grating in the road that glows on the press cycle. It is not a solid and never a hit: while it is live
 -- a kart on the ground on it has less grip and traction (its `grip`, `steer` and `traction` multipliers, applied by track/zones.lua in the grip window), nothing else.
+-- A grate with `cue` "forge" (Sprint 6 I01-T12, Iron Chorus Forge Grates) is a steel lattice that shakes instead of glowing: the same cycle and footprint, a steering lock and a drag instead of a slide.
 -- `sweep` (Sprint 6 I01-T11, Iron Chorus Scaffold Sweeps) is a low light truss on a hub in the shoulder that turns about the vertical: through the cooldown it lies parked along the
 -- barrier (pointing back up the road, a kart fits between it and the wall), on the press cycle it creeps, swings `open` rad out across the marked side lane, holds and swings back.
 -- Solid all the time (the parked truss is a fixture like the wall: contact, no hit); a kart it meets while it moves or stands out is pushed off the truss and slowed once (`penalty`).
