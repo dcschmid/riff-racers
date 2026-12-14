@@ -110,6 +110,18 @@ Intensity 1.3-1.8, radius 14-18 m, music entry energy .1-.3 / pulse .1-.15 (the 
 
 The prepared modules `iron-pa-truss` (hung PA array with two amber blinders, 3,408 tris) and `iron-pa-stack` (two bass cabinets and two columns, 4,942 tris) are placed for the first time, in `dress()` of `tools/asset_import/tracks/iron_chorus_dress.py` (`PA_WING`, `PA_SCALE` 1.6): at each end of the Main Stage front one hung array at x = +-84, z = 241 and two stacks beside it, angled toward the start straight. Both modules are original geometry recoloured from the CC0 `LowPoly Concert Props` pack already listed in `assets/licenses/ASSETS.md` (no new import, no register change). Six props in total (2 trusses, 4 stacks): the stage, its burners, the skull and the grandstands are unchanged. Clearance: the nearest PA prop is 16.7 m from the road edge plus shoulder (one road width is 16 m), so it needs no collider beyond the default prop footprint and never hides the stage from the grid (`REPORTS/I01_T03_evidence/`).
 
+## Surfaces, weather and readability (Sprint 6 I01-T14, 2026-12-14)
+
+Iron Chorus has no `grip_zones`. What changes grip under a kart: the weather road (rain ladder: clear to heavy rain, the storm scenario; no snow, no night),
+standing water (12 puddles, aquaplaning above 17 m/s), the Hot Grates (`hot_grate_1/2`) and the Forge Grate (`forge_grate`) while they are live, the pit lane pace and the tyre set
+([grip contract](../grip-contract.md)). Steel decks, ramps, bridges, conveyors and pads change sound and look, not grip.
+
+Two puddles stood where the puddle planner keeps the road clear, because later packages put hazards on them: node 160 in the Scaffold Sweep window (I01-T11) and node 315 in the
+Resonance Hammer window (I01-T09), aquaplaning on top of a hazard. Node 315 moved to node 319 (straight after the hammers, planner rules, same fill threshold 0.26); node 160 was
+dropped (no other node of the lap passes the planner's rules). `weather_content.py` now fails on a puddle on a kept-clear node (`tests/test_puddle_places.py`).
+In heavy rain the hazard warnings change at least as many pixels as on a dry road (`warning_shots.py --weather heavy_rain`); a filled puddle reads as a mirror (HIGH) or a lighter
+patch (LOW) about 25 m ahead. Evidence: `REPORTS/I01_T14_evidence/`.
+
 ## Stands, spectators and fan groups (Sprint 6 I01-T04, 2026-12-12)
 
 All 18 stands (the main grandstand along the east side of the start straight, the pair west of it, the sweep, landing and finale stands) are now the Iron Chorus

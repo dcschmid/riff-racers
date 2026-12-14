@@ -723,12 +723,11 @@
       {"node": 114, "lateral": 3.44, "radius": 2.82, "aspect": 1.2, "thr": 0.86},
       {"node": 133, "lateral": 3.44, "radius": 3.13, "aspect": 1.55, "thr": 0.61},
       {"node": 149, "lateral": 4.63, "radius": 2.73, "aspect": 1.9, "thr": 0.51},
-      {"node": 160, "lateral": -1.25, "radius": 4.13, "aspect": 2.32, "thr": 0.31},
       {"node": 219, "lateral": -4.54, "radius": 2.82, "aspect": 1.69, "thr": 0.36},
       {"node": 240, "lateral": -4.13, "radius": 1.85, "aspect": 1.65, "thr": 0.71},
       {"node": 276, "lateral": 4.0, "radius": 2.9, "aspect": 1.6, "thr": 0.46},
       {"node": 290, "lateral": 3.54, "radius": 3.5, "aspect": 1.85, "thr": 0.56},
-      {"node": 315, "lateral": -4.26, "radius": 3.05, "aspect": 1.23, "thr": 0.26}
+      {"node": 319, "lateral": 2.07, "radius": 5.22, "aspect": 1.97, "thr": 0.26}
     ],
     "razorline_riot": [
       {"node": 37, "lateral": -4.45, "radius": 2.45, "aspect": 1.45, "thr": 0.72},

@@ -115,12 +115,14 @@ def validate(root, track_ids):
             tracks[track] = json.loads((root / track_json_path(root, track)).read_text())
         except (OSError, KeyError, ValueError):
             tracks[track] = None
+    import puddle_plan                                  # tools/asset_import is on the path (track_json_path above)
     for track, items in data.get('puddles', {}).items():
         need(track in profiles and profiles[track]['ladder'] == 'rain', 'puddles for %s: only a rain track has puddles' % track)
         t = tracks.get(track)
         if not t:
             continue
         points = t['points']
+        blocked = puddle_plan.blocked_nodes(t, len(points))
         need(8 <= len(items) <= 32, 'puddles for %s: %d is not a handful' % (track, len(items)))
         seen = []
         for i, p in enumerate(items):
@@ -131,6 +133,10 @@ def validate(root, track_ids):
             half = (points[p['node'] - 1].get('width') or t.get('width', 16)) / 2
             need(num(p.get('radius'), 1.2, 7) and num(p.get('aspect'), 1, 3) and num(p.get('thr'), 0.15, 0.95), 'puddles for %s #%d: radius, aspect or threshold out of range' % (track, i))
             need(abs(p.get('lateral', 99)) + 0.6 * p.get('radius', 9) <= half + 0.01, 'puddles for %s #%d reaches beyond the road' % (track, i))
+            # Sprint 6 I01-T14: a puddle is aquaplaning above 17 m/s, so it must stay where the planner put it for a reason: off every node the planner
+            # keeps clear (grid, finish, pads, ramps, landings, hazards, route mouths, pit, pulse lanes, conveyors). A hazard or ramp added later must not
+            # land on an old puddle (Iron Chorus had two: the Scaffold Sweep and the Resonance Hammers were placed on them).
+            need(p['node'] not in blocked, 'puddles for %s #%d (node %d) lies where the puddle planner keeps the road clear (a hazard, ramp, landing, pad, route mouth or the pit): move or drop it' % (track, i, p['node']))
             seen.append(p['node'])
         need(len(set(seen)) == len(seen), 'puddles for %s: two puddles on one node' % track)
     for track, boxes in data.get('shelter', {}).items():
