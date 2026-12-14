@@ -870,5 +870,29 @@
     "recipe_sha256": "b3fc183608ab0faabe3bfe66c78ac7766c650c0713b5552477d4a69d13482ab8",
     "processor_sha256": "2b1f0b48a1b765ddcb9251eb2c6e8c48fac17e32397b366bedee27e428e581a8",
     "sha256": "4214a00df898dee287cc7ae39545bb8d1fb8e4d099b2371bb8857becd75eb384"
+  },
+  "assets/audio/processed/worlds/iron_chorus/grate_hiss.wav": {
+    "duration": 1.6,
+    "peak_db": -18.0,
+    "rms_db": -32.358879333215505,
+    "recipe_sha256": "3d7549f80e5e3119be22e69426e89273dc83a4ff3e90722c3facc32cb28caa49",
+    "processor_sha256": "2b1f0b48a1b765ddcb9251eb2c6e8c48fac17e32397b366bedee27e428e581a8",
+    "sha256": "631d61e1b8c735fc0ea9eb32af3d0c1927e57db44afd10e1e05d5e827bccad95"
+  },
+  "assets/audio/processed/worlds/iron_chorus/grate_warm.wav": {
+    "duration": 1.1,
+    "peak_db": -24.0,
+    "rms_db": -37.036356389891075,
+    "recipe_sha256": "0b51df9b40cc7ed89321b9f447271d28b186305cdfa6d8b4a2b04c1db2f41d78",
+    "processor_sha256": "2b1f0b48a1b765ddcb9251eb2c6e8c48fac17e32397b366bedee27e428e581a8",
+    "sha256": "a66cb1ac37f9076eed8bf7a49c87edb32cd7d9ac7a023091b9b57446dd02356b"
+  },
+  "assets/audio/processed/kart/grate_sizzle.wav": {
+    "duration": 0.5,
+    "peak_db": -15.0,
+    "rms_db": -28.34688582425919,
+    "recipe_sha256": "c7939034bb4d1141ae84d8f4289572b21275e9ddab51219150bc5b75d185f4b0",
+    "processor_sha256": "2b1f0b48a1b765ddcb9251eb2c6e8c48fac17e32397b366bedee27e428e581a8",
+    "sha256": "201e52063bbc3dfec9d66a3aba4e37c0e83b35f46d179c091c0482a3701950f7"
   }
 }

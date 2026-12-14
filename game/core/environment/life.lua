@@ -62,6 +62,7 @@ function M.new(config,fog,weather,extras)
     for _,entry in ipairs(config or {}) do
         local p=entry.position
         local base=vmath.quat_rotation_y(entry.yaw or 0)
+        if entry.pitch then base=base*vmath.quat_rotation_x(entry.pitch) end           -- a plate that lies on a grade (Iron Chorus Hot Grates): + tips the model's +z end down
         local id=factory.create(entry.factory,vmath.vector3(p[1],p[2],p[3]),base)
         if entry.scale then go.set_scale(entry.scale,id) end             -- native animations (sweeps, rotations) never set it: a big crane keeps its size
         local model=msg.url(nil,id,"model")
@@ -203,7 +204,18 @@ function M.step(state,session,dt)
                             if c.lamp then
                                 if entry.scale and not item.scaled then item.scaled=true;go.set_scale(entry.scale,item.id) end
                                 local level=(lit or phase>.02) and 1 or .12
-                                go.set(item.model,"tint",vmath.vector4(level,level,level,1))
+                                local warm=1          -- green and blue of the tint relative to red: 1 keeps the model's own colour
+                                -- `glow` (a hot grate's ember bed, Sprint 6 I01-T10): cold through the cooldown, a dull RED pulse that grows through the warning (the green and blue of the
+                                -- tint held at .25, so it reads as a different colour from the live heat, not only darker: the orange glow saturates at half level), full orange heat while
+                                -- live, then it cools
+                                if c.glow then
+                                    local stage,u=gimmicks.stage(h,t)
+                                    if stage=="idle" then level=.05
+                                    elseif stage=="telegraph" then level=.30+.40*u+.18*math.sin(u*h.telegraph*math.pi*2*3);warm=.25
+                                    elseif stage=="retract" then level=1-.95*u
+                                    else level=1 end
+                                end
+                                go.set(item.model,"tint",vmath.vector4(level,level*warm,level*warm,1))
                                 go.set(item.model,"concert",vmath.vector4(energy,pulse,1,solo))
                             end
                             if c.fall then

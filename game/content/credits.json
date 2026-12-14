@@ -205,6 +205,15 @@
       ]
     },
     {
+      "id": "grate",
+      "name": "ShovelSizzle8_mod.MP3",
+      "type": "SOUND EFFECTS",
+      "usage": "Hot grate sizzle",
+      "packs": [
+        "audio-grate-436470"
+      ]
+    },
+    {
       "id": "steam",
       "name": "industrial steam pipes hiss hum.flac",
       "type": "SOUND EFFECTS",

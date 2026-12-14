@@ -5,7 +5,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'tools/asset_import'))
 
 
-HAZARD_KINDS = (None, 'piston', 'gate', 'doom', 'press', 'swing', 'burst')
+HAZARD_KINDS = (None, 'piston', 'gate', 'doom', 'press', 'swing', 'burst', 'grate')
 BURST_CUES = (None, 'steam', 'arc', 'flame')
 ROUTE_KINDS = ('bridge', 'corridor', 'drop')
 PAD_KINDS = (None, 'boost', 'fire')
@@ -38,7 +38,7 @@ def hazard_phase(h, t):
 
 def hazard_extent(h, t):
     e = hazard_phase(h, t)
-    if h.get('kind') in ('press', 'burst'):
+    if h.get('kind') in ('press', 'burst', 'grate'):
         return h['reach'] if e >= h.get('solid', .7) else 0.0
     return e * h['reach'] if e > h.get('creep', 0) / h['reach'] + .02 else 0.0
 
@@ -162,6 +162,21 @@ def check(track, collider_count=None):
                 need(.6 <= len(live) / 50 <= 2.0, f'{name}: a burst is live {len(live) / 50:.2f} s per cycle (design range 0.6-2.0 s)')
                 need(h['telegraph'] >= 1.0, f'{name}: a burst needs a telegraph of at least 1.0 s (a kart at 25 m/s reads a lamp 25 m ahead)')
                 need(h['period'] - len(live) / 50 - h['telegraph'] >= 1.2, f'{name}: a burst needs at least 1.2 s of quiet per cycle')
+        if h.get('kind') == 'grate':
+            # a hot grate (Sprint 6 I01-T10) is a surface, never a solid or a hit: its cost is a grip and traction loss while it is live, so its fairness is the burst's timing
+            # and multipliers that leave a kart drivable (no stop, no reset)
+            need(h.get('penalty') is None and h.get('push') is None, f'{name}: a grate is a surface: no penalty, no push')
+            need(isinstance(h.get('grip'), (int, float)) and .5 <= h['grip'] < 1, f'{name}: grate grip must be .5-<1 (a kart on it must stay drivable)')
+            need(isinstance(h.get('traction'), (int, float)) and .5 <= h['traction'] <= 1, f'{name}: grate traction must be .5-1')
+            need(isinstance(h.get('steer', 1), (int, float)) and .8 <= h.get('steer', 1) <= 1.25, f'{name}: grate steer must be .8-1.25')
+            need(h.get('lat') is None or (isinstance(h['lat'], (int, float)) and 5 <= h['lat'] <= 12), f'{name}: grate lateral limit must be 5-12 m/s^2 (a kart must still take the bend)')
+            need(isinstance(h.get('speed', 1), (int, float)) and .8 <= h.get('speed', 1) <= 1, f'{name}: grate speed (top speed scrub) must be .8-1 (a slush-like drag, never a stop)')
+            need(isinstance(h.get('charge', 1), (int, float)) and 1 <= h.get('charge', 1) <= 2, f'{name}: grate drift charge must be 1-2 (a reward, never a loss)')
+            if all(isinstance(h.get(k), (int, float)) for k in parts + ('period', 'reach')) and h['reach'] > 0 and h['strike'] > 0 and h['retract'] > 0:
+                live = [t / 50 for t in range(int(h['period'] * 50)) if hazard_extent(h, t / 50 + h.get('offset', 0)) > 0]
+                need(.6 <= len(live) / 50 <= 2.0, f'{name}: a grate is live {len(live) / 50:.2f} s per cycle (design range 0.6-2.0 s)')
+                need(h['telegraph'] >= 1.0, f'{name}: a grate needs a telegraph of at least 1.0 s')
+                need(h['period'] - len(live) / 50 - h['telegraph'] >= 1.2, f'{name}: a grate needs at least 1.2 s of quiet per cycle')
         if 1 <= h.get('node', 0) <= count and isinstance(h.get('reach'), (int, float)):
             p = points[h['node'] - 1]
             width = p.get('width', track['width'])

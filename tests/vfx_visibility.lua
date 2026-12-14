@@ -51,6 +51,10 @@ local ALLOWED={
     ["razorline_riot:route_ramp:cut_kicker"]={over_low=0,at_edge=11},
     ["frostfire_run:route_ramp:leap_kicker"]={over_low=0,at_edge=7},
     ["frostfire_run:route_exit:hellfire_leap"]={over_low=0,at_edge=1},
+    -- Sprint 6 I01-T10: the first Hot Grate lies on the apex of the first bend of the guitar S, 18 m behind the two flame torches of the headstock (flame_26/27 with their embers and smoke,
+    -- 10.4 m up on the pegs, 2.2 m outside the road edge). The grate's warning is the glow on the road and the beacon on the barrier below them; the engine pictures (chase camera on the
+    -- crest, I01_T10_evidence/after/g_chase189-*) show the plate and the beacon clear of the flames
+    ["iron_chorus:hazard:hot_grate_1"]={over_low=0,at_edge=8},
 }
 for key,got in pairs(KNOWN) do
     local want=ALLOWED[key]

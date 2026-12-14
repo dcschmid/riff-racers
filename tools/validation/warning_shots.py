@@ -38,7 +38,8 @@ for _,h in ipairs(track.timed_hazards or {}) do
         local c=e.environment_animation
         if c and c.hazard==h.id then
             names[#names+1]=e.asset;parts[#parts+1]=e
-            if c.lamp then marker=e elseif c.shadow and not marker then marker=e end
+            if c.glow and (not marker or not marker.environment_animation.glow) then marker=e          -- a hot grate (I01-T10): its warning is the glow on the road, its beacon may stand behind the camera
+            elseif c.lamp and not (marker and marker.environment_animation.glow) then marker=e elseif c.shadow and not marker then marker=e end
         end
     end
     table.sort(names)
@@ -81,8 +82,8 @@ def project(case, point, width, height):
 
 
 def window(case, width, height):
-    """The screen rectangle of the warning object: a flat 7 x 7 m patch for a shadow on the road, a 2 m wide and 3 m high post for a lamp, plus a margin."""
-    half, top = (3.5, .3) if 'shadow' in case['marker'] else (1.0, 3.0)
+    """The screen rectangle of the warning object: a flat 7 x 7 m patch for a shadow or a grate's glow on the road, a 2 m wide and 3 m high post for a lamp, plus a margin."""
+    half, top = (3.5, .3) if 'shadow' in case['marker'] or 'glow' in case['marker'] else (1.0, 3.0)      # a grate's glow layer is a flat patch on the road too
     x, y, z = case['at']
     pixels = [project(case, (x + dx, y + dy, z + dz), width, height) for dx in (-half, half) for dz in (-half, half) for dy in (0, top)]
     across, down = [p[0] for p in pixels], [p[1] for p in pixels]

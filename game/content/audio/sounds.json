@@ -1632,5 +1632,53 @@
       "/assets/audio/processed/race/crowd_finish_swell_r1.wav",
       "/assets/audio/processed/race/crowd_finish_swell_r3.wav"
     ]
+  },
+  "grate_hiss": {
+    "asset": "/assets/audio/processed/worlds/iron_chorus/grate_hiss.wav",
+    "category": "ambience",
+    "bus": "environment",
+    "bank": "iron_chorus",
+    "gain": 0.3,
+    "cooldown": 0.3,
+    "max_voices": 2,
+    "priority": 65,
+    "positional": true,
+    "pitch_min": 0.98,
+    "pitch_max": 1.02,
+    "gain_min": 0.96,
+    "gain_max": 1,
+    "loop": false
+  },
+  "grate_warm": {
+    "asset": "/assets/audio/processed/worlds/iron_chorus/grate_warm.wav",
+    "category": "ambience",
+    "bus": "environment",
+    "bank": "iron_chorus",
+    "gain": 0.3,
+    "cooldown": 0.3,
+    "max_voices": 2,
+    "priority": 60,
+    "positional": true,
+    "pitch_min": 0.98,
+    "pitch_max": 1.02,
+    "gain_min": 0.96,
+    "gain_max": 1,
+    "loop": false
+  },
+  "grate_sizzle": {
+    "asset": "/assets/audio/processed/kart/grate_sizzle.wav",
+    "category": "sfx",
+    "bus": "tires",
+    "bank": "race",
+    "gain": 0.4,
+    "cooldown": 0.5,
+    "max_voices": 1,
+    "priority": 70,
+    "positional": false,
+    "pitch_min": 0.98,
+    "pitch_max": 1.02,
+    "gain_min": 0.96,
+    "gain_max": 1,
+    "loop": false
   }
 }

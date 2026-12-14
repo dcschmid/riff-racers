@@ -315,6 +315,22 @@ No archive members.
 Runtime outputs:
 - assets/audio/processed/kart/drift/surface_kerb.ogg (processed WAV preserved: assets/audio/processed/kart/drift/surface_kerb.wav)
 
+## ShovelSizzle8_mod.MP3
+
+Creator: rabban625 — Freesound
+Source: https://freesound.org/people/rabban625/sounds/436470/
+Acquired: https://cdn.freesound.org/previews/436/436470_2988281-hq.mp3
+License: CC0-1.0
+Original name: ShovelSizzle8_mod.MP3
+Obtained file: assets/audio/source/freesound/436470_2988281-hq.mp3
+SHA256: `d3a74aca49f12edb807d8df2808bc1d89ceb6d403489984d6f938aaa3618d3bb`
+Modifications: mono conversion, 44.1 kHz resampling, segment trim, bandpass EQ, gain staging, soft saturation, pitch/layering and fades; loops use raised-cosine overlap. Exact parameters in recipes.json.
+No archive members.
+Runtime outputs:
+- assets/audio/processed/worlds/iron_chorus/grate_hiss.ogg (processed WAV preserved: assets/audio/processed/worlds/iron_chorus/grate_hiss.wav)
+- assets/audio/processed/worlds/iron_chorus/grate_warm.ogg (processed WAV preserved: assets/audio/processed/worlds/iron_chorus/grate_warm.wav)
+- assets/audio/processed/kart/grate_sizzle.ogg (processed WAV preserved: assets/audio/processed/kart/grate_sizzle.wav)
+
 The engine source currently carries CC0; the creator explicitly replaced an earlier incompatible sample with public-domain material. Only current loop_0.wav is used.
 
 ## Original project soundtrack

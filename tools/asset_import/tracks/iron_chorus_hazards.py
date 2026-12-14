@@ -13,6 +13,13 @@ The lap stays a race, not an obstacle course: each trap belongs to its zone, is 
     rigging creaks and it winds up a little further (1.2 s), then it makes one full swing along the road, down through the outer 5 m (shoulder and 2 m of asphalt), up behind the
     boom and down again, and is caught cocked. Solid only near the low point (about 1.2 s of the 6.5 s cycle); the middle 11 m of the road, with the boost pad, are never touched.
 
+  HOT GRATES (`grate`, Sprint 6 I01-T10 H2, GUITAR BRIDGE, the gentle S of the descent on piers right after the fire fret pads, one on the outside of each bend, half a cycle
+    apart): three steel grating plates of the A07 kit lie one behind the other in the road, 16 m long, from the barrier to 3.75 m beside the centre line, hazard-striped frames,
+    their slots lit by a glow layer. Through the cooldown the slots are dark; the beacon on the barrier lights and the slots pulse dull red for 1.2 s, then the grating glows
+    full orange for about 1.4 s and cools down. Not solid and never a hit: while it glows a kart on it has 65 % of its grip, 75 % of its traction, a slightly nervous
+    steering and at most 7 m/s^2 of lateral acceleration (the grip window, game/core/track/zones.lua), so it runs wide and is caught again as soon as it leaves the plate. The second fret pad (+4 m) points straight
+    onto the first grate; the middle 7.5 m of the road are never hot.
+
 The timing, footprints and the AI's dodging are the shared gimmicks (game/core/track/gimmicks.lua); the hardware here is what you read from the road: the nozzle plate, the gas rack, the lifts,
 the hydraulic units and the blinking beacons. The visuals sample the same race clock as the gameplay (environment/life.lua). The painted footprints come from tools/blender/circuit_masonry.hazard_marks.
 Colour language of the lap: red-orange = danger (the footprints, the flames, the risky ramp), yellow and black = a warning or a shortcut, blue = the safe ramp and the hydraulics.
@@ -32,6 +39,23 @@ REACH = dict(jet=7.0, lift=6.5)
 # the pivot) holds the pivot 10.16 m up and stands its column 5.8 m further out, so the plinth (out to 4.28 m from the pivot) stays behind the barrier
 HAMMER = dict(kind='swing', period=round(16 * BEAT, 3), telegraph=round(3 * BEAT, 3), strike=round(2 * BEAT, 3), extended=round(4 * BEAT, 3), retract=round(2 * BEAT, 3),
               amplitude=.873, windup=.12, arm=8.6, pivot=10.16, drop=1.18, radius=1.75, clear=1.4, penalty=.7)
+# a hot grate (the heat slalom of the guitar S): two plates of the A07 kit (iron-hot-grate + iron-hot-grate-glow, one behind the other) cover the footprint, 12.375 m
+# across from the barrier face (the apex lanes and the middle, the kart's centre is on it from 1.05 m past the middle) and 16.5 m along the road. One grate lies on each
+# apex of the S, 47 m apart (two rows of the hazard contract, room to change sides between them), the outside of each bend stays cold. Twelve beats, a 3-beat warning,
+# live about 1.4 s; the second runs 5 beats (2.03 s, the time a kart at racing speed takes between them) behind the first: the heat runs down the S with the pack, so a kart
+# that meets the first one dark can cut both apexes and one that meets it glowing has to slalom.
+# The multipliers (owner 2026-12-13: 'stärker, spannend'): grip .55, traction .65, lat 6, the slide scrubs 15 % off the top speed (`speed`, the slush interface) and the hot
+# tyres charge a drift 1.5 times as fast (`charge`, the zone interface). Line probe (I01_T10_evidence/probe/slalom_probe.lua, behind the fret pads): cold, the apex line takes
+# 4.20 s through the S; with the heat wave it takes 4.48 s, the tight dodge round both plates 4.45 s: dark means cut the apexes, glowing means dodge, and a driver who dares to
+# drift across a glowing apex gets boost for it. At .95 or .90 the hot apex stayed faster than any dodge (4.28 / 4.38 s), so the warning changed nothing.
+GRATE = dict(kind='grate', period=round(12 * BEAT, 3), telegraph=round(3 * BEAT, 3), strike=.30, extended=1.10, retract=.45, creep=0.0, solid=.7, length=16.5,
+             reach=12.375, grip=.55, traction=.65, steer=1.08, lat=6.0, speed=.85, charge=1.5)
+GRATE_SCALE = 2.0625           # the A07 module iron-hot-grate is 6 m across and 4 m along the road (bars across it): a plate is 12.375 m (= `reach`) by 8.25 m
+GRATE_COLUMNS, GRATE_ROWS = 1, 2   # one plate across, two one behind the other (16.5 m = `length`): the race collection has room for 256 model components (test_collision_audit)
+# metres from a beacon to its plate: the first grate lies just behind the headstock crest, where the road falls away at 9 % and a kart sees the plate only about 25 m (1 s) ahead
+# (engine pictures, I01-T10): its beacon stands on the flat headstock, where it shows from the neck; the second is seen from the first
+BEACON_AHEAD = {'hot_grate_1': 26.0}
+GLOW_UP = .035                 # the glow layer's origin above the base (assets/blender/metal/README.md, placement rules), scaled with the plate
 HAMMER_IN = 3.45               # metres from the barrier face to the hammer's axis: the head (radius 1.75) leaves no gap a kart (radius .85) fits through at the wall
 BOOM_COLUMN = 5.8              # metres from the pivot out to the boom's column
 
@@ -41,6 +65,7 @@ NOZZLE_TOP = .23               # height of the nozzle caps of iron-flame-grate a
 FLAME_SCALE = .8               # flame-big is 6 m tall and 3 m wide; at .8 the column is 4.8 m, with the core inside it
 LIFT_HEIGHT = 1.6              # iron-lift-barrier is 1.6 m tall: it hides with its top 0.15 m under the road and rises by `LIFT_TRAVEL`
 LIFT_TRAVEL = 1.7
+BARRIER_TOP = 1.3              # iron-barrier-a is 1.3 m tall: a grate's beacon stands on it, because the descent runs on piers with nothing beside the barrier
 
 
 def inside_of(ctx, node):
@@ -60,7 +85,9 @@ def sites(ctx):
     m = ctx.marks
     return dict(jet_a=m['arena_end'] - 15, jet_b=m['arena_end'] - 6,                   # the sweep: the jets stand 43 m apart, the interval's gate behind the first and the next gate beyond the second are clear
                 lift_a=ctx.node_before(m['cut_a_entry'], 45.0), lift_b=ctx.node_before(m['cut_a_entry'], 25.0),
-                hammer_a=ctx.node_after(m['cut_exit'], 25.0), hammer_b=ctx.node_after(m['cut_exit'], 55.0))      # the backstage sweep: outside at its entry, inside at its exit, the boost pad between
+                hammer_a=ctx.node_after(m['cut_exit'], 25.0), hammer_b=ctx.node_after(m['cut_exit'], 55.0),      # the backstage sweep: outside at its entry, inside at its exit, the boost pad between
+                # the descent S after the headstock: the middle of each bend's second half (the crest lies behind, the grade is even there, so the plate lies flat on it)
+                grate_a=ctx.node_after(m['headstock'], 40.0), grate_b=ctx.node_after(m['headstock'], 87.0))     # the apexes of the S (nodes 194 and 204)
 
 
 def hazards(ctx):
@@ -70,7 +97,9 @@ def hazards(ctx):
             dict(id='canyon_lift_1', node=s['lift_a'], side=1, offset=0.0, reach=REACH['lift'], **LIFT),
             dict(id='canyon_lift_2', node=s['lift_b'], side=-1, offset=round(4 * BEAT, 3), reach=REACH['lift'], **LIFT),
             hammer(ctx, 'resonance_hammer_1', s['hammer_a'], -inside_of(ctx, s['hammer_a']), 0.0),
-            hammer(ctx, 'resonance_hammer_2', s['hammer_b'], inside_of(ctx, s['hammer_b']), round(8 * BEAT, 3))]
+            hammer(ctx, 'resonance_hammer_2', s['hammer_b'], inside_of(ctx, s['hammer_b']), round(8 * BEAT, 3)),
+            dict(id='hot_grate_1', node=s['grate_a'], side=inside_of(ctx, s['grate_a']), offset=0.0, **GRATE),
+            dict(id='hot_grate_2', node=s['grate_b'], side=inside_of(ctx, s['grate_b']), offset=round(5 * BEAT, 3), **GRATE)]
 
 
 def hammer(ctx, ident, node, side, offset):
@@ -88,6 +117,45 @@ def beacon(ctx, h, y, out):
     256 model components, tools/asset_import/presentation_assets.py), the cheapest of the telegraphs (beacon, creep of the hardware, painted field)."""
     x, z, heading = at(ctx.nodes, h['node'], -(h['length'] / 2 + 8.0), h['side'] * (wall(ctx, h['node']) + .8))
     out.append(entry(f"{h['id']}_beacon", 'iron-beacon', x, y, z, heading, scale=1.5, environment_animation=dict(type='timed', hazard=h['id'], lamp=True, fixed=True)))
+
+
+def road_y(P, node, along):
+    """Road height `along` metres past a node, across as many segments as it takes (Placer.node_y stays inside one)."""
+    n = len(P.nodes)
+    while True:
+        p, q = P.nodes[(node - 1) % n], P.nodes[node % n]
+        run = math.hypot(q['x'] - p['x'], q['z'] - p['z'])
+        if along < 0:
+            node, along = (node - 2) % n + 1, along + math.hypot(p['x'] - P.nodes[(node - 2) % n]['x'], p['z'] - P.nodes[(node - 2) % n]['z'])
+        elif along > run:
+            node, along = node % n + 1, along - run
+        else:
+            return p.get('y', 0) + (q.get('y', 0) - p.get('y', 0)) * (along / run if run else 0)
+
+
+def hot_grate(P, ctx, h, out):
+    """A Hot Grate from the A07 kit: GRATE_COLUMNS x GRATE_ROWS plates (iron-hot-grate, static), each with its glow layer (iron-hot-grate-glow, unlit, tinted by the
+    cycle, `glow`), cover exactly the footprint the grip window uses (`reach` from the barrier face, `length` along the road). Every plate lies on the grade at its own
+    middle (the descent falls about 9 %); the beacon stands on the barrier 8 m before the first plate (BEACON_AHEAD)."""
+    node, side, ident, half = h['node'], h['side'], h['id'], h['length'] / 2
+    across, tile = h['reach'] / GRATE_COLUMNS, h['length'] / GRATE_ROWS
+    k = 0
+    for row in range(GRATE_ROWS):
+        along = -half + (row + .5) * tile
+        front, back = road_y(P, node, along + tile / 2), road_y(P, node, along - tile / 2)
+        y, pitch = (front + back) / 2 + .005, round(math.atan2(back - front, tile), 4)
+        for column in range(GRATE_COLUMNS):
+            k += 1
+            x, z, heading = at(ctx.nodes, node, along, side * (wall(ctx, node) - (column + .5) * across))
+            cycle = dict(type='timed', hazard=ident, fixed=True)
+            out.append(entry(f'{ident}_plate_{k}', 'iron-hot-grate', x, round(y, 3), z, heading, scale=GRATE_SCALE, pitch=pitch, environment_animation=cycle))
+            out.append(entry(f'{ident}_glow_{k}', 'iron-hot-grate-glow', x, round(y + GLOW_UP * GRATE_SCALE, 3), z, heading, scale=GRATE_SCALE, pitch=pitch, unlit=True,
+                             environment_animation=dict(cycle, lamp=True, glow=True)))
+    # the beacon's own node (the road bends between it and the plate, a straight offset along the plate's heading would leave it beside the barrier)
+    there = ctx.node_before(node, half + BEACON_AHEAD.get(ident, 8.0))
+    bx, bz, heading = at(ctx.nodes, there, 0, side * (wall(ctx, there) + .35))
+    out.append(entry(ident + '_beacon', 'iron-beacon', bx, round(P.node_y(there) + BARRIER_TOP, 3), bz, heading, scale=1.5,
+                     environment_animation=dict(type='timed', hazard=ident, lamp=True, fixed=True)))
 
 
 def dress_hazards(P, ctx, track_hazards):
@@ -113,6 +181,8 @@ def dress_hazards(P, ctx, track_hazards):
             life.append(entry(ident, 'iron-resonance-hammer', px, round(y + h['pivot'], 3), pz, round(heading + turn, 4),
                               environment_animation=dict(type='timed', hazard=ident, swing=True, axis='x', sign=side)))
             beacon(ctx, h, y, life)
+        elif h['kind'] == 'grate':
+            hot_grate(P, ctx, h, life)
         elif ident.startswith('stage_jet'):
             if not P.at_node('jet_grate', 'iron-flame-grate', node, side * middle, face='road', spans=True):
                 raise RuntimeError(f'{ident}: the nozzle plate has no room')

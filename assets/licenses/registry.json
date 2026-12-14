@@ -1013,6 +1013,29 @@
       "source": "assets/source/tevy/pit-wall-v1-lod2.glb",
       "sha256": "a47743dbb7517311a02161cf6d5bc01d43075f598e705056f918977b3829cd1c",
       "modifications": "Textures, UVs and materials dropped, flat shaded, recoloured per track as vertex colours, size unchanged. Result: iron-pit-stand, razor-pit-stand, cath-pit-stand, tf-pit-stand, ff-pit-stand. Licence evidence: assets/licenses/tevy-pit-models.txt."
+    },
+    {
+      "id": "audio-grate-436470",
+      "name": "ShovelSizzle8_mod.MP3",
+      "creator": "rabban625",
+      "website": "Freesound",
+      "url": "https://freesound.org/people/rabban625/sounds/436470/",
+      "download": "https://cdn.freesound.org/previews/436/436470_2988281-hq.mp3",
+      "license": "CC0-1.0",
+      "license_file": "assets/audio/licenses/CC0-1.0.txt",
+      "source": "assets/audio/source/freesound/436470_2988281-hq.mp3",
+      "sha256": "d3a74aca49f12edb807d8df2808bc1d89ceb6d403489984d6f938aaa3618d3bb",
+      "original_filename": "ShovelSizzle8_mod.MP3",
+      "obtained_filename": "436470_2988281-hq.mp3",
+      "modifications": "44.1 kHz resampling, three segment trims (attack, tail, burst), bandpass EQ, gain staging, soft saturation, 6 ms / 70 ms fades; exact parameters in recipes.json (grate_hiss.wav, grate_warm.wav, grate_sizzle.wav)",
+      "provenance_note": "Page text: \"live recording of placing a hot metal shovel into some water to cool it off.\" (uploaded 2018-08-08, 3.9 s, mono 44.1 kHz, 587 downloads, rating 4.9 of 11) - a field recording by the uploader as far as the page says.",
+      "provenance_risk": "low",
+      "license_review": "L38 in docs/engineering/audio-sprint-4/14-licenses.md",
+      "runtime_outputs": [
+        "assets/audio/processed/worlds/iron_chorus/grate_hiss.wav",
+        "assets/audio/processed/worlds/iron_chorus/grate_warm.wav",
+        "assets/audio/processed/kart/grate_sizzle.wav"
+      ]
     }
   ],
   "local_assets": [

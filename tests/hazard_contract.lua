@@ -20,6 +20,7 @@ particlefx={play=function() end,stop=function() end,set_constant=function() end}
 sys={get_config_string=function(_,default) return default end,get_engine_info=function() return {is_debug=true} end}
 package.loaded['game.render.quality']={current=function() return {prop_distance=1,fire=1,smoke=1,sparks=1,rain=1,particles=1,crowd=1,crowd_rate=60,deco=1,storm=1} end}
 local gimmicks=require 'game.core.track.gimmicks'
+local zones=require 'game.core.track.zones'
 local events=require 'game.core.audio.events'
 local tuning=require 'game.core.kart.tuning'
 local query=require 'game.core.track.query'
@@ -105,9 +106,11 @@ local function safe_line(track,row)
             local forward=h.kind=='swing' and gimmicks.swing_state(h,t) or 0          -- the worst place along the road: under the bell, or in the middle of the footprint
             local k={x=node.x+math.sin(node.yaw)*forward+math.cos(node.yaw)*lateral,z=node.z+math.cos(node.yaw)*forward-math.sin(node.yaw)*lateral,
                 y=(node.y or 0)+.28,vx=0,vz=0,speed=0,yaw=node.yaw,grounded=true}
-            local session={karts={k},track={points=track.points,width=track.width,shoulder=track.shoulder,timed_hazards={h}},clock={time=t},hazard_hits={{}},bus=events.new()}
+            local session={karts={k},track={points=track.points,width=track.width,shoulder=track.shoulder,timed_hazards={h}},clock={time=t},hazard_hits={{}},zone_state={{}},bus=events.new()}
             events.on(session.bus,'hazard_hit',function() struck=true end)
             gimmicks.collide(session,1)
+            zones.grates(session,1)                                               -- a hot grate is a surface: it "hits" where it takes grip
+            if (k.grip_scale or 1)<1 or (k.traction_scale or 1)<1 then struck=true end
             if struck then return true end
         end
         return false

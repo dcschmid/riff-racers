@@ -1427,6 +1427,18 @@
     "factory": "env_iron_beacon",
     "track": "iron_chorus"
   },
+  "iron-hot-grate": {
+    "category": "environment",
+    "model": "assets/processed/metal/iron-hot-grate.glb",
+    "factory": "env_iron_hot_grate",
+    "track": "iron_chorus"
+  },
+  "iron-hot-grate-glow": {
+    "category": "environment",
+    "model": "assets/processed/metal/iron-hot-grate-glow.glb",
+    "factory": "env_iron_hot_grate_glow",
+    "track": "iron_chorus"
+  },
   "forge-crane": {
     "category": "environment",
     "model": "assets/processed/metal/forge-crane.glb",

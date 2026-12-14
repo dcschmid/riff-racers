@@ -143,7 +143,7 @@ class Assets(unittest.TestCase):
     @needs_history
     def test_the_real_runtime_has_no_unknown_origin_no_drift_and_no_released_sound_changed(self):
         rows = fa.audit_assets()
-        self.assertEqual(len(rows), 132)
+        self.assertEqual(len(rows), 135)                  # + the three hot grate sounds (Sprint 6 I01-T10, L38)
         self.assertEqual([r['source_path'] for r in rows if r['licence_row'] == 'UNKNOWN'], [])
         self.assertEqual([r['source_path'] for r in rows if r['hash_matches_manifest'] != 'yes'], [])
         self.assertEqual([r['source_path'] for r in rows if r['licence_text_in_repo'] != 'yes'], [])

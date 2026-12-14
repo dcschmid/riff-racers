@@ -111,6 +111,27 @@ class ContentValidation(unittest.TestCase):
             with self.subTest(case=change.__name__):
                 self.assertTrue(any(message in e for e in errors(change)),(change.__name__,errors(change)))
 
+    def test_a_hot_grate_stays_a_drivable_surface(self):
+        # Sprint 6 I01-T10: a grate (the Hot Grates) is a surface: no penalty or push, multipliers that leave a kart drivable, the burst's timing rules
+        grates=[i for i,h in enumerate(self.track['timed_hazards']) if h.get('kind')=='grate']
+        self.assertEqual(len(grates),2)
+        def errors(change):
+            track=copy.deepcopy(self.track); change(track['timed_hazards'][grates[0]])
+            return validator.validate(track,self.registry)
+        self.assertEqual(errors(lambda h:None),[])
+        def hit(h): h['penalty']=.8
+        def ice(h): h['grip']=.3
+        def stall(h): h['traction']=.2
+        def short(h): h['telegraph']=.8
+        def long_live(h): h['extended']=2.6; h['period']=8.0
+        def no_turn(h): h['lat']=2.0
+        def brake(h): h['speed']=.5
+        def drain(h): h['charge']=.5
+        for change,message in [(hit,'no penalty'),(no_turn,'lateral limit'),(ice,'grate grip'),(stall,'grate traction'),(short,'telegraph of at least 1.0 s'),(long_live,'design range'),
+                               (brake,'top speed scrub'),(drain,'drift charge')]:
+            with self.subTest(case=change.__name__):
+                self.assertTrue(any(message in e for e in errors(change)),(change.__name__,errors(change)))
+
     def test_expanded_geometry_stays_within_collision_budget(self):
         road,walls,ramps=geometry(self.track)
         total=1+len(road)+len(walls)+len(ramps)+len(route_geometry(self.track))+len(landmark_geometry(self.track))

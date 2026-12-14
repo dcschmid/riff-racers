@@ -273,6 +273,8 @@ def hazard_marks(track, cube, col):
     ink, field, border = col('hazard_gold', (.86, .64, .2)), col('hazard_field', (.07, .065, .09)), col('hazard_gold', (.86, .64, .2))
     pts = track['points']
     for h in track.get('timed_hazards', []):
+        if h.get('kind') == 'grate':
+            continue                     # a hot grate (Iron Chorus, Sprint 6 I01-T10) is its own footprint: its plates lie on the road and follow the grade, flat paint would not
         p, q = pts[h['node'] - 1], pts[h['node'] % len(pts)]
         yaw = math.atan2(q['x'] - p['x'], q['z'] - p['z'])
         half = p.get('width', track['width']) / 2

@@ -89,6 +89,13 @@ Use: Kerb rolling sound
 Source: https://freesound.org/people/bsumusictech/sounds/62652/
 License file: licenses/audio/CC0-1.0.txt
 
+ShovelSizzle8_mod.MP3
+Creator: rabban625
+License: CC0-1.0
+Use: Hot grate sizzle
+Source: https://freesound.org/people/rabban625/sounds/436470/
+License file: licenses/audio/CC0-1.0.txt
+
 industrial steam pipes hiss hum.flac
 Creator: kyles
 License: CC0-1.0

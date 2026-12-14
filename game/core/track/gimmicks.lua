@@ -7,6 +7,8 @@
 -- `burst` (a steam vent, an electric arc) is not a solid: it has the press cycle, and while it is live a kart inside its footprint loses speed (`penalty`) and is kicked sideways
 -- (`push`, m/s, toward the middle of the road), once per episode. Nothing stops the kart, so a hit costs a second and never the race.
 -- A hazard may carry `penalty` (a speed factor applied once per hit) on top of the push of the contact.
+-- `grate` (Sprint 6 I01-T10, Iron Chorus Hot Grates) is a strip of steel grating in the road that glows on the press cycle. It is not a solid and never a hit: while it is live
+-- a kart on the ground on it has less grip and traction (its `grip`, `steer` and `traction` multipliers, applied by track/zones.lua in the grip window), nothing else.
 local controller=require "game.core.kart.controller"
 local events=require "game.core.audio.events"
 local tuning=require "game.core.kart.tuning"
@@ -69,7 +71,7 @@ function M.extent(h,t)
         return bottom<(h.clear or 1.4) and h.reach or 0
     end
     local e=M.piston(h,t)
-    if h.kind=="press" or h.kind=="burst" then return e>=(h.solid or .7) and h.reach or 0 end
+    if h.kind=="press" or h.kind=="burst" or h.kind=="grate" then return e>=(h.solid or .7) and h.reach or 0 end
     return e>(h.creep or 0)/h.reach+.02 and e*h.reach or 0
 end
 function M.lane_active(lane,beat)
@@ -85,17 +87,24 @@ local function first_hit(session,id,h,k)
     events.emit(session.bus,"hazard_hit",{driver_id=id,hazard_id=h.id})
     return true
 end
--- Burst: a live footprint of `reach` metres from the wall and `length` along the road. A kart on the ground inside it is slowed and kicked toward the middle of the road once;
--- a kart in the air above it (a jump) is not touched.
+-- The floor footprint of a burst or a grate: `reach` metres from the wall and `length` along the road; a kart in the air above it (a jump) is not on it.
+local function on_floor(track,h,k)
+    local p=track.points[h.node]
+    local forward,lateral=landings.frame(track,h.node,k.x,k.z)
+    local wall=(p.width or track.width)/2+(p.shoulder or track.shoulder)-.25
+    return k.grounded and math.abs(forward)<h.length/2+tuning.radius*.5
+        and h.side*lateral>wall-h.reach-tuning.radius*.5 and h.side*lateral<wall+tuning.radius
+end
+-- A grate under this kart that is live now (zones.grates applies its multipliers).
+function M.on_grate(track,h,k,t)
+    return M.extent(h,t)>0 and on_floor(track,h,k)
+end
+-- Burst: a kart on the ground inside its live footprint is slowed and kicked toward the middle of the road once.
 local function burst_collide(session,id,k,track,h)
     local hits=session.hazard_hits[id]
     if M.extent(h,session.clock.time)<=0 then hits[h.id]=nil;return end
     local p=track.points[h.node]
-    local forward,lateral=landings.frame(track,h.node,k.x,k.z)
-    local wall=(p.width or track.width)/2+(p.shoulder or track.shoulder)-.25
-    local inside=k.grounded and math.abs(forward)<h.length/2+tuning.radius*.5
-        and h.side*lateral>wall-h.reach-tuning.radius*.5 and h.side*lateral<wall+tuning.radius
-    if not inside then hits[h.id]=nil;return end
+    if not on_floor(track,h,k) then hits[h.id]=nil;return end
     if first_hit(session,id,h,k) and h.push then
         k.vx,k.vz=k.vx-h.side*math.cos(p.yaw)*h.push,k.vz+h.side*math.sin(p.yaw)*h.push
         k.speed=math.sqrt(k.vx*k.vx+k.vz*k.vz)
@@ -125,6 +134,7 @@ function M.collide(session,id)
     for _,h in ipairs(track.timed_hazards or {}) do
         if h.kind=="swing" then swing_collide(session,id,k,track,h)
         elseif h.kind=="burst" then burst_collide(session,id,k,track,h)
+        elseif h.kind=="grate" then          -- not a solid: its grip loss is a surface (zones.grates)
         else
             local reach=M.extent(h,t)
             if reach>0 then

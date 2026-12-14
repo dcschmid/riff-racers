@@ -12,6 +12,7 @@ Models and numbers: [weather](weather.md), [weather-3.0](weather-3.0.md), [pit-s
 | 1 | Track grip zones (`track.json` `grip_zones`) | `core/track/zones.lua` | resets and sets `grip_scale`, `yaw_scale`, `charge_scale`; `on_ice` in a frost zone |
 | 2 | Road under this kart (global weather, or its band of the local surface) | `core/weather/gameplay.lua`, `lines.lua` | `grip_scale`, `yaw_scale`, `slide_scale`, `exit_scale`, `exit_time_scale`, `brake_scale`, `traction_scale`, `drift_steer_scale`, `lat_limit`, `speed_scale` |
 | 3 | Standing water | `core/weather/puddles.lua` | further loss inside a puddle, `yaw_kick` |
+| 3b | Hot grates (Iron Chorus, Sprint 6 I01-T10): a live `timed_hazards` entry of kind `grate` under a grounded kart | `core/track/zones.lua` (`zones.grates`, footprint `gimmicks.on_grate`) | `grip_scale`, `yaw_scale`, `traction_scale`, `speed_scale`, `charge_scale` (multiplied, after the road so the weather's slots survive), `lat_limit` (the lower of the road's and the grate's `lat`) |
 | 4 | Pit lane pace, tyre set (wear, compound, damage) | `main/runtime.lua` with `core/pit/tyres.lua` | `grip_scale`, `speed_scale`, `traction_scale`, `tyre_brake`, `slide_scale`, `yaw_scale` |
 
 ## Rules
@@ -31,7 +32,7 @@ Models and numbers: [weather](weather.md), [weather-3.0](weather-3.0.md), [pit-s
 |---|---|---|
 | Wet | Rain profiles of Iron Chorus, Razorline Riot, Cathedral of Ash (no heavy rain) and Machine Reign | composition, the wet set grips best, a rain track takes no snow |
 | Cold | Frostfire's snow profile and its three ice zones | composition on snow and on ice, the snow set grips best in snow, the snow track takes no rain |
-| Hot | **Does not exist.** No road or tyre temperature; brake disc glow is visual only | burning places grip like any other road |
+| Hot | No road or tyre temperature; brake disc glow is visual only. The one hot surface is the Hot Grates of Iron Chorus (row 3b): a fixed multiplier while the grate glows, the same for every kart and compound | burning places grip like any other road; `tests/iron_chorus.lua` (grate on/off, edge, air, middle, outside lane), `tests/hazard_contract.lua` (safe line) |
 
 A race in the game always has weather, drawn from the track's profile. Automated runs stay dry unless they ask (`app/race_options.lua`).
 

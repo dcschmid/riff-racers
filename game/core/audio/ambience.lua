@@ -39,7 +39,8 @@ local HAZARD_RANGE=120
 -- names carried the prefix, which only the metal_world_1 bank has: the presses and jets of Iron Chorus were requested from a bank that is not attached there and stayed silent, about 150 refused
 -- requests a race.)
 local CUES={press={telegraph={"structure_creak",.9},extended={"press_thud",1.2}},piston={strike={"steam_vent",1.1}},
-    steam={telegraph={"steam_vent",.45},strike={"steam_vent",1.2}},flame={telegraph={"spark_zap",.4},strike={"steam_vent",1.05}},arc={telegraph={"spark_zap",.5},strike={"spark_zap",1.3}}}      -- a burst hazard: a short hiss (a crackle of sparks for the arc and the flame's warning)
+    steam={telegraph={"steam_vent",.45},strike={"steam_vent",1.2}},flame={telegraph={"spark_zap",.4},strike={"steam_vent",1.05}},arc={telegraph={"spark_zap",.5},strike={"spark_zap",1.3}},
+    grate={telegraph={"grate_warm",.8},strike={"grate_hiss",1.1}}}      -- a burst hazard: a short hiss (a crackle of sparks for the arc and the flame's warning)
 -- The registered id of a cue name for a bank, or nil when the bank has none (such a cue is then skipped without a request).
 function M.cue_sound(bank,name)
     for _,id in ipairs({name,"mw_"..name}) do
@@ -48,8 +49,10 @@ function M.cue_sound(bank,name)
     end
 end
 -- The name of the cue set of a hazard (CUES key): a burst hazard names it itself (`cue`), a press is a press, a held hammer (a swing with a telegraph, I01-T09) creaks while it winds up and
--- thuds as it passes the low point like a press, everything else that is not a swing is a piston.
+-- thuds as it passes the low point like a press, a hot grate (I01-T10) has its own sizzle (a crackle while it warms up, a hiss as it goes live; not the steam vent, which Iron Chorus'
+-- stage jets play cue-free on a 10-beat cycle: rule R11), everything else that is not a swing is a piston.
 local function set_name(h)
+    if h.kind=="grate" then return "grate" end
     if h.kind=="burst" then return h.cue or "steam" end
     return (h.kind=="press" or h.kind=="swing") and "press" or "piston"
 end

@@ -196,6 +196,10 @@ local function census(profile, track_id, seed, wseed, scenario, wear)
                 events.on(s.bus, "jump_landing", function(d) bump("ramp", tostring(d.ramp_id or "none"), "landing:" .. tostring(d.quality), d.driver_id) end)
                 events.on(s.bus, "land", function(d) end)
                 events.on(s.bus, "hazard_hit", function(d) bump("hazard", tostring(d.hazard_id), "hit", d.driver_id) end)   -- S5-23 O-93: which drivers a timed hazard really touches
+                -- Sprint 6 I01-T10: a hot grate is a surface, not a hit: count who drives onto a live one, and who touches a wall within 2 s of it (the slide went too far)
+                local grate_at = {}
+                events.on(s.bus, "grate_enter", function(d) bump("hazard", tostring(d.hazard_id), "grate", d.driver_id); grate_at[d.driver_id] = {s.clock.time, tostring(d.hazard_id)} end)
+                events.on(s.bus, "wall_contact", function(d) local g = grate_at[d.driver_id]; if g and s.clock.time - g[1] <= 2 then bump("hazard", g[2], "wall_after", d.driver_id); grate_at[d.driver_id] = nil end end)
             end
             for i, d in ipairs(s.race.drivers) do
                 if d.passed ~= last_passed[i] then

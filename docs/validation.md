@@ -70,6 +70,7 @@ may write it. Rules, owners and the wet, cold and hot paths: [grip-contract](gri
   It must show without sound: the audio cues are an extra, because cooldowns drop some of them and pistons have none before the strike.
 * **Active**: the time the hazard can hurt. **Cooldown**: the harmless rest until the next telegraph, at least 0.5 s.
 * **Safe line**: each row (hazards less than 40 m apart) leaves at least 1.0 m of kart-centre positions that are never hit at any time.
+* A hot grate (kind `grate`, Iron Chorus Hot Grates) is a surface and never a hit: its safe line is where `zones.grates` takes no grip or traction, at any time.
 * A swinging bell has no telegraph: the moving bell is its warning. A held hammer (a `swing` with a `telegraph`, Iron Chorus Resonance Hammers) keeps the full contract: lamp, at least 1 s of warning, cooldown.
 * **Music**: lamps, shadows and movement are the same in any musical state, and a lit lamp stays four times brighter than a dark one ([av-contract](av-contract.md)).
 

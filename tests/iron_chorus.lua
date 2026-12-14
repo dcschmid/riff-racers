@@ -5,6 +5,7 @@ local runtime=require 'game.main.runtime'
 local manager=require 'game.core.race.manager'
 local events=require 'game.core.audio.events'
 local gimmicks=require 'game.core.track.gimmicks'
+local zones=require 'game.core.track.zones'
 local tuning=require 'game.core.kart.tuning'
 local query=require 'game.core.track.query'
 local world=require 'game.worlds.metal.world'
@@ -25,9 +26,9 @@ check(track.length>=1750 and track.length<=2000,'the lap is about 1.9 km long')
 
 -- Forge presses, canyon lifts and stage pyro: every trap leaves a free lane, telegraphs before it can hurt and stays on the beat grid.
 -- The presses and the lifts are solid `press` hazards (eight beats, 0.9 s lamp and creep); the pyro is a `burst` (ten beats, a telegraph of more than a second, a cost in speed and never a stop).
-local presses,lifts,jets,hammers=0,0,0,0
+local presses,lifts,jets,hammers,grates=0,0,0,0,0
 for _,h in ipairs(track.timed_hazards) do
-    check(h.kind=='press' or h.kind=='burst' or h.kind=='swing','Iron Chorus hazards are presses, lifts, flame jets and the Resonance Hammers')
+    check(h.kind=='press' or h.kind=='burst' or h.kind=='swing' or h.kind=='grate','Iron Chorus hazards are presses, lifts, flame jets, the Resonance Hammers and the Hot Grates')
     local p=track.points[h.node]
     local wall=(p.width or track.width)/2+(p.shoulder or track.shoulder)-.25
     check((p.width or track.width)-math.max(0,h.reach-(wall-(p.width or track.width)/2))>=4.4,h.id..': a free lane of at least 4.4 m remains')
@@ -87,6 +88,73 @@ for _,h in ipairs(track.timed_hazards) do
         check(seen>.45,h.id..': the hammer model swings the same way as its solid head')
         check(math.abs(part.position[2]-((p.y or 0)+h.pivot))<.01 and math.abs(math.sqrt((part.position[1]-p.x)^2+(part.position[3]-p.z)^2)-math.abs(h.lateral))<.05,h.id..': the model hangs at the pivot of its footprint')
         s.clock.time=0;s.hazard_hits[1]={}
+    elseif h.kind=='grate' then
+        -- Sprint 6 I01-T10 H2 Hot Grates, the heat slalom: a surface on the apex of each bend of the guitar descent S, over the middle of the road. While it glows a grounded
+        -- kart on it loses grip and traction, runs wide, scrubs top speed and charges a drift faster (zones.grates, the grip window), nothing else: no hit, no push, no speed
+        -- taken by itself, no reset; cold, in the air or on the outside lane (where the AI dodges to) it changes nothing.
+        grates=grates+1
+        check(math.abs(h.period*world.music.bpm/60-12)<.03 and h.telegraph>=1.0,h.id..': twelve beats with a telegraph of at least a second')
+        check(h.grip==.55 and h.traction==.65 and h.steer==1.08 and h.lat==6 and h.speed==.85 and h.charge==1.5 and h.penalty==nil and h.push==nil,
+            h.id..': the strong surface (grip .55, traction .65, steer 1.08, lateral 6 m/s^2, top speed .85, drift charge 1.5), never a hit')
+        do      -- on the apex: the side of the grate is the inside of its bend
+            local a,b,c=track.points[(h.node-3)%#track.points+1],p,track.points[h.node%#track.points+2]
+            local turn=math.atan2(c.x-b.x,c.z-b.z)-math.atan2(b.x-a.x,b.z-a.z)
+            turn=(turn+math.pi)%(2*math.pi)-math.pi
+            check((turn>0 and 1 or -1)==h.side,h.id..': on the apex (inside) of its bend')
+        end
+        check(h.node>=track.marks.headstock and h.node<=track.marks.guitar_end,h.id..': on the guitar descent')
+        local live,t_live=0
+        for t=0,h.period,.01 do if gimmicks.extent(h,t+h.offset)>0 then live=live+.01;t_live=t_live or t end end
+        check(live>=.6 and live<=2.0 and h.period-live-h.telegraph>=1.2,h.id..': live for '..string.format('%.2f',live)..' s per cycle with at least 1.2 s of quiet')
+        local function on(lateral,t,air)
+            s.clock.time=t;s.hazard_hits[1]={};stand(lateral);k.speed=20;k.vx,k.vz=math.sin(p.yaw)*20,math.cos(p.yaw)*20;k.grounded=not air
+            k.grip_scale,k.yaw_scale,k.traction_scale,k.lat_limit,k.speed_scale,k.charge_scale=nil,nil,nil,nil,nil,nil
+            local x,z,hit=k.x,k.z,false
+            events.on(s.bus,'hazard_hit',function(d) if d.hazard_id==h.id then hit=true end end)
+            gimmicks.collide(s,1);zones.grates(s,1)
+            check(not hit and k.speed==20 and k.x==x and k.z==z,h.id..': a grate is never a hit and never moves or slows a kart by itself')
+            return k.grip_scale,k.traction_scale,k.yaw_scale,k.lat_limit,k.speed_scale,k.charge_scale
+        end
+        local hot=t_live+h.offset+.2
+        local entries=0
+        events.on(s.bus,'grate_enter',function(d) if d.hazard_id==h.id then entries=entries+1 end end)
+        s.zone_state[1]={}
+        local g,tr,st,lat,sp,ch=on(h.side*(wall-h.reach/2),hot)
+        check(math.abs(g-.55)<1e-9 and math.abs(tr-.65)<1e-9 and math.abs(st-1.08)<1e-9 and lat==6 and math.abs(sp-.85)<1e-9 and math.abs(ch-1.5)<1e-9,
+            h.id..': a glowing grate takes grip and traction from a kart on it, caps its cornering, scrubs its top speed and charges its drift')
+        on(h.side*(wall-h.reach/2),hot+.05)
+        check(entries==1,h.id..': grate_enter fires once per entry ('..entries..')')
+        check(on(h.side*(wall-h.reach+tuning.radius*.5+.05),hot)~=nil,h.id..': a kart with a wheel on the inner edge of the plate is on it')
+        check(on(0,hot)~=nil,h.id..': the middle of the road is on the grate (the apex line has to choose)')
+        check(on(-h.side*2.2,hot)==nil and on(-h.side*6,hot)==nil,h.id..': the outside lanes (the AI dodge lane at 2.2 m) stay normal road')
+        check(on(h.side*(wall-h.reach/2),h.offset+.2)==nil,h.id..': a cold grate is normal road')
+        check(on(h.side*(wall-h.reach/2),hot,true)==nil,h.id..': a kart in the air over it is not touched')
+        local function road_at(node,metres)          -- road height `metres` along the lap from a node (query.height takes a fraction of one segment)
+            local n=#track.points
+            while metres<0 do node=(node-2)%n+1;metres=metres+track.points[node].length end
+            while metres>track.points[node].length do metres=metres-track.points[node].length;node=node%n+1 end
+            return query.height(track,node,metres/track.points[node].length)
+        end
+        -- what you see is where it grips: the plates (and their glow layers) cover the footprint, lie on the grade, and the glow follows the cycle
+        local plates,glows,beacon,lo,hi=0,0,false,math.huge,-math.huge
+        for _,e in ipairs(require('game.worlds.metal.life')) do
+            local c=e.environment_animation
+            if c and c.hazard==h.id then
+                local dx,dz=e.position[1]-p.x,e.position[3]-p.z
+                local along,lateral=dx*math.sin(p.yaw)+dz*math.cos(p.yaw),dx*math.cos(p.yaw)-dz*math.sin(p.yaw)
+                if e.asset=='iron-hot-grate' then
+                    plates=plates+1;lo,hi=math.min(lo,along),math.max(hi,along)
+                    check(math.abs(h.side*lateral-(wall-h.reach/2))<.05 and math.abs(e.scale*6-h.reach)<.01,h.id..': a plate spans the footprint across the road')
+                    check(e.pitch and math.abs(e.pitch-math.atan2(road_at(h.node,along-4)-road_at(h.node,along+4),8))<.02,h.id..': a plate lies on the grade')
+                    check(math.abs(e.position[2]-.005-road_at(h.node,along))<.05,h.id..': a plate lies on the road')
+                elseif e.asset=='iron-hot-grate-glow' then glows=glows+1;check(c.lamp and c.glow and e.unlit,h.id..': the glow layer is lit by the cycle')
+                elseif e.asset=='iron-beacon' then beacon=c.lamp==true end
+            end
+        end
+        check(plates==2 and glows==2 and beacon,h.id..': two plates, two glow layers and a beacon')
+        local tile=h.length/2
+        check(math.abs(lo-tile/2+h.length/2)<.05 and math.abs(hi+tile/2-h.length/2)<.05,h.id..': the plates cover the length of the footprint')
+        s.clock.time=0;s.hazard_hits[1]={};k.grip_scale,k.yaw_scale,k.traction_scale,k.lat_limit,k.speed_scale,k.charge_scale=nil,nil,nil,nil,nil,nil
     else
         jets=jets+1
         check(h.cue=='flame' and h.penalty and h.penalty>=.8 and (h.push or 0)<=6,h.id..': a flame jet costs a little speed and kicks softly')
@@ -108,6 +176,15 @@ check(presses>=5,'the Steelworks has at least five presses')
 check(lifts==2,'two lifting road barriers stand in the Amp Canyon')
 check(jets==2,'two stage pyro jets stand in the arena sweep')
 check(hammers==2,'two Resonance Hammers stand in the backstage sweep')
+check(grates==2,'two Hot Grates lie in the guitar descent S')
+do      -- the heat slalom: the two grates lie on opposite apexes, far enough apart to change sides (two rows of the hazard contract), the second 5 beats behind the first
+    local g={}
+    for _,h in ipairs(track.timed_hazards) do if h.kind=='grate' then g[#g+1]=h end end
+    table.sort(g,function(a,b) return a.node<b.node end)
+    local gap=track.points[g[2].node].distance-track.points[g[1].node].distance
+    check(g[1].side==-g[2].side and gap>40 and gap<60,'the Hot Grates lie on opposite apexes 40-60 m apart ('..string.format('%.1f',gap)..' m)')
+    check(math.abs((g[2].offset-g[1].offset)*world.music.bpm/60-5)<.03,'the second grate runs five beats behind the first')
+end
 
 -- Shortcuts: the Foundry Lane (a walled ground corridor) and the Backstage Bridge (Sprint 6 I01-T06: walled ramps, an open deck over a closed pit) sit between
 -- mandatory gates, never skip one and save time on the map.

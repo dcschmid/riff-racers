@@ -560,6 +560,17 @@
     "true_peak_db": -13.664452406550563,
     "quality": 6
   },
+  "assets/audio/processed/kart/grate_sizzle.wav": {
+    "output": "assets/audio/processed/kart/grate_sizzle.ogg",
+    "source_sha256": "201e52063bbc3dfec9d66a3aba4e37c0e83b35f46d179c091c0482a3701950f7",
+    "sha256": "73a6dce565f2f63249f3af5b9d0f1ab1ec75dcc65a10aaeb5afec2f0bc0df585",
+    "duration": 0.5,
+    "sample_rate": 44100,
+    "channels": 1,
+    "bytes": 9924,
+    "true_peak_db": -15.983696391299883,
+    "quality": 6
+  },
   "assets/audio/processed/kart/landing/airtime.wav": {
     "output": "assets/audio/processed/kart/landing/airtime.ogg",
     "source_sha256": "f6ed3405e146e9a96ede1c0a1c97ada5d63d240c718c89d9741c2ccfb61af873",
@@ -888,6 +899,28 @@
     "channels": 1,
     "bytes": 20875,
     "true_peak_db": -17.190963064562936,
+    "quality": 6
+  },
+  "assets/audio/processed/worlds/iron_chorus/grate_hiss.wav": {
+    "output": "assets/audio/processed/worlds/iron_chorus/grate_hiss.ogg",
+    "source_sha256": "631d61e1b8c735fc0ea9eb32af3d0c1927e57db44afd10e1e05d5e827bccad95",
+    "sha256": "9b3e46a1231103ffa20dd2331928688610bd64721254804433db6d26d9e985af",
+    "duration": 1.6,
+    "sample_rate": 44100,
+    "channels": 1,
+    "bytes": 21767,
+    "true_peak_db": -18.075204513638756,
+    "quality": 6
+  },
+  "assets/audio/processed/worlds/iron_chorus/grate_warm.wav": {
+    "output": "assets/audio/processed/worlds/iron_chorus/grate_warm.ogg",
+    "source_sha256": "a66cb1ac37f9076eed8bf7a49c87edb32cd7d9ac7a023091b9b57446dd02356b",
+    "sha256": "a3b361c49af508238e488c1dee48ba61e6750b43e6f5b313f11dfbb5335f2216",
+    "duration": 1.1,
+    "sample_rate": 44100,
+    "channels": 1,
+    "bytes": 16020,
+    "true_peak_db": -23.785413899794246,
     "quality": 6
   },
   "assets/audio/processed/worlds/iron_chorus/machinery.wav": {

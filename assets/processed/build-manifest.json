@@ -1,5 +1,5 @@
 {
-  "track_geometry_sha256": "78405b19dc86d3d45b93b05430799a09c26c3b2b6b826c73c72ca9e50a2d4668",
+  "track_geometry_sha256": "31d3bf0753d63dd687f9fa26c2ec6f27849cd9dc8bc68d5afe897e042a0a7095",
   "landmark_sources_sha256": {
     "assets/processed/metal/amp-gantry.glb": "b85fcccac0463118c6385233055ddc09033ca7962ddef9400cca0ab52903a695",
     "assets/processed/metal/amp-rack-tower.glb": "de3508aa0cfe9ccbefb5253e03f7b639b40f50108d0e4bcb9d65d04da66817f0",
@@ -101,13 +101,13 @@
     "assets/processed/metal/tour-bus.glb": "527079d9b73554d1da081ae9397b0b7bb37e6b4a91d4fc9f56cd1373bb3ba21e"
   },
   "builder_sha256": "ddd1fd38a778caf115ac059fff873aa53accffb7a8779103fdcecb7f57153550",
-  "props_sha256": "b20c81d32dae5a50a72c936c6da54d85ec13a68c800905ed04dc6a96cceac8da",
+  "props_sha256": "7c910809190a758437ce6c200f0cd9ba21a0442ebf8b19bc21c42d4a3e26f897",
   "generator_sha256": "fc834f0af98e6f7ea72c326feb6208e1b814aa4ae56376cc86074fe17bbeb1a4",
   "modules_sha256": {
     "circuit_features": "3289b713b3023b9f7630612444cc5b1d05aed0690ba8ef1e601a96570506566e",
     "circuit_chunks": "7035600792a18bbb0ae6c3a0dfb61073429fbf002ce6b4d28af9819dd7843de9",
     "circuit_wear": "1a06c996f1f9a618e0a3e033347e4abc35f05d006d5ef0f9325e6e3712faf1c5",
-    "circuit_masonry": "95ffd57bacead35114e52634fabc64cea04950080b104bbeba490531d3220a74",
+    "circuit_masonry": "66e3c8d4d32c5ca7e28ee7d55d431d65629910fb2713f664a5f6bd76ca997b58",
     "track_geometry": "eb6c64dcc3f42592bea8363a97046bc9c5f4bdb5aae706f06468fb0b4983fa3e"
   },
   "chunk_triangles": {

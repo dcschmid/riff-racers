@@ -200,6 +200,8 @@ def license_rule(source, inv, approved, music=None):
         a = approved[source]
         gen = a['generator_or_recording'] or ''
         return a['license_ref'], gen, 'approved-assets.csv'
+    if source.endswith(('worlds/iron_chorus/grate_hiss.ogg', 'worlds/iron_chorus/grate_warm.ogg', 'kart/grate_sizzle.ogg')):
+        return 'L38', 'recipes.json cut of Freesound 436470 (Sprint 6 I01-T10, the Hot Grates)', 'recipes.json + registry.json pack audio-grate-436470'
     if source.endswith('kart/drift/surface_kerb.ogg'):
         return 'L37', 'recipe kerb_rumble (kerb-candidates.json): Freesound 62652 + a grain of Kenney Impact Sounds (L32)', 'kerb-candidates.json + registry.json pack audio-kerb-62652'
     row = inv.get(source)
@@ -243,7 +245,7 @@ def ear_status(source, approved, inv, kerb_ok, music=None):
 LICENSE_TEXT = {
     'L20': ['docs/audio-production/licenses/ace-step-MIT.txt', 'docs/audio-production/licenses/GENERATED_OUTPUTS.md'], 'L21': ['docs/audio-production/licenses/stable-audio-community.txt'],
     'L30': ['assets/audio/licenses/CC0-1.0.txt'], 'L31': ['assets/audio/licenses/CC0-1.0.txt'], 'L32': ['assets/audio/licenses/kenney-impact.txt'], 'L34': ['assets/audio/licenses/CC0-1.0.txt'],
-    'L36': ['assets/audio/licenses/CC0-1.0.txt'], 'L37': ['assets/audio/licenses/CC0-1.0.txt'],
+    'L36': ['assets/audio/licenses/CC0-1.0.txt'], 'L37': ['assets/audio/licenses/CC0-1.0.txt'], 'L38': ['assets/audio/licenses/CC0-1.0.txt'],
 }
 
 

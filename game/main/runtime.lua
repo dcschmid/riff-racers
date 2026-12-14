@@ -222,6 +222,7 @@ function M.step(session,input,dt,autoplay,player_inputs)
         kart.road_gameplay=road
         weather_gameplay.apply(kart,road)
         puddles.kart(session,i,kart,dt)
+        zones.grates(session,i)                                         -- a live hot grate (Iron Chorus) is part of the road under this kart
         -- Pit pace (the lane's own speed) and the racer's rubber reach the kart through the same caller
         -- slots the road uses; a dry road and a racing racer leave both at 1 (nothing changed).
         if kart.pit_pace then

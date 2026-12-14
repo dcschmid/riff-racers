@@ -75,10 +75,12 @@ local function recovery_spots(track,s)
     local hit
     events.on(s.bus,'hazard_hit',function(d) hit=d.hazard_id end)
     local k=s.karts[1]
+    -- a hot grate (I01-T10) is a surface: a recovery spot on a live one would start a kart without grip, so it counts like a hit
     local function stand(p)
         k.x,k.z,k.y,k.yaw,k.vx,k.vz,k.speed,k.grounded=p.x,p.z,p.y,p.yaw,0,0,0,true
         for key in pairs(s.hazard_hits[1]) do s.hazard_hits[1][key]=nil end
         hit=nil;gimmicks.collide(s,1)
+        for _,h in ipairs(track.timed_hazards) do if h.kind=='grate' and gimmicks.on_grate(track,h,k,s.clock.time) then hit=h.id end end
         return hit
     end
     local seen,bad={},nil

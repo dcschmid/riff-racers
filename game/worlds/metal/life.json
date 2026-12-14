@@ -430,6 +430,188 @@
   }
  },
  {
+  "id": "hot_grate_1_plate_1",
+  "asset": "iron-hot-grate",
+  "position": [
+   79.39,
+   12.596,
+   394.02
+  ],
+  "yaw": 1.4277,
+  "scale": 2.0625,
+  "pitch": 0.0536,
+  "environment_animation": {
+   "type": "timed",
+   "hazard": "hot_grate_1",
+   "fixed": true
+  }
+ },
+ {
+  "id": "hot_grate_1_glow_1",
+  "asset": "iron-hot-grate-glow",
+  "position": [
+   79.39,
+   12.669,
+   394.02
+  ],
+  "yaw": 1.4277,
+  "scale": 2.0625,
+  "pitch": 0.0536,
+  "unlit": true,
+  "environment_animation": {
+   "type": "timed",
+   "hazard": "hot_grate_1",
+   "fixed": true,
+   "lamp": true,
+   "glow": true
+  }
+ },
+ {
+  "id": "hot_grate_1_plate_2",
+  "asset": "iron-hot-grate",
+  "position": [
+   87.556,
+   12.014,
+   395.197
+  ],
+  "yaw": 1.4277,
+  "scale": 2.0625,
+  "pitch": 0.0873,
+  "environment_animation": {
+   "type": "timed",
+   "hazard": "hot_grate_1",
+   "fixed": true
+  }
+ },
+ {
+  "id": "hot_grate_1_glow_2",
+  "asset": "iron-hot-grate-glow",
+  "position": [
+   87.556,
+   12.086,
+   395.197
+  ],
+  "yaw": 1.4277,
+  "scale": 2.0625,
+  "pitch": 0.0873,
+  "unlit": true,
+  "environment_animation": {
+   "type": "timed",
+   "hazard": "hot_grate_1",
+   "fixed": true,
+   "lamp": true,
+   "glow": true
+  }
+ },
+ {
+  "id": "hot_grate_1_beacon",
+  "asset": "iron-beacon",
+  "position": [
+   48.514,
+   14.3,
+   400.274
+  ],
+  "yaw": 1.5586,
+  "scale": 1.5,
+  "environment_animation": {
+   "type": "timed",
+   "hazard": "hot_grate_1",
+   "lamp": true,
+   "fixed": true
+  }
+ },
+ {
+  "id": "hot_grate_2_plate_1",
+  "asset": "iron-hot-grate",
+  "position": [
+   126.026,
+   8.296,
+   395.518
+  ],
+  "yaw": 1.4277,
+  "scale": 2.0625,
+  "pitch": 0.0971,
+  "environment_animation": {
+   "type": "timed",
+   "hazard": "hot_grate_2",
+   "fixed": true
+  }
+ },
+ {
+  "id": "hot_grate_2_glow_1",
+  "asset": "iron-hot-grate-glow",
+  "position": [
+   126.026,
+   8.368,
+   395.518
+  ],
+  "yaw": 1.4277,
+  "scale": 2.0625,
+  "pitch": 0.0971,
+  "unlit": true,
+  "environment_animation": {
+   "type": "timed",
+   "hazard": "hot_grate_2",
+   "fixed": true,
+   "lamp": true,
+   "glow": true
+  }
+ },
+ {
+  "id": "hot_grate_2_plate_2",
+  "asset": "iron-hot-grate",
+  "position": [
+   134.191,
+   7.493,
+   396.695
+  ],
+  "yaw": 1.4277,
+  "scale": 2.0625,
+  "pitch": 0.097,
+  "environment_animation": {
+   "type": "timed",
+   "hazard": "hot_grate_2",
+   "fixed": true
+  }
+ },
+ {
+  "id": "hot_grate_2_glow_2",
+  "asset": "iron-hot-grate-glow",
+  "position": [
+   134.191,
+   7.565,
+   396.695
+  ],
+  "yaw": 1.4277,
+  "scale": 2.0625,
+  "pitch": 0.097,
+  "unlit": true,
+  "environment_animation": {
+   "type": "timed",
+   "hazard": "hot_grate_2",
+   "fixed": true,
+   "lamp": true,
+   "glow": true
+  }
+ },
+ {
+  "id": "hot_grate_2_beacon",
+  "asset": "iron-beacon",
+  "position": [
+   115.38,
+   11.024,
+   385.165
+  ],
+  "yaw": 1.2182,
+  "scale": 1.5,
+  "environment_animation": {
+   "type": "timed",
+   "hazard": "hot_grate_2",
+   "lamp": true,
+   "fixed": true
+  }
+ },
+ {
   "id": "flame_0",
   "asset": "flame-big",
   "position": [

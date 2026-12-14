@@ -33,6 +33,24 @@ Full report: [../iron-chorus-gameplay-pass.md](../iron-chorus-gameplay-pass.md).
   collider radius 1.75 m) hangs 3.45 m inside the barrier face: it covers the shoulder and 2 m of asphalt and leaves no gap at the wall; the middle 11.4 m with the `backstage_boost`
   pad are never touched (`tests/hazard_contract.lua` safe line). Hardware: `iron-hammer-boom` (gallows behind the barrier), `iron-resonance-hammer`, `iron-beacon`; cues of the press set
   (creak while it winds up, thud at the low point). The interval recovery point of the sweep moved behind the second hammer (`hammer_exit`, node 315).
+- **Hot Grates (Sprint 6 I01-T10, H2): the heat slalom.** `hot_grate_1` (node 194, apex of the first bend, side -1) and `hot_grate_2` (node 204, apex of the second bend, side +1,
+  5 beats later) in the gentle S of the guitar descent on piers, right after the two fire fret pads (the left pad lines a kart up for the first apex, the right one for its cold outside).
+  Kind `grate`, a surface and never a hit. Twelve beats: dark (cooldown, 2.1 s), beacon on the barrier lit and the slots pulsing dull red (warning, 1.4 s until it can act), full
+  orange glow (live, 1.4 s). Footprint 12.375 m from the inner barrier face (the kart's centre is on it from 1.05 m past the middle) and 16.5 m along the road, so each grate covers
+  its apex and the middle; the outside of each bend stays cold (6.2 m of kart positions, `tests/hazard_contract.lua`; the grates are 47 m apart, two rows of the contract, room
+  to change sides). The second grate runs 5 beats (2.03 s, about the time between them at racing speed) behind the first: the heat runs down the S with the pack. Dark means cut
+  both apexes, glowing means slalom round them. While live a grounded kart on it has grip x0.55, traction x0.65, steering x1.08, at most 6 m/s^2 of lateral acceleration (`lat`,
+  the wet road's `lat_limit` slot), 85 % of its top speed (`speed`, the slush slot: the slide scrubs speed) and a drift that charges 1.5 times as fast (`charge`, the slot of the
+  grip zones: the reward for drifting across a glowing apex), applied by `zones.grates` in the grip window after the road ([grip-contract](../grip-contract.md), row 3b). Nothing
+  is reset or pushed. Line probe (`REPORTS/I01_T10_evidence/probe/slalom_probe.lua`, behind the pads, real runtime): cold the apex line takes 4.20 s from node 192 to 214, through
+  the heat wave 4.48 s, the tight dodge round both plates 4.45 s, no wall contact; owner 2026-12-13 ("stärker ... spannend"), the first placement on the outside lanes cost the
+  AI nothing and a player 0.03 s. Hardware: two plates of the A07 kit per grate (`iron-hot-grate` + `iron-hot-grate-glow` at scale 2.0625, each tipped to the 9 % grade with the
+  life entry's `pitch`, the glow with `lamp` + `glow`; two, not more, because the race collection has room for 256 model components), beacon `iron-beacon` on the inner barrier
+  (26 m ahead of the first grate, on the flat headstock where it shows from the neck, 8 m ahead of the second). No painted footprint (`circuit_masonry.hazard_marks` skips
+  grates, flat paint would float on the grade) and the barrier stays closed (`metal_props.piston_mouths`).
+  Sound: its own sizzle from one CC0 field recording (Freesound 436470, a hot shovel in water; L38): `grate_warm` crackles while it warns, `grate_hiss` hisses as it goes live
+  (ambience cue set `grate`, not the steam vent, which the stage jets play cue-free on a 10-beat cycle: rule R11), and the player's tyres hiss (`grate_sizzle`, `feedback.lua`
+  on `grate_enter`) when the kart drives onto a glowing grate. Not yet heard by the owner.
 - **Shortcuts and ramps.** `palette.masonry = 'steel'`: the mouths of the Foundry Lane and the Backstage Bridge are a painted lane that splits off the road (no dark patch), the barrier ends in striped terminals, the Speaker Jump ramps stand on steel bodies with solid cheeks and a repaved, painted approach.
 - **Life.** The gantry crane and the ladle gantry roll on their rails, four pit mechanics turn, the forge gear turns (a negative animation speed used to stand still).
 
