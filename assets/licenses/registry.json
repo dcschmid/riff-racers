@@ -1421,6 +1421,14 @@
       "source": "Blender master assets/blender/metal/backstage-step-board.blend, made in the live Blender MCP session (Sprint 6 I01-T08) from the project's own foundry-lane-board master; no third-party geometry",
       "output": "assets/processed/metal/backstage-step-board.glb",
       "modifications": "Name board of the Backstage Step (route backstage_step, jump B of Iron Chorus), spanning the route over its kicker: the foundry-lane-board frame, posts and two orange chevrons kept (8.4 m), its letters replaced by BACKSTAGE (0.8 scale) / STEP in the same slanted stroke style (gold; new strokes for B, A, C, K, S, T, G, E, P), dark board face, orange frame; one Surface material with COLOR_0 vertex colours, no textures, 764 triangles, joined into one mesh for export. foundry-lane-board itself is unchanged; assets/source unchanged."
+    },
+    {
+      "id": "iron-chorus-pit-stand-deck-i01-t13",
+      "creator": "Project contributors",
+      "license": "LicenseRef-Project-Original",
+      "source": "Blender master assets/blender/metal/iron-pit-stand-deck.blend, made in the live Blender MCP session (Sprint 6 I01-T13); own geometry, no third-party geometry",
+      "output": "assets/processed/metal/iron-pit-stand-deck.glb",
+      "modifications": "Raised steel deck that carries one grandstand-iron (and its spectator layer) 5.0 m above the ground behind the Iron Chorus pit garages: the grandstand-iron footprint (16.8 x 15.6 m, same origin and front), a 0.45 m charcoal deck plate, twelve steel columns on footing pads, beams under the deck, X bracing on the back and both sides, an ember/charcoal front fascia with a gold cap and three work lamps, in the grandstand-iron palette; one Surface material with COLOR_0 vertex colours, no textures, 732 triangles. grandstand-iron itself is unchanged; assets/source unchanged."
     }
   ]
 }

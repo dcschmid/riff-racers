@@ -232,8 +232,14 @@ Infrastructure for later pit stops; **no pit-stop mechanics, speed limit or AI u
   no second finish line and no way to count a lap twice. Respawns inside the lane belong to the gate before them and grant nothing.
 - **Collision.** Closed walls on both sides, with the entry and the merge as the only openings (`track_mouths` seals the barrier on both sides of the openings); lane
   respawns and the barrier flood-fill in `tests/test_containment.py` prove no way in or out.
-- **Dressing.** The main grandstand stays on the east side; the stand behind the pit wall is staggered (`pit_back_stand`) where the lane intrudes; crew, tool carts, tyre racks, screens, masts and gantries
-  are kit instances (platforms at bays 1, 3, 5 and 9). Emissive parts keep the Surface alpha codes.
+- **Dressing.** The main grandstand stays on the east side; crew, tool carts, tyre racks, screens, masts and gantries
+  are kit instances (platforms at bays 1, 3, 5 and 9). Emissive parts keep the Surface alpha codes. (The `pit_back_stand` row named here before never placed a stand: its node range wrapped
+  past the finish line and was empty. Removed in I01-T13.)
+- **Steel grandstand behind the bays (Sprint 6 I01-T13, 2026-12-14).** The twelve bays now stand along a steel grandstand: seven `grandstand-iron` (with their spectator layers A/B/C,
+  `fill_stands`) on raised steel decks `iron-pit-stand-deck` (new, 732 triangles, own geometry, live Blender MCP), the deck plate 5.0 m up so the lowest terrace clears the garage roofs
+  and the stand reads over the garage row from the start straight and from the lane. Fronts 0.4 m behind the garages (x -47.8 origin, z -57.6 ... 45.6, pitch 17.2 m), a giant speaker
+  tower at each end; the yard racks, masts, banners and towers that stood there are gone (`behind()` in `iron_chorus_dress_pit.py`). Purely visual: no collider, the stand fronts are
+  8.6 m behind the bay counter wall (the collision line); lane, bays, markers, walls, pit state and nav are unchanged. Stand triangles 232,524 -> 322,950 (budget 800,000).
 
 ## Gameplay features
 

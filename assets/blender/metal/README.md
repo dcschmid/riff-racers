@@ -625,6 +625,7 @@ counts are measurements, not limits. The daylight sky master is `sky-iron-day.bl
 | iron-barrier-a | 0.7 × 1.3 × 4.5 | 376 | road wall kit |
 | iron-barrier-b | 0.7 × 1.6 × 4.5 | 392 | road wall kit |
 | iron-leap-board | 5.0 × 6.8 × 0.7 | 436 | Iron Leap name board beside the risk ramp of the Speaker Jump (Sprint 6 I01-T07) |
+| iron-pit-stand-deck | 16.9 × 5.1 × 15.9 | 732 | steel deck under a `grandstand-iron` (same origin and front, stand at y 5.0) behind the pit garages (Sprint 6 I01-T13) |
 | jump-arch | 44.2 × 26.1 × 5.1 | 6,268 | Speaker Jump |
 | lava-pool | 17.0 × 0.3 × 16.6 | 272 | Steelworks |
 | light-mast | 7.2 × 19.3 × 2.4 | 1,476 | floodlight masts |

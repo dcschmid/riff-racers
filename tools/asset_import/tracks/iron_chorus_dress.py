@@ -713,9 +713,8 @@ def dress(P, ctx):
         if item:
             P.gears.append(item)
     dress_pit(P, ctx)                                          # the Festival Service Lane: walls, bays, gantries, platforms, crew and props
-    a_lo, _ = ctx.zone('arena')
-    p_lo, _ = ctx.zone('pit')
-    wall_seq(P, ctx, 'pit_back_stand', lite, p_lo + 2, a_lo + 12, 46.0, sides=(-1,))      # a second tier of stands behind the service yard keeps the west side of the arena full
+    # (I01-T13) the old `pit_back_stand` row here never placed a stand (the pit zone 363-368 lies before the arena 1-53, so its node range
+    # was empty); the stand row behind the bays is now `behind()` in iron_chorus_dress_pit.py, on raised decks.
     seal_mouths(P, track, pit=True, kinds=('corridor', 'bridge'))       # the Backstage Bridge (I01-T06) keeps its mouth seals
     fill_stands(P)
     infield(P, track, rng)

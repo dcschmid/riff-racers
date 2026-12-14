@@ -11310,126 +11310,6 @@
    ]
   },
   {
-   "id": "pit_yard_1_1",
-   "asset": "assets/processed/metal/iron-pit-tire-rack.glb",
-   "position": {
-    "x": -46.8,
-    "y": 0.0,
-    "z": -60.999
-   },
-   "yaw": 1.5708
-  },
-  {
-   "id": "pit_yard_mast_1_1",
-   "asset": "assets/processed/metal/iron-pit-light-mast.glb",
-   "position": {
-    "x": -47.6,
-    "y": 0.0,
-    "z": -55.999
-   },
-   "yaw": 1.5708
-  },
-  {
-   "id": "pit_yard_2_1",
-   "asset": "assets/processed/metal/iron-pit-service-rack.glb",
-   "position": {
-    "x": -46.8,
-    "y": 0.0,
-    "z": -40.999
-   },
-   "yaw": 1.5708
-  },
-  {
-   "id": "pit_yard_mast_2_1",
-   "asset": "assets/processed/metal/iron-pit-light-mast.glb",
-   "position": {
-    "x": -47.6,
-    "y": 0.0,
-    "z": -35.999
-   },
-   "yaw": 1.5708
-  },
-  {
-   "id": "pit_yard_3_1",
-   "asset": "assets/processed/metal/flight-case-stack-b.glb",
-   "position": {
-    "x": -46.8,
-    "y": 0.0,
-    "z": -20.999
-   },
-   "yaw": 1.5708
-  },
-  {
-   "id": "pit_yard_mast_3_1",
-   "asset": "assets/processed/metal/iron-pit-light-mast.glb",
-   "position": {
-    "x": -47.6,
-    "y": 0.0,
-    "z": -15.999
-   },
-   "yaw": 1.5708
-  },
-  {
-   "id": "pit_yard_4_1",
-   "asset": "assets/processed/metal/iron-pit-tire-rack.glb",
-   "position": {
-    "x": -46.8,
-    "y": 0.0,
-    "z": -0.999
-   },
-   "yaw": 1.5708
-  },
-  {
-   "id": "pit_yard_mast_4_1",
-   "asset": "assets/processed/metal/iron-pit-light-mast.glb",
-   "position": {
-    "x": -47.6,
-    "y": 0.0,
-    "z": 4.001
-   },
-   "yaw": 1.5708
-  },
-  {
-   "id": "pit_yard_5_1",
-   "asset": "assets/processed/metal/iron-pit-service-rack.glb",
-   "position": {
-    "x": -46.8,
-    "y": 0.0,
-    "z": 19.001
-   },
-   "yaw": 1.5708
-  },
-  {
-   "id": "pit_yard_mast_5_1",
-   "asset": "assets/processed/metal/iron-pit-light-mast.glb",
-   "position": {
-    "x": -47.6,
-    "y": 0.0,
-    "z": 24.001
-   },
-   "yaw": 1.5708
-  },
-  {
-   "id": "pit_yard_6_1",
-   "asset": "assets/processed/metal/flight-case-stack-b.glb",
-   "position": {
-    "x": -46.8,
-    "y": 0.0,
-    "z": 39.001
-   },
-   "yaw": 1.5708
-  },
-  {
-   "id": "pit_yard_mast_6_1",
-   "asset": "assets/processed/metal/iron-pit-light-mast.glb",
-   "position": {
-    "x": -47.6,
-    "y": 0.0,
-    "z": 44.001
-   },
-   "yaw": 1.5708
-  },
-  {
    "id": "iron_pit_gantry_entry_1",
    "asset": "assets/processed/metal/iron-pit-gantry-entry.glb",
    "position": {
@@ -11676,122 +11556,162 @@
    "yaw": 1.5053
   },
   {
-   "id": "pit_yard_tower_1",
-   "asset": "assets/processed/metal/speaker-tower-giant-b.glb",
+   "id": "pit_deck_1_1",
+   "asset": "assets/processed/metal/iron-pit-stand-deck.glb",
    "position": {
-    "x": -53.6,
+    "x": -47.78,
     "y": 0.0,
-    "z": -60.999
+    "z": -57.599
    },
    "yaw": 1.5708
   },
   {
-   "id": "pit_yard_banner_1",
-   "asset": "assets/processed/metal/metal-banner-c.glb",
+   "id": "pit_grandstand_1_1",
+   "asset": "assets/processed/metal/grandstand-iron.glb",
    "position": {
-    "x": -50.1,
-    "y": 0.0,
-    "z": -55.999
+    "x": -47.78,
+    "y": 5.0,
+    "z": -57.599
    },
    "yaw": 1.5708
+  },
+  {
+   "id": "pit_deck_2_1",
+   "asset": "assets/processed/metal/iron-pit-stand-deck.glb",
+   "position": {
+    "x": -47.78,
+    "y": 0.0,
+    "z": -40.399
+   },
+   "yaw": 1.5708
+  },
+  {
+   "id": "pit_grandstand_2_1",
+   "asset": "assets/processed/metal/grandstand-iron.glb",
+   "position": {
+    "x": -47.78,
+    "y": 5.0,
+    "z": -40.399
+   },
+   "yaw": 1.5708
+  },
+  {
+   "id": "pit_deck_3_1",
+   "asset": "assets/processed/metal/iron-pit-stand-deck.glb",
+   "position": {
+    "x": -47.78,
+    "y": 0.0,
+    "z": -23.199
+   },
+   "yaw": 1.5708
+  },
+  {
+   "id": "pit_grandstand_3_1",
+   "asset": "assets/processed/metal/grandstand-iron.glb",
+   "position": {
+    "x": -47.78,
+    "y": 5.0,
+    "z": -23.199
+   },
+   "yaw": 1.5708
+  },
+  {
+   "id": "pit_deck_4_1",
+   "asset": "assets/processed/metal/iron-pit-stand-deck.glb",
+   "position": {
+    "x": -47.78,
+    "y": 0.0,
+    "z": -5.999
+   },
+   "yaw": 1.5708
+  },
+  {
+   "id": "pit_grandstand_4_1",
+   "asset": "assets/processed/metal/grandstand-iron.glb",
+   "position": {
+    "x": -47.78,
+    "y": 5.0,
+    "z": -5.999
+   },
+   "yaw": 1.5708
+  },
+  {
+   "id": "pit_deck_5_1",
+   "asset": "assets/processed/metal/iron-pit-stand-deck.glb",
+   "position": {
+    "x": -47.78,
+    "y": 0.0,
+    "z": 11.201
+   },
+   "yaw": 1.5708
+  },
+  {
+   "id": "pit_grandstand_5_1",
+   "asset": "assets/processed/metal/grandstand-iron.glb",
+   "position": {
+    "x": -47.78,
+    "y": 5.0,
+    "z": 11.201
+   },
+   "yaw": 1.5708
+  },
+  {
+   "id": "pit_deck_6_1",
+   "asset": "assets/processed/metal/iron-pit-stand-deck.glb",
+   "position": {
+    "x": -47.78,
+    "y": 0.0,
+    "z": 28.401
+   },
+   "yaw": 1.5708
+  },
+  {
+   "id": "pit_grandstand_6_1",
+   "asset": "assets/processed/metal/grandstand-iron.glb",
+   "position": {
+    "x": -47.78,
+    "y": 5.0,
+    "z": 28.401
+   },
+   "yaw": 1.5708
+  },
+  {
+   "id": "pit_deck_7_1",
+   "asset": "assets/processed/metal/iron-pit-stand-deck.glb",
+   "position": {
+    "x": -47.78,
+    "y": 0.0,
+    "z": 45.601
+   },
+   "yaw": 1.5708
+  },
+  {
+   "id": "pit_grandstand_7_1",
+   "asset": "assets/processed/metal/grandstand-iron.glb",
+   "position": {
+    "x": -47.78,
+    "y": 5.0,
+    "z": 45.601
+   },
+   "yaw": 1.5708
+  },
+  {
+   "id": "pit_yard_tower_1",
+   "asset": "assets/processed/metal/speaker-tower-giant-c.glb",
+   "position": {
+    "x": -51.55,
+    "y": 0.0,
+    "z": -74.303
+   },
+   "yaw": 1.5053
   },
   {
    "id": "pit_yard_tower_2",
    "asset": "assets/processed/metal/speaker-tower-giant-c.glb",
    "position": {
-    "x": -53.6,
+    "x": -51.78,
     "y": 0.0,
-    "z": -40.999
-   },
-   "yaw": 1.5708
-  },
-  {
-   "id": "pit_yard_banner_2",
-   "asset": "assets/processed/metal/metal-banner-d.glb",
-   "position": {
-    "x": -50.1,
-    "y": 0.0,
-    "z": -35.999
-   },
-   "yaw": 1.5708
-  },
-  {
-   "id": "pit_yard_tower_3",
-   "asset": "assets/processed/metal/speaker-tower-giant-a.glb",
-   "position": {
-    "x": -53.6,
-    "y": 0.0,
-    "z": -20.999
-   },
-   "yaw": 1.5708
-  },
-  {
-   "id": "pit_yard_banner_3",
-   "asset": "assets/processed/metal/metal-banner-c.glb",
-   "position": {
-    "x": -50.1,
-    "y": 0.0,
-    "z": -15.999
-   },
-   "yaw": 1.5708
-  },
-  {
-   "id": "pit_yard_tower_4",
-   "asset": "assets/processed/metal/speaker-tower-giant-b.glb",
-   "position": {
-    "x": -53.6,
-    "y": 0.0,
-    "z": -0.999
-   },
-   "yaw": 1.5708
-  },
-  {
-   "id": "pit_yard_banner_4",
-   "asset": "assets/processed/metal/metal-banner-d.glb",
-   "position": {
-    "x": -50.1,
-    "y": 0.0,
-    "z": 4.001
-   },
-   "yaw": 1.5708
-  },
-  {
-   "id": "pit_yard_tower_5",
-   "asset": "assets/processed/metal/speaker-tower-giant-c.glb",
-   "position": {
-    "x": -53.6,
-    "y": 0.0,
-    "z": 19.001
-   },
-   "yaw": 1.5708
-  },
-  {
-   "id": "pit_yard_banner_5",
-   "asset": "assets/processed/metal/metal-banner-c.glb",
-   "position": {
-    "x": -50.1,
-    "y": 0.0,
-    "z": 24.001
-   },
-   "yaw": 1.5708
-  },
-  {
-   "id": "pit_yard_tower_6",
-   "asset": "assets/processed/metal/speaker-tower-giant-a.glb",
-   "position": {
-    "x": -53.6,
-    "y": 0.0,
-    "z": 39.001
-   },
-   "yaw": 1.5708
-  },
-  {
-   "id": "pit_yard_banner_6",
-   "asset": "assets/processed/metal/metal-banner-d.glb",
-   "position": {
-    "x": -50.1,
-    "y": 0.0,
-    "z": 44.001
+    "z": 60.701
    },
    "yaw": 1.5708
   },
@@ -12634,6 +12554,76 @@
     "z": -109.797
    },
    "yaw": 0.0055
+  },
+  {
+   "id": "pit_grandstand_1_1_crowd",
+   "asset": "assets/processed/metal/grandstand-iron-crowd.glb",
+   "position": {
+    "x": -47.78,
+    "y": 5.0,
+    "z": -57.599
+   },
+   "yaw": 1.5708
+  },
+  {
+   "id": "pit_grandstand_2_1_crowd",
+   "asset": "assets/processed/metal/grandstand-iron-crowd-b.glb",
+   "position": {
+    "x": -47.78,
+    "y": 5.0,
+    "z": -40.399
+   },
+   "yaw": 1.5708
+  },
+  {
+   "id": "pit_grandstand_3_1_crowd",
+   "asset": "assets/processed/metal/grandstand-iron-crowd-c.glb",
+   "position": {
+    "x": -47.78,
+    "y": 5.0,
+    "z": -23.199
+   },
+   "yaw": 1.5708
+  },
+  {
+   "id": "pit_grandstand_4_1_crowd",
+   "asset": "assets/processed/metal/grandstand-iron-crowd.glb",
+   "position": {
+    "x": -47.78,
+    "y": 5.0,
+    "z": -5.999
+   },
+   "yaw": 1.5708
+  },
+  {
+   "id": "pit_grandstand_5_1_crowd",
+   "asset": "assets/processed/metal/grandstand-iron-crowd-b.glb",
+   "position": {
+    "x": -47.78,
+    "y": 5.0,
+    "z": 11.201
+   },
+   "yaw": 1.5708
+  },
+  {
+   "id": "pit_grandstand_6_1_crowd",
+   "asset": "assets/processed/metal/grandstand-iron-crowd-c.glb",
+   "position": {
+    "x": -47.78,
+    "y": 5.0,
+    "z": 28.401
+   },
+   "yaw": 1.5708
+  },
+  {
+   "id": "pit_grandstand_7_1_crowd",
+   "asset": "assets/processed/metal/grandstand-iron-crowd.glb",
+   "position": {
+    "x": -47.78,
+    "y": 5.0,
+    "z": 45.601
+   },
+   "yaw": 1.5708
   },
   {
    "id": "ferris_base_1",
@@ -13836,6 +13826,7 @@
   "assets/processed/metal/iron-pit-sign-entry.glb",
   "assets/processed/metal/iron-pit-sign-lane.glb",
   "assets/processed/metal/iron-pit-sign-merge.glb",
+  "assets/processed/metal/iron-pit-stand-deck.glb",
   "assets/processed/metal/iron-pit-stand.glb",
   "assets/processed/metal/iron-pit-tire-rack.glb",
   "assets/processed/metal/iron-pit-tool-cart.glb",

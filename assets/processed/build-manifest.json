@@ -1,5 +1,5 @@
 {
-  "track_geometry_sha256": "cc4d664461c3e1f8ca8f48fe38f42736b06601e7b1aa0bc91c9ab3641d0663e2",
+  "track_geometry_sha256": "8dce457cf68542a91fd1b88b465d846913d9be7ef67fdf3df7488494d6850c26",
   "landmark_sources_sha256": {
     "assets/processed/metal/amp-gantry.glb": "b85fcccac0463118c6385233055ddc09033ca7962ddef9400cca0ab52903a695",
     "assets/processed/metal/amp-rack-tower.glb": "de3508aa0cfe9ccbefb5253e03f7b639b40f50108d0e4bcb9d65d04da66817f0",
@@ -73,6 +73,7 @@
     "assets/processed/metal/iron-pit-sign-entry.glb": "5ce8292946d7339228eaeb2afa8dca7577784730f69d9039c84fe2f6813cfd48",
     "assets/processed/metal/iron-pit-sign-lane.glb": "3f6fefbd9e217bc2337c4bf97fbf018bf0e9e4f781abd769d9dcfc39b2b99a25",
     "assets/processed/metal/iron-pit-sign-merge.glb": "001d08d5725752827c95a2d4a362a7ec8c42f3ebe77b1ab9ad483e7e705bda06",
+    "assets/processed/metal/iron-pit-stand-deck.glb": "f648e9ebe33df5db4e5728e5d7551611cba804b1b4fe90eb443e5e687f508a1f",
     "assets/processed/metal/iron-pit-stand.glb": "354166e54e7b7c8d2a71ea81173929820d72d627310ae86dff0512f5e94af553",
     "assets/processed/metal/iron-pit-tire-rack.glb": "a55bd8423dfc2b37b7f4b31ad14bb3c49449e1a38a49256507103c895dd39763",
     "assets/processed/metal/iron-pit-tool-cart.glb": "e348fef3888df5ab8c4a686418f702736455c6324b5414e331160778c14aaf1d",
@@ -111,7 +112,7 @@
     "track_geometry": "eb6c64dcc3f42592bea8363a97046bc9c5f4bdb5aae706f06468fb0b4983fa3e"
   },
   "chunk_triangles": {
-    "c01_arena": 266198,
+    "c01_arena": 295324,
     "c02_arena": 97324,
     "c03_canyon": 110332,
     "c04_canyon": 125546,
@@ -125,7 +126,7 @@
     "c12_backstage": 63588,
     "c13_jump": 45320,
     "c14_jump": 102510,
-    "c15_finale": 202124,
+    "c15_finale": 244620,
     "ground": 12,
     "far_ne": 1833,
     "far_nw": 2673,

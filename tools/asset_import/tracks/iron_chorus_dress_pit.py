@@ -9,7 +9,7 @@ lateral from the straight, the west side), the pocket between the racing barrier
   lane       (-4 ... +4)            the service lane; the PIT ENTRY gantry at the mouth, the PIT EXIT gantry before the merge; the timing line is painted on the floor
   apron      (-4 ... -9.2)          service boxes, crew, tool carts, flight cases, service screens and a kart on a stand
   bays       (-9.2 ... -17.4)       twelve open service garages behind a counter (the collision line), a numbered sign over every bay, an end cap
-  yard       (beyond the bays)      speaker towers, banners and light masts, a second tier of grandstands further back
+  stands     (beyond the bays)      I01-T13: seven grandstand-iron on raised steel decks right behind the garages (the bays stand under/along a steel grandstand), a giant speaker tower at each end
 """
 import math
 from tracks.iron_chorus_pit import PIT
@@ -27,6 +27,13 @@ CREW_LATERAL = -(FRONT - .35)                                 # the crew stands 
 TOWERS = ('speaker-tower-giant-b', 'speaker-tower-giant-c', 'speaker-tower-giant-a')
 BANNERS = ('metal-banner-c', 'metal-banner-d')
 TRUSS_SPAN = 15.25                                            # iron-pit-truss-light: from the bay post to the pit wall pocket pylon
+STAND, DECK = 'grandstand-iron', 'iron-pit-stand-deck'        # I01-T13: the stand on its deck (same origin and front; the deck's plate is DECK_HEIGHT high)
+DECK_HEIGHT = 5.0                                             # the lowest terrace (3.3 m in the stand) clears the garage roofs (7.5-8.3 m at the back), so the front rows look over them at the lane
+STAND_FRONT = 2.78                                            # metres from the stand's origin to its front face (local +Z, toward the lane)
+STAND_GAP = .4                                                # between the back of a garage and the deck's front
+STAND_PITCH = 16.8 + .4                                       # seven stands side by side cover the twelve bays (120 m)
+STAND_COUNT = 7
+END_TOWER = 'speaker-tower-giant-c'
 
 
 def bay_marker(lane, number):
@@ -160,7 +167,7 @@ def axis_gap(lane, bays, x, z, yaw, box):
 
 
 def apron(P, lane, bays):
-    """Service crew on the apron, tool carts, case stacks and screens between the bays, a kart on a stand in some bays, yard props behind the row."""
+    """Service crew on the apron, tool carts, case stacks and screens between the bays, a kart on a stand in some bays (the yard behind the row is the stand row since I01-T13)."""
     axis_bays[:] = list(bays)
     for k, bay in enumerate(bays):
         yaw = at_s(lane.pts, lane.h, lane.s, bay['s'])[2] + math.pi / 2
@@ -181,11 +188,6 @@ def apron(P, lane, bays):
         if k % 3 == 1:                                                                           # a kart on a service stand inside every third bay
             x, z, _ = lane.at(bay['s'] - .8, -(FRONT + 2.1))
             put(P, f'pit_kart_stand_{k + 1}', 'iron-pit-kart-stand', x, z, yaw + math.pi / 2)
-    for k, bay in enumerate(bays[::2]):
-        x, z, yaw = lane.at(bay['s'], -(FRONT + GARAGE_DEPTH + 2.2))
-        put(P, f'pit_yard_{k + 1}', ('iron-pit-tire-rack', 'iron-pit-service-rack', 'flight-case-stack-b')[k % 3], x, z, yaw + math.pi / 2, radius=1.8)
-        x, z, yaw = lane.at(bay['s'] + 5.0, -(FRONT + GARAGE_DEPTH + 3.0))
-        put(P, f'pit_yard_mast_{k + 1}', 'iron-pit-light-mast', x, z, yaw + math.pi / 2, radius=2.0)
 
 
 def gantries(P, ctx, lane):
@@ -223,12 +225,25 @@ def approach(P, ctx, lane):
 
 
 def behind(P, lane, bays):
-    """Behind the bay row: speaker towers and banners, so the back of the service area is a festival yard and not an empty field."""
-    for k, bay in enumerate(bays[::2]):
-        x, z, yaw = lane.at(bay['s'], -(FRONT + GARAGE_DEPTH + 9.0))
-        P.put('pit_yard_tower', TOWERS[k % 3], x, z, yaw + math.pi / 2, 0.0, None, None, spans=False, claim=True)
-        bx, bz, _ = lane.at(bay['s'] + 5.0, -(FRONT + GARAGE_DEPTH + 5.5))
-        P.put('pit_yard_banner', BANNERS[k % 2], bx, bz, yaw + math.pi / 2, 0.0, None, None, spans=True, claim=False)
+    """I01-T13: the service bays stand along a steel grandstand. Seven `grandstand-iron` on raised steel decks (`iron-pit-stand-deck`) right behind the
+    garage row, fronts to the lane, so the stand reads over the garage roofs from the start straight and the lane; `fill_stands` gives each its
+    spectator layer at the same origin (y included). A giant speaker tower closes each end of the row. Purely visual: no collider, the stands are
+    7.6 m or more behind the bay counter (the collision line) and the karts never reach them; the pit state, bays and lane are untouched."""
+    s0 = bays[0]['s'] - PIT['pitch'] / 2
+    mid = s0 + PIT['pitch'] * PIT['bays'] / 2
+    lateral = -(FRONT + GARAGE_DEPTH + STAND_GAP + STAND_FRONT)
+    for k in range(STAND_COUNT):
+        s = mid + (k - (STAND_COUNT - 1) / 2) * STAND_PITCH
+        x, z, _ = lane.at(s, lateral)
+        face = at_s(lane.pts, lane.h, lane.s, s)[2] + math.pi / 2                                   # front toward the lane, like the garages
+        put(P, f'pit_deck_{k + 1}', DECK, x, z, face)
+        put(P, f'pit_grandstand_{k + 1}', STAND, x, z, face, y=DECK_HEIGHT)
+        cx, cz, _ = lane.at(s, lateral - 5.0)                                                      # the stand's middle lies 5 m behind its origin
+        P.occupied.append((cx, cz, 9.0))
+    half = STAND_COUNT * STAND_PITCH / 2
+    for k, s in enumerate((mid - half - 6.5, mid + half + 6.5)):
+        x, z, yaw = lane.at(s, lateral - 4.0)
+        P.put('pit_yard_tower', END_TOWER, x, z, yaw + math.pi / 2, 0.0, None, None, spans=False, claim=True)
 
 
 def surround(P, ctx, lane):
