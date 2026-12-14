@@ -48,7 +48,7 @@ Setting `create_go_bones: false` on the race driver models would free 553 object
 | Resource | Configured | Need (worst track) | Share | Status | Approval state |
 |---|---:|---:|---:|---|---|
 | `collection.max_instances` | 4096 | 2235 (Iron Chorus, with pit crews) | 55 % | OK | **uncommitted working-tree change** (2048 -> 4096); the session that made it reports the owner's go-ahead, not verified by the analyzer session |
-| `model.max_count` | 400 | 310 (Frostfire Run, with pit crews) | 78 % | OK | 304 -> 320 in `5463bba`; 320 -> 400 applied 2026-11-10 with the owner's approval in chat (was 97 %) |
+| `model.max_count` | 416 | 326 (Iron Chorus, with pit crews) | 78 % | OK | 304 -> 320 in `5463bba`; 320 -> 400 applied 2026-11-10 with the owner's approval in chat (was 97 %); 400 -> 416 applied 2026-12-14 with the owner's approval in chat (Iron Chorus 326 after the I01-T12 Forge Grates, was 81.5 % WARN) |
 | `factory.max_count` | 256 | 140 (Thunderforge) | 55 % | OK | committed in `5463bba` |
 | `physics.max_collision_object_count` | 1600 | 1256 (Iron Chorus, includes uncommitted V7 colliders) | 79 % | OK | 1536 -> 1600 applied 2026-11-10 with the owner's approval in chat (was 82 %); re-check when V7 is committed |
 | `collection_proxy.max_count` | 12 | 7 (app: five races, showcase, presentation) | 58 % | OK | set explicitly 2026-11-10 with the owner's approval in chat (Defold default 8 was 88 %); room for five more worlds |
@@ -193,6 +193,11 @@ After the change `check` reports no WARN or FAIL, and the engine starts Frostfir
 Still only a suggestion, not applied and not produced by `propose` (budget limits get no computed recommendation): `[particle_fx] max_emitter_count = 64`, which pins the default that the 52 + 12 emitter budget of `fx.lua` silently depends on.
 
 `collection.max_instances = 4096` is already in the working tree (uncommitted); the model's recommendation for its need (2235) is 2816, so 4096 is 83 % above the need. Do not shrink it below 2816.
+
+### Applied 2026-12-14 (owner approval in chat)
+
+`apply --approve model.max_count=416 --approved-by "owner, chat 2026-12-14 (Ja mach das bitte)" --write` after Sprint 6 I01-T12 (13 Forge Grate model components): Iron Chorus needs 326 with pit crews,
+81.5 % of 400 (WARN), now 78.4 % of 416 (OK). Rollback: `apply --approve model.max_count=400 ...`; the old value is in `build/capacity/changes.jsonl`.
 
 ## 7. Troubleshooting
 

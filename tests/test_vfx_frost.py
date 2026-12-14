@@ -72,7 +72,7 @@ class VfxFrost(unittest.TestCase):
             return int(re.search(r'^%s = (\d+)' % re.escape(key), block, re.M).group(1))
         self.assertEqual(value('collection', 'max_instances'), 4096)
         self.assertEqual(value('particle_fx', 'max_count'), 256)
-        self.assertEqual(value('model', 'max_count'), 400)
+        self.assertEqual(value('model', 'max_count'), 416)          # 400 -> 416 on 2026-12-14 with the owner's approval (riff-capacity apply, I01-T12)
         self.assertEqual(value('factory', 'max_count'), 256)
         self.assertEqual(value('physics', 'max_collision_object_count'), 1600)
         self.assertNotIn('max_emitter_count', text, 'the 64-emitter engine default is not overridden')

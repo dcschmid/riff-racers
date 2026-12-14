@@ -18,7 +18,7 @@ TRACK = 'cathedral_of_ash'
 
 
 # The hand count of a race collection's model components (life entries + chunks + 12 karts x 6 + pit crews 18 + feedback 8). It is a planning budget below the
-# engine limit, not the limit itself: game.project `[model] max_count` is 400 and ./tools/riff-capacity (in ./tools/validate) checks the real need against it
+# engine limit, not the limit itself: game.project `[model] max_count` is 416 and ./tools/riff-capacity (in ./tools/validate) checks the real need against it
 # (Iron Chorus 313 with pit crews on 2026-12-14). Raised 256 -> 320 on 2026-12-14 (owner, after Sprint 6 I01-T11 used all 256) to leave room for the next hazards.
 MODEL_BUDGET = 320
 

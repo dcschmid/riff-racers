@@ -41,7 +41,7 @@ max_count = 256
 max_particle_count = 4096
 
 [model]
-max_count = 400
+max_count = 416
 
 [factory]
 max_count = 256
