@@ -110,6 +110,18 @@ Intensity 1.3-1.8, radius 14-18 m, music entry energy .1-.3 / pulse .1-.15 (the 
 
 The prepared modules `iron-pa-truss` (hung PA array with two amber blinders, 3,408 tris) and `iron-pa-stack` (two bass cabinets and two columns, 4,942 tris) are placed for the first time, in `dress()` of `tools/asset_import/tracks/iron_chorus_dress.py` (`PA_WING`, `PA_SCALE` 1.6): at each end of the Main Stage front one hung array at x = +-84, z = 241 and two stacks beside it, angled toward the start straight. Both modules are original geometry recoloured from the CC0 `LowPoly Concert Props` pack already listed in `assets/licenses/ASSETS.md` (no new import, no register change). Six props in total (2 trusses, 4 stacks): the stage, its burners, the skull and the grandstands are unchanged. Clearance: the nearest PA prop is 16.7 m from the road edge plus shoulder (one road width is 16 m), so it needs no collider beyond the default prop footprint and never hides the stage from the grid (`REPORTS/I01_T03_evidence/`).
 
+## Twelve-kart navigation (Sprint 6 I01-T15, 2026-12-14)
+
+No waypoint was lost in the Sprint 6 track work: 368 nodes unmoved since I01-T03, 18 gates (gate_13 236 -> 231 in I01-T08, gate_18 352 -> 356 in I01-T12, both pinned),
+46 respawns (seven moved off hazard and route windows), the pit lane unchanged. Three shortcuts (`amp_cut` Foundry Lane, `backstage_cut` Backstage Bridge,
+`backstage_step` Backstage Step with `step_kicker`), the Speaker Jump pair and the 12 bays are all reached through the existing AI route decisions.
+Twelve-driver census races (all five difficulties, dry, storm, wet day) and three long races with pit stops: 12/12 finish every time, no gate skipped or credited
+twice, no wrong lap, no route left open, no pit deadlock, merge forecasts within the window. Five recoveries in fifteen races: two are the designed route risks
+(a fall off the Backstage Bridge deck, a Foundry Lane failure), one a wet slide in the hairpin, two a general-AI gap: in lap-one traffic a kart pushed past the
+road edge yields with `target_lane = ai.lateral` (`game/core/ai/traffic.lua`, the only target not clamped to the road) and stays on the shoulder until the
+3 s off-road watchdog recovers it (nodes 72-80 and 155-161). Not changed here (general AI, all tracks). `track_elements_engine.py` now trials the Backstage Step
+too (`tests/test_track_elements_engine_routes.py`). Evidence: `REPORTS/I01_T15_evidence/`.
+
 ## Surfaces, weather and readability (Sprint 6 I01-T14, 2026-12-14)
 
 Iron Chorus has no `grip_zones`. What changes grip under a kart: the weather road (rain ladder: clear to heavy rain, the storm scenario; no snow, no night),
@@ -466,7 +478,7 @@ The camera snaps (`camera.snap_distance` 25 m in the Iron Chorus overlay) instea
 
 ## AI
 
-`ai/driver.lua` reads `world.ai.personalities`; Iron Chorus routes are `amp_cut` and `backstage_cut`. Personalities: balanced
+`ai/driver.lua` reads `world.ai.personalities`; Iron Chorus routes are `amp_cut`, `backstage_cut` and `backstage_step` (I01-T08). Personalities: balanced
 (1.12, drifts, Backstage 25 %), safe (1.0, rarely Backstage), technical (1.08, drifts, Amp 80 %, Backstage 20 %), aggressive
 (1.18, drifts, Backstage 85 %, Amp 30 %), steady (1.04). Route choice is deterministic per driver, route and lap; a missed
 route falls back to the main line. Drift is used only on nodes with the `drift` flag (the sweeps, hairpin, S and descent).

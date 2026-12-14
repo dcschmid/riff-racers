@@ -192,7 +192,10 @@ local function census(profile, track_id, seed, wseed, scenario, wear)
                 end
                 events.on(s.bus, "jump", function(d) bump("ramp", tostring(d.ramp_id or "none"), "takeoff", d.driver_id); FL.ramp[d.driver_id] = tostring(d.ramp_id or "none"); FL.jumps = FL.jumps + 1 end)
                 events.on(s.bus, "wall_contact", function(d) FL.wall_tick[d.driver_id] = now_tick end)
-                events.on(s.bus, "recovery", function(d) s.recoveries_seen = s.recoveries_seen or {}; s.recoveries_seen[d.driver_id] = (s.recoveries_seen[d.driver_id] or 0) + 1 end)
+                events.on(s.bus, "recovery", function(d) s.recoveries_seen = s.recoveries_seen or {}; s.recoveries_seen[d.driver_id] = (s.recoveries_seen[d.driver_id] or 0) + 1
+                    -- Sprint 6 I01-T15: where and why, so a recovery in a census race can be found again (observation only)
+                    out(string.format("CENSUS RECOVERY %s %s seed=%d driver=%d t=%.1f reason=%s x=%.1f z=%.1f speed=%.1f surface=%s route=%s ramp=%s ai_state=%s", profile, track_id, seed, d.driver_id, s.clock.time,
+                        tostring(d.reason), d.x or 0, d.z or 0, d.speed or 0, tostring(d.surface), tostring(d.route_id), tostring(d.ramp_id), tostring(d.ai_state))) end)
                 events.on(s.bus, "jump_landing", function(d) bump("ramp", tostring(d.ramp_id or "none"), "landing:" .. tostring(d.quality), d.driver_id) end)
                 events.on(s.bus, "land", function(d) end)
                 events.on(s.bus, "hazard_hit", function(d) bump("hazard", tostring(d.hazard_id), "hit", d.driver_id) end)   -- S5-23 O-93: which drivers a timed hazard really touches
