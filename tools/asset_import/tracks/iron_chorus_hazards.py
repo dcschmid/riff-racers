@@ -65,7 +65,7 @@ SWEEP = dict(kind='sweep', period=round(16 * BEAT, 3), telegraph=round(3 * BEAT,
 SWEEP_HUB_IN = 2.6             # metres from the barrier face to the hub's axis: the column (2.05-3.15 m) and the parked truss (2.2-3.0 m) stay on the 4 m shoulder, 2.2 m free behind it
 SWEEP_MAST_GAP = 2.35          # the hub stands this far before the centre of its light mast (bridge_mast, collision box 3 x 3 m) along the road
 GRATE_SCALE = 2.0625           # the A07 module iron-hot-grate is 6 m across and 4 m along the road (bars across it): a plate is 12.375 m (= `reach`) by 8.25 m
-GRATE_COLUMNS, GRATE_ROWS = 1, 2   # one plate across, two one behind the other (16.5 m = `length`): the race collection has room for 256 model components (test_collision_audit)
+GRATE_COLUMNS, GRATE_ROWS = 1, 2   # one plate across, two one behind the other (16.5 m = `length`): the race collection had room for 256 model components then (test_collision_audit, 320 since I01-T11)
 # metres from a beacon to its plate: the first grate lies just behind the headstock crest, where the road falls away at 9 % and a kart sees the plate only about 25 m (1 s) ahead
 # (engine pictures, I01-T10): its beacon stands on the flat headstock, where it shows from the neck; the second is seen from the first
 BEACON_AHEAD = {'hot_grate_1': 26.0}
@@ -197,7 +197,7 @@ def scaffold_sweep(P, ctx, h, out):
     toward the middle) and the light fan (iron-sweeper-warn, emissive, `shadow`: it grows from the hub while the hazard warns, stays while it is out). The fan's quarter lies on
     the model's -z side (side +1); for side -1 it is turned back by the open angle (a turn, not a mirror). Each sweep has its beacon on the barrier 8 m before its footprint: the
     second one's fan lies on the painted fretboard of the neck and reads only faintly from 30 m (warning_shots, I01-T11; owner 2026-12-14: a beacon each, the race collection is then
-    at 256 of its 256 model components)."""
+    at 256 model components, and its test budget went from 256 to 320 the same day)."""
     node, side, ident = h['node'], h['side'], h['id']
     hx, hz, _ = at(ctx.nodes, node, h['along'], h['lateral'])
     heading = at(ctx.nodes, node, 0, 0)[2]

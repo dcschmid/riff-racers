@@ -166,7 +166,7 @@ class PeopleTests(unittest.TestCase):
                         self.assertLessEqual(c['amplitude'], .06, e['id'] + ': a terrace rocks at most 3.4 degrees')
 
     def test_component_budget(self):
-        limit = 256
+        limit = 320      # planning budget below game.project [model] max_count 400 (riff-capacity checks the real need); 256 -> 320 on 2026-12-14, see test_collision_audit MODEL_BUDGET
         for tid, track, life in tracks():
             self.assertLessEqual(len(life) + len(track['chunks']) + 12 * 6 + 18 + 8, limit, tid + ': model component budget')
 

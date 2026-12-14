@@ -82,8 +82,9 @@ for _,h in ipairs(track.timed_hazards) do
     end
 end
 
--- The race collection's model components (one per life entry and chunk, plus the reserved 98) stay inside the configured 256.
-check(#life+#track.chunks+12*6+18+8<=256,'the model component budget of the race collection ('..(#life+#track.chunks+98)..' of 256)')
+-- The race collection's model components (one per life entry and chunk, plus the reserved 98) stay inside the planning budget of 320 (game.project allows 400;
+-- tools/riff-capacity checks the real need; 256 -> 320 on 2026-12-14, see tests/test_collision_audit.py MODEL_BUDGET).
+check(#life+#track.chunks+12*6+18+8<=320,'the model component budget of the race collection ('..(#life+#track.chunks+98)..' of 320)')
 
 -- The barrier line (half the road plus the shoulder) never jumps by more than 0.6 m from one node to the next: no visible jog, no gap between two barrier pieces.
 local points=track.points

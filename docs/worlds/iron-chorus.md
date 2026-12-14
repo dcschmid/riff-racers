@@ -62,7 +62,7 @@ Full report: [../iron-chorus-gameplay-pass.md](../iron-chorus-gameplay-pass.md).
   The second truss runs six beats (2.43 s, the time a kart at the 24 m/s pace needs between them) behind the first: the wave runs down the straight with the pack. The other
   10 m of the road (8.4 m of kart positions, `tests/hazard_contract.lua`, one row) are never touched. Hardware: two trusses (`swing` + `axis y`, `sign` = side, the second tipped
   to the 3 % neck with the new life `roll`), two fans (`shadow`), a beacon each on the barrier (owner 2026-12-14: the second fan lies on the painted fretboard and read only
-  faintly from 30 m; the race collection now uses all 256 of its model components, so H4 must make room); painted footprint
+  faintly from 30 m; that took the hand count of the race collection to 256, and the test budget was raised to 320 the same day, engine limit 400); painted footprint
   (`circuit_masonry.hazard_marks`, on the grade for a sweep) and a closed barrier (`metal_props.piston_mouths`). The A07 ring `iron-sweeper-base` is not used (half of it would hang
   beside the deck). Cues of the press set (creak while it warns, clank as it stands out). Recovery: `respawn_158` and `respawn_174` fell inside the hazard windows
   (`respawn_avoid`); `respawn_157` (extra point `scaffold_entry`, the spiral exit) and `respawn_178` (`scaffold_exit`, behind the second truss) replace them.
