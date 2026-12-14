@@ -280,6 +280,9 @@ def hazard_marks(track, cube, col):
         half = p.get('width', track['width']) / 2
         wall = half + p.get('shoulder', track['shoulder']) - .25
         side, base = h['side'], p.get('y', 0)
+        # a scaffold sweep (Iron Chorus, Sprint 6 I01-T11) may stand on a grade (the guitar neck rises 3 %): its field lies on the slope of its segment (route_geometry's pitch);
+        # every other footprint stays flat as it was built
+        pitch = -math.atan2(q.get('y', 0) - base, math.hypot(q['x'] - p['x'], q['z'] - p['z'])) if h.get('kind') == 'sweep' else 0
         if h.get('kind') == 'swing':
             lo, hi = abs(h['lateral']) - h['radius'] - .6, abs(h['lateral']) + h['radius'] + .6
             along_len = h['length'] + 1.2
@@ -292,13 +295,13 @@ def hazard_marks(track, cube, col):
         middle = side * (lo + hi) / 2
         ox, oz = lateral(yaw, middle)
         cx, cz = p['x'] + ox, p['z'] + oz
-        cube('hazard-field', cx, base + .014, cz, hi - lo, .02, along_len, field, yaw)
+        cube('hazard-field', cx, base + .014, cz, hi - lo, .02, along_len, field, yaw, pitch)
         for k in range(int((hi - lo) // .9)):
             v = side * (lo + .45 + k * .9)
             if v * side > hi:
                 break
             sx, sz = lateral(yaw, v)
-            cube('hazard-hatch', p['x'] + sx, base + .03, p['z'] + sz, .34, .02, along_len - .2, ink if k % 2 == 0 else field, yaw)
+            cube('hazard-hatch', p['x'] + sx, base + .03, p['z'] + sz, .34, .02, along_len - .2, ink if k % 2 == 0 else field, yaw, pitch)
         if h.get('kind') == 'swing':
             for edge in (-along_len / 2 + .15, along_len / 2 - .15):
                 emissive(cube('ember-glow-hazard', cx + math.sin(yaw) * edge, base + .04, cz + math.cos(yaw) * edge, hi - lo, .03, .3, border, yaw))

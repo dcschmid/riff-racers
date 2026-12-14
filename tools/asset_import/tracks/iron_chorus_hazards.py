@@ -20,6 +20,13 @@ The lap stays a race, not an obstacle course: each trap belongs to its zone, is 
     steering and at most 7 m/s^2 of lateral acceleration (the grip window, game/core/track/zones.lua), so it runs wide and is caught again as soon as it leaves the plate. The second fret pad (+4 m) points straight
     onto the first grate; the middle 7.5 m of the road are never hot.
 
+  SCAFFOLD SWEEPS (`sweep`, Sprint 6 I01-T11 H3, GUITAR BRIDGE, the body straight after the loading spiral, both on the outside of the spiral exit, two beats apart): the first two
+    light masts of the body each have a low light truss (the A07 kit) on a hub in the shoulder just before the mast. Through the cooldown the truss lies parked along the barrier,
+    pointing back up the road (on the shoulder only, a kart fits between it and the wall). Its beacon lights and an amber light fan spreads from the hub over the marked lane while
+    the truss creeps (1.2 s), then it swings 85 degrees out across the shoulder and 6 m of asphalt, stands there and swings back. Solid: a kart it meets is pushed off and loses
+    30 % of its speed; the parked truss is a fixture like the barrier. The second truss (57 m on, at the third mast) follows six beats later, the time a kart at the 24 m/s pace needs
+    between them: the wave runs down the straight with the pack. The other 10 m of the road are never touched.
+
 The timing, footprints and the AI's dodging are the shared gimmicks (game/core/track/gimmicks.lua); the hardware here is what you read from the road: the nozzle plate, the gas rack, the lifts,
 the hydraulic units and the blinking beacons. The visuals sample the same race clock as the gameplay (environment/life.lua). The painted footprints come from tools/blender/circuit_masonry.hazard_marks.
 Colour language of the lap: red-orange = danger (the footprints, the flames, the risky ramp), yellow and black = a warning or a shortcut, blue = the safe ramp and the hydraulics.
@@ -50,6 +57,13 @@ HAMMER = dict(kind='swing', period=round(16 * BEAT, 3), telegraph=round(3 * BEAT
 # drift across a glowing apex gets boost for it. At .95 or .90 the hot apex stayed faster than any dodge (4.28 / 4.38 s), so the warning changed nothing.
 GRATE = dict(kind='grate', period=round(12 * BEAT, 3), telegraph=round(3 * BEAT, 3), strike=.30, extended=1.10, retract=.45, creep=0.0, solid=.7, length=16.5,
              reach=12.375, grip=.55, traction=.65, steer=1.08, lat=6.0, speed=.85, charge=1.5)
+# a scaffold sweep (iron-scaffold-sweeper, origin = hub on the ground, the truss along +x to 6.86 m, 0.41-1.1 m above the road; Sprint 6 I01-T11 centred the truss on the hub and put
+# the counterweight on top of the hub, so nothing swings toward the barrier): sixteen beats, a 3-beat warning (beacon, light fan, a 6 degree creep), the swing out takes 1.5 beats,
+# it stands out 3 beats and swings back in 2; `open` 85 degrees. `arm` is the collision length (the bumper's front), `radius` the truss's half depth, `hub` the column.
+SWEEP = dict(kind='sweep', period=round(16 * BEAT, 3), telegraph=round(3 * BEAT, 3), strike=round(1.5 * BEAT, 3), extended=round(3 * BEAT, 3), retract=round(2 * BEAT, 3),
+             creep=.1, open=round(math.radians(85), 4), arm=6.75, radius=.4, hub=.55, top=1.1, penalty=.7)
+SWEEP_HUB_IN = 2.6             # metres from the barrier face to the hub's axis: the column (2.05-3.15 m) and the parked truss (2.2-3.0 m) stay on the 4 m shoulder, 2.2 m free behind it
+SWEEP_MAST_GAP = 2.35          # the hub stands this far before the centre of its light mast (bridge_mast, collision box 3 x 3 m) along the road
 GRATE_SCALE = 2.0625           # the A07 module iron-hot-grate is 6 m across and 4 m along the road (bars across it): a plate is 12.375 m (= `reach`) by 8.25 m
 GRATE_COLUMNS, GRATE_ROWS = 1, 2   # one plate across, two one behind the other (16.5 m = `length`): the race collection has room for 256 model components (test_collision_audit)
 # metres from a beacon to its plate: the first grate lies just behind the headstock crest, where the road falls away at 9 % and a kart sees the plate only about 25 m (1 s) ahead
@@ -87,7 +101,10 @@ def sites(ctx):
                 lift_a=ctx.node_before(m['cut_a_entry'], 45.0), lift_b=ctx.node_before(m['cut_a_entry'], 25.0),
                 hammer_a=ctx.node_after(m['cut_exit'], 25.0), hammer_b=ctx.node_after(m['cut_exit'], 55.0),      # the backstage sweep: outside at its entry, inside at its exit, the boost pad between
                 # the descent S after the headstock: the middle of each bend's second half (the crest lies behind, the grade is even there, so the plate lies flat on it)
-                grate_a=ctx.node_after(m['headstock'], 40.0), grate_b=ctx.node_after(m['headstock'], 87.0))     # the apexes of the S (nodes 194 and 204)
+                grate_a=ctx.node_after(m['headstock'], 40.0), grate_b=ctx.node_after(m['headstock'], 87.0),     # the apexes of the S (nodes 194 and 204)
+                # the first and the third light mast of the body (iron_chorus_dress places them every 24 m from body_start + 2): each truss's footprint is centred on the node before
+                # its mast. Not the second: its truss would stand right after gate 167, whose recovery point (a gate always has one) must not lie right before a hazard
+                mast_a=m['body_start'] + 2, mast_b=ctx.node_after(ctx.node_after(m['body_start'] + 2, 24.0), 24.0))
 
 
 def hazards(ctx):
@@ -99,7 +116,24 @@ def hazards(ctx):
             hammer(ctx, 'resonance_hammer_1', s['hammer_a'], -inside_of(ctx, s['hammer_a']), 0.0),
             hammer(ctx, 'resonance_hammer_2', s['hammer_b'], inside_of(ctx, s['hammer_b']), round(8 * BEAT, 3)),
             dict(id='hot_grate_1', node=s['grate_a'], side=inside_of(ctx, s['grate_a']), offset=0.0, **GRATE),
-            dict(id='hot_grate_2', node=s['grate_b'], side=inside_of(ctx, s['grate_b']), offset=round(5 * BEAT, 3), **GRATE)]
+            dict(id='hot_grate_2', node=s['grate_b'], side=inside_of(ctx, s['grate_b']), offset=round(5 * BEAT, 3), **GRATE),
+            sweep(ctx, 'scaffold_sweep_1', s['mast_a'], 0.0),
+            sweep(ctx, 'scaffold_sweep_2', s['mast_b'], round(6 * BEAT, 3))]
+
+
+def sweep(ctx, ident, mast, offset):
+    """A Scaffold Sweep at the light mast of node `mast`, on the outside of the spiral exit: the hub stands SWEEP_MAST_GAP before the mast, SWEEP_HUB_IN inside the barrier face;
+    the hazard's node is the node before the mast, so its footprint (`length`, centred on the node) covers the truss's whole arc over the asphalt."""
+    node = mast - 1
+    side = -inside_of(ctx, ctx.marks['spiral_end'] - 3)
+    nx, nz, yaw = at(ctx.nodes, node)
+    mx, mz, _ = at(ctx.nodes, mast)
+    along = round((mx - nx) * math.sin(yaw) + (mz - nz) * math.cos(yaw) - SWEEP_MAST_GAP, 3)
+    h = dict(id=ident, node=node, side=side, offset=offset, lateral=round(side * (wall(ctx, node) - SWEEP_HUB_IN), 3), along=along, hub_in=SWEEP_HUB_IN, **SWEEP)
+    h['reach'] = round(SWEEP_HUB_IN + SWEEP['arm'] * math.sin(SWEEP['open']) + SWEEP['radius'], 2)
+    back, front = along - SWEEP['arm'] - SWEEP['radius'], along + SWEEP['hub']
+    h['length'] = math.ceil(20 * max(-back, front)) / 10
+    return h
 
 
 def hammer(ctx, ident, node, side, offset):
@@ -158,6 +192,32 @@ def hot_grate(P, ctx, h, out):
                      environment_animation=dict(type='timed', hazard=ident, lamp=True, fixed=True)))
 
 
+def scaffold_sweep(P, ctx, h, out):
+    """A Scaffold Sweep from the A07 kit: the truss (iron-scaffold-sweeper, turned about y by the sweep angle; its +x points back up the road while parked, `sign` = side turns it
+    toward the middle) and the light fan (iron-sweeper-warn, emissive, `shadow`: it grows from the hub while the hazard warns, stays while it is out). The fan's quarter lies on
+    the model's -z side (side +1); for side -1 it is turned back by the open angle (a turn, not a mirror). Each sweep has its beacon on the barrier 8 m before its footprint: the
+    second one's fan lies on the painted fretboard of the neck and reads only faintly from 30 m (warning_shots, I01-T11; owner 2026-12-14: a beacon each, the race collection is then
+    at 256 of its 256 model components)."""
+    node, side, ident = h['node'], h['side'], h['id']
+    hx, hz, _ = at(ctx.nodes, node, h['along'], h['lateral'])
+    heading = at(ctx.nodes, node, 0, 0)[2]
+    y = round(road_y(P, node, h['along']), 3)
+    base = heading + math.pi / 2
+    # on a grade (the second truss stands where the neck rises 3 %) truss and fan lie in the road's plane: `roll` tips the model's +x end, `pitch` its +z end; the truss then
+    # turns about the road's normal and stays at its height over the asphalt
+    grade = (road_y(P, node, h['along']) - road_y(P, node, h['along'] - 6.0)) / 6.0
+    def tilt(yaw):
+        roll, pitch = math.atan(grade * math.sin(heading - yaw)), -math.atan(grade * math.cos(heading - yaw))
+        return {k: round(v, 4) for k, v in (('roll', roll), ('pitch', pitch)) if abs(v) > 1e-3}
+    out.append(entry(ident, 'iron-scaffold-sweeper', hx, y, hz, round(base, 4), environment_animation=dict(type='timed', hazard=ident, swing=True, axis='y', sign=side), **tilt(base)))
+    fan = base if side == 1 else base - h['open']
+    out.append(entry(ident + '_warn', 'iron-sweeper-warn', hx, round(y + .05, 3), hz, round(fan, 4), environment_animation=dict(type='timed', hazard=ident, shadow=True, fixed=True), **tilt(fan)))
+    there = ctx.node_before(node, h['length'] / 2 + 8.0)
+    bx, bz, bheading = at(ctx.nodes, there, 0, side * (wall(ctx, there) + .35))
+    out.append(entry(ident + '_beacon', 'iron-beacon', bx, round(P.node_y(there) + BARRIER_TOP, 3), bz, bheading, scale=1.5,
+                     environment_animation=dict(type='timed', hazard=ident, lamp=True, fixed=True)))
+
+
 def dress_hazards(P, ctx, track_hazards):
     """Hardware of every new hazard: static landmarks through the Placer, animated parts as life entries (returned)."""
     life = []
@@ -183,6 +243,8 @@ def dress_hazards(P, ctx, track_hazards):
             beacon(ctx, h, y, life)
         elif h['kind'] == 'grate':
             hot_grate(P, ctx, h, life)
+        elif h['kind'] == 'sweep':
+            scaffold_sweep(P, ctx, h, life)
         elif ident.startswith('stage_jet'):
             if not P.at_node('jet_grate', 'iron-flame-grate', node, side * middle, face='road', spans=True):
                 raise RuntimeError(f'{ident}: the nozzle plate has no room')

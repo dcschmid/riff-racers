@@ -1439,6 +1439,18 @@
     "factory": "env_iron_hot_grate_glow",
     "track": "iron_chorus"
   },
+  "iron-scaffold-sweeper": {
+    "category": "environment",
+    "model": "assets/processed/metal/iron-scaffold-sweeper.glb",
+    "factory": "env_iron_scaffold_sweeper",
+    "track": "iron_chorus"
+  },
+  "iron-sweeper-warn": {
+    "category": "environment",
+    "model": "assets/processed/metal/iron-sweeper-warn.glb",
+    "factory": "env_iron_sweeper_warn",
+    "track": "iron_chorus"
+  },
   "forge-crane": {
     "category": "environment",
     "model": "assets/processed/metal/forge-crane.glb",

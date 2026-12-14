@@ -37,10 +37,10 @@ def place_landmarks(track, extra=()):
 def piston_mouths(track):
     """World centres of piston housing fronts: barrier modules there are replaced by the housing.
     A held hammer (a swing with a telegraph, Iron Chorus Resonance Hammers, Sprint 6 I01-T09) hangs from a boom behind the barrier and has no housing: its barrier stays.
-    So does the barrier beside a hot grate (Sprint 6 I01-T10): the grate lies in the road."""
+    So does the barrier beside a hot grate (Sprint 6 I01-T10): the grate lies in the road, and beside a scaffold sweep (I01-T11): its hub stands on the shoulder."""
     points,out=track['points'],[]
     for h in track.get('timed_hazards',[]):
-        if (h.get('kind')=='swing' and h.get('telegraph')) or h.get('kind')=='grate': continue
+        if (h.get('kind')=='swing' and h.get('telegraph')) or h.get('kind') in ('grate','sweep'): continue
         p,q=points[h['node']-1],points[h['node']%len(points)]
         yaw=math.atan2(q['x']-p['x'],q['z']-p['z'])
         edge=p.get('width',track['width'])/2+p.get('shoulder',track['shoulder'])

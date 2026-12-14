@@ -99,8 +99,9 @@ Wind and fog hazards (Storm Crosswind, Ice Bridge Winds, Stage Fog) need an effe
 |  |  | `iron-hammer-boom` | 7.83 x 11.43 x 3.04 | 248 | static gallows boom: plinth, column, brace, lamp. Pivot 10.16 m above its origin, column 5.8 m out along -x (I01-T09: scaled x1.27 and the column moved out, so it stands behind the 4 m shoulder and the barrier while the hammer hangs over the outer lane) |
 |  | H2 Hot Grates | `iron-hot-grate` | 6.00 x 0.05 x 4.00 | 588 | static base: hazard-striped frame, ten steel bars over nine open slots. Sprint 6 I01-T10: placed unchanged, two per grate at scale 2.0625 (12.375 x 8.25 m, one behind the other) on the apexes of the guitar descent S, tipped to the grade (`pitch`) |
 |  |  | `iron-hot-grate-glow` | 5.30 x 0.01 x 2.94 | 108 | glow layer: nine emissive strips, origin on the glow plane. I01-T10 binds it with `lamp` + `glow` (tinted by the cycle: dark, a dull pulse while it warns, full glow while live) instead of `shadow` |
-|  | H3 Scaffold Sweeps | `iron-scaffold-sweeper` | 9.06 x 1.65 x 1.40 | 520 | a low light truss that turns about its origin (swing entry, axis y): hub, two-chord truss with zig-zag struts, three amber lamps, a danger-red bumper, a counterweight. 0.3 to 1.3 m above the road, reaches 6.6 m |
-|  |  | `iron-sweeper-base` | 13.80 x 0.10 x 13.80 | 376 | ground ring marking the swept circle (radius 6.9 m), hazard-striped, with a hub plinth |
+|  | H3 Scaffold Sweeps | `iron-scaffold-sweeper` | 7.56 x 2.61 x 1.40 | 520 | a low light truss that turns about its origin (swing entry, axis y): hub, two-chord truss with zig-zag struts, three amber lamps, a danger-red bumper, a counterweight. 0.41 to 1.1 m above the road, reaches 6.86 m. Sprint 6 I01-T11: the truss, lamps and bumper moved 0.25 m onto the hub's axis (the collider is a capsule along it) and the counterweight sits on top of the hub (it used to reach 2.2 m behind the hub and swung toward the barrier) |
+|  |  | `iron-sweeper-base` | 13.80 x 0.10 x 13.80 | 376 | ground ring marking the swept circle (radius 6.9 m), hazard-striped, with a hub plinth. Not placed: on the guitar deck half of it would hang beside the barrier; the painted footprint (`circuit_masonry.hazard_marks`) marks the lane |
+|  |  | `iron-sweeper-warn` | 6.93 x 0.00 x 6.97 | 48 | Sprint 6 I01-T11, new: the light fan, a flat 85-degree quarter from 0.75 to 7.0 m around the origin (the hub) on the model's -z side, amber rays and a gold rim, emissive. `shadow` grows it from the hub while the sweep warns. For a sweep on side -1 it is turned back by the open angle (a turn, not a mirror) |
 |  | H4 Forge Grates | `iron-forge-grate` | 6.00 x 0.08 x 4.00 | 440 | static base: charcoal frame with ember edge lines, a steel lattice (nine bars along X over fourteen along Z) on a dark floor, gold bolts |
 |  |  | `iron-forge-grate-warn` | 5.60 x 0.01 x 3.60 | 96 | warning outline (`shadow`) with four corner brackets |
 | Razorline Riot | H1 Shutters | `razor-shutter-frame` | 6.80 x 3.24 x 0.82 | 432 | static frame: two posts with red lamps, header, guide rail; opening 5.6 m |
@@ -136,7 +137,7 @@ Wind and fog hazards (Storm Crosswind, Ice Bridge Winds, Stage Fog) need an effe
 | `ff-cinder-drift-warn` | +0.08 | above the dune edge |
 | `cath-stone-drip-warn` | +0.06 | above the flagstones (0.05) |
 | `iron-resonance-hammer` | +10.16 | on the boom's pivot (`iron-hammer-boom` stands at 0, origin under the pivot) |
-| `iron-scaffold-sweeper`, `tf-hammer-sweeper` | +0.1 | on the ring's hub plinth |
+| `iron-scaffold-sweeper`, `tf-hammer-sweeper` | +0.1 | on the ring's hub plinth (I01-T11 places the Iron truss without the ring: 0, on the road; its fan `iron-sweeper-warn` +0.05) |
 | `razor-cargo-slider` | +0.06 | on the track floor; its rest position is 3.0 m to one side, `travel` 6.0 |
 | `razor-shutter`, `cath-organ-shutter` | 0 | rest position one panel width beside the opening (x -5.5 / -5.2), 0.75 / 0.85 m in front of the posts, `travel` 5.5 / 5.2 |
 

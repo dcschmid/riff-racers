@@ -91,7 +91,12 @@ local function recovery_spots(track,s)
         for _,h in ipairs(track.timed_hazards) do
             local p=track.points[h.node]
             local lateral=h.kind=='swing' and h.lateral or h.side*((p.width or track.width)/2+(p.shoulder or track.shoulder)-.5)
-            if stand(query.spawn(track,h.node,lateral)) then seen[h.id]=true end
+            local spot=query.spawn(track,h.node,lateral)
+            if h.kind=='sweep' then          -- a scaffold sweep (I01-T11): the kart stands under the truss where it stands out across the side lane (the wall side is its free gap)
+                local f,l=h.along-h.arm*.6*math.cos(h.open),h.lateral-h.side*h.arm*.6*math.sin(h.open)
+                spot={x=p.x+math.sin(p.yaw)*f+math.cos(p.yaw)*l,z=p.z+math.cos(p.yaw)*f-math.sin(p.yaw)*l,y=spot.y,yaw=spot.yaw}
+            end
+            if stand(spot) then seen[h.id]=true end
         end
     end
     check(not bad,track.id..': '..tostring(bad))

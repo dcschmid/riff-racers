@@ -111,6 +111,29 @@ class ContentValidation(unittest.TestCase):
             with self.subTest(case=change.__name__):
                 self.assertTrue(any(message in e for e in errors(change)),(change.__name__,errors(change)))
 
+    def test_a_scaffold_sweep_parks_on_the_shoulder_and_warns(self):
+        # Sprint 6 I01-T11: a sweep (the Scaffold Sweeps) warns like a press, parks and creeps off the asphalt with room at the wall, takes only the side lane, and its
+        # reach/length describe the arc it really sweeps
+        sweeps=[i for i,h in enumerate(self.track['timed_hazards']) if h.get('kind')=='sweep']
+        self.assertEqual(len(sweeps),2)
+        def errors(change):
+            track=copy.deepcopy(self.track); change(track['timed_hazards'][sweeps[0]])
+            return validator.validate(track,self.registry)
+        self.assertEqual(errors(lambda h:None),[])
+        def short(h): h['telegraph']=.8
+        def no_pause(h): h['period']=h['telegraph']+h['strike']+h['extended']+h['retract']+.2
+        def on_road(h): h['hub_in']=3.7;h['lateral']=h['side']*(abs(h['lateral'])-1.1)
+        def squeeze(h): h['hub_in']=1.6;h['lateral']=h['side']*(abs(h['lateral'])+1.0)
+        def creep(h): h['creep']=.3
+        def wide(h): h['creep']=0;h['arm']=14.0;h['reach']=round(h['hub_in']+14.0*math.sin(h['open'])+h['radius'],2);h['length']=30.0
+        def lied(h): h['reach']=h['reach']-2
+        def short_footprint(h): h['length']=4.0
+        def ghost(h): h['penalty']=None
+        for change,message in [(short,'telegraph of at least 1.0 s'),(no_pause,'idle time'),(on_road,'stay on the shoulder'),(squeeze,'fit between'),(creep,'creep outside'),
+                               (wide,'leaves only'),(lied,'does not match the swept arc'),(short_footprint,'does not cover'),(ghost,'needs a hit penalty')]:
+            with self.subTest(case=change.__name__):
+                self.assertTrue(any(message in e for e in errors(change)),(change.__name__,errors(change)))
+
     def test_a_hot_grate_stays_a_drivable_surface(self):
         # Sprint 6 I01-T10: a grate (the Hot Grates) is a surface: no penalty or push, multipliers that leave a kart drivable, the burst's timing rules
         grates=[i for i,h in enumerate(self.track['timed_hazards']) if h.get('kind')=='grate']

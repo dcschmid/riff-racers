@@ -51,6 +51,21 @@ Full report: [../iron-chorus-gameplay-pass.md](../iron-chorus-gameplay-pass.md).
   Sound: its own sizzle from one CC0 field recording (Freesound 436470, a hot shovel in water; L38): `grate_warm` crackles while it warns, `grate_hiss` hisses as it goes live
   (ambience cue set `grate`, not the steam vent, which the stage jets play cue-free on a 10-beat cycle: rule R11), and the player's tyres hiss (`grate_sizzle`, `feedback.lua`
   on `grate_enter`) when the kart drives onto a glowing grate. Not yet heard by the owner.
+- **Scaffold Sweeps (Sprint 6 I01-T11, H3): a light wave down the guitar body.** `scaffold_sweep_1` (node 164, at the first light mast of the body) and `scaffold_sweep_2`
+  (node 174, at the third mast, 57 m on, where the neck starts to rise) on side +1, the outside of the loading spiral's exit (owner 2026-12-14: the body straight, both on one side).
+  New kind `sweep` (`gimmicks.sweep_angle/sweep_state`, `sweep_collide`): a low light truss (the A07 `iron-scaffold-sweeper`, 0.41-1.1 m above the road) turns about a hub on the
+  shoulder, 2.6 m from the barrier face, 2.35 m before its mast. Sixteen beats: parked along the barrier, pointing back up the road (cooldown, 2.6 s; hub and truss on the shoulder only,
+  2.2 m free at the wall, so a kart on the wall passes behind it); its beacon on the barrier lights and the amber light fan `iron-sweeper-warn` grows from the hub over the lane
+  while the truss creeps 6 degrees (1.2 s, still on the shoulder); then it swings 85 degrees out across the shoulder and 6 m of asphalt (0.6 s), stands there (1.2 s) and swings
+  back (0.8 s). Collider: the hub column (radius 0.55) and a capsule along the truss (radius 0.4, 6.75 m), always solid; the parked or creeping truss only pushes (a fixture like the
+  barrier), a moving or standing truss hits once per contact (`penalty` .7, `hazard_hit`). The AI sees its reach (9.72 m from the wall) while it is out (`gimmicks.extent`).
+  The second truss runs six beats (2.43 s, the time a kart at the 24 m/s pace needs between them) behind the first: the wave runs down the straight with the pack. The other
+  10 m of the road (8.4 m of kart positions, `tests/hazard_contract.lua`, one row) are never touched. Hardware: two trusses (`swing` + `axis y`, `sign` = side, the second tipped
+  to the 3 % neck with the new life `roll`), two fans (`shadow`), a beacon each on the barrier (owner 2026-12-14: the second fan lies on the painted fretboard and read only
+  faintly from 30 m; the race collection now uses all 256 of its model components, so H4 must make room); painted footprint
+  (`circuit_masonry.hazard_marks`, on the grade for a sweep) and a closed barrier (`metal_props.piston_mouths`). The A07 ring `iron-sweeper-base` is not used (half of it would hang
+  beside the deck). Cues of the press set (creak while it warns, clank as it stands out). Recovery: `respawn_158` and `respawn_174` fell inside the hazard windows
+  (`respawn_avoid`); `respawn_157` (extra point `scaffold_entry`, the spiral exit) and `respawn_178` (`scaffold_exit`, behind the second truss) replace them.
 - **Shortcuts and ramps.** `palette.masonry = 'steel'`: the mouths of the Foundry Lane and the Backstage Bridge are a painted lane that splits off the road (no dark patch), the barrier ends in striped terminals, the Speaker Jump ramps stand on steel bodies with solid cheeks and a repaved, painted approach.
 - **Life.** The gantry crane and the ladle gantry roll on their rails, four pit mechanics turn, the forge gear turns (a negative animation speed used to stand still).
 

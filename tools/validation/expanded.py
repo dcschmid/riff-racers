@@ -5,7 +5,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'tools/asset_import'))
 
 
-HAZARD_KINDS = (None, 'piston', 'gate', 'doom', 'press', 'swing', 'burst', 'grate')
+HAZARD_KINDS = (None, 'piston', 'gate', 'doom', 'press', 'swing', 'burst', 'grate', 'sweep')
 BURST_CUES = (None, 'steam', 'arc', 'flame')
 ROUTE_KINDS = ('bridge', 'corridor', 'drop')
 PAD_KINDS = (None, 'boost', 'fire')
@@ -36,7 +36,40 @@ def hazard_phase(h, t):
     return smooth(1 - u / h['retract'])
 
 
+def hazard_stage(h, t):
+    """Python twin of gimmicks.stage: (stage name, progress 0..1)."""
+    u = (t - h.get('offset', 0)) % h['period']
+    idle = h['period'] - h['telegraph'] - h['strike'] - h['extended'] - h['retract']
+    if u < idle:
+        return 'idle', u / idle
+    u -= idle
+    for name in ('telegraph', 'strike', 'extended'):
+        if u < h[name]:
+            return name, u / h[name]
+        u -= h[name]
+    return 'retract', min(1.0, u / h['retract'])
+
+
+def sweep_angle(h, t):
+    """Python twin of gimmicks.sweep_angle (Sprint 6 I01-T11): the truss's angle from its parked line along the barrier."""
+    stage, u = hazard_stage(h, t)
+    creep = h.get('creep', 0)
+    if stage == 'idle':
+        return 0.0
+    if stage == 'telegraph':
+        return creep * smooth(u)
+    if stage == 'strike':
+        return creep + (h['open'] - creep) * smooth(u)
+    if stage == 'extended':
+        return h['open']
+    return h['open'] * smooth(1 - u)
+
+
 def hazard_extent(h, t):
+    if h.get('kind') == 'sweep':
+        if hazard_stage(h, t)[0] in ('idle', 'telegraph'):
+            return 0.0
+        return h['hub_in'] + h['arm'] * math.sin(sweep_angle(h, t)) + h['radius']
     e = hazard_phase(h, t)
     if h.get('kind') in ('press', 'burst', 'grate'):
         return h['reach'] if e >= h.get('solid', .7) else 0.0
@@ -110,6 +143,40 @@ def check_swing(h, track, points, count, need):
         need(h['lateral'] * h['side'] > 0 and abs(h['lateral']) + h['radius'] <= wall, f'{name}: the bell must hang over its own side of the road, inside the wall')
 
 
+def check_sweep(h, track, points, count, need):
+    """A scaffold sweep (Sprint 6 I01-T11): a truss on a hub in the shoulder that turns out across one side lane on the press cycle. Fair when it warns like a press, parks on the
+    shoulder (off the asphalt, with room for a kart between it and the wall), stays off the asphalt while it warns, never takes more than the side lane, and `reach`/`length`
+    describe the arc it really sweeps (the AI and the painted footprint use them)."""
+    name = h.get('id')
+    parts = ('telegraph', 'strike', 'extended', 'retract')
+    keys = parts + ('period', 'open', 'arm', 'radius', 'hub', 'hub_in', 'reach', 'length', 'top')
+    need(all(isinstance(h.get(k), (int, float)) and h[k] > 0 for k in keys) and all(isinstance(h.get(k), (int, float)) for k in ('lateral', 'along')), f'{name}: invalid sweep data')
+    if not all(isinstance(h.get(k), (int, float)) and h[k] > 0 for k in keys) or not all(isinstance(h.get(k), (int, float)) for k in ('lateral', 'along')):
+        return
+    need(sum(h[k] for k in parts) < h['period'] - .5, f'{name}: a sweep needs >= 0.5 s idle time per cycle')
+    need(h['telegraph'] >= 1.0, f'{name}: a sweep needs a telegraph of at least 1.0 s')
+    need(math.radians(30) <= h['open'] <= math.radians(90), f'{name}: sweep angle outside 30-90 degrees')
+    need(0 <= h.get('creep', 0) <= .15, f'{name}: sweep creep outside 0-0.15 rad (the warning must not reach the asphalt)')
+    need(h['strike'] >= .4, f'{name}: a sweep needs at least 0.4 s to swing out (a kart beside it must be pushed, not knocked)')
+    need(h['top'] <= 1.5, f'{name}: a sweep truss higher than 1.5 m is decoration')
+    live = sum(1 for k in range(int(h['period'] * 50)) if hazard_extent(h, k / 50 + h.get('offset', 0)) > 0) / 50
+    need(live <= .5 * h['period'], f'{name}: a sweep is out {live:.2f} s of a {h["period"]:.2f} s cycle (at most half)')
+    if 1 <= h.get('node', 0) <= count:
+        p = points[h['node'] - 1]
+        width, shoulder = p.get('width', track['width']), p.get('shoulder', track['shoulder'])
+        wall = width / 2 + shoulder - .25
+        road = shoulder - .25                                            # metres from the wall face to the edge of the asphalt
+        need(h['lateral'] * h['side'] > 0 and abs(abs(h['lateral']) - (wall - h['hub_in'])) < .05, f'{name}: the hub must stand hub_in from its own wall')
+        need(h['hub_in'] + max(h['hub'], h['radius']) <= road, f'{name}: the hub and the parked truss must stay on the shoulder')
+        need(h['hub_in'] - max(h['hub'], h['radius']) >= 2 * .85 + .2, f'{name}: a kart must fit between the parked truss and the wall')
+        need(h['hub_in'] + h['arm'] * math.sin(h.get('creep', 0)) + h['radius'] <= road + .05, f'{name}: the creeping truss reaches the asphalt during the warning')
+        reach = h['hub_in'] + h['arm'] * math.sin(h['open']) + h['radius']
+        need(abs(h['reach'] - reach) < .05, f'{name}: reach {h["reach"]} does not match the swept arc ({reach:.2f} m from the wall)')
+        need(h['length'] / 2 + .05 >= max(h['arm'] + h['radius'] - h['along'], h['along'] + h['hub']), f'{name}: length {h["length"]} does not cover the swept arc around the node')
+        free = width - max(0, h['reach'] - road)
+        need(free >= 4.4, f'{name}: the swept lane leaves only {free:.1f} m free (need >= 4.4 m)')
+
+
 def lap_length(points):
     return sum(math.hypot(points[(i + 1) % len(points)]['x'] - p['x'], points[(i + 1) % len(points)]['z'] - p['z'])
                for i, p in enumerate(points))
@@ -146,6 +213,9 @@ def check(track, collider_count=None):
         if h.get('kind') == 'swing':
             check_swing(h, track, points, count, need)
             continue
+        if h.get('kind') == 'sweep':
+            check_sweep(h, track, points, count, need)
+            need(h.get('penalty') is not None, f'{name}: a sweep is solid and needs a hit penalty')
         parts = ('telegraph', 'strike', 'extended', 'retract')
         need(all(isinstance(h.get(k), (int, float)) and h[k] > 0 for k in parts + ('period', 'reach', 'length')), f'{name}: invalid hazard timing')
         if all(isinstance(h.get(k), (int, float)) for k in parts + ('period',)):

@@ -102,8 +102,11 @@ local function safe_line(track,row)
     local function hit(h,lateral)
         local node=track.points[h.node]
         local struck=false
-        for t=0,h.period,STEP*2 do
-            local forward=h.kind=='swing' and gimmicks.swing_state(h,t) or 0          -- the worst place along the road: under the bell, or in the middle of the footprint
+        -- a sweep (I01-T11) turns through a quarter circle: every place along its arc (a metre apart, from the tip of the parked truss to the hub) is tried
+        local along={0}
+        if h.kind=='sweep' then along={};for f=h.along-h.arm-h.radius,h.along+h.hub,1 do along[#along+1]=f end end
+        for t=0,h.period,STEP*2 do for _,fixed in ipairs(along) do
+            local forward=h.kind=='swing' and gimmicks.swing_state(h,t) or fixed          -- the worst place along the road: under the bell, or in the middle of the footprint
             local k={x=node.x+math.sin(node.yaw)*forward+math.cos(node.yaw)*lateral,z=node.z+math.cos(node.yaw)*forward-math.sin(node.yaw)*lateral,
                 y=(node.y or 0)+.28,vx=0,vz=0,speed=0,yaw=node.yaw,grounded=true}
             local session={karts={k},track={points=track.points,width=track.width,shoulder=track.shoulder,timed_hazards={h}},clock={time=t},hazard_hits={{}},zone_state={{}},bus=events.new()}
@@ -112,7 +115,7 @@ local function safe_line(track,row)
             zones.grates(session,1)                                               -- a hot grate is a surface: it "hits" where it takes grip
             if (k.grip_scale or 1)<1 or (k.traction_scale or 1)<1 then struck=true end
             if struck then return true end
-        end
+        end end
         return false
     end
     local best,run,from,line=0,0

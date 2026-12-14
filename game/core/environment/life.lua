@@ -63,6 +63,7 @@ function M.new(config,fog,weather,extras)
         local p=entry.position
         local base=vmath.quat_rotation_y(entry.yaw or 0)
         if entry.pitch then base=base*vmath.quat_rotation_x(entry.pitch) end           -- a plate that lies on a grade (Iron Chorus Hot Grates): + tips the model's +z end down
+        if entry.roll then base=base*vmath.quat_rotation_z(entry.roll) end             -- a part that lies on a grade across its own x (Iron Chorus Scaffold Sweeps, I01-T11): + lifts the model's +x end
         local id=factory.create(entry.factory,vmath.vector3(p[1],p[2],p[3]),base)
         if entry.scale then go.set_scale(entry.scale,id) end             -- native animations (sweeps, rotations) never set it: a big crane keeps its size
         local model=msg.url(nil,id,"model")
@@ -198,7 +199,9 @@ function M.step(state,session,dt)
                         -- `shadow` is the warning patch under it: it grows during the telegraph and vanishes with the block. `grow` stretches a visual along its facing with the extension (flame jets);
                         -- with `up` it stretches upward instead (steam columns, arcs of a `burst` hazard).
                         if c.swing then
-                            go.set_rotation(item.base*rotation(c.axis or "x",gimmicks.swing_angle(h,t)*(c.sign or 1)),item.id)
+                            -- a sweep (I01-T11) turns its truss about y by the sweep angle; `sign` = the hazard's side, so the truss swings toward the middle of the road
+                            local angle=h.kind=="sweep" and gimmicks.sweep_angle(h,t) or gimmicks.swing_angle(h,t)
+                            go.set_rotation(item.base*rotation(c.axis or "x",angle*(c.sign or 1)),item.id)
                         else
                             local phase,lit=gimmicks.piston(h,t)
                             if c.lamp then

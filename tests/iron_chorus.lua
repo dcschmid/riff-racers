@@ -26,9 +26,9 @@ check(track.length>=1750 and track.length<=2000,'the lap is about 1.9 km long')
 
 -- Forge presses, canyon lifts and stage pyro: every trap leaves a free lane, telegraphs before it can hurt and stays on the beat grid.
 -- The presses and the lifts are solid `press` hazards (eight beats, 0.9 s lamp and creep); the pyro is a `burst` (ten beats, a telegraph of more than a second, a cost in speed and never a stop).
-local presses,lifts,jets,hammers,grates=0,0,0,0,0
+local presses,lifts,jets,hammers,grates,sweeps=0,0,0,0,0,0
 for _,h in ipairs(track.timed_hazards) do
-    check(h.kind=='press' or h.kind=='burst' or h.kind=='swing' or h.kind=='grate','Iron Chorus hazards are presses, lifts, flame jets, the Resonance Hammers and the Hot Grates')
+    check(h.kind=='press' or h.kind=='burst' or h.kind=='swing' or h.kind=='grate' or h.kind=='sweep','Iron Chorus hazards are presses, lifts, flame jets, the Resonance Hammers, the Hot Grates and the Scaffold Sweeps')
     local p=track.points[h.node]
     local wall=(p.width or track.width)/2+(p.shoulder or track.shoulder)-.25
     check((p.width or track.width)-math.max(0,h.reach-(wall-(p.width or track.width)/2))>=4.4,h.id..': a free lane of at least 4.4 m remains')
@@ -155,6 +155,60 @@ for _,h in ipairs(track.timed_hazards) do
         local tile=h.length/2
         check(math.abs(lo-tile/2+h.length/2)<.05 and math.abs(hi+tile/2-h.length/2)<.05,h.id..': the plates cover the length of the footprint')
         s.clock.time=0;s.hazard_hits[1]={};k.grip_scale,k.yaw_scale,k.traction_scale,k.lat_limit,k.speed_scale,k.charge_scale=nil,nil,nil,nil,nil,nil
+    elseif h.kind=='sweep' then
+        -- Sprint 6 I01-T11 H3 Scaffold Sweeps: a light truss on a hub in the shoulder of the guitar body. Parked it lies along the barrier on the shoulder (a kart fits between it and
+        -- the wall, none on the asphalt touches it); while it warns it creeps without hitting; out, it closes the side lane; the middle and the far lane are never touched.
+        sweeps=sweeps+1
+        check(math.abs(h.period*world.music.bpm/60-16)<.03 and h.telegraph>=1.0 and h.penalty==.7,h.id..': sixteen beats, a telegraph of at least a second, a hit costs 30 %')
+        check(h.node>=track.marks.spiral_end and h.node<=track.marks.headstock,h.id..': on the guitar body and neck straight')
+        local function at(forward,lateral)
+            return p.x+math.sin(p.yaw)*forward+math.cos(p.yaw)*lateral,p.z+math.cos(p.yaw)*forward-math.sin(p.yaw)*lateral
+        end
+        local function touch(forward,lateral,t)
+            s.clock.time=t;s.hazard_hits[1]={};k.x,k.z=at(forward,lateral);k.y=(p.y or 0)+.28;k.speed=20;k.vx,k.vz=math.sin(p.yaw)*20,math.cos(p.yaw)*20;k.grounded=true
+            local x,z,hit=k.x,k.z,false
+            events.on(s.bus,'hazard_hit',function(d) if d.hazard_id==h.id then hit=true end end)
+            gimmicks.collide(s,1)
+            return hit,math.abs(k.x-x)+math.abs(k.z-z)>1e-9
+        end
+        local start=h.offset+h.period-h.telegraph-h.strike-h.extended-h.retract
+        local out=start+h.telegraph+h.strike+h.extended/2
+        local half=(p.width or track.width)/2
+        local moved,hit=false,false
+        for f=h.along-h.arm-1,h.along+1,.25 do
+            local hh,mm=touch(f,h.side*(half-tuning.radius),start-.05);hit=hit or hh;moved=moved or mm
+            local gh,gm=touch(f,h.side*(wall-tuning.radius-.05),start-.05);hit=hit or gh;moved=moved or gm
+            local wh,wm=touch(f,h.side*(half-tuning.radius),start+h.telegraph-.02);hit=hit or wh;moved=moved or wm
+        end
+        check(not hit and not moved,h.id..': parked and creeping it leaves the asphalt and the gap at the wall alone')
+        local hh,hm=touch(h.along-h.arm*.6*math.cos(h.open),h.lateral-h.side*h.arm*.6*math.sin(h.open),out)
+        check(hh and hm,h.id..': out, the truss hits a kart in the side lane')
+        local ph,pm=touch(h.along-h.arm*.5,h.lateral,start-.05)
+        check(pm and not ph,h.id..': the parked truss is a fixture: it pushes, it never hits')
+        for t=0,h.period,.02 do
+            for f=h.along-h.arm-1,h.along+1,.5 do
+                local a,am=touch(f,0,t);local b,bm=touch(f,-h.side*4,t)
+                check(not (a or am or b or bm),h.id..': the middle and the far lane stay open')
+            end
+        end
+        check(math.abs(gimmicks.extent(h,out)-h.reach)<.01 and gimmicks.extent(h,start+.1)==0,h.id..': reach '..h.reach..' m from the wall while out, nothing while it warns')
+        -- what you see is what hits: the truss's +x is the arm; the life entry's yaw (heading + 90 degrees) points it back up the road and `sign` = side turns it to the middle
+        local part,fan,beacon
+        for _,e in ipairs(require('game.worlds.metal.life')) do
+            if e.id==h.id then part=e elseif e.id==h.id..'_warn' then fan=e elseif e.id==h.id..'_beacon' then beacon=e end
+        end
+        check(part and part.asset=='iron-scaffold-sweeper' and part.environment_animation.swing and part.environment_animation.axis=='y' and part.environment_animation.sign==h.side,h.id..': a turning life entry drives the truss')
+        local hx,hz=at(h.along,h.lateral)
+        check(math.abs(part.position[1]-hx)<.01 and math.abs(part.position[3]-hz)<.01,h.id..': the model stands on the hub of its footprint')
+        for _,a in ipairs({0,.6,h.open}) do
+            local Y=part.yaw+a*h.side                      -- quat_rotation_y(Y) turns the model's +x to (cos Y, -sin Y)
+            local _,_,dx,dz=gimmicks.sweep_state({along=0,lateral=0,side=h.side,open=a,creep=a,period=1,telegraph=.1,strike=.1,extended=.7,retract=.1},.5)
+            local wx,wz=math.sin(p.yaw)*dx+math.cos(p.yaw)*dz,math.cos(p.yaw)*dx-math.sin(p.yaw)*dz
+            check(math.abs(math.cos(Y)-wx)<.01 and math.abs(-math.sin(Y)-wz)<.01,h.id..': the model turns the same way as its solid truss')
+        end
+        check(fan and fan.environment_animation.shadow and math.abs(fan.position[1]-hx)<.01,h.id..': the light fan grows from the hub')
+        check(beacon and beacon.environment_animation.lamp,h.id..': its own beacon on the barrier')
+        s.clock.time=0;s.hazard_hits[1]={}
     else
         jets=jets+1
         check(h.cue=='flame' and h.penalty and h.penalty>=.8 and (h.push or 0)<=6,h.id..': a flame jet costs a little speed and kicks softly')
@@ -177,6 +231,16 @@ check(lifts==2,'two lifting road barriers stand in the Amp Canyon')
 check(jets==2,'two stage pyro jets stand in the arena sweep')
 check(hammers==2,'two Resonance Hammers stand in the backstage sweep')
 check(grates==2,'two Hot Grates lie in the guitar descent S')
+check(sweeps==2,'two Scaffold Sweeps stand on the guitar body')
+do      -- the wave: both trusses on the same side, at the first and the third light mast of the body, the second six beats behind the first
+    local w={}
+    for _,h in ipairs(track.timed_hazards) do if h.kind=='sweep' then w[#w+1]=h end end
+    table.sort(w,function(a,b) return a.node<b.node end)
+    local gap=track.points[w[2].node].distance-track.points[w[1].node].distance
+    check(w[1].side==w[2].side and gap>45 and gap<65,'the Scaffold Sweeps stand on one side 45-65 m apart ('..string.format('%.1f',gap)..' m)')
+    local pace=gap/24/(60/world.music.bpm)                  -- beats a kart at the 24 m/s pace of the straight needs between them
+    check(math.abs((w[2].offset-w[1].offset)*world.music.bpm/60-6)<.03 and math.abs(pace-6)<.5,'the second truss swings six beats after the first, with the pack ('..string.format('%.1f',pace)..' beats apart)')
+end
 do      -- the heat slalom: the two grates lie on opposite apexes, far enough apart to change sides (two rows of the hazard contract), the second 5 beats behind the first
     local g={}
     for _,h in ipairs(track.timed_hazards) do if h.kind=='grate' then g[#g+1]=h end end

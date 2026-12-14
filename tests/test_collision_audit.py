@@ -454,7 +454,7 @@ class IronChorusAuditTest(unittest.TestCase):
     def test_hazards_pass_the_fairness_gate(self):
         self.assertEqual(expanded.check(self.track), [])
         kinds = sorted(h['kind'] for h in self.track['timed_hazards'])
-        self.assertEqual(kinds, ['burst'] * 2 + ['grate'] * 2 + ['press'] * 7 + ['swing'] * 2)          # Sprint 6 I01-T09: the two Resonance Hammers; I01-T10: the two Hot Grates
+        self.assertEqual(kinds, ['burst'] * 2 + ['grate'] * 2 + ['press'] * 7 + ['sweep'] * 2 + ['swing'] * 2)          # Sprint 6 I01-T09: the two Resonance Hammers; I01-T10: the two Hot Grates; I01-T11: the two Scaffold Sweeps
         beat = 60 / 148
         for h in self.track['timed_hazards']:
             self.assertAlmostEqual(h['period'] / beat, round(h['period'] / beat), delta=.02, msg=h['id'] + ' is off the beat grid')
