@@ -115,6 +115,25 @@ class Path:
         return math.degrees(self.heading) % 360
 
 
+def ease_grade(nodes, total, ramp):
+    """Re-profile the heights of a climb or descent between nodes[0] and nodes[-1] (`total` = top minus foot, negative for a climb): grade 0 -> G over `ramp` m, constant G, G -> 0 over `ramp` m (G = total / (length - ramp)).
+    Only `y` changes; node positions, counts and numbers stay as they were."""
+    cumulative = [0.0]
+    for a, b in zip(nodes, nodes[1:]):
+        cumulative.append(cumulative[-1] + math.hypot(b['x'] - a['x'], b['z'] - a['z']))
+    length = cumulative[-1]
+    grade = total / (length - ramp)
+    top = nodes[0]['y']
+    for node, s in zip(nodes[1:-1], cumulative[1:-1]):
+        if s < ramp:
+            drop = grade * s * s / (2 * ramp)
+        elif s <= length - ramp:
+            drop = grade * ramp / 2 + grade * (s - ramp)
+        else:
+            drop = total - grade * (length - s) ** 2 / (2 * ramp)
+        node['y'] = round(top - drop, 3)
+
+
 def distance(a, b):
     return math.hypot(a['x'] - b['x'], a['z'] - b['z'])
 

@@ -8,7 +8,7 @@ BACKSTAGE (left turn at the centre, loop around the crew compound with the Backs
 back to the south-west, twin ramps on a plateau) -> MAIN STAGE FINALE (the U-turn at the bottom onto the start straight in front of the stands).
 """
 import math
-from layout_path import Path as Line
+from layout_path import Path as Line, ease_grade
 import pit_data
 from tracks import iron_chorus_pit
 from tracks import iron_chorus_hazards as traps
@@ -164,25 +164,6 @@ def descent(p, total=13.0):
         else:
             p.arc(piece[1], piece[2], 16, 22, rise=drop, drift=True)
     ease_grade(p.nodes[first - 1:], total, DESCENT_EASE)
-
-
-def ease_grade(nodes, total, ramp):
-    """Re-profile the heights of a descent of `total` m: grade 0 -> G over `ramp` m, constant G, G -> 0 over `ramp` m (G = total / (length - ramp)).
-    Only `y` changes; node positions, counts and numbers stay as they were."""
-    cumulative = [0.0]
-    for a, b in zip(nodes, nodes[1:]):
-        cumulative.append(cumulative[-1] + math.hypot(b['x'] - a['x'], b['z'] - a['z']))
-    length = cumulative[-1]
-    grade = total / (length - ramp)
-    top = nodes[0]['y']
-    for node, s in zip(nodes[1:-1], cumulative[1:-1]):
-        if s < ramp:
-            drop = grade * s * s / (2 * ramp)
-        elif s <= length - ramp:
-            drop = grade * ramp / 2 + grade * (s - ramp)
-        else:
-            drop = total - grade * (length - s) ** 2 / (2 * ramp)
-        node['y'] = round(top - drop, 3)
 
 
 def build(free):

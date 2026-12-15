@@ -602,7 +602,7 @@
    "z": 358.8763,
    "speed": 20.0,
    "width": 14.0,
-   "y": 0.136,
+   "y": 0.024,
    "shoulder": 1.8
   },
   {
@@ -610,7 +610,7 @@
    "z": 363.5447,
    "speed": 20.0,
    "width": 14.0,
-   "y": 0.273,
+   "y": 0.098,
    "shoulder": 1.4
   },
   {
@@ -618,7 +618,7 @@
    "z": 368.1103,
    "speed": 20.0,
    "width": 14.0,
-   "y": 0.409,
+   "y": 0.22,
    "shoulder": 1.4
   },
   {
@@ -626,7 +626,7 @@
    "z": 372.5034,
    "speed": 20.0,
    "width": 14.0,
-   "y": 0.545,
+   "y": 0.392,
    "shoulder": 1.4
   },
   {
@@ -634,7 +634,7 @@
    "z": 376.6566,
    "speed": 20.0,
    "width": 14.0,
-   "y": 0.682,
+   "y": 0.612,
    "shoulder": 1.4
   },
   {
@@ -642,7 +642,7 @@
    "z": 380.5065,
    "speed": 20.0,
    "width": 14.0,
-   "y": 0.818,
+   "y": 0.881,
    "shoulder": 1.4
   },
   {
@@ -650,7 +650,7 @@
    "z": 383.9942,
    "speed": 20.0,
    "width": 14.0,
-   "y": 0.955,
+   "y": 1.19,
    "shoulder": 1.4
   },
   {
@@ -658,7 +658,7 @@
    "z": 387.0663,
    "speed": 20.0,
    "width": 14.0,
-   "y": 1.091,
+   "y": 1.502,
    "shoulder": 1.4
   },
   {
@@ -666,7 +666,7 @@
    "z": 389.6759,
    "speed": 20.0,
    "width": 14.0,
-   "y": 1.227,
+   "y": 1.815,
    "shoulder": 1.4
   },
   {
@@ -674,7 +674,7 @@
    "z": 391.7829,
    "speed": 20.0,
    "width": 14.0,
-   "y": 1.364,
+   "y": 2.127,
    "shoulder": 1.4
   },
   {
@@ -682,7 +682,7 @@
    "z": 393.3553,
    "speed": 20.0,
    "width": 14.0,
-   "y": 1.5,
+   "y": 2.439,
    "shoulder": 1.4
   },
   {
@@ -690,7 +690,7 @@
    "z": 395.0091,
    "speed": 22.3,
    "width": 13.86,
-   "y": 1.573,
+   "y": 2.838,
    "shoulder": 1.4
   },
   {
@@ -698,7 +698,7 @@
    "z": 396.6629,
    "speed": 22.6,
    "width": 13.71,
-   "y": 1.777,
+   "y": 3.237,
    "shoulder": 1.4
   },
   {
@@ -706,7 +706,7 @@
    "z": 398.3168,
    "speed": 22.9,
    "width": 13.57,
-   "y": 2.09,
+   "y": 3.636,
    "shoulder": 1.4
   },
   {
@@ -714,7 +714,7 @@
    "z": 399.9706,
    "speed": 23.1,
    "width": 13.43,
-   "y": 2.491,
+   "y": 4.035,
    "shoulder": 1.4
   },
   {
@@ -722,7 +722,7 @@
    "z": 401.6244,
    "speed": 23.4,
    "width": 13.29,
-   "y": 2.958,
+   "y": 4.433,
    "shoulder": 1.4
   },
   {
@@ -730,7 +730,7 @@
    "z": 403.2782,
    "speed": 23.7,
    "width": 13.14,
-   "y": 3.468,
+   "y": 4.832,
    "shoulder": 1.4
   },
   {
@@ -738,7 +738,7 @@
    "z": 404.9321,
    "speed": 24.0,
    "width": 13.0,
-   "y": 4.0,
+   "y": 5.231,
    "shoulder": 1.4
   },
   {
@@ -746,7 +746,7 @@
    "z": 406.5859,
    "speed": 24.3,
    "width": 12.86,
-   "y": 4.532,
+   "y": 5.63,
    "shoulder": 1.4
   },
   {
@@ -754,7 +754,7 @@
    "z": 408.2397,
    "speed": 24.6,
    "width": 12.71,
-   "y": 5.042,
+   "y": 6.029,
    "shoulder": 1.4
   },
   {
@@ -762,7 +762,7 @@
    "z": 409.8935,
    "speed": 24.9,
    "width": 12.57,
-   "y": 5.509,
+   "y": 6.428,
    "shoulder": 1.4
   },
   {
@@ -770,7 +770,7 @@
    "z": 411.5474,
    "speed": 25.1,
    "width": 12.43,
-   "y": 5.91,
+   "y": 6.826,
    "shoulder": 1.4
   },
   {
@@ -778,7 +778,7 @@
    "z": 413.2012,
    "speed": 25.4,
    "width": 12.29,
-   "y": 6.223,
+   "y": 7.213,
    "shoulder": 1.4
   },
   {
@@ -786,7 +786,7 @@
    "z": 414.855,
    "speed": 25.7,
    "width": 12.14,
-   "y": 6.427,
+   "y": 7.527,
    "shoulder": 1.4
   },
   {
@@ -794,7 +794,7 @@
    "z": 416.5088,
    "speed": 26.0,
    "width": 12.0,
-   "y": 6.5,
+   "y": 7.762,
    "shoulder": 1.4
   },
   {
@@ -802,7 +802,7 @@
    "z": 418.0456,
    "speed": 26.0,
    "width": 12.0,
-   "y": 7.0,
+   "y": 7.894,
    "shoulder": 1.4
   },
   {
@@ -810,7 +810,7 @@
    "z": 419.9545,
    "speed": 26.0,
    "width": 12.0,
-   "y": 7.5,
+   "y": 7.974,
    "shoulder": 1.4
   },
   {
@@ -1194,7 +1194,7 @@
    "z": 527.945,
    "speed": 22.0,
    "width": 13.0,
-   "y": 7.868,
+   "y": 7.976,
    "shoulder": 1.5
   },
   {
@@ -1202,7 +1202,7 @@
    "z": 530.1189,
    "speed": 22.0,
    "width": 13.0,
-   "y": 7.737,
+   "y": 7.904,
    "shoulder": 2.1
   },
   {
@@ -1210,7 +1210,7 @@
    "z": 531.8935,
    "speed": 22.0,
    "width": 13.0,
-   "y": 7.605,
+   "y": 7.784,
    "shoulder": 2.2
   },
   {
@@ -1218,7 +1218,7 @@
    "z": 533.2547,
    "speed": 22.0,
    "width": 13.0,
-   "y": 7.474,
+   "y": 7.615,
    "shoulder": 2.2
   },
   {
@@ -1226,7 +1226,7 @@
    "z": 534.1917,
    "speed": 22.0,
    "width": 13.0,
-   "y": 7.342,
+   "y": 7.399,
    "shoulder": 2.2
   },
   {
@@ -1234,7 +1234,7 @@
    "z": 534.697,
    "speed": 22.0,
    "width": 13.0,
-   "y": 7.211,
+   "y": 7.134,
    "shoulder": 2.2
   },
   {
@@ -1242,7 +1242,7 @@
    "z": 534.7668,
    "speed": 22.0,
    "width": 13.0,
-   "y": 7.079,
+   "y": 6.84,
    "shoulder": 2.2
   },
   {
@@ -1250,7 +1250,7 @@
    "z": 534.4004,
    "speed": 22.0,
    "width": 13.0,
-   "y": 6.947,
+   "y": 6.546,
    "shoulder": 2.2
   },
   {
@@ -1258,7 +1258,7 @@
    "z": 533.6007,
    "speed": 22.0,
    "width": 13.0,
-   "y": 6.816,
+   "y": 6.251,
    "shoulder": 2.2
   },
   {
@@ -1266,7 +1266,7 @@
    "z": 532.374,
    "speed": 22.0,
    "width": 13.0,
-   "y": 6.684,
+   "y": 5.957,
    "shoulder": 2.2
   },
   {
@@ -1274,7 +1274,7 @@
    "z": 530.7302,
    "speed": 22.0,
    "width": 13.0,
-   "y": 6.553,
+   "y": 5.662,
    "shoulder": 2.2
   },
   {
@@ -1282,7 +1282,7 @@
    "z": 528.6822,
    "speed": 22.0,
    "width": 13.0,
-   "y": 6.421,
+   "y": 5.368,
    "shoulder": 2.2
   },
   {
@@ -1290,7 +1290,7 @@
    "z": 526.2463,
    "speed": 22.0,
    "width": 13.0,
-   "y": 6.289,
+   "y": 5.073,
    "shoulder": 2.2
   },
   {
@@ -1298,7 +1298,7 @@
    "z": 523.4419,
    "speed": 22.0,
    "width": 13.0,
-   "y": 6.158,
+   "y": 4.779,
    "shoulder": 2.2
   },
   {
@@ -1306,7 +1306,7 @@
    "z": 520.2911,
    "speed": 22.0,
    "width": 13.0,
-   "y": 6.026,
+   "y": 4.484,
    "shoulder": 2.2
   },
   {
@@ -1314,7 +1314,7 @@
    "z": 516.819,
    "speed": 22.0,
    "width": 13.0,
-   "y": 5.895,
+   "y": 4.19,
    "shoulder": 2.2
   },
   {
@@ -1322,7 +1322,7 @@
    "z": 513.0531,
    "speed": 22.0,
    "width": 13.0,
-   "y": 5.763,
+   "y": 3.895,
    "shoulder": 2.2
   },
   {
@@ -1330,7 +1330,7 @@
    "z": 509.0233,
    "speed": 22.0,
    "width": 13.0,
-   "y": 5.632,
+   "y": 3.601,
    "shoulder": 2.2
   },
   {
@@ -1338,7 +1338,7 @@
    "z": 504.7615,
    "speed": 22.0,
    "width": 13.0,
-   "y": 5.5,
+   "y": 3.306,
    "shoulder": 2.2
   },
   {
@@ -1346,7 +1346,7 @@
    "z": 499.564,
    "speed": 21.8,
    "width": 13.0,
-   "y": 5.042,
+   "y": 2.956,
    "shoulder": 2.2
   },
   {
@@ -1354,7 +1354,7 @@
    "z": 494.3665,
    "speed": 21.7,
    "width": 13.0,
-   "y": 4.583,
+   "y": 2.605,
    "shoulder": 2.2
   },
   {
@@ -1362,7 +1362,7 @@
    "z": 489.1689,
    "speed": 21.5,
    "width": 13.0,
-   "y": 4.125,
+   "y": 2.254,
    "shoulder": 2.2
   },
   {
@@ -1370,7 +1370,7 @@
    "z": 483.9714,
    "speed": 21.3,
    "width": 13.0,
-   "y": 3.667,
+   "y": 1.904,
    "shoulder": 2.2
   },
   {
@@ -1378,7 +1378,7 @@
    "z": 478.7738,
    "speed": 21.2,
    "width": 13.0,
-   "y": 3.208,
+   "y": 1.553,
    "shoulder": 2.2
   },
   {
@@ -1386,7 +1386,7 @@
    "z": 473.5763,
    "speed": 21.0,
    "width": 13.0,
-   "y": 2.75,
+   "y": 1.202,
    "shoulder": 2.2
   },
   {
@@ -1394,7 +1394,7 @@
    "z": 468.3788,
    "speed": 20.8,
    "width": 13.0,
-   "y": 2.292,
+   "y": 0.852,
    "shoulder": 2.2
   },
   {
@@ -1402,7 +1402,7 @@
    "z": 463.1812,
    "speed": 20.7,
    "width": 13.0,
-   "y": 1.833,
+   "y": 0.545,
    "shoulder": 2.2
   },
   {
@@ -1410,7 +1410,7 @@
    "z": 457.9837,
    "speed": 20.5,
    "width": 13.0,
-   "y": 1.375,
+   "y": 0.307,
    "shoulder": 2.2
   },
   {
@@ -1418,7 +1418,7 @@
    "z": 452.7862,
    "speed": 20.3,
    "width": 13.0,
-   "y": 0.917,
+   "y": 0.136,
    "shoulder": 2.2
   },
   {
@@ -1426,7 +1426,7 @@
    "z": 447.5886,
    "speed": 20.2,
    "width": 13.0,
-   "y": 0.458,
+   "y": 0.034,
    "shoulder": 2.2
   },
   {
@@ -6958,6 +6958,21 @@
    "id": "bridge_pier_1",
    "asset": "assets/processed/metal/razor-bridge-pier.glb",
    "position": {
+    "x": 36.914,
+    "y": 0.0,
+    "z": 396.663
+   },
+   "yaw": 1.2915,
+   "scale": [
+    0.782,
+    0.252,
+    1.0
+   ]
+  },
+  {
+   "id": "bridge_pier_2",
+   "asset": "assets/processed/metal/razor-bridge-pier.glb",
+   "position": {
     "x": 59.984,
     "y": 0.0,
     "z": 403.278
@@ -6965,7 +6980,7 @@
    "yaw": 1.2915,
    "scale": [
     0.759,
-    0.275,
+    0.411,
     1.0
    ]
   },
@@ -6980,12 +6995,12 @@
    "yaw": 1.2915,
    "scale": [
     0.735,
-    0.469,
+    0.558,
     1.0
    ]
   },
   {
-   "id": "bridge_pier_2",
+   "id": "bridge_pier_3",
    "asset": "assets/processed/metal/razor-bridge-pier.glb",
    "position": {
     "x": 106.125,
@@ -6995,12 +7010,12 @@
    "yaw": 1.2508,
    "scale": [
     0.712,
-    0.577,
+    0.703,
     1.0
    ]
   },
   {
-   "id": "bridge_pier_3",
+   "id": "bridge_pier_4",
    "asset": "assets/processed/metal/razor-bridge-pier.glb",
    "position": {
     "x": 125.432,
@@ -7030,7 +7045,7 @@
    ]
   },
   {
-   "id": "bridge_pier_4",
+   "id": "bridge_pier_5",
    "asset": "assets/processed/metal/razor-bridge-pier.glb",
    "position": {
     "x": 161.949,
@@ -7045,7 +7060,7 @@
    ]
   },
   {
-   "id": "bridge_pier_5",
+   "id": "bridge_pier_6",
    "asset": "assets/processed/metal/razor-bridge-pier.glb",
    "position": {
     "x": 183.167,
@@ -7075,7 +7090,7 @@
    ]
   },
   {
-   "id": "bridge_pier_6",
+   "id": "bridge_pier_7",
    "asset": "assets/processed/metal/razor-bridge-pier.glb",
    "position": {
     "x": 222.698,
@@ -7090,7 +7105,7 @@
    ]
   },
   {
-   "id": "bridge_pier_7",
+   "id": "bridge_pier_8",
    "asset": "assets/processed/metal/razor-bridge-pier.glb",
    "position": {
     "x": 246.567,
@@ -7120,7 +7135,7 @@
    ]
   },
   {
-   "id": "bridge_pier_8",
+   "id": "bridge_pier_9",
    "asset": "assets/processed/metal/razor-bridge-pier.glb",
    "position": {
     "x": 290.153,
@@ -7135,7 +7150,7 @@
    ]
   },
   {
-   "id": "bridge_pier_9",
+   "id": "bridge_pier_10",
    "asset": "assets/processed/metal/razor-bridge-pier.glb",
    "position": {
     "x": 308.032,
@@ -7165,7 +7180,7 @@
    ]
   },
   {
-   "id": "bridge_pier_10",
+   "id": "bridge_pier_11",
    "asset": "assets/processed/metal/razor-bridge-pier.glb",
    "position": {
     "x": 343.378,
@@ -7180,7 +7195,7 @@
    ]
   },
   {
-   "id": "bridge_pier_11",
+   "id": "bridge_pier_12",
    "asset": "assets/processed/metal/razor-bridge-pier.glb",
    "position": {
     "x": 366.029,
@@ -7190,7 +7205,7 @@
    "yaw": 1.4675,
    "scale": [
     0.819,
-    0.661,
+    0.667,
     1.0
    ]
   },
@@ -7205,12 +7220,12 @@
    "yaw": 1.913,
    "scale": [
     0.819,
-    0.583,
+    0.512,
     1.0
    ]
   },
   {
-   "id": "bridge_pier_12",
+   "id": "bridge_pier_13",
    "asset": "assets/processed/metal/razor-bridge-pier.glb",
    "position": {
     "x": 411.347,
@@ -7220,12 +7235,12 @@
    "yaw": 2.3585,
    "scale": [
     0.819,
-    0.53,
+    0.377,
     1.0
    ]
   },
   {
-   "id": "bridge_pier_13",
+   "id": "bridge_pier_14",
    "asset": "assets/processed/metal/razor-bridge-pier.glb",
    "position": {
     "x": 425.787,
@@ -7235,22 +7250,7 @@
    "yaw": 2.6704,
    "scale": [
     0.819,
-    0.432,
-    1.0
-   ]
-  },
-  {
-   "id": "bridge_bent_7",
-   "asset": "assets/processed/metal/razor-bridge-bent.glb",
-   "position": {
-    "x": 436.38,
-    "y": 0.0,
-    "z": 478.774
-   },
-   "yaw": 2.6704,
-   "scale": [
-    0.819,
-    0.244,
+    0.224,
     1.0
    ]
   },
@@ -7411,19 +7411,19 @@
    "id": "bridge_truss_1",
    "asset": "assets/processed/metal/razor-bridge-truss.glb",
    "position": {
-    "x": 22.912,
-    "y": 1.5,
-    "z": 401.959
+    "x": 3.433,
+    "y": 1.19,
+    "z": 390.767
    },
-   "yaw": 2.8623
+   "yaw": 2.4292
   },
   {
    "id": "bridge_truss_2",
    "asset": "assets/processed/metal/razor-bridge-truss.glb",
    "position": {
-    "x": 46.06,
-    "y": 2.491,
-    "z": 408.3
+    "x": 22.912,
+    "y": 2.439,
+    "z": 401.959
    },
    "yaw": 2.8623
   },
@@ -7431,9 +7431,9 @@
    "id": "bridge_truss_3",
    "asset": "assets/processed/metal/razor-bridge-truss.glb",
    "position": {
-    "x": 69.209,
-    "y": 4.532,
-    "z": 414.641
+    "x": 46.06,
+    "y": 4.035,
+    "z": 408.3
    },
    "yaw": 2.8623
   },
@@ -7441,9 +7441,9 @@
    "id": "bridge_truss_4",
    "asset": "assets/processed/metal/razor-bridge-truss.glb",
    "position": {
-    "x": 92.358,
-    "y": 6.223,
-    "z": 420.983
+    "x": 69.209,
+    "y": 5.63,
+    "z": 414.641
    },
    "yaw": 2.8623
   },
@@ -7451,14 +7451,24 @@
    "id": "bridge_truss_5",
    "asset": "assets/processed/metal/razor-bridge-truss.glb",
    "position": {
+    "x": 92.358,
+    "y": 7.213,
+    "z": 420.983
+   },
+   "yaw": 2.8623
+  },
+  {
+   "id": "bridge_truss_6",
+   "asset": "assets/processed/metal/razor-bridge-truss.glb",
+   "position": {
     "x": 110.988,
-    "y": 7.5,
+    "y": 7.974,
     "z": 428.103
    },
    "yaw": 2.6587
   },
   {
-   "id": "bridge_truss_6",
+   "id": "bridge_truss_7",
    "asset": "assets/processed/metal/razor-bridge-truss.glb",
    "position": {
     "x": 133.148,
@@ -7468,7 +7478,7 @@
    "yaw": 2.618
   },
   {
-   "id": "bridge_truss_7",
+   "id": "bridge_truss_8",
    "asset": "assets/processed/metal/razor-bridge-truss.glb",
    "position": {
     "x": 151.162,
@@ -7478,7 +7488,7 @@
    "yaw": 2.7489
   },
   {
-   "id": "bridge_truss_8",
+   "id": "bridge_truss_9",
    "asset": "assets/processed/metal/razor-bridge-truss.glb",
    "position": {
     "x": 167.501,
@@ -7488,7 +7498,7 @@
    "yaw": 2.618
   },
   {
-   "id": "bridge_truss_9",
+   "id": "bridge_truss_10",
    "asset": "assets/processed/metal/razor-bridge-truss.glb",
    "position": {
     "x": 185.33,
@@ -7498,7 +7508,7 @@
    "yaw": 2.6599
   },
   {
-   "id": "bridge_truss_10",
+   "id": "bridge_truss_11",
    "asset": "assets/processed/metal/razor-bridge-truss.glb",
    "position": {
     "x": 205.119,
@@ -7508,7 +7518,7 @@
    "yaw": 2.995
   },
   {
-   "id": "bridge_truss_11",
+   "id": "bridge_truss_12",
    "asset": "assets/processed/metal/razor-bridge-truss.glb",
    "position": {
     "x": 227.867,
@@ -7518,7 +7528,7 @@
    "yaw": 3.0369
   },
   {
-   "id": "bridge_truss_12",
+   "id": "bridge_truss_13",
    "asset": "assets/processed/metal/razor-bridge-truss.glb",
    "position": {
     "x": 251.709,
@@ -7528,7 +7538,7 @@
    "yaw": 3.0369
   },
   {
-   "id": "bridge_truss_13",
+   "id": "bridge_truss_14",
    "asset": "assets/processed/metal/razor-bridge-truss.glb",
    "position": {
     "x": 267.044,
@@ -7538,7 +7548,7 @@
    "yaw": 2.6948
   },
   {
-   "id": "bridge_truss_14",
+   "id": "bridge_truss_15",
    "asset": "assets/processed/metal/razor-bridge-truss.glb",
    "position": {
     "x": 285.707,
@@ -7548,7 +7558,7 @@
    "yaw": 2.5482
   },
   {
-   "id": "bridge_truss_15",
+   "id": "bridge_truss_16",
    "asset": "assets/processed/metal/razor-bridge-truss.glb",
    "position": {
     "x": 302.268,
@@ -7558,7 +7568,7 @@
    "yaw": 2.4173
   },
   {
-   "id": "bridge_truss_16",
+   "id": "bridge_truss_17",
    "asset": "assets/processed/metal/razor-bridge-truss.glb",
    "position": {
     "x": 322.144,
@@ -7568,7 +7578,7 @@
    "yaw": 2.5482
   },
   {
-   "id": "bridge_truss_17",
+   "id": "bridge_truss_18",
    "asset": "assets/processed/metal/razor-bridge-truss.glb",
    "position": {
     "x": 338.839,
@@ -7578,62 +7588,52 @@
    "yaw": 2.5927
   },
   {
-   "id": "bridge_truss_18",
+   "id": "bridge_truss_19",
    "asset": "assets/processed/metal/razor-bridge-truss.glb",
    "position": {
     "x": 359.451,
-    "y": 7.474,
+    "y": 7.615,
     "z": 542.334
    },
    "yaw": 2.9491
   },
   {
-   "id": "bridge_truss_19",
+   "id": "bridge_truss_20",
    "asset": "assets/processed/metal/razor-bridge-truss.glb",
    "position": {
     "x": 382.196,
-    "y": 6.947,
+    "y": 6.546,
     "z": 543.526
    },
    "yaw": 3.3056
   },
   {
-   "id": "bridge_truss_20",
+   "id": "bridge_truss_21",
    "asset": "assets/processed/metal/razor-bridge-truss.glb",
    "position": {
     "x": 403.927,
-    "y": 6.421,
+    "y": 5.368,
     "z": 536.708
    },
    "yaw": 3.662
   },
   {
-   "id": "bridge_truss_21",
+   "id": "bridge_truss_22",
    "asset": "assets/processed/metal/razor-bridge-truss.glb",
    "position": {
     "x": 421.913,
-    "y": 5.895,
+    "y": 4.19,
     "z": 522.735
    },
    "yaw": 4.0184
   },
   {
-   "id": "bridge_truss_22",
-   "asset": "assets/processed/metal/razor-bridge-truss.glb",
-   "position": {
-    "x": 434.029,
-    "y": 5.042,
-    "z": 503.763
-   },
-   "yaw": 4.2412
-  },
-  {
    "id": "bridge_truss_23",
    "asset": "assets/processed/metal/razor-bridge-truss.glb",
    "position": {
-    "x": 444.622,
-    "y": 3.208,
-    "z": 482.973
+    "x": 434.029,
+    "y": 2.956,
+    "z": 503.763
    },
    "yaw": 4.2412
   },
@@ -7641,9 +7641,9 @@
    "id": "bridge_truss_24",
    "asset": "assets/processed/metal/razor-bridge-truss.glb",
    "position": {
-    "x": 455.215,
-    "y": 1.375,
-    "z": 462.183
+    "x": 444.622,
+    "y": 1.553,
+    "z": 482.973
    },
    "yaw": 4.2412
   },
@@ -7651,19 +7651,19 @@
    "id": "bridge_truss_25",
    "asset": "assets/processed/metal/razor-bridge-truss.glb",
    "position": {
-    "x": 28.259,
-    "y": 1.5,
-    "z": 383.31
+    "x": 16.44,
+    "y": 1.19,
+    "z": 375.707
    },
-   "yaw": -0.2793
+   "yaw": -0.7124
   },
   {
    "id": "bridge_truss_26",
    "asset": "assets/processed/metal/razor-bridge-truss.glb",
    "position": {
-    "x": 50.837,
-    "y": 2.491,
-    "z": 391.641
+    "x": 28.259,
+    "y": 2.439,
+    "z": 383.31
    },
    "yaw": -0.2793
   },
@@ -7671,9 +7671,9 @@
    "id": "bridge_truss_27",
    "asset": "assets/processed/metal/razor-bridge-truss.glb",
    "position": {
-    "x": 73.829,
-    "y": 4.532,
-    "z": 398.531
+    "x": 50.837,
+    "y": 4.035,
+    "z": 391.641
    },
    "yaw": -0.2793
   },
@@ -7681,9 +7681,9 @@
    "id": "bridge_truss_28",
    "asset": "assets/processed/metal/razor-bridge-truss.glb",
    "position": {
-    "x": 96.821,
-    "y": 6.223,
-    "z": 405.42
+    "x": 73.829,
+    "y": 5.63,
+    "z": 398.531
    },
    "yaw": -0.2793
   },
@@ -7691,14 +7691,24 @@
    "id": "bridge_truss_29",
    "asset": "assets/processed/metal/razor-bridge-truss.glb",
    "position": {
+    "x": 96.821,
+    "y": 7.213,
+    "z": 405.42
+   },
+   "yaw": -0.2793
+  },
+  {
+   "id": "bridge_truss_30",
+   "asset": "assets/processed/metal/razor-bridge-truss.glb",
+   "position": {
     "x": 118.951,
-    "y": 7.5,
+    "y": 7.974,
     "z": 412.913
    },
    "yaw": -0.4829
   },
   {
-   "id": "bridge_truss_30",
+   "id": "bridge_truss_31",
    "asset": "assets/processed/metal/razor-bridge-truss.glb",
    "position": {
     "x": 141.098,
@@ -7708,7 +7718,7 @@
    "yaw": -0.5236
   },
   {
-   "id": "bridge_truss_31",
+   "id": "bridge_truss_32",
    "asset": "assets/processed/metal/razor-bridge-truss.glb",
    "position": {
     "x": 157.438,
@@ -7718,7 +7728,7 @@
    "yaw": -0.3927
   },
   {
-   "id": "bridge_truss_32",
+   "id": "bridge_truss_33",
    "asset": "assets/processed/metal/razor-bridge-truss.glb",
    "position": {
     "x": 175.451,
@@ -7728,7 +7738,7 @@
    "yaw": -0.5236
   },
   {
-   "id": "bridge_truss_33",
+   "id": "bridge_truss_34",
    "asset": "assets/processed/metal/razor-bridge-truss.glb",
    "position": {
     "x": 192.812,
@@ -7738,7 +7748,7 @@
    "yaw": -0.4817
   },
   {
-   "id": "bridge_truss_34",
+   "id": "bridge_truss_35",
    "asset": "assets/processed/metal/razor-bridge-truss.glb",
    "position": {
     "x": 207.514,
@@ -7748,7 +7758,7 @@
    "yaw": -0.1466
   },
   {
-   "id": "bridge_truss_35",
+   "id": "bridge_truss_36",
    "asset": "assets/processed/metal/razor-bridge-truss.glb",
    "position": {
     "x": 229.464,
@@ -7758,7 +7768,7 @@
    "yaw": -0.1047
   },
   {
-   "id": "bridge_truss_36",
+   "id": "bridge_truss_37",
    "asset": "assets/processed/metal/razor-bridge-truss.glb",
    "position": {
     "x": 253.358,
@@ -7768,7 +7778,7 @@
    "yaw": -0.1047
   },
   {
-   "id": "bridge_truss_37",
+   "id": "bridge_truss_38",
    "asset": "assets/processed/metal/razor-bridge-truss.glb",
    "position": {
     "x": 274.67,
@@ -7778,7 +7788,7 @@
    "yaw": -0.4468
   },
   {
-   "id": "bridge_truss_38",
+   "id": "bridge_truss_39",
    "asset": "assets/processed/metal/razor-bridge-truss.glb",
    "position": {
     "x": 294.598,
@@ -7788,7 +7798,7 @@
    "yaw": -0.5934
   },
   {
-   "id": "bridge_truss_39",
+   "id": "bridge_truss_40",
    "asset": "assets/processed/metal/razor-bridge-truss.glb",
    "position": {
     "x": 313.3,
@@ -7798,7 +7808,7 @@
    "yaw": -0.7243
   },
   {
-   "id": "bridge_truss_40",
+   "id": "bridge_truss_41",
    "asset": "assets/processed/metal/razor-bridge-truss.glb",
    "position": {
     "x": 331.035,
@@ -7808,7 +7818,7 @@
    "yaw": -0.5934
   },
   {
-   "id": "bridge_truss_41",
+   "id": "bridge_truss_42",
    "asset": "assets/processed/metal/razor-bridge-truss.glb",
    "position": {
     "x": 348.308,
@@ -7818,62 +7828,52 @@
    "yaw": -0.5489
   },
   {
-   "id": "bridge_truss_42",
+   "id": "bridge_truss_43",
    "asset": "assets/processed/metal/razor-bridge-truss.glb",
    "position": {
     "x": 363.228,
-    "y": 7.474,
+    "y": 7.615,
     "z": 522.948
    },
    "yaw": -0.1924
   },
   {
-   "id": "bridge_truss_43",
+   "id": "bridge_truss_44",
    "asset": "assets/processed/metal/razor-bridge-truss.glb",
    "position": {
     "x": 378.931,
-    "y": 6.947,
+    "y": 6.546,
     "z": 523.795
    },
    "yaw": 0.164
   },
   {
-   "id": "bridge_truss_44",
+   "id": "bridge_truss_45",
    "asset": "assets/processed/metal/razor-bridge-truss.glb",
    "position": {
     "x": 393.982,
-    "y": 6.421,
+    "y": 5.368,
     "z": 519.355
    },
    "yaw": 0.5204
   },
   {
-   "id": "bridge_truss_45",
+   "id": "bridge_truss_46",
    "asset": "assets/processed/metal/razor-bridge-truss.glb",
    "position": {
     "x": 406.539,
-    "y": 5.895,
+    "y": 4.19,
     "z": 509.943
    },
    "yaw": 0.8768
   },
   {
-   "id": "bridge_truss_46",
-   "asset": "assets/processed/metal/razor-bridge-truss.glb",
-   "position": {
-    "x": 417.545,
-    "y": 5.042,
-    "z": 495.365
-   },
-   "yaw": 1.0996
-  },
-  {
    "id": "bridge_truss_47",
    "asset": "assets/processed/metal/razor-bridge-truss.glb",
    "position": {
-    "x": 428.138,
-    "y": 3.208,
-    "z": 474.574
+    "x": 417.545,
+    "y": 2.956,
+    "z": 495.365
    },
    "yaw": 1.0996
   },
@@ -7881,9 +7881,9 @@
    "id": "bridge_truss_48",
    "asset": "assets/processed/metal/razor-bridge-truss.glb",
    "position": {
-    "x": 438.731,
-    "y": 1.375,
-    "z": 453.784
+    "x": 428.138,
+    "y": 1.553,
+    "z": 474.574
    },
    "yaw": 1.0996
   },
@@ -7892,7 +7892,7 @@
    "asset": "assets/processed/metal/razor-bridge-catwalk.glb",
    "position": {
     "x": 73.126,
-    "y": 1.732,
+    "y": 2.83,
     "z": 400.982
    },
    "yaw": 1.2915
@@ -7902,7 +7902,7 @@
    "asset": "assets/processed/metal/razor-bridge-catwalk.glb",
    "position": {
     "x": 112.752,
-    "y": 4.7,
+    "y": 5.174,
     "z": 424.737
    },
    "yaw": 1.0879
@@ -7952,7 +7952,7 @@
    "asset": "assets/processed/metal/razor-bridge-gate.glb",
    "position": {
     "x": 42.681,
-    "y": 2.09,
+    "y": 3.636,
     "z": 398.317
    },
    "yaw": 4.4331,
@@ -7967,7 +7967,7 @@
    "asset": "assets/processed/metal/razor-bridge-gate-exit.glb",
    "position": {
     "x": 361.22,
-    "y": 7.474,
+    "y": 7.615,
     "z": 533.255
    },
    "yaw": 4.5199,
@@ -8012,7 +8012,7 @@
    "asset": "assets/processed/metal/riot-banner-b.glb",
    "position": {
     "x": 39.984,
-    "y": 2.09,
+    "y": 3.636,
     "z": 407.723
    },
    "yaw": 2.8623
@@ -8022,7 +8022,7 @@
    "asset": "assets/processed/metal/riot-banner-a.glb",
    "position": {
     "x": 45.378,
-    "y": 2.09,
+    "y": 3.636,
     "z": 388.911
    },
    "yaw": -0.2793
@@ -8032,7 +8032,7 @@
    "asset": "assets/processed/metal/riot-banner-a.glb",
    "position": {
     "x": 63.133,
-    "y": 4.0,
+    "y": 5.231,
     "z": 414.064
    },
    "yaw": 2.8623
@@ -8042,7 +8042,7 @@
    "asset": "assets/processed/metal/riot-banner-b.glb",
    "position": {
     "x": 68.37,
-    "y": 4.0,
+    "y": 5.231,
     "z": 395.8
    },
    "yaw": -0.2793
@@ -8052,7 +8052,7 @@
    "asset": "assets/processed/metal/riot-banner-b.glb",
    "position": {
     "x": 86.282,
-    "y": 5.91,
+    "y": 6.826,
     "z": 420.405
    },
    "yaw": 2.8623
@@ -8062,7 +8062,7 @@
    "asset": "assets/processed/metal/riot-banner-a.glb",
    "position": {
     "x": 91.362,
-    "y": 5.91,
+    "y": 6.826,
     "z": 402.689
    },
    "yaw": -0.2793
@@ -8072,7 +8072,7 @@
    "asset": "assets/processed/metal/riot-banner-a.glb",
    "position": {
     "x": 107.246,
-    "y": 7.0,
+    "y": 7.894,
     "z": 426.33
    },
    "yaw": 2.7402
@@ -8082,7 +8082,7 @@
    "asset": "assets/processed/metal/riot-banner-b.glb",
    "position": {
     "x": 114.279,
-    "y": 7.0,
+    "y": 7.894,
     "z": 409.761
    },
    "yaw": -0.4014
@@ -8472,7 +8472,7 @@
    "asset": "assets/processed/metal/riot-chevron-l.glb",
    "position": {
     "x": 22.402,
-    "y": 1.5,
+    "y": 2.439,
     "z": 403.737
    },
    "yaw": 2.8623
@@ -8542,7 +8542,7 @@
    "asset": "assets/processed/metal/riot-chevron-l.glb",
    "position": {
     "x": 359.097,
-    "y": 7.474,
+    "y": 7.615,
     "z": 544.15
    },
    "yaw": 2.9491
@@ -8552,7 +8552,7 @@
    "asset": "assets/processed/metal/riot-chevron-post-l.glb",
    "position": {
     "x": 382.367,
-    "y": 6.947,
+    "y": 6.546,
     "z": 544.562
    },
    "yaw": 3.3056
@@ -8562,7 +8562,7 @@
    "asset": "assets/processed/metal/riot-chevron-l.glb",
    "position": {
     "x": 404.847,
-    "y": 6.421,
+    "y": 5.368,
     "z": 538.313
    },
    "yaw": 3.662
@@ -8572,7 +8572,7 @@
    "asset": "assets/processed/metal/riot-chevron-l.glb",
    "position": {
     "x": 423.335,
-    "y": 5.895,
+    "y": 4.19,
     "z": 523.919
    },
    "yaw": 4.0184
@@ -14897,7 +14897,7 @@
    "asset": "assets/processed/metal/riot-light-span.glb",
    "position": {
     "x": -1.549,
-    "y": 0.273,
+    "y": 0.098,
     "z": 363.545
    },
    "yaw": 0.2396,
@@ -14912,7 +14912,7 @@
    "asset": "assets/processed/metal/riot-light-span.glb",
    "position": {
     "x": 9.283,
-    "y": 0.955,
+    "y": 1.19,
     "z": 383.994
    },
    "yaw": 0.8584,
@@ -14927,7 +14927,7 @@
    "asset": "assets/processed/metal/riot-light-span.glb",
    "position": {
     "x": 31.146,
-    "y": 1.573,
+    "y": 2.838,
     "z": 395.009
    },
    "yaw": 1.2915,

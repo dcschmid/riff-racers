@@ -12,8 +12,8 @@
     "triangles": 70114
   },
   "c04_bridge": {
-    "objects": 241,
-    "triangles": 83860
+    "objects": 250,
+    "triangles": 86136
   },
   "c05_bridge": {
     "objects": 218,
@@ -24,16 +24,16 @@
     "triangles": 55052
   },
   "c07_core": {
-    "objects": 254,
-    "triangles": 64492
+    "objects": 251,
+    "triangles": 63976
   },
   "c08_core": {
-    "objects": 226,
-    "triangles": 58696
+    "objects": 224,
+    "triangles": 57496
   },
   "c09_core": {
-    "objects": 134,
-    "triangles": 48268
+    "objects": 132,
+    "triangles": 48244
   },
   "c10_detour": {
     "objects": 353,

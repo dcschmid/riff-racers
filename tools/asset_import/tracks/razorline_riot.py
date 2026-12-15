@@ -9,7 +9,7 @@ big fast sweepers along a high painted wall) -> RIOT FINALE (south: flick, knife
 Everything is positioned by node marks, so retuning a section moves its gates, pads, hazards and dressing with it.
 """
 import math
-from layout_path import Path as Line
+from layout_path import Path as Line, ease_grade
 from tracks import razorline_cut as cut
 from tracks import razorline_pit_data as pit_data
 from tracks import razorline_hazards as traps
@@ -37,6 +37,9 @@ GROUND_MARGIN = 220.0
 ARENA_RUN = 130.0                                 # second half of the start straight (the first 48 m lead from the grid)
 BRIDGE_RUNS = (90.0, 48.0, 90.0)                 # straights between the bridge bends
 BPM = 176
+BRIDGE_HEIGHT = 8.0                               # the raised deck between bridge_top and bridge_descent
+GRADE_EASE = 30.0                                 # m of grade ramp at each end of the climb and of the descent (R02-T01: the climb ended in a 10.2 % kick that stopped dead
+                                                  # at the crest, the descent switched -2.7 -> -7.9 % and stopped dead at its foot)
 DETOUR = ((-65, 16), (130, 52), (-65, 16))        # the safe loop around the infield: (angle deg, radius m) x 3; same chord and length as the V2.1 loop, so nothing after it moves
 
 SHOULDER = {'arena': 3.0, 'alley': 2.4, 'bridge': 1.4, 'core': 2.2, 'detour': 2.6, 'ring': 3.0, 'finale': 2.8, 'pit': 3.0}
@@ -127,6 +130,9 @@ def build(free):
     p.straight(16, 15, 22)
     p.arc(90 + closing, 40, 16, 20)
     p.straight(42, 18, 24, section='pit')
+    # one grade profile each for the climb onto the deck and the descent into the pit; the plan view, the node count and the deck height stay
+    ease_grade(p.nodes[p.marks['alley_end'] - 1:p.marks['bridge_top']], -BRIDGE_HEIGHT, GRADE_EASE)
+    ease_grade(p.nodes[p.marks['bridge_descent'] - 1:p.marks['bridge_end']], BRIDGE_HEIGHT, GRADE_EASE)
     for node in p.nodes:                                              # the barrier line hugs the narrow sections
         node['shoulder'] = SHOULDER[node['section']]
     soften(p.nodes)

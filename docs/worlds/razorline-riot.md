@@ -54,10 +54,20 @@ A clockwise, pear-shaped lap that starts bottom-left heading north (the HUD show
 | 7 | RIOT FINALE | 321-366 | 226 m | 0 | 9 s | a straight, a fast flick, a knife chicane, the last corner and the line |
 | 0 | START GRID | 367-372 | 36 m | 0 | 1 s | grid below the gantry |
 
-372 nodes, 1906 m, 24 gates, 53 respawns, 12 spawns; 8 m peak (the bridge), steepest grade 10.2 % (limit 12 %), no overlapping roads and so no
+372 nodes, 1906 m, 24 gates, 53 respawns, 12 spawns; 8 m peak (the bridge), steepest grade 6.7 % (limit 12 %; 10.2 % before the flow pass below), no overlapping roads and so no
 `crossings`. The road is 11-18 m wide (neck 11 m, start 18 m) with 1.4-3 m shoulders; the barrier line hugs the narrow sections (`SHOULDER`
 in the spec). Palette: asphalt `[.27 .27 .32]`, crimson/white kerbs, plum ground; lighting is a rose-magenta dusk key with violet shade
 (`overlay.lua`).
+
+## Flow pass (Sprint 6 R02-T01, 2026-12-15)
+
+Only the height profile of the Razor Bridge changed; the plan view, the node count (372), widths, speed caps, gates, hazards, pads, the Catwalk Cut and the pit lane are untouched.
+Before, the climb (nodes 70-98) ended in a 14 m stretch at 10.2 % that stopped dead at the crest (node 98, a 10.2 point grade step at a 26 m/s cap, two nodes before `bridge_boost`), and the
+descent (nodes 144-175) switched from -2.7 % to -7.9 % at node 163 and stopped dead at its foot (node 175). Now each is one profile (`ease_grade` in `layout_path.py`, shared with Iron Chorus):
+the grade ramps in over `GRADE_EASE` = 30 m, holds and ramps out over 30 m, between the same end heights (0 and `BRIDGE_HEIGHT` = 8 m). Climb 6.7 %, descent 6.0 %, the largest grade step
+of the lap 1.3 points (before 10.2). A flight check on the node height line (controller ground rule) found no airborne tick before or after at 24-38 m/s: this smooths the shape, it did not fix a hop.
+The bridge dressing follows the heights: its parapet trusses, piers and bents start where the deck is 1.1 m above the terrain (`DECK_MIN`), which now happens earlier on the climb (the truss row starts at node 77 instead of 81)
+and the deck is low sooner on the descent (the row ends at node 168 instead of 172), so the whole row shifts about four nodes toward the start. Evidence: `REPORTS/R02-T01_TASK_REPORT.md` of the Sprint 6 track package.
 
 ## Pace (normal bot 78 s, 1:10-1:20 for a normal driver)
 
