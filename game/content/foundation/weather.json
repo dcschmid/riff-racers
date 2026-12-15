@@ -310,14 +310,14 @@
         },
         "zones": [
           {
-            "node": 70,
+            "node": 75,
             "lateral": 12.0,
             "radius": 24,
             "height": 2.1,
             "drift": 2
           },
           {
-            "node": 320,
+            "node": 328,
             "lateral": -12.5,
             "radius": 24,
             "height": 2.1,
@@ -716,18 +716,18 @@
   },
   "puddles": {
     "iron_chorus": [
-      {"node": 31, "lateral": 5.04, "radius": 2.32, "aspect": 1.27, "thr": 0.66},
-      {"node": 55, "lateral": -4.24, "radius": 2.2, "aspect": 1.62, "thr": 0.76},
-      {"node": 67, "lateral": -3.13, "radius": 3.31, "aspect": 1.89, "thr": 0.81},
-      {"node": 101, "lateral": -4.32, "radius": 2.12, "aspect": 1.77, "thr": 0.41},
-      {"node": 114, "lateral": 3.44, "radius": 2.82, "aspect": 1.2, "thr": 0.86},
-      {"node": 133, "lateral": 3.44, "radius": 3.13, "aspect": 1.55, "thr": 0.61},
-      {"node": 149, "lateral": 4.63, "radius": 2.73, "aspect": 1.9, "thr": 0.51},
-      {"node": 219, "lateral": -4.54, "radius": 2.82, "aspect": 1.69, "thr": 0.36},
-      {"node": 240, "lateral": -4.13, "radius": 1.85, "aspect": 1.65, "thr": 0.71},
-      {"node": 276, "lateral": 4.0, "radius": 2.9, "aspect": 1.6, "thr": 0.46},
-      {"node": 290, "lateral": 3.54, "radius": 3.5, "aspect": 1.85, "thr": 0.56},
-      {"node": 319, "lateral": 2.07, "radius": 5.22, "aspect": 1.97, "thr": 0.26}
+      {"node": 100, "lateral": 4.5, "radius": 2.32, "aspect": 1.27, "thr": 0.66},
+      {"node": 60, "lateral": -4.24, "radius": 2.2, "aspect": 1.62, "thr": 0.76},
+      {"node": 72, "lateral": -3.13, "radius": 3.31, "aspect": 1.89, "thr": 0.81},
+      {"node": 106, "lateral": -4.32, "radius": 2.12, "aspect": 1.77, "thr": 0.41},
+      {"node": 119, "lateral": 3.44, "radius": 2.82, "aspect": 1.2, "thr": 0.86},
+      {"node": 138, "lateral": 3.44, "radius": 3.13, "aspect": 1.55, "thr": 0.61},
+      {"node": 153, "lateral": 4.63, "radius": 2.73, "aspect": 1.9, "thr": 0.51},
+      {"node": 227, "lateral": -4.67, "radius": 2.82, "aspect": 1.69, "thr": 0.36},
+      {"node": 248, "lateral": -4.25, "radius": 1.85, "aspect": 1.65, "thr": 0.71},
+      {"node": 284, "lateral": 3.89, "radius": 2.9, "aspect": 1.6, "thr": 0.46},
+      {"node": 298, "lateral": 3.54, "radius": 3.5, "aspect": 1.85, "thr": 0.56},
+      {"node": 327, "lateral": 2.07, "radius": 5.22, "aspect": 1.97, "thr": 0.26}
     ],
     "razorline_riot": [
       {"node": 37, "lateral": -4.45, "radius": 2.45, "aspect": 1.45, "thr": 0.72},

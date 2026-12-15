@@ -18,7 +18,12 @@ from pit_data import merge
 PIT = dict(id='iron_pit', entry_after=2, lane=8.0, offset=27.2, apron=5.2, wall=.9, stop=6.0, stop_depth=3.8,
            radius=40.0, diversion=20.0, loop=30.0, south=-100.0,
            bays=12, pitch=10.0, merge_gap=8.0, merge_extent=62.0, merge_radius=45.0, merge_lateral=-4.0, exit_z=124.0,
-           flare=(7.0, 6.0, 5.2, 4.6), min_ratio=1.1, markers_extended=True)
+           flare=(7.0, 6.0, 5.2, 4.6), min_ratio=1.1, markers_extended=True,
+           # Sprint 6 I01-T16: the apron opens and closes in a funnel instead of a 90-degree step at the ends of the garage row. The step stood 5 m before the stop of bay 01 and
+           # 5 m behind bay 12: a hand-steered kart had 6 m to turn into bay 01 (a 56-degree jink) and 8.5 m to leave bay 12 (47 degrees), every other bay 27-40 m (bay_room.py).
+           # `taper` = metres of the entry funnel (the last of the loop arc and the run-in) and of the exit funnel (the merge gap and the start of the merge arc), sampled every
+           # `taper_step` metres; `taper_walls` makes pit_data.wall_runs follow the funnel (no step vertex, the wall hides the slab edge of each sample).
+           taper=(16.0, 12.0), taper_step=1.5, taper_walls=True)
 SPEEDS = dict(entry=19.0, lane=15.0, bay=12.5, merge=16.0, exit=21.0)
 STEP = 4.0
 
@@ -86,20 +91,28 @@ def centreline(ctx):
         raise ValueError(f'pit lane diversion ends {x_loop - p.x:.1f} m west of the loop start: move `south`, `radius` or `diversion`')
     if p.x - x_loop > .1:
         p.straight(p.x - x_loop, w, SPEEDS['lane'], step=STEP)
-    p.arc(90.0, c['loop'], w, SPEEDS['lane'], step=STEP)
-    p.mark('loop_end')
     bay0, bay1 = z['bays_start'], z['bays_end']
+    t_in, t_out = c['taper']
+    fine = c['taper_step']
+    run_in = bay0 - z['loop_end']                                       # the straight between the loop and the first garage
+    funnel = math.degrees(max(0.0, t_in - run_in) / c['loop'])          # the entry funnel begins this far before the end of the loop (same circle, finer samples)
+    p.arc(90.0 - funnel, c['loop'], w, SPEEDS['lane'], step=STEP)
+    p.arc(funnel, c['loop'], w, SPEEDS['lane'], step=fine)
+    p.mark('loop_end')
     if bay0 - p.z > .1:
-        p.straight(bay0 - p.z, w, SPEEDS['lane'], step=STEP)
+        p.straight(bay0 - p.z, w, SPEEDS['lane'], step=fine)
     p.mark('bays_start')
     p.straight(bay1 - bay0, w, SPEEDS['bay'], step=c['pitch'] / 2)
     p.mark('bays_end')
-    if z['merge_start'] - bay1 > .1:
-        p.straight(z['merge_start'] - bay1, w, SPEEDS['merge'], step=STEP)
+    gap = z['merge_start'] - bay1
+    if gap > .1:
+        p.straight(gap, w, SPEEDS['merge'], step=fine)
     p.mark('merge_start')
     shift = -c['offset'] - c['merge_lateral']
     angle, s3 = merge(c['exit_z'] - z['merge_start'], -shift, c['merge_radius'])
-    p.arc(angle, c['merge_radius'], w, SPEEDS['merge'], step=STEP)
+    tail = min(angle, math.degrees(max(0.0, t_out - gap) / c['merge_radius']))   # the exit funnel reaches into the merge arc (same circle, finer samples)
+    p.arc(tail, c['merge_radius'], w, SPEEDS['merge'], step=fine)
+    p.arc(angle - tail, c['merge_radius'], w, SPEEDS['merge'], step=STEP)
     p.straight(s3, w, SPEEDS['merge'], step=STEP)
     p.arc(-angle, c['merge_radius'], w, (SPEEDS['merge'], SPEEDS['exit']), step=STEP)
     p.mark('exit')
@@ -107,15 +120,26 @@ def centreline(ctx):
 
 
 def extents(ctx, path):
-    """Drivable metres left / right of the centre line per node: the mouth is flared, the bay zone has the apron on its outer side."""
+    """Drivable metres left / right of the centre line per node: the mouth is flared, the bay zone has the apron on its outer side, and the apron
+    opens before the first garage and closes behind the last one in a straight funnel (I01-T16, `PIT['taper']`)."""
     c = PIT
     half = c['lane'] / 2
     nodes = path.nodes
     first, last = path.marks['bays_start'], path.marks['bays_end']
+    s = [0.0]
+    for a, b in zip(nodes, nodes[1:]):
+        s.append(s[-1] + math.hypot(b['x'] - a['x'], b['z'] - a['z']))
+    s_first, s_last = s[first - 1], s[last - 1]
+    t_in, t_out = c['taper']
     for i, n in enumerate(nodes, 1):
         n['left'] = n['right'] = half
         if i <= len(c['flare']):
             n['left'] = n['right'] = c['flare'][i - 1]
-        if first <= i < last:
+        si = s[i - 1]
+        if first <= i <= last:
             n['left'] = half + c['apron']
+        elif s_first - t_in < si < s_first:                             # full width one sample before the garage row: the wall there is drawn at the narrower neighbour
+            n['left'] = half + c['apron'] * min(1.0, (si - (s_first - t_in)) / (t_in - c['taper_step']))
+        elif s_last < si < s_last + t_out:
+            n['left'] = half + c['apron'] * (1.0 - (si - s_last) / t_out)
     return nodes

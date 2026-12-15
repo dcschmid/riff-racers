@@ -86,7 +86,8 @@ GRATE_COLUMNS, GRATE_ROWS = 1, 2   # one plate across, two one behind the other 
 # (engine pictures, I01-T10): its beacon stands on the flat headstock, where it shows from the neck; the second is seen from the first
 BEACON_AHEAD = {'hot_grate_1': 26.0}
 GLOW_UP = .035                 # the glow layer's origin above the base (assets/blender/metal/README.md, placement rules), scaled with the plate
-HAMMER_IN = 3.45               # metres from the barrier face to the hammer's axis: the head (radius 1.75) leaves no gap a kart (radius .85) fits through at the wall
+HAMMER_IN = 3.40               # metres from the barrier face to the hammer's axis: the head (radius 1.75) leaves no gap a kart (radius .85) fits through at the wall
+                               # I01-T16: was 3.45 = 1.75 + 2 x .85, a gap of exactly zero; the lap re-solve moved the hammer 7 cm and float noise opened it (tests/iron_chorus.lua). 5 cm of overlap now
 BOOM_COLUMN = 5.8              # metres from the pivot out to the boom's column
 
 
@@ -113,7 +114,9 @@ def wall(ctx, node):
 def sites(ctx):
     """Nodes of the hazards, found by marks and metres so retuning the lap moves them."""
     m = ctx.marks
-    return dict(jet_a=m['arena_end'] - 15, jet_b=m['arena_end'] - 6,                   # the sweep: the jets stand 43 m apart, the interval's gate behind the first and the next gate beyond the second are clear
+    # the sweep: the jets stand 43 m apart, the interval's gate behind the first and the next gate beyond the second are clear. In metres since I01-T16 (they were 15 and 6
+    # nodes = 72 and 29 m before the end of the sweep; the tightening exit is sampled finer): the second guards the turn-in of the tight exit from the inside.
+    return dict(jet_a=ctx.node_before(m['arena_end'], 72.0), jet_b=ctx.node_before(m['arena_end'], 29.0),
                 lift_a=ctx.node_before(m['cut_a_entry'], 45.0), lift_b=ctx.node_before(m['cut_a_entry'], 25.0),
                 hammer_a=ctx.node_after(m['cut_exit'], 25.0), hammer_b=ctx.node_after(m['cut_exit'], 55.0),      # the backstage sweep: outside at its entry, inside at its exit, the boost pad between
                 # the descent S after the headstock: the middle of each bend's second half (the crest lies behind, the grade is even there, so the plate lies flat on it)

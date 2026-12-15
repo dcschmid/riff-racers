@@ -1,5 +1,5 @@
 {
-  "track_geometry_sha256": "8dce457cf68542a91fd1b88b465d846913d9be7ef67fdf3df7488494d6850c26",
+  "track_geometry_sha256": "0a1c7aeaaae3b568cfb052e4428973edecf2b37d07ea85398da2a36f76911172",
   "landmark_sources_sha256": {
     "assets/processed/metal/amp-gantry.glb": "b85fcccac0463118c6385233055ddc09033ca7962ddef9400cca0ab52903a695",
     "assets/processed/metal/amp-rack-tower.glb": "de3508aa0cfe9ccbefb5253e03f7b639b40f50108d0e4bcb9d65d04da66817f0",
@@ -112,26 +112,26 @@
     "track_geometry": "eb6c64dcc3f42592bea8363a97046bc9c5f4bdb5aae706f06468fb0b4983fa3e"
   },
   "chunk_triangles": {
-    "c01_arena": 295324,
-    "c02_arena": 97324,
-    "c03_canyon": 110332,
-    "c04_canyon": 125546,
-    "c05_canyon": 76332,
-    "c06_guitar": 53880,
-    "c07_guitar": 42644,
-    "c08_guitar": 64916,
-    "c09_guitar": 49801,
-    "c10_forge": 57108,
-    "c11_backstage": 74092,
-    "c12_backstage": 63588,
-    "c13_jump": 45320,
-    "c14_jump": 102510,
-    "c15_finale": 244620,
+    "c01_arena": 297120,
+    "c02_arena": 97492,
+    "c03_canyon": 118560,
+    "c04_canyon": 153306,
+    "c05_canyon": 84092,
+    "c06_guitar": 57796,
+    "c07_guitar": 42056,
+    "c08_guitar": 78788,
+    "c09_guitar": 33080,
+    "c10_forge": 57520,
+    "c11_backstage": 71300,
+    "c12_backstage": 67444,
+    "c13_jump": 44944,
+    "c14_jump": 102526,
+    "c15_finale": 245404,
     "ground": 12,
-    "far_ne": 1833,
-    "far_nw": 2673,
-    "far_se": 3043,
-    "far_sw": 3413
+    "far_ne": 1974,
+    "far_nw": 2532,
+    "far_se": 2996,
+    "far_sw": 3601
   },
   "blender_version": "5.3.0"
 }

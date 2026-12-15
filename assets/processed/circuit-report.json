@@ -1,82 +1,82 @@
 {
   "c01_arena": {
-    "objects": 446,
-    "triangles": 295324
+    "objects": 476,
+    "triangles": 297120
   },
   "c02_arena": {
-    "objects": 146,
-    "triangles": 97324
+    "objects": 162,
+    "triangles": 97492
   },
   "c03_canyon": {
-    "objects": 231,
-    "triangles": 110332
+    "objects": 218,
+    "triangles": 118560
   },
   "c04_canyon": {
-    "objects": 376,
-    "triangles": 125546
+    "objects": 371,
+    "triangles": 153306
   },
   "c05_canyon": {
-    "objects": 318,
-    "triangles": 76332
+    "objects": 335,
+    "triangles": 84092
   },
   "c06_guitar": {
-    "objects": 214,
-    "triangles": 53880
+    "objects": 250,
+    "triangles": 57796
   },
   "c07_guitar": {
-    "objects": 127,
-    "triangles": 42644
+    "objects": 125,
+    "triangles": 42056
   },
   "c08_guitar": {
-    "objects": 167,
-    "triangles": 64916
+    "objects": 186,
+    "triangles": 78788
   },
   "c09_guitar": {
-    "objects": 141,
-    "triangles": 49801
+    "objects": 113,
+    "triangles": 33080
   },
   "c10_forge": {
-    "objects": 314,
-    "triangles": 57108
+    "objects": 318,
+    "triangles": 57520
   },
   "c11_backstage": {
-    "objects": 302,
-    "triangles": 74092
+    "objects": 303,
+    "triangles": 71300
   },
   "c12_backstage": {
-    "objects": 362,
-    "triangles": 63588
+    "objects": 363,
+    "triangles": 67444
   },
   "c13_jump": {
-    "objects": 288,
-    "triangles": 45320
+    "objects": 287,
+    "triangles": 44944
   },
   "c14_jump": {
     "objects": 201,
-    "triangles": 102510
+    "triangles": 102526
   },
   "c15_finale": {
-    "objects": 435,
-    "triangles": 244620
+    "objects": 477,
+    "triangles": 245404
   },
   "ground": {
     "objects": 1,
     "triangles": 12
   },
   "far_ne": {
-    "objects": 14,
-    "triangles": 1833
+    "objects": 15,
+    "triangles": 1974
   },
   "far_nw": {
     "objects": 18,
-    "triangles": 2673
+    "triangles": 2532
   },
   "far_se": {
     "objects": 20,
-    "triangles": 3043
+    "triangles": 2996
   },
   "far_sw": {
     "objects": 21,
-    "triangles": 3413
+    "triangles": 3601
   }
 }

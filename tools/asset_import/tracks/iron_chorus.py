@@ -26,11 +26,22 @@ SECTIONS = {
 }
 LOOP_R = 27.0                                   # radius of the loading spiral around the guitar body
 PIT_RUN = 42.0                                  # run from the finale sweep to the finish line
-RUN_UP = 32.0                                   # run-up before the loading spiral (the canyon exit it later crosses)
+# Sprint 6 I01-T16 (owner: "not too boring"): the kart turns hard enough to take any bend flat out whose driven line is wider than ~18 m (25 m/s at
+# steering_strength x steering_high_speed = 1.4 rad/s), and every bend of the lap was 22-44 m on a 14-18 m road. Two bends now TIGHTEN: they keep their
+# opening radius, close to 13 m and hold it on a road narrowed to 13 m at the apex (outer line 19.5 m) that opens to 15 m at the exit (in a lap-1 pack the AI was pushed
+# onto the shoulder of a 13 m exit and recovered), so a kart off the perfect line has to drift or lift; the AI
+# brakes to ~20 m/s there. Both keep their end point and heading (the straight before and after absorb the difference, solved numerically),
+# so the rest of the ring does not move: the ARENA sweep under the Main Stage (was 165 deg at r 42) and the top of the loading spiral (was 280 deg at r 27).
+# (angle deg, radius, radius at the end, width, AI speed, node step m); the straights before/after: arena `straight`/`lead`, spiral RUN_UP/OVERPASS.
+# The tight pieces are sampled every 2.4 m (at the default 4.8 m a 13 m bend would be drawn in 20-degree facets).
+SWEEP = ((105.0, 50.0, 50.0, 16, 19, 4.8), (20.0, 50.0, 13.0, (16, 13), (19, 18), 2.4), (40.0, 13.0, 13.0, (13, 15), 18, 2.4))
+SPIRAL = ((220.0, 27.0, 27.0, 16, 22, 4.8), (20.0, 27.0, 13.0, (16, 13), (22, 18), 2.4), (40.0, 13.0, 13.0, (13, 15), 18, 2.4))
+RUN_UP = 26.7831                                # run-up before the loading spiral (the canyon exit it later crosses; was 32 m before I01-T16)
+OVERPASS = 35.4676                              # deck from the spiral over the canyon exit (was 24 m before I01-T16), then 16 m to the guitar body
 # Connecting geometry between the feature kernels, fitted to the track map of the concept card (angles in degrees, + right; lengths and radii in m).
 # The kernels themselves (spiral, S, twist, bulge, ramps) are written out in build(); a retune of this table moves the whole ring and the closure
-# solver re-closes it with the three free lengths/angle in GUESS.
-LAYOUT = dict(straight=108.0, sweep=165.0, lead=20.0, hairpin=174.3, run=70.2, descent=37.3, bend=21.0, corner=118.1, corner_r=30.0, left=75.9,
+# solver re-closes it with the three free lengths/angle in GUESS. I01-T16: `straight` was 108 and `lead` 20 with the plain 165-degree sweep.
+LAYOUT = dict(straight=99.0619, sweep=165.0, lead=37.4110, hairpin=174.3, run=70.2, descent=37.3, bend=21.0, corner=118.1, corner_r=30.0, left=75.9,
               left_r=26.0, outer=104.2, outer_r=30.0, finale=100.0, finale_r=34.9, finale_run=0.0)
 START = (0.0, 0.0, 0.0)
 GUESS = (10.0, 10.0, -65.7)
@@ -182,11 +193,13 @@ def build(free):
     p.straight(56, 18, 24)
     p.mark('arena_mid')
     p.straight(LAYOUT['straight'], (18, 16), 24)                                   # second half of the start straight (the first 56 m lead from the grid)
-    p.arc(-LAYOUT['sweep'], 42, 16, 19, drift=True)                                        # sweep under the stage, heading south-west
+    assert abs(sum(piece[0] for piece in SWEEP) - LAYOUT['sweep']) < 1e-6
+    for angle, r0, r1, width, speed, step in SWEEP:                                # sweep under the stage, heading south-west; it tightens at its exit (I01-T16)
+        p.arc(-angle, r0, width, speed, step=step, radius_end=r1, drift=True)
     p.mark('arena_end')
     # AMP CANYON (west bank): the amp hairpin out of the sweep, a fast run north between the amp walls, then the big rhythmic S
     # (the Amp Cut corridor cuts straight through it).
-    p.straight(LAYOUT['lead'], (16, 14), (21, 24), section='canyon')
+    p.straight(LAYOUT['lead'], (15, 14), (21, 24), section='canyon')
     p.mark('canyon_start')
     p.arc(LAYOUT['hairpin'], 32, 14, 19, drift=True)                                         # amp hairpin, heading north
     p.straight(LAYOUT['run'], 14, 24)
@@ -202,9 +215,21 @@ def build(free):
     # around the north-east corner into the steelworks.
     p.straight(RUN_UP, (14, 16), 24, section='guitar')                         # fast run-up north, later passed over (the road widens from the canyon's 14 m instead of stepping 2 m in one node)
     p.mark('guitar_start')
-    p.arc(-280, LOOP_R, 16, 22, rise=9.0, ease='smooth', drift=True)               # loading spiral, climbing around the guitar body
+    # loading spiral, climbing 9 m around the guitar body; it tightens at the top (I01-T16). The climb is one smooth ease over the whole spiral, as it was
+    # over the single arc: each piece is emitted with its share and the heights are then laid on the eased curve by arc length.
+    y0, first = p.y, len(p.nodes)
+    for angle, r0, r1, width, speed, step in SPIRAL:
+        p.arc(-angle, r0, width, speed, step=step, radius_end=r1, rise=0.0, drift=True)
+    p.y = y0 + 9.0
+    spiral = p.nodes[first - 1:]
+    run = [0.0]
+    for a, b in zip(spiral, spiral[1:]):
+        run.append(run[-1] + math.hypot(b['x'] - a['x'], b['z'] - a['z']))
+    for node, s in zip(spiral[1:], run[1:]):
+        t = s / run[-1]
+        node['y'] = round(y0 + 9.0 * t * t * (3 - 2 * t), 3)
     p.mark('spiral_end')
-    p.straight(24, 16, 24, rise=1.0)                                           # deck crosses over the canyon exit (clearance >= 8 m)
+    p.straight(OVERPASS, (15, 16), 24, rise=1.0)                               # deck crosses over the canyon exit (clearance >= 8 m), widening back to 16 m
     p.mark('overpass')
     p.straight(16, 16, 24, rise=.5)
     p.mark('body_start')
@@ -283,6 +308,12 @@ def press_rows(ctx):
             dict(node=ctx.node_after(m['press_b'], 48))]
 
 
+# I01-T16: 80 m (was 90). With the hazard windows the 90 m grid of the reshaped lap gave 16 gates; 75-82 m give the 18 gates again (80 is the middle of
+# that band), none within two nodes of a hazard or from four before it, and 11.7 m / 33.7 m between the gate before a route's entry gate and its mouth
+# (tests/track_elements.lua wants 10 m).
+GATE_SPACING = 80.0
+
+
 def gate_nodes(ctx):
     from tracklayout import auto_gates
     m = ctx.marks
@@ -290,11 +321,14 @@ def gate_nodes(ctx):
     windows += [(h['node'] - 7, h['node'] + 3) for h in press_rows(ctx)]
     forge = traps.sites(ctx)['forge']                    # Sprint 6 I01-T12: no gate (and so no recovery point) in or right before the Forge Grate on the finale apex
     windows.append((forge - 7, forge + 3))
+    # Sprint 6 I01-T16: no gate within two nodes of any timed hazard (tests/test_collision_audit.py). The 90 m grid kept clear of them by itself until the arena sweep
+    # was reshaped: it then put a gate two nodes before the first stage jet and one between the canyon lifts. A candidate in a window moves just behind the hazard.
+    windows += [(h['node'] - 5, h['node'] + 3) for h in traps.hazards(ctx)]   # a gate is a recovery point too: none from 4 nodes before a hazard (tests/iron_chorus.lua)
     windows += [(c[k][0] + 8, c[k][1] - 8) for c in ctx.crossings for k in ('upper', 'lower')]    # no gate inside an overpass footprint
     # Sprint 6 I01-T08: no gate inside the Backstage Step either. Its window lies between two press rows, where no gate may stand: the gate that stood in the
     # twist (node 236) moves to two nodes before the fork (12.6 m, the mouth keeps the AI's 10 m), every other gate stays where it was.
     fork, merge = step_window(ctx)
-    return sorted({fork - 2 if fork < g < merge + 2 else g for g in auto_gates(ctx, 90.0, avoid=windows)})
+    return sorted({fork - 2 if fork - 2 < g < merge + 2 else g for g in auto_gates(ctx, GATE_SPACING, avoid=windows)})   # I01-T16: a gate on the fork itself (or one node before) moves too
 
 
 def features(ctx):
@@ -368,7 +402,13 @@ def features(ctx):
                         'amp_mid': (m['cut_a_entry'] + m['cut_a_exit']) // 2, 'guitar_top': m['headstock'] + 2,
                         'forge_approach': m['guitar_end'] - 2, 'forge_gauntlet': m['press_b'] - 6,
                         # the pyro and the lifts clear the interval recovery points around them: a mid point for the two long intervals they sit in (between the jets, and before the first lift)
-                        'sweep_mid': m['arena_end'] - 12, 'canyon_run': ctx.node_after(m['canyon_start'], 82.0),
+                        'sweep_mid': ctx.node_before(m['arena_end'], 57.6),   # I01-T16: in metres (was 12 nodes = 57.6 m; the tight exit is sampled finer)
+                        # I01-T16: the tight exit behind the second jet is sampled every 2.4 m, so the gate after it is 11 nodes on: a point just behind the jet
+                        'jet_exit': traps.sites(ctx)['jet_b'] + 4,
+                        # I01-T16: the 80 m gate grid puts a gate in front of the first Hot Grate; the interval point of the next interval fell into the second grate's footprint
+                        'grate_exit': traps.sites(ctx)['grate_b'] + 4,
+                        'forge_exit': traps.sites(ctx)['forge'] + 4,          # likewise the Forge Grate on the finale apex
+                         'canyon_run': ctx.node_after(m['canyon_start'], 82.0),
                         # Sprint 6 I01-T09: the Resonance Hammers clear the interval point of the backstage sweep; its mid point stands just behind the second hammer
                         'hammer_exit': traps.sites(ctx)['hammer_b'] + 3,
                         # Sprint 6 I01-T11: the Scaffold Sweeps clear the interval points of the body (158) and of the neck (174); their mid points stand at the spiral exit, before the
