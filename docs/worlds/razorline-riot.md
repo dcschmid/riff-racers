@@ -89,6 +89,22 @@ Rules kept: every pool is a static glow (no blink, no strobe), so nothing here d
 Priorities are 2.5-2.6, under the start gantry (3.4), so the shader (nearest six by priority-weighted distance) never prefers them over it. The music entry is the same restrained
 shading as the older pools; no beat code was added (Sprint 17 owns that). The pit lane's own pools are untouched.
 
+## Container stage (Sprint 6 R02-T03, 2026-12-15)
+
+A second hero landmark next to the Riot Citadel: `riot-container-stage.glb` (57.0 x 23.4 x 23.0 m, 10,492 triangles, one `Surface` material, alpha codes 0 / .5 / .75, origin on the ground at the footprint
+centre, front +Z), modelled in the live Blender MCP session (own geometry, no third-party asset, registry entry `razorline-riot-container-stage-r02-t03`; no `.blend` master, the GLB is the source of truth, as for the citadel).
+It carries the art-direction wording for this track in one piece: two tiers of ribbed shipping containers (crimson, black, cold steel, hazard yellow) with a stepped apron shifted 3 m, diagonal hazard stripes and
+two warning triangles; a 6 x 3 LED backdrop whose red panels run on a diagonal; an **asymmetric** amp wall (tall stepped stack on the left, wide low stack with a bass horn on the right); a box-truss roof
+on two lattice towers with hanging line arrays and par cans; four red/black LED columns of different heights; four sirens (red left, hazard yellow right); a grated fan zone with a crowd barrier.
+Everything glows statically (emissive alpha 0, no animation, no blink), so nothing in it needs the reduced-flashing switch.
+
+Placement (`riot_stage()` in `tools/asset_import/tracks/razorline_dress.py`, placed after the skyline so the seeded background streams keep their positions): centre (160, -140), front turned north to (160, -83), yaw 0, in the open ground south
+of the finale straight, 49 m from the road centre; the nearest corner of its footprint stands **38.5 m from the road edge** (about two and a half road widths) and 41.8 m from the pit lane, so it has **no collider** (like the citadel; the drivable area and the barrier
+line are unchanged). The only thing displaced is the midground silo `mid_silos_5` that stood in its footprint; nothing else moved and `life.json` is unchanged. Only background fillers (`mid_`, `skyline_`) may be cleared; any other item in the footprint aborts the layout.
+Site choice is measured, not guessed (`visibility.py`, kept with the task evidence): a line-of-sight model with every landmark footprint as a blocker and the eye 4 m above the road asks how much of the stage front (9 x 6 sample grid, 0-23 m) a driver sees.
+The first two sites failed: an infield site north of the finale straight is hidden by the 10 m grandstands (0 nodes), and a site outside the Driftwall Ring is hidden by the ring walls and stands at driver height (screenshots show only the top). The chosen site is seen from **54 road nodes (269-324, about 265 m of the ring exit and the finale straight)**, with at least 35 % of the front face visible; it
+is no sight blocker (it stands beside the road, not ahead of it), does not stand in front of the pit lane or the start gantry, and sits behind the finale grandstands and the crowd barrier. Load: +7,348 triangles in chunk `c13_finale` (207,392 -> 214,740: +10,492 stage, -3,144 silo), no new model component, no life entry.
+
 ## Pace (normal bot 78 s, 1:10-1:20 for a normal driver)
 
 Measured with the real Bullet engine (`./tools/defold lap-probe --track razorline_riot`, AI-controlled player kart, parked field,

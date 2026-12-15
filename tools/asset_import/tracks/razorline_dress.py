@@ -26,7 +26,8 @@ SIZE.update({'riot-gantry': (41.2, 5.9), 'riot-flame-pylon': (3.4, 3.4),
              'riot-core-wall': (16.2, 3.5), 'riot-core-portal': (25.4, 5.7), 'razor-press-frame': (9.6, 9.7), 'razor-press-head': (4.7, 6.3),
              'riot-driftwall-l': (16.5, 3.3), 'riot-driftwall-r': (16.5, 3.3), 'riot-chevron-post-l': (4.7, 1.3), 'riot-chevron-post-r': (4.7, 1.3), 'riot-shortcut-board': (9.3, 1.2), 'riot-tower-a': (16.0, 13.0),
              'riot-crane': (14.0, 6.0), 'riot-core-roof': (26.0, 18.4), 'riot-plaza': (56.0, 42.0),
-             'riot-stand-e': (14.0, 5.5), 'riot-stand-f': (14.0, 5.0), 'riot-citadel': (122.0, 55.0)})       # clearance footprints (the pylons stand in front of the terraces)
+             'riot-stand-e': (14.0, 5.5), 'riot-stand-f': (14.0, 5.0), 'riot-citadel': (122.0, 55.0),
+             'riot-container-stage': (57.0, 23.0)})       # clearance footprints (the pylons stand in front of the terraces)
 STANDS = [('riot-stand-e', 16.4, 8.6), ('riot-stand-f', 16.4, 7.9)]        # Polish 3 terraces: six tiers of 13 individual fans (stand-f is roofed)
 GANTRY_TOWER = 17.3          # lateral offset of the riot-gantry towers; burner nozzles stand 15.5 m above the road
 PYLON_TOP = 9.2              # nozzle height of riot-flame-pylon
@@ -144,6 +145,31 @@ def riot_citadel(P):
         wx, wz = x + lx * c + lz * s, z - lx * s + lz * c
         P.flames.append((wx, top * CITADEL_SCALE, wz, CITADEL_FLAME * CITADEL_SCALE, True))
         P.embers.append((wx, top * CITADEL_SCALE, wz, CITADEL_FLAME * CITADEL_SCALE))
+
+
+STAGE = (160.0, -140.0)            # the container stage (R02-T03): outside the Driftwall Ring exit and the finale straight, 49 m from the road centre; the nearest corner of its footprint stands 38.5 m from the road edge, 41.8 m from the pit lane
+STAGE_FACING = (160.0, -83.0)      # its front looks north at the road: from road level 54 nodes (269-324, about 265 m) see at least 35 % of its front face (REPORTS/R02_T03_evidence/visibility.py, the walls and stands count as blockers)
+STAGE_SIZE = (57.0, 23.0)
+STAGE_RADIUS = 31.0                # the footprint is 57 x 23 m: keep every filler out of the whole compound
+
+
+def riot_stage(P):
+    """The Riot Container Stage (57 x 23 x 23 m): stacked containers, asymmetric amp walls, a diagonal LED backdrop, a box-truss roof on two lattice towers, LED columns, static sirens and a fan zone.
+    A landmark only (no collider: the nearest corner stands 38.5 m from the road edge), placed right after the citadel so every filler rule respects it."""
+    x, z = STAGE
+    yaw = math.atan2(STAGE_FACING[0] - x, STAGE_FACING[1] - z)
+    c, s = math.cos(yaw), math.sin(yaw)
+    inside = [item for item in P.items if abs((item['position']['x'] - x) * c - (item['position']['z'] - z) * s) < STAGE_SIZE[0] / 2
+              and abs((item['position']['x'] - x) * s + (item['position']['z'] - z) * c) < STAGE_SIZE[1] / 2]
+    # It is placed late so the random midground and skyline streams stay as they were; only those background fillers may be taken out of its footprint, anything else standing there is an error.
+    for item in inside:
+        if not item['id'].startswith(('mid_', 'skyline_')):
+            raise RuntimeError('riot container stage footprint is taken by ' + item['id'])
+    P.items[:] = [item for item in P.items if item not in inside]
+    P.stage_cleared = [item['id'] for item in inside]
+    if not P.put('riot_stage', 'riot-container-stage', x, z, yaw, spans=True):
+        raise RuntimeError('riot container stage has no room')
+    P.occupied.append((x, z, STAGE_RADIUS))
 
 
 def dress(P, ctx):
@@ -269,6 +295,7 @@ def dress(P, ctx):
     lamp_posts(P, ctx)
     breakneck(P, ctx)
     skyline(P, track, rng)
+    riot_stage(P)                                                          # second hero landmark (R02-T03), after the random skyline so that stream (and the smokestacks the life entries follow) stays as it was
     from tracks import razorline_dress_crowd as crowd
     crowd.crowds(P, ctx)                                                   # animated riot terraces: only where the landmarks left room
     background.far_cranes(P, ctx)                                          # background life (razorline_dress_life.py): slewing cranes and the chase of stage lights

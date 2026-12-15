@@ -632,6 +632,7 @@ counts are measurements, not limits. The daylight sky master is `sky-iron-day.bl
 | main-stage-led | 104.0 × 53.0 × 26.2 | 12,288 | Main Stage |
 | metal-banner-c | 4.6 × 15.1 × 1.0 | 444 | skull banners |
 | metal-banner-d | 4.6 × 15.1 × 0.6 | 164 | bolt banners |
+| riot-container-stage | 57.0 × 23.4 × 23.0 | 10,492 | Razorline Riot container stage: stacked containers, asymmetric amp walls, diagonal LED backdrop, box-truss roof on two lattice towers, LED columns, static sirens, fan zone (Sprint 6 R02-T03; origin on the ground at the footprint centre, front +Z; one `Surface` material, alpha 0 emissive / .5 metal / .75 paint) |
 | rock-butte | 38.0 × 29.8 × 29.2 | 94 | far field |
 | rock-mesa-a | 67.2 × 25.4 × 48.5 | 141 | far field |
 | rock-spire-cluster | 32.2 × 35.2 × 23.6 | 188 | far field |

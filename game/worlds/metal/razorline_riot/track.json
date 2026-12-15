@@ -13758,21 +13758,6 @@
    ]
   },
   {
-   "id": "mid_silos_5",
-   "asset": "assets/processed/metal/riot-silos.glb",
-   "position": {
-    "x": 163.497,
-    "y": 0.0,
-    "z": -142.056
-   },
-   "yaw": -0.2238,
-   "scale": [
-    1.044,
-    1.044,
-    1.044
-   ]
-  },
-  {
    "id": "mid_container-stack_19",
    "asset": "assets/processed/metal/riot-container-stack.glb",
    "position": {
@@ -15896,6 +15881,16 @@
     1.068,
     1.068
    ]
+  },
+  {
+   "id": "riot_stage_1",
+   "asset": "assets/processed/metal/riot-container-stage.glb",
+   "position": {
+    "x": 160.0,
+    "y": 0.0,
+    "z": -140.0
+   },
+   "yaw": 0.0
   }
  ],
  "marks": {
@@ -15983,6 +15978,7 @@
   "assets/processed/metal/riot-chevron-r.glb",
   "assets/processed/metal/riot-citadel.glb",
   "assets/processed/metal/riot-container-stack.glb",
+  "assets/processed/metal/riot-container-stage.glb",
   "assets/processed/metal/riot-core-hoist.glb",
   "assets/processed/metal/riot-core-portal.glb",
   "assets/processed/metal/riot-core-rig.glb",
