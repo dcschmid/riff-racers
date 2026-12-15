@@ -105,6 +105,23 @@ Site choice is measured, not guessed (`visibility.py`, kept with the task eviden
 The first two sites failed: an infield site north of the finale straight is hidden by the 10 m grandstands (0 nodes), and a site outside the Driftwall Ring is hidden by the ring walls and stands at driver height (screenshots show only the top). The chosen site is seen from **54 road nodes (269-324, about 265 m of the ring exit and the finale straight)**, with at least 35 % of the front face visible; it
 is no sight blocker (it stands beside the road, not ahead of it), does not stand in front of the pit lane or the start gantry, and sits behind the finale grandstands and the crowd barrier. Load: +7,348 triangles in chunk `c13_finale` (207,392 -> 214,740: +10,492 stage, -3,144 silo), no new model component, no life entry.
 
+## Grandstand crowds (Sprint 6 R02-T04, 2026-12-15)
+
+Inventory (track data, not the picture): 43 scaffold grandstands (`riot-stand-e` 23, `riot-stand-f` 20; 14,154 / 14,808 triangles, six tiers of 13 individual fans each), 2 `riot-stand-g`, 13 `riot-alley-stand` (Knife Alley),
+6 `razor-pit-stand`, 4 `riot-core-wall-fans` and four animated terraces `crowd-riot-a/-b` (life entries, 2 draw calls). All stands are baked into the circuit chunks: no draw call of their own, always full detail, 733,278 triangles of the 800,000 budget
+(`tools/validation/crowd_contract.py`, unchanged). Along the lap the 43 stands are: arena 16 (nodes 1-31, both sides), ring 11 (behind the driftwall, one side), finale 12, grid 4; the alley platforms 13 (Knife Alley), the pit stands 6 (nodes 5-8 and 364-372).
+
+Findings: all 43 stands were only two meshes, so neighbours were identical crowds, and the fans wore teal, green and blue (the Razorline clothing family in `docs/crowd-lod.md` is yellow, crimson, red, white, silver, black).
+
+Change: three meshes per stand type instead of one (`riot-stand-e-b/-c/-d`, `riot-stand-f-b/-c/-d`, same triangles, footprint, origin and front as before; -b and -d mirrored, windings checked; every fan shirt, 4,452 to 4,504 small triangles with
+alpha .75, recoloured inside the Razorline family by a fixed colour map with its own seed per mesh). The rainbow originals `riot-stand-e/-f` stay in the kit but are no longer placed. `STANDS` in `razorline_dress.py` cycles -c, -b, -d, so the roofed and
+open stands alternate exactly as before and no position, yaw or collider moved (layout diff against HEAD: all 43 stands only changed their asset name, nothing moved, `life.json` unchanged). The warm stand light of `overlay.lua` has one rule per variant.
+The alley platforms (`riot-alley-stand`) and the animated terraces keep their old clothing (not part of this pass).
+
+Cost, measured with the engine's own counters (`tools/vfx_lod_profile.py`, quality HIGH, 1280 x 720, 12 karts, software Vulkan, 3 repeats, scene `grid` = settled start grid, scene `crowd` = review view 8 nodes before the first tribune): draw calls 327 and 187 and model vertices
+6,956,919 and 5,781,315 are **identical before and after**; the moving crowd costs 2 draw calls and 50,592 vertices as before. CPU times moved by less than the run spread and are no finding. There is still no mesh LOD and no instancing; the next lever,
+if a view ever needs it, is a coarse layer for the 11 ring stands behind the driftwall (159,618 triangles, standing behind a wall that is higher than a driver's eye; not measured for visibility in this pass): a separate order.
+
 ## Pace (normal bot 78 s, 1:10-1:20 for a normal driver)
 
 Measured with the real Bullet engine (`./tools/defold lap-probe --track razorline_riot`, AI-controlled player kart, parked field,

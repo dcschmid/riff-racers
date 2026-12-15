@@ -26,9 +26,11 @@ SIZE.update({'riot-gantry': (41.2, 5.9), 'riot-flame-pylon': (3.4, 3.4),
              'riot-core-wall': (16.2, 3.5), 'riot-core-portal': (25.4, 5.7), 'razor-press-frame': (9.6, 9.7), 'razor-press-head': (4.7, 6.3),
              'riot-driftwall-l': (16.5, 3.3), 'riot-driftwall-r': (16.5, 3.3), 'riot-chevron-post-l': (4.7, 1.3), 'riot-chevron-post-r': (4.7, 1.3), 'riot-shortcut-board': (9.3, 1.2), 'riot-tower-a': (16.0, 13.0),
              'riot-crane': (14.0, 6.0), 'riot-core-roof': (26.0, 18.4), 'riot-plaza': (56.0, 42.0),
-             'riot-stand-e': (14.0, 5.5), 'riot-stand-f': (14.0, 5.0), 'riot-citadel': (122.0, 55.0),
+             'riot-stand-e': (14.0, 5.5), 'riot-stand-f': (14.0, 5.0), 'riot-stand-e-b': (14.0, 5.5), 'riot-stand-e-c': (14.0, 5.5), 'riot-stand-f-b': (14.0, 5.0),
+             'riot-stand-f-c': (14.0, 5.0), 'riot-stand-e-d': (14.0, 5.5), 'riot-stand-f-d': (14.0, 5.0), 'riot-citadel': (122.0, 55.0),
              'riot-container-stage': (57.0, 23.0)})       # clearance footprints (the pylons stand in front of the terraces)
-STANDS = [('riot-stand-e', 16.4, 8.6), ('riot-stand-f', 16.4, 7.9)]        # Polish 3 terraces: six tiers of 13 individual fans (stand-f is roofed)
+STANDS = [('riot-stand-e-c', 16.4, 8.6), ('riot-stand-f-c', 16.4, 7.9), ('riot-stand-e-b', 16.4, 8.6), ('riot-stand-f-b', 16.4, 7.9),
+          ('riot-stand-e-d', 16.4, 8.6), ('riot-stand-f-d', 16.4, 7.9)]   # Polish 3 terraces: six tiers of 13 individual fans (stand-f is roofed). R02-T04: three meshes per type (-c as built, -b and -d mirrored), each with its own shirt colours inside the Razorline family; the rainbow originals are no longer placed
 GANTRY_TOWER = 17.3          # lateral offset of the riot-gantry towers; burner nozzles stand 15.5 m above the road
 PYLON_TOP = 9.2              # nozzle height of riot-flame-pylon
 BRIDGE_PIER_SCALE = 24.2     # width of razor-bridge-pier as built (scaled to the deck width), height 10.05 m

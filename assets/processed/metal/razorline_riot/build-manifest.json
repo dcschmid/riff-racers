@@ -1,5 +1,5 @@
 {
-  "track_geometry_sha256": "b15a28b40d6bc444ca97c94c5467702ebede8218a84e9c7cab4bf5e294cdc854",
+  "track_geometry_sha256": "7f07e20af7da7e1192ca76768500834bd0f235ca5dea16240b8701a43ed4043a",
   "landmark_sources_sha256": {
     "assets/processed/metal/iron-barrier-a.glb": "cc34de347d9b2513fb806da15cf64932edda2818f3742ee809f9567f2044328b",
     "assets/processed/metal/iron-flame-grate.glb": "21fc9b8c453e6df3cffa4d05c7a50de111b4d3dc78e497d193fc0b94316fb163",
@@ -94,8 +94,12 @@
     "assets/processed/metal/riot-speaker-tower.glb": "1e65bbc6c22c811533d99d0a528cda285871eefdaa4ea6663b3c61abb7687d2d",
     "assets/processed/metal/riot-stack.glb": "c68ce70f35159cacbabe23392aca41d3ce2d811e32dea6c98e5019fd0db57804",
     "assets/processed/metal/riot-stage-tower.glb": "4ca3d1ab59338da50d043f04905b72254c7e8c1b33de84f37a9de9cc631b01b7",
-    "assets/processed/metal/riot-stand-e.glb": "95a65f1f82355da3c71e9b8990f898b4e0609aaed39bb4db2ccd0babeea8c149",
-    "assets/processed/metal/riot-stand-f.glb": "d55d2a698c4a384fcd39de232b070c32d6b8e86df03704ba6237c938b49c825d",
+    "assets/processed/metal/riot-stand-e-b.glb": "9a5fe96fefbe0ae89aeac479cd1675f2bc0d5c36f9c1a6a59edba6898ce72d9b",
+    "assets/processed/metal/riot-stand-e-c.glb": "76a08f16d1cbd4fcc446adc6d8c540a4bf6d09a2109e606e7cda9d395915aa13",
+    "assets/processed/metal/riot-stand-e-d.glb": "aaaa020810cee2d6ae8ad3e276057a682fff96856b8cd0cd1b32a86f73f39b16",
+    "assets/processed/metal/riot-stand-f-b.glb": "bf3d1c5397edc602d1bad2df14b8c3692c8cf601e4fa9ac91a1702ec726d688c",
+    "assets/processed/metal/riot-stand-f-c.glb": "aad1c42a15c1ab12cdd49ac554876e83fb98306bcd2cb02d2a98282db93b616c",
+    "assets/processed/metal/riot-stand-f-d.glb": "78e496f3f0acdaa4641b14a954b431e069dc1081f653c942ec85c50a0d0ef450",
     "assets/processed/metal/riot-stand-g.glb": "cd79d32fd9db5480d9ee084af9e1fda4b30ff553a07433468c8fbc331deca6c0",
     "assets/processed/metal/riot-tower-a.glb": "e0d845a9f64fdcc97b5f0f68a1e41df906527fb72407dc870c27e633bc3386fb",
     "assets/processed/metal/riot-tower-c.glb": "ad5598beb500ce39ad72b57205bc17e0fb95bef90105d2119b7fa57e4f430f50",

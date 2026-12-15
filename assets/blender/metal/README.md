@@ -482,6 +482,12 @@ wall with versions whose crowd is built from individual people: 14 poses (fists,
 | razor-core-chains | 16.8 × 4.0 × 2.1 | 1,564 | Core Pit: two ballast blocks on chain bridles and a curtain of hooks under the roof rig |
 | riot-stand-e / -f | 18.0 × 10.1 × 8.4 / 18.0 × 9.5 × 8.4 | 14,154 / 14,808 | grandstands, six tiers of 13 individual fans; f is roofed with an LED valance |
 | riot-stand-g | 14.0 × 8.4 × 8.4 | 7,988 | small grandstand, four tiers of 10 fans |
+| riot-stand-e-b | 18.0 × 10.1 × 8.4 | 14,154 | `riot-stand-e` mirrored left to right (winding reversed, all faces checked against their normals), every fan shirt recoloured inside the Razorline family (red, crimson, yellow, white, silver, black), seed 3 (Sprint 6 R02-T04) |
+| riot-stand-e-c | 18.0 × 10.1 × 8.4 | 14,154 | `riot-stand-e` in the original orientation, shirts recoloured inside the Razorline family, seed 7 (R02-T04) |
+| riot-stand-e-d | 18.0 × 10.1 × 8.4 | 14,154 | `riot-stand-e` mirrored, shirts recoloured inside the Razorline family, seed 19 (R02-T04) |
+| riot-stand-f-b | 18.0 × 9.5 × 8.4 | 14,808 | `riot-stand-f` mirrored, shirts recoloured inside the Razorline family, seed 11 (R02-T04) |
+| riot-stand-f-c | 18.0 × 9.5 × 8.4 | 14,808 | `riot-stand-f` in the original orientation, shirts recoloured inside the Razorline family, seed 13 (R02-T04) |
+| riot-stand-f-d | 18.0 × 9.5 × 8.4 | 14,808 | `riot-stand-f` mirrored, shirts recoloured inside the Razorline family, seed 23 (R02-T04) |
 | riot-alley-stand | 16.6 × 11.7 × 8.3 | 5,126 | Knife Alley platform: two rows of fans, scaffold, floodlights, speaker stacks and a skull billboard (replaces `riot-alley-wall`) |
 
 **Colour pitfall (found and fixed after the first Polish 3 export).** `bmesh` colour layers hold sRGB-encoded bytes: a value written with `loop[layer] = (r, g, b, a)` is decoded to linear when

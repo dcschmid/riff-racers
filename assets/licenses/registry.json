@@ -1437,6 +1437,14 @@
       "source": "Modelled in the live Blender MCP session (Sprint 6 R02-T03), own geometry, no third-party geometry, no generator script; no .blend master written (the GLB is the source of truth, as for riot-citadel)",
       "output": "assets/processed/metal/riot-container-stage.glb",
       "modifications": "Razorline Riot container stage, 57.0 x 23.4 x 23.0 m, origin on the ground at the footprint centre, front +Z: two tiers of 12.2 m shipping containers (crimson, black, cold steel, hazard yellow, with ribbed fronts, rails and corner posts), a stepped one-tier apron shifted 3 m, diagonal hazard stripes, two warning triangles, a deck with a hazard lip and a red LED strip, a 6 x 3 LED backdrop with a diagonal run of red panels, an asymmetric amp wall (tall stepped stack left, wide low stack with a bass horn right), a box truss roof on two lattice towers with hanging line arrays and static par cans, four red/black LED columns, four static sirens, a grated fan zone with a crowd barrier. One Surface material, COLOR_0 only (alpha: 0 emissive, .5 metal, .75 paint), 10,492 triangles, no textures, no collision mesh. The colours were checked in the exported file (COLOR_0 equals the authored values). assets/source unchanged."
+    },
+    {
+      "id": "razorline-riot-stand-variants-r02-t04",
+      "creator": "Project contributors",
+      "license": "LicenseRef-Project-Original",
+      "source": "Derived in the live Blender MCP session (Sprint 6 R02-T04) from the project's own riot-stand-e.glb and riot-stand-f.glb; no third-party geometry, no generator script; no .blend master written (the GLBs are the source of truth)",
+      "output": "assets/processed/metal/{riot-stand-e-b,riot-stand-e-c,riot-stand-e-d,riot-stand-f-b,riot-stand-f-c,riot-stand-f-d}.glb",
+      "modifications": "Grandstand variants so the 43 Razorline Riot stands are no longer two repeated meshes: -b and -d are the original mirrored left to right (winding reversed, all faces checked against their normals), -c keeps the orientation; in both, every fan shirt (small triangles, alpha .75, 4,452 to 4,504 per stand) is recoloured inside the Razorline clothing family (red, crimson, yellow, white, silver, black) by a fixed colour-to-colour map with its own seed per variant (3, 7, 19 for the first stand type, 11, 13, 23 for the second), which replaces the off-family teal, green and blue shirts of the originals. Geometry, triangle counts (14,154 / 14,808), footprint (18.0 x 8.4 m), origin and front +Z unchanged, one Surface material, COLOR_0 only. assets/source unchanged."
     }
   ]
 }
