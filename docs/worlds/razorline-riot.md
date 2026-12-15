@@ -69,6 +69,26 @@ of the lap 1.3 points (before 10.2). A flight check on the node height line (con
 The bridge dressing follows the heights: its parapet trusses, piers and bents start where the deck is 1.1 m above the terrain (`DECK_MIN`), which now happens earlier on the climb (the truss row starts at node 77 instead of 81)
 and the deck is low sooner on the descent (the row ends at node 168 instead of 172), so the whole row shifts about four nodes toward the start. Evidence: `REPORTS/R02-T01_TASK_REPORT.md` of the Sprint 6 track package.
 
+## Thrash light pass (Sprint 6 R02-T02, 2026-12-15)
+
+Palette keys of the track: Black, Hazard Yellow, Crimson, Cold Steel. Genre language that already stands: skull gantry with the RIFF RACERS board, container PA walls, red/white curbs,
+flame towers, searchlight fans in the sky, 13 blinking `razor-beacon` lamps (the start-straight chase and the pit lights). This pass adds only light: six pools in `light_pools()`
+(`tools/asset_import/tracks/razorline_dress.py`, 30 -> 36 in `track.json`), two per area, no geometry, no life entry, no code.
+
+| Area | Pool | Colour | Where |
+|---|---|---|---|
+| Entrance | 1 | Crimson | start straight, left of the barrier, node 20 |
+| Entrance | 2 | Hazard Yellow | right of the barrier at the Knife Alley braking point, `alley_start` - 4 |
+| Setpiece (Razor Bridge) | 3 | Cold Steel | over the middle of the climb, between `bridge_top` and `razor_neck`, 6.5 m above the deck |
+| Setpiece (Razor Bridge) | 4 | Hazard Yellow | right of the barrier where the deck turns down, `bridge_descent` + 4 |
+| Finish | 5 | Hazard Yellow | right of the barrier on the approach to the knife chicane, `ring_end` + 20 |
+| Finish | 6 | Crimson | over the last corner into the arena, `finale_chicane` + 10 |
+
+Rules kept: every pool is a static glow (no blink, no strobe), so nothing here depends on the reduced-flashing switch; the existing `blink` beacons still obey it
+(`game/core/environment/comfort.lua`). Four pools stand outside the barrier; the two over the road (bridge climb, last corner) hang 6 m above the deck. No pool was placed at a hazard lamp, a landing or a pit sign, and `tools/validation/warning_shots.py` measures the Razorline warning lamps unchanged (3339 / 1840 changed pixels before, 3337 / 1846 after). The cold-steel pool on the bridge is the strongest change (a visible white-blue pool on the deck in heavy rain); its intensity is the single number 1.0 in `light_pools()`.
+Priorities are 2.5-2.6, under the start gantry (3.4), so the shader (nearest six by priority-weighted distance) never prefers them over it. The music entry is the same restrained
+shading as the older pools; no beat code was added (Sprint 17 owns that). The pit lane's own pools are untouched.
+
 ## Pace (normal bot 78 s, 1:10-1:20 for a normal driver)
 
 Measured with the real Bullet engine (`./tools/defold lap-probe --track razorline_riot`, AI-controlled player kart, parked field,

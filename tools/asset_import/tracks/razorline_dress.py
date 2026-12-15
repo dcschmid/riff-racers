@@ -294,6 +294,21 @@ def light_pools(P, ctx):
              pool(m['ring_end'] - 30, 0, 0, 5.0, [1, .45, .42], 16, 1.8, 2.0, .3, .25),
              pool(m['finale_chicane'], 0, 0, 5.0, [1, .5, .4], 14, 1.9, 2.0, .35, .25),
              pool((m['cut_entry'] + m['cut_exit']) // 2, 0, 0, 6.0, [.88, .90, 1.0], 14, 1.0, 2.0, .2, .1)]     # neutral track light on the safe loop; the shortcut is hot orange
+    # Thrash light pass (Sprint 6 R02-T02): two pools per area, palette Crimson / Hazard Yellow / Cold Steel, outside the barrier or high above the deck so no marking, warning
+    # lamp or pit sign is washed out. Static glows (no blink, no strobe): the music entry is the same restrained shading the older pools have. Priorities stay under the gantry (3.4).
+    def outside(node, side):
+        return side * (P.edge(node) + 3.0)
+    CRIMSON, YELLOW, STEEL = [1, .16, .20], [1, .78, .12], [.74, .86, 1]
+    pools += [
+        # Entrance: a diagonal run of light down the start straight, crimson on the left first, hazard yellow on the right a little later, ending at the Knife Alley braking point
+        pool(20, 0, outside(20, -1), 4.0, CRIMSON, 18, 2.5, 2.5, .3, .15),
+        pool(m['alley_start'] - 4, 0, outside(m['alley_start'] - 4, 1), 4.0, YELLOW, 18, 2.5, 2.5, .3, .15),
+        # Setpiece, Razor Bridge: cold steel over the middle of the climb against the crimson beacons, hazard yellow where the deck turns down
+        pool((m['bridge_top'] + m['razor_neck']) // 2, 0, 0, 6.5, STEEL, 17, 1.0, 2.5, .25, .1),
+        pool(m['bridge_descent'] + 4, 0, outside(m['bridge_descent'] + 4, 1), 4.5, YELLOW, 16, 2.3, 2.5, .3, .15),
+        # Finish: hazard yellow on the approach to the knife chicane, crimson over the last corner into the arena
+        pool(m['ring_end'] + 20, 0, outside(m['ring_end'] + 20, 1), 4.0, YELLOW, 18, 2.5, 2.5, .3, .15),
+        pool(m['finale_chicane'] + 10, 0, 0, 6.0, CRIMSON, 18, 2.3, 2.6, .4, .25)]
     return pools + cut_light_pools(ctx) + pit_light_pools(P, ctx)
 
 

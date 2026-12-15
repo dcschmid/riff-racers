@@ -16344,6 +16344,120 @@
   },
   {
    "position": [
+    -14.5,
+    4.0,
+    113.0
+   ],
+   "color": [
+    1,
+    0.16,
+    0.2
+   ],
+   "radius": 18,
+   "intensity": 2.5,
+   "priority": 2.5,
+   "music": {
+    "energy": 0.3,
+    "pulse": 0.15
+   }
+  },
+  {
+   "position": [
+    10.96,
+    4.0,
+    194.69
+   ],
+   "color": [
+    1,
+    0.78,
+    0.12
+   ],
+   "radius": 18,
+   "intensity": 2.5,
+   "priority": 2.5,
+   "music": {
+    "energy": 0.3,
+    "pulse": 0.15
+   }
+  },
+  {
+   "position": [
+    161.95,
+    14.5,
+    444.53
+   ],
+   "color": [
+    0.74,
+    0.86,
+    1
+   ],
+   "radius": 17,
+   "intensity": 1.0,
+   "priority": 2.5,
+   "music": {
+    "energy": 0.25,
+    "pulse": 0.1
+   }
+  },
+  {
+   "position": [
+    363.46,
+    12.12,
+    521.77
+   ],
+   "color": [
+    1,
+    0.78,
+    0.12
+   ],
+   "radius": 16,
+   "intensity": 2.3,
+   "priority": 2.5,
+   "music": {
+    "energy": 0.3,
+    "pulse": 0.15
+   }
+  },
+  {
+   "position": [
+    104.79,
+    4.0,
+    -65.59
+   ],
+   "color": [
+    1,
+    0.78,
+    0.12
+   ],
+   "radius": 18,
+   "intensity": 2.5,
+   "priority": 2.5,
+   "music": {
+    "energy": 0.3,
+    "pulse": 0.15
+   }
+  },
+  {
+   "position": [
+    4.8,
+    6.0,
+    -61.0
+   ],
+   "color": [
+    1,
+    0.16,
+    0.2
+   ],
+   "radius": 18,
+   "intensity": 2.3,
+   "priority": 2.6,
+   "music": {
+    "energy": 0.4,
+    "pulse": 0.25
+   }
+  },
+  {
+   "position": [
     447.18,
     5.5,
     206.46
