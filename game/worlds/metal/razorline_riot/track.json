@@ -2328,162 +2328,234 @@
    "shoulder": 3.0
   },
   {
-   "x": 356.0357,
-   "z": 6.7577,
-   "speed": 29.0,
+   "x": 356.4289,
+   "z": 6.3864,
+   "speed": 20.0,
    "width": 15.0,
    "y": 0.0,
    "drift": true,
    "shoulder": 3.0
   },
   {
-   "x": 351.7134,
-   "z": 4.9511,
-   "speed": 29.0,
+   "x": 353.0726,
+   "z": 3.4244,
+   "speed": 20.0,
    "width": 15.0,
    "y": 0.0,
    "drift": true,
    "shoulder": 3.0
   },
   {
-   "x": 347.4497,
-   "z": 3.0104,
-   "speed": 29.0,
+   "x": 350.5509,
+   "z": -0.2741,
+   "speed": 20.0,
    "width": 15.0,
    "y": 0.0,
    "drift": true,
    "shoulder": 3.0
   },
   {
-   "x": 343.2487,
-   "z": 0.9374,
-   "speed": 29.0,
+   "x": 349.0199,
+   "z": -4.4806,
+   "speed": 20.0,
    "width": 15.0,
    "y": 0.0,
    "drift": true,
    "shoulder": 3.0
   },
   {
-   "x": 339.1144,
-   "z": -1.2657,
-   "speed": 29.0,
+   "x": 348.5742,
+   "z": -8.9347,
+   "speed": 20.0,
    "width": 15.0,
    "y": 0.0,
    "drift": true,
    "shoulder": 3.0
   },
   {
-   "x": 335.0509,
-   "z": -3.5968,
-   "speed": 29.0,
+   "x": 349.2414,
+   "z": -13.3611,
+   "speed": 20.0,
    "width": 15.0,
    "y": 0.0,
    "drift": true,
    "shoulder": 3.0
   },
   {
-   "x": 331.0622,
-   "z": -6.0537,
-   "speed": 29.0,
+   "x": 350.9802,
+   "z": -17.4859,
+   "speed": 20.0,
    "width": 15.0,
    "y": 0.0,
    "drift": true,
    "shoulder": 3.0
   },
   {
-   "x": 327.1522,
-   "z": -8.6339,
-   "speed": 29.0,
+   "x": 352.8407,
+   "z": -21.7414,
+   "speed": 17.0,
    "width": 15.0,
    "y": 0.0,
    "drift": true,
    "shoulder": 3.0
   },
   {
-   "x": 323.3247,
-   "z": -11.335,
-   "speed": 29.0,
+   "x": 353.7147,
+   "z": -26.3029,
+   "speed": 17.0,
    "width": 15.0,
    "y": 0.0,
    "drift": true,
    "shoulder": 3.0
   },
   {
-   "x": 319.5834,
-   "z": -14.1543,
-   "speed": 29.0,
+   "x": 353.5588,
+   "z": -30.9447,
+   "speed": 17.0,
    "width": 15.0,
    "y": 0.0,
    "drift": true,
    "shoulder": 3.0
   },
   {
-   "x": 315.9319,
-   "z": -17.089,
-   "speed": 29.0,
+   "x": 352.3808,
+   "z": -35.4373,
+   "speed": 17.0,
    "width": 15.0,
    "y": 0.0,
    "drift": true,
    "shoulder": 3.0
   },
   {
-   "x": 312.3739,
-   "z": -20.1364,
-   "speed": 29.0,
+   "x": 350.239,
+   "z": -39.5584,
+   "speed": 17.0,
    "width": 15.0,
    "y": 0.0,
    "drift": true,
    "shoulder": 3.0
   },
   {
-   "x": 308.9127,
-   "z": -23.2933,
-   "speed": 29.0,
+   "x": 347.2394,
+   "z": -43.1042,
+   "speed": 17.0,
    "width": 15.0,
    "y": 0.0,
    "drift": true,
    "shoulder": 3.0
   },
   {
-   "x": 305.5519,
-   "z": -26.5568,
-   "speed": 29.0,
+   "x": 343.5301,
+   "z": -45.8993,
+   "speed": 17.0,
    "width": 15.0,
    "y": 0.0,
    "drift": true,
    "shoulder": 3.0
   },
   {
-   "x": 302.2946,
-   "z": -29.9237,
-   "speed": 29.0,
+   "x": 339.2949,
+   "z": -47.8054,
+   "speed": 17.0,
    "width": 15.0,
    "y": 0.0,
    "drift": true,
    "shoulder": 3.0
   },
   {
-   "x": 299.144,
-   "z": -33.3906,
-   "speed": 29.0,
+   "x": 334.743,
+   "z": -48.7283,
+   "speed": 17.0,
    "width": 15.0,
    "y": 0.0,
    "drift": true,
    "shoulder": 3.0
   },
   {
-   "x": 296.1032,
-   "z": -36.9542,
-   "speed": 29.0,
+   "x": 330.0998,
+   "z": -48.6224,
+   "speed": 17.0,
    "width": 15.0,
    "y": 0.0,
    "drift": true,
    "shoulder": 3.0
   },
   {
-   "x": 293.1751,
-   "z": -40.6111,
-   "speed": 29.0,
+   "x": 325.5948,
+   "z": -47.4927,
+   "speed": 17.0,
+   "width": 15.0,
+   "y": 0.0,
+   "drift": true,
+   "shoulder": 3.0
+  },
+  {
+   "x": 321.451,
+   "z": -45.3953,
+   "speed": 17.0,
+   "width": 15.0,
+   "y": 0.0,
+   "drift": true,
+   "shoulder": 3.0
+  },
+  {
+   "x": 317.8732,
+   "z": -42.4339,
+   "speed": 17.0,
+   "width": 15.0,
+   "y": 0.0,
+   "drift": true,
+   "shoulder": 3.0
+  },
+  {
+   "x": 314.3873,
+   "z": -39.6255,
+   "speed": 20.0,
+   "width": 15.0,
+   "y": 0.0,
+   "drift": true,
+   "shoulder": 3.0
+  },
+  {
+   "x": 310.3163,
+   "z": -37.7641,
+   "speed": 20.0,
+   "width": 15.0,
+   "y": 0.0,
+   "drift": true,
+   "shoulder": 3.0
+  },
+  {
+   "x": 305.9119,
+   "z": -36.9648,
+   "speed": 20.0,
+   "width": 15.0,
+   "y": 0.0,
+   "drift": true,
+   "shoulder": 3.0
+  },
+  {
+   "x": 301.4464,
+   "z": -37.277,
+   "speed": 20.0,
+   "width": 15.0,
+   "y": 0.0,
+   "drift": true,
+   "shoulder": 3.0
+  },
+  {
+   "x": 297.1961,
+   "z": -38.6815,
+   "speed": 20.0,
+   "width": 15.0,
+   "y": 0.0,
+   "drift": true,
+   "shoulder": 3.0
+  },
+  {
+   "x": 293.4238,
+   "z": -41.0914,
+   "speed": 20.0,
    "width": 15.0,
    "y": 0.0,
    "drift": true,
@@ -2492,7 +2564,7 @@
   {
    "x": 290.3627,
    "z": -44.3576,
-   "speed": 29.0,
+   "speed": 20.0,
    "width": 15.0,
    "y": 0.0,
    "drift": true,
@@ -3210,32 +3282,32 @@
   {
    "id": "gate_18",
    "order": 18,
-   "node": 272
+   "node": 265
   },
   {
    "id": "gate_19",
    "order": 19,
-   "node": 288
+   "node": 275
   },
   {
    "id": "gate_20",
    "order": 20,
-   "node": 304
+   "node": 308
   },
   {
    "id": "gate_21",
    "order": 21,
-   "node": 320
+   "node": 328
   },
   {
    "id": "gate_22",
    "order": 22,
-   "node": 335
+   "node": 343
   },
   {
    "id": "gate_23",
    "order": 23,
-   "node": 350,
+   "node": 358,
    "span": [
     -22.62,
     9.3
@@ -3244,7 +3316,7 @@
   {
    "id": "gate_24",
    "order": 24,
-   "node": 365,
+   "node": 373,
    "span": [
     -36.27,
     10.8
@@ -3255,62 +3327,62 @@
  "spawns": [
   {
    "id": "driver_1",
-   "node": 372,
+   "node": 380,
    "lane": -2.1
   },
   {
    "id": "driver_2",
-   "node": 372,
+   "node": 380,
    "lane": 2.1
   },
   {
    "id": "driver_3",
-   "node": 371,
+   "node": 379,
    "lane": -2.1
   },
   {
    "id": "driver_4",
-   "node": 371,
+   "node": 379,
    "lane": 2.1
   },
   {
    "id": "driver_5",
-   "node": 370,
+   "node": 378,
    "lane": -2.1
   },
   {
    "id": "driver_6",
-   "node": 370,
+   "node": 378,
    "lane": 2.1
   },
   {
    "id": "driver_7",
-   "node": 372,
+   "node": 380,
    "lane": -4.9
   },
   {
    "id": "driver_8",
-   "node": 372,
+   "node": 380,
    "lane": 4.9
   },
   {
    "id": "driver_9",
-   "node": 371,
+   "node": 379,
    "lane": -4.9
   },
   {
    "id": "driver_10",
-   "node": 371,
+   "node": 379,
    "lane": 4.9
   },
   {
    "id": "driver_11",
-   "node": 370,
+   "node": 378,
    "lane": -4.9
   },
   {
    "id": "driver_12",
-   "node": 370,
+   "node": 378,
    "lane": 4.9
   }
  ],
@@ -3345,7 +3417,7 @@
   },
   {
    "id": "ring_boost",
-   "node": 314,
+   "node": 322,
    "radius": 4,
    "strength": 9,
    "duration": 1.1
@@ -3554,8 +3626,8 @@
    "width": 5.8,
    "points": [
     {
-     "x": 448.8737131729002,
-     "z": 218.54400199499673,
+     "x": 448.8737131327261,
+     "z": 218.5440017091433,
      "y": 0.0,
      "speed": 22
     },
@@ -3622,8 +3694,8 @@
      "speed": 21
     },
     {
-     "x": 431.71953471302436,
-     "z": 96.48567996922151,
+     "x": 431.7195346728503,
+     "z": 96.48567968336806,
      "y": 0.0,
      "speed": 22
     }
@@ -3650,6 +3722,115 @@
      "side": 1,
      "from": 249,
      "to": 251
+    }
+   ]
+  },
+  {
+   "id": "cutline_alley",
+   "name": "CUTLINE ALLEY",
+   "node": 279,
+   "exit_node": 306,
+   "width": 5.6,
+   "points": [
+    {
+     "x": 360.41226287710117,
+     "z": 8.428532502525309,
+     "y": 0.0,
+     "speed": 24
+    },
+    {
+     "x": 353.377,
+     "z": 4.516,
+     "y": 0.0,
+     "speed": 24
+    },
+    {
+     "x": 346.475,
+     "z": 0.425,
+     "y": 0.0,
+     "speed": 24
+    },
+    {
+     "x": 339.706,
+     "z": -3.842,
+     "y": 0.0,
+     "speed": 24
+    },
+    {
+     "x": 332.103,
+     "z": -7.002,
+     "y": 0.0,
+     "speed": 24
+    },
+    {
+     "x": 325.951,
+     "z": -12.087,
+     "y": 0.0,
+     "speed": 24
+    },
+    {
+     "x": 320.782,
+     "z": -18.477,
+     "y": 0.0,
+     "speed": 24
+    },
+    {
+     "x": 314.948,
+     "z": -23.985,
+     "y": 0.0,
+     "speed": 24
+    },
+    {
+     "x": 307.899,
+     "z": -27.88,
+     "y": 0.0,
+     "speed": 24
+    },
+    {
+     "x": 301.898,
+     "z": -33.166,
+     "y": 0.0,
+     "speed": 24
+    },
+    {
+     "x": 296.063,
+     "z": -38.673,
+     "y": 0.0,
+     "speed": 24
+    },
+    {
+     "x": 290.36273554573813,
+     "z": -44.35757252580983,
+     "y": 0.0,
+     "speed": 24
+    }
+   ],
+   "entry_gate": 20,
+   "kind": "corridor",
+   "timeout": 8,
+   "exit_strength": 6,
+   "exit_duration": 0.6,
+   "reward": "cutline",
+   "label": "CUTLINE ALLEY",
+   "ai_trait": "drift_skill",
+   "entry_width": 9.0,
+   "entry_u": 0.8,
+   "ai_line_mistakes": 2.0,
+   "wall_penalty": {
+    "min_severity": 4.0,
+    "speed_factor": 0.55,
+    "cooldown": 1.0
+   },
+   "openings": [
+    {
+     "side": 1,
+     "from": 282,
+     "to": 283
+    },
+    {
+     "side": 1,
+     "from": 300,
+     "to": 302
     }
    ]
   }
@@ -3853,71 +4034,81 @@
   {
    "id": "respawn_265",
    "node": 265,
-   "kind": "interval"
+   "kind": "gate"
   },
   {
-   "id": "respawn_272",
-   "node": 272,
+   "id": "respawn_275",
+   "node": 275,
    "kind": "gate"
   },
   {
    "id": "respawn_281",
    "node": 281,
+   "kind": "cutline_mouth"
+  },
+  {
+   "id": "respawn_284",
+   "node": 284,
    "kind": "interval"
   },
   {
-   "id": "respawn_288",
-   "node": 288,
-   "kind": "gate"
+   "id": "respawn_292",
+   "node": 292,
+   "kind": "cutline_mid"
   },
   {
-   "id": "respawn_297",
-   "node": 297,
+   "id": "respawn_293",
+   "node": 293,
    "kind": "interval"
   },
   {
-   "id": "respawn_304",
-   "node": 304,
-   "kind": "gate"
-  },
-  {
-   "id": "respawn_313",
-   "node": 313,
+   "id": "respawn_302",
+   "node": 302,
    "kind": "interval"
   },
   {
-   "id": "respawn_320",
-   "node": 320,
+   "id": "respawn_308",
+   "node": 308,
    "kind": "gate"
+  },
+  {
+   "id": "respawn_317",
+   "node": 317,
+   "kind": "interval"
   },
   {
    "id": "respawn_328",
    "node": 328,
-   "kind": "interval"
+   "kind": "gate"
   },
   {
-   "id": "respawn_335",
-   "node": 335,
-   "kind": "gate"
+   "id": "respawn_336",
+   "node": 336,
+   "kind": "interval"
   },
   {
    "id": "respawn_343",
    "node": 343,
-   "kind": "interval"
-  },
-  {
-   "id": "respawn_350",
-   "node": 350,
    "kind": "gate"
   },
   {
-   "id": "respawn_359",
-   "node": 359,
+   "id": "respawn_351",
+   "node": 351,
    "kind": "interval"
   },
   {
-   "id": "respawn_365",
-   "node": 365,
+   "id": "respawn_358",
+   "node": 358,
+   "kind": "gate"
+  },
+  {
+   "id": "respawn_367",
+   "node": 367,
+   "kind": "interval"
+  },
+  {
+   "id": "respawn_373",
+   "node": 373,
    "kind": "gate"
   }
  ],
@@ -3980,7 +4171,7 @@
    "name": "DRIFTWALL RING",
    "nodes": [
     255,
-    320
+    328
    ],
    "idea": "Big fast sweepers along the high painted driftwall"
   },
@@ -3988,8 +4179,8 @@
    "id": "finale",
    "name": "RIOT FINALE",
    "nodes": [
-    321,
-    366
+    329,
+    374
    ],
    "idea": "A flick, a knife chicane and the last corner back into the arena"
   },
@@ -3997,15 +4188,15 @@
    "id": "pit",
    "name": "START GRID",
    "nodes": [
-    367,
-    372
+    375,
+    380
    ],
    "idea": "Grid below the RIFF RACERS gantry"
   }
  ],
  "pitlane": {
   "id": "riot_pit",
-  "entry_node": 333,
+  "entry_node": 341,
   "exit_node": 22,
   "width": 8.0,
   "wall": 0.9,
@@ -5325,8 +5516,8 @@
    },
    {
     "side": -1,
-    "from": 336,
-    "to": 339
+    "from": 344,
+    "to": 347
    }
   ],
   "bays": [
@@ -9222,6 +9413,66 @@
    ]
   },
   {
+   "id": "cutline_board_1",
+   "asset": "assets/processed/metal/riot-shortcut-board.glb",
+   "position": {
+    "x": 384.232,
+    "y": 0.0,
+    "z": 4.436
+   },
+   "yaw": -0.5006
+  },
+  {
+   "id": "cutline_board_2",
+   "asset": "assets/processed/metal/riot-shortcut-board.glb",
+   "position": {
+    "x": 401.808,
+    "y": 0.0,
+    "z": 16.626
+   },
+   "yaw": -0.6737
+  },
+  {
+   "id": "cutline_stack_1",
+   "asset": "assets/processed/metal/riot-container-stack.glb",
+   "position": {
+    "x": 325.976,
+    "y": 0.0,
+    "z": -0.707
+   },
+   "yaw": -3.7079
+  },
+  {
+   "id": "cutline_stack_2",
+   "asset": "assets/processed/metal/riot-container-stack.glb",
+   "position": {
+    "x": 326.508,
+    "y": 0.0,
+    "z": -24.676
+   },
+   "yaw": -0.8895
+  },
+  {
+   "id": "cutline_stack_3",
+   "asset": "assets/processed/metal/riot-container-stack.glb",
+   "position": {
+    "x": 316.157,
+    "y": 0.0,
+    "z": -10.939
+   },
+   "yaw": -4.0311
+  },
+  {
+   "id": "cutline_stack_4",
+   "asset": "assets/processed/metal/riot-container-stack.glb",
+   "position": {
+    "x": 305.274,
+    "y": 0.0,
+    "z": -19.76
+   },
+   "yaw": -3.6113
+  },
+  {
    "id": "detour_chevron_1",
    "asset": "assets/processed/metal/riot-chevron-post-l.glb",
    "position": {
@@ -9405,54 +9656,44 @@
    "id": "ring_wall_7",
    "asset": "assets/processed/metal/riot-driftwall-r.glb",
    "position": {
-    "x": 350.714,
+    "x": 347.298,
     "y": 0.0,
-    "z": 19.49
+    "z": 16.733
    },
-   "yaw": -3.5375
+   "yaw": -3.8647
   },
   {
    "id": "ring_wall_8",
-   "asset": "assets/processed/metal/riot-driftwall-r.glb",
+   "asset": "assets/processed/metal/riot-driftwall-l.glb",
    "position": {
-    "x": 332.247,
+    "x": 367.507,
     "y": 0.0,
-    "z": 10.704
+    "z": -26.766
    },
-   "yaw": -3.6624
+   "yaw": -1.5372
   },
   {
    "id": "ring_wall_9",
-   "asset": "assets/processed/metal/riot-driftwall-r.glb",
+   "asset": "assets/processed/metal/riot-driftwall-l.glb",
    "position": {
-    "x": 315.02,
+    "x": 355.544,
     "y": 0.0,
-    "z": -0.314
+    "z": -54.125
    },
-   "yaw": -3.7874
+   "yaw": -0.6458
   },
   {
    "id": "ring_wall_10",
-   "asset": "assets/processed/metal/riot-driftwall-r.glb",
+   "asset": "assets/processed/metal/riot-driftwall-l.glb",
    "position": {
-    "x": 299.299,
+    "x": 326.743,
     "y": 0.0,
-    "z": -13.393
+    "z": -62.008
    },
-   "yaw": -3.9123
+   "yaw": 0.2457
   },
   {
    "id": "ring_wall_11",
-   "asset": "assets/processed/metal/riot-driftwall-r.glb",
-   "position": {
-    "x": 285.331,
-    "y": 0.0,
-    "z": -28.329
-   },
-   "yaw": -4.0372
-  },
-  {
-   "id": "ring_wall_12",
    "asset": "assets/processed/metal/riot-driftwall-l.glb",
    "position": {
     "x": 294.53,
@@ -9462,7 +9703,7 @@
    "yaw": -0.8195
   },
   {
-   "id": "ring_wall_13",
+   "id": "ring_wall_12",
    "asset": "assets/processed/metal/riot-driftwall-l.glb",
    "position": {
     "x": 278.642,
@@ -9472,7 +9713,7 @@
    "yaw": -0.6228
   },
   {
-   "id": "ring_wall_14",
+   "id": "ring_wall_13",
    "asset": "assets/processed/metal/riot-driftwall-l.glb",
    "position": {
     "x": 260.21,
@@ -9482,7 +9723,7 @@
    "yaw": -0.426
   },
   {
-   "id": "ring_wall_15",
+   "id": "ring_wall_14",
    "asset": "assets/processed/metal/riot-driftwall-l.glb",
    "position": {
     "x": 239.944,
@@ -9492,7 +9733,7 @@
    "yaw": -0.2293
   },
   {
-   "id": "ring_wall_16",
+   "id": "ring_wall_15",
    "asset": "assets/processed/metal/riot-driftwall-l.glb",
    "position": {
     "x": 218.626,
@@ -9543,7 +9784,27 @@
   },
   {
    "id": "ring_stand_5",
-   "asset": "assets/processed/metal/riot-stand-f-b.glb",
+   "asset": "assets/processed/metal/riot-stand-e-d.glb",
+   "position": {
+    "x": 335.887,
+    "y": 0.0,
+    "z": 15.141
+   },
+   "yaw": -4.114
+  },
+  {
+   "id": "ring_stand_6",
+   "asset": "assets/processed/metal/riot-stand-e-d.glb",
+   "position": {
+    "x": 278.247,
+    "y": 0.0,
+    "z": -26.868
+   },
+   "yaw": -3.9594
+  },
+  {
+   "id": "ring_stand_7",
+   "asset": "assets/processed/metal/riot-stand-f-d.glb",
    "position": {
     "x": 266.982,
     "y": 0.0,
@@ -9552,8 +9813,8 @@
    "yaw": -3.9119
   },
   {
-   "id": "ring_stand_6",
-   "asset": "assets/processed/metal/riot-stand-e-d.glb",
+   "id": "ring_stand_8",
+   "asset": "assets/processed/metal/riot-stand-e-c.glb",
    "position": {
     "x": 255.471,
     "y": 0.0,
@@ -9562,8 +9823,8 @@
    "yaw": -3.7152
   },
   {
-   "id": "ring_stand_7",
-   "asset": "assets/processed/metal/riot-stand-f-d.glb",
+   "id": "ring_stand_9",
+   "asset": "assets/processed/metal/riot-stand-f-c.glb",
    "position": {
     "x": 242.682,
     "y": 0.0,
@@ -9572,8 +9833,8 @@
    "yaw": -3.5184
   },
   {
-   "id": "ring_stand_8",
-   "asset": "assets/processed/metal/riot-stand-e-c.glb",
+   "id": "ring_stand_10",
+   "asset": "assets/processed/metal/riot-stand-e-b.glb",
    "position": {
     "x": 228.484,
     "y": 0.0,
@@ -9582,34 +9843,14 @@
    "yaw": -3.3217
   },
   {
-   "id": "ring_stand_9",
-   "asset": "assets/processed/metal/riot-stand-f-c.glb",
+   "id": "ring_stand_11",
+   "asset": "assets/processed/metal/riot-stand-f-b.glb",
    "position": {
     "x": 213.799,
     "y": 0.0,
     "z": -63.48
    },
    "yaw": -3.1249
-  },
-  {
-   "id": "ring_stand_10",
-   "asset": "assets/processed/metal/riot-stand-e-b.glb",
-   "position": {
-    "x": 196.723,
-    "y": 0.0,
-    "z": -61.826
-   },
-   "yaw": -3.002
-  },
-  {
-   "id": "ring_stand_11",
-   "asset": "assets/processed/metal/riot-stand-f-b.glb",
-   "position": {
-    "x": 174.108,
-    "y": 0.0,
-    "z": -59.012
-   },
-   "yaw": -3.034
   },
   {
    "id": "ring_pylon_1",
@@ -9645,11 +9886,11 @@
    "id": "ring_pylon_3",
    "asset": "assets/processed/metal/riot-flame-pylon.glb",
    "position": {
-    "x": 373.918,
+    "x": 367.301,
     "y": 0.0,
-    "z": 31.84
+    "z": -5.009
    },
-   "yaw": -3.6854,
+   "yaw": -0.4737,
    "scale": [
     1.15,
     1.15,
@@ -9660,11 +9901,11 @@
    "id": "ring_pylon_4",
    "asset": "assets/processed/metal/riot-flame-pylon.glb",
    "position": {
-    "x": 365.798,
+    "x": 338.953,
     "y": 0.0,
-    "z": -5.678
+    "z": -27.115
    },
-   "yaw": -0.3647,
+   "yaw": -4.456,
    "scale": [
     1.15,
     1.15,
@@ -9675,11 +9916,11 @@
    "id": "ring_pylon_5",
    "asset": "assets/processed/metal/riot-flame-pylon.glb",
    "position": {
-    "x": 346.628,
+    "x": 336.294,
     "y": 0.0,
-    "z": -14.363
+    "z": -33.007
    },
-   "yaw": -0.5208,
+   "yaw": -3.3416,
    "scale": [
     1.15,
     1.15,
@@ -9690,11 +9931,11 @@
    "id": "ring_pylon_6",
    "asset": "assets/processed/metal/riot-flame-pylon.glb",
    "position": {
-    "x": 329.043,
+    "x": 308.4,
     "y": 0.0,
-    "z": -25.924
+    "z": -54.192
    },
-   "yaw": -0.677,
+   "yaw": 0.6782,
    "scale": [
     1.15,
     1.15,
@@ -9705,11 +9946,11 @@
    "id": "ring_pylon_7",
    "asset": "assets/processed/metal/riot-flame-pylon.glb",
    "position": {
-    "x": 313.47,
+    "x": 305.325,
     "y": 0.0,
-    "z": -40.079
+    "z": -51.407
    },
-   "yaw": -0.8332,
+   "yaw": -0.5685,
    "scale": [
     1.15,
     1.15,
@@ -9720,11 +9961,11 @@
    "id": "ring_pylon_8",
    "asset": "assets/processed/metal/riot-flame-pylon.glb",
    "position": {
-    "x": 275.966,
+    "x": 255.232,
     "y": 0.0,
-    "z": -38.356
+    "z": -56.752
    },
-   "yaw": -4.0103,
+   "yaw": -3.666,
    "scale": [
     1.15,
     1.15,
@@ -9735,26 +9976,11 @@
    "id": "ring_pylon_9",
    "asset": "assets/processed/metal/riot-flame-pylon.glb",
    "position": {
-    "x": 261.785,
+    "x": 237.196,
     "y": 0.0,
-    "z": -52.242
+    "z": -65.037
    },
-   "yaw": -3.7644,
-   "scale": [
-    1.15,
-    1.15,
-    1.15
-   ]
-  },
-  {
-   "id": "ring_pylon_10",
-   "asset": "assets/processed/metal/riot-flame-pylon.glb",
-   "position": {
-    "x": 225.593,
-    "y": 0.0,
-    "z": -67.801
-   },
-   "yaw": -3.2725,
+   "yaw": -3.4201,
    "scale": [
     1.15,
     1.15,
@@ -12623,6 +12849,96 @@
    ]
   },
   {
+   "id": "mouth_wall_7",
+   "asset": "assets/processed/metal/iron-barrier-a.glb",
+   "position": {
+    "x": 340.144,
+    "y": 0.0,
+    "z": 1.832
+   },
+   "yaw": -2.7925,
+   "scale": [
+    1.0,
+    1.0,
+    0.769
+   ],
+   "collision_boxes": [
+    {
+     "id": "body",
+     "position": {
+      "x": 0.0,
+      "y": 0.65,
+      "z": 0.0
+     },
+     "size": [
+      0.5,
+      1.5,
+      3.76
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mouth_wall_8",
+   "asset": "assets/processed/metal/iron-barrier-a.glb",
+   "position": {
+    "x": 316.718,
+    "y": 0.0,
+    "z": -29.146
+   },
+   "yaw": -1.1419,
+   "scale": [
+    1.0,
+    1.0,
+    1.061
+   ],
+   "collision_boxes": [
+    {
+     "id": "body",
+     "position": {
+      "x": 0.0,
+      "y": 0.65,
+      "z": 0.0
+     },
+     "size": [
+      0.5,
+      1.5,
+      5.076
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mouth_wall_9",
+   "asset": "assets/processed/metal/iron-barrier-a.glb",
+   "position": {
+    "x": 302.421,
+    "y": 0.0,
+    "z": -26.683
+   },
+   "yaw": -1.6406,
+   "scale": [
+    1.0,
+    1.0,
+    0.827
+   ],
+   "collision_boxes": [
+    {
+     "id": "body",
+     "position": {
+      "x": 0.0,
+      "y": 0.65,
+      "z": 0.0
+     },
+     "size": [
+      0.5,
+      1.5,
+      4.023
+     ]
+    }
+   ]
+  },
+  {
    "id": "mouth_link_1",
    "asset": "assets/processed/metal/iron-barrier-a.glb",
    "position": {
@@ -12738,6 +13054,96 @@
       0.5,
       1.5,
       2.918
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mouth_link_5",
+   "asset": "assets/processed/metal/iron-barrier-a.glb",
+   "position": {
+    "x": 341.235,
+    "y": 0.0,
+    "z": 4.446
+   },
+   "yaw": 0.4681,
+   "scale": [
+    1.0,
+    1.0,
+    0.559
+   ],
+   "collision_boxes": [
+    {
+     "id": "body",
+     "position": {
+      "x": 0.0,
+      "y": 0.65,
+      "z": 0.0
+     },
+     "size": [
+      0.5,
+      1.5,
+      2.815
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mouth_link_6",
+   "asset": "assets/processed/metal/iron-barrier-a.glb",
+   "position": {
+    "x": 319.835,
+    "y": 0.0,
+    "z": -30.715
+   },
+   "yaw": 2.1187,
+   "scale": [
+    1.0,
+    1.0,
+    0.559
+   ],
+   "collision_boxes": [
+    {
+     "id": "body",
+     "position": {
+      "x": 0.0,
+      "y": 0.65,
+      "z": 0.0
+     },
+     "size": [
+      0.5,
+      1.5,
+      2.814
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mouth_link_7",
+   "asset": "assets/processed/metal/iron-barrier-a.glb",
+   "position": {
+    "x": 299.477,
+    "y": 0.0,
+    "z": -27.021
+   },
+   "yaw": -1.7597,
+   "scale": [
+    1.0,
+    1.0,
+    0.559
+   ],
+   "collision_boxes": [
+    {
+     "id": "body",
+     "position": {
+      "x": 0.0,
+      "y": 0.65,
+      "z": 0.0
+     },
+     "size": [
+      0.5,
+      1.5,
+      2.815
      ]
     }
    ]
@@ -13551,26 +13957,11 @@
    "id": "mid_hall-a_7",
    "asset": "assets/processed/metal/riot-hall-a.glb",
    "position": {
-    "x": 341.754,
+    "x": 369.55,
     "y": 0.0,
-    "z": 40.925
+    "z": -72.712
    },
-   "yaw": -3.5554,
-   "scale": [
-    1.028,
-    1.028,
-    1.028
-   ]
-  },
-  {
-   "id": "mid_hall-a_8",
-   "asset": "assets/processed/metal/riot-hall-a.glb",
-   "position": {
-    "x": 283.087,
-    "y": 0.0,
-    "z": 3.303
-   },
-   "yaw": -4.0134,
+   "yaw": -0.7469,
    "scale": [
     1.033,
     1.033,
@@ -13578,29 +13969,14 @@
    ]
   },
   {
-   "id": "mid_hall-a_9",
+   "id": "mid_hall-a_8",
    "asset": "assets/processed/metal/riot-hall-a.glb",
    "position": {
-    "x": 292.111,
+    "x": 269.723,
     "y": 0.0,
-    "z": -94.473
+    "z": -107.879
    },
-   "yaw": -0.6602,
-   "scale": [
-    1.011,
-    1.011,
-    1.011
-   ]
-  },
-  {
-   "id": "mid_hall-a_10",
-   "asset": "assets/processed/metal/riot-hall-a.glb",
-   "position": {
-    "x": 219.375,
-    "y": 0.0,
-    "z": -120.576
-   },
-   "yaw": -0.0331,
+   "yaw": -0.4266,
    "scale": [
     1.003,
     1.003,
@@ -13623,29 +13999,14 @@
    ]
   },
   {
-   "id": "mid_scaffold-tower_15",
-   "asset": "assets/processed/metal/riot-scaffold-tower.glb",
+   "id": "mid_silos_5",
+   "asset": "assets/processed/metal/riot-silos.glb",
    "position": {
-    "x": 385.993,
+    "x": 287.743,
     "y": 0.0,
-    "z": -11.258
+    "z": 4.192
    },
-   "yaw": -0.3738,
-   "scale": [
-    1.113,
-    1.113,
-    1.113
-   ]
-  },
-  {
-   "id": "mid_scaffold-tower_16",
-   "asset": "assets/processed/metal/riot-scaffold-tower.glb",
-   "position": {
-    "x": 325.213,
-    "y": 0.0,
-    "z": 22.967
-   },
-   "yaw": -3.5536,
+   "yaw": -3.5519,
    "scale": [
     0.996,
     0.996,
@@ -13653,104 +14014,74 @@
    ]
   },
   {
-   "id": "mid_scaffold-tower_17",
-   "asset": "assets/processed/metal/riot-scaffold-tower.glb",
+   "id": "mid_silos_6",
+   "asset": "assets/processed/metal/riot-silos.glb",
    "position": {
-    "x": 304.951,
+    "x": 226.485,
     "y": 0.0,
-    "z": -70.865
+    "z": -127.368
    },
-   "yaw": -0.7515,
+   "yaw": -0.0105,
    "scale": [
-    1.032,
-    1.032,
-    1.032
+    1.059,
+    1.059,
+    1.059
    ]
   },
   {
-   "id": "mid_scaffold-tower_18",
+   "id": "mid_scaffold-tower_15",
    "asset": "assets/processed/metal/riot-scaffold-tower.glb",
    "position": {
-    "x": 266.228,
+    "x": 385.815,
     "y": 0.0,
-    "z": -100.176
+    "z": -10.896
    },
-   "yaw": -0.3851,
+   "yaw": -0.3484,
    "scale": [
-    1.12,
-    1.12,
-    1.12
+    0.996,
+    0.996,
+    0.996
+   ]
+  },
+  {
+   "id": "mid_scaffold-tower_16",
+   "asset": "assets/processed/metal/riot-scaffold-tower.glb",
+   "position": {
+    "x": 305.23,
+    "y": 0.0,
+    "z": -71.126
+   },
+   "yaw": -0.855,
+   "scale": [
+    1.142,
+    1.142,
+    1.142
    ]
   },
   {
    "id": "mid_container-stack_17",
    "asset": "assets/processed/metal/riot-container-stack.glb",
    "position": {
-    "x": 360.058,
+    "x": 377.316,
     "y": 0.0,
-    "z": -22.541
+    "z": -10.016
    },
-   "yaw": -0.4492,
+   "yaw": -1.2054,
    "scale": [
-    1.014,
-    1.014,
-    1.014
+    1.011,
+    1.011,
+    1.011
    ]
   },
   {
-   "id": "mid_container-stack_18",
-   "asset": "assets/processed/metal/riot-container-stack.glb",
-   "position": {
-    "x": 331.391,
-    "y": 0.0,
-    "z": -40.986
-   },
-   "yaw": -0.6876,
-   "scale": [
-    0.922,
-    0.922,
-    0.922
-   ]
-  },
-  {
-   "id": "mid_hall-a_11",
+   "id": "mid_hall-a_9",
    "asset": "assets/processed/metal/riot-hall-a.glb",
    "position": {
-    "x": 184.693,
+    "x": 184.794,
     "y": 0.0,
-    "z": -28.113
+    "z": -27.394
    },
-   "yaw": -3.0587,
-   "scale": [
-    0.965,
-    0.965,
-    0.965
-   ]
-  },
-  {
-   "id": "mid_hall-a_12",
-   "asset": "assets/processed/metal/riot-hall-a.glb",
-   "position": {
-    "x": 96.801,
-    "y": 0.0,
-    "z": -132.052
-   },
-   "yaw": 0.1305,
-   "scale": [
-    1.093,
-    1.093,
-    1.093
-   ]
-  },
-  {
-   "id": "mid_hall-a_13",
-   "asset": "assets/processed/metal/riot-hall-a.glb",
-   "position": {
-    "x": 47.927,
-    "y": 0.0,
-    "z": -30.356
-   },
-   "yaw": -2.87,
+   "yaw": -2.9398,
    "scale": [
     1.053,
     1.053,
@@ -13758,29 +14089,44 @@
    ]
   },
   {
-   "id": "mid_container-stack_19",
+   "id": "mid_hall-a_10",
+   "asset": "assets/processed/metal/riot-hall-a.glb",
+   "position": {
+    "x": 96.862,
+    "y": 0.0,
+    "z": -131.769
+   },
+   "yaw": 0.134,
+   "scale": [
+    1.058,
+    1.058,
+    1.058
+   ]
+  },
+  {
+   "id": "mid_hall-a_11",
+   "asset": "assets/processed/metal/riot-hall-a.glb",
+   "position": {
+    "x": 47.913,
+    "y": 0.0,
+    "z": -30.423
+   },
+   "yaw": -2.9306,
+   "scale": [
+    1.045,
+    1.045,
+    1.045
+   ]
+  },
+  {
+   "id": "mid_container-stack_18",
    "asset": "assets/processed/metal/riot-container-stack.glb",
    "position": {
     "x": 131.058,
     "y": 0.0,
-    "z": -39.423
+    "z": -39.433
    },
-   "yaw": -3.0781,
-   "scale": [
-    0.955,
-    0.955,
-    0.955
-   ]
-  },
-  {
-   "id": "mid_hall-a_14",
-   "asset": "assets/processed/metal/riot-hall-a.glb",
-   "position": {
-    "x": -53.584,
-    "y": 0.0,
-    "z": 89.364
-   },
-   "yaw": 1.4739,
+   "yaw": -3.264,
    "scale": [
     0.952,
     0.952,
@@ -13788,12 +14134,12 @@
    ]
   },
   {
-   "id": "mid_hall-a_15",
+   "id": "mid_hall-a_12",
    "asset": "assets/processed/metal/riot-hall-a.glb",
    "position": {
-    "x": 53.049,
+    "x": 53.914,
     "y": 0.0,
-    "z": 160.273
+    "z": 18.0
    },
    "yaw": -1.6613,
    "scale": [
@@ -13803,18 +14149,48 @@
    ]
   },
   {
-   "id": "mid_container-stack_20",
+   "id": "mid_hall-a_13",
+   "asset": "assets/processed/metal/riot-hall-a.glb",
+   "position": {
+    "x": -54.419,
+    "y": 0.0,
+    "z": 89.364
+   },
+   "yaw": 1.5892,
+   "scale": [
+    1.053,
+    1.053,
+    1.053
+   ]
+  },
+  {
+   "id": "mid_hall-a_14",
+   "asset": "assets/processed/metal/riot-hall-a.glb",
+   "position": {
+    "x": 54.185,
+    "y": 0.0,
+    "z": 160.273
+   },
+   "yaw": -1.6067,
+   "scale": [
+    1.09,
+    1.09,
+    1.09
+   ]
+  },
+  {
+   "id": "mid_container-stack_19",
    "asset": "assets/processed/metal/riot-container-stack.glb",
    "position": {
-    "x": -46.39,
+    "x": -46.476,
     "y": 0.0,
     "z": 142.545
    },
-   "yaw": 1.5965,
+   "yaw": 1.5267,
    "scale": [
-    1.056,
-    1.056,
-    1.056
+    1.085,
+    1.085,
+    1.085
    ]
   },
   {
@@ -13965,7 +14341,7 @@
     "y": 0.0,
     "z": 300.835
    },
-   "yaw": 2.0624
+   "yaw": 2.0896
   },
   {
    "id": "adboard_6",
@@ -14045,7 +14421,7 @@
     "y": 0.0,
     "z": 163.166
    },
-   "yaw": 1.4369
+   "yaw": 1.7181
   },
   {
    "id": "trackside_gear_3",
@@ -14055,7 +14431,7 @@
     "y": 0.0,
     "z": 113.713
    },
-   "yaw": -0.9381
+   "yaw": -0.7026
   },
   {
    "id": "adboard_10",
@@ -14101,81 +14477,91 @@
    "id": "adboard_14",
    "asset": "assets/processed/metal/riot-adboards.glb",
    "position": {
-    "x": 356.061,
+    "x": 354.846,
     "y": 0.0,
-    "z": 19.826
+    "z": 19.285
    },
-   "yaw": -3.5063
+   "yaw": -3.6153
   },
   {
    "id": "adboard_15",
    "asset": "assets/processed/metal/riot-adboards.glb",
    "position": {
-    "x": 333.044,
+    "x": 365.36,
     "y": 0.0,
-    "z": 9.317
+    "z": -34.039
    },
-   "yaw": -3.6624
+   "yaw": -1.3144
   },
   {
    "id": "adboard_16",
    "asset": "assets/processed/metal/riot-adboards.glb",
    "position": {
-    "x": 311.941,
+    "x": 341.719,
     "y": 0.0,
-    "z": -4.645
+    "z": -59.762
    },
-   "yaw": -3.8186
+   "yaw": -0.2
   },
   {
    "id": "adboard_17",
    "asset": "assets/processed/metal/riot-adboards.glb",
    "position": {
-    "x": 293.266,
+    "x": 325.527,
     "y": 0.0,
-    "z": -21.719
+    "z": -32.934
    },
-   "yaw": -3.9748
+   "yaw": -2.4634
   },
   {
    "id": "adboard_18",
    "asset": "assets/processed/metal/riot-adboards.glb",
    "position": {
-    "x": 296.809,
+    "x": 290.628,
     "y": 0.0,
-    "z": -55.987
+    "z": -28.4
    },
-   "yaw": -0.8687
+   "yaw": -3.7101
   },
   {
    "id": "adboard_19",
    "asset": "assets/processed/metal/riot-adboards.glb",
    "position": {
-    "x": 277.709,
+    "x": 289.718,
     "y": 0.0,
-    "z": -74.417
+    "z": -63.919
    },
-   "yaw": -0.6228
+   "yaw": -0.7703
   },
   {
    "id": "adboard_20",
    "asset": "assets/processed/metal/riot-adboards.glb",
    "position": {
-    "x": 254.697,
+    "x": 268.9,
     "y": 0.0,
-    "z": -87.643
+    "z": -80.384
    },
-   "yaw": -0.3768
+   "yaw": -0.5244
   },
   {
    "id": "adboard_21",
    "asset": "assets/processed/metal/riot-adboards.glb",
    "position": {
-    "x": 229.157,
+    "x": 244.7,
     "y": 0.0,
-    "z": -94.868
+    "z": -91.286
    },
-   "yaw": -0.1309
+   "yaw": -0.2785
+  },
+  {
+   "id": "adboard_22",
+   "asset": "assets/processed/metal/riot-adboards.glb",
+   "position": {
+    "x": 218.574,
+    "y": 0.0,
+    "z": -95.967
+   },
+   "yaw": -0.0325
   },
   {
    "id": "barrier_lamp_9",
@@ -14211,21 +14597,21 @@
    "id": "barrier_lamp_12",
    "asset": "assets/processed/metal/riot-barrier-lamp.glb",
    "position": {
-    "x": 329.072,
+    "x": 338.737,
     "y": 0.0,
-    "z": 6.11
+    "z": -17.789
    },
-   "yaw": -3.6937
+   "yaw": 1.1719
   },
   {
    "id": "barrier_lamp_13",
    "asset": "assets/processed/metal/riot-barrier-lamp.glb",
    "position": {
-    "x": 297.359,
+    "x": 348.209,
     "y": 0.0,
-    "z": -18.63
+    "z": -56.295
    },
-   "yaw": -3.9435
+   "yaw": -0.4229
   },
   {
    "id": "barrier_lamp_14",
@@ -14291,114 +14677,54 @@
    "id": "crowd_fence_5",
    "asset": "assets/processed/metal/riot-fence-run.glb",
    "position": {
-    "x": 341.83,
+    "x": 325.841,
     "y": 0.0,
-    "z": 14.399
+    "z": -32.544
    },
-   "yaw": -3.6
+   "yaw": -2.4634
   },
   {
    "id": "crowd_fence_6",
    "asset": "assets/processed/metal/riot-fence-run.glb",
    "position": {
-    "x": 338.057,
+    "x": 275.164,
     "y": 0.0,
-    "z": -16.654
+    "z": -43.044
    },
-   "yaw": -0.5833
+   "yaw": -3.9611
   },
   {
    "id": "crowd_fence_7",
    "asset": "assets/processed/metal/riot-fence-run.glb",
    "position": {
-    "x": 307.671,
+    "x": 278.001,
     "y": 0.0,
-    "z": -7.443
+    "z": -74.823
    },
-   "yaw": -3.8498
+   "yaw": -0.6228
   },
   {
    "id": "crowd_fence_8",
    "asset": "assets/processed/metal/riot-fence-run.glb",
    "position": {
-    "x": 311.693,
+    "x": 249.258,
     "y": 0.0,
-    "z": -38.465
+    "z": -62.783
    },
-   "yaw": -0.8332
+   "yaw": -3.5676
   },
   {
    "id": "crowd_fence_9",
    "asset": "assets/processed/metal/riot-fence-run.glb",
    "position": {
-    "x": 280.275,
+    "x": 239.694,
     "y": 0.0,
-    "z": -36.642
+    "z": -93.221
    },
-   "yaw": -4.0595
+   "yaw": -0.2293
   },
   {
-   "id": "crowd_fence_10",
-   "asset": "assets/processed/metal/riot-fence-run.glb",
-   "position": {
-    "x": 286.219,
-    "y": 0.0,
-    "z": -67.989
-   },
-   "yaw": -0.7211
-  },
-  {
-   "id": "crowd_fence_11",
-   "asset": "assets/processed/metal/riot-fence-run.glb",
-   "position": {
-    "x": 256.433,
-    "y": 0.0,
-    "z": -58.83
-   },
-   "yaw": -3.666
-  },
-  {
-   "id": "crowd_fence_12",
-   "asset": "assets/processed/metal/riot-fence-run.glb",
-   "position": {
-    "x": 249.904,
-    "y": 0.0,
-    "z": -90.06
-   },
-   "yaw": -0.3276
-  },
-  {
-   "id": "crowd_fence_13",
-   "asset": "assets/processed/metal/riot-fence-run.glb",
-   "position": {
-    "x": 225.907,
-    "y": 0.0,
-    "z": -70.181
-   },
-   "yaw": -3.2725
-  },
-  {
-   "id": "trackside_gear_4",
-   "asset": "assets/processed/metal/riot-props-a.glb",
-   "position": {
-    "x": 321.974,
-    "y": 0.0,
-    "z": 7.718
-   },
-   "yaw": -3.5357
-  },
-  {
-   "id": "trackside_gear_5",
-   "asset": "assets/processed/metal/riot-props-b.glb",
-   "position": {
-    "x": 311.696,
-    "y": 0.0,
-    "z": -44.101
-   },
-   "yaw": -0.7712
-  },
-  {
-   "id": "adboard_22",
+   "id": "adboard_23",
    "asset": "assets/processed/metal/riot-adboards.glb",
    "position": {
     "x": 147.105,
@@ -14408,7 +14734,7 @@
    "yaw": -3.3539
   },
   {
-   "id": "adboard_23",
+   "id": "adboard_24",
    "asset": "assets/processed/metal/riot-adboards.glb",
    "position": {
     "x": 126.706,
@@ -14418,7 +14744,7 @@
    "yaw": 0.0474
   },
   {
-   "id": "adboard_24",
+   "id": "adboard_25",
    "asset": "assets/processed/metal/riot-adboards.glb",
    "position": {
     "x": 73.142,
@@ -14428,7 +14754,7 @@
    "yaw": -3.4941
   },
   {
-   "id": "adboard_25",
+   "id": "adboard_26",
    "asset": "assets/processed/metal/riot-adboards.glb",
    "position": {
     "x": 56.622,
@@ -14438,7 +14764,7 @@
    "yaw": -0.0314
   },
   {
-   "id": "adboard_26",
+   "id": "adboard_27",
    "asset": "assets/processed/metal/riot-adboards.glb",
    "position": {
     "x": 0.816,
@@ -14611,34 +14937,24 @@
    "id": "lamp_post_3",
    "asset": "assets/processed/metal/riot-lamp-post.glb",
    "position": {
-    "x": 291.897,
+    "x": 343.07,
     "y": 0.0,
-    "z": -13.346
+    "z": -66.427
    },
-   "yaw": -3.9435
+   "yaw": -0.2
   },
   {
    "id": "lamp_post_4",
    "asset": "assets/processed/metal/riot-lamp-post.glb",
    "position": {
-    "x": 286.116,
+    "x": 267.398,
     "y": 0.0,
-    "z": -76.438
+    "z": -89.082
    },
-   "yaw": -0.672
+   "yaw": -0.4752
   },
   {
    "id": "lamp_post_5",
-   "asset": "assets/processed/metal/riot-lamp-post.glb",
-   "position": {
-    "x": 235.613,
-    "y": 0.0,
-    "z": -100.619
-   },
-   "yaw": -0.1801
-  },
-  {
-   "id": "lamp_post_6",
    "asset": "assets/processed/metal/riot-lamp-post.glb",
    "position": {
     "x": 151.285,
@@ -14648,7 +14964,7 @@
    "yaw": -3.2899
   },
   {
-   "id": "lamp_post_7",
+   "id": "lamp_post_6",
    "asset": "assets/processed/metal/riot-lamp-post.glb",
    "position": {
     "x": 488.177,
@@ -14658,7 +14974,7 @@
    "yaw": 4.2167
   },
   {
-   "id": "lamp_post_8",
+   "id": "lamp_post_7",
    "asset": "assets/processed/metal/riot-lamp-post.glb",
    "position": {
     "x": 483.456,
@@ -14924,28 +15240,13 @@
   },
   {
    "id": "skyline_1",
-   "asset": "assets/processed/metal/riot-mast.glb",
-   "position": {
-    "x": -173.892,
-    "y": 0.0,
-    "z": 415.357
-   },
-   "yaw": 1.973,
-   "scale": [
-    1.208,
-    1.208,
-    1.208
-   ]
-  },
-  {
-   "id": "skyline_2",
    "asset": "assets/processed/metal/riot-hall-a.glb",
    "position": {
-    "x": 590.293,
+    "x": 490.922,
     "y": 0.0,
-    "z": 26.878
+    "z": -143.418
    },
-   "yaw": -0.9814,
+   "yaw": -1.0435,
    "scale": [
     1.271,
     1.271,
@@ -14953,14 +15254,14 @@
    ]
   },
   {
-   "id": "skyline_3",
+   "id": "skyline_2",
    "asset": "assets/processed/metal/riot-crane.glb",
    "position": {
     "x": 270.208,
     "y": 0.0,
     "z": 71.29
    },
-   "yaw": 2.2562,
+   "yaw": 1.9907,
    "scale": [
     1.199,
     1.199,
@@ -14968,7 +15269,7 @@
    ]
   },
   {
-   "id": "skyline_4",
+   "id": "skyline_3",
    "asset": "assets/processed/metal/riot-tower-c.glb",
    "position": {
     "x": -55.297,
@@ -14983,7 +15284,7 @@
    ]
   },
   {
-   "id": "skyline_5",
+   "id": "skyline_4",
    "asset": "assets/processed/metal/riot-crane.glb",
    "position": {
     "x": -86.917,
@@ -14998,7 +15299,7 @@
    ]
   },
   {
-   "id": "skyline_6",
+   "id": "skyline_5",
    "asset": "assets/processed/metal/riot-silos.glb",
    "position": {
     "x": -174.15,
@@ -15013,7 +15314,7 @@
    ]
   },
   {
-   "id": "skyline_7",
+   "id": "skyline_6",
    "asset": "assets/processed/metal/riot-tower-c.glb",
    "position": {
     "x": -117.547,
@@ -15028,7 +15329,7 @@
    ]
   },
   {
-   "id": "skyline_8",
+   "id": "skyline_7",
    "asset": "assets/processed/metal/riot-crane.glb",
    "position": {
     "x": 208.871,
@@ -15043,7 +15344,7 @@
    ]
   },
   {
-   "id": "skyline_9",
+   "id": "skyline_8",
    "asset": "assets/processed/metal/riot-stage-tower.glb",
    "position": {
     "x": 581.886,
@@ -15058,7 +15359,7 @@
    ]
   },
   {
-   "id": "skyline_10",
+   "id": "skyline_9",
    "asset": "assets/processed/metal/riot-mast.glb",
    "position": {
     "x": 574.158,
@@ -15073,7 +15374,7 @@
    ]
   },
   {
-   "id": "skyline_11",
+   "id": "skyline_10",
    "asset": "assets/processed/metal/riot-crane.glb",
    "position": {
     "x": 619.913,
@@ -15088,14 +15389,14 @@
    ]
   },
   {
-   "id": "skyline_12",
+   "id": "skyline_11",
    "asset": "assets/processed/metal/riot-stage-tower.glb",
    "position": {
     "x": 353.256,
     "y": 0.0,
     "z": -180.581
    },
-   "yaw": -0.5908,
+   "yaw": -0.1115,
    "scale": [
     0.98,
     0.98,
@@ -15103,14 +15404,14 @@
    ]
   },
   {
-   "id": "skyline_13",
+   "id": "skyline_12",
    "asset": "assets/processed/metal/riot-tower-c.glb",
    "position": {
     "x": 418.01,
     "y": 0.0,
     "z": -164.447
    },
-   "yaw": -0.8497,
+   "yaw": -0.5409,
    "scale": [
     1.282,
     1.282,
@@ -15118,7 +15419,7 @@
    ]
   },
   {
-   "id": "skyline_14",
+   "id": "skyline_13",
    "asset": "assets/processed/metal/riot-crane.glb",
    "position": {
     "x": -155.922,
@@ -15133,22 +15434,22 @@
    ]
   },
   {
-   "id": "skyline_15",
-   "asset": "assets/processed/metal/riot-tower-c.glb",
+   "id": "skyline_14",
+   "asset": "assets/processed/metal/riot-hall-a.glb",
    "position": {
-    "x": 357.479,
+    "x": 241.604,
     "y": 0.0,
-    "z": -108.576
+    "z": -179.285
    },
-   "yaw": -1.1069,
+   "yaw": -0.2443,
    "scale": [
-    1.23,
-    1.23,
-    1.23
+    1.078,
+    1.078,
+    1.078
    ]
   },
   {
-   "id": "skyline_16",
+   "id": "skyline_15",
    "asset": "assets/processed/metal/riot-stack.glb",
    "position": {
     "x": -158.539,
@@ -15163,7 +15464,7 @@
    ]
   },
   {
-   "id": "skyline_17",
+   "id": "skyline_16",
    "asset": "assets/processed/metal/riot-hall-a.glb",
    "position": {
     "x": 324.849,
@@ -15178,7 +15479,7 @@
    ]
   },
   {
-   "id": "skyline_18",
+   "id": "skyline_17",
    "asset": "assets/processed/metal/riot-crane.glb",
    "position": {
     "x": 470.907,
@@ -15193,7 +15494,7 @@
    ]
   },
   {
-   "id": "skyline_19",
+   "id": "skyline_18",
    "asset": "assets/processed/metal/riot-tower-a.glb",
    "position": {
     "x": 246.941,
@@ -15208,7 +15509,7 @@
    ]
   },
   {
-   "id": "skyline_20",
+   "id": "skyline_19",
    "asset": "assets/processed/metal/riot-mast.glb",
    "position": {
     "x": 261.622,
@@ -15223,7 +15524,7 @@
    ]
   },
   {
-   "id": "skyline_21",
+   "id": "skyline_20",
    "asset": "assets/processed/metal/riot-crane.glb",
    "position": {
     "x": 212.157,
@@ -15238,7 +15539,7 @@
    ]
   },
   {
-   "id": "skyline_22",
+   "id": "skyline_21",
    "asset": "assets/processed/metal/riot-tower-c.glb",
    "position": {
     "x": 307.174,
@@ -15253,14 +15554,14 @@
    ]
   },
   {
-   "id": "skyline_23",
+   "id": "skyline_22",
    "asset": "assets/processed/metal/riot-stack.glb",
    "position": {
     "x": 228.271,
     "y": 0.0,
     "z": 43.203
    },
-   "yaw": 2.5339,
+   "yaw": 2.6674,
    "scale": [
     0.966,
     0.966,
@@ -15268,7 +15569,7 @@
    ]
   },
   {
-   "id": "skyline_24",
+   "id": "skyline_23",
    "asset": "assets/processed/metal/riot-tower-c.glb",
    "position": {
     "x": -61.932,
@@ -15283,7 +15584,7 @@
    ]
   },
   {
-   "id": "skyline_25",
+   "id": "skyline_24",
    "asset": "assets/processed/metal/riot-silos.glb",
    "position": {
     "x": -93.222,
@@ -15298,7 +15599,7 @@
    ]
   },
   {
-   "id": "skyline_26",
+   "id": "skyline_25",
    "asset": "assets/processed/metal/riot-crane.glb",
    "position": {
     "x": 348.182,
@@ -15313,7 +15614,7 @@
    ]
   },
   {
-   "id": "skyline_27",
+   "id": "skyline_26",
    "asset": "assets/processed/metal/riot-tower-a.glb",
    "position": {
     "x": 596.317,
@@ -15328,7 +15629,7 @@
    ]
   },
   {
-   "id": "skyline_28",
+   "id": "skyline_27",
    "asset": "assets/processed/metal/riot-mast.glb",
    "position": {
     "x": 95.983,
@@ -15343,127 +15644,127 @@
    ]
   },
   {
-   "id": "skyline_29",
+   "id": "skyline_28",
    "asset": "assets/processed/metal/riot-stack.glb",
    "position": {
-    "x": 122.268,
+    "x": 612.68,
     "y": 0.0,
-    "z": 279.282
+    "z": 55.814
    },
-   "yaw": -1.677,
+   "yaw": -0.8987,
    "scale": [
-    0.903,
-    0.903,
-    0.903
+    1.054,
+    1.054,
+    1.054
+   ]
+  },
+  {
+   "id": "skyline_29",
+   "asset": "assets/processed/metal/riot-tower-c.glb",
+   "position": {
+    "x": 464.451,
+    "y": 0.0,
+    "z": 695.518
+   },
+   "yaw": -2.8441,
+   "scale": [
+    0.999,
+    0.999,
+    0.999
    ]
   },
   {
    "id": "skyline_30",
-   "asset": "assets/processed/metal/riot-mast.glb",
+   "asset": "assets/processed/metal/riot-stack.glb",
    "position": {
-    "x": -112.283,
+    "x": 202.806,
     "y": 0.0,
-    "z": 59.1
+    "z": 328.351
    },
-   "yaw": 1.8303,
+   "yaw": -0.2829,
    "scale": [
-    0.983,
-    0.983,
-    0.983
+    0.925,
+    0.925,
+    0.925
    ]
   },
   {
    "id": "skyline_31",
-   "asset": "assets/processed/metal/riot-hall-a.glb",
+   "asset": "assets/processed/metal/riot-crane.glb",
    "position": {
-    "x": -80.027,
+    "x": 163.042,
     "y": 0.0,
-    "z": -235.098
+    "z": 246.16
    },
-   "yaw": 0.2776,
+   "yaw": -1.4528,
    "scale": [
-    1.165,
-    1.165,
-    1.165
+    0.932,
+    0.932,
+    0.932
    ]
   },
   {
    "id": "skyline_32",
-   "asset": "assets/processed/metal/riot-stage-tower.glb",
+   "asset": "assets/processed/metal/riot-silos.glb",
    "position": {
-    "x": 613.953,
+    "x": 357.094,
     "y": 0.0,
-    "z": 196.395
+    "z": -132.77
    },
-   "yaw": -1.8683,
+   "yaw": -0.0211,
    "scale": [
-    0.995,
-    0.995,
-    0.995
+    1.076,
+    1.076,
+    1.076
    ]
   },
   {
    "id": "skyline_33",
-   "asset": "assets/processed/metal/riot-silos.glb",
+   "asset": "assets/processed/metal/riot-mast.glb",
    "position": {
-    "x": 217.551,
+    "x": 452.481,
     "y": 0.0,
-    "z": 94.406
+    "z": -68.895
    },
-   "yaw": 2.2378,
+   "yaw": -1.2409,
    "scale": [
-    1.082,
-    1.082,
-    1.082
+    1.193,
+    1.193,
+    1.193
    ]
   },
   {
    "id": "skyline_34",
-   "asset": "assets/processed/metal/riot-hall-a.glb",
+   "asset": "assets/processed/metal/riot-silos.glb",
    "position": {
-    "x": -7.187,
+    "x": 241.775,
     "y": 0.0,
-    "z": -209.856
+    "z": 256.372
    },
-   "yaw": 0.4742,
+   "yaw": -0.3519,
    "scale": [
-    1.218,
-    1.218,
-    1.218
+    1.256,
+    1.256,
+    1.256
    ]
   },
   {
    "id": "skyline_35",
-   "asset": "assets/processed/metal/riot-crane.glb",
+   "asset": "assets/processed/metal/riot-stage-tower.glb",
    "position": {
-    "x": 219.194,
+    "x": 640.479,
     "y": 0.0,
-    "z": -174.232
+    "z": 318.354
    },
-   "yaw": 0.2734,
+   "yaw": -1.3775,
    "scale": [
-    1.079,
-    1.079,
-    1.079
+    1.008,
+    1.008,
+    1.008
    ]
   },
   {
    "id": "skyline_36",
-   "asset": "assets/processed/metal/riot-mast.glb",
-   "position": {
-    "x": 545.445,
-    "y": 0.0,
-    "z": -92.676
-   },
-   "yaw": -0.5511,
-   "scale": [
-    1.284,
-    1.284,
-    1.284
-   ]
-  },
-  {
-   "id": "skyline_37",
    "asset": "assets/processed/metal/riot-stack.glb",
    "position": {
     "x": 345.911,
@@ -15478,7 +15779,7 @@
    ]
   },
   {
-   "id": "skyline_38",
+   "id": "skyline_37",
    "asset": "assets/processed/metal/riot-tower-c.glb",
    "position": {
     "x": 173.277,
@@ -15493,7 +15794,7 @@
    ]
   },
   {
-   "id": "skyline_39",
+   "id": "skyline_38",
    "asset": "assets/processed/metal/riot-silos.glb",
    "position": {
     "x": 37.685,
@@ -15508,7 +15809,7 @@
    ]
   },
   {
-   "id": "skyline_40",
+   "id": "skyline_39",
    "asset": "assets/processed/metal/riot-tower-a.glb",
    "position": {
     "x": 539.713,
@@ -15523,7 +15824,7 @@
    ]
   },
   {
-   "id": "skyline_41",
+   "id": "skyline_40",
    "asset": "assets/processed/metal/riot-tower-c.glb",
    "position": {
     "x": 278.047,
@@ -15538,14 +15839,14 @@
    ]
   },
   {
-   "id": "skyline_42",
+   "id": "skyline_41",
    "asset": "assets/processed/metal/riot-mast.glb",
    "position": {
     "x": 376.834,
     "y": 0.0,
     "z": -229.032
    },
-   "yaw": -0.3329,
+   "yaw": 0.0603,
    "scale": [
     0.972,
     0.972,
@@ -15553,7 +15854,7 @@
    ]
   },
   {
-   "id": "skyline_43",
+   "id": "skyline_42",
    "asset": "assets/processed/metal/riot-stack.glb",
    "position": {
     "x": 111.319,
@@ -15568,7 +15869,7 @@
    ]
   },
   {
-   "id": "skyline_44",
+   "id": "skyline_43",
    "asset": "assets/processed/metal/riot-hall-a.glb",
    "position": {
     "x": -115.369,
@@ -15583,7 +15884,7 @@
    ]
   },
   {
-   "id": "skyline_45",
+   "id": "skyline_44",
    "asset": "assets/processed/metal/riot-tower-c.glb",
    "position": {
     "x": 502.581,
@@ -15598,7 +15899,7 @@
    ]
   },
   {
-   "id": "skyline_46",
+   "id": "skyline_45",
    "asset": "assets/processed/metal/riot-stage-tower.glb",
    "position": {
     "x": 167.268,
@@ -15613,82 +15914,37 @@
    ]
   },
   {
-   "id": "skyline_47",
-   "asset": "assets/processed/metal/riot-tower-c.glb",
+   "id": "skyline_46",
+   "asset": "assets/processed/metal/riot-tower-a.glb",
    "position": {
-    "x": 617.76,
+    "x": 637.516,
     "y": 0.0,
-    "z": 328.865
+    "z": 369.418
    },
-   "yaw": -1.3063,
+   "yaw": -1.5578,
    "scale": [
-    0.995,
-    0.995,
-    0.995
+    0.986,
+    0.986,
+    0.986
+   ]
+  },
+  {
+   "id": "skyline_47",
+   "asset": "assets/processed/metal/riot-crane.glb",
+   "position": {
+    "x": -76.005,
+    "y": 0.0,
+    "z": 510.957
+   },
+   "yaw": 2.353,
+   "scale": [
+    1.008,
+    1.008,
+    1.008
    ]
   },
   {
    "id": "skyline_48",
-   "asset": "assets/processed/metal/riot-tower-a.glb",
-   "position": {
-    "x": 172.342,
-    "y": 0.0,
-    "z": 270.64
-   },
-   "yaw": -0.1583,
-   "scale": [
-    1.09,
-    1.09,
-    1.09
-   ]
-  },
-  {
-   "id": "skyline_49",
-   "asset": "assets/processed/metal/riot-stage-tower.glb",
-   "position": {
-    "x": 200.014,
-    "y": 0.0,
-    "z": 3.613
-   },
-   "yaw": -3.0127,
-   "scale": [
-    0.941,
-    0.941,
-    0.941
-   ]
-  },
-  {
-   "id": "skyline_50",
-   "asset": "assets/processed/metal/riot-crane.glb",
-   "position": {
-    "x": 327.068,
-    "y": 0.0,
-    "z": 315.631
-   },
-   "yaw": 1.6327,
-   "scale": [
-    0.976,
-    0.976,
-    0.976
-   ]
-  },
-  {
-   "id": "skyline_51",
-   "asset": "assets/processed/metal/riot-crane.glb",
-   "position": {
-    "x": 102.146,
-    "y": 0.0,
-    "z": 542.769
-   },
-   "yaw": 2.972,
-   "scale": [
-    1.144,
-    1.144,
-    1.144
-   ]
-  },
-  {
-   "id": "skyline_52",
    "asset": "assets/processed/metal/riot-tower-c.glb",
    "position": {
     "x": 60.019,
@@ -15703,14 +15959,14 @@
    ]
   },
   {
-   "id": "skyline_53",
+   "id": "skyline_49",
    "asset": "assets/processed/metal/riot-tower-a.glb",
    "position": {
     "x": 289.241,
     "y": 0.0,
     "z": 113.956
    },
-   "yaw": 2.8759,
+   "yaw": 2.7634,
    "scale": [
     1.188,
     1.188,
@@ -15718,7 +15974,7 @@
    ]
   },
   {
-   "id": "skyline_54",
+   "id": "skyline_50",
    "asset": "assets/processed/metal/riot-tower-c.glb",
    "position": {
     "x": 331.181,
@@ -15733,7 +15989,7 @@
    ]
   },
   {
-   "id": "skyline_55",
+   "id": "skyline_51",
    "asset": "assets/processed/metal/riot-crane.glb",
    "position": {
     "x": -104.094,
@@ -15748,7 +16004,7 @@
    ]
   },
   {
-   "id": "skyline_56",
+   "id": "skyline_52",
    "asset": "assets/processed/metal/riot-tower-c.glb",
    "position": {
     "x": 543.463,
@@ -15763,22 +16019,37 @@
    ]
   },
   {
-   "id": "skyline_57",
-   "asset": "assets/processed/metal/riot-stack.glb",
+   "id": "skyline_53",
+   "asset": "assets/processed/metal/riot-silos.glb",
    "position": {
-    "x": 219.4,
+    "x": 309.794,
     "y": 0.0,
-    "z": -246.756
+    "z": 313.206
    },
-   "yaw": -0.1056,
+   "yaw": 1.7207,
    "scale": [
-    0.91,
-    0.91,
-    0.91
+    1.15,
+    1.15,
+    1.15
    ]
   },
   {
-   "id": "skyline_58",
+   "id": "skyline_54",
+   "asset": "assets/processed/metal/riot-stack.glb",
+   "position": {
+    "x": 108.594,
+    "y": 0.0,
+    "z": 585.253
+   },
+   "yaw": 2.888,
+   "scale": [
+    0.937,
+    0.937,
+    0.937
+   ]
+  },
+  {
+   "id": "skyline_55",
    "asset": "assets/processed/metal/riot-tower-c.glb",
    "position": {
     "x": 149.233,
@@ -15793,7 +16064,7 @@
    ]
   },
   {
-   "id": "skyline_59",
+   "id": "skyline_56",
    "asset": "assets/processed/metal/riot-tower-a.glb",
    "position": {
     "x": 586.564,
@@ -15808,7 +16079,7 @@
    ]
   },
   {
-   "id": "skyline_60",
+   "id": "skyline_57",
    "asset": "assets/processed/metal/riot-tower-c.glb",
    "position": {
     "x": 576.187,
@@ -15820,6 +16091,51 @@
     1.297,
     1.297,
     1.297
+   ]
+  },
+  {
+   "id": "skyline_58",
+   "asset": "assets/processed/metal/riot-crane.glb",
+   "position": {
+    "x": 629.334,
+    "y": 0.0,
+    "z": 192.696
+   },
+   "yaw": -1.652,
+   "scale": [
+    0.91,
+    0.91,
+    0.91
+   ]
+  },
+  {
+   "id": "skyline_59",
+   "asset": "assets/processed/metal/riot-stack.glb",
+   "position": {
+    "x": 603.723,
+    "y": 0.0,
+    "z": 575.147
+   },
+   "yaw": -1.9426,
+   "scale": [
+    1.191,
+    1.191,
+    1.191
+   ]
+  },
+  {
+   "id": "skyline_60",
+   "asset": "assets/processed/metal/riot-tower-a.glb",
+   "position": {
+    "x": -153.891,
+    "y": 0.0,
+    "z": -173.869
+   },
+   "yaw": 0.7173,
+   "scale": [
+    0.961,
+    0.961,
+    0.961
    ]
   },
   {
@@ -15869,17 +16185,17 @@
   },
   {
    "id": "skyline_64",
-   "asset": "assets/processed/metal/riot-stack.glb",
+   "asset": "assets/processed/metal/riot-stage-tower.glb",
    "position": {
-    "x": 183.679,
+    "x": 367.356,
     "y": 0.0,
-    "z": 344.393
+    "z": 193.8
    },
-   "yaw": -0.7125,
+   "yaw": 1.0723,
    "scale": [
-    1.068,
-    1.068,
-    1.068
+    1.126,
+    1.126,
+    1.126
    ]
   },
   {
@@ -15910,8 +16226,10 @@
   "core_end": 221,
   "cut_entry": 221,
   "cut_exit": 254,
-  "ring_end": 320,
-  "finale_chicane": 352
+  "cutline_entry": 279,
+  "cutline_exit": 306,
+  "ring_end": 328,
+  "finale_chicane": 360
  },
  "assets": [
   "assets/processed/metal/iron-barrier-a.glb",
@@ -16030,8 +16348,9 @@
   "assets/processed/metal/razorline_riot/metal-circuit-c10_detour.glb",
   "assets/processed/metal/razorline_riot/metal-circuit-c11_ring.glb",
   "assets/processed/metal/razorline_riot/metal-circuit-c12_ring.glb",
-  "assets/processed/metal/razorline_riot/metal-circuit-c13_finale.glb",
+  "assets/processed/metal/razorline_riot/metal-circuit-c13_ring.glb",
   "assets/processed/metal/razorline_riot/metal-circuit-c14_finale.glb",
+  "assets/processed/metal/razorline_riot/metal-circuit-c15_finale.glb",
   "assets/processed/metal/razorline_riot/metal-circuit-ground.glb",
   "assets/processed/metal/razorline_riot/metal-circuit-far_ne.glb",
   "assets/processed/metal/razorline_riot/metal-circuit-far_nw.glb",
@@ -16132,21 +16451,28 @@
    "id": "c12_ring",
    "nodes": [
     282,
-    311
+    312
    ]
   },
   {
-   "id": "c13_finale",
+   "id": "c13_ring",
    "nodes": [
-    312,
-    340
+    313,
+    328
    ]
   },
   {
    "id": "c14_finale",
    "nodes": [
-    341,
-    372
+    329,
+    357
+   ]
+  },
+  {
+   "id": "c15_finale",
+   "nodes": [
+    358,
+    380
    ]
   },
   {
@@ -16287,9 +16613,9 @@
   },
   {
    "position": [
-    315.93,
+    321.45,
     5.0,
-    -17.09
+    -45.4
    ],
    "color": [
     1,
@@ -16526,6 +16852,44 @@
    ],
    "radius": 14,
    "intensity": 2.1,
+   "priority": 2.8,
+   "music": {
+    "energy": 0.5,
+    "pulse": 0.3
+   }
+  },
+  {
+   "position": [
+    353.35,
+    5.5,
+    4.5
+   ],
+   "color": [
+    1,
+    0.4,
+    0.13
+   ],
+   "radius": 14,
+   "intensity": 2.2,
+   "priority": 2.8,
+   "music": {
+    "energy": 0.45,
+    "pulse": 0.3
+   }
+  },
+  {
+   "position": [
+    323.25,
+    5.0,
+    -15.37
+   ],
+   "color": [
+    1,
+    0.4,
+    0.13
+   ],
+   "radius": 13,
+   "intensity": 2.3,
    "priority": 2.8,
    "music": {
     "energy": 0.5,

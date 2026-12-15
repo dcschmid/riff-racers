@@ -122,6 +122,24 @@ Cost, measured with the engine's own counters (`tools/vfx_lod_profile.py`, quali
 6,956,919 and 5,781,315 are **identical before and after**; the moving crowd costs 2 draw calls and 50,592 vertices as before. CPU times moved by less than the run spread and are no finding. There is still no mesh LOD and no instancing; the next lever,
 if a view ever needs it, is a coarse layer for the 11 ring stands behind the driftwall (159,618 triangles, standing behind a wall that is higher than a driver's eye; not measured for visibility in this pass): a separate order.
 
+## Shortcut A: CUTLINE ALLEY (Sprint 6 R02-T05, 2026-12-15)
+
+Inventory first: before this pass the lap had one route, `catwalk_cut` (a bridge with a risk jump; it stays the shortcut it was and is the one the T00 audit maps to "Overdrive Deck"). Nothing in the repo was named Cutline Alley (searched routes, marks, kit and docs), so it is a **new route with its own id `cutline_alley`** (`kind = "corridor"`, name `CUTLINE ALLEY`), not a rename.
+
+Site, measured: a chord search over the whole lap (end angles, gain, clearance to every other road, landmarks) found no existing place with a usable bulge; the one candidate in Knife Alley lies inside the road's own barrier. The Driftwall Ring had no decision at all, so its counter-curve (-34 degrees, r 150, 87.7 m, nodes 280-299) became the **safe loop**
+(`CUTLINE_LOOP` in `razorline_riot.py`: out left 100 degrees at r 18, back round 166 degrees at r 20.88, in left 100 degrees at r 18; 119 m, AI speed 17-20 m/s, 15 m wide) and the shortcut is the straight line between its two ends, `cutline_entry` / `cutline_exit` (marks 279 / 306). The middle radius is solved so the loop ends on the **same pose** as the curve it replaced: everything after it keeps its place on the road (the closure parameters 61.26 / 27.67 / -12.0 are unchanged); the lap has 8 more nodes (380).
+
+| | |
+|---|---|
+| Lane | 87.7 m chord, 5.6 m between steel walls (`track_geometry.route_walls`), mouth flared to 9.0 m, AI speed 24 m/s |
+| Line | a gentle parabola (8.7 degrees at both ends) with one S of 1.7 m in the middle: fork and merge are tangent to the ring sweeper (8 degrees), no oblique merge; no kink turns more than 25 degrees |
+| Risk | the S needs a clean line; a hard wall hit (>= 4 m/s) fails the route, takes 45 % of the speed and the exit boost; the AI can slip (`ai_line_mistakes` 2.0, trait `drift_skill`); a crawl under 12 m/s runs into the 8 s timeout |
+| Reward | exit boost 6 m/s for 0.6 s, Groove `cutline` (14), result bonus `cutline_alley_completion` (150) |
+| Gates | no gate inside either route window (the Catwalk and this one); the gate before the entry gate stands 19 m ahead of the fork (265, 275), the lap keeps its 24 gates, the finale gates keep their old places on the road (the pit lane crosses two of them, gate spans identical) |
+| Dressing | existing kit only (no asset, no download): two `riot-shortcut-board` at the fork, four `riot-container-stack` rows behind the lane walls where the layout leaves room, two hot-orange light pools; the barrier mouths are sealed by the shared `seal_mouths` |
+
+Measured in the real engine (debug build, Xvfb, Bullet): see the task report. Not changed: AI logic, physics, weather, audio engine, `game.project`.
+
 ## Pace (normal bot 78 s, 1:10-1:20 for a normal driver)
 
 Measured with the real Bullet engine (`./tools/defold lap-probe --track razorline_riot`, AI-controlled player kart, parked field,

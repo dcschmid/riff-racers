@@ -882,9 +882,9 @@
   "id": "far_crane_2",
   "asset": "riot-far-crane",
   "position": [
-   106.635,
+   126.635,
    0.0,
-   155.273
+   125.273
   ],
   "yaw": 0.7062,
   "environment_animation": {
@@ -901,9 +901,9 @@
   "id": "far_crane_3",
   "asset": "riot-far-crane",
   "position": [
-   315.349,
+   229.292,
    0.0,
-   104.097
+   7.892
   ],
   "yaw": 2.4683,
   "environment_animation": {
@@ -1088,11 +1088,11 @@
   "id": "stack_smoke_1",
   "asset": "smoke-plume",
   "position": [
-   184.377,
-   44.642,
-   343.585
+   227.83,
+   40.379,
+   44.062
   ],
-  "yaw": -0.7125,
+  "yaw": 2.6674,
   "environment_animation": {
    "type": "scroll",
    "axis": "y",
@@ -1108,11 +1108,11 @@
   "id": "stack_smoke_2",
   "asset": "smoke-plume",
   "position": [
-   227.719,
-   40.379,
-   43.996
+   565.428,
+   44.099,
+   447.113
   ],
-  "yaw": 2.5339,
+  "yaw": -1.7166,
   "environment_animation": {
    "type": "scroll",
    "axis": "y",
@@ -1128,11 +1128,11 @@
   "id": "stack_smoke_3",
   "asset": "smoke-plume",
   "position": [
-   565.428,
-   44.099,
-   447.113
+   345.47,
+   40.63,
+   640.718
   ],
-  "yaw": -1.7166,
+  "yaw": 2.6708,
   "environment_animation": {
    "type": "scroll",
    "axis": "y",
@@ -2058,9 +2058,9 @@
   "id": "flame_32",
   "asset": "flame-riot",
   "position": [
-   373.918,
+   367.301,
    10.58,
-   31.84
+   -5.009
   ],
   "yaw": 28.8,
   "scale": 0.713,
@@ -2078,9 +2078,9 @@
   "id": "flame_33",
   "asset": "flame-riot",
   "position": [
-   365.798,
+   338.953,
    10.58,
-   -5.678
+   -27.115
   ],
   "yaw": 29.7,
   "scale": 0.713,
@@ -2098,9 +2098,9 @@
   "id": "flame_core_33",
   "asset": "flame-riot-core",
   "position": [
-   365.798,
+   338.953,
    10.58,
-   -5.678
+   -27.115
   ],
   "yaw": 0,
   "scale": 0.749,
@@ -2116,9 +2116,9 @@
   "id": "flame_34",
   "asset": "flame-riot",
   "position": [
-   346.628,
+   336.294,
    10.58,
-   -14.363
+   -33.007
   ],
   "yaw": 30.6,
   "scale": 0.713,
@@ -2136,9 +2136,9 @@
   "id": "flame_35",
   "asset": "flame-riot",
   "position": [
-   329.043,
+   308.4,
    10.58,
-   -25.924
+   -54.192
   ],
   "yaw": 31.5,
   "scale": 0.713,
@@ -2156,9 +2156,9 @@
   "id": "flame_36",
   "asset": "flame-riot",
   "position": [
-   313.47,
+   305.325,
    10.58,
-   -40.079
+   -51.407
   ],
   "yaw": 32.4,
   "scale": 0.713,
@@ -2176,9 +2176,9 @@
   "id": "flame_core_36",
   "asset": "flame-riot-core",
   "position": [
-   313.47,
+   305.325,
    10.58,
-   -40.079
+   -51.407
   ],
   "yaw": 0,
   "scale": 0.749,
@@ -2194,9 +2194,9 @@
   "id": "flame_37",
   "asset": "flame-riot",
   "position": [
-   275.966,
+   255.232,
    10.58,
-   -38.356
+   -56.752
   ],
   "yaw": 33.3,
   "scale": 0.713,
@@ -2214,9 +2214,9 @@
   "id": "flame_38",
   "asset": "flame-riot",
   "position": [
-   261.785,
+   237.196,
    10.58,
-   -52.242
+   -65.037
   ],
   "yaw": 34.2,
   "scale": 0.713,
@@ -2234,12 +2234,12 @@
   "id": "flame_39",
   "asset": "flame-riot",
   "position": [
-   225.593,
-   10.58,
-   -67.801
+   146.747,
+   10.12,
+   -66.206
   ],
   "yaw": 35.1,
-  "scale": 0.713,
+  "scale": 0.682,
   "environment_animation": {
    "type": "flicker",
    "speed": 1.37,
@@ -2254,12 +2254,12 @@
   "id": "flame_core_39",
   "asset": "flame-riot-core",
   "position": [
-   225.593,
-   10.58,
-   -67.801
+   146.747,
+   10.12,
+   -66.206
   ],
   "yaw": 0,
-  "scale": 0.749,
+  "scale": 0.716,
   "environment_animation": {
    "type": "rotate",
    "axis": "y",
@@ -2272,9 +2272,9 @@
   "id": "flame_40",
   "asset": "flame-riot",
   "position": [
-   146.747,
+   92.056,
    10.12,
-   -66.206
+   -62.516
   ],
   "yaw": 36.0,
   "scale": 0.682,
@@ -2292,9 +2292,9 @@
   "id": "flame_41",
   "asset": "flame-riot",
   "position": [
-   92.056,
+   62.578,
    10.12,
-   -62.516
+   -69.213
   ],
   "yaw": 36.9,
   "scale": 0.682,
@@ -2312,9 +2312,9 @@
   "id": "flame_42",
   "asset": "flame-riot",
   "position": [
-   62.578,
+   21.452,
    10.12,
-   -69.213
+   -92.906
   ],
   "yaw": 37.8,
   "scale": 0.682,
@@ -2332,9 +2332,9 @@
   "id": "flame_core_42",
   "asset": "flame-riot-core",
   "position": [
-   62.578,
+   21.452,
    10.12,
-   -69.213
+   -92.906
   ],
   "yaw": 0,
   "scale": 0.716,
@@ -2350,9 +2350,9 @@
   "id": "flame_43",
   "asset": "flame-riot",
   "position": [
-   21.452,
+   -0.505,
    10.12,
-   -92.906
+   -77.983
   ],
   "yaw": 38.7,
   "scale": 0.682,
@@ -2363,26 +2363,6 @@
    "squash": 0.55,
    "music_gain": 0.6,
    "phase": 0.137
-  },
-  "unlit": true
- },
- {
-  "id": "flame_44",
-  "asset": "flame-riot",
-  "position": [
-   -0.505,
-   10.12,
-   -77.983
-  ],
-  "yaw": 39.6,
-  "scale": 0.682,
-  "environment_animation": {
-   "type": "flicker",
-   "speed": 1.37,
-   "amplitude": 0.17,
-   "squash": 0.55,
-   "music_gain": 0.6,
-   "phase": 0.274
   },
   "unlit": true
  },

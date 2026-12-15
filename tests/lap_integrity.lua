@@ -12,7 +12,7 @@ local function check(v,m) assert(v,m); checks=checks+1 end
 -- Metres of lap a recovery may put a driver ahead of where it was pressed: measured 2026-12-07, rounded up. Raising one needs a reason.
 local FORWARD={
     iron_chorus     ={road=6, pit=24,amp_cut=38,backstage_cut=20,backstage_step=5},     -- backstage_step: measured 4.9 m (Sprint 6 I01-T08)
-    razorline_riot  ={road=23,pit=35,catwalk_cut=28},
+    razorline_riot  ={road=23,pit=35,catwalk_cut=28,cutline_alley=31},     -- cutline_alley: measured 30.4 m (Sprint 6 R02-T05)
     cathedral_of_ash={road=8, pit=24,cloister_cut=26,broken_gallery=48},
     machine_reign   ={road=2, pit=29,broken_bridge=58,furnace_cut=2,maintenance_cut=6},
     frostfire_run   ={road=15,pit=24,high_road=14,hellfire_leap=14,glacier_cut=33},

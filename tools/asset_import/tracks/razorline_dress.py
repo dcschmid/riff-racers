@@ -13,10 +13,12 @@ from track_geometry import main_distance, pit_clearance
 from tracks.iron_chorus_dress import along, bends, wall_seq, seal_mouths, route_frame, straight_nodes       # noqa: F401  (pure placement helpers)
 from tracks.razorline_dress_bridge import bridge, piers, arches
 from tracks.razorline_dress_core import machine_walls, roof_rigging, wall_at, WALLS
-from tracks.razorline_cut import keep_out
+from tracks.razorline_cut import keep_out as cut_keep_out
+from tracks.razorline_cutline import keep_out as cutline_keep_out
 from tracks import razorline_hazards as traps
 from tracks import razorline_dress_life as background
 from tracks.razorline_dress_cut import dress_cut, light_pools as cut_light_pools
+from tracks.razorline_dress_cutline import dress_cutline, light_pools as cutline_light_pools
 from tracks.razorline_dress_pit import dress_pit, pit_light_pools
 from tracks.razorline_dress_outer import midground, trackside, overhead, breakneck, lamp_posts, ground_patches, skyline, route_clear, crowded
 
@@ -36,6 +38,11 @@ PYLON_TOP = 9.2              # nozzle height of riot-flame-pylon
 BRIDGE_PIER_SCALE = 24.2     # width of razor-bridge-pier as built (scaled to the deck width), height 10.05 m
 WAVING = 3                   # banner pairs of the arena straight that wave in the wind (one model component each)
 
+
+
+def keep_out(track, x, z):
+    """The mouth cones of both shortcuts (Catwalk Cut, Cutline Alley) stay free of boards, walls and pylons."""
+    return cut_keep_out(track, x, z) or cutline_keep_out(track, x, z)
 
 def out_of_pit_lane(track, stands, half_width=9.0, half_depth=4.2):
     """A terrace whose real outline (18 m by 8.4 m) reaches the pit lane is pulled toward the road, its front, until it is clear (G09: finale_stand_4 stood 1.5 m
@@ -262,6 +269,7 @@ def dress(P, ctx):
         node = ctx.node_before(cut['node'], back * 4.8)
         P.at_node('shortcut_board', 'riot-shortcut-board', node, -(P.edge(node) + 3.2), face='road', spans=True)
     dress_cut(P, ctx)
+    dress_cutline(P, ctx)                                                  # R02-T05: the container lane across the ring's yard
     lo, hi = ctx.zone('detour')
     for k, node in enumerate(bends(ctx, lo + 1, hi - 1, 14, minimum=.02)):
         side = P.outside(node)
@@ -338,7 +346,7 @@ def light_pools(P, ctx):
         # Finish: hazard yellow on the approach to the knife chicane, crimson over the last corner into the arena
         pool(m['ring_end'] + 20, 0, outside(m['ring_end'] + 20, 1), 4.0, YELLOW, 18, 2.5, 2.5, .3, .15),
         pool(m['finale_chicane'] + 10, 0, 0, 6.0, CRIMSON, 18, 2.3, 2.6, .4, .25)]
-    return pools + cut_light_pools(ctx) + pit_light_pools(P, ctx)
+    return pools + cut_light_pools(ctx) + cutline_light_pools(ctx) + pit_light_pools(P, ctx)
 
 
 def life(P, ctx):

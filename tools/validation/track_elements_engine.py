@@ -18,7 +18,7 @@ os.chdir(ROOT)
 sys.path.insert(0, str(ROOT / 'tools/validation'))
 import cut_probe
 
-ROUTES = [('iron_chorus', 'amp_cut'), ('iron_chorus', 'backstage_cut'), ('iron_chorus', 'backstage_step'), ('razorline_riot', 'catwalk_cut'), ('cathedral_of_ash', 'cloister_cut'), ('cathedral_of_ash', 'broken_gallery'),
+ROUTES = [('iron_chorus', 'amp_cut'), ('iron_chorus', 'backstage_cut'), ('iron_chorus', 'backstage_step'), ('razorline_riot', 'catwalk_cut'), ('razorline_riot', 'cutline_alley'), ('cathedral_of_ash', 'cloister_cut'), ('cathedral_of_ash', 'broken_gallery'),
           ('machine_reign', 'broken_bridge'), ('machine_reign', 'furnace_cut'), ('machine_reign', 'maintenance_cut'), ('frostfire_run', 'high_road'), ('frostfire_run', 'hellfire_leap'),
           ('frostfire_run', 'glacier_cut')]
 JUMPS = {'catwalk_cut', 'broken_gallery', 'broken_bridge', 'hellfire_leap', 'backstage_step'}   # backstage_step: Sprint 6 I01-T08 (clean from 16 m/s), added in I01-T15

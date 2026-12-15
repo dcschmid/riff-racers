@@ -83,6 +83,13 @@
       "target": "catwalk_cut"
     },
     {
+      "id": "cutline_alley_completion",
+      "name": "Cutline Alley",
+      "points": 150,
+      "condition": "route",
+      "target": "cutline_alley"
+    },
+    {
       "id": "broken_bridge_completion",
       "name": "Broken Bridge",
       "points": 250,

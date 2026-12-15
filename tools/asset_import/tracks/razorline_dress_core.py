@@ -8,7 +8,13 @@ from layout_life import entry
 from layout_props import SIZE
 from layout_features import at
 from tracks.iron_chorus_dress import along
-from tracks.razorline_cut import keep_out
+from tracks.razorline_cut import keep_out as _cut_keep_out
+from tracks.razorline_cutline import keep_out as _cutline_keep_out
+
+
+def keep_out(track, x, z):
+    return _cut_keep_out(track, x, z) or _cutline_keep_out(track, x, z)
+
 
 SIZE.update({'riot-core-wall-furnace': (16.0, 3.0), 'riot-core-wall-fans': (16.0, 3.0), 'riot-core-wall-pipes': (16.0, 3.0),
              'riot-core-hoist': (18.0, 2.5), 'riot-core-rig': (17.6, 18.0), 'riot-fan-rotor': (3.5, .4), 'riot-core-ingot': (2.0, 1.2),

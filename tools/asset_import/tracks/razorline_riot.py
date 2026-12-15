@@ -11,6 +11,7 @@ Everything is positioned by node marks, so retuning a section moves its gates, p
 import math
 from layout_path import Path as Line, ease_grade
 from tracks import razorline_cut as cut
+from tracks import razorline_cutline as cutline
 from tracks import razorline_pit_data as pit_data
 from tracks import razorline_hazards as traps
 
@@ -41,6 +42,9 @@ BRIDGE_HEIGHT = 8.0                               # the raised deck between brid
 GRADE_EASE = 30.0                                 # m of grade ramp at each end of the climb and of the descent (R02-T01: the climb ended in a 10.2 % kick that stopped dead
                                                   # at the crest, the descent switched -2.7 -> -7.9 % and stopped dead at its foot)
 DETOUR = ((-65, 16), (130, 52), (-65, 16))        # the safe loop around the infield: (angle deg, radius m) x 3; same chord and length as the V2.1 loop, so nothing after it moves
+
+# CUTLINE ALLEY loop: (angle deg, radius m, AI speed): out left 100 deg, back round 166 deg, in left 100 deg. Net -34 deg and a 87.7 m chord, exactly the counter-curve it replaced (middle radius solved for that end pose).
+CUTLINE_LOOP = ((-100, 18, 20), (166, 20.882892, 17), (-100, 18, 20))
 
 SHOULDER = {'arena': 3.0, 'alley': 2.4, 'bridge': 1.4, 'core': 2.2, 'detour': 2.6, 'ring': 3.0, 'finale': 2.8, 'pit': 3.0}
 
@@ -116,7 +120,12 @@ def build(free):
     p.mark('cut_exit')
     # DRIFTWALL RING: three big sweepers (south-east), the flow section
     p.arc(62, 110, 15, 27, drift=True, section='ring')
-    p.arc(-34, 150, 15, 29, drift=True)
+    p.mark('cutline_entry')
+    # CUTLINE ALLEY (R02-T05): the counter-curve (-34 deg, r 150, 87.7 m) became the safe loop outward around a container yard; it starts and ends on the same pose as that curve, so
+    # nothing after it moves. The shortcut is the narrow container corridor on the chord between the two marks.
+    for angle, radius, speed in CUTLINE_LOOP:
+        p.arc(angle, radius, 15, speed, drift=True)
+    p.mark('cutline_exit')
     p.arc(62, 96, 15, 27, drift=True)
     p.mark('ring_end')
     # RIOT FINALE: a straight, a fast flick, a knife chicane and the last corner back into the arena
@@ -153,9 +162,25 @@ def soften(nodes, step=.6):
 
 
 def gate_nodes(ctx):
+    """Gates about 72 m apart with no gate inside either shortcut's window (a route can never skip a checkpoint). R02-T05: behind Cutline Alley the chain starts again at `ring_end`, where the
+    old chain had a gate (320 then, 328 now), so the three finale gates keep their old places on the road (the pit lane crosses two of them: gate_spans, razorline_pit_data)."""
     from tracklayout import auto_gates
+    from layout_features import node_at_distance
+    from layout_path import length_between
     m = ctx.marks
-    return auto_gates(ctx, 72.0, avoid=[(m['cut_entry'], m['cut_exit'] + 2)])
+    # Cutline Alley: the gate before its entry gate stands 4 nodes (19 m) ahead of the fork, so the AI has room to line up for the mouth (tests/track_elements.lua asks for 10 m); the lap keeps
+    # its 24 gates (the pit tests name the gate orders 22 to 24), so the auto gate just before the fork (272) becomes two (265, 275)
+    gates = auto_gates(ctx, 72.0, avoid=[(m['cut_entry'], m['cut_exit'] + 2), (m['cutline_entry'], m['cutline_exit'] + 2)])
+    fork = m['cutline_entry']
+    gates = sorted([g for g in gates if g <= fork - 10] + [fork - 14, fork - 4] + [g for g in gates if fork < g <= m['cutline_exit'] + 2])
+    node = m['ring_end']
+    while length_between(ctx.nodes, node, 1) >= 72.0 * .6:
+        gates.append(node)
+        nxt = node_at_distance(ctx.nodes, node, 72.0)
+        if nxt <= node:
+            break
+        node = nxt
+    return gates
 
 
 PRESS = dict(kind='press', period=4.09, telegraph=1.0, strike=.2, extended=.7, retract=.5, creep=.5, length=4.6, solid=.9)
@@ -191,15 +216,17 @@ def features(ctx):
                     quality='clean', boost_strength=0, boost_duration=0)]
     hazards += traps.hazards(ctx)                    # the riot pyro of Knife Alley: two flame jets on the beat grid (razorline_hazards.py)
     catwalk = cut.route(ctx)
+    alley = cutline.route(ctx)                       # R02-T05: the container lane across the ring's yard
     pit = pit_data.build(ctx)                          # Round 4: the pit lane (data only) and the lateral spans of the four gates it crosses
     ramps += cut.ramps(catwalk)                      # the risk jump on the Catwalk Cut: a route ramp over the gap
     return dict(
-        timed_hazards=hazards, boost_pads=pads, ramps=ramps, landing_zones=landing, shortcuts=[catwalk], pitlane=pit['pitlane'], gate_spans=pit['gate_spans'],
+        timed_hazards=hazards, boost_pads=pads, ramps=ramps, landing_zones=landing, shortcuts=[catwalk, alley], pitlane=pit['pitlane'], gate_spans=pit['gate_spans'],
         music_triggers=[dict(id='bridge_marker', node=m['bridge_start'] - 4, event='bridge_approach')],
         respawn_avoid=[(h['node'] - 6, h['node'] + 2) for h in hazards] + [(ramp - 3, ramp + 3)],      # the Riot Kicker's solid steel bodies stand on the road there
         corner_miter=True,                             # road, deck and barrier pieces reach to the mitre on the outside of a bend (no wedge-shaped holes, no gaps in the barrier)
         extra_respawns={'jump_landing': ramp + 9, 'bridge_top': m['bridge_top'] + 2, 'core_mid': (m['core_start'] + m['core_end']) // 2,
-                        'catwalk_mid': (m['cut_entry'] + m['cut_exit']) // 2},
+                        'catwalk_mid': (m['cut_entry'] + m['cut_exit']) // 2, 'cutline_mid': (m['cutline_entry'] + m['cutline_exit']) // 2,
+                        'cutline_mouth': m['cutline_entry'] + 2},      # a recovery from the lane's first half lands here, inside the gate interval (the gate's own spot lies a node behind its gate)
         palette=dict(asphalt=[.27, .27, .32], curb_a=[.90, .06, .10], curb_b=[.94, .92, .92], ground=[.15, .09, .12],
                      deck=[.16, .16, .20], dash=[.92, .92, .94],
                      # generic route deck / ramp surfaces under the Catwalk Cut kit: dark steel, hot orange hazard edges, yellow centre mark

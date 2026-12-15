@@ -1,78 +1,82 @@
 {
   "c01_arena": {
-    "objects": 474,
-    "triangles": 267314
+    "objects": 475,
+    "triangles": 269458
   },
   "c02_alley": {
-    "objects": 268,
-    "triangles": 185672
+    "objects": 255,
+    "triangles": 184916
   },
   "c03_alley": {
-    "objects": 152,
-    "triangles": 70114
+    "objects": 155,
+    "triangles": 70150
   },
   "c04_bridge": {
-    "objects": 250,
-    "triangles": 86136
+    "objects": 247,
+    "triangles": 86100
   },
   "c05_bridge": {
-    "objects": 218,
-    "triangles": 69108
+    "objects": 217,
+    "triangles": 69696
   },
   "c06_bridge": {
     "objects": 193,
     "triangles": 55052
   },
   "c07_core": {
-    "objects": 251,
-    "triangles": 63976
+    "objects": 248,
+    "triangles": 63340
   },
   "c08_core": {
     "objects": 224,
-    "triangles": 57496
+    "triangles": 58096
   },
   "c09_core": {
-    "objects": 132,
-    "triangles": 48244
+    "objects": 131,
+    "triangles": 47632
   },
   "c10_detour": {
-    "objects": 353,
-    "triangles": 71624
+    "objects": 356,
+    "triangles": 71360
   },
   "c11_ring": {
-    "objects": 228,
-    "triangles": 105888
+    "objects": 213,
+    "triangles": 125754
   },
   "c12_ring": {
-    "objects": 237,
-    "triangles": 108210
+    "objects": 497,
+    "triangles": 90734
   },
-  "c13_finale": {
-    "objects": 229,
-    "triangles": 214740
+  "c13_ring": {
+    "objects": 114,
+    "triangles": 81840
   },
   "c14_finale": {
-    "objects": 606,
-    "triangles": 281242
+    "objects": 288,
+    "triangles": 194010
+  },
+  "c15_finale": {
+    "objects": 488,
+    "triangles": 232728
   },
   "ground": {
     "objects": 1,
     "triangles": 12
   },
   "far_ne": {
-    "objects": 16,
-    "triangles": 23984
+    "objects": 20,
+    "triangles": 32064
   },
   "far_nw": {
-    "objects": 16,
-    "triangles": 28192
+    "objects": 15,
+    "triangles": 27960
   },
   "far_se": {
-    "objects": 21,
-    "triangles": 31092
+    "objects": 24,
+    "triangles": 36956
   },
   "far_sw": {
-    "objects": 25,
-    "triangles": 43360
+    "objects": 19,
+    "triangles": 32284
   }
 }
