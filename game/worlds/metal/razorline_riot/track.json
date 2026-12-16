@@ -3277,7 +3277,7 @@
   {
    "id": "gate_17",
    "order": 17,
-   "node": 256
+   "node": 218
   },
   {
    "id": "gate_18",
@@ -3620,9 +3620,9 @@
  "shortcuts": [
   {
    "id": "catwalk_cut",
-   "name": "CATWALK CUT",
+   "name": "OVERDRIVE DECK",
    "node": 221,
-   "exit_node": 254,
+   "exit_node": 263,
    "width": 5.8,
    "points": [
     {
@@ -3632,81 +3632,129 @@
      "speed": 22
     },
     {
-     "x": 447.204,
-     "z": 206.661,
+     "x": 446.613,
+     "z": 206.759,
      "y": 0.025,
      "speed": 22
     },
     {
-     "x": 445.994,
-     "z": 203.801,
+     "x": 445.262,
+     "z": 203.963,
      "y": 0.025,
      "speed": 22
     },
     {
-     "x": 446.505,
-     "z": 196.661,
+     "x": 445.417,
+     "z": 196.806,
      "y": 0.025,
      "speed": 22
     },
     {
-     "x": 445.534,
-     "z": 194.778,
+     "x": 444.352,
+     "z": 194.974,
      "y": 0.025,
      "speed": 23
     },
     {
-     "x": 442.75,
-     "z": 174.972,
+     "x": 440.585,
+     "z": 175.332,
      "y": 3.0,
      "speed": 25
     },
     {
-     "x": 442.193,
-     "z": 171.011,
+     "x": 439.831,
+     "z": 171.403,
      "y": 3.0,
      "speed": 25,
      "air": true
     },
     {
-     "x": 441.637,
-     "z": 167.05,
+     "x": 439.077,
+     "z": 167.475,
      "y": 4.7,
      "speed": 25,
      "air": true
     },
     {
-     "x": 438.575,
-     "z": 145.264,
+     "x": 434.933,
+     "z": 145.869,
      "y": 3.0,
      "speed": 23
     },
     {
-     "x": 436.766,
-     "z": 132.391,
+     "x": 432.484,
+     "z": 133.102,
      "y": 3.0,
      "speed": 22
     },
     {
-     "x": 434.4,
-     "z": 115.556,
+     "x": 429.281,
+     "z": 116.406,
      "y": 0.025,
      "speed": 21
     },
     {
-     "x": 431.7195346728503,
-     "z": 96.48567968336806,
+     "x": 424.803,
+     "z": 93.063,
+     "y": 0.025,
+     "speed": 22
+    },
+    {
+     "x": 424.159,
+     "z": 88.6,
+     "y": 0.025,
+     "speed": 22
+    },
+    {
+     "x": 423.742,
+     "z": 84.031,
+     "y": 0.025,
+     "speed": 22
+    },
+    {
+     "x": 423.397,
+     "z": 79.359,
+     "y": 0.025,
+     "speed": 22
+    },
+    {
+     "x": 422.971,
+     "z": 74.61,
+     "y": 0.025,
+     "speed": 22
+    },
+    {
+     "x": 422.321,
+     "z": 69.839,
+     "y": 0.025,
+     "speed": 22
+    },
+    {
+     "x": 421.312,
+     "z": 65.121,
+     "y": 0.025,
+     "speed": 22
+    },
+    {
+     "x": 419.822,
+     "z": 60.555,
+     "y": 0.025,
+     "speed": 22
+    },
+    {
+     "x": 417.7441794222525,
+     "z": 56.263533541898866,
      "y": 0.0,
      "speed": 22
     }
    ],
-   "entry_gate": 17,
+   "entry_gate": 18,
    "kind": "bridge",
    "timeout": 10,
    "exit_strength": 9,
    "exit_duration": 1.0,
    "reward": "catwalk",
-   "label": "CATWALK CUT",
+   "label": "OVERDRIVE DECK",
    "ai_trait": "shortcut_usage",
    "entry_u": 0.85,
    "entry_width": 9.0,
@@ -3716,12 +3764,12 @@
     {
      "side": 1,
      "from": 222,
-     "to": 225
+     "to": 224
     },
     {
      "side": 1,
-     "from": 249,
-     "to": 251
+     "from": 250,
+     "to": 255
     }
    ]
   },
@@ -4002,13 +4050,18 @@
    "kind": "gate"
   },
   {
-   "id": "respawn_220",
-   "node": 220,
+   "id": "respawn_218",
+   "node": 218,
+   "kind": "gate"
+  },
+  {
+   "id": "respawn_227",
+   "node": 227,
    "kind": "interval"
   },
   {
-   "id": "respawn_229",
-   "node": 229,
+   "id": "respawn_236",
+   "node": 236,
    "kind": "interval"
   },
   {
@@ -4017,19 +4070,14 @@
    "kind": "catwalk_mid"
   },
   {
-   "id": "respawn_238",
-   "node": 238,
+   "id": "respawn_245",
+   "node": 245,
    "kind": "interval"
   },
   {
-   "id": "respawn_247",
-   "node": 247,
+   "id": "respawn_254",
+   "node": 254,
    "kind": "interval"
-  },
-  {
-   "id": "respawn_256",
-   "node": 256,
-   "kind": "gate"
   },
   {
    "id": "respawn_265",
@@ -9242,11 +9290,11 @@
    "id": "cut_gate_1",
    "asset": "assets/processed/metal/razor-cut-gate.glb",
    "position": {
-    "x": 436.066,
+    "x": 435.658,
     "y": 0.0,
-    "z": 210.044
+    "z": 210.693
    },
-   "yaw": 0.1396,
+   "yaw": 0.1895,
    "scale": [
     1.35,
     1.0,
@@ -9257,11 +9305,11 @@
    "id": "cut_climb_1",
    "asset": "assets/processed/metal/razor-cut-climb.glb",
    "position": {
-    "x": 444.838,
+    "x": 443.41,
     "y": 0.065,
-    "z": 189.826
+    "z": 190.063
    },
-   "yaw": -3.002,
+   "yaw": -2.9521,
    "scale": [
     1.0,
     1.0,
@@ -9272,11 +9320,11 @@
    "id": "cut_climb_2",
    "asset": "assets/processed/metal/razor-cut-climb.glb",
    "position": {
-    "x": 443.446,
+    "x": 441.526,
     "y": 1.552,
-    "z": 179.924
+    "z": 180.242
    },
-   "yaw": -3.002,
+   "yaw": -2.9521,
    "scale": [
     1.0,
     1.0,
@@ -9287,21 +9335,21 @@
    "id": "cut_ramp_1",
    "asset": "assets/processed/metal/razor-cut-ramp.glb",
    "position": {
-    "x": 442.193,
+    "x": 439.831,
     "y": 0.0,
-    "z": 171.011
+    "z": 171.403
    },
-   "yaw": -3.002
+   "yaw": -2.9521
   },
   {
    "id": "cut_pit_1",
    "asset": "assets/processed/metal/razor-cut-pit.glb",
    "position": {
-    "x": 440.106,
+    "x": 437.005,
     "y": 0.0,
-    "z": 156.157
+    "z": 156.672
    },
-   "yaw": -3.002,
+   "yaw": -2.9521,
    "scale": [
     1.0,
     1.0,
@@ -9366,31 +9414,31 @@
    "id": "cut_crane_1",
    "asset": "assets/processed/metal/razor-cut-crane.glb",
    "position": {
-    "x": 440.106,
+    "x": 437.005,
     "y": 0.0,
-    "z": 156.157
+    "z": 156.672
    },
-   "yaw": -3.002
+   "yaw": -2.9521
   },
   {
    "id": "cut_landing_1",
    "asset": "assets/processed/metal/razor-cut-landing.glb",
    "position": {
-    "x": 437.67,
+    "x": 433.708,
     "y": 0.04,
-    "z": 138.827
+    "z": 139.485
    },
-   "yaw": -3.002
+   "yaw": -2.9521
   },
   {
    "id": "cut_descent_1",
    "asset": "assets/processed/metal/razor-cut-climb.glb",
    "position": {
-    "x": 436.174,
+    "x": 431.683,
     "y": 1.552,
-    "z": 128.182
+    "z": 128.928
    },
-   "yaw": 0.1396,
+   "yaw": 0.1895,
    "scale": [
     1.0,
     1.0,
@@ -9401,11 +9449,11 @@
    "id": "cut_descent_2",
    "asset": "assets/processed/metal/razor-cut-climb.glb",
    "position": {
-    "x": 434.991,
+    "x": 430.082,
     "y": 0.065,
-    "z": 119.765
+    "z": 120.58
    },
-   "yaw": 0.1396,
+   "yaw": 0.1895,
    "scale": [
     1.0,
     1.0,
@@ -12702,15 +12750,15 @@
    "id": "mouth_wall_2",
    "asset": "assets/processed/metal/iron-barrier-a.glb",
    "position": {
-    "x": 442.209,
+    "x": 449.311,
     "y": 0.0,
-    "z": 204.295
+    "z": 195.998
    },
-   "yaw": 2.5722,
+   "yaw": 2.2886,
    "scale": [
     1.0,
     1.0,
-    0.178
+    0.29
    ],
    "collision_boxes": [
     {
@@ -12723,7 +12771,7 @@
      "size": [
       0.5,
       1.5,
-      1.103
+      1.605
      ]
     }
    ]
@@ -12732,15 +12780,15 @@
    "id": "mouth_wall_3",
    "asset": "assets/processed/metal/iron-barrier-a.glb",
    "position": {
-    "x": 452.333,
+    "x": 436.762,
     "y": 0.0,
-    "z": 193.72
+    "z": 117.291
    },
-   "yaw": 2.1921,
+   "yaw": -2.0093,
    "scale": [
     1.0,
     1.0,
-    1.115
+    1.072
    ],
    "collision_boxes": [
     {
@@ -12753,7 +12801,7 @@
      "size": [
       0.5,
       1.5,
-      5.318
+      5.123
      ]
     }
    ]
@@ -12762,15 +12810,15 @@
    "id": "mouth_wall_4",
    "asset": "assets/processed/metal/iron-barrier-a.glb",
    "position": {
-    "x": 441.888,
+    "x": 420.484,
     "y": 0.0,
-    "z": 119.395
+    "z": 91.528
    },
-   "yaw": -1.9129,
+   "yaw": -2.937,
    "scale": [
     1.0,
     1.0,
-    1.115
+    1.125
    ],
    "collision_boxes": [
     {
@@ -12783,73 +12831,13 @@
      "size": [
       0.5,
       1.5,
-      5.318
+      5.361
      ]
     }
    ]
   },
   {
    "id": "mouth_wall_5",
-   "asset": "assets/processed/metal/iron-barrier-a.glb",
-   "position": {
-    "x": 438.582,
-    "y": 0.0,
-    "z": 118.145
-   },
-   "yaw": -2.0093,
-   "scale": [
-    1.0,
-    1.0,
-    0.178
-   ],
-   "collision_boxes": [
-    {
-     "id": "body",
-     "position": {
-      "x": 0.0,
-      "y": 0.65,
-      "z": 0.0
-     },
-     "size": [
-      0.5,
-      1.5,
-      1.103
-     ]
-    }
-   ]
-  },
-  {
-   "id": "mouth_wall_6",
-   "asset": "assets/processed/metal/iron-barrier-a.glb",
-   "position": {
-    "x": 429.712,
-    "y": 0.0,
-    "z": 112.435
-   },
-   "yaw": -2.2929,
-   "scale": [
-    1.0,
-    1.0,
-    0.458
-   ],
-   "collision_boxes": [
-    {
-     "id": "body",
-     "position": {
-      "x": 0.0,
-      "y": 0.65,
-      "z": 0.0
-     },
-     "size": [
-      0.5,
-      1.5,
-      2.359
-     ]
-    }
-   ]
-  },
-  {
-   "id": "mouth_wall_7",
    "asset": "assets/processed/metal/iron-barrier-a.glb",
    "position": {
     "x": 340.144,
@@ -12879,7 +12867,7 @@
    ]
   },
   {
-   "id": "mouth_wall_8",
+   "id": "mouth_wall_6",
    "asset": "assets/processed/metal/iron-barrier-a.glb",
    "position": {
     "x": 316.718,
@@ -12909,7 +12897,7 @@
    ]
   },
   {
-   "id": "mouth_wall_9",
+   "id": "mouth_wall_7",
    "asset": "assets/processed/metal/iron-barrier-a.glb",
    "position": {
     "x": 302.421,
@@ -12972,15 +12960,15 @@
    "id": "mouth_link_2",
    "asset": "assets/processed/metal/iron-barrier-a.glb",
    "position": {
-    "x": 451.836,
+    "x": 449.516,
     "y": 0.0,
-    "z": 194.114
+    "z": 195.833
    },
-   "yaw": 2.1755,
+   "yaw": 2.2774,
    "scale": [
     1.0,
     1.0,
-    0.9
+    0.473
    ],
    "collision_boxes": [
     {
@@ -12993,73 +12981,13 @@
      "size": [
       0.5,
       1.5,
-      4.349
+      2.431
      ]
     }
    ]
   },
   {
    "id": "mouth_link_3",
-   "asset": "assets/processed/metal/iron-barrier-a.glb",
-   "position": {
-    "x": 441.3,
-    "y": 0.0,
-    "z": 119.153
-   },
-   "yaw": 1.2453,
-   "scale": [
-    1.0,
-    1.0,
-    0.9
-   ],
-   "collision_boxes": [
-    {
-     "id": "body",
-     "position": {
-      "x": 0.0,
-      "y": 0.65,
-      "z": 0.0
-     },
-     "size": [
-      0.5,
-      1.5,
-      4.349
-     ]
-    }
-   ]
-  },
-  {
-   "id": "mouth_link_4",
-   "asset": "assets/processed/metal/iron-barrier-a.glb",
-   "position": {
-    "x": 428.181,
-    "y": 0.0,
-    "z": 110.878
-   },
-   "yaw": -2.4286,
-   "scale": [
-    1.0,
-    1.0,
-    0.582
-   ],
-   "collision_boxes": [
-    {
-     "id": "body",
-     "position": {
-      "x": 0.0,
-      "y": 0.65,
-      "z": 0.0
-     },
-     "size": [
-      0.5,
-      1.5,
-      2.918
-     ]
-    }
-   ]
-  },
-  {
-   "id": "mouth_link_5",
    "asset": "assets/processed/metal/iron-barrier-a.glb",
    "position": {
     "x": 341.235,
@@ -13089,7 +13017,7 @@
    ]
   },
   {
-   "id": "mouth_link_6",
+   "id": "mouth_link_4",
    "asset": "assets/processed/metal/iron-barrier-a.glb",
    "position": {
     "x": 319.835,
@@ -13119,7 +13047,7 @@
    ]
   },
   {
-   "id": "mouth_link_7",
+   "id": "mouth_link_5",
    "asset": "assets/processed/metal/iron-barrier-a.glb",
    "position": {
     "x": 299.477,
@@ -16226,6 +16154,7 @@
   "core_end": 221,
   "cut_entry": 221,
   "cut_exit": 254,
+  "cut_merge": 263,
   "cutline_entry": 279,
   "cutline_exit": 306,
   "ring_end": 328,
@@ -16784,9 +16713,9 @@
   },
   {
    "position": [
-    447.18,
+    446.58,
     5.5,
-    206.46
+    206.56
    ],
    "color": [
     1,
@@ -16803,9 +16732,9 @@
   },
   {
    "position": [
-    443.03,
+    440.96,
     6.0,
-    176.95
+    177.3
    ],
    "color": [
     1,
@@ -16822,9 +16751,9 @@
   },
   {
    "position": [
-    440.11,
+    437.01,
     6.0,
-    156.16
+    156.67
    ],
    "color": [
     1,
@@ -16841,9 +16770,9 @@
   },
   {
    "position": [
-    437.67,
+    433.71,
     6.0,
-    138.83
+    139.49
    ],
    "color": [
     1,

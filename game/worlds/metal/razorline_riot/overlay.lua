@@ -8,7 +8,7 @@ return {
     music={bpm=176,beats_per_section=16,
         sections={"intro","verse","chorus","solo","final_chorus","outro"}},
     camera={snap_distance=30,jump_follow=4},
-    groove={routes={catwalk_cut=18,cutline=14}},
+    groove={routes={catwalk=18,cutline=14}},
     audio=overlay.replace(require "game.content.audio.worlds.razorline_riot"),
     environment={
         sky={.30,.12,.28},

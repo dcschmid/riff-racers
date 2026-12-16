@@ -41,6 +41,7 @@ BPM = 176
 BRIDGE_HEIGHT = 8.0                               # the raised deck between bridge_top and bridge_descent
 GRADE_EASE = 30.0                                 # m of grade ramp at each end of the climb and of the descent (R02-T01: the climb ended in a 10.2 % kick that stopped dead
                                                   # at the crest, the descent switched -2.7 -> -7.9 % and stopped dead at its foot)
+CUT_MERGE_NODES = 9                               # nodes of the first ring sweeper the Overdrive Deck runs on before it meets the road (R02-T06): the merge lies past the loop's r16 hairpin, where the road is straight enough to see
 DETOUR = ((-65, 16), (130, 52), (-65, 16))        # the safe loop around the infield: (angle deg, radius m) x 3; same chord and length as the V2.1 loop, so nothing after it moves
 
 # CUTLINE ALLEY loop: (angle deg, radius m, AI speed): out left 100 deg, back round 166 deg, in left 100 deg. Net -34 deg and a 87.7 m chord, exactly the counter-curve it replaced (middle radius solved for that end pose).
@@ -119,7 +120,9 @@ def build(free):
     p.arc(a3, r3, 14, 20, drift=True)
     p.mark('cut_exit')
     # DRIFTWALL RING: three big sweepers (south-east), the flow section
+    ring_first = len(p.nodes)
     p.arc(62, 110, 15, 27, drift=True, section='ring')
+    p.marks['cut_merge'] = ring_first + CUT_MERGE_NODES        # R02-T06: the Overdrive Deck joins the road CUT_MERGE_NODES into the ring, behind the left hairpin of the loop (razorline_cut.py)
     p.mark('cutline_entry')
     # CUTLINE ALLEY (R02-T05): the counter-curve (-34 deg, r 150, 87.7 m) became the safe loop outward around a container yard; it starts and ends on the same pose as that curve, so
     # nothing after it moves. The shortcut is the narrow container corridor on the chord between the two marks.
@@ -170,9 +173,12 @@ def gate_nodes(ctx):
     m = ctx.marks
     # Cutline Alley: the gate before its entry gate stands 4 nodes (19 m) ahead of the fork, so the AI has room to line up for the mouth (tests/track_elements.lua asks for 10 m); the lap keeps
     # its 24 gates (the pit tests name the gate orders 22 to 24), so the auto gate just before the fork (272) becomes two (265, 275)
-    gates = auto_gates(ctx, 72.0, avoid=[(m['cut_entry'], m['cut_exit'] + 2), (m['cutline_entry'], m['cutline_exit'] + 2)])
+    gates = auto_gates(ctx, 72.0, avoid=[(m['cut_entry'], m['cut_merge'] + 2), (m['cutline_entry'], m['cutline_exit'] + 2)])
     fork = m['cutline_entry']
-    gates = sorted([g for g in gates if g <= fork - 10] + [fork - 14, fork - 4] + [g for g in gates if fork < g <= m['cutline_exit'] + 2])
+    # R02-T06: the Overdrive Deck's window now ends 9 nodes into the ring, so the gate behind it (merge + 2 = 265) takes the place of the old fork - 14 gate and 265 / fork - 4 (275) are 48 m apart. The
+    # lap keeps its 24 gates: the one that went missing in that stretch stands 3 nodes (14 m) before the Overdrive Deck's fork instead, 34 m behind gate 211 (tests/lap_integrity.lua passes each gate
+    # on a detour of 30 m, so two gates must not stand closer than that)
+    gates = sorted([g for g in gates if g <= m['cut_merge'] + 2 and g != 256] + [m['cut_entry'] - 3, fork - 4] + [g for g in gates if fork < g <= m['cutline_exit'] + 2])
     node = m['ring_end']
     while length_between(ctx.nodes, node, 1) >= 72.0 * .6:
         gates.append(node)

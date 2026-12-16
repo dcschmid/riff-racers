@@ -60,6 +60,12 @@ for id, want in pairs(REGISTER) do
     table.sort(expect_ramps)
     check(table.concat(ramps, ",") == table.concat(expect_ramps, ","), id .. ": the ramps are " .. table.concat(expect_ramps, ",") .. " (found " .. table.concat(ramps, ",") .. ")")
     total_routes, total_ramps = total_routes + #have, total_ramps + #ramps
+    -- 1b. every route pays the Groove its overlay names: the reward key (the route id when there is none) must be a key of `groove.routes`, else the route silently pays the world default
+    -- (R02-T06: Razorline's Catwalk Cut was keyed `catwalk_cut` while its reward is `catwalk`, so it paid the default 22 instead of the documented 18).
+    local groove = overlay.apply(catalog.world(entry.world_id).config, entry.overlay).groove
+    for _, r in ipairs(t.shortcuts or {}) do
+        check(groove.routes and groove.routes[r.reward or r.id], id .. ": route " .. r.id .. " has a Groove reward under its key '" .. tostring(r.reward or r.id) .. "'")
+    end
     -- 2. a jump site is a normal/risk pair on one node; a route kicker belongs to a route; nothing else
     local sites, kickers = {}, {}
     for _, r in ipairs(t.ramps) do

@@ -77,7 +77,7 @@
     },
     {
       "id": "catwalk_cut_completion",
-      "name": "Catwalk Cut",
+      "name": "Overdrive Deck",
       "points": 200,
       "condition": "route",
       "target": "catwalk_cut"

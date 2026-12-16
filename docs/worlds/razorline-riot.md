@@ -140,6 +140,66 @@ Site, measured: a chord search over the whole lap (end angles, gain, clearance t
 
 Measured in the real engine (debug build, Xvfb, Bullet): see the task report. Not changed: AI logic, physics, weather, audio engine, `game.project`.
 
+## Shortcut B: OVERDRIVE DECK (Sprint 6 R02-T06, 2026-12-15/16)
+
+The second Razorline shortcut already existed: the raised steel deck with the risk jump is the **Catwalk Cut route**, `catwalk_cut` (3-4.7 m above the infield, a 22 m gap over a machinery pit, a landing platform and a descent that rejoins the road). It is exactly what
+the package describes, so no second route was added (a new one would have repeated route A's or this one's decision). It is a different decision from Cutline Alley: a deck with a jump against a ground corridor with a precise entry, 76 m of road and a mandatory gate between the two windows,
+no node and no gate in common, and no connection to the pit lane (345 m from the nearest pit lane point, the test demands more than 60 m; `tests/razorline_cut.lua` pins all of it).
+
+**Name.** The driver sees **OVERDRIVE DECK** (route name and label, the result entry `catwalk_cut_completion`, the challenge `dive_deep`). The **id stays `catwalk_cut`** (tests, navigation pin, results and saves key on it) and the section of the lap is still CATWALK CUT (owner decision, display name only).
+
+**Groove fix.** The overlay keyed the reward `catwalk_cut` while the route's reward key is `catwalk`, so the route paid the world default 22 instead of the documented 18. The key is `catwalk` now (Cutline Alley's `cutline` already matched), and `tests/track_elements.lua` demands a Groove entry under the reward key of every route of all five tracks.
+
+### The merge (R02-T06 follow-up: moved behind the hairpin)
+
+**Finding (first state, `0a166fe7` + rename).** In four 12-kart races the re-entry (nodes 250-259) held 25 of the 92 kart-to-kart touches and 8 of the 16 heavy ones (closing speed 8 m/s or more) of the whole lap, in every race, and every heavy contact of the two diagnostic runs lay at node 252: a deck kart
+(23-24 m/s) against a road kart (closing 9-16 m/s). The cause was the layout. The loop ends in an r16 hairpin (nodes 249-253, road heading 250 -> 189 degrees); the straight deck ended on the *outside* of that bend and its last 16 m lay across the outer half of the asphalt exactly where the road karts leave the hairpin,
+through a barrier opening of only 10 m. From the loop the exit showed late as a yellow rail behind the opening (`before/merge_from_loop-*.png`).
+
+**Change.** The deck joins the road nine nodes later, behind the hairpin, and follows the road on its last stretch:
+- `CUT_MERGE_NODES = 9` (`razorline_riot.py`): the new mark `cut_merge` (node 263) is the route's exit node (it was `cut_exit`, 254); the loop and every road node stay where they are. The chord grows from 123 m to 164 m, and the deck (climb, ramp, gap, landing, descent) turns 2.9 degrees about the fork, which moves the descent end 6 m
+  away from the road: the deck now meets the right edge of the road at node 252 at 5 degrees instead of crossing the hairpin apex at 40 degrees.
+- `MERGE_TAIL = 8` (`razorline_cut.py`): from node 255 the last route points follow the road, with the lateral offset easing (smoothstep) from the chord's 6.3 m to 0 at node 263. The deck therefore never closes on the road at more than 14 degrees and joins tangent (a straight chord reached the merge node at 20 degrees: `nav_graph.py` allows 20, the test 16).
+  The strip beside the road is the deck pieces of the generic route builder (flush, orange edge, yellow centre line); nothing new was modelled and no asset is used.
+- Gates: the window now ends at 263, so the gate behind it moves from 256 to 265, and the lap keeps its 24 gates: the one that went missing between the two shortcuts stands 3 nodes before the deck's fork (218, 33 m behind gate 211) because `tests/lap_integrity.lua` passes each gate on a 30 m detour and two gates 24 m apart broke it. The pit tests' gate orders 22-24 stay.
+  The route's `entry_gate` is 18 now (it was 17).
+- Content that sat in the longer window: the rain puddle #13 (node 264 -> 271) and the Razorline fog bank (node 264 -> 271, 18 m left) in `weather.json`, which the puddle planner and the atmosphere validator keep clear of routes. The recovery limit of the deck in `tests/lap_integrity.lua` is 29 m (measured 28.9 m, was 28): the deck joins 9 nodes later, so the landing maps 0.9 m earlier in the lap.
+- No AI rule, no physics, no new asset. Navigation pin re-pinned (`nav_ids.json`, route exit node and gate/respawn ids).
+- The Blender rebuild also re-rolled the random wear decals (`circuit_wear.py` draws from one sequence per track; the deck now has 19 legs instead of 11) in the chunks c01 and c09-c15 (0.1-0.3 % of their vertices, no props or geometry of the lap).
+
+**Result (12 karts, `foundation-smoke`, seed 731, three laps, real Bullet; before = `0a166fe7` state, after = this state):**
+
+| race | kart touches (whole lap) | touches at nodes 250-268 | heavy there (>= 8 m/s) | Overdrive Deck enter/complete/failed | Cutline Alley |
+|---|---|---|---|---|---|
+| dry, legendary_set | 84 -> 10 | 8 -> 2 | 3 -> **0** | 23 / 23 / 0 (12 of 12) | 22 / 22 / 0 |
+| dry, headliner | 6 -> 2 | 4 -> 0 | 1 -> **0** | 23 / 23 / 0 | 24 / 24 / 0 |
+| heavy rain, legendary_set | 64 -> 25 | 30 -> 2 | 3 -> **0** | 25 / 25 / 0 | 28 / 28 / 0 |
+| heavy rain, headliner | 30 -> 5 | 10 -> 1 | 2 -> **0** | 23 / 23 / 0 | 22 / 22 / 0 |
+
+All four finish (`FIELD PASS`), 0 recoveries, 0 route failures, no pit intrusion. The races are not deterministic and four are a sample; the places of the heavy contacts were the same in all four before, and none is left. A first experiment that only lowered the AI speed on the last deck metres (21 -> 18) brought 8 heavy contacts down to 5 and was dropped.
+One heavy contact remained in a race of the intermediate state (rain, node 260: a road kart at 23 m/s into a kart standing at 2.8 m/s), which is not a deck merge.
+
+Measured in the real engine (debug build, Xvfb, Bullet; scripted bots and a virtual gamepad pilot, not a human playtest). `cut-probe` = 17 scenarios, 36 m before the mouth to the next mandatory gate (now 265, was 256):
+
+| | dry | heavy rain |
+|---|---|---|
+| safe loop, AI pilot | 11.18 s | 11.42 s |
+| clean jump 22 m/s | 9.18 s (**+2.00 s**) | 9.15 s (**+2.27 s**) |
+| deliberate fall at 10 m/s, recovered | 18.50 s (**-7.32 s**) | 18.48 s (-7.06 s) |
+| fall at 14 m/s | 13.75 s (-2.57 s) | 13.77 s (-2.35 s) |
+| 18 m/s (minimum), 25 m/s, boosted 25 m/s | complete | complete |
+| heading error 0.12 rad (either side), entry offset 2.5 m | `failed:deck` / mouth wall | same |
+| 0.04 rad (blind to the landing), late steer | complete | complete |
+| gamepad pilot 22 m/s: deck vs road | 9.12 s vs 10.78 s (**+1.66 s**) | 9.12 s vs 11.78 s (**+2.66 s**) |
+| gamepad pilot 25 / 18 m/s | +1.62 s / +2.02 s | +2.75 s / +2.25 s |
+| gamepad pilot 14 / 10 m/s | falls, recovery (17.45 s / 22.80 s) | 14 m/s falls (17.47 s) |
+| 9 m angled entry (`dog90`) | `open`: no route credit, 9.97 s, 1 wall | `open`, 10.27 s, 1 wall |
+
+`lap-probe` (three laps, AI): novice 88.47 s, normal 80.10 s (unchanged, they take the safe loop), expert 72.03 s (it was 71.36 s: the deck is 41 m longer); both shortcuts used 3 of 3 laps, 0 recoveries. The risk is the jump itself and the entry line: a kart under about 16 m/s, one that arrives at an angle of 0.12 rad or one that misses the 9 m mouth by 2.5 m pays more than the route gains
+(a fall costs 2.4-7.3 s against a 1.7-2.7 s gain), a clean line pays every lap. The angled entry (`dog90`) lost its route credit in dry weather too; it still gets through.
+
+Not measured here: a human or a physical gamepad, the frame time (Xvfb is CPU rasterised), `./tools/riff-capacity check` (UNKNOWN, unchanged). `game.project` is untouched.
+
 ## Pace (normal bot 78 s, 1:10-1:20 for a normal driver)
 
 Measured with the real Bullet engine (`./tools/defold lap-probe --track razorline_riot`, AI-controlled player kart, parked field,
@@ -189,11 +249,11 @@ smoke requires (`jumps > 0`) and a risk/reward choice in the first seconds.
 
 HAUPTROUTE = SAFE, SHORTCUT = FASTER BUT RISKY. At the fork the safe loop (14 m wide, three drifting arcs, neutral light, burner pylons) swings out
 to the infield and back; the shortcut is a 5.8 m wide `bridge` route (`kind = "bridge"`) that runs straight across between the same two mandatory gates
-(`cut_entry` 221 -> `cut_exit` 254; no gate lies between, the validator rejects one). The route is built from the numbers in
+(`cut_entry` 221 -> `cut_merge` 263, R02-T06: the deck joins the road nine nodes behind the loop's hairpin; no gate lies between, the validator rejects one). The route is built from the numbers in
 `tools/asset_import/tracks/razorline_cut.py` (`CUT`); the kit modules of `razorline_dress_cut.py` read the same numbers, so retuning the cut moves the deck, the ramp
 and the dressing together.
 
-| s (m along the 123 m chord) | What | Gameplay |
+| s (m along the 164 m chord, R02-T06; it was 123 m) | What | Gameplay |
 | --- | --- | --- |
 | 0-12 | the mouth: flared to 9 m (`entry_width`), steel aprons, the SHORTCUT gate over it (`razor-cut-gate`: mast, razor crest, truss arm, lit billboard, hazard under-lights) | the entry gate for the route sits at 10.2 m |
 | 15 / 22 | two small kinks (0.8 m and -0.7 m, under 20 degrees), flush with the road (2.5 cm above the asphalt) | the technical line |
@@ -202,7 +262,8 @@ and the dressing together.
 | 52-74 | **THE GAP**, 22 m | a machinery pit under it: slag channel with fire, wrecked conveyors, a collapsed press, a crane gantry with chains, loads and a broken catwalk; its four side walls are collision boxes |
 | 74-87 | the landing platform with a torn rim, painted landing chevrons | the same 5.8 m as the deck |
 | 87-104 | the descent (two modules) back to the road level | 17 % grade |
-| 104-123 | flush with the main road: the merge | barrier openings from `Ctx.corridor_walls` |
+| 104-129 | flush, still on the straight chord: it leaves the outside of the hairpin and meets the road's right edge at node 252 (5 degrees) | the barrier opening (nodes 250-255, `Ctx.corridor_walls`) |
+| 129-164 | the merge strip: the last 8 nodes follow the road (`MERGE_TAIL`, a smoothstep of the lateral offset from 6.3 m to 0), 14 degrees at most against the road, tangent at node 263 | an acceleration lane on the inside of the first ring sweeper, 35 m long |
 
 **Numbers (measured, real engine, `./tools/defold cut-probe --track razorline_riot`, 13 scenarios, all as expected).** A kart needs about 17 m/s at the lip; the flight is
 1.2-1.3 s and 23-30 m long. 18 m/s lands on the platform, 22 and 25 m/s land in its middle, at the 38 m/s boost cap the kart lands on the descent deck (overshooting is never

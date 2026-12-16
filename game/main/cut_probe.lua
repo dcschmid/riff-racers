@@ -3,6 +3,7 @@
 -- along the route polyline like the AI does, and the trial reports how the jump ended. Never enabled in normal play (tools/validation/cut_probe.py).
 --   speed    approach speed held by the pilot (m/s)       lateral  start offset from the route line (m, right+)
 --   yaw      heading error at the start (rad)             blind    stop steering from this chord distance on (m); the heading error then stays
+--   sighted  take the wheel back from this chord distance on (m): a blind run over the whole route is a straight line, and the Overdrive Deck's tail follows the road (R02-T06)
 --   boost    1 = a boost (drift tier or pad) of 9 m/s for 1.2 s is applied at the start
 --   route    route id (default: the first route of the track)            back  metres between the start and the route mouth (default 36)
 --   after    1 = time the next mandatory gate: a fall into the pit is recovered at once (the best case of a deliberate fall) and, after the verdict,
@@ -141,7 +142,7 @@ function M.controls(p,session,dt)
         remaining=remaining-len*(1-u); i=i+1; u=0
     end
     local steer=util.clamp(util.angle(util.atan2(tx-k.x,tz-k.z)-k.yaw)*2,-1,1)
-    if p.o.blind and p.s>=p.o.blind then steer=0 end
+    if p.o.blind and p.s>=p.o.blind and not (p.o.sighted and p.s>=p.o.sighted) then steer=0 end
     local target=p.o.target or p.o.speed or 22
     return {throttle=k.speed<target and 1 or 0,brake=k.speed>target+2 and .35 or 0,steer=steer,drift=false,jump=false}
 end

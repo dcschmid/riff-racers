@@ -81,7 +81,8 @@ local function trial(o)
             remaining=remaining-len*(1-u); i=i+1; u=0
         end
         local steer=util.clamp(util.angle(util.atan2(tx-k.x,tz-k.z)-k.yaw)*2,-1,1)
-        if o.blind and (k.x-p0.x)*ux+(k.z-p0.z)*uz>=o.blind then steer=0 end
+        local along=(k.x-p0.x)*ux+(k.z-p0.z)*uz
+        if o.blind and along>=o.blind and not (o.sighted and along>=o.sighted) then steer=0 end      -- `sighted`: the wheel is back in hand once the kart is down (the tail of the route follows the road, a straight line does not)
         runtime.step(s,{throttle=k.speed<o.speed and 1 or 0,brake=k.speed>o.speed+2 and .35 or 0,steer=steer,drift=false,jump=false},1/60,false)
         harness.clamp_walls(track,k,s)
         if r.complete>0 and ((k.x-p0.x)*ux+(k.z-p0.z)*uz)>110 then break end
@@ -103,9 +104,9 @@ for _,v in ipairs({10,14}) do
     check(r.enter==1,'a kart that commits to the deck and falls short entered the route once ('..r.enter..')')
 end
 -- Angles and offsets: a small heading error is forgiven, a large one is not; nothing lets the route complete without the jump.
-for _,e in ipairs({-.04,.04}) do check(trial({speed=22,yaw=e,blind=0}).complete==1,'a heading error of '..e..' rad is forgiven') end
+for _,e in ipairs({-.04,.04}) do check(trial({speed=22,yaw=e,blind=0,sighted=100}).complete==1,'a heading error of '..e..' rad is forgiven') end
 for _,e in ipairs({-.12,.12}) do
-    local r=trial({speed=22,yaw=e,blind=0})
+    local r=trial({speed=22,yaw=e,blind=0,sighted=100})
     check(r.complete==0,'a heading error of '..e..' rad misses the deck')
 end
 -- The safe loop: the mouth is flared (9 m) and the first metres of the route lie on the main road, so a kart that only drives the loop crosses the mouth gate. It must never
@@ -190,5 +191,60 @@ local function committed(speed,personality_id)
 end
 check(not committed(10,3) and not committed(14,3),'a slow bot stays on the safe loop')
 check(committed(20,3) and committed(24,3),'a fast bot takes the shortcut')
+-- R02-T06 OVERDRIVE DECK: the player-facing name of this route is OVERDRIVE DECK, its id stays `catwalk_cut` (tests, nav pin, results and saves key on it).
+check(route.id=='catwalk_cut' and route.name=='OVERDRIVE DECK' and route.label=='OVERDRIVE DECK','the route is shown as OVERDRIVE DECK under the stable id catwalk_cut')
+-- It is a different decision from Cutline Alley (the Razorline route B must not repeat route A): another kind (a raised bridge deck with a jump against a ground corridor),
+-- its own stretch of the lap with a mandatory gate and at least 60 m of main road between the two windows, and the two never share a node.
+local other
+for _,r in ipairs(track.shortcuts) do if r.id=='cutline_alley' then other=r end end
+check(other and other.kind=='corridor' and route.kind=='bridge','Overdrive Deck (bridge deck) and Cutline Alley (ground corridor) are different kinds of decision')
+check(route.exit_node<other.node,'the Overdrive Deck ends before Cutline Alley begins')
+local between=0
+for node=route.exit_node,other.node-1 do between=between+track.points[node].length end
+check(between>=60,'at least 60 m of main road lie between the two shortcut windows ('..string.format('%.0f',between)..' m)')
+local gate_between=false
+for _,g in ipairs(track.checkpoints) do if g.node>=route.exit_node and g.node<=other.node then gate_between=true end end
+check(gate_between,'a mandatory gate stands between the two shortcut windows')
+-- No way to cut the lap through the pit lane: the pit lane's entry..exit nodes and every pit lane point stay far from the deck, and the deck's gate window holds no pit node.
+local pit=track.pitlane
+local inside_pit=function(node) return node>=pit.entry_node or node<=pit.exit_node end
+check(not inside_pit(route.node) and not inside_pit(route.exit_node),'the Overdrive Deck lies outside the pit lane window of the lap')
+local nearest=math.huge
+for _,p in ipairs(route.points) do
+    for _,q in ipairs(pit.points) do nearest=math.min(nearest,math.sqrt((p.x-q.x)^2+(p.z-q.z)^2)) end
+end
+check(nearest>60,'the deck stays more than 60 m from every pit lane point ('..string.format('%.0f',nearest)..' m)')
+-- The re-entry ends tangent to the road and flush with it: the last 19 m of the deck lie on the asphalt, and the last segment heads within 10 degrees of the road at the merge node.
+local q,r=route.points[#route.points-1],route.points[#route.points]
+local heading=math.deg(util.atan2(r.x-q.x,r.z-q.z))
+local road=track.points[route.exit_node]
+local road_heading=math.deg(util.atan2(road.dx,road.dz))
+local turn=math.abs((heading-road_heading+180)%360-180)
+check(turn<=10,'the deck ends within 10 degrees of the road heading ('..string.format('%.1f',turn)..')')
+check(math.abs(q.y)<.05 and math.abs(r.y)<.05,'the last two route points lie flush with the road')
+-- R02-T06: the merge lies behind the loop's r16 hairpin, not at its apex. The loop ends at `cut_exit` (the road then turns right, 2.5 degrees a node); the deck joins at least 8 nodes later,
+-- and from there it follows the road: no segment of its last 40 m closes on the road at more than 16 degrees (a straight deck met it at 20 and crossed the apex at 40).
+check(track.marks.cut_merge==route.exit_node and route.exit_node-track.marks.cut_exit>=8,'the deck joins the road '..(route.exit_node-track.marks.cut_exit)..' nodes behind the end of the loop')
+local worst=0
+for i=#route.points-9,#route.points-1 do
+    local a,b=route.points[i],route.points[i+1]
+    local best,node=math.huge,1
+    for n=route.exit_node-10,route.exit_node do
+        local p=track.points[n]
+        local d=(p.x-a.x)^2+(p.z-a.z)^2
+        if d<best then best,node=d,n end
+    end
+    local p=track.points[node]
+    local off=math.abs((math.deg(util.atan2(b.x-a.x,b.z-a.z))-math.deg(util.atan2(p.dx,p.dz))+180)%360-180)
+    worst=math.max(worst,off)
+end
+check(worst<=16,'the last nine segments of the deck close on the road at '..string.format('%.1f',worst)..' degrees at most')
+check(route.exit_node-route.node>=40,'the route window covers the climb, the jump and the merge ('..(route.exit_node-route.node)..' nodes)')
+-- The Groove reward is the 18 the overlay documents (it paid the world default 22 while the overlay key was `catwalk_cut` and the route's reward key is `catwalk`).
+local catalog=require 'game.content.catalog'
+local overlay=require 'game.core.overlay'
+local entry=catalog.track('razorline_riot')
+local groove=overlay.apply(catalog.world(entry.world_id).config,entry.overlay).groove
+check(route.reward=='catwalk' and groove.routes.catwalk==18 and groove.routes.catwalk~=groove.route,'the Overdrive Deck pays its own Groove reward of 18, not the world default ('..tostring(groove.route)..')')
 print('RAZORLINE CUT PASS: '..checks..' route structure, jump, speed, angle, credit and AI assertions')
 return checks

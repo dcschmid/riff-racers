@@ -106,8 +106,8 @@
       },
       {
         "id": "dive_deep",
-        "display_name": "Cut the Catwalk",
-        "description": "Complete the Catwalk Cut.",
+        "display_name": "Overdrive Deck",
+        "description": "Complete the Overdrive Deck.",
         "condition": "route",
         "target": "catwalk_cut",
         "reward": {
