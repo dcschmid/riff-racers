@@ -1,11 +1,11 @@
 {
   "c01_arena": {
-    "objects": 475,
-    "triangles": 269158
+    "objects": 476,
+    "triangles": 274550
   },
   "c02_alley": {
-    "objects": 255,
-    "triangles": 184916
+    "objects": 256,
+    "triangles": 186104
   },
   "c03_alley": {
     "objects": 155,

@@ -1130,6 +1130,22 @@
       "modifications": "The Riot Gap of the Overdrive Deck: a 6 x 2.4 x 1.2 m steel abutment with a hazard-striped lip under the landing platform, and the RIOT GAP name board (warm white letters, crimson frame, hazard stripes) hung from the crane gantry on two chains; one Surface material with COLOR_0 vertex colours, no textures, 533 triangles, one mesh; assets/source unchanged."
     },
     {
+      "id": "razorline-riot-container-kick-r02-t08",
+      "creator": "Project contributors",
+      "license": "LicenseRef-Project-Original",
+      "source": "Blender master assets/blender/metal/razor-container-kick.blend, made in the live Blender MCP session (Sprint 6 R02-T08); original geometry, lettering from a Blender text curve converted to mesh; no third-party geometry",
+      "output": "assets/processed/metal/razor-container-kick.glb",
+      "modifications": "The name board of the Container Kick (the twin start-straight ramps): a three-container mast (crimson, steel, black; corrugated sides, door faces) on a hazard-striped service plate, a truss arm 17.8 m long with a beacon at its tip, and the CONTAINER KICK board (warm white letters, crimson frame, hazard band) on two chains; 5,392 triangles, one Surface material with COLOR_0 only, glTF +Z = travel, board face towards the oncoming driver, origin at the mast foot, no collider. assets/source unchanged."
+    },
+    {
+      "id": "razorline-riot-kick-plates-r02-t08",
+      "creator": "Project contributors",
+      "license": "LicenseRef-Project-Original",
+      "source": "Blender master assets/blender/metal/razor-kick-plates.blend, made in the live Blender MCP session (Sprint 6 R02-T08); original geometry, no third-party geometry",
+      "output": "assets/processed/metal/razor-kick-plates.glb",
+      "modifications": "Three flat service plates (3.6 x 2.1 m, 3 cm high) with a hazard-striped border, a crimson chevron in the direction of travel and four rivet plates each, for the free strip between the Container Kick ramps; 1,188 triangles, one Surface material with COLOR_0 only, glTF +Z = travel, origin at the centre of the group, no collider. assets/source unchanged."
+    },
+    {
       "id": "razorline-riot-pit-lane-kit",
       "creator": "Project contributors",
       "license": "LicenseRef-Project-Original",

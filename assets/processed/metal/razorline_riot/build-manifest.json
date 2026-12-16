@@ -1,5 +1,5 @@
 {
-  "track_geometry_sha256": "3c64b9f18f8941a08f4c487a29690c3ff5d74bdd7a17178bed2791b151b01244",
+  "track_geometry_sha256": "8471b5071e29c900b5e3a8df28c45e3b20dff315baa965ed1e04cc7da0f36777",
   "landmark_sources_sha256": {
     "assets/processed/metal/iron-barrier-a.glb": "cc34de347d9b2513fb806da15cf64932edda2818f3742ee809f9567f2044328b",
     "assets/processed/metal/iron-flame-grate.glb": "21fc9b8c453e6df3cffa4d05c7a50de111b4d3dc78e497d193fc0b94316fb163",
@@ -42,6 +42,7 @@
     "assets/processed/metal/razor-bridge-pier.glb": "9967fddd21032eb711f073b98f2d0872d26b0af9bac5579b93b23487e599b829",
     "assets/processed/metal/razor-bridge-stays.glb": "60b704d9386be713aaaf2d539f738345a731df211e5d26be9937e305f8bfb73d",
     "assets/processed/metal/razor-bridge-truss.glb": "46aad0f6b2c7f9ca2931cf8a77d90ba91adfe69498046791caa475509ea0bc1b",
+    "assets/processed/metal/razor-container-kick.glb": "e1b0de7187482f5af2e839b2fc1ec670d03450806b003e91bc62375eaa246005",
     "assets/processed/metal/razor-core-chains.glb": "de65e092584259c69b3dd301ee1162b20feff159eb7d99c07eadefa4a4536905",
     "assets/processed/metal/razor-cut-climb.glb": "d2a1e7e4bb34ec1f19106dd03ed729769d2d196a7ccf143b6a2cb7db5bc39cd1",
     "assets/processed/metal/razor-cut-crane.glb": "f9e432aed838ae6db09f43c505a87053388f991710af0919593f3f123c6e86bb",
@@ -50,6 +51,7 @@
     "assets/processed/metal/razor-cut-pit.glb": "d6dbbaba38be076c46883a6536f0cad56e9bd9f476dc0c2c07fee301d2bd7000",
     "assets/processed/metal/razor-cut-ramp.glb": "edd7c51e2beecb8c8556bdee94b3dbc8782cd2e16c1a2f67de8bf44a632e55ac",
     "assets/processed/metal/razor-garage.glb": "2e1b67a5f9ac96c1191b4cba1a607581a5f4cfade3b6a9f77b66e1305dd47d20",
+    "assets/processed/metal/razor-kick-plates.glb": "c5b89bbe52c487f7323b291a7498738572a209969571aae89efb77060c882498",
     "assets/processed/metal/razor-pit-stand.glb": "ed8fd4baa8aaec76c833c7b479432fd6e45333e14196bb274a0e14207ad438dc",
     "assets/processed/metal/razor-press-frame.glb": "af6d2ca70e3686e004acdc8ec0b8965ab2d9dd4c8aec569e331c73670dad82ab",
     "assets/processed/metal/razor-riot-gap.glb": "8bd9f927bf477b420248cf31de6974ae9e2ad677aced781ba931e3bd44f9ba19",
@@ -118,8 +120,8 @@
     "track_geometry": "eb6c64dcc3f42592bea8363a97046bc9c5f4bdb5aae706f06468fb0b4983fa3e"
   },
   "chunk_triangles": {
-    "c01_arena": 269158,
-    "c02_alley": 184916,
+    "c01_arena": 274550,
+    "c02_alley": 186104,
     "c03_alley": 70150,
     "c04_bridge": 86100,
     "c05_bridge": 69696,

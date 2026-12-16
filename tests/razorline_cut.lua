@@ -48,6 +48,41 @@ do
     local face=along-box.size[3]/2-gap       -- metres inside the platform
     check(face>=1.0 and face<=2.0,'the abutment face is past any contact with a landed kart and still under the near end of the platform')
 end
+-- The Container Kick (R02-T08): the twin ramps on the start straight are the second jump of the lap, independent of the Riot Gap. This pins what the real-engine ramp trials
+-- (tools/validation/ramp_probe.py, kicker_normal / kicker_risk) were measured on: a road pair far from the first jump, clear of the pit exit, a free strip between the ramps
+-- (the bypass), landing strips on the road, nothing of the name board on or beside the road.
+do
+    local normal,risk
+    for _,r in ipairs(track.ramps) do if r.id=='kicker_normal' then normal=r elseif r.id=='kicker_risk' then risk=r end end
+    check(normal and risk and normal.node==risk.node and not normal.route and not risk.route,'the Container Kick is a ramp pair on the road, not a route ramp')
+    local at=track.points[risk.node]
+    local ahead=(track.points[route.node].distance-at.distance)%track.length
+    check(ahead>=500 and track.length-ahead>=500,'the Container Kick lies far from the Riot Gap on the lap ('..string.format('%.0f',ahead)..' m ahead of the fork, '..string.format('%.0f',track.length-ahead)..' m behind it)')
+    local pit_exit=track.pitlane.exit_node
+    check(risk.node-pit_exit>=3 and risk.node-pit_exit<=8,'the pit exit merges 3-8 nodes before the ramps, never on them')
+    local lo,hi=normal.offset+normal.width/2,risk.offset-risk.width/2
+    check(hi-lo>=4.4,'the strip between the ramps is the bypass and stays at least 4.4 m wide ('..string.format('%.1f',hi-lo)..' m)')
+    local half=at.width/2+(at.shoulder or track.shoulder)
+    for _,z in ipairs(track.landing_zones) do
+        if z.ramp==normal.id or z.ramp==risk.id then
+            check(math.abs(z.offset)+z.width/2<=half,z.id..' lies on the road')
+            check(z.start>0 and z.finish>z.start,z.id..' starts after the ramp')
+        end
+    end
+    for _,h in ipairs(track.timed_hazards or {}) do
+        check(not (h.node>=risk.node-6 and h.node<=risk.node+11),'no timed hazard in the ramps or their landing strips ('..tostring(h.id)..')')
+    end
+    local board
+    for _,l in ipairs(track.landmarks) do if l.id:find('^kick_board') then board=l end end
+    check(board and not board.collision_boxes,'the Container Kick name board is a landmark without a collider')
+    check(board and math.abs(board.position.x-at.x)>=half+1.5,'its mast stands beyond the barrier line (nothing of it on or beside the road)')
+    -- the service plates lie flat in the strip between the ramps and add no collider (the strip stays what S5-22 measured)
+    local plates
+    for _,l in ipairs(track.landmarks) do if l.id:find('^kick_plates') then plates=l end end
+    check(plates and not plates.collision_boxes,'the Container Kick service plates are a landmark without a collider')
+    check(plates and plates.position.x-1.8>=normal.offset+normal.width/2-0.8 and plates.position.x+1.8<=risk.offset-risk.width/2+0.8,'the plates (3.6 m wide) lie inside the strip between the ramp bodies, not on a ramp')
+    check(plates and math.abs(plates.position.z-track.points[risk.node].z)<=2.5,'the plates lie at the ramps')
+end
 for _,g in ipairs(track.checkpoints) do check(not (route.node<g.node and g.node<route.exit_node),'no mandatory gate lies inside the cut') end
 local main=0
 for node=route.node,route.exit_node-1 do main=main+track.points[node].length end

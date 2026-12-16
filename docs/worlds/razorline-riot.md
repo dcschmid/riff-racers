@@ -264,29 +264,6 @@ Measured in the real engine (debug build, Xvfb, Bullet; scripted bots and a virt
 
 Not measured here: a human or a physical gamepad, the frame time (Xvfb is CPU rasterised), `./tools/riff-capacity check` (UNKNOWN, unchanged). `game.project` is untouched.
 
-## Jump J1: RIOT GAP (Sprint 6 R02-T07, 2026-12-16)
-
-The Riot Gap is the risk jump of the Overdrive Deck (route ramp `cut_kicker`, 22 m gap between the ramp on the raised deck and the landing platform). It already existed (a route jump on a shortcut counts as a jump), so no second one
-was built: the safe loop is the bypass, the pit lane is on the other side of the track, checkpoints, respawns, groove and jump effects are the existing ones. It gained its name in the world and a closed pit end.
-
-**Defect found and fixed.** The pit's end wall is 1.8 m high, the platform deck is 3 m high and was open underneath. A kart at about 16-16.7 m/s at the fork cleared the wall and drove on *under* the platform (route failed, but the kart
-passed through the platform's face and lost only +0.7 s). Now an abutment (6 x 2.4 x 3 m, from the pit end into the platform's first 1.5 m) closes it: up to 16.7 m/s the kart falls into the pit, from 16.8 m/s it lands. The height and depth were
-measured, not derived: 2.7 m, or a 1-2 m deep block, let a kart clip the top, lose speed and drop underneath again.
-
-**Name.** `razor-riot-gap` hangs the RIOT GAP board from the crane gantry, readable from the climb; the underside is 13.2 m up because the chase camera reaches 11.7 m over the gap.
-
-**Speeds** (scripted route pilot, real engine, `cut-probe`; speed held from 36 m before the mouth):
-
-| speed | result |
-| --- | --- |
-| 10-15.5 m/s | falls into the pit, recovered |
-| 16-16.7 m/s | stops at the abutment under the platform's near end, recovered |
-| 16.8 m/s and up, boost included | lands (the flight is the same as without the abutment) |
-
-`cut-probe` pins it with `short_16`, `short_16_6` (the kart must be stopped) and `clear_17_5` (no speed lost in flight); `tests/razorline_cut.lua` pins the abutment. The AI takes off at 24-26 m/s and is not affected.
-The time cost of such a narrow miss is unchanged (timed, `after=1`: 11.90-12.07 s against 11.18 s on the safe loop, about +0.7-0.9 s; a fall at 10 m/s costs 7.3 s): the fix stops the kart passing through the platform, it does not make the miss dearer.
-Unchanged from before: a marginal jump (about 16.8-17 m/s) is snapped up onto the deck from more than 1 m below it, and can clip the pit's end wall.
-
 ## Pace (normal bot 78 s, 1:10-1:20 for a normal driver)
 
 Measured with the real Bullet engine (`./tools/defold lap-probe --track razorline_riot`, AI-controlled player kart, parked field,
@@ -325,12 +302,26 @@ Twelve beats (4.09 s at 176 BPM): a pilot flame, a blinking beacon 8 m ahead and
 never a stop. Hardware (`razorline_hazards.py`): the `iron-flame-grate` nozzle plate and the `iron-pyro-rack` gas rack of the Iron Chorus kit, the Razorline flame (`flame-riot` and its core, stretched with the hazard), a `razor-beacon`. The press row C moved one node (5 m) down the road
 (it stood two nodes behind gate 16).
 
-## Jump: RIOT KICKER
+## Jump J2: CONTAINER KICK (Sprint 6 R02-T08, 2026-12-16; the twin ramps `kicker_normal` / `kicker_risk`, formerly "Riot Kicker")
 
 Two ramps on the flat start straight (node 25, 90 m after the first grid mark; node 21 until 2026-12-08, moved so the longer pit lane merges ahead of them) between burner pylons, both on steel bodies with a 4.6 m free strip between them (corrective pass: a wide safe ramp on the left (6.2 m wide,
 1.9 m high, impulse 7.0, clean landing) and a narrow one on the right (4.4 m wide, 3.2 m high, impulse 9.5) whose landing strip 30-48 m later pays a
 *perfect landing* (14 Groove and a 9 m/s, 1 s boost). Nothing is fatal; a missed strip only loses the bonus. It gives the race the one jump the shared race
 smoke requires (`jumps > 0`) and a risk/reward choice in the first seconds.
+
+**R02-T08: this is the second, independent, optional jump of the track.** The Riot Gap (J1, route ramp `cut_kicker` on the Overdrive Deck, node 221 on) is a route jump over a pit; the Container Kick is a road ramp pair on the start straight. They share no physics point, no node window, no landing zone (on the 1940 m lap the Kick lies at 148 m and the Gap's fork at 1177 m: 1028 m apart one way, 912 m the other), and neither depends on the other. The bypass is the 4.6 m free strip between the ramps (and, for the safe ramp, the whole 16.5 m road): a kart that takes neither ramp loses nothing (road22 7.7 s against 7.5 s over the risk ramp at 22 m/s and 7.7 s over the safe ramp).
+
+**Name and visibility.** The driver sees **CONTAINER KICK**: a name board (`razor-container-kick`, original Blender module, 5392 triangles, no collider) hangs on a 17.8 m truss arm from a three-container mast (crimson / steel / black, hazard-striped service plate under it) at x +13.2, 5 nodes (27-29 m) before the ramps, its board 6.9-10.1 m up, so the chase camera (5.5 m, 11.7 m only in the air) sees it on the approach and never has it in front of the kart. The ids stay `kicker_normal` / `kicker_risk` (display name only, as with `catwalk_cut` in R02-T06). Three flat hazard-striped **service plates** (`razor-kick-plates`, 3 cm high, 1,188 triangles, no collider) lie in the 4.6 m strip between the ramp bodies (x +0.4, 140.3-147.0 m, crimson chevrons in the direction of travel), so the jump reads as "between the service plates" while the bypass and its width are unchanged; the cheeks stay as they were. The pit exit merges 3 nodes before the ramps from the driver's right (the pit lane lies at x -4 to -12); the mast stands on the driver's left (x +13.2), beyond the 11.2 m barrier line.
+
+**Ramp trials** (`tools/validation/ramp_probe.py`, real engine, scripted pilot, dry and heavy rain identical):
+
+| ramp | result |
+|---|---|
+| `kicker_normal` | clean in all 14 scenarios (12-25 m/s, +-2.2 m / +-4.4 m lateral error, late steer, fall at 12/14 m/s), 0 wall contacts; clean landing from 15 m/s |
+| `kicker_risk` | jumps at every speed (air 1.37 s, impact 12.6-12.9 m/s); perfect landing from 19 m/s; 22 m/s: 7.5 s |
+| `kicker_risk`, oblique approach (heading error 0.2 rad or a diagonal from the middle of the road in the last 20 m) | the left cheek of the risk ramp's steel body is hit head-on (impact 17.5-21 m/s, +0.4-1.2 s); the oblique *landing* hits nothing |
+
+**Known and unchanged (decision needed):** the steel bodies' cheeks (`rampbody0..3`, 1 m high wall boxes made by the shared `track_geometry.ramp_supports`) are hit head-on by pack karts: 12-13 hits at 20-23 m/s in two 12-kart races (rain, seed 731), always at node 24 on `rampbody2`, the same hotspot `docs/final-race-polish-2.md` names. The cause is lane keeping (a committed AI route skips `nav.ramp_lane`), not the ramps; a cheek taper in the generator would rebake all five tracks, and moving the risk ramp outwards changes the engine-measured free strip pinned by S5-22. Neither was done in T08.
 
 ## Shortcut: CATWALK CUT (Polish 3: the risk jump)
 

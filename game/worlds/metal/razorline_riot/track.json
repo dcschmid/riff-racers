@@ -6854,6 +6854,26 @@
    ]
   },
   {
+   "id": "kick_board_1",
+   "asset": "assets/processed/metal/razor-container-kick.glb",
+   "position": {
+    "x": 13.2,
+    "y": 0.0,
+    "z": 113.0
+   },
+   "yaw": 0.0
+  },
+  {
+   "id": "kick_plates_1",
+   "asset": "assets/processed/metal/razor-kick-plates.glb",
+   "position": {
+    "x": 0.4,
+    "y": 0.0,
+    "z": 143.695
+   },
+   "yaw": 0.0
+  },
+  {
    "id": "arena_banner_1",
    "asset": "assets/processed/metal/riot-banner-b.glb",
    "position": {
@@ -16227,6 +16247,7 @@
   "assets/processed/metal/razor-bridge-pier.glb",
   "assets/processed/metal/razor-bridge-stays.glb",
   "assets/processed/metal/razor-bridge-truss.glb",
+  "assets/processed/metal/razor-container-kick.glb",
   "assets/processed/metal/razor-core-chains.glb",
   "assets/processed/metal/razor-cut-climb.glb",
   "assets/processed/metal/razor-cut-crane.glb",
@@ -16235,6 +16256,7 @@
   "assets/processed/metal/razor-cut-pit.glb",
   "assets/processed/metal/razor-cut-ramp.glb",
   "assets/processed/metal/razor-garage.glb",
+  "assets/processed/metal/razor-kick-plates.glb",
   "assets/processed/metal/razor-pit-stand.glb",
   "assets/processed/metal/razor-press-frame.glb",
   "assets/processed/metal/razor-riot-gap.glb",

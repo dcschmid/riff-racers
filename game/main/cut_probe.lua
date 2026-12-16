@@ -42,7 +42,13 @@ local function line_run(session,o,spec)
     track.laps=3
     session.race.phase="racing"
     local p={spec=spec,o=o,line=true,time=0,tick=0,credited={},walls=0,recovery=0,last=d.passed,goal=track.points[o.end_node]}
-    events.on(session.bus,"wall_contact",function(data) if data.driver_id==1 and (data.impact_speed or 0)>1.5 then p.walls=p.walls+1 end end)
+    events.on(session.bus,"wall_contact",function(data)
+        if data.driver_id==1 and (data.impact_speed or 0)>1.5 then
+            p.walls=p.walls+1
+            -- R02-T08: where and how hard (a count alone cannot tell a cheek graze from a barrier hit); the first three only
+            if p.walls<=3 then print(string.format("CUT_LINE_WALL t=%.2f impact=%.1f tangent=%.1f contact=%s at=%.1f,%.1f,%.1f kart=%.1f,%.1f,%.1f",p.time,data.impact_speed,data.tangent_speed or 0,tostring(data.contact_id),data.px or 0,data.py or 0,data.pz or 0,session.karts[1].x,session.karts[1].y,session.karts[1].z)) end
+        end
+    end)
     events.on(session.bus,"recovery",function(data) if data.driver_id==1 then p.recovery=p.recovery+1; p.rec=string.format("%s@%.1f,%.1f,%s,t%.1f",tostring(data.reason),data.x or 0,data.z or 0,tostring(data.surface),p.time) end end)
     -- What the jumps of a racing-line run did (Sprint 5 S5-21, tools/validation/ramp_probe.py): takeoffs, the first landing's zone and quality, the first flight's air time and touch-down impact.
     p.jumps,p.landings=0,{}

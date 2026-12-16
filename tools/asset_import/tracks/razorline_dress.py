@@ -33,6 +33,12 @@ SIZE.update({'riot-gantry': (41.2, 5.9), 'riot-flame-pylon': (3.4, 3.4),
              'riot-container-stage': (57.0, 23.0)})       # clearance footprints (the pylons stand in front of the terraces)
 STANDS = [('riot-stand-e-c', 16.4, 8.6), ('riot-stand-f-c', 16.4, 7.9), ('riot-stand-e-b', 16.4, 8.6), ('riot-stand-f-b', 16.4, 7.9),
           ('riot-stand-e-d', 16.4, 8.6), ('riot-stand-f-d', 16.4, 7.9)]   # Polish 3 terraces: six tiers of 13 individual fans (stand-f is roofed). R02-T04: three meshes per type (-c as built, -b and -d mirrored), each with its own shirt colours inside the Razorline family; the rainbow originals are no longer placed
+SIZE['razor-container-kick'] = (20.7, 6.8)          # origin = the mast foot; the arm reaches 17.8 m towards the road (-X), the board hangs at x -16.3 ... -9.3
+SIZE['razor-kick-plates'] = (3.6, 6.7)           # three flat hazard-striped service plates, 3 cm high, visual only (no collider)
+KICK_STRIP = 0.4            # lateral centre of the free strip between the ramp bodies (-1.9 ... +2.7 m, pinned S5-22); the plates lie 0.5 m inside it on both sides
+KICK_PLATES_ALONG = 1.15    # plate group centre behind the ramps' node: the bodies' cheeks run 139.8-147.5 m, the group covers 140.3-147.0 m
+KICK_MAST = 13.2            # CONTAINER KICK (R02-T08): lateral position of the container mast that carries the name board of the twin ramps (the barrier line is at 11.2 m)
+KICK_BEFORE = 5             # nodes before the ramps (27-29 m ahead of the ramps' mouths): the pit exit merges on the other side, and the chase camera only rises with the kart in the air, far behind it
 GANTRY_TOWER = 17.3          # lateral offset of the riot-gantry towers; burner nozzles stand 15.5 m above the road
 PYLON_TOP = 9.2              # nozzle height of riot-flame-pylon
 BRIDGE_PIER_SCALE = 24.2     # width of razor-bridge-pier as built (scaled to the deck width), height 10.05 m
@@ -210,6 +216,14 @@ def dress(P, ctx):
     kicker = track['ramps'][0]['node']
     for side in (-1, 1):                                                  # burner pylons flank the Riot Kicker's flight path
         pylon(P, 'kicker_pylon', kicker + 3, side * (P.edge(kicker + 3) + 3.4), 1.3, spans=True)
+    # CONTAINER KICK: the name board hangs on an arm from a container mast on the driver's left of the straight (x +13.2, opposite the pit: beyond the barrier, so nothing of it stands on or beside the road); the
+    # arm is 17.8 m long and carries the board over the free strip between the ramps, 6.9 m up (the chase camera rides at 5.5 m)
+    kick_node = kicker - KICK_BEFORE
+    if P.at_node('kick_board', 'razor-container-kick', kick_node, KICK_MAST, face='forward', spans=True):
+        mx, mz, _ = at(nodes, kick_node, 0, KICK_MAST)
+        P.occupied.append((mx, mz, 4.2))                                  # the mast's footprint (5.2 x 6.8 m plate): scenery keeps out
+    # service plates flat on the road between the ramps (the bypass): the jump reads as "between service plates" without a single metre of collider, so the free strip stays what it was
+    P.at_node('kick_plates', 'razor-kick-plates', kicker, KICK_STRIP, along=KICK_PLATES_ALONG, face='forward', spans=True)
     for k, node in enumerate(along(ctx, lo + 12, m['arena_end'] - 2, 28)):
         for side in (-1, 1):
             name = 'ab'[(k + (side > 0)) % 2]
