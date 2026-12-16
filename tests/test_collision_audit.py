@@ -590,7 +590,7 @@ class RazorlineAuditTest(unittest.TestCase):
     def test_hazards_pass_the_fairness_gate(self):
         self.assertEqual(expanded.check(self.track), [])
         kinds = sorted(h['kind'] for h in self.track['timed_hazards'])
-        self.assertEqual(kinds, ['burst'] * 2 + ['press'] * 6)
+        self.assertEqual(kinds, ['burst'] * 2 + ['gate'] * 2 + ['press'] * 6)       # R02-T09: the two Razorline Shutters are `gate` hazards
         beat = 60 / 176
         for h in self.track['timed_hazards']:
             self.assertAlmostEqual(h['period'] / beat, round(h['period'] / beat), delta=.02, msg=h['id'] + ' is off the beat grid')

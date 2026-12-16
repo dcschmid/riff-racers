@@ -1130,6 +1130,14 @@
       "modifications": "The Riot Gap of the Overdrive Deck: a 6 x 2.4 x 1.2 m steel abutment with a hazard-striped lip under the landing platform, and the RIOT GAP name board (warm white letters, crimson frame, hazard stripes) hung from the crane gantry on two chains; one Surface material with COLOR_0 vertex colours, no textures, 533 triangles, one mesh; assets/source unchanged."
     },
     {
+      "id": "razorline-riot-shutter-gantry-r02-t09",
+      "creator": "Project contributors",
+      "license": "LicenseRef-Project-Original",
+      "source": "Blender master assets/blender/metal/razor-shutter-gantry.blend, made in the live Blender MCP session (Sprint 6 R02-T09); original geometry (boxes and bars with per-face vertex colours); no third-party geometry",
+      "output": "assets/processed/metal/razor-shutter-gantry.glb",
+      "modifications": "The cantilever gantry of the H1 Razorline Shutters: a 20 m beam with a hazard-striped inner section, an outer pylon, two portal posts at the barrier line, knee braces and an end cap; 456 triangles, one Surface material with COLOR_0 only, glTF +Z towards the road, origin at the barrier line, no collider. The sliding leaf is the unchanged A07 kit module razor-shutter (hazard-module-kit-a07). assets/source unchanged."
+    },
+    {
       "id": "razorline-riot-container-kick-r02-t08",
       "creator": "Project contributors",
       "license": "LicenseRef-Project-Original",

@@ -40,24 +40,24 @@
     "triangles": 71473
   },
   "c11_ring": {
-    "objects": 269,
-    "triangles": 124442
+    "objects": 271,
+    "triangles": 124466
   },
   "c12_ring": {
     "objects": 499,
     "triangles": 91358
   },
   "c13_ring": {
-    "objects": 112,
-    "triangles": 81816
+    "objects": 108,
+    "triangles": 82080
   },
   "c14_finale": {
     "objects": 284,
     "triangles": 193362
   },
   "c15_finale": {
-    "objects": 486,
-    "triangles": 233004
+    "objects": 488,
+    "triangles": 233028
   },
   "ground": {
     "objects": 1,

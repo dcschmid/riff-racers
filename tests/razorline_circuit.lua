@@ -23,11 +23,12 @@ check(#track.art_zones==#expected,'eight art zones (seven stretches and the grid
 for i,id in ipairs(expected) do check(track.art_zones[i].id==id and track.art_zones[i].name~='','section '..id..' is named and ordered') end
 
 -- Hazards: six presses in the Core Pit, two flame jets in Knife Alley; every one leaves a free lane, telegraphs and stays on the 176 BPM beat grid (twelve beats).
-local presses,jets=0,0
+local presses,jets,shutters=0,0,0
 local zone={}
 for _,z in ipairs(track.art_zones) do zone[z.id]=z.nodes end
 for _,h in ipairs(track.timed_hazards) do
-    check(h.kind=='press' or h.kind=='burst','Razorline hazards are presses and flame jets')
+    if h.kind=='gate' then shutters=shutters+1; goto continue end          -- the Razorline Shutters (R02-T09) have their own test: tests/razorline_shutters.lua
+    check(h.kind=='press' or h.kind=='burst','Razorline hazards are presses, flame jets and (R02-T09) shutters')
     local p=track.points[h.node]
     local width=p.width or track.width
     local wall=width/2+(p.shoulder or track.shoulder)-.25
@@ -65,7 +66,9 @@ for _,h in ipairs(track.timed_hazards) do
         check(math.abs(k.speed-20*h.penalty)<1e-6 or h.push>0,h.id..': a live flame costs its speed factor once')
         s.clock.time=0; s.hazard_hits[1]={}
     end
+    ::continue::
 end
+check(shutters==2,'two Razorline Shutters on the ring (tests/razorline_shutters.lua)')
 check(presses==6,'six presses in three rows')
 check(jets==2,'two riot pyro jets in Knife Alley')
 -- The two jets stand on different sides of the road (one guards the apex, one the line into the next flick) and half a cycle apart.

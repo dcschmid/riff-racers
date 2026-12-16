@@ -3614,6 +3614,36 @@
    "length": 6.0,
    "penalty": 0.85,
    "push": 3.0
+  },
+  {
+   "id": "razor_shutter_1",
+   "node": 314,
+   "side": 1,
+   "offset": 0.0,
+   "kind": "gate",
+   "period": 5.455,
+   "telegraph": 1.364,
+   "strike": 0.3,
+   "extended": 1.5,
+   "retract": 0.6,
+   "creep": 2.0,
+   "length": 1.0,
+   "reach": 9.0
+  },
+  {
+   "id": "razor_shutter_2",
+   "node": 324,
+   "side": -1,
+   "offset": 2.727,
+   "kind": "gate",
+   "period": 5.455,
+   "telegraph": 1.364,
+   "strike": 0.3,
+   "extended": 1.5,
+   "retract": 0.6,
+   "creep": 2.0,
+   "length": 1.0,
+   "reach": 9.0
   }
  ],
  "pulse_lanes": [],
@@ -6522,6 +6552,26 @@
     "z": 302.225
    },
    "yaw": -0.9774
+  },
+  {
+   "id": "razor_shutter_1_gantry_1",
+   "asset": "assets/processed/metal/razor-shutter-gantry.glb",
+   "position": {
+    "x": 257.66,
+    "y": 0.0,
+    "z": -60.951
+   },
+   "yaw": -3.666
+  },
+  {
+   "id": "razor_shutter_2_gantry_1",
+   "asset": "assets/processed/metal/razor-shutter-gantry.glb",
+   "position": {
+    "x": 218.511,
+    "y": 0.0,
+    "z": -94.018
+   },
+   "yaw": -0.0325
   },
   {
    "id": "grid_stand_1",
@@ -16260,6 +16310,7 @@
   "assets/processed/metal/razor-pit-stand.glb",
   "assets/processed/metal/razor-press-frame.glb",
   "assets/processed/metal/razor-riot-gap.glb",
+  "assets/processed/metal/razor-shutter-gantry.glb",
   "assets/processed/metal/riot-adboards.glb",
   "assets/processed/metal/riot-alley-stand.glb",
   "assets/processed/metal/riot-banner-a.glb",

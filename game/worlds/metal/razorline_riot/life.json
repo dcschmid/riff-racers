@@ -328,6 +328,76 @@
   }
  },
  {
+  "id": "razor_shutter_1_leaf",
+  "asset": "razor-shutter",
+  "position": [
+   255.407,
+   0.0,
+   -57.055
+  ],
+  "yaw": -2.0952,
+  "scale": 1.8,
+  "environment_animation": {
+   "type": "timed",
+   "hazard": "razor_shutter_1",
+   "axis": "x",
+   "sign": -1,
+   "travel": 9.0
+  }
+ },
+ {
+  "id": "razor_shutter_1_beacon",
+  "asset": "razor-beacon",
+  "position": [
+   271.109,
+   0.0,
+   -52.247
+  ],
+  "yaw": -2.0952,
+  "scale": 2.2,
+  "environment_animation": {
+   "type": "timed",
+   "hazard": "razor_shutter_1",
+   "lamp": true,
+   "fixed": true
+  }
+ },
+ {
+  "id": "razor_shutter_2_leaf",
+  "asset": "razor-shutter",
+  "position": [
+   218.657,
+   0.0,
+   -98.516
+  ],
+  "yaw": -1.6033,
+  "scale": 1.8,
+  "environment_animation": {
+   "type": "timed",
+   "hazard": "razor_shutter_2",
+   "axis": "x",
+   "sign": 1,
+   "travel": 9.0
+  }
+ },
+ {
+  "id": "razor_shutter_2_beacon",
+  "asset": "razor-beacon",
+  "position": [
+   234.529,
+   0.0,
+   -94.297
+  ],
+  "yaw": -1.6033,
+  "scale": 2.2,
+  "environment_animation": {
+   "type": "timed",
+   "hazard": "razor_shutter_2",
+   "lamp": true,
+   "fixed": true
+  }
+ },
+ {
   "id": "fan_0",
   "asset": "riot-fan-rotor",
   "position": [

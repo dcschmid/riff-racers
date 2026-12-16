@@ -1113,6 +1113,12 @@
     "factory": "env_razor_press_head",
     "track": "razorline_riot"
   },
+  "razor-shutter": {
+    "category": "environment",
+    "model": "assets/processed/metal/razor-shutter.glb",
+    "factory": "env_razor_shutter",
+    "track": "razorline_riot"
+  },
   "razor-beacon": {
     "category": "environment",
     "model": "assets/processed/metal/tf-beacon.glb",

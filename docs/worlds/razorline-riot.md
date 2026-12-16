@@ -295,6 +295,16 @@ Each row has one press per side half a period apart so one half of the road is a
 shared `hazard_lane` rule). Visuals (`razor-press-frame` cantilever, animated `razor-press-head` ram with chains and hazard stripes, `gate-lamp`)
 share the clock of the hazard through life entries; there is no random timing.
 
+## Hazard H1: RAZORLINE SHUTTERS (Sprint 6 R02-T09, 2026-12-16)
+
+Two industrial sliding gates, `razor_shutter_1` and `razor_shutter_2`, on the ring straight after the Cutline Alley rejoins (mark `cutline_exit` 306): nodes 314 (the driver's left) and 324 (the driver's right), 47 m apart, half a cycle apart. The press rows of the Core Pit stay what they were (the PRESS ROWS signature); the shutters are a separate hazard with their own look, 260 m of the ring that had no decision (T00 hotspot) now has one.
+
+Each is the shared `gate` kind (`gimmicks.lua`: a solid that slides in from the wall, footprint `reach` from the wall, `length` along the road) with a 16-beat cycle (5.45 s at 176 BPM): idle 1.79 s, warning 1.36 s (the leaf creeps 2 m, which is still over the 2.75 m shoulder, so nothing is solid yet), strike 0.30 s, standing out 1.50 s, retract 0.60 s. Measured by `tests/hazard_contract.lua`: warning 1.40 s, active 2.18 s, cooldown 1.88 s. The leaf is 9.0 m long (first tuning 7.0 m: the AI never touched it), so it closes the outer 6.25 m of the 15 m asphalt (42 %) and never more; the other side is always open (the leaves are 8 beats apart, so they are never out together; free width never under 8 m, `tests/razorline_shutters.lua`). The AI reads the reach through the shared `hazard_lane`/`hazard_exposure` rules; no new AI.
+
+**What the driver reads (no sound needed):** a tall `razor-beacon` 16 m before each gantry (lamp dark -> lit with the warning), the leaf creeping out of its pocket behind the barrier, the painted hazard field with its gold hatch on the outer 6.25 m of the asphalt (`circuit_masonry.hazard_marks`, any footprint), then the leaf slamming across. The audio reuses the existing piston cue set (creak in the warning, clank when it stands out); the warning never depends on it.
+
+**Hardware.** `razor-shutter-gantry` (new, original Blender module, 456 triangles, no collider): a cantilever beam 20 m long at 5.4-6.2 m, one pylon 8.8 m behind the barrier line, two portal posts at the barrier line that the leaf passes between, knee braces, hazard-striped inner section, no post on the road (the kit frame `razor-shutter-frame` would have put one there). The leaf is the A07 kit panel `razor-shutter` (GLB untouched), scaled x1.4 to 7.0 x 3.9 m so its travel is the reach, bound with `timed` + `axis x` on the hazard's own clock. Both are placed in `razorline_hazards.py` (`dress_shutter`); visual front = solid front (`tests/razorline_shutters.lua`: parked inner edge on the wall line, closed inner edge on `wall - reach`).
+
 ## Signature 2: RIOT PYRO (Knife Alley, corrective pass 2026-10-13)
 
 Two `burst` hazards (cue `flame`) on the two short links between the flicks of Knife Alley (nodes 46 and 61, four nodes from the gates 42 and 57): the first on the inside of the following bend (it guards the apex), the second on its outside (the line into the flick), half a cycle apart.
