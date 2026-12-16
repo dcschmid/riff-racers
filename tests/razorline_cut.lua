@@ -34,6 +34,20 @@ gap=math.sqrt((land.x-lip.x)^2+(land.z-lip.z)^2)
 check(gap>=16 and gap<=26,'the gap is wide enough to read as a jump and short enough to clear at a normal racing speed ('..string.format('%.1f',gap)..' m)')
 check(route.width<=6.4 and route.width<track.points[route.node].width*.6,'the shortcut deck is much narrower than the safe loop')
 check((route.ai_min_speed or 0)>=15,'the route declares the speed a bot needs for the gap')
+-- The Riot Gap (R02-T07): a solid abutment under the landing platform, so a short jump cannot carry on beneath the deck (real physics: cut-probe short_*). Its face lies far enough inside the
+-- platform that a landed kart is up on the deck before its collision sphere (radius .85) gets there.
+do
+    local module_
+    for _,l in ipairs(track.landmarks) do if l.id:find('^cut_riot_gap') then module_=l end end
+    check(module_ and module_.collision_boxes and #module_.collision_boxes==1,'the Riot Gap module stands on the deck cut with one collider')
+    local box=module_.collision_boxes[1]
+    local dx,dz=land.x-lip.x,land.z-lip.z
+    local along=((module_.position.x-lip.x)*dx+(module_.position.z-lip.z)*dz)/math.sqrt(dx*dx+dz*dz)+box.position.z
+    check(box.size[1]>=route.width,'the abutment is at least as wide as the deck')
+    check(box.position.y+box.size[2]/2<=land.y-.5 and box.position.y+box.size[2]/2>=2.2,'the abutment top stays under the landing deck and above what a short jump can clip')
+    local face=along-box.size[3]/2-gap       -- metres inside the platform
+    check(face>=1.0 and face<=2.0,'the abutment face is past any contact with a landed kart and still under the near end of the platform')
+end
 for _,g in ipairs(track.checkpoints) do check(not (route.node<g.node and g.node<route.exit_node),'no mandatory gate lies inside the cut') end
 local main=0
 for node=route.node,route.exit_node-1 do main=main+track.points[node].length end

@@ -9421,6 +9421,31 @@
    "yaw": -2.9521
   },
   {
+   "id": "cut_riot_gap_1",
+   "asset": "assets/processed/metal/razor-riot-gap.glb",
+   "position": {
+    "x": 435.113,
+    "y": 0.0,
+    "z": 146.808
+   },
+   "yaw": -2.9521,
+   "collision_boxes": [
+    {
+     "id": "face",
+     "position": {
+      "x": 0,
+      "y": 1.2,
+      "z": 2.96
+     },
+     "size": [
+      6.0,
+      2.4,
+      1.2
+     ]
+    }
+   ]
+  },
+  {
    "id": "cut_landing_1",
    "asset": "assets/processed/metal/razor-cut-landing.glb",
    "position": {
@@ -16212,6 +16237,7 @@
   "assets/processed/metal/razor-garage.glb",
   "assets/processed/metal/razor-pit-stand.glb",
   "assets/processed/metal/razor-press-frame.glb",
+  "assets/processed/metal/razor-riot-gap.glb",
   "assets/processed/metal/riot-adboards.glb",
   "assets/processed/metal/riot-alley-stand.glb",
   "assets/processed/metal/riot-banner-a.glb",

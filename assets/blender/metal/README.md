@@ -479,6 +479,7 @@ wall with versions whose crowd is built from individual people: 14 poses (fists,
 | razor-cut-landing | 6.0 × 8.8 × 13.4 | 1,568 | landing platform with a torn, serrated rim (hot edge, snapped cables, a hanging girder stub), painted landing chevrons, trestles |
 | razor-cut-pit | 14.2 × 6.7 × 24.1 | 3,300 | the machinery bay under the gap: slag channel, rim blocks, wrecked conveyors, crates, drums, a gear, a collapsed press frame, flame stacks (its side walls are collision boxes in the track data) |
 | razor-cut-crane | 21.0 × 20.3 × 2.6 | 3,740 | lattice crane gantry over the gap: chains, two loads, a broken catwalk dangling from one chain, a skull plate |
+| razor-riot-gap | 7.6 × 17.0 × 14.7 | 533 | Riot Gap (Sprint 6 R02-T07): the abutment under the landing platform (6 × 2.4 × 1.2 m, hazard-striped lip, face 1.4 m inside the deck; collider in the track data) and, 11 m before it, the RIOT GAP board on two chains from the crane, its underside 13.2 m up (the chase camera reaches 11.7 m over the gap); origin at the pit's end wall, travel = glTF +Z, the board's face points at the oncoming driver |
 | razor-core-chains | 16.8 × 4.0 × 2.1 | 1,564 | Core Pit: two ballast blocks on chain bridles and a curtain of hooks under the roof rig |
 | riot-stand-e / -f | 18.0 × 10.1 × 8.4 / 18.0 × 9.5 × 8.4 | 14,154 / 14,808 | grandstands, six tiers of 13 individual fans; f is roofed with an LED valance |
 | riot-stand-g | 14.0 × 8.4 × 8.4 | 7,988 | small grandstand, four tiers of 10 fans |

@@ -1,5 +1,5 @@
 {
-  "track_geometry_sha256": "a0277ad2d2acfb17e19f12435e9cc93f818c305902851c569d1839f5845eaa51",
+  "track_geometry_sha256": "3c64b9f18f8941a08f4c487a29690c3ff5d74bdd7a17178bed2791b151b01244",
   "landmark_sources_sha256": {
     "assets/processed/metal/iron-barrier-a.glb": "cc34de347d9b2513fb806da15cf64932edda2818f3742ee809f9567f2044328b",
     "assets/processed/metal/iron-flame-grate.glb": "21fc9b8c453e6df3cffa4d05c7a50de111b4d3dc78e497d193fc0b94316fb163",
@@ -52,6 +52,7 @@
     "assets/processed/metal/razor-garage.glb": "2e1b67a5f9ac96c1191b4cba1a607581a5f4cfade3b6a9f77b66e1305dd47d20",
     "assets/processed/metal/razor-pit-stand.glb": "ed8fd4baa8aaec76c833c7b479432fd6e45333e14196bb274a0e14207ad438dc",
     "assets/processed/metal/razor-press-frame.glb": "af6d2ca70e3686e004acdc8ec0b8965ab2d9dd4c8aec569e331c73670dad82ab",
+    "assets/processed/metal/razor-riot-gap.glb": "8bd9f927bf477b420248cf31de6974ae9e2ad677aced781ba931e3bd44f9ba19",
     "assets/processed/metal/riot-adboards.glb": "72124119a10fb0033037a54f89d535ece6ec19508dc2679221d423d7e4b5c96a",
     "assets/processed/metal/riot-alley-stand.glb": "3c266bd33639375d01dde766bbb745b8c166fb8f4c4797843efdb9575264304c",
     "assets/processed/metal/riot-banner-a.glb": "edd0f1abc9f1464a4d6e9dc66b12c21331d0f49131f5badb70419cd2969e24cb",
@@ -126,7 +127,7 @@
     "c07_core": 63340,
     "c08_core": 58096,
     "c09_core": 47632,
-    "c10_detour": 70940,
+    "c10_detour": 71473,
     "c11_ring": 124442,
     "c12_ring": 91358,
     "c13_ring": 81816,

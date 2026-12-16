@@ -1122,6 +1122,14 @@
       "modifications": "Original Razorline Riot Polish 3 kit for the Catwalk Cut risk jump: SHORTCUT gate gantry, kicker ramp with hydraulic trestles, climb/descent module, landing platform with torn rim, walled machinery pit with a slag channel, a crane gantry with hanging loads (a steel apron module for the mouth and the merge was retired on 2026-10-13: the road is painted there now), and three new grandstands (open, roofed, small) whose crowd is built from individual fans: 14 poses, 8 hair/headwear styles, band-tee prints, flags, signs, flares and phones, with a braced rear, a two-row alley grandstand with scaffold, floodlights and a skull billboard, and a Core Pit chain-and-ballast rig; one Surface material with COLOR_0 vertex colours, no textures. No third-party geometry; assets/source unchanged."
     },
     {
+      "id": "razorline-riot-gap-r02-t07",
+      "creator": "Project contributors",
+      "license": "LicenseRef-Project-Original",
+      "source": "Blender master assets/blender/metal/razor-riot-gap.blend, made in the live Blender MCP session (Sprint 6 R02-T07); original geometry, lettering from a Blender text curve converted to mesh; no third-party geometry",
+      "output": "assets/processed/metal/razor-riot-gap.glb",
+      "modifications": "The Riot Gap of the Overdrive Deck: a 6 x 2.4 x 1.2 m steel abutment with a hazard-striped lip under the landing platform, and the RIOT GAP name board (warm white letters, crimson frame, hazard stripes) hung from the crane gantry on two chains; one Surface material with COLOR_0 vertex colours, no textures, 533 triangles, one mesh; assets/source unchanged."
+    },
+    {
       "id": "razorline-riot-pit-lane-kit",
       "creator": "Project contributors",
       "license": "LicenseRef-Project-Original",
