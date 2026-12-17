@@ -4,8 +4,10 @@ Every placement is derived from the lap (nodes, marks, route polylines); nothing
 (`riot-*`, `razor-*`, `flame-riot*`, `ember-riot`) is authored in Blender (assets/blender/metal); helpers shared with the
 other generated tracks come from layout_props and the pure placement helpers of the Iron Chorus dressing.
 """
+import json
 import math
 import random
+from pathlib import Path
 from layout_features import at
 from layout_props import SIZE, face_yaw
 from layout_life import entry, crowd_entries, flag_entries
@@ -328,6 +330,19 @@ def dress(P, ctx):
     return P
 
 
+ROOT = Path(__file__).resolve().parents[3]
+
+
+def puddle_light_pools(pool):
+    """Sprint 6 R02-T14: a cold-steel light pool over every puddle of the rain data (`weather.json` puddles.razorline_riot). The road shader adds the pool's reflection to standing water
+    nine tenths again as strongly as to wet asphalt (lowpoly.fp `pool_spec`, factor .9 + 1.8 * puddle), so a puddle that is a dark patch on dark asphalt gets a glint a driver can read
+    before the corner. Static and low priority (under every authored pool, the same restrained shading); on a dry road it is a plain pool of work light on the verge-side lane."""
+    out = []
+    for pu in json.loads((ROOT / 'game/content/foundation/weather.json').read_text())['puddles']['razorline_riot']:
+        out.append(pool(pu['node'], 0, pu['lateral'], 3.2, [.74, .86, 1], 9.0, 0.85, 1.4, .0, .0))      # both count nodes from 1 (layout_features.at, puddles.build)
+    return out
+
+
 def light_pools(P, ctx):
     m, nodes = ctx.marks, ctx.nodes
 
@@ -360,6 +375,7 @@ def light_pools(P, ctx):
         # Finish: hazard yellow on the approach to the knife chicane, crimson over the last corner into the arena
         pool(m['ring_end'] + 20, 0, outside(m['ring_end'] + 20, 1), 4.0, YELLOW, 18, 2.5, 2.5, .3, .15),
         pool(m['finale_chicane'] + 10, 0, 0, 6.0, CRIMSON, 18, 2.3, 2.6, .4, .25)]
+    pools += puddle_light_pools(pool)
     return pools + cut_light_pools(ctx) + cutline_light_pools(ctx) + pit_light_pools(P, ctx)
 
 

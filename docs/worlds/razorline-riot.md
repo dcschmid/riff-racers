@@ -623,6 +623,26 @@ The freeze above was lifted for the final pass over all five tracks ([../final-t
 (`cut-probe` 17 scenarios, `pit-probe` 11, `lap-probe` unchanged). What changed: the pit lane floor in the racing asphalt, **road wear** along the whole ring, four **animated riot terraces** (punks with neon
 mohawks, flares and phones) on the finale straight, at the detour and on the ring, collision for the press frame legs and the bridge burner pylons that stand inside the barrier line.
 
+## Surfaces, weather and readability (Sprint 6 R02-T14, 2026-12-17)
+
+Razorline Riot has no `grip_zones`. What changes grip under a kart: the weather road (rain ladder clear to heavy rain, the storm scenario; no snow, no night), standing water
+(16 puddles, aquaplaning above 17 m/s), the two Gravel & Dust fields (H2) and the two Deck Rivets fields (H4) while they are live, the pit lane pace and the tyre set
+([grip contract](../grip-contract.md)). Steel decks, the bridge, ramps, the cuts, pads and the shutters/sliders (solid bodies) change sound and look, not grip.
+Material classes of the track (`track/material.lua`): asphalt, pit, route and metal (the two shortcuts), kerb, deck (shoulder on the bridge and ramps), ground. Pinned by `tests/razorline_surfaces.lua`.
+
+Three findings, all measured:
+
+* **Two pairs of puddles on opposite sides of the road, 18.5 m (nodes 248/252) and 22.5 m (351/356) apart**, planner minimum is 50 m: together they cover the whole width, no dry line at
+  aquaplaning speed. Node 356 was hand-moved in R02-T12 (from 367, out of the Deck Rivets window) and also ran 0.86 m over the road edge. Neither pair has a legal place left
+  (planner rules, spacing, hazard gap of 10 m): nodes 252 and 356 were dropped, 16 puddles remain, none within 4 nodes or 10 m of road of a hazard footprint.
+* **A puddle was only a faint patch on the dark asphalt** in heavy rain (eye pictures `REPORTS/R02_T14_evidence/before/`). The road shader adds the reflection of a light pool to standing
+  water nearly three times as strongly as to wet asphalt (`lowpoly.fp` `pool_spec`, factor .9 + 1.8 puddle), so every puddle now has one cold-steel light pool of its own
+  (`razorline_dress.py` `puddle_light_pools()`, read from `weather.json`: radius 9 m, intensity 0.85, priority 1.4 under every authored pool, static, no music entry, 3.2 m over the road).
+  The glint shows on MEDIUM and above (checked on HIGH and MEDIUM). LOW and PERFORMANCE have no pool reflections, the puddle looks there as before.
+* **Hazard warnings in rain**: see `warnings-rain/` against `warnings-dry/` in the evidence.
+
+The puddle look itself (shared road shader of the four rain tracks), the grip numbers and the weather model are unchanged. Evidence: `REPORTS/R02_T14_evidence/`.
+
 ## AI
 
 Route chances come from the track's `ai_trait` (`shortcut_usage`); hazard dodging uses the shared `hazard_lane`. Normal and novice bots enter
