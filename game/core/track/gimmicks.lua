@@ -12,6 +12,7 @@
 -- A grate with `cue` "forge" (Sprint 6 I01-T12, Iron Chorus Forge Grates) is a steel lattice that shakes instead of glowing: the same cycle and footprint, a steering lock and a drag instead of a slide.
 -- A grate with `cue` "gravel" (Sprint 6 R02-T10, Razorline Riot Gravel & Dust) is a field of loose gravel on the edge of the deck: the same cycle, footprint and slots as a hot grate (grip .72, traction .8, a lateral limit,
 -- a drag), no glow; the audio plays the press cue set, the visual is a slab that rises out of the road.
+-- A `gate` with a long, slow cycle (Sprint 6 R02-T11, Razorline Riot Cargo Sliders: 28 beats, a 2 s crawl in and a 2.4 s crawl back, `length` 2.4 m) is a cargo container on a rail: the same solid, a stopper to pass in front of or behind.
 -- `sweep` (Sprint 6 I01-T11, Iron Chorus Scaffold Sweeps) is a low light truss on a hub in the shoulder that turns about the vertical: through the cooldown it lies parked along the
 -- barrier (pointing back up the road, a kart fits between it and the wall), on the press cycle it creeps, swings `open` rad out across the marked side lane, holds and swings back.
 -- Solid all the time (the parked truss is a fixture like the wall: contact, no hit); a kart it meets while it moves or stands out is pushed off the truss and slowed once (`penalty`).

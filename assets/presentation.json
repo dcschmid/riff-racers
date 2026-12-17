@@ -1131,6 +1131,18 @@
     "factory": "env_razor_gravel_warn",
     "track": "razorline_riot"
   },
+  "razor-slider-track": {
+    "category": "environment",
+    "model": "assets/processed/metal/razor-slider-track.glb",
+    "factory": "env_razor_slider_track",
+    "track": "razorline_riot"
+  },
+  "razor-cargo-slider": {
+    "category": "environment",
+    "model": "assets/processed/metal/razor-cargo-slider.glb",
+    "factory": "env_razor_cargo_slider",
+    "track": "razorline_riot"
+  },
   "razor-beacon": {
     "category": "environment",
     "model": "assets/processed/metal/tf-beacon.glb",

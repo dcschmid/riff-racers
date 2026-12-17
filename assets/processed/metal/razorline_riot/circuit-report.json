@@ -8,40 +8,40 @@
     "triangles": 186104
   },
   "c03_alley": {
-    "objects": 155,
-    "triangles": 70150
+    "objects": 157,
+    "triangles": 70174
   },
   "c04_bridge": {
-    "objects": 247,
-    "triangles": 86100
+    "objects": 245,
+    "triangles": 86076
   },
   "c05_bridge": {
     "objects": 217,
     "triangles": 69696
   },
   "c06_bridge": {
-    "objects": 179,
-    "triangles": 54884
+    "objects": 181,
+    "triangles": 54908
   },
   "c07_core": {
     "objects": 248,
     "triangles": 63340
   },
   "c08_core": {
-    "objects": 224,
-    "triangles": 58096
+    "objects": 222,
+    "triangles": 58072
   },
   "c09_core": {
     "objects": 131,
     "triangles": 47632
   },
   "c10_detour": {
-    "objects": 364,
-    "triangles": 71473
+    "objects": 343,
+    "triangles": 70345
   },
   "c11_ring": {
-    "objects": 271,
-    "triangles": 124466
+    "objects": 274,
+    "triangles": 124502
   },
   "c12_ring": {
     "objects": 499,
@@ -56,8 +56,8 @@
     "triangles": 193362
   },
   "c15_finale": {
-    "objects": 488,
-    "triangles": 233028
+    "objects": 490,
+    "triangles": 233052
   },
   "ground": {
     "objects": 1,

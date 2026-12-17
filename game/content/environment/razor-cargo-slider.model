@@ -1,0 +1,2 @@
+mesh: "/assets/processed/metal/razor-cargo-slider.glb"
+materials { name: "Surface" material: "/game/render/lowpoly.material" }

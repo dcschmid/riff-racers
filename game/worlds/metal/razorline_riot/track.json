@@ -3690,6 +3690,36 @@
    "lat": 9.0,
    "speed": 0.93,
    "charge": 1.0
+  },
+  {
+   "id": "cargo_slider_1",
+   "node": 233,
+   "side": 1,
+   "offset": 0.0,
+   "reach": 6.9,
+   "kind": "gate",
+   "period": 9.545,
+   "telegraph": 1.364,
+   "strike": 2.0,
+   "extended": 0.5,
+   "retract": 2.4,
+   "creep": 1.8,
+   "length": 2.4
+  },
+  {
+   "id": "cargo_slider_2",
+   "node": 242,
+   "side": -1,
+   "offset": 4.773,
+   "reach": 6.9,
+   "kind": "gate",
+   "period": 9.545,
+   "telegraph": 1.364,
+   "strike": 2.0,
+   "extended": 0.5,
+   "retract": 2.4,
+   "creep": 1.8,
+   "length": 2.4
   }
  ],
  "pulse_lanes": [],
@@ -4129,16 +4159,6 @@
    "id": "respawn_218",
    "node": 218,
    "kind": "gate"
-  },
-  {
-   "id": "respawn_227",
-   "node": 227,
-   "kind": "interval"
-  },
-  {
-   "id": "respawn_236",
-   "node": 236,
-   "kind": "interval"
   },
   {
    "id": "respawn_237",

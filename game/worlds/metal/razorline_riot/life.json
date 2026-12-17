@@ -736,6 +736,98 @@
   }
  },
  {
+  "id": "cargo_slider_1_rail",
+  "asset": "razor-slider-track",
+  "position": [
+   470.458,
+   -0.06,
+   171.425
+  ],
+  "yaw": 2.9182,
+  "scale": 1.15
+ },
+ {
+  "id": "cargo_slider_1_cargo",
+  "asset": "razor-cargo-slider",
+  "position": [
+   467.094,
+   0.009,
+   170.661
+  ],
+  "yaw": 2.9182,
+  "scale": 1.15,
+  "environment_animation": {
+   "type": "timed",
+   "hazard": "cargo_slider_1",
+   "axis": "x",
+   "sign": -1,
+   "travel": 6.9
+  }
+ },
+ {
+  "id": "cargo_slider_1_beacon",
+  "asset": "razor-beacon",
+  "position": [
+   457.045,
+   0.0,
+   190.922
+  ],
+  "yaw": 2.3736,
+  "scale": 2.2,
+  "environment_animation": {
+   "type": "timed",
+   "hazard": "cargo_slider_1",
+   "lamp": true,
+   "fixed": true
+  }
+ },
+ {
+  "id": "cargo_slider_2_rail",
+  "asset": "razor-slider-track",
+  "position": [
+   478.322,
+   -0.06,
+   127.976
+  ],
+  "yaw": -2.5482,
+  "scale": 1.15
+ },
+ {
+  "id": "cargo_slider_2_cargo",
+  "asset": "razor-cargo-slider",
+  "position": [
+   481.182,
+   0.009,
+   126.047
+  ],
+  "yaw": -2.5482,
+  "scale": 1.15,
+  "environment_animation": {
+   "type": "timed",
+   "hazard": "cargo_slider_2",
+   "axis": "x",
+   "sign": 1,
+   "travel": 6.9
+  }
+ },
+ {
+  "id": "cargo_slider_2_beacon",
+  "asset": "razor-beacon",
+  "position": [
+   488.522,
+   0.0,
+   158.674
+  ],
+  "yaw": -3.0927,
+  "scale": 2.2,
+  "environment_animation": {
+   "type": "timed",
+   "hazard": "cargo_slider_2",
+   "lamp": true,
+   "fixed": true
+  }
+ },
+ {
   "id": "fan_0",
   "asset": "riot-fan-rotor",
   "position": [

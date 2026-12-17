@@ -18,6 +18,12 @@
     and is caught again as soon as it leaves the field) and 93 % of its top speed (the grip window, game/core/track/zones.lua, the Hot Grates' row of docs/grip-contract.md). The racing line of the
     S and 6 m of the road stay clean: the bend asks for the inside, the gravel punishes the wide exit (the kart that carries its speed out to the barrier).
 
+  CARGO SLIDERS (H3, `gate` with a long, slow cycle, Sprint 6 R02-T11, the long left bend of the Driftwall before the Overdrive Deck, 17 m/s, the one place of the lap that is slow, wide and on the ground): the harbour's own
+    freight. A crimson cargo container waits in a pocket behind the barrier and slides out across a marked rail field (a floor rail with hazard-striped end zones) onto the edge of the road: it creeps out over the
+    shoulder while the beacon lights (1.36 s, nothing solid), then crawls on for 2 s (a walking pace for a kart at 17 m/s: you SEE it coming and choose), stands for half a second and crawls back (2.4 s). One slider guards the INSIDE of
+    the bend (the line a driver wants), the next one the OUTSIDE (where the bend throws him), half a cycle apart: the container slalom of the lap. A container is 2.4 m deep along the road, so it is a stopper you pass in front of
+    or behind (timing), not a wall you wait out like the Shutters' leaf, and it never covers more than a third of the road. Solid like the press (a contact, never a stop of the race); the AI reads its reach through the shared `hazard_lane`.
+
 The timing, footprints and the AI's dodging are the shared gimmicks (game/core/track/gimmicks.lua); the hardware here is what you read from the road: the nozzle plate, the gas rack and the blinking
 beacon. The visuals sample the same race clock as the gameplay (environment/life.lua). Painted footprints come from tools/blender/circuit_masonry.hazard_marks (palette.masonry = 'steel').
 Colour language of the lap: red-orange = danger (the footprints, the flames, the risky ramp), yellow and black = a warning or a shortcut, blue = the safe ramp.
@@ -40,6 +46,13 @@ GRAVEL = dict(kind='grate', cue='gravel', period=round(16 * BEAT, 3), telegraph=
               reach=6.0, grip=.72, traction=.80, steer=1.0, lat=9.0, speed=.93, charge=1.0)
 GRAVEL_AFTER = (95.0, 165.0)   # metres after the mark `bridge_top` (node 98): the exits of the two bends of the S, nodes 116 and 129 (the gates 112 and 126 and their recovery points stay outside the footprints: tests/razorline_circuit.lua)
 GRAVEL_OFFSETS = (0.0, 8 * BEAT)
+# Cargo Sliders (R02-T11): the slowest, longest cycle of the lap (28 beats = 9.5 s, the container is out about 4.5 s of it: crawl in 2.0 s, stand 0.5 s, crawl back 2.4 s, never faster than 4.5 m/s), a 4-beat warning in which it only creeps over the shoulder
+SLIDER = dict(kind='gate', period=round(28 * BEAT, 3), telegraph=round(4 * BEAT, 3), strike=2.0, extended=.5, retract=2.4, creep=1.8, length=2.4)
+SLIDER_SCALE = 1.15            # razor-cargo-slider 2.86 x 1.48 x 2.12 m and razor-slider-track 9.0 x 0.1 x 2.8 m at 1.15: a 3.3 x 1.7 x 2.4 m container on a 10.35 m rail, its travel (6.0 x 1.15 = 6.9 m) is the reach
+SLIDER_REACH = round(6.0 * SLIDER_SCALE, 3)
+SLIDER_AFTER = (54.0, 96.0)    # metres after the mark `cut_entry` (node 221): the middle of the long left bend of the Driftwall, 19 nodes behind the last press (214, as far as the Core Pit rows are from each other)
+SLIDER_OFFSETS = (0.0, 14 * BEAT)      # half a cycle apart: while one container crawls out the other one crawls back
+SLIDER_LEAD = 24.0             # the beacon stands this far before the container (1.36 s of warning are 23 m at 17 m/s)
 LINKS = (40.0, 115.0)          # metres after the first Knife Alley mark: the two short links between the flicks (nodes 46 and 61, four nodes from the gates 42 and 57)
 OFFSETS = (0.0, 6 * BEAT)      # the second jet burns half a cycle later
 
@@ -75,6 +88,11 @@ def hazards(ctx):
         node = ctx.node_after(ctx.marks['bridge_top'], metres)
         bend = sum(turn_at(ctx.nodes, i) for i in range(node - 3, node + 4))         # > 0: the bend turns toward +lateral, so the outside is the other side
         out.append(dict(id=f'gravel_dust_{k + 1}', node=node, side=-1 if bend > 0 else 1, offset=round(GRAVEL_OFFSETS[k], 3), **GRAVEL))
+    for k, metres in enumerate(SLIDER_AFTER):
+        node = ctx.node_after(ctx.marks['cut_entry'], metres)
+        bend = sum(turn_at(ctx.nodes, i) for i in range(node - 5, node + 6))          # > 0: the long bend turns toward +lateral (left): its inside is +1
+        inside = 1 if bend > 0 else -1
+        out.append(dict(id=f'cargo_slider_{k + 1}', node=node, side=inside if k == 0 else -inside, offset=round(SLIDER_OFFSETS[k], 3), reach=SLIDER_REACH, **SLIDER))
     return out
 
 
@@ -103,6 +121,28 @@ def dress_shutter(P, ctx, h, life):
                       environment_animation=dict(type='timed', hazard=ident, axis='x', sign=-side, travel=reach)))
     bx, bz, bheading = at(ctx.nodes, node, -SHUTTER_LEAD, side * (w + .8))
     life.append(entry(f'{ident}_beacon', 'razor-beacon', bx, y, bz, bheading, scale=SHUTTER_BEACON_SCALE,
+                      environment_animation=dict(type='timed', hazard=ident, lamp=True, fixed=True)))
+
+
+RAIL_SINK = .06                # razor-slider-track is 0.1 m thick: its top lies 4 cm over the deck (it reads as a rail, a kart does not feel it: nothing here has a collider)
+CARGO_FOOT = .06               # razor-cargo-slider stands on the rail floor (README, kit y offsets)
+
+
+def dress_slider(P, ctx, h, life):
+    """Hardware of one Cargo Slider from the A07 kit, GLBs untouched: the floor rail (razor-slider-track, the marked side field, static, 10.35 m across the road with hazard-striped end zones) and the cargo
+    container on it (razor-cargo-slider, a life entry that slides on the hazard's own clock: parked behind the barrier line, its travel is the reach). Both are scaled by SLIDER_SCALE. One beacon each."""
+    node, side, ident, k = h['node'], h['side'], h['id'], SLIDER_SCALE
+    y = round(P.node_y(node), 3) if P.elev else 0
+    w = wall(ctx, node)
+    park = w + 1.43 * k                                                              # container centre parked: its inner edge on the barrier line
+    x, z, heading = at(ctx.nodes, node, 0, side * (park - 3.0 * k))                  # the rail's middle: the container travels from -3 k to +3 k on it
+    life.append(entry(f'{ident}_rail', 'razor-slider-track', x, round(y - RAIL_SINK, 3), z, heading, scale=k))
+    x, z, heading = at(ctx.nodes, node, 0, side * park)
+    life.append(entry(f'{ident}_cargo', 'razor-cargo-slider', x, round(y - RAIL_SINK + CARGO_FOOT * k, 3), z, heading, scale=k,
+                      environment_animation=dict(type='timed', hazard=ident, axis='x', sign=-side, travel=h['reach'])))
+    there = ctx.node_before(node, h['length'] / 2 + SLIDER_LEAD)
+    bx, bz, bheading = at(ctx.nodes, there, 0, side * (wall(ctx, there) - .5))
+    life.append(entry(f'{ident}_beacon', 'razor-beacon', bx, round(P.node_y(there), 3), bz, bheading, scale=SHUTTER_BEACON_SCALE,
                       environment_animation=dict(type='timed', hazard=ident, lamp=True, fixed=True)))
 
 
@@ -138,7 +178,7 @@ def dress_hazards(P, ctx, track_hazards):
     life = []
     for h in track_hazards:
         if h['kind'] == 'gate':
-            dress_shutter(P, ctx, h, life)
+            (dress_slider if h['id'].startswith('cargo_slider') else dress_shutter)(P, ctx, h, life)
             continue
         if h['kind'] == 'grate':
             dress_gravel(P, ctx, h, life)

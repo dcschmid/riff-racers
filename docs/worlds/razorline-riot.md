@@ -325,6 +325,26 @@ There is no new dust particle effect (a Gravel field has no vfx of its own; the 
 **Safe line, recovery.** At least 4.4 m of the road are never touched, and the whole inside of the S (the racing line) is clean. There is no reset: a kart that is slowed or runs wide drives on and is caught by the barrier like on
 any other edge; the recovery points 112, 126 and 134 stay out of the footprints (`tests/razorline_circuit.lua`: a recovery point is never in or within two nodes before a footprint). Tests: `tests/razorline_gravel.lua`.
 
+## Hazard H3: CARGO SLIDERS (Sprint 6 R02-T11, 2026-12-17)
+
+Two crimson cargo containers, `cargo_slider_1` and `cargo_slider_2`, in the **long left bend of the Driftwall** (nodes 233 and 242, 9 nodes = about 42 m apart, between the Core Pit's last press at 214 and the Overdrive Deck's
+exit at 254). It is the one place of the lap where the kart is slow (17 m/s), the road is wide (14 m, 2.6 m shoulder), the ground is level and the bend never lets go for 110 m: the zone the Razorline lap lacked ("a long outer
+arc that drives alike"), and the place where the planned flow wants a container slalom. The first slider stands on the **inside** of the bend (the line a driver wants), the second on the **outside** (where the bend throws him),
+half a cycle apart: you weave from the inside container to the outside container, which is the slalom. The Overdrive Deck's route (`catwalk_cut`) lies 30 m and more inside the bend and never touches them.
+
+It is the shared `gate` kind of `gimmicks.lua` (a solid that slides in from the wall, footprint `reach` x `length`) with a cycle of its own: **28 beats = 9.5 s**, a 4-beat warning (1.36 s, the container only creeps 1.8 m over the shoulder),
+then it **crawls out for 2.0 s** (front speed at most 3.8 m/s: you see it come, you choose), stands for 0.5 s and **crawls back for 2.4 s** (at most 4.3 m/s). The footprint is 6.9 m from the barrier face and **2.4 m along the road**:
+a container is a stopper, not a wall: it covers the outer 4.55 m of the 14 m road (a third) but only for the 2.4 m it is deep, so a kart passes in front of it or behind it (timing) or on the free side (line). The two containers are
+never out together (half a cycle apart, each out for 4.3 s), so the free width never drops under 9.4 m. Solid like the press (a contact, never a stop of the race); the AI reads its reach through the shared `hazard_lane`. Measured by
+`tests/hazard_contract.lua`: warning 1.56 s, active 3.87 s, cooldown 4.12 s, safe line 7.8 m. Tests: `tests/razorline_sliders.lua`.
+
+**What the driver reads (no sound needed):** the `razor-beacon` on the shoulder 24 m before the container (dark -> lit with the warning), the painted field on the asphalt (`circuit_masonry.hazard_marks`, dark with a gold hatch, 4.5 x 3.8 m),
+and the hardware itself: a floor rail (`razor-slider-track`, hazard-striped end zones, 10.35 m across the road from the pocket behind the barrier to the stop line) with the container (`razor-cargo-slider`, 3.3 x 1.7 x 2.4 m, scaled 1.15)
+standing in its pocket behind the barrier line while the hazard rests and sliding along the rail on the hazard's own clock. The audio plays the `gate` cue set (the same heavy slide as the Shutters, no new cue). Difficulty does not change the
+hazard (the ladder only changes laps and the AI's configuration); the safe line is the same on every level.
+
+**Safe line, recovery.** At least 9.4 m of the road are free at every moment (the contract's minimum line is 7.8 m); there is no reset. A container is a contact like the press (a push off the container, no speed penalty is set), the barrier catches a kart like at any edge. The recovery points 237, 245 and 254 lie outside the footprints (`tests/razorline_circuit.lua`).
+
 ## Signature 2: RIOT PYRO (Knife Alley, corrective pass 2026-10-13)
 
 Two `burst` hazards (cue `flame`) on the two short links between the flicks of Knife Alley (nodes 46 and 61, four nodes from the gates 42 and 57): the first on the inside of the following bend (it guards the apex), the second on its outside (the line into the flick), half a cycle apart.
