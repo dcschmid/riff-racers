@@ -232,7 +232,9 @@ def features(ctx):
         corner_miter=True,                             # road, deck and barrier pieces reach to the mitre on the outside of a bend (no wedge-shaped holes, no gaps in the barrier)
         extra_respawns={'jump_landing': ramp + 9, 'bridge_top': m['bridge_top'] + 2, 'core_mid': (m['core_start'] + m['core_end']) // 2,
                         'catwalk_mid': (m['cut_entry'] + m['cut_exit']) // 2, 'cutline_mid': (m['cutline_entry'] + m['cutline_exit']) // 2,
-                        'cutline_mouth': m['cutline_entry'] + 2},      # a recovery from the lane's first half lands here, inside the gate interval (the gate's own spot lies a node behind its gate)
+                        'cutline_mouth': m['cutline_entry'] + 2,
+                        'finale_mid': m['finale_chicane'] + 1},        # R02-T12: the two Deck Rivets fields fill the gate interval 358-373; a recovery lands before them (nodes 361, outside every footprint window)
+      # a recovery from the lane's first half lands here, inside the gate interval (the gate's own spot lies a node behind its gate)
         palette=dict(asphalt=[.27, .27, .32], curb_a=[.90, .06, .10], curb_b=[.94, .92, .92], ground=[.15, .09, .12],
                      deck=[.16, .16, .20], dash=[.92, .92, .94],
                      # generic route deck / ramp surfaces under the Catwalk Cut kit: dark steel, hot orange hazard edges, yellow centre mark

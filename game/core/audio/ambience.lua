@@ -52,7 +52,7 @@ end
 -- thuds as it passes the low point like a press, a hot grate (I01-T10) has its own sizzle (a crackle while it warms up, a hiss as it goes live; not the steam vent, which Iron Chorus'
 -- stage jets play cue-free on a 10-beat cycle: rule R11), a scaffold sweep (I01-T11) is a press, everything else that is not a swing is a piston.
 local function set_name(h)
-    if h.kind=="grate" then return (h.cue=="forge" or h.cue=="gravel") and "press" or "grate" end          -- a Forge Grate (I01-T12) creaks while it starts to tremble and thuds as it shakes, like a press; a Gravel field (R02-T10) creaks while it warns and thuds as the load lands, the same set
+    if h.kind=="grate" then return (h.cue=="forge" or h.cue=="gravel" or h.cue=="rivets") and "press" or "grate" end          -- a Forge Grate (I01-T12) creaks while it starts to tremble and thuds as it shakes, like a press; a Gravel field (R02-T10) creaks while it warns and thuds as the load lands, the same set
     if h.kind=="burst" then return h.cue or "steam" end
     return (h.kind=="press" or h.kind=="swing" or h.kind=="sweep") and "press" or "piston"          -- a scaffold sweep (I01-T11) creaks while it warns and clanks as it stands out, like a press
 end

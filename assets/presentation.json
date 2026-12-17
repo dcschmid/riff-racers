@@ -1143,6 +1143,18 @@
     "factory": "env_razor_cargo_slider",
     "track": "razorline_riot"
   },
+  "razor-deck-rivets": {
+    "category": "environment",
+    "model": "assets/processed/metal/razor-deck-rivets.glb",
+    "factory": "env_razor_deck_rivets",
+    "track": "razorline_riot"
+  },
+  "razor-deck-rivets-warn": {
+    "category": "environment",
+    "model": "assets/processed/metal/razor-deck-rivets-warn.glb",
+    "factory": "env_razor_deck_rivets_warn",
+    "track": "razorline_riot"
+  },
   "razor-beacon": {
     "category": "environment",
     "model": "assets/processed/metal/tf-beacon.glb",

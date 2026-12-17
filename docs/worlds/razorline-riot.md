@@ -345,6 +345,30 @@ hazard (the ladder only changes laps and the AI's configuration); the safe line 
 
 **Safe line, recovery.** At least 9.4 m of the road are free at every moment (the contract's minimum line is 7.8 m); there is no reset. A container is a contact like the press (a push off the container, no speed penalty is set), the barrier catches a kart like at any edge. The recovery points 237, 245 and 254 lie outside the footprints (`tests/razorline_circuit.lua`).
 
+## Hazard H4: DECK RIVETS (Sprint 6 R02-T12, 2026-12-18)
+
+The finale of the lap. Two fields of riveted deck seams, `deck_rivets_1` and `deck_rivets_2`, on the **outside of the long left bend** that turns the lap onto the start-finish straight (nodes 365 and 370, five nodes
+= about 23 m apart, after the mark `finale_chicane` 360; 20 m/s, 16 m of road, level ground). It is the one place where a driver has just got off the brakes of the chicane and wants to carry a drift (the mini-turbo) onto the
+straight: the seams tax exactly that. They lie across the outer 6 m of the road like the expansion joints of a deck: five steel seams in a row, 9 m long, with crimson edge lines. The racing line (the inside) is clean.
+
+It is the shared `grate` surface of `zones.grates` with the cue `rivets` and the cycle of the lap that is **quickest of all (12 beats = 4.1 s)**: a 3-beat warning (1.02 s, the red outline pulses and the beacon lights), then the seams **stand up out of
+the deck** (7 cm, 0.25 s) and stay live for about 1.3 s, then they sink back. Never a solid and never a hit. A grounded kart on a live seam has **85 % grip, 88 % steering and 30 % of its drift charge**; its top speed
+and its traction are untouched (no drag, no lateral cap). A drift across the seams slides looser and builds almost no mini-turbo: you take the line, or you pay the boost you would have carried onto the straight. The two fields are half a cycle apart and
+never live together. Tests: `tests/razorline_rivets.lua` (placement, timing, the real grip window, the effect on a real drift step, the hardware).
+
+**Apart from H1-H3:** H1 Shutters are fast solid leaves on the ring straight, H2 Gravel & Dust is the other face of the same surface (it takes speed, traction and grip, never charge or steering; on the bridge S), H3 Cargo Sliders are slow solid
+containers (the one hazard that is a hit) in the Driftwall bend. H4 is the only hazard that cuts the drift charge and the only surface that leaves the speed alone, the only one with the quick 12-beat cycle, and the only one in the finale;
+each hazard sits 40+ nodes from the others (shutters 324: 41 nodes; sliders 233/242: 123 nodes before; gravel on the bridge) so the lap never chains two of them and two live fields never overlap.
+
+**What the driver reads (no sound needed):** the `razor-beacon` on the shoulder before each field (22 m before the first, 6 m before the second, which starts only 14 m after the first ends: a beacon never stands beside the other field; dark -> lit with the warning), the painted field on the asphalt (`circuit_masonry.hazard_marks`), and the hardware itself: five seam strips
+(`razor-deck-rivets` at scale .6, 6 m across the road) that lie inlaid in the deck through the cooldown (the seams are always there to see, like real deck joints) and stand up on the hazard's own clock, each under its red outline
+(`razor-deck-rivets-warn`, `shadow` + `lamp` + `glow`, unlit: it grows and pulses red through the warning and burns full while the seams are up). The audio plays the press cue set (a hard steel clack); nothing depends on it.
+Rain, fog and the low graphics tiers: the outline and beacon are lamp-and-glow entries read from the same clock (checked in `tools/validation/warning_shots.py`), the seams are plain geometry (no shader, no particles).
+
+**Safe line, recovery.** At least 10 m of the 16 m road are free at every moment (measured by `tests/hazard_contract.lua`: warning 1.18 s, active 1.32 s, cooldown 1.59 s, safe line 11.3 m); there is no reset, no hit, no speed penalty. The two fields are outside every landing (the twin ramps lie 35+ nodes behind the
+fields; the nearest landing zone is node 25), and no recovery point lies inside a footprint (a gate-interval recovery point `finale_mid` at node 361 stands before them). The AI reads the reach through the shared `hazard_lane`.
+Difficulty: the ladder changes laps and the AI's configuration only; the fields are the same on every level.
+
 ## Signature 2: RIOT PYRO (Knife Alley, corrective pass 2026-10-13)
 
 Two `burst` hazards (cue `flame`) on the two short links between the flicks of Knife Alley (nodes 46 and 61, four nodes from the gates 42 and 57): the first on the inside of the following bend (it guards the apex), the second on its outside (the line into the flick), half a cycle apart.

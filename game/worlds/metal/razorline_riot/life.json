@@ -736,6 +736,420 @@
   }
  },
  {
+  "id": "deck_rivets_1_seam_1",
+  "asset": "razor-deck-rivets",
+  "position": [
+   21.734,
+   -0.05,
+   -86.237
+  ],
+  "yaw": -1.052,
+  "scale": 0.6,
+  "environment_animation": {
+   "type": "timed",
+   "hazard": "deck_rivets_1",
+   "axis": "y",
+   "sign": 1,
+   "travel": 0.07
+  }
+ },
+ {
+  "id": "deck_rivets_1_warn_1",
+  "asset": "razor-deck-rivets-warn",
+  "position": [
+   21.734,
+   0.095,
+   -86.237
+  ],
+  "yaw": -1.052,
+  "scale": 0.6,
+  "unlit": true,
+  "environment_animation": {
+   "type": "timed",
+   "hazard": "deck_rivets_1",
+   "shadow": true,
+   "fixed": true,
+   "lamp": true,
+   "glow": true
+  }
+ },
+ {
+  "id": "deck_rivets_1_seam_2",
+  "asset": "razor-deck-rivets",
+  "position": [
+   20.17,
+   -0.05,
+   -85.345
+  ],
+  "yaw": -1.052,
+  "scale": 0.6,
+  "environment_animation": {
+   "type": "timed",
+   "hazard": "deck_rivets_1",
+   "axis": "y",
+   "sign": 1,
+   "travel": 0.07
+  }
+ },
+ {
+  "id": "deck_rivets_1_warn_2",
+  "asset": "razor-deck-rivets-warn",
+  "position": [
+   20.17,
+   0.095,
+   -85.345
+  ],
+  "yaw": -1.052,
+  "scale": 0.6,
+  "unlit": true,
+  "environment_animation": {
+   "type": "timed",
+   "hazard": "deck_rivets_1",
+   "shadow": true,
+   "fixed": true,
+   "lamp": true,
+   "glow": true
+  }
+ },
+ {
+  "id": "deck_rivets_1_seam_3",
+  "asset": "razor-deck-rivets",
+  "position": [
+   18.607,
+   -0.05,
+   -84.452
+  ],
+  "yaw": -1.052,
+  "scale": 0.6,
+  "environment_animation": {
+   "type": "timed",
+   "hazard": "deck_rivets_1",
+   "axis": "y",
+   "sign": 1,
+   "travel": 0.07
+  }
+ },
+ {
+  "id": "deck_rivets_1_warn_3",
+  "asset": "razor-deck-rivets-warn",
+  "position": [
+   18.607,
+   0.095,
+   -84.452
+  ],
+  "yaw": -1.052,
+  "scale": 0.6,
+  "unlit": true,
+  "environment_animation": {
+   "type": "timed",
+   "hazard": "deck_rivets_1",
+   "shadow": true,
+   "fixed": true,
+   "lamp": true,
+   "glow": true
+  }
+ },
+ {
+  "id": "deck_rivets_1_seam_4",
+  "asset": "razor-deck-rivets",
+  "position": [
+   17.044,
+   -0.05,
+   -83.56
+  ],
+  "yaw": -1.052,
+  "scale": 0.6,
+  "environment_animation": {
+   "type": "timed",
+   "hazard": "deck_rivets_1",
+   "axis": "y",
+   "sign": 1,
+   "travel": 0.07
+  }
+ },
+ {
+  "id": "deck_rivets_1_warn_4",
+  "asset": "razor-deck-rivets-warn",
+  "position": [
+   17.044,
+   0.095,
+   -83.56
+  ],
+  "yaw": -1.052,
+  "scale": 0.6,
+  "unlit": true,
+  "environment_animation": {
+   "type": "timed",
+   "hazard": "deck_rivets_1",
+   "shadow": true,
+   "fixed": true,
+   "lamp": true,
+   "glow": true
+  }
+ },
+ {
+  "id": "deck_rivets_1_seam_5",
+  "asset": "razor-deck-rivets",
+  "position": [
+   15.481,
+   -0.05,
+   -82.667
+  ],
+  "yaw": -1.052,
+  "scale": 0.6,
+  "environment_animation": {
+   "type": "timed",
+   "hazard": "deck_rivets_1",
+   "axis": "y",
+   "sign": 1,
+   "travel": 0.07
+  }
+ },
+ {
+  "id": "deck_rivets_1_warn_5",
+  "asset": "razor-deck-rivets-warn",
+  "position": [
+   15.481,
+   0.095,
+   -82.667
+  ],
+  "yaw": -1.052,
+  "scale": 0.6,
+  "unlit": true,
+  "environment_animation": {
+   "type": "timed",
+   "hazard": "deck_rivets_1",
+   "shadow": true,
+   "fixed": true,
+   "lamp": true,
+   "glow": true
+  }
+ },
+ {
+  "id": "deck_rivets_1_beacon",
+  "asset": "razor-beacon",
+  "position": [
+   50.686,
+   0.0,
+   -93.51
+  ],
+  "yaw": -1.4416,
+  "scale": 2.2,
+  "environment_animation": {
+   "type": "timed",
+   "hazard": "deck_rivets_1",
+   "lamp": true,
+   "fixed": true
+  }
+ },
+ {
+  "id": "deck_rivets_2_seam_1",
+  "asset": "razor-deck-rivets",
+  "position": [
+   -0.54,
+   -0.05,
+   -67.439
+  ],
+  "yaw": -0.4332,
+  "scale": 0.6,
+  "environment_animation": {
+   "type": "timed",
+   "hazard": "deck_rivets_2",
+   "axis": "y",
+   "sign": 1,
+   "travel": 0.07
+  }
+ },
+ {
+  "id": "deck_rivets_2_warn_1",
+  "asset": "razor-deck-rivets-warn",
+  "position": [
+   -0.54,
+   0.095,
+   -67.439
+  ],
+  "yaw": -0.4332,
+  "scale": 0.6,
+  "unlit": true,
+  "environment_animation": {
+   "type": "timed",
+   "hazard": "deck_rivets_2",
+   "shadow": true,
+   "fixed": true,
+   "lamp": true,
+   "glow": true
+  }
+ },
+ {
+  "id": "deck_rivets_2_seam_2",
+  "asset": "razor-deck-rivets",
+  "position": [
+   -1.295,
+   -0.05,
+   -65.805
+  ],
+  "yaw": -0.4332,
+  "scale": 0.6,
+  "environment_animation": {
+   "type": "timed",
+   "hazard": "deck_rivets_2",
+   "axis": "y",
+   "sign": 1,
+   "travel": 0.07
+  }
+ },
+ {
+  "id": "deck_rivets_2_warn_2",
+  "asset": "razor-deck-rivets-warn",
+  "position": [
+   -1.295,
+   0.095,
+   -65.805
+  ],
+  "yaw": -0.4332,
+  "scale": 0.6,
+  "unlit": true,
+  "environment_animation": {
+   "type": "timed",
+   "hazard": "deck_rivets_2",
+   "shadow": true,
+   "fixed": true,
+   "lamp": true,
+   "glow": true
+  }
+ },
+ {
+  "id": "deck_rivets_2_seam_3",
+  "asset": "razor-deck-rivets",
+  "position": [
+   -2.051,
+   -0.05,
+   -64.172
+  ],
+  "yaw": -0.4332,
+  "scale": 0.6,
+  "environment_animation": {
+   "type": "timed",
+   "hazard": "deck_rivets_2",
+   "axis": "y",
+   "sign": 1,
+   "travel": 0.07
+  }
+ },
+ {
+  "id": "deck_rivets_2_warn_3",
+  "asset": "razor-deck-rivets-warn",
+  "position": [
+   -2.051,
+   0.095,
+   -64.172
+  ],
+  "yaw": -0.4332,
+  "scale": 0.6,
+  "unlit": true,
+  "environment_animation": {
+   "type": "timed",
+   "hazard": "deck_rivets_2",
+   "shadow": true,
+   "fixed": true,
+   "lamp": true,
+   "glow": true
+  }
+ },
+ {
+  "id": "deck_rivets_2_seam_4",
+  "asset": "razor-deck-rivets",
+  "position": [
+   -2.806,
+   -0.05,
+   -62.538
+  ],
+  "yaw": -0.4332,
+  "scale": 0.6,
+  "environment_animation": {
+   "type": "timed",
+   "hazard": "deck_rivets_2",
+   "axis": "y",
+   "sign": 1,
+   "travel": 0.07
+  }
+ },
+ {
+  "id": "deck_rivets_2_warn_4",
+  "asset": "razor-deck-rivets-warn",
+  "position": [
+   -2.806,
+   0.095,
+   -62.538
+  ],
+  "yaw": -0.4332,
+  "scale": 0.6,
+  "unlit": true,
+  "environment_animation": {
+   "type": "timed",
+   "hazard": "deck_rivets_2",
+   "shadow": true,
+   "fixed": true,
+   "lamp": true,
+   "glow": true
+  }
+ },
+ {
+  "id": "deck_rivets_2_seam_5",
+  "asset": "razor-deck-rivets",
+  "position": [
+   -3.562,
+   -0.05,
+   -60.904
+  ],
+  "yaw": -0.4332,
+  "scale": 0.6,
+  "environment_animation": {
+   "type": "timed",
+   "hazard": "deck_rivets_2",
+   "axis": "y",
+   "sign": 1,
+   "travel": 0.07
+  }
+ },
+ {
+  "id": "deck_rivets_2_warn_5",
+  "asset": "razor-deck-rivets-warn",
+  "position": [
+   -3.562,
+   0.095,
+   -60.904
+  ],
+  "yaw": -0.4332,
+  "scale": 0.6,
+  "unlit": true,
+  "environment_animation": {
+   "type": "timed",
+   "hazard": "deck_rivets_2",
+   "shadow": true,
+   "fixed": true,
+   "lamp": true,
+   "glow": true
+  }
+ },
+ {
+  "id": "deck_rivets_2_beacon",
+  "asset": "razor-beacon",
+  "position": [
+   7.125,
+   0.0,
+   -79.718
+  ],
+  "yaw": -0.8044,
+  "scale": 2.2,
+  "environment_animation": {
+   "type": "timed",
+   "hazard": "deck_rivets_2",
+   "lamp": true,
+   "fixed": true
+  }
+ },
+ {
   "id": "cargo_slider_1_rail",
   "asset": "razor-slider-track",
   "position": [

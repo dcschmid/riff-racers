@@ -24,6 +24,13 @@
     the bend (the line a driver wants), the next one the OUTSIDE (where the bend throws him), half a cycle apart: the container slalom of the lap. A container is 2.4 m deep along the road, so it is a stopper you pass in front of
     or behind (timing), not a wall you wait out like the Shutters' leaf, and it never covers more than a third of the road. Solid like the press (a contact, never a stop of the race); the AI reads its reach through the shared `hazard_lane`.
 
+  DECK RIVETS (H4, `grate` with `cue='rivets'`, Sprint 6 R02-T12, THE FINALE: the long left bend that leads onto the start-finish straight, 20 m/s, one field on the OUTSIDE at the entry of the bend and one at its exit, half a
+    cycle apart): riveted steel deck plates with crimson edge lines, laid across the outer 6 m of the road like the expansion joints of the finale's deck: five seams in a row, 9 m long. They are the one hazard of the lap that
+    is always on show (the seams lie flush in the deck, nothing hides under the road), and they bite only while they are live: a 12-beat cycle (the fastest of the lap), a 3-beat warning in which the red outline pulses, then the seams stand up out
+    of the deck for about 1.5 s. Not solid and never a hit: it taxes the DRIFT, not the speed. A grounded kart on a live seam field has 85 % of its grip (the drift slides looser), 88 % of its steering and only 30 % of its
+    drift charge (a drift across the seams builds no mini-turbo for the straight) while traction and top speed are untouched (the Gravel field is the other way round: a drag, grip and traction, no charge). The inside of
+    the bend, the racing line, is clean: the seams punish the wide entry that a driver takes to swing in, and the wide exit that he takes to carry the boost onto the straight.
+
 The timing, footprints and the AI's dodging are the shared gimmicks (game/core/track/gimmicks.lua); the hardware here is what you read from the road: the nozzle plate, the gas rack and the blinking
 beacon. The visuals sample the same race clock as the gameplay (environment/life.lua). Painted footprints come from tools/blender/circuit_masonry.hazard_marks (palette.masonry = 'steel').
 Colour language of the lap: red-orange = danger (the footprints, the flames, the risky ramp), yellow and black = a warning or a shortcut, blue = the safe ramp.
@@ -53,6 +60,11 @@ SLIDER_REACH = round(6.0 * SLIDER_SCALE, 3)
 SLIDER_AFTER = (54.0, 96.0)    # metres after the mark `cut_entry` (node 221): the middle of the long left bend of the Driftwall, 19 nodes behind the last press (214, as far as the Core Pit rows are from each other)
 SLIDER_OFFSETS = (0.0, 14 * BEAT)      # half a cycle apart: while one container crawls out the other one crawls back
 SLIDER_LEAD = 24.0             # the beacon stands this far before the container (1.36 s of warning are 23 m at 17 m/s)
+# Deck Rivets (R02-T12): twelve beats (the fastest cycle of the lap), a 3-beat warning; the second field runs half a cycle behind the first. `charge` .3: a drift across the seams builds almost no mini-turbo
+RIVETS = dict(kind='grate', cue='rivets', period=round(12 * BEAT, 3), telegraph=round(3 * BEAT, 3), strike=.25, extended=1.10, retract=.35, creep=0.0, solid=.7, length=9.0,
+              reach=6.0, grip=.85, traction=1.0, steer=.88, speed=1.0, charge=.30)
+RIVETS_AFTER = (23.0, 48.0)    # metres after the mark `finale_chicane` (node 360): the entry and the exit of the long left bend onto the start-finish straight
+RIVETS_OFFSETS = (0.0, 6 * BEAT)
 LINKS = (40.0, 115.0)          # metres after the first Knife Alley mark: the two short links between the flicks (nodes 46 and 61, four nodes from the gates 42 and 57)
 OFFSETS = (0.0, 6 * BEAT)      # the second jet burns half a cycle later
 
@@ -88,6 +100,10 @@ def hazards(ctx):
         node = ctx.node_after(ctx.marks['bridge_top'], metres)
         bend = sum(turn_at(ctx.nodes, i) for i in range(node - 3, node + 4))         # > 0: the bend turns toward +lateral, so the outside is the other side
         out.append(dict(id=f'gravel_dust_{k + 1}', node=node, side=-1 if bend > 0 else 1, offset=round(GRAVEL_OFFSETS[k], 3), **GRAVEL))
+    for k, metres in enumerate(RIVETS_AFTER):
+        node = ctx.node_after(ctx.marks['finale_chicane'], metres)
+        bend = sum(turn_at(ctx.nodes, i) for i in range(node - 3, node + 4))         # > 0: the bend turns toward +lateral, so the outside is the other side
+        out.append(dict(id=f'deck_rivets_{k + 1}', node=node, side=-1 if bend > 0 else 1, offset=round(RIVETS_OFFSETS[k], 3), **RIVETS))
     for k, metres in enumerate(SLIDER_AFTER):
         node = ctx.node_after(ctx.marks['cut_entry'], metres)
         bend = sum(turn_at(ctx.nodes, i) for i in range(node - 5, node + 6))          # > 0: the long bend turns toward +lateral (left): its inside is +1
@@ -146,6 +162,35 @@ def dress_slider(P, ctx, h, life):
                       environment_animation=dict(type='timed', hazard=ident, lamp=True, fixed=True)))
 
 
+RIVET_SCALE = .6               # razor-deck-rivets is 10 x 0.1 x 1.6 m (x across the road): at .6 one strip is 6 m across (= `reach`) and 0.96 m along, five of them 1.8 m apart make the 9 m
+RIVET_STRIPS = 5
+RIVET_SINK = .05               # the strip lies inlaid, its top 1 cm over the deck, and stands up by RIVET_RISE while the field is live
+RIVET_RISE = .07
+RIVET_WARN = .095              # razor-deck-rivets-warn lies over the raised strips
+RIVET_LEAD = 22.0              # the first beacon stands this far before its field (1.0 s of warning is 20 m at 20 m/s)
+RIVET_LEAD_NEAR = 6.0          # the second field starts only 14 m after the first ends: its beacon stands in that gap, 6 m before ITS field, so that it is never read as the warning of the first one
+
+
+def dress_rivets(P, ctx, h, life):
+    """Deck Rivets from the A07 kit, GLBs untouched: RIVET_STRIPS seam strips (razor-deck-rivets, a life entry that lies flush in the deck through the cooldown and stands up on the hazard's own clock) and their
+    red outlines (razor-deck-rivets-warn, `shadow`: grows while the field warns; `lamp` + `glow`: a red pulse while it warns, full glow while it is live) cover exactly the footprint the grip window uses
+    (`reach` from the barrier face, `length` along the road). One beacon each, on the shoulder."""
+    node, side, ident, half = h['node'], h['side'], h['id'], h['length'] / 2
+    pitch = h['length'] / RIVET_STRIPS
+    y = round(P.node_y(node), 3) if P.elev else 0
+    for row in range(RIVET_STRIPS):
+        along = -half + (row + .5) * pitch
+        x, z, heading = at(ctx.nodes, node, along, side * (wall(ctx, node) - h['reach'] / 2))
+        life.append(entry(f'{ident}_seam_{row + 1}', 'razor-deck-rivets', x, round(y - RIVET_SINK, 3), z, heading, scale=RIVET_SCALE,
+                          environment_animation=dict(type='timed', hazard=ident, axis='y', sign=1, travel=RIVET_RISE)))
+        life.append(entry(f'{ident}_warn_{row + 1}', 'razor-deck-rivets-warn', x, round(y + RIVET_WARN, 3), z, heading, scale=RIVET_SCALE, unlit=True,
+                          environment_animation=dict(type='timed', hazard=ident, shadow=True, fixed=True, lamp=True, glow=True)))
+    there = ctx.node_before(node, half + (RIVET_LEAD if ident.endswith('_1') else RIVET_LEAD_NEAR))
+    bx, bz, bheading = at(ctx.nodes, there, 0, side * (wall(ctx, there) - .5))
+    life.append(entry(f'{ident}_beacon', 'razor-beacon', bx, round(P.node_y(there), 3), bz, bheading, scale=SHUTTER_BEACON_SCALE,
+                      environment_animation=dict(type='timed', hazard=ident, lamp=True, fixed=True)))
+
+
 SLAB_SCALE = .75               # razor-gravel-patch is 8 x 4 m (x across the road, z along it): at .75 one slab is 6 m across (= `reach`) and 3 m along, four of them make the 12 m
 SLAB_ROWS = 4
 SLAB_SINK = .30                # the slab lies this far under the road while the deck is clean (its top 6 cm, the stones 20 cm, so it is hidden) and surges up by the same distance
@@ -181,7 +226,7 @@ def dress_hazards(P, ctx, track_hazards):
             (dress_slider if h['id'].startswith('cargo_slider') else dress_shutter)(P, ctx, h, life)
             continue
         if h['kind'] == 'grate':
-            dress_gravel(P, ctx, h, life)
+            (dress_rivets if h.get('cue') == 'rivets' else dress_gravel)(P, ctx, h, life)
             continue
         node, side, ident = h['node'], h['side'], h['id']
         y = round(P.node_y(node), 3) if P.elev else 0

@@ -236,7 +236,7 @@ def check(track, collider_count=None):
             # a hot grate (Sprint 6 I01-T10) is a surface, never a solid or a hit: its cost is a grip and traction loss while it is live (a forge grate's, I01-T12: a steering lock), so its fairness is the burst's timing
             # and multipliers that leave a kart drivable (no stop, no reset)
             need(h.get('penalty') is None and h.get('push') is None, f'{name}: a grate is a surface: no penalty, no push')
-            need(h.get('cue') in (None, 'forge', 'gravel'), f'{name}: unknown grate cue (none = a hot grate, forge = a forge grate, gravel = a gravel field)')
+            need(h.get('cue') in (None, 'forge', 'gravel', 'rivets'), f'{name}: unknown grate cue (none = a hot grate, forge = a forge grate, gravel = a gravel field, rivets = a field of deck seams)')
             if h.get('cue') == 'forge':
                 # a forge grate (Sprint 6 I01-T12) shakes: a steering lock and a drag, no slide. Grip, traction and drift stay, the steering keeps enough to hold a line
                 # (at .3 a kart at 25 m/s still turns 0.4 rad/s, the radius of a 60 m bend) and the bend must stay drivable without it, so no lateral limit either
@@ -249,7 +249,13 @@ def check(track, collider_count=None):
                 need(isinstance(h.get('steer', 1), (int, float)) and .8 <= h.get('steer', 1) <= 1.25, f'{name}: grate steer must be .8-1.25')
             need(h.get('lat') is None or (isinstance(h['lat'], (int, float)) and 5 <= h['lat'] <= 12), f'{name}: grate lateral limit must be 5-12 m/s^2 (a kart must still take the bend)')
             need(isinstance(h.get('speed', 1), (int, float)) and .8 <= h.get('speed', 1) <= 1, f'{name}: grate speed (top speed scrub) must be .8-1 (a slush-like drag, never a stop)')
-            need(isinstance(h.get('charge', 1), (int, float)) and 1 <= h.get('charge', 1) <= 2, f'{name}: grate drift charge must be 1-2 (a reward, never a loss)')
+            if h.get('cue') == 'rivets':
+                # deck seams (Sprint 6 R02-T12, Razorline Riot's finale) tax the DRIFT: grip, steering and the drift charge (.25-<1: a drift across them still builds a little mini-turbo), while the speed and the
+                # traction stay the driver's (no drag, no lateral cap). The other grates only ever reward the charge.
+                need(isinstance(h.get('charge'), (int, float)) and .25 <= h['charge'] < 1, f'{name}: a deck seam field cuts the drift charge to .25-<1 (a tax, never a lock)')
+                need(h.get('speed', 1) == 1 and h.get('traction', 1) == 1 and h.get('lat') is None, f'{name}: deck seams never drag: speed, traction 1 and no lateral limit')
+            else:
+                need(isinstance(h.get('charge', 1), (int, float)) and 1 <= h.get('charge', 1) <= 2, f'{name}: grate drift charge must be 1-2 (a reward, never a loss)')
             if all(isinstance(h.get(k), (int, float)) for k in parts + ('period', 'reach')) and h['reach'] > 0 and h['strike'] > 0 and h['retract'] > 0:
                 live = [t / 50 for t in range(int(h['period'] * 50)) if hazard_extent(h, t / 50 + h.get('offset', 0)) > 0]
                 need(.6 <= len(live) / 50 <= 2.0, f'{name}: a grate is live {len(live) / 50:.2f} s per cycle (design range 0.6-2.0 s)')
