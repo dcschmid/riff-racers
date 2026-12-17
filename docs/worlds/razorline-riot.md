@@ -626,7 +626,7 @@ mohawks, flares and phones) on the finale straight, at the detour and on the rin
 ## Surfaces, weather and readability (Sprint 6 R02-T14, 2026-12-17)
 
 Razorline Riot has no `grip_zones`. What changes grip under a kart: the weather road (rain ladder clear to heavy rain, the storm scenario; no snow, no night), standing water
-(16 puddles, aquaplaning above 17 m/s), the two Gravel & Dust fields (H2) and the two Deck Rivets fields (H4) while they are live, the pit lane pace and the tyre set
+(15 puddles, aquaplaning above 17 m/s), the two Gravel & Dust fields (H2) and the two Deck Rivets fields (H4) while they are live, the pit lane pace and the tyre set
 ([grip contract](../grip-contract.md)). Steel decks, the bridge, ramps, the cuts, pads and the shutters/sliders (solid bodies) change sound and look, not grip.
 Material classes of the track (`track/material.lua`): asphalt, pit, route and metal (the two shortcuts), kerb, deck (shoulder on the bridge and ramps), ground. Pinned by `tests/razorline_surfaces.lua`.
 
@@ -634,7 +634,7 @@ Three findings, all measured:
 
 * **Two pairs of puddles on opposite sides of the road, 18.5 m (nodes 248/252) and 22.5 m (351/356) apart**, planner minimum is 50 m: together they cover the whole width, no dry line at
   aquaplaning speed. Node 356 was hand-moved in R02-T12 (from 367, out of the Deck Rivets window) and also ran 0.86 m over the road edge. Neither pair has a legal place left
-  (planner rules, spacing, hazard gap of 10 m): nodes 252 and 356 were dropped, 16 puddles remain, none within 4 nodes or 10 m of road of a hazard footprint.
+  (planner rules, spacing, hazard gap of 10 m): nodes 252 and 356 were dropped (R02-T14) and node 79 in R02-T15, 15 puddles remain, none within 4 nodes or 10 m of road of a hazard footprint, none in a bend within 16 nodes behind a boost pad.
 * **A puddle was only a faint patch on the dark asphalt** in heavy rain (eye pictures `REPORTS/R02_T14_evidence/before/`). The road shader adds the reflection of a light pool to standing
   water nearly three times as strongly as to wet asphalt (`lowpoly.fp` `pool_spec`, factor .9 + 1.8 puddle), so every puddle now has one cold-steel light pool of its own
   (`razorline_dress.py` `puddle_light_pools()`, read from `weather.json`: radius 9 m, intensity 0.85, priority 1.4 under every authored pool, static, no music entry, 3.2 m over the road).
@@ -642,6 +642,36 @@ Three findings, all measured:
 * **Hazard warnings in rain**: see `warnings-rain/` against `warnings-dry/` in the evidence.
 
 The grip numbers and the weather model are unchanged. Evidence: `REPORTS/R02_T14_evidence/`.
+
+## Twelve-kart navigation (Sprint 6 R02-T15, 2026-12-17)
+
+Nothing in the lap data changed for this package. Against the lap before the Sprint 6 track work (`07d06912`) the road has 380 nodes (372 + the eight of the pose-neutral Cutline Alley loop, R02-T05), the
+Razor Bridge heights were eased (R02-T01), eight gates moved on purpose (`gate_17` 256 -> 218, `gate_18` 272 -> 265, `gate_19` 288 -> 275, `gate_20` 304 -> 308, `gate_21` 320 -> 328, `gate_22` 335 -> 343, `gate_23` 350 -> 358, `gate_24` 365 -> 373; all pinned in
+`tools/validation/nav_ids.json`) and 15 respawns were re-planned around route and hazard windows (none missing). Since the T14 baseline (`3dd4f63e`) no node, gate, respawn, route or pit point moved.
+`python3 tools/validation/nav_graph.py` passes.
+
+| Package name | Repo id | Fork -> rejoin (entry gate) | AI decision |
+|---|---|---|---|
+| Overdrive Deck | `catwalk_cut` (bridge, route jump `cut_kicker` = Riot Gap) | 221 -> 263 (18) | `shortcut_usage`, `ai_min_speed` 16 |
+| Cutline Alley | `cutline_alley` (corridor) | 279 -> 306 (20) | `drift_skill`, `ai_line_mistakes` 2.0 |
+| Container Kick | `kicker_normal` / `kicker_risk` (road jump site) | node 25 | lane choice |
+| Pit lane | `riot_pit` | 341 -> 22, 12 bays | pit strategy (`slot_ai`) |
+
+Hazards (16): Core Presses (3 pairs), Alley Jets (2), Razorline Shutters (2), Gravel & Dust (2), Cargo Sliders (2), Deck Rivets (2); none needs AI code, they use the shared `hazard_lane`.
+
+Twelve-driver census races (all five difficulties, dry, storm, wet day) and three long races with pit stops: 12/12 finish every time, no gate skipped or credited twice, no wrong lap, no route left open, no
+pit deadlock, merge forecasts inside the window. Both routes are used by all 12 drivers on every difficulty but warm_up (Overdrive Deck 9 of 12 there; take rates 28-89 %); the Cutline Alley wall failures
+are 2 of 848 entries. Six recoveries in twelve races: **five were one reproducible weather defect of the Razor Bridge approach** (nodes 80-91, rain only, fixed below), one a wet slide at the ring (node ~302).
+
+**Weather defect found and fixed (puddle 79).** Five of the six recoveries were one rain-only defect: the Alley Exit boost pad (`alley_exit_boost`, node 68) feeds a 100 degree left bend (nodes 68-81, about 37 m radius,
+authored speed 20-21 m/s) at 27-30 m/s, and the puddle on node 79 lay in that bend (aquaplaning above 17 m/s). On a wet road (`storm`, `wet_day`) the AI slid over the outer edge at nodes 80-82, drove on the ground
+beside the climbing bridge and was put back by the "fell below road" rule once the deck was more than 4 m above it (nodes 88-91, 1.2 s grace). Dry: 0 in 6 races; weather: 5 in 6. The first suspect, the pad, was
+wrong: moving it to node 84 (behind the bend) left 4 recoveries in the same four wet races (probably because the boost then fed puddle 91, not proven); removing only puddle 79 left **0 in the same four races**. Puddle 79 is removed,
+not moved (no replacement place was searched), 15 puddles remain, the pad and every other number stayed. `tests/razorline_surfaces.lua` now forbids a puddle in a bend (mean turn 4 degrees a node or more) within 16 nodes
+behind a pad; on the old data it fails on exactly node 79.
+
+`tools/validation/track_elements_engine.py` already trialled both routes; `tests/test_nav_contract_table.py` now keeps the table in `docs/nav-contract.md` equal to the track files (the Iron Chorus and Razorline
+rows had drifted). Evidence: `REPORTS/R02_T15_evidence/`.
 
 ## AI
 

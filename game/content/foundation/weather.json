@@ -732,7 +732,6 @@
     "razorline_riot": [
       {"node": 37, "lateral": -4.45, "radius": 2.45, "aspect": 1.45, "thr": 0.72},
       {"node": 56, "lateral": -4.11, "radius": 1.87, "aspect": 1.84, "thr": 0.4},
-      {"node": 79, "lateral": -4.18, "radius": 2.26, "aspect": 1.41, "thr": 0.61},
       {"node": 91, "lateral": 3.43, "radius": 2.29, "aspect": 1.44, "thr": 0.75},
       {"node": 108, "lateral": -2.98, "radius": 2.08, "aspect": 1.65, "thr": 0.33},
       {"node": 124, "lateral": 2.84, "radius": 2.69, "aspect": 1.45, "thr": 0.37},

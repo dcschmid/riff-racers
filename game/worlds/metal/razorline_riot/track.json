@@ -16962,26 +16962,6 @@
   },
   {
    "position": [
-    14.87,
-    5.02,
-    393.41
-   ],
-   "color": [
-    0.74,
-    0.86,
-    1
-   ],
-   "radius": 9.0,
-   "intensity": 0.85,
-   "priority": 1.4,
-   "music": {
-    "energy": 0.0,
-    "pulse": 0.0
-   },
-   "wet_only": true
-  },
-  {
-   "position": [
     84.0,
     9.63,
     406.6
