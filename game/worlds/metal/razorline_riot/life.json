@@ -398,6 +398,344 @@
   }
  },
  {
+  "id": "gravel_dust_1_slab_1",
+  "asset": "razor-gravel-patch",
+  "position": [
+   201.222,
+   7.7,
+   469.38
+  ],
+  "yaw": 1.4242,
+  "scale": 0.75,
+  "environment_animation": {
+   "type": "timed",
+   "hazard": "gravel_dust_1",
+   "axis": "y",
+   "sign": 1,
+   "travel": 0.3
+  }
+ },
+ {
+  "id": "gravel_dust_1_warn_1",
+  "asset": "razor-gravel-warn",
+  "position": [
+   201.222,
+   8.053,
+   469.38
+  ],
+  "yaw": 1.4242,
+  "scale": 0.75,
+  "unlit": true,
+  "environment_animation": {
+   "type": "timed",
+   "hazard": "gravel_dust_1",
+   "shadow": true,
+   "fixed": true,
+   "lamp": true,
+   "glow": true
+  }
+ },
+ {
+  "id": "gravel_dust_1_slab_2",
+  "asset": "razor-gravel-patch",
+  "position": [
+   204.19,
+   7.7,
+   469.818
+  ],
+  "yaw": 1.4242,
+  "scale": 0.75,
+  "environment_animation": {
+   "type": "timed",
+   "hazard": "gravel_dust_1",
+   "axis": "y",
+   "sign": 1,
+   "travel": 0.3
+  }
+ },
+ {
+  "id": "gravel_dust_1_warn_2",
+  "asset": "razor-gravel-warn",
+  "position": [
+   204.19,
+   8.053,
+   469.818
+  ],
+  "yaw": 1.4242,
+  "scale": 0.75,
+  "unlit": true,
+  "environment_animation": {
+   "type": "timed",
+   "hazard": "gravel_dust_1",
+   "shadow": true,
+   "fixed": true,
+   "lamp": true,
+   "glow": true
+  }
+ },
+ {
+  "id": "gravel_dust_1_slab_3",
+  "asset": "razor-gravel-patch",
+  "position": [
+   207.158,
+   7.7,
+   470.256
+  ],
+  "yaw": 1.4242,
+  "scale": 0.75,
+  "environment_animation": {
+   "type": "timed",
+   "hazard": "gravel_dust_1",
+   "axis": "y",
+   "sign": 1,
+   "travel": 0.3
+  }
+ },
+ {
+  "id": "gravel_dust_1_warn_3",
+  "asset": "razor-gravel-warn",
+  "position": [
+   207.158,
+   8.053,
+   470.256
+  ],
+  "yaw": 1.4242,
+  "scale": 0.75,
+  "unlit": true,
+  "environment_animation": {
+   "type": "timed",
+   "hazard": "gravel_dust_1",
+   "shadow": true,
+   "fixed": true,
+   "lamp": true,
+   "glow": true
+  }
+ },
+ {
+  "id": "gravel_dust_1_slab_4",
+  "asset": "razor-gravel-patch",
+  "position": [
+   210.125,
+   7.7,
+   470.694
+  ],
+  "yaw": 1.4242,
+  "scale": 0.75,
+  "environment_animation": {
+   "type": "timed",
+   "hazard": "gravel_dust_1",
+   "axis": "y",
+   "sign": 1,
+   "travel": 0.3
+  }
+ },
+ {
+  "id": "gravel_dust_1_warn_4",
+  "asset": "razor-gravel-warn",
+  "position": [
+   210.125,
+   8.053,
+   470.694
+  ],
+  "yaw": 1.4242,
+  "scale": 0.75,
+  "unlit": true,
+  "environment_animation": {
+   "type": "timed",
+   "hazard": "gravel_dust_1",
+   "shadow": true,
+   "fixed": true,
+   "lamp": true,
+   "glow": true
+  }
+ },
+ {
+  "id": "gravel_dust_1_beacon",
+  "asset": "razor-beacon",
+  "position": [
+   179.842,
+   8.0,
+   462.416
+  ],
+  "yaw": 1.0472,
+  "scale": 2.2,
+  "environment_animation": {
+   "type": "timed",
+   "hazard": "gravel_dust_1",
+   "lamp": true,
+   "fixed": true
+  }
+ },
+ {
+  "id": "gravel_dust_2_slab_1",
+  "asset": "razor-gravel-patch",
+  "position": [
+   273.501,
+   7.7,
+   471.405
+  ],
+  "yaw": 1.0263,
+  "scale": 0.75,
+  "environment_animation": {
+   "type": "timed",
+   "hazard": "gravel_dust_2",
+   "axis": "y",
+   "sign": 1,
+   "travel": 0.3
+  }
+ },
+ {
+  "id": "gravel_dust_2_warn_1",
+  "asset": "razor-gravel-warn",
+  "position": [
+   273.501,
+   8.053,
+   471.405
+  ],
+  "yaw": 1.0263,
+  "scale": 0.75,
+  "unlit": true,
+  "environment_animation": {
+   "type": "timed",
+   "hazard": "gravel_dust_2",
+   "shadow": true,
+   "fixed": true,
+   "lamp": true,
+   "glow": true
+  }
+ },
+ {
+  "id": "gravel_dust_2_slab_2",
+  "asset": "razor-gravel-patch",
+  "position": [
+   276.067,
+   7.7,
+   472.959
+  ],
+  "yaw": 1.0263,
+  "scale": 0.75,
+  "environment_animation": {
+   "type": "timed",
+   "hazard": "gravel_dust_2",
+   "axis": "y",
+   "sign": 1,
+   "travel": 0.3
+  }
+ },
+ {
+  "id": "gravel_dust_2_warn_2",
+  "asset": "razor-gravel-warn",
+  "position": [
+   276.067,
+   8.053,
+   472.959
+  ],
+  "yaw": 1.0263,
+  "scale": 0.75,
+  "unlit": true,
+  "environment_animation": {
+   "type": "timed",
+   "hazard": "gravel_dust_2",
+   "shadow": true,
+   "fixed": true,
+   "lamp": true,
+   "glow": true
+  }
+ },
+ {
+  "id": "gravel_dust_2_slab_3",
+  "asset": "razor-gravel-patch",
+  "position": [
+   278.633,
+   7.7,
+   474.513
+  ],
+  "yaw": 1.0263,
+  "scale": 0.75,
+  "environment_animation": {
+   "type": "timed",
+   "hazard": "gravel_dust_2",
+   "axis": "y",
+   "sign": 1,
+   "travel": 0.3
+  }
+ },
+ {
+  "id": "gravel_dust_2_warn_3",
+  "asset": "razor-gravel-warn",
+  "position": [
+   278.633,
+   8.053,
+   474.513
+  ],
+  "yaw": 1.0263,
+  "scale": 0.75,
+  "unlit": true,
+  "environment_animation": {
+   "type": "timed",
+   "hazard": "gravel_dust_2",
+   "shadow": true,
+   "fixed": true,
+   "lamp": true,
+   "glow": true
+  }
+ },
+ {
+  "id": "gravel_dust_2_slab_4",
+  "asset": "razor-gravel-patch",
+  "position": [
+   281.199,
+   7.7,
+   476.067
+  ],
+  "yaw": 1.0263,
+  "scale": 0.75,
+  "environment_animation": {
+   "type": "timed",
+   "hazard": "gravel_dust_2",
+   "axis": "y",
+   "sign": 1,
+   "travel": 0.3
+  }
+ },
+ {
+  "id": "gravel_dust_2_warn_4",
+  "asset": "razor-gravel-warn",
+  "position": [
+   281.199,
+   8.053,
+   476.067
+  ],
+  "yaw": 1.0263,
+  "scale": 0.75,
+  "unlit": true,
+  "environment_animation": {
+   "type": "timed",
+   "hazard": "gravel_dust_2",
+   "shadow": true,
+   "fixed": true,
+   "lamp": true,
+   "glow": true
+  }
+ },
+ {
+  "id": "gravel_dust_2_beacon",
+  "asset": "razor-beacon",
+  "position": [
+   253.223,
+   8.0,
+   464.935
+  ],
+  "yaw": 1.4661,
+  "scale": 2.2,
+  "environment_animation": {
+   "type": "timed",
+   "hazard": "gravel_dust_2",
+   "lamp": true,
+   "fixed": true
+  }
+ },
+ {
   "id": "fan_0",
   "asset": "riot-fan-rotor",
   "position": [

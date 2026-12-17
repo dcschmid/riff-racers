@@ -1,5 +1,5 @@
 {
-  "track_geometry_sha256": "7e9c7267be9ab9bf41e0689edcf1c2d0ffb57e0dcf7c63ca441d97959e9e12ea",
+  "track_geometry_sha256": "386316f2d18a4a0295f081a2f97bfb502e37d96cd943ef59da52c9b0e3ede894",
   "landmark_sources_sha256": {
     "assets/processed/metal/iron-barrier-a.glb": "cc34de347d9b2513fb806da15cf64932edda2818f3742ee809f9567f2044328b",
     "assets/processed/metal/iron-flame-grate.glb": "21fc9b8c453e6df3cffa4d05c7a50de111b4d3dc78e497d193fc0b94316fb163",
@@ -126,7 +126,7 @@
     "c03_alley": 70150,
     "c04_bridge": 86100,
     "c05_bridge": 69696,
-    "c06_bridge": 55052,
+    "c06_bridge": 54884,
     "c07_core": 63340,
     "c08_core": 58096,
     "c09_core": 47632,

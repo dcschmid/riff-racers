@@ -236,7 +236,7 @@ def check(track, collider_count=None):
             # a hot grate (Sprint 6 I01-T10) is a surface, never a solid or a hit: its cost is a grip and traction loss while it is live (a forge grate's, I01-T12: a steering lock), so its fairness is the burst's timing
             # and multipliers that leave a kart drivable (no stop, no reset)
             need(h.get('penalty') is None and h.get('push') is None, f'{name}: a grate is a surface: no penalty, no push')
-            need(h.get('cue') in (None, 'forge'), f'{name}: unknown grate cue (none = a hot grate, forge = a forge grate)')
+            need(h.get('cue') in (None, 'forge', 'gravel'), f'{name}: unknown grate cue (none = a hot grate, forge = a forge grate, gravel = a gravel field)')
             if h.get('cue') == 'forge':
                 # a forge grate (Sprint 6 I01-T12) shakes: a steering lock and a drag, no slide. Grip, traction and drift stay, the steering keeps enough to hold a line
                 # (at .3 a kart at 25 m/s still turns 0.4 rad/s, the radius of a 60 m bend) and the bend must stay drivable without it, so no lateral limit either

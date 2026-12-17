@@ -1119,6 +1119,18 @@
     "factory": "env_razor_shutter",
     "track": "razorline_riot"
   },
+  "razor-gravel-patch": {
+    "category": "environment",
+    "model": "assets/processed/metal/razor-gravel-patch.glb",
+    "factory": "env_razor_gravel_patch",
+    "track": "razorline_riot"
+  },
+  "razor-gravel-warn": {
+    "category": "environment",
+    "model": "assets/processed/metal/razor-gravel-warn.glb",
+    "factory": "env_razor_gravel_warn",
+    "track": "razorline_riot"
+  },
   "razor-beacon": {
     "category": "environment",
     "model": "assets/processed/metal/tf-beacon.glb",

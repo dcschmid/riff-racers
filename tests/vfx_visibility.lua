@@ -55,6 +55,10 @@ local ALLOWED={
     -- 10.4 m up on the pegs, 2.2 m outside the road edge). The grate's warning is the glow on the road and the beacon on the barrier below them; the engine pictures (chase camera on the
     -- crest, I01_T10_evidence/after/g_chase189-*) show the plate and the beacon clear of the flames
     ["iron_chorus:hazard:hot_grate_1"]={over_low=0,at_edge=8},
+    -- Sprint 6 R02-T10: the second Gravel & Dust field (gravel_dust_2, on the left edge of the bridge's second bend exit) lies 13 m behind flame_19, the torch of the bend board that stands beside the deck
+    -- 1.9 m outside its edge and 6.4 m up (with its embers and smoke). It is the track's own bend signage, not decoration over the road: the field's slabs lie in front of it on the deck and its
+    -- warning is the amber outline and the beacon on the barrier (engine pictures: R02_T10_evidence/after/1280x720/over2-*, approach2-*); the first field has nothing near it
+    ["razorline_riot:hazard:gravel_dust_2"]={over_low=0,at_edge=3},
 }
 for key,got in pairs(KNOWN) do
     local want=ALLOWED[key]

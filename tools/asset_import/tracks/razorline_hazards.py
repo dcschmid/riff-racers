@@ -11,13 +11,20 @@
     1.4 s and slides back. It never closes more than 7 m from the wall (one side lane of a 15 m road), and the other side is always open: the answer is to take the open side or to wait for the retract. Solid like the press (a
     contact, never a stop); the AI reads its reach through the shared `hazard_lane` rule.
 
+  GRAVEL & DUST (H2, `grate` with `cue='gravel'`, Sprint 6 R02-T10, RAZOR BRIDGE, the gentle S of the deck at 28 m/s, one field on the OUTSIDE of the exit of each bend, half a cycle apart): a field of loose
+    gravel and dust, 6 m across from the barrier (the shoulder and the outer 4.85 m of the asphalt) and 12 m along the road, spills onto the edge of the deck. Through the cooldown the deck is clean
+    (the slab lies under the road). The beacon lights and an amber outline grows on the road, pulsing dull red (1.36 s); then the slab surges up out of the deck and the outline turns full amber for
+    about 1.3 s, then it is swept away. Not solid and never a hit: while it lies there a kart on it has 72 % of its grip, 80 % of its traction, at most 9 m/s^2 of lateral acceleration (it runs wide
+    and is caught again as soon as it leaves the field) and 93 % of its top speed (the grip window, game/core/track/zones.lua, the Hot Grates' row of docs/grip-contract.md). The racing line of the
+    S and 6 m of the road stay clean: the bend asks for the inside, the gravel punishes the wide exit (the kart that carries its speed out to the barrier).
+
 The timing, footprints and the AI's dodging are the shared gimmicks (game/core/track/gimmicks.lua); the hardware here is what you read from the road: the nozzle plate, the gas rack and the blinking
 beacon. The visuals sample the same race clock as the gameplay (environment/life.lua). Painted footprints come from tools/blender/circuit_masonry.hazard_marks (palette.masonry = 'steel').
 Colour language of the lap: red-orange = danger (the footprints, the flames, the risky ramp), yellow and black = a warning or a shortcut, blue = the safe ramp.
 """
 from layout_features import at
 from layout_life import entry
-from layout_props import SIZE
+from layout_props import SIZE, turn_at
 
 BEAT = 60.0 / 176
 SIZE.update({'iron-flame-grate': (4.6, 5.2), 'iron-pyro-rack': (3.1, 1.9), 'razor-beacon': (.8, .8), 'razor-shutter-gantry': (2.8, 20.9)})   # gantry: origin at the barrier line, beam from 8.8 m behind to 11.2 m in front of it (R02-T09 follow-up: it spans the 9 m leaf)
@@ -28,6 +35,11 @@ SHUTTER = dict(kind='gate', period=round(16 * BEAT, 3), telegraph=round(4 * BEAT
 SHUTTER_AFTER = (36.0, 84.0)   # metres after the rejoin of the Cutline Alley (mark `cutline_exit`): nodes 314 and 324, 47 m apart; the gate 21 is at 328. The interval recovery point of gate 20 (+40 m, node 317) lies between their respawn windows
 SHUTTER_SIDES = (1, -1)
 SHUTTER_OFFSETS = (0.0, 8 * BEAT)        # strictly alternating: a leaf is out about 2.3 s of 5.45 s, so the two are never out together (each one covers more than the middle: both out would be a full closure)
+# Gravel & Dust (R02-T10): sixteen beats like the shutters (the lap's rhythm), a 4-beat warning; the second field runs half a cycle behind the first (8 beats = 2.7 s, a kart at 25 m/s needs 1.9 s between them)
+GRAVEL = dict(kind='grate', cue='gravel', period=round(16 * BEAT, 3), telegraph=round(4 * BEAT, 3), strike=.30, extended=1.30, retract=.45, creep=0.0, solid=.7, length=12.0,
+              reach=6.0, grip=.72, traction=.80, steer=1.0, lat=9.0, speed=.93, charge=1.0)
+GRAVEL_AFTER = (95.0, 165.0)   # metres after the mark `bridge_top` (node 98): the exits of the two bends of the S, nodes 116 and 129 (the gates 112 and 126 and their recovery points stay outside the footprints: tests/razorline_circuit.lua)
+GRAVEL_OFFSETS = (0.0, 8 * BEAT)
 LINKS = (40.0, 115.0)          # metres after the first Knife Alley mark: the two short links between the flicks (nodes 46 and 61, four nodes from the gates 42 and 57)
 OFFSETS = (0.0, 6 * BEAT)      # the second jet burns half a cycle later
 
@@ -45,7 +57,6 @@ def wall(ctx, node):
 
 def sites(ctx):
     """Nodes of the jets, found by marks and metres so retuning the lap moves them: the straightest node of each link, and the side that the following left bend turns toward (+1: right)."""
-    from layout_props import turn_at
     out = []
     for k, metres in enumerate(LINKS):
         centre = ctx.node_after(ctx.marks['alley_start'], metres)
@@ -60,6 +71,10 @@ def hazards(ctx):
     out = [dict(id=f'alley_jet_{k + 1}', node=node, side=side, offset=round(OFFSETS[k], 3), reach=REACH, **JET) for k, (node, side) in enumerate(sites(ctx))]
     for k, metres in enumerate(SHUTTER_AFTER):
         out.append(dict(id=f'razor_shutter_{k + 1}', node=ctx.node_after(ctx.marks['cutline_exit'], metres), side=SHUTTER_SIDES[k], offset=round(SHUTTER_OFFSETS[k], 3), **SHUTTER))
+    for k, metres in enumerate(GRAVEL_AFTER):
+        node = ctx.node_after(ctx.marks['bridge_top'], metres)
+        bend = sum(turn_at(ctx.nodes, i) for i in range(node - 3, node + 4))         # > 0: the bend turns toward +lateral, so the outside is the other side
+        out.append(dict(id=f'gravel_dust_{k + 1}', node=node, side=-1 if bend > 0 else 1, offset=round(GRAVEL_OFFSETS[k], 3), **GRAVEL))
     return out
 
 
@@ -91,12 +106,42 @@ def dress_shutter(P, ctx, h, life):
                       environment_animation=dict(type='timed', hazard=ident, lamp=True, fixed=True)))
 
 
+SLAB_SCALE = .75               # razor-gravel-patch is 8 x 4 m (x across the road, z along it): at .75 one slab is 6 m across (= `reach`) and 3 m along, four of them make the 12 m
+SLAB_ROWS = 4
+SLAB_SINK = .30                # the slab lies this far under the road while the deck is clean (its top 6 cm, the stones 20 cm, so it is hidden) and surges up by the same distance
+WARN_UP = .07                  # razor-gravel-warn lies above the slab (README, kit y offsets)
+GRAVEL_LEAD = 14.0             # the beacon stands this far before the field (1.36 s of warning are 34 m at 25 m/s)
+
+
+def dress_gravel(P, ctx, h, life):
+    """Gravel & Dust from the A07 kit: SLAB_ROWS slabs (razor-gravel-patch, GLB untouched, a life entry that sinks under the road through the cooldown and rises on the hazard's own clock) and
+    their amber outlines (razor-gravel-warn, emissive, `shadow`: it grows while the field warns and stays while it lies there; `lamp` + `glow`: a dull red pulse while it warns, full amber
+    live) cover exactly the footprint the grip window uses (`reach` from the barrier face, `length` along the road). The deck of the bridge is level there. One beacon each, on the shoulder."""
+    node, side, ident, half = h['node'], h['side'], h['id'], h['length'] / 2
+    tile = h['length'] / SLAB_ROWS
+    y = round(P.node_y(node), 3)
+    for row in range(SLAB_ROWS):
+        along = -half + (row + .5) * tile
+        x, z, heading = at(ctx.nodes, node, along, side * (wall(ctx, node) - h['reach'] / 2))
+        life.append(entry(f'{ident}_slab_{row + 1}', 'razor-gravel-patch', x, round(y - SLAB_SINK, 3), z, heading, scale=SLAB_SCALE,
+                          environment_animation=dict(type='timed', hazard=ident, axis='y', sign=1, travel=SLAB_SINK)))
+        life.append(entry(f'{ident}_warn_{row + 1}', 'razor-gravel-warn', x, round(y + WARN_UP * SLAB_SCALE, 3), z, heading, scale=SLAB_SCALE, unlit=True,
+                          environment_animation=dict(type='timed', hazard=ident, shadow=True, fixed=True, lamp=True, glow=True)))
+    there = ctx.node_before(node, half + GRAVEL_LEAD)
+    bx, bz, bheading = at(ctx.nodes, there, 0, side * (wall(ctx, there) - .5))
+    life.append(entry(f'{ident}_beacon', 'razor-beacon', bx, round(P.node_y(there), 3), bz, bheading, scale=SHUTTER_BEACON_SCALE,
+                      environment_animation=dict(type='timed', hazard=ident, lamp=True, fixed=True)))
+
+
 def dress_hazards(P, ctx, track_hazards):
     """Hardware of every jet: the static plate and rack through the Placer, the flame and the beacon as life entries (returned)."""
     life = []
     for h in track_hazards:
         if h['kind'] == 'gate':
             dress_shutter(P, ctx, h, life)
+            continue
+        if h['kind'] == 'grate':
+            dress_gravel(P, ctx, h, life)
             continue
         node, side, ident = h['node'], h['side'], h['id']
         y = round(P.node_y(node), 3) if P.elev else 0

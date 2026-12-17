@@ -106,8 +106,8 @@ Wind and fog hazards (Storm Crosswind, Ice Bridge Winds, Stage Fog) need an effe
 |  |  | `iron-forge-grate-warn` | 5.60 x 0.01 x 3.60 | 96 | warning outline (`shadow`) with four corner brackets. I01-T12: one per forge plate, same scale, `unlit`, `lamp` + `glow` (red pulse while warning, amber live) |
 | Razorline Riot | H1 Shutters | `razor-shutter-frame` | 6.80 x 3.24 x 0.82 | 432 | static frame: two posts with red lamps, header, guide rail; opening 5.6 m |
 |  |  | `razor-shutter` | 5.00 x 2.80 x 0.38 | 328 | the sliding panel (`timed` + `axis x`): corrugated steel, hazard band on both faces, red header and lamps. 5.0 m wide |
-|  | H2 Gravel & Dust | `razor-gravel-patch` | 8.00 x 0.20 x 4.00 | 876 | static: a dust slab with 54 low stones (seed 7) |
-|  |  | `razor-gravel-warn` | 8.40 x 0.01 x 4.40 | 96 | warning outline (`shadow`) in amber with red corner marks |
+|  | H2 Gravel & Dust | `razor-gravel-patch` | 8.00 x 0.20 x 4.00 | 876 | static: a dust slab with 54 low stones (seed 7). Sprint 6 R02-T10: placed unchanged (GLB untouched) as four slabs per field at scale .75 (6 x 3 m each), a life entry (`timed`, `axis y`) that lies 0.30 m under the deck while it is clean and rises out of it on the hazard's clock |
+|  |  | `razor-gravel-warn` | 8.40 x 0.01 x 4.40 | 96 | warning outline (`shadow`) in amber with red corner marks. Sprint 6 R02-T10: one per slab, same scale, `unlit`, `shadow` + `lamp` + `glow` (dull red pulse while the field warns, full amber while it lies there) |
 |  | H3 Cargo Sliders | `razor-slider-track` | 9.00 x 0.10 x 2.80 | 252 | static: a 9 m floor track with two rails and hazard-striped end zones (the marked side field) |
 |  |  | `razor-cargo-slider` | 2.86 x 1.48 x 2.12 | 304 | the stopper (`timed` + `axis x`): a crimson container block with ribs, corner posts and end chevrons |
 |  | H4 Deck Rivets | `razor-deck-rivets` | 10.00 x 0.10 x 1.60 | 736 | static: five riveted deck plates with seams and crimson edge lines, 10 m long |

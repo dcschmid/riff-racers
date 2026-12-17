@@ -305,6 +305,26 @@ Each is the shared `gate` kind (`gimmicks.lua`: a solid that slides in from the 
 
 **Hardware.** `razor-shutter-gantry` (new, original Blender module, 456 triangles, no collider): a cantilever beam 20 m long at 5.4-6.2 m, one pylon 8.8 m behind the barrier line, two portal posts at the barrier line that the leaf passes between, knee braces, hazard-striped inner section, no post on the road (the kit frame `razor-shutter-frame` would have put one there). The leaf is the A07 kit panel `razor-shutter` (GLB untouched), scaled x1.4 to 7.0 x 3.9 m so its travel is the reach, bound with `timed` + `axis x` on the hazard's own clock. Both are placed in `razorline_hazards.py` (`dress_shutter`); visual front = solid front (`tests/razorline_shutters.lua`: parked inner edge on the wall line, closed inner edge on `wall - reach`).
 
+## Hazard H2: GRAVEL & DUST (Sprint 6 R02-T10, 2026-12-16)
+
+Two fields of loose gravel and dust, `gravel_dust_1` and `gravel_dust_2`, on the **outside edge of the exit of each bend of the Razor Bridge S** (nodes 116 and 129, 57 m apart; the S is the gentle +24 / -28 degree
+double bend of the deck at the fastest pace of the lap, 27-28 m/s, between the marks `bridge_top` 98 and `bridge_descent` 144). Field 1 lies on the right (the outside of the left bend), field 2 on the left, half a
+cycle (8 beats, 2.7 s) apart. This is the "edge surface that punishes the wide exit": the racing line of the S is the inside, the gravel is where a kart that carries its speed out ends up.
+
+It is the shared `grate` kind of `gimmicks.lua` with the cue `gravel` (the same footprint and cycle, no new mechanism, `zones.grates` is the grip window of `docs/grip-contract.md` row 3b): footprint `reach` 6.0 m from the barrier
+face (the 1.15 m shoulder and the outer 4.85 m of the 11-12 m deck) and `length` 12.0 m along the road. While it lies there a grounded kart on it has **grip .72, traction .80**, at most **9 m/s^2** of lateral acceleration (it runs
+wide and is caught again as soon as it leaves the field) and **93 %** of its top speed; steering and drift charge are untouched. It is never a hit: no penalty, no push, no reset, nothing happens to a kart in the air or on the
+inside. 16 beats (5.45 s at 176 BPM): idle 2.0 s with a clean deck, **warning 1.36 s**, strike 0.30 s, lying 1.3 s, swept away in 0.45 s. Measured by `tests/hazard_contract.lua`: warning 1.56 s, active 1.57 s, cooldown 2.33 s,
+safe line 4.9 / 5.9 m (the contract's minimum is 4.4 m). The AI reads the field through the shared `hazard_lane`/`hazard_exposure` rules (a live grate is a hazard of its `reach`); no new AI.
+
+**What the driver reads (no sound needed):** a `razor-beacon` on the shoulder 14 m before each field (lamp dark -> lit with the warning), the amber outline of the field growing on the deck and pulsing dull red while it warns
+(`razor-gravel-warn`: `shadow` + `lamp` + `glow`, unlit), then the slab (`razor-gravel-patch`, a dust slab with 54 stones) surging up out of the road and the outline turning full amber; through the cooldown the deck is clean
+(the slab lies 0.30 m under the road) and the painted footprint (`circuit_masonry.hazard_marks`) is the only mark. The audio plays the press cue set (a creak in the warning, a thud as the load lands): the warning never depends on it.
+There is no new dust particle effect (a Gravel field has no vfx of its own; the slab is the dust).
+
+**Safe line, recovery.** At least 4.4 m of the road are never touched, and the whole inside of the S (the racing line) is clean. There is no reset: a kart that is slowed or runs wide drives on and is caught by the barrier like on
+any other edge; the recovery points 112, 126 and 134 stay out of the footprints (`tests/razorline_circuit.lua`: a recovery point is never in or within two nodes before a footprint). Tests: `tests/razorline_gravel.lua`.
+
 ## Signature 2: RIOT PYRO (Knife Alley, corrective pass 2026-10-13)
 
 Two `burst` hazards (cue `flame`) on the two short links between the flicks of Knife Alley (nodes 46 and 61, four nodes from the gates 42 and 57): the first on the inside of the following bend (it guards the apex), the second on its outside (the line into the flick), half a cycle apart.

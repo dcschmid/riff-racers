@@ -255,7 +255,7 @@ def cue_events(world, track, name, horizon=120.0):
     """[(time, hazard id, node)] of the cues of this name the hazards of the track ask for in `horizon` seconds (ambience.lua CUES and gimmicks.stage)."""
     out = []
     for h in track.get('timed_hazards', []):
-        kind = 'swing' if h['kind'] == 'swing' else 'grate' if h['kind'] == 'grate' and h.get('cue') != 'forge' else 'press' if (h['kind'] in ('press', 'sweep') or h.get('cue') == 'forge') else (h.get('cue') or 'steam') if h['kind'] == 'burst' else 'piston'
+        kind = 'swing' if h['kind'] == 'swing' else 'grate' if h['kind'] == 'grate' and h.get('cue') not in ('forge', 'gravel') else 'press' if (h['kind'] in ('press', 'sweep') or h.get('cue') in ('forge', 'gravel')) else (h.get('cue') or 'steam') if h['kind'] == 'burst' else 'piston'
         if kind == 'swing':
             continue
         idle = h['period'] - h['telegraph'] - h['strike'] - h['extended'] - h['retract']
@@ -349,14 +349,14 @@ def hazard_cues(track, world=None):
             names = ('bell_toll',)
         elif h['kind'] == 'burst':
             names = sets.get(h.get('cue') or 'steam', ())
-        elif (h['kind'] in ('press', 'sweep') or h.get('cue') == 'forge'):           # a scaffold sweep (I01-T11) and a forge grate (I01-T12, Iron Chorus) play the press cues (ambience.lua set_name)
+        elif (h['kind'] in ('press', 'sweep') or h.get('cue') in ('forge', 'gravel')):           # a scaffold sweep (I01-T11) and a forge grate (I01-T12, Iron Chorus) play the press cues (ambience.lua set_name)
             names = sets['press']
         elif h['kind'] == 'grate':
             names = ('grate_warm', 'grate_hiss')     # a hot grate (Iron Chorus, I01-T10): its own sizzle (ambience.lua set_name)
         else:
             names = sets['piston']
         names = set(names)
-        kind = 'grate' if h['kind'] == 'grate' and h.get('cue') != 'forge' else 'flame' if h['kind'] == 'burst' and h.get('cue') == 'flame' else (h.get('cue') or 'steam') if h['kind'] == 'burst' else 'press' if (h['kind'] in ('press', 'sweep') or h.get('cue') == 'forge') else 'piston'
+        kind = 'grate' if h['kind'] == 'grate' and h.get('cue') not in ('forge', 'gravel') else 'flame' if h['kind'] == 'burst' and h.get('cue') == 'flame' else (h.get('cue') or 'steam') if h['kind'] == 'burst' else 'press' if (h['kind'] in ('press', 'sweep') or h.get('cue') in ('forge', 'gravel')) else 'piston'
         for stage in ((world or {}).get('cue_overrides', {}).get(kind) or {}).values():       # a profile may name its own sound for a stage of the cue set (ambience.lua)
             names.add(stage[0])
         out.setdefault(zone_of_node(track, h['node']), set()).update(names)
@@ -377,7 +377,7 @@ def cue_levels(world, track):
             stages = {'swing': ('bell_toll', 1.0)}
             kind = 'swing'
         else:
-            kind = 'grate' if h['kind'] == 'grate' and h.get('cue') != 'forge' else 'flame' if h['kind'] == 'burst' and h.get('cue') == 'flame' else (h.get('cue') or 'steam') if h['kind'] == 'burst' else 'press' if (h['kind'] in ('press', 'sweep') or h.get('cue') == 'forge') else 'piston'
+            kind = 'grate' if h['kind'] == 'grate' and h.get('cue') not in ('forge', 'gravel') else 'flame' if h['kind'] == 'burst' and h.get('cue') == 'flame' else (h.get('cue') or 'steam') if h['kind'] == 'burst' else 'press' if (h['kind'] in ('press', 'sweep') or h.get('cue') in ('forge', 'gravel')) else 'piston'
             stages = HAZARD_CUE_LEVELS[kind]
         for stage, (name, level) in stages.items():
             over = ((world.get('cue_overrides') or {}).get(kind) or {}).get(stage)
