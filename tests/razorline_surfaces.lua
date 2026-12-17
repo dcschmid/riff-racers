@@ -75,6 +75,7 @@ for _,l in ipairs(pools) do lowest=math.min(lowest,l.priority) end
 for _,l in ipairs(steel) do
     check(l.priority<lowest,'a puddle pool stays under every authored pool in priority ('..l.priority..' < '..lowest..')')
     check(l.music.energy==0 and l.music.pulse==0,'a puddle pool is static: no pulse, no music entry')
+    check(l.wet_only==true,'a puddle pool fades in with the road wetness (a dry road keeps its colour)')
     check(l.color[3]>=l.color[2] and l.color[2]>=l.color[1] and l.color[3]>=.95 and l.color[1]>=.6 and l.color[1]<=.85,'Cold Steel family of the palette (a cool white-blue, never the warning colours)')
     check(l.intensity>=.7 and l.intensity<=1.1,'restrained: a glint, not a lamp ('..l.intensity..')')
     check(l.radius>=8 and l.radius<=9.5,'the pool is a small patch of light around one puddle ('..l.radius..' m)')

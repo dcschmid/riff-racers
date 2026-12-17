@@ -132,6 +132,11 @@ function M.apply(self,constants,inverse_view,player_slot)
             local music=a.rule.music
             local level=music and (1-music.energy+music.energy*math.min(1.4,energy)+music.pulse*pulse) or 1
             if a.rule.flicker and not require("game.core.preferences.runtime").get("accessibility.reduced_flashing") then level=level*(1+a.rule.flicker*math.sin(time*11+a.phase)*math.sin(time*4.3+a.phase*2)) end
+            -- A pool tied to standing water (`wet_only`, the Razorline puddle glints) fades in with the wet road: a dry road keeps its colour.
+            if a.rule.wet_only then
+                local w=session.weather
+                level=level*math.min(1,(w and w.enabled and w.road_wetness or 0)*1.6)
+            end
             state.pool_pos[i]=a.pos
             state.pool_col[i]=vmath.vector4(a.color.x,a.color.y,a.color.z,a.color.w*fade*level)
         end

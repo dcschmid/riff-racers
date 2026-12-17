@@ -638,10 +638,10 @@ Three findings, all measured:
 * **A puddle was only a faint patch on the dark asphalt** in heavy rain (eye pictures `REPORTS/R02_T14_evidence/before/`). The road shader adds the reflection of a light pool to standing
   water nearly three times as strongly as to wet asphalt (`lowpoly.fp` `pool_spec`, factor .9 + 1.8 puddle), so every puddle now has one cold-steel light pool of its own
   (`razorline_dress.py` `puddle_light_pools()`, read from `weather.json`: radius 9 m, intensity 0.85, priority 1.4 under every authored pool, static, no music entry, 3.2 m over the road).
-  The glint shows on MEDIUM and above (checked on HIGH and MEDIUM). LOW and PERFORMANCE have no pool reflections, the puddle looks there as before.
+  The glint shows on MEDIUM and above (checked on HIGH and MEDIUM). The pools carry `wet_only`: `lighting.lua` fades them in with the road wetness, so a dry road keeps its colour. LOW and PERFORMANCE have no pool reflections; there the road shader lifts the puddle itself with the flat horizon colour (all rain tracks, see `docs/weather.md`).
 * **Hazard warnings in rain**: see `warnings-rain/` against `warnings-dry/` in the evidence.
 
-The puddle look itself (shared road shader of the four rain tracks), the grip numbers and the weather model are unchanged. Evidence: `REPORTS/R02_T14_evidence/`.
+The grip numbers and the weather model are unchanged. Evidence: `REPORTS/R02_T14_evidence/`.
 
 ## AI
 
