@@ -626,7 +626,7 @@ mohawks, flares and phones) on the finale straight, at the detour and on the rin
 ## Surfaces, weather and readability (Sprint 6 R02-T14, 2026-12-17)
 
 Razorline Riot has no `grip_zones`. What changes grip under a kart: the weather road (rain ladder clear to heavy rain, the storm scenario; no snow, no night), standing water
-(15 puddles, aquaplaning above 17 m/s), the two Gravel & Dust fields (H2) and the two Deck Rivets fields (H4) while they are live, the pit lane pace and the tyre set
+(11 puddles, aquaplaning above 17 m/s), the two Gravel & Dust fields (H2) and the two Deck Rivets fields (H4) while they are live, the pit lane pace and the tyre set
 ([grip contract](../grip-contract.md)). Steel decks, the bridge, ramps, the cuts, pads and the shutters/sliders (solid bodies) change sound and look, not grip.
 Material classes of the track (`track/material.lua`): asphalt, pit, route and metal (the two shortcuts), kerb, deck (shoulder on the bridge and ramps), ground. Pinned by `tests/razorline_surfaces.lua`.
 
@@ -634,7 +634,7 @@ Three findings, all measured:
 
 * **Two pairs of puddles on opposite sides of the road, 18.5 m (nodes 248/252) and 22.5 m (351/356) apart**, planner minimum is 50 m: together they cover the whole width, no dry line at
   aquaplaning speed. Node 356 was hand-moved in R02-T12 (from 367, out of the Deck Rivets window) and also ran 0.86 m over the road edge. Neither pair has a legal place left
-  (planner rules, spacing, hazard gap of 10 m): nodes 252 and 356 were dropped (R02-T14) and node 79 in R02-T15, 15 puddles remain, none within 4 nodes or 10 m of road of a hazard footprint, none in a bend within 16 nodes behind a boost pad.
+  (planner rules, spacing, hazard gap of 10 m): nodes 252 and 356 were dropped (R02-T14), node 79 (R02-T15) and nodes 91, 108, 330 and 351 (R02-T16), 11 puddles remain, none within 4 nodes or 10 m of road of a hazard footprint, none within 16 nodes behind a boost pad.
 * **A puddle was only a faint patch on the dark asphalt** in heavy rain (eye pictures `REPORTS/R02_T14_evidence/before/`). The road shader adds the reflection of a light pool to standing
   water nearly three times as strongly as to wet asphalt (`lowpoly.fp` `pool_spec`, factor .9 + 1.8 puddle), so every puddle now has one cold-steel light pool of its own
   (`razorline_dress.py` `puddle_light_pools()`, read from `weather.json`: radius 9 m, intensity 0.85, priority 1.4 under every authored pool, static, no music entry, 3.2 m over the road).
@@ -663,15 +663,30 @@ Twelve-driver census races (all five difficulties, dry, storm, wet day) and thre
 pit deadlock, merge forecasts inside the window. Both routes are used by all 12 drivers on every difficulty but warm_up (Overdrive Deck 9 of 12 there; take rates 28-89 %); the Cutline Alley wall failures
 are 2 of 848 entries. Six recoveries in twelve races: **five were one reproducible weather defect of the Razor Bridge approach** (nodes 80-91, rain only, fixed below), one a wet slide at the ring (node ~302).
 
-**Weather defect found and fixed (puddle 79).** Five of the six recoveries were one rain-only defect: the Alley Exit boost pad (`alley_exit_boost`, node 68) feeds a 100 degree left bend (nodes 68-81, about 37 m radius,
+**Weather defect found and fixed (puddle 79; two more puddles in R02-T16, see the acceptance section).** Five of the six recoveries were one rain-only defect: the Alley Exit boost pad (`alley_exit_boost`, node 68) feeds a 100 degree left bend (nodes 68-81, about 37 m radius,
 authored speed 20-21 m/s) at 27-30 m/s, and the puddle on node 79 lay in that bend (aquaplaning above 17 m/s). On a wet road (`storm`, `wet_day`) the AI slid over the outer edge at nodes 80-82, drove on the ground
 beside the climbing bridge and was put back by the "fell below road" rule once the deck was more than 4 m above it (nodes 88-91, 1.2 s grace). Dry: 0 in 6 races; weather: 5 in 6. The first suspect, the pad, was
 wrong: moving it to node 84 (behind the bend) left 4 recoveries in the same four wet races (probably because the boost then fed puddle 91, not proven); removing only puddle 79 left **0 in the same four races**. Puddle 79 is removed,
-not moved (no replacement place was searched), 15 puddles remain, the pad and every other number stayed. `tests/razorline_surfaces.lua` now forbids a puddle in a bend (mean turn 4 degrees a node or more) within 16 nodes
-behind a pad; on the old data it fails on exactly node 79.
+not moved (no replacement place was searched), then 15 puddles remained, the pad and every other number stayed. `tests/razorline_surfaces.lua` now forbids a puddle in a bend (mean turn 4 degrees a node or more) within 16 nodes
+behind a pad; on the old data it fails on exactly node 79. R02-T16 replaced it by the plainer rule "no puddle within 16 nodes behind a pad" and pinned nodes 79, 91, 108, 330 and 351.
 
 `tools/validation/track_elements_engine.py` already trialled both routes; `tests/test_nav_contract_table.py` now keeps the table in `docs/nav-contract.md` equal to the track files (the Iron Chorus and Razorline
 rows had drifted). Evidence: `REPORTS/R02_T15_evidence/`.
+
+## Track acceptance (Sprint 6 R02-T16, 2026-12-17)
+
+Acceptance of the whole Sprint 6 Razorline work (R02-T00..T15): every mandatory module is in the track data and passes its probes (Cutline Alley and Overdrive Deck, Riot Gap J1, Container Kick J2, Razorline Shutters H1,
+Gravel & Dust H2, Cargo Sliders H3, Deck Rivets H4, the 12 container garages, the stage, the crowds, the light pools), all five race lengths run with twelve karts (long races with damage and pit stops, the census
+with routes, jumps and hazards), engine probes pass (collision 361, laps, 12-kart races dry and in heavy rain, pit lane 11, J1 and J2 ramps, both routes). Pictures at 1280x720 (dry and heavy rain) and 1280x800
+(dry) of every module with two camera kinds, and a top view of the whole lap, are in the evidence folder.
+
+**Five wet crash places removed.** In the 12-kart rain races a kart aquaplaned at pad speed (27-35 m/s, limit 17) on five places: node 79 (R02-T15), node 330 (8 nodes behind `ring_boost`, three nodes before the
+finale chicane: wall at 30 m/s, impact 15-19, 3 of 6 engine races), node 91 (bridge climb, 23 nodes behind `alley_exit_boost`: wall at 30 m/s, impact up to 15, 5 of 11 engine races) and node 108 (8 nodes behind
+`bridge_boost`: a kart left the 8 m high bridge deck there and fell, wet census race headliner 733). 330 and 91 were each removed on its own and the same engine races rerun: 0 of 6 wall hits at that place without
+puddle 330, 0 of 6 without puddle 91 (dry races never did). 108 is a measured fall in the analytic census (trace in the evidence folder), not an isolated A/B. The puddles were removed, not moved (no replacement place
+was searched); 11 remain. `tests/razorline_surfaces.lua` pins nodes 79, 91, 108, 330 and 351 and keeps the rule "no puddle within 16 nodes behind a boost pad".
+Node 351 (finale chicane entry, 29 nodes behind `ring_boost`): wall contacts at node 352-353 at 18-25 m/s (impact mostly <= 10, once 16.7) in 6 of 24 engine rain races, 0 of 12 without the puddle (seeds 731-742, `no351/`).
+Evidence: `REPORTS/R02_T16_evidence/` (`no330/`, `no91/`, `rampseries/`, `final/`, `trace/`).
 
 ## AI
 

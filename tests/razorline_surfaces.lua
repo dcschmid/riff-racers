@@ -1,11 +1,10 @@
 -- Razorline Riot SURFACES, WEATHER AND READABILITY (Sprint 6 R02-T14). Nothing here is a second weather engine or a new grip: it pins what the track's surfaces are today and that every place
 -- where the road can lose grip is announced before the kart gets there.
---   * the grip sources of the track are exactly: the weather road (global), the 15 puddles, the two Gravel & Dust fields (H2) and the two Deck Rivets fields (H4) (docs/grip-contract.md);
+--   * the grip sources of the track are exactly: the weather road (global), the 11 puddles, the two Gravel & Dust fields (H2) and the two Deck Rivets fields (H4) (docs/grip-contract.md);
 --     steel decks, ramps, the bridge and the cuts change sound and look, never grip (`grip_zones` is absent)
 --   * a puddle is aquaplaning above 17 m/s: it lies inside the road, clear of every hazard footprint, ramp, landing, pad and the pit mouth, and never on the pit lane
 --   * and it is READABLE: the road shader adds the reflection of a light pool to standing water (lowpoly.fp `pool_spec`), so every puddle has one cold-steel pool of its own on its place,
 --     under every authored pool in priority (it never takes a slot from one except right at the puddle), static (no pulse, no music), inside the Cold Steel family of the palette
-math.atan2=math.atan2 or function(y,x) return math.atan(y,x) end
 local runtime=require 'game.main.runtime'
 local puddles=require 'game.core.weather.puddles'
 local weather=require 'game.content.foundation.weather'
@@ -40,7 +39,9 @@ check(#grates==4 and #gravel==2 and #rivets==2,'four grates: two Gravel & Dust (
 -- 2. The puddles
 local list=puddles.build(track)
 local data=weather.puddles.razorline_riot
-check(#data==15 and #list==15,'Razorline Riot has 15 puddles ('..#list..')')
+check(#data==11 and #list==11,'Razorline Riot has 11 puddles ('..#list..')')
+-- R02-T15/T16: five places where karts at 18-35 m/s aquaplaned into a wall or off the bridge in the 12-kart rain races (measured, engine and analytic); the puddles there were removed
+for _,n in ipairs{79,91,108,330,351} do for _,p in ipairs(list) do check(p.node~=n,'no puddle on node '..n..' (kart crashes there at pad speed in heavy rain)') end end
 for i,p in ipairs(list) do
     local pt=track.points[p.node]
     local half=(pt.width or track.width)/2
@@ -53,16 +54,14 @@ for i,p in ipairs(list) do
         check(gap>=10,'puddle '..p.node..': at least 10 m of road between its edge and the footprint of '..h.id..' (gap '..string.format('%.1f',gap)..' m)')
     end
     for _,pad in ipairs(track.boost_pads) do check(circ(pad.node,p.node)>=5,'puddle '..p.node..': a boost pad is at least 5 nodes away') end
-    -- R02-T15: a pad throws a kart through the next stretch at 27-30 m/s, far above the 17 m/s aquaplaning limit: the puddle behind alley_exit_boost lay in the bend
-    -- after it (node 79, 11 nodes on) and five of six wet 12-kart races lost a kart there. No puddle in a bend (mean turn of 4 degrees a node or more) within 16 nodes behind a pad.
-    local atan2=math.atan2 or math.atan
-    local function heading(n) local a,b=track.points[(n-2)%N+1],track.points[(n-1)%N+1]; return atan2(b.x-a.x,b.z-a.z) end
-    local turn=0
-    for k=p.node-2,p.node+2 do local d=(heading(k+1)-heading(k)+math.pi)%(2*math.pi)-math.pi; turn=turn+math.abs(d) end
-    turn=math.deg(turn/5)
+    -- R02-T15/T16: a pad throws a kart through the next stretch at 27-35 m/s, far above the 17 m/s aquaplaning limit. Measured crash places (12-kart rain races): node 79 (11 nodes behind
+    -- alley_exit_boost, in the bend), node 330 (8 behind ring_boost, before the finale chicane, 3 of 6 engine races hit the wall at 30 m/s, 0 of 6 without it), node 108 (8 behind bridge_boost,
+    -- a kart left the 8 m high bridge deck there: fell below road in a wet census race) and node 91 (23 behind alley_exit_boost, wall at 30 m/s in 5 of 11 engine races, 0 of 6 without it).
+    -- and node 351 (29 behind ring_boost, finale chicane entry: wall at 18-25 m/s in 6 of 24 engine races, 0 of 12 without it).
+    -- No puddle may lie within 16 nodes behind a pad.
     for _,pad in ipairs(track.boost_pads) do
         local behind=(p.node-pad.node)%N
-        if behind>=0 and behind<=16 then check(turn<4,'puddle '..p.node..': '..behind..' nodes behind pad '..pad.id..' it must not lie in a bend (turn '..string.format('%.1f',turn)..' deg a node)') end
+        check(behind>16,'puddle '..p.node..' lies '..behind..' nodes behind pad '..pad.id..' (a kart at pad speed aquaplanes there)')
     end
     for _,r in ipairs(track.ramps) do if r.node then check(circ(r.node,p.node)>=9,'puddle '..p.node..': a ramp is at least 9 nodes away') end end
     for _,l in ipairs(track.landing_zones or {}) do check(circ(l.node,p.node)>=10,'puddle '..p.node..': a landing zone is at least 10 nodes away') end
