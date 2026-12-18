@@ -28,7 +28,6 @@ SIZE = {
 }
 layout_props.SIZE.update(SIZE)
 FLAME_ASSET = 'flame-nave'
-FLARE_RADIUS, FLARE_GAIN = 34.0, 2.0         # a flame within this many metres of the kart flares up as it passes (life.lua: `cheer`)
 
 
 def walk(ctx, node, meters):
@@ -135,12 +134,49 @@ def life(P, ctx):
     from tracks.cathedral_dress_life import crowd_entries as varied_crowd
     out = list(P.hardware) + varied_crowd(P) + flag_entries(P)
     for k, (x, y, z, s) in enumerate(P.flames):
+        # C03-T02: candle light, not fire. The model is the low candle-gold lens of candle_swap.py; it breathes slowly (a 10 % swell, no flicker, no squash, no flare when a kart passes).
         out.append(entry(f'flame_{k}', FLAME_ASSET, x, round(y, 3), z, round(k * .9, 3), scale=round(s, 3), unlit=True,
-                         environment_animation=dict(type='flicker', speed=round(1.0 + (k % 5) * .09, 3), amplitude=.17, squash=.5, music_gain=.5,
-                                                    phase=round((k % 7) * .137, 3), cheer=FLARE_RADIUS, cheer_gain=FLARE_GAIN)))
+                         environment_animation=dict(type='pulse', speed=round(.28 + (k % 5) * .03, 3), min=.9, max=1.0, phase=round((k % 7) * .137, 3))))
+    return out
+
+
+AMETHYST, GOLD, SILVER = [.62, .46, 1.0], [1.0, .74, .30], [.78, .84, .96]
+
+
+def story_pools(P, ctx):
+    """Sprint 6 C03-T02, the light dramaturgy: two static pools per area in the palette Amethyst / Candle Gold / Cold Silver (the pools of the start line, the pit bays and the apse are warm orange or pit-blue, violet and silver were missing).
+    Entrance: amethyst high in the nave between the portal and the rose wall. Mid-race setpiece (Ruin Gap): candle gold over the landing platform, amethyst outside the left edge of the gap. Finish: gold over the first organ bank, amethyst over the second,
+    cold silver as the guide light of the pit entry. All of them stand high above the road or outside the barrier line, so no marking, ramp edge, landing chevron or pit sign is lit over; no blink, no strobe, the same restrained music shading as the older pools
+    (energy .12-.2, pulse .05). Priorities stay under the start gantry (3.0) and the pit work lights (2.4-2.7)."""
+    from layout_features import at
+    m, nodes = ctx.marks, ctx.nodes
+    out = []
+
+    def pool(x, y, z, color, radius, intensity, priority, energy=.15, pulse=.05):
+        out.append(dict(position=[round(x, 2), round(y, 2), round(z, 2)], color=color, radius=radius, intensity=intensity, priority=priority, music=dict(energy=energy, pulse=pulse)))
+
+    def on_road(node, meters, lateral, y):
+        i, along = walk(ctx, node, meters) if meters >= 0 else (node, meters)
+        x, z, _ = at(nodes, i, along, lateral)
+        return x, (P.node_y(i, max(along, 0.0)) if P.elev else 0.0) + y, z
+    x, y, z = on_road(m['nave_portal'], 40.0, 0.0, 11.0)
+    pool(x, y, z, AMETHYST, 24, 1.6, 2.2, .18, .08)                                                # Entrance: the nave between the portal and the rose wall
+    gap = m['gap_ramp']
+    x, y, z = on_road(gap, 47.0, 0.0, 6.0)
+    pool(x, y, z, GOLD, 20, 2.7, 2.3, .2, .1)                                                      # Setpiece: the landing platform (landing zones start 22 m after the ramp)
+    x, y, z = on_road(gap, -6.0, -(P.edge(gap) + 4.0), 9.0)
+    pool(x, y, z, AMETHYST, 20, 2.2, 2.1)                                                          # Setpiece: outside the left edge of the Ruin Gap
+    banks = [item for item in P.items if item['id'].startswith('organ_frame')]
+    for item, color in zip(banks, (GOLD, AMETHYST)):
+        p = item['position']
+        pool(p['x'], 5.0, p['z'], color, 20, 2.6, 2.2)                                             # Finish: the organ banks (tuned for the two that fit beside the pit lane)
+    pit = P.track.get('pitlane')
+    if pit:
+        lane = pit['points'][3]                                                                    # about 12 m into the lane, past the fork
+        pool(lane['x'], 6.5, lane['z'], SILVER, 14, 2.0, 2.3, .1, .05)                                             # Finish: cold silver guide light at the mouth of the pit lane
     return out
 
 
 def light_pools(P, ctx):
     from tracks import cathedral_dress_pit as pit
-    return pit.pit_light_pools(P, ctx)
+    return pit.pit_light_pools(P, ctx) + story_pools(P, ctx)

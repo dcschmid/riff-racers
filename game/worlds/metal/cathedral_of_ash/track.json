@@ -18096,6 +18096,120 @@
     "energy": 0.12,
     "pulse": 0.05
    }
+  },
+  {
+   "position": [
+    0.0,
+    11.69,
+    110.0
+   ],
+   "color": [
+    0.62,
+    0.46,
+    1.0
+   ],
+   "radius": 24,
+   "intensity": 1.6,
+   "priority": 2.2,
+   "music": {
+    "energy": 0.18,
+    "pulse": 0.08
+   }
+  },
+  {
+   "position": [
+    315.26,
+    21.4,
+    270.06
+   ],
+   "color": [
+    1.0,
+    0.74,
+    0.3
+   ],
+   "radius": 20,
+   "intensity": 2.7,
+   "priority": 2.3,
+   "music": {
+    "energy": 0.2,
+    "pulse": 0.1
+   }
+  },
+  {
+   "position": [
+    334.1,
+    24.4,
+    322.43
+   ],
+   "color": [
+    0.62,
+    0.46,
+    1.0
+   ],
+   "radius": 20,
+   "intensity": 2.2,
+   "priority": 2.1,
+   "music": {
+    "energy": 0.15,
+    "pulse": 0.05
+   }
+  },
+  {
+   "position": [
+    11.39,
+    5.0,
+    -98.07
+   ],
+   "color": [
+    1.0,
+    0.74,
+    0.3
+   ],
+   "radius": 20,
+   "intensity": 2.6,
+   "priority": 2.2,
+   "music": {
+    "energy": 0.15,
+    "pulse": 0.05
+   }
+  },
+  {
+   "position": [
+    -15.18,
+    5.0,
+    -72.31
+   ],
+   "color": [
+    0.62,
+    0.46,
+    1.0
+   ],
+   "radius": 20,
+   "intensity": 2.6,
+   "priority": 2.2,
+   "music": {
+    "energy": 0.15,
+    "pulse": 0.05
+   }
+  },
+  {
+   "position": [
+    136.87,
+    6.5,
+    -69.15
+   ],
+   "color": [
+    0.78,
+    0.84,
+    0.96
+   ],
+   "radius": 14,
+   "intensity": 2.0,
+   "priority": 2.3,
+   "music": {
+    "energy": 0.1,
+    "pulse": 0.05
+   }
   }
  ]
 }

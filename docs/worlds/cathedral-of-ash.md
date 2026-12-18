@@ -58,7 +58,7 @@ It has no pit-stop gameplay yet (later hooks only); `tests/cathedral_pit.lua` (7
 
 * **Mood**: night, blue-violet stone (road `[.23,.24,.31]`), warm torch and brazier pools, stained glass as the coloured emissives, a high moon, fog and bloom. Same technology as the other
   tracks, other numbers: the `look` table in `game/worlds/metal/cathedral_of_ash/overlay.lua` (exposure 1.10, saturation .94, bloom .72/.10, cool hemisphere light, stone road with sheen and detail).
-* **Landmarks** (the hero silhouettes, placed relative to the lap): the nave arcade (rib arches with chandeliers, maroon banners with lit crosses on every second pier) with the rose wall at its end, the start gantry and pilgrim stands, the Grand Apse wall with the winged
+* **Landmarks** (the hero silhouettes, placed relative to the lap): the nave arcade (rib arches with chandeliers, maroon banners with a lit organ-pipe mark (three pipes; it was a cross until Sprint 6 C03-T02) on every second pier) with the rose wall at its end, the start gantry and pilgrim stands, the Grand Apse wall with the winged
   guardian statue, the cloister gate and well, the Bell Tower at the foot of the east straight, the far ring of spires. Every landmark is placed where the chase camera looks (it sees about
   12 degrees above the horizon and 300 m ahead): the statue stands on the sight line from the apex, the tower dead ahead from the plateau.
 * **Sky**: the generated `cathedral-vault` cubemap (moon, cloud banks, three skyline layers with lit windows and a few watch fires), `tools/render_audit/skyboxes.py cathedral_vault`.
@@ -168,6 +168,29 @@ shutters as hazard H3 are a later package.
 Not changed in the curvature: a trial with spiral transitions on the three Cloister arcs (heading and end pose kept, 25 nodes as before) lowered the largest curvature step in the ring only from 0.0094 to 0.0084 1/m^2, because
 25 nodes at 5.4 m spacing cannot resolve a spiral, and it made the tightest radius smaller (23.9 m to 22.6 m). It was dropped. The arcs therefore still join without transition curves, which is how all five tracks are built, and no kart
 needed a recovery there. Evidence: `REPORTS/C03-T01_TASK_REPORT.md` of the Sprint 6 track package.
+
+## Light and emblem pass (Sprint 6 C03-T02, 2026-12-18)
+
+Three areas, two visible changes each, no change to the road, the gates, the hazards, the pads or the pit lane.
+
+* **Emblem.** The package rule says no real sacred symbols; the banners and flags carried a cross. `tools/asset_import/emblem_swap.py` moves the boxes of the cross in place (vertex count, indices, normals, colours, node names unchanged): three organ pipes of
+  rising and falling height on the 8 `nave_banner` and on `cath-banner-a`, two pipes on `cath-flag-a/-b` (the animated flags on the plateau, the galleries and the Cloister). The nave banners are baked into the chunk GLBs (`metal-circuit-c01/c02_nave`), so they needed an
+  `assets build --track cathedral_of_ash`; the flags are separate life entries.
+* **Six static light pools** (`story_pools` in `cathedral_dress.py`; 17 -> 23 in `track.json`), palette Amethyst [.62,.46,1.0] / Candle Gold [1,.74,.30] / Cold Silver [.78,.84,.96] (Cold Silver had no use before). They hang high or stand outside the barrier line, no blink, no
+  strobe, music shading as the older pools (energy .1-.2, pulse .05-.1), priorities 2.1-2.3 (start gantry 3.0, pit work lights 2.4-2.7).
+  Entrance: amethyst in the nave (node `nave_portal` + 40 m, y 11, r 24, 1.6) and the emblem. Setpiece (Ruin Gap): gold over the landing platform (`gap_ramp` + 47 m, 6 m over the deck, r 20, 2.7), amethyst outside the left edge of the gap (r 20, 2.2).
+  Finish: gold and amethyst over the two organ banks (5 m, r 20, 2.6), cold silver as the guide light of the pit mouth (12 m into the lane, 6.5 m, r 14, 2.0).
+* **Candle light instead of fire** (owner go-ahead; rule "Kerzenlicht-Aequivalente ohne echtes Feuer nahe Strecke"). `tools/asset_import/candle_swap.py` squashes the flame geometry of `cath-torch` (69 stands), `cath-brazier` (14) and `flame-nave` (34 animated entries) in place
+  to 40 % height and 85 % width and recolours it Candle Gold with a pale core: a low, steady lamp lens instead of a tall orange teardrop (vertex counts, indices and the stone parts unchanged; the accessor bounds are recomputed because the glTF validator rejects stale ones). The
+  torches and braziers are baked into the chunks (`assets build`). The `flame-nave` life entries now `pulse` slowly (10 %, no flicker, no squash, no flare when a kart passes), `fx.lua` has no embers/smoke rule for `flame-nave` any more (the two tests that used it as the fx source now
+  use `smoke-plume` / `flame-big`), and the light rules of torch and brazier are candle gold (1, .72, .32) with flicker .03 (was .2). Left as they were: the six `smoke-plume` ruin plumes 34-40 m beside the road (distant atmosphere, and they are the Cathedral's fx source for the co-op tests) and the
+  two gargoyle `flame-jet` hazards (a game mechanic with its warning, not decoration).
+* **Cross audit.** A scan of every `cath-*` GLB for a vertical bar crossed by a wider horizontal bar of the same colour finds only the two old emblems (now swapped) and two false hits (the balcony pillars and the belfry slats with their rail of the Bell Tower). The rose
+  wall is a round window of coloured glass and the guardian statue has wings and a gold halo; neither shows a cross (engine pictures `audit_rose_wall`, `audit_statue`).
+* Not done on purpose: speakers in niches, a choir gallery module and drip/organ hazards are other packages
+  (T03, T11, T12). Sprint 17 beat sync is not started.
+
+Evidence: `REPORTS/C03-T02_TASK_REPORT.md` of the Sprint 6 track package (before/after pictures at 1280x720, clear and rain, 12 karts on the road).
 
 ## Integration, collision and world-life pass (2026-10-14)
 

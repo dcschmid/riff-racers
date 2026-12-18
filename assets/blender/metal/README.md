@@ -243,7 +243,7 @@ that bobs on the beat (`oscillate`, `crowd_entries` in `tools/asset_import/layou
 | `crowd-riot-a` / `-b` | 16.4 x 4.6 x 3.8 | 8,864 / 8,432 | punks on a black steel terrace with a red rail |
 | `marshal-post-a` | 3.4 x 4.1 x 2.0 | 528 | two marshals in orange coveralls, one waves a yellow flag, a red fire box (static, `tools/asset_import/people.py`) |
 | `cath-balcony-a` / `-b` | 18.4 x 22.9 x 7.1 | 768 / 696 | a crenellated stone balcony on pillars that run 20 m down to the paving: the footing for a terrace beside a raised road (top level with the deck underside) |
-| `cath-flag-a` / `-b` | 2.8 x 9.2 x 0.3 | 104 each | iron pole, gothic banner with a cross (animated: a yaw sweep about the pole) |
+| `cath-flag-a` / `-b` | 2.8 x 9.2 x 0.3 | 104 each | iron pole, gothic banner with an organ-pipe mark (two pipes; a cross until Sprint 6 C03-T02, `tools/asset_import/emblem_swap.py`; animated: a yaw sweep about the pole) |
 | `ff-flag-a` / `-b` | 3.9 x 8.7 x 0.3 | 80 each | timber pole, swallowtail pennant (animated) |
 | `tf-windsock` | 5.0 x 9.6 x 1.2 | 140 | steel pole, orange and white sock (animated) |
 | `tf-container-stack-a` / `-b` | 13.2 x 5.6 x 9.0 / 13.4 x 5.6 x 6.8 | 1,596 / 1,116 | shipping containers, two high, ribs, door ends |

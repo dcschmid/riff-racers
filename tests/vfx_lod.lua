@@ -315,7 +315,7 @@ do
         return n,state
     end
     local flame
-    for _,e in ipairs(list) do if e.asset=="flame-nave" then flame=e;break end end
+    for _,e in ipairs(list) do if e.asset=="smoke-plume" then flame=e;break end end      -- Sprint 6 C03-T02: the nave flames are candle lights without embers and smoke, the ruin plumes are the Cathedral's fx sources
     local far={1e5,1e5}
     local n_solo=emitters_for({1},{[1]=far,[2]={flame.position[1]+10,flame.position[3]}})
     local n_coop=emitters_for({1,2},{[1]=far,[2]={flame.position[1]+10,flame.position[3]}})
