@@ -23,6 +23,7 @@ SIZE = {
     'cath-ground-plate-a': (28, 28), 'cath-ground-plate-b': (28, 28),
     'cath-ruin-pier-a': (4.2, 4.2), 'cath-ruin-pier-b': (4.2, 4.2), 'cath-ruin-pier-c': (4.2, 4.2),
     'cath-balcony-a': (18.4, 7.1), 'cath-balcony-b': (18.4, 7.1),
+    'cath-organ-shutter-frame': (7.4, 1.1), 'cath-organ-shutter': (5.0, .6),
     'cath-pit-cart': (1.1, .7), 'cath-pit-tyres': (1.7, 1.0), 'cath-pit-display': (1.6, .5),
 }
 layout_props.SIZE.update(SIZE)
@@ -107,6 +108,7 @@ def dress(P, ctx):
     P.hardware += traps.dress_hazards(P, ctx, P.track['timed_hazards'])        # first: the traps keep their ground, the filler rules work around them
     traps.dress_debris(P, ctx)
     start.start(P, ctx)
+    nave.organ(P, ctx)                                                         # the organ at the last corner, before the filler rules
     nave.nave(P, ctx)
     apse.apse(P, ctx)
     cloister.cloister(P, ctx)

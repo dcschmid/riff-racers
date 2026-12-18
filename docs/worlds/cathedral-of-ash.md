@@ -4,7 +4,7 @@ Registry id `cathedral_of_ash` (display name **Cathedral Circuit** since the reb
 (plus `cathedral_cuts.py`, `cathedral_pit.py` and the `cathedral_dress_*.py` modules) · `record_layout` 2.
 
 A moonlit gothic ruin at night: a lap of 2521 m over four levels (ground, the raised apse, the gallery plateau at 15 m, the dive back to the nave), 394 nodes,
-steepest grade 8.6 %, two shortcuts, two jumps and a pit lane. The old track (1324 m, Doom Gates, Crypt Drop) was replaced in place; its handover is
+steepest grade 6.2 % (8.6 % before the C03-T01 flow pass), two shortcuts, two jumps and a pit lane. The old track (1324 m, Doom Gates, Crypt Drop) was replaced in place; its handover is
 [../handover-track-3.md](../handover-track-3.md).
 
 ## Layout
@@ -15,9 +15,9 @@ steepest grade 8.6 %, two shortcuts, two jumps and a pit lane. The old track (13
 | `north_transept` | 24-63 | 195 m | a left bend, a snaking S through broken side halls and arch gates; `transept_boost` pad |
 | `grand_apse` | 64-97 | 339 m | the half-circle sweep on a raised viaduct (rise 5.4 m); the apse wall of 15 stained-glass bays stands on the outside of the bend, the winged guardian statue on the sight line from the apex; `apse_boost` pad |
 | `south_transept` | 98-122 | 191 m | flowing counter-bends with ruin walls and an arch gate |
-| `cloister` | 123-147 | 120 m | the courtyard ring (arcade bays, trees, the well); `cloister_boost` pad; **Cloister Cut** through the middle |
+| `cloister` | 123-147 | 120 m | the courtyard ring (16 m wide, arcade bays, trees, the well); `cloister_boost` pad; **Cloister Cut** through the middle |
 | `ruined_gallery` | 148-285 | 745 m | a U-turn, the long climb to the gallery plateau (4 m), the gallery loop; **Broken Gallery** over the collapsed bay; the plateau with the **Ruin Gap** jump |
-| `bell_tower` | 286-321 | 265 m | the drop from the plateau (4.8 m), the dive with the `flank_boost` pad, the **Bell Tower Jump** over the broken bridge, the Bell Tower dead ahead |
+| `bell_tower` | 286-321 | 265 m | the drop from the plateau (5.2 m, eased over 110 m), the dive with the `flank_boost` pad, the **Bell Tower Jump** over the broken bridge, the Bell Tower dead ahead |
 | `final_nave` | 322-388 | 374 m | a bend, the long run west, the finale chicane back into the nave, the pit entry before it; `final_boost` pad |
 | `pit` | 389-394 | 36 m | the pit lane stretch before the start |
 
@@ -142,6 +142,32 @@ A synthesised bell (`tools/audio_pipeline/bell.py`, recipe `bell_toll`) tolls at
 ### Performance
 
 Colliders 1138 of 1400. Frame time on the real GPU (Radeon 780M, 1080p, HIGH): 151-179 fps at the nave, apse, cloister, both trap sites and the Bell Tower (`docs/verification.md`). The pass adds 16 kit modules (`assets/blender/metal/README.md`) and life entries for the hazard hardware, the lanterns, the bats and the plumes; the baked chunks grow by the masonry only.
+
+## Flow pass (Sprint 6 C03-T01, 2026-12-18)
+
+Three changes (the first two in `tools/asset_import/tracks/cathedral_of_ash.py`, the organ banks in `cathedral_dress_nave.py`; the pads of point 3 were dropped); the centre line (plan view), the node count (394), speed caps, gates, hazards, ramps, both shortcuts, the pit lane and the lap length (2521 m) are untouched.
+
+**1. Height profile.** The generator laid each climb and descent as one straight rise, so the slope changed in one node: 8.6 percentage points at both ends of the tower drop (nodes 297 and 301), 6.1 at the foot of the
+final descent (352), 5.0 at the mouth of the Cloister (122), at the Broken Gallery fork (188) and at the start of the flank dive (316), 4.3 in the first transept bends. `HEIGHT_EASE` now re-profiles six windows with
+`ease_grade` (`layout_path.py`): the grade ramps in, holds and ramps out between the same end heights (windows 31-44, 108-122, 176-188, 229-249, 291-302 for the tower drop and 316-352 from the landing to the foot of the final
+descent; 100 nodes change height by at most 1.8 m). The windows end on the fork nodes, the ramps and the landing zones stay flat, and the Cloister ring stays one level (`tests/cathedral_circuit.lua`). The largest grade step of the
+lap is 2.8 points (before 8.6), the steepest grade 6.2 % (before 8.6 %). The tower drop starts about 50 m earlier (node 291) and is gentler; the plateau crest hides the road behind it from 94-98 m ahead instead of 62 m, and
+the Bell Tower Jump ramp (node 305) is still reached on the flat. A flight check on the node height line found no airborne tick before or after at 24-38 m/s: the pass smooths the shape, it did not fix a hop.
+
+**2. Cloister ring 14 -> 16 m** (`RING_WIDTH`, nodes 123-147). The ring (R 24, cap 20) was the narrowest road of the lap. In a 12-kart race (seed 731, three laps) the baseline logged three wall contacts, one of them at its mouth (node 123: 24.8 m/s into the 20 m/s corner, on the outside of the bend); after the height pass alone two of three were there. With the
+wider ring the same race had no wall contact at all (and no recovery, 12 of 12 finished). The narrowest road is now 15 m. The speed caps stay: this is room, not a change of the corner.
+
+**3. Decision pads: tried, not kept.** Two rectangular pads for the two long stretches without a decision (`apse_outer_boost` on the outside of the Apse sweep, node 75; `run_edge_boost` on the right edge of the west run, node 343;
+9 x 3.6 m, strength 10 for 1.0 s) were built and raced. Same 12-kart race (seed 731, three laps), only the pads differ: without them two identical runs (spread 16.0 s, no wall contact, no reset); with them the spread was 29-31 s, one reset,
+three wall contacts (two at the debris of node 180) and the two runs no longer matched. They were removed again (the generator keeps a comment); decisions for those stretches are a T10 task and need a different design.
+
+**4. Organ banks as scenery** (a pure prop change, the road is as in 1 and 2). Two `cath-organ-shutter-frame` / `cath-organ-shutter` pairs (A07 modules, scale 1.7, pipes standing in the opening) on the outside of the last corner (`organ()` in `cathedral_dress_nave.py`; a third
+bank had no room beside the pit lane). They are static: no collision box and no motion. The road of the "Orgel-Haarnadel" was not rebuilt (the 128-degree corner after the finale chicane is the nearest thing to a hairpin); the sliding
+shutters as hazard H3 are a later package.
+
+Not changed in the curvature: a trial with spiral transitions on the three Cloister arcs (heading and end pose kept, 25 nodes as before) lowered the largest curvature step in the ring only from 0.0094 to 0.0084 1/m^2, because
+25 nodes at 5.4 m spacing cannot resolve a spiral, and it made the tightest radius smaller (23.9 m to 22.6 m). It was dropped. The arcs therefore still join without transition curves, which is how all five tracks are built, and no kart
+needed a recovery there. Evidence: `REPORTS/C03-T01_TASK_REPORT.md` of the Sprint 6 track package.
 
 ## Integration, collision and world-life pass (2026-10-14)
 
