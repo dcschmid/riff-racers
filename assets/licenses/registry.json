@@ -1501,6 +1501,14 @@
       "source": "Modelled in the live Blender MCP session (Sprint 6 C03-T05), own geometry, no third-party geometry, no generator script, no asset library; no .blend master written (the GLB is the source of truth, as for the rest of the Cathedral kit)",
       "output": "assets/processed/metal/cath-crypt-rib.glb",
       "modifications": "Cathedral Circuit Crypt Passage: cath-crypt-rib, 6.7 x 6.11 x 2.5 m (552 triangles): two stone pilasters (plinth, shaft, capital) 5.9 m apart, a pointed arch rib of 12 voussoirs per side (centre line half span 2.7 m, apex 5.5 m over the floor) with a stepped dark soffit ring, a keystone, a 2.5 m ridge beam under the crown (neighbouring ribs meet in one line) and a hanging candle lens (emissive) 4.5 m over the floor. One Surface material, COLOR_0 only (alpha: 0 emissive, 1 stone), exported with the Color attribute active (VEC4, FLOAT_COLOR), no textures, no collision mesh. All 46 closed pieces checked outward (signed volume). assets/source unchanged."
+    },
+    {
+      "id": "cathedral-choir-arch-c03-t06",
+      "creator": "Project contributors",
+      "license": "LicenseRef-Project-Original",
+      "source": "Modelled in the live Blender MCP session (Sprint 6 C03-T06), own geometry, no third-party geometry, no generator script, no asset library; no .blend master written (the GLB is the source of truth, as for the rest of the Cathedral kit)",
+      "output": "assets/processed/metal/cath-choir-arch.glb",
+      "modifications": "Cathedral Circuit Choir Gallery: cath-choir-arch, 7.84 x 1.35 x 27.5 m (644 triangles; 9.5 m above the deck surface, a column 18 m below it): two clustered stone piers (plinth, shaft with fore and aft colonnettes, capital, abacus) 6.7 m apart with a column down to the ground, a pointed arch ring of 20 voussoirs (inner half span 2.8 m, apex 6.9 m over the deck, alternating light and mid stone) with a keystone, a 0.5 m gable wall over it with an amethyst glass lancet and two cobalt glass lancets (emissive), and a candle-gold pinnacle on each pier. One Surface material, COLOR_0 only (alpha: 0 emissive, 1 stone), exported with the Color attribute active (VEC4, FLOAT_COLOR in Blender), no textures, no collision mesh. All 45 closed pieces checked outward (signed volume). Placed with a 1.3 scale across the deck (landmark `scale` [1.3, 1, 1]). assets/source unchanged."
     }
   ]
 }

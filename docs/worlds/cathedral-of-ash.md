@@ -33,9 +33,11 @@ the dive back to 0 m before the pit entry. Every raised road stands on `cath-via
 * **Crypt Passage** (`cloister_cut`, kind `corridor`, 5.2 m wide, 91 m chord; the id and the old name Cloister Cut stay in tests, telemetry and the challenge `cloister_runner`, the display name is CRYPT PASSAGE since Sprint 6 C03-T05): straight through the courtyard instead of around its ring, as one S of +-2.9 m
   on 5.5-6 m legs (kinks to 20 degrees) between a pointed gate at each mouth, with seven stone vault ribs between the mouth gates and a straight run of 19 m to the merge. A wall touch from about 4 m/s counts (`wall_penalty` min_severity 4.0): a hit costs 60 % of the speed, forfeits the cut and the exit boost (9 m/s for 1.1 s when the passage is driven clean), and the AI's line slips
   reach the passage (`ai_line_mistakes` 3.0). `confirm_gate` 3 keeps incidental passes from counting. Groove bonus 14. See "Crypt Passage pass" below for the measured gain and risk.
-* **Broken Gallery** (`broken_gallery`, kind `bridge` with a route ramp, 5.8 m wide, 135 m chord): the upper gallery of the ruined chapel. Broken stairs climb to a 4 m deck, a 1.9 m ramp
+* **Choir Gallery** (`broken_gallery`, kind `bridge` with a route ramp, 5.8 m wide, 142 m chord; the id and the old name Broken Gallery stay in tests, telemetry, `broken_gallery_completion` and the challenge
+  `gallery_leap`, the display name is CHOIR GALLERY since Sprint 6 C03-T06): the upper gallery of the ruined chapel. Broken stairs climb to a 4 m deck, a 1.9 m ramp
   launches over a 22 m gap (the collapsed bay; the flooded yard lies below), a landing platform and a stair back down. A kart needs about 17 m/s at the lip (`ai_min_speed` 17); below that it
-  falls into the water and the shared recovery puts it back. The route data is described once in `cathedral_cuts.py`, the dressing reads the same numbers. Groove bonus 22.
+  falls into the water and the shared recovery puts it back. Four pointed stone arches (`cath-choir-arch`, scenery) frame the climb and the end of the platform. The route data is described once in
+  `cathedral_cuts.py`, the dressing reads the same numbers. Groove bonus 22. See "Choir Gallery pass" below for the measured gain and risk.
 
 ## Jumps (twin ramps with landing zones)
 
@@ -248,6 +250,28 @@ A failed run at speed still gains time over the road in the scripted trials (25 
 
 **Rebuild:** a data change (`layout --write`, `assets data`) plus `./tools/assets build --track cathedral_of_ash` (5 chunks: c01, c08, c09, c18, c19; the others byte-identical), `nav_graph.py --pin` (the route has 14 points now) and `defold build`.
 
+## Choir Gallery pass (Sprint 6 C03-T06, 2026-12-19)
+
+**Finding (baseline ff91e9f4).** The second shortcut already exists: `broken_gallery` (kind `bridge`, nodes 188 to 229, 5.8 m wide, chord 141.8 m, `ai_min_speed` 17, `entry_gate` 15, `confirm_gate` 4). Its risk is the opposite of the Crypt Passage: not a squeeze but a **commitment**: a 22 m open gap that needs about 17 m/s at the lip (flooded yard below, `failed:deck` and the shared recovery otherwise). It was already a standalone route with its own id, own entry (a flared 9 m mouth with a gate tower pair), own bypass (4 m above the road on a stair, a ramp, the gap, a platform, a stair down) and own merge, and it never shares a stretch with route A (nodes 122 to 147 against 188 to 229). A second route would have duplicated it. The page said 135 m chord; the generator says 141.8 m (fixed above).
+
+**Decision (applied from the Crypt Passage and Razorline precedent, not asked again).** No second route: `broken_gallery` stays the route id (tests, telemetry, `broken_gallery_completion`, challenge `gallery_leap`, nav, pins), the display name is **CHOIR GALLERY** (`name` / `label` of the route, the result entry, the challenge text). Gameplay data is unchanged on purpose: the measured risk is already distinct, speed-gated and readable. What was missing was identity: the route read as a plain plank deck on masonry piers.
+
+**Added: four stone choir arches** (`cath-choir-arch`, own Blender geometry in the live session, 644 triangles, licence entry `cathedral-choir-arch-c03-t06`): two clustered piers on an 18 m column, ten voussoirs per half in alternating stone tones, a keystone, a gable with an amethyst lancet and two cobalt side lancets, gold pinnacles. They stand **beside** the deck (no collision box). The model is placed 1.3 times wider across the deck (`ARCH_SCALE`, landmark scale [1.3, 1, 1]): the inner plinth faces then stand 3.25 m off the centre line, clear of the kerbs (2.9 m) and of the 0.3 m the audit keeps, the outer faces 5.2 m out. `tests/test_choir_gallery.py` checks both: inner face past the kerb band, outer face more than 5 m from the main asphalt. (First version: scale 1.0, plinths 2.5 to 4.0 m off the centre line, i.e. 0.4 m onto the kerb band. The single `./tools/validate` caught it as a ghost solid in `test_collision_audit`; the fix is data only.) Placement by `cathedral_dress_ruins.choir_arches` from the same chord frame as the deck: three on the climb (chord 37.5 / 42.0 / 46.5 m), one on the platform (93.5 m, 14 m before the lip). None over the ramp, the gap, the touch-down or the descent, so the lip stays unobstructed and the merge stays in view. Further up the climb the right pier would stand on the main barrier line.
+
+**"Two lane widths"** is the flared 9 m mouth against the 5.8 m deck. The route generator has one width per route, so no per-point width was added; narrowing was tested through the lateral-offset and dog-leg scenarios below instead.
+
+**Measured (real engine, debug build, Xvfb, scripted and gamepad pilots, not human drives).** Before = baseline, after = this pass; gameplay data did not change, so differences are simulation noise.
+- Gamepad pilot, dry: 22 m/s complete, gate 8.42 s against 11.4 s on the road (+3.0 s); 25 m/s +2.7 s; 18 m/s +3.6 s; 17 m/s completes; 16 m/s is the edge: `failed:deck` in the baseline run, completed with one deck-offroad count in the after run (take-off speed 16.2 against 17.0 m/s; the pilot is not deterministic at the edge, the lip needs about 17 m/s); 15, 14 and 10 m/s `failed:deck` with a recovery (gate time 13.5 to 18.6 s, -2.0 to -4.3 s). Noisy stick, 30 and 60 cm lateral offset and a 40 m / 90 m dog-leg complete; a 120 m dog-leg completes with one wall hit.
+- Engine AI pilot: normal +1.78 s, slow `failed:deck` -4.27 s, angle `failed:deck` -4.04 s.
+- 12-driver census (eight races, 8 x 12 drivers): take rate 60-81 %, gain 1.96-2.25 s dry, 2.83-3.40 s in rain, 2.93-3.17 s on worn tyres. Dry AI never fails the gap (it commits only at 17 m/s or more); failures only in rain and on worn tyres (11 of 229 entries in the four wet and worn races, 1 of 97 in the dry legendary race). Rain falling short was accepted in Sprint 5 (O-90).
+- Expert lap bot (3 laps, real engine): 94.14 s (baseline 94.13 s), `broken_gallery` 3 of 3 laps, `cloister_cut` 2 of 3; Novice and Normal unchanged.
+- Real 12-kart races (nine races: legendary_set seeds 731, 741 to 781, headliner 741 to 761, three laps, `FIELD PASS` all): 168 gallery entries, 168 completed, 0 failed, before 175 / 175 / 0. Kart contacts in nodes 175 to 240: 34 with 4 heavy (impact 8 or more) after, 36 with 5 before. The heavy ones sit at the merge (nodes 225 to 227) and the fork (180, 188, 190): 11 contacts (3 heavy) at 224 to 229 after, 21 (4 heavy) before. The races are not deterministic and the geometry of the merge is unchanged, so this is noise around one level, not an improvement.
+- Lap time and route use: both shortcuts are used in the same races (Crypt Passage 2 of 3 laps, Choir Gallery 3 of 3 for the expert bot).
+
+**Open: the merge.** The deck lands back on the inside of a left-hand corner exit, closing angle about 34 degrees at node 224, 0 at 228 over about 28 m, separation 8 to 3 m. A kart leaving the deck at 24 m/s meets road traffic that is faster (up to 36 m/s) or stopped (1.8 m/s after a collision), worst impact seen 24.1 (before) and 14.9 (after). It is a fair, fully visible merge (no blind side; the barrier is open there and the screenshots `in_chase_merge` and `merge_far` show it), and it is not new. A road-following tail like the Razorline Overdrive Deck would change route points, the nav pins and the chunks again; not done in this pass.
+
+**Rebuild:** `layout --write` and `assets data` (route name and four landmarks), `./tools/assets build --track cathedral_of_ash` (two chunks changed: c11 +1,932 and c12 +644 triangles; the others byte-identical), `nav_graph.py` PASS without a new pin (route points unchanged), `defold build`.
+
 ## Integration, collision and world-life pass (2026-10-14)
 
 [../cathedral-integration-pass.md](../cathedral-integration-pass.md). The track was driven and audited again (static audit, real-engine collision probe 407 of 407, physics debug over the whole lap, 33 chase-camera captures, the 12-kart field race) and **held up**: no collider was missing and no invisible
@@ -267,9 +291,9 @@ emitters for torches, portal braziers, apse braziers and the bell. Music: Mureka
 
 ## Tests
 
-`tests/cathedral_circuit.lua` (layout, levels, both cuts, twin-ramp jumps, recoveries, the traps on the beat grid, the ramp lanes of the AI, a bot lap), `tests/cathedral_cuts.lua`, `tests/cathedral_pit.lua`, `tests/cathedral_exploit.lua`,
+`tests/cathedral_circuit.lua` (layout, levels, both cuts, twin-ramp jumps, recoveries, the traps on the beat grid, the ramp lanes of the AI, a bot lap), `tests/cathedral_cuts.lua`, `tests/test_choir_gallery.py` (name, four arches, placement), `tests/cathedral_pit.lua`, `tests/cathedral_exploit.lua`,
 `tests/hazards.lua` (the shared hazard kinds including the pendulum), `tests/test_collision_audit.py` (static audit with a mutation check, obstacles, cheeks, hazards, barrier zones),
-`tests/competitive_ai.lua` (rewritten for the new track: Broken Gallery by marks, twin-ramp decisions on a drop fixture, route prepare/special; not loosened), `tests/look.lua`.
+`tests/competitive_ai.lua` (rewritten for the new track: Broken Gallery (now Choir Gallery) by marks, twin-ramp decisions on a drop fixture, route prepare/special; not loosened), `tests/look.lua`.
 Real-engine probes: `lap-probe` (novice/normal/expert), `cut-probe` (`broken_gallery`), `pit-probe`, `collision-probe`, `smoke`, `foundation-smoke --difficulties legendary_set --laps 3` (the 12-kart modern-AI race: the only probe that
 sees a solid on the road wedge a racer), `input-smoke`.
 

@@ -295,7 +295,7 @@
       {
         "id": "gallery_leap",
         "display_name": "Gallery Leap",
-        "description": "Clear the gap on the Broken Gallery.",
+        "description": "Clear the gap on the Choir Gallery.",
         "condition": "route",
         "target": "broken_gallery",
         "reward": {

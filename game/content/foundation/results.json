@@ -119,7 +119,7 @@
     },
     {
       "id": "broken_gallery_completion",
-      "name": "Broken Gallery",
+      "name": "Choir Gallery",
       "points": 250,
       "condition": "route",
       "target": "broken_gallery"

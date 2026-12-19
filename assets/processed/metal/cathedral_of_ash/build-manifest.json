@@ -1,5 +1,5 @@
 {
-  "track_geometry_sha256": "95b1b98feb08e8a6d9f1f4da251941954a67dcdfd861185a50e07aac258dd627",
+  "track_geometry_sha256": "b4d8d2ba5cee538c568cea0034c65dca0d894983f80d637691a023a47c075317",
   "landmark_sources_sha256": {
     "assets/processed/metal/cath-apse-bay-a.glb": "cdb1381a2a91a9b46db000bfa8572e2743ff9f36065500391666a4c195440f15",
     "assets/processed/metal/cath-apse-bay-b.glb": "503cfc343ac1479afe963a92608140ef6c74cb920c4d71d291ab8c2431906085",
@@ -20,6 +20,7 @@
     "assets/processed/metal/cath-bush.glb": "444b090d66c741a57bb5dd77363193fb26f45f2143c6dbd229004e3d58fa18d4",
     "assets/processed/metal/cath-chevron-l.glb": "46dd54d4125367b2cfede44e4d1fe76f57055b88244fa5adbaacd402637cc22d",
     "assets/processed/metal/cath-chevron-r.glb": "81d109d27a3a7006d56b484d947e79acc6329d6331dee81dba7f1b348aa0d8cd",
+    "assets/processed/metal/cath-choir-arch.glb": "1d31c5632d08cedbe80768eccf49ba1d46f17322ebb44f977dca571d4ae48d44",
     "assets/processed/metal/cath-choir-stage.glb": "e5e44b9dfd4e0907ed55a144d8eb71bd2ff8bc043bc79756098abc75c18fa4d1",
     "assets/processed/metal/cath-cloister-bay-a.glb": "9a86a9e69bc898eace30c00db8a48b43208af414eeda5190affccab74994f01d",
     "assets/processed/metal/cath-cloister-bay-b.glb": "1a5ad6eea80b16b9a5f911e26e865c3f978f63198ee32a0039b20909768c1fb0",
@@ -119,8 +120,8 @@
     "c08_cloister": 36824,
     "c09_ruined_gallery": 21892,
     "c10_ruined_gallery": 18794,
-    "c11_ruined_gallery": 23046,
-    "c12_ruined_gallery": 21590,
+    "c11_ruined_gallery": 24978,
+    "c12_ruined_gallery": 22234,
     "c13_ruined_gallery": 24400,
     "c14_ruined_gallery": 7880,
     "c15_bell_tower": 22906,

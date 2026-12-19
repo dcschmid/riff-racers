@@ -17,6 +17,21 @@ def viaduct(P, ctx, first, last, pitch=12.0):
             P.at_node('viaduct', 'cath-viaduct-%02d' % h, node, 0, along=along, face='forward', extra_yaw=-math.pi / 2, ground=True, spans=True, scale=[1.0, deck / h, 1.0])
 
 
+ARCH_SCALE = (1.3, 1.0, 1.0)      # across the deck only: the plinths of the 1.0 model (2.5 to 4.0 m off the centre line) stood on the kerbs (2.9 m)
+
+
+def choir_arches(P, ctx):
+    """Sprint 6 C03-T06, the CHOIR GALLERY (route broken_gallery): pointed stone arches (`cath-choir-arch`: two clustered piers 6.7 m apart with a column down to the ground, a ring of 20
+    voussoirs, a keystone, a gable wall with an amethyst lancet and two cobalt lancets, candle-gold pinnacles) stand astride the deck at `GALLERY['arches']`: three on the climb, one at the end of the
+    landing platform. Scenery only, no collision box: the model is stretched 1.3 times across the deck (`ARCH_SCALE`), which puts the inner plinth faces 3.25 m off the centre line, clear of the
+    kerbs (2.9 m; the collision audit keeps 0.3 m more) and the piers 4.2 m out, so the opening is the deck. None stands over the descent (the merge with the road stays in view) or within 14 m of
+    the lip (the gap must read from the climb)."""
+    entry = P.node_y(ctx.marks['gallery_entry'])
+    for s in cuts.GALLERY['arches']:
+        x, z, yaw = cuts.frame(ctx, 'gallery_entry', 'gallery_exit', s, 0.0)
+        P.put('choir_arch', 'cath-choir-arch', x, z, yaw, y=round(entry + cuts.deck_y(ctx, s), 3), scale=ARCH_SCALE, spans=True)
+
+
 def ruins(P, ctx):
     m = ctx.marks
     # the north transept: broken walls and piers on the outside of the bends, two arch gates over the road
@@ -53,6 +68,7 @@ def ruins(P, ctx):
         P.put('gallery_pier', 'cath-ruin-pier-b', x, z, yaw, y=0.0, spans=True)
         x, z, yaw = cuts.frame(ctx, 'gallery_entry', 'gallery_exit', s, -5.2)
         P.put('gallery_pier', 'cath-ruin-pier-c', x, z, yaw, y=0.0, spans=True)
+    choir_arches(P, ctx)
     P.at_node('canal', 'cath-water-b', ctx.node_before(m['finale_chicane'], 150.0), 36.0, face='forward', ground=True, y=.0)
     # torches on the raised roads, braziers at the hero stretches
     pit_run = ctx.node_before(m['finale_chicane'], 130.0)

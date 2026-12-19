@@ -3476,7 +3476,7 @@
   },
   {
    "id": "broken_gallery",
-   "name": "BROKEN GALLERY",
+   "name": "CHOIR GALLERY",
    "node": 188,
    "exit_node": 229,
    "width": 5.8,
@@ -3562,7 +3562,7 @@
    "exit_strength": 9,
    "exit_duration": 1.1,
    "reward": "gallery",
-   "label": "BROKEN GALLERY",
+   "label": "CHOIR GALLERY",
    "ai_trait": "shortcut_usage",
    "entry_u": 0.85,
    "entry_width": 9.0,
@@ -9792,6 +9792,66 @@
     "z": 282.912
    },
    "yaw": 0.0349
+  },
+  {
+   "id": "choir_arch_1",
+   "asset": "assets/processed/metal/cath-choir-arch.glb",
+   "position": {
+    "x": 213.461,
+    "y": 13.764,
+    "z": 220.269
+   },
+   "yaw": 0.0349,
+   "scale": [
+    1.3,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "id": "choir_arch_2",
+   "asset": "assets/processed/metal/cath-choir-arch.glb",
+   "position": {
+    "x": 213.618,
+    "y": 14.582,
+    "z": 224.766
+   },
+   "yaw": 0.0349,
+   "scale": [
+    1.3,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "id": "choir_arch_3",
+   "asset": "assets/processed/metal/cath-choir-arch.glb",
+   "position": {
+    "x": 213.775,
+    "y": 15.4,
+    "z": 229.263
+   },
+   "yaw": 0.0349,
+   "scale": [
+    1.3,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "id": "choir_arch_4",
+   "asset": "assets/processed/metal/cath-choir-arch.glb",
+   "position": {
+    "x": 215.415,
+    "y": 16.4,
+    "z": 276.235
+   },
+   "yaw": 0.0349,
+   "scale": [
+    1.3,
+    1.0,
+    1.0
+   ]
   },
   {
    "id": "torch_1",
@@ -17849,6 +17909,7 @@
   "assets/processed/metal/cath-bush.glb",
   "assets/processed/metal/cath-chevron-l.glb",
   "assets/processed/metal/cath-chevron-r.glb",
+  "assets/processed/metal/cath-choir-arch.glb",
   "assets/processed/metal/cath-choir-stage.glb",
   "assets/processed/metal/cath-cloister-bay-a.glb",
   "assets/processed/metal/cath-cloister-bay-b.glb",

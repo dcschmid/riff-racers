@@ -6,8 +6,11 @@ baseline census). It is now a narrow vaulted service passage: 5.2 m wide, one S 
 road), a wall touch from 4 m/s counts (a hit costs half the speed and forfeits the cut), the AI's line slips reach it (`ai_line_mistakes`), and a straight run of 19 m before the merge.
 The old name stays as the route id (tests, telemetry, results, challenge `cloister_runner`); the display name is CRYPT PASSAGE.
 
-BROKEN GALLERY (`bridge` with a route ramp, 135 m chord): the upper gallery of the ruined chapel stands 4 m above the road. Distances are metres along the chord from the fork
-(`gallery_entry`) to the merge (`gallery_exit`):
+CHOIR GALLERY (route id `broken_gallery`, `bridge` with a route ramp, 142 m chord; display name since Sprint 6 C03-T06, the old name Broken Gallery stays the route id in tests, telemetry,
+results and challenge `gallery_leap`): the upper gallery of the ruined chapel stands 4 m above the road. Its risk is a commitment, not a squeeze: the 22 m gap needs about 17 m/s at the lip,
+a kart that arrives slower falls into the flooded yard (the opposite of the Crypt Passage, whose risk is the walls). Four pointed stone arches (`cath-choir-arch`, scenery, `GALLERY['arches']`)
+frame the way up and the end of the landing platform, so the gallery reads from the road as a gothic gate and the climb is a row of openings the width of the deck. Distances are metres along the chord from the
+fork (`gallery_entry`) to the merge (`gallery_exit`):
 
   chord s   0 ... 12     mouth: flared entry on the road level, gate at 10.2 m
            16 / 24       two small kinks away from the safe loop (the technical line), deck still flush with the road
@@ -25,6 +28,7 @@ import math
 from layout_path import distance
 
 NAME = 'CRYPT PASSAGE'
+GALLERY_NAME = 'CHOIR GALLERY'
 # (u along the chord, v lateral right+ = away from the courtyard, AI speed). The chord is 91.3 m and runs almost parallel to the road at both ends (fork 2 deg, merge 1 deg off the heading
 # of the road), so the S is the whole risk: 5.5-6 m legs, kinks to 20 degrees, the last 19 m (u .79 on) straight to the merge.
 CLOISTER_S = ((0.0, 0.0, 21), (.14, 0.0, 19.5), (.25, 0.0, 19), (.31, 1.4, 18.5), (.37, 2.8, 18), (.43, 2.9, 18), (.49, 1.0, 18), (.55, -1.4, 18), (.61, -2.7, 18), (.67, -2.7, 18),
@@ -32,7 +36,8 @@ CLOISTER_S = ((0.0, 0.0, 21), (.14, 0.0, 19.5), (.25, 0.0, 19), (.31, 1.4, 18.5)
 CLOISTER = dict(id='cloister_cut', width=5.2, entry_width=9.0, entry_u=.85, confirm_gate=3, rows=CLOISTER_S)
 GALLERY = dict(id='broken_gallery', width=5.8, entry_width=9.0, gate=10.2, mouth=12.0, kink=((16.0, -1.4), (24.0, -.6)), climb=(30.0, 52.0), deck=4.0,
                ramp=(52.0, 60.0), ramp_height=1.9, ramp_width=5.0, impulse=9.2, gap=(60.0, 82.0), platform=(82.0, 96.0), descent=17.0,
-               ai_min_speed=17.0, confirm_gate=4)
+               ai_min_speed=17.0, confirm_gate=4,
+               arches=(37.5, 42.0, 46.5, 93.5))      # chord metres of the choir arches: three on the climb (the last one 14 m before the lip; further up the right pier would stand on the main barrier line, the road bulges towards the chord there), one at the end of the landing platform (never over the descent: the merge stays in view)
 
 
 def chord(ctx, a_key, b_key):
@@ -67,8 +72,8 @@ def gallery(ctx):
     _, _, _, length = chord(ctx, 'gallery_entry', 'gallery_exit')
     c = GALLERY
     rows = [(s / length, v, y, speed, flags) for s, v, y, speed, flags in gallery_profile(length)]
-    r = ctx.route(c['id'], 'BROKEN GALLERY', 'gallery_entry', 'gallery_exit', rows, c['width'], kind='bridge', timeout=10, exit_strength=9, exit_duration=1.1,
-                  reward='gallery', label='BROKEN GALLERY', ai_trait='shortcut_usage', entry_u=c['gate'] / c['mouth'], entry_width=c['entry_width'],
+    r = ctx.route(c['id'], GALLERY_NAME, 'gallery_entry', 'gallery_exit', rows, c['width'], kind='bridge', timeout=10, exit_strength=9, exit_duration=1.1,
+                  reward='gallery', label=GALLERY_NAME, ai_trait='shortcut_usage', entry_u=c['gate'] / c['mouth'], entry_width=c['entry_width'],
                   ai_min_speed=c['ai_min_speed'], confirm_gate=c['confirm_gate'])
     r['openings'] = ctx.corridor_walls(r, 1.4)
     return r

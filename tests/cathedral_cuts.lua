@@ -16,6 +16,15 @@ query.prepare(track)
 local route
 for _,r in ipairs(track.shortcuts) do if r.id=='broken_gallery' then route=r end end
 check(route and route.kind=='bridge','Cathedral Circuit has the Broken Gallery')
+-- Sprint 6 C03-T06: the route is shown as the CHOIR GALLERY (the id stays), framed by four scenery arches (the geometry is checked in tests/test_choir_gallery.py)
+check(route.name=='CHOIR GALLERY' and route.label=='CHOIR GALLERY','the Broken Gallery is shown as the Choir Gallery, the route id stays')
+do
+    local arches=0
+    for _,l in ipairs(track.landmarks) do
+        if l.id:find('^choir_arch') then arches=arches+1; check(l.asset:find('cath-choir-arch.glb',1,true) and not l.collision_boxes,'a choir arch is scenery: the deck and the gap are the only obstacles') end
+    end
+    check(arches==4,'four choir arches frame the gallery ('..arches..')')
+end
 -- Structure: a jump over a gap, joined to the main road at both ends, between the same two mandatory gates, no gate inside.
 local ramp
 for _,r in ipairs(track.ramps) do if r.id=='gallery_kicker' then ramp=r end end
