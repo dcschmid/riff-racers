@@ -1,8 +1,9 @@
 """CLOISTER: the courtyard between the narrow cut and the ring road. Arcade bays face the ring from inside, a well stands in the middle with trees and flowering bushes
-around it, and a narrow pointed gate with guiding chevrons marks each mouth of the Cloister Cut. The courtyard centre is derived from the ring itself."""
+around it, and a narrow pointed gate with guiding chevrons marks each mouth of the Cloister Cut (display name CRYPT PASSAGE since Sprint 6 C03-T05; between the two gates the passage
+is a row of low vault ribs, `crypt_ribs`). The courtyard centre is derived from the ring itself."""
 import math
 from tracks.cathedral_dress import place
-from track_geometry import clear_route_spot
+from track_geometry import clear_route_spot, main_distance
 
 
 def courtyard(ctx):
@@ -46,3 +47,32 @@ def cloister(P, ctx):
         if spot is not None:
             x, z, heading, y = spot
             P.put('cloister_gate', 'cath-cloister-gate', x, z, heading + math.pi, y=y, spans=True)      # the entry gate faces the arriving traffic, the exit gate looks out of the corridor
+    crypt_ribs(P, route)
+
+
+RIB_STEP = 2.5          # the ridge beam of a rib is 2.5 m long: neighbours meet on a straight leg
+
+
+def crypt_ribs(P, route):
+    """Sprint 6 C03-T05: the CRYPT PASSAGE (route cloister_cut) between its two gates is a vaulted service passage: stone ribs (`cath-crypt-rib`: pilasters on the corridor walls, a pointed
+    arch of 12 voussoirs per side with a stepped soffit ring 5.5 m over the floor, a keystone, a ridge beam 2.5 m long under the crown and a candle lens on a hanger) stand every 2.5 m along
+    the legs of the S, so the ridge beams of neighbouring ribs meet in one line: the bends read from far, the passage looks low and narrow and the candle lenses draw a golden line through
+    it. Scenery only: no collision box (the pilasters stand in the wall line), no ceiling (the chase camera stays free; the lowest part, the lens, hangs 4.5 m over the floor). A rib keeps
+    1.4 m from every kink (the walls meet in a mitre there), 2.8 m from a gate, and stays where both pilasters are 5 m beyond the road edge (the main barrier stands 4 m beyond it): the
+    corridor only leaves the ring road's barrier about 30 m after the fork, so the vaulted stretch is the clear middle of the cut."""
+    gates = [clear_route_spot(P.track, route, e) for e in (False, True)]
+    if None in gates:
+        return
+    reach = (route['width'] / 2 + .35) / 2.95                       # the rib's pilasters stand 2.95 m off its centre: onto the wall centre lines
+    for a, b in zip(route['points'], route['points'][1:]):
+        length = math.hypot(b['x'] - a['x'], b['z'] - a['z'])
+        yaw = math.atan2(b['x'] - a['x'], b['z'] - a['z'])
+        d = 1.4
+        while d <= length - 1.4 + 1e-6:
+            t = d / length
+            x, z = a['x'] + (b['x'] - a['x']) * t, a['z'] + (b['z'] - a['z']) * t
+            d += RIB_STEP
+            legs = [main_distance(P.track, x + math.cos(yaw) * s * 3.4, z - math.sin(yaw) * s * 3.4) for s in (-1, 1)]
+            if min(legs) < 5.0 or any(math.hypot(x - g[0], z - g[1]) < 2.8 for g in gates):
+                continue
+            P.put('crypt_rib', 'cath-crypt-rib', x, z, yaw, y=a.get('y', 0) + (b.get('y', 0) - a.get('y', 0)) * t, spans=True, scale=[round(reach, 3), 1, 1])

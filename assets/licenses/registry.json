@@ -1493,6 +1493,14 @@
       "source": "Own geometry. cath-stand-arcade-a/-b/-c modelled in the live Blender MCP session (Sprint 6 C03-T04), no third-party geometry, no asset library, no downloaded pack (AS06/AS15 not used), no .blend master (the GLB is the source of truth). crowd-cath-stand-a2/-b2/-a3 and the recoloured crowd-cath-stand-a/-b and cath-stand-a/-b are derived from the project's own earlier crowd models by tools/asset_import/crowd_palette.py (cloth colours remapped, one mirror, no geometry added)",
       "output": "assets/processed/metal/{cath-stand-arcade-a,cath-stand-arcade-b,cath-stand-arcade-c,crowd-cath-stand-a2,crowd-cath-stand-b2,crowd-cath-stand-a3}.glb",
       "modifications": "Cathedral Circuit crowd pass: cath-stand-arcade-a/-b/-c, 13.1 x 3.4 x 4.0 m, 1,528 / 1,528 / 1,552 triangles: a static stone terrace with a parapet and 19 pilgrims in two rows (hooded, raised arms, candle bearers; robes in Indigo, Amethyst, Cold Silver, Candle Gold, dark and ivory), baked as landmarks behind the nave arcades and at the ends of the grandstand row. crowd-cath-stand-a2 / -b2 (mirrored, palette shifted by two steps) and -a3 (palette shifted by one step): the stand crowds of stands 3, 4 and 5, same triangles as crowd-cath-stand-a / -b (11,920 / 11,832 / 11,920). The two crowd models and the two stand structures had their saturated cloth colours mapped onto the track palette in place. One Surface material, COLOR_0 only (alpha: 0 emissive, .25 hair, .625 skin, .75 cloth, 1 stone), no textures, no collision mesh. assets/source unchanged."
+    },
+    {
+      "id": "cathedral-crypt-rib-c03-t05",
+      "creator": "Project contributors",
+      "license": "LicenseRef-Project-Original",
+      "source": "Modelled in the live Blender MCP session (Sprint 6 C03-T05), own geometry, no third-party geometry, no generator script, no asset library; no .blend master written (the GLB is the source of truth, as for the rest of the Cathedral kit)",
+      "output": "assets/processed/metal/cath-crypt-rib.glb",
+      "modifications": "Cathedral Circuit Crypt Passage: cath-crypt-rib, 6.7 x 6.11 x 2.5 m (552 triangles): two stone pilasters (plinth, shaft, capital) 5.9 m apart, a pointed arch rib of 12 voussoirs per side (centre line half span 2.7 m, apex 5.5 m over the floor) with a stepped dark soffit ring, a keystone, a 2.5 m ridge beam under the crown (neighbouring ribs meet in one line) and a hanging candle lens (emissive) 4.5 m over the floor. One Surface material, COLOR_0 only (alpha: 0 emissive, 1 stone), exported with the Color attribute active (VEC4, FLOAT_COLOR), no textures, no collision mesh. All 46 closed pieces checked outward (signed volume). assets/source unchanged."
     }
   ]
 }

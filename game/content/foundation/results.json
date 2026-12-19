@@ -112,7 +112,7 @@
     },
     {
       "id": "cloister_cut_completion",
-      "name": "Cloister Cut",
+      "name": "Crypt Passage",
       "points": 200,
       "condition": "route",
       "target": "cloister_cut"

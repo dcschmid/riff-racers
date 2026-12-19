@@ -282,8 +282,8 @@
       },
       {
         "id": "cloister_runner",
-        "display_name": "Cloister Runner",
-        "description": "Complete the Cloister Cut.",
+        "display_name": "Crypt Runner",
+        "description": "Complete the Crypt Passage.",
         "condition": "route",
         "target": "cloister_cut",
         "reward": {

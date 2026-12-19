@@ -3354,10 +3354,10 @@
  "shortcuts": [
   {
    "id": "cloister_cut",
-   "name": "CLOISTER CUT",
+   "name": "CRYPT PASSAGE",
    "node": 122,
    "exit_node": 147,
-   "width": 6.0,
+   "width": 5.2,
    "points": [
     {
      "x": 105.63402241271429,
@@ -3372,32 +3372,68 @@
      "speed": 19.5
     },
     {
-     "x": 103.079,
-     "z": 142.485,
+     "x": 104.837,
+     "z": 146.991,
      "y": 4.9,
-     "speed": 18
+     "speed": 19
     },
     {
-     "x": 105.704,
-     "z": 125.949,
-     "y": 4.9,
-     "speed": 18
-    },
-    {
-     "x": 102.332,
-     "z": 109.622,
+     "x": 103.247,
+     "z": 141.565,
      "y": 4.9,
      "speed": 18.5
     },
     {
-     "x": 103.021,
-     "z": 94.981,
+     "x": 101.657,
+     "z": 136.139,
+     "y": 4.9,
+     "speed": 18
+    },
+    {
+     "x": 101.366,
+     "z": 130.668,
+     "y": 4.9,
+     "speed": 18
+    },
+    {
+     "x": 103.073,
+     "z": 125.127,
+     "y": 4.9,
+     "speed": 18
+    },
+    {
+     "x": 105.281,
+     "z": 119.568,
+     "y": 4.9,
+     "speed": 18
+    },
+    {
+     "x": 106.389,
+     "z": 114.048,
+     "y": 4.9,
+     "speed": 18
+    },
+    {
+     "x": 106.198,
+     "z": 108.574,
+     "y": 4.9,
+     "speed": 18
+    },
+    {
+     "x": 104.607,
+     "z": 103.148,
+     "y": 4.9,
+     "speed": 18.5
+    },
+    {
+     "x": 103.317,
+     "z": 97.711,
      "y": 4.9,
      "speed": 19.5
     },
     {
-     "x": 102.703,
-     "z": 85.856,
+     "x": 102.83,
+     "z": 89.506,
      "y": 4.9,
      "speed": 20.5
     },
@@ -3411,16 +3447,17 @@
    "entry_gate": 12,
    "kind": "corridor",
    "timeout": 9,
-   "exit_strength": 5,
-   "exit_duration": 0.5,
+   "exit_strength": 9,
+   "exit_duration": 1.1,
    "reward": "cloister",
-   "label": "CLOISTER CUT",
+   "label": "CRYPT PASSAGE",
    "ai_trait": "drift_skill",
    "entry_width": 9.0,
    "entry_u": 0.85,
+   "ai_line_mistakes": 3.0,
    "wall_penalty": {
-    "min_severity": 6.5,
-    "speed_factor": 0.5,
+    "min_severity": 4.0,
+    "speed_factor": 0.4,
     "cooldown": 1.0
    },
    "confirm_gate": 3,
@@ -3432,7 +3469,7 @@
     },
     {
      "side": 1,
-     "from": 142,
+     "from": 141,
      "to": 143
     }
    ]
@@ -3522,8 +3559,8 @@
    "entry_gate": 15,
    "kind": "bridge",
    "timeout": 10,
-   "exit_strength": 7,
-   "exit_duration": 0.8,
+   "exit_strength": 9,
+   "exit_duration": 1.1,
    "reward": "gallery",
    "label": "BROKEN GALLERY",
    "ai_trait": "shortcut_usage",
@@ -7267,16 +7304,6 @@
    "yaw": -1.2217
   },
   {
-   "id": "cloister_tree_1",
-   "asset": "assets/processed/metal/cath-tree-a.glb",
-   "position": {
-    "x": 111.99,
-    "y": 4.9,
-    "z": 115.636
-   },
-   "yaw": 6.5
-  },
-  {
    "id": "cloister_bush_1",
    "asset": "assets/processed/metal/cath-bush.glb",
    "position": {
@@ -7300,21 +7327,126 @@
    "id": "cloister_gate_1",
    "asset": "assets/processed/metal/cath-cloister-gate.glb",
    "position": {
-    "x": 104.255,
+    "x": 102.263,
     "y": 4.9,
-    "z": 135.078
+    "z": 138.206
    },
-   "yaw": 6.1258
+   "yaw": 0.2851
   },
   {
    "id": "cloister_gate_2",
    "asset": "assets/processed/metal/cath-cloister-gate.glb",
    "position": {
-    "x": 102.705,
+    "x": 106.385,
     "y": 4.9,
-    "z": 111.427
+    "z": 114.07
    },
-   "yaw": 3.3453
+   "yaw": 2.9435
+  },
+  {
+   "id": "crypt_rib_1",
+   "asset": "assets/processed/metal/cath-crypt-rib.glb",
+   "position": {
+    "x": 101.583,
+    "y": 4.9,
+    "z": 134.741
+   },
+   "yaw": -3.0885,
+   "scale": [
+    1.0,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "crypt_rib_2",
+   "asset": "assets/processed/metal/cath-crypt-rib.glb",
+   "position": {
+    "x": 101.45,
+    "y": 4.9,
+    "z": 132.245
+   },
+   "yaw": -3.0885,
+   "scale": [
+    1.0,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "crypt_rib_3",
+   "asset": "assets/processed/metal/cath-crypt-rib.glb",
+   "position": {
+    "x": 101.778,
+    "y": 4.9,
+    "z": 129.33
+   },
+   "yaw": 2.8428,
+   "scale": [
+    1.0,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "crypt_rib_4",
+   "asset": "assets/processed/metal/cath-crypt-rib.glb",
+   "position": {
+    "x": 102.514,
+    "y": 4.9,
+    "z": 126.941
+   },
+   "yaw": 2.8428,
+   "scale": [
+    1.0,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "crypt_rib_5",
+   "asset": "assets/processed/metal/cath-crypt-rib.glb",
+   "position": {
+    "x": 103.59,
+    "y": 4.9,
+    "z": 123.826
+   },
+   "yaw": 2.7635,
+   "scale": [
+    1.0,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "crypt_rib_6",
+   "asset": "assets/processed/metal/cath-crypt-rib.glb",
+   "position": {
+    "x": 104.513,
+    "y": 4.9,
+    "z": 121.502
+   },
+   "yaw": 2.7635,
+   "scale": [
+    1.0,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "crypt_rib_7",
+   "asset": "assets/processed/metal/cath-crypt-rib.glb",
+   "position": {
+    "x": 105.557,
+    "y": 4.9,
+    "z": 118.195
+   },
+   "yaw": 2.9435,
+   "scale": [
+    1.0,
+    1,
+    1
+   ]
   },
   {
    "id": "ruin_wall_1",
@@ -10605,9 +10737,9 @@
    "id": "ruin_bay_1",
    "asset": "assets/processed/metal/cath-nave-bay-a.glb",
    "position": {
-    "x": 96.45,
+    "x": 87.325,
     "y": 0.0,
-    "z": 130.766
+    "z": 134.858
    },
    "yaw": -4.4708
   },
@@ -13452,15 +13584,15 @@
    "id": "mouth_wall_2",
    "asset": "assets/processed/metal/cath-barrier-stone.glb",
    "position": {
-    "x": 108.327,
+    "x": 100.933,
     "y": 4.9,
-    "z": 140.082
+    "z": 147.35
    },
-   "yaw": 2.234,
+   "yaw": 2.4435,
    "scale": [
     1.0,
     1.0,
-    0.736
+    0.345
    ],
    "collision_boxes": [
     {
@@ -13473,7 +13605,7 @@
      "size": [
       0.5,
       1.5,
-      3.61
+      1.854
      ]
     }
    ]
@@ -13482,15 +13614,15 @@
    "id": "mouth_wall_3",
    "asset": "assets/processed/metal/cath-barrier-stone.glb",
    "position": {
-    "x": 107.311,
+    "x": 108.13,
     "y": 4.9,
-    "z": 108.087
+    "z": 140.237
    },
-   "yaw": -2.1642,
+   "yaw": 2.234,
    "scale": [
     1.0,
     1.0,
-    0.68
+    0.847
    ],
    "collision_boxes": [
     {
@@ -13503,7 +13635,7 @@
      "size": [
       0.5,
       1.5,
-      3.36
+      4.112
      ]
     }
    ]
@@ -13512,15 +13644,15 @@
    "id": "mouth_wall_4",
    "asset": "assets/processed/metal/cath-barrier-stone.glb",
    "position": {
-    "x": 98.976,
+    "x": 112.996,
     "y": 4.9,
-    "z": 100.921
+    "z": 110.976
    },
-   "yaw": -2.3737,
+   "yaw": -1.9548,
    "scale": [
     1.0,
     1.0,
-    0.122
+    1.182
    ],
    "collision_boxes": [
     {
@@ -13533,13 +13665,43 @@
      "size": [
       0.5,
       1.5,
-      0.851
+      5.617
      ]
     }
    ]
   },
   {
    "id": "mouth_wall_5",
+   "asset": "assets/processed/metal/cath-barrier-stone.glb",
+   "position": {
+    "x": 100.021,
+    "y": 4.9,
+    "z": 102.004
+   },
+   "yaw": -2.3737,
+   "scale": [
+    1.0,
+    1.0,
+    0.791
+   ],
+   "collision_boxes": [
+    {
+     "id": "body",
+     "position": {
+      "x": 0.0,
+      "y": 0.65,
+      "z": 0.0
+     },
+     "size": [
+      0.5,
+      1.5,
+      3.861
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mouth_wall_6",
    "asset": "assets/processed/metal/cath-barrier-rail.glb",
    "position": {
     "x": 207.07,
@@ -13569,7 +13731,7 @@
    ]
   },
   {
-   "id": "mouth_wall_6",
+   "id": "mouth_wall_7",
    "asset": "assets/processed/metal/cath-barrier-rail.glb",
    "position": {
     "x": 222.603,
@@ -13599,7 +13761,7 @@
    ]
   },
   {
-   "id": "mouth_wall_7",
+   "id": "mouth_wall_8",
    "asset": "assets/processed/metal/cath-barrier-rail.glb",
    "position": {
     "x": 212.439,
@@ -13629,7 +13791,7 @@
    ]
   },
   {
-   "id": "mouth_wall_8",
+   "id": "mouth_wall_9",
    "asset": "assets/processed/metal/cath-barrier-a.glb",
    "position": {
     "x": -15.0,
@@ -13659,7 +13821,7 @@
    ]
   },
   {
-   "id": "mouth_wall_9",
+   "id": "mouth_wall_10",
    "asset": "assets/processed/metal/cath-barrier-a.glb",
    "position": {
     "x": -15.0,
@@ -13689,7 +13851,7 @@
    ]
   },
   {
-   "id": "mouth_wall_10",
+   "id": "mouth_wall_11",
    "asset": "assets/processed/metal/cath-barrier-stone.glb",
    "position": {
     "x": 129.545,
@@ -13719,7 +13881,7 @@
    ]
   },
   {
-   "id": "mouth_wall_11",
+   "id": "mouth_wall_12",
    "asset": "assets/processed/metal/cath-barrier-stone.glb",
    "position": {
     "x": 114.871,
@@ -13812,15 +13974,15 @@
    "id": "mouth_link_3",
    "asset": "assets/processed/metal/cath-barrier-stone.glb",
    "position": {
-    "x": 109.531,
+    "x": 98.131,
     "y": 4.9,
-    "z": 109.451
+    "z": 99.894
    },
-   "yaw": 1.0791,
+   "yaw": -2.4734,
    "scale": [
     1.0,
     1.0,
-    0.546
+    0.536
    ],
    "collision_boxes": [
     {
@@ -13833,7 +13995,7 @@
      "size": [
       0.5,
       1.5,
-      2.757
+      2.711
      ]
     }
    ]
@@ -17691,6 +17853,7 @@
   "assets/processed/metal/cath-cloister-bay-a.glb",
   "assets/processed/metal/cath-cloister-bay-b.glb",
   "assets/processed/metal/cath-cloister-gate.glb",
+  "assets/processed/metal/cath-crypt-rib.glb",
   "assets/processed/metal/cath-fallen-column.glb",
   "assets/processed/metal/cath-far-nave-a.glb",
   "assets/processed/metal/cath-far-nave-b.glb",

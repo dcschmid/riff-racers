@@ -15,7 +15,7 @@ steepest grade 6.2 % (8.6 % before the C03-T01 flow pass), two shortcuts, two ju
 | `north_transept` | 24-63 | 195 m | a left bend, a snaking S through broken side halls and arch gates; `transept_boost` pad |
 | `grand_apse` | 64-97 | 339 m | the half-circle sweep on a raised viaduct (rise 5.4 m); the apse wall of 15 stained-glass bays stands on the outside of the bend, the winged guardian statue on the sight line from the apex; `apse_boost` pad |
 | `south_transept` | 98-122 | 191 m | flowing counter-bends with ruin walls and an arch gate |
-| `cloister` | 123-147 | 120 m | the courtyard ring (16 m wide, arcade bays, trees, the well); `cloister_boost` pad; **Cloister Cut** through the middle |
+| `cloister` | 123-147 | 120 m | the courtyard ring (16 m wide, arcade bays, trees, the well); `cloister_boost` pad; **Crypt Passage** (`cloister_cut`) through the middle |
 | `ruined_gallery` | 148-285 | 745 m | a U-turn, the long climb to the gallery plateau (4 m), the gallery loop; **Broken Gallery** over the collapsed bay; the plateau with the **Ruin Gap** jump |
 | `bell_tower` | 286-321 | 265 m | the drop from the plateau (5.2 m, eased over 110 m), the dive with the `flank_boost` pad, the **Bell Tower Jump** over the broken bridge, the Bell Tower dead ahead |
 | `final_nave` | 322-388 | 374 m | a bend, the long run west, the finale chicane back into the nave, the pit entry before it; `final_boost` pad |
@@ -30,9 +30,9 @@ the dive back to 0 m before the pit entry. Every raised road stands on `cath-via
 
 ## Shortcuts
 
-* **Cloister Cut** (`cloister_cut`, kind `corridor`, 6 m wide, 91 m chord): straight through the courtyard instead of around its ring. A narrow pointed arch at the mouth, a short S
-  between the arcade piers, the well in the middle, a hard exit. About 1.2 s faster than the ring when driven cleanly; a hard wall hit costs half the speed and forfeits the cut
-  (`wall_penalty`). `confirm_gate` 3 keeps incidental passes from counting. Groove bonus 14.
+* **Crypt Passage** (`cloister_cut`, kind `corridor`, 5.2 m wide, 91 m chord; the id and the old name Cloister Cut stay in tests, telemetry and the challenge `cloister_runner`, the display name is CRYPT PASSAGE since Sprint 6 C03-T05): straight through the courtyard instead of around its ring, as one S of +-2.9 m
+  on 5.5-6 m legs (kinks to 20 degrees) between a pointed gate at each mouth, with seven stone vault ribs between the mouth gates and a straight run of 19 m to the merge. A wall touch from about 4 m/s counts (`wall_penalty` min_severity 4.0): a hit costs 60 % of the speed, forfeits the cut and the exit boost (9 m/s for 1.1 s when the passage is driven clean), and the AI's line slips
+  reach the passage (`ai_line_mistakes` 3.0). `confirm_gate` 3 keeps incidental passes from counting. Groove bonus 14. See "Crypt Passage pass" below for the measured gain and risk.
 * **Broken Gallery** (`broken_gallery`, kind `bridge` with a route ramp, 5.8 m wide, 135 m chord): the upper gallery of the ruined chapel. Broken stairs climb to a 4 m deck, a 1.9 m ramp
   launches over a 22 m gap (the collapsed bay; the flooded yard lies below), a landing platform and a stair back down. A kart needs about 17 m/s at the lip (`ai_min_speed` 17); below that it
   falls into the water and the shared recovery puts it back. The route data is described once in `cathedral_cuts.py`, the dressing reads the same numbers. Groove bonus 22.
@@ -220,6 +220,34 @@ Both use the kit contract (one `Surface` material, COLOR_0 only, alpha = surface
 - **Not used:** AS15 (grandstand kit) and AS06 (posed humans): the project's own stand structure is already a 350-triangle module and the own crowd is richer than a static pack, so no external download (and no licence gate) was needed. AS07 / AS08 animated crowds: the existing life terraces already do the near-camera bobbing.
 - Budgets (`tools/validation/crowd_contract.py`): crowd blocks 19 / 20 (unchanged), block triangles unchanged, stand triangles up by about 20k.
 
+## Crypt Passage pass (Sprint 6 C03-T05, 2026-12-19)
+
+**Finding (baseline 7f04463b).** The Cloister Cut was a free bonus: the corridor ran almost straight (+-1.6 m kinks over 12-17 m legs), 6 m wide, and a wall had to be hit from 6.5 m/s to count. In the 12-driver census (eight races, 565 entries) nobody ever failed it; the scripted gamepad pilot completed every trial, including a 3 m offset, noisy steering, a 9 m late hook and 25 m/s.
+
+**Decision (owner, 2026-12-19).** No second route: `cloister_cut` stays the route id (tests, telemetry, `cloister_cut_completion`, nav), the display name is **CRYPT PASSAGE** (`name`/`label`, result entry, challenge `cloister_runner` shown as Crypt Runner), and the passage becomes a narrow vaulted service S. Generator: `tools/asset_import/tracks/cathedral_cuts.py` (`CLOISTER_S`, `NAME`).
+
+| | before | after |
+|---|---|---|
+| width | 6.0 m | 5.2 m |
+| line | 8 points, kinks <= 21 degrees on 12-17 m legs | 14 points, one S of +-2.9 m on 5.5-6 m legs, kinks <= 20 degrees, 19 m straight before the merge |
+| wall touch counts from | 6.5 m/s | 4.0 m/s; a hit keeps 40 % of the speed (`speed_factor` 0.4, was 0.5) |
+| exit boost for a clean run | 5 m/s for 0.5 s (about 0.10 s gained) | 9 m/s for 1.1 s (about 0.40 s gained, measured in the real kart controller) |
+| AI | exact line | `ai_line_mistakes` 3.0 (the AI's own line slips reach the passage, as in the Foundry Lane) |
+| scenery | none inside | seven `cath-crypt-rib` vault ribs (552 triangles each, own Blender geometry: stepped stone arch with a dark soffit ring, ridge beam, keystone and a hanging candle lens, scale 1.0, pilasters 2.95 m off the centre line on the wall lines of the 5.2 m passage), one every 2.5 m between the two mouth gates |
+
+The fork and merge nodes (122 / 147), the gates, `confirm_gate`, the mouth gates and all route-independent data are unchanged. Ribs have no collision box and there is no ceiling, so the chase camera is not constrained. The vault can only fill the stretch between the mouth gates (route arc length 32 to 57 m): the corridor leaves the main road at about 22 m, and before the gates a pilaster would stand on the ring road's fence line, so no rib is placed there.
+
+**Why the balance looks like this.** A single wall hit costs about 0.5-0.9 s in the pilot whatever the speed factor is (0.5 to 0.3 changed the gate time by 0.05 s), because the impact already removes most of the speed. The lever that separates clean from sloppy is therefore the reward: only a clean run earns the 1.1 s exit boost, the groove bonus 14 and the result, and a failed run adds the existing `failed shortcut` tyre damage (`route_fail_gain` 0.1) and the wall-hit damage of the pit system on top. The pit tables were not retuned.
+
+**Measured (engine, debug build, Xvfb; scripted and gamepad pilots, not human drives).**
+- Clean line, scripted pilot: +0.86 s against the road (was +0.91); gamepad pilot at 18 m/s +1.75 s (was +1.88). At 22 m/s the gamepad pilot is on the edge: completed in one run and in heavy rain (+1.14 s), `failed:wall` in the final dry run (the pilot is not deterministic). The exit boost adds about 0.4 s that the gate time does not include. 25 m/s and noisy steering fail on the wall in every run (before: all completed); a 3 m lateral offset and the 4 m / 9 m late hooks 14 m before the mouth flip between complete and `failed:wall` from run to run (three dry runs).
+- 12-driver census, eight races: 551 entries, 7 failed on the wall (1.3 %, before 0 of 565), take rate 69-82 % (was 71-81 %), gain 0.6-0.9 s dry (was 0.8-1.2), 0.9-1.5 s in rain and on worn tyres.
+- Expert lap bot (3 laps, real engine): 94.14 s (was 92.58), the passage 2 of 3 laps (was 3 of 3); still inside the calibration band 85-98 s. Normal and Novice laps are unchanged.
+- Real 12-kart races, seed 731, three laps: headliner 12 of 12 finished, 16 of 16 entries completed; legendary_set 12 of 12 finished, 13 of 13 entries completed, no recovery.
+A failed run at speed still gains time over the road in the scripted trials (25 m/s: +0.77 s) because speed dominates and the pilot does not model tyre damage; the price is the lost boost, groove, result and tyres.
+
+**Rebuild:** a data change (`layout --write`, `assets data`) plus `./tools/assets build --track cathedral_of_ash` (5 chunks: c01, c08, c09, c18, c19; the others byte-identical), `nav_graph.py --pin` (the route has 14 points now) and `defold build`.
+
 ## Integration, collision and world-life pass (2026-10-14)
 
 [../cathedral-integration-pass.md](../cathedral-integration-pass.md). The track was driven and audited again (static audit, real-engine collision probe 407 of 407, physics debug over the whole lap, 33 chase-camera captures, the 12-kart field race) and **held up**: no collider was missing and no invisible
@@ -233,7 +261,7 @@ emitters for torches, portal braziers, apse braziers and the bell. Music: Mureka
 
 ## Progression and challenges
 
-`game/content/foundation/tracks.json`: challenges `cathedral_podium`, `cloister_runner` (Cloister Cut), `gallery_leap` (Broken Gallery), `quiet_vigil`, `nave_pace` (lap under 96 s); `pace_target` 96 s;
+`game/content/foundation/tracks.json`: challenges `cathedral_podium`, `cloister_runner` (Crypt Passage; displayed as Crypt Runner), `gallery_leap` (Broken Gallery), `quiet_vigil`, `nave_pace` (lap under 96 s); `pace_target` 96 s;
 `calibration` (track length 2521 m, flying laps and bands from `lap-probe` (novice 109.9 s, normal 100.6 s, expert 92.7 s, no hits or recoveries): novice 102-118 s, normal 92-106 s, expert 85-98 s); `record_layout` 2 (old best times do not compete with the new lap).
 `game/content/foundation/results.json`: the crypt bonus became `cloister_cut_completion` and `broken_gallery_completion`.
 

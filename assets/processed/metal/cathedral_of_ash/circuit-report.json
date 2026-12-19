@@ -1,7 +1,7 @@
 {
   "c01_nave": {
     "objects": 326,
-    "triangles": 43286
+    "triangles": 43250
   },
   "c02_nave": {
     "objects": 82,
@@ -28,12 +28,12 @@
     "triangles": 24666
   },
   "c08_cloister": {
-    "objects": 406,
-    "triangles": 33448
+    "objects": 421,
+    "triangles": 36824
   },
   "c09_ruined_gallery": {
-    "objects": 291,
-    "triangles": 21976
+    "objects": 284,
+    "triangles": 21892
   },
   "c10_ruined_gallery": {
     "objects": 186,
@@ -69,11 +69,11 @@
   },
   "c18_final_nave": {
     "objects": 266,
-    "triangles": 23786
+    "triangles": 23750
   },
   "c19_final_nave": {
     "objects": 527,
-    "triangles": 57844
+    "triangles": 57880
   },
   "ground": {
     "objects": 1,

@@ -1,4 +1,4 @@
--- Cathedral Circuit (track id cathedral_of_ash): the layout contract, the Cloister Cut, the two twin-ramp jumps, their recoveries and a bot lap.
+-- Cathedral Circuit (track id cathedral_of_ash): the layout contract, the Cloister Cut (display name CRYPT PASSAGE), the two twin-ramp jumps, their recoveries and a bot lap.
 -- Registry-wide invariants live in tests/tracks.lua; the Broken Gallery has tests/cathedral_cuts.lua, the pit lane tests/cathedral_pit.lua and tests/cathedral_exploit.lua.
 -- Pure Lua on the lap harness's analytic ground; the real-engine confirmation is ./tools/defold smoke / lap-probe / cut-probe --track cathedral_of_ash.
 -- Everything is coupled to the track's named marks and ids, never to node numbers, so a retuned layout moves the assertions with it.
@@ -59,6 +59,31 @@ for i=1,#cloister.points-1 do alt=alt+math.sqrt((cloister.points[i+1].x-cloister
 check(alt<main*.85 and alt>main*.5,'the cut is a real but not absurd shortcut ('..string.format('%.0f vs %.0f',alt,main)..' m)')
 check(cloister.ai_info and cloister.ai_info.gain>=.8 and cloister.ai_info.gain<=3,'the expected time gain is about one to two seconds ('..string.format('%.2f',cloister.ai_info.gain)..' s)')
 for _,p in ipairs(cloister.points) do check(math.abs(p.y-points[cloister.node].y)<.01,'the corridor stays at the ring level') end
+-- Sprint 6 C03-T05, CRYPT PASSAGE: it was a free bonus (a nearly straight line 6 m wide, a wall counted from 6.5 m/s). It is a narrow S now: the name, 5.4 m at most, a wall touch from about
+-- 4 m/s, the AI's line slips reach it, kinks of at most 22 degrees (the engine bot hit the wall at 24 in the Foundry Lane), turning both ways by 12+ degrees, a straight run before the merge.
+check(cloister.name=='CRYPT PASSAGE' and cloister.label=='CRYPT PASSAGE','the Cloister Cut shows the name CRYPT PASSAGE (the id stays cloister_cut)')
+check(cloister.width<=5.4,'the passage is at most 5.4 m wide ('..cloister.width..')')
+check(cloister.wall_penalty.min_severity<=4.5 and cloister.wall_penalty.speed_factor>=.4,'a wall touch from about 4 m/s counts and costs speed')
+check((cloister.ai_line_mistakes or 0)>0,'the AI line slips reach the passage')
+check(cloister.exit_strength*cloister.exit_duration>=9,'only a clean run earns the exit boost, and it is pad-sized ('..cloister.exit_strength..' m/s for '..cloister.exit_duration..' s)')
+do
+    local cp=cloister.points
+    local head={}
+    for i=1,#cp-1 do head[i]=util.atan2(cp[i+1].x-cp[i].x,cp[i+1].z-cp[i].z) end
+    local function wrap(a) return util.atan2(math.sin(a),math.cos(a)) end
+    local chord=util.atan2(cp[#cp].x-cp[1].x,cp[#cp].z-cp[1].z)
+    local lo,hi,worst=0,0,0
+    for i=1,#head do local rel=math.deg(wrap(head[i]-chord)); lo=math.min(lo,rel); hi=math.max(hi,rel) end
+    for i=1,#head-1 do worst=math.max(worst,math.abs(math.deg(wrap(head[i+1]-head[i])))) end
+    check(hi>12 and lo<-12,string.format('the passage is an S that turns both ways (%.0f / %.0f degrees against the chord)',lo,hi))
+    check(worst<=22,string.format('no kink sharper than 22 degrees (%.1f)',worst))
+    local tail=0
+    for i=#head,1,-1 do
+        if math.abs(math.deg(wrap(head[i]-chord)))>3 then break end
+        tail=tail+math.sqrt((cp[i+1].x-cp[i].x)^2+(cp[i+1].z-cp[i].z)^2)
+    end
+    check(tail>=18,string.format('a straight run of 18 m before the merge (%.1f m)',tail))
+end
 local env=harness.environment(track)
 local function freeze_field(s) for i=2,#s.karts do s.race.drivers[i].finished=true; s.karts[i].x,s.karts[i].z=3000+i*20,3000 end end
 local function follow(s,k,line,speed,ticks,on_tick)

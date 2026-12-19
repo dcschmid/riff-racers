@@ -1,8 +1,10 @@
 """CATHEDRAL CIRCUIT shortcuts, each described once (the route data here, the dressing in cathedral_dress_cuts.py reads the same numbers).
 
-CLOISTER CUT (`corridor`, ground level, 91 m chord): straight through the courtyard instead of around its ring. A narrow pointed arch at the mouth, a short
-S between the pillars of the arcade, the well in the middle, a hard exit. About 1.2 s faster than the ring when driven cleanly; 6 m wide against the ring's 14 m, no room for
-mistakes (a hard wall hit costs half the speed and forfeits the cut), a slightly lower exit boost.
+CRYPT PASSAGE (route id `cloister_cut`, `corridor`, ground level, 91 m chord): straight through the courtyard instead of around its ring. Sprint 6 C03-T05: it was a free bonus
+(a nearly straight line with +-1.6 m kinks over 16 m legs, 6 m wide, a wall had to be hit from 6.5 m/s to count; 395 of 395 entries completed in Sprint 5, no AI failure in the C03-T05
+baseline census). It is now a narrow vaulted service passage: 5.2 m wide, one S of +-2.9 m on 5.5-6 m legs (kinks to 20 degrees, a line of its own, no longer a continuation of the
+road), a wall touch from 4 m/s counts (a hit costs half the speed and forfeits the cut), the AI's line slips reach it (`ai_line_mistakes`), and a straight run of 19 m before the merge.
+The old name stays as the route id (tests, telemetry, results, challenge `cloister_runner`); the display name is CRYPT PASSAGE.
 
 BROKEN GALLERY (`bridge` with a route ramp, 135 m chord): the upper gallery of the ruined chapel stands 4 m above the road. Distances are metres along the chord from the fork
 (`gallery_entry`) to the merge (`gallery_exit`):
@@ -22,7 +24,12 @@ outward (the arcs in cathedral_of_ash.py) so the elevated part of the chord stay
 import math
 from layout_path import distance
 
-CLOISTER = dict(id='cloister_cut', width=6.0, entry_width=9.0, entry_u=.85, confirm_gate=3, kink=((.30, 1.6), (.48, -1.6), (.66, 1.2)), speeds=(21, 19.5, 18, 18, 18.5, 19.5, 20.5, 21))
+NAME = 'CRYPT PASSAGE'
+# (u along the chord, v lateral right+ = away from the courtyard, AI speed). The chord is 91.3 m and runs almost parallel to the road at both ends (fork 2 deg, merge 1 deg off the heading
+# of the road), so the S is the whole risk: 5.5-6 m legs, kinks to 20 degrees, the last 19 m (u .79 on) straight to the merge.
+CLOISTER_S = ((0.0, 0.0, 21), (.14, 0.0, 19.5), (.25, 0.0, 19), (.31, 1.4, 18.5), (.37, 2.8, 18), (.43, 2.9, 18), (.49, 1.0, 18), (.55, -1.4, 18), (.61, -2.7, 18), (.67, -2.7, 18),
+              (.73, -1.3, 18.5), (.79, -.2, 19.5), (.88, 0.0, 20.5), (1.0, 0.0, 21))
+CLOISTER = dict(id='cloister_cut', width=5.2, entry_width=9.0, entry_u=.85, confirm_gate=3, rows=CLOISTER_S)
 GALLERY = dict(id='broken_gallery', width=5.8, entry_width=9.0, gate=10.2, mouth=12.0, kink=((16.0, -1.4), (24.0, -.6)), climb=(30.0, 52.0), deck=4.0,
                ramp=(52.0, 60.0), ramp_height=1.9, ramp_width=5.0, impulse=9.2, gap=(60.0, 82.0), platform=(82.0, 96.0), descent=17.0,
                ai_min_speed=17.0, confirm_gate=4)
@@ -36,11 +43,10 @@ def chord(ctx, a_key, b_key):
 
 def cloister(ctx):
     c = CLOISTER
-    s = c['speeds']
-    rows = [(0.0, 0, 0, s[0]), (.14, 0, 0, s[1])] + [(u, v, 0, s[2 + k]) for k, (u, v) in enumerate(c['kink'])] + [(.82, 0, 0, s[5]), (.92, 0, 0, s[6]), (1.0, 0, 0, s[7])]
-    return ctx.route(c['id'], 'CLOISTER CUT', 'cloister_entry', 'cloister_exit', rows, c['width'], kind='corridor', timeout=9, exit_strength=5, exit_duration=.5,
-                     reward='cloister', label='CLOISTER CUT', ai_trait='drift_skill', entry_width=c['entry_width'], entry_u=c['entry_u'],
-                     wall_penalty=dict(min_severity=6.5, speed_factor=.5, cooldown=1.0), confirm_gate=c['confirm_gate'])
+    rows = [(u, v, 0, speed) for u, v, speed in c['rows']]
+    return ctx.route(c['id'], NAME, 'cloister_entry', 'cloister_exit', rows, c['width'], kind='corridor', timeout=9, exit_strength=9, exit_duration=1.1,
+                     reward='cloister', label=NAME, ai_trait='drift_skill', entry_width=c['entry_width'], entry_u=c['entry_u'], ai_line_mistakes=3.0,
+                     wall_penalty=dict(min_severity=4.0, speed_factor=.4, cooldown=1.0), confirm_gate=c['confirm_gate'])
 
 
 def gallery_profile(length):
@@ -61,7 +67,7 @@ def gallery(ctx):
     _, _, _, length = chord(ctx, 'gallery_entry', 'gallery_exit')
     c = GALLERY
     rows = [(s / length, v, y, speed, flags) for s, v, y, speed, flags in gallery_profile(length)]
-    r = ctx.route(c['id'], 'BROKEN GALLERY', 'gallery_entry', 'gallery_exit', rows, c['width'], kind='bridge', timeout=10, exit_strength=7, exit_duration=.8,
+    r = ctx.route(c['id'], 'BROKEN GALLERY', 'gallery_entry', 'gallery_exit', rows, c['width'], kind='bridge', timeout=10, exit_strength=9, exit_duration=1.1,
                   reward='gallery', label='BROKEN GALLERY', ai_trait='shortcut_usage', entry_u=c['gate'] / c['mouth'], entry_width=c['entry_width'],
                   ai_min_speed=c['ai_min_speed'], confirm_gate=c['confirm_gate'])
     r['openings'] = ctx.corridor_walls(r, 1.4)
