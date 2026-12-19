@@ -98,6 +98,11 @@ def jump_gates(P, ctx):
         tail = max(r['length'] for r in lanes) / 2
         node = ctx.node_before(m[mark], tail + 16.0)
         P.at_node('jump_gate', 'cath-bell-beam', node, 0, face='forward', spans=True)
+        if mark == 'gap_ramp':
+            # Sprint 6 C03-T07, J1 VAULT LEAP (the Ruin Gap twin ramps): the name board hangs on two chains from the timber crossbeam (underside 10.0 m), centred between the two lanterns (they hang over the
+            # ramp lanes, -5.0 and +5.5 m, so the middle is +0.25 m), its lettering towards the kart coming up the plateau (`face='back'`, as the start gantry's banner). Scenery only: nothing but its chains
+            # reaches the beam, the board's underside is 7.0 m over the deck.
+            P.at_node('jump_board', 'cath-vault-leap', node, round(sum(r['offset'] for r in lanes) / len(lanes), 3), face='back', spans=True)
         y = P.node_y(node) + 10.0
         for j, r in enumerate(lanes):
             x, z, heading = at(ctx.nodes, node, 0, r['offset'])

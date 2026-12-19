@@ -8,7 +8,7 @@ game/main/cut_probe.lua in racing-line mode (`start_node`, `end_node`, `pad=1`):
 (CUT_LINE_RESULT: jumps, ramp id, landing zone and quality, air time, touch-down impact, walls, recoveries, whether the node behind the landing was reached). This script converts a pure-pursuit pilot
 into stick and triggers. The pilot's line is the racing line pulled onto the ramp's lane (its `offset` from the road centre), over 30 m, so the kart is straight on the ramp.
 
-  s12 s15 s18 s20 s21 s22 s25  straight at the approach speed (m/s) the pilot holds
+  s12 s15 s18 s20 s21 s22 s25  straight at the approach speed (m/s) the pilot holds (also s8 s10 s30 s34, Sprint 6 C03-T07: a crawl up a twin ramp, a boosted approach)
   a10 a20                22 m/s, the pilot reaches the ramp lane diagonally: heading error about 0.10 / 0.20 rad on the ramp (the air steering is only 0.38: it cannot be corrected in flight)
   road22 road25          the reference: the road centre at 22 / 25 m/s, no ramp (time difference = what the jump gains or costs)
   late                   22 m/s, the pilot comes from the road centre in a single diagonal over the last 20 m (the lane is reached on the ramp itself)
@@ -38,7 +38,7 @@ STATE = re.compile(r'CUT_PAD x=(\S+) z=(\S+) yaw=(\S+) speed=(\S+) t=(\S+)(?: re
 TRACK_JSON = {'iron_chorus': 'game/worlds/metal/track.json', 'razorline_riot': 'game/worlds/metal/razorline_riot/track.json', 'cathedral_of_ash': 'game/worlds/metal/cathedral_of_ash/track.json',
               'machine_reign': 'game/worlds/metal/machine_reign/track.json', 'frostfire_run': 'game/worlds/metal/frostfire_run/track.json'}
 # name -> (approach speed, lateral error on the ramp in metres over the last 20 m, "from the centre" flag)
-SCENARIOS = {'s12': (12, 0, False), 's16': (16, 0, False), 's17': (17, 0, False), 's23': (23, 0, False), 's13': (13, 0, False), 's14': (14, 0, False), 's19': (19, 0, False), 's15': (15, 0, False), 's18': (18, 0, False), 's20': (20, 0, False), 's21': (21, 0, False), 's22': (22, 0, False), 's25': (25, 0, False),
+SCENARIOS = {'s8': (8, 0, False), 's10': (10, 0, False), 's30': (30, 0, False), 's34': (34, 0, False), 's12': (12, 0, False), 's16': (16, 0, False), 's17': (17, 0, False), 's23': (23, 0, False), 's13': (13, 0, False), 's14': (14, 0, False), 's19': (19, 0, False), 's15': (15, 0, False), 's18': (18, 0, False), 's20': (20, 0, False), 's21': (21, 0, False), 's22': (22, 0, False), 's25': (25, 0, False),
              'a10': (22, 2.2, False), 'a20': (22, 4.4, False), 'late': (22, 0, True),
              'road22': (22, 0, 'road'), 'road25': (25, 0, 'road'),       # road*: the racing line on the road centre, no ramp (the time reference of the jump)
              'fall12': (12, 0, False), 'fall14': (14, 0, False)}         # Sprint 6 I01-T07: too slow for a deck gap (Iron Leap pit); after the recovery the pilot drives the road centre at 22 m/s

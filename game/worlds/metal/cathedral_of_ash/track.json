@@ -17861,6 +17861,16 @@
    "yaw": -3.1067
   },
   {
+   "id": "jump_board_1",
+   "asset": "assets/processed/metal/cath-vault-leap.glb",
+   "position": {
+    "x": 317.489,
+    "y": 15.4,
+    "z": 341.024
+   },
+   "yaw": 0.0349
+  },
+  {
    "id": "jump_gate_2",
    "asset": "assets/processed/metal/cath-bell-beam.glb",
    "position": {
@@ -17981,6 +17991,7 @@
   "assets/processed/metal/cath-torch.glb",
   "assets/processed/metal/cath-tree-a.glb",
   "assets/processed/metal/cath-tree-b.glb",
+  "assets/processed/metal/cath-vault-leap.glb",
   "assets/processed/metal/cath-viaduct-05.glb",
   "assets/processed/metal/cath-viaduct-08.glb",
   "assets/processed/metal/cath-viaduct-11.glb",

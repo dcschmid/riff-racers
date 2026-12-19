@@ -182,6 +182,19 @@ local function check_pair(prefix,node_mark,flat_before)
     return normal,risk
 end
 local gap_normal,gap_risk=check_pair('gap','gap_ramp',3)
+-- Sprint 6 C03-T07: the Ruin Gap is the J1 jump VAULT LEAP (ids and ramp data stay). Its name board is scenery on the portal in front of the ramps (geometry in tests/test_vault_leap.py):
+-- one landmark, no collision box, and the jump itself is the same twin ramp with a continuous road beside and behind it.
+do
+    local boards,gates=0,0
+    for _,l in ipairs(track.landmarks) do
+        if l.id:find('^jump_board') then
+            boards=boards+1
+            check(l.asset:find('cath-vault-leap.glb',1,true) and not l.collision_boxes,'the Vault Leap board is scenery: the ramps and the road are the only obstacles')
+        elseif l.id=='jump_gate_1' then gates=gates+1 end
+    end
+    check(boards==1 and gates==1,'one Vault Leap board hangs on the one portal in front of the Ruin Gap ('..boards..' boards, '..gates..' portals)')
+    check(gap_normal.offset==-5.0 and gap_risk.offset==5.5 and gap_normal.impulse==7.8 and gap_risk.impulse==10.8,'the Vault Leap ramps keep their lanes and impulses (the pass dressed the jump, it did not retune it)')
+end
 local bell_normal,bell_risk=check_pair('bell','jump_ramp',3)
 local function jump_trial(r,speed)
     local s=runtime.new(world,track,env)

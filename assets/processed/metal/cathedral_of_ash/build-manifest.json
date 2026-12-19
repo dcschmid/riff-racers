@@ -1,5 +1,5 @@
 {
-  "track_geometry_sha256": "b4d8d2ba5cee538c568cea0034c65dca0d894983f80d637691a023a47c075317",
+  "track_geometry_sha256": "ee0e594ffefdcc0de970e2a2a97be3f9b98fb8b706d33f85ac523b53e5ce4b03",
   "landmark_sources_sha256": {
     "assets/processed/metal/cath-apse-bay-a.glb": "cdb1381a2a91a9b46db000bfa8572e2743ff9f36065500391666a4c195440f15",
     "assets/processed/metal/cath-apse-bay-b.glb": "503cfc343ac1479afe963a92608140ef6c74cb920c4d71d291ab8c2431906085",
@@ -92,6 +92,7 @@
     "assets/processed/metal/cath-torch.glb": "b28622353beb09636e98fcf2b8b4360b01764888f798c1348e8a7110a7c9ce69",
     "assets/processed/metal/cath-tree-a.glb": "485919a96e8c5cbbde8e6d6ca5af49808b4a2166cffae032c4b190ecbf454ddc",
     "assets/processed/metal/cath-tree-b.glb": "b3a5b5851831c2699b8c6aa4ae286a098c5c1e0d07ea1f74d6eea3f9ba120734",
+    "assets/processed/metal/cath-vault-leap.glb": "2aac27040838b95da7c6b56b09ba673f2954a274c4658121ed2ec49b3ae8ebb9",
     "assets/processed/metal/cath-viaduct-05.glb": "396580565a9d7a845e563ff9e01ad4a6d711202f2fc572bd57e6f1f00e366967",
     "assets/processed/metal/cath-viaduct-08.glb": "f4313e71b699efd9d19f2366f94de2cf0b2681c6cfd413691edc112d370ad0d9",
     "assets/processed/metal/cath-viaduct-11.glb": "32f234259d58c325ed362eb44659a1366de4568f7c331ef8d5214f2a8c616c2b",
@@ -122,7 +123,7 @@
     "c10_ruined_gallery": 18794,
     "c11_ruined_gallery": 24978,
     "c12_ruined_gallery": 22234,
-    "c13_ruined_gallery": 24400,
+    "c13_ruined_gallery": 24976,
     "c14_ruined_gallery": 7880,
     "c15_bell_tower": 22906,
     "c16_bell_tower": 18358,
