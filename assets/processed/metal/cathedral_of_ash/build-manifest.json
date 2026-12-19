@@ -1,5 +1,5 @@
 {
-  "track_geometry_sha256": "2488b99bfccb22d4d071fd5279f6846f2ccd864ad67d36e315f26308695df000",
+  "track_geometry_sha256": "9bf02eafcd74b113e4125a2d303565448d9b9ecab5c0e9a09b5ef00eaf40d0f5",
   "landmark_sources_sha256": {
     "assets/processed/metal/cath-apse-bay-a.glb": "cdb1381a2a91a9b46db000bfa8572e2743ff9f36065500391666a4c195440f15",
     "assets/processed/metal/cath-apse-bay-b.glb": "503cfc343ac1479afe963a92608140ef6c74cb920c4d71d291ab8c2431906085",
@@ -80,8 +80,11 @@
     "assets/processed/metal/cath-ruin-wall-b.glb": "fc4ae3a7ef63ae244b4685d97aa08a791f883cec408d340d77e3ecd4264bc97e",
     "assets/processed/metal/cath-ruin-wall-c.glb": "9ee131adab18d073541acabdb48962d1b2ffa7342bddf544dcdc42f0ad7b207a",
     "assets/processed/metal/cath-speaker-niche.glb": "df0b6e66b5d32dbb57b496e3728f8ec9a57754a6e430625cbdfe8eecd408808c",
-    "assets/processed/metal/cath-stand-a.glb": "1df192e402642f5098e20321474d107f2dfd4d0eee8b499026364eb6b22a3560",
-    "assets/processed/metal/cath-stand-b.glb": "ed58b4d4ae393a0cf1b1bafc4f90d28511b65d0a936ee9dc1906d7a7b40772b5",
+    "assets/processed/metal/cath-stand-a.glb": "5584e91c57a6874d183546b6226a1119c28daf36632736c76c7f7b273cb521c4",
+    "assets/processed/metal/cath-stand-arcade-a.glb": "6c49893c615c2f6b547f321010eac6b5b41e0596f05a8b6f23769ea530474e27",
+    "assets/processed/metal/cath-stand-arcade-b.glb": "5e21e665ab36196c77b828b75cda1fdb0ba3d6edc1d56fa352df8bd0bbf6970e",
+    "assets/processed/metal/cath-stand-arcade-c.glb": "d90bf5a7cb344930cce26724cd18f93033a7a5694fdd447379d942375c9c6d4d",
+    "assets/processed/metal/cath-stand-b.glb": "fee4a25f094d088871b863249fc92de9a5e1dbdc4c38e03f9800759af3cefb1d",
     "assets/processed/metal/cath-start-gantry.glb": "4630bc5e7706403d554e9cfe33ff02369808f99804b85104528ec97b7937d3fb",
     "assets/processed/metal/cath-statue.glb": "d9200188fe7a4317d7a358377c5b2bce7c292ef1b8063fd8fbbc1d11ae0fbb76",
     "assets/processed/metal/cath-torch.glb": "b28622353beb09636e98fcf2b8b4360b01764888f798c1348e8a7110a7c9ce69",
@@ -105,8 +108,8 @@
     "track_geometry": "eb6c64dcc3f42592bea8363a97046bc9c5f4bdb5aae706f06468fb0b4983fa3e"
   },
   "chunk_triangles": {
-    "c01_nave": 34046,
-    "c02_nave": 21238,
+    "c01_nave": 43286,
+    "c02_nave": 30454,
     "c03_north_transept": 27922,
     "c04_north_transept": 23518,
     "c05_grand_apse": 22721,

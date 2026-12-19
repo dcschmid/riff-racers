@@ -208,6 +208,18 @@ Both use the kit contract (one `Surface` material, COLOR_0 only, alpha = surface
 - **Light:** two pools, amethyst (15 m high, 12 m in front of the stage, radius 22, intensity 1.0) and candle gold (13 m high at the stage, radius 13, intensity .9), 25 pools in total. A first try with the pool 6 m high at intensity 2.0 washed the stone out to white and hid the glass heads.
 - **Rebuild:** the stage is a baked landmark: `./tools/assets layout --track cathedral_of_ash --write`, `./tools/assets data`, `./tools/assets build --track cathedral_of_ash`, `./tools/defold build`. A pool change alone needs only the first two and the Defold build.
 
+## Stands and crowd pass (Sprint 6 C03-T04, 2026-12-19)
+
+**Inventory before the pass** (repo + pictures, `REPORTS/C03_T04_evidence/before/`): five grandstands `cath-stand-a/-b` (structure, 356 / 332 triangles, baked landmarks) on the east side of the start / finish straight, each with an animated people block (`crowd-cath-stand-a/-b`, 11.9k triangles, life entries); six pit stands (`cath-pit-stand`); 14 animated terraces (`crowd-cath-a/-b`) on stone balconies beside the raised roads and on the paving; no spectators along the nave. 19 moving crowd blocks of the 20 the budget allows (`docs/crowd-lod.md`). The stand crowd wore a rainbow (red, green, teal, blue, ochre shirts) and appeared as only two crowds, three times and twice.
+
+**What changed**
+- **Palette.** `tools/asset_import/crowd_palette.py` (idempotent, binary patch of the existing models, no geometry added) maps the saturated cloth colours of both stand crowds and of the stand banners onto Candle Gold / Amethyst / Cold Silver / Indigo; the dark robes, ivory, skin and hair stay.
+- **No clones.** Stands 3, 4 and 5 take `crowd-cath-stand-a2` / `-b2` (mirrored along the stand, palette shifted by two steps) and `-a3` (palette shifted by one step): five different stands, the same triangles per stand, three more factories (`presentation.json`, generated content), no more life entries.
+- **Static pilgrim terraces.** `cath-stand-arcade-a/-b/-c` (1,528 / 1,528 / 1,552 triangles, own Blender geometry): stone plinth with parapet and 19 hooded, raising or candle-bearing pilgrims in two rows. 11 of them stand behind two of every three nave arcade bays (7.8 m beyond the barrier line, behind the piers: seen through the pointed arches, the third bay stays open), one at the south end of the grandstand row. They are baked landmarks: no draw call of their own, no animation, no collider (like every prop beyond the barrier). A second wing north of the grandstands was dropped: the approach bends in from the east there and the crowd contract found the terrace 1.8 m inside the road.
+- **Dark corridors.** Nothing was added in the Cloister Cut, the Broken Gallery or the pit lane; the balcony terraces on the raised roads and the ground terraces are unchanged (14, same places).
+- **Not used:** AS15 (grandstand kit) and AS06 (posed humans): the project's own stand structure is already a 350-triangle module and the own crowd is richer than a static pack, so no external download (and no licence gate) was needed. AS07 / AS08 animated crowds: the existing life terraces already do the near-camera bobbing.
+- Budgets (`tools/validation/crowd_contract.py`): crowd blocks 19 / 20 (unchanged), block triangles unchanged, stand triangles up by about 20k.
+
 ## Integration, collision and world-life pass (2026-10-14)
 
 [../cathedral-integration-pass.md](../cathedral-integration-pass.md). The track was driven and audited again (static audit, real-engine collision probe 407 of 407, physics debug over the whole lap, 33 chase-camera captures, the 12-kart field race) and **held up**: no collider was missing and no invisible

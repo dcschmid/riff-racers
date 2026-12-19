@@ -6357,6 +6357,16 @@
    "yaw": -1.5708
   },
   {
+   "id": "forecourt_terrace_1",
+   "asset": "assets/processed/metal/cath-stand-arcade-c.glb",
+   "position": {
+    "x": 23.4,
+    "y": 0.477,
+    "z": 80.554
+   },
+   "yaw": -1.5708
+  },
+  {
    "id": "rose_wall_1",
    "asset": "assets/processed/metal/cath-rose-wall.glb",
    "position": {
@@ -6760,6 +6770,116 @@
     "z": 66.0
    },
    "yaw": -1.5708
+  },
+  {
+   "id": "arcade_crowd_1",
+   "asset": "assets/processed/metal/cath-stand-arcade-a.glb",
+   "position": {
+    "x": 22.8,
+    "y": 0.539,
+    "z": 89.0
+   },
+   "yaw": -1.5708
+  },
+  {
+   "id": "arcade_crowd_2",
+   "asset": "assets/processed/metal/cath-stand-arcade-b.glb",
+   "position": {
+    "x": 22.8,
+    "y": 0.642,
+    "z": 103.0
+   },
+   "yaw": -1.5708
+  },
+  {
+   "id": "arcade_crowd_3",
+   "asset": "assets/processed/metal/cath-stand-arcade-c.glb",
+   "position": {
+    "x": 22.8,
+    "y": 0.847,
+    "z": 131.0
+   },
+   "yaw": -1.5708
+  },
+  {
+   "id": "arcade_crowd_4",
+   "asset": "assets/processed/metal/cath-stand-arcade-a.glb",
+   "position": {
+    "x": 22.8,
+    "y": 0.95,
+    "z": 145.0
+   },
+   "yaw": -1.5708
+  },
+  {
+   "id": "arcade_crowd_5",
+   "asset": "assets/processed/metal/cath-stand-arcade-b.glb",
+   "position": {
+    "x": 22.8,
+    "y": 1.155,
+    "z": 173.0
+   },
+   "yaw": -1.5708
+  },
+  {
+   "id": "arcade_crowd_6",
+   "asset": "assets/processed/metal/cath-stand-arcade-c.glb",
+   "position": {
+    "x": 22.8,
+    "y": 1.258,
+    "z": 187.0
+   },
+   "yaw": -1.5708
+  },
+  {
+   "id": "arcade_crowd_7",
+   "asset": "assets/processed/metal/cath-stand-arcade-b.glb",
+   "position": {
+    "x": -22.8,
+    "y": 0.745,
+    "z": 117.0
+   },
+   "yaw": 1.5708
+  },
+  {
+   "id": "arcade_crowd_8",
+   "asset": "assets/processed/metal/cath-stand-arcade-c.glb",
+   "position": {
+    "x": -22.8,
+    "y": 0.847,
+    "z": 131.0
+   },
+   "yaw": 1.5708
+  },
+  {
+   "id": "arcade_crowd_9",
+   "asset": "assets/processed/metal/cath-stand-arcade-a.glb",
+   "position": {
+    "x": -22.8,
+    "y": 1.053,
+    "z": 159.0
+   },
+   "yaw": 1.5708
+  },
+  {
+   "id": "arcade_crowd_10",
+   "asset": "assets/processed/metal/cath-stand-arcade-b.glb",
+   "position": {
+    "x": -22.8,
+    "y": 1.155,
+    "z": 173.0
+   },
+   "yaw": 1.5708
+  },
+  {
+   "id": "arcade_crowd_11",
+   "asset": "assets/processed/metal/cath-stand-arcade-c.glb",
+   "position": {
+    "x": -22.8,
+    "y": 1.361,
+    "z": 201.0
+   },
+   "yaw": 1.5708
   },
   {
    "id": "apse_statue_1",
@@ -17628,6 +17748,9 @@
   "assets/processed/metal/cath-ruin-wall-c.glb",
   "assets/processed/metal/cath-speaker-niche.glb",
   "assets/processed/metal/cath-stand-a.glb",
+  "assets/processed/metal/cath-stand-arcade-a.glb",
+  "assets/processed/metal/cath-stand-arcade-b.glb",
+  "assets/processed/metal/cath-stand-arcade-c.glb",
   "assets/processed/metal/cath-stand-b.glb",
   "assets/processed/metal/cath-start-gantry.glb",
   "assets/processed/metal/cath-statue.glb",

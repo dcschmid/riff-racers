@@ -1259,6 +1259,24 @@
     "factory": "env_crowd_cath_stand_b",
     "track": "cathedral_of_ash"
   },
+  "crowd-cath-stand-a2": {
+    "category": "environment",
+    "model": "assets/processed/metal/crowd-cath-stand-a2.glb",
+    "factory": "env_crowd_cath_stand_a2",
+    "track": "cathedral_of_ash"
+  },
+  "crowd-cath-stand-b2": {
+    "category": "environment",
+    "model": "assets/processed/metal/crowd-cath-stand-b2.glb",
+    "factory": "env_crowd_cath_stand_b2",
+    "track": "cathedral_of_ash"
+  },
+  "crowd-cath-stand-a3": {
+    "category": "environment",
+    "model": "assets/processed/metal/crowd-cath-stand-a3.glb",
+    "factory": "env_crowd_cath_stand_a3",
+    "track": "cathedral_of_ash"
+  },
   "crowd-tf-a": {
     "category": "environment",
     "model": "assets/processed/metal/crowd-tf-a.glb",

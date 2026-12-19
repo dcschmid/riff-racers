@@ -463,7 +463,7 @@
  },
  {
   "id": "stand_crowd_2",
-  "asset": "crowd-cath-stand-a",
+  "asset": "crowd-cath-stand-a2",
   "position": [
    25.5,
    0.119,
@@ -484,7 +484,7 @@
  },
  {
   "id": "stand_crowd_3",
-  "asset": "crowd-cath-stand-b",
+  "asset": "crowd-cath-stand-b2",
   "position": [
    25.5,
    0.286,
@@ -505,7 +505,7 @@
  },
  {
   "id": "stand_crowd_4",
-  "asset": "crowd-cath-stand-a",
+  "asset": "crowd-cath-stand-a3",
   "position": [
    25.5,
    0.388,

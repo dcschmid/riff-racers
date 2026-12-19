@@ -1485,6 +1485,14 @@
       "source": "Modelled in the live Blender MCP session (Sprint 6 C03-T03), own geometry, no third-party geometry, no generator script, no asset library; no .blend master written (the GLB is the source of truth, as for the rest of the Cathedral kit)",
       "output": "assets/processed/metal/{cath-choir-stage,cath-speaker-niche}.glb",
       "modifications": "Cathedral Circuit apse hero set: cath-choir-stage, 23.2 x 11.55 x 11.85 m (2,005 triangles): stone deck with two front steps, three pointed-arch niches with speaker stacks (octagonal silver rings, dark caps) and stained-glass heads (amethyst, cobalt), a choir-gallery arcade of nine glass lancets under a crenellated parapet, two candle-lens pylons, four rear buttresses, an iron lighting traverse (box truss, seven candle-gold lenses). cath-speaker-niche, 3.7 x 6.72 x 2.1 m (344 triangles): freestanding gothic niche with a two-cabinet speaker stack, glass head and candle lens. One Surface material, COLOR_0 only (alpha: 0 emissive, .5 metal, .75 cabinet, 1 stone), exported with the Color attribute active (VEC4), no textures, no collision mesh. assets/source unchanged."
+    },
+    {
+      "id": "cathedral-stands-and-crowd-c03-t04",
+      "creator": "Project contributors",
+      "license": "LicenseRef-Project-Original",
+      "source": "Own geometry. cath-stand-arcade-a/-b/-c modelled in the live Blender MCP session (Sprint 6 C03-T04), no third-party geometry, no asset library, no downloaded pack (AS06/AS15 not used), no .blend master (the GLB is the source of truth). crowd-cath-stand-a2/-b2/-a3 and the recoloured crowd-cath-stand-a/-b and cath-stand-a/-b are derived from the project's own earlier crowd models by tools/asset_import/crowd_palette.py (cloth colours remapped, one mirror, no geometry added)",
+      "output": "assets/processed/metal/{cath-stand-arcade-a,cath-stand-arcade-b,cath-stand-arcade-c,crowd-cath-stand-a2,crowd-cath-stand-b2,crowd-cath-stand-a3}.glb",
+      "modifications": "Cathedral Circuit crowd pass: cath-stand-arcade-a/-b/-c, 13.1 x 3.4 x 4.0 m, 1,528 / 1,528 / 1,552 triangles: a static stone terrace with a parapet and 19 pilgrims in two rows (hooded, raised arms, candle bearers; robes in Indigo, Amethyst, Cold Silver, Candle Gold, dark and ivory), baked as landmarks behind the nave arcades and at the ends of the grandstand row. crowd-cath-stand-a2 / -b2 (mirrored, palette shifted by two steps) and -a3 (palette shifted by one step): the stand crowds of stands 3, 4 and 5, same triangles as crowd-cath-stand-a / -b (11,920 / 11,832 / 11,920). The two crowd models and the two stand structures had their saturated cloth colours mapped onto the track palette in place. One Surface material, COLOR_0 only (alpha: 0 emissive, .25 hair, .625 skin, .75 cloth, 1 stone), no textures, no collision mesh. assets/source unchanged."
     }
   ]
 }

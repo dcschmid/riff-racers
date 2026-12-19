@@ -37,6 +37,29 @@ def nave(P, ctx):
         flame(P, item, 3.1, 1.1)
 
 
+ARCADE_CROWD = ('cath-stand-arcade-a', 'cath-stand-arcade-b', 'cath-stand-arcade-c')
+ARCADE_DEPTH = 7.8               # metres beyond the barrier line: the terrace stands just behind the arcade piers (their back face is at +5.3)
+
+
+def arcade_crowd(P, ctx):
+    """C03-T04: a static pilgrim terrace (`cath-stand-arcade-a/-b/-c`, baked: no draw call of its own) behind two of every three arcade bays, seen through the pointed arches as a crowd against the
+    nave's glow. The third bay stays empty, so the arcade keeps its see-through rhythm; the crowd stands 8 m and more from the barrier, never between the road and the piers."""
+    edge = P.edge(ctx.marks['nave_portal'])
+    k = 0
+    for side, start in ((1, RIGHT_FROM), (-1, LEFT_FROM)):
+        s, j = start + BAY / 2, 0
+        while s + BAY / 2 <= NAVE_END:
+            if j % 3 != 2:
+                # `spans`: the Placer's circles (r = .75 x half the diagonal) of the terrace and of the bay in front of it overlap although the stone does not; the pit lane check still applies.
+                # The footprint is claimed by hand so the filler rules keep out.
+                item = place(P, ctx, 'arcade_crowd', ARCADE_CROWD[(k + (0 if side > 0 else 1)) % 3], 1, s, side * (edge + ARCADE_DEPTH), face='road', spans=True)
+                if item:
+                    P.occupied.append((item['position']['x'], item['position']['z'], 6.0))
+                    k += 1
+            s += BAY
+            j += 1
+
+
 ORGAN_SCALE = 1.7                # 7.4 x 5.7 m at 1:1; the chase camera needs the frame as tall as an arcade bay
 ORGAN_BANKS = (34.0, 58.0, 82.0)  # metres after the finale chicane mark (16 m straight, then the 128-degree corner), on the outside of the last corner
 ORGAN_GAP = 9.0                  # metres beyond the barrier line

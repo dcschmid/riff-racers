@@ -107,7 +107,7 @@ def jump_gates(P, ctx):
 
 
 CHEER_RADIUS, CHEER_GAIN = 55.0, 1.6            # a kart this close makes a crowd jump higher (life.lua: `cheer`): full strength at the crowd, none at the radius
-STANDS = {'cath-stand-a.glb': 'crowd-cath-stand-a', 'cath-stand-b.glb': 'crowd-cath-stand-b'}
+STANDS = {'cath-stand-a.glb': ('crowd-cath-stand-a', 'crowd-cath-stand-a2', 'crowd-cath-stand-a3'), 'cath-stand-b.glb': ('crowd-cath-stand-b', 'crowd-cath-stand-b2')}   # C03-T04: the n-th stand of a kind takes the n-th crowd (palette shift / mirrored), so no two stands are alike
 
 
 def stand_crowds(P):
@@ -116,10 +116,13 @@ def stand_crowds(P):
     when a kart comes by. The entry sits one amplitude above the tier so the bob never sinks the feet into the steps."""
     out = []
     items = [i for i in P.items if i['asset'].rsplit('/', 1)[-1] in STANDS]
+    seen = {}
     for k, item in enumerate(items):
         p = item['position']
         amplitude = (.06, .085, .07, .10, .065)[k % 5]
-        asset = STANDS[item['asset'].rsplit('/', 1)[-1]]
+        kind = item['asset'].rsplit('/', 1)[-1]
+        asset = STANDS[kind][seen.get(kind, 0) % len(STANDS[kind])]
+        seen[kind] = seen.get(kind, 0) + 1
         out.append(entry(f'stand_crowd_{k}', asset, p['x'], round(p['y'] + amplitude, 3), p['z'], item['yaw'],
                          environment_animation=dict(type='oscillate', axis='y', speed=round(.82 + (k % 4) * .05, 3), bpm_sync=True, amplitude=amplitude, music_gain=1.8,
                                                     phase=round((k * .371) % 1, 3), cheer=CHEER_RADIUS, cheer_gain=CHEER_GAIN)))

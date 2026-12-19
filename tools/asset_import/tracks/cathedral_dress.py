@@ -25,6 +25,7 @@ SIZE = {
     'cath-balcony-a': (18.4, 7.1), 'cath-balcony-b': (18.4, 7.1),
     'cath-organ-shutter-frame': (7.4, 1.1), 'cath-organ-shutter': (5.0, .6),
     'cath-choir-stage': (23.2, 11.9), 'cath-speaker-niche': (3.7, 2.1),
+    'cath-stand-arcade-a': (13.1, 4.1), 'cath-stand-arcade-b': (13.1, 4.1), 'cath-stand-arcade-c': (13.1, 4.1),
     'cath-pit-cart': (1.1, .7), 'cath-pit-tyres': (1.7, 1.0), 'cath-pit-display': (1.6, .5),
 }
 layout_props.SIZE.update(SIZE)
@@ -110,6 +111,7 @@ def dress(P, ctx):
     start.start(P, ctx)
     nave.organ(P, ctx)                                                         # the organ at the last corner, before the filler rules
     nave.nave(P, ctx)
+    nave.arcade_crowd(P, ctx)                                                  # the pilgrim terraces behind the nave arcades (C03-T04)
     apse.apse(P, ctx)
     cloister.cloister(P, ctx)
     ruins.ruins(P, ctx)

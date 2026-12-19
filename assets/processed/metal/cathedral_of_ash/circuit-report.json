@@ -1,11 +1,11 @@
 {
   "c01_nave": {
-    "objects": 320,
-    "triangles": 34046
+    "objects": 326,
+    "triangles": 43286
   },
   "c02_nave": {
-    "objects": 76,
-    "triangles": 21238
+    "objects": 82,
+    "triangles": 30454
   },
   "c03_north_transept": {
     "objects": 296,
