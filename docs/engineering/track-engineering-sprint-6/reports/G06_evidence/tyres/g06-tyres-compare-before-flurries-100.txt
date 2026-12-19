@@ -1,0 +1,6 @@
+FIELD PASS frostfire_run headliner 100 12 racers 216.0 wall seconds
+
+case             scenario        changes peak p peak w peak s     mean     d%  gap12  spread recov walls cont warn err
+state-flurries   forced                0   0.12   0.00   0.20   201.63  +0.00   0.40   12.16     0     1   24    1  44
+
+1 races, 0 failed

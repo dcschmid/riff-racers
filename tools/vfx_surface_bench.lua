@@ -496,7 +496,7 @@ do
     local function quat(x,y) return setmetatable({ay=y or 0,ax=x or 0},{__mul=function(a,b) return setmetatable({ay=a.ay+b.ay,ax=a.ax+b.ax},getmetatable(a)) end}) end
     vmath.quat_rotation_y=function(a) return quat(0,a) end;vmath.quat_rotation_x=function(a) return quat(a,0) end;vmath.quat_rotation_z=function(a) return quat(0,a) end
     vmath.quat=function() return quat(0,0) end;vmath.vector=function(t) return t end
-    msg={url=function(_,id) return id end}
+    msg={url=function(_,id) return id end,post=function() end}
     go={PLAYBACK_ONCE_FORWARD=1,PLAYBACK_LOOP_FORWARD=2,PLAYBACK_LOOP_PINGPONG=3,EASING_LINEAR=1,EASING_INOUTSINE=2,get=function() return 0 end,set=function() end,set_position=function() end,set_rotation=function() end,
         set_scale=function() end,set_parent=function() end,animate=function() end,cancel_animations=function() end}
     factory={create=function(url,pos) return {url=url} end}

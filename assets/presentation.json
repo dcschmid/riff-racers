@@ -1062,6 +1062,18 @@
     "model": "assets/processed/metal/crowd-block-b.glb",
     "factory": "env_crowd_block_b"
   },
+  "crowd-iron-group": {
+    "category": "environment",
+    "model": "assets/processed/metal/crowd-iron-group.glb",
+    "factory": "env_crowd_iron_group",
+    "track": "iron_chorus"
+  },
+  "crowd-iron-group-b": {
+    "category": "environment",
+    "model": "assets/processed/metal/crowd-iron-group-b.glb",
+    "factory": "env_crowd_iron_group_b",
+    "track": "iron_chorus"
+  },
   "ferris-wheel": {
     "category": "environment",
     "model": "assets/processed/metal/ferris-wheel.glb",
@@ -1099,6 +1111,48 @@
     "category": "environment",
     "model": "assets/processed/metal/razor-press-head.glb",
     "factory": "env_razor_press_head",
+    "track": "razorline_riot"
+  },
+  "razor-shutter": {
+    "category": "environment",
+    "model": "assets/processed/metal/razor-shutter.glb",
+    "factory": "env_razor_shutter",
+    "track": "razorline_riot"
+  },
+  "razor-gravel-patch": {
+    "category": "environment",
+    "model": "assets/processed/metal/razor-gravel-patch.glb",
+    "factory": "env_razor_gravel_patch",
+    "track": "razorline_riot"
+  },
+  "razor-gravel-warn": {
+    "category": "environment",
+    "model": "assets/processed/metal/razor-gravel-warn.glb",
+    "factory": "env_razor_gravel_warn",
+    "track": "razorline_riot"
+  },
+  "razor-slider-track": {
+    "category": "environment",
+    "model": "assets/processed/metal/razor-slider-track.glb",
+    "factory": "env_razor_slider_track",
+    "track": "razorline_riot"
+  },
+  "razor-cargo-slider": {
+    "category": "environment",
+    "model": "assets/processed/metal/razor-cargo-slider.glb",
+    "factory": "env_razor_cargo_slider",
+    "track": "razorline_riot"
+  },
+  "razor-deck-rivets": {
+    "category": "environment",
+    "model": "assets/processed/metal/razor-deck-rivets.glb",
+    "factory": "env_razor_deck_rivets",
+    "track": "razorline_riot"
+  },
+  "razor-deck-rivets-warn": {
+    "category": "environment",
+    "model": "assets/processed/metal/razor-deck-rivets-warn.glb",
+    "factory": "env_razor_deck_rivets_warn",
     "track": "razorline_riot"
   },
   "razor-beacon": {
@@ -1203,6 +1257,24 @@
     "category": "environment",
     "model": "assets/processed/metal/crowd-cath-stand-b.glb",
     "factory": "env_crowd_cath_stand_b",
+    "track": "cathedral_of_ash"
+  },
+  "crowd-cath-stand-a2": {
+    "category": "environment",
+    "model": "assets/processed/metal/crowd-cath-stand-a2.glb",
+    "factory": "env_crowd_cath_stand_a2",
+    "track": "cathedral_of_ash"
+  },
+  "crowd-cath-stand-b2": {
+    "category": "environment",
+    "model": "assets/processed/metal/crowd-cath-stand-b2.glb",
+    "factory": "env_crowd_cath_stand_b2",
+    "track": "cathedral_of_ash"
+  },
+  "crowd-cath-stand-a3": {
+    "category": "environment",
+    "model": "assets/processed/metal/crowd-cath-stand-a3.glb",
+    "factory": "env_crowd_cath_stand_a3",
     "track": "cathedral_of_ash"
   },
   "crowd-tf-a": {
@@ -1403,10 +1475,52 @@
     "factory": "env_iron_lift_barrier",
     "track": "iron_chorus"
   },
+  "iron-resonance-hammer": {
+    "category": "environment",
+    "model": "assets/processed/metal/iron-resonance-hammer.glb",
+    "factory": "env_iron_resonance_hammer",
+    "track": "iron_chorus"
+  },
   "iron-beacon": {
     "category": "environment",
     "model": "assets/processed/metal/tf-beacon.glb",
     "factory": "env_iron_beacon",
+    "track": "iron_chorus"
+  },
+  "iron-hot-grate": {
+    "category": "environment",
+    "model": "assets/processed/metal/iron-hot-grate.glb",
+    "factory": "env_iron_hot_grate",
+    "track": "iron_chorus"
+  },
+  "iron-hot-grate-glow": {
+    "category": "environment",
+    "model": "assets/processed/metal/iron-hot-grate-glow.glb",
+    "factory": "env_iron_hot_grate_glow",
+    "track": "iron_chorus"
+  },
+  "iron-forge-grate": {
+    "category": "environment",
+    "model": "assets/processed/metal/iron-forge-grate.glb",
+    "factory": "env_iron_forge_grate",
+    "track": "iron_chorus"
+  },
+  "iron-forge-grate-warn": {
+    "category": "environment",
+    "model": "assets/processed/metal/iron-forge-grate-warn.glb",
+    "factory": "env_iron_forge_grate_warn",
+    "track": "iron_chorus"
+  },
+  "iron-scaffold-sweeper": {
+    "category": "environment",
+    "model": "assets/processed/metal/iron-scaffold-sweeper.glb",
+    "factory": "env_iron_scaffold_sweeper",
+    "track": "iron_chorus"
+  },
+  "iron-sweeper-warn": {
+    "category": "environment",
+    "model": "assets/processed/metal/iron-sweeper-warn.glb",
+    "factory": "env_iron_sweeper_warn",
     "track": "iron_chorus"
   },
   "forge-crane": {
@@ -1450,6 +1564,12 @@
     "model": "assets/processed/metal/ff-ice-shadow.glb",
     "factory": "env_ff_ice_shadow",
     "track": "frostfire_run"
+  },
+  "cath-beacon-lamp": {
+    "category": "environment",
+    "model": "assets/processed/metal/tf-beacon.glb",
+    "factory": "env_cath_beacon_lamp",
+    "track": "cathedral_of_ash"
   },
   "ff-beacon-lamp": {
     "category": "environment",

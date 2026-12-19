@@ -39,7 +39,8 @@ local HAZARD_RANGE=120
 -- names carried the prefix, which only the metal_world_1 bank has: the presses and jets of Iron Chorus were requested from a bank that is not attached there and stayed silent, about 150 refused
 -- requests a race.)
 local CUES={press={telegraph={"structure_creak",.9},extended={"press_thud",1.2}},piston={strike={"steam_vent",1.1}},
-    steam={telegraph={"steam_vent",.45},strike={"steam_vent",1.2}},flame={telegraph={"spark_zap",.4},strike={"steam_vent",1.05}},arc={telegraph={"spark_zap",.5},strike={"spark_zap",1.3}}}      -- a burst hazard: a short hiss (a crackle of sparks for the arc and the flame's warning)
+    steam={telegraph={"steam_vent",.45},strike={"steam_vent",1.2}},flame={telegraph={"spark_zap",.4},strike={"steam_vent",1.05}},arc={telegraph={"spark_zap",.5},strike={"spark_zap",1.3}},
+    grate={telegraph={"grate_warm",.8},strike={"grate_hiss",1.1}}}      -- a burst hazard: a short hiss (a crackle of sparks for the arc and the flame's warning)
 -- The registered id of a cue name for a bank, or nil when the bank has none (such a cue is then skipped without a request).
 function M.cue_sound(bank,name)
     for _,id in ipairs({name,"mw_"..name}) do
@@ -47,10 +48,13 @@ function M.cue_sound(bank,name)
         if def and def.bank==bank then return id end
     end
 end
--- The name of the cue set of a hazard (CUES key): a burst hazard names it itself (`cue`), a press is a press, everything else that is not a swing is a piston.
+-- The name of the cue set of a hazard (CUES key): a burst hazard names it itself (`cue`), a press is a press, a held hammer (a swing with a telegraph, I01-T09) creaks while it winds up and
+-- thuds as it passes the low point like a press, a hot grate (I01-T10) has its own sizzle (a crackle while it warms up, a hiss as it goes live; not the steam vent, which Iron Chorus'
+-- stage jets play cue-free on a 10-beat cycle: rule R11), a scaffold sweep (I01-T11) is a press, everything else that is not a swing is a piston.
 local function set_name(h)
+    if h.kind=="grate" then return (h.cue=="forge" or h.cue=="gravel" or h.cue=="rivets") and "press" or "grate" end          -- a Forge Grate (I01-T12) creaks while it starts to tremble and thuds as it shakes, like a press; a Gravel field (R02-T10) creaks while it warns and thuds as the load lands, the same set
     if h.kind=="burst" then return h.cue or "steam" end
-    return h.kind=="press" and "press" or "piston"
+    return (h.kind=="press" or h.kind=="swing" or h.kind=="sweep") and "press" or "piston"          -- a scaffold sweep (I01-T11) creaks while it warns and clanks as it stands out, like a press
 end
 local function cue_set(h) return CUES[set_name(h)] end
 local function hazard_cues(state,session)
@@ -68,7 +72,7 @@ local function hazard_cues(state,session)
         local node=track.points[h.node]
         local memory=state.hazards[h.id] or {};state.hazards[h.id]=memory
         local gain,pan=M.spatial(p,node,HAZARD_RANGE)
-        if h.kind=="swing" then
+        if h.kind=="swing" and not h.telegraph then
             local angle=gimmicks.swing_angle(h,t)
             local over=overrides and overrides.swing and overrides.swing.swing          -- the profile's own sound and level for the toll (S4-24: the Cathedral's bell rings 4.6 s on a period of 3.2 s and rose the engine's bands by 3.6 dB)
             local bell=M.cue_sound(state.bank,over and over[1] or "bell_toll") or M.cue_sound(state.bank,"bell_toll")

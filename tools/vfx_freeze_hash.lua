@@ -72,7 +72,7 @@ if VFX then
     local function quat(x,y) return setmetatable({ay=y or 0,ax=x or 0},{__mul=function(a,b) return setmetatable({ay=a.ay+b.ay,ax=a.ax+b.ax},getmetatable(a)) end}) end
     vmath={vector3=function(x,y,z) return vec(x,y,z) end,vector4=function(x,y,z,w) return vec(x,y,z,w) end,quat_rotation_y=function(a) return quat(0,a) end,quat_rotation_x=function(a) return quat(a,0) end,
         quat_rotation_z=function(a) return quat(0,a) end,quat=function() return quat(0,0) end}
-    msg={url=function(_,id) return id end}
+    msg={url=function(_,id) return id end,post=function() end}
     sys={get_config_string=function(_,default) return default end,get_engine_info=function() return {is_debug=true} end}
     local values={}
     go={get=function(target,p) return values[tostring(target)..p] or 0 end,set=function(target,p,v) values[tostring(target)..p]=v end,

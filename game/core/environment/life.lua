@@ -34,7 +34,7 @@ end
 -- thinned, hidden or put to a quality share, only their native sweep is told how wide to go.
 -- The reach of the classed props (fire, deco, storm, crowd) is 280 m times the tier's `prop_distance`. Sprint 3 AP-19: a prop does not pop out at that distance any more: its size runs from 1 to 0 over the last
 -- LOD_BAND metres (smoothstep), and the size it shows moves toward that target by at most LOD_RATE per second (a quality tier or an AUTO pressure step changes the reach of a whole ring of props at once:
--- they shrink away in a quarter of a second instead of vanishing in one frame). A prop below LOD_OFF is hidden as before (scale .001). The distance is the one to the NEAREST human kart (viewers.lua).
+-- they shrink away in a quarter of a second instead of vanishing in one frame). A prop below LOD_OFF is hidden (scale .001) and its model disabled (G09: a tiny model is still drawn, with every vertex). The distance is the one to the NEAREST human kart (viewers.lua).
 local LOD_BAND,LOD_RATE,LOD_OFF=30,4,.02
 function M.banner(asset) return asset~=nil and asset:find("%-flag%-")~=nil end
 -- A banner's flutter (cheer.lua `flutter`): a second, quicker sway ON TOP of its own native sweep, turned on the banner's stationary pivot. The sweep's animation is never restarted or touched (a first version that
@@ -62,6 +62,8 @@ function M.new(config,fog,weather,extras)
     for _,entry in ipairs(config or {}) do
         local p=entry.position
         local base=vmath.quat_rotation_y(entry.yaw or 0)
+        if entry.pitch then base=base*vmath.quat_rotation_x(entry.pitch) end           -- a plate that lies on a grade (Iron Chorus Hot Grates): + tips the model's +z end down
+        if entry.roll then base=base*vmath.quat_rotation_z(entry.roll) end             -- a part that lies on a grade across its own x (Iron Chorus Scaffold Sweeps, I01-T11): + lifts the model's +x end
         local id=factory.create(entry.factory,vmath.vector3(p[1],p[2],p[3]),base)
         if entry.scale then go.set_scale(entry.scale,id) end             -- native animations (sweeps, rotations) never set it: a big crane keeps its size
         local model=msg.url(nil,id,"model")
@@ -161,10 +163,11 @@ function M.step(state,session,dt)
             if current<=LOD_OFF then
                 skip=true
                 lod=0
-                if not item.hidden then item.hidden=true;go.set_scale(.001,item.id) end
+                if not item.hidden then item.hidden=true;go.set_scale(.001,item.id);msg.post(item.model,"disable") end
             else
                 -- (native animations never set the scale: a prop that is in the band, or has just left it or come back, gets its size here; the others multiply their own size by `lod` below)
                 if item.hidden or current<1 or item.banded then go.set_scale((entry.scale or 1)*current,item.id) end
+                if item.hidden then msg.post(item.model,"enable") end
                 item.banded=current<1
                 item.hidden=false
                 skip=item.class=="crowd" and not crowd_due
@@ -196,13 +199,26 @@ function M.step(state,session,dt)
                         -- `shadow` is the warning patch under it: it grows during the telegraph and vanishes with the block. `grow` stretches a visual along its facing with the extension (flame jets);
                         -- with `up` it stretches upward instead (steam columns, arcs of a `burst` hazard).
                         if c.swing then
-                            go.set_rotation(item.base*rotation(c.axis or "x",gimmicks.swing_angle(h,t)*(c.sign or 1)),item.id)
+                            -- a sweep (I01-T11) turns its truss about y by the sweep angle; `sign` = the hazard's side, so the truss swings toward the middle of the road
+                            local angle=h.kind=="sweep" and gimmicks.sweep_angle(h,t) or gimmicks.swing_angle(h,t)
+                            go.set_rotation(item.base*rotation(c.axis or "x",angle*(c.sign or 1)),item.id)
                         else
                             local phase,lit=gimmicks.piston(h,t)
                             if c.lamp then
                                 if entry.scale and not item.scaled then item.scaled=true;go.set_scale(entry.scale,item.id) end
                                 local level=(lit or phase>.02) and 1 or .12
-                                go.set(item.model,"tint",vmath.vector4(level,level,level,1))
+                                local warm=1          -- green and blue of the tint relative to red: 1 keeps the model's own colour
+                                -- `glow` (a hot grate's ember bed, Sprint 6 I01-T10): cold through the cooldown, a dull RED pulse that grows through the warning (the green and blue of the
+                                -- tint held at .25, so it reads as a different colour from the live heat, not only darker: the orange glow saturates at half level), full orange heat while
+                                -- live, then it cools
+                                if c.glow then
+                                    local stage,u=gimmicks.stage(h,t)
+                                    if stage=="idle" then level=.05
+                                    elseif stage=="telegraph" then level=.30+.40*u+.18*math.sin(u*h.telegraph*math.pi*2*3);warm=.25
+                                    elseif stage=="retract" then level=1-.95*u
+                                    else level=1 end
+                                end
+                                go.set(item.model,"tint",vmath.vector4(level,level*warm,level*warm,1))
                                 go.set(item.model,"concert",vmath.vector4(energy,pulse,1,solo))
                             end
                             if c.fall then
@@ -248,6 +264,12 @@ function M.step(state,session,dt)
                                 -- `up`: the visual is a column (a steam jet, an arc) that rises from the floor instead of running along its facing
                                 if c.up then go.set_scale(vmath.vector3(width*s,length*s,width*s),item.id)
                                 else go.set_scale(vmath.vector3(width*s,width*s,length*s),item.id) end
+                            elseif c.judder then
+                                -- `judder` (a Forge Grate's plate, Sprint 6 I01-T12): still through the cooldown, a tremble that grows to 2 cm while the grate warns, a 5 cm shake while it is live,
+                                -- settling on the retract. Only the position moves and only upward (the plate never sinks into the road); the rotation is the entry's own.
+                                local stage,u=gimmicks.stage(h,t)
+                                local a=stage=="telegraph" and .02*u or (stage=="strike" or stage=="extended") and .05 or stage=="retract" and .05*(1-u) or 0
+                                go.set_position(vmath.vector3(p[1]+math.sin(t*53)*a*.4,p[2]+a*(.5+.5*math.sin(t*71)),p[3]+math.cos(t*61)*a*.4),item.id)
                             elseif not c.fixed then
                                 local extension=phase*(c.travel or h.reach)*(c.sign or 1)
                                 local yaw=entry.yaw or 0

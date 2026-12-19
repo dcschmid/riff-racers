@@ -1934,8 +1934,8 @@
   "asset": "vent-rotor",
   "position": [
    -57.3,
-   7.1,
-   -41.001
+   7.45,
+   -43.501
   ],
   "yaw": 0.0,
   "environment_animation": {
@@ -1952,8 +1952,8 @@
   "asset": "vent-rotor",
   "position": [
    -57.3,
-   7.1,
-   -11.001
+   7.45,
+   -13.501
   ],
   "yaw": 0.0,
   "environment_animation": {
@@ -1970,8 +1970,8 @@
   "asset": "vent-rotor",
   "position": [
    -57.3,
-   7.1,
-   18.999
+   7.45,
+   16.499
   ],
   "yaw": 0.0,
   "environment_animation": {
@@ -1988,8 +1988,8 @@
   "asset": "vent-rotor",
   "position": [
    -57.3,
-   7.1,
-   48.999
+   7.45,
+   46.499
   ],
   "yaw": 0.0,
   "environment_animation": {

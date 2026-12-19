@@ -13,12 +13,13 @@ local query = require "game.core.track.query"
 local count = 0
 local function check(ok, message) count = count + 1; assert(ok, message) end
 
--- the register as it is in the repository (11 shortcuts, 16 ramps). `missing` names what the plan of two shortcuts and two jumps per track does not find.
+-- the register as it is in the repository (13 shortcuts, 17 ramps). `missing` names what the plan of two shortcuts and two jumps per track does not find.
+-- Sprint 6 I01-T08: Iron Chorus jump B is the BACKSTAGE STEP, a bridge route with its own kicker (step_kicker) beside the forge twist of the Steelworks.
 local REGISTER = {
-    iron_chorus      = {shortcuts = {"amp_cut", "backstage_cut"}, ramps = {"speaker_normal", "speaker_risk"}, route_kickers = {}, jump_sites = 1,
-                        missing = "Jump B (a second jump site)"},
-    razorline_riot   = {shortcuts = {"catwalk_cut"}, ramps = {"kicker_normal", "kicker_risk", "cut_kicker"}, route_kickers = {"cut_kicker"}, jump_sites = 1,
-                        missing = "Shortcut B (a second route)"},
+    iron_chorus      = {shortcuts = {"amp_cut", "backstage_cut", "backstage_step"}, ramps = {"speaker_normal", "speaker_risk", "step_kicker"}, route_kickers = {"step_kicker"}, jump_sites = 1,
+                        missing = nil},
+    razorline_riot   = {shortcuts = {"catwalk_cut", "cutline_alley"}, ramps = {"kicker_normal", "kicker_risk", "cut_kicker"}, route_kickers = {"cut_kicker"}, jump_sites = 1,
+                        missing = nil},      -- Sprint 6 R02-T05: CUTLINE ALLEY is the second route (a container corridor), the Catwalk Cut the first
     cathedral_of_ash = {shortcuts = {"cloister_cut", "broken_gallery"}, ramps = {"gap_normal", "gap_risk", "bell_normal", "bell_risk", "gallery_kicker"}, route_kickers = {"gallery_kicker"}, jump_sites = 2,
                         missing = nil},
     machine_reign    = {shortcuts = {"broken_bridge", "furnace_cut", "maintenance_cut"}, ramps = {"hammer_normal", "hammer_risk", "bridge_kicker"}, route_kickers = {"bridge_kicker"}, jump_sites = 1,
@@ -59,6 +60,12 @@ for id, want in pairs(REGISTER) do
     table.sort(expect_ramps)
     check(table.concat(ramps, ",") == table.concat(expect_ramps, ","), id .. ": the ramps are " .. table.concat(expect_ramps, ",") .. " (found " .. table.concat(ramps, ",") .. ")")
     total_routes, total_ramps = total_routes + #have, total_ramps + #ramps
+    -- 1b. every route pays the Groove its overlay names: the reward key (the route id when there is none) must be a key of `groove.routes`, else the route silently pays the world default
+    -- (R02-T06: Razorline's Catwalk Cut was keyed `catwalk_cut` while its reward is `catwalk`, so it paid the default 22 instead of the documented 18).
+    local groove = overlay.apply(catalog.world(entry.world_id).config, entry.overlay).groove
+    for _, r in ipairs(t.shortcuts or {}) do
+        check(groove.routes and groove.routes[r.reward or r.id], id .. ": route " .. r.id .. " has a Groove reward under its key '" .. tostring(r.reward or r.id) .. "'")
+    end
     -- 2. a jump site is a normal/risk pair on one node; a route kicker belongs to a route; nothing else
     local sites, kickers = {}, {}
     for _, r in ipairs(t.ramps) do
@@ -74,12 +81,16 @@ for id, want in pairs(REGISTER) do
         check(pair.normal and pair.risk, id .. " node " .. node .. ": a jump site is a safe ramp and a risk ramp")
         check(pair.normal.offset * pair.risk.offset < 0, id .. " node " .. node .. ": the two ramps stand on opposite sides of the road")
         check(pair.normal.width > pair.risk.width and pair.normal.impulse < pair.risk.impulse, id .. " node " .. node .. ": the risk ramp is narrower and stronger")
-        -- Iron Chorus Speaker Jump (S5-21, engine-measured): the free lane between the two ramps is 4.25 m wide, so a kart on the road centre touches the flank of the
-        -- normal ramp (edge at -0.25 m) and the lane at +2 m is free; the risk ramp is 5 m wide. A change of offset or width moves these results.
+        -- Iron Chorus Speaker Jump / IRON LEAP (Sprint 6 I01-T07, engine-measured): the free lane between the two ramps runs from -1.5 to +4.0 m, so the road centre
+        -- keeps 1.5 m to the flank of the normal ramp (before: 0.25 m, the S5-21 / G01 finding), and continues as the safe bridge beside the pit; the risk ramp fills
+        -- the lane from +4.0 m to the road edge and launches over the pit (deck_gaps). A change of offset or width moves these results.
         if id == "iron_chorus" then
             local gap_from, gap_to = pair.normal.offset + pair.normal.width / 2, pair.risk.offset - pair.risk.width / 2
-            check(math.abs(gap_from - -0.25) < 1e-6 and math.abs(gap_to - 4.0) < 1e-6, id .. ": the free lane between the ramps runs from -0.25 to +4.0 m (found " .. gap_from .. " to " .. gap_to .. ")")
-            check(pair.risk.width == 5.0 and pair.normal.width == 9.5, id .. ": the ramps are 9.5 m (normal) and 5.0 m (risk) wide")
+            check(math.abs(gap_from - -1.5) < 1e-6 and math.abs(gap_to - 4.0) < 1e-6, id .. ": the free lane between the ramps runs from -1.5 to +4.0 m (found " .. gap_from .. " to " .. gap_to .. ")")
+            check(pair.risk.width == 6.0 and pair.normal.width == 8.5, id .. ": the ramps are 8.5 m (normal) and 6.0 m (risk) wide")
+            local pit = t.deck_gaps and t.deck_gaps[1]
+            check(pit and pit.ramp == pair.risk.id and math.abs(pit.inner - gap_to) < 1e-6 and pit.from_node == node + 1, id .. ": the Iron Leap pit begins at the lip of the risk ramp and at the edge of the free lane")
+            check(pair.risk.ai_hint and pair.risk.ai_hint.min_speed and pair.risk.ai_hint.min_speed >= 15, id .. ": the AI takes the risk ramp only above the speed that clears the pit")
         end
         -- Razorline Kicker (S5-22, engine-measured): ramps 6.2 m (normal, edge at -1.9 m) and 4.4 m (risk, edge at +2.7 m); the free lane (-1.9 to +2.7 m, centre +0.4) is the road reference.
         if id == "razorline_riot" then
@@ -161,7 +172,8 @@ for id, want in pairs(REGISTER) do
         local air = 0
         for _, p in ipairs(r.points) do if p.air then air = air + 1 end end
         check((air > 0) == (info.jump_speed > 0), id .. "/" .. r.id .. ": exactly the routes with an airborne stretch ask for a jump speed")
-        check((r.kind == "bridge") == (air > 0 or r.id == "high_road"), id .. "/" .. r.id .. ": the bridge routes are the jump routes (and the High Road deck)")
+        -- raised decks without a jump: Frostfire's High Road and the Backstage Bridge (Sprint 6 I01-T06: an open deck over a closed pit, `deck_pit`)
+        check((r.kind == "bridge") == (air > 0 or r.id == "high_road" or r.deck_pit ~= nil), id .. "/" .. r.id .. ": the bridge routes are the jump routes (and the High Road and Backstage Bridge decks)")
         -- the mouth and the gates: the AI waits for `next_gate == entry_gate` inside route_plan_distance; a gate AT the mouth makes that impossible
         local at_mouth
         for g, c in ipairs(t.checkpoints) do if math.abs((c.node or -99) - r.node) <= 1 then at_mouth = g end end
@@ -185,7 +197,7 @@ for id, want in pairs(REGISTER) do
         check(recoveries >= 1, id .. "/" .. r.id .. ": a recovery point lies on the stretch (" .. recoveries .. ")")
     end
 end
-check(total_routes == 11 and total_ramps == 16, "the register holds 11 shortcuts and 16 ramps (found " .. total_routes .. " and " .. total_ramps .. ")")
-check(REGISTER.iron_chorus.missing and REGISTER.razorline_riot.missing and not REGISTER.cathedral_of_ash.missing, "the missing slots of the register are named")
+check(total_routes == 13 and total_ramps == 17, "the register holds 13 shortcuts and 17 ramps (found " .. total_routes .. " and " .. total_ramps .. ")")
+check(not REGISTER.iron_chorus.missing and not REGISTER.razorline_riot.missing and not REGISTER.cathedral_of_ash.missing, "no slot of the register is missing: every plan track has its two shortcuts")
 
 print(string.format("TRACK ELEMENTS PASS: %d assertions (%d shortcuts, %d ramps on 5 tracks)", count, total_routes, total_ramps))

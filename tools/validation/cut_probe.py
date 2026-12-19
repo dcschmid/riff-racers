@@ -27,8 +27,8 @@ SCENARIOS = {
     'boosted':       ('speed=25,boost=1',               ('complete',)),
     'bad_angle_l':   ('speed=22,yaw=-0.12,blind=0',     ('failed:deck', 'failed:recovery', 'recovery')),
     'bad_angle_r':   ('speed=22,yaw=0.12,blind=0',      ('failed:deck', 'failed:recovery', 'recovery')),
-    'small_angle_l': ('speed=22,yaw=-0.04,blind=0',     ('complete',)),
-    'small_angle_r': ('speed=22,yaw=0.04,blind=0',      ('complete',)),
+    'small_angle_l': ('speed=22,yaw=-0.04,blind=0,sighted=100', ('complete',)),
+    'small_angle_r': ('speed=22,yaw=0.04,blind=0,sighted=100', ('complete',)),
     'offset_l':      ('speed=22,lateral=-2.5,blind=0',  ('complete', 'failed:deck', 'failed:recovery', 'recovery')),
     'offset_r':      ('speed=22,lateral=2.5,blind=0',   ('complete', 'failed:deck', 'failed:recovery', 'recovery')),
     'late_steer':    ('speed=22,yaw=0.05,blind=44',     ('complete', 'failed:deck', 'failed:recovery', 'recovery')),
@@ -40,6 +40,14 @@ SCENARIOS = {
     'timed_fall_14': ('speed=14,after=1',               ('failed:recovery', 'recovery')),
 }
 TIMED = ('safe_loop', 'timed_jump', 'timed_fall_10', 'timed_fall_14')
+# The Riot Gap (R02-T07): short jumps at the speeds that used to clear the 1.8 m pit wall and carry on UNDER the landing platform, and a slow clean one. A `short_*` run must be stopped: the kart
+# is at most STOPPED m/s fast where it touches down (the abutment under the platform; without it the kart drove on at 15 m/s). A `clear_*` run must not clip anything: no speed lost in flight.
+TRACK_SCENARIOS = {'razorline_riot': {
+    'short_16':   ('speed=16',   ('failed:deck', 'failed:recovery', 'recovery')),
+    'short_16_6': ('speed=16.6', ('failed:deck', 'failed:recovery', 'recovery')),
+    'clear_17_5': ('speed=17.5', ('complete',)),
+}}
+STOPPED, FLIGHT_LOSS = 3.0, 0.6
 # Per-track speed bands: the Hellfire Leap is the longest jump of the game (a 32 m gap over lava), it needs about 21.5 m/s at the lip, so its minimum is 22.5 m/s and 18 m/s already falls;
 # the `timed_fall_14` scenario runs at 16 m/s there (14 m/s falls early in the gap, 16 m/s late in it: the late fall is the case a respawn in the middle of the bulge used to make free).
 OVERRIDE = {('frostfire_run', 'too_slow'): ('speed=18', ('failed:deck', 'failed:recovery', 'recovery')),
@@ -110,10 +118,11 @@ def main():
     engine = args.pop(0)
     timeout = int(args.pop(args.index('--timeout') + 1)) if '--timeout' in args else 240
     if '--timeout' in args: args.remove('--timeout')
-    names = args or list(SCENARIOS)
+    scenarios = {**SCENARIOS, **TRACK_SCENARIOS.get(engine_args.track_id(), {})}
+    names = args or list(scenarios)
     results, failures = {}, []
     for n, name in enumerate(names):
-        spec, expected = OVERRIDE.get((engine_args.track_id(), name), SCENARIOS[name])
+        spec, expected = OVERRIDE.get((engine_args.track_id(), name), scenarios[name])
         expected = tuple(expected) + EXTRA.get((engine_args.track_id(), name), ())
         r = run(engine, name, spec, timeout, 8150 + n)
         ok = any(r['outcome'] == e or r['outcome'].startswith(e + ':') for e in expected)
@@ -121,6 +130,10 @@ def main():
             ok = False; r['note'] = 'wall contact on a completed route'
         if r['outcome'] == 'complete' and int(r.get('deck_offroad', 0)) > 0:  # the deck, ramp and platform are road: never 'off track' while on the route
             ok = False; r['note'] = 'off-road ticks on the route deck: ' + r['deck_offroad']
+        if name.startswith('short_') and float(r['landing_v']) > STOPPED:
+            ok = False; r['note'] = 'the short jump drove on under the platform'
+        if name.startswith('clear_') and float(r['takeoff_v']) - float(r['landing_v']) > FLIGHT_LOSS:
+            ok = False; r['note'] = 'the jump lost speed in flight (clipped the abutment)'
         r['expected'] = '|'.join(expected); r['pass'] = ok
         results[name] = r
         print(f"CUT {'PASS' if ok else 'FAIL'} {name:14s} {r['outcome']:16s} takeoff s={r['takeoff_s']} v={r['takeoff_v']} landing s={r['landing_s']} v={r['landing_v']} "

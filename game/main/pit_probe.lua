@@ -194,6 +194,13 @@ function M.controls(p,session,dt)
         remaining=remaining-len*(1-u); i=i+1; u=0
     end
     target=p.mode=="late" and p.speed or math.min(p.speed,target*p.pace)
+    -- Sprint 6 P03: a driver docking in its bay steers at the bay's own axis and takes the lane's hand-off pace, like the AI does (the stop needs the kart parallel to the lane)
+    local pt=k.pit
+    if session.track and pt and pt.state=="PIT_APPROACH" and pt.bay>0 and pt.stop-pt.s<7 then
+        local bay=pit_manager.anchors(session.track).bays[pt.bay]
+        tx,tz=bay_path.dock_aim(bay,k,session.track.pitlane)
+        target=math.min(target,pit_manager.dock_pace(99,math.sqrt((k.x-bay.x)^2+(k.z-bay.z)^2)))
+    end
     local steer=util.clamp(util.angle(util.atan2(tx-k.x,tz-k.z)-k.yaw)*2,-1,1)
     -- A human with an analog stick is never exact: a slow weave and a late reaction, deterministic (noise=amplitude of the weave).
     if p.o.noise then steer=util.clamp(steer*.7+p.o.noise*math.sin(p.time*2*math.pi/1.7),-1,1) end

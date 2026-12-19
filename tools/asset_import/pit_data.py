@@ -106,15 +106,19 @@ def wall_runs(ctx, pts, h, PIT):
     """Pit wall polylines: the road-side wall (+1) and the outer wall (-1, the garage back wall in the bay zone). Vertices on the racing
     road belong to the main barrier and are skipped; a run that begins or ends beside the main barrier is joined to it with a short nose piece."""
     half = PIT['wall'] / 2
+    # Opt-in (Sprint 6 I01-T16, `PIT['taper_walls']`): the apron opens and closes in a sampled funnel. The outer wall then runs through the narrower extent of each
+    # node and its neighbour before it, with no step vertex: the lane slab of a segment has the extent of its first node, so the wall covers the slab's edge in a
+    # widening funnel too (the difference per sample stays below the wall's thickness). Without the key the walls are unchanged.
+    taper = PIT.get('taper_walls')
     runs = []
     for side in (1, -1):
         run, flush = [], []
         for i in range(len(pts)):
-            lateral = (pts[i]['right'] if side > 0 else -pts[i]['left'])
-            lateral += half * side
             prev = pts[i - 1] if i else pts[i]
+            lateral = (pts[i]['right'] if side > 0 else -(min(prev['left'], pts[i]['left']) if taper else pts[i]['left']))
+            lateral += half * side
             want = [lateral]
-            if side < 0 and abs(prev['left'] - pts[i]['left']) > 1e-6:          # the apron steps: the end wall of the bay row
+            if side < 0 and not taper and abs(prev['left'] - pts[i]['left']) > 1e-6:          # the apron steps: the end wall of the bay row
                 want = [-(prev['left'] + half), lateral]
             for lat in want:
                 v = offset(pts, h, i, lat)

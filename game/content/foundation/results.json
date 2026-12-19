@@ -56,24 +56,38 @@
     },
     {
       "id": "backstage_cut_completion",
-      "name": "Backstage Cut",
+      "name": "Backstage Bridge",
       "points": 200,
       "condition": "route",
       "target": "backstage_cut"
     },
     {
       "id": "amp_cut_completion",
-      "name": "Amp Cut",
+      "name": "Foundry Lane",
       "points": 150,
       "condition": "route",
       "target": "amp_cut"
     },
     {
+      "id": "backstage_step_completion",
+      "name": "Backstage Step",
+      "points": 200,
+      "condition": "route",
+      "target": "backstage_step"
+    },
+    {
       "id": "catwalk_cut_completion",
-      "name": "Catwalk Cut",
+      "name": "Overdrive Deck",
       "points": 200,
       "condition": "route",
       "target": "catwalk_cut"
+    },
+    {
+      "id": "cutline_alley_completion",
+      "name": "Cutline Alley",
+      "points": 150,
+      "condition": "route",
+      "target": "cutline_alley"
     },
     {
       "id": "broken_bridge_completion",

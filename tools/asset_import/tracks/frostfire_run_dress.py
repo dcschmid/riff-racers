@@ -25,8 +25,7 @@ SIZE = {
     'ff-iceglow-wall-b': (33.7, 11.7), 'ff-landing-light': (1.3, 1.3), 'ff-lava-pool-a': (53.5, 41.6), 'ff-lava-pool-b': (39.4, 51.7), 'ff-lava-pool-c':
     (34.4, 34.9), 'ff-lavafall-a': (16.6, 12.9), 'ff-lavafall-b': (13.4, 12.9), 'ff-leap-gate': (21.8, 3.8), 'ff-leap-torch': (2.4, 2.4), 'ff-longship':
     (8.4, 26.0), 'ff-mesa-a': (162.3, 86.7), 'ff-mesa-b': (96.9, 62.6), 'ff-peak-a': (132.6, 109.6), 'ff-peak-b': (162.6, 113.6), 'ff-peak-c': (181.1,
-    132.8), 'ff-pennant-line': (40.6, 0.6), 'ff-pine-a': (5.1, 5.1), 'ff-pine-b': (6.0, 6.0), 'ff-pit-bay-a': (11.2, 9.1), 'ff-pit-bay-b': (10.8, 9.4),
-    'ff-pit-bay-c': (10.8, 9.3), 'ff-pit-bay-end': (1.1, 8.6), 'ff-pit-bay-sign-1': (2.9, 0.4), 'ff-pit-bay-sign-10': (2.9, 0.4), 'ff-pit-bay-sign-11':
+    132.8), 'ff-pennant-line': (40.6, 0.6), 'ff-pine-a': (5.1, 5.1), 'ff-pine-b': (6.0, 6.0),     'ff-pit-bay-end': (1.1, 8.6), 'ff-pit-bay-sign-1': (2.9, 0.4), 'ff-pit-bay-sign-10': (2.9, 0.4), 'ff-pit-bay-sign-11':
     (2.9, 0.4), 'ff-pit-bay-sign-12': (2.9, 0.4), 'ff-pit-bay-sign-2': (2.9, 0.4), 'ff-pit-bay-sign-3': (2.9, 0.4), 'ff-pit-bay-sign-4': (2.9, 0.4),
     'ff-pit-bay-sign-5': (2.9, 0.4), 'ff-pit-bay-sign-6': (2.9, 0.4), 'ff-pit-bay-sign-7': (2.9, 0.4), 'ff-pit-bay-sign-8': (2.9, 0.4),
     'ff-pit-bay-sign-9': (2.9, 0.4), 'ff-pit-crew-a': (1.4, 0.7), 'ff-pit-crew-b': (1.1, 0.5), 'ff-pit-gantry-entry': (13.6, 2.3), 'ff-pit-gantry-exit':
@@ -34,7 +33,7 @@ SIZE = {
     (6.1, 1.2), 'ff-pit-wall-b': (6.2, 1.2), 'ff-pit-wall-c': (6, 1.1), 'ff-pit-wall-nose': (4, 1.2), 'ff-platform-a': (12.2, 6.6), 'ff-platform-b':
     (12.2, 6.6), 'ff-rock-pillar-a': (16.0, 13.1), 'ff-rock-pillar-b': (17.7, 15.4), 'ff-rock-pillar-c': (20.3, 15.9), 'ff-rock-wall-a': (34.7, 12.2),
     'ff-rock-wall-b': (33.8, 12.7), 'ff-rock-wall-c': (34.5, 11.7), 'ff-rune-monolith-a': (4.8, 2.8), 'ff-rune-monolith-b': (4.8, 2.8), 'ff-rune-post-a':
-    (0.9, 0.9), 'ff-rune-post-b': (0.9, 0.9), 'ff-sign-glacier': (8.5, 0.7), 'ff-sign-high': (8.3, 0.7), 'ff-sign-leap': (8.6, 0.7), 'ff-sign-low': (8.3,
+    (0.9, 0.9), 'ff-rune-post-b': (0.9, 0.9), 'ff-sign-glacier': (8.5, 0.7), 'ff-sign-ice': (4.0, 0.5), 'ff-sign-high': (8.3, 0.7), 'ff-sign-leap': (8.6, 0.7), 'ff-sign-low': (8.3,
     0.7), 'ff-snow-bank-a': (13.7, 4.2), 'ff-snow-bank-b': (14.5, 4.8), 'ff-spire-a': (9.5, 8.3), 'ff-spire-b': (10.1, 9.1), 'ff-stand-a': (22, 8.8),
     'ff-stand-b': (22, 8.8), 'ff-start-gate': (65.1, 11.2), 'ff-steam-vent-a': (7.3, 6.5), 'ff-steam-vent-b': (7.3, 6.6), 'ff-torch-post': (0.8, 3.6),
     'ff-totem-a': (2.2, 2.2), 'ff-totem-b': (2.2, 2.2), 'ff-trestle': (11.7, 2), 'ff-valhalla-hall': (114.0, 56.2), 'ff-volcano-a': (208.1, 149.1),
@@ -149,10 +148,11 @@ def dress(P, ctx):
     if gone:                                                     # a mesh that reaches into the kart volume of a deck or a corridor (a peak's flank, an ice slab, a crystal) is not drawn
         P.items = [item for item in P.items if item['id'] not in gone]
         P.skips['route_intruder'] = len(gone)
-    gone = {hit[0] for hit in collision_audit.pit_intruders(dict(P.track, landmarks=P.items), own=('ff-pit-', 'tf-pit-', 'ff-barrier-a'))}
+    gone = {hit[0] for hit in collision_audit.pit_intruders(dict(P.track, landmarks=P.items), own=('ff-pit-', 'tf-pit-', 'ff-garage', 'ff-barrier-a'))}
     if gone:                                                     # a ground plate or a peak whose body reaches over the pit lane (its centre stood 40 m away, which the placer's clearance does not see): the kart drove through a mountain
         P.items = [item for item in P.items if item['id'] not in gone]
         P.skips['pit_intruder'] = len(gone)
+    road.ice_signs(P, ctx)                                       # last: they take a gap between what stands there and move nothing else
     from tracks import frostfire_run_dress_life as background
     background.life_background(P, ctx)                           # the far field moves: the dragon's eyes, avalanches, the plumes of the volcanoes
     return P

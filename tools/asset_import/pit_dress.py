@@ -1,6 +1,7 @@
 """Pit lane dressing helpers shared by every track with a pit lane (`tracks/<id>_dress_pit.py`): the lane centre line as a frame, exact placement, pylon boxes."""
 import math
 from pit_data import at_s, arclength, headings
+from ghost_colliders import vertices
 
 
 def right_xz(yaw):
@@ -41,3 +42,72 @@ def put(P, base, name, x, z, yaw, y=0.0, boxes=None, radius=0.0):
 
 def pylon_boxes(centres, size=(1.1, 8.1, 1.1)):
     return [dict(id=f'pylon_{i}', position=dict(x=cx, y=size[1] / 2, z=0.0), size=list(size)) for i, cx in enumerate(centres)]
+
+
+def stands_clear(P, name, x, z, yaw):
+    """True when nothing already placed has geometry inside the box of the module `name` at this spot (the finish gantry's pylon stands in the pit wall pocket)."""
+    own = vertices(f'assets/processed/metal/{name}.glb')
+    lo, hi = own.min(0) + (.1, .3, .1), own.max(0) - (.1, 0, .1)
+    s, c = math.sin(yaw), math.cos(yaw)
+    for item in P.items:
+        p = item['position']
+        if math.hypot(p['x'] - x, p['z'] - z) > 40.0:
+            continue
+        v = vertices(item['asset'])
+        sc = item.get('scale') or [1, 1, 1]
+        t, u = math.sin(item['yaw']), math.cos(item['yaw'])
+        dx = p['x'] + u * v[:, 0] * sc[0] + t * v[:, 2] * sc[2] - x
+        dz = p['z'] - t * v[:, 0] * sc[0] + u * v[:, 2] * sc[2] - z
+        dy = p['y'] + v[:, 1] * sc[1]
+        lx, lz = c * dx - s * dz, s * dx + c * dz
+        if ((lx > lo[0]) & (lx < hi[0]) & (dy > lo[1]) & (dy < hi[1]) & (lz > lo[2]) & (lz < hi[2])).any():
+            return False
+    return True
+
+
+def team_stands(P, lane, name, pieces, pitch, bays):
+    """Which pieces of a road-side wall run give way to a team stand: the piece nearest to every second bay post (6 stands for 12 bays), or the next free one (up to a bay away) when something
+    already stands in the pocket there. `pieces` = [(x, z, yaw of the stand)]; a run that does not reach a post keeps its wall there."""
+    s0 = lane.pit['bays'][0]['s'] - pitch / 2
+    at = [lane.nearest_s(x, z) for x, z, _ in pieces]
+    out = set()
+    for j in range(bays // 2):
+        target = s0 + pitch * (2 * j + 1)
+        for i in sorted(range(len(at)), key=lambda k: abs(at[k] - target)):
+            if abs(at[i] - target) > pitch * 1.1:
+                break
+            if i not in out and stands_clear(P, name, *pieces[i]):
+                out.add(i)
+                break
+    return out
+
+
+def mouth_sign(P, ctx, lane, asset, reach=14.0):
+    """The pit board on the racing road itself, 20 to 65 m before the lane's mouth, outside the barrier on the side the lane leaves to, facing the oncoming field (Sprint 6 P01).
+    The spot with the most free ground around it wins (landmarks already on the track count with their reserved radius, so a speaker tower never hides the board); `reach` is the
+    clearance in metres from every reserved footprint that ends the search."""
+    from pit_data import barrier_distance
+    node = lane.pit['entry_node']
+    mx, mz, _ = ctx.frame(node)
+    probe = lane.at(min(lane.s[-1], 40.0))
+    best = None
+    for meters in (45.0, 40.0, 35.0, 50.0, 30.0, 55.0, 25.0, 60.0, 20.0, 65.0):
+        back = ctx.node_before(node, meters)
+        x0, z0, yaw = ctx.frame(back)
+        side = 1.0 if (probe[0] - mx) * math.cos(yaw) - (probe[1] - mz) * math.sin(yaw) > 0 else -1.0     # right-positive lateral, like the frame helpers
+        if P.elev and P.node_y(back) > 1.5:               # on a bridge, jump deck or descent the ground beside the road is not at the road's height: the board would hang or sink
+            continue
+        n = ctx.nodes[back - 1]
+        edge = n['width'] / 2 + n.get('shoulder', ctx.meta['shoulder'])
+        for extra in (4.5, 5.5, 6.5, 8.0, 10.0, 12.0):
+            x, z, _ = ctx.frame(back, 0.0, side * (edge + extra))
+            if barrier_distance(ctx, x, z) < extra - 1.0:
+                continue
+            free = min((math.hypot(x - ox, z - oz) - orad for ox, oz, orad in P.occupied), default=math.inf)
+            if best is None or free > best[0]:
+                best = (free, x, z, yaw, P.node_y(back) if P.elev else 0.0)
+            if free >= reach:
+                return put(P, 'pit_sign_approach', asset, x, z, yaw + math.pi, y=P.node_y(back) if P.elev else 0.0, radius=3.0)
+    if best:
+        return put(P, 'pit_sign_approach', asset, best[1], best[2], best[3] + math.pi, y=best[4], radius=3.0)
+    return None

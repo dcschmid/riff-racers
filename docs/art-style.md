@@ -147,6 +147,8 @@ The five tracks retain their individual identities: Iron Chorus festival,
 Razorline Riot rock/road energy, Machine Reign machinery, Cathedral Circuit
 moonlit gothic ruin and Frostfire Run cold/warm contrast. Preserve their
 existing gameplay, routes and collision while art is rebuilt in later tasks.
+Their measured palettes, material codes, facet rule and advisory budgets are in the
+[World 1 art standard](engineering/track-engineering-sprint-6/art-standard.md).
 
 ## Materials, shading and lighting
 

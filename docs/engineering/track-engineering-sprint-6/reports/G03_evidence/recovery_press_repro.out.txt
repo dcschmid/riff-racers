@@ -1,0 +1,5 @@
+catwalk_cut      14 m/s: road 10.83 s | fall 10.83 s | press at 78 m 10.33 s
+broken_gallery   14 m/s: road 11.48 s | fall 13.50 s | press at 72 m 11.23 s
+broken_bridge    22 m/s: road 11.67 s | clean route 8.53 s | press at 72 m 8.23 s
+broken_bridge    14 m/s: road 11.67 s | fall 13.93 s | press at 72 m 11.15 s
+glacier_cut      22 m/s: road 9.65 s | clean route 7.93 s | press at 60 m 7.82 s

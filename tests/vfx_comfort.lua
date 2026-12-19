@@ -11,7 +11,7 @@ local function vec(x,y,z,w) return {x=x,y=y,z=z,w=w} end
 local function quat(x,y) return setmetatable({ay=y or 0,ax=x or 0},{__mul=function(a,b) return setmetatable({ay=a.ay+b.ay,ax=a.ax+b.ax},getmetatable(a)) end}) end
 vmath={vector3=function(x,y,z) return vec(x,y,z) end,vector4=function(x,y,z,w) return vec(x,y,z,w) end,quat_rotation_y=function(a) return quat(0,a) end,quat_rotation_x=function(a) return quat(a,0) end,quat_rotation_z=function(a) return quat(0,a) end,
     quat=function() return quat(0,0) end,vector=function(t) return t end}
-msg={url=function(_,id) return id end}
+msg={url=function(_,id) return id end,post=function() end}
 -- the engine as far as the code uses it
 local animations,cancels={}, {}
 go={PLAYBACK_ONCE_FORWARD=1,PLAYBACK_LOOP_FORWARD=2,PLAYBACK_LOOP_PINGPONG=3,EASING_LINEAR=1,EASING_INOUTSINE=2,

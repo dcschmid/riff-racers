@@ -12,7 +12,7 @@ SIZE = {
     'tf-start-gate': (44.6, 7.0), 'tf-barrier-a': (.6, 4.5), 'tf-barrier-b': (.6, 4.5),
     'tf-rock-column-a': (17.7, 19.2), 'tf-rock-column-b': (22.6, 24.7), 'tf-rock-column-c': (14.3, 13.5), 'tf-rock-wall-a': (26, 15.2), 'tf-rock-wall-b': (26, 18.9),
     'tf-rock-wall-c': (26, 13.7), 'tf-pit-wall-a': (6, 1.1), 'tf-pit-wall-b': (6, 3.3), 'tf-pit-wall-c': (6, 1.0), 'tf-pit-wall-nose': (4, 1.2),
-    'tf-pit-bay-a': (11.2, 9.0), 'tf-pit-bay-b': (11.2, 9.0), 'tf-pit-bay-c': (11.2, 9.0), 'tf-pit-bay-end': (1.0, 8.1), 'tf-pit-gantry-entry': (13.2, 2.0), 'tf-pit-gantry-exit': (13.2, 2.0),
+    'tf-pit-bay-end': (1.0, 8.1), 'tf-pit-gantry-entry': (13.2, 2.0), 'tf-pit-gantry-exit': (13.2, 2.0),
     'tf-pit-sign-entry': (5.6, 1.0), 'tf-pit-sign-lane': (3.4, .7), 'tf-pit-lamp': (2.8, 1.2), 'tf-pit-post': (.3, .3), 'tf-pit-crew-a': (.9, .9), 'tf-pit-crew-b': (.9, 1.1),
     'tf-chevron-l': (3.3, .7), 'tf-chevron-r': (3.3, .7), 'tf-lamp-post': (1.0, 3.4), 'tf-pylon': (6.0, 6.0), 'tf-beacon': (.8, .8), 'tf-sign-jump': (4.3, .6),
     'tf-forge-portal': (36.8, 8.4), 'tf-forge-rib': (28.4, 2.4), 'tf-forge-wall-a': (1.8, 12.0), 'tf-cut-gate': (12.6, 4.0),

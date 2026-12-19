@@ -16,7 +16,7 @@ red-orange: the risky one) and the twin ramps share one repaved approach with a 
   hazard_marks     the exact footprint of every timed hazard painted on the road (hatched gold and dark) so the danger zone reads before the telegraph starts.
 """
 import math
-from track_geometry import main_distance, route_geometry, ramp_frame, clear_route_spot
+from track_geometry import main_distance, route_geometry, ramp_frame, clear_route_spot, deck_gap_parts, shoulder_at
 
 STONE = (.26, .26, .34)
 STONE_LIGHT = (.45, .44, .53)
@@ -101,8 +101,13 @@ def gallery(track, cube, col):
     for route in track.get('shortcuts', []):
         if route.get('kind') not in ('bridge', 'drop'):
             continue
-        for x, y, z, w, h, d, yaw, pitch in route_geometry({'shortcuts': [route]}):
+        pit = route.get('deck_pit')
+        legs = [a for a, _ in zip(route['points'], route['points'][1:]) if not a.get('air')]       # route_geometry: one piece per leg that is not airborne
+        for leg, (x, y, z, w, h, d, yaw, pitch) in zip(legs, route_geometry({'shortcuts': [route]})):
             if main_distance(track, x, z) < -(w / 2 + .4):
+                continue
+            if pit and leg.get('open'):
+                open_deck(cube, col, pit, x, y, z, w, h, d, yaw, pitch)
                 continue
             if lift and main_distance(track, x, z) < w / 2 + 1.0:
                 y += lift                                       # the piece still overlaps the asphalt of the main road: lifted a hand's breadth, so deck and road never share a plane (z-fighting)
@@ -131,6 +136,45 @@ def gallery(track, cube, col):
             spot = None if steel(track) else clear_route_spot(track, route, from_end, leg=route['width'] / 2 + 1.6)       # a steel track stands its gates as kit props (the beacons and gates of the dressing)
             if spot is not None:
                 gate_tower(cube, spot, route['width'], col)
+
+
+def open_deck(cube, col, pit, x, y, z, w, h, d, yaw, pitch):
+    """An open leg of a bridge over a closed pit (`deck_pit`, Sprint 6 I01-T06, the Backstage Bridge): the drop must read from the chase camera. The deck edge is a flat
+    yellow and black hazard band (no kerb that looks like a parapet), a striped orange girder hangs under each edge, and the pit floor below is a dark plate with yellow
+    lines along its walls, so the eye finds the ground two metres down."""
+    deck, center = col('bridge_deck', (.2, .2, .28)), col('bridge_center', (.82, .72, .52))
+    yellow, black, girder = col('kerb_a', (.95, .74, .10)), col('kerb_b', (.07, .07, .08)), col('bridge_edge', GOLD)
+    floor, line = col('corridor_seam', STONE_DARK), col('kerb_a', (.95, .74, .10))
+    cube('solo-deck', x, y, z, w, h, d, deck, yaw, pitch)
+    emissive(cube('ember-glow-centre', x, y + h / 2 + .03, z, .2, .05, d * .6, center, yaw, pitch))
+    blocks = max(1, int(d // 1.0))
+    for sign in (-1, 1):
+        ox, oz = lateral(yaw, sign * (w / 2 - .3))
+        for k in range(blocks):
+            along = -d / 2 + (k + .5) * d / blocks
+            flat = along * math.cos(pitch)
+            cube('deck-edge-hazard', x + ox + math.sin(yaw) * flat, y + h / 2 + .02 - along * math.sin(pitch), z + oz + math.cos(yaw) * flat,
+                 .6, .04, d / blocks + .02, yellow if k % 2 == 0 else black, yaw, pitch)
+        gx, gz = lateral(yaw, sign * (w / 2 - .2))
+        cube('deck-girder', x + gx, y - h / 2 - .3, z + gz, .4, .6, d, girder, yaw, pitch)
+        sx, sz = lateral(yaw, sign * (w / 2 + .02))
+        for k in range(blocks):
+            if k % 2:
+                continue
+            along = -d / 2 + (k + .5) * d / blocks
+            flat = along * math.cos(pitch)
+            cube('deck-girder-stripe', x + sx + math.sin(yaw) * flat, y - h / 2 - .3 - along * math.sin(pitch), z + sz + math.cos(yaw) * flat,
+                 .04, .62, d / blocks * .5, black, yaw, pitch)
+    reach = w / 2 + pit['offset'] - .25                     # the inner face of the pit wall
+    flat_length = d * math.cos(pitch)
+    cube('pit-floor', x, .02, z, 2 * reach, .04, flat_length + .1, floor, yaw)
+    for sign in (-1, 1):
+        lx, lz = lateral(yaw, sign * (reach - .5))
+        cube('pit-line', x + lx, .05, z + lz, .25, .03, flat_length + .1, line, yaw)
+        top = y - h / 2 - .6                                 # a steel pier under each deck edge at the leg's middle (the gallery's masonry pier in steel)
+        if top > .8:
+            px, pz = lateral(yaw, sign * w * .38)
+            cube('deck-pier', x + px, top / 2, z + pz, .5, top, .5, girder, yaw)
 
 
 def gate_tower(cube, spot, width, col):
@@ -229,11 +273,16 @@ def hazard_marks(track, cube, col):
     ink, field, border = col('hazard_gold', (.86, .64, .2)), col('hazard_field', (.07, .065, .09)), col('hazard_gold', (.86, .64, .2))
     pts = track['points']
     for h in track.get('timed_hazards', []):
+        if h.get('kind') == 'grate':
+            continue                     # a hot grate (Iron Chorus, Sprint 6 I01-T10) is its own footprint: its plates lie on the road and follow the grade, flat paint would not
         p, q = pts[h['node'] - 1], pts[h['node'] % len(pts)]
         yaw = math.atan2(q['x'] - p['x'], q['z'] - p['z'])
         half = p.get('width', track['width']) / 2
         wall = half + p.get('shoulder', track['shoulder']) - .25
         side, base = h['side'], p.get('y', 0)
+        # a scaffold sweep (Iron Chorus, Sprint 6 I01-T11) may stand on a grade (the guitar neck rises 3 %): its field lies on the slope of its segment (route_geometry's pitch);
+        # every other footprint stays flat as it was built
+        pitch = -math.atan2(q.get('y', 0) - base, math.hypot(q['x'] - p['x'], q['z'] - p['z'])) if h.get('kind') == 'sweep' else 0
         if h.get('kind') == 'swing':
             lo, hi = abs(h['lateral']) - h['radius'] - .6, abs(h['lateral']) + h['radius'] + .6
             along_len = h['length'] + 1.2
@@ -246,13 +295,13 @@ def hazard_marks(track, cube, col):
         middle = side * (lo + hi) / 2
         ox, oz = lateral(yaw, middle)
         cx, cz = p['x'] + ox, p['z'] + oz
-        cube('hazard-field', cx, base + .014, cz, hi - lo, .02, along_len, field, yaw)
+        cube('hazard-field', cx, base + .014, cz, hi - lo, .02, along_len, field, yaw, pitch)
         for k in range(int((hi - lo) // .9)):
             v = side * (lo + .45 + k * .9)
             if v * side > hi:
                 break
             sx, sz = lateral(yaw, v)
-            cube('hazard-hatch', p['x'] + sx, base + .03, p['z'] + sz, .34, .02, along_len - .2, ink if k % 2 == 0 else field, yaw)
+            cube('hazard-hatch', p['x'] + sx, base + .03, p['z'] + sz, .34, .02, along_len - .2, ink if k % 2 == 0 else field, yaw, pitch)
         if h.get('kind') == 'swing':
             for edge in (-along_len / 2 + .15, along_len / 2 - .15):
                 emissive(cube('ember-glow-hazard', cx + math.sin(yaw) * edge, base + .04, cz + math.cos(yaw) * edge, hi - lo, .03, .3, border, yaw))
@@ -446,3 +495,81 @@ def steel_approach(track, cube, col):
                 mid = (lo + hi) / 2
                 ox, oz = lateral(yaw, mid)
                 cube('gore-hatch', p['x'] + ox + math.sin(yaw) * along, base + .034, p['z'] + oz + math.cos(yaw) * along, (hi - lo) * shrink, .02, .7, yellow if k % 2 == 0 else black, yaw)
+
+
+def deck_gaps(track, cube, col):
+    """The sunken concert pit of a deck gap (Sprint 6 I01-T07, Iron Chorus' Iron Leap: track_geometry.deck_gap): the drop must read from the chase camera on the
+    plateau. The safe bridge ends in a flat yellow and black hazard band with a striped girder under it and a steel rail beside it (hazard cap, red glow strip on
+    its bridge face); both ends of the deck across the pit carry a hazard band, and the end wall the jump flies at is striped. The pit floor is a dark plate four
+    metres down with yellow lines along its walls and amber floor lights across it (a lowered stage pit), the walls are steel plate."""
+    parts = deck_gap_parts(track)
+    if not track.get('deck_gaps'):
+        return
+    plate, light = col('ramp_body', (.17, .19, .24)), col('plate_light', PLATE_LIGHT)
+    yellow, black = col('kerb_a', YELLOW), col('kerb_b', BLACK)
+    girder, floor, red = col('bridge_edge', GOLD), col('corridor_seam', STONE_DARK), col('ramp_risk', RED)
+    amber = (1.0, .55, .12)
+    pts = track['points']
+    for x, y, z, w, h, d, yaw, pitch in parts['rail']:
+        cube('gap-rail', x, y, z, w, h, d, plate, yaw)
+        top = y + h / 2
+        blocks = max(1, int(d // 1.0))
+        for k in range(blocks):
+            along = -d / 2 + (k + .5) * d / blocks
+            cube('gap-rail-cap', x + math.sin(yaw) * along, top + .03, z + math.cos(yaw) * along, w + .08, .06, d / blocks + .01, yellow if k % 2 == 0 else black, yaw)
+    for x, y, z, w, h, d, yaw, pitch in parts['under']:
+        cube('pit-wall', x, y, z, w, h, d, plate, yaw)
+    for g in track.get('deck_gaps', []):
+        side, inner = g['side'], g['inner']
+        for n in range(g['from_node'], g['to_node']):
+            p, q = pts[n - 1], pts[n % len(pts)]
+            yaw = math.atan2(q['x'] - p['x'], q['z'] - p['z'])
+            length = math.hypot(q['x'] - p['x'], q['z'] - p['z'])
+            top = p.get('y', 0)
+            mx, mz = (p['x'] + q['x']) / 2, (p['z'] + q['z']) / 2
+            # the bridge edge: hazard band on the deck, girder under it, a red glow strip along the rail's bridge face
+            ox, oz = lateral(yaw, side * (inner - .3))
+            blocks = max(1, int(length // 1.0))
+            for k in range(blocks):
+                along = -length / 2 + (k + .5) * length / blocks
+                cube('deck-edge-hazard', mx + ox + math.sin(yaw) * along, top + .05, mz + oz + math.cos(yaw) * along, .6, .04, length / blocks + .02, yellow if k % 2 == 0 else black, yaw)
+            gx, gz = lateral(yaw, side * (inner - .2))
+            cube('deck-girder', mx + gx, top - .64 - .3, mz + gz, .4, .6, length, girder, yaw)
+            rx, rz = lateral(yaw, side * (inner + .02))
+            emissive(cube('ember-glow-rail', mx + rx, top + .7, mz + rz, .06, .14, length * .96, red, yaw))
+            # the pit floor and its lines (the floor reaches the inner faces of the rail and of the wall under the barrier)
+            outer = (p.get('width', track['width']) + q.get('width', track['width'])) / 4 + shoulder_at(track, p) - .25
+            near = inner + .5
+            fx, fz = lateral(yaw, side * (near + outer) / 2)
+            cube('pit-floor', mx + fx, .02, mz + fz, outer - near, .04, length + .05, floor, yaw)
+            for edge in (near + .4, outer - .4):
+                lx, lz = lateral(yaw, side * edge)
+                cube('pit-line', mx + lx, .05, mz + lz, .25, .03, length + .05, yellow, yaw)
+            for k in range(2):                                   # amber floor lights across the pit, two rows per segment
+                along = -length / 4 + k * length / 2
+                emissive(cube('ember-glow-pit', mx + fx + math.sin(yaw) * along, .07, mz + fz + math.cos(yaw) * along, (outer - near) * .7, .03, .3, amber, yaw))
+        for node, into in ((g['from_node'], 1), (g['to_node'], -1)):
+            p = pts[node - 1]
+            q = pts[node % len(pts)]
+            yaw = math.atan2(q['x'] - p['x'], q['z'] - p['z'])
+            top = p.get('y', 0)
+            edge = p.get('width', track['width']) / 2 + shoulder_at(track, p) + .5
+            # the hazard band along the deck end, across the pit
+            span = edge - inner
+            blocks = max(1, int(span // 1.0))
+            for k in range(blocks):
+                v = inner + (k + .5) * span / blocks
+                ox, oz = lateral(yaw, side * v)
+                back = -.35 * into
+                cube('deck-end-hazard', p['x'] + ox + math.sin(yaw) * back, top + .05, p['z'] + oz + math.cos(yaw) * back, span / blocks + .02, .04, .6, yellow if k % 2 == 0 else black, yaw)
+            # vertical stripes on the face of the end wall that looks into the pit (the landing side wall is the one the jump flies at)
+            stripes = max(2, int(span // 1.2))
+            for k in range(stripes):
+                if k % 2:
+                    continue
+                v = inner + (k + .5) * span / stripes
+                ox, oz = lateral(yaw, side * v)
+                face = .52 * into
+                cube('pit-end-stripe', p['x'] + ox + math.sin(yaw) * face, top / 2, p['z'] + oz + math.cos(yaw) * face, span / stripes, top - .1, .04, yellow, yaw)
+    for x, y, z, w, h, d, yaw, pitch in parts['ends']:
+        cube('pit-end', x, y, z, w, h, d, light, yaw)

@@ -1,0 +1,15 @@
+track,hazard,marker,changed_pixels,window,bright_quiet,bright_warning
+iron_chorus,forge_press_a1,gate-lamp,5857,89x94,189,235
+iron_chorus,stage_jet_1,iron-beacon,8151,142x137,234,233
+iron_chorus,canyon_lift_1,iron-beacon,3366,111x109,207,208
+razorline_riot,core_press_a1,gate-lamp,4084,72x87,133,235
+razorline_riot,alley_jet_1,razor-beacon,2121,70x86,126,174
+cathedral_of_ash,ruin_fall_1,cath-beacon-lamp,4501,92x101,163,200
+cathedral_of_ash,gargoyle_1,cath-beacon-lamp,3709,87x103,192,203
+machine_reign,arc_climb,tf-beacon,3334,78x84,180,194
+machine_reign,rockfall_1,tf-beacon,8479,133x129,187,199
+machine_reign,steam_vent_1,tf-beacon,4458,101x98,202,210
+machine_reign,hammer_1,tf-beacon,3659,83x87,131,194
+frostfire_run,ice_fall_1,ff-beacon-lamp,7210,109x117,204,218
+frostfire_run,lava_vent_1,ff-beacon-lamp,4907,99x104,219,217
+frostfire_run,steam_vent_1,ff-beacon-lamp,4740,82x100,189,207

@@ -5,11 +5,15 @@ It runs the project's own harness (benchmarks/defold-1.14.1/run-benchmark.py -> 
 vsync off, HIGH quality, dynamic resolution off, exact render size asserted, process and GPU counters sampled from outside) on a private nested Xwayland per
 resolution, and adds what the harness does not record: the power state, memory and swap pressure and the foreign processes of the moment, before and after every run.
 
-    python3 tools/validation/perf_baseline.py OUT_DIR [--track iron_chorus] [--reps 3] [--resolutions 1280x800,1280x720] [--rain] [--warmup 30] [--measure 60]
+    python3 tools/validation/perf_baseline.py OUT_DIR [--track iron_chorus|id,id|all] [--reps 3] [--resolutions 1280x800,1280x720] [--rain] [--config key=value]... [--warmup 30] [--measure 60]
+
+(Sprint 6 G02) several tracks in one series, --config applies to every run (fix the race with racing.race_seed and racing.difficulty), --rain takes each track's own strongest weather,
+and a series that was interrupted continues: a run whose valid result lies in OUT_DIR for the same commit, taken with the screen on, is kept. The summary carries a run id.
 
 One engine at a time, one run per point (a run that is invalid or ran while the screen was off/locked is repeated up to twice). A run on a busy machine is NOT repeated until it
 is quiet and NOT thrown away: it is kept with `conditions.disturbed` and the reasons, because hiding it would be the wrong evidence. Nothing here is a limit or a gate.
 Output: OUT_DIR/<scene>_<WxH>_r<n>.json (harness result + conditions), status.jsonl, summary.json, summary.md.
+The series runs inside `unshare -rn` and refuses to start without it.
 Needs: Xwayland, the debug engine built with ./tools/defold build, the amdgpu fdinfo of this machine. The measured GPU is the one the engine log names; no other GPU is ever reported.
 """
 import argparse, importlib.util, json, os, statistics, subprocess, sys, time
@@ -20,6 +24,31 @@ ROOT = Path(__file__).resolve().parents[2]
 spec = importlib.util.spec_from_file_location('series', ROOT / 'benchmarks/defold-1.14.1/run-series.py')
 assert spec and spec.loader, 'run-series.py not found'
 series = importlib.util.module_from_spec(spec); spec.loader.exec_module(series)       # busy_percent, quiet_gate, ENGINE
+sys.path.insert(0, str(ROOT / 'tools'))
+from dev_lib.common import ensure_private_netns  # noqa: E402
+
+
+TRACKS = ['iron_chorus', 'razorline_riot', 'cathedral_of_ash', 'machine_reign', 'frostfire_run']
+WEATHER = {'cathedral_of_ash': 'rain', 'frostfire_run': 'heavy_snow'}      # every other track: heavy_rain
+
+
+def plan_runs(tracks, resolutions, reps, rain):
+    """[(label, scene, track, resolution, rep, configs)]: dry runs interleaved over tracks and resolutions (drift hits all alike), then one weather run per point."""
+    name = lambda scene, track, res, rep: '_'.join([scene] + ([track] if len(tracks) > 1 else []) + [res, 'r%d' % rep])
+    plan = [(name('race', t, res, rep), 'race', t, res, rep, []) for rep in range(1, reps + 1) for t in tracks for res in resolutions]
+    for t in tracks if rain else []:
+        state = WEATHER.get(t, 'heavy_rain'); scene = 'snow' if 'snow' in state else 'rain'
+        plan += [(name(scene, t, res, 1), scene, t, res, 1, ['racing.weather_state=' + state, 'racing.weather_seed=483927']) for res in resolutions]
+    return plan
+
+
+def kept(path, commit):
+    """The result of an earlier, interrupted series, if it can be reused: valid, same commit, screen on before and after."""
+    if not path.exists(): return None
+    data = json.loads(path.read_text())
+    seen = data.get('conditions', {})
+    on = seen.get('before', {}).get('screen_ok') and seen.get('after', {}).get('screen_ok')
+    return data if data.get('valid') and data.get('commit') == commit and on else None
 
 
 def read(path):
@@ -81,21 +110,21 @@ def disturbed(before, after, host):
     return reasons
 
 
-def summarize(out, rows):
+def summarize(out, rows, run_id):
     groups = {}
-    for r in rows: groups.setdefault((r['scene'], r['resolution']), []).append(r)
-    lines = ['| scene | resolution | runs | fps (mean / min / max) | median frame ms | p95 ms | p99 ms | CPU cores | RSS MiB | GPU busy % | disturbed |', '|---|---|---:|---|---:|---:|---:|---:|---:|---:|---|']
+    for r in rows: groups.setdefault((r['track'], r['scene'], r['resolution']), []).append(r)
+    lines = ['Run id: `%s`' % run_id, '', '| track | scene | resolution | runs | fps (mean / min / max) | median frame ms | p95 ms | p99 ms | CPU cores | RSS MiB | GPU busy % | disturbed |', '|---|---|---|---:|---|---:|---:|---:|---:|---:|---:|---|']
     summary = {}
-    for (scene, res), g in sorted(groups.items()):
+    for (track, scene, res), g in sorted(groups.items()):
         v = [x for x in g if x['valid']]
-        if not v: lines.append('| %s | %s | 0 | NOT MEASURED | | | | | | | |' % (scene, res)); continue
+        if not v: lines.append('| %s | %s | %s | 0 | NOT MEASURED | | | | | | | |' % (track, scene, res)); continue
         fps = [x['fps'] for x in v]
         host = [x['host'] for x in v]
         row = dict(runs=len(v), fps_mean=statistics.mean(fps), fps_min=min(fps), fps_max=max(fps), median_ms=statistics.median(x['median_ms'] for x in v), p95_ms=statistics.median(x['p95_ms'] for x in v),
                    p99_ms=statistics.median(x['p99_ms'] for x in v), cpu_cores=statistics.mean(h['proc_cpu_pct'] for h in host) / 100, rss_mib=statistics.mean(h['rss_kb_mean'] for h in host) / 1024,
                    gpu_busy_pct=statistics.mean(h['gpu_busy_sys_pct_mean'] for h in host), disturbed=sum(1 for x in v if x['conditions']['disturbed']))
-        summary['%s %s' % (scene, res)] = row
-        lines.append('| %s | %s | %d | %.1f / %.1f / %.1f | %.1f | %.1f | %.1f | %.2f | %.0f | %.0f | %d of %d |' % (scene, res, row['runs'], row['fps_mean'], row['fps_min'], row['fps_max'], row['median_ms'],
+        summary['%s %s %s' % (track, scene, res)] = row
+        lines.append('| %s | %s | %s | %d | %.1f / %.1f / %.1f | %.1f | %.1f | %.1f | %.2f | %.0f | %.0f | %d of %d |' % (track, scene, res, row['runs'], row['fps_mean'], row['fps_min'], row['fps_max'], row['median_ms'],
                      row['p95_ms'], row['p99_ms'], row['cpu_cores'], row['rss_mib'], row['gpu_busy_pct'], row['disturbed'], row['runs']))
     (out / 'summary.json').write_text(json.dumps(summary, indent=1) + '\n'); (out / 'summary.md').write_text('\n'.join(lines) + '\n')
     print('\n'.join(lines))
@@ -103,33 +132,36 @@ def summarize(out, rows):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument('out'); p.add_argument('--track', default='iron_chorus'); p.add_argument('--reps', type=int, default=3)
+    p.add_argument('out'); p.add_argument('--track', default='iron_chorus'); p.add_argument('--config', action='append', default=[]); p.add_argument('--reps', type=int, default=3)
     p.add_argument('--resolutions', default='1280x800,1280x720'); p.add_argument('--rain', action='store_true'); p.add_argument('--warmup', type=int, default=30); p.add_argument('--measure', type=int, default=60)
     a = p.parse_args()
+    ensure_private_netns([sys.executable, '-B', str(Path(__file__).resolve()), *sys.argv[1:]])      # (G02) the debug engine's service listens on every interface
     out = Path(a.out).resolve(); out.mkdir(parents=True, exist_ok=True)
     resolutions = a.resolutions.split(',')
-    plan = [('race', res, rep, []) for rep in range(1, a.reps + 1) for res in resolutions]
-    if a.rain: plan += [('rain', res, 1, ['racing.weather_state=heavy_rain', 'racing.weather_seed=483927']) for res in resolutions]
+    tracks = TRACKS if a.track == 'all' else a.track.split(',')
+    plan = plan_runs(tracks, resolutions, a.reps, a.rain)
     servers = {res: start_x(95 + i, res) for i, res in enumerate(resolutions)}
     data: dict[str, Any] = {}
     rows, commit = [], subprocess.run(['git', 'rev-parse', 'HEAD'], cwd=ROOT, capture_output=True, text=True).stdout.strip()
     dirty = bool(subprocess.run(['git', 'status', '--porcelain', '--', 'game', 'game.project', 'assets'], cwd=ROOT, capture_output=True, text=True).stdout.strip())
     try:
-        for i, (scene, res, rep, extra) in enumerate(plan, 1):
-            label = '%s_%s_r%d' % (scene, res, rep)
+        for i, (label, scene, track, res, rep, extra) in enumerate(plan, 1):
+            old = kept(out / (label + '.json'), commit)
+            if old:
+                rows.append(old); print('[%d/%d] %s kept from an earlier series' % (i, len(plan), label), flush=True); continue
             for attempt in range(1, 4):
                 before = snapshot()
                 waited, quiet, busy, engines = series.quiet_gate([str(ROOT)], 120, 15.0)      # waits at most 2 min for a quiet machine, then measures anyway and says so
                 cmd = [sys.executable, str(ROOT / 'benchmarks/defold-1.14.1/run-benchmark.py'), '--project-root', str(ROOT), '--engine', str(ROOT / series.ENGINE), '--label', label, '--out', str(out),
-                       '--track', a.track, '--resolution', res, '--warmup', str(a.warmup), '--measure', str(a.measure), '--display', ':%d' % (95 + resolutions.index(res)), '--tool-root', str(ROOT)]
-                for c in extra: cmd += ['--config', c]
+                       '--track', track, '--resolution', res, '--warmup', str(a.warmup), '--measure', str(a.measure), '--display', ':%d' % (95 + resolutions.index(res)), '--tool-root', str(ROOT)]
+                for c in a.config + extra: cmd += ['--config', c]
                 started = time.time(); subprocess.run(cmd, capture_output=True, text=True)
                 after = snapshot()
                 data = json.loads((out / (label + '.json')).read_text()) if (out / (label + '.json')).exists() else {'valid': False}
                 data = dict(data)
                 host = data.get('host', {})
                 reasons = disturbed(before, after, host)
-                data.update(scene=scene, resolution=res, rep=rep, attempt=attempt, commit=commit, game_tree_dirty=dirty,
+                data.update(scene=scene, track=track, configs=a.config + extra, resolution=res, rep=rep, attempt=attempt, commit=commit, game_tree_dirty=dirty,
                             conditions=dict(power=power_state(), before=before, after=after, quiet_gate=dict(waited_s=waited, quiet=quiet, busy_pct=busy, foreign_engines=engines), disturbed=bool(reasons), reasons=reasons,
                                             wall_s=round(time.time() - started)))
                 (out / (label + '.json')).write_text(json.dumps(data, indent=2) + '\n')
@@ -141,7 +173,7 @@ def main():
             rows.append(data)
     finally:
         for server in servers.values(): server.terminate()
-    summarize(out, rows)
+    summarize(out, rows, '%s-%s' % (out.name, commit[:8]))
 
 
 if __name__ == '__main__':

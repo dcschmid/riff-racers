@@ -1,0 +1,20 @@
+[project]
+title = g08probe
+
+[bootstrap]
+main_collection = /main.collectionc
+
+[display]
+width = 1280
+height = 720
+
+[render]
+clear_color_red = 0.35
+clear_color_green = 0.38
+clear_color_blue = 0.42
+
+[input]
+game_binding = /g08.input_bindingc
+
+[shader]
+output_spirv = 1

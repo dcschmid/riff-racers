@@ -35,8 +35,41 @@ def segments(track):
         dx, dz = q['x'] - p['x'], q['z'] - p['z']
         out.append(dict(node=i + 1, p=p, q=q, length=math.hypot(dx, dz), yaw=math.atan2(dx, dz),
                         width=p.get('width', track['width']), shoulder=shoulder_at(track, p),
-                        y=p.get('y', 0), dy=q.get('y', 0) - p.get('y', 0)))
+                        y=p.get('y', 0), dy=q.get('y', 0) - p.get('y', 0), gap=deck_gap(track, i + 1)))
     return out
+
+
+def deck_gap(track, node):
+    """The `deck_gaps` entry segment `node` (1-based segment start) lies in, or None.
+
+    A deck gap (Sprint 6 I01-T07, Iron Chorus' Iron Leap) cuts the raised road deck on one `side` (+1 / -1, the lateral sign of ramp offsets) between `from_node` and
+    `to_node`: the deck keeps the band from the far edge to `inner` metres beyond the centre line (the safe bridge), the rest is a pit down to the ground. Only a ramp
+    leads across it; `funnel` (`start`, `full`: nodes) moves the barrier of that side in from the shoulder to the road edge before the gap, so nobody drives past the
+    ramp into the pit (deck_gap_walls)."""
+    for g in track.get('deck_gaps', []):
+        if g['from_node'] <= node < g['to_node']:
+            return g
+    return None
+
+
+def in_deck_gap(track, x, z):
+    """True when (x, z) lies over the pit of a deck gap: on a gap segment, beyond `inner` on the gap's side (the declared hole of the raised road)."""
+    points, count = track['points'], len(track['points'])
+    for g in track.get('deck_gaps', []):
+        for n in range(g['from_node'], g['to_node']):
+            p, q = points[n - 1], points[n % count]
+            dx, dz = q['x'] - p['x'], q['z'] - p['z']
+            length = math.hypot(dx, dz)
+            along = ((x - p['x']) * dx + (z - p['z']) * dz) / length
+            lateral = ((x - p['x']) * dz - (z - p['z']) * dx) / length
+            if 0 <= along <= length and g['side'] * lateral > g['inner']:
+                return True
+    return False
+
+
+def gap_band(g, half):
+    """(centre offset, width) of the band a deck gap leaves of a slab reaching `half` metres either side of the centre line."""
+    return g['side'] * (g['inner'] - half) / 2, half + g['inner']
 
 
 def grade(s):
@@ -98,14 +131,18 @@ def road_slabs(track, segs=None):
     """[(piece, raised)] road slabs of the lap: one per merged run (raised: the run lies above the ground, so a deck slab lies under it)."""
     segs = segs or segments(track)
     out = []
-    groups = merge(segs, lambda s: s['width'])
+    groups = merge(segs, lambda s: (s['width'], s['gap'] and s['gap']['id']))
     for gi, g in enumerate(groups):
         x, z, length, yaw = chord(g)
         if track.get('corner_miter'):
             x, z, length = widen(x, z, length, yaw, g[0]['width'] / 2, groups[gi - 1][-1]['yaw'], g[0]['yaw'], g[-1]['yaw'], groups[(gi + 1) % len(groups)][0]['yaw'])
         if elevated(g):
             ym, dy = rise(g)
-            out.append(((x, ym - .16, z, g[0]['width'], .32, math.hypot(length, dy) + .45, yaw, pitch_of(length, dy)), True))
+            width = g[0]['width']
+            if g[0]['gap']:                     # the safe bridge beside a deck gap: only the band up to `inner` on the gap's side
+                shift, width = gap_band(g[0]['gap'], g[0]['width'] / 2)
+                x, z = x + math.cos(yaw) * shift, z - math.sin(yaw) * shift
+            out.append(((x, ym - .16, z, width, .32, math.hypot(length, dy) + .45, yaw, pitch_of(length, dy)), True))
             continue
         out.append(((x, -.16, z, g[0]['width'], .32, length + .45, yaw, 0), False))
     return out
@@ -177,7 +214,7 @@ def deck_geometry(track):
     out = []
     if not has_elevation(track):
         return out
-    groups = merge(segments(track), lambda s: (s['width'], s['shoulder']))
+    groups = merge(segments(track), lambda s: (s['width'], s['shoulder'], s['gap'] and s['gap']['id']))
     for gi, g in enumerate(groups):
         if not elevated(g):
             continue
@@ -185,8 +222,66 @@ def deck_geometry(track):
         if track.get('corner_miter'):
             x, z, length = widen(x, z, length, yaw, g[0]['width'] / 2 + g[0]['shoulder'] + .5, groups[gi - 1][-1]['yaw'], g[0]['yaw'], g[-1]['yaw'], groups[(gi + 1) % len(groups)][0]['yaw'])
         ym, dy = rise(g)
-        out.append((x, ym - .34, z, g[0]['width'] + 2 * g[0]['shoulder'] + 1.0, .6,
+        width = g[0]['width'] + 2 * g[0]['shoulder'] + 1.0
+        if g[0]['gap']:                         # a deck gap (deck_gap): the deck ends at `inner` on the gap's side
+            shift, width = gap_band(g[0]['gap'], width / 2)
+            x, z = x + math.cos(yaw) * shift, z - math.sin(yaw) * shift
+        out.append((x, ym - .34, z, width, .6,
                     math.hypot(length, dy) + .45, yaw, pitch_of(length, dy)))
+    return out
+
+
+def deck_gap_walls(track):
+    """Every wall of every deck gap (deck_gap_parts), one list: rails, walls under the barrier, end walls, funnel."""
+    parts = deck_gap_parts(track)
+    return parts['rail'] + parts['under'] + parts['ends'] + parts['funnel']
+
+
+def deck_gap_parts(track):
+    """The walls of every deck gap (deck_gap), a list of their own so the barrier pieces of geometry() and the modules placed along them stay as they are:
+    the rail of the safe bridge at `inner` (from the ground to 1.4 m above the deck, standing in the pit), a wall from the ground up to the deck under the barrier
+    of the gap's side (the barrier itself stays on its deck line), an end wall under each end of the deck across the pit, and the funnel: from `funnel.start` to
+    `funnel.full` the barrier of that side comes in from the shoulder to the road edge, and stays there up to the gap (the risk ramp fills the lane beside it).
+    Returns {rail, under, ends, funnel}: lists of pieces (x, y, z, width, height, length, yaw, pitch)."""
+    out = dict(rail=[], under=[], ends=[], funnel=[])
+    points, count = track['points'], len(track['points'])
+    for g in track.get('deck_gaps', []):
+        side, inner = g['side'], g['inner']
+        def frame(node):
+            p, q = points[node - 1], points[node % count]
+            return p, math.atan2(q['x'] - p['x'], q['z'] - p['z'])
+        def piece(a, b, oa, ob, bottom, top_a, top_b, thick=.5):
+            # a wall from node a at lateral oa to node b at lateral ob (each measured on its own node's frame), from `bottom` up to the tops
+            (pa, ya), (pb, yb) = frame(a), frame(b)
+            ax, az = pa['x'] + math.cos(ya) * oa, pa['z'] - math.sin(ya) * oa
+            bx, bz = pb['x'] + math.cos(yb) * ob, pb['z'] - math.sin(yb) * ob
+            yaw, length = math.atan2(bx - ax, bz - az), math.hypot(bx - ax, bz - az)
+            top = max(top_a, top_b)
+            return ((ax + bx) / 2, (bottom + top) / 2, (az + bz) / 2, thick, top - bottom, length + .3, yaw, 0)
+        for n in range(g['from_node'], g['to_node']):
+            p, q = points[n - 1], points[n % count]
+            yp, yq = p.get('y', 0), q.get('y', 0)
+            half_p = p.get('width', track['width']) / 2 + shoulder_at(track, p)
+            half_q = q.get('width', track['width']) / 2 + shoulder_at(track, q)
+            out['rail'].append(piece(n, n + 1, side * (inner + .25), side * (inner + .25), 0, yp + 1.4, yq + 1.4))          # the rail of the safe bridge
+            out['under'].append(piece(n, n + 1, side * half_p, side * half_q, 0, yp - .05, yq - .05))                       # under the barrier
+        for node, into in ((g['from_node'], 1), (g['to_node'], -1)):
+            p, yaw = frame(node)
+            edge = p.get('width', track['width']) / 2 + shoulder_at(track, p) + .5
+            mid = side * (inner + edge) / 2
+            x = p['x'] + math.cos(yaw) * mid + math.sin(yaw) * .25 * into
+            z = p['z'] - math.sin(yaw) * mid + math.cos(yaw) * .25 * into
+            top = p.get('y', 0) - .05
+            out['ends'].append((x, top / 2, z, edge - inner, top, .5, yaw, 0))
+        funnel = g.get('funnel')
+        if funnel:
+            def inset(node):
+                p = points[node - 1]
+                f = 1.0 if node <= funnel['start'] else 0.0 if node >= funnel['full'] else (funnel['full'] - node) / (funnel['full'] - funnel['start'])
+                return side * (p.get('width', track['width']) / 2 + .25 + shoulder_at(track, p) * f)
+            for n in range(funnel['start'], g['from_node']):
+                p, q = points[n - 1], points[n % count]
+                out['funnel'].append(piece(n, n + 1, inset(n), inset(n + 1), p.get('y', 0) - .1, p.get('y', 0) + 1.4, q.get('y', 0) + 1.4))
     return out
 
 
@@ -228,6 +323,15 @@ def route_geometry(track):
                 before = yaws[i - 1] if i and not legs[i - 1][0].get('air') else yaws[i]
                 after = yaws[i + 1] if i + 1 < len(legs) and not legs[i + 1][0].get('air') else yaws[i]
                 x, z, box = widen(x, z, length, yaws[i], route['width'] / 2, before, yaws[i], yaws[i], after, cap=1.2)
+            if route.get('deck_pit') and not a.get('open') and max(a.get('y', 0), b.get('y', 0)) > .05:
+                # A solid ramp (Sprint 6 I01-T06, `deck_pit`): the leg is a block from below the ground up to the deck plane, so nothing gets under it
+                # and its end face closes the pit beneath the open legs. The block hangs from the deck plane along its normal.
+                tall, slope = max(a.get('y', 0), b.get('y', 0)) + .4, math.atan2(dy, length)
+                shift = tall / 2 * math.sin(slope)
+                pieces.append((x + math.sin(math.atan2(dx, dz)) * shift, (a.get('y', 0) + b.get('y', 0)) / 2 - tall / 2 * math.cos(slope),
+                               z + math.cos(math.atan2(dx, dz)) * shift, route['width'], tall, math.hypot(box, dy) + .4,
+                               math.atan2(dx, dz), -slope))
+                continue
             pieces.append((x, (a.get('y', 0) + b.get('y', 0)) / 2 - .12,
                            z, route['width'], .24, math.hypot(box, dy) + .4,
                            math.atan2(dx, dz), -math.atan2(dy, length)))
@@ -337,13 +441,20 @@ def ramp_supports(track):
 
 
 def route_walls(track):
-    """Both side walls of ground-level corridors, except where they would sit on the main road."""
+    """Both side walls of ground-level corridors, except where they would sit on the main road.
+
+    A bridge route with `deck_pit` (Sprint 6 I01-T06, BACKSTAGE BRIDGE) is walled the same way on every leg that is not flagged `open` (its mouth, its solid
+    ramps, its merge); under the open legs the walls stand on the ground `deck_pit.offset` metres beyond the deck edge, `deck_pit.height` high, and a
+    cross piece at each change joins the two lines: a kart that falls off the deck lands in a closed pit (route failed, recovered) and never reaches the
+    infield."""
     pieces = []
     for route in track.get('shortcuts', []):
-        if route.get('kind') != 'corridor':
+        pit = route.get('deck_pit')
+        if route.get('kind') != 'corridor' and not pit:
             continue
         legs = list(zip(route['points'], route['points'][1:]))
         yaws = [math.atan2(b['x'] - a['x'], b['z'] - a['z']) for a, b in legs]
+        opened = [bool(pit and a.get('open')) for a, _ in legs]
         for i, (a, b) in enumerate(legs):
             dx, dz = b['x'] - a['x'], b['z'] - a['z']
             length = math.hypot(dx, dz)
@@ -352,16 +463,33 @@ def route_walls(track):
             for k in range(count):
                 cx, cz = a['x'] + dx / length * step * (k + .5), a['z'] + dz / length * step * (k + .5)
                 for sign in (-1, 1):
-                    offset = sign * (route['width'] / 2 + .35)
+                    offset = sign * (route['width'] / 2 + (pit['offset'] if opened[i] else .35))
                     # a kinked corridor leaves a gap on the outside of every kink (see geometry(): wall_miter): the first / last piece of a leg reaches to the mitre
-                    start = mitre(yaws[i - 1], yaw, offset) if track.get('corner_miter') and k == 0 and i else 0.0
-                    end = mitre(yaw, yaws[i + 1], offset) if track.get('corner_miter') and k == count - 1 and i + 1 < len(legs) else 0.0
+                    start = mitre(yaws[i - 1], yaw, offset) if track.get('corner_miter') and k == 0 and i and opened[i - 1] == opened[i] else 0.0
+                    end = mitre(yaw, yaws[i + 1], offset) if track.get('corner_miter') and k == count - 1 and i + 1 < len(legs) and opened[i + 1] == opened[i] else 0.0
                     px, pz = cx + math.sin(yaw) * (end - start) / 2, cz + math.cos(yaw) * (end - start) / 2
                     x, z = px + math.cos(yaw) * offset, pz - math.sin(yaw) * offset
                     if main_distance(track, x, z) <= .6:
                         continue
+                    if opened[i]:
+                        pieces.append((x, pit['height'] / 2, z, .5, pit['height'], step + .3 + start + end, yaw, 0))
+                        continue
                     base = (a.get('y', 0) + b.get('y', 0)) / 2
                     pieces.append((x, .65 + base if base else .65, z, .5, 1.5, step + .3 + start + end, yaw, 0))
+        for i in range(1, len(legs)):
+            if opened[i] == opened[i - 1]:
+                continue
+            p, yaw = legs[i][0], yaws[i] if opened[i] else yaws[i - 1]
+            inner, outer = route['width'] / 2, route['width'] / 2 + pit['offset'] + .25
+            for sign in (-1, 1):
+                mid = sign * (inner + outer) / 2
+                pieces.append((p['x'] + math.cos(yaw) * mid, pit['height'] / 2, p['z'] - math.sin(yaw) * mid, .5, pit['height'], outer - inner, yaw + math.pi / 2, 0))
+            if opened[i - 1] and legs[i - 1][0].get('air') and max(p.get('y', 0), legs[i][1].get('y', 0)) > .05:
+                # Sprint 6 I01-T08 (BACKSTAGE STEP): a pit under an airborne leg (no deck) ends at a solid landing block; the karts' ground model does not stop a
+                # kart below the block's top, so the block's face across the whole deck width is a wall: a kart that falls short stays in the closed pit. The wall
+                # stands in the pit against the face and ends .3 m under the deck plane, so a kart that just reaches the edge lands instead of hitting it.
+                top = min(pit['height'], p.get('y', 0) - .3)
+                pieces.append((p['x'] - math.sin(yaw) * .25, top / 2, p['z'] - math.cos(yaw) * .25, .5, top, 2 * outer, yaw + math.pi / 2, 0))
     return pieces
 
 

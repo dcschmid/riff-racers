@@ -112,11 +112,11 @@ class BusMap(unittest.TestCase):
         kinds = {k: sum(r['kind'] == k for r in rows) for k in ('registry', 'music_cue', 'component')}
         music = json.loads((ROOT / 'game/content/audio/music.json').read_text())['cues']
         self.assertEqual({'registry': len(SOUNDS), 'music_cue': len(music), 'component': 3}, kinds)
-        self.assertEqual(98, len(SOUNDS))
+        self.assertEqual(101, len(SOUNDS))                 # + grate_hiss, grate_warm, grate_sizzle (Sprint 6 I01-T10)
 
     def test_the_counts_per_bus_are_the_documented_ones(self):
         counts = {b: v['sounds'] for b, v in bus_map.summary().items()}
-        self.assertEqual({'master': 0, 'music': 35, 'engines': 3, 'tires': 16, 'collision': 9, 'kart': 6, 'pit': 5, 'cues': 13, 'crowd': 8, 'environment': 31, 'ui': 8}, counts)
+        self.assertEqual({'master': 0, 'music': 35, 'engines': 3, 'tires': 17, 'collision': 9, 'kart': 6, 'pit': 5, 'cues': 13, 'crowd': 8, 'environment': 33, 'ui': 8}, counts)        # I01-T10: +1 tires, +2 environment
 
     def test_an_unrouted_runtime_file_is_found(self):
         rows = [r for r in bus_map.rows() if r['id'] != 'engine_low']

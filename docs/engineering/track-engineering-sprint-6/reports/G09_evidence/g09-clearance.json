@@ -1,0 +1,1416 @@
+{
+ "iron_chorus": [
+  {
+   "source": "life",
+   "asset": "crowd-block-b",
+   "id": "crowd_0",
+   "road": 24.46,
+   "barrier": 20.46,
+   "route": 50.79,
+   "pit": 99.0
+  },
+  {
+   "source": "life",
+   "asset": "crowd-block-a",
+   "id": "crowd_1",
+   "road": 19.0,
+   "barrier": 15.0,
+   "route": 99.0,
+   "pit": 99.0
+  },
+  {
+   "source": "life",
+   "asset": "crowd-block-b",
+   "id": "crowd_2",
+   "road": 17.19,
+   "barrier": 13.19,
+   "route": 99.0,
+   "pit": 99.0
+  },
+  {
+   "source": "life",
+   "asset": "crowd-block-a",
+   "id": "crowd_3",
+   "road": 17.23,
+   "barrier": 13.23,
+   "route": 99.0,
+   "pit": 99.0
+  },
+  {
+   "source": "life",
+   "asset": "crowd-block-b",
+   "id": "crowd_4",
+   "road": 19.49,
+   "barrier": 15.49,
+   "route": 99.0,
+   "pit": 99.0
+  },
+  {
+   "source": "life",
+   "asset": "crowd-block-a",
+   "id": "crowd_5",
+   "road": 25.3,
+   "barrier": 21.3,
+   "route": 99.0,
+   "pit": 99.0
+  },
+  {
+   "source": "life",
+   "asset": "crowd-block-b",
+   "id": "crowd_6",
+   "road": 99.0,
+   "barrier": 99.0,
+   "route": 99.0,
+   "pit": 99.0
+  },
+  {
+   "source": "life",
+   "asset": "crowd-block-a",
+   "id": "crowd_7",
+   "road": 99.0,
+   "barrier": 99.0,
+   "route": 99.0,
+   "pit": 99.0
+  },
+  {
+   "source": "life",
+   "asset": "crowd-block-b",
+   "id": "crowd_8",
+   "road": 99.0,
+   "barrier": 99.0,
+   "route": 99.0,
+   "pit": 99.0
+  },
+  {
+   "source": "life",
+   "asset": "crowd-block-a",
+   "id": "crowd_9",
+   "road": 99.0,
+   "barrier": 99.0,
+   "route": 99.0,
+   "pit": 99.0
+  },
+  {
+   "source": "life",
+   "asset": "crowd-block-b",
+   "id": "crowd_10",
+   "road": 20.62,
+   "barrier": 16.62,
+   "route": 99.0,
+   "pit": 99.0
+  },
+  {
+   "source": "landmark",
+   "asset": "grandstand-lite-a",
+   "id": "pit_stand_1",
+   "road": 10.63,
+   "barrier": 6.63,
+   "route": 99.0,
+   "pit": 14.77
+  },
+  {
+   "source": "landmark",
+   "asset": "grandstand-lite-a",
+   "id": "pit_stand_2",
+   "road": 14.97,
+   "barrier": 10.97,
+   "route": 99.0,
+   "pit": 36.74
+  },
+  {
+   "source": "landmark",
+   "asset": "grandstand-lite-b",
+   "id": "pit_stand_3",
+   "road": 14.97,
+   "barrier": 10.97,
+   "route": 99.0,
+   "pit": 47.17
+  },
+  {
+   "source": "landmark",
+   "asset": "grandstand-tall-a",
+   "id": "arena_stand_1",
+   "road": 14.97,
+   "barrier": 10.97,
+   "route": 99.0,
+   "pit": 47.17
+  },
+  {
+   "source": "landmark",
+   "asset": "grandstand-lite-b",
+   "id": "arena_stand_far_1",
+   "road": 14.86,
+   "barrier": 10.86,
+   "route": 99.0,
+   "pit": 8.63
+  },
+  {
+   "source": "landmark",
+   "asset": "grandstand-lite-a",
+   "id": "arena_stand_far_2",
+   "road": 14.86,
+   "barrier": 10.86,
+   "route": 99.0,
+   "pit": 15.34
+  },
+  {
+   "source": "landmark",
+   "asset": "grandstand-lite-b",
+   "id": "arena_stand_far_3",
+   "road": 14.86,
+   "barrier": 10.86,
+   "route": 99.0,
+   "pit": 21.81
+  },
+  {
+   "source": "landmark",
+   "asset": "grandstand-lite-a",
+   "id": "arena_stand_far_4",
+   "road": 14.97,
+   "barrier": 10.97,
+   "route": 99.0,
+   "pit": 44.11
+  },
+  {
+   "source": "landmark",
+   "asset": "grandstand-lite-b",
+   "id": "arena_stand_far_5",
+   "road": 14.97,
+   "barrier": 10.97,
+   "route": 99.0,
+   "pit": 34.07
+  },
+  {
+   "source": "landmark",
+   "asset": "grandstand-lite-a",
+   "id": "arena_stand_far_6",
+   "road": 14.86,
+   "barrier": 10.86,
+   "route": 99.0,
+   "pit": 27.01
+  },
+  {
+   "source": "landmark",
+   "asset": "grandstand-lite-b",
+   "id": "arena_stand_far_7",
+   "road": 14.86,
+   "barrier": 10.86,
+   "route": 99.0,
+   "pit": 23.77
+  },
+  {
+   "source": "landmark",
+   "asset": "grandstand-lite-a",
+   "id": "arena_stand_far_8",
+   "road": 14.86,
+   "barrier": 10.86,
+   "route": 99.0,
+   "pit": 23.47
+  },
+  {
+   "source": "landmark",
+   "asset": "grandstand-lite-b",
+   "id": "arena_stand_far_9",
+   "road": 14.86,
+   "barrier": 10.86,
+   "route": 99.0,
+   "pit": 28.2
+  },
+  {
+   "source": "landmark",
+   "asset": "grandstand-lite-a",
+   "id": "sweep_stand_1",
+   "road": 14.36,
+   "barrier": 10.36,
+   "route": 99.0,
+   "pit": 42.14
+  },
+  {
+   "source": "landmark",
+   "asset": "grandstand-lite-a",
+   "id": "sweep_stand_2",
+   "road": 11.73,
+   "barrier": 7.73,
+   "route": 99.0,
+   "pit": 59.6
+  },
+  {
+   "source": "landmark",
+   "asset": "grandstand-lite-a",
+   "id": "landing_stand_1",
+   "road": 14.18,
+   "barrier": 10.18,
+   "route": 99.0,
+   "pit": 32.68
+  },
+  {
+   "source": "landmark",
+   "asset": "grandstand-lite-b",
+   "id": "landing_stand_2",
+   "road": 14.19,
+   "barrier": 10.19,
+   "route": 99.0,
+   "pit": 20.72
+  },
+  {
+   "source": "landmark",
+   "asset": "grandstand-lite-a",
+   "id": "landing_stand_3",
+   "road": 14.18,
+   "barrier": 10.18,
+   "route": 99.0,
+   "pit": 28.12
+  },
+  {
+   "source": "landmark",
+   "asset": "grandstand-lite-a",
+   "id": "finale_stand_1",
+   "road": 14.97,
+   "barrier": 10.97,
+   "route": 99.0,
+   "pit": 9.68
+  }
+ ],
+ "razorline_riot": [
+  {
+   "source": "life",
+   "asset": "crowd-riot-b",
+   "id": "crowd_1",
+   "road": 5.82,
+   "barrier": 2.82,
+   "route": 99.0,
+   "pit": 42.18
+  },
+  {
+   "source": "life",
+   "asset": "crowd-riot-b",
+   "id": "crowd_2",
+   "road": 5.82,
+   "barrier": 2.82,
+   "route": 99.0,
+   "pit": 35.81
+  },
+  {
+   "source": "life",
+   "asset": "crowd-riot-a",
+   "id": "crowd_3",
+   "road": 26.82,
+   "barrier": 23.82,
+   "route": 99.0,
+   "pit": 20.51
+  },
+  {
+   "source": "life",
+   "asset": "crowd-riot-b",
+   "id": "crowd_4",
+   "road": -1.02,
+   "barrier": -4.02,
+   "route": 3.36,
+   "pit": 99.0
+  },
+  {
+   "source": "landmark",
+   "asset": "riot-stand-e",
+   "id": "grid_stand_1",
+   "road": 9.0,
+   "barrier": 6.0,
+   "route": 99.0,
+   "pit": 3.87
+  },
+  {
+   "source": "landmark",
+   "asset": "riot-stand-e",
+   "id": "grid_stand_2",
+   "road": 6.66,
+   "barrier": 3.66,
+   "route": 99.0,
+   "pit": 34.24
+  },
+  {
+   "source": "landmark",
+   "asset": "riot-stand-e",
+   "id": "grid_stand_3",
+   "road": 9.2,
+   "barrier": 6.2,
+   "route": 99.0,
+   "pit": 40.4
+  },
+  {
+   "source": "landmark",
+   "asset": "riot-stand-f",
+   "id": "grid_stand_4",
+   "road": 8.85,
+   "barrier": 5.85,
+   "route": 99.0,
+   "pit": 40.05
+  },
+  {
+   "source": "landmark",
+   "asset": "riot-stand-e",
+   "id": "arena_stand_1",
+   "road": 9.11,
+   "barrier": 6.11,
+   "route": 99.0,
+   "pit": 1.12
+  },
+  {
+   "source": "landmark",
+   "asset": "riot-stand-f",
+   "id": "arena_stand_2",
+   "road": 8.76,
+   "barrier": 5.76,
+   "route": 99.0,
+   "pit": 7.28
+  },
+  {
+   "source": "landmark",
+   "asset": "riot-stand-e",
+   "id": "arena_stand_3",
+   "road": 9.11,
+   "barrier": 6.11,
+   "route": 99.0,
+   "pit": 10.82
+  },
+  {
+   "source": "landmark",
+   "asset": "riot-stand-f",
+   "id": "arena_stand_4",
+   "road": 8.76,
+   "barrier": 5.76,
+   "route": 99.0,
+   "pit": 24.25
+  },
+  {
+   "source": "landmark",
+   "asset": "riot-stand-e",
+   "id": "arena_stand_5",
+   "road": 9.11,
+   "barrier": 6.11,
+   "route": 99.0,
+   "pit": 41.24
+  },
+  {
+   "source": "landmark",
+   "asset": "riot-stand-f",
+   "id": "arena_stand_6",
+   "road": 8.76,
+   "barrier": 5.76,
+   "route": 99.0,
+   "pit": 58.56
+  },
+  {
+   "source": "landmark",
+   "asset": "riot-stand-e",
+   "id": "arena_stand_7",
+   "road": 8.79,
+   "barrier": 5.79,
+   "route": 99.0,
+   "pit": 75.48
+  },
+  {
+   "source": "landmark",
+   "asset": "riot-stand-e",
+   "id": "arena_stand_8",
+   "road": 9.2,
+   "barrier": 6.2,
+   "route": 99.0,
+   "pit": 40.4
+  },
+  {
+   "source": "landmark",
+   "asset": "riot-stand-f",
+   "id": "arena_stand_9",
+   "road": 8.85,
+   "barrier": 5.85,
+   "route": 99.0,
+   "pit": 38.13
+  },
+  {
+   "source": "landmark",
+   "asset": "riot-stand-e",
+   "id": "arena_stand_10",
+   "road": 9.2,
+   "barrier": 6.2,
+   "route": 99.0,
+   "pit": 31.65
+  },
+  {
+   "source": "landmark",
+   "asset": "riot-stand-f",
+   "id": "arena_stand_11",
+   "road": 8.81,
+   "barrier": 5.81,
+   "route": 99.0,
+   "pit": 24.51
+  },
+  {
+   "source": "landmark",
+   "asset": "riot-stand-e",
+   "id": "arena_stand_12",
+   "road": 9.11,
+   "barrier": 6.11,
+   "route": 99.0,
+   "pit": 19.43
+  },
+  {
+   "source": "landmark",
+   "asset": "riot-stand-f",
+   "id": "arena_stand_13",
+   "road": 8.76,
+   "barrier": 5.76,
+   "route": 99.0,
+   "pit": 17.53
+  },
+  {
+   "source": "landmark",
+   "asset": "riot-stand-e",
+   "id": "arena_stand_14",
+   "road": 9.11,
+   "barrier": 6.11,
+   "route": 99.0,
+   "pit": 18.44
+  },
+  {
+   "source": "landmark",
+   "asset": "riot-stand-f",
+   "id": "arena_stand_15",
+   "road": 8.76,
+   "barrier": 5.76,
+   "route": 99.0,
+   "pit": 28.54
+  },
+  {
+   "source": "landmark",
+   "asset": "riot-stand-e",
+   "id": "arena_stand_16",
+   "road": 9.11,
+   "barrier": 6.11,
+   "route": 99.0,
+   "pit": 44.06
+  },
+  {
+   "source": "landmark",
+   "asset": "riot-stand-f",
+   "id": "arena_stand_17",
+   "road": 8.76,
+   "barrier": 5.76,
+   "route": 99.0,
+   "pit": 60.61
+  },
+  {
+   "source": "landmark",
+   "asset": "riot-stand-e",
+   "id": "arena_stand_18",
+   "road": 9.16,
+   "barrier": 6.16,
+   "route": 99.0,
+   "pit": 78.53
+  },
+  {
+   "source": "landmark",
+   "asset": "riot-alley-stand",
+   "id": "alley_wall_1",
+   "road": 4.75,
+   "barrier": 1.75,
+   "route": 99.0,
+   "pit": 93.35
+  },
+  {
+   "source": "landmark",
+   "asset": "riot-alley-stand",
+   "id": "alley_wall_2",
+   "road": 5.93,
+   "barrier": 2.93,
+   "route": 99.0,
+   "pit": 99.0
+  },
+  {
+   "source": "landmark",
+   "asset": "riot-alley-stand",
+   "id": "alley_wall_3",
+   "road": 2.73,
+   "barrier": -0.27,
+   "route": 99.0,
+   "pit": 99.0
+  },
+  {
+   "source": "landmark",
+   "asset": "riot-alley-stand",
+   "id": "alley_wall_4",
+   "road": 5.93,
+   "barrier": 2.93,
+   "route": 99.0,
+   "pit": 99.0
+  },
+  {
+   "source": "landmark",
+   "asset": "riot-alley-stand",
+   "id": "alley_wall_5",
+   "road": 5.93,
+   "barrier": 2.93,
+   "route": 99.0,
+   "pit": 99.0
+  },
+  {
+   "source": "landmark",
+   "asset": "riot-alley-stand",
+   "id": "alley_wall_6",
+   "road": 5.93,
+   "barrier": 2.93,
+   "route": 99.0,
+   "pit": 99.0
+  },
+  {
+   "source": "landmark",
+   "asset": "riot-alley-stand",
+   "id": "alley_wall_7",
+   "road": 5.77,
+   "barrier": 2.77,
+   "route": 99.0,
+   "pit": 88.56
+  },
+  {
+   "source": "landmark",
+   "asset": "riot-alley-stand",
+   "id": "alley_wall_8",
+   "road": 5.72,
+   "barrier": 2.72,
+   "route": 99.0,
+   "pit": 99.0
+  },
+  {
+   "source": "landmark",
+   "asset": "riot-alley-stand",
+   "id": "alley_wall_9",
+   "road": 3.43,
+   "barrier": 0.43,
+   "route": 99.0,
+   "pit": 99.0
+  },
+  {
+   "source": "landmark",
+   "asset": "riot-alley-stand",
+   "id": "alley_wall_10",
+   "road": 5.93,
+   "barrier": 2.93,
+   "route": 99.0,
+   "pit": 99.0
+  },
+  {
+   "source": "landmark",
+   "asset": "riot-alley-stand",
+   "id": "alley_wall_11",
+   "road": 5.83,
+   "barrier": 2.83,
+   "route": 99.0,
+   "pit": 99.0
+  },
+  {
+   "source": "landmark",
+   "asset": "riot-alley-stand",
+   "id": "alley_wall_12",
+   "road": 5.93,
+   "barrier": 2.93,
+   "route": 99.0,
+   "pit": 99.0
+  },
+  {
+   "source": "landmark",
+   "asset": "riot-alley-stand",
+   "id": "alley_wall_13",
+   "road": 5.31,
+   "barrier": 2.31,
+   "route": 99.0,
+   "pit": 99.0
+  },
+  {
+   "source": "landmark",
+   "asset": "riot-stand-e",
+   "id": "ring_stand_1",
+   "road": 8.61,
+   "barrier": 5.61,
+   "route": 99.0,
+   "pit": 99.0
+  },
+  {
+   "source": "landmark",
+   "asset": "riot-stand-f",
+   "id": "ring_stand_2",
+   "road": 8.26,
+   "barrier": 5.26,
+   "route": 99.0,
+   "pit": 99.0
+  },
+  {
+   "source": "landmark",
+   "asset": "riot-stand-e",
+   "id": "ring_stand_3",
+   "road": 8.61,
+   "barrier": 5.61,
+   "route": 99.0,
+   "pit": 99.0
+  },
+  {
+   "source": "landmark",
+   "asset": "riot-stand-f",
+   "id": "ring_stand_4",
+   "road": 8.26,
+   "barrier": 5.26,
+   "route": 99.0,
+   "pit": 99.0
+  },
+  {
+   "source": "landmark",
+   "asset": "riot-stand-f",
+   "id": "ring_stand_5",
+   "road": 8.16,
+   "barrier": 5.16,
+   "route": 99.0,
+   "pit": 99.0
+  },
+  {
+   "source": "landmark",
+   "asset": "riot-stand-e",
+   "id": "ring_stand_6",
+   "road": 8.5,
+   "barrier": 5.5,
+   "route": 99.0,
+   "pit": 99.0
+  },
+  {
+   "source": "landmark",
+   "asset": "riot-stand-f",
+   "id": "ring_stand_7",
+   "road": 8.15,
+   "barrier": 5.15,
+   "route": 99.0,
+   "pit": 99.0
+  },
+  {
+   "source": "landmark",
+   "asset": "riot-stand-e",
+   "id": "ring_stand_8",
+   "road": 8.5,
+   "barrier": 5.5,
+   "route": 99.0,
+   "pit": 85.8
+  },
+  {
+   "source": "landmark",
+   "asset": "riot-stand-f",
+   "id": "ring_stand_9",
+   "road": 8.15,
+   "barrier": 5.15,
+   "route": 99.0,
+   "pit": 70.5
+  },
+  {
+   "source": "landmark",
+   "asset": "riot-stand-e",
+   "id": "ring_stand_10",
+   "road": 8.93,
+   "barrier": 5.93,
+   "route": 99.0,
+   "pit": 53.63
+  },
+  {
+   "source": "landmark",
+   "asset": "riot-stand-f",
+   "id": "ring_stand_11",
+   "road": 8.65,
+   "barrier": 5.65,
+   "route": 99.0,
+   "pit": 32.77
+  },
+  {
+   "source": "landmark",
+   "asset": "riot-stand-e",
+   "id": "finale_stand_1",
+   "road": 8.05,
+   "barrier": 5.05,
+   "route": 99.0,
+   "pit": 18.81
+  },
+  {
+   "source": "landmark",
+   "asset": "riot-stand-f",
+   "id": "finale_stand_2",
+   "road": 8.33,
+   "barrier": 5.33,
+   "route": 99.0,
+   "pit": 9.56
+  },
+  {
+   "source": "landmark",
+   "asset": "riot-stand-e",
+   "id": "finale_stand_3",
+   "road": 9.0,
+   "barrier": 6.0,
+   "route": 99.0,
+   "pit": 5.28
+  },
+  {
+   "source": "landmark",
+   "asset": "riot-stand-e",
+   "id": "finale_stand_4",
+   "road": 9.0,
+   "barrier": 6.0,
+   "route": 99.0,
+   "pit": 0.0
+  },
+  {
+   "source": "landmark",
+   "asset": "riot-stand-f",
+   "id": "finale_stand_5",
+   "road": 8.65,
+   "barrier": 5.65,
+   "route": 99.0,
+   "pit": 0.8
+  },
+  {
+   "source": "landmark",
+   "asset": "riot-stand-e",
+   "id": "finale_stand_6",
+   "road": 9.0,
+   "barrier": 6.0,
+   "route": 99.0,
+   "pit": 23.09
+  },
+  {
+   "source": "landmark",
+   "asset": "riot-stand-f",
+   "id": "finale_stand_7",
+   "road": 8.33,
+   "barrier": 5.33,
+   "route": 99.0,
+   "pit": 8.87
+  },
+  {
+   "source": "landmark",
+   "asset": "riot-stand-e",
+   "id": "finale_stand_8",
+   "road": 7.98,
+   "barrier": 4.98,
+   "route": 99.0,
+   "pit": 8.74
+  },
+  {
+   "source": "landmark",
+   "asset": "riot-stand-f",
+   "id": "finale_stand_9",
+   "road": 8.57,
+   "barrier": 5.57,
+   "route": 99.0,
+   "pit": 14.19
+  },
+  {
+   "source": "landmark",
+   "asset": "riot-stand-e",
+   "id": "finale_stand_10",
+   "road": 9.0,
+   "barrier": 6.0,
+   "route": 99.0,
+   "pit": 28.3
+  },
+  {
+   "source": "landmark",
+   "asset": "riot-stand-f",
+   "id": "finale_stand_11",
+   "road": 8.57,
+   "barrier": 5.57,
+   "route": 99.0,
+   "pit": 30.08
+  },
+  {
+   "source": "landmark",
+   "asset": "riot-stand-f",
+   "id": "finale_stand_12",
+   "road": 7.94,
+   "barrier": 4.94,
+   "route": 99.0,
+   "pit": 30.85
+  },
+  {
+   "source": "landmark",
+   "asset": "riot-stand-g",
+   "id": "mid_stand-g_1",
+   "road": 11.22,
+   "barrier": 8.22,
+   "route": 99.0,
+   "pit": 99.0
+  },
+  {
+   "source": "landmark",
+   "asset": "riot-stand-g",
+   "id": "mid_stand-g_2",
+   "road": 10.81,
+   "barrier": 7.81,
+   "route": 34.11,
+   "pit": 99.0
+  }
+ ],
+ "cathedral_of_ash": [
+  {
+   "source": "life",
+   "asset": "crowd-cath-stand-a",
+   "id": "stand_crowd_0",
+   "road": 12.36,
+   "barrier": 8.36,
+   "route": 99.0,
+   "pit": 45.78
+  },
+  {
+   "source": "life",
+   "asset": "crowd-cath-stand-b",
+   "id": "stand_crowd_1",
+   "road": 12.59,
+   "barrier": 8.59,
+   "route": 99.0,
+   "pit": 45.79
+  },
+  {
+   "source": "life",
+   "asset": "crowd-cath-stand-a",
+   "id": "stand_crowd_2",
+   "road": 12.58,
+   "barrier": 8.58,
+   "route": 99.0,
+   "pit": 45.78
+  },
+  {
+   "source": "life",
+   "asset": "crowd-cath-stand-b",
+   "id": "stand_crowd_3",
+   "road": 12.59,
+   "barrier": 8.59,
+   "route": 99.0,
+   "pit": 37.99
+  },
+  {
+   "source": "life",
+   "asset": "crowd-cath-stand-a",
+   "id": "stand_crowd_4",
+   "road": 12.58,
+   "barrier": 8.58,
+   "route": 99.0,
+   "pit": 28.85
+  },
+  {
+   "source": "life",
+   "asset": "crowd-cath-b",
+   "id": "crowd_1",
+   "road": 12.3,
+   "barrier": 8.3,
+   "route": 99.0,
+   "pit": 99.0
+  },
+  {
+   "source": "life",
+   "asset": "crowd-cath-a",
+   "id": "crowd_2",
+   "road": 6.52,
+   "barrier": 2.52,
+   "route": 99.0,
+   "pit": 99.0
+  },
+  {
+   "source": "life",
+   "asset": "crowd-cath-b",
+   "id": "crowd_3",
+   "road": 6.52,
+   "barrier": 2.52,
+   "route": 99.0,
+   "pit": 99.0
+  },
+  {
+   "source": "life",
+   "asset": "crowd-cath-b",
+   "id": "crowd_4",
+   "road": 6.11,
+   "barrier": 2.11,
+   "route": 99.0,
+   "pit": 99.0
+  },
+  {
+   "source": "life",
+   "asset": "crowd-cath-a",
+   "id": "crowd_5",
+   "road": 5.7,
+   "barrier": 1.7,
+   "route": 99.0,
+   "pit": 99.0
+  },
+  {
+   "source": "life",
+   "asset": "crowd-cath-a",
+   "id": "crowd_6",
+   "road": 7.12,
+   "barrier": 3.12,
+   "route": 99.0,
+   "pit": 99.0
+  },
+  {
+   "source": "life",
+   "asset": "crowd-cath-b",
+   "id": "crowd_7",
+   "road": 7.12,
+   "barrier": 3.12,
+   "route": 99.0,
+   "pit": 99.0
+  },
+  {
+   "source": "life",
+   "asset": "crowd-cath-a",
+   "id": "crowd_8",
+   "road": 5.99,
+   "barrier": 1.99,
+   "route": 99.0,
+   "pit": 99.0
+  },
+  {
+   "source": "life",
+   "asset": "crowd-cath-b",
+   "id": "crowd_9",
+   "road": 6.0,
+   "barrier": 2.0,
+   "route": 99.0,
+   "pit": 99.0
+  },
+  {
+   "source": "life",
+   "asset": "crowd-cath-b",
+   "id": "crowd_10",
+   "road": 6.02,
+   "barrier": 2.02,
+   "route": 99.0,
+   "pit": 99.0
+  },
+  {
+   "source": "life",
+   "asset": "crowd-cath-a",
+   "id": "crowd_11",
+   "road": 6.02,
+   "barrier": 2.02,
+   "route": 99.0,
+   "pit": 99.0
+  },
+  {
+   "source": "life",
+   "asset": "crowd-cath-b",
+   "id": "crowd_12",
+   "road": 9.2,
+   "barrier": 5.2,
+   "route": 99.0,
+   "pit": 99.0
+  },
+  {
+   "source": "life",
+   "asset": "crowd-cath-b",
+   "id": "crowd_13",
+   "road": 7.81,
+   "barrier": 3.81,
+   "route": 6.27,
+   "pit": 99.0
+  },
+  {
+   "source": "life",
+   "asset": "crowd-cath-b",
+   "id": "crowd_14",
+   "road": 31.71,
+   "barrier": 27.71,
+   "route": 99.0,
+   "pit": 54.88
+  },
+  {
+   "source": "landmark",
+   "asset": "cath-stand-a",
+   "id": "stand_1",
+   "road": 11.33,
+   "barrier": 7.33,
+   "route": 99.0,
+   "pit": 45.15
+  },
+  {
+   "source": "landmark",
+   "asset": "cath-stand-b",
+   "id": "stand_2",
+   "road": 11.95,
+   "barrier": 7.95,
+   "route": 99.0,
+   "pit": 45.15
+  },
+  {
+   "source": "landmark",
+   "asset": "cath-stand-a",
+   "id": "stand_3",
+   "road": 11.95,
+   "barrier": 7.95,
+   "route": 99.0,
+   "pit": 45.15
+  },
+  {
+   "source": "landmark",
+   "asset": "cath-stand-b",
+   "id": "stand_4",
+   "road": 11.95,
+   "barrier": 7.95,
+   "route": 99.0,
+   "pit": 36.69
+  },
+  {
+   "source": "landmark",
+   "asset": "cath-stand-a",
+   "id": "stand_5",
+   "road": 11.95,
+   "barrier": 7.95,
+   "route": 99.0,
+   "pit": 27.73
+  }
+ ],
+ "machine_reign": [
+  {
+   "source": "life",
+   "asset": "crowd-tf-a",
+   "id": "deck_climb_1",
+   "road": 18.02,
+   "barrier": 14.02,
+   "route": 99.0,
+   "pit": 99.0
+  },
+  {
+   "source": "life",
+   "asset": "crowd-tf-b",
+   "id": "deck_finale_1",
+   "road": 99.0,
+   "barrier": 99.0,
+   "route": 99.0,
+   "pit": 99.0
+  },
+  {
+   "source": "life",
+   "asset": "crowd-tf-a",
+   "id": "crowd_1",
+   "road": 6.42,
+   "barrier": 2.42,
+   "route": 99.0,
+   "pit": 18.77
+  },
+  {
+   "source": "life",
+   "asset": "crowd-tf-b",
+   "id": "crowd_2",
+   "road": 6.42,
+   "barrier": 2.42,
+   "route": 99.0,
+   "pit": 11.92
+  },
+  {
+   "source": "life",
+   "asset": "crowd-tf-b",
+   "id": "crowd_3",
+   "road": 6.42,
+   "barrier": 2.42,
+   "route": 99.0,
+   "pit": 8.54
+  },
+  {
+   "source": "life",
+   "asset": "crowd-tf-a",
+   "id": "crowd_4",
+   "road": 6.42,
+   "barrier": 2.42,
+   "route": 99.0,
+   "pit": 98.65
+  },
+  {
+   "source": "life",
+   "asset": "crowd-tf-b",
+   "id": "crowd_5",
+   "road": 6.42,
+   "barrier": 2.42,
+   "route": 99.0,
+   "pit": 64.84
+  },
+  {
+   "source": "life",
+   "asset": "crowd-tf-a",
+   "id": "crowd_6",
+   "road": 6.42,
+   "barrier": 2.42,
+   "route": 99.0,
+   "pit": 31.44
+  },
+  {
+   "source": "life",
+   "asset": "crowd-tf-b",
+   "id": "crowd_7",
+   "road": 6.42,
+   "barrier": 2.42,
+   "route": 99.0,
+   "pit": 8.2
+  },
+  {
+   "source": "life",
+   "asset": "crowd-tf-b",
+   "id": "crowd_8",
+   "road": 6.42,
+   "barrier": 2.42,
+   "route": 99.0,
+   "pit": 16.54
+  }
+ ],
+ "frostfire_run": [
+  {
+   "source": "life",
+   "asset": "crowd-ff-b",
+   "id": "crowd_1",
+   "road": 10.43,
+   "barrier": 6.43,
+   "route": 27.41,
+   "pit": 99.0
+  },
+  {
+   "source": "life",
+   "asset": "crowd-ff-a",
+   "id": "crowd_2",
+   "road": 7.24,
+   "barrier": 3.24,
+   "route": 37.36,
+   "pit": 99.0
+  },
+  {
+   "source": "life",
+   "asset": "crowd-ff-b",
+   "id": "crowd_3",
+   "road": 6.62,
+   "barrier": 2.62,
+   "route": 25.36,
+   "pit": 99.0
+  },
+  {
+   "source": "life",
+   "asset": "crowd-ff-a",
+   "id": "crowd_4",
+   "road": 4.25,
+   "barrier": 0.25,
+   "route": 30.97,
+   "pit": 99.0
+  },
+  {
+   "source": "life",
+   "asset": "crowd-ff-a",
+   "id": "crowd_5",
+   "road": 5.81,
+   "barrier": 1.81,
+   "route": 99.0,
+   "pit": 99.0
+  },
+  {
+   "source": "life",
+   "asset": "crowd-ff-b",
+   "id": "crowd_6",
+   "road": 16.27,
+   "barrier": 12.27,
+   "route": 99.0,
+   "pit": 99.0
+  },
+  {
+   "source": "life",
+   "asset": "crowd-ff-b",
+   "id": "crowd_7",
+   "road": 9.97,
+   "barrier": 5.97,
+   "route": 38.28,
+   "pit": 99.0
+  },
+  {
+   "source": "life",
+   "asset": "crowd-ff-a",
+   "id": "crowd_8",
+   "road": 9.97,
+   "barrier": 5.97,
+   "route": 29.71,
+   "pit": 99.0
+  },
+  {
+   "source": "life",
+   "asset": "crowd-ff-a",
+   "id": "crowd_9",
+   "road": 11.48,
+   "barrier": 7.48,
+   "route": 99.0,
+   "pit": 99.0
+  },
+  {
+   "source": "life",
+   "asset": "crowd-ff-a",
+   "id": "crowd_10",
+   "road": 8.1,
+   "barrier": 4.1,
+   "route": 99.0,
+   "pit": 99.0
+  },
+  {
+   "source": "life",
+   "asset": "crowd-ff-b",
+   "id": "crowd_11",
+   "road": 7.0,
+   "barrier": 3.0,
+   "route": 99.0,
+   "pit": 99.0
+  },
+  {
+   "source": "life",
+   "asset": "crowd-ff-b",
+   "id": "crowd_12",
+   "road": 99.0,
+   "barrier": 99.0,
+   "route": 99.0,
+   "pit": 99.0
+  },
+  {
+   "source": "life",
+   "asset": "crowd-ff-a",
+   "id": "crowd_13",
+   "road": 99.0,
+   "barrier": 99.0,
+   "route": 99.0,
+   "pit": 99.0
+  },
+  {
+   "source": "life",
+   "asset": "crowd-ff-b",
+   "id": "crowd_14",
+   "road": 23.66,
+   "barrier": 19.66,
+   "route": 99.0,
+   "pit": 90.02
+  },
+  {
+   "source": "landmark",
+   "asset": "ff-stand-a",
+   "id": "start_stand_1",
+   "road": 7.29,
+   "barrier": 3.29,
+   "route": 99.0,
+   "pit": 12.93
+  },
+  {
+   "source": "landmark",
+   "asset": "ff-stand-b",
+   "id": "start_stand_2",
+   "road": 8.41,
+   "barrier": 4.41,
+   "route": 99.0,
+   "pit": 38.92
+  },
+  {
+   "source": "landmark",
+   "asset": "ff-stand-a",
+   "id": "start_stand_3",
+   "road": 9.54,
+   "barrier": 5.54,
+   "route": 99.0,
+   "pit": 62.1
+  },
+  {
+   "source": "landmark",
+   "asset": "ff-stand-b",
+   "id": "start_stand_4",
+   "road": 10.1,
+   "barrier": 6.1,
+   "route": 99.0,
+   "pit": 62.1
+  },
+  {
+   "source": "landmark",
+   "asset": "ff-stand-a",
+   "id": "start_stand_5",
+   "road": 10.1,
+   "barrier": 6.1,
+   "route": 99.0,
+   "pit": 40.64
+  },
+  {
+   "source": "landmark",
+   "asset": "ff-stand-b",
+   "id": "start_stand_6",
+   "road": 10.1,
+   "barrier": 6.1,
+   "route": 99.0,
+   "pit": 22.4
+  },
+  {
+   "source": "landmark",
+   "asset": "ff-stand-b",
+   "id": "maw_stand_1",
+   "road": 12.77,
+   "barrier": 8.77,
+   "route": 35.37,
+   "pit": 99.0
+  },
+  {
+   "source": "landmark",
+   "asset": "ff-stand-a",
+   "id": "maw_stand_2",
+   "road": 8.6,
+   "barrier": 4.6,
+   "route": 12.69,
+   "pit": 99.0
+  },
+  {
+   "source": "landmark",
+   "asset": "ff-stand-b",
+   "id": "descent_crowd_1",
+   "road": 14.52,
+   "barrier": 10.52,
+   "route": 99.0,
+   "pit": 99.0
+  },
+  {
+   "source": "landmark",
+   "asset": "ff-stand-a",
+   "id": "descent_crowd_2",
+   "road": 14.6,
+   "barrier": 10.6,
+   "route": 99.0,
+   "pit": 99.0
+  },
+  {
+   "source": "landmark",
+   "asset": "ff-stand-b",
+   "id": "descent_crowd_3",
+   "road": 14.6,
+   "barrier": 10.6,
+   "route": 99.0,
+   "pit": 99.0
+  },
+  {
+   "source": "landmark",
+   "asset": "ff-stand-a",
+   "id": "descent_crowd_4",
+   "road": 14.6,
+   "barrier": 10.6,
+   "route": 99.0,
+   "pit": 99.0
+  },
+  {
+   "source": "landmark",
+   "asset": "ff-stand-b",
+   "id": "descent_crowd_5",
+   "road": 14.24,
+   "barrier": 10.24,
+   "route": 99.0,
+   "pit": 45.66
+  },
+  {
+   "source": "landmark",
+   "asset": "ff-stand-b",
+   "id": "leap_crowd_1",
+   "road": 29.17,
+   "barrier": 25.17,
+   "route": 9.1,
+   "pit": 99.0
+  }
+ ]
+}

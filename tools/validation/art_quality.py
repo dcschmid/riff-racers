@@ -160,10 +160,14 @@ def check_driver_clips(mesh, clips, required):
 def main():
     parser = argparse.ArgumentParser(); parser.add_argument('paths', nargs='*', type=Path)
     parser.add_argument('--output', type=Path, default=ROOT/'build/evidence/art-quality.json')
-    args = parser.parse_args(); reports = []
+    args = parser.parse_args(); reports = []; failures = []
     for p in args.paths or sorted((ROOT/'assets/processed').rglob('*.glb')):
         category = 'wheels' if 'wheel' in p.stem else next((c for c in ('drivers','karts') if c in p.parts), 'environment')
-        reports.append(inspect(p, category))
+        try: reports.append(inspect(p, category))
+        except (ValueError, KeyError, IndexError, OSError) as error: failures.append((p, error))
+    if failures:
+        for p, error in failures: print('ART QUALITY FAIL:', p, '-', error.__class__.__name__ + ':', error)
+        raise SystemExit(1)
     for p in (ROOT/'assets/blender').rglob('*.lods.json'):
         check_lods(json.loads(p.read_text()))
     args.output.parent.mkdir(parents=True, exist_ok=True)

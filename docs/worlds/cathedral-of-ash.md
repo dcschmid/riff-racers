@@ -4,7 +4,7 @@ Registry id `cathedral_of_ash` (display name **Cathedral Circuit** since the reb
 (plus `cathedral_cuts.py`, `cathedral_pit.py` and the `cathedral_dress_*.py` modules) · `record_layout` 2.
 
 A moonlit gothic ruin at night: a lap of 2521 m over four levels (ground, the raised apse, the gallery plateau at 15 m, the dive back to the nave), 394 nodes,
-steepest grade 8.6 %, two shortcuts, two jumps and a pit lane. The old track (1324 m, Doom Gates, Crypt Drop) was replaced in place; its handover is
+steepest grade 6.2 % (8.6 % before the C03-T01 flow pass), two shortcuts, two jumps and a pit lane. The old track (1324 m, Doom Gates, Crypt Drop) was replaced in place; its handover is
 [../handover-track-3.md](../handover-track-3.md).
 
 ## Layout
@@ -15,9 +15,9 @@ steepest grade 8.6 %, two shortcuts, two jumps and a pit lane. The old track (13
 | `north_transept` | 24-63 | 195 m | a left bend, a snaking S through broken side halls and arch gates; `transept_boost` pad |
 | `grand_apse` | 64-97 | 339 m | the half-circle sweep on a raised viaduct (rise 5.4 m); the apse wall of 15 stained-glass bays stands on the outside of the bend, the winged guardian statue on the sight line from the apex; `apse_boost` pad |
 | `south_transept` | 98-122 | 191 m | flowing counter-bends with ruin walls and an arch gate |
-| `cloister` | 123-147 | 120 m | the courtyard ring (arcade bays, trees, the well); `cloister_boost` pad; **Cloister Cut** through the middle |
+| `cloister` | 123-147 | 120 m | the courtyard ring (16 m wide, arcade bays, trees, the well); `cloister_boost` pad; **Cloister Cut** through the middle |
 | `ruined_gallery` | 148-285 | 745 m | a U-turn, the long climb to the gallery plateau (4 m), the gallery loop; **Broken Gallery** over the collapsed bay; the plateau with the **Ruin Gap** jump |
-| `bell_tower` | 286-321 | 265 m | the drop from the plateau (4.8 m), the dive with the `flank_boost` pad, the **Bell Tower Jump** over the broken bridge, the Bell Tower dead ahead |
+| `bell_tower` | 286-321 | 265 m | the drop from the plateau (5.2 m, eased over 110 m), the dive with the `flank_boost` pad, the **Bell Tower Jump** over the broken bridge, the Bell Tower dead ahead |
 | `final_nave` | 322-388 | 374 m | a bend, the long run west, the finale chicane back into the nave, the pit entry before it; `final_boost` pad |
 | `pit` | 389-394 | 36 m | the pit lane stretch before the start |
 
@@ -49,8 +49,8 @@ The sides swap between the two jumps. `special.lua` lets the AI choose by skill 
 
 ## Pit lane
 
-A pit lane in the finale (`cathedral_pit.py`, `pit_data.build`): the entry 90 m before the finale chicane, a one-way lane with six bays (pitch 10 m) and a merge back onto the start
-straight with a flared exit. The lane description is the Razorline one (`PIT` dict), adapted: entry/exit gantries with lit text, bay signs 1-6, walls, lamps and crew.
+A pit lane in the finale (`cathedral_pit.py`, `pit_data.build`): the entry 90 m before the finale chicane, a one-way lane with twelve bays (pitch 10 m; since 2026-12-08 the south loop lies 36 m further out so the bay row can grow backwards, 420 m of lane, merge unchanged) and a merge back onto the start
+straight with a flared exit. The lane description is the Razorline one (`PIT` dict), adapted: entry/exit gantries with lit text, bay signs 1-12, walls, lamps and crew.
 It has no pit-stop gameplay yet (later hooks only); `tests/cathedral_pit.lua` (75 assertions) checks the entry and exit windows and the bay geometry,
 `tests/cathedral_exploit.lua` (29) the anti-exploit rules (the lane cannot be used to gain a lap or skip a gate). `./tools/defold pit-probe --track cathedral_of_ash` drives the lane in the real engine.
 
@@ -58,7 +58,7 @@ It has no pit-stop gameplay yet (later hooks only); `tests/cathedral_pit.lua` (7
 
 * **Mood**: night, blue-violet stone (road `[.23,.24,.31]`), warm torch and brazier pools, stained glass as the coloured emissives, a high moon, fog and bloom. Same technology as the other
   tracks, other numbers: the `look` table in `game/worlds/metal/cathedral_of_ash/overlay.lua` (exposure 1.10, saturation .94, bloom .72/.10, cool hemisphere light, stone road with sheen and detail).
-* **Landmarks** (the hero silhouettes, placed relative to the lap): the nave arcade (rib arches with chandeliers, maroon banners with lit crosses on every second pier) with the rose wall at its end, the start gantry and pilgrim stands, the Grand Apse wall with the winged
+* **Landmarks** (the hero silhouettes, placed relative to the lap): the nave arcade (rib arches with chandeliers, maroon banners with a lit organ-pipe mark (three pipes; it was a cross until Sprint 6 C03-T02) on every second pier) with the rose wall at its end, the start gantry and pilgrim stands, the Grand Apse wall with the winged
   guardian statue, the cloister gate and well, the Bell Tower at the foot of the east straight, the far ring of spires. Every landmark is placed where the chase camera looks (it sees about
   12 degrees above the horizon and 300 m ahead): the statue stands on the sight line from the apex, the tower dead ahead from the plateau.
 * **Sky**: the generated `cathedral-vault` cubemap (moon, cloud banks, three skyline layers with lit windows and a few watch fires), `tools/render_audit/skyboxes.py cathedral_vault`.
@@ -142,6 +142,83 @@ A synthesised bell (`tools/audio_pipeline/bell.py`, recipe `bell_toll`) tolls at
 ### Performance
 
 Colliders 1138 of 1400. Frame time on the real GPU (Radeon 780M, 1080p, HIGH): 151-179 fps at the nave, apse, cloister, both trap sites and the Bell Tower (`docs/verification.md`). The pass adds 16 kit modules (`assets/blender/metal/README.md`) and life entries for the hazard hardware, the lanterns, the bats and the plumes; the baked chunks grow by the masonry only.
+
+## Flow pass (Sprint 6 C03-T01, 2026-12-18)
+
+Three changes (the first two in `tools/asset_import/tracks/cathedral_of_ash.py`, the organ banks in `cathedral_dress_nave.py`; the pads of point 3 were dropped); the centre line (plan view), the node count (394), speed caps, gates, hazards, ramps, both shortcuts, the pit lane and the lap length (2521 m) are untouched.
+
+**1. Height profile.** The generator laid each climb and descent as one straight rise, so the slope changed in one node: 8.6 percentage points at both ends of the tower drop (nodes 297 and 301), 6.1 at the foot of the
+final descent (352), 5.0 at the mouth of the Cloister (122), at the Broken Gallery fork (188) and at the start of the flank dive (316), 4.3 in the first transept bends. `HEIGHT_EASE` now re-profiles six windows with
+`ease_grade` (`layout_path.py`): the grade ramps in, holds and ramps out between the same end heights (windows 31-44, 108-122, 176-188, 229-249, 291-302 for the tower drop and 316-352 from the landing to the foot of the final
+descent; 100 nodes change height by at most 1.8 m). The windows end on the fork nodes, the ramps and the landing zones stay flat, and the Cloister ring stays one level (`tests/cathedral_circuit.lua`). The largest grade step of the
+lap is 2.8 points (before 8.6), the steepest grade 6.2 % (before 8.6 %). The tower drop starts about 50 m earlier (node 291) and is gentler; the plateau crest hides the road behind it from 94-98 m ahead instead of 62 m, and
+the Bell Tower Jump ramp (node 305) is still reached on the flat. A flight check on the node height line found no airborne tick before or after at 24-38 m/s: the pass smooths the shape, it did not fix a hop.
+
+**2. Cloister ring 14 -> 16 m** (`RING_WIDTH`, nodes 123-147). The ring (R 24, cap 20) was the narrowest road of the lap. In a 12-kart race (seed 731, three laps) the baseline logged three wall contacts, one of them at its mouth (node 123: 24.8 m/s into the 20 m/s corner, on the outside of the bend); after the height pass alone two of three were there. With the
+wider ring the same race had no wall contact at all (and no recovery, 12 of 12 finished). The narrowest road is now 15 m. The speed caps stay: this is room, not a change of the corner.
+
+**3. Decision pads: tried, not kept.** Two rectangular pads for the two long stretches without a decision (`apse_outer_boost` on the outside of the Apse sweep, node 75; `run_edge_boost` on the right edge of the west run, node 343;
+9 x 3.6 m, strength 10 for 1.0 s) were built and raced. Same 12-kart race (seed 731, three laps), only the pads differ: without them two identical runs (spread 16.0 s, no wall contact, no reset); with them the spread was 29-31 s, one reset,
+three wall contacts (two at the debris of node 180) and the two runs no longer matched. They were removed again (the generator keeps a comment); decisions for those stretches are a T10 task and need a different design.
+
+**4. Organ banks as scenery** (a pure prop change, the road is as in 1 and 2). Two `cath-organ-shutter-frame` / `cath-organ-shutter` pairs (A07 modules, scale 1.7, pipes standing in the opening) on the outside of the last corner (`organ()` in `cathedral_dress_nave.py`; a third
+bank had no room beside the pit lane). They are static: no collision box and no motion. The road of the "Orgel-Haarnadel" was not rebuilt (the 128-degree corner after the finale chicane is the nearest thing to a hairpin); the sliding
+shutters as hazard H3 are a later package.
+
+Not changed in the curvature: a trial with spiral transitions on the three Cloister arcs (heading and end pose kept, 25 nodes as before) lowered the largest curvature step in the ring only from 0.0094 to 0.0084 1/m^2, because
+25 nodes at 5.4 m spacing cannot resolve a spiral, and it made the tightest radius smaller (23.9 m to 22.6 m). It was dropped. The arcs therefore still join without transition curves, which is how all five tracks are built, and no kart
+needed a recovery there. Evidence: `REPORTS/C03-T01_TASK_REPORT.md` of the Sprint 6 track package.
+
+## Light and emblem pass (Sprint 6 C03-T02, 2026-12-18)
+
+Three areas, two visible changes each, no change to the road, the gates, the hazards, the pads or the pit lane.
+
+* **Emblem.** The package rule says no real sacred symbols; the banners and flags carried a cross. `tools/asset_import/emblem_swap.py` moves the boxes of the cross in place (vertex count, indices, normals, colours, node names unchanged): three organ pipes of
+  rising and falling height on the 8 `nave_banner` and on `cath-banner-a`, two pipes on `cath-flag-a/-b` (the animated flags on the plateau, the galleries and the Cloister). The nave banners are baked into the chunk GLBs (`metal-circuit-c01/c02_nave`), so they needed an
+  `assets build --track cathedral_of_ash`; the flags are separate life entries.
+* **Six static light pools** (`story_pools` in `cathedral_dress.py`; 17 -> 23 in `track.json`), palette Amethyst [.62,.46,1.0] / Candle Gold [1,.74,.30] / Cold Silver [.78,.84,.96] (Cold Silver had no use before). They hang high or stand outside the barrier line, no blink, no
+  strobe, music shading as the older pools (energy .1-.2, pulse .05-.1), priorities 2.1-2.3 (start gantry 3.0, pit work lights 2.4-2.7).
+  Entrance: amethyst in the nave (node `nave_portal` + 40 m, y 11, r 24, 1.6) and the emblem. Setpiece (Ruin Gap): gold over the landing platform (`gap_ramp` + 47 m, 6 m over the deck, r 20, 2.7), amethyst outside the left edge of the gap (r 20, 2.2).
+  Finish: gold and amethyst over the two organ banks (5 m, r 20, 2.6), cold silver as the guide light of the pit mouth (12 m into the lane, 6.5 m, r 14, 2.0).
+* **Candle light instead of fire** (owner go-ahead; rule "Kerzenlicht-Aequivalente ohne echtes Feuer nahe Strecke"). `tools/asset_import/candle_swap.py` squashes the flame geometry of `cath-torch` (69 stands), `cath-brazier` (14) and `flame-nave` (34 animated entries) in place
+  to 40 % height and 85 % width and recolours it Candle Gold with a pale core: a low, steady lamp lens instead of a tall orange teardrop (vertex counts, indices and the stone parts unchanged; the accessor bounds are recomputed because the glTF validator rejects stale ones). The
+  torches and braziers are baked into the chunks (`assets build`). The `flame-nave` life entries now `pulse` slowly (10 %, no flicker, no squash, no flare when a kart passes), `fx.lua` has no embers/smoke rule for `flame-nave` any more (the two tests that used it as the fx source now
+  use `smoke-plume` / `flame-big`), and the light rules of torch and brazier are candle gold (1, .72, .32) with flicker .03 (was .2). Left as they were: the six `smoke-plume` ruin plumes 34-40 m beside the road (distant atmosphere, and they are the Cathedral's fx source for the co-op tests) and the
+  two gargoyle `flame-jet` hazards (a game mechanic with its warning, not decoration).
+* **Cross audit.** A scan of every `cath-*` GLB for a vertical bar crossed by a wider horizontal bar of the same colour finds only the two old emblems (now swapped) and two false hits (the balcony pillars and the belfry slats with their rail of the Bell Tower). The rose
+  wall is a round window of coloured glass and the guardian statue has wings and a gold halo; neither shows a cross (engine pictures `audit_rose_wall`, `audit_statue`).
+* Not done on purpose: speakers in niches, a choir gallery module and drip/organ hazards are other packages
+  (T03, T11, T12). Sprint 17 beat sync is not started.
+
+Evidence: `REPORTS/C03-T02_TASK_REPORT.md` of the Sprint 6 track package (before/after pictures at 1280x720, clear and rain, 12 karts on the road).
+
+## Stage pass (Sprint 6 C03-T03, 2026-12-18)
+
+The Grand Apse got a hero setpiece, a choir stage, and four freestanding speaker niches beside it. Both are the project's own geometry, modelled in the live Blender MCP session (no asset library, no external pack, so no licence gate; registry id `cathedral-choir-stage-c03-t03`).
+
+| Asset | Size (m) | Triangles | Contents |
+|---|---|---|---|
+| `cath-choir-stage` | 23.2 x 11.6 x 11.9 | 2,005 | stone deck with two front steps, three pointed-arch niches with speaker stacks (octagonal silver rings, dark caps) and stained-glass heads (amethyst, cobalt), a choir-gallery arcade of nine glass lancets under a crenellated parapet, two pylons with candle lenses, four rear buttresses, an iron lighting traverse (box truss, seven candle-gold lenses) |
+| `cath-speaker-niche` | 3.7 x 6.7 x 2.1 | 344 | gothic niche, two-cabinet speaker stack, glass head, candle lens on top (scale 1.3 in the track) |
+
+Both use the kit contract (one `Surface` material, COLOR_0 only, alpha = surface code 0 emissive / .5 metal / .75 cabinet / 1 stone, no textures). The colours come from the existing kit palette (stone, dark iron, cabinet black, silver, gold, amethyst, cobalt, candle gold). There is no fire anywhere on it: the traverse and the pylons carry steady candle-gold lenses (the C03-T02 rule).
+
+- **Place:** inside the apse bend at the apex angle, 62 m from the apse centre, front towards the road. Measured from the road centre line, the stage footprint is 26.4 m clear of the road edge (more than a road width), the niches 32-33 m. All five are props beyond the barrier line and carry no collider, like the other apse props. `stage()` in `cathedral_dress_apse.py` runs before the piers, so the Placer's claims keep the piers, ruin walls and ground plates out of the footprint (two ruin walls and the ground plates re-tiled).
+- **Sight:** the stage is 11.9 m tall and stands inside the bend, so it never lies between a driver and the next piece of road. Against the statue (170.8, 461.3): only road nodes 69-71 have the stage box on the line to the statue, and there the statue is behind the kart and 180 m away; from nodes 84-100 the line is clear. The statue's own light rule (priority 2.8) must keep winning the shader's six pool slots, so the two new pools carry priority 1.5 (at 2.2 they took its slot and the statue lost 58 % of its contrast in the photo).
+- **Light:** two pools, amethyst (15 m high, 12 m in front of the stage, radius 22, intensity 1.0) and candle gold (13 m high at the stage, radius 13, intensity .9), 25 pools in total. A first try with the pool 6 m high at intensity 2.0 washed the stone out to white and hid the glass heads.
+- **Rebuild:** the stage is a baked landmark: `./tools/assets layout --track cathedral_of_ash --write`, `./tools/assets data`, `./tools/assets build --track cathedral_of_ash`, `./tools/defold build`. A pool change alone needs only the first two and the Defold build.
+
+## Stands and crowd pass (Sprint 6 C03-T04, 2026-12-19)
+
+**Inventory before the pass** (repo + pictures, `REPORTS/C03_T04_evidence/before/`): five grandstands `cath-stand-a/-b` (structure, 356 / 332 triangles, baked landmarks) on the east side of the start / finish straight, each with an animated people block (`crowd-cath-stand-a/-b`, 11.9k triangles, life entries); six pit stands (`cath-pit-stand`); 14 animated terraces (`crowd-cath-a/-b`) on stone balconies beside the raised roads and on the paving; no spectators along the nave. 19 moving crowd blocks of the 20 the budget allows (`docs/crowd-lod.md`). The stand crowd wore a rainbow (red, green, teal, blue, ochre shirts) and appeared as only two crowds, three times and twice.
+
+**What changed**
+- **Palette.** `tools/asset_import/crowd_palette.py` (idempotent, binary patch of the existing models, no geometry added) maps the saturated cloth colours of both stand crowds and of the stand banners onto Candle Gold / Amethyst / Cold Silver / Indigo; the dark robes, ivory, skin and hair stay.
+- **No clones.** Stands 3, 4 and 5 take `crowd-cath-stand-a2` / `-b2` (mirrored along the stand, palette shifted by two steps) and `-a3` (palette shifted by one step): five different stands, the same triangles per stand, three more factories (`presentation.json`, generated content), no more life entries.
+- **Static pilgrim terraces.** `cath-stand-arcade-a/-b/-c` (1,528 / 1,528 / 1,552 triangles, own Blender geometry): stone plinth with parapet and 19 hooded, raising or candle-bearing pilgrims in two rows. 11 of them stand behind two of every three nave arcade bays (7.8 m beyond the barrier line, behind the piers: seen through the pointed arches, the third bay stays open), one at the south end of the grandstand row. They are baked landmarks: no draw call of their own, no animation, no collider (like every prop beyond the barrier). A second wing north of the grandstands was dropped: the approach bends in from the east there and the crowd contract found the terrace 1.8 m inside the road.
+- **Dark corridors.** Nothing was added in the Cloister Cut, the Broken Gallery or the pit lane; the balcony terraces on the raised roads and the ground terraces are unchanged (14, same places).
+- **Not used:** AS15 (grandstand kit) and AS06 (posed humans): the project's own stand structure is already a 350-triangle module and the own crowd is richer than a static pack, so no external download (and no licence gate) was needed. AS07 / AS08 animated crowds: the existing life terraces already do the near-camera bobbing.
+- Budgets (`tools/validation/crowd_contract.py`): crowd blocks 19 / 20 (unchanged), block triangles unchanged, stand triangles up by about 20k.
 
 ## Integration, collision and world-life pass (2026-10-14)
 

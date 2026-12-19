@@ -7,6 +7,17 @@
 -- `burst` (a steam vent, an electric arc) is not a solid: it has the press cycle, and while it is live a kart inside its footprint loses speed (`penalty`) and is kicked sideways
 -- (`push`, m/s, toward the middle of the road), once per episode. Nothing stops the kart, so a hit costs a second and never the race.
 -- A hazard may carry `penalty` (a speed factor applied once per hit) on top of the push of the contact.
+-- `grate` (Sprint 6 I01-T10, Iron Chorus Hot Grates) is a strip of steel grating in the road that glows on the press cycle. It is not a solid and never a hit: while it is live
+-- a kart on the ground on it has less grip and traction (its `grip`, `steer` and `traction` multipliers, applied by track/zones.lua in the grip window), nothing else.
+-- A grate with `cue` "forge" (Sprint 6 I01-T12, Iron Chorus Forge Grates) is a steel lattice that shakes instead of glowing: the same cycle and footprint, a steering lock and a drag instead of a slide.
+-- A grate with `cue` "gravel" (Sprint 6 R02-T10, Razorline Riot Gravel & Dust) is a field of loose gravel on the edge of the deck: the same cycle, footprint and slots as a hot grate (grip .72, traction .8, a lateral limit,
+-- a drag), no glow; the audio plays the press cue set, the visual is a slab that rises out of the road.
+-- A grate with `cue` "rivets" (Sprint 6 R02-T12, Razorline Riot Deck Rivets, the finale bend) is a field of deck seams: the 12-beat cycle, grip .85, steering .88, drift charge .3 and NO drag (speed, traction 1): it taxes the drift,
+-- not the speed; the audio plays the press cue set, the visual is a strip that stands up out of the deck.
+-- A `gate` with a long, slow cycle (Sprint 6 R02-T11, Razorline Riot Cargo Sliders: 28 beats, a 2 s crawl in and a 2.4 s crawl back, `length` 2.4 m) is a cargo container on a rail: the same solid, a stopper to pass in front of or behind.
+-- `sweep` (Sprint 6 I01-T11, Iron Chorus Scaffold Sweeps) is a low light truss on a hub in the shoulder that turns about the vertical: through the cooldown it lies parked along the
+-- barrier (pointing back up the road, a kart fits between it and the wall), on the press cycle it creeps, swings `open` rad out across the marked side lane, holds and swings back.
+-- Solid all the time (the parked truss is a fixture like the wall: contact, no hit); a kart it meets while it moves or stands out is pushed off the truss and slowed once (`penalty`).
 local controller=require "game.core.kart.controller"
 local events=require "game.core.audio.events"
 local tuning=require "game.core.kart.tuning"
@@ -44,23 +55,55 @@ function M.stage(h,t)
     return "retract",u/h.retract
 end
 -- Pendulum: angle (rad) from the vertical, zero at the lowest point of the arc.
+-- A swing with a `telegraph` is a held hammer (Sprint 6 I01-T09, Iron Chorus Resonance Hammers): it uses the press cycle of M.stage. Through the idle it hangs cocked forward at
+-- `amplitude` (high above the karts), through the telegraph it winds up `windup` rad further and settles back, and through strike + extended + retract it makes one full swing:
+-- down through the low point (the end of the strike), up behind the pivot, down through the low point again (the end of the extended stage) and back to the cocked angle.
 function M.swing_angle(h,t)
-    return h.amplitude*math.sin((t-(h.offset or 0))/h.period*math.pi*2)
+    if not h.telegraph then return h.amplitude*math.sin((t-(h.offset or 0))/h.period*math.pi*2) end
+    local stage,u=M.stage(h,t)
+    if stage=="idle" then return h.amplitude end
+    if stage=="telegraph" then return h.amplitude+(h.windup or 0)*math.sin(u*math.pi) end
+    local swing=h.strike+h.extended+h.retract
+    local done=stage=="strike" and u*h.strike or stage=="extended" and h.strike+u*h.extended or h.strike+h.extended+u*h.retract
+    return h.amplitude*math.cos(done/swing*math.pi*2)
 end
 -- Where the bell is: metres along the road from the pivot line (+forward) and the height of its rim above the road.
 function M.swing_state(h,t)
-    local angle=h.amplitude*math.sin((t-(h.offset or 0))/h.period*math.pi*2)
+    local angle=M.swing_angle(h,t)
     return h.arm*math.sin(angle),h.pivot-h.arm*math.cos(angle)-h.drop
+end
+-- Sweep: angle (rad) of the truss from its parked line along the barrier, on the press cycle: 0 through the idle, a `creep` through the telegraph, out to `open` on the strike,
+-- held while extended, back on the retract.
+function M.sweep_angle(h,t)
+    local stage,u=M.stage(h,t)
+    if stage=="idle" then return 0 end
+    local creep=h.creep or 0
+    if stage=="telegraph" then return creep*smooth(u) end
+    if stage=="strike" then return creep+(h.open-creep)*smooth(u) end
+    if stage=="extended" then return h.open end
+    return h.open*smooth(1-u)
+end
+-- Where the truss is, in the road frame of its node (metres forward, metres lateral): the hub and the unit direction from the hub to the tip. Parked it points back up the road;
+-- a positive angle turns it toward the middle of the road (away from its wall, `side`).
+function M.sweep_state(h,t)
+    local a=M.sweep_angle(h,t)
+    return h.along,h.lateral,-math.cos(a),-h.side*math.sin(a)
 end
 -- How far (metres from the wall) a hazard's solid reaches at time t; 0 while it is harmless.
 -- A swing reports its full `reach` while the bell hangs low enough to hit a kart (that is what the AI looks at).
+-- A sweep reports the reach of its tip from the wall while it swings out, stands out and swings back (parked and creeping it stays on the shoulder).
 function M.extent(h,t)
+    if h.kind=="sweep" then
+        local stage=M.stage(h,t)
+        if stage=="idle" or stage=="telegraph" then return 0 end
+        return h.hub_in+h.arm*math.sin(M.sweep_angle(h,t))+h.radius
+    end
     if h.kind=="swing" then
         local _,bottom=M.swing_state(h,t)
         return bottom<(h.clear or 1.4) and h.reach or 0
     end
     local e=M.piston(h,t)
-    if h.kind=="press" or h.kind=="burst" then return e>=(h.solid or .7) and h.reach or 0 end
+    if h.kind=="press" or h.kind=="burst" or h.kind=="grate" then return e>=(h.solid or .7) and h.reach or 0 end
     return e>(h.creep or 0)/h.reach+.02 and e*h.reach or 0
 end
 function M.lane_active(lane,beat)
@@ -76,17 +119,24 @@ local function first_hit(session,id,h,k)
     events.emit(session.bus,"hazard_hit",{driver_id=id,hazard_id=h.id})
     return true
 end
--- Burst: a live footprint of `reach` metres from the wall and `length` along the road. A kart on the ground inside it is slowed and kicked toward the middle of the road once;
--- a kart in the air above it (a jump) is not touched.
+-- The floor footprint of a burst or a grate: `reach` metres from the wall and `length` along the road; a kart in the air above it (a jump) is not on it.
+local function on_floor(track,h,k)
+    local p=track.points[h.node]
+    local forward,lateral=landings.frame(track,h.node,k.x,k.z)
+    local wall=(p.width or track.width)/2+(p.shoulder or track.shoulder)-.25
+    return k.grounded and math.abs(forward)<h.length/2+tuning.radius*.5
+        and h.side*lateral>wall-h.reach-tuning.radius*.5 and h.side*lateral<wall+tuning.radius
+end
+-- A grate under this kart that is live now (zones.grates applies its multipliers).
+function M.on_grate(track,h,k,t)
+    return M.extent(h,t)>0 and on_floor(track,h,k)
+end
+-- Burst: a kart on the ground inside its live footprint is slowed and kicked toward the middle of the road once.
 local function burst_collide(session,id,k,track,h)
     local hits=session.hazard_hits[id]
     if M.extent(h,session.clock.time)<=0 then hits[h.id]=nil;return end
     local p=track.points[h.node]
-    local forward,lateral=landings.frame(track,h.node,k.x,k.z)
-    local wall=(p.width or track.width)/2+(p.shoulder or track.shoulder)-.25
-    local inside=k.grounded and math.abs(forward)<h.length/2+tuning.radius*.5
-        and h.side*lateral>wall-h.reach-tuning.radius*.5 and h.side*lateral<wall+tuning.radius
-    if not inside then hits[h.id]=nil;return end
+    if not on_floor(track,h,k) then hits[h.id]=nil;return end
     if first_hit(session,id,h,k) and h.push then
         k.vx,k.vz=k.vx-h.side*math.cos(p.yaw)*h.push,k.vz+h.side*math.sin(p.yaw)*h.push
         k.speed=math.sqrt(k.vx*k.vx+k.vz*k.vz)
@@ -109,13 +159,35 @@ local function swing_collide(session,id,k,track,h)
     controller.contact(k,(dx*s+dz*c)/d,(dx*c-dz*s)/d,math.min(reach-d,.35),tuning)
     first_hit(session,id,h,k)
 end
+-- Sweep: the hub is a column of radius `hub`, the truss a capsule of radius `radius` from the hub to `arm` metres out. A kart on the ground (or in the air under `top`) that overlaps
+-- either is pushed out along the shortest way; only a truss that moves or stands out hits (penalty, hazard_hit), the parked one is a fixture like the barrier beside it.
+local function sweep_collide(session,id,k,track,h)
+    local t=session.clock.time
+    local p=track.points[h.node]
+    if (k.y or 0)-(p.y or 0)>=(h.top or 1.1) then session.hazard_hits[id][h.id]=nil;return end
+    local forward,lateral=landings.frame(track,h.node,k.x,k.z)
+    local hx,hz,dx,dz=M.sweep_state(h,t)
+    local rx,rz=forward-hx,lateral-hz
+    local s=math.max(0,math.min(h.arm,rx*dx+rz*dz))
+    local ox,oz,radius=rx-dx*s,rz-dz*s,h.radius
+    if s<h.hub then ox,oz,radius=rx,rz,math.max(h.hub,h.radius) end       -- next to the hub the column is the wider solid
+    local reach=radius+tuning.radius
+    local d=math.sqrt(ox*ox+oz*oz)
+    if d>=reach then session.hazard_hits[id][h.id]=nil;return end
+    if d<1e-3 then ox,oz,d=0,-h.side,1 end
+    local sy,cy=math.sin(p.yaw),math.cos(p.yaw)
+    controller.contact(k,(ox*sy+oz*cy)/d,(ox*cy-oz*sy)/d,math.min(reach-d,.35),tuning)
+    if M.extent(h,t)>0 then first_hit(session,id,h,k) end          -- the parked and the creeping truss (the warning) push, they never hit
+end
 -- Solid ram: resolve overlap along the shallower axis, capped per tick (no violent knockback).
 function M.collide(session,id)
     local k,track=session.karts[id],session.track
     local t=session.clock.time
     for _,h in ipairs(track.timed_hazards or {}) do
         if h.kind=="swing" then swing_collide(session,id,k,track,h)
+        elseif h.kind=="sweep" then sweep_collide(session,id,k,track,h)
         elseif h.kind=="burst" then burst_collide(session,id,k,track,h)
+        elseif h.kind=="grate" then          -- not a solid: its grip loss is a surface (zones.grates)
         else
             local reach=M.extent(h,t)
             if reach>0 then

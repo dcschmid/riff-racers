@@ -17,6 +17,11 @@ from track_geometry import ramp_supports                                        
 TRACK = 'cathedral_of_ash'
 
 
+# The hand count of a race collection's model components (life entries + chunks + 12 karts x 6 + pit crews 18 + feedback 8). It is a planning budget below the
+# engine limit, not the limit itself: game.project `[model] max_count` is 416 and ./tools/riff-capacity (in ./tools/validate) checks the real need against it
+# (Iron Chorus 313 with pit crews on 2026-12-14). Raised 256 -> 320 on 2026-12-14 (owner, after Sprint 6 I01-T11 used all 256) to leave room for the next hazards.
+MODEL_BUDGET = 320
+
 class CollisionAuditTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -158,7 +163,7 @@ class ThunderforgeAuditTest(unittest.TestCase):
         collection = (ROOT / audit.track_paths.for_id('machine_reign').collection).read_text()
         self.assertLessEqual(collection.count('embedded_instances'), 1400, 'the collider budget of the generated scene')
         life = json.loads((ROOT / audit.track_paths.for_id('machine_reign').life_json).read_text())
-        self.assertLessEqual(len(life) + len(self.track['chunks']) + 12 * 6 + 18 + 8, 256, 'the model component budget of the race collection')
+        self.assertLessEqual(len(life) + len(self.track['chunks']) + 12 * 6 + 18 + 8, MODEL_BUDGET, 'the model component budget of the race collection')
 
     def test_the_shortcut_mouths_are_painted_not_pasted(self):
         """The steel architecture is on, so a corridor floor is not drawn on the main road and the ramps have cheeks."""
@@ -304,7 +309,7 @@ class FrostfireAuditTest(unittest.TestCase):
     def test_no_mountain_stands_over_the_pit_lane(self):
         """The pit lane lay under the snow: the ground plates (80 x 80 m, up to 3 m high) and a peak were placed by their centre, 40 m from the lane, and their bodies reached over it (the kart drove through a
         mountain, found by the pit-lane review captures of 2026-10-15). The audit looks at every vertex of every landmark against the lane's footprint (lane plus apron) up to 4.5 m above it."""
-        own = ('ff-pit-', 'tf-pit-', 'ff-barrier-a')
+        own = ('ff-pit-', 'tf-pit-', 'ff-garage', 'ff-barrier-a')
         self.assertEqual(audit.pit_intruders(self.track, own=own), [], 'a prop of the world stands over the pit lane')
         moved = json.loads(json.dumps(self.track))
         plate = next(i for i in moved['landmarks'] if i['asset'].endswith('ff-ground-snow-a.glb'))
@@ -335,7 +340,7 @@ class FrostfireAuditTest(unittest.TestCase):
         collection = (ROOT / audit.track_paths.for_id('frostfire_run').collection).read_text()
         self.assertLessEqual(collection.count('embedded_instances'), 1400, 'the collider budget of the generated scene')
         life = json.loads((ROOT / audit.track_paths.for_id('frostfire_run').life_json).read_text())
-        self.assertLessEqual(len(life) + len(self.track['chunks']) + 12 * 6 + 18 + 8, 256, 'the model component budget of the race collection')
+        self.assertLessEqual(len(life) + len(self.track['chunks']) + 12 * 6 + 18 + 8, MODEL_BUDGET, 'the model component budget of the race collection')
 
     def test_the_forks_are_painted_not_pasted(self):
         """The steel (plate) architecture is on: a deck is not drawn on the main road, the fork is painted, the ramps have cheeks, and a deck that overlaps the road is lifted off it."""
@@ -454,7 +459,7 @@ class IronChorusAuditTest(unittest.TestCase):
     def test_hazards_pass_the_fairness_gate(self):
         self.assertEqual(expanded.check(self.track), [])
         kinds = sorted(h['kind'] for h in self.track['timed_hazards'])
-        self.assertEqual(kinds, ['burst'] * 2 + ['press'] * 7)
+        self.assertEqual(kinds, ['burst'] * 2 + ['grate'] * 3 + ['press'] * 7 + ['sweep'] * 2 + ['swing'] * 2)          # Sprint 6 I01-T09: the two Resonance Hammers; I01-T10: the two Hot Grates; I01-T11: the two Scaffold Sweeps; I01-T12: the Forge Grate
         beat = 60 / 148
         for h in self.track['timed_hazards']:
             self.assertAlmostEqual(h['period'] / beat, round(h['period'] / beat), delta=.02, msg=h['id'] + ' is off the beat grid')
@@ -467,7 +472,7 @@ class IronChorusAuditTest(unittest.TestCase):
 
     def test_the_new_hazards_have_their_hardware(self):
         ids = [i['id'] for i in self.track['landmarks']]
-        for prefix, count in (('jet_grate', 2), ('jet_rack', 2), ('lift_pump', 2)):
+        for prefix, count in (('jet_grate', 2), ('jet_rack', 2), ('lift_pump', 2), ('hammer_boom', 2)):
             self.assertEqual(len([i for i in ids if i.startswith(prefix)]), count, prefix)
         life = json.loads((ROOT / audit.track_paths.for_id('iron_chorus').life_json).read_text())
         by_id = {e['id']: e for e in life}
@@ -496,7 +501,7 @@ class IronChorusAuditTest(unittest.TestCase):
         collection = (ROOT / audit.track_paths.for_id('iron_chorus').collection).read_text()
         self.assertLessEqual(collection.count('embedded_instances'), 1400, 'the collider budget of the generated scene')
         life = json.loads((ROOT / audit.track_paths.for_id('iron_chorus').life_json).read_text())
-        self.assertLessEqual(len(life) + len(self.track['chunks']) + 12 * 6 + 18 + 8, 256, 'the model component budget of the race collection')
+        self.assertLessEqual(len(life) + len(self.track['chunks']) + 12 * 6 + 18 + 8, MODEL_BUDGET, 'the model component budget of the race collection')
 
     def test_the_shortcut_mouths_and_the_ramps_are_built_in_steel(self):
         self.assertEqual(self.track['palette'].get('masonry'), 'steel')
@@ -585,7 +590,7 @@ class RazorlineAuditTest(unittest.TestCase):
     def test_hazards_pass_the_fairness_gate(self):
         self.assertEqual(expanded.check(self.track), [])
         kinds = sorted(h['kind'] for h in self.track['timed_hazards'])
-        self.assertEqual(kinds, ['burst'] * 2 + ['press'] * 6)
+        self.assertEqual(kinds, ['burst'] * 2 + ['gate'] * 4 + ['grate'] * 4 + ['press'] * 6)       # R02-T12: the two Deck Rivets are `grate` hazards (cue rivets); R02-T09: the two Razorline Shutters are `gate` hazards; R02-T11: the two Cargo Sliders are `gate` hazards too; R02-T10: the two Gravel & Dust fields are `grate` hazards
         beat = 60 / 176
         for h in self.track['timed_hazards']:
             self.assertAlmostEqual(h['period'] / beat, round(h['period'] / beat), delta=.02, msg=h['id'] + ' is off the beat grid')
@@ -625,7 +630,7 @@ class RazorlineAuditTest(unittest.TestCase):
         collection = (ROOT / audit.track_paths.for_id('razorline_riot').collection).read_text()
         self.assertLessEqual(collection.count('embedded_instances'), 1400, 'the collider budget of the generated scene')
         life = json.loads((ROOT / audit.track_paths.for_id('razorline_riot').life_json).read_text())
-        self.assertLessEqual(len(life) + len(self.track['chunks']) + 12 * 6 + 18 + 8, 256, 'the model component budget of the race collection')
+        self.assertLessEqual(len(life) + len(self.track['chunks']) + 12 * 6 + 18 + 8, MODEL_BUDGET, 'the model component budget of the race collection')
 
     def test_the_fork_and_the_ramps_are_built_in_steel(self):
         self.assertEqual(self.track['palette'].get('masonry'), 'steel')

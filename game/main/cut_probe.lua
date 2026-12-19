@@ -3,6 +3,7 @@
 -- along the route polyline like the AI does, and the trial reports how the jump ended. Never enabled in normal play (tools/validation/cut_probe.py).
 --   speed    approach speed held by the pilot (m/s)       lateral  start offset from the route line (m, right+)
 --   yaw      heading error at the start (rad)             blind    stop steering from this chord distance on (m); the heading error then stays
+--   sighted  take the wheel back from this chord distance on (m): a blind run over the whole route is a straight line, and the Overdrive Deck's tail follows the road (R02-T06)
 --   boost    1 = a boost (drift tier or pad) of 9 m/s for 1.2 s is applied at the start
 --   route    route id (default: the first route of the track)            back  metres between the start and the route mouth (default 36)
 --   after    1 = time the next mandatory gate: a fall into the pit is recovered at once (the best case of a deliberate fall) and, after the verdict,
@@ -41,7 +42,13 @@ local function line_run(session,o,spec)
     track.laps=3
     session.race.phase="racing"
     local p={spec=spec,o=o,line=true,time=0,tick=0,credited={},walls=0,recovery=0,last=d.passed,goal=track.points[o.end_node]}
-    events.on(session.bus,"wall_contact",function(data) if data.driver_id==1 and (data.impact_speed or 0)>1.5 then p.walls=p.walls+1 end end)
+    events.on(session.bus,"wall_contact",function(data)
+        if data.driver_id==1 and (data.impact_speed or 0)>1.5 then
+            p.walls=p.walls+1
+            -- R02-T08: where and how hard (a count alone cannot tell a cheek graze from a barrier hit); the first three only
+            if p.walls<=3 then print(string.format("CUT_LINE_WALL t=%.2f impact=%.1f tangent=%.1f contact=%s at=%.1f,%.1f,%.1f kart=%.1f,%.1f,%.1f",p.time,data.impact_speed,data.tangent_speed or 0,tostring(data.contact_id),data.px or 0,data.py or 0,data.pz or 0,session.karts[1].x,session.karts[1].y,session.karts[1].z)) end
+        end
+    end)
     events.on(session.bus,"recovery",function(data) if data.driver_id==1 then p.recovery=p.recovery+1; p.rec=string.format("%s@%.1f,%.1f,%s,t%.1f",tostring(data.reason),data.x or 0,data.z or 0,tostring(data.surface),p.time) end end)
     -- What the jumps of a racing-line run did (Sprint 5 S5-21, tools/validation/ramp_probe.py): takeoffs, the first landing's zone and quality, the first flight's air time and touch-down impact.
     p.jumps,p.landings=0,{}
@@ -141,7 +148,7 @@ function M.controls(p,session,dt)
         remaining=remaining-len*(1-u); i=i+1; u=0
     end
     local steer=util.clamp(util.angle(util.atan2(tx-k.x,tz-k.z)-k.yaw)*2,-1,1)
-    if p.o.blind and p.s>=p.o.blind then steer=0 end
+    if p.o.blind and p.s>=p.o.blind and not (p.o.sighted and p.s>=p.o.sighted) then steer=0 end
     local target=p.o.target or p.o.speed or 22
     return {throttle=k.speed<target and 1 or 0,brake=k.speed>target+2 and .35 or 0,steer=steer,drift=false,jump=false}
 end

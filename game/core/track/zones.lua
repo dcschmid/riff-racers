@@ -6,6 +6,7 @@
 --              {x,z,yaw,length,width}              an explicit frame (belts on a corridor, pads on a route deck)
 local events=require "game.core.audio.events"
 local landings=require "game.core.track.landings"
+local gimmicks=require "game.core.track.gimmicks"
 local M={}
 local function frame(track,zone,k)
     if zone.yaw then
@@ -31,10 +32,10 @@ function M.pad_inside(track,pad,k)
     local p=track.points[pad.node]
     return (k.x-p.x)^2+(k.z-p.z)^2<pad.radius^2 and k.grounded
 end
--- Sets the grip/steering/charge multipliers for this tick (1 outside every zone). Call before controller.step.
+-- Sets the grip/steering/charge multipliers for this tick (1 outside every zone) and `on_ice` inside a frost zone. Call before controller.step.
 function M.grip(session,id)
     local k=session.karts[id]
-    k.grip_scale,k.yaw_scale,k.charge_scale=nil,nil,nil
+    k.grip_scale,k.yaw_scale,k.charge_scale,k.on_ice=nil,nil,nil,nil
     local zones=session.track.grip_zones
     if not zones then return end
     local entered=session.zone_state[id]
@@ -44,11 +45,38 @@ function M.grip(session,id)
             k.grip_scale=(k.grip_scale or 1)*(zone.grip or 1)
             k.yaw_scale=(k.yaw_scale or 1)*(zone.steer or 1)
             k.charge_scale=(k.charge_scale or 1)*(zone.charge or 1)
+            if zone.kind=="frost" then k.on_ice=true end
             if not entered[zone.id] then
                 events.emit(session.bus,"zone_enter",{driver_id=id,zone_id=zone.id,kind=zone.kind})
             end
         end
         entered[zone.id]=here
+    end
+end
+-- Hot grates (Sprint 6 I01-T10): a timed hazard of kind `grate` is a surface while it is live. A grounded kart on it has its grip, steering and traction multiplied by
+-- the grate's `grip`, `steer` and `traction`, and its `lat` (m/s^2) caps the lateral acceleration the surface allows (`lat_limit`, the slot the wet road uses: a kart that
+-- turns harder runs wide, as it does on a wet road). `speed` scrubs the top speed (`speed_scale`, the slush slot) and `charge` multiplies the drift charge (`charge_scale`,
+-- the slot of the grip zones): the hot tyres slide and lose speed, but a drift across the grate charges faster. A Gravel field (R02-T10, `cue` "gravel", Razorline Riot) uses the same slots (grip .72, traction .8, lat 9, speed .93, steering and charge untouched); a Forge Grate (I01-T12, `cue` "forge") uses the same slots with other
+-- numbers: grip and traction 1, `steer` .4 and `speed` .85, so it is a steering lock and a drag, not a slide. Once per tick, nothing carries over to the next tick, nothing is reset or teleported. Call after the road and the puddles
+-- (core/weather/gameplay.lua sets the traction slot) and before the tyre set, so the grate multiplies the slots of this tick like every other surface (docs/grip-contract.md).
+function M.grates(session,id)
+    local k,track=session.karts[id],session.track
+    local entered=session.zone_state[id]
+    local t=session.clock.time
+    for _,h in ipairs(track.timed_hazards or {}) do
+        if h.kind=="grate" then
+            local here=gimmicks.on_grate(track,h,k,t)
+            if here then
+                k.grip_scale=(k.grip_scale or 1)*(h.grip or 1)
+                k.yaw_scale=(k.yaw_scale or 1)*(h.steer or 1)
+                k.traction_scale=(k.traction_scale or 1)*(h.traction or 1)
+                if h.lat then k.lat_limit=math.min(k.lat_limit or h.lat,h.lat) end
+                k.speed_scale=(k.speed_scale or 1)*(h.speed or 1)
+                k.charge_scale=(k.charge_scale or 1)*(h.charge or 1)
+                if not entered[h.id] then events.emit(session.bus,"grate_enter",{driver_id=id,hazard_id=h.id,speed=k.speed,cue=h.cue}) end
+            end
+            entered[h.id]=here
+        end
     end
 end
 -- Conveyor belts carry a grounded kart along their heading at `push` m/s on top of its own velocity.

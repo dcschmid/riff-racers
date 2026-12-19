@@ -14,7 +14,7 @@
    "audio_consumer": false,
    "emit_sites": 1,
    "event": "belt_enter",
-   "first_site": "game/core/track/zones.lua:68",
+   "first_site": "game/core/track/zones.lua:95",
    "reason": "",
    "row": true,
    "status": "row"
@@ -23,7 +23,7 @@
    "audio_consumer": false,
    "emit_sites": 1,
    "event": "boost_lane",
-   "first_site": "game/core/track/gimmicks.lua:155",
+   "first_site": "game/core/track/gimmicks.lua:174",
    "reason": "pulse-lane pass: sets boost_time, so boost_start/boost_loop (state) cover it",
    "row": false,
    "status": "ignored"
@@ -32,7 +32,7 @@
    "audio_consumer": false,
    "emit_sites": 1,
    "event": "boost_pad",
-   "first_site": "game/main/runtime.lua:250",
+   "first_site": "game/main/runtime.lua:255",
    "reason": "",
    "row": true,
    "status": "row"
@@ -65,6 +65,15 @@
    "status": "audio"
   },
   {
+   "audio_consumer": true,
+   "emit_sites": 1,
+   "event": "grate_enter",
+   "first_site": "game/core/track/zones.lua:75",
+   "reason": "",
+   "row": true,
+   "status": "audio"
+  },
+  {
    "audio_consumer": false,
    "emit_sites": 1,
    "event": "groove_gain",
@@ -77,7 +86,7 @@
    "audio_consumer": true,
    "emit_sites": 1,
    "event": "hazard_hit",
-   "first_site": "game/core/track/gimmicks.lua:76",
+   "first_site": "game/core/track/gimmicks.lua:87",
    "reason": "",
    "row": true,
    "status": "audio"
@@ -95,7 +104,7 @@
    "audio_consumer": true,
    "emit_sites": 2,
    "event": "jump",
-   "first_site": "game/core/kart/controller.lua:113",
+   "first_site": "game/core/kart/controller.lua:125",
    "reason": "",
    "row": true,
    "status": "audio"
@@ -113,7 +122,7 @@
    "audio_consumer": true,
    "emit_sites": 1,
    "event": "land",
-   "first_site": "game/core/kart/controller.lua:125",
+   "first_site": "game/core/kart/controller.lua:137",
    "reason": "",
    "row": true,
    "status": "audio"
@@ -131,7 +140,7 @@
    "audio_consumer": true,
    "emit_sites": 1,
    "event": "pit_release",
-   "first_site": "game/core/pit/manager.lua:294",
+   "first_site": "game/core/pit/manager.lua:415",
    "reason": "",
    "row": true,
    "status": "audio"
@@ -140,7 +149,7 @@
    "audio_consumer": false,
    "emit_sites": 1,
    "event": "pit_stop_done",
-   "first_site": "game/core/pit/manager.lua:309",
+   "first_site": "game/core/pit/manager.lua:441",
    "reason": "bookkeeping record of a finished stop (log for highlights/HUD); the audible moments are the service clock (pit.lua)",
    "row": false,
    "status": "ignored"
@@ -221,7 +230,7 @@
    "audio_consumer": false,
    "emit_sites": 1,
    "event": "section_enter",
-   "first_site": "game/main/runtime.lua:308",
+   "first_site": "game/main/runtime.lua:313",
    "reason": "zone bookkeeping of the track sections (read by HUD/ambience zones), not a sound trigger",
    "row": false,
    "status": "ignored"
@@ -266,7 +275,7 @@
    "audio_consumer": false,
    "emit_sites": 1,
    "event": "tyre_damage",
-   "first_site": "game/core/pit/damage.lua:36",
+   "first_site": "game/core/pit/damage.lua:49",
    "reason": "",
    "row": true,
    "status": "row"
@@ -275,7 +284,7 @@
    "audio_consumer": false,
    "emit_sites": 1,
    "event": "tyres_fitted",
-   "first_site": "game/core/pit/manager.lua:127",
+   "first_site": "game/core/pit/manager.lua:176",
    "reason": "",
    "row": true,
    "status": "row"
@@ -302,7 +311,7 @@
    "audio_consumer": false,
    "emit_sites": 1,
    "event": "zone_enter",
-   "first_site": "game/core/track/zones.lua:48",
+   "first_site": "game/core/track/zones.lua:50",
    "reason": "",
    "row": true,
    "status": "row"
@@ -370,8 +379,8 @@
    "landing_zones": 2,
    "metal_routes": 0,
    "pit_lane": true,
-   "ramps": 2,
-   "timed_hazards": 9,
+   "ramps": 3,
+   "timed_hazards": 13,
    "zones": 8
   },
   "machine_reign": {
@@ -432,7 +441,7 @@
    "priority": "-",
    "trigger_detail": [
     "src:game/core/audio/feedback.lua::boost_time -> found in game/core/audio/feedback.lua",
-    "bus:boost_pad -> 1 emit site(s), first game/main/runtime.lua:250"
+    "bus:boost_pad -> 1 emit site(s), first game/main/runtime.lua:255"
    ],
    "trigger_verified": true
   },
@@ -542,7 +551,7 @@
    "gap_id": "GM-DRF-08",
    "priority": "P1",
    "trigger_detail": [
-    "bus:zone_enter -> 1 emit site(s), first game/core/track/zones.lua:48",
+    "bus:zone_enter -> 1 emit site(s), first game/core/track/zones.lua:50",
     "json:game/worlds/metal/frostfire_run/track.json::grip_zones -> 1 of 1 file(s) carry a non-empty \"grip_zones\""
    ],
    "trigger_verified": true
@@ -563,7 +572,7 @@
    "gap_id": "GM-JMP-01",
    "priority": "-",
    "trigger_detail": [
-    "bus:jump -> 2 emit site(s), first game/core/kart/controller.lua:113"
+    "bus:jump -> 2 emit site(s), first game/core/kart/controller.lua:125"
    ],
    "trigger_verified": true
   },
@@ -583,7 +592,7 @@
    "gap_id": "GM-JMP-03",
    "priority": "-",
    "trigger_detail": [
-    "bus:land -> 1 emit site(s), first game/core/kart/controller.lua:125"
+    "bus:land -> 1 emit site(s), first game/core/kart/controller.lua:137"
    ],
    "trigger_verified": true
   },
@@ -656,7 +665,7 @@
    "gap_id": "GM-CON-06",
    "priority": "-",
    "trigger_detail": [
-    "bus:hazard_hit -> 1 emit site(s), first game/core/track/gimmicks.lua:76"
+    "bus:hazard_hit -> 1 emit site(s), first game/core/track/gimmicks.lua:87"
    ],
    "trigger_verified": true
   },
@@ -676,8 +685,18 @@
    "gap_id": "GM-CON-08",
    "priority": "P2",
    "trigger_detail": [
-    "bus:belt_enter -> 1 emit site(s), first game/core/track/zones.lua:68",
+    "bus:belt_enter -> 1 emit site(s), first game/core/track/zones.lua:95",
     "json:game/worlds/metal/track.json::conveyors -> 1 of 1 file(s) carry a non-empty \"conveyors\""
+   ],
+   "trigger_verified": true
+  },
+  {
+   "candidate": "no",
+   "coverage": "COVERED",
+   "gap_id": "GM-CON-09",
+   "priority": "-",
+   "trigger_detail": [
+    "bus:grate_enter -> 1 emit site(s), first game/core/track/zones.lua:75"
    ],
    "trigger_verified": true
   },
@@ -741,7 +760,7 @@
    "trigger_detail": [
     "src:game/core/racers/service_motion.lua::fitted -> found in game/core/racers/service_motion.lua",
     "src:game/core/audio/pit.lua::pit_mount -> found in game/core/audio/pit.lua",
-    "bus:tyres_fitted -> 1 emit site(s), first game/core/pit/manager.lua:127"
+    "bus:tyres_fitted -> 1 emit site(s), first game/core/pit/manager.lua:176"
    ],
    "trigger_verified": true
   },
@@ -771,7 +790,7 @@
    "gap_id": "GM-PIT-09",
    "priority": "-",
    "trigger_detail": [
-    "bus:pit_release -> 1 emit site(s), first game/core/pit/manager.lua:294"
+    "bus:pit_release -> 1 emit site(s), first game/core/pit/manager.lua:415"
    ],
    "trigger_verified": true
   },
@@ -883,7 +902,7 @@
    "gap_id": "GM-UI-06",
    "priority": "P2",
    "trigger_detail": [
-    "bus:tyre_damage -> 1 emit site(s), first game/core/pit/damage.lua:36",
+    "bus:tyre_damage -> 1 emit site(s), first game/core/pit/damage.lua:49",
     "bus:rivalry_change -> 1 emit site(s), first game/core/ai/rivalry.lua:122"
    ],
    "trigger_verified": true
@@ -1027,17 +1046,17 @@
    "GM-AMB-05",
    "GM-AMB-07"
   ],
-  "bus_events": 34,
+  "bus_events": 35,
   "bus_events_missing": [],
   "by_coverage": {
    "BLOCKED": 2,
-   "COVERED": 37,
+   "COVERED": 38,
    "DEFERRED": 11,
    "GAP": 4,
    "PARTIAL": 5
   },
   "by_priority": {
-   "-": 37,
+   "-": 38,
    "P0": 2,
    "P1": 5,
    "P2": 15
@@ -1056,9 +1075,9 @@
    "GM-PIT-06"
   ],
   "planned_candidate_pieces": 12,
-  "registry_ids": 98,
+  "registry_ids": 101,
   "registry_ids_unmapped": [],
-  "rows": 59
+  "rows": 60
  },
  "tool": "tools/audio_pipeline/gap_matrix.py"
 }

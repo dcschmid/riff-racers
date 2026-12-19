@@ -1665,6 +1665,57 @@
     "notes": []
   },
   {
+    "output": "assets/audio/processed/worlds/iron_chorus/grate_hiss.wav",
+    "duration": 1.6,
+    "layers": [
+      {
+        "source": "assets/audio/source/freesound/436470_2988281-hq.mp3",
+        "start": 0.0,
+        "duration": 1.6,
+        "low": 1200,
+        "high": 11000,
+        "gain": 1.0
+      }
+    ],
+    "notes": [],
+    "loop": false,
+    "peak_db": -18
+  },
+  {
+    "output": "assets/audio/processed/worlds/iron_chorus/grate_warm.wav",
+    "duration": 1.1,
+    "layers": [
+      {
+        "source": "assets/audio/source/freesound/436470_2988281-hq.mp3",
+        "start": 2.0,
+        "duration": 1.1,
+        "low": 1500,
+        "high": 10000,
+        "gain": 1.0
+      }
+    ],
+    "notes": [],
+    "loop": false,
+    "peak_db": -24
+  },
+  {
+    "output": "assets/audio/processed/kart/grate_sizzle.wav",
+    "duration": 0.5,
+    "layers": [
+      {
+        "source": "assets/audio/source/freesound/436470_2988281-hq.mp3",
+        "start": 0.2,
+        "duration": 0.5,
+        "low": 1500,
+        "high": 11000,
+        "gain": 1.0
+      }
+    ],
+    "notes": [],
+    "loop": false,
+    "peak_db": -15
+  },
+  {
     "output": "assets/audio/processed/race/crowd_start_swell_r1.wav",
     "synth": "approved",
     "duration": 3.2,

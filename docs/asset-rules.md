@@ -16,6 +16,9 @@ live Blender MCP modeling and iterative correction; target is Defold 1.14.1.
    original URL, license, license file, original archive, SHA-256 and modification notes.
 5. Prefer CC0/public domain. Clearly permissive alternatives require their attribution
    and redistribution conditions to be preserved. Unknown/ripped assets are forbidden.
+   This repository is public: a licence that forbids passing the assets on as assets is
+   excluded, original or modified (e.g. the Quaternius Asset License). Quaternius licenses
+   each kit as CC0 or QAL, so check the `License.txt` in the download.
 6. Keep the pack's original license text alongside the readable `ASSETS.md` index.
 7. Match the pipeline contract: metre scale, Y-up/+Z forward in GLB, ground-level origin,
    sane authored normals, named `Surface` material and authored palette `COLOR_0`.

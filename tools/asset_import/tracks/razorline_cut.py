@@ -31,17 +31,38 @@ CUT = dict(width=5.8, entry_width=9.0, gate=10.2, mouth=12.0, kink=((15.0, .8), 
            # through the shared first metres never enters the route (no cue, no attempt, no failure). Gate 1 is the mouth, gate 2 the end of the flare, gate 3 the first kink
            # (which stands only 6.9 m from the loop since the kinks were eased to 0.8 m: a kart on the outer lane of the loop could still cross it).
            confirm_gate=4)
-ROUTE_ID = 'catwalk_cut'
+ROUTE_ID = 'catwalk_cut'                          # the stable id (tests, nav pin, results, saves); the section of the lap is still CATWALK CUT
+DISPLAY_NAME = 'OVERDRIVE DECK'                  # what the driver sees for the route (R02-T06): the raised deck with the risk jump
+MERGE_TAIL = 8                # nodes before the merge where the route leaves its straight chord and follows the road (R02-T06): a deck that stays straight meets the right-hand sweeper at 20 degrees
 FLUSH = .025                  # height of the deck over the asphalt where it lies on the road (mouth, kinks, merge)
 
 
 def chord(ctx):
     """(x, z, heading, length) of the straight from the fork to the merge."""
-    a, b = ctx.nodes[ctx.marks['cut_entry'] - 1], ctx.nodes[ctx.marks['cut_exit'] - 1]
+    a, b = ctx.nodes[ctx.marks['cut_entry'] - 1], ctx.nodes[ctx.marks['cut_merge'] - 1]
     return a['x'], a['z'], math.atan2(b['x'] - a['x'], b['z'] - a['z']), distance(a, b)
 
 
-def profile(length):
+def tail(ctx):
+    """[(s, lateral, y, ai speed, flags)]: the last MERGE_TAIL nodes of the route in chord coordinates. The chord is straight, the road bends right behind the hairpin of the loop, so a straight
+    deck would reach the merge node at the bend angle (20 degrees at node 263). From the node where the chord lies on the road's right half the route follows the road instead: its lateral offset from
+    the road centre eases (smoothstep) from the chord's own offset to zero at the merge, so it joins tangent and the closing angle never exceeds about 14 degrees."""
+    ax, az, heading, _ = chord(ctx)
+    ux, uz = math.sin(heading), math.cos(heading)
+    rx, rz = uz, -ux
+    merge = ctx.marks['cut_merge']
+    first = merge - MERGE_TAIL
+    x, z, yaw = ctx.frame(first, 0, 0)
+    base = -((x - ax) * rx + (z - az) * rz) / (math.cos(yaw) * rx - math.sin(yaw) * rz)         # lateral of the chord line along the road normal at `first`
+    rows = []
+    for k in range(first, merge):
+        f = (k - first) / (merge - first)
+        x, z, _ = ctx.frame(k, 0, base * (1 - f * f * (3 - 2 * f)))
+        rows.append(((x - ax) * ux + (z - az) * uz, (x - ax) * rx + (z - az) * rz, FLUSH, 22, {}))
+    return rows
+
+
+def profile(length, ending=()):
     """[(s, lateral, y, ai speed, flags)]: the route polyline in chord coordinates (y above the main road, which is flat here). The deck lies FLUSH (y = FLUSH, 2.5 cm above the asphalt) wherever it overlaps
     the road: the painted lane of the fork and the deck pieces that straddle the road edge then never share a plane with the asphalt (no z-fighting; a kart rides over 2.5 cm without noticing)."""
     c = CUT
@@ -52,15 +73,15 @@ def profile(length):
             (sum(c['ramp']) / 2, 0.0, deck, 25, dict(air=True)),                # ramp centre: the ramp box is the surface, no generated deck
             (lip, 0.0, deck + c['ramp_height'], 25, dict(air=True)),            # lip: everything beyond it up to the landing is airborne
             (c['gap'][1], 0.0, deck, 23, {}), (c['platform'][1], 0.0, deck, 22, {}),
-            (c['platform'][1] + c['descent'], 0.0, FLUSH, 21, {}), (length, 0.0, FLUSH, 22, {})]
+            (c['platform'][1] + c['descent'], 0.0, FLUSH, 21, {})] + list(ending) + [(length, 0.0, FLUSH, 22, {})]
     return out
 
 
 def route(ctx):
     _, _, _, length = chord(ctx)
-    rows = [(s / length, v, y, speed, flags) for s, v, y, speed, flags in profile(length)]
-    r = ctx.route(ROUTE_ID, 'CATWALK CUT', 'cut_entry', 'cut_exit', rows, CUT['width'], kind='bridge', timeout=10,
-                  exit_strength=9, exit_duration=1.0, reward='catwalk', label='CATWALK CUT', ai_trait='shortcut_usage',
+    rows = [(s / length, v, y, speed, flags) for s, v, y, speed, flags in profile(length, tail(ctx))]
+    r = ctx.route(ROUTE_ID, DISPLAY_NAME, 'cut_entry', 'cut_merge', rows, CUT['width'], kind='bridge', timeout=10,
+                  exit_strength=9, exit_duration=1.0, reward='catwalk', label=DISPLAY_NAME, ai_trait='shortcut_usage',
                   entry_u=CUT['gate'] / CUT['mouth'], entry_width=CUT['entry_width'], ai_min_speed=CUT['ai_min_speed'],
                   confirm_gate=CUT['confirm_gate'])
     r['openings'] = ctx.corridor_walls(r, 1.4)
@@ -82,7 +103,7 @@ def frame(ctx, s, lateral=0.0):
 
 def deck_y(ctx, s):
     """Deck height above the road at chord distance `s`, interpolated on the route profile (the gap interpolates the lip to the landing)."""
-    rows = profile(chord(ctx)[3])
+    rows = profile(chord(ctx)[3], tail(ctx))
     s = max(0.0, min(rows[-1][0], s))
     for (s0, _, y0, _, _), (s1, _, y1, _, _) in zip(rows, rows[1:]):
         if s0 <= s <= s1 and s1 > s0:

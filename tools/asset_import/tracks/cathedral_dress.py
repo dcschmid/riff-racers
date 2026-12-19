@@ -16,19 +16,20 @@ SIZE = {
     'cath-viaduct-05': (12, 25), 'cath-viaduct-08': (12, 25), 'cath-viaduct-11': (12, 25), 'cath-viaduct-14': (12, 25), 'cath-viaduct-17': (12, 25),
     'cath-ruin-wall-a': (14, 3), 'cath-ruin-wall-b': (14, 3), 'cath-ruin-wall-c': (14, 3), 'cath-arch-gate-a': (36, 5), 'cath-arch-gate-b': (36, 5),
     'cath-water-a': (30, 30), 'cath-water-b': (70, 18), 'cath-bell-tower': (28, 28),
-    'cath-pit-wall-a': (6, 1.1), 'cath-pit-wall-b': (6, 1.1), 'cath-pit-wall-c': (6, 1.1), 'cath-pit-wall-nose': (4, 1.2), 'cath-pit-bay-a': (10.4, 8.2), 'cath-pit-bay-b': (10.4, 8.2),
-    'cath-pit-bay-c': (10.4, 8.2), 'cath-pit-bay-end': (.8, 8.2), 'cath-pit-gantry-entry': (13, 2), 'cath-pit-gantry-exit': (13, 2), 'cath-pit-sign-entry': (6, 1.2),
+    'cath-pit-wall-a': (6, 1.1), 'cath-pit-wall-b': (6, 1.1), 'cath-pit-wall-c': (6, 1.1), 'cath-pit-wall-nose': (4, 1.2),     'cath-pit-bay-end': (.8, 8.2), 'cath-pit-gantry-entry': (13, 2), 'cath-pit-gantry-exit': (13, 2), 'cath-pit-sign-entry': (6, 1.2),
     'cath-pit-sign-lane': (3.6, .6), 'cath-pit-lamp': (3, 1.6), 'cath-pit-post': (.5, .5), 'cath-pit-crew-a': (1, 1), 'cath-pit-crew-b': (1, 1),
     'cath-far-tower-a': (11, 11), 'cath-far-tower-b': (9, 9), 'cath-far-nave-a': (70, 6), 'cath-far-nave-b': (70, 6), 'cath-far-spire': (12, 12), 'cath-chevron-l': (2.6, .9),
     'cath-chevron-r': (2.6, .9),
     'cath-ground-plate-a': (28, 28), 'cath-ground-plate-b': (28, 28),
     'cath-ruin-pier-a': (4.2, 4.2), 'cath-ruin-pier-b': (4.2, 4.2), 'cath-ruin-pier-c': (4.2, 4.2),
     'cath-balcony-a': (18.4, 7.1), 'cath-balcony-b': (18.4, 7.1),
+    'cath-organ-shutter-frame': (7.4, 1.1), 'cath-organ-shutter': (5.0, .6),
+    'cath-choir-stage': (23.2, 11.9), 'cath-speaker-niche': (3.7, 2.1),
+    'cath-stand-arcade-a': (13.1, 4.1), 'cath-stand-arcade-b': (13.1, 4.1), 'cath-stand-arcade-c': (13.1, 4.1),
     'cath-pit-cart': (1.1, .7), 'cath-pit-tyres': (1.7, 1.0), 'cath-pit-display': (1.6, .5),
 }
 layout_props.SIZE.update(SIZE)
 FLAME_ASSET = 'flame-nave'
-FLARE_RADIUS, FLARE_GAIN = 34.0, 2.0         # a flame within this many metres of the kart flares up as it passes (life.lua: `cheer`)
 
 
 def walk(ctx, node, meters):
@@ -108,7 +109,9 @@ def dress(P, ctx):
     P.hardware += traps.dress_hazards(P, ctx, P.track['timed_hazards'])        # first: the traps keep their ground, the filler rules work around them
     traps.dress_debris(P, ctx)
     start.start(P, ctx)
+    nave.organ(P, ctx)                                                         # the organ at the last corner, before the filler rules
     nave.nave(P, ctx)
+    nave.arcade_crowd(P, ctx)                                                  # the pilgrim terraces behind the nave arcades (C03-T04)
     apse.apse(P, ctx)
     cloister.cloister(P, ctx)
     ruins.ruins(P, ctx)
@@ -134,12 +137,54 @@ def life(P, ctx):
     from tracks.cathedral_dress_life import crowd_entries as varied_crowd
     out = list(P.hardware) + varied_crowd(P) + flag_entries(P)
     for k, (x, y, z, s) in enumerate(P.flames):
+        # C03-T02: candle light, not fire. The model is the low candle-gold lens of candle_swap.py; it breathes slowly (a 10 % swell, no flicker, no squash, no flare when a kart passes).
         out.append(entry(f'flame_{k}', FLAME_ASSET, x, round(y, 3), z, round(k * .9, 3), scale=round(s, 3), unlit=True,
-                         environment_animation=dict(type='flicker', speed=round(1.0 + (k % 5) * .09, 3), amplitude=.17, squash=.5, music_gain=.5,
-                                                    phase=round((k % 7) * .137, 3), cheer=FLARE_RADIUS, cheer_gain=FLARE_GAIN)))
+                         environment_animation=dict(type='pulse', speed=round(.28 + (k % 5) * .03, 3), min=.9, max=1.0, phase=round((k % 7) * .137, 3))))
+    return out
+
+
+AMETHYST, GOLD, SILVER = [.62, .46, 1.0], [1.0, .74, .30], [.78, .84, .96]
+
+
+def story_pools(P, ctx):
+    """Sprint 6 C03-T02, the light dramaturgy: two static pools per area in the palette Amethyst / Candle Gold / Cold Silver (the pools of the start line, the pit bays and the apse are warm orange or pit-blue, violet and silver were missing).
+    Entrance: amethyst high in the nave between the portal and the rose wall. Mid-race setpiece (Ruin Gap): candle gold over the landing platform, amethyst outside the left edge of the gap. Finish: gold over the first organ bank, amethyst over the second,
+    cold silver as the guide light of the pit entry. All of them stand high above the road or outside the barrier line, so no marking, ramp edge, landing chevron or pit sign is lit over; no blink, no strobe, the same restrained music shading as the older pools
+    (energy .12-.2, pulse .05). Priorities stay under the start gantry (3.0) and the pit work lights (2.4-2.7)."""
+    from layout_features import at
+    m, nodes = ctx.marks, ctx.nodes
+    out = []
+
+    def pool(x, y, z, color, radius, intensity, priority, energy=.15, pulse=.05):
+        out.append(dict(position=[round(x, 2), round(y, 2), round(z, 2)], color=color, radius=radius, intensity=intensity, priority=priority, music=dict(energy=energy, pulse=pulse)))
+
+    def on_road(node, meters, lateral, y):
+        i, along = walk(ctx, node, meters) if meters >= 0 else (node, meters)
+        x, z, _ = at(nodes, i, along, lateral)
+        return x, (P.node_y(i, max(along, 0.0)) if P.elev else 0.0) + y, z
+    x, y, z = on_road(m['nave_portal'], 40.0, 0.0, 11.0)
+    pool(x, y, z, AMETHYST, 24, 1.6, 2.2, .18, .08)                                                # Entrance: the nave between the portal and the rose wall
+    gap = m['gap_ramp']
+    x, y, z = on_road(gap, 47.0, 0.0, 6.0)
+    pool(x, y, z, GOLD, 20, 2.7, 2.3, .2, .1)                                                      # Setpiece: the landing platform (landing zones start 22 m after the ramp)
+    x, y, z = on_road(gap, -6.0, -(P.edge(gap) + 4.0), 9.0)
+    pool(x, y, z, AMETHYST, 20, 2.2, 2.1)                                                          # Setpiece: outside the left edge of the Ruin Gap
+    from tracks import cathedral_dress_apse as apse                                                # Setpiece / apse: the choir stage inside the bend, violet light in front of it and candle gold over its traverse
+    cx, cz, _ = apse.centre(ctx)
+    sx, sz = cx, cz - 6.0 + apse.STAGE_R
+    pool(sx, 15.0, sz + 12.0, AMETHYST, 22, 1.0, 1.5, .18, .08)
+    pool(sx, 13.0, sz + 1.0, GOLD, 13, .9, 1.5, .2, .1)
+    banks = [item for item in P.items if item['id'].startswith('organ_frame')]
+    for item, color in zip(banks, (GOLD, AMETHYST)):
+        p = item['position']
+        pool(p['x'], 5.0, p['z'], color, 20, 2.6, 2.2)                                             # Finish: the organ banks (tuned for the two that fit beside the pit lane)
+    pit = P.track.get('pitlane')
+    if pit:
+        lane = pit['points'][3]                                                                    # about 12 m into the lane, past the fork
+        pool(lane['x'], 6.5, lane['z'], SILVER, 14, 2.0, 2.3, .1, .05)                                             # Finish: cold silver guide light at the mouth of the pit lane
     return out
 
 
 def light_pools(P, ctx):
     from tracks import cathedral_dress_pit as pit
-    return pit.pit_light_pools(P, ctx)
+    return pit.pit_light_pools(P, ctx) + story_pools(P, ctx)

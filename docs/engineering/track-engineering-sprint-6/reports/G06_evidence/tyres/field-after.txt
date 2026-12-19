@@ -1,0 +1,16 @@
+clear_cold  dry  mean  293.85 s  finished 36/36  walls 0  recoveries 0
+clear_cold  wet  mean  308.92 s  finished 36/36  walls 0  recoveries 0
+clear_cold  snow mean  304.40 s  finished 36/36  walls 0  recoveries 0
+clear_cold  own  mean  293.85 s  finished 36/36  walls 0  recoveries 0  start speed/rain/frost 36/0/0  stops 0
+flurries    dry  mean  308.35 s  finished 36/36  walls 0  recoveries 1
+flurries    wet  mean  314.24 s  finished 36/36  walls 1  recoveries 1
+flurries    snow mean  304.01 s  finished 36/36  walls 0  recoveries 0
+flurries    own  mean  304.54 s  finished 36/36  walls 0  recoveries 0  start speed/rain/frost 5/0/31  stops 0
+light_snow  dry  mean  324.44 s  finished 36/36  walls 0  recoveries 3
+light_snow  wet  mean  317.73 s  finished 36/36  walls 0  recoveries 1
+light_snow  snow mean  306.76 s  finished 36/36  walls 0  recoveries 0
+light_snow  own  mean  306.76 s  finished 36/36  walls 0  recoveries 0  start speed/rain/frost 0/0/36  stops 1
+heavy_snow  dry  mean  356.09 s  finished 36/36  walls 3  recoveries 5
+heavy_snow  wet  mean  345.54 s  finished 36/36  walls 1  recoveries 7
+heavy_snow  snow mean  328.13 s  finished 36/36  walls 2  recoveries 2
+heavy_snow  own  mean  328.13 s  finished 36/36  walls 2  recoveries 2  start speed/rain/frost 0/0/36  stops 1

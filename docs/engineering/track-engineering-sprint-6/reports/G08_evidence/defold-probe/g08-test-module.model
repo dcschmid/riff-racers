@@ -1,0 +1,2 @@
+mesh: "/g08-test-module.glb"
+materials { name: "Surface" material: "/game/render/lowpoly.material" }

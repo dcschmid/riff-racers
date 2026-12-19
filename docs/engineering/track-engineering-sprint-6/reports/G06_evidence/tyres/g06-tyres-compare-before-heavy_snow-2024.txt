@@ -1,0 +1,6 @@
+FIELD PASS frostfire_run headliner 2024 12 racers 227.0 wall seconds
+
+case             scenario        changes peak p peak w peak s     mean     d%  gap12  spread recov walls cont warn err
+state-heavy_snow forced                0   1.00   0.00   1.00   212.26  +0.00   0.78   14.29     0     2   19    1  46
+
+1 races, 0 failed
