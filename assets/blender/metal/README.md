@@ -334,6 +334,8 @@ magenta, all alpha 0 so they bloom; none hits the shader's amber accent code). T
 | cath-nave-bay-a / -b / -c | 14.2 x 33.4 x 3.7 | 802 / 826 / 826 | arcade bay on either side of the nave: half-piers, pointed arch and lancet windows of stained glass (three variants with different glass colours) |
 | cath-nave-arch | 34.2 x 26.1 x 5.0 | 1,092 | rib arch over the road with a lit chandelier, every 14 m |
 | cath-rose-wall | 73.1 x 76.9 x 17.8 | 3,586 | facade with a rose window of stained glass, seen at the end of the nave |
+| cath-choir-stage | 23.2 x 11.6 x 11.9 | 2,005 | choir stage for the Grand Apse (Sprint 6 C03-T03): stone deck with steps, three pointed-arch niches with speaker stacks and stained-glass heads, choir-gallery arcade under a crenellated parapet, candle-lens pylons, iron lighting traverse with seven candle-gold lenses |
+| cath-speaker-niche | 3.7 x 6.7 x 2.1 | 344 | freestanding gothic speaker niche with glass head and candle lens (Sprint 6 C03-T03), four of them stand beside the choir stage |
 | cath-statue | 38.9 x 35.8 x 38.9 | 1,772 | winged guardian statue for the Grand Apse infield |
 | cath-apse-bay-a / -b / -c | 24.4 x 44.5 x 7.5 | 688 / 652 / 640 | the apse ring: tall lancet bays placed around the 180 degree turn |
 | cath-ruin-pier-a / -b / -c | 6.6 x 29.2 / 16.9 / 24.9 x 5.4 | 168 / 132 / 132 | broken piers of different heights (apse, ruins) |

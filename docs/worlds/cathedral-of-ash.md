@@ -192,6 +192,22 @@ Three areas, two visible changes each, no change to the road, the gates, the haz
 
 Evidence: `REPORTS/C03-T02_TASK_REPORT.md` of the Sprint 6 track package (before/after pictures at 1280x720, clear and rain, 12 karts on the road).
 
+## Stage pass (Sprint 6 C03-T03, 2026-12-18)
+
+The Grand Apse got a hero setpiece, a choir stage, and four freestanding speaker niches beside it. Both are the project's own geometry, modelled in the live Blender MCP session (no asset library, no external pack, so no licence gate; registry id `cathedral-choir-stage-c03-t03`).
+
+| Asset | Size (m) | Triangles | Contents |
+|---|---|---|---|
+| `cath-choir-stage` | 23.2 x 11.6 x 11.9 | 2,005 | stone deck with two front steps, three pointed-arch niches with speaker stacks (octagonal silver rings, dark caps) and stained-glass heads (amethyst, cobalt), a choir-gallery arcade of nine glass lancets under a crenellated parapet, two pylons with candle lenses, four rear buttresses, an iron lighting traverse (box truss, seven candle-gold lenses) |
+| `cath-speaker-niche` | 3.7 x 6.7 x 2.1 | 344 | gothic niche, two-cabinet speaker stack, glass head, candle lens on top (scale 1.3 in the track) |
+
+Both use the kit contract (one `Surface` material, COLOR_0 only, alpha = surface code 0 emissive / .5 metal / .75 cabinet / 1 stone, no textures). The colours come from the existing kit palette (stone, dark iron, cabinet black, silver, gold, amethyst, cobalt, candle gold). There is no fire anywhere on it: the traverse and the pylons carry steady candle-gold lenses (the C03-T02 rule).
+
+- **Place:** inside the apse bend at the apex angle, 62 m from the apse centre, front towards the road. Measured from the road centre line, the stage footprint is 26.4 m clear of the road edge (more than a road width), the niches 32-33 m. All five are props beyond the barrier line and carry no collider, like the other apse props. `stage()` in `cathedral_dress_apse.py` runs before the piers, so the Placer's claims keep the piers, ruin walls and ground plates out of the footprint (two ruin walls and the ground plates re-tiled).
+- **Sight:** the stage is 11.9 m tall and stands inside the bend, so it never lies between a driver and the next piece of road. Against the statue (170.8, 461.3): only road nodes 69-71 have the stage box on the line to the statue, and there the statue is behind the kart and 180 m away; from nodes 84-100 the line is clear. The statue's own light rule (priority 2.8) must keep winning the shader's six pool slots, so the two new pools carry priority 1.5 (at 2.2 they took its slot and the statue lost 58 % of its contrast in the photo).
+- **Light:** two pools, amethyst (15 m high, 12 m in front of the stage, radius 22, intensity 1.0) and candle gold (13 m high at the stage, radius 13, intensity .9), 25 pools in total. A first try with the pool 6 m high at intensity 2.0 washed the stone out to white and hid the glass heads.
+- **Rebuild:** the stage is a baked landmark: `./tools/assets layout --track cathedral_of_ash --write`, `./tools/assets data`, `./tools/assets build --track cathedral_of_ash`, `./tools/defold build`. A pool change alone needs only the first two and the Defold build.
+
 ## Integration, collision and world-life pass (2026-10-14)
 
 [../cathedral-integration-pass.md](../cathedral-integration-pass.md). The track was driven and audited again (static audit, real-engine collision probe 407 of 407, physics debug over the whole lap, 33 chase-camera captures, the 12-kart field race) and **held up**: no collider was missing and no invisible

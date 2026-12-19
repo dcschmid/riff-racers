@@ -1477,6 +1477,14 @@
       "source": "Derived in the live Blender MCP session (Sprint 6 R02-T04) from the project's own riot-stand-e.glb and riot-stand-f.glb; no third-party geometry, no generator script; no .blend master written (the GLBs are the source of truth)",
       "output": "assets/processed/metal/{riot-stand-e-b,riot-stand-e-c,riot-stand-e-d,riot-stand-f-b,riot-stand-f-c,riot-stand-f-d}.glb",
       "modifications": "Grandstand variants so the 43 Razorline Riot stands are no longer two repeated meshes: -b and -d are the original mirrored left to right (winding reversed, all faces checked against their normals), -c keeps the orientation; in both, every fan shirt (small triangles, alpha .75, 4,452 to 4,504 per stand) is recoloured inside the Razorline clothing family (red, crimson, yellow, white, silver, black) by a fixed colour-to-colour map with its own seed per variant (3, 7, 19 for the first stand type, 11, 13, 23 for the second), which replaces the off-family teal, green and blue shirts of the originals. Geometry, triangle counts (14,154 / 14,808), footprint (18.0 x 8.4 m), origin and front +Z unchanged, one Surface material, COLOR_0 only. assets/source unchanged."
+    },
+    {
+      "id": "cathedral-choir-stage-c03-t03",
+      "creator": "Project contributors",
+      "license": "LicenseRef-Project-Original",
+      "source": "Modelled in the live Blender MCP session (Sprint 6 C03-T03), own geometry, no third-party geometry, no generator script, no asset library; no .blend master written (the GLB is the source of truth, as for the rest of the Cathedral kit)",
+      "output": "assets/processed/metal/{cath-choir-stage,cath-speaker-niche}.glb",
+      "modifications": "Cathedral Circuit apse hero set: cath-choir-stage, 23.2 x 11.55 x 11.85 m (2,005 triangles): stone deck with two front steps, three pointed-arch niches with speaker stacks (octagonal silver rings, dark caps) and stained-glass heads (amethyst, cobalt), a choir-gallery arcade of nine glass lancets under a crenellated parapet, two candle-lens pylons, four rear buttresses, an iron lighting traverse (box truss, seven candle-gold lenses). cath-speaker-niche, 3.7 x 6.72 x 2.1 m (344 triangles): freestanding gothic niche with a two-cabinet speaker stack, glass head and candle lens. One Surface material, COLOR_0 only (alpha: 0 emissive, .5 metal, .75 cabinet, 1 stone), exported with the Color attribute active (VEC4), no textures, no collision mesh. assets/source unchanged."
     }
   ]
 }

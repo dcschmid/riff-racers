@@ -24,6 +24,7 @@ SIZE = {
     'cath-ruin-pier-a': (4.2, 4.2), 'cath-ruin-pier-b': (4.2, 4.2), 'cath-ruin-pier-c': (4.2, 4.2),
     'cath-balcony-a': (18.4, 7.1), 'cath-balcony-b': (18.4, 7.1),
     'cath-organ-shutter-frame': (7.4, 1.1), 'cath-organ-shutter': (5.0, .6),
+    'cath-choir-stage': (23.2, 11.9), 'cath-speaker-niche': (3.7, 2.1),
     'cath-pit-cart': (1.1, .7), 'cath-pit-tyres': (1.7, 1.0), 'cath-pit-display': (1.6, .5),
 }
 layout_props.SIZE.update(SIZE)
@@ -166,6 +167,11 @@ def story_pools(P, ctx):
     pool(x, y, z, GOLD, 20, 2.7, 2.3, .2, .1)                                                      # Setpiece: the landing platform (landing zones start 22 m after the ramp)
     x, y, z = on_road(gap, -6.0, -(P.edge(gap) + 4.0), 9.0)
     pool(x, y, z, AMETHYST, 20, 2.2, 2.1)                                                          # Setpiece: outside the left edge of the Ruin Gap
+    from tracks import cathedral_dress_apse as apse                                                # Setpiece / apse: the choir stage inside the bend, violet light in front of it and candle gold over its traverse
+    cx, cz, _ = apse.centre(ctx)
+    sx, sz = cx, cz - 6.0 + apse.STAGE_R
+    pool(sx, 15.0, sz + 12.0, AMETHYST, 22, 1.0, 1.5, .18, .08)
+    pool(sx, 13.0, sz + 1.0, GOLD, 13, .9, 1.5, .2, .1)
     banks = [item for item in P.items if item['id'].startswith('organ_frame')]
     for item, color in zip(banks, (GOLD, AMETHYST)):
         p = item['position']

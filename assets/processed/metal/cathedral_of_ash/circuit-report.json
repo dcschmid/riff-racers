@@ -13,15 +13,15 @@
   },
   "c04_north_transept": {
     "objects": 245,
-    "triangles": 23470
+    "triangles": 23518
   },
   "c05_grand_apse": {
-    "objects": 192,
-    "triangles": 19836
+    "objects": 194,
+    "triangles": 22721
   },
   "c06_grand_apse": {
-    "objects": 135,
-    "triangles": 12076
+    "objects": 137,
+    "triangles": 12424
   },
   "c07_south_transept": {
     "objects": 264,
@@ -85,7 +85,7 @@
   },
   "far_nw": {
     "objects": 54,
-    "triangles": 7824
+    "triangles": 7872
   },
   "far_se": {
     "objects": 50,
