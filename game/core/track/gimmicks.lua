@@ -72,6 +72,35 @@ function M.swing_state(h,t)
     local angle=M.swing_angle(h,t)
     return h.arm*math.sin(angle),h.pivot-h.arm*math.cos(angle)-h.drop
 end
+-- A FREE pendulum (a swing without a telegraph, the Cathedral's bell) warns by where it is and has three phases, all read from the same race clock:
+--   warning   the bell is still out of reach but will hang low enough to hit within `lead` seconds (the beacon is lit, the shadow patch under it has grown to the size of its footprint a moment before it can hurt),
+--   active    it is low enough to hit (extent > 0),   cooldown   it is high, between two low passes (the beacon is dark, the patch has shrunk to a third).
+-- `lead` must be shorter than the low pass, so that warning and active join into one lit window.
+function M.swing_warning(h,t)
+    return M.extent(h,t)>0 or M.extent(h,t+(h.lead or 0))>0
+end
+-- 0 at the end of the arc, 1 at the lowest point: how close to the road the rim of the bell hangs (the shadow patch under the bell grows with it).
+function M.swing_nearness(h,t)
+    local _,bottom=M.swing_state(h,t)
+    local low,high=h.pivot-h.arm-h.drop,h.pivot-h.arm*math.cos(h.amplitude)-h.drop
+    return math.max(0,math.min(1,(high-bottom)/(high-low)))
+end
+-- The point on the road straight under the bell (world x, y, z) at time t: in the road frame of the hazard's node (forward along its heading, lateral to its left, the frame swing_collide uses)
+-- and at the height of the road there, which follows the points of the track (a descent drops the foot of the bell by up to 0.6 m between the end of its arc and the node).
+-- It needs nothing but the x, y, z of the points: the heading is the one query.prepare stores (the direction to the next node) or, on a track that is not prepared yet, the same direction.
+local atan2=math.atan2 or function(y,x) return math.atan(y,x) end
+function M.swing_ground(track,h,t)
+    local along=M.swing_state(h,t)
+    local points=track.points
+    local p=points[h.node]
+    local next_point=points[h.node%#points+1]
+    local q=along>=0 and next_point or points[(h.node-2)%#points+1]
+    local run=math.sqrt((q.x-p.x)^2+(q.z-p.z)^2)
+    local u=run>0 and math.min(1,math.abs(along)/run) or 0
+    local yaw=p.yaw or atan2(next_point.x-p.x,next_point.z-p.z)
+    local s,c=math.sin(yaw),math.cos(yaw)
+    return p.x+s*along+c*h.lateral,(p.y or 0)+((q.y or 0)-(p.y or 0))*u,p.z+c*along-s*h.lateral
+end
 -- Sweep: angle (rad) of the truss from its parked line along the barrier, on the press cycle: 0 through the idle, a `creep` through the telegraph, out to `open` on the strike,
 -- held while extended, back on the retract.
 function M.sweep_angle(h,t)

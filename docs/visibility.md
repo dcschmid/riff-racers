@@ -12,7 +12,7 @@ Colour may add to a signal, never be the only carrier. Brightness, shape, moveme
 |---|---|
 | Presses and jets | a lamp that goes from dark to lit (at least 4 times brighter, `tests/hazard_contract.lua`), the moving part, a striped or hatched field on the road |
 | Falling blocks and ice | a growing shadow and a beacon |
-| Swinging bell | its movement and a bordered lane on the road |
+| Swinging bell | its movement, a hatched lane on the road, a beacon that is lit while the bell is low and half a beat before, and a footprint patch that rides under the bell (full size while it can hurt) |
 | Jumps | chevrons, wide and narrow ramp, landing stripes |
 | Shortcuts | boards with words and arrows |
 | Boost pads (also the ember ones), conveyors | forward chevrons |

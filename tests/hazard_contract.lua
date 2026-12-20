@@ -1,11 +1,13 @@
 -- Sprint 6 G04: the contract every timed hazard of the five tracks keeps. Nothing here is a second hazard engine: the phases come from gimmicks.extent/stage,
 -- the safe line from the real gimmicks.collide, the warning from the real scene module (environment/life.lua) running without any sound API.
 --   warning  from the start of the telegraph until the hazard can first hurt     active  while it can hurt     cooldown  the rest, until the next telegraph
---   (a swinging bell has no telegraph: the bell itself is the warning, and the cooldown is the pause between two low passes; a held hammer, a swing with a telegraph (I01-T09),
+--   (a swinging bell has no telegraph: the bell itself is the warning, and since Sprint 6 C03-T09 it also carries a beacon that is lit while it hangs low and for `lead` seconds before, and a footprint patch
+--   that rides under it: warning = that lead (at least MIN_LEAD), active = the low pass, cooldown = the rest of the pause between two low passes; a held hammer, a swing with a telegraph (I01-T09),
 --   keeps the full contract: lamp, wind-up, at least 1 s of warning, cooldown)
 -- HAZARD_TABLE=1 luajit -e 'package.path="./?.lua;"..package.path' tests/hazard_contract.lua   prints the phase and safe-line tables.
 math.atan2=math.atan2 or function(y,x) return math.atan(y,x) end
 local MIN_WARNING,MIN_COOLDOWN,MIN_LINE,ROW_GAP,STEP=1.0,.5,1.0,40,1/60          -- s, s, m of kart-centre positions, m along the road, s
+local MIN_LEAD=.35          -- s: a free pendulum shows its beacon at least this long (8 m at 22 m/s) before it can hurt: the pass of the bell is a rhythm, the first sight of it is the bell itself
 local shown={}          -- what the scene module did to each object: shown[id][property]
 local function record(id,property,value) shown[id]=shown[id] or {};shown[id][property]=value end
 local function quat(a) return setmetatable({a=a or 0},{__mul=function(x,y) return quat(x.a+y.a) end}) end
@@ -32,7 +34,7 @@ local function phases(h)
     if h.kind=='swing' and not h.telegraph then
         local low=0
         for t=0,h.period-1e-9,STEP/4 do if gimmicks.extent(h,t)>0 then low=low+STEP/4 end end
-        return {warning=0,active=low/2,cooldown=(h.period-low)/2,period=h.period}
+        return {warning=h.lead or 0,active=low/2,cooldown=(h.period-low)/2-(h.lead or 0),period=h.period}
     end
     local start=h.period-h.telegraph-h.strike-h.extended-h.retract+(h.offset or 0)          -- the telegraph begins here
     local warning,active
@@ -71,6 +73,16 @@ local function signals(track,entries,h,p,loud)
     if h.kind=='swing' and not h.telegraph then
         local a,b,found=look(0),look(h.period/4),{}
         for i in ipairs(parts) do if a[i].turn~=b[i].turn then found.swinging=true end end
+        -- the beacon and the patch: the quiet moment is the bell at the end of its arc, the late one the last frame before it can hurt
+        local quiet_t=(h.offset or 0)+h.period/4
+        local late_t=quiet_t
+        while gimmicks.extent(h,late_t+STEP)<=0 and late_t<quiet_t+h.period do late_t=late_t+STEP end
+        local quiet,late=look(quiet_t),look(late_t)
+        for i,e in ipairs(parts) do
+            local c=e.environment_animation
+            if c.lamp and quiet[i].tint and late[i].tint and late[i].tint>quiet[i].tint*4 then found.lamp=true;lamps.dark,lamps.lit=math.max(lamps.dark,quiet[i].tint),math.min(lamps.lit,late[i].tint)
+            elseif c.shadow and quiet[i].size and late[i].size and late[i].size>quiet[i].size*3 then found.shadow=true end
+        end
         return found,table.concat(trace,';')
     end
     local quiet,late,found=look(p.start-.05),look(p.start+p.warning-STEP),{}
@@ -141,7 +153,11 @@ local function violations(track,entries,out,table_out)
         local found,calm=signals(track,entries,h,p)
         local _,loud=signals(track,entries,h,p,true)
         expect(calm==loud,h.id,'warning follows the music')
-        if h.kind=='swing' and not h.telegraph then expect(found.swinging,h.id,'bell does not move')
+        if h.kind=='swing' and not h.telegraph then
+            expect(found.swinging,h.id,'bell does not move')
+            expect(found.lamp or found.shadow,h.id,'no lamp or shadow')
+            expect(found.lamp and found.shadow,h.id,'no lamp and shadow')          -- a free pendulum shows BOTH: the beacon on the barrier and the patch under the bell
+            expect(p.warning>=MIN_LEAD,h.id,'warning too short')
         else
             expect(p.warning>=MIN_WARNING,h.id,'warning too short')
             expect(found.lamp or found.shadow,h.id,'no lamp or shadow')
@@ -200,4 +216,25 @@ reports(broken(function(h) h.telegraph=.3 end),'warning too short','a short tele
 reports(broken(function(h) h.period=h.telegraph+h.strike+h.extended+h.retract+.05 end),'cooldown too short','a hazard without pause')
 reports(broken(function(h) h.reach=40 end),'no safe line','a hazard over the whole road')
 reports(broken(function() end,{}),'no lamp or shadow','a hazard without any warning object')
+-- the same for the Cathedral's free pendulum: no lead, no beacon, no patch
+do
+    local cathedral=require 'game.worlds.metal.cathedral_of_ash.track'
+    local cathedral_life=require 'game.worlds.metal.cathedral_of_ash.life'
+    query.prepare(cathedral)
+    local function bell_with(change,parts)
+        local h
+        for _,candidate in ipairs(cathedral.timed_hazards) do if candidate.id=='bell_pendulum' then h={};for k,v in pairs(candidate) do h[k]=v end end end
+        change(h)
+        return table.concat(violations({points=cathedral.points,width=cathedral.width,shoulder=cathedral.shoulder,length=cathedral.length,timed_hazards={h}},parts or cathedral_life,{}),'\n')
+    end
+    local function without(id)
+        local out={};for _,e in ipairs(cathedral_life) do if e.id~=id then out[#out+1]=e end end
+        return out
+    end
+    checks=checks+1;assert(bell_with(function() end)=='','the real bell breaks the contract: '..bell_with(function() end))
+    reports(bell_with(function(h) h.lead=.1 end),'warning too short','a bell that shows its beacon 0.1 s ahead')
+    reports(bell_with(function(h) h.lead=nil end),'warning too short','a bell without any lead')
+    reports(bell_with(function() end,without('bell_pendulum_beacon')),'no lamp and shadow','a bell without its beacon')
+    reports(bell_with(function() end,without('bell_pendulum_shadow')),'no lamp and shadow','a bell without its patch')
+end
 print(string.format('HAZARD CONTRACT PASS: %d checks, %d known gaps, lit/dark lamp at least %.1fx',checks,#KNOWN,contrast))

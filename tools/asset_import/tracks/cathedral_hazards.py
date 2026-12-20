@@ -5,7 +5,9 @@
   GARGOYLE JETS (`piston`, South Transept, one pair on opposite walls, half a cycle apart): a pilot flame glows in a stone beast's mouth, grows for a second while a warning beacon on the
   barrier before it lights, then a jet spits across the outer 7 m of the road. Contact scorches (speed x .75) and pushes the kart out.
   BELL PENDULUM (`swing`, Bell Tower, after the Ruin Gap): a bronze bell on an 8 m chain hangs from a stone portal over the left lane and swings along the road every four beats. Only the
-  middle of the arc is low enough to hit a kart (about 40 % of the time), and the other 9 m of the road is always free.
+  middle of the arc is low enough to hit a kart (about 40 % of the time), and the other 9 m of the road is always free. It has no telegraph, the bell itself is the warning, and since
+  Sprint 6 C03-T09 two more cues that need no sound: a beacon on the barrier before the portal that is lit while the bell is low and for half a beat before it comes down (`lead`), and the
+  patch of its footprint on the road that rides under the bell and is full size from the moment the bell can hurt.
 
 The timing, footprints and the AI's dodging are the shared gimmicks (game/core/track/gimmicks.lua); the dressing here is the hardware you can read from the road: the ledge a block falls
 from, the shadow patch, the gargoyle, the portal and the bell. The visuals sample the same race clock as the gameplay (environment/life.lua).
@@ -20,11 +22,12 @@ SIZE.update({'cath-rubble-pile-a': (6.3, 4.7), 'cath-rubble-pile-b': (7.8, 3.5),
 
 RUBBLE = dict(kind='press', period=round(8 * BEAT, 3), telegraph=round(2 * BEAT, 3), strike=.5, extended=1.0, retract=.6, creep=.4, length=5.0, solid=.9)
 JET = dict(kind='piston', period=round(4 * BEAT, 3), telegraph=1.0, strike=.2, extended=.75, retract=.4, creep=.6, length=2.0, penalty=.75)
-BELL = dict(kind='swing', period=round(4 * BEAT, 3), arm=8.0, pivot=9.85, drop=1.4, radius=1.7, amplitude=.96, clear=1.4, penalty=.7)
+BELL = dict(kind='swing', period=round(4 * BEAT, 3), arm=8.0, pivot=9.85, drop=1.4, radius=1.7, amplitude=.96, clear=1.4, penalty=.7, lead=round(.5 * BEAT, 3))
 LEDGE_SEAT = 2.4                  # metres from the origin of cath-rubble-ledge to the middle of its seat (the model's front is the road)
 LEDGE_HEIGHT = 9.8                # height of the seat floor: the block hangs this far above its resting place
 BLOCK_SCALE = .75                 # the block's 7.2 x 5.9 m cluster scaled to the 6 x 5 m footprint of the hazard
 BELL_LATERAL = 4.2                # the pendulum's lane: its axis hangs this far from the middle of the road, on the side of the hazard
+SHADOW_LIFT = .04                 # the footprint patch of the bell rides this far over the road
 
 
 def sites(ctx):
@@ -60,6 +63,25 @@ def beacon(ctx, h, y):
     return entry(h['id'] + '_beacon', 'cath-beacon-lamp', x, y, z, heading, scale=1.5, environment_animation=dict(type='timed', hazard=h['id'], lamp=True, fixed=True))
 
 
+def road_y_before(P, node, back):
+    """Road height `back` metres before a node (the nodes of a descent are 9 m apart, the barrier line before the bell is on the previous segment)."""
+    while back > 0:
+        a, b = P.nodes[node - 2], P.nodes[node - 1]
+        run = math.hypot(b['x'] - a['x'], b['z'] - a['z'])
+        if back <= run:
+            return P.node_y(node - 1, run - back)
+        back -= run
+        node -= 1
+    return P.node_y(node)
+
+
+def grade_pitch(P, node, half=3.0):
+    """Angle (rad) that tips the +z end of a plate down to lie on the road around a node: positive on a descent (the entry `pitch` of the scene module)."""
+    a, b = P.nodes[node - 2], P.nodes[node - 1]
+    run = math.hypot(b['x'] - a['x'], b['z'] - a['z'])
+    return round(math.atan2(P.node_y(node - 1, run - half) - P.node_y(node, half), 2 * half), 4)
+
+
 def dress_hazards(P, ctx, track_hazards):
     """Hardware of every hazard: static landmarks through the Placer, animated parts as life entries (returned)."""
     life = []
@@ -89,8 +111,14 @@ def dress_hazards(P, ctx, track_hazards):
             # the portal spans the road and its beam carries the pendulum's axle over the bell lane
             P.at_node('bell_portal', 'cath-bell-beam', node, 0, face='forward', spans=True)
             x, z, _ = at(ctx.nodes, node, 0, side * h['lateral'])
+            # the bell faces forward, so a positive swing angle of the scene module would carry it BACK; `sign` -1 turns it so that a positive angle moves the bell forward, as gimmicks.swing_state
+            # (and with it the collision, the AI and the toll) has it. Until Sprint 6 C03-T09 the sign was missing and the visible bell swung against the one that hit.
             life.append(entry(h['id'], 'cath-bell-pendulum', x, round(y + h['pivot'], 3), z, heading,
-                              environment_animation=dict(type='timed', hazard=h['id'], swing=True, axis='x')))
+                              environment_animation=dict(type='timed', hazard=h['id'], swing=True, axis='x', sign=-1)))
+            # the footprint patch rides under the bell (the scene module moves it), the beacon stands on the barrier before the portal like the beacons of the other traps
+            life.append(entry(h['id'] + '_shadow', 'cath-rubble-shadow', x, round(y + SHADOW_LIFT, 3), z, heading, pitch=grade_pitch(P, node),
+                              environment_animation=dict(type='timed', hazard=h['id'], shadow=True, lift=SHADOW_LIFT)))
+            life.append(beacon(ctx, h, round(road_y_before(P, node, h['length'] / 2 + 8.0), 3)))
     return life
 
 

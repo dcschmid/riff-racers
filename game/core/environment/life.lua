@@ -202,6 +202,23 @@ function M.step(state,session,dt)
                             -- a sweep (I01-T11) turns its truss about y by the sweep angle; `sign` = the hazard's side, so the truss swings toward the middle of the road
                             local angle=h.kind=="sweep" and gimmicks.sweep_angle(h,t) or gimmicks.swing_angle(h,t)
                             go.set_rotation(item.base*rotation(c.axis or "x",angle*(c.sign or 1)),item.id)
+                        elseif h.kind=="swing" and not h.telegraph then
+                            -- (Sprint 6 C03-T09) the warnings of a FREE pendulum, the bell of the Cathedral Circuit: it has no telegraph, so its beacon and its shadow patch follow where the bell is.
+                            -- `lamp`: lit while the bell is low enough to hit and for `lead` seconds before (gimmicks.swing_warning), dark through the cooldown.
+                            -- `shadow`: the patch of its footprint on the road, riding straight under the bell (gimmicks.swing_ground): a third of its size while the bell is high, full size from the moment it
+                            -- can hurt (the footprint is the reach of the bell plus the radius of a kart); `pitch` of the entry lays it on the grade of the road.
+                            if c.lamp then
+                                if entry.scale and not item.scaled then item.scaled=true;go.set_scale(entry.scale,item.id) end
+                                local level=gimmicks.swing_warning(h,t) and 1 or .12
+                                go.set(item.model,"tint",vmath.vector4(level,level,level,1))
+                                go.set(item.model,"concert",vmath.vector4(energy,pulse,1,solo))
+                            elseif c.shadow then
+                                local x,y,z=gimmicks.swing_ground(track,h,t)
+                                local low,high=h.pivot-h.arm-h.drop,h.pivot-h.arm*math.cos(h.amplitude)-h.drop
+                                local size=.3+.7*math.min(1,gimmicks.swing_nearness(h,t)/((high-(h.clear or 1.4))/(high-low)))
+                                go.set_position(vmath.vector3(x,y+(c.lift or .04),z),item.id)
+                                go.set_scale(size*(entry.scale or 1),item.id)
+                            end
                         else
                             local phase,lit=gimmicks.piston(h,t)
                             if c.lamp then

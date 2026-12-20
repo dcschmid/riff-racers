@@ -3346,6 +3346,7 @@
    "amplitude": 0.96,
    "clear": 1.4,
    "penalty": 0.7,
+   "lead": 0.405,
    "reach": 8.75,
    "length": 11.0
   }

@@ -22,7 +22,8 @@ sys.path[:0] = [str(ROOT / 'tools'), str(ROOT / 'tools/render_audit')]
 TRACKS = ['iron_chorus', 'razorline_riot', 'cathedral_of_ash', 'machine_reign', 'frostfire_run']
 CAMERA, LOOK, FOV, THRESHOLD, AHEAD = (0, 3.2, -6), (0, 1.6, 24), 55, 32, 30.0
 
-# One line of JSON per distinct warning build (the set of animated parts) of each track, with `all` per hazard; free swings (a bell) have no telegraph and are left out, a held hammer (I01-T09) is in.
+# One line of JSON per distinct warning build (the set of animated parts) of each track, with `all` per hazard. A free swing (the Cathedral's bell, no telegraph; Sprint 6 C03-T09) is in when it has a beacon or a patch:
+# its quiet moment is the bell at the end of its arc, its warning the last frame before it can hurt.
 LUA = r"""
 package.path="./?.lua;"..package.path
 math.atan2=math.atan2 or function(y,x) return math.atan(y,x) end
@@ -44,9 +45,10 @@ for _,h in ipairs(track.timed_hazards or {}) do
     end
     table.sort(names)
     local build=table.concat(names,'+')
-    if (h.kind~='swing' or h.telegraph) and marker and (arg[2]=='all' or not seen[build]) then
+    if marker and (arg[2]=='all' or not seen[build]) then
         seen[build]=true
-        local start=h.period-h.telegraph-h.strike-h.extended-h.retract+(h.offset or 0)
+        local free=h.kind=='swing' and not h.telegraph
+        local start=free and (h.offset or 0)+h.period/4+.05 or h.period-h.telegraph-h.strike-h.extended-h.retract+(h.offset or 0)
         local warning=0
         while warning<h.period and gimmicks.extent(h,start+warning+1/60)<=0 do warning=warning+1/60 end
         local node=h.node

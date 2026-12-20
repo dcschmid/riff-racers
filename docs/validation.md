@@ -74,7 +74,11 @@ may write it. Rules, owners and the wet, cold and hot paths: [grip-contract](gri
 * A scaffold sweep (kind `sweep`, Iron Chorus Scaffold Sweeps) turns through a quarter circle: its safe line is tried at every metre along the arc, from the tip of the parked truss to the hub.
   The parked truss on the shoulder is a fixture (contact, never a hit). `expanded.py check_sweep` adds: telegraph >= 1 s, idle >= 0.5 s, angle 30-90 degrees, a creep that never reaches the asphalt,
   hub and parked truss on the shoulder with room for a kart at the wall, `reach`/`length` equal to the swept arc, at least 4.4 m of road free, a hit penalty.
-* A swinging bell has no telegraph: the moving bell is its warning. A held hammer (a `swing` with a `telegraph`, Iron Chorus Resonance Hammers) keeps the full contract: lamp, at least 1 s of warning, cooldown.
+* A swinging bell (a free `swing`, no telegraph; the Cathedral's Bell Pendulum, Sprint 6 C03-T09) is a rhythm, not a one-off: the moving bell is its first warning, and it carries a beacon and a footprint patch on top.
+  **Warning** is the `lead` (at least 0.35 s, the Cathedral's is half a beat, 0.405 s) before the bell hangs low enough to hit: the beacon is lit from then on and the patch under the bell has grown to the footprint (the reach of the bell plus the radius of a kart).
+  **Active** is the low pass (about 0.56 s), **cooldown** the rest of the pause between two passes (at least 0.5 s with the lead taken off: 0.66 s). Both cues are required (`no lamp and shadow`), and so is `lead`.
+  The visible bell must hang where the hazard puts it: `tests/hazard_orientation.lua` turns the model with the real scene module and real quaternions and compares it with `gimmicks.swing_state` for every swinging hazard of the five tracks
+  (a positive angle moves the head forward; a model that faces forward needs `sign` -1). A held hammer (a `swing` with a `telegraph`, Iron Chorus Resonance Hammers) keeps the full contract: lamp, at least 1 s of warning, cooldown.
 * **Music**: lamps, shadows and movement are the same in any musical state, and a lit lamp stays four times brighter than a dark one ([av-contract](av-contract.md)).
 
 A broken rule is reported as `track/hazard:rule`. Open gaps are listed in `KNOWN` in the test and must be removed once fixed.

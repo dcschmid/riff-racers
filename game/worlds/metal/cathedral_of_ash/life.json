@@ -188,7 +188,42 @@
    "type": "timed",
    "hazard": "bell_pendulum",
    "swing": true,
-   "axis": "x"
+   "axis": "x",
+   "sign": -1
+  }
+ },
+ {
+  "id": "bell_pendulum_shadow",
+  "asset": "cath-rubble-shadow",
+  "position": [
+   321.695,
+   14.646,
+   183.624
+  ],
+  "yaw": 3.0194,
+  "pitch": 0.0418,
+  "environment_animation": {
+   "type": "timed",
+   "hazard": "bell_pendulum",
+   "shadow": true,
+   "lift": 0.04
+  }
+ },
+ {
+  "id": "bell_pendulum_beacon",
+  "asset": "cath-beacon-lamp",
+  "position": [
+   312.953,
+   14.944,
+   196.152
+  ],
+  "yaw": 3.0194,
+  "scale": 1.5,
+  "environment_animation": {
+   "type": "timed",
+   "hazard": "bell_pendulum",
+   "lamp": true,
+   "fixed": true
   }
  },
  {
