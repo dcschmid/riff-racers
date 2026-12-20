@@ -193,6 +193,17 @@ do
         elseif l.id=='jump_gate_1' then gates=gates+1 end
     end
     check(boards==1 and gates==1,'one Vault Leap board hangs on the one portal in front of the Ruin Gap ('..boards..' boards, '..gates..' portals)')
+    -- Sprint 6 C03-T07: J1 has its own stone lintel, the Bell Tower keeps the timber one; the two landing zones are painted flat on the deck (scenery, no collision)
+    local lintels,marks={},0
+    for _,l in ipairs(track.landmarks) do
+        if l.id:find('^jump_gate_') then lintels[l.id]=l.asset:match('[^/]+$') end
+        if l.id:find('^landing_mark') then
+            marks=marks+1
+            check((l.asset:find('cath-landing-perfect.glb',1,true) or l.asset:find('cath-landing-clean.glb',1,true)) and not l.collision_boxes,'a landing mark is paint: no collision box')
+        end
+    end
+    check(lintels.jump_gate_1=='cath-vault-beam.glb' and lintels.jump_gate_2=='cath-bell-beam.glb','the Vault Leap portal is the stone lintel, the Bell Tower portal keeps the timber one')
+    check(marks==2,'both landing zones of the Ruin Gap are painted ('..marks..' marks)')
     check(gap_normal.offset==-5.0 and gap_risk.offset==5.5 and gap_normal.impulse==7.8 and gap_risk.impulse==10.8,'the Vault Leap ramps keep their lanes and impulses (the pass dressed the jump, it did not retune it)')
 end
 local bell_normal,bell_risk=check_pair('bell','jump_ramp',3)

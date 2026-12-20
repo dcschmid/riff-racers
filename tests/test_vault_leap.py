@@ -2,7 +2,8 @@
 
 The jump keeps its ids and its data (no second jump, no retune: the measurements of this package found a clean flight, stable landings and a continuous road beside it); this package gives it a name in the
 world: a board with the lettering VAULT LEAP on two chains from the timber crossbeam of the portal in front of the ramps (`cath-vault-leap`). The checks read the generated track data (track.json) and the
-model, so they fail when the generator, the data and the model drift apart: the board is scenery on the portal, faces the approaching kart, hangs clear of the lanterns and the camera, and the ramps are untouched."""
+model, so they fail when the generator, the data and the model drift apart: the board is scenery on the portal, faces the approaching kart, hangs clear of the lanterns and the camera, the portal is the J1 stone lintel (the Bell Tower keeps its timber one), the
+two landing zones are painted flat on the deck inside the zones, and the ramps are untouched."""
 import json
 import math
 import struct
@@ -15,6 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 TRACK = json.loads((ROOT / 'game/worlds/metal/cathedral_of_ash/track.json').read_text())
 LIFE = json.loads((ROOT / 'game/worlds/metal/cathedral_of_ash/life.json').read_text())
 GLB = ROOT / 'assets/processed/metal/cath-vault-leap.glb'
+METAL = ROOT / 'assets/processed/metal'
 
 
 def glb_primitive(path):
@@ -89,6 +91,57 @@ class VaultLeapTest(unittest.TestCase):
         self.assertGreater(int((emissive & front).sum()), 150, 'candle-gold emissive lettering stands proud of the panel on the +z side')
         self.assertFalse(bool((emissive & (pos[:, 2] < -.05)).any()), 'nothing glows on the back of the board')
         self.assertLessEqual(len(pos), 2400, 'a name board is a light model')
+
+    def test_j1_has_its_own_stone_lintel_and_the_bell_tower_keeps_the_timber_one(self):
+        gates = {l['id']: l['asset'].rsplit('/', 1)[-1] for l in TRACK['landmarks'] if l['id'].startswith('jump_gate_')}
+        self.assertEqual(gates, {'jump_gate_1': 'cath-vault-beam.glb', 'jump_gate_2': 'cath-bell-beam.glb'})
+        pos, col = glb_primitive(METAL / 'cath-vault-beam.glb')
+        pos0, col0 = glb_primitive(METAL / 'cath-bell-beam.glb')
+        warm = (col[:, 0] > col[:, 2] + .03) & (col[:, 3] > .6)
+        self.assertFalse(bool(warm.any()), 'no brown timber left in the J1 lintel: the palette is indigo, amethyst, cold silver and candle gold')
+        self.assertGreater(int((col[:, 3] < .05).sum()), 100, 'the candle-gold inlay is emissive')
+        self.assertTrue(bool((col0[:, 0] > col0[:, 2] + .03).any()), 'the Bell Tower lintel is the timber original')
+        low = pos0[:, 1] < 9.5
+        self.assertTrue(np.allclose(pos[:len(pos0)], pos0), 'the frame is the original frame vertex for vertex')
+        self.assertTrue(np.allclose(col[:len(pos0)][low], col0[low], atol=1e-4), 'the piers keep their colours')
+        self.assertAlmostEqual(float(pos[:, 1].max()), float(pos0[:, 1].max()), delta=1e-4)
+
+    def test_landing_zones_are_painted_flat_on_the_deck_inside_their_zones(self):
+        zones = {z['id']: z for z in TRACK['landing_zones'] if z['ramp'] in ('gap_normal', 'gap_risk')}
+        marks = [l for l in TRACK['landmarks'] if l['id'].startswith('landing_mark')]
+        self.assertEqual(sorted(l['asset'].rsplit('/', 1)[-1] for l in marks), ['cath-landing-clean.glb', 'cath-landing-perfect.glb'])
+        pts = TRACK['points']
+        for z in zones.values():
+            asset = 'cath-landing-perfect.glb' if z['quality'] == 'perfect' else 'cath-landing-clean.glb'
+            mark = next(l for l in marks if l['asset'].endswith(asset))
+            self.assertNotIn('collision_boxes', mark, 'paint, not an obstacle')
+            self.assertAlmostEqual(z['finish'] - z['start'], 22.0, msg='the models are 22 m long, like the zones')
+            node = pts[z['node'] - 1]
+            nxt = pts[z['node']]
+            yaw = math.atan2(nxt['x'] - node['x'], nxt['z'] - node['z'])
+            dx, dz = mark['position']['x'] - node['x'], mark['position']['z'] - node['z']
+            along, lateral = dx * math.sin(yaw) + dz * math.cos(yaw), dx * math.cos(yaw) - dz * math.sin(yaw)
+            self.assertAlmostEqual(along, (z['start'] + z['finish']) / 2, delta=.6, msg=z['id'] + ': centred on the zone along the road')
+            pos, col = glb_primitive(METAL / asset)
+            half = float(np.abs(pos[:, 0]).max())
+            self.assertGreaterEqual(lateral - half, z['offset'] - z['width'] / 2 - .01, z['id'] + ': inside the zone (left)')
+            self.assertLessEqual(lateral + half, z['offset'] + z['width'] / 2 + .01, z['id'] + ': inside the zone (right)')
+            self.assertLessEqual(abs(lateral) + half, node['width'] / 2 - .05, z['id'] + ': on the deck, clear of the kerb')
+            self.assertAlmostEqual(mark['position']['y'], node['y'], delta=.01, msg='at the deck height of the raised viaduct, not at ground level')
+            self.assertLessEqual(float(pos[:, 1].max()), .08, 'a few centimetres of paint')
+            self.assertGreaterEqual(float(pos[:, 1].min()), 0.0)
+            run = [p for p in pts[z['node'] - 1:z['node'] + 11]]
+            self.assertEqual({p['y'] for p in run}, {node['y']}, 'the road is flat over the zones (the plates are rigid)')
+            heads = [math.atan2(b['x'] - a['x'], b['z'] - a['z']) for a, b in zip(run, run[1:])]
+            dev = max(abs((h - heads[0] + math.pi) % (2 * math.pi) - math.pi) for h in heads)
+            self.assertLess(math.degrees(dev), 4.0, 'the road is nearly straight over the zones')
+
+    def test_the_perfect_zone_is_gold_and_points_the_way(self):
+        pos, col = glb_primitive(METAL / 'cath-landing-perfect.glb')
+        self.assertGreater(int((col[:, 3] < .05).sum()), 100, 'emissive frame and chevrons')
+        self.assertTrue(bool(((col[:, 3] > .7) & (col[:, 3] < .8)).any()), 'a paint plate (alpha .75)')
+        self.assertEqual(len(pos), 15 * 24, 'plate, two rails, two end lines, ten chevron arms: fifteen boxes of 24 vertices')
+        self.assertAlmostEqual(float(pos[:, 2].max() - pos[:, 2].min()), 22.0, delta=.01)
 
 
 if __name__ == '__main__':

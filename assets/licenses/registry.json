@@ -1517,6 +1517,30 @@
       "source": "Modelled in the live Blender MCP session (Sprint 6 C03-T07), own geometry, no third-party geometry, no generator script, no asset library; the lettering is the built-in Blender font converted from a text curve to a mesh (the same way as the start gantry banner); no .blend master written (the GLB is the source of truth, as for the rest of the Cathedral kit)",
       "output": "assets/processed/metal/cath-vault-leap.glb",
       "modifications": "Cathedral Circuit J1 VAULT LEAP (the Ruin Gap twin ramps): cath-vault-leap, 8.22 x 3.06 x 0.52 m (576 triangles; hangs 7.0 to 10.05 m over the deck): a name board of 8.2 x 2.0 m on two chains (iron links, alpha .5) for the timber crossbeam of the jump portal (underside 10.0 m): cold-silver stone frame, dark indigo panel, candle-gold emissive lettering VAULT LEAP (alpha 0) and four gold corner bosses on the front (+z), a pointed gable with an amethyst glass lancet (emissive) above the middle. One Surface material, COLOR_0 only (alpha: 0 emissive, .5 metal, 1 stone), exported with the Color attribute active (VEC4, FLOAT_COLOR in Blender), no textures, no collision mesh. assets/source unchanged."
+    },
+    {
+      "id": "cathedral-vault-beam-c03-t07",
+      "creator": "Project contributors",
+      "license": "LicenseRef-Project-Original",
+      "source": "Modelled in the live Blender MCP session (Sprint 6 C03-T07), own geometry, no third-party geometry, no generator script, no asset library; no .blend master written (the GLB is the source of truth, as for the rest of the Cathedral kit)",
+      "output": "assets/processed/metal/cath-vault-beam.glb",
+      "modifications": "Cathedral Circuit J1 VAULT LEAP lintel: cath-vault-beam, 31.2 x 15.1 x 3.6 m (700 triangles). The project's own cath-bell-beam portal (two 13 m piers, crossbeam underside 10.0 m, iron hooks) re-imported into the live session with the brown timber crossbeam recoloured to the cold-silver stone tones of the piers (same tone steps) and a candle-gold emissive inlay (alpha 0) along both long faces with four end bosses. The piers and the hooks are unchanged vertex for vertex (position and colour drift 0.0). One Surface material, COLOR_0 only, FLOAT_COLOR Color attribute active, no textures, no collision mesh. cath-bell-beam stays the Bell Tower portal. assets/source unchanged."
+    },
+    {
+      "id": "cathedral-landing-perfect-c03-t07",
+      "creator": "Project contributors",
+      "license": "LicenseRef-Project-Original",
+      "source": "Modelled in the live Blender MCP session (Sprint 6 C03-T07), own geometry, no third-party geometry, no generator script, no asset library; no .blend master written (the GLB is the source of truth, as for the rest of the Cathedral kit)",
+      "output": "assets/processed/metal/cath-landing-perfect.glb",
+      "modifications": "Cathedral Circuit J1 VAULT LEAP perfect landing zone: cath-landing-perfect, 6.8 x 22 m, 4.5 to 6 cm high (180 triangles): a dark indigo plate (paint, alpha .75) with a candle-gold emissive frame (alpha 0), end lines and five chevrons pointing in the driving direction (+z). Placed flat on the deck, centred on the drivable part of gap_risk_landing, scenery only. One Surface material, COLOR_0 only, no textures, no collision mesh."
+    },
+    {
+      "id": "cathedral-landing-clean-c03-t07",
+      "creator": "Project contributors",
+      "license": "LicenseRef-Project-Original",
+      "source": "Modelled in the live Blender MCP session (Sprint 6 C03-T07), own geometry, no third-party geometry, no generator script, no asset library; no .blend master written (the GLB is the source of truth, as for the rest of the Cathedral kit)",
+      "output": "assets/processed/metal/cath-landing-clean.glb",
+      "modifications": "Cathedral Circuit J1 VAULT LEAP clean landing zone: cath-landing-clean, 7.6 x 22 m, 3.5 cm high (72 triangles): two cold-silver paint lines (alpha .75) across the zone and four corner brackets. Placed flat on the deck, centred on the drivable part of gap_normal_landing, scenery only. One Surface material, COLOR_0 only, no textures, no collision mesh."
     }
   ]
 }

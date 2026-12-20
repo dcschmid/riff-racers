@@ -17852,11 +17852,31 @@
   },
   {
    "id": "jump_gate_1",
-   "asset": "assets/processed/metal/cath-bell-beam.glb",
+   "asset": "assets/processed/metal/cath-vault-beam.glb",
    "position": {
     "x": 317.738,
     "y": 15.4,
     "z": 341.015
+   },
+   "yaw": -3.1067
+  },
+  {
+   "id": "landing_mark_1",
+   "asset": "assets/processed/metal/cath-landing-perfect.glb",
+   "position": {
+    "x": 310.064,
+    "y": 15.4,
+    "z": 270.24
+   },
+   "yaw": -3.1067
+  },
+  {
+   "id": "landing_mark_2",
+   "asset": "assets/processed/metal/cath-landing-clean.glb",
+   "position": {
+    "x": 320.196,
+    "y": 15.4,
+    "z": 283.895
    },
    "yaw": -3.1067
   },
@@ -17935,6 +17955,8 @@
   "assets/processed/metal/cath-gargoyle-jet.glb",
   "assets/processed/metal/cath-ground-plate-a.glb",
   "assets/processed/metal/cath-ground-plate-b.glb",
+  "assets/processed/metal/cath-landing-clean.glb",
+  "assets/processed/metal/cath-landing-perfect.glb",
   "assets/processed/metal/cath-nave-arch.glb",
   "assets/processed/metal/cath-nave-bay-a.glb",
   "assets/processed/metal/cath-nave-bay-b.glb",
@@ -17991,6 +18013,7 @@
   "assets/processed/metal/cath-torch.glb",
   "assets/processed/metal/cath-tree-a.glb",
   "assets/processed/metal/cath-tree-b.glb",
+  "assets/processed/metal/cath-vault-beam.glb",
   "assets/processed/metal/cath-vault-leap.glb",
   "assets/processed/metal/cath-viaduct-05.glb",
   "assets/processed/metal/cath-viaduct-08.glb",

@@ -24,7 +24,7 @@ SIZE = {
     'cath-ruin-pier-a': (4.2, 4.2), 'cath-ruin-pier-b': (4.2, 4.2), 'cath-ruin-pier-c': (4.2, 4.2),
     'cath-balcony-a': (18.4, 7.1), 'cath-balcony-b': (18.4, 7.1),
     'cath-organ-shutter-frame': (7.4, 1.1), 'cath-organ-shutter': (5.0, .6),
-    'cath-crypt-rib': (6.8, 2.5), 'cath-choir-arch': (7.9, 1.4), 'cath-vault-leap': (8.2, 0.5), 'cath-choir-stage': (23.2, 11.9), 'cath-speaker-niche': (3.7, 2.1),
+    'cath-crypt-rib': (6.8, 2.5), 'cath-choir-arch': (7.9, 1.4), 'cath-vault-leap': (8.2, 0.5), 'cath-landing-perfect': (6.8, 22.0), 'cath-landing-clean': (7.6, 22.0), 'cath-choir-stage': (23.2, 11.9), 'cath-speaker-niche': (3.7, 2.1),
     'cath-stand-arcade-a': (13.1, 4.1), 'cath-stand-arcade-b': (13.1, 4.1), 'cath-stand-arcade-c': (13.1, 4.1),
     'cath-pit-cart': (1.1, .7), 'cath-pit-tyres': (1.7, 1.0), 'cath-pit-display': (1.6, .5),
 }

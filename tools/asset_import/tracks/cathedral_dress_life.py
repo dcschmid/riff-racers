@@ -89,6 +89,28 @@ def pit_crew(P):
     return out
 
 
+LANDING_MARK = {'perfect': 'cath-landing-perfect', 'clean': 'cath-landing-clean'}      # 22 m long models (the zones of the Ruin Gap are 22 m); the width stays inside the zone and the deck
+
+
+def landing_marks(P, ramps):
+    """Sprint 6 C03-T07: the landing zones of the Ruin Gap, painted on the deck. The generic strips of `circuit_features.landing_strips` stand at a fixed 5 cm over the ground and so lie 15 m below this raised viaduct; these
+    are scenery models (no collision box) at the road height, centred on each zone: a dark plate with a candle-gold frame and five forward chevrons for the perfect zone (boost), two cold-silver lines and corner brackets for the clean one."""
+    nodes = P.nodes
+    for z in P.track.get('landing_zones', []):
+        if z['ramp'] not in ramps:
+            continue
+        centre, node, run = (z['start'] + z['finish']) / 2, z['node'], 0.0
+        while True:                                   # the node whose segment holds the centre of the zone (the road is straight and flat there: tests/test_vault_leap.py)
+            a, b = nodes[(node - 1) % len(nodes)], nodes[node % len(nodes)]
+            seg = math.hypot(b['x'] - a['x'], b['z'] - a['z'])
+            if run + seg > centre:
+                break
+            run, node = run + seg, node % len(nodes) + 1
+        half = a.get('width', 12) / 2 - .1             # a zone can reach past the deck edge (the risk zone is 1.5 to 9.5 m on a deck that ends at 9): the plate is centred on the part that can be driven
+        lo, hi = max(z['offset'] - z['width'] / 2, -half), min(z['offset'] + z['width'] / 2, half)
+        P.at_node('landing_mark', LANDING_MARK[z['quality']], node, round((lo + hi) / 2, 3), along=round(centre - run, 3), face='forward', spans=True)
+
+
 def jump_gates(P, ctx):
     """A stone portal over the road in front of each jump (the bell portal's frame without its bell), so the leap is announced and the ramps stand inside a frame; two lanterns
     hang from its beam, one over each ramp lane. Returns the lantern life entries."""
@@ -97,8 +119,10 @@ def jump_gates(P, ctx):
         lanes = [r for r in P.track['ramps'] if r['id'] in ramps]
         tail = max(r['length'] for r in lanes) / 2
         node = ctx.node_before(m[mark], tail + 16.0)
-        P.at_node('jump_gate', 'cath-bell-beam', node, 0, face='forward', spans=True)
+        # J1 has its own lintel (`cath-vault-beam`: the bell portal's frame with a cold-silver stone crossbeam and a candle-gold inlay instead of brown timber, Sprint 6 C03-T07); J2 keeps the timber one
+        P.at_node('jump_gate', 'cath-vault-beam' if mark == 'gap_ramp' else 'cath-bell-beam', node, 0, face='forward', spans=True)
         if mark == 'gap_ramp':
+            landing_marks(P, ramps)
             # Sprint 6 C03-T07, J1 VAULT LEAP (the Ruin Gap twin ramps): the name board hangs on two chains from the timber crossbeam (underside 10.0 m), centred between the two lanterns (they hang over the
             # ramp lanes, -5.0 and +5.5 m, so the middle is +0.25 m), its lettering towards the kart coming up the plateau (`face='back'`, as the start gantry's banner). Scenery only: nothing but its chains
             # reaches the beam, the board's underside is 7.0 m over the deck.
