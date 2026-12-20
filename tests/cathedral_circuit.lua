@@ -187,7 +187,7 @@ local gap_normal,gap_risk=check_pair('gap','gap_ramp',3)
 do
     local boards,gates=0,0
     for _,l in ipairs(track.landmarks) do
-        if l.id:find('^jump_board') then
+        if l.id=='jump_board_1' then
             boards=boards+1
             check(l.asset:find('cath-vault-leap.glb',1,true) and not l.collision_boxes,'the Vault Leap board is scenery: the ramps and the road are the only obstacles')
         elseif l.id=='jump_gate_1' then gates=gates+1 end
@@ -203,10 +203,24 @@ do
         end
     end
     check(lintels.jump_gate_1=='cath-vault-beam.glb' and lintels.jump_gate_2=='cath-bell-beam.glb','the Vault Leap portal is the stone lintel, the Bell Tower portal keeps the timber one')
-    check(marks==2,'both landing zones of the Ruin Gap are painted ('..marks..' marks)')
+    check(marks==4,'both landing zones of the Ruin Gap and both of the Bell Tower Jump are painted ('..marks..' marks)')
     check(gap_normal.offset==-5.0 and gap_risk.offset==5.5 and gap_normal.impulse==7.8 and gap_risk.impulse==10.8,'the Vault Leap ramps keep their lanes and impulses (the pass dressed the jump, it did not retune it)')
 end
 local bell_normal,bell_risk=check_pair('bell','jump_ramp',3)
+-- Sprint 6 C03-T08: the Bell Tower Jump is the J2 jump GALLERY STEP (ids and ramp data stay). Its name board is scenery on the portal in front of the ramps (geometry in tests/test_gallery_step.py): one landmark,
+-- no collision box, a separate jump (not at the Ruin Gap), and the same twin ramp with a continuous road beside and behind it.
+do
+    local boards=0
+    for _,l in ipairs(track.landmarks) do
+        if l.id=='jump_board_2' then
+            boards=boards+1
+            check(l.asset:find('cath-gallery-step.glb',1,true) and not l.collision_boxes,'the Gallery Step board is scenery: the ramps and the road are the only obstacles')
+        end
+    end
+    check(boards==1,'one Gallery Step board hangs on the portal in front of the Bell Tower Jump ('..boards..' boards)')
+    check(bell_normal.offset==5.0 and bell_risk.offset==-5.5 and bell_normal.impulse==8.0 and bell_risk.impulse==11.2,'the Gallery Step ramps keep their lanes and impulses (the pass dressed the jump, it did not retune it)')
+    check(marks.jump_ramp-marks.gap_ramp>=20,'Gallery Step is a separate jump, '..(marks.jump_ramp-marks.gap_ramp)..' nodes behind Vault Leap')
+end
 local function jump_trial(r,speed)
     local s=runtime.new(world,track,env)
     manager.start(s.race); manager.step(s.race,3.1)

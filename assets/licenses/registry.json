@@ -1541,6 +1541,14 @@
       "source": "Modelled in the live Blender MCP session (Sprint 6 C03-T07), own geometry, no third-party geometry, no generator script, no asset library; no .blend master written (the GLB is the source of truth, as for the rest of the Cathedral kit)",
       "output": "assets/processed/metal/cath-landing-clean.glb",
       "modifications": "Cathedral Circuit J1 VAULT LEAP clean landing zone: cath-landing-clean, 7.6 x 22 m, 3.5 cm high (72 triangles): two cold-silver paint lines (alpha .75) across the zone and four corner brackets. Placed flat on the deck, centred on the drivable part of gap_normal_landing, scenery only. One Surface material, COLOR_0 only, no textures, no collision mesh."
+    },
+    {
+      "id": "cathedral-gallery-step-c03-t08",
+      "creator": "Project contributors",
+      "license": "LicenseRef-Project-Original",
+      "source": "Modelled in the live Blender MCP session (Sprint 6 C03-T08), own geometry, no third-party geometry, no generator script, no asset library; the lettering is the built-in Blender font converted from a text curve to a mesh (the same way as the Vault Leap board and the start gantry banner), the two chains are the Vault Leap board's chain links; no .blend master written (the GLB is the source of truth, as for the rest of the Cathedral kit)",
+      "output": "assets/processed/metal/cath-gallery-step.glb",
+      "modifications": "Cathedral Circuit J2 GALLERY STEP (the Bell Tower Jump twin ramps): cath-gallery-step, 8.22 x 3.65 x 0.52 m (634 triangles; hangs 6.4 to 10.05 m over the deck): a name board of 8.2 x 2.6 m on two chains (iron links, alpha .5) for the timber crossbeam of the jump portal (underside 10.0 m): cold-silver stone frame, dark indigo panel, two lines of candle-gold emissive lettering GALLERY over STEP (alpha 0), two candle-gold stair icons and four gold corner bosses on the front (+z), a three-step stone crown with an amethyst glass lancet (emissive) above the middle. One Surface material, COLOR_0 only (alpha: 0 emissive, .5 metal, 1 stone), exported with the Color attribute active (VEC4, FLOAT_COLOR in Blender), no textures, no collision mesh. assets/source unchanged."
     }
   ]
 }

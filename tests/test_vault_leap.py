@@ -108,7 +108,7 @@ class VaultLeapTest(unittest.TestCase):
 
     def test_landing_zones_are_painted_flat_on_the_deck_inside_their_zones(self):
         zones = {z['id']: z for z in TRACK['landing_zones'] if z['ramp'] in ('gap_normal', 'gap_risk')}
-        marks = [l for l in TRACK['landmarks'] if l['id'].startswith('landing_mark')]
+        marks = [l for l in TRACK['landmarks'] if l['id'] in ('landing_mark_1', 'landing_mark_2')]      # J1; the zones of the Bell Tower Jump (J2) are landing_mark_3 / _4, tests/test_gallery_step.py
         self.assertEqual(sorted(l['asset'].rsplit('/', 1)[-1] for l in marks), ['cath-landing-clean.glb', 'cath-landing-perfect.glb'])
         pts = TRACK['points']
         for z in zones.values():

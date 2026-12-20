@@ -93,8 +93,9 @@ LANDING_MARK = {'perfect': 'cath-landing-perfect', 'clean': 'cath-landing-clean'
 
 
 def landing_marks(P, ramps):
-    """Sprint 6 C03-T07: the landing zones of the Ruin Gap, painted on the deck. The generic strips of `circuit_features.landing_strips` stand at a fixed 5 cm over the ground and so lie 15 m below this raised viaduct; these
-    are scenery models (no collision box) at the road height, centred on each zone: a dark plate with a candle-gold frame and five forward chevrons for the perfect zone (boost), two cold-silver lines and corner brackets for the clean one."""
+    """Sprint 6 C03-T07 (Ruin Gap) and C03-T08 (Bell Tower Jump): the landing zones of a twin ramp, painted on the deck. The generic strips of `circuit_features.landing_strips` stand at a fixed 5 cm over the ground and so lie 15 m
+    (Ruin Gap, deck 15.4 m) or 9.8 m (Bell Tower Jump, deck 9.8 m) below these raised roads; these are scenery models (no collision box) at the road height, centred on each zone: a dark plate with a candle-gold frame and five
+    forward chevrons for the perfect zone (boost), two cold-silver lines and corner brackets for the clean one."""
     nodes = P.nodes
     for z in P.track.get('landing_zones', []):
         if z['ramp'] not in ramps:
@@ -111,6 +112,9 @@ def landing_marks(P, ramps):
         P.at_node('landing_mark', LANDING_MARK[z['quality']], node, round((lo + hi) / 2, 3), along=round(centre - run, 3), face='forward', spans=True)
 
 
+BOARD = {'gap_ramp': 'cath-vault-leap', 'jump_ramp': 'cath-gallery-step'}      # name boards: J1 VAULT LEAP (Ruin Gap, C03-T07) and J2 GALLERY STEP (Bell Tower Jump, C03-T08)
+
+
 def jump_gates(P, ctx):
     """A stone portal over the road in front of each jump (the bell portal's frame without its bell), so the leap is announced and the ramps stand inside a frame; two lanterns
     hang from its beam, one over each ramp lane. Returns the lantern life entries."""
@@ -121,12 +125,11 @@ def jump_gates(P, ctx):
         node = ctx.node_before(m[mark], tail + 16.0)
         # J1 has its own lintel (`cath-vault-beam`: the bell portal's frame with a cold-silver stone crossbeam and a candle-gold inlay instead of brown timber, Sprint 6 C03-T07); J2 keeps the timber one
         P.at_node('jump_gate', 'cath-vault-beam' if mark == 'gap_ramp' else 'cath-bell-beam', node, 0, face='forward', spans=True)
-        if mark == 'gap_ramp':
-            landing_marks(P, ramps)
-            # Sprint 6 C03-T07, J1 VAULT LEAP (the Ruin Gap twin ramps): the name board hangs on two chains from the timber crossbeam (underside 10.0 m), centred between the two lanterns (they hang over the
-            # ramp lanes, -5.0 and +5.5 m, so the middle is +0.25 m), its lettering towards the kart coming up the plateau (`face='back'`, as the start gantry's banner). Scenery only: nothing but its chains
-            # reaches the beam, the board's underside is 7.0 m over the deck.
-            P.at_node('jump_board', 'cath-vault-leap', node, round(sum(r['offset'] for r in lanes) / len(lanes), 3), face='back', spans=True)
+        landing_marks(P, ramps)
+        # Sprint 6 C03-T07 / C03-T08: the name board of the jump (J1 VAULT LEAP on the Ruin Gap portal, J2 GALLERY STEP on the Bell Tower portal) hangs on two chains from the timber crossbeam (underside 10.0 m),
+        # centred between the two lanterns (they hang over the ramp lanes, so the middle is the mean of the two offsets), its lettering towards the kart coming up the approach (`face='back'`, as the start gantry's banner).
+        # Scenery only: nothing but its chains reaches the beam, the board's underside is 7.0 m (J1) / 6.4 m (J2) over the deck.
+        P.at_node('jump_board', BOARD[mark], node, round(sum(r['offset'] for r in lanes) / len(lanes), 3), face='back', spans=True)
         y = P.node_y(node) + 10.0
         for j, r in enumerate(lanes):
             x, z, heading = at(ctx.nodes, node, 0, r['offset'])

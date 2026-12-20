@@ -1,5 +1,5 @@
 {
-  "track_geometry_sha256": "b47453409d2e1691cc49d7c0ab168ade9fbdf9dab42fdcf8e6f0da683e14c054",
+  "track_geometry_sha256": "bc9adf97df42727ab9bbf725642f17822609e8c80f0c80740ba948c5c23aa6f3",
   "landmark_sources_sha256": {
     "assets/processed/metal/cath-apse-bay-a.glb": "cdb1381a2a91a9b46db000bfa8572e2743ff9f36065500391666a4c195440f15",
     "assets/processed/metal/cath-apse-bay-b.glb": "503cfc343ac1479afe963a92608140ef6c74cb920c4d71d291ab8c2431906085",
@@ -32,6 +32,7 @@
     "assets/processed/metal/cath-far-spire.glb": "b98a04843182035cfe6a6ab38c64cc5cea35a45e91e7253efc5bb2da3ad6b666",
     "assets/processed/metal/cath-far-tower-a.glb": "32ddb5aa178354f6f7cbba82ca89064d07454977f9d3115466abf136bd851c5a",
     "assets/processed/metal/cath-far-tower-b.glb": "fab7b471601380c792e809cae1caa4b8282b333f6831153982e46d9578763377",
+    "assets/processed/metal/cath-gallery-step.glb": "a658df99b7233aa08ae5945e74d193a0436d051e62812cc5355b1c29d7064376",
     "assets/processed/metal/cath-garage.glb": "92e469254b7d99240320ec46dc4b7ccfdf69d3966063d3b72d1664df5cdbb53e",
     "assets/processed/metal/cath-gargoyle-jet.glb": "7b9fdb58da3b480fcea5d8a174471a02a04cdf73379bac57be1bb1d690254757",
     "assets/processed/metal/cath-ground-plate-a.glb": "dbf28d651c6b35eafa53928f1e97d80e954b56272a7e9983d3bf0bcc1e5786af",
@@ -129,7 +130,7 @@
     "c13_ruined_gallery": 25048,
     "c14_ruined_gallery": 8132,
     "c15_bell_tower": 22906,
-    "c16_bell_tower": 18358,
+    "c16_bell_tower": 19244,
     "c17_final_nave": 24878,
     "c18_final_nave": 23750,
     "c19_final_nave": 57880,
