@@ -360,12 +360,117 @@ def pit_clearance(track, x, z):
 
 
 def pit_road(track):
-    """Collision slabs under the pit lane (same top as the racing road, y = 0): straights merge, arcs keep one slab per segment."""
+    """Collision slabs under the pit lane (same top as the racing road, y = 0): straights merge, arcs keep one slab per segment. Where the lane has to climb onto a rising road
+    (`pit_merge_ramps`) the ramp slabs follow, so the collision scene and the painted lane stay one surface."""
     pieces = []
     for g in merge(pit_segments(track), lambda s: (s['left'], s['right'])):
         x, z, length, yaw = chord(g)
         shift = (g[0]['right'] - g[0]['left']) / 2
         pieces.append((x + math.cos(yaw) * shift, -.16, z - math.sin(yaw) * shift, g[0]['left'] + g[0]['right'], .32, length + .45, yaw, 0))
+    return pieces + pit_merge_ramps(track)
+
+
+RAMP_MIN = .25          # a step up from the flat lane the kart (ride height .28) may not follow: the lane gets a ramp there
+RAMP_GRADE = .075       # slope of such a ramp (4.3 degrees); the ramp is as long as the climb needs
+RAMP_PIECE = 6.0        # one slab per this many metres along the road edge: the road keeps rising along it, a slab is flat across
+RAMP_SINK = .02         # the ramp ends this far under the deck top, so the two never share a surface (no z-fighting under the asphalt)
+
+
+def box_top(piece, px, pz):
+    """Height of the top face of a (pitched) collision box above (px, pz), None beside it: the maths of the Bullet scene (tools/validation/track_navigation.top does the same)."""
+    x, y, z, w, h, d, yaw, pitch = piece
+    dx, dz = px - x, pz - z
+    lx, lz = dx * math.cos(yaw) - dz * math.sin(yaw), dx * math.sin(yaw) + dz * math.cos(yaw)
+    along = (lz - h / 2 * math.sin(pitch)) / math.cos(pitch)
+    if abs(lx) > w / 2 or abs(along) > d / 2:
+        return None
+    return y + h / 2 * math.cos(pitch) - along * math.sin(pitch)
+
+
+def pit_merge_ramps(track):
+    """Ramps that carry the flat pit lane up onto a RISING racing road. The lane slabs are flat (y = 0); the deck of a road that has climbed since the finish line stands higher at its
+    outer edge, so a lane that merges there meets a vertical step (Cathedral: 0.32 m, more than the kart follows). Where the centre line of the lane steps up by more than RAMP_MIN onto a
+    road or deck slab, wedge slabs are laid in front of the slab's edge: they start at lane level, rise at RAMP_GRADE, end RAMP_SINK under the deck top and cover the part of the lane
+    footprint that reaches the edge. No other track has such a step (the largest is 0.16 m), so the other four lanes are unchanged. Derived from the lap, like the rest of the lane."""
+    pit = track.get('pitlane')
+    if not pit or not has_elevation(track):
+        return []
+    roads, decks = collision_slabs(track)
+    slabs = [(p, (p[3] + p[5]) / 2 + 1.0) for p in roads + decks]
+
+    def road_top(px, pz):
+        best = None
+        for piece, reach in slabs:
+            if abs(piece[0] - px) > reach or abs(piece[2] - pz) > reach:
+                continue
+            h = box_top(piece, px, pz)
+            if h is not None and (best is None or h > best[0]):
+                best = (h, piece)
+        return best
+    points, previous, found = pit['points'], 0.0, None
+    for a, b in zip(points, points[1:]):
+        length = math.hypot(b['x'] - a['x'], b['z'] - a['z'])
+        for k in range(max(1, int(length / .5))):
+            u = k * .5 / length
+            qx, qz = a['x'] + (b['x'] - a['x']) * u, a['z'] + (b['z'] - a['z']) * u
+            hit = road_top(qx, qz)
+            height = hit[0] if hit else 0.0
+            if hit and height - previous > RAMP_MIN:
+                found = (qx, qz, hit)
+                break
+            previous = height
+        if found:
+            break
+    if not found:
+        return []
+    qx, qz, (top, slab) = found
+    sx, sy, sz, sw, sh, sd, syaw, spitch = slab
+    across = (math.cos(syaw), -math.sin(syaw))                         # the slab's own x axis in plan (x, z)
+    along = (math.sin(syaw), math.cos(syaw))
+    lateral = (qx - sx) * across[0] + (qz - sz) * across[1]
+    side = 1 if lateral > 0 else -1
+    inward = (-side * across[0], -side * across[1])
+    reach = max(4.0, (top + .1) / RAMP_GRADE)                           # the road keeps rising along the lane footprint: 10 cm to spare for the pieces further on
+    ex, ez = qx - inward[0] * (sw / 2 - abs(lateral)), qz - inward[1] * (sw / 2 - abs(lateral))      # where the centre line meets the slab edge
+    base = (ex - sx) * along[0] + (ez - sz) * along[1]                  # along the slab, at the centre line
+
+    def frame(px, pz):
+        return side * ((px - sx) * across[0] + (pz - sz) * across[1]) - sw / 2, (px - sx) * along[0] + (pz - sz) * along[1]
+    foot = []                                                            # (metres in front of the slab edge, metres along it) of every footprint sample within `reach` of the edge
+    for seg in pit_segments(track):
+        if math.hypot(seg['p']['x'] - ex, seg['p']['z'] - ez) > 60.0:
+            continue
+        cx, cz = math.cos(seg['yaw']), -math.sin(seg['yaw'])
+        for i in range(int(seg['length'] / .5) + 1):
+            u = min(1.0, i * .5 / seg['length'])
+            px, pz = seg['p']['x'] + (seg['q']['x'] - seg['p']['x']) * u, seg['p']['z'] + (seg['q']['z'] - seg['p']['z']) * u
+            for j in range(int((seg['left'] + seg['right']) / .5) + 1):
+                off = -seg['left'] + j * .5
+                out, at = frame(px + cx * off, pz + cz * off)
+                if 0.0 <= out <= reach:
+                    foot.append((out, at))
+    if not foot:
+        return []
+    lo, hi = min(at for _, at in foot) + .3, max(at for _, at in foot) - .3
+    pieces = []
+    count = max(1, math.ceil((hi - lo) / RAMP_PIECE))
+    yaw = math.atan2(inward[0], inward[1])                               # local z of the box = inward, so the slab rises along its length
+    for i in range(count):
+        a, b = lo + (hi - lo) * i / count, lo + (hi - lo) * (i + 1) / count
+        mid = (a + b) / 2
+        edge = (sx + across[0] * side * sw / 2 + along[0] * mid, sz + across[1] * side * sw / 2 + along[1] * mid)
+        probe = road_top(edge[0] + inward[0] * .2, edge[1] + inward[1] * .2)
+        if not probe or probe[0] < .05:
+            continue
+        height = probe[0] - RAMP_SINK
+        pitch = -math.atan2(height, reach)
+        # the slab stops where the lane footprint stops (beside the wall the ramp would only be a sliver outside the lane): its low end is then above lane level, outside the footprint
+        far = min(reach, max(out for out, at in foot if a - .5 <= at <= b + .5) + .25)
+        depth = far + .3
+        cx, cz = edge[0] - inward[0] * (far / 2 - .15), edge[1] - inward[1] * (far / 2 - .15)
+        piece = (cx, 0.0, cz, b - a + .2, .32, depth, yaw, pitch)
+        y = height - box_top(piece, edge[0], edge[1])
+        pieces.append((round(cx, 3), round(y, 3), round(cz, 3), round(b - a + .2, 3), .32, round(depth, 3), round(yaw, 4), round(pitch, 4)))
     return pieces
 
 

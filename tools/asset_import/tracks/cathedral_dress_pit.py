@@ -80,7 +80,9 @@ def garages(P, lane, bays):
         sx, sz, _ = lane.at(bay['s'], -(FRONT - .08))
         put(P, f'pit_bay_sign_{k + 1}', asset(f'cath-pit-bay-sign-{k + 1}'), sx, sz, face, y=4.98)
     x, z, yaw = lane.at(s0, -(FRONT + GARAGE_DEPTH / 2))
-    put(P, 'pit_bay_end', asset('cath-pit-bay-end'), x, z, yaw + math.pi / 2, radius=3.0)
+    put(P, 'pit_bay_end', asset('cath-pit-bay-end'), x, z, yaw + math.pi / 2, radius=3.0)         # the gable end toward the entry (local +X = outward)
+    x, z, yaw = lane.at(bays[-1]['s'] + PIT['pitch'] / 2, -(FRONT + GARAGE_DEPTH / 2))
+    put(P, 'pit_bay_end_north', asset('cath-pit-bay-end'), x, z, yaw - math.pi / 2, radius=3.0)   # the same gable at the exit end, turned about so its face looks down the lane toward the exit
     return s0
 
 

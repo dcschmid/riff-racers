@@ -75,7 +75,7 @@ Owner: who has to decide or do it. None of them blocks starting another package.
 
 | Point | Owner | Evidence |
 |---|---|---|
-| Cathedral pit exit: 0.32 m step and `pit_nose_2` close to the lane | Cathedral pit work (C03-T13) | `tools/validation/track_contract_known.json` |
+| ~~Cathedral pit exit: 0.32 m step and `pit_nose_2` close to the lane~~ fixed: `pit_nose_2` by P08, the step by the pit exit ramp of C03-T13 | done | `tools/validation/track_contract_known.json` is empty |
 | Iron Chorus ramp cheek 0.25 m beside the line | Iron Chorus jump package (I01-T07/T08) | same file |
 | 46 pit boxes, the package asks for 60 | P01, P02, then each T13 | `track.json` `pitlane`: 10 / 6 / 6 / 12 / 12 |
 | Razorline shortcut B and Iron Chorus jump B do not exist | R02-T06, I01-T08 | G00 report, R-04 |

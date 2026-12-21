@@ -82,5 +82,6 @@ Engine probes start a debug engine whose service listens on every interface: run
 
 ## Known open findings
 
-`tools/validation/track_contract_known.json`: a stone cheek beside the Iron Chorus speaker ramp, and at the Cathedral pit exit a 0.3 m step and a landmark box
-close to the lane. They belong to the track packages.
+`tools/validation/track_contract_known.json` is **empty** since Sprint 6 C03-T13. It held the 0.32 m step at the Cathedral pit exit (the flat lane met the outer edge of the rising
+deck of the nave straight); `track_geometry.pit_merge_ramps` now lays wedge slabs in front of that edge (see docs/worlds/cathedral-of-ash.md, "Pit lane pass"). The stone cheek beside the Iron Chorus
+speaker ramp and the `pit_nose_2` landmark box beside the Cathedral lane were fixed earlier. A new finding belongs to its track package.

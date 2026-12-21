@@ -1,7 +1,7 @@
 """Procedural circuit features driven by track.json: jump landing strips, pulse lanes, corridor
 surface, mosh arena, tunnel floor lights and the pit lane floor. Uses build.py's cube/cylinder helpers."""
 import math
-from track_geometry import pit_road, pit_segments
+from track_geometry import box_top, collision_slabs, pit_merge_ramps, pit_road, pit_segments
 
 CYAN = (.1, .7, .88)
 CREAM = (.82, .82, .84)
@@ -158,7 +158,21 @@ def pit_lane(track, cube):
     # shows no seam) and stays flush: coplanar surfaces of one colour cannot be told apart, a lifted slab showed its edge as a dashed dark line.
     # Everything painted on the lane (edges, lines, numbers) stands PIT_LIFT above it.
     paint = cube
-    cube = lambda name, x, y, *rest: paint(name, x, y + PIT_LIFT, *rest)
+    ramps = pit_merge_ramps(track)                               # the climb onto a rising road (pit_merge_ramps): painted lane marks ride on it instead of sinking under it
+
+    def ramp_top(x, z):
+        return max((h for h in (box_top(r, x, z) for r in ramps) if h is not None), default=0.0)
+
+    road_slabs = sum(collision_slabs(track), []) if ramps else []
+
+    def cube(name, x, y, z, w, h, d, color, yaw=0, pitch=0):
+        lift = ramp_top(x, z) if ramps else 0.0
+        if lift > .01:                                           # on a ramp: stand on its surface and follow its slope along the mark
+            if any(box_top(slab, x, z) is not None for slab in road_slabs):
+                return None                                      # already on the road deck: the lane is over there, a mark would only lie on the shoulder (it was always buried under it)
+            run = (ramp_top(x + math.sin(yaw) * .5, z + math.cos(yaw) * .5) - ramp_top(x - math.sin(yaw) * .5, z - math.cos(yaw) * .5))
+            y, pitch = y + lift, -math.atan(run)
+        return paint(name, x, y + PIT_LIFT, z, w, h, d, color, yaw, pitch)
     pal = track.get('palette', {})
     color = lambda name, default: tuple(pal[name]) if name in pal else default
     asphalt, apron = color('asphalt', (.108, .112, .13)), color('pit_apron', (.27, .25, .23))

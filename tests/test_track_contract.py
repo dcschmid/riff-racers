@@ -1,10 +1,12 @@
 """Geometry and navigation contract (tools/validation/track_contract.py): the shipped tracks pass, and each rule catches a broken copy of real track data."""
 import copy, json, sys, unittest
+from unittest import mock
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools/validation'))
 sys.path.insert(0, str(ROOT / 'tools/asset_import'))
 import track_contract as contract           # noqa: E402
+import track_geometry                       # noqa: E402
 import track_paths                          # noqa: E402
 
 
@@ -53,11 +55,19 @@ class Broken(unittest.TestCase):
     def test_barrier_gaps(self):
         self.assertIn('wall_gap', kinds(contract.contacts(dict(self.track, corner_miter=False))))
 
-    def test_a_raised_road_over_the_pit_exit(self):
+    def raise_the_road_over_the_pit_exit(self):
         exit_node = self.track['pitlane']['exit_node']
         for point in self.track['points'][exit_node - 12:exit_node + 6]:          # the defect found on Cathedral Circuit: the road rises, the lane stays flat
             point['y'] = .5
-        self.assertIn('step', kinds(contract.navigation(self.track), 'pit'))
+
+    def test_a_raised_road_over_the_pit_exit(self):
+        self.raise_the_road_over_the_pit_exit()
+        with mock.patch.object(track_geometry, 'pit_merge_ramps', return_value=[]):      # no ramp: the contract still sees the step (C03-T13 added the ramp, this keeps the rule proven)
+            self.assertIn('step', kinds(contract.navigation(self.track), 'pit'))
+
+    def test_the_pit_exit_ramp_closes_that_step(self):
+        self.raise_the_road_over_the_pit_exit()
+        self.assertNotIn('step', kinds(contract.navigation(self.track), 'pit'))           # the same raised road, with the ramp track_geometry.pit_merge_ramps lays in front of the deck edge
 
     def test_a_wall_on_the_racing_line(self):
         node = self.track['points'][60]

@@ -364,7 +364,8 @@ magenta, all alpha 0 so they bloom; none hits the shader's amber accent code). T
 | cath-far-tower-a / -b, cath-far-nave-a / -b, cath-far-spire | 13.4 x 91.8 / 55.3 / 60.0 x 74 / 12.0 x 59.0 | 302 / 288 / 992 / 992 / 182 | far ring: towers, nave silhouettes and a spire for the horizon |
 | cath-ground-plate-a / -b | 28.0 x 0.1 x 28.0 | 100 / 52 | flat flagstone plates on the ground so it has form instead of a flat floor |
 | cath-pit-wall-a / -b / -c / -nose | 6.2 x 1.3 / 3.4 / 2.1 / 3.2 x 1.2 | 48 / 92 / 208 / 46 | pit lane wall in three heights and the nose |
-| cath-pit-bay-end, cath-pit-bay-sign-1..12 | 0.8 x 7.6 x 8.2 / 3.0 x 1.8 x 0.4 | 22 / 60-114 | the end cap and twelve numbered bay signs (digits as geometry) |
+| cath-pit-bay-end | 1.0 x 8.2 x 8.73 (x thickness, local +X outward) | 456 (was a 22-triangle slab) | the gable end of the service gallery (Sprint 6 C03-T13): wall, plinth, cornice and six merlons, two buttress piers with pinnacles and ember lanterns, a pointed lancet window with a candle-gold mullion and transom in cold-silver glass, an amethyst rose window; built in live Blender (one object, one `Surface` material, vertex colours as in `cath-garage`, lamps alpha 0, glass .5, stone 1). It is placed twice, at the entry end of the bay row and, turned about, at the exit end (`pit_bay_end`, `pit_bay_end_north`), visual only (no collider). |
+| cath-pit-bay-sign-1..12 | 3.0 x 1.8 x 0.4 | 60-114 | the twelve numbered bay signs (digits as geometry) |
 | cath-pit-gantry-entry / -exit, cath-pit-sign-entry / -lane | 13.3 x 15.9 x 1.9 / 6.0 x 6.8 x 1.1 / 3.6 x 2.7 x 0.6 | 622 / 536 / 177 / 256 | entry and exit gantries with lit text, the PIT sign at the entry and the lane sign |
 | cath-pit-lamp, cath-pit-post, cath-pit-crew-a / -b | 2.3 x 11.8 x 1.6 / 0.4 x 1.0 x 0.4 / 0.8 x 1.7 x 1.2 | 136 / 32 / 144 / 92 | lamp mast, post, pit crew figures |
 

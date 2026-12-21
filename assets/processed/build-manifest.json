@@ -105,11 +105,11 @@
   "props_sha256": "08443287beb342e7560007490ba65ba4b36263a4b7c4da6456c379bc1c83b9b3",
   "generator_sha256": "fc834f0af98e6f7ea72c326feb6208e1b814aa4ae56376cc86074fe17bbeb1a4",
   "modules_sha256": {
-    "circuit_features": "3289b713b3023b9f7630612444cc5b1d05aed0690ba8ef1e601a96570506566e",
+    "circuit_features": "29b144d9d3a65251820b4cf5e02ffd14ba8d30aff9a6f861607771bd9cd386a2",
     "circuit_chunks": "7035600792a18bbb0ae6c3a0dfb61073429fbf002ce6b4d28af9819dd7843de9",
     "circuit_wear": "1a06c996f1f9a618e0a3e033347e4abc35f05d006d5ef0f9325e6e3712faf1c5",
     "circuit_masonry": "91eff49af1774411a1e80ce601c8b3cc42443a3baf21b2403b2f323c7e24ad97",
-    "track_geometry": "eb6c64dcc3f42592bea8363a97046bc9c5f4bdb5aae706f06468fb0b4983fa3e"
+    "track_geometry": "55333feb0636db529143082c3ebb5b52de7a25a7a206b9d8ef39a26da12f1bf1"
   },
   "chunk_triangles": {
     "c01_arena": 297120,

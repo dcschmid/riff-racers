@@ -13022,6 +13022,16 @@
    "yaw": 1.5708
   },
   {
+   "id": "pit_bay_end_north_1",
+   "asset": "assets/processed/metal/cath-pit-bay-end.glb",
+   "position": {
+    "x": -39.5,
+    "y": 0.0,
+    "z": 19.997
+   },
+   "yaw": -1.5708
+  },
+  {
    "id": "pit_bay_cart_1_1",
    "asset": "assets/processed/metal/cath-pit-cart.glb",
    "position": {
