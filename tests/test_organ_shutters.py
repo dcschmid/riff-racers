@@ -122,8 +122,8 @@ class OrganShutterPlacement(unittest.TestCase):
                 self.assertTrue(h['node'] < route['node'] - 3 or h['node'] > route['exit_node'] + 3, route['id'])
             self.assertGreaterEqual(h['node'], TRACK['marks']['jump_landing'] + 10)
         others = [o for o in TRACK['timed_hazards'] if not o['id'].startswith('organ_shutter_')]
-        self.assertEqual(len(others), 7)
-        self.assertGreaterEqual(min(distance(o['node'], 342) for o in others), 250, 'the nearest other trap is far away: the pair is a row of its own')
+        self.assertEqual(len(others), 8)          # C03-T12: the Stone Drips (node 381, 232 m after the pair) is the eighth row besides the pair
+        self.assertGreaterEqual(min(distance(o['node'], 342) for o in others), 200, 'the nearest other trap is far away: the pair is a row of its own (C03-T12: Stone Drips, about 232 m after it; was 250 m while the pair was the last trap of the lap)')
         self.assertGreaterEqual(distance(342, TRACK['pitlane']['entry_node']), 60)
         self.assertGreaterEqual(distance(342, TRACK['marks']['finale_chicane']), 150)
 
@@ -140,7 +140,7 @@ class OrganShutterPlacement(unittest.TestCase):
         weather = json.loads((ROOT / 'game/content/foundation/weather.json').read_text())
         nodes = [p['node'] for p in weather['puddles']['cathedral_of_ash']]
         self.assertNotIn(345, nodes)
-        self.assertEqual(len(nodes), 19)
+        self.assertEqual(len(nodes), 18)          # C03-T12: puddle 381 left the footprint window of the Stone Drips (19 -> 18)
         blocked = puddle_plan.blocked_nodes(TRACK, len(POINTS))
         self.assertTrue(all(n not in blocked for n in nodes), [n for n in nodes if n in blocked])
         for n in range(338, 347):

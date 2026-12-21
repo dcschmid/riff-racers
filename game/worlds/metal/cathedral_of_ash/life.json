@@ -312,6 +312,76 @@
   }
  },
  {
+  "id": "stone_drips_slab_1",
+  "asset": "cath-stone-drip",
+  "position": [
+   21.846,
+   -0.075,
+   -66.647
+  ],
+  "yaw": -0.7679,
+  "scale": 1.5936,
+  "pitch": 0.0,
+  "environment_animation": {
+   "type": "timed",
+   "hazard": "stone_drips",
+   "axis": "y",
+   "travel": 0.095
+  }
+ },
+ {
+  "id": "stone_drips_slab_2",
+  "asset": "cath-stone-drip",
+  "position": [
+   18.015,
+   -0.075,
+   -62.681
+  ],
+  "yaw": -0.7679,
+  "scale": 1.5936,
+  "pitch": 0.0,
+  "environment_animation": {
+   "type": "timed",
+   "hazard": "stone_drips",
+   "axis": "y",
+   "travel": 0.095
+  }
+ },
+ {
+  "id": "stone_drips_rings",
+  "asset": "cath-stone-drip-warn",
+  "position": [
+   19.931,
+   0.06,
+   -64.664
+  ],
+  "yaw": -0.7679,
+  "scale": 1.7241,
+  "pitch": 0.0,
+  "environment_animation": {
+   "type": "timed",
+   "hazard": "stone_drips",
+   "shadow": true
+  }
+ },
+ {
+  "id": "stone_drips_beacon",
+  "asset": "cath-beacon-lamp",
+  "position": [
+   36.818,
+   0.0,
+   -67.993
+  ],
+  "yaw": -1.3587,
+  "scale": 1.5,
+  "environment_animation": {
+   "type": "timed",
+   "hazard": "stone_drips",
+   "lamp": true,
+   "fixed": true
+  }
+ },
+ {
   "id": "bell_pendulum",
   "asset": "cath-bell-pendulum",
   "position": [

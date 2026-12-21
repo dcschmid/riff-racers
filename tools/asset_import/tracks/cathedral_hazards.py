@@ -20,8 +20,13 @@
   of 10.5 m in the middle (the footprints are painted on the asphalt, the corridor stays bare). It is the only hazard of the lap that closes from both sides, and the only one that narrows the road for a
   whole field at once: the answer is the middle, which the racing line holds anyway. Solid like the other gates (a contact, never a stop of the race); the AI keeps to the middle through the shared `hazard_lane`.
 
+  STONE DRIPS (`grate` with `cue='drips'`, Sprint 6 C03-T12, the last bend of the lap, one field on the INSIDE edge, the apex): a ruined gutter gallery behind the barrier lets three stalactite spouts hang over the road edge. Every 10 beats
+  (8.11 s) a lamp on the barrier before the bend lights and rings of water gather on the road for three beats (2.43 s), then the flagstones of the apex stand up wet and dark for about 1.6 s (a slick, not a drag: grip x.62,
+  traction x.72, steering x.92, cornering cap 8 m/s^2, no loss of top speed: never a hit, never a stop) and dry again. The other 12 m of the 20 m road stay clear all the time. It is the only hazard of the lap that lies on the racing line,
+  the only one that costs grip and not speed, and the last thing before the start straight. Silent, like the fog and the shutters.
+
 The timing, footprints and the AI's dodging are the shared gimmicks (game/core/track/gimmicks.lua); the dressing here is the hardware you can read from the road: the ledge a block falls
-from, the shadow patch, the gargoyle, the portal and the bell, the fog machine and the organ case. The visuals sample the same race clock as the gameplay (environment/life.lua).
+from, the shadow patch, the gargoyle, the portal and the bell, the fog machine, the organ case and the weeping gutter gallery. The visuals sample the same race clock as the gameplay (environment/life.lua).
 """
 import math
 from layout_features import at
@@ -30,7 +35,8 @@ from layout_props import SIZE, face_yaw, turn_at
 
 BEAT = 60.0 / 74
 SIZE.update({'cath-rubble-pile-a': (6.3, 4.7), 'cath-rubble-pile-b': (7.8, 3.5), 'cath-fallen-column': (10.5, 3.7), 'cath-pew-wreck': (5.9, 5.2), 'cath-rubble-ledge': (9.9, 8.1), 'cath-rubble-block': (7.2, 5.9), 'cath-rubble-shadow': (5.7, 4.8), 'cath-gargoyle-jet': (4.1, 5.2), 'cath-bell-beam': (31.2, 3.6), 'cath-fog-machine': (2.6, 2.8), 'cath-fog-patch': (7.5, 12.0),
-             'cath-organ-shutter-frame': (7.4, 1.1), 'cath-organ-shutter': (5.0, .6), 'cath-organ-loft': (9.8, 4.46)})
+             'cath-organ-shutter-frame': (7.4, 1.1), 'cath-organ-shutter': (5.0, .6), 'cath-organ-loft': (9.8, 4.46),
+             'cath-drip-cornice': (8.6, 4.55), 'cath-drip-spout': (1.2, .6), 'cath-stone-drip': (5.02, 3.46), 'cath-stone-drip-warn': (4.64, 4.64)})
 
 RUBBLE = dict(kind='press', period=round(8 * BEAT, 3), telegraph=round(2 * BEAT, 3), strike=.5, extended=1.0, retract=.6, creep=.4, length=5.0, solid=.9)
 JET = dict(kind='piston', period=round(4 * BEAT, 3), telegraph=1.0, strike=.2, extended=.75, retract=.4, creep=.6, length=2.0, penalty=.75)
@@ -59,6 +65,21 @@ LOFT_GAP = .2                                # metres from the barrier's inner f
 CASE_SCALE = 1.25                            # cath-organ-shutter-frame 7.4 x 5.7 x 1.1 m at 1.25: 9.25 m wide, so its road-side plinth stands 0.07 m inside the loft's edge and the pipes (7.5 m) stand in front of it
 CASE_X = 4.7                                 # metres from the loft's road-side edge to the middle of the case
 CASE_BACK = 1.3                              # metres the case stands behind the pipes (the A07 modules put the pipes 0.85 x scale in front of the posts)
+# Stone Drips (C03-T12): ten beats (8.11 s), a three beat warning, live about 1.6 s with the fog's timing (strike .30, extended 1.30, retract .45), but the other kind of surface: a slick, not a film. Wet flagstones keep the
+# speed and lose the grip: grip .62 (the lowest of the lap), traction .72, steering .92, lateral limit 8 m/s^2 (a kart at 22 m/s on the R 40 m bend asks for 12), top speed untouched, drift charge untouched. Every number is inside the
+# grate validator's ranges (tools/validation/expanded.py), so a kart on the field stays drivable and nothing resets.
+DRIP = dict(kind='grate', cue='drips', period=round(10 * BEAT, 3), telegraph=round(3 * BEAT, 3), strike=.30, extended=1.30, retract=.45, creep=0.0, solid=.7, length=11.0, reach=8.0,
+            grip=.62, traction=.72, steer=.92, lat=8.0, speed=1.0, charge=1.0)
+DRIP_AFTER = ('finale_chicane', 43.5)       # metres after the mark: node 381 of the last bend (88 degrees to the left, R 40 m, 20 m wide, ground level), 6 nodes after the final boost pad and 3 before the last respawn; the field lies on the inside
+DRIP_SLAB_SCALE = round(DRIP['reach'] / 5.02, 4)   # cath-stone-drip is 5.02 x 3.46 x 0.07 m (twelve flagstones): at 1.594 one module across is the 8.0 m reach and two along are the 11 m of the field
+DRIP_SLAB_SINK = .075                       # the slabs lie this far under the deck while the field is dry (their top is 0.067 over their origin) and stand up .02 over it while it is live: `timed`, `axis y`, travel .095
+DRIP_RING_SCALE = round(DRIP['reach'] / 4.64, 4)    # cath-stone-drip-warn is 4.64 x 4.64 m: at 1.724 its three rings fill the 8.0 m reach
+DRIP_RING_LIFT = .06                        # the rings lie this far over the road (the module's own placement rule: above the flagstones at 0.05)
+DRIP_LEAD = 14.0                            # the beacon stands this far before the field, like the fog's
+CORNICE_BACK = 1.6                          # metres from the barrier's inner face to the wall face of cath-drip-cornice (8.6 x 4.55 x 5.1 m, the gutter slab reaches 3.2 m in front of the wall and 4.2 to 4.7 m over the ground)
+CORNICE_HOOK = 2.9                          # metres from the wall face to the iron hooks under the gutter lip (the spouts hang from them)
+CORNICE_HOOK_Y = 4.2                        # height of the underside of the gutter slab: the origin of cath-drip-spout (the ceiling hook) goes here, its tip is 2.2 m over the road
+SPOUT_ALONG = (-2.7, 0.0, 2.7)              # metres along the road from the middle of the gutter: the three hooks
 LEDGE_SEAT = 2.4                  # metres from the origin of cath-rubble-ledge to the middle of its seat (the model's front is the road)
 LEDGE_HEIGHT = 9.8                # height of the seat floor: the block hangs this far above its resting place
 BLOCK_SCALE = .75                 # the block's 7.2 x 5.9 m cluster scaled to the 6 x 5 m footprint of the hazard
@@ -97,6 +118,9 @@ def hazards(ctx):
     node = ctx.node_after(ctx.marks[SHUTTER_AFTER[0]], SHUTTER_AFTER[1])
     for k, side in enumerate(SHUTTER_SIDES):
         out.append(dict(id=f'organ_shutter_{k + 1}', node=node, side=side, offset=SHUTTER_OFFSETS[k], **SHUTTER))
+    node = ctx.node_after(ctx.marks[DRIP_AFTER[0]], DRIP_AFTER[1])
+    bend = sum(turn_at(ctx.nodes, i) for i in range(node - 3, node + 4))        # > 0: the bend turns toward +lateral, so the INSIDE is +lateral: the apex, where the racing line runs
+    out.append(dict(id='stone_drips', node=node, side=1 if bend > 0 else -1, offset=0.0, **DRIP))
     return out + [bell]
 
 
@@ -174,6 +198,40 @@ def dress_shutter(P, ctx, h, life, y):
                       environment_animation=dict(type='timed', hazard=ident, lamp=True, fixed=True)))
 
 
+def drip_run_node(hazards):
+    """Node of the run-up respawn before Stone Drips, if the layout generator drops the interval respawn inside the field's window (node - 6 .. node + 2); see `extra_respawns` in cathedral_of_ash.py."""
+    return [h['node'] for h in hazards if h['id'] == 'stone_drips'][0] - 8
+
+
+def dress_drips(P, ctx, h, life, y):
+    """Stone Drips: a ruined gutter gallery (a stone wall with a corbelled, lead-lined cornice) behind the barrier, its slab reaching over the barrier line, three A07 stalactite spouts hanging from the iron hooks under its lip;
+    on the road the field itself: the A07 wet flagstones (two modules, a life entry that lies under the deck while the field is dry and stands up .02 over it while it is live, the hazard's own `axis y` clock), the A07
+    ring layer (`shadow`: the rings gather over the three beats of the warning, hold while the field is live, thin out and are gone in the cooldown) laid exactly over the footprint the grip window uses, and the beacon
+    on the barrier before the bend. Through the cooldown the road is clean."""
+    node, side, ident, reach, length = h['node'], h['side'], h['id'], h['reach'], h['length']
+    w = wall(ctx, node)
+    if not P.at_node('drip_cornice', 'cath-drip-cornice', node, side * (w + CORNICE_BACK), face='road', spans=True):
+        raise RuntimeError(f'{ident}: the gutter gallery has no room')
+    for k, along in enumerate(SPOUT_ALONG):
+        if not P.at_node('drip_spout', 'cath-drip-spout', node, side * (w + CORNICE_BACK - CORNICE_HOOK), along=along, y=CORNICE_HOOK_Y, face='road', spans=True):
+            raise RuntimeError(f'{ident}: spout {k + 1} has no room')
+    middle = w - reach / 2
+    half = 3.46 * DRIP_SLAB_SCALE / 2
+    for k, along in enumerate((-half, half)):
+        x, z, heading = at(ctx.nodes, node, along, side * middle)
+        yk = round(P.node_y(node, along), 3)
+        life.append(entry(f'{ident}_slab_{k + 1}', 'cath-stone-drip', x, round(yk - DRIP_SLAB_SINK, 3), z, heading, scale=DRIP_SLAB_SCALE,
+                          pitch=grade_pitch(P, node, half),
+                          environment_animation=dict(type='timed', hazard=ident, axis='y', travel=round(DRIP_SLAB_SINK + .02, 3))))
+    x, z, heading = at(ctx.nodes, node, 0, side * middle)
+    life.append(entry(ident + '_rings', 'cath-stone-drip-warn', x, round(y + DRIP_RING_LIFT, 3), z, heading, scale=DRIP_RING_SCALE, pitch=grade_pitch(P, node, length / 2),
+                      environment_animation=dict(type='timed', hazard=ident, shadow=True)))
+    there = ctx.node_before(node, length / 2 + DRIP_LEAD)
+    bx, bz, bheading = at(ctx.nodes, there, 0, side * (wall(ctx, there) + .1))
+    life.append(entry(ident + '_beacon', 'cath-beacon-lamp', bx, round(P.node_y(there), 3), bz, bheading, scale=1.5,
+                      environment_animation=dict(type='timed', hazard=ident, lamp=True, fixed=True)))
+
+
 def dress_hazards(P, ctx, track_hazards):
     """Hardware of every hazard: static landmarks through the Placer, animated parts as life entries (returned)."""
     life = []
@@ -199,6 +257,8 @@ def dress_hazards(P, ctx, track_hazards):
             life.append(entry(h['id'] + '_flame', 'flame-jet', x, round(y + 2.45, 3), z, yaw, scale=1.0,
                               environment_animation=dict(type='timed', hazard=h['id'], grow=True, min=.05)))
             life.append(beacon(ctx, h, y))
+        elif h['kind'] == 'grate' and h.get('cue') == 'drips':
+            dress_drips(P, ctx, h, life, y)
         elif h['kind'] == 'grate':
             dress_fog(P, ctx, h, life, y)
         elif h['kind'] == 'gate':

@@ -81,8 +81,9 @@ local function hazard_cues(state,session)
             memory.angle=angle
         elseif h.kind=="gate" and h.cue=="organ" then
             -- the Organ Shutters (C03-T11) are silent too: the pair closes on one beat, two cue-free sounds of one kind from one place are refused (rule R11), and the Cathedral's bank has nothing for sliding pipes; the warning is the lamp and the creeping pipes
-        elseif h.kind=="grate" and h.cue=="fog" then
-            -- Stage Fog (C03-T10) is silent: the Cathedral's bank has no free cue for it (steam vent: rule R11 against the gargoyles; structure creak: R3, an accent of the ruined gallery; the grate sizzle is not in the bank), the warning is the lamp and the patch
+        elseif h.kind=="grate" and (h.cue=="fog" or h.cue=="drips") then
+            -- Stage Fog (C03-T10) is silent: the Cathedral's bank has no free cue for it (steam vent: rule R11 against the gargoyles; structure creak: R3, an accent of the ruined gallery; the grate sizzle is not in the bank), the warning is the lamp and the patch.
+            -- Stone Drips (C03-T12) is silent for the same reasons and one more: the bank holds no water drop and a new sound is a listening test and a world-mix rule of its own; the warning is the lamp, the rings and the wet flagstones
         else
             local stage=gimmicks.stage(h,t)
             local cue=cue_set(h)[stage]

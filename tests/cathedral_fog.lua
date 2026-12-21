@@ -174,9 +174,9 @@ check(#life>0,'the life data loads')
 -- 6. The sound: none. The Cathedral's bank has no free cue for the fog (the steam vent is cue-free against the gargoyles, rule R11; the structure creak is an accent of the ruined gallery, rule R3; the
 -- grate sizzle is not in the bank), so the field is silent and its warning is the beacon and the patch (checked above); ambience.lua has an explicit silent branch and tests/audio_hazard_cues.lua knows it.
 local ambience_source=assert(io.open('game/core/audio/ambience.lua')):read('*a')
-check(ambience_source:find('elseif h.kind=="grate" and h.cue=="fog" then',1,true)~=nil,'a fog field has its own (silent) branch in the hazard cues')
+check(ambience_source:find('elseif h.kind=="grate" and (h.cue=="fog" or h.cue=="drips") then',1,true)~=nil,'a fog field has its own (silent) branch in the hazard cues (shared with Stone Drips since C03-T12)')
 local cue_source=assert(io.open('tests/audio_hazard_cues.lua')):read('*a')
-check(cue_source:find('hazard.kind=="grate" and hazard.cue=="fog" then return {} end',1,true)~=nil,'the cue test knows that a fog field plays nothing')
+check(cue_source:find('hazard.kind=="grate" and (hazard.cue=="fog" or hazard.cue=="drips") then return {} end',1,true)~=nil,'the cue test knows that a fog field plays nothing (and, since C03-T12, no drips field)')
 
 -- 7. The safe line: the nearest other traps are hundreds of metres away, so a field is never one row of a hazard pair, and at least 11 m of the road are free all the time.
 local function nearest_other(h)

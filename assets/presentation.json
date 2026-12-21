@@ -1373,6 +1373,18 @@
     "factory": "env_cath_organ_shutter",
     "track": "cathedral_of_ash"
   },
+  "cath-stone-drip": {
+    "category": "environment",
+    "model": "assets/processed/metal/cath-stone-drip.glb",
+    "factory": "env_cath_stone_drip",
+    "track": "cathedral_of_ash"
+  },
+  "cath-stone-drip-warn": {
+    "category": "environment",
+    "model": "assets/processed/metal/cath-stone-drip-warn.glb",
+    "factory": "env_cath_stone_drip_warn",
+    "track": "cathedral_of_ash"
+  },
   "flame-jet": {
     "category": "environment",
     "model": "assets/processed/metal/flame-jet.glb",

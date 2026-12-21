@@ -287,12 +287,12 @@ end
 
 -- The traps (cathedral_hazards.py): two rockfalls in the north transept, a pair of gargoyle jets in the south transept, the bell pendulum after the Ruin Gap and (Sprint 6 C03-T10) two banks of stage fog
 -- on the outside of two bends of the ruined gallery (tests/cathedral_fog.lua) and (Sprint 6 C03-T11) the Organ Shutters, a pair of gates that close together on one node of the west run
--- (tests/cathedral_shutters.lua). Few, spread over the lap, clear of every gate and every respawn, and each on the beat grid of the music (a whole number of beats of 74 BPM).
+-- (tests/cathedral_shutters.lua) and (Sprint 6 C03-T12) Stone Drips, a field of wet flagstones on the inside of the last bend (tests/cathedral_drips.lua). Few, spread over the lap, clear of every gate and every respawn, and each on the beat grid of the music (a whole number of beats of 74 BPM).
 do
     local hazards,kinds=track.timed_hazards,{}
-    check(#hazards==9,'nine hazards, not a trap course ('..#hazards..')')
+    check(#hazards==10,'ten hazards, not a trap course ('..#hazards..')')
     for _,h in ipairs(hazards) do kinds[h.kind]=(kinds[h.kind] or 0)+1 end
-    check(kinds.press==2 and kinds.piston==2 and kinds.swing==1 and kinds.grate==2 and kinds.gate==2,'two rockfalls, two gargoyle jets, one pendulum, two fog banks, two organ shutters')
+    check(kinds.press==2 and kinds.piston==2 and kinds.swing==1 and kinds.grate==3 and kinds.gate==2,'two rockfalls, two gargoyle jets, one pendulum, two fog banks and the stone drips, two organ shutters')
     local beat=60/world.music.bpm
     for _,h in ipairs(hazards) do
         local cycles=h.period/beat
@@ -307,14 +307,21 @@ do
     for _,h in ipairs(hazards) do local z=track.art_zones[1]; for _,zone in ipairs(track.art_zones) do if zone.nodes[1]<=h.node and h.node<=zone.nodes[2] then z=zone end end; sections[z.id]=true end
     check(sections.north_transept and sections.south_transept and sections.ruined_gallery and sections.bell_tower and not sections.grand_apse,'the traps sit in the transepts, the ruined gallery and the bell tower, not in the apse')
     -- Sprint 6 C03-T11: the west run of the final nave is the one long straight of the lap with nothing on it, and the home of the Organ Shutters (the old rule "not in the finale" kept the finale a race:
-    -- it still is one, the pair stands 13 nodes before the pit entry and the finale chicane, the last corner and the pit stay free of traps)
+    -- it still is one, the pair stands 13 nodes before the pit entry and the finale chicane). Sprint 6 C03-T12: the package "Streckenabschluss" puts the fourth hazard on the last bend (the apex, a field the
+    -- racing line can leave); the pit, its entry and the finale chicane stay free of traps
     local last
     for _,h in ipairs(hazards) do
         if h.kind=='gate' then sections.shutters=true;check(h.node>=track.pitlane.entry_node-20 and h.node<=track.pitlane.entry_node-10,h.id..' stands 10-20 nodes before the pit entry');last=h.node end
     end
     check(sections.shutters and sections.final_nave,'the Organ Shutters stand on the west run of the final nave')
-    for _,h in ipairs(hazards) do if h.node>=track.marks.jump_landing then check(h.kind=='gate','the only trap after the Bell Tower Jump is the Organ Shutters ('..h.id..')') end end
-    check(last and last<track.marks.finale_chicane-20,'the finale chicane, the last corner and the pit stay free of traps')
+    for _,h in ipairs(hazards) do if h.node>=track.marks.jump_landing then check(h.kind=='gate' or h.id=='stone_drips','the only traps after the Bell Tower Jump are the Organ Shutters and Stone Drips ('..h.id..')') end end
+    check(last and last<track.marks.finale_chicane-20,'the finale chicane and the pit stay free of traps')
+    for _,h in ipairs(hazards) do
+        if h.id=='stone_drips' then
+            local zone=track.art_zones[#track.art_zones-1]
+            check(zone.id=='final_nave' and h.node>track.marks.finale_chicane+5 and h.node<=zone.nodes[2]-5,'Stone Drips lie on the last bend of the final nave, after the finale chicane and clear of the start straight')
+        end
+    end
 end
 
 -- The stone ramps have solid cheeks inside the plank edges: a driver that does not take a ramp is moved to the free strip beside the planks (nav.ramp_lane), from well before it,

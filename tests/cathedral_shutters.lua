@@ -248,10 +248,11 @@ check(ambience_source:find('elseif h.kind=="gate" and h.cue=="organ" then',1,tru
 local cue_source=assert(io.open('tests/audio_hazard_cues.lua')):read('*a')
 check(cue_source:find('hazard.kind=="gate" and hazard.cue=="organ" then return {} end',1,true)~=nil,'the cue test knows that the organ shutters play nothing')
 
--- 8. The nearest other trap is hundreds of metres away (so the pair is a row of its own), and the pit entry is far enough behind it.
+-- 8. The nearest other trap is hundreds of metres away (so the pair is a row of its own), and the pit entry is far enough behind it. (C03-T12: Stone Drips are the nearest, about 225 m after the pair,
+-- on the last bend; the rule was 250 m while the pair was the last trap of the lap and is 200 m now: a kart that leaves the corridor never meets the next field before it has had a full cycle of 8 s.)
 local nearest=math.huge
 for _,o in ipairs(track.timed_hazards) do if not o.id:find('^organ_shutter_') then nearest=math.min(nearest,distance(o.node,a.node)) end end
-check(nearest>=250,string.format('the nearest other trap is %.0f m of road away (at least 250 m)',nearest))
+check(nearest>=200,string.format('the nearest other trap is %.0f m of road away (at least 200 m)',nearest))
 local entry_gap=distance(a.node,track.pitlane.entry_node)
 check(entry_gap>=60,string.format('the pit entry is %.0f m behind the pair (at least 60 m)',entry_gap))
 check(distance(a.node,track.marks.finale_chicane)>=150,'the finale chicane is at least 150 m behind the pair')

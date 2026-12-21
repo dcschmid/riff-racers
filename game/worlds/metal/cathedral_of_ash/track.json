@@ -3410,6 +3410,29 @@
    "reach": 7.5
   },
   {
+   "id": "stone_drips",
+   "node": 381,
+   "side": 1,
+   "offset": 0.0,
+   "kind": "grate",
+   "cue": "drips",
+   "period": 8.108,
+   "telegraph": 2.432,
+   "strike": 0.3,
+   "extended": 1.3,
+   "retract": 0.45,
+   "creep": 0.0,
+   "solid": 0.7,
+   "length": 11.0,
+   "reach": 8.0,
+   "grip": 0.62,
+   "traction": 0.72,
+   "steer": 0.92,
+   "lat": 8.0,
+   "speed": 1.0,
+   "charge": 1.0
+  },
+  {
    "id": "bell_pendulum",
    "node": 293,
    "side": 1,
@@ -4153,6 +4176,13 @@
    "nodes": [
     336,
     347
+   ],
+   "style": "heavy"
+  },
+  {
+   "nodes": [
+    375,
+    386
    ],
    "style": "heavy"
   },
@@ -6355,6 +6385,46 @@
     1.25,
     1.25
    ]
+  },
+  {
+   "id": "drip_cornice_1",
+   "asset": "assets/processed/metal/cath-drip-cornice.glb",
+   "position": {
+    "x": 23.959,
+    "y": 0.0,
+    "z": -60.774
+   },
+   "yaw": -2.3387
+  },
+  {
+   "id": "drip_spout_1",
+   "asset": "assets/processed/metal/cath-drip-spout.glb",
+   "position": {
+    "x": 23.748,
+    "y": 4.2,
+    "z": -64.73
+   },
+   "yaw": -2.3387
+  },
+  {
+   "id": "drip_spout_2",
+   "asset": "assets/processed/metal/cath-drip-spout.glb",
+   "position": {
+    "x": 21.873,
+    "y": 4.2,
+    "z": -62.788
+   },
+   "yaw": -2.3387
+  },
+  {
+   "id": "drip_spout_3",
+   "asset": "assets/processed/metal/cath-drip-spout.glb",
+   "position": {
+    "x": 19.997,
+    "y": 4.2,
+    "z": -60.846
+   },
+   "yaw": -2.3387
   },
   {
    "id": "bell_portal_1",
@@ -18162,6 +18232,8 @@
   "assets/processed/metal/cath-cloister-bay-b.glb",
   "assets/processed/metal/cath-cloister-gate.glb",
   "assets/processed/metal/cath-crypt-rib.glb",
+  "assets/processed/metal/cath-drip-cornice.glb",
+  "assets/processed/metal/cath-drip-spout.glb",
   "assets/processed/metal/cath-fallen-column.glb",
   "assets/processed/metal/cath-far-nave-a.glb",
   "assets/processed/metal/cath-far-nave-b.glb",

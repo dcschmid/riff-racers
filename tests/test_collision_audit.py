@@ -87,7 +87,7 @@ class CollisionAuditTest(unittest.TestCase):
     def test_hazards_pass_the_fairness_gate(self):
         self.assertEqual(expanded.check(self.track), [])
         kinds = sorted(h['kind'] for h in self.track['timed_hazards'])
-        self.assertEqual(kinds, ['gate', 'gate', 'grate', 'grate', 'piston', 'piston', 'press', 'press', 'swing'])          # Sprint 6 C03-T10: the two Stage Fog fields are grates; C03-T11: the two Organ Shutters are gates
+        self.assertEqual(kinds, ['gate', 'gate', 'grate', 'grate', 'grate', 'piston', 'piston', 'press', 'press', 'swing'])          # Sprint 6 C03-T10: the two Stage Fog fields are grates; C03-T11: the two Organ Shutters are gates; C03-T12: Stone Drips is a grate
 
     def test_barrier_zones_name_kit_entries(self):
         kit = self.track['visual_kit']
