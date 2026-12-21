@@ -79,6 +79,8 @@ local function hazard_cues(state,session)
             local level=over and over[2] or 1
             if bell and memory.angle and memory.angle<0 and angle>=0 and gain>.02 then local played=audio.play_world(bell,{gain=gain*level,pan=pan});if state.on_cue then state.on_cue(h.id,"swing",bell,gain*level,played~=nil) end end
             memory.angle=angle
+        elseif h.kind=="gate" and h.cue=="organ" then
+            -- the Organ Shutters (C03-T11) are silent too: the pair closes on one beat, two cue-free sounds of one kind from one place are refused (rule R11), and the Cathedral's bank has nothing for sliding pipes; the warning is the lamp and the creeping pipes
         elseif h.kind=="grate" and h.cue=="fog" then
             -- Stage Fog (C03-T10) is silent: the Cathedral's bank has no free cue for it (steam vent: rule R11 against the gargoyles; structure creak: R3, an accent of the ruined gallery; the grate sizzle is not in the bank), the warning is the lamp and the patch
         else

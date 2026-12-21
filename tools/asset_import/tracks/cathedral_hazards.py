@@ -14,8 +14,14 @@
   three beats, then the field is live for about 1.6 s (a little less grip and traction, a looser top speed: never a hit, never a stop) and thins out. Through the cooldown the road is clean. The other
   11 m of the road stay clear all the time.
 
+  ORGAN SHUTTERS (`gate`, Sprint 6 C03-T11, the west run of the final nave, one pair on ONE node, one shutter on each side of the road): two organ cases stand on stone lofts on the verge behind the barrier,
+  each with a bank of nine silver organ pipes on a stone rail parked in front of it. They close TOGETHER, every 16 beats (12.97 s): the lamps on the barrier before them light and the pipes creep out over the
+  shoulder for three beats (2.43 s, nothing solid), then slide across the outer 7.5 m of the road in 1.2 s, stand for 1.6 s and slide back in 1.2 s. Closed, the pair narrows the 18 m road to a marked corridor
+  of 10.5 m in the middle (the footprints are painted on the asphalt, the corridor stays bare). It is the only hazard of the lap that closes from both sides, and the only one that narrows the road for a
+  whole field at once: the answer is the middle, which the racing line holds anyway. Solid like the other gates (a contact, never a stop of the race); the AI keeps to the middle through the shared `hazard_lane`.
+
 The timing, footprints and the AI's dodging are the shared gimmicks (game/core/track/gimmicks.lua); the dressing here is the hardware you can read from the road: the ledge a block falls
-from, the shadow patch, the gargoyle, the portal and the bell. The visuals sample the same race clock as the gameplay (environment/life.lua).
+from, the shadow patch, the gargoyle, the portal and the bell, the fog machine and the organ case. The visuals sample the same race clock as the gameplay (environment/life.lua).
 """
 import math
 from layout_features import at
@@ -23,7 +29,8 @@ from layout_life import entry
 from layout_props import SIZE, face_yaw, turn_at
 
 BEAT = 60.0 / 74
-SIZE.update({'cath-rubble-pile-a': (6.3, 4.7), 'cath-rubble-pile-b': (7.8, 3.5), 'cath-fallen-column': (10.5, 3.7), 'cath-pew-wreck': (5.9, 5.2), 'cath-rubble-ledge': (9.9, 8.1), 'cath-rubble-block': (7.2, 5.9), 'cath-rubble-shadow': (5.7, 4.8), 'cath-gargoyle-jet': (4.1, 5.2), 'cath-bell-beam': (31.2, 3.6), 'cath-fog-machine': (2.6, 2.8), 'cath-fog-patch': (7.5, 12.0)})
+SIZE.update({'cath-rubble-pile-a': (6.3, 4.7), 'cath-rubble-pile-b': (7.8, 3.5), 'cath-fallen-column': (10.5, 3.7), 'cath-pew-wreck': (5.9, 5.2), 'cath-rubble-ledge': (9.9, 8.1), 'cath-rubble-block': (7.2, 5.9), 'cath-rubble-shadow': (5.7, 4.8), 'cath-gargoyle-jet': (4.1, 5.2), 'cath-bell-beam': (31.2, 3.6), 'cath-fog-machine': (2.6, 2.8), 'cath-fog-patch': (7.5, 12.0),
+             'cath-organ-shutter-frame': (7.4, 1.1), 'cath-organ-shutter': (5.0, .6), 'cath-organ-loft': (9.8, 4.46)})
 
 RUBBLE = dict(kind='press', period=round(8 * BEAT, 3), telegraph=round(2 * BEAT, 3), strike=.5, extended=1.0, retract=.6, creep=.4, length=5.0, solid=.9)
 JET = dict(kind='piston', period=round(4 * BEAT, 3), telegraph=1.0, strike=.2, extended=.75, retract=.4, creep=.6, length=2.0, penalty=.75)
@@ -39,6 +46,19 @@ FOG_MACHINE_BACK = 1.3            # metres from the barrier's inner face to the 
                                   # 0.7 m verge of the deck (the viaduct ends 1 m behind the barrier, so the rest of it is a bracket over the drop), its horn (1.4 m in front of the origin) reaches over the barrier top
 FOG_PATCH_LIFT = .07              # the patch of the field lies this far over the road (the gravel slabs of Razorline lie .05 over it)
 FOG_LEAD = 14.0                   # the beacon stands this far before the field (3 beats of warning are 2.4 s: 50 m at 21 m/s; the gravel field's 14 m put it at the edge of the first reading)
+# Organ Shutters (C03-T11): sixteen beats (12.97 s), a three beat warning in which the pipes only creep 1.5 m over the shoulder (nothing solid until they pass 2.2 m), then a heavy slide: 1.2 s in, 1.6 s out,
+# 1.2 s back (never faster than 9.4 m/s, a leaf the size of a bank of pipes does not slam). `length` 1.0 = the 0.9 m depth of the pipes, `reach` 7.5 = 1.5 x the 5.0 m of the A07 module.
+# `cue` 'organ' only marks the pair as silent (ambience.lua hazard_cues, world_mix.py, content.py): both close on one beat, and the Cathedral's bank has no cue for sliding pipes that two hazards may share (rule R11).
+SHUTTER = dict(kind='gate', cue='organ', period=round(16 * BEAT, 3), telegraph=round(3 * BEAT, 3), strike=1.2, extended=1.6, retract=1.2, creep=1.5, length=1.0, reach=7.5)
+SHUTTER_AFTER = ('jump_landing', 133.0)      # metres after the landing of the Bell Tower Jump: node 342, 6 nodes after the dive's 90-degree bend, 13 nodes (89 m of road) before the pit entry (355)
+SHUTTER_SIDES = (1, -1)
+SHUTTER_OFFSETS = (0.0, 0.0)                 # BOTH at once: they close together on a corridor, they do not alternate
+SHUTTER_SCALE = round(SHUTTER['reach'] / 5.0, 4)   # cath-organ-shutter is 5.0 x 3.72 x 0.6 m: at 1.5 the bank is 7.5 m wide, 5.6 m tall and exactly fills the footprint when it is closed
+SHUTTER_LEAD = 18.0                          # the lamp stands this far before the pipes (the 2.4 s of warning are 67 m at 28 m/s: the lamp is the second thing you see, the pipes the first)
+LOFT_GAP = .2                                # metres from the barrier's inner face to the road-side edge of cath-organ-loft (the deck of the loft is the deck of the viaduct, 0.2 m behind the barrier line)
+CASE_SCALE = 1.25                            # cath-organ-shutter-frame 7.4 x 5.7 x 1.1 m at 1.25: 9.25 m wide, so its road-side plinth stands 0.07 m inside the loft's edge and the pipes (7.5 m) stand in front of it
+CASE_X = 4.7                                 # metres from the loft's road-side edge to the middle of the case
+CASE_BACK = 1.3                              # metres the case stands behind the pipes (the A07 modules put the pipes 0.85 x scale in front of the posts)
 LEDGE_SEAT = 2.4                  # metres from the origin of cath-rubble-ledge to the middle of its seat (the model's front is the road)
 LEDGE_HEIGHT = 9.8                # height of the seat floor: the block hangs this far above its resting place
 BLOCK_SCALE = .75                 # the block's 7.2 x 5.9 m cluster scaled to the 6 x 5 m footprint of the hazard
@@ -74,6 +94,9 @@ def hazards(ctx):
         bend = sum(turn_at(ctx.nodes, i) for i in range(node - 3, node + 4))        # > 0: the bend turns toward +lateral, so the outside is the other side
         fog = dict(id=f'stage_fog_{k + 1}', node=node, side=-1 if bend > 0 else 1, offset=FOG_OFFSETS[k], **FOG)
         out.append(fog)
+    node = ctx.node_after(ctx.marks[SHUTTER_AFTER[0]], SHUTTER_AFTER[1])
+    for k, side in enumerate(SHUTTER_SIDES):
+        out.append(dict(id=f'organ_shutter_{k + 1}', node=node, side=side, offset=SHUTTER_OFFSETS[k], **SHUTTER))
     return out + [bell]
 
 
@@ -125,6 +148,32 @@ def dress_fog(P, ctx, h, life, y):
                       environment_animation=dict(type='timed', hazard=ident, lamp=True, fixed=True)))
 
 
+def shutter_run_node(hazards):
+    """The node of the run-up respawn before the Organ Shutters: the generator drops the interval respawn inside the pair's window (node - 6 .. node + 2: 338), which left gate interval 330 -> 346
+    (16 nodes) without a mid respawn (validator: `gate interval ... is long with no mid respawn`); this one stands 8 nodes before the pair, outside the window and the heavy barrier zone."""
+    return [h['node'] for h in hazards if h['id'].startswith('organ_shutter')][0] - 8
+
+
+def dress_shutter(P, ctx, h, life, y):
+    """Organ Shutters: a stone loft on the verge behind the barrier (the viaduct deck ends at the barrier, a bank of pipes parked beside the road would hang in the air), the A07 organ case standing on it and
+    the A07 bank of pipes (a life entry that slides on the hazard's own clock) parked in front of the case, behind the barrier line. Its travel is the reach, so closed it fills the footprint exactly
+    (the solid is the same number). The pipes and the case face the traffic. The lamp stands on the barrier line before the pair."""
+    node, side, ident, reach = h['node'], h['side'], h['id'], h['reach']
+    w = wall(ctx, node)
+    out = side * (w + LOFT_GAP)
+    if not P.at_node(f'{ident}_loft', 'cath-organ-loft', node, out, face='forward' if side > 0 else 'back', spans=True):       # its +x runs away from the road on either side
+        raise RuntimeError(f'{ident}: the organ loft has no room')
+    if not P.at_node(f'{ident}_case', 'cath-organ-shutter-frame', node, side * (w + LOFT_GAP + CASE_X), along=CASE_BACK, face='back', scale=[CASE_SCALE] * 3, spans=True):
+        raise RuntimeError(f'{ident}: the organ case has no room')
+    x, z, heading = at(ctx.nodes, node, 0, side * (w + reach / 2))                       # the pipes parked: their width lies beyond the barrier line
+    life.append(entry(ident + '_pipes', 'cath-organ-shutter', x, y, z, heading + math.pi, scale=SHUTTER_SCALE,
+                      environment_animation=dict(type='timed', hazard=ident, axis='x', sign=side, travel=reach)))
+    there = ctx.node_before(node, h['length'] / 2 + SHUTTER_LEAD)
+    bx, bz, bheading = at(ctx.nodes, there, 0, side * (wall(ctx, there) + .1))
+    life.append(entry(ident + '_beacon', 'cath-beacon-lamp', bx, round(P.node_y(there), 3), bz, bheading, scale=1.5,
+                      environment_animation=dict(type='timed', hazard=ident, lamp=True, fixed=True)))
+
+
 def dress_hazards(P, ctx, track_hazards):
     """Hardware of every hazard: static landmarks through the Placer, animated parts as life entries (returned)."""
     life = []
@@ -152,6 +201,8 @@ def dress_hazards(P, ctx, track_hazards):
             life.append(beacon(ctx, h, y))
         elif h['kind'] == 'grate':
             dress_fog(P, ctx, h, life, y)
+        elif h['kind'] == 'gate':
+            dress_shutter(P, ctx, h, life, y)
         else:
             # the portal spans the road and its beam carries the pendulum's axle over the bell lane
             P.at_node('bell_portal', 'cath-bell-beam', node, 0, face='forward', spans=True)

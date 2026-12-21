@@ -242,6 +242,76 @@
   }
  },
  {
+  "id": "organ_shutter_1_pipes",
+  "asset": "cath-organ-shutter",
+  "position": [
+   237.862,
+   2.731,
+   -45.919
+  ],
+  "yaw": 1.6057,
+  "scale": 1.5,
+  "environment_animation": {
+   "type": "timed",
+   "hazard": "organ_shutter_1",
+   "axis": "x",
+   "sign": 1,
+   "travel": 7.5
+  }
+ },
+ {
+  "id": "organ_shutter_1_beacon",
+  "asset": "cath-beacon-lamp",
+  "position": [
+   262.31,
+   4.176,
+   -50.425
+  ],
+  "yaw": -1.5359,
+  "scale": 1.5,
+  "environment_animation": {
+   "type": "timed",
+   "hazard": "organ_shutter_1",
+   "lamp": true,
+   "fixed": true
+  }
+ },
+ {
+  "id": "organ_shutter_2_pipes",
+  "asset": "cath-organ-shutter",
+  "position": [
+   236.711,
+   2.731,
+   -78.899
+  ],
+  "yaw": 1.6057,
+  "scale": 1.5,
+  "environment_animation": {
+   "type": "timed",
+   "hazard": "organ_shutter_2",
+   "axis": "x",
+   "sign": -1,
+   "travel": 7.5
+  }
+ },
+ {
+  "id": "organ_shutter_2_beacon",
+  "asset": "cath-beacon-lamp",
+  "position": [
+   261.413,
+   4.176,
+   -76.109
+  ],
+  "yaw": -1.5359,
+  "scale": 1.5,
+  "environment_animation": {
+   "type": "timed",
+   "hazard": "organ_shutter_2",
+   "lamp": true,
+   "fixed": true
+  }
+ },
+ {
   "id": "bell_pendulum",
   "asset": "cath-bell-pendulum",
   "position": [

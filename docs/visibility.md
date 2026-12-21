@@ -14,6 +14,7 @@ Colour may add to a signal, never be the only carrier. Brightness, shape, moveme
 | Falling blocks and ice | a growing shadow and a beacon |
 | Swinging bell | its movement, a hatched lane on the road, a beacon that is lit while the bell is low and half a beat before, and a footprint patch that rides under the bell (full size while it can hurt) |
 | Stage fog (Cathedral, C03-T10) | a beacon on the barrier before the field that goes from dark to lit, a pale lavender patch on the road that gathers over the 3-beat warning and covers exactly the footprint, the fog machine behind the barrier; the patch is lighter than the asphalt, not a colour only |
+| Organ shutters (Cathedral, C03-T11) | a beacon on each barrier 18 m before the pair that goes from dark to lit, the two organ banks creeping 1.5 m over the shoulder through the 3-beat warning (nothing is solid yet), the footprint painted on the road (dark field, gold hatch), then the pipes sliding in 7.5 m from both sides and leaving a marked corridor of 10.5 m; silent (no free cue in the bank) |
 | Jumps | chevrons, wide and narrow ramp, landing stripes |
 | Shortcuts | boards with words and arrows |
 | Boost pads (also the ember ones), conveyors | forward chevrons |

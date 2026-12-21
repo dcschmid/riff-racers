@@ -46,7 +46,9 @@ for _,c in pairs(cfg.colors) do check(#c==3 and c[1]<=1 and c[2]<=1 and c[3]<=1,
 
 -- 2. The barrier of the road: its style (the Cathedral names stretches, the others have the metal kit) and the place a kart touches it.
 local cath=track_of("cathedral_of_ash")
-check(material.wall_style(cath,30)=="stone" and material.wall_style(cath,70)=="rail" and material.wall_style(cath,150)=="rail" and material.wall_style(cath,340)=="stone","the Cathedral's named stretches")
+check(material.wall_style(cath,30)=="stone" and material.wall_style(cath,70)=="rail" and material.wall_style(cath,150)=="rail" and material.wall_style(cath,330)=="stone","the Cathedral's named stretches")
+-- Sprint 6 C03-T11: the Organ Shutters (node 342) get the reinforced barrier like every other timed hazard (the layout generator's heavy zone 336-347, over the stone stretch 322-360): node 340 was stone before
+check(material.wall_style(cath,340)=="heavy" and material.wall_style(cath,347)=="heavy" and material.wall_style(cath,348)=="stone","the Organ Shutters' reinforced barrier stretch")
 check(material.wall_style(cath,35)=="heavy" and material.wall_style(cath,50)=="heavy","the later zone wins where they overlap")
 check(material.wall_style(cath,10)=="metal","outside every zone: the kit's metal")
 for _,id in ipairs({"iron_chorus","razorline_riot","machine_reign"}) do check(material.wall_style(track_of(id),10)=="metal",id..": metal barrier") end

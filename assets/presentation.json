@@ -1367,6 +1367,12 @@
     "factory": "env_cath_fog_patch",
     "track": "cathedral_of_ash"
   },
+  "cath-organ-shutter": {
+    "category": "environment",
+    "model": "assets/processed/metal/cath-organ-shutter.glb",
+    "factory": "env_cath_organ_shutter",
+    "track": "cathedral_of_ash"
+  },
   "flame-jet": {
     "category": "environment",
     "model": "assets/processed/metal/flame-jet.glb",

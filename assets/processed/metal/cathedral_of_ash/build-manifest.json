@@ -1,5 +1,5 @@
 {
-  "track_geometry_sha256": "eb15edf1b41b98fbd7737e9c3be8ff84fa896d0ebbe2b760ac6388a9862b07ab",
+  "track_geometry_sha256": "fd8d2a3f76d3950d2e6a5da3b95f65153d827bf6b10e9faae7abe3b52c578b54",
   "landmark_sources_sha256": {
     "assets/processed/metal/cath-apse-bay-a.glb": "cdb1381a2a91a9b46db000bfa8572e2743ff9f36065500391666a4c195440f15",
     "assets/processed/metal/cath-apse-bay-b.glb": "503cfc343ac1479afe963a92608140ef6c74cb920c4d71d291ab8c2431906085",
@@ -44,6 +44,7 @@
     "assets/processed/metal/cath-nave-bay-a.glb": "3162c59c99d3ed03f71564346ec1e723fc4426824dd12b75cf083cded8a5a326",
     "assets/processed/metal/cath-nave-bay-b.glb": "ca92432402feb4b60599a1e9ee92d80b4b61a7cad4c2be30f49a561cd3793e59",
     "assets/processed/metal/cath-nave-bay-c.glb": "5fc4b4c43187bc7df54851bf4fa0b70fcb798b1c596ca04f245acd03acbba190",
+    "assets/processed/metal/cath-organ-loft.glb": "b4d72698433a04918b902e730200bd957962b3c04510f27411649ed8c0ed8656",
     "assets/processed/metal/cath-organ-shutter-frame.glb": "2487acdef700058ce95bb45049d9b84e2f4f71b7491c945ab40a4ee00112f8d2",
     "assets/processed/metal/cath-organ-shutter.glb": "a700d1f30e07872c1dd345c9edccc0d0e410ee35eac260092eebdcbbd9cc1b42",
     "assets/processed/metal/cath-pew-wreck.glb": "fc359d2ecfc1e262e349091e829fd637dd191f8f8689a637964acb78ff7ce237",
@@ -132,7 +133,7 @@
     "c14_ruined_gallery": 8132,
     "c15_bell_tower": 22906,
     "c16_bell_tower": 19280,
-    "c17_final_nave": 24878,
+    "c17_final_nave": 23462,
     "c18_final_nave": 23750,
     "c19_final_nave": 57880,
     "ground": 12,

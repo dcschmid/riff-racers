@@ -41,7 +41,7 @@
           {"node": 32, "lateral": -6, "height": 5}, {"node": 55, "lateral": 6, "height": 4},
           {"node": 68, "lateral": -7, "height": 4}, {"node": 84, "lateral": -7, "height": 5},
           {"node": 132, "lateral": 5, "height": 3.5},
-          {"node": 328, "lateral": 6, "height": 4}, {"node": 342, "lateral": -6, "height": 5}, {"node": 351, "lateral": 6, "height": 4}, {"node": 370, "lateral": -6, "height": 5}]},
+          {"node": 328, "lateral": 6, "height": 4}, {"node": 334, "lateral": -6, "height": 5}, {"node": 351, "lateral": 6, "height": 4}, {"node": 370, "lateral": -6, "height": 5}]},
         "accents": {"radius": 20, "intensity": 2.4, "priority": 1.6, "pools": [
           {"node": 69, "lateral": -8, "height": 0.8, "color": [0.55, 0.5, 1.0]}, {"node": 74, "lateral": -8, "height": 0.8, "color": [1.0, 0.72, 0.38]},
           {"node": 79, "lateral": -8, "height": 0.8, "color": [0.42, 0.66, 1.0]},
