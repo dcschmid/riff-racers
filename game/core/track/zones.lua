@@ -56,7 +56,7 @@ end
 -- Hot grates (Sprint 6 I01-T10): a timed hazard of kind `grate` is a surface while it is live. A grounded kart on it has its grip, steering and traction multiplied by
 -- the grate's `grip`, `steer` and `traction`, and its `lat` (m/s^2) caps the lateral acceleration the surface allows (`lat_limit`, the slot the wet road uses: a kart that
 -- turns harder runs wide, as it does on a wet road). `speed` scrubs the top speed (`speed_scale`, the slush slot) and `charge` multiplies the drift charge (`charge_scale`,
--- the slot of the grip zones): the hot tyres slide and lose speed, but a drift across the grate charges faster. A Gravel field (R02-T10, `cue` "gravel", Razorline Riot) uses the same slots (grip .72, traction .8, lat 9, speed .93, steering and charge untouched); a Forge Grate (I01-T12, `cue` "forge") uses the same slots with other
+-- the slot of the grip zones): the hot tyres slide and lose speed, but a drift across the grate charges faster. A Gravel field (R02-T10, `cue` "gravel", Razorline Riot) uses the same slots (grip .72, traction .8, lat 9, speed .93, steering and charge untouched); a Stage Fog field (C03-T10, `cue` "fog", Cathedral Circuit) uses them with a milder film (grip .78, traction .85, steering .95, lat 9.5, speed .96); a Forge Grate (I01-T12, `cue` "forge") uses the same slots with other
 -- numbers: grip and traction 1, `steer` .4 and `speed` .85, so it is a steering lock and a drag, not a slide. Once per tick, nothing carries over to the next tick, nothing is reset or teleported. Call after the road and the puddles
 -- (core/weather/gameplay.lua sets the traction slot) and before the tyre set, so the grate multiplies the slots of this tick like every other surface (docs/grip-contract.md).
 function M.grates(session,id)

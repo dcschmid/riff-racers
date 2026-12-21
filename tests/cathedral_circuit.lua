@@ -285,13 +285,14 @@ for _,kind in ipairs({'gap_landing','bell_landing','cloister_mid','gallery_mid',
     check(query.surface(track,k.x,k.z,k.y)=='road','the '..kind..' recovery lands on the road')
 end
 
--- The traps (cathedral_hazards.py): two rockfalls in the north transept, a pair of gargoyle jets in the south transept and the bell pendulum after the Ruin Gap. Few, spread over the lap,
+-- The traps (cathedral_hazards.py): two rockfalls in the north transept, a pair of gargoyle jets in the south transept, the bell pendulum after the Ruin Gap and (Sprint 6 C03-T10) two banks of stage fog
+-- on the outside of two bends of the ruined gallery (tests/cathedral_fog.lua). Few, spread over the lap,
 -- clear of every gate and every respawn, and each on the beat grid of the music (a whole number of beats of 74 BPM).
 do
     local hazards,kinds=track.timed_hazards,{}
-    check(#hazards==5,'five hazards, not a trap course ('..#hazards..')')
+    check(#hazards==7,'seven hazards, not a trap course ('..#hazards..')')
     for _,h in ipairs(hazards) do kinds[h.kind]=(kinds[h.kind] or 0)+1 end
-    check(kinds.press==2 and kinds.piston==2 and kinds.swing==1,'two rockfalls, two gargoyle jets, one pendulum')
+    check(kinds.press==2 and kinds.piston==2 and kinds.swing==1 and kinds.grate==2,'two rockfalls, two gargoyle jets, one pendulum, two fog banks')
     local beat=60/world.music.bpm
     for _,h in ipairs(hazards) do
         local cycles=h.period/beat
@@ -304,7 +305,7 @@ do
     end
     local sections={}
     for _,h in ipairs(hazards) do local z=track.art_zones[1]; for _,zone in ipairs(track.art_zones) do if zone.nodes[1]<=h.node and h.node<=zone.nodes[2] then z=zone end end; sections[z.id]=true end
-    check(sections.north_transept and sections.south_transept and sections.bell_tower and not sections.grand_apse and not sections.final_nave,'the traps sit in the transepts and the bell tower, not in the apse or the finale')
+    check(sections.north_transept and sections.south_transept and sections.ruined_gallery and sections.bell_tower and not sections.grand_apse and not sections.final_nave,'the traps sit in the transepts, the ruined gallery and the bell tower, not in the apse or the finale')
 end
 
 -- The stone ramps have solid cheeks inside the plank edges: a driver that does not take a ramp is moved to the free strip beside the planks (nav.ramp_lane), from well before it,

@@ -176,6 +176,72 @@
   }
  },
  {
+  "id": "stage_fog_1_patch",
+  "asset": "cath-fog-patch",
+  "position": [
+   198.056,
+   6.887,
+   40.998
+  ],
+  "yaw": 0.8858,
+  "pitch": -0.0139,
+  "environment_animation": {
+   "type": "timed",
+   "hazard": "stage_fog_1",
+   "shadow": true
+  }
+ },
+ {
+  "id": "stage_fog_1_beacon",
+  "asset": "cath-beacon-lamp",
+  "position": [
+   171.495,
+   6.4,
+   28.791
+  ],
+  "yaw": 1.5403,
+  "scale": 1.5,
+  "environment_animation": {
+   "type": "timed",
+   "hazard": "stage_fog_1",
+   "lamp": true,
+   "fixed": true
+  }
+ },
+ {
+  "id": "stage_fog_2_patch",
+  "asset": "cath-fog-patch",
+  "position": [
+   226.162,
+   14.912,
+   406.76
+  ],
+  "yaw": 0.8858,
+  "pitch": -0.0298,
+  "environment_animation": {
+   "type": "timed",
+   "hazard": "stage_fog_2",
+   "shadow": true
+  }
+ },
+ {
+  "id": "stage_fog_2_beacon",
+  "asset": "cath-beacon-lamp",
+  "position": [
+   208.297,
+   13.906,
+   382.034
+  ],
+  "yaw": 0.2313,
+  "scale": 1.5,
+  "environment_animation": {
+   "type": "timed",
+   "hazard": "stage_fog_2",
+   "lamp": true,
+   "fixed": true
+  }
+ },
+ {
   "id": "bell_pendulum",
   "asset": "cath-bell-pendulum",
   "position": [

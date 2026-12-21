@@ -9,20 +9,36 @@
   Sprint 6 C03-T09 two more cues that need no sound: a beacon on the barrier before the portal that is lit while the bell is low and for half a beat before it comes down (`lead`), and the
   patch of its footprint on the road that rides under the bell and is full size from the moment the bell can hurt.
 
+  STAGE FOG (`grate` with `cue='fog'`, Sprint 6 C03-T10, Ruined Gallery, one field on the OUTSIDE of two bends, 900 m apart): a stone-housed fog machine on the verge behind the barrier breathes a bank of
+  haze over the outer 7.5 m of the road (the shoulder and the outer 3.75 m of the asphalt) for 12 m along it. A beacon on the barrier before it lights and the footprint patch gathers on the road for
+  three beats, then the field is live for about 1.6 s (a little less grip and traction, a looser top speed: never a hit, never a stop) and thins out. Through the cooldown the road is clean. The other
+  11 m of the road stay clear all the time.
+
 The timing, footprints and the AI's dodging are the shared gimmicks (game/core/track/gimmicks.lua); the dressing here is the hardware you can read from the road: the ledge a block falls
 from, the shadow patch, the gargoyle, the portal and the bell. The visuals sample the same race clock as the gameplay (environment/life.lua).
 """
 import math
 from layout_features import at
 from layout_life import entry
-from layout_props import SIZE, face_yaw
+from layout_props import SIZE, face_yaw, turn_at
 
 BEAT = 60.0 / 74
-SIZE.update({'cath-rubble-pile-a': (6.3, 4.7), 'cath-rubble-pile-b': (7.8, 3.5), 'cath-fallen-column': (10.5, 3.7), 'cath-pew-wreck': (5.9, 5.2), 'cath-rubble-ledge': (9.9, 8.1), 'cath-rubble-block': (7.2, 5.9), 'cath-rubble-shadow': (5.7, 4.8), 'cath-gargoyle-jet': (4.1, 5.2), 'cath-bell-beam': (31.2, 3.6)})
+SIZE.update({'cath-rubble-pile-a': (6.3, 4.7), 'cath-rubble-pile-b': (7.8, 3.5), 'cath-fallen-column': (10.5, 3.7), 'cath-pew-wreck': (5.9, 5.2), 'cath-rubble-ledge': (9.9, 8.1), 'cath-rubble-block': (7.2, 5.9), 'cath-rubble-shadow': (5.7, 4.8), 'cath-gargoyle-jet': (4.1, 5.2), 'cath-bell-beam': (31.2, 3.6), 'cath-fog-machine': (2.6, 2.8), 'cath-fog-patch': (7.5, 12.0)})
 
 RUBBLE = dict(kind='press', period=round(8 * BEAT, 3), telegraph=round(2 * BEAT, 3), strike=.5, extended=1.0, retract=.6, creep=.4, length=5.0, solid=.9)
 JET = dict(kind='piston', period=round(4 * BEAT, 3), telegraph=1.0, strike=.2, extended=.75, retract=.4, creep=.6, length=2.0, penalty=.75)
 BELL = dict(kind='swing', period=round(4 * BEAT, 3), arm=8.0, pivot=9.85, drop=1.4, radius=1.7, amplitude=.96, clear=1.4, penalty=.7, lead=round(.5 * BEAT, 3))
+# Stage Fog (C03-T10): twelve beats (9.73 s), a three beat warning; live about 1.6 s with the gravel field's timing (strike .30, extended 1.30, retract .45) and a milder surface than gravel: the haze is a damp film,
+# not stones (grip .78, traction .85, steering .95, lateral limit 9.5 m/s^2, top speed .96). Every number is inside the grate validator's ranges (tools/validation/expanded.py).
+FOG = dict(kind='grate', cue='fog', period=round(12 * BEAT, 3), telegraph=round(3 * BEAT, 3), strike=.30, extended=1.30, retract=.45, creep=0.0, solid=.7, length=12.0, reach=7.5,
+           grip=.78, traction=.85, steer=.95, lat=9.5, speed=.96, charge=1.0)
+FOG_AFTER = (('cloister_exit', 114.0), ('gallery_exit', 79.0))   # metres after the marks: node 170 (a right-hand bend of the ruined gallery's first run, the field on its outside, the left edge as driven) and node 243 (a left-hand bend before the Ruin Gap's plateau gate, the field on the right edge)
+FOG_OFFSETS = (0.0, round(6 * BEAT, 3))
+FOG_MACHINE_SCALE = (.85, .85, .85)         # cath-fog-machine is 2.6 x 2.8 x 2.7 m; at .85 its plinth is 1.7 m deep and 2.2 m wide
+FOG_MACHINE_BACK = 1.3            # metres from the barrier's inner face to the origin of the machine: its plinth (1.7 m deep, centred on the origin) starts 0.45 m behind the barrier line and rests on the
+                                  # 0.7 m verge of the deck (the viaduct ends 1 m behind the barrier, so the rest of it is a bracket over the drop), its horn (1.4 m in front of the origin) reaches over the barrier top
+FOG_PATCH_LIFT = .07              # the patch of the field lies this far over the road (the gravel slabs of Razorline lie .05 over it)
+FOG_LEAD = 14.0                   # the beacon stands this far before the field (3 beats of warning are 2.4 s: 50 m at 21 m/s; the gravel field's 14 m put it at the edge of the first reading)
 LEDGE_SEAT = 2.4                  # metres from the origin of cath-rubble-ledge to the middle of its seat (the model's front is the road)
 LEDGE_HEIGHT = 9.8                # height of the seat floor: the block hangs this far above its resting place
 BLOCK_SCALE = .75                 # the block's 7.2 x 5.9 m cluster scaled to the 6 x 5 m footprint of the hazard
@@ -53,6 +69,11 @@ def hazards(ctx):
     bell = dict(id='bell_pendulum', node=s['bell'], side=1, offset=0.0, lateral=BELL_LATERAL, **BELL)
     bell['reach'] = round(wall(ctx, bell['node']) - (BELL_LATERAL - BELL['radius']), 2)
     bell['length'] = round(2 * (BELL['arm'] * math.sin(math.acos((BELL['pivot'] - BELL['drop'] - BELL['clear']) / BELL['arm'])) + BELL['radius']), 1)
+    for k, (mark, metres) in enumerate(FOG_AFTER):
+        node = ctx.node_after(ctx.marks[mark], metres)
+        bend = sum(turn_at(ctx.nodes, i) for i in range(node - 3, node + 4))        # > 0: the bend turns toward +lateral, so the outside is the other side
+        fog = dict(id=f'stage_fog_{k + 1}', node=node, side=-1 if bend > 0 else 1, offset=FOG_OFFSETS[k], **FOG)
+        out.append(fog)
     return out + [bell]
 
 
@@ -82,6 +103,28 @@ def grade_pitch(P, node, half=3.0):
     return round(math.atan2(P.node_y(node - 1, run - half) - P.node_y(node, half), 2 * half), 4)
 
 
+def fog_run_node(hazards):
+    """The node of the run-up respawn before the LAST Stage Fog field: the generator drops the interval respawns inside a field's window (node - 6 .. node + 2), which left gate interval 15 (231 -> 247) with no mid
+    respawn (validator: `gate interval ... is long with no mid respawn`); this one stands 8 nodes (51 m) before the field, outside the window and outside the heavy barrier zone that starts 6 nodes before it."""
+    return [h['node'] for h in hazards if h['id'].startswith('stage_fog')][-1] - 8
+
+
+def dress_fog(P, ctx, h, life, y):
+    """Stage Fog: the fog machine (a static landmark on the verge behind the barrier, its horn over the barrier top), the patch of the field (a life entry that gathers while the field warns, lies there
+    while it is live and thins out, `shadow`) laid on the road grade over exactly the footprint the grip window uses (`reach` from the barrier face, `length` along the road), and the beacon on the barrier
+    before it. Through the cooldown the patch is gone: the road is clean."""
+    node, side, ident = h['node'], h['side'], h['id']
+    w = wall(ctx, node)
+    P.at_node('fog_machine', 'cath-fog-machine', node, side * (w + FOG_MACHINE_BACK), face='road', scale=FOG_MACHINE_SCALE, spans=True)
+    x, z, heading = at(ctx.nodes, node, 0, side * (w - h['reach'] / 2))
+    life.append(entry(ident + '_patch', 'cath-fog-patch', x, round(y + FOG_PATCH_LIFT, 3), z, heading, pitch=grade_pitch(P, node, h['length'] / 2),
+                      environment_animation=dict(type='timed', hazard=ident, shadow=True)))
+    there = ctx.node_before(node, h['length'] / 2 + FOG_LEAD)
+    bx, bz, bheading = at(ctx.nodes, there, 0, side * (wall(ctx, there) + .1))
+    life.append(entry(ident + '_beacon', 'cath-beacon-lamp', bx, round(P.node_y(there), 3), bz, bheading, scale=1.5,
+                      environment_animation=dict(type='timed', hazard=ident, lamp=True, fixed=True)))
+
+
 def dress_hazards(P, ctx, track_hazards):
     """Hardware of every hazard: static landmarks through the Placer, animated parts as life entries (returned)."""
     life = []
@@ -107,6 +150,8 @@ def dress_hazards(P, ctx, track_hazards):
             life.append(entry(h['id'] + '_flame', 'flame-jet', x, round(y + 2.45, 3), z, yaw, scale=1.0,
                               environment_animation=dict(type='timed', hazard=h['id'], grow=True, min=.05)))
             life.append(beacon(ctx, h, y))
+        elif h['kind'] == 'grate':
+            dress_fog(P, ctx, h, life, y)
         else:
             # the portal spans the road and its beam carries the pendulum's axle over the bell lane
             P.at_node('bell_portal', 'cath-bell-beam', node, 0, face='forward', spans=True)

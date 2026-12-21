@@ -14,6 +14,9 @@
 -- a drag), no glow; the audio plays the press cue set, the visual is a slab that rises out of the road.
 -- A grate with `cue` "rivets" (Sprint 6 R02-T12, Razorline Riot Deck Rivets, the finale bend) is a field of deck seams: the 12-beat cycle, grip .85, steering .88, drift charge .3 and NO drag (speed, traction 1): it taxes the drift,
 -- not the speed; the audio plays the press cue set, the visual is a strip that stands up out of the deck.
+-- A grate with `cue` "fog" (Sprint 6 C03-T10, Cathedral Circuit Stage Fog) is a bank of stage haze on the outside of a bend: the 12-beat cycle, a 3-beat warning, live about 1.6 s, and a milder surface than the gravel's
+-- (grip .78, traction .85, steering .95, lateral limit 9.5, speed .96; a damp film, not stones): the same slots and footprint, the audio is silent (the Cathedral's bank has no free cue, rules R3/R11), the visual is a fog machine behind the barrier and
+-- a patch that gathers on the road while the field warns.
 -- A `gate` with a long, slow cycle (Sprint 6 R02-T11, Razorline Riot Cargo Sliders: 28 beats, a 2 s crawl in and a 2.4 s crawl back, `length` 2.4 m) is a cargo container on a rail: the same solid, a stopper to pass in front of or behind.
 -- `sweep` (Sprint 6 I01-T11, Iron Chorus Scaffold Sweeps) is a low light truss on a hub in the shoulder that turns about the vertical: through the cooldown it lies parked along the
 -- barrier (pointing back up the road, a kart fits between it and the wall), on the press cycle it creeps, swings `open` rad out across the marked side lane, holds and swings back.

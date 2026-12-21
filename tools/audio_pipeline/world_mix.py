@@ -255,6 +255,8 @@ def cue_events(world, track, name, horizon=120.0):
     """[(time, hazard id, node)] of the cues of this name the hazards of the track ask for in `horizon` seconds (ambience.lua CUES and gimmicks.stage)."""
     out = []
     for h in track.get('timed_hazards', []):
+        if h['kind'] == 'grate' and h.get('cue') == 'fog':
+            continue           # Stage Fog (C03-T10) is silent (ambience.lua hazard_cues)
         kind = 'swing' if h['kind'] == 'swing' else 'grate' if h['kind'] == 'grate' and h.get('cue') not in ('forge', 'gravel', 'rivets') else 'press' if (h['kind'] in ('press', 'sweep') or h.get('cue') in ('forge', 'gravel', 'rivets')) else (h.get('cue') or 'steam') if h['kind'] == 'burst' else 'piston'
         if kind == 'swing':
             continue
@@ -345,6 +347,8 @@ def hazard_cues(track, world=None):
     sets = {'press': ('structure_creak', 'press_thud'), 'piston': ('steam_vent',), 'steam': ('steam_vent',), 'flame': ('spark_zap', 'steam_vent'), 'arc': ('spark_zap',)}
     out = {}
     for h in track.get('timed_hazards', []):
+        if h['kind'] == 'grate' and h.get('cue') == 'fog':
+            continue           # Stage Fog (C03-T10) is silent (ambience.lua hazard_cues)
         if h['kind'] == 'swing':
             names = ('bell_toll',)
         elif h['kind'] == 'burst':
@@ -372,6 +376,8 @@ def cue_levels(world, track):
     out = {}
     bank_prefix = 'mw_' if world.get('bank') == 'metal_world_1' else ''
     for h in track.get('timed_hazards', []):
+        if h['kind'] == 'grate' and h.get('cue') == 'fog':
+            continue           # Stage Fog (C03-T10) is silent (ambience.lua hazard_cues)
         zone = zone_of_node(track, h['node'])
         if h['kind'] == 'swing':
             stages = {'swing': ('bell_toll', 1.0)}

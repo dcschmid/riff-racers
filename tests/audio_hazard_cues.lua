@@ -21,6 +21,7 @@ local gimmicks=require "game.core.track.gimmicks"
 
 -- which cue names can a hazard of this track use (the same table ambience.lua reads, through the same rules)
 local function cue_names(hazard)
+    if hazard.kind=="grate" and hazard.cue=="fog" then return {} end          -- Stage Fog (C03-T10) is silent: no free cue in the Cathedral's bank (ambience.lua hazard_cues)
     if hazard.kind=="swing" and not hazard.telegraph then return {"bell_toll"} end          -- a held hammer (a swing with a telegraph) uses the press cues
     local names={}
     local sets={press={"structure_creak","press_thud"},piston={"steam_vent"},steam={"steam_vent"},flame={"spark_zap","steam_vent"},arc={"spark_zap"}}

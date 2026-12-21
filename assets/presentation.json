@@ -1361,6 +1361,12 @@
     "factory": "env_cath_rubble_shadow",
     "track": "cathedral_of_ash"
   },
+  "cath-fog-patch": {
+    "category": "environment",
+    "model": "assets/processed/metal/cath-fog-patch.glb",
+    "factory": "env_cath_fog_patch",
+    "track": "cathedral_of_ash"
+  },
   "flame-jet": {
     "category": "environment",
     "model": "assets/processed/metal/flame-jet.glb",

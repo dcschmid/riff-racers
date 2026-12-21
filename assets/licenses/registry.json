@@ -1549,6 +1549,14 @@
       "source": "Modelled in the live Blender MCP session (Sprint 6 C03-T08), own geometry, no third-party geometry, no generator script, no asset library; the lettering is the built-in Blender font converted from a text curve to a mesh (the same way as the Vault Leap board and the start gantry banner), the two chains are the Vault Leap board's chain links; no .blend master written (the GLB is the source of truth, as for the rest of the Cathedral kit)",
       "output": "assets/processed/metal/cath-gallery-step.glb",
       "modifications": "Cathedral Circuit J2 GALLERY STEP (the Bell Tower Jump twin ramps): cath-gallery-step, 8.22 x 3.65 x 0.52 m (634 triangles; hangs 6.4 to 10.05 m over the deck): a name board of 8.2 x 2.6 m on two chains (iron links, alpha .5) for the timber crossbeam of the jump portal (underside 10.0 m): cold-silver stone frame, dark indigo panel, two lines of candle-gold emissive lettering GALLERY over STEP (alpha 0), two candle-gold stair icons and four gold corner bosses on the front (+z), a three-step stone crown with an amethyst glass lancet (emissive) above the middle. One Surface material, COLOR_0 only (alpha: 0 emissive, .5 metal, 1 stone), exported with the Color attribute active (VEC4, FLOAT_COLOR in Blender), no textures, no collision mesh. assets/source unchanged."
+    },
+    {
+      "id": "cathedral-stage-fog-c03-t10",
+      "creator": "Project contributors",
+      "license": "LicenseRef-Project-Original",
+      "source": "Modelled in the live Blender MCP session (Sprint 6 C03-T10), own geometry, no third-party geometry, no generator script, no asset library; no .blend master written (the GLB is the source of truth, as for the rest of the Cathedral kit)",
+      "output": "assets/processed/metal/{cath-fog-machine,cath-fog-patch}.glb",
+      "modifications": "Cathedral Circuit H2 STAGE FOG (the fog fields of the ruined gallery): cath-fog-machine, 2.6 x 2.8 x 2.7 m (308 triangles): a stone buttress with a dark cap carrying an iron road case on four silver corner posts, six amethyst emissive vent slits and two status lamps (candle gold, cobalt) on the front, a silver horn that tilts 18 degrees down toward the road with an iron mouth ring and an amethyst emissive throat, a back hose connector; placed at scale .85 on the verge behind the barrier, baked into the chunk, no collision. cath-fog-patch, 7.5 x 11.8 x 0 m (100 triangles): a flat superellipse of twenty segments in three rings that grades from pale lavender at the middle to the asphalt colour at the rim (alpha 1, lit like the road), the footprint of a fog field, a life entry that gathers while the field warns. One Surface material, COLOR_0 only (alpha: 0 emissive, .5 metal, .75 cabinet, 1 stone), exported with the Color attribute active (VEC4, FLOAT_COLOR in Blender), no textures, no collision mesh. assets/source unchanged."
     }
   ]
 }

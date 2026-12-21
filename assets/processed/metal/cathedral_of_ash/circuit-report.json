@@ -8,16 +8,16 @@
     "triangles": 30454
   },
   "c03_north_transept": {
-    "objects": 296,
-    "triangles": 27922
+    "objects": 298,
+    "triangles": 27946
   },
   "c04_north_transept": {
-    "objects": 245,
-    "triangles": 23518
+    "objects": 242,
+    "triangles": 23482
   },
   "c05_grand_apse": {
-    "objects": 194,
-    "triangles": 22721
+    "objects": 187,
+    "triangles": 22637
   },
   "c06_grand_apse": {
     "objects": 137,
@@ -28,28 +28,28 @@
     "triangles": 24666
   },
   "c08_cloister": {
-    "objects": 421,
-    "triangles": 36824
+    "objects": 423,
+    "triangles": 36848
   },
   "c09_ruined_gallery": {
-    "objects": 284,
-    "triangles": 21892
+    "objects": 273,
+    "triangles": 22456
   },
   "c10_ruined_gallery": {
-    "objects": 186,
-    "triangles": 18794
+    "objects": 184,
+    "triangles": 18870
   },
   "c11_ruined_gallery": {
-    "objects": 416,
-    "triangles": 24978
+    "objects": 414,
+    "triangles": 24954
   },
   "c12_ruined_gallery": {
-    "objects": 309,
-    "triangles": 22234
+    "objects": 295,
+    "triangles": 22942
   },
   "c13_ruined_gallery": {
-    "objects": 268,
-    "triangles": 25048
+    "objects": 273,
+    "triangles": 25248
   },
   "c14_ruined_gallery": {
     "objects": 104,
@@ -60,8 +60,8 @@
     "triangles": 22906
   },
   "c16_bell_tower": {
-    "objects": 188,
-    "triangles": 19244
+    "objects": 191,
+    "triangles": 19280
   },
   "c17_final_nave": {
     "objects": 225,

@@ -201,7 +201,9 @@ def features(ctx):
         boost_pads=pads, ramps=ramps, landing_zones=landing, shortcuts=[cloister, gallery], pitlane=pit['pitlane'], gate_spans=pit['gate_spans'],
         music_triggers=[dict(id='apse_marker', node=m['transept_end'], event='grand_apse_approach'), dict(id='bell_marker', node=m['tower_gallery'], event='bell_tower_approach')],
         extra_respawns={'transept_mid': ctx.node_after(m['nave_end'], 100.0), 'gap_landing': gap + 9, 'bell_landing': bell + 9, 'cloister_mid': (m['cloister_entry'] + m['cloister_exit']) // 2,
-                        'gallery_mid': (m['gallery_entry'] + m['gallery_exit']) // 2, 'tower_top': m['tower_gallery'], 'apse_top': m['apse_end'] - 30},
+                        'gallery_mid': (m['gallery_entry'] + m['gallery_exit']) // 2, 'tower_top': m['tower_gallery'], 'apse_top': m['apse_end'] - 30,
+                        # C03-T10: the second Stage Fog field (node 243) lies in the only mid-interval respawn of gate 15 -> gate 16 (node 238, dropped by `respawn_avoid`); the run-up point stands 8 nodes before the field
+                        'fog_run': traps.fog_run_node(hazards)},
         palette=dict(asphalt=[.27, .28, .36], curb_a=[.60, .56, .68], curb_b=[.26, .26, .36], ground=[.13, .13, .17],
                      deck=[.17, .17, .24], dash=[.78, .70, .52], pier=[.30, .29, .36], fascia=[.15, .14, .21],
                      # route deck / ramp surfaces: weathered stone with warm gold edges and a pale centre mark (the ramp deck is the stone of the road, so a ramp grows out of the paving instead of lying on it as a dark plank)
