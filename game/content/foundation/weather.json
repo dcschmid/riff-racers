@@ -743,7 +743,6 @@
       {"node": 286, "lateral": 4.91, "radius": 1.99, "aspect": 1.44, "thr": 0.86}
     ],
     "cathedral_of_ash": [
-      {"node": 28, "lateral": 5.91, "radius": 2.37, "aspect": 1.35, "thr": 0.42},
       {"node": 54, "lateral": -3.96, "radius": 3.37, "aspect": 1.5, "thr": 0.39},
       {"node": 69, "lateral": -4.62, "radius": 2.79, "aspect": 1.51, "thr": 0.48},
       {"node": 76, "lateral": -5.98, "radius": 2.72, "aspect": 1.82, "thr": 0.29},

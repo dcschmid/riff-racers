@@ -3,7 +3,9 @@
 Every placement is node-relative (P.at_node / P.line / P.put through a node frame), so retuning the lap moves the scenery with it. The modules are authored in the live
 Blender session (assets/blender/metal/README.md, "Cathedral Circuit kit"); the footprints below are what the Placer reserves for each of them.
 """
+import json
 import math
+from pathlib import Path
 import layout_props
 from layout_features import at
 from layout_life import entry, flag_entries
@@ -185,6 +187,31 @@ def story_pools(P, ctx):
     return out
 
 
+ROOT = Path(__file__).resolve().parents[3]
+GLINT_REACH = math.sqrt(2.6)              # how far a pool still reflects on the wet road, in radii (lowpoly.fp pool_spec: 1 - d2 / (2.6 r2))
+PUDDLE_LIGHT = .5                         # m over the road: a mirror image lies between the eye and the light, so a light 3.2 m up glinted 8 m IN FRONT of the water (glint_place.py)
+PUDDLE_SILVER = [.78, .84, .96]           # Cold Silver of the palette: the moon on wet stone, never a warning colour
+
+
+def puddle_light_pools(P, ctx):
+    """Sprint 6 C03-T14: a Cold Silver light pool over the puddles of the rain data (`weather.json` puddles.cathedral_of_ash). The road shader adds the reflection of a pool to standing water
+    three times as strongly as to wet flagstone (lowpoly.fp `pool_spec`, factor .9 + 1.8 * puddle), so a puddle that is a dark patch on dark stone gets a glint a driver can read before the corner.
+    `puddle` names the puddle a pool belongs to: lighting.lua gives the pool the light its puddle is filled (a dry road or an empty puddle: none, and no slot taken from a torch).
+    A puddle that already lies in the coloured light of the apse windows (vfx.json `accents`, nodes 69-79) glows in it and gets no second pool."""
+    content = ROOT / 'game/content/foundation'
+    glass = json.loads((content / 'vfx.json').read_text())['tracks']['cathedral_of_ash']['atmosphere']['accents']
+    windows = [(at(ctx.nodes, w['node'], 0.0, w['lateral'])[:2], w.get('radius', glass['radius'])) for w in glass['pools']]
+    out = []
+    for pu in json.loads((content / 'weather.json').read_text())['puddles']['cathedral_of_ash']:
+        x, z, _ = at(ctx.nodes, pu['node'], 0.0, pu['lateral'])                                    # puddle nodes count from 1, like layout_features.at and puddles.build
+        if any(math.hypot(x - wx, z - wz) < radius * GLINT_REACH for (wx, wz), radius in windows):
+            continue
+        y = (P.node_y(pu['node'], 0.0) if P.elev else 0.0) + PUDDLE_LIGHT
+        out.append(dict(position=[round(x, 2), round(y, 2), round(z, 2)], color=PUDDLE_SILVER, radius=9.0, intensity=.40, priority=1.4,
+                        music=dict(energy=0.0, pulse=0.0), puddle=pu['node']))
+    return out
+
+
 def light_pools(P, ctx):
     from tracks import cathedral_dress_pit as pit
-    return pit.pit_light_pools(P, ctx) + story_pools(P, ctx)
+    return pit.pit_light_pools(P, ctx) + story_pools(P, ctx) + puddle_light_pools(P, ctx)
