@@ -24,32 +24,32 @@
     "triangles": 12424
   },
   "c07_south_transept": {
-    "objects": 266,
-    "triangles": 24690
+    "objects": 264,
+    "triangles": 24666
   },
   "c08_cloister": {
-    "objects": 423,
-    "triangles": 36848
+    "objects": 413,
+    "triangles": 38032
   },
   "c09_ruined_gallery": {
-    "objects": 271,
-    "triangles": 22432
+    "objects": 269,
+    "triangles": 22408
   },
   "c10_ruined_gallery": {
-    "objects": 184,
-    "triangles": 18870
+    "objects": 186,
+    "triangles": 18894
   },
   "c11_ruined_gallery": {
     "objects": 417,
     "triangles": 24990
   },
   "c12_ruined_gallery": {
-    "objects": 293,
-    "triangles": 22918
+    "objects": 309,
+    "triangles": 22642
   },
   "c13_ruined_gallery": {
-    "objects": 273,
-    "triangles": 25248
+    "objects": 269,
+    "triangles": 25200
   },
   "c14_ruined_gallery": {
     "objects": 104,
@@ -64,8 +64,8 @@
     "triangles": 19280
   },
   "c17_final_nave": {
-    "objects": 225,
-    "triangles": 23462
+    "objects": 224,
+    "triangles": 23450
   },
   "c18_final_nave": {
     "objects": 266,

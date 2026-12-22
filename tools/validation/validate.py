@@ -60,10 +60,11 @@ def validate(track, registry, root=ROOT, collider_count=None):
                 need(length>0,f'{name}: duplicate route point')
                 need(a.get('air') or abs(b['y']-a['y'])<=length*.3,f'{name}: route slope too steep')
             if 1<=entry<exit<=len(points):
-                for end,index in [(route_points[0],entry),(route_points[-1],exit)]:
+                for end,index,key in [(route_points[0],entry,'start_lane'),(route_points[-1],exit,'end_lane')]:
                     p=points[index-1]
-                    # a route starts on the road's centre line, or in the lane it declares (`start_lane`, Frostfire Run: the lane on the outside of the bend it cuts off) and then the whole deck lies inside the road
-                    lane=abs(route.get('start_lane',0))
+                    # a route starts on the road's centre line, or in the lane it declares (`start_lane`, Frostfire Run: the lane on the outside of the bend it cuts off) and then the whole deck lies inside the road.
+                    # It ends in the lane it started in, or in the one it declares (`end_lane`, Sprint 6 C03-T15, Cathedral: both cuts merge on the outer lane, not in the middle of the traffic).
+                    lane=abs(route.get(key,route.get('start_lane',0)))
                     inside=lane==0 or lane+route['width']/2<=(p.get('width') or track.get('width',0))/2
                     need(inside and abs(math.hypot(end['x']-p['x'],end['z']-p['z'])-lane)<(.1 if lane==0 else .3),f'{name}: disconnected route endpoint')
                     need(abs(end['y']-p.get('y',0))<.1,f'{name}: route endpoint height differs from the main road')

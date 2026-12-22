@@ -70,6 +70,65 @@ def flame(P, item, lift, scale=1.0):
         P.flames.append((p['x'], p['y'] + lift, p['z'], scale))
 
 
+GUIDE_RUN, GUIDE_PIECES = 12.0, 3         # metres of road before a corridor mouth over which the barrier comes in to the corridor wall, and the barrier pieces it takes
+
+
+def mouth_guides(track):
+    """[(x, z, yaw, length)]: the barrier in front of every corridor mouth (Sprint 6 C03-T15). The corridor crosses the shoulder on the outside of a bend, so a kart that ran wide met the end of its near
+    wall, or slipped into the dead end between that wall and the barrier and stood there until it was reset (the two resets at node 124 in the engine races). The barrier now leaves its line GUIDE_RUN
+    metres before the wall that is reached first and comes in to the end of that wall (about 17 degrees against the road): a wide kart slides along it back to the road or into the corridor."""
+    from track_geometry import route_walls
+    nodes, n, out = track['points'], len(track['points']), []
+
+    def spot(s):
+        """(x, z, side unit, half width + shoulder) `s` nodes along the lap (fractional, 1-based), the side vector blended between the nodes."""
+        i, f = int(s) - 1, s - int(s)
+        def frame(k):
+            a, p, b = nodes[(k - 1) % n], nodes[k % n], nodes[(k + 1) % n]
+            yaw = math.atan2(b['x'] - a['x'], b['z'] - a['z'])
+            return p['x'], p['z'], math.cos(yaw), -math.sin(yaw), p.get('width', track['width']) / 2 + p.get('shoulder', track['shoulder'])
+        return [a + (b - a) * f for a, b in zip(frame(i), frame(i + 1))]
+
+    def project(x, z):
+        """(fractional node, lateral right +) of a point beside the road."""
+        best = None
+        for i, (a, b) in enumerate(zip(nodes, nodes[1:]), 1):
+            dx, dz = b['x'] - a['x'], b['z'] - a['z']
+            u = max(0.0, min(1.0, ((x - a['x']) * dx + (z - a['z']) * dz) / (dx * dx + dz * dz)))
+            d = math.hypot(x - a['x'] - dx * u, z - a['z'] - dz * u)
+            if best is None or d < best[0]:
+                best = (d, i + u, math.copysign(d, (x - a['x']) * dz - (z - a['z']) * dx))
+        return best[1:]
+
+    for route in track.get('shortcuts', []):
+        if route.get('kind') != 'corridor':
+            continue
+        ends = []
+        for x, _y, z, _w, _h, length, yaw, _pitch in route_walls(dict(track, shortcuts=[route])):
+            ends += [(x + math.sin(yaw) * s * (length / 2 - .15), z + math.cos(yaw) * s * (length / 2 - .15)) for s in (-1, 1)]
+        for gap in route.get('openings', []):
+            near = []
+            for x, z in ends:
+                s, lateral = project(x, z)
+                half = spot(s)[4] - track['shoulder']
+                if gap['from'] - 1 <= s <= gap['to'] + 2 and gap['side'] * lateral < half + 2.0:          # a wall end at the edge of the road
+                    near.append((s, lateral, x, z))
+            s1, inner, x1, z1 = min(near)                           # the wall a kart on the road reaches first
+            s0, left = s1, GUIDE_RUN
+            while left > 0:
+                a, b = spot(s0), spot(s0 - .1)
+                left -= math.hypot(b[0] - a[0], b[1] - a[1]); s0 -= .1
+            line = []
+            for k in range(GUIDE_PIECES):
+                f = k / GUIDE_PIECES
+                x, z, ux, uz, edge = spot(s0 + (s1 - s0) * f)
+                lateral = gap['side'] * edge * (1 - f) + inner * f
+                line.append((x + ux * lateral, z + uz * lateral))
+            line.append((x1, z1))
+            out += [((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, math.atan2(b[0] - a[0], b[1] - a[1]), math.hypot(b[0] - a[0], b[1] - a[1]) + .3) for a, b in zip(line, line[1:])]
+    return out
+
+
 def seal_mouths(P, ctx):
     """Close the pocket beside every shortcut mouth, every merge and the pit lane's mouth and tail. An opening removes whole barrier segments (about 5 m), so between the end of the main barrier and the
     side wall of a corridor, the narrow deck of a bridge route or the pit wall a free pocket of 2-4 m remained, and a kart that slid along the barrier into it left the road (the end trials of the
@@ -82,7 +141,8 @@ def seal_mouths(P, ctx):
     P.pit = True                              # the seals at the pit lane's mouth and tail stand right beside its reserved footprint on purpose
     try:
         seals = mouth_walls(P.track, True, ('corridor', 'bridge'))
-        for base, pieces in (('mouth_wall', seals), ('mouth_link', mouth_connectors(P.track, seals))):
+        guides = [(x, .65, z, .5, 1.5, length, yaw, 0) for x, z, yaw, length in mouth_guides(P.track)]
+        for base, pieces in (('mouth_wall', seals), ('mouth_link', mouth_connectors(P.track, seals)), ('mouth_guide', guides)):
             for x, _y, z, _w, _h, length, yaw, _pitch in pieces:
                 node = min(range(len(nodes)), key=lambda i: (nodes[i]['x'] - x) ** 2 + (nodes[i]['z'] - z) ** 2)
                 style = None

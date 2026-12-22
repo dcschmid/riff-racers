@@ -60,7 +60,7 @@ check(alt<main*.85 and alt>main*.5,'the cut is a real but not absurd shortcut ('
 check(cloister.ai_info and cloister.ai_info.gain>=.8 and cloister.ai_info.gain<=3,'the expected time gain is about one to two seconds ('..string.format('%.2f',cloister.ai_info.gain)..' s)')
 for _,p in ipairs(cloister.points) do check(math.abs(p.y-points[cloister.node].y)<.01,'the corridor stays at the ring level') end
 -- Sprint 6 C03-T05, CRYPT PASSAGE: it was a free bonus (a nearly straight line 6 m wide, a wall counted from 6.5 m/s). It is a narrow S now: the name, 5.4 m at most, a wall touch from about
--- 4 m/s, the AI's line slips reach it, kinks of at most 22 degrees (the engine bot hit the wall at 24 in the Foundry Lane), turning both ways by 12+ degrees, a straight run before the merge.
+-- 4 m/s, the AI's line slips reach it, kinks of at most 22 degrees (the engine bot hit the wall at 24 in the Foundry Lane), turning both ways by 12+ degrees, a merge on the outer lane.
 check(cloister.name=='CRYPT PASSAGE' and cloister.label=='CRYPT PASSAGE','the Cloister Cut shows the name CRYPT PASSAGE (the id stays cloister_cut)')
 check(cloister.width<=5.4,'the passage is at most 5.4 m wide ('..cloister.width..')')
 check(cloister.wall_penalty.min_severity<=4.5 and cloister.wall_penalty.speed_factor>=.4,'a wall touch from about 4 m/s counts and costs speed')
@@ -77,12 +77,13 @@ do
     for i=1,#head-1 do worst=math.max(worst,math.abs(math.deg(wrap(head[i+1]-head[i])))) end
     check(hi>12 and lo<-12,string.format('the passage is an S that turns both ways (%.0f / %.0f degrees against the chord)',lo,hi))
     check(worst<=22,string.format('no kink sharper than 22 degrees (%.1f)',worst))
-    local tail=0
-    for i=#head,1,-1 do
-        if math.abs(math.deg(wrap(head[i]-chord)))>3 then break end
-        tail=tail+math.sqrt((cp[i+1].x-cp[i].x)^2+(cp[i+1].z-cp[i].z)^2)
+    -- C03-T15: the passage comes back on the outside of a bend. It rejoins on the outer lane, parallel to the road (it ran straight to the centre, across the lane of the road karts).
+    for i=#cp-1,#cp do
+        local node=query.nearest(track,cp[i].x,cp[i].z,cp[i].y)
+        local q=points[node]
+        local lateral=(cp[i].x-q.x)*math.cos(q.yaw)-(cp[i].z-q.z)*math.sin(q.yaw)
+        check(lateral>=4.2 and lateral<=(q.width or track.width)/2-1.2,string.format('merge point %d lies on the outer lane (%.1f m right of the centre)',i,lateral))
     end
-    check(tail>=18,string.format('a straight run of 18 m before the merge (%.1f m)',tail))
 end
 local env=harness.environment(track)
 local function freeze_field(s) for i=2,#s.karts do s.race.drivers[i].finished=true; s.karts[i].x,s.karts[i].z=3000+i*20,3000 end end

@@ -76,6 +76,22 @@ class ContentValidation(unittest.TestCase):
         route['start_lane']=lane; node['width']=last['width']=route['width']+lane      # the deck would hang over the edge of the road
         self.assertTrue(endpoint_errors(track))
 
+    def test_a_route_may_end_in_another_lane_than_it_started_in_if_it_declares_it(self):
+        """Cathedral Circuit's cuts leave from the centre line and merge on the outer lane (`end_lane`, Sprint 6 C03-T15); the start keeps its own rule."""
+        track=copy.deepcopy(self.track); route=track['shortcuts'][0]; route.pop('start_lane',None)
+        last,after=track['points'][route['exit_node']-1],track['points'][route['exit_node']%len(track['points'])]
+        yaw=math.atan2(after['x']-last['x'],after['z']-last['z']); lane=-4.0
+        route['points'][-1]['x']=last['x']+math.cos(yaw)*lane; route['points'][-1]['z']=last['z']-math.sin(yaw)*lane
+        last['width']=route['width']-2*lane+1
+        def endpoint_errors(): return [e for e in validator.validate(track,self.registry) if 'route endpoint' in e]
+        self.assertTrue(endpoint_errors(),'not declared')
+        route['end_lane']=lane
+        self.assertEqual(endpoint_errors(),[])
+        route['end_lane']=lane-2
+        self.assertTrue(endpoint_errors(),'the declared lane is not where the route ends')
+        route['end_lane']=lane; last['width']=route['width']-lane
+        self.assertTrue(endpoint_errors(),'the deck would hang over the edge of the road')
+
     def test_reject_unfair_or_broken_expanded_content(self):
         def errors(mutate):
             track=copy.deepcopy(self.track); mutate(track)

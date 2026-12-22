@@ -295,7 +295,7 @@ def climb_node(ctx):
 
 def dress_debris(P, ctx):
     """Fallen masonry on the shoulder where the ruin is: obstacles with collision (ghost_colliders.OBSTACLE gives them a box), each beside the road, none in the racing line.
-    The column pokes about a metre onto the asphalt edge; everything else stays on the shoulder."""
+    Everything stays on the shoulder (tests/test_mouths_and_merges.py: no wall collider except a ramp stands on the asphalt)."""
     m = ctx.marks
     half = lambda node: ctx.nodes[node - 1].get('width', ctx.meta['width']) / 2
     node = ctx.node_after(m['nave_end'], 40.0)                               # the left bend of the north transept: a heap on the outside wall
@@ -303,6 +303,7 @@ def dress_debris(P, ctx):
     node = ctx.node_after(m['apse_end'], 30.0)                               # the first bend of the south transept
     P.at_node('debris', 'cath-rubble-pile-a', node, P.outside(node) * (half(node) + 4.8), face='forward', extra_yaw=.4, spans=True)     # S5-23/O-96: 3.1 let the 7 x 5 m collision box reach 1.4 m onto the asphalt (it stopped a kart on lane +6.0); 4.8 puts its nearest corner on the shoulder
     node = climb_node(ctx)                                                   # the climb of the gallery: a column of the colonnade lies across the left shoulder
-    P.at_node('debris', 'cath-fallen-column', node, (half(node) + 3.0), face='forward', extra_yaw=math.pi / 2 + .2, spans=True)
+    # C03-T15: at half + 3.0 with .2 of slant the plinth reached 1.1 m onto the asphalt (six hard hits at up to 33 m/s in twelve engine races). Now it lies almost along the rail, its box .5 m beside the road
+    P.at_node('debris', 'cath-fallen-column', node, (half(node) + 3.95), face='forward', extra_yaw=math.pi / 2 + .07, spans=True)
     node = m['cloister_entry'] + 11                                          # the ring of the cloister: toppled pews from the courtyard chapel
     P.at_node('debris', 'cath-pew-wreck', node, P.outside(node) * (half(node) + 4.9), face='forward', extra_yaw=.2, spans=True)     # S5-23/O-96: 3.0 let the box reach 1.6 m onto the asphalt; 4.9 keeps it on the shoulder

@@ -9,7 +9,7 @@ where the route leaves the road, and the barrier ends in a flared terminal eithe
 red-orange: the risky one) and the twin ramps share one repaved approach with a hatched gore between them.
 
   corridor_floor   the floor of a ground corridor (the Cloister Cut): flagstones with stone kerbs, laid only where the corridor has left the main road (where it overlaps the road
-                   the road is the floor), with a lighter sill at each mouth, so the cut opens in the edge of the road instead of lying on it as a dark strip.
+                   the road is the floor and the lane is painted, `merge_lines`), with a lighter sill at each mouth, so the cut opens in the edge of the road instead of lying on it as a dark strip.
   gallery          the deck of a bridge route (the Broken Gallery): stone kerbs instead of neon strips, stair nosings on the climb, masonry piers instead of steel posts.
   ramp_bodies      every launch ramp stands on a stone body (cheeks, plinth, coping) instead of being a thin plank on the road.
   approach         the road before a launch ramp is repaved: ashlar panels and warning bands, so the jump is announced and the ramp grows out of a prepared stretch.
@@ -63,32 +63,62 @@ def corridor_floor(track, cube, col):
         if route.get('kind') != 'corridor':
             continue
         half = route['width'] / 2
-        pieces = []
-        for a, b in zip(route['points'], route['points'][1:]):
-            dx, dz = b['x'] - a['x'], b['z'] - a['z']
-            length = math.hypot(dx, dz)
-            n = max(1, round(length / 2.0))
-            for k in range(n):
-                t = (k + .5) / n
-                cx, cz = a['x'] + dx * t, a['z'] + dz * t
-                inside = main_distance(track, cx, cz) < -(half + .4)             # the whole strip lies on the road: the road is the floor
-                pieces.append((cx, cz, math.atan2(dx, dz), length / n, (a.get('y', 0) + b.get('y', 0)) / 2, inside))
+        pieces = route_pieces(track, route)
+        paved = [not inside and main_distance(track, cx, cz) >= 0 for cx, cz, _, _, _, inside in pieces]      # the flagstones end where the lane crosses the edge of the asphalt
         for i, (cx, cz, yaw, step, base, inside) in enumerate(pieces):
             if inside:
                 continue
-            cube('corridor-floor', cx, base - .115, cz, route['width'], .24, step + .05, floor, yaw)
-            cube('corridor-seam', cx, base + .014, cz, route['width'] - .9, .02, .07, seam, yaw)
             for sign in (-1, 1):
                 ox, oz = lateral(yaw, sign * (half - .28))
-                cube('corridor-kerb', cx + ox, base + .09, cz + oz, .56, .2, step + .02, kerb_a if i % 2 == 0 else kerb_b, yaw)
-            first = i == 0 or pieces[i - 1][5]
-            last = i == len(pieces) - 1 or pieces[i + 1][5]
+                if off_road(track, cx + ox, cz + oz):
+                    cube('corridor-kerb', cx + ox, base + .09, cz + oz, .56, .2, step + .02, kerb_a if i % 2 == 0 else kerb_b, yaw)
+            merge_lines(track, cube, col, (cx, cz, yaw, step, base), half, .28)
+            if not paved[i]:
+                continue
+            cube('corridor-floor', cx, base - .115, cz, route['width'], .24, step + .05, floor, yaw)
+            cube('corridor-seam', cx, base + .014, cz, route['width'] - .9, .02, .07, seam, yaw)
+            first = i == 0 or not paved[i - 1]
+            last = i == len(pieces) - 1 or not paved[i + 1]
             for edge, flag in ((-step / 2 + .3, first), (step / 2 - .3, last)):      # a lighter sill where the corridor leaves / meets the road
                 if flag:
                     cube('corridor-sill', cx + math.sin(yaw) * edge, base + .018, cz + math.cos(yaw) * edge, route['width'], .03, .6, sill, yaw)
                     for sign in (-1, 1):
                         ox, oz = lateral(yaw, sign * (half - .5))
                         emissive(cube('ember-glow-sill', cx + math.sin(yaw) * edge + ox, base + .04, cz + math.cos(yaw) * edge + oz, .12, .03, .5, col('bridge_edge', GOLD), yaw))
+
+
+def off_road(track, x, z):
+    """True where a kerb may stand: beside the asphalt of the main road. Karts drive the lap's lanes there, so nothing raised may lie on it (Sprint 6 C03-T15)."""
+    return main_distance(track, x, z) > .15
+
+
+def merge_lines(track, cube, col, piece, half, inset):
+    """The edge of a stone route where it crosses the asphalt, painted: one dash per piece on each side that has no kerb there. The merge lanes of the Cathedral run along the outer
+    lane for a few metres (cathedral_cuts.py, THE MERGES); raised kerbs and a second floor on the road read as an obstacle and flickered."""
+    cx, cz, yaw, step, base = piece
+    for sign in (-1, 1):
+        ox, oz = lateral(yaw, sign * (half - inset))
+        if not off_road(track, cx + ox, cz + oz):
+            cube('route-line', cx + ox, base + .03, cz + oz, .2, .02, step * .7, col('route_mark', GOLD), yaw)
+
+
+def deck_mouth(track, cube, col, route, a, b):
+    """The leg a -> b of a stone deck that crosses the edge of the road: the deck is laid in 2 m pieces up to the edge (a finger's breadth above the shoulder, so the two never share a
+    plane), the kerbs stand only beside the asphalt, and the lane on the asphalt is painted."""
+    deck, kerb, edge = col('bridge_deck', (.2, .2, .28)), col('kerb_a', STONE_LIGHT), col('bridge_edge', GOLD)
+    w = route['width']
+    for cx, cz, yaw, step, base, inside in route_pieces(track, dict(route, points=[a, b])):
+        if inside:
+            continue
+        merge_lines(track, cube, col, (cx, cz, yaw, step, base), w / 2, .3)
+        if main_distance(track, cx, cz) >= 0:
+            cube('solo-deck', cx, base - .1, cz, w, .24, step + .3, deck, yaw)
+        for sign in (-1, 1):
+            ox, oz = lateral(yaw, sign * (w / 2 - .3))
+            if off_road(track, cx + ox, cz + oz):
+                cube('gallery-kerb', cx + ox, base + .14, cz + oz, .6, .28, step + .05, kerb, yaw)
+                ox, oz = lateral(yaw, sign * (w / 2 - .72))
+                emissive(cube('ember-glow-inlay', cx + ox, base + .035, cz + oz, .1, .03, step, edge, yaw))
 
 
 def gallery(track, cube, col):
@@ -102,9 +132,12 @@ def gallery(track, cube, col):
         if route.get('kind') not in ('bridge', 'drop'):
             continue
         pit = route.get('deck_pit')
-        legs = [a for a, _ in zip(route['points'], route['points'][1:]) if not a.get('air')]       # route_geometry: one piece per leg that is not airborne
-        for leg, (x, y, z, w, h, d, yaw, pitch) in zip(legs, route_geometry({'shortcuts': [route]})):
+        legs = [(a, b) for a, b in zip(route['points'], route['points'][1:]) if not a.get('air')]       # route_geometry: one piece per leg that is not airborne
+        for (leg, after), (x, y, z, w, h, d, yaw, pitch) in zip(legs, route_geometry({'shortcuts': [route]})):
             if main_distance(track, x, z) < -(w / 2 + .4):
+                continue
+            if not steel(track) and abs(pitch) < .01 and min(main_distance(track, p['x'], p['z']) for p in (leg, after)) < w / 2:
+                deck_mouth(track, cube, col, route, leg, after)
                 continue
             if pit and leg.get('open'):
                 open_deck(cube, col, pit, x, y, z, w, h, d, yaw, pitch)

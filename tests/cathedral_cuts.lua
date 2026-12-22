@@ -127,7 +127,7 @@ local function loop_run(lane,speed)
     for i=2,#s.karts do s.race.drivers[i].finished=true; s.karts[i].x,s.karts[i].z=3000+i*20,3000 end
     d.next_gate=route.entry_gate; d.last_gate=route.entry_gate-1; d.passed=route.entry_gate-2
     local line={}
-    for node=route.node-6,route.exit_node+3 do local q=track.points[node]; line[#line+1]={x=q.x+math.cos(q.yaw)*lane,z=q.z-math.sin(q.yaw)*lane} end
+    for node=route.node-6,track.checkpoints[route.entry_gate].node+3 do local q=track.points[node]; line[#line+1]={x=q.x+math.cos(q.yaw)*lane,z=q.z-math.sin(q.yaw)*lane} end
     k.x,k.z,k.y,k.yaw=line[1].x,line[1].z,track.points[route.node-6].y+.28,util.atan2(line[2].x-line[1].x,line[2].z-line[1].z)
     k.vx,k.vz,k.speed=math.sin(k.yaw)*speed,math.cos(k.yaw)*speed,speed
     local r={enter=0,failed=0,complete=0,passed=d.passed}

@@ -34,7 +34,7 @@ class CryptPassageTest(unittest.TestCase):
         self.assertGreater(r.get('ai_line_mistakes', 0), 0, 'the AI line slips reach the passage')
         self.assertGreaterEqual(r['exit_strength'] * r['exit_duration'], 9.0, 'the clean-run reward is a pad-sized boost (it was 5 m/s for 0.5 s)')
 
-    def test_it_is_an_s_and_the_merge_is_straight(self):
+    def test_it_is_an_s_with_soft_kinks(self):
         pts = self.pts
         heads = [heading(p, q) for p, q in zip(pts, pts[1:])]
         a, b = pts[0], pts[-1]
@@ -44,18 +44,10 @@ class CryptPassageTest(unittest.TestCase):
         self.assertLess(min(rel), -12)
         kinks = [abs(math.degrees(wrap(h1 - h0))) for h0, h1 in zip(heads, heads[1:])]
         self.assertLessEqual(max(kinks), 22, 'no kink sharper than 22 degrees (the engine bot hit the wall at 24)')
-        # the mouth leg and the last 18 m run on the chord, so the fork gate and the merge keep their approach
-        self.assertLess(abs(rel[0]), .5)
-        tail = 0.0
-        for p, q, r_ in reversed(list(zip(pts, pts[1:], rel))):
-            if abs(r_) > 3.0:
-                break
-            tail += math.hypot(q['x'] - p['x'], q['z'] - p['z'])
-        self.assertGreaterEqual(tail, 18.0, 'a straight run before the merge')
-        # the merge angle against the road is small (no oblique collision)
-        n = self.route['exit_node']
-        road = heading(TRACK['points'][n - 1], TRACK['points'][n])
-        self.assertLess(abs(math.degrees(wrap(heads[-1] - road))), 8.0)
+        # the mouth leg runs along the road, so the fork gate keeps its approach; the merge itself (outer lane, parallel to the road, C03-T15) is checked by test_mouths_and_merges.py
+        n = self.route['node']
+        road = heading(TRACK['points'][n - 2], TRACK['points'][n])
+        self.assertLess(abs(math.degrees(wrap(heads[0] - road))), 4.0)
 
     def test_ribs_stand_between_the_gates_on_the_walls_and_are_scenery(self):
         ribs = [l for l in TRACK['landmarks'] if l['id'].startswith('crypt_rib')]

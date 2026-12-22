@@ -31,7 +31,7 @@ the dive back to 0 m before the pit entry. Every raised road stands on `cath-via
 ## Shortcuts
 
 * **Crypt Passage** (`cloister_cut`, kind `corridor`, 5.2 m wide, 91 m chord; the id and the old name Cloister Cut stay in tests, telemetry and the challenge `cloister_runner`, the display name is CRYPT PASSAGE since Sprint 6 C03-T05): straight through the courtyard instead of around its ring, as one S of +-2.9 m
-  on 5.5-6 m legs (kinks to 20 degrees) between a pointed gate at each mouth, with seven stone vault ribs between the mouth gates and a straight run of 19 m to the merge. A wall touch from about 4 m/s counts (`wall_penalty` min_severity 4.0): a hit costs 60 % of the speed, forfeits the cut and the exit boost (9 m/s for 1.1 s when the passage is driven clean), and the AI's line slips
+  on 5.5-6 m legs (kinks to 20 degrees) between a pointed gate at each mouth, with seven stone vault ribs between the mouth gates and a merge that ends on the outer lane of the ring road (C03-T15). A wall touch from about 4 m/s counts (`wall_penalty` min_severity 4.0): a hit costs 60 % of the speed, forfeits the cut and the exit boost (9 m/s for 1.1 s when the passage is driven clean), and the AI's line slips
   reach the passage (`ai_line_mistakes` 3.0). `confirm_gate` 3 keeps incidental passes from counting. Groove bonus 14. See "Crypt Passage pass" below for the measured gain and risk.
 * **Choir Gallery** (`broken_gallery`, kind `bridge` with a route ramp, 5.8 m wide, 142 m chord; the id and the old name Broken Gallery stay in tests, telemetry, `broken_gallery_completion` and the challenge
   `gallery_leap`, the display name is CHOIR GALLERY since Sprint 6 C03-T06): the upper gallery of the ruined chapel. Broken stairs climb to a 4 m deck, a 1.9 m ramp
@@ -90,7 +90,7 @@ of the architecture, added five fair traps and a layer of world life, and polish
 | --- | --- |
 | 83 gaps in the barrier, up to 1.42 m wide, on the outside of every kink (one box per node, each rotated to its own segment: a 1.7 m kart slips through) | opt-in `corner_miter` (`track_geometry.mitre`): the wall, route-wall, road and deck pieces of a kink are cut to the mitre line; 0 gaps over 0.6 m left |
 | 217 nodes of the raised road with wedge-shaped holes between two slabs on the outside of a bend (a kart falls through a viaduct) | the same mitre for the slabs; 0 holes in 134,885 samples |
-| 4 debris landmarks (two rubble heaps, the fallen column, the pew wreck) and the nose of the pit wall were solid-looking in the drivable area without a collider; the fallen blocks of the ruined arch gates lay 2-9 m into the road | the debris is boxed through the `OBSTACLE` / `SOLID` sets of `ghost_colliders.py` (always a box, reaching at most 1.5 m onto the asphalt); the blocks were **cut from the arch-gate model** (a box on them wedged the modern AI of the 12-kart field for 100 s a race, no box left a ghost); the cloister gates moved off the corridor mouths (`clear_route_spot`) |
+| 4 debris landmarks (two rubble heaps, the fallen column, the pew wreck) and the nose of the pit wall were solid-looking in the drivable area without a collider; the fallen blocks of the ruined arch gates lay 2-9 m into the road | the debris is boxed through the `OBSTACLE` / `SOLID` sets of `ghost_colliders.py` (always a box, reaching at most 1.5 m onto the asphalt; since C03-T15 none reaches it); the blocks were **cut from the arch-gate model** (a box on them wedged the modern AI of the 12-kart field for 100 s a race, no box left a ghost); the cloister gates moved off the corridor mouths (`clear_route_spot`) |
 | the stone bodies under the launch ramps were hollow (the kart drove into them from the side) | one thin solid cheek inside each plank edge, from where the body is half a metre high to the lip (`track_geometry.ramp_supports`, 10 boxes for the 5 ramps) |
 | 1433 colliders (the budget is 1400) after the mitre | deck-only collision slabs under raised runs; the lap now has **1138** |
 
@@ -240,7 +240,7 @@ Both use the kit contract (one `Surface` material, COLOR_0 only, alpha = surface
 | AI | exact line | `ai_line_mistakes` 3.0 (the AI's own line slips reach the passage, as in the Foundry Lane) |
 | scenery | none inside | seven `cath-crypt-rib` vault ribs (552 triangles each, own Blender geometry: stepped stone arch with a dark soffit ring, ridge beam, keystone and a hanging candle lens, scale 1.0, pilasters 2.95 m off the centre line on the wall lines of the 5.2 m passage), one every 2.5 m between the two mouth gates |
 
-The fork and merge nodes (122 / 147), the gates, `confirm_gate`, the mouth gates and all route-independent data are unchanged. Ribs have no collision box and there is no ceiling, so the chase camera is not constrained. The vault can only fill the stretch between the mouth gates (route arc length 32 to 57 m): the corridor leaves the main road at about 22 m, and before the gates a pilaster would stand on the ring road's fence line, so no rib is placed there.
+The fork and merge nodes (122 / 147; since C03-T15 the line ends at node 145, and the S lies 1.7 m further in), the gates, `confirm_gate`, the mouth gates and all route-independent data are unchanged. Ribs have no collision box and there is no ceiling, so the chase camera is not constrained. The vault can only fill the stretch between the mouth gates (route arc length 32 to 57 m): the corridor leaves the main road at about 22 m, and before the gates a pilaster would stand on the ring road's fence line, so no rib is placed there.
 
 **Why the balance looks like this.** A single wall hit costs about 0.5-0.9 s in the pilot whatever the speed factor is (0.5 to 0.3 changed the gate time by 0.05 s), because the impact already removes most of the speed. The lever that separates clean from sloppy is therefore the reward: only a clean run earns the 1.1 s exit boost, the groove bonus 14 and the result, and a failed run adds the existing `failed shortcut` tyre damage (`route_fail_gain` 0.1) and the wall-hit damage of the pit system on top. The pit tables were not retuned.
 
@@ -271,7 +271,7 @@ A failed run at speed still gains time over the road in the scripted trials (25 
 - Real 12-kart races (nine races: legendary_set seeds 731, 741 to 781, headliner 741 to 761, three laps, `FIELD PASS` all): 168 gallery entries, 168 completed, 0 failed, before 175 / 175 / 0. Kart contacts in nodes 175 to 240: 34 with 4 heavy (impact 8 or more) after, 36 with 5 before. The heavy ones sit at the merge (nodes 225 to 227) and the fork (180, 188, 190): 11 contacts (3 heavy) at 224 to 229 after, 21 (4 heavy) before. The races are not deterministic and the geometry of the merge is unchanged, so this is noise around one level, not an improvement.
 - Lap time and route use: both shortcuts are used in the same races (Crypt Passage 2 of 3 laps, Choir Gallery 3 of 3 for the expert bot).
 
-**Open: the merge.** The deck lands back on the inside of a left-hand corner exit, closing angle about 34 degrees at node 224, 0 at 228 over about 28 m, separation 8 to 3 m. A kart leaving the deck at 24 m/s meets road traffic that is faster (up to 36 m/s) or stopped (1.8 m/s after a collision), worst impact seen 24.1 (before) and 14.9 (after). It is a fair, fully visible merge (no blind side; the barrier is open there and the screenshots `in_chase_merge` and `merge_far` show it), and it is not new. A road-following tail like the Razorline Overdrive Deck would change route points, the nav pins and the chunks again; not done in this pass.
+**The merge (open in this pass, closed by C03-T15, see "Twelve-kart navigation").** The deck lands back on the inside of a left-hand corner exit, closing angle about 34 degrees at node 224, 0 at 228 over about 28 m, separation 8 to 3 m. A kart leaving the deck at 24 m/s meets road traffic that is faster (up to 36 m/s) or stopped (1.8 m/s after a collision), worst impact seen 24.1 (before) and 14.9 (after). It is a fair, fully visible merge (no blind side; the barrier is open there and the screenshots `in_chase_merge` and `merge_far` show it), and it is not new. A road-following tail like the Razorline Overdrive Deck would change route points, the nav pins and the chunks again; not done in this pass.
 
 **Rebuild:** `layout --write` and `assets data` (route name and four landmarks), `./tools/assets build --track cathedral_of_ash` (two chunks changed: c11 +1,932 and c12 +644 triangles; the others byte-identical), `nav_graph.py` PASS without a new pin (route points unchanged), `defold build`.
 
@@ -457,6 +457,42 @@ Engine checks on the final state: collision probe 449 of 449 (`RIFF_TRACK=cathed
 * **Three puddles never fill.** The planner spread the thresholds from .26 to .86 for a heavy-rain track; the wettest road here is .85 and a puddle fills with `smooth(thr, thr + .22, wetness)`. Nodes 98 (thr .83: 4 %), 237 (.80: 16 %) and 248 (.86: 0) stay dry or a film in every weather of this track. They are harmless and were left in the data; their pools stay dark with them. Whoever wants more water here lowers their `thr` in `weather.json`.
 
 The grip numbers, the weather model, the shader and the hazards are unchanged; of the weather data only that one puddle is gone. Rebuild: `layout --track cathedral_of_ash --write`, `assets data`, `defold build` (pools are data: no chunk build). **Puddle 28 was removed.** It lay on the outside of the first bend, 14 nodes behind `nave_boost`; karts arrived at 23-24 m/s, aquaplaned and hit the outer wall. Engine races (Bullet, twelve karts, `rain`, seeds 731-733, three laps, `engine_ab.py`): with it 20 hard wall hits at node 31, 43 wall contacts and 4 recoveries in all; the same races with `racing.aquaplaning=0` 0 / 6 / 0; without puddle 28 and with full aquaplaning **0 / 12 / 2**, and neither of those two karts had touched standing water. The pure-Lua field does not show this (13 contacts with, 9 without: its wall is a clamp), so a puddle on the outside of a bend has to be judged in the engine. Puddle 260 lies on the line (79 aquaplanings in the three races) and caused no hit. For C03-T15: the mouth of the Crypt Passage (node 124, also in a dry race) and the debris at node 180 (hit without water too). `tests/cathedral_surfaces.lua` keeps nodes 20-40 free of water.
+
+## Twelve-kart navigation (Sprint 6 C03-T15, 2026-12-22)
+
+**Question.** Do twelve AI drivers use the lap, the four special routes, the twelve pit bays and the four hazards as the earlier passes left them? Nodes (394), gates (25), respawns (61), ramps, pit lane, hazards and puddles were compared by id and are unchanged by this pass; against the state before the Cathedral passes only the two respawns moved by C03-T10 and C03-T11 differ. General AI, rivalry, physics, weather and audio were not touched.
+
+**Finding.** Every race finished and no gate was missed, but twelve engine races (Bullet, 12 karts, 3 laps, all five difficulties, dry and rain) showed three defects of the track data, all from the same cause: something stood or ended where the road karts drive.
+
+| defect | cause | change |
+|---|---|---|
+| 31 collisions between a kart leaving a cut and a kart on the road (27 with an impact of 4 m/s or more, worst 22.8) | both cuts come back on the outside of a bend and ran on to the centre of the road | THE MERGES (`cathedral_cuts.py`, `merge_lane`): both lines end on the outer lane, 6.0 / 5.3 m (Crypt Passage, node 145) and 4.3 m (Choir Gallery, node 226) off the centre; each route declares it as `end_lane`, which `validate.py` checks |
+| 8 hard wall hits at the mouths of the Crypt Passage, two karts set back there | the ends of the passage walls stood up to 1.1 m on the asphalt, and beside each mouth lay a dead end between two barriers | THE MOUTHS: the S lies 1.7 m further in, the openings are computed from the corridor walls, six guide barriers with collision (`mouth_guide_1..6`, `cathedral_dress.mouth_guides`) close the dead ends |
+| 6 hard hits at the fallen column at up to 33 m/s (node 180) and one on the rail beside it, two karts set back | the plinth of the fallen column reached 1.1 m onto the asphalt | the column lies along the rail, its box 0.54 m beside the asphalt (`cathedral_hazards.py`) |
+
+The lane is **painted where it lies on the asphalt**: `circuit_masonry.merge_lines` and `deck_mouth` lay flagstones and deck only up to the edge of the road, kerbs only beside the asphalt, and gold dashes on it. Before, a raised kerb and a second floor lay on the road there, and the deck of the gallery shared a plane with the asphalt and flickered (at its entry already before this pass). Only the stone builder changed; what it draws on the other four tracks is identical (`masonry_diff.py`).
+
+**Measured, before against after.**
+
+| | before | after |
+|---|---|---|
+| Lua races (15 with 12 karts, 3 to 11 laps, all difficulties, wet, damage) finished | 180 of 180 | 180 of 180 |
+| gate order violations, wrong laps | 0 | 0 |
+| recoveries | 3 | 2 |
+| Crypt Passage: entries, failed, mean gain | 812, 10, 0.68 s | 765, 5, 0.81 s |
+| Choir Gallery: entries, failed, mean gain | 755, 8, 2.13 s | 741, 6, 2.31 s |
+| Engine races (12) finished | 144 of 144 | 144 of 144 |
+| cut against road at both merges, episodes (heavy) | 31 (27) | 4 (3) |
+| hard wall hits, all / at the column and the rail beside it | 21 / 7 | 17 / 0 |
+| recoveries | 5 | 2 |
+
+The races are not deterministic; small differences at other places are noise. Expert lap bot (scripted, 3 laps): 94.81 s (was 94.33), inside the band 85-98 s; it clears the Crypt Passage in 1 of 3 laps (was 2 of 3), it drives on the edge there; novice 109.98 s and normal 100.65 s. The AI field fails the passage less often than before (table). Contacts of road karts with each other at the two forks (nodes 119 to 130 and 186 to 196) stayed at the same level: starting the routes sideways of the centre was tried and changed nothing.
+
+**Tried and dropped.** Extra points in the S to pull the wall ends back, or a softer first bend: the AI looks ahead only as far as the current leg, and failures rose from 1 to 6-12 of 86. A gallery merge that runs on to node 229: the collisions only moved behind the exit boost, and a straight driver 0.04 rad off the line failed.
+
+**Open.** In some races one driver is still set back at node 111 to 112 (`offtrack`, state YIELD): the yield clamp of the general AI (`game/core/ai/traffic.lua`, "respect side overlap") pushes it off the ring road. It is general AI and outside this package. A kart that takes the Crypt mouth too fast still touches the guide barrier or the first wall (6 hits in twelve races).
+
+**Rebuild:** `layout --track cathedral_of_ash --write`, `assets data`, `nav_graph.py --pin` (route points), `./tools/assets build --track cathedral_of_ash`, `defold build`. `circuit_masonry.py` is hashed into every track manifest: an edit there asks for an asset build of all five tracks. Tests: `tests/test_mouths_and_merges.py`, `tests/test_crypt_passage.py`, `tests/test_collision_audit.py`, `tests/cathedral_circuit.lua`, `tests/cathedral_cuts.lua`.
 
 ## Integration, collision and world-life pass (2026-10-14)
 

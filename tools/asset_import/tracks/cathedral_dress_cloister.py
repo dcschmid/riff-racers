@@ -58,11 +58,12 @@ def crypt_ribs(P, route):
     arch of 12 voussoirs per side with a stepped soffit ring 5.5 m over the floor, a keystone, a ridge beam 2.5 m long under the crown and a candle lens on a hanger) stand every 2.5 m along
     the legs of the S, so the ridge beams of neighbouring ribs meet in one line: the bends read from far, the passage looks low and narrow and the candle lenses draw a golden line through
     it. Scenery only: no collision box (the pilasters stand in the wall line), no ceiling (the chase camera stays free; the lowest part, the lens, hangs 4.5 m over the floor). A rib keeps
-    1.4 m from every kink (the walls meet in a mitre there), 2.8 m from a gate, and stays where both pilasters are 5 m beyond the road edge (the main barrier stands 4 m beyond it): the
+    1.4 m from every kink (the walls meet in a mitre there), 2.6 m from a gate, stands between the two gates (C03-T15: the S moved 1.7 m towards the exit gate), and stays where both pilasters are 5 m beyond the road edge (the main barrier stands 4 m beyond it): the
     corridor only leaves the ring road's barrier about 30 m after the fork, so the vaulted stretch is the clear middle of the cut."""
     gates = [clear_route_spot(P.track, route, e) for e in (False, True)]
     if None in gates:
         return
+    (gx, gz), (ex, ez) = gates[0][:2], gates[1][:2]
     reach = (route['width'] / 2 + .35) / 2.95                       # the rib's pilasters stand 2.95 m off its centre: onto the wall centre lines
     for a, b in zip(route['points'], route['points'][1:]):
         length = math.hypot(b['x'] - a['x'], b['z'] - a['z'])
@@ -73,6 +74,7 @@ def crypt_ribs(P, route):
             x, z = a['x'] + (b['x'] - a['x']) * t, a['z'] + (b['z'] - a['z']) * t
             d += RIB_STEP
             legs = [main_distance(P.track, x + math.cos(yaw) * s * 3.4, z - math.sin(yaw) * s * 3.4) for s in (-1, 1)]
-            if min(legs) < 5.0 or any(math.hypot(x - g[0], z - g[1]) < 2.8 for g in gates):
+            inside = 0 < ((x - gx) * (ex - gx) + (z - gz) * (ez - gz)) / ((ex - gx) ** 2 + (ez - gz) ** 2) < 1
+            if not inside or min(legs) < 5.0 or any(math.hypot(x - g[0], z - g[1]) < 2.6 for g in gates):
                 continue
             P.put('crypt_rib', 'cath-crypt-rib', x, z, yaw, y=a.get('y', 0) + (b.get('y', 0) - a.get('y', 0)) * t, spans=True, scale=[round(reach, 3), 1, 1])

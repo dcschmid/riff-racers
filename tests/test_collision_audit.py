@@ -72,11 +72,11 @@ class CollisionAuditTest(unittest.TestCase):
             self.assertTrue(item.get('collision_boxes'), item['id'] + ' needs a collision box')
             x, z = item['position']['x'], item['position']['z']
             self.assertGreater(audit.main_distance(self.track, x, z), -9.0, item['id'] + ' stands in the middle of the road')
-        # the debris reaches at most 1.5 m onto the asphalt (nothing in the racing line: the AI keeps 3 m off the edge)
+        # no debris on the asphalt (C03-T15: the fallen column reached 1.1 m onto it and karts hit it at up to 33 m/s)
         for name, x, y, z, w, h, d, yaw, pitch in audit.landmark_geometry(self.track):
             if name.startswith('debris'):
                 reach = min(audit.main_distance(self.track, x + math.cos(yaw) * a * w / 2 + math.sin(yaw) * b * d / 2, z - math.sin(yaw) * a * w / 2 + math.cos(yaw) * b * d / 2) for a in (-1, 0, 1) for b in (-1, 0, 1))
-                self.assertGreater(reach, -1.5, name + ' reaches too far onto the asphalt')
+                self.assertGreaterEqual(reach, .3, name + ' stands too close to the asphalt')
 
     def test_every_ramp_has_cheeks_under_the_budget(self):
         cheeks = ramp_supports(self.track)
