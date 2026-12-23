@@ -13,12 +13,13 @@ apron in front of the bays widens `left`). The same polyline is the future AI pi
 """
 import math
 from layout_path import Path
-from pit_data import merge
+from pit_data import funnel_in, funnel_out, lane_extents, merge
 
 PIT = dict(id='riot_pit', entry_before=90.0, lane=8.0, offset=26.2, apron=5.2, wall=.9, stop=6.0, stop_depth=3.8,
            radius=40.0, loop=36.0, south=-103.0, diversion=24.0,
            bays=12, pitch=10.0, first_bay=-66.0, merge_start=55.0, merge_end=122.0, merge_radius=50.0, merge_lateral=-4.0,
-           flare=(7.0, 6.0, 5.2, 4.6), min_ratio=1.1)
+           flare=(7.0, 6.0, 5.2, 4.6), min_ratio=1.1,
+           taper=(16.0, 12.0), taper_step=1.5)      # the apron opens before bay 01 and closes behind bay 12 in a funnel (pit_data.lane_extents), no 90-degree step
 SPEEDS = dict(entry=19.0, lane=15.0, bay=12.5, merge=16.0, exit=21.0)
 STEP = 4.0
 
@@ -71,19 +72,20 @@ def centreline(ctx):
     p.arc(a2, c['radius'], w, SPEEDS['lane'], step=STEP)
     p.mark('diversion_end')
     p.straight(p.x - x_loop, w, SPEEDS['lane'], step=STEP)
-    p.arc(90.0, c['loop'], w, SPEEDS['lane'], step=STEP)
-    p.mark('loop_end')
     bay0, bay1 = c['first_bay'], c['first_bay'] + c['bays'] * c['pitch']
-    p.straight(bay0 - p.z, w, SPEEDS['lane'], step=STEP)
+    funnel_in(p, 90.0, c['loop'], SPEEDS['lane'], c, STEP, bay0 - c['south'] - c['loop'])      # the entry funnel begins on the last of the loop
+    p.mark('loop_end')
+    p.straight(bay0 - p.z, w, SPEEDS['lane'], step=c['taper_step'])
     p.mark('bays_start')
     p.straight(bay1 - bay0, w, SPEEDS['bay'], step=c['pitch'] / 2)
     p.mark('bays_end')
-    if c['merge_start'] - bay1 > .1:
-        p.straight(c['merge_start'] - bay1, w, SPEEDS['merge'], step=STEP)
+    gap = c['merge_start'] - bay1
+    if gap > .1:
+        p.straight(gap, w, SPEEDS['merge'], step=c['taper_step'])
     p.mark('merge_start')
     shift = -c['offset'] - c['merge_lateral']
     angle, s3 = merge(c['merge_end'] - c['merge_start'], -shift, c['merge_radius'])
-    p.arc(angle, c['merge_radius'], w, SPEEDS['merge'], step=STEP)
+    funnel_out(p, angle, c['merge_radius'], SPEEDS['merge'], c, STEP, gap)                    # the exit funnel reaches into the merge arc
     p.straight(s3, w, SPEEDS['merge'], step=STEP)
     p.arc(-angle, c['merge_radius'], w, (SPEEDS['merge'], SPEEDS['exit']), step=STEP)
     p.mark('exit')
@@ -91,15 +93,5 @@ def centreline(ctx):
 
 
 def extents(ctx, path):
-    """Drivable metres left / right of the centre line per node: the mouth is flared, the bay zone has the apron on its outer side."""
-    c = PIT
-    half = c['lane'] / 2
-    nodes = path.nodes
-    first, last = path.marks['bays_start'], path.marks['bays_end']
-    for i, n in enumerate(nodes, 1):
-        n['left'] = n['right'] = half
-        if i <= len(c['flare']):
-            n['left'] = n['right'] = c['flare'][i - 1]
-        if first <= i < last:
-            n['left'] = half + c['apron']
-    return nodes
+    """Drivable metres left / right of the centre line per node (pit_data.lane_extents): the flared mouth, the apron in front of the garages and its two funnels."""
+    return lane_extents(path, PIT)

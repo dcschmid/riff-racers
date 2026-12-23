@@ -240,16 +240,7 @@ def circuit(paths):
                 mark=cube('launch-chevron',x+offset.x,y+offset.z,z-offset.y,min(1.9,w*.4),.035,.18,col('ramp_mark',cream))
                 mark.rotation_euler=(rotation@Matrix.Rotation(side*.45,3,'Z')).to_euler()
     for pad in track['boost_pads']:
-        p=track['points'][pad['node']-1]; q=track['points'][pad['node']%len(track['points'])]
-        yaw=math.atan2(q['x']-p['x'],q['z']-p['z'])
-        if pad.get('kind') or pad.get('length'):
-            circuit_w1.pad_decal(track,pad,cube); continue
-        cube('boost-platform',p['x'],.04,p['z'],7,.06,3,(.1,.7,.88),yaw)
-        for offset in [-.8,0,.8]:
-            for sign in [-1,1]:
-                # Two diagonal strips form a readable chevron.
-                dx,dz=sign*.9,offset
-                cube('boost-chevron',p['x']+math.cos(yaw)*dx+math.sin(yaw)*dz,.08,p['z']-math.sin(yaw)*dx+math.cos(yaw)*dz,2,.035,.2,cream,yaw+sign*.45)
+        circuit_features.boost_pad(track,pad,cube)
     circuit_features.landing_strips(track,cube)
     circuit_features.pulse_lanes(track,cube)
     if masonry:

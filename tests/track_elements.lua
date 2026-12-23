@@ -53,6 +53,14 @@ for id, want in pairs(REGISTER) do
     local expect = {table.unpack(want.shortcuts)}
     table.sort(expect)
     check(table.concat(have, ",") == table.concat(expect, ","), id .. ": the shortcuts are " .. table.concat(expect, ",") .. " (found " .. table.concat(have, ",") .. ")")
+    -- the entry counts on the route itself: the confirm gate stands wholly beside the road. A gate that reaches onto the asphalt "enters" a kart that only ran wide, and the route it never
+    -- took fails with tyre damage (Choir Gallery, C03-T16: 17 karts in seven races; Broken Bridge and High Road until the rework package after it). 0.3 m is less than the edge line.
+    for _, r in ipairs(t.shortcuts or {}) do
+        local p = r.points[r.confirm_gate or 1]
+        local node, _, distance = query.nearest(t, p.x, p.z, p.y)
+        local over = ((t.points[node].width or t.width) + r.width) / 2 - distance
+        check(r.confirm_gate and over <= .3, id .. ": " .. r.id .. " confirms its entry beside the road (gate " .. tostring(r.confirm_gate) .. string.format(" reaches %.1f m onto it)", over))
+    end
     local ramps = {}
     for _, r in ipairs(t.ramps or {}) do ramps[#ramps + 1] = r.id end
     table.sort(ramps)

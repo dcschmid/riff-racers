@@ -1,4 +1,4 @@
-"""Procedural circuit features driven by track.json: jump landing strips, pulse lanes, corridor
+"""Procedural circuit features driven by track.json: boost pads, jump landing strips, pulse lanes, corridor
 surface, mosh arena, tunnel floor lights and the pit lane floor. Uses build.py's cube/cylinder helpers."""
 import math
 from track_geometry import box_top, collision_slabs, pit_merge_ramps, pit_road, pit_segments
@@ -7,6 +7,8 @@ CYAN = (.1, .7, .88)
 CREAM = (.82, .82, .84)
 ORANGE = (.95, .30, .06)
 DARK = (.08, .09, .13)
+EMBER = (1.0, .42, .08)
+EMBER_BASE = (.30, .06, .03)
 PIT_LIFT = .025          # metres the painted pit lane floor stands above the racing road it overlaps (visual only, see pit_lane)
 
 
@@ -18,24 +20,116 @@ def node_frame(track, node, along=0.0, lateral=0.0):
             p['z'] + math.cos(yaw) * along - math.sin(yaw) * lateral, yaw)
 
 
+def road_under(track, x, z, node):
+    """(height, yaw, pitch) of the road surface at a point near `node` (the segments from two before it to 14 behind it): painted marks lie on the road, not on the ground under a raised
+    one. A road that climbs has a negative pitch, like every sloped slab of the generator."""
+    pts, best = track['points'], None
+    for k in range(node - 3, node + 14):
+        p, q = pts[k % len(pts)], pts[(k + 1) % len(pts)]
+        dx, dz = q['x'] - p['x'], q['z'] - p['z']
+        length = math.hypot(dx, dz)
+        u = max(0.0, min(1.0, ((x - p['x']) * dx + (z - p['z']) * dz) / length ** 2))
+        off = math.hypot(x - p['x'] - dx * u, z - p['z'] - dz * u)
+        if best is None or off < best[0] - 1e-6:
+            rise = q.get('y', 0) - p.get('y', 0)
+            best = (off, p.get('y', 0) + rise * u, math.atan2(dx, dz), -math.atan2(rise, length))
+    return best[1:]
+
+
+def painted(track, cube, name, x, z, lift, w, h, d, color, yaw, node):
+    """A flat mark at (x, z), `lift` metres over the road, turned to `yaw` in the plane of the road surface under it."""
+    y, road_yaw, pitch = road_under(track, x, z, node)
+    mark = cube(name, x, y + lift, z, w, h, d, color, yaw)
+    if abs(pitch) > 1e-4:                                           # Rz(road yaw) Rx(pitch) Rz(turn) as XYZ Euler angles
+        turn = yaw - road_yaw
+        rise, run, side, ahead = math.sin(pitch), math.cos(pitch), math.sin(turn), math.cos(turn)
+        mark.rotation_euler = (math.atan2(rise * ahead, run), -math.asin(rise * side), road_yaw + math.atan2(run * side, ahead))
+
+
+def strip_pieces(track, node, start, finish, lateral, step=.5):
+    """[(from, to)] metres after `node`: a straight strip cut where the plane of the road under it changes (a grade that begins, a bend on a slope), one piece on a flat road."""
+    count = max(1, round((finish - start) / step))
+    pieces, last = [], None
+    for i in range(count):
+        a, b = start + (finish - start) * i / count, start + (finish - start) * (i + 1) / count
+        x, z, _ = node_frame(track, node, (a + b) / 2, lateral)
+        _, yaw, pitch = road_under(track, x, z, node)
+        plane = (round(yaw, 3), round(pitch, 3)) if abs(pitch) > 1e-3 else None
+        if pieces and plane == last:
+            pieces[-1] = (pieces[-1][0], b)
+        else:
+            pieces.append((a, b))
+        last = plane
+    return pieces
+
+
 def landing_strips(track, cube):
-    """Perfect landings glow cyan with chevrons; clean-landing zones get discreet cream bounds. A palette may recolour them (`landing_platform`, `landing_chevron`)."""
+    """Perfect landings glow cyan with chevrons; clean-landing zones get discreet cream bounds, both on the surface of the road (a raised road too). A palette may recolour them
+    (`landing_platform`, `landing_chevron`). A track that places its own landing models (`landing_mark_*` scenery, Cathedral Circuit) gets none of these."""
+    if any(item['id'].startswith('landing_mark') for item in track.get('landmarks', [])):
+        return
     pal = track.get('palette', {})
-    platform, chevron = tuple(pal.get('landing_platform', CYAN)), tuple(pal.get('landing_chevron', CREAM))
+    platform, colour = tuple(pal.get('landing_platform', CYAN)), tuple(pal.get('landing_chevron', CREAM))
     for zone in track.get('landing_zones', []):
-        length = zone['finish'] - zone['start']
-        x, z, yaw = node_frame(track, zone['node'], (zone['start'] + zone['finish']) / 2, zone['offset'])
+        node, lateral, length = zone['node'], zone['offset'], zone['finish'] - zone['start']
         if zone['boost_strength'] > 0:
-            cube('landing-platform', x, .045, z, zone['width'], .06, length, platform, yaw)
+            for a, b in strip_pieces(track, node, zone['start'], zone['finish'], lateral):
+                x, z, yaw = node_frame(track, node, (a + b) / 2, lateral)
+                painted(track, cube, 'landing-platform', x, z, .045, zone['width'], .06, b - a, platform, yaw, node)
             for k in range(4):
-                cx, cz, _ = node_frame(track, zone['node'], zone['start'] + 3 + k * (length - 6) / 3, zone['offset'])
+                cx, cz, yaw = node_frame(track, node, zone['start'] + 3 + k * (length - 6) / 3, lateral)
                 for sign in (-1, 1):
-                    ox, oz = math.cos(yaw) * sign * .9, -math.sin(yaw) * sign * .9
-                    cube('boost-chevron', cx + ox, .09, cz + oz, 2.2, .035, .22, chevron, yaw + sign * .45)
+                    painted(track, cube, 'boost-chevron', cx + math.cos(yaw) * sign * .9, cz - math.sin(yaw) * sign * .9, .09, 2.2, .035, .22, colour, yaw + sign * .45, node)
         else:
             for edge in (zone['start'], zone['finish']):
-                cx, cz, _ = node_frame(track, zone['node'], edge, zone['offset'])
-                cube('landing-bound', cx, .035, cz, zone['width'], .03, .3, CREAM, yaw)
+                cx, cz, yaw = node_frame(track, node, edge, lateral)
+                painted(track, cube, 'landing-bound', cx, cz, .035, zone['width'], .03, .3, CREAM, yaw, node)
+
+
+def plain_plate(track, pad, width=7.0, length=3.0, gap=.15):
+    """(lateral shift, width) of a plain pad's plate: it stops `gap` beside an ember pad or a perfect landing zone on the same piece of road (two plates in one plane flicker). Only the
+    paint is narrower, the boost itself still works in `radius` around the pad."""
+    px, pz, yaw = node_frame(track, pad['node'], 0, pad.get('offset', 0))
+    lo, hi = -width / 2, width / 2
+    others = [(q['node'], 0, q.get('offset', 0), q.get('width', 6.0), q.get('length', 6.0)) for q in track.get('boost_pads', []) if q.get('kind') or q.get('length')]
+    others += [(z['node'], (z['start'] + z['finish']) / 2, z['offset'], z['width'], z['finish'] - z['start']) for z in track.get('landing_zones', []) if z['boost_strength'] > 0]
+    for node, along, offset, w, d in others:
+        x, z, _ = node_frame(track, node, along, offset)
+        dx, dz = x - px, z - pz
+        ahead, side = dx * math.sin(yaw) + dz * math.cos(yaw), dx * math.cos(yaw) - dz * math.sin(yaw)
+        if abs(ahead) < (length + d) / 2 + gap and abs(side) < (width + w) / 2 + gap:
+            if side > 0:
+                hi = min(hi, side - w / 2 - gap)
+            else:
+                lo = max(lo, side + w / 2 + gap)
+    return (lo + hi) / 2, hi - lo
+
+
+def boost_pad(track, pad, cube):
+    """A boost pad on the surface of the road: a plate with forward chevrons. The plain pad is 7 x 3 m (`plain_plate`); a pad with a `kind` or a `length` has its own size (default 6 x 6 m), and
+    kind 'fire' is the strong ember pad with glowing rails."""
+    node, offset = pad['node'], pad.get('offset', 0)
+    x, z, yaw = node_frame(track, node, 0, offset)
+    fire, sized = pad.get('kind') == 'fire', bool(pad.get('kind') or pad.get('length'))
+    if sized:
+        width, length, thick = pad.get('width', 6.0), pad.get('length', 6.0), .22
+        rows = max(2, int(length // 2.4))
+        forwards = [-length / 2 + (r + .5) * length / rows for r in range(rows)]
+        side, bar, base, glow = width * .2, width * .36, EMBER_BASE if fire else CYAN, EMBER if fire else CREAM
+    else:
+        shift, width = plain_plate(track, pad)
+        length, thick, forwards, offset = 3, .2, (-.8, 0, .8), offset + shift
+        x, z, yaw = node_frame(track, node, 0, offset)
+        side, bar, base, glow = .9 * width / 7, 2 * width / 7, CYAN, tuple(track.get('palette', {}).get('curb_b', CREAM))
+    painted(track, cube, 'boost-platform', x, z, .04, width, .06, length, base, yaw, node)
+    for forward in forwards:
+        cx, cz, _ = node_frame(track, node, forward, offset)
+        for sign in (-1, 1):
+            painted(track, cube, 'boost-chevron', cx + math.cos(yaw) * sign * side, cz - math.sin(yaw) * sign * side, .08, bar, .035, thick, glow, yaw + sign * .45, node)
+    if fire:                     # ember rails keep the fire lane readable at speed
+        for sign in (-1, 1):
+            edge = sign * (width / 2 - .12)
+            painted(track, cube, 'fire-rail', x + math.cos(yaw) * edge, z - math.sin(yaw) * edge, .075, .16, .04, length, EMBER, yaw, node)
 
 
 def pulse_lanes(track, cube):

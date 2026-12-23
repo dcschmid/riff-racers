@@ -225,6 +225,52 @@ class PitLaneValidation:
         self.assertTrue(any('approach board is' in e for e in self.errors(too_close)))
 
 
+def five_tracks():
+    for tid in ('iron_chorus', 'razorline_riot', 'cathedral_of_ash', 'machine_reign', 'frostfire_run'):
+        yield tid, json.loads((Path(__file__).resolve().parents[1] / 'game/worlds/metal' / ('' if tid == 'iron_chorus' else tid) / 'track.json').read_text())
+
+
+class FiveLanes(unittest.TestCase):
+    def test_the_apron_opens_and_closes_in_a_funnel(self):
+        """Room to steer into bay 01 and out of bay 12: the apron opens over at least 14 m and closes over at least 10 m. A 90-degree step 5 m before the first stop left a hand-steered kart 6 m
+        (a 56-degree jink) and 8.5 m behind the last one; Iron Chorus lost the step in Sprint 6 I01-T16, the other four tracks in the rework package after C03-T16."""
+        for tid, track in five_tracks():
+            with self.subTest(track=tid):
+                self.check_funnel(track['pitlane'])
+
+    def check_funnel(self, pit):
+        points = pit['points']
+        half, wide = pit['width'] / 2, max(p['left'] for p in points[20:])
+        s = [0.0]
+        for a, b in zip(points, points[1:]):
+            s.append(s[-1] + math.hypot(b['x'] - a['x'], b['z'] - a['z']))
+        row = [i for i, p in enumerate(points) if p['left'] == wide and s[i] > 40]
+        first, last = row[0], row[-1]
+        opens = max(i for i in range(first) if points[i]['left'] <= half + .01)
+        closes = min(i for i in range(last, len(points)) if points[i]['left'] <= half + .01)
+        self.assertGreaterEqual(pit['bays'][0]['s'] - 5 - s[opens], 14, 'metres of the entry funnel before the garage row')
+        self.assertGreaterEqual(s[closes] - pit['bays'][-1]['s'] - 5, 10, 'metres of the exit funnel behind the garage row')
+        for i in range(opens, closes):
+            self.assertLessEqual(abs(points[i + 1]['left'] - points[i]['left']), pit['wall'], f'the apron steps at lane node {i + 1}: the slab edge would show behind the wall')
+
+    def test_the_wall_modules_stand_on_the_wall_line(self):
+        """The 6 m modules are only seen, the collision follows `pitlane.walls`: a module that is turned like the line at its middle sticks out where the line turns a corner (up to 0.87 m,
+        into the lane, before `pit_dress.wall_modules`)."""
+        def off(x, z, a, b):
+            dx, dz = b[0] - a[0], b[1] - a[1]
+            u = max(0, min(1, ((x - a[0]) * dx + (z - a[1]) * dz) / max(1e-9, dx * dx + dz * dz)))
+            return math.hypot(x - a[0] - dx * u, z - a[1] - dz * u)
+        for tid, track in five_tracks():
+            legs = [leg for wall in track['pitlane']['walls'] for leg in zip(wall['points'], wall['points'][1:])]
+            modules = [i for i in track['landmarks'] if i['id'].startswith('pit_wall_')]
+            self.assertGreater(len(modules), 30, tid)
+            for item in modules:
+                p = item['position']
+                axes = [item['yaw'] + turn for turn in (0, math.pi / 2)]              # the long side is local x, on Machine Reign local z
+                worst = min(max(min(off(p['x'] + k * math.cos(a), p['z'] - k * math.sin(a), *leg) for leg in legs) for k in (-3, 3)) for a in axes)
+                self.assertLess(worst, .45, f"{tid}: {item['id']} ends {worst:.2f} m beside its wall")
+
+
 class RazorlinePitLane(PitLaneValidation, unittest.TestCase):
     TRACK = 'game/worlds/metal/razorline_riot/track.json'
     GATES = [22, 23, 24, 1, 2]

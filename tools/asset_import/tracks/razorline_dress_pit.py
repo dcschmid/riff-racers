@@ -13,7 +13,7 @@ LEFT of the start straight (negative lateral from the straight), the pocket betw
 import math
 from tracks.razorline_pit import PIT
 from tracks.razorline_pit_data import at_s, arclength, headings, barrier_distance
-from pit_dress import right_xz, Lane, put, pylon_boxes, team_stands, mouth_sign
+from pit_dress import right_xz, Lane, put, pylon_boxes, team_stands, mouth_sign, wall_modules
 from ghost_colliders import vertices
 from tracks import razorline_dress_life as life_dress
 
@@ -49,8 +49,7 @@ def wall_pieces(P, ctx, lane):
                     u = max(0.0, min(1.0, s / ln))
                     return a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u, math.atan2(b[0] - a[0], b[1] - a[1])
                 s -= ln
-        n = max(1, round((hi - lo) / 6.0))
-        pieces = [point(lo + (i + .5) * (hi - lo) / n) for i in range(n)]
+        pieces = wall_modules(pts, point, lo, hi)
         stands = team_stands(P, lane, 'razor-pit-stand', [(x, z, d - math.pi / 2) for x, z, d in pieces], PIT['pitch'], PIT['bays']) if run['side'] > 0 else set()
         for i, (x, z, d) in enumerate(pieces):
             if run['side'] < 0 and bays_lo <= lane.nearest_s(x, z) <= bays_hi:

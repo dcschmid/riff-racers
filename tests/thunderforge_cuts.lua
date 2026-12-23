@@ -110,7 +110,8 @@ for _,e in ipairs({-.12,.12}) do
 end
 -- The safe loop: the mouth is flared (9 m) and the first metres of the route lie on the main road, so a kart that only drives the loop crosses the mouth gate. It must never
 -- announce the route (an entry cue, an attempt in the telemetry) or fail it: the entry counts at `confirm_gate`, on the narrow deck, which the loop has left by then.
-check(route.confirm_gate==4,'the Broken Bridge confirms its entry at the fourth route gate')
+-- Gate 6 is the first one wholly beside the road (the rule for every route: tests/track_elements.lua); gate 4 reached 3.9 m onto it.
+check(route.confirm_gate==6,'the Broken Bridge confirms its entry at the sixth route gate')
 local function loop_run(lane,speed)
     local s=runtime.new(world,track,env)
     manager.start(s.race); manager.step(s.race,3.1)
@@ -118,7 +119,7 @@ local function loop_run(lane,speed)
     for i=2,#s.karts do s.race.drivers[i].finished=true; s.karts[i].x,s.karts[i].z=3000+i*20,3000 end
     d.next_gate=route.entry_gate; d.last_gate=route.entry_gate-1; d.passed=route.entry_gate-2
     local line={}
-    for node=route.node-6,route.exit_node+3 do local q=track.points[node]; line[#line+1]={x=q.x+math.cos(q.yaw)*lane,z=q.z-math.sin(q.yaw)*lane} end
+    for node=route.node-6,route.exit_node+3 do local q=track.points[node]; local l=type(lane)=='function' and lane(node) or lane; line[#line+1]={x=q.x+math.cos(q.yaw)*l,z=q.z-math.sin(q.yaw)*l} end
     k.x,k.z,k.y,k.yaw=line[1].x,line[1].z,track.points[route.node-6].y+.28,util.atan2(line[2].x-line[1].x,line[2].z-line[1].z)
     k.vx,k.vz,k.speed=math.sin(k.yaw)*speed,math.cos(k.yaw)*speed,speed
     local r={enter=0,failed=0,complete=0,passed=d.passed}
@@ -159,6 +160,14 @@ do
     local r=loop_run(-7,20)
     check(r.enter==0 and r.failed==0,'a kart on the inner edge of the loop never enters the route ('..r.enter..')')
 end
+-- A kart that runs wide at the fork, along the mouth, and comes back to the loop never took the bridge (rework package after C03-T16: with gate 4 these lines "entered" and failed it, which is tyre damage).
+for _,edge in ipairs{-8.5,-7.5,-6.5,-5.5} do for _,speed in ipairs{18,21} do
+    local r=loop_run(function(node)
+        local out=util.clamp((node-route.node+1)/4,0,1); local back=util.clamp((node-route.node-6)/6,0,1)
+        return edge*out*(1-back)
+    end,speed)
+    check(r.enter==0 and r.failed==0 and r.complete==0,'a kart that runs wide to '..edge..' m at '..speed..' m/s never enters or fails the bridge (enter '..r.enter..', failed '..r.failed..')')
+end end
 -- No checkpoint credit from the route (the gates stay mandatory), recovery included.
 local r=trial({speed=22})
 check(r.passed_after==r.passed and r.next_gate_after==r.next_gate,'the route grants no checkpoint credit')

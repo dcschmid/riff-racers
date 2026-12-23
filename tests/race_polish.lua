@@ -369,6 +369,26 @@ do
     check(attacks(true)>attacks(false),"the final lap brings more attack attempts than an ordinary lap")
 end
 
+-- A kart that yields keeps its own place, but never one off the road (rework package after Sprint 6 C03-T16): beside an occupied lane both side-space rules (traffic.think ten times a second, driver.step on
+-- every tick) took the kart's own lateral position as its lane without a limit. A kart that was pushed over the edge therefore held that place, ran along the shoulder at 15 m/s and was set back after 3 s
+-- (Cathedral Circuit, headliner, seed 734, nodes 105-111; Iron Chorus, opening act in rain, seed 733, nodes 43-56).
+do
+    local track=fixtures.loop();query.prepare(track);path.prepare(track)
+    local config=quality.config(world.ai,difficulty.get('headliner'),entries,731)
+    local p1,a1=track.points[1],track.ai_path[1]
+    local edge=a1.width/2-.85-.45
+    for _,side in ipairs({-1,1}) do
+        local function beside(lateral,speed)
+            local k=controller.new{x=p1.x+math.cos(p1.yaw)*lateral+p1.dx*.3,z=p1.z-math.sin(p1.yaw)*lateral+p1.dz*.3,y=.28,yaw=p1.yaw}
+            k.speed=speed;k.vx,k.vz=math.sin(p1.yaw)*speed,math.cos(p1.yaw)*speed;return k
+        end
+        local ai=driver.new(1);local k,neighbour=beside(side*(a1.width/2+.6),20),beside(side*(a1.width/2-1.2),20)
+        for tick=1,120 do driver.step(ai,k,track,{k,neighbour},config,0,tick/60) end        -- the karts stay where they are: only the decision is looked at
+        check(math.abs(ai.lateral)>edge+1,"the kart is off the edge, with a neighbour on the road side")
+        check(math.abs(ai.target_lane)<=edge+1e-6 and math.abs(ai.lane)<=edge+.05,string.format("a yielding kart steers back to the road's edge (lane %.2f, edge %.2f)",ai.lane,side*edge))
+    end
+end
+
 -- Pack pace (docs/ai-pressure.md section 7) is a decision, never a physical bonus: the strength of every difficulty lies inside [0,1], only quality.lua
 -- reads the data row (a driver's `pace`), and the module that applies it writes no kart field and reads no top speed, multiplier or participant type.
 for _,d in ipairs(difficulty.data) do check(d.rubber_band>=0 and d.rubber_band<=1,"difficulty "..d.id.." has a pack-pace strength inside [0,1]") end

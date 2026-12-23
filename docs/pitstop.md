@@ -243,3 +243,22 @@ The pit logic is **not touched**. `cathedral_pit` (entry node 355, exit node 15,
 
 Two things changed, both outside the pit machine. (1) **A ramp at the pit exit.** The lane slabs are flat at y = 0 while Cathedral's main straight climbs 0.57 % from the finish line; at the exit node the lane met the deck edge at a 0.32 m step (the known G01 finding, more than the 0.28 m `ride_height` the kart follows). `track_geometry.pit_merge_ramps` lays wedge slabs in front of such an edge (7.5 % grade, 2 cm under the deck top); `pit_road` returns them with the lane slabs, so the collision scene (`pitroad` colliders), the painted lane, `track_navigation` and the audit see one surface. Only Cathedral has a step above 0.25 m: the other four tracks get none. (2) **Gable ends** (`cath-pit-bay-end`, 468 triangles) close both ends of the bay row, visual only. See `docs/worlds/cathedral-of-ash.md`, "Pit lane pass".
 
+## The funnel on all five tracks (2026-12-23, after Sprint 6 C03-T16)
+
+I01-T16 gave Iron Chorus a **funnel**: the apron in front of the bays starts and ends in an oblique line instead of a step, so a racer can turn into bay 01 and out of bay 12 without passing a wall corner. The other four lanes kept the step until now.
+`pit_data.py` holds the shared builders (`funnel_in`, `funnel_out`, `lane_extents`), every `*_pit.py` sets `taper=(16.0, 12.0)` and `taper_step=1.5`, and `wall_runs` has only this one rule left. The lane data of Iron Chorus is unchanged; the bays, their pitch and stop
+points, the entry and exit nodes and the gate spans are the same on all tracks. The pit machine is not touched.
+
+| `pit_lane_probe.lua bays <track> 731` | bay 01: heading at the stop | bay 01: least room to a pit wall | bay 12: least room to a pit wall | all twelve bays |
+|---|---|---|---|---|
+| Razorline Riot | 9.9 -> 1.7 deg | 1.72 -> 2.88 m | 1.89 -> 3.50 m | OK |
+| Cathedral of Ash | 9.9 -> 1.6 deg | 1.88 -> 2.84 m | 1.65 -> 3.28 m | OK |
+| Machine Reign | 10.0 -> 0.3 deg | 1.85 -> 2.29 m | 1.61 -> 3.50 m | OK |
+| Frostfire Run | 10.0 -> 0.3 deg | 1.84 -> 2.34 m | 1.90 -> 3.50 m | OK |
+
+(The limit for the pose is 10 degrees, so bay 01 passed before with nothing to spare.) With twelve racers in the lane at once (`stress <track> 731`): all served, no invariant violated, bodies closer than 1.7 m in 77 ticks against 139 before.
+`p07` (twelve stops together, 24 stops in two waves, a staggered dry/wet change), `merge` and `disturb` pass on all four. `tests/test_pitlane.py` pins the funnel for all five tracks.
+
+**The wall modules follow the corner.** The visible pit wall is a row of straight 6 m modules, the collision follows `pitlane.walls`. A module turned like the line at its middle stuck out where the line turns a corner: up to 0.87 m in the old data
+(Machine Reign), and with the new funnel two modules (Frostfire `pit_wall_38`, Cathedral `pit_wall_83`) stood up to 1 m beside their collision. `pit_dress.wall_modules` puts a module with a corner of more than 8 degrees inside it on the chord; the ends now lie at
+most 0.38 m beside the line on all five tracks. `tests/test_pitlane.py` holds the limit (0.45 m). Used by all five `*_dress_pit.py`.

@@ -1719,7 +1719,7 @@
   "position": [
    -52.5,
    0.0,
-   -42.901
+   -42.899
   ],
   "yaw": 1.5708,
   "environment_animation": {
@@ -1737,7 +1737,7 @@
   "position": [
    -52.5,
    0.0,
-   -32.901
+   -32.899
   ],
   "yaw": 1.5708,
   "environment_animation": {
@@ -1755,7 +1755,7 @@
   "position": [
    -52.5,
    0.0,
-   -22.901
+   -22.899
   ],
   "yaw": 1.5708,
   "environment_animation": {
@@ -1773,7 +1773,7 @@
   "position": [
    -52.5,
    0.0,
-   -12.901
+   -12.899
   ],
   "yaw": 1.5708,
   "environment_animation": {
@@ -1791,7 +1791,7 @@
   "position": [
    -52.5,
    0.0,
-   -2.901
+   -2.899
   ],
   "yaw": 1.5708,
   "environment_animation": {
@@ -1809,7 +1809,7 @@
   "position": [
    -52.5,
    0.0,
-   7.099
+   7.101
   ],
   "yaw": 1.5708,
   "environment_animation": {
@@ -1827,7 +1827,7 @@
   "position": [
    -52.5,
    0.0,
-   17.099
+   17.101
   ],
   "yaw": 1.5708,
   "environment_animation": {
@@ -1845,7 +1845,7 @@
   "position": [
    -52.5,
    0.0,
-   27.099
+   27.101
   ],
   "yaw": 1.5708,
   "environment_animation": {
@@ -1863,7 +1863,7 @@
   "position": [
    -52.5,
    0.0,
-   37.099
+   37.101
   ],
   "yaw": 1.5708,
   "environment_animation": {
@@ -1881,7 +1881,7 @@
   "position": [
    -52.5,
    0.0,
-   47.099
+   47.101
   ],
   "yaw": 1.5708,
   "environment_animation": {
@@ -1899,7 +1899,7 @@
   "position": [
    -52.5,
    0.0,
-   57.099
+   57.101
   ],
   "yaw": 1.5708,
   "environment_animation": {
@@ -1917,7 +1917,7 @@
   "position": [
    -52.5,
    0.0,
-   67.099
+   67.101
   ],
   "yaw": 1.5708,
   "environment_animation": {
@@ -1935,7 +1935,7 @@
   "position": [
    -57.3,
    7.45,
-   -43.501
+   -43.499
   ],
   "yaw": 0.0,
   "environment_animation": {
@@ -1953,7 +1953,7 @@
   "position": [
    -57.3,
    7.45,
-   -13.501
+   -13.499
   ],
   "yaw": 0.0,
   "environment_animation": {
@@ -1971,7 +1971,7 @@
   "position": [
    -57.3,
    7.45,
-   16.499
+   16.501
   ],
   "yaw": 0.0,
   "environment_animation": {
@@ -1989,7 +1989,7 @@
   "position": [
    -57.3,
    7.45,
-   46.499
+   46.501
   ],
   "yaw": 0.0,
   "environment_animation": {

@@ -95,6 +95,13 @@ against 19-27 on the others): the **Forge Works** now stand behind the start and
 with steam, pipe racks, slag and wet concrete ground plates; 12 new modules, light pools for the floodlights, warehouses, tanks, flare and cooling tower), **work-crew terraces** with hi-vis and head lamps on the start and grid
 straights, **windsocks** along the road, a marshal post, **road wear** (tyre marks, patches, stains, cracks).
 
+## Rework after the track packages (2026-12-23)
+
+* **Broken Bridge** counts from gate 6 instead of 4. Gate 4 reached onto the road, so a kart that only ran wide in the bend was charged with a failed shortcut, which is tyre damage. `tests/track_elements.lua` holds the rule for all 13 routes: the confirm gate reaches at most 0.3 m onto the road.
+* **Marks on the road.** Boost pads and landing zones are now painted on the surface of the road (`circuit_features.boost_pad`, `landing_strips`, `road_under`); until then plain pads and landing zones had a fixed height of 1-9 cm and lay invisible under every raised road. Here that were the landing zone of the Hammer, `cliff_boost` (25 m up) and `forge_boost` (30 m up).
+* **Pit lane funnel** (`taper` in `machine_reign_pit.py`): the apron opens over 16 m before bay 01 and closes over 12 m behind bay 12 instead of a step ([pitstop.md](../pitstop.md)). One wall module stood 0.87 m beside its collision wall; fixed by `pit_dress.wall_modules`.
+* **Pit cost of the AI** 18.0 s instead of 14.0 s ([pit-strategy.md](../pit-strategy.md)), measured.
+
 ## Audio
 
 `game/content/audio/worlds/machine_reign.json`: ten zones keyed by the section ids (`pit start climb bridge cliff forge drop hammer tunnel thunder`): outside (wind, gusts, a factory hum), the forge interior (machinery, steam, fire crackle, cavern drone)
@@ -106,7 +113,7 @@ and the tunnel (rumble, drone, hum); emitters for the crucible, the lava lake, t
 * AI: the shared route logic decides by skill (`shortcut_usage`, `drift_skill`); `ai_min_speed` keeps it from taking the Broken Bridge too slow. The Maintenance Tunnel entry was reshaped (switchback dogleg with a corridor) after the AI could not enter the
   first version. The Hammer is chosen like the other twin ramps.
 * Camera: `camera.jump_follow=6` for the bridge and the Hammer.
-* Respawn: see above; recovery after a fall into the gorge returns to `bridge_landing`. Checkpoints: gates are 85 m apart outside the route windows; the routes' `confirm_gate` (3-4) keep incidental passes from counting.
+* Respawn: see above; recovery after a fall into the gorge returns to `bridge_landing`. Checkpoints: gates are 85 m apart outside the route windows; the routes' `confirm_gate` (3 for the two corridors, 6 for the Broken Bridge since 2026-12-23: the first gate that lies wholly beside the road) keep incidental passes from counting.
 
 ## Progression and challenges
 

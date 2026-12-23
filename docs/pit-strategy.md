@@ -85,9 +85,9 @@ It runs on a slow clock: a new lap, a weather keyframe, new damage, somebody els
 Warm-Up runs on one set unless the damage is serious; the last lap belongs to the track; there is no forced stop anywhere.
 
 The lane loss is **measured**: every finished stop updates `session.pit_stats.loss` (lane time minus the racing time of the same distance);
-before the first stop the per-track estimate in `tactics.pit_loss` is used. Since Sprint 5 S5-18 these are measured values (14.0 / 15.0 / 15.0 / 14.0 / 14.5 s for Iron Chorus,
-Razorline Riot, Cathedral of Ash, Machine Reign, Frostfire Run; `tools/validation/pit_tactics_probe.lua loss`: 21 stops, 12.8 to 16.0 s); the earlier 24 to 30 s were
-estimates and ran 10 to 15 s too high until a driver had stopped twice.
+before the first stop the per-track estimate in `tactics.pit_loss` is used. These are measured values, last taken on 2026-12-23 (17.0 / 21.5 / 22.0 / 18.0 / 18.0 s for Iron Chorus,
+Razorline Riot, Cathedral of Ash, Machine Reign, Frostfire Run; `tools/validation/pit_tactics_probe.lua loss`: 30 stops, 16.4 to 22.8 s). Measure again whenever a pit lane, the
+service or the racing pace of a track changes: the values of Sprint 5 S5-18 (14.0 to 15.0 s) had become 3 to 7 s too low, the estimates before that (24 to 30 s) were 10 to 15 s too high.
 
 ## Feature 4 – pit crew
 

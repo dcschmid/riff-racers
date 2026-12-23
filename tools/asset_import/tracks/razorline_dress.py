@@ -333,27 +333,29 @@ def dress(P, ctx):
 ROOT = Path(__file__).resolve().parents[3]
 
 
+PUDDLE_LIGHT = .5                         # m over the road, like the Cathedral puddle lights (cathedral_dress.PUDDLE_LIGHT)
+
+
 def puddle_light_pools(pool):
     """Sprint 6 R02-T14: a cold-steel light pool over every puddle of the rain data (`weather.json` puddles.razorline_riot). The road shader adds the pool's reflection to standing water
     nine tenths again as strongly as to wet asphalt (lowpoly.fp `pool_spec`, factor .9 + 1.8 * puddle), so a puddle that is a dark patch on dark asphalt gets a glint a driver can read
-    before the corner. Static and low priority (under every authored pool, the same restrained shading); `wet_only`: lighting.lua fades it in with the road wetness, so a dry road keeps its colour."""
+    before the corner. Static and low priority (under every authored pool). `puddle` names the puddle a pool belongs to: lighting.lua gives the pool the light its puddle is filled (a dry
+    road or an empty puddle: none, and no light slot taken from another pool). The light hangs PUDDLE_LIGHT over the road: a mirror image lies between the eye and the light, so the
+    old light 3.2 m up glinted about 8 m IN FRONT of the water (measured on the Cathedral Circuit, C03-T14)."""
     out = []
     for pu in json.loads((ROOT / 'game/content/foundation/weather.json').read_text())['puddles']['razorline_riot']:
-        out.append(pool(pu['node'], 0, pu['lateral'], 3.2, [.74, .86, 1], 9.0, 0.85, 1.4, .0, .0, True))      # both count nodes from 1 (layout_features.at, puddles.build)
+        out.append(dict(pool(pu['node'], 0, pu['lateral'], PUDDLE_LIGHT, [.74, .86, 1], 9.0, .40, 1.4, .0, .0), puddle=pu['node']))      # both count nodes from 1 (layout_features.at, puddles.build)
     return out
 
 
 def light_pools(P, ctx):
     m, nodes = ctx.marks, ctx.nodes
 
-    def pool(node, along_, lateral, y, color, radius, intensity, priority, energy=.35, pulse=.25, wet_only=False):
+    def pool(node, along_, lateral, y, color, radius, intensity, priority, energy=.35, pulse=.25):
         x, z, _ = at(nodes, node, along_, lateral)
         base = P.node_y(node) if P.elev else 0
-        out = dict(position=[round(x, 2), round(base + y, 2), round(z, 2)], color=color, radius=radius, intensity=intensity,
-                   priority=priority, music=dict(energy=energy, pulse=pulse))
-        if wet_only:
-            out['wet_only'] = True                 # lighting.lua fades the pool in with the road wetness
-        return out
+        return dict(position=[round(x, 2), round(base + y, 2), round(z, 2)], color=color, radius=radius, intensity=intensity,
+                    priority=priority, music=dict(energy=energy, pulse=pulse))
     pools = [pool(1, 14, 0, 7.0, [1, .62, .46], 22, 2.2, 3.4, .35, .2),
              pool(m['alley_start'] + 8, 0, 0, 5.0, [1, .40, .30], 14, 1.9, 2.2, .35, .25),
              pool(m['razor_neck'] + 2, 0, 0, 9.0, [1, .35, .30], 18, 2.2, 2.8, .4, .3),

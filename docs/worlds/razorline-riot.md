@@ -637,8 +637,8 @@ Three findings, all measured:
   (planner rules, spacing, hazard gap of 10 m): nodes 252 and 356 were dropped (R02-T14), node 79 (R02-T15) and nodes 91, 108, 330 and 351 (R02-T16), 11 puddles remain, none within 4 nodes or 10 m of road of a hazard footprint, none within 16 nodes behind a boost pad.
 * **A puddle was only a faint patch on the dark asphalt** in heavy rain (eye pictures `REPORTS/R02_T14_evidence/before/`). The road shader adds the reflection of a light pool to standing
   water nearly three times as strongly as to wet asphalt (`lowpoly.fp` `pool_spec`, factor .9 + 1.8 puddle), so every puddle now has one cold-steel light pool of its own
-  (`razorline_dress.py` `puddle_light_pools()`, read from `weather.json`: radius 9 m, intensity 0.85, priority 1.4 under every authored pool, static, no music entry, 3.2 m over the road).
-  The glint shows on MEDIUM and above (checked on HIGH and MEDIUM). The pools carry `wet_only`: `lighting.lua` fades them in with the road wetness, so a dry road keeps its colour. Until C03-T14 a dark pool still held one of the few light slots and dimmed a torch or lamp at 13-18 % of the places near the kart, also on a dry road; since then a pool without light is never picked, and LOW and PERFORMANCE never pick one. Open (found in C03-T14, not changed here): by the shader formula a light 3.2 m up is mirrored about 8 m in front of its puddle; the Cathedral lights are 0.5 m over the road for that reason. LOW and PERFORMANCE have no pool reflections; there the road shader lifts the puddle itself with the flat horizon colour (all rain tracks, see `docs/weather.md`).
+  (`razorline_dress.py` `puddle_light_pools()`, read from `weather.json`: radius 9 m, intensity 0.40, priority 1.4 under every authored pool, static, no music entry, 0.5 m over the road).
+  The glint shows on MEDIUM and above (checked on HIGH and MEDIUM). Each pool carries `puddle` (its node): `lighting.lua` ties it to the fill of that puddle, so a dry road keeps its colour, a pool without light is never picked, and LOW and PERFORMANCE never pick one. (R02-T14 had them 3.2 m up at intensity 0.85, tied to the road wetness by a field `wet_only`; by the shader formula such a light is mirrored about 8 m in front of its puddle. Since the rework of 2026-12-23 they follow the Cathedral rule and `wet_only` no longer exists.) LOW and PERFORMANCE have no pool reflections; there the road shader lifts the puddle itself with the flat horizon colour (all rain tracks, see `docs/weather.md`).
 * **Hazard warnings in rain**: see `warnings-rain/` against `warnings-dry/` in the evidence.
 
 The grip numbers and the weather model are unchanged. Evidence: `REPORTS/R02_T14_evidence/`.
@@ -687,6 +687,13 @@ puddle 330, 0 of 6 without puddle 91 (dry races never did). 108 is a measured fa
 was searched); 11 remain. `tests/razorline_surfaces.lua` pins nodes 79, 91, 108, 330 and 351 and keeps the rule "no puddle within 16 nodes behind a boost pad".
 Node 351 (finale chicane entry, 29 nodes behind `ring_boost`): wall contacts at node 352-353 at 18-25 m/s (impact mostly <= 10, once 16.7) in 6 of 24 engine rain races, 0 of 12 without the puddle (seeds 731-742, `no351/`).
 Evidence: `REPORTS/R02_T16_evidence/` (`no330/`, `no91/`, `rampseries/`, `final/`, `trace/`).
+
+## Rework after the track packages (2026-12-23)
+
+* **Pit lane funnel** (`taper` in `razorline_pit.py`): the apron opens over 16 m before bay 01 and closes over 12 m behind bay 12 instead of a step ([pitstop.md](../pitstop.md)).
+* **Marks on the road.** Boost pads and landing zones are now painted on the surface of the road (`circuit_features.boost_pad`, `landing_strips`, `road_under`); until then plain pads and landing zones had a fixed height of 1-9 cm and lay invisible under every raised road. Here that was `bridge_boost` on the bridge, 8 m up.
+* **Puddle lights** hang 0.5 m over the road at intensity 0.40 instead of 3.2 m at 0.85 and follow the fill of their own puddle (see "Surfaces, weather and readability").
+* **Pit cost of the AI** 21.5 s instead of 15.0 s ([pit-strategy.md](../pit-strategy.md)), measured.
 
 ## AI
 

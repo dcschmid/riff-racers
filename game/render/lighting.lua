@@ -11,16 +11,12 @@ local far=vmath.vector4(0,-1000,0,1)
 local dark=vmath.vector4(0,0,0,0)
 local function v4(t,w) return vmath.vector4(t[1],t[2],t[3],w or t[4] or 1) end
 -- How much of its light a pool gives now, 0..1. A pool tied to standing water is only there for the glint of the wet road shader: `puddle` = the node of the puddle it belongs to (Cathedral
--- Circuit), it shines as far as that puddle is filled; `wet_only` = it fades in with the wet road (the Razorline puddle glints). A dry road, or a quality tier without road reflections, has no glint.
+-- Circuit, Razorline Riot), it shines as far as that puddle is filled. A dry road, or a quality tier without road reflections, has no glint.
 local function shine(anchor,session,reflecting)
     local rule=anchor.rule
     if rule.puddle then
         local p=reflecting and anchor.puddle and session.puddles and session.puddles[anchor.puddle]
         return p and p.fill or 0
-    end
-    if rule.wet_only then
-        local w=session.weather
-        return reflecting and w and w.enabled and math.min(1,(w.road_wetness or 0)*1.6) or 0
     end
     return 1
 end

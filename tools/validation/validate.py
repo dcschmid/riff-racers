@@ -70,9 +70,9 @@ def validate(track, registry, root=ROOT, collider_count=None):
                     need(abs(end['y']-p.get('y',0))<.1,f'{name}: route endpoint height differs from the main road')
                 main=sum(math.hypot(b['x']-a['x'],b['z']-a['z']) for a,b in zip(points[entry-1:exit],points[entry:exit]))
                 alternate=sum(math.hypot(b['x']-a['x'],b['z']-a['z']) for a,b in zip(route_points,route_points[1:]))
-                # a route that carries its own kicker (Sprint 6 I01-T08, Iron Chorus Backstage Step) wins its time in the air and by skipping
-                # the road's braking, not by distance: it must not be longer than the road; every other route stays at least 5 % shorter
-                kicker=any(r.get('route')==name for r in track.get('ramps',[]))
+                # The Backstage Step (Sprint 6 I01-T08, Iron Chorus) wins its time in the air, by skipping the road's braking and with its exit boost, not by distance: it must
+                # not be longer than the road, and only while its kicker sits on it. Every other route, with or without a ramp of its own, stays at least 5 % shorter.
+                kicker=name=='backstage_step' and any(r.get('route')==name for r in track.get('ramps',[]))
                 need(alternate<=main if kicker else alternate<main*.95,f'{name}: route has no distance advantage')
     for asset in track.get('assets',[]): need((root/asset).is_file(),f'missing asset reference: {asset}')
     for name,asset in track.get('visual_kit',{}).items():

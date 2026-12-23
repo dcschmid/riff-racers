@@ -1,7 +1,7 @@
 {
   "c01_arena": {
-    "objects": 476,
-    "triangles": 282284
+    "objects": 505,
+    "triangles": 282924
   },
   "c02_alley": {
     "objects": 264,
@@ -56,8 +56,8 @@
     "triangles": 193386
   },
   "c15_finale": {
-    "objects": 449,
-    "triangles": 240294
+    "objects": 487,
+    "triangles": 240750
   },
   "ground": {
     "objects": 1,

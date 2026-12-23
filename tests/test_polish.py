@@ -89,6 +89,91 @@ class WearTests(unittest.TestCase):
                 self.assertIn(zone, zones, tid)
 
 
+class RoadMarkTests(unittest.TestCase):
+    """Boost pads and landing zones are painted on the road. Until the rework package after Sprint 6 C03-T16 they were drawn at a fixed height of 2-9 cm: on a raised road the landing zones of
+    Iron Chorus, Machine Reign and Frostfire Run and 13 plain boost pads of four tracks lay up to 30 m below the asphalt, where no driver ever saw them."""
+    @staticmethod
+    def marks(draw, *args):
+        import types
+        out = []
+
+        def cube(name, x, y, z, w, h, d, color, yaw=0, pitch=0):
+            item = types.SimpleNamespace(name=name, x=x, y=y, z=z, w=w, h=h, d=d, rotation_euler=(pitch, 0, yaw))
+            out.append(item)
+            return item
+        draw(*args, cube)
+        return out
+
+    def road_under(self, track, x, z, near):
+        """Height of the road below a point: the segment around node `near` whose axis passes closest."""
+        points, best = track['points'], (math.inf, 0)
+        for k in range(near - 3, near + 16):
+            a, b = points[k % len(points)], points[(k + 1) % len(points)]
+            dx, dz = b['x'] - a['x'], b['z'] - a['z']
+            u = max(0, min(1, ((x - a['x']) * dx + (z - a['z']) * dz) / (dx * dx + dz * dz)))
+            best = min(best, (math.hypot(x - a['x'] - dx * u, z - a['z'] - dz * u), a.get('y', 0) + (b.get('y', 0) - a.get('y', 0)) * u))
+        return best[1]
+
+    def check_on_the_road(self, tid, track, item, near):
+        """The top of every mark is above the asphalt at its four corners and in its middle, and nowhere more than 16 cm over it. Blender axes: x east, y south, z up."""
+        rx, ry, rz = item.rotation_euler
+        cx, sx, cy, sy, cz, sz = math.cos(rx), math.sin(rx), math.cos(ry), math.sin(ry), math.cos(rz), math.sin(rz)
+        for side, ahead in ((0, 0), (-1, -1), (-1, 1), (1, -1), (1, 1)):
+            px, py, pz = side * item.w / 2, -ahead * item.d / 2, item.h / 2       # the cube's local depth runs along -y
+            py, pz = cx * py - sx * pz, sx * py + cx * pz
+            px, pz = cy * px + sy * pz, -sy * px + cy * pz
+            px, py = cz * px - sz * py, sz * px + cz * py
+            x, z = item.x + px, item.z - py
+            over = item.y + pz - self.road_under(track, x, z, near)
+            self.assertTrue(.005 < over < .16, f'{tid}: {item.name} lies {over:.3f} m over the road at node {near} (corner {side}, {ahead})')
+
+    def test_boost_pads_lie_on_the_road(self):
+        import circuit_features
+        for tid, track, _ in tracks():
+            for pad in track['boost_pads']:
+                items = self.marks(circuit_features.boost_pad, track, pad)
+                self.assertGreaterEqual(len(items), 5, tid)
+                for item in items:
+                    self.check_on_the_road(tid, track, item, pad['node'])
+
+    def test_no_plate_lies_in_another(self):
+        """A plain pad next to an ember pad or a perfect landing zone is painted narrower instead of through it, and stays inside the radius in which it boosts."""
+        import circuit_features
+        narrow = set()
+        for tid, track, _ in tracks():
+            plates = []
+            for pad in track['boost_pads']:
+                plate = self.marks(circuit_features.boost_pad, track, pad)[0]
+                plates.append((pad['id'], plate.x, plate.z, plate.w, plate.d, plate.rotation_euler[2]))
+                if not (pad.get('kind') or pad.get('length')):
+                    x, z, _ = circuit_features.node_frame(track, pad['node'], 0, pad.get('offset', 0))
+                    self.assertLessEqual(math.hypot(plate.x - x, plate.z - z) + plate.w / 2, pad['radius'], tid + ' ' + pad['id'])
+                    self.assertGreater(plate.w, 4.5, tid + ' ' + pad['id'])
+                    narrow |= {pad['id']} if plate.w < 6.99 else set()
+            for zone in track['landing_zones']:
+                if zone['boost_strength'] > 0:
+                    x, z, yaw = circuit_features.node_frame(track, zone['node'], (zone['start'] + zone['finish']) / 2, zone['offset'])
+                    plates.append((zone['id'], x, z, zone['width'], zone['finish'] - zone['start'], yaw))
+            for i, (a, ax, az, aw, ad, yaw) in enumerate(plates):
+                for b, bx, bz, bw, bd, _ in plates[i + 1:]:
+                    dx, dz = bx - ax, bz - az
+                    ahead, side = abs(dx * math.sin(yaw) + dz * math.cos(yaw)), abs(dx * math.cos(yaw) - dz * math.sin(yaw))
+                    self.assertFalse(ahead < (ad + bd) / 2 and side < (aw + bw) / 2 - .02, f'{tid}: {a} is painted through {b}')
+        self.assertEqual(narrow, {'flank_boost', 'maw_boost', 'leap_boost'})
+
+    def test_landing_zones_lie_on_the_road(self):
+        import circuit_features
+        for tid, track, _ in tracks():
+            items = self.marks(circuit_features.landing_strips, track)
+            if any(l['id'].startswith('landing_mark') for l in track['landmarks']):
+                self.assertEqual(items, [], tid + ': landing models of its own, no second paint below them')
+                continue
+            self.assertGreaterEqual(len(items), 11, tid + ': a plate, eight chevron bars and two bounds')
+            node = track['landing_zones'][0]['node']
+            for item in items:
+                self.check_on_the_road(tid, track, item, node)
+
+
 class SolidPropTests(unittest.TestCase):
     def test_no_solid_prop_stands_in_the_way_without_collision(self):
         """The ghost-object rule: a big solid prop (flame tower, press frame, gate leg, crystal) that reaches a metre inside the barrier line has collision boxes."""

@@ -34,7 +34,9 @@ from layout_path import distance
 # (chord s, lateral from the chord, height above the blended road, AI speed); a height of None follows the main road under the deck (`road_height`), flush with it, where the deck lies over
 # the road: the head (the lane peels off on the road level, the climb starts at s = 30 where the road's edge has turned away) and the tail (from s = 136 the deck runs flush over the road's
 # inner lane into the merge). The climb and the descent are about 20 % grades, the same as before.
-HIGH = dict(id='high_road', lane=8.0, width=8.0, entry_width=11.5, entry_u=.9, mouth=14.0, confirm_gate=4, flush_step=4.0,
+# confirm_gate: gate 9 (s = 38 m) is the first one wholly beside the Low Road; gate 4 reached 9.8 m onto it, so a kart in the inner lanes of the wide fork "entered" the High Road and
+# got the tyre damage of a failed shortcut (rework package after C03-T16; the rule: tests/track_elements.lua).
+HIGH = dict(id='high_road', lane=8.0, width=8.0, entry_width=11.5, entry_u=.9, mouth=14.0, confirm_gate=9, flush_step=4.0,
             profile=((30.0, 9.5, None, 20.0), (38.0, 10.0, 1.5, 19.5), (54.0, 9.0, 4.8, 18.5), (78.0, 10.0, 9.6, 17.5), (90.0, 6.0, 8.2, 17.5), (102.0, 0.5, 6.0, 18.0), (114.0, -4.5, 3.7, 18.5),
                      (126.0, -8.0, 1.5, 18.5), (136.0, -8.0, None, 19.0), (150.0, -4.0, None, 19.5), (162.0, 0.0, None, 20.0), (172.0, 5.0, None, 20.5)))
 LEAP = dict(id='hellfire_leap', lane=-8.0, width=9.0, entry_width=12.0, gate=14.0, mouth=16.0, flush=30.0, climb=(30.0, 66.0), deck=0.0, ramp=(66.0, 78.0), ramp_height=2.6,

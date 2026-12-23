@@ -3871,8 +3871,8 @@
    "entry_gate": 14,
    "kind": "bridge",
    "timeout": 8,
-   "exit_strength": 6,
-   "exit_duration": 0.6,
+   "exit_strength": 9,
+   "exit_duration": 1.1,
    "reward": "step",
    "label": "BACKSTAGE STEP",
    "ai_trait": "jump_confidence",
@@ -10634,11 +10634,11 @@
    "id": "pit_wall_41",
    "asset": "assets/processed/metal/iron-pit-wall-c.glb",
    "position": {
-    "x": -30.592,
+    "x": -30.548,
     "y": 0.0,
-    "z": -80.389
+    "z": -80.35
    },
-   "yaw": 0.9443
+   "yaw": 1.0329
   },
   {
    "id": "pit_wall_42",
@@ -10664,11 +10664,11 @@
    "id": "pit_wall_44",
    "asset": "assets/processed/metal/iron-pit-wall-a.glb",
    "position": {
-    "x": -36.01,
+    "x": -35.975,
     "y": 0.0,
-    "z": 55.942
+    "z": 55.957
    },
-   "yaw": 1.9832
+   "yaw": 1.9205
   },
   {
    "id": "pit_wall_45",
@@ -10684,11 +10684,11 @@
    "id": "pit_wall_46",
    "asset": "assets/processed/metal/iron-pit-wall-c.glb",
    "position": {
-    "x": -31.38,
+    "x": -31.526,
     "y": 0.0,
-    "z": 66.98
+    "z": 67.027
    },
-   "yaw": 1.7022
+   "yaw": 1.8243
   },
   {
    "id": "pit_wall_47",

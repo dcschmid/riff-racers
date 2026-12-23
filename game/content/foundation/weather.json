@@ -748,7 +748,6 @@
       {"node": 76, "lateral": -5.98, "radius": 2.72, "aspect": 1.82, "thr": 0.29},
       {"node": 81, "lateral": -5.6, "radius": 3.6, "aspect": 1.63, "thr": 0.45},
       {"node": 98, "lateral": 3.67, "radius": 2.9, "aspect": 1.62, "thr": 0.83},
-      {"node": 105, "lateral": -3.28, "radius": 3.62, "aspect": 1.36, "thr": 0.35},
       {"node": 137, "lateral": -4.12, "radius": 2.32, "aspect": 1.29, "thr": 0.26},
       {"node": 165, "lateral": 4.32, "radius": 2.58, "aspect": 1.63, "thr": 0.54},
       {"node": 198, "lateral": 4.66, "radius": 2.24, "aspect": 1.41, "thr": 0.73},

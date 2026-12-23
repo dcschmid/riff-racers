@@ -14,7 +14,7 @@ LEFT of the start straight (negative lateral from the straight), the pocket betw
 import math
 from tracks.cathedral_pit import PIT
 from pit_data import at_s, arclength, headings, barrier_distance
-from pit_dress import right_xz, Lane, put, pylon_boxes, team_stands, mouth_sign
+from pit_dress import right_xz, Lane, put, pylon_boxes, team_stands, mouth_sign, wall_modules
 
 GARAGE_DEPTH = 8.2
 FRONT = PIT['lane'] / 2 + PIT['apron']                        # lateral of the counter wall face: 9.2 m
@@ -47,8 +47,7 @@ def wall_pieces(P, ctx, lane):
                     u = max(0.0, min(1.0, s / ln))
                     return a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u, math.atan2(b[0] - a[0], b[1] - a[1])
                 s -= ln
-        n = max(1, round((hi - lo) / 6.0))
-        pieces = [point(lo + (i + .5) * (hi - lo) / n) for i in range(n)]
+        pieces = wall_modules(pts, point, lo, hi)
         stands = team_stands(P, lane, 'cath-pit-stand', [(x, z, d - math.pi / 2) for x, z, d in pieces], PIT['pitch'], PIT['bays']) if run['side'] > 0 else set()
         for i, (x, z, d) in enumerate(pieces):
             if run['side'] < 0 and bays_lo <= lane.nearest_s(x, z) <= bays_hi:
@@ -81,7 +80,7 @@ def garages(P, lane, bays):
         put(P, f'pit_bay_sign_{k + 1}', asset(f'cath-pit-bay-sign-{k + 1}'), sx, sz, face, y=4.98)
     x, z, yaw = lane.at(s0, -(FRONT + GARAGE_DEPTH / 2))
     put(P, 'pit_bay_end', asset('cath-pit-bay-end'), x, z, yaw + math.pi / 2, radius=3.0)         # the gable end toward the entry (local +X = outward)
-    x, z, yaw = lane.at(bays[-1]['s'] + PIT['pitch'] / 2, -(FRONT + GARAGE_DEPTH / 2))
+    x, z, yaw = lane.at(bays[-1]['s'] + PIT['pitch'] / 2 - .01, -(FRONT + GARAGE_DEPTH / 2))        # 1 cm before the end: still on the straight, the merge arc begins there
     put(P, 'pit_bay_end_north', asset('cath-pit-bay-end'), x, z, yaw - math.pi / 2, radius=3.0)   # the same gable at the exit end, turned about so its face looks down the lane toward the exit
     return s0
 

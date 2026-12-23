@@ -85,15 +85,17 @@ for _,l in ipairs(pools) do lowest=math.min(lowest,l.priority) end
 for _,l in ipairs(steel) do
     check(l.priority<lowest,'a puddle pool stays under every authored pool in priority ('..l.priority..' < '..lowest..')')
     check(l.music.energy==0 and l.music.pulse==0,'a puddle pool is static: no pulse, no music entry')
-    check(l.wet_only==true,'a puddle pool fades in with the road wetness (a dry road keeps its colour)')
+    check(type(l.puddle)=='number','a puddle pool belongs to a puddle: it shines as far as that one is filled (a dry road keeps its colour)')
     check(l.color[3]>=l.color[2] and l.color[2]>=l.color[1] and l.color[3]>=.95 and l.color[1]>=.6 and l.color[1]<=.85,'Cold Steel family of the palette (a cool white-blue, never the warning colours)')
-    check(l.intensity>=.7 and l.intensity<=1.1,'restrained: a glint, not a lamp ('..l.intensity..')')
+    check(l.intensity>=.3 and l.intensity<=.5,'restrained: a glint, not a lamp ('..l.intensity..')')
     check(l.radius>=8 and l.radius<=9.5,'the pool is a small patch of light around one puddle ('..l.radius..' m)')
 end
 for _,p in ipairs(list) do
     local best,own=1e9,nil
     for _,l in ipairs(steel) do local h=hyp(l.position[1]-p.x,l.position[3]-p.z); if h<best then best,own=h,l end end
-    check(own and own.position[2]-p.y>=2.5 and own.position[2]-p.y<=4.5,'puddle '..p.node..': its pool light hangs 2.5-4.5 m over the road ('..string.format('%.2f',own and own.position[2]-p.y or -1)..')')
+    check(own and own.puddle==p.node,'puddle '..p.node..': the pool on its place belongs to it')
+    -- (rework package after C03-T16) a mirror image lies between the eye and the light: the old light 3.2 m up glinted metres in front of the water
+    check(own.position[2]-p.y>=.3 and own.position[2]-p.y<=.7,'puddle '..p.node..': its pool light is 0.3-0.7 m over the road ('..string.format('%.2f',own.position[2]-p.y)..')')
     check(best<=.6,'puddle '..p.node..' has its pool on its place (off by '..string.format('%.2f',best)..' m)')
 end
 -- a puddle pool never sits on another puddle's place

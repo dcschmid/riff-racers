@@ -14,7 +14,7 @@ lateral from the straight, the west side), the pocket between the racing barrier
 import math
 from tracks.iron_chorus_pit import PIT
 from pit_data import at_s, barrier_distance
-from pit_dress import Lane, put, pylon_boxes, team_stands, mouth_sign
+from pit_dress import Lane, put, pylon_boxes, team_stands, mouth_sign, wall_modules
 from ghost_colliders import vertices
 
 GARAGE_DEPTH = 8.2
@@ -58,8 +58,7 @@ def wall_pieces(P, ctx, lane):
                     u = max(0.0, min(1.0, s / ln))
                     return a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u, math.atan2(b[0] - a[0], b[1] - a[1])
                 s -= ln
-        n = max(1, round((hi - lo) / 6.0))
-        pieces = [point(lo + (i + .5) * (hi - lo) / n) for i in range(n)]
+        pieces = wall_modules(pts, point, lo, hi)
         stands = team_stands(P, lane, 'iron-pit-stand', [(x, z, d - math.pi / 2) for x, z, d in pieces], PIT['pitch'], PIT['bays']) if run['side'] > 0 else set()
         for i, (x, z, d) in enumerate(pieces):
             if run['side'] < 0 and bays_lo <= lane.nearest_s(x, z) <= bays_hi:

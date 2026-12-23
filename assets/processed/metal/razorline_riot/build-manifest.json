@@ -1,5 +1,5 @@
 {
-  "track_geometry_sha256": "aaabbaa21dd38157746373d85ae22481d2aab88d004f2a3b76dfaf4cf1cd4808",
+  "track_geometry_sha256": "f22bfb57a38f9b59d0a93740cb4d7df928807dce86bbb80ce1f3998632611b0e",
   "landmark_sources_sha256": {
     "assets/processed/metal/iron-barrier-a.glb": "cc34de347d9b2513fb806da15cf64932edda2818f3742ee809f9567f2044328b",
     "assets/processed/metal/iron-flame-grate.glb": "21fc9b8c453e6df3cffa4d05c7a50de111b4d3dc78e497d193fc0b94316fb163",
@@ -110,18 +110,18 @@
     "assets/processed/metal/riot-tyres.glb": "694c7b47b4176df1551e790c0da59b6d2517ed29a77f9f79ad6c0241f321aa21",
     "assets/processed/metal/riot-yard-a.glb": "51795e30439802c6ca7111678ae9debb2e8688fb613f6ec23453255f806223a2"
   },
-  "builder_sha256": "ddd1fd38a778caf115ac059fff873aa53accffb7a8779103fdcecb7f57153550",
+  "builder_sha256": "d42267f1d201fcf422017a622989c274c245d50fe69141520a167929a39d4ed8",
   "props_sha256": "08443287beb342e7560007490ba65ba4b36263a4b7c4da6456c379bc1c83b9b3",
   "generator_sha256": "fc834f0af98e6f7ea72c326feb6208e1b814aa4ae56376cc86074fe17bbeb1a4",
   "modules_sha256": {
-    "circuit_features": "29b144d9d3a65251820b4cf5e02ffd14ba8d30aff9a6f861607771bd9cd386a2",
+    "circuit_features": "88510e2f5355cdf9f495a4bd27e73117b11077aedd5f4ac50920af58f6296458",
     "circuit_chunks": "7035600792a18bbb0ae6c3a0dfb61073429fbf002ce6b4d28af9819dd7843de9",
     "circuit_wear": "1a06c996f1f9a618e0a3e033347e4abc35f05d006d5ef0f9325e6e3712faf1c5",
     "circuit_masonry": "f6c7f87f5143d2e44024cee38574b18557cf6b14bd676cd1774bd8df769a8890",
     "track_geometry": "55333feb0636db529143082c3ebb5b52de7a25a7a206b9d8ef39a26da12f1bf1"
   },
   "chunk_triangles": {
-    "c01_arena": 282284,
+    "c01_arena": 282924,
     "c02_alley": 186200,
     "c03_alley": 70186,
     "c04_bridge": 86112,
@@ -135,7 +135,7 @@
     "c12_ring": 91358,
     "c13_ring": 82068,
     "c14_finale": 193386,
-    "c15_finale": 240294,
+    "c15_finale": 240750,
     "ground": 12,
     "far_ne": 32064,
     "far_nw": 27960,

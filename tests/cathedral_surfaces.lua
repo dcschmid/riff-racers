@@ -1,6 +1,6 @@
 -- Cathedral Circuit SURFACES, WEATHER AND READABILITY (Sprint 6 C03-T14). Nothing here is a second weather engine or a new grip: it pins what the track's surfaces are today and that every place
 -- where the road can lose grip is announced before the kart gets there.
---   * the grip sources of the track are exactly: the weather road (global, a rain ladder that ENDS at `rain`: no heavy rain, no snow, no day and night), the 16 puddles, the two Stage Fog
+--   * the grip sources of the track are exactly: the weather road (global, a rain ladder that ENDS at `rain`: no heavy rain, no snow, no day and night), the 15 puddles, the two Stage Fog
 --     fields (H2) and the Stone Drips field (H4) (docs/grip-contract.md); stone, ramps, galleries and the two cuts change sound and look, never grip (`grip_zones` is absent)
 --   * a puddle is aquaplaning above 17 m/s: it lies inside the road, under no roof (the nave keeps its road drier), clear of every hazard footprint, ramp, landing, pad and the pit mouth, and never on the pit lane
 --   * the planner spread the fill thresholds up to .86, but this track's wettest road is .85 (`rain`): a puddle fills with smooth(thr, thr + fill_span, wetness), so three of them (nodes 98, 237 and 248)
@@ -62,12 +62,14 @@ check(#grates==3 and #fog==2 and #drips==1,'three grates: two Stage Fog (H2), on
 -- 3. The puddles
 local list=puddles.build(track)
 local data=weather.puddles.cathedral_of_ash
-check(#data==16 and #list==16,'the Cathedral Circuit has 16 puddles ('..#list..')')
+check(#data==15 and #list==15,'the Cathedral Circuit has 15 puddles ('..#list..')')
 -- Engine races (12 karts, rain): water on the outside of the first bend after nave_boost threw karts into the outer wall at node 31 (20 hard hits in three races, 0 without it).
 for _,p in ipairs(list) do check(p.node<20 or p.node>40,'no standing water in the bend after nave_boost (nodes 20-40), found one at '..p.node) end
 -- (C03-T16) Two long engine races in rain (headliner 7 laps, legendary set 11): puddle 179 lay 15 m before the fallen column (node 180, `debris_3`) on the same side; a kart in each aquaplaned there (27 and 24 m/s), hit the
 -- column (impact 15 and 19) and was set back. No standing water on the run to it.
 for _,p in ipairs(list) do check(p.node<170 or p.node>181,'no standing water on the run to the fallen column (nodes 170-181), found one at '..p.node) end
+-- (Rework package after C03-T16) Puddle 105 pushed karts into the wall of the ring in three of eight rain races of the acceptance (four hits, no reset).
+for _,p in ipairs(list) do check(p.node<100 or p.node>112,'no standing water before the ring bend at nodes 105-112, found one at '..p.node) end
 local roof=shelter.build('cathedral_of_ash')
 check(#roof==1,'one roofed place: the nave')
 local dead={}

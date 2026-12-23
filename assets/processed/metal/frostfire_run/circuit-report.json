@@ -1,7 +1,7 @@
 {
   "c01_start": {
-    "objects": 496,
-    "triangles": 70649
+    "objects": 527,
+    "triangles": 71021
   },
   "c02_fang": {
     "objects": 160,
@@ -56,8 +56,8 @@
     "triangles": 34436
   },
   "c15_collapse": {
-    "objects": 287,
-    "triangles": 22595
+    "objects": 290,
+    "triangles": 22631
   },
   "c16_valhalla": {
     "objects": 184,
@@ -68,12 +68,12 @@
     "triangles": 28161
   },
   "c18_valhalla": {
-    "objects": 270,
-    "triangles": 30634
+    "objects": 312,
+    "triangles": 31138
   },
   "c19_pit": {
-    "objects": 146,
-    "triangles": 27457
+    "objects": 147,
+    "triangles": 27469
   },
   "ground": {
     "objects": 1,

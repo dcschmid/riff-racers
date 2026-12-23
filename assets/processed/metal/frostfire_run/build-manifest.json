@@ -1,5 +1,5 @@
 {
-  "track_geometry_sha256": "45dac939a80dff3ecb66d76255f67909fea69cca1b8c6c791570c00996a1ca9c",
+  "track_geometry_sha256": "ccee70bc832d706edeae2805db011a622a183af959373231328b22010c074d49",
   "landmark_sources_sha256": {
     "assets/processed/metal/ff-banner-a.glb": "5e23d359373618c0d894a99aa5bc399328f72263c3280f445f11fdc0bc8373b0",
     "assets/processed/metal/ff-banner-b.glb": "4cbac983a39adf7542eaef0f9d1d8ef22bf3252361cb31640adfff581f56db6a",
@@ -134,18 +134,18 @@
     "assets/processed/metal/tf-pit-display.glb": "0e3d6464345522d42c0e0ca4626f1f6c78ff3c0fa8d7f8295c8c5dac0459e2ce",
     "assets/processed/metal/tf-pit-tyres.glb": "c299db3dbd3b55aab15a0fd3db5f9fa75ea3f3138135ec303193ff8e2e48c87d"
   },
-  "builder_sha256": "ddd1fd38a778caf115ac059fff873aa53accffb7a8779103fdcecb7f57153550",
+  "builder_sha256": "d42267f1d201fcf422017a622989c274c245d50fe69141520a167929a39d4ed8",
   "props_sha256": "08443287beb342e7560007490ba65ba4b36263a4b7c4da6456c379bc1c83b9b3",
   "generator_sha256": "fc834f0af98e6f7ea72c326feb6208e1b814aa4ae56376cc86074fe17bbeb1a4",
   "modules_sha256": {
-    "circuit_features": "29b144d9d3a65251820b4cf5e02ffd14ba8d30aff9a6f861607771bd9cd386a2",
+    "circuit_features": "88510e2f5355cdf9f495a4bd27e73117b11077aedd5f4ac50920af58f6296458",
     "circuit_chunks": "7035600792a18bbb0ae6c3a0dfb61073429fbf002ce6b4d28af9819dd7843de9",
     "circuit_wear": "1a06c996f1f9a618e0a3e033347e4abc35f05d006d5ef0f9325e6e3712faf1c5",
     "circuit_masonry": "f6c7f87f5143d2e44024cee38574b18557cf6b14bd676cd1774bd8df769a8890",
     "track_geometry": "55333feb0636db529143082c3ebb5b52de7a25a7a206b9d8ef39a26da12f1bf1"
   },
   "chunk_triangles": {
-    "c01_start": 70649,
+    "c01_start": 71021,
     "c02_fang": 21539,
     "c03_fang": 20955,
     "c04_fang": 23890,
@@ -159,11 +159,11 @@
     "c12_collapse": 25092,
     "c13_collapse": 36265,
     "c14_collapse": 34436,
-    "c15_collapse": 22595,
+    "c15_collapse": 22631,
     "c16_valhalla": 26978,
     "c17_valhalla": 28161,
-    "c18_valhalla": 30634,
-    "c19_pit": 27457,
+    "c18_valhalla": 31138,
+    "c19_pit": 27469,
     "ground": 12,
     "far_ne": 4282,
     "far_nw": 8873,

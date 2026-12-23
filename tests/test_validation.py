@@ -45,8 +45,8 @@ class ContentValidation(unittest.TestCase):
                 track=copy.deepcopy(self.track); track['shortcuts'][0][key]=value
                 self.assertTrue(any(message in e for e in validator.validate(track,self.registry)))
 
-    def test_only_a_route_with_its_own_kicker_may_trade_distance_for_air(self):
-        # Sprint 6 I01-T08: Backstage Step is 2 % shorter than the road and legal only because the step_kicker sits on it
+    def test_only_the_backstage_step_with_its_kicker_may_trade_distance_for_air(self):
+        # Sprint 6 I01-T08: Backstage Step is 2 % shorter than the road and legal only because the step_kicker sits on it; the exception is this one route's (2026-12-23)
         message='no distance advantage'
         def errors(track): return [e for e in validator.validate(track,self.registry) if e.startswith('backstage_step') and message in e]
         self.assertEqual(errors(self.track),[])
@@ -55,6 +55,11 @@ class ContentValidation(unittest.TestCase):
         longer=copy.deepcopy(self.track); route=next(r for r in longer['shortcuts'] if r['id']=='backstage_step')
         mid=route['points'][len(route['points'])//2]; route['points'].insert(len(route['points'])//2,dict(mid,x=mid['x']+6.0))
         self.assertTrue(errors(longer),'a kicker route longer than the road is still rejected')
+        renamed=copy.deepcopy(self.track)
+        for item in renamed['shortcuts']+renamed['ramps']:
+            for key in ('id','route'):
+                if item.get(key)=='backstage_step': item[key]='another_step'
+        self.assertTrue(any(e.startswith('another_step') and message in e for e in validator.validate(renamed,self.registry)),'a ramp of its own is no licence for another route')
 
     def test_route_endpoints_sit_on_the_road_or_in_the_lane_the_route_declares(self):
         """Frostfire Run's routes start in a lane of the widened road (`start_lane`): the validator accepts that, and nothing else off the road's centre line."""

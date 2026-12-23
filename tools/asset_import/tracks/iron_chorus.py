@@ -110,7 +110,7 @@ def backstage_step(ctx):
     rise = b.get('y', 0) - a.get('y', 0)
     rows = [row if row[2] or k in (0, len(rows) - 1) else (row[0], row[1], round(.025 - rise * row[0], 3)) + tuple(row[3:]) for k, row in enumerate(rows)]
     route = ctx.route('backstage_step', 'BACKSTAGE STEP', c['entry'], c['exit'], rows, c['width'],
-                      kind='bridge', timeout=8, exit_strength=6, exit_duration=.6, reward='step', label='BACKSTAGE STEP', ai_trait='jump_confidence',
+                      kind='bridge', timeout=8, exit_strength=9, exit_duration=1.1, reward='step', label='BACKSTAGE STEP', ai_trait='jump_confidence',
                       entry_width=c['entry_width'], entry_u=c['gate'] / c['mouth'], ai_min_speed=c['ai_min_speed'], deck_pit=dict(c['pit']))
     route['openings'] = ctx.corridor_walls(route, 1.4)
     route['confirm_gate'] = confirm_gate(ctx, route)

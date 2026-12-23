@@ -329,7 +329,9 @@ checkpoints stay (the route's entry gate is gate 14; from gate 13 to the mouth t
 kart lands cleanly on the platform (0 wall contacts; air 0.53 s at 15 m/s, 0.38 s at 22 m/s, 0.35 s at 25 m/s); at 14 m/s and below
 it drops into the trench, stops at the end wall and the off-track watchdog recovers it (route failed, about 3-10 s lost). The road
 beside it stays free (`road`, `road18`: 0 wall contacts). Clean, the route saves about 0.4 s at 22 m/s (7.60 s against 7.97 s on the
-road to the next gate); in the 12-driver AI census the gain was 0.3-0.56 s per pass with no AI failure. The AI takes it from
+road to the next gate). In four whole 12-driver races the gain was only 0.13 s per pass on average (0.06-0.29), too little
+for the risk, so on 2026-12-23 the exit boost went from 6 m/s for 0.6 s to 9 m/s for 1.1 s, the strength of the two Cathedral cuts: 0.40 s per pass on average (0.18 s in the
+11-lap legendary race, 0.51-0.62 s in the three shorter ones), 250 passes, no AI failure. The AI takes it from
 18 m/s (`ai_min_speed`, trait `jump_confidence`) and sometimes backs out at the mouth (the existing launch-fault roll for jump routes).
 The slag conveyor beside the route (`forge_set_2`) stands 5 m further out than the other forge conveyors so its posts clear the
 trench; its belt head still reaches over the route's outer edge, 6 m above the deck line.
@@ -345,7 +347,7 @@ is slower than the main road.
 | --- | --- | ---: | ---: | ---: | --- | ---: |
 | `amp_cut` FOUNDRY LANE (the old Amp Cut; S between walls, Sprint 6 I01-T05) | 88 -> 120 | 6.4 m | 151 m | 119 m | 5 m/s, 0.5 s | 8 Groove per lap |
 | `backstage_cut` BACKSTAGE BRIDGE (the old Backstage Cut; open deck over a pit, Sprint 6 I01-T06) | 268 -> 300 | 5.6 m | 157 m | 100 m | 6 m/s, 0.6 s | 16 Groove per lap |
-| `backstage_step` BACKSTAGE STEP (jump J2 over a cable trench, Sprint 6 I01-T08; see above) | 233 -> 250 | 5.6 m | 82 m | 80 m | 6 m/s, 0.6 s | 10 Groove per lap |
+| `backstage_step` BACKSTAGE STEP (jump J2 over a cable trench, Sprint 6 I01-T08; see above) | 233 -> 250 | 5.6 m | 82 m | 80 m | 9 m/s, 1.1 s | 10 Groove per lap |
 
 **BACKSTAGE BRIDGE: the Backstage Cut became an open service bridge (Sprint 6 I01-T06)**: before, the route was a walled
 ground corridor with four stage crates as a slalom. The package asked for a second shortcut with its own risk, an elevated
@@ -553,6 +555,13 @@ the crate slalom and the real beginner time remain to be confirmed by playtestin
   emissive parts must not use the amber accent colour (r > .75, g > .28, b < .15) or the music breathing dims them.
 - Lighting: `game/worlds/metal/iron_chorus_overlay.lua` (bright daylight key, violet shade, warm haze, practical light pools on
   the stage, presses, furnaces, jump arch and backstage hall); sky: `sky-iron-chorus` cubemap (`game/render/iron-day.cubemap`).
+
+## Rework after the track packages (2026-12-23)
+
+* **Marks on the road.** Boost pads and landing zones are now painted on the surface of the road (`circuit_features.boost_pad`, `landing_strips`, `road_under`); until then plain pads and landing zones had a fixed height of 1-9 cm and lay invisible under every raised road. Here that was the landing zone of the Iron Leap; nobody had seen it although it always paid its boost.
+* **Backstage Step** pays 9 m/s for 1.1 s instead of 6 m/s for 0.6 s after a clean run (see "Backstage Step"). The 5 % rule for route lengths in `tools/validation/validate.py` has one named exception, this route.
+* **Pit wall.** Where the wall line turns a corner the 6 m module lies on the chord (`pit_dress.wall_modules`); one module stood 0.72 m beside its collision wall.
+* **AI.** A kart that yields to a neighbour holds its own place, now clamped to the road (`game/core/ai/driver.lua`, `traffic.lua`). Pushed wide it used to run along the shoulder and was set back after 3 s (nodes 43 to 56 in rain).
 
 ## Performance
 

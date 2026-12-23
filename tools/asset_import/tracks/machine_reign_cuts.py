@@ -31,7 +31,8 @@ TUNNEL = dict(id='maintenance_cut', width=5.6, entry_width=9.0, entry_u=.8, conf
               speeds=(20, 19, 17.5, 17.5, 18.5, 19.5, 20.5, 21))
 BRIDGE = dict(id='broken_bridge', width=5.8, entry_width=9.0, gate=10.2, mouth=12.0, kink=((16.0, -1.4), (24.0, -.6)), climb=(30.0, 52.0), deck=2.0,
               ramp=(52.0, 60.0), ramp_height=1.9, ramp_width=5.0, impulse=9.2, gap=(60.0, 82.0), platform=(82.0, 96.0), descent=17.0,
-              ai_min_speed=17.0, confirm_gate=4)
+              ai_min_speed=17.0, confirm_gate=6)        # gate 6 is the first one wholly beside the road: gate 4 reached 3.9 m and gate 5 1.0 m onto it, a kart that ran wide on the loop
+                                                       # crossed them, "entered" the cut and got the tyre damage of a failed one (rework package after C03-T16; the rule: tests/track_elements.lua)
 
 
 def chord(ctx, a_key, b_key):

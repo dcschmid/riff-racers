@@ -65,6 +65,31 @@ def stands_clear(P, name, x, z, yaw):
     return True
 
 
+def wall_modules(pts, point, lo, hi, module=6.0):
+    """[(x, z, heading)] of the straight wall modules along a pit wall line, `point(s)` = position and heading at s metres. Where the line turns a corner inside a module (more than
+    8 degrees at one point: the end of the funnel meets the merge arc) the module lies on the chord through the corner, half way out to it: turned like the line at its own middle it
+    stood up to 1 m beside the collision wall, in the lane, and a kart drove through that end (Frostfire and Cathedral, found by `collision_audit.ghost_solids`)."""
+    s, corners = 0.0, []
+    for a, b, c in zip(pts, pts[1:], pts[2:]):
+        s += math.hypot(b[0] - a[0], b[1] - a[1])
+        turn = math.atan2(c[0] - b[0], c[1] - b[1]) - math.atan2(b[0] - a[0], b[1] - a[1])
+        if abs(math.atan2(math.sin(turn), math.cos(turn))) > math.radians(8):
+            corners.append((s, b))
+    n = max(1, round((hi - lo) / module))
+    out = []
+    for i in range(n):
+        mid = lo + (i + .5) * (hi - lo) / n
+        x, z, d = point(mid)
+        inside = [c for c in corners if abs(c[0] - mid) < module / 2 - .2]
+        if inside:
+            (ax, az, _), (bx, bz, _) = point(mid - module / 2), point(mid + module / 2)
+            d, (_, (cx, cz)) = math.atan2(bx - ax, bz - az), inside[0]
+            off = ((cx - ax) * math.cos(d) - (cz - az) * math.sin(d)) / 2                     # half the distance of the corner from the chord
+            x, z = (ax + bx) / 2 + off * math.cos(d), (az + bz) / 2 - off * math.sin(d)
+        out.append((x, z, d))
+    return out
+
+
 def team_stands(P, lane, name, pieces, pitch, bays):
     """Which pieces of a road-side wall run give way to a team stand: the piece nearest to every second bay post (6 stands for 12 bays), or the next free one (up to a bay away) when something
     already stands in the pocket there. `pieces` = [(x, z, yaw of the stand)]; a run that does not reach a post keeps its wall there."""
