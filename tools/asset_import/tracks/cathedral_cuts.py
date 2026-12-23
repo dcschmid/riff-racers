@@ -45,7 +45,7 @@ CLOISTER = dict(id='cloister_cut', width=5.2, entry_width=9.0, entry_u=.85, conf
                 merge=((-3, 6.0), (-2, 5.3)))
 GALLERY = dict(id='broken_gallery', width=5.8, entry_width=9.0, gate=10.2, mouth=12.0, kink=((16.0, -1.4), (24.0, -.6)), climb=(30.0, 52.0), deck=4.0,
                ramp=(52.0, 60.0), ramp_height=1.9, ramp_width=5.0, impulse=9.2, gap=(60.0, 82.0), platform=(82.0, 96.0), descent=17.0,
-               ai_min_speed=17.0, confirm_gate=4, merge=((-2.9, -4.3),),
+               ai_min_speed=17.0, confirm_gate=5, merge=((-2.9, -4.3),),      # gate 5 is the first one wholly beside the road (C03-T16; gate 4 reached 2.4 m onto it: a kart that ran wide was charged with a failed shortcut)
                arches=(37.5, 42.0, 46.5, 93.5))      # chord metres of the choir arches: three on the climb (the last one 14 m before the lip; further up the right pier would stand on the main barrier line, the road bulges towards the chord there), one at the end of the landing platform (never over the descent: the merge stays in view)
 
 

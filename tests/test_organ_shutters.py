@@ -140,7 +140,7 @@ class OrganShutterPlacement(unittest.TestCase):
         weather = json.loads((ROOT / 'game/content/foundation/weather.json').read_text())
         nodes = [p['node'] for p in weather['puddles']['cathedral_of_ash']]
         self.assertNotIn(345, nodes)
-        self.assertEqual(len(nodes), 17)          # C03-T12: puddle 381 left the footprint window of the Stone Drips (19 -> 18); C03-T14: 28 threw karts into the wall (18 -> 17)
+        self.assertEqual(len(nodes), 16)          # C03-T12: puddle 381 left the footprint window of the Stone Drips (19 -> 18); C03-T14: 28 threw karts into the wall (18 -> 17); C03-T16: 179 threw karts into the fallen column (17 -> 16)
         blocked = puddle_plan.blocked_nodes(TRACK, len(POINTS))
         self.assertTrue(all(n not in blocked for n in nodes), [n for n in nodes if n in blocked])
         for n in range(338, 347):

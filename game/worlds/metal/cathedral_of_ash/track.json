@@ -3664,7 +3664,7 @@
    "entry_u": 0.85,
    "entry_width": 9.0,
    "ai_min_speed": 17.0,
-   "confirm_gate": 4,
+   "confirm_gate": 5,
    "end_lane": -4.3,
    "openings": [
     {
@@ -19189,26 +19189,6 @@
     "pulse": 0.0
    },
    "puddle": 165
-  },
-  {
-   "position": [
-    213.32,
-    8.55,
-    96.7
-   ],
-   "color": [
-    0.78,
-    0.84,
-    0.96
-   ],
-   "radius": 9.0,
-   "intensity": 0.4,
-   "priority": 1.4,
-   "music": {
-    "energy": 0.0,
-    "pulse": 0.0
-   },
-   "puddle": 179
   },
   {
    "position": [
