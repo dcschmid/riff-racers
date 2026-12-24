@@ -61,7 +61,7 @@ class Gate(unittest.TestCase):
         approved_masters = {k for k, m in config['masters'].items() if m.get('review_note', '').startswith('owner listening 2026-11-23')}
         music_rows = {r['runtime_file'] for r in rows if r['kind'] == 'music'}
         self.assertEqual({c['asset'].lstrip('/') for c in config['cues'].values() if c['master'] in approved_masters}, music_rows)
-        self.assertEqual((21, 7), (len(sfx), len(music_rows)))
+        self.assertEqual((21, 3), (len(sfx), len(music_rows)))                                    # the four final-lap pieces of S4-08 went with their songs (SOUND-01, 2026-12-23)
         for r in rows:
             self.assertEqual('PASS', r['qa_result'], r['asset_id'])
             self.assertTrue(r['listening_approval'].startswith('2026-11-23: "'), r['asset_id'])        # the technical pass alone never gets an asset in
@@ -155,17 +155,8 @@ class Gate(unittest.TestCase):
 
     def test_nothing_is_wired_to_a_game_event_by_this_package_except_the_music_data(self):
         music_json = json.loads(ag.MUSIC.read_text())
-        for t in ('iron_chorus', 'razorline_riot', 'cathedral_of_ash', 'frostfire_run'):
+        for t in ('iron_chorus', 'razorline_riot', 'cathedral_of_ash', 'machine_reign', 'frostfire_run'):
             self.assertEqual('%s_final_lap' % t, music_json['tracks'][t]['final_lap'])
-        # S4-29 round 4: Iron Chorus's cue and Thunderforge's second cue are PROVISIONAL (built in on the owner's instruction before listening): not approved, not in approved-assets.csv; the cue the owner
-        # heard for Thunderforge stays in the build as the fallback
-        self.assertEqual('machine_reign_final_lap_v2', music_json['tracks']['machine_reign']['final_lap'])
-        self.assertEqual('reviewed', music_json['masters'][music_json['cues']['machine_reign_final_lap']['master']]['review_status'])
-        for key in ('iron_chorus_final_lap', 'machine_reign_final_lap_v2'):
-            master = music_json['masters'][music_json['cues'][key]['master']]
-            self.assertEqual('provisional', master['review_status'], key)
-            self.assertTrue(master['review_note'].startswith('owner instruction 2026-11-26'), key)
-            self.assertNotIn('listening', master['review_note'].split(':')[0], key)
         # S4-27 wired the three crowd swells: the ONE place that plays them is game/core/audio/crowd.lua (the trigger of the swell, the wall sounds are in contact.lua STYLES, the pit sounds in pit.lua)
         wired = {p.relative_to(ROOT).as_posix() for p in (ROOT / 'game/core').rglob('*.lua') if 'crowd_start_swell' in p.read_text()}
         self.assertEqual({'game/core/audio/crowd.lua'}, wired)

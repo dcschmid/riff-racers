@@ -50,7 +50,7 @@ Full report: [../iron-chorus-gameplay-pass.md](../iron-chorus-gameplay-pass.md).
   grates, flat paint would float on the grade) and the barrier stays closed (`metal_props.piston_mouths`).
   Sound: its own sizzle from one CC0 field recording (Freesound 436470, a hot shovel in water; L38): `grate_warm` crackles while it warns, `grate_hiss` hisses as it goes live
   (ambience cue set `grate`, not the steam vent, which the stage jets play cue-free on a 10-beat cycle: rule R11), and the player's tyres hiss (`grate_sizzle`, `feedback.lua`
-  on `grate_enter`) when the kart drives onto a glowing grate. Not yet heard by the owner.
+  on `grate_enter`) when the kart drives onto a glowing grate. Heard and approved by the owner on 2026-12-23.
 - **Scaffold Sweeps (Sprint 6 I01-T11, H3): a light wave down the guitar body.** `scaffold_sweep_1` (node 164, at the first light mast of the body) and `scaffold_sweep_2`
   (node 174, at the third mast, 57 m on, where the neck starts to rise) on side +1, the outside of the loading spiral's exit (owner 2026-12-14: the body straight, both on one side).
   New kind `sweep` (`gimmicks.sweep_angle/sweep_state`, `sweep_collide`): a low light truss (the A07 `iron-scaffold-sweeper`, 0.41-1.1 m above the road) turns about a hub on the

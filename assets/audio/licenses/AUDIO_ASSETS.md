@@ -34,17 +34,12 @@ SHA256: `899a46a8423fa0ca349b3c70a07a422d1eaa3a58695ce6facfbae074dd70226f`
 Modifications: mono conversion, 44.1 kHz resampling, segment trim, bandpass EQ, gain staging, soft saturation, pitch/layering and fades; loops use raised-cosine overlap. Exact parameters in recipes.json.
 No archive members.
 Runtime outputs:
-- assets/audio/processed/kart/boost/boost_start.ogg (processed WAV preserved: assets/audio/processed/kart/boost/boost_start.wav)
-- assets/audio/processed/kart/boost/boost_end.ogg (processed WAV preserved: assets/audio/processed/kart/boost/boost_end.wav)
-- assets/audio/processed/kart/landing/landing_light.ogg (processed WAV preserved: assets/audio/processed/kart/landing/landing_light.wav)
 - assets/audio/processed/kart/collision/collision_light_1.ogg (processed WAV preserved: assets/audio/processed/kart/collision/collision_light_1.wav)
 - assets/audio/processed/kart/collision/collision_light_2.ogg (processed WAV preserved: assets/audio/processed/kart/collision/collision_light_2.wav)
 - assets/audio/processed/kart/collision/collision_light_3.ogg (processed WAV preserved: assets/audio/processed/kart/collision/collision_light_3.wav)
-- assets/audio/processed/kart/landing/landing_medium.ogg (processed WAV preserved: assets/audio/processed/kart/landing/landing_medium.wav)
 - assets/audio/processed/kart/collision/collision_medium_1.ogg (processed WAV preserved: assets/audio/processed/kart/collision/collision_medium_1.wav)
 - assets/audio/processed/kart/collision/collision_medium_2.ogg (processed WAV preserved: assets/audio/processed/kart/collision/collision_medium_2.wav)
 - assets/audio/processed/kart/collision/collision_medium_3.ogg (processed WAV preserved: assets/audio/processed/kart/collision/collision_medium_3.wav)
-- assets/audio/processed/kart/landing/landing_heavy.ogg (processed WAV preserved: assets/audio/processed/kart/landing/landing_heavy.wav)
 - assets/audio/processed/kart/collision/collision_heavy_1.ogg (processed WAV preserved: assets/audio/processed/kart/collision/collision_heavy_1.wav)
 - assets/audio/processed/kart/collision/collision_heavy_2.ogg (processed WAV preserved: assets/audio/processed/kart/collision/collision_heavy_2.wav)
 - assets/audio/processed/kart/collision/collision_heavy_3.ogg (processed WAV preserved: assets/audio/processed/kart/collision/collision_heavy_3.wav)
@@ -66,20 +61,15 @@ SHA256: `65ae71cd800986e4e4c0c1a180221c0f240f6ffd9e306f8634c0335a5e3f039a`
 Modifications: mono conversion, 44.1 kHz resampling, segment trim, bandpass EQ, gain staging, soft saturation, pitch/layering and fades; loops use raised-cosine overlap. Exact parameters in recipes.json.
 No archive members.
 Runtime outputs:
-- assets/audio/processed/kart/drift/drift_start.ogg (processed WAV preserved: assets/audio/processed/kart/drift/drift_start.wav)
-- assets/audio/processed/kart/drift/drift_release.ogg (processed WAV preserved: assets/audio/processed/kart/drift/drift_release.wav)
-- assets/audio/processed/kart/drift/drift_charge_1.ogg (processed WAV preserved: assets/audio/processed/kart/drift/drift_charge_1.wav)
-- assets/audio/processed/kart/drift/drift_charge_2.ogg (processed WAV preserved: assets/audio/processed/kart/drift/drift_charge_2.wav)
-- assets/audio/processed/kart/drift/drift_charge_3.ogg (processed WAV preserved: assets/audio/processed/kart/drift/drift_charge_3.wav)
-- assets/audio/processed/kart/drift/drift_boost.ogg (processed WAV preserved: assets/audio/processed/kart/drift/drift_boost.wav)
-- assets/audio/processed/kart/drift/drift_loop.ogg (processed WAV preserved: assets/audio/processed/kart/drift/drift_loop.wav)
-- assets/audio/processed/kart/collision/scrape.ogg (processed WAV preserved: assets/audio/processed/kart/collision/scrape.wav)
+- assets/audio/processed/kart/landing/jump.ogg (processed WAV preserved: assets/audio/processed/kart/landing/jump.wav)
+- assets/audio/processed/kart/landing/landing_light.ogg (processed WAV preserved: assets/audio/processed/kart/landing/landing_light.wav)
+- assets/audio/processed/kart/landing/landing_medium.ogg (processed WAV preserved: assets/audio/processed/kart/landing/landing_medium.wav)
+- assets/audio/processed/kart/landing/landing_heavy.ogg (processed WAV preserved: assets/audio/processed/kart/landing/landing_heavy.wav)
 - assets/audio/processed/worlds/iron_chorus/machinery.ogg (processed WAV preserved: assets/audio/processed/worlds/iron_chorus/machinery.wav)
 - assets/audio/processed/kart/drift/surface_metal.ogg (processed WAV preserved: assets/audio/processed/kart/drift/surface_metal.wav)
 - assets/audio/processed/worlds/metal_world_1/fire_crackle.ogg
 - assets/audio/processed/worlds/metal_world_1/chain_rattle.ogg
 - assets/audio/processed/worlds/metal_world_1/machinery_hard.ogg (processed WAV preserved: assets/audio/processed/worlds/metal_world_1/machinery_hard.wav)
-- assets/audio/processed/gaf/ambient_scrapyard.ogg
 
 ## Mechanical Sounds / mechanical1.wav
 
@@ -93,13 +83,6 @@ SHA256: `de520ad93fa9f4df357b31a8fdef7778d8df994574c861f9337d5241fee5db33`
 Modifications: mono conversion, 44.1 kHz resampling, segment trim, bandpass EQ, gain staging, soft saturation, pitch/layering and fades; loops use raised-cosine overlap. Exact parameters in recipes.json.
 No archive members.
 Runtime outputs:
-- assets/audio/processed/gameplay/groove_ready.ogg (processed WAV preserved: assets/audio/processed/gameplay/groove_ready.wav)
-- assets/audio/processed/gameplay/groove_full.ogg (processed WAV preserved: assets/audio/processed/gameplay/groove_full.wav)
-- assets/audio/processed/gameplay/amplify_start.ogg (processed WAV preserved: assets/audio/processed/gameplay/amplify_start.wav)
-- assets/audio/processed/gameplay/amplify_end.ogg (processed WAV preserved: assets/audio/processed/gameplay/amplify_end.wav)
-- assets/audio/processed/gameplay/solo_entry.ogg (processed WAV preserved: assets/audio/processed/gameplay/solo_entry.wav)
-- assets/audio/processed/gameplay/solo_success.ogg (processed WAV preserved: assets/audio/processed/gameplay/solo_success.wav)
-- assets/audio/processed/gameplay/shortcut_discovery.ogg (processed WAV preserved: assets/audio/processed/gameplay/shortcut_discovery.wav)
 - assets/audio/processed/worlds/iron_chorus/machinery.ogg (processed WAV preserved: assets/audio/processed/worlds/iron_chorus/machinery.wav)
 - assets/audio/processed/kart/drift/surface_offroad.ogg (processed WAV preserved: assets/audio/processed/kart/drift/surface_offroad.wav)
 - assets/audio/processed/worlds/metal_world_1/machinery_hard.ogg (processed WAV preserved: assets/audio/processed/worlds/metal_world_1/machinery_hard.wav)
@@ -116,8 +99,10 @@ Original name: kenney_impact-sounds.zip
 Obtained file: assets/audio/source/kenney/kenney_impact-sounds.zip
 SHA256: `029d734af1582474edf3a694d1b0cebc97c1c152f2f39fa34d4c2bafc5de77f8`
 Modifications: mono conversion, 44.1 kHz resampling, segment trim, bandpass EQ, gain staging, soft saturation, pitch/layering and fades; loops use raised-cosine overlap. Exact parameters in recipes.json.
-ZIP members used: Audio/footstep_snow_001.ogg, Audio/impactGeneric_light_001.ogg, Audio/impactGlass_heavy_000.ogg, Audio/impactGlass_medium_004.ogg, Audio/impactMetal_heavy_000.ogg, Audio/impactMetal_heavy_001.ogg, Audio/impactMetal_heavy_002.ogg, Audio/impactMetal_heavy_003.ogg, Audio/impactMetal_light_000.ogg, Audio/impactMetal_light_001.ogg, Audio/impactMetal_light_002.ogg, Audio/impactMetal_light_004.ogg, Audio/impactMetal_medium_000.ogg, Audio/impactMetal_medium_001.ogg, Audio/impactMetal_medium_002.ogg, Audio/impactMetal_medium_004.ogg, Audio/impactMining_001.ogg, Audio/impactMining_002.ogg, Audio/impactMining_004.ogg, Audio/impactPlate_heavy_001.ogg, Audio/impactPlate_heavy_004.ogg, Audio/impactPlate_medium_003.ogg, Audio/impactPunch_heavy_002.ogg, Audio/impactSoft_heavy_001.ogg, Audio/impactTin_medium_000.ogg, Audio/impactWood_light_000.ogg
+ZIP members used: Audio/footstep_snow_001.ogg, Audio/impactGlass_heavy_000.ogg, Audio/impactGlass_medium_004.ogg, Audio/impactMetal_heavy_000.ogg, Audio/impactMetal_heavy_001.ogg, Audio/impactMetal_heavy_002.ogg, Audio/impactMetal_heavy_003.ogg, Audio/impactMetal_light_000.ogg, Audio/impactMetal_light_001.ogg, Audio/impactMetal_light_002.ogg, Audio/impactMetal_light_004.ogg, Audio/impactMetal_medium_000.ogg, Audio/impactMetal_medium_001.ogg, Audio/impactMetal_medium_002.ogg, Audio/impactMetal_medium_004.ogg, Audio/impactMining_001.ogg, Audio/impactMining_002.ogg, Audio/impactMining_004.ogg, Audio/impactPlank_medium_000.ogg, Audio/impactPlank_medium_001.ogg, Audio/impactPlate_heavy_001.ogg, Audio/impactPlate_heavy_004.ogg, Audio/impactPlate_medium_002.ogg, Audio/impactPlate_medium_003.ogg, Audio/impactPunch_heavy_002.ogg, Audio/impactSoft_heavy_001.ogg, Audio/impactSoft_heavy_002.ogg, Audio/impactSoft_medium_000.ogg, Audio/impactSoft_medium_001.ogg, Audio/impactTin_medium_000.ogg, Audio/impactWood_light_000.ogg
 Runtime outputs:
+- assets/audio/processed/kart/drift/drift_release.ogg (processed WAV preserved: assets/audio/processed/kart/drift/drift_release.wav)
+- assets/audio/processed/kart/boost/boost_end.ogg (processed WAV preserved: assets/audio/processed/kart/boost/boost_end.wav)
 - assets/audio/processed/kart/landing/landing_light.ogg (processed WAV preserved: assets/audio/processed/kart/landing/landing_light.wav)
 - assets/audio/processed/kart/collision/collision_light_1.ogg (processed WAV preserved: assets/audio/processed/kart/collision/collision_light_1.wav)
 - assets/audio/processed/kart/collision/collision_light_2.ogg (processed WAV preserved: assets/audio/processed/kart/collision/collision_light_2.wav)
@@ -130,6 +115,8 @@ Runtime outputs:
 - assets/audio/processed/kart/collision/collision_heavy_1.ogg (processed WAV preserved: assets/audio/processed/kart/collision/collision_heavy_1.wav)
 - assets/audio/processed/kart/collision/collision_heavy_2.ogg (processed WAV preserved: assets/audio/processed/kart/collision/collision_heavy_2.wav)
 - assets/audio/processed/kart/collision/collision_heavy_3.ogg (processed WAV preserved: assets/audio/processed/kart/collision/collision_heavy_3.wav)
+- assets/audio/processed/gameplay/solo_entry.ogg (processed WAV preserved: assets/audio/processed/gameplay/solo_entry.wav)
+- assets/audio/processed/gameplay/shortcut_discovery.ogg (processed WAV preserved: assets/audio/processed/gameplay/shortcut_discovery.wav)
 - assets/audio/processed/kart/drift/surface_kerb.ogg (processed WAV preserved: assets/audio/processed/kart/drift/surface_kerb.wav)
 - assets/audio/processed/gameplay/pit_wheel_off_r1.ogg (processed WAV preserved: assets/audio/processed/gameplay/pit_wheel_off_r1.wav)
 - assets/audio/processed/gameplay/pit_wheel_off_r2.ogg (processed WAV preserved: assets/audio/processed/gameplay/pit_wheel_off_r2.wav)
@@ -157,16 +144,8 @@ Original name: kenney_ui-audio.zip
 Obtained file: assets/audio/source/kenney/kenney_ui-audio.zip
 SHA256: `946fc23a63d535d693eb31b2eabb80c8c28d6351e2186b344ceb71b2cb1d5eb6`
 Modifications: mono conversion, 44.1 kHz resampling, segment trim, bandpass EQ, gain staging, soft saturation, pitch/layering and fades; loops use raised-cosine overlap. Exact parameters in recipes.json.
-ZIP members used: Audio/click1.ogg, Audio/click2.ogg, Audio/click3.ogg, Audio/rollover1.ogg, Audio/switch1.ogg
+ZIP members used: 
 Runtime outputs:
-- assets/audio/processed/ui/navigate.ogg (processed WAV preserved: assets/audio/processed/ui/navigate.wav)
-- assets/audio/processed/ui/confirm.ogg (processed WAV preserved: assets/audio/processed/ui/confirm.wav)
-- assets/audio/processed/ui/back.ogg (processed WAV preserved: assets/audio/processed/ui/back.wav)
-- assets/audio/processed/ui/disabled.ogg (processed WAV preserved: assets/audio/processed/ui/disabled.wav)
-- assets/audio/processed/ui/screen_transition.ogg (processed WAV preserved: assets/audio/processed/ui/screen_transition.wav)
-- assets/audio/processed/ui/challenge_complete.ogg (processed WAV preserved: assets/audio/processed/ui/challenge_complete.wav)
-- assets/audio/processed/ui/reward_unlock.ogg (processed WAV preserved: assets/audio/processed/ui/reward_unlock.wav)
-- assets/audio/processed/ui/personal_best.ogg (processed WAV preserved: assets/audio/processed/ui/personal_best.wav)
 
 ## Karting.flac
 
@@ -182,7 +161,6 @@ No archive members.
 Runtime outputs:
 - assets/audio/processed/kart/engine/engine_low.ogg (processed WAV preserved: assets/audio/processed/kart/engine/engine_low.wav)
 - assets/audio/processed/kart/engine/engine_high.ogg (processed WAV preserved: assets/audio/processed/kart/engine/engine_high.wav)
-- assets/audio/processed/kart/drift/drift_loop.ogg (processed WAV preserved: assets/audio/processed/kart/drift/drift_loop.wav)
 - assets/audio/processed/kart/drift/surface_road.ogg (processed WAV preserved: assets/audio/processed/kart/drift/surface_road.wav)
 
 ## AF Crowd Cheer Clapping LOOP.wav
@@ -197,6 +175,7 @@ SHA256: `25fd3062283c6f4fa2cdf8e740e567af474d3aa33c2187ee802f552709c9915d`
 Modifications: mono conversion, 44.1 kHz resampling, segment trim, bandpass EQ, gain staging, soft saturation, pitch/layering and fades; loops use raised-cosine overlap. Exact parameters in recipes.json.
 No archive members.
 Runtime outputs:
+- assets/audio/processed/gameplay/shortcut_discovery.ogg (processed WAV preserved: assets/audio/processed/gameplay/shortcut_discovery.wav)
 - assets/audio/processed/worlds/iron_chorus/crowd_distant.ogg
 - assets/audio/processed/worlds/iron_chorus/crowd_stage.ogg
 
@@ -212,9 +191,6 @@ SHA256: `29e9bf9acb3583825f7069f1bc4f52f1560fdd66e1b06aad164808f7a13db509`
 Modifications: mono conversion, 44.1 kHz resampling, segment trim, bandpass EQ, gain staging, soft saturation, pitch/layering and fades; loops use raised-cosine overlap. Exact parameters in recipes.json.
 No archive members.
 Runtime outputs:
-- assets/audio/processed/kart/boost/boost_start.ogg (processed WAV preserved: assets/audio/processed/kart/boost/boost_start.wav)
-- assets/audio/processed/kart/boost/boost_end.ogg (processed WAV preserved: assets/audio/processed/kart/boost/boost_end.wav)
-- assets/audio/processed/kart/boost/boost_loop.ogg (processed WAV preserved: assets/audio/processed/kart/boost/boost_loop.wav)
 - assets/audio/processed/worlds/iron_chorus/industrial_hum.ogg
 - assets/audio/processed/worlds/iron_chorus/furnace_steam.ogg
 - assets/audio/processed/worlds/iron_chorus/tunnel_rumble.ogg
@@ -224,11 +200,6 @@ Runtime outputs:
 - assets/audio/processed/worlds/metal_world_1/wind_gust.ogg
 - assets/audio/processed/worlds/metal_world_1/factory_hum.ogg
 - assets/audio/processed/worlds/metal_world_1/cavern_drone.ogg
-- assets/audio/processed/gaf/ambient_arena.ogg
-- assets/audio/processed/gaf/ambient_scrapyard.ogg
-- assets/audio/processed/gaf/ambient_cathedral.ogg
-- assets/audio/processed/gaf/ambient_forge.ogg
-- assets/audio/processed/gaf/ambient_frostfire.ogg
 
 ## CRWDCheer_Cheering, Whistling, No Clapping_ShaneVincent_GSC24_MSDEC-MKH435-Spirit.wav
 
@@ -285,6 +256,7 @@ SHA256: `b621e391cb850ff79d8c215faf295119e747340803429ffbb383b5eaf4a132d2`
 Modifications: mono conversion, 44.1 kHz resampling, segment trim, bandpass EQ, gain staging, soft saturation, pitch/layering and fades; loops use raised-cosine overlap. Exact parameters in recipes.json.
 No archive members.
 Runtime outputs:
+- assets/audio/processed/gameplay/solo_success.ogg (processed WAV preserved: assets/audio/processed/gameplay/solo_success.wav)
 - assets/audio/processed/race/crowd_last_lap_swell_r2.ogg (processed WAV preserved: assets/audio/processed/race/crowd_last_lap_swell_r2.wav)
 
 ## concert crowd cheering
@@ -299,6 +271,7 @@ SHA256: `3235e5f92d37f8c0db47b87709f40096f21716399255bfccb0a4888e9aa2f6d3`
 Modifications: mono conversion, 44.1 kHz resampling, segment trim, bandpass EQ, gain staging, soft saturation, pitch/layering and fades; loops use raised-cosine overlap. Exact parameters in recipes.json.
 No archive members.
 Runtime outputs:
+- assets/audio/processed/gameplay/solo_entry.ogg (processed WAV preserved: assets/audio/processed/gameplay/solo_entry.wav)
 - assets/audio/processed/race/crowd_finish_swell_r1.ogg (processed WAV preserved: assets/audio/processed/race/crowd_finish_swell_r1.wav)
 
 ## rumble strip exit 41.wav
@@ -363,34 +336,34 @@ SHA256: `67251b164784d61556ad88237cfeef5d0de6d02555e90a27dd2fd8d935611afa`
 Rights reserved: LicenseRef-Project-Generated. Generated locally with ACE-Step 1.5 (MIT) through the Game Audio Forge of the project; no model is distributed. Model terms: docs/audio-production/licenses/GENERATED_OUTPUTS.md. Human listening pending.
 
 Iron Chorus — Main Race Theme — ACE-Step-1.5
-Source: assets/audio/source/gaf/w01_01_iron_chorus_phrase-v2.wav
-SHA256: `fcf2e1f289f9de7ddc8af8ef8a0ecfa66669250ab4febfd42b20941335d22c86`
-Seed: 3101
-Provenance: docs/audio-production/prepared.json
+Source: assets/audio/source/gaf/w01_01_iron_chorus_s1.wav
+SHA256: `44e6540b30bcd9daaa0b27b09550117d0b5fe73ccaad2dd78fb968016593bf2a`
+Seed: 61002
+Provenance: docs/engineering/sound-01/race-songs.json
 
 Razorline Riot — Main Race Theme — ACE-Step-1.5
-Source: assets/audio/source/gaf/w01_02_razorline_riot_phrase-v2.wav
-SHA256: `27756e0b54657d4aa31266b76025350b2ca77a63e57971065389e3f3b79ea747`
-Seed: 3102
-Provenance: docs/audio-production/prepared.json
+Source: assets/audio/source/gaf/w01_02_razorline_riot_s1.wav
+SHA256: `6d7a53aa6268602744e42f78906e6fdc131edae137fff333e06e93d1e0532eb8`
+Seed: 61102
+Provenance: docs/engineering/sound-01/race-songs.json
 
-Into the Cathedral — Main Race Theme — ACE-Step-1.5
-Source: assets/audio/source/gaf/w01_03_into_the_cathedral_phrase-v2.wav
-SHA256: `3af0dc22e68d675f0066b718c7e831cb03be971354ea63a37ba8a92298e50b38`
-Seed: 3203
-Provenance: docs/audio-production/prepared.json
+Cathedral Circuit — Main Race Theme — ACE-Step-1.5
+Source: assets/audio/source/gaf/w01_03_into_the_cathedral_s1.wav
+SHA256: `3b15ccf27c3f55a88cf942e5ab97e553abeb366af620c31a0313768512780f53`
+Seed: 61204
+Provenance: docs/engineering/sound-01/race-songs.json
 
 Thunderforge — Main Race Theme — ACE-Step-1.5
-Source: assets/audio/source/gaf/w01_04_thunderforge_phrase-v2.wav
-SHA256: `826006f643e14659371ff7e4e0dbf0c0ee574a42c4e152de26a6a7f4a86f5191`
-Seed: 3104
-Provenance: docs/audio-production/prepared.json
+Source: assets/audio/source/gaf/w01_04_thunderforge_s1.wav
+SHA256: `e74d7e4173f2291947c102cc7d71288df69beb0649b42780519a4a4487bf00b8`
+Seed: 61304
+Provenance: docs/engineering/sound-01/race-songs.json
 
 Frostfire Run — Main Race Theme — ACE-Step-1.5
-Source: assets/audio/source/gaf/w01_05_frostfire_run_phrase-v2.wav
-SHA256: `7bc58d35f77f7a17d3132a9c8425fde59c8ffd1785942094a2fbf9ff43c544ca`
-Seed: 3105
-Provenance: docs/audio-production/prepared.json
+Source: assets/audio/source/gaf/w01_05_frostfire_run_s1.wav
+SHA256: `cd628be5dc8eb2548eebfa8144d40ae4a9dd9a830e970867314047171dcf802e`
+Seed: 61401
+Provenance: docs/engineering/sound-01/race-songs.json
 
 Riff Racers — Main Menu — ACE-Step-1.5
 Source: assets/audio/source/gaf/global_main_menu_phrase-v2.wav
@@ -434,12 +407,6 @@ SHA256: `e6e8c7a66fd365dd04f71649171207fd2f2c88fd212eb6a365c0291e45177e44`
 Seed: 4107
 Provenance: docs/audio-production/prepared.json
 
-Frostfire Run final lap (S4-08 mus-final-lap-frostfire-run-t1) — ACE-Step-1.5
-Source: assets/audio/source/gaf/w01_05_frostfire_run_final_lap_v1.wav
-SHA256: `59caf8c2b9959df19d827fea150efb90c3d7916b3c733b8eed9bb3b0dfe625e7`
-Seed: 860901042
-Provenance: docs/engineering/audio-sprint-4/music-candidates/manifest.csv
-
 New Record sting (S4-08 mus-sting-new-record-t1) — ACE-Step-1.5
 Source: assets/audio/source/gaf/w01_sting_new_record_v1.wav
 SHA256: `84c48fd650d21d146ce97b29f4d9d07900d0ce13b92961c3f9a72838ac99486f`
@@ -452,38 +419,38 @@ SHA256: `6063faa121c244494c03321964b32083147af930efb52579e8e9981ce3474812`
 Seed: 393372257
 Provenance: docs/engineering/audio-sprint-4/music-candidates/manifest.csv
 
-Razorline Riot final lap (S4-08 mus-final-lap-razorline-riot-t2) — ACE-Step-1.5
-Source: assets/audio/source/gaf/w01_02_razorline_riot_final_lap_v1.wav
-SHA256: `dddeb31fe01e88915a6cfb8516036efa3af46f0dc6d62529da3d7f5218275452`
-Seed: 32023804
-Provenance: docs/engineering/audio-sprint-4/music-candidates/manifest.csv
-
-Cathedral Of Ash final lap (S4-08 mus-final-lap-cathedral-of-ash-t2) — ACE-Step-1.5
-Source: assets/audio/source/gaf/w01_03_cathedral_of_ash_final_lap_v1.wav
-SHA256: `aa8ed33178cb8e18b5c1dba9cae7095369e789ae7b2a3be6dd0d45005a03cdee`
-Seed: 676900709
-Provenance: docs/engineering/audio-sprint-4/music-candidates/manifest.csv
-
 Victory sting (S4-08 mus-sting-victory-t2) — ACE-Step-1.5
 Source: assets/audio/source/gaf/w01_sting_victory_v1.wav
 SHA256: `3d500d1ace825587ff93434cb0eb8978c083ec65459d3cf63ae0bc7bb97073b3`
 Seed: 13286775
 Provenance: docs/engineering/audio-sprint-4/music-candidates/manifest.csv
 
-Machine Reign final lap (S4-08 mus-final-lap-machine-reign-t3) — ACE-Step-1.5
-Source: assets/audio/source/gaf/w01_04_machine_reign_final_lap_v1.wav
-SHA256: `7c6332d0517e1793bec1dfcbdea1c1e80c6dc56a565171c080195c6dad2664f2`
-Seed: 198888050
-Provenance: docs/engineering/audio-sprint-4/music-candidates/manifest.csv
+Iron Chorus — Final Lap (the strongest part of the race theme) — ACE-Step-1.5
+Source: assets/audio/source/gaf/w01_01_iron_chorus_final_lap_s1.wav
+SHA256: `1799c193e1d2dd92785c0b47e3172b1a166f78e025cdac62d79428d4e813c274`
+Seed: 61002
+Provenance: docs/engineering/sound-01/race-songs.json
 
-Iron Chorus final lap (S4-29 mus-final-lap-iron-chorus-t9, provisional) — ACE-Step-1.5
-Source: assets/audio/source/gaf/w01_01_iron_chorus_final_lap_v1.wav
-SHA256: `65bd222f1f756219fa42ddc721fc49170134219c329b35c71895e55183a8b3a1`
-Seed: 752085153
-Provenance: docs/engineering/audio-sprint-4/music-candidates/s4-29-round4.json
+Razorline Riot — Final Lap (the strongest part of the race theme) — ACE-Step-1.5
+Source: assets/audio/source/gaf/w01_02_razorline_riot_final_lap_s1.wav
+SHA256: `32ccf9c4afa910f6f701a8cefc3ef6f8ea789539fa57ea90ed23b4f0065b7d45`
+Seed: 61102
+Provenance: docs/engineering/sound-01/race-songs.json
 
-Machine Reign final lap (S4-29 mus-final-lap-machine-reign-t18, provisional) — ACE-Step-1.5
-Source: assets/audio/source/gaf/w01_04_machine_reign_final_lap_v2.wav
-SHA256: `261ec62801ab0362db4719a58e753158e338595a39f9c52b41e42b0a7447b684`
-Seed: 352261751
-Provenance: docs/engineering/audio-sprint-4/music-candidates/s4-29-round4.json
+Cathedral Circuit — Final Lap (the strongest part of the race theme) — ACE-Step-1.5
+Source: assets/audio/source/gaf/w01_03_into_the_cathedral_final_lap_s1.wav
+SHA256: `fe4135d135c58b182bf4787595ebb363888bfd8c7c824a85490a5adc54faa83d`
+Seed: 61204
+Provenance: docs/engineering/sound-01/race-songs.json
+
+Thunderforge — Final Lap (the strongest part of the race theme) — ACE-Step-1.5
+Source: assets/audio/source/gaf/w01_04_thunderforge_final_lap_s1.wav
+SHA256: `93b9b956bb32d933c84716871dbb5360cc786270fe952d3148bcc95d4c901c2b`
+Seed: 61304
+Provenance: docs/engineering/sound-01/race-songs.json
+
+Frostfire Run — Final Lap (the strongest part of the race theme) — ACE-Step-1.5
+Source: assets/audio/source/gaf/w01_05_frostfire_run_final_lap_s1.wav
+SHA256: `bc2380f484eadd7c69055bb7dd30a77c08c276750473bdfa95991b0f0fc09ff2`
+Seed: 61401
+Provenance: docs/engineering/sound-01/race-songs.json

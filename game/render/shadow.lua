@@ -2,7 +2,20 @@
 -- Casters are the materials tagged "shadow" (the static circuit, scenery and animated life entries);
 -- karts and drivers keep the analytic contact shadows. Receivers sample the map in stylized_r2.glsl.
 -- The light frustum is snapped to whole texels so shadows do not shimmer while the camera moves.
+local bridge=require "game.core.session"
 local M={}
+-- How many frames longer the static map may wait for a frame without a simulation step. Above 60 fps only some frames carry a step (the slow ones); redrawing the casters nearly doubles the draw calls of a
+-- frame, so it goes into a light one. Where every frame carries a step (60 fps and below) nothing waits.
+M.WAIT=2
+-- True when the map is to be redrawn in this frame. `rate`: every N frames at the earliest. `stepped`: this frame carried a step.
+function M.due(state,rate,stepped)
+    state.age=(state.age or rate)+1
+    state.light=stepped and math.max(0,(state.light or 0)-1) or 8        -- a frame without a step was seen among the last eight: it pays to wait for the next one
+    if state.age<rate then return false end
+    if rate>1 and stepped and state.light>0 and state.age<rate+M.WAIT then return false end
+    state.age=0
+    return true
+end
 -- A depth-only target crashes the Vulkan driver (RADV, Defold 1.13.2): always attach a colour buffer. It is marked
 -- transient in the shadow pass so no bandwidth is spent storing it.
 local function create(size)
@@ -71,9 +84,9 @@ function M.draw(self,q,session,split)
     if active and env and env.key_dir then
         mode=q.shadow_taps or (q.shadow_size>=2048 and q.shadow_distance>=70 and 3 or 2)
         -- The casters are static: the map keeps its own matrix, so it may be refreshed every few frames.
-        state.frame=(state.frame or 0)+1
-        local rate=q.shadow_rate or 1
-        if rate>1 and state.rendered==size and state.frame%rate~=0 then return true end
+        local stepped=state.steps~=bridge.steps;state.steps=bridge.steps
+        local due=M.due(state,q.shadow_rate or 1,stepped)
+        if state.rendered==size and not due then return true end
         state.rendered=size
         render.disable_state(graphics.STATE_BLEND);render.disable_state(graphics.STATE_CULL_FACE)
         render.enable_state(graphics.STATE_DEPTH_TEST);render.set_depth_mask(true)

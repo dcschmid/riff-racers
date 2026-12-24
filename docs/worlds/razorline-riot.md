@@ -107,6 +107,8 @@ is no sight blocker (it stands beside the road, not ahead of it), does not stand
 
 ## Grandstand crowds (Sprint 6 R02-T04, 2026-12-15)
 
+> Superseded on 2026-12-23: people and stands were rebuilt (`tools/asset_import/crowd_build.py`), every fan moves on their own, the stands no longer contain people. See [crowd-lod](../crowd-lod.md). The placement below still holds.
+
 Inventory (track data, not the picture): 43 scaffold grandstands (`riot-stand-e` 23, `riot-stand-f` 20; 14,154 / 14,808 triangles, six tiers of 13 individual fans each), 2 `riot-stand-g`, 13 `riot-alley-stand` (Knife Alley),
 6 `razor-pit-stand`, 4 `riot-core-wall-fans` and four animated terraces `crowd-riot-a/-b` (life entries, 2 draw calls). All stands are baked into the circuit chunks: no draw call of their own, always full detail, 733,278 triangles of the 800,000 budget
 (`tools/validation/crowd_contract.py`, unchanged). Along the lap the 43 stands are: arena 16 (nodes 1-31, both sides), ring 11 (behind the driftwall, one side), finale 12, grid 4; the alley platforms 13 (Knife Alley), the pit stands 6 (nodes 5-8 and 364-372).

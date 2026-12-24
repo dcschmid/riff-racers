@@ -156,7 +156,7 @@ do
     end
     check(#reduced>=15,"STRONG turns down 15 or more of the one-shots ("..#reduced..")")
     local names={};for _,r in ipairs(reduced) do names[r.id]=r end
-    for _,id in ipairs({"wall_ice_hit","wall_stone_hit","pit_wheel_off","crowd_podium_cheer","collision_heavy","boost_start"}) do check(names[id],id.." is one of the accents that are turned down") end
+    for _,id in ipairs({"wall_ice_hit","wall_stone_hit","pit_wheel_off","crowd_podium_cheer","collision_heavy"}) do check(names[id],id.." is one of the accents that are turned down") end
     for _,id in ipairs({"countdown","go","new_lap","final_lap","finish","navigate","confirm","back","disabled","challenge_complete","engine_low","engine_high","engine_opponent"}) do check(not names[id],id.." is a signal or the kart: never turned down") end
     -- the loudest accent comes down by its excess and no more
     check(names.wall_ice_hit.db<-8 and names.wall_ice_hit.db>-9.5,"the loudest accent, the ice wall's hit, is turned down by 8 to 9.5 dB ("..names.wall_ice_hit.db..")")

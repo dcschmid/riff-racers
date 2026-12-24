@@ -9,7 +9,7 @@ pit lane stands. `heat` runs from 0 (frost: the start, the Fang, the Split) thro
 import math
 import layout_props
 from layout_features import at
-from layout_life import entry, crowd_entries, flag_entries
+from layout_life import entry, crowd_entries, flag_entries, stand_people
 
 SIZE = {
     'ff-banner-a': (3.2, 0.3), 'ff-banner-b': (3.2, 0.3), 'ff-banner-c': (3.2, 0.3), 'ff-barrier-a': (0.6, 4.5), 'ff-barrier-b': (0.6, 4.5),
@@ -41,6 +41,7 @@ SIZE = {
 }
 layout_props.SIZE.update(SIZE)
 layout_props.SIZE.update({'ff-leap-takeoff': (11.5, 19.9), 'ff-leap-landing': (11.3, 14.4), 'ff-valhalla-arch': (42.6, 7.4)})      # the destroyed bridge of the Hellfire Leap (kit module, assets/blender/metal/README.md)
+PEOPLE = {'ff-stand-a': ('crowd-ff-stand-a', 'crowd-ff-stand-b'), 'ff-stand-b': ('crowd-ff-stand-b', 'crowd-ff-stand-a')}      # the people of the thermal stations (life entries, layout_life.stand_people)
 FLAME_ASSET = 'flame-big'
 
 # (node mark or None, heat): the climate along the lap, interpolated by node number
@@ -159,10 +160,7 @@ def dress(P, ctx):
 
 
 def life(P, ctx):
-    crowds = crowd_entries(P)
-    for e in crowds:                                                # the terraces jump when the player's kart passes (55 m), as on the other tracks
-        e['environment_animation'].update(cheer=55.0, cheer_gain=1.5)
-    out = list(P.hardware) + crowds + flag_entries(P, amplitude=.32, speed=.6)
+    out = list(P.hardware) + crowd_entries(P) + stand_people(P, PEOPLE) + flag_entries(P, amplitude=.32, speed=.6)
     for k, (x, y, z, s) in enumerate(P.flames):
         out.append(entry(f'flame_{k}', FLAME_ASSET, x, round(y, 3), z, round(k * .9, 3), scale=round(s, 3), unlit=True,
                          environment_animation=dict(type='flicker', speed=round(1.0 + (k % 5) * .09, 3), amplitude=.17, squash=.5, music_gain=.5,
@@ -175,6 +173,8 @@ def life(P, ctx):
     for k, item in enumerate(P.deco):
         asset, x, y, z, yaw, anim = item[:6]
         out.append(entry(f'deco_{k}', asset, x, round(y, 3), z, yaw, environment_animation=anim, **(item[6] if len(item) > 6 else {})))
+    # the three layers of wind-sculpted snowdrifts (docs/weather.md section 11, tools/asset_import/snowdrift_plan.py): one model each, built in world coordinates
+    out += [dict(id='snowdrift_' + k, asset='ff-snowdrift-' + k, position=[0, 0, 0], yaw=0) for k in ('fang', 'split', 'valhalla')]
     return out
 
 

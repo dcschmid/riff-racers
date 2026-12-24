@@ -426,3 +426,33 @@ python3 tools/validation/run_lua.py tests/mix_plan.lua                          
 ```
 
 **Rollback:** `git revert` der S4-34-Commits stellt die Ducks von −3 dB mit 0,12 s her (und die Warteschlange ohne Argumentzahl). Ohne Revert und nur für den Hörvergleich: `racing.mix_priority=off`. Nur den Pit zurück: `CAUSES.pit.depth=-3` (und Anstieg/Abfall 0,12 s). Kein Spielstand, keine Asset- und keine Konfigurationsdatei, kein `game.project`.
+
+## 14. SOUND-01 — die Musik im Vordergrund (2026-12-23)
+
+**Auftrag des Inhabers:** „schau mal, dass im Spiel die Musik besser zu hören ist und Boost, Turbo, Drift wirklich nur leise sind und nicht alles übertönen“.
+
+**Befund** (Iron Chorus, zwölf Fahrer, Startwert 731, 55 s, jeder Bus einzeln aufgenommen, K-gewichtet in Fenstern von 0,4 s; Bezug ist der Median der Musik): die lautesten Boost-Momente lagen 2,0 dB unter der Musik, die lautesten Reifen-Momente 3,6 dB. In der Oktave um 1 kHz standen die Reifen sogar 2 dB über ihr. Zusätzlich ging die Musik im Duell um 2,5 dB zurück.
+
+| Größe | vorher | jetzt |
+|---|---:|---:|
+| Rennmusik und Stück der letzten Runde (`music.lua` `RACE_GAIN`, `FINAL_GAIN`) | 0,8 | 1,0 (+1,9 dB) |
+| Musik im Duell / im Duell der letzten Runde (`chase_mix.lua`) | −2,5 / −1,5 dB | −1 / −0,5 dB |
+| `boost_start`, `boost_end` / `boost_loop` | 0,595 / 0,5 | 0,24 / 0,19 (−8 dB) |
+| `drift_start`, `drift_release`, `drift_charge_1` bis `_3` / `drift_loop` | 0,49 / 0,45 | 0,2 / 0,18 (−8 dB) |
+| `drift_boost` | 0,49 | 0,22 (−7 dB) |
+| `tyre_skid` / `tyre_lockup` | 0,32 / 0,45 | 0,15 / 0,22 (−6,5 dB) |
+| `countdown`, `go`, `new_lap`, `final_lap`, `finish` | 0,63 | 0,78 (+1,9 dB, gleicher Abstand zur Musik) |
+
+**Nachmessung** (dasselbe Rennen):
+
+| | vorher | jetzt |
+|---|---:|---:|
+| Musik, Mittel | −23,8 LUFS | −21,9 LUFS |
+| lautester Boost-Moment unter der Musik | 2,0 dB | 11,6 dB |
+| lautester Reifen-Moment unter der Musik | 3,6 dB | 11,7 dB |
+| Zeit, in der Boost oder Reifen näher als 10 dB an der Musik sind | 14 % / 18 % | 0 % / 0 % |
+| ganzer Mix, Mittel und Spitze | nicht aufgenommen | −21,4 LUFS, −7,8 dBFS |
+
+**Der Motor bleibt, wie er ist** (0,6 / 0,55): Glocke, Akzente und Jubel sind an seinem Pegel festgemacht (R6, R7, R9, R14); ein leiserer Motor hätte sie über ihn gehoben. Sein Abstand zur Musik wächst um die 1,9 dB der Musik.
+
+Die Aufnahmen aus S4-30 (`chase_mix_engine_1_14_1.json`) und S4-33 (`audio_bus_levels_engine_1_14_1.json`) zeigen die alten Pegel und bleiben als Verlauf stehen; das Verfahren dahinter ist unverändert.

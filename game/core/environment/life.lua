@@ -8,6 +8,20 @@ local crowd=require "game.core.environment.crowd"
 local viewers=require "game.core.environment.viewers"
 local comfort=require "game.core.environment.comfort"
 local quality=require "game.render.quality"
+local scratch=require "game.core.scratch"
+local vector3,vector4=scratch.vector3,scratch.vector4        -- one reused vector each: only as the argument of the next engine call
+local WHITE={1,1,1}
+-- The two colours of a prop's model are only sent when they changed: every go.set of a component property leaves about 90 bytes of garbage in the engine binding, and most props keep theirs for seconds.
+local function light(item,energy,pulse,unlit,solo)
+    if energy==item.light_e and pulse==item.light_p and solo==item.light_s then return end          -- (`unlit` never changes for a prop)
+    item.light_e,item.light_p,item.light_s=energy,pulse,solo
+    go.set(item.model,"concert",vector4(energy,pulse,unlit,solo))
+end
+local function tint(item,r,g,b)
+    if r==item.tint_r and g==item.tint_g and b==item.tint_b then return end
+    item.tint_r,item.tint_g,item.tint_b=r,g,b
+    go.set(item.model,"tint",vector4(r,g,b,1))
+end
 local visual=require("game.content.foundation.weather").visual
 local M={}
 local atan2=math.atan2 or function(y,x) return math.atan(y,x) end
@@ -72,7 +86,7 @@ function M.new(config,fog,weather,extras)
         local c=entry.environment_animation
         -- A hazard's own parts (a flame jet, a lamp, a press ram) follow its timeline and are never thinned out by the quality tier: the trap must look the same on every tier.
         local item={id=id,model=model,config=entry,base=base,class=not (c and c.type=="timed") and M.class(entry.asset) or nil,banner=M.banner(entry.asset),rank=entry.deco_rank or ((p[1]*7.13+p[3]*3.71)%1)}
-        if c and native.types[c.type] and sys.get_config_string("racing.native_animation","1")=="1" then
+        if c and native.types[c.type] and item.class~="crowd" and sys.get_config_string("racing.native_animation","1")=="1" then
             item.native={running=false}
             if c.type=="rotate" or c.type=="sweep" then
                 item.pivot=factory.create("#animation_pivot_factory",vmath.vector3(p[1],p[2],p[3]),base)
@@ -97,7 +111,7 @@ function M.reset(state)
     crowd.reset(state.crowd)
     fx.reset(state.fx)
     for _,item in ipairs(state.objects) do
-        item.angle=nil;native.reset(item)
+        item.angle=nil;item.turned=nil;native.reset(item)
         item.stage=nil;item.clock=nil
         item.lod=nil;item.banded=nil              -- (AP-19) a restart takes the distance as it is: no prop shrinks or grows into place
         if item.fluttering and item.pivot then go.set_rotation(item.base,item.pivot) end
@@ -112,12 +126,14 @@ function M.step(state,session,dt)
     cheer.step(state.cheer,session,dt)         -- the arena's swell (AP-12), before anything reads the energy
     if not paused then crowd.step(state.crowd,session,dt,state.time) end
     local energy,solo,pulse,beat=presentation.values(session)
+    pulse=math.floor(pulse*16+.5)/16                -- in steps of 1/16 (one percent of a glow at most): the tail of a beat then changes nothing for half of its length
     local flash=comfort.flash_scale()               -- (AP-20) 1, or the share of a decorative flash that REDUCED STAGE FLASHES leaves
     local flutter=cheer.flutter(session)            -- how much wider the banners sweep while the arena cheers (AP-18): 0 on a track without the profile
     -- the crowd does not take the swell with the rest of the arena: it has its own group reactions (AP-17)
     local crowd_energy,crowd_solo=energy,solo
     if session.cheer and session.cheer>0 then crowd_energy,crowd_solo=presentation.values(session,true) end
     local q=quality.current()
+    crowd.move(session,paused and 0 or dt,session.world.music.bpm,crowd_energy,q.crowd)       -- what the spectators' own movement follows (game/render/crowd.vp), and how many of them the quality tier shows
     local views,nviews=viewers.list(session,state.viewers)           -- the karts a camera looks at: one in single player, both in co-op (AP-19)
     state.viewers=views
     local focus=views[1] or session.karts[1]
@@ -150,7 +166,7 @@ function M.step(state,session,dt)
             local d2
             if nviews==1 then local dx,dz=p[1]-focus.x,p[3]-focus.z;d2=dx*dx+dz*dz      -- (the common case, one human: no call)
             else d2=viewers.d2(views,nviews,p[1],p[3]) end
-            local density=item.class=="crowd" and q.crowd or item.class=="deco" and (q.deco or 1) or item.class=="storm" and (q.storm or 1)*storm or q.fire
+            local density=item.class=="crowd" and 1 or item.class=="deco" and (q.deco or 1) or item.class=="storm" and (q.storm or 1)*storm or q.fire
             local target=0
             if item.rank<=density then
                 if d2<=inner then target=1
@@ -175,22 +191,35 @@ function M.step(state,session,dt)
         end
         -- A paused race must still reach native animations (they are cancelled by native.step), so only running frames may skip them.
         if skip and not (item.native and paused) then
+        elseif item.class=="crowd" then
+            -- The stand stands: every spectator moves on their own in game/render/crowd.vp (the music, the kart that passes). Only the reaction to an event of the race is per block, sent when it changes.
+            if not paused then
+                local boost=crowd.boost(state.crowd,item,state.time)
+                local react=math.floor((boost-1)*16+.5)/16
+                if react~=(item.react or 0) then item.react=react;go.set(item.model,"crowd_react",vmath.vector4(react,0,0,0)) end
+                light(item,entry.group=="solo" and crowd_solo or crowd_energy,pulse,entry.unlit and 1 or 0,solo)
+            end
         elseif item.native then
-            -- (AP-17/AP-18) a crowd terrace that sweeps by itself does not take the arena's swell either: the tribunes answer the events by groups (crowd.lua)
-            local e
-            if item.class=="crowd" then e=entry.group=="solo" and crowd_solo or crowd_energy else e=entry.group=="solo" and solo or energy end
+            local e=entry.group=="solo" and solo or energy
             -- only DECORATION is ever dimmed: the lightning bolts (class storm) and the beat-pulsing flames (class fire); a lamp, a beacon or any warning has no class and gets 1
             local decorative=item.class=="storm" or item.class=="fire" and c.type=="pulse"
             native.step(item,paused,e,session.world.music.bpm,decorative and flash or 1)
             if item.banner and item.pivot then flutter_sway(item,flutter,state.time) end          -- (a paused race has no clock and no swell moving: the same rotation again)
-            if not paused then go.set(item.model,"concert",vmath.vector4(e,pulse,entry.unlit and 1 or 0,solo)) end
+            if not paused then light(item,e,pulse,entry.unlit and 1 or 0,solo) end
         elseif c and c.type=="timed" then
             -- Visuals sample the same pure race-clock functions as the gameplay gimmicks.
             local track=session.track
             local t=session.clock.time
             if c.hazard then
-                for _,h in ipairs(track.timed_hazards or {}) do
-                    if h.id==c.hazard then
+                -- the hazard of this prop: looked up once per list of hazards
+                local hazards=track.timed_hazards
+                if item.hazards~=hazards then
+                    item.hazards,item.hazard=hazards,nil
+                    for _,h in ipairs(hazards or {}) do if h.id==c.hazard then item.hazard=h;break end end
+                end
+                do
+                    local h=item.hazard
+                    if h then
                         -- axis z (default): slide along the visual's facing; x: sideways; y: up/down (presses).
                         -- `travel` overrides the stroke length, `sign` flips direction (presses move down).
                         -- `lamp` lights the visual while the hazard telegraphs or is out; `fixed` keeps it in place.
@@ -210,13 +239,13 @@ function M.step(state,session,dt)
                             if c.lamp then
                                 if entry.scale and not item.scaled then item.scaled=true;go.set_scale(entry.scale,item.id) end
                                 local level=gimmicks.swing_warning(h,t) and 1 or .12
-                                go.set(item.model,"tint",vmath.vector4(level,level,level,1))
-                                go.set(item.model,"concert",vmath.vector4(energy,pulse,1,solo))
+                                tint(item,level,level,level)
+                                light(item,energy,pulse,1,solo)
                             elseif c.shadow then
                                 local x,y,z=gimmicks.swing_ground(track,h,t)
                                 local low,high=h.pivot-h.arm-h.drop,h.pivot-h.arm*math.cos(h.amplitude)-h.drop
                                 local size=.3+.7*math.min(1,gimmicks.swing_nearness(h,t)/((high-(h.clear or 1.4))/(high-low)))
-                                go.set_position(vmath.vector3(x,y+(c.lift or .04),z),item.id)
+                                go.set_position(vector3(x,y+(c.lift or .04),z),item.id)
                                 go.set_scale(size*(entry.scale or 1),item.id)
                             end
                         else
@@ -235,8 +264,8 @@ function M.step(state,session,dt)
                                     elseif stage=="retract" then level=1-.95*u
                                     else level=1 end
                                 end
-                                go.set(item.model,"tint",vmath.vector4(level,level*warm,level*warm,1))
-                                go.set(item.model,"concert",vmath.vector4(energy,pulse,1,solo))
+                                tint(item,level,level*warm,level*warm)
+                                light(item,energy,pulse,1,solo)
                             end
                             if c.fall then
                                 local stage,u=gimmicks.stage(h,t)
@@ -267,7 +296,7 @@ function M.step(state,session,dt)
                                 elseif stage=="strike" then y=top-(c.travel or 8)*u*u
                                 elseif stage=="extended" then y=p[2]
                                 else y,size=p[2]-.3*u,math.max(.001,1-u) end
-                                go.set_position(vmath.vector3(x,y,z),item.id)
+                                go.set_position(vector3(x,y,z),item.id)
                                 go.set_scale(size*(entry.scale or 1),item.id)
                             elseif c.shadow then
                                 local stage,u=gimmicks.stage(h,t)
@@ -279,20 +308,20 @@ function M.step(state,session,dt)
                                 local width=.6+.4*phase
                                 local s=entry.scale or 1
                                 -- `up`: the visual is a column (a steam jet, an arc) that rises from the floor instead of running along its facing
-                                if c.up then go.set_scale(vmath.vector3(width*s,length*s,width*s),item.id)
-                                else go.set_scale(vmath.vector3(width*s,width*s,length*s),item.id) end
+                                if c.up then go.set_scale(vector3(width*s,length*s,width*s),item.id)
+                                else go.set_scale(vector3(width*s,width*s,length*s),item.id) end
                             elseif c.judder then
                                 -- `judder` (a Forge Grate's plate, Sprint 6 I01-T12): still through the cooldown, a tremble that grows to 2 cm while the grate warns, a 5 cm shake while it is live,
                                 -- settling on the retract. Only the position moves and only upward (the plate never sinks into the road); the rotation is the entry's own.
                                 local stage,u=gimmicks.stage(h,t)
                                 local a=stage=="telegraph" and .02*u or (stage=="strike" or stage=="extended") and .05 or stage=="retract" and .05*(1-u) or 0
-                                go.set_position(vmath.vector3(p[1]+math.sin(t*53)*a*.4,p[2]+a*(.5+.5*math.sin(t*71)),p[3]+math.cos(t*61)*a*.4),item.id)
+                                go.set_position(vector3(p[1]+math.sin(t*53)*a*.4,p[2]+a*(.5+.5*math.sin(t*71)),p[3]+math.cos(t*61)*a*.4),item.id)
                             elseif not c.fixed then
                                 local extension=phase*(c.travel or h.reach)*(c.sign or 1)
                                 local yaw=entry.yaw or 0
-                                if c.axis=="y" then go.set_position(vmath.vector3(p[1],p[2]+extension,p[3]),item.id)
-                                elseif c.axis=="x" then go.set_position(vmath.vector3(p[1]+math.cos(yaw)*extension,p[2],p[3]-math.sin(yaw)*extension),item.id)
-                                else go.set_position(vmath.vector3(p[1]+math.sin(yaw)*extension,p[2],p[3]+math.cos(yaw)*extension),item.id) end
+                                if c.axis=="y" then go.set_position(vector3(p[1],p[2]+extension,p[3]),item.id)
+                                elseif c.axis=="x" then go.set_position(vector3(p[1]+math.cos(yaw)*extension,p[2],p[3]-math.sin(yaw)*extension),item.id)
+                                else go.set_position(vector3(p[1]+math.sin(yaw)*extension,p[2],p[3]+math.cos(yaw)*extension),item.id) end
                             end
                         end
                     end
@@ -301,14 +330,13 @@ function M.step(state,session,dt)
                 for _,lane in ipairs(track.pulse_lanes or {}) do
                     if lane.id==c.lane then
                         local level=gimmicks.lane_active(lane,beat) and 1 or .1
-                        go.set(item.model,"tint",vmath.vector4(level,level,level,1))
-                        go.set(item.model,"concert",vmath.vector4(energy,pulse,1,solo))
+                        tint(item,level,level,level)
+                        light(item,energy,pulse,1,solo)
                     end
                 end
             end
         elseif c and not paused then
             local e=entry.group=="solo" and solo or energy
-            if item.class=="crowd" then e=entry.group=="solo" and crowd_solo or crowd_energy end
             if c.cheer then e=e+motion.cheer(c,math.sqrt(viewers.d2(views,nviews,p[1],p[3]))) end          -- crowds jump and flames flare as the kart passes
             -- The pit crew works while a bay serves: the same sway, quicker hands (item's own clock, so a
             -- rate change never snaps the phase; the machine, not the prop, owns the service).
@@ -330,7 +358,7 @@ function M.step(state,session,dt)
                 angle=item.angle
             end
             local axis=c.axis or "y"
-            go.set_rotation(item.base*rotation(axis,angle),item.id)
+            if angle~=item.turned then item.turned=angle;go.set_rotation(item.base*rotation(axis,angle),item.id) end          -- (a flame or a crowd block never turns)
             -- `local_axis`: an oscillation along the prop's own x (across) or z (along its facing) instead of the world axes: a gantry crane rolling on rails that run across its span.
             local ox,oy,oz=0,0,0
             if axis=="y" then oy=offset
@@ -338,20 +366,16 @@ function M.step(state,session,dt)
                 local yaw=entry.yaw or 0
                 if axis=="z" then ox,oz=math.sin(yaw)*offset,math.cos(yaw)*offset else ox,oz=math.cos(yaw)*offset,-math.sin(yaw)*offset end
             elseif axis=="x" then ox=offset else oz=offset end
-            go.set_position(vmath.vector3(p[1]+ox,p[2]+oy,p[3]+oz),item.id)
             local size=(entry.scale or 1)*scale*lod
             if intensity<=0 then size=.001 end
-            -- the flame towers flare with the arena's swell (AP-12) and the crowd blocks jump higher by their group reaction (AP-17); 1 on every other class and without a reaction
-            local boost,hop
-            if item.class=="crowd" then boost,hop=crowd.boost(state.crowd,item,state.time) else boost=cheer.boost(session,item.class) end
-            if boost~=1 then
-                if c.type=="flicker" then size=size*boost end
-                if c.type=="oscillate" and item.class=="crowd" then go.set_position(vmath.vector3(p[1]+ox,p[2]+oy*boost+(hop or 0),p[3]+oz),item.id) end
-            end
-            if c.type=="flicker" then go.set_scale(vmath.vector3(size*squash,size,size*squash),item.id) else go.set_scale(size,item.id) end
-            local color=entry.tint or {1,1,1}
-            go.set(item.model,"tint",vmath.vector4(color[1]*intensity,color[2]*intensity,color[3]*intensity,1))
-            go.set(item.model,"concert",vmath.vector4(e,pulse,entry.unlit and 1 or 0,solo))
+            -- the flame towers flare with the arena's swell (AP-12); 1 on every other class and without a reaction
+            local boost=cheer.boost(session,item.class)
+            if boost~=1 and c.type=="flicker" then size=size*boost end
+            go.set_position(vector3(p[1]+ox,p[2]+oy,p[3]+oz),item.id)
+            if c.type=="flicker" then go.set_scale(vector3(size*squash,size,size*squash),item.id) else go.set_scale(size,item.id) end
+            local color=entry.tint or WHITE
+            tint(item,color[1]*intensity,color[2]*intensity,color[3]*intensity)
+            light(item,e,pulse,entry.unlit and 1 or 0,solo)
         elseif entry.scale then go.set_scale(entry.scale*lod,item.id) end
     end
     if M.sway_probe then M.sway_probe(state,session) end

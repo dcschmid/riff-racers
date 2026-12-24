@@ -1470,16 +1470,7 @@
    0.0,
    -65.534
   ],
-  "yaw": -3.002,
-  "environment_animation": {
-   "type": "oscillate",
-   "axis": "y",
-   "speed": 0.82,
-   "bpm_sync": true,
-   "amplitude": 0.075,
-   "music_gain": 1.5,
-   "phase": 0.0
-  }
+  "yaw": -3.002
  },
  {
   "id": "crowd_2",
@@ -1489,16 +1480,7 @@
    0.0,
    -101.778
   ],
-  "yaw": 0.1396,
-  "environment_animation": {
-   "type": "oscillate",
-   "axis": "y",
-   "speed": 0.86,
-   "bpm_sync": true,
-   "amplitude": 0.075,
-   "music_gain": 1.5,
-   "phase": 0.371
-  }
+  "yaw": 0.1396
  },
  {
   "id": "crowd_3",
@@ -1508,16 +1490,7 @@
    0.0,
    -118.873
   ],
-  "yaw": 0.0474,
-  "environment_animation": {
-   "type": "oscillate",
-   "axis": "y",
-   "speed": 0.9,
-   "bpm_sync": true,
-   "amplitude": 0.075,
-   "music_gain": 1.5,
-   "phase": 0.742
-  }
+  "yaw": 0.0474
  },
  {
   "id": "crowd_4",
@@ -1527,16 +1500,509 @@
    0.0,
    212.925
   ],
-  "yaw": 3.8594,
-  "environment_animation": {
-   "type": "oscillate",
-   "axis": "y",
-   "speed": 0.94,
-   "bpm_sync": true,
-   "amplitude": 0.075,
-   "music_gain": 1.5,
-   "phase": 0.113
-  }
+  "yaw": 3.8594
+ },
+ {
+  "id": "grid_stand_1_people",
+  "asset": "crowd-riot-stand-a",
+  "position": [
+   -5.867,
+   0.0,
+   -82.326
+  ],
+  "yaw": 0.8901
+ },
+ {
+  "id": "grid_stand_2_people",
+  "asset": "crowd-riot-stand-b",
+  "position": [
+   26.928,
+   0.0,
+   -55.768
+  ],
+  "yaw": -2.2515
+ },
+ {
+  "id": "grid_stand_3_people",
+  "asset": "crowd-riot-pair-a",
+  "position": [
+   22.125,
+   0.0,
+   -21.0
+  ],
+  "yaw": -1.5708
+ },
+ {
+  "id": "arena_stand_1_people",
+  "asset": "crowd-riot-pair-b",
+  "position": [
+   -21.602,
+   0.0,
+   115.954
+  ],
+  "yaw": 1.5708
+ },
+ {
+  "id": "arena_stand_3_people",
+  "asset": "crowd-riot-pair-b",
+  "position": [
+   -21.33,
+   0.0,
+   151.409
+  ],
+  "yaw": 1.5708
+ },
+ {
+  "id": "arena_stand_5_people",
+  "asset": "crowd-riot-stand-c",
+  "position": [
+   -21.285,
+   0.0,
+   177.204
+  ],
+  "yaw": 1.5334
+ },
+ {
+  "id": "arena_stand_6_people",
+  "asset": "crowd-riot-pair-a2",
+  "position": [
+   22.125,
+   0.0,
+   9.0
+  ],
+  "yaw": -1.5708
+ },
+ {
+  "id": "arena_stand_8_people",
+  "asset": "crowd-riot-pair-a",
+  "position": [
+   22.102,
+   0.0,
+   44.954
+  ],
+  "yaw": -1.5708
+ },
+ {
+  "id": "arena_stand_10_people",
+  "asset": "crowd-riot-pair-a2",
+  "position": [
+   21.875,
+   0.0,
+   80.5
+  ],
+  "yaw": -1.5708
+ },
+ {
+  "id": "arena_stand_12_people",
+  "asset": "crowd-riot-pair-a",
+  "position": [
+   21.602,
+   0.0,
+   115.954
+  ],
+  "yaw": -1.5708
+ },
+ {
+  "id": "arena_stand_14_people",
+  "asset": "crowd-riot-pair-a2",
+  "position": [
+   21.33,
+   0.0,
+   151.409
+  ],
+  "yaw": -1.5708
+ },
+ {
+  "id": "arena_stand_16_people",
+  "asset": "crowd-riot-stand-a",
+  "position": [
+   21.285,
+   0.0,
+   178.796
+  ],
+  "yaw": -1.6082
+ },
+ {
+  "id": "alley_wall_1_people",
+  "asset": "crowd-riot-alley-a",
+  "position": [
+   -21.768,
+   0.0,
+   195.669
+  ],
+  "yaw": 1.0846
+ },
+ {
+  "id": "alley_wall_2_people",
+  "asset": "crowd-riot-alley-b",
+  "position": [
+   -28.856,
+   0.0,
+   222.517
+  ],
+  "yaw": 1.6581
+ },
+ {
+  "id": "alley_wall_3_people",
+  "asset": "crowd-riot-alley-a",
+  "position": [
+   -11.845,
+   0.0,
+   262.654
+  ],
+  "yaw": 0.9076
+ },
+ {
+  "id": "alley_wall_4_people",
+  "asset": "crowd-riot-alley-b",
+  "position": [
+   -24.199,
+   0.0,
+   285.233
+  ],
+  "yaw": 1.4312
+ },
+ {
+  "id": "alley_wall_5_people",
+  "asset": "crowd-riot-alley-a",
+  "position": [
+   -18.366,
+   0.0,
+   314.66
+  ],
+  "yaw": 2.1642
+ },
+ {
+  "id": "alley_wall_6_people",
+  "asset": "crowd-riot-alley-b",
+  "position": [
+   -16.466,
+   0.0,
+   338.49
+  ],
+  "yaw": 1.2915
+ },
+ {
+  "id": "alley_wall_7_people",
+  "asset": "crowd-riot-alley-b",
+  "position": [
+   16.918,
+   0.0,
+   190.27
+  ],
+  "yaw": -1.7578
+ },
+ {
+  "id": "alley_wall_8_people",
+  "asset": "crowd-riot-alley-a",
+  "position": [
+   9.884,
+   0.0,
+   212.397
+  ],
+  "yaw": -2.057
+ },
+ {
+  "id": "alley_wall_9_people",
+  "asset": "crowd-riot-alley-b",
+  "position": [
+   7.89,
+   0.0,
+   226.528
+  ],
+  "yaw": -0.8727
+ },
+ {
+  "id": "alley_wall_10_people",
+  "asset": "crowd-riot-alley-a",
+  "position": [
+   22.238,
+   0.0,
+   251.986
+  ],
+  "yaw": -1.4399
+ },
+ {
+  "id": "alley_wall_11_people",
+  "asset": "crowd-riot-alley-b",
+  "position": [
+   14.79,
+   0.0,
+   283.463
+  ],
+  "yaw": -2.234
+ },
+ {
+  "id": "alley_wall_12_people",
+  "asset": "crowd-riot-alley-a",
+  "position": [
+   21.907,
+   0.0,
+   322.199
+  ],
+  "yaw": -1.5184
+ },
+ {
+  "id": "alley_wall_13_people",
+  "asset": "crowd-riot-alley-b",
+  "position": [
+   16.986,
+   0.0,
+   348.082
+  ],
+  "yaw": -1.85
+ },
+ {
+  "id": "ring_stand_1_people",
+  "asset": "crowd-riot-stand-c",
+  "position": [
+   395.871,
+   0.0,
+   60.64
+  ],
+  "yaw": -4.075
+ },
+ {
+  "id": "ring_stand_2_people",
+  "asset": "crowd-riot-stand-a",
+  "position": [
+   386.207,
+   0.0,
+   48.561
+  ],
+  "yaw": -3.9019
+ },
+ {
+  "id": "ring_stand_3_people",
+  "asset": "crowd-riot-stand-b",
+  "position": [
+   374.172,
+   0.0,
+   38.873
+  ],
+  "yaw": -3.7287
+ },
+ {
+  "id": "ring_stand_4_people",
+  "asset": "crowd-riot-stand-c",
+  "position": [
+   360.982,
+   0.0,
+   30.791
+  ],
+  "yaw": -3.5556
+ },
+ {
+  "id": "ring_stand_5_people",
+  "asset": "crowd-riot-stand-a",
+  "position": [
+   335.887,
+   0.0,
+   15.141
+  ],
+  "yaw": -4.114
+ },
+ {
+  "id": "ring_stand_6_people",
+  "asset": "crowd-riot-stand-b",
+  "position": [
+   278.247,
+   0.0,
+   -26.868
+  ],
+  "yaw": -3.9594
+ },
+ {
+  "id": "ring_stand_7_people",
+  "asset": "crowd-riot-stand-c",
+  "position": [
+   266.982,
+   0.0,
+   -40.486
+  ],
+  "yaw": -3.9119
+ },
+ {
+  "id": "ring_stand_8_people",
+  "asset": "crowd-riot-stand-a",
+  "position": [
+   255.471,
+   0.0,
+   -49.79
+  ],
+  "yaw": -3.7152
+ },
+ {
+  "id": "ring_stand_9_people",
+  "asset": "crowd-riot-stand-b",
+  "position": [
+   242.682,
+   0.0,
+   -57.284
+  ],
+  "yaw": -3.5184
+ },
+ {
+  "id": "ring_stand_10_people",
+  "asset": "crowd-riot-stand-c",
+  "position": [
+   228.484,
+   0.0,
+   -61.463
+  ],
+  "yaw": -3.3217
+ },
+ {
+  "id": "ring_stand_11_people",
+  "asset": "crowd-riot-stand-a",
+  "position": [
+   213.799,
+   0.0,
+   -63.48
+  ],
+  "yaw": -3.1249
+ },
+ {
+  "id": "finale_stand_1_people",
+  "asset": "crowd-riot-stand-b",
+  "position": [
+   163.424,
+   0.0,
+   -99.064
+  ],
+  "yaw": -0.0204
+ },
+ {
+  "id": "finale_stand_2_people",
+  "asset": "crowd-riot-stand-c",
+  "position": [
+   149.515,
+   0.0,
+   -100.34
+  ],
+  "yaw": -0.2119
+ },
+ {
+  "id": "finale_stand_3_people",
+  "asset": "crowd-riot-stand-a",
+  "position": [
+   126.298,
+   0.0,
+   -103.191
+  ],
+  "yaw": 0.0474
+ },
+ {
+  "id": "finale_stand_4_people",
+  "asset": "crowd-riot-stand-c",
+  "position": [
+   7.507,
+   0.0,
+   -89.532
+  ],
+  "yaw": 0.6426
+ },
+ {
+  "id": "finale_stand_5_people",
+  "asset": "crowd-riot-stand-b",
+  "position": [
+   -14.032,
+   0.0,
+   -69.712
+  ],
+  "yaw": 1.1376
+ },
+ {
+  "id": "finale_stand_6_people",
+  "asset": "crowd-riot-stand-a",
+  "position": [
+   162.585,
+   0.0,
+   -57.872
+  ],
+  "yaw": -3.162
+ },
+ {
+  "id": "finale_stand_7_people",
+  "asset": "crowd-riot-stand-b",
+  "position": [
+   140.996,
+   0.0,
+   -60.746
+  ],
+  "yaw": -3.3535
+ },
+ {
+  "id": "finale_stand_8_people",
+  "asset": "crowd-riot-stand-c",
+  "position": [
+   128.249,
+   0.0,
+   -62.037
+  ],
+  "yaw": -3.0942
+ },
+ {
+  "id": "finale_stand_9_people",
+  "asset": "crowd-riot-stand-a",
+  "position": [
+   112.109,
+   0.0,
+   -60.037
+  ],
+  "yaw": -2.9322
+ },
+ {
+  "id": "finale_stand_10_people",
+  "asset": "crowd-riot-stand-b",
+  "position": [
+   92.945,
+   0.0,
+   -55.674
+  ],
+  "yaw": -3.0124
+ },
+ {
+  "id": "finale_stand_11_people",
+  "asset": "crowd-riot-stand-c",
+  "position": [
+   63.276,
+   0.0,
+   -61.302
+  ],
+  "yaw": -3.6547
+ },
+ {
+  "id": "finale_stand_12_people",
+  "asset": "crowd-riot-stand-a",
+  "position": [
+   41.111,
+   0.0,
+   -62.427
+  ],
+  "yaw": -2.9322
+ },
+ {
+  "id": "mid_stand-g_1_people",
+  "asset": "crowd-riot-stand-small",
+  "position": [
+   501.872,
+   0.0,
+   164.758
+  ],
+  "yaw": 4.5815,
+  "scale": 1.088
+ },
+ {
+  "id": "mid_stand-g_2_people",
+  "asset": "crowd-riot-stand-small",
+  "position": [
+   477.59,
+   0.0,
+   104.286
+  ],
+  "yaw": -0.6366,
+  "scale": 1.053
  },
  {
   "id": "flag_0",

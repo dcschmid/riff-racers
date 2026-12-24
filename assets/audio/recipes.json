@@ -63,257 +63,207 @@
   },
   {
     "output": "assets/audio/processed/kart/drift/drift_start.wav",
-    "duration": 0.18,
-    "layers": [
-      {
-        "source": "assets/audio/source/opengameart/rattle1.wav",
-        "gain": 0.16,
-        "high": 3600
-      }
-    ],
-    "notes": [
-      392
-    ],
+    "synth": "riff",
+    "voice": "drift_start",
+    "duration": 0.34,
     "loop": false,
-    "noise": 0,
-    "peak_db": -12
+    "layers": [],
+    "peak_db": -12.4,
+    "approved_from": {
+      "ledger": "docs/engineering/audio-sprint-4/listening-approvals.json",
+      "set": "sound-01-listening-1"
+    }
   },
   {
     "output": "assets/audio/processed/kart/drift/drift_release.wav",
-    "duration": 0.24,
-    "layers": [
-      {
-        "source": "assets/audio/source/opengameart/rattle1.wav",
-        "gain": 0.16,
-        "high": 3600
-      }
-    ],
-    "notes": [
-      587,
-      392
-    ],
-    "loop": false,
-    "noise": 0,
-    "peak_db": -12
-  },
-  {
-    "output": "assets/audio/processed/kart/drift/drift_charge_1.wav",
-    "duration": 0.22,
-    "layers": [
-      {
-        "source": "assets/audio/source/opengameart/rattle1.wav",
-        "gain": 0.16,
-        "high": 3600
-      }
-    ],
-    "notes": [
-      392,
-      494
-    ],
-    "loop": false,
-    "noise": 0,
-    "peak_db": -12
-  },
-  {
-    "output": "assets/audio/processed/kart/drift/drift_charge_2.wav",
-    "duration": 0.26,
-    "layers": [
-      {
-        "source": "assets/audio/source/opengameart/rattle1.wav",
-        "gain": 0.16,
-        "high": 3600
-      }
-    ],
-    "notes": [
-      494,
-      587
-    ],
-    "loop": false,
-    "noise": 0,
-    "peak_db": -12
-  },
-  {
-    "output": "assets/audio/processed/kart/drift/drift_charge_3.wav",
-    "duration": 0.32,
-    "layers": [
-      {
-        "source": "assets/audio/source/opengameart/rattle1.wav",
-        "gain": 0.16,
-        "high": 3600
-      }
-    ],
-    "notes": [
-      587,
-      784,
-      988
-    ],
-    "loop": false,
-    "noise": 0,
-    "peak_db": -12
-  },
-  {
-    "output": "assets/audio/processed/kart/drift/drift_boost.wav",
+    "synth": "riff",
+    "voice": "drift_release",
     "duration": 0.3,
-    "layers": [
-      {
-        "source": "assets/audio/source/opengameart/rattle1.wav",
-        "gain": 0.16,
-        "high": 3600
-      }
-    ],
-    "notes": [
-      392,
-      784
-    ],
     "loop": false,
-    "noise": 0,
-    "peak_db": -12
-  },
-  {
-    "output": "assets/audio/processed/kart/drift/drift_loop.wav",
-    "duration": 1.4,
-    "layers": [
-      {
-        "source": "assets/audio/source/freesound/189628_71257-hq.mp3",
-        "gain": 0.14,
-        "start": 48,
-        "duration": 1.4,
-        "low": 1600,
-        "high": 4200
-      },
-      {
-        "source": "assets/audio/source/opengameart/rattle1.wav",
-        "gain": 0.06,
-        "low": 800,
-        "high": 2500
-      }
-    ],
-    "notes": [],
-    "loop": true,
-    "noise": 0.09,
-    "peak_db": -12
-  },
-  {
-    "output": "assets/audio/processed/kart/collision/scrape.wav",
-    "duration": 1.2,
-    "layers": [
-      {
-        "source": "assets/audio/source/opengameart/rattle1.wav",
-        "gain": 0.3,
-        "low": 500,
-        "high": 3800
-      }
-    ],
-    "notes": [],
-    "loop": true,
-    "noise": 0.08,
-    "peak_db": -12
-  },
-  {
-    "output": "assets/audio/processed/kart/boost/boost_start.wav",
-    "duration": 0.35,
-    "layers": [
-      {
-        "source": "assets/audio/source/opengameart/clank1.wav",
-        "gain": 0.27
-      },
-      {
-        "source": "assets/audio/source/freesound/453462_612689-hq.mp3",
-        "gain": 0.12,
-        "start": 14,
-        "low": 800
-      }
-    ],
-    "notes": [
-      147,
-      294,
-      587
-    ],
-    "loop": false,
-    "noise": 0.08,
-    "peak_db": -12
-  },
-  {
-    "output": "assets/audio/processed/kart/boost/boost_end.wav",
-    "duration": 0.28,
-    "layers": [
-      {
-        "source": "assets/audio/source/opengameart/clank1.wav",
-        "gain": 0.27
-      },
-      {
-        "source": "assets/audio/source/freesound/453462_612689-hq.mp3",
-        "gain": 0.12,
-        "start": 14,
-        "low": 800
-      }
-    ],
-    "notes": [
-      294,
-      147
-    ],
-    "loop": false,
-    "noise": 0.08,
-    "peak_db": -12
-  },
-  {
-    "output": "assets/audio/processed/kart/boost/boost_loop.wav",
-    "duration": 1.5,
-    "layers": [
-      {
-        "source": "assets/audio/source/freesound/453462_612689-hq.mp3",
-        "gain": 0.25,
-        "start": 13,
-        "low": 650,
-        "high": 4500
-      }
-    ],
-    "notes": [],
-    "loop": true,
-    "noise": 0.09,
-    "peak_db": -12
-  },
-  {
-    "output": "assets/audio/processed/kart/landing/jump.wav",
-    "duration": 0.18,
-    "layers": [],
-    "notes": [
-      196
-    ],
-    "loop": false,
-    "noise": 0.025,
-    "peak_db": -12
-  },
-  {
-    "output": "assets/audio/processed/kart/landing/airtime.wav",
-    "duration": 1.5,
-    "layers": [],
-    "notes": [],
-    "loop": true,
-    "noise": 0.08,
-    "peak_db": -12
-  },
-  {
-    "output": "assets/audio/processed/kart/landing/landing_light.wav",
-    "duration": 0.42,
     "layers": [
       {
         "source": "assets/audio/source/kenney/kenney_impact-sounds.zip",
-        "gain": 0.5,
-        "member": "Audio/impactGeneric_light_001.ogg",
-        "pitch": 0.85
-      },
-      {
-        "source": "assets/audio/source/opengameart/clank1.wav",
-        "gain": 0.08,
-        "pitch": 0.75,
-        "high": 2200
+        "member": "Audio/impactSoft_medium_001.ogg"
       }
     ],
-    "notes": [],
+    "peak_db": -2.7,
+    "approved_from": {
+      "ledger": "docs/engineering/audio-sprint-4/listening-approvals.json",
+      "set": "sound-01-listening-1"
+    }
+  },
+  {
+    "output": "assets/audio/processed/kart/drift/drift_charge_1.wav",
+    "synth": "riff",
+    "voice": "drift_charge_1",
+    "duration": 0.32,
     "loop": false,
-    "noise": 0,
-    "peak_db": -12
+    "layers": [],
+    "peak_db": -10.0,
+    "approved_from": {
+      "ledger": "docs/engineering/audio-sprint-4/listening-approvals.json",
+      "set": "sound-01-listening-2"
+    }
+  },
+  {
+    "output": "assets/audio/processed/kart/drift/drift_charge_2.wav",
+    "synth": "riff",
+    "voice": "drift_charge_2",
+    "duration": 0.44,
+    "loop": false,
+    "layers": [],
+    "peak_db": -11.1,
+    "approved_from": {
+      "ledger": "docs/engineering/audio-sprint-4/listening-approvals.json",
+      "set": "sound-01-listening-2"
+    }
+  },
+  {
+    "output": "assets/audio/processed/kart/drift/drift_charge_3.wav",
+    "synth": "riff",
+    "voice": "drift_charge_3",
+    "duration": 0.6,
+    "loop": false,
+    "layers": [],
+    "peak_db": -9.2,
+    "approved_from": {
+      "ledger": "docs/engineering/audio-sprint-4/listening-approvals.json",
+      "set": "sound-01-listening-2"
+    }
+  },
+  {
+    "output": "assets/audio/processed/kart/drift/drift_boost.wav",
+    "synth": "riff",
+    "voice": "drift_boost",
+    "duration": 0.7,
+    "loop": false,
+    "layers": [],
+    "peak_db": -11.6,
+    "approved_from": {
+      "ledger": "docs/engineering/audio-sprint-4/listening-approvals.json",
+      "set": "sound-01-listening-2"
+    }
+  },
+  {
+    "output": "assets/audio/processed/kart/drift/drift_loop.wav",
+    "synth": "riff",
+    "voice": "drift_loop",
+    "duration": 2.4,
+    "loop": true,
+    "layers": [],
+    "peak_db": -9.2,
+    "approved_from": {
+      "ledger": "docs/engineering/audio-sprint-4/listening-approvals.json",
+      "set": "sound-01-listening-1"
+    }
+  },
+  {
+    "output": "assets/audio/processed/kart/collision/scrape.wav",
+    "synth": "riff",
+    "voice": "scrape",
+    "duration": 2.05,
+    "loop": true,
+    "layers": [],
+    "peak_db": -11.7,
+    "approved_from": {
+      "ledger": "docs/engineering/audio-sprint-4/listening-approvals.json",
+      "set": "sound-01-listening-1"
+    }
+  },
+  {
+    "output": "assets/audio/processed/kart/boost/boost_start.wav",
+    "synth": "riff",
+    "voice": "boost_start",
+    "duration": 1.0,
+    "loop": false,
+    "layers": [],
+    "peak_db": -10.1,
+    "approved_from": {
+      "ledger": "docs/engineering/audio-sprint-4/listening-approvals.json",
+      "set": "sound-01-listening-1"
+    }
+  },
+  {
+    "output": "assets/audio/processed/kart/boost/boost_end.wav",
+    "synth": "riff",
+    "voice": "boost_end",
+    "duration": 0.7,
+    "loop": false,
+    "layers": [
+      {
+        "source": "assets/audio/source/kenney/kenney_impact-sounds.zip",
+        "member": "Audio/impactSoft_heavy_002.ogg"
+      }
+    ],
+    "peak_db": -10.3,
+    "approved_from": {
+      "ledger": "docs/engineering/audio-sprint-4/listening-approvals.json",
+      "set": "sound-01-listening-1"
+    }
+  },
+  {
+    "output": "assets/audio/processed/kart/boost/boost_loop.wav",
+    "synth": "riff",
+    "voice": "boost_loop",
+    "duration": 2.55,
+    "loop": true,
+    "layers": [],
+    "peak_db": -9.8,
+    "approved_from": {
+      "ledger": "docs/engineering/audio-sprint-4/listening-approvals.json",
+      "set": "sound-01-listening-1"
+    }
+  },
+  {
+    "output": "assets/audio/processed/kart/landing/jump.wav",
+    "synth": "riff",
+    "voice": "jump",
+    "duration": 0.45,
+    "loop": false,
+    "layers": [
+      {
+        "source": "assets/audio/source/opengameart/rattle1.wav"
+      }
+    ],
+    "peak_db": -14.3,
+    "approved_from": {
+      "ledger": "docs/engineering/audio-sprint-4/listening-approvals.json",
+      "set": "sound-01-listening-1"
+    }
+  },
+  {
+    "output": "assets/audio/processed/kart/landing/airtime.wav",
+    "synth": "riff",
+    "voice": "airtime",
+    "duration": 2.4,
+    "loop": true,
+    "layers": [],
+    "peak_db": -14.0,
+    "approved_from": {
+      "ledger": "docs/engineering/audio-sprint-4/listening-approvals.json",
+      "set": "sound-01-listening-1"
+    }
+  },
+  {
+    "output": "assets/audio/processed/kart/landing/landing_light.wav",
+    "synth": "riff",
+    "voice": "landing_light",
+    "duration": 0.45,
+    "loop": false,
+    "layers": [
+      {
+        "source": "assets/audio/source/kenney/kenney_impact-sounds.zip",
+        "member": "Audio/impactSoft_medium_000.ogg"
+      },
+      {
+        "source": "assets/audio/source/opengameart/rattle1.wav"
+      }
+    ],
+    "peak_db": -13.7,
+    "approved_from": {
+      "ledger": "docs/engineering/audio-sprint-4/listening-approvals.json",
+      "set": "sound-01-listening-1"
+    }
   },
   {
     "output": "assets/audio/processed/kart/collision/collision_light_1.wav",
@@ -377,25 +327,28 @@
   },
   {
     "output": "assets/audio/processed/kart/landing/landing_medium.wav",
-    "duration": 0.42,
+    "synth": "riff",
+    "voice": "landing_medium",
+    "duration": 0.6,
+    "loop": false,
     "layers": [
       {
         "source": "assets/audio/source/kenney/kenney_impact-sounds.zip",
-        "gain": 0.8,
-        "member": "Audio/impactGeneric_light_001.ogg",
-        "pitch": 0.85
+        "member": "Audio/impactSoft_heavy_001.ogg"
       },
       {
-        "source": "assets/audio/source/opengameart/clank1.wav",
-        "gain": 0.128,
-        "pitch": 0.75,
-        "high": 2200
+        "source": "assets/audio/source/kenney/kenney_impact-sounds.zip",
+        "member": "Audio/impactPlate_medium_002.ogg"
+      },
+      {
+        "source": "assets/audio/source/opengameart/rattle1.wav"
       }
     ],
-    "notes": [],
-    "loop": false,
-    "noise": 0,
-    "peak_db": -12
+    "peak_db": -15.2,
+    "approved_from": {
+      "ledger": "docs/engineering/audio-sprint-4/listening-approvals.json",
+      "set": "sound-01-listening-1"
+    }
   },
   {
     "output": "assets/audio/processed/kart/collision/collision_medium_1.wav",
@@ -459,25 +412,32 @@
   },
   {
     "output": "assets/audio/processed/kart/landing/landing_heavy.wav",
-    "duration": 0.42,
+    "synth": "riff",
+    "voice": "landing_heavy",
+    "duration": 0.95,
+    "loop": false,
     "layers": [
       {
         "source": "assets/audio/source/kenney/kenney_impact-sounds.zip",
-        "gain": 1,
-        "member": "Audio/impactGeneric_light_001.ogg",
-        "pitch": 0.85
+        "member": "Audio/impactPlate_heavy_001.ogg"
       },
       {
-        "source": "assets/audio/source/opengameart/clank1.wav",
-        "gain": 0.16,
-        "pitch": 0.75,
-        "high": 2200
+        "source": "assets/audio/source/kenney/kenney_impact-sounds.zip",
+        "member": "Audio/impactMetal_heavy_003.ogg"
+      },
+      {
+        "source": "assets/audio/source/kenney/kenney_impact-sounds.zip",
+        "member": "Audio/impactMetal_medium_004.ogg"
+      },
+      {
+        "source": "assets/audio/source/opengameart/rattle1.wav"
       }
     ],
-    "notes": [],
-    "loop": false,
-    "noise": 0,
-    "peak_db": -12
+    "peak_db": -16.9,
+    "approved_from": {
+      "ledger": "docs/engineering/audio-sprint-4/listening-approvals.json",
+      "set": "sound-01-listening-1"
+    }
   },
   {
     "output": "assets/audio/processed/kart/collision/collision_heavy_1.wav",
@@ -541,341 +501,295 @@
   },
   {
     "output": "assets/audio/processed/race/countdown.wav",
-    "duration": 0.18,
-    "layers": [],
-    "notes": [
-      392
-    ],
+    "synth": "riff",
+    "voice": "countdown",
+    "duration": 0.36,
     "loop": false,
-    "noise": 0,
-    "peak_db": -12
+    "layers": [],
+    "peak_db": -9.5,
+    "approved_from": {
+      "ledger": "docs/engineering/audio-sprint-4/listening-approvals.json",
+      "set": "sound-01-listening-1"
+    }
   },
   {
     "output": "assets/audio/processed/race/go.wav",
-    "duration": 0.38,
-    "layers": [],
-    "notes": [
-      392,
-      587,
-      784
-    ],
+    "synth": "riff",
+    "voice": "go",
+    "duration": 1.6,
     "loop": false,
-    "noise": 0,
-    "peak_db": -12
+    "layers": [],
+    "peak_db": -11.9,
+    "approved_from": {
+      "ledger": "docs/engineering/audio-sprint-4/listening-approvals.json",
+      "set": "sound-01-listening-1"
+    }
   },
   {
     "output": "assets/audio/processed/race/new_lap.wav",
-    "duration": 0.3,
-    "layers": [],
-    "notes": [
-      392,
-      494
-    ],
+    "synth": "riff",
+    "voice": "new_lap",
+    "duration": 0.9,
     "loop": false,
-    "noise": 0,
-    "peak_db": -12
+    "layers": [],
+    "peak_db": -13.4,
+    "approved_from": {
+      "ledger": "docs/engineering/audio-sprint-4/listening-approvals.json",
+      "set": "sound-01-listening-1"
+    }
   },
   {
     "output": "assets/audio/processed/race/final_lap.wav",
-    "duration": 0.5,
-    "layers": [],
-    "notes": [
-      392,
-      587,
-      784,
-      988
-    ],
+    "synth": "riff",
+    "voice": "final_lap",
+    "duration": 1.8,
     "loop": false,
-    "noise": 0,
-    "peak_db": -12
+    "layers": [],
+    "peak_db": -11.2,
+    "approved_from": {
+      "ledger": "docs/engineering/audio-sprint-4/listening-approvals.json",
+      "set": "sound-01-listening-1"
+    }
   },
   {
     "output": "assets/audio/processed/race/finish.wav",
-    "duration": 0.7,
-    "layers": [],
-    "notes": [
-      196,
-      392,
-      587,
-      784
-    ],
+    "synth": "riff",
+    "voice": "finish_line",
+    "duration": 2.7,
     "loop": false,
-    "noise": 0,
-    "peak_db": -12
+    "layers": [],
+    "peak_db": -12.4,
+    "approved_from": {
+      "ledger": "docs/engineering/audio-sprint-4/listening-approvals.json",
+      "set": "sound-01-listening-1"
+    }
   },
   {
     "output": "assets/audio/processed/gameplay/groove_ready.wav",
-    "duration": 0.4,
-    "layers": [
-      {
-        "source": "assets/audio/source/opengameart/mechanical1.wav",
-        "gain": 0.1
-      }
-    ],
-    "notes": [
-      196,
-      294,
-      392
-    ],
+    "synth": "riff",
+    "voice": "groove_ready",
+    "duration": 0.5,
     "loop": false,
-    "noise": 0,
-    "peak_db": -12
+    "layers": [],
+    "peak_db": -7.1,
+    "approved_from": {
+      "ledger": "docs/engineering/audio-sprint-4/listening-approvals.json",
+      "set": "sound-01-listening-2"
+    }
   },
   {
     "output": "assets/audio/processed/gameplay/groove_full.wav",
-    "duration": 0.4,
-    "layers": [
-      {
-        "source": "assets/audio/source/opengameart/mechanical1.wav",
-        "gain": 0.1
-      }
-    ],
-    "notes": [
-      294,
-      392,
-      587
-    ],
+    "synth": "riff",
+    "voice": "groove_full",
+    "duration": 0.95,
     "loop": false,
-    "noise": 0,
-    "peak_db": -12
+    "layers": [],
+    "peak_db": -8.4,
+    "approved_from": {
+      "ledger": "docs/engineering/audio-sprint-4/listening-approvals.json",
+      "set": "sound-01-listening-2"
+    }
   },
   {
     "output": "assets/audio/processed/gameplay/amplify_start.wav",
-    "duration": 0.4,
-    "layers": [
-      {
-        "source": "assets/audio/source/opengameart/mechanical1.wav",
-        "gain": 0.1
-      }
-    ],
-    "notes": [
-      147,
-      294,
-      587,
-      784
-    ],
+    "synth": "riff",
+    "voice": "amplify_start",
+    "duration": 1.3,
     "loop": false,
-    "noise": 0,
-    "peak_db": -12
+    "layers": [],
+    "peak_db": -8.4,
+    "approved_from": {
+      "ledger": "docs/engineering/audio-sprint-4/listening-approvals.json",
+      "set": "sound-01-listening-2"
+    }
   },
   {
     "output": "assets/audio/processed/gameplay/amplify_end.wav",
-    "duration": 0.4,
-    "layers": [
-      {
-        "source": "assets/audio/source/opengameart/mechanical1.wav",
-        "gain": 0.1
-      }
-    ],
-    "notes": [
-      392,
-      196
-    ],
+    "synth": "riff",
+    "voice": "amplify_end",
+    "duration": 0.7,
     "loop": false,
-    "noise": 0,
-    "peak_db": -12
+    "layers": [],
+    "peak_db": -9.9,
+    "approved_from": {
+      "ledger": "docs/engineering/audio-sprint-4/listening-approvals.json",
+      "set": "sound-01-listening-2"
+    }
   },
   {
     "output": "assets/audio/processed/gameplay/solo_entry.wav",
-    "duration": 0.4,
+    "synth": "riff",
+    "voice": "solo_entry",
+    "duration": 1.13,
+    "loop": false,
     "layers": [
       {
-        "source": "assets/audio/source/opengameart/mechanical1.wav",
-        "gain": 0.1
+        "source": "assets/audio/source/kenney/kenney_impact-sounds.zip",
+        "member": "Audio/impactMetal_medium_000.ogg"
+      },
+      {
+        "source": "assets/audio/source/kenney/kenney_impact-sounds.zip",
+        "member": "Audio/impactPlank_medium_000.ogg"
+      },
+      {
+        "source": "assets/audio/source/kenney/kenney_impact-sounds.zip",
+        "member": "Audio/impactMetal_medium_001.ogg"
+      },
+      {
+        "source": "assets/audio/source/kenney/kenney_impact-sounds.zip",
+        "member": "Audio/impactPlank_medium_001.ogg"
+      },
+      {
+        "source": "assets/audio/source/freesound/645337_10678144-hq.mp3"
       }
     ],
-    "notes": [
-      294,
-      392
-    ],
-    "loop": false,
-    "noise": 0,
-    "peak_db": -12
+    "peak_db": -10.6,
+    "approved_from": {
+      "ledger": "docs/engineering/audio-sprint-4/listening-approvals.json",
+      "set": "sound-01-listening-2"
+    }
   },
   {
     "output": "assets/audio/processed/gameplay/solo_success.wav",
-    "duration": 0.4,
+    "synth": "riff",
+    "voice": "solo_success",
+    "duration": 1.85,
+    "loop": false,
     "layers": [
       {
-        "source": "assets/audio/source/opengameart/mechanical1.wav",
-        "gain": 0.1
+        "source": "assets/audio/source/freesound/397434_4019029-hq.mp3"
       }
     ],
-    "notes": [
-      392,
-      494,
-      587
-    ],
-    "loop": false,
-    "noise": 0,
-    "peak_db": -12
+    "peak_db": -9.3,
+    "approved_from": {
+      "ledger": "docs/engineering/audio-sprint-4/listening-approvals.json",
+      "set": "sound-01-listening-2"
+    }
   },
   {
     "output": "assets/audio/processed/gameplay/shortcut_discovery.wav",
-    "duration": 0.4,
+    "synth": "riff",
+    "voice": "shortcut_discovery",
+    "duration": 1.35,
+    "loop": false,
     "layers": [
       {
-        "source": "assets/audio/source/opengameart/mechanical1.wav",
-        "gain": 0.1
+        "source": "assets/audio/source/kenney/kenney_impact-sounds.zip",
+        "member": "Audio/impactMetal_heavy_001.ogg"
+      },
+      {
+        "source": "assets/audio/source/freesound/678542_14787385-hq.mp3"
       }
     ],
-    "notes": [
-      196,
-      392,
-      587,
-      784
-    ],
-    "loop": false,
-    "noise": 0,
-    "peak_db": -12
+    "peak_db": -11.9,
+    "approved_from": {
+      "ledger": "docs/engineering/audio-sprint-4/listening-approvals.json",
+      "set": "sound-01-listening-2"
+    }
   },
   {
     "output": "assets/audio/processed/ui/navigate.wav",
-    "duration": 0.16,
-    "layers": [
-      {
-        "source": "assets/audio/source/kenney/kenney_ui-audio.zip",
-        "gain": 0.18,
-        "member": "Audio/rollover1.ogg"
-      }
-    ],
-    "notes": [
-      392
-    ],
+    "synth": "riff",
+    "voice": "navigate",
+    "duration": 0.12,
     "loop": false,
-    "noise": 0,
-    "peak_db": -12
+    "layers": [],
+    "peak_db": -9.5,
+    "approved_from": {
+      "ledger": "docs/engineering/audio-sprint-4/listening-approvals.json",
+      "set": "sound-01-listening-1"
+    }
   },
   {
     "output": "assets/audio/processed/ui/confirm.wav",
-    "duration": 0.4,
-    "layers": [
-      {
-        "source": "assets/audio/source/kenney/kenney_ui-audio.zip",
-        "gain": 0.18,
-        "member": "Audio/click1.ogg"
-      }
-    ],
-    "notes": [
-      392,
-      587
-    ],
+    "synth": "riff",
+    "voice": "confirm",
+    "duration": 0.5,
     "loop": false,
-    "noise": 0,
-    "peak_db": -12
+    "layers": [],
+    "peak_db": -14.5,
+    "approved_from": {
+      "ledger": "docs/engineering/audio-sprint-4/listening-approvals.json",
+      "set": "sound-01-listening-1"
+    }
   },
   {
     "output": "assets/audio/processed/ui/back.wav",
-    "duration": 0.4,
-    "layers": [
-      {
-        "source": "assets/audio/source/kenney/kenney_ui-audio.zip",
-        "gain": 0.18,
-        "member": "Audio/click2.ogg"
-      }
-    ],
-    "notes": [
-      392,
-      294
-    ],
+    "synth": "riff",
+    "voice": "back",
+    "duration": 0.34,
     "loop": false,
-    "noise": 0,
-    "peak_db": -12
+    "layers": [],
+    "peak_db": -13.2,
+    "approved_from": {
+      "ledger": "docs/engineering/audio-sprint-4/listening-approvals.json",
+      "set": "sound-01-listening-1"
+    }
   },
   {
     "output": "assets/audio/processed/ui/disabled.wav",
-    "duration": 0.4,
-    "layers": [
-      {
-        "source": "assets/audio/source/kenney/kenney_ui-audio.zip",
-        "gain": 0.18,
-        "member": "Audio/click3.ogg"
-      }
-    ],
-    "notes": [
-      196,
-      185
-    ],
+    "synth": "riff",
+    "voice": "disabled",
+    "duration": 0.2,
     "loop": false,
-    "noise": 0,
-    "peak_db": -12
+    "layers": [],
+    "peak_db": -12.7,
+    "approved_from": {
+      "ledger": "docs/engineering/audio-sprint-4/listening-approvals.json",
+      "set": "sound-01-listening-1"
+    }
   },
   {
     "output": "assets/audio/processed/ui/screen_transition.wav",
-    "duration": 0.4,
-    "layers": [
-      {
-        "source": "assets/audio/source/kenney/kenney_ui-audio.zip",
-        "gain": 0.18,
-        "member": "Audio/switch1.ogg"
-      }
-    ],
-    "notes": [
-      196,
-      294
-    ],
+    "synth": "riff",
+    "voice": "screen_transition",
+    "duration": 0.5,
     "loop": false,
-    "noise": 0,
-    "peak_db": -12
+    "layers": [],
+    "peak_db": -16.3,
+    "approved_from": {
+      "ledger": "docs/engineering/audio-sprint-4/listening-approvals.json",
+      "set": "sound-01-listening-1"
+    }
   },
   {
     "output": "assets/audio/processed/ui/challenge_complete.wav",
-    "duration": 0.4,
-    "layers": [
-      {
-        "source": "assets/audio/source/kenney/kenney_ui-audio.zip",
-        "gain": 0.18,
-        "member": "Audio/click1.ogg"
-      }
-    ],
-    "notes": [
-      392,
-      494,
-      587
-    ],
+    "synth": "riff",
+    "voice": "challenge_complete",
+    "duration": 0.95,
     "loop": false,
-    "noise": 0,
-    "peak_db": -12
+    "layers": [],
+    "peak_db": -14.5,
+    "approved_from": {
+      "ledger": "docs/engineering/audio-sprint-4/listening-approvals.json",
+      "set": "sound-01-listening-1"
+    }
   },
   {
     "output": "assets/audio/processed/ui/reward_unlock.wav",
-    "duration": 0.4,
-    "layers": [
-      {
-        "source": "assets/audio/source/kenney/kenney_ui-audio.zip",
-        "gain": 0.18,
-        "member": "Audio/switch1.ogg"
-      }
-    ],
-    "notes": [
-      294,
-      392,
-      587,
-      784
-    ],
+    "synth": "riff",
+    "voice": "reward_unlock",
+    "duration": 1.3,
     "loop": false,
-    "noise": 0,
-    "peak_db": -12
+    "layers": [],
+    "peak_db": -15.6,
+    "approved_from": {
+      "ledger": "docs/engineering/audio-sprint-4/listening-approvals.json",
+      "set": "sound-01-listening-1"
+    }
   },
   {
     "output": "assets/audio/processed/ui/personal_best.wav",
-    "duration": 0.4,
-    "layers": [
-      {
-        "source": "assets/audio/source/kenney/kenney_ui-audio.zip",
-        "gain": 0.18,
-        "member": "Audio/click1.ogg"
-      }
-    ],
-    "notes": [
-      392,
-      587,
-      784,
-      988
-    ],
+    "synth": "riff",
+    "voice": "personal_best",
+    "duration": 1.6,
     "loop": false,
-    "noise": 0,
-    "peak_db": -12
+    "layers": [],
+    "peak_db": -13.3,
+    "approved_from": {
+      "ledger": "docs/engineering/audio-sprint-4/listening-approvals.json",
+      "set": "sound-01-listening-1"
+    }
   },
   {
     "output": "assets/audio/processed/worlds/iron_chorus/crowd_distant.ogg",
@@ -1388,39 +1302,42 @@
   },
   {
     "output": "assets/audio/processed/weather/rain_light.ogg",
-    "notes": [],
-    "noise": 0.2,
-    "peak_db": -22,
-    "duration": 10,
+    "synth": "riff",
+    "voice": "wx_rain_light",
+    "duration": 9.9,
     "loop": true,
     "layers": [],
-    "seed": 61,
-    "noise_low": 2600,
-    "noise_high": 9500
+    "peak_db": -12.2,
+    "approved_from": {
+      "ledger": "docs/engineering/audio-sprint-4/listening-approvals.json",
+      "set": "sound-01-listening-1"
+    }
   },
   {
     "output": "assets/audio/processed/weather/rain_heavy.ogg",
-    "notes": [],
-    "noise": 0.34,
-    "peak_db": -16,
-    "duration": 10,
+    "synth": "riff",
+    "voice": "wx_rain_heavy",
+    "duration": 9.9,
     "loop": true,
     "layers": [],
-    "seed": 62,
-    "noise_low": 800,
-    "noise_high": 8800
+    "peak_db": -10.5,
+    "approved_from": {
+      "ledger": "docs/engineering/audio-sprint-4/listening-approvals.json",
+      "set": "sound-01-listening-1"
+    }
   },
   {
     "output": "assets/audio/processed/weather/tire_wet.wav",
-    "notes": [],
-    "noise": 0.22,
-    "peak_db": -18,
-    "duration": 1.6,
+    "synth": "riff",
+    "voice": "wx_tire_wet",
+    "duration": 2.05,
     "loop": true,
     "layers": [],
-    "seed": 63,
-    "noise_low": 2200,
-    "noise_high": 6500
+    "peak_db": -12.0,
+    "approved_from": {
+      "ledger": "docs/engineering/audio-sprint-4/listening-approvals.json",
+      "set": "sound-01-listening-1"
+    }
   },
   {
     "output": "assets/audio/processed/weather/snow_swish.wav",
@@ -1436,15 +1353,16 @@
   },
   {
     "output": "assets/audio/processed/weather/splash.wav",
-    "notes": [],
-    "noise": 0.65,
-    "peak_db": -10,
-    "duration": 0.6,
+    "synth": "riff",
+    "voice": "wx_splash",
+    "duration": 0.95,
     "loop": false,
     "layers": [],
-    "seed": 65,
-    "noise_low": 600,
-    "noise_high": 6200
+    "peak_db": -5.4,
+    "approved_from": {
+      "ledger": "docs/engineering/audio-sprint-4/listening-approvals.json",
+      "set": "sound-01-listening-1"
+    }
   },
   {
     "output": "assets/audio/processed/kart/tyres/skid_loop.wav",
@@ -1521,148 +1439,68 @@
   },
   {
     "output": "assets/audio/processed/gaf/ambient_arena.ogg",
-    "duration": 17.0,
+    "synth": "riff",
+    "voice": "ambient_arena",
+    "duration": 24.0,
     "loop": true,
-    "crossfade": 1,
-    "peak_db": -10,
-    "layers": [
-      {
-        "source": "assets/audio/source/freesound/453462_612689-hq.mp3",
-        "start": 8,
-        "duration": 17,
-        "low": 90,
-        "high": 350,
-        "gain": 0.2233
-      }
-    ],
-    "noise": 0.0893,
-    "noise_low": 90,
-    "noise_high": 1500,
-    "seed": 51,
-    "notes": []
+    "layers": [],
+    "peak_db": -12.6,
+    "approved_from": {
+      "ledger": "docs/engineering/audio-sprint-4/listening-approvals.json",
+      "set": "sound-01-listening-1"
+    }
   },
   {
     "output": "assets/audio/processed/gaf/ambient_scrapyard.ogg",
-    "duration": 17.0,
+    "synth": "riff",
+    "voice": "ambient_scrapyard",
+    "duration": 24.0,
     "loop": true,
-    "crossfade": 1,
-    "peak_db": -10,
-    "layers": [
-      {
-        "source": "assets/audio/source/opengameart/rattle1.wav",
-        "start": 0,
-        "duration": 17,
-        "low": 500,
-        "high": 2500,
-        "gain": 0.0936,
-        "repeat": true
-      },
-      {
-        "source": "assets/audio/source/freesound/453462_612689-hq.mp3",
-        "start": 5,
-        "duration": 17,
-        "low": 100,
-        "high": 300,
-        "gain": 0.1404
-      }
-    ],
-    "noise": 0.1169,
-    "noise_low": 300,
-    "noise_high": 1500,
-    "seed": 55,
-    "notes": []
+    "layers": [],
+    "peak_db": -11.9,
+    "approved_from": {
+      "ledger": "docs/engineering/audio-sprint-4/listening-approvals.json",
+      "set": "sound-01-listening-1"
+    }
   },
   {
     "output": "assets/audio/processed/gaf/ambient_cathedral.ogg",
-    "duration": 17.0,
+    "synth": "riff",
+    "voice": "ambient_cathedral",
+    "duration": 22.5,
     "loop": true,
-    "crossfade": 1,
-    "peak_db": -10,
-    "layers": [
-      {
-        "source": "assets/audio/source/freesound/453462_612689-hq.mp3",
-        "start": 12,
-        "duration": 17,
-        "low": 50,
-        "high": 200,
-        "gain": 0.2743,
-        "pitch": 0.6
-      },
-      {
-        "source": "assets/audio/source/freesound/453462_612689-hq.mp3",
-        "start": 30,
-        "duration": 17,
-        "low": 1500,
-        "high": 7000,
-        "gain": 0.05
-      }
-    ],
-    "noise": 0.2285,
-    "noise_low": 40,
-    "noise_high": 250,
-    "seed": 52,
-    "notes": []
+    "layers": [],
+    "peak_db": -15.1,
+    "approved_from": {
+      "ledger": "docs/engineering/audio-sprint-4/listening-approvals.json",
+      "set": "sound-01-listening-1"
+    }
   },
   {
     "output": "assets/audio/processed/gaf/ambient_forge.ogg",
-    "duration": 17.0,
+    "synth": "riff",
+    "voice": "ambient_forge",
+    "duration": 24.0,
     "loop": true,
-    "crossfade": 1,
-    "peak_db": -10,
-    "layers": [
-      {
-        "source": "assets/audio/source/freesound/453462_612689-hq.mp3",
-        "start": 10,
-        "duration": 17,
-        "low": 40,
-        "high": 260,
-        "gain": 0.3162
-      },
-      {
-        "source": "assets/audio/source/freesound/453462_612689-hq.mp3",
-        "start": 30,
-        "duration": 17,
-        "low": 1500,
-        "high": 7000,
-        "gain": 0.05
-      }
-    ],
-    "noise": 0.0379,
-    "noise_low": 60,
-    "noise_high": 450,
-    "seed": 53,
-    "notes": []
+    "layers": [],
+    "peak_db": -15.2,
+    "approved_from": {
+      "ledger": "docs/engineering/audio-sprint-4/listening-approvals.json",
+      "set": "sound-01-listening-1"
+    }
   },
   {
     "output": "assets/audio/processed/gaf/ambient_frostfire.ogg",
-    "duration": 17.0,
+    "synth": "riff",
+    "voice": "ambient_frostfire",
+    "duration": 24.0,
     "loop": true,
-    "crossfade": 1,
-    "peak_db": -10,
-    "layers": [
-      {
-        "source": "assets/audio/source/freesound/453462_612689-hq.mp3",
-        "start": 20,
-        "duration": 17,
-        "low": 1800,
-        "high": 5000,
-        "gain": 0.0703
-      },
-      {
-        "source": "assets/audio/source/freesound/453462_612689-hq.mp3",
-        "start": 3,
-        "duration": 17,
-        "low": 60,
-        "high": 300,
-        "gain": 0.1318,
-        "pitch": 0.7
-      }
-    ],
-    "noise": 0.0377,
-    "noise_low": 120,
-    "noise_high": 1500,
-    "seed": 54,
-    "notes": []
+    "layers": [],
+    "peak_db": -19.3,
+    "approved_from": {
+      "ledger": "docs/engineering/audio-sprint-4/listening-approvals.json",
+      "set": "sound-01-listening-1"
+    }
   },
   {
     "output": "assets/audio/processed/worlds/iron_chorus/grate_hiss.wav",

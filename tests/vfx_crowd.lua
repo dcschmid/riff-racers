@@ -13,6 +13,7 @@ vmath={vector3=function(x,y,z) return vec(x,y,z) end,vector4=function(x,y,z,w) r
 msg={url=function(_,id) return id end,post=function() end}
 local positions={}
 go={set_position=function(p,id) if type(id)=="table" then id.pos=p end end,set=function() end,set_rotation=function() end,set_scale=function() end,set_parent=function() end}
+require("tools.validation.engine_copies")(go)          -- the engine copies a vector at the call
 factory={create=function(url,pos) local o={url=url,x=pos.x,y=pos.y,z=pos.z};return o end}
 particlefx={play=function() end,stop=function() end,set_constant=function() end}
 local tier={prop_distance=1,fire=1,smoke=1,sparks=1,rain=1,particles=1,crowd=1,crowd_rate=60,deco=1,storm=1}
@@ -36,7 +37,6 @@ local function crowd_items(id)
     end
     return items
 end
-local function jumpers(items) local n=0 for _,it in ipairs(items) do if it.config.environment_animation.type=="oscillate" then n=n+1 end end return n end
 local function dist(ax,az,bx,bz) return math.sqrt((ax-bx)^2+(az-bz)^2) end
 
 -- 1. The data: every track has a profile; the numbers are in the intended room; the priorities rank the events; no tempo, no beat; the swell of AP-12/13 no longer carries a crowd gain.
@@ -45,8 +45,8 @@ for _,id in ipairs(IDS) do
     local p=data.tracks[id].atmosphere.crowd
     check(p~=nil,id..": a crowd profile")
     check(p.range>=200 and p.range<=300 and p.speed>=60 and p.speed<=200 and p.max_delay>=.6 and p.max_delay<=2 and p.jitter>=.2 and p.jitter<=.8 and p.amp_jitter>=.05 and p.amp_jitter<=.3,id..": range (the visible distance: life.lua shows props to 280 m), wave speed, its delay cap and the spread in the intended room")
-    check(p.hop>=.2 and p.hop<=.8 and p.hop_rate>=1.2 and p.hop_rate<=3,id..": the hop is a jump of a few tens of centimetres at a few jumps a second")
-    check(p.attack>=.1 and p.attack<=.4 and p.max_areas>=2 and p.max_areas<=6 and p.area_gap>=30 and p.area_gap<=70 and p.calm>0 and p.calm<1,id..": attack, limit of areas, tribune gap and calm factor are sane")
+    check(p.hop==nil and p.hop_rate==nil,id..": no hop of a whole block (every person jumps on their own: game/render/crowd.vp)")
+    check(p.attack>=.1 and p.attack<=.4 and p.max_areas>=2 and p.max_areas<=6 and p.area_gap>=20 and p.area_gap<=70 and p.calm>0 and p.calm<1,id..": attack, limit of areas, tribune gap and calm factor are sane")
     check(p.pass_after>=5 and p.pass_hold>=.3 and p.pass_distance>=15 and p.pass_distance<=50 and p.landing_air>=.3,id..": the pass and landing detection are conservative")
     for _,k in ipairs(KINDS) do
         local e=p.events[k]
@@ -64,9 +64,9 @@ check(data.tracks.iron_chorus.atmosphere.cheer.crowd==nil and data.tracks.razorl
 check(data.tracks.default.atmosphere==nil,"no crowd profile on the default entry")
 
 -- 2. Areas: every block is in exactly one area; the tribunes are what the track data puts together (measured, pinned).
--- (Iron Chorus: all eleven blocks stand in ONE row, 16.4 m apart, a 164 m tribune beside the start straight)
--- (the cathedral has 19 crowd entries, four of them native `sweep` terraces that nothing can lift: 15 blocks)
-local AREAS={iron_chorus={entries=19,blocks=19,areas=7},razorline_riot={entries=4,blocks=4,areas=3},cathedral_of_ash={entries=19,blocks=15,areas=7},machine_reign={entries=10,blocks=10,areas=6},frostfire_run={entries=14,blocks=14,areas=12}}
+-- (since 2026-12-23 every stand has its own people: 28 to 54 entries on the tracks with grandstands, and no block swings any more. Razorline Riot's stands follow each other all round the lap: its gap is 28 m, with
+--  the 45 m of the other tracks 46 of its 54 blocks were ONE area, and a cheer at one place silenced the whole lap for the cooldown)
+local AREAS={iron_chorus={entries=44,blocks=44,areas=9},razorline_riot={entries=54,blocks=54,areas=23},cathedral_of_ash={entries=31,blocks=31,areas=9},machine_reign={entries=10,blocks=10,areas=6},frostfire_run={entries=28,blocks=28,areas=23}}
 local states={}
 for _,id in ipairs(IDS) do
     local items=crowd_items(id)
@@ -85,7 +85,7 @@ for _,id in ipairs(IDS) do
         end
     end
     local want=AREAS[id]
-    check(#items==want.entries and n==jumpers(items) and #st.blocks==n,id..": the crowd entries that jump are the blocks ("..n.." of "..#items..")")
+    check(#items==want.entries and n==#items and #st.blocks==n,id..": every crowd entry is a block ("..n.." of "..#items..")")
     check(n==want.blocks and #st.areas==want.areas,id..": "..n.." blocks in "..#st.areas.." areas (pinned: "..want.blocks.." in "..want.areas..")")
 end
 
@@ -171,41 +171,9 @@ do
     local worst=0
     for t=10,13,.05 do worst=math.max(worst,spread(boosts(st,items,t))) end
     check(worst>=.12,"the reaction is not mechanical: at some moment the blocks differ by "..string.format("%.2f",worst))
-    -- the hop: a block jumps UP (never below the ground), no two blocks jump in unison, it is highest where the reaction is, and there is none without a reaction
-    do
-        local lo,hi=1e9,-1e9
-        local worst_unison=0
-        for t=10,13,.02 do
-            local hops={}
-            for i,it in ipairs(items) do
-                local m,hop=crowd.boost(st,it,t)
-                if hop then
-                    check(hop>=0,"a hop is never below the ground")
-                    hops[#hops+1]=hop;lo=math.min(lo,hop);hi=math.max(hi,hop)
-                else check(m==1,"no hop, no lift") end
-            end
-            if #hops>=6 then worst_unison=math.max(worst_unison,spread(hops)) end
-        end
-        check(hi>=.5*p.hop*p.events.go.gain and hi<=p.hop*p.events.go.gain*(1+p.amp_jitter)+1e-9,"the highest hop is of the profile's height ("..string.format("%.2f m",hi)..")")
-        check(lo<.02,"a block comes back down to the ground between two hops ("..string.format("%.3f m",lo)..")")
-        check(worst_unison>=.15,"the tribune does not jump in unison: at some moment its blocks are "..string.format("%.2f m",worst_unison).." apart in height")
-        -- the own rate and phase of a block, independent of its start: two blocks given the SAME start and strength still jump differently
-        do
-            -- (on a state of its own: the forced reactions must not leak into the checks below)
-            local stf=crowd.new(items)
-            crowd.step(stf,session_for(id,b1[1]+10,b1[3]),1/60,0)   -- loads the profile's hop (no event: go_serial is nil)
-            local a,b=stf.blocks[1],stf.blocks[2]
-            a.r={t0=10,peak=.8,attack=.2,hold=5,tau=2,prio=1};b.r={t0=10,peak=.8,attack=.2,hold=5,tau=2,prio=1}
-            local apart=0
-            for tt=10.4,12.4,.02 do
-                local _,ha=crowd.boost(stf,a.item,tt);local _,hb=crowd.boost(stf,b.item,tt)
-                apart=math.max(apart,math.abs(ha-hb))
-            end
-            check(apart>=.1,"two blocks with the same start and strength do not jump in step ("..string.format("%.2f m",apart)..")")
-        end
-        local _,none=crowd.boost(st,{},10)
-        check(none==nil,"an unknown block has no hop")
-    end
+    -- the block itself never moves: the reaction is ONE number, how much more excited its people are (the shader makes the movement)
+    for _,it in ipairs(items) do check(select("#",crowd.boost(st,it,10.5))==1,"a boost is one number, no lift") end
+    check(crowd.boost(st,{},10)==1,"an unknown block has no reaction")
     -- nobody exceeds the profile: gain times the spread of the strength
     local top=0
     for t=10,14,.05 do for _,v in ipairs(boosts(st,items,t)) do top=math.max(top,v) end end
@@ -315,12 +283,7 @@ do
     local calm_top=0
     for t=5,9,.05 do for _,v in ipairs(boosts(st5,items,t)) do calm_top=math.max(calm_top,v) end end
     prefs["accessibility.reduced_motion"]=nil
-    local calm_hop=0
-    prefs["accessibility.reduced_motion"]=true
-    for t=5,9,.02 do for _,it in ipairs(items) do local _,hop=crowd.boost(st5,it,t);calm_hop=math.max(calm_hop,hop or 0) end end
-    prefs["accessibility.reduced_motion"]=nil
     check(calm_top<=1+(p.events.finish.gain*(1+p.amp_jitter))*p.calm+1e-9 and calm_top>1,"reduced motion: the reaction is the calm share ("..string.format("%.2f",calm_top)..")")
-    check(calm_hop<=p.hop*p.events.finish.gain*(1+p.amp_jitter)*p.calm+1e-9 and calm_hop>0,"and so is the hop ("..string.format("%.2f m",calm_hop)..")")
 end
 
 -- 6. The limit of areas: more areas in reach than `max_areas`: the nearest to the followed kart react, the others do not.
@@ -522,7 +485,8 @@ do
     check(reacting(st5)>0,"in a release build the switch is inert")
 end
 
--- 10. life.lua applies it: the real life.step, the real blocks of Iron Chorus: after the start the nearest blocks jump higher than without, the others do not; with no swell involved.
+-- 10. life.lua applies it: the real life.step, the real blocks of Iron Chorus. A stand never moves (no position, no rotation, no size while it is in reach); the start is told to the blocks near the grid as
+-- `crowd_react`, to the others not at all, and only when the number changes.
 do
     local id="iron_chorus"
     local track=require(catalog.track(id).runtime_module)
@@ -536,36 +500,43 @@ do
         local session={race={paused=false,phase="racing",elapsed=20,drivers=drivers,go_serial=with_start and 1 or nil},humans={{entrant_id=1}},clock={time=0},track=track,
             karts={{x=b1[1]+10,z=b1[3],y=0,remix_time=0,grounded=true}},world={environment={section_energy={chorus=.5},solo_energy={}},music={bpm=148}},section="chorus"}
         for i=2,12 do session.karts[i]={x=1e5,z=1e5,y=0,remix_time=0,grounded=true} end
-        local top={}
+        local top,sends,moves={}, {}, 0
+        local index={}
+        for i,it in ipairs(state.objects) do index[it.model]=i end
+        go.set=function(url,name,value) if name=="crowd_react" then local i=index[url];top[i]=math.max(top[i] or 0,value.x);sends[i]=(sends[i] or 0)+1 end end
+        go.set_position=function() moves=moves+1 end
+        go.set_rotation=function() moves=moves+1 end
         local t=0
-        for _=1,60*5 do
+        for _=1,60*8 do
             t=t+1/60
             session.clock.time=t
             life.step(state,session,1/60)
-            for i,it in ipairs(state.objects) do
-                local o=it.id
-                if o.pos then top[i]=math.max(top[i] or 0,math.abs(o.pos.y-entries[i].position[2])) end
-            end
         end
-        return top,state,session
+        return top,sends,moves,session,state
     end
-    -- positions are recorded through go.set_position on the factory objects
-    go.set_position=function(p,id) if type(id)=="table" then id.pos=p end end
-    local base=run(false)
-    local cheered=run(true)
-    local higher,same=0,0
+    local quiet,_,still=run(false)
+    local top,sends,moves,session,state=run(true)
+    check(still==0 and moves==0,"no stand is moved or turned ("..still.." / "..moves..")")
+    check(next(quiet)==nil,"without an event no block is told anything")
+    local told=0
     local b1=entries[1].position
     for i,e in ipairs(entries) do
         local d=dist(e.position[1],e.position[3],b1[1]+10,b1[3])
-        if base[i] and cheered[i] then
-            if cheered[i]>base[i]*1.3 then higher=higher+1 end
-            if d>data.tracks[id].atmosphere.crowd.events.go.radius+5 then check(cheered[i]<=base[i]*1.02+1e-6,"a block beyond the radius jumps as before") end
-        end
+        if top[i] and top[i]>=.3 then told=told+1 end
+        if d>data.tracks[id].atmosphere.crowd.events.go.radius+5 then check(top[i]==nil,"a block beyond the radius is told nothing") end
+        check((sends[i] or 0)<=60,"the reaction is sent in steps, not every frame ("..(sends[i] or 0)..")")
     end
-    check(higher>=5,"after the start, the blocks near the grid jump clearly higher than without it ("..higher.." of "..#entries..")")
-    local lifted=0
-    for i,e in ipairs(entries) do if base[i] and cheered[i] and cheered[i]>=base[i]+.2 then lifted=lifted+1 end end
-    check(lifted>=3,"at least three blocks are lifted by 20 cm or more by the hop ("..lifted..")")
+    check(told>=5,"the start excites the people near the grid ("..told.." of "..#entries..")")
+    for _,it in ipairs(state.objects) do close(it.react or 0,0,1e-9,"and it is taken back when it has died away") end
+    -- the clock the people move by (crowd.move): bounces at half the tempo above 130 beats per minute, standing still while paused; the tier's share comes and goes slowly
+    close(session.stands.bounce,8*148/120,1e-6,"eight seconds at 148 beats per minute are "..string.format("%.1f",8*148/120).." bounces")
+    local s={}
+    crowd.move(s,1,100,.5,1);close(s.stands.bounce,100/60,1e-9,"a slower song: a bounce per beat");close(s.stands.energy,.5,0,"the energy");close(s.stands.motion,1,0,"all of the movement");close(s.stands.share,1,0,"the first frame takes the share as it is")
+    crowd.move(s,0,100,.5,1);close(s.stands.bounce,100/60,1e-9,"a paused race: nobody moves")
+    crowd.move(s,.5,100,.5,.35);check(s.stands.share<1 and s.stands.share>.8,"a lower tier sends people home one by one ("..s.stands.share..")")
+    for _=1,40 do crowd.move(s,.1,100,.5,.35) end;close(s.stands.share,.35,1e-9,"until its share is reached")
+    prefs["accessibility.reduced_motion"]=true;crowd.move(s,.1,100,.5,1);prefs["accessibility.reduced_motion"]=nil
+    check(s.stands.motion>0 and s.stands.motion<.5,"reduced motion leaves a third of the movement ("..s.stands.motion..")")
 end
 
 print(string.format("vfx_crowd PASS: %d checks",checks))

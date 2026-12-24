@@ -14,6 +14,7 @@ local tyre_smoke=require "game.render.tyre_smoke"
 local marks_pass=require "game.render.marks_pass"
 local shadow=require "game.render.shadow"
 local bridge=require "game.core.session"
+local send=require("game.render.constants").send
 -- Rendering 2.0 (see docs/RENDERING_2_0.md): world -> scene render target (internal resolution, dynamic) ->
 -- bloom chain -> final composite (upscale, FXAA, grade, tone) -> HUD at native resolution.
 -- racing.post_processing=0 (development) forces the legacy direct path with backbuffer MSAA.
@@ -83,20 +84,30 @@ local function auto_step(self,dt)
         if event.kind=="stable" then msg.post("app:/app#controller","auto_quality_stable",{tier=event.tier}) end
     end
 end
+local CROWD_REACH,CROWD_PULL=1/55,.9       -- how far the kart excites the spectators (1/metres) and how much at the barrier
 local function world_constants(self,q,hdr_active,bloom_active,source,shadows)
     local session=bridge.presentation or bridge.current
     local gain=hdr_active and source.emissive_gain or 1
     local detail=q.surface_detail and 1 or 0
     for _,pass in ipairs(self.views) do
         local c=pass.constants
-        c.hdr=vmath.vector4(gain,bloom_active>0 and 1 or 0,0,0)
-        c.toon=vmath.vector4(self.toon_enabled,detail,0,0)
-        c.color_grade=vmath.vector4(self.pipe.active and 0 or 1,0,0,0)
+        local sent=pass.sent
+        if not sent then sent={};pass.sent=sent end
+        send(c,sent,"hdr",gain,bloom_active>0 and 1 or 0,0,0)
+        send(c,sent,"toon",self.toon_enabled,detail,0,0)
+        send(c,sent,"color_grade",self.pipe.active and 0 or 1,0,0,0)
         -- Rendering 2.0 world shading (neutral until the track's look sets values; see look.lua)
-        c.r2_a=vmath.vector4(source.hemi,source.ground_noise,source.road_sheen,q.atmosphere>=2 and source.sun_scatter*(q.atmosphere>=3 and 1.6 or 1) or 0)
+        send(c,sent,"r2_a",source.hemi,source.ground_noise,source.road_sheen,q.atmosphere>=2 and source.sun_scatter*(q.atmosphere>=3 and 1.6 or 1) or 0)
         c.r2_sky=source.sky;c.r2_ground=source.ground;c.r2_road=source.road;c.r2_sun=source.sun;c.r2_rim=source.rim;c.r2_tone=source.tone;c.r2_cut=source.cut;c.r2_cut2=source.cut2;c.r2_zone_a=source.zone_a;c.r2_zone_b=source.zone_b;c.r2_zone_c=source.zone_c
-        c.r2_fx=vmath.vector4(q.reflections,q.atmosphere,shadows and source.shadow_strength or 0,0)
+        send(c,sent,"r2_fx",q.reflections,q.atmosphere,shadows and source.shadow_strength or 0,0)
         local focus=session and session.karts and session.karts[session.devcap_target or pass.player_slot or 1]
+        -- the spectators (crowd.vp): the clock of their movement and the kart they cheer for, the one this view follows
+        local stands=session and session.stands
+        if stands then
+            send(c,sent,"crowd_clock",stands.bounce,stands.energy,stands.motion,CROWD_REACH)
+            send(c,sent,"crowd_share",stands.share,0,0,0)
+            if focus then send(c,sent,"crowd_kart",focus.x,focus.y or 0,focus.z,CROWD_PULL) end
+        end
         weather_look.apply(self.weather_look,c,session,focus)
     end
 end
@@ -127,7 +138,8 @@ function update(self,dt)
     local scene_w,scene_h,staged=pipeline.prepare(self.pipe,width,height,q)
     diagnostics.scene(scene_w,scene_h,q,self.auto)
     layout.update(self.views,scene_w,scene_h,split)
-    self.fx_constants.fx_gain=vmath.vector4(self.pipe.hdr_active and source.emissive_gain or 1,(self.pipe.bloom_active or 0)>0 and .9 or 0,0,0)
+    self.fx_sent=self.fx_sent or {}
+    send(self.fx_constants,self.fx_sent,"fx_gain",self.pipe.hdr_active and source.emissive_gain or 1,(self.pipe.bloom_active or 0)>0 and .9 or 0,0,0)
     local shadows=false
     if not self.no_shadow then shadows=shadow.draw(self,q,session,split) end
     marks_pass.draw(self,session,split,self.weather_fx.time)
@@ -139,8 +151,10 @@ function update(self,dt)
     if staged then pipeline.begin_scene(self.pipe) end
     render.set_viewport(0,0,scene_w,scene_h)
     render.set_depth_mask(true)
-    render.clear({[graphics.BUFFER_TYPE_COLOR0_BIT]=self.clear_color,
-        [graphics.BUFFER_TYPE_DEPTH_BIT]=1,[graphics.BUFFER_TYPE_STENCIL_BIT]=0})
+    local clear=self.clear_all
+    if not clear then clear={[graphics.BUFFER_TYPE_DEPTH_BIT]=1,[graphics.BUFFER_TYPE_STENCIL_BIT]=0};self.clear_all=clear end
+    clear[graphics.BUFFER_TYPE_COLOR0_BIT]=self.clear_color
+    render.clear(clear)
     for i=1,split and 2 or 1 do world_pass.draw(self,self.views[i]) end
     render.set_viewport(0,0,width,height)
     render.set_camera()

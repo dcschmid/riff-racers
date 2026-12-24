@@ -18,7 +18,7 @@ function M.prepare(track)
         local a,b=pit.points[i],pit.points[i+1]
         local dx,dz=b.x-a.x,b.z-a.z
         local len=math.sqrt(dx*dx+dz*dz)
-        pit.segments[i]={x=a.x,z=a.z,dx=dx/len,dz=dz/len,length=len,yaw=util.atan2(dx,dz),s=length,left=a.left,right=a.right,speed=a.speed}   -- speed: the authored limit at the segment's start; pit/manager.lua `cap` reads it (P01: without it the cap was a flat 19 m/s)
+        pit.segments[i]={x=a.x,z=a.z,dx=dx/len,dz=dz/len,length=len,yaw=util.atan2(dx,dz),cos=math.cos(util.atan2(dx,dz)),sin=math.sin(util.atan2(dx,dz)),s=length,left=a.left,right=a.right,speed=a.speed}   -- speed: the authored limit at the segment's start; pit/manager.lua `cap` reads it (P01: without it the cap was a flat 19 m/s)
         length=length+len
         reach=math.max(reach,a.left,a.right)
         x0,x1,z0,z1=math.min(x0,a.x,b.x),math.max(x1,a.x,b.x),math.min(z0,a.z,b.z),math.max(z1,a.z,b.z)
@@ -71,13 +71,18 @@ function M.locate(track,x,z)
     for i,sg in ipairs(pit.segments) do
         local rx,rz=x-sg.x,z-sg.z
         local along=rx*sg.dx+rz*sg.dz
-        local side=rx*math.cos(sg.yaw)-rz*math.sin(sg.yaw)
+        local side=rx*sg.cos-rz*sg.sin
         local out_side=math.max(-sg.left-side,side-sg.right,0)
         local out_along=math.max(-along,along-sg.length,0)
         local d=out_side*out_side+out_along*out_along
         if d<best then best,index,fraction,lateral=d,i,util.clamp(along/sg.length,0,1),side end
     end
     return index,fraction,lateral,math.sqrt(best)
+end
+-- False when (x, z) is certainly more than two metres outside the lane polygon (cheap: most karts are, most of the time).
+function M.close(track,x,z)
+    local box=track.pitlane and track.pitlane.box
+    return box~=nil and x>=box[1] and x<=box[2] and z>=box[3] and z<=box[4]
 end
 -- True inside the lane polygon (the apron in front of the bays included), `margin` metres of tolerance.
 function M.contains(track,x,z,margin)

@@ -158,11 +158,14 @@ class CommittedLedger(unittest.TestCase):
         audio = [p for p in (ROOT / 'docs/engineering/audio-sprint-4').rglob('*') if p.suffix.lower() in sc.AUDIO_EXT]
         self.assertEqual([], audio)
 
-    def test_base_measurements_reference_the_files_the_game_loops(self):
+    def test_base_measurements_name_the_songs_the_candidates_were_compared_with(self):
         base = mc.load_base()
         self.assertEqual({'iron_chorus', 'razorline_riot', 'cathedral_of_ash', 'machine_reign', 'frostfire_run', 'global_results', 'global_main_menu'}, set(base))
         for name, e in base.items():
-            self.assertEqual(mc.gaf_jobs.gaf_preflight.sha256(ROOT / e['file']), e['sha256'], name)
+            if name.startswith('global_'):
+                self.assertEqual(mc.gaf_jobs.gaf_preflight.sha256(ROOT / e['file']), e['sha256'], name)
+            else:                                                       # SOUND-01 (2026-12-23) replaced the five race songs: these rows are the songs the S4-08 pieces were compared with
+                self.assertNotEqual(mc.gaf_jobs.gaf_preflight.sha256(ROOT / e['file']), e['sha256'], name)
             self.assertTrue(e['measured']['alternatives'])
 
 

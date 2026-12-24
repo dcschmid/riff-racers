@@ -58,7 +58,7 @@ local function build(session)
         if a.rule.puddle then for index,p in ipairs(session.puddles or {}) do if p.node==a.rule.puddle then a.puddle=index end end end
     end
     local state={session=session,rig=rig,anchors=anchors,order={},
-        pool_pos={},pool_col={},kart_pos={},kart_dir={}}
+        pool_pos={},pool_col={},pool_own={},kart_pos={},kart_dir={}}
     for i=1,POOLS do state.pool_pos[i]=far; state.pool_col[i]=dark end
     for i=1,KARTS do state.kart_pos[i]=far; state.kart_dir[i]=vmath.vector4(0,1,1,1) end
     return state
@@ -76,6 +76,7 @@ function M.init(constants)
     for i=1,KARTS do constants.kart_dir[i]=direction end
 end
 
+local function by_distance(a,b) return a.distance<b.distance end
 function M.apply(self,constants,inverse_view,player_slot)
     local camera=vmath.vector3(inverse_view.m03,inverse_view.m13,inverse_view.m23)
     constants.cam_world=vmath.vector4(camera.x,camera.y,camera.z,1)
@@ -133,7 +134,7 @@ function M.apply(self,constants,inverse_view,player_slot)
         a.shine=shine(a,session,reflecting)
         a.distance=a.shine>0 and math.min(1e6,math.sqrt(dx*dx+dz*dz)/(a.priority*a.shine)) or 1e6; order[i]=a
     end
-    table.sort(order,function(a,b) return a.distance<b.distance end)
+    table.sort(order,by_distance)
     -- The next-ranked pool fades the last one in: switching never pops on screen.
     -- Quality light budget: only the nearest `lights` pools are evaluated per pixel (fewer on lower tiers).
     local budget=math.max(1,math.min(POOLS,tier.lights))
@@ -148,7 +149,10 @@ function M.apply(self,constants,inverse_view,player_slot)
             local level=music and (1-music.energy+music.energy*math.min(1.4,energy)+music.pulse*pulse) or 1
             if a.rule.flicker and not require("game.core.preferences.runtime").get("accessibility.reduced_flashing") then level=level*(1+a.rule.flicker*math.sin(time*11+a.phase)*math.sin(time*4.3+a.phase*2)) end
             state.pool_pos[i]=a.pos
-            state.pool_col[i]=vmath.vector4(a.color.x,a.color.y,a.color.z,a.color.w*fade*level*a.shine)
+            local own=state.pool_own[i]                -- the colour of the slot, one vector for the whole race
+            if not own then own=vmath.vector4();state.pool_own[i]=own end
+            own.x,own.y,own.z,own.w=a.color.x,a.color.y,a.color.z,a.color.w*fade*level*a.shine
+            state.pool_col[i]=own
         end
     end
     constants.pool_pos=state.pool_pos; constants.pool_col=state.pool_col
@@ -156,8 +160,14 @@ function M.apply(self,constants,inverse_view,player_slot)
     for i=1,KARTS do
         local k=session.karts[i]
         if k then
-            state.kart_pos[i]=vmath.vector4(k.x,k.y+shadow.ground_offset,k.z,1)
-            state.kart_dir[i]=vmath.vector4(math.sin(k.yaw),math.cos(k.yaw),shadow.half_length,shadow.half_width)
+            -- each kart keeps its own two vectors, rewritten every frame (the constant buffer copies them)
+            local at,facing=state.kart_pos[i],state.kart_dir[i]
+            if at==far then
+                at=vmath.vector4(0,0,0,1);state.kart_pos[i]=at
+                facing=vmath.vector4(0,1,shadow.half_length,shadow.half_width);state.kart_dir[i]=facing
+            end
+            at.x,at.y,at.z=k.x,k.y+shadow.ground_offset,k.z
+            facing.x,facing.y=math.sin(k.yaw),math.cos(k.yaw)
         end
     end
     constants.grid=vmath.vector4(#session.karts,0,0,0)

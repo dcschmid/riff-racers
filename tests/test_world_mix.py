@@ -847,9 +847,10 @@ class OtherWorlds(unittest.TestCase):
         for name, layers in self.REMOVED.items():
             old, new = self.old(name), self.world(name)
             found = {(z, sid) for z, sid, _ in wm.masked_layers(old, SOUNDS, ASSETS, wm.SPECTRAL_CLEAN[name])}
-            gone = {('iron_chorus', 'backstage', 'machinery')}       # ALPHA-08: the replaced arena bed no longer masks this layer of the OLD profile (history only)
+            gone = {('iron_chorus', 'backstage', 'machinery'), ('iron_chorus', 'canyon', 'machinery')}       # ALPHA-08 and SOUND-01: the replaced arena beds no longer mask these layers of the OLD profile (history only)
             self.assertLessEqual({(z, sid) for z, sid, _ in layers if (name, z, sid) not in gone}, found, name)
-            self.assertTrue(any(p.startswith('R10') for p in wm.check(name, world=old, sounds=SOUNDS, assets=ASSETS)), name)
+            if any((name, z, sid) not in gone for z, sid, _ in layers):
+                self.assertTrue(any(p.startswith('R10') for p in wm.check(name, world=old, sounds=SOUNDS, assets=ASSETS)), name)
             for zone, sid, _ in layers:
                 self.assertNotIn(sid, new['zones'][zone], '%s %s' % (name, zone))
                 self.assertTrue(new['zones'][zone], '%s %s keeps a layer' % (name, zone))
@@ -933,7 +934,7 @@ class FrostProfile(unittest.TestCase):
     def test_the_profile_passes_every_rule_and_the_old_one_failed_five(self):
         self.assertEqual([], wm.check('frostfire_run'))
         old = wm.check('frostfire_run', world=copy.deepcopy(FROST_OLD), sounds=SOUNDS, assets=ASSETS)
-        self.assertEqual({'R3', 'R4', 'R8', 'R12', 'R13'}, {p.split()[0] for p in old})
+        self.assertEqual({'R3', 'R4', 'R8', 'R10', 'R12', 'R13'}, {p.split()[0] for p in old})       # R10 only since SOUND-01: the new wind bed is stronger in the middle and masks a layer of the OLD profile
         self.assertEqual(4, len([p for p in old if p.startswith('R3')]))
         self.assertEqual(8, len([p for p in old if p.startswith('R12')]), 'the wind layers that ran at one level, in six zones')
 

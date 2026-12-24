@@ -13,6 +13,7 @@ local function quat(x,y) return setmetatable({ay=y or 0,ax=x or 0},{__mul=functi
 vmath={vector3=function(x,y,z) return vec(x,y,z) end,vector4=function(x,y,z,w) return vec(x,y,z,w) end,quat_rotation_y=function(a) return quat(0,a) end,quat_rotation_x=function(a) return quat(a,0) end}
 msg={url=function(_,id) return id end}
 go={set_position=function() end,set=function(id,name,value) if name=="tint" then calls.tint[id]=value end end,set_rotation=function() end,set_scale=function() end}
+require("tools.validation.engine_copies")(go)          -- the engine copies a vector at the call
 local objects=0
 factory={create=function() calls.create=calls.create+1;objects=objects+1;return "go"..objects end}
 local tier={sparks=1,smoke=1,particles=1,fire=1,rain=1}

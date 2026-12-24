@@ -2094,16 +2094,7 @@
    0.0,
    233.58
   ],
-  "yaw": 0.0,
-  "environment_animation": {
-   "type": "oscillate",
-   "axis": "y",
-   "speed": 0.9,
-   "bpm_sync": true,
-   "amplitude": 0.09,
-   "music_gain": 1.6,
-   "phase": 0.0
-  }
+  "yaw": 0.0
  },
  {
   "id": "crowd_1",
@@ -2113,16 +2104,7 @@
    0.0,
    233.58
   ],
-  "yaw": 0.0,
-  "environment_animation": {
-   "type": "oscillate",
-   "axis": "y",
-   "speed": 0.9,
-   "bpm_sync": true,
-   "amplitude": 0.09,
-   "music_gain": 1.6,
-   "phase": 0.19
-  }
+  "yaw": 0.0
  },
  {
   "id": "crowd_2",
@@ -2132,16 +2114,7 @@
    0.0,
    233.58
   ],
-  "yaw": 0.0,
-  "environment_animation": {
-   "type": "oscillate",
-   "axis": "y",
-   "speed": 0.9,
-   "bpm_sync": true,
-   "amplitude": 0.09,
-   "music_gain": 1.6,
-   "phase": 0.38
-  }
+  "yaw": 0.0
  },
  {
   "id": "crowd_3",
@@ -2151,16 +2124,7 @@
    0.0,
    233.58
   ],
-  "yaw": 0.0,
-  "environment_animation": {
-   "type": "oscillate",
-   "axis": "y",
-   "speed": 0.9,
-   "bpm_sync": true,
-   "amplitude": 0.09,
-   "music_gain": 1.6,
-   "phase": 0.57
-  }
+  "yaw": 0.0
  },
  {
   "id": "crowd_4",
@@ -2170,16 +2134,7 @@
    0.0,
    233.58
   ],
-  "yaw": 0.0,
-  "environment_animation": {
-   "type": "oscillate",
-   "axis": "y",
-   "speed": 0.9,
-   "bpm_sync": true,
-   "amplitude": 0.09,
-   "music_gain": 1.6,
-   "phase": 0.76
-  }
+  "yaw": 0.0
  },
  {
   "id": "crowd_5",
@@ -2189,16 +2144,7 @@
    0.0,
    233.58
   ],
-  "yaw": 0.0,
-  "environment_animation": {
-   "type": "oscillate",
-   "axis": "y",
-   "speed": 0.9,
-   "bpm_sync": true,
-   "amplitude": 0.09,
-   "music_gain": 1.6,
-   "phase": 0.95
-  }
+  "yaw": 0.0
  },
  {
   "id": "crowd_6",
@@ -2208,16 +2154,7 @@
    0.0,
    233.58
   ],
-  "yaw": 0.0,
-  "environment_animation": {
-   "type": "oscillate",
-   "axis": "y",
-   "speed": 0.9,
-   "bpm_sync": true,
-   "amplitude": 0.09,
-   "music_gain": 1.6,
-   "phase": 0.14
-  }
+  "yaw": 0.0
  },
  {
   "id": "crowd_7",
@@ -2227,16 +2164,7 @@
    0.0,
    233.58
   ],
-  "yaw": 0.0,
-  "environment_animation": {
-   "type": "oscillate",
-   "axis": "y",
-   "speed": 0.9,
-   "bpm_sync": true,
-   "amplitude": 0.09,
-   "music_gain": 1.6,
-   "phase": 0.33
-  }
+  "yaw": 0.0
  },
  {
   "id": "crowd_8",
@@ -2246,16 +2174,7 @@
    0.0,
    233.58
   ],
-  "yaw": 0.0,
-  "environment_animation": {
-   "type": "oscillate",
-   "axis": "y",
-   "speed": 0.9,
-   "bpm_sync": true,
-   "amplitude": 0.09,
-   "music_gain": 1.6,
-   "phase": 0.52
-  }
+  "yaw": 0.0
  },
  {
   "id": "crowd_9",
@@ -2265,16 +2184,7 @@
    0.0,
    233.58
   ],
-  "yaw": 0.0,
-  "environment_animation": {
-   "type": "oscillate",
-   "axis": "y",
-   "speed": 0.9,
-   "bpm_sync": true,
-   "amplitude": 0.09,
-   "music_gain": 1.6,
-   "phase": 0.71
-  }
+  "yaw": 0.0
  },
  {
   "id": "crowd_10",
@@ -2284,16 +2194,257 @@
    0.0,
    233.58
   ],
-  "yaw": 0.0,
-  "environment_animation": {
-   "type": "oscillate",
-   "axis": "y",
-   "speed": 0.9,
-   "bpm_sync": true,
-   "amplitude": 0.09,
-   "music_gain": 1.6,
-   "phase": 0.9
-  }
+  "yaw": 0.0
+ },
+ {
+  "id": "pit_stand_1_people",
+  "asset": "crowd-iron-stand-a",
+  "position": [
+   31.065,
+   0.0,
+   -54.837
+  ],
+  "yaw": -2.1963
+ },
+ {
+  "id": "pit_stand_2_people",
+  "asset": "crowd-iron-stand-b",
+  "position": [
+   26.75,
+   0.0,
+   -30.0
+  ],
+  "yaw": -1.5708
+ },
+ {
+  "id": "pit_stand_3_people",
+  "asset": "crowd-iron-stand-c",
+  "position": [
+   26.75,
+   0.0,
+   -12.0
+  ],
+  "yaw": -1.5708
+ },
+ {
+  "id": "arena_stand_1_people",
+  "asset": "crowd-iron-stand-a",
+  "position": [
+   26.75,
+   0.0,
+   18.667
+  ],
+  "yaw": -1.5708
+ },
+ {
+  "id": "arena_stand_far_1_people",
+  "asset": "crowd-iron-stand-b",
+  "position": [
+   -26.22,
+   0.0,
+   108.445
+  ],
+  "yaw": 1.5708
+ },
+ {
+  "id": "arena_stand_far_2_people",
+  "asset": "crowd-iron-stand-c",
+  "position": [
+   -26.045,
+   0.0,
+   125.926
+  ],
+  "yaw": 1.5708
+ },
+ {
+  "id": "arena_stand_far_3_people",
+  "asset": "crowd-iron-stand-b",
+  "position": [
+   26.75,
+   0.0,
+   37.333
+  ],
+  "yaw": -1.5708
+ },
+ {
+  "id": "arena_stand_far_4_people",
+  "asset": "crowd-iron-stand-c",
+  "position": [
+   26.75,
+   0.0,
+   56.0
+  ],
+  "yaw": -1.5708
+ },
+ {
+  "id": "arena_stand_far_5_people",
+  "asset": "crowd-iron-stand-a",
+  "position": [
+   26.575,
+   0.0,
+   73.482
+  ],
+  "yaw": -1.5708
+ },
+ {
+  "id": "arena_stand_far_6_people",
+  "asset": "crowd-iron-stand-b",
+  "position": [
+   26.395,
+   0.0,
+   90.963
+  ],
+  "yaw": -1.5708
+ },
+ {
+  "id": "arena_stand_far_7_people",
+  "asset": "crowd-iron-stand-c",
+  "position": [
+   26.22,
+   0.0,
+   108.445
+  ],
+  "yaw": -1.5708
+ },
+ {
+  "id": "arena_stand_far_8_people",
+  "asset": "crowd-iron-stand-a",
+  "position": [
+   26.045,
+   0.0,
+   125.926
+  ],
+  "yaw": -1.5708
+ },
+ {
+  "id": "sweep_stand_1_people",
+  "asset": "crowd-iron-stand-a",
+  "position": [
+   -25.31,
+   0.0,
+   149.235
+  ],
+  "yaw": 1.5708
+ },
+ {
+  "id": "sweep_stand_2_people",
+  "asset": "crowd-iron-stand-b",
+  "position": [
+   -29.896,
+   0.0,
+   169.6
+  ],
+  "yaw": 0.8474
+ },
+ {
+  "id": "landing_stand_1_people",
+  "asset": "crowd-iron-stand-c",
+  "position": [
+   90.824,
+   0.0,
+   -87.222
+  ],
+  "yaw": -0.5986
+ },
+ {
+  "id": "landing_stand_2_people",
+  "asset": "crowd-iron-stand-b",
+  "position": [
+   75.941,
+   0.0,
+   -96.164
+  ],
+  "yaw": -0.5986
+ },
+ {
+  "id": "landing_stand_3_people",
+  "asset": "crowd-iron-stand-c",
+  "position": [
+   59.17,
+   0.0,
+   -40.82
+  ],
+  "yaw": -3.7402
+ },
+ {
+  "id": "finale_stand_1_people",
+  "asset": "crowd-iron-stand-c",
+  "position": [
+   38.24,
+   0.0,
+   -109.797
+  ],
+  "yaw": 0.0055
+ },
+ {
+  "id": "pit_grandstand_1_1_people",
+  "asset": "crowd-iron-stand-c",
+  "position": [
+   -47.78,
+   5.0,
+   -57.597
+  ],
+  "yaw": 1.5708
+ },
+ {
+  "id": "pit_grandstand_2_1_people",
+  "asset": "crowd-iron-stand-a",
+  "position": [
+   -47.78,
+   5.0,
+   -40.397
+  ],
+  "yaw": 1.5708
+ },
+ {
+  "id": "pit_grandstand_3_1_people",
+  "asset": "crowd-iron-stand-b",
+  "position": [
+   -47.78,
+   5.0,
+   -23.197
+  ],
+  "yaw": 1.5708
+ },
+ {
+  "id": "pit_grandstand_4_1_people",
+  "asset": "crowd-iron-stand-c",
+  "position": [
+   -47.78,
+   5.0,
+   -5.997
+  ],
+  "yaw": 1.5708
+ },
+ {
+  "id": "pit_grandstand_5_1_people",
+  "asset": "crowd-iron-stand-a",
+  "position": [
+   -47.78,
+   5.0,
+   11.203
+  ],
+  "yaw": 1.5708
+ },
+ {
+  "id": "pit_grandstand_6_1_people",
+  "asset": "crowd-iron-stand-b",
+  "position": [
+   -47.78,
+   5.0,
+   28.403
+  ],
+  "yaw": 1.5708
+ },
+ {
+  "id": "pit_grandstand_7_1_people",
+  "asset": "crowd-iron-stand-c",
+  "position": [
+   -47.78,
+   5.0,
+   45.603
+  ],
+  "yaw": 1.5708
  },
  {
   "id": "vent_rotor_0",
@@ -2573,16 +2724,7 @@
    0.0,
    160.265
   ],
-  "yaw": 1.3297,
-  "environment_animation": {
-   "type": "oscillate",
-   "axis": "y",
-   "speed": 0.9,
-   "bpm_sync": true,
-   "amplitude": 0.09,
-   "music_gain": 1.6,
-   "phase": 0.73
-  }
+  "yaw": 1.3297
  },
  {
   "id": "fan_group_2",
@@ -2592,16 +2734,7 @@
    0.0,
    185.773
   ],
-  "yaw": 0.1722,
-  "environment_animation": {
-   "type": "oscillate",
-   "axis": "y",
-   "speed": 0.9,
-   "bpm_sync": true,
-   "amplitude": 0.09,
-   "music_gain": 1.6,
-   "phase": 0.17
-  }
+  "yaw": 0.1722
  },
  {
   "id": "fan_group_3",
@@ -2611,16 +2744,7 @@
    0.0,
    151.563
   ],
-  "yaw": -2.3972,
-  "environment_animation": {
-   "type": "oscillate",
-   "axis": "y",
-   "speed": 0.9,
-   "bpm_sync": true,
-   "amplitude": 0.09,
-   "music_gain": 1.6,
-   "phase": 0.38
-  }
+  "yaw": -2.3972
  },
  {
   "id": "fan_group_4",
@@ -2630,16 +2754,7 @@
    0.0,
    241.921
   ],
-  "yaw": 1.504,
-  "environment_animation": {
-   "type": "oscillate",
-   "axis": "y",
-   "speed": 0.9,
-   "bpm_sync": true,
-   "amplitude": 0.09,
-   "music_gain": 1.6,
-   "phase": 0.78
-  }
+  "yaw": 1.504
  },
  {
   "id": "fan_group_5",
@@ -2649,16 +2764,7 @@
    0.0,
    172.595
   ],
-  "yaw": 3.8659,
-  "environment_animation": {
-   "type": "oscillate",
-   "axis": "y",
-   "speed": 0.9,
-   "bpm_sync": true,
-   "amplitude": 0.09,
-   "music_gain": 1.6,
-   "phase": 0.38
-  }
+  "yaw": 3.8659
  },
  {
   "id": "fan_group_6",
@@ -2668,16 +2774,7 @@
    0.0,
    70.318
   ],
-  "yaw": 0.7243,
-  "environment_animation": {
-   "type": "oscillate",
-   "axis": "y",
-   "speed": 0.9,
-   "bpm_sync": true,
-   "amplitude": 0.09,
-   "music_gain": 1.6,
-   "phase": 0.96
-  }
+  "yaw": 0.7243
  },
  {
   "id": "fan_group_7",
@@ -2687,16 +2784,7 @@
    0.0,
    45.979
   ],
-  "yaw": -4.3189,
-  "environment_animation": {
-   "type": "oscillate",
-   "axis": "y",
-   "speed": 0.9,
-   "bpm_sync": true,
-   "amplitude": 0.09,
-   "music_gain": 1.6,
-   "phase": 0.03
-  }
+  "yaw": -4.3189
  },
  {
   "id": "fan_group_8",
@@ -2706,16 +2794,7 @@
    0.0,
    -63.257
   ],
-  "yaw": -3.2703,
-  "environment_animation": {
-   "type": "oscillate",
-   "axis": "y",
-   "speed": 0.9,
-   "bpm_sync": true,
-   "amplitude": 0.09,
-   "music_gain": 1.6,
-   "phase": 0.72
-  }
+  "yaw": -3.2703
  },
  {
   "id": "ferris_wheel",

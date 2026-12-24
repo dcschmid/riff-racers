@@ -49,9 +49,15 @@ class CrowdContract(unittest.TestCase):
     def test_more_blocks_than_the_budget(self):
         track = dict(TRACK, landmarks=[])
         self.assertEqual(crowd_contract.budgets(track, [BLOCK] * crowd_contract.BLOCKS), [])
-        over = crowd_contract.budgets(track, [BLOCK] * (crowd_contract.BLOCKS + 4))          # 24 blocks of 8432 triangles: over both limits
+        over = crowd_contract.budgets(track, [BLOCK] * (crowd_contract.BLOCKS + 12))          # 68 terraces of 19291 triangles: over both limits
         self.assertTrue(any('crowd blocks, budget' in e for e in over), over)
         self.assertTrue(any('crowd block triangles, budget' in e for e in over), over)
+
+    def test_a_terrace_that_swings_as_one_block(self):
+        track = dict(TRACK, landmarks=[])
+        self.assertFalse(any('as one block' in e for e in crowd_contract.budgets(track, [BLOCK])))
+        moved = dict(BLOCK, environment_animation={'type': 'oscillate', 'amplitude': .2, 'speed': 2})
+        self.assertTrue(any('as one block' in e for e in crowd_contract.budgets(track, [moved])))
 
 
 if __name__ == '__main__':

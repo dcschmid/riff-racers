@@ -42,7 +42,7 @@ ARCADE_DEPTH = 7.8               # metres beyond the barrier line: the terrace s
 
 
 def arcade_crowd(P, ctx):
-    """C03-T04: a static pilgrim terrace (`cath-stand-arcade-a/-b/-c`, baked: no draw call of its own) behind two of every three arcade bays, seen through the pointed arches as a crowd against the
+    """C03-T04: a pilgrim terrace (`cath-stand-arcade-a/-b/-c`, the stone baked, its people a life entry: layout_life.stand_people) behind two of every three arcade bays, seen through the pointed arches as a crowd against the
     nave's glow. The third bay stays empty, so the arcade keeps its see-through rhythm; the crowd stands 8 m and more from the barrier, never between the road and the piers."""
     edge = P.edge(ctx.marks['nave_portal'])
     k = 0

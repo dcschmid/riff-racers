@@ -55,12 +55,15 @@ class Registry(unittest.TestCase):
                 self.assertIn(track['final_lap'], self.music['cues'], name)
                 self.assertFalse(self.music['cues'][track['final_lap']]['loop'], name + ': a final-lap cue returns to the main cue 2 s before its end')
 
-    def test_no_track_is_without_a_final_lap_cue_since_s4_29_round_4(self):
-        """Iron Chorus was the only gap (S4-28); S4-29 round 4 built a PROVISIONAL cue in on the owner's instruction (not heard yet). The fallback for a track without a cue stays tested in tests/music_state.lua."""
+    def test_no_track_is_without_a_final_lap_cue(self):
+        """Since SOUND-01 every track's final-lap cue is a part of the race song the owner chose. The fallback for a track without a cue stays tested in tests/music_state.lua."""
         gaps = sorted(n for n, t in self.music['tracks'].items() if not t.get('final_lap'))
         self.assertEqual([], gaps)
-        master = self.music['masters'][self.music['cues'][self.music['tracks']['iron_chorus']['final_lap']]['master']]
-        self.assertEqual('provisional', master['review_status'])
+        for name, track in self.music['tracks'].items():
+            song, final = (self.music['masters'][self.music['cues'][track[k]]['master']] for k in ('main', 'final_lap'))
+            self.assertEqual(('reviewed', 'reviewed'), (song['review_status'], final['review_status']), name)
+            self.assertTrue(song['review_note'].startswith('owner listening 2026-12-23'), name)
+            self.assertIn('sound-01-listening-2', final['review_note'], name + ': the owner heard the cut and the switch to it')
 
     def test_the_world_has_the_results_music_and_the_victory_stinger(self):
         world = self.music['worlds']['metal']

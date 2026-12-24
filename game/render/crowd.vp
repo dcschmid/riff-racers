@@ -1,0 +1,60 @@
+#version 140
+// The spectators (docs/crowd-lod.md): lowpoly.vp plus a movement of its own for every person, made here and not by moving the stand. TEXCOORD_0 comes from tools/asset_import/crowd_build.py:
+//   x = facing (0..15, sixteenths of a turn) + the person's own number (.02 to .98); exactly 0 = steps, rails and lamps, which stand still
+//   y = height in the body 0..0.99 | 1 + how far down the left arm | 2 + how far down the right arm
+in highp vec4 position;
+in mediump vec3 normal;
+in mediump vec4 color;
+in highp vec2 texcoord0;
+out mediump vec4 var_color;
+out highp vec3 var_world;
+out mediump vec3 var_world_normal;
+uniform vs_uniforms {
+    highp mat4 mtx_worldview;
+    highp mat4 mtx_proj;
+    highp mat4 mtx_world;
+    highp vec4 crowd_clock;     // x = bounces since the start (the music's tempo, stands still in a pause), y = the music's energy, z = how much of the movement the accessibility settings leave, w = 1/reach of the kart's pull
+    highp vec4 crowd_kart;      // xyz = the kart this view follows, w = how much it excites the people next to it
+    highp vec4 crowd_share;     // x = the share of the people the quality tier shows (1 = all)
+    highp vec4 crowd_react;     // x = the reaction of this stand to an event of the race (game/core/environment/crowd.lua)
+};
+const highp float TAU = 6.2831853;
+highp float draw(highp float seed, highp float k) { return fract(sin(seed * k) * 437.585); }
+void main() {
+    highp vec3 p = position.xyz;
+    if (texcoord0.x > 0.001) {
+        highp float seed = fract(texcoord0.x);
+        if (seed > crowd_share.x) { p = vec3(0.0); }                     // this person stayed at home: every triangle shrinks to a point
+        else {
+        highp float a = floor(texcoord0.x) * (TAU / 16.0);
+        highp vec3 ahead = vec3(sin(a), 0.0, cos(a)), side = vec3(ahead.z, 0.0, -ahead.x);
+        highp float arm = texcoord0.y >= 1.0 ? fract(texcoord0.y) : 0.0;
+        highp float which = texcoord0.y >= 2.0 ? 1.0 : -1.0;            // the right arm swings one way, the left the other
+        highp float h = texcoord0.y >= 1.0 ? 0.73 : texcoord0.y;        // an arm moves with its shoulder
+        highp float r1 = draw(seed, 127.1), r2 = draw(seed, 311.7), r3 = draw(seed, 74.7);
+        highp float near = 1.0 - min(1.0, distance((mtx_world * vec4(p, 1.0)).xyz, crowd_kart.xyz) * crowd_clock.w);
+        highp float mood = min(1.7, 0.25 + 0.55 * crowd_clock.y + crowd_kart.w * near + crowd_react.x);
+        highp float t = crowd_clock.x;
+        highp float own = TAU * (t + 0.22 * r3);                         // on the beat, but nobody hits it at the same moment
+        highp float slow = TAU * (t * 0.5 + r2);
+        // who jumps: the more there is to cheer the more people do, and nobody does it all the time
+        highp float turn = 0.5 + 0.5 * sin(t * (0.31 + 0.23 * r1) + r2 * 40.0);
+        highp float jump = smoothstep(r1, r1 + 0.35, mood * 0.95 - 0.15) * smoothstep(0.25, 0.55, turn + 0.35 * crowd_react.x);
+        highp float up = jump * (0.10 + 0.16 * r2) * max(0.0, sin(own));
+        highp float knees = -(0.025 + 0.035 * mood) * h * (0.5 - 0.5 * sin(own));
+        highp float bang = (r2 < 0.38 ? 0.17 : 0.045) * mood * h * h * h * (0.5 + 0.5 * sin(own + 0.7));      // some throw their heads, all of them nod
+        highp float sway = (0.03 + 0.05 * r3) * h * sin(slow);
+        highp float lively = 0.35 + 0.65 * min(1.2, mood);
+        highp float wave = r3 < 0.55 ? 0.17 : 0.06, pump = r3 < 0.55 ? 0.04 : 0.15;
+        highp float m = crowd_clock.z;
+        p += side * (sway + arm * wave * lively * sin(slow * 2.0 + which * 0.5)) * m;
+        p += ahead * (bang + arm * 0.05 * lively * sin(own)) * m;
+        p.y += (up + knees - 0.35 * bang + arm * pump * lively * sin(own + which * 0.35 * r1)) * m;
+        }
+    }
+    // World-space data keeps practical light pools, contact shadows and haze stable (lowpoly.vp).
+    var_world = (mtx_world * vec4(p, 1.0)).xyz;
+    var_world_normal = normalize(mat3(mtx_world) * normal);
+    var_color = color;
+    gl_Position = mtx_proj * (mtx_worldview * vec4(p, 1.0));
+}

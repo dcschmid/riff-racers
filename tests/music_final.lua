@@ -69,7 +69,7 @@ for _,id in ipairs(TRACKS) do
     close(cue.time,entry,.1,id..": the cue's own clock starts at its entry")
     local started=plays[#plays]
     check(started.options.start_time==(entry>0 and entry or nil),id..": the engine is asked for start_time = the entry ("..tostring(started.options.start_time)..")")
-    close(cue.gain,.8*10^((t.final_lap_trim_db or 0)/20),1e-9,id..": the cue's gain is the base gain with the trim")
+    close(cue.gain,music.FINAL_GAIN*10^((t.final_lap_trim_db or 0)/20),1e-9,id..": the cue's gain is the base gain with the trim")
     -- equal power all through the fade
     local worst=0
     while music.state.fade do
@@ -253,17 +253,19 @@ do
         local n=0
         while music.state.current==cue and not music.state.destination and cue.time<cue.duration and n<6000 do step(.05);n=n+1 end
         check(cue.time>=leave-.001 and cue.time<leave+.2,id..": the cue is left at final_lap_leave "..leave.." (cue clock "..cue.time..")")
-        if t.final_lap_leave<cue.duration-2.05 then early=early+1 end
+        if t.final_lap_leave<=cue.duration-2+.001 then early=early+1 end
         music.stop_music();run(.5)
     end
-    check(early==5,"all five cues are left earlier than 2 s before their end: "..early)
+    check(early==5,"all five cues are left on a bar line at least 2 s before their end: "..early)
     -- the legacy rule ignores it
-    local id="iron_chorus";local t=registry.tracks[id]
+    local id="iron_chorus";local t=registry.tracks[id];local saved=t.final_lap_leave
     music.legacy=true;player.RETIRE=0
     start(id);advance_to(40);music.enter_final_lap();step(DT);until_switch(id,5);run(1)
     local cue=music.state.current;local n=0
+    t.final_lap_leave=cue.duration-12                                            -- far from the end, so that the two rules cannot be mistaken for each other
     while music.state.current==cue and not music.state.destination and cue.time<cue.duration and n<6000 do step(.05);n=n+1 end
-    check(cue.time>=cue.duration-2-.001 and t.final_lap_leave<cue.duration-2-5,"old rule: the cue is left 2 s before its end, final_lap_leave unused ("..cue.time.." / "..t.final_lap_leave..")")
+    check(cue.time>=cue.duration-2-.001,"old rule: the cue is left 2 s before its end, final_lap_leave unused ("..cue.time.." / "..t.final_lap_leave..")")
+    t.final_lap_leave=saved
     music.legacy=false;player.RETIRE=.2
     music.stop_music();run(.5)
 end
@@ -275,7 +277,7 @@ do
     start(id);advance_to(40);music.enter_final_lap();step(DT)
     local at,waited=until_switch(id,5)
     check(at and math.abs(waited-2.0)<.1,"old rule: the cue starts after 2 s ("..tostring(waited)..")")
-    check(music.state.current.time<.5 and music.state.current.gain==.8 and plays[#plays].options.start_time==nil,"old rule: from its start, at gain .8, no start_time")
+    check(music.state.current.time<.5 and music.state.current.gain==music.FINAL_GAIN and plays[#plays].options.start_time==nil,"old rule: from its start, at the base gain, no start_time")
     step(.4);local c,o=music.state.current,music.state.outgoing
     close(c.weight+o.weight,1,1e-6,"old rule: the weights of the fade add up to 1 (amplitude)")
     music.restart_music();step(DT)

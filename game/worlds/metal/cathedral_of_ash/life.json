@@ -661,109 +661,174 @@
   "yaw": 0.0
  },
  {
-  "id": "stand_crowd_0",
+  "id": "stand_1_people",
   "asset": "crowd-cath-stand-a",
   "position": [
    25.5,
-   0.06,
+   0.0,
    -39.446
   ],
-  "yaw": -1.5708,
-  "environment_animation": {
-   "type": "oscillate",
-   "axis": "y",
-   "speed": 0.82,
-   "bpm_sync": true,
-   "amplitude": 0.06,
-   "music_gain": 1.8,
-   "phase": 0.0,
-   "cheer": 55.0,
-   "cheer_gain": 1.6
-  }
+  "yaw": -1.5708
  },
  {
-  "id": "stand_crowd_1",
+  "id": "stand_2_people",
   "asset": "crowd-cath-stand-b",
   "position": [
    25.5,
-   0.085,
+   0.0,
    -15.446
   ],
-  "yaw": -1.5708,
-  "environment_animation": {
-   "type": "oscillate",
-   "axis": "y",
-   "speed": 0.87,
-   "bpm_sync": true,
-   "amplitude": 0.085,
-   "music_gain": 1.8,
-   "phase": 0.371,
-   "cheer": 55.0,
-   "cheer_gain": 1.6
-  }
+  "yaw": -1.5708
  },
  {
-  "id": "stand_crowd_2",
+  "id": "stand_3_people",
   "asset": "crowd-cath-stand-a2",
   "position": [
    25.5,
-   0.119,
+   0.049,
    8.554
   ],
-  "yaw": -1.5708,
-  "environment_animation": {
-   "type": "oscillate",
-   "axis": "y",
-   "speed": 0.92,
-   "bpm_sync": true,
-   "amplitude": 0.07,
-   "music_gain": 1.8,
-   "phase": 0.742,
-   "cheer": 55.0,
-   "cheer_gain": 1.6
-  }
+  "yaw": -1.5708
  },
  {
-  "id": "stand_crowd_3",
+  "id": "stand_4_people",
   "asset": "crowd-cath-stand-b2",
   "position": [
    25.5,
-   0.286,
+   0.186,
    32.554
   ],
-  "yaw": -1.5708,
-  "environment_animation": {
-   "type": "oscillate",
-   "axis": "y",
-   "speed": 0.97,
-   "bpm_sync": true,
-   "amplitude": 0.1,
-   "music_gain": 1.8,
-   "phase": 0.113,
-   "cheer": 55.0,
-   "cheer_gain": 1.6
-  }
+  "yaw": -1.5708
  },
  {
-  "id": "stand_crowd_4",
+  "id": "stand_5_people",
   "asset": "crowd-cath-stand-a3",
   "position": [
    25.5,
-   0.388,
+   0.323,
    56.554
   ],
-  "yaw": -1.5708,
-  "environment_animation": {
-   "type": "oscillate",
-   "axis": "y",
-   "speed": 0.82,
-   "bpm_sync": true,
-   "amplitude": 0.065,
-   "music_gain": 1.8,
-   "phase": 0.484,
-   "cheer": 55.0,
-   "cheer_gain": 1.6
-  }
+  "yaw": -1.5708
+ },
+ {
+  "id": "forecourt_terrace_1_people",
+  "asset": "crowd-cath-arcade-a",
+  "position": [
+   23.4,
+   0.477,
+   80.554
+  ],
+  "yaw": -1.5708
+ },
+ {
+  "id": "arcade_crowd_1_people",
+  "asset": "crowd-cath-arcade-b",
+  "position": [
+   22.8,
+   0.539,
+   89.0
+  ],
+  "yaw": -1.5708
+ },
+ {
+  "id": "arcade_crowd_2_people",
+  "asset": "crowd-cath-arcade-c",
+  "position": [
+   22.8,
+   0.642,
+   103.0
+  ],
+  "yaw": -1.5708
+ },
+ {
+  "id": "arcade_crowd_3_people",
+  "asset": "crowd-cath-arcade-a",
+  "position": [
+   22.8,
+   0.847,
+   131.0
+  ],
+  "yaw": -1.5708
+ },
+ {
+  "id": "arcade_crowd_4_people",
+  "asset": "crowd-cath-arcade-b",
+  "position": [
+   22.8,
+   0.95,
+   145.0
+  ],
+  "yaw": -1.5708
+ },
+ {
+  "id": "arcade_crowd_5_people",
+  "asset": "crowd-cath-arcade-c",
+  "position": [
+   22.8,
+   1.155,
+   173.0
+  ],
+  "yaw": -1.5708
+ },
+ {
+  "id": "arcade_crowd_6_people",
+  "asset": "crowd-cath-arcade-a",
+  "position": [
+   22.8,
+   1.258,
+   187.0
+  ],
+  "yaw": -1.5708
+ },
+ {
+  "id": "arcade_crowd_7_people",
+  "asset": "crowd-cath-arcade-b",
+  "position": [
+   -22.8,
+   0.745,
+   117.0
+  ],
+  "yaw": 1.5708
+ },
+ {
+  "id": "arcade_crowd_8_people",
+  "asset": "crowd-cath-arcade-c",
+  "position": [
+   -22.8,
+   0.847,
+   131.0
+  ],
+  "yaw": 1.5708
+ },
+ {
+  "id": "arcade_crowd_9_people",
+  "asset": "crowd-cath-arcade-a",
+  "position": [
+   -22.8,
+   1.053,
+   159.0
+  ],
+  "yaw": 1.5708
+ },
+ {
+  "id": "arcade_crowd_10_people",
+  "asset": "crowd-cath-arcade-b",
+  "position": [
+   -22.8,
+   1.155,
+   173.0
+  ],
+  "yaw": 1.5708
+ },
+ {
+  "id": "arcade_crowd_11_people",
+  "asset": "crowd-cath-arcade-c",
+  "position": [
+   -22.8,
+   1.361,
+   201.0
+  ],
+  "yaw": 1.5708
  },
  {
   "id": "pit_crew_1_0_1",
@@ -1045,18 +1110,7 @@
    14.75,
    402.398
   ],
-  "yaw": -1.5359,
-  "environment_animation": {
-   "type": "oscillate",
-   "axis": "y",
-   "speed": 0.82,
-   "bpm_sync": true,
-   "amplitude": 0.075,
-   "music_gain": 1.5,
-   "phase": 0.0,
-   "cheer": 55.0,
-   "cheer_gain": 1.6
-  }
+  "yaw": -1.5359
  },
  {
   "id": "crowd_2",
@@ -1066,18 +1120,7 @@
    14.75,
    366.42
   ],
-  "yaw": -1.5359,
-  "environment_animation": {
-   "type": "oscillate",
-   "axis": "y",
-   "speed": 0.95,
-   "bpm_sync": true,
-   "amplitude": 0.17,
-   "music_gain": 2.2,
-   "phase": 0.371,
-   "cheer": 55.0,
-   "cheer_gain": 1.6
-  }
+  "yaw": -1.5359
  },
  {
   "id": "crowd_3",
@@ -1087,14 +1130,7 @@
    14.75,
    367.579
   ],
-  "yaw": -4.6775,
-  "environment_animation": {
-   "type": "sweep",
-   "axis": "z",
-   "amplitude": 0.055,
-   "speed": 0.57,
-   "phase": 0.742
-  }
+  "yaw": -4.6775
  },
  {
   "id": "crowd_4",
@@ -1104,18 +1140,7 @@
    14.75,
    233.661
   ],
-  "yaw": -4.6775,
-  "environment_animation": {
-   "type": "oscillate",
-   "axis": "y",
-   "speed": 0.94,
-   "bpm_sync": true,
-   "amplitude": 0.075,
-   "music_gain": 1.5,
-   "phase": 0.113,
-   "cheer": 55.0,
-   "cheer_gain": 1.6
-  }
+  "yaw": -4.6775
  },
  {
   "id": "crowd_5",
@@ -1125,18 +1150,7 @@
    14.75,
    232.502
   ],
-  "yaw": -1.5359,
-  "environment_animation": {
-   "type": "oscillate",
-   "axis": "y",
-   "speed": 0.9,
-   "bpm_sync": true,
-   "amplitude": 0.17,
-   "music_gain": 2.2,
-   "phase": 0.484,
-   "cheer": 55.0,
-   "cheer_gain": 1.6
-  }
+  "yaw": -1.5359
  },
  {
   "id": "crowd_6",
@@ -1146,14 +1160,7 @@
    9.15,
    152.794
   ],
-  "yaw": -1.5359,
-  "environment_animation": {
-   "type": "sweep",
-   "axis": "z",
-   "amplitude": 0.055,
-   "speed": 0.51,
-   "phase": 0.855
-  }
+  "yaw": -1.5359
  },
  {
   "id": "crowd_7",
@@ -1163,18 +1170,7 @@
    9.15,
    153.953
   ],
-  "yaw": -4.6775,
-  "environment_animation": {
-   "type": "oscillate",
-   "axis": "y",
-   "speed": 0.86,
-   "bpm_sync": true,
-   "amplitude": 0.075,
-   "music_gain": 1.5,
-   "phase": 0.226,
-   "cheer": 55.0,
-   "cheer_gain": 1.6
-  }
+  "yaw": -4.6775
  },
  {
   "id": "crowd_8",
@@ -1184,18 +1180,7 @@
    9.15,
    117.975
   ],
-  "yaw": -4.6775,
-  "environment_animation": {
-   "type": "oscillate",
-   "axis": "y",
-   "speed": 1.05,
-   "bpm_sync": true,
-   "amplitude": 0.17,
-   "music_gain": 2.2,
-   "phase": 0.597,
-   "cheer": 55.0,
-   "cheer_gain": 1.6
-  }
+  "yaw": -4.6775
  },
  {
   "id": "crowd_9",
@@ -1205,14 +1190,7 @@
    9.15,
    116.816
   ],
-  "yaw": -1.5359,
-  "environment_animation": {
-   "type": "sweep",
-   "axis": "z",
-   "amplitude": 0.055,
-   "speed": 0.45,
-   "phase": 0.968
-  }
+  "yaw": -1.5359
  },
  {
   "id": "crowd_10",
@@ -1222,18 +1200,7 @@
    9.12,
    -15.943
   ],
-  "yaw": -4.6775,
-  "environment_animation": {
-   "type": "oscillate",
-   "axis": "y",
-   "speed": 0.98,
-   "bpm_sync": true,
-   "amplitude": 0.075,
-   "music_gain": 1.5,
-   "phase": 0.339,
-   "cheer": 55.0,
-   "cheer_gain": 1.6
-  }
+  "yaw": -4.6775
  },
  {
   "id": "crowd_11",
@@ -1243,18 +1210,7 @@
    9.12,
    -17.102
   ],
-  "yaw": -1.5359,
-  "environment_animation": {
-   "type": "oscillate",
-   "axis": "y",
-   "speed": 1.0,
-   "bpm_sync": true,
-   "amplitude": 0.17,
-   "music_gain": 2.2,
-   "phase": 0.71,
-   "cheer": 55.0,
-   "cheer_gain": 1.6
-  }
+  "yaw": -1.5359
  },
  {
   "id": "crowd_12",
@@ -1264,14 +1220,7 @@
    11.75,
    124.699
   ],
-  "yaw": 1.6755,
-  "environment_animation": {
-   "type": "sweep",
-   "axis": "z",
-   "amplitude": 0.055,
-   "speed": 0.63,
-   "phase": 0.081
-  }
+  "yaw": 1.6755
  },
  {
   "id": "crowd_13",
@@ -1281,18 +1230,7 @@
    0.0,
    148.756
   ],
-  "yaw": 1.501,
-  "environment_animation": {
-   "type": "oscillate",
-   "axis": "y",
-   "speed": 0.9,
-   "bpm_sync": true,
-   "amplitude": 0.075,
-   "music_gain": 1.5,
-   "phase": 0.452,
-   "cheer": 55.0,
-   "cheer_gain": 1.6
-  }
+  "yaw": 1.501
  },
  {
   "id": "crowd_14",
@@ -1302,18 +1240,7 @@
    0.0,
    -103.959
   ],
-  "yaw": 0.0349,
-  "environment_animation": {
-   "type": "oscillate",
-   "axis": "y",
-   "speed": 0.95,
-   "bpm_sync": true,
-   "amplitude": 0.17,
-   "music_gain": 2.2,
-   "phase": 0.823,
-   "cheer": 55.0,
-   "cheer_gain": 1.6
-  }
+  "yaw": 0.0349
  },
  {
   "id": "flag_0",

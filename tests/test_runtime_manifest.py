@@ -49,7 +49,7 @@ class Manifest(unittest.TestCase):
         self.assertEqual(len(paths), len(set(paths)))
 
     def test_every_file_is_in_the_format_contract(self):
-        self.assertEqual(135, len(self.rows))                # + the three hot grate sounds (Sprint 6 I01-T10)
+        self.assertEqual(134, len(self.rows))                # + the three hot grate sounds (Sprint 6 I01-T10), - the fallback final-lap piece of Thunderforge (SOUND-01)
         for r in self.rows:
             music = '/music/' in r['source_path']
             self.assertEqual('vorbis', r['codec'], r['source_path'])
@@ -104,14 +104,14 @@ class Manifest(unittest.TestCase):
             if r['master_seam_ratio']:
                 self.assertLessEqual(float(r['master_seam_ratio']), limits['master_seam_ratio'], r['source_path'])      # the pipeline's crossfade closes the loop in the master
                 self.assertLessEqual(float(r['seam_vs_codec_error']), limits['seam_vs_codec_error'], r['source_path'])  # the codec leaves no step bigger than its own error
-        # the soundtrack: whole pieces that restart; the one with a large step at the wrap is named, not hidden
+        # the soundtrack: the race songs are cut into loops on whole bars (SOUND-01), none has a large step at the wrap; one that had would be named here
         restart = [r['source_path'] for r in loops if 'MUSIC_LOOP_RESTART_STEP' in r['notes']]
-        self.assertEqual(['assets/audio/processed/music/gaf/w01_03_into_the_cathedral.ogg'], restart)
+        self.assertEqual([], restart)
 
     def test_the_report_adds_up(self):
         total = sum(int(r['archive_bytes']) for r in self.rows)
         self.assertEqual(total, self.report['audio_bytes'])
-        self.assertEqual(135, self.report['audio_files'])
+        self.assertEqual(134, self.report['audio_files'])
         self.assertEqual(total, sum(c['bytes'] for c in self.report['by_class'].values()))
         self.assertLess(self.report['audio_share_of_archive_pct'], 30)
         self.assertLessEqual(self.report['stored_bytes'], total)

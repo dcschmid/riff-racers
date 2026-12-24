@@ -26,7 +26,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 BASE_DEFAULT = 'f4e953f'
 TRACKS = ['iron_chorus', 'razorline_riot', 'cathedral_of_ash', 'machine_reign', 'frostfire_run']
-OWNED_KEYS = {'cheer', 'bus', 'all'}        # what the sprint adds to a race session: the swell (session.cheer) and its bus listeners; `all` is the digest over everything
+OWNED_KEYS = {'cheer', 'stands', 'bus', 'all'}        # what the presentation adds to a race session: the swell (session.cheer), what the spectators' shader reads (session.stands) and the bus listeners; `all` is the digest over everything
 
 # areas the sprint must not change functionally (AGENTS.md / the package's gameplay freeze)
 PROTECTED = [

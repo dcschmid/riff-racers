@@ -13,6 +13,7 @@ vmath={vector3=function(x,y,z) return vec(x,y,z) end,vector4=function(x,y,z,w) r
 msg={url=function(_,id) return id end,post=function() end}
 local objects={}
 go={set_position=function(p,id) if type(id)=="table" then id.pos=p end end,set=function() end,set_rotation=function(q,id) if type(id)=="table" then id.rot=q end end,set_scale=function() end,set_parent=function() end}
+require("tools.validation.engine_copies")(go)          -- the engine copies a vector at the call
 factory={create=function(url,pos)
     local o={url=url,x=pos.x,y=pos.y,z=pos.z,playing=false,plays=0,rot_log={}}
     objects[#objects+1]=o

@@ -13,7 +13,7 @@
 --   marks_size        texels of the road-marks map (tyre marks, game/render/marks_pass.lua): 512 | 1024 | 2048 (the map covers 72 m around the followed kart)
 --   storm             fraction of the distant lightning bolts (tf-bolt-*) that strike
 --   deco              fraction of the decorative machinery (rotating gears, fans, manipulator arms) that runs
---   crowd             fraction of animated spectators drawn      crowd_rate  crowd animation updates per second
+--   crowd             share of the people on every stand and terrace (game/render/crowd.vp)      crowd_rate  how often per second a stand takes the light of the music and its reaction to an event
 --   prop_distance     draw distance multiplier of animated scenery   lod_bias  LOD distance multiplier
 --   bloom             0 off | 1..4 (resolution and blur width)     atmosphere  1 distance haze | 2 + sun scatter in the haze | 3 + 1.6x stronger scatter
 --   reflections       0 off | 1 stylized road sheen | 2 + sky/environment reflection on metal and road

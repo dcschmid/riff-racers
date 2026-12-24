@@ -1,11 +1,11 @@
 {
   "c01_nave": {
     "objects": 366,
-    "triangles": 44382
+    "triangles": 58710
   },
   "c02_nave": {
     "objects": 82,
-    "triangles": 30454
+    "triangles": 26908
   },
   "c03_north_transept": {
     "objects": 298,
@@ -17,7 +17,7 @@
   },
   "c05_grand_apse": {
     "objects": 187,
-    "triangles": 22637
+    "triangles": 25615
   },
   "c06_grand_apse": {
     "objects": 137,
@@ -73,7 +73,7 @@
   },
   "c19_final_nave": {
     "objects": 563,
-    "triangles": 60278
+    "triangles": 94292
   },
   "ground": {
     "objects": 1,
@@ -81,7 +81,7 @@
   },
   "far_ne": {
     "objects": 40,
-    "triangles": 7954
+    "triangles": 9006
   },
   "far_nw": {
     "objects": 54,

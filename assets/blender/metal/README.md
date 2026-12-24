@@ -3,6 +3,43 @@
 
 # Metal world reusable production kits
 
+## Spectators and stands (2026-12-23)
+
+One figure library, `crowd-figures.blend` (master) and `crowd-figures.glb` (its export), modelled in the live Blender session: bodies, heads, hair, headgear, arms and props, each also as a plain `lite_*`
+variant for the back rows, the five crowd terraces (`terrace_*`) and the new Cathedral and Frostfire stands (`stand_*`). `tools/asset_import/crowd_build.py` puts the models of the game together from it:
+
+    python3 tools/asset_import/crowd_build.py [--check] [name ...]
+
+* Every person of a `crowd-*` model knows who they are (TEXCOORD_0), so `game/render/crowd.vp` moves each one on their own; the stand itself never moves. Details, costs and budgets: `docs/crowd-lod.md`.
+* The colour attribute of a library part is an address, not a colour (slot, part, shade, surface); the builder looks the colour up in the track's wardrobe (`TRACKS`).
+* The stands along the roads (`grandstand-iron`, `riot-stand-*`, `riot-alley-stand`, `cath-stand-*`, `ff-stand-*`) are baked into the circuit **without people**. Their people are life entries at the same origin
+  (`stand_people` in `tools/asset_import/layout_life.py`).
+* The sections below describe the earlier figures and stands. `grandstand-iron-crowd`, `-b`, `-c` and `-far` are no longer placed.
+
+## Pit buildings, statue and choir stage per track (2026-12-23)
+
+`track-modules.blend` (master) and `track-modules.glb` (its export), modelled in the live Blender session on the shared CC0 bodies of the kit below; `tools/asset_import/crowd_build.py` writes the models of the
+game from it. Footprint, 10 m bay pitch, opening, counter (the collision line at -4.1 m) and the place of the number sign are unchanged; nothing has a collider. One `Surface` material, COLOR_0, front = glTF +Z.
+
+| Module | W x H x D in m | Triangles | What makes it the track's own |
+| --- | --- | ---: | --- |
+| `iron-garage` | 10.0 x 9.8 x 8.2 | 4,564 | an amplifier: the fascia is the control panel with nine dials, pilot lamp and switches, three speaker cabinets with gold rims on each side, a truss with four double blinders and a bolt pick on the roof |
+| `cath-garage` | 10.0 x 10.5 x 8.2 | 3,683 | a side gallery: three pointed arches, six lancets with abstract glass, a tracery band, candle lanterns, pinnacles, a gable with seven organ pipes |
+| `tf-garage` | 10.0 x 10.1 x 8.2 | 5,988 | a forge hall: riveted posts, a band of plain geometric ornaments (diamond, wedges, bars, triangles; no letters), four round shields beside the number sign, a hammer between two lightning coils, a chimney |
+| `ff-garage` | 10.0 x 10.3 x 8.2 | 2,874 | the thermal building: basalt columns, a show arch left of ice and right of glowing basalt, ice panes as balustrade, snow roof with icicles, crystals and three thermal pipes; no timber |
+| `{iron,cath,tf,ff}-pit-stand` | 6.0 x 4.1 to 4.8 x 3.9 | 1,198 to 2,768 | the team stands in the same language (amplifier canopy over a row of speakers; pointed valance and glass; shields and coils; ice panes, snow and basalt) |
+| `iron-pit-bay-end` | 0.86 x 7.6 x 8.2 | 5,372 | the end wall of the row as a 4x12 cabinet, the same from both sides (it closes both ends) |
+| `tf-pit-bay-end` | 0.84 x 8.4 x 8.2 | 1,908 | riveted plates with a great round shield and two hammers |
+| `ff-pit-bay-end` | 0.98 x 8.0 x 8.3 | 1,050 | a wall of basalt columns with a window half ice and half ember |
+| `cath-statue` | 38.9 x 35.7 x 38.9 | 2,824 | figure, wings, plinth and candles as before; the halo and its rays are gone, behind the head stands a crown of nine organ pipes with candle-gold mouths |
+| `cath-choir-stage` | 23.2 x 19.3 x 11.9 | 4,983 | deck, niches, speakers and truss as before; an organ of nineteen pipes between four towers instead of the battlement, two banners with the three pipes of the nave banners, footlights |
+| `{cath,tf,ff}-pit-crew-a / -b` | 0.8 to 1.0 x 1.8 to 2.0 x 0.5 to 0.8 | 593 to 859 | the mechanics, put together from the figure library like the spectators (`CREW` in `crowd_build.py`; the tool and carry arms, wheel and wrench are in `track-modules`): monks in violet robes, smiths in leather aprons, ice-blue and orange parkas. `a` holds a wrench (Thunderforge: a hammer), `b` a kart wheel. Plain models, they do not cheer |
+
+`grandstand_iron` and `pitdeck_iron` in the same file are the first versions of `grandstand-iron` and `iron-pit-stand-deck` with one correction: stripes that lay in the same plane as the wall behind them (and
+flickered) stand 1 to 2 cm in front of it. The same was done on 2026-12-23 for the garages, the choir stage and the Cathedral stands; a face of another colour never shares a plane with a visible face below it.
+
+The single masters of the first versions (`cath-garage.blend`, `cath-pit-stand.blend` and so on) stay as history; the tables further down describe those first versions.
+
 ## Modular Iron Chorus grandstand segment (2026-12-08, Sprint 6 A04)
 
 `grandstand-lite-a` is one joined mesh: 636 triangles of structure, 1,296 of benches, 96 of lamps and 10,506 of spectators. It is split here into two layers with the same origin and footprint,

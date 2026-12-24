@@ -109,15 +109,9 @@ def dress(P, ctx):
     return P
 
 
-CHEER_RADIUS, CHEER_GAIN = 55.0, 1.6        # a kart this close makes a crowd jump higher (life.lua: `cheer`): full strength at the crowd, none at the radius (as on the Cathedral Circuit)
-
-
 def life(P, ctx):
     from tracks import machine_reign_dress_far as far
-    crowds = crowd_entries(P)
-    for crowd in crowds:
-        crowd['environment_animation'].update(cheer=CHEER_RADIUS, cheer_gain=CHEER_GAIN)
-    out = list(P.hardware) + crowds + flag_entries(P, amplitude=.26, speed=.5)
+    out = list(P.hardware) + crowd_entries(P) + flag_entries(P, amplitude=.26, speed=.5)
     far.bolts(P, ctx, out)
     for k, (x, y, z, s) in enumerate(P.flames):
         out.append(entry(f'flame_{k}', FLAME_ASSET, x, round(y, 3), z, round(k * .9, 3), scale=round(s, 3), unlit=True,

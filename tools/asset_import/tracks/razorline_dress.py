@@ -10,7 +10,7 @@ import random
 from pathlib import Path
 from layout_features import at
 from layout_props import SIZE, face_yaw
-from layout_life import entry, crowd_entries, flag_entries
+from layout_life import entry, crowd_entries, flag_entries, stand_people
 from track_geometry import main_distance, pit_clearance
 from tracks.iron_chorus_dress import along, bends, wall_seq, seal_mouths, route_frame, straight_nodes       # noqa: F401  (pure placement helpers)
 from tracks.razorline_dress_bridge import bridge, piers, arches
@@ -35,6 +35,11 @@ SIZE.update({'riot-gantry': (41.2, 5.9), 'riot-flame-pylon': (3.4, 3.4),
              'riot-container-stage': (57.0, 23.0)})       # clearance footprints (the pylons stand in front of the terraces)
 STANDS = [('riot-stand-e-c', 16.4, 8.6), ('riot-stand-f-c', 16.4, 7.9), ('riot-stand-e-b', 16.4, 8.6), ('riot-stand-f-b', 16.4, 7.9),
           ('riot-stand-e-d', 16.4, 8.6), ('riot-stand-f-d', 16.4, 7.9)]   # Polish 3 terraces: six tiers of 13 individual fans (stand-f is roofed). R02-T04: three meshes per type (-c as built, -b and -d mirrored), each with its own shirt colours inside the Razorline family; the rainbow originals are no longer placed
+# The people of the stands (life entries, layout_life.stand_people). The race collection has room for 416 model components, so two stands of a straight row share one model where they fit (`-pair-a`: the stand to
+# the right, seen from the road's side, stands .4 m nearer to the road, `-pair-b`: farther).
+RIOTERS = ('crowd-riot-stand-a', 'crowd-riot-stand-b', 'crowd-riot-stand-c')
+PEOPLE = {**{f'riot-stand-{k}-{v}': RIOTERS for k in 'ef' for v in 'bcd'}, 'riot-stand-g': ('crowd-riot-stand-small',), 'riot-alley-stand': ('crowd-riot-alley-a', 'crowd-riot-alley-b')}
+PEOPLE_PAIRS = ((('crowd-riot-pair-a', 'crowd-riot-pair-a2'), 17.8, .42), (('crowd-riot-pair-b',), 17.8, -.42))
 SIZE['razor-container-kick'] = (20.7, 6.8)          # origin = the mast foot; the arm reaches 17.8 m towards the road (-X), the board hangs at x -16.3 ... -9.3
 SIZE['razor-kick-plates'] = (3.6, 6.7)           # three flat hazard-striped service plates, 3 cm high, visual only (no collider)
 KICK_STRIP = 0.4            # lateral centre of the free strip between the ramp bodies (-1.9 ... +2.7 m, pinned S5-22); the plates lie 0.5 m inside it on both sides
@@ -385,7 +390,7 @@ def light_pools(P, ctx):
 
 
 def life(P, ctx):
-    out = list(P.hardware) + list(P.hazard_life) + list(P.machines) + crowd_entries(P) + flag_entries(P, amplitude=.26, speed=.5) + background.entries(P)
+    out = list(P.hardware) + list(P.hazard_life) + list(P.machines) + crowd_entries(P) + stand_people(P, PEOPLE, PEOPLE_PAIRS) + flag_entries(P, amplitude=.26, speed=.5) + background.entries(P)
     for k, (x, y, z, s, *rest) in enumerate(P.flames):
         # Layered flame: eight outer tongues flicker (stretch/thin, music-deepened), the bright core inside swirls on its own clock. The core is the second model component of a flame:
         # the big flames (gantry towers, blade braziers, the citadel) keep it, of the small pylon flames every third one does (the model budget of the race collection is 256 components).

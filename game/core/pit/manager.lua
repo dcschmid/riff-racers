@@ -282,7 +282,9 @@ function M.step(session,id,kart,dt)
     local p=kart.pit
     local ai=session.ai[id]
     -- Where the racer stands on the lane: locate projects every point, so the polygon distance is the test.
-    local index,fraction,_,outside=pitlane.locate(session.track,kart.x,kart.z)
+    -- (outside the lane's box the distance is more than two metres: no projection is needed to know that the racer is not on the lane)
+    local index,fraction,_,outside
+    if pitlane.close(session.track,kart.x,kart.z) then index,fraction,_,outside=pitlane.locate(session.track,kart.x,kart.z) end
     local on=index and outside<=(pitlane.EDGE+1)
     -- Off-lane grace has no new projection. Keep the last measured station;
     -- the existing hold_time reset releases ownership if the lane remains lost.

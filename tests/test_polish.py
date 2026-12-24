@@ -237,21 +237,15 @@ class PeopleTests(unittest.TestCase):
                         u = max(0, min(1, ((x - a['x']) * dx + (z - a['z']) * dz) / (dx * dx + dz * dz)))
                         self.assertGreater(math.hypot(x - a['x'] - dx * u, z - a['z'] - dz * u), route['width'] / 2 + .5, f"{tid}: {e['id']} stands on route {route['id']}")
 
-    def test_crowd_animation_is_bounded(self):
-        """A terrace bobs (a vertical oscillation); the Cathedral's terraces also jump (a taller oscillation) and rock from side to side (a small sweep about the vertical axis):
-        every kind is bounded, nothing else moves a crowd."""
+    def test_a_stand_stands_still(self):
+        """No crowd entry has a motion of its own: a terrace that bobbed or rocked as one block looked wrong; every person on it moves in game/render/crowd.vp."""
         for tid, _, life in tracks():
             for e in life:
-                if e['asset'].startswith(CROWD_ASSETS):
-                    c = e['environment_animation']
-                    if (c['type'], c['axis']) == ('oscillate', 'y'):
-                        self.assertLessEqual(c['amplitude'], .2, e['id'] + ': a terrace jumps at most 20 cm')
-                    else:
-                        self.assertEqual((c['type'], c['axis']), ('sweep', 'z'), e['id'] + ': a terrace bobs, jumps or rocks')
-                        self.assertLessEqual(c['amplitude'], .06, e['id'] + ': a terrace rocks at most 3.4 degrees')
+                if e['asset'].startswith('crowd-'):
+                    self.assertNotIn('environment_animation', e, f"{tid}: {e['id']}")
 
     def test_component_budget(self):
-        limit = 320      # planning budget below game.project [model] max_count 416 (riff-capacity checks the real need); 256 -> 320 on 2026-12-14, see test_collision_audit MODEL_BUDGET
+        limit = 360      # planning budget below game.project [model] max_count 416 (riff-capacity checks the real need); see test_collision_audit MODEL_BUDGET
         for tid, track, life in tracks():
             self.assertLessEqual(len(life) + len(track['chunks']) + 12 * 6 + 18 + 8, limit, tid + ': model component budget')
 

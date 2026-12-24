@@ -20,7 +20,8 @@ TRACK = 'cathedral_of_ash'
 # The hand count of a race collection's model components (life entries + chunks + 12 karts x 6 + pit crews 18 + feedback 8). It is a planning budget below the
 # engine limit, not the limit itself: game.project `[model] max_count` is 416 and ./tools/riff-capacity (in ./tools/validate) checks the real need against it
 # (Iron Chorus 313 with pit crews on 2026-12-14). Raised 256 -> 320 on 2026-12-14 (owner, after Sprint 6 I01-T11 used all 256) to leave room for the next hazards.
-MODEL_BUDGET = 320
+# 320 -> 360 on 2026-12-23: the people of the baked stands are models of their own now, so every one of them can move (Razorline Riot 351; the engine limit stays 416).
+MODEL_BUDGET = 360
 
 class CollisionAuditTest(unittest.TestCase):
     @classmethod
@@ -216,7 +217,7 @@ class ThunderforgeAuditTest(unittest.TestCase):
                 self.assertEqual(len(near), 1, f'no {prefix} piece at ({x:.1f}, {z:.1f})')
 
     def test_the_observation_decks_carry_their_crowd(self):
-        """A crowd life entry stands on every deck trestle (the terrace is 6 m up, on the slab) and reacts to the kart like the stand crowds of the Cathedral."""
+        """A crowd life entry stands on every deck trestle (the terrace is 6 m up, on the slab)."""
         life = json.loads((ROOT / audit.track_paths.for_id('machine_reign').life_json).read_text())
         decks = [i for i in self.track['landmarks'] if i['id'].startswith('deck_') and i['id'].endswith('_trestle_1')]
         self.assertEqual(len(decks), 2)
@@ -226,9 +227,6 @@ class ThunderforgeAuditTest(unittest.TestCase):
             near = [e for e in crowds.values() if math.hypot(e['position'][0] - p['x'], e['position'][2] - p['z']) < 1.0]
             self.assertEqual(len(near), 1, deck['id'] + ' carries one crowd')
             self.assertAlmostEqual(near[0]['position'][1], 6.0, places=2)
-        for e in crowds.values():
-            self.assertIn('cheer', e['environment_animation'])
-            self.assertGreater(e['environment_animation']['cheer_gain'], 1.0)
 
     def test_the_pit_edge_follows_the_flare(self):
         """The orange edge of the pit lane runs unbroken through the flare of the mouth and the merge: its pieces meet corner to corner (it was a flight of steps: one straight piece per segment at its

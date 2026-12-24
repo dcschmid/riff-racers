@@ -27,6 +27,7 @@ local shown={}
 local function record(id,property,value) shown[id]=shown[id] or {};shown[id][property]=value end
 go={get=function() return 0 end,set=function(url,property,v) record(url,property,v) end,set_position=function(v,id) record(id,'position',v) end,
     set_scale=function(v,id) record(id,'scale',v) end,set_rotation=function(v,id) record(id,'rotation',v) end,set_parent=function() end,animate=function() end,cancel_animations=function() end}
+require("tools.validation.engine_copies")(go)          -- the engine copies a vector at the call
 msg={url=function(_,id) return 'model:'..id end,post=function() end}
 local made=0
 factory={create=function() made=made+1;return made end}

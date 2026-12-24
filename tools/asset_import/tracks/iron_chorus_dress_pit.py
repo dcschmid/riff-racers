@@ -225,8 +225,8 @@ def approach(P, ctx, lane):
 
 def behind(P, lane, bays):
     """I01-T13: the service bays stand along a steel grandstand. Seven `grandstand-iron` on raised steel decks (`iron-pit-stand-deck`) right behind the
-    garage row, fronts to the lane, so the stand reads over the garage roofs from the start straight and the lane; `fill_stands` gives each its
-    spectator layer at the same origin (y included). A giant speaker tower closes each end of the row. Purely visual: no collider, the stands are
+    garage row, fronts to the lane, so the stand reads over the garage roofs from the start straight and the lane; `stand_people` gives each its
+    spectators at the same origin (y included). A giant speaker tower closes each end of the row. Purely visual: no collider, the stands are
     7.6 m or more behind the bay counter (the collision line) and the karts never reach them; the pit state, bays and lane are untouched."""
     s0 = bays[0]['s'] - PIT['pitch'] / 2
     mid = s0 + PIT['pitch'] * PIT['bays'] / 2

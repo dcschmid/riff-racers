@@ -78,6 +78,7 @@ if VFX then
     go={get=function(target,p) return values[tostring(target)..p] or 0 end,set=function(target,p,v) values[tostring(target)..p]=v end,
         set_position=function(p,id) if type(id)=="table" then id.pos=p end end,set_rotation=function() end,set_scale=function() end,set_parent=function() end,
         animate=function() end,cancel_animations=function() end}
+    require("tools.validation.engine_copies")(go)          -- the engine copies a vector at the call
     factory={create=function(url,pos) return {url=url,x=pos and pos.x,y=pos and pos.y,z=pos and pos.z} end}
     particlefx={play=function() end,stop=function() end,set_constant=function() end}
     local tier={prop_distance=1,fire=1,smoke=1,sparks=1,rain=1,particles=1,crowd=1,crowd_rate=60,deco=1,storm=1}

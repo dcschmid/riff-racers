@@ -18,6 +18,7 @@ local function scale_value(v) if type(v)=="table" then return v.y or v.x end ret
 go={PLAYBACK_ONCE_FORWARD=1,PLAYBACK_LOOP_FORWARD=2,PLAYBACK_LOOP_PINGPONG=3,EASING_LINEAR=1,EASING_INOUTSINE=2,
     get=function() return 0 end,set=function(id,name,v) if name=="concert" and type(id)=="table" then concerts[id]=v end end,set_position=function() end,set_rotation=function() end,set_parent=function() end,animate=function() end,cancel_animations=function() end,
     set_scale=function(s,id) if type(id)=="table" then scales[id]=scale_value(s);writes[#writes+1]={id=id,scale=scale_value(s)} end end}
+require("tools.validation.engine_copies")(go)          -- the engine copies a vector at the call
 local created={}
 factory={create=function(url,pos) local o={url=url,x=pos and pos.x,z=pos and pos.z};created[#created+1]=o;return o end}
 local plays={}
@@ -123,10 +124,10 @@ end
 do
     local list=require(WORLD.cathedral_of_ash)
     local e
-    for _,en in ipairs(list) do if en.asset=="crowd-cath-b" and en.environment_animation.type=="sweep" then e=en;break end end
-    check(e~=nil,"Cathedral has a native sweeping crowd terrace")
+    for _,en in ipairs(list) do if life.class(en.asset) and life.class(en.asset)~="crowd" and en.environment_animation and (en.environment_animation.type=="sweep" or en.environment_animation.type=="rotate") then e=en;break end end
+    check(e~=nil,"Cathedral has a classed prop with a native animation")
     local state=fresh({e});local item=state.objects[1]
-    check(item.native~=nil and item.class=="crowd","it is a native crowd prop")
+    check(item.native~=nil,"it runs on a native animation")
     local s=make_session(track,{1})
     place(s,1,e.position[1]+265,e.position[3]);step(state,s,3)
     close(scales[item.id],(e.scale or 1)*.5,1e-9,"native prop in the middle of the band: half its own size")
@@ -232,7 +233,7 @@ for _,id in ipairs(IDS) do
             local d=dist(p[1],p[3],spawn.x,spawn.z)
             if d>=250 and d<280 then banded=banded+1
             else
-                local old_shown=d<280 and item.rank<=({crowd=tier.crowd,deco=tier.deco,storm=tier.storm,fire=tier.fire})[item.class]
+                local old_shown=d<280 and item.rank<=({crowd=1,deco=tier.deco,storm=tier.storm,fire=tier.fire})[item.class]
                 if old_shown==item.hidden then mismatch=mismatch+1 end
                 if old_shown then check(item.lod==1,id..": a prop inside the inner reach is at full size") end
             end
@@ -282,21 +283,22 @@ do
     check(item3.hidden,"a tight field of AI karts beside a prop does not show it: the human's view decides")
 end
 
--- 8b. A crowd block that jumps higher as a kart passes (`cheer`, 55 m) answers the NEAREST human kart: in co-op the second player makes it jump, with one human an AI kart beside it does not.
+-- 8b. A lower tier shows every stand: its share of the crowd is taken off inside the stands, person by person (`session.stands.share`, game/render/crowd.vp), never as an empty stand between two full ones.
 do
-    local list=require(WORLD.cathedral_of_ash)
-    local e
-    for _,en in ipairs(list) do if en.asset=="crowd-cath-stand-a" and en.environment_animation.cheer then e=en;break end end
-    check(e~=nil,"Cathedral has a crowd block with a cheer radius")
-    local function energy_with(humans)
-        local state=fresh({e});local item=state.objects[1]
-        local s=make_session(track,humans)
-        place(s,1,e.position[1]+70,e.position[3]);place(s,2,e.position[1]+5,e.position[3])     -- player 1 is in view but out of the cheer radius, kart 2 stands beside the block
-        step(state,s,5)
-        return concerts[item.id] and concerts[item.id].x
+    local list={}
+    for _,en in ipairs(require(WORLD.cathedral_of_ash)) do if life.class(en.asset)=="crowd" then list[#list+1]=en end end
+    local state=fresh(list)
+    local s=make_session(track,{1})
+    tier.crowd=.35
+    place(s,1,list[1].position[1]+20,list[1].position[3]);step(state,s,3)
+    local shown,near=0,0
+    for _,item in ipairs(state.objects) do
+        local p=item.config.position
+        if dist(p[1],p[3],list[1].position[1]+20,list[1].position[3])<250 then near=near+1;if not item.hidden and item.lod==1 then shown=shown+1 end end
     end
-    local alone=energy_with({1});local coop=energy_with({1,2})
-    check(alone and coop and coop>alone+1,string.format("the second player beside the block makes it cheer: %.2f against %.2f",coop or -1,alone or -1))
+    tier.crowd=1
+    check(near>=8 and shown==near,string.format("the lowest tier shows every stand in reach (%d of %d)",shown,near))
+    close(s.stands.share,.35,1e-9,"and a third of the people on each")
 end
 
 -- 9. fx.lua: the flames and plumes near player 2 play in co-op (the nearest viewer decides), nothing else changes, and the emitter budget holds.

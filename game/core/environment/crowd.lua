@@ -1,7 +1,10 @@
--- Group reactions of the crowd (Sprint 3, AP-17; docs/engineering/vfx-sprint-3/05-crowd-and-event-reactions.md): the crowd blocks of a track (the `crowd-*` entries of its life data, each one a model of a whole terrace,
--- animated by game/core/environment/life.lua) answer a few events of the race, by GROUP and not by figure: the blocks that stand together form an AREA (a tribune), an event reaches the areas near the place where it
--- happened, the wave runs away from that place at a speed, every block has its own fixed delay and strength (a hash of its id: the same every time, never random), an event of a higher priority takes an area over,
--- and only a few areas react at once. Nothing here touches a figure, a model or an animation asset; the only thing it writes is how much higher a block jumps (`crowd.boost`, read by life.lua).
+-- The spectators (Sprint 3, AP-17; every person on their own since 2026-12-23, docs/crowd-lod.md). Two things live here:
+-- `move`: what the movement of the people follows, once per frame for all of them: a clock in bounces (half the music's tempo when that is too fast to jump to), the energy of the music and how much movement the
+--   accessibility settings leave. It is written to `session.stands`; the render script hands it to game/render/crowd.vp, where every person moves in their own way. A stand itself never moves.
+-- The REACTIONS (docs/engineering/vfx-sprint-3/05-crowd-and-event-reactions.md): the crowd blocks of a track (the `crowd-*` entries of its life data, each one a model of a whole terrace) answer a few events of the
+-- race by GROUP: the blocks that stand together form an AREA (a tribune), an event reaches the areas near the place where it happened, the wave runs away from that place at a speed, every block has its own fixed delay
+-- and strength (a hash of its id: the same every time, never random), an event of a higher priority takes an area over, and only a few areas react at once. The only thing it says is how much more excited the people of a
+-- block are (`crowd.boost`, sent by life.lua as `crowd_react`): more of them jump, and they jump higher.
 -- The events are STATE edges read from the race, once per frame, like game/core/environment/cheer.lua: no listener, nothing is written to the race, a Riff Rewind playback has none:
 --   go         the race starts (race.go_serial) -> the areas near each human kart (the grid)
 --   final_lap  a human kart starts its last lap
@@ -25,13 +28,11 @@ local function hash(id,k)
 end
 local function dist(ax,az,bx,bz) local dx,dz=ax-bx,az-bz;return math.sqrt(dx*dx+dz*dz) end
 local calm=comfort.motion          -- (AP-20: the settings are read in one place, game/core/environment/comfort.lua)
--- `items` are the life state's objects: the ones of class `crowd` that jump (`oscillate`) are the blocks.
+-- `items` are the life state's objects: the ones of class `crowd` are the blocks.
 function M.new(items)
-    local state={blocks={},by_item={},areas={},gap=nil,calm=1,hop=0,hop_rate=2,passes=passes.new()}
+    local state={blocks={},by_item={},areas={},gap=nil,calm=1,passes=passes.new()}
     for _,item in ipairs(items or {}) do
-        -- only the blocks that jump (`oscillate`): a crowd entry with a native `sweep` (the cathedral's swaying terraces) has nothing a reaction could lift
-        local anim=item.config.environment_animation
-        if item.class=="crowd" and anim and anim.type=="oscillate" then
+        if item.class=="crowd" then
             local p=item.config.position
             local id=tostring(item.config.id or (#state.blocks+1))
             local b={item=item,id=id,x=p[1],z=p[3],j1=hash(id,1),j2=hash(id,2),j3=hash(id,3)}
@@ -85,18 +86,23 @@ local function level(r,now)
     if t<r.hold then return r.peak end
     return r.peak*math.exp(-(t-r.hold)/r.tau)
 end
--- What a block of the crowd does right now: how much higher its own bob is (a factor, 1 without a reaction) and a hop on top of it (metres, nil without a reaction): the block jumps up, never below the ground, at a
--- rate and a phase of its own (a hash of its id), so a tribune never jumps in unison. The bob alone is only 0.13 to 0.36 m (tools/vfx_crowd_probe.lua): a factor on it would hardly be seen, the hop is what is.
--- `now` is the life clock (it stands still while the race is paused).
+-- How excited a block is right now: 1 without a reaction, 1 + the level of the reaction while it lasts. `now` is the life clock (it stands still while the race is paused).
 function M.boost(state,item,now)
     local b=state and state.by_item[item]
     local r=b and b.r
-    if not r then return 1,nil end
-    if now>r.t0+r.attack+r.hold+5*r.tau then b.r=nil;return 1,nil end
-    local l=level(r,now)*state.calm
-    if l<=0 then return 1,nil end
-    local hop=l*state.hop*math.abs(math.sin(math.pi*((now-r.t0)*state.hop_rate*(.85+.3*b.j3)+b.j1)))
-    return 1+l,hop
+    if not r then return 1 end
+    if now>r.t0+r.attack+r.hold+5*r.tau then b.r=nil;return 1 end
+    return 1+math.max(0,level(r,now)*state.calm)
+end
+local FAST,CALM,COMING=130,.35,.25      -- beats per minute above which people bounce on every second beat; the share of the movement that REDUCED MOTION leaves; how much of the crowd comes or goes per second when AUTO
+                                        -- changes the quality tier (one person here, one there, never a whole stand at once)
+function M.move(session,dt,bpm,energy,share)
+    local s=session.stands
+    if not s then s={bounce=0};session.stands=s end
+    s.bounce=s.bounce+dt*bpm/(bpm>FAST and 120 or 60)
+    s.energy,s.motion=energy,calm() and CALM or 1
+    local now=s.share or share
+    s.share=now<share and math.min(share,now+COMING*dt) or math.max(share,now-COMING*dt)
 end
 -- An event at (x, z): which areas react, from the nearest to the followed kart on, as many as `max_areas` allow; returns the number of blocks that got a reaction.
 local function trigger(state,p,kind,x,z,now,focus)
@@ -151,7 +157,6 @@ function M.step(state,session,dt,now)
     if not p then return end
     if state.gap~=p.area_gap then build_areas(state,p.area_gap) end
     state.calm=calm() and p.calm or 1
-    state.hop,state.hop_rate=p.hop or 0,p.hop_rate or 2
     local playback=session.rewind_playback and true or false
     if state.playback~=nil and playback~=state.playback then M.reset(state) end
     state.playback=playback

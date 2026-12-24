@@ -1,0 +1,2 @@
+mesh: "/assets/processed/metal/crowd-iron-stand-a.glb"
+materials { name: "Surface" material: "/game/render/crowd.material" }

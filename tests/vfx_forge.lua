@@ -13,6 +13,7 @@ local function quat(x,y) return setmetatable({ay=y or 0,ax=x or 0},{__mul=functi
 vmath={vector3=function(x,y,z) return vec(x,y,z) end,vector4=function(x,y,z,w) return vec(x,y,z,w) end,quat_rotation_y=function(a) return quat(0,a) end,quat_rotation_x=function(a) return quat(a,0) end}
 msg={url=function(_,id) return id end}
 go={set_position=function() end,set=function() end,set_rotation=function(q,id) if type(id)=="table" then id.rot=q end end,set_scale=function() end,set_parent=function() end}
+require("tools.validation.engine_copies")(go)          -- the engine copies a vector at the call
 -- the Defold particle API with the semantics measured in 1.14.1 (tests/fx_lifecycle.lua): a stopped effect holds nothing, a play is a new instance, a constant can only be set on a PLAYING effect
 local objects,constants,refused={},{},0
 factory={create=function(url,pos,_,_,scale)

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Sprint 6 G09: no spectators where a kart can drive (docs/crowd-lod.md). Every crowd terrace of the life data and every stand among the landmarks, with the
 surface of its real model (vertices and triangle edges, half a metre apart), against the road up to the barrier line, the shortcut routes and the pit lane, at
-kart height; and their triangle budgets. The Placer of the layout generators looks at a prop's centre only, so a long terrace can reach into a bend or a lane it does not stand on.
+kart height; their triangle budgets; and that no block swings as a whole. The Placer of the layout generators looks at a prop's centre only, so a long terrace can reach into a bend or a lane it does not stand on.
 Not covered: gameplay clearance (track_contract.py), pit crews (they belong in the lane's apron).
 """
 import json
@@ -20,8 +20,9 @@ from track_geometry import pit_clearance, segments                    # noqa: E4
 SPECTATORS = re.compile(r'^(crowd-|grandstand-|riot-stand|riot-alley-stand|cath-stand|ff-stand)')
 SPACING, CELL = .5, 20.0
 BELOW, ABOVE = .5, 3.0            # the height a corridor takes: from just under the road to above a kart and its driver
-# Budgets per track (docs/crowd-lod.md, G09): a little above the largest values of today's five tracks. A block of the moving crowd is one draw call, a built-in stand none.
-BLOCK_TRIANGLES, BLOCKS, BLOCK_SUM, STAND_SUM = 12000, 20, 200000, 800000
+# Budgets per track (docs/crowd-lod.md): a little above the largest values of today's five tracks. A block of the moving crowd is one draw call, a built-in stand none. Raised on 2026-12-23, when the people left the
+# baked stands (which cost 733 000 triangles on Razorline Riot, drawn by the chunk) for moving blocks of their own, drawn and hidden stand by stand; the frame rate was measured before and after (docs/crowd-lod.md).
+BLOCK_TRIANGLES, BLOCKS, BLOCK_SUM, STAND_SUM = 48000, 56, 1250000, 200000
 _surfaces, _shapes = {}, {}
 
 
@@ -37,6 +38,9 @@ def shape(path):
 def budgets(track, life):
     """Messages for a track whose spectators cost more than the budgets. `crowd-` assets are the moving blocks of the life data, the others stands baked into the circuit."""
     found, blocks, total, stands = [], 0, 0, 0
+    for entry in life:
+        if entry['asset'].startswith('crowd-') and entry.get('environment_animation'):
+            found.append(f"{entry['id']} ({entry['asset']}) swings as one block: its people move on their own (game/render/crowd.vp), drop the environment_animation")
     for ident, asset, path, *_ in spectators(track, life):
         triangles, prims = shape(path)
         if not asset.startswith('crowd-'):

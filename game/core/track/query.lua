@@ -1,7 +1,10 @@
 local util = require "game.core.math"
 local pitlane = require "game.core.track.pitlane"
 local M = {}
+local floor = math.floor
+local near = setmetatable({}, {__mode="k"})          -- the lookup of M.nearest, per list of points; made as the race goes
 function M.prepare(track)
+    near[track.points] = nil
     track.length = 0
     for i, p in ipairs(track.points) do
         local q = track.points[i % #track.points + 1]
@@ -67,11 +70,41 @@ M.LAYER_TOLERANCE, M.LAYER_WEIGHT = 3.5, 4
 -- Nearest racing-line segment in plan view. With `y` and a track that has crossing roads (track.crossings), segments of a
 -- layered node are ranked by plan distance plus a penalty for the height gap, so a kart under an overpass is matched to
 -- the lower road and a kart on the deck to the upper one. The returned distance is always the plain plan distance.
+-- The nearest segment is asked for about ten times per kart and step, and a track has 400 of them. The plan is therefore cut into squares of CELL metres; the first question in a square looks at every
+-- segment once and keeps those that can be the answer for ANY point of the square, whatever its height: a segment is out when even its nearest distance to the square is larger than the largest distance to
+-- another one without a height penalty. The list stays in the order of the nodes, so the result is the one of a search over all nodes, to the last bit (tests/track_nearest.lua).
+local CELL, CELLS = 8, 6000
+local function candidates(points, cx, cz)
+    local x, z, reach = (cx+.5)*CELL, (cz+.5)*CELL, CELL*.7072
+    local dist, limit = {}, math.huge
+    for i, p in ipairs(points) do
+        local u = util.clamp(((x-p.x)*p.dx+(z-p.z)*p.dz)/(p.length*p.length),0,1)
+        local d = math.sqrt((x-p.x-p.dx*u)^2+(z-p.z-p.dz*u)^2)
+        dist[i] = d
+        if not p.layered and d < limit then limit = d end
+    end
+    local list = {}
+    for i, d in ipairs(dist) do if not (d > limit+2*reach+.01) then list[#list+1] = i end end
+    return list
+end
+local function nearby(points, x, z)
+    local cx, cz = floor(x/CELL), floor(z/CELL)
+    if not (cx > -30000 and cx < 30000 and cz > -30000 and cz < 30000) then return end          -- (also a coordinate that is not a number)
+    local cells = near[points]
+    if not cells or cells.count > CELLS then cells = {count=0}; near[points] = cells end
+    local key = cx*65536+cz
+    local list = cells[key]
+    if not list then list = candidates(points, cx, cz); cells[key] = list; cells.count = cells.count+1 end
+    return list
+end
 function M.nearest(track, x, z, y)
     local best, index, along, plan = math.huge, 1, 0, 0
     local points = track.points
     local layered = y and track.layered
-    for i, p in ipairs(points) do
+    local list = nearby(points, x, z)
+    for k = 1, list and #list or #points do
+        local i = list and list[k] or k
+        local p = points[i]
         local u = util.clamp(((x-p.x)*p.dx+(z-p.z)*p.dz)/(p.length*p.length),0,1)
         local d = (x-p.x-p.dx*u)^2+(z-p.z-p.dz*u)^2
         local score = d

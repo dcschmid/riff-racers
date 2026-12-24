@@ -8,7 +8,7 @@ import math
 from pathlib import Path
 import layout_props
 from layout_features import at
-from layout_life import entry, flag_entries
+from layout_life import crowd_entries, entry, flag_entries, stand_people
 
 SIZE = {
     'cath-nave-bay-a': (14, 3.6), 'cath-nave-bay-b': (14, 3.6), 'cath-nave-bay-c': (14, 3.6), 'cath-nave-arch': (34, 5), 'cath-torch': (1.2, 1.2), 'cath-brazier': (2.7, 2.7),
@@ -191,13 +191,12 @@ def dress(P, ctx):
     from tracks import cathedral_dress_ground as ground
     ground.plates(P, ctx)
     P.hardware += (life_dress.jump_gates(P, ctx) + life_dress.lanterns(P, ctx, P.track['timed_hazards']) + life_dress.bats(P) + life_dress.smoke(P, ctx)
-                   + life_dress.stand_crowds(P) + life_dress.pit_crew(P) + life_dress.water(P))      # last: the water and the crew leave the baked landmarks
+                   + stand_people(P, life_dress.PEOPLE) + life_dress.pit_crew(P) + life_dress.water(P))      # last: the water and the crew leave the baked landmarks
     return P
 
 
 def life(P, ctx):
-    from tracks.cathedral_dress_life import crowd_entries as varied_crowd
-    out = list(P.hardware) + varied_crowd(P) + flag_entries(P)
+    out = list(P.hardware) + crowd_entries(P) + flag_entries(P)
     for k, (x, y, z, s) in enumerate(P.flames):
         # C03-T02: candle light, not fire. The model is the low candle-gold lens of candle_swap.py; it breathes slowly (a 10 % swell, no flicker, no squash, no flare when a kart passes).
         out.append(entry(f'flame_{k}', FLAME_ASSET, x, round(y, 3), z, round(k * .9, 3), scale=round(s, 3), unlit=True,

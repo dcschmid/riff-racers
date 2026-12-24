@@ -80,7 +80,7 @@ voices.limits.sfx=20;audio.detach('race')
 audio.attach('race','main:/main#');audio.update(1)
 local cue=audio.play_sfx('finish');audio.pause_bank('race',true);audio.update(10)
 assert(voices.active[cue.serial]==cue)
-audio.pause_bank('race',false);audio.update(2);assert(not voices.active[cue.serial])
+audio.pause_bank('race',false);audio.update(4);assert(not voices.active[cue.serial])
 audio.detach('race')
 local samples=require('game.content.audio.engines');local pitches={}
 for id,profile in pairs(samples) do

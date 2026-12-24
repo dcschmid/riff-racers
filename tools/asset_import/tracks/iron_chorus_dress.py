@@ -7,7 +7,7 @@ import math
 import random
 from layout_features import at
 from layout_props import KIT, SIZE, face_yaw, turn_at
-from layout_life import entry
+from layout_life import entry, stand_people
 from track_geometry import main_distance, pit_clearance
 from track_mouths import mouth_walls
 from tracks.iron_chorus_dress_pit import dress_pit, pit_light_pools
@@ -38,8 +38,7 @@ SIZE.update({'iron-pa-truss': (4.0, 2.0), 'iron-pa-stack': (3.1, 1.3)})
 SIZE.update({'grandstand-iron': (16.6, 14.5), 'crowd-iron-group': (4.2, 1.7), 'crowd-iron-group-b': (4.2, 1.7)})
 FAN_GROUPS = ('crowd-iron-group', 'crowd-iron-group-b')      # A as built, B mirrored with tops and hair swapped between the six fans: they alternate
 STAND = ('grandstand-iron', 16.6, 14.5)
-STAND_CROWDS = ('grandstand-iron-crowd', 'grandstand-iron-crowd-b', 'grandstand-iron-crowd-c')
-NEIGHBOUR = 24.0            # stands closer than this (centre to centre; a row repeats every 17-19 m) never share a spectator layer
+STAND_CROWDS = ('crowd-iron-stand-a', 'crowd-iron-stand-b', 'crowd-iron-stand-c')        # the people of a stand (life entries, layout_life.stand_people)
 FAN_ZONES = (('arena', 2), ('canyon', 2), ('backstage', 2), ('jump', 2), ('finale', 2))      # standing fan groups on the inside of bends: zone, how many
 FAN_SPACING = 30.0          # metres between two groups at least
 FAN_GAP = 5.5               # metres behind the barrier line: clear of the torches (3.8) and banners (2.6), group depth 1.7 m
@@ -413,25 +412,10 @@ def guitar_monolith(P, ctx):
             P.occupied.append((wx, wz, 4.0))
 
 
-def fill_stands(P):
-    """I01-T04: the spectator layer of every Iron Chorus stand, a second landmark at the stand's origin and heading. It claims no
-    ground (the stand did). A stand takes the next layer in turn that no stand within NEIGHBOUR metres already shows (placement order
-    jumps between the two sides of a road, so a plain cycle would put the same crowd side by side)."""
-    stand = KIT + STAND[0] + '.glb'
-    done = []                                           # (x, z, layer index)
-    for k, item in enumerate([i for i in P.items if i['asset'] == stand]):
-        x, z = item['position']['x'], item['position']['z']
-        taken = {j for (a, b, j) in done if math.hypot(a - x, b - z) < NEIGHBOUR}
-        layer = next((j % 3 for j in range(k, k + 3) if j % 3 not in taken), k % 3)
-        done.append((x, z, layer))
-        P.items.append(dict(id=item['id'] + '_crowd', asset=KIT + STAND_CROWDS[layer] + '.glb',
-                            position=dict(item['position']), yaw=item['yaw']))
-
-
 def fan_groups(P, ctx):
     """I01-T04: small standing fan groups (crowd-iron-group A/B alternating, six fans each) on the safe infield, the inside of bends, behind the barrier
-    line, at ground level only. They are moving crowd blocks (life entries `crowd-*`): they bob with the beat, answer race events
-    with the stands near them and are culled by distance like every block. Placed with the clearance rules of every other prop."""
+    line, at ground level only. They are crowd blocks (life entries `crowd-*`): every fan moves on their own in crowd.vp, answers race events
+    with the stands near them, and the group is culled by distance like every block. Placed with the clearance rules of every other prop."""
     spots = []                                          # groups already placed: two identical groups side by side would read as clones
     for zone, count in FAN_ZONES:
         lo, hi = ctx.zone(zone)
@@ -445,8 +429,7 @@ def fan_groups(P, ctx):
             x, z, _ = at(P.nodes, node, 0, side*(P.edge(node) + FAN_GAP + .85))
             if any(math.hypot(x - a, z - b) < FAN_SPACING for a, b in spots):
                 continue
-            if moving(P, 'fan_group', FAN_GROUPS[len(spots) % len(FAN_GROUPS)], node, side*(P.edge(node) + FAN_GAP + .85),
-                      dict(type='oscillate', axis='y', speed=.9, bpm_sync=True, amplitude=.09, music_gain=1.6, phase=round((node*.37) % 1, 2))):
+            if moving(P, 'fan_group', FAN_GROUPS[len(spots) % len(FAN_GROUPS)], node, side*(P.edge(node) + FAN_GAP + .85), {}):        # no motion of the group: every fan moves in crowd.vp
                 spots.append((x, z))
                 placed += 1
 
@@ -490,8 +473,8 @@ def dress(P, ctx):
     pit_lo, pit_hi = ctx.zone('pit')
     # Three entries so the two sides start on different variants: the slot at the line is taken by the pit stands, so the
     # left side places tall-b and the right side tall-a (both detailed near-field stands are used, the start is not a mirror image).
-    stands = [STAND]*3                                             # I01-T04: was grandstand-tall-a/-b; the crowd layer is added by fill_stands
-    P.crowds = []                                                  # the stands carry their fans as a baked layer
+    stands = [STAND]*3                                             # I01-T04: was grandstand-tall-a/-b; the people are life entries (stand_people)
+    P.crowds = []                                                  # the stands' people come from stand_people
     lite = [STAND]*2                                               # I01-T04: was grandstand-lite-a/-b
     wall_seq(P, ctx, 'pit_stand', lite, pit_lo - 7, pit_hi, 6.5)
     wall_seq(P, ctx, 'arena_stand', stands, lo, lo + 5, 6.5)           # the two detailed pairs closest to the line
@@ -716,7 +699,6 @@ def dress(P, ctx):
     # (I01-T13) the old `pit_back_stand` row here never placed a stand (the pit zone 363-368 lies before the arena 1-53, so its node range
     # was empty); the stand row behind the bays is now `behind()` in iron_chorus_dress_pit.py, on raised decks.
     seal_mouths(P, track, pit=True, kinds=('corridor', 'bridge'))       # the Backstage Bridge (I01-T06) keeps its mouth seals
-    fill_stands(P)
     infield(P, track, rng)
     far_field(P, track, rng)
     fan_groups(P, ctx)                                         # last, so the groups take only ground nothing else claimed (no other prop moves)
@@ -767,9 +749,8 @@ def life(P, ctx):
                              environment_animation=dict(type='rotate', axis='y', speed=round(.8 + (k % 4)*.12, 3), phase=round((k % 5)*.2, 3)), unlit=True))
     for k, item in enumerate(P.crowds + P.pit_crowd):
         p = item['position']
-        out.append(entry(f'crowd_{k}', 'crowd-block-' + item['kind'], p['x'], p['y'], p['z'], item['yaw'],
-                         environment_animation=dict(type='oscillate', axis='y', speed=.9, bpm_sync=True, amplitude=.09, music_gain=1.6,
-                                                    phase=round((k*.19) % 1, 2))))
+        out.append(entry(f'crowd_{k}', 'crowd-block-' + item['kind'], p['x'], p['y'], p['z'], item['yaw']))
+    out += stand_people(P, {STAND[0]: STAND_CROWDS})
     for k, item in enumerate(P.chimneys):
         p = item['position']
         out.append(entry(f'vent_rotor_{k}', 'vent-rotor', p['x'], round(p['y'] + 27.2, 3), p['z'], item['yaw'],
@@ -787,7 +768,7 @@ def life(P, ctx):
         out.append(entry(f'forge_gear_{k}', 'forge-gear', p['x'], p['y'], p['z'], item['yaw'],
                          environment_animation=dict(type='rotate', axis='z', speed=(.32 if k % 2 else -.28), music_gain=.2)))
     for ident, asset, x, y, z, yaw, animation, extra in P.moving:
-        out.append(entry(ident, asset, x, y, z, yaw, environment_animation=animation, **extra))
+        out.append(entry(ident, asset, x, y, z, yaw, **(dict(environment_animation=animation) if animation else {}), **extra))
     fx, fy, fz, fyaw = P.ferris
     out.append(entry('ferris_wheel', 'ferris-wheel', fx, fy, fz, fyaw, environment_animation=dict(type='rotate', axis='z', speed=.07)))
     g = P.track['ground']

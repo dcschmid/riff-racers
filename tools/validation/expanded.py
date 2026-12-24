@@ -465,5 +465,6 @@ def layout_sync(track, paths):
     """The checked-in track must equal what its layout spec generates (tools/asset_import/tracks/<id>.py through tracklayout.py)."""
     import json
     import tracklayout
-    built, _ = tracklayout.assemble(paths.id)
-    return [] if json.loads(json.dumps(built)) == track else [f'track.json is stale: run python3 tools/asset_import/layout.py --track {paths.id} --write, then ./tools/assets build --track {paths.id}']
+    built, life = tracklayout.assemble(paths.id)
+    found = [] if json.loads(json.dumps(life)) == json.loads((ROOT / paths.life_json).read_text()) else [f'life.json is stale: run python3 tools/asset_import/layout.py --track {paths.id} --write, then ./tools/assets data']
+    return found + [] if json.loads(json.dumps(built)) == track else found + [f'track.json is stale: run python3 tools/asset_import/layout.py --track {paths.id} --write, then ./tools/assets build --track {paths.id}']

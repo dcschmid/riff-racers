@@ -1,128 +1,118 @@
-# Crowd, culling and LOD (Sprint 6, G09)
+# Crowd: people, stands, culling and budgets
 
-What exists, what it costs, which limits hold, and what to change only when a measurement asks for it.
+Rebuilt on 2026-12-23 (owner decision: more detailed people, dressed for their track, and no stand that jumps as one block). The state before (one mesh per terrace that hopped as a whole,
+people baked into the stands) is in the git history of this file.
 
-## What exists
+## How it works
 
 | Part | Where | What it does |
 |---|---|---|
-| Moving crowd blocks | `life.json` (`asset: crowd-*`), `game/core/environment/life.lua` | one game object per terrace of about 16 m, one model, one primitive, material `lowpoly`: one draw call each |
-| Reactions | `game/core/environment/crowd.lua` | groups of blocks answer race events; no extra objects |
-| Built-in stands | `track.json` `landmarks`, baked into the circuit chunks | no draw calls of their own, always as detailed as near |
-| Distance | `life.lua` | reach 280 m x `prop_distance`, 30 m shrink band, then the model is disabled; distance to the nearest human viewer |
-| Share and rate | `game/render/quality_presets.lua` | PERFORMANCE to ULTRA: share of blocks .35/.50/.70/1/1, updates per second 8/12/20/30/60, `prop_distance` .60/.75/.90/1/1.25 |
-| AUTO pressure | same file | step 4 halves the crowd rate, step 5 shortens the reach by a quarter |
-| Frustum culling | `game/render/world_pass.lua` | per object, `use_frustum` |
+| Figures | `assets/blender/metal/crowd-figures.blend` / `.glb` | the parts of a person: body in one of nine outfits, head with a face, hair, headgear, arms in eight poses, things to hold; the bare stands |
+| Stand maker | `tools/asset_import/crowd_build.py` (`--check` compares) | puts people together in the clothing family of the track and writes one GLB per terrace or stand. Drawn from the block's name: the same file every time |
+| Placement | `crowd_entries`, `stand_people` in `tools/asset_import/layout_life.py` | every spectator block is an entry `crowd-*` of the track's `life.json`: one game object, one primitive, one draw call |
+| Stands | `track.json` `landmarks`, baked into the circuit chunks | steps, rails, roofs, **without people**; the people stand at the same origin as life entries |
+| Movement | `game/render/crowd.vp`, material `crowd` | every person moves on their own, on the GPU. The stand never moves |
+| Clock | `move` in `game/core/environment/crowd.lua`, `racing.render_script` | bounces in the tempo of the music, its energy, the accessibility settings, the kart this view follows |
+| Reactions | `game/core/environment/crowd.lua` | groups of blocks answer race events: they set how excited a block is (`crowd_react`), nothing else |
+| Distance | `game/core/environment/life.lua` | reach 280 m x `prop_distance`, 30 m shrink band, then the model is disabled; distance to the nearest human viewer |
+| Frustum culling | `game/render/world_pass.lua` | per object |
 
-There is **no mesh LOD and no instancing**. `lod_bias` is set by the presets and read by no code.
+There is no mesh LOD and no instancing. `lod_bias` is set by the presets and read by no code.
+
+### What a vertex knows
+
+`TEXCOORD_0` of a `crowd-*` model is no texture coordinate:
+
+* `u` = facing (0 to 15, sixteenths of a turn) + the person's own number between .02 and .98. Exactly 0 is a step, a rail or a lamp and stands still.
+* `v` = height in the body (0 to .99), or 1 + how far down the left arm, or 2 + how far down the right arm.
+
+From the person's number the shader draws who jumps and how high, who throws the head and who only nods, who waves and who pumps a fist. Everybody is on the beat, nobody hits it at the same moment.
+More people jump the more there is to cheer: the energy of the music, a kart passing within 55 m, an event of the race.
+
+### Tribunes
+
+Blocks that stand within `area_gap` of each other (directly or through a neighbour) are one tribune and react together (`vfx.json`, `tracks.<id>.atmosphere.crowd`). 45 m on four tracks; **28 m on Razorline Riot**,
+whose stands follow each other all round the lap: with 45 m 46 of its 54 blocks were one tribune, and a cheer at one place silenced nearly the whole lap for the cooldown.
+
+### Quality tiers
+
+`crowd` in `game/render/quality_presets.lua` is the **share of the people on every stand** (PERFORMANCE to ULTRA .35/.50/.70/1/1), not the share of the stands. A person who stays at home shrinks to a point:
+that saves pixels, not vertices. The reach (`prop_distance` .60/.75/.90/1/1.25) saves both. AUTO step 4 halves `crowd_rate`, step 5 shortens the reach by a quarter.
+
+### Accessibility
+
+Reduced motion and the other settings of `game/core/environment/comfort.lua` scale the whole movement (`crowd_clock.z`). A pause stops the clock.
 
 ## Rules (checked by `tools/validation/crowd_contract.py`, part of `./tools/validate`)
 
 * No part of a crowd block or stand reaches, at kart height (0.5 m below to 3 m above the road), into the road up to the barrier line, a shortcut route or the pit lane.
   The whole model surface is tested. The layout generators test a prop's centre only, so a generator that places long props has to test the outline itself
   (`razorline_dress.out_of_pit_lane`, `razorline_dress_crowd.behind_the_barrier`).
+* No `crowd-*` entry carries an `environment_animation`: a stand that swings is the defect this rebuild removed.
 * Budgets per track, a little above the largest of today's values:
 
 | Budget | Limit | Largest today |
 |---|---|---|
-| triangles of one crowd block (one primitive) | 12 000 | 11 920 (Cathedral) |
-| crowd blocks | 20 | 19 (Cathedral) |
-| crowd block triangles | 200 000 | 176 704 (Cathedral) |
-| built-in stand triangles | 800 000 | 733 278 (Razorline Riot) |
+| triangles of one crowd block (one primitive) | 48 000 | 47 266 (`crowd-riot-pair-b`, two stands in one model) |
+| crowd blocks | 56 | 54 (Razorline Riot) |
+| crowd block triangles | 1 250 000 | 1 223 586 (Razorline Riot) |
+| built-in stand triangles | 200 000 | 177 362 (Razorline Riot) |
 
-## Engine counters
+Every crowd block is one model of the engine's `[model] max_count` (416). Razorline Riot uses 409 of them (`riff-capacity`: WARN at 98 %). **A new block there needs a freed one**, or the limit raised
+with the owner's approval (`game.project`).
 
-Draw calls and model vertices of one frame at 1280x720, quality HIGH, 12 karts, seed 731, measured on software Vulkan (the counts do not depend on the GPU).
-The larger value is a frame that also redraws the static shadows (HIGH does so every second frame). `grid` is the frozen start grid, `crowd` the raised review view
-8 nodes before the first tribune (`tools/vfx_lod_profile.py` scenes).
+## Per track
 
-| Track | grid draw calls | grid vertices (M) | crowd draw calls | crowd vertices (M) |
+| Track | blocks | meshes | block triangles | built-in stands | their triangles |
+|---|---|---|---|---|---|
+| Iron Chorus | 44 | 7 | 976 545 | 25 | 60 300 |
+| Razorline Riot | 54 | 11 | 1 223 586 | 58 | 177 362 |
+| Cathedral of Ash | 31 | 10 | 480 720 | 17 | 34 420 |
+| Thunderforge | 10 | 2 | 208 220 | 0 | 0 |
+| Frostfire Run | 28 | 4 | 658 973 | 14 | 75 684 |
+
+## Frame rate and engine counters
+
+Twelve karts, HIGH, 1280x800, 60 s of racing, the laptop's power-saver profile (`docs/performance.md`). *Before* = `5a7db954` (old crowd, before the frame rate package), *after* = both packages together.
+What the people cost: at 1280x720 the finished frame rate package with the old crowd ran at 96 to 102 fps on Razorline Riot (dry) and at 100 on Iron Chorus (rain); with this crowd at 95 and 95, so about 5 %.
+At 2560x1440 (AUTO) it was 92 and 91 before this crowd, and 80 and 85 with it, the latter while somebody worked on the machine.
+
+| Track | Weather | fps before | fps after | frames over 20 ms before → after |
 |---|---|---|---|---|
-| Iron Chorus | 180 / 334 | 4.45 / 7.57 | 101 / 159 | 1.83 / 4.60 |
-| Razorline Riot | 160 / 324 | 4.07 / 6.93 | 117 / 187 | 3.69 / 5.74 |
-| Cathedral of Ash | 178 / 329 | 1.50 / 2.84 | 159 / 217 | 1.14 / 2.02 |
-| Thunderforge | 128 / 278 | 1.11 / 2.13 | 218 / 248 | 1.59 / 2.33 |
-| Frostfire Run | 127 / 266 | 0.88 / 1.84 | 138 / 192 | 1.23 / 2.14 |
+| Iron Chorus | dry / rain | 65 / 50 | 96 / 95 | 16.4 → 0.5 % / 38.7 → 0.7 % |
+| Razorline Riot | dry / rain | 67 / 58 | 100 / 89 | 13.5 → 0.5 % / 24.1 → 0.9 % |
+| Cathedral of Ash | dry / rain | 84 / 57 | 124 / 110 | 4.7 → 0 % / 23.8 → 0.4 % |
+| Thunderforge | dry / rain | 94 / 85 | 116 / 121 | 2.4 → 0 % / 4.5 → 0 % |
+| Frostfire Run | dry / snow | 79 / 74 | 107 / 108 | 4.4 → 0 % / 8.1 → 0 % |
 
-**A hidden prop's model is disabled** (`life.lua`, all four classes: crowd, fire, deco, storm). Shrinking it to scale 0.001 alone saved pixels only: the engine still
-drew it with every vertex. What disabling saved, draw calls and vertices (M), before → after; quality PERFORMANCE hides the most and has no shadow pass:
+The engine's own counters on software Vulkan at the same places (*grid*: twelve karts at the start, *stand*: next to a grandstand). Two kinds of frames exist: the first number is a frame without, the second one with a
+newly drawn shadow map. Millions of vertices include the shadow pass.
 
-| Track (PERFORMANCE) | grid draw calls | grid vertices | crowd draw calls | crowd vertices |
+| Track | grid: draw calls | grid: M vertices | stand: draw calls | stand: M vertices |
 |---|---|---|---|---|
-| Iron Chorus | 195 → 155 | 4.47 → 4.25 | 95 → 88 | 1.83 → 1.72 |
-| Razorline Riot | 168 → 141 | 4.09 → 4.05 | 128 → 93 | 3.79 → 3.63 |
-| Cathedral of Ash | 173 → 166 | 1.54 → 1.37 | 157 → 146 | 1.29 → 0.99 |
-| Thunderforge | 126 → 114 | 1.11 → 1.05 | 236 → 202 | 1.70 → 1.46 |
-| Frostfire Run | 121 → 121 | 0.88 → 0.88 | 136 → 128 | 1.35 → 1.23 |
+| Iron Chorus | 197 / 364 → 209 / 397 | 4.77 / 8.02 → 5.78 / 10.21 | 208 / 242 → 208 / 242 | 3.80 / 6.19 → 3.52 / 5.73 |
+| Razorline Riot | 180 / 368 → 196 / 397 | 4.05 / 7.41 → 4.50 / 8.13 | 136 / 212 → 143 / 221 | 3.85 / 6.02 → 3.02 / 4.75 |
+| Cathedral of Ash | 178 / 339 → 190 / 358 | 1.72 / 3.26 → 2.30 / 4.32 | 174 / 234 → 174 / 234 | 1.33 / 2.27 → 1.71 / 2.93 |
+| Thunderforge | 128 / 278 → 128 / 278 | 1.17 / 2.26 → 1.52 / 2.97 | 218 / 248 → 218 / 248 | 1.65 / 2.45 → 2.02 / 3.20 |
+| Frostfire Run | 127 / 266 → 130 / 274 | 0.97 / 2.03 → 1.31 / 2.92 | 138 / 192 → 140 / 195 | 1.30 / 2.26 → 1.59 / 2.92 |
 
-On HIGH the same views lost 0 to 24 draw calls.
+## Clothing families
 
-A change that raises a view's draw calls or model vertices by more than 10 % needs a reason. This is a manual gate: it needs an engine run.
-Frame time keeps the 60 fps target of `docs/RENDERING_2_0.md`; counters say nothing about it.
+One family per track (`TRACKS` in `crowd_build.py`), so a stand reads as that track's audience. Values are `COLOR_0` as stored in the mesh.
 
-## Variety, materials, draw calls
+| Track | Who stands there | Colours |
+|---|---|---|
+| Iron Chorus | metal fans: denim and leather vests with patches over band shirts, long hair, bandanas, flags, scarves | gold, orange, crimson, red, white on black, denim and leather |
+| Razorline Riot | rioters: cut-off vests with studs, mohawks, dyed hair, hard hats, sticks, megaphones | yellow, crimson, red, white, silver on black |
+| Cathedral of Ash | pilgrims: robes with hoods, gowns, long dark or silver hair, lanterns | indigo, plum, violet, moon silver, candle gold |
+| Thunderforge | forge crews in leather aprons, caped Norse fans with horned helmets, hammers | orange, steel blue, light steel, cold white on black |
+| Frostfire Run | people dressed for the cold: parkas, wool hats, fur hoods, ear muffs | cyan, ice, fire orange, navy, snow |
 
-* Variety is in the meshes: vertex colours in one shared material. A new variant costs memory, **no draw call and no material**. Each track has 2 to 4 variants;
-  keep at least 2 and do not add textures or a material per variant.
-* **Instancing is not worth it today.** It could save at most (blocks − variants) draw calls, 2 to 15 per track, and only with every block in view.
-  Defold needs ([materials manual](https://defold.com/manuals/material/)) local vertex space (`lowpoly` has it), at least one vertex attribute per instance
-  (`mtx_world` is a uniform in `lowpoly.vp`) and the same constants and textures for all instances (`life.lua` sets `fog_color` and `concert` per object).
-  It would take a second material and shader for the crowd. Whether equal per-object constants still batch is untested.
-* Order of levers if a view gets too expensive:
-  1. the tier shares and reach that exist;
-  2. fewer or simpler **built-in stands** (by far the larger part of the spectator triangles on Iron Chorus and Razorline Riot);
-  3. a second, coarse crowd mesh swapped by the existing distance band;
-  4. instancing.
+`crowd_palette.py` (C03-T04) recoloured the old meshes. It was removed on 2026-12-23: a run would have written the old Cathedral crowds over the new ones.
 
-  Today's whole moving crowd is small: at most 19 draw calls and 0.53 M vertices on Cathedral, with every block in view.
+## Changing something
 
-## Near and far look
-
-Near and far show the **same mesh**: close up single spectators with heads and arms, far off (about 80 m) a coloured, textured band on the stand. Beyond the reach a block
-shrinks away over 30 m. Built-in stands never change.
-
-## Clothing families (Sprint 6, A05)
-
-One family per track, so a stand reads as that track's audience. A family only changes vertex colours (tops and dyed hair; skin and legs stay), so it costs nothing at
-runtime. Values are `COLOR_0` as stored in the mesh.
-
-| Track | Tops |
-|---|---|
-| Iron Chorus | gold .95/.75/.10, orange .95/.42/.05, crimson .60/.05/.12, red .85/.10/.08, steel .35/.37/.42, white .88/.86/.82 |
-| Razorline Riot | yellow .95/.78/.03, crimson .60/.05/.12, red .85/.10/.08, white .88/.86/.82, silver .50/.56/.64, black .05/.05/.07 |
-| Cathedral of Ash | gold .95/.68/.20, plum .28/.06/.30, violet .45/.20/.70, indigo .12/.10/.42, moon silver .62/.66/.75 |
-| Thunderforge | orange .95/.36/.03, steel blue .10/.22/.50, light steel .25/.45/.75, black .06/.06/.08, cold white .90/.93/1.0 |
-| Frostfire Run | cyan .25/.75/.90, ice .45/.82/.92, pale ice .65/.88/.95, fire orange .95/.30/.03, navy .03/.07/.22, black .09/.09/.10, snow .90/.93/.95 |
-
-**Applied on Iron Chorus stands only** (since I01-T04: `grandstand-iron-crowd` and its variants `-b`, `-c` on all 18 stands). Iron Chorus's stage pit blocks `crowd-block-a/-b`
-were recoloured into the family too (I01-T04 follow-up: teal, blue, violet and pink tops). The moving crowd blocks of the other four tracks keep their old colours.
-
-## Prepared far layer and standing group (Sprint 6, A05)
-
-Both are Iron Chorus modules in `assets/processed/metal/`. Since I01-T04 `crowd-iron-group` and its mirrored variant `crowd-iron-group-b` (tops and hair swapped between the fans) are in the catalog and placed eight times, alternating, on the inside of bends (`fan_groups` in
-`iron_chorus_dress.py`, at least 30 m apart); the far layer is still **not placed** (every Iron Chorus stand is passed at about 6.5 m from the barrier).
-
-| Module | Triangles | Vertices | Use |
-|---|---|---|---|
-| `grandstand-iron-crowd` (near) | 10 506 | 13 287 | stands the player passes |
-| `grandstand-iron-crowd-far` | 3 502 | 7 004 | same people and colours, block heads, no backs; for stands only ever seen from the front |
-| `crowd-iron-group` | 684 | 1 476 | six standing fans, three poses, for the safe infield; animated by the existing crowd motion and reactions |
-
-* The far layer is a coarse mesh, not a billboard. A first version with flat figures (1 236 triangles) turned into thin strips from along the stand and was dropped.
-* Nothing swaps near and far by distance; it is chosen at placement. A runtime swap would need a change in `life.lua`.
-* The group hops as one object (`oscillate`), so all six move together. It is named `crowd-*` and counts against the 20 blocks per track.
-
-## Benchmark base (Sprint 6, A05)
-
-What the moving crowd of each track costs today: `tools/vfx_lod_profile.py run --scene crowd --arms base,no_crowd`, quality HIGH, software Vulkan, frames that also
-redraw the static shadows. Counters only, no frame-time claim.
-
-| Track | draw calls with → without | model vertices with → without | blocks |
-|---|---|---|---|
-| Iron Chorus | 159 → 142 | 4 599 621 → 4 311 063 | 11 |
-| Razorline Riot | 187 → 185 | 5 742 579 → 5 691 987 | 4 |
-| Cathedral of Ash | 217 → 203 | 2 016 102 → 1 662 102 | 19 |
-| Thunderforge | 248 → 238 | 2 328 891 → 2 082 363 | 10 |
-| Frostfire Run | 193 → 188 | 2 141 853 → 1 998 753 | 14 |
-
-Compare like with like: one repeat can set a shadow frame against a plain one. A single run did that on Thunderforge and Frostfire; their rows come from three repeats.
+* **Another person, outfit or colour:** edit the figure in `crowd-figures.blend` (live Blender, export the GLB) or the family in `TRACKS`, then `python3 tools/asset_import/crowd_build.py`.
+  Nothing is hand-edited in `assets/processed/metal/crowd-*.glb`.
+* **Another stand:** the bare stand is in the library too; after a change of a baked stand the circuit of its track has to be rebuilt.
+* **Too expensive:** first the reach and the shares that exist, then fewer people per row (`BLOCKS`: spacing), then a second coarse mesh swapped by the distance band.
