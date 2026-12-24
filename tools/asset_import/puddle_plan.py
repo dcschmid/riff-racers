@@ -22,9 +22,9 @@ MIN_SPACING = 50.0         # metres of road between two puddles
 PER_METRES = 105.0         # one puddle per this much road, before the exclusions thin them out
 CORNER_ANGLE = 0.13        # radians of heading change over the look-ahead that make a corner
 LOOK = 5                   # nodes either side
-MAX_SLOPE = 0.07
+MAX_SLOPE = 0.07           # steepest road a puddle may lie on (tools/validation/weather_content.py holds every shipped puddle to it)
 # painted look zones a puddle must not sit on (the look's own surface paint: the Guitar Bridge fretboard of Iron Chorus): x, z, half length, half width, yaw
-PAINTED = {'iron_chorus': [(-7.0, 387.4, 58.0, 14.0, 1.5586)]}          # steepest road a puddle may lie on
+PAINTED = {'iron_chorus': [(-7.0, 387.4, 58.0, 14.0, 1.5586)]}
 
 
 def load(track_id):
@@ -38,6 +38,13 @@ def frames(points):
         q = points[(i + 1) % len(points)]
         out.append(math.atan2(q['x'] - p['x'], q['z'] - p['z']))
     return out
+
+
+def slope_at(points, i):
+    """How steep the road is round point i (0-based), over LOOK points either side: the measure of MAX_SLOPE."""
+    run = [points[(i + k) % len(points)] for k in range(-LOOK, LOOK + 1)]
+    length = sum(math.hypot(b['x'] - a['x'], b['z'] - a['z']) for a, b in zip(run, run[1:]))
+    return abs(run[-1].get('y', 0) - run[0].get('y', 0)) / max(length, 1)
 
 
 def blocked_nodes(track, count):
@@ -104,9 +111,7 @@ def plan(track_id):
             continue
         a, b = (i - LOOK) % n, (i + LOOK) % n
         turn = (yaw[b] - yaw[a] + math.pi) % (2 * math.pi) - math.pi
-        run = dist[(i + LOOK) % n] - dist[(i - LOOK) % n] if i >= LOOK and i + LOOK < n else 10 * (length / n)
-        slope = abs(points[b]['y'] - points[a]['y']) / max(run, 1)
-        if slope > MAX_SLOPE:
+        if slope_at(points, i) > MAX_SLOPE:
             continue
         straight = abs(turn) < 0.07
         corner = abs(turn) > CORNER_ANGLE

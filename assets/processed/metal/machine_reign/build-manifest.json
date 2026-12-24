@@ -1,5 +1,5 @@
 {
-  "track_geometry_sha256": "f6cca3b35dd46cd8dbcc0ae272f89b136e8499aef9d4cfe01fd17139fbc3fc73",
+  "track_geometry_sha256": "ced08948270165944653a94e9f078d95e7b8d08ddaaf9e51b7546404698b0995",
   "landmark_sources_sha256": {
     "assets/processed/metal/marshal-post-a.glb": "540669b674b5ee2f674a0ab783dbef054b643ca72aa546111c1072e0b5e40c21",
     "assets/processed/metal/tf-arc-coil.glb": "e3f0fba88aa7db18fc12e188102c752e289cde402bddf682952a3f55e6a125df",
@@ -122,7 +122,7 @@
   },
   "chunk_triangles": {
     "c01_start": 121926,
-    "c02_climb": 24412,
+    "c02_climb": 24260,
     "c03_climb": 27956,
     "c04_bridge": 28860,
     "c05_bridge": 29612,
@@ -136,7 +136,7 @@
     "c13_tunnel": 42802,
     "c14_tunnel": 16752,
     "c15_thunder": 26848,
-    "c16_thunder": 24524,
+    "c16_thunder": 24488,
     "c17_pit": 16516,
     "c18_pit": 71322,
     "ground": 12,

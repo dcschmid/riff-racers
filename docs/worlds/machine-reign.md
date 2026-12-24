@@ -4,7 +4,7 @@ Registry id `machine_reign` (display name **Thunderforge** since the rebuild of 
 (plus `machine_reign_cuts.py`, `machine_reign_pit.py` and the `machine_reign_dress_*.py` modules) · `record_layout` 2.
 
 A thunderstorm over a mountain forge at night: a lap of 2467 m over three levels (the grid at 0 m, the climb plateau at 22.4 m, the cliff and forge level at 30 m, the drop to the
-12 m floor and back to 0 m), 282 nodes, steepest grade 10.7 %, three shortcuts, one jump with twin ramps and a pit lane. Difficulty 4 of 5. The old Machine Reign (1102 m, Line Zero, Conveyor Cut)
+12 m floor and back to 0 m), 282 nodes, steepest grade 9.2 % (10.7 % before the T04-T01 flow pass), three shortcuts, one jump with twin ramps and a pit lane. Difficulty 4 of 5. The old Machine Reign (1102 m, Line Zero, Conveyor Cut)
 was replaced in place; its handover is [../handover-track-4.md](../handover-track-4.md).
 
 ## Layout (eleven phases)
@@ -16,7 +16,7 @@ was replaced in place; its handover is [../handover-track-4.md](../handover-trac
 | 3 BROKEN BRIDGE | `bridge` | 55-83 | 244 m | the plateau with the gorge: a safe, longer loop or the jump over the collapsed bridge (see Shortcuts) |
 | 4 CLIFF RUN | `cliff` | 84-109 | 241 m | fast wide curves along the cliff, the whole valley and the forge below as the view; `cliff_boost` pad |
 | 5 THE FORGE | `forge` | 110-133 | 184 m | the forge hall: a portal, ribs and slit walls, crucibles, machines and a lava lake; a readable road through orange light; **Furnace Cut** through the middle; `forge_boost` pad |
-| 6 FORGE DROP | `drop` | 134-157 | 222 m | the steep descent (up to 10.7 %) with the lower track visible below |
+| 6 FORGE DROP | `drop` | 134-157 | 222 m | the steep descent (9.2 %) with the lower track visible below |
 | 7 THE HAMMER | `hammer` | 158-193 | 298 m | a hairpin, a long straight and a left sweep to the Hammer gantry with twin ramps (see Jumps) |
 | 8 MAINTENANCE TUNNEL | `tunnel` | 194-228 | 231 m | the hairpin on the 12 m level; the **Maintenance Tunnel** cuts through its neck |
 | 9 THUNDER RUN | `thunder` | 229-261 | 312 m | fast S-bends, a descent, a long straight (`thunder_boost`) and the important last corner into the grid |
@@ -101,6 +101,37 @@ straights, **windsocks** along the road, a marshal post, **road wear** (tyre mar
 * **Marks on the road.** Boost pads and landing zones are now painted on the surface of the road (`circuit_features.boost_pad`, `landing_strips`, `road_under`); until then plain pads and landing zones had a fixed height of 1-9 cm and lay invisible under every raised road. Here that were the landing zone of the Hammer, `cliff_boost` (25 m up) and `forge_boost` (30 m up).
 * **Pit lane funnel** (`taper` in `machine_reign_pit.py`): the apron opens over 16 m before bay 01 and closes over 12 m behind bay 12 instead of a step ([pitstop.md](../pitstop.md)). One wall module stood 0.87 m beside its collision wall; fixed by `pit_dress.wall_modules`.
 * **Pit cost of the AI** 18.0 s instead of 14.0 s ([pit-strategy.md](../pit-strategy.md)), measured.
+
+## Flow pass (Sprint 6 T04-T01, 2026-12-24)
+
+Only the height profile changed (`HEIGHT_EASE` in `tools/asset_import/tracks/machine_reign.py`, `ease_grade` in `layout_path.py`, which now also takes a different ramp length for each end). The centre line in plan view, the 282 nodes,
+widths, speed caps, gates, hazards, pads, ramps, the three shortcuts, the pit lane and the lap length (2467 m) are untouched.
+
+The generator laid every climb and descent as straight pieces, so the slope changed in one node: 8.3 percentage points at the foot (node 17) and at the head (54) of the Lightning Climb, 7.4 at both ends of the Forge Drop (133, 157) and
+3.3 inside it (139, 143), 5.8 at both ends of Thunder Run (228, 250), 3.2 at both ends of the Cliff Run (83, 109). Now the grade ramps in, holds and ramps out between the same levels:
+
+| Window | Nodes | Ramps in / out | Grade before | Grade after |
+| --- | --- | --- | --- | --- |
+| Lightning Climb | 17-56 | 30 / 45 m | 8.3 % | 8.5 % |
+| Cliff Run | 83-109 | 30 / 30 m | 3.2 % | 3.6 % |
+| Forge Drop | 133-158 | 36 / 36 m | 7.4 -> 10.7 -> 7.4 % | 9.2 % |
+| Thunder Run | 228-250 | 30 / 30 m | 5.8 % | 6.8 % |
+
+The largest grade step of the lap is 2.8 points (node 55). 108 nodes move by at most 1.2 m. The windows end on nodes whose height other things rely on: the flat grid straight with the pit exit, the fork (56) and the merge (81) of the
+Broken Bridge, the level forge, hammer and tunnel floors (`tests/thunderforge_circuit.lua`), the foot of the last straight. The climb now ends at the fork, two nodes later than before; that is why it did not get steeper. The crest at its
+head hides the road from 88 m ahead instead of 64 m.
+
+Measured: the lap probe gives the same times, speeds and line at all 210 gate lines (105.73 / 99.20 / 92.35 s), only the height differs. In the rain nothing changed either: 119 against 126 hard wall hits in nine engine races each
+(twelve karts, four laps), which is within the scatter.
+
+**Puddles (follow-up, same day).** The hard wall hits in the rain came from the standing water: a puddle is aquaplaning above 17 m/s, and in a bend that ends in the barrier. Three of the fourteen puddles are gone: node 50 (in a bend on the
+climb, now 7.5 % steep by the measure of the planner, which allows 7 %: water runs off there), node 242 (the bend of the Thunder Run) and node 257 (the last bend, six nodes behind `thunder_boost`). Nine engine races each in the rain (twelve karts, four laps, the
+same seeds): 126 hard wall hits with them, 43 without. The planner's rules leave no harmless place for a replacement. Puddle 229 now fills first (`thr` 0.26, the part of puddle 50), so light rain still shows standing water. Three more
+went the same day: 62 in the bend of the bridge plateau (8 hard hits in 18 races with it, 1 in nine without), 161 before the hammers and 219 in the second hairpin (32 of the 40 hits that were left in nine races). Eight puddles
+are left, the fewest `weather_content.py` allows: 70, 87, 105, 154, 178, 201, 229, 237. `tests/test_puddle_places.py` holds the six nodes, `weather_content.py` the slope limit on every track.
+
+**Not changed, on purpose.** The plan has no transition curves; the largest curvature steps are the changes of direction in the tunnel hairpins (R 21, nodes 199-208). Twelve karts drive them without touching a wall in the dry, and spirals do
+not fit the node spacing (tried on the Cathedral ring in C03-T01). The Hammer stays behind the bridge although the task's flow list names it first: moving it would be a new track.
 
 ## Audio
 

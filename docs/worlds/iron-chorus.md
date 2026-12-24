@@ -125,12 +125,14 @@ too (`tests/test_track_elements_engine_routes.py`). Evidence: `REPORTS/I01_T15_e
 ## Surfaces, weather and readability (Sprint 6 I01-T14, 2026-12-14)
 
 Iron Chorus has no `grip_zones`. What changes grip under a kart: the weather road (rain ladder: clear to heavy rain, the storm scenario; no snow, no night),
-standing water (12 puddles, aquaplaning above 17 m/s), the Hot Grates (`hot_grate_1/2`) and the Forge Grate (`forge_grate`) while they are live, the pit lane pace and the tyre set
+standing water (11 puddles, aquaplaning above 17 m/s), the Hot Grates (`hot_grate_1/2`) and the Forge Grate (`forge_grate`) while they are live, the pit lane pace and the tyre set
 ([grip contract](../grip-contract.md)). Steel decks, ramps, bridges, conveyors and pads change sound and look, not grip.
 
 Two puddles stood where the puddle planner keeps the road clear, because later packages put hazards on them: node 160 in the Scaffold Sweep window (I01-T11) and node 315 in the
 Resonance Hammer window (I01-T09), aquaplaning on top of a hazard. Node 315 moved to node 319 (straight after the hammers, planner rules, same fill threshold 0.26); node 160 was
 dropped (no other node of the lap passes the planner's rules). `weather_content.py` now fails on a puddle on a kept-clear node (`tests/test_puddle_places.py`).
+The puddle at node 153 is gone too (Sprint 6 T04-T01 follow-up, 2026-12-24): it lay in the bend of the ramp on a 7.9 % slope, the planner allows 7 %. Nine rain races in the engine (twelve karts, four laps): 13 hard
+wall hits and four recoveries behind it, none without it. The one legal place left (node 166, before the Scaffold Sweeps) still cost a hit and a recovery, so it was dropped, not moved. `weather_content.py` now checks the slope as well.
 In heavy rain the hazard warnings change at least as many pixels as on a dry road (`warning_shots.py --weather heavy_rain`); a filled puddle reads as a mirror (HIGH) or a lighter
 patch (LOW) about 25 m ahead. Evidence: `REPORTS/I01_T14_evidence/`.
 

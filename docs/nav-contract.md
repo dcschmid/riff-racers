@@ -45,7 +45,7 @@ Current numbers: `python3 tools/validation/nav_graph.py`.
 | No hole or wall on a line, both pit ends on the road | `tools/validation/track_contract.py` |
 | Jumps, landings, route kickers | `tests/track_elements.lua` |
 | Every way round credits every gate; recovery spots | `tests/lap_integrity.lua`, `recovery_zones.lua` |
-| **No hidden teleport:** a game step moves a kart at most 1 m unless it announces a `recovery` | `tests/step_guard.lua`, in `tracks.lua` and the five `*_pit.lua` |
+| **No hidden teleport:** a game step moves a kart at most 1 m unless it announces a `recovery`; one contact pushes a kart by at most 0.3 m a step (`race/contact.lua`), also when a kart lands on another | `tests/step_guard.lua`, in `tracks.lua` and the five `*_pit.lua` |
 | Only driving, belts and recovery write a kart position | `tests/test_nav_graph.py` |
 
 All of it runs in `./tools/validate`.

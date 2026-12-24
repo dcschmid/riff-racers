@@ -137,6 +137,9 @@ def validate(root, track_ids):
             # keeps clear (grid, finish, pads, ramps, landings, hazards, route mouths, pit, pulse lanes, conveyors). A hazard or ramp added later must not
             # land on an old puddle (Iron Chorus had two: the Scaffold Sweep and the Resonance Hammers were placed on them).
             need(p['node'] not in blocked, 'puddles for %s #%d (node %d) lies where the puddle planner keeps the road clear (a hazard, ramp, landing, pad, route mouth or the pit): move or drop it' % (track, i, p['node']))
+            # Sprint 6 T04-T01: water runs off a slope. A pass over the heights of a track can lift an old puddle over the planner's limit (Thunderforge 50, Iron Chorus 153).
+            slope = puddle_plan.slope_at(points, p['node'] - 1)
+            need(slope <= puddle_plan.MAX_SLOPE, 'puddles for %s #%d (node %d) stands on a %.1f %% slope, the puddle planner allows %.0f %%: move or drop it' % (track, i, p['node'], slope * 100, puddle_plan.MAX_SLOPE * 100))
             seen.append(p['node'])
         need(len(set(seen)) == len(seen), 'puddles for %s: two puddles on one node' % track)
     for track, boxes in data.get('shelter', {}).items():

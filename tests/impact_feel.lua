@@ -123,6 +123,18 @@ local sess={karts={light,heavy},race={drivers={{},{}}},profiles={{weight=1},{wei
 local x0l,x0h=light.x,heavy.x
 contacts.step(sess)
 check(math.abs(heavy.x-x0h)<math.abs(light.x-x0l) and near(math.abs(heavy.x-x0h)/math.abs(light.x-x0l),1/3,1e-9),"the heavier kart is moved less by the weight ratio")
+-- A kart that lands on another one (Cathedral, node 280: 0.50 m sideways in one step, 1.03 m with the kart's own travel): the overlap is whole at once, the push is not.
+for _,case in ipairs({{1,1},{1,3}}) do
+    local top,under=new_kart(.1,0,0,0),new_kart(0,0,0,0);top.y=under.y+1.1
+    local drop={karts={top,under},race={drivers={{},{}}},profiles={{weight=case[1]},{weight=case[2]}},bus=events.new()}
+    local worst,ticks=0,0
+    repeat
+        local xt,xu=top.x,under.x
+        contacts.step(drop);ticks=ticks+1
+        worst=math.max(worst,math.abs(top.x-xt),math.abs(under.x-xu))
+    until math.abs(top.x-under.x)>=tuning.radius*2-1e-9 or ticks>=60
+    check(worst<=.3+1e-9 and ticks<=6,string.format("a kart that lands on another (weights %d:%d) slides off within a few steps, never more than 0.3 m a step (%.2f m, %d steps)",case[1],case[2],worst,ticks))
+end
 -- the rear contact (O-39): the kart behind loses its whole speed, the kart ahead none, even when it is closing at 1 m/s
 local function rear(va,vb,gap)
     local a,b=new_kart(0,-gap,0,va),new_kart(0,0,0,vb)

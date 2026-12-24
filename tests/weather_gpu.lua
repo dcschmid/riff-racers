@@ -53,7 +53,7 @@ do
     for _,id in ipairs({"iron_chorus","razorline_riot","cathedral_of_ash","machine_reign"}) do
         local track=track_of(id)
         local list=puddles.build(track)
-        check(#list>=10 and #list<=26,id..": a handful of puddles, not a flood ("..#list..")")
+        check(#list>=8 and #list<=26,id..": a handful of puddles, not a flood ("..#list..")")          -- 8 as in weather_content.py (10 until T04-T01: the owner chose eight for Thunderforge)
         total=total+#list
         local nodes,thr={},{}
         for i,p in ipairs(list) do
@@ -87,7 +87,8 @@ do
         puddles.update(list,w)
         for _,p in ipairs(list) do check(p.fill<.05,"snow over the water: no puddle") end
     end
-    check(total>=50,"the four rain tracks have their puddles ("..total..")")
+    -- The first plan had 65; Sprint 6 took out 20 that lay on a hazard or threw karts into the wall (Iron 2, Razorline 7, Cathedral 5, Thunderforge 6); each track keeps at least the 8 of weather_content.py.
+    check(total>=45,"the four rain tracks have their puddles ("..total..")")
     check(#puddles.build(track_of("frostfire_run"))==0,"a snow track has no puddles")
     check(#puddles.build({id="no_such_track",points={}})==0,"a track without data has none")
 end

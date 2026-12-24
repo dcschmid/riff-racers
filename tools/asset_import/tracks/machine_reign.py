@@ -10,7 +10,7 @@ Levels (road height above the grid): A grid and pit straight 0, B climb 0..22.4,
 H thunder run 12..0. Everything is positioned by node marks, so retuning a section moves its gates, pads, ramps, routes and dressing with it.
 """
 import math
-from layout_path import Path as Line
+from layout_path import Path as Line, ease_grade
 import pit_data
 from tracks import machine_reign_cuts as cuts
 from tracks import machine_reign_hazards as traps
@@ -41,6 +41,13 @@ GROUND_MARGIN = 220.0
 BPM = 120
 
 CLIMB, PLATEAU, CLIFF_TOP, FORGE_Y, FLOOR_Y = 22.4, 22.4, 30.0, 30.0, 12.0
+# T04-T01: every slope of the lap began and ended in one node (steps of 8.3 pp at both ends of the climb, 7.4 at the Forge Drop, 5.8 at Thunder Run, 3.2 on the Cliff Run). Each window re-profiles
+# only the heights between two nodes: grade 0 -> G over `ramp` m, constant G, G -> 0. Plan, node count, widths, caps and the levels stay; the windows end ON nodes whose height is fixed (the flat grid
+# straight, the fork and the merge of the Broken Bridge, the level forge, hammer and tunnel floors, the foot of the last straight). Name, first node (mark or a node counted in build(), offset), last node, metres.
+HEIGHT_EASE = (('lightning_climb', 'start_end', 0, 'bridge_entry', 0, (30.0, 45.0)),    # up to the fork instead of two nodes before it: 30 m more length, so the climb keeps its 8.5 %; the last nodes stand 15 m apart
+               ('cliff_run', 'bridge_exit', 2, 'furnace_entry', -2, 30.0),
+               ('forge_drop', 'drop_start', 0, 'hammer_floor', 0, 36.0),                # one slope of 9.2 % instead of 7.4 -> 10.7 -> 7.4 %
+               ('thunder_run', 'tunnel_end', 0, 'thunder_foot', 0, 30.0))
 
 
 def arc_length(angle, radius):
@@ -103,6 +110,7 @@ def build(free):
     straight(44, 18, 26, -gd * 1.3, step=11.0)
     Lf(30, 70, 18, 25, -gd * .9, step=9.0)
     R(75, 62, 18, 25, -gd * .9, step=8.0)
+    hammer_floor = len(p.nodes) + 1                                            # the first node of the hammer section
     # THE HAMMER: flat at 12 m, the west leg, the left U-turn and the east leg with the twin ramps
     R(90, 44, 18, 24, section='hammer', step=8.0)
     straight(28, 18, 24, step=9.5)
@@ -121,6 +129,7 @@ def build(free):
     straight(12, (14, 16), 20, step=6.0)
     R(180, 28, 16, 18, step=7.0)
     straight(14, 16, 20, step=7.0)
+    tunnel_end = len(p.nodes)
     # THUNDER RUN: 12 -> 0 m, three fast S-bends downhill, then the straight and the last corner
     gt = FLOOR_Y / (arc_length(120, 46) + arc_length(60, 60) + arc_length(30, 52) + run_a)
     Lf(120, 46, 18, 24, -gt, section='thunder', step=9.0)
@@ -128,9 +137,14 @@ def build(free):
     Lf(30, 52, 18, 25, -gt, step=9.0)
     p.mark('thunder_straight')
     p.straight(run_a, 20, 27, rise=-p.y, step=12.0)                      # the rest of the descent: the lap height closes exactly
+    thunder_foot = len(p.nodes)
     R(90 + closing, 65, 20, 24, step=9.0)
     p.mark('last_corner')
     straight(run_c, 22, 27, section='pit', step=12.0)
+    counted = dict(hammer_floor=hammer_floor, tunnel_end=tunnel_end, thunder_foot=thunder_foot)
+    for _, a, da, b, db, ramp in HEIGHT_EASE:
+        window = p.nodes[(counted.get(a) or p.marks[a]) + da - 1:(counted.get(b) or p.marks[b]) + db]
+        ease_grade(window, window[0]['y'] - window[-1]['y'], ramp)
     return p
 
 
