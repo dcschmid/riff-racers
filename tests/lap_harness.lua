@@ -212,6 +212,7 @@ function M.clamp_corridor(session,kart,id)
         if d<best then best,seg=d,i end
     end
     if r.deck_pit and r.points[seg].open then return end
+    if r.exit_width and seg>=#r.points-2 then return end          -- the last two legs lie on the open road (core/track/routes.lua)
     local a,b=r.points[seg],r.points[seg+1]
     local len=math.sqrt((b.x-a.x)^2+(b.z-a.z)^2)
     local rx,rz=(b.z-a.z)/len,-(b.x-a.x)/len           -- right of travel

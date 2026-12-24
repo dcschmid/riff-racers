@@ -98,7 +98,7 @@
     },
     {
       "id": "furnace_cut_completion",
-      "name": "Furnace Cut",
+      "name": "Anvil Passage",
       "points": 200,
       "condition": "route",
       "target": "furnace_cut"

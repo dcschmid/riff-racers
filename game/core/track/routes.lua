@@ -13,8 +13,9 @@ function M.prepare(track)
         -- A corridor mouth is flared: the entry gate may be wider than the route itself (`entry_width`).
         -- `entry_u` moves the gate along the first leg, past the point where the route splits from the main road.
         r.gates={gate(r.points[1],r.points[2],r.entry_width or r.width,r.entry_u or .22)}
+        -- `exit_width` (Sprint 6 T04-T05): behind the end of the walls the last two legs already lie on the main road; who runs wide there has driven the route and keeps it.
         for i=2,#r.points do
-            r.gates[i]=gate(r.points[i-1],r.points[i],r.width,1)
+            r.gates[i]=gate(r.points[i-1],r.points[i],r.exit_width and i>=#r.points-1 and r.exit_width or r.width,1)
         end
         -- A flared mouth can overlap the main road. Confirm at the first gate
         -- wholly beyond that road before applying route rewards or penalties.
@@ -39,7 +40,7 @@ local function on_deck(r,k,wide)
     end
     -- Airborne leg of a drop route (no deck): the kart only has to stay near the line.
     if r.points[leg].air then return best<=(r.width/2+3)^2,leg end
-    local half=((wide and r.entry_width) or r.width)/2+.3
+    local half=((wide and r.entry_width) or (r.exit_width and leg>=#r.points-2 and r.exit_width) or r.width)/2+.3
     -- A kart still in the air (the end of a jump over a gap) may be higher than the deck it is about to land on.
     return best<=half^2 and k.y>=deck-.35 and (k.y<=deck+2 or not k.grounded),leg
 end

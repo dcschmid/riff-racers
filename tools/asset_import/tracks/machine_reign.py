@@ -1,7 +1,7 @@
 """THUNDERFORGE (track 4, id `machine_reign`): a heavy-metal racing circuit through an active mountain forge, about 2.4 km, 30 m of climb.
 
 The lap follows the concept card (docs/handover-track-4/thunderforge-concept.jpg): the grid and the pit straight at the foot of the mountain, the LIGHTNING CLIMB up the west
-flank, the RISK JUMP over the BROKEN BRIDGE, the CLIFF RUN along the cliff tops, THE FORGE (a furnace hall with the FURNACE CUT through it), the FORGE DROP down the east side,
+flank, the RISK JUMP over the BROKEN BRIDGE, the CLIFF RUN along the cliff tops, THE FORGE (a furnace hall with the ANVIL PASSAGE through it), the FORGE DROP down the east side,
 THE HAMMER (twin ramps), the MAINTENANCE TUNNEL (a cut through a hairpin) and THUNDER RUN back to the grid. Turns are written as the driver sees them: `R()` turns right,
 `Lf()` turns left. The game mirrors the plan view (a positive Path angle is a LEFT turn on screen), which is why `R()` passes a negative angle and why the pit lane,
 which the shared builder puts on the plan-left of the start straight, ends up on the driver's right, exactly where the concept card has its garages.
@@ -22,7 +22,7 @@ SECTIONS = {
     'climb': ('LIGHTNING CLIMB', 'A narrow road up the west flank: rock wall on one side, the gorge on the other'),
     'bridge': ('BROKEN BRIDGE', 'The risk jump over the collapsed bridge, or the safe road around the gorge'),
     'cliff': ('CLIFF RUN', 'Wide, fast sweepers along the cliff tops with the forge ahead'),
-    'forge': ('THE FORGE', 'Straight through the furnace hall, or the Furnace Cut between the machines'),
+    'forge': ('THE FORGE', 'Around the furnace hall, or the tight Anvil Passage through it'),
     'drop': ('FORGE DROP', 'The steep run down the east side with the lower track in view'),
     'hammer': ('THE HAMMER', 'The twin ramps: a wide safe ramp and a narrow high one'),
     'tunnel': ('MAINTENANCE TUNNEL', 'A hairpin, or the narrow maintenance tunnel through it'),
@@ -94,7 +94,7 @@ def build(free):
     p.mark('cliff_straight')
     straight(16, 20, 26, gc, step=8.0)
     R(105, 88, 20, 26, gc, step=10.0)
-    # THE FORGE: flat at 30 m; the furnace hall loop, and the Furnace Cut straight through it
+    # THE FORGE: flat at 30 m; the furnace hall loop, and the Anvil Passage (route `furnace_cut`) through it
     straight(18, (20, 16), 24, section='forge', step=9.0)
     p.mark('furnace_entry')
     R(70, 30, 16, 20, step=7.0)

@@ -15,7 +15,7 @@ was replaced in place; its handover is [../handover-track-4.md](../handover-trac
 | 2 LIGHTNING CLIMB | `climb` | 18-54 | 279 m | rising and narrower: S-bends up a rock wall (rock on one side, the gorge on the other), guardrails, warning beacons, lightning pylons; `climb_boost` pad |
 | 3 BROKEN BRIDGE | `bridge` | 55-83 | 244 m | the plateau with the gorge: a safe, longer loop or the jump over the collapsed bridge (see Shortcuts) |
 | 4 CLIFF RUN | `cliff` | 84-109 | 241 m | fast wide curves along the cliff, the whole valley and the forge below as the view; `cliff_boost` pad |
-| 5 THE FORGE | `forge` | 110-133 | 184 m | the forge hall: a portal, ribs and slit walls, crucibles, machines and a lava lake; a readable road through orange light; **Furnace Cut** through the middle; `forge_boost` pad |
+| 5 THE FORGE | `forge` | 110-133 | 184 m | the forge hall: a portal, ribs and slit walls, crucibles, machines and a lava lake; a readable road through orange light; **Anvil Passage** through the middle; `forge_boost` pad |
 | 6 FORGE DROP | `drop` | 134-157 | 222 m | the steep descent (9.2 %) with the lower track visible below |
 | 7 THE HAMMER | `hammer` | 158-193 | 298 m | a hairpin, a long straight and a left sweep to the Hammer gantry with twin ramps (see Jumps) |
 | 8 MAINTENANCE TUNNEL | `tunnel` | 194-228 | 231 m | the hairpin on the 12 m level; the **Maintenance Tunnel** cuts through its neck |
@@ -27,8 +27,9 @@ plus `bridge_landing`, `furnace_mid`, `hammer_landing`, `tunnel_mid`, `bridge_mi
 
 ## Shortcuts
 
-* **Furnace Cut** (`furnace_cut`, kind `corridor`, 6.2 m wide, 113 m chord, forge level): straight through the furnace hall instead of around its loop. A flared mouth between two crucibles, a slalom between
-  the machines (three kinks), a hard exit. About 1.2 s faster than the loop when driven cleanly; a hard wall hit (severity 6.5) costs half the speed and forfeits the cut (`wall_penalty`). Groove bonus 14.
+* **Anvil Passage** (`furnace_cut`, kind `corridor`, 6.0 m wide, 113 m chord, forge level; the name until Sprint 6 T04-T05 was Furnace Cut): through the furnace hall instead of around its loop, straight at a giant
+  anvil, one tight bend of 47 degrees to the left in front of it, an open right-hander back. Brake to 16-18 m/s for the bend: 0.6 to 1.6 s faster than the loop, exit boost included. A wall hit from 5.5 m/s forfeits the
+  cut (see "The Anvil Passage"). Groove bonus 14.
 * **Maintenance Tunnel** (`maintenance_cut`, kind `corridor`, 5.6 m wide, 79 m route, 12 m level): the hairpin is the slowest corner of the lap (26 m radius); the tunnel is a roofed gallery of three segments across its
   neck (a slight S), lit by lamps, behind an entrance portal with a hazard frame that reads **MAINTENANCE - AUTHORIZED CREW ONLY**. The gallery is deliberately open at its exit and has no hill over it: the chase camera trails
   about 8 m behind the kart and 5 m up, and a solid slab or hill around the tunnel ends swallowed it (found with real-GPU captures). About 1.5 s faster than the hairpin; the least forgiving cut of the lap. Groove bonus 14.
@@ -148,7 +149,7 @@ gold always on the driver's left, blue on the right. `tools/asset_import/tracks/
 | The Forge (105-118) | the light of the portal and the crucible rebuilt (below) | `tf-forge-crest` on the portal: a gold hammer on a round plate of black iron on the left pillar, a storm-blue kite shield on the right one, ten ornaments along the arch, a gold and a blue pool in front of them |
 | Finish (250-282) | two mast pairs on the grid straight, z -211 and -146 | a storm-blue pool outside the last corner |
 
-**Forge light.** The portal pool lit asphalt and lines to the same orange, and on a wet road the portal, the crucible and the Furnace Cut gate threw a yellow-white glare over the line and the arrows. The glow of the forge comes from its emissive panels, so
+**Forge light.** The portal pool lit asphalt and lines to the same orange, and on a wet road the portal, the crucible and the gate of the cut (today the Anvil Passage) threw a yellow-white glare over the line and the arrows. The glow of the forge comes from its emissive panels, so
 the pools could shrink: portal 32 m / 2.8 at 12 m height -> 24 m / 1.0 at 22 m, crucible 46 m / 3.0 -> 20 m / 0.5, Cut gate 1.9 -> 0.7, hall ribs 1.6 -> 0.7 (the ribs hang over the middle of the road, so each one shone back under the kart). Contrast of the better edge line to the asphalt, 1280x720, eleven nodes, up to 45 m ahead (lowest value before -> after):
 dry 1.1 -> 3.7, heavy rain 1.0 -> 2.4. Beyond 60 m in the rain the value is that of the unlit road, 2 to 5.
 
@@ -189,6 +190,30 @@ on either side and a storm coil (`tf-storm-coil`) behind each arch, all at scale
 * **Light.** The stands glow by themselves (lamp bars and spots with an emissive surface) and have **no light rule**: tried, and seen from nodes 63 to 67 the gallery took the slots of the two beacons at the mouth of the Broken Bridge (six light slots per frame).
 * **Windsock.** The first windsock moved 42 m down the straight; it hung in front of the last segment.
 * **Signs.** Hammer or shield alone, diamonds, hourglasses, chevrons and bars. The flags of the fans carry a diamond; the shared flag of the other tracks has a bolt, which Thunderforge does not use on cloth or shields.
+
+## The Anvil Passage (Sprint 6 T04-T05, 2026-12-24)
+
+Shortcut A, a real decision instead of a free bonus. The place and the id (`furnace_cut`, nodes 111 -> 131, entry gate 10) are the old ones; there is no second route.
+
+**Why.** The Furnace Cut had kinks of 2 m in a lane of 6.2 m, and a wall only counted from 6.5 m/s. In eight 12-kart races all 512 AI entries came through, and so did every gamepad run between 14 and 25 m/s, dry and in the rain.
+
+**The lane** (`ANVIL` in `tools/asset_import/tracks/machine_reign_cuts.py`; s = metres along the chord from the fork, v = metres to the driver's left):
+
+| Part | s | What the driver does |
+|---|---|---|
+| Mouth and gate | 0-35 | straight, 35 m to brake; the giant anvil stands exactly ahead, the horn, the glowing sword and the four arrows on its board point left |
+| The bend | 35-44 | 47 degrees to the left, radius 12 m, 6.0 m wide: 16 to 18 m/s, 20 with luck |
+| Around the horn | 44-65 | a right-hander of 69 degrees along the channel walls, radius 18 m: easier than the bend the board announces |
+| Run out | 65-113 | opens up, 22 degrees left, the last 20 m straight along the road; the driver's right is open so that the road karts can be seen before the merge |
+
+**Risk.** A hit from 5.5 m/s (it was 6.5) forfeits the cut and takes 80 % of the speed (it was half); the failed attempt damages the tyres (`game/core/pit/damage.lua`, shared rule). No checkpoint credit inside, as before.
+**Reward.** Only a clean run gets the exit boost of 12 m/s for 1.6 s; the way through the bend alone is worth little at race pace. The walls end 20 m before the merge; from there the route field `exit_width` (13 m, `core/track/routes.lua`) lets a kart run wide on the open road without losing the cut.
+**First version, dropped.** The right-hander around the horn had a radius of 11 m. Every gamepad run in the engine that braked for the signed bend crashed in the unsigned one behind it. Judge a cut in the engine: the Lua pilot steers without delay and gets through about 2 m/s faster; with its steering four frames late it matches the engine.
+**AI.** `ai_line_mistakes` 3.0 lets the existing line slips reach the lane; the points carry the pace (17 m/s in the bend). The race AI code is unchanged. The calibration driver of the reference laps cannot brake for a bend by itself; the route field `brake_for` (first point, last point, m/s) tells it where (`ai/navigation.lua`).
+
+**Dressing** (`channel()` in `machine_reign_dress_forge.py`). `tf-anvil` stands on its own steel column on the ground of the gorge, four `tf-anvil-wall` on struts line the outside of the bend. The three machines and the two robot arms moved
+from the edge of the cut, where they hung in the air, onto the foundry deck beside it. One wall panel of the hall that would have reached 1.2 m into the lane is gone. Ten `tf-lane-joint` plates close the wedges that the straight floor pieces leave open on the outside of the corners. The nearest vertex to the lane is the outer face of the corridor wall
+plus 0.25 m. The steam vents, the crucible and the lava lakes stay outside the lane.
 
 ## Audio
 

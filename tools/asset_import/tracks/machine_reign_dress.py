@@ -31,6 +31,7 @@ SIZE = {
     **{'tf-sector-sign-%d' % i: (3.0, .7) for i in range(1, 9)},
     'tf-axis-hammer': (6.1, 3.0), 'tf-axis-shield': (5.4, 3.0), 'tf-forge-crest': (37.4, .9),          # the light axes (Sprint 6 T04-T02)
     'tf-stand-a': (20.8, 10.8), 'tf-stand-b': (20.8, 10.5), 'tf-gallery': (21.3, 6.9),                       # the grandstands and the panorama gallery (Sprint 6 T04-T04)
+    'tf-anvil': (12.6, 7.3), 'tf-anvil-wall': (9.2, 1.4), 'tf-lane-joint': (1.8, 3.0),                                                  # the Anvil Passage (Sprint 6 T04-T05)
     'tf-forge-stage': (44.0, 15.8), 'tf-storm-coil': (7.9, 8.2), 'tf-shield-arch': (14.0, 8.1),         # the Forge Stage (Sprint 6 T04-T03)
 }
 layout_props.SIZE.update(SIZE)
@@ -116,6 +117,7 @@ def dress(P, ctx):
     hero.stage(P, ctx)                                         # the Forge Stage in the valley ahead of the Forge Drop: last, so the seeded filler rules stay where they are
     from tracks import machine_reign_dress_stands as audience
     audience.stands(P, ctx)                                    # the main grandstand, the panorama gallery and the fans at the stage: after everything, for the same reason
+    forge.channel(P, ctx)                                      # the anvil and the channel walls of the Anvil Passage: last as well
     return P
 
 

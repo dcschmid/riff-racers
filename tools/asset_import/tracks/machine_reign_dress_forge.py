@@ -1,11 +1,12 @@
 """THE FORGE: the arched portal at the end of the cliff run, the hall ribs and wall panels along the road, the giant crucible in the middle of the loop with its lava lake, the machines
-beside the Furnace Cut, and the foundry on its decks behind the loop with the blast furnace and the stacks. Placed from the chord frame of the Furnace Cut (s along the chord from the fork,
-v to its right, plan-right positive); the road is flat at the forge level, the compound stands on the ground (crucible, blast furnace, stacks) or on foundry decks at the road level.
+of the foundry, the ANVIL PASSAGE (route `furnace_cut`) with its giant anvil and channel walls, and the foundry on its decks behind the loop with the blast furnace and the stacks. Placed from
+the chord frame of that route (s along the chord from the fork, v to its right in plan, which is the driver's LEFT); the road is flat at the forge level, the compound stands on the ground 30 m below
+(crucible, blast furnace, stacks, anvil, channel walls) or on foundry decks at the road level.
 """
 import math
 from layout_features import at
 from layout_props import face_yaw
-from track_geometry import clear_route_spot, main_distance
+from track_geometry import main_distance
 from tracks import machine_reign_cuts as cuts
 from tracks.machine_reign_dress import stations, flame
 
@@ -62,6 +63,9 @@ def forge(P, ctx):
         x, z, _ = at(ctx.nodes, node, along, side * (P.edge(node) + 2.4))
         if any(math.hypot(x - at(ctx.nodes, h['node'], 0, h['side'] * P.edge(h['node']))[0], z - at(ctx.nodes, h['node'], 0, h['side'] * P.edge(h['node']))[1]) < 9.0 for h in vents):
             continue
+        ends = [at(ctx.nodes, node, along + d, side * (P.edge(node) + 2.4))[:2] for d in (-6.0, 0.0, 6.0)]
+        if any(not clear_of_routes(P, ex, ez, 1.8) for ex, ez in ends):       # a panel may not reach into the lane of the Anvil Passage (one stood 1.2 m inside its walls)
+            continue
         item = P.at_node('forge_wall', 'tf-forge-wall-a', node, side * (P.edge(node) + 2.4), along=along, face='forward')
         if item is not None:
             walls.append((item, node, along, side))
@@ -72,15 +76,9 @@ def forge(P, ctx):
     flame(P, {'position': dict(x=x, y=29.0, z=z)}, 7.5, 2.6)
     P.sparks.append((x, 37.5, z))
     P.smoke.append((x, 40.0, z, 1.6))
-    # the Furnace Cut: the gate where the walls begin and three machines beside the slalom
-    # the gate stands where the corridor has left the road far enough for both legs to be clear of it (a leg on the road was a solid with no collision)
-    route = next(r for r in P.track['shortcuts'] if r['id'] == 'furnace_cut')
-    spot = clear_route_spot(P.track, route, False, leg=5.2, clear=5.5)
-    if spot is not None:
-        P.put('cut_gate', 'tf-cut-gate', spot[0], spot[1], spot[2] + math.pi, FORGE_Y, None, spans=True)
-    for s, asset in ((36.0, 'tf-forge-machine-a'), (56.0, 'tf-forge-machine-b'), (78.0, 'tf-forge-machine-c')):
-        x, z, h = frame(ctx, s, 9.5)
-        big(P, 'cut_machine', asset, x, z, h - math.pi / 2, FORGE_Y, None, 6.0)
+    # the gate of the Anvil Passage: square across the straight approach, where both legs are clear of the road and the lane does not bend yet
+    x, z, h = frame(ctx, *GATE_AT)
+    P.put('cut_gate', 'tf-cut-gate', x, z, h + math.pi, FORGE_Y, None, spans=True)
     # rotating gears on the wall panels of the hall (the deco share of the quality tier decides how many turn)
     for k, (item, node, along, side) in enumerate(walls[:6]):                  # the gear sits on the road-facing face of the panel (the panel's own yaw runs along the road)
         gx, gz, heading = at(ctx.nodes, node, along, side * (P.edge(node) + 1.2))
@@ -97,8 +95,12 @@ def forge(P, ctx):
     deck = decks[1]
     deck_prop(P, ctx, deck, 'hall', 'tf-hall-block', -4.0, 6.0, -math.pi / 2)
     deck_prop(P, ctx, deck, 'silos', 'tf-silo-cluster', 14.0, -8.0, math.pi)
-    for k, (s_, v_) in enumerate(((14.0, 4.0), (40.0, -8.0))):
-        x, z, h = frame(ctx, 38.0 + 20.0 * k, 10.5)
+    # the three machines and the robot arms of the foundry stand on this deck, facing the lane (they hung in the air beside the old cut, 30 m above the ground)
+    for s, asset in ((25.5, 'tf-forge-machine-a'), (36.5, 'tf-forge-machine-b'), (48.0, 'tf-forge-machine-c')):
+        x, z, h = frame(ctx, s, 19.8)
+        big(P, 'cut_machine', asset, x, z, h - math.pi / 2, FORGE_Y, None, 6.0)
+    for k, s in enumerate((30.6, 42.7)):
+        x, z, h = frame(ctx, s, 18.6)
         P.deco.append(('robot-arm', x, FORGE_Y, z, h - math.pi / 2, dict(type='sweep', axis='y', speed=.12, amplitude=.7, music_gain=.2, phase=round(k * .3, 2))))
     x, z, h = frame(ctx, 58.0, -142.0)
     big(P, 'blast_furnace', 'tf-blast-furnace', x, z, h, 0.0, [1.15, 1.15, 1.15], 30.0)
@@ -117,3 +119,32 @@ def forge(P, ctx):
     big(P, 'slag', 'tf-slag-heap', x, z, h, 0.0, [1.4, 1.4, 1.4], 16.0)
     x, z, h = frame(ctx, 92.0, 30.0)
     big(P, 'lava_lake', 'tf-lava-pool-b', x, z, h, 0.0, None, 22.0)
+
+
+# The Anvil Passage (Sprint 6 T04-T05). The anvil stands where the straight approach ends, its horn, the glowing sword and the four arrows of its board point to the driver's left, into the bend.
+GATE_AT = (35.2, .25)
+ANVIL_AT = (55.0, -.5)
+WALLS = ((46.1, 4.9), (54.9, 4.4), (64.5, 4.4), (74.1, 4.4))       # (metres along the lane from the fork, metres from its centre to the driver's left): the corridor's own wall ends at 3.6 m
+
+
+def channel(P, ctx):
+    """The dressing of the lane itself: the giant anvil in front of the bend and the forge walls around its outside. The driver's right stays open after the anvil, so that the merge can be seen."""
+    x, z, h = frame(ctx, *ANVIL_AT)
+    P.put('anvil', 'tf-anvil', x, z, h + math.pi, FORGE_Y, None, spans=True)
+    pts = next(r for r in P.track['shortcuts'] if r['id'] == 'furnace_cut')['points']
+    run = 0.0
+    for a, b in zip(pts, pts[1:]):
+        dx, dz = b['x'] - a['x'], b['z'] - a['z']
+        d, yaw = math.hypot(dx, dz), math.atan2(dx, dz)
+        for s, off in WALLS:
+            if run <= s < run + d:                                          # plan-right of the leg = the driver's left
+                x, z = a['x'] + dx * (s - run) / d + math.cos(yaw) * off, a['z'] + dz * (s - run) / d - math.sin(yaw) * off
+                P.put('anvil_wall', 'tf-anvil-wall', x, z, yaw - math.pi / 2, FORGE_Y, None, spans=True)
+        run += d
+    # The floor of a corridor is drawn as straight pieces: on the outside of every corner a wedge up to 1.2 m wide stays open and the lava 30 m below shines through (the collision has no gap). A plate
+    # 2 cm under the floor with a piece of kerb closes it. The last corner already lies on the road.
+    for a, b, c in list(zip(pts, pts[1:], pts[2:]))[:-1]:
+        before, after = math.atan2(b['x'] - a['x'], b['z'] - a['z']), math.atan2(c['x'] - b['x'], c['z'] - b['z'])
+        turn = math.atan2(math.sin(after - before), math.cos(after - before))
+        if abs(turn) > .05 and main_distance(P.track, b['x'], b['z']) > 0:
+            P.put('lane_joint', 'tf-lane-joint', b['x'], b['z'], before + turn / 2 - math.copysign(math.pi / 2, turn), FORGE_Y, None, spans=True)

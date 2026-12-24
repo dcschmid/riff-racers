@@ -6,9 +6,10 @@ walls, pit, recovery) run once per route instead of once per track, with the sam
 
 Four trials per route (`gate_t` = seconds from the start until the next mandatory gate is credited, `after=1`):
   safe     no route at all, the race AI drives the safe loop from the same start (the reference sector time)
-  normal   the pilot holds the route line at a clean approach speed (22 m/s, 24 m/s for the Hellfire Leap)
+  normal   the pilot holds the route line at a clean approach speed (22 m/s, 24 m/s for the Hellfire Leap, 18 m/s for the bend of the Anvil Passage)
   slow     the pilot holds 12 m/s: a corridor must still work, a jump must fall short and be recovered
   angle    22 m/s with a heading error of 0.12 rad and no correction: a corridor must be left or scraped, a jump must be missed
+  fast     only for a corridor in TIGHT: the pilot keeps full speed, 25 m/s, where a driver has to brake (at 22 m/s this pilot, who steers without any delay, just scrapes through; the gamepad runs of ramp_probe.py do not); the cut must be lost on the wall, without a recovery
 The result per route: outcome, gate time, gain against the safe loop, walls. Results are appended to build/evidence/<track>/track-elements-engine.json. Scripted bots, not human playtests.
 """
 import json, os, sys
@@ -22,7 +23,8 @@ ROUTES = [('iron_chorus', 'amp_cut'), ('iron_chorus', 'backstage_cut'), ('iron_c
           ('machine_reign', 'broken_bridge'), ('machine_reign', 'furnace_cut'), ('machine_reign', 'maintenance_cut'), ('frostfire_run', 'high_road'), ('frostfire_run', 'hellfire_leap'),
           ('frostfire_run', 'glacier_cut')]
 JUMPS = {'catwalk_cut', 'broken_gallery', 'broken_bridge', 'hellfire_leap', 'backstage_step'}   # backstage_step: Sprint 6 I01-T08 (clean from 16 m/s), added in I01-T15
-SPEED = {'hellfire_leap': 24}
+SPEED = {'hellfire_leap': 24, 'furnace_cut': 18}
+TIGHT = {'furnace_cut': 25}     # the Anvil Passage (Sprint 6 T04-T05): a bend of 47 degrees in a lane 6 m wide
 # The fixture starts 36 m before the mouth; the Cloister Cut mouth is up on the 4.9 m level behind a climb, 36 m back is not on the deck (the kart falls and is recovered in every trial, the safe loop
 # included: gate_t 10.10 for all four), 28 m and less are. 20 m keeps a run-up of about one second at 22 m/s.
 BACK = {'cloister_cut': 20}
@@ -31,8 +33,10 @@ BACK = {'cloister_cut': 20}
 def trials(route):
     fast = SPEED.get(route, 22)
     back = f',back={BACK[route]}' if route in BACK else ''
-    return {'safe': f'mode=safe,route={route}{back}', 'normal': f'speed={fast},after=1,route={route}{back}', 'slow': f'speed=12,after=1,route={route}{back}',
-            'angle': f'speed={fast},yaw=0.12,blind=0,after=1,route={route}{back}'}
+    out = {'safe': f'mode=safe,route={route}{back}', 'normal': f'speed={fast},after=1,route={route}{back}', 'slow': f'speed=12,after=1,route={route}{back}',
+           'angle': f'speed={fast},yaw=0.12,blind=0,after=1,route={route}{back}'}
+    if route in TIGHT: out['fast'] = f'speed={TIGHT[route]},after=1,route={route}{back}'
+    return out
 
 
 def main():
@@ -53,7 +57,7 @@ def main():
             port += 1
         base = float(results['safe'].get('gate_t', 'nan')) if results['safe'].get('gate_t', '-') != '-' else None
         line = [f'TRACK {track} ROUTE {route}']
-        for name in ('normal', 'slow', 'angle'):
+        for name in [n for n in results if n != 'safe']:
             r = results[name]
             gate = r.get('gate_t', '-')
             delta = f'{base - float(gate):+.2f}s' if base is not None and gate != '-' else '-'
@@ -66,6 +70,9 @@ def main():
         # contract: the clean trial completes the route (corridor or jump); a jump falls short when slow; a deliberate fall never beats the road
         if results['normal']['outcome'] != 'complete': failures.append(f'{route}: normal run ended {results["normal"]["outcome"]}')
         if route in JUMPS and not any(results['slow']['outcome'].startswith(x) for x in ('failed', 'recovery')): failures.append(f'{route}: slow run did not fall')
+        if route in TIGHT:
+            r = results['fast']
+            if not r['outcome'].startswith('failed:wall'): failures.append(f'{route}: the run without braking ended {r["outcome"]}, not on the wall')
     if failures:
         print('TRACK ELEMENTS ENGINE FAIL:', '; '.join(failures)); sys.exit(1)
     print('TRACK ELEMENTS ENGINE PASS:', len([1 for _, r in ROUTES if not wanted or r in wanted]), 'routes')

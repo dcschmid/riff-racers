@@ -1,8 +1,13 @@
 """THUNDERFORGE shortcuts, each described once (the route data here, the dressing in machine_reign_dress*.py reads the same numbers).
 
-FURNACE CUT (`corridor`, forge level, 113 m chord): straight through the furnace hall instead of around its loop. A flared mouth between two crucibles, a short slalom between
-the machines (three kinks), a hard exit. About 1.2 s faster than the loop when driven cleanly; 6.2 m wide against the loop's 16 m, a hard wall hit costs half the speed and
-forfeits the cut.
+ANVIL PASSAGE (route id `furnace_cut`, `corridor`, forge level, 113 m chord): through the furnace hall instead of around its loop. Sprint 6 T04-T05: it was a free bonus (a nearly straight
+line with +-2 m kinks, 6.2 m wide, a wall had to be hit from 6.5 m/s to count; 512 of 512 AI entries completed, every gamepad run at 14 to 25 m/s, too). It now runs straight at a giant anvil:
+35 m of sight to brake, one tight bend of 47 degrees to the left in front of the anvil (radius 12 m), an open right-hander around its horn (radius 18 m) and a run back onto the chord, the last 20 m straight.
+6.0 m wide. A kart that brakes to 16-18 m/s drives through cleanly and gets the exit boost, which is most of the reward (12 m/s for 1.6 s); one that keeps 22 m/s hits the wall, and a hit from 5.5 m/s (a slightly unsteady hand at 16 m/s
+scrapes with up to 5.1, a kart without braking hits with 5.8 to 9) forfeits the cut, takes 80 % of the speed (the most the validator allows) and damages the tyres (the shared rules of pit/damage.lua). The first version had a right-hander of 11 m radius: every engine run that braked for the signed bend crashed at the
+unsigned one behind it. The legs of the arcs are about 5 m long, 23 degrees at most between two of them: 95 % of the race AI's entries failed on a plain 51 degree kink.
+`exit_width`: behind the walls the last 20 m lie on the road, a kart that runs wide there (clean runs are carried up to 2 m, an unsteady one 3 m) has driven the cut and keeps it.
+`brake_for` (first point, last point, m/s) is read by the calibration driver of the reference laps only (ai/navigation.lua), which cannot brake for a bend by itself. The old name stays as the route id (tests, telemetry, results, challenge `furnace_runner`); the display name is ANVIL PASSAGE.
 
 MAINTENANCE TUNNEL (`corridor`, 12 m level, 52 m chord): the hairpin has a 26 m radius and is the slowest corner of the lap; the tunnel is a 5.6 m wide gallery through its
 neck with a slight S, dark but lit by lamps. About 1.5 s faster than the hairpin, and the least forgiving cut of the lap.
@@ -25,8 +30,9 @@ outward (the arcs in machine_reign.py) so the elevated part of the chord stays m
 import math
 from layout_path import distance
 
-FURNACE = dict(id='furnace_cut', width=6.2, entry_width=9.5, entry_u=.85, confirm_gate=3, kink=((.28, 2.0), (.46, -2.0), (.64, 1.6)),
-               speeds=(21, 19.5, 18, 17.5, 18, 19.5, 20.5, 21))
+# The lane of the Anvil Passage: corners in chord coordinates (metres from the fork, metres to the right of the chord = the driver's left), each driven as an arc of `radius` with legs of about 5 m.
+ANVIL = dict(id='furnace_cut', name='ANVIL PASSAGE', width=6.0, entry_width=9.5, entry_u=.85, confirm_gate=3, corners=((40.0, 0.0), (53.0, 14.0), (87.5, 0.0)), radius=(12.0, 18.0, 28.0), leg=5.0,
+             mouth=16.0, straight=99.0, exit_width=13.0, bend_speed=17.0, exit_speed=20.0, brake_for=[3, 8, 16.0])
 TUNNEL = dict(id='maintenance_cut', width=5.6, entry_width=9.0, entry_u=.8, confirm_gate=3, kink=((.36, 1.0), (.64, -1.0)),
               speeds=(20, 19, 17.5, 17.5, 18.5, 19.5, 20.5, 21))
 BRIDGE = dict(id='broken_bridge', width=5.8, entry_width=9.0, gate=10.2, mouth=12.0, kink=((16.0, -1.4), (24.0, -.6)), climb=(30.0, 52.0), deck=2.0,
@@ -49,8 +55,31 @@ def corridor(ctx, c, name, entry, exit_, label, reward, trait, wall):
                      wall_penalty=wall, confirm_gate=c['confirm_gate'])
 
 
+def anvil_lane(length):
+    """[(s, lateral, AI speed)] of the Anvil Passage: every corner of ANVIL as an arc, the two tight ones at `bend_speed`, the last one (22 degrees) at `exit_speed`."""
+    c = ANVIL
+    corners = [(0.0, 0.0), *c['corners'], (length, 0.0)]
+    rows = [(0.0, 0.0, 21.0), (c['mouth'], 0.0, 21.0)]
+    for a, b, d, radius in zip(corners, corners[1:], corners[2:], c['radius']):
+        before, after = math.atan2(b[1] - a[1], b[0] - a[0]), math.atan2(d[1] - b[1], d[0] - b[0])
+        turn, side = after - before, 1 if after > before else -1
+        reach = radius * math.tan(abs(turn) / 2)                         # the arc starts and ends this far from the corner
+        s0, v0 = b[0] - math.cos(before) * reach, b[1] - math.sin(before) * reach
+        cs, cv = s0 - math.sin(before) * radius * side, v0 + math.cos(before) * radius * side
+        steps = max(1, round(radius * abs(turn) / c['leg']))
+        for i in range(steps + 1):
+            yaw = before + turn * i / steps
+            rows.append((cs + math.sin(yaw) * radius * side, cv - math.cos(yaw) * radius * side, c['bend_speed'] if abs(turn) > .5 else c['exit_speed']))
+    return rows + [(c['straight'], 0.0, 21.0), (length, 0.0, 21.0)]
+
+
 def furnace(ctx):
-    return corridor(ctx, FURNACE, 'FURNACE CUT', 'furnace_entry', 'furnace_exit', 'FURNACE CUT', 'furnace', 'drift_skill', dict(min_severity=6.5, speed_factor=.5, cooldown=1.0))
+    c = ANVIL
+    _, _, _, length = chord(ctx, 'furnace_entry', 'furnace_exit')
+    rows = [(s / length, v, 0, speed) for s, v, speed in anvil_lane(length)]
+    return ctx.route(c['id'], c['name'], 'furnace_entry', 'furnace_exit', rows, c['width'], kind='corridor', timeout=9, exit_strength=12, exit_duration=1.6, reward='furnace', label=c['name'],
+                     ai_trait='drift_skill', entry_width=c['entry_width'], entry_u=c['entry_u'], ai_line_mistakes=3.0, wall_penalty=dict(min_severity=5.5, speed_factor=.2, cooldown=1.0),
+                     confirm_gate=c['confirm_gate'], brake_for=c['brake_for'], exit_width=c['exit_width'])
 
 
 def tunnel(ctx):

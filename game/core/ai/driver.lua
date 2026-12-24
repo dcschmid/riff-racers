@@ -53,7 +53,7 @@ local function legacy(ai,kart,track,karts,c,lap,time,driver)
             reach=reach+math.abs((e.x-n.x)*math.cos(n.yaw)-(e.z-n.z)*math.sin(n.yaw))
         end
         if (index>=#r.points-1 and along>=.9) or distance>reach or (past>=1 and past<#track.points/2) then ai.route=nil
-        else x,z,target=nav.route_point(r,index,along,math.max(3.5,2.5+kart.speed*.16));target=target*factor end
+        else x,z,target=nav.route_point(r,index,along,math.max(3.5,2.5+kart.speed*.16));target=target*factor;target=nav.brake_for(r,index,along,kart.speed,target,c.brake_margin or 3) end
     end
     if not x then
         local look=c.look_ahead+kart.speed*c.speed_look

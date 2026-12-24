@@ -42,6 +42,8 @@ return {
                 [KIT.."tf-crucible.glb"]={offset={0,38,0},color={1,.48,.14},radius=20,intensity=.5,priority=3.2,flicker=.15,music={energy=.35,pulse=.25}},
                 [KIT.."tf-forge-rib.glb"]={offset={0,14,0},color={1,.60,.26},radius=18,intensity=.7,priority=1.6,music={energy=.3,pulse=.2}},
                 [KIT.."tf-cut-gate.glb"]={offset={0,4,-2},color={1,.58,.24},radius=15,intensity=.7,priority=2.4},
+                -- the bend board of the Anvil Passage (Sprint 6 T04-T05): steady, on the arrows and the floor in front of them, so that the bend reads in dense fog
+                [KIT.."tf-anvil.glb"]={offset={0,4,7},color={1,.66,.32},radius=15,intensity=.9,priority=1.6},
                 [KIT.."tf-lava-pool-a.glb"]={offset={0,3,0},color={1,.34,.10},radius=34,intensity=2.0,priority=1.6,flicker=.12},
                 [KIT.."tf-lava-pool-b.glb"]={offset={0,3,0},color={1,.34,.10},radius=34,intensity=2.0,priority=1.6,flicker=.12},
                 [KIT.."tf-lava-fall.glb"]={offset={0,24,-4},color={1,.42,.14},radius=30,intensity=1.8,priority=1.3},

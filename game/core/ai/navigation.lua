@@ -32,6 +32,14 @@ function M.route_point(r,index,u,look)
         remaining=remaining-left; i=i+1; u=0
     end
 end
+-- The calibration driver scales the pace of the road by its personality (up to 1.7) and brakes only `margin` above its target: it never slows for a bend that has to be braked for. A route that has one says so
+-- (`brake_for={first point,last point,m/s}`, Sprint 6 T04-T05, the Anvil Passage). The race AI does not read this, it plans its own pace.
+function M.brake_for(r,index,u,speed,target,margin)
+    local b=r.brake_for;if not b or index>=b[2] or speed<=b[3] then return target end
+    local ahead=-u*r.ai_path[index].length
+    for i=index,b[1]-1 do ahead=ahead+r.ai_path[i].length end
+    return ahead<(speed*speed-b[3]*b[3])/16+2 and math.min(target,b[3]-margin-.1) or target
+end
 -- An airborne shortcut mouth may overlap the main line. A driver declining it
 -- must clear that finite gate and the launch lip before returning to the line.
 function M.safe_entry_lane(r,kart,track,range,margin)

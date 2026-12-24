@@ -2500,76 +2500,125 @@
   },
   {
    "id": "furnace_cut",
-   "name": "FURNACE CUT",
+   "name": "ANVIL PASSAGE",
    "node": 111,
    "exit_node": 131,
-   "width": 6.2,
+   "width": 6.0,
    "points": [
     {
      "x": -541.0618726295977,
      "z": 30.59284277243131,
      "y": 29.999,
-     "speed": 21
+     "speed": 21.0
     },
     {
      "x": -541.062,
-     "z": 14.806,
+     "z": 14.593,
      "y": 29.999,
-     "speed": 19.5
-    },
-    {
-     "x": -543.062,
-     "z": -0.981,
-     "y": 29.999,
-     "speed": 18
-    },
-    {
-     "x": -539.062,
-     "z": -21.278,
-     "y": 29.999,
-     "speed": 17.5
-    },
-    {
-     "x": -542.662,
-     "z": -41.576,
-     "y": 29.999,
-     "speed": 18
+     "speed": 21.0
     },
     {
      "x": -541.062,
-     "z": -61.873,
+     "z": -4.174,
      "y": 29.999,
-     "speed": 19.5
+     "speed": 17.0
+    },
+    {
+     "x": -542.062,
+     "z": -8.971,
+     "y": 29.999,
+     "speed": 17.0
+    },
+    {
+     "x": -544.896,
+     "z": -12.968,
+     "y": 29.999,
+     "speed": 17.0
+    },
+    {
+     "x": -545.961,
+     "z": -13.956,
+     "y": 29.999,
+     "speed": 17.0
+    },
+    {
+     "x": -549.33,
+     "z": -18.196,
+     "y": 29.999,
+     "speed": 17.0
+    },
+    {
+     "x": -551.285,
+     "z": -23.246,
+     "y": 29.999,
+     "speed": 17.0
+    },
+    {
+     "x": -551.65,
+     "z": -28.648,
+     "y": 29.999,
+     "speed": 17.0
+    },
+    {
+     "x": -550.392,
+     "z": -33.915,
+     "y": 29.999,
+     "speed": 17.0
+    },
+    {
+     "x": -543.117,
+     "z": -51.843,
+     "y": 29.999,
+     "speed": 20.0
+    },
+    {
+     "x": -541.58,
+     "z": -57.008,
+     "y": 29.999,
+     "speed": 20.0
     },
     {
      "x": -541.062,
-     "z": -73.149,
+     "z": -62.372,
      "y": 29.999,
-     "speed": 20.5
+     "speed": 20.0
+    },
+    {
+     "x": -541.062,
+     "z": -68.407,
+     "y": 29.999,
+     "speed": 21.0
     },
     {
      "x": -541.0618726295977,
      "z": -82.17027172187773,
      "y": 29.999,
-     "speed": 21
+     "speed": 21.0
     }
    ],
    "entry_gate": 10,
    "kind": "corridor",
    "timeout": 9,
-   "exit_strength": 5,
-   "exit_duration": 0.5,
+   "exit_strength": 12,
+   "exit_duration": 1.6,
    "reward": "furnace",
-   "label": "FURNACE CUT",
+   "label": "ANVIL PASSAGE",
    "ai_trait": "drift_skill",
    "entry_width": 9.5,
    "entry_u": 0.85,
+   "ai_line_mistakes": 3.0,
    "wall_penalty": {
-    "min_severity": 6.5,
-    "speed_factor": 0.5,
+    "min_severity": 5.5,
+    "speed_factor": 0.2,
     "cooldown": 1.0
    },
    "confirm_gate": 3,
+   "brake_for": [
+    3,
+    8,
+    16.0
+   ],
+   "exit_width": 13.0,
    "openings": [
     {
      "side": 1,
@@ -3012,7 +3061,7 @@
     110,
     133
    ],
-   "idea": "Straight through the furnace hall, or the Furnace Cut between the machines"
+   "idea": "Around the furnace hall, or the tight Anvil Passage through it"
   },
   {
    "id": "drop",
@@ -5129,16 +5178,6 @@
    "id": "forge_wall_2",
    "asset": "assets/processed/metal/tf-forge-wall-a.glb",
    "position": {
-    "x": -533.706,
-    "y": 29.999,
-    "z": -7.45
-   },
-   "yaw": 2.042
-  },
-  {
-   "id": "forge_wall_3",
-   "asset": "assets/processed/metal/tf-forge-wall-a.glb",
-   "position": {
     "x": -523.014,
     "y": 29.999,
     "z": -12.898
@@ -5146,7 +5185,7 @@
    "yaw": 2.042
   },
   {
-   "id": "forge_wall_4",
+   "id": "forge_wall_3",
    "asset": "assets/processed/metal/tf-forge-wall-a.glb",
    "position": {
     "x": -488.158,
@@ -5156,7 +5195,7 @@
    "yaw": 3.0194
   },
   {
-   "id": "forge_wall_5",
+   "id": "forge_wall_4",
    "asset": "assets/processed/metal/tf-forge-wall-a.glb",
    "position": {
     "x": -487.885,
@@ -5166,7 +5205,7 @@
    "yaw": -3.0194
   },
   {
-   "id": "forge_wall_6",
+   "id": "forge_wall_5",
    "asset": "assets/processed/metal/tf-forge-wall-a.glb",
    "position": {
     "x": -531.707,
@@ -5176,7 +5215,7 @@
    "yaw": -2.042
   },
   {
-   "id": "forge_wall_7",
+   "id": "forge_wall_6",
    "asset": "assets/processed/metal/tf-forge-wall-a.glb",
    "position": {
     "x": -553.281,
@@ -5186,7 +5225,7 @@
    "yaw": -2.7751
   },
   {
-   "id": "forge_wall_8",
+   "id": "forge_wall_7",
    "asset": "assets/processed/metal/tf-forge-wall-a.glb",
    "position": {
     "x": -555.462,
@@ -5196,7 +5235,7 @@
    "yaw": 3.1416
   },
   {
-   "id": "forge_wall_9",
+   "id": "forge_wall_8",
    "asset": "assets/processed/metal/tf-forge-wall-a.glb",
    "position": {
     "x": -555.462,
@@ -5239,41 +5278,11 @@
    "id": "cut_gate_1",
    "asset": "assets/processed/metal/tf-cut-gate.glb",
    "position": {
-    "x": -541.805,
+    "x": -541.312,
     "y": 30.0,
-    "z": -7.358
+    "z": -4.607
    },
-   "yaw": 6.0886
-  },
-  {
-   "id": "cut_machine_1",
-   "asset": "assets/processed/metal/tf-forge-machine-a.glb",
-   "position": {
-    "x": -550.562,
-    "y": 30.0,
-    "z": -5.407
-   },
-   "yaw": 1.5708
-  },
-  {
-   "id": "cut_machine_2",
-   "asset": "assets/processed/metal/tf-forge-machine-b.glb",
-   "position": {
-    "x": -550.562,
-    "y": 30.0,
-    "z": -25.407
-   },
-   "yaw": 1.5708
-  },
-  {
-   "id": "cut_machine_3",
-   "asset": "assets/processed/metal/tf-forge-machine-c.glb",
-   "position": {
-    "x": -550.562,
-    "y": 30.0,
-    "z": -47.407
-   },
-   "yaw": 1.5708
+   "yaw": 6.2832
   },
   {
    "id": "foundry_deck_1",
@@ -5344,6 +5353,36 @@
     "z": -21.407
    },
    "yaw": 6.2832
+  },
+  {
+   "id": "cut_machine_1",
+   "asset": "assets/processed/metal/tf-forge-machine-a.glb",
+   "position": {
+    "x": -560.862,
+    "y": 30.0,
+    "z": 5.093
+   },
+   "yaw": 1.5708
+  },
+  {
+   "id": "cut_machine_2",
+   "asset": "assets/processed/metal/tf-forge-machine-b.glb",
+   "position": {
+    "x": -560.862,
+    "y": 30.0,
+    "z": -5.907
+   },
+   "yaw": 1.5708
+  },
+  {
+   "id": "cut_machine_3",
+   "asset": "assets/processed/metal/tf-forge-machine-c.glb",
+   "position": {
+    "x": -560.862,
+    "y": 30.0,
+    "z": -17.407
+   },
+   "yaw": 1.5708
   },
   {
    "id": "blast_furnace_1",
@@ -7580,41 +7619,11 @@
    "id": "mouth_wall_5",
    "asset": "assets/processed/metal/tf-barrier-a.glb",
    "position": {
-    "x": -546.657,
+    "x": -546.079,
     "y": 29.999,
-    "z": 8.593
+    "z": 7.767
    },
    "yaw": 2.5307,
-   "scale": [
-    1.0,
-    1.0,
-    0.627
-   ],
-   "collision_boxes": [
-    {
-     "id": "body",
-     "position": {
-      "x": 0.0,
-      "y": 0.65,
-      "z": 0.0
-     },
-     "size": [
-      0.5,
-      1.5,
-      3.121
-     ]
-    }
-   ]
-  },
-  {
-   "id": "mouth_wall_6",
-   "asset": "assets/processed/metal/tf-barrier-a.glb",
-   "position": {
-    "x": -537.423,
-    "y": 29.999,
-    "z": -1.846
-   },
-   "yaw": 2.2864,
    "scale": [
     1.0,
     1.0,
@@ -7637,18 +7646,18 @@
    ]
   },
   {
-   "id": "mouth_wall_7",
+   "id": "mouth_wall_6",
    "asset": "assets/processed/metal/tf-barrier-a.glb",
    "position": {
-    "x": -536.947,
+    "x": -536.472,
     "y": 29.999,
-    "z": -49.318
+    "z": -2.673
    },
-   "yaw": -2.2864,
+   "yaw": 2.2864,
    "scale": [
     1.0,
     1.0,
-    0.795
+    0.515
    ],
    "collision_boxes": [
     {
@@ -7661,7 +7670,37 @@
      "size": [
       0.5,
       1.5,
-      3.878
+      2.617
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mouth_wall_7",
+   "asset": "assets/processed/metal/tf-barrier-a.glb",
+   "position": {
+    "x": -537.518,
+    "y": 29.999,
+    "z": -49.814
+   },
+   "yaw": -2.2864,
+   "scale": [
+    1.0,
+    1.0,
+    1.131
+   ],
+   "collision_boxes": [
+    {
+     "id": "body",
+     "position": {
+      "x": 0.0,
+      "y": 0.65,
+      "z": 0.0
+     },
+     "size": [
+      0.5,
+      1.5,
+      5.391
      ]
     }
    ]
@@ -12345,6 +12384,156 @@
     "z": 271.593
    },
    "yaw": -4.0317
+  },
+  {
+   "id": "anvil_1",
+   "asset": "assets/processed/metal/tf-anvil.glb",
+   "position": {
+    "x": -540.562,
+    "y": 30.0,
+    "z": -24.407
+   },
+   "yaw": 6.2832
+  },
+  {
+   "id": "anvil_wall_1",
+   "asset": "assets/processed/metal/tf-anvil-wall.glb",
+   "position": {
+    "x": -549.848,
+    "y": 30.0,
+    "z": -10.971
+   },
+   "yaw": -4.041
+  },
+  {
+   "id": "anvil_wall_2",
+   "asset": "assets/processed/metal/tf-anvil-wall.glb",
+   "position": {
+    "x": -554.684,
+    "y": 30.0,
+    "z": -19.839
+   },
+   "yaw": -4.343
+  },
+  {
+   "id": "anvil_wall_3",
+   "asset": "assets/processed/metal/tf-anvil-wall.glb",
+   "position": {
+    "x": -555.41,
+    "y": 30.0,
+    "z": -31.845
+   },
+   "yaw": 1.3363
+  },
+  {
+   "id": "anvil_wall_4",
+   "asset": "assets/processed/metal/tf-anvil-wall.glb",
+   "position": {
+    "x": -552.055,
+    "y": 30.0,
+    "z": -41.519
+   },
+   "yaw": 1.1853
+  },
+  {
+   "id": "lane_joint_1",
+   "asset": "assets/processed/metal/tf-lane-joint.glb",
+   "position": {
+    "x": -541.062,
+    "y": 30.0,
+    "z": -4.174
+   },
+   "yaw": 1.6736
+  },
+  {
+   "id": "lane_joint_2",
+   "asset": "assets/processed/metal/tf-lane-joint.glb",
+   "position": {
+    "x": -542.062,
+    "y": 30.0,
+    "z": -8.971
+   },
+   "yaw": -4.3012
+  },
+  {
+   "id": "lane_joint_3",
+   "asset": "assets/processed/metal/tf-lane-joint.glb",
+   "position": {
+    "x": -544.896,
+    "y": 30.0,
+    "z": -12.968
+   },
+   "yaw": -3.9926
+  },
+  {
+   "id": "lane_joint_4",
+   "asset": "assets/processed/metal/tf-lane-joint.glb",
+   "position": {
+    "x": -545.961,
+    "y": 30.0,
+    "z": -13.956
+   },
+   "yaw": -0.8236
+  },
+  {
+   "id": "lane_joint_5",
+   "asset": "assets/processed/metal/tf-lane-joint.glb",
+   "position": {
+    "x": -549.33,
+    "y": 30.0,
+    "z": -18.196
+   },
+   "yaw": -1.0504
+  },
+  {
+   "id": "lane_joint_6",
+   "asset": "assets/processed/metal/tf-lane-joint.glb",
+   "position": {
+    "x": -551.285,
+    "y": 30.0,
+    "z": -23.246
+   },
+   "yaw": -1.3524
+  },
+  {
+   "id": "lane_joint_7",
+   "asset": "assets/processed/metal/tf-lane-joint.glb",
+   "position": {
+    "x": -551.65,
+    "y": 30.0,
+    "z": -28.648
+   },
+   "yaw": -1.6543
+  },
+  {
+   "id": "lane_joint_8",
+   "asset": "assets/processed/metal/tf-lane-joint.glb",
+   "position": {
+    "x": -550.392,
+    "y": 30.0,
+    "z": -33.915
+   },
+   "yaw": 4.4024
+  },
+  {
+   "id": "lane_joint_9",
+   "asset": "assets/processed/metal/tf-lane-joint.glb",
+   "position": {
+    "x": -543.117,
+    "y": 30.0,
+    "z": -51.843
+   },
+   "yaw": 1.2334
+  },
+  {
+   "id": "lane_joint_10",
+   "asset": "assets/processed/metal/tf-lane-joint.glb",
+   "position": {
+    "x": -541.58,
+    "y": 30.0,
+    "z": -57.008
+   },
+   "yaw": 1.378
   }
  ],
  "marks": {
@@ -12364,6 +12553,8 @@
  },
  "assets": [
   "assets/processed/metal/marshal-post-a.glb",
+  "assets/processed/metal/tf-anvil-wall.glb",
+  "assets/processed/metal/tf-anvil.glb",
   "assets/processed/metal/tf-arc-coil.glb",
   "assets/processed/metal/tf-axis-hammer.glb",
   "assets/processed/metal/tf-axis-shield.glb",
@@ -12409,6 +12600,7 @@
   "assets/processed/metal/tf-hammer-frame.glb",
   "assets/processed/metal/tf-hammer-gantry.glb",
   "assets/processed/metal/tf-lamp-post.glb",
+  "assets/processed/metal/tf-lane-joint.glb",
   "assets/processed/metal/tf-lava-fall.glb",
   "assets/processed/metal/tf-lava-pool-a.glb",
   "assets/processed/metal/tf-lava-pool-b.glb",

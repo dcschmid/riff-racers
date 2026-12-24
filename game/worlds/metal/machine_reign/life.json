@@ -1596,9 +1596,9 @@
   "id": "deco_1",
   "asset": "gear-wheel",
   "position": [
-   -533.161,
+   -522.469,
    35.199,
-   -6.381
+   -11.829
   ],
   "yaw": 0.4712,
   "environment_animation": {
@@ -1613,11 +1613,11 @@
   "id": "deco_2",
   "asset": "gear-wheel",
   "position": [
-   -522.469,
+   -489.349,
    35.199,
-   -11.829
+   -17.112
   ],
-  "yaw": 0.4712,
+  "yaw": 4.5902,
   "environment_animation": {
    "type": "rotate",
    "axis": "z",
@@ -1630,11 +1630,11 @@
   "id": "deco_3",
   "asset": "gear-wheel",
   "position": [
-   -489.349,
+   -489.076,
    35.199,
-   -17.112
+   -32.239
   ],
-  "yaw": 4.5902,
+  "yaw": -1.4486,
   "environment_animation": {
    "type": "rotate",
    "axis": "z",
@@ -1647,11 +1647,11 @@
   "id": "deco_4",
   "asset": "gear-wheel",
   "position": [
-   -489.076,
+   -531.162,
    35.199,
-   -32.239
+   -44.178
   ],
-  "yaw": -1.4486,
+  "yaw": -3.6128,
   "environment_animation": {
    "type": "rotate",
    "axis": "z",
@@ -1664,11 +1664,11 @@
   "id": "deco_5",
   "asset": "gear-wheel",
   "position": [
-   -531.162,
+   -552.16,
    35.199,
-   -44.178
+   -69.313
   ],
-  "yaw": -3.6128,
+  "yaw": -4.3459,
   "environment_animation": {
    "type": "rotate",
    "axis": "z",
@@ -1681,9 +1681,9 @@
   "id": "deco_6",
   "asset": "robot-arm",
   "position": [
-   -551.562,
+   -559.662,
    30.0,
-   -7.407
+   -0.007
   ],
   "yaw": 1.5708,
   "environment_animation": {
@@ -1699,9 +1699,9 @@
   "id": "deco_7",
   "asset": "robot-arm",
   "position": [
-   -551.562,
+   -559.662,
    30.0,
-   -27.407
+   -12.107
   ],
   "yaw": 1.5708,
   "environment_animation": {

@@ -14,7 +14,7 @@ into stick and triggers. The pilot's line is the racing line pulled onto the ram
   late                   22 m/s, the pilot comes from the road centre in a single diagonal over the last 20 m (the lane is reached on the ramp itself)
   fall12 fall14          (Sprint 6 I01-T07) straight at 12 / 14 m/s, too slow for a deck gap behind the ramp: after the recovery the pilot drives the road centre at 22 m/s
 
-  RIFF_TRACK=<track id> python3 tools/validation/ramp_probe.py <dmengine> route <route id> [pad pad_noisy road pad25 pad18 pad14 pad10 lat15 lat30 road18 ...]
+  RIFF_TRACK=<track id> python3 tools/validation/ramp_probe.py <dmengine> route <route id> [pad pad_noisy road pad25 pad18 pad14 pad10 lat15 lat30 road18 brake16 ...]
 Controller trials of a shortcut (S5-21): the kart starts 36 m before the mouth at 22 m/s, the pilot follows the route polyline and then the road to the route's next gate; the result is the seconds
 until that gate is credited (`gate_t`, the number of cut_probe.py's AI trials), the outcome of the route rules and the wall contacts. pad = clean stick, pad_noisy = a slow steering weave (0.07) that
 imitates an imprecise analog stick.
@@ -158,6 +158,9 @@ def run(engine, ramp_id, name, timeout, port):
 ROUTE_SCENARIOS = {'pad': (0.0, 22, 0.0, False), 'pad_noisy': (0.07, 22, 0.0, False), 'road': (0.0, 22, 0.0, True),
                    'pad25': (0.0, 25, 0.0, False), 'road25': (0.0, 25, 0.0, True),
                    'pad18': (0.0, 18, 0.0, False), 'road18': (0.0, 18, 0.0, True), 'pad14': (0.0, 14, 0.0, False), 'road14': (0.0, 14, 0.0, True),
+                   # brake*: a driver who arrives at 22 (brake25*: 25) m/s and brakes to that pace for the slow points of the route (its `speed` in the track data at most 18), Sprint 6 T04-T05
+                   'brake14': (0.0, 22, 0.0, False, 0.0, 22, 14), 'brake16': (0.0, 22, 0.0, False, 0.0, 22, 16), 'brake18': (0.0, 22, 0.0, False, 0.0, 22, 18),
+                   'brake14_noisy': (0.07, 22, 0.0, False, 0.0, 22, 14), 'brake16_noisy': (0.07, 22, 0.0, False, 0.0, 22, 16), 'brake25_16': (0.0, 25, 0.0, False, 0.0, 25, 16),
                    'pad10': (0.0, 10, 0.0, False), 'road10': (0.0, 10, 0.0, True),
                    'lat15': (0.0, 22, 1.5, False), 'lat30': (0.0, 22, 3.0, False), 'lat45': (0.0, 22, 4.5, False), 'lat60': (0.0, 22, 6.0, False), 'lat90': (0.0, 22, 9.0, False),
                    'dog20': (0.0, 22, 0.0, False, 2.0), 'dog40': (0.0, 22, 0.0, False, 4.0), 'dog60': (0.0, 22, 0.0, False, 6.0), 'dog90': (0.0, 22, 0.0, False, 9.0), 'dog120': (0.0, 22, 0.0, False, 12.0),
@@ -195,6 +198,10 @@ def run_route(engine, route_id, name, timeout, port, back=36.0):
     dog = rest[0] if rest else 0.0
     recover = float(rest[1]) if len(rest) > 1 else float(speed)
     line = route_line(track, route, float(speed), back, road, lateral, dog)
+    if len(rest) > 2:                           # the pilot brakes only above its target + 2 m/s, so the points of the 30 m before the first slow one ask for 2 m/s less than the pace
+        slow = [(p['x'], p['z']) for p in route['points'] if p['speed'] <= 18]
+        first = next(i for i, q in enumerate(line) if q[:2] == slow[0])
+        line = [(x, z, float(rest[2])) if (x, z) in slow else (x, z, rest[2] - 2.0) if i < first and 0 < math.hypot(x - slow[0][0], z - slow[0][1]) < 30 else (x, z, v) for i, (x, z, v) in enumerate(line)]
     spec = f'route={route_id},speed={speed},pad=1,after=1,back={back:g}' + (',mode=safe' if road else '')
     road_line = route_line(track, route, recover, back, True, lateral, 0.0)
     r = drive(engine, spec, line, float(speed), noise, timeout, port, OUTPUT / f'route-{route_id}-{name}.log', f'{route_id}/{name}', None if road else (road_line, recover))

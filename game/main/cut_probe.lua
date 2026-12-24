@@ -97,7 +97,7 @@ function M.new(session,spec)
     on("jump",function() p.result.jumps=p.result.jumps+1; p.takeoff={s=p.s,v=session.karts[1].speed,t=p.time,y=session.karts[1].y} end)
     on("land",function(data) p.result.lands=p.result.lands+1; if p.takeoff and not p.landing then p.landing={s=p.s,v=session.karts[1].speed,t=p.time,airtime=data.airtime,impact=data.impact_speed} end end)
     on("special_route_complete",function() p.result.complete=p.result.complete+1; p.ended=p.ended or p.time end)
-    on("special_route_failed",function(data) p.result.failed=p.result.failed+1; p.result.reason=data.reason; p.ended=p.ended or p.time end)
+    on("special_route_failed",function(data) print(string.format("CUT_PROBE_FAIL s=%.1f reason=%s impact=%.1f",p.s or -1,tostring(data.reason),data.impact or 0)); p.result.failed=p.result.failed+1; p.result.reason=data.reason; p.ended=p.ended or p.time end)
     on("recovery",function() p.result.recovery=p.result.recovery+1; p.ended=p.ended or p.time end)
     p.hazards={}        -- S5-24: which timed hazards touched the kart on the run (ids with the fixture time), as in the racing-line mode
     on("hazard_hit",function(data) p.hazards[#p.hazards+1]=string.format("%s@%.1f",tostring(data.hazard_id),p.time) end)

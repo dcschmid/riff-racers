@@ -318,7 +318,7 @@ def highlights_machine_reign(L):
     s.append(chase('cliff_run', 'Cliff Run', 'Cliff Run sweepers', 'Raised outside chase view', (7, 4.0, -11), (0, 0.5, 10), dict(review_node=90, review_speed=26), freeze=0.8))
     s.append(chase('rockfall', 'Rockfall', 'Cliff Run rockfall', 'Low chase view toward the falling rocks', (4, 2.4, -10), (0, 2.0, 12), dict(review_node=92, review_speed=16, review_clock='1.8'), freeze=1.2))
     s.append(chase('forge_hall', 'Furnace hall', 'The Forge furnace hall', 'Chase view between the machines', (3, 2.6, -10), (0, 1.8, 12), dict(review_node=114, review_speed=20, review_clock='1.5'), freeze=0.8, fov=60))
-    s.append(chase('furnace_cut', 'Furnace Cut', 'Furnace Cut corridor', 'Behind and above the kart in the cut', (2.5, 3.2, -9), (0, 0.8, 10), dict(review_route='furnace_cut:6', review_speed=20), freeze=0.8))
+    s.append(chase('furnace_cut', 'Anvil Passage', 'Anvil Passage corridor', 'Behind and above the kart in the cut', (2.5, 3.2, -9), (0, 0.8, 10), dict(review_route='furnace_cut:6', review_speed=20), freeze=0.8))
     s.append(chase('forge_drop', 'Forge Drop', 'Forge Drop steep descent', 'Raised chase view down the steep run', (-3, 5.0, -12), (0, -1.0, 10), dict(review_node=140, review_speed=26), freeze=0.8))
     hr = dict(review_node=183, review_speed=26, review_lane=6.0)
     s.append(chase('hammer_front_low', 'Hammer jump, front low', 'The Hammer risk ramp', 'Low front view of the leap', (3.5, -3.4, 11), (0, 0.6, 0), hr, fov=46, freeze=2.6))

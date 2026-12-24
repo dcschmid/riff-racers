@@ -194,8 +194,8 @@
       },
       {
         "id": "furnace_runner",
-        "display_name": "Furnace Runner",
-        "description": "Complete the Furnace Cut.",
+        "display_name": "Anvil Runner",
+        "description": "Complete the Anvil Passage.",
         "condition": "route",
         "target": "furnace_cut",
         "reward": {

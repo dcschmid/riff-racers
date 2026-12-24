@@ -5,7 +5,7 @@
   ROCKFALL (`press`, Cliff Run, the sweeper, two rocks on the inside under the rock wall): a loose cluster of rocks sits on an outcrop of the wall, shakes and sheds dust while a shadow patch
     grows on the road (1.5 s), drops, lies there for a second and crumbles. Solid; it covers the 8 m next to the wall, the rest of the road stays open.
   STEAM VENTS (`burst`, cue `steam`, The Forge, the big left arc, two vents on the outside): a vent grate glows and hisses (a small puff, the lamps blink), then a column of steam stands
-    on the road edge for a second. Not solid: a hit costs a seventh of the speed and kicks the kart toward the middle of the road. The Furnace Cut never meets them.
+    on the road edge for a second. Not solid: a hit costs a seventh of the speed and kicks the kart toward the middle of the road. The Anvil Passage (route `furnace_cut`) never meets them.
   THE HAMMER (`press`, the straight before the left U-turn, one press on each side, half a cycle apart): the hammer head hangs high with its lamp blinking, comes down, stays down for
     under a second and is hauled up again. Solid; each covers the 8 m next to its wall, so the road always has more than 4 m free and the two together force a gentle S.
 
