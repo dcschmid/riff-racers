@@ -133,6 +133,24 @@ are left, the fewest `weather_content.py` allows: 70, 87, 105, 154, 178, 201, 22
 **Not changed, on purpose.** The plan has no transition curves; the largest curvature steps are the changes of direction in the tunnel hairpins (R 21, nodes 199-208). Twelve karts drive them without touching a wall in the dry, and spirals do
 not fit the node spacing (tried on the Cathedral ring in C03-T01). The Hammer stays behind the bridge although the task's flow list names it first: moving it would be a new track.
 
+## Light axes and forge light (Sprint 6 T04-T02, 2026-12-24)
+
+The power metal language of the pit halls (war hammer, round shield, plain geometric ornaments) now stands on the road, and the light tells one story: **gold is the forge, storm blue and electric white are the storm.** They stand opposite each other,
+gold always on the driver's left, blue on the right. `tools/asset_import/tracks/machine_reign_dress_axis.py` places everything; three areas, two changes each:
+
+| Area | 1 | 2 |
+| --- | --- | --- |
+| Entrance (nodes 1-22) | two mast pairs, `tf-axis-hammer` left and `tf-axis-shield` right, at z 77 and 178, 3.3 m behind the barrier line | a storm-blue pool on the rock at the foot of the Lightning Climb |
+| The Forge (105-118) | the light of the portal and the crucible rebuilt (below) | `tf-forge-crest` on the portal: a gold hammer on black iron and the bolt shield as two equal round plates on the pillars, ten ornaments along the arch, a gold and a blue pool in front of them |
+| Finish (250-282) | two mast pairs on the grid straight, z -211 and -146 | a storm-blue pool outside the last corner |
+
+**Forge light.** The portal pool lit asphalt and lines to the same orange, and on a wet road the portal, the crucible and the Furnace Cut gate threw a yellow-white glare over the line and the arrows. The glow of the forge comes from its emissive panels, so
+the pools could shrink: portal 32 m / 2.8 at 12 m height -> 24 m / 1.0 at 22 m, crucible 46 m / 3.0 -> 20 m / 0.5, Cut gate 1.9 -> 0.7, hall ribs 1.6 -> 0.7 (the ribs hang over the middle of the road, so each one shone back under the kart). Contrast of the better edge line to the asphalt, 1280x720, eleven nodes, up to 45 m ahead (lowest value before -> after):
+dry 1.1 -> 3.7, heavy rain 1.0 -> 2.4. Beyond 60 m in the rain the value is that of the unlit road, 2 to 5.
+
+**Rules.** The lights of the axes are steady: no music entry, no flicker, no blink (`tests/thunderforge_circuit.lua`). The lights of the masts and of the forge stay at an intensity of 1.4 or less, the four free pools at 1.6: stronger ones left a glare over the edge line in the rain. No coil stands at the road side (the coil is the
+warning of the Lightning Arc), no rune posts (those are Frostfire's). The ornaments are plain shapes, never letters or runes, and a shield carries one bolt. The right-hand masts leave the pit sign and the pit gantry free from 120 m on.
+
 ## Audio
 
 `game/content/audio/worlds/machine_reign.json`: ten zones keyed by the section ids (`pit start climb bridge cliff forge drop hammer tunnel thunder`): outside (wind, gusts, a factory hum), the forge interior (machinery, steam, fire crackle, cavern drone)

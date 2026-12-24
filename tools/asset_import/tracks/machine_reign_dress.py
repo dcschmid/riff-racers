@@ -29,6 +29,7 @@ SIZE = {
     # the integration kit (assets/blender/metal/README.md): bay props, the loading dock, the trestle under an observation terrace and the SECTOR boards
     'tf-pit-cart': (1.1, .6), 'tf-pit-tyres': (1.6, 1.0), 'tf-pit-display': (1.6, .5), 'tf-loading-dock': (24.6, 6.6), 'tf-deck-support': (18.1, 5.0),
     **{'tf-sector-sign-%d' % i: (3.0, .7) for i in range(1, 9)},
+    'tf-axis-hammer': (6.1, 3.0), 'tf-axis-shield': (5.4, 3.0), 'tf-forge-crest': (37.4, .9),          # the light axes (Sprint 6 T04-T02)
 }
 layout_props.SIZE.update(SIZE)
 FLAME_ASSET = 'flame-big'
@@ -94,6 +95,9 @@ def dress(P, ctx):
     cuts.seal_mouths(P, ctx)                                   # the barrier closes around the mouths and merges (the pockets beside them led off the plateau)
     from tracks import machine_reign_dress_yard as yard
     yard.observation_decks(P, ctx)                             # the crowds on their trestles take their ground before the mountain and the works
+    from tracks import machine_reign_dress_axis as axis
+    axis.crest(P)
+    axis.axes(P, ctx)                                          # the hammer and shield masts between the terraces: before the lamps and the yards
     road.pylons(P, ctx)
     mountain.mountain(P, ctx)
     road.road(P, ctx)
@@ -133,4 +137,5 @@ def life(P, ctx):
 
 def light_pools(P, ctx):
     from tracks import machine_reign_dress_pit as pit
-    return pit.pit_light_pools(P, ctx)
+    from tracks import machine_reign_dress_axis as axis
+    return pit.pit_light_pools(P, ctx) + axis.story_pools(P, ctx)

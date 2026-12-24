@@ -8407,6 +8407,101 @@
    "yaw": -0.9282
   },
   {
+   "id": "forge_crest_1",
+   "asset": "assets/processed/metal/tf-forge-crest.glb",
+   "position": {
+    "x": -541.062,
+    "y": 29.999,
+    "z": 48.593
+   },
+   "yaw": 6.2832,
+   "scale": [
+    1.1,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "id": "axis_mast_1",
+   "asset": "assets/processed/metal/tf-axis-hammer.glb",
+   "position": {
+    "x": 18.3,
+    "y": 0.0,
+    "z": -211.315
+   },
+   "yaw": 3.1416
+  },
+  {
+   "id": "axis_mast_2",
+   "asset": "assets/processed/metal/tf-axis-shield.glb",
+   "position": {
+    "x": -18.3,
+    "y": 0.0,
+    "z": -211.315
+   },
+   "yaw": 3.1416
+  },
+  {
+   "id": "axis_mast_3",
+   "asset": "assets/processed/metal/tf-axis-hammer.glb",
+   "position": {
+    "x": 18.3,
+    "y": 0.0,
+    "z": -146.315
+   },
+   "yaw": 3.1416
+  },
+  {
+   "id": "axis_mast_4",
+   "asset": "assets/processed/metal/tf-axis-shield.glb",
+   "position": {
+    "x": -18.3,
+    "y": 0.0,
+    "z": -146.315
+   },
+   "yaw": 3.1416
+  },
+  {
+   "id": "axis_mast_5",
+   "asset": "assets/processed/metal/tf-axis-hammer.glb",
+   "position": {
+    "x": 18.3,
+    "y": 0.0,
+    "z": 77.0
+   },
+   "yaw": 3.1416
+  },
+  {
+   "id": "axis_mast_6",
+   "asset": "assets/processed/metal/tf-axis-shield.glb",
+   "position": {
+    "x": -18.3,
+    "y": 0.0,
+    "z": 77.0
+   },
+   "yaw": 3.1416
+  },
+  {
+   "id": "axis_mast_7",
+   "asset": "assets/processed/metal/tf-axis-hammer.glb",
+   "position": {
+    "x": 18.3,
+    "y": 0.0,
+    "z": 178.0
+   },
+   "yaw": 3.1416
+  },
+  {
+   "id": "axis_mast_8",
+   "asset": "assets/processed/metal/tf-axis-shield.glb",
+   "position": {
+    "x": -18.3,
+    "y": 0.0,
+    "z": 178.0
+   },
+   "yaw": 3.1416
+  },
+  {
    "id": "pylon_1",
    "asset": "assets/processed/metal/tf-pylon.glb",
    "position": {
@@ -11390,7 +11485,7 @@
    "id": "trackside_2",
    "asset": "assets/processed/metal/tf-tank-farm.glb",
    "position": {
-    "x": 28.0,
+    "x": 37.0,
     "y": 0.0,
     "z": 174.25
    },
@@ -12135,6 +12230,8 @@
  "assets": [
   "assets/processed/metal/marshal-post-a.glb",
   "assets/processed/metal/tf-arc-coil.glb",
+  "assets/processed/metal/tf-axis-hammer.glb",
+  "assets/processed/metal/tf-axis-shield.glb",
   "assets/processed/metal/tf-barrier-a.glb",
   "assets/processed/metal/tf-barrier-b.glb",
   "assets/processed/metal/tf-beacon.glb",
@@ -12158,6 +12255,7 @@
   "assets/processed/metal/tf-far-forge-b.glb",
   "assets/processed/metal/tf-flare-stack.glb",
   "assets/processed/metal/tf-floodlight-tower.glb",
+  "assets/processed/metal/tf-forge-crest.glb",
   "assets/processed/metal/tf-forge-machine-a.glb",
   "assets/processed/metal/tf-forge-machine-b.glb",
   "assets/processed/metal/tf-forge-machine-c.glb",
@@ -12748,6 +12846,66 @@
     "energy": 0.12,
     "pulse": 0.05
    }
+  },
+  {
+   "position": [
+    -19.9,
+    10.08,
+    200.23
+   ],
+   "color": [
+    0.42,
+    0.64,
+    1
+   ],
+   "radius": 17,
+   "intensity": 1.6,
+   "priority": 2.0
+  },
+  {
+   "position": [
+    -560.06,
+    44.0,
+    54.59
+   ],
+   "color": [
+    1,
+    0.7,
+    0.3
+   ],
+   "radius": 14,
+   "intensity": 1.4,
+   "priority": 2.4
+  },
+  {
+   "position": [
+    -522.06,
+    44.0,
+    54.59
+   ],
+   "color": [
+    0.42,
+    0.64,
+    1
+   ],
+   "radius": 14,
+   "intensity": 1.4,
+   "priority": 2.4
+  },
+  {
+   "position": [
+    0.13,
+    8.0,
+    -320.87
+   ],
+   "color": [
+    0.42,
+    0.64,
+    1
+   ],
+   "radius": 22,
+   "intensity": 1.5,
+   "priority": 2.0
   }
  ]
 }

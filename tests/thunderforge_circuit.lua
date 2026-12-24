@@ -304,6 +304,31 @@ do
     check(nav.ramp_lane(track,a.node-40,-1.3)==-1.3,'far from the Hammer ramps the lane is untouched')
 end
 
+-- The light axes (Sprint 6 T04-T02): gold hammer left and storm-blue shield right, in pairs behind the barrier; steady lights, and a forge glow that leaves the lines readable on a wet road.
+do
+    local rules=world.environment.lighting.rules
+    if not rules['assets/processed/metal/tf-axis-hammer.glb'] then rules=require('game.worlds.metal.machine_reign.overlay').environment.lighting.rules end
+    local function rule(name) return rules['assets/processed/metal/'..name..'.glb'] end
+    local pairs_at,masts={},0
+    for _,item in ipairs(track.landmarks) do
+        local kind=(item.asset or ''):match('tf%-axis%-(%a+)%.glb$')
+        if kind then
+            masts=masts+1
+            local near,best=nil,1e9
+            for i,p in ipairs(points) do local d=(p.x-item.position.x)^2+(p.z-item.position.z)^2; if d<best then near,best=i,d end end
+            local a,b=points[near],points[near%#points+1]
+            local dx,dz=b.x-a.x,b.z-a.z; local l=math.sqrt(dx*dx+dz*dz)
+            local lateral=((item.position.x-a.x)*dz-(item.position.z-a.z)*dx)/l            -- + is the driver's left, as in the layout generator
+            check(lateral*(kind=='hammer' and 1 or -1)>a.width/2+track.shoulder+1.5,kind..' mast at node '..near..' stands on its own side, behind the barrier')
+            local key=math.floor(item.position.z+.5); pairs_at[key]=(pairs_at[key] or 0)+(kind=='hammer' and 1 or 10)
+        end
+    end
+    check(masts==8,'four pairs of masts')
+    for z,n in pairs(pairs_at) do check(n==11,'one hammer and one shield face each other at z '..z) end
+    for _,name in ipairs({'tf-axis-hammer','tf-axis-shield'}) do local r=rule(name); check(r and not r.music and not r.flicker,name..' is a steady light') end
+    for _,name in ipairs({'tf-forge-portal','tf-crucible','tf-cut-gate','tf-forge-rib','tf-axis-hammer','tf-axis-shield'}) do check(rule(name).intensity<=1.4,name..' throws no glare over the lines') end
+end
+
 -- A bot lap: the baseline AI drives the whole circuit on the main route without a recovery, a hazard or a wall run, in a time that fits the design range.
 local result=harness.run({world=world,track=track,laps=2,max_time=320})
 check(result.finished,'the baseline bot finishes two laps')

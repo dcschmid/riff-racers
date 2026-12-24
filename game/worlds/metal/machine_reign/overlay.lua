@@ -38,10 +38,10 @@ return {
             haze_warm={.60,.25,.10,0},haze={start=60,finish=420,max=.60},
             rules={
                 [KIT.."tf-start-gate.glb"]={offset={0,8,-3},color={1,.62,.28},radius=28,intensity=2.6,priority=3,music={energy=.3,pulse=.2}},
-                [KIT.."tf-forge-portal.glb"]={offset={0,12,-4},color={1,.50,.20},radius=32,intensity=2.8,priority=3,music={energy=.35,pulse=.25}},
-                [KIT.."tf-crucible.glb"]={offset={0,38,0},color={1,.48,.14},radius=46,intensity=3.0,priority=3.2,flicker=.15,music={energy=.35,pulse=.25}},
-                [KIT.."tf-forge-rib.glb"]={offset={0,14,0},color={1,.60,.26},radius=18,intensity=1.6,priority=1.6,music={energy=.3,pulse=.2}},
-                [KIT.."tf-cut-gate.glb"]={offset={0,4,-2},color={1,.58,.24},radius=15,intensity=1.9,priority=2.4},
+                [KIT.."tf-forge-portal.glb"]={offset={0,22,-4},color={1,.50,.20},radius=24,intensity=1.0,priority=3,music={energy=.35,pulse=.25}},
+                [KIT.."tf-crucible.glb"]={offset={0,38,0},color={1,.48,.14},radius=20,intensity=.5,priority=3.2,flicker=.15,music={energy=.35,pulse=.25}},
+                [KIT.."tf-forge-rib.glb"]={offset={0,14,0},color={1,.60,.26},radius=18,intensity=.7,priority=1.6,music={energy=.3,pulse=.2}},
+                [KIT.."tf-cut-gate.glb"]={offset={0,4,-2},color={1,.58,.24},radius=15,intensity=.7,priority=2.4},
                 [KIT.."tf-lava-pool-a.glb"]={offset={0,3,0},color={1,.34,.10},radius=34,intensity=2.0,priority=1.6,flicker=.12},
                 [KIT.."tf-lava-pool-b.glb"]={offset={0,3,0},color={1,.34,.10},radius=34,intensity=2.0,priority=1.6,flicker=.12},
                 [KIT.."tf-lava-fall.glb"]={offset={0,24,-4},color={1,.42,.14},radius=30,intensity=1.8,priority=1.3},
@@ -55,6 +55,9 @@ return {
                 [KIT.."tf-lamp-post.glb"]={offset={0,9,-2},color={1,.70,.38},radius=14,intensity=1.4,priority=1.0},
                 [KIT.."tf-beacon.glb"]={offset={0,1.6,0},color={1,.55,.18},radius=7,intensity=1.4,priority=.9},
                 [KIT.."tf-stack-a.glb"]={offset={0,70,0},color={1,.40,.12},radius=40,intensity=1.6,priority=1.1,flicker=.2},
+                -- the light axes (Sprint 6 T04-T02): gold in front of the hammer, storm blue in front of the shield; steady light, no music entry
+                [KIT.."tf-axis-hammer.glb"]={offset={0,5,5},color={1,.70,.30},radius=20,intensity=1.0,priority=1.8},
+                [KIT.."tf-axis-shield.glb"]={offset={0,9,4},color={.42,.64,1},radius=20,intensity=1.2,priority=1.8},
                 -- the works: floodlights over the yards, orange work light at the warehouses and tanks, the flare and the cooling tower glow in the valley
                 [KIT.."tf-floodlight-tower.glb"]={offset={0,22,-3},color={.72,.84,1},radius=30,intensity=2.2,priority=1.8},
                 [KIT.."tf-warehouse.glb"]={offset={0,5,-9},color={1,.62,.28},radius=22,intensity=1.6,priority=1.1},
