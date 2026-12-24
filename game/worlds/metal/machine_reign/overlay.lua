@@ -58,6 +58,10 @@ return {
                 -- the light axes (Sprint 6 T04-T02): gold in front of the hammer, storm blue in front of the shield; steady light, no music entry
                 [KIT.."tf-axis-hammer.glb"]={offset={0,5,5},color={1,.70,.30},radius=20,intensity=1.0,priority=1.8},
                 [KIT.."tf-axis-shield.glb"]={offset={0,9,4},color={.42,.64,1},radius=20,intensity=1.2,priority=1.8},
+                -- the Forge Stage (Sprint 6 T04-T03): gold on the hammer and the band, storm blue on the coils; steady light, far from the road; the low
+                -- priorities keep the shader's six slots for the beacons of the jump and the tunnel mouth (T04_T03_evidence/light_slots.py)
+                [KIT.."tf-forge-stage.glb"]={offset={0,24,20},color={1,.70,.30},radius=34,intensity=1.2,priority=1.3},
+                [KIT.."tf-storm-coil.glb"]={offset={0,26,8},color={.42,.64,1},radius=24,intensity=1.2,priority=.7},
                 -- the works: floodlights over the yards, orange work light at the warehouses and tanks, the flare and the cooling tower glow in the valley
                 [KIT.."tf-floodlight-tower.glb"]={offset={0,22,-3},color={.72,.84,1},radius=30,intensity=2.2,priority=1.8},
                 [KIT.."tf-warehouse.glb"]={offset={0,5,-9},color={1,.62,.28},radius=22,intensity=1.6,priority=1.1},

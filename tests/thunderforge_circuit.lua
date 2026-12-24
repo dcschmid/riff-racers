@@ -329,6 +329,63 @@ do
     for _,name in ipairs({'tf-forge-portal','tf-crucible','tf-cut-gate','tf-forge-rib','tf-axis-hammer','tf-axis-shield'}) do check(rule(name).intensity<=1.4,name..' throws no glare over the lines') end
 end
 
+-- The Forge Stage (Sprint 6 T04-T03): one hammer stage straight ahead of the Forge Drop with two shield arches and two storm coils, at least a road width from every road, steady light, nothing that moves.
+do
+    local rules=world.environment.lighting.rules
+    if not rules['assets/processed/metal/tf-forge-stage.glb'] then rules=require('game.worlds.metal.machine_reign.overlay').environment.lighting.rules end
+    local half={['tf-forge-stage']=28,['tf-storm-coil']=5.7,['tf-shield-arch']=9.8}      -- half the diagonal of the footprint at the scale of the group (1.2)
+    local count,stage={},nil
+    for _,item in ipairs(track.landmarks) do
+        local name=(item.asset or ''):match('([%w%-]+)%.glb$')
+        if half[name] then
+            count[name]=(count[name] or 0)+1
+            if name=='tf-forge-stage' then stage=item end
+            check(math.abs(item.scale[1]-1.2)<1e-6,name..' has the scale of the group')
+            local gap,width=1e9,0
+            for i,p in ipairs(points) do
+                local q=points[i%#points+1]
+                local dx,dz=q.x-p.x,q.z-p.z
+                local u=math.max(0,math.min(1,((item.position.x-p.x)*dx+(item.position.z-p.z)*dz)/(dx*dx+dz*dz)))
+                local d=math.sqrt((item.position.x-p.x-dx*u)^2+(item.position.z-p.z-dz*u)^2)-p.width/2-half[name]
+                if d<gap then gap,width=d,p.width end
+            end
+            check(gap>=width,name..' stands a road width beyond the edge of the road ('..string.format('%.1f',gap)..' m, road '..width..' m)')
+            check(not item.collision_boxes,name..' needs no collider out there')
+        end
+    end
+    check(count['tf-forge-stage']==1 and count['tf-storm-coil']==2 and count['tf-shield-arch']==2,'one stage, two coils, two arches')
+    for node=track.marks.drop_start+9,track.marks.drop_start+18 do                          -- the descent: the stage is ahead, its front turned to the driver
+        local p,q=points[node],points[node+1]
+        local ahead=math.atan2(q.x-p.x,q.z-p.z); local to=math.atan2(stage.position.x-p.x,stage.position.z-p.z)
+        local off=math.abs((to-ahead+math.pi)%(2*math.pi)-math.pi)
+        check(off<math.rad(25),'node '..node..' looks at the stage ('..string.format('%.0f',math.deg(off))..' degrees off)')
+        local front=math.abs((to+math.pi-stage.yaw+math.pi)%(2*math.pi)-math.pi)
+        check(front<math.rad(35),'node '..node..' sees the front of the stage ('..string.format('%.0f',math.deg(front))..' degrees)')
+    end
+    local portal
+    for _,item in ipairs(track.landmarks) do if (item.asset or ''):match('tf%-tunnel%-portal%.glb$') then portal=item end end
+    for node=track.marks.drop_start+2,track.marks.drop_start+24 do                          -- across the valley the tunnel portal stays in view past the coils (half a coil is 4.9 m, the chase camera 11 m behind the kart)
+        local p,q=points[node],points[node+1]
+        local l=math.sqrt((q.x-p.x)^2+(q.z-p.z)^2); local ex,ez=p.x-11*(q.x-p.x)/l,p.z-11*(q.z-p.z)/l
+        for _,item in ipairs(track.landmarks) do
+            if (item.asset or ''):match('tf%-storm%-coil%.glb$') then
+                local dx,dz=portal.position.x-ex,portal.position.z-ez
+                local u=((item.position.x-ex)*dx+(item.position.z-ez)*dz)/(dx*dx+dz*dz)
+                local side=math.abs((item.position.x-ex)*dz-(item.position.z-ez)*dx)/math.sqrt(dx*dx+dz*dz)
+                check(u<0 or u>1 or side>4.9,'node '..node..': '..item.id..' leaves the tunnel portal free ('..string.format('%.1f',side)..' m beside the sight line)')
+            end
+        end
+    end
+    for _,name in ipairs({'tf-forge-stage','tf-storm-coil'}) do
+        local r=rules['assets/processed/metal/'..name..'.glb']
+        check(r and not r.music and not r.flicker and r.intensity<=1.4,name..' is a steady light without glare')
+        check(r.priority<=(name=='tf-forge-stage' and 1.3 or .7),name..' takes no light slot from the beacons')
+    end
+    for _,entry in ipairs(require('game.worlds.metal.machine_reign.life')) do
+        check(not half[tostring(entry.asset):match('([%w%-]+)%.glb$') or tostring(entry.asset)],'no part of the stage is a life entry')
+    end
+end
+
 -- A bot lap: the baseline AI drives the whole circuit on the main route without a recovery, a hazard or a wall run, in a time that fits the design range.
 local result=harness.run({world=world,track=track,laps=2,max_time=320})
 check(result.finished,'the baseline bot finishes two laps')

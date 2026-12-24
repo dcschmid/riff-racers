@@ -1,8 +1,9 @@
 """THE LIGHT AXES (Sprint 6 T04-T02): the power metal language of the pit halls on the road. The storm and the forge stand opposite each other: the gold war hammer on the driver's left (+), the
-storm-blue shield with the white bolt on the right (-, the pit side), as pairs of masts across the start straight and the grid straight, and as a crest on the two pillars of the forge portal.
+storm-blue kite shield on the right (-, the pit side), as pairs of masts across the start straight and the grid straight, and as a crest on the two pillars of the forge portal.
 
 The masts stand still and carry a steady light (overlay.lua rules, no music entry, no blink): red and orange mean danger on this track, yellow a shortcut, blue the safe route, so the masts keep
-behind the barrier, out of every bend, ramp and hazard window. The ornaments are the plain shapes of `tf-garage` (diamond, hourglass, bars, chevrons), never letters or runes, and one bolt per shield.
+behind the barrier, out of every bend, ramp and hazard window. The ornaments are the plain shapes of `tf-garage` (diamond, hourglass, bars, chevrons), never letters or runes, and no bolt on a shield: a
+bolt in a round field is a fascist sign of the 1930s.
 """
 from layout_features import at
 

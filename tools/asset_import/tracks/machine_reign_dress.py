@@ -30,6 +30,7 @@ SIZE = {
     'tf-pit-cart': (1.1, .6), 'tf-pit-tyres': (1.6, 1.0), 'tf-pit-display': (1.6, .5), 'tf-loading-dock': (24.6, 6.6), 'tf-deck-support': (18.1, 5.0),
     **{'tf-sector-sign-%d' % i: (3.0, .7) for i in range(1, 9)},
     'tf-axis-hammer': (6.1, 3.0), 'tf-axis-shield': (5.4, 3.0), 'tf-forge-crest': (37.4, .9),          # the light axes (Sprint 6 T04-T02)
+    'tf-forge-stage': (44.0, 15.8), 'tf-storm-coil': (7.9, 8.2), 'tf-shield-arch': (14.0, 8.1),         # the Forge Stage (Sprint 6 T04-T03)
 }
 layout_props.SIZE.update(SIZE)
 FLAME_ASSET = 'flame-big'
@@ -110,6 +111,8 @@ def dress(P, ctx):
     yard.dress_yard(P, ctx)                                    # the works: last, so it only takes the room the landmarks and the mountain left
     from tracks import machine_reign_dress_life as background
     background.machines(P, ctx)                                # the cargo train and the ingot carts: far from the road, on whatever room is left
+    from tracks import machine_reign_dress_stage as hero
+    hero.stage(P, ctx)                                         # the Forge Stage in the valley ahead of the Forge Drop: last, so the seeded filler rules stay where they are
     return P
 
 

@@ -45,6 +45,12 @@ class PuddlePlaces(unittest.TestCase):
         for track, gone in (('machine_reign', {50, 62, 161, 219, 242, 257}), ('iron_chorus', {153, 166})):
             self.assertFalse(gone & {p['node'] for p in puddles[track]}, track)
 
+    def test_the_puddle_at_the_end_of_the_forge_drop_stays_on_the_edge(self):
+        """T04-T03 follow-up, rain races in the real engine (twelve karts, four laps), hard wall hits at nodes 134-160: puddle 154 at 4.64 m (radius 2.8) 6 in nine races, at 6.2 m (2.3) 21 in nine, at 7.0 m (1.8) 3 in eighteen,
+        at 8.2 m (1.2) none in eighteen. Most karts that graze it at 35 m/s end in the wall and the line reaches 6.2 m from the middle, so its inner edge stays at least 6.9 m out (18 m road)."""
+        puddle = next(p for p in json.loads((ROOT / 'game/content/foundation/weather.json').read_text())['puddles']['machine_reign'] if p['node'] == 154)
+        self.assertGreaterEqual(puddle['lateral'] - puddle['radius'], 6.9)
+
     def test_a_puddle_on_a_slope_is_reported(self):
         weather = json.loads((ROOT / 'game/content/foundation/weather.json').read_text())
         weather['puddles']['iron_chorus'][-1]['node'] = 153

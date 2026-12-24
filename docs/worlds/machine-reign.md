@@ -130,18 +130,22 @@ same seeds): 126 hard wall hits with them, 43 without. The planner's rules leave
 went the same day: 62 in the bend of the bridge plateau (8 hard hits in 18 races with it, 1 in nine without), 161 before the hammers and 219 in the second hairpin (32 of the 40 hits that were left in nine races). Eight puddles
 are left, the fewest `weather_content.py` allows: 70, 87, 105, 154, 178, 201, 229, 237. `tests/test_puddle_places.py` holds the six nodes, `weather_content.py` the slope limit on every track.
 
+Puddle 154 (end of the Forge Drop, T04-T03 follow-up) cannot go, eight is the minimum, and every free node of the planner lies in a bend that already threw karts out. It moved to the very edge of the road instead and became smaller:
+8.2 m from the middle with a radius of 1.2 m (was 4.64 / 2.8). Karts pass there at 35 m/s up to 6.2 m from the middle, and most of those that graze the water end in the wall. Hard hits behind it in engine races in the rain: 6 in nine
+at the old place, 21 in nine at 6.2 / 2.3, 3 in eighteen at 7.0 / 1.8, none in eighteen at the edge (`T04_T03_evidence/followup/`).
+
 **Not changed, on purpose.** The plan has no transition curves; the largest curvature steps are the changes of direction in the tunnel hairpins (R 21, nodes 199-208). Twelve karts drive them without touching a wall in the dry, and spirals do
 not fit the node spacing (tried on the Cathedral ring in C03-T01). The Hammer stays behind the bridge although the task's flow list names it first: moving it would be a new track.
 
 ## Light axes and forge light (Sprint 6 T04-T02, 2026-12-24)
 
-The power metal language of the pit halls (war hammer, round shield, plain geometric ornaments) now stands on the road, and the light tells one story: **gold is the forge, storm blue and electric white are the storm.** They stand opposite each other,
+The power metal language of the pit halls (war hammer, shield, plain geometric ornaments) now stands on the road, and the light tells one story: **gold is the forge, storm blue and electric white are the storm.** They stand opposite each other,
 gold always on the driver's left, blue on the right. `tools/asset_import/tracks/machine_reign_dress_axis.py` places everything; three areas, two changes each:
 
 | Area | 1 | 2 |
 | --- | --- | --- |
 | Entrance (nodes 1-22) | two mast pairs, `tf-axis-hammer` left and `tf-axis-shield` right, at z 77 and 178, 3.3 m behind the barrier line | a storm-blue pool on the rock at the foot of the Lightning Climb |
-| The Forge (105-118) | the light of the portal and the crucible rebuilt (below) | `tf-forge-crest` on the portal: a gold hammer on black iron and the bolt shield as two equal round plates on the pillars, ten ornaments along the arch, a gold and a blue pool in front of them |
+| The Forge (105-118) | the light of the portal and the crucible rebuilt (below) | `tf-forge-crest` on the portal: a gold hammer on a round plate of black iron on the left pillar, a storm-blue kite shield on the right one, ten ornaments along the arch, a gold and a blue pool in front of them |
 | Finish (250-282) | two mast pairs on the grid straight, z -211 and -146 | a storm-blue pool outside the last corner |
 
 **Forge light.** The portal pool lit asphalt and lines to the same orange, and on a wet road the portal, the crucible and the Furnace Cut gate threw a yellow-white glare over the line and the arrows. The glow of the forge comes from its emissive panels, so
@@ -149,7 +153,24 @@ the pools could shrink: portal 32 m / 2.8 at 12 m height -> 24 m / 1.0 at 22 m, 
 dry 1.1 -> 3.7, heavy rain 1.0 -> 2.4. Beyond 60 m in the rain the value is that of the unlit road, 2 to 5.
 
 **Rules.** The lights of the axes are steady: no music entry, no flicker, no blink (`tests/thunderforge_circuit.lua`). The lights of the masts and of the forge stay at an intensity of 1.4 or less, the four free pools at 1.6: stronger ones left a glare over the edge line in the rain. No coil stands at the road side (the coil is the
-warning of the Lightning Arc), no rune posts (those are Frostfire's). The ornaments are plain shapes, never letters or runes, and a shield carries one bolt. The right-hand masts leave the pit sign and the pit gantry free from 120 m on.
+warning of the Lightning Arc), no rune posts (those are Frostfire's). The ornaments are plain shapes, never letters or runes, and a shield never carries a bolt: the first version, a round blue shield with a white bolt in a pale ring, resembled the "flash and circle" of the British fascists of the 1930s and was replaced the same day (T04-T03 follow-up)
+by the kite shield with a cross band and a boss that also stands on the shield arches of the Forge Stage. The right-hand masts leave the pit sign and the pit gantry free from 120 m on.
+
+## The Forge Stage (Sprint 6 T04-T03, 2026-12-24)
+
+The hero setpiece of the Forge Drop: a war hammer 43 m tall stands on its handle in the valley, its head is the roof of a concert stage, the handle the back wall. `tf-forge-stage` with a fan platform under a shield arch (`tf-shield-arch`)
+on either side and a storm coil (`tf-storm-coil`) behind each arch, all at scale 1.2, placed by `tools/asset_import/tracks/machine_reign_dress_stage.py`.
+
+* **Site.** Measured, not guessed: a scan over the whole ground scored every free spot by how large, how central and for how many metres of road the chase camera sees it (rocks, halls and the road decks hide it). The winner is (-378, -328), straight
+  ahead of the descent: in full view for 195 m (nodes 135-155, 272 to 88 m away, never more than 38 degrees from the middle of the picture), on the longest stretch that had no landmark and no decision. A short second look comes from the approach to the Hammer jump, over the left ramp.
+* **Order.** The stage is placed last and only the two rock needles on its site give way. Placed before the filler rules it would have moved rocks and far buildings on the whole track, because they draw from seeded streams.
+* **Safety.** The nearest vertex is 23.7 m from the edge of the road (16 m wide there), so nothing has a collider. From no node does the group hide the road up to 150 m ahead or a warning point (hazard, ramp, landing, chevron, shortcut mouth) of the
+  next 250 m of the lap.
+* **Tunnel portal.** It stands behind the stage, seen across the valley from the whole descent. The coils stood beside the arches at first and the right one hid it; 18 m behind the front line of the stage they leave it free, and their heads still rise
+  over the arches from every node of the descent (`T04_T03_evidence/followup/portal_free.py`; `tests/thunderforge_circuit.lua` holds the sight line).
+* **Light.** Steady, no music entry, no flicker. The two rules have a low priority (1.3 and .7) on purpose: the shader has six light slots, and a higher one took them from the beacons of the jump and the tunnel mouth.
+* **Signs.** One hammer, never two crossed ones (the sign of a far-right group). The shields are kites with a cross band, without a bolt. The arches carry no lit strip, because the yellow chevrons of the bend stand in front of them.
+* The fan platforms are empty for now: people are the task of T04-T04.
 
 ## Audio
 

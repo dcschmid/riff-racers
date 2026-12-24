@@ -1,11 +1,11 @@
 {
   "c01_start": {
     "objects": 494,
-    "triangles": 122891
+    "triangles": 122742
   },
   "c02_climb": {
     "objects": 171,
-    "triangles": 25225
+    "triangles": 25076
   },
   "c03_climb": {
     "objects": 233,
@@ -25,7 +25,7 @@
   },
   "c07_cliff": {
     "objects": 102,
-    "triangles": 18273
+    "triangles": 18142
   },
   "c08_forge": {
     "objects": 486,
@@ -40,16 +40,16 @@
     "triangles": 21824
   },
   "c11_hammer": {
-    "objects": 213,
-    "triangles": 33668
+    "objects": 214,
+    "triangles": 37818
   },
   "c12_hammer": {
     "objects": 236,
     "triangles": 30784
   },
   "c13_tunnel": {
-    "objects": 496,
-    "triangles": 42802
+    "objects": 497,
+    "triangles": 44208
   },
   "c14_tunnel": {
     "objects": 172,
@@ -65,7 +65,7 @@
   },
   "c17_pit": {
     "objects": 94,
-    "triangles": 18446
+    "triangles": 18148
   },
   "c18_pit": {
     "objects": 325,
@@ -88,7 +88,7 @@
     "triangles": 7804
   },
   "far_sw": {
-    "objects": 36,
-    "triangles": 8632
+    "objects": 37,
+    "triangles": 10026
   }
 }

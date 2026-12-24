@@ -10312,21 +10312,6 @@
    ]
   },
   {
-   "id": "spire_19",
-   "asset": "assets/processed/metal/tf-rock-column-a.glb",
-   "position": {
-    "x": -404.982,
-    "y": 0.0,
-    "z": -362.981
-   },
-   "yaw": 3.732,
-   "scale": [
-    1.1424019623125725,
-    2.0110400398051342,
-    1.1424019623125725
-   ]
-  },
-  {
    "id": "spire_20",
    "asset": "assets/processed/metal/tf-rock-column-b.glb",
    "position": {
@@ -10384,21 +10369,6 @@
     1.599579968841681,
     2.0996654628124554,
     1.599579968841681
-   ]
-  },
-  {
-   "id": "spire_24",
-   "asset": "assets/processed/metal/tf-rock-column-c.glb",
-   "position": {
-    "x": -349.715,
-    "y": 0.0,
-    "z": -324.777
-   },
-   "yaw": 3.9393,
-   "scale": [
-    1.5758895300897788,
-    3.1032269382628406,
-    1.5758895300897788
    ]
   },
   {
@@ -12210,6 +12180,81 @@
     "z": 189.69
    },
    "yaw": 0.0
+  },
+  {
+   "id": "forge_stage_1",
+   "asset": "assets/processed/metal/tf-forge-stage.glb",
+   "position": {
+    "x": -378.084,
+    "y": 0.0,
+    "z": -328.18
+   },
+   "yaw": 5.825,
+   "scale": [
+    1.2,
+    1.2,
+    1.2
+   ]
+  },
+  {
+   "id": "shield_arch_1",
+   "asset": "assets/processed/metal/tf-shield-arch.glb",
+   "position": {
+    "x": -408.779,
+    "y": 0.0,
+    "z": -347.331
+   },
+   "yaw": 5.9996,
+   "scale": [
+    1.2,
+    1.2,
+    1.2
+   ]
+  },
+  {
+   "id": "shield_arch_2",
+   "asset": "assets/processed/metal/tf-shield-arch.glb",
+   "position": {
+    "x": -344.204,
+    "y": 0.0,
+    "z": -315.486
+   },
+   "yaw": 5.6505,
+   "scale": [
+    1.2,
+    1.2,
+    1.2
+   ]
+  },
+  {
+   "id": "storm_coil_1",
+   "asset": "assets/processed/metal/tf-storm-coil.glb",
+   "position": {
+    "x": -410.504,
+    "y": 0.0,
+    "z": -368.252
+   },
+   "yaw": 5.825,
+   "scale": [
+    1.2,
+    1.2,
+    1.2
+   ]
+  },
+  {
+   "id": "storm_coil_2",
+   "asset": "assets/processed/metal/tf-storm-coil.glb",
+   "position": {
+    "x": -326.557,
+    "y": 0.0,
+    "z": -326.853
+   },
+   "yaw": 5.825,
+   "scale": [
+    1.2,
+    1.2,
+    1.2
+   ]
   }
  ],
  "marks": {
@@ -12261,6 +12306,7 @@
   "assets/processed/metal/tf-forge-machine-c.glb",
   "assets/processed/metal/tf-forge-portal.glb",
   "assets/processed/metal/tf-forge-rib.glb",
+  "assets/processed/metal/tf-forge-stage.glb",
   "assets/processed/metal/tf-forge-wall-a.glb",
   "assets/processed/metal/tf-foundry-deck.glb",
   "assets/processed/metal/tf-garage.glb",
@@ -12327,12 +12373,14 @@
   "assets/processed/metal/tf-sector-sign-6.glb",
   "assets/processed/metal/tf-sector-sign-7.glb",
   "assets/processed/metal/tf-sector-sign-8.glb",
+  "assets/processed/metal/tf-shield-arch.glb",
   "assets/processed/metal/tf-sign-jump.glb",
   "assets/processed/metal/tf-silo-cluster.glb",
   "assets/processed/metal/tf-slag-heap.glb",
   "assets/processed/metal/tf-stack-a.glb",
   "assets/processed/metal/tf-stack-b.glb",
   "assets/processed/metal/tf-start-gate.glb",
+  "assets/processed/metal/tf-storm-coil.glb",
   "assets/processed/metal/tf-tank-farm.glb",
   "assets/processed/metal/tf-trestle.glb",
   "assets/processed/metal/tf-tunnel-portal.glb",
