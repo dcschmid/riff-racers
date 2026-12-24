@@ -1302,6 +1302,62 @@
     "factory": "env_crowd_tf_b",
     "track": "machine_reign"
   },
+  "crowd-tf-stand-a": {
+    "category": "environment",
+    "model": "assets/processed/metal/crowd-tf-stand-a.glb",
+    "material": "/game/render/crowd.material",
+    "factory": "env_crowd_tf_stand_a",
+    "track": "machine_reign"
+  },
+  "crowd-tf-stand-b": {
+    "category": "environment",
+    "model": "assets/processed/metal/crowd-tf-stand-b.glb",
+    "material": "/game/render/crowd.material",
+    "factory": "env_crowd_tf_stand_b",
+    "track": "machine_reign"
+  },
+  "crowd-tf-stand-c": {
+    "category": "environment",
+    "model": "assets/processed/metal/crowd-tf-stand-c.glb",
+    "material": "/game/render/crowd.material",
+    "factory": "env_crowd_tf_stand_c",
+    "track": "machine_reign"
+  },
+  "crowd-tf-stand-d": {
+    "category": "environment",
+    "model": "assets/processed/metal/crowd-tf-stand-d.glb",
+    "material": "/game/render/crowd.material",
+    "factory": "env_crowd_tf_stand_d",
+    "track": "machine_reign"
+  },
+  "crowd-tf-gallery-a": {
+    "category": "environment",
+    "model": "assets/processed/metal/crowd-tf-gallery-a.glb",
+    "material": "/game/render/crowd.material",
+    "factory": "env_crowd_tf_gallery_a",
+    "track": "machine_reign"
+  },
+  "crowd-tf-gallery-b": {
+    "category": "environment",
+    "model": "assets/processed/metal/crowd-tf-gallery-b.glb",
+    "material": "/game/render/crowd.material",
+    "factory": "env_crowd_tf_gallery_b",
+    "track": "machine_reign"
+  },
+  "crowd-tf-deck-a": {
+    "category": "environment",
+    "model": "assets/processed/metal/crowd-tf-deck-a.glb",
+    "material": "/game/render/crowd.material",
+    "factory": "env_crowd_tf_deck_a",
+    "track": "machine_reign"
+  },
+  "crowd-tf-deck-b": {
+    "category": "environment",
+    "model": "assets/processed/metal/crowd-tf-deck-b.glb",
+    "material": "/game/render/crowd.material",
+    "factory": "env_crowd_tf_deck_b",
+    "track": "machine_reign"
+  },
   "crowd-ff-a": {
     "category": "environment",
     "model": "assets/processed/metal/crowd-ff-a.glb",

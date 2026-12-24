@@ -138,7 +138,7 @@ TRACKS = {
         (30, 'smith', 'tee', 'top', dict(top=[(.10, .22, .50), (.95, .36, .03), (.25, .45, .75), CHAR], under=[LEATHER, (.10, .06, .045), BLACK], legs=[BLACK, DARKDENIM, CHAR]),
          ['short', 'long', 'pony', 'curls'], [None, 'bandana', 'horned', None], ['hammer', 'hammer', None, None]),
         (30, 'cape', 'bare', 'under', dict(top=[(.10, .22, .50), (.95, .36, .03), (.04, .07, .18), (.25, .45, .75)], under=[CHAR, (.25, .45, .75), BLACK, (.90, .93, 1.0)], legs=[BLACK, LEATHER, CHAR]),
-         ['long', 'long', 'pony', 'curls'], ['horned', 'horned', None], ['flag', 'hammer', None, None]),
+         ['long', 'long', 'pony', 'curls'], ['horned', 'horned', None], ['flag_tf', 'hammer', None, None]),
         (22, 'tee', 'tee', 'top', dict(top=[(.95, .36, .03), (.10, .22, .50), (.90, .93, 1.0), BLACK], under=[BLACK], legs=[BLACK, DENIM]),
          ['long', 'short', 'spiky', 'bob'], [None, None, 'horned', 'cap'], [None, None, 'stick'])],
         gear=[(.95, .36, .03), (.10, .22, .50)], cloth=[(.10, .22, .50), (.95, .36, .03)], trim=[(.62, .64, .70), (.35, .24, .15), (.90, .93, 1.0)], glow=[(.70, .88, 1.0), (1.0, .62, .20)], beard=.7),
@@ -275,6 +275,9 @@ RIOT_STAND = [(.65 + .85 * k, 2.72 - .95 * k, 2.52 - .95 * k, 'full' if k == 0 e
 RIOT_SMALL = [(.65 + .85 * k, 2.72 - .95 * k, 2.52 - .95 * k, 'full' if k == 0 else 'lite', *([4.2] if k == 0 else [])) for k in range(4)]
 RIOT_ALLEY = [(2.7, 2.35, 2.05, 'full', 6.4), (3.2, .35, .05, 'lite', 6.8), (3.2, -.95, -1.25, 'lite', 6.8)]
 FF_STAND = [(1.0, 2.45, 2.15, 'full'), (2.1, .65, .35, 'full'), (3.2, -1.15, -1.45, 'lite'), (4.3, -2.95, -3.25, 'lite')]     # Frostfire thermal station, 20 m
+TF_STAND = [(2.4 + k, 3.35 - 1.55 * k, 3.0 - 1.55 * k, 'full' if k == 0 else 'lite') for k in range(5)]                        # Thunderforge grandstand on its steel plateau, 20 m, five rows
+TF_GALLERY = [(.02, 2.5, 2.2, 'lite'), (.9, .85, .5, 'lite'), (1.8, -.85, -1.2, 'lite')]                                     # the panorama gallery over the gorge: never nearer than 40 m to a camera
+TF_DECK = [(0, 3.9, 3.5, 'lite'), (0, 2.6, 2.2, 'lite'), (0, 1.3, .9, 'lite'), (0, 0, -.4, 'lite', 5.6)]                      # the fans on the platforms beside the Forge Stage, 88 m and more from the road
 FANS = [(-1.62, .18, .22), (-.98, -.42, .10), (-.34, .30, -.08), (.36, -.30, .06), (1.0, .26, -.16), (1.66, -.34, -.24)]
 # name: (track, steps, metres from person to person, half width, the terrace model under them or None, for two stands: metres from one to the other along x and z)
 BLOCKS = {
@@ -292,12 +295,15 @@ BLOCKS = {
     **{'crowd-riot-pair-' + k: ('riot', RIOT_STAND, 1.02, 7.5, None, (17.8, z)) for k, z in (('a', .42), ('a2', .42), ('b', -.42))},     # two stands of a straight row in one model
     **{'crowd-riot-alley-' + k: ('riot', RIOT_ALLEY, 1.0, 6.8, None) for k in 'ab'},
     **{'crowd-ff-stand-' + k: ('ff', FF_STAND, 1.14, 9.2, None) for k in 'ab'},
+    **{'crowd-tf-stand-' + k: ('tf', TF_STAND, 1.10, 8.9, None) for k in 'abcd'},
+    **{'crowd-tf-gallery-' + k: ('tf', TF_GALLERY, 1.12, 9.2, None) for k in 'ab'},
+    **{'crowd-tf-deck-' + k: ('tf', TF_DECK, 1.10, 7.3, None) for k in 'ab'},
 }
 
 
 # the stands themselves, without people: baked into the circuit like every other landmark
 STANDS = {'cath-stand-a': 'stand_cath_a', 'cath-stand-b': 'stand_cath_b', 'cath-stand-arcade-a': 'stand_cath_arcade_a', 'cath-stand-arcade-b': 'stand_cath_arcade_b', 'cath-stand-arcade-c': 'stand_cath_arcade_c',
-          'ff-stand-a': 'stand_ff_a', 'ff-stand-b': 'stand_ff_b'}
+          'ff-stand-a': 'stand_ff_a', 'ff-stand-b': 'stand_ff_b', 'tf-stand-a': 'stand_tf_a', 'tf-stand-b': 'stand_tf_b', 'tf-gallery': 'stand_tf_gallery'}
 # the service buildings of the pit lanes and two landmarks of Cathedral Circuit, from track-modules.glb
 STANDS.update({f'{track}-{asset}': f'{node}_{track}' for asset, node in (('garage', 'garage'), ('pit-stand', 'pitstand')) for track in ('iron', 'cath', 'tf', 'ff')})
 STANDS.update({f'{track}-pit-bay-end': f'bayend_{track}' for track in ('iron', 'tf', 'ff')})

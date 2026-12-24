@@ -12255,6 +12255,96 @@
     1.2,
     1.2
    ]
+  },
+  {
+   "id": "main_stand_1",
+   "asset": "assets/processed/metal/tf-stand-a.glb",
+   "position": {
+    "x": 23.9,
+    "y": 0.0,
+    "z": -18.2
+   },
+   "yaw": -1.5708
+  },
+  {
+   "id": "main_stand_2",
+   "asset": "assets/processed/metal/tf-stand-b.glb",
+   "position": {
+    "x": 23.9,
+    "y": 0.0,
+    "z": -39.05
+   },
+   "yaw": -1.5708
+  },
+  {
+   "id": "main_stand_3",
+   "asset": "assets/processed/metal/tf-stand-a.glb",
+   "position": {
+    "x": 23.9,
+    "y": 0.0,
+    "z": -59.9
+   },
+   "yaw": -1.5708
+  },
+  {
+   "id": "main_stand_4",
+   "asset": "assets/processed/metal/tf-stand-b.glb",
+   "position": {
+    "x": 23.9,
+    "y": 0.0,
+    "z": -80.75
+   },
+   "yaw": -1.5708
+  },
+  {
+   "id": "main_stand_5",
+   "asset": "assets/processed/metal/tf-stand-a.glb",
+   "position": {
+    "x": 23.9,
+    "y": 0.0,
+    "z": 18.2
+   },
+   "yaw": -1.5708
+  },
+  {
+   "id": "main_stand_6",
+   "asset": "assets/processed/metal/tf-stand-b.glb",
+   "position": {
+    "x": 23.9,
+    "y": 0.0,
+    "z": 39.05
+   },
+   "yaw": -1.5708
+  },
+  {
+   "id": "main_stand_7",
+   "asset": "assets/processed/metal/tf-stand-a.glb",
+   "position": {
+    "x": 23.9,
+    "y": 0.0,
+    "z": 59.9
+   },
+   "yaw": -1.5708
+  },
+  {
+   "id": "panorama_gallery_1",
+   "asset": "assets/processed/metal/tf-gallery.glb",
+   "position": {
+    "x": -349.468,
+    "y": 28.5,
+    "z": 287.15
+   },
+   "yaw": -3.8223
+  },
+  {
+   "id": "panorama_gallery_2",
+   "asset": "assets/processed/metal/tf-gallery.glb",
+   "position": {
+    "x": -365.025,
+    "y": 28.5,
+    "z": 271.593
+   },
+   "yaw": -4.0317
   }
  ],
  "marks": {
@@ -12309,6 +12399,7 @@
   "assets/processed/metal/tf-forge-stage.glb",
   "assets/processed/metal/tf-forge-wall-a.glb",
   "assets/processed/metal/tf-foundry-deck.glb",
+  "assets/processed/metal/tf-gallery.glb",
   "assets/processed/metal/tf-garage.glb",
   "assets/processed/metal/tf-ground-slag-a.glb",
   "assets/processed/metal/tf-ground-slag-b.glb",
@@ -12379,6 +12470,8 @@
   "assets/processed/metal/tf-slag-heap.glb",
   "assets/processed/metal/tf-stack-a.glb",
   "assets/processed/metal/tf-stack-b.glb",
+  "assets/processed/metal/tf-stand-a.glb",
+  "assets/processed/metal/tf-stand-b.glb",
   "assets/processed/metal/tf-start-gate.glb",
   "assets/processed/metal/tf-storm-coil.glb",
   "assets/processed/metal/tf-tank-farm.glb",

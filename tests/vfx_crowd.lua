@@ -66,7 +66,8 @@ check(data.tracks.default.atmosphere==nil,"no crowd profile on the default entry
 -- 2. Areas: every block is in exactly one area; the tribunes are what the track data puts together (measured, pinned).
 -- (since 2026-12-23 every stand has its own people: 28 to 54 entries on the tracks with grandstands, and no block swings any more. Razorline Riot's stands follow each other all round the lap: its gap is 28 m, with
 --  the 45 m of the other tracks 46 of its 54 blocks were ONE area, and a cheer at one place silenced the whole lap for the cooldown)
-local AREAS={iron_chorus={entries=44,blocks=44,areas=9},razorline_riot={entries=54,blocks=54,areas=23},cathedral_of_ash={entries=31,blocks=31,areas=9},machine_reign={entries=10,blocks=10,areas=6},frostfire_run={entries=28,blocks=28,areas=23}}
+-- (Sprint 6 T04-T04: the same 28 m on Thunderforge since its main grandstand: with 45 m ten of its 21 blocks, the terraces and the stand before the gate, were ONE area)
+local AREAS={iron_chorus={entries=44,blocks=44,areas=9},razorline_riot={entries=54,blocks=54,areas=23},cathedral_of_ash={entries=31,blocks=31,areas=9},machine_reign={entries=21,blocks=21,areas=15},frostfire_run={entries=28,blocks=28,areas=23}}
 local states={}
 for _,id in ipairs(IDS) do
     local items=crowd_items(id)

@@ -170,7 +170,25 @@ on either side and a storm coil (`tf-storm-coil`) behind each arch, all at scale
   over the arches from every node of the descent (`T04_T03_evidence/followup/portal_free.py`; `tests/thunderforge_circuit.lua` holds the sight line).
 * **Light.** Steady, no music entry, no flicker. The two rules have a low priority (1.3 and .7) on purpose: the shader has six light slots, and a higher one took them from the beacons of the jump and the tunnel mouth.
 * **Signs.** One hammer, never two crossed ones (the sign of a far-right group). The shields are kites with a cross band, without a bolt. The arches carry no lit strip, because the yellow chevrons of the bend stand in front of them.
-* The fan platforms are empty for now: people are the task of T04-T04.
+* The fan platforms carry people since T04-T04 (next section).
+
+## The audience (Sprint 6 T04-T04, 2026-12-24)
+
+1,033 people instead of 340. The new ones stand where the lap had nothing to look at, placed by `tools/asset_import/tracks/machine_reign_dress_stands.py`, last of all in `dress()`, so no seeded filler rule moves.
+
+| Place | What | People | Distance |
+|---|---|---|---|
+| Main grandstand, left of the start straight | seven covered segments (`tf-stand-a` with a war hammer on the gable, `tf-stand-b` with a shield), four before the gate along the grid, three after it, opposite the pit halls | 512 | nearest vertex 6.9 m from the edge of the road, 2.9 m behind the barrier |
+| Panorama gallery, outside the bend of the bridge plateau | two halves of `tf-gallery` in a shallow arc on lattice towers 28.5 m high, the deck 6 m above the road | 91 | 23.7 m |
+| Platforms beside the Forge Stage | `crowd-tf-deck-a / -b` on the two `tf-shield-arch` | 90 | 88 m and more from the camera on the descent |
+| Eight terraces and two trestles (LOOK-01) | unchanged places; the white bolt on their shields became the band and boss of the light axes | 340 | as before |
+
+* **No clones.** Four different crowds share the seven segments, and no two neighbours are the same; every person has their own beat, height and movement (`docs/crowd-lod.md`).
+* **Safety.** No collider: a kart cannot reach any of it. Every block of people is more than 30 m from steam, arc, rock fall, hammer and open fire. `crowd_contract.py` tests the whole surface against road, shortcuts and pit lane.
+* **Sight.** From no node does a stand hide the road up to 150 m ahead or a warning point of the next 250 m. The yellow bend boards of the plateau stand in front of the dark gap between the gallery towers, below the people.
+* **Light.** The stands glow by themselves (lamp bars and spots with an emissive surface) and have **no light rule**: tried, and seen from nodes 63 to 67 the gallery took the slots of the two beacons at the mouth of the Broken Bridge (six light slots per frame).
+* **Windsock.** The first windsock moved 42 m down the straight; it hung in front of the last segment.
+* **Signs.** Hammer or shield alone, diamonds, hourglasses, chevrons and bars. The flags of the fans carry a diamond; the shared flag of the other tracks has a bolt, which Thunderforge does not use on cloth or shields.
 
 ## Audio
 

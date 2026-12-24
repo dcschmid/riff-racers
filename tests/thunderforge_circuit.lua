@@ -386,6 +386,51 @@ do
     end
 end
 
+-- The audience (Sprint 6 T04-T04): a filled main grandstand of seven segments on the left of the line, the panorama gallery outside the bend of the plateau, fans on both platforms at the stage.
+-- Every block of people belongs to a stand, no neighbour is its twin, all of them are behind the barrier and far from steam, arc, rock fall and hammer, and nothing of it is a collider.
+do
+    local people,stands={},{}
+    for _,e in ipairs(require('game.worlds.metal.machine_reign.life')) do if e.asset:find('^crowd%-tf%-') then people[e.id]=e end end
+    local count={}
+    for _,item in ipairs(track.landmarks) do
+        local kind=item.id:match('^(main_stand)_%d+$') or item.id:match('^(panorama_gallery)_%d+$') or item.id:match('^(shield_arch)_%d+$')
+        if kind then
+            count[kind]=(count[kind] or 0)+1;stands[#stands+1]={item=item,kind=kind}
+            local e=people[item.id..'_people']
+            check(e,item.id..' is not empty')
+            check(math.abs(e.position[1]-item.position.x)<.01 and math.abs(e.position[3]-item.position.z)<.01 and math.abs(e.yaw-item.yaw)<.001,'the people of '..item.id..' stand on it')
+            check(math.abs(e.position[2]-(item.position.y+(kind=='shield_arch' and 9.6 or 0)))<.01,'the people of '..item.id..' stand on its deck, not in it')
+            check(not item.collision_boxes,item.id..' needs no collider')
+            check(not e.environment_animation,'the people of '..item.id..' move one by one, not as a block')
+        end
+    end
+    check(count.main_stand==7 and count.panorama_gallery==2 and count.shield_arch==2,'seven segments, two halves of the gallery, two platforms')
+    for _,s in ipairs(stands) do
+        local p=s.item.position
+        if s.kind=='main_stand' then
+            check(p.x-5.96>=points[1].width/2+track.shoulder+2.5,s.item.id..' stands behind the barrier with room for a kart that climbs it')
+            check(math.abs(p.x)<30 and p.z>-95 and p.z<75 and math.abs(p.z)>14,s.item.id..' looks at the grid and leaves the gate free')
+            check(math.abs(p.z-77)>13,s.item.id..' leaves the hammer mast free')
+        end
+        for _,o in ipairs(stands) do
+            if o~=s and o.kind==s.kind and math.sqrt((o.item.position.x-p.x)^2+(o.item.position.z-p.z)^2)<24 then
+                check(people[o.item.id..'_people'].asset~=people[s.item.id..'_people'].asset,s.item.id..' and '..o.item.id..' are no twins')
+            end
+        end
+    end
+    local danger=0
+    for _,h in ipairs(require('game.worlds.metal.machine_reign.life')) do                   -- steam, arc, rock fall, hammer, open fire
+        if h.asset:find('^tf%-steam') or h.asset:find('^tf%-vent') or h.asset:find('^tf%-arc') or h.asset:find('^tf%-rock%-fall') or h.asset:find('^tf%-hammer%-head') or h.asset:find('^flame') then
+            danger=danger+1
+            for id,e in pairs(people) do
+                local d=math.sqrt((e.position[1]-h.position[1])^2+(e.position[3]-h.position[3])^2)
+                check(d>30,id..' keeps clear of '..h.id..' ('..string.format('%.0f',d)..' m)')
+            end
+        end
+    end
+    check(danger>=14,'the dangerous things are found ('..danger..')')
+end
+
 -- A bot lap: the baseline AI drives the whole circuit on the main route without a recovery, a hazard or a wall run, in a time that fits the design range.
 local result=harness.run({world=world,track=track,laps=2,max_time=320})
 check(result.finished,'the baseline bot finishes two laps')

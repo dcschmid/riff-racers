@@ -17,7 +17,7 @@ import track_paths                                                    # noqa: E4
 from glb import GLB                                                   # noqa: E402
 from track_geometry import pit_clearance, segments                    # noqa: E402
 
-SPECTATORS = re.compile(r'^(crowd-|grandstand-|riot-stand|riot-alley-stand|cath-stand|ff-stand)')
+SPECTATORS = re.compile(r'^(crowd-|grandstand-|riot-stand|riot-alley-stand|cath-stand|ff-stand|tf-stand|tf-gallery)')
 SPACING, CELL = .5, 20.0
 BELOW, ABOVE = .5, 3.0            # the height a corridor takes: from just under the road to above a kart and its driver
 # Budgets per track (docs/crowd-lod.md): a little above the largest values of today's five tracks. A block of the moving crowd is one draw call, a built-in stand none. Raised on 2026-12-23, when the people left the
