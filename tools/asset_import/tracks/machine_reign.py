@@ -162,10 +162,11 @@ def features(ctx):
             dict(id='thunder_boost', node=ctx.node_after(m['thunder_straight'], 24), radius=5, strength=8, duration=1.0),
             dict(id='final_boost', node=m['last_corner'] + 5, radius=4, strength=9, duration=1.0)]
     hammer = m['hammer_ramp']
+    # ANVIL HOP, jump J2 (Sprint 6 T04-T08): the risk ramp leaps over a service platform with an anvil (machine_reign_dress_cuts.anvil_hop), the free strip between the ramps is the way round
     # THE HAMMER: the safe ramp is wide and low, the risky one narrow, high and long (the left one on the driver's side that the concept card shows); both land on the long flat run
     ramps = [dict(id='hammer_normal', variant='normal', node=hammer, offset=-5.5, length=9, width=9.0, height=2.6, impulse=8.2),
              dict(id='hammer_risk', variant='risk', node=hammer, offset=6.0, length=12, width=5.0, height=4.6, impulse=11.6)]
-    landing = [dict(id='hammer_risk_landing', ramp='hammer_risk', node=hammer, offset=6.0, width=8.0, start=40.0, finish=64.0, quality='perfect', boost_strength=9, boost_duration=1.0),
+    landing = [dict(id='hammer_risk_landing', ramp='hammer_risk', node=hammer, offset=6.0, width=8.0, start=40.0, finish=64.0, quality='perfect', boost_strength=9, boost_duration=.5),      # half a second: the hairpin starts 4 m behind the zone (Sprint 6 T04-T08)
                dict(id='hammer_normal_landing', ramp='hammer_normal', node=hammer, offset=-5.5, width=10.0, start=22.0, finish=46.0, quality='clean', boost_strength=0, boost_duration=0)]
     bridge = cuts.bridge(ctx)
     furnace = cuts.furnace(ctx)

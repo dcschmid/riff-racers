@@ -321,13 +321,13 @@ def highlights_machine_reign(L):
     s.append(chase('furnace_cut', 'Anvil Passage', 'Anvil Passage corridor', 'Behind and above the kart in the cut', (2.5, 3.2, -9), (0, 0.8, 10), dict(review_route='furnace_cut:6', review_speed=20), freeze=0.8))
     s.append(chase('forge_drop', 'Forge Drop', 'Forge Drop steep descent', 'Raised chase view down the steep run', (-3, 5.0, -12), (0, -1.0, 10), dict(review_node=140, review_speed=26), freeze=0.8))
     hr = dict(review_node=183, review_speed=26, review_lane=6.0)
-    s.append(chase('hammer_front_low', 'Hammer jump, front low', 'The Hammer risk ramp', 'Low front view of the leap', (3.5, -3.4, 11), (0, 0.6, 0), hr, fov=46, freeze=2.6))
-    s.append(chase('hammer_side', 'Hammer jump, side', 'The Hammer risk ramp', 'Side view of the leap', (10.5, -3.0, 3.5), (0, 0.4, 1.5), hr, fov=44, freeze=2.6))
+    s.append(chase('hammer_front_low', 'Anvil Hop, front low', 'Anvil Hop risk ramp', 'Low front view of the leap', (3.5, -3.4, 11), (0, 0.6, 0), hr, fov=46, freeze=2.6))
+    s.append(chase('hammer_side', 'Anvil Hop, side', 'Anvil Hop risk ramp', 'Side view of the leap', (10.5, -3.0, 3.5), (0, 0.4, 1.5), hr, fov=44, freeze=2.6))
     s.append(chase('hammer_press', 'Hammer presses', 'The Hammer press gauntlet', 'Low chase view toward the hammers', (4, 2.4, -10), (0, 2.0, 12), dict(review_node=161, review_speed=16, review_clock='1.5'), freeze=1.2))
     s.append(chase('tunnel_cut', 'Maintenance tunnel', 'Maintenance tunnel shortcut', 'Behind the kart in the tunnel', (2.2, 2.2, -8), (0, 1.0, 10), dict(review_route='maintenance_cut:4', review_speed=18), freeze=0.8, fov=60))
     s.append(chase('tunnel_hairpin', 'Tunnel hairpin', 'Hairpin beside the maintenance tunnel', 'Raised outside view into the hairpin', (-12, 7, -8), (4, 0.5, 14), dict(review_node=192, review_speed=22), freeze=1.4))
     s.append(chase('thunder_run', 'Thunder Run', 'Thunder Run S-bends', 'Raised chase view downhill', (4, 3.8, -11), (0, 0.5, 10), dict(review_node=236, review_speed=28), freeze=0.8))
-    s.append(chase('bonus_hammer_rain', 'Hammer jump in heavy rain', 'The Hammer risk ramp', 'Low front view of the leap (heavy rain)', (3.5, -3.4, 11), (0, 0.6, 0), hr, fov=46, freeze=2.6, weather='heavy_rain', preroll=14))
+    s.append(chase('bonus_hammer_rain', 'Anvil Hop in heavy rain', 'Anvil Hop risk ramp', 'Low front view of the leap (heavy rain)', (3.5, -3.4, 11), (0, 0.6, 0), hr, fov=46, freeze=2.6, weather='heavy_rain', preroll=14))
     s.append(shot('bonus_portal_rain', 'The Forge portal in heavy rain', 'The Forge portal', 'Low wide view of the portal (heavy rain)',
                   spec((-500, 32, 90), (-541, 36, 49), fov=62, freeze=0.8, preroll=14), review=dict(review_node=104, review_speed=20), weather='heavy_rain'))
     s.append(shot('blast_furnace', 'Blast furnace', 'Blast furnace and crucible', 'Wide landscape shot of the forge complex',

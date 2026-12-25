@@ -1565,6 +1565,14 @@
       "source": "Modelled in the live Blender MCP session (Sprint 6 T04-T07), own geometry, no third-party geometry, no download, no generated image, no generator script, no asset library; the lettering is Blender's built-in font converted to a mesh; no .blend master written (the GLB is the source of truth, as for the rest of the Thunderforge kit)",
       "output": "assets/processed/metal/{tf-thunder-landing,tf-bridge-broken-b}.glb",
       "modifications": "The landing of the Thunder Drop, jump J1 of Thunderforge. tf-thunder-landing, 12.1 x 13.8 x 18.4 m (626 triangles): the head of the abutment under the landing edge with a yellow and black warning band, a painted landing field in storm blue with a white touch-down line, a lightning bolt and two arrows, low side chords with a blue light line, a gold lightning bolt on each side of the edge and a gate with the name THUNDER DROP behind the field. It takes the place of tf-bridge-broken-a, whose striped bar and lamps stood across the landing. tf-bridge-broken-b (360 instead of 480 triangles): ten loose blocks that hung in the air beside the broken ends are removed and its two red lamps moved 0.95 m outward, off the line of a kart at the edge of the ramp, onto the steel posts."
+    },
+    {
+      "id": "thunderforge-anvil-hop-t04-t08",
+      "creator": "Project contributors",
+      "license": "LicenseRef-Project-Original",
+      "source": "Modelled in the live Blender MCP session (Sprint 6 T04-T08), own geometry, no third-party geometry, no download, no generated image, no generator script, no asset library; the lettering is Blender's built-in font converted to a mesh; no .blend master written (the GLB is the source of truth, as for the rest of the Thunderforge kit)",
+      "output": "assets/processed/metal/{tf-anvil-hop,tf-hop-landing,tf-hop-landing-safe,tf-hammer-gantry}.glb",
+      "modifications": "The Anvil Hop, jump J2 of Thunderforge. tf-anvil-hop, 12.5 x 6.0 x 2.5 m (1,478 triangles): a service platform that the loading dock reaches out over the risk lane, tapering girders on two posts and struts behind the barrier, hazard bands, an anvil with a hot bar near the tip, a coal basket and a tool chest behind a railing at the dock. tf-hop-landing (8 x 24 m, 46 triangles): the painted field of the perfect landing, an anvil where the karts touch down, arrows, four brake bars before the hairpin. tf-hop-landing-safe (9.8 x 24 m, 24 triangles): the outline of the clean landing with two arrows. tf-hammer-gantry (2,808 instead of 3,032 triangles): the board between RISK and SAFE carries ANVIL HOP in two lines of 1.6 m instead of HAMMER, the boards are matt and dark instead of reflecting metal, the letters and arrows are dimmed so that they no longer melt into a glow, the end caps no longer lie in one plane with the beam."
     }
   ]
 }

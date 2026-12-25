@@ -42,8 +42,8 @@ All three are telegraphed by sign boards and mouth beacons; the only obstacles i
 ## Jumps (twin ramps with landing zones)
 
 * **Thunder Drop** (J1, ramp `bridge_kicker`) on the Stormwalk Connector: down from the broken bridge onto a painted landing field, 1.9 m below the lip. Optional: the loop around the gorge is the way without a jump (see "The Thunder Drop").
-* **The Hammer** after the long straight: `hammer_normal` (offset -5.5, 9 m wide, 2.6 m high, impulse 8.2) is the safe wide low ramp, `hammer_risk` (offset +6.0, 5 m wide, 4.6 m high, impulse 11.6) the narrow high line over the
-  gap, farther and 0.5-1 s faster. Landing zones `hammer_normal_landing` (22-46 m, clean) and `hammer_risk_landing` (40-64 m, perfect, boost 9 for 1 s). The Hammer gantry with its beacons and trestles stands over both ramps and says which is which.
+* **Anvil Hop** (J2, the twin ramps of The Hammer, node 188) after the long straight: `hammer_normal` (offset -5.5, 9 m wide, 2.6 m high, impulse 8.2) is the safe wide low service ramp, `hammer_risk` (offset +6.0, 5 m wide, 4.6 m high, impulse 11.6)
+  the narrow high line over the service platform. Landing zones `hammer_normal_landing` (22-46 m, clean) and `hammer_risk_landing` (40-64 m, perfect, boost 9 for 0.5 s). Optional: a free strip of 4.5 m between the ramps is the way without a jump (see "The Anvil Hop").
 
 ## Pit lane (the Foundry Service Lane)
 
@@ -263,6 +263,30 @@ Its light is steady and storm blue; the red lamps of the lip (`tf-bridge-broken-
 
 Checks: `tests/test_thunder_drop.py` (geometry, the flight at 501 speeds and 5 tick phases, nothing in the flight), `tools/validation/cut_probe.py` (`short_12`, `short_15`, `clear_17`; the result line has `lift=`, limit 0.4 m for this track), `cut_probe` key `trace=1` for the flight per tick.
 
+## The Anvil Hop (Sprint 6 T04-T08, 2026-12-25)
+
+The second jump of the lap, independent of the Thunder Drop: the existing twin ramps `hammer_normal` / `hammer_risk` at node 188 on the main road, about half a lap behind J1. The ids, both ramps, gates, respawns and the AI are unchanged; the section of the road is still called The Hammer.
+
+**The skill it asks for.** Thunder Drop: enough speed. Anvil Hop: a narrow ramp (5 m) at 20 m/s or more, taken straight, and then braking for the hairpin that starts 4 m behind the landing. Three ways, side by side: risk ramp, free strip (4.5 m, no jump), service ramp (9 m wide).
+
+**What was wrong.** The perfect landing paid 9 m/s for a whole second. A kart touches down 43 to 47 m behind the ramp and the hairpin starts at 68 m, so the push lasted into the bend: 32 m/s at the turn-in instead of 24. On a wet road all nine karts of a series that
+kept their line hit the outer wall at node 197 with 9 to 27 m/s. **Now the push lasts 0.5 s** (`hammer_risk_landing.boost_duration`, confirmed by the owner on 2026-12-25, O-99): one of 24 hits that wall. The gain over the free strip stays 0.1 s in the dry and drops from 0.3 to 0.2 s in heavy rain, because a driver who brakes in time could hardly use the second half anyway:
+
+| Node 180 to 215, gamepad, a driver who brakes in time (mean of three) | Before | Now |
+|---|---|---|
+| dry: risk ramp / free strip / service ramp | 11.3 / 11.4 / 11.7 s | 11.3 / 11.4 / 11.7 s |
+| heavy rain: risk ramp / free strip / service ramp | 11.9 / 12.3 / 12.8 s | 12.1 / 12.3 / 12.6 s |
+
+9 m/s for 0.65 s and 7 m/s for 0.6 s were tried too: the first still hit the wall, the second was no better than 9 for 0.5.
+
+**What the driver sees.** `tf-anvil-hop`: the loading dock on the left reaches over the risk lane with a service platform, 3.4 m clear, with an anvil on it whose top (5.5 m) shows above the lip of the ramp. It has no collider and needs none: in 50 flights from 5.5 to
+25 m/s (nobody is faster at the lip) the wheels passed at least 0.45 m above it, and nothing of it hangs over the free strip. The gate 30 m before the ramps (`tf-hammer-gantry`) carries the name ANVIL HOP between RISK and SAFE; its boards are matt and dark, its letters dimmed and its light is gone,
+because it washed the boards out and lay as a white patch on the wet road. Painted fields (`landing_mark_1/2`: `tf-hop-landing`, `tf-hop-landing-safe`) replace the generic strips: an anvil where the karts touch down, arrows, four brake bars before the hairpin.
+
+Known: a kart that crawls up the risk ramp with 5.5 m/s clears the anvil, but its camera brushes it for a moment. In heavy rain a late change of lane can slide into the cheek of the risk ramp (single runs before and after); who lines up 70 m before it does not (0 of 6).
+
+Checks: `tests/test_anvil_hop.py`, `tests/thunderforge_circuit.lua` (the twin ramps), gamepad runs in the engine (`T04_T08_evidence/pads.py`, `over.py`).
+
 ## Audio
 
 `game/content/audio/worlds/machine_reign.json`: ten zones keyed by the section ids (`pit start climb bridge cliff forge drop hammer tunnel thunder`): outside (wind, gusts, a factory hum), the forge interior (machinery, steam, fire crackle, cavern drone)
@@ -273,7 +297,7 @@ and the tunnel (rumble, drone, hum); emitters for the crucible, the lava lake, t
 
 * AI: the shared route logic decides by skill (`shortcut_usage`, `drift_skill`); `ai_min_speed` keeps it from taking the Stormwalk Connector too slow. The Maintenance Tunnel entry was reshaped (switchback dogleg with a corridor) after the AI could not enter the
   first version. The Hammer is chosen like the other twin ramps.
-* Camera: `camera.jump_follow=6` for the bridge and the Hammer.
+* Camera: `camera.jump_follow=6` for the bridge and the Anvil Hop.
 * Respawn: see above; recovery after a fall from the Stormwalk Connector returns to the start of the loop (`fall_node`, since Sprint 6 T04-T06), not to `bridge_landing`. Checkpoints: gates are 85 m apart outside the route windows; the routes' `confirm_gate` (3 for the two corridors, 6 for the Stormwalk Connector since 2026-12-23: the first gate that lies wholly beside the road) keep incidental passes from counting.
 
 ## Progression and challenges

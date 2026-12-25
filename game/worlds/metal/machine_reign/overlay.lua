@@ -47,7 +47,9 @@ return {
                 [KIT.."tf-lava-pool-a.glb"]={offset={0,3,0},color={1,.34,.10},radius=34,intensity=2.0,priority=1.6,flicker=.12},
                 [KIT.."tf-lava-pool-b.glb"]={offset={0,3,0},color={1,.34,.10},radius=34,intensity=2.0,priority=1.6,flicker=.12},
                 [KIT.."tf-lava-fall.glb"]={offset={0,24,-4},color={1,.42,.14},radius=30,intensity=1.8,priority=1.3},
-                [KIT.."tf-hammer-gantry.glb"]={offset={0,13,-3},color={.55,.72,1},radius=24,intensity=2.0,priority=2.6,music={energy=.35,pulse=.25}},
+                -- no light on tf-hammer-gantry, the gate of the Anvil Hop (Sprint 6 T04-T08): its letters light themselves; the old one (2.0 with the music pulse) washed the boards out and lay as a
+                -- white patch on the wet road in front of the jump. The service platform behind the lip of the risk ramp has a warm forge light on the anvil
+                [KIT.."tf-anvil-hop.glb"]={offset={-3.7,7.5,-3.5},color={1,.62,.28},radius=11,intensity=1.0,priority=1.9},
                 [KIT.."tf-tunnel-portal.glb"]={offset={0,8,-6},color={1,.60,.26},radius=14,intensity=1.0,priority=2.5},
                 -- the landing of the Thunder Drop (Sprint 6 T04-T07): storm blue on the landing field, the red light of the lip stays behind; steady, in the slot of the old far truss
                 [KIT.."tf-thunder-landing.glb"]={offset={0,4,-4},color={.42,.64,1},radius=15,intensity=1.15,priority=2.2},

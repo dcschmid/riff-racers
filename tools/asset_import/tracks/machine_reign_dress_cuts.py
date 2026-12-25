@@ -6,7 +6,7 @@ from layout_life import entry
 from layout_props import face_yaw
 from track_geometry import main_distance
 from tracks import machine_reign_cuts as cuts
-from tracks.machine_reign_dress import stations
+from tracks.machine_reign_dress import stations, walk
 
 PIER_H = 22.05
 
@@ -99,6 +99,7 @@ def hammer(P, ctx):
     P.at_node('hammer_beacon', 'tf-beacon', r, -P.edge(r) + .6, along=-8.0, face='road', spans=True)
     P.at_node('hammer_beacon', 'tf-beacon', r, P.edge(r) - .6, along=-8.0, face='road', spans=True)
     loading_docks(P, ctx, r)
+    anvil_hop(P, ctx, r)
 
 
 DOCK_FRONT = 4.3               # metres from the origin of tf-loading-dock to its front edge (measured from the GLB: +Z is the front)
@@ -122,6 +123,22 @@ def loading_docks(P, ctx, r):
         for along in (-4.5, 8.5):
             P.at_node('dock_trestle', 'tf-trestle', r, side * (P.edge(r) + DOCK_GAP + DOCK_DEPTH / 2 - 1.2), along=along, face='road', ground=True, spans=True,
                       scale=[.75, (y - .5) / TRESTLE_REACH, 1.0])
+
+
+HOP_ALONG = 10.6               # middle of the service platform behind the ramp node, 4.6 m behind the lip of the risk ramp
+HOP_LATERAL = 9.7              # its middle, driver's left: the tip hangs 3.6 m from the middle of the road (free strip: up to 3.5 m), the foot stands behind the barrier at the front of the loading dock
+LANDING_MARK = {'hammer_risk': 'tf-hop-landing', 'hammer_normal': 'tf-hop-landing-safe'}      # painted fields, 24 m long like the zones
+
+
+def anvil_hop(P, ctx, r):
+    """ANVIL HOP (Sprint 6 T04-T08), jump J2: the loading dock on the driver's left reaches over the risk lane with a service platform that carries an anvil, 3.4 m clear above the road, top of the
+    anvil 5.5 m. Every kart that is thrown by the risk ramp flies over it (with throttle from 5.5 m/s, without from 6), so it needs no collider (tests/test_anvil_hop.py). The landing
+    zones are painted on the deck (`landing_mark_*` replaces the generic strips of circuit_features.landing_strips): an anvil where the karts touch down, arrows, and brake bars before the hairpin."""
+    P.at_node('anvil_hop', 'tf-anvil-hop', r, HOP_LATERAL, along=HOP_ALONG, face='forward', spans=True)
+    for z in P.track['landing_zones']:
+        if z['ramp'] in LANDING_MARK:
+            node, along = walk(ctx, z['node'], (z['start'] + z['finish']) / 2)
+            P.at_node('landing_mark', LANDING_MARK[z['ramp']], node, z['offset'], along=round(along, 3), face='forward', spans=True)
 
 
 def seal_mouths(P, ctx):

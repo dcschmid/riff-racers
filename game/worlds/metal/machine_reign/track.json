@@ -2250,7 +2250,7 @@
    "finish": 64.0,
    "quality": "perfect",
    "boost_strength": 9,
-   "boost_duration": 1.0
+   "boost_duration": 0.5
   },
   {
    "id": "hammer_normal_landing",
@@ -5873,6 +5873,36 @@
     1.0706703910614526,
     1.0
    ]
+  },
+  {
+   "id": "anvil_hop_1",
+   "asset": "assets/processed/metal/tf-anvil-hop.glb",
+   "position": {
+    "x": -306.213,
+    "y": 11.999,
+    "z": -243.785
+   },
+   "yaw": -3.1416
+  },
+  {
+   "id": "landing_mark_1",
+   "asset": "assets/processed/metal/tf-hop-landing.glb",
+   "position": {
+    "x": -302.513,
+    "y": 11.999,
+    "z": -285.185
+   },
+   "yaw": -3.1416
+  },
+  {
+   "id": "landing_mark_2",
+   "asset": "assets/processed/metal/tf-hop-landing-safe.glb",
+   "position": {
+    "x": -291.013,
+    "y": 11.999,
+    "z": -267.185
+   },
+   "yaw": -3.1416
   },
   {
    "id": "tunnel_segment_1",
@@ -12593,6 +12623,7 @@
  },
  "assets": [
   "assets/processed/metal/marshal-post-a.glb",
+  "assets/processed/metal/tf-anvil-hop.glb",
   "assets/processed/metal/tf-anvil-wall.glb",
   "assets/processed/metal/tf-anvil.glb",
   "assets/processed/metal/tf-arc-coil.glb",
@@ -12637,6 +12668,8 @@
   "assets/processed/metal/tf-hall-block.glb",
   "assets/processed/metal/tf-hammer-frame.glb",
   "assets/processed/metal/tf-hammer-gantry.glb",
+  "assets/processed/metal/tf-hop-landing-safe.glb",
+  "assets/processed/metal/tf-hop-landing.glb",
   "assets/processed/metal/tf-lamp-post.glb",
   "assets/processed/metal/tf-lane-joint.glb",
   "assets/processed/metal/tf-lava-fall.glb",
