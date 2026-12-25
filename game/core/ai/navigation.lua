@@ -74,7 +74,7 @@ end
 -- Hazards run on a deterministic clock, so a driver can predict whether one will be extended on
 -- arrival and move to the free lane only then. Without a clock it always keeps clear. When both
 -- sides of one row are closing (doom gates) only the centre stays open. Legacy pistons keep their
--- node-count ETA; newer hazard kinds use the real distance along the lap.
+-- node-count ETA; newer hazard kinds use the real distance along the lap. A hazard on a shortcut deck (`route`) is not on the road: nobody dodges it there.
 function M.hazard_lane(track,node,lane,speed,time)
     local function ahead(h) return (h.node-node)%#track.points end
     local function blocked(h,before)
@@ -90,12 +90,12 @@ function M.hazard_lane(track,node,lane,speed,time)
     local best,nearest,side=nil,99,nil
     for _,h in ipairs(track.timed_hazards or {}) do
         local before=ahead(h)
-        if before<=11 and before<nearest and blocked(h,before) then best,nearest,side=-h.side*2.2,before,h.side end
+        if not h.route and before<=11 and before<nearest and blocked(h,before) then best,nearest,side=-h.side*2.2,before,h.side end
     end
     if best then
         for _,h in ipairs(track.timed_hazards or {}) do
             local before=ahead(h)
-            if h.side==-side and before<=11 and math.abs(before-nearest)<=1 and blocked(h,before) then return 0 end
+            if not h.route and h.side==-side and before<=11 and math.abs(before-nearest)<=1 and blocked(h,before) then return 0 end
         end
     end
     return best or lane
@@ -117,7 +117,7 @@ function M.hazard_exposure(track,node,lateral,speed,time)
         -- The solid reaches half its length plus the kart radius before its own centre: that leading edge is what the kart must reach after the hazard has retracted.
         local front=(points[h.node].distance-points[node].distance)%track.length-((h.length or 4)/2+tuning.radius)
         local eta=front/math.max(speed,C.hazard_wait_floor)
-        if front>0 and front<track.length/2 and eta<=C.hazard_wait_time and (not best_d or front<best_d) then
+        if not h.route and front>0 and front<track.length/2 and eta<=C.hazard_wait_time and (not best_d or front<best_d) then
             -- Is the hazard live at any moment within a third of a second of the kart's arrival? Then the safe time is the end of that live window.
             local start,reach
             for dt=-.35,.35,.05 do

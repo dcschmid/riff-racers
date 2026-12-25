@@ -1,7 +1,8 @@
-"""THE THREE SET PIECES: the BROKEN BRIDGE (side trusses on the intact deck, two broken ends, piers, a lava lake in the gorge), THE HAMMER (the RISK / SAFE gantry before the twin ramps and the
+"""THE THREE SET PIECES: the STORMWALK CONNECTOR, the broken bridge (the torn truss with the wind signal on the climb, a side truss behind the landing, two broken ends, piers, a lava lake in the gorge), THE HAMMER (the RISK / SAFE gantry before the twin ramps and the
 trestles under the plateau) and the MAINTENANCE TUNNEL (the entrance portal and the roofed gallery of segments). Everything is placed from the chord frames of the routes."""
 import math
 from layout_features import at
+from layout_life import entry
 from layout_props import face_yaw
 from track_geometry import main_distance
 from tracks import machine_reign_cuts as cuts
@@ -31,9 +32,9 @@ def bridge(P, ctx):
 
     def y(s):
         return base + cuts.deck_y(ctx, s)
-    for s in (clear_station(P, ctx, 41.0), 99.0):
-        x, z, h = f(s)
-        P.put('bridge_truss', 'tf-bridge-truss', x, z, h, y(min(s, 90.0)) if s < 90 else y(94.0), [1.12, 1.0, 1.0], spans=True)      # x 1.12: the posts stand 0.35 m clear of the deck edge
+    stormwalk(P, ctx, f, y)
+    x, z, h = f(102.5)
+    P.put('stormwalk_landing', 'tf-stormwalk-landing', x, z, h, y(102.5), spans=True)             # T04-T06: on the slope down to the merge, open to the loop so that a driver sees the karts he will join
     x, z, h = f(56.0)
     P.put('bridge_lip', 'tf-bridge-broken-b', x, z, h, y(56.0), spans=True)         # the tip reaches into the gap
     x, z, h = f(86.0)
@@ -46,6 +47,33 @@ def bridge(P, ctx):
     P.occupied.append((x, z, 24.0))
     x, z, h = f(71.0, 17.0)
     P.put('gorge_fall', 'tf-lava-fall', x, z, h, 0.0, [1.0, .5, 1.0], spans=True)
+
+
+SOCK_HINGE = (4.87, 9.71, -6.35)          # the hinge of a windsock in the frame of tf-stormwalk-truss (metres to the side, up, along the deck)
+GUST = (5.5, 11.0)                        # the gust starts this far on the windward side of the middle and reaches this far across
+
+
+def stormwalk(P, ctx, f, y):
+    """The first truss of the bridge, torn open by the storm on the lee side (Sprint 6 T04-T06): it lies on the slope of the climb (the beams of the old straight one hung across the deck), carries the name
+    and the wind signal, and has nothing where a kart that is blown off the deck goes over the edge. The signal, the two windsocks and the gust follow the clock of the hazard (machine_reign_hazards.WIND);
+    the red-orange rungs and the white arrows mark where it blows. No colliders: the deck has open edges, as before."""
+    from tracks import machine_reign_hazards as traps
+    wind = next(h for h in P.track['timed_hazards'] if h.get('cue') == 'wind')
+
+    def timed(**animation):
+        return dict(type='timed', hazard=wind['id'], **animation)
+    s = clear_station(P, ctx, 41.0)
+    x, z, h = f(s)
+    P.put('stormwalk_truss', 'tf-stormwalk-truss', x, z, h, y(s), spans=True)
+    P.hardware.append(entry('stormwalk_signal', 'tf-wind-lamp', x, round(y(s), 3), z, h, environment_animation=timed(lamp=True, fixed=True)))
+    across = h + math.pi / 2                                 # +Z across the deck to the lee side, the driver's left
+    for k, side in enumerate((-1, 1)):
+        x, z, _ = f(s + SOCK_HINGE[2], side * SOCK_HINGE[0])
+        P.hardware.append(entry(f'stormwalk_sock_{k}', 'tf-wind-sock', x, round(y(s) + SOCK_HINGE[1], 3), z, across, environment_animation=timed(swing=True, axis='x', sign=wind['side'])))
+    x, z, _ = f(traps.WIND_AT)
+    P.put('stormwalk_marks', 'tf-wind-field', x, z, h, y(traps.WIND_AT), spans=True)
+    x, z, _ = f(traps.WIND_AT, wind['side'] * GUST[0])
+    P.hardware.append(entry('stormwalk_gust', 'tf-wind-gust', x, round(y(traps.WIND_AT), 3), z, across, environment_animation=timed(grow=True, min=.001, travel=GUST[1])))
 
 
 def hammer(P, ctx):

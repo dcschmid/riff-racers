@@ -91,7 +91,7 @@
     },
     {
       "id": "broken_bridge_completion",
-      "name": "Broken Bridge",
+      "name": "Stormwalk Connector",
       "points": 250,
       "condition": "route",
       "target": "broken_bridge"

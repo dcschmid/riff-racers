@@ -1,4 +1,4 @@
-"""THUNDERFORGE hazards: four staged danger spots, every cycle a whole number of beats of the 120 BPM Industrial Metal (one beat is 0.5 s). The lap stays a race, not an obstacle course.
+"""THUNDERFORGE hazards: four staged danger spots on the road and one on a shortcut, every cycle a whole number of beats of the 120 BPM Industrial Metal (one beat is 0.5 s). The lap stays a race, not an obstacle course.
 
   LIGHTNING ARC (`burst`, cue `arc`, Lightning Climb, straight between the first two S-bends, outside of the road): a coil on a pylon over the gorge edge crackles (the lamp blinks, a
     small bolt flickers), then the arc strikes a steel plate on the outer edge of the road for under a second. A hit costs a quarter of the speed.
@@ -9,6 +9,10 @@
   THE HAMMER (`press`, the straight before the left U-turn, one press on each side, half a cycle apart): the hammer head hangs high with its lamp blinking, comes down, stays down for
     under a second and is hauled up again. Solid; each covers the 8 m next to its wall, so the road always has more than 4 m free and the two together force a gentle S.
 
+  STORMWALK WIND (`grate`, cue `wind`, Sprint 6 T04-T06, on the deck of the Stormwalk Connector, route `broken_bridge`): a crosswind from the open valley on the driver's right, over 14 m of the climb.
+    Four beats of warning lamps and lifting windsocks, then a gust carries the kart toward the torn side of the bridge. It takes no grip, no steering and no speed and is never a hit: a driver who keeps
+    to the windward side or steers against it gets over, one who lets it happen loses the deck. It stands on the route (`route`, own frame), so the main road never meets it.
+
 The timing, footprints and the AI's dodging are the shared gimmicks (game/core/track/gimmicks.lua); the hardware here is what you read from the road: the frame, the hammer, the vent stack and
 its grate, the coil and its bolt, the ledge and its rocks, the blinking beacons. The visuals sample the same race clock as the gameplay (environment/life.lua). Painted footprints are drawn by
 tools/blender/circuit_masonry.hazard_marks (red-orange hatch on a dark field: red and orange always mean danger on this track, yellow a shortcut, blue the safe route).
@@ -17,6 +21,7 @@ import math
 from layout_features import at
 from layout_life import entry
 from layout_props import SIZE, face_yaw, turn_at
+from tracks import machine_reign_cuts as cuts
 
 BEAT = 60.0 / 120
 SIZE.update({'tf-hammer-frame': (4.4, 10.8), 'tf-hammer-head': (5.1, 8.1), 'tf-vent-stack': (3.2, 3.0), 'tf-vent-grate': (6.0, 7.7), 'tf-steam-jet': (1.7, 1.6),
@@ -26,6 +31,10 @@ STEAM = dict(kind='burst', cue='steam', period=round(8 * BEAT, 3), telegraph=rou
 ARC = dict(kind='burst', cue='arc', period=round(10 * BEAT, 3), telegraph=round(3 * BEAT, 3), strike=.2, extended=.6, retract=.4, creep=.8, length=5.0, penalty=.75, push=0.0)
 ROCK = dict(kind='press', period=round(12 * BEAT, 3), telegraph=round(3 * BEAT, 3), strike=.5, extended=1.0, retract=.6, creep=.4, length=5.0, solid=.9, penalty=.7)
 HAMMER = dict(kind='press', period=round(8 * BEAT, 3), telegraph=round(2 * BEAT, 3), strike=.35, extended=.8, retract=.6, creep=.5, length=5.0, solid=.85, penalty=.7)
+# The wind of the Stormwalk Connector: where it blows (metres along the chord of the route: middle and length; the climb of the deck, clear of the mouth, of the main road and of the ramp) and how.
+# `side` -1: it comes from the driver's right; `carry` m/s sideways at full strength (tools/validation and tests/thunderforge_cuts.lua hold the limits); `open` rad: how far the windsocks lift.
+WIND_AT = 41.0
+WIND = dict(kind='grate', cue='wind', period=round(12 * BEAT, 3), telegraph=round(4 * BEAT, 3), strike=.5, extended=1.2, retract=.5, creep=.9, open=1.35, length=14.0, carry=4.8)
 REACH = dict(steam=7.5, arc=7.0, rock=8.0, hammer=8.0)
 
 # hardware measured from the modules (assets/blender/metal/README.md, "Thunderforge hazard kit")
@@ -63,6 +72,15 @@ def wall(ctx, node):
     return n.get('width', ctx.meta['width']) / 2 + n.get('shoulder', ctx.meta['shoulder']) - .25
 
 
+def wind(ctx):
+    """The wind field on the deck of the Stormwalk Connector: a hazard with its own frame on a route. `node` is the road node beside it (sound, reports), the reach is the width of the deck."""
+    r = cuts.BRIDGE
+    x, z, yaw = cuts.frame(ctx, 'bridge_entry', 'bridge_exit', WIND_AT)
+    y = ctx.nodes[ctx.marks['bridge_entry'] - 1]['y'] + cuts.deck_y(ctx, WIND_AT)
+    node = min(range(len(ctx.nodes)), key=lambda i: (ctx.nodes[i]['x'] - x) ** 2 + (ctx.nodes[i]['z'] - z) ** 2) + 1
+    return dict(id='stormwalk_wind', node=node, side=-1, offset=0.0, reach=r['width'], width=r['width'], route=r['id'], x=round(x, 3), y=round(y, 3), z=round(z, 3), yaw=round(yaw, 5), **WIND)
+
+
 def hazards(ctx):
     s = sites(ctx)
     return [dict(id='arc_climb', node=s['arc'], side=outside_of(ctx, s['arc']), offset=0.0, reach=REACH['arc'], **ARC),
@@ -71,7 +89,8 @@ def hazards(ctx):
             dict(id='steam_vent_1', node=s['steam_a'], side=outside_of(ctx, s['steam_a']), offset=0.0, reach=REACH['steam'], **STEAM),
             dict(id='steam_vent_2', node=s['steam_b'], side=outside_of(ctx, s['steam_b']), offset=round(4 * BEAT, 3), reach=REACH['steam'], **STEAM),
             dict(id='hammer_1', node=s['hammer_a'], side=1, offset=0.0, reach=REACH['hammer'], **HAMMER),
-            dict(id='hammer_2', node=s['hammer_a'] + 1, side=-1, offset=round(4 * BEAT, 3), reach=REACH['hammer'], **HAMMER)]
+            dict(id='hammer_2', node=s['hammer_a'] + 1, side=-1, offset=round(4 * BEAT, 3), reach=REACH['hammer'], **HAMMER),
+            wind(ctx)]
 
 
 def beacons(ctx, h, y, out):
@@ -87,6 +106,8 @@ def dress_hazards(P, ctx, track_hazards):
     """Hardware of every hazard: static landmarks through the Placer, animated parts as life entries (returned)."""
     life = []
     for h in track_hazards:
+        if h.get('route'):
+            continue                                         # the wind of the Stormwalk Connector: dressed with its bridge (machine_reign_dress_cuts.stormwalk)
         node, side, ident = h['node'], h['side'], h['id']
         x0, z0, heading = at(ctx.nodes, node, 0, 0)
         y = round(P.node_y(node), 3) if P.elev else 0

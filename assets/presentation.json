@@ -1518,6 +1518,24 @@
     "factory": "env_tf_arc_bolt",
     "track": "machine_reign"
   },
+  "tf-wind-lamp": {
+    "category": "environment",
+    "model": "assets/processed/metal/tf-wind-lamp.glb",
+    "factory": "env_tf_wind_lamp",
+    "track": "machine_reign"
+  },
+  "tf-wind-sock": {
+    "category": "environment",
+    "model": "assets/processed/metal/tf-wind-sock.glb",
+    "factory": "env_tf_wind_sock",
+    "track": "machine_reign"
+  },
+  "tf-wind-gust": {
+    "category": "environment",
+    "model": "assets/processed/metal/tf-wind-gust.glb",
+    "factory": "env_tf_wind_gust",
+    "track": "machine_reign"
+  },
   "tf-rock-fall": {
     "category": "environment",
     "model": "assets/processed/metal/tf-rock-fall.glb",

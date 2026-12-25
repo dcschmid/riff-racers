@@ -82,6 +82,7 @@ function M.new(session,spec)
     end
     d.last_gate=route.entry_gate-1; d.next_gate=route.entry_gate; d.passed=route.entry_gate-2
     session.race.phase="racing"
+    if o.clock then session.clock.time=o.clock end          -- T04-T06: the run starts at this moment of the timed hazards
     local p={spec=spec,o=o,route=route,yaw0=yaw0,ux=math.sin(yaw0),uz=math.cos(yaw0),a=a,time=0,tick=0,
         after=o.after==1 or o.mode=="safe",safe=o.mode=="safe",gate=route.entry_gate,
         result={jumps=0,lands=0,complete=0,failed=0,recovery=0,walls=0,min_y=99,max_y=-99}}
@@ -101,6 +102,7 @@ function M.new(session,spec)
     on("recovery",function() p.result.recovery=p.result.recovery+1; p.ended=p.ended or p.time end)
     p.hazards={}        -- S5-24: which timed hazards touched the kart on the run (ids with the fixture time), as in the racing-line mode
     on("hazard_hit",function(data) p.hazards[#p.hazards+1]=string.format("%s@%.1f",tostring(data.hazard_id),p.time) end)
+    on("grate_enter",function(data) print(string.format("CUT_PROBE_FIELD %s t=%.2f s=%.1f",tostring(data.hazard_id),p.time,p.s or -1)) end)          -- T04-T06: the kart met a live field (the wind on a route deck)
     on("wall_contact",function(data)
         -- Only contacts before the verdict count: after a completed route the scripted pilot drives on into the far barrier of the main road.
         if not p.ended and (data.impact_speed or 0)>2 then

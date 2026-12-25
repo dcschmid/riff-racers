@@ -2387,13 +2387,37 @@
    "length": 5.0,
    "solid": 0.85,
    "penalty": 0.7
+  },
+  {
+   "id": "stormwalk_wind",
+   "node": 60,
+   "side": -1,
+   "offset": 0.0,
+   "reach": 5.8,
+   "width": 5.8,
+   "route": "broken_bridge",
+   "x": -271.448,
+   "y": 23.399,
+   "z": 230.41,
+   "yaw": -2.35619,
+   "kind": "grate",
+   "cue": "wind",
+   "period": 6.0,
+   "telegraph": 2.0,
+   "strike": 0.5,
+   "extended": 1.2,
+   "retract": 0.5,
+   "creep": 0.9,
+   "open": 1.35,
+   "length": 14.0,
+   "carry": 4.8
   }
  ],
  "pulse_lanes": [],
  "shortcuts": [
   {
    "id": "broken_bridge",
-   "name": "BROKEN BRIDGE",
+   "name": "STORMWALK CONNECTOR",
    "node": 56,
    "exit_node": 81,
    "width": 5.8,
@@ -2479,12 +2503,13 @@
    "exit_strength": 7,
    "exit_duration": 0.8,
    "reward": "bridge",
-   "label": "BROKEN BRIDGE",
+   "label": "STORMWALK CONNECTOR",
    "ai_trait": "shortcut_usage",
    "entry_u": 0.85,
    "entry_width": 9.0,
    "ai_min_speed": 17.0,
    "confirm_gate": 6,
+   "fall_node": 65,
    "openings": [
     {
      "side": -1,
@@ -3043,7 +3068,7 @@
     55,
     83
    ],
-   "idea": "The risk jump over the collapsed bridge, or the safe road around the gorge"
+   "idea": "The Stormwalk Connector: a crosswind and a jump over the collapsed bridge, or the safe road around the gorge"
   },
   {
    "id": "cliff",
@@ -5475,34 +5500,34 @@
    "yaw": 3.1416
   },
   {
-   "id": "bridge_truss_1",
-   "asset": "assets/processed/metal/tf-bridge-truss.glb",
+   "id": "stormwalk_truss_1",
+   "asset": "assets/processed/metal/tf-stormwalk-truss.glb",
    "position": {
     "x": -273.57,
     "y": 23.672,
     "z": 228.288
    },
-   "yaw": -2.3562,
-   "scale": [
-    1.12,
-    1.0,
-    1.0
-   ]
+   "yaw": -2.3562
   },
   {
-   "id": "bridge_truss_2",
-   "asset": "assets/processed/metal/tf-bridge-truss.glb",
+   "id": "stormwalk_marks_1",
+   "asset": "assets/processed/metal/tf-wind-field.glb",
    "position": {
-    "x": -312.46,
-    "y": 24.399,
-    "z": 189.397
+    "x": -271.448,
+    "y": 23.399,
+    "z": 230.41
    },
-   "yaw": -2.3562,
-   "scale": [
-    1.12,
-    1.0,
-    1.0
-   ]
+   "yaw": -2.3562
+  },
+  {
+   "id": "stormwalk_landing_1",
+   "asset": "assets/processed/metal/tf-stormwalk-landing.glb",
+   "position": {
+    "x": -314.935,
+    "y": 23.634,
+    "z": 186.922
+   },
+   "yaw": -2.3562
   },
   {
    "id": "bridge_lip_1",
@@ -12565,7 +12590,6 @@
   "assets/processed/metal/tf-bridge-broken-a.glb",
   "assets/processed/metal/tf-bridge-broken-b.glb",
   "assets/processed/metal/tf-bridge-pier.glb",
-  "assets/processed/metal/tf-bridge-truss.glb",
   "assets/processed/metal/tf-cableway.glb",
   "assets/processed/metal/tf-chevron-l.glb",
   "assets/processed/metal/tf-chevron-r.glb",
@@ -12666,12 +12690,15 @@
   "assets/processed/metal/tf-stand-b.glb",
   "assets/processed/metal/tf-start-gate.glb",
   "assets/processed/metal/tf-storm-coil.glb",
+  "assets/processed/metal/tf-stormwalk-landing.glb",
+  "assets/processed/metal/tf-stormwalk-truss.glb",
   "assets/processed/metal/tf-tank-farm.glb",
   "assets/processed/metal/tf-trestle.glb",
   "assets/processed/metal/tf-tunnel-portal.glb",
   "assets/processed/metal/tf-tunnel-segment.glb",
   "assets/processed/metal/tf-vent-stack.glb",
   "assets/processed/metal/tf-warehouse.glb",
+  "assets/processed/metal/tf-wind-field.glb",
   "assets/processed/metal/machine_reign/metal-circuit-c01_start.glb",
   "assets/processed/metal/machine_reign/metal-circuit-c02_climb.glb",
   "assets/processed/metal/machine_reign/metal-circuit-c03_climb.glb",

@@ -177,6 +177,51 @@ def check_sweep(h, track, points, count, need):
         need(free >= 4.4, f'{name}: the swept lane leaves only {free:.1f} m free (need >= 4.4 m)')
 
 
+def check_wind(h, track, need):
+    """A crosswind (a grate with cue `wind`, Sprint 6 T04-T06) carries a kart sideways and touches nothing else. It may only stand on the deck of a shortcut, in its own frame and clear of the main road:
+    the road beside it is the free lane, so whoever takes the wind has chosen it."""
+    name = h.get('id')
+    numbers = ('x', 'y', 'z', 'yaw', 'width', 'length', 'carry', 'reach')
+    if not all(isinstance(h.get(k), (int, float)) and not isinstance(h.get(k), bool) and math.isfinite(h[k]) for k in numbers):
+        need(False, f'{name}: a wind needs its own frame (x, y, z, yaw, width, length) and a carry')
+        return
+    need(all(h.get(k) is None for k in ('grip', 'traction', 'steer', 'speed', 'lat', 'charge')), f'{name}: a wind only carries the kart: grip, traction, steering, speed and drift stay the driver\'s')
+    need(1 <= h['carry'] <= 6, f'{name}: wind carry must be 1-6 m/s (a kart must be able to steer against it)')
+    route = next((r for r in track.get('shortcuts', []) if r['id'] == h.get('route')), None)
+    need(route is not None, f'{name}: a wind stands on the deck of a shortcut (`route`)')
+    if route is None:
+        return
+    need(h['width'] == h['reach'] and h['width'] <= route['width'] + .01, f'{name}: the wind is as wide as the deck at most (width = reach)')
+    fx, fz = math.sin(h['yaw']), math.cos(h['yaw'])
+    for along in (-h['length'] / 2, 0, h['length'] / 2):
+        x, z, y = h['x'] + fx * along, h['z'] + fz * along, h['y']
+        off, deck, air = min(route_distance(route, x, z))
+        need(off <= .8 and not air, f'{name}: the wind field leaves the deck of {route["id"]}')
+        need(abs(deck - y) <= 1.2, f'{name}: the wind field is not at the height of the deck')
+        for side in (-1, 1):
+            need(road_distance(track, x + fz * side * h['width'] / 2, z - fx * side * h['width'] / 2) >= 1.5, f'{name}: the wind reaches the main road')
+    need(all(r.get('route') != route['id'] or math.hypot(route['points'][r['point']]['x'] - h['x'], route['points'][r['point']]['z'] - h['z']) >= (r['length'] + h['length']) / 2 + 3 for r in track.get('ramps', [])),
+         f'{name}: the wind ends at least 3 m before the ramp of its route (a line can still be corrected)')
+
+
+def route_distance(route, x, z):
+    """[(distance, deck height, airborne)] of a point to every segment of a route."""
+    for a, b in zip(route['points'], route['points'][1:]):
+        dx, dz = b['x'] - a['x'], b['z'] - a['z']
+        u = max(0, min(1, ((x - a['x']) * dx + (z - a['z']) * dz) / (dx * dx + dz * dz)))
+        yield math.hypot(x - a['x'] - dx * u, z - a['z'] - dz * u), a.get('y', 0) + (b.get('y', 0) - a.get('y', 0)) * u, bool(a.get('air'))
+
+
+def road_distance(track, x, z):
+    """Metres from a point to the edge of the asphalt of the main road."""
+    best = math.inf
+    for p, q in zip(track['points'], track['points'][1:] + track['points'][:1]):
+        dx, dz = q['x'] - p['x'], q['z'] - p['z']
+        u = max(0, min(1, ((x - p['x']) * dx + (z - p['z']) * dz) / (dx * dx + dz * dz)))
+        best = min(best, math.hypot(x - p['x'] - dx * u, z - p['z'] - dz * u) - p.get('width', track['width']) / 2)
+    return best
+
+
 def lap_length(points):
     return sum(math.hypot(points[(i + 1) % len(points)]['x'] - p['x'], points[(i + 1) % len(points)]['z'] - p['z'])
                for i, p in enumerate(points))
@@ -236,8 +281,11 @@ def check(track, collider_count=None):
             # a hot grate (Sprint 6 I01-T10) is a surface, never a solid or a hit: its cost is a grip and traction loss while it is live (a forge grate's, I01-T12: a steering lock), so its fairness is the burst's timing
             # and multipliers that leave a kart drivable (no stop, no reset)
             need(h.get('penalty') is None and h.get('push') is None, f'{name}: a grate is a surface: no penalty, no push')
-            need(h.get('cue') in (None, 'forge', 'gravel', 'rivets', 'fog', 'drips'), f'{name}: unknown grate cue (none = a hot grate, forge = a forge grate, gravel = a gravel field, rivets = a field of deck seams, fog = a bank of stage fog, drips = wet flagstones)')
-            if h.get('cue') == 'forge':
+            need(h.get('cue') in (None, 'forge', 'gravel', 'rivets', 'fog', 'drips', 'wind'), f'{name}: unknown grate cue (none = a hot grate, forge = a forge grate, gravel = a gravel field, rivets = a field of deck seams, fog = a bank of stage fog, drips = wet flagstones, wind = a crosswind on a shortcut)')
+            need((h.get('cue') == 'wind') == bool(h.get('route')), f'{name}: only a wind stands on a route')
+            if h.get('cue') == 'wind':
+                check_wind(h, track, need)
+            elif h.get('cue') == 'forge':
                 # a forge grate (Sprint 6 I01-T12) shakes: a steering lock and a drag, no slide. Grip, traction and drift stay, the steering keeps enough to hold a line
                 # (at .3 a kart at 25 m/s still turns 0.4 rad/s, the radius of a 60 m bend) and the bend must stay drivable without it, so no lateral limit either
                 need(h.get('grip', 1) == 1 and h.get('traction', 1) == 1 and h.get('charge', 1) == 1 and h.get('lat') is None,
@@ -261,14 +309,14 @@ def check(track, collider_count=None):
                 need(.6 <= len(live) / 50 <= 2.0, f'{name}: a grate is live {len(live) / 50:.2f} s per cycle (design range 0.6-2.0 s)')
                 need(h['telegraph'] >= 1.0, f'{name}: a grate needs a telegraph of at least 1.0 s')
                 need(h['period'] - len(live) / 50 - h['telegraph'] >= 1.2, f'{name}: a grate needs at least 1.2 s of quiet per cycle')
-        if 1 <= h.get('node', 0) <= count and isinstance(h.get('reach'), (int, float)):
+        if not h.get('route') and 1 <= h.get('node', 0) <= count and isinstance(h.get('reach'), (int, float)):
             p = points[h['node'] - 1]
             width = p.get('width', track['width'])
             wall = width / 2 + p.get('shoulder', track['shoulder']) - .25
             free = width - max(0, h['reach'] - (wall - width / 2))
             need(free >= 4.4, f'{name}: extended piston leaves only {free:.1f} m free (need >= 4.4 m)')
     # Opposite hazards in the same row may close together only while a free corridor remains.
-    hazards = [h for h in track.get('timed_hazards', []) if all(isinstance(h.get(k), (int, float)) for k in ('period', 'reach', 'telegraph', 'strike', 'extended', 'retract')) and h['period'] > 0 and h['retract'] > 0 and h['telegraph'] > 0 and h['strike'] > 0]
+    hazards = [h for h in track.get('timed_hazards', []) if not h.get('route') and all(isinstance(h.get(k), (int, float)) for k in ('period', 'reach', 'telegraph', 'strike', 'extended', 'retract')) and h['period'] > 0 and h['retract'] > 0 and h['telegraph'] > 0 and h['strike'] > 0]
     for i, a in enumerate(hazards):
         for b in hazards[i + 1:]:
             if abs(a['node'] - b['node']) > 1 or a.get('side') == b.get('side') or not 1 <= a['node'] <= count:
@@ -337,6 +385,9 @@ def check(track, collider_count=None):
         need(isinstance(entry_width, (int, float)) and route.get('width', 0) <= entry_width <= 14, f'{name}: invalid route entry width')
         need(isinstance(route.get('entry_u', .22), (int, float)) and .1 <= route.get('entry_u', .22) <= .95, f'{name}: invalid route entry position')
         need(all(isinstance(p.get('speed'), (int, float)) for p in route.get('points', [])), f'{name}: route points need AI speeds')
+        fall = route.get('fall_node')
+        if fall is not None and not (route['node'] < fall < route['exit_node'] and any(route['node'] <= r['node'] <= fall for r in track.get('respawns', []))):
+            errors.append(f"shortcut {route['id']}: fall_node {fall} must lie on the bypassed road with a respawn between the fork and it")
         confirm = route.get('confirm_gate')
         need(confirm is None or (isinstance(confirm, int) and not isinstance(confirm, bool) and 3 <= confirm < len(route.get('points', []))), f'{name}: invalid route entry confirmation gate')
         if route.get('kind') == 'corridor':

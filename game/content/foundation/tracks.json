@@ -207,7 +207,7 @@
       {
         "id": "bridge_leap",
         "display_name": "Bridge Leap",
-        "description": "Clear the gap on the Broken Bridge.",
+        "description": "Cross the Stormwalk Connector and clear its gap.",
         "condition": "route",
         "target": "broken_bridge",
         "reward": {

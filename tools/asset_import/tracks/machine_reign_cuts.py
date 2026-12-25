@@ -6,18 +6,22 @@ line with +-2 m kinks, 6.2 m wide, a wall had to be hit from 6.5 m/s to count; 5
 6.0 m wide. A kart that brakes to 16-18 m/s drives through cleanly and gets the exit boost, which is most of the reward (12 m/s for 1.6 s); one that keeps 22 m/s hits the wall, and a hit from 5.5 m/s (a slightly unsteady hand at 16 m/s
 scrapes with up to 5.1, a kart without braking hits with 5.8 to 9) forfeits the cut, takes 80 % of the speed (the most the validator allows) and damages the tyres (the shared rules of pit/damage.lua). The first version had a right-hander of 11 m radius: every engine run that braked for the signed bend crashed at the
 unsigned one behind it. The legs of the arcs are about 5 m long, 23 degrees at most between two of them: 95 % of the race AI's entries failed on a plain 51 degree kink.
+`fall_node`: a kart that falls off the bridge rolls on through the gorge under the loop; without the field it was set back beside the place where it came to rest and was 1.2 to 2 s faster than on the road.
 `exit_width`: behind the walls the last 20 m lie on the road, a kart that runs wide there (clean runs are carried up to 2 m, an unsteady one 3 m) has driven the cut and keeps it.
 `brake_for` (first point, last point, m/s) is read by the calibration driver of the reference laps only (ai/navigation.lua), which cannot brake for a bend by itself. The old name stays as the route id (tests, telemetry, results, challenge `furnace_runner`); the display name is ANVIL PASSAGE.
 
 MAINTENANCE TUNNEL (`corridor`, 12 m level, 52 m chord): the hairpin has a 26 m radius and is the slowest corner of the lap; the tunnel is a 5.6 m wide gallery through its
 neck with a slight S, dark but lit by lamps. About 1.5 s faster than the hairpin, and the least forgiving cut of the lap.
 
-BROKEN BRIDGE (`bridge` with a route ramp, 142 m chord): the old gorge bridge is cut in two. Distances are metres along the chord from the fork (`bridge_entry`) to the merge
+STORMWALK CONNECTOR (route id `broken_bridge`, `bridge` with a route ramp, 142 m chord): the old gorge bridge is cut in two, and the storm blows across it. Sprint 6 T04-T06: it was a free
+bonus of about 3 s (417 of 417 AI entries completed, every gamepad run from 16 m/s); a crosswind field now lies on its climb (machine_reign_hazards.WIND). The route id stays (tests,
+telemetry, results, saves). Distances are metres along the chord from the fork (`bridge_entry`) to the merge
 (`bridge_exit`):
 
   chord s   0 ... 12     mouth: flared entry on the road level, gate at 10.2 m
            16 / 24       two small kinks away from the safe loop (the technical line), deck still flush with the road
            30 ... 52     the climb onto the bridge deck (2 m above the plateau)
+           34 ... 48     the crosswind, on a cycle of 6 s
            52 ... 60     the ramp (1.9 m high), lip at 60: the end of the intact bridge
            60 ... 82     THE GAP, 22 m of nothing: the collapsed bays of the bridge, the gorge is 22 m deep under it
            82 ... 96     landing platform, flat, the deck height: the far abutment
@@ -35,8 +39,9 @@ ANVIL = dict(id='furnace_cut', name='ANVIL PASSAGE', width=6.0, entry_width=9.5,
              mouth=16.0, straight=99.0, exit_width=13.0, bend_speed=17.0, exit_speed=20.0, brake_for=[3, 8, 16.0])
 TUNNEL = dict(id='maintenance_cut', width=5.6, entry_width=9.0, entry_u=.8, confirm_gate=3, kink=((.36, 1.0), (.64, -1.0)),
               speeds=(20, 19, 17.5, 17.5, 18.5, 19.5, 20.5, 21))
-BRIDGE = dict(id='broken_bridge', width=5.8, entry_width=9.0, gate=10.2, mouth=12.0, kink=((16.0, -1.4), (24.0, -.6)), climb=(30.0, 52.0), deck=2.0,
+BRIDGE = dict(id='broken_bridge', name='STORMWALK CONNECTOR', width=5.8, entry_width=9.0, gate=10.2, mouth=12.0, kink=((16.0, -1.4), (24.0, -.6)), climb=(30.0, 52.0), deck=2.0,
               ramp=(52.0, 60.0), ramp_height=1.9, ramp_width=5.0, impulse=9.2, gap=(60.0, 82.0), platform=(82.0, 96.0), descent=17.0,
+              fall_back=66.0,                           # who falls off is set back to the loop this many metres behind the fork, no further on (Sprint 6 T04-T06, `fall_node`)
               ai_min_speed=17.0, confirm_gate=6)        # gate 6 is the first one wholly beside the road: gate 4 reached 3.9 m and gate 5 1.0 m onto it, a kart that ran wide on the loop
                                                        # crossed them, "entered" the cut and got the tyre damage of a failed one (rework package after C03-T16; the rule: tests/track_elements.lua)
 
@@ -104,9 +109,9 @@ def bridge(ctx):
     _, _, _, length = chord(ctx, 'bridge_entry', 'bridge_exit')
     c = BRIDGE
     rows = [(s / length, v, y, speed, flags) for s, v, y, speed, flags in bridge_profile(length)]
-    r = ctx.route(c['id'], 'BROKEN BRIDGE', 'bridge_entry', 'bridge_exit', rows, c['width'], kind='bridge', timeout=10, exit_strength=7, exit_duration=.8,
-                  reward='bridge', label='BROKEN BRIDGE', ai_trait='shortcut_usage', entry_u=c['gate'] / c['mouth'], entry_width=c['entry_width'],
-                  ai_min_speed=c['ai_min_speed'], confirm_gate=c['confirm_gate'])
+    r = ctx.route(c['id'], c['name'], 'bridge_entry', 'bridge_exit', rows, c['width'], kind='bridge', timeout=10, exit_strength=7, exit_duration=.8,
+                  reward='bridge', label=c['name'], ai_trait='shortcut_usage', entry_u=c['gate'] / c['mouth'], entry_width=c['entry_width'],
+                  ai_min_speed=c['ai_min_speed'], confirm_gate=c['confirm_gate'], fall_node=ctx.node_after(ctx.marks['bridge_entry'], c['fall_back']))
     r['openings'] = ctx.corridor_walls(r, 1.4)
     return r
 

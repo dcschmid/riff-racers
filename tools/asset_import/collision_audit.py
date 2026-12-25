@@ -38,11 +38,13 @@ GHOST_OK = ('cath-pit-crew', 'cath-pit-lamp', 'cath-pit-post', 'cath-pit-sign', 
             'ff-pit-crew', 'ff-high-post', 'ff-landing-light',
             # the stone body of the Hellfire Leap's take-off abutment lies under the ramp plank and the approach deck (everything a kart can reach there is the plank), its parapet fragments stand
             # outside the deck edge
-            'ff-leap-takeoff', 'ff-leap-landing')
+            'ff-leap-takeoff', 'ff-leap-landing',
+            # Thunderforge: paint and rung covers 5 cm thick that lie on the climb of the Stormwalk Connector; the deck rises 1.2 m under them, which this audit reads as a block (Sprint 6 T04-T06)
+            'tf-wind-field')
 
 
 # the dressing of the routes themselves: the portals and gates stand astride their route (their legs are outside the deck), the mouth seals and ramp abutments lie below or beside it
-ROUTE_FURNITURE = ('ff-high-', 'ff-leap-', 'ff-trestle', 'ff-glacier-gate', 'ff-barrier', 'ff-beacon', 'ff-ground-', 'ff-lava-pool', 'ff-bridge-', 'tf-lane-joint')
+ROUTE_FURNITURE = ('ff-high-', 'ff-leap-', 'ff-trestle', 'ff-glacier-gate', 'ff-barrier', 'ff-beacon', 'ff-ground-', 'ff-lava-pool', 'ff-bridge-', 'tf-lane-joint', 'tf-wind-field')
 
 
 def load(track_id):

@@ -20,6 +20,9 @@
 -- A grate with `cue` "drips" (Sprint 6 C03-T12, Cathedral Circuit Stone Drips, the apex of the last bend) is a field of wet flagstones: the 10-beat cycle, a 3-beat warning, live about 1.6 s, and a SLICK, not a drag: grip .62,
 -- traction .72, steering .92, lateral limit 8, drift charge and top speed untouched (fog: a film that also scrubs the speed). The same slots and footprint, the audio is silent (no free cue in the Cathedral's bank), the visual is a
 -- gutter gallery with three spouts behind the barrier, rings that gather on the road while the field warns and flagstones that stand up while it is live.
+-- A grate with `cue` "wind" (Sprint 6 T04-T06, the Stormwalk Connector of Thunderforge) is a crosswind over the deck of a shortcut: the same press cycle, but it stands on a route (`route`, with its own frame
+-- x, y, z, yaw, width) and never on the road, so the road beside it is the free lane. It takes no grip, no steering and no speed: while it is live it carries a kart sideways at `carry` m/s, away from
+-- `side`, as a conveyor belt does, and the driver steers against it. Never a hit: no penalty, no tyre damage.
 -- A `gate` with a long, slow cycle (Sprint 6 R02-T11, Razorline Riot Cargo Sliders: 28 beats, a 2 s crawl in and a 2.4 s crawl back, `length` 2.4 m) is a cargo container on a rail: the same solid, a stopper to pass in front of or behind.
 -- `sweep` (Sprint 6 I01-T11, Iron Chorus Scaffold Sweeps) is a low light truss on a hub in the shoulder that turns about the vertical: through the cooldown it lies parked along the
 -- barrier (pointing back up the road, a kart fits between it and the wall), on the press cycle it creeps, swings `open` rad out across the marked side lane, holds and swings back.
@@ -154,8 +157,23 @@ local function first_hit(session,id,h,k)
     events.emit(session.bus,"hazard_hit",{driver_id=id,hazard_id=h.id})
     return true
 end
+-- Where a kart is in the frame of a hazard on a route deck: metres ahead of its middle, metres to its left.
+function M.deck_frame(h,k)
+    local dx,dz,s,c=k.x-h.x,k.z-h.z,math.sin(h.yaw),math.cos(h.yaw)
+    return dx*s+dz*c,dx*c-dz*s
+end
+-- How hard a wind blows on this kart, 0 to 1: nothing before the field is live, then it rises with the rest of the strike and falls with the retract; at both ends of the field it fades over 3 m.
+function M.blow(h,k,t)
+    local solid=h.solid or .7
+    local forward=M.deck_frame(h,k)
+    return math.max(0,(M.piston(h,t)-solid)/(1-solid))*math.max(0,math.min(1,(h.length/2-math.abs(forward))/3))
+end
 -- The floor footprint of a burst or a grate: `reach` metres from the wall and `length` along the road; a kart in the air above it (a jump) is not on it.
 local function on_floor(track,h,k)
+    if h.route then
+        local forward,lateral=M.deck_frame(h,k)
+        return k.grounded and math.abs(forward)<h.length/2 and math.abs(lateral)<h.width/2+tuning.radius*.5 and math.abs((k.y or 0)-h.y)<2
+    end
     local p=track.points[h.node]
     local forward,lateral=landings.frame(track,h.node,k.x,k.z)
     local wall=(p.width or track.width)/2+(p.shoulder or track.shoulder)-.25

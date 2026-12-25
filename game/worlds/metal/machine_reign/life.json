@@ -357,6 +357,73 @@
   }
  },
  {
+  "id": "stormwalk_signal",
+  "asset": "tf-wind-lamp",
+  "position": [
+   -273.57,
+   23.672,
+   228.288
+  ],
+  "yaw": -2.3562,
+  "environment_animation": {
+   "type": "timed",
+   "hazard": "stormwalk_wind",
+   "lamp": true,
+   "fixed": true
+  }
+ },
+ {
+  "id": "stormwalk_sock_0",
+  "asset": "tf-wind-sock",
+  "position": [
+   -265.636,
+   33.382,
+   229.335
+  ],
+  "yaw": -0.7854,
+  "environment_animation": {
+   "type": "timed",
+   "hazard": "stormwalk_wind",
+   "swing": true,
+   "axis": "x",
+   "sign": -1
+  }
+ },
+ {
+  "id": "stormwalk_sock_1",
+  "asset": "tf-wind-sock",
+  "position": [
+   -272.523,
+   33.382,
+   236.222
+  ],
+  "yaw": -0.7854,
+  "environment_animation": {
+   "type": "timed",
+   "hazard": "stormwalk_wind",
+   "swing": true,
+   "axis": "x",
+   "sign": -1
+  }
+ },
+ {
+  "id": "stormwalk_gust",
+  "asset": "tf-wind-gust",
+  "position": [
+   -267.559,
+   23.399,
+   226.52
+  ],
+  "yaw": -0.7854,
+  "environment_animation": {
+   "type": "timed",
+   "hazard": "stormwalk_wind",
+   "grow": true,
+   "min": 0.001,
+   "travel": 11.0
+  }
+ },
+ {
   "id": "deck_climb_1",
   "asset": "crowd-tf-a",
   "position": [

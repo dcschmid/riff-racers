@@ -12,12 +12,12 @@
     "triangles": 27956
   },
   "c04_bridge": {
-    "objects": 295,
-    "triangles": 28860
+    "objects": 274,
+    "triangles": 28947
   },
   "c05_bridge": {
-    "objects": 264,
-    "triangles": 36212
+    "objects": 267,
+    "triangles": 36008
   },
   "c06_cliff": {
     "objects": 171,
@@ -32,36 +32,36 @@
     "triangles": 60884
   },
   "c09_drop": {
-    "objects": 203,
-    "triangles": 24524
+    "objects": 205,
+    "triangles": 24548
   },
   "c10_drop": {
-    "objects": 170,
-    "triangles": 21824
+    "objects": 169,
+    "triangles": 21812
   },
   "c11_hammer": {
-    "objects": 214,
-    "triangles": 37818
+    "objects": 206,
+    "triangles": 37722
   },
   "c12_hammer": {
     "objects": 236,
     "triangles": 30784
   },
   "c13_tunnel": {
-    "objects": 497,
-    "triangles": 44208
+    "objects": 496,
+    "triangles": 44196
   },
   "c14_tunnel": {
-    "objects": 172,
-    "triangles": 16752
+    "objects": 177,
+    "triangles": 16812
   },
   "c15_thunder": {
-    "objects": 229,
-    "triangles": 26848
+    "objects": 225,
+    "triangles": 26800
   },
   "c16_thunder": {
-    "objects": 150,
-    "triangles": 24488
+    "objects": 149,
+    "triangles": 24476
   },
   "c17_pit": {
     "objects": 94,

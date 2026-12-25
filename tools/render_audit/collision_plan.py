@@ -102,6 +102,8 @@ def main():
         yaw = math.atan2(q['x'] - pt['x'], q['z'] - pt['z'])
         half = pt.get('width', track['width']) / 2 + pt.get('shoulder', track['shoulder']) - .25
         lat = h['side'] * (half - h['reach'] / 2)
+        if h.get('route'):                                   # a field on a shortcut deck has its own frame (Thunderforge, T04-T06)
+            pt, yaw, lat = h, h['yaw'], 0.0
         s_, c_ = math.sin(yaw), math.cos(yaw)
         cx, cz = pt['x'] + c_ * lat, pt['z'] - s_ * lat
         poly(corners(cx, cz, h['reach'], h['length'], yaw), fill=(255, 40, 40, 90), outline=(255, 120, 120, 255))

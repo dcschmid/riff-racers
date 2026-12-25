@@ -330,14 +330,14 @@ for _,kind in ipairs(kinds) do
 end
 
 -- The hazards (machine_reign_hazards.py): a lightning arc on the Lightning Climb, two rockfalls on the Cliff Run, two steam vents in the Forge and the pair of hammers before the left U-turn of
--- The Hammer. Four spots, none of them on a shortcut, on a gate or within two nodes of a respawn, each cycle a whole number of beats of the 120 BPM music, each warning at least a second ahead,
+-- The Hammer; and the wind of the Stormwalk Connector (T04-T06), which stands on the deck of a shortcut and is proved by tests/thunderforge_stormwalk.lua. Four spots on the road, none of them on a shortcut, on a gate or within two nodes of a respawn, each cycle a whole number of beats of the 120 BPM music, each warning at least a second ahead,
 -- and every one leaves the road at least 4.4 m free at all times (the fairness gate of tools/validation/expanded.py asserts the same on the data).
 do
     local hazards,kinds,sections={},{},{}
     local hz=track.timed_hazards
-    check(#hz==7,'seven hazards at four spots, not a trap course ('..#hz..')')
+    check(#hz==8,'seven hazards at four spots of the road and one wind on a shortcut, not a trap course ('..#hz..')')
     for _,h in ipairs(hz) do kinds[h.kind]=(kinds[h.kind] or 0)+1 end
-    check(kinds.burst==3 and kinds.press==4,'an arc and two steam vents (burst), two rockfalls and two hammers (press)')
+    check(kinds.burst==3 and kinds.press==4 and kinds.grate==1,'an arc and two steam vents (burst), two rockfalls and two hammers (press), the wind (grate)')
     local bpm=require('game.worlds.metal.machine_reign.overlay').music.bpm       -- the music of this track (the shared Metal world runs at 148)
     check(bpm==120,'the Industrial Metal of Thunderforge runs at 120 BPM')
     local beat=60/bpm
@@ -345,9 +345,10 @@ do
         local cycles=h.period/beat
         check(math.abs(cycles-math.floor(cycles+.5))<.02,h.id..' cycles on the beat grid ('..string.format('%.2f',cycles)..' beats)')
         check(((h.offset or 0)/beat)%1<.02 or ((h.offset or 0)/beat)%1>.98,h.id..' starts on a beat')
+        check(h.telegraph>=1.0,h.id..' warns at least one second ahead')
+        if not h.route then          -- the wind has no place on the road
         for _,g in ipairs(track.checkpoints) do check(math.abs(g.node-h.node)>=2,h.id..' is not on a gate') end
         for _,r in ipairs(track.respawns) do check(math.abs(r.node-h.node)>=2,h.id..' has no respawn in its footprint') end
-        check(h.telegraph>=1.0,h.id..' warns at least one second ahead')
         for _,r in ipairs(track.shortcuts) do
             local inside=h.node>=r.node-1 and h.node<=r.exit_node+1
             -- the steam vents stand on the loop of the Anvil Passage (the road the cut bypasses), nowhere else is a hazard inside the window of a shortcut
@@ -357,6 +358,7 @@ do
         local wall=width/2+(points[h.node].shoulder or track.shoulder)-.25
         check(width-math.max(0,h.reach-(wall-width/2))>=4.4,h.id..' leaves at least 4.4 m of road free')
         for _,zone in ipairs(track.art_zones) do if zone.nodes[1]<=h.node and h.node<=zone.nodes[2] then sections[h.id]=zone.id end end
+        end
     end
     check(sections.arc_climb=='climb' and sections.rockfall_1=='cliff' and sections.rockfall_2=='cliff','the arc is on the climb and the rocks fall on the Cliff Run')
     check(sections.steam_vent_1=='forge' and sections.steam_vent_2=='forge' and sections.hammer_1=='hammer' and sections.hammer_2=='hammer','the steam is in the Forge and the hammers are in The Hammer')

@@ -73,7 +73,8 @@ do
         step(state,s,60)
         local requested,started,by_stage={},0,{}
         for _,r in ipairs(log) do requested[#requested+1]=r;if r.started then started=started+1 end end
-        check(#requested>=20,hazard.id..": the hazard asks for cues in a minute ("..#requested..")")
+        if hazard.cue=="wind" then check(#requested==0,hazard.id..": the wind of the Stormwalk Connector (T04-T06) is silent, the storm is the bed of its zone")
+        else check(#requested>=20,hazard.id..": the hazard asks for cues in a minute ("..#requested..")") end
         check(started==#requested,string.format("%s (period %.0f s): every cue starts (%d of %d)",hazard.id,hazard.period,started,#requested))
         total_requested=total_requested+#requested;total_started=total_started+started
         log=nil

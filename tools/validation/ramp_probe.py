@@ -209,6 +209,28 @@ def run_route(engine, route_id, name, timeout, port, back=36.0):
     return r
 
 
+def run_wind(engine, route_id, lane, speed, clock, timeout, port):
+    """T04-T06: the pad pilot takes a route with a wind field `lane` m to the left of its middle (negative: to the right) through the field, starting at `clock` s of the race clock (the phase of the wind)."""
+    track = track_data()
+    route = next(r for r in track['shortcuts'] if r['id'] == route_id)
+    w = next(h for h in track['timed_hazards'] if h.get('route') == route_id)
+    fx, fz = math.sin(w['yaw']), math.cos(w['yaw'])
+    line = route_line(track, route, float(speed))
+    ahead = [(x - w['x']) * fx + (z - w['z']) * fz for x, z, _ in line]
+    k = next(i for i, s in enumerate(ahead) if s > -w['length'] / 2)           # the first point of the line inside the field or behind it
+    line[k:k] = [(w['x'] + fx * s + fz * lane, w['z'] + fz * s - fx * lane, float(speed)) for s in (-w['length'] / 2, w['length'] / 2)]
+    log = OUTPUT / f'wind-{route_id}-{lane:g}-{speed:g}-{clock:g}.log'
+    r = drive(engine, f'route={route_id},speed={speed:g},pad=1,after=1,back=36,clock={clock:g}', line, float(speed), 0.0, timeout, port, log, f'{route_id}/wind{lane:g}/{clock:g}',
+              (route_line(track, route, float(speed), road=True), float(speed)))                     # who falls off drives on along the road
+    text = log.read_text()
+    met = re.search(r'CUT_PROBE_FIELD \S+ t=(\S+) s=(\S+)', text)
+    r['met'] = met and tuple(float(v) for v in met.groups())
+    side = [((float(m.group(1)) - w['x']) * fx + (float(m.group(2)) - w['z']) * fz, (float(m.group(1)) - w['x']) * fz - (float(m.group(2)) - w['z']) * fx) for m in re.finditer(r'CUT_PAD x=(\S+) z=(\S+)', text)]
+    field = [v for s, v in side if abs(s) < w['length'] / 2 + 4]
+    r['widest'] = (max(field), min(field)) if field else None                  # metres to the left / to the right of the middle on the deck
+    return r
+
+
 def frame(track, ramp, r):
     """Takeoff and first touch-down in the ramp's frame: forward metres from the site node along the road, side metres from the road centre (positive = the `offset` side)."""
     pts = track['points']
@@ -276,6 +298,13 @@ def main():
         for n, dist in enumerate(float(v) for v in args[3:]):
             r = run_hazard(engine, hazard_id, lane, dist, timeout, 19300 + n + (os.getpid() % 50) * 3)
             print(f"HAZARD {engine_args.track_id()} {hazard_id} lane={lane:+.1f} start={dist:g}m | hits={r.get('hazards', '?')} walls={r['walls']} speed_before={r['before']} lowest_1.5s_after={r['after_min']} recov={r['recov']} reached={r['reached']}", flush=True)
+        return
+    if args and args[0] == 'wind':                                # wind <route id> <lane m> <speed m/s> <race clock s> [<race clock s> ...]
+        route_id, lane, speed = args[1], float(args[2]), float(args[3])
+        for n, clock in enumerate(float(v) for v in args[4:]):
+            r = run_wind(engine, route_id, lane, speed, clock, timeout, 19500 + n + (os.getpid() % 50) * 3)
+            print(f"WIND {engine_args.track_id()} {route_id} lane={lane:+.1f} v={speed:g} clock={clock:g} | outcome={r['outcome']} met={'t%.1f s%.0f' % r['met'] if r['met'] else 'calm'} "
+                  f"left={r['widest'][0]:+.1f} right={r['widest'][1]:+.1f} gate_t={r['gate_t']} walls={r['walls']} recovery={r['recovery']} landing_v={r.get('landing_v', '-')} hits={r.get('hazards', '-')}", flush=True)
         return
     ramp_id = args.pop(0)
     names = args or list(SCENARIOS)

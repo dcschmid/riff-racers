@@ -13,7 +13,7 @@ was replaced in place; its handover is [../handover-track-4.md](../handover-trac
 | --- | --- | --- | ---: | --- |
 | 1 START / FINISH | `start` | 1-17 | 204 m | the grid straight under the THUNDERFORGE gate (a steel gate with a lit sign on both faces and the bolt emblem), the pit lane running beside it on the driver's right |
 | 2 LIGHTNING CLIMB | `climb` | 18-54 | 279 m | rising and narrower: S-bends up a rock wall (rock on one side, the gorge on the other), guardrails, warning beacons, lightning pylons; `climb_boost` pad |
-| 3 BROKEN BRIDGE | `bridge` | 55-83 | 244 m | the plateau with the gorge: a safe, longer loop or the jump over the collapsed bridge (see Shortcuts) |
+| 3 BROKEN BRIDGE | `bridge` | 55-83 | 244 m | the plateau with the gorge: a safe, longer loop or the **Stormwalk Connector**, the jump over the collapsed bridge with a crosswind (see Shortcuts) |
 | 4 CLIFF RUN | `cliff` | 84-109 | 241 m | fast wide curves along the cliff, the whole valley and the forge below as the view; `cliff_boost` pad |
 | 5 THE FORGE | `forge` | 110-133 | 184 m | the forge hall: a portal, ribs and slit walls, crucibles, machines and a lava lake; a readable road through orange light; **Anvil Passage** through the middle; `forge_boost` pad |
 | 6 FORGE DROP | `drop` | 134-157 | 222 m | the steep descent (9.2 %) with the lower track visible below |
@@ -33,9 +33,9 @@ plus `bridge_landing`, `furnace_mid`, `hammer_landing`, `tunnel_mid`, `bridge_mi
 * **Maintenance Tunnel** (`maintenance_cut`, kind `corridor`, 5.6 m wide, 79 m route, 12 m level): the hairpin is the slowest corner of the lap (26 m radius); the tunnel is a roofed gallery of three segments across its
   neck (a slight S), lit by lamps, behind an entrance portal with a hazard frame that reads **MAINTENANCE - AUTHORIZED CREW ONLY**. The gallery is deliberately open at its exit and has no hill over it: the chase camera trails
   about 8 m behind the kart and 5 m up, and a solid slab or hill around the tunnel ends swallowed it (found with real-GPU captures). About 1.5 s faster than the hairpin; the least forgiving cut of the lap. Groove bonus 14.
-* **Broken Bridge** (`broken_bridge`, kind `bridge` with a route ramp, 5.8 m wide, 142 m chord): the old gorge bridge is cut in two. A flared mouth, two small kinks, the climb onto a 2 m deck, a 1.9 m ramp (impulse 9.2)
+* **Stormwalk Connector** (`broken_bridge`, kind `bridge` with a route ramp, 5.8 m wide, 142 m chord; the name until Sprint 6 T04-T06 was Broken Bridge): the old gorge bridge is cut in two. A flared mouth, two small kinks, the climb onto a 2 m deck, a 1.9 m ramp (impulse 9.2)
   over a 22 m gap with the gorge below, a landing platform and a descent. A kart needs about 17 m/s at the lip (`ai_min_speed` 17); below that it falls into the gorge and the shared recovery puts it back
-  (`bridge_landing` respawn). The safe route is the longer loop that bulges outward. The jump gains roughly 1-2 s. Groove bonus 22. The route data is written once in `machine_reign_cuts.py`; the dressing reads the same numbers.
+  (`bridge_landing` respawn). The safe route is the longer loop that bulges outward. The jump gains roughly 2-3 s. A gust blows across the climb in the last 2.2 s of every six (see "The Stormwalk Connector"). Groove bonus 22. The route data is written once in `machine_reign_cuts.py`; the dressing reads the same numbers.
 
 All three are telegraphed by sign boards and mouth beacons; the only obstacles in them are the machines and walls the player can see.
 
@@ -215,6 +215,28 @@ Shortcut A, a real decision instead of a free bonus. The place and the id (`furn
 from the edge of the cut, where they hung in the air, onto the foundry deck beside it. One wall panel of the hall that would have reached 1.2 m into the lane is gone. Ten `tf-lane-joint` plates close the wedges that the straight floor pieces leave open on the outside of the corners. The nearest vertex to the lane is the outer face of the corridor wall
 plus 0.25 m. The steam vents, the crucible and the lava lakes stay outside the lane.
 
+## The Stormwalk Connector (Sprint 6 T04-T06, 2026-12-24)
+
+Shortcut B. The place and the id (`broken_bridge`, nodes 56 -> 81, entry gate 7) are the old ones; there is no second route, and the section keeps its name BROKEN BRIDGE. The id stays because tests, telemetry, results and saves use it.
+
+**Why.** The bridge had no risk of its own above 18 m/s: in eight simulated 12-kart races all 417 AI entries came through. A gap that only punishes slow karts is no decision for a fast one.
+
+**The wind** (`WIND` in `tools/asset_import/tracks/machine_reign_hazards.py`, hazard `stormwalk_wind`): the existing hazard kind `grate` with the cue `wind` and the field `route`. It is the first hazard that stands on a shortcut.
+
+| | |
+|---|---|
+| Place | the climb, 34 to 48 m behind the fork, over the whole deck; it ends before the ramp and never touches the road |
+| Clock | 6.0 s (12 beats): quiet 1.8 s, warning 2.0 s, then the gust for 2.2 s |
+| Effect | carries the kart sideways to the driver's left (lee side) at up to 4.8 m/s, eased in and out by the clock and over 3 m at both ends. Grip, steering, speed and tyres are untouched: a kart on the right half of the deck, or one that steers against it, stays on |
+| Warning | two windsocks hang when it is quiet, rise during the warning and stand out while it blows; three white arrows above the name board and two red-orange bars on the posts light up with the warning; pale streaks cross the deck during the gust. The deck has red-orange rungs and white arrows where it blows |
+| A fall | the kart rolls on through the gorge below the loop; the route field `fall_node` (`core/track/routes.lua`, 66 m behind the fork) sets it back to the start of the loop. Without it the recovery took the point nearest the kart and a fall was 1.2 to 2 s faster than the road; now it costs 1.8 to 2.7 s against the road |
+| Sound | none of its own; the storm of the zone is the bed (`ambience.lua`) |
+
+Code: `gimmicks.blow` (strength at a place and time), `zones.grates` (moves the kart), `core/ai/navigation.lua` and `revenge.lua` skip hazards on a route, because their lanes are measured from the road. The AI does not see the wind: some of its karts fall, that is intended.
+Validator (`check_wind` in `tools/validation/expanded.py`): a wind stands on the deck of a shortcut, before its ramp and away from the main road, only carries (no grip, no penalty), and is not stronger than a kart can hold.
+
+**Dressing.** `tf-stormwalk-truss` replaces the first straight truss, whose front cross beams hung 0.7 to 1.0 m above the climbing deck so that karts drove through them. The new one follows the slope, its beams lie under the deck, and its lee side is torn off: that is where the wind throws you. `tf-stormwalk-landing` replaces the second one, whose left side hid the karts on the loop from 46 to 25 m before the merge; it is open on that side, and from 33 m on every kart beside you is in full view. `tf-wind-field` marks the deck, `tf-wind-lamp`, `tf-wind-sock` and `tf-wind-gust` are animated by the clock of the hazard (`life.lua`). No colliders.
+
 ## Audio
 
 `game/content/audio/worlds/machine_reign.json`: ten zones keyed by the section ids (`pit start climb bridge cliff forge drop hammer tunnel thunder`): outside (wind, gusts, a factory hum), the forge interior (machinery, steam, fire crackle, cavern drone)
@@ -223,10 +245,10 @@ and the tunnel (rumble, drone, hum); emitters for the crucible, the lava lake, t
 
 ## AI, camera, respawn, checkpoints
 
-* AI: the shared route logic decides by skill (`shortcut_usage`, `drift_skill`); `ai_min_speed` keeps it from taking the Broken Bridge too slow. The Maintenance Tunnel entry was reshaped (switchback dogleg with a corridor) after the AI could not enter the
+* AI: the shared route logic decides by skill (`shortcut_usage`, `drift_skill`); `ai_min_speed` keeps it from taking the Stormwalk Connector too slow. The Maintenance Tunnel entry was reshaped (switchback dogleg with a corridor) after the AI could not enter the
   first version. The Hammer is chosen like the other twin ramps.
 * Camera: `camera.jump_follow=6` for the bridge and the Hammer.
-* Respawn: see above; recovery after a fall into the gorge returns to `bridge_landing`. Checkpoints: gates are 85 m apart outside the route windows; the routes' `confirm_gate` (3 for the two corridors, 6 for the Broken Bridge since 2026-12-23: the first gate that lies wholly beside the road) keep incidental passes from counting.
+* Respawn: see above; recovery after a fall into the gorge returns to `bridge_landing`. Checkpoints: gates are 85 m apart outside the route windows; the routes' `confirm_gate` (3 for the two corridors, 6 for the Stormwalk Connector since 2026-12-23: the first gate that lies wholly beside the road) keep incidental passes from counting.
 
 ## Progression and challenges
 
@@ -243,8 +265,8 @@ and the tunnel (rumble, drone, hum); emitters for the crucible, the lava lake, t
 
 ## Tests
 
-`tests/thunderforge_circuit.lua` (sections, levels, both corridor cuts, the hammer jump, recoveries, a bot lap), `tests/thunderforge_cuts.lua` (the Broken Bridge: structure, jump, speed, angle, credit, AI),
+`tests/thunderforge_circuit.lua` (sections, levels, both corridor cuts, the hammer jump, recoveries, a bot lap), `tests/thunderforge_cuts.lua` (the Stormwalk Connector: structure, jump, speed, angle, credit, AI), `tests/thunderforge_stormwalk.lua` and `tests/test_stormwalk.py` (its wind: clock, direction, strength, place, validator rule),
 `tests/thunderforge_pit.lua` (lane structure, gate credit, anti-exploit, recovery, AI separation), `tests/thunderforge_exploit.lua`, `tests/look.lua`, `tests/foundation.lua`.
-Real-engine probes: `lap-probe` (novice/normal/expert), `cut-probe` (`broken_bridge`), `pit-probe` (11 scenarios: lane, slow lane, noisy driver, late braking, reverse, pocket, garage, corner, AI convoy, recovery, lane vs. racing line), `collision-probe` (311 trials: the barrier, its corner joints, the pit walls, the props, the ramp cheeks, 42 jump runs, shoulder runs), `foundation-smoke --difficulties legendary_set --laps 3` (the 12-kart modern-AI field), `smoke`.
+Real-engine probes: `lap-probe` (novice/normal/expert), `cut-probe` (`broken_bridge`), `ramp_probe.py wind broken_bridge <lane m> <speed> <race clock s>` (the wind with a virtual gamepad), `pit-probe` (11 scenarios: lane, slow lane, noisy driver, late braking, reverse, pocket, garage, corner, AI convoy, recovery, lane vs. racing line), `collision-probe` (311 trials: the barrier, its corner joints, the pit walls, the props, the ramp cheeks, 42 jump runs, shoulder runs), `foundation-smoke --difficulties legendary_set --laps 3` (the 12-kart modern-AI field), `smoke`.
 Static: `tests/test_collision_audit.py` (`ThunderforgeAuditTest`: no gap, hole or ghost, a mutation check that the audit finds the old defects, wall pieces along their walls, the hazards' fairness and beat grid, the budgets, **the integration kit stands out of reach** (docks, trestles, decks, signs beyond the barrier, bay props behind the counter wall), **the decks carry their crowd**, **the pit edge follows the flare** with a mutation check), `tests/hazards.lua` (the `burst` kind), the hazard and ramp-lane blocks of `tests/thunderforge_circuit.lua`.
 `collision_probe.py --boost` is the destructive variant of the real-engine probe (barrier head-on at 36 m/s and at 60 degrees, joints at 30, props at 30, ramp cheeks at 24, the twin ramps at 32 / 36 / 38 m/s).

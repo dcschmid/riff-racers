@@ -148,9 +148,9 @@ function M.respawn(session,id,reason)
         route_id=ai.route and ai.route.id,surface=kart.surface}
     local active=session.routes[id].active
     if active then events.emit(session.bus,"special_route_failed",{driver_id=id,route_id=active.id,reason="recovery"}) end
-    controller.reset(session.karts[id],race_manager.recovery_spawn(session.race,id,session.karts[id],session.karts,active and session.karts[id].track_distance or nil))
+    controller.reset(session.karts[id],race_manager.recovery_spawn(session.race,id,session.karts[id],session.karts,routes.recovery_limit(session.track,session.karts[id],session.routes[id])))
     offtrack.reset(session.offtrack[id])
-    session.routes[id].active=nil
+    session.routes[id].active,session.routes[id].fell=nil,nil
     ai.route,ai.node=nil,nil
     ai.trouble,ai.recovery_elapsed,ai.recovery_clear=0,0,0
     ai.reverse_until,ai.hard_reset_requested=nil,nil
@@ -222,7 +222,7 @@ function M.step(session,input,dt,autoplay,player_inputs)
         kart.road_gameplay=road
         weather_gameplay.apply(kart,road)
         puddles.kart(session,i,kart,dt)
-        zones.grates(session,i)                                         -- a live hot grate (Iron Chorus) is part of the road under this kart
+        zones.grates(session,i,dt)                                       -- a live hot grate (Iron Chorus) is part of the road under this kart
         -- Pit pace (the lane's own speed) and the racer's rubber reach the kart through the same caller
         -- slots the road uses; a dry road and a racing racer leave both at 1 (nothing changed).
         if kart.pit_pace then

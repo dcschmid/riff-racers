@@ -96,6 +96,7 @@ local function recovery_spots(track,s)
                 local f,l=h.along-h.arm*.6*math.cos(h.open),h.lateral-h.side*h.arm*.6*math.sin(h.open)
                 spot={x=p.x+math.sin(p.yaw)*f+math.cos(p.yaw)*l,z=p.z+math.cos(p.yaw)*f-math.sin(p.yaw)*l,y=spot.y,yaw=spot.yaw}
             end
+            if h.route then spot=h end          -- the wind of the Stormwalk Connector (T04-T06) stands on the deck of a shortcut, in its own frame
             if stand(spot) then seen[h.id]=true end
         end
     end

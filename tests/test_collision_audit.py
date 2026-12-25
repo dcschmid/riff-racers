@@ -149,13 +149,19 @@ class ThunderforgeAuditTest(unittest.TestCase):
     def test_hazards_pass_the_fairness_gate(self):
         self.assertEqual(expanded.check(self.track), [])
         kinds = sorted(h['kind'] for h in self.track['timed_hazards'])
-        self.assertEqual(kinds, ['burst'] * 3 + ['press'] * 4)
+        self.assertEqual(kinds, ['burst'] * 3 + ['grate'] + ['press'] * 4)          # grate = the wind on the Stormwalk Connector (Sprint 6 T04-T06)
         beat = 60 / 120
         for h in self.track['timed_hazards']:
             self.assertAlmostEqual(h['period'] / beat, round(h['period'] / beat), places=2, msg=h['id'] + ' is off the beat grid')
         gates = {g['node'] for g in self.track['checkpoints']}
         respawns = {r['node'] for r in self.track['respawns']}
+        points = self.track['points']
         for h in self.track['timed_hazards']:
+            if h.get('route'):          # it stands on the deck of a shortcut: its node is only the nearest one, what counts is the distance to a kart that is set back on the road
+                for node in respawns:
+                    p = points[node - 1]
+                    self.assertGreater(math.hypot(p['x'] - h['x'], p['z'] - h['z']), h['length'] / 2 + 5, h['id'] + ' is close to a respawn')
+                continue
             for node in range(h['node'] - 2, h['node'] + 3):
                 self.assertNotIn(node, gates, h['id'] + ' is within two nodes of a gate')
                 self.assertNotIn(node, respawns, h['id'] + ' is within two nodes of a respawn')

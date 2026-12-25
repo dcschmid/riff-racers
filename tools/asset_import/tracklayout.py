@@ -392,7 +392,7 @@ def plot(track, nodes, out):
         gx, gz, yaw = at(nodes, g['node'])
         extras.append(('text', gx + 3, gz + 3, 'G%d' % g['order'], '#ffffff'))
     for h in track['timed_hazards']:
-        gx, gz, yaw = at(nodes, h['node'], 0, h['side'] * 4)
+        gx, gz, yaw = (h['x'], h['z'], h['yaw']) if h.get('route') else at(nodes, h['node'], 0, h['side'] * 4)
         extras.append(('box', gx, gz, h['reach'], h['length'], yaw, '#ff3030'))
     for pad in track['boost_pads']:
         if 'yaw' in pad:

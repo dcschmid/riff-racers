@@ -59,7 +59,8 @@ end
 -- the slot of the grip zones): the hot tyres slide and lose speed, but a drift across the grate charges faster. A Gravel field (R02-T10, `cue` "gravel", Razorline Riot) uses the same slots (grip .72, traction .8, lat 9, speed .93, steering and charge untouched); a Stage Fog field (C03-T10, `cue` "fog", Cathedral Circuit) uses them with a milder film (grip .78, traction .85, steering .95, lat 9.5, speed .96); a Stone Drips field (C03-T12, `cue` "drips", Cathedral Circuit) is a slick with the speed left alone (grip .62, traction .72, steering .92, lat 8, speed 1); a Forge Grate (I01-T12, `cue` "forge") uses the same slots with other
 -- numbers: grip and traction 1, `steer` .4 and `speed` .85, so it is a steering lock and a drag, not a slide. Once per tick, nothing carries over to the next tick, nothing is reset or teleported. Call after the road and the puddles
 -- (core/weather/gameplay.lua sets the traction slot) and before the tyre set, so the grate multiplies the slots of this tick like every other surface (docs/grip-contract.md).
-function M.grates(session,id)
+-- A wind (`cue` "wind", Sprint 6 T04-T06, Thunderforge) leaves every slot at 1 and carries the kart sideways at `carry` m/s instead, like a belt that comes and goes.
+function M.grates(session,id,dt)
     local k,track=session.karts[id],session.track
     local entered=session.zone_state[id]
     local t=session.clock.time
@@ -73,6 +74,10 @@ function M.grates(session,id)
                 if h.lat then k.lat_limit=math.min(k.lat_limit or h.lat,h.lat) end
                 k.speed_scale=(k.speed_scale or 1)*(h.speed or 1)
                 k.charge_scale=(k.charge_scale or 1)*(h.charge or 1)
+                if h.carry then
+                    local push=-h.side*h.carry*gimmicks.blow(h,k,t)*(dt or 0)
+                    k.x,k.z=k.x+math.cos(h.yaw)*push,k.z-math.sin(h.yaw)*push
+                end
                 if not entered[h.id] then events.emit(session.bus,"grate_enter",{driver_id=id,hazard_id=h.id,speed=k.speed,cue=h.cue}) end
             end
             entered[h.id]=here

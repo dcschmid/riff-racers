@@ -1,4 +1,4 @@
--- THUNDERFORGE BROKEN BRIDGE (RISK JUMP): the optional bridge shortcut with the gap jump. Pure Lua on the lap harness's analytic ground (route deck, ramp, walls);
+-- THUNDERFORGE STORMWALK CONNECTOR (route id `broken_bridge`, RISK JUMP): the optional bridge shortcut with the gap jump; its crosswind (T04-T06) is proved by tests/thunderforge_stormwalk.lua. Pure Lua on the lap harness's analytic ground (route deck, ramp, walls);
 -- the real-engine confirmation is `./tools/defold cut-probe --track machine_reign` (Bullet ground, pit walls, recovery).
 math.atan2=math.atan2 or function(y,x) return math.atan(y,x) end
 local runtime=require 'game.main.runtime'
@@ -15,7 +15,7 @@ local function check(v,m) assert(v,m); checks=checks+1 end
 query.prepare(track)
 local route
 for _,r in ipairs(track.shortcuts) do if r.id=='broken_bridge' then route=r end end
-check(route and route.kind=='bridge','Thunderforge has the Broken Bridge')
+check(route and route.kind=='bridge','Thunderforge has the Stormwalk Connector')
 -- Structure: a jump over a gap, joined to the main road at both ends, between the same two mandatory gates, no gate inside.
 local ramp
 for _,r in ipairs(track.ramps) do if r.id=='bridge_kicker' then ramp=r end end
@@ -111,7 +111,7 @@ end
 -- The safe loop: the mouth is flared (9 m) and the first metres of the route lie on the main road, so a kart that only drives the loop crosses the mouth gate. It must never
 -- announce the route (an entry cue, an attempt in the telemetry) or fail it: the entry counts at `confirm_gate`, on the narrow deck, which the loop has left by then.
 -- Gate 6 is the first one wholly beside the road (the rule for every route: tests/track_elements.lua); gate 4 reached 3.9 m onto it.
-check(route.confirm_gate==6,'the Broken Bridge confirms its entry at the sixth route gate')
+check(route.confirm_gate==6,'the Stormwalk Connector confirms its entry at the sixth route gate')
 local function loop_run(lane,speed)
     local s=runtime.new(world,track,env)
     manager.start(s.race); manager.step(s.race,3.1)

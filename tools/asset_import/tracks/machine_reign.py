@@ -20,7 +20,7 @@ META = dict(id='machine_reign', world_id='metal', laps=3, max_grid_size=12, widt
 SECTIONS = {
     'start': ('START / FINISH', 'The THUNDERFORGE gate over the line, the pit lane beside the start straight'),
     'climb': ('LIGHTNING CLIMB', 'A narrow road up the west flank: rock wall on one side, the gorge on the other'),
-    'bridge': ('BROKEN BRIDGE', 'The risk jump over the collapsed bridge, or the safe road around the gorge'),
+    'bridge': ('BROKEN BRIDGE', 'The Stormwalk Connector: a crosswind and a jump over the collapsed bridge, or the safe road around the gorge'),
     'cliff': ('CLIFF RUN', 'Wide, fast sweepers along the cliff tops with the forge ahead'),
     'forge': ('THE FORGE', 'Around the furnace hall, or the tight Anvil Passage through it'),
     'drop': ('FORGE DROP', 'The steep run down the east side with the lower track in view'),
@@ -175,7 +175,7 @@ def features(ctx):
     hazards = traps.hazards(ctx)                       # a lightning arc, two rockfalls, two steam vents and the pair of hammers (see machine_reign_hazards.py)
     return dict(
         boost_pads=pads, ramps=ramps, landing_zones=landing, shortcuts=[bridge, furnace, tunnel], pitlane=pit['pitlane'], gate_spans=pit['gate_spans'],
-        timed_hazards=hazards, respawn_avoid=[(h['node'] - 6, h['node'] + 2) for h in hazards],
+        timed_hazards=hazards, respawn_avoid=[(h['node'] - 6, h['node'] + 2) for h in hazards if not h.get('route')],
         corner_miter=True,                             # road, deck and barrier pieces reach to the mitre on the outside of a bend (no wedge-shaped holes, no gaps in the barrier)
         music_triggers=[dict(id='climb_marker', node=m['start_end'], event='lightning_climb_start'), dict(id='forge_marker', node=m['furnace_entry'] - 8, event='forge_approach')],
         extra_respawns={'bridge_landing': ctx.node_after(m['bridge_exit'], 4), 'furnace_mid': (m['furnace_entry'] + m['furnace_exit']) // 2,

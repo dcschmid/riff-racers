@@ -229,7 +229,8 @@ function M.step(state,session,dt)
                         -- with `up` it stretches upward instead (steam columns, arcs of a `burst` hazard).
                         if c.swing then
                             -- a sweep (I01-T11) turns its truss about y by the sweep angle; `sign` = the hazard's side, so the truss swings toward the middle of the road
-                            local angle=h.kind=="sweep" and gimmicks.sweep_angle(h,t) or gimmicks.swing_angle(h,t)
+                            -- a windsock (T04-T06, the wind of the Stormwalk Connector) hangs from its hinge and lifts with the same angle
+                            local angle=h.kind=="swing" and gimmicks.swing_angle(h,t) or gimmicks.sweep_angle(h,t)
                             go.set_rotation(item.base*rotation(c.axis or "x",angle*(c.sign or 1)),item.id)
                         elseif h.kind=="swing" and not h.telegraph then
                             -- (Sprint 6 C03-T09) the warnings of a FREE pendulum, the bell of the Cathedral Circuit: it has no telegraph, so its beacon and its shadow patch follow where the bell is.
