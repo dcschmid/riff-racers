@@ -1573,6 +1573,14 @@
       "source": "Modelled in the live Blender MCP session (Sprint 6 T04-T08), own geometry, no third-party geometry, no download, no generated image, no generator script, no asset library; the lettering is Blender's built-in font converted to a mesh; no .blend master written (the GLB is the source of truth, as for the rest of the Thunderforge kit)",
       "output": "assets/processed/metal/{tf-anvil-hop,tf-hop-landing,tf-hop-landing-safe,tf-hammer-gantry}.glb",
       "modifications": "The Anvil Hop, jump J2 of Thunderforge. tf-anvil-hop, 12.5 x 6.0 x 2.5 m (1,478 triangles): a service platform that the loading dock reaches out over the risk lane, tapering girders on two posts and struts behind the barrier, hazard bands, an anvil with a hot bar near the tip, a coal basket and a tool chest behind a railing at the dock. tf-hop-landing (8 x 24 m, 46 triangles): the painted field of the perfect landing, an anvil where the karts touch down, arrows, four brake bars before the hairpin. tf-hop-landing-safe (9.8 x 24 m, 24 triangles): the outline of the clean landing with two arrows. tf-hammer-gantry (2,808 instead of 3,032 triangles): the board between RISK and SAFE carries ANVIL HOP in two lines of 1.6 m instead of HAMMER, the boards are matt and dark instead of reflecting metal, the letters and arrows are dimmed so that they no longer melt into a glow, the end caps no longer lie in one plane with the beam."
+    },
+    {
+      "id": "thunderforge-thunder-coils-t04-t09",
+      "creator": "Project contributors",
+      "license": "LicenseRef-Project-Original",
+      "source": "Modelled in the live Blender MCP session (Sprint 6 T04-T09), own geometry, no third-party geometry, no download, no generated image, no generator script, no asset library; no .blend master written (the GLB is the source of truth, as for the rest of the Thunderforge kit)",
+      "output": "assets/processed/metal/{tf-arc-coil,tf-arc-charge,tf-arc-bolt}.glb; assets/processed/metal/machine_reign/ (rebuilt chunks)",
+      "modifications": "The Thunder Coils, hazard H1 of Thunderforge. tf-arc-coil (replaces the lattice mast of the same name): 4.0 x 15.4 x 8.6 m, 1,556 triangles, a lightning coil 11.6 m tall on an octagonal plinth with a hazard band and a console under the road edge, five storm-blue winding packs with gold rims round an open cage, a pale toroid, a boom with an insulator chain and an electrode 9 m over the danger field. tf-arc-charge (new, life entry): the molten orange core that fills the four windows of the cage, 28 triangles. tf-arc-bolt (replaces the single bolt of the same name, life entry): one trunk and eight arms from the electrode to the edge of the whole danger field and a crackling outline on the road, 492 triangles, 7.0 x 5.1 m, 1 m tall and stretched to 9 m."
     }
   ]
 }

@@ -2270,12 +2270,48 @@
    "id": "arc_climb",
    "node": 45,
    "side": -1,
+   "offset": 2.0,
+   "reach": 7.0,
+   "kind": "burst",
+   "cue": "arc",
+   "period": 6.0,
+   "telegraph": 2.0,
+   "strike": 0.2,
+   "extended": 0.6,
+   "retract": 0.4,
+   "creep": 0.8,
+   "length": 5.0,
+   "penalty": 0.75,
+   "push": 0.0
+  },
+  {
+   "id": "arc_climb_2",
+   "node": 47,
+   "side": 1,
+   "offset": 5.0,
+   "reach": 7.0,
+   "kind": "burst",
+   "cue": "arc",
+   "period": 6.0,
+   "telegraph": 2.0,
+   "strike": 0.2,
+   "extended": 0.6,
+   "retract": 0.4,
+   "creep": 0.8,
+   "length": 5.0,
+   "penalty": 0.75,
+   "push": 0.0
+  },
+  {
+   "id": "arc_run",
+   "node": 249,
+   "side": -1,
    "offset": 0.0,
    "reach": 7.0,
    "kind": "burst",
    "cue": "arc",
-   "period": 5.0,
-   "telegraph": 1.5,
+   "period": 6.0,
+   "telegraph": 2.0,
    "strike": 0.2,
    "extended": 0.6,
    "retract": 0.4,
@@ -2987,11 +3023,6 @@
    "id": "respawn_246",
    "node": 246,
    "kind": "gate"
-  },
-  {
-   "id": "respawn_251",
-   "node": 251,
-   "kind": "interval"
   },
   {
    "id": "respawn_255",
@@ -5033,11 +5064,127 @@
    "id": "arc_coil_1",
    "asset": "assets/processed/metal/tf-arc-coil.glb",
    "position": {
-    "x": -159.171,
+    "x": -159.301,
     "y": 15.805,
-    "z": 274.386
+    "z": 273.903
    },
    "yaw": 0.2618
+  },
+  {
+   "id": "coil_barrier_1",
+   "asset": "assets/processed/metal/tf-barrier-a.glb",
+   "position": {
+    "x": -156.452,
+    "y": 15.57,
+    "z": 275.803
+   },
+   "yaw": -1.3744,
+   "scale": [
+    1.0,
+    1.0,
+    0.9447
+   ],
+   "pitch": -0.07217
+  },
+  {
+   "id": "coil_barrier_2",
+   "asset": "assets/processed/metal/tf-barrier-a.glb",
+   "position": {
+    "x": -160.569,
+    "y": 15.902,
+    "z": 276.78
+   },
+   "yaw": -1.309,
+   "scale": [
+    1.0,
+    1.0,
+    1.1646
+   ],
+   "pitch": -0.08302
+  },
+  {
+   "id": "arc_coil_2",
+   "asset": "assets/processed/metal/tf-arc-coil.glb",
+   "position": {
+    "x": -172.193,
+    "y": 17.502,
+    "z": 307.236
+   },
+   "yaw": -2.9546
+  },
+  {
+   "id": "coil_barrier_3",
+   "asset": "assets/processed/metal/tf-barrier-a.glb",
+   "position": {
+    "x": -169.919,
+    "y": 17.205,
+    "z": 304.132
+   },
+   "yaw": -1.309,
+   "scale": [
+    1.0,
+    1.0,
+    1.1677
+   ],
+   "pitch": -0.0828
+  },
+  {
+   "id": "coil_barrier_4",
+   "asset": "assets/processed/metal/tf-barrier-a.glb",
+   "position": {
+    "x": -174.178,
+    "y": 17.545,
+    "z": 305.118
+   },
+   "yaw": -1.3838,
+   "scale": [
+    1.0,
+    1.0,
+    1.0049
+   ],
+   "pitch": -0.07122
+  },
+  {
+   "id": "arc_coil_3",
+   "asset": "assets/processed/metal/tf-arc-coil.glb",
+   "position": {
+    "x": -75.256,
+    "y": 0.119,
+    "z": -314.865
+   },
+   "yaw": 3.1416
+  },
+  {
+   "id": "coil_barrier_5",
+   "asset": "assets/processed/metal/tf-barrier-a.glb",
+   "position": {
+    "x": -77.838,
+    "y": 0.104,
+    "z": -318.315
+   },
+   "yaw": 1.5708,
+   "scale": [
+    1.0,
+    1.0,
+    1.2589
+   ],
+   "pitch": 0.03297
+  },
+  {
+   "id": "coil_barrier_6",
+   "asset": "assets/processed/metal/tf-barrier-a.glb",
+   "position": {
+    "x": -72.817,
+    "y": -0.009,
+    "z": -317.315
+   },
+   "yaw": 1.5708,
+   "scale": [
+    1.0,
+    1.0,
+    1.1952
+   ],
+   "pitch": 0.0116
   },
   {
    "id": "rock_ledge_1",

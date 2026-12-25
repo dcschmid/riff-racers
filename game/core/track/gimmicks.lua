@@ -63,6 +63,14 @@ function M.stage(h,t)
     u=u-h.extended
     return "retract",u/h.retract
 end
+-- How full a hazard is that loads up before it strikes (Sprint 6 T04-T09, the Thunder Coils of Thunderforge): 0 while it is quiet, then one more of `steps` equal parts at the start of each part of the
+-- telegraph (steps = its beats: one window of the coil per beat), full while it is live, and it drains on the retract. A driver reads from it how long the field stays safe.
+function M.fill(h,t,steps)
+    local stage,u=M.stage(h,t)
+    if stage=="idle" then return 0 end
+    if stage=="telegraph" then return math.min(steps,math.floor(u*steps)+1)/steps end
+    return stage=="retract" and 1-u or 1
+end
 -- Pendulum: angle (rad) from the vertical, zero at the lowest point of the arc.
 -- A swing with a `telegraph` is a held hammer (Sprint 6 I01-T09, Iron Chorus Resonance Hammers): it uses the press cycle of M.stage. Through the idle it hangs cocked forward at
 -- `amplitude` (high above the karts), through the telegraph it winds up `windup` rad further and settles back, and through strike + extended + retract it makes one full swing:

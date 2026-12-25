@@ -72,7 +72,7 @@ signs, wall pieces, lamps and crew figures. The lane is the future AI pit line (
 
 * **Collision:** the corner mitre (`corner_miter`) closed 142 gaps in the barrier of the bends (up to 2.35 m) and 199 nodes with holes in the raised road; the pit wall and the hall's wall panels, which stood across their wall lines as fins, run along them; a Furnace Cut gate leg, a hall rib and a bridge truss
   that stood on the road, in the corridor or on the shoulder were moved. The static audit reports 0 / 0 / 0, the real-engine `collision-probe` passes 311 trials (105 aimed at the joints of the barrier), colliders 1103 -> 906.
-* **Hazards** (`machine_reign_hazards.py`, 120 BPM beat grid): a **lightning arc** on the Lightning Climb, two **rockfalls** on the Cliff Run, two **steam vents** in the Forge and a pair of **hammers** before the U-turn of The Hammer. Each is telegraphed for at least a second (a blinking beacon, a lit grate or a hanging head, a painted danger field),
+* **Hazards** (`machine_reign_hazards.py`, 120 BPM beat grid): three **Thunder Coils** (H1, two on the Lightning Climb, one on Thunder Run, see [The Thunder Coils](#the-thunder-coils-sprint-6-t04-t09-2026-12-25)), two **rockfalls** on the Cliff Run, two **steam vents** in the Forge and a pair of **hammers** before the U-turn of The Hammer. Each is telegraphed for at least a second (a blinking beacon, a lit grate or a hanging head, a painted danger field),
   leaves more than 4.4 m of road free, never costs more than a quarter of the speed and a push, and is dodged by the AI; the steam is the new non-solid `burst` kind. Red-orange means danger, yellow and black a shortcut or a warning, blue the safe route.
 * **Shortcuts and ramps** (steel variant of `circuit_masonry.py`): the mouths are painted into the road (dashed yellow lane lines and arrows along the route), start with a bolted threshold plate where the route leaves the road and end the barrier in striped terminals; the Hammer ramps stand on steel bodies with cheeks,
   coloured by their role (blue safe, red-orange risky), on a repaved approach with a hatched gore between them.
@@ -155,7 +155,7 @@ the pools could shrink: portal 32 m / 2.8 at 12 m height -> 24 m / 1.0 at 22 m, 
 dry 1.1 -> 3.7, heavy rain 1.0 -> 2.4. Beyond 60 m in the rain the value is that of the unlit road, 2 to 5.
 
 **Rules.** The lights of the axes are steady: no music entry, no flicker, no blink (`tests/thunderforge_circuit.lua`). The lights of the masts and of the forge stay at an intensity of 1.4 or less, the four free pools at 1.6: stronger ones left a glare over the edge line in the rain. No coil stands at the road side (the coil is the
-warning of the Lightning Arc), no rune posts (those are Frostfire's). The ornaments are plain shapes, never letters or runes, and a shield never carries a bolt: the first version, a round blue shield with a white bolt in a pale ring, resembled the "flash and circle" of the British fascists of the 1930s and was replaced the same day (T04-T03 follow-up)
+warning of the Thunder Coils), no rune posts (those are Frostfire's). The ornaments are plain shapes, never letters or runes, and a shield never carries a bolt: the first version, a round blue shield with a white bolt in a pale ring, resembled the "flash and circle" of the British fascists of the 1930s and was replaced the same day (T04-T03 follow-up)
 by the kite shield with a cross band and a boss that also stands on the shield arches of the Forge Stage. The right-hand masts leave the pit sign and the pit gantry free from 120 m on.
 
 ## The Forge Stage (Sprint 6 T04-T03, 2026-12-24)
@@ -286,6 +286,35 @@ because it washed the boards out and lay as a white patch on the wet road. Paint
 Known: a kart that crawls up the risk ramp with 5.5 m/s clears the anvil, but its camera brushes it for a moment. In heavy rain a late change of lane can slide into the cheek of the risk ramp (single runs before and after); who lines up 70 m before it does not (0 of 6).
 
 Checks: `tests/test_anvil_hop.py`, `tests/thunderforge_circuit.lua` (the twin ramps), gamepad runs in the engine (`T04_T08_evidence/pads.py`, `over.py`).
+
+## The Thunder Coils (Sprint 6 T04-T09, 2026-12-25)
+
+Hazard H1, the signature of the track. Before there was one "lightning arc" (`arc_climb`, node 45); its id, place and the mechanism stay: the shared `burst` hazard with the cue `arc` (`game/core/track/gimmicks.lua`), driven by the race clock.
+
+| Coil | Where | Field (from the barrier) | Free for the middle of a kart |
+|---|---|---|---|
+| `arc_climb` | node 45, right, outside of the left-hander of the S on the Lightning Climb | 7 m, 5 m long | -4.2 to the left edge |
+| `arc_climb_2` | node 47, left, outside of the right-hander behind it, half a cycle later | 7 m, 5 m long | right edge to 4.2 |
+| `arc_run` | node 249, right, where a kart runs out of the last left-hander of Thunder Run | 7 m, 5 m long | -6.2 to the left edge |
+
+**Only side lines.** All three stand on the outside of a bend and at least three nodes from the next gate or respawn (`tests/test_collision_audit.py`), where in simulated races at most 0.3 % of the karts drove before. The straight cut through the S of the climb is never touched (8.6 m wide). A hit costs a quarter of the speed, once, and never stops or pushes a kart.
+
+**Cycle, 6 s = twelve beats at 120 BPM:** rest 2.8 s, load 2.0 s, strike 0.2 s, hold 0.6 s, drain 0.4 s. By the fairness contract: warning 2.12 s, live 0.82 s, pause 3.05 s. The music does not drive it: another tempo changes nothing.
+Five seconds were too short for the pair on the climb: the strike of one coil lay 0.5 s before the warning of the other and the zap is 0.56 s long, so the second one was refused (audio rule R11, `tools/audio_pipeline/world_mix.py`). The offsets (2 s and 5 s) let the field of the first lap, twelve karts within two seconds, pass the climb between two strikes (dry, 36 simulated starts; in rain 9 of 288 karts pass node 45 while its coil is live, none was hit); with offsets 0 / 3 it met one, moved together and lost more karts to The Hammer later in the lap (13 instead of 1 hits in 60 simulated starts, all hazards 18 instead of 12; now 13).
+
+**What the driver sees, without sound.** *Load:* the core of the coil (`tf-arc-charge`) fills with molten orange, one of four windows per beat; the beacon in front of it is lit; small arcs crackle over the whole field. *Strike:* one trunk and eight arms (`tf-arc-bolt`) from the electrode to the edge of the field,
+so nothing hits where no arc stands. *Rest:* core empty, beacon dark, only the painted field on the road. The core is orange on purpose: orange and red mean danger on this track, blue the safe route.
+
+**What was wrong.** The coil head glowed the same all the time, the warning was a lamp and a stub of 1 m; the bolt was 1.4 m wide in a field of 7 x 5 m; and the barrier beside the coil was missing in the picture but not in the collision: the shared builder leaves out the barrier modules within 3.4 m of a hazard, for pistons
+whose housing stands there (`metal_props.piston_mouths`). `machine_reign_hazards.close_barrier` puts them back beside the coils. The rockfalls, steam vents and hammers of this track have the same gap (open, T04-T10 / T04-T11).
+
+New options of a `timed` life entry with `grow` (`game/core/environment/life.lua`): `fill` = n fills the column in n steps through the telegraph (`gimmicks.fill`), `hide` keeps it off the road while the hazard rests.
+
+The interval respawn at node 251 is gone (it lay within two nodes of `arc_run`); the gates 246 and 255 keep theirs.
+
+The random spark (`mw_spark_zap`) is no longer an accent of the zone `thunder`: there it means the coil now (audio rule R3).
+
+Checks: `tests/thunderforge_coils.lua` (place, cycle, hits on the real `gimmicks.collide`, no strike into the first-lap field, a way through the whole lap with every road hazard live at once: at least 7.8 m), `tests/test_thunder_coils.py` (the arcs cover the field, the core fits the coil, the barrier is closed, no puddle), `tests/hazard_contract.lua`.
 
 ## Audio
 

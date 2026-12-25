@@ -1,7 +1,10 @@
-"""THUNDERFORGE hazards: four staged danger spots on the road and one on a shortcut, every cycle a whole number of beats of the 120 BPM Industrial Metal (one beat is 0.5 s). The lap stays a race, not an obstacle course.
+"""THUNDERFORGE hazards: five staged danger spots on the road and one on a shortcut, every cycle a whole number of beats of the 120 BPM Industrial Metal (one beat is 0.5 s). The lap stays a race, not an obstacle course.
 
-  LIGHTNING ARC (`burst`, cue `arc`, Lightning Climb, straight between the first two S-bends, outside of the road): a coil on a pylon over the gorge edge crackles (the lamp blinks, a
-    small bolt flickers), then the arc strikes a steel plate on the outer edge of the road for under a second. A hit costs a quarter of the speed.
+  THUNDER COILS (`burst`, cue `arc`, hazard H1, Sprint 6 T04-T09; the first one was the "lightning arc"): three coils, each beside a line the race does not need. Two on the Lightning Climb, one on the
+    outside of each bend of the S and half a cycle apart, so the straight cut through the S is always free; one on the outside of the last left-hander of Thunder Run. The core of the coil fills
+    in four steps, one window per beat (2 s), the beacon is lit and small arcs crackle over the field; then the arc strikes the whole painted field for under a second. A hit costs a quarter of the speed.
+    Six seconds a cycle, not five: with five the strike of one coil of the pair lay 0.5 s before the warning of the other, and the zap (0.56 s) of the second was refused (audio rule R11).
+    The offsets let the field of the first lap, the densest traffic of a race, pass the climb between two strikes (seconds 17 to 19).
   ROCKFALL (`press`, Cliff Run, the sweeper, two rocks on the inside under the rock wall): a loose cluster of rocks sits on an outcrop of the wall, shakes and sheds dust while a shadow patch
     grows on the road (1.5 s), drops, lies there for a second and crumbles. Solid; it covers the 8 m next to the wall, the rest of the road stays open.
   STEAM VENTS (`burst`, cue `steam`, The Forge, the big left arc, two vents on the outside): a vent grate glows and hisses (a small puff, the lamps blink), then a column of steam stands
@@ -25,10 +28,10 @@ from tracks import machine_reign_cuts as cuts
 
 BEAT = 60.0 / 120
 SIZE.update({'tf-hammer-frame': (4.4, 10.8), 'tf-hammer-head': (5.1, 8.1), 'tf-vent-stack': (3.2, 3.0), 'tf-vent-grate': (6.0, 7.7), 'tf-steam-jet': (1.7, 1.6),
-             'tf-arc-coil': (3.6, 8.3), 'tf-arc-bolt': (1.4, .4), 'tf-rock-ledge': (9.4, 14.2), 'tf-rock-fall': (8.1, 5.1), 'tf-fall-shadow': (8.0, 5.2)})
+             'tf-arc-coil': (4.0, 8.6), 'tf-arc-bolt': (7.0, 5.1), 'tf-rock-ledge': (9.4, 14.2), 'tf-rock-fall': (8.1, 5.1), 'tf-fall-shadow': (8.0, 5.2)})
 
 STEAM = dict(kind='burst', cue='steam', period=round(8 * BEAT, 3), telegraph=round(2 * BEAT, 3), strike=.3, extended=.9, retract=.5, creep=.9, length=6.0, penalty=.85, push=3.0)
-ARC = dict(kind='burst', cue='arc', period=round(10 * BEAT, 3), telegraph=round(3 * BEAT, 3), strike=.2, extended=.6, retract=.4, creep=.8, length=5.0, penalty=.75, push=0.0)
+ARC = dict(kind='burst', cue='arc', period=round(12 * BEAT, 3), telegraph=round(4 * BEAT, 3), strike=.2, extended=.6, retract=.4, creep=.8, length=5.0, penalty=.75, push=0.0)
 ROCK = dict(kind='press', period=round(12 * BEAT, 3), telegraph=round(3 * BEAT, 3), strike=.5, extended=1.0, retract=.6, creep=.4, length=5.0, solid=.9, penalty=.7)
 HAMMER = dict(kind='press', period=round(8 * BEAT, 3), telegraph=round(2 * BEAT, 3), strike=.35, extended=.8, retract=.6, creep=.5, length=5.0, solid=.85, penalty=.7)
 # The wind of the Stormwalk Connector: where it blows (metres along the chord of the route: middle and length; the climb of the deck, clear of the mouth, of the main road and of the ramp) and how.
@@ -42,7 +45,10 @@ HEAD_REST = 6.0              # height of the hammer head's underside when it is 
 HEAD_TRAVEL = 5.8            # how far it comes down: the underside stops 0.2 m above the road
 HEAD_WIDE = 8.0              # width of the head across the road (the reach of the hazard)
 LEDGE_HEIGHT = 9.4           # height of the seat of the rocks on the ledge: the cluster hangs this far above the road
-COIL_TIP = 9.0               # height of the arc's origin under the coil boom
+COIL_TIP = 9.0               # height of the arc's origin under the coil boom (above the painted field)
+ARC_LIFT = .05               # the arcs start above the painted field (its hatch is 4 cm over the road)
+COIL_BACK = 2.7              # the axis of the coil stands this far behind the inner face of the barrier, its boom reaches 6.2 m out: over the middle of the field, clear of the barrier with its foot
+COIL_CORE = (1.0, 6.0)       # the core inside the coil: foot height and length (tf-arc-charge is 1 m tall); its four windows fill one per beat of the telegraph
 STEAM_RISE = 3.0             # steam column: the model is 1 m tall, `travel` x scale gives its height at full extension
 STEAM_SCALE = 2.0
 
@@ -60,7 +66,7 @@ def sites(ctx):
     """Nodes of the hazards, found by marks and metres so retuning the lap moves them."""
     m = ctx.marks
     climb_lo, _ = ctx.zone('climb')
-    return dict(arc=ctx.node_after(climb_lo, 190.0),
+    return dict(arc=ctx.node_after(climb_lo, 190.0), arc_b=ctx.node_after(climb_lo, 212.0), arc_run=m['thunder_straight'] + 1,
                 rock_a=ctx.node_after(m['cliff_straight'], 55.0), rock_b=ctx.node_after(m['cliff_straight'], 85.0),
                 steam_a=ctx.node_after(m['furnace_entry'], 50.0), steam_b=ctx.node_after(m['furnace_entry'], 94.0),
                 hammer_a=ctx.node_before(m['hammer_ramp'], 170.0))
@@ -83,7 +89,9 @@ def wind(ctx):
 
 def hazards(ctx):
     s = sites(ctx)
-    return [dict(id='arc_climb', node=s['arc'], side=outside_of(ctx, s['arc']), offset=0.0, reach=REACH['arc'], **ARC),
+    return [dict(id='arc_climb', node=s['arc'], side=outside_of(ctx, s['arc']), offset=round(4 * BEAT, 3), reach=REACH['arc'], **ARC),
+            dict(id='arc_climb_2', node=s['arc_b'], side=outside_of(ctx, s['arc_b']), offset=round(10 * BEAT, 3), reach=REACH['arc'], **ARC),
+            dict(id='arc_run', node=s['arc_run'], side=outside_of(ctx, s['arc_run'] - 1), offset=0.0, reach=REACH['arc'], **ARC),
             dict(id='rockfall_1', node=s['rock_a'], side=inside_of(ctx, s['rock_a']), offset=0.0, reach=REACH['rock'], **ROCK),
             dict(id='rockfall_2', node=s['rock_b'], side=inside_of(ctx, s['rock_b']), offset=round(6 * BEAT, 3), reach=REACH['rock'], **ROCK),
             dict(id='steam_vent_1', node=s['steam_a'], side=outside_of(ctx, s['steam_a']), offset=0.0, reach=REACH['steam'], **STEAM),
@@ -100,6 +108,34 @@ def beacons(ctx, h, y, out):
     w = wall(ctx, node) + .1
     x, z, heading = at(ctx.nodes, node, -(h['length'] / 2 + 8.0), side * w)
     out.append(entry(f"{h['id']}_beacon", 'tf-beacon', x, y, z, heading, scale=1.5, environment_animation=dict(type='timed', hazard=h['id'], lamp=True, fixed=True)))
+
+
+def slope(P, node, half):
+    """Angle (rad) that lays the +z end of a life entry on the road around a node: positive on a descent (the entry `pitch` of game/core/environment/life.lua)."""
+    before, after = P.node_y(node - 1, math.hypot(P.nodes[node - 1]['x'] - P.nodes[node - 2]['x'], P.nodes[node - 1]['z'] - P.nodes[node - 2]['z']) - half), P.node_y(node, half)
+    return round(math.atan2(before - after, 2 * half), 4)
+
+
+def close_barrier(P, h):
+    """The shared barrier builder leaves out every barrier module within 3.4 m of a hazard (tools/blender/metal_props.piston_mouths: made for pistons whose housing stands in the wall). A coil stands behind
+    the barrier, so the wall a kart hits there was invisible for up to 13 m: the missing modules come back as landmarks, same place, size and look. Only the picture, the collision never had a gap."""
+    from track_geometry import geometry
+    n = len(P.nodes)
+    p, q = P.nodes[h['node'] - 1], P.nodes[h['node'] % n]
+    yaw = math.atan2(q['x'] - p['x'], q['z'] - p['z'])
+    edge = P.edge(h['node'])
+    mx, mz = p['x'] + math.cos(yaw) * h['side'] * edge, p['z'] - math.sin(yaw) * h['side'] * edge
+    for x, y, z, w, tall, length, turn, pitch in geometry(P.track)[1]:
+        count = max(1, math.ceil(length / 6.75))
+        part = length / count
+        for j in range(count):
+            along = (j + .5) * part - length / 2
+            flat = along * math.cos(pitch) if pitch else along
+            px, pz = x + math.sin(turn) * flat, z + math.cos(turn) * flat
+            if math.hypot(px - mx, pz - mz) < 3.4:
+                item = P.put('coil_barrier', 'tf-barrier-a', px, pz, turn, y - tall / 2 - along * math.sin(pitch), scale=[round(w / .5, 4), round(tall / 1.5, 4), round(part / 4.5, 4)], spans=True)
+                if pitch:
+                    item['pitch'] = round(pitch, 5)
 
 
 def dress_hazards(P, ctx, track_hazards):
@@ -130,8 +166,13 @@ def dress_hazards(P, ctx, track_hazards):
                                   environment_animation=dict(type='timed', hazard=ident, grow=True, up=True, min=.001, travel=STEAM_RISE)))
             beacons(ctx, h, y, life)
         elif ident.startswith('arc'):
-            P.at_node('arc_coil', 'tf-arc-coil', node, side * (w + 2.2), face='road', spans=True)
-            life.append(entry(ident + '_bolt', 'tf-arc-bolt', x, round(y + .1, 3), z, yaw, environment_animation=dict(type='timed', hazard=ident, grow=True, up=True, min=.001, travel=COIL_TIP)))
+            P.at_node('arc_coil', 'tf-arc-coil', node, side * (w + COIL_BACK), face='road', spans=True)
+            close_barrier(P, h)
+            cx, cz, _ = at(ctx.nodes, node, 0, side * (w + COIL_BACK))
+            life.append(entry(ident + '_charge', 'tf-arc-charge', cx, round(y + COIL_CORE[0], 3), cz, yaw,
+                              environment_animation=dict(type='timed', hazard=ident, grow=True, up=True, fill=round(h['telegraph'] / BEAT), hide=True, min=.001, travel=COIL_CORE[1])))
+            life.append(entry(ident + '_bolt', 'tf-arc-bolt', x, round(y + ARC_LIFT, 3), z, heading, pitch=slope(P, node, h['length'] / 2),       # on the grade of the climb: its outline lies on the road, not in it
+                              environment_animation=dict(type='timed', hazard=ident, grow=True, up=True, hide=True, min=.001, travel=COIL_TIP)))
             beacons(ctx, h, y, life)
         else:                                                # rockfall
             P.at_node('rock_ledge', 'tf-rock-ledge', node, side * (w + 2.4), face='road', spans=True)

@@ -1518,6 +1518,12 @@
     "factory": "env_tf_arc_bolt",
     "track": "machine_reign"
   },
+  "tf-arc-charge": {
+    "category": "environment",
+    "model": "assets/processed/metal/tf-arc-charge.glb",
+    "factory": "env_tf_arc_charge",
+    "track": "machine_reign"
+  },
   "tf-wind-lamp": {
     "category": "environment",
     "model": "assets/processed/metal/tf-wind-lamp.glb",

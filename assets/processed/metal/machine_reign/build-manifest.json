@@ -1,11 +1,11 @@
 {
-  "track_geometry_sha256": "cb9a4caa0e9dd1bd8662d02d8ce9bf15b89848bb2e8556fc53ca8f120f32252f",
+  "track_geometry_sha256": "a4841bbbf8f11fe0e4c56ed103bbca9ef5993e6135fd01c6dc78fd906403ff00",
   "landmark_sources_sha256": {
     "assets/processed/metal/marshal-post-a.glb": "540669b674b5ee2f674a0ab783dbef054b643ca72aa546111c1072e0b5e40c21",
     "assets/processed/metal/tf-anvil-hop.glb": "29997cf58d51d27a63f65c48020174b800dbc5e8310c2bb325fe91ac7d3dc259",
     "assets/processed/metal/tf-anvil-wall.glb": "18ab5fc9e8a2269722fa960b1a6d3b91b2a8d729612328ed3b11a2799ee4c6c3",
     "assets/processed/metal/tf-anvil.glb": "b124248d1dbf261868247aab245ceff0e61a79f746c6c1000b36c36a5fd2fabe",
-    "assets/processed/metal/tf-arc-coil.glb": "e3f0fba88aa7db18fc12e188102c752e289cde402bddf682952a3f55e6a125df",
+    "assets/processed/metal/tf-arc-coil.glb": "3dbc345fdf27b3310cbd6cdff4830bc73438e0c8557665418667fa8949ff03c9",
     "assets/processed/metal/tf-axis-hammer.glb": "364e07aae8af55871f8b70344d2d2d31689faf121310077913752b05bfa354db",
     "assets/processed/metal/tf-axis-shield.glb": "d0f094ea7fc51004921514976105ab82ca552534d5fe4d365147372b06b04ef4",
     "assets/processed/metal/tf-barrier-a.glb": "8a7832e82eaacc82bc3de05af6cdf2b11de147be604fb9c207f60a825b48514d",
@@ -140,8 +140,8 @@
   "chunk_triangles": {
     "c01_start": 131428,
     "c02_climb": 25076,
-    "c03_climb": 27956,
-    "c04_bridge": 28827,
+    "c03_climb": 30976,
+    "c04_bridge": 28803,
     "c05_bridge": 36154,
     "c06_cliff": 22248,
     "c07_cliff": 18142,
@@ -153,7 +153,7 @@
     "c13_tunnel": 44182,
     "c14_tunnel": 16812,
     "c15_thunder": 26800,
-    "c16_thunder": 24476,
+    "c16_thunder": 25936,
     "c17_pit": 18148,
     "c18_pit": 82846,
     "ground": 12,

@@ -10,12 +10,12 @@
   "yaw": 0
  },
  {
-  "id": "arc_climb_bolt",
-  "asset": "tf-arc-bolt",
+  "id": "arc_climb_charge",
+  "asset": "tf-arc-charge",
   "position": [
-   -157.696,
-   15.905,
-   279.892
+   -159.301,
+   16.805,
+   273.903
   ],
   "yaw": 0.2618,
   "environment_animation": {
@@ -23,6 +23,28 @@
    "hazard": "arc_climb",
    "grow": true,
    "up": true,
+   "fill": 4,
+   "hide": true,
+   "min": 0.001,
+   "travel": 6.0
+  }
+ },
+ {
+  "id": "arc_climb_bolt",
+  "asset": "tf-arc-bolt",
+  "position": [
+   -157.696,
+   15.855,
+   279.892
+  ],
+  "yaw": -1.309,
+  "pitch": -0.0846,
+  "environment_animation": {
+   "type": "timed",
+   "hazard": "arc_climb",
+   "grow": true,
+   "up": true,
+   "hide": true,
    "min": 0.001,
    "travel": 9.0
   }
@@ -40,6 +62,120 @@
   "environment_animation": {
    "type": "timed",
    "hazard": "arc_climb",
+   "lamp": true,
+   "fixed": true
+  }
+ },
+ {
+  "id": "arc_climb_2_charge",
+  "asset": "tf-arc-charge",
+  "position": [
+   -172.193,
+   18.502,
+   307.236
+  ],
+  "yaw": -2.9546,
+  "environment_animation": {
+   "type": "timed",
+   "hazard": "arc_climb_2",
+   "grow": true,
+   "up": true,
+   "fill": 4,
+   "hide": true,
+   "min": 0.001,
+   "travel": 6.0
+  }
+ },
+ {
+  "id": "arc_climb_2_bolt",
+  "asset": "tf-arc-bolt",
+  "position": [
+   -173.345,
+   17.552,
+   301.144
+  ],
+  "yaw": -1.3838,
+  "pitch": -0.0846,
+  "environment_animation": {
+   "type": "timed",
+   "hazard": "arc_climb_2",
+   "grow": true,
+   "up": true,
+   "hide": true,
+   "min": 0.001,
+   "travel": 9.0
+  }
+ },
+ {
+  "id": "arc_climb_2_beacon",
+  "asset": "tf-beacon",
+  "position": [
+   -162.359,
+   17.502,
+   302.729
+  ],
+  "yaw": -1.3838,
+  "scale": 1.5,
+  "environment_animation": {
+   "type": "timed",
+   "hazard": "arc_climb_2",
+   "lamp": true,
+   "fixed": true
+  }
+ },
+ {
+  "id": "arc_run_charge",
+  "asset": "tf-arc-charge",
+  "position": [
+   -75.256,
+   1.119,
+   -314.865
+  ],
+  "yaw": 3.1416,
+  "environment_animation": {
+   "type": "timed",
+   "hazard": "arc_run",
+   "grow": true,
+   "up": true,
+   "fill": 4,
+   "hide": true,
+   "min": 0.001,
+   "travel": 6.0
+  }
+ },
+ {
+  "id": "arc_run_bolt",
+  "asset": "tf-arc-bolt",
+  "position": [
+   -75.256,
+   0.169,
+   -321.065
+  ],
+  "yaw": 1.5708,
+  "pitch": 0.0232,
+  "environment_animation": {
+   "type": "timed",
+   "hazard": "arc_run",
+   "grow": true,
+   "up": true,
+   "hide": true,
+   "min": 0.001,
+   "travel": 9.0
+  }
+ },
+ {
+  "id": "arc_run_beacon",
+  "asset": "tf-beacon",
+  "position": [
+   -85.756,
+   0.119,
+   -317.465
+  ],
+  "yaw": 1.5708,
+  "scale": 1.5,
+  "environment_animation": {
+   "type": "timed",
+   "hazard": "arc_run",
    "lamp": true,
    "fixed": true
   }

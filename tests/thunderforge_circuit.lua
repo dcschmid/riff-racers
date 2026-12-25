@@ -329,15 +329,15 @@ for _,kind in ipairs(kinds) do
     check(query.surface(track,k.x,k.z,k.y)=='road','the '..kind..' recovery lands on the road')
 end
 
--- The hazards (machine_reign_hazards.py): a lightning arc on the Lightning Climb, two rockfalls on the Cliff Run, two steam vents in the Forge and the pair of hammers before the left U-turn of
--- The Hammer; and the wind of the Stormwalk Connector (T04-T06), which stands on the deck of a shortcut and is proved by tests/thunderforge_stormwalk.lua. Four spots on the road, none of them on a shortcut, on a gate or within two nodes of a respawn, each cycle a whole number of beats of the 120 BPM music, each warning at least a second ahead,
+-- The hazards (machine_reign_hazards.py): three Thunder Coils (H1, T04-T09: two on the Lightning Climb, one on Thunder Run; tests/thunderforge_coils.lua), two rockfalls on the Cliff Run, two steam vents in the Forge and the pair of hammers before the left U-turn of
+-- The Hammer; and the wind of the Stormwalk Connector (T04-T06), which stands on the deck of a shortcut and is proved by tests/thunderforge_stormwalk.lua. Five spots on the road, none of them on a shortcut, on a gate or within two nodes of a respawn, each cycle a whole number of beats of the 120 BPM music, each warning at least a second ahead,
 -- and every one leaves the road at least 4.4 m free at all times (the fairness gate of tools/validation/expanded.py asserts the same on the data).
 do
     local hazards,kinds,sections={},{},{}
     local hz=track.timed_hazards
-    check(#hz==8,'seven hazards at four spots of the road and one wind on a shortcut, not a trap course ('..#hz..')')
+    check(#hz==10,'nine hazards at five spots of the road and one wind on a shortcut, not a trap course ('..#hz..')')
     for _,h in ipairs(hz) do kinds[h.kind]=(kinds[h.kind] or 0)+1 end
-    check(kinds.burst==3 and kinds.press==4 and kinds.grate==1,'an arc and two steam vents (burst), two rockfalls and two hammers (press), the wind (grate)')
+    check(kinds.burst==5 and kinds.press==4 and kinds.grate==1,'three coils and two steam vents (burst), two rockfalls and two hammers (press), the wind (grate)')
     local bpm=require('game.worlds.metal.machine_reign.overlay').music.bpm       -- the music of this track (the shared Metal world runs at 148)
     check(bpm==120,'the Industrial Metal of Thunderforge runs at 120 BPM')
     local beat=60/bpm
@@ -360,7 +360,7 @@ do
         for _,zone in ipairs(track.art_zones) do if zone.nodes[1]<=h.node and h.node<=zone.nodes[2] then sections[h.id]=zone.id end end
         end
     end
-    check(sections.arc_climb=='climb' and sections.rockfall_1=='cliff' and sections.rockfall_2=='cliff','the arc is on the climb and the rocks fall on the Cliff Run')
+    check(sections.arc_climb=='climb' and sections.arc_climb_2=='climb' and sections.arc_run=='thunder' and sections.rockfall_1=='cliff' and sections.rockfall_2=='cliff','the coils are on the climb and on Thunder Run and the rocks fall on the Cliff Run')
     check(sections.steam_vent_1=='forge' and sections.steam_vent_2=='forge' and sections.hammer_1=='hammer' and sections.hammer_2=='hammer','the steam is in the Forge and the hammers are in The Hammer')
     -- a burst never stops a kart: it is not solid, costs a speed factor and kicks sideways by at most 6 m/s
     for _,h in ipairs(hz) do

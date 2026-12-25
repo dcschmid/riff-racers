@@ -305,8 +305,11 @@ function M.step(state,session,dt)
                                 go.set_scale(math.max(.001,size)*(entry.scale or 1),item.id)
                             elseif c.grow then
                                 if entry.unlit and not item.unlit_set then item.unlit_set=true;go.set(item.model,"concert",vmath.vector4(0,0,1,0)) end          -- a flame column is unlit like every other flame
+                                -- `fill` = n (the core of a Thunder Coil, Sprint 6 T04-T09): the column does not follow the extension but fills in n steps through the telegraph, at full width
+                                if c.fill then phase=gimmicks.fill(h,t,c.fill) end
                                 local length=math.max(c.min or .001,phase)*(c.travel or h.reach)
-                                local width=.6+.4*phase
+                                local width=c.fill and 1 or .6+.4*phase
+                                if c.hide and phase<=0 then width=.001 end          -- `hide`: nothing of it stays on the road while the hazard rests (a column stretched to nothing is still a flat pattern)
                                 local s=entry.scale or 1
                                 -- `up`: the visual is a column (a steam jet, an arc) that rises from the floor instead of running along its facing
                                 if c.up then go.set_scale(vector3(width*s,length*s,width*s),item.id)

@@ -173,7 +173,7 @@ def features(ctx):
     tunnel = cuts.tunnel(ctx)
     ramps += cuts.bridge_ramps(bridge)
     pit = pit_data.build(ctx, machine_reign_pit)       # the service lane beside the start straight (data only) and the spans of the gates it crosses
-    hazards = traps.hazards(ctx)                       # a lightning arc, two rockfalls, two steam vents and the pair of hammers (see machine_reign_hazards.py)
+    hazards = traps.hazards(ctx)                       # three thunder coils, two rockfalls, two steam vents and the pair of hammers (see machine_reign_hazards.py)
     return dict(
         boost_pads=pads, ramps=ramps, landing_zones=landing, shortcuts=[bridge, furnace, tunnel], pitlane=pit['pitlane'], gate_spans=pit['gate_spans'],
         timed_hazards=hazards, respawn_avoid=[(h['node'] - 6, h['node'] + 2) for h in hazards if not h.get('route')],

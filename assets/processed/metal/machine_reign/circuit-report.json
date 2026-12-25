@@ -8,12 +8,12 @@
     "triangles": 25076
   },
   "c03_climb": {
-    "objects": 233,
-    "triangles": 27956
+    "objects": 240,
+    "triangles": 30976
   },
   "c04_bridge": {
-    "objects": 274,
-    "triangles": 28827
+    "objects": 272,
+    "triangles": 28803
   },
   "c05_bridge": {
     "objects": 267,
@@ -60,8 +60,8 @@
     "triangles": 26800
   },
   "c16_thunder": {
-    "objects": 149,
-    "triangles": 24476
+    "objects": 142,
+    "triangles": 25936
   },
   "c17_pit": {
     "objects": 94,
