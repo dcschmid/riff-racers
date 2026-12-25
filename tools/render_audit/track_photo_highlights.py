@@ -312,8 +312,8 @@ def highlights_machine_reign(L):
     s.append(shot('bridge_wide', 'Stormwalk Connector, wide', 'Stormwalk Connector over the lava fall', 'Low wide view up at the broken span',
                   spec((-330, 6, 262), (-290, 24, 215), fov=62, freeze=0.8), review=dict(review_node=52, review_speed=20)))
     br = dict(review_route='broken_bridge:0', review_speed=22)
-    s.append(chase('bridge_kicker_front', 'Bridge kicker, front low', 'Stormwalk Connector kicker', 'Low front view of the kart over the broken span', (3.5, -4.0, 11), (0, 0.6, 0), br, fov=46, freeze=2.95))
-    s.append(chase('bridge_kicker_side', 'Bridge kicker, side', 'Stormwalk Connector kicker', 'Side view over the broken span', (10.5, -3.6, 3.5), (0, 0.4, 1.5), br, fov=44, freeze=2.95))
+    s.append(chase('bridge_kicker_front', 'Thunder Drop, front low', 'Thunder Drop', 'Low front view of the kart over the broken span', (3.5, -4.0, 11), (0, 0.6, 0), br, fov=46, freeze=2.95))
+    s.append(chase('bridge_kicker_side', 'Thunder Drop, side', 'Thunder Drop', 'Side view over the broken span', (10.5, -3.6, 3.5), (0, 0.4, 1.5), br, fov=44, freeze=2.95))
     s.append(chase('bridge_chase', 'Stormwalk Connector chase', 'Stormwalk Connector road', 'Raised chase view on the bridge road', (4, 4.5, -12), (0, 0.5, 10), dict(review_node=60, review_speed=22), freeze=0.8))
     s.append(chase('cliff_run', 'Cliff Run', 'Cliff Run sweepers', 'Raised outside chase view', (7, 4.0, -11), (0, 0.5, 10), dict(review_node=90, review_speed=26), freeze=0.8))
     s.append(chase('rockfall', 'Rockfall', 'Cliff Run rockfall', 'Low chase view toward the falling rocks', (4, 2.4, -10), (0, 2.0, 12), dict(review_node=92, review_speed=16, review_clock='1.8'), freeze=1.2))

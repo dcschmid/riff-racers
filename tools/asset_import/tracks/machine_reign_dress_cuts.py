@@ -37,9 +37,8 @@ def bridge(P, ctx):
     P.put('stormwalk_landing', 'tf-stormwalk-landing', x, z, h, y(102.5), spans=True)             # T04-T06: on the slope down to the merge, open to the loop so that a driver sees the karts he will join
     x, z, h = f(56.0)
     P.put('bridge_lip', 'tf-bridge-broken-b', x, z, h, y(56.0), spans=True)         # the tip reaches into the gap
-    x, z, h = f(86.0)
-    P.put('bridge_far', 'tf-bridge-broken-a', x, z, h, y(86.0), spans=True)
-    for s in (46.0, 57.0, 85.0, 95.0):
+    thunder_drop(P, f, y)
+    for s in (46.0, 57.0, cuts.BRIDGE['platform'][0] + 3.5, 95.0):     # the third one carries the landing edge: its head (3.5 m deep) ends flush with the deck
         x, z, h = f(s)
         P.put('bridge_pier', 'tf-bridge-pier', x, z, h, 0.0, [1.0, max(.2, (y(s) - .5) / PIER_H), 1.0], spans=True)
     x, z, h = f(71.0)
@@ -47,6 +46,18 @@ def bridge(P, ctx):
     P.occupied.append((x, z, 24.0))
     x, z, h = f(71.0, 17.0)
     P.put('gorge_fall', 'tf-lava-fall', x, z, h, 0.0, [1.0, .5, 1.0], spans=True)
+
+
+def thunder_drop(P, f, y):
+    """THUNDER DROP, the jump J1 (Sprint 6 T04-T07): the landing. The old far truss carried a striped bar 1 m high and two lamps across the front edge of the platform, without colliders: they hid
+    the landing from the lip and slow jumps went through them. The new module has nothing above the deck where a kart flies: a painted landing field in storm blue, a white touch-down line, a
+    lightning bolt on each side of the edge and the name on a gate behind the field. Its collision box is the abutment under the edge (machine_reign_cuts: why)."""
+    a, (edge, end) = cuts.BRIDGE['abutment'], cuts.BRIDGE['platform']
+    s = (edge + end) / 2
+    x, z, h = f(s)
+    tall = y(s) - a['below']                                 # down to the floor of the gorge
+    wall = [dict(id='abutment', position=dict(x=0, y=round(-a['below'] - tall / 2, 3), z=edge - a['depth'] / 2 - s), size=[a['width'], round(tall, 3), a['depth']])]
+    P.put('thunder_landing', 'tf-thunder-landing', x, z, h, y(s), boxes=wall, spans=True)
 
 
 SOCK_HINGE = (4.87, 9.71, -6.35)          # the hinge of a windsock in the frame of tf-stormwalk-truss (metres to the side, up, along the deck)

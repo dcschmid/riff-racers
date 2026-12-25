@@ -10,6 +10,7 @@
 --            the race AI drives the safe loop; the result carries `gate_t`, the seconds from the start until that gate is credited
 --   mode     safe = no route at all: the race AI drives the safe loop from the same start (the reference time for `after`)
 --   pad      1 = no scripted controls: a Python pilot drives through a virtual gamepad and reads CUT_PAD lines (tools/validation/cut_gamepad_probe.py)
+--   trace    1 = one CUT_TRACE line per tick while the kart is on or over the elevated part of the route (T04-T07: the flight, the landing, any step in height)
 --   start_node, end_node   racing-line run for the pad pilot (no route): the kart starts on that node at `speed`, the run ends at `end_node` (CUT_LINE_RESULT)
 local events=require "game.core.audio.events"
 local util=require "game.core.math"
@@ -162,6 +163,9 @@ function M.check(p,session,dt)
         local cam=go.get_position("/camera")            -- S5-24 (O-101): where the chase camera really stands (appended last, the readers match the leading fields)
         print(string.format("CUT_PAD x=%.3f z=%.3f yaw=%.4f speed=%.2f t=%.2f rec=%d cam=%.2f,%.2f,%.2f ky=%.2f",k.x,k.z,k.yaw,k.speed,p.time,p.result and p.result.recovery or p.recovery or 0,cam.x,cam.y,cam.z,k.y))
     end
+    if p.o.trace and p.s and p.s>30 and p.s<125 then
+        print(string.format("CUT_TRACE t=%.3f s=%.2f l=%.2f y=%.3f vy=%.2f v=%.2f g=%d rec=%d",p.time,p.s,(k.x-p.a.x)*p.uz-(k.z-p.a.z)*p.ux,k.y,k.vy or 0,k.speed,k.grounded and 1 or 0,p.result.recovery))
+    end
     if p.line then
         local d=session.race.drivers[1]
         if d.passed~=p.last then p.credited[#p.credited+1]=d.last_gate; p.last=d.passed end
@@ -175,6 +179,9 @@ function M.check(p,session,dt)
         return                                  -- sys.exit is asynchronous: nothing of the route trial below applies to a racing-line run
     end
     p.result.min_y=math.min(p.result.min_y,k.y); p.result.max_y=math.max(p.result.max_y,k.y)
+    -- T04-T07: how far the ground model lifted the kart at the touch-down of the jump, beyond its free fall in this tick (a kart that arrives below the edge of the landing is put on top of it)
+    if p.landing and not p.lift and p.before then p.lift=math.max(0,k.y-(p.before.y+p.before.vy*dt)) end
+    p.before=not k.grounded and {y=k.y,vy=k.vy or 0} or p.landing and p.before or nil
     -- On the active route (deck, ramp, landing platform) the kart must never be told it is off the road: that would start the 3 s watchdog.
     if k.grounded and session.routes[1].active and k.surface=="offroad" then p.result.deck_offroad=(p.result.deck_offroad or 0)+1 end
     local settle=p.result.complete>0 and 1.2 or 2.8          -- watch a failure fall for a moment before the verdict
@@ -187,12 +194,12 @@ function M.check(p,session,dt)
         p.done=true
         local r=p.result
         local outcome=r.complete>0 and "complete" or (r.failed>0 and ("failed:"..tostring(r.reason)) or (r.recovery>0 and "recovery" or "open"))
-        print(string.format("CUT_PROBE_RESULT outcome=%s gate_t=%s deck_offroad=%d jumps=%d lands=%d recovery=%d walls=%d takeoff_s=%s takeoff_v=%s landing_s=%s landing_v=%s air=%s impact=%s min_y=%.1f max_y=%.1f end_s=%.1f end_y=%.1f end_surface=%s time=%.1f spec=%s hazards=%s",
+        print(string.format("CUT_PROBE_RESULT outcome=%s gate_t=%s deck_offroad=%d jumps=%d lands=%d recovery=%d walls=%d takeoff_s=%s takeoff_v=%s landing_s=%s landing_v=%s air=%s impact=%s min_y=%.1f max_y=%.1f end_s=%.1f end_y=%.1f end_surface=%s time=%.1f spec=%s hazards=%s lift=%s",
             outcome,p.gate_t and string.format("%.2f",p.gate_t) or "-",r.deck_offroad or 0,r.jumps,r.lands,r.recovery,r.walls,
             p.takeoff and string.format("%.1f",p.takeoff.s) or "-",p.takeoff and string.format("%.1f",p.takeoff.v) or "-",
             p.landing and string.format("%.1f",p.landing.s) or "-",p.landing and string.format("%.1f",p.landing.v) or "-",
             p.landing and string.format("%.2f",p.landing.airtime or 0) or "-",p.landing and string.format("%.1f",p.landing.impact or 0) or "-",
-            r.min_y,r.max_y,p.s or 0,k.y,tostring(k.surface),p.time,p.spec,#p.hazards>0 and table.concat(p.hazards,",") or "none"))
+            r.min_y,r.max_y,p.s or 0,k.y,tostring(k.surface),p.time,p.spec,#p.hazards>0 and table.concat(p.hazards,",") or "none",p.lift and string.format("%.2f",p.lift) or "-"))
         sys.exit(0)
     end
 end

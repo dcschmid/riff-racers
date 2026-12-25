@@ -2473,8 +2473,8 @@
      "air": true
     },
     {
-     "x": -300.44,
-     "z": 201.418,
+     "x": -299.025,
+     "z": 202.832,
      "y": 24.399,
      "speed": 23
     },
@@ -5540,14 +5540,29 @@
    "yaw": -2.3562
   },
   {
-   "id": "bridge_far_1",
-   "asset": "assets/processed/metal/tf-bridge-broken-a.glb",
+   "id": "thunder_landing_1",
+   "asset": "assets/processed/metal/tf-thunder-landing.glb",
    "position": {
-    "x": -303.268,
+    "x": -304.682,
     "y": 24.399,
-    "z": 198.59
+    "z": 197.176
    },
-   "yaw": -2.3562
+   "yaw": -2.3562,
+   "collision_boxes": [
+    {
+     "id": "abutment",
+     "position": {
+      "x": 0,
+      "y": -12.3,
+      "z": -8.200000000000003
+     },
+     "size": [
+      7.0,
+      24.199,
+      0.4
+     ]
+    }
+   ]
   },
   {
    "id": "bridge_pier_1",
@@ -5583,9 +5598,9 @@
    "id": "bridge_pier_3",
    "asset": "assets/processed/metal/tf-bridge-pier.glb",
    "position": {
-    "x": -302.561,
+    "x": -301.5,
     "y": 0.0,
-    "z": 199.297
+    "z": 200.358
    },
    "yaw": -2.3562,
    "scale": [
@@ -12587,7 +12602,6 @@
   "assets/processed/metal/tf-barrier-b.glb",
   "assets/processed/metal/tf-beacon.glb",
   "assets/processed/metal/tf-blast-furnace.glb",
-  "assets/processed/metal/tf-bridge-broken-a.glb",
   "assets/processed/metal/tf-bridge-broken-b.glb",
   "assets/processed/metal/tf-bridge-pier.glb",
   "assets/processed/metal/tf-cableway.glb",
@@ -12693,6 +12707,7 @@
   "assets/processed/metal/tf-stormwalk-landing.glb",
   "assets/processed/metal/tf-stormwalk-truss.glb",
   "assets/processed/metal/tf-tank-farm.glb",
+  "assets/processed/metal/tf-thunder-landing.glb",
   "assets/processed/metal/tf-trestle.glb",
   "assets/processed/metal/tf-tunnel-portal.glb",
   "assets/processed/metal/tf-tunnel-segment.glb",

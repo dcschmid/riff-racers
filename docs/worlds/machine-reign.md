@@ -34,13 +34,14 @@ plus `bridge_landing`, `furnace_mid`, `hammer_landing`, `tunnel_mid`, `bridge_mi
   neck (a slight S), lit by lamps, behind an entrance portal with a hazard frame that reads **MAINTENANCE - AUTHORIZED CREW ONLY**. The gallery is deliberately open at its exit and has no hill over it: the chase camera trails
   about 8 m behind the kart and 5 m up, and a solid slab or hill around the tunnel ends swallowed it (found with real-GPU captures). About 1.5 s faster than the hairpin; the least forgiving cut of the lap. Groove bonus 14.
 * **Stormwalk Connector** (`broken_bridge`, kind `bridge` with a route ramp, 5.8 m wide, 142 m chord; the name until Sprint 6 T04-T06 was Broken Bridge): the old gorge bridge is cut in two. A flared mouth, two small kinks, the climb onto a 2 m deck, a 1.9 m ramp (impulse 9.2)
-  over a 22 m gap with the gorge below, a landing platform and a descent. A kart needs about 17 m/s at the lip (`ai_min_speed` 17); below that it falls into the gorge and the shared recovery puts it back
-  (`bridge_landing` respawn). The safe route is the longer loop that bulges outward. The jump gains roughly 2-3 s. A gust blows across the climb in the last 2.2 s of every six (see "The Stormwalk Connector"). Groove bonus 22. The route data is written once in `machine_reign_cuts.py`; the dressing reads the same numbers.
+  and the **Thunder Drop** over a 20 m gap with the gorge below, a landing platform and a descent. A kart needs about 16 m/s at the lip (`ai_min_speed` 17); below that it hits the abutment, falls into the gorge and the shared recovery puts it back
+  at the start of the loop (`fall_node`). The safe route is the longer loop that bulges outward. The jump gains roughly 2-3 s. A gust blows across the climb in the last 2.2 s of every six (see "The Stormwalk Connector"). Groove bonus 22. The route data is written once in `machine_reign_cuts.py`; the dressing reads the same numbers.
 
 All three are telegraphed by sign boards and mouth beacons; the only obstacles in them are the machines and walls the player can see.
 
 ## Jumps (twin ramps with landing zones)
 
+* **Thunder Drop** (J1, ramp `bridge_kicker`) on the Stormwalk Connector: down from the broken bridge onto a painted landing field, 1.9 m below the lip. Optional: the loop around the gorge is the way without a jump (see "The Thunder Drop").
 * **The Hammer** after the long straight: `hammer_normal` (offset -5.5, 9 m wide, 2.6 m high, impulse 8.2) is the safe wide low ramp, `hammer_risk` (offset +6.0, 5 m wide, 4.6 m high, impulse 11.6) the narrow high line over the
   gap, farther and 0.5-1 s faster. Landing zones `hammer_normal_landing` (22-46 m, clean) and `hammer_risk_landing` (40-64 m, perfect, boost 9 for 1 s). The Hammer gantry with its beacons and trestles stands over both ramps and says which is which.
 
@@ -237,6 +238,31 @@ Validator (`check_wind` in `tools/validation/expanded.py`): a wind stands on the
 
 **Dressing.** `tf-stormwalk-truss` replaces the first straight truss, whose front cross beams hung 0.7 to 1.0 m above the climbing deck so that karts drove through them. The new one follows the slope, its beams lie under the deck, and its lee side is torn off: that is where the wind throws you. `tf-stormwalk-landing` replaces the second one, whose left side hid the karts on the loop from 46 to 25 m before the merge; it is open on that side, and from 33 m on every kart beside you is in full view. `tf-wind-field` marks the deck, `tf-wind-lamp`, `tf-wind-sock` and `tf-wind-gust` are animated by the clock of the hazard (`life.lua`). No colliders.
 
+## The Thunder Drop (Sprint 6 T04-T07, 2026-12-25)
+
+Jump J1. The ramp (`bridge_kicker`, height 1.9 m, impulse 9.2), the ids, the gate and the respawns are the old ones; new are the landing edge, what stands under it, and that a driver sees where to land.
+
+**What was wrong.** The ground rule of the kart (`core/kart/controller.lua`) puts a kart that is up to 1 m below a surface on top of it. With the edge 82 m behind the fork and only decoration under it, a kart with 16.4 to 17.5 m/s at the lip was put up to 1.23 m
+higher in one tick, and a slower one flew through the platform and its pier and landed in the gorge behind them. A striped bar 1 m high and two lamps without colliders stood across the front of the platform and hid it from the lip.
+
+**The landing.** The edge stands where a kart with 16.4 m/s arrives at deck height (80 m, the platform is 16 instead of 14 m long). Under it stands an abutment: a wall 7 m wide from the floor of the gorge to 0.2 m below the deck, its face where the road surface begins (0.4 m before
+the edge). Numbers in `BRIDGE` (`gap`, `platform`, `abutment`) in `tools/asset_import/tracks/machine_reign_cuts.py`. Measured in the engine:
+
+| Speed at the lip | Before | Now |
+|---|---|---|
+| up to 15.8 m/s | through the platform, down behind it | stopped by the abutment, falls in front of it, set back to the start of the loop |
+| 15.9 to 16.0 | falls | scrapes over the edge, loses 3 to 6 m/s, step in height at most 0.36 m |
+| 16.4 | lifted 1.23 m | clean, 0.00 m |
+| 17.0 | lifted 0.57 m | clean, 0.00 m |
+| 18 to 25 (more is not possible there) | clean, comes down 81.8 to 90.2 m behind the fork | the same |
+
+Higher or lower walls were worked out tick by tick: with the top 0.3 m below the deck (the rule of the Backstage Step on Iron Chorus) and the face 0.1 m farther out, a scraping kart was still lifted 0.8 m. The other route jumps of the world were not looked at.
+
+**What the driver sees.** `tf-thunder-landing`: a storm-blue field with a white touch-down line, a lightning bolt and two arrows, a warning band on the front, a gold bolt on each side of the edge and the name on a gate behind the field (7 m clear height). Nothing stands in the flight.
+Its light is steady and storm blue; the red lamps of the lip (`tf-bridge-broken-b`) moved from inside the ramp line onto the steel posts. The field and the name read in dense fog.
+
+Checks: `tests/test_thunder_drop.py` (geometry, the flight at 501 speeds and 5 tick phases, nothing in the flight), `tools/validation/cut_probe.py` (`short_12`, `short_15`, `clear_17`; the result line has `lift=`, limit 0.4 m for this track), `cut_probe` key `trace=1` for the flight per tick.
+
 ## Audio
 
 `game/content/audio/worlds/machine_reign.json`: ten zones keyed by the section ids (`pit start climb bridge cliff forge drop hammer tunnel thunder`): outside (wind, gusts, a factory hum), the forge interior (machinery, steam, fire crackle, cavern drone)
@@ -248,7 +274,7 @@ and the tunnel (rumble, drone, hum); emitters for the crucible, the lava lake, t
 * AI: the shared route logic decides by skill (`shortcut_usage`, `drift_skill`); `ai_min_speed` keeps it from taking the Stormwalk Connector too slow. The Maintenance Tunnel entry was reshaped (switchback dogleg with a corridor) after the AI could not enter the
   first version. The Hammer is chosen like the other twin ramps.
 * Camera: `camera.jump_follow=6` for the bridge and the Hammer.
-* Respawn: see above; recovery after a fall into the gorge returns to `bridge_landing`. Checkpoints: gates are 85 m apart outside the route windows; the routes' `confirm_gate` (3 for the two corridors, 6 for the Stormwalk Connector since 2026-12-23: the first gate that lies wholly beside the road) keep incidental passes from counting.
+* Respawn: see above; recovery after a fall from the Stormwalk Connector returns to the start of the loop (`fall_node`, since Sprint 6 T04-T06), not to `bridge_landing`. Checkpoints: gates are 85 m apart outside the route windows; the routes' `confirm_gate` (3 for the two corridors, 6 for the Stormwalk Connector since 2026-12-23: the first gate that lies wholly beside the road) keep incidental passes from counting.
 
 ## Progression and challenges
 

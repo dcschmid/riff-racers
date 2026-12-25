@@ -23,12 +23,15 @@ telemetry, results, saves). Distances are metres along the chord from the fork (
            30 ... 52     the climb onto the bridge deck (2 m above the plateau)
            34 ... 48     the crosswind, on a cycle of 6 s
            52 ... 60     the ramp (1.9 m high), lip at 60: the end of the intact bridge
-           60 ... 82     THE GAP, 22 m of nothing: the collapsed bays of the bridge, the gorge is 22 m deep under it
-           82 ... 96     landing platform, flat, the deck height: the far abutment
+           60 ... 80     THE GAP, 20 m of nothing: the collapsed bays of the bridge, the gorge is 22 m deep under it
+           80 ... 96     landing platform, flat, the deck height, 1.9 m below the lip; under its front edge the ABUTMENT, a wall down to the gorge
            96 ... 113    descent back to the road level
           113 ... L      flush with the main road: the merge (barrier openings are cut by Ctx.corridor_walls)
 
-A kart needs about 17 m/s at the lip; the 22 m of climb and ramp add speed. Below that it falls into the gorge and is recovered by the shared watchdog. The loop bulges
+THUNDER DROP (jump J1, ramp id `bridge_kicker`, Sprint 6 T04-T07): this jump. The ground model puts a kart that is up to 1 m below a surface on top of it, so with the edge at 82 m and
+nothing under it a kart with 16.4 to 17.5 m/s at the lip was lifted up to 1.2 m onto the platform in one step, and a slower one flew through the platform and its pier. Now the edge stands where
+a kart with 16.4 m/s arrives at deck height (80 m, the same speed is needed as before) and the abutment under it stops whoever comes in lower: it falls in front of the pier.
+A kart needs about 16.5 m/s at the lip; the 22 m of climb and ramp add speed. Below that it falls into the gorge and is recovered by the shared watchdog. The loop bulges
 outward (the arcs in machine_reign.py) so the elevated part of the chord stays more than 5.7 m clear of the main road.
 """
 import math
@@ -40,8 +43,9 @@ ANVIL = dict(id='furnace_cut', name='ANVIL PASSAGE', width=6.0, entry_width=9.5,
 TUNNEL = dict(id='maintenance_cut', width=5.6, entry_width=9.0, entry_u=.8, confirm_gate=3, kink=((.36, 1.0), (.64, -1.0)),
               speeds=(20, 19, 17.5, 17.5, 18.5, 19.5, 20.5, 21))
 BRIDGE = dict(id='broken_bridge', name='STORMWALK CONNECTOR', width=5.8, entry_width=9.0, gate=10.2, mouth=12.0, kink=((16.0, -1.4), (24.0, -.6)), climb=(30.0, 52.0), deck=2.0,
-              ramp=(52.0, 60.0), ramp_height=1.9, ramp_width=5.0, impulse=9.2, gap=(60.0, 82.0), platform=(82.0, 96.0), descent=17.0,
+              ramp=(52.0, 60.0), ramp_height=1.9, ramp_width=5.0, impulse=9.2, gap=(60.0, 80.0), platform=(80.0, 96.0), descent=17.0,
               fall_back=66.0,                           # who falls off is set back to the loop this many metres behind the fork, no further on (Sprint 6 T04-T06, `fall_node`)
+              abutment=dict(width=7.0, below=.2, depth=.4),   # the wall under the landing edge: its face where the road surface begins (.4 m before the edge), its top this far under the deck plane. Lower or farther out, a kart that scrapes over it is lifted .8 m
               ai_min_speed=17.0, confirm_gate=6)        # gate 6 is the first one wholly beside the road: gate 4 reached 3.9 m and gate 5 1.0 m onto it, a kart that ran wide on the loop
                                                        # crossed them, "entered" the cut and got the tyre damage of a failed one (rework package after C03-T16; the rule: tests/track_elements.lua)
 

@@ -46,8 +46,15 @@ TRACK_SCENARIOS = {'razorline_riot': {
     'short_16':   ('speed=16',   ('failed:deck', 'failed:recovery', 'recovery')),
     'short_16_6': ('speed=16.6', ('failed:deck', 'failed:recovery', 'recovery')),
     'clear_17_5': ('speed=17.5', ('complete',)),
+}, 'machine_reign': {
+    # The Thunder Drop (Sprint 6 T04-T07): a kart that arrives below the landing edge is stopped by the abutment under it (it used to be lifted up to 1.2 m onto the platform or to fly through the pier)
+    'short_12':   ('speed=12',   ('failed:deck', 'failed:recovery', 'recovery')),
+    'short_15':   ('speed=15',   ('failed:deck', 'failed:recovery', 'recovery')),
+    'clear_17':   ('speed=17',   ('complete',)),
 }}
 STOPPED, FLIGHT_LOSS = 3.0, 0.6
+# The largest step in height (m) at the touch-down of a completed jump, per track. Only where it was measured and settled; the other route jumps have not been looked at yet.
+MAX_LIFT = {'machine_reign': 0.4}
 # Per-track speed bands: the Hellfire Leap is the longest jump of the game (a 32 m gap over lava), it needs about 21.5 m/s at the lip, so its minimum is 22.5 m/s and 18 m/s already falls;
 # the `timed_fall_14` scenario runs at 16 m/s there (14 m/s falls early in the gap, 16 m/s late in it: the late fall is the case a respawn in the middle of the bulge used to make free).
 OVERRIDE = {('frostfire_run', 'too_slow'): ('speed=18', ('failed:deck', 'failed:recovery', 'recovery')),
@@ -134,10 +141,12 @@ def main():
             ok = False; r['note'] = 'the short jump drove on under the platform'
         if name.startswith('clear_') and float(r['takeoff_v']) - float(r['landing_v']) > FLIGHT_LOSS:
             ok = False; r['note'] = 'the jump lost speed in flight (clipped the abutment)'
+        if r['outcome'] == 'complete' and r.get('lift', '-') != '-' and float(r['lift']) > MAX_LIFT.get(engine_args.track_id(), 99):
+            ok = False; r['note'] = f"the kart was lifted {r['lift']} m onto the landing"
         r['expected'] = '|'.join(expected); r['pass'] = ok
         results[name] = r
         print(f"CUT {'PASS' if ok else 'FAIL'} {name:14s} {r['outcome']:16s} takeoff s={r['takeoff_s']} v={r['takeoff_v']} landing s={r['landing_s']} v={r['landing_v']} "
-              f"air={r['air']} impact={r['impact']} walls={r['walls']} deck_offroad={r.get('deck_offroad', '-')} min_y={r['min_y']} end s={r['end_s']} y={r['end_y']} {r['end_surface']} (expected {r['expected']}) {r.get('note', '')}", flush=True)
+              f"air={r['air']} impact={r['impact']} walls={r['walls']} deck_offroad={r.get('deck_offroad', '-')} lift={r.get('lift', '-')} min_y={r['min_y']} end s={r['end_s']} y={r['end_y']} {r['end_surface']} (expected {r['expected']}) {r.get('note', '')}", flush=True)
         if not ok: failures.append(name)
     failures += timing(results)
     path = OUTPUT / 'cut-probe.json'

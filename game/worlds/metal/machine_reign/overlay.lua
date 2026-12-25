@@ -49,7 +49,8 @@ return {
                 [KIT.."tf-lava-fall.glb"]={offset={0,24,-4},color={1,.42,.14},radius=30,intensity=1.8,priority=1.3},
                 [KIT.."tf-hammer-gantry.glb"]={offset={0,13,-3},color={.55,.72,1},radius=24,intensity=2.0,priority=2.6,music={energy=.35,pulse=.25}},
                 [KIT.."tf-tunnel-portal.glb"]={offset={0,8,-6},color={1,.60,.26},radius=14,intensity=1.0,priority=2.5},
-                [KIT.."tf-bridge-broken-a.glb"]={offset={0,3,0},color={1,.40,.20},radius=13,intensity=1.7,priority=2.2},
+                -- the landing of the Thunder Drop (Sprint 6 T04-T07): storm blue on the landing field, the red light of the lip stays behind; steady, in the slot of the old far truss
+                [KIT.."tf-thunder-landing.glb"]={offset={0,4,-4},color={.42,.64,1},radius=15,intensity=1.15,priority=2.2},
                 [KIT.."tf-bridge-broken-b.glb"]={offset={0,3,0},color={1,.40,.20},radius=13,intensity=1.7,priority=2.2},
                 [KIT.."tf-pit-gantry-entry.glb"]={offset={0,9,-1},color={1,.52,.26},radius=16,intensity=2.0,priority=2.6},
                 [KIT.."tf-pit-gantry-exit.glb"]={offset={0,9,-1},color={.52,1,.64},radius=14,intensity=1.8,priority=2.4},

@@ -24,7 +24,7 @@ KART = .85
 KART_TOP = 1.75                          # the sphere of a kart reaches this high: a part of a prop that starts above it can only overhang
 # decoration a kart may drive through (people, thin posts, lamps and signs, the crowd and the chevron boards): never worth a collider
 GHOST_OK = ('cath-pit-crew', 'cath-pit-lamp', 'cath-pit-post', 'cath-pit-sign', 'cath-pit-bay-sign', 'cath-torch', 'cath-chevron', 'cath-banner', 'marshal-post', 'cath-lantern',
-            # Thunderforge: the pit crew stands against the counter wall (the kart sphere is held 0.2 m off it by the wall), and the broken ends of the bridge stand in the 22 m gap, below the
+            # Thunderforge: the pit crew stands against the counter wall (the kart sphere is held 0.2 m off it by the wall), and the broken end of the bridge stands in the gap, below the
             # ramp lip a kart takes off from (the cut-probe drives it); the markers, lamps, signs and beacons are thin
             'tf-pit-crew', 'tf-pit-lamp', 'tf-pit-post', 'tf-pit-sign', 'tf-pit-bay-sign', 'tf-beacon', 'tf-chevron', 'tf-windsock', 'tf-bridge-broken',
             # Iron Chorus: the shared mechanics (pit-crew-a/b/c) stand against the counter wall of the bay row, 0.35 m off it
