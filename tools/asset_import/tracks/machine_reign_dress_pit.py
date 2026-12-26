@@ -9,6 +9,7 @@ LEFT of the start straight (negative lateral from the straight), the pocket betw
   lane       (-4 ... +4)            the service lane; gantries over its mouth and its tail; the timing line is painted on the floor
   apron      (-4 ... -9.2)          service boxes, crew, carts and tyre stacks
   garages    (-9.2 ... -17.4)       twelve open service bays under steel roofs behind a counter wall (the collision line), signs with the bay numbers, an end cap
+  plateau    (Sprint 6 T04-T13)     a flush steel floor in every bay, number shields square to the lane, a raised steel platform at both ends of the row (`service_deck`)
   behind     (-27 ...)              the cliff face of the mountain and a floodlit yard
 """
 import math
@@ -18,6 +19,8 @@ from pit_dress import right_xz, Lane, put, pylon_boxes, team_stands, mouth_sign,
 
 GARAGE_DEPTH = 8.2
 FRONT = PIT['lane'] / 2 + PIT['apron']                        # lateral of the counter wall face: 9.2 m
+LANE_SIGN = (58.0, -7.0)                                       # the PIT LANE board: 21 m behind the entry gantry, whose pylon hid it from the chase camera at s 12 ... 30 while it stood at s 44
+BAY_LIGHT = .9                                                # the work light over a bay; 2.0 washed the hall front, the number sign and the yellow box into one orange tone (Sprint 6 T04-T13)
 BAY_VARIANTS = ('tf-garage',)
 CREW = ('tf-pit-crew-a', 'tf-pit-crew-b')
 
@@ -148,7 +151,7 @@ def approach(P, ctx, lane):
         x, z, yaw = lane.at(16.0 + k * 6.0, -(lane.pit['points'][min(len(lane.pts) - 1, 4 + k * 2)]['left'] + 1.3))
         if barrier_distance(ctx, x, z) > 1.4:
             put(P, 'pit_marker', asset('tf-pit-post'), x, z, yaw)
-    x, z, yaw = lane.at(44.0, -6.2)
+    x, z, yaw = lane.at(*LANE_SIGN)
     put(P, 'pit_sign_lane', asset('tf-pit-sign-lane'), x, z, yaw + math.pi)
 
 
@@ -175,6 +178,41 @@ def surround(P, ctx, lane):
             P.put('pit_south_lamp', 'tf-pit-lamp', x, z, facing, 0.0, None, None, spans=False, claim=True)
         k += 1
         s += 24.0
+
+
+DECK_LATERAL = -6.6                                           # middle of the apron (4.0 ... 9.2 m beside the centre line)
+BLADE_Y = 6.15                                                # origin of a number shield: its arm meets the roof edge of the hall at 7.2 m, its tip hangs 5.0 m over the lane level
+PLATEAU = (9.0, 6.8)                                          # the raised platform: along the lane, across it
+
+
+def service_deck(P, ctx):
+    """The steel plateau of the service lane (Sprint 6 T04-T13): a flush steel floor in every bay, a number shield that faces the arriving driver, the missing end cap in the north and a
+    raised steel platform at both ends of the row. Placed after everything else in `dress`, so no seeded filler rule moves. Pictures only: nothing here has a collider, nothing is read
+    by the pit logic. The floor plates lie inside the painted boxes, 7.5 cm over the lane level (the paint ends at 6.5 cm, the guide lamps at 10 cm); paint, pose and zone of a bay stay as they are."""
+    pit = P.track.get('pitlane')
+    if not pit:
+        return
+    P.pit = True
+    try:
+        lane, bays = Lane(pit), pit['bays']
+        for k, bay in enumerate(bays):
+            yaw = at_s(lane.pts, lane.h, lane.s, bay['s'])[2]
+            x, z, _ = lane.at(bay['s'], DECK_LATERAL)
+            put(P, f'pit_deck_{k + 1}', asset('tf-pit-deck'), x, z, yaw + math.pi / 2)
+            x, z, _ = lane.at(bay['s'], -FRONT)
+            put(P, f'pit_blade_{k + 1}', asset(f'tf-pit-blade-{k + 1}'), x, z, yaw + math.pi, y=BLADE_Y)
+        half = PIT['pitch'] / 2
+        first, last = bays[0]['s'] - half, bays[-1]['s'] + half
+        x, z, yaw = lane.at(last, -(FRONT + GARAGE_DEPTH / 2))
+        put(P, 'pit_bay_end_north', asset('tf-pit-bay-end'), x, z, yaw - math.pi / 2)
+        for name, s in (('pit_plateau_south', first - 1.0 - PLATEAU[0] / 2), ('pit_plateau_north', last + 1.0 + PLATEAU[0] / 2)):
+            x, z, yaw = lane.at(bays[0]['s'], 0.0)                  # the row is straight: both platforms stand on its axis, not on the lane that already bends away beside them
+            d = s - bays[0]['s']
+            lateral = -(FRONT + 1.0 + PLATEAU[1] / 2)
+            rx, rz = right_xz(yaw)
+            put(P, name, asset('tf-pit-plateau'), x + math.sin(yaw) * d + rx * lateral, z + math.cos(yaw) * d + rz * lateral, yaw + math.pi / 2)
+    finally:
+        P.pit = False
 
 
 def dress_pit(P, ctx):
@@ -212,7 +250,7 @@ def pit_light_pools(P, ctx):
         out.append(dict(position=[round(x, 2), y, round(z, 2)], color=color, radius=radius, intensity=intensity, priority=priority, music=dict(energy=.12, pulse=.05)))
     mk = {m['id']: m for m in pit['markers']}
     for bay in pit['bays']:
-        pool(bay['s'], -8.4, 4.6, [1, .66, .34], 12, 2.0, 2.7)          # over the front of the bay: it lights the apron and the bay behind the counter wall (cart, tyres and board)
+        pool(bay['s'], -8.4, 4.6, [1, .66, .34], 12, BAY_LIGHT, 2.7)          # over the front of the bay: it lights the apron and the bay behind the counter wall (cart, tyres and board)
     pool(mk['pit_speed_start']['s'] + 6, 0, 7.0, [1, .30, .26], 15, 2.2, 2.6)
     pool(mk['pit_speed_end']['s'] + 8, 0, 7.0, [.56, 1, .64], 13, 1.8, 2.4)
     for k in range(3):

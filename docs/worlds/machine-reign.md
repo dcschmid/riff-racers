@@ -373,6 +373,25 @@ The interval respawns at nodes 147 and 157 are gone (they lay in the fields); th
 
 Checks: `tests/thunderforge_sweepers.lua` (place, cycle, first lap, the solid on the real `gimmicks.collide`, slalom, waiting and crash on the real controller, dry and in heavy rain), `tests/test_hammer_sweepers.py` (picture and solid agree at every angle, fan, heat, line of sight, barrier, the fairness gate finds a bad hammer), `tests/hazard_contract.lua`, `tests/thunderforge_coils.lua` (a way round everything live at once: at least 7.8 m).
 
+## The steel plateau of the pit lane (Sprint 6 T04-T13, 2026-12-26)
+
+Twelve service places on one level, with a floor of steel. The lane, the bays, the walls, the markers and the pit machine (P01-P09) are the ones of before, bit for bit; everything new is a picture without a collider and without a runtime model, placed last in `dress` (`machine_reign_dress_pit.service_deck`), so no other landmark moved.
+
+**What was wrong.** The apron was bare concrete; the work lights over the bays (2.0) washed floor, box and number sign into one orange tone; the bay numbers hung flat on the hall and could not be read by the driver who was told "BOX 7"; the hall had an end wall in the south and an open grey box in the north; the PIT LANE board stood behind the pylon of the entry gantry.
+
+| New | Where | What it does |
+|---|---|---|
+| `tf-pit-deck`, 12 x | the apron of every bay, 4.1 to 8.5 m beside the centre line | dark service plate inside the yellow box, seams, rivets, four flush guide lamps at the corners; at most 10 cm over the asphalt |
+| `tf-pit-blade-1 ... -12` | under the roof edge at the middle of bay k, lowest point 5.0 m | a kite shield square to the lane, white number on black iron, faces the arriving driver |
+| `tf-pit-bay-end`, second one | north end of the hall | closes the open end |
+| `tf-pit-plateau`, 2 x | behind the pit wall at both ends of the hall | raised steel platform with railing, shields, tool chests, tyres, gas bottles and a small coil |
+
+`BAY_LIGHT` is .9 (was 2.0). The PIT LANE board stands at 58 m of the lane (was 44 m), 21 m behind the entry gantry, free of its pylon.
+
+Known and left alone: in the painted number 11 the second digit touches the white lane line, because `circuit_features.py` (shared by all five tracks) spaces the digits by 1.25 m. The shield over bay 11 reads correctly.
+
+Checks: `tests/test_thunderforge_pitlane.py` (slots, karts, no collider, floor, shields, end caps, platforms, lights), `tests/thunderforge_pit.lua`, `tools/validation/pit_lane_probe.lua` (twelve drivers at once, stagger, storm, re-entry, faults).
+
 ## Audio
 
 `game/content/audio/worlds/machine_reign.json`: ten zones keyed by the section ids (`pit start climb bridge cliff forge drop hammer tunnel thunder`): outside (wind, gusts, a factory hum), the forge interior (machinery, steam, fire crackle, cavern drone)
@@ -402,7 +421,7 @@ and the tunnel (rumble, drone, hum); emitters for the crucible, the lava lake, t
 ## Tests
 
 `tests/thunderforge_circuit.lua` (sections, levels, both corridor cuts, the hammer jump, recoveries, a bot lap), `tests/thunderforge_cuts.lua` (the Stormwalk Connector: structure, jump, speed, angle, credit, AI), `tests/thunderforge_stormwalk.lua` and `tests/test_stormwalk.py` (its wind: clock, direction, strength, place, validator rule),
-`tests/thunderforge_pit.lua` (lane structure, gate credit, anti-exploit, recovery, AI separation), `tests/thunderforge_sweepers.lua`, `tests/thunderforge_exploit.lua`, `tests/look.lua`, `tests/foundation.lua`.
+`tests/thunderforge_pit.lua` (lane structure, gate credit, anti-exploit, recovery, AI separation), `tests/test_thunderforge_pitlane.py` (slots and steel plateau), `tests/thunderforge_sweepers.lua`, `tests/thunderforge_exploit.lua`, `tests/look.lua`, `tests/foundation.lua`.
 Real-engine probes: `lap-probe` (novice/normal/expert), `cut-probe` (`broken_bridge`), `ramp_probe.py wind broken_bridge <lane m> <speed> <race clock s>` (the wind with a virtual gamepad), `pit-probe` (11 scenarios: lane, slow lane, noisy driver, late braking, reverse, pocket, garage, corner, AI convoy, recovery, lane vs. racing line), `collision-probe` (311 trials: the barrier, its corner joints, the pit walls, the props, the ramp cheeks, 42 jump runs, shoulder runs), `foundation-smoke --difficulties legendary_set --laps 3` (the 12-kart modern-AI field), `smoke`.
 Static: `tests/test_collision_audit.py` (`ThunderforgeAuditTest`: no gap, hole or ghost, a mutation check that the audit finds the old defects, wall pieces along their walls, the hazards' fairness and beat grid, the budgets, **the integration kit stands out of reach** (docks, trestles, decks, signs beyond the barrier, bay props behind the counter wall), **the decks carry their crowd**, **the pit edge follows the flare** with a mutation check), `tests/hazards.lua` (the `burst` kind), the hazard and ramp-lane blocks of `tests/thunderforge_circuit.lua`.
 `collision_probe.py --boost` is the destructive variant of the real-engine probe (barrier head-on at 36 m/s and at 60 degrees, joints at 30, props at 30, ramp cheeks at 24, the twin ramps at 32 / 36 / 38 m/s).

@@ -34,6 +34,7 @@ SIZE = {
     'tf-anvil': (12.6, 7.3), 'tf-anvil-wall': (9.2, 1.4), 'tf-lane-joint': (1.8, 3.0),                                                  # the Anvil Passage (Sprint 6 T04-T05)
     'tf-stormwalk-truss': (9.8, 12.8), 'tf-stormwalk-landing': (9.8, 12.6), 'tf-wind-field': (4.4, 7.8), 'tf-thunder-landing': (11.0, 19.0),                                       # the Stormwalk Connector (Sprint 6 T04-T06)
     'tf-anvil-hop': (12.5, 2.5), 'tf-hop-landing': (8.0, 24.0), 'tf-hop-landing-safe': (9.8, 24.0),                                      # the Anvil Hop (Sprint 6 T04-T08)
+    'tf-pit-deck': (10.0, 4.3), 'tf-pit-plateau': (9.0, 8.5), **{'tf-pit-blade-%d' % i: (2.2, .2) for i in range(1, 13)},             # the steel plateau of the service lane (Sprint 6 T04-T13)
     'tf-forge-stage': (44.0, 15.8), 'tf-storm-coil': (7.9, 8.2), 'tf-shield-arch': (14.0, 8.1),         # the Forge Stage (Sprint 6 T04-T03)
 }
 layout_props.SIZE.update(SIZE)
@@ -120,6 +121,7 @@ def dress(P, ctx):
     from tracks import machine_reign_dress_stands as audience
     audience.stands(P, ctx)                                    # the main grandstand, the panorama gallery and the fans at the stage: after everything, for the same reason
     forge.channel(P, ctx)                                      # the anvil and the channel walls of the Anvil Passage: last as well
+    pit.service_deck(P, ctx)                                   # the steel floor, the number shields and the end platforms of the service lane: last as well
     return P
 
 

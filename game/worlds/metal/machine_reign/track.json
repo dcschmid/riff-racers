@@ -7821,11 +7821,11 @@
    "id": "pit_sign_lane_1",
    "asset": "assets/processed/metal/tf-pit-sign-lane.glb",
    "position": {
-    "x": -28.966,
+    "x": -42.175,
     "y": 0.0,
-    "z": -93.635
+    "z": -84.204
    },
-   "yaw": 2.1293
+   "yaw": 2.4707
   },
   {
    "id": "pit_south_lamp_1",
@@ -12916,6 +12916,276 @@
     "z": -57.008
    },
    "yaw": 1.378
+  },
+  {
+   "id": "pit_deck_1_1",
+   "asset": "assets/processed/metal/tf-pit-deck.glb",
+   "position": {
+    "x": -50.6,
+    "y": 0.0,
+    "z": -40.999
+   },
+   "yaw": 1.5708
+  },
+  {
+   "id": "pit_blade_1_1",
+   "asset": "assets/processed/metal/tf-pit-blade-1.glb",
+   "position": {
+    "x": -53.2,
+    "y": 6.15,
+    "z": -40.999
+   },
+   "yaw": 3.1416
+  },
+  {
+   "id": "pit_deck_2_1",
+   "asset": "assets/processed/metal/tf-pit-deck.glb",
+   "position": {
+    "x": -50.6,
+    "y": 0.0,
+    "z": -30.999
+   },
+   "yaw": 1.5708
+  },
+  {
+   "id": "pit_blade_2_1",
+   "asset": "assets/processed/metal/tf-pit-blade-2.glb",
+   "position": {
+    "x": -53.2,
+    "y": 6.15,
+    "z": -30.999
+   },
+   "yaw": 3.1416
+  },
+  {
+   "id": "pit_deck_3_1",
+   "asset": "assets/processed/metal/tf-pit-deck.glb",
+   "position": {
+    "x": -50.6,
+    "y": 0.0,
+    "z": -20.999
+   },
+   "yaw": 1.5708
+  },
+  {
+   "id": "pit_blade_3_1",
+   "asset": "assets/processed/metal/tf-pit-blade-3.glb",
+   "position": {
+    "x": -53.2,
+    "y": 6.15,
+    "z": -20.999
+   },
+   "yaw": 3.1416
+  },
+  {
+   "id": "pit_deck_4_1",
+   "asset": "assets/processed/metal/tf-pit-deck.glb",
+   "position": {
+    "x": -50.6,
+    "y": 0.0,
+    "z": -10.999
+   },
+   "yaw": 1.5708
+  },
+  {
+   "id": "pit_blade_4_1",
+   "asset": "assets/processed/metal/tf-pit-blade-4.glb",
+   "position": {
+    "x": -53.2,
+    "y": 6.15,
+    "z": -10.999
+   },
+   "yaw": 3.1416
+  },
+  {
+   "id": "pit_deck_5_1",
+   "asset": "assets/processed/metal/tf-pit-deck.glb",
+   "position": {
+    "x": -50.6,
+    "y": 0.0,
+    "z": -0.999
+   },
+   "yaw": 1.5708
+  },
+  {
+   "id": "pit_blade_5_1",
+   "asset": "assets/processed/metal/tf-pit-blade-5.glb",
+   "position": {
+    "x": -53.2,
+    "y": 6.15,
+    "z": -0.999
+   },
+   "yaw": 3.1416
+  },
+  {
+   "id": "pit_deck_6_1",
+   "asset": "assets/processed/metal/tf-pit-deck.glb",
+   "position": {
+    "x": -50.6,
+    "y": 0.0,
+    "z": 9.001
+   },
+   "yaw": 1.5708
+  },
+  {
+   "id": "pit_blade_6_1",
+   "asset": "assets/processed/metal/tf-pit-blade-6.glb",
+   "position": {
+    "x": -53.2,
+    "y": 6.15,
+    "z": 9.001
+   },
+   "yaw": 3.1416
+  },
+  {
+   "id": "pit_deck_7_1",
+   "asset": "assets/processed/metal/tf-pit-deck.glb",
+   "position": {
+    "x": -50.6,
+    "y": 0.0,
+    "z": 19.001
+   },
+   "yaw": 1.5708
+  },
+  {
+   "id": "pit_blade_7_1",
+   "asset": "assets/processed/metal/tf-pit-blade-7.glb",
+   "position": {
+    "x": -53.2,
+    "y": 6.15,
+    "z": 19.001
+   },
+   "yaw": 3.1416
+  },
+  {
+   "id": "pit_deck_8_1",
+   "asset": "assets/processed/metal/tf-pit-deck.glb",
+   "position": {
+    "x": -50.6,
+    "y": 0.0,
+    "z": 29.001
+   },
+   "yaw": 1.5708
+  },
+  {
+   "id": "pit_blade_8_1",
+   "asset": "assets/processed/metal/tf-pit-blade-8.glb",
+   "position": {
+    "x": -53.2,
+    "y": 6.15,
+    "z": 29.001
+   },
+   "yaw": 3.1416
+  },
+  {
+   "id": "pit_deck_9_1",
+   "asset": "assets/processed/metal/tf-pit-deck.glb",
+   "position": {
+    "x": -50.6,
+    "y": 0.0,
+    "z": 39.001
+   },
+   "yaw": 1.5708
+  },
+  {
+   "id": "pit_blade_9_1",
+   "asset": "assets/processed/metal/tf-pit-blade-9.glb",
+   "position": {
+    "x": -53.2,
+    "y": 6.15,
+    "z": 39.001
+   },
+   "yaw": 3.1416
+  },
+  {
+   "id": "pit_deck_10_1",
+   "asset": "assets/processed/metal/tf-pit-deck.glb",
+   "position": {
+    "x": -50.6,
+    "y": 0.0,
+    "z": 49.001
+   },
+   "yaw": 1.5708
+  },
+  {
+   "id": "pit_blade_10_1",
+   "asset": "assets/processed/metal/tf-pit-blade-10.glb",
+   "position": {
+    "x": -53.2,
+    "y": 6.15,
+    "z": 49.001
+   },
+   "yaw": 3.1416
+  },
+  {
+   "id": "pit_deck_11_1",
+   "asset": "assets/processed/metal/tf-pit-deck.glb",
+   "position": {
+    "x": -50.6,
+    "y": 0.0,
+    "z": 59.001
+   },
+   "yaw": 1.5708
+  },
+  {
+   "id": "pit_blade_11_1",
+   "asset": "assets/processed/metal/tf-pit-blade-11.glb",
+   "position": {
+    "x": -53.2,
+    "y": 6.15,
+    "z": 59.001
+   },
+   "yaw": 3.1416
+  },
+  {
+   "id": "pit_deck_12_1",
+   "asset": "assets/processed/metal/tf-pit-deck.glb",
+   "position": {
+    "x": -50.6,
+    "y": 0.0,
+    "z": 69.001
+   },
+   "yaw": 1.5708
+  },
+  {
+   "id": "pit_blade_12_1",
+   "asset": "assets/processed/metal/tf-pit-blade-12.glb",
+   "position": {
+    "x": -53.2,
+    "y": 6.15,
+    "z": 69.001
+   },
+   "yaw": 3.1416
+  },
+  {
+   "id": "pit_bay_end_north_1",
+   "asset": "assets/processed/metal/tf-pit-bay-end.glb",
+   "position": {
+    "x": -57.3,
+    "y": 0.0,
+    "z": 74.001
+   },
+   "yaw": -1.5708
+  },
+  {
+   "id": "pit_plateau_south_1",
+   "asset": "assets/processed/metal/tf-pit-plateau.glb",
+   "position": {
+    "x": -57.6,
+    "y": 0.0,
+    "z": -51.499
+   },
+   "yaw": 1.5708
+  },
+  {
+   "id": "pit_plateau_north_1",
+   "asset": "assets/processed/metal/tf-pit-plateau.glb",
+   "position": {
+    "x": -57.6,
+    "y": 0.0,
+    "z": 79.501
+   },
+   "yaw": 1.5708
   }
  ],
  "marks": {
@@ -13006,12 +13276,26 @@
   "assets/processed/metal/tf-pit-bay-sign-7.glb",
   "assets/processed/metal/tf-pit-bay-sign-8.glb",
   "assets/processed/metal/tf-pit-bay-sign-9.glb",
+  "assets/processed/metal/tf-pit-blade-1.glb",
+  "assets/processed/metal/tf-pit-blade-10.glb",
+  "assets/processed/metal/tf-pit-blade-11.glb",
+  "assets/processed/metal/tf-pit-blade-12.glb",
+  "assets/processed/metal/tf-pit-blade-2.glb",
+  "assets/processed/metal/tf-pit-blade-3.glb",
+  "assets/processed/metal/tf-pit-blade-4.glb",
+  "assets/processed/metal/tf-pit-blade-5.glb",
+  "assets/processed/metal/tf-pit-blade-6.glb",
+  "assets/processed/metal/tf-pit-blade-7.glb",
+  "assets/processed/metal/tf-pit-blade-8.glb",
+  "assets/processed/metal/tf-pit-blade-9.glb",
   "assets/processed/metal/tf-pit-cart.glb",
   "assets/processed/metal/tf-pit-crew-b.glb",
+  "assets/processed/metal/tf-pit-deck.glb",
   "assets/processed/metal/tf-pit-display.glb",
   "assets/processed/metal/tf-pit-gantry-entry.glb",
   "assets/processed/metal/tf-pit-gantry-exit.glb",
   "assets/processed/metal/tf-pit-lamp.glb",
+  "assets/processed/metal/tf-pit-plateau.glb",
   "assets/processed/metal/tf-pit-post.glb",
   "assets/processed/metal/tf-pit-sign-entry.glb",
   "assets/processed/metal/tf-pit-sign-lane.glb",
@@ -13256,7 +13540,7 @@
     0.34
    ],
    "radius": 12,
-   "intensity": 2.0,
+   "intensity": 0.9,
    "priority": 2.7,
    "music": {
     "energy": 0.12,
@@ -13275,7 +13559,7 @@
     0.34
    ],
    "radius": 12,
-   "intensity": 2.0,
+   "intensity": 0.9,
    "priority": 2.7,
    "music": {
     "energy": 0.12,
@@ -13294,7 +13578,7 @@
     0.34
    ],
    "radius": 12,
-   "intensity": 2.0,
+   "intensity": 0.9,
    "priority": 2.7,
    "music": {
     "energy": 0.12,
@@ -13313,7 +13597,7 @@
     0.34
    ],
    "radius": 12,
-   "intensity": 2.0,
+   "intensity": 0.9,
    "priority": 2.7,
    "music": {
     "energy": 0.12,
@@ -13332,7 +13616,7 @@
     0.34
    ],
    "radius": 12,
-   "intensity": 2.0,
+   "intensity": 0.9,
    "priority": 2.7,
    "music": {
     "energy": 0.12,
@@ -13351,7 +13635,7 @@
     0.34
    ],
    "radius": 12,
-   "intensity": 2.0,
+   "intensity": 0.9,
    "priority": 2.7,
    "music": {
     "energy": 0.12,
@@ -13370,7 +13654,7 @@
     0.34
    ],
    "radius": 12,
-   "intensity": 2.0,
+   "intensity": 0.9,
    "priority": 2.7,
    "music": {
     "energy": 0.12,
@@ -13389,7 +13673,7 @@
     0.34
    ],
    "radius": 12,
-   "intensity": 2.0,
+   "intensity": 0.9,
    "priority": 2.7,
    "music": {
     "energy": 0.12,
@@ -13408,7 +13692,7 @@
     0.34
    ],
    "radius": 12,
-   "intensity": 2.0,
+   "intensity": 0.9,
    "priority": 2.7,
    "music": {
     "energy": 0.12,
@@ -13427,7 +13711,7 @@
     0.34
    ],
    "radius": 12,
-   "intensity": 2.0,
+   "intensity": 0.9,
    "priority": 2.7,
    "music": {
     "energy": 0.12,
@@ -13446,7 +13730,7 @@
     0.34
    ],
    "radius": 12,
-   "intensity": 2.0,
+   "intensity": 0.9,
    "priority": 2.7,
    "music": {
     "energy": 0.12,
@@ -13465,7 +13749,7 @@
     0.34
    ],
    "radius": 12,
-   "intensity": 2.0,
+   "intensity": 0.9,
    "priority": 2.7,
    "music": {
     "energy": 0.12,

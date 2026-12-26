@@ -1597,6 +1597,14 @@
       "source": "Modelled in the live Blender MCP session (Sprint 6 T04-T11), own geometry, no third-party geometry, no download, no generated image, no asset library; no .blend master written (the GLB is the source of truth, as for the rest of the Thunderforge kit)",
       "output": "assets/processed/metal/{tf-hammer-sweeper,tf-sweeper-heat,tf-sweeper-warn}.glb; assets/processed/metal/machine_reign/ (rebuilt chunks)",
       "modifications": "The Hammer Sweepers, hazard H3 of Thunderforge. tf-hammer-sweeper (replaces the sweeper arm of the same name from the gameplay kit, which was never placed): a double-faced war hammer on a turning drum, storm-blue handle with five gold bands, black iron head with steel faces and a gold lozenge, a roller under the head, 8.3 m from the axis to the head, 1,152 triangles. tf-sweeper-heat (new, life entry): only its hot parts, the seams along the handle, both striking faces, the joints of the head and a ring round the drum, 300 triangles. tf-sweeper-warn (new, life entry): the fan of light on the road, 66 degrees, radius 9.1 m, 54 triangles. tf-sweeper-base.glb of the gameplay kit stays unplaced."
+    },
+    {
+      "id": "thunderforge-pit-plateau-t04-t13",
+      "creator": "Project contributors",
+      "license": "LicenseRef-Project-Original",
+      "source": "Modelled in the live Blender MCP session (Sprint 6 T04-T13), own geometry, no third-party geometry, no download, no generated image, no asset library; no .blend master written (the GLB is the source of truth, as for the rest of the Thunderforge kit)",
+      "output": "assets/processed/metal/{tf-pit-deck,tf-pit-plateau,tf-pit-blade-1,tf-pit-blade-2,tf-pit-blade-3,tf-pit-blade-4,tf-pit-blade-5,tf-pit-blade-6,tf-pit-blade-7,tf-pit-blade-8,tf-pit-blade-9,tf-pit-blade-10,tf-pit-blade-11,tf-pit-blade-12}.glb; assets/processed/metal/machine_reign/ (rebuilt chunks)",
+      "modifications": "The steel plateau of the Foundry Service Lane. tf-pit-deck: flush floor of one service bay with a dark plate, seams, rivets and four guide lamps, 112 triangles. tf-pit-blade-1 to -12: kite shields with the bay number, 143 to 341 triangles; the digits are the triangles of the project's own tf-pit-bay-sign-1 to -12, scaled. tf-pit-plateau: raised steel platform with railing, shields, tool chests, tyres, gas bottles and a small coil, 1,178 triangles. The garage and the team stand (tevy, CC0, AS16 and AS17) were in the project before and are unchanged."
     }
   ]
 }
