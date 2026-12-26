@@ -196,6 +196,7 @@ def features(ctx):
                      hazard_gold=[1.0, .30, .07], hazard_field=[.07, .065, .09],
                      # the pit lane floor: darker service concrete, grey apron, orange edges, painted white / yellow lines
                      pit_apron=[.30, .31, .35], pit_edge=[1.0, .48, .14], pit_line=[.90, .91, .96], pit_box=[.96, .76, .26],
+                     merge_paint=True,             # opt-in: where a corridor lies on the asphalt its lane is painted, no steel plates and raised kerbs on the road (Sprint 6 T04-T15)
                      pit_edge_smooth=True))        # opt-in: the orange edge of the pit lane follows the flare of the mouth and the merge instead of stepping (circuit_features.pit_lane)
 
 

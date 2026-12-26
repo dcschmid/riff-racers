@@ -38,7 +38,7 @@ from layout_path import distance
 NAME = 'CRYPT PASSAGE'
 GALLERY_NAME = 'CHOIR GALLERY'
 # (u along the chord, v lateral right+ = away from the courtyard, AI speed). The chord is 91.3 m and runs almost parallel to the road at both ends (fork 2 deg, merge 1 deg off the heading
-# of the road), so the S is the whole risk: 5.5-6 m legs, kinks to 20 degrees. The rows behind u .75 only carry the speeds of the merge: `merge_lane` moves their points onto the outer lane of the road.
+# of the road), so the S is the whole risk: 5.5-6 m legs, kinks to 20 degrees. The rows behind u .75 only carry the speeds of the merge: `Ctx.merge_lane` moves their points onto the outer lane of the road.
 CLOISTER_S = ((0.0, 0.0, 21), (.14, 0.0, 19.5), (.2686, 0.0, 19), (.3286, 1.4, 18.5), (.3886, 2.8, 18), (.4486, 2.9, 18), (.5086, 1.0, 18), (.5686, -1.4, 18), (.6286, -2.7, 18),
               (.6886, -2.7, 18), (.7486, -1.3, 18.5), (.79, -.2, 19.5), (.88, 0.0, 20.5), (1.0, 0.0, 21))
 CLOISTER = dict(id='cloister_cut', width=5.2, entry_width=9.0, entry_u=.85, confirm_gate=3, rows=CLOISTER_S,
@@ -55,32 +55,13 @@ def chord(ctx, a_key, b_key):
     return a['x'], a['z'], math.atan2(b['x'] - a['x'], b['z'] - a['z']), distance(a, b)
 
 
-def merge_lane(ctx, r, first, lane):
-    """Replace the points of route `r` from number `first` (1-based) on by points beside the road: `lane` = [(nodes after the exit mark, may be a fraction; metres beside the centre, right +)]. The heading at a node is the
-    mean of the legs around it, so the line stays parallel to the road through the bend; the speeds of the replaced points are kept (the last one repeats)."""
-    old, nodes, n = r['points'][first - 1:], ctx.nodes, len(ctx.nodes)
-    points = []
-    for k, (after, lateral) in enumerate(lane):
-        node, f = divmod(r['exit_node'] + after, 1)
-        ends = []
-        for i in (int(node), int(node) + 1):
-            a, p, b = nodes[(i - 2) % n], nodes[(i - 1) % n], nodes[i % n]
-            yaw = math.atan2(b['x'] - a['x'], b['z'] - a['z'])
-            ends.append((p['x'] + math.cos(yaw) * lateral, p['z'] - math.sin(yaw) * lateral, p.get('y', 0)))
-        x, z, y = (u + (v - u) * f for u, v in zip(*ends))
-        points.append(dict(x=round(x, 3), z=round(z, 3), y=round(y, 3), speed=old[min(k, len(old) - 1)]['speed']))
-    r['points'] = r['points'][:first - 1] + points
-    r['end_lane'] = lane[-1][1]                # the validator accepts an end this far from the centre line, inside the road (like `start_lane` of Frostfire Run)
-    r['exit_node'] = round(node + f)          # the AI compares the cut with the road up to this node (route_cost.lua), so it is the node the line really ends beside
-
-
 def cloister(ctx):
     c = CLOISTER
     rows = [(u, v, 0, speed) for u, v, speed in c['rows']]
     r = ctx.route(c['id'], NAME, 'cloister_entry', 'cloister_exit', rows, c['width'], kind='corridor', timeout=9, exit_strength=9, exit_duration=1.1,
                   reward='cloister', label=NAME, ai_trait='drift_skill', entry_width=c['entry_width'], entry_u=c['entry_u'], ai_line_mistakes=3.0,
                   wall_penalty=dict(min_severity=4.0, speed_factor=.4, cooldown=1.0), confirm_gate=c['confirm_gate'])
-    merge_lane(ctx, r, next(i for i, row in enumerate(c['rows'], 1) if row[0] > .75), c['merge'])
+    ctx.merge_lane(r, next(i for i, row in enumerate(c['rows'], 1) if row[0] > .75), c['merge'])
     r['openings'] = ctx.corridor_walls(r, 2.4)          # the points moved after ctx.route had computed the openings (its margin for a corridor)
     return r
 
@@ -106,7 +87,7 @@ def gallery(ctx):
     r = ctx.route(c['id'], GALLERY_NAME, 'gallery_entry', 'gallery_exit', rows, c['width'], kind='bridge', timeout=10, exit_strength=9, exit_duration=1.1,
                   reward='gallery', label=GALLERY_NAME, ai_trait='shortcut_usage', entry_u=c['gate'] / c['mouth'], entry_width=c['entry_width'],
                   ai_min_speed=c['ai_min_speed'], confirm_gate=c['confirm_gate'])
-    merge_lane(ctx, r, len(r['points']), c['merge'])
+    ctx.merge_lane(r, len(r['points']), c['merge'])
     r['openings'] = ctx.corridor_walls(r, 1.4)
     return r
 

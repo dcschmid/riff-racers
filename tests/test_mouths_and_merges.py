@@ -2,7 +2,8 @@
 
 Twelve engine races of the state before: 31 collisions of a kart coming out of a cut with a kart on the road (27 heavy), because both cuts come back on the outside of a bend and ran straight to the
 centre of the road; seven hard wall hits at the ends of the Crypt Passage walls and six at the fallen column, all three standing up to 1.1 m on the asphalt. Now both lines end on the outer lane
-of the road, no wall collider but a ramp stands on the asphalt, the lane on the asphalt is painted instead of kerbed, and a guide barrier closes the dead end beside each mouth. The checks read the generated data (track.json, circuit.collection)."""
+of the road, no wall collider but a ramp stands on the asphalt, the lane on the asphalt is painted instead of kerbed, and a guide barrier closes the dead end beside each mouth. The checks read the generated data (track.json, circuit.collection).
+Thunderforge (T04-T15) had the same two mistakes at its two corridors; its tests stand at the end of this file (the lanes themselves: tests/thunderforge_circuit.lua, tests/thunderforge_cuts.lua)."""
 import json
 import math
 import re
@@ -28,26 +29,26 @@ def heading(p, q):
     return math.atan2(q['x'] - p['x'], q['z'] - p['z'])
 
 
-def beside(x, z, near=None):
+def beside(x, z, near=None, track=TRACK):
     """(node, lateral right +, half width, heading of the road) of the nearest place of the road centre; `near` = look only around this node."""
-    best = None
-    for i in range(len(NODES)) if near is None else [(near - 1 + k) % len(NODES) for k in range(-8, 9)]:
-        a = NODES[i]
-        b = NODES[(i + 1) % len(NODES)]
+    best, nodes = None, track['points']
+    for i in range(len(nodes)) if near is None else [(near - 1 + k) % len(nodes) for k in range(-8, 9)]:
+        a = nodes[i]
+        b = nodes[(i + 1) % len(nodes)]
         dx, dz = b['x'] - a['x'], b['z'] - a['z']
         u = max(0.0, min(1.0, ((x - a['x']) * dx + (z - a['z']) * dz) / (dx * dx + dz * dz)))
         d = math.hypot(x - a['x'] - dx * u, z - a['z'] - dz * u)
         if best is None or d < best[0]:
-            half = (a.get('width', TRACK['width']) * (1 - u) + b.get('width', TRACK['width']) * u) / 2
+            half = (a.get('width', track['width']) * (1 - u) + b.get('width', track['width']) * u) / 2
             best = (d, i + 1, math.copysign(d, (x - a['x']) * dz - (z - a['z']) * dx), half, math.atan2(dx, dz))
     return best[1:]
 
 
-def wall_boxes():
+def wall_boxes(world=WORLD):
     """[(id, [(x, z)] outline points, bottom, top)] of every wall collider of the engine scene."""
     out = []
     number = r'([-0-9.e]+)'
-    for line in (WORLD / 'circuit.collection').read_text().splitlines():
+    for line in (world / 'circuit.collection').read_text().splitlines():
         name = re.match(r'embedded_instances \{ id: "([^"]+)"', line)
         if not name or r'group: \\\"wall' not in line:
             continue
@@ -122,6 +123,53 @@ class MouthsAndMergesTest(unittest.TestCase):
             _node, lateral, half, road = beside(x, z)
             self.assertGreater(abs(lateral), half, 'beside the asphalt')
             self.assertLess(abs(math.degrees(wrap(yaw - road))), 25.0, 'a kart slides along it')
+
+
+class ThunderforgeMergesTest(unittest.TestCase):
+    WORLD = ROOT / 'game/worlds/metal/machine_reign'
+    TRACK = json.loads((WORLD / 'track.json').read_text())
+
+    def test_the_walls_of_the_corridors_end_at_the_edge_of_the_asphalt(self):
+        """Until T04-T15 three wall pieces of the Anvil Passage and the Maintenance Tunnel stood up to .9 m on the road, on the side where the road karts run wide."""
+        nodes, checked = self.TRACK['points'], 0
+        boxes = wall_boxes(self.WORLD)
+        self.assertGreater(len(boxes), 400, 'the wall colliders were found')
+        for name, outline, bottom, top in boxes:
+            middle, lateral, half, _road = beside(*(sum(v) / len(outline) for v in zip(*outline)), track=self.TRACK)
+            if name.startswith('ramp') or abs(lateral) > half + 12:
+                continue
+            checked += 1
+            for x, z in outline:
+                node, lateral, half, _road = beside(x, z, middle, self.TRACK)
+                y = nodes[node - 1].get('y', 0)
+                if bottom < y + 1.5 and top > y + .2:
+                    self.assertGreaterEqual(abs(lateral), half - .1, '%s stands on the asphalt at node %d' % (name, node))
+        self.assertGreater(checked, 300)
+
+    def test_nothing_raised_lies_on_the_asphalt(self):
+        """The steel floor and its raised kerbs end at the edge of the asphalt, from there the lane is painted (`palette.merge_paint`). Before, they reached up to 21 m along the road and looked like an obstacle."""
+        for name in ('furnace_cut', 'maintenance_cut'):
+            route = next(r for r in self.TRACK['shortcuts'] if r['id'] == name)
+            pieces, painted = [], []
+            circuit_masonry.steel_corridor_floor(dict(self.TRACK, shortcuts=[route]), lambda part, x, y, z, w, h, d, *_: pieces.append((part, x, z, d)) or {}, lambda key, default: default)
+            circuit_masonry.fork_marks(dict(self.TRACK, shortcuts=[route]), lambda part, x, y, z, *_: painted.append((x, z)) or {}, lambda key, default: default)
+            self.assertGreater(len(pieces), 50, 'the floor was drawn')
+            for part, x, z, length in pieces:
+                if part in ('corridor-kerb', 'corridor-floor'):
+                    self.assertGreaterEqual(circuit_masonry.main_distance(self.TRACK, x, z), 0, '%s of %s on the asphalt at %.1f %.1f' % (part, name, x, z))
+            for end in (route['points'][0], route['points'][-1]):
+                self.assertGreater(sum(math.hypot(x - end['x'], z - end['z']) < 14 for x, z in painted), 6, name + ': the lane is painted where it lies on the road')
+
+    def test_the_corridors_rejoin_on_the_outer_lane(self):
+        for name in ('furnace_cut', 'maintenance_cut'):
+            route = next(r for r in self.TRACK['shortcuts'] if r['id'] == name)
+            a, b = route['points'][-2:]
+            node, lateral, half, road = beside(b['x'], b['z'], track=self.TRACK)
+            self.assertAlmostEqual(route['end_lane'], lateral, delta=.3, msg=name)
+            self.assertGreaterEqual(lateral, 3.4, name + ': outside the lane of the road karts')
+            self.assertLessEqual(lateral + route['width'] / 2, half, name + ': on the asphalt')
+            self.assertLess(abs(math.degrees(wrap(heading(a, b) - road))), 12.0, name + ': no oblique merge')
+            self.assertLessEqual(abs(node - route['exit_node']), 1, name + ': the exit node is where the line ends')
 
 
 if __name__ == '__main__':

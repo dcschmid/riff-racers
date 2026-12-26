@@ -18,8 +18,9 @@ bonus of about 3 s (417 of 417 AI entries completed, every gamepad run from 16 m
 telemetry, results, saves). Distances are metres along the chord from the fork (`bridge_entry`) to the merge
 (`bridge_exit`):
 
-  chord s   0 ... 12     mouth: flared entry on the road level, gate at 10.2 m
-           16 / 24       two small kinks away from the safe loop (the technical line), deck still flush with the road
+  chord s -30 ... 0      the lead: the route starts two nodes up the road, on its centre line (Sprint 6 T04-T15, `Ctx.start_earlier`)
+            0 ... 9.9    mouth: flared entry on the road level, gate at 7.9 m (2 m before the next one: two gates closer than a step of driving are crossed at once and the second is missed)
+           17 / 24       two small kinks away from the safe loop, deck still flush with the road; 8 degrees at most (T04-T15): with 19 degrees 4 m behind the mouth the AI braked and the kart behind ran into it
            30 ... 52     the climb onto the bridge deck (2 m above the plateau)
            33.5 ... 41.5 the crosswind (hazard H4), on a cycle of 6 s
            52 ... 60     the ramp (1.9 m high), lip at 60: the end of the intact bridge
@@ -27,6 +28,12 @@ telemetry, results, saves). Distances are metres along the chord from the fork (
            80 ... 96     landing platform, flat, the deck height, 1.9 m below the lip; under its front edge the ABUTMENT, a wall down to the gorge
            96 ... 113    descent back to the road level
           113 ... L      flush with the main road: the merge (barrier openings are cut by Ctx.corridor_walls)
+
+WHERE THE CUTS LEAVE AND REJOIN THE ROAD (Sprint 6 T04-T15, twelve karts). The Anvil Passage and the tunnel come back on the outside of a bend, where the road karts drive up to 3.5 m outside, and ran on to
+the centre of the road. `merge` = the points that replace the rest of the line from number `merge_from` on, [(nodes after the exit mark, metres to the driver's left)]: the first one stands where the walls end
+at the edge of the asphalt (before, wall pieces stood up to .9 m on the road), the second one on the outer lane, parallel to the road and .4 m inside its edge, so the lane is painted there and has no kerbs.
+At the bridge the karts of two lanes both steered for the mouth right in front of it; with the route two nodes longer (`lead`) they come together on the straight, and the first kink is gentle enough not to brake for.
+The end of the bridge stays in the middle of the road: two other ends gained nothing. The numbers: docs/worlds/machine-reign.md, "Twelve karts at the cuts".
 
 THUNDER DROP (jump J1, ramp id `bridge_kicker`, Sprint 6 T04-T07): this jump. The ground model puts a kart that is up to 1 m below a surface on top of it, so with the edge at 82 m and
 nothing under it a kart with 16.4 to 17.5 m/s at the lip was lifted up to 1.2 m onto the platform in one step, and a slower one flew through the platform and its pier. Now the edge stands where
@@ -39,14 +46,15 @@ from layout_path import distance
 
 # The lane of the Anvil Passage: corners in chord coordinates (metres from the fork, metres to the right of the chord = the driver's left), each driven as an arc of `radius` with legs of about 5 m.
 ANVIL = dict(id='furnace_cut', name='ANVIL PASSAGE', width=6.0, entry_width=9.5, entry_u=.85, confirm_gate=3, corners=((40.0, 0.0), (53.0, 14.0), (87.5, 0.0)), radius=(12.0, 18.0, 28.0), leg=5.0,
-             mouth=16.0, straight=99.0, exit_width=13.0, bend_speed=17.0, exit_speed=20.0, brake_for=[3, 8, 16.0])
+             mouth=16.0, straight=99.0, exit_width=13.0, bend_speed=17.0, exit_speed=20.0, brake_for=[3, 8, 16.0],
+             merge_from=12, merge=((-2.4, 7.6), (-1, 4.5)))
 TUNNEL = dict(id='maintenance_cut', width=5.6, entry_width=9.0, entry_u=.8, confirm_gate=3, kink=((.36, 1.0), (.64, -1.0)),
-              speeds=(20, 19, 17.5, 17.5, 18.5, 19.5, 20.5, 21))
-BRIDGE = dict(id='broken_bridge', name='STORMWALK CONNECTOR', width=5.8, entry_width=9.0, gate=10.2, mouth=12.0, kink=((16.0, -1.4), (24.0, -.6)), climb=(30.0, 52.0), deck=2.0,
+              speeds=(20, 19, 17.5, 17.5, 18.5, 19.5, 20.5, 21), merge_from=5, merge=((-2.2, 6.0), (-1, 3.7)))
+BRIDGE = dict(id='broken_bridge', name='STORMWALK CONNECTOR', width=5.8, entry_width=9.0, gate=7.9, mouth=9.9, kink=((17.0, -1.0), (24.0, -.5)), climb=(30.0, 52.0), deck=2.0,
               ramp=(52.0, 60.0), ramp_height=1.9, ramp_width=5.0, impulse=9.2, gap=(60.0, 80.0), platform=(80.0, 96.0), descent=17.0,
               fall_back=66.0,                           # who falls off is set back to the loop this many metres behind the fork, no further on (Sprint 6 T04-T06, `fall_node`)
               abutment=dict(width=7.0, below=.2, depth=.4),   # the wall under the landing edge: its face where the road surface begins (.4 m before the edge), its top this far under the deck plane. Lower or farther out, a kart that scrapes over it is lifted .8 m
-              ai_min_speed=17.0, confirm_gate=6)        # gate 6 is the first one wholly beside the road: gate 4 reached 3.9 m and gate 5 1.0 m onto it, a kart that ran wide on the loop
+              ai_min_speed=17.0, lead=2, confirm_gate=6)        # gate 6 is the first one wholly beside the road: gate 4 reached 3.9 m and gate 5 1.0 m onto it, a kart that ran wide on the loop
                                                        # crossed them, "entered" the cut and got the tyre damage of a failed one (rework package after C03-T16; the rule: tests/track_elements.lua)
 
 
@@ -56,12 +64,20 @@ def chord(ctx, a_key, b_key):
     return a['x'], a['z'], math.atan2(b['x'] - a['x'], b['z'] - a['z']), distance(a, b)
 
 
+def merged(ctx, r, c):
+    """The corridor `r` with its points from number `merge_from` on moved to the outer lane of the road (`merge` of the cut), and the openings of the barrier that belong to the moved line."""
+    ctx.merge_lane(r, c['merge_from'], c['merge'])
+    r['openings'] = ctx.corridor_walls(r, 2.4)          # the margin Ctx.route uses for a corridor
+    return r
+
+
 def corridor(ctx, c, name, entry, exit_, label, reward, trait, wall):
     s = c['speeds']
     rows = [(0.0, 0, 0, s[0]), (.14, 0, 0, s[1])] + [(u, v, 0, s[2 + k]) for k, (u, v) in enumerate(c['kink'])] + [(.82, 0, 0, s[2 + len(c['kink'])]), (.92, 0, 0, s[3 + len(c['kink'])]), (1.0, 0, 0, s[-1])]
-    return ctx.route(c['id'], name, entry, exit_, rows, c['width'], kind='corridor', timeout=9, exit_strength=5, exit_duration=.5,
-                     reward=reward, label=label, ai_trait=trait, entry_width=c['entry_width'], entry_u=c['entry_u'],
-                     wall_penalty=wall, confirm_gate=c['confirm_gate'])
+    r = ctx.route(c['id'], name, entry, exit_, rows, c['width'], kind='corridor', timeout=9, exit_strength=5, exit_duration=.5,
+                  reward=reward, label=label, ai_trait=trait, entry_width=c['entry_width'], entry_u=c['entry_u'],
+                  wall_penalty=wall, confirm_gate=c['confirm_gate'])
+    return merged(ctx, r, c)
 
 
 def anvil_lane(length):
@@ -86,9 +102,10 @@ def furnace(ctx):
     c = ANVIL
     _, _, _, length = chord(ctx, 'furnace_entry', 'furnace_exit')
     rows = [(s / length, v, 0, speed) for s, v, speed in anvil_lane(length)]
-    return ctx.route(c['id'], c['name'], 'furnace_entry', 'furnace_exit', rows, c['width'], kind='corridor', timeout=9, exit_strength=12, exit_duration=1.6, reward='furnace', label=c['name'],
-                     ai_trait='drift_skill', entry_width=c['entry_width'], entry_u=c['entry_u'], ai_line_mistakes=3.0, wall_penalty=dict(min_severity=5.5, speed_factor=.2, cooldown=1.0),
-                     confirm_gate=c['confirm_gate'], brake_for=c['brake_for'], exit_width=c['exit_width'])
+    r = ctx.route(c['id'], c['name'], 'furnace_entry', 'furnace_exit', rows, c['width'], kind='corridor', timeout=9, exit_strength=12, exit_duration=1.6, reward='furnace', label=c['name'],
+                  ai_trait='drift_skill', entry_width=c['entry_width'], entry_u=c['entry_u'], ai_line_mistakes=3.0, wall_penalty=dict(min_severity=5.5, speed_factor=.2, cooldown=1.0),
+                  confirm_gate=c['confirm_gate'], brake_for=c['brake_for'], exit_width=c['exit_width'])
+    return merged(ctx, r, c)
 
 
 def tunnel(ctx):
@@ -116,6 +133,7 @@ def bridge(ctx):
     r = ctx.route(c['id'], c['name'], 'bridge_entry', 'bridge_exit', rows, c['width'], kind='bridge', timeout=10, exit_strength=7, exit_duration=.8,
                   reward='bridge', label=c['name'], ai_trait='shortcut_usage', entry_u=c['gate'] / c['mouth'], entry_width=c['entry_width'],
                   ai_min_speed=c['ai_min_speed'], confirm_gate=c['confirm_gate'], fall_node=ctx.node_after(ctx.marks['bridge_entry'], c['fall_back']))
+    ctx.start_earlier(r, c['lead'])
     r['openings'] = ctx.corridor_walls(r, 1.4)
     return r
 

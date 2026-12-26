@@ -87,16 +87,16 @@ do
     local head,len={},{}
     for i=1,#fp-1 do head[i]=util.atan2(fp[i+1].x-fp[i].x,fp[i+1].z-fp[i].z); len[i]=math.sqrt((fp[i+1].x-fp[i].x)^2+(fp[i+1].z-fp[i].z)^2) end
     local function wrap(a) return math.deg(util.atan2(math.sin(a),math.cos(a))) end
-    local chord=util.atan2(fp[#fp].x-fp[1].x,fp[#fp].z-fp[1].z)
-    local sight,bend,worst,run_out=0,0,0,0
+    local A,B=points[marks.furnace_entry],points[marks.furnace_exit]           -- the hall stands on this line; the lane leaves it at the merge (T04-T15)
+    local chord=util.atan2(B.x-A.x,B.z-A.z)
+    local sight,bend,worst=0,0,0
     for i=1,#head do if math.abs(wrap(head[i]-chord))<1 then sight=sight+len[i] else break end end
     for i=1,#head do bend=math.max(bend,wrap(head[i]-chord)) end                           -- plan-right of the chord = the driver's left
     for i=1,#head-1 do worst=math.max(worst,math.abs(wrap(head[i+1]-head[i]))) end
-    for i=#head,1,-1 do if math.abs(wrap(head[i]-chord))<1 then run_out=run_out+len[i] else break end end
     check(sight>=32 and sight<=45,string.format('a straight approach of %.0f m: long enough to brake, and every kart has to',sight))
     check(bend>=42 and bend<=50,string.format('one tight bend to the left (%.0f degrees)',bend))
     check(worst<=25,string.format('no more than 25 degrees between two legs: 95 %% of the AI entries failed on a plain 51 degree kink (%.1f)',worst))
-    check(run_out>=19,string.format('%.0f m straight along the road before the merge, so no kart comes back across it',run_out))
+    -- (how it comes back to the road: the block about the rejoins below; until T04-T15 the lane ran 19 m straight into the middle of the road)
     -- the bend with the sign is the hard one: the legs are equally long, so the angle between two of them says how tight an arc is (with 11 m radius, 32 degrees, every engine run that braked for the bend
     -- crashed in the right-hander behind it, which no board announces)
     local left,right=0,0
@@ -209,14 +209,13 @@ for _,case in ipairs({{furnace,'Anvil Passage',{14,16,18}},{tunnel,'Maintenance 
     end
     -- The walls end 20 m before the merge, there the lane is open road: who has driven the bend and runs wide keeps the cut (`exit_width`), who leaves the lane earlier does not exist (walls).
     if r==furnace then
-        for _,wide in ipairs({3.5,5.5}) do
+        for _,wide in ipairs({3.5,5.5,-3,-5}) do
             local t=cut_trial(r,16,0,4,wide)
             check(t.enter==1 and t.complete==1 and t.failed==0,'running '..wide..' m wide on the open road behind the walls keeps the Anvil Passage (complete '..t.complete..', failed '..t.failed..')')
         end
-        local a,b=r.points[1],r.points[#r.points]
-        local yaw=util.atan2(b.x-a.x,b.z-a.z)
-        local function at(s,right) return {x=a.x+math.sin(yaw)*s-math.cos(yaw)*right,z=a.z+math.cos(yaw)*s+math.sin(yaw)*right,y=a.y,grounded=true} end
-        check(r.exit_width<=14 and routes.on_deck(r,at(106,6)) and not routes.on_deck(r,at(106,8)) and not routes.on_deck(r,at(28,4)),'only the end of the lane is wide')
+        local function at(i,right) local a,b=r.points[i],r.points[i+1]; local yaw=util.atan2(b.x-a.x,b.z-a.z); local x,z=(a.x+b.x)/2,(a.z+b.z)/2          -- beside the middle of leg i
+            return {x=x-math.cos(yaw)*right,z=z+math.sin(yaw)*right,y=a.y,grounded=true} end
+        for _,side in ipairs({-1,1}) do check(r.exit_width<=14 and routes.on_deck(r,at(#r.points-1,6*side)) and not routes.on_deck(r,at(#r.points-1,8*side)) and not routes.on_deck(r,at(2,4*side)),'only the end of the lane is wide') end
     end
     -- The loop shares the first metres of the cut's flared mouth: a kart that only drives the loop never enters, fails or completes the cut; its entry counts at the confirm gate.
     check(r.confirm_gate==3,'the '..case[2]..' confirms its entry at the third route gate')
@@ -243,6 +242,17 @@ for _,case in ipairs({{furnace,'Anvil Passage',{14,16,18}},{tunnel,'Maintenance 
         check(out.enter==0 and out.failed==0 and out.complete==0,'a kart on the loop (lane '..lane..' m) never enters, fails or completes the '..case[2]..' (enter '..out.enter..', failed '..out.failed..')')
         check(out.passed_after>out.passed,'the loop of the '..case[2]..' (lane '..lane..' m) credits the gate after the cut')
     end
+end
+
+-- Where the two corridors rejoin (Sprint 6 T04-T15): both come back on the outside of a bend, where the road karts run wide. They end on the outer lane, parallel to the road, never in the middle; .4 m inside the edge of the asphalt, where the lane is painted and not laid out in plates with kerbs (circuit_masonry.route_pieces).
+for _,r in ipairs({furnace,tunnel}) do
+    local rp,exit=r.points,points[r.exit_node]; local last,before=rp[#rp],rp[#rp-1]
+    local next_,prev=points[r.exit_node+1],points[r.exit_node-1]; local road=util.atan2(next_.x-prev.x,next_.z-prev.z)
+    local function beside(p,n) local q=points[n]; local y=util.atan2(points[n+1].x-points[n-1].x,points[n+1].z-points[n-1].z); return (p.x-q.x)*math.cos(y)-(p.z-q.z)*math.sin(y) end
+    local lane,turn=beside(last,r.exit_node),math.abs(math.deg(util.angle(util.atan2(last.x-before.x,last.z-before.z)-road)))
+    check(r.exit_node==marks[(r==furnace and 'furnace' or 'tunnel')..'_exit']-1 and math.abs(lane-r.end_lane)<.05,r.id..' ends beside node '..r.exit_node..' in the lane it declares')
+    check(lane>=3.6 and lane+r.width/2+.4<=exit.width/2 and beside(before,r.exit_node-1)>=lane,string.format('%s rejoins on the outer lane, wholly on the asphalt (%.1f m beside the middle of %.0f m)',r.id,lane,exit.width))
+    check(turn<=8,string.format('%s rejoins parallel to the road (%.0f degrees)',r.id,turn))
 end
 
 -- THE HAMMER: twin ramps on the long flat run: a wide safe ramp, a narrow high one with a perfect-landing strip (the risky one is the left one on the driver's side).

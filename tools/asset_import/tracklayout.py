@@ -102,6 +102,36 @@ class Ctx:
             route['openings'] = self.corridor_walls(route, 2.4 if route['kind'] == 'corridor' else 1.4)
         return route
 
+    def start_earlier(self, route, count):
+        """Move the first point of `route` `count` nodes up the road, onto its centre line (the road must run straight at the first leg there). The entry gate keeps its place on the ground, so the cut is
+        entered where it was; the karts of two lanes only aim at the one mouth sooner, and meet beside each other instead of across each other (Sprint 6 T04-T15)."""
+        old, second = route['points'][0], route['points'][1]
+        node = route['node'] - count
+        p = self.nodes[node - 1]
+        first, more = distance(old, second), distance(p, old)
+        route['entry_u'] = round((more + route.get('entry_u', .5) * first) / (more + first), 4)
+        route['points'][0] = dict(x=p['x'], z=p['z'], y=p.get('y', 0), speed=old['speed'])
+        route['node'], route['entry_gate'] = node, self.entry_gate(node)
+
+    def merge_lane(self, route, first, lane):
+        """Replace the points of `route` from number `first` (1-based) on by points beside the road: `lane` = [(nodes after the exit mark, may be a fraction; metres beside the centre, right +)]. A cut that
+        comes back on the outside of a bend meets the road karts there if it runs on to the centre (Cathedral C03-T15, Thunderforge T04-T15). The heading at a node is the mean of the legs around it, so the
+        line stays parallel to the road through the bend; the speeds of the replaced points are kept (the last one repeats). Afterwards the openings must be computed again (`corridor_walls`)."""
+        old, nodes, n = route['points'][first - 1:], self.nodes, len(self.nodes)
+        points = []
+        for k, (after, lateral) in enumerate(lane):
+            node, f = divmod(route['exit_node'] + after, 1)
+            ends = []
+            for i in (int(node), int(node) + 1):
+                a, p, b = nodes[(i - 2) % n], nodes[(i - 1) % n], nodes[i % n]
+                yaw = math.atan2(b['x'] - a['x'], b['z'] - a['z'])
+                ends.append((p['x'] + math.cos(yaw) * lateral, p['z'] - math.sin(yaw) * lateral, p.get('y', 0)))
+            x, z, y = (u + (v - u) * f for u, v in zip(*ends))
+            points.append(dict(x=round(x, 3), z=round(z, 3), y=round(y, 3), speed=old[min(k, len(old) - 1)]['speed']))
+        route['points'] = route['points'][:first - 1] + points
+        route['end_lane'] = lane[-1][1]                # the validator accepts an end this far from the centre line, inside the road (like `start_lane` of Frostfire Run)
+        route['exit_node'] = round(node + f)          # the AI compares the cut with the road up to this node (route_cost.lua), so it is the node the line really ends beside
+
     def corridor_walls(self, route, margin=2.4):
         """Barrier gaps for a ground corridor: every main-barrier segment (either side) that crosses its path.
 

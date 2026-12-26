@@ -24,6 +24,14 @@ local air=0
 for i,p in ipairs(route.points) do if p.air then air=air+1 end end
 check(air==2,'the gap is one airborne leg (ramp centre to the lip) followed by the landing deck')
 local a,b=route.points[1],route.points[#route.points]
+-- The route starts two nodes up the road (Sprint 6 T04-T15), so karts of two lanes come together before the mouth and not in it. The road is straight there, the fork itself has not moved.
+local FORK=track.marks.bridge_entry
+local fork=track.points[FORK]
+check(route.node==FORK-2,'the route starts two nodes before the fork')
+for node=route.node,FORK do
+    local p=track.points[node]; local q=route.points[2]; local dx,dz=q.x-a.x,q.z-a.z
+    check(math.abs((p.x-a.x)*dz-(p.z-a.z)*dx)/math.sqrt(dx*dx+dz*dz)<.05,'its first leg runs on the centre line of the road up to the fork (node '..node..')')
+end
 check(math.abs(a.y-track.points[route.node].y)<.01 and math.abs(b.y-track.points[route.exit_node].y)<.01,'the route starts and ends flush with the main road')
 local gap,lip,land=0,nil,nil
 for i=1,#route.points-1 do
@@ -49,7 +57,8 @@ local function trial(o)
     local k,d=s.karts[1],s.race.drivers[1]
     for i=2,#s.karts do s.race.drivers[i].finished=true; s.karts[i].x,s.karts[i].z=3000+i*20,3000 end
     d.next_gate=route.entry_gate; d.last_gate=route.entry_gate-1
-    local p0,p1=route.points[1],route.points[2]
+    local p0,p1=fork,route.points[2]
+    local path={fork}; for i=2,#route.points do path[i]=route.points[i] end          -- the driver decides at the fork, not where the route starts
     local yaw0=util.atan2(p1.x-p0.x,p1.z-p0.z)
     k.x=p0.x-math.sin(yaw0)*36+math.cos(yaw0)*(o.lateral or 0)
     k.z=p0.z-math.cos(yaw0)*36-math.sin(yaw0)*(o.lateral or 0)
@@ -65,8 +74,8 @@ local function trial(o)
     local ux,uz=math.sin(yaw0),math.cos(yaw0)
     for tick=1,60*14 do
         local best,seg,u0=math.huge,1,0
-        for i=1,#route.points-1 do
-            local q,t=route.points[i],route.points[i+1]
+        for i=1,#path-1 do
+            local q,t=path[i],path[i+1]
             local dx,dz=t.x-q.x,t.z-q.z
             local u=util.clamp(((k.x-q.x)*dx+(k.z-q.z)*dz)/(dx*dx+dz*dz),0,1)
             local dd=(k.x-q.x-dx*u)^2+(k.z-q.z-dz*u)^2
@@ -75,9 +84,9 @@ local function trial(o)
         local i,u,remaining=seg,u0,5+k.speed*.12
         local tx,tz
         while true do
-            local q,t=route.points[i],route.points[i+1]
+            local q,t=path[i],path[i+1]
             local len=math.sqrt((t.x-q.x)^2+(t.z-q.z)^2)
-            if len*(1-u)>=remaining or i>=#route.points-1 then local f=math.min(1,u+remaining/len); tx,tz=q.x+(t.x-q.x)*f,q.z+(t.z-q.z)*f; break end
+            if len*(1-u)>=remaining or i>=#path-1 then local f=math.min(1,u+remaining/len); tx,tz=q.x+(t.x-q.x)*f,q.z+(t.z-q.z)*f; break end
             remaining=remaining-len*(1-u); i=i+1; u=0
         end
         local steer=util.clamp(util.angle(util.atan2(tx-k.x,tz-k.z)-k.yaw)*2,-1,1)
@@ -112,6 +121,10 @@ end
 -- announce the route (an entry cue, an attempt in the telemetry) or fail it: the entry counts at `confirm_gate`, on the narrow deck, which the loop has left by then.
 -- Gate 6 is the first one wholly beside the road (the rule for every route: tests/track_elements.lua); gate 4 reached 3.9 m onto it.
 check(route.confirm_gate==6,'the Stormwalk Connector confirms its entry at the sixth route gate')
+do      -- two gates closer than a tick of driving (.6 m at 36 m/s) are crossed in one step and the second is missed: three of four karts lost the route like that (T04-T15)
+    for i=1,#route.gates-1 do local g,h=route.gates[i],route.gates[i+1]; local apart=math.sqrt((h.x-g.x)^2+(h.z-g.z)^2)
+        check(apart>=1.5,string.format('gate %d and the next one are %.1f m apart',i,apart)) end
+end
 local function loop_run(lane,speed)
     local s=runtime.new(world,track,env)
     manager.start(s.race); manager.step(s.race,3.1)
@@ -119,8 +132,8 @@ local function loop_run(lane,speed)
     for i=2,#s.karts do s.race.drivers[i].finished=true; s.karts[i].x,s.karts[i].z=3000+i*20,3000 end
     d.next_gate=route.entry_gate; d.last_gate=route.entry_gate-1; d.passed=route.entry_gate-2
     local line={}
-    for node=route.node-6,route.exit_node+3 do local q=track.points[node]; local l=type(lane)=='function' and lane(node) or lane; line[#line+1]={x=q.x+math.cos(q.yaw)*l,z=q.z-math.sin(q.yaw)*l} end
-    k.x,k.z,k.y,k.yaw=line[1].x,line[1].z,track.points[route.node-6].y+.28,util.atan2(line[2].x-line[1].x,line[2].z-line[1].z)
+    for node=FORK-6,route.exit_node+3 do local q=track.points[node]; local l=type(lane)=='function' and lane(node) or lane; line[#line+1]={x=q.x+math.cos(q.yaw)*l,z=q.z-math.sin(q.yaw)*l} end
+    k.x,k.z,k.y,k.yaw=line[1].x,line[1].z,track.points[FORK-6].y+.28,util.atan2(line[2].x-line[1].x,line[2].z-line[1].z)
     k.vx,k.vz,k.speed=math.sin(k.yaw)*speed,math.cos(k.yaw)*speed,speed
     local r={enter=0,failed=0,complete=0,passed=d.passed}
     for name,key in pairs({special_route_enter='enter',special_route_failed='failed',special_route_complete='complete'}) do
@@ -163,7 +176,7 @@ end
 -- A kart that runs wide at the fork, along the mouth, and comes back to the loop never took the bridge (rework package after C03-T16: with gate 4 these lines "entered" and failed it, which is tyre damage).
 for _,edge in ipairs{-8.5,-7.5,-6.5,-5.5} do for _,speed in ipairs{18,21} do
     local r=loop_run(function(node)
-        local out=util.clamp((node-route.node+1)/4,0,1); local back=util.clamp((node-route.node-6)/6,0,1)
+        local out=util.clamp((node-FORK+1)/4,0,1); local back=util.clamp((node-FORK-6)/6,0,1)
         return edge*out*(1-back)
     end,speed)
     check(r.enter==0 and r.failed==0 and r.complete==0,'a kart that runs wide to '..edge..' m at '..speed..' m/s never enters or fails the bridge (enter '..r.enter..', failed '..r.failed..')')

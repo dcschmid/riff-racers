@@ -16,6 +16,8 @@ import engine_args
 
 OUTPUT = engine_args.evidence_dir(ROOT)
 ROUTES = {'cathedral_of_ash': 'broken_gallery', 'machine_reign': 'broken_bridge', 'frostfire_run': 'hellfire_leap'}      # the jump route of tracks with more than one shortcut (the default is the track's first route)
+# The mouth where the route starts further up the road than its mouth (Thunderforge T04-T15: two nodes): a mark of the track. The trials keep measuring from the mouth.
+MOUTHS = {('machine_reign', 'broken_bridge'): 'bridge_entry'}
 # name -> (spec, acceptable outcomes). `complete` = the route was completed (landing included); `failed:*` = the jump was missed, the kart ends on the infield
 # (a kart lost in the pit is recovered: `runtime.respawn` reports `failed:recovery`, older builds `recovery`).
 SCENARIOS = {
@@ -69,11 +71,19 @@ EXTRA = {('cathedral_of_ash', 'timed_fall_14'): ('failed:deck',), ('machine_reig
          ('frostfire_run', 'timed_fall_10'): ('failed:deck',), ('frostfire_run', 'timed_fall_14'): ('failed:deck',)}
 
 
+def mouth_of(track, route):
+    """The `mouth=<node>` part of a trial's spec, empty for a route that starts at its mouth."""
+    mark = MOUTHS.get((track, route))
+    if not mark: return ''
+    return ',mouth=%d' % json.loads((ROOT / f'game/worlds/metal/{track}/track.json').read_text())['marks'][mark]
+
+
 def run(engine, name, spec, timeout, port):
     log = OUTPUT / f'cut-{name}.log'
     route = ROUTES.get(engine_args.track_id())
     if route and 'route=' not in spec:
         spec += ',route=' + route
+    spec += mouth_of(engine_args.track_id(), route)
     command = [engine, '--config=racing.boot_mode=race', f'--config=racing.cut_probe={spec}', '--config=physics.max_fixed_timesteps=8',
                '--config=engine.max_time_step=0.2', '--config=sound.device=null', f'--config=engine.webserver_port={port}',
                '--config=display.width=640', '--config=display.height=360', *engine_args.track_config(), engine_args.project_file()]

@@ -76,7 +76,7 @@ for node=route.node-8,route.node+8 do for _,t in ipairs({0,quiet+.2,quiet+1.5,bl
 end end
 
 -- Where it lies: a driver has 10 m and more to get straight before the ramp, and the hazards before and behind it on the lap are not in reach of the same decision.
-local A,B=route.points[1],route.points[#route.points]; local H=math.atan2(B.x-A.x,B.z-A.z)
+local A,B=points[track.marks.bridge_entry],route.points[#route.points]; local H=math.atan2(B.x-A.x,B.z-A.z)
 local function chord(x,z) return (x-A.x)*math.sin(H)+(z-A.z)*math.cos(H) end
 local first,last=chord(wind.x,wind.z)-wind.length/2,chord(wind.x,wind.z)+wind.length/2
 local ramp; for _,r in ipairs(track.ramps) do if r.route==route.id then ramp=r end end

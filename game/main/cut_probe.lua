@@ -6,6 +6,8 @@
 --   sighted  take the wheel back from this chord distance on (m): a blind run over the whole route is a straight line, and the Overdrive Deck's tail follows the road (R02-T06)
 --   boost    1 = a boost (drift tier or pad) of 9 m/s for 1.2 s is applied at the start
 --   route    route id (default: the first route of the track)            back  metres between the start and the route mouth (default 36)
+--   mouth    road node of the route mouth when the route itself starts further up the road (Thunderforge's bridge, T04-T15): start, `blind`, `sighted` and every reported distance count from there, and the
+--            pilot steers at the line from there on (following the piece before it, he would straighten out the heading error of the trial)
 --   after    1 = time the next mandatory gate: a fall into the pit is recovered at once (the best case of a deliberate fall) and, after the verdict,
 --            the race AI drives the safe loop; the result carries `gate_t`, the seconds from the start until that gate is credited
 --   mode     safe = no route at all: the race AI drives the safe loop from the same start (the reference time for `after`)
@@ -67,6 +69,9 @@ function M.new(session,spec)
     if o.start_node then return line_run(session,o,spec) end
     local route=find(track,o.route)
     local a,b=route.points[1],route.points[2]
+    a=o.mouth and track.points[o.mouth] or a
+    local path={a}
+    for i=2,#route.points do path[i]=route.points[i] end
     local yaw0=util.atan2(b.x-a.x,b.z-a.z)
     local k,d=session.karts[1],session.race.drivers[1]
     local back,lateral=o.back or 36,o.lateral or 0
@@ -84,7 +89,7 @@ function M.new(session,spec)
     d.last_gate=route.entry_gate-1; d.next_gate=route.entry_gate; d.passed=route.entry_gate-2
     session.race.phase="racing"
     if o.clock then session.clock.time=o.clock end          -- T04-T06: the run starts at this moment of the timed hazards
-    local p={spec=spec,o=o,route=route,yaw0=yaw0,ux=math.sin(yaw0),uz=math.cos(yaw0),a=a,time=0,tick=0,
+    local p={spec=spec,o=o,route=route,path=path,yaw0=yaw0,ux=math.sin(yaw0),uz=math.cos(yaw0),a=a,time=0,tick=0,
         after=o.after==1 or o.mode=="safe",safe=o.mode=="safe",gate=route.entry_gate,
         result={jumps=0,lands=0,complete=0,failed=0,recovery=0,walls=0,min_y=99,max_y=-99}}
     for i=1,#route.points-1 do                      -- where the landing platform starts (chord distance from the mouth)
@@ -121,7 +126,6 @@ end
 function M.controls(p,session,dt)
     local k=session.karts[1]
     if p.line then return nil end                   -- a racing-line run has no route: the gamepad pilot drives it
-    local route=p.route
     p.s=(k.x-p.a.x)*p.ux+(k.z-p.a.z)*p.uz
     if p.o.pad then return nil end                  -- the gamepad pilot drives through the real input path
     if p.after then
@@ -133,8 +137,8 @@ function M.controls(p,session,dt)
         end
     end
     local best,seg,u0=math.huge,1,0
-    for i=1,#route.points-1 do
-        local q,r=route.points[i],route.points[i+1]
+    for i=1,#p.path-1 do
+        local q,r=p.path[i],p.path[i+1]
         local dx,dz=r.x-q.x,r.z-q.z
         local u=util.clamp(((k.x-q.x)*dx+(k.z-q.z)*dz)/(dx*dx+dz*dz),0,1)
         local dd=(k.x-q.x-dx*u)^2+(k.z-q.z-dz*u)^2
@@ -143,9 +147,9 @@ function M.controls(p,session,dt)
     local i,u,remaining=seg,u0,5+k.speed*.12
     local tx,tz
     while true do
-        local q,r=route.points[i],route.points[i+1]
+        local q,r=p.path[i],p.path[i+1]
         local len=math.sqrt((r.x-q.x)^2+(r.z-q.z)^2)
-        if len*(1-u)>=remaining or i>=#route.points-1 then
+        if len*(1-u)>=remaining or i>=#p.path-1 then
             local t=math.min(1,u+remaining/len); tx,tz=q.x+(r.x-q.x)*t,q.z+(r.z-q.z)*t; break
         end
         remaining=remaining-len*(1-u); i=i+1; u=0

@@ -18,12 +18,13 @@ LIFE = [e for e in json.loads((WORLD / 'life.json').read_text()) if e.get('envir
 WIND = next(h for h in TRACK['timed_hazards'] if h['id'] == 'stormwalk_wind')
 ROUTES = {r['id']: r for r in TRACK['shortcuts']}
 ROUTE = ROUTES['broken_bridge']
+FORK = TRACK['points'][TRACK['marks']['bridge_entry'] - 1]          # the metres of the chord start here; the route itself starts two nodes up the road (T04-T15)
 MODULES = ('tf-stormwalk-truss', 'tf-stormwalk-landing', 'tf-wind-field', 'tf-wind-lamp', 'tf-wind-sock', 'tf-wind-gust')
 
 
 def chord(x, z):
     """(metres from the fork, metres to the driver's left) on the straight from the fork to the merge."""
-    a, b = ROUTE['points'][0], ROUTE['points'][-1]
+    a, b = FORK, ROUTE['points'][-1]
     h = math.atan2(b['x'] - a['x'], b['z'] - a['z'])
     dx, dz = x - a['x'], z - a['z']
     return dx * math.sin(h) + dz * math.cos(h), dx * math.cos(h) - dz * math.sin(h)
@@ -40,8 +41,10 @@ class StormwalkRoute(unittest.TestCase):
 
     def test_a_fall_is_set_back_to_the_loop(self):
         self.assertTrue(ROUTE['node'] < ROUTE['fall_node'] < (ROUTE['node'] + ROUTE['exit_node']) / 2)
-        for node in (ROUTE['node'], ROUTE['exit_node'] + 3, ROUTE['node'] + 1):
+        for node in (ROUTE['node'], ROUTE['exit_node'] + 3, ROUTE['node'] + 3):
             track = copy.deepcopy(TRACK)
+            if node == ROUTE['node'] + 3:                        # right behind the fork, and no respawn on the way there
+                track['respawns'] = [r for r in track['respawns'] if not ROUTE['node'] <= r['node'] <= node]
             next(r for r in track['shortcuts'] if r['id'] == 'broken_bridge')['fall_node'] = node
             self.assertTrue(any('fall_node' in e for e in expanded.check(track)), node)
 
@@ -121,7 +124,7 @@ class WindRule(unittest.TestCase):
         self.assertEqual(self.errors(), [])
 
     def test_broken_winds_are_found(self):
-        a, b = ROUTE['points'][0], ROUTE['points'][-1]
+        a, b = FORK, ROUTE['points'][-1]
         h = math.atan2(b['x'] - a['x'], b['z'] - a['z'])
 
         def at(s):

@@ -9,6 +9,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 TRACK = json.loads((ROOT / 'game/worlds/metal/machine_reign/track.json').read_text())
 ROUTE = next(r for r in TRACK['shortcuts'] if r['id'] == 'broken_bridge')
+FORK = TRACK['points'][TRACK['marks']['bridge_entry'] - 1]          # the metres of the chord start here; the route itself starts two nodes up the road (T04-T15)
 KICKER = next(r for r in TRACK['ramps'] if r['id'] == 'bridge_kicker')
 LANDING = next(m for m in TRACK['landmarks'] if m['asset'].endswith('tf-thunder-landing.glb'))
 KART, RIDE = .85, .28                                          # the collision sphere of a kart, its middle over the road (kart.collisionobject, kart/tuning.lua)
@@ -19,7 +20,7 @@ RECOVERY = .9                                                  # kart/tuning.lua
 
 def chord(x, z):
     """(metres from the fork, metres to the driver's left) on the straight from the fork to the merge."""
-    a, b = ROUTE['points'][0], ROUTE['points'][-1]
+    a, b = FORK, ROUTE['points'][-1]
     h = math.atan2(b['x'] - a['x'], b['z'] - a['z'])
     dx, dz = x - a['x'], z - a['z']
     return dx * math.sin(h) + dz * math.cos(h), dx * math.cos(h) - dz * math.sin(h)

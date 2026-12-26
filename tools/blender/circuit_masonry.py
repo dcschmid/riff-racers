@@ -372,29 +372,36 @@ def bolts(cube, x, z, base, yaw, across, along, color, top=.03):
 
 def steel_corridor_floor(track, cube, col):
     """Steel service floor for every ground corridor: plates with seams and bolts, hazard-striped kerbs, nothing where the corridor still lies on the main road, and a threshold plate
-    (lighter steel, bolted, with an amber edge) where the floor starts and where it ends, so the cut opens in the edge of the road instead of lying on it as a dark patch."""
+    (lighter steel, bolted, with an amber edge) where the floor starts and where it ends, so the cut opens in the edge of the road instead of lying on it as a dark patch.
+    `palette.merge_paint` (opt-in, Thunderforge, Sprint 6 T04-T15): the floor ends at the edge of the asphalt, kerbs stand only beside it and `fork_marks` paints the lane across it."""
     floor, seam, plate = col('corridor_floor', PLATE), col('corridor_seam', (.09, .1, .13)), col('corridor_sill', PLATE_LIGHT)
     yellow, black, bolt, glow = col('kerb_a', YELLOW), col('kerb_b', BLACK), col('plate_bolt', BOLT), col('route_glow', YELLOW)
     lift = track.get('palette', {}).get('deck_lift', 0.0)          # opt-in (Frostfire Run): a floor piece that overlaps the main road is lifted, so it never shares a plane with the asphalt
+    paint = track.get('palette', {}).get('merge_paint')
     for route in track.get('shortcuts', []):
         if route.get('kind') != 'corridor':
             continue
         half = route['width'] / 2
         pieces = route_pieces(track, route)
+        bare = [inside or bool(paint) and main_distance(track, cx, cz) < 0 for cx, cz, _, _, _, inside in pieces]      # no steel floor here: the road is the floor
         for i, (cx, cz, yaw, step, base, inside) in enumerate(pieces):
             if inside:
                 continue
             if lift and main_distance(track, cx, cz) < half + 1.0:
                 base += lift
-            cube('corridor-floor', cx, base - .115, cz, route['width'], .24, step + .05, floor, yaw)
-            cube('corridor-seam', cx, base + .014, cz, route['width'] - .9, .02, .07, seam, yaw)
+            if not bare[i]:
+                cube('corridor-floor', cx, base - .115, cz, route['width'], .24, step + .05, floor, yaw)
+                cube('corridor-seam', cx, base + .014, cz, route['width'] - .9, .02, .07, seam, yaw)
             for sign in (-1, 1):
                 ox, oz = lateral(yaw, sign * (half - .28))
-                cube('corridor-kerb', cx + ox, base + .09, cz + oz, .56, .2, step + .02, yellow if i % 2 == 0 else black, yaw)
+                if not paint or off_road(track, cx + ox, cz + oz):
+                    cube('corridor-kerb', cx + ox, base + .09, cz + oz, .56, .2, step + .02, yellow if i % 2 == 0 else black, yaw)
+            if bare[i]:
+                continue
             if i % 2 == 0:
                 bolts(cube, cx, cz, base, yaw, route['width'] - 1.5, step - .5, bolt)
-            first = i == 0 or pieces[i - 1][5]
-            last = i == len(pieces) - 1 or pieces[i + 1][5]
+            first = i == 0 or bare[i - 1]
+            last = i == len(pieces) - 1 or bare[i + 1]
             for edge, flag in ((-step / 2 + .45, first), (step / 2 - .45, last)):
                 if flag:
                     ex, ez = cx + math.sin(yaw) * edge, cz + math.cos(yaw) * edge
@@ -409,20 +416,23 @@ def steel_corridor_floor(track, cube, col):
 def fork_marks(track, cube, col):
     """Where a shortcut still lies on the main road its lane is painted instead of drawn: two dashed yellow edge lines and a yellow arrow every 8 m (pointing along the route), so the road
     visibly splits into a second lane that carries on as the shortcut. The same marks lead the shortcut back in at its exit (the arrows point along the route, away from the corridor)."""
-    yellow = col('route_mark', YELLOW)
+    yellow, paint = col('route_mark', YELLOW), track.get('palette', {}).get('merge_paint')
     for route in track.get('shortcuts', []):
         if route.get('kind') not in ('corridor', 'bridge', 'drop'):
             continue
         half = route['width'] / 2
         pieces = route_pieces(track, route)
         for i, (cx, cz, yaw, step, base, inside) in enumerate(pieces):
-            if not inside:
+            across = bool(paint) and route['kind'] == 'corridor' and not inside          # `merge_paint`: the lane crosses the edge of the asphalt, each side is painted as long as it lies on the road
+            if not inside and not across:
                 continue
             if i % 2 == 0:
                 for sign in (-1, 1):
                     ox, oz = lateral(yaw, sign * (half - .12))
+                    if across and off_road(track, cx + ox, cz + oz):
+                        continue
                     cube('route-line', cx + ox, base + .03, cz + oz, .16, .02, step * .8, yellow, yaw)
-            if i % 4 == 1:
+            if i % 4 == 1 and (inside or main_distance(track, cx, cz) < 0):
                 for sign in (-1, 1):
                     ox, oz = lateral(yaw, sign * .62)
                     cube('route-arrow', cx + ox + math.sin(yaw) * .35, base + .031, cz + oz + math.cos(yaw) * .35, 1.3, .02, .2, yellow, yaw + sign * .6)

@@ -194,7 +194,7 @@ on either side and a storm coil (`tf-storm-coil`) behind each arch, all at scale
 
 ## The Anvil Passage (Sprint 6 T04-T05, 2026-12-24)
 
-Shortcut A, a real decision instead of a free bonus. The place and the id (`furnace_cut`, nodes 111 -> 131, entry gate 10) are the old ones; there is no second route.
+Shortcut A, a real decision instead of a free bonus. The place and the id (`furnace_cut`, nodes 111 -> 130, entry gate 10; 131 until T04-T15) are the old ones; there is no second route.
 
 **Why.** The Furnace Cut had kinks of 2 m in a lane of 6.2 m, and a wall only counted from 6.5 m/s. In eight 12-kart races all 512 AI entries came through, and so did every gamepad run between 14 and 25 m/s, dry and in the rain.
 
@@ -205,10 +205,10 @@ Shortcut A, a real decision instead of a free bonus. The place and the id (`furn
 | Mouth and gate | 0-35 | straight, 35 m to brake; the giant anvil stands exactly ahead, the horn, the glowing sword and the four arrows on its board point left |
 | The bend | 35-44 | 47 degrees to the left, radius 12 m, 6.0 m wide: 16 to 18 m/s, 20 with luck |
 | Around the horn | 44-65 | a right-hander of 69 degrees along the channel walls, radius 18 m: easier than the bend the board announces |
-| Run out | 65-113 | opens up, 22 degrees left, the last 20 m straight along the road; the driver's right is open so that the road karts can be seen before the merge |
+| Run out | 65-104 | opens up; the walls end at the edge of the road, from there the lane runs onto the outer lane, parallel to the road (since T04-T15; before, the last 20 m ran into the middle of it). The driver's right is open so that the road karts can be seen before the merge |
 
 **Risk.** A hit from 5.5 m/s (it was 6.5) forfeits the cut and takes 80 % of the speed (it was half); the failed attempt damages the tyres (`game/core/pit/damage.lua`, shared rule). No checkpoint credit inside, as before.
-**Reward.** Only a clean run gets the exit boost of 12 m/s for 1.6 s; the way through the bend alone is worth little at race pace. The walls end 20 m before the merge; from there the route field `exit_width` (13 m, `core/track/routes.lua`) lets a kart run wide on the open road without losing the cut.
+**Reward.** Only a clean run gets the exit boost of 12 m/s for 1.6 s; the way through the bend alone is worth little at race pace. The walls end 12 m before the merge; from there the route field `exit_width` (13 m, `core/track/routes.lua`) lets a kart run wide on the open road without losing the cut.
 **First version, dropped.** The right-hander around the horn had a radius of 11 m. Every gamepad run in the engine that braked for the signed bend crashed in the unsigned one behind it. Judge a cut in the engine: the Lua pilot steers without delay and gets through about 2 m/s faster; with its steering four frames late it matches the engine.
 **AI.** `ai_line_mistakes` 3.0 lets the existing line slips reach the lane; the points carry the pace (17 m/s in the bend). The race AI code is unchanged. The calibration driver of the reference laps cannot brake for a bend by itself; the route field `brake_for` (first point, last point, m/s) tells it where (`ai/navigation.lua`).
 
@@ -218,7 +218,7 @@ plus 0.25 m. The steam vents, the crucible and the lava lakes stay outside the l
 
 ## The Stormwalk Connector (Sprint 6 T04-T06, 2026-12-24)
 
-Shortcut B. The place and the id (`broken_bridge`, nodes 56 -> 81, entry gate 7) are the old ones; there is no second route, and the section keeps its name BROKEN BRIDGE. The id stays because tests, telemetry, results and saves use it.
+Shortcut B. The place and the id (`broken_bridge`, fork at node 56 -> 81, entry gate 7; the route itself starts at node 54 since T04-T15) are the old ones; there is no second route, and the section keeps its name BROKEN BRIDGE. The id stays because tests, telemetry, results and saves use it.
 
 **Why.** The bridge had no risk of its own above 18 m/s: in eight simulated 12-kart races all 417 AI entries came through. A gap that only punishes slow karts is no decision for a fast one.
 
@@ -444,6 +444,33 @@ No kart had to be put back on the track in the 31 races of the state now. In pla
 
 Checks: `tests/thunderforge_surfaces.lua` (weather ladder, every source of grip loss, the places of the puddles, 178 on the line and full in plain rain, one light per puddle, what `lighting.lua` shows at 50 m), `tests/test_puddle_places.py` (the edges).
 
+## Twelve karts at the cuts (Sprint 6 T04-T15, 2026-12-26)
+
+No line of the race AI, the rivalry, the driving or the checkpoints changed. All 282 nodes, 23 gates, 55 respawns, the ramps, the hazards and the pit lane are where they were; only the lines of the three cuts end or start in another place (`machine_reign_cuts.py`).
+
+| What went wrong | Cause | Now |
+|---|---|---|
+| Karts leaving the Anvil Passage or the Maintenance Tunnel ran into karts on the road | both cuts come back on the **outside** of a bend, where the road karts run up to 3.5 m wide, and went on to the middle of the road | they end on the outer lane, parallel to the road, 1 node earlier (`merge`: 4.5 m beside the middle at node 130, 3.7 m at node 210) |
+| Karts of two lanes ran into each other at the mouth of the Stormwalk Connector | both steered for the same mouth only right in front of it, and the 19 degree kink 4 m behind it made the first one brake | the route starts two nodes up the straight (`lead`), so they meet beside each other; the first kink has 8 degrees |
+| Wall pieces of both corridors stood up to 0.9 m on the asphalt | a wall piece is as long as its leg allows | a point of the route stands where the asphalt begins, so the walls end there |
+
+Collisions between karts (one pair, less than 2 s apart = one; heavy = 4 m/s and more), same seeds before and after:
+
+| | Before | After |
+|---|---|---|
+| 12 engine races over the first lap | 77 (64 heavy) | 23 (13 heavy) |
+| 10 engine races over four laps in rain and heavy rain | 131 (89 heavy), 26 hard wall hits | 115 (62 heavy), 8 hard wall hits |
+| 48 races of the Lua model over two laps | 348 (243 heavy) | 236 (151 heavy) |
+| of these: fork of the bridge / merge of the passage / merge of the tunnel | 99 / 62 / 41 | 43 / 32 / 9 |
+
+**Rules for the next change.** Two gates of a route need more than a step of driving between them (0.6 m at 36 m/s; the test asks for 1.5 m): with 0.1 m three of four karts lost the route without any message. A leg of 2 m in front of a kink costs as much as the old mouth. The lane must lie 0.4 m inside the
+asphalt where it ends.
+**What lies on the road is painted.** The steel floor and the raised yellow and black kerbs of both corridors end at the edge of the asphalt, from there dashed lines and arrows show the lane (opt-in `palette.merge_paint` in `circuit_masonry.py`, the same rule as on the Cathedral Circuit). The kerbs have no
+collider, but up to 21 m of them on the driving line looked like an obstacle. A steeper line into the outer lane would have shortened them, too, but then the karts swing on to the middle and the collisions at the passage come back (32 -> 70 in 48 races).
+**Tried and dropped.** Two other ends of the bridge (no gain). A start of the tunnel one node earlier (race gate 16 stands on its mouth, the validator forbids it; two nodes earlier the AI never took it). A start of the tunnel and the passage in the lane on their own side (`start_lane`, 1.5 to 3 m: fewer collisions at the
+passage, but falls and lost runs).
+**Left as it is, general AI.** The twin ramps of the Anvil Hop split the field into two lanes 12 m apart, and both steer for the tunnel mouth 50 m behind them: this is the most crowded place left. In a queue in front of the ramps a slow kart (7 m/s) can touch the inner cheek of the high ramp, because it gives up the ramp and takes it back.
+
 ## Audio
 
 `game/content/audio/worlds/machine_reign.json`: ten zones keyed by the section ids (`pit start climb bridge cliff forge drop hammer tunnel thunder`): outside (wind, gusts, a factory hum), the forge interior (machinery, steam, fire crackle, cavern drone)
@@ -453,7 +480,7 @@ and the tunnel (rumble, drone, hum); emitters for the crucible, the lava lake, t
 ## AI, camera, respawn, checkpoints
 
 * AI: the shared route logic decides by skill (`shortcut_usage`, `drift_skill`); `ai_min_speed` keeps it from taking the Stormwalk Connector too slow. The Maintenance Tunnel entry was reshaped (switchback dogleg with a corridor) after the AI could not enter the
-  first version. The Hammer is chosen like the other twin ramps.
+  first version. The Hammer is chosen like the other twin ramps. Where the cuts leave and rejoin the road: "Twelve karts at the cuts".
 * Camera: `camera.jump_follow=6` for the bridge and the Anvil Hop.
 * Respawn: see above; recovery after a fall from the Stormwalk Connector returns to the start of the loop (`fall_node`, since Sprint 6 T04-T06), not to `bridge_landing`. Checkpoints: gates are 85 m apart outside the route windows; the routes' `confirm_gate` (3 for the two corridors, 6 for the Stormwalk Connector since 2026-12-23: the first gate that lies wholly beside the road) keep incidental passes from counting.
 
@@ -472,7 +499,7 @@ and the tunnel (rumble, drone, hum); emitters for the crucible, the lava lake, t
 
 ## Tests
 
-`tests/thunderforge_circuit.lua` (sections, levels, both corridor cuts, the hammer jump, recoveries, a bot lap), `tests/thunderforge_cuts.lua` (the Stormwalk Connector: structure, jump, speed, angle, credit, AI), `tests/thunderforge_stormwalk.lua` and `tests/test_stormwalk.py` (its wind: clock, direction, strength, place, validator rule),
+`tests/thunderforge_circuit.lua` (sections, levels, both corridor cuts, the hammer jump, recoveries, a bot lap), `tests/thunderforge_cuts.lua` (the Stormwalk Connector: structure, lead, gate spacing, jump, speed, angle, credit, AI), `tests/test_mouths_and_merges.py` (`ThunderforgeMergesTest`: no corridor wall on the asphalt, the corridors rejoin on the outer lane), `tests/thunderforge_stormwalk.lua` and `tests/test_stormwalk.py` (its wind: clock, direction, strength, place, validator rule),
 `tests/thunderforge_pit.lua` (lane structure, gate credit, anti-exploit, recovery, AI separation), `tests/test_thunderforge_pitlane.py` (slots and steel plateau), `tests/thunderforge_sweepers.lua`, `tests/thunderforge_exploit.lua`, `tests/look.lua`, `tests/foundation.lua`.
 Real-engine probes: `lap-probe` (novice/normal/expert), `cut-probe` (`broken_bridge`), `ramp_probe.py wind broken_bridge <lane m> <speed> <race clock s>` (the wind with a virtual gamepad), `pit-probe` (11 scenarios: lane, slow lane, noisy driver, late braking, reverse, pocket, garage, corner, AI convoy, recovery, lane vs. racing line), `collision-probe` (311 trials: the barrier, its corner joints, the pit walls, the props, the ramp cheeks, 42 jump runs, shoulder runs), `foundation-smoke --difficulties legendary_set --laps 3` (the 12-kart modern-AI field), `smoke`.
 Static: `tests/test_collision_audit.py` (`ThunderforgeAuditTest`: no gap, hole or ghost, a mutation check that the audit finds the old defects, wall pieces along their walls, the hazards' fairness and beat grid, the budgets, **the integration kit stands out of reach** (docks, trestles, decks, signs beyond the barrier, bay props behind the counter wall), **the decks carry their crowd**, **the pit edge follows the flare** with a mutation check), `tests/hazards.lua` (the `burst` kind), the hazard and ramp-lane blocks of `tests/thunderforge_circuit.lua`.
