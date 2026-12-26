@@ -77,8 +77,8 @@ class AtmosphereShaderContracts(unittest.TestCase):
             for name, count in expected.items():
                 self.assertIn(name, declared, material.name + ': missing ' + name)
                 self.assertEqual(declared[name][1], count, material.name + ': wrong array size for ' + name)
-        self.assertEqual(found, {'lowpoly', 'riff_stylized', 'hero', 'mika', 'mika_skinned', 'sky',
-                                 'fx', 'fx_smoke', 'wx_rain', 'wx_snow', 'wx_spray', 'wx_burst', 'wx_smoke'})
+        self.assertEqual(found, {'lowpoly', 'crowd', 'riff_stylized', 'hero', 'mika', 'mika_skinned', 'sky',
+                                 'fx', 'fx_smoke', 'wx_rain', 'wx_snow', 'wx_spray', 'wx_burst', 'wx_smoke', 'steam'})
 
 
 if __name__ == '__main__':

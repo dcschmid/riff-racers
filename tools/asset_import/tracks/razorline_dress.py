@@ -4,19 +4,23 @@ Every placement is derived from the lap (nodes, marks, route polylines); nothing
 (`riot-*`, `razor-*`, `flame-riot*`, `ember-riot`) is authored in Blender (assets/blender/metal); helpers shared with the
 other generated tracks come from layout_props and the pure placement helpers of the Iron Chorus dressing.
 """
+import json
 import math
 import random
+from pathlib import Path
 from layout_features import at
 from layout_props import SIZE, face_yaw
-from layout_life import entry, crowd_entries, flag_entries
-from track_geometry import main_distance
+from layout_life import entry, crowd_entries, flag_entries, stand_people
+from track_geometry import main_distance, pit_clearance
 from tracks.iron_chorus_dress import along, bends, wall_seq, seal_mouths, route_frame, straight_nodes       # noqa: F401  (pure placement helpers)
 from tracks.razorline_dress_bridge import bridge, piers, arches
 from tracks.razorline_dress_core import machine_walls, roof_rigging, wall_at, WALLS
-from tracks.razorline_cut import keep_out
+from tracks.razorline_cut import keep_out as cut_keep_out
+from tracks.razorline_cutline import keep_out as cutline_keep_out
 from tracks import razorline_hazards as traps
 from tracks import razorline_dress_life as background
 from tracks.razorline_dress_cut import dress_cut, light_pools as cut_light_pools
+from tracks.razorline_dress_cutline import dress_cutline, light_pools as cutline_light_pools
 from tracks.razorline_dress_pit import dress_pit, pit_light_pools
 from tracks.razorline_dress_outer import midground, trackside, overhead, breakneck, lamp_posts, ground_patches, skyline, route_clear, crowded
 
@@ -26,12 +30,44 @@ SIZE.update({'riot-gantry': (41.2, 5.9), 'riot-flame-pylon': (3.4, 3.4),
              'riot-core-wall': (16.2, 3.5), 'riot-core-portal': (25.4, 5.7), 'razor-press-frame': (9.6, 9.7), 'razor-press-head': (4.7, 6.3),
              'riot-driftwall-l': (16.5, 3.3), 'riot-driftwall-r': (16.5, 3.3), 'riot-chevron-post-l': (4.7, 1.3), 'riot-chevron-post-r': (4.7, 1.3), 'riot-shortcut-board': (9.3, 1.2), 'riot-tower-a': (16.0, 13.0),
              'riot-crane': (14.0, 6.0), 'riot-core-roof': (26.0, 18.4), 'riot-plaza': (56.0, 42.0),
-             'riot-stand-e': (14.0, 5.5), 'riot-stand-f': (14.0, 5.0), 'riot-citadel': (122.0, 55.0)})       # clearance footprints (the pylons stand in front of the terraces)
-STANDS = [('riot-stand-e', 16.4, 8.6), ('riot-stand-f', 16.4, 7.9)]        # Polish 3 terraces: six tiers of 13 individual fans (stand-f is roofed)
+             'riot-stand-e': (14.0, 5.5), 'riot-stand-f': (14.0, 5.0), 'riot-stand-e-b': (14.0, 5.5), 'riot-stand-e-c': (14.0, 5.5), 'riot-stand-f-b': (14.0, 5.0),
+             'riot-stand-f-c': (14.0, 5.0), 'riot-stand-e-d': (14.0, 5.5), 'riot-stand-f-d': (14.0, 5.0), 'riot-citadel': (122.0, 55.0),
+             'riot-container-stage': (57.0, 23.0)})       # clearance footprints (the pylons stand in front of the terraces)
+STANDS = [('riot-stand-e-c', 16.4, 8.6), ('riot-stand-f-c', 16.4, 7.9), ('riot-stand-e-b', 16.4, 8.6), ('riot-stand-f-b', 16.4, 7.9),
+          ('riot-stand-e-d', 16.4, 8.6), ('riot-stand-f-d', 16.4, 7.9)]   # Polish 3 terraces: six tiers of 13 individual fans (stand-f is roofed). R02-T04: three meshes per type (-c as built, -b and -d mirrored), each with its own shirt colours inside the Razorline family; the rainbow originals are no longer placed
+# The people of the stands (life entries, layout_life.stand_people). The race collection has room for 416 model components, so two stands of a straight row share one model where they fit (`-pair-a`: the stand to
+# the right, seen from the road's side, stands .4 m nearer to the road, `-pair-b`: farther).
+RIOTERS = ('crowd-riot-stand-a', 'crowd-riot-stand-b', 'crowd-riot-stand-c')
+PEOPLE = {**{f'riot-stand-{k}-{v}': RIOTERS for k in 'ef' for v in 'bcd'}, 'riot-stand-g': ('crowd-riot-stand-small',), 'riot-alley-stand': ('crowd-riot-alley-a', 'crowd-riot-alley-b')}
+PEOPLE_PAIRS = ((('crowd-riot-pair-a', 'crowd-riot-pair-a2'), 17.8, .42), (('crowd-riot-pair-b',), 17.8, -.42))
+SIZE['razor-container-kick'] = (20.7, 6.8)          # origin = the mast foot; the arm reaches 17.8 m towards the road (-X), the board hangs at x -16.3 ... -9.3
+SIZE['razor-kick-plates'] = (3.6, 6.7)           # three flat hazard-striped service plates, 3 cm high, visual only (no collider)
+KICK_STRIP = 0.4            # lateral centre of the free strip between the ramp bodies (-1.9 ... +2.7 m, pinned S5-22); the plates lie 0.5 m inside it on both sides
+KICK_PLATES_ALONG = 1.15    # plate group centre behind the ramps' node: the bodies' cheeks run 139.8-147.5 m, the group covers 140.3-147.0 m
+KICK_MAST = 13.2            # CONTAINER KICK (R02-T08): lateral position of the container mast that carries the name board of the twin ramps (the barrier line is at 11.2 m)
+KICK_BEFORE = 5             # nodes before the ramps (27-29 m ahead of the ramps' mouths): the pit exit merges on the other side, and the chase camera only rises with the kart in the air, far behind it
 GANTRY_TOWER = 17.3          # lateral offset of the riot-gantry towers; burner nozzles stand 15.5 m above the road
 PYLON_TOP = 9.2              # nozzle height of riot-flame-pylon
 BRIDGE_PIER_SCALE = 24.2     # width of razor-bridge-pier as built (scaled to the deck width), height 10.05 m
 WAVING = 3                   # banner pairs of the arena straight that wave in the wind (one model component each)
+
+
+
+def keep_out(track, x, z):
+    """The mouth cones of both shortcuts (Catwalk Cut, Cutline Alley) stay free of boards, walls and pylons."""
+    return cut_keep_out(track, x, z) or cutline_keep_out(track, x, z)
+
+def out_of_pit_lane(track, stands, half_width=9.0, half_depth=4.2):
+    """A terrace whose real outline (18 m by 8.4 m) reaches the pit lane is pulled toward the road, its front, until it is clear (G09: finale_stand_4 stood 1.5 m
+    inside the lane; the Placer checks the centre only). Its claim on the ground stays where it was, so nothing else moves."""
+    edge = [(half_width * (i / 18 - 1), sz) for i in range(37) for sz in (-half_depth, half_depth)] + [(sx, half_depth * (j / 4 - 1)) for j in range(9) for sx in (-half_width, half_width)]
+    for item in stands:
+        p, s, c = item['position'], math.sin(item['yaw']), math.cos(item['yaw'])
+        for step in range(9):
+            x, z = p['x'] + s * step * .5, p['z'] + c * step * .5
+            if all(pit_clearance(track, x + c * lx + s * lz, z - s * lx + c * lz) > .5 for lx, lz in edge):
+                break
+        p['x'], p['z'] = round(x, 3), round(z, 3)
 CORE_MIN = .9                # flames at least this big keep their bright core model
 
 
@@ -133,6 +169,31 @@ def riot_citadel(P):
         P.embers.append((wx, top * CITADEL_SCALE, wz, CITADEL_FLAME * CITADEL_SCALE))
 
 
+STAGE = (160.0, -140.0)            # the container stage (R02-T03): outside the Driftwall Ring exit and the finale straight, 49 m from the road centre; the nearest corner of its footprint stands 38.5 m from the road edge, 41.8 m from the pit lane
+STAGE_FACING = (160.0, -83.0)      # its front looks north at the road: from road level 54 nodes (269-324, about 265 m) see at least 35 % of its front face (REPORTS/R02_T03_evidence/visibility.py, the walls and stands count as blockers)
+STAGE_SIZE = (57.0, 23.0)
+STAGE_RADIUS = 31.0                # the footprint is 57 x 23 m: keep every filler out of the whole compound
+
+
+def riot_stage(P):
+    """The Riot Container Stage (57 x 23 x 23 m): stacked containers, asymmetric amp walls, a diagonal LED backdrop, a box-truss roof on two lattice towers, LED columns, static sirens and a fan zone.
+    A landmark only (no collider: the nearest corner stands 38.5 m from the road edge), placed right after the citadel so every filler rule respects it."""
+    x, z = STAGE
+    yaw = math.atan2(STAGE_FACING[0] - x, STAGE_FACING[1] - z)
+    c, s = math.cos(yaw), math.sin(yaw)
+    inside = [item for item in P.items if abs((item['position']['x'] - x) * c - (item['position']['z'] - z) * s) < STAGE_SIZE[0] / 2
+              and abs((item['position']['x'] - x) * s + (item['position']['z'] - z) * c) < STAGE_SIZE[1] / 2]
+    # It is placed late so the random midground and skyline streams stay as they were; only those background fillers may be taken out of its footprint, anything else standing there is an error.
+    for item in inside:
+        if not item['id'].startswith(('mid_', 'skyline_')):
+            raise RuntimeError('riot container stage footprint is taken by ' + item['id'])
+    P.items[:] = [item for item in P.items if item not in inside]
+    P.stage_cleared = [item['id'] for item in inside]
+    if not P.put('riot_stage', 'riot-container-stage', x, z, yaw, spans=True):
+        raise RuntimeError('riot container stage has no room')
+    P.occupied.append((x, z, STAGE_RADIUS))
+
+
 def dress(P, ctx):
     m, track, nodes = ctx.marks, P.track, ctx.nodes
     rng = random.Random(2026)
@@ -162,6 +223,14 @@ def dress(P, ctx):
     kicker = track['ramps'][0]['node']
     for side in (-1, 1):                                                  # burner pylons flank the Riot Kicker's flight path
         pylon(P, 'kicker_pylon', kicker + 3, side * (P.edge(kicker + 3) + 3.4), 1.3, spans=True)
+    # CONTAINER KICK: the name board hangs on an arm from a container mast on the driver's left of the straight (x +13.2, opposite the pit: beyond the barrier, so nothing of it stands on or beside the road); the
+    # arm is 17.8 m long and carries the board over the free strip between the ramps, 6.9 m up (the chase camera rides at 5.5 m)
+    kick_node = kicker - KICK_BEFORE
+    if P.at_node('kick_board', 'razor-container-kick', kick_node, KICK_MAST, face='forward', spans=True):
+        mx, mz, _ = at(nodes, kick_node, 0, KICK_MAST)
+        P.occupied.append((mx, mz, 4.2))                                  # the mast's footprint (5.2 x 6.8 m plate): scenery keeps out
+    # service plates flat on the road between the ramps (the bypass): the jump reads as "between service plates" without a single metre of collider, so the free strip stays what it was
+    P.at_node('kick_plates', 'razor-kick-plates', kicker, KICK_STRIP, along=KICK_PLATES_ALONG, face='forward', spans=True)
     for k, node in enumerate(along(ctx, lo + 12, m['arena_end'] - 2, 28)):
         for side in (-1, 1):
             name = 'ab'[(k + (side > 0)) % 2]
@@ -221,6 +290,7 @@ def dress(P, ctx):
         node = ctx.node_before(cut['node'], back * 4.8)
         P.at_node('shortcut_board', 'riot-shortcut-board', node, -(P.edge(node) + 3.2), face='road', spans=True)
     dress_cut(P, ctx)
+    dress_cutline(P, ctx)                                                  # R02-T05: the container lane across the ring's yard
     lo, hi = ctx.zone('detour')
     for k, node in enumerate(bends(ctx, lo + 1, hi - 1, 14, minimum=.02)):
         side = P.outside(node)
@@ -239,7 +309,7 @@ def dress(P, ctx):
         pylon(P, 'ring_pylon', node, -P.outside(node) * (P.edge(node) + 4.6), 1.15)
     # --- RIOT FINALE: stands, banners and flames lead back into the arena
     lo, hi = ctx.zone('finale')
-    wall_seq(P, ctx, 'finale_stand', STANDS, lo + 6, hi - 4, 6.0)
+    out_of_pit_lane(track, wall_seq(P, ctx, 'finale_stand', STANDS, lo + 6, hi - 4, 6.0))
     for k, node in enumerate(bends(ctx, lo + 1, hi - 1, 13, minimum=.02)):
         side = P.outside(node)
         chevron(P, 'finale_chevron', node, side, 2.4, k)
@@ -256,12 +326,31 @@ def dress(P, ctx):
     lamp_posts(P, ctx)
     breakneck(P, ctx)
     skyline(P, track, rng)
+    riot_stage(P)                                                          # second hero landmark (R02-T03), after the random skyline so that stream (and the smokestacks the life entries follow) stays as it was
     from tracks import razorline_dress_crowd as crowd
     crowd.crowds(P, ctx)                                                   # animated riot terraces: only where the landmarks left room
     background.far_cranes(P, ctx)                                          # background life (razorline_dress_life.py): slewing cranes and the chase of stage lights
     background.stage_lights(P, ctx)
     background.stack_smoke(P)
     return P
+
+
+ROOT = Path(__file__).resolve().parents[3]
+
+
+PUDDLE_LIGHT = .5                         # m over the road, like the Cathedral puddle lights (cathedral_dress.PUDDLE_LIGHT)
+
+
+def puddle_light_pools(pool):
+    """Sprint 6 R02-T14: a cold-steel light pool over every puddle of the rain data (`weather.json` puddles.razorline_riot). The road shader adds the pool's reflection to standing water
+    nine tenths again as strongly as to wet asphalt (lowpoly.fp `pool_spec`, factor .9 + 1.8 * puddle), so a puddle that is a dark patch on dark asphalt gets a glint a driver can read
+    before the corner. Static and low priority (under every authored pool). `puddle` names the puddle a pool belongs to: lighting.lua gives the pool the light its puddle is filled (a dry
+    road or an empty puddle: none, and no light slot taken from another pool). The light hangs PUDDLE_LIGHT over the road: a mirror image lies between the eye and the light, so the
+    old light 3.2 m up glinted about 8 m IN FRONT of the water (measured on the Cathedral Circuit, C03-T14)."""
+    out = []
+    for pu in json.loads((ROOT / 'game/content/foundation/weather.json').read_text())['puddles']['razorline_riot']:
+        out.append(dict(pool(pu['node'], 0, pu['lateral'], PUDDLE_LIGHT, [.74, .86, 1], 9.0, .40, 1.4, .0, .0), puddle=pu['node']))      # both count nodes from 1 (layout_features.at, puddles.build)
+    return out
 
 
 def light_pools(P, ctx):
@@ -281,11 +370,27 @@ def light_pools(P, ctx):
              pool(m['ring_end'] - 30, 0, 0, 5.0, [1, .45, .42], 16, 1.8, 2.0, .3, .25),
              pool(m['finale_chicane'], 0, 0, 5.0, [1, .5, .4], 14, 1.9, 2.0, .35, .25),
              pool((m['cut_entry'] + m['cut_exit']) // 2, 0, 0, 6.0, [.88, .90, 1.0], 14, 1.0, 2.0, .2, .1)]     # neutral track light on the safe loop; the shortcut is hot orange
-    return pools + cut_light_pools(ctx) + pit_light_pools(P, ctx)
+    # Thrash light pass (Sprint 6 R02-T02): two pools per area, palette Crimson / Hazard Yellow / Cold Steel, outside the barrier or high above the deck so no marking, warning
+    # lamp or pit sign is washed out. Static glows (no blink, no strobe): the music entry is the same restrained shading the older pools have. Priorities stay under the gantry (3.4).
+    def outside(node, side):
+        return side * (P.edge(node) + 3.0)
+    CRIMSON, YELLOW, STEEL = [1, .16, .20], [1, .78, .12], [.74, .86, 1]
+    pools += [
+        # Entrance: a diagonal run of light down the start straight, crimson on the left first, hazard yellow on the right a little later, ending at the Knife Alley braking point
+        pool(20, 0, outside(20, -1), 4.0, CRIMSON, 18, 2.5, 2.5, .3, .15),
+        pool(m['alley_start'] - 4, 0, outside(m['alley_start'] - 4, 1), 4.0, YELLOW, 18, 2.5, 2.5, .3, .15),
+        # Setpiece, Razor Bridge: cold steel over the middle of the climb against the crimson beacons, hazard yellow where the deck turns down
+        pool((m['bridge_top'] + m['razor_neck']) // 2, 0, 0, 6.5, STEEL, 17, 1.0, 2.5, .25, .1),
+        pool(m['bridge_descent'] + 4, 0, outside(m['bridge_descent'] + 4, 1), 4.5, YELLOW, 16, 2.3, 2.5, .3, .15),
+        # Finish: hazard yellow on the approach to the knife chicane, crimson over the last corner into the arena
+        pool(m['ring_end'] + 20, 0, outside(m['ring_end'] + 20, 1), 4.0, YELLOW, 18, 2.5, 2.5, .3, .15),
+        pool(m['finale_chicane'] + 10, 0, 0, 6.0, CRIMSON, 18, 2.3, 2.6, .4, .25)]
+    pools += puddle_light_pools(pool)
+    return pools + cut_light_pools(ctx) + cutline_light_pools(ctx) + pit_light_pools(P, ctx)
 
 
 def life(P, ctx):
-    out = list(P.hardware) + list(P.hazard_life) + list(P.machines) + crowd_entries(P) + flag_entries(P, amplitude=.26, speed=.5) + background.entries(P)
+    out = list(P.hardware) + list(P.hazard_life) + list(P.machines) + crowd_entries(P) + stand_people(P, PEOPLE, PEOPLE_PAIRS) + flag_entries(P, amplitude=.26, speed=.5) + background.entries(P)
     for k, (x, y, z, s, *rest) in enumerate(P.flames):
         # Layered flame: eight outer tongues flicker (stretch/thin, music-deepened), the bright core inside swirls on its own clock. The core is the second model component of a flame:
         # the big flames (gantry towers, blade braziers, the citadel) keep it, of the small pylon flames every third one does (the model budget of the race collection is 256 components).

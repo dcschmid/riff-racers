@@ -62,11 +62,15 @@ end
 local function make_road(session,key,skill,pers,now,total_laps,wet_now,snow_now)
     local w=session.weather
     local believe=trust(pers)
+    local wet,snow={},{}                  -- one evaluation asks for the same few laps about a hundred times: each is worked out once (4 to 7 ms of one frame before)
     return function(k)
         if k<=1 or not w.enabled then return wet_now,snow_now end
-        local p=math.min(.999,now+(k-1)/total_laps)
-        local a,b=forecast.perceive(w,session.seed,key,skill,now,p)
-        return wet_now+(a-wet_now)*believe,snow_now+(b-snow_now)*believe
+        if not wet[k] then
+            local p=math.min(.999,now+(k-1)/total_laps)
+            local a,b=forecast.perceive(w,session.seed,key,skill,now,p)
+            wet[k],snow[k]=wet_now+(a-wet_now)*believe,snow_now+(b-snow_now)*believe
+        end
+        return wet[k],snow[k]
     end
 end
 -- The compound a driver would fit for the rest of the race, by its own belief. Returns the id and the believed cost per compound.

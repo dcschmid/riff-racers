@@ -1,11 +1,12 @@
-"""THE THREE SET PIECES: the BROKEN BRIDGE (side trusses on the intact deck, two broken ends, piers, a lava lake in the gorge), THE HAMMER (the RISK / SAFE gantry before the twin ramps and the
+"""THE THREE SET PIECES: the STORMWALK CONNECTOR, the broken bridge (the torn truss with the wind signal on the climb, a side truss behind the landing, two broken ends, piers, a lava lake in the gorge), THE HAMMER (the RISK / SAFE gantry before the twin ramps and the
 trestles under the plateau) and the MAINTENANCE TUNNEL (the entrance portal and the roofed gallery of segments). Everything is placed from the chord frames of the routes."""
 import math
 from layout_features import at
+from layout_life import entry
 from layout_props import face_yaw
 from track_geometry import main_distance
 from tracks import machine_reign_cuts as cuts
-from tracks.machine_reign_dress import stations
+from tracks.machine_reign_dress import stations, walk
 
 PIER_H = 22.05
 
@@ -31,14 +32,13 @@ def bridge(P, ctx):
 
     def y(s):
         return base + cuts.deck_y(ctx, s)
-    for s in (clear_station(P, ctx, 41.0), 99.0):
-        x, z, h = f(s)
-        P.put('bridge_truss', 'tf-bridge-truss', x, z, h, y(min(s, 90.0)) if s < 90 else y(94.0), [1.12, 1.0, 1.0], spans=True)      # x 1.12: the posts stand 0.35 m clear of the deck edge
+    stormwalk(P, ctx, f, y)
+    x, z, h = f(102.5)
+    P.put('stormwalk_landing', 'tf-stormwalk-landing', x, z, h, y(102.5), spans=True)             # T04-T06: on the slope down to the merge, open to the loop so that a driver sees the karts he will join
     x, z, h = f(56.0)
     P.put('bridge_lip', 'tf-bridge-broken-b', x, z, h, y(56.0), spans=True)         # the tip reaches into the gap
-    x, z, h = f(86.0)
-    P.put('bridge_far', 'tf-bridge-broken-a', x, z, h, y(86.0), spans=True)
-    for s in (46.0, 57.0, 85.0, 95.0):
+    thunder_drop(P, f, y)
+    for s in (46.0, 57.0, cuts.BRIDGE['platform'][0] + 3.5, 95.0):     # the third one carries the landing edge: its head (3.5 m deep) ends flush with the deck
         x, z, h = f(s)
         P.put('bridge_pier', 'tf-bridge-pier', x, z, h, 0.0, [1.0, max(.2, (y(s) - .5) / PIER_H), 1.0], spans=True)
     x, z, h = f(71.0)
@@ -46,6 +46,45 @@ def bridge(P, ctx):
     P.occupied.append((x, z, 24.0))
     x, z, h = f(71.0, 17.0)
     P.put('gorge_fall', 'tf-lava-fall', x, z, h, 0.0, [1.0, .5, 1.0], spans=True)
+
+
+def thunder_drop(P, f, y):
+    """THUNDER DROP, the jump J1 (Sprint 6 T04-T07): the landing. The old far truss carried a striped bar 1 m high and two lamps across the front edge of the platform, without colliders: they hid
+    the landing from the lip and slow jumps went through them. The new module has nothing above the deck where a kart flies: a painted landing field in storm blue, a white touch-down line, a
+    lightning bolt on each side of the edge and the name on a gate behind the field. Its collision box is the abutment under the edge (machine_reign_cuts: why)."""
+    a, (edge, end) = cuts.BRIDGE['abutment'], cuts.BRIDGE['platform']
+    s = (edge + end) / 2
+    x, z, h = f(s)
+    tall = y(s) - a['below']                                 # down to the floor of the gorge
+    wall = [dict(id='abutment', position=dict(x=0, y=round(-a['below'] - tall / 2, 3), z=edge - a['depth'] / 2 - s), size=[a['width'], round(tall, 3), a['depth']])]
+    P.put('thunder_landing', 'tf-thunder-landing', x, z, h, y(s), boxes=wall, spans=True)
+
+
+SOCK_HINGE = (4.87, 9.71, -6.35)          # the hinge of a windsock in the frame of tf-stormwalk-truss (metres to the side, up, along the deck)
+GUST = (5.5, 11.0)                        # the gust starts this far on the windward side of the middle and reaches this far across
+
+
+def stormwalk(P, ctx, f, y):
+    """The first truss of the bridge, torn open by the storm on the lee side (Sprint 6 T04-T06): it lies on the slope of the climb (the beams of the old straight one hung across the deck), carries the name
+    and the wind signal, and has nothing where a kart that is blown off the deck goes over the edge. The signal, the two windsocks and the gust follow the clock of the hazard (machine_reign_hazards.WIND);
+    the red-orange rungs and the white arrows mark where it blows. No colliders: the deck has open edges, as before."""
+    from tracks import machine_reign_hazards as traps
+    wind = next(h for h in P.track['timed_hazards'] if h.get('cue') == 'wind')
+
+    def timed(**animation):
+        return dict(type='timed', hazard=wind['id'], **animation)
+    s = clear_station(P, ctx, 41.0)
+    x, z, h = f(s)
+    P.put('stormwalk_truss', 'tf-stormwalk-truss', x, z, h, y(s), spans=True)
+    P.hardware.append(entry('stormwalk_signal', 'tf-wind-lamp', x, round(y(s), 3), z, h, environment_animation=timed(lamp=True, fixed=True)))
+    across = h + math.pi / 2                                 # +Z across the deck to the lee side, the driver's left
+    for k, side in enumerate((-1, 1)):
+        x, z, _ = f(s + SOCK_HINGE[2], side * SOCK_HINGE[0])
+        P.hardware.append(entry(f'stormwalk_sock_{k}', 'tf-wind-sock', x, round(y(s) + SOCK_HINGE[1], 3), z, across, environment_animation=timed(swing=True, axis='x', sign=wind['side'])))
+    x, z, _ = f(traps.WIND_AT)
+    P.put('stormwalk_marks', 'tf-wind-field', x, z, h, y(traps.WIND_AT), spans=True)
+    x, z, _ = f(traps.WIND_AT, wind['side'] * GUST[0])
+    P.hardware.append(entry('stormwalk_gust', 'tf-wind-gust', x, round(y(traps.WIND_AT), 3), z, across, environment_animation=timed(grow=True, min=.001, travel=GUST[1])))
 
 
 def hammer(P, ctx):
@@ -60,6 +99,7 @@ def hammer(P, ctx):
     P.at_node('hammer_beacon', 'tf-beacon', r, -P.edge(r) + .6, along=-8.0, face='road', spans=True)
     P.at_node('hammer_beacon', 'tf-beacon', r, P.edge(r) - .6, along=-8.0, face='road', spans=True)
     loading_docks(P, ctx, r)
+    anvil_hop(P, ctx, r)
 
 
 DOCK_FRONT = 4.3               # metres from the origin of tf-loading-dock to its front edge (measured from the GLB: +Z is the front)
@@ -83,6 +123,22 @@ def loading_docks(P, ctx, r):
         for along in (-4.5, 8.5):
             P.at_node('dock_trestle', 'tf-trestle', r, side * (P.edge(r) + DOCK_GAP + DOCK_DEPTH / 2 - 1.2), along=along, face='road', ground=True, spans=True,
                       scale=[.75, (y - .5) / TRESTLE_REACH, 1.0])
+
+
+HOP_ALONG = 10.6               # middle of the service platform behind the ramp node, 4.6 m behind the lip of the risk ramp
+HOP_LATERAL = 9.7              # its middle, driver's left: the tip hangs 3.6 m from the middle of the road (free strip: up to 3.5 m), the foot stands behind the barrier at the front of the loading dock
+LANDING_MARK = {'hammer_risk': 'tf-hop-landing', 'hammer_normal': 'tf-hop-landing-safe'}      # painted fields, 24 m long like the zones
+
+
+def anvil_hop(P, ctx, r):
+    """ANVIL HOP (Sprint 6 T04-T08), jump J2: the loading dock on the driver's left reaches over the risk lane with a service platform that carries an anvil, 3.4 m clear above the road, top of the
+    anvil 5.5 m. Every kart that is thrown by the risk ramp flies over it (with throttle from 5.5 m/s, without from 6), so it needs no collider (tests/test_anvil_hop.py). The landing
+    zones are painted on the deck (`landing_mark_*` replaces the generic strips of circuit_features.landing_strips): an anvil where the karts touch down, arrows, and brake bars before the hairpin."""
+    P.at_node('anvil_hop', 'tf-anvil-hop', r, HOP_LATERAL, along=HOP_ALONG, face='forward', spans=True)
+    for z in P.track['landing_zones']:
+        if z['ramp'] in LANDING_MARK:
+            node, along = walk(ctx, z['node'], (z['start'] + z['finish']) / 2)
+            P.at_node('landing_mark', LANDING_MARK[z['ramp']], node, z['offset'], along=round(along, 3), face='forward', spans=True)
 
 
 def seal_mouths(P, ctx):

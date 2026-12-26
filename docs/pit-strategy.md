@@ -61,6 +61,8 @@ Reset of rubber or damage happens in exactly one place (`manager.service` → `t
   unchanged `weather_gameplay.apply`. A locked road (developer override) is the global table. Dry weather and lane-less sessions are untouched.
 - Tyres read the same table: the fit of a compound is computed against the local road, so a dried line favours SPEED while the wet side
   favours RAIN; overtaking off-line on a damp road costs real grip.
+- On the ice of a Frostfire frost zone the fitted set fits as its compound's `ice` value says, under any sky ([grip-contract](grip-contract.md)).
+- The forecast error blurs how much snow is coming, never invents it: a sky that leaves no snow is read as such.
 - Visual = grip: puddles fill and empty with the wetness of their own section/lateral place, the tyre-mark ribbons are decided from the kart's
   local numbers, the HUD road line reads `LINE DRY/SIDE DAMP` from the same section. **Not done:** a dedicated shader layer that paints the dry
   line itself (the world shader still draws the global wetness; the existing ribbon marks show where karts dried the road).
@@ -83,9 +85,9 @@ It runs on a slow clock: a new lap, a weather keyframe, new damage, somebody els
 Warm-Up runs on one set unless the damage is serious; the last lap belongs to the track; there is no forced stop anywhere.
 
 The lane loss is **measured**: every finished stop updates `session.pit_stats.loss` (lane time minus the racing time of the same distance);
-before the first stop the per-track estimate in `tactics.pit_loss` is used. Since Sprint 5 S5-18 these are measured values (14.0 / 15.0 / 15.0 / 14.0 / 14.5 s for Iron Chorus,
-Razorline Riot, Cathedral of Ash, Machine Reign, Frostfire Run; `tools/validation/pit_tactics_probe.lua loss`: 21 stops, 12.8 to 16.0 s); the earlier 24 to 30 s were
-estimates and ran 10 to 15 s too high until a driver had stopped twice.
+before the first stop the per-track estimate in `tactics.pit_loss` is used. These are measured values, last taken on 2026-12-23 (17.0 / 21.5 / 22.0 / 18.0 / 18.0 s for Iron Chorus,
+Razorline Riot, Cathedral of Ash, Machine Reign, Frostfire Run; `tools/validation/pit_tactics_probe.lua loss`: 30 stops, 16.4 to 22.8 s). Measure again whenever a pit lane, the
+service or the racing pace of a track changes: the values of Sprint 5 S5-18 (14.0 to 15.0 s) had become 3 to 7 s too low, the estimates before that (24 to 30 s) were 10 to 15 s too high.
 
 ## Feature 4 – pit crew
 
@@ -162,11 +164,11 @@ rubber), `rival_split`. Another author's `rewind/strategy.lua` (fast-service and
 | area | value |
 |---|---|
 | tyre wear | `base_wear` 0.0008 / s (was 0.0011), grip loss curve 0 / 0.10 / 0.22 / 0.34 / 0.46 at condition 0.70 / 0.50 / 0.30 / 0.15 / 0 |
-| compound fit | `fit_slack` 0.15, `fit_loss` 0.22; ideals SPEED wet 0.15 snow 0.05, RAIN wet 0.70 snow 0.15, FROST wet 0.35 snow 0.55 |
+| compound fit | `fit_slack` 0.15, `fit_loss` 0.22; ideals SPEED wet 0.15 snow 0.00, RAIN wet 0.70 snow 0.15, FROST wet 0.35 snow 0.55; SPEED has no tread: `snow_rate` 0.48 per unit of snow, no slack, up to `snow_cap` 0.14; on a frost zone's ice `ice` SPEED 0.67, RAIN 0.75, FROST 0.93 |
 | pace coupling | `pace_speed` 0.55, `pace_traction` 0.85 (top speed / traction multipliers from the total grip loss) |
 | strategy model | `pace_quadratic` 0.92, `position_value` 2.2 s, `undercut_gap` 4 s, `decision_margin` 1.5 s, `delay_hysteresis` 1.0 s (x 0.3..2.5 by temperament), `eval_spacing` 0.05 s, lane loss estimates 24 / 29 / 30 / 28 / 28 s (Iron Chorus / Razorline / Cathedral / Thunderforge / Frostfire), learned per race |
 | damage | collision >= 11 m/s (full at 22), landing >= 17.5 m/s (full at 24; authored landings measured 9.2-15.9 m/s), hazard 0.20, failed shortcut 0.10, scrub cap 0.12 per set, overload below 12 % condition; grip -22 %, slide -16 %, steer -10 %, wear +120 % at full damage; warn 0.18, serious 0.40, AI pit threshold 0.30 |
-| lane | `request_distance` 150 m (AI commits near the mouth), `queue_wait_max` 20 s while the bays are served, `release_check` 0.5 s, `release_hold_max` 3 s |
+| lane | `request_distance` 100 m (AI commits near the mouth; 150 m until Sprint 6 P01, see pitstop.md), `queue_wait_max` 20 s while the bays are served, `release_check` 0.5 s, `release_hold_max` 3 s |
 | surface | sections 45 m, 4 Hz; line gain 0.8, side drying 0.8, traffic drying x1.8, roofed drying 0.5, traffic +0.04 / s on the line (decay 0.004 / s), snow clear 0.0035 / s, ice spots at 17 / 52 / 81 % of the lap |
 
 Race length vs wear (Iron Chorus, 0.108 -> 0.079 spent per lap after the change): Warm-Up (3) and Opening Act (5) never need a set, Headliner (7) is the first race where a stop can pay,

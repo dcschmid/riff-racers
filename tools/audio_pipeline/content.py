@@ -110,10 +110,12 @@ def check_profile(root,path,sounds):
     # S4-25: the cues that play on the hazard's own clock, without the sound's cooldown (ambience.lua `cue_free`): a list of cue names the bank has as one-shots, and some hazard of the track asks for each of them
     free=world.get('cue_free')
     if free is not None:
-        names={'press':('structure_creak','press_thud'),'piston':('steam_vent',),'steam':('steam_vent',),'flame':('spark_zap','steam_vent'),'arc':('spark_zap',),'swing':('bell_toll',)}
+        names={'press':('structure_creak','press_thud'),'piston':('steam_vent',),'steam':('steam_vent',),'flame':('spark_zap','steam_vent'),'arc':('spark_zap',),'hammer':('metal_clank',),'swing':('bell_toll',),
+               'grate':('grate_warm','grate_hiss')}          # a hot grate (Sprint 6 I01-T10): its own sizzle (ambience.lua set_name)
         used=set()
         for h in track.get('timed_hazards',[]):
-            used|=set(names['swing' if h['kind']=='swing' else 'press' if h['kind']=='press' else (h.get('cue') or 'steam') if h['kind']=='burst' else 'piston'])
+            if (h['kind']=='grate' and h.get('cue') in ('fog','drips','wind')) or (h['kind']=='gate' and h.get('cue')=='organ'):continue          # Stage Fog (C03-T10), Stone Drips (C03-T12) and the Organ Shutters (C03-T11) are silent (ambience.lua hazard_cues)
+            used|=set(names['swing' if h['kind']=='swing' else 'hammer' if h['kind']=='sweep' and h.get('cue')=='hammer' else 'grate' if h['kind']=='grate' and h.get('cue') not in ('forge','gravel','rivets','steam') else 'press' if (h['kind'] in ('press','sweep') or h.get('cue') in ('forge','gravel','rivets')) else (h.get('cue') or 'steam') if h['kind']=='burst' or h.get('cue')=='steam' else 'piston'])
         if not isinstance(free,list) or not all(isinstance(n,str) for n in free):errors.append('invalid ambience cue_free')
         else:
             for n in free:

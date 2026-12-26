@@ -15,13 +15,17 @@ from layout_props import SIZE
 from tracks import razorline_cut as cut
 
 SIZE.update({'razor-cut-gate': (12.5, 3.0), 'razor-cut-ramp': (5.3, 8.6), 'razor-cut-climb': (6.0, 11.2), 'razor-cut-landing': (6.0, 13.4),
-             'razor-cut-pit': (14.2, 24.1), 'razor-cut-crane': (21.0, 2.6)})
+             'razor-cut-pit': (14.2, 24.1), 'razor-cut-crane': (21.0, 2.6), 'razor-riot-gap': (7.7, 14.8)})
 LIFT = .04                  # kit plates sit this far above the generated deck (no z-fighting)
 GATE_SIDE = 11.5            # lateral offset of the gate mast: 6 m outside the road edge, beyond the barrier line and the mouth flare
 GATE_STRETCH = 1.35         # the gate arm is stretched (10.4 m x 1.35) so it reaches over the flared mouth from there
 PIT_SQUASH = .875           # the pit module (24.1 m) is squeezed to the gap (22 m) minus the trestles of the ramp and the landing
 PIT_HALF = 6.5              # lateral position of the pit side walls
 STACKS = ((-5.8, 5.45), (5.8, 5.45))      # flame stacks of the pit (lateral, height) at its far end
+# RIOT GAP (R02-T07): the abutment under the landing platform (collider and visual 6 x 2.4 x 1.2 m), its face `recess` m beyond the pit's end wall, 1.4 m inside the deck. Without it a kart at
+# 16-16.7 m/s cleared the 1.8 m pit wall and drove on UNDER the 3 m platform. A kart that lands the jump is already up on the deck before its collision sphere can reach the face, so the
+# block can never touch a good jump. A block at the pit wall did: any contact costs speed (controller.contact), and the 17 m/s arc runs 0.4 m above the 16.6 m/s one
+ABUTMENT = dict(width=6.0, height=2.4, recess=2.36, depth=1.2)
 FLAME = .55                 # their flames: tall enough to read over the pit, small enough to leave the landing in view
 PIT_FLAME = .5              # flames in the channel stay below the deck (the tongues are 3.7 m tall, the kart passes 3 m up)
 
@@ -68,6 +72,10 @@ def dress_cut(P, ctx):
         P.embers.append((x, .3, z, PIT_FLAME))
     # the crane gantry straddles the gap beside the flight path (towers 9.2 m off the centre line, the beam 17 m up)
     put('cut_crane', 'razor-cut-crane', gap_mid)
+    # the RIOT GAP module: placed at the pit's end wall (z 0), the abutment under the platform behind it and the name board hung from the crane (11 m before it, 13.2 m up: above the chase camera, which reaches 11.7 m over the gap)
+    a = ABUTMENT
+    face = [dict(id='face', position=dict(x=0, y=a['height'] / 2, z=a['recess'] + a['depth'] / 2), size=[a['width'], a['height'], a['depth']])]
+    put('cut_riot_gap', 'razor-riot-gap', gap_mid + half, boxes=face)
     # the landing platform and the descent (the climb turned around: low end ahead)
     put('cut_landing', 'razor-cut-landing', sum(c['platform']) / 2, y=LIFT)
     start = c['platform'][1]

@@ -16,6 +16,8 @@ import engine_args
 
 OUTPUT = engine_args.evidence_dir(ROOT)
 ROUTES = {'cathedral_of_ash': 'broken_gallery', 'machine_reign': 'broken_bridge', 'frostfire_run': 'hellfire_leap'}      # the jump route of tracks with more than one shortcut (the default is the track's first route)
+# The mouth where the route starts further up the road than its mouth (Thunderforge T04-T15: two nodes): a mark of the track. The trials keep measuring from the mouth.
+MOUTHS = {('machine_reign', 'broken_bridge'): 'bridge_entry'}
 # name -> (spec, acceptable outcomes). `complete` = the route was completed (landing included); `failed:*` = the jump was missed, the kart ends on the infield
 # (a kart lost in the pit is recovered: `runtime.respawn` reports `failed:recovery`, older builds `recovery`).
 SCENARIOS = {
@@ -27,8 +29,8 @@ SCENARIOS = {
     'boosted':       ('speed=25,boost=1',               ('complete',)),
     'bad_angle_l':   ('speed=22,yaw=-0.12,blind=0',     ('failed:deck', 'failed:recovery', 'recovery')),
     'bad_angle_r':   ('speed=22,yaw=0.12,blind=0',      ('failed:deck', 'failed:recovery', 'recovery')),
-    'small_angle_l': ('speed=22,yaw=-0.04,blind=0',     ('complete',)),
-    'small_angle_r': ('speed=22,yaw=0.04,blind=0',      ('complete',)),
+    'small_angle_l': ('speed=22,yaw=-0.04,blind=0,sighted=100', ('complete',)),
+    'small_angle_r': ('speed=22,yaw=0.04,blind=0,sighted=100', ('complete',)),
     'offset_l':      ('speed=22,lateral=-2.5,blind=0',  ('complete', 'failed:deck', 'failed:recovery', 'recovery')),
     'offset_r':      ('speed=22,lateral=2.5,blind=0',   ('complete', 'failed:deck', 'failed:recovery', 'recovery')),
     'late_steer':    ('speed=22,yaw=0.05,blind=44',     ('complete', 'failed:deck', 'failed:recovery', 'recovery')),
@@ -40,6 +42,21 @@ SCENARIOS = {
     'timed_fall_14': ('speed=14,after=1',               ('failed:recovery', 'recovery')),
 }
 TIMED = ('safe_loop', 'timed_jump', 'timed_fall_10', 'timed_fall_14')
+# The Riot Gap (R02-T07): short jumps at the speeds that used to clear the 1.8 m pit wall and carry on UNDER the landing platform, and a slow clean one. A `short_*` run must be stopped: the kart
+# is at most STOPPED m/s fast where it touches down (the abutment under the platform; without it the kart drove on at 15 m/s). A `clear_*` run must not clip anything: no speed lost in flight.
+TRACK_SCENARIOS = {'razorline_riot': {
+    'short_16':   ('speed=16',   ('failed:deck', 'failed:recovery', 'recovery')),
+    'short_16_6': ('speed=16.6', ('failed:deck', 'failed:recovery', 'recovery')),
+    'clear_17_5': ('speed=17.5', ('complete',)),
+}, 'machine_reign': {
+    # The Thunder Drop (Sprint 6 T04-T07): a kart that arrives below the landing edge is stopped by the abutment under it (it used to be lifted up to 1.2 m onto the platform or to fly through the pier)
+    'short_12':   ('speed=12',   ('failed:deck', 'failed:recovery', 'recovery')),
+    'short_15':   ('speed=15',   ('failed:deck', 'failed:recovery', 'recovery')),
+    'clear_17':   ('speed=17',   ('complete',)),
+}}
+STOPPED, FLIGHT_LOSS = 3.0, 0.6
+# The largest step in height (m) at the touch-down of a completed jump, per track. Only where it was measured and settled; the other route jumps have not been looked at yet.
+MAX_LIFT = {'machine_reign': 0.4}
 # Per-track speed bands: the Hellfire Leap is the longest jump of the game (a 32 m gap over lava), it needs about 21.5 m/s at the lip, so its minimum is 22.5 m/s and 18 m/s already falls;
 # the `timed_fall_14` scenario runs at 16 m/s there (14 m/s falls early in the gap, 16 m/s late in it: the late fall is the case a respawn in the middle of the bulge used to make free).
 OVERRIDE = {('frostfire_run', 'too_slow'): ('speed=18', ('failed:deck', 'failed:recovery', 'recovery')),
@@ -54,11 +71,19 @@ EXTRA = {('cathedral_of_ash', 'timed_fall_14'): ('failed:deck',), ('machine_reig
          ('frostfire_run', 'timed_fall_10'): ('failed:deck',), ('frostfire_run', 'timed_fall_14'): ('failed:deck',)}
 
 
+def mouth_of(track, route):
+    """The `mouth=<node>` part of a trial's spec, empty for a route that starts at its mouth."""
+    mark = MOUTHS.get((track, route))
+    if not mark: return ''
+    return ',mouth=%d' % json.loads((ROOT / f'game/worlds/metal/{track}/track.json').read_text())['marks'][mark]
+
+
 def run(engine, name, spec, timeout, port):
     log = OUTPUT / f'cut-{name}.log'
     route = ROUTES.get(engine_args.track_id())
     if route and 'route=' not in spec:
         spec += ',route=' + route
+    spec += mouth_of(engine_args.track_id(), route)
     command = [engine, '--config=racing.boot_mode=race', f'--config=racing.cut_probe={spec}', '--config=physics.max_fixed_timesteps=8',
                '--config=engine.max_time_step=0.2', '--config=sound.device=null', f'--config=engine.webserver_port={port}',
                '--config=display.width=640', '--config=display.height=360', *engine_args.track_config(), engine_args.project_file()]
@@ -110,10 +135,11 @@ def main():
     engine = args.pop(0)
     timeout = int(args.pop(args.index('--timeout') + 1)) if '--timeout' in args else 240
     if '--timeout' in args: args.remove('--timeout')
-    names = args or list(SCENARIOS)
+    scenarios = {**SCENARIOS, **TRACK_SCENARIOS.get(engine_args.track_id(), {})}
+    names = args or list(scenarios)
     results, failures = {}, []
     for n, name in enumerate(names):
-        spec, expected = OVERRIDE.get((engine_args.track_id(), name), SCENARIOS[name])
+        spec, expected = OVERRIDE.get((engine_args.track_id(), name), scenarios[name])
         expected = tuple(expected) + EXTRA.get((engine_args.track_id(), name), ())
         r = run(engine, name, spec, timeout, 8150 + n)
         ok = any(r['outcome'] == e or r['outcome'].startswith(e + ':') for e in expected)
@@ -121,10 +147,16 @@ def main():
             ok = False; r['note'] = 'wall contact on a completed route'
         if r['outcome'] == 'complete' and int(r.get('deck_offroad', 0)) > 0:  # the deck, ramp and platform are road: never 'off track' while on the route
             ok = False; r['note'] = 'off-road ticks on the route deck: ' + r['deck_offroad']
+        if name.startswith('short_') and float(r['landing_v']) > STOPPED:
+            ok = False; r['note'] = 'the short jump drove on under the platform'
+        if name.startswith('clear_') and float(r['takeoff_v']) - float(r['landing_v']) > FLIGHT_LOSS:
+            ok = False; r['note'] = 'the jump lost speed in flight (clipped the abutment)'
+        if r['outcome'] == 'complete' and r.get('lift', '-') != '-' and float(r['lift']) > MAX_LIFT.get(engine_args.track_id(), 99):
+            ok = False; r['note'] = f"the kart was lifted {r['lift']} m onto the landing"
         r['expected'] = '|'.join(expected); r['pass'] = ok
         results[name] = r
         print(f"CUT {'PASS' if ok else 'FAIL'} {name:14s} {r['outcome']:16s} takeoff s={r['takeoff_s']} v={r['takeoff_v']} landing s={r['landing_s']} v={r['landing_v']} "
-              f"air={r['air']} impact={r['impact']} walls={r['walls']} deck_offroad={r.get('deck_offroad', '-')} min_y={r['min_y']} end s={r['end_s']} y={r['end_y']} {r['end_surface']} (expected {r['expected']}) {r.get('note', '')}", flush=True)
+              f"air={r['air']} impact={r['impact']} walls={r['walls']} deck_offroad={r.get('deck_offroad', '-')} lift={r.get('lift', '-')} min_y={r['min_y']} end s={r['end_s']} y={r['end_y']} {r['end_surface']} (expected {r['expected']}) {r.get('note', '')}", flush=True)
         if not ok: failures.append(name)
     failures += timing(results)
     path = OUTPUT / 'cut-probe.json'

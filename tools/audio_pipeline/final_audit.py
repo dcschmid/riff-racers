@@ -190,16 +190,26 @@ def read_csv(path):
 def music_index():
     """{runtime ogg path: its master in game/content/audio/music.json} (the master carries review_status and the note of who decided what)."""
     manifest = json.loads((ROOT / 'assets/audio/processed/music/manifest.json').read_text())
-    masters = json.loads((ROOT / 'game/content/audio/music.json').read_text())['masters']
-    return {ogg: masters[Path(v['source']).stem] for ogg, v in manifest.items() if Path(v['source']).stem in masters}
+    masters = {m['source']: m for m in json.loads((ROOT / 'game/content/audio/music.json').read_text())['masters'].values()}
+    return {ogg: masters[v['source']] for ogg, v in manifest.items() if v['source'] in masters}
 
 
-def license_rule(source, inv, approved, music=None):
+def riff_index():
+    """{runtime ogg path: recipe} of the sounds computed by the project's own synthesiser (SOUND-01, riff_voices.py); `layers` names the recorded CC0 parts a voice mixes in."""
+    return {r['output'][:-4] + '.ogg': r for r in json.loads((ROOT / 'assets/audio/recipes.json').read_text()) if r.get('synth') == 'riff'}
+
+
+def license_rule(source, inv, approved, music=None, riff=None):
     """(licence row id, model/generator string, how the rule got there) for one runtime sound. The rules mirror license-matrix.csv; a sound that fits no rule is UNKNOWN (and the audit says so)."""
     if source in approved:
         a = approved[source]
         gen = a['generator_or_recording'] or ''
         return a['license_ref'], gen, 'approved-assets.csv'
+    if source.endswith(('worlds/iron_chorus/grate_hiss.ogg', 'worlds/iron_chorus/grate_warm.ogg', 'kart/grate_sizzle.ogg')):
+        return 'L38', 'recipes.json cut of Freesound 436470 (Sprint 6 I01-T10, the Hot Grates)', 'recipes.json + registry.json pack audio-grate-436470'
+    if riff and source in riff:
+        parts = sorted({l['source'].rsplit('/', 1)[-1] for l in riff[source].get('layers', [])})
+        return 'L34', 'riff_voices.py %s' % riff[source]['voice'], 'recipes.json synth riff: computed by the project' + (', with CC0 parts of ' + ', '.join(parts) if parts else '')
     if source.endswith('kart/drift/surface_kerb.ogg'):
         return 'L37', 'recipe kerb_rumble (kerb-candidates.json): Freesound 62652 + a grain of Kenney Impact Sounds (L32)', 'kerb-candidates.json + registry.json pack audio-kerb-62652'
     row = inv.get(source)
@@ -221,7 +231,7 @@ def license_rule(source, inv, approved, music=None):
     return None, gen, 'inventory: pack "%s" fits no rule' % pack[:40]
 
 
-def ear_status(source, approved, inv, kerb_ok, music=None):
+def ear_status(source, approved, inv, kerb_ok, music=None, riff=None):
     """What a person heard of this sound. `released` = in the game before Sprint 4 (the owner's own build, no Sprint-4 verdict needed). Nothing here is the model's hearing."""
     if source in approved:
         return 'owner approved ' + approved[source]['listening_approval'][:60]
@@ -230,6 +240,8 @@ def ear_status(source, approved, inv, kerb_ok, music=None):
         return 'provisional: built in on the owner\'s instruction BEFORE he listened (music.json review_note); not heard'
     if master and master.get('review_status') == 'reviewed':
         return 'owner approved (music.json reviewed)'
+    if riff and source in riff:
+        return 'owner approved 2026-12-23 (listening-approvals.json, set %s)' % riff[source]['approved_from']['set']
     if source.endswith('surface_kerb.ogg'):
         return 'owner approved, provisional (kerb-candidates.json: owner_approved_provisional)' if kerb_ok else 'not heard'
     row = inv.get(source)
@@ -243,7 +255,7 @@ def ear_status(source, approved, inv, kerb_ok, music=None):
 LICENSE_TEXT = {
     'L20': ['docs/audio-production/licenses/ace-step-MIT.txt', 'docs/audio-production/licenses/GENERATED_OUTPUTS.md'], 'L21': ['docs/audio-production/licenses/stable-audio-community.txt'],
     'L30': ['assets/audio/licenses/CC0-1.0.txt'], 'L31': ['assets/audio/licenses/CC0-1.0.txt'], 'L32': ['assets/audio/licenses/kenney-impact.txt'], 'L34': ['assets/audio/licenses/CC0-1.0.txt'],
-    'L36': ['assets/audio/licenses/CC0-1.0.txt'], 'L37': ['assets/audio/licenses/CC0-1.0.txt'],
+    'L36': ['assets/audio/licenses/CC0-1.0.txt'], 'L37': ['assets/audio/licenses/CC0-1.0.txt'], 'L38': ['assets/audio/licenses/CC0-1.0.txt'],
 }
 
 
@@ -280,18 +292,18 @@ def audit_assets():
     matrix = {r['id']: r for r in read_csv(LICENSE_MATRIX)}
     kerb = json.loads(KERB.read_text()) if KERB.exists() else {}
     kerb_ok = kerb.get('candidates', {}).get('kerb_rumble', {}).get('listening') == 'owner_approved_provisional'
-    music = music_index()
+    music, riff = music_index(), riff_index()
     base_files = set(git('ls-tree', '-r', '--name-only', BASE, '--', 'assets/audio', 'assets/processed').stdout.split('\n'))
     rows = []
     for m in manifest:
         src = m['source_path']
-        lic, gen, how = license_rule(src, inv, approved, music)
+        lic, gen, how = license_rule(src, inv, approved, music, riff)
         stage = matrix[lic]['status'] if lic in matrix else 'UNKNOWN'
         if src in approved and approved[src]['license_stage']:
             stage = approved[src]['license_stage']
         path = ROOT / src
         actual = sha256_file(path) if path.exists() else ''
-        ear = ear_status(src, approved, inv, kerb_ok, music)
+        ear = ear_status(src, approved, inv, kerb_ok, music, riff)
         rows.append({
             'bundle_path': m['bundle_path'], 'source_path': src, 'class': m['class'], 'codec': m['codec'], 'duration_s': m['duration_s'],
             'in_base': 'yes' if src in base_files else 'no (added by Sprint 4)', 'sha256': actual, 'hash_matches_manifest': 'yes' if actual == m['source_sha256'] else 'NO',

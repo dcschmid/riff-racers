@@ -30,7 +30,7 @@
       "mw_fire_crackle": 0.65,
       "mw_furnace_steam": 0.3,
       "mw_cavern_drone": 0.3,
-      "mw_crowd_distant": 0.2
+      "mw_crowd_distant": 0.22
     },
     "collapse": {
       "mw_furnace_steam": 0.55,

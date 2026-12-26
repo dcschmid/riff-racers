@@ -19,7 +19,7 @@
       {
         "id": "take_the_cut",
         "display_name": "Take the Cut",
-        "description": "Complete the Backstage Cut.",
+        "description": "Complete the Backstage Bridge.",
         "condition": "route",
         "target": "backstage_cut",
         "reward": {
@@ -106,8 +106,8 @@
       },
       {
         "id": "dive_deep",
-        "display_name": "Cut the Catwalk",
-        "description": "Complete the Catwalk Cut.",
+        "display_name": "Overdrive Deck",
+        "description": "Complete the Overdrive Deck.",
         "condition": "route",
         "target": "catwalk_cut",
         "reward": {
@@ -194,8 +194,8 @@
       },
       {
         "id": "furnace_runner",
-        "display_name": "Furnace Runner",
-        "description": "Complete the Furnace Cut.",
+        "display_name": "Anvil Runner",
+        "description": "Complete the Anvil Passage.",
         "condition": "route",
         "target": "furnace_cut",
         "reward": {
@@ -207,7 +207,7 @@
       {
         "id": "bridge_leap",
         "display_name": "Bridge Leap",
-        "description": "Clear the gap on the Broken Bridge.",
+        "description": "Cross the Stormwalk Connector and clear its gap.",
         "condition": "route",
         "target": "broken_bridge",
         "reward": {
@@ -282,8 +282,8 @@
       },
       {
         "id": "cloister_runner",
-        "display_name": "Cloister Runner",
-        "description": "Complete the Cloister Cut.",
+        "display_name": "Crypt Runner",
+        "description": "Complete the Crypt Passage.",
         "condition": "route",
         "target": "cloister_cut",
         "reward": {
@@ -295,7 +295,7 @@
       {
         "id": "gallery_leap",
         "display_name": "Gallery Leap",
-        "description": "Clear the gap on the Broken Gallery.",
+        "description": "Clear the gap on the Choir Gallery.",
         "condition": "route",
         "target": "broken_gallery",
         "reward": {

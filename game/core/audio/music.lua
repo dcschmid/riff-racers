@@ -26,7 +26,8 @@ end
 -- S4-29: the switch to the final-lap cue and the way back. The numbers are tools/audio_pipeline/final_lap_plan.py's (the data per track is in music.json): the earliest and the latest switch after the hook, the
 -- fade (equal power), the gain. `racing.music_final=old` (development only, inert in a release) restores the S4-09 behaviour in the SAME build, for before/after recordings: a fixed 2 s wait, the cosine
 -- cross-fade of amplitudes, the cue from its start at its own gain, a return to the song's start, a restart that cuts the old voice at once.
-M.FINAL_MIN_WAIT,M.FINAL_MAX_WAIT,M.FINAL_FADE,M.FINAL_GAIN=1.0,6.0,.8,.8
+M.FINAL_MIN_WAIT,M.FINAL_MAX_WAIT,M.FINAL_FADE,M.FINAL_GAIN=1.0,6.0,.8,1
+M.RACE_GAIN=1               -- the race song's own gain (SOUND-01: it was .8, the same as the last lap's; the owner wants the music in front). final_lap_plan.py BASE_GAIN names the same number
 local function legacy() if M.legacy==nil then M.legacy=require("game.core.build_info").dev_config("racing.music_final","new")=="old";player.RETIRE=M.legacy and 0 or player.RETIRE end return M.legacy end
 -- A marker (seconds on the cue's own looping clock) crossed in the last update, from `previous` to `now`, the clock wrapping at `length`.
 local function crossed(markers,previous,now,length)
@@ -101,7 +102,7 @@ function M.start_race_music(track_id,force)
     M.world_id=registry.masters[track.music_id].world
     -- (S4-28: the cue of the race comes from the state plan's route: the same `continuous`, else `main`, as always; a cue music.json does not register is no cue)
     local route=states.route("RACE",{track=track,cues=registry.cues});M.route_gap=route.missing
-    play(route.cue,.8,.8,nil,force)
+    play(route.cue,M.RACE_GAIN,.8,nil,force)
 end
 function M.enter_final_lap()
     if M.mode~="race" or M.final then return end
@@ -274,13 +275,13 @@ function M.update(dt)
             local track=registry.tracks[M.race_id]
             local back=not legacy() and track.final_lap_return or nil
             if record() then print(string.format("MUSIC_FINAL_BACK %.3f,%s,entry=%.3f,cue_time=%.2f",socket and socket.gettime() or 0,tostring(M.race_id),back or 0,current.time)) end
-            play(track.main,.8,1,nil,false,back and {entry=back,law="power"} or nil)
+            play(track.main,M.RACE_GAIN,1,nil,false,back and {entry=back,law="power"} or nil)
         elseif M.mode=="preview" then M.stop_preview()
         elseif M.mode=="results" then play(world().results_music,.65,.8)
         elseif M.mode=="menu" then M.menu_cue=world().results_music;play(M.menu_cue,.65,.8) end
     end
     if current and not player.valid(current) and not M.state.destination then
-        if M.mode=="race" or M.mode=="final" then play(registry.tracks[M.race_id].main,.8,.3)
+        if M.mode=="race" or M.mode=="final" then play(registry.tracks[M.race_id].main,M.RACE_GAIN,.3)
         elseif M.mode=="preview" then M.stop_preview()
         elseif M.mode=="results" then play(world().results_music,.65,.3)
         elseif M.mode=="menu" then play(M.menu_cue or world().menu_music,.65,.3) end

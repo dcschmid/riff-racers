@@ -18,13 +18,13 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'tools/asset_import'))
 import ghost_colliders                      # noqa: E402
 import track_paths                          # noqa: E402
-from track_geometry import (geometry, deck_geometry, collision_slabs, route_walls, route_geometry, pit_walls, pit_road, landmark_geometry, ramp_supports, segments, main_distance, pit_clearance)   # noqa: E402
+from track_geometry import (geometry, deck_geometry, collision_slabs, route_walls, route_geometry, pit_walls, deck_gap_walls, pit_road, landmark_geometry, ramp_supports, segments, main_distance, pit_clearance, in_deck_gap)   # noqa: E402
 
 KART = .85
 KART_TOP = 1.75                          # the sphere of a kart reaches this high: a part of a prop that starts above it can only overhang
 # decoration a kart may drive through (people, thin posts, lamps and signs, the crowd and the chevron boards): never worth a collider
 GHOST_OK = ('cath-pit-crew', 'cath-pit-lamp', 'cath-pit-post', 'cath-pit-sign', 'cath-pit-bay-sign', 'cath-torch', 'cath-chevron', 'cath-banner', 'marshal-post', 'cath-lantern',
-            # Thunderforge: the pit crew stands against the counter wall (the kart sphere is held 0.2 m off it by the wall), and the broken ends of the bridge stand in the 22 m gap, below the
+            # Thunderforge: the pit crew stands against the counter wall (the kart sphere is held 0.2 m off it by the wall), and the broken end of the bridge stands in the gap, below the
             # ramp lip a kart takes off from (the cut-probe drives it); the markers, lamps, signs and beacons are thin
             'tf-pit-crew', 'tf-pit-lamp', 'tf-pit-post', 'tf-pit-sign', 'tf-pit-bay-sign', 'tf-beacon', 'tf-chevron', 'tf-windsock', 'tf-bridge-broken',
             # Iron Chorus: the shared mechanics (pit-crew-a/b/c) stand against the counter wall of the bay row, 0.35 m off it
@@ -38,11 +38,13 @@ GHOST_OK = ('cath-pit-crew', 'cath-pit-lamp', 'cath-pit-post', 'cath-pit-sign', 
             'ff-pit-crew', 'ff-high-post', 'ff-landing-light',
             # the stone body of the Hellfire Leap's take-off abutment lies under the ramp plank and the approach deck (everything a kart can reach there is the plank), its parapet fragments stand
             # outside the deck edge
-            'ff-leap-takeoff', 'ff-leap-landing')
+            'ff-leap-takeoff', 'ff-leap-landing',
+            # Thunderforge: paint and rung covers 5 cm thick that lie on the climb of the Stormwalk Connector; the deck rises 1.2 m under them, which this audit reads as a block (Sprint 6 T04-T06)
+            'tf-wind-field')
 
 
 # the dressing of the routes themselves: the portals and gates stand astride their route (their legs are outside the deck), the mouth seals and ramp abutments lie below or beside it
-ROUTE_FURNITURE = ('ff-high-', 'ff-leap-', 'ff-trestle', 'ff-glacier-gate', 'ff-barrier', 'ff-beacon', 'ff-ground-', 'ff-lava-pool', 'ff-bridge-')
+ROUTE_FURNITURE = ('ff-high-', 'ff-leap-', 'ff-trestle', 'ff-glacier-gate', 'ff-barrier', 'ff-beacon', 'ff-ground-', 'ff-lava-pool', 'ff-bridge-', 'tf-lane-joint', 'tf-wind-field')
 
 
 def load(track_id):
@@ -121,7 +123,7 @@ def road_holes(track, cell=.6):
                     d = math.hypot(px - p['x'] - dx * u, pz - p['z'] - dz * u) - t['width'] / 2
                     if d < best:
                         best, shoulder, height = d, t['shoulder'], t['y'] + t['dy'] * u
-                if best < shoulder - 1.0 and height >= 1.0:             # the road at the sample itself, not at the segment whose neighbourhood is probed: the first metre of a climb is caught by the terrain
+                if best < shoulder - 1.0 and height >= 1.0 and not in_deck_gap(track, px, pz):     # the road at the sample itself, not at the segment whose neighbourhood is probed: the first metre of a climb is caught by the terrain; a declared deck gap is a pit, not a hole
                     total += 1
                     if not covered(px, pz):
                         found.setdefault(s['node'], (s['node'], round(px, 1), round(pz, 1)))
@@ -130,7 +132,7 @@ def road_holes(track, cell=.6):
 
 def colliders(track):
     """Every wall-group box of the generated scene as (x, z, half width, half depth, yaw)."""
-    pieces = geometry(track)[1] + route_walls(track) + pit_walls(track) + ramp_supports(track) + [p[1:] for p in landmark_geometry(track)]
+    pieces = geometry(track)[1] + route_walls(track) + pit_walls(track) + deck_gap_walls(track) + ramp_supports(track) + [p[1:] for p in landmark_geometry(track)]
     return [corners(p) for p in pieces]
 
 

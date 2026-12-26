@@ -10,12 +10,12 @@
   "yaw": 0
  },
  {
-  "id": "arc_climb_bolt",
-  "asset": "tf-arc-bolt",
+  "id": "arc_climb_charge",
+  "asset": "tf-arc-charge",
   "position": [
-   -157.696,
-   16.706,
-   279.892
+   -159.301,
+   16.805,
+   273.903
   ],
   "yaw": 0.2618,
   "environment_animation": {
@@ -23,6 +23,28 @@
    "hazard": "arc_climb",
    "grow": true,
    "up": true,
+   "fill": 4,
+   "hide": true,
+   "min": 0.001,
+   "travel": 6.0
+  }
+ },
+ {
+  "id": "arc_climb_bolt",
+  "asset": "tf-arc-bolt",
+  "position": [
+   -157.696,
+   15.855,
+   279.892
+  ],
+  "yaw": -1.309,
+  "pitch": -0.0846,
+  "environment_animation": {
+   "type": "timed",
+   "hazard": "arc_climb",
+   "grow": true,
+   "up": true,
+   "hide": true,
    "min": 0.001,
    "travel": 9.0
   }
@@ -32,7 +54,7 @@
   "asset": "tf-beacon",
   "position": [
    -148.485,
-   16.606,
+   15.805,
    273.697
   ],
   "yaw": -1.309,
@@ -45,11 +67,125 @@
   }
  },
  {
+  "id": "arc_climb_2_charge",
+  "asset": "tf-arc-charge",
+  "position": [
+   -172.193,
+   18.502,
+   307.236
+  ],
+  "yaw": -2.9546,
+  "environment_animation": {
+   "type": "timed",
+   "hazard": "arc_climb_2",
+   "grow": true,
+   "up": true,
+   "fill": 4,
+   "hide": true,
+   "min": 0.001,
+   "travel": 6.0
+  }
+ },
+ {
+  "id": "arc_climb_2_bolt",
+  "asset": "tf-arc-bolt",
+  "position": [
+   -173.345,
+   17.552,
+   301.144
+  ],
+  "yaw": -1.3838,
+  "pitch": -0.0846,
+  "environment_animation": {
+   "type": "timed",
+   "hazard": "arc_climb_2",
+   "grow": true,
+   "up": true,
+   "hide": true,
+   "min": 0.001,
+   "travel": 9.0
+  }
+ },
+ {
+  "id": "arc_climb_2_beacon",
+  "asset": "tf-beacon",
+  "position": [
+   -162.359,
+   17.502,
+   302.729
+  ],
+  "yaw": -1.3838,
+  "scale": 1.5,
+  "environment_animation": {
+   "type": "timed",
+   "hazard": "arc_climb_2",
+   "lamp": true,
+   "fixed": true
+  }
+ },
+ {
+  "id": "arc_run_charge",
+  "asset": "tf-arc-charge",
+  "position": [
+   -75.256,
+   1.119,
+   -314.865
+  ],
+  "yaw": 3.1416,
+  "environment_animation": {
+   "type": "timed",
+   "hazard": "arc_run",
+   "grow": true,
+   "up": true,
+   "fill": 4,
+   "hide": true,
+   "min": 0.001,
+   "travel": 6.0
+  }
+ },
+ {
+  "id": "arc_run_bolt",
+  "asset": "tf-arc-bolt",
+  "position": [
+   -75.256,
+   0.169,
+   -321.065
+  ],
+  "yaw": 1.5708,
+  "pitch": 0.0232,
+  "environment_animation": {
+   "type": "timed",
+   "hazard": "arc_run",
+   "grow": true,
+   "up": true,
+   "hide": true,
+   "min": 0.001,
+   "travel": 9.0
+  }
+ },
+ {
+  "id": "arc_run_beacon",
+  "asset": "tf-beacon",
+  "position": [
+   -85.756,
+   0.119,
+   -317.465
+  ],
+  "yaw": 1.5708,
+  "scale": 1.5,
+  "environment_animation": {
+   "type": "timed",
+   "hazard": "arc_run",
+   "lamp": true,
+   "fixed": true
+  }
+ },
+ {
   "id": "rockfall_1_shadow",
   "asset": "tf-fall-shadow",
   "position": [
    -467.783,
-   26.21,
+   26.206,
    125.464
   ],
   "yaw": -0.2536,
@@ -65,7 +201,7 @@
   "asset": "tf-rock-fall",
   "position": [
    -467.783,
-   26.17,
+   26.166,
    125.464
   ],
   "yaw": -0.2536,
@@ -82,7 +218,7 @@
   "asset": "tf-beacon",
   "position": [
    -456.591,
-   26.17,
+   26.166,
    124.13
   ],
   "yaw": -1.8244,
@@ -99,7 +235,7 @@
   "asset": "tf-fall-shadow",
   "position": [
    -492.82,
-   27.167,
+   27.3,
    116.011
   ],
   "yaw": -0.5972,
@@ -115,7 +251,7 @@
   "asset": "tf-rock-fall",
   "position": [
    -492.82,
-   27.127,
+   27.26,
    116.011
   ],
   "yaw": -0.5972,
@@ -132,7 +268,7 @@
   "asset": "tf-beacon",
   "position": [
    -481.832,
-   27.127,
+   27.26,
    118.525
   ],
   "yaw": -2.168,
@@ -161,50 +297,27 @@
   }
  },
  {
-  "id": "steam_vent_1_jet_0",
+  "id": "steam_vent_1_steam",
   "asset": "tf-steam-jet",
   "position": [
-   -503.768,
-   30.099,
-   0.348
+   -497.862,
+   29.999,
+   2.287
   ],
-  "yaw": 2.5307,
-  "scale": 2.0,
+  "yaw": 4.1015,
   "environment_animation": {
    "type": "timed",
    "hazard": "steam_vent_1",
-   "grow": true,
-   "up": true,
-   "min": 0.001,
-   "travel": 3.0
-  }
- },
- {
-  "id": "steam_vent_1_jet_1",
-  "asset": "tf-steam-jet",
-  "position": [
-   -501.703,
-   30.099,
-   -2.601
-  ],
-  "yaw": 3.6307,
-  "scale": 2.0,
-  "environment_animation": {
-   "type": "timed",
-   "hazard": "steam_vent_1",
-   "grow": true,
-   "up": true,
-   "min": 0.001,
-   "travel": 3.0
+   "steam": true
   }
  },
  {
   "id": "steam_vent_1_beacon",
   "asset": "tf-beacon",
   "position": [
-   -505.891,
+   -503.31,
    29.999,
-   10.093
+   6.407
   ],
   "yaw": 2.5307,
   "scale": 1.5,
@@ -232,56 +345,173 @@
   }
  },
  {
-  "id": "steam_vent_2_jet_0",
+  "id": "steam_vent_2_steam",
   "asset": "tf-steam-jet",
   "position": [
-   -502.682,
-   30.099,
-   -50.719
+   -500.137,
+   29.999,
+   -56.391
   ],
-  "yaw": -2.2864,
-  "scale": 2.0,
+  "yaw": -0.7156,
   "environment_animation": {
    "type": "timed",
    "hazard": "steam_vent_2",
-   "grow": true,
-   "up": true,
-   "min": 0.001,
-   "travel": 3.0
-  }
- },
- {
-  "id": "steam_vent_2_jet_1",
-  "asset": "tf-steam-jet",
-  "position": [
-   -505.399,
-   30.099,
-   -53.081
-  ],
-  "yaw": -1.1864,
-  "scale": 2.0,
-  "environment_animation": {
-   "type": "timed",
-   "hazard": "steam_vent_2",
-   "grow": true,
-   "up": true,
-   "min": 0.001,
-   "travel": 3.0
+   "steam": true
   }
  },
  {
   "id": "steam_vent_2_beacon",
   "asset": "tf-beacon",
   "position": [
-   -493.213,
+   -496.609,
    29.999,
-   -47.589
+   -50.542
   ],
   "yaw": -2.2864,
   "scale": 1.5,
   "environment_animation": {
    "type": "timed",
    "hazard": "steam_vent_2",
+   "lamp": true,
+   "fixed": true
+  }
+ },
+ {
+  "id": "hammer_sweeper_1_iron",
+  "asset": "tf-hammer-sweeper",
+  "position": [
+   -479.236,
+   18.882,
+   -218.422
+  ],
+  "yaw": 1.2435,
+  "environment_animation": {
+   "type": "timed",
+   "hazard": "hammer_sweeper_1",
+   "swing": true,
+   "axis": "y",
+   "sign": -1
+  },
+  "roll": -0.0915
+ },
+ {
+  "id": "hammer_sweeper_1_heat",
+  "asset": "tf-sweeper-heat",
+  "position": [
+   -479.236,
+   18.882,
+   -218.422
+  ],
+  "yaw": 1.2435,
+  "environment_animation": {
+   "type": "timed",
+   "hazard": "hammer_sweeper_1",
+   "swing": true,
+   "axis": "y",
+   "sign": -1,
+   "lamp": true
+  },
+  "roll": -0.0915
+ },
+ {
+  "id": "hammer_sweeper_1_warn",
+  "asset": "tf-sweeper-warn",
+  "position": [
+   -479.236,
+   18.937,
+   -218.422
+  ],
+  "yaw": 0.0998,
+  "environment_animation": {
+   "type": "timed",
+   "hazard": "hammer_sweeper_1",
+   "shadow": true,
+   "fixed": true
+  },
+  "roll": -0.038,
+  "pitch": -0.0833
+ },
+ {
+  "id": "hammer_sweeper_1_beacon",
+  "asset": "tf-beacon",
+  "position": [
+   -486.918,
+   20.172,
+   -208.032
+  ],
+  "yaw": 2.6834,
+  "scale": 1.5,
+  "environment_animation": {
+   "type": "timed",
+   "hazard": "hammer_sweeper_1",
+   "lamp": true,
+   "fixed": true
+  }
+ },
+ {
+  "id": "hammer_sweeper_2_iron",
+  "asset": "tf-hammer-sweeper",
+  "position": [
+   -401.924,
+   11.999,
+   -254.445
+  ],
+  "yaw": -0.3272,
+  "environment_animation": {
+   "type": "timed",
+   "hazard": "hammer_sweeper_2",
+   "swing": true,
+   "axis": "y",
+   "sign": 1
+  }
+ },
+ {
+  "id": "hammer_sweeper_2_heat",
+  "asset": "tf-sweeper-heat",
+  "position": [
+   -401.924,
+   11.999,
+   -254.445
+  ],
+  "yaw": -0.3272,
+  "environment_animation": {
+   "type": "timed",
+   "hazard": "hammer_sweeper_2",
+   "swing": true,
+   "axis": "y",
+   "sign": 1,
+   "lamp": true
+  }
+ },
+ {
+  "id": "hammer_sweeper_2_warn",
+  "asset": "tf-sweeper-warn",
+  "position": [
+   -401.924,
+   12.054,
+   -254.445
+  ],
+  "yaw": -0.4445,
+  "environment_animation": {
+   "type": "timed",
+   "hazard": "hammer_sweeper_2",
+   "shadow": true,
+   "fixed": true
+  }
+ },
+ {
+  "id": "hammer_sweeper_2_beacon",
+  "asset": "tf-beacon",
+  "position": [
+   -409.633,
+   12.074,
+   -252.384
+  ],
+  "yaw": 1.4835,
+  "scale": 1.5,
+  "environment_animation": {
+   "type": "timed",
+   "hazard": "hammer_sweeper_2",
    "lamp": true,
    "fixed": true
   }
@@ -357,6 +587,73 @@
   }
  },
  {
+  "id": "stormwalk_signal",
+  "asset": "tf-wind-lamp",
+  "position": [
+   -273.57,
+   23.672,
+   228.288
+  ],
+  "yaw": -2.3562,
+  "environment_animation": {
+   "type": "timed",
+   "hazard": "stormwalk_wind",
+   "lamp": true,
+   "fixed": true
+  }
+ },
+ {
+  "id": "stormwalk_sock_0",
+  "asset": "tf-wind-sock",
+  "position": [
+   -265.636,
+   33.382,
+   229.335
+  ],
+  "yaw": -0.7854,
+  "environment_animation": {
+   "type": "timed",
+   "hazard": "stormwalk_wind",
+   "swing": true,
+   "axis": "x",
+   "sign": -1
+  }
+ },
+ {
+  "id": "stormwalk_sock_1",
+  "asset": "tf-wind-sock",
+  "position": [
+   -272.523,
+   33.382,
+   236.222
+  ],
+  "yaw": -0.7854,
+  "environment_animation": {
+   "type": "timed",
+   "hazard": "stormwalk_wind",
+   "swing": true,
+   "axis": "x",
+   "sign": -1
+  }
+ },
+ {
+  "id": "stormwalk_gust",
+  "asset": "tf-wind-gust",
+  "position": [
+   -265.084,
+   23.081,
+   228.995
+  ],
+  "yaw": -0.7854,
+  "environment_animation": {
+   "type": "timed",
+   "hazard": "stormwalk_wind",
+   "grow": true,
+   "min": 0.001,
+   "travel": 11.0
+  }
+ },
+ {
   "id": "deck_climb_1",
   "asset": "crowd-tf-a",
   "position": [
@@ -364,18 +661,7 @@
    6.0,
    240.621
   ],
-  "yaw": -2.0944,
-  "environment_animation": {
-   "type": "oscillate",
-   "axis": "y",
-   "speed": 0.82,
-   "bpm_sync": true,
-   "amplitude": 0.075,
-   "music_gain": 1.5,
-   "phase": 0.0,
-   "cheer": 55.0,
-   "cheer_gain": 1.6
-  }
+  "yaw": -2.0944
  },
  {
   "id": "deck_finale_1",
@@ -385,18 +671,7 @@
    6.0,
    -326.859
   ],
-  "yaw": -0.9282,
-  "environment_animation": {
-   "type": "oscillate",
-   "axis": "y",
-   "speed": 0.86,
-   "bpm_sync": true,
-   "amplitude": 0.075,
-   "music_gain": 1.5,
-   "phase": 0.371,
-   "cheer": 55.0,
-   "cheer_gain": 1.6
-  }
+  "yaw": -0.9282
  },
  {
   "id": "crowd_1",
@@ -406,18 +681,7 @@
    0.0,
    60.25
   ],
-  "yaw": 1.5708,
-  "environment_animation": {
-   "type": "oscillate",
-   "axis": "y",
-   "speed": 0.9,
-   "bpm_sync": true,
-   "amplitude": 0.075,
-   "music_gain": 1.5,
-   "phase": 0.742,
-   "cheer": 55.0,
-   "cheer_gain": 1.6
-  }
+  "yaw": 1.5708
  },
  {
   "id": "crowd_2",
@@ -427,18 +691,7 @@
    0.0,
    94.25
   ],
-  "yaw": 1.5708,
-  "environment_animation": {
-   "type": "oscillate",
-   "axis": "y",
-   "speed": 0.94,
-   "bpm_sync": true,
-   "amplitude": 0.075,
-   "music_gain": 1.5,
-   "phase": 0.113,
-   "cheer": 55.0,
-   "cheer_gain": 1.6
-  }
+  "yaw": 1.5708
  },
  {
   "id": "crowd_3",
@@ -448,18 +701,7 @@
    0.0,
    162.25
   ],
-  "yaw": 1.5708,
-  "environment_animation": {
-   "type": "oscillate",
-   "axis": "y",
-   "speed": 0.98,
-   "bpm_sync": true,
-   "amplitude": 0.075,
-   "music_gain": 1.5,
-   "phase": 0.484,
-   "cheer": 55.0,
-   "cheer_gain": 1.6
-  }
+  "yaw": 1.5708
  },
  {
   "id": "crowd_4",
@@ -469,18 +711,7 @@
    0.0,
    -228.105
   ],
-  "yaw": 1.5708,
-  "environment_animation": {
-   "type": "oscillate",
-   "axis": "y",
-   "speed": 0.82,
-   "bpm_sync": true,
-   "amplitude": 0.075,
-   "music_gain": 1.5,
-   "phase": 0.855,
-   "cheer": 55.0,
-   "cheer_gain": 1.6
-  }
+  "yaw": 1.5708
  },
  {
   "id": "crowd_5",
@@ -490,18 +721,7 @@
    0.0,
    -194.105
   ],
-  "yaw": 1.5708,
-  "environment_animation": {
-   "type": "oscillate",
-   "axis": "y",
-   "speed": 0.86,
-   "bpm_sync": true,
-   "amplitude": 0.075,
-   "music_gain": 1.5,
-   "phase": 0.226,
-   "cheer": 55.0,
-   "cheer_gain": 1.6
-  }
+  "yaw": 1.5708
  },
  {
   "id": "crowd_6",
@@ -511,18 +731,7 @@
    0.0,
    -160.105
   ],
-  "yaw": 1.5708,
-  "environment_animation": {
-   "type": "oscillate",
-   "axis": "y",
-   "speed": 0.9,
-   "bpm_sync": true,
-   "amplitude": 0.075,
-   "music_gain": 1.5,
-   "phase": 0.597,
-   "cheer": 55.0,
-   "cheer_gain": 1.6
-  }
+  "yaw": 1.5708
  },
  {
   "id": "crowd_7",
@@ -532,18 +741,7 @@
    0.0,
    -126.105
   ],
-  "yaw": 1.5708,
-  "environment_animation": {
-   "type": "oscillate",
-   "axis": "y",
-   "speed": 0.94,
-   "bpm_sync": true,
-   "amplitude": 0.075,
-   "music_gain": 1.5,
-   "phase": 0.968,
-   "cheer": 55.0,
-   "cheer_gain": 1.6
-  }
+  "yaw": 1.5708
  },
  {
   "id": "crowd_8",
@@ -553,18 +751,117 @@
    0.0,
    -58.105
   ],
-  "yaw": 1.5708,
-  "environment_animation": {
-   "type": "oscillate",
-   "axis": "y",
-   "speed": 0.98,
-   "bpm_sync": true,
-   "amplitude": 0.075,
-   "music_gain": 1.5,
-   "phase": 0.339,
-   "cheer": 55.0,
-   "cheer_gain": 1.6
-  }
+  "yaw": 1.5708
+ },
+ {
+  "id": "main_stand_1_people",
+  "asset": "crowd-tf-stand-a",
+  "position": [
+   23.9,
+   0.0,
+   -18.2
+  ],
+  "yaw": -1.5708
+ },
+ {
+  "id": "main_stand_2_people",
+  "asset": "crowd-tf-stand-c",
+  "position": [
+   23.9,
+   0.0,
+   -39.05
+  ],
+  "yaw": -1.5708
+ },
+ {
+  "id": "main_stand_3_people",
+  "asset": "crowd-tf-stand-b",
+  "position": [
+   23.9,
+   0.0,
+   -59.9
+  ],
+  "yaw": -1.5708
+ },
+ {
+  "id": "main_stand_4_people",
+  "asset": "crowd-tf-stand-d",
+  "position": [
+   23.9,
+   0.0,
+   -80.75
+  ],
+  "yaw": -1.5708
+ },
+ {
+  "id": "main_stand_5_people",
+  "asset": "crowd-tf-stand-d",
+  "position": [
+   23.9,
+   0.0,
+   18.2
+  ],
+  "yaw": -1.5708
+ },
+ {
+  "id": "main_stand_6_people",
+  "asset": "crowd-tf-stand-b",
+  "position": [
+   23.9,
+   0.0,
+   39.05
+  ],
+  "yaw": -1.5708
+ },
+ {
+  "id": "main_stand_7_people",
+  "asset": "crowd-tf-stand-c",
+  "position": [
+   23.9,
+   0.0,
+   59.9
+  ],
+  "yaw": -1.5708
+ },
+ {
+  "id": "panorama_gallery_1_people",
+  "asset": "crowd-tf-gallery-a",
+  "position": [
+   -349.468,
+   28.5,
+   287.15
+  ],
+  "yaw": -3.8223
+ },
+ {
+  "id": "panorama_gallery_2_people",
+  "asset": "crowd-tf-gallery-b",
+  "position": [
+   -365.025,
+   28.5,
+   271.593
+  ],
+  "yaw": -4.0317
+ },
+ {
+  "id": "shield_arch_1_people",
+  "asset": "crowd-tf-deck-a",
+  "position": [
+   -408.779,
+   9.6,
+   -347.331
+  ],
+  "yaw": 5.9996
+ },
+ {
+  "id": "shield_arch_2_people",
+  "asset": "crowd-tf-deck-b",
+  "position": [
+   -344.204,
+   9.6,
+   -315.486
+  ],
+  "yaw": 5.6505
  },
  {
   "id": "flag_0",
@@ -572,7 +869,7 @@
   "position": [
    16.2,
    0.0,
-   52.25
+   94.25
   ],
   "yaw": 0.0,
   "environment_animation": {
@@ -588,7 +885,7 @@
   "asset": "tf-windsock",
   "position": [
    -22.084,
-   5.391,
+   4.272,
    262.974
   ],
   "yaw": -0.989,
@@ -605,7 +902,7 @@
   "asset": "tf-windsock",
   "position": [
    -119.561,
-   13.642,
+   12.757,
    276.062
   ],
   "yaw": 1.5334,
@@ -656,7 +953,7 @@
   "asset": "tf-windsock",
   "position": [
    -413.708,
-   24.48,
+   24.234,
    144.888
   ],
   "yaw": -1.309,
@@ -673,7 +970,7 @@
   "asset": "tf-windsock",
   "position": [
    -501.49,
-   27.647,
+   27.854,
    102.771
   ],
   "yaw": 0.859,
@@ -690,7 +987,7 @@
   "asset": "tf-windsock",
   "position": [
    -518.379,
-   23.969,
+   24.684,
    -176.073
   ],
   "yaw": 2.3562,
@@ -707,7 +1004,7 @@
   "asset": "tf-windsock",
   "position": [
    -436.732,
-   14.845,
+   14.592,
    -241.658
   ],
   "yaw": 5.3014,
@@ -758,7 +1055,7 @@
   "asset": "tf-windsock",
   "position": [
    -197.127,
-   8.08,
+   8.434,
    -346.578
   ],
   "yaw": 1.428,
@@ -775,7 +1072,7 @@
   "asset": "tf-windsock",
   "position": [
    -109.773,
-   2.272,
+   1.641,
    -321.803
   ],
   "yaw": 4.2761,
@@ -1596,9 +1893,9 @@
   "id": "deco_1",
   "asset": "gear-wheel",
   "position": [
-   -533.161,
+   -522.469,
    35.199,
-   -6.381
+   -11.829
   ],
   "yaw": 0.4712,
   "environment_animation": {
@@ -1613,11 +1910,11 @@
   "id": "deco_2",
   "asset": "gear-wheel",
   "position": [
-   -522.469,
+   -489.349,
    35.199,
-   -11.829
+   -17.112
   ],
-  "yaw": 0.4712,
+  "yaw": 4.5902,
   "environment_animation": {
    "type": "rotate",
    "axis": "z",
@@ -1630,11 +1927,11 @@
   "id": "deco_3",
   "asset": "gear-wheel",
   "position": [
-   -489.349,
+   -489.076,
    35.199,
-   -17.112
+   -32.239
   ],
-  "yaw": 4.5902,
+  "yaw": -1.4486,
   "environment_animation": {
    "type": "rotate",
    "axis": "z",
@@ -1647,11 +1944,11 @@
   "id": "deco_4",
   "asset": "gear-wheel",
   "position": [
-   -489.076,
+   -531.162,
    35.199,
-   -32.239
+   -44.178
   ],
-  "yaw": -1.4486,
+  "yaw": -3.6128,
   "environment_animation": {
    "type": "rotate",
    "axis": "z",
@@ -1664,11 +1961,11 @@
   "id": "deco_5",
   "asset": "gear-wheel",
   "position": [
-   -531.162,
+   -552.16,
    35.199,
-   -44.178
+   -69.313
   ],
-  "yaw": -3.6128,
+  "yaw": -4.3459,
   "environment_animation": {
    "type": "rotate",
    "axis": "z",
@@ -1681,9 +1978,9 @@
   "id": "deco_6",
   "asset": "robot-arm",
   "position": [
-   -551.562,
+   -559.662,
    30.0,
-   -7.407
+   -0.007
   ],
   "yaw": 1.5708,
   "environment_animation": {
@@ -1699,9 +1996,9 @@
   "id": "deco_7",
   "asset": "robot-arm",
   "position": [
-   -551.562,
+   -559.662,
    30.0,
-   -27.407
+   -12.107
   ],
   "yaw": 1.5708,
   "environment_animation": {
@@ -1719,7 +2016,7 @@
   "position": [
    -52.5,
    0.0,
-   -42.901
+   -42.899
   ],
   "yaw": 1.5708,
   "environment_animation": {
@@ -1737,7 +2034,7 @@
   "position": [
    -52.5,
    0.0,
-   -32.901
+   -32.899
   ],
   "yaw": 1.5708,
   "environment_animation": {
@@ -1755,7 +2052,7 @@
   "position": [
    -52.5,
    0.0,
-   -22.901
+   -22.899
   ],
   "yaw": 1.5708,
   "environment_animation": {
@@ -1773,7 +2070,7 @@
   "position": [
    -52.5,
    0.0,
-   -12.901
+   -12.899
   ],
   "yaw": 1.5708,
   "environment_animation": {
@@ -1791,7 +2088,7 @@
   "position": [
    -52.5,
    0.0,
-   -2.901
+   -2.899
   ],
   "yaw": 1.5708,
   "environment_animation": {
@@ -1809,7 +2106,7 @@
   "position": [
    -52.5,
    0.0,
-   7.099
+   7.101
   ],
   "yaw": 1.5708,
   "environment_animation": {
@@ -1827,7 +2124,7 @@
   "position": [
    -52.5,
    0.0,
-   17.099
+   17.101
   ],
   "yaw": 1.5708,
   "environment_animation": {
@@ -1845,7 +2142,7 @@
   "position": [
    -52.5,
    0.0,
-   27.099
+   27.101
   ],
   "yaw": 1.5708,
   "environment_animation": {
@@ -1863,7 +2160,7 @@
   "position": [
    -52.5,
    0.0,
-   37.099
+   37.101
   ],
   "yaw": 1.5708,
   "environment_animation": {
@@ -1881,7 +2178,7 @@
   "position": [
    -52.5,
    0.0,
-   47.099
+   47.101
   ],
   "yaw": 1.5708,
   "environment_animation": {
@@ -1899,7 +2196,7 @@
   "position": [
    -52.5,
    0.0,
-   57.099
+   57.101
   ],
   "yaw": 1.5708,
   "environment_animation": {
@@ -1917,7 +2214,7 @@
   "position": [
    -52.5,
    0.0,
-   67.099
+   67.101
   ],
   "yaw": 1.5708,
   "environment_animation": {
@@ -1934,8 +2231,8 @@
   "asset": "vent-rotor",
   "position": [
    -57.3,
-   7.1,
-   -41.001
+   7.45,
+   -43.499
   ],
   "yaw": 0.0,
   "environment_animation": {
@@ -1952,8 +2249,8 @@
   "asset": "vent-rotor",
   "position": [
    -57.3,
-   7.1,
-   -11.001
+   7.45,
+   -13.499
   ],
   "yaw": 0.0,
   "environment_animation": {
@@ -1970,8 +2267,8 @@
   "asset": "vent-rotor",
   "position": [
    -57.3,
-   7.1,
-   18.999
+   7.45,
+   16.501
   ],
   "yaw": 0.0,
   "environment_animation": {
@@ -1988,8 +2285,8 @@
   "asset": "vent-rotor",
   "position": [
    -57.3,
-   7.1,
-   48.999
+   7.45,
+   46.501
   ],
   "yaw": 0.0,
   "environment_animation": {

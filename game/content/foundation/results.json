@@ -56,35 +56,49 @@
     },
     {
       "id": "backstage_cut_completion",
-      "name": "Backstage Cut",
+      "name": "Backstage Bridge",
       "points": 200,
       "condition": "route",
       "target": "backstage_cut"
     },
     {
       "id": "amp_cut_completion",
-      "name": "Amp Cut",
+      "name": "Foundry Lane",
       "points": 150,
       "condition": "route",
       "target": "amp_cut"
     },
     {
+      "id": "backstage_step_completion",
+      "name": "Backstage Step",
+      "points": 200,
+      "condition": "route",
+      "target": "backstage_step"
+    },
+    {
       "id": "catwalk_cut_completion",
-      "name": "Catwalk Cut",
+      "name": "Overdrive Deck",
       "points": 200,
       "condition": "route",
       "target": "catwalk_cut"
     },
     {
+      "id": "cutline_alley_completion",
+      "name": "Cutline Alley",
+      "points": 150,
+      "condition": "route",
+      "target": "cutline_alley"
+    },
+    {
       "id": "broken_bridge_completion",
-      "name": "Broken Bridge",
+      "name": "Stormwalk Connector",
       "points": 250,
       "condition": "route",
       "target": "broken_bridge"
     },
     {
       "id": "furnace_cut_completion",
-      "name": "Furnace Cut",
+      "name": "Anvil Passage",
       "points": 200,
       "condition": "route",
       "target": "furnace_cut"
@@ -98,14 +112,14 @@
     },
     {
       "id": "cloister_cut_completion",
-      "name": "Cloister Cut",
+      "name": "Crypt Passage",
       "points": 200,
       "condition": "route",
       "target": "cloister_cut"
     },
     {
       "id": "broken_gallery_completion",
-      "name": "Broken Gallery",
+      "name": "Choir Gallery",
       "points": 250,
       "condition": "route",
       "target": "broken_gallery"

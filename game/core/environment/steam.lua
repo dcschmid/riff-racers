@@ -1,5 +1,5 @@
 -- Steam impulses at the vent stacks of a track (Sprint 3, AP-15; docs/engineering/vfx-sprint-3/04-metal-world-effects.md, Thunderforge): a track's atmosphere profile (vfx.json
--- `tracks.<id>.atmosphere.steam`) names timed `burst` hazards (a steam vent) and the landmark that is their stack (Thunderforge: `tf-vent-stack`, 14 m beside the road at the vent's node). This module
+-- `tracks.<id>.atmosphere.steam`) names timed hazards (a steam vent: `burst` on Frostfire Run, `grate` on Thunderforge since Sprint 6 T04-T10) and the landmark that is their stack (Thunderforge: `tf-vent-stack`, behind the barrier beside the road at the vent's node; what its nozzles blow over the road is another thing, game/render/steam.vp). This module
 -- resolves, from the track's own data, WHERE a puff may come from: the top of the stack that stands within `within` metres of the hazard's node. A hazard without a stack of that kind beside it gets
 -- no source: there are no free-floating emitters. game/core/environment/fx.lua plays the puff (the existing one-shot dust effect, tinted pale) when the hazard's burst begins, from the same pure race-clock
 -- cycle (game/core/track/gimmicks.lua) that the hazard's jets and its collision use.

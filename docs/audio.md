@@ -135,6 +135,19 @@ graph. A manifest checks recipe/DSP hashes and output bytes; bit-exact OGG encod
 keeps repeated processing reproducible with the same toolchain. No track geometry edits
 or asset/collision rebuild were required.
 
+### Sounds computed by the project (SOUND-01, 2026-12-23)
+
+Forty-five sounds are not cut from recordings but computed: race calls, the start, sustain, charge stages and end of a
+drift, boost, jump and landings, scrape, groove, amplify, solo, shortcut, water and rain, the five ambience beds and the menu. `tools/audio_pipeline/riff_synth.py`
+holds the instruments (plucked string, amplifier, drums, cymbals, metal bodies, wind, water, fire),
+`riff_voices.py` one function per sound. A recipe with `"synth": "riff"` names its `voice`, the export peak and, in
+`layers`, the CC0 recordings a voice mixes in (the landings, two ends, the audience of solo and shortcut). Every part has its own seed, so a recipe gives
+the same samples each time. `peak_db` is set so that a sound is as loud as the one it replaced, which is how the owner
+compared them. The choice is in `docs/engineering/audio-sprint-4/listening-approvals.json` (sets
+`sound-01-listening-1` and `sound-01-listening-2`).
+
+`./tools/audio` needs scipy and soundfile: `.cache/ui-qa/bin/python tools/audio process --only <part of the path>`.
+
 ## Legacy Mureka metadata boundary
 
 `audio.hooks` accepts optional callbacks named menu, world_preview, race,

@@ -11,7 +11,7 @@ Everything is positioned by node marks, so retuning a section moves its gates, p
 A nave 0..2, B apse / upper gallery 9..11, C cloister 5, D lower ruin yard (the Ruin Gap lies above it), E bell tower 16.
 """
 import math
-from layout_path import Path as Line
+from layout_path import Path as Line, ease_grade
 import pit_data
 from tracks import cathedral_cuts as cuts
 from tracks import cathedral_pit
@@ -40,7 +40,18 @@ SKYLINE = False
 DISTANT_RIGS = False
 GROUND_MARGIN = 220.0
 BPM = 74
-
+# C03-T01: grade profile. The generator lays every climb and descent as a straight rise per run, so the road changed its slope in one node (up to 8.6 percentage points at the tower
+# drop, 6.1 at the foot of the final descent, 5.0 at the cloister mouth and at both ends of the gallery climb). Each window below re-profiles only the heights between two nodes
+# (`first`/`last`: offsets from a mark, or None for a node counted while building): grade 0 -> G over `ramp` m, constant G, G -> 0. Plan, node count, widths, caps and the heights at the
+# window ends (the gates, ramps, hazards, forks and landing zones stand outside or on those ends) stay as they were.
+RING_WIDTH = 16.0       # the Cloister ring (R 24, cap 20) was 14 m, the narrowest road of the lap. In the 12-kart race (C03-T01, seed 731) the wall contacts of the field sat at its mouth (node 123: 1 of 3, then 2 of 3, always
+                        # at 24-25 m/s into the 20 m/s corner, on the outside of the bend); two metres more give the field room to run wide. The centre line, the cut and the gates stay
+HEIGHT_EASE = (('transept', 'nave_end', 8, 'nave_end', 21, 12.0),            # the 0.7 -> 5.0 -> 1.9 % kink in the first bends (0.3 m of rise)
+               ('cloister_mouth', 'cloister_entry', -14, 'cloister_entry', 0, 24.0),  # -2.0 -> -4.0 -> -2.3 -> -5.0 -> 0 % into the ring; ends ON cloister_entry (the ring is one level, tests/cathedral_circuit.lua)
+               ('gallery_climb', 'gallery_entry', -12, 'gallery_entry', 0, 30.0),     # 1.6 -> 5.0 -> 0 % at the fork of the Broken Gallery
+               ('plateau_climb', 'gallery_exit', 0, 'plateau_top', 0, 30.0),           # 0 -> 4.0 -> 1.7 % up onto the plateau
+               ('tower_drop', 'tower_gallery', -4, 'jump_ramp', -3, 28.0),             # the drop off the plateau: 0 -> -8.6 -> 0 % in one node each; the Bell Tower approach stays flat
+               ('final_descent', 'jump_landing', 0, 'west_run_end', 0, 30.0))          # -5.0 % flank, then -6.1 % to a flat in one node
 
 def build(free):
     """Clockwise double spiral around the cathedral: the nave, the west and north outside, the apse, back through the middle (south transept,
@@ -75,9 +86,9 @@ def build(free):
     p.straight(20, 15, 22, rise=-1.0)
     p.mark('cloister_entry')
     # CLOISTER: the ring around the courtyard (the cut crosses it), flat
-    p.arc(-72, 24, 14, 20, section='cloister')
-    p.arc(144, 24, 14, 20, drift=True)
-    p.arc(-72, 24, 14, 20)
+    p.arc(-72, 24, RING_WIDTH, 20, section='cloister')
+    p.arc(144, 24, RING_WIDTH, 20, drift=True)
+    p.arc(-72, 24, RING_WIDTH, 20)
     p.mark('cloister_exit')
     # RUINED GALLERY: the U-turn east, then the north leg: the climb and the Broken Gallery loop
     p.arc(-90, 36, 15, 21, section='ruined_gallery', rise=1.0)
@@ -93,6 +104,7 @@ def build(free):
     p.straight(50, 15, 23, rise=2.0)
     # the north-east corner: the tower rises over the inside of the bend
     p.arc(90, 38, 15, 21, rise=1.0)
+    plateau_top = len(p.nodes)                                                 # the plateau height is reached here
     p.straight(24, 15, 22)
     p.arc(90, 38, 15, 21, drift=True)
     # the RUIN GAP: a flat plateau down the top of the east flank, twin ramps and a long landing
@@ -119,6 +131,7 @@ def build(free):
     # the knife chicane and the last corner onto the nave straight
     p.arc(90, 45, 16, 25, section='final_nave', rise=-2.4)
     p.straight(west_run, 18, 28, rise=-p.y)
+    west_run_end = len(p.nodes)                                                # ground level is reached here
     p.arc(-20, 80, 18, 26, step=10.0)
     p.arc(20, 80, 18, 26, step=10.0)
     p.straight(24, 18, 25)
@@ -128,6 +141,11 @@ def build(free):
     p.straight(16, 18, 22)
     p.arc(90 + closing, 40, 20, 22)
     p.straight(42, 22, 24, section='pit')
+    local = dict(plateau_top=plateau_top, west_run_end=west_run_end)
+    for name, a, da, b, db, ramp in HEIGHT_EASE:
+        first, last = (local.get(a) or p.marks[a]) + da, (local.get(b) or p.marks[b]) + db
+        window = p.nodes[first - 1:last]
+        ease_grade(window, window[0]['y'] - window[-1]['y'], ramp)
     return p
 
 
@@ -159,6 +177,8 @@ def features(ctx):
             dict(id='cloister_boost', node=m['cloister_exit'] + 6, radius=4, strength=8, duration=.9),
             dict(id='flank_boost', node=m['gap_end'] - 2, radius=5, strength=8, duration=1.0),
             dict(id='final_boost', node=m['finale_chicane'] + 3, radius=4, strength=9, duration=1.0)]
+    # C03-T01 tried two rectangular decision pads (outside of the Apse sweep, node 75 offset -7; right edge of the west run, node 343 offset +6, 9 x 3.6 m, strength 10 for 1.0 s). In the 12-kart race (seed 731)
+    # they cost the clean result: spread 16.0 -> 29-31 s, one reset, three wall contacts (two at the debris of node 180) and two runs that no longer matched. Removed again; the decisions belong to T10.
     gap, bell = m['gap_ramp'], m['jump_ramp']
     # RUIN GAP: a wide safe ramp on the left, a narrow high one on the right with a perfect-landing strip; the plateau stands on the viaduct above the flooded yard
     # BELL TOWER JUMP: the sides swap and the risk ramp is higher, the drop before it gives the speed
@@ -181,7 +201,11 @@ def features(ctx):
         boost_pads=pads, ramps=ramps, landing_zones=landing, shortcuts=[cloister, gallery], pitlane=pit['pitlane'], gate_spans=pit['gate_spans'],
         music_triggers=[dict(id='apse_marker', node=m['transept_end'], event='grand_apse_approach'), dict(id='bell_marker', node=m['tower_gallery'], event='bell_tower_approach')],
         extra_respawns={'transept_mid': ctx.node_after(m['nave_end'], 100.0), 'gap_landing': gap + 9, 'bell_landing': bell + 9, 'cloister_mid': (m['cloister_entry'] + m['cloister_exit']) // 2,
-                        'gallery_mid': (m['gallery_entry'] + m['gallery_exit']) // 2, 'tower_top': m['tower_gallery'], 'apse_top': m['apse_end'] - 30},
+                        'gallery_mid': (m['gallery_entry'] + m['gallery_exit']) // 2, 'tower_top': m['tower_gallery'], 'apse_top': m['apse_end'] - 30,
+                        # C03-T10: the second Stage Fog field (node 243) lies in the only mid-interval respawn of gate 15 -> gate 16 (node 238, dropped by `respawn_avoid`); the run-up point stands 8 nodes before the field
+                        'fog_run': traps.fog_run_node(hazards),
+                        # C03-T11: the Organ Shutters' window (node - 6 .. node + 2) holds the only mid-interval respawn of gate 330 -> gate 346 (338): the run-up point stands 8 nodes before the pair
+                        'shutter_run': traps.shutter_run_node(hazards)},
         palette=dict(asphalt=[.27, .28, .36], curb_a=[.60, .56, .68], curb_b=[.26, .26, .36], ground=[.13, .13, .17],
                      deck=[.17, .17, .24], dash=[.78, .70, .52], pier=[.30, .29, .36], fascia=[.15, .14, .21],
                      # route deck / ramp surfaces: weathered stone with warm gold edges and a pale centre mark (the ramp deck is the stone of the road, so a ramp grows out of the paving instead of lying on it as a dark plank)

@@ -1,0 +1,15 @@
+dry  mean 294.17 s  finished 36/36  walls 0  recoveries 0  spins 0  speed on the ice lake 25.99 m/s
+wet  mean 309.70 s  finished 36/36  walls 0  recoveries 0  spins 0  speed on the ice lake 24.70 m/s
+RIFF_PIT state=PIT_REQUESTED driver=3
+RIFF_PIT state=PIT_REQUESTED driver=3
+RIFF_PIT state=PIT_ENTRY s=0.0 bay=0
+RIFF_PIT state=PIT_SPEED_LIMITED s=41.1 bay=0
+RIFF_PIT state=PIT_APPROACH s=41.4 bay=1
+RIFF_PIT state=PIT_STOPPED s=97.3 bay=1
+RIFF_PIT state=PIT_SERVICING s=97.3 bay=1
+RIFF_PIT service=tyres compound=dry from=snow lap=0 damage=0.40
+RIFF_PIT state=PIT_RELEASE s=97.3 bay=1
+RIFF_PIT state=PIT_EXIT s=103.8 bay=1
+RIFF_PIT state=PIT_MERGE s=218.8 bay=1
+RIFF_PIT state=RACING released lap=1
+snow mean 306.92 s  finished 36/36  walls 0  recoveries 0  spins 0  speed on the ice lake 24.86 m/s

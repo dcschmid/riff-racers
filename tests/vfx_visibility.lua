@@ -25,8 +25,8 @@ for _,id in ipairs(TRACKS) do
     end
     check(o.things>=60,id..": the census found its decorative things ("..o.things..")")
 end
--- the shortcut routes with a ramp of their own (the `ramps` entries that name a `route`): one on each track but Iron Chorus
-local ROUTE_RAMP={razorline_riot=1,cathedral_of_ash=1,machine_reign=1,frostfire_run=1,iron_chorus=0}
+-- the shortcut routes with a ramp of their own (the `ramps` entries that name a `route`): one on each track (Iron Chorus since Sprint 6 I01-T08: the Backstage Step's step_kicker)
+local ROUTE_RAMP={razorline_riot=1,cathedral_of_ash=1,machine_reign=1,frostfire_run=1,iron_chorus=1}
 for _,id in ipairs(TRACKS) do
     local n=0
     for _,f in ipairs(by[id].features) do if f.kind=="route_ramp" then n=n+1 end end
@@ -47,9 +47,18 @@ end
 local ALLOWED={
     -- the ramps and exits of the shortcut routes are narrow decks (5.8 to 9 m) with a gap in them: the flame towers stand beside the deck by design (Razorline's Catwalk Cut: the towers flank the landing deck
     -- 2.7 to 3 m outside its edge, the fire pit lies 4 m BELOW the gap, `over` 22 at -4 m: not at deck height; Frostfire Run's Hellfire Leap is named after the flames at its sides)
-    ["razorline_riot:route_ramp:cut_kicker"]={over_low=0,at_edge=10},
+    -- (11, was 10, since the twelve-bay pit lane: the same flame towers stand there; the inner core of a small flame goes to every third one by its running number, which moved by one)
+    ["razorline_riot:route_ramp:cut_kicker"]={over_low=0,at_edge=11},
     ["frostfire_run:route_ramp:leap_kicker"]={over_low=0,at_edge=7},
     ["frostfire_run:route_exit:hellfire_leap"]={over_low=0,at_edge=1},
+    -- Sprint 6 I01-T10: the first Hot Grate lies on the apex of the first bend of the guitar S, 18 m behind the two flame torches of the headstock (flame_26/27 with their embers and smoke,
+    -- 10.4 m up on the pegs, 2.2 m outside the road edge). The grate's warning is the glow on the road and the beacon on the barrier below them; the engine pictures (chase camera on the
+    -- crest, I01_T10_evidence/after/g_chase189-*) show the plate and the beacon clear of the flames
+    ["iron_chorus:hazard:hot_grate_1"]={over_low=0,at_edge=8},
+    -- Sprint 6 R02-T10: the second Gravel & Dust field (gravel_dust_2, on the left edge of the bridge's second bend exit) lies 13 m behind flame_19, the torch of the bend board that stands beside the deck
+    -- 1.9 m outside its edge and 6.4 m up (with its embers and smoke). It is the track's own bend signage, not decoration over the road: the field's slabs lie in front of it on the deck and its
+    -- warning is the amber outline and the beacon on the barrier (engine pictures: R02_T10_evidence/after/1280x720/over2-*, approach2-*); the first field has nothing near it
+    ["razorline_riot:hazard:gravel_dust_2"]={over_low=0,at_edge=3},
 }
 for key,got in pairs(KNOWN) do
     local want=ALLOWED[key]

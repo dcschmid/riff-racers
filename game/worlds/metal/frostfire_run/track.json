@@ -3024,7 +3024,7 @@
    "ai_trait": "risk_tolerance",
    "entry_u": 0.9,
    "entry_width": 11.5,
-   "confirm_gate": 4,
+   "confirm_gate": 9,
    "ai_hint": {
     "risk": 0.4,
     "time_gain": 1.1
@@ -3737,73 +3737,122 @@
     "right": 4.0
    },
    {
-    "x": -32.981,
-    "z": -82.479,
+    "x": -33.096,
+    "z": -82.384,
     "speed": 14.0,
     "left": 4.0,
     "right": 4.0
    },
    {
-    "x": -35.761,
-    "z": -79.898,
+    "x": -35.965,
+    "z": -79.681,
     "speed": 14.0,
     "left": 4.0,
     "right": 4.0
    },
    {
-    "x": -38.193,
-    "z": -76.986,
+    "x": -38.455,
+    "z": -76.624,
     "speed": 14.0,
     "left": 4.0,
     "right": 4.0
    },
    {
-    "x": -40.239,
-    "z": -73.791,
+    "x": -40.522,
+    "z": -73.267,
     "speed": 14.0,
     "left": 4.0,
     "right": 4.0
    },
    {
-    "x": -41.864,
-    "z": -70.364,
+    "x": -42.132,
+    "z": -69.668,
     "speed": 14.0,
     "left": 4.0,
     "right": 4.0
    },
    {
-    "x": -43.044,
-    "z": -66.759,
+    "x": -43.255,
+    "z": -65.89,
     "speed": 14.0,
     "left": 4.0,
     "right": 4.0
    },
    {
-    "x": -43.76,
-    "z": -63.033,
+    "x": -43.874,
+    "z": -61.996,
     "speed": 14.0,
     "left": 4.0,
+    "right": 4.0
+   },
+   {
+    "x": -43.968,
+    "z": -60.623,
+    "speed": 14.0,
+    "left": 4.49,
     "right": 4.0
    },
    {
     "x": -44.0,
     "z": -59.247,
     "speed": 14.0,
-    "left": 4.0,
+    "left": 4.99,
+    "right": 4.0
+   },
+   {
+    "x": -44.0,
+    "z": -57.775,
+    "speed": 14.0,
+    "left": 5.52,
+    "right": 4.0
+   },
+   {
+    "x": -44.0,
+    "z": -56.303,
+    "speed": 14.0,
+    "left": 6.04,
     "right": 4.0
    },
    {
     "x": -44.0,
     "z": -54.831,
     "speed": 14.0,
-    "left": 4.0,
+    "left": 6.57,
+    "right": 4.0
+   },
+   {
+    "x": -44.0,
+    "z": -53.36,
+    "speed": 14.0,
+    "left": 7.1,
+    "right": 4.0
+   },
+   {
+    "x": -44.0,
+    "z": -51.888,
+    "speed": 14.0,
+    "left": 7.63,
     "right": 4.0
    },
    {
     "x": -44.0,
     "z": -50.416,
     "speed": 14.0,
-    "left": 4.0,
+    "left": 8.15,
+    "right": 4.0
+   },
+   {
+    "x": -44.0,
+    "z": -48.944,
+    "speed": 14.0,
+    "left": 8.68,
+    "right": 4.0
+   },
+   {
+    "x": -44.0,
+    "z": -47.472,
+    "speed": 14.0,
+    "left": 9.2,
     "right": 4.0
    },
    {
@@ -3978,89 +4027,124 @@
     "x": -44.0,
     "z": 74.0,
     "speed": 11.0,
-    "left": 4.0,
+    "left": 9.2,
     "right": 4.0
    },
    {
     "x": -44.0,
-    "z": 78.0,
+    "z": 75.6,
     "speed": 15.0,
-    "left": 4.0,
+    "left": 8.51,
+    "right": 4.0
+   },
+   {
+    "x": -44.0,
+    "z": 77.2,
+    "speed": 15.0,
+    "left": 7.81,
+    "right": 4.0
+   },
+   {
+    "x": -44.0,
+    "z": 78.8,
+    "speed": 15.0,
+    "left": 7.12,
+    "right": 4.0
+   },
+   {
+    "x": -44.0,
+    "z": 80.4,
+    "speed": 15.0,
+    "left": 6.43,
     "right": 4.0
    },
    {
     "x": -44.0,
     "z": 82.0,
     "speed": 15.0,
-    "left": 4.0,
+    "left": 5.73,
     "right": 4.0
    },
    {
-    "x": -43.821,
-    "z": 86.011,
+    "x": -43.98,
+    "z": 83.333,
+    "speed": 15.0,
+    "left": 5.16,
+    "right": 4.0
+   },
+   {
+    "x": -43.921,
+    "z": 84.665,
+    "speed": 15.0,
+    "left": 4.58,
+    "right": 4.0
+   },
+   {
+    "x": -43.822,
+    "z": 85.995,
     "speed": 15.0,
     "left": 4.0,
     "right": 4.0
    },
    {
-    "x": -43.285,
-    "z": 89.99,
+    "x": -43.288,
+    "z": 89.976,
     "speed": 15.0,
     "left": 4.0,
     "right": 4.0
    },
    {
-    "x": -42.397,
-    "z": 93.905,
+    "x": -42.4,
+    "z": 93.893,
     "speed": 15.0,
     "left": 4.0,
     "right": 4.0
    },
    {
-    "x": -41.163,
-    "z": 97.726,
+    "x": -41.167,
+    "z": 97.715,
     "speed": 15.0,
     "left": 4.0,
     "right": 4.0
    },
    {
-    "x": -39.593,
-    "z": 101.422,
+    "x": -39.597,
+    "z": 101.413,
     "speed": 15.0,
     "left": 4.0,
     "right": 4.0
    },
    {
-    "x": -37.7,
-    "z": 104.963,
+    "x": -37.705,
+    "z": 104.956,
     "speed": 15.0,
     "left": 4.0,
     "right": 4.0
    },
    {
-    "x": -35.5,
-    "z": 108.321,
+    "x": -35.503,
+    "z": 108.315,
     "speed": 15.0,
     "left": 4.0,
     "right": 4.0
    },
    {
-    "x": -33.008,
-    "z": 111.469,
+    "x": -33.012,
+    "z": 111.465,
     "speed": 15.0,
     "left": 4.0,
     "right": 4.0
    },
    {
-    "x": -30.246,
-    "z": 114.383,
+    "x": -30.249,
+    "z": 114.381,
     "speed": 15.0,
     "left": 4.0,
     "right": 4.0
    },
    {
-    "x": -27.236,
-    "z": 117.039,
+    "x": -27.237,
+    "z": 117.038,
     "speed": 15.0,
     "left": 4.0,
     "right": 4.0
@@ -4168,40 +4252,52 @@
       -82.889
      ],
      [
-      -27.42,
-      -80.993
+      -27.413,
+      -80.997
      ],
      [
-      -30.165,
-      -79.033
+      -30.263,
+      -78.952
      ],
      [
-      -32.533,
-      -76.835
+      -32.707,
+      -76.65
      ],
      [
-      -34.604,
-      -74.355
+      -34.827,
+      -74.047
      ],
      [
-      -36.347,
-      -71.633
+      -36.588,
+      -71.187
      ],
      [
-      -37.731,
-      -68.715
+      -37.959,
+      -68.122
      ],
      [
-      -38.736,
-      -65.645
+      -38.915,
+      -64.905
      ],
      [
-      -39.346,
-      -62.471
+      -39.464,
+      -61.399
      ],
      [
-      -39.552,
-      -59.117
+      -39.523,
+      -60.419
+     ],
+     [
+      -39.55,
+      -59.197
+     ],
+     [
+      -39.55,
+      -57.775
+     ],
+     [
+      -39.55,
+      -56.303
      ],
      [
       -39.55,
@@ -4209,7 +4305,23 @@
      ],
      [
       -39.55,
+      -53.36
+     ],
+     [
+      -39.55,
+      -51.888
+     ],
+     [
+      -39.55,
       -50.416
+     ],
+     [
+      -39.55,
+      -48.944
+     ],
+     [
+      -39.55,
+      -47.472
      ],
      [
       -39.55,
@@ -4313,51 +4425,71 @@
      ],
      [
       -39.55,
-      78.0
+      75.6
      ],
      [
-      -39.551,
-      81.901
+      -39.55,
+      77.2
      ],
      [
-      -39.389,
-      85.614
+      -39.55,
+      78.8
      ],
      [
-      -38.906,
-      89.2
+      -39.55,
+      80.4
      ],
      [
-      -38.106,
-      92.728
+      -39.55,
+      81.97
      ],
      [
-      -36.994,
-      96.171
+      -39.532,
+      83.201
      ],
      [
-      -35.579,
-      99.501
+      -39.479,
+      84.401
      ],
      [
-      -33.873,
-      102.692
+      -39.403,
+      85.468
      ],
      [
-      -31.891,
-      105.718
+      -38.908,
+      89.187
      ],
      [
-      -29.645,
-      108.554
+      -38.108,
+      92.717
      ],
      [
-      -27.156,
-      111.181
+      -36.997,
+      96.161
      ],
      [
-      -24.444,
-      113.574
+      -35.582,
+      99.494
+     ],
+     [
+      -33.878,
+      102.686
+     ],
+     [
+      -31.893,
+      105.712
+     ],
+     [
+      -29.648,
+      108.552
+     ],
+     [
+      -27.159,
+      111.179
+     ],
+     [
+      -24.445,
+      113.573
      ],
      [
       -21.365,
@@ -4398,52 +4530,76 @@
       -90.437
      ],
      [
-      -32.376,
-      -88.385
+      -32.383,
+      -88.381
      ],
      [
-      -35.797,
-      -85.925
+      -35.929,
+      -85.816
      ],
      [
-      -38.989,
-      -82.961
+      -39.223,
+      -82.712
      ],
      [
-      -41.782,
-      -79.617
+      -42.083,
+      -79.201
      ],
      [
-      -44.131,
-      -75.949
+      -44.456,
+      -75.347
      ],
      [
-      -45.997,
-      -72.013
+      -46.305,
+      -71.214
      ],
      [
-      -47.352,
-      -67.873
+      -47.595,
+      -66.875
      ],
      [
-      -48.174,
-      -63.595
+      -48.284,
+      -62.593
      ],
      [
-      -48.448,
-      -59.377
+      -48.413,
+      -60.827
      ],
      [
-      -48.45,
+      -48.94,
+      -59.303
+     ],
+     [
+      -49.44,
+      -57.775
+     ],
+     [
+      -49.97,
+      -56.303
+     ],
+     [
+      -50.49,
       -54.831
      ],
      [
-      -48.45,
+      -51.02,
+      -53.36
+     ],
+     [
+      -51.55,
+      -51.888
+     ],
+     [
+      -52.08,
       -50.416
      ],
      [
-      -48.45,
-      -46.0
+      -52.6,
+      -48.944
+     ],
+     [
+      -53.13,
+      -47.472
      ],
      [
       -53.65,
@@ -4546,56 +4702,72 @@
       74.0
      ],
      [
-      -48.45,
-      74.0
+      -52.96,
+      75.6
      ],
      [
-      -48.45,
-      78.0
+      -52.26,
+      77.2
      ],
      [
-      -48.449,
-      82.099
+      -51.57,
+      78.8
      ],
      [
-      -48.253,
-      86.408
+      -50.88,
+      80.4
      ],
      [
-      -47.664,
-      90.78
+      -50.18,
+      82.042
      ],
      [
-      -46.688,
-      95.082
+      -49.588,
+      83.499
      ],
      [
-      -45.332,
-      99.281
+      -48.942,
+      84.963
      ],
      [
-      -43.607,
-      103.343
+      -48.241,
+      86.522
      ],
      [
-      -41.527,
-      107.234
+      -47.668,
+      90.765
      ],
      [
-      -39.109,
-      110.924
+      -46.692,
+      95.069
      ],
      [
-      -36.371,
-      114.384
+      -45.337,
+      99.269
      ],
      [
-      -33.336,
-      117.585
+      -43.612,
+      103.332
      ],
      [
-      -30.028,
-      120.504
+      -41.532,
+      107.226
+     ],
+     [
+      -39.113,
+      110.918
+     ],
+     [
+      -36.376,
+      114.378
+     ],
+     [
+      -33.339,
+      117.583
+     ],
+     [
+      -30.029,
+      120.503
      ],
      [
       -26.635,
@@ -5004,8 +5176,8 @@
     "kind": "speed_end",
     "s": 232.0,
     "x": -42.533,
-    "z": 93.307,
-    "yaw": 0.223
+    "z": 93.305,
+    "yaw": 0.2229
    },
    {
     "id": "pit_exit",
@@ -5029,7 +5201,7 @@
     "s": 79.32,
     "x": -44.0,
     "z": -59.247,
-    "yaw": -0.0633
+    "yaw": -0.0233
    },
    {
     "id": "pit_lane_end",
@@ -5101,16 +5273,16 @@
     "id": "pit_respawn_07",
     "s": 226.0,
     "x": -43.632,
-    "z": 87.414,
-    "yaw": 0.1339,
+    "z": 87.413,
+    "yaw": 0.1333,
     "gate": 1
    },
    {
     "id": "pit_respawn_08",
     "s": 262.0,
-    "x": -26.203,
-    "z": 117.798,
-    "yaw": 0.9371,
+    "x": -26.204,
+    "z": 117.797,
+    "yaw": 0.937,
     "gate": 2
    }
   ],
@@ -7237,57 +7409,57 @@
     "y": 0.0,
     "z": -82.868
    },
-   "yaw": -2.5838
+   "yaw": -2.5837
   },
   {
    "id": "pit_wall_2",
    "asset": "assets/processed/metal/ff-pit-wall-b.glb",
    "position": {
-    "x": -29.42,
+    "x": -29.416,
     "y": 0.0,
-    "z": -79.565
+    "z": -79.56
    },
-   "yaw": -2.5215
+   "yaw": -2.5192
   },
   {
    "id": "pit_wall_3",
    "asset": "assets/processed/metal/ff-pit-wall-a.glb",
    "position": {
-    "x": -33.72,
+    "x": -33.717,
     "y": 0.0,
-    "z": -75.413
+    "z": -75.41
    },
-   "yaw": -2.2666
+   "yaw": -2.2543
   },
   {
    "id": "pit_wall_4",
    "asset": "assets/processed/metal/ff-pit-wall-a.glb",
    "position": {
-    "x": -36.942,
+    "x": -36.948,
     "y": 0.0,
-    "z": -70.379
+    "z": -70.382
    },
-   "yaw": -2.0137
+   "yaw": -1.9914
   },
   {
    "id": "pit_wall_5",
    "asset": "assets/processed/metal/ff-pit-wall-b.glb",
    "position": {
-    "x": -38.911,
+    "x": -38.941,
     "y": 0.0,
-    "z": -64.735
+    "z": -64.739
    },
-   "yaw": -1.7607
+   "yaw": -1.7261
   },
   {
    "id": "pit_wall_6",
    "asset": "assets/processed/metal/ff-pit-wall-a.glb",
    "position": {
-    "x": -39.552,
+    "x": -39.55,
     "y": 0.0,
     "z": -58.783
    },
-   "yaw": -1.5703
+   "yaw": -1.5708
   },
   {
    "id": "pit_wall_7",
@@ -7295,7 +7467,7 @@
    "position": {
     "x": -39.55,
     "y": 0.0,
-    "z": -52.785
+    "z": -52.784
    },
    "yaw": -1.5708
   },
@@ -7320,8 +7492,8 @@
    "yaw": -1.5708
   },
   {
-   "id": "pit_wall_10",
-   "asset": "assets/processed/metal/ff-pit-wall-a.glb",
+   "id": "pit_team_stand_1",
+   "asset": "assets/processed/metal/ff-pit-stand.glb",
    "position": {
     "x": -39.55,
     "y": 0.0,
@@ -7330,7 +7502,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "pit_wall_11",
+   "id": "pit_wall_10",
    "asset": "assets/processed/metal/ff-pit-wall-b.glb",
    "position": {
     "x": -39.55,
@@ -7340,7 +7512,7 @@
    "yaw": -1.5708
   },
   {
-   "id": "pit_wall_12",
+   "id": "pit_wall_11",
    "asset": "assets/processed/metal/ff-pit-wall-a.glb",
    "position": {
     "x": -39.55,
@@ -7350,12 +7522,42 @@
    "yaw": -1.5708
   },
   {
+   "id": "pit_team_stand_2",
+   "asset": "assets/processed/metal/ff-pit-stand.glb",
+   "position": {
+    "x": -39.55,
+    "y": 0.0,
+    "z": -16.791
+   },
+   "yaw": -1.5708
+  },
+  {
+   "id": "pit_wall_12",
+   "asset": "assets/processed/metal/ff-pit-wall-b.glb",
+   "position": {
+    "x": -39.55,
+    "y": 0.0,
+    "z": -10.792
+   },
+   "yaw": -1.5708
+  },
+  {
    "id": "pit_wall_13",
    "asset": "assets/processed/metal/ff-pit-wall-a.glb",
    "position": {
     "x": -39.55,
     "y": 0.0,
-    "z": -16.791
+    "z": -4.793
+   },
+   "yaw": -1.5708
+  },
+  {
+   "id": "pit_team_stand_3",
+   "asset": "assets/processed/metal/ff-pit-stand.glb",
+   "position": {
+    "x": -39.55,
+    "y": 0.0,
+    "z": 1.206
    },
    "yaw": -1.5708
   },
@@ -7365,7 +7567,7 @@
    "position": {
     "x": -39.55,
     "y": 0.0,
-    "z": -10.793
+    "z": 7.204
    },
    "yaw": -1.5708
   },
@@ -7375,7 +7577,7 @@
    "position": {
     "x": -39.55,
     "y": 0.0,
-    "z": -4.794
+    "z": 13.203
    },
    "yaw": -1.5708
   },
@@ -7385,17 +7587,27 @@
    "position": {
     "x": -39.55,
     "y": 0.0,
-    "z": 1.205
+    "z": 19.202
+   },
+   "yaw": -1.5708
+  },
+  {
+   "id": "pit_team_stand_4",
+   "asset": "assets/processed/metal/ff-pit-stand.glb",
+   "position": {
+    "x": -39.55,
+    "y": 0.0,
+    "z": 25.201
    },
    "yaw": -1.5708
   },
   {
    "id": "pit_wall_17",
-   "asset": "assets/processed/metal/ff-pit-wall-b.glb",
+   "asset": "assets/processed/metal/ff-pit-wall-a.glb",
    "position": {
     "x": -39.55,
     "y": 0.0,
-    "z": 7.204
+    "z": 31.2
    },
    "yaw": -1.5708
   },
@@ -7405,7 +7617,17 @@
    "position": {
     "x": -39.55,
     "y": 0.0,
-    "z": 13.203
+    "z": 37.199
+   },
+   "yaw": -1.5708
+  },
+  {
+   "id": "pit_team_stand_5",
+   "asset": "assets/processed/metal/ff-pit-stand.glb",
+   "position": {
+    "x": -39.55,
+    "y": 0.0,
+    "z": 43.198
    },
    "yaw": -1.5708
   },
@@ -7415,17 +7637,27 @@
    "position": {
     "x": -39.55,
     "y": 0.0,
-    "z": 19.202
+    "z": 49.197
    },
    "yaw": -1.5708
   },
   {
    "id": "pit_wall_20",
-   "asset": "assets/processed/metal/ff-pit-wall-b.glb",
+   "asset": "assets/processed/metal/ff-pit-wall-a.glb",
    "position": {
     "x": -39.55,
     "y": 0.0,
-    "z": 25.201
+    "z": 55.196
+   },
+   "yaw": -1.5708
+  },
+  {
+   "id": "pit_team_stand_6",
+   "asset": "assets/processed/metal/ff-pit-stand.glb",
+   "position": {
+    "x": -39.55,
+    "y": 0.0,
+    "z": 61.194
    },
    "yaw": -1.5708
   },
@@ -7435,7 +7667,7 @@
    "position": {
     "x": -39.55,
     "y": 0.0,
-    "z": 31.199
+    "z": 67.193
    },
    "yaw": -1.5708
   },
@@ -7445,7 +7677,7 @@
    "position": {
     "x": -39.55,
     "y": 0.0,
-    "z": 37.198
+    "z": 73.192
    },
    "yaw": -1.5708
   },
@@ -7455,7 +7687,7 @@
    "position": {
     "x": -39.55,
     "y": 0.0,
-    "z": 43.197
+    "z": 79.191
    },
    "yaw": -1.5708
   },
@@ -7463,124 +7695,64 @@
    "id": "pit_wall_24",
    "asset": "assets/processed/metal/ff-pit-wall-a.glb",
    "position": {
-    "x": -39.55,
+    "x": -39.423,
     "y": 0.0,
-    "z": 49.196
+    "z": 85.187
    },
-   "yaw": -1.5708
+   "yaw": -1.4997
   },
   {
    "id": "pit_wall_25",
    "asset": "assets/processed/metal/ff-pit-wall-a.glb",
    "position": {
-    "x": -39.55,
+    "x": -38.474,
     "y": 0.0,
-    "z": 55.195
+    "z": 91.103
    },
-   "yaw": -1.5708
+   "yaw": -1.3479
   },
   {
    "id": "pit_wall_26",
    "asset": "assets/processed/metal/ff-pit-wall-b.glb",
    "position": {
-    "x": -39.55,
+    "x": -36.713,
     "y": 0.0,
-    "z": 61.194
+    "z": 96.829
    },
-   "yaw": -1.5708
+   "yaw": -1.1693
   },
   {
    "id": "pit_wall_27",
    "asset": "assets/processed/metal/ff-pit-wall-a.glb",
    "position": {
-    "x": -39.55,
+    "x": -34.12,
     "y": 0.0,
-    "z": 67.193
+    "z": 102.232
    },
-   "yaw": -1.5708
+   "yaw": -1.0804
   },
   {
    "id": "pit_wall_28",
    "asset": "assets/processed/metal/ff-pit-wall-a.glb",
    "position": {
-    "x": -39.55,
-    "y": 0.0,
-    "z": 73.192
-   },
-   "yaw": -1.5708
-  },
-  {
-   "id": "pit_wall_29",
-   "asset": "assets/processed/metal/ff-pit-wall-b.glb",
-   "position": {
-    "x": -39.55,
-    "y": 0.0,
-    "z": 79.19
-   },
-   "yaw": -1.5711
-  },
-  {
-   "id": "pit_wall_30",
-   "asset": "assets/processed/metal/ff-pit-wall-a.glb",
-   "position": {
-    "x": -39.408,
-    "y": 0.0,
-    "z": 85.186
-   },
-   "yaw": -1.5272
-  },
-  {
-   "id": "pit_wall_31",
-   "asset": "assets/processed/metal/ff-pit-wall-a.glb",
-   "position": {
-    "x": -38.474,
-    "y": 0.0,
-    "z": 91.104
-   },
-   "yaw": -1.3478
-  },
-  {
-   "id": "pit_wall_32",
-   "asset": "assets/processed/metal/ff-pit-wall-b.glb",
-   "position": {
-    "x": -36.714,
-    "y": 0.0,
-    "z": 96.829
-   },
-   "yaw": -1.169
-  },
-  {
-   "id": "pit_wall_33",
-   "asset": "assets/processed/metal/ff-pit-wall-a.glb",
-   "position": {
-    "x": -34.119,
-    "y": 0.0,
-    "z": 102.231
-   },
-   "yaw": -1.0798
-  },
-  {
-   "id": "pit_wall_34",
-   "asset": "assets/processed/metal/ff-pit-wall-a.glb",
-   "position": {
-    "x": -30.737,
+    "x": -30.736,
     "y": 0.0,
     "z": 107.175
    },
-   "yaw": -0.901
+   "yaw": -0.9019
   },
   {
-   "id": "pit_wall_35",
+   "id": "pit_wall_29",
    "asset": "assets/processed/metal/ff-pit-wall-b.glb",
    "position": {
     "x": -26.69,
     "y": 0.0,
     "z": 111.592
    },
-   "yaw": -0.723
+   "yaw": -0.7228
   },
   {
-   "id": "pit_wall_36",
+   "id": "pit_wall_30",
    "asset": "assets/processed/metal/ff-pit-wall-a.glb",
    "position": {
     "x": -22.022,
@@ -7679,212 +7851,212 @@
    ]
   },
   {
-   "id": "pit_wall_37",
+   "id": "pit_wall_31",
    "asset": "assets/processed/metal/ff-pit-wall-c.glb",
    "position": {
-    "x": -24.387,
+    "x": -24.424,
     "y": 0.0,
-    "z": -93.38
+    "z": -93.357
    },
    "yaw": 0.5584
+  },
+  {
+   "id": "pit_wall_32",
+   "asset": "assets/processed/metal/ff-pit-wall-c.glb",
+   "position": {
+    "x": -29.556,
+    "y": 0.0,
+    "z": -90.15
+   },
+   "yaw": 0.5591
+  },
+  {
+   "id": "pit_wall_33",
+   "asset": "assets/processed/metal/ff-pit-wall-a.glb",
+   "position": {
+    "x": -34.584,
+    "y": 0.0,
+    "z": -86.789
+   },
+   "yaw": 0.6262
+  },
+  {
+   "id": "pit_wall_34",
+   "asset": "assets/processed/metal/ff-pit-wall-c.glb",
+   "position": {
+    "x": -39.125,
+    "y": 0.0,
+    "z": -82.804
+   },
+   "yaw": 0.7557
+  },
+  {
+   "id": "pit_wall_35",
+   "asset": "assets/processed/metal/ff-pit-wall-c.glb",
+   "position": {
+    "x": -42.811,
+    "y": 0.0,
+    "z": -78.019
+   },
+   "yaw": 1.0189
+  },
+  {
+   "id": "pit_wall_36",
+   "asset": "assets/processed/metal/ff-pit-wall-c.glb",
+   "position": {
+    "x": -45.646,
+    "y": 0.0,
+    "z": -72.687
+   },
+   "yaw": 1.1501
+  },
+  {
+   "id": "pit_wall_37",
+   "asset": "assets/processed/metal/ff-pit-wall-a.glb",
+   "position": {
+    "x": -47.57,
+    "y": 0.0,
+    "z": -66.96
+   },
+   "yaw": 1.2818
   },
   {
    "id": "pit_wall_38",
    "asset": "assets/processed/metal/ff-pit-wall-c.glb",
    "position": {
-    "x": -29.446,
+    "x": -48.539,
     "y": 0.0,
-    "z": -90.219
+    "z": -61.002
    },
-   "yaw": 0.5592
+   "yaw": 1.3578
   },
   {
    "id": "pit_wall_39",
-   "asset": "assets/processed/metal/ff-pit-wall-a.glb",
+   "asset": "assets/processed/metal/ff-pit-wall-c.glb",
    "position": {
-    "x": -34.412,
+    "x": -50.343,
     "y": 0.0,
-    "z": -86.921
+    "z": -55.246
    },
-   "yaw": 0.6234
+   "yaw": 1.2312
   },
   {
    "id": "pit_wall_40",
    "asset": "assets/processed/metal/ff-pit-wall-c.glb",
    "position": {
-    "x": -38.918,
+    "x": -52.386,
     "y": 0.0,
-    "z": -83.026
+    "z": -49.549
    },
-   "yaw": 0.7484
+   "yaw": 1.2312
   },
   {
    "id": "pit_wall_41",
-   "asset": "assets/processed/metal/ff-pit-wall-c.glb",
+   "asset": "assets/processed/metal/ff-pit-wall-a.glb",
    "position": {
-    "x": -42.597,
+    "x": -52.33,
     "y": 0.0,
-    "z": -78.344
+    "z": 77.04
    },
-   "yaw": 1.0012
+   "yaw": 1.9832
   },
   {
    "id": "pit_wall_42",
    "asset": "assets/processed/metal/ff-pit-wall-c.glb",
    "position": {
-    "x": -45.468,
+    "x": -49.952,
     "y": 0.0,
-    "z": -73.129
+    "z": 82.604
    },
-   "yaw": 1.1281
+   "yaw": 1.9567
   },
   {
    "id": "pit_wall_43",
-   "asset": "assets/processed/metal/ff-pit-wall-a.glb",
+   "asset": "assets/processed/metal/ff-pit-wall-c.glb",
    "position": {
-    "x": -47.423,
+    "x": -48.018,
     "y": 0.0,
-    "z": -67.505
+    "z": 88.3
    },
-   "yaw": 1.381
+   "yaw": 1.7708
   },
   {
    "id": "pit_wall_44",
    "asset": "assets/processed/metal/ff-pit-wall-c.glb",
    "position": {
-    "x": -48.303,
+    "x": -46.884,
     "y": 0.0,
-    "z": -61.616
+    "z": 94.223
    },
-   "yaw": 1.5059
+   "yaw": 1.7938
   },
   {
    "id": "pit_wall_45",
-   "asset": "assets/processed/metal/ff-pit-wall-c.glb",
+   "asset": "assets/processed/metal/ff-pit-wall-a.glb",
    "position": {
-    "x": -48.45,
+    "x": -45.036,
     "y": 0.0,
-    "z": -55.656
+    "z": 99.979
    },
-   "yaw": 1.5704
+   "yaw": 1.9723
   },
   {
    "id": "pit_wall_46",
    "asset": "assets/processed/metal/ff-pit-wall-c.glb",
    "position": {
-    "x": -48.45,
+    "x": -42.477,
     "y": 0.0,
-    "z": -49.69
+    "z": 105.456
    },
-   "yaw": 1.5708
+   "yaw": 2.0614
   },
   {
    "id": "pit_wall_47",
    "asset": "assets/processed/metal/ff-pit-wall-c.glb",
    "position": {
-    "x": -48.45,
+    "x": -39.315,
     "y": 0.0,
-    "z": 77.107
+    "z": 110.61
    },
-   "yaw": 1.5708
+   "yaw": 2.1508
   },
   {
    "id": "pit_wall_48",
    "asset": "assets/processed/metal/ff-pit-wall-c.glb",
    "position": {
-    "x": -48.405,
+    "x": -35.502,
     "y": 0.0,
-    "z": 83.071
+    "z": 115.301
    },
-   "yaw": 1.6163
+   "yaw": 2.3293
   },
   {
    "id": "pit_wall_49",
    "asset": "assets/processed/metal/ff-pit-wall-a.glb",
    "position": {
-    "x": -47.903,
+    "x": -31.159,
     "y": 0.0,
-    "z": 89.009
+    "z": 119.506
    },
-   "yaw": 1.7047
+   "yaw": 2.4187
   },
   {
    "id": "pit_wall_50",
    "asset": "assets/processed/metal/ff-pit-wall-c.glb",
    "position": {
-    "x": -46.74,
+    "x": -26.369,
     "y": 0.0,
-    "z": 94.855
+    "z": 123.198
    },
-   "yaw": 1.7939
+   "yaw": 2.5093
   },
   {
    "id": "pit_wall_51",
    "asset": "assets/processed/metal/ff-pit-wall-c.glb",
    "position": {
-    "x": -44.816,
+    "x": -21.633,
     "y": 0.0,
-    "z": 100.496
-   },
-   "yaw": 1.9724
-  },
-  {
-   "id": "pit_wall_52",
-   "asset": "assets/processed/metal/ff-pit-wall-c.glb",
-   "position": {
-    "x": -42.253,
-    "y": 0.0,
-    "z": 105.876
-   },
-   "yaw": 2.0617
-  },
-  {
-   "id": "pit_wall_53",
-   "asset": "assets/processed/metal/ff-pit-wall-a.glb",
-   "position": {
-    "x": -39.101,
-    "y": 0.0,
-    "z": 110.934
-   },
-   "yaw": 2.2402
-  },
-  {
-   "id": "pit_wall_54",
-   "asset": "assets/processed/metal/ff-pit-wall-c.glb",
-   "position": {
-    "x": -35.294,
-    "y": 0.0,
-    "z": 115.52
-   },
-   "yaw": 2.3296
-  },
-  {
-   "id": "pit_wall_55",
-   "asset": "assets/processed/metal/ff-pit-wall-c.glb",
-   "position": {
-    "x": -30.997,
-    "y": 0.0,
-    "z": 119.649
-   },
-   "yaw": 2.4186
-  },
-  {
-   "id": "pit_wall_56",
-   "asset": "assets/processed/metal/ff-pit-wall-c.glb",
-   "position": {
-    "x": -26.264,
-    "y": 0.0,
-    "z": 123.274
-   },
-   "yaw": 2.5093
-  },
-  {
-   "id": "pit_wall_57",
-   "asset": "assets/processed/metal/ff-pit-wall-a.glb",
-   "position": {
-    "x": -21.601,
-    "y": 0.0,
-    "z": 126.984
+    "z": 126.956
    },
    "yaw": 2.4186
   },
@@ -7992,7 +8164,7 @@
   },
   {
    "id": "pit_bay_1_1",
-   "asset": "assets/processed/metal/ff-pit-bay-a.glb",
+   "asset": "assets/processed/metal/ff-garage.glb",
    "position": {
     "x": -57.3,
     "y": 0.0,
@@ -8012,7 +8184,7 @@
   },
   {
    "id": "pit_bay_2_1",
-   "asset": "assets/processed/metal/ff-pit-bay-b.glb",
+   "asset": "assets/processed/metal/ff-garage.glb",
    "position": {
     "x": -57.3,
     "y": 0.0,
@@ -8032,7 +8204,7 @@
   },
   {
    "id": "pit_bay_3_1",
-   "asset": "assets/processed/metal/ff-pit-bay-c.glb",
+   "asset": "assets/processed/metal/ff-garage.glb",
    "position": {
     "x": -57.3,
     "y": 0.0,
@@ -8052,7 +8224,7 @@
   },
   {
    "id": "pit_bay_4_1",
-   "asset": "assets/processed/metal/ff-pit-bay-a.glb",
+   "asset": "assets/processed/metal/ff-garage.glb",
    "position": {
     "x": -57.3,
     "y": 0.0,
@@ -8072,7 +8244,7 @@
   },
   {
    "id": "pit_bay_5_1",
-   "asset": "assets/processed/metal/ff-pit-bay-b.glb",
+   "asset": "assets/processed/metal/ff-garage.glb",
    "position": {
     "x": -57.3,
     "y": 0.0,
@@ -8092,7 +8264,7 @@
   },
   {
    "id": "pit_bay_6_1",
-   "asset": "assets/processed/metal/ff-pit-bay-c.glb",
+   "asset": "assets/processed/metal/ff-garage.glb",
    "position": {
     "x": -57.3,
     "y": 0.0,
@@ -8112,7 +8284,7 @@
   },
   {
    "id": "pit_bay_7_1",
-   "asset": "assets/processed/metal/ff-pit-bay-a.glb",
+   "asset": "assets/processed/metal/ff-garage.glb",
    "position": {
     "x": -57.3,
     "y": 0.0,
@@ -8132,7 +8304,7 @@
   },
   {
    "id": "pit_bay_8_1",
-   "asset": "assets/processed/metal/ff-pit-bay-b.glb",
+   "asset": "assets/processed/metal/ff-garage.glb",
    "position": {
     "x": -57.3,
     "y": 0.0,
@@ -8152,7 +8324,7 @@
   },
   {
    "id": "pit_bay_9_1",
-   "asset": "assets/processed/metal/ff-pit-bay-c.glb",
+   "asset": "assets/processed/metal/ff-garage.glb",
    "position": {
     "x": -57.3,
     "y": 0.0,
@@ -8172,7 +8344,7 @@
   },
   {
    "id": "pit_bay_10_1",
-   "asset": "assets/processed/metal/ff-pit-bay-a.glb",
+   "asset": "assets/processed/metal/ff-garage.glb",
    "position": {
     "x": -57.3,
     "y": 0.0,
@@ -8192,7 +8364,7 @@
   },
   {
    "id": "pit_bay_11_1",
-   "asset": "assets/processed/metal/ff-pit-bay-b.glb",
+   "asset": "assets/processed/metal/ff-garage.glb",
    "position": {
     "x": -57.3,
     "y": 0.0,
@@ -8212,7 +8384,7 @@
   },
   {
    "id": "pit_bay_12_1",
-   "asset": "assets/processed/metal/ff-pit-bay-c.glb",
+   "asset": "assets/processed/metal/ff-garage.glb",
    "position": {
     "x": -57.3,
     "y": 0.0,
@@ -8564,7 +8736,7 @@
    "id": "pit_bay_display_1_1",
    "asset": "assets/processed/metal/tf-pit-display.glb",
    "position": {
-    "x": -60.8,
+    "x": -59.75,
     "y": 0.06,
     "z": -37.999
    },
@@ -8594,7 +8766,7 @@
    "id": "pit_bay_display_2_1",
    "asset": "assets/processed/metal/tf-pit-display.glb",
    "position": {
-    "x": -60.8,
+    "x": -59.75,
     "y": 0.06,
     "z": -33.999
    },
@@ -8624,7 +8796,7 @@
    "id": "pit_bay_display_3_1",
    "asset": "assets/processed/metal/tf-pit-display.glb",
    "position": {
-    "x": -60.8,
+    "x": -59.75,
     "y": 0.06,
     "z": -17.999
    },
@@ -8654,7 +8826,7 @@
    "id": "pit_bay_display_4_1",
    "asset": "assets/processed/metal/tf-pit-display.glb",
    "position": {
-    "x": -60.8,
+    "x": -59.75,
     "y": 0.06,
     "z": -13.999
    },
@@ -8684,7 +8856,7 @@
    "id": "pit_bay_display_5_1",
    "asset": "assets/processed/metal/tf-pit-display.glb",
    "position": {
-    "x": -60.8,
+    "x": -59.75,
     "y": 0.06,
     "z": 2.001
    },
@@ -8714,7 +8886,7 @@
    "id": "pit_bay_display_6_1",
    "asset": "assets/processed/metal/tf-pit-display.glb",
    "position": {
-    "x": -60.8,
+    "x": -59.75,
     "y": 0.06,
     "z": 6.001
    },
@@ -8744,7 +8916,7 @@
    "id": "pit_bay_display_7_1",
    "asset": "assets/processed/metal/tf-pit-display.glb",
    "position": {
-    "x": -60.8,
+    "x": -59.75,
     "y": 0.06,
     "z": 22.001
    },
@@ -8774,7 +8946,7 @@
    "id": "pit_bay_display_8_1",
    "asset": "assets/processed/metal/tf-pit-display.glb",
    "position": {
-    "x": -60.8,
+    "x": -59.75,
     "y": 0.06,
     "z": 26.001
    },
@@ -8804,7 +8976,7 @@
    "id": "pit_bay_display_9_1",
    "asset": "assets/processed/metal/tf-pit-display.glb",
    "position": {
-    "x": -60.8,
+    "x": -59.75,
     "y": 0.06,
     "z": 42.001
    },
@@ -8834,7 +9006,7 @@
    "id": "pit_bay_display_10_1",
    "asset": "assets/processed/metal/tf-pit-display.glb",
    "position": {
-    "x": -60.8,
+    "x": -59.75,
     "y": 0.06,
     "z": 46.001
    },
@@ -8864,7 +9036,7 @@
    "id": "pit_bay_display_11_1",
    "asset": "assets/processed/metal/tf-pit-display.glb",
    "position": {
-    "x": -60.8,
+    "x": -59.75,
     "y": 0.06,
     "z": 62.001
    },
@@ -8894,7 +9066,7 @@
    "id": "pit_bay_display_12_1",
    "asset": "assets/processed/metal/tf-pit-display.glb",
    "position": {
-    "x": -60.8,
+    "x": -59.75,
     "y": 0.06,
     "z": 66.001
    },
@@ -8944,9 +9116,9 @@
    "position": {
     "x": -42.533,
     "y": 0.0,
-    "z": 93.307
+    "z": 93.305
    },
-   "yaw": 3.3646,
+   "yaw": 3.3645,
    "collision_boxes": [
     {
      "id": "pylon_0",
@@ -8980,11 +9152,21 @@
    "id": "pit_sign_entry_1",
    "asset": "assets/processed/metal/ff-pit-sign-entry.glb",
    "position": {
-    "x": -26.534,
+    "x": -26.513,
     "y": 0.0,
-    "z": -76.519
+    "z": -76.528
    },
    "yaw": 3.0783
+  },
+  {
+   "id": "pit_sign_approach_1",
+   "asset": "assets/processed/metal/ff-pit-sign-entry.glb",
+   "position": {
+    "x": -15.636,
+    "y": 0.0,
+    "z": -165.034
+   },
+   "yaw": 2.9471
   },
   {
    "id": "pit_marker_1",
@@ -18715,6 +18897,66 @@
     1.474538253244944,
     1.474538253244944
    ]
+  },
+  {
+   "id": "sign_ice_1",
+   "asset": "assets/processed/metal/ff-sign-ice.glb",
+   "position": {
+    "x": -4.146,
+    "y": 0.818,
+    "z": 246.702
+   },
+   "yaw": 3.6816
+  },
+  {
+   "id": "sign_ice_2",
+   "asset": "assets/processed/metal/ff-sign-ice.glb",
+   "position": {
+    "x": 27.762,
+    "y": 0.818,
+    "z": 227.577
+   },
+   "yaw": 3.6816
+  },
+  {
+   "id": "sign_ice_3",
+   "asset": "assets/processed/metal/ff-sign-ice.glb",
+   "position": {
+    "x": 309.642,
+    "y": 10.176,
+    "z": -538.867
+   },
+   "yaw": 1.501
+  },
+  {
+   "id": "sign_ice_4",
+   "asset": "assets/processed/metal/ff-sign-ice.glb",
+   "position": {
+    "x": 307.466,
+    "y": 10.176,
+    "z": -507.743
+   },
+   "yaw": 1.501
+  },
+  {
+   "id": "sign_ice_5",
+   "asset": "assets/processed/metal/ff-sign-ice.glb",
+   "position": {
+    "x": -7.803,
+    "y": 20.05,
+    "z": -429.308
+   },
+   "yaw": 3.3472
+  },
+  {
+   "id": "sign_ice_6",
+   "asset": "assets/processed/metal/ff-sign-ice.glb",
+   "position": {
+    "x": 26.656,
+    "y": 20.05,
+    "z": -436.493
+   },
+   "yaw": 3.3472
   }
  ],
  "marks": {
@@ -18763,6 +19005,7 @@
   "assets/processed/metal/ff-far-fortress-a.glb",
   "assets/processed/metal/ff-far-tower-a.glb",
   "assets/processed/metal/ff-far-tower-b.glb",
+  "assets/processed/metal/ff-garage.glb",
   "assets/processed/metal/ff-glacier-gate.glb",
   "assets/processed/metal/ff-ground-basalt-a.glb",
   "assets/processed/metal/ff-ground-basalt-b.glb",
@@ -18801,9 +19044,6 @@
   "assets/processed/metal/ff-pennant-line.glb",
   "assets/processed/metal/ff-pine-a.glb",
   "assets/processed/metal/ff-pine-b.glb",
-  "assets/processed/metal/ff-pit-bay-a.glb",
-  "assets/processed/metal/ff-pit-bay-b.glb",
-  "assets/processed/metal/ff-pit-bay-c.glb",
   "assets/processed/metal/ff-pit-bay-end.glb",
   "assets/processed/metal/ff-pit-bay-sign-1.glb",
   "assets/processed/metal/ff-pit-bay-sign-10.glb",
@@ -18825,6 +19065,7 @@
   "assets/processed/metal/ff-pit-post.glb",
   "assets/processed/metal/ff-pit-sign-entry.glb",
   "assets/processed/metal/ff-pit-sign-lane.glb",
+  "assets/processed/metal/ff-pit-stand.glb",
   "assets/processed/metal/ff-pit-wall-a.glb",
   "assets/processed/metal/ff-pit-wall-b.glb",
   "assets/processed/metal/ff-pit-wall-c.glb",
@@ -18842,6 +19083,7 @@
   "assets/processed/metal/ff-rune-post-b.glb",
   "assets/processed/metal/ff-sign-glacier.glb",
   "assets/processed/metal/ff-sign-high.glb",
+  "assets/processed/metal/ff-sign-ice.glb",
   "assets/processed/metal/ff-sign-leap.glb",
   "assets/processed/metal/ff-sign-low.glb",
   "assets/processed/metal/ff-snow-bank-a.glb",
@@ -19311,7 +19553,7 @@
   },
   {
    "position": [
-    -39.84,
+    -39.85,
     7.0,
     100.83
    ],

@@ -12,7 +12,7 @@ SIZE = {
     'tf-start-gate': (44.6, 7.0), 'tf-barrier-a': (.6, 4.5), 'tf-barrier-b': (.6, 4.5),
     'tf-rock-column-a': (17.7, 19.2), 'tf-rock-column-b': (22.6, 24.7), 'tf-rock-column-c': (14.3, 13.5), 'tf-rock-wall-a': (26, 15.2), 'tf-rock-wall-b': (26, 18.9),
     'tf-rock-wall-c': (26, 13.7), 'tf-pit-wall-a': (6, 1.1), 'tf-pit-wall-b': (6, 3.3), 'tf-pit-wall-c': (6, 1.0), 'tf-pit-wall-nose': (4, 1.2),
-    'tf-pit-bay-a': (11.2, 9.0), 'tf-pit-bay-b': (11.2, 9.0), 'tf-pit-bay-c': (11.2, 9.0), 'tf-pit-bay-end': (1.0, 8.1), 'tf-pit-gantry-entry': (13.2, 2.0), 'tf-pit-gantry-exit': (13.2, 2.0),
+    'tf-pit-bay-end': (1.0, 8.1), 'tf-pit-gantry-entry': (13.2, 2.0), 'tf-pit-gantry-exit': (13.2, 2.0),
     'tf-pit-sign-entry': (5.6, 1.0), 'tf-pit-sign-lane': (3.4, .7), 'tf-pit-lamp': (2.8, 1.2), 'tf-pit-post': (.3, .3), 'tf-pit-crew-a': (.9, .9), 'tf-pit-crew-b': (.9, 1.1),
     'tf-chevron-l': (3.3, .7), 'tf-chevron-r': (3.3, .7), 'tf-lamp-post': (1.0, 3.4), 'tf-pylon': (6.0, 6.0), 'tf-beacon': (.8, .8), 'tf-sign-jump': (4.3, .6),
     'tf-forge-portal': (36.8, 8.4), 'tf-forge-rib': (28.4, 2.4), 'tf-forge-wall-a': (1.8, 12.0), 'tf-cut-gate': (12.6, 4.0),
@@ -29,6 +29,13 @@ SIZE = {
     # the integration kit (assets/blender/metal/README.md): bay props, the loading dock, the trestle under an observation terrace and the SECTOR boards
     'tf-pit-cart': (1.1, .6), 'tf-pit-tyres': (1.6, 1.0), 'tf-pit-display': (1.6, .5), 'tf-loading-dock': (24.6, 6.6), 'tf-deck-support': (18.1, 5.0),
     **{'tf-sector-sign-%d' % i: (3.0, .7) for i in range(1, 9)},
+    'tf-axis-hammer': (6.1, 3.0), 'tf-axis-shield': (5.4, 3.0), 'tf-forge-crest': (37.4, .9),          # the light axes (Sprint 6 T04-T02)
+    'tf-stand-a': (20.8, 10.8), 'tf-stand-b': (20.8, 10.5), 'tf-gallery': (21.3, 6.9),                       # the grandstands and the panorama gallery (Sprint 6 T04-T04)
+    'tf-anvil': (12.6, 7.3), 'tf-anvil-wall': (9.2, 1.4), 'tf-lane-joint': (1.8, 3.0),                                                  # the Anvil Passage (Sprint 6 T04-T05)
+    'tf-stormwalk-truss': (9.8, 12.8), 'tf-stormwalk-landing': (9.8, 12.6), 'tf-wind-field': (4.4, 7.8), 'tf-thunder-landing': (11.0, 19.0),                                       # the Stormwalk Connector (Sprint 6 T04-T06)
+    'tf-anvil-hop': (12.5, 2.5), 'tf-hop-landing': (8.0, 24.0), 'tf-hop-landing-safe': (9.8, 24.0),                                      # the Anvil Hop (Sprint 6 T04-T08)
+    'tf-pit-deck': (10.0, 4.3), 'tf-pit-plateau': (9.0, 8.5), **{'tf-pit-blade-%d' % i: (2.2, .2) for i in range(1, 13)},             # the steel plateau of the service lane (Sprint 6 T04-T13)
+    'tf-forge-stage': (44.0, 15.8), 'tf-storm-coil': (7.9, 8.2), 'tf-shield-arch': (14.0, 8.1),         # the Forge Stage (Sprint 6 T04-T03)
 }
 layout_props.SIZE.update(SIZE)
 FLAME_ASSET = 'flame-big'
@@ -94,6 +101,9 @@ def dress(P, ctx):
     cuts.seal_mouths(P, ctx)                                   # the barrier closes around the mouths and merges (the pockets beside them led off the plateau)
     from tracks import machine_reign_dress_yard as yard
     yard.observation_decks(P, ctx)                             # the crowds on their trestles take their ground before the mountain and the works
+    from tracks import machine_reign_dress_axis as axis
+    axis.crest(P)
+    axis.axes(P, ctx)                                          # the hammer and shield masts between the terraces: before the lamps and the yards
     road.pylons(P, ctx)
     mountain.mountain(P, ctx)
     road.road(P, ctx)
@@ -106,18 +116,19 @@ def dress(P, ctx):
     yard.dress_yard(P, ctx)                                    # the works: last, so it only takes the room the landmarks and the mountain left
     from tracks import machine_reign_dress_life as background
     background.machines(P, ctx)                                # the cargo train and the ingot carts: far from the road, on whatever room is left
+    from tracks import machine_reign_dress_stage as hero
+    hero.stage(P, ctx)                                         # the Forge Stage in the valley ahead of the Forge Drop: last, so the seeded filler rules stay where they are
+    from tracks import machine_reign_dress_stands as audience
+    audience.stands(P, ctx)                                    # the main grandstand, the panorama gallery and the fans at the stage: after everything, for the same reason
+    forge.channel(P, ctx)                                      # the anvil and the channel walls of the Anvil Passage: last as well
+    pit.service_deck(P, ctx)                                   # the steel floor, the number shields and the end platforms of the service lane: last as well
     return P
-
-
-CHEER_RADIUS, CHEER_GAIN = 55.0, 1.6        # a kart this close makes a crowd jump higher (life.lua: `cheer`): full strength at the crowd, none at the radius (as on the Cathedral Circuit)
 
 
 def life(P, ctx):
     from tracks import machine_reign_dress_far as far
-    crowds = crowd_entries(P)
-    for crowd in crowds:
-        crowd['environment_animation'].update(cheer=CHEER_RADIUS, cheer_gain=CHEER_GAIN)
-    out = list(P.hardware) + crowds + flag_entries(P, amplitude=.26, speed=.5)
+    from tracks import machine_reign_dress_stands as audience
+    out = list(P.hardware) + crowd_entries(P) + audience.people(P) + flag_entries(P, amplitude=.26, speed=.5)
     far.bolts(P, ctx, out)
     for k, (x, y, z, s) in enumerate(P.flames):
         out.append(entry(f'flame_{k}', FLAME_ASSET, x, round(y, 3), z, round(k * .9, 3), scale=round(s, 3), unlit=True,
@@ -139,4 +150,5 @@ def life(P, ctx):
 
 def light_pools(P, ctx):
     from tracks import machine_reign_dress_pit as pit
-    return pit.pit_light_pools(P, ctx)
+    from tracks import machine_reign_dress_axis as axis
+    return pit.pit_light_pools(P, ctx) + axis.story_pools(P, ctx) + axis.puddle_pools(P, ctx)

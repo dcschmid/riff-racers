@@ -10,7 +10,8 @@ STEP, NEAR, FAR = 27.0, 17.0, 115.0
 def plates(P, ctx):
     g = P.track['ground']
     x0, z0 = g['x'] - g['width'] / 2, g['z'] - g['depth'] / 2
-    routes = P.track.get('shortcuts', [])
+    # a route point on the asphalt is road (main_distance keeps clear of it): C03-T15 moved the merges onto the outer lane, and no plate may vanish for that
+    off = [(p['x'], p['z']) for r in P.track.get('shortcuts', []) for p in r['points'] if main_distance(P.track, p['x'], p['z']) > P.track['width'] / 2]
     k = 0
     z = z0
     while z < z0 + g['depth']:
@@ -19,10 +20,7 @@ def plates(P, ctx):
             d = main_distance(P.track, x, z)
             ok = NEAR <= d <= FAR and pit_clearance(P.track, x, z) > 20.0
             if ok:
-                for r in routes:
-                    if any(math.hypot(x - p['x'], z - p['z']) < 24.0 for p in r['points']):
-                        ok = False
-                        break
+                ok = not any(math.hypot(x - px, z - pz) < 24.0 for px, pz in off)
             if ok:
                 ok = not any(math.hypot(x - ox, z - oz) < orad + 14.0 for ox, oz, orad in P.occupied if orad > 3.0)
             if ok:

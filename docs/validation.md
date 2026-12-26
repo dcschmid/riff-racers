@@ -19,6 +19,18 @@ Options: `--jobs N` (parallel workers; default `RIFF_VALIDATE_JOBS` or a third o
    modules are independent (each passes on its own); the old gate concatenated them into two long chunks and ran them one after another.
 3. **Python tests** (`tools/validation/run_unittests.py`): one process per `tests/test_*.py`, four at a time, alongside the stages above.
 
+## Track geometry and navigation contract
+
+Source of truth is `game/worlds/metal[/<id>]/track.json` (written from the layout spec `tools/asset_import/tracks/<id>.py`); `track.lua` and
+`circuit.collection` are generated from it. There is no separate schema file: the rules are the code in `tools/validation/validate.py`,
+`expanded.py`, `pitlane.py` and `track_contract.py`.
+
+`track_contract.py` runs per registered track in the content stage (also with `--quick`): closed centre line, road width and shoulder, barrier
+joints and holes in the raised road, and a walk of the racing line, every shortcut and the pit lane over the generated colliders (steps beyond
+`ride_height` / `ground_snap`, walls closer than the kart `radius`, pit lane ends on the road). Existing findings are listed with their measured
+value in `track_contract_known.json`; fix the data and remove the entry together. `python3 tools/validation/track_contract.py [track_id]` prints
+the report. It is a static check: engine behaviour is still proven by `collision-probe`, `pit-probe`, `cut-probe` and `lap-probe`.
+
 ## What is faster and why nothing is lost
 
 * **Parallel.** Lua modules, track checks, GLB inspection and Python test files run in process pools. The longest modules start first.
@@ -38,6 +50,53 @@ drive **one lap**: the whole grid still leaves, uses the road and gates, finishe
 
 Cost grows with the number of tracks: a track is about 184 s of CPU in the default run (about 668 s with `--deep`). With many more tracks the
 next levers are listed in "Scaling".
+
+## Navigation contract
+
+`tools/validation/nav_graph.py` (content stage, also with `--quick`) holds branches, rejoins, pit markers and the pinned waypoint ids; `tests/step_guard.lua` fails
+the track and pit simulations on an unannounced move of a kart. Elements, rules and the twelve-kart test plan: [nav-contract](nav-contract.md).
+
+## Grip contract
+
+`tests/grip_contract.lua` reads, in the real race step on all five tracks, what grip reaches a kart; `tests/test_grip_contract.py` keeps the list of modules that
+may write it. Rules, owners and the wet, cold and hot paths: [grip-contract](grip-contract.md).
+
+## Hazard contract
+
+`tests/hazard_contract.lua` holds every timed hazard of the five tracks to the same rules. It uses the game's own functions only
+(`gimmicks.extent`/`collide`, `environment/life.lua`), so it is not a second hazard model.
+
+* **Warning**: from the start of the telegraph until the hazard can first hurt, at least 1.0 s, shown by a lamp that lights or a shadow that grows.
+  It must show without sound: the audio cues are an extra, because cooldowns drop some of them and pistons have none before the strike.
+* **Active**: the time the hazard can hurt. **Cooldown**: the harmless rest until the next telegraph, at least 0.5 s.
+* **Safe line**: each row (hazards less than 40 m apart) leaves at least 1.0 m of kart-centre positions that are never hit at any time.
+* A hot grate (kind `grate`, Iron Chorus Hot Grates) is a surface and never a hit: its safe line is where `zones.grates` takes no grip or traction, at any time. A forge grate (kind `grate`, `cue` "forge", Sprint 6 I01-T12) is the same surface with a steering lock and a drag instead (`expanded.py`: grip, traction and charge 1, no lateral limit, steer .3-.7).
+* A scaffold sweep (kind `sweep`, Iron Chorus Scaffold Sweeps) turns through a quarter circle: its safe line is tried at every metre along the arc, from the tip of the parked truss to the hub.
+  The parked truss on the shoulder is a fixture (contact, never a hit). `expanded.py check_sweep` adds: telegraph >= 1 s, idle >= 0.5 s, angle 30-90 degrees, a creep that never reaches the asphalt,
+  hub and parked truss on the shoulder with room for a kart at the wall, `reach`/`length` equal to the swept arc, at least 4.4 m of road free, a hit penalty.
+* A stage fog field (kind `grate`, `cue` "fog", the Cathedral's Stage Fog, Sprint 6 C03-T10) is a surface like the other grates (`expanded.py`: grip .5-<1, traction .5-1, steering .8-1.25, lateral limit 5-12, top speed .8-1, live 0.6-2.0 s, telegraph at least 1.0 s, quiet at least 1.2 s). **Warning** is the 3-beat telegraph (2.62 s measured: the beacon is lit and the patch gathers), **active** the live window (1.57 s), **cooldown** the rest (5.53 s); the safe line (10.0 m for the Cathedral's two fields) is where `zones.grates` takes no grip. Both cues are required (`no lamp and shadow`); `tests/cathedral_fog.lua` proves the window with the real `zones.grates`.
+* A pit lane that meets a rising road at a step above the kart limit gets a merge ramp (`track_geometry.pit_merge_ramps`, Sprint 6 C03-T13): wedge slabs at 7.5 % in front of the road or deck edge, part of `pit_road`, so collision, painted lane and the navigation contract agree. `tests/test_track_contract.py` keeps both halves: without a ramp the contract reports `step` on the pit line, with it none; `tests/test_cathedral_pitlane.py` pins the twelve slots, the gable end module and the ramp geometry. `track_contract_known.json` is empty.
+* A stone drips field (kind `grate`, `cue` "drips", the Cathedral's Stone Drips, Sprint 6 C03-T12) is the same surface with the same validator ranges and a different profile: a slick (grip .62, traction .72, no drag) on the INSIDE of the last bend. Warning 2.62 s (beacon lit, rings gather), active 1.57 s (the flagstones stand 2 cm over the deck), cooldown 3.91 s; safe line 14.5 m. The hazard is silent (`ambience.lua`, `world_mix.py`, `content.py` and `tests/audio_hazard_cues.lua` skip `cue` "drips" like "fog"); `tests/cathedral_drips.lua` proves the window, the hardware and the four-family combination (H1-H4 live at the same moment while no two share a stretch of road), `tests/test_stone_drips.py` the data, placement and registration.
+* The organ shutters (kind `gate`, `cue` "organ", the Cathedral's H3, Sprint 6 C03-T11) are two solid `gate` leaves that close on one node from both sides and keep one corridor open: the validator's own rule is that the pair may close together only if at least 4.4 m of road stay free (the Cathedral's: 10.5 m; `tests/test_organ_shutters.py` shows the refusal at `reach` 11). **Warning** is the 3-beat telegraph (2.55 s measured: the beacons are lit and the pipes creep 1.5 m over the shoulder, nothing is solid before the leaf has travelled 1.65 m, `creep / reach + .02` of the slide), **active** the closing, closed and opening time (3.53 s), **cooldown** the rest (6.90 s); the safe line is 8.8 m of kart-centre positions (lateral -4.3..4.3). `cue` "organ" only marks the pair as silent (`ambience.lua`, `world_mix.py`, `content.py`, `tests/audio_hazard_cues.lua`). `tests/cathedral_shutters.lua` proves the real contact window and that the picture is where the solid is.
+* A swinging bell (a free `swing`, no telegraph; the Cathedral's Bell Pendulum, Sprint 6 C03-T09) is a rhythm, not a one-off: the moving bell is its first warning, and it carries a beacon and a footprint patch on top.
+  **Warning** is the `lead` (at least 0.35 s, the Cathedral's is half a beat, 0.405 s) before the bell hangs low enough to hit: the beacon is lit from then on and the patch under the bell has grown to the footprint (the reach of the bell plus the radius of a kart).
+  **Active** is the low pass (about 0.56 s), **cooldown** the rest of the pause between two passes (at least 0.5 s with the lead taken off: 0.66 s). Both cues are required (`no lamp and shadow`), and so is `lead`.
+  The visible bell must hang where the hazard puts it: `tests/hazard_orientation.lua` turns the model with the real scene module and real quaternions and compares it with `gimmicks.swing_state` for every swinging hazard of the five tracks
+  (a positive angle moves the head forward; a model that faces forward needs `sign` -1). A held hammer (a `swing` with a `telegraph`, Iron Chorus Resonance Hammers) keeps the full contract: lamp, at least 1 s of warning, cooldown.
+* **Music**: lamps, shadows and movement are the same in any musical state, and a lit lamp stays four times brighter than a dark one ([av-contract](av-contract.md)).
+
+A broken rule is reported as `track/hazard:rule`. Open gaps are listed in `KNOWN` in the test and must be removed once fixed.
+Hazards are checked in Lua geometry; they have no Bullet collision object. At run time a hit emits `hazard_hit` once per contact.
+
+## Spectator contract
+
+`tools/validation/crowd_contract.py` keeps every crowd block and stand, with the surface of its real model, out of the road up to the barrier line, the
+shortcut routes and the pit lane, and holds each track to the triangle budgets of [crowd-lod](crowd-lod.md). Run it alone to see all five tracks.
+
+## Ice announcement
+
+`tests/test_ice_signs.py` requires a warning sign on both sides of the road, 25 to 70 m before every ice zone of every track. The whole standard for warnings,
+flashing and the low-poly look is in [visibility](visibility.md).
 
 ## `--quick` is not a release gate
 

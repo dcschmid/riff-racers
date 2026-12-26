@@ -17,6 +17,7 @@ import hashlib
 import json
 import math
 import sys
+from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 import numpy as np
@@ -34,7 +35,7 @@ OUT = ROOT / 'docs/engineering/audio-sprint-4/final-lap'
 STEP_DB = 1.5              # the final-lap cue is this much louder than the race song (integrated LUFS of the files, at the same cue gain): "stronger", not a jump
 PEAK_CEILING_DB = -1.0     # the true peak of the cue after the trim and the +1 dB the energy lift of the final lap adds (music.lua: dynamic_music) stays under this
 ENERGY_LIFT_DB = 1.0       # music.lua: final_energy 1 dB
-BASE_GAIN = 0.8            # music.lua: play(cue, .8, ...)
+BASE_GAIN = 1.0            # music.lua: RACE_GAIN and FINAL_GAIN
 LEVEL_WINDOW_S = 2.0
 ENTRY_SUSTAIN_S = 8.0      # the entry: from there on the cue is DENSE for this long: at least ENTRY_DENSITY of its 100 ms frames are within ENTRY_DROP_DB of the cue's median frame level
 ENTRY_DROP_DB = 9.0        # (the palm-muted riffs rest between hits; a quiet intro or a breakdown shows as many frames far under the median)
@@ -284,6 +285,13 @@ def plan_track(music, name, track):
     _, deviation, how = mm.tempo_match(mmain['bpm'], mfin['bpm'])
     key_rel = mm.key_relation(parse_key(mmain), parse_key(mfin))
     beat = analyse_race_song(cont, bpm, main_m, rate)
+    cut = known_bars(name, track)
+    if cut:                                                                     # both files are cut from one take on its bar lines (race_songs.py): the bars are known, not estimated
+        bar = cut['bar_s']
+        beat['downbeats'] = np.arange(cut['loop_bars']) * bar
+        beat['bar_phase'] = dict(beat['bar_phase'], grid='bar', source='cut')
+        same = (cut['final_first_bar'] - cut['start_bar']) % cut['loop_bars']      # the bar at which song and cue would play the same notes on top of each other (a comb filter)
+        beat['downbeats'] = np.delete(beat['downbeats'], same)
     grid = beat['downbeats'] if beat['bar_phase']['grid'] == 'bar' else beat['beats']          # where the song's bar line is not claimed, every beat is a candidate
     # the trim, first from the integrated loudness of the cue: STEP_DB above the race song at the same gain, never so loud that the true peak (with the energy lift) passes the ceiling; then settled at the entry
     # (choose_entry): the trim that makes the step AT THE SWITCH STEP_DB
@@ -315,6 +323,8 @@ def plan_track(music, name, track):
             back = round(float(d), 3)
             break
     leave = leave_of(fin_p, rate, entry, float(np.mean(lm[int(back / 0.5):int(back / 0.5) + 4])) if back is not None else med_main, trim)
+    if cut:
+        leave = round(math.floor(min(leave, len(fin_x) / rate - 2.0) / bar) * bar, 3)      # a bar line of the cue: the pulse goes on through the way back
     return {'track': name, 'continuous': track['continuous'], 'final_lap': track['final_lap'], 'sha256': {'continuous': mm_sha(cont), 'final_lap': mm_sha(fin)},
             'main': {'bpm': mmain['bpm'], 'key': mmain['key'], 'lufs': mmain['integrated_lufs'], 'true_peak': mmain['true_peak_dbtp'], 'duration_s': mmain['duration_s'], 'bass_db': round(band_db(main_m, rate, 20, 200), 1), 'high_db': round(band_db(main_m, rate, 2000, 16000), 1)},
             'final': {'bpm': mfin['bpm'], 'key': mfin['key'], 'lufs': mfin['integrated_lufs'], 'true_peak': mfin['true_peak_dbtp'], 'duration_s': mfin['duration_s'], 'bass_db': round(band_db(fin_m, rate, 20, 200), 1), 'high_db': round(band_db(fin_m, rate, 2000, 16000), 1)},
@@ -323,6 +333,13 @@ def plan_track(music, name, track):
             'entry_s': entry, 'entry_candidates': candidates, 'entry_dip_db': round(entry_dip, 1), 'entry_jump_db': round(entry_jump, 1), 'return_s': back, 'leave_s': leave, 'entry_level_db': round(entry_level, 1), 'level_main_median_db': round(float(np.median(lm)), 1),
             'beat': {k: (round(v, 3) if isinstance(v, float) else v) for k, v in beat.items() if k not in ('beats', 'downbeats')},
             'downbeats_total': int(len(beat['downbeats'])), 'grid_total': int(len(grid)), 'markers_fit': len(fit), 'markers': kept, 'markers_share': round(len(kept) / max(1, len(grid)), 2)}
+
+
+def known_bars(name, track):
+    """The bar grid of a song cut by race_songs.py (docs/engineering/sound-01/race-songs.json), if this track plays that song and its own final-lap piece."""
+    path = ROOT / 'docs/engineering/sound-01/race-songs.json'
+    songs = json.loads(path.read_text()).get('songs', {}) if path.exists() else {}
+    return songs.get(name) if track['final_lap'] == name + '_final_lap' else None
 
 
 def mm_sha(path):
@@ -339,9 +356,13 @@ def parse_key(measured):
 def plan():
     music = read_music()
     out = {'schema': 'rr-final-lap-plan/1', 'constants': {k: globals()[k] for k in ('STEP_DB', 'PEAK_CEILING_DB', 'ENERGY_LIFT_DB', 'BASE_GAIN', 'ENTRY_SUSTAIN_S', 'ENTRY_DROP_DB', 'FIT_BELOW_DB', 'FIT_ABOVE_DB', 'ENTRY_SEARCH_S', 'ENTRY_DIP_MAX_DB', 'ENTRY_TRIM_SLACK_DB', 'PHASE_MARGIN', 'PHASE_CONSISTENCY', 'MARKER_DIP_MAX_DB', 'MARKER_JUMP_MIN_DB', 'MARKER_JUMP_MAX_DB', 'MARKER_KEEP_MIN', 'LEAVE_JUMP_MAX_DB', 'LEAVE_MIN_AFTER_ENTRY_S', 'MIN_WAIT_S', 'MAX_WAIT_S', 'FADE_S')}, 'tracks': {}}
+    with_cue = {n: t for n, t in music['tracks'].items() if t.get('final_lap') and t['final_lap'] != t['main']}
+    with ProcessPoolExecutor(min(4, max(1, len(with_cue)))) as pool:                          # one track per process: the same numbers, a quarter of the time
+        jobs = {n: pool.submit(plan_track, music, n, t) for n, t in with_cue.items()}
+        measured = {n: j.result() for n, j in jobs.items()}
     for name, track in music['tracks'].items():
-        if track.get('final_lap') and track['final_lap'] != track['main']:
-            out['tracks'][name] = plan_track(music, name, track)
+        if name in measured:
+            out['tracks'][name] = measured[name]
         else:
             out['tracks'][name] = {'track': name, 'final_lap': None, 'gap': 'no final-lap cue: the song goes on (route `keep`)'}
     return out

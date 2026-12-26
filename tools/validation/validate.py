@@ -7,6 +7,9 @@ sys.path.insert(0,str(ROOT/'tools'))
 from generate import lua, artifacts, signature, landmark_source_hashes
 import time
 import expanded
+import track_contract
+import nav_graph
+import crowd_contract
 import asset_checks
 import lua_suite
 from lua import run  # kept: tests/test_validation.py runs Lua snippets through validator.run
@@ -57,16 +60,20 @@ def validate(track, registry, root=ROOT, collider_count=None):
                 need(length>0,f'{name}: duplicate route point')
                 need(a.get('air') or abs(b['y']-a['y'])<=length*.3,f'{name}: route slope too steep')
             if 1<=entry<exit<=len(points):
-                for end,index in [(route_points[0],entry),(route_points[-1],exit)]:
+                for end,index,key in [(route_points[0],entry,'start_lane'),(route_points[-1],exit,'end_lane')]:
                     p=points[index-1]
-                    # a route starts on the road's centre line, or in the lane it declares (`start_lane`, Frostfire Run: the lane on the outside of the bend it cuts off) and then the whole deck lies inside the road
-                    lane=abs(route.get('start_lane',0))
+                    # a route starts on the road's centre line, or in the lane it declares (`start_lane`, Frostfire Run: the lane on the outside of the bend it cuts off) and then the whole deck lies inside the road.
+                    # It ends in the lane it started in, or in the one it declares (`end_lane`, Sprint 6 C03-T15, Cathedral: both cuts merge on the outer lane, not in the middle of the traffic).
+                    lane=abs(route.get(key,route.get('start_lane',0)))
                     inside=lane==0 or lane+route['width']/2<=(p.get('width') or track.get('width',0))/2
                     need(inside and abs(math.hypot(end['x']-p['x'],end['z']-p['z'])-lane)<(.1 if lane==0 else .3),f'{name}: disconnected route endpoint')
                     need(abs(end['y']-p.get('y',0))<.1,f'{name}: route endpoint height differs from the main road')
                 main=sum(math.hypot(b['x']-a['x'],b['z']-a['z']) for a,b in zip(points[entry-1:exit],points[entry:exit]))
                 alternate=sum(math.hypot(b['x']-a['x'],b['z']-a['z']) for a,b in zip(route_points,route_points[1:]))
-                need(alternate<main*.95,f'{name}: route has no distance advantage')
+                # The Backstage Step (Sprint 6 I01-T08, Iron Chorus) wins its time in the air, by skipping the road's braking and with its exit boost, not by distance: it must
+                # not be longer than the road, and only while its kicker sits on it. Every other route, with or without a ramp of its own, stays at least 5 % shorter.
+                kicker=name=='backstage_step' and any(r.get('route')==name for r in track.get('ramps',[]))
+                need(alternate<=main if kicker else alternate<main*.95,f'{name}: route has no distance advantage')
     for asset in track.get('assets',[]): need((root/asset).is_file(),f'missing asset reference: {asset}')
     for name,asset in track.get('visual_kit',{}).items():
         need(asset in track.get('assets',[]) and asset.startswith('assets/processed/metal/') and
@@ -127,7 +134,14 @@ def check_track(paths,registry,errors):
     tag='' if paths.legacy else paths.id+': '
     track=json.loads((ROOT/paths.track_json).read_text())
     config,scene=artifacts(track,paths)
-    errors.extend(tag+e for e in validate(track,registry,collider_count=scene.count('embedded_instances')))
+    found=validate(track,registry,collider_count=scene.count('embedded_instances'))
+    errors.extend(tag+e for e in found)
+    if not found:                                       # line, width, collider contacts and navigation need well-formed data
+        broken,notes=track_contract.check(track,paths.id)
+        errors.extend(broken)
+        errors.extend(nav_graph.check(track,paths.id))
+        errors.extend(crowd_contract.check(track,json.loads((ROOT/paths.life_json).read_text()),paths.id))
+        for note in notes: print(note)
     if not QUICK: errors.extend(tag+e for e in expanded.layout_sync(track,paths))   # regenerates the whole layout: skipped by --quick
     from presentation_assets import validate_content
     catalog=json.loads((ROOT/'assets/presentation.json').read_text())
@@ -209,6 +223,13 @@ def main():
     for path in (ROOT/'assets/blender').rglob('*.lods.json'):
         try: check_lods(json.loads(path.read_text()))
         except (ValueError,KeyError,OSError) as exc: errors.append('invalid LOD manifest: '+str(exc))
+    # Export QA (docs/3d-asset-pipeline.md, A09): collider/LOD names, unapplied transforms, QAL; writes build/evidence/asset-list.csv (sha256 + provenance).
+    import asset_export_qa
+    export_started=time.monotonic()
+    export_records,export_errors,_=asset_export_qa.scan(ROOT)
+    errors.extend('export QA: '+e for e in export_errors)
+    asset_export_qa.write_csv(export_records,ROOT/'build/evidence/asset-list.csv')
+    print('EXPORT QA: %d GLBs, %.1f s; %s'%(len(export_records),time.monotonic()-export_started,'; '.join(asset_export_qa.advisories_for(export_records)[:1])))
     report_path=ROOT/'build/evidence/art-quality.json'
     report_path.parent.mkdir(parents=True,exist_ok=True)
     report_path.write_text(json.dumps(reports,indent=2)+'\n')

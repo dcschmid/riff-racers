@@ -10,7 +10,7 @@ Vertex layout (GLB, one primitive, one material named "Weather"):
   TEXCOORD_0 the corner mapped to 0..1 (u, v)
   COLOR_0    r, g, b, a = random numbers r1..r4 of the quad (all four corners agree)
 
-Output (beneath assets/processed/weather/): wx_rain.glb, wx_snow.glb, wx_spray.glb, wx_burst.glb. Deterministic: the same script always writes the same bytes.
+Output (beneath assets/processed/weather/): wx_rain.glb, wx_snow.glb, wx_spray.glb, wx_burst.glb, wx_steam.glb. Deterministic: the same script always writes the same bytes.
 
 The spray meshes use TEXCOORD_0 as an index instead of a corner: wx_spray = (kart 0..11, wheel 0..3), wx_burst = (event slot 0..7, droplet number); the corner is
 then the sign pair of POSITION.xy (the vertex program derives the quad coordinates from it).
@@ -27,6 +27,9 @@ RAIN_STREAKS = 6144
 SNOW_FLAKES = 5120
 KARTS, WHEELS, PER_WHEEL = 12, 4, 40          # wheel spray: particles per wheel (steady emission, the vertex program ages them)
 BURSTS, PER_BURST = 8, 56                     # puddle splashes: event slots and droplets per splash
+STEAM_WISPS, STEAM_PUFFS = 32, 128            # a steam vent (Sprint 6 T04-T10), per nozzle: wisps of the warning and puffs of the blast
+STEAM_NOZZLES = (-3.0, 3.0)                   # where the nozzles stand (x in the frame of tf-vent-stack), the field is 12 m long and ends 9.7 m from the origin
+STEAM_BOX = ((-8.0, 0.0, 1.0), (8.0, 6.5, 21.0))      # everything a puff can reach: the culling box of the mesh
 
 
 def glb(positions, uvs, colors, indices, material='Weather'):
@@ -99,6 +102,33 @@ def indexed(groups, per_group, seed, wheels=None):
     return positions, uvs, colors, indices
 
 
+def steam(seed):
+    """The puffs of a steam vent (game/render/steam.vp): POSITION = where a puff of the blast comes to rest (y = 0: a wisp of the warning), TEXCOORD_0 = the corner sign, COLOR_0 = r1..r4. Two empty quads span the box."""
+    rnd = random.Random(seed)
+    positions, uvs, colors, indices = [], [], [], []
+
+    def quad(place, r, corners=((-1, -1), (1, -1), (1, 1), (-1, 1))):
+        base = len(positions)
+        for corner in corners:
+            positions.append(place)
+            uvs.append(corner)
+            colors.append(tuple(r))
+        indices.extend([base, base + 1, base + 2, base, base + 2, base + 3])
+    for corner in STEAM_BOX:
+        quad(corner, (0, 0, 0, 0), ((0, 0),) * 4)
+    for x in STEAM_NOZZLES:
+        for i in range(STEAM_WISPS):
+            quad((x, 0.0, 2.5), [(i + rnd.random()) / STEAM_WISPS, rnd.random(), rnd.random(), rnd.random()])
+        order = list(range(STEAM_PUFFS))
+        rnd.shuffle(order)
+        for i, k in enumerate(order):
+            far = ((k + rnd.random()) / STEAM_PUFFS) ** .72                  # more puffs at the far edge of the field: it is wider there and it is the line a driver must see
+            z = 3.4 + 6.0 * far
+            across = (i * .618034 + rnd.random() * .1) % 1 * 2 - 1
+            quad((x + across * (1.3 + 1.6 * far), .38 + .42 * rnd.random(), z), [(i + rnd.random()) / STEAM_PUFFS, rnd.random(), rnd.random(), rnd.random()])
+    return positions, uvs, colors, indices
+
+
 def build():
     # rain: a streak is a thin strip, x = side (-1, +1), y = 0 at the head and 1 at the tail
     rain = quads(RAIN_STREAKS, 20261018, [(-1, 0, 0, 0), (1, 0, 1, 0), (1, 1, 1, 1), (-1, 1, 0, 1)])
@@ -106,7 +136,8 @@ def build():
     snow = quads(SNOW_FLAKES, 20261019, [(-1, -1, 0, 0), (1, -1, 1, 0), (1, 1, 1, 1), (-1, 1, 0, 1)])
     spray = indexed(KARTS, PER_WHEEL, 20261020, wheels=WHEELS)
     burst = indexed(BURSTS, PER_BURST, 20261021)
-    return {'wx_rain.glb': glb(*rain), 'wx_snow.glb': glb(*snow), 'wx_spray.glb': glb(*spray), 'wx_burst.glb': glb(*burst)}
+    return {'wx_rain.glb': glb(*rain), 'wx_snow.glb': glb(*snow), 'wx_spray.glb': glb(*spray), 'wx_burst.glb': glb(*burst),
+            'wx_steam.glb': glb(*steam(20261225), material='Surface')}
 
 
 def main():

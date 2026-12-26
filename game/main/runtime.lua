@@ -148,9 +148,9 @@ function M.respawn(session,id,reason)
         route_id=ai.route and ai.route.id,surface=kart.surface}
     local active=session.routes[id].active
     if active then events.emit(session.bus,"special_route_failed",{driver_id=id,route_id=active.id,reason="recovery"}) end
-    controller.reset(session.karts[id],race_manager.recovery_spawn(session.race,id,session.karts[id]))
+    controller.reset(session.karts[id],race_manager.recovery_spawn(session.race,id,session.karts[id],session.karts,routes.recovery_limit(session.track,session.karts[id],session.routes[id])))
     offtrack.reset(session.offtrack[id])
-    session.routes[id].active=nil
+    session.routes[id].active,session.routes[id].fell=nil,nil
     ai.route,ai.node=nil,nil
     ai.trouble,ai.recovery_elapsed,ai.recovery_clear=0,0,0
     ai.reverse_until,ai.hard_reset_requested=nil,nil
@@ -222,6 +222,7 @@ function M.step(session,input,dt,autoplay,player_inputs)
         kart.road_gameplay=road
         weather_gameplay.apply(kart,road)
         puddles.kart(session,i,kart,dt)
+        zones.grates(session,i,dt)                                       -- a live hot grate (Iron Chorus) is part of the road under this kart
         -- Pit pace (the lane's own speed) and the racer's rubber reach the kart through the same caller
         -- slots the road uses; a dry road and a racing racer leave both at 1 (nothing changed).
         if kart.pit_pace then
@@ -229,9 +230,12 @@ function M.step(session,input,dt,autoplay,player_inputs)
             kart.speed_scale=(kart.speed_scale or 1)*math.min(1,kart.pit_pace/maximum)
         end
         if kart.tyres then
-            kart.grip_scale=(kart.grip_scale or 1)*tyres.scale(kart.tyres,road)
-            local fast,traction,stopping=tyres.pace(kart.tyres,road)    -- what the set costs in pace (wear, damage, a compound that does not fit)
-            if fast<1 then kart.speed_scale,kart.traction_scale=(kart.speed_scale or 1)*fast,(kart.traction_scale or 1)*traction end
+            local under=kart.on_ice and tyres.ICE or road                -- on a frost zone's ice the set is judged as on snow
+            kart.grip_scale=(kart.grip_scale or 1)*tyres.scale(kart.tyres,under)
+            local fast=tyres.pace(kart.tyres,road)                      -- what the set costs in pace (wear, damage, a compound that does not fit); the top speed
+            local _,traction,stopping=tyres.pace(kart.tyres,under)      -- follows the road only, so that driving onto the ice does not brake the kart
+            if fast<1 then kart.speed_scale=(kart.speed_scale or 1)*fast end
+            if traction<1 then kart.traction_scale=(kart.traction_scale or 1)*traction end
             kart.tyre_brake=stopping
             local slide,steer=tyres.damage_scales(kart.tyres)           -- a damaged set slips earlier and steers a little less (1,1 when healthy)
             if slide<1 then kart.slide_scale,kart.yaw_scale=(kart.slide_scale or 1)*slide,(kart.yaw_scale or 1)*steer end

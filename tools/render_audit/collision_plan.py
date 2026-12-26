@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'tools/asset_import'))
 import track_paths                                  # noqa: E402
 import ghost_colliders                              # noqa: E402
-from track_geometry import geometry, route_geometry, route_walls, deck_geometry, pit_road, pit_walls, landmark_geometry, segments   # noqa: E402
+from track_geometry import geometry, route_geometry, route_walls, deck_geometry, pit_road, pit_walls, deck_gap_walls, landmark_geometry, segments   # noqa: E402
 
 
 def corners(x, z, w, d, yaw):
@@ -62,7 +62,7 @@ def main():
             poly([(p0['x'] - nx * half, p0['z'] - nz * half), (p0['x'] + nx * half, p0['z'] + nz * half),
                   (q0['x'] + nx * half, q0['z'] + nz * half), (q0['x'] - nx * half, q0['z'] - nz * half)], fill=col)
     road, walls, ramps = geometry(track)
-    walls = walls + route_walls(track) + pit_walls(track)
+    walls = walls + route_walls(track) + pit_walls(track) + deck_gap_walls(track)
     for pieces, fill, outline in ((deck_geometry(track), (70, 70, 80, 90), None), (pit_road(track), (200, 200, 230, 120), None), (route_geometry(track), (60, 200, 110, 150), (60, 255, 120, 255))):
         for x, y, z, w, h, d, yaw, pitch in pieces:
             if keep(y):
@@ -102,6 +102,8 @@ def main():
         yaw = math.atan2(q['x'] - pt['x'], q['z'] - pt['z'])
         half = pt.get('width', track['width']) / 2 + pt.get('shoulder', track['shoulder']) - .25
         lat = h['side'] * (half - h['reach'] / 2)
+        if h.get('route'):                                   # a field on a shortcut deck has its own frame (Thunderforge, T04-T06)
+            pt, yaw, lat = h, h['yaw'], 0.0
         s_, c_ = math.sin(yaw), math.cos(yaw)
         cx, cz = pt['x'] + c_ * lat, pt['z'] - s_ * lat
         poly(corners(cx, cz, h['reach'], h['length'], yaw), fill=(255, 40, 40, 90), outline=(255, 120, 120, 255))

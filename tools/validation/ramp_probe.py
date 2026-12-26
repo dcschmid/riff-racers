@@ -8,12 +8,13 @@ game/main/cut_probe.lua in racing-line mode (`start_node`, `end_node`, `pad=1`):
 (CUT_LINE_RESULT: jumps, ramp id, landing zone and quality, air time, touch-down impact, walls, recoveries, whether the node behind the landing was reached). This script converts a pure-pursuit pilot
 into stick and triggers. The pilot's line is the racing line pulled onto the ramp's lane (its `offset` from the road centre), over 30 m, so the kart is straight on the ramp.
 
-  s12 s15 s18 s20 s21 s22 s25  straight at the approach speed (m/s) the pilot holds
+  s12 s15 s18 s20 s21 s22 s25  straight at the approach speed (m/s) the pilot holds (also s8 s10 s30 s34, Sprint 6 C03-T07: a crawl up a twin ramp, a boosted approach)
   a10 a20                22 m/s, the pilot reaches the ramp lane diagonally: heading error about 0.10 / 0.20 rad on the ramp (the air steering is only 0.38: it cannot be corrected in flight)
   road22 road25          the reference: the road centre at 22 / 25 m/s, no ramp (time difference = what the jump gains or costs)
   late                   22 m/s, the pilot comes from the road centre in a single diagonal over the last 20 m (the lane is reached on the ramp itself)
+  fall12 fall14          (Sprint 6 I01-T07) straight at 12 / 14 m/s, too slow for a deck gap behind the ramp: after the recovery the pilot drives the road centre at 22 m/s
 
-  RIFF_TRACK=<track id> python3 tools/validation/ramp_probe.py <dmengine> route <route id> [pad pad_noisy road pad25 pad18 pad14 pad10 lat15 lat30 road18 ...]
+  RIFF_TRACK=<track id> python3 tools/validation/ramp_probe.py <dmengine> route <route id> [pad pad_noisy road pad25 pad18 pad14 pad10 lat15 lat30 road18 brake16 ...]
 Controller trials of a shortcut (S5-21): the kart starts 36 m before the mouth at 22 m/s, the pilot follows the route polyline and then the road to the route's next gate; the result is the seconds
 until that gate is credited (`gate_t`, the number of cut_probe.py's AI trials), the outcome of the route rules and the wall contacts. pad = clean stick, pad_noisy = a slow steering weave (0.07) that
 imitates an imprecise analog stick.
@@ -37,9 +38,10 @@ STATE = re.compile(r'CUT_PAD x=(\S+) z=(\S+) yaw=(\S+) speed=(\S+) t=(\S+)(?: re
 TRACK_JSON = {'iron_chorus': 'game/worlds/metal/track.json', 'razorline_riot': 'game/worlds/metal/razorline_riot/track.json', 'cathedral_of_ash': 'game/worlds/metal/cathedral_of_ash/track.json',
               'machine_reign': 'game/worlds/metal/machine_reign/track.json', 'frostfire_run': 'game/worlds/metal/frostfire_run/track.json'}
 # name -> (approach speed, lateral error on the ramp in metres over the last 20 m, "from the centre" flag)
-SCENARIOS = {'s12': (12, 0, False), 's16': (16, 0, False), 's17': (17, 0, False), 's23': (23, 0, False), 's13': (13, 0, False), 's14': (14, 0, False), 's19': (19, 0, False), 's15': (15, 0, False), 's18': (18, 0, False), 's20': (20, 0, False), 's21': (21, 0, False), 's22': (22, 0, False), 's25': (25, 0, False),
+SCENARIOS = {'s8': (8, 0, False), 's10': (10, 0, False), 's30': (30, 0, False), 's34': (34, 0, False), 's12': (12, 0, False), 's16': (16, 0, False), 's17': (17, 0, False), 's23': (23, 0, False), 's13': (13, 0, False), 's14': (14, 0, False), 's19': (19, 0, False), 's15': (15, 0, False), 's18': (18, 0, False), 's20': (20, 0, False), 's21': (21, 0, False), 's22': (22, 0, False), 's25': (25, 0, False),
              'a10': (22, 2.2, False), 'a20': (22, 4.4, False), 'late': (22, 0, True),
-             'road22': (22, 0, 'road'), 'road25': (25, 0, 'road')}      # road*: the racing line on the road centre, no ramp (the time reference of the jump)
+             'road22': (22, 0, 'road'), 'road25': (25, 0, 'road'),       # road*: the racing line on the road centre, no ramp (the time reference of the jump)
+             'fall12': (12, 0, False), 'fall14': (14, 0, False)}         # Sprint 6 I01-T07: too slow for a deck gap (Iron Leap pit); after the recovery the pilot drives the road centre at 22 m/s
 SIZE = tuple(int(v) for v in os.environ.get('RAMP_SIZE', '640x360').split('x'))                 # engine window (RAMP_SIZE=1280x720 under xvfb-run -s '-screen 0 1280x720x24')
 SHOT_TIMES = [float(v) for v in os.environ.get('RAMP_SHOTS', '').split(',') if v]                  # fixture seconds at which a picture is taken
 (OUTPUT / 's5-21-shots').mkdir(exist_ok=True)
@@ -145,7 +147,8 @@ def run(engine, ramp_id, name, timeout, port):
     ramp = next(r for r in track['ramps'] if r['id'] == ramp_id)
     line, start_node, end_node = build(track, ramp, speed, error, late)
     spec = f'start_node={start_node},end_node={end_node},speed={speed},pad=1,timeout={timeout - 20}'
-    r = drive(engine, spec, line, speed, 0.0, timeout, port, OUTPUT / f'ramp-{ramp_id}-{name}.log', f'{ramp_id}/{name}')
+    after = (build(track, ramp, 22.0, 0, 'road')[0], 22.0) if name.startswith('fall') else None
+    r = drive(engine, spec, line, speed, 0.0, timeout, port, OUTPUT / f'ramp-{ramp_id}-{name}.log', f'{ramp_id}/{name}', after)
     r['scenario'], r['speed'], r['error_m'], r['late'] = name, speed, error, late
     r['frame'] = frame(track, ramp, r)
     return r
@@ -155,6 +158,9 @@ def run(engine, ramp_id, name, timeout, port):
 ROUTE_SCENARIOS = {'pad': (0.0, 22, 0.0, False), 'pad_noisy': (0.07, 22, 0.0, False), 'road': (0.0, 22, 0.0, True),
                    'pad25': (0.0, 25, 0.0, False), 'road25': (0.0, 25, 0.0, True),
                    'pad18': (0.0, 18, 0.0, False), 'road18': (0.0, 18, 0.0, True), 'pad14': (0.0, 14, 0.0, False), 'road14': (0.0, 14, 0.0, True),
+                   # brake*: a driver who arrives at 22 (brake25*: 25) m/s and brakes to that pace for the slow points of the route (its `speed` in the track data at most 18), Sprint 6 T04-T05
+                   'brake14': (0.0, 22, 0.0, False, 0.0, 22, 14), 'brake16': (0.0, 22, 0.0, False, 0.0, 22, 16), 'brake18': (0.0, 22, 0.0, False, 0.0, 22, 18),
+                   'brake14_noisy': (0.07, 22, 0.0, False, 0.0, 22, 14), 'brake16_noisy': (0.07, 22, 0.0, False, 0.0, 22, 16), 'brake25_16': (0.0, 25, 0.0, False, 0.0, 25, 16),
                    'pad10': (0.0, 10, 0.0, False), 'road10': (0.0, 10, 0.0, True),
                    'lat15': (0.0, 22, 1.5, False), 'lat30': (0.0, 22, 3.0, False), 'lat45': (0.0, 22, 4.5, False), 'lat60': (0.0, 22, 6.0, False), 'lat90': (0.0, 22, 9.0, False),
                    'dog20': (0.0, 22, 0.0, False, 2.0), 'dog40': (0.0, 22, 0.0, False, 4.0), 'dog60': (0.0, 22, 0.0, False, 6.0), 'dog90': (0.0, 22, 0.0, False, 9.0), 'dog120': (0.0, 22, 0.0, False, 12.0),
@@ -192,10 +198,36 @@ def run_route(engine, route_id, name, timeout, port, back=36.0):
     dog = rest[0] if rest else 0.0
     recover = float(rest[1]) if len(rest) > 1 else float(speed)
     line = route_line(track, route, float(speed), back, road, lateral, dog)
+    if len(rest) > 2:                           # the pilot brakes only above its target + 2 m/s, so the points of the 30 m before the first slow one ask for 2 m/s less than the pace
+        slow = [(p['x'], p['z']) for p in route['points'] if p['speed'] <= 18]
+        first = next(i for i, q in enumerate(line) if q[:2] == slow[0])
+        line = [(x, z, float(rest[2])) if (x, z) in slow else (x, z, rest[2] - 2.0) if i < first and 0 < math.hypot(x - slow[0][0], z - slow[0][1]) < 30 else (x, z, v) for i, (x, z, v) in enumerate(line)]
     spec = f'route={route_id},speed={speed},pad=1,after=1,back={back:g}' + (',mode=safe' if road else '')
     road_line = route_line(track, route, recover, back, True, lateral, 0.0)
     r = drive(engine, spec, line, float(speed), noise, timeout, port, OUTPUT / f'route-{route_id}-{name}.log', f'{route_id}/{name}', None if road else (road_line, recover))
     r['scenario'], r['speed'] = name, speed
+    return r
+
+
+def run_wind(engine, route_id, lane, speed, clock, timeout, port):
+    """T04-T06: the pad pilot takes a route with a wind field `lane` m to the left of its middle (negative: to the right) through the field, starting at `clock` s of the race clock (the phase of the wind)."""
+    track = track_data()
+    route = next(r for r in track['shortcuts'] if r['id'] == route_id)
+    w = next(h for h in track['timed_hazards'] if h.get('route') == route_id)
+    fx, fz = math.sin(w['yaw']), math.cos(w['yaw'])
+    line = route_line(track, route, float(speed))
+    ahead = [(x - w['x']) * fx + (z - w['z']) * fz for x, z, _ in line]
+    k = next(i for i, s in enumerate(ahead) if s > -w['length'] / 2)           # the first point of the line inside the field or behind it
+    line[k:k] = [(w['x'] + fx * s + fz * lane, w['z'] + fz * s - fx * lane, float(speed)) for s in (-w['length'] / 2, w['length'] / 2)]
+    log = OUTPUT / f'wind-{route_id}-{lane:g}-{speed:g}-{clock:g}.log'
+    r = drive(engine, f'route={route_id},speed={speed:g},pad=1,after=1,back=36,clock={clock:g}', line, float(speed), 0.0, timeout, port, log, f'{route_id}/wind{lane:g}/{clock:g}',
+              (route_line(track, route, float(speed), road=True), float(speed)))                     # who falls off drives on along the road
+    text = log.read_text()
+    met = re.search(r'CUT_PROBE_FIELD \S+ t=(\S+) s=(\S+)', text)
+    r['met'] = met and tuple(float(v) for v in met.groups())
+    side = [((float(m.group(1)) - w['x']) * fx + (float(m.group(2)) - w['z']) * fz, (float(m.group(1)) - w['x']) * fz - (float(m.group(2)) - w['z']) * fx) for m in re.finditer(r'CUT_PAD x=(\S+) z=(\S+)', text)]
+    field = [v for s, v in side if abs(s) < w['length'] / 2 + 4]
+    r['widest'] = (max(field), min(field)) if field else None                  # metres to the left / to the right of the middle on the deck
     return r
 
 
@@ -266,6 +298,13 @@ def main():
         for n, dist in enumerate(float(v) for v in args[3:]):
             r = run_hazard(engine, hazard_id, lane, dist, timeout, 19300 + n + (os.getpid() % 50) * 3)
             print(f"HAZARD {engine_args.track_id()} {hazard_id} lane={lane:+.1f} start={dist:g}m | hits={r.get('hazards', '?')} walls={r['walls']} speed_before={r['before']} lowest_1.5s_after={r['after_min']} recov={r['recov']} reached={r['reached']}", flush=True)
+        return
+    if args and args[0] == 'wind':                                # wind <route id> <lane m> <speed m/s> <race clock s> [<race clock s> ...]
+        route_id, lane, speed = args[1], float(args[2]), float(args[3])
+        for n, clock in enumerate(float(v) for v in args[4:]):
+            r = run_wind(engine, route_id, lane, speed, clock, timeout, 19500 + n + (os.getpid() % 50) * 3)
+            print(f"WIND {engine_args.track_id()} {route_id} lane={lane:+.1f} v={speed:g} clock={clock:g} | outcome={r['outcome']} met={'t%.1f s%.0f' % r['met'] if r['met'] else 'calm'} "
+                  f"left={r['widest'][0]:+.1f} right={r['widest'][1]:+.1f} gate_t={r['gate_t']} walls={r['walls']} recovery={r['recovery']} landing_v={r.get('landing_v', '-')} hits={r.get('hazards', '-')}", flush=True)
         return
     ramp_id = args.pop(0)
     names = args or list(SCENARIOS)

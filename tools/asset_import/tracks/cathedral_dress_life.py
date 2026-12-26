@@ -89,6 +89,32 @@ def pit_crew(P):
     return out
 
 
+LANDING_MARK = {'perfect': 'cath-landing-perfect', 'clean': 'cath-landing-clean'}      # 22 m long models (the zones of the Ruin Gap are 22 m); the width stays inside the zone and the deck
+
+
+def landing_marks(P, ramps):
+    """Sprint 6 C03-T07 (Ruin Gap) and C03-T08 (Bell Tower Jump): the landing zones of a twin ramp, painted on the deck. The generic strips of `circuit_features.landing_strips` stand at a fixed 5 cm over the ground and so lie 15 m
+    (Ruin Gap, deck 15.4 m) or 9.8 m (Bell Tower Jump, deck 9.8 m) below these raised roads; these are scenery models (no collision box) at the road height, centred on each zone: a dark plate with a candle-gold frame and five
+    forward chevrons for the perfect zone (boost), two cold-silver lines and corner brackets for the clean one."""
+    nodes = P.nodes
+    for z in P.track.get('landing_zones', []):
+        if z['ramp'] not in ramps:
+            continue
+        centre, node, run = (z['start'] + z['finish']) / 2, z['node'], 0.0
+        while True:                                   # the node whose segment holds the centre of the zone (the road is straight and flat there: tests/test_vault_leap.py)
+            a, b = nodes[(node - 1) % len(nodes)], nodes[node % len(nodes)]
+            seg = math.hypot(b['x'] - a['x'], b['z'] - a['z'])
+            if run + seg > centre:
+                break
+            run, node = run + seg, node % len(nodes) + 1
+        half = a.get('width', 12) / 2 - .1             # a zone can reach past the deck edge (the risk zone is 1.5 to 9.5 m on a deck that ends at 9): the plate is centred on the part that can be driven
+        lo, hi = max(z['offset'] - z['width'] / 2, -half), min(z['offset'] + z['width'] / 2, half)
+        P.at_node('landing_mark', LANDING_MARK[z['quality']], node, round((lo + hi) / 2, 3), along=round(centre - run, 3), face='forward', spans=True)
+
+
+BOARD = {'gap_ramp': 'cath-vault-leap', 'jump_ramp': 'cath-gallery-step'}      # name boards: J1 VAULT LEAP (Ruin Gap, C03-T07) and J2 GALLERY STEP (Bell Tower Jump, C03-T08)
+
+
 def jump_gates(P, ctx):
     """A stone portal over the road in front of each jump (the bell portal's frame without its bell), so the leap is announced and the ramps stand inside a frame; two lanterns
     hang from its beam, one over each ramp lane. Returns the lantern life entries."""
@@ -97,7 +123,13 @@ def jump_gates(P, ctx):
         lanes = [r for r in P.track['ramps'] if r['id'] in ramps]
         tail = max(r['length'] for r in lanes) / 2
         node = ctx.node_before(m[mark], tail + 16.0)
-        P.at_node('jump_gate', 'cath-bell-beam', node, 0, face='forward', spans=True)
+        # J1 has its own lintel (`cath-vault-beam`: the bell portal's frame with a cold-silver stone crossbeam and a candle-gold inlay instead of brown timber, Sprint 6 C03-T07); J2 keeps the timber one
+        P.at_node('jump_gate', 'cath-vault-beam' if mark == 'gap_ramp' else 'cath-bell-beam', node, 0, face='forward', spans=True)
+        landing_marks(P, ramps)
+        # Sprint 6 C03-T07 / C03-T08: the name board of the jump (J1 VAULT LEAP on the Ruin Gap portal, J2 GALLERY STEP on the Bell Tower portal) hangs on two chains from the timber crossbeam (underside 10.0 m),
+        # centred between the two lanterns (they hang over the ramp lanes, so the middle is the mean of the two offsets), its lettering towards the kart coming up the approach (`face='back'`, as the start gantry's banner).
+        # Scenery only: nothing but its chains reaches the beam, the board's underside is 7.0 m (J1) / 6.4 m (J2) over the deck.
+        P.at_node('jump_board', BOARD[mark], node, round(sum(r['offset'] for r in lanes) / len(lanes), 3), face='back', spans=True)
         y = P.node_y(node) + 10.0
         for j, r in enumerate(lanes):
             x, z, heading = at(ctx.nodes, node, 0, r['offset'])
@@ -106,37 +138,6 @@ def jump_gates(P, ctx):
     return out
 
 
-CHEER_RADIUS, CHEER_GAIN = 55.0, 1.6            # a kart this close makes a crowd jump higher (life.lua: `cheer`): full strength at the crowd, none at the radius
-STANDS = {'cath-stand-a.glb': 'crowd-cath-stand-a', 'cath-stand-b.glb': 'crowd-cath-stand-b'}
-
-
-def stand_crowds(P):
-    """The grandstands along the start / finish straight keep their stone structure as a baked landmark (`cath-stand-a/-b`); the people on the tiers are a life entry per stand
-    (`crowd-cath-stand-a/-b`, the same origin as the structure), so the stands jump to the beat like the terraces do, each at its own speed, height and phase, and harder
-    when a kart comes by. The entry sits one amplitude above the tier so the bob never sinks the feet into the steps."""
-    out = []
-    items = [i for i in P.items if i['asset'].rsplit('/', 1)[-1] in STANDS]
-    for k, item in enumerate(items):
-        p = item['position']
-        amplitude = (.06, .085, .07, .10, .065)[k % 5]
-        asset = STANDS[item['asset'].rsplit('/', 1)[-1]]
-        out.append(entry(f'stand_crowd_{k}', asset, p['x'], round(p['y'] + amplitude, 3), p['z'], item['yaw'],
-                         environment_animation=dict(type='oscillate', axis='y', speed=round(.82 + (k % 4) * .05, 3), bpm_sync=True, amplitude=amplitude, music_gain=1.8,
-                                                    phase=round((k * .371) % 1, 3), cheer=CHEER_RADIUS, cheer_gain=CHEER_GAIN)))
-    return out
-
-
-def crowd_entries(P):
-    """The crowd terraces of Placer.spot with three kinds of motion: jumping fans, fans that rock from side to side, and the bob on the beat of the earlier passes."""
-    out = []
-    for k, (ident, asset, x, y, z, yaw) in enumerate(P.spots):
-        phase = round((k * .371) % 1, 3)
-        kind = k % 3
-        if kind == 0:
-            motion = dict(type='oscillate', axis='y', speed=round(.82 + (k % 5) * .04, 3), bpm_sync=True, amplitude=.075, music_gain=1.5, phase=phase, cheer=CHEER_RADIUS, cheer_gain=CHEER_GAIN)
-        elif kind == 1:
-            motion = dict(type='oscillate', axis='y', speed=round(.9 + (k % 4) * .05, 3), bpm_sync=True, amplitude=.17, music_gain=2.2, phase=phase, cheer=CHEER_RADIUS, cheer_gain=CHEER_GAIN)
-        else:
-            motion = dict(type='sweep', axis='z', amplitude=round(.035 + (k % 3) * .01, 3), speed=round(.45 + (k % 4) * .06, 3), phase=phase)
-        out.append(entry(ident, asset, x, y, z, yaw, environment_animation=motion))
-    return out
+# The people of the stands (life entries, layout_life.stand_people): the grandstands along the start / finish straight and the pilgrims behind the nave's arcade. The stone is baked, every person moves on their own.
+PEOPLE = {'cath-stand-a': ('crowd-cath-stand-a', 'crowd-cath-stand-a2', 'crowd-cath-stand-a3'), 'cath-stand-b': ('crowd-cath-stand-b', 'crowd-cath-stand-b2'),
+          **{f'cath-stand-arcade-{k}': ('crowd-cath-arcade-a', 'crowd-cath-arcade-b', 'crowd-cath-arcade-c') for k in 'abc'}}

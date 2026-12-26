@@ -21,10 +21,13 @@ local gimmicks=require "game.core.track.gimmicks"
 
 -- which cue names can a hazard of this track use (the same table ambience.lua reads, through the same rules)
 local function cue_names(hazard)
-    if hazard.kind=="swing" then return {"bell_toll"} end
+    if hazard.kind=="grate" and (hazard.cue=="fog" or hazard.cue=="drips") then return {} end          -- Stage Fog (C03-T10) and Stone Drips (C03-T12) are silent: no free cue in the Cathedral's bank (ambience.lua hazard_cues)
+    if hazard.kind=="grate" and hazard.cue=="wind" then return {} end          -- the wind of the Stormwalk Connector (T04-T06) is silent: the storm is the bed of the bridge zone already
+    if hazard.kind=="gate" and hazard.cue=="organ" then return {} end          -- the Organ Shutters (C03-T11) are silent too: a pair that closes on one beat cannot share a cue-free sound (rule R11)
+    if hazard.kind=="swing" and not hazard.telegraph then return {"bell_toll"} end          -- a held hammer (a swing with a telegraph) uses the press cues
     local names={}
-    local sets={press={"structure_creak","press_thud"},piston={"steam_vent"},steam={"steam_vent"},flame={"spark_zap","steam_vent"},arc={"spark_zap"}}
-    local set=sets[hazard.kind=="burst" and (hazard.cue or "steam") or (hazard.kind=="press" and "press" or "piston")]
+    local sets={press={"structure_creak","press_thud"},piston={"steam_vent"},steam={"steam_vent"},flame={"spark_zap","steam_vent"},arc={"spark_zap"},hammer={"metal_clank"}}
+    local set=hazard.kind=="sweep" and hazard.cue=="hammer" and sets.hammer or hazard.cue=="steam" and sets.steam or hazard.kind=="grate" and ((hazard.cue=="forge" or hazard.cue=="gravel" or hazard.cue=="rivets") and sets.press or {"grate_warm","grate_hiss"}) or sets[hazard.kind=="burst" and (hazard.cue or "steam") or ((hazard.kind=="press" or hazard.kind=="swing" or hazard.kind=="sweep") and "press" or "piston")]
     for _,name in ipairs(set or {}) do names[#names+1]=name end
     return names
 end

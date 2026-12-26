@@ -6,6 +6,7 @@ from mathutils import Vector, Euler, Matrix
 ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT/'tools/asset_import'))
 from generate import geometry, route_geometry, route_walls, ground_box, build, signature, landmark_source_hashes, deck_geometry
+from track_geometry import deck_gap_parts, deck_gap
 import track_paths
 sys.path.insert(0,str(ROOT/'tools/blender'))
 from metal_props import modular_barriers
@@ -72,16 +73,20 @@ def road_edges(track,orange,cream,first=1,last=None,tag='ribbon:all'):
                              (width/2+.525,.0425),(width/2+.075,.0425)]:
                 delta=normal*(sign*offset*miter)
                 vertices.append((p['x']+delta.x,-p['z']-delta.y,y+base if base else y))
+        segment_of=[]
         for k in range(len(indices)-1):
+            gap=deck_gap(track,indices[k]%count+1)
+            if gap and gap['side']==sign: continue      # no kerb over the pit of a deck gap (circuit_masonry.deck_gaps draws its edges)
             a=k*4; b=(k+1)*4
             faces.extend([(a,b,b+1,a+1),(a+3,a+2,b+2,b+3),
                           (a,a+3,b+3,b),(a+1,b+1,b+2,a+2)])
+            segment_of.extend([k]*4)
         obj=mesh_object(tag,vertices,faces,(0,0,0),orange)
         bm=bmesh.new(); bm.from_mesh(obj.data)
         bmesh.ops.recalc_face_normals(bm,faces=list(bm.faces)); bm.to_mesh(obj.data); bm.free()
         colors=obj.data.color_attributes['Color']
         for polygon in obj.data.polygons:
-            color=orange if ((polygon.index//4)+first)%4<2 else cream
+            color=orange if (segment_of[polygon.index]+first)%4<2 else cream
             for index in polygon.loop_indices: colors.data[index].color=(*color,1)
 
 def export(name):
@@ -178,7 +183,7 @@ def circuit(paths):
     gx,gz,gw,gd=ground_box(track)
     cube('ash-field',gx,-.6,gz,gw,1,gd,col('ground',(.052,.055,.07)))
     road,walls,ramps=geometry(track)
-    walls=walls+route_walls(track)
+    walls=walls+route_walls(track)+deck_gap_parts(track)['funnel']      # the funnel of a deck gap is a barrier like the others (last: the modules before it keep their numbers)
     for i,piece in enumerate(road):
         cube('asphalt',*piece[:6],col('asphalt',(.108,.112,.13)),*piece[6:])
         x,y,z,w,h,d,yaw,pitch=piece
@@ -235,21 +240,12 @@ def circuit(paths):
                 mark=cube('launch-chevron',x+offset.x,y+offset.z,z-offset.y,min(1.9,w*.4),.035,.18,col('ramp_mark',cream))
                 mark.rotation_euler=(rotation@Matrix.Rotation(side*.45,3,'Z')).to_euler()
     for pad in track['boost_pads']:
-        p=track['points'][pad['node']-1]; q=track['points'][pad['node']%len(track['points'])]
-        yaw=math.atan2(q['x']-p['x'],q['z']-p['z'])
-        if pad.get('kind') or pad.get('length'):
-            circuit_w1.pad_decal(track,pad,cube); continue
-        cube('boost-platform',p['x'],.04,p['z'],7,.06,3,(.1,.7,.88),yaw)
-        for offset in [-.8,0,.8]:
-            for sign in [-1,1]:
-                # Two diagonal strips form a readable chevron.
-                dx,dz=sign*.9,offset
-                cube('boost-chevron',p['x']+math.cos(yaw)*dx+math.sin(yaw)*dz,.08,p['z']-math.sin(yaw)*dx+math.cos(yaw)*dz,2,.035,.2,cream,yaw+sign*.45)
+        circuit_features.boost_pad(track,pad,cube)
     circuit_features.landing_strips(track,cube)
     circuit_features.pulse_lanes(track,cube)
     if masonry:
         circuit_masonry.corridor_floor(track,cube,col); circuit_masonry.gallery(track,cube,col); circuit_masonry.ramp_bodies(track,cube,mesh_object,col)
-        circuit_masonry.approach(track,cube,col); circuit_masonry.hazard_marks(track,cube,col)
+        circuit_masonry.approach(track,cube,col); circuit_masonry.hazard_marks(track,cube,col); circuit_masonry.deck_gaps(track,cube,col)
         if circuit_masonry.steel(track): circuit_masonry.fork_marks(track,cube,col); circuit_masonry.terminals(track,cube,col)       # the industrial variant: painted lanes at the mouths and striped barrier terminals
     else:
         circuit_features.corridors(track,cube)

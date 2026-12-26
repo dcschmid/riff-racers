@@ -14,10 +14,45 @@ def bounce(phase, gain=2):
 
 
 def crowd_entries(P):
-    """Life entries for the crowd terraces reserved with Placer.spot: they bob on the beat, and speed and phase differ per terrace so neighbours never move in step."""
-    return [entry(ident, asset, x, y, z, yaw, environment_animation=dict(type='oscillate', axis='y', speed=round(.82 + (k % 5) * .04, 3), bpm_sync=True, amplitude=.075,
-                                                                           music_gain=1.5, phase=round((k * .371) % 1, 3)))
-            for k, (ident, asset, x, y, z, yaw) in enumerate(P.spots)]
+    """Life entries for the crowd terraces reserved with Placer.spot. A terrace has no motion of its own: every person on it moves in game/render/crowd.vp (docs/crowd-lod.md)."""
+    return [entry(ident, asset, x, y, z, yaw) for ident, asset, x, y, z, yaw in P.spots]
+
+
+def stand_people(P, layers, pairs=()):
+    """The people of the baked stands: one life entry per stand at the stand's origin, heading and scale, so they move while the stand is part of the circuit. `layers` names the people that fit a
+    stand's steps, {stand asset: (people assets)}; a stand takes the people whose nearest twin is farthest away. `pairs` (a model budget: two stands of a straight row, one model) lists
+    (people assets, metres from stand to stand along the row, metres the second stand is nearer to the road): two free stands that fit share one entry in the middle between them."""
+    stands = [i for i in P.items if (i.get('asset') or '').rsplit('/', 1)[-1][:-4] in layers]
+    shown, taken, out = [], set(), []
+
+    def choose(names, x, z):
+        def twin(name):
+            return min((math.hypot(a - x, b - z) for n, a, b in shown if n == name), default=1e9)
+        best = max(names, key=lambda n: (round(min(twin(n), 400.0), 1), -sum(1 for s in shown if s[0] == n), -names.index(n)))
+        shown.append((best, x, z))
+        return best
+    for k, a in enumerate(stands):
+        if k in taken:
+            continue
+        p, partner = a['position'], None
+        for j, b in enumerate(stands):
+            q = b['position']
+            dx, dz = q['x'] - p['x'], q['z'] - p['z']
+            if j <= k or j in taken or abs(a['yaw'] - b['yaw']) > .01 or a.get('scale') != b.get('scale') or abs(p.get('y', 0) - q.get('y', 0)) > .02:
+                continue
+            along, ahead = dx * math.cos(a['yaw']) - dz * math.sin(a['yaw']), dx * math.sin(a['yaw']) + dz * math.cos(a['yaw'])
+            fit = next((names for names, pitch, nearer in pairs if abs(abs(along) - pitch) < .3 and abs(ahead * (1 if along > 0 else -1) - nearer) < .2), None)
+            if fit:
+                partner = (j, fit, (p['x'] + q['x']) / 2, (p['z'] + q['z']) / 2)
+                break
+        extra = dict(scale=round(a['scale'][0], 4)) if a.get('scale') else {}
+        if partner:
+            j, names, x, z = partner
+            taken.add(j)
+            out.append(entry(a['id'] + '_people', choose(names, x, z), x, p.get('y', 0), z, a['yaw'], **extra))
+        else:
+            out.append(entry(a['id'] + '_people', choose(layers[a['asset'].rsplit('/', 1)[-1][:-4]], p['x'], p['z']), p['x'], p.get('y', 0), p['z'], a['yaw'], **extra))
+    return out
 
 
 def flag_entries(P, amplitude=.30, speed=.55):

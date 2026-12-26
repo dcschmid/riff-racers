@@ -18,6 +18,8 @@ CELL = .5
 LOW, HIGH = .25, 3.3                     # metres above the prop's base: the slab a kart can hit
 MIN_AREA = .8                            # smaller clusters are posts and trim
 MAX_BOXES = 8
+LANE_KEEP = 1.0                          # P08: a solid prop keeps this far from the pit lane's centre line (a kart is a 0.85 m sphere, so a kart that drives the lane's middle never touches it)
+TRIM_STEP, MIN_SIDE = .05, .25           # a box that comes closer is shortened on the side that faces the lane, never below MIN_SIDE
 INSIDE = 1.0                             # a box counts as "in the way" when it reaches at least this far inside the barrier line (a kart at the barrier is 0.85 m from it)
 SOLID = frozenset((
     'flame-brazier-tower', 'backstage-cases', 'backstage-wagon', 'forge-press-frame', 'light-mast',
@@ -148,6 +150,42 @@ def in_the_way(track, x, z, w, d, yaw):
     return False
 
 
+def lane_samples(track, step=.5):
+    """The pit lane's centre line, sampled every `step` metres (empty without a pit lane)."""
+    pts = [(p['x'], p['z']) for p in (track.get('pitlane') or {}).get('points', [])]
+    out = []
+    for (ax, az), (bx, bz) in zip(pts, pts[1:]):
+        n = max(1, int(math.hypot(bx - ax, bz - az) / step))
+        out += [(ax + (bx - ax) * i / n, az + (bz - az) * i / n) for i in range(n)]
+    return out + pts[-1:]
+
+
+def keep_off_lane(samples, wx, wz, w, d, yaw):
+    """(wx, wz, w, d) of the box, shortened on the side that faces the pit lane until it is LANE_KEEP away from the lane's centre line; None when that would leave less than MIN_SIDE."""
+    s, c = math.sin(yaw), math.cos(yaw)
+    while samples:
+        best = None
+        for px, pz in samples:
+            lx, lz = (px - wx) * c - (pz - wz) * s, (px - wx) * s + (pz - wz) * c
+            ex, ez = max(abs(lx) - w / 2, 0), max(abs(lz) - d / 2, 0)
+            if best is None or math.hypot(ex, ez) < best[0]:
+                best = (math.hypot(ex, ez), lx, lz, ex, ez)
+        if best[0] >= LANE_KEEP:
+            break
+        _, lx, lz, ex, ez = best
+        if (ex >= ez and w - TRIM_STEP >= MIN_SIDE) or d - TRIM_STEP < MIN_SIDE:
+            if w - TRIM_STEP < MIN_SIDE:
+                return None
+            sign = 1 if lx > 0 else -1
+            w -= TRIM_STEP
+            wx, wz = wx - sign * c * TRIM_STEP / 2, wz + sign * s * TRIM_STEP / 2
+        else:
+            sign = 1 if lz > 0 else -1
+            d -= TRIM_STEP
+            wx, wz = wx - sign * s * TRIM_STEP / 2, wz - sign * c * TRIM_STEP / 2
+    return wx, wz, w, d
+
+
 def add(track):
     """Give every in-the-way solid landmark its collision boxes (idempotent: landmarks that already carry boxes are left alone). Returns the number of boxes added."""
     added = 0
@@ -158,9 +196,15 @@ def add(track):
         p, yaw = item['position'], item['yaw']
         s, c = math.sin(yaw), math.cos(yaw)
         boxes = []
+        lane = lane_samples(track) if name in SOLID else []
         for k, (_, bx, bz, w, d) in enumerate(local_boxes(item)):
             wx, wz = p['x'] + c * bx + s * bz, p['z'] - s * bx + c * bz
             if in_the_way(track, wx, wz, w, d, yaw) and (name in OBSTACLE or not on_asphalt(track, wx, wz, w, d, yaw)):
+                fit = keep_off_lane(lane, wx, wz, w, d, yaw)
+                if fit is None:
+                    continue
+                (nx, nz, w, d), (ox, oz) = fit, (wx, wz)
+                bx, bz = bx + c * (nx - ox) - s * (nz - oz), bz + s * (nx - ox) + c * (nz - oz)
                 boxes.append(dict(id='solid%d' % k, position=dict(x=round(bx, 3), y=round(HIGH / 2, 3), z=round(bz, 3)), size=[round(w, 3), round(HIGH, 3), round(d, 3)]))
         if boxes:
             item['collision_boxes'] = boxes

@@ -303,18 +303,7 @@
    7.0,
    253.086
   ],
-  "yaw": 1.4382,
-  "environment_animation": {
-   "type": "oscillate",
-   "axis": "y",
-   "speed": 0.82,
-   "bpm_sync": true,
-   "amplitude": 0.075,
-   "music_gain": 1.5,
-   "phase": 0.0,
-   "cheer": 55.0,
-   "cheer_gain": 1.5
-  }
+  "yaw": 1.4382
  },
  {
   "id": "crowd_2",
@@ -324,18 +313,7 @@
    7.0,
    259.593
   ],
-  "yaw": 4.5797,
-  "environment_animation": {
-   "type": "oscillate",
-   "axis": "y",
-   "speed": 0.86,
-   "bpm_sync": true,
-   "amplitude": 0.075,
-   "music_gain": 1.5,
-   "phase": 0.371,
-   "cheer": 55.0,
-   "cheer_gain": 1.5
-  }
+  "yaw": 4.5797
  },
  {
   "id": "crowd_3",
@@ -345,18 +323,7 @@
    4.0,
    32.233
   ],
-  "yaw": 4.6426,
-  "environment_animation": {
-   "type": "oscillate",
-   "axis": "y",
-   "speed": 0.9,
-   "bpm_sync": true,
-   "amplitude": 0.075,
-   "music_gain": 1.5,
-   "phase": 0.742,
-   "cheer": 55.0,
-   "cheer_gain": 1.5
-  }
+  "yaw": 4.6426
  },
  {
   "id": "crowd_4",
@@ -366,18 +333,7 @@
    4.0,
    7.943
   ],
-  "yaw": 4.6426,
-  "environment_animation": {
-   "type": "oscillate",
-   "axis": "y",
-   "speed": 0.94,
-   "bpm_sync": true,
-   "amplitude": 0.075,
-   "music_gain": 1.5,
-   "phase": 0.113,
-   "cheer": 55.0,
-   "cheer_gain": 1.5
-  }
+  "yaw": 4.6426
  },
  {
   "id": "crowd_5",
@@ -387,18 +343,7 @@
    6.0,
    -176.881
   ],
-  "yaw": 1.5664,
-  "environment_animation": {
-   "type": "oscillate",
-   "axis": "y",
-   "speed": 0.98,
-   "bpm_sync": true,
-   "amplitude": 0.075,
-   "music_gain": 1.5,
-   "phase": 0.484,
-   "cheer": 55.0,
-   "cheer_gain": 1.5
-  }
+  "yaw": 1.5664
  },
  {
   "id": "crowd_6",
@@ -408,18 +353,7 @@
    6.0,
    -176.683
   ],
-  "yaw": 4.708,
-  "environment_animation": {
-   "type": "oscillate",
-   "axis": "y",
-   "speed": 0.82,
-   "bpm_sync": true,
-   "amplitude": 0.075,
-   "music_gain": 1.5,
-   "phase": 0.855,
-   "cheer": 55.0,
-   "cheer_gain": 1.5
-  }
+  "yaw": 4.708
  },
  {
   "id": "crowd_7",
@@ -429,18 +363,7 @@
    6.0,
    -449.89
   ],
-  "yaw": 1.501,
-  "environment_animation": {
-   "type": "oscillate",
-   "axis": "y",
-   "speed": 0.86,
-   "bpm_sync": true,
-   "amplitude": 0.075,
-   "music_gain": 1.5,
-   "phase": 0.226,
-   "cheer": 55.0,
-   "cheer_gain": 1.5
-  }
+  "yaw": 1.501
  },
  {
   "id": "crowd_8",
@@ -450,18 +373,7 @@
    6.0,
    -446.737
   ],
-  "yaw": 4.6426,
-  "environment_animation": {
-   "type": "oscillate",
-   "axis": "y",
-   "speed": 0.9,
-   "bpm_sync": true,
-   "amplitude": 0.075,
-   "music_gain": 1.5,
-   "phase": 0.597,
-   "cheer": 55.0,
-   "cheer_gain": 1.5
-  }
+  "yaw": 4.6426
  },
  {
   "id": "crowd_9",
@@ -471,18 +383,7 @@
    13.0,
    -501.34
   ],
-  "yaw": -3.5648,
-  "environment_animation": {
-   "type": "oscillate",
-   "axis": "y",
-   "speed": 0.94,
-   "bpm_sync": true,
-   "amplitude": 0.075,
-   "music_gain": 1.5,
-   "phase": 0.968,
-   "cheer": 55.0,
-   "cheer_gain": 1.5
-  }
+  "yaw": -3.5648
  },
  {
   "id": "crowd_10",
@@ -492,18 +393,7 @@
    27.0,
    -576.651
   ],
-  "yaw": 1.5359,
-  "environment_animation": {
-   "type": "oscillate",
-   "axis": "y",
-   "speed": 0.98,
-   "bpm_sync": true,
-   "amplitude": 0.075,
-   "music_gain": 1.5,
-   "phase": 0.339,
-   "cheer": 55.0,
-   "cheer_gain": 1.5
-  }
+  "yaw": 1.5359
  },
  {
   "id": "crowd_11",
@@ -513,18 +403,7 @@
    26.293,
    -502.696
   ],
-  "yaw": 1.5359,
-  "environment_animation": {
-   "type": "oscillate",
-   "axis": "y",
-   "speed": 0.82,
-   "bpm_sync": true,
-   "amplitude": 0.075,
-   "music_gain": 1.5,
-   "phase": 0.71,
-   "cheer": 55.0,
-   "cheer_gain": 1.5
-  }
+  "yaw": 1.5359
  },
  {
   "id": "crowd_12",
@@ -534,18 +413,7 @@
    3.18,
    -346.904
   ],
-  "yaw": -1.7802,
-  "environment_animation": {
-   "type": "oscillate",
-   "axis": "y",
-   "speed": 0.86,
-   "bpm_sync": true,
-   "amplitude": 0.075,
-   "music_gain": 1.5,
-   "phase": 0.081,
-   "cheer": 55.0,
-   "cheer_gain": 1.5
-  }
+  "yaw": -1.7802
  },
  {
   "id": "crowd_13",
@@ -555,18 +423,7 @@
    3.18,
    -355.054
   ],
-  "yaw": 1.3614,
-  "environment_animation": {
-   "type": "oscillate",
-   "axis": "y",
-   "speed": 0.9,
-   "bpm_sync": true,
-   "amplitude": 0.075,
-   "music_gain": 1.5,
-   "phase": 0.452,
-   "cheer": 55.0,
-   "cheer_gain": 1.5
-  }
+  "yaw": 1.3614
  },
  {
   "id": "crowd_14",
@@ -576,18 +433,147 @@
    0.0,
    -218.0
   ],
-  "yaw": 1.5708,
-  "environment_animation": {
-   "type": "oscillate",
-   "axis": "y",
-   "speed": 0.94,
-   "bpm_sync": true,
-   "amplitude": 0.075,
-   "music_gain": 1.5,
-   "phase": 0.823,
-   "cheer": 55.0,
-   "cheer_gain": 1.5
-  }
+  "yaw": 1.5708
+ },
+ {
+  "id": "start_stand_1_people",
+  "asset": "crowd-ff-stand-a",
+  "position": [
+   25.5,
+   0.0,
+   -104.0
+  ],
+  "yaw": -1.5708
+ },
+ {
+  "id": "start_stand_2_people",
+  "asset": "crowd-ff-stand-b",
+  "position": [
+   25.5,
+   0.0,
+   -56.0
+  ],
+  "yaw": -1.5708
+ },
+ {
+  "id": "start_stand_3_people",
+  "asset": "crowd-ff-stand-a",
+  "position": [
+   25.5,
+   0.0,
+   -8.0
+  ],
+  "yaw": -1.5708
+ },
+ {
+  "id": "start_stand_4_people",
+  "asset": "crowd-ff-stand-b",
+  "position": [
+   25.5,
+   0.0,
+   44.0
+  ],
+  "yaw": -1.5708
+ },
+ {
+  "id": "start_stand_5_people",
+  "asset": "crowd-ff-stand-a",
+  "position": [
+   25.5,
+   0.0,
+   92.0
+  ],
+  "yaw": -1.5708
+ },
+ {
+  "id": "start_stand_6_people",
+  "asset": "crowd-ff-stand-b",
+  "position": [
+   25.5,
+   0.0,
+   140.0
+  ],
+  "yaw": -1.5708
+ },
+ {
+  "id": "maw_stand_1_people",
+  "asset": "crowd-ff-stand-b",
+  "position": [
+   318.727,
+   4.0,
+   -9.343
+  ],
+  "yaw": 1.501
+ },
+ {
+  "id": "maw_stand_2_people",
+  "asset": "crowd-ff-stand-a",
+  "position": [
+   316.355,
+   4.0,
+   24.574
+  ],
+  "yaw": 1.501
+ },
+ {
+  "id": "descent_crowd_1_people",
+  "asset": "crowd-ff-stand-b",
+  "position": [
+   -26.358,
+   22.016,
+   -447.807
+  ],
+  "yaw": 1.947
+ },
+ {
+  "id": "descent_crowd_2_people",
+  "asset": "crowd-ff-stand-a",
+  "position": [
+   36.518,
+   16.659,
+   -380.063
+  ],
+  "yaw": -1.7919
+ },
+ {
+  "id": "descent_crowd_3_people",
+  "asset": "crowd-ff-stand-b",
+  "position": [
+   -31.305,
+   11.303,
+   -310.235
+  ],
+  "yaw": 1.6982
+ },
+ {
+  "id": "descent_crowd_4_people",
+  "asset": "crowd-ff-stand-a",
+  "position": [
+   43.961,
+   5.947,
+   -243.738
+  ],
+  "yaw": -1.5206
+ },
+ {
+  "id": "descent_crowd_5_people",
+  "asset": "crowd-ff-stand-b",
+  "position": [
+   -23.169,
+   0.592,
+   -175.298
+  ],
+  "yaw": 1.3614
+ },
+ {
+  "id": "leap_crowd_1_people",
+  "asset": "crowd-ff-stand-a",
+  "position": [
+   395.351,
+   6.0,
+   -345.34
+  ],
+  "yaw": 4.6426
  },
  {
   "id": "flag_0",

@@ -1,0 +1,6 @@
+FIELD PASS frostfire_run headliner 731 12 racers 236.5 wall seconds
+
+case             scenario        changes peak p peak w peak s     mean     d%  gap12  spread recov walls cont warn err
+state-heavy_snow forced                0   1.00   0.00   1.00   216.75  +0.00   1.81   24.45     0     7   36    1  48
+
+1 races, 0 failed

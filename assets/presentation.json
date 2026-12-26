@@ -1055,12 +1055,28 @@
   "crowd-block-a": {
     "category": "environment",
     "model": "assets/processed/metal/crowd-block-a.glb",
+    "material": "/game/render/crowd.material",
     "factory": "env_crowd_block_a"
   },
   "crowd-block-b": {
     "category": "environment",
     "model": "assets/processed/metal/crowd-block-b.glb",
+    "material": "/game/render/crowd.material",
     "factory": "env_crowd_block_b"
+  },
+  "crowd-iron-group": {
+    "category": "environment",
+    "model": "assets/processed/metal/crowd-iron-group.glb",
+    "material": "/game/render/crowd.material",
+    "factory": "env_crowd_iron_group",
+    "track": "iron_chorus"
+  },
+  "crowd-iron-group-b": {
+    "category": "environment",
+    "model": "assets/processed/metal/crowd-iron-group-b.glb",
+    "material": "/game/render/crowd.material",
+    "factory": "env_crowd_iron_group_b",
+    "track": "iron_chorus"
   },
   "ferris-wheel": {
     "category": "environment",
@@ -1099,6 +1115,48 @@
     "category": "environment",
     "model": "assets/processed/metal/razor-press-head.glb",
     "factory": "env_razor_press_head",
+    "track": "razorline_riot"
+  },
+  "razor-shutter": {
+    "category": "environment",
+    "model": "assets/processed/metal/razor-shutter.glb",
+    "factory": "env_razor_shutter",
+    "track": "razorline_riot"
+  },
+  "razor-gravel-patch": {
+    "category": "environment",
+    "model": "assets/processed/metal/razor-gravel-patch.glb",
+    "factory": "env_razor_gravel_patch",
+    "track": "razorline_riot"
+  },
+  "razor-gravel-warn": {
+    "category": "environment",
+    "model": "assets/processed/metal/razor-gravel-warn.glb",
+    "factory": "env_razor_gravel_warn",
+    "track": "razorline_riot"
+  },
+  "razor-slider-track": {
+    "category": "environment",
+    "model": "assets/processed/metal/razor-slider-track.glb",
+    "factory": "env_razor_slider_track",
+    "track": "razorline_riot"
+  },
+  "razor-cargo-slider": {
+    "category": "environment",
+    "model": "assets/processed/metal/razor-cargo-slider.glb",
+    "factory": "env_razor_cargo_slider",
+    "track": "razorline_riot"
+  },
+  "razor-deck-rivets": {
+    "category": "environment",
+    "model": "assets/processed/metal/razor-deck-rivets.glb",
+    "factory": "env_razor_deck_rivets",
+    "track": "razorline_riot"
+  },
+  "razor-deck-rivets-warn": {
+    "category": "environment",
+    "model": "assets/processed/metal/razor-deck-rivets-warn.glb",
+    "factory": "env_razor_deck_rivets_warn",
     "track": "razorline_riot"
   },
   "razor-beacon": {
@@ -1184,48 +1242,133 @@
   "crowd-cath-a": {
     "category": "environment",
     "model": "assets/processed/metal/crowd-cath-a.glb",
+    "material": "/game/render/crowd.material",
     "factory": "env_crowd_cath_a",
     "track": "cathedral_of_ash"
   },
   "crowd-cath-b": {
     "category": "environment",
     "model": "assets/processed/metal/crowd-cath-b.glb",
+    "material": "/game/render/crowd.material",
     "factory": "env_crowd_cath_b",
     "track": "cathedral_of_ash"
   },
   "crowd-cath-stand-a": {
     "category": "environment",
     "model": "assets/processed/metal/crowd-cath-stand-a.glb",
+    "material": "/game/render/crowd.material",
     "factory": "env_crowd_cath_stand_a",
     "track": "cathedral_of_ash"
   },
   "crowd-cath-stand-b": {
     "category": "environment",
     "model": "assets/processed/metal/crowd-cath-stand-b.glb",
+    "material": "/game/render/crowd.material",
     "factory": "env_crowd_cath_stand_b",
+    "track": "cathedral_of_ash"
+  },
+  "crowd-cath-stand-a2": {
+    "category": "environment",
+    "model": "assets/processed/metal/crowd-cath-stand-a2.glb",
+    "material": "/game/render/crowd.material",
+    "factory": "env_crowd_cath_stand_a2",
+    "track": "cathedral_of_ash"
+  },
+  "crowd-cath-stand-b2": {
+    "category": "environment",
+    "model": "assets/processed/metal/crowd-cath-stand-b2.glb",
+    "material": "/game/render/crowd.material",
+    "factory": "env_crowd_cath_stand_b2",
+    "track": "cathedral_of_ash"
+  },
+  "crowd-cath-stand-a3": {
+    "category": "environment",
+    "model": "assets/processed/metal/crowd-cath-stand-a3.glb",
+    "material": "/game/render/crowd.material",
+    "factory": "env_crowd_cath_stand_a3",
     "track": "cathedral_of_ash"
   },
   "crowd-tf-a": {
     "category": "environment",
     "model": "assets/processed/metal/crowd-tf-a.glb",
+    "material": "/game/render/crowd.material",
     "factory": "env_crowd_tf_a",
     "track": "machine_reign"
   },
   "crowd-tf-b": {
     "category": "environment",
     "model": "assets/processed/metal/crowd-tf-b.glb",
+    "material": "/game/render/crowd.material",
     "factory": "env_crowd_tf_b",
+    "track": "machine_reign"
+  },
+  "crowd-tf-stand-a": {
+    "category": "environment",
+    "model": "assets/processed/metal/crowd-tf-stand-a.glb",
+    "material": "/game/render/crowd.material",
+    "factory": "env_crowd_tf_stand_a",
+    "track": "machine_reign"
+  },
+  "crowd-tf-stand-b": {
+    "category": "environment",
+    "model": "assets/processed/metal/crowd-tf-stand-b.glb",
+    "material": "/game/render/crowd.material",
+    "factory": "env_crowd_tf_stand_b",
+    "track": "machine_reign"
+  },
+  "crowd-tf-stand-c": {
+    "category": "environment",
+    "model": "assets/processed/metal/crowd-tf-stand-c.glb",
+    "material": "/game/render/crowd.material",
+    "factory": "env_crowd_tf_stand_c",
+    "track": "machine_reign"
+  },
+  "crowd-tf-stand-d": {
+    "category": "environment",
+    "model": "assets/processed/metal/crowd-tf-stand-d.glb",
+    "material": "/game/render/crowd.material",
+    "factory": "env_crowd_tf_stand_d",
+    "track": "machine_reign"
+  },
+  "crowd-tf-gallery-a": {
+    "category": "environment",
+    "model": "assets/processed/metal/crowd-tf-gallery-a.glb",
+    "material": "/game/render/crowd.material",
+    "factory": "env_crowd_tf_gallery_a",
+    "track": "machine_reign"
+  },
+  "crowd-tf-gallery-b": {
+    "category": "environment",
+    "model": "assets/processed/metal/crowd-tf-gallery-b.glb",
+    "material": "/game/render/crowd.material",
+    "factory": "env_crowd_tf_gallery_b",
+    "track": "machine_reign"
+  },
+  "crowd-tf-deck-a": {
+    "category": "environment",
+    "model": "assets/processed/metal/crowd-tf-deck-a.glb",
+    "material": "/game/render/crowd.material",
+    "factory": "env_crowd_tf_deck_a",
+    "track": "machine_reign"
+  },
+  "crowd-tf-deck-b": {
+    "category": "environment",
+    "model": "assets/processed/metal/crowd-tf-deck-b.glb",
+    "material": "/game/render/crowd.material",
+    "factory": "env_crowd_tf_deck_b",
     "track": "machine_reign"
   },
   "crowd-ff-a": {
     "category": "environment",
     "model": "assets/processed/metal/crowd-ff-a.glb",
+    "material": "/game/render/crowd.material",
     "factory": "env_crowd_ff_a",
     "track": "frostfire_run"
   },
   "crowd-ff-b": {
     "category": "environment",
     "model": "assets/processed/metal/crowd-ff-b.glb",
+    "material": "/game/render/crowd.material",
     "factory": "env_crowd_ff_b",
     "track": "frostfire_run"
   },
@@ -1262,12 +1405,14 @@
   "crowd-riot-a": {
     "category": "environment",
     "model": "assets/processed/metal/crowd-riot-a.glb",
+    "material": "/game/render/crowd.material",
     "factory": "env_crowd_riot_a",
     "track": "razorline_riot"
   },
   "crowd-riot-b": {
     "category": "environment",
     "model": "assets/processed/metal/crowd-riot-b.glb",
+    "material": "/game/render/crowd.material",
     "factory": "env_crowd_riot_b",
     "track": "razorline_riot"
   },
@@ -1287,6 +1432,30 @@
     "category": "environment",
     "model": "assets/processed/metal/cath-rubble-shadow.glb",
     "factory": "env_cath_rubble_shadow",
+    "track": "cathedral_of_ash"
+  },
+  "cath-fog-patch": {
+    "category": "environment",
+    "model": "assets/processed/metal/cath-fog-patch.glb",
+    "factory": "env_cath_fog_patch",
+    "track": "cathedral_of_ash"
+  },
+  "cath-organ-shutter": {
+    "category": "environment",
+    "model": "assets/processed/metal/cath-organ-shutter.glb",
+    "factory": "env_cath_organ_shutter",
+    "track": "cathedral_of_ash"
+  },
+  "cath-stone-drip": {
+    "category": "environment",
+    "model": "assets/processed/metal/cath-stone-drip.glb",
+    "factory": "env_cath_stone_drip",
+    "track": "cathedral_of_ash"
+  },
+  "cath-stone-drip-warn": {
+    "category": "environment",
+    "model": "assets/processed/metal/cath-stone-drip-warn.glb",
+    "factory": "env_cath_stone_drip_warn",
     "track": "cathedral_of_ash"
   },
   "flame-jet": {
@@ -1331,6 +1500,24 @@
     "factory": "env_tf_hammer_head",
     "track": "machine_reign"
   },
+  "tf-hammer-sweeper": {
+    "category": "environment",
+    "model": "assets/processed/metal/tf-hammer-sweeper.glb",
+    "factory": "env_tf_hammer_sweeper",
+    "track": "machine_reign"
+  },
+  "tf-sweeper-heat": {
+    "category": "environment",
+    "model": "assets/processed/metal/tf-sweeper-heat.glb",
+    "factory": "env_tf_sweeper_heat",
+    "track": "machine_reign"
+  },
+  "tf-sweeper-warn": {
+    "category": "environment",
+    "model": "assets/processed/metal/tf-sweeper-warn.glb",
+    "factory": "env_tf_sweeper_warn",
+    "track": "machine_reign"
+  },
   "tf-vent-grate": {
     "category": "environment",
     "model": "assets/processed/metal/tf-vent-grate.glb",
@@ -1339,7 +1526,8 @@
   },
   "tf-steam-jet": {
     "category": "environment",
-    "model": "assets/processed/metal/tf-steam-jet.glb",
+    "model": "assets/processed/weather/wx_steam.glb",
+    "material": "/game/render/steam.material",
     "factory": "env_tf_steam_jet",
     "track": "machine_reign"
   },
@@ -1347,6 +1535,30 @@
     "category": "environment",
     "model": "assets/processed/metal/tf-arc-bolt.glb",
     "factory": "env_tf_arc_bolt",
+    "track": "machine_reign"
+  },
+  "tf-arc-charge": {
+    "category": "environment",
+    "model": "assets/processed/metal/tf-arc-charge.glb",
+    "factory": "env_tf_arc_charge",
+    "track": "machine_reign"
+  },
+  "tf-wind-lamp": {
+    "category": "environment",
+    "model": "assets/processed/metal/tf-wind-lamp.glb",
+    "factory": "env_tf_wind_lamp",
+    "track": "machine_reign"
+  },
+  "tf-wind-sock": {
+    "category": "environment",
+    "model": "assets/processed/metal/tf-wind-sock.glb",
+    "factory": "env_tf_wind_sock",
+    "track": "machine_reign"
+  },
+  "tf-wind-gust": {
+    "category": "environment",
+    "model": "assets/processed/metal/tf-wind-gust.glb",
+    "factory": "env_tf_wind_gust",
     "track": "machine_reign"
   },
   "tf-rock-fall": {
@@ -1403,10 +1615,52 @@
     "factory": "env_iron_lift_barrier",
     "track": "iron_chorus"
   },
+  "iron-resonance-hammer": {
+    "category": "environment",
+    "model": "assets/processed/metal/iron-resonance-hammer.glb",
+    "factory": "env_iron_resonance_hammer",
+    "track": "iron_chorus"
+  },
   "iron-beacon": {
     "category": "environment",
     "model": "assets/processed/metal/tf-beacon.glb",
     "factory": "env_iron_beacon",
+    "track": "iron_chorus"
+  },
+  "iron-hot-grate": {
+    "category": "environment",
+    "model": "assets/processed/metal/iron-hot-grate.glb",
+    "factory": "env_iron_hot_grate",
+    "track": "iron_chorus"
+  },
+  "iron-hot-grate-glow": {
+    "category": "environment",
+    "model": "assets/processed/metal/iron-hot-grate-glow.glb",
+    "factory": "env_iron_hot_grate_glow",
+    "track": "iron_chorus"
+  },
+  "iron-forge-grate": {
+    "category": "environment",
+    "model": "assets/processed/metal/iron-forge-grate.glb",
+    "factory": "env_iron_forge_grate",
+    "track": "iron_chorus"
+  },
+  "iron-forge-grate-warn": {
+    "category": "environment",
+    "model": "assets/processed/metal/iron-forge-grate-warn.glb",
+    "factory": "env_iron_forge_grate_warn",
+    "track": "iron_chorus"
+  },
+  "iron-scaffold-sweeper": {
+    "category": "environment",
+    "model": "assets/processed/metal/iron-scaffold-sweeper.glb",
+    "factory": "env_iron_scaffold_sweeper",
+    "track": "iron_chorus"
+  },
+  "iron-sweeper-warn": {
+    "category": "environment",
+    "model": "assets/processed/metal/iron-sweeper-warn.glb",
+    "factory": "env_iron_sweeper_warn",
     "track": "iron_chorus"
   },
   "forge-crane": {
@@ -1450,6 +1704,12 @@
     "model": "assets/processed/metal/ff-ice-shadow.glb",
     "factory": "env_ff_ice_shadow",
     "track": "frostfire_run"
+  },
+  "cath-beacon-lamp": {
+    "category": "environment",
+    "model": "assets/processed/metal/tf-beacon.glb",
+    "factory": "env_cath_beacon_lamp",
+    "track": "cathedral_of_ash"
   },
   "ff-beacon-lamp": {
     "category": "environment",
@@ -1515,5 +1775,124 @@
     "category": "wheels",
     "model": "assets/processed/karts/pulse-kart-pedal.glb",
     "factory": "wheels_pulse_kart_pedal"
+  },
+  "crowd-iron-stand-a": {
+    "category": "environment",
+    "model": "assets/processed/metal/crowd-iron-stand-a.glb",
+    "material": "/game/render/crowd.material",
+    "factory": "env_crowd_iron_stand_a",
+    "track": "iron_chorus"
+  },
+  "crowd-iron-stand-b": {
+    "category": "environment",
+    "model": "assets/processed/metal/crowd-iron-stand-b.glb",
+    "material": "/game/render/crowd.material",
+    "factory": "env_crowd_iron_stand_b",
+    "track": "iron_chorus"
+  },
+  "crowd-iron-stand-c": {
+    "category": "environment",
+    "model": "assets/processed/metal/crowd-iron-stand-c.glb",
+    "material": "/game/render/crowd.material",
+    "factory": "env_crowd_iron_stand_c",
+    "track": "iron_chorus"
+  },
+  "crowd-riot-stand-a": {
+    "category": "environment",
+    "model": "assets/processed/metal/crowd-riot-stand-a.glb",
+    "material": "/game/render/crowd.material",
+    "factory": "env_crowd_riot_stand_a",
+    "track": "razorline_riot"
+  },
+  "crowd-riot-stand-b": {
+    "category": "environment",
+    "model": "assets/processed/metal/crowd-riot-stand-b.glb",
+    "material": "/game/render/crowd.material",
+    "factory": "env_crowd_riot_stand_b",
+    "track": "razorline_riot"
+  },
+  "crowd-riot-stand-c": {
+    "category": "environment",
+    "model": "assets/processed/metal/crowd-riot-stand-c.glb",
+    "material": "/game/render/crowd.material",
+    "factory": "env_crowd_riot_stand_c",
+    "track": "razorline_riot"
+  },
+  "crowd-riot-stand-small": {
+    "category": "environment",
+    "model": "assets/processed/metal/crowd-riot-stand-small.glb",
+    "material": "/game/render/crowd.material",
+    "factory": "env_crowd_riot_stand_small",
+    "track": "razorline_riot"
+  },
+  "crowd-riot-pair-a": {
+    "category": "environment",
+    "model": "assets/processed/metal/crowd-riot-pair-a.glb",
+    "material": "/game/render/crowd.material",
+    "factory": "env_crowd_riot_pair_a",
+    "track": "razorline_riot"
+  },
+  "crowd-riot-pair-a2": {
+    "category": "environment",
+    "model": "assets/processed/metal/crowd-riot-pair-a2.glb",
+    "material": "/game/render/crowd.material",
+    "factory": "env_crowd_riot_pair_a2",
+    "track": "razorline_riot"
+  },
+  "crowd-riot-pair-b": {
+    "category": "environment",
+    "model": "assets/processed/metal/crowd-riot-pair-b.glb",
+    "material": "/game/render/crowd.material",
+    "factory": "env_crowd_riot_pair_b",
+    "track": "razorline_riot"
+  },
+  "crowd-riot-alley-a": {
+    "category": "environment",
+    "model": "assets/processed/metal/crowd-riot-alley-a.glb",
+    "material": "/game/render/crowd.material",
+    "factory": "env_crowd_riot_alley_a",
+    "track": "razorline_riot"
+  },
+  "crowd-riot-alley-b": {
+    "category": "environment",
+    "model": "assets/processed/metal/crowd-riot-alley-b.glb",
+    "material": "/game/render/crowd.material",
+    "factory": "env_crowd_riot_alley_b",
+    "track": "razorline_riot"
+  },
+  "crowd-cath-arcade-a": {
+    "category": "environment",
+    "model": "assets/processed/metal/crowd-cath-arcade-a.glb",
+    "material": "/game/render/crowd.material",
+    "factory": "env_crowd_cath_arcade_a",
+    "track": "cathedral_of_ash"
+  },
+  "crowd-cath-arcade-b": {
+    "category": "environment",
+    "model": "assets/processed/metal/crowd-cath-arcade-b.glb",
+    "material": "/game/render/crowd.material",
+    "factory": "env_crowd_cath_arcade_b",
+    "track": "cathedral_of_ash"
+  },
+  "crowd-cath-arcade-c": {
+    "category": "environment",
+    "model": "assets/processed/metal/crowd-cath-arcade-c.glb",
+    "material": "/game/render/crowd.material",
+    "factory": "env_crowd_cath_arcade_c",
+    "track": "cathedral_of_ash"
+  },
+  "crowd-ff-stand-a": {
+    "category": "environment",
+    "model": "assets/processed/metal/crowd-ff-stand-a.glb",
+    "material": "/game/render/crowd.material",
+    "factory": "env_crowd_ff_stand_a",
+    "track": "frostfire_run"
+  },
+  "crowd-ff-stand-b": {
+    "category": "environment",
+    "model": "assets/processed/metal/crowd-ff-stand-b.glb",
+    "material": "/game/render/crowd.material",
+    "factory": "env_crowd_ff_stand_b",
+    "track": "frostfire_run"
   }
 }

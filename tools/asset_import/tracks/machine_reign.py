@@ -1,7 +1,7 @@
 """THUNDERFORGE (track 4, id `machine_reign`): a heavy-metal racing circuit through an active mountain forge, about 2.4 km, 30 m of climb.
 
 The lap follows the concept card (docs/handover-track-4/thunderforge-concept.jpg): the grid and the pit straight at the foot of the mountain, the LIGHTNING CLIMB up the west
-flank, the RISK JUMP over the BROKEN BRIDGE, the CLIFF RUN along the cliff tops, THE FORGE (a furnace hall with the FURNACE CUT through it), the FORGE DROP down the east side,
+flank, the RISK JUMP over the BROKEN BRIDGE, the CLIFF RUN along the cliff tops, THE FORGE (a furnace hall with the ANVIL PASSAGE through it), the FORGE DROP down the east side,
 THE HAMMER (twin ramps), the MAINTENANCE TUNNEL (a cut through a hairpin) and THUNDER RUN back to the grid. Turns are written as the driver sees them: `R()` turns right,
 `Lf()` turns left. The game mirrors the plan view (a positive Path angle is a LEFT turn on screen), which is why `R()` passes a negative angle and why the pit lane,
 which the shared builder puts on the plan-left of the start straight, ends up on the driver's right, exactly where the concept card has its garages.
@@ -10,7 +10,7 @@ Levels (road height above the grid): A grid and pit straight 0, B climb 0..22.4,
 H thunder run 12..0. Everything is positioned by node marks, so retuning a section moves its gates, pads, ramps, routes and dressing with it.
 """
 import math
-from layout_path import Path as Line
+from layout_path import Path as Line, ease_grade
 import pit_data
 from tracks import machine_reign_cuts as cuts
 from tracks import machine_reign_hazards as traps
@@ -20,9 +20,9 @@ META = dict(id='machine_reign', world_id='metal', laps=3, max_grid_size=12, widt
 SECTIONS = {
     'start': ('START / FINISH', 'The THUNDERFORGE gate over the line, the pit lane beside the start straight'),
     'climb': ('LIGHTNING CLIMB', 'A narrow road up the west flank: rock wall on one side, the gorge on the other'),
-    'bridge': ('BROKEN BRIDGE', 'The risk jump over the collapsed bridge, or the safe road around the gorge'),
+    'bridge': ('BROKEN BRIDGE', 'The Stormwalk Connector: a crosswind and a jump over the collapsed bridge, or the safe road around the gorge'),
     'cliff': ('CLIFF RUN', 'Wide, fast sweepers along the cliff tops with the forge ahead'),
-    'forge': ('THE FORGE', 'Straight through the furnace hall, or the Furnace Cut between the machines'),
+    'forge': ('THE FORGE', 'Around the furnace hall, or the tight Anvil Passage through it'),
     'drop': ('FORGE DROP', 'The steep run down the east side with the lower track in view'),
     'hammer': ('THE HAMMER', 'The twin ramps: a wide safe ramp and a narrow high one'),
     'tunnel': ('MAINTENANCE TUNNEL', 'A hairpin, or the narrow maintenance tunnel through it'),
@@ -41,6 +41,13 @@ GROUND_MARGIN = 220.0
 BPM = 120
 
 CLIMB, PLATEAU, CLIFF_TOP, FORGE_Y, FLOOR_Y = 22.4, 22.4, 30.0, 30.0, 12.0
+# T04-T01: every slope of the lap began and ended in one node (steps of 8.3 pp at both ends of the climb, 7.4 at the Forge Drop, 5.8 at Thunder Run, 3.2 on the Cliff Run). Each window re-profiles
+# only the heights between two nodes: grade 0 -> G over `ramp` m, constant G, G -> 0. Plan, node count, widths, caps and the levels stay; the windows end ON nodes whose height is fixed (the flat grid
+# straight, the fork and the merge of the Broken Bridge, the level forge, hammer and tunnel floors, the foot of the last straight). Name, first node (mark or a node counted in build(), offset), last node, metres.
+HEIGHT_EASE = (('lightning_climb', 'start_end', 0, 'bridge_entry', 0, (30.0, 45.0)),    # up to the fork instead of two nodes before it: 30 m more length, so the climb keeps its 8.5 %; the last nodes stand 15 m apart
+               ('cliff_run', 'bridge_exit', 2, 'furnace_entry', -2, 30.0),
+               ('forge_drop', 'drop_start', 0, 'hammer_floor', 0, 36.0),                # one slope of 9.2 % instead of 7.4 -> 10.7 -> 7.4 %
+               ('thunder_run', 'tunnel_end', 0, 'thunder_foot', 0, 30.0))
 
 
 def arc_length(angle, radius):
@@ -87,7 +94,7 @@ def build(free):
     p.mark('cliff_straight')
     straight(16, 20, 26, gc, step=8.0)
     R(105, 88, 20, 26, gc, step=10.0)
-    # THE FORGE: flat at 30 m; the furnace hall loop, and the Furnace Cut straight through it
+    # THE FORGE: flat at 30 m; the furnace hall loop, and the Anvil Passage (route `furnace_cut`) through it
     straight(18, (20, 16), 24, section='forge', step=9.0)
     p.mark('furnace_entry')
     R(70, 30, 16, 20, step=7.0)
@@ -103,6 +110,7 @@ def build(free):
     straight(44, 18, 26, -gd * 1.3, step=11.0)
     Lf(30, 70, 18, 25, -gd * .9, step=9.0)
     R(75, 62, 18, 25, -gd * .9, step=8.0)
+    hammer_floor = len(p.nodes) + 1                                            # the first node of the hammer section
     # THE HAMMER: flat at 12 m, the west leg, the left U-turn and the east leg with the twin ramps
     R(90, 44, 18, 24, section='hammer', step=8.0)
     straight(28, 18, 24, step=9.5)
@@ -121,6 +129,7 @@ def build(free):
     straight(12, (14, 16), 20, step=6.0)
     R(180, 28, 16, 18, step=7.0)
     straight(14, 16, 20, step=7.0)
+    tunnel_end = len(p.nodes)
     # THUNDER RUN: 12 -> 0 m, three fast S-bends downhill, then the straight and the last corner
     gt = FLOOR_Y / (arc_length(120, 46) + arc_length(60, 60) + arc_length(30, 52) + run_a)
     Lf(120, 46, 18, 24, -gt, section='thunder', step=9.0)
@@ -128,9 +137,14 @@ def build(free):
     Lf(30, 52, 18, 25, -gt, step=9.0)
     p.mark('thunder_straight')
     p.straight(run_a, 20, 27, rise=-p.y, step=12.0)                      # the rest of the descent: the lap height closes exactly
+    thunder_foot = len(p.nodes)
     R(90 + closing, 65, 20, 24, step=9.0)
     p.mark('last_corner')
     straight(run_c, 22, 27, section='pit', step=12.0)
+    counted = dict(hammer_floor=hammer_floor, tunnel_end=tunnel_end, thunder_foot=thunder_foot)
+    for _, a, da, b, db, ramp in HEIGHT_EASE:
+        window = p.nodes[(counted.get(a) or p.marks[a]) + da - 1:(counted.get(b) or p.marks[b]) + db]
+        ease_grade(window, window[0]['y'] - window[-1]['y'], ramp)
     return p
 
 
@@ -148,20 +162,21 @@ def features(ctx):
             dict(id='thunder_boost', node=ctx.node_after(m['thunder_straight'], 24), radius=5, strength=8, duration=1.0),
             dict(id='final_boost', node=m['last_corner'] + 5, radius=4, strength=9, duration=1.0)]
     hammer = m['hammer_ramp']
+    # ANVIL HOP, jump J2 (Sprint 6 T04-T08): the risk ramp leaps over a service platform with an anvil (machine_reign_dress_cuts.anvil_hop), the free strip between the ramps is the way round
     # THE HAMMER: the safe ramp is wide and low, the risky one narrow, high and long (the left one on the driver's side that the concept card shows); both land on the long flat run
     ramps = [dict(id='hammer_normal', variant='normal', node=hammer, offset=-5.5, length=9, width=9.0, height=2.6, impulse=8.2),
              dict(id='hammer_risk', variant='risk', node=hammer, offset=6.0, length=12, width=5.0, height=4.6, impulse=11.6)]
-    landing = [dict(id='hammer_risk_landing', ramp='hammer_risk', node=hammer, offset=6.0, width=8.0, start=40.0, finish=64.0, quality='perfect', boost_strength=9, boost_duration=1.0),
+    landing = [dict(id='hammer_risk_landing', ramp='hammer_risk', node=hammer, offset=6.0, width=8.0, start=40.0, finish=64.0, quality='perfect', boost_strength=9, boost_duration=.5),      # half a second: the hairpin starts 4 m behind the zone (Sprint 6 T04-T08)
                dict(id='hammer_normal_landing', ramp='hammer_normal', node=hammer, offset=-5.5, width=10.0, start=22.0, finish=46.0, quality='clean', boost_strength=0, boost_duration=0)]
     bridge = cuts.bridge(ctx)
     furnace = cuts.furnace(ctx)
     tunnel = cuts.tunnel(ctx)
     ramps += cuts.bridge_ramps(bridge)
     pit = pit_data.build(ctx, machine_reign_pit)       # the service lane beside the start straight (data only) and the spans of the gates it crosses
-    hazards = traps.hazards(ctx)                       # a lightning arc, two rockfalls, two steam vents and the pair of hammers (see machine_reign_hazards.py)
+    hazards = traps.hazards(ctx)                       # three thunder coils, two rockfalls, two steam vents and the pair of hammers (see machine_reign_hazards.py)
     return dict(
         boost_pads=pads, ramps=ramps, landing_zones=landing, shortcuts=[bridge, furnace, tunnel], pitlane=pit['pitlane'], gate_spans=pit['gate_spans'],
-        timed_hazards=hazards, respawn_avoid=[(h['node'] - 6, h['node'] + 2) for h in hazards],
+        timed_hazards=hazards, respawn_avoid=[(h['node'] - 6, h['node'] + 2) for h in hazards if not h.get('route')],
         corner_miter=True,                             # road, deck and barrier pieces reach to the mitre on the outside of a bend (no wedge-shaped holes, no gaps in the barrier)
         music_triggers=[dict(id='climb_marker', node=m['start_end'], event='lightning_climb_start'), dict(id='forge_marker', node=m['furnace_entry'] - 8, event='forge_approach')],
         extra_respawns={'bridge_landing': ctx.node_after(m['bridge_exit'], 4), 'furnace_mid': (m['furnace_entry'] + m['furnace_exit']) // 2,
@@ -181,6 +196,7 @@ def features(ctx):
                      hazard_gold=[1.0, .30, .07], hazard_field=[.07, .065, .09],
                      # the pit lane floor: darker service concrete, grey apron, orange edges, painted white / yellow lines
                      pit_apron=[.30, .31, .35], pit_edge=[1.0, .48, .14], pit_line=[.90, .91, .96], pit_box=[.96, .76, .26],
+                     merge_paint=True,             # opt-in: where a corridor lies on the asphalt its lane is painted, no steel plates and raised kerbs on the road (Sprint 6 T04-T15)
                      pit_edge_smooth=True))        # opt-in: the orange edge of the pit lane follows the flare of the mouth and the merge instead of stepping (circuit_features.pit_lane)
 
 

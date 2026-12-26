@@ -5,7 +5,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'tools/asset_import'))
 
 
-HAZARD_KINDS = (None, 'piston', 'gate', 'doom', 'press', 'swing', 'burst')
+HAZARD_KINDS = (None, 'piston', 'gate', 'doom', 'press', 'swing', 'burst', 'grate', 'sweep')
 BURST_CUES = (None, 'steam', 'arc', 'flame')
 ROUTE_KINDS = ('bridge', 'corridor', 'drop')
 PAD_KINDS = (None, 'boost', 'fire')
@@ -36,16 +36,64 @@ def hazard_phase(h, t):
     return smooth(1 - u / h['retract'])
 
 
+def hazard_stage(h, t):
+    """Python twin of gimmicks.stage: (stage name, progress 0..1)."""
+    u = (t - h.get('offset', 0)) % h['period']
+    idle = h['period'] - h['telegraph'] - h['strike'] - h['extended'] - h['retract']
+    if u < idle:
+        return 'idle', u / idle
+    u -= idle
+    for name in ('telegraph', 'strike', 'extended'):
+        if u < h[name]:
+            return name, u / h[name]
+        u -= h[name]
+    return 'retract', min(1.0, u / h['retract'])
+
+
+def sweep_angle(h, t):
+    """Python twin of gimmicks.sweep_angle (Sprint 6 I01-T11): the truss's angle from its parked line along the barrier."""
+    stage, u = hazard_stage(h, t)
+    creep = h.get('creep', 0)
+    if stage == 'idle':
+        return 0.0
+    if stage == 'telegraph':
+        return creep * smooth(u)
+    if stage == 'strike':
+        return creep + (h['open'] - creep) * smooth(u)
+    if stage == 'extended':
+        return h['open']
+    return h['open'] * smooth(1 - u)
+
+
 def hazard_extent(h, t):
+    if h.get('kind') == 'sweep':
+        if hazard_stage(h, t)[0] in ('idle', 'telegraph'):
+            return 0.0
+        return h['hub_in'] + h['arm'] * math.sin(sweep_angle(h, t) + h.get('park', 0)) + max(h['radius'], h.get('head', 0))
     e = hazard_phase(h, t)
-    if h.get('kind') in ('press', 'burst'):
+    if h.get('kind') in ('press', 'burst', 'grate'):
         return h['reach'] if e >= h.get('solid', .7) else 0.0
     return e * h['reach'] if e > h.get('creep', 0) / h['reach'] + .02 else 0.0
 
 
+def swing_angle(h, t):
+    """Python twin of gimmicks.swing_angle: a free pendulum, or a held hammer (a swing with a telegraph) that hangs cocked, winds up and makes one full swing."""
+    if not h.get('telegraph'):
+        return h['amplitude'] * math.sin((t - h.get('offset', 0)) / h['period'] * math.tau)
+    idle = h['period'] - h['telegraph'] - h['strike'] - h['extended'] - h['retract']
+    u = (t - h.get('offset', 0)) % h['period']
+    if u < idle:
+        return h['amplitude']
+    u -= idle
+    if u < h['telegraph']:
+        return h['amplitude'] + h.get('windup', 0) * math.sin(u / h['telegraph'] * math.pi)
+    u -= h['telegraph']
+    return h['amplitude'] * math.cos(u / (h['strike'] + h['extended'] + h['retract']) * math.tau)
+
+
 def swing_state(h, t):
     """Python twin of gimmicks.swing_state: (metres along the road from the pivot line, rim height above the road)."""
-    angle = h['amplitude'] * math.sin((t - h.get('offset', 0)) / h['period'] * math.tau)
+    angle = swing_angle(h, t)
     return h['arm'] * math.sin(angle), h['pivot'] - h['arm'] * math.cos(angle) - h['drop']
 
 
@@ -61,7 +109,20 @@ def check_swing(h, track, points, count, need):
     clear = h.get('clear', 1.4)
     low = sum(1 for k in range(400) if swing_state(h, h['period'] * k / 400)[1] < clear) / 400
     need(.1 <= low <= .5, f'{name}: the bell hangs low {low * 100:.0f} % of the time (design range 10-50 %)')
-    need(swing_state(h, h.get('offset', 0))[1] < clear, f'{name}: the lowest point of the arc must be below the kart clearance ({clear} m) or the bell is decoration')
+    if h.get('telegraph'):
+        # a held hammer: the press cycle's timing rules, the hammer is high while it is cocked and winds up, and its swing reaches the karts
+        parts = ('telegraph', 'strike', 'extended', 'retract')
+        need(all(isinstance(h.get(k), (int, float)) and h[k] > 0 for k in parts), f'{name}: invalid held swing timing')
+        if not all(isinstance(h.get(k), (int, float)) and h[k] > 0 for k in parts):
+            return
+        need(sum(h[k] for k in parts) < h['period'] - .5, f'{name}: a held swing needs >= 0.5 s idle time per cycle')
+        need(h['telegraph'] >= 1.0, f'{name}: a held swing needs a telegraph of at least 1.0 s')
+        need(0 <= h.get('windup', 0) <= .3, f'{name}: wind-up outside 0-0.3 rad')
+        start = h.get('offset', 0) + h['period'] - sum(h[k] for k in parts)
+        warn = next((k / 200 for k in range(int(h['period'] * 200)) if swing_state(h, start + k / 200)[1] < clear), None)
+        need(warn is not None and warn >= 1.0, f'{name}: a held swing must stay above the karts for at least 1 s after its lamp lights')
+    else:
+        need(swing_state(h, h.get('offset', 0))[1] < clear, f'{name}: the lowest point of the arc must be below the kart clearance ({clear} m) or the bell is decoration')
     # the longest span the bell stays above the kart clearance must let a kart through: arc length of the low zone plus kart and bell, at 18 m/s
     ts = [h['period'] * k / 800 for k in range(800)]
     run = best = 0
@@ -80,6 +141,105 @@ def check_swing(h, track, points, count, need):
         free = width - max(0, h['reach'] - (wall - width / 2)) - 0
         need(free >= 4.4, f'{name}: the bell lane leaves only {free:.1f} m free (need >= 4.4 m)')
         need(h['lateral'] * h['side'] > 0 and abs(h['lateral']) + h['radius'] <= wall, f'{name}: the bell must hang over its own side of the road, inside the wall')
+
+
+def check_sweep(h, track, points, count, need):
+    """A scaffold sweep (Sprint 6 I01-T11): a truss on a hub in the shoulder that turns out across one side lane on the press cycle. Fair when it warns like a press, parks on the
+    shoulder (off the asphalt, with room for a kart between it and the wall), stays off the asphalt while it warns, never takes more than the side lane, and `reach`/`length`
+    describe the arc it really sweeps (the AI and the painted footprint use them). A hammer sweeper (T04-T11) has a `head`, wider than its handle, and may `park` along the curve of a bend, and may lie `ahead` of its hub (down the road): the
+    distances are taken from the bent line of the road, not from the straight line of the node's segment."""
+    name = h.get('id')
+    parts = ('telegraph', 'strike', 'extended', 'retract')
+    keys = parts + ('period', 'open', 'arm', 'radius', 'hub', 'hub_in', 'reach', 'length', 'top')
+    number = lambda v: isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v)
+    valid = all(number(h.get(k)) and h[k] > 0 for k in keys) and all(number(h.get(k)) for k in ('lateral', 'along')) and all(number(h.get(k, 0)) for k in ('head', 'park', 'creep'))
+    need(valid, f'{name}: invalid sweep data')
+    if not valid:
+        return
+    head, park = max(h['radius'], h.get('head', 0)), h.get('park', 0)
+    need(sum(h[k] for k in parts) < h['period'] - .5, f'{name}: a sweep needs >= 0.5 s idle time per cycle')
+    need(h['telegraph'] >= 1.0, f'{name}: a sweep needs a telegraph of at least 1.0 s')
+    need(math.radians(30) <= h['open'] <= math.radians(100) and h['open'] + park <= math.radians(90), f'{name}: sweep angle outside 30-90 degrees')
+    need(0 <= h.get('creep', 0) <= .15, f'{name}: sweep creep outside 0-0.15 rad (the warning must not reach the asphalt)')
+    need(abs(park) <= .2, f'{name}: park outside 0.2 rad (the parked line follows the curve of the wall, no more)')
+    need(h['strike'] >= .4, f'{name}: a sweep needs at least 0.4 s to swing out (a kart beside it must be pushed, not knocked)')
+    need(h['top'] <= 1.5, f'{name}: a sweep truss higher than 1.5 m is decoration')
+    live = sum(1 for k in range(int(h['period'] * 50)) if hazard_extent(h, k / 50 + h.get('offset', 0)) > 0) / 50
+    need(live <= .5 * h['period'], f'{name}: a sweep is out {live:.2f} s of a {h["period"]:.2f} s cycle (at most half)')
+    if 1 <= h.get('node', 0) <= count:
+        p, q = points[h['node'] - 1], points[h['node'] % count]
+        width, shoulder = p.get('width', track['width']), p.get('shoulder', track['shoulder'])
+        wall = width / 2 + shoulder - .25
+        road = shoulder - .25                                            # metres from the wall face to the edge of the asphalt
+        need(h['lateral'] * h['side'] > 0 and abs(abs(h['lateral']) - (wall - h['hub_in'])) < .05, f'{name}: the hub must stand hub_in from its own wall')
+        yaw = math.atan2(q['x'] - p['x'], q['z'] - p['z'])
+
+        def from_wall(angle, out):
+            """Metres from the wall face to the point `out` metres along the truss turned by `angle`: the wall and the edge of the road keep their distance to the bent middle line."""
+            along, lateral = h['along'] + (1 if h.get('ahead') else -1) * math.cos(angle) * out, h['lateral'] - h['side'] * math.sin(angle) * out
+            x, z = p['x'] + math.sin(yaw) * along + math.cos(yaw) * lateral, p['z'] + math.cos(yaw) * along - math.sin(yaw) * lateral
+            best = math.inf
+            for k in range(h['node'] - 4, h['node'] + 4):
+                a, b = points[(k - 1) % count], points[k % count]
+                dx, dz = b['x'] - a['x'], b['z'] - a['z']
+                u = max(0.0, min(1.0, ((x - a['x']) * dx + (z - a['z']) * dz) / max(1e-9, dx * dx + dz * dz)))
+                best = min(best, math.hypot(x - a['x'] - dx * u, z - a['z'] - dz * u))
+            return wall - best
+        parked = [(from_wall(park, 0), max(h['hub'], h['radius']))] + [(from_wall(park, h['arm'] * k / 8), h['radius']) for k in range(1, 8)] + [(from_wall(park, h['arm']), head)]
+        need(all(d + r <= road + .05 for d, r in parked), f'{name}: the hub and the parked truss must stay on the shoulder')
+        need(all(d - r >= 2 * .85 + .2 for d, r in parked), f'{name}: a kart must fit between the parked truss and the wall')
+        need(from_wall(park + h.get('creep', 0), h['arm']) + head <= road + .05, f'{name}: the creeping truss reaches the asphalt during the warning')
+        reach = h['hub_in'] + h['arm'] * math.sin(h['open'] + park) + head
+        need(abs(h['reach'] - reach) < .05, f'{name}: reach {h["reach"]} does not match the swept arc ({reach:.2f} m from the wall)')
+        tip = h['along'] * (-1 if h.get('ahead') else 1)                 # how far the hub stands from the node on its own side of the arc
+        need(h['length'] / 2 + .05 >= max(h['arm'] + head - tip, tip + h['hub']), f'{name}: length {h["length"]} does not cover the swept arc around the node')
+        free = width - max(0, h['reach'] - road)
+        need(free >= 4.4, f'{name}: the swept lane leaves only {free:.1f} m free (need >= 4.4 m)')
+
+
+def check_wind(h, track, need):
+    """A crosswind (a grate with cue `wind`, Sprint 6 T04-T06) carries a kart sideways and touches nothing else. It may only stand on the deck of a shortcut, in its own frame and clear of the main road:
+    the road beside it is the free lane, so whoever takes the wind has chosen it."""
+    name = h.get('id')
+    numbers = ('x', 'y', 'z', 'yaw', 'width', 'length', 'carry', 'reach')
+    if not all(isinstance(h.get(k), (int, float)) and not isinstance(h.get(k), bool) and math.isfinite(h[k]) for k in numbers):
+        need(False, f'{name}: a wind needs its own frame (x, y, z, yaw, width, length) and a carry')
+        return
+    need(all(h.get(k) is None for k in ('grip', 'traction', 'steer', 'speed', 'lat', 'charge')), f'{name}: a wind only carries the kart: grip, traction, steering, speed and drift stay the driver\'s')
+    need(1 <= h['carry'] <= 6, f'{name}: wind carry must be 1-6 m/s (a kart must be able to steer against it)')
+    route = next((r for r in track.get('shortcuts', []) if r['id'] == h.get('route')), None)
+    need(route is not None, f'{name}: a wind stands on the deck of a shortcut (`route`)')
+    if route is None:
+        return
+    need(h['width'] == h['reach'] and h['width'] <= route['width'] + .01, f'{name}: the wind is as wide as the deck at most (width = reach)')
+    fx, fz = math.sin(h['yaw']), math.cos(h['yaw'])
+    for along in (-h['length'] / 2, 0, h['length'] / 2):
+        x, z, y = h['x'] + fx * along, h['z'] + fz * along, h['y']
+        off, deck, air = min(route_distance(route, x, z))
+        need(off <= .8 and not air, f'{name}: the wind field leaves the deck of {route["id"]}')
+        need(abs(deck - y) <= 1.2, f'{name}: the wind field is not at the height of the deck')
+        for side in (-1, 1):
+            need(road_distance(track, x + fz * side * h['width'] / 2, z - fx * side * h['width'] / 2) >= 1.5, f'{name}: the wind reaches the main road')
+    need(all(r.get('route') != route['id'] or math.hypot(route['points'][r['point']]['x'] - h['x'], route['points'][r['point']]['z'] - h['z']) >= (r['length'] + h['length']) / 2 + 10 for r in track.get('ramps', [])),
+         f'{name}: the wind ends at least 10 m before the ramp of its route (with 4 m a kart that steered against the gust took off sideways and missed the landing, Sprint 6 T04-T12)')
+
+
+def route_distance(route, x, z):
+    """[(distance, deck height, airborne)] of a point to every segment of a route."""
+    for a, b in zip(route['points'], route['points'][1:]):
+        dx, dz = b['x'] - a['x'], b['z'] - a['z']
+        u = max(0, min(1, ((x - a['x']) * dx + (z - a['z']) * dz) / (dx * dx + dz * dz)))
+        yield math.hypot(x - a['x'] - dx * u, z - a['z'] - dz * u), a.get('y', 0) + (b.get('y', 0) - a.get('y', 0)) * u, bool(a.get('air'))
+
+
+def road_distance(track, x, z):
+    """Metres from a point to the edge of the asphalt of the main road."""
+    best = math.inf
+    for p, q in zip(track['points'], track['points'][1:] + track['points'][:1]):
+        dx, dz = q['x'] - p['x'], q['z'] - p['z']
+        u = max(0, min(1, ((x - p['x']) * dx + (z - p['z']) * dz) / (dx * dx + dz * dz)))
+        best = min(best, math.hypot(x - p['x'] - dx * u, z - p['z'] - dz * u) - p.get('width', track['width']) / 2)
+    return best
 
 
 def lap_length(points):
@@ -118,6 +278,9 @@ def check(track, collider_count=None):
         if h.get('kind') == 'swing':
             check_swing(h, track, points, count, need)
             continue
+        if h.get('kind') == 'sweep':
+            check_sweep(h, track, points, count, need)
+            need(h.get('penalty') is not None, f'{name}: a sweep is solid and needs a hit penalty')
         parts = ('telegraph', 'strike', 'extended', 'retract')
         need(all(isinstance(h.get(k), (int, float)) and h[k] > 0 for k in parts + ('period', 'reach', 'length')), f'{name}: invalid hazard timing')
         if all(isinstance(h.get(k), (int, float)) for k in parts + ('period',)):
@@ -134,14 +297,46 @@ def check(track, collider_count=None):
                 need(.6 <= len(live) / 50 <= 2.0, f'{name}: a burst is live {len(live) / 50:.2f} s per cycle (design range 0.6-2.0 s)')
                 need(h['telegraph'] >= 1.0, f'{name}: a burst needs a telegraph of at least 1.0 s (a kart at 25 m/s reads a lamp 25 m ahead)')
                 need(h['period'] - len(live) / 50 - h['telegraph'] >= 1.2, f'{name}: a burst needs at least 1.2 s of quiet per cycle')
-        if 1 <= h.get('node', 0) <= count and isinstance(h.get('reach'), (int, float)):
+        if h.get('kind') == 'grate':
+            # a hot grate (Sprint 6 I01-T10) is a surface, never a solid or a hit: its cost is a grip and traction loss while it is live (a forge grate's, I01-T12: a steering lock), so its fairness is the burst's timing
+            # and multipliers that leave a kart drivable (no stop, no reset)
+            need(h.get('penalty') is None and h.get('push') is None, f'{name}: a grate is a surface: no penalty, no push')
+            need(h.get('cue') in (None, 'forge', 'gravel', 'rivets', 'fog', 'drips', 'wind', 'steam'), f'{name}: unknown grate cue (none = a hot grate, forge = a forge grate, gravel = a gravel field, rivets = a field of deck seams, fog = a bank of stage fog, drips = wet flagstones, steam = the wet edge under a steam vent, wind = a crosswind on a shortcut)')
+            need((h.get('cue') == 'wind') == bool(h.get('route')), f'{name}: only a wind stands on a route')
+            if h.get('cue') == 'wind':
+                check_wind(h, track, need)
+            elif h.get('cue') == 'forge':
+                # a forge grate (Sprint 6 I01-T12) shakes: a steering lock and a drag, no slide. Grip, traction and drift stay, the steering keeps enough to hold a line
+                # (at .3 a kart at 25 m/s still turns 0.4 rad/s, the radius of a 60 m bend) and the bend must stay drivable without it, so no lateral limit either
+                need(h.get('grip', 1) == 1 and h.get('traction', 1) == 1 and h.get('charge', 1) == 1 and h.get('lat') is None,
+                     f'{name}: a forge grate only locks the steering and drags: grip, traction, charge 1 and no lateral limit')
+                need(isinstance(h.get('steer'), (int, float)) and .3 <= h['steer'] <= .7, f'{name}: forge grate steer must be .3-.7 (a lock that still holds a line)')
+            else:
+                need(isinstance(h.get('grip'), (int, float)) and .5 <= h['grip'] < 1, f'{name}: grate grip must be .5-<1 (a kart on it must stay drivable)')
+                need(isinstance(h.get('traction'), (int, float)) and .5 <= h['traction'] <= 1, f'{name}: grate traction must be .5-1')
+                need(isinstance(h.get('steer', 1), (int, float)) and .8 <= h.get('steer', 1) <= 1.25, f'{name}: grate steer must be .8-1.25')
+            need(h.get('lat') is None or (isinstance(h['lat'], (int, float)) and 5 <= h['lat'] <= 12), f'{name}: grate lateral limit must be 5-12 m/s^2 (a kart must still take the bend)')
+            need(isinstance(h.get('speed', 1), (int, float)) and .8 <= h.get('speed', 1) <= 1, f'{name}: grate speed (top speed scrub) must be .8-1 (a slush-like drag, never a stop)')
+            if h.get('cue') == 'rivets':
+                # deck seams (Sprint 6 R02-T12, Razorline Riot's finale) tax the DRIFT: grip, steering and the drift charge (.25-<1: a drift across them still builds a little mini-turbo), while the speed and the
+                # traction stay the driver's (no drag, no lateral cap). The other grates only ever reward the charge.
+                need(isinstance(h.get('charge'), (int, float)) and .25 <= h['charge'] < 1, f'{name}: a deck seam field cuts the drift charge to .25-<1 (a tax, never a lock)')
+                need(h.get('speed', 1) == 1 and h.get('traction', 1) == 1 and h.get('lat') is None, f'{name}: deck seams never drag: speed, traction 1 and no lateral limit')
+            else:
+                need(isinstance(h.get('charge', 1), (int, float)) and 1 <= h.get('charge', 1) <= 2, f'{name}: grate drift charge must be 1-2 (a reward, never a loss)')
+            if all(isinstance(h.get(k), (int, float)) for k in parts + ('period', 'reach')) and h['reach'] > 0 and h['strike'] > 0 and h['retract'] > 0:
+                live = [t / 50 for t in range(int(h['period'] * 50)) if hazard_extent(h, t / 50 + h.get('offset', 0)) > 0]
+                need(.6 <= len(live) / 50 <= 2.0, f'{name}: a grate is live {len(live) / 50:.2f} s per cycle (design range 0.6-2.0 s)')
+                need(h['telegraph'] >= 1.0, f'{name}: a grate needs a telegraph of at least 1.0 s')
+                need(h['period'] - len(live) / 50 - h['telegraph'] >= 1.2, f'{name}: a grate needs at least 1.2 s of quiet per cycle')
+        if not h.get('route') and 1 <= h.get('node', 0) <= count and isinstance(h.get('reach'), (int, float)):
             p = points[h['node'] - 1]
             width = p.get('width', track['width'])
             wall = width / 2 + p.get('shoulder', track['shoulder']) - .25
             free = width - max(0, h['reach'] - (wall - width / 2))
             need(free >= 4.4, f'{name}: extended piston leaves only {free:.1f} m free (need >= 4.4 m)')
     # Opposite hazards in the same row may close together only while a free corridor remains.
-    hazards = [h for h in track.get('timed_hazards', []) if all(isinstance(h.get(k), (int, float)) for k in ('period', 'reach', 'telegraph', 'strike', 'extended', 'retract')) and h['period'] > 0 and h['retract'] > 0 and h['telegraph'] > 0 and h['strike'] > 0]
+    hazards = [h for h in track.get('timed_hazards', []) if not h.get('route') and all(isinstance(h.get(k), (int, float)) for k in ('period', 'reach', 'telegraph', 'strike', 'extended', 'retract')) and h['period'] > 0 and h['retract'] > 0 and h['telegraph'] > 0 and h['strike'] > 0]
     for i, a in enumerate(hazards):
         for b in hazards[i + 1:]:
             if abs(a['node'] - b['node']) > 1 or a.get('side') == b.get('side') or not 1 <= a['node'] <= count:
@@ -166,6 +361,7 @@ def check(track, collider_count=None):
         need(z.get('ramp') in ramp_ids and z.get('start', 0) < z.get('finish', 0), f'{z.get("id")}: invalid landing zone')
         need(z.get('quality') in ('perfect', 'clean'), f'{z.get("id")}: unknown landing quality')
     check_elevation(track, need)
+    check_deck_gaps(track, need)
     for pad in track.get('boost_pads', []):
         name = pad.get('id')
         need(pad.get('kind') in PAD_KINDS, f'{name}: unknown boost pad kind')
@@ -209,6 +405,9 @@ def check(track, collider_count=None):
         need(isinstance(entry_width, (int, float)) and route.get('width', 0) <= entry_width <= 14, f'{name}: invalid route entry width')
         need(isinstance(route.get('entry_u', .22), (int, float)) and .1 <= route.get('entry_u', .22) <= .95, f'{name}: invalid route entry position')
         need(all(isinstance(p.get('speed'), (int, float)) for p in route.get('points', [])), f'{name}: route points need AI speeds')
+        fall = route.get('fall_node')
+        if fall is not None and not (route['node'] < fall < route['exit_node'] and any(route['node'] <= r['node'] <= fall for r in track.get('respawns', []))):
+            errors.append(f"shortcut {route['id']}: fall_node {fall} must lie on the bypassed road with a respawn between the fork and it")
         confirm = route.get('confirm_gate')
         need(confirm is None or (isinstance(confirm, int) and not isinstance(confirm, bool) and 3 <= confirm < len(route.get('points', []))), f'{name}: invalid route entry confirmation gate')
         if route.get('kind') == 'corridor':
@@ -245,6 +444,39 @@ def point_to_segment_min(belt, route):
         u = max(0, min(1, ((belt['x'] - a['x']) * dx + (belt['z'] - a['z']) * dz) / (dx * dx + dz * dz)))
         best = min(best, math.hypot(belt['x'] - a['x'] - dx * u, belt['z'] - a['z'] - dz * u))
     return best
+
+
+def check_deck_gaps(track, need):
+    """A deck gap (Sprint 6 I01-T07, track_geometry.deck_gap) must be a real pit that only a ramp leads across: its deck stands at least 3.2 m above the ground (a kart
+    in the pit counts as off the road, query.surface, and the off-track watchdog recovers it), its ramp lies on the gap's side with the lip at the first node of the
+    gap and covers the lane from `inner` to the road edge, the funnel ends before the gap, and the ramp's landing zones begin beyond the far end of the pit."""
+    points, count = track['points'], len(track['points'])
+    ramps = {r['id']: r for r in track.get('ramps', [])}
+    for g in track.get('deck_gaps', []):
+        name = g.get('id')
+        ok = all(isinstance(g.get(k), int) for k in ('from_node', 'to_node')) and 1 <= g['from_node'] < g['to_node'] <= count and g.get('side') in (-1, 1)
+        need(ok, f'{name}: invalid deck gap nodes / side')
+        if not ok:
+            continue
+        nodes = range(g['from_node'], g['to_node'] + 1)
+        need(min(points[n - 1].get('y', 0) for n in nodes) >= 3.2, f'{name}: the deck over a gap must stand at least 3.2 m high (a kart in the pit is off the road)')
+        need(all(0 < g.get('inner', 0) < points[n - 1].get('width', track['width']) / 2 - 2 for n in nodes), f'{name}: the safe bridge must end inside the road')
+        r = ramps.get(g.get('ramp'))
+        need(r is not None and r.get('node'), f'{name}: a deck gap needs its launch ramp')
+        if not r or not r.get('node'):
+            continue
+        half = points[r['node'] - 1].get('width', track['width']) / 2
+        inner_edge, outer_edge = g['side'] * r.get('offset', 0) - r['width'] / 2, g['side'] * r.get('offset', 0) + r['width'] / 2
+        need(abs(inner_edge - g['inner']) <= .05 and outer_edge >= half - .05, f'{name}: the ramp must cover the lane from `inner` to the road edge (nothing passes beside it into the pit)')
+        frame = points[r['node'] - 1]
+        lip = math.hypot(points[g['from_node'] - 1]['x'] - frame['x'], points[g['from_node'] - 1]['z'] - frame['z'])
+        need(abs(lip - r['length'] / 2) <= .5, f'{name}: the gap must begin at the lip of {r["id"]}')
+        far = math.hypot(points[g['to_node'] - 1]['x'] - frame['x'], points[g['to_node'] - 1]['z'] - frame['z'])
+        for z in track.get('landing_zones', []):
+            if z.get('ramp') == r['id']:
+                need(z.get('start', 0) >= far, f'{name}: landing zone {z.get("id")} begins inside the pit')
+        f = g.get('funnel')
+        need(f is None or (f.get('start', 0) < f.get('full', 0) <= g['from_node'] and f.get('full', 0) <= r['node']), f'{name}: the funnel must close before the ramp')
 
 
 def check_elevation(track, need):
@@ -304,5 +536,6 @@ def layout_sync(track, paths):
     """The checked-in track must equal what its layout spec generates (tools/asset_import/tracks/<id>.py through tracklayout.py)."""
     import json
     import tracklayout
-    built, _ = tracklayout.assemble(paths.id)
-    return [] if json.loads(json.dumps(built)) == track else [f'track.json is stale: run python3 tools/asset_import/layout.py --track {paths.id} --write, then ./tools/assets build --track {paths.id}']
+    built, life = tracklayout.assemble(paths.id)
+    found = [] if json.loads(json.dumps(life)) == json.loads((ROOT / paths.life_json).read_text()) else [f'life.json is stale: run python3 tools/asset_import/layout.py --track {paths.id} --write, then ./tools/assets data']
+    return found + [] if json.loads(json.dumps(built)) == track else found + [f'track.json is stale: run python3 tools/asset_import/layout.py --track {paths.id} --write, then ./tools/assets build --track {paths.id}']

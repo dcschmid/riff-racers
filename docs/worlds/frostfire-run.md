@@ -27,7 +27,7 @@ and long straights: curves cost one collision box per node, so the lap stays und
 
 ## Shortcuts (three routes, one per trait)
 
-All three are data-driven routes (`frostfire_run_cuts.py` describes each once, the dressing reads the same numbers). None grants checkpoint credit; each has a `confirm_gate` so an incidental pass does not count. **Each route starts in the lane on the outside of the bend it cuts off** (+8 m, -8 m, -7 m from the
+All three are data-driven routes (`frostfire_run_cuts.py` describes each once, the dressing reads the same numbers). None grants checkpoint credit; each has a `confirm_gate` so an incidental pass does not count (High Road: gate 9 since 2026-12-23, the first one that lies wholly beside the road). **Each route starts in the lane on the outside of the bend it cuts off** (+8 m, -8 m, -7 m from the
 road's centre line; the road widens to 32 / 28 / 24 m before the fork and narrows after the merge), peels off the road with a painted lane, striped barrier terminals and a bolted threshold plate, and merges in parallel in the same lane. The route boards, rune monoliths and portals say where it is.
 A deck that lies over the road is level with it (flush rows follow the road's own height), and `route_intruders` guarantees that no prop reaches into a route ([../frostfire-rescue-pass.md](../frostfire-rescue-pass.md), sections 3 and 5).
 
@@ -84,6 +84,13 @@ four-kart AI convoy and the last-corner barrier) and `pit-gamepad-probe` (analog
 axes and shields) on rock plinths where the road is raised (the start, the fork, the Maw approach, both ends of the Hellfire Leap, the Glacier gate, the summit, the descent), **pennants** on timber poles that sweep in the wind,
 **road wear** (tyre marks, patches, stains, cracks, dirt and gravel; none on the ice plates), collision for the High Road portal legs. Props that stood on the asphalt moved: the High Road merge portal is 30 m further back, where its legs
 are clear of the Low Road; the crystals at the Glacier Cut mouths stand beside the mouth instead of in it.
+
+## Rework after the track packages (2026-12-23)
+
+* **High Road** counts from gate 9, the first one wholly beside the road; before, a kart that only ran wide could be charged with a failed shortcut. `tests/track_elements.lua` holds the rule for all 13 routes.
+* **Marks on the road.** Boost pads and landing zones are now painted on the surface of the road (`circuit_features.boost_pad`, `landing_strips`, `road_under`); until then plain pads and landing zones had a fixed height of 1-9 cm and lay invisible under every raised road. Here that were the perfect landing zone of Valhalla and `fang_boost`, `maw_boost`, `leap_boost`, `glacier_boost` and `summit_boost`. `maw_boost` and `leap_boost` are painted narrower beside the ember pads (`plain_plate`), their effect is unchanged.
+* **Pit lane funnel** (`taper` in `frostfire_run_pit.py`): the apron opens over 16 m before bay 01 and closes over 12 m behind bay 12 instead of a step ([pitstop.md](../pitstop.md)).
+* **Pit cost of the AI** 18.0 s instead of 14.5 s ([pit-strategy.md](../pit-strategy.md)), measured.
 
 ## Audio
 

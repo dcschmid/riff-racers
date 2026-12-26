@@ -3,6 +3,20 @@ local util=require "game.core.math"
 local events=require "game.core.audio.events"
 local controller=require "game.core.kart.controller"
 local M={}
+-- `fall_node` (Sprint 6 T04-T06), optional: a kart that falls off this route is set back to that road node at the latest. Without it the recovery point is the one nearest the kart, and a kart
+-- that rolls on below a bridge came back further along than a driver on the road. Remembered from leaving the deck until the kart is on the road again, passes a gate or recovers.
+local function fell(state,r,d) if r.fall_node then state.fell={node=r.fall_node,gate=d.next_gate} end end
+local function forget_fall(track,state,k,d)
+    if d.next_gate~=state.fell.gate then state.fell=nil; return end
+    if not k.grounded then return end
+    local node,along,distance=query.nearest(track,k.x,k.z,k.y)
+    if distance<=(track.points[node].width or track.width)/2+2 and math.abs(k.y-query.height(track,node,along))<1.5 then state.fell=nil end
+end
+-- The road distance a recovery may not pass, or nil.
+function M.recovery_limit(track,k,state)
+    if state.active then return k.track_distance end
+    return state.fell and track.points[state.fell.node].distance or nil
+end
 local function gate(a,b,width,u)
     local dx,dz=b.x-a.x,b.z-a.z
     local length=math.sqrt(dx*dx+dz*dz)
@@ -13,8 +27,9 @@ function M.prepare(track)
         -- A corridor mouth is flared: the entry gate may be wider than the route itself (`entry_width`).
         -- `entry_u` moves the gate along the first leg, past the point where the route splits from the main road.
         r.gates={gate(r.points[1],r.points[2],r.entry_width or r.width,r.entry_u or .22)}
+        -- `exit_width` (Sprint 6 T04-T05): behind the end of the walls the last two legs already lie on the main road; who runs wide there has driven the route and keeps it.
         for i=2,#r.points do
-            r.gates[i]=gate(r.points[i-1],r.points[i],r.width,1)
+            r.gates[i]=gate(r.points[i-1],r.points[i],r.exit_width and i>=#r.points-1 and r.exit_width or r.width,1)
         end
         -- A flared mouth can overlap the main road. Confirm at the first gate
         -- wholly beyond that road before applying route rewards or penalties.
@@ -39,7 +54,7 @@ local function on_deck(r,k,wide)
     end
     -- Airborne leg of a drop route (no deck): the kart only has to stay near the line.
     if r.points[leg].air then return best<=(r.width/2+3)^2,leg end
-    local half=((wide and r.entry_width) or r.width)/2+.3
+    local half=((wide and r.entry_width) or (r.exit_width and leg>=#r.points-2 and r.exit_width) or r.width)/2+.3
     -- A kart still in the air (the end of a jump over a gap) may be higher than the deck it is about to land on.
     return best<=half^2 and k.y>=deck-.35 and (k.y<=deck+2 or not k.grounded),leg
 end
@@ -72,14 +87,16 @@ function M.step(session,id,ax,az,dt)
     local k,d=session.karts[id],session.race.drivers[id]
     local state=session.routes[id]
     state.done=state.done or {}
-    if d.finished then state.active,state.pending=nil,nil; return end
+    if d.finished then state.active,state.pending,state.fell=nil,nil,nil; return end
+    if state.fell then forget_fall(session.track,state,k,d) end
     -- A route with `confirm_gate` shares its first metres with the main road: a kart on the safe loop crosses the flared
     -- mouth too. Such a mouth is pending and silent (no event, no route state) until the kart has crossed that gate on the narrow deck; leaving
     -- the deck before that drops it without a trace. Routes without the key announce the entry at the mouth as before.
     if state.pending then
         local r=state.pending
         state.time=state.time+dt
-        if state.time>r.timeout or d.next_gate~=r.entry_gate or not on_deck(r,k,state.time<(r.entry_grace or 1.0)) then state.pending=nil
+        if state.time>r.timeout or d.next_gate~=r.entry_gate then state.pending=nil
+        elseif not on_deck(r,k,state.time<(r.entry_grace or 1.0)) then state.pending=nil; fell(state,r,d)
         elseif query.crossed(r.gates[state.next],ax,az,k.x,k.z) then
             state.next=state.next+1
             if state.next>r.confirm_gate then
@@ -96,6 +113,7 @@ function M.step(session,id,ax,az,dt)
             or not on_deck(r,k,state.time<(r.entry_grace or 1.0)) and "deck" or nil
         if reason then
             state.active=nil
+            if reason=="deck" then fell(state,r,d) end
             events.emit(session.bus,"special_route_failed",{driver_id=id,route_id=r.id,reason=reason,x=k.x,z=k.z,y=k.y})
             return
         end

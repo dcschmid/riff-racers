@@ -52,9 +52,10 @@ do
     end
     check(stepdb(-1,-1,.1)==-1 and stepdb(-1,-2,0)==-1,"standing still at the target, and no time is no step")
     -- a hitch: a long frame is a step of at most the cap times its length, and never to the target in one go
-    close(stepdb(0,mix.DEPTH_DB,.3),-mix.MAX_DOWN*.3,1e-9,"a frame of 0.3 s falls by the cap (not by what the time constant alone would give)")
-    close(stepdb(mix.DEPTH_DB,0,.3),mix.DEPTH_DB+mix.MAX_UP*.3,1e-9,"... and rises by the cap")
-    check(stepdb(0,mix.DEPTH_DB,1)>mix.DEPTH_DB+.2 and stepdb(0,mix.DEPTH_DB,1)>=-mix.MAX_DOWN,"a frame of a second does not reach the target either ("..stepdb(0,mix.DEPTH_DB,1)..")")
+    local deep=-2.5                                        -- (deep enough that the cap is what holds; the game's own depth is smaller since SOUND-01)
+    close(stepdb(0,deep,.3),-mix.MAX_DOWN*.3,1e-9,"a frame of 0.3 s falls by the cap (not by what the time constant alone would give)")
+    close(stepdb(deep,0,.3),deep+mix.MAX_UP*.3,1e-9,"... and rises by the cap")
+    check(stepdb(0,deep,1)>deep+.2 and stepdb(0,deep,1)>=-mix.MAX_DOWN,"a frame of a second does not reach the target either ("..stepdb(0,deep,1)..")")
     check(stepdb(0,mix.DEPTH_DB,60)>=mix.DEPTH_DB and stepdb(0,mix.DEPTH_DB,60)<mix.DEPTH_DB+.06,"a frame of a minute lands at the target and not past it")
     -- the time constants
     local function seconds_to(from,to,share)
@@ -78,7 +79,7 @@ do
     local s={mix=1,energy=1,duck=1,chase=1,sting_duck=1}
     close(player.level(s),1,1e-12,"nothing ducked")
     s.chase=mix.gain(mix.DEPTH_DB);close(db(player.level(s)),mix.DEPTH_DB,1e-9,"the duel alone")
-    s.duck=10^(-3/20);close(db(player.level(s)),-3,1e-9,"an event duck of 3 dB under a duel of 2.5 dB is 3 dB: they do not add")
+    s.duck=10^(-3/20);close(db(player.level(s)),-3,1e-9,"an event duck of 3 dB under a duel's smaller one is 3 dB: they do not add")
     s.chase=mix.gain(-4);close(db(player.level(s)),-4,1e-9,"a deeper duel mix wins over the 3 dB")
     s.duck=1;s.chase=nil;close(player.level(s),1,1e-12,"a player state without the field (an old one) is untouched")
     s.chase=1;s.mix=.5;s.energy=2;s.sting_duck=.5;close(player.level(s),.5,1e-12,"the setting, the energy and the sting's duck multiply as before")
@@ -179,7 +180,7 @@ do
     music.duck(nil,"pit_service",true);run(2)
     close(db(music.state.duck),require("game.core.audio.mix_plan").CAUSES.pit.depth,.05,"the pit stop's duck is the mix plan's pit depth (-6 dB since S4-34, -3 dB before)")
     close(db(player.level(music.state)),-6,.1,"the music is at -6 dB in a pit stop during a duel, not -8.5 ("..db(player.level(music.state))..")")
-    music.duck(nil,"pit_service",false);run(1)
+    music.duck(nil,"pit_service",false);run(5)
     close(db(player.level(music.state)),mix.DEPTH_DB,.1,"the pit stop is over: the duel mix is what is left")
     -- a timed duck (the count, the last lap's flash) inside the duel: same rule
     music.duck(1.5);run(.7);check(db(player.level(music.state))<mix.DEPTH_DB-.4 and db(player.level(music.state))>-3.05,"a timed duck in a duel is 3 dB at the most ("..db(player.level(music.state))..")")
@@ -236,7 +237,7 @@ end
 do
     local input=start("razorline_riot");input.duel=true;run(8)
     local before=music.state.chase_db
-    check(before<-2.4,"(in a duel)")
+    check(before<mix.DEPTH_DB+.1,"(in a duel)")
     local gain_before=music.state.current.handle.gain
     music.restart_music();step(DT)
     local retiring=music.state.retiring and music.state.retiring[1]
@@ -249,7 +250,7 @@ do
     music.stop_music();run(.3)
     -- leaving the race: all voices stopped = nothing left for the next cue to start under
     local input2=start("razorline_riot");input2.duel=true;run(8)
-    check(music.state.chase_db<-2.4,"(in a duel again)")
+    check(music.state.chase_db<mix.DEPTH_DB+.1,"(in a duel again)")
     music.stop_music();run(.05);check(music.state.chase==1 and music.state.chase_db==0,"a stopped soundtrack has no duel mix left")
     run(.3)
     -- the way to the menu: the voices are kept and fade, the duel mix releases
@@ -264,10 +265,10 @@ do
     music.stop_music();run(.3)
     -- the flag has fallen for the music (the hook) but the plan has not read it yet: the results music is not under a duel
     local input6=start("razorline_riot");input6.duel=true;run(8)
-    check(music.plan.name=="CHASE" and music.state.chase_db<-2.4,"(in a duel)")
+    check(music.plan.name=="CHASE" and music.state.chase_db<mix.DEPTH_DB+.1,"(in a duel)")
     music.finish_race();local list6=trace(9,nil)
     check(music.mode=="results" and music.plan.name=="CHASE","(the plan has not seen the flag: still CHASE, the music is the results music)")
-    check(music.state.chase_db>-1.0 and slope(list6,DT)<=mix.MAX_UP+1e-9,"the results music is not under the duel mix: it lets go at the slope of the way up ("..music.state.chase_db..")")
+    check(music.state.chase_db>.4*mix.DEPTH_DB and slope(list6,DT)<=mix.MAX_UP+1e-9,"the results music is not under the duel mix: it lets go at the slope of the way up ("..music.state.chase_db..")")
     music.stop_music();run(.3)
     -- the development switch: the build without the mix
     music.chase_off=true

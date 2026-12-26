@@ -2,6 +2,37 @@
 
 # Music
 
+## The race songs since 2026-12-23 (SOUND-01)
+
+The owner chose one new song per track on a listening page (20 local ACE-Step takes, two offered per track, against the
+song of the game and the owner's earlier piece). Everything about them is in
+[race-songs.json](engineering/sound-01/race-songs.json): take, seed, prompt, measured beat, cut.
+
+| Track | Take, seed | Beats per minute | Loop | Final lap |
+|---|---|---:|---:|---:|
+| Iron Chorus | 2, 61002 | 148 | 96 bars, 155.7 s | 54 bars, 87.6 s |
+| Razorline Riot | 2, 61102 | 180, resampled to 176 | 120 bars, 163.6 s | 64 bars, 87.3 s |
+| Cathedral Circuit | 4, 61204 | 148 (track data 74) | 92 bars, 149.2 s | 54 bars, 87.6 s |
+| Thunderforge | 4, 61304 | 120 | 64 bars, 128.0 s | 44 bars, 88.0 s |
+| Frostfire Run | 1, 61401 | 140 | 88 bars, 150.9 s | 51 bars, 87.4 s |
+
+`tools/audio_pipeline/race_songs.py build` cuts them from the raw takes of game-audio-forge: a whole number of bars,
+the last 60 ms faded into the music that led up to the start, no other processing than one static gain. The **final-lap
+piece is the strongest part of the same song**. Loop and piece begin on the same beat of the bar, so the switch, the way
+back and the leave point lie on bar lines known from the cut (`final_lap_plan.py`, `known_bars`). The pieces of S4-08
+and S4-29 belonged to the songs before (other tempo, other key) and are out of the game.
+
+```sh
+P=.cache/ui-qa/bin/python
+$P tools/audio_pipeline/race_songs.py build && $P tools/audio music-process
+$P tools/audio_pipeline/final_lap_plan.py plan --write && $P tools/audio_pipeline/final_lap_plan.py simulate
+$P tools/audio generate && $P tools/audio check
+```
+
+The rest of this page describes the player and the earlier songs.
+
+## The original compositions
+
 Metal World 1 uses the seven original instrumental compositions supplied by the
 project owner. The production player uses native Defold 1.14.0 audio. Original
 WAV masters remain unchanged under `assets/audio/source/mureka/`; every master
@@ -160,7 +191,7 @@ into death/failure music. Existing result SFX and reward commit guards remain.
 Native Master and Music groups use saved settings. Launch controlled music voices
 at unity, then retain registry base gain in native property updates: Defold 1.13.2
 property updates replace active launch parameters. Cue gains currently start at
-0.8 for races and 0.65 for menus/results/previews; these require in-context review.
+1.0 for races (0.8 until SOUND-01) and 0.65 for menus/results/previews; these require in-context review.
 Groove High adds up to 0.5 dB; Amplify adds up to 1 dB. Responses use the larger
 gain rather than stacking. Solo Route retains existing short SFX emphasis.
 Only important race cues request light ducking, up to 3 dB; small SFX do not pump

@@ -13,6 +13,7 @@ local function quat(x,y) return setmetatable({ay=y or 0,ax=x or 0},{__mul=functi
 vmath={vector3=function(x,y,z) return vec(x,y,z) end,vector4=function(x,y,z,w) return vec(x,y,z,w) end,quat_rotation_y=function(a) return quat(0,a) end,quat_rotation_x=function(a) return quat(a,0) end}
 msg={url=function(_,id) return id end}
 go={set_position=function() end,set=function() end,set_rotation=function(q,id) if type(id)=="table" then id.rot=q end end,set_scale=function() end,set_parent=function() end}
+require("tools.validation.engine_copies")(go)          -- the engine copies a vector at the call
 -- the Defold particle API with the semantics measured in 1.14.1 (tests/fx_lifecycle.lua): a stopped effect holds nothing, a play is a new instance, a constant can only be set on a PLAYING effect
 local objects,constants,refused={},{},0
 factory={create=function(url,pos,_,_,scale)
@@ -64,10 +65,10 @@ end
 check(hazard("rockfall_1").kind=="press" and hazard("rockfall_2").kind=="press","the falling rocks are presses too (the reason for `ids`)")
 check(S.near>=30 and S.near<=80 and S.count>=6 and S.count<=14 and S.speed>=4 and S.speed<=12 and S.up>=1 and S.up<=4 and S.height>=0 and S.height<=.4 and S.scale>=1 and S.scale<=3.5 and S.life>=1 and S.life<=2,"the strike numbers are in the intended room (Razorline's)")
 check(#S.color==3 and S.color[1]>=S.color[2] and S.color[2]>=S.color[3],"warm: orange/yellow, never a red surface")
-check(V.kind=="burst" and #V.hazards==2,"two vents puff")
+check(V.kind=="grate" and #V.hazards==2,"two vents puff")
 for _,id in ipairs(V.hazards) do
     local h=hazard(id)
-    check(h and h.kind=="burst" and h.cue=="steam",id..": a steam burst of the track")
+    check(h and h.kind=="grate" and h.cue=="steam",id..": a steam vent of the track (a slick field since Sprint 6 T04-T10)")
     local l,d=steam.stack(track,V,h)
     check(l~=nil and d<=V.within,id..": a "..V.landmark.." within "..V.within.." m of its node ("..tostring(d)..")")
 end
@@ -247,11 +248,12 @@ do
     fx.step(state5,session_at(t,p1.x,p1.z),1/60)
     fx.step(state5,session_at(burst_time(v1,1)+.1,p1.x,p1.z),1/60)       -- a jump of .6 s over the burst: nothing
     check(plays==0,"a jump of the clock over a burst: a new look, no puff")
-    fx.step(state5,session_at(2,p1.x,p1.z),1/60)                          -- the clock goes back (before the first burst at 2.3 s)
+    local first=burst_time(v1,0)
+    fx.step(state5,session_at(first-.3,p1.x,p1.z),1/60)                   -- the clock goes back (before the first burst)
     check(plays==0,"a clock that went back: no puff for the cycles it left behind")
-    fx.step(state5,session_at(2.1,p1.x,p1.z),1/60)
+    fx.step(state5,session_at(first-.2,p1.x,p1.z),1/60)
     check(plays==0,"and none before the burst")
-    fx.step(state5,session_at(burst_time(v1,0)+.02,p1.x,p1.z),1/60)
+    fx.step(state5,session_at(first+.02,p1.x,p1.z),1/60)
     check(plays>=1,"the first real burst of the new clock puffs")
     -- reset (a restart) clears and forgets
     fx.reset(state5)

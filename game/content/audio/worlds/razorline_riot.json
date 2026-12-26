@@ -116,7 +116,8 @@
     ]
   },
   "metal_routes": [
-    "catwalk_cut"
+    "catwalk_cut",
+    "cutline_alley"
   ],
   "cue_overrides": {
     "flame": {

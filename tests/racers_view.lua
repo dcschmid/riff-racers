@@ -6,9 +6,16 @@ for _,n in ipairs(names) do saved[n]=rawget(_G,n) end
 local calls={play={},rate={},rot={},heat={},pos={},scale={},posted={},fog={}}
 local ids=0
 local made={}
-local function quat(axis) return function(angle) return setmetatable({axis=axis,angle=angle},{__mul=function() return {} end}) end end
+local function quat(axis) return function(angle) return setmetatable({axis=axis,angle=angle,x=0,y=0,z=0,w=math.cos(angle/2),[axis]=math.sin(angle/2)},{__mul=function() return {} end}) end end
 vmath={vector3=function(x,y,z) return {x=x,y=y,z=z} end,vector4=function(x,y,z,w) return {x,y,z,w} end,
-    quat_rotation_x=quat("x"),quat_rotation_y=quat("y"),quat_rotation_z=quat("z")}
+    quat_rotation_x=quat("x"),quat_rotation_y=quat("y"),quat_rotation_z=quat("z"),
+    quat=function() return {x=0,y=0,z=0,w=1} end}
+-- The turn about one axis of a rotation the view set, in radians: a stub of a vmath rotation (axis, angle) or the reused quaternion of game/core/scratch.lua, which must not turn about another axis.
+local function turn(q,axis)
+    if q.angle then assert(q.angle==0 or q.axis==axis,"turned about "..tostring(q.axis));return q.angle end
+    for _,other in ipairs({"x","y","z"}) do assert(other==axis or q[other]==0,"also turned about "..other) end
+    return 2*math.atan(q[axis]/q.w)
+end
 msg={url=function(_,id,component) return tostring(id).."#"..component end,post=function(url,message) calls.posted[#calls.posted+1]={url=url,message=message} end}
 factory={create=function(proto) ids=ids+1;made[#made+1]=proto;return "go"..ids end}
 go={PLAYBACK_LOOP_FORWARD="loop",PLAYBACK_ONCE_FORWARD="once",set_parent=function() end,set_position=function(p,id) calls.pos[id]=p end,set_scale=function(s,id) calls.scale[id]=s end,set_rotation=function(q,id) calls.rot[id]=q end,
@@ -17,6 +24,7 @@ go={PLAYBACK_LOOP_FORWARD="loop",PLAYBACK_ONCE_FORWARD="once",set_parent=functio
         elseif property=="heat" then calls.heat[#calls.heat+1]={url=url,value=value.x}
         elseif property=="fog_color" then calls.fog[#calls.fog+1]=url end
     end}
+require("tools.validation.engine_copies")(go)          -- the engine copies a vector at the call
 model={play_anim=function(url,clip,mode,props) calls.play[#calls.play+1]={url=url,clip=clip,mode=mode,blend=props and props.blend_duration} end}
 
 local ok,err=pcall(function()
@@ -262,12 +270,12 @@ local ok,err=pcall(function()
     assert(#rv.calipers==2,"both front calipers are tracked")
     for _,id in ipairs(rv.calipers) do
         local q=calls.rot[id]
-        assert(q and q.axis=="y" and math.abs(q.angle-.95*.32)<1e-9,"the front calipers steer with the front wheels and never spin")
+        assert(q and math.abs(turn(q,"y")-.95*.32)<1e-9,"the front calipers steer with the front wheels and never spin")
     end
     assert(rv.pedals.brake.angle==0 and rv.pedals.gas.angle==0,"no pedal tips while the driver plays a clip without a pedal curve")
     view.reset(rock)
     assert(rv.front_spin==0,"reset returns the front tyres to zero")
-    assert(calls.rot[rv.calipers[1]].angle==0,"reset straightens the front calipers")
+    assert(turn(calls.rot[rv.calipers[1]],"y")==0,"reset straightens the front calipers")
 
     -- Hard braking on a dry road: the wheels stop turning and smoke, the discs heat up and glow, and a restart cools them down again.
     local tv=view.new({1,1,1,1},{definitions.data.entries[1]},1)
@@ -359,7 +367,7 @@ local ok,err=pcall(function()
         assert(sv.motion.extra_clips.handbrake=="drive_handbrake","Mika ships the pull clip")
         local pulls=0
         for _,c in ipairs(mine()) do if c.clip=="drive_handbrake" then pulls=pulls+1 end end
-        assert(pulls==0 and calls.rot[lever.id] and calls.rot[lever.id].angle==0,"no pull and an upright lever before a drift")
+        assert(pulls==0 and calls.rot[lever.id] and turn(calls.rot[lever.id],"x")==0,"no pull and an upright lever before a drift")
         karts[1].drifting=true
         events.emit(sess.bus,"drift_start",{driver_id=1})
         go_on(1)
@@ -367,11 +375,11 @@ local ok,err=pcall(function()
         local peak=0
         for _=1,math.floor(driver_motion.DURATION.drive_handbrake*60) do
             view.step(seated,sess,1/60)
-            local q=calls.rot[lever.id];if q and q.angle<peak then peak=q.angle end
+            local q=calls.rot[lever.id];if q and turn(q,"x")<peak then peak=turn(q,"x") end
         end
         assert(math.abs(math.deg(peak)-(-42))<1,"the lever swings to its full pull: "..math.deg(peak))
         go_on(10)
-        assert(calls.rot[lever.id].angle==0 and last().clip~="drive_handbrake","the lever is back at rest and the pose moved on: "..tostring(last().clip))
+        assert(turn(calls.rot[lever.id],"x")==0 and last().clip~="drive_handbrake","the lever is back at rest and the pose moved on: "..tostring(last().clip))
         local count_pull=#mine()
         events.emit(sess.bus,"drift_start",{driver_id=1});go_on(30)
         for n=count_pull+1,#mine() do assert(mine()[n].clip~="drive_handbrake","a second drift start inside the wait does not pull again") end

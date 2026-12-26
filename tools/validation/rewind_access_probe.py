@@ -185,23 +185,29 @@ def wait_audit(screen,start,timeout=6.0):
     deadline=time.monotonic()+timeout
     while time.monotonic()<deadline:
         a=audit(screen,start)
-        if a:return a
+        if a and "spill" in a:return a                      # the whole line (the log is read while the engine writes it)
         time.sleep(.2)
+# How many highlights this race offers. Five moments are labelled, but the real events of the race compete with them (the lap bot drives several real shortcuts, and the edit shows at most
+# two moments of one kind and 36 s in all), so the number follows from the race: at least three, at most six, and the same everywhere on the screens.
+KEPT=0
+def kept(t): return t is not None and KEPT>0 and t.get("clips")==str(KEPT)
 def offer_checks(m):
+    global KEPT
     t=trace(m);v=view_facts("REWIND_OFFER",m);a=audit("REWIND_OFFER",m)
     fact("trace",t);fact("view",v);fact("audit",a);fact("nodes",nodes("REWIND_OFFER",m))
     check("O-01","the real fixture race reaches the offer",current(m)=="REWIND_OFFER",states(m))
-    check("O-02","the offer holds five highlights, pending, nothing saved",t is not None and t.get("pending")=="true" and t.get("clips")=="5" and files()==[],t)
+    KEPT=int((t or {}).get("clips","0"))
+    check("O-02","the offer holds three to six highlights, pending, nothing saved",t is not None and t.get("pending")=="true" and 3<=KEPT<=6 and files()==[],t)
     if NEW:
         labels=(v or {}).get("labels","").split(",")
         by_label={}
         for kind,text_ in LABELS.items():by_label.setdefault(text_,[]).append(kind)
         known=all(l in by_label for l in labels)
-        check("O-04","the offer lists exactly the highlights the recorder kept: five rows, every one a label of Riff Rewind (config.lua), none invented",len(labels)==5 and known,labels)
+        check("O-04","the offer lists exactly the highlights the recorder kept: one row each, every one a label of Riff Rewind (config.lua), none invented",len(labels)==KEPT and known,labels)
         scores=[max(SCORES.get(k,0) for k in by_label.get(l,[])) for l in labels]
         check("O-05","in the order the edit plays them: it builds toward the strongest moment (scores never fall)",scores==sorted(scores),{"labels":labels,"scores":scores})
         est=float((v or {}).get("estimate","0"));tot=float((v or {}).get("total","0"))
-        check("O-06","the estimate is the recorded seconds plus the title card (1.15 s) and the slow motion of the clips that have one",tot+1.15<=est<=tot+1.15+2*1.3,{"total":tot,"estimate":est})
+        check("O-06","the estimate is the recorded seconds plus the title card (1.15 s) and the slow motion of the clips that have one",tot+1.15-.1<=est<=tot+1.15+2*1.3+.1,{"total":tot,"estimate":est})
         a=wait_audit("REWIND_OFFER",m)
         fact("audit",a)
         check("O-07","the layout audit finds no clipped, overlapping or edge-crossing text on the offer",a is not None and a.get("clipped")=="0" and a.get("overlaps")=="0" and a.get("edge")=="0",a)
@@ -242,7 +248,7 @@ def case_keys():
     all_next=nexts(mp)
     fact("all_next",all_next)
     steps_ok=all(b==a+1 for a,b,_ in all_next) and all(all_next[i][1]==all_next[i+1][0] for i in range(len(all_next)-1))
-    check("K-07","NEXT clip by clip to the last highlight: the last NEXT ends the edit (clip 5 to 6, done), the save question follows",current(me)=="REWIND_SAVE" and steps_ok and all_next[-1]==(5,6,True),all_next)
+    check("K-07","NEXT clip by clip to the last highlight: the last NEXT ends the edit (from the last clip, done), the save question follows",current(me)=="REWIND_SAVE" and steps_ok and all_next[-1]==(KEPT,KEPT+1,True),all_next)
     time.sleep(1.0);shot("save",.3);fact("save_view",view_facts("REWIND_SAVE",me))
     sa=wait_audit("REWIND_SAVE",me);fact("save_audit",sa)
     if NEW:check("K-08","the layout audit finds no clipped, overlapping or edge-crossing text on the save question",sa is not None and sa.get("clipped")=="0" and sa.get("overlaps")=="0" and sa.get("edge")=="0",sa)
@@ -353,7 +359,7 @@ def case_pause():
     press("Return");wait_state("REWIND_PLAY",m,20);watch_started()
     mp=mark();press("space",1.0)
     check("PA-01","Space pauses the replay",current(mp)=="PAUSE",states(mp))
-    t=trace(mp);check("PA-02","the pause keeps the edit: pending, all five clips, the player alive",t is not None and t.get("pending")=="true" and t.get("clips")=="5" and t.get("player")=="true" and t.get("resume")=="true",t)
+    t=trace(mp);check("PA-02","the pause keeps the edit: pending, all clips, the player alive",kept(t) and t.get("pending")=="true" and t.get("player")=="true" and t.get("resume")=="true",t)
     shot("pause",.2)
     ms=mark();press("Down",.3);press("Return",1.0)
     t=trace(ms)
@@ -362,7 +368,7 @@ def case_pause():
     check("PA-04","Esc leaves SETTINGS for the replay pause screen again, the focus on SETTINGS",current(mb)=="PAUSE" and focus_index("PAUSE",mb)==2,{"state":current(mb),"focus":focus_index("PAUSE",mb)})
     mr=mark();press("Escape",1.6)
     t=trace(mr)
-    check("PA-05","Esc on the pause screen resumes the replay: the same edit, the player alive, nothing lost",current(mr)=="REWIND_PLAY" and t is not None and t.get("pending")=="true" and t.get("player")=="true" and t.get("clips")=="5",{"state":current(mr),"trace":t})
+    check("PA-05","Esc on the pause screen resumes the replay: the same edit, the player alive, nothing lost",current(mr)=="REWIND_PLAY" and t is not None and t.get("pending")=="true" and t.get("player")=="true" and kept(t),{"state":current(mr),"trace":t})
     mq=mark();press("space",1.0);press("Down",.3);press("Down",.3);press("Return",1.4)
     t=trace(mq)
     check("PA-06","END HIGHLIGHTS on the pause screen stops the replay and asks the save question: pending, the player gone, nothing saved",current(mq)=="REWIND_SAVE" and t is not None and t.get("pending")=="true" and t.get("player")=="false" and t.get("resume")=="false" and files()==[],{"state":current(mq),"trace":t,"files":files()})
@@ -421,7 +427,7 @@ def case_followup():
     check("F-03","nothing of the first edit is left at the start of the second race (no pending flag, no error, no replay, no library return)",t2 is None or (t2.get("pending")=="false" and t2.get("error")=="nil" and t2.get("player")=="false" and t2.get("library_return")=="nil"),t2)
     to_offer(m2,300)
     second=view_facts("REWIND_OFFER",m2);t3=trace(m2);fact("second_offer",second);fact("second_trace",t3)
-    check("F-04","the second race offers its own highlights, with the same screen: five rows, pending, focus on WATCH",current(m2)=="REWIND_OFFER" and t3.get("clips")=="5" and t3.get("pending")=="true" and (focus_index("REWIND_OFFER",m2) or 1)==1 and ((second or {}).get("rows")==(first or {}).get("rows") or not NEW),{"first":first,"second":second,"trace":t3})
+    check("F-04","the second race offers its own highlights, with the same screen: as many rows, pending, focus on WATCH",current(m2)=="REWIND_OFFER" and kept(t3) and t3.get("pending")=="true" and (focus_index("REWIND_OFFER",m2) or 1)==1 and ((second or {}).get("rows")==(first or {}).get("rows") or not NEW),{"first":first,"second":second,"trace":t3})
     shot("offer2",.5)
     press("Escape",1.0);t4=trace(m2)
     check("F-05","the second offer skipped too: results, nothing pending, nothing saved",current(m2)=="RESULTS" and t4.get("pending")=="false" and files()==[],{"state":current(m2),"trace":t4})

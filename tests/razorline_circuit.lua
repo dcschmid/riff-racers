@@ -23,11 +23,15 @@ check(#track.art_zones==#expected,'eight art zones (seven stretches and the grid
 for i,id in ipairs(expected) do check(track.art_zones[i].id==id and track.art_zones[i].name~='','section '..id..' is named and ordered') end
 
 -- Hazards: six presses in the Core Pit, two flame jets in Knife Alley; every one leaves a free lane, telegraphs and stays on the 176 BPM beat grid (twelve beats).
-local presses,jets=0,0
+local presses,jets,shutters,gravel,sliders,rivets=0,0,0,0,0,0
 local zone={}
 for _,z in ipairs(track.art_zones) do zone[z.id]=z.nodes end
 for _,h in ipairs(track.timed_hazards) do
-    check(h.kind=='press' or h.kind=='burst','Razorline hazards are presses and flame jets')
+    if h.kind=='gate' and h.id:find('^cargo_slider_') then sliders=sliders+1; goto continue end          -- the Cargo Sliders (R02-T11) have their own test: tests/razorline_sliders.lua
+    if h.kind=='gate' then shutters=shutters+1; goto continue end          -- the Razorline Shutters (R02-T09) have their own test: tests/razorline_shutters.lua
+    if h.kind=='grate' and h.cue=='rivets' then rivets=rivets+1; goto continue end          -- the Deck Rivets (R02-T12) have their own test: tests/razorline_rivets.lua
+    if h.kind=='grate' then gravel=gravel+1; goto continue end          -- the Gravel & Dust fields (R02-T10) have their own test: tests/razorline_gravel.lua
+    check(h.kind=='press' or h.kind=='burst','Razorline hazards are presses, flame jets, (R02-T09) shutters, (R02-T10) gravel fields and (R02-T11) cargo sliders and (R02-T12) deck rivets')
     local p=track.points[h.node]
     local width=p.width or track.width
     local wall=width/2+(p.shoulder or track.shoulder)-.25
@@ -65,7 +69,12 @@ for _,h in ipairs(track.timed_hazards) do
         check(math.abs(k.speed-20*h.penalty)<1e-6 or h.push>0,h.id..': a live flame costs its speed factor once')
         s.clock.time=0; s.hazard_hits[1]={}
     end
+    ::continue::
 end
+check(shutters==2,'two Razorline Shutters on the ring (tests/razorline_shutters.lua)')
+check(rivets==2,'two Deck Rivets fields in the finale bend (tests/razorline_rivets.lua)')
+check(sliders==2,'two Cargo Sliders in the Driftwall bend (tests/razorline_sliders.lua)')
+check(gravel==2,'two Gravel & Dust fields on the bridge S (tests/razorline_gravel.lua)')
 check(presses==6,'six presses in three rows')
 check(jets==2,'two riot pyro jets in Knife Alley')
 -- The two jets stand on different sides of the road (one guards the apex, one the line into the next flick) and half a cycle apart.
@@ -82,8 +91,9 @@ for _,h in ipairs(track.timed_hazards) do
     end
 end
 
--- The race collection's model components (one per life entry and chunk, plus the reserved 98) stay inside the configured 256.
-check(#life+#track.chunks+12*6+18+8<=256,'the model component budget of the race collection ('..(#life+#track.chunks+98)..' of 256)')
+-- The race collection's model components (one per life entry and chunk, plus the reserved 98) stay inside the planning budget of 360 (game.project allows 416;
+-- tools/riff-capacity checks the real need; 256 -> 320 on 2026-12-14, 320 -> 360 on 2026-12-23, see tests/test_collision_audit.py MODEL_BUDGET).
+check(#life+#track.chunks+12*6+18+8<=360,'the model component budget of the race collection ('..(#life+#track.chunks+98)..' of 360)')
 
 -- The barrier line (half the road plus the shoulder) never jumps by more than 0.6 m from one node to the next: no visible jog, no gap between two barrier pieces.
 local points=track.points

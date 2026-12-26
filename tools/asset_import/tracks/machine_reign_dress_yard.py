@@ -98,14 +98,15 @@ def ground(P, ctx):
 
 
 def windsocks(P, ctx):
-    """Windsocks on steel poles at the barrier: the storm is easiest to read from them. Away from the road, one every ~110 m, alternating sides."""
+    """Windsocks on steel poles at the barrier: the storm is easiest to read from them. Away from the road, one every ~110 m, alternating sides.
+    The first one stands past the end of the main grandstand (Sprint 6 T04-T04), not in front of its people."""
     k = 0
-    for zone, pitch in (('start', 80.0), ('climb', 100.0), ('bridge', 110.0), ('cliff', 100.0), ('drop', 110.0), ('hammer', 110.0), ('thunder', 100.0), ('pit', 80.0)):
+    for zone, pitch in (('start', 164.0), ('climb', 100.0), ('bridge', 110.0), ('cliff', 100.0), ('drop', 110.0), ('hammer', 110.0), ('thunder', 100.0), ('pit', 80.0)):
         lo, hi = ctx.zone(zone)
         for node, along in stations(ctx, lo + 1, hi - 1, pitch, first=pitch / 2):
             side = 1 if k % 2 == 0 else -1
             P.flag_at_node('tf-windsock', node, side * (P.edge(node) + 1.2), along=along, face='forward' if side > 0 else 'back')
-            k += 1
+            k += 2 if zone == 'start' else 1        # the start has room on the left only (the pit exit is on the right); the sides of the others stay as they are
 
 
 DECK_TOP = 6.0                 # height of the slab of tf-deck-support (the crowd terrace stands on it)

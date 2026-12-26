@@ -1,11 +1,16 @@
 """CATHEDRAL CIRCUIT shortcuts, each described once (the route data here, the dressing in cathedral_dress_cuts.py reads the same numbers).
 
-CLOISTER CUT (`corridor`, ground level, 91 m chord): straight through the courtyard instead of around its ring. A narrow pointed arch at the mouth, a short
-S between the pillars of the arcade, the well in the middle, a hard exit. About 1.2 s faster than the ring when driven cleanly; 6 m wide against the ring's 14 m, no room for
-mistakes (a hard wall hit costs half the speed and forfeits the cut), a slightly lower exit boost.
+CRYPT PASSAGE (route id `cloister_cut`, `corridor`, ground level, 91 m chord): straight through the courtyard instead of around its ring. Sprint 6 C03-T05: it was a free bonus
+(a nearly straight line with +-1.6 m kinks over 16 m legs, 6 m wide, a wall had to be hit from 6.5 m/s to count; 395 of 395 entries completed in Sprint 5, no AI failure in the C03-T05
+baseline census). It is now a narrow vaulted service passage: 5.2 m wide, one S of +-2.9 m on 5.5-6 m legs (kinks to 20 degrees, a line of its own, no longer a continuation of the
+road), a wall touch from 4 m/s counts (a hit costs half the speed and forfeits the cut), the AI's line slips reach it (`ai_line_mistakes`).
+The old name stays as the route id (tests, telemetry, results, challenge `cloister_runner`); the display name is CRYPT PASSAGE.
 
-BROKEN GALLERY (`bridge` with a route ramp, 135 m chord): the upper gallery of the ruined chapel stands 4 m above the road. Distances are metres along the chord from the fork
-(`gallery_entry`) to the merge (`gallery_exit`):
+CHOIR GALLERY (route id `broken_gallery`, `bridge` with a route ramp, 142 m chord; display name since Sprint 6 C03-T06, the old name Broken Gallery stays the route id in tests, telemetry,
+results and challenge `gallery_leap`): the upper gallery of the ruined chapel stands 4 m above the road. Its risk is a commitment, not a squeeze: the 22 m gap needs about 17 m/s at the lip,
+a kart that arrives slower falls into the flooded yard (the opposite of the Crypt Passage, whose risk is the walls). Four pointed stone arches (`cath-choir-arch`, scenery, `GALLERY['arches']`)
+frame the way up and the end of the landing platform, so the gallery reads from the road as a gothic gate and the climb is a row of openings the width of the deck. Distances are metres along the chord from the
+fork (`gallery_entry`) to the merge (`gallery_exit`):
 
   chord s   0 ... 12     mouth: flared entry on the road level, gate at 10.2 m
            16 / 24       two small kinks away from the safe loop (the technical line), deck still flush with the road
@@ -14,7 +19,15 @@ BROKEN GALLERY (`bridge` with a route ramp, 135 m chord): the upper gallery of t
            60 ... 82     THE GAP, 22 m of nothing: the collapsed bay of the gallery; 17 m below lies the flooded yard
            82 ... 96     landing platform, flat, the deck height
            96 ... 113    descent back to the road level (the chapel stair)
-          113 ... L      flush with the main road: the merge (barrier openings are cut by Ctx.corridor_walls)
+          113 ... L      flush with the main road: the merge into the outer lane (`GALLERY['merge']`; barrier openings are cut by Ctx.corridor_walls)
+
+THE MERGES (Sprint 6 C03-T15). Both cuts come back on the OUTSIDE of a bend. Their last leg used to run straight to the centre of the road: it crossed the lane of the road karts at 20 to 30 degrees
+and 23 m/s (twelve 12-kart engine races: 31 collisions of a cut kart with a road kart, 27 of them heavy). The AI has no rule for a merge, so the line itself has to do it: it ends on the outer lane,
+4 to 6 m beside the centre (`merge`: nodes relative to the exit mark, metres beside the centre), like the routes of Frostfire Run, and the exit node is the node it ends beside. The lane change back to
+the racing line is ordinary traffic then (side by side, checked by the driver AI). The gallery line ends as soon as it is on the asphalt: a longer outer lane only moved the collisions behind the exit
+boost, and a driver who lands and goes straight on would have lost the clean run.
+THE MOUTHS (same package). A corridor wall runs up to the asphalt and its end stood 0.9 m (fork) and 1.1 m (merge) ON the road. The S moved 1.7 m away from the fork as a whole, so both wall ends stand
+beside the asphalt now. Its shape is untouched on purpose: a point more, or a softer first bend, made the AI hit the walls in 6 to 12 of 86 runs instead of 1 or 2.
 
 A kart needs about 17 m/s at the lip; the 22 m of climb and ramp add speed. Below that it falls into the flooded yard and is recovered by the shared watchdog. The loop bulges
 outward (the arcs in cathedral_of_ash.py) so the elevated part of the chord stays more than 5.7 m clear of the main road.
@@ -22,10 +35,18 @@ outward (the arcs in cathedral_of_ash.py) so the elevated part of the chord stay
 import math
 from layout_path import distance
 
-CLOISTER = dict(id='cloister_cut', width=6.0, entry_width=9.0, entry_u=.85, confirm_gate=3, kink=((.30, 1.6), (.48, -1.6), (.66, 1.2)), speeds=(21, 19.5, 18, 18, 18.5, 19.5, 20.5, 21))
+NAME = 'CRYPT PASSAGE'
+GALLERY_NAME = 'CHOIR GALLERY'
+# (u along the chord, v lateral right+ = away from the courtyard, AI speed). The chord is 91.3 m and runs almost parallel to the road at both ends (fork 2 deg, merge 1 deg off the heading
+# of the road), so the S is the whole risk: 5.5-6 m legs, kinks to 20 degrees. The rows behind u .75 only carry the speeds of the merge: `Ctx.merge_lane` moves their points onto the outer lane of the road.
+CLOISTER_S = ((0.0, 0.0, 21), (.14, 0.0, 19.5), (.2686, 0.0, 19), (.3286, 1.4, 18.5), (.3886, 2.8, 18), (.4486, 2.9, 18), (.5086, 1.0, 18), (.5686, -1.4, 18), (.6286, -2.7, 18),
+              (.6886, -2.7, 18), (.7486, -1.3, 18.5), (.79, -.2, 19.5), (.88, 0.0, 20.5), (1.0, 0.0, 21))
+CLOISTER = dict(id='cloister_cut', width=5.2, entry_width=9.0, entry_u=.85, confirm_gate=3, rows=CLOISTER_S,
+                merge=((-3, 6.0), (-2, 5.3)))
 GALLERY = dict(id='broken_gallery', width=5.8, entry_width=9.0, gate=10.2, mouth=12.0, kink=((16.0, -1.4), (24.0, -.6)), climb=(30.0, 52.0), deck=4.0,
                ramp=(52.0, 60.0), ramp_height=1.9, ramp_width=5.0, impulse=9.2, gap=(60.0, 82.0), platform=(82.0, 96.0), descent=17.0,
-               ai_min_speed=17.0, confirm_gate=4)
+               ai_min_speed=17.0, confirm_gate=5, merge=((-2.9, -4.3),),      # gate 5 is the first one wholly beside the road (C03-T16; gate 4 reached 2.4 m onto it: a kart that ran wide was charged with a failed shortcut)
+               arches=(37.5, 42.0, 46.5, 93.5))      # chord metres of the choir arches: three on the climb (the last one 14 m before the lip; further up the right pier would stand on the main barrier line, the road bulges towards the chord there), one at the end of the landing platform (never over the descent: the merge stays in view)
 
 
 def chord(ctx, a_key, b_key):
@@ -36,11 +57,13 @@ def chord(ctx, a_key, b_key):
 
 def cloister(ctx):
     c = CLOISTER
-    s = c['speeds']
-    rows = [(0.0, 0, 0, s[0]), (.14, 0, 0, s[1])] + [(u, v, 0, s[2 + k]) for k, (u, v) in enumerate(c['kink'])] + [(.82, 0, 0, s[5]), (.92, 0, 0, s[6]), (1.0, 0, 0, s[7])]
-    return ctx.route(c['id'], 'CLOISTER CUT', 'cloister_entry', 'cloister_exit', rows, c['width'], kind='corridor', timeout=9, exit_strength=5, exit_duration=.5,
-                     reward='cloister', label='CLOISTER CUT', ai_trait='drift_skill', entry_width=c['entry_width'], entry_u=c['entry_u'],
-                     wall_penalty=dict(min_severity=6.5, speed_factor=.5, cooldown=1.0), confirm_gate=c['confirm_gate'])
+    rows = [(u, v, 0, speed) for u, v, speed in c['rows']]
+    r = ctx.route(c['id'], NAME, 'cloister_entry', 'cloister_exit', rows, c['width'], kind='corridor', timeout=9, exit_strength=9, exit_duration=1.1,
+                  reward='cloister', label=NAME, ai_trait='drift_skill', entry_width=c['entry_width'], entry_u=c['entry_u'], ai_line_mistakes=3.0,
+                  wall_penalty=dict(min_severity=4.0, speed_factor=.4, cooldown=1.0), confirm_gate=c['confirm_gate'])
+    ctx.merge_lane(r, next(i for i, row in enumerate(c['rows'], 1) if row[0] > .75), c['merge'])
+    r['openings'] = ctx.corridor_walls(r, 2.4)          # the points moved after ctx.route had computed the openings (its margin for a corridor)
+    return r
 
 
 def gallery_profile(length):
@@ -61,9 +84,10 @@ def gallery(ctx):
     _, _, _, length = chord(ctx, 'gallery_entry', 'gallery_exit')
     c = GALLERY
     rows = [(s / length, v, y, speed, flags) for s, v, y, speed, flags in gallery_profile(length)]
-    r = ctx.route(c['id'], 'BROKEN GALLERY', 'gallery_entry', 'gallery_exit', rows, c['width'], kind='bridge', timeout=10, exit_strength=7, exit_duration=.8,
-                  reward='gallery', label='BROKEN GALLERY', ai_trait='shortcut_usage', entry_u=c['gate'] / c['mouth'], entry_width=c['entry_width'],
+    r = ctx.route(c['id'], GALLERY_NAME, 'gallery_entry', 'gallery_exit', rows, c['width'], kind='bridge', timeout=10, exit_strength=9, exit_duration=1.1,
+                  reward='gallery', label=GALLERY_NAME, ai_trait='shortcut_usage', entry_u=c['gate'] / c['mouth'], entry_width=c['entry_width'],
                   ai_min_speed=c['ai_min_speed'], confirm_gate=c['confirm_gate'])
+    ctx.merge_lane(r, len(r['points']), c['merge'])
     r['openings'] = ctx.corridor_walls(r, 1.4)
     return r
 

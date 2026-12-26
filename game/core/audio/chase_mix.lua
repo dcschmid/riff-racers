@@ -10,8 +10,8 @@
 --     slowly, so that a duel that is over is not announced by the music jumping back) AND a cap on the slope (MAX_DOWN, MAX_UP dB per second: a long frame cannot make a step). Together: no corner at
 --     the start, no step at the end, a slope that the music's own dynamics (docs/engineering/audio-sprint-4/10-mixing.md, S4-30) are above.
 local M={}
-M.DEPTH_DB=-2.5          -- the music in a duel in the race (dB)
-M.FINAL_DEPTH_DB=-1.5    -- the music in a duel in the last lap (dB)
+M.DEPTH_DB=-1            -- the music in a duel in the race (dB). SOUND-01: it was -2.5; the owner wants the music in front, a duel lasts for a good part of a race
+M.FINAL_DEPTH_DB=-.5     -- the music in a duel in the last lap (dB); it was -1.5
 M.ATTACK=.6              -- seconds: time constant when the gain falls
 M.RELEASE=1.5            -- seconds: time constant when the gain rises
 M.MAX_DOWN=1.6           -- dB per second the gain may fall at most: under the 90th percentile of the music's OWN level motion of the calmest race song (Frostfire 1.65 dB/s over 0.5 s, 10-mixing.md S4-30)

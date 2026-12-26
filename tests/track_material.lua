@@ -11,7 +11,7 @@ local function check(ok,why) checks=checks+1;assert(ok,why) end
 local ROAD={asphalt=true,pit=true,route=true,metal=true}
 local OFF={kerb=true,deck=true,ground=true}
 local ids={"iron_chorus","razorline_riot","cathedral_of_ash","machine_reign","frostfire_run"}
-local METAL_ROUTES={iron_chorus=0,razorline_riot=1,cathedral_of_ash=0,machine_reign=2,frostfire_run=1}      -- game/content/audio/worlds/*.json "metal_routes"
+local METAL_ROUTES={iron_chorus=0,razorline_riot=2,cathedral_of_ash=0,machine_reign=2,frostfire_run=1}      -- game/content/audio/worlds/*.json "metal_routes"
 local function kart_at(track,node,lateral)
     local p=track.points[node]
     local k={x=p.x+math.cos(p.yaw)*lateral,z=p.z-math.sin(p.yaw)*lateral,y=p.y or 0,grounded=true,track_node=node,track_lateral=lateral}

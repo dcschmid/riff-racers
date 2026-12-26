@@ -15,35 +15,35 @@
   "seam_level_music_db": 6.0,
   "long_resident_bytes": 1048576
  },
- "archive_bytes": 192618936,
- "audio_files": 132,
- "audio_bytes": 42858630,
- "audio_share_of_archive_pct": 22.3,
- "stored_bytes": 42815593,
+ "archive_bytes": 197041976,
+ "audio_files": 134,
+ "audio_bytes": 38239840,
+ "audio_share_of_archive_pct": 19.4,
+ "stored_bytes": 38205354,
  "by_class": {
   "loop": {
    "files": 35,
-   "bytes": 2045554,
-   "seconds": 234.8,
-   "pcm16_bytes": 20713458
+   "bytes": 2464641,
+   "seconds": 278.0,
+   "pcm16_bytes": 24515772
   },
   "one-shot": {
-   "files": 69,
-   "bytes": 562219,
-   "seconds": 29.3,
-   "pcm16_bytes": 2581164
+   "files": 72,
+   "bytes": 791784,
+   "seconds": 48.9,
+   "pcm16_bytes": 4313406
   },
   "music": {
-   "files": 11,
-   "bytes": 16335391,
-   "seconds": 713.8,
-   "pcm16_bytes": 125921376
+   "files": 10,
+   "bytes": 14070791,
+   "seconds": 642.6,
+   "pcm16_bytes": 113361068
   },
   "music-loop": {
    "files": 10,
-   "bytes": 23630685,
-   "seconds": 1063.6,
-   "pcm16_bytes": 187619040
+   "bytes": 20627843,
+   "seconds": 950.7,
+   "pcm16_bytes": 167703192
   },
   "long": {
    "files": 7,
@@ -55,32 +55,32 @@
  "resident_sets": {
   "race_cathedral_of_ash": {
    "files": 131,
-   "bytes": 42720471
+   "bytes": 38032742
   },
   "race_frostfire_run": {
    "files": 131,
-   "bytes": 42720471
+   "bytes": 38032742
   },
   "race_iron_chorus": {
-   "files": 120,
-   "bytes": 41835080
+   "files": 122,
+   "bytes": 36929952
   },
   "race_machine_reign": {
    "files": 131,
-   "bytes": 42720471
+   "bytes": 38032742
   },
   "race_razorline_riot": {
    "files": 131,
-   "bytes": 42720471
+   "bytes": 38032742
   },
   "shell": {
-   "files": 33,
-   "bytes": 40126995
+   "files": 32,
+   "bytes": 34888612
   }
  },
  "resident_max": {
   "files": 131,
-  "bytes": 42720471
+  "bytes": 38032742
  },
  "stream_candidates": [
   {
@@ -93,53 +93,49 @@
   },
   {
    "path": "/assets/audio/processed/music/gaf/w01_01_iron_chorus.oggc",
-   "bytes": 3079834
+   "bytes": 3374441
   },
   {
-   "path": "/assets/audio/processed/music/gaf/w01_01_iron_chorus_final_lap_v1.oggc",
-   "bytes": 1790603
+   "path": "/assets/audio/processed/music/gaf/w01_01_iron_chorus_final_lap.oggc",
+   "bytes": 1910997
   },
   {
    "path": "/assets/audio/processed/music/gaf/w01_02_razorline_riot.oggc",
-   "bytes": 4331851
+   "bytes": 3329101
   },
   {
-   "path": "/assets/audio/processed/music/gaf/w01_02_razorline_riot_final_lap_v1.oggc",
-   "bytes": 2234586
-  },
-  {
-   "path": "/assets/audio/processed/music/gaf/w01_03_cathedral_of_ash_final_lap_v1.oggc",
-   "bytes": 1772238
+   "path": "/assets/audio/processed/music/gaf/w01_02_razorline_riot_final_lap.oggc",
+   "bytes": 1766072
   },
   {
    "path": "/assets/audio/processed/music/gaf/w01_03_into_the_cathedral.oggc",
-   "bytes": 4232828
+   "bytes": 3279546
   },
   {
-   "path": "/assets/audio/processed/music/gaf/w01_04_machine_reign_final_lap_v1.oggc",
-   "bytes": 2504460
-  },
-  {
-   "path": "/assets/audio/processed/music/gaf/w01_04_machine_reign_final_lap_v2.oggc",
-   "bytes": 2005890
+   "path": "/assets/audio/processed/music/gaf/w01_03_into_the_cathedral_final_lap.oggc",
+   "bytes": 1934580
   },
   {
    "path": "/assets/audio/processed/music/gaf/w01_04_thunderforge.oggc",
-   "bytes": 3908235
+   "bytes": 2692078
+  },
+  {
+   "path": "/assets/audio/processed/music/gaf/w01_04_thunderforge_final_lap.oggc",
+   "bytes": 1854506
   },
   {
    "path": "/assets/audio/processed/music/gaf/w01_05_frostfire_run.oggc",
-   "bytes": 3596478
+   "bytes": 3471218
   },
   {
-   "path": "/assets/audio/processed/music/gaf/w01_05_frostfire_run_final_lap_v1.oggc",
-   "bytes": 1430859
+   "path": "/assets/audio/processed/music/gaf/w01_05_frostfire_run_final_lap.oggc",
+   "bytes": 2007881
   }
  ],
  "findings": {},
  "notes": {
-  "LEAD_SILENCE": 4,
-  "MUSIC_LOOP_RESTART_STEP": 1
+  "LEAD_SILENCE": 5,
+  "TAIL_SILENCE": 2
  },
  "files_with_findings": 0
 }

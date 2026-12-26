@@ -29,6 +29,13 @@ local function wall_gap(track,node,sign)
     return false
 end
 
+-- The deck gap segment `node` lies in (Sprint 6 I01-T07, mirrors track_geometry.deck_gap): the deck on `side` beyond `inner` is a pit down to the ground.
+local function gap_of(track,node)
+    for _,g in ipairs(track.deck_gaps or {}) do
+        if node>=g.from_node and node<g.to_node then return g end
+    end
+end
+
 function M.environment(track)
     query.prepare(track)       -- ramp frames and the elevated flag (idempotent)
     local function ground(x,y,z)
@@ -37,7 +44,9 @@ function M.environment(track)
             -- Elevated road: the collider spans road + shoulders (generator deck), like the engine scene.
             local node,along,distance=query.nearest(track,x,z,y)
             local p=track.points[node]
-            if distance<=(p.width or track.width)/2+(p.shoulder or track.shoulder)+.25 then
+            local gap=gap_of(track,node)
+            local lateral=(x-p.x)*math.cos(p.yaw)-(z-p.z)*math.sin(p.yaw)
+            if distance<=(p.width or track.width)/2+(p.shoulder or track.shoulder)+.25 and not (gap and gap.side*lateral>gap.inner) then
                 local top=query.height(track,node,along)
                 if top<=y+1.8 and top>height then height=top end
             end
@@ -81,11 +90,56 @@ local function wall_hit(session,kart,nx,nz,depth,id)
     if session then events.emit(session.bus,"wall_contact",{driver_id=id or 1,kind="barrier",contact_id="wall",impact_speed=impact}) end
 end
 
+-- The walls of a deck gap (track_geometry.deck_gap_parts): the rail of the safe bridge at `inner`, the end walls under both ends of the deck, and the funnel that
+-- brings the barrier of the gap's side in to the road edge before the ramp. A kart on the deck meets the bridge face of the rail; a kart in the pit (below the deck)
+-- stays between the rail, the wall under the barrier (the barrier clamp below) and the end walls.
+local function clamp_gaps(track,kart,session,id)
+    for _,g in ipairs(track.deck_gaps or {}) do
+        local a=track.points[g.from_node]
+        local length=track.points[g.to_node].distance-a.distance
+        local c,s=math.cos(a.yaw),math.sin(a.yaw)
+        local lat=g.side*((kart.x-a.x)*c-(kart.z-a.z)*s)
+        local along=(kart.x-a.x)*s+(kart.z-a.z)*c
+        local deck=a.y or 0
+        local rx,rz=g.side*c,-g.side*s                  -- toward the gap's side
+        local r=tuning.radius
+        local e=track.points[g.to_node]
+        local outer=(e.width or track.width)/2+(e.shoulder or track.shoulder)+1      -- the pit (at its wider end) ends at the wall under the barrier: nothing beyond it (the strip would cross the track elsewhere)
+        if along>-2 and along<length+2 and lat>g.inner-1 and lat<outer then
+            if kart.y<deck-.5 then
+                if lat<g.inner+.5+r then wall_hit(session,kart,rx,rz,g.inner+.5+r-lat,id) end
+                if along<.5+r then wall_hit(session,kart,s,c,.5+r-along,id) end
+                if along>length-.5-r then wall_hit(session,kart,-s,-c,along-length+.5+r,id) end
+            elseif along>0 and along<length and lat>g.inner-r and lat<g.inner+1 then
+                wall_hit(session,kart,-rx,-rz,lat-g.inner+r,id)
+            end
+        end
+        local f=g.funnel
+        if f and kart.y>=deck-.5 then
+            local node,u=query.nearest(track,kart.x,kart.z,kart.y)
+            if node>=f.start and node<g.from_node then
+                local function inset(n)
+                    local p=track.points[n]
+                    local k=n<=f.start and 1 or n>=f.full and 0 or (f.full-n)/(f.full-f.start)
+                    return (p.width or track.width)/2+(p.shoulder or track.shoulder)*k
+                end
+                local p=track.points[node]
+                local face=inset(node)+(inset(node+1)-inset(node))*u
+                local side=g.side*((kart.x-p.x)*math.cos(p.yaw)-(kart.z-p.z)*math.sin(p.yaw))
+                if side>face-r and side<face+1.5 then
+                    wall_hit(session,kart,-g.side*math.cos(p.yaw),g.side*math.sin(p.yaw),side-face+r,id)
+                end
+            end
+        end
+    end
+end
+
 -- Barrier clamp: kart centre may not pass the inner face of the shoulder wall.
 function M.clamp_walls(track,kart,session,id)
     local base=0
     if track.elevated then local n,a=query.nearest(track,kart.x,kart.z,kart.y); base=query.height(track,n,a) end
     if kart.y>base+.9 then return end
+    clamp_gaps(track,kart,session,id)
     local node,_,distance=query.nearest(track,kart.x,kart.z,kart.y)
     local p=track.points[node]
     if distance>(p.width or track.width)/2+track.shoulder+4 then return end
@@ -99,10 +153,56 @@ function M.clamp_walls(track,kart,session,id)
     end
 end
 
--- Corridor side walls (generator route_walls): kart centre stays inside the corridor while it is on the route.
+-- The pit under the open deck of a bridge with `deck_pit` (Sprint 6 I01-T06, generator route_walls): a kart below the deck near its open legs stays between the
+-- ground walls (deck_pit.offset beyond the deck edge) and between the cross pieces at both ends of the span, whatever its route state (it fell, the route failed).
+local function clamp_pit(track,kart,session,id)
+    for _,r in ipairs(track.shortcuts or {}) do
+        local pit=r.deck_pit
+        if pit then
+            local best,seg,raw=math.huge,nil,0
+            for i=1,#r.points-1 do
+                local a,b=r.points[i],r.points[i+1]
+                if a.open then
+                    local dx,dz=b.x-a.x,b.z-a.z
+                    local q=((kart.x-a.x)*dx+(kart.z-a.z)*dz)/(dx*dx+dz*dz)
+                    local u=util.clamp(q,0,1)
+                    local d=(kart.x-a.x-dx*u)^2+(kart.z-a.z-dz*u)^2
+                    if d<best then best,seg,raw=d,i,q end
+                end
+            end
+            if seg then
+                local a,b=r.points[seg],r.points[seg+1]
+                local u=util.clamp(raw,0,1)
+                local outer=r.width/2+pit.offset
+                local first=not r.points[seg-1] or not r.points[seg-1].open
+                local last=not r.points[seg+1].open
+                -- before the first open point or past the last one the kart is on a solid ramp (or beyond the cross pieces), not in the pit
+                local inside=not (first and raw<0) and not (last and raw>1)
+                if inside and kart.y<a.y+(b.y-a.y)*u-.5 and best<(outer+1.5)^2 then
+                    local len=math.sqrt((b.x-a.x)^2+(b.z-a.z)^2)
+                    local fx,fz=(b.x-a.x)/len,(b.z-a.z)/len
+                    local rx,rz=fz,-fx
+                    local lat=(kart.x-a.x)*rx+(kart.z-a.z)*rz
+                    local limit=outer-.25-tuning.radius
+                    if math.abs(lat)>limit and math.abs(lat)<outer+1.5 then
+                        local sign=lat>0 and 1 or -1
+                        wall_hit(session,kart,-sign*rx,-sign*rz,math.abs(lat)-limit,id)
+                    end
+                    local along=raw*len
+                    if first and along<tuning.radius then wall_hit(session,kart,fx,fz,tuning.radius-along,id) end
+                    if last and along>len-tuning.radius then wall_hit(session,kart,-fx,-fz,along-len+tuning.radius,id) end
+                end
+            end
+        end
+    end
+end
+
+-- Corridor side walls (generator route_walls): kart centre stays inside the corridor while it is on the route. A bridge with `deck_pit` is walled the same
+-- way on its legs that are not open; below its open deck the pit holds a kart that fell.
 function M.clamp_corridor(session,kart,id)
+    clamp_pit(session.track,kart,session,id)
     local r=session.routes[id or 1].active
-    if not r or r.kind~="corridor" then return end
+    if not r or not (r.kind=="corridor" or r.deck_pit) then return end
     local best,seg=math.huge,1
     for i=1,#r.points-1 do
         local a,b=r.points[i],r.points[i+1]
@@ -111,6 +211,8 @@ function M.clamp_corridor(session,kart,id)
         local d=(kart.x-a.x-dx*u)^2+(kart.z-a.z-dz*u)^2
         if d<best then best,seg=d,i end
     end
+    if r.deck_pit and r.points[seg].open then return end
+    if r.exit_width and seg>=#r.points-2 then return end          -- the last two legs lie on the open road (core/track/routes.lua)
     local a,b=r.points[seg],r.points[seg+1]
     local len=math.sqrt((b.x-a.x)^2+(b.z-a.z)^2)
     local rx,rz=(b.z-a.z)/len,-(b.x-a.x)/len           -- right of travel

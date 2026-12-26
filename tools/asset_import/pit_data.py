@@ -29,6 +29,52 @@ def merge(extent, shift, radius):
     return a, forward(a)[1]
 
 
+def funnel_in(path, angle, radius, speed, PIT, step, run_in):
+    """The arc in front of the garage row. The entry funnel of the apron (`PIT['taper'][0]` metres) is longer than the straight `run_in` between the arc and the first garage,
+    so it begins on the arc: the same circle, sampled every `PIT['taper_step']` metres there."""
+    tail = min(angle, math.degrees(max(0.0, PIT['taper'][0] - run_in) / radius))
+    if angle - tail > .01:
+        path.arc(angle - tail, radius, PIT['lane'], speed, step=step)
+    if tail > .01:
+        path.arc(tail, radius, PIT['lane'], speed, step=PIT['taper_step'])
+
+
+def funnel_out(path, angle, radius, speed, PIT, step, gap):
+    """The first merge arc behind the garage row: the exit funnel (`PIT['taper'][1]` metres) starts on the straight `gap` behind the last garage and ends on the arc."""
+    tail = min(angle, math.degrees(max(0.0, PIT['taper'][1] - gap) / radius))
+    if tail > .01:
+        path.arc(tail, radius, PIT['lane'], speed, step=PIT['taper_step'])
+    if angle - tail > .01:
+        path.arc(angle - tail, radius, PIT['lane'], speed, step=step)
+
+
+def lane_extents(path, PIT):
+    """Drivable metres left / right of the centre line per node: the mouth is flared, the bay zone has the apron on its outer side, and the apron opens before the first garage
+    and closes behind the last one in a straight funnel (`PIT['taper']`: metres of the entry and of the exit funnel). A 90-degree step at the ends of the garage row (every track
+    before Sprint 6 I01-T16, four of them until the rework package after C03-T16) stands 5 m before the stop of bay 01 and 5 m behind bay 12: a hand-steered kart had 6 m to turn into
+    bay 01 (a 56-degree jink) and 8.5 m to leave bay 12 (47 degrees), every other bay 27-40 m."""
+    half = PIT['lane'] / 2
+    nodes = path.nodes
+    first, last = path.marks['bays_start'], path.marks['bays_end']
+    s = [0.0]
+    for a, b in zip(nodes, nodes[1:]):
+        s.append(s[-1] + math.hypot(b['x'] - a['x'], b['z'] - a['z']))
+    s_first, s_last = s[first - 1], s[last - 1]
+    t_in, t_out = PIT['taper']
+    for i, n in enumerate(nodes, 1):
+        n['left'] = n['right'] = half
+        if i <= len(PIT['flare']):
+            n['left'] = n['right'] = PIT['flare'][i - 1]
+        si = s[i - 1]
+        if first <= i <= last:
+            n['left'] = half + PIT['apron']
+        elif s_first - t_in < si < s_first:                             # full width one sample before the garage row: the wall there is drawn at the narrower neighbour
+            n['left'] = half + PIT['apron'] * min(1.0, (si - (s_first - t_in)) / (t_in - PIT['taper_step']))
+        elif s_last < si < s_last + t_out:
+            n['left'] = half + PIT['apron'] * (1.0 - (si - s_last) / t_out)
+    return nodes
+
+
 CORRIDOR = 0.3                 # a lane wall vertex closer than this to the main barrier line (or inside it) belongs to the road, not to a pit wall
 
 
@@ -106,23 +152,20 @@ def wall_runs(ctx, pts, h, PIT):
     """Pit wall polylines: the road-side wall (+1) and the outer wall (-1, the garage back wall in the bay zone). Vertices on the racing
     road belong to the main barrier and are skipped; a run that begins or ends beside the main barrier is joined to it with a short nose piece."""
     half = PIT['wall'] / 2
+    # The apron opens and closes in a sampled funnel (lane_extents). The outer wall runs through the narrower extent of each node and its neighbour before it: the lane slab of a
+    # segment has the extent of its first node, so the wall covers the slab's edge in a widening funnel too (the difference per sample stays below the wall's thickness).
     runs = []
     for side in (1, -1):
         run, flush = [], []
         for i in range(len(pts)):
-            lateral = (pts[i]['right'] if side > 0 else -pts[i]['left'])
-            lateral += half * side
             prev = pts[i - 1] if i else pts[i]
-            want = [lateral]
-            if side < 0 and abs(prev['left'] - pts[i]['left']) > 1e-6:          # the apron steps: the end wall of the bay row
-                want = [-(prev['left'] + half), lateral]
-            for lat in want:
-                v = offset(pts, h, i, lat)
-                if barrier_distance(ctx, *v) >= CORRIDOR:
-                    run.append(v)
-                elif run:
-                    flush.append(run)
-                    run = []
+            lateral = (pts[i]['right'] if side > 0 else -min(prev['left'], pts[i]['left'])) + half * side
+            v = offset(pts, h, i, lateral)
+            if barrier_distance(ctx, *v) >= CORRIDOR:
+                run.append(v)
+            elif run:
+                flush.append(run)
+                run = []
         if run:
             flush.append(run)
         for r in flush:

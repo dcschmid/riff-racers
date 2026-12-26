@@ -1,0 +1,24 @@
+ERROR:DLIB: /home/runner/work/defold/defold/engine/dlib/src/dlib/socket_posix.cpp( 266 ): SOCKET: Unknown result code 19
+INFO:DLIB: Log server started on port 46621
+INFO:ENGINE: Target listening with name: localhost - ::1 - Linux
+INFO:ENGINE: Engine service started on port 8001
+INFO:ENGINE: OpenAPI: http://localhost:8001/openapi.json
+INFO:GRAPHICS: Installed graphics device 'ADAPTER_FAMILY_VULKAN'
+INFO:ENGINE: Defold Engine 1.14.1 (ee283d4)
+INFO:PROFILER: Initialized Remotery (ws://127.0.0.1:17815/rmt)
+INFO:GRAPHICS: Vulkan device selected: llvmpipe (LLVM 23.1.5, 256 bits)
+INFO:ENGINE: Loading data from: archive:./game.dmanifest
+INFO:SOUND:   DSP backend: SSE
+INFO:SOUND: Sound
+INFO:SOUND:   nSamplesPerSec:   48000
+INFO:SOUND:        useThread:   1
+INFO:ENGINE: Initialised sound device 'default'
+INFO:PHYSICS: Created physics context: Box2D v2.2.1
+DEBUG:SCRIPT: G08 AABB blender min -0.600 0.000 -0.600 max 0.800 2.150 0.900
+DEBUG:SCRIPT: G08 AABB forma min -0.600 0.000 -0.600 max 0.800 2.150 0.900
+DEBUG:SCRIPT: G08 PROBE READY
+WARNING:INPUT: No gamepad map found for gamepad 0 (Framework Laptop 16 Keyboard Module - ISO System Control). The raw gamepad map will be used.
+INFO:INPUT: Gamepad 0 'Framework Laptop 16 Keyboard Module - ISO System Control' guid=03000000ac3200001800000011010000 using raw fallback (legacy=true).
+ERROR:DLIB: /home/runner/work/defold/defold/engine/dlib/src/dlib/socket_posix.cpp( 266 ): SOCKET: Unknown result code 19
+ERROR:DLIB: /home/runner/work/defold/defold/engine/dlib/src/dlib/socket_posix.cpp( 266 ): SOCKET: Unknown result code 19
+ERROR:DLIB: /home/runner/work/defold/defold/engine/dlib/src/dlib/socket_posix.cpp( 266 ): SOCKET: Unknown result code 19

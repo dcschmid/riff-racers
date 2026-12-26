@@ -239,7 +239,7 @@ function M.think(ai,kart,track,node,p,time,ideal,curve)
     end
     -- Occupied side space overrides return to the ideal line, including an existing overlap.
     if not M.clear(ai,ai.target_lane,C.side_window,C.side_window,clearance) then
-        ai.target_lane=ai.lateral;ai.reason="respect side overlap"
+        ai.target_lane=util.clamp(ai.lateral,-edge,edge);ai.reason="respect side overlap"        -- its own place, but never one off the road
         if ai.state~="OVERTAKE" then ai.state="YIELD" end
     end
     if ai.state~="OVERTAKE" then ai.pass_side="NONE" end

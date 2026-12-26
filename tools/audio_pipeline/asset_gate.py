@@ -151,6 +151,10 @@ def apply_sfx(root=ROOT, store=None):
             raise SystemExit('%s: source differs from the register (sha256)' % sid)
     # the audio-fs-* packs are rewritten IN PLACE (a pack that is already there keeps its position, a new one is appended, one without an approved cut any more is dropped): running the gate twice changes nothing
     fresh = {'audio-fs-%s' % sid: registry_pack(sid, sources[sid], outs) for sid, outs in by_source.items() if 'zip' not in sources[sid]}
+    for pack in fresh.values():                                          # (SOUND-01) a computed sound (`synth: riff`) may mix the same recording in: its output stays listed
+        mixed = {r['output'] for r in keep if r.get('synth') == 'riff' and any(l['source'] == pack['source'] for l in r['layers'])}
+        if mixed:
+            pack['runtime_outputs'] = sorted(set(pack['runtime_outputs']) | mixed)
     packs = [fresh.pop(p['id']) if p['id'] in fresh else p for p in registry['packs'] if not p['id'].startswith('audio-fs-') or p['id'] in fresh]
     registry['packs'] = packs + list(fresh.values())
     for p in registry['packs']:
@@ -177,6 +181,7 @@ TRACK_NUMBER = {'iron_chorus': '01', 'razorline_riot': '02', 'cathedral_of_ash':
 STING_NAMES = {'mus-sting-victory': 'victory', 'mus-sting-new-record': 'new_record', 'mus-sting-reward-unlock': 'reward_unlock'}
 TARGET_LUFS = -16.0                               # the game's music derivatives aim near -16 LUFS (docs/music.md)
 TRUE_PEAK_CEILING_DB = -2.0                       # music.json encoding.true_peak_ceiling_db
+REPLACED = {'GM-MUS-03'}                            # SOUND-01 (2026-12-23): the owner chose new race songs; their final-lap pieces come from the same songs (race_songs.py), the S4-08 pieces are out of the game
 STING_FADE_OUT_S = 0.25                           # the fade of the excerpt the owner heard (S4-08 listening set)
 
 
@@ -189,7 +194,7 @@ def oversampled_peak_db(path):
 
 def music_rows():
     with open(MUSIC_LEDGER, newline='', encoding='utf-8') as f:
-        return [r for r in csv.DictReader(f) if r['decision'] == 'candidate']
+        return [r for r in csv.DictReader(f) if r['decision'] == 'candidate' and r['gap_id'] not in REPLACED]
 
 
 def prepare_master(store, row, target):

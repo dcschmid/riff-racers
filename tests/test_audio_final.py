@@ -143,14 +143,18 @@ class Assets(unittest.TestCase):
     @needs_history
     def test_the_real_runtime_has_no_unknown_origin_no_drift_and_no_released_sound_changed(self):
         rows = fa.audit_assets()
-        self.assertEqual(len(rows), 132)
+        self.assertEqual(len(rows), 134)                  # + the three hot grate sounds (Sprint 6 I01-T10, L38), - the fallback final-lap piece of Thunderforge (SOUND-01)
         self.assertEqual([r['source_path'] for r in rows if r['licence_row'] == 'UNKNOWN'], [])
         self.assertEqual([r['source_path'] for r in rows if r['hash_matches_manifest'] != 'yes'], [])
         self.assertEqual([r['source_path'] for r in rows if r['licence_text_in_repo'] != 'yes'], [])
         _, released_changed = fa.sprint_changes_to_audio()
         # ALPHA-08 (owner decision 2026-11-30): the five Stable Audio ambience beds and their masters were replaced on purpose (CC0-based beds, same names); nothing else may change
         swapped = {'assets/audio/processed/gaf/ambient_%s.ogg' % n for n in ('arena', 'cathedral', 'forge', 'frostfire', 'scrapyard')} | {'assets/audio/source/gaf/ambient_%s_phrase-v2.wav' % n for n in ('arena', 'cathedral', 'forge', 'frostfire', 'scrapyard')}
-        self.assertEqual([p for p in released_changed if p not in swapped], [])
+        # SOUND-01 (owner's choice 2026-12-23): the sounds of riff_voices.py and the five race songs replaced the ones before under the same names; the final-lap pieces of the songs before are gone
+        riff = {r['output'][:-4] for r in json.loads((fa.ROOT / 'assets/audio/recipes.json').read_text()) if r.get('synth') == 'riff'}
+        self.assertEqual(45, len(riff))
+        songs = {'assets/audio/processed/music/gaf/%s.ogg' % n for n in ('w01_01_iron_chorus', 'w01_02_razorline_riot', 'w01_03_into_the_cathedral', 'w01_04_thunderforge', 'w01_05_frostfire_run')}
+        self.assertEqual([p for p in released_changed if p not in swapped and p not in songs and p[:-4] not in riff], [])
 
     @needs_history
     def test_a_review_licence_is_never_called_pass(self):

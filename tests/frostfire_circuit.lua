@@ -147,7 +147,7 @@ for _,case in ipairs({{glacier,'Glacier Cut'},{high,'High Road'}}) do
         freeze_field(s)
         d.next_gate=r.entry_gate; d.last_gate=r.entry_gate-1; d.passed=r.entry_gate-2
         local line={}
-        for node=r.node-6,r.exit_node+3 do local q=points[node]; line[#line+1]={x=q.x+math.cos(q.yaw)*lane,z=q.z-math.sin(q.yaw)*lane} end
+        for node=r.node-6,r.exit_node+3 do local q,l=points[node],type(lane)=='function' and lane(node) or lane; line[#line+1]={x=q.x+math.cos(q.yaw)*l,z=q.z-math.sin(q.yaw)*l} end
         k.x,k.z,k.y,k.yaw=line[1].x,line[1].z,points[r.node-6].y+.28,math.atan(line[2].x-line[1].x,line[2].z-line[1].z)
         k.vx,k.vz,k.speed=math.sin(k.yaw)*speed,math.cos(k.yaw)*speed,speed
         local out={enter=0,failed=0,complete=0,passed=d.passed}
@@ -163,6 +163,12 @@ for _,case in ipairs({{glacier,'Glacier Cut'},{high,'High Road'}}) do
         check(out.enter==0 and out.failed==0 and out.complete==0,'a kart on the loop (lane '..lane..' m) never enters, fails or completes the '..case[2]..' (enter '..out.enter..', failed '..out.failed..')')
         check(out.passed_after>out.passed,'the loop of the '..case[2]..' (lane '..lane..' m) credits the gate after the cut')
     end
+    -- The High Road leaves the 32 m wide fork as a lane of its own: a kart that drives in this lane and goes back to the Low Road within eight nodes never took it (rework package after C03-T16: with
+    -- confirm gate 4 every such line "entered" and failed it, which is tyre damage).
+    if r==high then for _,lane in ipairs{6,8,10,12} do for _,speed in ipairs{18,21} do
+        local out=loop_run(function(node) return lane*(1-math.max(0,math.min(1,(node-r.node-2)/6))) end,speed)
+        check(out.enter==0 and out.failed==0 and out.complete==0,'a kart in the inner lane '..lane..' m of the fork at '..speed..' m/s never enters or fails the High Road (enter '..out.enter..', failed '..out.failed..')')
+    end end end
 end
 
 -- VALHALLA KICKERS: twin ramps on the flat summit before the great descent: a wide low kicker and a narrow high one with a perfect-landing strip (the risky one is on the driver's left).

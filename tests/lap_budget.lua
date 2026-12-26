@@ -29,9 +29,22 @@ local safe=lap(nil,world.ai.personalities[2])
 local aggressive=lap(nil,world.ai.personalities[4])
 check(safe>=74 and safe<=88,string.format('safe AI %.1fs',safe))
 check(aggressive<safe and aggressive>=66 and aggressive<=77,string.format('aggressive AI %.1fs',aggressive))
-local amp=lap(nil,{speed=1.2,routes={amp_cut=1}})
-local backstage=lap(nil,{speed=1.2,routes={backstage_cut=1}})
-local amp_saving,backstage_saving=normal-amp,normal-backstage
+-- Sprint 6 I01-T10: the Hot Grates cost a lap up to about 0.9 s depending on the beat a bot meets them on (a missed fret pad, a dodge or a slide), and a shortcut moves that beat:
+-- over the four quarters of the grate cycle the Backstage Cut saved 1.5-3.1 s, the Amp Cut 1.1-2.6 s. The savings below are the worth of the routes, so they are measured with the
+-- grates taken out (for these three laps only); what the grates cost is tested in tests/iron_chorus.lua and measured by the slalom probe (I01-T10 report).
+local function without_grates(over,p)
+    local keep,plain=track.timed_hazards,{}
+    for _,h in ipairs(keep) do if h.kind~='grate' then plain[#plain+1]=h end end
+    track.timed_hazards=plain
+    local ok,t=pcall(lap,over,p)
+    track.timed_hazards=keep
+    assert(ok,t)
+    return t
+end
+local road=without_grates(nil,{speed=1.2})
+local amp=without_grates(nil,{speed=1.2,routes={amp_cut=1}})
+local backstage=without_grates(nil,{speed=1.2,routes={backstage_cut=1}})
+local amp_saving,backstage_saving=road-amp,road-backstage
 -- The canyon lifts (2026-10-13 gameplay pass) cost the normal line a dodge of about half a second per lap that a bot on the Amp Cut route does not take (it follows its route from seven nodes before the fork), so the
 -- cut saves 2.2 s in the model (1.8 s before) and 2.0 s in the real-engine lap probe; the Backstage Cut stays the bigger shortcut.
 check(amp_saving>=.7 and amp_saving<=2.4,string.format('clean Amp Cut saves %.2fs (about 1-2.3s target)',amp_saving))

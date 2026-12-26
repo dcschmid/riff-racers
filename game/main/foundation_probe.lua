@@ -27,6 +27,23 @@ function M.new(session)
         local by=probe.hazard_hits[d.hazard_id] or {};probe.hazard_hits[d.hazard_id]=by
         by[d.driver_id]=(by[d.driver_id] or 0)+1
     end)
+    -- Per route: who entered, completed and failed it (R02-T06: with two shortcuts the per-driver `routes=` word below names one route only), and where karts touched each other.
+    probe.route_use,probe.kart_contacts={},{}
+    local function use(d,key)
+        local u=probe.route_use[d.route_id] or {enter=0,complete=0,failed=0,drivers={}};probe.route_use[d.route_id]=u
+        u[key]=u[key]+1;u.drivers[d.driver_id]=true
+    end
+    require("game.core.audio.events").on(session.bus,"special_route_enter",function(d) use(d,"enter") end)
+    require("game.core.audio.events").on(session.bus,"special_route_complete",function(d) use(d,"complete") end)
+    require("game.core.audio.events").on(session.bus,"special_route_failed",function(d) use(d,"failed") end)
+    require("game.core.audio.events").on(session.bus,"significant_collision",function(d)
+        if d.kind=="barrier" or not d.other_id or d.driver_id>d.other_id then return end       -- one record per touching pair
+        local k,o=session.karts[d.driver_id],session.karts[d.other_id]
+        if not (k and o) then return end
+        local function lane(id) local r=session.routes[id] and session.routes[id].active;return r and r.id or "road" end
+        probe.kart_contacts[#probe.kart_contacts+1]={id=d.driver_id,other=d.other_id,node=(require("game.core.track.query").nearest(session.track,k.x,k.z,k.y)),impact=d.impact_speed or 0,
+            lane=lane(d.driver_id),other_lane=lane(d.other_id),speed=k.speed,other_speed=o.speed,x=k.x,z=k.z,y=k.y,time=session.race.elapsed}
+    end)
     require("game.core.audio.events").on(session.bus,"special_route_failed",function(d)
         if (probe.route_incidents or 0)>=16 then return end
         probe.route_incidents=(probe.route_incidents or 0)+1
@@ -124,6 +141,12 @@ function M.check(probe,session,dt)
             print(string.format("FOUNDATION_DRIVER entrant=%d driver=%s time=%.3f lap=%.3f riff=%d recoveries=%d routes=%s",
                 i,session.entries[i].driver,d.finish_time,d.best_lap,s.total,s.respawns,next(s.routes) or "none"))
         end
+        local rids={};for id in pairs(probe.route_use) do rids[#rids+1]=id end;table.sort(rids)
+        for _,id in ipairs(rids) do
+            local u,n=probe.route_use[id],0;for _ in pairs(u.drivers) do n=n+1 end
+            print(string.format("FOUNDATION_ROUTE_USE route=%s enter=%d complete=%d failed=%d drivers=%d of %d",id,u.enter,u.complete,u.failed,n,#session.karts))
+        end
+        for _,c in ipairs(probe.kart_contacts) do print(string.format("FOUNDATION_KART_CONTACT id=%d other=%d node=%s impact=%.1f lane=%s other_lane=%s speed=%.1f other_speed=%.1f x=%.1f y=%.2f z=%.1f t=%.1f",c.id,c.other,tostring(c.node),c.impact,c.lane,c.other_lane,c.speed,c.other_speed,c.x,c.y,c.z,c.time)) end
         local ids={};for id in pairs(probe.hazard_hits) do ids[#ids+1]=id end;table.sort(ids)
         local total,worst=0,0
         for _,id in ipairs(ids) do

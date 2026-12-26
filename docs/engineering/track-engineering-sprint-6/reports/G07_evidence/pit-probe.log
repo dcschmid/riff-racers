@@ -1,0 +1,65 @@
+PIT PASS lane       credited=24-25-1-2-3-4 laps=1 recov=0 walls=0 maxwall=0.0 lane_time=22.07 end_lane=0 end_road=1 end_held=1 min_speed=12.5 time=36.0 
+PIT PASS lane_slow  credited=24-25-1-2-3-4 laps=1 recov=0 walls=0 maxwall=0.0 lane_time=23.78 end_lane=0 end_road=1 end_held=1 min_speed=12.5 time=44.5 
+PIT PASS noisy      credited=24-25-1-2-3-4 laps=1 recov=0 walls=0 maxwall=0.0 lane_time=22.33 end_lane=0 end_road=1 end_held=1 min_speed=12.5 time=36.4 
+PIT PASS main       credited=24-25-1-2-3-4 laps=1 recov=0 walls=0 maxwall=0.0 lane_time=12.43 end_lane=0 end_road=1 end_held=1 min_speed=19.0 time=25.4 
+PIT PASS late       credited=23-24-25-1-2-3-4 laps=1 recov=0 walls=0 maxwall=0.0 lane_time=10.82 end_lane=0 end_road=1 end_held=1 min_speed=24.9 time=23.6 
+PIT PASS reverse    credited=none laps=0 recov=0 walls=1 maxwall=3.6 lane_time=-1.00 end_lane=0 end_road=1 end_held=1 min_speed=10.1 time=30.2 
+PIT PASS pocket     credited=none laps=0 recov=1 walls=1 maxwall=20.0 lane_time=-1.00 end_lane=1 end_road=0 end_held=0 min_speed=0.0 time=5.0 
+PIT PASS garage     credited=none laps=0 recov=1 walls=1 maxwall=20.0 lane_time=-1.00 end_lane=1 end_road=0 end_held=0 min_speed=0.0 time=5.0 
+PIT PASS corner     credited=none laps=0 recov=1 walls=3 maxwall=10.4 lane_time=-1.00 end_lane=0 end_road=1 end_held=1 min_speed=0.0 time=5.0 
+PIT PASS convoy     credited=23-24-25-1-2 laps=1 recov=0 walls=0 maxwall=0.0 lane_time=22.05 end_lane=0 end_road=1 end_held=1 min_speed=12.5 time=30.2 arrived=4/4 contacts=2 recov_all=0 in_lane=21.4 
+PIT PASS recover    credited=none laps=0 recov=1 walls=0 maxwall=0.0 lane_time=-1.00 end_lane=1 end_road=0 end_held=0 min_speed=0.1 time=4.0 
+PIT PASS lane_vs_main lane 22.07 s, racing line 12.43 s over gates 24 -> 2: the lane loses 9.64 s (expected 3-14 s)
+PIT PROBE PASS: 11 scenarios
+PIT PASS lane       credited=23-1-2-3-4-5 laps=1 recov=0 walls=0 maxwall=0.0 lane_time=17.18 end_lane=0 end_road=1 end_held=1 min_speed=11.0 time=34.0 
+PIT PASS lane_slow  credited=23-1-2-3-4-5 laps=1 recov=0 walls=0 maxwall=0.0 lane_time=17.53 end_lane=0 end_road=1 end_held=1 min_speed=11.0 time=42.2 
+PIT PASS noisy      credited=23-1-2-3-4-5 laps=1 recov=0 walls=0 maxwall=0.0 lane_time=17.42 end_lane=0 end_road=1 end_held=1 min_speed=11.0 time=34.4 
+PIT PASS main       credited=23-1-2-3-4-5 laps=1 recov=0 walls=0 maxwall=0.0 lane_time=8.67 end_lane=0 end_road=1 end_held=1 min_speed=22.0 time=23.8 
+PIT PASS late       credited=22-23-1-2-3-4-5 laps=1 recov=0 walls=0 maxwall=0.0 lane_time=7.68 end_lane=0 end_road=1 end_held=1 min_speed=25.0 time=23.6 
+PIT PASS reverse    credited=none laps=0 recov=0 walls=0 maxwall=0.0 lane_time=-1.00 end_lane=0 end_road=1 end_held=1 min_speed=11.0 time=25.9 
+PIT PASS pocket     credited=none laps=0 recov=1 walls=1 maxwall=20.0 lane_time=-1.00 end_lane=1 end_road=0 end_held=0 min_speed=0.0 time=5.0 
+PIT PASS garage     credited=none laps=0 recov=1 walls=1 maxwall=20.0 lane_time=-1.00 end_lane=1 end_road=0 end_held=0 min_speed=0.0 time=5.0 
+PIT PASS corner     credited=22 laps=0 recov=0 walls=1 maxwall=4.0 lane_time=-1.00 end_lane=0 end_road=0 end_held=1 min_speed=2.3 time=5.0 
+PIT PASS convoy     credited=22-23-1-2 laps=1 recov=0 walls=0 maxwall=0.0 lane_time=16.95 end_lane=0 end_road=1 end_held=1 min_speed=11.0 time=30.4 arrived=4/4 contacts=2 recov_all=0 in_lane=19.2 
+PIT PASS recover    credited=none laps=0 recov=1 walls=0 maxwall=0.0 lane_time=-1.00 end_lane=1 end_road=0 end_held=0 min_speed=0.1 time=4.0 
+PIT PASS lane_vs_main lane 17.18 s, racing line 8.67 s over gates 23 -> 2: the lane loses 8.51 s (expected 3-14 s)
+PIT PROBE PASS: 11 scenarios
+PIT PASS lane       credited=18-1-2-3 laps=1 recov=0 walls=0 maxwall=0.0 lane_time=15.98 end_lane=0 end_road=1 end_held=1 min_speed=12.5 time=26.1 
+PIT PASS lane_slow  credited=18-1-2-3 laps=1 recov=0 walls=0 maxwall=0.0 lane_time=17.05 end_lane=0 end_road=1 end_held=1 min_speed=12.5 time=31.5 
+PIT PASS noisy      credited=18-1-2-3 laps=1 recov=0 walls=0 maxwall=0.0 lane_time=16.20 end_lane=0 end_road=1 end_held=1 min_speed=12.5 time=26.4 
+PIT PASS main       credited=18-1-2-3 laps=1 recov=0 walls=0 maxwall=0.0 lane_time=7.87 end_lane=0 end_road=1 end_held=1 min_speed=19.0 time=16.7 
+PIT PASS late       credited=17-18-1-2-3 laps=1 recov=0 walls=0 maxwall=0.0 lane_time=7.00 end_lane=0 end_road=1 end_held=1 min_speed=25.0 time=16.0 
+PIT PASS reverse    credited=none laps=0 recov=0 walls=0 maxwall=0.0 lane_time=-1.00 end_lane=0 end_road=1 end_held=1 min_speed=12.0 time=22.3 
+PIT PASS pocket     credited=none laps=0 recov=1 walls=4 maxwall=20.0 lane_time=-1.00 end_lane=1 end_road=0 end_held=0 min_speed=0.0 time=5.0 
+PIT PASS garage     credited=none laps=0 recov=1 walls=1 maxwall=20.0 lane_time=-1.00 end_lane=1 end_road=0 end_held=0 min_speed=0.0 time=5.0 
+PIT PASS corner     credited=none laps=0 recov=1 walls=6 maxwall=17.7 lane_time=-1.00 end_lane=0 end_road=1 end_held=1 min_speed=0.0 time=5.0 
+PIT PASS convoy     credited=17-18-1-2 laps=1 recov=0 walls=0 maxwall=0.0 lane_time=15.98 end_lane=0 end_road=1 end_held=1 min_speed=1.8 time=23.6 arrived=4/4 contacts=0 recov_all=0 in_lane=16.3 
+PIT PASS recover    credited=none laps=0 recov=1 walls=2 maxwall=5.4 lane_time=-1.00 end_lane=1 end_road=0 end_held=0 min_speed=0.1 time=4.0 
+PIT PASS lane_vs_main lane 15.98 s, racing line 7.87 s over gates 18 -> 2: the lane loses 8.11 s (expected 3-14 s)
+PIT PROBE PASS: 11 scenarios
+PIT PASS lane       credited=23-1-2-3-4 laps=1 recov=0 walls=0 maxwall=0.0 lane_time=7.32 end_lane=0 end_road=1 end_held=1 min_speed=11.0 time=34.1 
+PIT PASS lane_slow  credited=23-1-2-3-4 laps=1 recov=0 walls=0 maxwall=0.0 lane_time=7.38 end_lane=0 end_road=1 end_held=1 min_speed=11.0 time=41.8 
+PIT PASS noisy      credited=23-1-2-3-4 laps=1 recov=0 walls=0 maxwall=0.0 lane_time=7.37 end_lane=0 end_road=1 end_held=1 min_speed=11.0 time=34.5 
+PIT PASS main       credited=23-1-2-3-4 laps=1 recov=0 walls=0 maxwall=0.0 lane_time=3.88 end_lane=0 end_road=1 end_held=1 min_speed=21.0 time=24.1 
+PIT PASS late       credited=22-23-1-2-3-4 laps=1 recov=0 walls=0 maxwall=0.0 lane_time=3.43 end_lane=0 end_road=1 end_held=1 min_speed=25.0 time=24.0 
+PIT PASS reverse    credited=none laps=0 recov=0 walls=0 maxwall=0.0 lane_time=-1.00 end_lane=0 end_road=1 end_held=1 min_speed=11.0 time=26.3 
+PIT PASS pocket     credited=none laps=0 recov=1 walls=1 maxwall=20.0 lane_time=-1.00 end_lane=1 end_road=0 end_held=0 min_speed=0.0 time=5.0 
+PIT PASS garage     credited=none laps=0 recov=1 walls=1 maxwall=20.0 lane_time=-1.00 end_lane=1 end_road=0 end_held=0 min_speed=0.0 time=5.0 
+PIT PASS corner     credited=none laps=0 recov=1 walls=3 maxwall=7.4 lane_time=-1.00 end_lane=0 end_road=1 end_held=1 min_speed=0.0 time=5.0 
+PIT PASS convoy     credited=21-22-23-1-2-3 laps=1 recov=0 walls=0 maxwall=0.0 lane_time=7.37 end_lane=0 end_road=1 end_held=1 min_speed=11.0 time=33.0 arrived=4/4 contacts=1 recov_all=0 in_lane=19.8 
+PIT PASS recover    credited=none laps=0 recov=1 walls=1 maxwall=2.7 lane_time=-1.00 end_lane=1 end_road=0 end_held=0 min_speed=0.1 time=4.0 
+PIT PASS lane_vs_main lane 7.32 s, racing line 3.88 s over gates 1 -> 2: the lane loses 3.44 s (expected 3-14 s)
+PIT PROBE PASS: 11 scenarios
+PIT PASS lane       credited=22-23-24-1-2-3 laps=1 recov=0 walls=0 maxwall=0.0 lane_time=21.83 end_lane=0 end_road=1 end_held=1 min_speed=12.5 time=30.0 
+PIT PASS lane_slow  credited=22-23-24-1-2-3 laps=1 recov=0 walls=0 maxwall=0.0 lane_time=23.58 end_lane=0 end_road=1 end_held=1 min_speed=12.5 time=36.1 
+PIT PASS noisy      credited=22-23-24-1-2-3 laps=1 recov=0 walls=0 maxwall=0.0 lane_time=22.07 end_lane=0 end_road=1 end_held=1 min_speed=12.5 time=30.3 
+PIT PASS main       credited=22-23-24-1-2-3 laps=1 recov=0 walls=0 maxwall=0.0 lane_time=12.90 end_lane=0 end_road=1 end_held=1 min_speed=18.0 time=20.6 
+PIT PASS late       credited=21-22-23-24-1-2-3 laps=1 recov=0 walls=0 maxwall=0.0 lane_time=10.95 end_lane=0 end_road=1 end_held=1 min_speed=24.9 time=19.1 
+PIT PASS reverse    credited=none laps=0 recov=0 walls=0 maxwall=0.0 lane_time=-1.00 end_lane=0 end_road=1 end_held=1 min_speed=12.0 time=28.6 
+PIT PASS pocket     credited=none laps=0 recov=1 walls=1 maxwall=20.0 lane_time=-1.00 end_lane=1 end_road=0 end_held=0 min_speed=0.0 time=5.0 
+PIT PASS garage     credited=none laps=0 recov=1 walls=1 maxwall=20.0 lane_time=-1.00 end_lane=1 end_road=0 end_held=0 min_speed=0.0 time=5.0 
+PIT PASS corner     credited=none laps=0 recov=1 walls=3 maxwall=11.5 lane_time=-1.00 end_lane=0 end_road=1 end_held=1 min_speed=0.0 time=5.0 
+PIT PASS convoy     credited=21-22-23-24-1-2 laps=1 recov=0 walls=0 maxwall=0.0 lane_time=21.77 end_lane=0 end_road=1 end_held=1 min_speed=9.8 time=28.1 arrived=4/4 contacts=2 recov_all=0 in_lane=20.8 
+PIT PASS recover    credited=none laps=0 recov=1 walls=2 maxwall=6.1 lane_time=-1.00 end_lane=1 end_road=0 end_held=0 min_speed=0.1 time=4.0 
+PIT PASS lane_vs_main lane 21.83 s, racing line 12.90 s over gates 22 -> 2: the lane loses 8.93 s (expected 3-14 s)
+PIT PROBE PASS: 11 scenarios
