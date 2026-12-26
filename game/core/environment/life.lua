@@ -184,7 +184,7 @@ function M.step(state,session,dt)
             else
                 -- (native animations never set the scale: a prop that is in the band, or has just left it or come back, gets its size here; the others multiply their own size by `lod` below)
                 if item.hidden or current<1 or item.banded then go.set_scale((entry.scale or 1)*current,item.id) end
-                if item.hidden then msg.post(item.model,"enable") end
+                if item.hidden then msg.post(item.model,"enable");item.dark=nil end
                 item.banded=current<1
                 item.hidden=false
                 skip=item.class=="crowd" and not crowd_due
@@ -205,6 +205,12 @@ function M.step(state,session,dt)
             -- only DECORATION is ever dimmed: the lightning bolts (class storm) and the beat-pulsing flames (class fire); a lamp, a beacon or any warning has no class and gets 1
             local decorative=item.class=="storm" or item.class=="fire" and c.type=="pulse"
             native.step(item,paused,e,session.world.music.bpm,decorative and flash or 1)
+            -- (Sprint 6 T04-T16) A lightning bolt is lit for 4.5 % of its cycle and its sheet is BLACK for the rest: it hung as a dark crack in the rain sky. Its model is off until it strikes (the blink runs on, so
+            -- the rhythm and the peak are the same); `dark` is nil whenever the reach above has switched the model on.
+            if item.class=="storm" and not paused then
+                local dark=go.get(item.model,"tint").x<=.02
+                if dark~=item.dark then item.dark=dark;msg.post(item.model,dark and "disable" or "enable") end
+            end
             if item.banner and item.pivot then flutter_sway(item,flutter,state.time) end          -- (a paused race has no clock and no swell moving: the same rotation again)
             if not paused then light(item,e,pulse,entry.unlit and 1 or 0,solo) end
         elseif c and c.type=="timed" then

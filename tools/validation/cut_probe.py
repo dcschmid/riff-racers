@@ -78,12 +78,16 @@ def mouth_of(track, route):
     return ',mouth=%d' % json.loads((ROOT / f'game/worlds/metal/{track}/track.json').read_text())['marks'][mark]
 
 
+def full_spec(track, spec):
+    """The trial's spec with its route (the track's own one unless the spec names another) and the mouth of exactly that route."""
+    if 'route=' not in spec and ROUTES.get(track): spec += ',route=' + ROUTES[track]
+    route = next((part[6:] for part in spec.split(',') if part.startswith('route=')), None)
+    return spec + mouth_of(track, route)
+
+
 def run(engine, name, spec, timeout, port):
     log = OUTPUT / f'cut-{name}.log'
-    route = ROUTES.get(engine_args.track_id())
-    if route and 'route=' not in spec:
-        spec += ',route=' + route
-    spec += mouth_of(engine_args.track_id(), route)
+    spec = full_spec(engine_args.track_id(), spec)
     command = [engine, '--config=racing.boot_mode=race', f'--config=racing.cut_probe={spec}', '--config=physics.max_fixed_timesteps=8',
                '--config=engine.max_time_step=0.2', '--config=sound.device=null', f'--config=engine.webserver_port={port}',
                '--config=display.width=640', '--config=display.height=360', *engine_args.track_config(), engine_args.project_file()]

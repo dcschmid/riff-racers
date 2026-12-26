@@ -1,10 +1,10 @@
-# Thunderforge (`machine_reign`, Industrial Metal, 120 BPM)
+# Thunderforge (`machine_reign`, heroic Power Metal, 120 BPM)
 
 Registry id `machine_reign` (display name **Thunderforge** since the rebuild of 2026-10-11, the id never changed) · world `metal` · 3 laps · 12-slot grid · spec `tools/asset_import/tracks/machine_reign.py`
 (plus `machine_reign_cuts.py`, `machine_reign_pit.py` and the `machine_reign_dress_*.py` modules) · `record_layout` 2.
 
-A thunderstorm over a mountain forge at night: a lap of 2467 m over three levels (the grid at 0 m, the climb plateau at 22.4 m, the cliff and forge level at 30 m, the drop to the
-12 m floor and back to 0 m), 282 nodes, steepest grade 9.2 % (10.7 % before the T04-T01 flow pass), three shortcuts, one jump with twin ramps and a pit lane. Difficulty 4 of 5. The old Machine Reign (1102 m, Line Zero, Conveyor Cut)
+A thunderstorm over a mountain forge at night: a lap of 2470 m over three levels (the grid at 0 m, the climb plateau at 22.4 m, the cliff and forge level at 30 m, the drop to the
+12 m floor and back to 0 m), 282 nodes, steepest grade 9.2 % (10.7 % before the T04-T01 flow pass), three shortcuts, two jumps (one on a shortcut, one with twin ramps), twelve timed hazards and a pit lane. Difficulty 4 of 5. The old Machine Reign (1102 m, Line Zero, Conveyor Cut)
 was replaced in place; its handover is [../handover-track-4.md](../handover-track-4.md).
 
 ## Layout (eleven phases)
@@ -22,7 +22,7 @@ was replaced in place; its handover is [../handover-track-4.md](../handover-trac
 | 9 THUNDER RUN | `thunder` | 229-261 | 312 m | fast S-bends, a descent, a long straight (`thunder_boost`) and the important last corner into the grid |
 | pit | `pit` | 262-282 | 254 m | the grid straight again (`final_boost`) with the pit entry on it |
 
-The node step is 12 m on straights and arcs, finer in the cuts; dressing is placed in metres (`walk` / `place` / `stations` in `machine_reign_dress.py`), never in node counts. 64 respawn points (a ring of gate respawns
+The node step is 12 m on straights and arcs, finer in the cuts; dressing is placed in metres (`walk` / `place` / `stations` in `machine_reign_dress.py`), never in node counts. 55 respawn points (a ring of gate respawns
 plus `bridge_landing`, `furnace_mid`, `hammer_landing`, `tunnel_mid`, `bridge_mid`, `forge_top`, `drop_top`, `cliff_mid`), 23 checkpoint gates (the auto gates keep out of the three route windows).
 
 ## Shortcuts
@@ -50,7 +50,7 @@ All three are telegraphed by sign boards and mouth beacons; the only obstacles i
 `machine_reign_pit.py` with `pit_data.build`: the lane leaves the grid straight 70 m before the first bay with an entry swing (58 degrees, radius 30, 44 m out to the driver's right where the garages are), runs
 along the straight past twelve service bays (pitch 10 m, bay signs 1-12), merges back with a flared exit (80 m on a 50 m radius since the gameplay pass; the mouth is an eight-node widening of the road). The lane is deliberately longer and slower than the racing line (it loses about 3.4 s over
 the gates it crosses, `min_ratio` 1.1); it crosses the gates 1 and 2 (they carry lane spans) so there is no second finish line and no lap can be counted twice. Entry and exit gantries with lit text, PIT ENTRY and PIT LANE
-signs, wall pieces, lamps and crew figures. The lane is the future AI pit line (no pit-stop gameplay yet, later hooks only); the AI already drives it in a convoy.
+signs, wall pieces, lamps and crew figures. It is the lane of the pit stops (`docs/pitstop.md`), for the player and the AI.
 
 ## Art and look
 
@@ -60,7 +60,7 @@ signs, wall pieces, lamps and crew figures. The lane is the future AI pit line (
   spires of the mountain, the far ring of silhouettes and cranes. Placed where the chase camera looks (about 12 degrees above the horizon, 300 m ahead).
 * **Sky**: the generated `night-sky-thunder` cubemap (heavy cloud banks lit from inside, a skyline of the valley), `tools/render_audit/skyboxes.py thunder_storm` -> `game/render/thunder-storm.cubemap`.
 * **Weather**: light rain around the kart (`environment.weather={rain=1.0}`: up to four emitters ride 24 m above the focus kart, slanted 8 degrees off vertical because an exactly vertical emitter has no defined sprite orientation), 24 distant lightning bolt entries (`tf-bolt-a/b/c`,
-  emissive sheets that blink at irregular intervals; no full-screen flash), flames on the stacks, rotating gears and manipulator arms. Everything is visual only and thins with the quality tier.
+  emissive sheets that blink at irregular intervals and are switched off between two strikes; no full-screen flash), flames on the stacks, rotating gears and manipulator arms. Everything is visual only and thins with the quality tier.
 * **Quality tiers**: `game/render/quality_presets.lua` is the only place for the numbers; the new keys are `rain` (share of the rain emitters: PERFORMANCE 0, LOW .34, MEDIUM .67, HIGH 1, ULTRA 1.34), `deco` (gears and arms) and `storm` (bolts).
   Gameplay is identical on every tier.
 * **Kit**: 81 original CC0 modules (`tf-*`, about 71k triangles) modelled interactively through the Blender MCP in the live session, listed with sizes and triangle counts in `assets/blender/metal/README.md`.
@@ -471,11 +471,33 @@ collider, but up to 21 m of them on the driving line looked like an obstacle. A 
 passage, but falls and lost runs).
 **Left as it is, general AI.** The twin ramps of the Anvil Hop split the field into two lanes 12 m apart, and both steer for the tunnel mouth 50 m behind them: this is the most crowded place left. In a queue in front of the ramps a slow kart (7 m/s) can touch the inner cheek of the high ramp, because it gives up the ramp and takes it back.
 
+## Track acceptance (Sprint 6 T04-T16, 2026-12-26)
+
+Acceptance of the whole Sprint 6 Thunderforge work (T04-T00..T15) against the state before it (`1bdbfd26`): every mandatory module is in the track data and passes its probes (Anvil Passage and Stormwalk Connector, Thunder Drop J1 and Anvil Hop J2, Thunder Coils H1, Steam Vents H2, Hammer Sweepers H3, Storm Crosswind H4, the twelve bays, the Forge Stage, the stands). All five race lengths were driven at full distance with twelve karts, dry, in rain and in heavy rain, as analytic races and in the real engine. Report, 130 filled test rows and pictures: `REPORTS/T04-T16_TASK_REPORT.md`, `REPORTS/T04_T16_evidence/`.
+
+**Three defects found and fixed.**
+
+| defect | evidence | change |
+|---|---|---|
+| The exit of the pit lane stopped a kart that had asked for a stop on the start straight, and lost the request (all five tracks) | `pit_lane_probe.lua disturb` reported a visit without a request; asked after the start, 7 to 8 of 11 karts were stopped on the road | `manager.lua`: past the bays the lane takes no request, it waits for the next entry; `tests/pit_lane.lua` (section 8) |
+| Black cracks in the rain sky | the 24 distant lightning bolts are lit for 4.5 % of their cycle; for the rest the sheet had the tint 0 and hung as a black bolt in front of the clouds (nodes 176, 240, 250; since the weather pass of October) | `life.lua` switches the model of a bolt (class `storm`) off between two strikes. The blink runs on: rhythm, peak and REDUCED STAGE FLASHES are the same. `tests/vfx_comfort.lua` checks one message per change, the pause and the return into reach |
+| `cut_probe.py` drove every route from the mouth of the Stormwalk Connector (tool only, came with T04-T15) | `track_elements_engine.py` reported recoveries in all `furnace_cut` trials | `full_spec` takes the mouth of the route that is driven; `tests/test_thunder_drop.py` (`ProbeSpecTest`) |
+
+**Races** (twelve karts, full distance): engine, 15 races (five lengths; dry 761, rain 762, heavy rain 763): 180 of 180 finished with every lap, **0 recoveries**, Stormwalk Connector 865 of 865 completed, Anvil Passage 886 of 892, Maintenance Tunnel 1002 of 1002. 26 hard wall contacts, 3 of them in the five dry races. Six of the 23 in rain follow an aquaplaning, all six at the puddle of node 237 (kept on purpose: the owner wants a bit of risk in the rain). Analytic, 15 races (same seeds, five of them with damage): 180 of 180 finished, 0 order violations, 3 recoveries, all in the Anvil Passage.
+
+**Frame rate** (Radeon 890M, power-save profile, twelve karts, HIGH, before `1bdbfd26` / now, two runs each in turn): race 1280x720 104.2 / 103.3 fps, race 1280x800 103.1 / 98.9, heavy rain 1280x720 105.0 / 101.1, heavy rain 1280x800 111.4 / 104.2; slowest run 92.8 fps, no frame over 33 ms. The start grid has 135 draw calls (was 128) and 1.86 million vertices (was 1.52).
+
+**Known, not changed here.**
+
+* The front end of a ramp cheek (`track_geometry.ramp_supports`) starts where the plank is 0.72 m high and is 1.0 m high itself: a kart that rides up closer than about 1 m to the edge of the plank hits it head-on, up to its full speed (node 187: 4 of the 26 contacts). It is the same on all masonry ramps of World 1; a change is an asset build of all five tracks.
+* The section banner of nodes 55 to 83 still says BROKEN BRIDGE, the place; the signs name the route STORMWALK.
+* No human has driven the finished track in this pass.
+
 ## Audio
 
 `game/content/audio/worlds/machine_reign.json`: ten zones keyed by the section ids (`pit start climb bridge cliff forge drop hammer tunnel thunder`): outside (wind, gusts, a factory hum), the forge interior (machinery, steam, fire crackle, cavern drone)
 and the tunnel (rumble, drone, hum); emitters for the crucible, the lava lake, the forge portal, the blast furnace, the stacks, the tunnel segments and the gorge falls; accents (spark zap, structure creak, press thud, steam vent, metal clank);
-`metal_routes` `furnace_cut` and `maintenance_cut`. Music: the existing Industrial Metal track, 120 BPM, section energy in the overlay.
+`metal_routes` `furnace_cut` and `maintenance_cut`. Music: `w01_04_thunderforge`, a heroic Power Metal race theme with anvil strikes on the accents (120 BPM, chosen by the owner on 2026-12-23, SOUND-01), and its final-lap cut; section energy in the overlay. The old Industrial Metal piece `machine_reign` is no longer played in the race; `genre` in `game/content/tracks.json` still names it (shown nowhere).
 
 ## AI, camera, respawn, checkpoints
 

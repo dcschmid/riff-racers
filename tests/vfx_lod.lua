@@ -16,7 +16,7 @@ msg={url=function(_,id) return id end,post=function(url,message) sent[url]=(sent
 local scales,writes,concerts={}, {}, {}
 local function scale_value(v) if type(v)=="table" then return v.y or v.x end return v end
 go={PLAYBACK_ONCE_FORWARD=1,PLAYBACK_LOOP_FORWARD=2,PLAYBACK_LOOP_PINGPONG=3,EASING_LINEAR=1,EASING_INOUTSINE=2,
-    get=function() return 0 end,set=function(id,name,v) if name=="concert" and type(id)=="table" then concerts[id]=v end end,set_position=function() end,set_rotation=function() end,set_parent=function() end,animate=function() end,cancel_animations=function() end,
+    get=function(_,property) return property=="tint" and vec(1,1,1,1) or 0 end,set=function(id,name,v) if name=="concert" and type(id)=="table" then concerts[id]=v end end,set_position=function() end,set_rotation=function() end,set_parent=function() end,animate=function() end,cancel_animations=function() end,
     set_scale=function(s,id) if type(id)=="table" then scales[id]=scale_value(s);writes[#writes+1]={id=id,scale=scale_value(s)} end end}
 require("tools.validation.engine_copies")(go)          -- the engine copies a vector at the call
 local created={}

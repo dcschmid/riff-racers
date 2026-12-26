@@ -289,9 +289,13 @@ function M.step(session,id,kart,dt)
     -- Off-lane grace has no new projection. Keep the last measured station;
     -- the existing hold_time reset releases ownership if the lane remains lost.
     local s=p.s
+    local sg=on and session.track.pitlane.segments[index]
+    local station=sg and sg.s+sg.length*fraction
+    -- The lane's exit comes back on to the road of the start straight. A racer that asked there (it missed the entry, or asks early) wants the NEXT entry: past the bays
+    -- the lane does not take a request, or it would run through the whole visit in a second, stop the kart on the racing line and lose the request (Sprint 6 T04-T16).
+    if station and p.state=="PIT_REQUESTED" and station>=session.pit.anchors.speed_end then on=false end
     if on then
-        local sg=session.track.pitlane.segments[index]
-        s=sg.s+sg.length*fraction
+        s=station
         p.s,p.off=s,0
     elseif p.state=="PIT_REQUESTED" and not p.near then
         -- A requested racer that has not yet come within `request_distance` of the mouth is still racing towards it: the hold clock starts there

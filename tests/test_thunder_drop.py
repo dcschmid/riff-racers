@@ -161,5 +161,21 @@ class ThunderDrop(unittest.TestCase):
         self.assertGreater(min(math.dist((p['x'], p['z']), (q['x'], q['z'])) for p in pit for q in ROUTE['points']), 100)
 
 
+class ProbeSpecTest(unittest.TestCase):
+    """Sprint 6 T04-T16: the trials of the other two cuts had got the mouth of the bridge as well, so tools/validation/track_elements_engine.py started them at the wrong end of the track."""
+
+    def test_only_the_bridge_trials_count_from_the_mouth_of_the_bridge(self):
+        import sys
+        sys.path.insert(0, str(ROOT / 'tools/validation'))
+        import cut_probe
+        mouth = ',mouth=%d' % TRACK['marks']['bridge_entry']
+        self.assertEqual(cut_probe.full_spec('machine_reign', 'speed=22'), 'speed=22,route=broken_bridge' + mouth)
+        self.assertEqual(cut_probe.full_spec('machine_reign', 'speed=22,route=broken_bridge'), 'speed=22,route=broken_bridge' + mouth)
+        for route in ('furnace_cut', 'maintenance_cut'):
+            self.assertEqual(cut_probe.full_spec('machine_reign', 'speed=18,route=' + route), 'speed=18,route=' + route)
+        self.assertEqual(cut_probe.full_spec('razorline_riot', 'speed=22'), 'speed=22')                    # the fixture's own route
+        self.assertEqual(cut_probe.full_spec('cathedral_of_ash', 'speed=22'), 'speed=22,route=broken_gallery')
+
+
 if __name__ == '__main__':
     unittest.main()
