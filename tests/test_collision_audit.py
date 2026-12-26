@@ -149,7 +149,7 @@ class ThunderforgeAuditTest(unittest.TestCase):
     def test_hazards_pass_the_fairness_gate(self):
         self.assertEqual(expanded.check(self.track), [])
         kinds = sorted(h['kind'] for h in self.track['timed_hazards'])
-        self.assertEqual(kinds, ['burst'] * 5 + ['grate'] + ['press'] * 4)          # burst = two steam vents and three Thunder Coils (Sprint 6 T04-T09); grate = the wind on the Stormwalk Connector (Sprint 6 T04-T06)
+        self.assertEqual(kinds, ['burst'] * 3 + ['grate'] * 3 + ['press'] * 4)          # burst = three Thunder Coils (Sprint 6 T04-T09); grate = the two Steam Vents (T04-T10) and the wind on the Stormwalk Connector (T04-T06)
         beat = 60 / 120
         for h in self.track['timed_hazards']:
             self.assertAlmostEqual(h['period'] / beat, round(h['period'] / beat), places=2, msg=h['id'] + ' is off the beat grid')

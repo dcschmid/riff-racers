@@ -281,7 +281,7 @@ def check(track, collider_count=None):
             # a hot grate (Sprint 6 I01-T10) is a surface, never a solid or a hit: its cost is a grip and traction loss while it is live (a forge grate's, I01-T12: a steering lock), so its fairness is the burst's timing
             # and multipliers that leave a kart drivable (no stop, no reset)
             need(h.get('penalty') is None and h.get('push') is None, f'{name}: a grate is a surface: no penalty, no push')
-            need(h.get('cue') in (None, 'forge', 'gravel', 'rivets', 'fog', 'drips', 'wind'), f'{name}: unknown grate cue (none = a hot grate, forge = a forge grate, gravel = a gravel field, rivets = a field of deck seams, fog = a bank of stage fog, drips = wet flagstones, wind = a crosswind on a shortcut)')
+            need(h.get('cue') in (None, 'forge', 'gravel', 'rivets', 'fog', 'drips', 'wind', 'steam'), f'{name}: unknown grate cue (none = a hot grate, forge = a forge grate, gravel = a gravel field, rivets = a field of deck seams, fog = a bank of stage fog, drips = wet flagstones, steam = the wet edge under a steam vent, wind = a crosswind on a shortcut)')
             need((h.get('cue') == 'wind') == bool(h.get('route')), f'{name}: only a wind stands on a route')
             if h.get('cue') == 'wind':
                 check_wind(h, track, need)

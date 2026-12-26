@@ -115,7 +115,7 @@ def check_profile(root,path,sounds):
         used=set()
         for h in track.get('timed_hazards',[]):
             if (h['kind']=='grate' and h.get('cue') in ('fog','drips','wind')) or (h['kind']=='gate' and h.get('cue')=='organ'):continue          # Stage Fog (C03-T10), Stone Drips (C03-T12) and the Organ Shutters (C03-T11) are silent (ambience.lua hazard_cues)
-            used|=set(names['swing' if h['kind']=='swing' else 'grate' if h['kind']=='grate' and h.get('cue') not in ('forge','gravel','rivets') else 'press' if (h['kind'] in ('press','sweep') or h.get('cue') in ('forge','gravel','rivets')) else (h.get('cue') or 'steam') if h['kind']=='burst' else 'piston'])
+            used|=set(names['swing' if h['kind']=='swing' else 'grate' if h['kind']=='grate' and h.get('cue') not in ('forge','gravel','rivets','steam') else 'press' if (h['kind'] in ('press','sweep') or h.get('cue') in ('forge','gravel','rivets')) else (h.get('cue') or 'steam') if h['kind']=='burst' or h.get('cue')=='steam' else 'piston'])
         if not isinstance(free,list) or not all(isinstance(n,str) for n in free):errors.append('invalid ambience cue_free')
         else:
             for n in free:

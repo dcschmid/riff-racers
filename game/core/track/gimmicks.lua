@@ -20,6 +20,8 @@
 -- A grate with `cue` "drips" (Sprint 6 C03-T12, Cathedral Circuit Stone Drips, the apex of the last bend) is a field of wet flagstones: the 10-beat cycle, a 3-beat warning, live about 1.6 s, and a SLICK, not a drag: grip .62,
 -- traction .72, steering .92, lateral limit 8, drift charge and top speed untouched (fog: a film that also scrubs the speed). The same slots and footprint, the audio is silent (no free cue in the Cathedral's bank), the visual is a
 -- gutter gallery with three spouts behind the barrier, rings that gather on the road while the field warns and flagstones that stand up while it is live.
+-- A grate with `cue` "steam" (Sprint 6 T04-T10, the Steam Vents of Thunderforge) is the wet outer edge of a bend under two jets of steam: a 16-beat cycle, 4 beats of warning, live 1.5 s, and a SLICK: grip .6,
+-- traction .75 and a `carry` of 5 m/s away from the barrier; no cap on the side force (with one, karts went into the wall in heavy rain), steering, drag and drift charge untouched. The audio plays the steam cue set (the `burst` vents of Frostfire Run keep theirs: those hit).
 -- A grate with `cue` "wind" (Sprint 6 T04-T06, the Stormwalk Connector of Thunderforge) is a crosswind over the deck of a shortcut: the same press cycle, but it stands on a route (`route`, with its own frame
 -- x, y, z, yaw, width) and never on the road, so the road beside it is the free lane. It takes no grip, no steering and no speed: while it is live it carries a kart sideways at `carry` m/s, away from
 -- `side`, as a conveyor belt does, and the driver steers against it. Never a hit: no penalty, no tyre damage.

@@ -329,7 +329,7 @@ for _,kind in ipairs(kinds) do
     check(query.surface(track,k.x,k.z,k.y)=='road','the '..kind..' recovery lands on the road')
 end
 
--- The hazards (machine_reign_hazards.py): three Thunder Coils (H1, T04-T09: two on the Lightning Climb, one on Thunder Run; tests/thunderforge_coils.lua), two rockfalls on the Cliff Run, two steam vents in the Forge and the pair of hammers before the left U-turn of
+-- The hazards (machine_reign_hazards.py): three Thunder Coils (H1, T04-T09: two on the Lightning Climb, one on Thunder Run; tests/thunderforge_coils.lua), two rockfalls on the Cliff Run, two Steam Vents in the Forge (H2, T04-T10: a slick edge, not a hit; tests/thunderforge_steam.lua) and the pair of hammers before the left U-turn of
 -- The Hammer; and the wind of the Stormwalk Connector (T04-T06), which stands on the deck of a shortcut and is proved by tests/thunderforge_stormwalk.lua. Five spots on the road, none of them on a shortcut, on a gate or within two nodes of a respawn, each cycle a whole number of beats of the 120 BPM music, each warning at least a second ahead,
 -- and every one leaves the road at least 4.4 m free at all times (the fairness gate of tools/validation/expanded.py asserts the same on the data).
 do
@@ -337,7 +337,7 @@ do
     local hz=track.timed_hazards
     check(#hz==10,'nine hazards at five spots of the road and one wind on a shortcut, not a trap course ('..#hz..')')
     for _,h in ipairs(hz) do kinds[h.kind]=(kinds[h.kind] or 0)+1 end
-    check(kinds.burst==5 and kinds.press==4 and kinds.grate==1,'three coils and two steam vents (burst), two rockfalls and two hammers (press), the wind (grate)')
+    check(kinds.burst==3 and kinds.press==4 and kinds.grate==3,'three coils (burst), two rockfalls and two hammers (press), two steam vents and the wind (grate)')
     local bpm=require('game.worlds.metal.machine_reign.overlay').music.bpm       -- the music of this track (the shared Metal world runs at 148)
     check(bpm==120,'the Industrial Metal of Thunderforge runs at 120 BPM')
     local beat=60/bpm

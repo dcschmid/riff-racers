@@ -1508,7 +1508,8 @@
   },
   "tf-steam-jet": {
     "category": "environment",
-    "model": "assets/processed/metal/tf-steam-jet.glb",
+    "model": "assets/processed/weather/wx_steam.glb",
+    "material": "/game/render/steam.material",
     "factory": "env_tf_steam_jet",
     "track": "machine_reign"
   },

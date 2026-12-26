@@ -7,8 +7,12 @@
     The offsets let the field of the first lap, the densest traffic of a race, pass the climb between two strikes (seconds 17 to 19).
   ROCKFALL (`press`, Cliff Run, the sweeper, two rocks on the inside under the rock wall): a loose cluster of rocks sits on an outcrop of the wall, shakes and sheds dust while a shadow patch
     grows on the road (1.5 s), drops, lies there for a second and crumbles. Solid; it covers the 8 m next to the wall, the rest of the road stays open.
-  STEAM VENTS (`burst`, cue `steam`, The Forge, the big left arc, two vents on the outside): a vent grate glows and hisses (a small puff, the lamps blink), then a column of steam stands
-    on the road edge for a second. Not solid: a hit costs a seventh of the speed and kicks the kart toward the middle of the road. The Anvil Passage (route `furnace_cut`) never meets them.
+  STEAM VENTS (`grate`, cue `steam`, hazard H2, Sprint 6 T04-T10; before that a `burst` whose column stood in the road): two vents on the outside of the big left arc of The Forge. The lamps of a
+    12 m field and the beacon light up and a first wisp leaves the nozzles (2 s), then steam shoots from the barrier across the field for a second and a half, rises, tears apart and is gone. Never a hit: the wet field
+    is slick (grip and drive) and the jet blows a kart off the barrier toward the middle, so it is thrown off its line instead of into the wall; at the edge of the field the grip is back.
+    The numbers are those of the shared surface interface (zones.M.grates, docs/grip-contract.md row 3b). Eleven of the road's metres stay dry on the inside; the Anvil Passage never meets the vents.
+    Eight seconds a cycle, and the SECOND vent of the bend blows one second before the first: a kart that met the first one live finds the second at rest, and the hiss (0.8 s) of one is over
+    before the other begins (audio rule R11). The offsets let the field of the first lap through between two blows.
   THE HAMMER (`press`, the straight before the left U-turn, one press on each side, half a cycle apart): the hammer head hangs high with its lamp blinking, comes down, stays down for
     under a second and is hauled up again. Solid; each covers the 8 m next to its wall, so the road always has more than 4 m free and the two together force a gentle S.
 
@@ -27,10 +31,10 @@ from layout_props import SIZE, face_yaw, turn_at
 from tracks import machine_reign_cuts as cuts
 
 BEAT = 60.0 / 120
-SIZE.update({'tf-hammer-frame': (4.4, 10.8), 'tf-hammer-head': (5.1, 8.1), 'tf-vent-stack': (3.2, 3.0), 'tf-vent-grate': (6.0, 7.7), 'tf-steam-jet': (1.7, 1.6),
+SIZE.update({'tf-hammer-frame': (4.4, 10.8), 'tf-hammer-head': (5.1, 8.1), 'tf-vent-stack': (9.4, 3.4), 'tf-vent-grate': (12.0, 7.2), 'tf-steam-jet': (12.0, 9.7),
              'tf-arc-coil': (4.0, 8.6), 'tf-arc-bolt': (7.0, 5.1), 'tf-rock-ledge': (9.4, 14.2), 'tf-rock-fall': (8.1, 5.1), 'tf-fall-shadow': (8.0, 5.2)})
 
-STEAM = dict(kind='burst', cue='steam', period=round(8 * BEAT, 3), telegraph=round(2 * BEAT, 3), strike=.3, extended=.9, retract=.5, creep=.9, length=6.0, penalty=.85, push=3.0)
+STEAM = dict(kind='grate', cue='steam', period=round(16 * BEAT, 3), telegraph=round(4 * BEAT, 3), strike=.3, extended=1.2, retract=.5, creep=.9, length=12.0, grip=.6, traction=.75, steer=1.0, carry=5.0)          # `carry` as for the wind: the jet comes over the barrier, so it blows a kart off the wall
 ARC = dict(kind='burst', cue='arc', period=round(12 * BEAT, 3), telegraph=round(4 * BEAT, 3), strike=.2, extended=.6, retract=.4, creep=.8, length=5.0, penalty=.75, push=0.0)
 ROCK = dict(kind='press', period=round(12 * BEAT, 3), telegraph=round(3 * BEAT, 3), strike=.5, extended=1.0, retract=.6, creep=.4, length=5.0, solid=.9, penalty=.7)
 HAMMER = dict(kind='press', period=round(8 * BEAT, 3), telegraph=round(2 * BEAT, 3), strike=.35, extended=.8, retract=.6, creep=.5, length=5.0, solid=.85, penalty=.7)
@@ -49,8 +53,7 @@ COIL_TIP = 9.0               # height of the arc's origin under the coil boom (a
 ARC_LIFT = .05               # the arcs start above the painted field (its hatch is 4 cm over the road)
 COIL_BACK = 2.7              # the axis of the coil stands this far behind the inner face of the barrier, its boom reaches 6.2 m out: over the middle of the field, clear of the barrier with its foot
 COIL_CORE = (1.0, 6.0)       # the core inside the coil: foot height and length (tf-arc-charge is 1 m tall); its four windows fill one per beat of the telegraph
-STEAM_RISE = 3.0             # steam column: the model is 1 m tall, `travel` x scale gives its height at full extension
-STEAM_SCALE = 2.0
+STACK_BACK = 2.2             # the origin of the vent stack stands this far behind the inner face of the barrier; its model carries the painted field, so field and hazard share one frame
 
 
 def inside_of(ctx, node):
@@ -94,19 +97,25 @@ def hazards(ctx):
             dict(id='arc_run', node=s['arc_run'], side=outside_of(ctx, s['arc_run'] - 1), offset=0.0, reach=REACH['arc'], **ARC),
             dict(id='rockfall_1', node=s['rock_a'], side=inside_of(ctx, s['rock_a']), offset=0.0, reach=REACH['rock'], **ROCK),
             dict(id='rockfall_2', node=s['rock_b'], side=inside_of(ctx, s['rock_b']), offset=round(6 * BEAT, 3), reach=REACH['rock'], **ROCK),
-            dict(id='steam_vent_1', node=s['steam_a'], side=outside_of(ctx, s['steam_a']), offset=0.0, reach=REACH['steam'], **STEAM),
-            dict(id='steam_vent_2', node=s['steam_b'], side=outside_of(ctx, s['steam_b']), offset=round(4 * BEAT, 3), reach=REACH['steam'], **STEAM),
+            steam(ctx, 'steam_vent_1', s['steam_a'], round(2 * BEAT, 3)),
+            steam(ctx, 'steam_vent_2', s['steam_b'], 0.0),
             dict(id='hammer_1', node=s['hammer_a'], side=1, offset=0.0, reach=REACH['hammer'], **HAMMER),
             dict(id='hammer_2', node=s['hammer_a'] + 1, side=-1, offset=round(4 * BEAT, 3), reach=REACH['hammer'], **HAMMER),
             wind(ctx)]
 
 
-def beacons(ctx, h, y, out):
-    """A blinking beacon post on the barrier line 10 m ahead of the footprint (the warning lamp of the brief): it lights while the hazard telegraphs and while it is live. One per hazard: the race
+def steam(ctx, ident, node, offset):
+    """A Steam Vent on the outside of the bend at a node; the point and the heading of the node are the frame its side force is worked out in (gimmicks.blow, as for the wind)."""
+    x, z, yaw = at(ctx.nodes, node, 0, 0)
+    return dict(id=ident, node=node, side=outside_of(ctx, node), offset=offset, reach=REACH['steam'], x=round(x, 3), z=round(z, 3), yaw=round(yaw, 5), **STEAM)
+
+
+def beacons(ctx, h, y, out, ahead=8.0):
+    """A blinking beacon post on the barrier line `ahead` metres before the footprint (the warning lamp of the brief): it lights while the hazard telegraphs and while it is live. One per hazard: the race
     collection has a budget of 256 model components (tools/asset_import/presentation_assets.py), and this is the cheapest of the three telegraphs (beacon, grate or head, painted field)."""
     node, side = h['node'], h['side']
     w = wall(ctx, node) + .1
-    x, z, heading = at(ctx.nodes, node, -(h['length'] / 2 + 8.0), side * w)
+    x, z, heading = at(ctx.nodes, node, -(h['length'] / 2 + ahead), side * w)
     out.append(entry(f"{h['id']}_beacon", 'tf-beacon', x, y, z, heading, scale=1.5, environment_animation=dict(type='timed', hazard=h['id'], lamp=True, fixed=True)))
 
 
@@ -158,13 +167,11 @@ def dress_hazards(P, ctx, track_hazards):
                               environment_animation=dict(type='timed', hazard=ident, axis='y', sign=-1, travel=HEAD_TRAVEL)))
             beacons(ctx, h, y, life)
         elif ident.startswith('steam'):
-            P.at_node('vent_stack', 'tf-vent-stack', node, side * (w + 2.2), face='road', spans=True)
+            P.at_node('vent_stack', 'tf-vent-stack', node, side * (w + STACK_BACK), face='road', spans=True)
             life.append(entry(ident + '_grate', 'tf-vent-grate', x, round(y + .03, 3), z, yaw, environment_animation=dict(type='timed', hazard=ident, lamp=True, fixed=True)))
-            for k, shift in enumerate((-1.8, 1.8)):
-                jx, jz, _ = at(ctx.nodes, node, shift, side * middle)
-                life.append(entry(f'{ident}_jet_{k}', 'tf-steam-jet', jx, round(y + .1, 3), jz, heading + k * 1.1, scale=STEAM_SCALE,
-                                  environment_animation=dict(type='timed', hazard=ident, grow=True, up=True, min=.001, travel=STEAM_RISE)))
-            beacons(ctx, h, y, life)
+            sx, sz, _ = at(ctx.nodes, node, 0, side * (w + STACK_BACK))
+            life.append(entry(ident + '_steam', 'tf-steam-jet', sx, y, sz, yaw, environment_animation=dict(type='timed', hazard=ident, steam=True)))          # in the frame of the stack: game/render/steam.vp knows its two nozzles
+            beacons(ctx, h, y, life, ahead=.5)                    # at the near corner of the field: 8 m ahead the leg of a crane hides the lamp from 35 m out, and the corner board stands in front of the second one
         elif ident.startswith('arc'):
             P.at_node('arc_coil', 'tf-arc-coil', node, side * (w + COIL_BACK), face='road', spans=True)
             close_barrier(P, h)

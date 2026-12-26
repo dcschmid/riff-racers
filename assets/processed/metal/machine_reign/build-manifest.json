@@ -1,5 +1,5 @@
 {
-  "track_geometry_sha256": "a4841bbbf8f11fe0e4c56ed103bbca9ef5993e6135fd01c6dc78fd906403ff00",
+  "track_geometry_sha256": "34e9004616348dcbb8431473e39aa2f586fad1b8e1525aab0ed3424409783602",
   "landmark_sources_sha256": {
     "assets/processed/metal/marshal-post-a.glb": "540669b674b5ee2f674a0ab783dbef054b643ca72aa546111c1072e0b5e40c21",
     "assets/processed/metal/tf-anvil-hop.glb": "29997cf58d51d27a63f65c48020174b800dbc5e8310c2bb325fe91ac7d3dc259",
@@ -123,7 +123,7 @@
     "assets/processed/metal/tf-trestle.glb": "bd429c606d9c458444f30a219382e63fd1dd4734b112147fd1988571f9ec159c",
     "assets/processed/metal/tf-tunnel-portal.glb": "e8e9ee600563c8985337beacd5660c28dfda3cc27ce9f76294ac527c0f431793",
     "assets/processed/metal/tf-tunnel-segment.glb": "6ce392e6a5fd61d221cdff059a0cc74127fceb2cc70469c6854a393a1f916c3b",
-    "assets/processed/metal/tf-vent-stack.glb": "8b7fea256031a416bf728d06629d0ea88b22bab8936f750a3e8ba791afdcbd71",
+    "assets/processed/metal/tf-vent-stack.glb": "f96a4090d03762b693e48db1393b4eb973a010a54379f5a331eec97edb2a2c11",
     "assets/processed/metal/tf-warehouse.glb": "6504ef529fb9eda5673f18928d4f7df5fcdf62d2c43b8b0af200121993a28065",
     "assets/processed/metal/tf-wind-field.glb": "0da4e77db924d0040204dd0a653d8d574a30d5e4e9258035b32d2c421afe2da5"
   },
@@ -145,7 +145,7 @@
     "c05_bridge": 36154,
     "c06_cliff": 22248,
     "c07_cliff": 18142,
-    "c08_forge": 60884,
+    "c08_forge": 64002,
     "c09_drop": 24548,
     "c10_drop": 21812,
     "c11_hammer": 37722,

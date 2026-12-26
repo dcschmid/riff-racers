@@ -74,7 +74,7 @@ do
         local requested,started,by_stage={},0,{}
         for _,r in ipairs(log) do requested[#requested+1]=r;if r.started then started=started+1 end end
         if hazard.cue=="wind" then check(#requested==0,hazard.id..": the wind of the Stormwalk Connector (T04-T06) is silent, the storm is the bed of its zone")
-        else check(#requested>=20,hazard.id..": the hazard asks for cues in a minute ("..#requested..")") end
+        else check(#requested>=2*math.floor(60/hazard.period),hazard.id..": the hazard asks for cues in a minute ("..#requested..")") end
         check(started==#requested,string.format("%s (period %.0f s): every cue starts (%d of %d)",hazard.id,hazard.period,started,#requested))
         total_requested=total_requested+#requested;total_started=total_started+started
         log=nil
@@ -98,7 +98,8 @@ do
         step(state,s,60)
         local strikes,telegraphs=cues.strike or 0,cues.telegraph or 0
         local started=0;for _,r in ipairs(log) do if r.started then started=started+1 end end
-        check(strikes>=10 and telegraphs>=10 and started==strikes+telegraphs,string.format("%s: %d telegraphs and %d strikes asked for, %d started",id,telegraphs,strikes,started))
+        local due=math.floor(60/hazard.period)-1          -- every whole cycle of the minute (the vents: 8 s, the coil: 6 s)
+        check(strikes>=due and telegraphs>=due and started==strikes+telegraphs,string.format("%s: %d telegraphs and %d strikes asked for, %d started",id,telegraphs,strikes,started))
         log=nil
         release(state)
     end
@@ -113,11 +114,13 @@ do
     s.track.timed_hazards={hazard}
     local state=ambience.new(s)
     log={}
-    step(state,s,.2)
-    check(audio.play_world("mw_steam_vent",{gain=.5})~=nil,"an accent of the steam hiss starts at 0.2 s")
-    step(state,s,1.4)                                                                      -- the jet's warning is due at 1.3 s: the accent's voice (0.8 s) is over, its cooldown (6 s) is not
+    local warn=(hazard.offset or 0)+hazard.period-hazard.telegraph-hazard.strike-hazard.extended-hazard.retract          -- the first warning of the vent, in race seconds
+    step(state,s,warn-1.1)
+    local before_accent=#log
+    check(audio.play_world("mw_steam_vent",{gain=.5})~=nil,"an accent of the steam hiss starts 1.1 s before the warning")
+    step(state,s,1.4)                                                                      -- the accent's voice (0.8 s) is over when the warning is due, its cooldown (6 s) is not
     local cue
-    for i=2,#log do if log[i].at>1.2 and log[i].id=="mw_steam_vent" then cue=log[i] break end end
+    for i=before_accent+2,#log do if log[i].at>warn-.1 and log[i].id=="mw_steam_vent" then cue=log[i] break end end
     check(cue and cue.started,"the jet's warning 1.1 s after an accent of the same sound starts (the accent's cooldown does not hold it back)")
     release(state)
     clear_clock()
@@ -125,9 +128,9 @@ do
     local s2=session_at(forge,hazards_only(profile),hazard.node)
     s2.track.timed_hazards={hazard}
     local state2=ambience.new(s2)
-    step(state2,s2,3.4)                                                                    -- the warning (1.3 s) and the strike (2.3 s) have been heard, and the strike's voice (0.8 s) is over
+    step(state2,s2,warn+hazard.telegraph+1.1)                                              -- the warning and the strike have been heard, and the strike's voice (0.8 s) is over
     local before=#log
-    check(before>=2,"two cues in the first 3.4 s ("..before..")")
+    check(before>=2,"two cues in the first cycle ("..before..")")
     step(state2,s2,.01)
     log=nil
     check(audio.play_world("mw_steam_vent",{gain=.5})~=nil,"a cue does not set the accent's cooldown: an accent right after the strike starts")

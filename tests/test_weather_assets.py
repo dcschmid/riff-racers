@@ -13,7 +13,7 @@ import weather_volumes
 RENDER = ROOT / 'game/render'
 STAGES = {'wx_rain': ('wx_rain.vp', 'wx_rain.fp'), 'wx_snow': ('wx_snow.vp', 'wx_snow.fp'), 'wx_spray': ('wx_spray.vp', 'wx_spray.fp'),
           'wx_burst': ('wx_burst.vp', 'wx_burst.fp'), 'wx_marks': ('wx_marks.vp', 'wx_marks.fp'),
-          'wx_smoke': ('wx_smoke.vp', 'wx_smoke.fp')}
+          'wx_smoke': ('wx_smoke.vp', 'wx_smoke.fp'), 'steam': ('steam.vp', 'steam.fp')}          # steam: the vents of Thunderforge, drawn by the same pass (Sprint 6 T04-T10)
 BUILTIN = {'view_proj', 'mtx_view'}      # engine constants (CONSTANT_TYPE_VIEWPROJ / CONSTANT_TYPE_VIEW)
 
 
@@ -52,14 +52,15 @@ class WeatherAssets(unittest.TestCase):
     def test_mesh_structure(self):
         counts = {'wx_rain.glb': weather_volumes.RAIN_STREAKS, 'wx_snow.glb': weather_volumes.SNOW_FLAKES,
                   'wx_spray.glb': weather_volumes.KARTS * weather_volumes.WHEELS * weather_volumes.PER_WHEEL,
-                  'wx_burst.glb': weather_volumes.BURSTS * weather_volumes.PER_BURST}
+                  'wx_burst.glb': weather_volumes.BURSTS * weather_volumes.PER_BURST,
+                  'wx_steam.glb': 2 + len(weather_volumes.STEAM_NOZZLES) * (weather_volumes.STEAM_WISPS + weather_volumes.STEAM_PUFFS)}
         for name, quads in counts.items():
             doc, blob = read_glb(ROOT / 'assets/processed/weather' / name)
             acc = doc['accessors']
             self.assertEqual(acc[0]['count'], quads * 4, name)
             self.assertEqual(acc[3]['count'], quads * 6, name)
             self.assertLessEqual(acc[0]['count'], 65535, name + ' must fit 16-bit indices')
-            self.assertEqual(doc['materials'][0]['name'], 'Weather')
+            self.assertEqual(doc['materials'][0]['name'], 'Surface' if name == 'wx_steam.glb' else 'Weather', name)          # the steam is a prop of the track (presentation.json), not a component of the race
             self.assertEqual(set(doc['meshes'][0]['primitives'][0]['attributes']), {'POSITION', 'TEXCOORD_0', 'COLOR_0'})
             colors = struct.unpack('<%df' % (acc[2]['count'] * 4), blob[doc['bufferViews'][2]['byteOffset']:doc['bufferViews'][2]['byteOffset'] + acc[2]['count'] * 16])
             self.assertTrue(all(0.0 <= c <= 1.0 for c in colors), name + ': random numbers in 0..1')

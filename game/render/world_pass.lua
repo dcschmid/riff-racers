@@ -46,6 +46,8 @@ function M.draw(self,pass)
     render.draw(self.fx_add,options(pass,self.fx_constants))
     render.set_blend_func(graphics.BLEND_FACTOR_ONE,graphics.BLEND_FACTOR_ONE_MINUS_SRC_ALPHA)
     render.draw(self.fx_alpha,options(pass,self.fx_smoke_constants))
+    -- Steam of a hazard's nozzles (steam.vp, Thunderforge's Steam Vents): soft quads that cover what is behind them, the bloom mask (alpha) untouched. Placed by its own object, so it is culled like any model.
+    render.set_color_mask(true,true,true,false);render.draw(self.steam,options(pass,self.fx_smoke_constants));render.set_color_mask(true,true,true,true)
     -- Weather volumes (rain, snow): GPU quads placed around this view's camera, depth-tested, premultiplied alpha, the bloom mask (alpha) untouched.
     local buffers=pass.wx_buffers
     if not buffers then buffers=weather_fx.buffers();pass.wx_buffers=buffers end

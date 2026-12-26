@@ -257,7 +257,7 @@ def cue_events(world, track, name, horizon=120.0):
     for h in track.get('timed_hazards', []):
         if (h['kind'] == 'grate' and h.get('cue') in ('fog', 'drips', 'wind')) or (h['kind'] == 'gate' and h.get('cue') == 'organ'):          # Stage Fog (C03-T10), Stone Drips (C03-T12) and the Organ Shutters (C03-T11) are silent
             continue           # Stage Fog (C03-T10) is silent (ambience.lua hazard_cues)
-        kind = 'swing' if h['kind'] == 'swing' else 'grate' if h['kind'] == 'grate' and h.get('cue') not in ('forge', 'gravel', 'rivets') else 'press' if (h['kind'] in ('press', 'sweep') or h.get('cue') in ('forge', 'gravel', 'rivets')) else (h.get('cue') or 'steam') if h['kind'] == 'burst' else 'piston'
+        kind = 'swing' if h['kind'] == 'swing' else 'grate' if h['kind'] == 'grate' and h.get('cue') not in ('forge', 'gravel', 'rivets', 'steam') else 'press' if (h['kind'] in ('press', 'sweep') or h.get('cue') in ('forge', 'gravel', 'rivets')) else (h.get('cue') or 'steam') if h['kind'] == 'burst' or h.get('cue') == 'steam' else 'piston'
         if kind == 'swing':
             continue
         idle = h['period'] - h['telegraph'] - h['strike'] - h['extended'] - h['retract']
@@ -351,7 +351,7 @@ def hazard_cues(track, world=None):
             continue           # Stage Fog (C03-T10) is silent (ambience.lua hazard_cues)
         if h['kind'] == 'swing':
             names = ('bell_toll',)
-        elif h['kind'] == 'burst':
+        elif h['kind'] == 'burst' or h.get('cue') == 'steam':           # a steam vent hisses the same as a burst and as a wet edge (a grate, Thunderforge, T04-T10)
             names = sets.get(h.get('cue') or 'steam', ())
         elif (h['kind'] in ('press', 'sweep') or h.get('cue') in ('forge', 'gravel', 'rivets')):           # a scaffold sweep (I01-T11) and a forge grate (I01-T12, Iron Chorus) play the press cues (ambience.lua set_name)
             names = sets['press']
@@ -360,7 +360,7 @@ def hazard_cues(track, world=None):
         else:
             names = sets['piston']
         names = set(names)
-        kind = 'grate' if h['kind'] == 'grate' and h.get('cue') not in ('forge', 'gravel', 'rivets') else 'flame' if h['kind'] == 'burst' and h.get('cue') == 'flame' else (h.get('cue') or 'steam') if h['kind'] == 'burst' else 'press' if (h['kind'] in ('press', 'sweep') or h.get('cue') in ('forge', 'gravel', 'rivets')) else 'piston'
+        kind = 'grate' if h['kind'] == 'grate' and h.get('cue') not in ('forge', 'gravel', 'rivets', 'steam') else 'flame' if h['kind'] == 'burst' and h.get('cue') == 'flame' else (h.get('cue') or 'steam') if h['kind'] == 'burst' or h.get('cue') == 'steam' else 'press' if (h['kind'] in ('press', 'sweep') or h.get('cue') in ('forge', 'gravel', 'rivets')) else 'piston'
         for stage in ((world or {}).get('cue_overrides', {}).get(kind) or {}).values():       # a profile may name its own sound for a stage of the cue set (ambience.lua)
             names.add(stage[0])
         out.setdefault(zone_of_node(track, h['node']), set()).update(names)
@@ -383,7 +383,7 @@ def cue_levels(world, track):
             stages = {'swing': ('bell_toll', 1.0)}
             kind = 'swing'
         else:
-            kind = 'grate' if h['kind'] == 'grate' and h.get('cue') not in ('forge', 'gravel', 'rivets') else 'flame' if h['kind'] == 'burst' and h.get('cue') == 'flame' else (h.get('cue') or 'steam') if h['kind'] == 'burst' else 'press' if (h['kind'] in ('press', 'sweep') or h.get('cue') in ('forge', 'gravel', 'rivets')) else 'piston'
+            kind = 'grate' if h['kind'] == 'grate' and h.get('cue') not in ('forge', 'gravel', 'rivets', 'steam') else 'flame' if h['kind'] == 'burst' and h.get('cue') == 'flame' else (h.get('cue') or 'steam') if h['kind'] == 'burst' or h.get('cue') == 'steam' else 'press' if (h['kind'] in ('press', 'sweep') or h.get('cue') in ('forge', 'gravel', 'rivets')) else 'piston'
             stages = HAZARD_CUE_LEVELS[kind]
         for stage, (name, level) in stages.items():
             over = ((world.get('cue_overrides') or {}).get(kind) or {}).get(stage)

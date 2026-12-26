@@ -60,6 +60,7 @@ end
 -- numbers: grip and traction 1, `steer` .4 and `speed` .85, so it is a steering lock and a drag, not a slide. Once per tick, nothing carries over to the next tick, nothing is reset or teleported. Call after the road and the puddles
 -- (core/weather/gameplay.lua sets the traction slot) and before the tyre set, so the grate multiplies the slots of this tick like every other surface (docs/grip-contract.md).
 -- A wind (`cue` "wind", Sprint 6 T04-T06, Thunderforge) leaves every slot at 1 and carries the kart sideways at `carry` m/s instead, like a belt that comes and goes.
+-- Steam (`cue` "steam", Sprint 6 T04-T10, Thunderforge) uses both: grip and traction as a slick road, and a `carry` away from the barrier its nozzles stand behind, so a kart that runs wide on it is blown off the wall.
 function M.grates(session,id,dt)
     local k,track=session.karts[id],session.track
     local entered=session.zone_state[id]

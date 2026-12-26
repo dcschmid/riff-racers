@@ -81,7 +81,8 @@ function M.new(config,fog,weather,extras)
         local id=factory.create(entry.factory,vmath.vector3(p[1],p[2],p[3]),base)
         if entry.scale then go.set_scale(entry.scale,id) end             -- native animations (sweeps, rotations) never set it: a big crane keeps its size
         local model=msg.url(nil,id,"model")
-        if not entry.sky then go.set(model,"fog_color",fog) end
+        local steamy=entry.environment_animation and entry.environment_animation.steam          -- the steam field has its own material (game/render/steam.material): no fog colour, no tint, no glow
+        if not entry.sky and not steamy then go.set(model,"fog_color",fog) end
         -- `deco_rank` (0..1) fixes where an entry sits in the quality tier's `deco` share: the big motions (cranes) have a low rank and run from the lowest tier that has any, the small ones a high one
         local c=entry.environment_animation
         -- A hazard's own parts (a flame jet, a lamp, a press ram) follow its timeline and are never thinned out by the quality tier: the trap must look the same on every tier.
@@ -303,6 +304,14 @@ function M.step(state,session,dt)
                                 local stage,u=gimmicks.stage(h,t)
                                 local size=stage=="telegraph" and .25+.75*u or (stage=="strike" or stage=="extended") and 1 or stage=="retract" and 1-u or .001
                                 go.set_scale(math.max(.001,size)*(entry.scale or 1),item.id)
+                            elseif c.steam then
+                                -- `steam` (the Steam Vents, Sprint 6 T04-T10): a GPU field of soft puffs (game/render/steam.vp) that needs nothing but the clock of its hazard: thin wisps through the telegraph, the
+                                -- blast from the strike to the end of the hold, then what hangs there tears apart and is gone. Every tier shows it (it is a warning), a low one with fewer puffs.
+                                local begins=h.period-h.strike-h.extended-h.retract
+                                if not item.steam_run then item.steam_run,item.steam_cfg=vmath.vector4(0,h.period,begins,begins+h.strike+h.extended),vmath.vector4(-1,1,begins-h.telegraph,0) end
+                                item.steam_run.x=t-(h.offset or 0);go.set(item.model,"steam_run",item.steam_run)
+                                local density=math.max(.6,math.min(1,q.particles or 1))
+                                if density~=item.steam_cfg.x then item.steam_cfg.x=density;go.set(item.model,"steam_cfg",item.steam_cfg) end
                             elseif c.grow then
                                 if entry.unlit and not item.unlit_set then item.unlit_set=true;go.set(item.model,"concert",vmath.vector4(0,0,1,0)) end          -- a flame column is unlit like every other flame
                                 -- `fill` = n (the core of a Thunder Coil, Sprint 6 T04-T09): the column does not follow the extension but fills in n steps through the telegraph, at full width

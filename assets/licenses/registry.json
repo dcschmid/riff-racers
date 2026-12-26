@@ -1581,6 +1581,14 @@
       "source": "Modelled in the live Blender MCP session (Sprint 6 T04-T09), own geometry, no third-party geometry, no download, no generated image, no generator script, no asset library; no .blend master written (the GLB is the source of truth, as for the rest of the Thunderforge kit)",
       "output": "assets/processed/metal/{tf-arc-coil,tf-arc-charge,tf-arc-bolt}.glb; assets/processed/metal/machine_reign/ (rebuilt chunks)",
       "modifications": "The Thunder Coils, hazard H1 of Thunderforge. tf-arc-coil (replaces the lattice mast of the same name): 4.0 x 15.4 x 8.6 m, 1,556 triangles, a lightning coil 11.6 m tall on an octagonal plinth with a hazard band and a console under the road edge, five storm-blue winding packs with gold rims round an open cage, a pale toroid, a boom with an insulator chain and an electrode 9 m over the danger field. tf-arc-charge (new, life entry): the molten orange core that fills the four windows of the cage, 28 triangles. tf-arc-bolt (replaces the single bolt of the same name, life entry): one trunk and eight arms from the electrode to the edge of the whole danger field and a crackling outline on the road, 492 triangles, 7.0 x 5.1 m, 1 m tall and stretched to 9 m."
+    },
+    {
+      "id": "thunderforge-steam-vents-t04-t10",
+      "creator": "Project contributors",
+      "license": "LicenseRef-Project-Original",
+      "source": "Modelled in the live Blender MCP session (Sprint 6 T04-T10), own geometry, no third-party geometry, no download, no generated image, no asset library; no .blend master written (the GLB is the source of truth, as for the rest of the Thunderforge kit); wx_steam.glb is written by the project's own script",
+      "output": "assets/processed/metal/{tf-vent-stack,tf-vent-grate}.glb; assets/processed/metal/machine_reign/ (rebuilt chunks); assets/processed/weather/wx_steam.glb (written by tools/asset_import/weather_volumes.py)",
+      "modifications": "The Steam Vents, hazard H2 of Thunderforge. tf-vent-stack (replaces the pipe stack of the same name): twin exhaust stacks 6.4 m tall on a steel console under the road edge, a pressure drum with an orange hand wheel, a header pipe that follows the bend of the barrier, two fishtail nozzles over the barrier and the painted 12.0 x 7.5 m danger field on the road, 1,805 triangles. tf-vent-grate (replaces the grating of the same name, life entry): only the lamps of the field, a lit line along its edge and nine lit slots, 120 triangles. wx_steam.glb (new, life entry behind the catalog id tf-steam-jet): 322 camera-facing quads without a shape of their own, 644 triangles; game/render/steam.vp and steam.fp turn them into the steam of both nozzles. tf-steam-jet.glb stays as it was: Frostfire Run uses it."
     }
   ]
 }

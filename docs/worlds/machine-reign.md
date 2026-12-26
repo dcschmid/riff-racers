@@ -72,8 +72,8 @@ signs, wall pieces, lamps and crew figures. The lane is the future AI pit line (
 
 * **Collision:** the corner mitre (`corner_miter`) closed 142 gaps in the barrier of the bends (up to 2.35 m) and 199 nodes with holes in the raised road; the pit wall and the hall's wall panels, which stood across their wall lines as fins, run along them; a Furnace Cut gate leg, a hall rib and a bridge truss
   that stood on the road, in the corridor or on the shoulder were moved. The static audit reports 0 / 0 / 0, the real-engine `collision-probe` passes 311 trials (105 aimed at the joints of the barrier), colliders 1103 -> 906.
-* **Hazards** (`machine_reign_hazards.py`, 120 BPM beat grid): three **Thunder Coils** (H1, two on the Lightning Climb, one on Thunder Run, see [The Thunder Coils](#the-thunder-coils-sprint-6-t04-t09-2026-12-25)), two **rockfalls** on the Cliff Run, two **steam vents** in the Forge and a pair of **hammers** before the U-turn of The Hammer. Each is telegraphed for at least a second (a blinking beacon, a lit grate or a hanging head, a painted danger field),
-  leaves more than 4.4 m of road free, never costs more than a quarter of the speed and a push, and is dodged by the AI; the steam is the new non-solid `burst` kind. Red-orange means danger, yellow and black a shortcut or a warning, blue the safe route.
+* **Hazards** (`machine_reign_hazards.py`, 120 BPM beat grid): three **Thunder Coils** (H1, two on the Lightning Climb, one on Thunder Run, see [The Thunder Coils](#the-thunder-coils-sprint-6-t04-t09-2026-12-25)), two **rockfalls** on the Cliff Run, two **Steam Vents** in the Forge (H2, see [The Steam Vents](#the-steam-vents-sprint-6-t04-t10-2026-12-25)) and a pair of **hammers** before the U-turn of The Hammer. Each is telegraphed for at least a second (a blinking beacon, a lit grate or a hanging head, a painted danger field),
+  leaves more than 4.4 m of road free, never costs more than a quarter of the speed and a push, and is dodged by the AI; the steam is a slick edge (`grate`), not a hit. Red-orange means danger, yellow and black a shortcut or a warning, blue the safe route.
 * **Shortcuts and ramps** (steel variant of `circuit_masonry.py`): the mouths are painted into the road (dashed yellow lane lines and arrows along the route), start with a bolted threshold plate where the route leaves the road and end the barrier in striped terminals; the Hammer ramps stand on steel bodies with cheeks,
   coloured by their role (blue safe, red-orange risky), on a repaved approach with a hatched gore between them.
 * **Pit lane:** the wall is continuous (it was a comb of fins), the mouth is an eight-node widening of the road, the merge takes 80 m on a 50 m radius; the swing itself is bound by the 110 % rule of the pit validator.
@@ -306,7 +306,7 @@ Five seconds were too short for the pair on the climb: the strike of one coil la
 so nothing hits where no arc stands. *Rest:* core empty, beacon dark, only the painted field on the road. The core is orange on purpose: orange and red mean danger on this track, blue the safe route.
 
 **What was wrong.** The coil head glowed the same all the time, the warning was a lamp and a stub of 1 m; the bolt was 1.4 m wide in a field of 7 x 5 m; and the barrier beside the coil was missing in the picture but not in the collision: the shared builder leaves out the barrier modules within 3.4 m of a hazard, for pistons
-whose housing stands there (`metal_props.piston_mouths`). `machine_reign_hazards.close_barrier` puts them back beside the coils. The rockfalls, steam vents and hammers of this track have the same gap (open, T04-T10 / T04-T11).
+whose housing stands there (`metal_props.piston_mouths`). `machine_reign_hazards.close_barrier` puts them back beside the coils. The rockfalls and hammers of this track have the same gap (open, T04-T11); the Steam Vents lost it with T04-T10 (a `grate` leaves no gap).
 
 New options of a `timed` life entry with `grow` (`game/core/environment/life.lua`): `fill` = n fills the column in n steps through the telegraph (`gimmicks.fill`), `hide` keeps it off the road while the hazard rests.
 
@@ -315,6 +315,26 @@ The interval respawn at node 251 is gone (it lay within two nodes of `arc_run`);
 The random spark (`mw_spark_zap`) is no longer an accent of the zone `thunder`: there it means the coil now (audio rule R3).
 
 Checks: `tests/thunderforge_coils.lua` (place, cycle, hits on the real `gimmicks.collide`, no strike into the first-lap field, a way through the whole lap with every road hazard live at once: at least 7.8 m), `tests/test_thunder_coils.py` (the arcs cover the field, the core fits the coil, the barrier is closed, no puddle), `tests/hazard_contract.lua`.
+
+## The Steam Vents (Sprint 6 T04-T10, 2026-12-25)
+
+Hazard H2. Two vents (`steam_vent_1/2`) stood here before as a `burst`: a white, glowing column in the middle of the danger strip that hid karts, cost 15 % of the speed and pushed 3 m/s toward the middle. Ids and nodes stay, the mechanism is now the shared surface hazard (`grate`, cue `steam`).
+
+| Vent | Where | Field (from the barrier) | Dry for the middle of a kart |
+|---|---|---|---|
+| `steam_vent_1` | node 118, right, outside of the left 180-degree bend of the Forge | 7.5 m, 12 m long | -3.8 to the left edge |
+| `steam_vent_2` | node 124, right, the same bend 44 m further | 7.5 m, 12 m long | -3.8 to the left edge |
+
+**A slick edge, not a hit.** While the steam blows, the field is wet (grip .6, traction .75) and the jet pushes a kart off the barrier toward the middle of the road (`carry` 5 m/s, the slot of the Stormwalk wind). Both go through the surface interface of Sprint 5 (`zones.M.grates`, `docs/grip-contract.md` row 3b), no new physics; steering, speed and drift charge are never touched and nothing sets a kart back.
+A first version without the push and with a cap on the side force (grip .7, limit 10 m/s²) looked harmless in the simulation and put karts into the outer wall in the engine, down to 3 m/s, even at the 20 m/s of the racing line; with the push and a cap of 12 it still happened in heavy rain at 24 m/s. As it is now no gamepad run from 20 to 24 m/s, dry or in heavy rain, reached the wall: the kart slides, is blown a metre or so toward the middle, on the outermost lanes at 22 to 24 m/s it brushes the slow verge (about 15 m/s for a moment), and it has its grip back at the end of the field.
+
+**Cycle, 8 s = sixteen beats:** rest 4.0 s, warning 2.0 s, strike 0.3 s, hold 1.2 s, drain 0.5 s. The second vent blows one second BEFORE the first: a kart that met the first one live finds the second at rest at any speed from 12 to 36 m/s, and the hiss (0.8 s) of one is over before the other begins (R11). The offsets let the first lap through: 30 instead of 274 of about 700 simulated passes in lap 1, dry and rain, meet a live vent.
+
+**What the driver sees, without sound.** *Rest:* a dark field with a red-orange hatch. *Warning:* the beacon at the near corner of the field (8 m farther up the road the leg of a crane hid it from 35 m out), the lit line along its edge and nine slots, a first wisp at the nozzles. *Live:* dense steam shoots from both nozzles over the barrier across the field to its edge. *After:* the lamps go out, what is left rises, drifts up to a few metres on over the road, tears apart and is gone within about two seconds; it is only a picture then, the grip is back.
+
+**The steam** is real smoke, not a model: 320 soft puffs per vent that turn to the camera (`game/render/steam.vp`, `steam.fp`, mesh `wx_steam.glb` from `tools/asset_import/weather_volumes.py`, the technique of the tyre smoke). Every puff is placed from the race clock alone, so the steam matches the danger to the frame, stands still in a pause and runs backwards in a rewind. Karts stay visible through it, it does not glow, and it uses no particle emitter. The low quality tiers draw 60 % of the puffs, never none: it is a warning.
+
+Checks: `tests/thunderforge_steam.lua` (place, cycle, the numbers on the real `zones.grates`, no speed or push from `gimmicks.collide`, driven runs dry and in heavy rain), `tests/test_steam_vents.py` (field, lamps and steam cover the slick strip, the driver sees the beacon on the approach, the barrier is closed), `tests/hazard_contract.lua`, `tests/thunderforge_coils.lua` (a way round everything live at once).
 
 ## Audio
 
