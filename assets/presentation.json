@@ -1500,6 +1500,24 @@
     "factory": "env_tf_hammer_head",
     "track": "machine_reign"
   },
+  "tf-hammer-sweeper": {
+    "category": "environment",
+    "model": "assets/processed/metal/tf-hammer-sweeper.glb",
+    "factory": "env_tf_hammer_sweeper",
+    "track": "machine_reign"
+  },
+  "tf-sweeper-heat": {
+    "category": "environment",
+    "model": "assets/processed/metal/tf-sweeper-heat.glb",
+    "factory": "env_tf_sweeper_heat",
+    "track": "machine_reign"
+  },
+  "tf-sweeper-warn": {
+    "category": "environment",
+    "model": "assets/processed/metal/tf-sweeper-warn.glb",
+    "factory": "env_tf_sweeper_warn",
+    "track": "machine_reign"
+  },
   "tf-vent-grate": {
     "category": "environment",
     "model": "assets/processed/metal/tf-vent-grate.glb",

@@ -69,7 +69,7 @@ def hazard_extent(h, t):
     if h.get('kind') == 'sweep':
         if hazard_stage(h, t)[0] in ('idle', 'telegraph'):
             return 0.0
-        return h['hub_in'] + h['arm'] * math.sin(sweep_angle(h, t)) + h['radius']
+        return h['hub_in'] + h['arm'] * math.sin(sweep_angle(h, t) + h.get('park', 0)) + max(h['radius'], h.get('head', 0))
     e = hazard_phase(h, t)
     if h.get('kind') in ('press', 'burst', 'grate'):
         return h['reach'] if e >= h.get('solid', .7) else 0.0
@@ -146,33 +146,53 @@ def check_swing(h, track, points, count, need):
 def check_sweep(h, track, points, count, need):
     """A scaffold sweep (Sprint 6 I01-T11): a truss on a hub in the shoulder that turns out across one side lane on the press cycle. Fair when it warns like a press, parks on the
     shoulder (off the asphalt, with room for a kart between it and the wall), stays off the asphalt while it warns, never takes more than the side lane, and `reach`/`length`
-    describe the arc it really sweeps (the AI and the painted footprint use them)."""
+    describe the arc it really sweeps (the AI and the painted footprint use them). A hammer sweeper (T04-T11) has a `head`, wider than its handle, and may `park` along the curve of a bend, and may lie `ahead` of its hub (down the road): the
+    distances are taken from the bent line of the road, not from the straight line of the node's segment."""
     name = h.get('id')
     parts = ('telegraph', 'strike', 'extended', 'retract')
     keys = parts + ('period', 'open', 'arm', 'radius', 'hub', 'hub_in', 'reach', 'length', 'top')
-    need(all(isinstance(h.get(k), (int, float)) and h[k] > 0 for k in keys) and all(isinstance(h.get(k), (int, float)) for k in ('lateral', 'along')), f'{name}: invalid sweep data')
-    if not all(isinstance(h.get(k), (int, float)) and h[k] > 0 for k in keys) or not all(isinstance(h.get(k), (int, float)) for k in ('lateral', 'along')):
+    number = lambda v: isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v)
+    valid = all(number(h.get(k)) and h[k] > 0 for k in keys) and all(number(h.get(k)) for k in ('lateral', 'along')) and all(number(h.get(k, 0)) for k in ('head', 'park', 'creep'))
+    need(valid, f'{name}: invalid sweep data')
+    if not valid:
         return
+    head, park = max(h['radius'], h.get('head', 0)), h.get('park', 0)
     need(sum(h[k] for k in parts) < h['period'] - .5, f'{name}: a sweep needs >= 0.5 s idle time per cycle')
     need(h['telegraph'] >= 1.0, f'{name}: a sweep needs a telegraph of at least 1.0 s')
-    need(math.radians(30) <= h['open'] <= math.radians(90), f'{name}: sweep angle outside 30-90 degrees')
+    need(math.radians(30) <= h['open'] <= math.radians(100) and h['open'] + park <= math.radians(90), f'{name}: sweep angle outside 30-90 degrees')
     need(0 <= h.get('creep', 0) <= .15, f'{name}: sweep creep outside 0-0.15 rad (the warning must not reach the asphalt)')
+    need(abs(park) <= .2, f'{name}: park outside 0.2 rad (the parked line follows the curve of the wall, no more)')
     need(h['strike'] >= .4, f'{name}: a sweep needs at least 0.4 s to swing out (a kart beside it must be pushed, not knocked)')
     need(h['top'] <= 1.5, f'{name}: a sweep truss higher than 1.5 m is decoration')
     live = sum(1 for k in range(int(h['period'] * 50)) if hazard_extent(h, k / 50 + h.get('offset', 0)) > 0) / 50
     need(live <= .5 * h['period'], f'{name}: a sweep is out {live:.2f} s of a {h["period"]:.2f} s cycle (at most half)')
     if 1 <= h.get('node', 0) <= count:
-        p = points[h['node'] - 1]
+        p, q = points[h['node'] - 1], points[h['node'] % count]
         width, shoulder = p.get('width', track['width']), p.get('shoulder', track['shoulder'])
         wall = width / 2 + shoulder - .25
         road = shoulder - .25                                            # metres from the wall face to the edge of the asphalt
         need(h['lateral'] * h['side'] > 0 and abs(abs(h['lateral']) - (wall - h['hub_in'])) < .05, f'{name}: the hub must stand hub_in from its own wall')
-        need(h['hub_in'] + max(h['hub'], h['radius']) <= road, f'{name}: the hub and the parked truss must stay on the shoulder')
-        need(h['hub_in'] - max(h['hub'], h['radius']) >= 2 * .85 + .2, f'{name}: a kart must fit between the parked truss and the wall')
-        need(h['hub_in'] + h['arm'] * math.sin(h.get('creep', 0)) + h['radius'] <= road + .05, f'{name}: the creeping truss reaches the asphalt during the warning')
-        reach = h['hub_in'] + h['arm'] * math.sin(h['open']) + h['radius']
+        yaw = math.atan2(q['x'] - p['x'], q['z'] - p['z'])
+
+        def from_wall(angle, out):
+            """Metres from the wall face to the point `out` metres along the truss turned by `angle`: the wall and the edge of the road keep their distance to the bent middle line."""
+            along, lateral = h['along'] + (1 if h.get('ahead') else -1) * math.cos(angle) * out, h['lateral'] - h['side'] * math.sin(angle) * out
+            x, z = p['x'] + math.sin(yaw) * along + math.cos(yaw) * lateral, p['z'] + math.cos(yaw) * along - math.sin(yaw) * lateral
+            best = math.inf
+            for k in range(h['node'] - 4, h['node'] + 4):
+                a, b = points[(k - 1) % count], points[k % count]
+                dx, dz = b['x'] - a['x'], b['z'] - a['z']
+                u = max(0.0, min(1.0, ((x - a['x']) * dx + (z - a['z']) * dz) / max(1e-9, dx * dx + dz * dz)))
+                best = min(best, math.hypot(x - a['x'] - dx * u, z - a['z'] - dz * u))
+            return wall - best
+        parked = [(from_wall(park, 0), max(h['hub'], h['radius']))] + [(from_wall(park, h['arm'] * k / 8), h['radius']) for k in range(1, 8)] + [(from_wall(park, h['arm']), head)]
+        need(all(d + r <= road + .05 for d, r in parked), f'{name}: the hub and the parked truss must stay on the shoulder')
+        need(all(d - r >= 2 * .85 + .2 for d, r in parked), f'{name}: a kart must fit between the parked truss and the wall')
+        need(from_wall(park + h.get('creep', 0), h['arm']) + head <= road + .05, f'{name}: the creeping truss reaches the asphalt during the warning')
+        reach = h['hub_in'] + h['arm'] * math.sin(h['open'] + park) + head
         need(abs(h['reach'] - reach) < .05, f'{name}: reach {h["reach"]} does not match the swept arc ({reach:.2f} m from the wall)')
-        need(h['length'] / 2 + .05 >= max(h['arm'] + h['radius'] - h['along'], h['along'] + h['hub']), f'{name}: length {h["length"]} does not cover the swept arc around the node')
+        tip = h['along'] * (-1 if h.get('ahead') else 1)                 # how far the hub stands from the node on its own side of the arc
+        need(h['length'] / 2 + .05 >= max(h['arm'] + head - tip, tip + h['hub']), f'{name}: length {h["length"]} does not cover the swept arc around the node')
         free = width - max(0, h['reach'] - road)
         need(free >= 4.4, f'{name}: the swept lane leaves only {free:.1f} m free (need >= 4.4 m)')
 

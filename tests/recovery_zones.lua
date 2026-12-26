@@ -93,7 +93,8 @@ local function recovery_spots(track,s)
             local lateral=h.kind=='swing' and h.lateral or h.side*((p.width or track.width)/2+(p.shoulder or track.shoulder)-.5)
             local spot=query.spawn(track,h.node,lateral)
             if h.kind=='sweep' then          -- a scaffold sweep (I01-T11): the kart stands under the truss where it stands out across the side lane (the wall side is its free gap)
-                local f,l=h.along-h.arm*.6*math.cos(h.open),h.lateral-h.side*h.arm*.6*math.sin(h.open)
+                local _,_,dx,dz=gimmicks.sweep_state(h,(h.offset or 0)+h.period-h.retract-h.extended/2)
+                local f,l=h.along+h.arm*.6*dx,h.lateral+h.arm*.6*dz
                 spot={x=p.x+math.sin(p.yaw)*f+math.cos(p.yaw)*l,z=p.z+math.cos(p.yaw)*f-math.sin(p.yaw)*l,y=spot.y,yaw=spot.yaw}
             end
             if h.route then spot=h end          -- the wind of the Stormwalk Connector (T04-T06) stands on the deck of a shortcut, in its own frame

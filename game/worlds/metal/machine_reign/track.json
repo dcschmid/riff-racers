@@ -2401,6 +2401,62 @@
    "carry": 5.0
   },
   {
+   "id": "hammer_sweeper_1",
+   "node": 147,
+   "side": 1,
+   "offset": 0.0,
+   "lateral": 10.0,
+   "along": -4.25,
+   "hub_in": 2.75,
+   "open": 1.0472,
+   "park": 0.0,
+   "kind": "sweep",
+   "cue": "hammer",
+   "ahead": true,
+   "period": 12.0,
+   "telegraph": 2.0,
+   "strike": 2.5,
+   "extended": 1.0,
+   "retract": 1.5,
+   "creep": 0.015,
+   "arm": 8.3,
+   "radius": 0.3,
+   "head": 0.8,
+   "hub": 0.6,
+   "top": 1.3,
+   "penalty": 0.7,
+   "reach": 10.74,
+   "length": 9.7
+  },
+  {
+   "id": "hammer_sweeper_2",
+   "node": 159,
+   "side": -1,
+   "offset": 4.0,
+   "lateral": -10.904,
+   "along": -4.25,
+   "hub_in": 1.846,
+   "open": 0.9381,
+   "park": 0.1091,
+   "kind": "sweep",
+   "cue": "hammer",
+   "ahead": true,
+   "period": 12.0,
+   "telegraph": 2.0,
+   "strike": 2.5,
+   "extended": 1.0,
+   "retract": 1.5,
+   "creep": 0.015,
+   "arm": 8.3,
+   "radius": 0.3,
+   "head": 0.8,
+   "hub": 0.6,
+   "top": 1.3,
+   "penalty": 0.7,
+   "reach": 9.83,
+   "length": 9.7
+  },
+  {
    "id": "hammer_1",
    "node": 166,
    "side": 1,
@@ -2935,19 +2991,9 @@
    "kind": "gate"
   },
   {
-   "id": "respawn_147",
-   "node": 147,
-   "kind": "interval"
-  },
-  {
    "id": "respawn_152",
    "node": 152,
    "kind": "gate"
-  },
-  {
-   "id": "respawn_157",
-   "node": 157,
-   "kind": "interval"
   },
   {
    "id": "respawn_163",
@@ -5207,6 +5253,38 @@
    "yaw": -0.2536
   },
   {
+   "id": "coil_barrier_7",
+   "asset": "assets/processed/metal/tf-barrier-a.glb",
+   "position": {
+    "x": -465.918,
+    "y": 25.98,
+    "z": 121.369
+   },
+   "yaw": -1.7099,
+   "scale": [
+    1.0,
+    1.0,
+    1.1756
+   ],
+   "pitch": -0.03612
+  },
+  {
+   "id": "coil_barrier_8",
+   "asset": "assets/processed/metal/tf-barrier-a.glb",
+   "position": {
+    "x": -469.034,
+    "y": 26.153,
+    "z": 120.749
+   },
+   "yaw": -1.8244,
+   "scale": [
+    1.0,
+    1.0,
+    1.1756
+   ],
+   "pitch": -0.03622
+  },
+  {
    "id": "rock_ledge_2",
    "asset": "assets/processed/metal/tf-rock-ledge.glb",
    "position": {
@@ -5215,6 +5293,38 @@
     "z": 110.719
    },
    "yaw": -0.5972
+  },
+  {
+   "id": "coil_barrier_9",
+   "asset": "assets/processed/metal/tf-barrier-a.glb",
+   "position": {
+    "x": -489.685,
+    "y": 27.074,
+    "z": 112.784
+   },
+   "yaw": -2.0535,
+   "scale": [
+    1.0,
+    1.0,
+    1.1756
+   ],
+   "pitch": -0.03612
+  },
+  {
+   "id": "coil_barrier_10",
+   "asset": "assets/processed/metal/tf-barrier-a.glb",
+   "position": {
+    "x": -492.409,
+    "y": 27.247,
+    "z": 111.15
+   },
+   "yaw": -2.168,
+   "scale": [
+    1.0,
+    1.0,
+    1.1756
+   ],
+   "pitch": -0.03622
   },
   {
    "id": "vent_stack_1",
@@ -5247,6 +5357,36 @@
    "yaw": -1.5708
   },
   {
+   "id": "coil_barrier_11",
+   "asset": "assets/processed/metal/tf-barrier-a.glb",
+   "position": {
+    "x": -351.706,
+    "y": 11.899,
+    "z": -223.963
+   },
+   "yaw": 0.0873,
+   "scale": [
+    1.0,
+    1.0,
+    1.0972
+   ]
+  },
+  {
+   "id": "coil_barrier_12",
+   "asset": "assets/processed/metal/tf-barrier-a.glb",
+   "position": {
+    "x": -351.513,
+    "y": 11.899,
+    "z": -219.096
+   },
+   "yaw": 0.0,
+   "scale": [
+    1.0,
+    1.0,
+    1.2919
+   ]
+  },
+  {
    "id": "hammer_frame_2",
    "asset": "assets/processed/metal/tf-hammer-frame.glb",
    "position": {
@@ -5255,6 +5395,21 @@
     "z": -211.852
    },
    "yaw": 1.5708
+  },
+  {
+   "id": "coil_barrier_13",
+   "asset": "assets/processed/metal/tf-barrier-a.glb",
+   "position": {
+    "x": -377.513,
+    "y": 11.899,
+    "z": -212.681
+   },
+   "yaw": 0.0,
+   "scale": [
+    1.0,
+    1.0,
+    1.2969
+   ]
   },
   {
    "id": "forge_portal_1",

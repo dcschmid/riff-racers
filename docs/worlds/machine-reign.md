@@ -72,8 +72,8 @@ signs, wall pieces, lamps and crew figures. The lane is the future AI pit line (
 
 * **Collision:** the corner mitre (`corner_miter`) closed 142 gaps in the barrier of the bends (up to 2.35 m) and 199 nodes with holes in the raised road; the pit wall and the hall's wall panels, which stood across their wall lines as fins, run along them; a Furnace Cut gate leg, a hall rib and a bridge truss
   that stood on the road, in the corridor or on the shoulder were moved. The static audit reports 0 / 0 / 0, the real-engine `collision-probe` passes 311 trials (105 aimed at the joints of the barrier), colliders 1103 -> 906.
-* **Hazards** (`machine_reign_hazards.py`, 120 BPM beat grid): three **Thunder Coils** (H1, two on the Lightning Climb, one on Thunder Run, see [The Thunder Coils](#the-thunder-coils-sprint-6-t04-t09-2026-12-25)), two **rockfalls** on the Cliff Run, two **Steam Vents** in the Forge (H2, see [The Steam Vents](#the-steam-vents-sprint-6-t04-t10-2026-12-25)) and a pair of **hammers** before the U-turn of The Hammer. Each is telegraphed for at least a second (a blinking beacon, a lit grate or a hanging head, a painted danger field),
-  leaves more than 4.4 m of road free, never costs more than a quarter of the speed and a push, and is dodged by the AI; the steam is a slick edge (`grate`), not a hit. Red-orange means danger, yellow and black a shortcut or a warning, blue the safe route.
+* **Hazards** (`machine_reign_hazards.py`, 120 BPM beat grid): three **Thunder Coils** (H1, two on the Lightning Climb, one on Thunder Run, see [The Thunder Coils](#the-thunder-coils-sprint-6-t04-t09-2026-12-25)), two **rockfalls** on the Cliff Run, two **Steam Vents** in the Forge (H2, see [The Steam Vents](#the-steam-vents-sprint-6-t04-t10-2026-12-25)), two **Hammer Sweepers** in the S of the Forge Drop (H3, see [The Hammer Sweepers](#the-hammer-sweepers-sprint-6-t04-t11-2026-12-26)) and a pair of **hammers** before the U-turn of The Hammer. Each is telegraphed for at least a second (a blinking beacon, a lit grate or a hanging head, a painted danger field),
+  leaves more than 4.4 m of road free, never costs more than a quarter of the speed and a push (a third at the Hammer Sweepers, which are solid), and is dodged by the AI; the steam is a slick edge (`grate`), not a hit. Red-orange means danger, yellow and black a shortcut or a warning, blue the safe route.
 * **Shortcuts and ramps** (steel variant of `circuit_masonry.py`): the mouths are painted into the road (dashed yellow lane lines and arrows along the route), start with a bolted threshold plate where the route leaves the road and end the barrier in striped terminals; the Hammer ramps stand on steel bodies with cheeks,
   coloured by their role (blue safe, red-orange risky), on a repaved approach with a hatched gore between them.
 * **Pit lane:** the wall is continuous (it was a comb of fins), the mouth is an eight-node widening of the road, the merge takes 80 m on a 50 m radius; the swing itself is bound by the 110 % rule of the pit validator.
@@ -306,7 +306,7 @@ Five seconds were too short for the pair on the climb: the strike of one coil la
 so nothing hits where no arc stands. *Rest:* core empty, beacon dark, only the painted field on the road. The core is orange on purpose: orange and red mean danger on this track, blue the safe route.
 
 **What was wrong.** The coil head glowed the same all the time, the warning was a lamp and a stub of 1 m; the bolt was 1.4 m wide in a field of 7 x 5 m; and the barrier beside the coil was missing in the picture but not in the collision: the shared builder leaves out the barrier modules within 3.4 m of a hazard, for pistons
-whose housing stands there (`metal_props.piston_mouths`). `machine_reign_hazards.close_barrier` puts them back beside the coils. The rockfalls and hammers of this track have the same gap (open, T04-T11); the Steam Vents lost it with T04-T10 (a `grate` leaves no gap).
+whose housing stands there (`metal_props.piston_mouths`). `machine_reign_hazards.close_barrier` puts them back beside the coils, since T04-T11 beside the rockfalls and the hammers too; the Steam Vents lost the gap with T04-T10 (a `grate` leaves none), the Hammer Sweepers never had one.
 
 New options of a `timed` life entry with `grow` (`game/core/environment/life.lua`): `fill` = n fills the column in n steps through the telegraph (`gimmicks.fill`), `hide` keeps it off the road while the hazard rests.
 
@@ -335,6 +335,34 @@ A first version without the push and with a cap on the side force (grip .7, limi
 **The steam** is real smoke, not a model: 320 soft puffs per vent that turn to the camera (`game/render/steam.vp`, `steam.fp`, mesh `wx_steam.glb` from `tools/asset_import/weather_volumes.py`, the technique of the tyre smoke). Every puff is placed from the race clock alone, so the steam matches the danger to the frame, stands still in a pause and runs backwards in a rewind. Karts stay visible through it, it does not glow, and it uses no particle emitter. The low quality tiers draw 60 % of the puffs, never none: it is a warning.
 
 Checks: `tests/thunderforge_steam.lua` (place, cycle, the numbers on the real `zones.grates`, no speed or push from `gimmicks.collide`, driven runs dry and in heavy rain), `tests/test_steam_vents.py` (field, lamps and steam cover the slick strip, the driver sees the beacon on the approach, the barrier is closed), `tests/hazard_contract.lua`, `tests/thunderforge_coils.lua` (a way round everything live at once).
+
+## The Hammer Sweepers (Sprint 6 T04-T11, 2026-12-26)
+
+Hazard H3, new on the track: two war hammers lie along the barrier of the Forge Drop and turn out over their own half of the road at walking pace. Everything else here is over in a moment; these are slow, and the driver reads the angle of the handle.
+
+| Hammer | Where | Takes (from the barrier) | Free asphalt |
+|---|---|---|---|
+| `hammer_sweeper_1` | node 147, left, the straight 16 m where the S changes direction, 9 % downhill | 10.7 m | 11.0 of 18 m |
+| `hammer_sweeper_2` | node 159, right, inside of the long right-hander, 96 m further on level ground | 9.8 m | 11.9 of 18 m |
+
+**Cycle, 12 s = twenty-four beats:** rest 5.0 s, warning 2.0 s, out 2.5 s, stands 1.0 s, back 1.5 s. The second hammer runs 4 s behind the first; the two are never all the way out together (at most 4.8 m each at the same moment). With both moving, the way is a wide slalom.
+
+**Harmless first lap.** The field of twelve comes through 48 to 56 s and 52 to 60 s after the lights, while both hammers rest or warn (in 48 simulated starts, dry and in heavy rain, 111 of 1,152 passes of lap 1 met a hammer in motion or out, none touched it), after the second one has made a whole swing in sight of the karts on the descent.
+
+**A boom, not a wall.** The hammer lies AHEAD of its hub and opens against the traffic to a slant of 60 degrees, then swings back with the traffic. Two versions were tried: with the hub at the far end the open hammer made a pocket, a kart that ran in was carried back up the road and lost 5.9 s; as a boom the same run costs 1.7 to 2.8 s in the simulation and up to about 3 s with a gamepad in the engine, without a wall and without a recovery.
+It is solid: a hit takes 30 % of the speed, once per swing however often the kart touches it, and head-on the kart stands for a moment. The parked and the warning hammer push like a wall and never hit; a kart fits between hub and barrier; a kart in the air above 1.3 m clears it.
+
+**What the driver sees, without sound.** *Rest:* blue handle with gold bands, cold iron head, painted field. *Warning:* handle and both striking faces heat up from dull red to orange (`tf-sweeper-heat`), a fan of light opens over exactly the ground the head will take (`tf-sweeper-warn`), the beacon at the near end is lit. *Out:* everything hot. *Back:* it cools.
+The sound is a clank as the latch lets go and one as the hammer sets off (cue `hammer`); the creak and thud of the presses 50 m on would have run into each other (rule R11). The random clank is no longer an accent of the zone `hammer`: there it means the Hammer Sweeper now (R3).
+
+**Shared code.** The hazard is the `sweep` of Iron Chorus with four optional numbers (`game/core/track/gimmicks.lua`): `head` (a disc at the end of the arm, and one hit per swing), `ahead`, `park` (the parked line follows the wall beside a bend) and the height counted from the grade of the road. Without them it does what it did; the grade moves the height a kart must clear by at most 0.1 m at the ends of the second Scaffold Sweep (3 %), the first one lies level.
+`tools/validation/expanded.py` measures hub and parked hammer against the bent wall. A `lamp` on a swinging life entry tints it by the stage (`game/core/environment/life.lua`).
+
+No difficulty level changes the hazards of any track, there is no released parameter for it; only the AI drivers differ.
+
+The interval respawns at nodes 147 and 157 are gone (they lay in the fields); the gates 142, 152 and 163 keep theirs.
+
+Checks: `tests/thunderforge_sweepers.lua` (place, cycle, first lap, the solid on the real `gimmicks.collide`, slalom, waiting and crash on the real controller, dry and in heavy rain), `tests/test_hammer_sweepers.py` (picture and solid agree at every angle, fan, heat, line of sight, barrier, the fairness gate finds a bad hammer), `tests/hazard_contract.lua`, `tests/thunderforge_coils.lua` (a way round everything live at once: at least 7.8 m).
 
 ## Audio
 
@@ -365,7 +393,7 @@ and the tunnel (rumble, drone, hum); emitters for the crucible, the lava lake, t
 ## Tests
 
 `tests/thunderforge_circuit.lua` (sections, levels, both corridor cuts, the hammer jump, recoveries, a bot lap), `tests/thunderforge_cuts.lua` (the Stormwalk Connector: structure, jump, speed, angle, credit, AI), `tests/thunderforge_stormwalk.lua` and `tests/test_stormwalk.py` (its wind: clock, direction, strength, place, validator rule),
-`tests/thunderforge_pit.lua` (lane structure, gate credit, anti-exploit, recovery, AI separation), `tests/thunderforge_exploit.lua`, `tests/look.lua`, `tests/foundation.lua`.
+`tests/thunderforge_pit.lua` (lane structure, gate credit, anti-exploit, recovery, AI separation), `tests/thunderforge_sweepers.lua`, `tests/thunderforge_exploit.lua`, `tests/look.lua`, `tests/foundation.lua`.
 Real-engine probes: `lap-probe` (novice/normal/expert), `cut-probe` (`broken_bridge`), `ramp_probe.py wind broken_bridge <lane m> <speed> <race clock s>` (the wind with a virtual gamepad), `pit-probe` (11 scenarios: lane, slow lane, noisy driver, late braking, reverse, pocket, garage, corner, AI convoy, recovery, lane vs. racing line), `collision-probe` (311 trials: the barrier, its corner joints, the pit walls, the props, the ramp cheeks, 42 jump runs, shoulder runs), `foundation-smoke --difficulties legendary_set --laps 3` (the 12-kart modern-AI field), `smoke`.
 Static: `tests/test_collision_audit.py` (`ThunderforgeAuditTest`: no gap, hole or ghost, a mutation check that the audit finds the old defects, wall pieces along their walls, the hazards' fairness and beat grid, the budgets, **the integration kit stands out of reach** (docks, trestles, decks, signs beyond the barrier, bay props behind the counter wall), **the decks carry their crowd**, **the pit edge follows the flare** with a mutation check), `tests/hazards.lua` (the `burst` kind), the hazard and ramp-lane blocks of `tests/thunderforge_circuit.lua`.
 `collision_probe.py --boost` is the destructive variant of the real-engine probe (barrier head-on at 36 m/s and at 60 degrees, joints at 30, props at 30, ramp cheeks at 24, the twin ramps at 32 / 36 / 38 m/s).

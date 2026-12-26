@@ -233,6 +233,15 @@ function M.step(state,session,dt)
                             -- a windsock (T04-T06, the wind of the Stormwalk Connector) hangs from its hinge and lifts with the same angle
                             local angle=h.kind=="swing" and gimmicks.swing_angle(h,t) or gimmicks.sweep_angle(h,t)
                             go.set_rotation(item.base*rotation(c.axis or "x",angle*(c.sign or 1)),item.id)
+                            -- with `lamp` the visual also carries the state of its hazard (the hot parts of a Hammer Sweeper, Sprint 6 T04-T11, a layer of their own on the iron): cold while it is parked, it heats
+                            -- up through the telegraph from dull red to orange, stays hot while it is out and cools as it swings back
+                            if c.lamp and h.telegraph then
+                                local stage,u=gimmicks.stage(h,t)
+                                local level=stage=="idle" and .05 or stage=="telegraph" and .15+.85*u or stage=="retract" and 1-.8*u or 1
+                                local warm=stage=="telegraph" and .25+.75*u or 1
+                                tint(item,level,level*warm,level*warm)
+                                light(item,energy,pulse,1,solo)
+                            end
                         elseif h.kind=="swing" and not h.telegraph then
                             -- (Sprint 6 C03-T09) the warnings of a FREE pendulum, the bell of the Cathedral Circuit: it has no telegraph, so its beacon and its shadow patch follow where the bell is.
                             -- `lamp`: lit while the bell is low enough to hit and for `lead` seconds before (gimmicks.swing_warning), dark through the cooldown.

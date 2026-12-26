@@ -154,8 +154,10 @@ Wind and fog hazards (Storm Crosswind, Ice Bridge Winds, Stage Fog) need an effe
 |  | H4 Stone Drips | `cath-stone-drip` | 5.02 x 0.07 x 3.46 | 256 | static: twelve flagstones with four wet puddles. Sprint 6 C03-T12: placed unchanged (GLB untouched) as two life entries on the inside edge of the last bend (scale 1.594: 8.0 m across = the reach, 5.5 m along each), `timed` + `axis y` with `travel` .095 on the hazard's own clock: they lie 7.5 cm under the deck while the field is dry and stand up 2 cm over it while it is live |
 |  |  | `cath-stone-drip-warn` | 4.64 x 0.01 x 4.64 | 432 | three expanding ripple rings (`shadow`) in amethyst. Sprint 6 C03-T12: placed unchanged as one life entry at scale 1.724 (8.0 m, the reach), 6 cm over the deck, `shadow` (gather over the warning, hold while live, gone in the cooldown) |
 |  |  | `cath-drip-spout` | 1.20 x 2.00 x 0.60 | 72 | the stalactite spout (static, hangs from its origin at the ceiling hook). Sprint 6 C03-T12: placed unchanged, three static spouts hanging from the iron hooks of `cath-drip-cornice`, 4.2 m over the ground |
-| Thunderforge | H3 Hammer Sweepers | `tf-hammer-sweeper` | 9.90 x 1.85 x 1.70 | 216 | a sweeping hammer arm that turns about its origin (swing entry, axis y): hub, storm-blue arm, an iron head with a glowing die face, a counterweight. Reaches 7.5 m |
-|  |  | `tf-sweeper-base` | 14.00 x 0.10 x 14.00 | 376 | ground ring (radius 7.0 m) in molten orange and iron black with a hub plinth |
+| Thunderforge | H3 Hammer Sweepers | `tf-hammer-sweeper` | 9.58 x 1.30 x 1.57 | 1,152 | a double-faced war hammer that turns about its origin, the axis of the hub on the ground (`swing`, axis y): drum, storm-blue handle with five gold bands along +x, black iron head 8.3 m out, a roller under it; nothing on it glows. Sprint 6 T04-T11: remodelled under the same name (the arm of 216 triangles was never placed) and placed twice |
+|  |  | `tf-sweeper-heat` | 9.25 x 0.87 x 1.60 | 300 | the hot parts of the hammer (life entry, same frame, `swing` + `lamp`: tinted by the state): seams along the handle, both striking faces, the joints of the head, a ring round the drum. New with T04-T11 |
+|  |  | `tf-sweeper-warn` | 8.79 x 0.00 x 8.31 | 54 | the fan on the road (`shadow`), 66 degrees on the -z side, radius 9.1 m, with the ticks of a dial. New with T04-T11 |
+|  |  | `tf-sweeper-base` | 14.00 x 0.10 x 14.00 | 376 | ground ring (radius 7.0 m) in molten orange and iron black with a hub plinth; not placed (T04-T11: the fan and the painted field do its work) |
 | Frostfire Run | H1 Thermal Vent Sequence | `ff-thermal-vent-plate` | 4.00 x 0.11 x 4.00 | 328 | a floor field (`lamp`): basalt plate, ice-cyan edge, a lava ring and an ice ring around a navy centre. Dim while idle, lit while it telegraphs and is live; the whole model is tinted, so the frame dims too |
 |  | H4 Cinder Drifts | `ff-cinder-drift` | 8.00 x 0.30 x 4.00 | 396 | static: a two-lump basalt dune (0.30 m high) with eighteen glowing cinders |
 |  |  | `ff-cinder-drift-warn` | 8.40 x 0.01 x 4.40 | 48 | warning outline (`shadow`) in lava orange |
@@ -174,7 +176,7 @@ Wind and fog hazards (Storm Crosswind, Ice Bridge Winds, Stage Fog) need an effe
 | `ff-cinder-drift-warn` | +0.08 | above the dune edge |
 | `cath-stone-drip-warn` | +0.06 | above the flagstones (0.05) |
 | `iron-resonance-hammer` | +10.16 | on the boom's pivot (`iron-hammer-boom` stands at 0, origin under the pivot) |
-| `iron-scaffold-sweeper`, `tf-hammer-sweeper` | +0.1 | on the ring's hub plinth (I01-T11 places the Iron truss without the ring: 0, on the road; its fan `iron-sweeper-warn` +0.05) |
+| `iron-scaffold-sweeper`, `tf-hammer-sweeper` | +0.1 | on the ring's hub plinth (I01-T11 places the Iron truss without the ring: 0, on the road; its fan `iron-sweeper-warn` +0.05; T04-T11 the Thunderforge hammer: 0, its fan +0.055) |
 | `razor-cargo-slider` | +0.06 | on the track floor; its rest position is 3.0 m to one side, `travel` 6.0 |
 | `razor-shutter`, `cath-organ-shutter` | 0 | rest position one panel width beside the opening (x -5.5 / -5.2), 0.75 / 0.85 m in front of the posts, `travel` 5.5 / 5.2 |
 

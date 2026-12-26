@@ -1589,6 +1589,14 @@
       "source": "Modelled in the live Blender MCP session (Sprint 6 T04-T10), own geometry, no third-party geometry, no download, no generated image, no asset library; no .blend master written (the GLB is the source of truth, as for the rest of the Thunderforge kit); wx_steam.glb is written by the project's own script",
       "output": "assets/processed/metal/{tf-vent-stack,tf-vent-grate}.glb; assets/processed/metal/machine_reign/ (rebuilt chunks); assets/processed/weather/wx_steam.glb (written by tools/asset_import/weather_volumes.py)",
       "modifications": "The Steam Vents, hazard H2 of Thunderforge. tf-vent-stack (replaces the pipe stack of the same name): twin exhaust stacks 6.4 m tall on a steel console under the road edge, a pressure drum with an orange hand wheel, a header pipe that follows the bend of the barrier, two fishtail nozzles over the barrier and the painted 12.0 x 7.5 m danger field on the road, 1,805 triangles. tf-vent-grate (replaces the grating of the same name, life entry): only the lamps of the field, a lit line along its edge and nine lit slots, 120 triangles. wx_steam.glb (new, life entry behind the catalog id tf-steam-jet): 322 camera-facing quads without a shape of their own, 644 triangles; game/render/steam.vp and steam.fp turn them into the steam of both nozzles. tf-steam-jet.glb stays as it was: Frostfire Run uses it."
+    },
+    {
+      "id": "thunderforge-hammer-sweepers-t04-t11",
+      "creator": "Project contributors",
+      "license": "LicenseRef-Project-Original",
+      "source": "Modelled in the live Blender MCP session (Sprint 6 T04-T11), own geometry, no third-party geometry, no download, no generated image, no asset library; no .blend master written (the GLB is the source of truth, as for the rest of the Thunderforge kit)",
+      "output": "assets/processed/metal/{tf-hammer-sweeper,tf-sweeper-heat,tf-sweeper-warn}.glb; assets/processed/metal/machine_reign/ (rebuilt chunks)",
+      "modifications": "The Hammer Sweepers, hazard H3 of Thunderforge. tf-hammer-sweeper (replaces the sweeper arm of the same name from the gameplay kit, which was never placed): a double-faced war hammer on a turning drum, storm-blue handle with five gold bands, black iron head with steel faces and a gold lozenge, a roller under the head, 8.3 m from the axis to the head, 1,152 triangles. tf-sweeper-heat (new, life entry): only its hot parts, the seams along the handle, both striking faces, the joints of the head and a ring round the drum, 300 triangles. tf-sweeper-warn (new, life entry): the fan of light on the road, 66 degrees, radius 9.1 m, 54 triangles. tf-sweeper-base.glb of the gameplay kit stays unplaced."
     }
   ]
 }

@@ -377,6 +377,146 @@
   }
  },
  {
+  "id": "hammer_sweeper_1_iron",
+  "asset": "tf-hammer-sweeper",
+  "position": [
+   -479.236,
+   18.882,
+   -218.422
+  ],
+  "yaw": 1.2435,
+  "environment_animation": {
+   "type": "timed",
+   "hazard": "hammer_sweeper_1",
+   "swing": true,
+   "axis": "y",
+   "sign": -1
+  },
+  "roll": -0.0915
+ },
+ {
+  "id": "hammer_sweeper_1_heat",
+  "asset": "tf-sweeper-heat",
+  "position": [
+   -479.236,
+   18.882,
+   -218.422
+  ],
+  "yaw": 1.2435,
+  "environment_animation": {
+   "type": "timed",
+   "hazard": "hammer_sweeper_1",
+   "swing": true,
+   "axis": "y",
+   "sign": -1,
+   "lamp": true
+  },
+  "roll": -0.0915
+ },
+ {
+  "id": "hammer_sweeper_1_warn",
+  "asset": "tf-sweeper-warn",
+  "position": [
+   -479.236,
+   18.937,
+   -218.422
+  ],
+  "yaw": 0.0998,
+  "environment_animation": {
+   "type": "timed",
+   "hazard": "hammer_sweeper_1",
+   "shadow": true,
+   "fixed": true
+  },
+  "roll": -0.038,
+  "pitch": -0.0833
+ },
+ {
+  "id": "hammer_sweeper_1_beacon",
+  "asset": "tf-beacon",
+  "position": [
+   -486.918,
+   20.172,
+   -208.032
+  ],
+  "yaw": 2.6834,
+  "scale": 1.5,
+  "environment_animation": {
+   "type": "timed",
+   "hazard": "hammer_sweeper_1",
+   "lamp": true,
+   "fixed": true
+  }
+ },
+ {
+  "id": "hammer_sweeper_2_iron",
+  "asset": "tf-hammer-sweeper",
+  "position": [
+   -401.924,
+   11.999,
+   -254.445
+  ],
+  "yaw": -0.3272,
+  "environment_animation": {
+   "type": "timed",
+   "hazard": "hammer_sweeper_2",
+   "swing": true,
+   "axis": "y",
+   "sign": 1
+  }
+ },
+ {
+  "id": "hammer_sweeper_2_heat",
+  "asset": "tf-sweeper-heat",
+  "position": [
+   -401.924,
+   11.999,
+   -254.445
+  ],
+  "yaw": -0.3272,
+  "environment_animation": {
+   "type": "timed",
+   "hazard": "hammer_sweeper_2",
+   "swing": true,
+   "axis": "y",
+   "sign": 1,
+   "lamp": true
+  }
+ },
+ {
+  "id": "hammer_sweeper_2_warn",
+  "asset": "tf-sweeper-warn",
+  "position": [
+   -401.924,
+   12.054,
+   -254.445
+  ],
+  "yaw": -0.4445,
+  "environment_animation": {
+   "type": "timed",
+   "hazard": "hammer_sweeper_2",
+   "shadow": true,
+   "fixed": true
+  }
+ },
+ {
+  "id": "hammer_sweeper_2_beacon",
+  "asset": "tf-beacon",
+  "position": [
+   -409.633,
+   12.074,
+   -252.384
+  ],
+  "yaw": 1.4835,
+  "scale": 1.5,
+  "environment_animation": {
+   "type": "timed",
+   "hazard": "hammer_sweeper_2",
+   "lamp": true,
+   "fixed": true
+  }
+ },
+ {
   "id": "hammer_1_head",
   "asset": "tf-hammer-head",
   "position": [

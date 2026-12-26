@@ -40,7 +40,7 @@ local HAZARD_RANGE=120
 -- requests a race.)
 local CUES={press={telegraph={"structure_creak",.9},extended={"press_thud",1.2}},piston={strike={"steam_vent",1.1}},
     steam={telegraph={"steam_vent",.45},strike={"steam_vent",1.2}},flame={telegraph={"spark_zap",.4},strike={"steam_vent",1.05}},arc={telegraph={"spark_zap",.5},strike={"spark_zap",1.3}},
-    grate={telegraph={"grate_warm",.8},strike={"grate_hiss",1.1}}}      -- a burst hazard: a short hiss (a crackle of sparks for the arc and the flame's warning)
+    hammer={telegraph={"metal_clank",1},strike={"metal_clank",.7}},grate={telegraph={"grate_warm",.8},strike={"grate_hiss",1.1}}}      -- a burst hazard: a short hiss (a crackle of sparks for the arc and the flame's warning)
 -- The registered id of a cue name for a bank, or nil when the bank has none (such a cue is then skipped without a request).
 function M.cue_sound(bank,name)
     for _,id in ipairs({name,"mw_"..name}) do
@@ -55,6 +55,7 @@ local function set_name(h)
     if h.kind=="grate" and h.cue=="steam" then return "steam" end          -- the steam vents of Thunderforge (Sprint 6 T04-T10) are a surface since then, they still hiss like the burst they were
     if h.kind=="grate" then return (h.cue=="forge" or h.cue=="gravel" or h.cue=="rivets") and "press" or "grate" end          -- a Forge Grate (I01-T12) creaks while it starts to tremble and thuds as it shakes, like a press; a Gravel field (R02-T10) creaks while it warns and thuds as the load lands, the same set
     if h.kind=="burst" then return h.cue or "steam" end
+    if h.kind=="sweep" and h.cue=="hammer" then return "hammer" end          -- the Hammer Sweepers of Thunderforge (Sprint 6 T04-T11): a clank as the latch lets go and one as the hammer sets off; not the creak and thud of the two presses 50 m on (rule R11)
     return (h.kind=="press" or h.kind=="swing" or h.kind=="sweep") and "press" or "piston"          -- a scaffold sweep (I01-T11) creaks while it warns and clanks as it stands out, like a press
 end
 local function cue_set(h) return CUES[set_name(h)] end

@@ -117,7 +117,7 @@ local function safe_line(track,row)
         local struck=false
         -- a sweep (I01-T11) turns through a quarter circle: every place along its arc (a metre apart, from the tip of the parked truss to the hub) is tried
         local along={0}
-        if h.kind=='sweep' then along={};for f=h.along-h.arm-h.radius,h.along+h.hub,1 do along[#along+1]=f end end
+        if h.kind=='sweep' then along={};local tip=h.arm+math.max(h.radius,h.head or 0);for f=h.along-(h.ahead and h.hub or tip),h.along+(h.ahead and tip or h.hub),1 do along[#along+1]=f end end
         for t=0,h.period,STEP*2 do for _,fixed in ipairs(along) do
             local forward=h.kind=='swing' and gimmicks.swing_state(h,t) or fixed          -- the worst place along the road: under the bell, or in the middle of the footprint
             local k={x=node.x+math.sin(node.yaw)*forward+math.cos(node.yaw)*lateral,z=node.z+math.cos(node.yaw)*forward-math.sin(node.yaw)*lateral,

@@ -791,7 +791,7 @@ class ForgeProfile(unittest.TestCase):
         self.assertIn('invalid ambience cue_free', errors_of(lambda w: w.update({'cue_free': [1]})))
         self.assertIn('ambience cue_free names a sound the bank has no one-shot of: nothing_here', errors_of(lambda w: w['cue_free'].append('nothing_here')))
         self.assertIn('ambience cue_free names a sound the bank has no one-shot of: machinery', errors_of(lambda w: w['cue_free'].append('machinery')))
-        self.assertIn('ambience cue_free names a cue no hazard of the track asks for: metal_clank', errors_of(lambda w: w['cue_free'].append('metal_clank')))
+        self.assertIn('ambience cue_free names a cue no hazard of the track asks for: bell_toll', errors_of(lambda w: w['cue_free'].append('bell_toll')))
 
     def test_the_forge_suite_runs_on_both_interpreters(self):
         code, output = run_lane(suite='tests.audio_forge')
