@@ -151,4 +151,4 @@ def life(P, ctx):
 def light_pools(P, ctx):
     from tracks import machine_reign_dress_pit as pit
     from tracks import machine_reign_dress_axis as axis
-    return pit.pit_light_pools(P, ctx) + axis.story_pools(P, ctx)
+    return pit.pit_light_pools(P, ctx) + axis.story_pools(P, ctx) + axis.puddle_pools(P, ctx)

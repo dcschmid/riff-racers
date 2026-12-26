@@ -13910,6 +13910,166 @@
    "radius": 22,
    "intensity": 1.5,
    "priority": 2.0
+  },
+  {
+   "position": [
+    -345.23,
+    22.7,
+    243.38
+   ],
+   "color": [
+    0.72,
+    0.84,
+    1
+   ],
+   "radius": 5.7,
+   "intensity": 0.4,
+   "priority": 1.4,
+   "music": {
+    "energy": 0.0,
+    "pulse": 0.0
+   },
+   "puddle": 70
+  },
+  {
+   "position": [
+    -382.21,
+    23.29,
+    121.61
+   ],
+   "color": [
+    0.72,
+    0.84,
+    1
+   ],
+   "radius": 4.0,
+   "intensity": 0.4,
+   "priority": 1.4,
+   "music": {
+    "energy": 0.0,
+    "pulse": 0.0
+   },
+   "puddle": 87
+  },
+  {
+   "position": [
+    -539.72,
+    29.38,
+    90.79
+   ],
+   "color": [
+    0.72,
+    0.84,
+    1
+   ],
+   "radius": 4.0,
+   "intensity": 0.4,
+   "priority": 1.4,
+   "music": {
+    "energy": 0.0,
+    "pulse": 0.0
+   },
+   "puddle": 105
+  },
+  {
+   "position": [
+    -434.88,
+    13.6,
+    -268.23
+   ],
+   "color": [
+    0.72,
+    0.84,
+    1
+   ],
+   "radius": 4.0,
+   "intensity": 0.4,
+   "priority": 1.4,
+   "music": {
+    "energy": 0.0,
+    "pulse": 0.0
+   },
+   "puddle": 154
+  },
+  {
+   "position": [
+    -317.75,
+    12.3,
+    -155.79
+   ],
+   "color": [
+    0.72,
+    0.84,
+    1
+   ],
+   "radius": 6.7,
+   "intensity": 0.4,
+   "priority": 1.4,
+   "music": {
+    "energy": 0.0,
+    "pulse": 0.0
+   },
+   "puddle": 178
+  },
+  {
+   "position": [
+    -269.54,
+    12.3,
+    -327.06
+   ],
+   "color": [
+    0.72,
+    0.84,
+    1
+   ],
+   "radius": 5.9,
+   "intensity": 0.4,
+   "priority": 1.4,
+   "music": {
+    "energy": 0.0,
+    "pulse": 0.0
+   },
+   "puddle": 201
+  },
+  {
+   "position": [
+    -246.59,
+    12.21,
+    -367.39
+   ],
+   "color": [
+    0.72,
+    0.84,
+    1
+   ],
+   "radius": 4.0,
+   "intensity": 0.4,
+   "priority": 1.4,
+   "music": {
+    "energy": 0.0,
+    "pulse": 0.0
+   },
+   "puddle": 229
+  },
+  {
+   "position": [
+    -186.46,
+    7.97,
+    -326.37
+   ],
+   "color": [
+    0.72,
+    0.84,
+    1
+   ],
+   "radius": 4.4,
+   "intensity": 0.4,
+   "priority": 1.4,
+   "music": {
+    "energy": 0.0,
+    "pulse": 0.0
+   },
+   "puddle": 237
   }
  ]
 }

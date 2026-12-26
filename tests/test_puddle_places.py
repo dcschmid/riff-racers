@@ -51,6 +51,13 @@ class PuddlePlaces(unittest.TestCase):
         puddle = next(p for p in json.loads((ROOT / 'game/content/foundation/weather.json').read_text())['puddles']['machine_reign'] if p['node'] == 154)
         self.assertGreaterEqual(puddle['lateral'] - puddle['radius'], 6.9)
 
+    def test_the_thunderforge_puddles_in_the_fast_bends_stay_off_the_line(self):
+        """T04-T14, races in the real engine (twelve karts, four laps, the same thirteen seeds) in heavy rain: 159 hard wall hits with puddles 87, 105, 229 and 237 at 5.0 to 5.5 m from the middle (radius 2.7 to 3.7), 20 with 87, 105 and 229 on
+        the edge and 237 half way in. A puddle pulls a kart to its wetter side: a kart that runs wide grazes the INNER edge and is pulled out into the wall. 87 did that to nine of ten karts that aquaplaned there."""
+        puddles = {p['node']: p for p in json.loads((ROOT / 'game/content/foundation/weather.json').read_text())['puddles']['machine_reign']}
+        for node, side, edge in ((87, -1, 6.5), (105, 1, 6.9), (229, -1, 5.6), (237, -1, 4.2)):
+            self.assertGreaterEqual(round(side * puddles[node]['lateral'] - puddles[node]['radius'], 3), edge, node)
+
     def test_a_puddle_on_a_slope_is_reported(self):
         weather = json.loads((ROOT / 'game/content/foundation/weather.json').read_text())
         weather['puddles']['iron_chorus'][-1]['node'] = 153

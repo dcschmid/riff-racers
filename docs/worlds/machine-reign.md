@@ -130,7 +130,7 @@ Measured: the lap probe gives the same times, speeds and line at all 210 gate li
 climb, now 7.5 % steep by the measure of the planner, which allows 7 %: water runs off there), node 242 (the bend of the Thunder Run) and node 257 (the last bend, six nodes behind `thunder_boost`). Nine engine races each in the rain (twelve karts, four laps, the
 same seeds): 126 hard wall hits with them, 43 without. The planner's rules leave no harmless place for a replacement. Puddle 229 now fills first (`thr` 0.26, the part of puddle 50), so light rain still shows standing water. Three more
 went the same day: 62 in the bend of the bridge plateau (8 hard hits in 18 races with it, 1 in nine without), 161 before the hammers and 219 in the second hairpin (32 of the 40 hits that were left in nine races). Eight puddles
-are left, the fewest `weather_content.py` allows: 70, 87, 105, 154, 178, 201, 229, 237. `tests/test_puddle_places.py` holds the six nodes, `weather_content.py` the slope limit on every track.
+are left, the fewest `weather_content.py` allows: 70, 87, 105, 154, 178, 201, 229, 237. (T04-T14 moved four of them outward and lets 178 fill earlier, see below.) `tests/test_puddle_places.py` holds the six nodes, `weather_content.py` the slope limit on every track.
 
 Puddle 154 (end of the Forge Drop, T04-T03 follow-up) cannot go, eight is the minimum, and every free node of the planner lies in a bend that already threw karts out. It moved to the very edge of the road instead and became smaller:
 8.2 m from the middle with a radius of 1.2 m (was 4.64 / 2.8). Karts pass there at 35 m/s up to 6.2 m from the middle, and most of those that graze the water end in the wall. Hard hits behind it in engine races in the rain: 6 in nine
@@ -391,6 +391,58 @@ Twelve service places on one level, with a floor of steel. The lane, the bays, t
 Known and left alone: in the painted number 11 the second digit touches the white lane line, because `circuit_features.py` (shared by all five tracks) spaces the digits by 1.25 m. The shield over bay 11 reads correctly.
 
 Checks: `tests/test_thunderforge_pitlane.py` (slots, karts, no collider, floor, shields, end caps, platforms, lights), `tests/thunderforge_pit.lua`, `tools/validation/pit_lane_probe.lua` (twelve drivers at once, stagger, storm, re-entry, faults).
+
+## Surfaces, weather and readability (Sprint 6 T04-T14, 2026-12-26)
+
+No second weather engine, no new grip number, no shader change: this pass maps what takes grip on the track and makes each of those places visible before a kart gets there.
+
+| What is under the kart | Where | Grip | How the driver sees it |
+|---|---|---|---|
+| road after the weather | everywhere; `weather.json` ladder `clear` ... `heavy_rain`, storm scenario, wettest road 1.0 | falls with the wetness | the asphalt darkens and shines in patches, rain, spray, HUD forecast |
+| standing water, 8 puddles | nodes 70, 87, 105, 154, 178, 201, 229, 237 | aquaplaning above 17 m/s | an electric white glint (this pass) |
+| Steam Vents (H2) | nodes 118, 124, outer edge | .6, traction .75 while they blow | hatched field, beacon and lit slots 2 s before, smoke |
+| Stormwalk wind (H4) | on the Stormwalk Connector | unchanged, carries 4.8 m/s sideways | arrows, windsocks, streaks 2 s before |
+| kerb, shoulder deck, ground | beside the road, one class `offroad` for the handling | unchanged, lower top speed | orange and white edge line, kerb |
+| steel of the cuts (`metal_routes`), bridge deck, ramps, pit lane | `track/material.lua` | unchanged (the pit lane has its own pace) | own colours; sound and sparks differ |
+
+There are no `grip_zones`. **Snow and daylight do not exist on this track** (a night of storm, rain ladder), so they are no test cases.
+
+**Water was invisible.** On the anthracite road standing water was dark on dark: its contrast to the wet road was 1.3 : 1 from the chase camera 35 m before it. Every puddle now has a light of its own in the electric white of the floodlights
+(`machine_reign_dress_axis.puddle_pools`, field `puddle` in `light_pools`), .3 m over the road and as wide as its water; the road shader mirrors a light in standing water three times as strongly as in wet asphalt. Contrast from the same place now 1.6 to 5.1 : 1 (median 1.8),
+from the eye 52 m before it 1.4 to 3.6 : 1 (median 2.2, was 1.4). It is a glint, not a sign. The light follows the fill of its puddle: a dry road, an empty puddle and the tiers without road reflections (LOW, PERFORMANCE) keep exactly the lights they had. There the shader lifts the water itself (2.4 : 1, unchanged).
+In heavy rain it shines from 50 m before the water on HIGH and 35 m on MEDIUM; in rain with fog the median is 1.6 : 1 at 35 m and 2.1 : 1 at 20 m. The price: the shader lights the road with six lamps at a time (four on MEDIUM), so near a puddle a farther lamp goes out earlier; no warning beacon nearer than 55 m.
+
+**Fog and warnings needed no change.** The edge lines stand out from the asphalt in dense fog and in rain with fog by 4 : 1 or more up to 45 m and about 2 : 1 at 80 to 100 m, at 720p and at 800p. The warning of each of the eleven road hazards is at least 1.5 times as bright as the same place at rest (chase camera, 32 m before it), dry, in
+dense fog and in heavy rain, on HIGH and on PERFORMANCE; the shapes, the beacons and the timing are the same on every tier.
+
+**Four puddles threw karts into the wall.** A puddle pulls a kart toward its wetter side. Karts that run wide in a wet bend grazed the INNER edge of the water and were pulled out into the barrier. In heavy rain that happened at 87 and 105 above all, which are full
+only then; the older test races ran in plain rain, where 87 is two thirds full and 105 one third. 87, 105 and 229 moved to the edge of the road and became smaller, as puddle 154 did in T04-T03; 237 moved half way.
+
+**But rain has to be felt** (owner). With all five fast puddles on the edge a race in plain rain had 1.4 aquaplanings left for twelve karts. So 178, on the line of the field at 23 m/s, fills in plain rain already (it only did in a downpour) and is the slide everybody has to catch, almost never with a wall behind it. 70 stays where it was.
+237 is the one with a price: a kart that runs wide on the Thunder Run often pays with the wall. All three shine well before the kart gets there.
+
+| Puddle | was (lateral / radius / `thr`) | is | inner edge | role |
+|---|---|---|---|---|
+| 87 | -5.37 / 3.66 / .72 | -8.0 / 1.5 / .72 | 6.5 m | defused |
+| 105 | 5.25 / 2.94 / .77 | 8.4 / 1.5 / .77 | 6.9 m | defused |
+| 229 | -5.54 / 2.74 / .26 | -7.2 / 1.6 / .26 | 5.6 m | defused |
+| 237 | -5.04 / 3.24 / .86 | -6.4 / 2.2 / .60 | 4.2 m | punishes a wide line, from plain rain on |
+| 178 | -5.54 / 3.35 / .81 | -5.54 / 3.35 / .60 | 2.2 m | the slide of every lap, from plain rain on |
+
+Races in the real engine, twelve karts, four laps, the same seeds; per race:
+
+| | aquaplanings | hard wall hits | of them behind a puddle | race time |
+|---|---|---|---|---|
+| heavy rain, before (13 races) | 45.6 | 12.2 | 10.6 | 419.7 s |
+| heavy rain, all five on the edge (13) | 24.8 | 1.0 | .5 | 414.9 s |
+| **heavy rain, now (13)** | 29.2 | 1.5 | .4 | 412.0 s |
+| plain rain, before (18) | 7.4 | .8 | .1 | 400.5 s |
+| plain rain, all five on the edge (18) | 1.4 | .9 | 0 | 399.4 s |
+| **plain rain, now (18)** | 36.8 | 1.2 | .9 | 399.2 s |
+
+No kart had to be put back on the track in the 31 races of the state now. In plain rain about one aquaplaning in four at 237 ends in the wall, at 178 one in 130.
+
+Checks: `tests/thunderforge_surfaces.lua` (weather ladder, every source of grip loss, the places of the puddles, 178 on the line and full in plain rain, one light per puddle, what `lighting.lua` shows at 50 m), `tests/test_puddle_places.py` (the edges).
 
 ## Audio
 
