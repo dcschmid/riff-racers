@@ -489,7 +489,7 @@ Acceptance of the whole Sprint 6 Thunderforge work (T04-T00..T15) against the st
 
 **Known, not changed here.**
 
-* The front end of a ramp cheek (`track_geometry.ramp_supports`) starts where the plank is 0.72 m high and is 1.0 m high itself: a kart that rides up closer than about 1 m to the edge of the plank hits it head-on, up to its full speed (node 187: 4 of the 26 contacts). It is the same on all masonry ramps of World 1; a change is an asset build of all five tracks.
+* **Fixed on 2026-12-26, see [Ramp edges, shortcut lanes and bay numbers](metal-world-1.md#ramp-edges-shortcut-lanes-and-bay-numbers-2026-12-26).** The front end of a ramp cheek (`track_geometry.ramp_supports`) started where the plank is 0.72 m high and was 1.0 m high itself: a kart that rode up closer than about 1 m to the edge of the plank hit it head-on, up to its full speed (node 187: 4 of the 26 contacts). It was the same on all masonry ramps of World 1.
 * The section banner of nodes 55 to 83 still says BROKEN BRIDGE, the place; the signs name the route STORMWALK.
 * No human has driven the finished track in this pass.
 

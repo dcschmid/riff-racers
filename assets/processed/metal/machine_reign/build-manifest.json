@@ -145,11 +145,11 @@
   "props_sha256": "08443287beb342e7560007490ba65ba4b36263a4b7c4da6456c379bc1c83b9b3",
   "generator_sha256": "fc834f0af98e6f7ea72c326feb6208e1b814aa4ae56376cc86074fe17bbeb1a4",
   "modules_sha256": {
-    "circuit_features": "88510e2f5355cdf9f495a4bd27e73117b11077aedd5f4ac50920af58f6296458",
+    "circuit_features": "7e12ea0f518ab1d6ce6bad4e94c27f0f1773940ac16c4fe002e011e08ba81296",
     "circuit_chunks": "7035600792a18bbb0ae6c3a0dfb61073429fbf002ce6b4d28af9819dd7843de9",
     "circuit_wear": "1a06c996f1f9a618e0a3e033347e4abc35f05d006d5ef0f9325e6e3712faf1c5",
     "circuit_masonry": "455699ac055daf9dc67fe2e2a10f6c721f452c11f9c40980b8577276aad75c94",
-    "track_geometry": "55333feb0636db529143082c3ebb5b52de7a25a7a206b9d8ef39a26da12f1bf1"
+    "track_geometry": "14445f703216e53d8b490ca5fda0d0d841546290cf65b7ce18afa943c5e54af2"
   },
   "chunk_triangles": {
     "c01_start": 137274,

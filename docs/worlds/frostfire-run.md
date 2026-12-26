@@ -92,6 +92,8 @@ are clear of the Low Road; the crystals at the Glacier Cut mouths stand beside t
 * **Pit lane funnel** (`taper` in `frostfire_run_pit.py`): the apron opens over 16 m before bay 01 and closes over 12 m behind bay 12 instead of a step ([pitstop.md](../pitstop.md)).
 * **Pit cost of the AI** 18.0 s instead of 14.5 s ([pit-strategy.md](../pit-strategy.md)), measured.
 
+**2026-12-26:** the steel floor and the raised kerbs of the Glacier Cut end at the edge of the asphalt (`palette.merge_paint`), and the cheeks of the Valhalla kickers and of the Hellfire Leap no longer stop a kart that rides at the plank edge, see [Ramp edges, shortcut lanes and bay numbers](metal-world-1.md#ramp-edges-shortcut-lanes-and-bay-numbers-2026-12-26).
+
 ## Audio
 
 `game/content/audio/worlds/frostfire_run.json`: eight zones keyed by the section ids (`pit start fang split maw rift collapse valhalla`), wind layers (high and gust) over everything, thirteen emitters (cavern drone in the Maw, fire crackle at braziers and lava, steam, wind gusts, distant and stage crowds), accents per section and a Hellfire Leap route cue. Music: Mureka

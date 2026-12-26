@@ -207,7 +207,8 @@ def features(ctx):
                      masonry='steel', kerb_a=[.95, .74, .10], kerb_b=[.07, .07, .08], corridor_floor=[.15, .17, .23], corridor_sill=[.34, .38, .48], corridor_seam=[.07, .08, .12],
                      route_mark=[.95, .74, .10], route_glow=[1.0, .66, .16], plate_bolt=[.50, .56, .66], plate_light=[.32, .38, .50], approach=[.22, .25, .33],
                      ramp_body=[.14, .16, .22], ramp_safe=[.30, .70, 1.0], ramp_risk=[1.0, .30, .08], ramp_edge_normal=[.30, .70, 1.0], ramp_edge_risk=[1.0, .34, .09],
-                     hazard_gold=[1.0, .34, .08], hazard_field=[.07, .07, .11]))
+                     hazard_gold=[1.0, .34, .08], hazard_field=[.07, .07, .11],
+                     merge_paint=True))          # where a corridor lies on the asphalt its lane is painted, no steel plates and raised kerbs on the road (as on Thunderforge, Sprint 6 T04-T15)
 
 
 from tracks.frostfire_run_dress import dress, life, light_pools      # noqa: E402  (scenery, animated life and light pools)

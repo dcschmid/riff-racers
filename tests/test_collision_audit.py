@@ -81,7 +81,7 @@ class CollisionAuditTest(unittest.TestCase):
 
     def test_every_ramp_has_cheeks_under_the_budget(self):
         cheeks = ramp_supports(self.track)
-        self.assertEqual(len(cheeks), 2 * len(self.track['ramps']), 'one cheek wall inside each plank edge of every ramp')
+        self.assertEqual(len(cheeks), 4 * len(self.track['ramps']), 'per ramp: a cheek inside each plank edge and its oblique front')
         collection = (ROOT / audit.track_paths.for_id(TRACK).collection).read_text()
         self.assertLessEqual(collection.count('embedded_instances'), 1400, 'the collider budget of the generated scene (validate.py counts every instance of the collection)')
 
@@ -175,7 +175,7 @@ class ThunderforgeAuditTest(unittest.TestCase):
     def test_the_shortcut_mouths_are_painted_not_pasted(self):
         """The steel architecture is on, so a corridor floor is not drawn on the main road and the ramps have cheeks."""
         self.assertEqual(self.track['palette'].get('masonry'), 'steel')
-        self.assertEqual(len(ramp_supports(self.track)), 2 * len(self.track['ramps']))
+        self.assertEqual(len(ramp_supports(self.track)), 4 * len(self.track['ramps']))
         for key in ('ramp_safe', 'ramp_risk', 'route_mark', 'kerb_a', 'corridor_floor'):
             self.assertIn(key, self.track['palette'])
 
@@ -352,7 +352,7 @@ class FrostfireAuditTest(unittest.TestCase):
         self.assertEqual(pal.get('masonry'), 'steel')
         self.assertGreater(pal.get('deck_lift', 0), .015)
         self.assertTrue(pal.get('frost_blend'))
-        self.assertEqual(len(ramp_supports(self.track)), 2 * len(self.track['ramps']))
+        self.assertEqual(len(ramp_supports(self.track)), 4 * len(self.track['ramps']))
         for key in ('ramp_safe', 'ramp_risk', 'route_mark', 'kerb_a', 'corridor_floor'):
             self.assertIn(key, pal)
         for route in self.track['shortcuts']:
@@ -509,7 +509,7 @@ class IronChorusAuditTest(unittest.TestCase):
 
     def test_the_shortcut_mouths_and_the_ramps_are_built_in_steel(self):
         self.assertEqual(self.track['palette'].get('masonry'), 'steel')
-        self.assertEqual(len(ramp_supports(self.track)), 2 * len(self.track['ramps']))
+        self.assertEqual(len(ramp_supports(self.track)), 4 * len(self.track['ramps']))
         for key in ('ramp_safe', 'ramp_risk', 'route_mark', 'kerb_a', 'corridor_floor', 'hazard_gold'):
             self.assertIn(key, self.track['palette'])
         widths = [p['width'] for p in self.track['points']]
@@ -638,7 +638,7 @@ class RazorlineAuditTest(unittest.TestCase):
 
     def test_the_fork_and_the_ramps_are_built_in_steel(self):
         self.assertEqual(self.track['palette'].get('masonry'), 'steel')
-        self.assertEqual(len(ramp_supports(self.track)), 2 * len(self.track['ramps']))
+        self.assertEqual(len(ramp_supports(self.track)), 4 * len(self.track['ramps']))
         for key in ('ramp_safe', 'ramp_risk', 'route_mark', 'kerb_a', 'hazard_gold'):
             self.assertIn(key, self.track['palette'])
         route = self.track['shortcuts'][0]

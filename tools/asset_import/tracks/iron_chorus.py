@@ -408,6 +408,7 @@ def features(ctx):
                      route_mark=[.95, .74, .10], route_glow=[1.0, .74, .12], plate_bolt=[.52, .54, .60], plate_light=[.36, .38, .45], approach=[.30, .31, .37],
                      ramp_body=[.17, .19, .24], ramp_safe=[.22, .58, 1.0], ramp_risk=[1.0, .26, .07], ramp_edge_normal=[.22, .58, 1.0], ramp_edge_risk=[1.0, .30, .08],
                      hazard_gold=[1.0, .30, .07], hazard_field=[.07, .065, .09],
+                     merge_paint=True,          # where a corridor lies on the asphalt its lane is painted, no steel plates and raised kerbs on the road (as on Thunderforge, Sprint 6 T04-T15)
                      wear_skip=['guitar']))        # the neck is painted as a fretboard by the look: no tyre marks on the strings
 
 

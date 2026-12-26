@@ -6506,7 +6506,8 @@
    0.07,
    0.065,
    0.09
-  ]
+  ],
+  "merge_paint": true
  },
  "landmarks": [
   {

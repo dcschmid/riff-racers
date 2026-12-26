@@ -88,6 +88,25 @@ Gates run on the final tree (2026-10-04): `./tools/validate` (60 Python tests pl
 (no clipping), `input-smoke`, `polish-smoke`, `foundation-smoke` on Iron Chorus, Cathedral and Frostfire (5, 6, 8, 10 and 12
 racers across the difficulty tiers) and the lap probes above. HUD-free engine screenshots of each track were reviewed.
 
+## Ramp edges, shortcut lanes and bay numbers (2026-12-26)
+
+One pass over all five tracks, because each of these changes needs the same rebuild of every track.
+
+* **Ramp edges.** The solid cheeks under a launch ramp (`track_geometry.ramp_supports`) began as an invisible, 1 m high end face where the plank was only 0.72 m high. A kart that rode within about a metre of
+  the plank edge was stopped dead (22 m/s to 0.2 m/s), and so was a kart that passed close beside the ramp. The cheeks now stay `cheek_drop` below the plank, so the collision sphere of a kart whose centre is
+  on the plank never reaches them, and each starts with an oblique front (2.4 m long, about 20 degrees) that leads a kart beside the ramp past it. Four boxes per ramp: left and right cheek, left and right
+  front. The high end is still closed from the side.
+* **Shortcut lanes.** Iron Chorus, Razorline Riot and Frostfire Run now set `palette.merge_paint`, as Thunderforge has done since T04-T15: the steel floor and the raised yellow and black kerbs of a corridor
+  end at the edge of the asphalt, from there the lane is painted. The kerbs had no collider but looked like an obstacle on the road (27, 20 and 35 m).
+* **Bay numbers.** A two-digit number moves toward the lane centre (`circuit_features.pit_markings`), so that it keeps 0.2 m of asphalt to the white lane line. The second digit of "11" was painted onto it.
+
+**Measured in the engine** (`collision_probe.py`, new kinds `ride` and `beside`, all 17 ramps at 14, 22 and 30 m/s). On the plank, 0.6 m and 0.15 m inside each edge: before, all 189 runs hit a cheek; now none
+does. Beside the plank (0.15, 0.4 and 0.7 m outside the edge, 198 runs): the blow across the wall was up to 1.5 times the entry speed, now it is at most 0.53 times. The kart still scrapes along the ramp and
+loses speed there (10 % per contact, the rule for every wall): 4 of 198 runs ended below 3 m/s, before it was 77. Longer, shorter and steeper fronts were computed with the real kart controller and are no better.
+`body` (24 side entries) and `jump` (214 runs) pass on every track. `tests/test_ramp_edges.py` keeps the three rules.
+
+**Not driven:** the lines along the rail of the Backstage Step deck and along the wall of the Iron Leap pit. A kart touches those visible walls there, not the ramp.
+
 ## Known limitations
 
 * Everything above is automated: real Bullet and the shared AI at skill profiles, software rendering under Xvfb. Human

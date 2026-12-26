@@ -6082,6 +6082,7 @@
    0.065,
    0.09
   ],
+  "merge_paint": true,
   "wear_skip": [
    "guitar"
   ]

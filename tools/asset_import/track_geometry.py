@@ -523,25 +523,45 @@ def clear_route_spot(track, route, from_end=False, leg=4.5, clear=5.5, margin=2.
     return None
 
 
+KART_RADIUS, RIDE_HEIGHT = .85, .28      # the kart's collision sphere (game/core/kart/kart.collisionobject) and the height of its centre above the ground (kart/tuning.lua)
+CHEEK_AIR = .06                          # free space between the sphere of a kart that rides on a plank and the cheek under it
+CHEEK_LEAD, CHEEK_TUCK, CHEEK_TOE = 2.4, .85, .12      # the oblique front of a cheek: its length along the ramp, how far it starts inside the plank edge, how high it is
+
+
+def cheek_drop(r):
+    """How far (metres, vertical) the top of a cheek must stay below the plank above it, so that the sphere of a kart riding on the plank never touches it."""
+    return (KART_RADIUS + CHEEK_AIR) / math.cos(math.atan2(r['height'], r['length'])) - RIDE_HEIGHT
+
+
 def ramp_supports(track):
-    """The solid cheeks of every launch ramp of a masonry track (the stone body of tools/blender/circuit_masonry.ramp_bodies): one thin wall inside each edge of the plank, 1 m high, from the
-    point where the visible body is half a metre high to the lip. A kart cannot drive in under the high end of a ramp from the side; the free strip beside a twin ramp keeps its full width
-    (the walls stand inside the plank edges, not beside them), and a kart that enters the ramp from its tail is not touched by them.
-    Boxes directly under the plank stop a riding kart (its sphere reaches lower than the ride height suggests), and walls beside the plank narrowed the centre line of the road: both cost the
-    AI four seconds a lap in the first version of this pass (lap-probe), which is why the walls are what they are."""
+    """The solid cheeks of every launch ramp of a masonry track (the stone body of tools/blender/circuit_masonry.ramp_bodies). Four boxes per ramp: left and right cheek, then their left and
+    right fronts. A cheek is a thin wall just inside the plank edge, up to 1 m high, that ends at the lip; a kart cannot drive in under the high end of a ramp from the side, and the free strip
+    beside a twin ramp keeps its full width (the walls stand inside the plank edges, not beside them).
+    Everything stays `cheek_drop` below the plank (Sprint 6, the ramp edge package): a kart whose centre is on the plank is never stopped, wherever it rides. Until then the cheeks began as a
+    1 m high end face where the plank was only 0.72 m high: invisible, and hit head-on by karts that rode within a metre of the edge (99 of 154 recorded contacts; the other 55 drove beside the
+    plank into the same end face). The front now runs obliquely from under the plank out to the cheek, so that a kart beside the ramp is led past it instead of stopped."""
     if not track.get('palette', {}).get('masonry'):
         return []
     out = []
-    for r in track.get('ramps', []):
+    for r, plank in zip(track.get('ramps', []), ramps(track)):
         px, pz, yaw, base = ramp_frame(track, r)
         length, height = r['length'], r['height']
         cx, cz = px + math.cos(yaw) * r.get('offset', 0), pz - math.sin(yaw) * r.get('offset', 0)
-        start = min(.6, max(0.0, (.5 + .25 - .03) / height)) * length          # distance from the tail where the body is .5 m high
-        run = length - start
-        u = -length / 2 + start + run / 2
+        drop, slope = cheek_drop(r), height / length
+        rise = plank[1] - base + plank[4] / 2 / math.cos(plank[7])              # height of the plank's surface above the road in the middle of the ramp
+        toe = (drop + CHEEK_TOE - rise) / slope                                 # metres along the ramp (0 = its middle) from where a front fits under the plank
+        start = toe + CHEEK_LEAD                                                # here the front meets the cheek
+        run, top = length / 2 - start, min(1.0, rise + start * slope - drop)
+        edge = r['width'] / 2 - .12
+
+        def at(u, off):
+            return cx + math.sin(yaw) * u + math.cos(yaw) * off, cz + math.cos(yaw) * u - math.sin(yaw) * off
         for sign in (-1, 1):
-            off = sign * (r['width'] / 2 - .12)
-            out.append((cx + math.sin(yaw) * u + math.cos(yaw) * off, base + .5, cz + math.cos(yaw) * u - math.sin(yaw) * off, .24, 1.0, run, yaw, 0))
+            x, z = at(start + run / 2, sign * edge)
+            out.append((x, base + top / 2, z, .24, top, run, yaw, 0))
+        for sign in (-1, 1):
+            x, z = at(toe + CHEEK_LEAD / 2, sign * (edge - CHEEK_TUCK / 2))
+            out.append((x, base + CHEEK_TOE - .25, z, .24, .5, math.hypot(CHEEK_LEAD, CHEEK_TUCK), yaw + sign * math.atan2(CHEEK_TUCK, CHEEK_LEAD), 0))
     return out
 
 

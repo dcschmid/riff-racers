@@ -83,7 +83,7 @@ Full report: [../iron-chorus-gameplay-pass.md](../iron-chorus-gameplay-pass.md).
   player's tyres do not hiss on it (`feedback.lua` plays `grate_sizzle` only for a grate without `cue`).
   Measured cost (2026-12-14): 0.07 s on the AI line, 0.14-0.15 s through the middle or the inside per live pass (line probe, 24 m/s, no wall contact); engine lap probe
   86.19 / 78.47 / 69.00 s for novice / normal / expert (I01-T11: 86.08 / 78.07 / 68.71 s), 0 hits, 0 recoveries.
-- **Shortcuts and ramps.** `palette.masonry = 'steel'`: the mouths of the Foundry Lane and the Backstage Bridge are a painted lane that splits off the road (no dark patch), the barrier ends in striped terminals, the Speaker Jump ramps stand on steel bodies with solid cheeks and a repaved, painted approach.
+- **Shortcuts and ramps.** `palette.masonry = 'steel'`: the mouths of the Foundry Lane and the Backstage Bridge are a painted lane that splits off the road (no dark patch), the barrier ends in striped terminals, the Speaker Jump ramps stand on steel bodies with solid cheeks and a repaved, painted approach. Since 2026-12-26 the steel floor and the kerbs of the Foundry Lane end at the edge of the asphalt and the cheeks no longer stop a kart at the plank edge, see [Ramp edges, shortcut lanes and bay numbers](metal-world-1.md#ramp-edges-shortcut-lanes-and-bay-numbers-2026-12-26).
 - **Life.** The gantry crane and the ladle gantry roll on their rails, four pit mechanics turn, the forge gear turns (a negative animation speed used to stand still).
 
 ## Flow pass: grade and width transitions (Sprint 6 I01-T01, 2026-12-11)
