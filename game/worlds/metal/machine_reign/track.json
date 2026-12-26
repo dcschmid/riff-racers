@@ -2492,15 +2492,15 @@
   },
   {
    "id": "stormwalk_wind",
-   "node": 60,
+   "node": 59,
    "side": -1,
    "offset": 0.0,
    "reach": 5.8,
    "width": 5.8,
    "route": "broken_bridge",
-   "x": -271.448,
-   "y": 23.399,
-   "z": 230.41,
+   "x": -268.973,
+   "y": 23.081,
+   "z": 232.884,
    "yaw": -2.35619,
    "kind": "grate",
    "cue": "wind",
@@ -2511,7 +2511,7 @@
    "retract": 0.5,
    "creep": 0.9,
    "open": 1.35,
-   "length": 14.0,
+   "length": 8.0,
    "carry": 4.8
   }
  ],
@@ -5825,9 +5825,9 @@
    "id": "stormwalk_marks_1",
    "asset": "assets/processed/metal/tf-wind-field.glb",
    "position": {
-    "x": -271.448,
-    "y": 23.399,
-    "z": 230.41
+    "x": -268.973,
+    "y": 23.081,
+    "z": 232.884
    },
    "yaw": -2.3562
   },

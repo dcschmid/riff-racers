@@ -1,6 +1,7 @@
--- THUNDERFORGE STORMWALK CONNECTOR (Sprint 6 T04-T06): the crosswind on the climb of the broken bridge (`stormwalk_wind`, a grate with cue `wind` on the route `broken_bridge`). It carries a kart
+-- THUNDERFORGE STORMWALK CONNECTOR (Sprint 6 T04-T06) and its STORM CROSSWIND, hazard H4 of the track (T04-T12): the wind on the climb of the broken bridge (`stormwalk_wind`, a grate with cue `wind` on the route `broken_bridge`). It carries a kart
 -- to the lee side while it blows and touches nothing else; it is announced; it never reaches the main road; and it can be beaten: from the windward side always, from the middle by steering against it.
--- The real-engine confirmation is T04_T06_evidence (gamepad runs and races) and `./tools/defold cut-probe --track machine_reign`.
+-- T04-T12: and it must not spoil the jump behind it. With the first field (14 m long, 4 m before the ramp) a kart that steered back took off sideways and missed the landing on the windward side.
+-- The real-engine confirmation is T04_T06_evidence and T04_T12_evidence (gamepad runs and races) and `./tools/defold cut-probe --track machine_reign`.
 math.atan2=math.atan2 or function(y,x) return math.atan(y,x) end
 local runtime=require 'game.main.runtime'
 local manager=require 'game.core.race.manager'
@@ -74,11 +75,31 @@ for node=route.node-8,route.node+8 do for _,t in ipairs({0,quiet+.2,quiet+1.5,bl
     check(nav.hazard_lane(track,node,0,22,t)==nav.hazard_lane(bare,node,0,22,t),'the lane on the road ignores the wind at node '..node)
 end end
 
--- Driving it: a pad driver (pure pursuit, steering 4 frames late) on a line `lane` m to the left of the middle, at every phase of the cycle.
+-- Where it lies: a driver has 10 m and more to get straight before the ramp, and the hazards before and behind it on the lap are not in reach of the same decision.
 local A,B=route.points[1],route.points[#route.points]; local H=math.atan2(B.x-A.x,B.z-A.z)
+local function chord(x,z) return (x-A.x)*math.sin(H)+(z-A.z)*math.cos(H) end
+local first,last=chord(wind.x,wind.z)-wind.length/2,chord(wind.x,wind.z)+wind.length/2
+local ramp; for _,r in ipairs(track.ramps) do if r.route==route.id then ramp=r end end
+local lip=chord(ramp.frame.x,ramp.frame.z)+ramp.length/2
+check(lip-ramp.length-last>=10,'the wind ends 10 m before the ramp ('..(lip-ramp.length-last)..' m)')
+for _,h in ipairs(track.timed_hazards) do if h~=wind then
+    local before,after=(points[route.node].distance-points[h.node].distance)%track.length,(points[h.node].distance-points[route.exit_node].distance)%track.length
+    check(before>=40 or before>track.length/2 and after>=60,h.id..' is clear of the fork and of the merge ('..before..' m, '..after..' m)')
+    check(not (h.node>=route.node and h.node<=route.exit_node),h.id..' does not stand on the loop beside the bridge: that is the way of whoever does not want the wind')
+end end
+-- The signal is a promise: whoever passes the fork while it is dark meets no gust, from 18 m/s on (the jump needs 16.5 at the lip).
+local dark=0
+for _,speed in ipairs({18,20,22,25,28}) do for t=0,quiet-.01,.05 do for ahead=first-1,last+1,.25 do
+    local k={x=A.x+math.sin(H)*ahead,z=A.z+math.cos(H)*ahead,y=wind.y+(ahead-(first+last)/2)/11+.28,grounded=true}
+    if gimmicks.blow(wind,k,t+ahead/speed)>0 then dark=dark+1 end
+end end end
+check(dark==0,'dark at the fork means a calm crossing ('..dark..')')
+
+-- Driving it: a pad driver (pure pursuit) on a line `lane` m to the left of the middle, at every phase of the cycle. His steering answers `late` frames late: 4 = the pad alone, 12 = a reaction of 200 ms.
 local env=harness.environment(track)
 -- `gate`: drive on until the next gate of the lap is credited (after a fall along the road) and return the seconds, the node of the recovery and whether it fell; lane nil = the main road.
-local function drive(speed,phase,lane,gate)
+-- `held`: the race clock stands still at `phase` (a gust that never ends). The third result of a crossing is where it lands, metres to the left of the middle.
+local function drive(speed,phase,lane,gate,late_by,held)
     local s=runtime.new(world,track,env); manager.start(s.race); manager.step(s.race,3.1)
     local k,d=s.karts[1],s.race.drivers[1]
     for i=2,#s.karts do s.race.drivers[i].finished=true; s.karts[i].x,s.karts[i].z=3000+i*20,3000 end
@@ -88,7 +109,7 @@ local function drive(speed,phase,lane,gate)
     lane=lane or 0
     for n=route.exit_node+1,route.exit_node+8 do line[#line+1]={points[n].x,points[n].z} end
     k.x,k.z,k.y,k.yaw=line[1][1],line[1][2],A.y+.28,H; k.vx,k.vz,k.speed=math.sin(H)*speed,math.cos(H)*speed,speed
-    local out,felt_it,late=nil,false,{}
+    local out,felt_it,late,land=nil,false,{},nil; late_by=late_by or 4
     events.on(s.bus,'special_route_complete',function(q) if q.driver_id==1 then out=true end end)
     for _,name in ipairs({'special_route_failed','recovery'}) do events.on(s.bus,name,function(q) if q.driver_id==1 then out=false end end) end
     events.on(s.bus,'grate_enter',function(q) if q.driver_id==1 then felt_it=true end end)
@@ -113,25 +134,57 @@ local function drive(speed,phase,lane,gate)
         local ts=(tx-A.x)*math.sin(H)+(tz-A.z)*math.cos(H); local w=math.max(0,math.min(1,(ts-22)/8,(56-ts)/6))
         tx,tz=tx+math.cos(H)*lane*w,tz-math.sin(H)*lane*w
         late[#late+1]=util.clamp(util.angle(math.atan2(tx-k.x,tz-k.z)-k.yaw)*2,-1,1)
-        runtime.step(s,{throttle=k.speed<speed and 1 or 0,brake=k.speed>speed+2 and .35 or 0,steer=late[math.max(1,#late-4)],drift=false,jump=false},1/60,false)
+        runtime.step(s,{throttle=k.speed<speed and 1 or 0,brake=k.speed>speed+2 and .35 or 0,steer=late[math.max(1,#late-late_by)],drift=false,jump=false},1/60,false)
+        if held then s.clock.time=phase end
         harness.clamp_walls(track,k,s)
+        if not land and chord(k.x,k.z)>lip+10 and k.grounded then land=(k.x-A.x)*math.cos(H)-(k.z-A.z)*math.sin(H) end
         if gate then if d.next_gate~=route.entry_gate then return t/60,back end
         elseif out~=nil then break end
-        if (k.x-A.x)*math.sin(H)+(k.z-A.z)*math.cos(H)>95 and k.grounded and k.y>B.y and not gate then return true,felt_it end          -- landed on the far side
+        if (k.x-A.x)*math.sin(H)+(k.z-A.z)*math.cos(H)>95 and k.grounded and k.y>B.y and not gate then return true,felt_it,land end          -- landed on the far side
     end
-    return out==true,felt_it
+    return out==true,felt_it,land
 end
-local lee_lost,met,calm=0,0,0
+local lee_lost,met,calm,widest=0,0,0,0
 for _,speed in ipairs({22,25}) do for phase=0,wind.period-.01,.6 do
     local over,felt_it=drive(speed,phase,wind.side*1.2)
     check(over,'on the windward side the bridge is always crossed ('..speed..' m/s, phase '..phase..')')
     over=drive(speed,phase,0)
     check(over,'a driver in the middle who steers against the gust gets over ('..speed..' m/s, phase '..phase..')')
-    over,felt_it=drive(speed,phase,-wind.side*1.2)
+    over,felt_it=drive(speed,phase,-wind.side*1.6)
     if felt_it then met=met+1; if not over then lee_lost=lee_lost+1 end else calm=calm+1; check(over,'without a gust the lee side holds, too ('..speed..' m/s, phase '..phase..')') end
 end end
 check(met>=6 and calm>=6,'both happen: a gust on the deck ('..met..') and a calm crossing ('..calm..')')
 check(lee_lost>=met*.3,'on the lee side the gust is a real risk ('..lee_lost..' of '..met..' lost)')
+-- The same with the reaction of a human, and the landing behind the jump: the deck ends 2.9 m from the middle.
+for _,speed in ipairs({18,22,25}) do for phase=0,wind.period-.01,.4 do for _,lane in ipairs({0,wind.side*1.2}) do
+    local over,felt_it,land=drive(speed,phase,lane,nil,12)
+    local at='('..speed..' m/s, phase '..phase..', lane '..lane..')'
+    check(over,'with 200 ms of reaction the bridge is crossed '..at)
+    if felt_it then widest=math.max(widest,math.abs(land or 9)) end
+end end end
+check(widest<=2.4,'a gust still leaves the landing on the deck, half a metre from its edge at least ('..widest..' m from the middle)')
+-- All hazards at once is worse than any real moment; on the bridge that is a gust that never ends (the road is in tests/thunderforge_coils.lua).
+for _,speed in ipairs({18,22,25}) do for _,lane in ipairs({0,wind.side*1.2}) do for _,late_by in ipairs({4,12}) do
+    local over,felt_it=drive(speed,blowing,lane,nil,late_by,true); check(over and felt_it,'an endless gust still lets a kart through ('..speed..' m/s, lane '..lane..', '..late_by..' frames late)')
+end end end
+-- The race AI does not know the wind and holds the middle: it must get over and hit the landing, whenever it comes. With the first field 45 of 107 gusts threw a kart off, 119 of 120 of them on the landing.
+local gusts=0
+for _,speed in ipairs({21,23,24.5}) do for phase=0,wind.period-.01,.3 do
+    local s=runtime.new(world,track,env,{difficulty='legendary_set',seed=731,telemetry=false}); manager.start(s.race); manager.step(s.race,3.1)
+    local id=2; local k,d,ai=s.karts[id],s.race.drivers[id],s.ai[id]
+    for i=1,#s.karts do if i~=id then s.race.drivers[i].finished=true; s.karts[i].x,s.karts[i].z=3000+i*20,3000 end end
+    d.next_gate,d.last_gate=route.entry_gate,route.entry_gate-1; s.clock.time=phase
+    k.x,k.z,k.y,k.yaw=A.x-math.sin(H)*3,A.z-math.cos(H)*3,A.y+.28,H; k.vx,k.vz,k.speed=math.sin(H)*speed,math.cos(H)*speed,speed; k.grounded=true
+    ai.route,ai.route_state,ai.route_since=route,nil,s.clock.time
+    local out,gust
+    events.on(s.bus,'special_route_complete',function(q) if q.driver_id==id then out=true end end)
+    for _,name in ipairs({'special_route_failed','recovery'}) do events.on(s.bus,name,function(q) if q.driver_id==id and out==nil then out=false end end) end
+    events.on(s.bus,'grate_enter',function(q) if q.driver_id==id then gust=true end end)
+    for t=1,60*9 do runtime.step(s,nil,1/60,true); harness.clamp_walls(track,k,s,id); if out~=nil then break end end
+    if gust then gusts=gusts+1 end
+    check(out==true,'the race AI gets over the bridge ('..speed..' m/s, phase '..phase..', gust '..tostring(gust)..')')
+end end
+check(gusts>=12,'and it met the gust often enough to say so ('..gusts..')')
 -- A fall is never a way around the loop: the kart rolls on through the gorge below it and used to come back 100 m further along (1.2 to 2 s faster than on the road). `fall_node` ends that.
 check(route.fall_node and route.fall_node>route.node and route.fall_node<route.node+(route.exit_node-route.node)/2,'the route names the node a fall is set back to, in the first half of the loop')
 for _,speed in ipairs({22,25}) do
@@ -162,4 +215,4 @@ do
     check(session.routes[1].fell==nil,'a new gate ends it')
     for _,q in ipairs(track.shortcuts) do check(q.id==route.id or q.fall_node==nil,'only the bridge has the field') end
 end
-print('THUNDERFORGE STORMWALK PASS: '..checks..' checks; on the lee side the gust takes '..lee_lost..' of '..met)
+print('THUNDERFORGE STORMWALK PASS: '..checks..' checks; on the lee side the gust takes '..lee_lost..' of '..met..', '..gusts..' gusts met by the AI, landing at most '..string.format('%.1f',widest)..' m off the middle')

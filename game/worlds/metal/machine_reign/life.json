@@ -640,9 +640,9 @@
   "id": "stormwalk_gust",
   "asset": "tf-wind-gust",
   "position": [
-   -267.559,
-   23.399,
-   226.52
+   -265.084,
+   23.081,
+   228.995
   ],
   "yaw": -0.7854,
   "environment_animation": {

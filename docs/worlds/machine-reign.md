@@ -226,15 +226,24 @@ Shortcut B. The place and the id (`broken_bridge`, nodes 56 -> 81, entry gate 7)
 
 | | |
 |---|---|
-| Place | the climb, 34 to 48 m behind the fork, over the whole deck; it ends before the ramp and never touches the road |
+| Place | the foot of the climb, 33.5 to 41.5 m behind the fork (until T04-T12: 34 to 48 m), over the whole deck; it ends 10.5 m before the ramp and never touches the road |
 | Clock | 6.0 s (12 beats): quiet 1.8 s, warning 2.0 s, then the gust for 2.2 s |
 | Effect | carries the kart sideways to the driver's left (lee side) at up to 4.8 m/s, eased in and out by the clock and over 3 m at both ends. Grip, steering, speed and tyres are untouched: a kart on the right half of the deck, or one that steers against it, stays on |
 | Warning | two windsocks hang when it is quiet, rise during the warning and stand out while it blows; three white arrows above the name board and two red-orange bars on the posts light up with the warning; pale streaks cross the deck during the gust. The deck has red-orange rungs and white arrows where it blows |
 | A fall | the kart rolls on through the gorge below the loop; the route field `fall_node` (`core/track/routes.lua`, 66 m behind the fork) sets it back to the start of the loop. Without it the recovery took the point nearest the kart and a fall was 1.2 to 2 s faster than the road; now it costs 1.8 to 2.7 s against the road |
 | Sound | none of its own; the storm of the zone is the bed (`ambience.lua`) |
 
-Code: `gimmicks.blow` (strength at a place and time), `zones.grates` (moves the kart), `core/ai/navigation.lua` and `revenge.lua` skip hazards on a route, because their lanes are measured from the road. The AI does not see the wind: some of its karts fall, that is intended.
-Validator (`check_wind` in `tools/validation/expanded.py`): a wind stands on the deck of a shortcut, before its ramp and away from the main road, only carries (no grip, no penalty), and is not stronger than a kart can hold.
+Code: `gimmicks.blow` (strength at a place and time), `zones.grates` (moves the kart), `core/ai/navigation.lua` and `revenge.lua` skip hazards on a route, because their lanes are measured from the road. The AI does not see the wind and holds the middle, where it gets over.
+Validator (`check_wind` in `tools/validation/expanded.py`): a wind stands on the deck of a shortcut, ends at least 10 m before its ramp and stays away from the main road, only carries (no grip, no penalty), and is not stronger than a kart can hold.
+
+**Hazard H4, Storm Crosswind (Sprint 6 T04-T12, 2026-12-26).** This wind is the fourth hazard of the track; there is no second one. The check of T04-T12 found that it spoiled the jump behind it: the field was 14 m long and ended 4 m before the ramp, so a kart that steered back
+against the gust was still going sideways at the lip, flew slantwise and missed the landing on the windward side. In engine races 119 of 120 falls of the race AI were of that kind, none of them at the edge the wind blows to; a gamepad driver in the middle with 200 ms of reaction landed up
+to 2.4 m off the middle (the deck ends at 2.9 m) and fell once in four runs in heavy rain. Now the field is 8 m long at the same strength and clock and 18.5 m lie between its end and the lip.
+
+* The middle and the windward half are safe at 18 to 25 m/s, also with 200 ms of reaction and even if the gust never ended. The left edge (1.6 m off the middle and more) stays the risk.
+* The signal is a promise: whoever passes the fork while it is dark meets no gust (from 18 m/s on; the jump needs 16.5 m/s at the lip).
+* Different from H1 to H3: the coils and the hammers cost speed, the steam takes grip and pushes away from a wall. The wind takes neither speed nor grip and pushes toward an open edge, and it stands on a shortcut: whoever does not want it takes the loop, where no other hazard stands.
+* Every warning is a picture (arrows, bars, windsocks, streaks, painted rungs), also on the lowest graphics level, in heavy rain and in dense fog.
 
 **Dressing.** `tf-stormwalk-truss` replaces the first straight truss, whose front cross beams hung 0.7 to 1.0 m above the climbing deck so that karts drove through them. The new one follows the slope, its beams lie under the deck, and its lee side is torn off: that is where the wind throws you. `tf-stormwalk-landing` replaces the second one, whose left side hid the karts on the loop from 46 to 25 m before the merge; it is open on that side, and from 33 m on every kart beside you is in full view. `tf-wind-field` marks the deck, `tf-wind-lamp`, `tf-wind-sock` and `tf-wind-gust` are animated by the clock of the hazard (`life.lua`). No colliders.
 

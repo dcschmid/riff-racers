@@ -1,4 +1,4 @@
-"""Sprint 6 T04-T06: the Stormwalk Connector, shortcut B of Thunderforge (route id `broken_bridge`) and its crosswind (`stormwalk_wind`). The behaviour is proved by tests/thunderforge_stormwalk.lua,
+"""Sprint 6 T04-T06 and T04-T12: the Stormwalk Connector, shortcut B of Thunderforge (route id `broken_bridge`) and its Storm Crosswind, hazard H4 (`stormwalk_wind`). The behaviour is proved by tests/thunderforge_stormwalk.lua,
 tests/hazard_contract.lua and tests/audio_hazard_cues.lua; this file pins the data, the placement, the registration of the modules and the validator rule for a wind."""
 import copy
 import json
@@ -49,7 +49,7 @@ class StormwalkRoute(unittest.TestCase):
         s, v = chord(WIND['x'], WIND['z'])
         self.assertLess(abs(v), .05)
         self.assertGreaterEqual(s - WIND['length'] / 2, 33)
-        self.assertLessEqual(s + WIND['length'] / 2, 49)
+        self.assertLessEqual(s + WIND['length'] / 2, 42, 'the ramp begins at 52 m: 10 m to get straight again (T04-T12)')
         self.assertAlmostEqual(WIND['period'] / .5, round(WIND['period'] / .5), places=6, msg='on the beat of 120 BPM')
 
     def test_the_scene(self):
@@ -61,6 +61,22 @@ class StormwalkRoute(unittest.TestCase):
         gust = next(e for e in LIFE if e['asset'] == 'tf-wind-gust')
         self.assertLess(chord(gust['position'][0], gust['position'][2])[1], -ROUTE['width'] / 2, 'the gust starts beside the deck, on the windward side')
         self.assertAlmostEqual(math.remainder(gust['yaw'] - WIND['yaw'] - math.pi / 2, math.tau), 0, places=3, msg='and crosses it to the lee side')
+
+    def test_the_picture_shows_the_field(self):
+        """The painted rungs and the streaks of the gust lie where the wind blows, not beside it (T04-T12: the field got shorter, the models with it)."""
+        def box(name, axis):
+            data = (ROOT / 'assets/processed/metal' / (name + '.glb')).read_bytes()
+            doc = json.loads(data[20:20 + struct.unpack('<I', data[12:16])[0]])
+            a = [doc['accessors'][p['attributes']['POSITION']] for m in doc['meshes'] for p in m['primitives']]
+            return min(q['min'][axis] for q in a), max(q['max'][axis] for q in a)
+        marks = next(l for l in TRACK['landmarks'] if l['asset'].endswith('tf-wind-field.glb'))
+        self.assertAlmostEqual(math.hypot(marks['position']['x'] - WIND['x'], marks['position']['z'] - WIND['z']), 0, places=2)
+        gust = next(e for e in LIFE if e['asset'] == 'tf-wind-gust')
+        self.assertAlmostEqual(chord(gust['position'][0], gust['position'][2])[0], chord(WIND['x'], WIND['z'])[0], places=2)
+        for name, axis in (('tf-wind-field', 2), ('tf-wind-gust', 0)):
+            lo, hi = box(name, axis)
+            self.assertLessEqual(max(-lo, hi), WIND['length'] / 2 + .3, name + ' is longer than the wind')
+            self.assertGreaterEqual(hi - lo, WIND['length'] - 1.0, name + ' leaves a part of the wind unmarked')
 
     def test_the_merge_is_in_view(self):
         """The truss on the landing side has nothing tall on the side of the loop: its left side hid karts on the loop from 46 to 25 m before the merge."""
@@ -118,6 +134,7 @@ class WindRule(unittest.TestCase):
                 ('a wind on an unknown route', dict(route='nowhere'), 'deck of a shortcut'),
                 ('a wind over the fork', at(20), 'reaches the main road'),
                 ('a wind on the ramp', at(50), 'before the ramp'),
+                ('the first field, 4 m before the ramp', dict(at(41), length=14.0), 'before the ramp'),
                 ('a wind beside the deck', dict(x=WIND['x'] + 6), 'leaves the deck'),
                 ('a wind under the deck', dict(y=WIND['y'] - 5), 'height of the deck'),
                 ('a wind that punishes', dict(penalty=.7), 'no penalty'),

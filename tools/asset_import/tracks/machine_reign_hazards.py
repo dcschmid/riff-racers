@@ -21,9 +21,12 @@
   THE HAMMER (`press`, the straight before the left U-turn, one press on each side, half a cycle apart): the hammer head hangs high with its lamp blinking, comes down, stays down for
     under a second and is hauled up again. Solid; each covers the 8 m next to its wall, so the road always has more than 4 m free and the two together force a gentle S.
 
-  STORMWALK WIND (`grate`, cue `wind`, Sprint 6 T04-T06, on the deck of the Stormwalk Connector, route `broken_bridge`): a crosswind from the open valley on the driver's right, over 14 m of the climb.
+  STORM CROSSWIND (`grate`, cue `wind`, hazard H4, Sprint 6 T04-T06 and T04-T12, on the deck of the Stormwalk Connector, route `broken_bridge`): a crosswind from the open valley on the driver's right, over 8 m of the climb.
     Four beats of warning lamps and lifting windsocks, then a gust carries the kart toward the torn side of the bridge. It takes no grip, no steering and no speed and is never a hit: a driver who keeps
     to the windward side or steers against it gets over, one who lets it happen loses the deck. It stands on the route (`route`, own frame), so the main road never meets it.
+    T04-T12 made it shorter and moved it away from the jump (33.5 to 41.5 m behind the fork, before: 34 to 48): a kart that steered back against the longer gust was still going sideways at the lip, 12 m later, flew
+    slantwise and missed the landing on the WINDWARD side; 119 of 120 falls of the race AI in the engine were of that kind. Now 18.5 m lie between the end of the field and the lip. It also makes the signal a
+    promise: dark at the fork = no gust on the way (from 18 m/s, the jump needs 16.5 at the lip; tests/thunderforge_stormwalk.lua).
 
 The timing, footprints and the AI's dodging are the shared gimmicks (game/core/track/gimmicks.lua); the hardware here is what you read from the road: the frame, the hammer, the vent stack and
 its grate, the coil and its bolt, the ledge and its rocks, the blinking beacons. The visuals sample the same race clock as the gameplay (environment/life.lua). Painted footprints are drawn by
@@ -53,10 +56,10 @@ SWEEP_OUT = math.radians(60)
 SWEEP_FAN = math.radians(66)   # the angle of the fan tf-sweeper-warn
 SWEEP_HUB_IN = 2.75
 SWEEP_ALONG = 4.25
-# The wind of the Stormwalk Connector: where it blows (metres along the chord of the route: middle and length; the climb of the deck, clear of the mouth, of the main road and of the ramp) and how.
+# The wind of the Stormwalk Connector: where it blows (metres along the chord of the route: middle and length; the foot of the climb, as near to the fork as the main road allows, so that a driver is straight again at the ramp) and how.
 # `side` -1: it comes from the driver's right; `carry` m/s sideways at full strength (tools/validation and tests/thunderforge_cuts.lua hold the limits); `open` rad: how far the windsocks lift.
-WIND_AT = 41.0
-WIND = dict(kind='grate', cue='wind', period=round(12 * BEAT, 3), telegraph=round(4 * BEAT, 3), strike=.5, extended=1.2, retract=.5, creep=.9, open=1.35, length=14.0, carry=4.8)
+WIND_AT = 37.5
+WIND = dict(kind='grate', cue='wind', period=round(12 * BEAT, 3), telegraph=round(4 * BEAT, 3), strike=.5, extended=1.2, retract=.5, creep=.9, open=1.35, length=8.0, carry=4.8)
 REACH = dict(steam=7.5, arc=7.0, rock=8.0, hammer=8.0)
 
 # hardware measured from the modules (assets/blender/metal/README.md, "Thunderforge hazard kit")

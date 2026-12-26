@@ -21,7 +21,7 @@ telemetry, results, saves). Distances are metres along the chord from the fork (
   chord s   0 ... 12     mouth: flared entry on the road level, gate at 10.2 m
            16 / 24       two small kinks away from the safe loop (the technical line), deck still flush with the road
            30 ... 52     the climb onto the bridge deck (2 m above the plateau)
-           34 ... 48     the crosswind, on a cycle of 6 s
+           33.5 ... 41.5 the crosswind (hazard H4), on a cycle of 6 s
            52 ... 60     the ramp (1.9 m high), lip at 60: the end of the intact bridge
            60 ... 80     THE GAP, 20 m of nothing: the collapsed bays of the bridge, the gorge is 22 m deep under it
            80 ... 96     landing platform, flat, the deck height, 1.9 m below the lip; under its front edge the ABUTMENT, a wall down to the gorge

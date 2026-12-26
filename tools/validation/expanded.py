@@ -220,8 +220,8 @@ def check_wind(h, track, need):
         need(abs(deck - y) <= 1.2, f'{name}: the wind field is not at the height of the deck')
         for side in (-1, 1):
             need(road_distance(track, x + fz * side * h['width'] / 2, z - fx * side * h['width'] / 2) >= 1.5, f'{name}: the wind reaches the main road')
-    need(all(r.get('route') != route['id'] or math.hypot(route['points'][r['point']]['x'] - h['x'], route['points'][r['point']]['z'] - h['z']) >= (r['length'] + h['length']) / 2 + 3 for r in track.get('ramps', [])),
-         f'{name}: the wind ends at least 3 m before the ramp of its route (a line can still be corrected)')
+    need(all(r.get('route') != route['id'] or math.hypot(route['points'][r['point']]['x'] - h['x'], route['points'][r['point']]['z'] - h['z']) >= (r['length'] + h['length']) / 2 + 10 for r in track.get('ramps', [])),
+         f'{name}: the wind ends at least 10 m before the ramp of its route (with 4 m a kart that steered against the gust took off sideways and missed the landing, Sprint 6 T04-T12)')
 
 
 def route_distance(route, x, z):
