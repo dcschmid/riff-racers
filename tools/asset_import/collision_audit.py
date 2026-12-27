@@ -18,7 +18,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'tools/asset_import'))
 import ghost_colliders                      # noqa: E402
 import track_paths                          # noqa: E402
-from track_geometry import (geometry, deck_geometry, collision_slabs, route_walls, route_geometry, pit_walls, deck_gap_walls, pit_road, landmark_geometry, ramp_supports, segments, main_distance, pit_clearance, in_deck_gap)   # noqa: E402
+from track_geometry import (geometry, deck_geometry, collision_slabs, route_walls, route_geometry, pit_walls, deck_gap_walls, pit_road, landmark_geometry, ramp_supports, segments, main_distance, pit_clearance, in_deck_gap, deck_gap)   # noqa: E402
 
 KART = .85
 KART_TOP = 1.75                          # the sphere of a kart reaches this high: a part of a prop that starts above it can only overhang
@@ -300,6 +300,9 @@ def road_points(track, margin=0.0, step=1.0):
             half = (a.get('width', track['width']) + (b.get('width', track['width']) - a.get('width', track['width'])) * u) / 2 + margin
             lat = np.arange(-half, half + .01, step)
             y = a.get('y', 0) + (b.get('y', 0) - a.get('y', 0)) * u
+            gap = deck_gap(track, i + 1)
+            if gap:                                            # no asphalt over the pit of a deck gap (Iron Leap, Frostfire Run's crevasse)
+                lat = lat[lat * gap['side'] <= gap['inner']]
             out.append(np.stack([a['x'] + dx * u + dz / seg * lat, np.full(len(lat), y), a['z'] + dz * u - dx / seg * lat, np.full(len(lat), i + 1.0)], axis=1))
     return np.concatenate(out)
 

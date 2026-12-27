@@ -188,7 +188,7 @@ for _,case in ipairs({{glacier,'Glacier Cut'},{high,'High Road'}}) do
     end end end
 end
 
--- VALHALLA KICKERS: twin ramps on the flat summit before the great descent: a wide low kicker and a narrow high one with a perfect-landing strip (the risky one is on the driver's left).
+-- THE SUMMIT: twin ramps on the flat before the great descent: a wide low kicker (safe) and, on the driver's left, the narrow high one of the GLACIER SHELF HOP (jump J2, Sprint 6 F05-T08) over a crevasse.
 local function check_pair(prefix,node,flat_before)
     local normal,risk=ramp(prefix..'_normal'),ramp(prefix..'_risk')
     check(normal and risk and normal.variant=='normal' and risk.variant=='risk','the '..prefix..' jump has a safe and a risk ramp')
@@ -208,7 +208,7 @@ local function check_pair(prefix,node,flat_before)
 end
 local kick=marks.summit-1
 local kick_normal,kick_risk=check_pair('valhalla',kick,3)
-check(kick_risk.impulse<10.5 and kick_risk.height<=3.2,'the Valhalla kickers are small jumps, nothing like the Frostfire Leap')
+check(kick_risk.impulse<10.5 and kick_risk.height<=3.2,'the summit jumps are small, nothing like the Frostfire Leap')
 local function jump_trial(r,speed)
     local s=runtime.new(world,track,env)
     manager.start(s.race); manager.step(s.race,3.1)
@@ -229,7 +229,8 @@ local function jump_trial(r,speed)
     events.on(s.bus,'recovery',function(data) if data.driver_id==1 then result.recovery=result.recovery+1 end end)
     events.on(s.bus,'wall_contact',function(data) if data.driver_id==1 then result.wall=result.wall+1 end end)
     events.on(s.bus,'jump_landing',function(data) if data.driver_id==1 then result.landing[#result.landing+1]=data.quality end end)
-    follow(s,k,line,speed,60*6,function() if k.z~=k.z then return 'stop' end end)
+    result.lowest=math.huge
+    follow(s,k,line,speed,60*(speed<18 and 12 or 6),function() result.lowest=math.min(result.lowest,k.y); if k.z~=k.z then return 'stop' end end)
     result.after=k
     return result
 end
@@ -237,9 +238,16 @@ for _,v in ipairs({16,20,24}) do
     local r=jump_trial(kick_normal,v)
     check(r.jump>=1 and r.land>=1 and r.recovery==0 and r.wall==0,'the safe kicker at '..v..' m/s is a clean jump without recovery or wall contact (jump '..r.jump..', recovery '..r.recovery..', wall '..r.wall..')')
 end
-for _,v in ipairs({22,26}) do
+for _,v in ipairs({21,24,28}) do
     local r=jump_trial(kick_risk,v)
-    check(r.jump>=1 and r.recovery==0 and r.wall==0,'the risk kicker at '..v..' m/s is a clean jump ('..r.jump..' jumps, '..r.recovery..' recoveries)')
+    check(r.jump>=1 and r.recovery==0 and r.wall==0,'the Glacier Shelf Hop at '..v..' m/s is a clean jump ('..r.jump..' jumps, '..r.recovery..' recoveries, '..r.wall..' walls)')
+    check(r.landing[1]=='perfect','at '..v..' m/s it lands in the zone that pays ('..tostring(r.landing[1])..')')
+end
+for _,v in ipairs({12,16}) do                      -- too slow: down onto the floor of the crevasse, set back once, on the road beside it
+    local r=jump_trial(kick_risk,v)
+    local p=points[marks.summit+1]
+    check(r.jump>=1 and r.recovery>=1 and #r.landing==0,'the Glacier Shelf Hop at '..v..' m/s falls short and is recovered ('..r.recovery..' recoveries, landings '..#r.landing..')')
+    check(r.lowest<p.y-3,'at '..v..' m/s the kart drops into the crevasse (lowest point '..string.format('%.1f',r.lowest)..' m)')
 end
 
 -- Recovery points: every dangerous stretch has a respawn on the road, ahead of the landing strip and in the direction of travel.

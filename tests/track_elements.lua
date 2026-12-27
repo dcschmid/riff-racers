@@ -118,10 +118,12 @@ for id, want in pairs(REGISTER) do
         end
         -- Thunderforge Hammer (node 188, S5-24, engine-measured): ramps 9.0 m (normal, offset -5.5, edge at -1.0 m) and 5.0 m (risk, offset +6.0, edge at +3.5 m) on a 20 m road; the free lane
         -- (-1.0 to +3.5 m, centre +1.25 m) is the road reference of the timing runs.
-        -- Frostfire Valhalla (node 283, S5-25, engine-measured): the same pair on a 24 m road (normal 9.0 m at -5.5, risk 5.0 m at +6.0), the same free lane -1.0 to +3.5 m.
+        -- Frostfire summit (node 283): the Glacier Shelf Hop (Sprint 6 F05-T08) moved the pair apart on its 24 m road (normal 9.0 m at -6.5, risk 5.0 m at +9.5, over the crevasse): the free lane -2.0 to +7.0 m.
         if id == "machine_reign" or id == "frostfire_run" then
+            local want_from, want_to = -1.0, 3.5
+            if id == "frostfire_run" then want_from, want_to = -2.0, 7.0 end
             local gap_from, gap_to = pair.normal.offset + pair.normal.width / 2, pair.risk.offset - pair.risk.width / 2
-            check(math.abs(gap_from - -1.0) < 1e-6 and math.abs(gap_to - 3.5) < 1e-6, id .. ": the free lane between the ramps runs from -1.0 to +3.5 m (found " .. gap_from .. " to " .. gap_to .. ")")
+            check(math.abs(gap_from - want_from) < 1e-6 and math.abs(gap_to - want_to) < 1e-6, id .. ": the free lane between the ramps runs from " .. want_from .. " to " .. want_to .. " m (found " .. gap_from .. " to " .. gap_to .. ")")
             check(pair.risk.width == 5.0 and pair.normal.width == 9.0, id .. ": the ramps are 9.0 m (normal) and 5.0 m (risk) wide")
         end
     end

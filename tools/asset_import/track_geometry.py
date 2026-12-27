@@ -45,7 +45,11 @@ def deck_gap(track, node):
     A deck gap (Sprint 6 I01-T07, Iron Chorus' Iron Leap) cuts the raised road deck on one `side` (+1 / -1, the lateral sign of ramp offsets) between `from_node` and
     `to_node`: the deck keeps the band from the far edge to `inner` metres beyond the centre line (the safe bridge), the rest is a pit down to the ground. Only a ramp
     leads across it; `funnel` (`start`, `full`: nodes) moves the barrier of that side in from the shoulder to the road edge before the gap, so nobody drives past the
-    ramp into the pit (deck_gap_walls)."""
+    ramp into the pit (deck_gap_walls).
+
+    Options of Sprint 6 F05-T08 (Frostfire's crevasse, a road 27 m above the ground): `floor` = height of the pit's own floor instead of the ground (deck_gap_floor), `abutment` (`below`, `inset`,
+    `depth`) = the end wall under the far edge stands `inset` m behind the point where the deck begins and ends `below` m under it, so the ground rule of the kart cannot lift a kart that comes too low onto
+    the deck, `built='kit'` = a kit module draws the pit and the rail (circuit_masonry.deck_gaps leaves it alone)."""
     for g in track.get('deck_gaps', []):
         if g['from_node'] <= node < g['to_node']:
             return g
@@ -257,19 +261,36 @@ def deck_strips(track, sink=.2):
     The collider (collision_slabs) stays one slab."""
     out = []
     for (x, y, z, w, h, d, yaw, pitch), g, before, after in deck_slabs(track):
-        if g[0]['gap']:
-            out.append((x, y, z, w, h, d, yaw, pitch))
-            continue
-        road, side = g[0]['width'], (w - g[0]['width']) / 2
+        road, side = g[0]['width'], g[0]['shoulder'] + .5
+        gap, signs = g[0]['gap'], (-1, 1)
+        if gap:                                     # beside a deck gap: the road ends at `inner`, there is no shoulder on that side
+            signs, half = (-gap['side'],), road / 2
+            x, z, road = x + math.cos(yaw) * gap['side'] * side / 2, z - math.sin(yaw) * gap['side'] * side / 2, half + gap['inner']
         out.append((x, y - sink / 2, z, road, h - sink, d, yaw, pitch))
         cx, cz, run, yaw = chord(g)
         ym, dy = rise(g)
-        for sign in (-1, 1):
-            offset, edge = sign * (road + side) / 2, sign * w / 2
+        road = g[0]['width']
+        for sign in signs:
+            offset, edge = sign * (road + side) / 2, sign * (road / 2 + side)
             start, end = mitre(before, g[0]['yaw'], edge, 2.4), mitre(g[-1]['yaw'], after, edge, 2.4)
             ahead = (end - start) / 2
             out.append((cx + math.cos(yaw) * offset + math.sin(yaw) * ahead, ym - .34 + dy / run * ahead, cz - math.sin(yaw) * offset + math.cos(yaw) * ahead, side, h,
                         (run + start + end) * math.hypot(1, dy / run) + .45, yaw, pitch))
+    return out
+
+
+def deck_gap_floor(track):
+    """The floors of the deck gaps that have one of their own (`floor`): one ground slab per segment between the rail and the wall under the barrier, its top at that height."""
+    out = []
+    points, count = track['points'], len(track['points'])
+    for g in track.get('deck_gaps', []):
+        for n in range(g['from_node'], g['to_node']) if g.get('floor') else ():
+            p, q = points[n - 1], points[n % count]
+            yaw = math.atan2(q['x'] - p['x'], q['z'] - p['z'])
+            outer = max(e.get('width', track['width']) / 2 + shoulder_at(track, e) for e in (p, q)) + .5
+            mid = g['side'] * (g['inner'] + outer) / 2
+            out.append(((p['x'] + q['x']) / 2 + math.cos(yaw) * mid, g['floor'] - .3, (p['z'] + q['z']) / 2 - math.sin(yaw) * mid, outer - g['inner'], .6,
+                        math.hypot(q['x'] - p['x'], q['z'] - p['z']) + 2.0, yaw, 0))
     return out
 
 
@@ -288,7 +309,7 @@ def deck_gap_parts(track):
     out = dict(rail=[], under=[], ends=[], funnel=[])
     points, count = track['points'], len(track['points'])
     for g in track.get('deck_gaps', []):
-        side, inner = g['side'], g['inner']
+        side, inner, floor = g['side'], g['inner'], g.get('floor', 0)
         def frame(node):
             p, q = points[node - 1], points[node % count]
             return p, math.atan2(q['x'] - p['x'], q['z'] - p['z'])
@@ -305,16 +326,19 @@ def deck_gap_parts(track):
             yp, yq = p.get('y', 0), q.get('y', 0)
             half_p = p.get('width', track['width']) / 2 + shoulder_at(track, p)
             half_q = q.get('width', track['width']) / 2 + shoulder_at(track, q)
-            out['rail'].append(piece(n, n + 1, side * (inner + .25), side * (inner + .25), 0, yp + 1.4, yq + 1.4))          # the rail of the safe bridge
-            out['under'].append(piece(n, n + 1, side * half_p, side * half_q, 0, yp - .05, yq - .05))                       # under the barrier
+            out['rail'].append(piece(n, n + 1, side * (inner + .25), side * (inner + .25), floor, yp + 1.4, yq + 1.4))          # the rail of the safe bridge
+            out['under'].append(piece(n, n + 1, side * half_p, side * half_q, floor, yp - .05, yq - .05))                       # under the barrier
         for node, into in ((g['from_node'], 1), (g['to_node'], -1)):
             p, yaw = frame(node)
             edge = p.get('width', track['width']) / 2 + shoulder_at(track, p) + .5
             mid = side * (inner + edge) / 2
-            x = p['x'] + math.cos(yaw) * mid + math.sin(yaw) * .25 * into
-            z = p['z'] - math.sin(yaw) * mid + math.cos(yaw) * .25 * into
-            top = p.get('y', 0) - .05
-            out['ends'].append((x, top / 2, z, edge - inner, top, .5, yaw, 0))
+            thick, along, top, x, z = .5, .25 * into, p.get('y', 0) - .05, p['x'], p['z']
+            if into < 0 and g.get('abutment'):              # behind the edge of the deck slab that begins here (in a bend the mitre lets it begin before its node) and parallel to that edge
+                a, (slab, *_) = g['abutment'], next(s for s in deck_slabs(track) if s[1][0]['node'] == node)
+                yaw, x, z = slab[6], slab[0], slab[2]
+                thick, along, top = a['depth'], -slab[5] / 2 * math.cos(slab[7]) + a['inset'] + a['depth'] / 2, p.get('y', 0) - a['below']
+            x, z = x + math.cos(yaw) * mid + math.sin(yaw) * along, z - math.sin(yaw) * mid + math.cos(yaw) * along
+            out['ends'].append((x, (floor + top) / 2, z, edge - inner, top - floor, thick, yaw, 0))
         funnel = g.get('funnel')
         if funnel:
             def inset(node):

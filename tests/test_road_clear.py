@@ -17,7 +17,7 @@ ON_THE_ROAD = {
                        'razor-core-chains': 'chains over the lane, the lowest link 2.3 m up'},
     'cathedral_of_ash': {'cath-landing-clean': 'landing paint', 'cath-landing-perfect': 'landing paint'},
     'machine_reign': {'tf-hop-landing': 'landing paint', 'tf-hop-landing-safe': 'landing paint', 'tf-vent-stack': 'floor plate of a steam vent'},
-    'frostfire_run': {'ff-steam-grate': 'floor plate of a steam vent', 'ff-vent-grate': 'floor plate of a lava vent'},
+    'frostfire_run': {'ff-steam-grate': 'floor plate of a steam vent', 'ff-vent-grate': 'floor plate of a lava vent', 'ff-landing-frost': 'landing paint', 'ff-landing-safe': 'landing paint'},
 }
 # Real faults that are not repaired yet, by id: remove the line together with the fault.
 KNOWN = {'cathedral_of_ash': {'gallery_pier_1'}}      # F05-T01: a ruined pier of the Choir Gallery stands 3 m inside the road at node 193 (side -1), without a collider
@@ -57,10 +57,13 @@ class RoadClear(unittest.TestCase):
     def test_the_visible_deck_strips_cover_the_deck_slab(self):
         track = json.loads((ROOT / track_paths.for_id('frostfire_run').track_json).read_text())
         slabs, strips = track_geometry.deck_geometry(track), track_geometry.deck_strips(track)
-        self.assertEqual(len(strips), 3 * len(slabs))
-        for k, slab in enumerate(slabs):
-            body, left, right = strips[3 * k:3 * k + 3]
-            self.assertAlmostEqual(body[3] + left[3] + right[3], slab[3])                                # as wide as the slab
+        gaps, k = [bool(entry[1][0]['gap']) for entry in track_geometry.deck_slabs(track)], 0
+        self.assertEqual(len(gaps), len(slabs))
+        self.assertEqual(len(strips), 3 * len(slabs) - sum(gaps))                                       # beside the crevasse of the summit (F05-T08) there is a shoulder on one side only
+        for slab, gap in zip(slabs, gaps):
+            body, *sides = strips[k:k + (2 if gap else 3)]
+            k += 1 + len(sides)
+            self.assertAlmostEqual(body[3] + sum(s[3] for s in sides), slab[3])                          # as wide as the slab
             self.assertAlmostEqual(body[1] - body[4] / 2, slab[1] - slab[4] / 2)                         # the same underside
             self.assertAlmostEqual(body[1] + body[4] / 2, slab[1] + slab[4] / 2 - .2)                    # and nothing of it at the height of the asphalt
 

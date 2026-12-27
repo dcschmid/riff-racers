@@ -208,14 +208,18 @@ function M.check(p,session,dt)
         print(string.format("CUT_TRACE t=%.3f s=%.2f l=%.2f y=%.3f vy=%.2f v=%.2f g=%d rec=%d",p.time,p.s,(k.x-p.a.x)*p.uz-(k.z-p.a.z)*p.ux,k.y,k.vy or 0,k.speed,k.grounded and 1 or 0,p.result.recovery))
     end
     if p.line then
+        -- F05-T08: how far the ground model lifted the kart at the touch-down of its first jump (the same measure as for a route, below)
+        if p.air and not p.lift and p.before then p.lift=math.max(0,k.y-(p.before.y+p.before.vy*dt)) end
+        p.before=not k.grounded and {y=k.y,vy=k.vy or 0} or p.air and p.before or nil
+        if k.y<(p.low or math.huge) then p.low=k.y end
         local d=session.race.drivers[1]
         if d.passed~=p.last then p.credited[#p.credited+1]=d.last_gate; p.last=d.passed end
         if (k.x-p.goal.x)^2+(k.z-p.goal.z)^2>=36 and p.time<(p.o.timeout or 60) then return end
         p.done=true
-        print(string.format("CUT_LINE_RESULT credited=%s recov=%d walls=%d reached=%d time=%.1f spec=%s jumps=%d ramp=%s landing=%s air=%s impact=%s take=%s,%s land=%s,%s rec=%s hazards=%s",#p.credited>0 and table.concat(p.credited,"-") or "none",
+        print(string.format("CUT_LINE_RESULT credited=%s recov=%d walls=%d reached=%d time=%.1f spec=%s jumps=%d ramp=%s landing=%s air=%s impact=%s take=%s,%s land=%s,%s rec=%s hazards=%s lift=%s low=%.1f",#p.credited>0 and table.concat(p.credited,"-") or "none",
             p.recovery,p.walls,(k.x-p.goal.x)^2+(k.z-p.goal.z)^2<36 and 1 or 0,p.time,p.spec,p.jumps,tostring(p.ramp),#p.landings>0 and p.landings[1] or "none",
             p.air and string.format("%.2f",p.air) or "-",p.impact and string.format("%.1f",p.impact) or "-",
-            p.tx and string.format("%.2f",p.tx) or "-",p.tz and string.format("%.2f",p.tz) or "-",p.lx and string.format("%.2f",p.lx) or "-",p.lz and string.format("%.2f",p.lz) or "-",p.rec or "-",#p.hazards>0 and table.concat(p.hazards,",") or "none"))
+            p.tx and string.format("%.2f",p.tx) or "-",p.tz and string.format("%.2f",p.tz) or "-",p.lx and string.format("%.2f",p.lx) or "-",p.lz and string.format("%.2f",p.lz) or "-",p.rec or "-",#p.hazards>0 and table.concat(p.hazards,",") or "none",p.lift and string.format("%.2f",p.lift) or "-",p.low or 0))
         sys.exit(0)
         return                                  -- sys.exit is asynchronous: nothing of the route trial below applies to a racing-line run
     end

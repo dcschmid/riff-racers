@@ -19,7 +19,7 @@ ICE MEETS FIRE: a mountain road at dusk, cold violet-blue on the west flank and 
 | `maw` DRAGON'S MAW | 115-129 | 151 m | the road runs through a giant dragon skull: bone ribs fade from frost-blue to ember-orange, dark rock, braziers, `ember_1/2` fire pads, then the Hellfire gate comes into view |
 | `rift` INFERNO RIFT | 130-205 | 496 m | lava rivers, basalt, the 90 m run-up with the `leap_boost` pad and the rift loop (the main road bulges around the lava); the **FROSTFIRE LEAP** crosses it on a chord |
 | `collapse` FROSTFIRE COLLAPSE | 206-280 | 414 m | the climb to the glacier shelf (13 m, `ice_shelf` grip zone), lava vents and steam; the **GLACIER CUT** through an ice tunnel; the NE corner climbs to the summit (27 m) |
-| `valhalla` VALHALLA DESCENT | 281-329 | 445 m | the summit plateau with two small kickers (`valhalla_normal`, `valhalla_risk`), the whole landscape below, then the great descent: sweepers, height changes, banners, fire braziers and crowds on plinths, three stone arches over the descent whose braziers pulse on the beat in a wave toward the line (140 BPM), chain bowls swinging under their lintels, a short **ice glaze** (30 m) at the S of the third sweeper; the gate visible far ahead; no second leap |
+| `valhalla` VALHALLA DESCENT | 281-329 | 445 m | the summit plateau with a small safe ramp (`valhalla_normal`) and the **GLACIER SHELF HOP** (`valhalla_risk`) over a crevasse in the road, the whole landscape below, then the great descent: sweepers, height changes, banners, fire braziers and crowds on plinths, three stone arches over the descent whose braziers pulse on the beat in a wave toward the line (140 BPM), chain bowls swinging under their lintels, a short **ice glaze** (30 m) at the S of the third sweeper; the gate visible far ahead; no second leap |
 | `pit` | 330-344 | 120 m | the final straight to the line, 30 m wide (pit lane entry at node 330, `final_boost` pad) |
 
 Height: 0 m (grid) · 7 m (Fang) · 4 m (Split Low Road, Maw, Rift 4 to 6 m) · 13 m (glacier shelf) · 27 m (summit) · the descent back to 0 m. Node step 6 m on straights and arcs, coarser (up to about 15 m) on the large arcs
@@ -57,10 +57,12 @@ a respawn or inside a route window. **Falling ice** x2 (`press`, solid, Frozen F
 
 `ice_lake` (the Fang's frozen lake, 20 m wide, grip .74), `ice_shelf` (the shelf road before the Glacier Cut, 11 m wide, grip .7) and the short **`ice_glaze`** of the Valhalla Descent (nodes 298-300, 30 m, 15 m wide on a 22 m road, grip .72, steering x1.12): meltwater from the summit freezes across the S where the second and the third sweeper meet. The two lanes beside it (3.5 m each) keep their grip, the patch is painted into the road (`frost_blend`, no hard edge), two crystal clusters and two ice slabs stand at its mouth, and no recovery point puts a kart on it. A kart that arrives in the middle at the speed of the descent slides wide and has to be caught, one that keeps to the edge or lifts does not notice; the AI drives it with the shared controller, nothing changed for it (12-kart field: no recovery, no reset).
 
-## Jumps (Valhalla kickers)
+## Jumps
 
-`valhalla_normal` (offset -5.5, 9 m wide, 1.4 m high, impulse 7.0) is the safe line, `valhalla_risk` (offset +6.0, 5 m wide, 2.6 m high, impulse 9.6) the narrow high one, both on the flat summit plateau with the landing zones
-`valhalla_normal_landing` (clean, no boost) and `valhalla_risk_landing` (perfect, boost 8 for 1 s). The Frostfire Leap is the only big jump of the lap.
+* **J1, the Frostfire Leap** (`leap_kicker`, on its own route over the lava): the big jump, about 21 m/s at the lip. See [Frostfire Leap](#frostfire-leap-sprint-6-f05-t07-2026-12-27).
+* **J2, the Glacier Shelf Hop** (`valhalla_risk`, offset +9.5, 5 m wide, 2.6 m high, impulse 9.6): a narrow ramp at the outer edge of the summit over a 27 m crevasse, about 19 m/s at the lip. Landing zone `valhalla_risk_landing` (perfect, boost 9 for 1.5 s). See
+  [Glacier Shelf Hop](#glacier-shelf-hop-sprint-6-f05-t08-2026-12-27).
+* The small ramp beside it (`valhalla_normal`, offset -6.5, 9 m wide, 1.4 m high, impulse 7.0, landing zone without a boost) stands on solid road at any speed, and 9 m of flat road lie between the two: nobody has to jump.
 
 ## Pit lane
 
@@ -248,6 +250,27 @@ The jump itself was there and its take-off is unchanged. What was wrong could be
 * **The other way** is the loop itself, and since F05-T06 the Lava Vent Bypass inside it. No checkpoint stands beside the jump (gates 12 and 13 lie before the fork and behind the merge); a fall is set back to the start of the loop (`leap_mid`). The pit lane is 396 m away.
 * **Tests**: `tests/test_frostfire_leap.py` (the flight tick by tick, nothing over the plank, parapets without a hole), `tests/frostfire_cuts.lua`, `tools/validation/cut_probe.py` (`short_18`, `short_20`, `clear_21_4`, `clear_22`, no lift over .4 m).
 
+## Glacier Shelf Hop (Sprint 6 F05-T08, 2026-12-27)
+
+Until now the summit had two ramps side by side on flat road. The narrow one was called the risk but nothing could go wrong on it, and at full throttle it was 0.04 s slower than driving past. Now the glacier has split the outer third of the road.
+
+* **The crevasse** (`deck_gaps` `glacier_crevasse`, the mechanism of the Iron Leap): nodes 284 to 286, from 7 m left of the centre line to the road edge, 29 m along the middle and about 27 m in the lane of the ramp, 6 m deep with a floor of ice. A kart that falls lands there (it hits no void) and is set back after 3 s by the shared
+  recovery. The far edge stands on an **abutment**, so nothing is lifted onto the road (see the Leap): lift 0.00 m in every run.
+* **How to read it**: orange rails and chevrons lead up the ramp, a name board (`ff-sign-hop`) hangs behind the barrier at the height of the camera, the lip of the far side glows ice blue and the frozen landing field begins behind it. Ice peaks of the glacier (`ff-shelf-glacier`) rise behind the barrier, a rail
+  closes the crevasse towards the free lane, a funnel (nodes 280 to 282) keeps a kart that comes in wide from driving past the ramp into the pit.
+* **The way past**: 9 m of flat road between the ramps (-2 to +7 m), plus the safe ramp. A tunnel beside the jump, as the package text has it, does not exist on the summit: it is the highest open place of the lap.
+
+  | Gamepad, engine, node 272 to 296 at full throttle | before | now |
+  | --- | --- | --- |
+  | Shelf Hop, dry / heavy snow | 7.93 / 8.40 s | 7.64 / 8.27 s |
+  | free lane, dry / heavy snow | 7.89 / 8.31 s | 7.88 / 8.29 s |
+  | safe ramp, dry / heavy snow | 8.60 / - s | 8.63 / 9.14 s |
+
+  Up to 18.5 m/s a kart falls and loses about 3.3 s against one that just clears it, from 19 m/s it clears the crevasse, from about 21 m/s it reaches the boost field. In heavy snow a kart that comes through the bend at full throttle slides 2 m wide and scrapes the funnel; that eats the advantage, it does not fall.
+* **The nodes of the summit** (281 to 290) were moved along the same line and the same heights (`respace_summit` in `tools/asset_import/tracks/frostfire_run.py`), because a gap begins and ends at a node. Four props that stood in the way and a pennant line that hung in the flight path of the camera are gone.
+* **The AI** decides 180 m ahead and seldom gets across to the outer lane in time: it takes the hop far less often than the old ramp and drives past otherwise. Its logic is unchanged.
+* **Tests**: `tests/test_glacier_shelf_hop.py`, `tests/frostfire_circuit.lua` (speeds, fall, recovery), `check_deck_gaps` in `tools/validation/expanded.py`. `pads.py` of the task evidence drives it with a gamepad in the engine.
+
 ## Audio
 
 `game/content/audio/worlds/frostfire_run.json`: eight zones keyed by the section ids (`pit start fang split maw rift collapse valhalla`), wind layers (high and gust) over everything, twelve emitters (cavern drone in the Maw, fire crackle at braziers and lava, steam, wind gusts, distant and stage crowds), accents per section and a Frostfire Leap route cue. Music: Mureka
@@ -268,6 +291,6 @@ compete with the new lap). `results.json` has the route bonuses `high_road_compl
 
 ## Tests
 
-`tests/frostfire_world.lua` (659: forks, hazards, route abuse, steel architecture, every route entered and completed by a bot that wants it, a bot lap), `tests/frostfire_circuit.lua` (2,342: sections, levels, High Road, Glacier Cut, Valhalla kickers, recoveries, bot lap), `tests/frostfire_cuts.lua` (73: the Hellfire route structure, jump, speed, angle, credit, AI), `tests/frostfire_pit.lua` (78),
+`tests/frostfire_world.lua` (659: forks, hazards, route abuse, steel architecture, every route entered and completed by a bot that wants it, a bot lap), `tests/frostfire_circuit.lua` (2,477: sections, levels, High Road, Glacier Cut, the summit ramps and the Glacier Shelf Hop, recoveries, bot lap), `tests/frostfire_cuts.lua` (73: the Hellfire route structure, jump, speed, angle, credit, AI), `tests/frostfire_pit.lua` (78),
 `tests/frostfire_exploit.lua` (29), `FrostfireAuditTest` in `tests/test_collision_audit.py` (11: static audit, no mesh in a route, routes never cross the road), plus `tests/look.lua`, `tests/foundation.lua` and the shared suites. Real engine (Xvfb, software rendering): `smoke`, `lap-probe`, `cut-probe` (17 scenarios), `pit-probe` (11), `pit-gamepad-probe`, `collision-probe` (399 trials, 393 at boost speed), `foundation-smoke`, `audio-smoke`; the images in
 `docs/handover-track-5/` and `docs/frostfire-rescue-pass/` are real-GPU captures.

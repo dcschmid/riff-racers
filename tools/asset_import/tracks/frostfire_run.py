@@ -51,6 +51,35 @@ HEIGHT_EASE = (('rift_to_shelf', 'rift_corner', 0, 'shelf_start', 0, (30.0, 30.0
                ('summit_climb', 'glacier_exit', 0, 'summit', -3, (24.0, 30.0)),
                ('valhalla_descent', 'summit', 0, 'descent_foot', 0, (30.0, 36.0)))
 
+# GLACIER SHELF HOP (jump J2, Sprint 6 F05-T08): the summit road is a shelf 27 m above the ground, and a crevasse cuts into it from the driver's left. The risk ramp fills the inside lane from 7 m to the
+# edge of the road and jumps over it; the rest of the road stays: a 9 m free lane through the middle and the wide safe ramp on the right. The crevasse is a deck gap (track_geometry.deck_gap) with a floor of
+# its own 6 m down: whoever is too slow drops onto that floor and the off-track watchdog puts the kart back beside it.
+# Metres behind node 280 (the end of the climbing bend, where the 40 m of flat summit begin): `nodes` = where the nodes 281-286 of the hop stand (respace_summit): 283 the middle of the ramps, 284 their lip,
+# 285 the middle of the crevasse, 286 its far edge, 17 m into the sweeper. From lip to far edge 29 m between the nodes, 27 m in the lane of the ramp (the edge follows the bend).
+HOP = dict(nodes=(10.0, 16.5, 23.0, 28.0, 42.5, 57.0), sweeper=140.0, straight=40.0, ramp_length=10.0, inner=7.0, offset=9.5, safe_offset=-6.5, width=5.0, height=2.6, impulse=9.6, floor=21.0, ai_min_speed=20.0)
+
+
+def respace_summit(track):
+    """Move the nodes 281-290 along the line and the height profile they already lie on, so that the hop has a node at the lip and one at the far edge of its crevasse. No node is added and the last dressing step
+    does it (frostfire_run_dress_hop): gates, recovery points, chunks and every piece of scenery keep their places."""
+    points, first = track['points'], track['marks']['summit'] - 4                  # node 280, the start of the straight
+    a, b, end = points[first - 1], points[first + 3], points[first + 10]           # 280, 284 (the straight ends), 291 (the sweeper ends)
+    yaw, radius, run = math.atan2(b['x'] - a['x'], b['z'] - a['z']), HOP['sweeper'], HOP['straight']
+    whole, lead = arc_length(28, radius), HEIGHT_EASE[2][5][0]
+    grade = (b['y'] - end['y']) / (whole - lead / 2)
+    rest = [HOP['nodes'][-1] + (run + whole - HOP['nodes'][-1]) * k / 5 for k in range(1, 5)]
+    x0, z0, y0 = b['x'], b['z'], b['y']
+    for point, s in zip(points[first:first + 10], (*HOP['nodes'], *rest)):
+        s -= run
+        if s <= 0:
+            x, z = x0 + math.sin(yaw) * s, z0 + math.cos(yaw) * s
+            y = y0
+        else:
+            x, z = x0 + radius * (math.cos(yaw) - math.cos(yaw + s / radius)), z0 + radius * (math.sin(yaw + s / radius) - math.sin(yaw))
+            y = y0 - (grade * s * s / (2 * lead) if s < lead else grade * (s - lead / 2))
+        point.update(x=round(x, 4), z=round(z, 4), y=round(y, 3))
+    points[first + 5]['y'] = round(points[first + 5]['y'] - .01, 3)               # 286: a part of the change of slope moves to the joint before it (road_steps stays under 3.5 cm on the middle line)
+
 
 def arc_length(angle, radius):
     return math.radians(abs(angle)) * radius
@@ -183,17 +212,20 @@ def features(ctx):
              # patch is painted into the road (frost_blend fades it in from the road colour) and two crystal clusters stand at its mouth; a kart that arrives in the middle at the speed of the descent
              # slides wide and has to be caught, one that keeps to the edge or lifts does not notice
              dict(id='ice_glaze', kind='frost', **{'from': m['descent_end'] - 20, 'to': m['descent_end'] - 18}, offset=0, width=15.0, grip=.72, steer=1.12, charge=1.4)]
-    # VALHALLA KICKERS: the small jumps at the start of the great descent, a wide low kicker and a narrow high one on the flat summit
+    # THE GLACIER SHELF HOP (ids valhalla_*): a wide low kicker with road behind it and a narrow high one over the crevasse (HOP)
     kick = m['summit'] - 1
-    ramps = [dict(id='valhalla_normal', variant='normal', node=kick, offset=-5.5, length=9, width=9.0, height=1.4, impulse=7.0),
-             dict(id='valhalla_risk', variant='risk', node=kick, offset=6.0, length=10, width=5.0, height=2.6, impulse=9.6)]
-    landing = [dict(id='valhalla_risk_landing', ramp='valhalla_risk', node=kick, offset=6.0, width=8.0, start=28.0, finish=58.0, quality='perfect', boost_strength=8, boost_duration=1.0),
-               dict(id='valhalla_normal_landing', ramp='valhalla_normal', node=kick, offset=-5.5, width=10.0, start=18.0, finish=44.0, quality='clean', boost_strength=0, boost_duration=0)]
+    ramps = [dict(id='valhalla_normal', variant='normal', node=kick, offset=HOP['safe_offset'], length=9, width=9.0, height=1.4, impulse=7.0),
+             dict(id='valhalla_risk', variant='risk', node=kick, offset=HOP['offset'], length=HOP['ramp_length'], width=HOP['width'], height=HOP['height'], impulse=HOP['impulse'],
+                  ai_hint=dict(min_speed=HOP['ai_min_speed']))]
+    gaps = [dict(id='glacier_crevasse', ramp='valhalla_risk', side=1, inner=HOP['inner'], from_node=m['summit'], to_node=m['summit'] + 2, floor=HOP['floor'], built='kit',
+                 abutment=dict(below=.2, inset=.12, depth=.4), funnel=dict(start=kick - 3, full=kick - 1))]
+    landing = [dict(id='valhalla_risk_landing', ramp='valhalla_risk', node=kick, offset=HOP['offset'], width=8.0, start=32.5, finish=60.0, quality='perfect', boost_strength=9, boost_duration=1.5),
+               dict(id='valhalla_normal_landing', ramp='valhalla_normal', node=kick, offset=HOP['safe_offset'], width=10.0, start=18.0, finish=44.0, quality='clean', boost_strength=0, boost_duration=0)]
     ramps += cuts.hellfire_ramps(leap)
     pit = pit_data.build(ctx, frostfire_run_pit)       # the service lane beside the start straight (data only) and the spans of the gates it crosses
     hazards = traps.hazards(ctx)                       # falling ice on the Fang, lava vents on the Rift run-up, steam vents on the Collapse climb (see frostfire_run_hazards.py)
     return dict(
-        boost_pads=pads, ramps=ramps, landing_zones=landing, shortcuts=[high, leap, glacier, vents], grip_zones=zones, pitlane=pit['pitlane'], gate_spans=pit['gate_spans'], timed_hazards=hazards,
+        boost_pads=pads, ramps=ramps, landing_zones=landing, shortcuts=[high, leap, glacier, vents], grip_zones=zones, pitlane=pit['pitlane'], gate_spans=pit['gate_spans'], timed_hazards=hazards, deck_gaps=gaps,
         music_triggers=[dict(id='fang_marker', node=m['start_end'], event='frozen_fang_start'), dict(id='maw_marker', node=m['maw_entry'] - 8, event='dragons_maw_approach'),
                         dict(id='descent_marker', node=m['summit'], event='valhalla_descent_start')],
         # Recovery after a fall: a missed jump or a fall from the High Road puts the kart back near the FORK, not into the middle of the bulge it skipped (the nearest road node

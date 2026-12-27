@@ -100,13 +100,13 @@
   },
   "builder_sha256": "f9986b12ff3a42973e845c14bffff53436187e8b252c52c9d30a6ba2582cc137",
   "props_sha256": "08443287beb342e7560007490ba65ba4b36263a4b7c4da6456c379bc1c83b9b3",
-  "generator_sha256": "fc834f0af98e6f7ea72c326feb6208e1b814aa4ae56376cc86074fe17bbeb1a4",
+  "generator_sha256": "d0c127b90119f5cf00dfd4deb9082829f4f8410ec86ae42bba5bae0e88b5e6fd",
   "modules_sha256": {
     "circuit_features": "7e12ea0f518ab1d6ce6bad4e94c27f0f1773940ac16c4fe002e011e08ba81296",
     "circuit_chunks": "7035600792a18bbb0ae6c3a0dfb61073429fbf002ce6b4d28af9819dd7843de9",
     "circuit_wear": "1a06c996f1f9a618e0a3e033347e4abc35f05d006d5ef0f9325e6e3712faf1c5",
-    "circuit_masonry": "455699ac055daf9dc67fe2e2a10f6c721f452c11f9c40980b8577276aad75c94",
-    "track_geometry": "bf49666ea6d47b4fa9849b044050a5fc39e54b3538d780769ac4f8c0b1dc1397"
+    "circuit_masonry": "05b9521854feecf880257b59203649268ddf5acb9b58580a5775cb1a7ab75a1d",
+    "track_geometry": "965ad0e35387a563c50bca9692eff14d00a836c5d791b421bc695e1b95666f3a"
   },
   "chunk_triangles": {
     "c01_arena": 193144,

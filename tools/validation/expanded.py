@@ -488,6 +488,7 @@ def check_deck_gaps(track, need):
     """A deck gap (Sprint 6 I01-T07, track_geometry.deck_gap) must be a real pit that only a ramp leads across: its deck stands at least 3.2 m above the ground (a kart
     in the pit counts as off the road, query.surface, and the off-track watchdog recovers it), its ramp lies on the gap's side with the lip at the first node of the
     gap and covers the lane from `inner` to the road edge, the funnel ends before the gap, and the ramp's landing zones begin beyond the far end of the pit."""
+    from track_geometry import deck_slabs
     points, count = track['points'], len(track['points'])
     ramps = {r['id']: r for r in track.get('ramps', [])}
     for g in track.get('deck_gaps', []):
@@ -497,7 +498,7 @@ def check_deck_gaps(track, need):
         if not ok:
             continue
         nodes = range(g['from_node'], g['to_node'] + 1)
-        need(min(points[n - 1].get('y', 0) for n in nodes) >= 3.2, f'{name}: the deck over a gap must stand at least 3.2 m high (a kart in the pit is off the road)')
+        need(min(points[n - 1].get('y', 0) for n in nodes) - g.get('floor', 0) >= 3.2, f'{name}: the deck over a gap must stand at least 3.2 m above the floor of the pit (a kart in the pit is off the road)')
         need(all(0 < g.get('inner', 0) < points[n - 1].get('width', track['width']) / 2 - 2 for n in nodes), f'{name}: the safe bridge must end inside the road')
         r = ramps.get(g.get('ramp'))
         need(r is not None and r.get('node'), f'{name}: a deck gap needs its launch ramp')
@@ -509,7 +510,15 @@ def check_deck_gaps(track, need):
         frame = points[r['node'] - 1]
         lip = math.hypot(points[g['from_node'] - 1]['x'] - frame['x'], points[g['from_node'] - 1]['z'] - frame['z'])
         need(abs(lip - r['length'] / 2) <= .5, f'{name}: the gap must begin at the lip of {r["id"]}')
-        far = math.hypot(points[g['to_node'] - 1]['x'] - frame['x'], points[g['to_node'] - 1]['z'] - frame['z'])
+        # the far edge of the pit in the lane of the ramp: where the deck slab of `to_node` begins (in a bend its edge runs across the lane at an angle)
+        ahead, turn = points[r['node'] % count], next((piece for piece, group, *_ in deck_slabs(track) if group[0]['node'] == g['to_node']), None)
+        need(turn is not None, f'{name}: no deck slab begins at the far edge of the gap')
+        if turn is None:
+            continue
+        yaw = math.atan2(ahead['x'] - frame['x'], ahead['z'] - frame['z'])
+        ex, ez = (turn[k] - (math.sin, math.cos)[k // 2](turn[6]) * turn[5] / 2 * math.cos(turn[7]) for k in (0, 2))
+        dx, dz, tilt = ex - frame['x'], ez - frame['z'], turn[6] - yaw
+        far = dx * math.sin(yaw) + dz * math.cos(yaw) - (r.get('offset', 0) - dx * math.cos(yaw) + dz * math.sin(yaw)) * math.tan(tilt)
         for z in track.get('landing_zones', []):
             if z.get('ramp') == r['id']:
                 need(z.get('start', 0) >= far, f'{name}: landing zone {z.get("id")} begins inside the pit')

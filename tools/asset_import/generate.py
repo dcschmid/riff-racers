@@ -4,7 +4,7 @@ import json, math, hashlib, sys
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from track_geometry import geometry, route_geometry, route_walls, ground_box, landmark_geometry, shoulder_at, deck_geometry, pit_road, pit_walls, ramp_supports, collision_slabs, deck_gap_walls
+from track_geometry import geometry, route_geometry, route_walls, ground_box, landmark_geometry, shoulder_at, deck_geometry, pit_road, pit_walls, ramp_supports, collision_slabs, deck_gap_walls, deck_gap_floor
 import track_paths
 
 def lua(value):
@@ -70,7 +70,7 @@ def artifacts(track,paths=None):
     road,walls,ramps=geometry(track)
     walls=walls+route_walls(track)+pit_walls(track)+deck_gap_walls(track)      # deck gap walls last: the ids of every other wall stay
     road,deck=collision_slabs(track)          # a track with corner_miter drops the road slab of its raised runs (the deck slab under them is the surface)
-    for group,items in [('road',road),('wall',walls),('ramp',ramps),('route',route_geometry(track)),('deck',deck),('pitroad',pit_road(track)),
+    for group,items in [('road',road),('wall',walls),('ramp',ramps),('route',route_geometry(track)),('deck',deck+deck_gap_floor(track)),('pitroad',pit_road(track)),
                         ('rampbody',ramp_supports(track))]:        # only on a masonry track: the solid cheeks of the stone body of every ramp
         for i,item in enumerate(items):
             scene+=collider(group+str(i),'wall' if group in ('wall','rampbody') else 'ground',*item)

@@ -1968,73 +1968,73 @@
   },
   {
    "x": -8.2938,
-   "z": -555.889,
+   "z": -555.8889,
    "speed": 25.0,
    "width": 24.0,
    "y": 27.0
   },
   {
-   "x": -8.9914,
-   "z": -545.9133,
+   "x": -8.7472,
+   "z": -549.4048,
    "speed": 25.0,
    "width": 24.0,
    "y": 27.0
   },
   {
-   "x": -9.6889,
-   "z": -535.9377,
+   "x": -9.2006,
+   "z": -542.9206,
    "speed": 25.0,
    "width": 24.0,
    "y": 27.0
   },
   {
-   "x": -10.3865,
-   "z": -525.962,
+   "x": -9.5494,
+   "z": -537.9328,
    "speed": 25.0,
    "width": 24.0,
    "y": 27.0
   },
   {
-   "x": -10.7275,
-   "z": -516.1961,
+   "x": -10.5386,
+   "z": -523.4667,
    "speed": 27.0,
    "width": 24.0,
-   "y": 26.874
+   "y": 26.992
   },
   {
-   "x": -10.3865,
-   "z": -506.4302,
+   "x": -10.5411,
+   "z": -508.9731,
    "speed": 27.0,
    "width": 24.0,
-   "y": 26.495
+   "y": 26.608
   },
   {
-   "x": -9.3651,
-   "z": -496.7119,
+   "x": -9.634,
+   "z": -498.7322,
    "speed": 27.0,
    "width": 24.0,
-   "y": 25.863
+   "y": 26.015
   },
   {
-   "x": -7.6682,
-   "z": -487.0885,
+   "x": -7.9779,
+   "z": -488.5854,
    "speed": 27.0,
    "width": 24.0,
-   "y": 25.087
+   "y": 25.209
   },
   {
-   "x": -5.3042,
-   "z": -477.6069,
+   "x": -5.5815,
+   "z": -478.5875,
    "speed": 27.0,
    "width": 24.0,
-   "y": 24.311
+   "y": 24.392
   },
   {
-   "x": -2.2845,
-   "z": -468.3133,
+   "x": -2.458,
+   "z": -468.7924,
    "speed": 27.0,
    "width": 24.0,
-   "y": 23.536
+   "y": 23.576
   },
   {
    "x": 1.3761,
@@ -2685,7 +2685,7 @@
    "id": "valhalla_normal",
    "variant": "normal",
    "node": 283,
-   "offset": -5.5,
+   "offset": -6.5,
    "length": 9,
    "width": 9.0,
    "height": 1.4,
@@ -2695,11 +2695,14 @@
    "id": "valhalla_risk",
    "variant": "risk",
    "node": 283,
-   "offset": 6.0,
-   "length": 10,
+   "offset": 9.5,
+   "length": 10.0,
    "width": 5.0,
    "height": 2.6,
-   "impulse": 9.6
+   "impulse": 9.6,
+   "ai_hint": {
+    "min_speed": 20.0
+   }
   },
   {
    "id": "leap_kicker",
@@ -2719,19 +2722,19 @@
    "id": "valhalla_risk_landing",
    "ramp": "valhalla_risk",
    "node": 283,
-   "offset": 6.0,
+   "offset": 9.5,
    "width": 8.0,
-   "start": 28.0,
-   "finish": 58.0,
+   "start": 32.5,
+   "finish": 60.0,
    "quality": "perfect",
-   "boost_strength": 8,
-   "boost_duration": 1.0
+   "boost_strength": 9,
+   "boost_duration": 1.5
   },
   {
    "id": "valhalla_normal_landing",
    "ramp": "valhalla_normal",
    "node": 283,
-   "offset": -5.5,
+   "offset": -6.5,
    "width": 10.0,
    "start": 18.0,
    "finish": 44.0,
@@ -5575,6 +5578,27 @@
   ],
   "length": 308.9
  },
+ "deck_gaps": [
+  {
+   "id": "glacier_crevasse",
+   "ramp": "valhalla_risk",
+   "side": 1,
+   "inner": 7.0,
+   "from_node": 284,
+   "to_node": 286,
+   "floor": 21.0,
+   "built": "kit",
+   "abutment": {
+    "below": 0.2,
+    "inset": 0.12,
+    "depth": 0.4
+   },
+   "funnel": {
+    "start": 280,
+    "full": 282
+   }
+  }
+ ],
  "corner_miter": true,
  "true_slope": true,
  "palette": {
@@ -6370,16 +6394,6 @@
     "z": -537.179
    },
    "yaw": 1.501
-  },
-  {
-   "id": "summit_banner_4",
-   "asset": "assets/processed/metal/ff-banner-b.glb",
-   "position": {
-    "x": 8.068,
-    "y": 27.0,
-    "z": -534.696
-   },
-   "yaw": -1.6406
   },
   {
    "id": "summit_banner_5",
@@ -13013,16 +13027,6 @@
    "yaw": 3.0718
   },
   {
-   "id": "pennants_7",
-   "asset": "assets/processed/metal/ff-pennant-line.glb",
-   "position": {
-    "x": -10.596,
-    "y": 26.923,
-    "z": -519.966
-   },
-   "yaw": -0.0349
-  },
-  {
    "id": "pennants_8",
    "asset": "assets/processed/metal/ff-pennant-line.glb",
    "position": {
@@ -13081,16 +13085,6 @@
     "z": -92.0
    },
    "yaw": -1.5708
-  },
-  {
-   "id": "torch_4",
-   "asset": "assets/processed/metal/ff-torch-post.glb",
-   "position": {
-    "x": 6.433,
-    "y": 26.974,
-    "z": -523.373
-   },
-   "yaw": -1.6057
   },
   {
    "id": "torch_5",
@@ -14151,16 +14145,6 @@
     "z": -614.063
    },
    "yaw": 0.8628
-  },
-  {
-   "id": "rune_post_77",
-   "asset": "assets/processed/metal/ff-rune-post-a.glb",
-   "position": {
-    "x": 8.287,
-    "y": 27.0,
-    "z": -530.671
-   },
-   "yaw": -1.6406
   },
   {
    "id": "rune_post_78",
@@ -18423,16 +18407,6 @@
    "yaw": 1.501
   },
   {
-   "id": "snow_bank_60",
-   "asset": "assets/processed/metal/ff-snow-bank-a.glb",
-   "position": {
-    "x": 7.15,
-    "y": 26.981,
-    "z": -523.849
-   },
-   "yaw": 1.5359
-  },
-  {
    "id": "snow_bank_61",
    "asset": "assets/processed/metal/ff-snow-bank-b.glb",
    "position": {
@@ -20711,6 +20685,56 @@
     0.1,
     0.22916666666666666
    ]
+  },
+  {
+   "id": "hop_crevasse_1",
+   "asset": "assets/processed/metal/ff-shelf-crevasse.glb",
+   "position": {
+    "x": -9.549,
+    "y": 27.0,
+    "z": -537.933
+   },
+   "yaw": -0.0698
+  },
+  {
+   "id": "hop_glacier_1",
+   "asset": "assets/processed/metal/ff-shelf-glacier.glb",
+   "position": {
+    "x": -9.549,
+    "y": 27.0,
+    "z": -537.933
+   },
+   "yaw": -0.0698
+  },
+  {
+   "id": "hop_sign_1",
+   "asset": "assets/processed/metal/ff-sign-hop.glb",
+   "position": {
+    "x": 7.938,
+    "y": 27.0,
+    "z": -535.707
+   },
+   "yaw": 0.1302
+  },
+  {
+   "id": "landing_mark_1",
+   "asset": "assets/processed/metal/ff-landing-frost.glb",
+   "position": {
+    "x": -9.549,
+    "y": 27.0,
+    "z": -537.933
+   },
+   "yaw": -0.0698
+  },
+  {
+   "id": "landing_mark_2",
+   "asset": "assets/processed/metal/ff-landing-safe.glb",
+   "position": {
+    "x": -9.549,
+    "y": 27.0,
+    "z": -537.933
+   },
+   "yaw": -0.0698
   }
  ],
  "marks": {
@@ -20788,6 +20812,8 @@
   "assets/processed/metal/ff-icefall-b.glb",
   "assets/processed/metal/ff-icefall-grand.glb",
   "assets/processed/metal/ff-iceglow-wall-a.glb",
+  "assets/processed/metal/ff-landing-frost.glb",
+  "assets/processed/metal/ff-landing-safe.glb",
   "assets/processed/metal/ff-lava-kettle.glb",
   "assets/processed/metal/ff-lava-pool-a.glb",
   "assets/processed/metal/ff-lava-pool-b.glb",
@@ -20845,8 +20871,11 @@
   "assets/processed/metal/ff-rune-monolith-a.glb",
   "assets/processed/metal/ff-rune-post-a.glb",
   "assets/processed/metal/ff-rune-post-b.glb",
+  "assets/processed/metal/ff-shelf-crevasse.glb",
+  "assets/processed/metal/ff-shelf-glacier.glb",
   "assets/processed/metal/ff-sign-glacier.glb",
   "assets/processed/metal/ff-sign-high.glb",
+  "assets/processed/metal/ff-sign-hop.glb",
   "assets/processed/metal/ff-sign-ice.glb",
   "assets/processed/metal/ff-sign-leap.glb",
   "assets/processed/metal/ff-sign-low.glb",

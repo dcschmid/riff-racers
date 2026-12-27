@@ -530,7 +530,7 @@ def steel_approach(track, cube, col):
                     emissive(cube('ember-glow-chevron', p['x'] + ox - math.sin(yaw) * (tail + gap), base + .042, p['z'] + oz - math.cos(yaw) * (tail + gap), r['width'] * .3, .03, .26, code, yaw + sign * .55))
         for a, b in zip(ordered, ordered[1:]):                                  # the gore between two planks
             lo, hi = a.get('offset', 0) + a['width'] / 2, b.get('offset', 0) - b['width'] / 2
-            if hi - lo < 1.0:
+            if hi - lo < 1.0 or hi - lo > 8.0:                                    # more than 8 m is a lane of its own, not a gore (Frostfire Run's summit, F05-T08)
                 continue
             for k in range(6):
                 shrink = 1.0 - k / 6.5
@@ -545,9 +545,10 @@ def deck_gaps(track, cube, col):
     plateau. The safe bridge ends in a flat yellow and black hazard band with a striped girder under it and a steel rail beside it (hazard cap, red glow strip on
     its bridge face); both ends of the deck across the pit carry a hazard band, and the end wall the jump flies at is striped. The pit floor is a dark plate four
     metres down with yellow lines along its walls and amber floor lights across it (a lowered stage pit), the walls are steel plate."""
-    parts = deck_gap_parts(track)
-    if not track.get('deck_gaps'):
+    gaps = [g for g in track.get('deck_gaps', []) if g.get('built') != 'kit']              # the crevasse of Frostfire Run is a kit module (F05-T08)
+    if not gaps:
         return
+    parts = deck_gap_parts(dict(track, deck_gaps=gaps))
     plate, light = col('ramp_body', (.17, .19, .24)), col('plate_light', PLATE_LIGHT)
     yellow, black = col('kerb_a', YELLOW), col('kerb_b', BLACK)
     girder, floor, red = col('bridge_edge', GOLD), col('corridor_seam', STONE_DARK), col('ramp_risk', RED)
@@ -562,7 +563,7 @@ def deck_gaps(track, cube, col):
             cube('gap-rail-cap', x + math.sin(yaw) * along, top + .03, z + math.cos(yaw) * along, w + .08, .06, d / blocks + .01, yellow if k % 2 == 0 else black, yaw)
     for x, y, z, w, h, d, yaw, pitch in parts['under']:
         cube('pit-wall', x, y, z, w, h, d, plate, yaw)
-    for g in track.get('deck_gaps', []):
+    for g in gaps:
         side, inner = g['side'], g['inner']
         for n in range(g['from_node'], g['to_node']):
             p, q = pts[n - 1], pts[n % len(pts)]

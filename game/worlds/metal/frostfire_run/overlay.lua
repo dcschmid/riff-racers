@@ -71,6 +71,7 @@ return {
                 -- the Frostfire Leap (F05-T07) leaves from fire and lands on frost: the lava lights the front of the take-off, a cold light the edge a driver aims at; the vents and the ice shelves light their own ground
                 [KIT.."ff-leap-takeoff.glb"]={offset={0,-2.5,12},color={1,.46,.16},radius=24,intensity=2.3,priority=2.6,flicker=.12,music={energy=.3,pulse=.2}},
                 [KIT.."ff-leap-landing.glb"]={offset={0,-1.5,-2.5},color={.42,.76,1},radius=20,intensity=1.7,priority=2.4},
+                [KIT.."ff-shelf-crevasse.glb"]={offset={11.8,-2.2,15},color={.36,.72,1},radius=20,intensity=2.0,priority=2.4},      -- F05-T08: the Glacier Shelf Hop, light out of the depth of the crevasse
                 [KIT.."ff-vent-grate.glb"]={offset={0,.8,0},color={1,.50,.16},radius=13,intensity=2.0,priority=1.8,flicker=.16},
                 [KIT.."ff-steam-grate.glb"]={offset={0,.8,0},color={.85,.80,.95},radius=12,intensity=1.7,priority=1.5},
                 [KIT.."ff-ice-ledge.glb"]={offset={0,7,4},color={.50,.80,1},radius=17,intensity=1.7,priority=1.6},

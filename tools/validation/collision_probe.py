@@ -257,7 +257,7 @@ def launch_trials(track, boost=False, back=18.0):
 
 
 def ramp_trials(track):
-    """Straight runs over and beside every launch ramp, from 7 m before its tail to just behind its lip: `ride` keeps the kart's centre on the plank (in the middle, .6 m and .15 m inside each edge)
+    """Straight runs over and beside every launch ramp, from 7 m before its tail (less where a boost pad lies there) to just behind its lip: `ride` keeps the kart's centre on the plank (in the middle, .6 m and .15 m inside each edge)
     and must not touch a wall at all; `beside` passes with the centre .15 to .7 m outside the plank edge and may only graze the cheek (see judge). A line that some other solid narrows to less than a
     kart (the rail of a route deck, the wall of the Iron Leap pit) is not driven: it would test that solid."""
     others = geometry(track)[1] + route_walls(track) + pit_walls(track) + deck_gap_walls(track) + [p[1:] for p in landmark_geometry(track)]
@@ -275,6 +275,14 @@ def ramp_trials(track):
                 if math.hypot(max(abs(lx) - w / 2, 0), max(abs(lz) - d / 2, 0)) < KART + .05:
                     return False
         return True
+
+    def on_pad(x, z):
+        for pad in track.get('boost_pads', []):
+            p, q = track['points'][pad['node'] - 1], track['points'][pad['node'] % len(track['points'])]
+            h = math.atan2(q['x'] - p['x'], q['z'] - p['z'])
+            if math.hypot(p['x'] + math.cos(h) * pad.get('offset', 0) - x, p['z'] - math.sin(h) * pad.get('offset', 0) - z) < max(pad['radius'], pad.get('length', 0) / 2):
+                return True
+        return False
     out = []
     for r, plank in zip(track.get('ramps', []), ramps(track)):
         px, pz, yaw, base = ramp_frame(track, r)
@@ -283,13 +291,18 @@ def ramp_trials(track):
         if not r.get('route'):                                             # a route deck is hardly wider than its ramp: no way past it
             lanes += [('beside', s * (half + outside)) for outside in (.15, .4, .7) for s in (-1, 1)]
         for kind, lateral in lanes:
-            off, back = r.get('offset', 0) + lateral, -length / 2 - 7.0
-            x, z = px + math.cos(yaw) * off + math.sin(yaw) * back, pz - math.sin(yaw) * off + math.cos(yaw) * back
-            if not free(x, z, yaw, base + .28, length + 6.7, plank):
+            off, run_in = r.get('offset', 0) + lateral, 7.0
+            while True:
+                back = -length / 2 - run_in
+                x, z = px + math.cos(yaw) * off + math.sin(yaw) * back, pz - math.sin(yaw) * off + math.cos(yaw) * back
+                if run_in <= 2.5 or not on_pad(x, z):                     # a boost at the start (Frostfire's summit pad ends 3 m before the ramps) would make the entry speed, and so the limit of the judge, wrong
+                    break
+                run_in -= .5
+            if not free(x, z, yaw, base + .28, length + run_in - .3, plank):
                 continue
             for speed in (14, 22, 30):
                 out.append(dict(id=f"{kind}_{r['id']}_{lateral:+.2f}_{speed}", kind=kind, x=round(x, 3), y=round(base + .28, 3), z=round(z, 3), yaw=round(yaw, 5), speed=speed, steer=0, throttle=1,
-                                time=round((length + 7.5) / speed, 3), debug=True))
+                                time=round((length + run_in + .5) / speed, 3), debug=True))
     return out
 
 

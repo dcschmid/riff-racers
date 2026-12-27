@@ -36,6 +36,21 @@ local function gap_of(track,node)
     end
 end
 
+-- (lateral towards the gap's side, metres along from its first node, its length): measured in the frame of the segment the point lies on, so a gap may run into a bend (Sprint 6 F05-T08).
+function M.gap_frame(track,g,x,z)
+    local run=0
+    for n=g.from_node,g.to_node-1 do
+        local p=track.points[n]
+        local length=track.points[n+1].distance-p.distance
+        local dx,dz=x-p.x,z-p.z
+        local along=dx*math.sin(p.yaw)+dz*math.cos(p.yaw)
+        if along<=length or n==g.to_node-1 then
+            return g.side*(dx*math.cos(p.yaw)-dz*math.sin(p.yaw)),run+along,track.points[g.to_node].distance-track.points[g.from_node].distance
+        end
+        run=run+length
+    end
+end
+
 function M.environment(track)
     query.prepare(track)       -- ramp frames and the elevated flag (idempotent)
     local function ground(x,y,z)
@@ -46,8 +61,9 @@ function M.environment(track)
             local p=track.points[node]
             local gap=gap_of(track,node)
             local lateral=(x-p.x)*math.cos(p.yaw)-(z-p.z)*math.sin(p.yaw)
-            if distance<=(p.width or track.width)/2+(p.shoulder or track.shoulder)+.25 and not (gap and gap.side*lateral>gap.inner) then
+            if distance<=(p.width or track.width)/2+(p.shoulder or track.shoulder)+.25 then
                 local top=query.height(track,node,along)
+                if gap and gap.side*lateral>gap.inner then top=gap.floor or 0 end          -- the pit: down to its own floor (Frostfire's crevasse) or to the terrain
                 if top<=y+1.8 and top>height then height=top end
             end
         end
@@ -96,10 +112,9 @@ end
 local function clamp_gaps(track,kart,session,id)
     for _,g in ipairs(track.deck_gaps or {}) do
         local a=track.points[g.from_node]
-        local length=track.points[g.to_node].distance-a.distance
-        local c,s=math.cos(a.yaw),math.sin(a.yaw)
-        local lat=g.side*((kart.x-a.x)*c-(kart.z-a.z)*s)
-        local along=(kart.x-a.x)*s+(kart.z-a.z)*c
+        local lat,along,length=M.gap_frame(track,g,kart.x,kart.z)
+        local seg=track.points[along>track.points[g.from_node+1].distance-a.distance and g.to_node-1 or g.from_node]
+        local c,s=math.cos(seg.yaw),math.sin(seg.yaw)
         local deck=a.y or 0
         local rx,rz=g.side*c,-g.side*s                  -- toward the gap's side
         local r=tuning.radius

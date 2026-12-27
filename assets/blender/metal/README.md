@@ -371,6 +371,17 @@ Built the same way (live Blender MCP session, one `Surface` material, COLOR_0 on
 | `ff-leap-rail` / `ff-leap-rail-frost` | 0.7 x 2.1 x 4.0, 86 / 122 | the parapet of the deck, before and behind the gap; +X looks at the lane, the collider is .5 m thick around the origin, scaled in Z to the length of its place |
 | `ff-leap-gate`, `ff-sign-leap` | bodies unchanged, 1,940 / 1,760 | the new name, FROST in ice blue, FIRE in orange, LEAP in gold; the lettering of the sign no longer runs over its frame |
 
+### Frostfire Run, the Glacier Shelf Hop (Sprint 6 F05-T08, 2026-12-27)
+
+Built the same way (live Blender MCP session, one `Surface` material, COLOR_0 only, no `.blend` master). All five are modelled in one frame, **origin on the deck in the middle of the road at the lip of the risk ramp (node `summit`), +Z = the direction of the ramps, +X = the driver's left**, so they fit this place only.
+
+| Module | W x H x D in m, triangles | What it is |
+| --- | --- | --- |
+| `ff-shelf-crevasse` | 9.1 x 6.0 x 26.5, 438 | the crevasse: faceted ice walls that darken with the depth, glowing cracks, broken plates on a glowing bed 6 m down, a line of light and icicles under the edge of the landing. The colliders come from `deck_gaps` in the track data, not from the model |
+| `ff-shelf-glacier` | 16.1 x 24.3 x 34.6, 613 | the glacier around it: the body under the deck down to 17 m, snow and ice crystals of 3 to 7 m behind the barrier, the rail of the free lane (snow cap, ember slit towards the lane) |
+| `ff-sign-hop` | 9.4 x 7.6 x 1.4, 328 | the name board on a mast behind the barrier beside the lip, at the height of the camera, turned .2 rad towards the approach. Origin at the foot of the mast, front = -Z |
+| `ff-landing-frost` / `ff-landing-safe` | 6.2 x 1.8 x 24.6 / 12.4 x 0.5 x 53.0, 132 / 64 | the painted fields behind the two ramps, 5 to 7 cm over the road and following its slope: a frozen field with a snowflake where a fast kart comes down / two lines and quiet arrows, with three more in the free lane between the ramps |
+
 ## Thunderforge kit (2026-10-11)
 
 81 original, project-authored CC0 modules (`tf-*`, 71,389 triangles in total, the three sky bolts included) for the rebuilt track 4 (`machine_reign`, shown as "Thunderforge"), modelled

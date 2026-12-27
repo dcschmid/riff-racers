@@ -167,6 +167,8 @@ def dress(P, ctx):
     from tracks import frostfire_run_dress_stands as audience
     audience.stands(P, ctx)                                      # last too: the Thermal Hall on the start straight, the lookouts; nobody stands on the volcano any more (F05-T04)
     from tracks import frostfire_run_dress_life as background
+    from tracks import frostfire_run_dress_hop as hop
+    hop.shelf_hop(P, ctx)                                        # last too: it moves the nodes of the summit, and nothing that stands there already may move with them (F05-T08)
     background.life_background(P, ctx)                           # the far field moves: the dragon's eyes, avalanches, the plumes of the volcanoes
     return P
 

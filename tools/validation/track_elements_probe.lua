@@ -310,9 +310,7 @@ local function census(profile, track_id, seed, wseed, scenario, wear)
                 -- Sprint 6 I01-T07: a kart that ends up in the pit of a deck gap (track_geometry.deck_gap: in the band beyond `inner`, a metre below the deck), once per driver and lap
                 for _, g in ipairs(s.track.deck_gaps or {}) do
                     local a = s.track.points[g.from_node]
-                    local lat = g.side * ((k.x - a.x) * math.cos(a.yaw) - (k.z - a.z) * math.sin(a.yaw))
-                    local along = (k.x - a.x) * math.sin(a.yaw) + (k.z - a.z) * math.cos(a.yaw)
-                    local length = s.track.points[g.to_node].distance - a.distance
+                    local lat, along, length = harness.gap_frame(s.track, g, k.x, k.z)
                     local e = s.track.points[g.to_node]
                     local outer = (e.width or s.track.width) / 2 + (e.shoulder or s.track.shoulder) + 1
                     if along > 0 and along < length and lat > g.inner and lat < outer and k.y < (a.y or 0) - 1 and k.grounded then

@@ -1535,6 +1535,14 @@
       "modifications": "The Frostfire Leap, jump J1: it leaves from fire and lands on frost. ff-leap-takeoff (620 triangles) replaces the masonry of F05-T00: a platform of folded basalt columns with embers behind the joints, a sloping body under the ramp plank, plinths for the parapets, four fire slots under the lip; nothing stands over the plank any more. ff-leap-landing (580) replaces the ruin at the far side: frosted columns, a lintel with icicles and a line of light under the edge, a painted landing field, an ice crystal on each side. ff-leap-rail (86) and ff-leap-rail-frost (122): the parapet of the deck, 4 m long. ff-leap-gate (1,940) and ff-sign-leap (1,760): the old bodies with the new name in ice blue, orange and gold; the text no longer runs over the frame of the sign. Colliders are boxes in track.json (parapets, abutment under the landing edge). No runes, no crosses."
     },
     {
+      "id": "frostfire-glacier-shelf-hop-f05-t08",
+      "creator": "Project contributors",
+      "license": "LicenseRef-Project-Original",
+      "source": "Modelled in the live Blender MCP session (Sprint 6 F05-T08), own geometry, no third-party geometry, no download, no generated image, no asset library; the lettering is Blender's built-in font converted to a mesh; no .blend master written (the GLB is the source of truth, as for the rest of the Frostfire kit)",
+      "output": "assets/processed/metal/{ff-shelf-crevasse,ff-shelf-glacier,ff-sign-hop,ff-landing-frost,ff-landing-safe}.glb",
+      "modifications": "The Glacier Shelf Hop, jump J2 on the summit. ff-shelf-crevasse (438 triangles): the crevasse in the road, faceted ice walls down to a glowing floor of broken plates, a line of light and icicles under the landing edge. ff-shelf-glacier (613): the glacier it belongs to, seen from below and from outside, ice crystals behind the barrier, and the rail of the free lane with an ember slit. ff-sign-hop (328): the name board on a mast beside the ramp, behind the barrier, with a small picture of the jump. ff-landing-frost (132) and ff-landing-safe (64): the painted fields behind the two ramps, 5 to 7 cm over the road. All five are modelled in the frame of the lip of the ramp and fit this place only. Colliders come from the track data (deck_gaps), not from the models. No runes, no crosses."
+    },
+    {
       "id": "frostfire-lava-vent-bypass-f05-t06",
       "creator": "Project contributors",
       "license": "LicenseRef-Project-Original",
