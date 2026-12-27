@@ -331,6 +331,76 @@ do
     check(found==2,'two stage lights')
 end
 
+-- The audience (Sprint 6 F05-T04): the Thermal Hall in one straight row on the left of the line, lookouts behind stone and glass, a concert crowd at the stage. Frost people on the driver's left, fire people on the
+-- right, no neighbour is a twin, nobody stands near lava, falling ice or steam, and nothing of it is a collider.
+do
+    local life=require('game.worlds.metal.frostfire_run.life')
+    local people,stands,count={},{},{}
+    for _,e in ipairs(life) do if e.asset:find('^crowd%-ff%-') then people[e.id]=e end end
+    for _,item in ipairs(track.landmarks) do
+        local name=(item.asset or ''):match('([%w%-]+)%.glb$') or ''
+        check(not name:find('^ff%-platform'),'no timber platform with box people is left')
+        if name=='ff-hall-a' or name=='ff-hall-b' or name=='ff-lookout' or name=='ff-stand-a' or name=='ff-stand-b' then
+            local kind=name:match('^ff%-(%a+)');count[kind]=(count[kind] or 0)+1;stands[#stands+1]={item=item,kind=kind}
+            local e=people[item.id..'_people']
+            check(e,item.id..' is not empty')
+            check(math.abs(e.position[1]-item.position.x)<.01 and math.abs(e.position[2]-item.position.y)<.01 and math.abs(e.position[3]-item.position.z)<.01 and math.abs(e.yaw-item.yaw)<.001,'the people of '..item.id..' stand on it')
+            check(not item.collision_boxes,item.id..' needs no collider')
+        end
+    end
+    check(count.hall==8 and count.lookout==3 and count.stand==7,'eight hall segments, three lookouts, seven stations')
+    for _,s in ipairs(stands) do
+        local p=s.item.position
+        if s.kind=='hall' then
+            check(math.abs(p.x-26.5)<.01 and math.abs(p.z)>16 and p.z>-65 and p.z<108,s.item.id..' stands in the row and leaves the gate free')
+            check(p.x-5.4>=30/2+track.shoulder+2,s.item.id..' stands behind the barrier')
+            for _,o in ipairs(stands) do
+                if o~=s and o.kind=='hall' and math.abs(o.item.position.z-p.z)<64 then check(people[o.item.id..'_people'].asset~=people[s.item.id..'_people'].asset,s.item.id..' and '..o.item.id..' are no twins') end
+            end
+        end
+    end
+    local CAMP={a='frost',c='frost',b='fire',d='fire'}
+    local blocks,fans=0,0
+    for id,e in pairs(people) do
+        blocks=blocks+1
+        check(not e.environment_animation,'the people of '..id..' move one by one, not as a block')
+        local best,near,side
+        for i,q in ipairs(points) do
+            local r=points[i%#points+1]
+            local d=(q.x-e.position[1])^2+(q.z-e.position[3])^2
+            if not best or d<best then best,near=d,i;local dx,dz=r.x-q.x,r.z-q.z;side=(e.position[1]-q.x)*dz-(e.position[3]-q.z)*dx end
+        end
+        local camp=e.asset:find('hall') and 'frost' or e.asset:find('lookout') and 'fire' or CAMP[e.asset:match('(%a)$')]
+        if id:find('^stage_fans') then fans=fans+1
+        else check((side>0)==(camp=='frost'),id..' at node '..near..': the '..camp..' camp stands on the wrong side') end
+    end
+    local terrace
+    for _,item in ipairs(track.landmarks) do
+        if item.id:find('^plinth') then
+            local p,q=people.stage_fans_1.position,people.stage_fans_2.position
+            if math.abs(item.position.x-(p[1]+q[1])/2)<3 and math.abs(item.position.z-(p[3]+q[3])/2)<3 then terrace=item end
+        end
+    end
+    check(terrace and math.abs(terrace.scale[2]*22-people.stage_fans_1.position[2])<.02 and people.stage_fans_1.position[2]==people.stage_fans_2.position[2],'the concert crowd stands on its terrace, not in the snow of the slope')
+    check(blocks==36 and fans==2,'36 blocks of people, two of them in front of the stage ('..blocks..')')
+    local danger=0
+    for _,h in ipairs(track.timed_hazards) do
+        local q=points[h.node]
+        for id,e in pairs(people) do
+            local d=math.sqrt((e.position[1]-q.x)^2+(e.position[3]-q.z)^2)
+            check(d>(h.kind=='burst' and h.id:find('steam') and 25 or 60),id..' keeps clear of '..h.id..' ('..string.format('%.0f',d)..' m)')
+        end
+        danger=danger+1
+    end
+    for _,l in ipairs(track.landmarks) do
+        if (l.asset or ''):find('lava%-pool') or (l.asset or ''):find('lavafall') then
+            danger=danger+1
+            for id,e in pairs(people) do check(math.sqrt((e.position[1]-l.position.x)^2+(e.position[3]-l.position.z)^2)>40,id..' stands at the lava ('..l.id..')') end
+        end
+    end
+    check(danger>=10,'the dangerous places are found ('..danger..')')
+end
+
 -- A bot lap: the baseline AI drives the whole circuit on the main route without a recovery, a hazard or a wall run, in a time that fits the design range.
 local result=harness.run({world=world,track=track,laps=2,max_time=320})
 check(result.finished,'the baseline bot finishes two laps')

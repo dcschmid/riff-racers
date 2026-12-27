@@ -148,6 +148,22 @@ TRACKS = {
          ['long', 'short', 'bob', 'curls'], ['beanie', 'beanie', 'furhood', 'furhood', 'muffs'], [None, None, None, 'flag', 'scarf', 'stick'])],
         gear=[(.95, .30, .03), (.25, .75, .90), (.90, .93, .95), (.03, .07, .22)], cloth=[(.95, .30, .03), (.25, .75, .90)], trim=[(.90, .93, .95), (.90, .93, .95), (.70, .62, .52)], glow=[(1.0, .50, .12), (.45, .95, 1.0)], beard=.3),
 }
+# The audience of Frostfire Run since Sprint 6 F05-T04: two camps, frost on the driver's left and fire on the right, as the lights and emblems of the track (docs/worlds/frostfire-run.md). In each camp a few people wear
+# the other camp's colour. ('ff' above dresses the pit crews.) Everybody wears a coat; the dragon hat is the souvenir of the Twin Dragon Stage, the horn that of the war horns.
+SNOWFUR, BONE, DEEP = [(.90, .93, .95), (.90, .93, .95), (.72, .78, .86)], [(.80, .72, .60), (.62, .50, .40), (.90, .88, .84)], (.03, .07, .22)
+WARM = ['beanie', 'beanie', 'furhood', 'muffs', 'dragon', 'goggles', 'horned']
+TRACKS['ff-frost'] = dict(hair=NATURAL + [(.80, .82, .88)], stickers=[(.90, .93, .95), (.95, .30, .03)], poses='winter', scarf=.45, outfits=[
+    (46, 'parka', 'puffy', 'top', dict(top=[(.25, .75, .90), (.25, .75, .90), (.45, .82, .92), DEEP, (.10, .30, .62), (.90, .93, .95), (.95, .30, .03)], under=[DEEP, (.90, .93, .95), (.25, .75, .90)], legs=[DEEP, BLACK, CHAR]),
+     ['long', 'short', 'bob', 'curls'], WARM, [None, None, None, 'flag_frost', 'scarf', 'stick']),
+    (34, 'furcoat', 'puffy', 'top', dict(top=[DEEP, (.10, .30, .62), (.28, .40, .55), (.25, .75, .90), (.07, .11, .20)], under=[(.45, .82, .92), (.62, .66, .75), LEATHER], legs=[DEEP, BLACK]),
+     ['long', 'long', 'bob', 'short'], ['horned', 'furhood', 'dragon', None, 'beanie'], ['horn', 'flag_frost', None, None, None])],
+    gear=[(.25, .75, .90), (.90, .93, .95), DEEP, (.10, .30, .62)], cloth=[(.12, .45, .80), (.25, .75, .90), DEEP], trim=SNOWFUR, glow=[(.45, .95, 1.0)], beard=.35)
+TRACKS['ff-fire'] = dict(hair=NATURAL + [(.55, .20, .05)], stickers=[(1.0, .66, .16), (.90, .93, .95)], poses='winter', scarf=.45, outfits=[
+    (46, 'parka', 'puffy', 'top', dict(top=[(.95, .30, .03), (.95, .30, .03), (.62, .08, .03), (.96, .55, .10), (.10, .08, .085), (.90, .86, .80), (.25, .75, .90)], under=[(.10, .08, .085), (.96, .55, .10), (.62, .08, .03)], legs=[BLACK, CHAR, (.12, .07, .05)]),
+     ['long', 'short', 'bob', 'curls'], WARM, [None, None, None, 'flag_fire', 'scarf', 'stick']),
+    (34, 'furcoat', 'puffy', 'top', dict(top=[(.62, .08, .03), (.10, .08, .085), (.95, .30, .03), (.30, .12, .06), (.17, .15, .16)], under=[(.96, .55, .10), LEATHER, (.95, .30, .03)], legs=[BLACK, (.12, .07, .05)]),
+     ['long', 'long', 'bob', 'short'], ['horned', 'furhood', 'dragon', None, 'beanie'], ['horn', 'flag_fire', None, None, None])],
+    gear=[(.95, .30, .03), (.62, .08, .03), (.10, .08, .085), (.96, .55, .10)], cloth=[(.90, .22, .02), (.62, .08, .03), (.12, .09, .09)], trim=BONE, glow=[(1.0, .50, .12)], beard=.5)
 POSES = {'metal': [('horns', 'open'), ('horns', 'horns'), ('fist', 'fist'), ('fist', 'pump'), ('open', 'open'), ('clap', 'clap'), ('shout', 'shout'), ('pump', 'pump'), ('horns', 'down'), ('fist', 'down')],
          'choir': [('open', 'open'), ('clap', 'clap'), ('down', 'open'), ('fist', 'down'), ('clap', 'clap'), ('down', 'down'), ('horns', 'down'), ('open', 'down')],
          'winter': [('open', 'open'), ('clap', 'clap'), ('fist', 'fist'), ('open', 'down'), ('pump', 'pump'), ('shout', 'shout'), ('clap', 'clap'), ('fist', 'open')]}
@@ -166,7 +182,7 @@ class Crowd:
         woman = body == 'gown' or rng.random() < .45
         size = rng.uniform(.92, 1.0) if woman else rng.uniform(.97, 1.08)
         gear, hair = rng.choice(gears), rng.choice(hairs)
-        if gear in ('hardhat', 'horned', 'beanie', 'cap', 'muffs') and hair in ('mohawk', 'spiky', 'curls', 'pony'):
+        if gear in ('hardhat', 'horned', 'beanie', 'cap', 'muffs', 'dragon') and hair in ('mohawk', 'spiky', 'curls', 'pony'):
             hair = rng.choice(('long', 'short', 'bob')) if gear != 'muffs' else 'short'
         if gear in ('hood', 'furhood'):
             hair = rng.choice(('bob', None)) if gear == 'hood' else None
@@ -199,7 +215,7 @@ class Crowd:
             parts.append(('gear_' + gear, 'head', 0, {}))
         if not woman and gear != 'furhood' and rng.random() < T['beard']:
             parts.append(('beard', 'head', 0, {}))
-        if track == 'ff' and gear != 'furhood' and rng.random() < .45:
+        if (track == 'ff' or 'scarf' in T) and gear != 'furhood' and body != 'furcoat' and rng.random() < T.get('scarf', .45):
             parts.append(('gear_scarf', 'head', 0, {}))
         sleeves = {'top': colour[arm_top]}
         parts += [('arm_%s_%s' % (sleeve, right), 'arm', 1, sleeves), ('arm_%s_%s' % (sleeve, left), 'arm', -1, sleeves)]
@@ -275,6 +291,9 @@ RIOT_STAND = [(.65 + .85 * k, 2.72 - .95 * k, 2.52 - .95 * k, 'full' if k == 0 e
 RIOT_SMALL = [(.65 + .85 * k, 2.72 - .95 * k, 2.52 - .95 * k, 'full' if k == 0 else 'lite', *([4.2] if k == 0 else [])) for k in range(4)]
 RIOT_ALLEY = [(2.7, 2.35, 2.05, 'full', 6.4), (3.2, .35, .05, 'lite', 6.8), (3.2, -.95, -1.25, 'lite', 6.8)]
 FF_STAND = [(1.0, 2.45, 2.15, 'full'), (2.1, .65, .35, 'full'), (3.2, -1.15, -1.45, 'lite'), (4.3, -2.95, -3.25, 'lite')]     # Frostfire thermal station, 20 m
+FF_HALL = [(1.75 + .8 * k, 3.55 - 1.25 * k, 3.3 - 1.25 * k, 'full' if k == 0 else 'lite') for k in range(7)]                     # Frostfire thermal hall on the start straight, 21 m, seven rows
+FF_LOOKOUT = [(.95, 1.8, 1.55, 'full'), (1.75, .55, .3, 'lite'), (2.55, -.75, -1.0, 'lite')]                                # Frostfire lookout behind stone and glass, 13 m
+FF_FANS = [(0, 3.9, 3.4, 'lite'), (0, 2.6, 2.1, 'lite', 7.2), (0, 1.3, .8, 'lite', 6.4), (0, 0, -.5, 'lite', 5.2)]            # on the snow in front of the Twin Dragon Stage, 20 m and more from the road
 TF_STAND = [(2.4 + k, 3.35 - 1.55 * k, 3.0 - 1.55 * k, 'full' if k == 0 else 'lite') for k in range(5)]                        # Thunderforge grandstand on its steel plateau, 20 m, five rows
 TF_GALLERY = [(.02, 2.5, 2.2, 'lite'), (.9, .85, .5, 'lite'), (1.8, -.85, -1.2, 'lite')]                                     # the panorama gallery over the gorge: never nearer than 40 m to a camera
 TF_DECK = [(0, 3.9, 3.5, 'lite'), (0, 2.6, 2.2, 'lite'), (0, 1.3, .9, 'lite'), (0, 0, -.4, 'lite', 5.6)]                      # the fans on the platforms beside the Forge Stage, 88 m and more from the road
@@ -284,7 +303,7 @@ BLOCKS = {
     'crowd-riot-a': ('riot', TERRACE, 1.02, 7.5, 'riot'), 'crowd-riot-b': ('riot', TERRACE, 1.04, 7.5, 'riot'),
     'crowd-cath-a': ('cath', TERRACE, 1.04, 7.4, 'cath'), 'crowd-cath-b': ('cath', TERRACE, 1.08, 7.4, 'cath'),
     'crowd-tf-a': ('tf', TERRACE, 1.06, 7.4, 'tf'), 'crowd-tf-b': ('tf', TERRACE, 1.10, 7.4, 'tf'),
-    'crowd-ff-a': ('ff', TERRACE, 1.05, 7.5, 'ff'), 'crowd-ff-b': ('ff', TERRACE, 1.05, 7.5, 'ff'),
+    **{'crowd-ff-' + k: ('ff-' + camp, TERRACE, 1.05, 7.5, 'ff') for k, camp in (('a', 'frost'), ('b', 'fire'), ('c', 'frost'), ('d', 'fire'))},
     'crowd-block-a': ('iron', TERRACE, 1.04, 7.5, 'iron'), 'crowd-block-b': ('iron', TERRACE, 1.06, 7.5, 'iron'),
     'crowd-iron-group': ('iron', FANS, None, None, None), 'crowd-iron-group-b': ('iron', FANS, None, None, None),
     **{'crowd-iron-stand-' + k: ('iron', IRON_STAND, 1.12, 7.6, None) for k in 'abc'},
@@ -294,7 +313,10 @@ BLOCKS = {
     'crowd-riot-stand-small': ('riot', RIOT_SMALL, 1.02, 5.5, None),
     **{'crowd-riot-pair-' + k: ('riot', RIOT_STAND, 1.02, 7.5, None, (17.8, z)) for k, z in (('a', .42), ('a2', .42), ('b', -.42))},     # two stands of a straight row in one model
     **{'crowd-riot-alley-' + k: ('riot', RIOT_ALLEY, 1.0, 6.8, None) for k in 'ab'},
-    **{'crowd-ff-stand-' + k: ('ff', FF_STAND, 1.14, 9.2, None) for k in 'ab'},
+    **{'crowd-ff-stand-' + k: ('ff-' + camp, FF_STAND, 1.14, 9.2, None) for k, camp in (('a', 'frost'), ('b', 'fire'), ('c', 'frost'), ('d', 'fire'))},
+    **{'crowd-ff-hall-' + k: ('ff-frost', FF_HALL, 1.04, 9.4, None) for k in 'abcd'},
+    **{'crowd-ff-lookout-' + k: ('ff-fire', FF_LOOKOUT, 1.06, 6.0, None) for k in 'ab'},
+    'crowd-ff-fans-a': ('ff-frost', FF_FANS, 1.10, 7.8, None), 'crowd-ff-fans-b': ('ff-fire', FF_FANS, 1.10, 7.8, None),
     **{'crowd-tf-stand-' + k: ('tf', TF_STAND, 1.10, 8.9, None) for k in 'abcd'},
     **{'crowd-tf-gallery-' + k: ('tf', TF_GALLERY, 1.12, 9.2, None) for k in 'ab'},
     **{'crowd-tf-deck-' + k: ('tf', TF_DECK, 1.10, 7.3, None) for k in 'ab'},
@@ -303,7 +325,8 @@ BLOCKS = {
 
 # the stands themselves, without people: baked into the circuit like every other landmark
 STANDS = {'cath-stand-a': 'stand_cath_a', 'cath-stand-b': 'stand_cath_b', 'cath-stand-arcade-a': 'stand_cath_arcade_a', 'cath-stand-arcade-b': 'stand_cath_arcade_b', 'cath-stand-arcade-c': 'stand_cath_arcade_c',
-          'ff-stand-a': 'stand_ff_a', 'ff-stand-b': 'stand_ff_b', 'tf-stand-a': 'stand_tf_a', 'tf-stand-b': 'stand_tf_b', 'tf-gallery': 'stand_tf_gallery'}
+          'ff-stand-a': 'stand_ff_a', 'ff-stand-b': 'stand_ff_b', 'ff-hall-a': 'stand_ff_hall_a', 'ff-hall-b': 'stand_ff_hall_b', 'ff-hall-end': 'stand_ff_hall_end', 'ff-ice-crown': 'stand_ff_ice_crown', 'ff-lookout': 'stand_ff_lookout',
+          'tf-stand-a': 'stand_tf_a', 'tf-stand-b': 'stand_tf_b', 'tf-gallery': 'stand_tf_gallery'}
 # the service buildings of the pit lanes and two landmarks of Cathedral Circuit, from track-modules.glb
 STANDS.update({f'{track}-{asset}': f'{node}_{track}' for asset, node in (('garage', 'garage'), ('pit-stand', 'pitstand')) for track in ('iron', 'cath', 'tf', 'ff')})
 STANDS.update({f'{track}-pit-bay-end': f'bayend_{track}' for track in ('iron', 'tf', 'ff')})

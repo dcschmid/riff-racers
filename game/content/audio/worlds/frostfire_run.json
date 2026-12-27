@@ -104,7 +104,7 @@
       "gain": 0.55
     },
     {
-      "prefix": "start_stand",
+      "prefix": "thermal_hall",
       "sound": "mw_crowd_stage",
       "radius": 34,
       "gain": 0.65
@@ -128,7 +128,7 @@
       "gain": 0.5
     },
     {
-      "prefix": "leap_crowd",
+      "prefix": "leap_lookout",
       "sound": "mw_crowd_distant",
       "radius": 55,
       "gain": 0.5

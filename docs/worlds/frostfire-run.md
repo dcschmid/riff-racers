@@ -159,6 +159,26 @@ carries the split sail with the snowflake and the flame of the stands. In front:
 * **Dark corner.** The outer basalt columns (model x > 14 m, below 7 m) carry no ember seams: from node 14 to node 18 the red ice sign of the Fang bend stands right in front of them, and an orange streak beside it took away its contrast.
 * **Marks.** No letters, runes or crosses; the shields are plain discs with a boss. `tests/test_frostfire_emblems.py` holds the split and the size of the module, `tests/frostfire_circuit.lua` the clearance, the direction and the lights.
 
+## The audience (Sprint 6 F05-T04, 2026-12-27)
+
+2,130 people instead of 1,405, in 36 blocks from 16 different crowds (before: 30 blocks from four). Placed by `tools/asset_import/tracks/frostfire_run_dress_stands.py`, last of all in `dress()`, so no seeded filler rule moves.
+
+| Place | What | People | Nearest vertex to the edge of the road |
+|---|---|---|---|
+| **Thermal Hall**, left of the start straight, opposite the pit halls | eight vaults of 21 m (`ff-hall-a` with a snowflake, `ff-hall-b` with ice crystals), three before the gate and five after it, seven rows under radiators, a glass parapet; end frames `ff-hall-end`, a crystal of steel and ice `ff-ice-crown` at each head. Six small stations stood here 48 m apart | 932 | 7.6 m |
+| Lookouts `ff-lookout` behind stone and glass | two on the outer rim of the Split, one at the landing of the Hellfire Leap (node 188), on a rock plinth. They replace the timber platforms with box people | 89 | 19.2 m and 5.3 m |
+| Concert crowd in front of the Twin Dragon Stage | two blocks on a terrace of rock and snow, frost before the ice dragon, fire before the basalt one, looking at the stage | 88 | 23.6 m |
+| Seven stations `ff-stand-a / -b` (two before the Maw, five on the descent) | unchanged places, four crowds instead of two | 411 | 9.5 m |
+| Sixteen terraces | unchanged except `crowd_5` and `crowd_6`: they stood 9 and 12 m from the lava vents and are at nodes 36 and 40 now, in the bend after the stage | 610 | 5.4 m |
+
+* **Nobody on the volcano.** The stand and the platform on rock pillars over the lava are gone (the pillars stay as scenery). No spectator is nearer than 23 m to a timed hazard (steam vent 2, unchanged) or 36 m to the middle of a lava pool.
+* **Two camps.** People on the driver's left belong to the frost, on the right to the fire, like the lights and marks of the track. The flags carry the snowflake or the flame.
+* **No clones.** Four crowds share the eight vaults, the nearest twin is 84 m away; every person has their own beat, height and movement (`docs/crowd-lod.md`).
+* **Sight.** From no node do the new stands hide the road up to 150 m ahead. One beacon (ice fall 1) is behind a terrace from node 21, 244 m away.
+* **Light.** The hall glows by itself (cold arches, warm radiators at the back). Two rules in `overlay.lua` replace the light of the old stations; no beacon, gate or pit light loses one of the six light slots.
+* **Sound.** The two crowd emitters follow the new stands: `thermal_hall` (34 m) and `leap_lookout` (55 m).
+* **Tribunes.** `area_gap` 45 -> 28 m, otherwise the whole hall would cheer and go quiet as one.
+
 ## Audio
 
 `game/content/audio/worlds/frostfire_run.json`: eight zones keyed by the section ids (`pit start fang split maw rift collapse valhalla`), wind layers (high and gust) over everything, twelve emitters (cavern drone in the Maw, fire crackle at braziers and lava, steam, wind gusts, distant and stage crowds), accents per section and a Hellfire Leap route cue. Music: Mureka

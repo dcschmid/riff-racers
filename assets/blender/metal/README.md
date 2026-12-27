@@ -6,13 +6,13 @@
 ## Spectators and stands (2026-12-23)
 
 One figure library, `crowd-figures.blend` (master) and `crowd-figures.glb` (its export), modelled in the live Blender session: bodies, heads, hair, headgear, arms and props, each also as a plain `lite_*`
-variant for the back rows, the five crowd terraces (`terrace_*`) and the Cathedral, Frostfire and Thunderforge stands (`stand_*`). `tools/asset_import/crowd_build.py` puts the models of the game together from it:
+variant for the back rows, the five crowd terraces (`terrace_*`) and the Cathedral, Frostfire and Thunderforge stands (`stand_*`; since F05-T04 also `stand_ff_hall_a / _b / _end`, `stand_ff_ice_crown`, `stand_ff_lookout`). `tools/asset_import/crowd_build.py` puts the models of the game together from it:
 
     python3 tools/asset_import/crowd_build.py [--check] [name ...]
 
 * Every person of a `crowd-*` model knows who they are (TEXCOORD_0), so `game/render/crowd.vp` moves each one on their own; the stand itself never moves. Details, costs and budgets: `docs/crowd-lod.md`.
 * The colour attribute of a library part is an address, not a colour (slot, part, shade, surface); the builder looks the colour up in the track's wardrobe (`TRACKS`).
-* The stands along the roads (`grandstand-iron`, `riot-stand-*`, `riot-alley-stand`, `cath-stand-*`, `ff-stand-*`, `tf-stand-*`, `tf-gallery`) are baked into the circuit **without people**. Their people are life entries at the same origin
+* The stands along the roads (`grandstand-iron`, `riot-stand-*`, `riot-alley-stand`, `cath-stand-*`, `ff-stand-*`, `ff-hall-*`, `ff-lookout`, `tf-stand-*`, `tf-gallery`) are baked into the circuit **without people**. Their people are life entries at the same origin
   (`stand_people` in `tools/asset_import/layout_life.py`).
 * The sections below describe the earlier figures and stands. `grandstand-iron-crowd`, `-b`, `-c` and `-far` are no longer placed.
 
@@ -348,6 +348,9 @@ crosses), `ff-barrier-b` 192 (a diamond, half ice and half ember), `ff-banner-a`
 | Module | W x H x D in m, triangles | What it is |
 | --- | --- | --- |
 | `ff-dragon-stage` | 56.2 x 37.3 x 16.8, 5,714 | concert stage on a longship that lies across ice and basalt; bow and stern are two dragon necks (model -x ice, +x basalt) whose heads face each other over a lighting truss, a split sail (snowflake / flame), two speaker stacks, two war drums, eight plain shields |
+| `ff-hall-a / -b` | 21.5 x 14.0 x 11.3 / 21.5 x 14.5 x 11.6, 1,001 / 957 | a vault of the Thermal Hall (F05-T04): seven rows under a snow-covered barrel roof, a cold arch of light toward the road, radiators at the back, a glass parapet with a row of light bars; a snowflake or ice crystals on the crown. Segments of 21 m share their columns |
+| `ff-hall-end` / `ff-ice-crown` | 1.1 x 11.8 x 10.3 / 5.0 x 9.4 x 5.0, 172 / 136 | the frame at an open end of the hall / a crystal of steel and ice at its heads |
+| `ff-lookout` | 13.9 x 7.2 x 5.0, 378 | a lookout of three rows behind a wall of stone and glass, snow roof, a flame on the gable |
 
 Built the same way as the modules above (live Blender MCP session, one `Surface` material, COLOR_0 only, origin on the ground, glTF +Z front, no `.blend` master). Export with `export_vertex_color='NAME'` and `export_vertex_color_name='Color'`: with `'ACTIVE'`
 and no render colour set, Blender 5.3 writes a white COLOR_0 and moves the colours to COLOR_1.

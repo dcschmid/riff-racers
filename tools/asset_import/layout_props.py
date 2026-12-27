@@ -18,7 +18,7 @@ SIZE = {'speaker-tower': (2.8, 2.4), 'equipment-case-stack': (2.8, 1.5), 'track-
         'amp-tunnel-portal': (19, 2.4), 'maintenance-door': (12.6, 1.8), 'maintenance-block': (14, 22),
         'distant-rig': (6, 6),
         'crowd-cath-a': (16.4, 3.8), 'crowd-cath-b': (16.4, 3.8), 'crowd-tf-a': (16.4, 3.8), 'crowd-tf-b': (16.4, 3.8),
-        'crowd-ff-a': (16.4, 3.8), 'crowd-ff-b': (16.4, 3.8), 'crowd-riot-a': (16.4, 3.8), 'crowd-riot-b': (16.4, 3.8)}
+        'crowd-ff-a': (16.4, 3.8), 'crowd-ff-b': (16.4, 3.8), 'crowd-ff-c': (16.4, 3.8), 'crowd-ff-d': (16.4, 3.8), 'crowd-riot-a': (16.4, 3.8), 'crowd-riot-b': (16.4, 3.8)}
 
 
 def turn_at(nodes, i):

@@ -61,6 +61,8 @@ return {
                 [KIT.."ff-high-portal.glb"]={offset={0,9,-1},color={.46,.80,1},radius=18,intensity=2.0,priority=2.4},
                 [KIT.."ff-stand-a.glb"]={offset={0,8,2},color={.60,.76,1},radius=18,intensity=1.2,priority=1.0},
                 [KIT.."ff-stand-b.glb"]={offset={0,8,2},color={1,.58,.30},radius=18,intensity=1.2,priority=1.0},
+                [KIT.."ff-hall-a.glb"]={offset={0,8,1},color={.58,.78,1},radius=21,intensity=1.25,priority=1.0},      -- the Thermal Hall: every second vault lights its people and its neighbour's
+                [KIT.."ff-lookout.glb"]={offset={0,4.4,1},color={1,.56,.28},radius=15,intensity=1.1,priority=.9},
                 [KIT.."ff-pit-gantry-entry.glb"]={offset={0,9,-1},color={1,.52,.26},radius=16,intensity=2.0,priority=2.6},
                 [KIT.."ff-pit-gantry-exit.glb"]={offset={0,9,-1},color={.52,1,.64},radius=14,intensity=1.8,priority=2.4},
                 [KIT.."ff-pit-lamp.glb"]={offset={0,11,0},color={1,.88,.62},radius=16,intensity=1.6,priority=1.2},

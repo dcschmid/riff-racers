@@ -66,8 +66,21 @@ class FrostfireEmblems(unittest.TestCase):
         self.assertTrue(all(g[1][0] <= .01 for g in ice) and all(g[0][0] >= -.01 for g in ember))
         self.assertEqual([g for g in ember if g[0][0] > 14 and g[1][1] < 7], [])     # the outer basalt columns stay dark: from nodes 14 to 18 the red ice sign of the Fang bend stands right in front of them
 
+    def test_the_hall_is_cold_outside_and_warm_inside(self):
+        for name in ('ff-hall-a', 'ff-hall-b'):                          # F05-T04: the Thermal Hall on the driver's left. Toward the road only cold light, the radiators glow under the vault behind the seats
+            glow = glowing(KIT / f'{name}.glb')
+            front = [g for g in glow if g[1][2] > 4.3]
+            self.assertTrue(len(front) >= 20 and all(c[2] > c[0] for _, _, c in front), name)
+            warm = [g for g in glow if g[2][0] > g[2][2]]
+            self.assertTrue(len(warm) >= 6 and all(g[1][2] < 3 for g in warm), name)
+            found = [(low, high) for low, high, _ in parts(KIT / f'{name}.glb')]
+            self.assertAlmostEqual(max(b[1][0] for b in found), 10.5, 1)     # the vaults meet at 21 m, the pitch of the row (tools/asset_import/tracks/frostfire_run_dress_stands.py)
+            self.assertLess(max(b[1][2] for b in found), 5.8)
+        self.assertTrue(all(c[0] > c[2] for _, _, c in glowing(KIT / 'ff-lookout.glb')))      # the lookouts stand on the right: fire
+        self.assertTrue(all(c[2] > c[0] for _, _, c in glowing(KIT / 'ff-ice-crown.glb')))
+
     def test_new_modules_have_one_surface_and_colour_codes(self):
-        for name in ('ff-horn-frost', 'ff-horn-fire', 'ff-ember-wave', 'ff-dragon-stage'):
+        for name in ('ff-horn-frost', 'ff-horn-fire', 'ff-ember-wave', 'ff-dragon-stage', 'ff-hall-a', 'ff-hall-b', 'ff-hall-end', 'ff-ice-crown', 'ff-lookout'):
             data = (KIT / f'{name}.glb').read_bytes()
             doc = json.loads(data[20:20 + struct.unpack('<I', data[12:16])[0]])
             self.assertEqual([m['name'] for m in doc['materials']], ['Surface'])

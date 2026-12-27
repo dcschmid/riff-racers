@@ -31,9 +31,9 @@ More people jump the more there is to cheer: the energy of the music, a kart pas
 
 ### Tribunes
 
-Blocks that stand within `area_gap` of each other (directly or through a neighbour) are one tribune and react together (`vfx.json`, `tracks.<id>.atmosphere.crowd`). 45 m on three tracks; **28 m on Razorline Riot and Thunderforge**.
+Blocks that stand within `area_gap` of each other (directly or through a neighbour) are one tribune and react together (`vfx.json`, `tracks.<id>.atmosphere.crowd`). 45 m on two tracks; **28 m on Razorline Riot, Thunderforge and Frostfire Run**.
 On Razorline Riot the stands follow each other all round the lap: with 45 m 46 of its 54 blocks were one tribune, and a cheer at one place silenced nearly the whole lap for the cooldown. On Thunderforge ten of the 21
-blocks, the main grandstand before the gate and the terraces opposite, were one tribune with 45 m (Sprint 6 T04-T04).
+blocks, the main grandstand before the gate and the terraces opposite, were one tribune with 45 m (Sprint 6 T04-T04). On Frostfire Run it would have been the eight segments of the Thermal Hall, before and after the gate (F05-T04).
 
 ### Quality tiers
 
@@ -70,7 +70,7 @@ with the owner's approval (`game.project`).
 | Razorline Riot | 54 | 11 | 1 223 586 | 58 | 177 362 |
 | Cathedral of Ash | 31 | 10 | 480 720 | 17 | 34 420 |
 | Thunderforge | 21 | 10 | 426 458 | 9 | 26 810 |
-| Frostfire Run | 28 | 4 | 658 973 | 14 | 75 684 |
+| Frostfire Run | 36 | 16 | 969 628 | 24 | 47 768 |
 
 ## Frame rate and engine counters
 
@@ -88,6 +88,10 @@ At 2560x1440 (AUTO) it was 92 and 91 before this crowd, and 80 and 85 with it, t
 
 **Thunderforge since Sprint 6 T04-T04** (main grandstand, gallery, fans; measured old and new in turn on a quiet computer, two runs each): racing 111 → 109 fps dry and 111 → 109 in heavy rain, no frame over 22 ms. Standing
 in front of the grandstand 127 → 113 fps (+1 ms per frame, 37 to 171 m away) and 126 → 114 (175 to 315 m). Grid counters 131 / 288 draw calls and 1.82 / 3.86 M vertices; the table below shows the state before it.
+
+**Frostfire Run since Sprint 6 F05-T04** (Thermal Hall, lookouts, concert crowd; old and new in turn, 22 runs): racing 101 -> 101 fps dry (five runs each) and 103 -> 106 in heavy snow, in front of the hall 114 -> 116 (27 to 170 m away) and
+110 -> 110 (102 to 266 m): no measurable difference, the game is limited by one CPU core there. Grid counters 270 -> 275 draw calls and 2.99 -> 3.80 M vertices; the table below shows the state before it. The state measured first in a pair is a few
+fps faster on this laptop: change the order before a difference of 5 % is believed.
 
 The engine's own counters on software Vulkan at the same places (*grid*: twelve karts at the start, *stand*: next to a grandstand). Two kinds of frames exist: the first number is a frame without, the second one with a
 newly drawn shadow map. Millions of vertices include the shadow pass.
@@ -110,7 +114,9 @@ One family per track (`TRACKS` in `crowd_build.py`), so a stand reads as that tr
 | Razorline Riot | rioters: cut-off vests with studs, mohawks, dyed hair, hard hats, sticks, megaphones | yellow, crimson, red, white, silver on black |
 | Cathedral of Ash | pilgrims: robes with hoods, gowns, long dark or silver hair, lanterns | indigo, plum, violet, moon silver, candle gold |
 | Thunderforge | forge crews in leather aprons, caped Norse fans with horned helmets, hammers, their own flag with a diamond (`prop_flag_tf`; no bolt, as on the shields) | orange, steel blue, light steel, cold white on black |
-| Frostfire Run | people dressed for the cold: parkas, wool hats, fur hoods, ear muffs | cyan, ice, fire orange, navy, snow |
+| Frostfire Run, driver's left (`ff-frost`) | the frost camp: parkas and long fur coats, wool hats, fur hoods, ear muffs, goggles, a few dragon and horned helmets, blowing horns, flags with a snowflake (`prop_flag_frost`) | cyan, ice, navy, snow, a few in orange |
+| Frostfire Run, driver's right (`ff-fire`) | the fire camp: the same winter clothes, flags with a flame (`prop_flag_fire`) | fire orange, lava red, amber, charcoal, a few in ice blue |
+| Frostfire Run, pit crews (`ff`) | parkas as before Sprint 6 F05-T04 | cyan, ice, fire orange, navy, snow |
 
 `crowd_palette.py` (C03-T04) recoloured the old meshes. It was removed on 2026-12-23: a run would have written the old Cathedral crowds over the new ones.
 

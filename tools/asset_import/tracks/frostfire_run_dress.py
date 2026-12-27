@@ -9,7 +9,7 @@ pit lane stands. `heat` runs from 0 (frost: the start, the Fang, the Split) thro
 import math
 import layout_props
 from layout_features import at
-from layout_life import entry, crowd_entries, flag_entries, stand_people
+from layout_life import entry, crowd_entries, flag_entries
 
 SIZE = {
     'ff-banner-a': (3.2, 0.3), 'ff-banner-b': (3.2, 0.3), 'ff-banner-c': (3.2, 0.3), 'ff-barrier-a': (0.6, 4.5), 'ff-barrier-b': (0.6, 4.5),
@@ -41,8 +41,8 @@ SIZE = {
 }
 layout_props.SIZE.update(SIZE)
 layout_props.SIZE.update({'ff-leap-takeoff': (11.5, 19.9), 'ff-leap-landing': (11.3, 14.4), 'ff-valhalla-arch': (42.6, 7.4),
-                          'ff-horn-frost': (11.5, 7.8), 'ff-horn-fire': (11.1, 7.8), 'ff-ember-wave': (21.9, 2.3), 'ff-dragon-stage': (56.2, 16.8)})      # the destroyed bridge of the Hellfire Leap (kit module, assets/blender/metal/README.md)
-PEOPLE = {'ff-stand-a': ('crowd-ff-stand-a', 'crowd-ff-stand-b'), 'ff-stand-b': ('crowd-ff-stand-b', 'crowd-ff-stand-a')}      # the people of the thermal stations (life entries, layout_life.stand_people)
+                          'ff-horn-frost': (11.5, 7.8), 'ff-horn-fire': (11.1, 7.8), 'ff-ember-wave': (21.9, 2.3), 'ff-dragon-stage': (56.2, 16.8),
+                          'ff-hall-a': (21, 11.3), 'ff-hall-b': (21, 11.3), 'ff-hall-end': (1.1, 10.3), 'ff-ice-crown': (5.4, 5.4), 'ff-lookout': (13.9, 5.0)})      # the destroyed bridge of the Hellfire Leap (kit module, assets/blender/metal/README.md)
 FLAME_ASSET = 'flame-big'
 
 # (node mark or None, heat): the climate along the lap, interpolated by node number
@@ -160,13 +160,16 @@ def dress(P, ctx):
     horns.ember_wave(P, ctx)
     from tracks import frostfire_run_dress_stage as show
     show.stage(P, ctx)                                           # the Twin Dragon Stage takes the place of a few trees and rocks (F05-T03)
+    from tracks import frostfire_run_dress_stands as audience
+    audience.stands(P, ctx)                                      # last too: the Thermal Hall on the start straight, the lookouts; nobody stands on the volcano any more (F05-T04)
     from tracks import frostfire_run_dress_life as background
     background.life_background(P, ctx)                           # the far field moves: the dragon's eyes, avalanches, the plumes of the volcanoes
     return P
 
 
 def life(P, ctx):
-    out = list(P.hardware) + crowd_entries(P) + stand_people(P, PEOPLE) + flag_entries(P, amplitude=.32, speed=.6)
+    from tracks import frostfire_run_dress_stands as audience
+    out = list(P.hardware) + crowd_entries(P) + audience.people(P) + flag_entries(P, amplitude=.32, speed=.6)
     for k, (x, y, z, s) in enumerate(P.flames):
         out.append(entry(f'flame_{k}', FLAME_ASSET, x, round(y, 3), z, round(k * .9, 3), scale=round(s, 3), unlit=True,
                          environment_animation=dict(type='flicker', speed=round(1.0 + (k % 5) * .09, 3), amplitude=.17, squash=.5, music_gain=.5,

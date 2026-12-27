@@ -1894,5 +1894,89 @@
     "material": "/game/render/crowd.material",
     "factory": "env_crowd_ff_stand_b",
     "track": "frostfire_run"
+  },
+  "crowd-ff-c": {
+    "category": "environment",
+    "model": "assets/processed/metal/crowd-ff-c.glb",
+    "material": "/game/render/crowd.material",
+    "factory": "env_crowd_ff_c",
+    "track": "frostfire_run"
+  },
+  "crowd-ff-d": {
+    "category": "environment",
+    "model": "assets/processed/metal/crowd-ff-d.glb",
+    "material": "/game/render/crowd.material",
+    "factory": "env_crowd_ff_d",
+    "track": "frostfire_run"
+  },
+  "crowd-ff-stand-c": {
+    "category": "environment",
+    "model": "assets/processed/metal/crowd-ff-stand-c.glb",
+    "material": "/game/render/crowd.material",
+    "factory": "env_crowd_ff_stand_c",
+    "track": "frostfire_run"
+  },
+  "crowd-ff-stand-d": {
+    "category": "environment",
+    "model": "assets/processed/metal/crowd-ff-stand-d.glb",
+    "material": "/game/render/crowd.material",
+    "factory": "env_crowd_ff_stand_d",
+    "track": "frostfire_run"
+  },
+  "crowd-ff-hall-a": {
+    "category": "environment",
+    "model": "assets/processed/metal/crowd-ff-hall-a.glb",
+    "material": "/game/render/crowd.material",
+    "factory": "env_crowd_ff_hall_a",
+    "track": "frostfire_run"
+  },
+  "crowd-ff-hall-b": {
+    "category": "environment",
+    "model": "assets/processed/metal/crowd-ff-hall-b.glb",
+    "material": "/game/render/crowd.material",
+    "factory": "env_crowd_ff_hall_b",
+    "track": "frostfire_run"
+  },
+  "crowd-ff-hall-c": {
+    "category": "environment",
+    "model": "assets/processed/metal/crowd-ff-hall-c.glb",
+    "material": "/game/render/crowd.material",
+    "factory": "env_crowd_ff_hall_c",
+    "track": "frostfire_run"
+  },
+  "crowd-ff-hall-d": {
+    "category": "environment",
+    "model": "assets/processed/metal/crowd-ff-hall-d.glb",
+    "material": "/game/render/crowd.material",
+    "factory": "env_crowd_ff_hall_d",
+    "track": "frostfire_run"
+  },
+  "crowd-ff-lookout-a": {
+    "category": "environment",
+    "model": "assets/processed/metal/crowd-ff-lookout-a.glb",
+    "material": "/game/render/crowd.material",
+    "factory": "env_crowd_ff_lookout_a",
+    "track": "frostfire_run"
+  },
+  "crowd-ff-lookout-b": {
+    "category": "environment",
+    "model": "assets/processed/metal/crowd-ff-lookout-b.glb",
+    "material": "/game/render/crowd.material",
+    "factory": "env_crowd_ff_lookout_b",
+    "track": "frostfire_run"
+  },
+  "crowd-ff-fans-a": {
+    "category": "environment",
+    "model": "assets/processed/metal/crowd-ff-fans-a.glb",
+    "material": "/game/render/crowd.material",
+    "factory": "env_crowd_ff_fans_a",
+    "track": "frostfire_run"
+  },
+  "crowd-ff-fans-b": {
+    "category": "environment",
+    "model": "assets/processed/metal/crowd-ff-fans-b.glb",
+    "material": "/game/render/crowd.material",
+    "factory": "env_crowd_ff_fans_b",
+    "track": "frostfire_run"
   }
 }

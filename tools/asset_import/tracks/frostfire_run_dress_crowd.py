@@ -7,14 +7,14 @@ from layout_path import total_length
 from tracks.frostfire_run_dress import stations, walk
 from tracks.frostfire_run_dress_set import plinth
 
-# (mark, metres along the lap from the mark, side: +1 inside of the ring / -1 outside, crowd variant). None on the start straight: the grandstands of frostfire_run_dress_start.py fill that side.
+# (mark, metres along the lap from the mark, side: +1 the driver's left / -1 right, crowd variant: a and c the frost camp on the left, b and d the fire camp on the right). None on the start straight: the grandstands of frostfire_run_dress_start.py fill that side.
 SPOTS = (
-    ('split_entry', -36.0, 1, 'b'), ('split_entry', -36.0, -1, 'a'), ('split_exit', 8.0, -1, 'b'),
-    ('maw_entry', -64.0, -1, 'a'), ('maw_entry', -104.0, -1, 'b'),
-    ('leap_entry', -80.0, 1, 'a'), ('leap_entry', -80.0, -1, 'b'), ('leap_exit', 40.0, 1, 'b'), ('leap_exit', 40.0, -1, 'a'),
-    ('glacier_entry', -62.0, 1, 'a'), ('glacier_entry', -62.0, -1, 'b'),
-    ('summit', -50.0, 1, 'b'), ('summit', -50.0, -1, 'a'), ('summit', 24.0, 1, 'a'), ('summit', 19.0, -1, 'b'),
-    ('descent_end', -150.0, 1, 'b'), ('descent_end', -150.0, -1, 'a'), ('last_corner', -90.0, 1, 'a'), ('last_corner', -90.0, -1, 'b'),
+    ('split_entry', -36.0, 1, 'a'), ('split_entry', -36.0, -1, 'b'), ('split_exit', 8.0, -1, 'd'),
+    ('maw_entry', -64.0, -1, 'b'), ('maw_entry', -104.0, -1, 'd'),
+    ('leap_entry', -80.0, 1, 'c'), ('leap_entry', -80.0, -1, 'd'), ('leap_exit', 40.0, 1, 'a'), ('leap_exit', 40.0, -1, 'b'),
+    ('glacier_entry', -62.0, 1, 'c'), ('glacier_entry', -62.0, -1, 'd'),
+    ('summit', -50.0, 1, 'a'), ('summit', -50.0, -1, 'b'), ('summit', 24.0, 1, 'c'), ('summit', 19.0, -1, 'd'),
+    ('descent_end', -150.0, 1, 'a'), ('descent_end', -150.0, -1, 'b'), ('last_corner', -90.0, 1, 'c'), ('last_corner', -90.0, -1, 'd'),
 )
 OFFSET = 4.6                     # terrace centre beyond the barrier line
 

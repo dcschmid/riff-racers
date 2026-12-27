@@ -28,6 +28,8 @@ FIXTURE_FROST = ROOT / 'tests/fixtures/frost_engine_1_14_1.json'
 FIXTURE_WEATHER = ROOT / 'tests/fixtures/weather_engine_1_14_1.json'
 # The profile of Frostfire Run until S4-26 (HEAD eda4a6f): a wind that ran at one level in every zone, a global high wind, a crowd of the start stand reaching the end of the descent, accents that were the hints of hazards.
 FROST_OLD = json.loads('{"fade_seconds":1.4,"bank":"metal_world_1","global_layers":{"mw_wind_high":0.3,"ambient_frostfire":0.4},"zones":{"pit":{"mw_crowd_stage":0.4,"mw_wind_high":0.3},"start":{"mw_crowd_stage":0.45,"mw_wind_high":0.35},"fang":{"mw_wind_high":0.75,"mw_wind_gust":0.4},"split":{"mw_wind_gust":0.5,"mw_wind_high":0.45,"mw_crowd_distant":0.25},"maw":{"mw_cavern_drone":0.7,"mw_tunnel_rumble":0.35,"mw_fire_crackle":0.3,"mw_wind_gust":0.2},"rift":{"mw_fire_crackle":0.65,"mw_furnace_steam":0.3,"mw_cavern_drone":0.3,"mw_crowd_distant":0.2},"collapse":{"mw_furnace_steam":0.55,"mw_fire_crackle":0.35,"mw_wind_high":0.3},"valhalla":{"mw_wind_high":0.5,"mw_wind_gust":0.45,"mw_crowd_distant":0.55,"mw_fire_crackle":0.2}},"emitters":[{"prefix":"dragon_maw","sound":"mw_cavern_drone","radius":95,"gain":0.6},{"prefix":"rift_lava","sound":"mw_fire_crackle","radius":60,"gain":0.5},{"prefix":"collapse_lava","sound":"mw_fire_crackle","radius":55,"gain":0.45},{"prefix":"collapse_vent","sound":"mw_furnace_steam","radius":45,"gain":0.5},{"prefix":"maw_vent","sound":"mw_furnace_steam","radius":40,"gain":0.45},{"prefix":"icefall_grand","sound":"mw_wind_gust","radius":100,"gain":0.4},{"prefix":"valhalla_hall","sound":"mw_crowd_distant","radius":100,"gain":0.55},{"prefix":"start_stand","sound":"mw_crowd_stage","radius":55,"gain":0.5},{"prefix":"gate_brazier","sound":"mw_fire_crackle","radius":30,"gain":0.55},{"prefix":"maw_brazier","sound":"mw_fire_crackle","radius":28,"gain":0.55},{"prefix":"summit_brazier","sound":"mw_fire_crackle","radius":28,"gain":0.5},{"prefix":"descent_crowd","sound":"mw_crowd_distant","radius":55,"gain":0.5},{"prefix":"leap_crowd","sound":"mw_crowd_distant","radius":55,"gain":0.5}],"accents":{"fang":["mw_structure_creak","mw_spark_zap"],"split":["mw_structure_creak"],"maw":["mw_steam_vent"],"rift":["mw_steam_vent","mw_spark_zap"],"collapse":["mw_structure_creak","mw_steam_vent","mw_spark_zap"],"valhalla":["mw_spark_zap"]},"metal_routes":["hellfire_leap"],"cue_free":["spark_zap","structure_creak","press_thud"]}')
+for _rule in FROST_OLD['emitters']:      # Sprint 6 F05-T04: two stands gave way to the Thermal Hall and the lookout; the old PROFILE is judged on the track of today
+    _rule['prefix'] = {'start_stand': 'thermal_hall', 'leap_crowd': 'leap_lookout'}.get(_rule['prefix'], _rule['prefix'])
 
 
 def problems(world, track=TRACK):
@@ -936,7 +938,7 @@ class FrostProfile(unittest.TestCase):
         before = copy.deepcopy(FROST_OLD)
         before['emitters'] = [e for e in before['emitters'] if e['prefix'] != 'gate_brazier']         # F05-T02: ice stands there now, the emitter would only add an R2 (no such landmark) that has nothing to do with the old mix
         old = wm.check('frostfire_run', world=before, sounds=SOUNDS, assets=ASSETS)
-        self.assertEqual({'R3', 'R4', 'R8', 'R10', 'R12', 'R13'}, {p.split()[0] for p in old})       # R10 only since SOUND-01: the new wind bed is stronger in the middle and masks a layer of the OLD profile
+        self.assertEqual({'R3', 'R4', 'R10', 'R12', 'R13'}, {p.split()[0] for p in old})       # R8 (the start stand heard in Valhalla) went with F05-T04: the Thermal Hall ends 64 m before it. R10 only since SOUND-01: the new wind bed is stronger in the middle and masks a layer of the OLD profile
         self.assertEqual(4, len([p for p in old if p.startswith('R3')]))
         self.assertEqual(8, len([p for p in old if p.startswith('R12')]), 'the wind layers that ran at one level, in six zones')
 
@@ -983,8 +985,8 @@ class FrostProfile(unittest.TestCase):
         self.assertEqual(['mw_spark_zap'], world['accents']['fang'])
         self.assertNotIn('mw_steam_vent', world['accents']['collapse'])
         self.assertEqual(['mw_structure_creak'], world['accents']['rift'])
-        stand = [e for e in world['emitters'] if e['prefix'] == 'start_stand'][0]
-        self.assertEqual(34, stand['radius'], 'the closest node of Valhalla is 35 m from the start stand')
+        stand = [e for e in world['emitters'] if e['prefix'] == 'thermal_hall'][0]
+        self.assertEqual(34, stand['radius'], 'the closest node of Valhalla is more than 34 m from the Thermal Hall')
         self.assertEqual({}, {z: loops for z, loops in ((z, wm.crowd_loops(world, self.TRACK, z, SOUNDS)) for z in world['zones']) if len(loops) > 1})
 
     def test_the_beds_in_the_dry_stay_under_the_cap_and_close_to_what_they_were(self):
