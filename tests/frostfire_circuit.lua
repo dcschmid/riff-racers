@@ -293,7 +293,42 @@ do
             check(not pool.flicker and pool.intensity<=1.5 and pool.radius<=24,'the pool at node '..near..' is small and steady')
         end
     end
-    check(cold==6 and warm==4,'four pairs at the gates and two cold pools before the Maw ('..cold..'/'..warm..')')
+    check(cold==7 and warm==5,'four pairs at the gates, two cold pools before the Maw and one pair at the Twin Dragon Stage ('..cold..'/'..warm..')')
+end
+
+-- The Twin Dragon Stage (Sprint 6 F05-T03): one hero setpiece straight ahead of the start straight, beyond any place a kart can reach, turned to the field, standing still, with no warning light behind it in the order.
+do
+    local overlay,life=require('game.worlds.metal.frostfire_run.overlay').environment,require('game.worlds.metal.frostfire_run.life')
+    local stage
+    for _,item in ipairs(track.landmarks) do
+        if (item.asset or ''):find('ff%-dragon%-stage') then check(not stage,'one stage only'); stage=item end
+    end
+    check(stage and not stage.collision_boxes and stage.position.y==0,'the stage stands on the snow field without a collider')
+    local s,c=math.sin(stage.yaw),math.cos(stage.yaw)
+    local k=stage.scale[1]
+    for side=-28.1,28.1,5.62 do for _,front in ipairs({-7.2,9.7}) do                       -- the footprint of the module (tests/test_frostfire_emblems.py holds its size)
+        local x,z=stage.position.x+(side*c+front*s)*k,stage.position.z+(-side*s+front*c)*k
+        for i,q in ipairs(points) do
+            local n=points[i%#points+1]
+            local dx,dz=n.x-q.x,n.z-q.z; local u=math.max(0,math.min(1,((x-q.x)*dx+(z-q.z)*dz)/(dx*dx+dz*dz)))
+            local gap=math.sqrt((x-q.x-dx*u)^2+(z-q.z-dz*u)^2)-q.width/2
+            if gap<q.width then check(false,('the stage stands %.1f m from the road at node %d, less than its width'):format(gap,i)) end
+        end
+    end end
+    local a=points[6]; local dx,dz=stage.position.x-a.x,stage.position.z-a.z; local l=math.sqrt(dx*dx+dz*dz)
+    check(math.abs(dx/l)<.1 and dz/l>.99,'the stage stands straight ahead of the start straight')
+    check(-(dx*s+dz*c)/l>.9,'its front faces the field')
+    for _,entry in ipairs(life) do check(not (entry.asset or ''):find('dragon%-stage'),'nothing on the stage moves') end
+    for key in pairs(overlay.lighting.rules) do check(not key:find('ff%-dragon%-stage'),'the stage is lit by its two steady pools, not by one light in one colour') end
+    local found=0
+    for _,pool in ipairs(track.light_pools) do
+        if (pool.position[1]-stage.position.x)^2+(pool.position[3]-stage.position.z)^2<900 then
+            found=found+1; check(not pool.music and not pool.flicker and pool.priority<=1.3,'a stage light is steady and gives way to the guide lights')
+            local right=(pool.position[1]-stage.position.x)*c-(pool.position[3]-stage.position.z)*s
+            check((pool.color[3]>pool.color[1])==(right<0),'frost on the left of the stage, ember on the right')
+        end
+    end
+    check(found==2,'two stage lights')
 end
 
 -- A bot lap: the baseline AI drives the whole circuit on the main route without a recovery, a hazard or a wall run, in a time that fits the design range.

@@ -41,7 +41,7 @@ SIZE = {
 }
 layout_props.SIZE.update(SIZE)
 layout_props.SIZE.update({'ff-leap-takeoff': (11.5, 19.9), 'ff-leap-landing': (11.3, 14.4), 'ff-valhalla-arch': (42.6, 7.4),
-                          'ff-horn-frost': (11.5, 7.8), 'ff-horn-fire': (11.1, 7.8), 'ff-ember-wave': (21.9, 2.3)})      # the destroyed bridge of the Hellfire Leap (kit module, assets/blender/metal/README.md)
+                          'ff-horn-frost': (11.5, 7.8), 'ff-horn-fire': (11.1, 7.8), 'ff-ember-wave': (21.9, 2.3), 'ff-dragon-stage': (56.2, 16.8)})      # the destroyed bridge of the Hellfire Leap (kit module, assets/blender/metal/README.md)
 PEOPLE = {'ff-stand-a': ('crowd-ff-stand-a', 'crowd-ff-stand-b'), 'ff-stand-b': ('crowd-ff-stand-b', 'crowd-ff-stand-a')}      # the people of the thermal stations (life entries, layout_life.stand_people)
 FLAME_ASSET = 'flame-big'
 
@@ -158,6 +158,8 @@ def dress(P, ctx):
     from tracks import frostfire_run_dress_horns as horns
     horns.horns(P, ctx)                                          # last as well: the war horns and the ember wave
     horns.ember_wave(P, ctx)
+    from tracks import frostfire_run_dress_stage as show
+    show.stage(P, ctx)                                           # the Twin Dragon Stage takes the place of a few trees and rocks (F05-T03)
     from tracks import frostfire_run_dress_life as background
     background.life_background(P, ctx)                           # the far field moves: the dragon's eyes, avalanches, the plumes of the volcanoes
     return P
@@ -185,4 +187,5 @@ def life(P, ctx):
 def light_pools(P, ctx):
     from tracks import frostfire_run_dress_pit as pit
     from tracks import frostfire_run_dress_horns as horns
-    return pit.pit_light_pools(P, ctx) + horns.story_pools(P, ctx)
+    from tracks import frostfire_run_dress_stage as show
+    return pit.pit_light_pools(P, ctx) + horns.story_pools(P, ctx) + show.stage_pools(P, ctx)

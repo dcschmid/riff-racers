@@ -1,5 +1,5 @@
 {
-  "track_geometry_sha256": "70cc9f425687845b8a2efe92b59d4503fb27a233d05d800b059b49a6f02c8e11",
+  "track_geometry_sha256": "1cba7e773f36045c029779d61bbd55533470c9b444c37ad01e1a23062022b56c",
   "landmark_sources_sha256": {
     "assets/processed/metal/ff-banner-a.glb": "354b7bd99190997aa7178dff88d5a2e7c640411b7664759a35309f00faa0fffa",
     "assets/processed/metal/ff-banner-b.glb": "4cbac983a39adf7542eaef0f9d1d8ef22bf3252361cb31640adfff581f56db6a",
@@ -24,6 +24,7 @@
     "assets/processed/metal/ff-crystal-b.glb": "91754792d3f300e67d8b3bd876370cb95ecccc8aa5ab358be43d390ab3e43531",
     "assets/processed/metal/ff-crystal-c.glb": "fbe29fa8e408395c05a370c084554b3eaf952b0b7e07c6d4e11304e3d6c53954",
     "assets/processed/metal/ff-dragon-maw.glb": "efa63c96e0f4723d3a508020f409ad93082257643f422d7e1a425c48528dccba",
+    "assets/processed/metal/ff-dragon-stage.glb": "cc09abe04f2252aaa6cc863ba4e8f1a4f6459bc1aa159d440eecf3e94cafc793",
     "assets/processed/metal/ff-ember-wave.glb": "4c3cadb2d42d52fba522149ddbce17882d238f82dd9da72d7dfdf109e8532475",
     "assets/processed/metal/ff-far-fortress-a.glb": "88470038c88fb0f66927190bb74266910743d0779e45792f51659b6114d9c152",
     "assets/processed/metal/ff-far-tower-a.glb": "7d59e70dd8697cb3abf90fe830b6ec4e859f0b1cea1b5c33701193610395c055",
@@ -149,8 +150,8 @@
   },
   "chunk_triangles": {
     "c01_start": 94287,
-    "c02_fang": 26365,
-    "c03_fang": 20307,
+    "c02_fang": 25652,
+    "c03_fang": 25286,
     "c04_fang": 23302,
     "c05_split": 32589,
     "c06_split": 28052,

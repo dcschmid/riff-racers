@@ -343,6 +343,15 @@ Three further original modules, built the same way (live Blender MCP session, on
 Ornaments reworked, bodies unchanged: `ff-start-gate` 7,016 triangles (snowflakes on the frost tower, flames on the fire tower and the cloths), `ff-leap-gate` 2,460 (a flame on each pillar), `ff-rune-monolith-a/b` 230 (half staves instead of
 crosses), `ff-barrier-b` 192 (a diamond, half ice and half ember), `ff-banner-a` 208 (flame), `ff-banner-c` 180 (half ice shard, half flame). `tests/test_frostfire_emblems.py` searches the whole kit for crosses.
 
+### Frostfire Run, the Twin Dragon Stage (Sprint 6 F05-T03, 2026-12-27)
+
+| Module | W x H x D in m, triangles | What it is |
+| --- | --- | --- |
+| `ff-dragon-stage` | 56.2 x 37.3 x 16.8, 5,714 | concert stage on a longship that lies across ice and basalt; bow and stern are two dragon necks (model -x ice, +x basalt) whose heads face each other over a lighting truss, a split sail (snowflake / flame), two speaker stacks, two war drums, eight plain shields |
+
+Built the same way as the modules above (live Blender MCP session, one `Surface` material, COLOR_0 only, origin on the ground, glTF +Z front, no `.blend` master). Export with `export_vertex_color='NAME'` and `export_vertex_color_name='Color'`: with `'ACTIVE'`
+and no render colour set, Blender 5.3 writes a white COLOR_0 and moves the colours to COLOR_1.
+
 ## Thunderforge kit (2026-10-11)
 
 81 original, project-authored CC0 modules (`tf-*`, 71,389 triangles in total, the three sky bolts included) for the rebuilt track 4 (`machine_reign`, shown as "Thunderforge"), modelled

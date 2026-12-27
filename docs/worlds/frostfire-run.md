@@ -146,6 +146,19 @@ The genre of the track is viking folk metal (140 BPM, unchanged). It is told by 
 * The crackle emitter `gate_brazier` left the audio profile with the brazier. It was 30 dB down at the edge of the road, nobody heard it.
 * The horns stand 5.6 m behind the barrier line, their bells reach back to 2.6 m beside the asphalt, 10 m up. Road, collision, navigation, gates, hazards, pit lane and lap times are untouched; the horns have no collision box.
 
+## The Twin Dragon Stage (Sprint 6 F05-T03, 2026-12-27)
+
+One hero setpiece, `ff-dragon-stage` (56.2 x 37.3 x 16.8 m, 5,714 triangles, scale 1.4: 79 m wide, 52 m high), placed by `tools/asset_import/tracks/frostfire_run_dress_stage.py`. A longship lies like a bridge across a block of ice and a field of
+basalt columns; its hull is the stage. Bow and stern grow into two dragon necks, ice on the driver's left and basalt with ember seams on the right, and the heads face each other over the show. Between the necks hangs a lighting truss with ten lamps; it
+carries the split sail with the snowflake and the flame of the stands. In front: two speaker stacks (crystal, basalt), two war drums, eight plain round shields, frozen strands and lava strands under the keel.
+
+* **Site.** Behind the end of the start straight, 131 m straight ahead of its last node, turned 18 degrees toward the bend. The war horns of F05-T02 frame it from the grid on. It is in the picture from node 2 to node 24, 320 m down to 76 m away, never more
+  than 5 degrees off the middle up to node 18. The Split Rune Pass (nodes 56-88) scored higher in the search, but there the stage would have stood in front of the grand icefall, the Maw and the volcanoes.
+* **Clearance.** The nearest vertex is 27.9 m from the edge of the 24 m wide road, so the stage has no collider. It is placed last: an icefall, a crystal, a cliff and two pines on the site give way, nothing else on the lap moves.
+* **Light.** Two steady pools (24 m, 1.5, priority 1.2), cyan left and ember right; no rule in `overlay.lua`, no music, no flicker. No sign, gate, beacon or pit light loses one of the six light slots to them.
+* **Dark corner.** The outer basalt columns (model x > 14 m, below 7 m) carry no ember seams: from node 14 to node 18 the red ice sign of the Fang bend stands right in front of them, and an orange streak beside it took away its contrast.
+* **Marks.** No letters, runes or crosses; the shields are plain discs with a boss. `tests/test_frostfire_emblems.py` holds the split and the size of the module, `tests/frostfire_circuit.lua` the clearance, the direction and the lights.
+
 ## Audio
 
 `game/content/audio/worlds/frostfire_run.json`: eight zones keyed by the section ids (`pit start fang split maw rift collapse valhalla`), wind layers (high and gust) over everything, twelve emitters (cavern drone in the Maw, fire crackle at braziers and lava, steam, wind gusts, distant and stage crowds), accents per section and a Hellfire Leap route cue. Music: Mureka

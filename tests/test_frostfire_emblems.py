@@ -55,8 +55,19 @@ class FrostfireEmblems(unittest.TestCase):
             bell = [b for b in boxes if (b[1][0] if side > 0 else -b[0][0]) > 4.0]
             self.assertTrue(bell and min(b[0][1] for b in bell) > 5, f'{name}: nothing hangs over the barrier below 5 m')
 
+    def test_the_stage_is_split_like_the_track(self):
+        found = list(parts(KIT / 'ff-dragon-stage.glb'))                 # F05-T03, seen from the front: model -x is the driver's left
+        low, high = [min(b[0][a] for b in found) for a in range(3)], [max(b[1][a] for b in found) for a in range(3)]
+        for got, want in zip(low + high, (-28.09, 0.0, -7.2, 28.09, 37.32, 9.62)):
+            self.assertAlmostEqual(got, want, 1)                         # the footprint the clearance test in tests/frostfire_circuit.lua relies on
+        glow = glowing(KIT / 'ff-dragon-stage.glb')
+        ice, ember = [g for g in glow if g[2][2] > g[2][0]], [g for g in glow if g[2][0] > g[2][2]]
+        self.assertTrue(len(ice) >= 20 and len(ember) >= 20)
+        self.assertTrue(all(g[1][0] <= .01 for g in ice) and all(g[0][0] >= -.01 for g in ember))
+        self.assertEqual([g for g in ember if g[0][0] > 14 and g[1][1] < 7], [])     # the outer basalt columns stay dark: from nodes 14 to 18 the red ice sign of the Fang bend stands right in front of them
+
     def test_new_modules_have_one_surface_and_colour_codes(self):
-        for name in ('ff-horn-frost', 'ff-horn-fire', 'ff-ember-wave'):
+        for name in ('ff-horn-frost', 'ff-horn-fire', 'ff-ember-wave', 'ff-dragon-stage'):
             data = (KIT / f'{name}.glb').read_bytes()
             doc = json.loads(data[20:20 + struct.unpack('<I', data[12:16])[0]])
             self.assertEqual([m['name'] for m in doc['materials']], ['Surface'])
