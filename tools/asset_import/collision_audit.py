@@ -247,6 +247,99 @@ def route_intruders(track, band=(-.3, 4.0), margin=.2):
     return out
 
 
+def _world_triangles(item):
+    """The landmark's mesh as (n, 3, 3) world triangles, or None when its file cannot be read."""
+    try:
+        t = ghost_colliders.triangles(item['asset'])
+    except (OSError, KeyError, ValueError):
+        return None
+    import numpy as np
+    sc = item.get('scale') or [1, 1, 1]
+    t = t * np.array(sc if isinstance(sc, list) else [sc] * 3, float)
+    p, s_, c_ = item['position'], math.sin(item['yaw']), math.cos(item['yaw'])
+    return np.stack([p['x'] + c_ * t[..., 0] + s_ * t[..., 2], p.get('y', 0) + t[..., 1], p['z'] - s_ * t[..., 0] + c_ * t[..., 2]], axis=-1)
+
+
+def road_steps(track, lateral=0.0, spacing=.1):
+    """[(height, node)] the steps a wheel meets on the slabs of the Bullet scene along the line `lateral` metres beside the centre line, largest first: the surface is the highest slab at every
+    point, a step is what it changes by from one point to the next (a 10 % grade alone gives 1 cm per 10 cm)."""
+    roads, decks = collision_slabs(track)
+    slabs = [(p, math.sin(p[6]), math.cos(p[6]), math.tan(p[7]), math.cos(p[7])) for p in roads + decks]
+    points, out = track['points'], []
+    for i, a in enumerate(points):
+        b = points[(i + 1) % len(points)]
+        dx, dz = b['x'] - a['x'], b['z'] - a['z']
+        length, last = math.hypot(dx, dz), None
+        near = [q for q in slabs if abs(q[0][0] - a['x']) < 40 and abs(q[0][2] - a['z']) < 40 and abs(q[0][1] - a.get('y', 0)) < 5]
+        for k in range(int(length / spacing)):
+            x, z = a['x'] + (dx * k * spacing + dz * lateral) / length, a['z'] + (dz * k * spacing - dx * lateral) / length
+            top = None
+            for p, s, c, slope, flat in near:
+                along, side = (x - p[0]) * s + (z - p[2]) * c, (x - p[0]) * c - (z - p[2]) * s
+                if abs(along) <= p[5] / 2 * flat and abs(side) <= p[3] / 2:
+                    height = p[1] + p[4] / 2 / flat - along * slope
+                    top = height if top is None else max(top, height)
+            if top is not None and last is not None:
+                out.append((abs(top - last), i + 1))
+            last = top
+    return sorted(out, reverse=True)
+
+
+def road_points(track, margin=0.0, step=1.0):
+    """(n, 4) array: x, road height, z, node of a grid of points on the driving surface (every `step` m along and across, out to `margin` m beyond the edge of the asphalt)."""
+    import numpy as np
+    out, pts = [], track['points']
+    for i, a in enumerate(pts):
+        b = pts[(i + 1) % len(pts)]
+        dx, dz = b['x'] - a['x'], b['z'] - a['z']
+        seg = math.hypot(dx, dz)
+        if seg < 1e-6:
+            continue
+        for k in range(max(1, int(seg / step))):
+            u = k * step / seg
+            half = (a.get('width', track['width']) + (b.get('width', track['width']) - a.get('width', track['width'])) * u) / 2 + margin
+            lat = np.arange(-half, half + .01, step)
+            y = a.get('y', 0) + (b.get('y', 0) - a.get('y', 0)) * u
+            out.append(np.stack([a['x'] + dx * u + dz / seg * lat, np.full(len(lat), y), a['z'] + dz * u - dx / seg * lat, np.full(len(lat), i + 1.0)], axis=1))
+    return np.concatenate(out)
+
+
+def road_intruders(track, items=None, band=(.03, 2.4), margin=0.0, points=None):
+    """[(landmark id, asset, node, largest height)] landmarks without collision boxes whose surface lies over the road, between `band` metres above it (up to the head of the driver;
+    chains and stays that hang higher are out of the way): a ground plate that reaches onto the asphalt, the rock under a terrace. The kart drives through them. The placer only knows the centre of a prop, and `route_intruders` looks at vertices, but a ground plate is 80 m wide with few of them: here every triangle is
+    laid over a grid of road points (`road_points`), so a plate counts even when all its corners lie beside the road."""
+    import numpy as np
+    pts = road_points(track, margin) if points is None else points
+    out = []
+    for item in track['landmarks'] if items is None else items:
+        if not item.get('asset') or item.get('collision_boxes'):
+            continue
+        tri = _world_triangles(item)
+        if tri is None or not len(tri):
+            continue
+        lo, hi = tri.min(axis=(0, 1)), tri.max(axis=(0, 1))
+        near = pts[(pts[:, 0] >= lo[0]) & (pts[:, 0] <= hi[0]) & (pts[:, 2] >= lo[2]) & (pts[:, 2] <= hi[2]) & (pts[:, 1] + band[0] <= hi[1]) & (pts[:, 1] + band[1] >= lo[1])]
+        worst = None
+        for a, b, c in tri if len(near) else ():
+            det = (b[2] - c[2]) * (a[0] - c[0]) + (c[0] - b[0]) * (a[2] - c[2])
+            if abs(det) < 1e-9:
+                continue                                       # a vertical face covers nothing in plan view
+            q = near[(near[:, 0] >= min(a[0], b[0], c[0])) & (near[:, 0] <= max(a[0], b[0], c[0])) & (near[:, 2] >= min(a[2], b[2], c[2])) & (near[:, 2] <= max(a[2], b[2], c[2]))]
+            if not len(q):
+                continue
+            u = ((b[2] - c[2]) * (q[:, 0] - c[0]) + (c[0] - b[0]) * (q[:, 2] - c[2])) / det
+            v = ((c[2] - a[2]) * (q[:, 0] - c[0]) + (a[0] - c[0]) * (q[:, 2] - c[2])) / det
+            above = u * a[1] + v * b[1] + (1 - u - v) * c[1] - q[:, 1]
+            hit = (u >= 0) & (v >= 0) & (u + v <= 1) & (above > band[0]) & (above < band[1])
+            if hit.any():
+                k = int(np.argmax(np.where(hit, above, -1e9)))
+                if worst is None or above[k] > worst[1]:
+                    worst = (int(q[k][3]), float(above[k]))
+        if worst:
+            out.append((item['id'], Path(item['asset']).stem, worst[0], round(worst[1], 2)))
+    return out
+
+
 def pit_intruders(track, own=('ff-pit-', 'tf-pit-', 'pit-'), margin=.5, band=(-.3, 4.5)):
     """[(landmark id, asset, vertices inside)] landmarks that are not part of the pit's own dressing (`own`: name prefixes) and have a vertex inside the pit lane footprint (the lane plus the apron in front of
     the bays, widened by `margin` m) between `band` metres above the lane's surface: a ground plate, a peak or a wall that stands over the lane (the kart drives through a mountain). The centre of a big prop

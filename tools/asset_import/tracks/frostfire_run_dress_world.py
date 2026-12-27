@@ -3,6 +3,7 @@ plates (snow, ice, basalt) so the ground has form, pine woods in the valley, spi
 family a station gets; in the mixed sections (the Maw's throat and the Collapse) the families alternate."""
 import math
 import random
+import collision_audit
 from track_geometry import main_distance
 from layout_features import at
 from tracks.frostfire_run_dress import stations, heat
@@ -86,8 +87,22 @@ def pillars(P, ctx):
                           scale=[1.0, max(.15, (y - 2.5) / 24.0), 1.0])
 
 
+def off_the_road(P, item, heading, out):
+    """Turn a ground plate, and if that is not enough push it outwards, until no part of it lies over the road or the shoulder in front of the barrier (a plate is 80 m wide: with a random yaw its corner reaches
+    56 m from a centre that stands 46 m from the road). `heading`: the road's, `out`: the unit vector away from the road. False when no place is free."""
+    x, z = item['position']['x'], item['position']['z']
+    for push in (0.0, 6.0, 12.0, 18.0):
+        for yaw in ([item['yaw']] if push == 0.0 else []) + [heading + math.radians(a) for a in (0, 15, -15, 30, -30, 45)]:
+            item['yaw'] = round(yaw % (2 * math.pi), 4)
+            item['position'].update(x=round(x + out[0] * push, 3), z=round(z + out[1] * push, 3))
+            if not collision_audit.road_intruders(P.track, [item], points=P.road_grid):
+                return True
+    return False
+
+
 def ground(P, ctx):
-    """Ground plates on both sides of the lap in two tiers; the family follows the climate of the nearest road."""
+    """Ground plates on both sides of the lap in two tiers; the family follows the climate of the nearest road. No plate reaches over the barrier onto the road (`off_the_road`)."""
+    P.road_grid = collision_audit.road_points(P.track, P.track['shoulder'])
     rnd = random.Random(31)
     for tier, (gap, pitch) in enumerate(((46.0, 62.0), (116.0, 96.0))):
         for zone in ('start', 'fang', 'split', 'maw', 'rift', 'collapse', 'valhalla', 'pit'):
@@ -101,7 +116,10 @@ def ground(P, ctx):
                     else:
                         name = ('ff-ground-basalt-a', 'ff-ground-basalt-b')[(k + tier) % 2]
                     x, z, yaw = at(P.nodes, node, along + rnd.uniform(-6, 6), sg * (P.edge(node) + gap + rnd.uniform(-5, 9)))
-                    P.put('ground_plate', name, x, z, rnd.uniform(0, 6.28), .05 + .06 * ((k + tier + sg) % 3), spans=True, claim=False)
+                    item = P.put('ground_plate', name, x, z, rnd.uniform(0, 6.28), .05 + .06 * ((k + tier + sg) % 3), spans=True, claim=False)
+                    if item is not None and not off_the_road(P, item, yaw, (sg * math.cos(yaw), -sg * math.sin(yaw))):
+                        P.items.remove(item)
+                        P.skips['ground_plate'] = P.skips.get('ground_plate', 0) + 1
 
 
 def pines(P, ctx):

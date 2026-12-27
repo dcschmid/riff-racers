@@ -1,98 +1,98 @@
 {
   "c01_start": {
-    "objects": 527,
-    "triangles": 94613
+    "objects": 526,
+    "triangles": 94503
   },
   "c02_fang": {
-    "objects": 160,
-    "triangles": 25179
+    "objects": 179,
+    "triangles": 25407
   },
   "c03_fang": {
-    "objects": 215,
-    "triangles": 20955
+    "objects": 241,
+    "triangles": 21267
   },
   "c04_fang": {
-    "objects": 214,
-    "triangles": 23890
+    "objects": 241,
+    "triangles": 24142
   },
   "c05_split": {
-    "objects": 343,
-    "triangles": 32944
+    "objects": 390,
+    "triangles": 33513
   },
   "c06_split": {
-    "objects": 337,
-    "triangles": 28616
+    "objects": 375,
+    "triangles": 29072
   },
   "c07_split": {
-    "objects": 206,
-    "triangles": 20612
+    "objects": 237,
+    "triangles": 20984
   },
   "c08_maw": {
-    "objects": 102,
-    "triangles": 22530
+    "objects": 115,
+    "triangles": 22686
   },
   "c09_rift": {
-    "objects": 270,
-    "triangles": 29296
+    "objects": 309,
+    "triangles": 29692
   },
   "c10_rift": {
-    "objects": 299,
-    "triangles": 23569
+    "objects": 340,
+    "triangles": 24061
   },
   "c11_rift": {
-    "objects": 316,
-    "triangles": 30535
+    "objects": 370,
+    "triangles": 31183
   },
   "c12_collapse": {
-    "objects": 187,
-    "triangles": 25092
+    "objects": 213,
+    "triangles": 25329
   },
   "c13_collapse": {
-    "objects": 485,
-    "triangles": 36037
+    "objects": 542,
+    "triangles": 37055
   },
   "c14_collapse": {
-    "objects": 463,
-    "triangles": 34124
+    "objects": 525,
+    "triangles": 35064
   },
   "c15_collapse": {
-    "objects": 290,
-    "triangles": 22631
+    "objects": 331,
+    "triangles": 23968
   },
   "c16_valhalla": {
-    "objects": 184,
-    "triangles": 34306
+    "objects": 211,
+    "triangles": 34879
   },
   "c17_valhalla": {
-    "objects": 222,
-    "triangles": 35489
+    "objects": 254,
+    "triangles": 36122
   },
   "c18_valhalla": {
-    "objects": 312,
-    "triangles": 43132
+    "objects": 320,
+    "triangles": 43228
   },
   "c19_pit": {
     "objects": 147,
-    "triangles": 39289
+    "triangles": 39145
   },
   "ground": {
     "objects": 1,
     "triangles": 12
   },
   "far_ne": {
-    "objects": 15,
-    "triangles": 4282
+    "objects": 14,
+    "triangles": 4172
   },
   "far_nw": {
-    "objects": 31,
-    "triangles": 8873
+    "objects": 27,
+    "triangles": 8433
   },
   "far_se": {
     "objects": 50,
     "triangles": 12547
   },
   "far_sw": {
-    "objects": 51,
-    "triangles": 14133
+    "objects": 52,
+    "triangles": 14340
   }
 }

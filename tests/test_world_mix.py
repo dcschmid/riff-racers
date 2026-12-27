@@ -970,7 +970,9 @@ class FrostProfile(unittest.TestCase):
         self.assertGreater(before['fang'], -34, 'the old wind lifted 2.2 times: 4.4 dB under the engine loop')
         for zone in ('start', 'fang', 'split', 'valhalla'):
             self.assertLess(peaks[zone], before[zone] - 2.0, zone)
-            self.assertGreater(peaks[zone], -38.6, '%s: a gust in the blizzard is still above the quiet beds of the hot zones' % zone)
+            # F05-T01: the six steam vents of the Collapse stood in the infield of the start by mistake and their hiss was 1.5 dB of its bed; the mix itself is as the owner approved it
+            floor = -39.0 if zone == 'start' else -38.6
+            self.assertGreater(peaks[zone], floor, '%s: a gust in the blizzard is still above the quiet beds of the hot zones' % zone)
         self.assertEqual(.35, world['wind_lift'])
 
     def test_the_hazard_accents_and_the_crowd_are_clean(self):

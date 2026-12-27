@@ -110,7 +110,7 @@
     "assets/processed/metal/riot-tyres.glb": "694c7b47b4176df1551e790c0da59b6d2517ed29a77f9f79ad6c0241f321aa21",
     "assets/processed/metal/riot-yard-a.glb": "51795e30439802c6ca7111678ae9debb2e8688fb613f6ec23453255f806223a2"
   },
-  "builder_sha256": "d42267f1d201fcf422017a622989c274c245d50fe69141520a167929a39d4ed8",
+  "builder_sha256": "f9986b12ff3a42973e845c14bffff53436187e8b252c52c9d30a6ba2582cc137",
   "props_sha256": "08443287beb342e7560007490ba65ba4b36263a4b7c4da6456c379bc1c83b9b3",
   "generator_sha256": "fc834f0af98e6f7ea72c326feb6208e1b814aa4ae56376cc86074fe17bbeb1a4",
   "modules_sha256": {
@@ -118,7 +118,7 @@
     "circuit_chunks": "7035600792a18bbb0ae6c3a0dfb61073429fbf002ce6b4d28af9819dd7843de9",
     "circuit_wear": "1a06c996f1f9a618e0a3e033347e4abc35f05d006d5ef0f9325e6e3712faf1c5",
     "circuit_masonry": "455699ac055daf9dc67fe2e2a10f6c721f452c11f9c40980b8577276aad75c94",
-    "track_geometry": "14445f703216e53d8b490ca5fda0d0d841546290cf65b7ce18afa943c5e54af2"
+    "track_geometry": "bf49666ea6d47b4fa9849b044050a5fc39e54b3538d780769ac4f8c0b1dc1397"
   },
   "chunk_triangles": {
     "c01_arena": 171804,

@@ -10,7 +10,7 @@ F Frostfire Collapse 6..24 (the glacier shelf at 13), G Valhalla summit 27, H Va
 pads, ramps, routes and dressing with it.
 """
 import math
-from layout_path import Path as Line
+from layout_path import Path as Line, ease_grade
 import pit_data
 from tracks import frostfire_run_cuts as cuts
 from tracks import frostfire_run_pit
@@ -43,6 +43,13 @@ COLLAPSE_LEAD = 35.0
 SPLIT_APPROACH, SPLIT_RUN_OUT, GLACIER_APPROACH, GLACIER_RUN_OUT = 48.0, 36.0, 16.0, 14.0       # straights that carry the widening / narrowing at the forks
 FORK_WIDTH, LEAP_WIDTH, GLACIER_WIDTH, PIT_WIDTH = 32.0, 28.0, 24.0, 30.0     # road width at the three forks (the road widens before each fork and narrows after each merge)
 FANG_TOP, SPLIT_LOW, MAW_Y, RIFT_Y, SHELF, SUMMIT = 7.0, 4.0, 4.0, 6.0, 13.0, 27.0
+# F05-T01: the three big slopes began and ended in one node (steps of 9.6 pp at both ends of the summit climb, 7.2 at both ends of the Valhalla Descent, 3.7 in the corner out of the rift). Each window
+# re-profiles only the heights between two nodes: grade 0 -> G over the first ramp, constant G, G -> 0 over the last one. Plan, node count, widths, caps and the levels stay; the windows end ON nodes whose
+# height is fixed: the merge of the Hellfire Leap, the glacier shelf with the Glacier Cut, the flat summit under the Valhalla kickers, the foot of the descent before the pit entry. The summit climb
+# begins at the merge of the Glacier Cut and ends one node onto the summit: 24 m more length, so it gets only .2 pp steeper. Name, first node (mark, offset), last node, metres (first, last ramp).
+HEIGHT_EASE = (('rift_to_shelf', 'rift_corner', 0, 'shelf_start', 0, (30.0, 30.0)),
+               ('summit_climb', 'glacier_exit', 0, 'summit', -3, (24.0, 30.0)),
+               ('valhalla_descent', 'summit', 0, 'descent_foot', 0, (30.0, 36.0)))
 
 
 def arc_length(angle, radius):
@@ -110,6 +117,7 @@ def build(free):
     Lf(90, 38, (16, LEAP_WIDTH), 21, step=5.0)
     p.mark('leap_exit')
     straight(40, (LEAP_WIDTH, 18), 24, step=4.0)
+    rift_corner = len(p.nodes)
     gx = to(SHELF, arc_length(90, 70) + 35 + arc_length(24, 110))
     Lf(90, 70, 18, 22, gx, step=10.0)                                         # the SE corner into the Collapse, already climbing
     # FROSTFIRE COLLAPSE: up the east flank to the glacier shelf, the Glacier Cut loop, then up to the summit
@@ -137,9 +145,14 @@ def build(free):
     R(34, 130, 22, 27, gd, step=10.0)
     p.mark('descent_end')
     p.straight(run_a, 22, 28, rise=-p.y, step=12.0)
+    descent_foot = len(p.nodes)
     Lf(8 + closing, 160, (22, PIT_WIDTH), 27, step=5.0)                        # the last corner opens up: the pit lane leaves from a road that has visibly widened                                    # the last corners end in a long fast kink into the grid straight
     p.mark('last_corner')
     straight(128, (PIT_WIDTH, 24), 27, section='pit', step=8.0)
+    counted = dict(rift_corner=rift_corner, descent_foot=descent_foot)
+    for _, a, da, b, db, ramp in HEIGHT_EASE:
+        window = p.nodes[(counted.get(a) or p.marks[a]) + da - 1:(counted.get(b) or p.marks[b]) + db]
+        ease_grade(window, window[0]['y'] - window[-1]['y'], ramp)
     return p
 
 
@@ -186,6 +199,7 @@ def features(ctx):
         # of a kart that fell late is far along the bulge), so a fall always costs the run it wasted. `respawn_avoid` keeps interval points out of the second half of both bulges.
         respawn_avoid=[(m['split_entry'] + 9, m['split_exit'] - 1), (m['leap_entry'] + 9, m['leap_exit'] - 1)] + [(h['node'] - 6, h['node'] + 2) for h in hazards],
         corner_miter=True,                             # road, deck and barrier pieces reach to the mitre on the outside of a bend (no wedge-shaped holes, no gaps in the barrier)
+        true_slope=True,                               # the slabs of a bend on a slope lie at the grade of the lap: no step from slab to slab on the climbs and the descent (track_geometry.slab_on_slope)
         extra_respawns={'high_mid': m['split_entry'] + 6, 'high_landing': ctx.node_after(m['split_exit'], 4),
                         'leap_mid': m['leap_entry'] + 7, 'leap_landing': ctx.node_after(m['leap_exit'], 4),
                         'glacier_mid': (m['glacier_entry'] + m['glacier_exit']) // 2, 'maw_mid': (m['maw_entry'] + m['maw_exit']) // 2,

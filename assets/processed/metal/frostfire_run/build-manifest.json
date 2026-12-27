@@ -1,5 +1,5 @@
 {
-  "track_geometry_sha256": "ccee70bc832d706edeae2805db011a622a183af959373231328b22010c074d49",
+  "track_geometry_sha256": "d3dd9ed30bea726da468b62ae58acd52d0b5025043f174f443fd12adb0f62746",
   "landmark_sources_sha256": {
     "assets/processed/metal/ff-banner-a.glb": "5e23d359373618c0d894a99aa5bc399328f72263c3280f445f11fdc0bc8373b0",
     "assets/processed/metal/ff-banner-b.glb": "4cbac983a39adf7542eaef0f9d1d8ef22bf3252361cb31640adfff581f56db6a",
@@ -134,7 +134,7 @@
     "assets/processed/metal/tf-pit-display.glb": "0e3d6464345522d42c0e0ca4626f1f6c78ff3c0fa8d7f8295c8c5dac0459e2ce",
     "assets/processed/metal/tf-pit-tyres.glb": "c299db3dbd3b55aab15a0fd3db5f9fa75ea3f3138135ec303193ff8e2e48c87d"
   },
-  "builder_sha256": "d42267f1d201fcf422017a622989c274c245d50fe69141520a167929a39d4ed8",
+  "builder_sha256": "f9986b12ff3a42973e845c14bffff53436187e8b252c52c9d30a6ba2582cc137",
   "props_sha256": "08443287beb342e7560007490ba65ba4b36263a4b7c4da6456c379bc1c83b9b3",
   "generator_sha256": "fc834f0af98e6f7ea72c326feb6208e1b814aa4ae56376cc86074fe17bbeb1a4",
   "modules_sha256": {
@@ -142,33 +142,33 @@
     "circuit_chunks": "7035600792a18bbb0ae6c3a0dfb61073429fbf002ce6b4d28af9819dd7843de9",
     "circuit_wear": "1a06c996f1f9a618e0a3e033347e4abc35f05d006d5ef0f9325e6e3712faf1c5",
     "circuit_masonry": "455699ac055daf9dc67fe2e2a10f6c721f452c11f9c40980b8577276aad75c94",
-    "track_geometry": "14445f703216e53d8b490ca5fda0d0d841546290cf65b7ce18afa943c5e54af2"
+    "track_geometry": "bf49666ea6d47b4fa9849b044050a5fc39e54b3538d780769ac4f8c0b1dc1397"
   },
   "chunk_triangles": {
-    "c01_start": 94613,
-    "c02_fang": 25179,
-    "c03_fang": 20955,
-    "c04_fang": 23890,
-    "c05_split": 32944,
-    "c06_split": 28616,
-    "c07_split": 20612,
-    "c08_maw": 22530,
-    "c09_rift": 29296,
-    "c10_rift": 23569,
-    "c11_rift": 30535,
-    "c12_collapse": 25092,
-    "c13_collapse": 36037,
-    "c14_collapse": 34124,
-    "c15_collapse": 22631,
-    "c16_valhalla": 34306,
-    "c17_valhalla": 35489,
-    "c18_valhalla": 43132,
-    "c19_pit": 39289,
+    "c01_start": 94503,
+    "c02_fang": 25407,
+    "c03_fang": 21267,
+    "c04_fang": 24142,
+    "c05_split": 33513,
+    "c06_split": 29072,
+    "c07_split": 20984,
+    "c08_maw": 22686,
+    "c09_rift": 29692,
+    "c10_rift": 24061,
+    "c11_rift": 31183,
+    "c12_collapse": 25329,
+    "c13_collapse": 37055,
+    "c14_collapse": 35064,
+    "c15_collapse": 23968,
+    "c16_valhalla": 34879,
+    "c17_valhalla": 36122,
+    "c18_valhalla": 43228,
+    "c19_pit": 39145,
     "ground": 12,
-    "far_ne": 4282,
-    "far_nw": 8873,
+    "far_ne": 4172,
+    "far_nw": 8433,
     "far_se": 12547,
-    "far_sw": 14133
+    "far_sw": 14340
   },
   "blender_version": "5.3.0"
 }

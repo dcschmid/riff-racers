@@ -3,7 +3,7 @@
 Registry id `frostfire_run` (display name **Frostfire Run**, difficulty 5, the finale of the first demo) · world `metal` · 3 laps · 12-slot grid · spec `tools/asset_import/tracks/frostfire_run.py`
 (plus `frostfire_run_cuts.py`, `frostfire_run_hazards.py`, `frostfire_run_pit.py` and the `frostfire_run_dress_*.py` modules) · `record_layout` 3.
 
-ICE MEETS FIRE: a mountain road at dusk, cold violet-blue on the west flank and in the snow, ember orange in the rift and the Maw. A lap of 2571 m over 27 m of height (steepest grade 9.6 %), 344 nodes,
+ICE MEETS FIRE: a mountain road at dusk, cold violet-blue on the west flank and in the snow, ember orange in the rift and the Maw. A lap of 2571 m over 27 m of height (steepest grade 9.9 %), 344 nodes,
 23 gates, three alternative routes, a pit lane, two small jumps and six hazards. The old track (1328 m, timber hump deck) was replaced in place; the handover with the evidence images is
 [../handover-track-5.md](../handover-track-5.md), the concept map is `docs/handover-track-5/concept-map.jpg`, the generated plan `docs/handover-track-5/frostfire-plan.png`. The **rescue pass of 2026-10-14 / 15**
 (forks that start on the outside of their bend, a flush High Road, the destroyed bridge of the Hellfire Leap, hazards, background life, the Valhalla arches, a 30 m pit straight, an audit that no prop reaches into a route) is
@@ -71,7 +71,7 @@ four-kart AI convoy and the last-corner barrier) and `pit-gamepad-probe` (analog
   ember-orange from below, shadows are blue, the bloom (`.82 / .09`) picks up cyan ice and orange fire alike. The `look` table is in `game/worlds/metal/frostfire_run/overlay.lua`; practical light pools (gate, braziers, the Maw, the Hellfire gate, the glacier gate, lava, crystals, torches, rune posts, pit
   gantries, stands) are rules keyed by GLB path, at most six shaded at once.
 * **Landmarks**: the Frostfire Gate (the first thing and the last), the grand icefall of the Split Rune Pass, the Dragon's Maw skull with its rib arches, the Hellfire gate with the rift and the lava below, the glowing Glacier gate, the hall of Valhalla on its mesa with the stranded longship,
-  and the far ring of peaks, volcanoes and watch towers. 1079 dressing placements (349 more were skipped where the clearance rule found no room, four more because they reached into a route), 128 life entries, 24 chunks (250 of the 256 model components).
+  and the far ring of peaks, volcanoes and watch towers. 1084 dressing placements (344 more were skipped where the clearance rule found no room, four because they reached into a route, five because they reached over the pit lane), 147 life entries, 24 chunks (250 of the 256 model components).
 * **Kit**: 139 original CC0 modules (`ff-*`, about 77,800 triangles in total with the two flags of the people kit; 12 of them, 5,608 triangles, are the rescue pass: the destroyed bridge of the Leap, the hazard hardware, the Maw's eye, the avalanche, the Valhalla arch and a swinging chain bowl) modelled interactively through the Blender MCP in the live session, documented with sizes in `assets/blender/metal/README.md` and registered in `assets/licenses/registry.json`; no generator scripts, no third-party geometry.
   The surface alpha codes follow the other tracks (0 emissive, .5 metal, .75 paint, 1 matte). The old Frostfire kit (8 GLBs and `.blend` masters), the old chunks and the old `frostfire-night` sky were removed.
 * **Sky**: the generated `frostfire-dual` cubemap (`tools/render_audit/skyboxes.py frostfire_dual`): blue aurora to the north-west, a fire glow over the volcanoes to the south-east.
@@ -93,6 +93,39 @@ are clear of the Low Road; the crystals at the Glacier Cut mouths stand beside t
 * **Pit cost of the AI** 18.0 s instead of 14.5 s ([pit-strategy.md](../pit-strategy.md)), measured.
 
 **2026-12-26:** the steel floor and the raised kerbs of the Glacier Cut end at the edge of the asphalt (`palette.merge_paint`), and the cheeks of the Valhalla kickers and of the Hellfire Leap no longer stop a kart that rides at the plank edge, see [Ramp edges, shortcut lanes and bay numbers](metal-world-1.md#ramp-edges-shortcut-lanes-and-bay-numbers-2026-12-26).
+
+## Flow pass (Sprint 6 F05-T01, 2026-12-26)
+
+**Heights only** (`HEIGHT_EASE` in `tools/asset_import/tracks/frostfire_run.py`, `ease_grade` in `layout_path.py`, as on [Thunderforge](machine-reign.md#flow-pass-sprint-6-t04-t01-2026-12-24)). The centre line in plan view, the 344 nodes, widths, speed
+caps, gates, hazards, pads, ramps, the three routes, the pit lane and the lap length (2571 m) are untouched. The big slopes began and ended in one node: 9.6 percentage points at both ends of the summit climb (nodes 258, 280), 7.2 at both ends of
+the Valhalla Descent (284, 322), 3.7 at both ends of the corner out of the rift (194, 215). Now the grade ramps in, holds and ramps out between the same levels:
+
+| Window | Nodes | Ramps in / out | Grade before | Grade after |
+| --- | --- | --- | --- | --- |
+| Rift to shelf | 194-215 | 30 / 30 m | 3.7 % | 4.4 % |
+| Summit climb | 251-281 | 24 / 30 m | 9.6 % | 9.9 % |
+| Valhalla Descent | 284-322 | 30 / 36 m | 7.2 % | 7.9 % |
+
+The largest grade step of the lap is 2.6 points (node 280). 86 nodes move by at most 1.2 m (node 319). The windows end on nodes whose height other things rely on: the merge of the Hellfire Leap (184) and the level run-out behind it, the glacier shelf with
+the Glacier Cut (215-251), the flat summit under the Valhalla kickers (281-284), the foot of the descent before the pit entry (322). The summit climb now begins at the merge of the Glacier Cut and ends one node onto the summit; inside its old
+length the eased climb would have been steeper than the 12 % limit. The crest before the summit hides the road from 72 m ahead instead of 54 m.
+
+**Nothing lies on the road any more.** Three plinths and three snow plates reached over the asphalt, up to 9 m inside the edge and without a collider: the karts drove through them. Causes and rules:
+
+* A terrace of `frostfire_run_dress_crowd.py` is placed in metres *along the lap*. Before, the place was a straight line from the mark with the height of the mark: five terraces stood 0.6 to 1.5 m above the road beside them, three beside the
+  descent 4 to 12 m below it, out of sight. A `plinth` now takes the yaw of what stands on it, so its long side follows the road.
+* A ground plate (80 x 80 m) is turned, and if need be pushed outwards, until no part of it lies over the road or the shoulder (`off_the_road` in `frostfire_run_dress_world.py`).
+* `collision_audit.road_intruders` lays every triangle of a landmark over a grid of road points; `tests/test_road_clear.py` holds the rule for all five tracks.
+* The six steam vents of the Collapse stood in the infield of the start straight (`at()` returns x, z and the heading, the code read x, y and z). They stand beside the climb now, and their hiss (`collapse_vent` emitter) no longer sounds on the frozen start straight: the bed of the zone `start` in heavy snow is 1.5 dB lower, the mix itself is unchanged.
+
+**No step from road slab to road slab (`true_slope`).** The road of a raised run is one box per node. `corner_miter` lengthens the boxes in a bend, and the rise of the segment was then spread over the *lengthened* box: every slab of a bend on a slope lay
+too flat and the next one began with a step, in the picture and in the collider: 12.5 cm on the centre line of the summit climb, up to 19 cm nine metres beside it, 70 places over 3 cm on the centre line of the lap. `true_slope=True` (opt-in,
+`track_geometry.slab_on_slope`) keeps the grade of the lap: at most 2.4 cm on the centre line, none over 3 cm; nine metres beside it 10.7 cm, which is what flat boxes on a winding slope cost. The dark bars across the asphalt of the climb were the
+ends of the wider deck slab under the road; the *visible* deck of a `true_slope` track is a sunk body and two shoulder strips (`deck_strips`), the collider stays one slab. `collision_audit.road_steps` measures it and `tests/test_road_clear.py` holds
+the limits. The other four tracks have the same fault (centre line: Iron Chorus 17 cm, Thunderforge 16, Cathedral 8, Razorline 6) and are untouched.
+
+The snowdrift strips are built in world coordinates and do not follow a change of the heights: run `python3 tools/asset_import/snowdrift_plan.py --follow-road` after one. `tests/test_frostfire_snowdrifts.py` compares every drift with the road at its node.
+The master `assets/blender/metal/ff-snowdrift-kit.blend` still holds the heights of 2026-10-19 for the ten drifts beside the descent; the plan (`docs/reports/frostfire-snowdrift-plan.json`) has the shipped ones.
 
 ## Audio
 

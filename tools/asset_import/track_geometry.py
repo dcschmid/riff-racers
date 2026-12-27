@@ -127,6 +127,16 @@ def pitch_of(length, dy):
     return -math.atan2(dy, length) if dy else 0
 
 
+def slab_on_slope(track, group, shift, length):
+    """(length along the slope, pitch, height correction) of a slab over `group` that corner_miter made `length` metres long and moved by `shift` metres along its heading.
+    The grade is rise / run of the lap itself. Without `true_slope` the rise is spread over the LENGTHENED slab: in a bend every slab lies flatter than the road and the next one starts with a
+    step (12 cm on the centre line and up to 20 cm beside it on the Summit climb of Frostfire Run). `true_slope` is opt-in, because it moves the colliders of the track that asks for it."""
+    dy, run = rise(group)[1], chord(group)[2]
+    if not track.get('true_slope') or not dy:
+        return math.hypot(length, dy), pitch_of(length, dy), 0.0
+    return length * math.hypot(1, dy / run), pitch_of(run, dy), dy / run * shift
+
+
 def road_slabs(track, segs=None):
     """[(piece, raised)] road slabs of the lap: one per merged run (raised: the run lies above the ground, so a deck slab lies under it)."""
     segs = segs or segments(track)
@@ -134,15 +144,17 @@ def road_slabs(track, segs=None):
     groups = merge(segs, lambda s: (s['width'], s['gap'] and s['gap']['id']))
     for gi, g in enumerate(groups):
         x, z, length, yaw = chord(g)
+        mx, mz = x, z
         if track.get('corner_miter'):
             x, z, length = widen(x, z, length, yaw, g[0]['width'] / 2, groups[gi - 1][-1]['yaw'], g[0]['yaw'], g[-1]['yaw'], groups[(gi + 1) % len(groups)][0]['yaw'])
         if elevated(g):
-            ym, dy = rise(g)
+            slope, pitch, up = slab_on_slope(track, g, (x - mx) * math.sin(yaw) + (z - mz) * math.cos(yaw), length)
+            ym = rise(g)[0] + up
             width = g[0]['width']
             if g[0]['gap']:                     # the safe bridge beside a deck gap: only the band up to `inner` on the gap's side
                 shift, width = gap_band(g[0]['gap'], g[0]['width'] / 2)
                 x, z = x + math.cos(yaw) * shift, z - math.sin(yaw) * shift
-            out.append(((x, ym - .16, z, width, .32, math.hypot(length, dy) + .45, yaw, pitch_of(length, dy)), True))
+            out.append(((x, ym - .16, z, width, .32, slope + .45, yaw, pitch), True))
             continue
         out.append(((x, -.16, z, g[0]['width'], .32, length + .45, yaw, 0), False))
     return out
@@ -211,6 +223,11 @@ def collision_slabs(track):
 
 def deck_geometry(track):
     """Collision/visual deck under the shoulders of elevated runs only (flat tracks: terrain catches them)."""
+    return [piece for piece, group, before, after in deck_slabs(track)]
+
+
+def deck_slabs(track):
+    """[(piece, group, yaw of the slab before, yaw of the slab after)] of the deck: see deck_geometry()."""
     out = []
     if not has_elevation(track):
         return out
@@ -219,15 +236,40 @@ def deck_geometry(track):
         if not elevated(g):
             continue
         x, z, length, yaw = chord(g)
+        mx, mz = x, z
+        before, after = groups[gi - 1][-1]['yaw'], groups[(gi + 1) % len(groups)][0]['yaw']
         if track.get('corner_miter'):
-            x, z, length = widen(x, z, length, yaw, g[0]['width'] / 2 + g[0]['shoulder'] + .5, groups[gi - 1][-1]['yaw'], g[0]['yaw'], g[-1]['yaw'], groups[(gi + 1) % len(groups)][0]['yaw'])
-        ym, dy = rise(g)
+            x, z, length = widen(x, z, length, yaw, g[0]['width'] / 2 + g[0]['shoulder'] + .5, before, g[0]['yaw'], g[-1]['yaw'], after)
+        slope, pitch, up = slab_on_slope(track, g, (x - mx) * math.sin(yaw) + (z - mz) * math.cos(yaw), length)
+        ym = rise(g)[0] + up
         width = g[0]['width'] + 2 * g[0]['shoulder'] + 1.0
         if g[0]['gap']:                         # a deck gap (deck_gap): the deck ends at `inner` on the gap's side
             shift, width = gap_band(g[0]['gap'], width / 2)
             x, z = x + math.cos(yaw) * shift, z - math.sin(yaw) * shift
-        out.append((x, ym - .34, z, width, .6,
-                    math.hypot(length, dy) + .45, yaw, pitch_of(length, dy)))
+        out.append(((x, ym - .34, z, width, .6, slope + .45, yaw, pitch), g, before, after))
+    return out
+
+
+def deck_strips(track, sink=.2):
+    """The VISIBLE deck of a `true_slope` track: a body `sink` metres lower under the asphalt and a strip at the old height under each shoulder.
+    One slab as wide as the shoulders has to reach past every corner to close the wedge on the outside, and in a bend on a slope the end that reaches past it on the inside stands above the
+    asphalt of the next slab: a dark bar across the road at every joint of a climb. A strip reaches past the corner on the outside of the bend only.
+    The collider (collision_slabs) stays one slab."""
+    out = []
+    for (x, y, z, w, h, d, yaw, pitch), g, before, after in deck_slabs(track):
+        if g[0]['gap']:
+            out.append((x, y, z, w, h, d, yaw, pitch))
+            continue
+        road, side = g[0]['width'], (w - g[0]['width']) / 2
+        out.append((x, y - sink / 2, z, road, h - sink, d, yaw, pitch))
+        cx, cz, run, yaw = chord(g)
+        ym, dy = rise(g)
+        for sign in (-1, 1):
+            offset, edge = sign * (road + side) / 2, sign * w / 2
+            start, end = mitre(before, g[0]['yaw'], edge, 2.4), mitre(g[-1]['yaw'], after, edge, 2.4)
+            ahead = (end - start) / 2
+            out.append((cx + math.cos(yaw) * offset + math.sin(yaw) * ahead, ym - .34 + dy / run * ahead, cz - math.sin(yaw) * offset + math.cos(yaw) * ahead, side, h,
+                        (run + start + end) * math.hypot(1, dy / run) + .45, yaw, pitch))
     return out
 
 

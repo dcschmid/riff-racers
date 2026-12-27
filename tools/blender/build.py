@@ -6,7 +6,7 @@ from mathutils import Vector, Euler, Matrix
 ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT/'tools/asset_import'))
 from generate import geometry, route_geometry, route_walls, ground_box, build, signature, landmark_source_hashes, deck_geometry
-from track_geometry import deck_gap_parts, deck_gap
+from track_geometry import deck_gap_parts, deck_gap, deck_strips
 import track_paths
 sys.path.insert(0,str(ROOT/'tools/blender'))
 from metal_props import modular_barriers
@@ -194,7 +194,7 @@ def circuit(paths):
                 cube('center-dash',x+math.sin(yaw)*flat,top+.025-along*math.sin(pitch),z+math.cos(yaw)*flat,.16,.035,min(4.8,d*.4),col('dash',(.34,.35,.39)),yaw,pitch)
             else:
                 cube('center-dash',x+math.sin(yaw)*along,.025,z+math.cos(yaw)*along,.16,.035,min(4.8,d*.4),col('dash',(.34,.35,.39)),yaw)
-    for piece in deck_geometry(track):
+    for piece in (deck_strips(track) if track.get('true_slope') else deck_geometry(track)):        # strips: no deck ends across the asphalt in a bend on a slope
         cube('shoulder-deck',*piece[:6],col('deck',(.045,.05,.065)),*piece[6:])
     for chunk in track['chunks']:
         if chunk['nodes']:

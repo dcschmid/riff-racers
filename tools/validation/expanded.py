@@ -430,6 +430,7 @@ def check(track, collider_count=None):
         need(isinstance(span, list) and len(span) == 2 and 1 <= span[0] <= span[1] <= count, f'invalid barrier zone span {span}')
         need('barrier-' + str(zone.get('style')) in track.get('visual_kit', {}), f'barrier zone style {zone.get("style")} is not in the visual kit')
     need('corner_miter' not in track or isinstance(track['corner_miter'], bool), 'corner_miter must be a boolean')
+    need('true_slope' not in track or isinstance(track['true_slope'], bool), 'true_slope must be a boolean')
     if collider_count is not None:
         need(collider_count <= 1400, f'{collider_count} colliders exceed the 1400 budget (engine cap 1536)')
     for zone in track.get('art_zones', []):

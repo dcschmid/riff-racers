@@ -2,17 +2,18 @@
 road is raised, and pennants snap in the mountain wind along the road. The spots are given in metres from a mark, so retuning the lap moves them with it; a spot without room is
 skipped by the Placer."""
 import people
-from tracks.frostfire_run_dress import stations
+from layout_features import at
+from layout_path import total_length
+from tracks.frostfire_run_dress import stations, walk
 from tracks.frostfire_run_dress_set import plinth
 
-# (mark, metres along the lap from the mark, side: +1 inside of the ring / -1 outside, crowd variant)
+# (mark, metres along the lap from the mark, side: +1 inside of the ring / -1 outside, crowd variant). None on the start straight: the grandstands of frostfire_run_dress_start.py fill that side.
 SPOTS = (
-    ('start_end', -120.0, 1, 'a'), ('start_end', -80.0, 1, 'b'), ('start_end', -40.0, 1, 'a'),
     ('split_entry', -36.0, 1, 'b'), ('split_entry', -36.0, -1, 'a'), ('split_exit', 8.0, -1, 'b'),
     ('maw_entry', -64.0, -1, 'a'), ('maw_entry', -104.0, -1, 'b'),
     ('leap_entry', -80.0, 1, 'a'), ('leap_entry', -80.0, -1, 'b'), ('leap_exit', 40.0, 1, 'b'), ('leap_exit', 40.0, -1, 'a'),
     ('glacier_entry', -62.0, 1, 'a'), ('glacier_entry', -62.0, -1, 'b'),
-    ('summit', -50.0, 1, 'b'), ('summit', -50.0, -1, 'a'), ('summit', 24.0, 1, 'a'), ('summit', 24.0, -1, 'b'),
+    ('summit', -50.0, 1, 'b'), ('summit', -50.0, -1, 'a'), ('summit', 24.0, 1, 'a'), ('summit', 19.0, -1, 'b'),
     ('descent_end', -150.0, 1, 'b'), ('descent_end', -150.0, -1, 'a'), ('last_corner', -90.0, 1, 'a'), ('last_corner', -90.0, -1, 'b'),
 )
 OFFSET = 4.6                     # terrace centre beyond the barrier line
@@ -20,13 +21,16 @@ OFFSET = 4.6                     # terrace centre beyond the barrier line
 
 def crowds(P, ctx):
     m = ctx.marks
+    lap = total_length(ctx.nodes)
     for mark, meters, side, variant in SPOTS:
-        node = m[mark]
+        # along the LAP, also backwards: a straight line from the mark kept the height of the mark, so terraces before a climb stood 1.5 m too high and three beside the descent up to 12 m under the road (F05-T01)
+        node, along = walk(ctx, m[mark], meters % lap)
         lateral = side * (P.edge(node) + OFFSET)
-        ident = P.spot_at_node('crowd', 'crowd-ff-' + variant, node, lateral, along=meters, face='road')
+        ident = P.spot_at_node('crowd', 'crowd-ff-' + variant, node, lateral, along=along, face='road')
         if ident:
-            _, _, x, y, z, _ = P.spots[-1]
-            plinth(P, x, z, y, 24.0, 12.0)                       # a raised road needs a footing under the terrace (a flat rock, nothing on the road level)
+            _, _, _, y, _, yaw = P.spots[-1]
+            x, z, _ = at(ctx.nodes, node, along, lateral + side * 1.0)
+            plinth(P, x, z, y, 24.0, 9.0, yaw)                   # a raised road needs a footing under the terrace (a flat rock, nothing on the road level); its flat top ends behind the barrier
 
 
 def staff(P, ctx):

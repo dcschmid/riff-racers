@@ -30,16 +30,15 @@ SOLID = frozenset((
 OBSTACLE = frozenset(('cath-rubble-pile-a', 'cath-rubble-pile-b', 'cath-fallen-column', 'cath-pew-wreck'))      # the arch gates are not obstacles: their fallen blocks lay in the road (the modern AI has no idea of static solids and wedged against them), they were cut from the model and only the piers beyond the barrier remain
 BLOCK = frozenset(('flame-brazier-tower', 'light-mast', 'riot-flame-pylon', 'ff-crystal-a', 'ff-crystal-b', 'backstage-cases', 'backstage-wagon')) | OBSTACLE   # one box around the whole cluster (towers, blobs, stacks)
 _cache = {}
+_triangles = {}
 
 
-def vertices(path):
-    if path in _cache:
-        return _cache[path]
+def primitives(path):
+    """(vertices, triangles) of every primitive of a GLB: (n, 3) and (m, 3, 3) arrays in the model's own space."""
     data = (ROOT / path).read_bytes()
     n = struct.unpack('<I', data[12:16])[0]
     doc = json.loads(data[20:20 + n])
     base = 20 + n + 8
-    out = []
     for mesh in doc['meshes']:
         for prim in mesh['primitives']:
             pa = doc['accessors'][prim['attributes']['POSITION']]
@@ -53,9 +52,23 @@ def vertices(path):
             ioff = base + iv.get('byteOffset', 0) + ia.get('byteOffset', 0)
             dt = {5123: '<u2', 5125: '<u4', 5121: 'u1'}[ia['componentType']]
             idx = np.frombuffer(data, dtype=dt, count=ia['count'], offset=ioff).reshape(-1, 3)
-            tri = v[idx]
-            mid = (tri + np.roll(tri, 1, axis=1)) / 2
-            out.append(np.concatenate([v, tri.mean(axis=1), mid.reshape(-1, 3)]))
+            yield v, v[idx]
+
+
+def triangles(path):
+    """All triangles of a GLB as one (n, 3, 3) array."""
+    if path not in _triangles:
+        _triangles[path] = np.concatenate([tri for _, tri in primitives(path)]).astype(np.float64)
+    return _triangles[path]
+
+
+def vertices(path):
+    if path in _cache:
+        return _cache[path]
+    out = []
+    for v, tri in primitives(path):
+        mid = (tri + np.roll(tri, 1, axis=1)) / 2
+        out.append(np.concatenate([v, tri.mean(axis=1), mid.reshape(-1, 3)]))
     _cache[path] = np.concatenate(out).astype(np.float64)
     return _cache[path]
 
