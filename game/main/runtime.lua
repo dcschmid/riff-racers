@@ -222,6 +222,7 @@ function M.step(session,input,dt,autoplay,player_inputs)
         kart.road_gameplay=road
         weather_gameplay.apply(kart,road)
         puddles.kart(session,i,kart,dt)
+        zones.ice(session,i)                                             -- the ice floor of a shortcut (Frostfire Run's Glacier Cut)
         zones.grates(session,i,dt)                                       -- a live hot grate (Iron Chorus) is part of the road under this kart
         -- Pit pace (the lane's own speed) and the racer's rubber reach the kart through the same caller
         -- slots the road uses; a dry road and a racing racer leave both at 1 (nothing changed).

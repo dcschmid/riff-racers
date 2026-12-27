@@ -1527,6 +1527,14 @@
       "modifications": "Thunderforge light axes (power metal language of the pit halls on the road). tf-axis-hammer, 6.1 x 14.0 x 3.0 m (416 triangles): a riveted steel mast on a stepped plinth with brass bands, four plain gold ornaments and two gold light strips, a pale steel war hammer head with dark striking faces, brass collars and one gold diamond. tf-axis-shield, 4.6 x 14.5 x 3.0 m (400 triangles): the same mast with three electric-white ornaments and light strips and a storm-blue kite shield with a steel rim, six brass rivets, a white cross band and a boss (the outline of tf-shield-arch; it replaced a round shield with a lightning bolt in the T04-T03 follow-up). tf-forge-crest, 37.1 x 22.2 x 1.0 m (818 triangles), in the frame of tf-forge-portal: a leaning gold war hammer on a round plate of black iron on the driver's left pillar, the same kite shield 8.1 m tall on the right one, and ten ornaments along the arch, gold on the hammer side and white on the shield side. The ornaments are plain geometric shapes (diamond, hourglass, bars, chevrons), no letters and no runes. One Surface material, COLOR_0 only (alpha: 0 emissive, .5 metal, .75 satin paint). Placed by tools/asset_import/tracks/machine_reign_dress_axis.py behind the barrier, baked into the chunks, no collision"
     },
     {
+      "id": "frostfire-glacier-cut-f05-t05",
+      "creator": "Project contributors",
+      "license": "LicenseRef-Project-Original",
+      "source": "Modelled in the live Blender MCP session (Sprint 6 F05-T05), own geometry, no third-party geometry, no download, no generated image, no asset library; the lettering is Blender's built-in font converted to a mesh; no .blend master written (the GLB is the source of truth, as for the rest of the Frostfire kit)",
+      "output": "assets/processed/metal/ff-glacier-gate.glb",
+      "modifications": "The ice tunnel of the Glacier Cut, 24.6 x 16.0 x 64.0 m (1,507 triangles); it replaces the free-standing gate of the same name (4,298 triangles, lettering mirrored through from the back). A faceted ice shell on the line of the shortcut with window bays and roof openings, the name board over the mouth, chevron boards, ember cracks, ice floor with a snowflake. No collider of its own (the walls of the corridor are those of the track), no runes, no crosses."
+    },
+    {
       "id": "frostfire-audience-f05-t04",
       "creator": "Project contributors",
       "license": "LicenseRef-Project-Original",

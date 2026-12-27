@@ -103,7 +103,7 @@ class Matrix(unittest.TestCase):
         self.assertEqual(puddles, track_ids(rows['C-06']['tracks']))
         self.assertEqual(['iron_chorus', 'razorline_riot', 'cathedral_of_ash', 'machine_reign'], puddles, 'Frostfire Run has no puddles')
         self.assertEqual(shelter, track_ids(rows['C-08']['tracks']))
-        self.assertEqual(['iron_chorus', 'cathedral_of_ash'], shelter, 'two tracks have a roof')
+        self.assertEqual(['iron_chorus', 'cathedral_of_ash', 'frostfire_run'], shelter, 'three tracks have a roof (Frostfire Run: the ice tunnel of the Glacier Cut, F05-T05)')
         self.assertEqual(wet + [t for t in thaw if t not in wet], track_ids(rows['C-02']['tracks']), 'the rain tracks, and a snow track by its melt water')
         self.assertEqual(wet, track_ids(rows['C-07']['tracks']))
         for row_id in ('G-01', 'G-02', 'G-05', 'G-06', 'G-07'):

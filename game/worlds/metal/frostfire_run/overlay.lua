@@ -52,7 +52,7 @@ return {
                 [KIT.."ff-lavafall-b.glb"]={offset={0,18,3},color={1,.42,.14},radius=30,intensity=1.8,priority=1.4},
                 [KIT.."ff-leap-gate.glb"]={offset={0,13,-1},color={1,.46,.16},radius=30,intensity=2.6,priority=3.0,music={energy=.35,pulse=.25}},
                 [KIT.."ff-leap-torch.glb"]={offset={0,7,0},color={1,.50,.18},radius=14,intensity=1.8,priority=1.8,flicker=.2},
-                [KIT.."ff-glacier-gate.glb"]={offset={0,9,-1},color={.46,.80,1},radius=22,intensity=2.2,priority=2.6},
+                [KIT.."ff-glacier-gate.glb"]={offset={.4,5.6,0},color={.46,.80,1},radius=30,intensity=1.9,priority=2.6},          -- F05-T05: the ice tunnel, lit from inside its bend
                 [KIT.."ff-crystal-a.glb"]={offset={0,4,0},color={.42,.76,1},radius=12,intensity=1.6,priority=1.2},
                 [KIT.."ff-crystal-b.glb"]={offset={0,5,0},color={.42,.76,1},radius=12,intensity=1.6,priority=1.2},
                 [KIT.."ff-crystal-c.glb"]={offset={0,6,0},color={.55,.52,1},radius=14,intensity=1.7,priority=1.3},

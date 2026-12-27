@@ -83,11 +83,11 @@ function M.environment(track)
     return {surface=function(x,z,y) return query.surface(track,x,z,y) end,ground=ground}
 end
 
--- A wall hit as body.script reports it: contact response plus the wall_contact event (impact speed).
+-- A wall hit as body.script reports it: contact response plus the wall_contact event (impact speed, speed along the wall).
 local function wall_hit(session,kart,nx,nz,depth,id)
-    local impact=math.max(0,-(kart.vx*nx+kart.vz*nz))
+    local impact,tangent=math.max(0,-(kart.vx*nx+kart.vz*nz)),math.abs(kart.vx*nz-kart.vz*nx)
     controller.contact(kart,nx,nz,depth,tuning)
-    if session then events.emit(session.bus,"wall_contact",{driver_id=id or 1,kind="barrier",contact_id="wall",impact_speed=impact}) end
+    if session then events.emit(session.bus,"wall_contact",{driver_id=id or 1,kind="barrier",contact_id="wall",impact_speed=impact,tangent_speed=tangent}) end
 end
 
 -- The walls of a deck gap (track_geometry.deck_gap_parts): the rail of the safe bridge at `inner`, the end walls under both ends of the deck, and the funnel that

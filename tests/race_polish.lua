@@ -197,27 +197,27 @@ do
     check(deck~=nil and math.abs(aim(cut,deck,true)-aim(cut,deck,false))>1.5,"an overdrive on the open deck of the Backstage Bridge shifts the line by more than 1.5 m")
 end
 
--- Sharp kinks in a narrow corridor (Frostfire's Glacier Cut): the target leans to the inside, because a kart that holds the centre line swings wide.
+-- Sharp kinks in a narrow corridor (Thunderforge's Anvil Passage; Frostfire's Glacier Cut runs in arcs since Sprint 6 F05-T05): the target leans to the inside, because a kart that holds the centre line swings wide.
 do
-    local frost=require "game.worlds.metal.frostfire_run.track"
+    local forge=require "game.worlds.metal.machine_reign.track"
     local C=require "game.content.foundation.ai"
-    query.prepare(frost);routes.prepare(frost);special.prepare(frost)
-    local glacier;for _,r in ipairs(frost.shortcuts) do if r.id=="glacier_cut" then glacier=r end end
-    local sharp;for i,leg in ipairs(glacier.ai_path) do if not sharp and math.abs(leg.turn or 0)>=C.corridor_kink_angle then sharp=i end end
-    check(sharp~=nil,"the Glacier Cut has sharp kinks")
-    local a,b=glacier.points[sharp],glacier.points[sharp+1]
+    query.prepare(forge);routes.prepare(forge);special.prepare(forge)
+    local cut;for _,r in ipairs(forge.shortcuts) do if r.id=="furnace_cut" then cut=r end end
+    local sharp;for i,leg in ipairs(cut.ai_path) do if not sharp and math.abs(leg.turn or 0)>=C.corridor_kink_angle then sharp=i end end
+    check(sharp~=nil,"the Anvil Passage has sharp kinks")
+    local a,b=cut.points[sharp],cut.points[sharp+1]
     local yaw=math.atan(b.x-a.x,b.z-a.z)
     local k=controller.new{x=a.x+(b.x-a.x)*.7,z=a.z+(b.z-a.z)*.7,y=a.y+.28,yaw=yaw};k.speed=18
-    local resolved=quality.config(world.ai,difficulty.get("legendary_set"),entries,731,frost).personalities[1]
+    local resolved=quality.config(world.ai,difficulty.get("legendary_set"),entries,731,forge).personalities[1]
     local function target()
-        local ai=driver.new(1);ai.route=glacier;ai.time=1;ai.route_entered=true
-        return special.route(ai,k,frost,glacier.node,resolved,25,{tuning=tuning,handling={speed_multiplier=1,grip_multiplier=1}})
+        local ai=driver.new(1);ai.route=cut;ai.time=1;ai.route_entered=true
+        return special.route(ai,k,forge,cut.node,resolved,25,{tuning=tuning,handling={speed_multiplier=1,grip_multiplier=1}})
     end
     local aim=C.corridor_kink_aim
     C.corridor_kink_aim=0;local x0,z0=target()
     C.corridor_kink_aim=aim;local x1,z1=target()
     local shift=(x1-x0)*math.cos(yaw)-(z1-z0)*math.sin(yaw)
-    local turn=glacier.ai_path[sharp].turn
+    local turn=cut.ai_path[sharp].turn
     check(shift*turn>0 and math.abs(shift)>.3 and math.abs(shift)<=aim+1e-6,"the aim point leans to the inside of a sharp corridor kink")
 end
 

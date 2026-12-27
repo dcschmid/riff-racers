@@ -106,6 +106,15 @@ events.emit(rs.bus,'wall_contact',{driver_id=1,impact_speed=3})
 check(rs.routes[1].active==corridor and rk.vz==20,'a soft scrape is free')
 events.emit(rs.bus,'wall_contact',{driver_id=1,impact_speed=9})
 check(rs.routes[1].active==nil and math.abs(rk.vz-9)<1e-9 and failed and failed.reason=='wall','a hard hit slows the kart and fails the route')
+-- The opt-in limit for a kart that rubs along the wall at full speed (Glacier Cut, F05-T05).
+corridor.wall_penalty.fast={speed=20,severity=1}; rs.clock.time=rs.clock.time+5; failed=nil; rk.vx,rk.vz=0,25; rs.routes[1].active=corridor
+events.emit(rs.bus,'wall_contact',{driver_id=1,impact_speed=1.6,tangent_speed=18})
+check(rs.routes[1].active==corridor and rk.vz==25,'a scrape of 1.6 at 18 m/s stays free')
+events.emit(rs.bus,'wall_contact',{driver_id=1,impact_speed=.8,tangent_speed=24})
+check(rs.routes[1].active==corridor and rk.vz==25,'a touch of 0.8 at 24 m/s stays free')
+events.emit(rs.bus,'wall_contact',{driver_id=1,impact_speed=1.6,tangent_speed=24})
+check(rs.routes[1].active==nil and failed and failed.reason=='wall','a scrape of 1.6 at 24 m/s is a kart that never braked: it loses the route')
+corridor.wall_penalty.fast=nil
 
 -- Drop route: no deck on airborne legs, so the kart may be high above the line but must stay near it.
 local drop={id='drop',name='CRYPT DROP',node=3,exit_node=9,width=6,kind='drop',entry_gate=2,timeout=9,
@@ -119,6 +128,28 @@ routes.step(ds,1,0,35,1/60)
 check(ds.routes[1].active==drop,'an airborne kart on an air leg stays on the route')
 dk.x=12; routes.step(ds,1,0,35,1/60)
 check(ds.routes[1].active==nil,'wandering sideways off the air leg fails the route')
+
+-- The ice floor of a shortcut (Sprint 6 F05-T05): the rule follows the line of the route, not the nodes of the road beside it, and the numbers of the route apply once per tick.
+local icy={id='ice_cut',name='ICE CUT',node=3,exit_node=9,width=5,kind='corridor',entry_gate=2,timeout=9,ice={id='cut_ice',from=2,to=3,width=5.4,grip=.7,steer=1.1,traction=.4,charge=1.4,lat=9.5},
+    points={{x=40,z=18,y=0,speed=18},{x=40,z=30,y=0,speed=18},{x=40,z=42,y=0,speed=18},{x=40,z=54,y=0,speed=18}}}
+local it=fixtures.loop{shortcuts={icy}}
+local is=runtime.new(world,it,harness.environment(it))
+manager.start(is.race); manager.step(is.race,3.1)
+local ik,frosts=is.karts[1],0
+events.on(is.bus,'zone_enter',function(d) if d.driver_id==1 and d.zone_id=='cut_ice' and d.kind=='frost' then frosts=frosts+1 end end)
+local function on(x,z,y)
+    ik.x,ik.z,ik.y,ik.grounded=x,z,y or .28,true
+    ik.grip_scale,ik.yaw_scale,ik.traction_scale,ik.charge_scale,ik.lat_limit,ik.on_ice=nil,nil,nil,nil,nil,nil
+    zones.ice(is,1); return ik
+end
+on(40,36); check(ik.grip_scale==.7 and ik.yaw_scale==1.1 and ik.traction_scale==.4 and ik.charge_scale==1.4 and ik.lat_limit==9.5 and ik.on_ice==true,'on the ice of a shortcut every slot carries the number of the route')
+on(41,38); check(frosts==1 and is.zone_state[1].cut_ice==true,'driving onto the ice is one event')
+on(40,24); check(ik.grip_scale==nil and ik.lat_limit==nil and not ik.on_ice and is.zone_state[1].cut_ice==false,'the dry floor before the ice is untouched')
+on(43.2,36); check(ik.grip_scale==nil,'beside the ice nothing happens')
+on(40,36,6); check(ik.grip_scale==nil,'a kart far above the ice does not feel it')
+ik.x,ik.z,ik.y,ik.grip_scale,ik.lat_limit=40,36,.28,.8,7; ik.traction_scale=nil; zones.ice(is,1)
+check(math.abs(ik.grip_scale-.56)<1e-9 and ik.lat_limit==7,'ice multiplies the grip of the road and the smaller cornering limit counts')
+ik.grounded=false; ik.grip_scale=nil; zones.ice(is,1); check(ik.grip_scale==nil,'a kart in the air does not feel the ice')
 
 -- Overlay: maps merge, arrays and replace{} swap wholesale, the shared world is never mutated.
 local base={music={bpm=148,sections={'a','b'}},audio={bank='x',zones={q=1}},camera={distance=7,height=3}}

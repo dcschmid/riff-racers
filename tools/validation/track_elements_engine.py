@@ -6,7 +6,7 @@ walls, pit, recovery) run once per route instead of once per track, with the sam
 
 Four trials per route (`gate_t` = seconds from the start until the next mandatory gate is credited, `after=1`):
   safe     no route at all, the race AI drives the safe loop from the same start (the reference sector time)
-  normal   the pilot holds the route line at a clean approach speed (22 m/s, 24 m/s for the Hellfire Leap, 18 m/s for the bend of the Anvil Passage)
+  normal   the pilot holds the route line at a clean approach speed (22 m/s, 24 m/s for the Hellfire Leap, 18 m/s for the bend of the Anvil Passage, 17 m/s for the ice of the Glacier Cut)
   slow     the pilot holds 12 m/s: a corridor must still work, a jump must fall short and be recovered
   angle    22 m/s with a heading error of 0.12 rad and no correction: a corridor must be left or scraped, a jump must be missed
   fast     only for a corridor in TIGHT: the pilot keeps full speed, 25 m/s, where a driver has to brake (at 22 m/s this pilot, who steers without any delay, just scrapes through; the gamepad runs of ramp_probe.py do not); the cut must be lost on the wall, without a recovery
@@ -23,8 +23,8 @@ ROUTES = [('iron_chorus', 'amp_cut'), ('iron_chorus', 'backstage_cut'), ('iron_c
           ('machine_reign', 'broken_bridge'), ('machine_reign', 'furnace_cut'), ('machine_reign', 'maintenance_cut'), ('frostfire_run', 'high_road'), ('frostfire_run', 'hellfire_leap'),
           ('frostfire_run', 'glacier_cut')]
 JUMPS = {'catwalk_cut', 'broken_gallery', 'broken_bridge', 'hellfire_leap', 'backstage_step'}   # backstage_step: Sprint 6 I01-T08 (clean from 16 m/s), added in I01-T15
-SPEED = {'hellfire_leap': 24, 'furnace_cut': 18}
-TIGHT = {'furnace_cut': 25}     # the Anvil Passage (Sprint 6 T04-T05): a bend of 47 degrees in a lane 6 m wide
+SPEED = {'hellfire_leap': 24, 'furnace_cut': 18, 'glacier_cut': 17}
+TIGHT = {'furnace_cut': 25, 'glacier_cut': 25}     # the Anvil Passage (Sprint 6 T04-T05): a bend of 47 degrees in a lane 6 m wide; the Glacier Cut (F05-T05): a bend of 60 degrees on ice
 # The fixture starts 36 m before the mouth; the Cloister Cut mouth is up on the 4.9 m level behind a climb, 36 m back is not on the deck (the kart falls and is recovered in every trial, the safe loop
 # included: gate_t 10.10 for all four), 28 m and less are. 20 m keeps a run-up of about one second at 22 m/s.
 BACK = {'cloister_cut': 20}

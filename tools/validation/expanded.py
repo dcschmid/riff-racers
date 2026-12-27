@@ -400,11 +400,20 @@ def check(track, collider_count=None):
         penalty = route.get('wall_penalty')
         if penalty is not None:
             need(isinstance(penalty, dict) and 0 < penalty.get('min_severity', 0) <= 20 and .2 <= penalty.get('speed_factor', 0) < 1, f'{name}: invalid wall penalty')
+            fast = penalty.get('fast')                            # a lower limit for a kart that rubs along the wall without having braked
+            need(fast is None or isinstance(fast, dict) and 10 <= fast.get('speed', 0) <= 30 and 0 < fast.get('severity', 0) <= penalty['min_severity'], f'{name}: invalid wall penalty for a fast touch')
         need(isinstance(route.get('label', ''), str), f'{name}: invalid route label')
         entry_width = route.get('entry_width', route.get('width', 0))
         need(isinstance(entry_width, (int, float)) and route.get('width', 0) <= entry_width <= 14, f'{name}: invalid route entry width')
         need(isinstance(route.get('entry_u', .22), (int, float)) and .1 <= route.get('entry_u', .22) <= .95, f'{name}: invalid route entry position')
         need(all(isinstance(p.get('speed'), (int, float)) for p in route.get('points', [])), f'{name}: route points need AI speeds')
+        ice = route.get('ice')                                    # an ice floor on the route (game/core/track/zones.lua M.ice)
+        if ice is not None:
+            taken = {z.get('id') for z in track.get('grip_zones', [])} | {q['ice'].get('id') for q in track['shortcuts'] if isinstance(q.get('ice'), dict) and q is not route}
+            need(isinstance(ice, dict) and isinstance(ice.get('id'), str) and ice['id'] not in taken, f'{name}: the ice needs an id of its own')
+            need(all(isinstance(ice.get(k), int) for k in ('from', 'to')) and 1 <= ice['from'] < ice['to'] <= len(route['points']), f'{name}: the ice lies between two points of the route')
+            need(route.get('width', 0) <= ice.get('width', 0) <= route.get('width', 0) + .7, f'{name}: the ice covers the lane from wall to wall and nothing beside it')
+            need(all(lo <= ice.get(k, 1) <= hi for k, lo, hi in (('grip', .25, 1), ('traction', .25, 1), ('steer', .8, 1.5), ('charge', 1, 2), ('lat', 6, 25))), f'{name}: ice values out of range')
         fall = route.get('fall_node')
         if fall is not None and not (route['node'] < fall < route['exit_node'] and any(route['node'] <= r['node'] <= fall for r in track.get('respawns', []))):
             errors.append(f"shortcut {route['id']}: fall_node {fall} must lie on the bypassed road with a respawn between the fork and it")

@@ -7,6 +7,7 @@
 local events=require "game.core.audio.events"
 local landings=require "game.core.track.landings"
 local gimmicks=require "game.core.track.gimmicks"
+local util=require "game.core.math"
 local M={}
 local function frame(track,zone,k)
     if zone.yaw then
@@ -51,6 +52,40 @@ function M.grip(session,id)
             end
         end
         entered[zone.id]=here
+    end
+end
+-- The ice floor of a shortcut (Sprint 6 F05-T05, Frostfire Run's Glacier Cut). The frost zones above follow the nodes of the road; a shortcut has a line of its own, so its ice is a field of the
+-- route: `ice` = {id, from, to, width, grip, traction, steer, lat, charge}, the floor between its points `from` and `to`. It uses the slots of a frost zone, and like the grates below a `traction` and a `lat`
+-- (m/s^2, the lateral acceleration the ice allows): who takes the bend faster runs wide. A pure function of the position, whatever the route rules say about the kart. Once per tick, after the road and the
+-- puddles (core/weather/gameplay.lua sets the traction and the lat slot) and before the tyre set, which judges the ice as on every frost zone (`on_ice`).
+local function on_floor(r,ice,k)
+    if not k.grounded then return false end
+    local reach=(ice.width/2)^2
+    for i=ice.from,ice.to-1 do
+        local a,b=r.points[i],r.points[i+1]
+        local dx,dz=b.x-a.x,b.z-a.z
+        local u=util.clamp(((k.x-a.x)*dx+(k.z-a.z)*dz)/(dx*dx+dz*dz),0,1)
+        if (k.x-a.x-dx*u)^2+(k.z-a.z-dz*u)^2<=reach and math.abs(k.y-a.y-(b.y-a.y)*u)<1.5 then return true end
+    end
+    return false
+end
+function M.ice(session,id)
+    for _,r in ipairs(session.track.shortcuts or {}) do
+        local ice=r.ice
+        if ice then
+            local k,entered=session.karts[id],session.zone_state[id]
+            local here=on_floor(r,ice,k)
+            if here then
+                k.grip_scale=(k.grip_scale or 1)*(ice.grip or 1)
+                k.yaw_scale=(k.yaw_scale or 1)*(ice.steer or 1)
+                k.traction_scale=(k.traction_scale or 1)*(ice.traction or 1)
+                k.charge_scale=(k.charge_scale or 1)*(ice.charge or 1)
+                if ice.lat then k.lat_limit=math.min(k.lat_limit or ice.lat,ice.lat) end
+                k.on_ice=true
+                if not entered[ice.id] then events.emit(session.bus,"zone_enter",{driver_id=id,zone_id=ice.id,kind="frost"}) end
+            end
+            entered[ice.id]=here
+        end
     end
 end
 -- Hot grates (Sprint 6 I01-T10): a timed hazard of kind `grate` is a surface while it is live. A grounded kart on it has its grip, steering and traction multiplied by

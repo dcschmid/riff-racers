@@ -67,13 +67,18 @@ function M.grounded_on_deck(k,state)
     return valid and not r.points[leg].air
 end
 -- Pit Dive style corridors: a hard wall hit while on the route costs speed and forfeits the route.
+-- `wall_penalty.fast` ({speed, severity}, opt-in, the Glacier Cut): at `speed` and more along the wall the lower limit `severity` counts. A wall touched at a flat angle would else be a free brake: a kart that never lifted
+-- leaves it with just the speed the bend behind it asks for.
 function M.bind(session)
     local last={}
     events.on(session.bus,"wall_contact",function(d)
         local state=session.routes[d.driver_id]
         local r=state and state.active
         local penalty=r and r.wall_penalty
-        if not penalty or (d.impact_speed or 0)<penalty.min_severity then return end
+        if not penalty then return end
+        local fast=penalty.fast
+        local limit=fast and (d.tangent_speed or 0)>=fast.speed and fast.severity or penalty.min_severity
+        if (d.impact_speed or 0)<limit then return end
         local now=session.clock.time
         if now-(last[d.driver_id] or -9)<(penalty.cooldown or 1) then return end
         last[d.driver_id]=now

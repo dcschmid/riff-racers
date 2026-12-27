@@ -72,17 +72,29 @@ for i=1,#high.points-1 do
     check(math.abs(q.y-p.y)/math.max(run,.1)<=.20,'the High Road never climbs steeper than 20 % ('..string.format('%.1f',math.abs(q.y-p.y)/math.max(run,.1)*100)..' %)')
 end
 
--- GLACIER CUT: a walled ground corridor straight through the crevasse, narrow, flat, between the same two gates as the loop and shorter than it.
+-- GLACIER CUT (Sprint 6 F05-T05): a walled ground corridor through an ice tunnel, narrow, flat, between the same two gates as the loop and shorter than it. Its middle is a bend on an ice floor: who brakes
+-- before it comes out ahead of the loop, who carries the speed of the road runs wide into the ice wall and loses the route.
 local glacier=route('glacier_cut')
 check(glacier and glacier.kind=='corridor' and glacier.wall_penalty~=nil,'the Glacier Cut is a walled corridor with a wall penalty')
 check(glacier.width<=6.0 and glacier.width<points[glacier.node].width*.5,'the Glacier Cut is much narrower than the loop')
+do local w=glacier.wall_penalty;check(w.fast and w.fast.speed<=20 and w.fast.severity<=1 and w.min_severity>=2.5 and w.min_severity<=3.5,'rubbing along the wall flat out loses the Glacier Cut, a light brush at the speed of the ice does not') end
 for _,g in ipairs(track.checkpoints) do check(not (glacier.node<g.node and g.node<glacier.exit_node),'no mandatory gate lies inside the Glacier Cut') end
 main,alt=0,0
 for n=glacier.node,glacier.exit_node-1 do main=main+points[n].length end
 for i=1,#glacier.points-1 do alt=alt+math.sqrt((glacier.points[i+1].x-glacier.points[i].x)^2+(glacier.points[i+1].z-glacier.points[i].z)^2) end
 check(alt<main*.9 and alt>main*.5,'the Glacier Cut is a real but not absurd shortcut ('..string.format('%.0f vs %.0f',alt,main)..' m)')
-check(glacier.ai_info and glacier.ai_info.gain>=.8 and glacier.ai_info.gain<=3,'the expected gain of the Glacier Cut is about one to two seconds ('..string.format('%.2f',glacier.ai_info.gain)..' s)')
+check(glacier.ai_info and glacier.ai_info.gain>=.4 and glacier.ai_info.gain<=1,'the AI weighs the Glacier Cut by what a clean run was measured to gain, about half a second ('..string.format('%.2f',glacier.ai_info.gain)..' s)')
 for _,p in ipairs(glacier.points) do check(math.abs(p.y-points[glacier.node].y)<.01,'the Glacier Cut stays at the level of the shelf') end
+local ice=glacier.ice
+check(ice and ice.lat<=10 and ice.grip<.8 and ice.width>=glacier.width,'the bend of the Glacier Cut lies on an ice floor from wall to wall')
+local reach=0
+do local a,b=glacier.points[1],glacier.points[#glacier.points];local l=math.sqrt((b.x-a.x)^2+(b.z-a.z)^2)
+    for i=ice.from,ice.to do local p=glacier.points[i];reach=math.max(reach,math.abs((p.x-a.x)*(b.z-a.z)-(p.z-a.z)*(b.x-a.x))/l) end
+    local before=0;for i=1,ice.from-1 do before=before+math.sqrt((glacier.points[i+1].x-glacier.points[i].x)^2+(glacier.points[i+1].z-glacier.points[i].z)^2) end
+    check(before>=25,'there are at least 25 m of dry floor to brake on before the ice ('..string.format('%.0f',before)..' m)')
+end
+check(reach>6,'the ice bend swings '..string.format('%.1f',reach)..' m out of the straight: nobody drives it flat out')
+do local tunnel=0;for _,l in ipairs(track.landmarks) do if l.asset:find('ff-glacier-gate',1,true) then tunnel=tunnel+1;local p=glacier.points[math.floor((ice.from+ice.to)/2)];check(math.abs(l.position.x-p.x)<.01 and math.abs(l.position.z-p.z)<.01,'the ice tunnel stands on the middle of the ice') end end;check(tunnel==1,'one ice tunnel') end
 check(glacier.ai_trait=='drift_skill','the Glacier Cut rewards a precise line (drift skill), the Hellfire Leap courage')
 local env=harness.environment(track)
 local function freeze_field(s) for i=2,#s.karts do s.race.drivers[i].finished=true; s.karts[i].x,s.karts[i].z=3000+i*20,3000 end end
@@ -132,9 +144,14 @@ local function cut_trial(r,speed,lateral)
     result.passed_after,result.next_gate_after=d.passed,d.next_gate
     return result
 end
+for _,v in ipairs({22,25}) do
+    local t=cut_trial(glacier,v)
+    check(t.enter==1 and t.complete==0 and t.failed==1,'at '..v..' m/s the ice of the Glacier Cut throws the kart into the wall and the route is lost (complete '..t.complete..', failed '..t.failed..')')
+    check(t.passed_after-t.passed<=1,'a lost Glacier Cut grants at most the gate of the road it crawls out to')
+end
 for _,case in ipairs({{glacier,'Glacier Cut'},{high,'High Road'}}) do
     local r=case[1]
-    for _,v in ipairs({14,18,22}) do
+    for _,v in ipairs(r==glacier and {14,16,18} or {14,18,22}) do
         local t=cut_trial(r,v)
         check(t.enter==1 and t.complete==1 and t.failed==0 and t.recovery==0,'at '..v..' m/s a clean line through the '..case[2]..' enters and completes it once (enter '..t.enter..', complete '..t.complete..', failed '..t.failed..', recovery '..t.recovery..')')
         check(t.passed_after==t.passed and t.next_gate_after==t.next_gate,'the '..case[2]..' grants no checkpoint credit at '..v..' m/s')

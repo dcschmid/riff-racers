@@ -225,6 +225,16 @@ do
     run(s4,wx4,4)
     check(not snow_snapshot(wx4),"a zone of kind oil is not frost: no ice roll")
     for _,id in ipairs({"rain_light","rain_heavy","tire","snow"}) do if wx4.loops[id].handle then audio.stop_loop(wx4.loops[id].handle) end end
+    -- the ice floor of a shortcut (Sprint 6 F05-T05: the Glacier Cut) rolls like a frost zone, and stops with it
+    local s5,wx5=make(profile,frost,nil)
+    s5.track.shortcuts=frost.shortcuts
+    s5.zone_state[1].glacier_ice=true
+    run(s5,wx5,4)
+    check(snow_snapshot(wx5),"the ice of the Glacier Cut rolls like a frost zone")
+    s5.zone_state[1].glacier_ice=false
+    run(s5,wx5,4)
+    check(not snow_snapshot(wx5),"and is silent behind the tunnel")
+    for _,id in ipairs({"rain_light","rain_heavy","tire","snow"}) do if wx5.loops[id].handle then audio.stop_loop(wx5.loops[id].handle) end end
     -- a world without frost zones never claims ice
     local iron_rt=track_of("iron_chorus").runtime
     local iron_profile=require "game.content.audio.worlds.iron_chorus"

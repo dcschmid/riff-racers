@@ -157,7 +157,13 @@ end
 -- Roofed places: no rain under the roof, an eased factor, a track without any.
 do
     local list=shelter.build("cathedral_of_ash")
-    check(#list==1 and #shelter.build("frostfire_run")==0,"the nave is sheltered, a snow track has no roof")
+    check(#list==1 and #shelter.build("razorline_riot")==0,"the nave is sheltered, a track without a roof has no place")
+    -- the ice tunnel of Frostfire's Glacier Cut (Sprint 6 F05-T05) follows a bend with three boxes: no snow falls on the ice, all of it on the loop beside it
+    local tunnel,frost=shelter.build("frostfire_run"),require "game.worlds.metal.frostfire_run.track"
+    local cut;for _,r in ipairs(frost.shortcuts) do if r.id=="glacier_cut" then cut=r end end
+    for i=cut.ice.from,cut.ice.to do local p=cut.points[i];check(shelter.factor(tunnel,p.x,p.y+.3,p.z)>.95,"no snow in the tunnel at point "..i) end
+    for i=1,3 do local p=cut.points[i];check(shelter.factor(tunnel,p.x,p.y+.3,p.z)==0,"the approach of the tunnel lies in the open") end
+    for n=cut.node,cut.exit_node do local p=frost.points[n];check(shelter.factor(tunnel,p.x,p.y+.3,p.z)==0,"the loop beside the tunnel has no roof at node "..n) end
     check(shelter.factor(list,0,1,30)==1,"in the middle of the nave there is no rain")
     check(shelter.factor(list,0,1,400)==0,"out in the open there is")
     check(shelter.factor(list,0,45,30)==0,"above the roof there is too")

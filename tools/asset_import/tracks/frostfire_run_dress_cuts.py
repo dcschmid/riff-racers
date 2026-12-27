@@ -1,5 +1,5 @@
 """THE THREE ROUTES: the HIGH ROAD (portals, posts and timber trestles under the ledge), the HELLFIRE LEAP (the lava arch, torches at the lip, landing lights, piers and the stands on the
-canyon rim) and the GLACIER CUT (the ice gate and the walls of the crevasse). Everything is placed from the route polylines of `track['shortcuts']`, which `frostfire_run_cuts.py` wrote, so a retune
+canyon rim) and the GLACIER CUT (the ice tunnel, its crystals and its ice sign). Everything is placed from the route polylines of `track['shortcuts']`, which `frostfire_run_cuts.py` wrote, so a retune
 of the routes moves the dressing with them."""
 import math
 from layout_props import SIZE
@@ -69,6 +69,10 @@ def last_clear(P, r, lo, hi, half, step=2.0, margin=2.5):
     return None
 
 
+GLACIER_SIGN = 17.0                           # metres along the cut where the snowflake sign stands (the ice begins 22 m further on)
+GLACIER_FUNNEL = ((-14.0, -15.0), 10.5)          # the guide wall in chord coordinates of the Glacier Cut: where it leaves the barrier of the road (metres from the fork, metres beside the chord), where the wall of the cut begins
+
+
 def seal_mouths(P, ctx):
     """Close the pocket beside every shortcut mouth, every merge and the pit lane's mouth and tail. An opening removes whole barrier segments (about 5 m), so between the end of the main barrier
     and the side wall of a corridor, the narrow deck of a bridge route or the pit wall a free pocket of 2-4 m remained, and a kart that bounced along the barrier into it left the road (the destructive
@@ -86,6 +90,23 @@ def seal_mouths(P, ctx):
                       boxes=[dict(id='body', position=dict(x=0.0, y=.65, z=0.0), size=[.5, 1.5, round(length + .3, 3)])])
     finally:
         P.pit = False
+
+
+def glacier_funnel(P, ctx):
+    """The guide wall in front of the Glacier Cut (Sprint 6 F05-T05). The right-hand wall of the cut began with a blunt end inside the wide shoulder of the fork: a kart that came over from the racing line
+    and slid on, on ice or in snow, hit it head-on (45 of the 63 hard hits of the snow races of F05-T00). A straight barrier leads from the barrier of the road, along the edge of the asphalt, to the end of that wall at about 11 degrees."""
+    r, c = route(P, 'glacier_cut'), cuts.GLACIER
+    inner = c['lane'] - c['width'] / 2 - .35                               # the line of the cut's own right-hand wall
+    (s0, v0), s1 = GLACIER_FUNNEL
+    v1 = inner
+    count = max(1, round(math.hypot(s1 - s0, v1 - v0) / 4.5))
+    for i in range(count):
+        a, b = i / count, (i + 1) / count
+        x0, z0, _ = cuts.frame(ctx, 'glacier_entry', 'glacier_exit', s0 + (s1 - s0) * a, v0 + (v1 - v0) * a)
+        x1, z1, _ = cuts.frame(ctx, 'glacier_entry', 'glacier_exit', s0 + (s1 - s0) * b, v0 + (v1 - v0) * b)
+        length = math.hypot(x1 - x0, z1 - z0)
+        P.put('glacier_funnel', 'ff-barrier-a', (x0 + x1) / 2, (z0 + z1) / 2, math.atan2(x1 - x0, z1 - z0), r['points'][0]['y'], scale=[1.0, 1.0, round(length / 4.5, 3)], spans=True,
+              boxes=[dict(id='body', position=dict(x=0.0, y=.65, z=0.0), size=[.5, 1.5, round(length + .3, 3)])])
 
 
 def high_road(P, ctx):
@@ -175,29 +196,22 @@ def hellfire(P, ctx):
 
 
 def glacier(P, ctx):
+    """The GLACIER CUT (Sprint 6 F05-T05): the fork is an ice tunnel. One kit module, modelled on the very line of the route (`ff-glacier-gate`: the shell with its openings towards the loop, the name over the
+    mouth, the chevron boards on the outside of the bend, the ice floor of the rule `ice`), stands on the middle point of the ice; crystals mark the two mouths and a snowflake sign warns before the ice."""
     r = route(P, 'glacier_cut')
     L = length(r)
     c = cuts.GLACIER
-    s = first_clear(P, r, 24.0, 58.0, 6.6)
-    x, z, y, yaw, _ = on_route(r, s)
-    gate = P.put('glacier_gate', 'ff-glacier-gate', x, z, yaw + math.pi, y, spans=True)
-    if gate is not None:
-        P.occupied.append((x, z, 12.0))
-    # the crevasse: ice walls with lava behind them on both sides of the corridor, crystal clusters in the mouths
-    s = 30.0
-    k = 0
-    while s < L - 10.0:
-        x, z, y, yaw, _ = on_route(r, s)
-        for sg in (-1, 1):
-            px, pz = side(x, z, yaw, sg * 10.0)
-            if clear_of_road(P, px, pz, 8.0):                                  # a 14 m wall that stands in the shoulder of the main road is a glitch, not scenery
-                P.put('crevasse', ('ff-iceglow-wall-a', 'ff-iceglow-wall-b')[k % 2], px, pz, yaw - sg * math.pi / 2, y, [.42, .5, 1.0], spans=True)
-        s += 15.0
-        k += 1
-    for s_, name in ((8.0, 'ff-crystal-a'), (L - 8.0, 'ff-crystal-b'), (L * .5, 'ff-crystal-c')):
+    ice, a, b = r['ice'], r['points'][0], r['points'][-1]
+    apex = r['points'][(ice['from'] + ice['to']) // 2 - 1]
+    P.put('glacier_gate', 'ff-glacier-gate', apex['x'], apex['z'], math.atan2(b['x'] - a['x'], b['z'] - a['z']), apex['y'], spans=True)
+    P.occupied.extend((p['x'], p['z'], 10.0) for p in r['points'][4:18])          # nothing of the later scatter stands in the shell
+    x, z, y, yaw, _ = on_route(r, GLACIER_SIGN)
+    x, z = side(x, z, yaw, -(c['width'] / 2 + 3.0))
+    P.put('sign_ice', 'ff-sign-ice', x, z, yaw + math.pi, y, spans=True)
+    for s_, name in ((8.0, 'ff-crystal-a'), (L - 8.0, 'ff-crystal-b')):
         x, z, y, yaw, _ = on_route(r, s_)
         for sg in (-1, 1):
-            for reach in (3.4, 5.2, 7.0, 9.0, 12.0, 15.0):                    # the cluster stands beside the mouth, never in it: clear of the corridor walls and of the main road
+            for reach in ((3.4, 5.2, 7.0) if s_ > 8.0 or sg > 0 else ()) + (10.5, 12.0, 15.0):                    # the cluster stands beside the mouth, never in it: clear of the corridor walls and of the main road
                 px, pz = side(x, z, yaw, sg * (c['width'] / 2 + reach))
                 if clear_of_road(P, px, pz, max(SIZE.get(name, (8, 8))) / 2 + 1.0) and P.put('mouth_crystal', name, px, pz, yaw + sg * .8, y, spans=True):
                     break

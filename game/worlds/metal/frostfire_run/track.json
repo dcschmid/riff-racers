@@ -3144,79 +3144,171 @@
    "name": "GLACIER CUT",
    "node": 220,
    "exit_node": 251,
-   "width": 6.0,
+   "width": 5.6,
    "points": [
     {
      "x": 222.409,
      "z": -551.969,
      "y": 13.0,
-     "speed": 21
+     "speed": 21.0
     },
     {
-     "x": 210.539,
-     "z": -558.298,
+     "x": 208.693,
+     "z": -559.279,
      "y": 13.0,
-     "speed": 19.5
+     "speed": 21.0
     },
     {
-     "x": 201.506,
-     "z": -561.062,
+     "x": 203.395,
+     "z": -562.096,
      "y": 13.0,
-     "speed": 18.5
+     "speed": 17.0
     },
     {
-     "x": 186.915,
-     "z": -573.124,
+     "x": 199.613,
+     "z": -564.436,
      "y": 13.0,
-     "speed": 18
+     "speed": 17.0
     },
     {
-     "x": 168.663,
-     "z": -578.298,
+     "x": 196.169,
+     "z": -567.25,
      "y": 13.0,
-     "speed": 18
+     "speed": 17.0
     },
     {
-     "x": 154.072,
-     "z": -590.36,
+     "x": 193.122,
+     "z": -570.489,
      "y": 13.0,
-     "speed": 18
+     "speed": 17.0
     },
     {
-     "x": 136.382,
-     "z": -596.595,
+     "x": 190.524,
+     "z": -574.099,
      "y": 13.0,
-     "speed": 18.5
+     "speed": 17.0
     },
     {
-     "x": 128.664,
-     "z": -601.831,
+     "x": 187.762,
+     "z": -578.043,
      "y": 13.0,
-     "speed": 20
+     "speed": 17.0
+    },
+    {
+     "x": 184.603,
+     "z": -581.677,
+     "y": 13.0,
+     "speed": 17.0
+    },
+    {
+     "x": 181.082,
+     "z": -584.961,
+     "y": 13.0,
+     "speed": 17.0
+    },
+    {
+     "x": 177.236,
+     "z": -587.858,
+     "y": 13.0,
+     "speed": 17.0
+    },
+    {
+     "x": 173.109,
+     "z": -590.338,
+     "y": 13.0,
+     "speed": 17.0
+    },
+    {
+     "x": 168.745,
+     "z": -592.373,
+     "y": 13.0,
+     "speed": 17.0
+    },
+    {
+     "x": 164.193,
+     "z": -593.941,
+     "y": 13.0,
+     "speed": 17.0
+    },
+    {
+     "x": 159.501,
+     "z": -595.024,
+     "y": 13.0,
+     "speed": 17.0
+    },
+    {
+     "x": 154.722,
+     "z": -595.611,
+     "y": 13.0,
+     "speed": 17.0
+    },
+    {
+     "x": 149.908,
+     "z": -595.695,
+     "y": 13.0,
+     "speed": 24.0
+    },
+    {
+     "x": 145.463,
+     "z": -595.83,
+     "y": 13.0,
+     "speed": 24.0
+    },
+    {
+     "x": 141.073,
+     "z": -596.545,
+     "y": 13.0,
+     "speed": 24.0
+    },
+    {
+     "x": 136.814,
+     "z": -597.827,
+     "y": 13.0,
+     "speed": 24.0
+    },
+    {
+     "x": 132.759,
+     "z": -599.654,
+     "y": 13.0,
+     "speed": 24.0
     },
     {
      "x": 120.477,
      "z": -606.184,
      "y": 13.0,
-     "speed": 21
+     "speed": 24.0
     }
    ],
    "entry_gate": 16,
    "kind": "corridor",
    "timeout": 10,
-   "exit_strength": 5,
-   "exit_duration": 0.5,
+   "exit_strength": 11,
+   "exit_duration": 1.6,
    "reward": "glacier",
    "label": "GLACIER CUT",
    "ai_trait": "drift_skill",
+   "ai_hint": {
+    "time_gain": 0.6
+   },
    "entry_width": 9.5,
-   "entry_u": 0.85,
+   "entry_u": 0.8,
+   "ai_line_mistakes": 3.0,
    "wall_penalty": {
-    "min_severity": 6.0,
-    "speed_factor": 0.45,
-    "cooldown": 1.0
+    "min_severity": 3.0,
+    "speed_factor": 0.2,
+    "cooldown": 1.0,
+    "fast": {
+     "speed": 20.0,
+     "severity": 1.0
+    }
    },
    "confirm_gate": 4,
+   "brake_for": [
+    2,
+    18,
+    17.0
+   ],
+   "exit_width": 13.0,
    "openings": [
     {
      "side": -1,
@@ -3226,9 +3318,20 @@
     {
      "side": -1,
      "from": 245,
-     "to": 247
+     "to": 248
     }
    ],
+   "ice": {
+    "id": "glacier_ice",
+    "lat": 9.5,
+    "grip": 0.7,
+    "traction": 0.25,
+    "steer": 1.0,
+    "charge": 1.4,
+    "from": 7,
+    "to": 17,
+    "width": 6.0
+   },
    "start_lane": -7.0
   }
  ],
@@ -7107,164 +7210,39 @@
    "id": "glacier_gate_1",
    "asset": "assets/processed/metal/ff-glacier-gate.glb",
    "position": {
-    "x": 196.032,
+    "x": 173.109,
     "y": 13.0,
-    "z": -565.587
+    "z": -590.338
    },
-   "yaw": 0.88
+   "yaw": -2.0596
   },
   {
-   "id": "crevasse_1",
-   "asset": "assets/processed/metal/ff-iceglow-wall-a.glb",
+   "id": "sign_ice_1",
+   "asset": "assets/processed/metal/ff-sign-ice.glb",
    "position": {
-    "x": 202.404,
+    "x": 210.129,
     "y": 13.0,
-    "z": -573.294
+    "z": -565.084
    },
-   "yaw": -0.6908,
-   "scale": [
-    0.42,
-    0.5,
-    1.0
-   ]
-  },
-  {
-   "id": "crevasse_2",
-   "asset": "assets/processed/metal/ff-iceglow-wall-b.glb",
-   "position": {
-    "x": 186.592,
-    "y": 13.0,
-    "z": -583.61
-   },
-   "yaw": -0.2762,
-   "scale": [
-    0.42,
-    0.5,
-    1.0
-   ]
-  },
-  {
-   "id": "crevasse_3",
-   "asset": "assets/processed/metal/ff-iceglow-wall-b.glb",
-   "position": {
-    "x": 181.137,
-    "y": 13.0,
-    "z": -564.368
-   },
-   "yaw": -3.4178,
-   "scale": [
-    0.42,
-    0.5,
-    1.0
-   ]
-  },
-  {
-   "id": "crevasse_4",
-   "asset": "assets/processed/metal/ff-iceglow-wall-a.glb",
-   "position": {
-    "x": 172.161,
-    "y": 13.0,
-    "z": -587.701
-   },
-   "yaw": -0.2762,
-   "scale": [
-    0.42,
-    0.5,
-    1.0
-   ]
-  },
-  {
-   "id": "crevasse_5",
-   "asset": "assets/processed/metal/ff-iceglow-wall-a.glb",
-   "position": {
-    "x": 166.706,
-    "y": 13.0,
-    "z": -568.459
-   },
-   "yaw": -3.4178,
-   "scale": [
-    0.42,
-    0.5,
-    1.0
-   ]
-  },
-  {
-   "id": "crevasse_6",
-   "asset": "assets/processed/metal/ff-iceglow-wall-b.glb",
-   "position": {
-    "x": 164.091,
-    "y": 13.0,
-    "z": -595.053
-   },
-   "yaw": -0.6908,
-   "scale": [
-    0.42,
-    0.5,
-    1.0
-   ]
-  },
-  {
-   "id": "crevasse_7",
-   "asset": "assets/processed/metal/ff-iceglow-wall-b.glb",
-   "position": {
-    "x": 151.347,
-    "y": 13.0,
-    "z": -579.638
-   },
-   "yaw": -3.8324,
-   "scale": [
-    0.42,
-    0.5,
-    1.0
-   ]
-  },
-  {
-   "id": "crevasse_8",
-   "asset": "assets/processed/metal/ff-iceglow-wall-a.glb",
-   "position": {
-    "x": 147.712,
-    "y": 13.0,
-    "z": -603.205
-   },
-   "yaw": -0.3389,
-   "scale": [
-    0.42,
-    0.5,
-    1.0
-   ]
+   "yaw": 1.0821
   },
   {
    "id": "mouth_crystal_1",
    "asset": "assets/processed/metal/ff-crystal-a.glb",
    "position": {
-    "x": 220.055,
+    "x": 221.604,
     "y": 13.0,
-    "z": -564.557
+    "z": -567.469
    },
-   "yaw": -2.8606,
-   "collision_boxes": [
-    {
-     "id": "solid0",
-     "position": {
-      "x": 1.5,
-      "y": 1.65,
-      "z": -0.5
-     },
-     "size": [
-      7.0,
-      3.3,
-      6.0
-     ]
-    }
-   ]
+   "yaw": -2.8605
   },
   {
    "id": "mouth_crystal_2",
    "asset": "assets/processed/metal/ff-crystal-b.glb",
    "position": {
-    "x": 133.174,
+    "x": 133.784,
     "y": 13.0,
-    "z": -613.024
+    "z": -614.172
    },
    "yaw": -2.8595
   },
@@ -9116,6 +9094,186 @@
    "yaw": 3.4
   },
   {
+   "id": "glacier_funnel_1",
+   "asset": "assets/processed/metal/ff-barrier-a.glb",
+   "position": {
+    "x": 236.945,
+    "y": 13.0,
+    "z": -552.86
+   },
+   "yaw": -1.8641,
+   "scale": [
+    1.0,
+    1.0,
+    0.925
+   ],
+   "collision_boxes": [
+    {
+     "id": "body",
+     "position": {
+      "x": 0.0,
+      "y": 0.65,
+      "z": 0.0
+     },
+     "size": [
+      0.5,
+      1.5,
+      4.463
+     ]
+    }
+   ]
+  },
+  {
+   "id": "glacier_funnel_2",
+   "asset": "assets/processed/metal/ff-barrier-a.glb",
+   "position": {
+    "x": 232.96,
+    "y": 13.0,
+    "z": -554.063
+   },
+   "yaw": -1.8641,
+   "scale": [
+    1.0,
+    1.0,
+    0.925
+   ],
+   "collision_boxes": [
+    {
+     "id": "body",
+     "position": {
+      "x": 0.0,
+      "y": 0.65,
+      "z": 0.0
+     },
+     "size": [
+      0.5,
+      1.5,
+      4.463
+     ]
+    }
+   ]
+  },
+  {
+   "id": "glacier_funnel_3",
+   "asset": "assets/processed/metal/ff-barrier-a.glb",
+   "position": {
+    "x": 228.975,
+    "y": 13.0,
+    "z": -555.267
+   },
+   "yaw": -1.8641,
+   "scale": [
+    1.0,
+    1.0,
+    0.925
+   ],
+   "collision_boxes": [
+    {
+     "id": "body",
+     "position": {
+      "x": 0.0,
+      "y": 0.65,
+      "z": 0.0
+     },
+     "size": [
+      0.5,
+      1.5,
+      4.463
+     ]
+    }
+   ]
+  },
+  {
+   "id": "glacier_funnel_4",
+   "asset": "assets/processed/metal/ff-barrier-a.glb",
+   "position": {
+    "x": 224.99,
+    "y": 13.0,
+    "z": -556.47
+   },
+   "yaw": -1.8641,
+   "scale": [
+    1.0,
+    1.0,
+    0.925
+   ],
+   "collision_boxes": [
+    {
+     "id": "body",
+     "position": {
+      "x": 0.0,
+      "y": 0.65,
+      "z": 0.0
+     },
+     "size": [
+      0.5,
+      1.5,
+      4.463
+     ]
+    }
+   ]
+  },
+  {
+   "id": "glacier_funnel_5",
+   "asset": "assets/processed/metal/ff-barrier-a.glb",
+   "position": {
+    "x": 221.005,
+    "y": 13.0,
+    "z": -557.673
+   },
+   "yaw": -1.8641,
+   "scale": [
+    1.0,
+    1.0,
+    0.925
+   ],
+   "collision_boxes": [
+    {
+     "id": "body",
+     "position": {
+      "x": 0.0,
+      "y": 0.65,
+      "z": 0.0
+     },
+     "size": [
+      0.5,
+      1.5,
+      4.463
+     ]
+    }
+   ]
+  },
+  {
+   "id": "glacier_funnel_6",
+   "asset": "assets/processed/metal/ff-barrier-a.glb",
+   "position": {
+    "x": 217.02,
+    "y": 13.0,
+    "z": -558.877
+   },
+   "yaw": -1.8641,
+   "scale": [
+    1.0,
+    1.0,
+    0.925
+   ],
+   "collision_boxes": [
+    {
+     "id": "body",
+     "position": {
+      "x": 0.0,
+      "y": 0.65,
+      "z": 0.0
+     },
+     "size": [
+      0.5,
+      1.5,
+      4.463
+     ]
+    }
+   ]
+  },
+  {
    "id": "mouth_wall_1",
    "asset": "assets/processed/metal/ff-barrier-a.glb",
    "position": {
@@ -9389,41 +9547,11 @@
    "id": "mouth_wall_10",
    "asset": "assets/processed/metal/ff-barrier-a.glb",
    "position": {
-    "x": 206.821,
+    "x": 208.128,
     "y": 13.0,
-    "z": -563.963
+    "z": -563.923
    },
    "yaw": -1.6014,
-   "scale": [
-    1.0,
-    1.0,
-    0.939
-   ],
-   "collision_boxes": [
-    {
-     "id": "body",
-     "position": {
-      "x": 0.0,
-      "y": 0.65,
-      "z": 0.0
-     },
-     "size": [
-      0.5,
-      1.5,
-      4.524
-     ]
-    }
-   ]
-  },
-  {
-   "id": "mouth_wall_11",
-   "asset": "assets/processed/metal/ff-barrier-a.glb",
-   "position": {
-    "x": 194.049,
-    "y": 13.0,
-    "z": -561.808
-   },
-   "yaw": -1.3396,
    "scale": [
     1.0,
     1.0,
@@ -9446,14 +9574,14 @@
    ]
   },
   {
-   "id": "mouth_wall_12",
+   "id": "mouth_wall_11",
    "asset": "assets/processed/metal/ff-barrier-a.glb",
    "position": {
-    "x": 144.238,
+    "x": 194.94,
     "y": 13.0,
-    "z": -588.679
+    "z": -562.018
    },
-   "yaw": -2.7794,
+   "yaw": -1.3396,
    "scale": [
     1.0,
     1.0,
@@ -9476,18 +9604,18 @@
    ]
   },
   {
-   "id": "mouth_wall_13",
+   "id": "mouth_wall_12",
    "asset": "assets/processed/metal/ff-barrier-a.glb",
    "position": {
-    "x": 138.639,
+    "x": 144.099,
     "y": 13.0,
-    "z": -600.385
+    "z": -589.046
    },
-   "yaw": -2.5176,
+   "yaw": -2.7794,
    "scale": [
     1.0,
     1.0,
-    0.474
+    0.939
    ],
    "collision_boxes": [
     {
@@ -9500,7 +9628,37 @@
      "size": [
       0.5,
       1.5,
-      2.431
+      4.524
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mouth_wall_13",
+   "asset": "assets/processed/metal/ff-barrier-a.glb",
+   "position": {
+    "x": 135.8,
+    "y": 13.0,
+    "z": -604.271
+   },
+   "yaw": -2.3867,
+   "scale": [
+    1.0,
+    1.0,
+    0.939
+   ],
+   "collision_boxes": [
+    {
+     "id": "body",
+     "position": {
+      "x": 0.0,
+      "y": 0.65,
+      "z": 0.0
+     },
+     "size": [
+      0.5,
+      1.5,
+      4.524
      ]
     }
    ]
@@ -9959,15 +10117,15 @@
    "id": "mouth_link_12",
    "asset": "assets/processed/metal/ff-barrier-a.glb",
    "position": {
-    "x": 137.666,
+    "x": 133.896,
     "y": 13.0,
-    "z": -601.954
+    "z": -606.477
    },
-   "yaw": -2.6801,
+   "yaw": -2.5429,
    "scale": [
     1.0,
     1.0,
-    0.417
+    0.426
    ],
    "collision_boxes": [
     {
@@ -9980,7 +10138,7 @@
      "size": [
       0.5,
       1.5,
-      2.175
+      2.219
      ]
     }
    ]
@@ -11102,6 +11260,16 @@
   },
   {
    "id": "chevron_11",
+   "asset": "assets/processed/metal/ff-chevron-r.glb",
+   "position": {
+    "x": 185.365,
+    "y": 13.0,
+    "z": -560.624
+   },
+   "yaw": 0.4931
+  },
+  {
+   "id": "chevron_12",
    "asset": "assets/processed/metal/ff-chevron-l.glb",
    "position": {
     "x": 153.883,
@@ -11111,7 +11279,7 @@
    "yaw": -3.3923
   },
   {
-   "id": "chevron_12",
+   "id": "chevron_13",
    "asset": "assets/processed/metal/ff-chevron-l.glb",
    "position": {
     "x": 120.969,
@@ -11121,7 +11289,7 @@
    "yaw": -4.3443
   },
   {
-   "id": "chevron_13",
+   "id": "chevron_14",
    "asset": "assets/processed/metal/ff-chevron-r.glb",
    "position": {
     "x": 134.892,
@@ -11131,7 +11299,7 @@
    "yaw": -0.685
   },
   {
-   "id": "chevron_14",
+   "id": "chevron_15",
    "asset": "assets/processed/metal/ff-chevron-r.glb",
    "position": {
     "x": 27.004,
@@ -11141,7 +11309,7 @@
    "yaw": 0.372
   },
   {
-   "id": "chevron_15",
+   "id": "chevron_16",
    "asset": "assets/processed/metal/ff-chevron-r.glb",
    "position": {
     "x": -14.229,
@@ -18556,7 +18724,7 @@
    ]
   },
   {
-   "id": "sign_ice_1",
+   "id": "sign_ice_2",
    "asset": "assets/processed/metal/ff-sign-ice.glb",
    "position": {
     "x": -4.146,
@@ -18566,7 +18734,7 @@
    "yaw": 3.6816
   },
   {
-   "id": "sign_ice_2",
+   "id": "sign_ice_3",
    "asset": "assets/processed/metal/ff-sign-ice.glb",
    "position": {
     "x": 27.762,
@@ -18576,7 +18744,7 @@
    "yaw": 3.6816
   },
   {
-   "id": "sign_ice_3",
+   "id": "sign_ice_4",
    "asset": "assets/processed/metal/ff-sign-ice.glb",
    "position": {
     "x": 309.642,
@@ -18586,7 +18754,7 @@
    "yaw": 1.501
   },
   {
-   "id": "sign_ice_4",
+   "id": "sign_ice_5",
    "asset": "assets/processed/metal/ff-sign-ice.glb",
    "position": {
     "x": 307.466,
@@ -18596,7 +18764,7 @@
    "yaw": 1.501
   },
   {
-   "id": "sign_ice_5",
+   "id": "sign_ice_6",
    "asset": "assets/processed/metal/ff-sign-ice.glb",
    "position": {
     "x": -7.803,
@@ -18606,7 +18774,7 @@
    "yaw": 3.3472
   },
   {
-   "id": "sign_ice_6",
+   "id": "sign_ice_7",
    "asset": "assets/processed/metal/ff-sign-ice.glb",
    "position": {
     "x": 26.656,
@@ -19009,7 +19177,6 @@
   "assets/processed/metal/ff-icefall-b.glb",
   "assets/processed/metal/ff-icefall-grand.glb",
   "assets/processed/metal/ff-iceglow-wall-a.glb",
-  "assets/processed/metal/ff-iceglow-wall-b.glb",
   "assets/processed/metal/ff-landing-light.glb",
   "assets/processed/metal/ff-lava-pool-a.glb",
   "assets/processed/metal/ff-lava-pool-b.glb",

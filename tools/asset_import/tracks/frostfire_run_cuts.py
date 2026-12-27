@@ -21,8 +21,11 @@ the chord from the fork (`leap_entry`) to the merge (`leap_exit`):
 A kart needs about 21.5 m/s at the lip (`ai_min_speed`); below that it drops into the rift and the shared recovery puts it back (`leap_landing` respawn). Top speed plus a boost pad overshoots
 nothing: the platform and its descent catch 33 m/s.
 
-GLACIER CUT (`corridor`, 5.6 m wide, 116 m chord, glacier shelf level): straight through the crevasse instead of around the glacier's loop: a flared mouth, four kinks between ice walls, a hard
-exit. About 1.2 s faster than the loop when driven cleanly, and the opposite of the Hellfire Leap: precision and a racing line, no speed requirement. A hard wall hit costs speed and forfeits the cut.
+GLACIER CUT (`corridor`, 5.6 m wide, 119 m, glacier shelf level): through the glacier instead of around its loop, in an ice tunnel. Sprint 6 F05-T05: it was a free bonus (four kinks every kart
+drove at full throttle without touching a wall, 1.9 s faster than the loop, 602 of 602 AI entries). Now it is a question of grip: a straight funnel, a gentle bend to the right into the tunnel, then
+ONE long left-hander of 60 degrees whose floor is ice (`ice`, read by game/core/track/zones.lua: the ice holds a kart up to `lat` m/s^2 and no more), a bend to the right and a straight run-out beside
+the road. Braked to about 16 m/s it is driven clean and pays with a strong exit boost (18 is the limit); from 20 m/s on the kart slides into the outer wall, a hit of `min_severity` and more loses the cut and its boost.
+The opposite of the Hellfire Leap: there a kart has to be fast enough, here slow enough.
 """
 import math
 from layout_path import distance
@@ -41,8 +44,13 @@ HIGH = dict(id='high_road', lane=8.0, width=8.0, entry_width=11.5, entry_u=.9, m
                      (126.0, -8.0, 1.5, 18.5), (136.0, -8.0, None, 19.0), (150.0, -4.0, None, 19.5), (162.0, 0.0, None, 20.0), (172.0, 5.0, None, 20.5)))
 LEAP = dict(id='hellfire_leap', lane=-8.0, width=9.0, entry_width=12.0, gate=14.0, mouth=16.0, flush=30.0, climb=(30.0, 66.0), deck=0.0, ramp=(66.0, 78.0), ramp_height=2.6,
             ramp_width=7.0, impulse=10.5, gap=(78.0, 110.0), platform=(110.0, 128.0), descent=146.0, ai_min_speed=21.5, confirm_gate=4)
-GLACIER = dict(id='glacier_cut', lane=-7.0, width=6.0, entry_width=9.5, entry_u=.85, confirm_gate=4, kink=((.2, 1.8), (.36, -2.0), (.52, 2.0), (.68, -1.8), (.84, 1.0)),
-               speeds=(21, 19.5, 18.5, 18, 18, 18, 18.5, 20, 21))
+# The lane of the Glacier Cut in chord coordinates: `radius` of the three arcs (in, the ice bend, out), `angle` of the first and the last one in degrees (the ice bend turns by twice that), `start` of the first
+# arc, legs of about `leg` metres. `nose`: the wall pieces of a corridor are cut per leg, a point there lets the right-hand wall begin where the barrier of the road crosses it, not inside the shoulder.
+# The numbers of the ice: `lat` decides which speed holds the bend, `traction` what a mistake costs. At .85 a kart that hit the wall flat out was away again so quickly that it lost nothing against the road; at .25 it loses
+# one to two seconds, a clean run nothing. A kart that came flat out scraped along the wall of the first bend at 1.6 to 2.7, was braked to the speed of the ice for nothing and beat every clean run: from 20 m/s along the wall a touch of 1.0 loses the cut (`fast`). A kart that did brake may brush the wall (2.3 at 16 m/s with a weaving hand), it loses the cut from 3.0. AI speeds: `bend_speed` from the first arc on (a faster approach put every third AI kart into the wall), `exit_speed` behind the ice, `gain`: what a clean run was measured to be worth.
+# `brake_for` (first point, last point, m/s) is read by the calibration driver of the reference laps only (ai/navigation.lua). `exit_width`: the last two legs lie beside or on the road.
+GLACIER = dict(id='glacier_cut', lane=-7.0, width=5.6, entry_width=9.5, entry_u=.8, confirm_gate=4, nose=16.0, start=22.0, radius=(34.0, 46.0, 32.0), angle=30.0, leg=4.8, bend_speed=17.0,
+               open_speed=21.0, exit_speed=24.0, gain=.6, exit_width=13.0, ice=dict(id='glacier_ice', lat=9.5, grip=.7, traction=.25, steer=1.0, charge=1.4))
 
 
 def lane_ends(ctx, r, lane):
@@ -201,14 +209,41 @@ def leap_y(ctx, s):
 # ---------------------------------------------------------------------------------------------------------------- GLACIER CUT
 
 
+def glacier_lane(length):
+    """([(s, lateral, AI speed)], first ice point, last ice point): the Glacier Cut in chord coordinates, the points counted from 1. The three arcs turn right, left and right again; what the last one
+    lacks to come back to the lane is made up by its own radius, so the run-out lies exactly on the lane of the mouth."""
+    c = GLACIER
+    turn, lane, slow = math.radians(c['angle']), c['lane'], c['bend_speed']
+    rows = [(0.0, lane, c['open_speed']), (c['nose'], lane, c['open_speed']), (c['start'], lane, slow)]
+    s, v, yaw = c['start'], lane, 0.0
+    ice = []
+    for k, (radius, by) in enumerate(zip(c['radius'], (-turn, 2 * turn, -turn))):
+        side = 1 if by > 0 else -1                                       # + = to the driver's left, the way the lateral grows
+        if k == 2:
+            radius = (lane - v) / (1 - math.cos(turn))
+        steps = max(2, round(radius * abs(by) / c['leg']))
+        if k == 1:
+            ice.append(len(rows))
+        for i in range(1, steps + 1):
+            y = yaw + by * i / steps
+            rows.append((s + (math.sin(y) - math.sin(yaw)) * radius * side, v + (math.cos(yaw) - math.cos(y)) * radius * side, slow))
+        s, v, yaw = *rows[-1][:2], yaw + by
+        if k == 1:
+            ice.append(len(rows))
+    assert rows[-1][0] < length - 8.0, 'the Glacier Cut has no run-out: its last arc ends at %.1f of %.1f m' % (rows[-1][0], length)
+    rows.append((length, lane, slow))
+    return [(s, v, c['exit_speed'] if i >= ice[1] - 1 else speed) for i, (s, v, speed) in enumerate(rows)], ice[0], ice[1]          # behind the ice the floor is dry: full throttle
+
+
 def glacier(ctx):
     c = GLACIER
-    s = c['speeds']
-    lane = c['lane']
-    rows = [(0.0, lane, 0, s[0]), (.12, lane, 0, s[1])] + [(u, v + lane, 0, s[2 + k]) for k, (u, v) in enumerate(c['kink'])] + [(.92, lane, 0, s[2 + len(c['kink'])]), (1.0, lane, 0, s[-1])]
-    r = ctx.route(c['id'], 'GLACIER CUT', 'glacier_entry', 'glacier_exit', rows, c['width'], kind='corridor', timeout=10, exit_strength=5, exit_duration=.5,
-                  reward='glacier', label='GLACIER CUT', ai_trait='drift_skill', entry_width=c['entry_width'], entry_u=c['entry_u'],
-                  wall_penalty=dict(min_severity=6.0, speed_factor=.45, cooldown=1.0), confirm_gate=c['confirm_gate'])
-    lane_ends(ctx, r, lane)
+    _, _, _, length = chord(ctx, 'glacier_entry', 'glacier_exit')
+    lane, first, last = glacier_lane(length)
+    rows = [(s / length, v, 0, speed) for s, v, speed in lane]
+    r = ctx.route(c['id'], 'GLACIER CUT', 'glacier_entry', 'glacier_exit', rows, c['width'], kind='corridor', timeout=10, exit_strength=11, exit_duration=1.6,
+                  reward='glacier', label='GLACIER CUT', ai_trait='drift_skill', ai_hint=dict(time_gain=c['gain']), entry_width=c['entry_width'], entry_u=c['entry_u'], ai_line_mistakes=3.0,
+                  wall_penalty=dict(min_severity=3.0, speed_factor=.2, cooldown=1.0, fast=dict(speed=20.0, severity=1.0)), confirm_gate=c['confirm_gate'], brake_for=[2, last + 1, c['bend_speed']], exit_width=c['exit_width'])
+    r['ice'] = dict(c['ice'], **{'from': first, 'to': last}, width=c['width'] + .4)
+    lane_ends(ctx, r, c['lane'])
     r['openings'] = ctx.corridor_walls(r, 2.4)          # a corridor's own walls: ctx.route computed the openings for the pinned end points, the lane moved them
     return r

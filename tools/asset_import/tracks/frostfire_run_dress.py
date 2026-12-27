@@ -18,7 +18,7 @@ SIZE = {
     'ff-boulder-c': (5.2, 4.6), 'ff-brazier-big': (7.6, 7.6), 'ff-brazier': (1.6, 1.6), 'ff-bridge-broken-a': (7.2, 15.5), 'ff-bridge-broken-b': (7.2,
     11.4), 'ff-bridge-iron': (10, 40), 'ff-bridge-norse': (7.0, 30.4), 'ff-chevron-l': (3.4, 0.3), 'ff-chevron-r': (3.4, 0.3), 'ff-crystal-a': (7.4, 5.8),
     'ff-crystal-b': (6.7, 10.2), 'ff-crystal-c': (11.1, 12.7), 'ff-dragon-maw': (129.7, 97.1), 'ff-far-fortress-a': (82.4, 14.4), 'ff-far-tower-a': (13.0,
-    13.0), 'ff-far-tower-b': (10.4, 10.4), 'ff-glacier-gate': (18.2, 4.5), 'ff-ground-basalt-a': (83.8, 80), 'ff-ground-basalt-b': (87.8, 80),
+    13.0), 'ff-far-tower-b': (10.4, 10.4), 'ff-glacier-gate': (24.6, 64.0), 'ff-ground-basalt-a': (83.8, 80), 'ff-ground-basalt-b': (87.8, 80),
     'ff-ground-ice-a': (70, 70), 'ff-ground-ice-b': (70, 78.6), 'ff-ground-snow-a': (80, 80), 'ff-ground-snow-b': (80, 80), 'ff-ground-snow-c': (80, 80),
     'ff-high-portal': (19.9, 2.0), 'ff-high-post': (0.5, 0.6), 'ff-ice-slab-a': (26.4, 15.2), 'ff-ice-slab-b': (23.4, 15.1), 'ff-ice-slab-c': (26.7,
     18.4), 'ff-icefall-a': (19.2, 19.1), 'ff-icefall-b': (14.5, 18.5), 'ff-icefall-grand': (90.6, 52.8), 'ff-iceglow-wall-a': (35.0, 12.4),
@@ -129,6 +129,7 @@ def dress(P, ctx):
     cuts.hellfire(P, ctx)
     cuts.glacier(P, ctx)
     pit.dress_pit(P, ctx)
+    cuts.glacier_funnel(P, ctx)                                # the guide wall in front of the Glacier Cut, before the seals fill the pocket behind it
     cuts.seal_mouths(P, ctx)                                   # the barrier closes around the mouths and merges (the pockets beside them led off the road)
     sets.rift(P, ctx)
     sets.collapse(P, ctx)
