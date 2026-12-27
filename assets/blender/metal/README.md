@@ -331,6 +331,18 @@ Composition notes: the lap is dressed by climate (`heat`, 0 frost to 1 fire, see
 
 Reworked in the same pass: `ff-iceglow-wall-a/b` (the orange window plates are inset to 52 % of the wall and the rings around them are ice coloured, so the wall reads as ice with fire behind it instead of a lit panel), and a gentle lift of the darkest vertices of the black basalt and obsidian (`ff-basalt-wall-a/b/c`, `ff-basalt-pillar-a/b`, `ff-vspire-a/b`, `ff-volcano-a/b`, `ff-lavafall-a/b`: +(0.040, 0.036, 0.058) times the vertex's darkness), so the fire half of the track never shows a black mass against the dusk sky. The hazard jets, the beacon lamp and the steam column reuse existing modules through the presentation catalog (`flame-riot`, `flame-riot-core`, `tf-beacon`, `tf-steam-jet`).
 
+### Frostfire Run, the two fires (Sprint 6 F05-T02, 2026-12-27)
+
+Three further original modules, built the same way (live Blender MCP session, one scene per module, one `Surface` material, COLOR_0 only, origin on the ground, glTF +Z front, no `.blend` master):
+
+| Module | W x H x D in m, triangles | What it is |
+| --- | --- | --- |
+| `ff-horn-frost` / `ff-horn-fire` | 11.5 x 16.4 x 7.8, 820 / 11.1 x 16.4 x 7.8, 802 | giant war horn on a stone stave, the bell faces the oncoming driver and reaches 7 m to model +x (frost, the driver's left) or -x (fire); glowing strokes along the tube, a glow deep in the bell |
+| `ff-ember-wave` | 21.9 x 10.0 x 2.3, 442 | thirteen basalt columns whose heights stand like a sound wave, a tapering ember seam on three sides of each |
+
+Ornaments reworked, bodies unchanged: `ff-start-gate` 7,016 triangles (snowflakes on the frost tower, flames on the fire tower and the cloths), `ff-leap-gate` 2,460 (a flame on each pillar), `ff-rune-monolith-a/b` 230 (half staves instead of
+crosses), `ff-barrier-b` 192 (a diamond, half ice and half ember), `ff-banner-a` 208 (flame), `ff-banner-c` 180 (half ice shard, half flame). `tests/test_frostfire_emblems.py` searches the whole kit for crosses.
+
 ## Thunderforge kit (2026-10-11)
 
 81 original, project-authored CC0 modules (`tf-*`, 71,389 triangles in total, the three sky bolts included) for the rebuilt track 4 (`machine_reign`, shown as "Thunderforge"), modelled

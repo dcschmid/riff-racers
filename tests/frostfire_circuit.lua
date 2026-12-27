@@ -251,6 +251,51 @@ for _,kind in ipairs(kinds) do
     check(query.surface(track,k.x,k.z,k.y)=='road','the '..kind..' recovery lands on the road')
 end
 
+-- The two fires (Sprint 6 F05-T02): frost on the driver's left, fire on the right. Two pairs of war horns behind the barrier, the banner avenue of the start straight, steady cyan and ember pools beside
+-- the road instead of one wide warm light over it at the start gate and the Gates of Valhalla.
+do
+    local rules=require('game.worlds.metal.frostfire_run.overlay').environment.lighting.rules
+    local KIT='assets/processed/metal/'
+    local function place(p)
+        local near,best=nil,1e9
+        for i,q in ipairs(points) do local d=(q.x-p.x)^2+(q.z-p.z)^2; if d<best then near,best=i,d end end
+        local a,b=points[near],points[near%#points+1]
+        local dx,dz=b.x-a.x,b.z-a.z; local l=math.sqrt(dx*dx+dz*dz)
+        return near,((p.x-a.x)*dz-(p.z-a.z)*dx)/l                                          -- + is the driver's left, as in the layout generator
+    end
+    local horns,pairs_at,banners={frost=0,fire=0},{},{a=0,b=0,c=0}
+    for _,item in ipairs(track.landmarks) do
+        local kind=(item.asset or ''):match('ff%-horn%-(%a+)%.glb$')
+        if kind then
+            local near,lateral=place(item.position)
+            horns[kind]=horns[kind]+1; pairs_at[near]=(pairs_at[near] or 0)+(kind=='frost' and 1 or 10)
+            check(lateral*(kind=='frost' and 1 or -1)>points[near].width/2+track.shoulder+4,kind..' horn at node '..near..' stands on its own side, behind the barrier')
+        end
+        local cloth=(item.asset or ''):match('ff%-banner%-(%a)%.glb$')
+        if cloth and item.id:find('^start_banner') then
+            local near,lateral=place(item.position)
+            check((cloth=='b')==(lateral>0) and cloth~='c','the avenue at node '..near..' hangs frost on the left and fire on the right'); banners[cloth]=banners[cloth]+1
+        end
+    end
+    check(horns.frost==2 and horns.fire==2,'two pairs of war horns')
+    for near,n in pairs(pairs_at) do check(n==11,'a frost horn and a fire horn face each other at node '..near) end
+    check(banners.a>=8 and banners.b>=8,'the banner avenue of the start straight')
+    check(not rules[KIT..'ff-start-gate.glb'] and not rules[KIT..'ff-valhalla-arch.glb'],'no wide light over the road at the start gate and the Gates of Valhalla')
+    for _,name in ipairs({'ff-horn-frost','ff-horn-fire','ff-ember-wave'}) do local r=rules[KIT..name..'.glb']; check(r and not r.music and not r.flicker and r.intensity<=1.4 and r.radius<=20,name..' is a small steady light') end
+    local cold,warm=0,0
+    for _,pool in ipairs(track.light_pools) do
+        if not pool.music then
+            local near,lateral=place({x=pool.position[1],z=pool.position[3]})
+            local blue=pool.color[3]>pool.color[1]
+            if blue then cold=cold+1 else warm=warm+1 end
+            check(math.abs(lateral)>points[near].width/2+1,'the pool at node '..near..' lies beside the road')
+            check(blue or lateral<0,'no ember pool on the frost side (node '..near..')')
+            check(not pool.flicker and pool.intensity<=1.5 and pool.radius<=24,'the pool at node '..near..' is small and steady')
+        end
+    end
+    check(cold==6 and warm==4,'four pairs at the gates and two cold pools before the Maw ('..cold..'/'..warm..')')
+end
+
 -- A bot lap: the baseline AI drives the whole circuit on the main route without a recovery, a hazard or a wall run, in a time that fits the design range.
 local result=harness.run({world=world,track=track,laps=2,max_time=320})
 check(result.finished,'the baseline bot finishes two laps')

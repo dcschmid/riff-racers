@@ -110,12 +110,6 @@
       "gain": 0.65
     },
     {
-      "prefix": "gate_brazier",
-      "sound": "mw_fire_crackle",
-      "radius": 30,
-      "gain": 0.55
-    },
-    {
       "prefix": "maw_brazier",
       "sound": "mw_fire_crackle",
       "radius": 28,

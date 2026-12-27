@@ -127,9 +127,28 @@ the limits. The other four tracks have the same fault (centre line: Iron Chorus 
 The snowdrift strips are built in world coordinates and do not follow a change of the heights: run `python3 tools/asset_import/snowdrift_plan.py --follow-road` after one. `tests/test_frostfire_snowdrifts.py` compares every drift with the road at its node.
 The master `assets/blender/metal/ff-snowdrift-kit.blend` still holds the heights of 2026-10-19 for the ten drifts beside the descent; the plan (`docs/reports/frostfire-snowdrift-plan.json`) has the shipped ones.
 
+## The two fires (Sprint 6 F05-T02, 2026-12-27)
+
+The genre of the track is viking folk metal (140 BPM, unchanged). It is told by one rule that holds from the gate to the line: **frost stands on the driver's left, fire on the right**, as on the towers of the Frostfire Gate. The marks are the
+**snowflake** and the **flame** the stands already carried, and the instrument is the **war horn**. Placement and lights: `tools/asset_import/tracks/frostfire_run_dress_horns.py`.
+
+| Area | First change | Second change |
+| --- | --- | --- |
+| Entrance (gate, start straight) | the avenue: snowflakes and flames on the towers and cloths, frost banners left, fire banners right, ice instead of a brazier beside the frost tower | a pair of war horns 16.4 m tall at the end of the straight (node 15) |
+| Dragon's Maw to Hellfire Leap | two cold pools in front of the teeth, the ember light only in the throat | the ember wave: thirteen basalt columns that stand like a sound wave, on the left of the run-up (node 138; the leap forks off to the right) |
+| Valhalla Descent | cyan left and ember right at each of the three gates | a second pair of horns between the second and the third gate (node 310) |
+
+* **No wide light over the road.** The rules of `ff-start-gate` (36 m, 2.5) and `ff-valhalla-arch` (56 m, 3.0) are gone: they turned the road pink from edge to edge, and in heavy snow the edge lines vanished in one peach coloured surface.
+  Ten steady pools stand beside the road instead (`story_pools`, 20 to 24 m, 1.3 to 1.4), and the light of the Maw went from 48 m / 2.0 to 32 m / 1.5 into the throat.
+* **Nothing new blinks.** The new lights have no `music` and no `flicker` entry; the moving lights of this track are its warnings. No beacon, gantry, vent or pit light loses one of the six light slots to them.
+* **No crosses.** The towers and cloths of the gate, `ff-barrier-b`, the rune stones and the leap gate carried glowing double crosses, the rune of two banners read as a Nordic cross. They are snowflakes, flames, half staves and a diamond, half
+  ice and half ember. `tests/test_frostfire_emblems.py` searches the whole kit, `tests/frostfire_circuit.lua` holds the sides, the distances and the steady lights.
+* The crackle emitter `gate_brazier` left the audio profile with the brazier. It was 30 dB down at the edge of the road, nobody heard it.
+* The horns stand 5.6 m behind the barrier line, their bells reach back to 2.6 m beside the asphalt, 10 m up. Road, collision, navigation, gates, hazards, pit lane and lap times are untouched; the horns have no collision box.
+
 ## Audio
 
-`game/content/audio/worlds/frostfire_run.json`: eight zones keyed by the section ids (`pit start fang split maw rift collapse valhalla`), wind layers (high and gust) over everything, thirteen emitters (cavern drone in the Maw, fire crackle at braziers and lava, steam, wind gusts, distant and stage crowds), accents per section and a Hellfire Leap route cue. Music: Mureka
+`game/content/audio/worlds/frostfire_run.json`: eight zones keyed by the section ids (`pit start fang split maw rift collapse valhalla`), wind layers (high and gust) over everything, twelve emitters (cavern drone in the Maw, fire crackle at braziers and lava, steam, wind gusts, distant and stage crowds), accents per section and a Hellfire Leap route cue. Music: Mureka
 `mureka.metal.frostfire_run`, 140 BPM, section energy in the overlay.
 
 ## AI, camera, respawn, checkpoints

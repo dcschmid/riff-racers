@@ -40,7 +40,8 @@ SIZE = {
     'ff-volcano-b': (160.2, 163.8), 'ff-vspire-a': (8.3, 8.6), 'ff-vspire-b': (9.3, 8.1)
 }
 layout_props.SIZE.update(SIZE)
-layout_props.SIZE.update({'ff-leap-takeoff': (11.5, 19.9), 'ff-leap-landing': (11.3, 14.4), 'ff-valhalla-arch': (42.6, 7.4)})      # the destroyed bridge of the Hellfire Leap (kit module, assets/blender/metal/README.md)
+layout_props.SIZE.update({'ff-leap-takeoff': (11.5, 19.9), 'ff-leap-landing': (11.3, 14.4), 'ff-valhalla-arch': (42.6, 7.4),
+                          'ff-horn-frost': (11.5, 7.8), 'ff-horn-fire': (11.1, 7.8), 'ff-ember-wave': (21.9, 2.3)})      # the destroyed bridge of the Hellfire Leap (kit module, assets/blender/metal/README.md)
 PEOPLE = {'ff-stand-a': ('crowd-ff-stand-a', 'crowd-ff-stand-b'), 'ff-stand-b': ('crowd-ff-stand-b', 'crowd-ff-stand-a')}      # the people of the thermal stations (life entries, layout_life.stand_people)
 FLAME_ASSET = 'flame-big'
 
@@ -154,6 +155,9 @@ def dress(P, ctx):
         P.items = [item for item in P.items if item['id'] not in gone]
         P.skips['pit_intruder'] = len(gone)
     road.ice_signs(P, ctx)                                       # last: they take a gap between what stands there and move nothing else
+    from tracks import frostfire_run_dress_horns as horns
+    horns.horns(P, ctx)                                          # last as well: the war horns and the ember wave
+    horns.ember_wave(P, ctx)
     from tracks import frostfire_run_dress_life as background
     background.life_background(P, ctx)                           # the far field moves: the dragon's eyes, avalanches, the plumes of the volcanoes
     return P
@@ -180,4 +184,5 @@ def life(P, ctx):
 
 def light_pools(P, ctx):
     from tracks import frostfire_run_dress_pit as pit
-    return pit.pit_light_pools(P, ctx)
+    from tracks import frostfire_run_dress_horns as horns
+    return pit.pit_light_pools(P, ctx) + horns.story_pools(P, ctx)

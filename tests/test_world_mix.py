@@ -933,7 +933,9 @@ class FrostProfile(unittest.TestCase):
 
     def test_the_profile_passes_every_rule_and_the_old_one_failed_five(self):
         self.assertEqual([], wm.check('frostfire_run'))
-        old = wm.check('frostfire_run', world=copy.deepcopy(FROST_OLD), sounds=SOUNDS, assets=ASSETS)
+        before = copy.deepcopy(FROST_OLD)
+        before['emitters'] = [e for e in before['emitters'] if e['prefix'] != 'gate_brazier']         # F05-T02: ice stands there now, the emitter would only add an R2 (no such landmark) that has nothing to do with the old mix
+        old = wm.check('frostfire_run', world=before, sounds=SOUNDS, assets=ASSETS)
         self.assertEqual({'R3', 'R4', 'R8', 'R10', 'R12', 'R13'}, {p.split()[0] for p in old})       # R10 only since SOUND-01: the new wind bed is stronger in the middle and masks a layer of the OLD profile
         self.assertEqual(4, len([p for p in old if p.startswith('R3')]))
         self.assertEqual(8, len([p for p in old if p.startswith('R12')]), 'the wind layers that ran at one level, in six zones')
@@ -971,7 +973,8 @@ class FrostProfile(unittest.TestCase):
         for zone in ('start', 'fang', 'split', 'valhalla'):
             self.assertLess(peaks[zone], before[zone] - 2.0, zone)
             # F05-T01: the six steam vents of the Collapse stood in the infield of the start by mistake and their hiss was 1.5 dB of its bed; the mix itself is as the owner approved it
-            floor = -39.0 if zone == 'start' else -38.6
+            # F05-T02: the crackle of the gate brazier went with the brazier. This sum counts every emitter at its foot; the brazier stood 26 m beside the road with a radius of 30 m, a kart at the edge heard it 30 dB lower
+            floor = -39.5 if zone == 'start' else -38.6
             self.assertGreater(peaks[zone], floor, '%s: a gust in the blizzard is still above the quiet beds of the hot zones' % zone)
         self.assertEqual(.35, world['wind_lift'])
 
