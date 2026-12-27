@@ -1,5 +1,5 @@
 """THE WAR HORNS AND THE TWO FIRES (Sprint 6 F05-T02): the viking folk metal language of the Frostfire Run. Frost stands on the driver's left (+), fire on the right (-, the pit side), as on the
-Frostfire Gate: pairs of giant war horns at the end of the start straight and on the Valhalla Descent, a row of glowing basalt columns that stands like a sound wave before the Hellfire Leap, and small
+Frostfire Gate: pairs of giant war horns at the end of the start straight and on the Valhalla Descent, a row of glowing basalt columns that stands like a sound wave before the Frostfire Leap, and small
 cyan and ember lights at the edge of the road instead of one wide warm light over it.
 
 Everything here stands still and burns steadily (no music entry, no blink): the moving lights of this track are its warnings. The horns keep behind the barrier and out of every bend, ramp, hazard window
@@ -37,7 +37,7 @@ def horns(P, ctx):
 
 
 def ember_wave(P, ctx):
-    """The basalt columns on the left of the run-up to the Hellfire Leap (the leap forks off to the right), turned a little toward the oncoming driver."""
+    """The basalt columns on the left of the run-up to the Frostfire Leap (the leap forks off to the right), turned a little toward the oncoming driver."""
     from tracks.frostfire_run_dress import walk
     from tracks.frostfire_run_dress_set import plinth
     node, along = walk(ctx, ctx.node_before(ctx.marks['leap_entry'], 34.0), 0.0)

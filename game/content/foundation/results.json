@@ -133,7 +133,7 @@
     },
     {
       "id": "hellfire_leap_completion",
-      "name": "Hellfire Leap",
+      "name": "Frostfire Leap",
       "points": 250,
       "condition": "route",
       "target": "hellfire_leap"

@@ -36,8 +36,8 @@ GHOST_OK = ('cath-pit-crew', 'cath-pit-lamp', 'cath-pit-post', 'cath-pit-sign', 
             # Frostfire Run: the pit crew stands against the counter wall of the bay row (the wall holds the kart 0.2 m off it); the lantern posts of the High Road are bolted to the outside of the
             # deck edge and the landing lights stand beside the landing deck (thin posts, as the torches and lanterns of the Cathedral)
             'ff-pit-crew', 'ff-high-post', 'ff-landing-light',
-            # the stone body of the Hellfire Leap's take-off abutment lies under the ramp plank and the approach deck (everything a kart can reach there is the plank), its parapet fragments stand
-            # outside the deck edge
+            # the two platforms of the Frostfire Leap: the body of the ramp rises under the plank, which this audit reads as a block. That nothing of them stands over the plank or the deck is measured
+            # triangle by triangle in tests/test_frostfire_leap.py (until Sprint 6 F05-T07 this line only claimed it, and the masonry of the take-off stood as a wall across the lane)
             'ff-leap-takeoff', 'ff-leap-landing',
             # Thunderforge: paint and rung covers 5 cm thick that lie on the climb of the Stormwalk Connector; the deck rises 1.2 m under them, which this audit reads as a block (Sprint 6 T04-T06)
             'tf-wind-field')

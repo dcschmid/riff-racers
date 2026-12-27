@@ -4,7 +4,7 @@ the frost, the fire and the place where they meet each get one characteristic me
   FALLING ICE (`press`, FROZEN FANG, the bend after the frozen lake, two ledges on the cliff side, half a cycle apart): an ice shelf hangs from the rock wall 9 m over the road edge. A blue beacon
     blinks, the shelf sheds snow and the ice on it shakes while a pale patch grows on the road (1.7 s), then the cluster drops, lies there for a second and crumbles. Solid; it covers the 8 m next to
     the wall, the rest of the road stays open.
-  LAVA VENTS (`burst`, cue `flame`, INFERNO RIFT, the run-up to the Hellfire Leap, one vent on each side, half a cycle apart): a fissure plate with a hazard border in the road edge glows and
+  LAVA VENTS (`burst`, cue `flame`, INFERNO RIFT, the run-up to the Frostfire Leap, one vent on each side, half a cycle apart): a fissure plate with a hazard border in the road edge glows and
     spits embers while a beacon blinks (1.3 s), then a column of fire stands on it for about a second. Not solid: a hit costs 15 % of the speed and kicks the kart 3 m/s toward the middle of the road.
   STEAM VENTS (`burst`, cue `steam`, FROSTFIRE COLLAPSE, the climb to the glacier shelf, two vents on the outside of the bend): where lava meets ice. The grate shows orange and cyan slots and a
     beacon blinks (1.3 s), then a column of steam stands on the road edge. Not solid: a hit costs 15 % of the speed and kicks the kart toward the middle of the road.

@@ -11,7 +11,7 @@ per-track menu code, preview or loader branch. Per-track pages: [Razorline Riot]
 | Razorline Riot `razorline_riot` | Thrash / 176 | 1906 m (V2 rebuild, 2026-10-08) | 8 m (Razor Bridge) | Press rows (hanging presses in a roofed pit) | Catwalk Cut (raised bridge route) |
 | Cathedral Circuit `cathedral_of_ash` | Doom / 74 | 2521 m (rebuilt 2026-10-11) | 15.4 m (gallery climb, gap plateau and bell tower) | Grand Apse, Ruin Gap and Bell Tower jumps, pit lane | Cloister Cut (corridor), Broken Gallery (raised deck over a collapsed bay) |
 | Thunderforge `machine_reign` | Power Metal / 120 | 2470 m (rebuilt 2026-10-11, Sprint 6 T04-T01) | 30 m (climb plateau, cliff run and forge level; the drop to 12 m) | Thunderstorm over a mountain forge: start gate, Lightning Climb, the Forge hall, the Hammer twin ramps, rain and lightning, pit lane | Anvil Passage (`furnace_cut`) and Maintenance Tunnel (corridors), Stormwalk Connector (`broken_bridge`, crosswind and jump over the gorge) |
-| Frostfire Run `frostfire_run` | Viking / Folk Metal / 140 | 2516 m (rebuilt 2026-10-12) | 27 m (summit; glacier shelf at 13 m) | Ice meets fire: Frostfire Gate, Frozen Fang, Dragon's Maw, Inferno Rift, Valhalla Descent, pit lane, snow | High Road (ledge over the Split Rune Pass), Hellfire Leap (32 m jump over the lava), Glacier Cut (ice tunnel, brake for the ice), Lava Vent Bypass (service way beside the lava kettle, drive round two pulsing heat fields) |
+| Frostfire Run `frostfire_run` | Viking / Folk Metal / 140 | 2516 m (rebuilt 2026-10-12) | 27 m (summit; glacier shelf at 13 m) | Ice meets fire: Frostfire Gate, Frozen Fang, Dragon's Maw, Inferno Rift, Valhalla Descent, pit lane, snow | High Road (ledge over the Split Rune Pass), Frostfire Leap (30 m jump over the lava), Glacier Cut (ice tunnel, brake for the ice), Lava Vent Bypass (service way beside the lava kettle, drive round two pulsing heat fields) |
 
 Each track has 3 laps, a 12-slot grid, the shared difficulty/AI/Groove/Amplify/scoring/results systems, one data-driven
 route with its own `ai_trait`, 12 spawns and about 30 respawns (every checkpoint gate plus route extras).
@@ -66,13 +66,13 @@ Real Bullet engine, AI-controlled player kart, parked field, 3 laps, flying lap 
 | Razorline Riot (V2, 1906 m) | 72-84 s | 77.95 s | 69.47 s | 75.77 s harness (Catwalk Cut 2/2 on the expert bot) | not measured |
 | Thunderforge (rebuilt 2026-10-11, 2467 m) | 91-106 s | 98.83 s (novice 105.48 s) | 92.16 s (Furnace Cut 3/3, Maintenance Tunnel 3/3, Broken Bridge 3/3) | not measured | not measured |
 | Cathedral Circuit (rebuilt 2026-10-11, 2521 m) | 92-106 s | 100.61 s | 92.73 s (Cloister Cut 3/3, Broken Gallery 3/3) | not measured |
-| Frostfire Run (rebuilt 2026-10-12, 2516 m) | 92-107 s | 99.79 s (novice 106.00 s) | 91.42 s (Hellfire Leap 3/3, High Road 3/3, Glacier Cut 3/3; `cut-probe`: clean Leap 4.0 s faster than the loop, a deliberate fall 5.5-9.7 s slower) | 98.09 s High Road, 96.00 s Hellfire Leap, 98.42 s Glacier Cut (3/3 each, real engine) | pure-Lua harness: High Road 100.40 s (falls), Hellfire Leap 98.15 s, Glacier Cut 99.82 s |
+| Frostfire Run (rebuilt 2026-10-12, 2516 m) | 92-107 s | 99.79 s (novice 106.00 s) | 91.42 s (Frostfire Leap 3/3, High Road 3/3, Glacier Cut 3/3; `cut-probe`: clean Leap 4.0 s faster than the loop, a deliberate fall 5.5-9.7 s slower) | 98.09 s High Road, 96.00 s Frostfire Leap, 98.42 s Glacier Cut (3/3 each, real engine) | pure-Lua harness: High Road 100.40 s (falls), Frostfire Leap 98.15 s, Glacier Cut 99.82 s |
 | Iron Chorus (V6, 1949 m, three-lap flying lap) | 70-80 s | 78.19 s | 68.48 s (boost-capped expert) | 75.74 s (Backstage Cut 3/3; Amp Cut 76.34 s) | 84.40 s (never enters the corridor; V5: 92-96 s, head-on into crate 2) |
 
 All normal bots finish with 0 recoveries. The pure-Lua harness (`tests/track_report.lua`) agrees within 0.1 s for
 Frostfire (99.78 s against 99.79 s in the real engine; the route bots agree to 0.01 s) and Razorline (47.82 s), which is why it is used for tuning before an engine run.
 The sloppy route bots (steering x0.9, short look-ahead, full speed) only fail the Crypt Drop in the engine; on the
-straighter Machine/Razorline routes (and the Hellfire Leap) they complete and save little. The shortcuts therefore reward a clean line
+straighter Machine/Razorline routes (and the Frostfire Leap) they complete and save little. The shortcuts therefore reward a clean line
 and pads rather than punishing a good attempt.
 
 Historical scene measurements (circuit chunks, generated collision scene, life entries): Razorline V1 270k triangles / 486 colliders / 31
@@ -115,7 +115,7 @@ loses speed there (10 % per contact, the rule for every wall): 4 of 198 runs end
   Blender 5.2 (flatpak) with the project's review script and four views per module; the README still says Blender 4.5.
 * A full rebuild re-exported 40 shared/legacy GLBs with identical geometry bytes but different Blender datablock names
   (`.001` suffix counters). Iron Chorus's circuit, track, life and collision outputs are byte-identical.
-* The AI route bots complete the straighter shortcuts (Machine, Razorline, the Hellfire Leap) even with degraded steering; only
+* The AI route bots complete the straighter shortcuts (Machine, Razorline, the Frostfire Leap) even with degraded steering; only
   the Crypt Drop punishes them. Risk there is mostly speed, narrow decks and pads for human drivers.
 * Razorline V2's Catwalk Cut saves 2.2 s on the normal bot (harness); the normal and novice bots enter its narrow mouth but cannot hold the deck, the expert bot completes it.
 * Mureka entries are placeholders (`status: pending`); no soundtrack playback exists. The championship list is data only.

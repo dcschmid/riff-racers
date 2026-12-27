@@ -2,7 +2,7 @@
 
 * The Thermal Hall stands on the driver's left of the line, opposite the pit halls: a row of low vaults whose front edge is an arch of cold light, seven rows under radiators, three segments before the gate and
   five after it. Until now six small stations stood here 48 m apart, two crowds in turn. At each head of the row grows a crystal of steel and ice. The banners stand in the joints, where they hide nobody.
-* Lookouts take the place of the old timber platforms, whose people were boxes: two on the outer rim of the Split and one beside the landing of the Hellfire Leap. The stand and the platform that stood on rock
+* Lookouts take the place of the old timber platforms, whose people were boxes: two on the outer rim of the Split and one beside the landing of the Frostfire Leap. The stand and the platform that stood on rock
   pillars over the lava are gone, and so are the two terraces 9 and 12 m from the lava vents of the Rift.
 * Two camps, frost on the driver's left and fire on the right, like the lights and emblems of the track: every block of people is drawn for its side (crowd_build.TRACKS 'ff-frost', 'ff-fire').
 * The people are life entries (layout_life.stand_people), each moves alone. No collider, everything is behind the barrier (tests/frostfire_circuit.lua).
@@ -19,7 +19,7 @@ FRONT, BACK = 5.4, 6.0                              # depth of a segment before 
 SITE = ('start_stand', 'start_platform', 'pine', 'snow_bank', 'wall_frost', 'fang_crystal')     # what gives way in the footprint of the hall
 JOINTS = {'start_banner_5': -51.0, 'start_banner_7': -30.0, 'start_banner_11': 51.0, 'start_banner_13': 72.0, 'start_banner_15': 93.0}      # banners in front of the hall move to the nearest joint
 SPLIT, LEAP = ('split_crowd_1', 'split_crowd_2'), ('leap_crowd_1', 'leap_crowd_2')
-LEAP_NODE, LEAP_GAP, LEAP_TURN = 188, 11.5, 28.0    # node beside the landing of the Hellfire Leap, metres from the edge of the road to the middle of the lookout, degrees it turns toward the jump
+LEAP_NODE, LEAP_GAP, LEAP_TURN = 188, 11.5, 28.0    # node beside the landing of the Frostfire Leap, metres from the edge of the road to the middle of the lookout, degrees it turns toward the jump
 CALM = (('crowd_5', 36, 1), ('crowd_6', 40, -1))    # the two terraces of the lava vents: (id, new node, side); the bend after the stage had no audience
 FANS, FANS_AHEAD, FANS_TOP = 9.6, 19.0, 2.2         # the concert crowd: metres to each side of the stage's middle, metres in front of it, height of its snow terrace (the slope below rises from 0 to 1.6 m)
 PEOPLE = {'ff-hall-a': ('crowd-ff-hall-a', 'crowd-ff-hall-b', 'crowd-ff-hall-c', 'crowd-ff-hall-d'), 'ff-hall-b': ('crowd-ff-hall-c', 'crowd-ff-hall-d', 'crowd-ff-hall-a', 'crowd-ff-hall-b'),

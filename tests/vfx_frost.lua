@@ -139,7 +139,7 @@ do
     check(parts().steam==2 and parts().ash==2,"in a release build the switch is inert")
 end
 
--- Nothing the player must read is covered: the stacks and the ice shelves' faces keep their distance from the ramps and the Hellfire Leap's take-off, the mouths and ends of the three routes, the boost pads and the
+-- Nothing the player must read is covered: the stacks and the ice shelves' faces keep their distance from the ramps and the Frostfire Leap's take-off, the mouths and ends of the three routes, the boost pads and the
 -- pit lane's markers.
 do
     local features={}

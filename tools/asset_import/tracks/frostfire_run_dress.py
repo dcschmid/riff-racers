@@ -40,9 +40,9 @@ SIZE = {
     'ff-volcano-b': (160.2, 163.8), 'ff-vspire-a': (8.3, 8.6), 'ff-vspire-b': (9.3, 8.1)
 }
 layout_props.SIZE.update(SIZE)
-layout_props.SIZE.update({'ff-leap-takeoff': (11.5, 19.9), 'ff-leap-landing': (11.3, 14.4), 'ff-valhalla-arch': (42.6, 7.4),
+layout_props.SIZE.update({'ff-leap-takeoff': (14.9, 15.3), 'ff-leap-landing': (17.6, 15.1), 'ff-leap-rail': (.9, 4.0), 'ff-leap-rail-frost': (.9, 4.0), 'ff-valhalla-arch': (42.6, 7.4),
                           'ff-horn-frost': (11.5, 7.8), 'ff-horn-fire': (11.1, 7.8), 'ff-ember-wave': (21.9, 2.3), 'ff-dragon-stage': (56.2, 16.8),
-                          'ff-hall-a': (21, 11.3), 'ff-hall-b': (21, 11.3), 'ff-hall-end': (1.1, 10.3), 'ff-ice-crown': (5.4, 5.4), 'ff-lookout': (13.9, 5.0)})      # the destroyed bridge of the Hellfire Leap (kit module, assets/blender/metal/README.md)
+                          'ff-hall-a': (21, 11.3), 'ff-hall-b': (21, 11.3), 'ff-hall-end': (1.1, 10.3), 'ff-ice-crown': (5.4, 5.4), 'ff-lookout': (13.9, 5.0)})      # the destroyed bridge of the Frostfire Leap (kit module, assets/blender/metal/README.md)
 FLAME_ASSET = 'flame-big'
 
 # (node mark or None, heat): the climate along the lap, interpolated by node number

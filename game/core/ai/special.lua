@@ -195,7 +195,7 @@ function M.think(ai,kart,track,node,p,lap,driver,time)
                 if ai.plan[key] and distance<C.jump_boost_reserve_distance and distance>C.route_plan_distance and info.jump_speed>tuning.maximum_speed and not kart.boost_ready and kart.boost_time<distance/math.max(kart.speed,1) then ai.plan[key]=false end
                 if ai.plan[key] and info.jump_speed>tuning.maximum_speed then ai.boost_reserve=true end
                 -- Sprint 5 S5-26, open issue O-108: the speed a route needs is asked of what the driver's own tyre set can still hold, not of the speed of
-                -- the boost it happens to be riding. A set worn below that line (the Hellfire Leap at about 0.22) never reaches the launch, so the
+                -- the boost it happens to be riding. A set worn below that line (the Frostfire Leap at about 0.22) never reaches the launch, so the
                 -- driver keeps to the road for this lap: no new rule, the same pace formula (tyres.pace) every driver and the player already run on.
                 if ai.plan[key] and info.min_speed>0 and kart.tyres and tuning.maximum_speed*(tyres.pace(kart.tyres,ai.weather))<info.min_speed-C.jump_landing_speed_margin then
                     ai.plan[key]=false;ai.reason="tyres cannot carry the route"

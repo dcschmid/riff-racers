@@ -1,5 +1,5 @@
 -- FROSTFIRE RUN (track id frostfire_run): the layout contract, the HIGH ROAD, the GLACIER CUT corridor, the Valhalla kickers, their recoveries and a bot lap.
--- Registry-wide invariants live in tests/tracks.lua; the Hellfire Leap has tests/frostfire_cuts.lua, the pit lane tests/frostfire_pit.lua and tests/frostfire_exploit.lua.
+-- Registry-wide invariants live in tests/tracks.lua; the Frostfire Leap has tests/frostfire_cuts.lua, the pit lane tests/frostfire_pit.lua and tests/frostfire_exploit.lua.
 -- Pure Lua on the lap harness's analytic ground; the real-engine confirmation is ./tools/defold smoke / lap-probe / cut-probe --track frostfire_run.
 -- Everything is coupled to the track's named marks and ids, never to node numbers, so a retuned layout moves the assertions with it.
 math.atan2=math.atan2 or function(y,x) return math.atan(y,x) end
@@ -95,7 +95,7 @@ do local a,b=glacier.points[1],glacier.points[#glacier.points];local l=math.sqrt
 end
 check(reach>6,'the ice bend swings '..string.format('%.1f',reach)..' m out of the straight: nobody drives it flat out')
 do local tunnel=0;for _,l in ipairs(track.landmarks) do if l.asset:find('ff-glacier-gate',1,true) then tunnel=tunnel+1;local p=glacier.points[math.floor((ice.from+ice.to)/2)];check(math.abs(l.position.x-p.x)<.01 and math.abs(l.position.z-p.z)<.01,'the ice tunnel stands on the middle of the ice') end end;check(tunnel==1,'one ice tunnel') end
-check(glacier.ai_trait=='drift_skill','the Glacier Cut rewards a precise line (drift skill), the Hellfire Leap courage')
+check(glacier.ai_trait=='drift_skill','the Glacier Cut rewards a precise line (drift skill), the Frostfire Leap courage')
 local env=harness.environment(track)
 local function freeze_field(s) for i=2,#s.karts do s.race.drivers[i].finished=true; s.karts[i].x,s.karts[i].z=3000+i*20,3000 end end
 local function follow(s,k,line,speed,ticks,on_tick)
@@ -208,7 +208,7 @@ local function check_pair(prefix,node,flat_before)
 end
 local kick=marks.summit-1
 local kick_normal,kick_risk=check_pair('valhalla',kick,3)
-check(kick_risk.impulse<10.5 and kick_risk.height<=3.2,'the Valhalla kickers are small jumps, nothing like the Hellfire Leap')
+check(kick_risk.impulse<10.5 and kick_risk.height<=3.2,'the Valhalla kickers are small jumps, nothing like the Frostfire Leap')
 local function jump_trial(r,speed)
     local s=runtime.new(world,track,env)
     manager.start(s.race); manager.step(s.race,3.1)
@@ -247,7 +247,7 @@ local respawns={}
 for _,r in ipairs(track.respawns) do respawns[r.kind]=r.node end
 local kinds={'high_mid','high_landing','leap_mid','leap_landing','glacier_mid','maw_mid','summit','lake_mid'}
 for _,kind in ipairs(kinds) do check(respawns[kind],'the track has a recovery point '..kind) end
-check(respawns.leap_landing>marks.leap_exit and respawns.leap_landing<marks.leap_exit+8,'the Hellfire landing respawn lies on the road behind the merge')
+check(respawns.leap_landing>marks.leap_exit and respawns.leap_landing<marks.leap_exit+8,'the landing respawn of the Frostfire Leap lies on the road behind the merge')
 check(respawns.high_landing>marks.split_exit and respawns.high_landing<marks.split_exit+8,'the High Road landing respawn lies on the road behind the merge')
 for _,kind in ipairs(kinds) do
     local s=runtime.new(world,track,env)

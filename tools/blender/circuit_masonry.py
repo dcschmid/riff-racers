@@ -472,7 +472,7 @@ def steel_ramp_bodies(track, cube, mesh, col):
         def at(u, v, y):
             return (cx + s * u + c * v, -(cz + c * u - s * v), y)
         tail, lip = base - .05, base + height - .26
-        built = r.get('body') is not False                              # a ramp whose body is a kit module (the broken bridge of the Hellfire Leap) draws only its glowing edges
+        built = r.get('body') is not False                              # a ramp whose body is a kit module (the broken bridge of the Frostfire Leap) draws only its glowing edges
         if built:
             wedge(mesh, 'ramp-body', [at(-length / 2, -width / 2, tail), at(length / 2, -width / 2, tail), at(length / 2, -width / 2, lip),
                                       at(-length / 2, width / 2, tail), at(length / 2, width / 2, tail), at(length / 2, width / 2, lip)], body)

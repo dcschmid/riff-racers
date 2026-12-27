@@ -323,7 +323,7 @@ Composition notes: the lap is dressed by climate (`heat`, 0 frost to 1 fire, see
 
 | Group | Modules (W x H x D in m, triangles) |
 | --- | --- |
-| Hellfire Leap, the remains of the destroyed bridge | `ff-leap-takeoff` 11.5 x 11.2 x 19.9, 1,044 (the take-off abutment under the ramp: stepped masonry, a broken arch rib, torn timber beams, parapet fragments outside the deck edge; origin at the foot of the ramp, the stone lies below the deck, so a kart only ever touches the ramp plank); `ff-leap-landing` 11.3 x 10.6 x 14.4, 768 (the counterpart at the far end of the gap, the stub of the old bridge under the landing platform) |
+| Hellfire Leap, the remains of the destroyed bridge (**both replaced by F05-T07, see below**) | `ff-leap-takeoff` 11.5 x 11.2 x 19.9, 1,044 (the take-off abutment under the ramp: stepped masonry, a broken arch rib, torn timber beams, parapet fragments outside the deck edge; origin at the foot of the ramp, the stone lies below the deck, so a kart only ever touches the ramp plank); `ff-leap-landing` 11.3 x 10.6 x 14.4, 768 (the counterpart at the far end of the gap, the stub of the old bridge under the landing platform) |
 | Hazards | `ff-ice-ledge` 10.6 x 11.2 x 13.9, 276 (ice shelf on the rock wall with the seat of the falling cluster; static); `ff-ice-fall` 8.0 x 3.6 x 4.4, 96 (the cluster that drops, life entry `timed` / `fall`); `ff-ice-shadow` 7.3 x 0.2 x 4.8, 156 (the pale patch that grows on the road while the ice is about to fall, life entry `timed` / `shadow`); `ff-vent-grate` 6.0 x 0.15 x 7.5, 672 (fissure plate with a hazard border and glowing slots, the lava vent); `ff-steam-grate` 6.0 x 0.15 x 7.5, 672 (grate with orange and cyan slots, where lava meets ice); `ff-vent-stack` 3.0 x 6.6 x 2.9, 268 (the stack beside the barrier the column rises from) |
 | Background life | `ff-dragon-eye` 5.7 x 4.6 x 0.35, 86 (cat eye laid over the glowing plates of the skull, `pulse`); `ff-avalanche` 33.4 x 16.1 x 21.4, 168 (rolling snow cloud on a far peak, `scroll`) |
 | Moving chain | `ff-chain-bowl` 2.1 x 7.1 x 2.1, 324 (a chain of 13 links with a bridle and an iron fire bowl with emissive flames; **the origin is the pivot at the top ring**, the model hangs 7 m below it: the life entry `sweep` swings it about its z axis; hangs from the lintels of the Valhalla arches, scaled x0.75) |
@@ -359,6 +359,17 @@ crosses), `ff-barrier-b` 192 (a diamond, half ice and half ember), `ff-banner-a`
 
 Built the same way as the modules above (live Blender MCP session, one `Surface` material, COLOR_0 only, origin on the ground, glTF +Z front, no `.blend` master). Export with `export_vertex_color='NAME'` and `export_vertex_color_name='Color'`: with `'ACTIVE'`
 and no render colour set, Blender 5.3 writes a white COLOR_0 and moves the colours to COLOR_1.
+
+### Frostfire Run, the Frostfire Leap (Sprint 6 F05-T07, 2026-12-27)
+
+Built the same way (live Blender MCP session, one `Surface` material, COLOR_0 only, no `.blend` master). `ff-leap-takeoff` and `ff-leap-landing` keep their file names and replace the remains of the destroyed bridge.
+
+| Module | W x H x D in m, triangles | What it is |
+| --- | --- | --- |
+| `ff-leap-takeoff` | 14.9 x 8.2 x 15.3, 620 | the fire platform: folded basalt columns, embers behind the joints, a slab at deck level, the sloping body **under** the ramp plank, plinths for the climbing parapets, four fire slots under the lip; origin on the deck at the foot of the ramp, +Z = driving direction. Nothing may stand over the plank (`tests/test_frostfire_leap.py`) |
+| `ff-leap-landing` | 17.6 x 11.7 x 15.1, 580 | the frost platform: frosted columns, a lintel with icicles and a line of light under the edge, the painted landing field 7.5 to 9 cm over the deck, an ice crystal of 5.6 m on each side; origin on the deck under the landing edge |
+| `ff-leap-rail` / `ff-leap-rail-frost` | 0.7 x 2.1 x 4.0, 86 / 122 | the parapet of the deck, before and behind the gap; +X looks at the lane, the collider is .5 m thick around the origin, scaled in Z to the length of its place |
+| `ff-leap-gate`, `ff-sign-leap` | bodies unchanged, 1,940 / 1,760 | the new name, FROST in ice blue, FIRE in orange, LEAP in gold; the lettering of the sign no longer runs over its frame |
 
 ## Thunderforge kit (2026-10-11)
 

@@ -124,7 +124,7 @@
     "id": "frostfire_run",
     "name": "Frostfire Run",
     "world_id": "metal",
-    "description": "Ice meets fire: High Road or Low Road, the Dragon's Maw, the Hellfire Leap over the lava and the great Valhalla descent.",
+    "description": "Ice meets fire: High Road or Low Road, the Dragon's Maw, the Frostfire Leap over the lava and the great Valhalla descent.",
     "difficulty": 5,
     "preview": "/assets/processed/ui/frostfire-run.png",
     "runtime_module": "game.worlds.metal.frostfire_run.track",

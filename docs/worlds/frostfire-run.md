@@ -6,7 +6,7 @@ Registry id `frostfire_run` (display name **Frostfire Run**, difficulty 5, the f
 ICE MEETS FIRE: a mountain road at dusk, cold violet-blue on the west flank and in the snow, ember orange in the rift and the Maw. A lap of 2571 m over 27 m of height (steepest grade 9.9 %), 344 nodes,
 23 gates, three alternative routes, a pit lane, two small jumps and six hazards. The old track (1328 m, timber hump deck) was replaced in place; the handover with the evidence images is
 [../handover-track-5.md](../handover-track-5.md), the concept map is `docs/handover-track-5/concept-map.jpg`, the generated plan `docs/handover-track-5/frostfire-plan.png`. The **rescue pass of 2026-10-14 / 15**
-(forks that start on the outside of their bend, a flush High Road, the destroyed bridge of the Hellfire Leap, hazards, background life, the Valhalla arches, a 30 m pit straight, an audit that no prop reaches into a route) is
+(forks that start on the outside of their bend, a flush High Road, the destroyed bridge under the big jump (replaced by F05-T07), hazards, background life, the Valhalla arches, a 30 m pit straight, an audit that no prop reaches into a route) is
 [../frostfire-rescue-pass.md](../frostfire-rescue-pass.md).
 
 ## Layout
@@ -17,7 +17,7 @@ ICE MEETS FIRE: a mountain road at dusk, cold violet-blue on the west flank and 
 | `fang` FROZEN FANG | 18-62 | 416 m | fast, wide: a long left sweep with the `fang_boost` pad (road rises 0 to 7 m), the frozen lake straight (`ice_lake` grip zone, ice plates beside the road), frozen waterfalls, rune posts, then the technical left hander |
 | `split` SPLIT RUNE PASS | 63-114 | 329 m | the **LOW ROAD**, a 22 m wide bulge around the grand icefall (7 m falling to 4 m), and the **HIGH ROAD** ledge over its inside; route boards and rune monoliths at the fork, the High Road portal |
 | `maw` DRAGON'S MAW | 115-129 | 151 m | the road runs through a giant dragon skull: bone ribs fade from frost-blue to ember-orange, dark rock, braziers, `ember_1/2` fire pads, then the Hellfire gate comes into view |
-| `rift` INFERNO RIFT | 130-205 | 496 m | lava rivers, basalt, the 90 m run-up with the `leap_boost` pad and the rift loop (the main road bulges around the lava); the **HELLFIRE LEAP** crosses it on a chord |
+| `rift` INFERNO RIFT | 130-205 | 496 m | lava rivers, basalt, the 90 m run-up with the `leap_boost` pad and the rift loop (the main road bulges around the lava); the **FROSTFIRE LEAP** crosses it on a chord |
 | `collapse` FROSTFIRE COLLAPSE | 206-280 | 414 m | the climb to the glacier shelf (13 m, `ice_shelf` grip zone), lava vents and steam; the **GLACIER CUT** through an ice tunnel; the NE corner climbs to the summit (27 m) |
 | `valhalla` VALHALLA DESCENT | 281-329 | 445 m | the summit plateau with two small kickers (`valhalla_normal`, `valhalla_risk`), the whole landscape below, then the great descent: sweepers, height changes, banners, fire braziers and crowds on plinths, three stone arches over the descent whose braziers pulse on the beat in a wave toward the line (140 BPM), chain bowls swinging under their lintels, a short **ice glaze** (30 m) at the S of the third sweeper; the gate visible far ahead; no second leap |
 | `pit` | 330-344 | 120 m | the final straight to the line, 30 m wide (pit lane entry at node 330, `final_boost` pad) |
@@ -34,14 +34,14 @@ A deck that lies over the road is level with it (flush rows follow the road's ow
 * **HIGH ROAD** (`high_road`, kind `bridge`, 8 m wide, 188 m long, `ai_trait` risk_tolerance): a narrow timber-and-ice ledge on trestles over the inside of the Low Road's bulge. It leaves the road level at s = 30 m, climbs 9.6 m (8.3 m over the fork), kinks left and right
   and comes down at 17-19 % to the road level at s = 136 m, from where it lies flush over the road's inner lane for 46 m into the merge (a deck that is still above the road where the two overlap in plan view would be a ceiling for the Low Road). No walls, so a mistake is
   a fall. A clean drive is about 1.3 s (harness) to 1.5 s (real-engine route bot) faster than the Low Road for the risk; groove bonus 20. The Low Road is the wide, safe, longer line.
-* **HELLFIRE LEAP** (`hellfire_leap`, kind `bridge` with a route ramp, 9 m wide, 152 m chord, `ai_trait` jump_confidence, `ai_min_speed` 21.5): the remains of a **destroyed stone bridge**: from the fork a straight run (the whole deck is at the road level and spans the rift on piers), a 7 m wide ramp
-  (`leap_kicker`, 2.6 m high, impulse 10.5, no generated body: it stands on the take-off abutment `ff-leap-takeoff`) with torches, a 32 m gap over the lava, the far abutment `ff-leap-landing` and a 42 m landing platform that runs flush into the road (long enough for a boosted jump). The ramp is in sight
-  from the fork. A kart needs about 21.5 m/s at the lip; below that it falls into the rift and the shared recovery puts it back. Real engine (`cut-probe`, 17 scenarios): 22.6 m/s at the lip completes, 18.2 m/s falls short of the platform (`failed:deck`), 10 m/s drops into the rift and the recovery puts the kart back, small angle errors (about 2 degrees) complete and bad angles (about 6) fail; a clean jump is 3.3 s faster than the safe loop (8.07 s against 11.35 s), a deliberate fall loses 7.2 s (14 m/s) to 11.3 s (10 m/s). Groove bonus 26.
+* **FROSTFIRE LEAP** (`hellfire_leap`, called "Hellfire Leap" until Sprint 6 F05-T07; kind `bridge` with a route ramp, 9 m wide, 152 m chord, `ai_trait` jump_confidence, `ai_min_speed` 22.2): the big jump J1. A straight run between parapets on the road level, a 7 m wide ramp
+  (`leap_kicker`, 2.6 m high, impulse 10.5) on a platform of basalt and embers, a 30 m gap over the lava and a 44 m landing on a platform of ice that runs flush into the road. The ramp is in sight from the fork. A kart needs about 21 m/s at the lip; below that the wall under the
+  landing edge stops it, it falls into the rift and the shared recovery puts it back. A clean jump is 3.3 s faster than the safe loop, a deliberate fall loses 7.2 s to 11.3 s. See [Frostfire Leap](#frostfire-leap-sprint-6-f05-t07-2026-12-27). Groove bonus 26.
 * **GLACIER CUT** (`glacier_cut`, kind `corridor`, 5.6 m wide, 119 m long at the shelf level, `ai_trait` drift_skill): the technical shortcut, since Sprint 6 F05-T05 an **ice tunnel** and a decision instead of a gift. 39 m of dry
   floor to brake on, then 48 m of ice floor (`ice` of the route) in one steady bend that swings about 11 m out of the straight, then a dry exit with a boost. Who arrives at 15 to 17 m/s comes through clean and gains about 0.5 to 0.8 s; 18 is the limit, and from there
   on the ice carries the kart into the outer wall, the hit keeps a fifth of the speed, forfeits the cut (`wall_penalty`) and the restart on the ice takes seconds. See [Glacier Cut](#glacier-cut-sprint-6-f05-t05-2026-12-27). Groove bonus 18.
 
-* **LAVA VENT BYPASS** (`lava_vent_bypass`, kind `corridor`, 8 m wide, 91 m long at the rift level, `ai_trait` risk_tolerance, since Sprint 6 F05-T06): the short service way beside the lava kettle, inside the loop the Hellfire Leap jumps over. Its risk is neither
+* **LAVA VENT BYPASS** (`lava_vent_bypass`, kind `corridor`, 8 m wide, 91 m long at the rift level, `ai_trait` risk_tolerance, since Sprint 6 F05-T06): the short service way beside the lava kettle, inside the loop the Frostfire Leap jumps over. Its risk is neither
   speed nor grip but reading: two heat fields glow half a cycle apart and cover one half of the lane each. See [Lava Vent Bypass](#lava-vent-bypass-sprint-6-f05-t06-2026-12-27). Groove bonus 18.
 
 **Falling costs time.** After a missed jump or a fall from the High Road the recovery puts the kart near the *fork*, not into the middle of the bulge it skipped: `respawn_avoid` keeps interval recovery points out of the second half of both bulges and out of every hazard footprint, and
@@ -60,7 +60,7 @@ a respawn or inside a route window. **Falling ice** x2 (`press`, solid, Frozen F
 ## Jumps (Valhalla kickers)
 
 `valhalla_normal` (offset -5.5, 9 m wide, 1.4 m high, impulse 7.0) is the safe line, `valhalla_risk` (offset +6.0, 5 m wide, 2.6 m high, impulse 9.6) the narrow high one, both on the flat summit plateau with the landing zones
-`valhalla_normal_landing` (clean, no boost) and `valhalla_risk_landing` (perfect, boost 8 for 1 s). The Hellfire Leap is the only big jump of the lap.
+`valhalla_normal_landing` (clean, no boost) and `valhalla_risk_landing` (perfect, boost 8 for 1 s). The Frostfire Leap is the only big jump of the lap.
 
 ## Pit lane
 
@@ -85,7 +85,7 @@ four-kart AI convoy and the last-corner barrier) and `pit-gamepad-probe` (analog
 ## Final polish (2026-10-12)
 
 [../final-track-polish.md](../final-track-polish.md). Layout, gates, the three routes, the Valhalla kickers, the pit lane and pace are untouched (the AI got one shared corridor fix, see the polish doc). Added: **animated clansfolk terraces** (fur collars, horned helmets, beards,
-axes and shields) on rock plinths where the road is raised (the start, the fork, the Maw approach, both ends of the Hellfire Leap, the Glacier gate, the summit, the descent), **pennants** on timber poles that sweep in the wind,
+axes and shields) on rock plinths where the road is raised (the start, the fork, the Maw approach, both ends of the Frostfire Leap, the Glacier gate, the summit, the descent), **pennants** on timber poles that sweep in the wind,
 **road wear** (tyre marks, patches, stains, cracks, dirt and gravel; none on the ice plates), collision for the High Road portal legs. Props that stood on the asphalt moved: the High Road merge portal is 30 m further back, where its legs
 are clear of the Low Road; the crystals at the Glacier Cut mouths stand beside the mouth instead of in it.
 
@@ -96,7 +96,7 @@ are clear of the Low Road; the crystals at the Glacier Cut mouths stand beside t
 * **Pit lane funnel** (`taper` in `frostfire_run_pit.py`): the apron opens over 16 m before bay 01 and closes over 12 m behind bay 12 instead of a step ([pitstop.md](../pitstop.md)).
 * **Pit cost of the AI** 18.0 s instead of 14.5 s ([pit-strategy.md](../pit-strategy.md)), measured.
 
-**2026-12-26:** the steel floor and the raised kerbs of the Glacier Cut end at the edge of the asphalt (`palette.merge_paint`), and the cheeks of the Valhalla kickers and of the Hellfire Leap no longer stop a kart that rides at the plank edge, see [Ramp edges, shortcut lanes and bay numbers](metal-world-1.md#ramp-edges-shortcut-lanes-and-bay-numbers-2026-12-26).
+**2026-12-26:** the steel floor and the raised kerbs of the Glacier Cut end at the edge of the asphalt (`palette.merge_paint`), and the cheeks of the Valhalla kickers and of the Frostfire Leap no longer stop a kart that rides at the plank edge, see [Ramp edges, shortcut lanes and bay numbers](metal-world-1.md#ramp-edges-shortcut-lanes-and-bay-numbers-2026-12-26).
 
 ## Flow pass (Sprint 6 F05-T01, 2026-12-26)
 
@@ -110,7 +110,7 @@ the Valhalla Descent (284, 322), 3.7 at both ends of the corner out of the rift 
 | Summit climb | 251-281 | 24 / 30 m | 9.6 % | 9.9 % |
 | Valhalla Descent | 284-322 | 30 / 36 m | 7.2 % | 7.9 % |
 
-The largest grade step of the lap is 2.6 points (node 280). 86 nodes move by at most 1.2 m (node 319). The windows end on nodes whose height other things rely on: the merge of the Hellfire Leap (184) and the level run-out behind it, the glacier shelf with
+The largest grade step of the lap is 2.6 points (node 280). 86 nodes move by at most 1.2 m (node 319). The windows end on nodes whose height other things rely on: the merge of the Frostfire Leap (184) and the level run-out behind it, the glacier shelf with
 the Glacier Cut (215-251), the flat summit under the Valhalla kickers (281-284), the foot of the descent before the pit entry (322). The summit climb now begins at the merge of the Glacier Cut and ends one node onto the summit; inside its old
 length the eased climb would have been steeper than the 12 % limit. The crest before the summit hides the road from 72 m ahead instead of 54 m.
 
@@ -139,7 +139,7 @@ The genre of the track is viking folk metal (140 BPM, unchanged). It is told by 
 | Area | First change | Second change |
 | --- | --- | --- |
 | Entrance (gate, start straight) | the avenue: snowflakes and flames on the towers and cloths, frost banners left, fire banners right, ice instead of a brazier beside the frost tower | a pair of war horns 16.4 m tall at the end of the straight (node 15) |
-| Dragon's Maw to Hellfire Leap | two cold pools in front of the teeth, the ember light only in the throat | the ember wave: thirteen basalt columns that stand like a sound wave, on the left of the run-up (node 138; the leap forks off to the right) |
+| Dragon's Maw to Frostfire Leap | two cold pools in front of the teeth, the ember light only in the throat | the ember wave: thirteen basalt columns that stand like a sound wave, on the left of the run-up (node 138; the leap forks off to the right) |
 | Valhalla Descent | cyan left and ember right at each of the three gates | a second pair of horns between the second and the third gate (node 310) |
 
 * **No wide light over the road.** The rules of `ff-start-gate` (36 m, 2.5) and `ff-valhalla-arch` (56 m, 3.0) are gone: they turned the road pink from edge to edge, and in heavy snow the edge lines vanished in one peach coloured surface.
@@ -170,7 +170,7 @@ carries the split sail with the snowflake and the flame of the stands. In front:
 | Place | What | People | Nearest vertex to the edge of the road |
 |---|---|---|---|
 | **Thermal Hall**, left of the start straight, opposite the pit halls | eight vaults of 21 m (`ff-hall-a` with a snowflake, `ff-hall-b` with ice crystals), three before the gate and five after it, seven rows under radiators, a glass parapet; end frames `ff-hall-end`, a crystal of steel and ice `ff-ice-crown` at each head. Six small stations stood here 48 m apart | 932 | 7.6 m |
-| Lookouts `ff-lookout` behind stone and glass | two on the outer rim of the Split, one at the landing of the Hellfire Leap (node 188), on a rock plinth. They replace the timber platforms with box people | 89 | 19.2 m and 5.3 m |
+| Lookouts `ff-lookout` behind stone and glass | two on the outer rim of the Split, one at the landing of the Frostfire Leap (node 188), on a rock plinth. They replace the timber platforms with box people | 89 | 19.2 m and 5.3 m |
 | Concert crowd in front of the Twin Dragon Stage | two blocks on a terrace of rock and snow, frost before the ice dragon, fire before the basalt one, looking at the stage | 88 | 23.6 m |
 | Seven stations `ff-stand-a / -b` (two before the Maw, five on the descent) | unchanged places, four crowds instead of two | 411 | 9.5 m |
 | Sixteen terraces | unchanged except `crowd_5` and `crowd_6`: they stood 9 and 12 m from the lava vents and are at nodes 36 and 40 now, in the bend after the stage | 610 | 5.4 m |
@@ -203,7 +203,7 @@ The first shortcut of the lap's cold half was a gift: an open steel walkway with
 
 ## Lava Vent Bypass (Sprint 6 F05-T06, 2026-12-27)
 
-The rift loop had one shortcut, the Hellfire Leap, and it asks for a fast kart. The service way on the inside of the loop is the other answer to the same bend: no jump, no minimum speed, but something to read. Both leave the same loop in the same
+The rift loop had one shortcut, the Frostfire Leap, and it asks for a fast kart. The service way on the inside of the loop is the other answer to the same bend: no jump, no minimum speed, but something to read. Both leave the same loop in the same
 driving direction; the leap forks at node 145 on the outside lane, the bypass 40 m later (153), and it is back on the road (175) 45 m before the leap merges (184), so neither stands in the way of the other.
 
 * **The line** (`VENTS` in `tools/asset_import/tracks/frostfire_run_cuts.py`): a mouth of 10 m in the lane beside the road's own bend, a right-hander of 60 degrees (20 m radius), a straight along the kettle, a right-hander of 68 degrees (18 m) and the merge
@@ -226,14 +226,36 @@ driving direction; the leap forks at node 145 on the outside lane, the bypass 40
 * **AI** (`special.route_obstacles`): reads the fields as obstacles with their own clock, like the falling ice, and changes to the free half in time; `ai_hint.time_gain` .9.
 * **Tests**: `tests/frostfire_vents.lua` (structure, fields, driven trials, AI traffic), `tests/test_lava_vents.py` (modules, view at the merge, the validator rule), `tests/track_elements.lua`, `tests/lap_integrity.lua`.
 
+## Frostfire Leap (Sprint 6 F05-T07, 2026-12-27)
+
+The jump itself was there and its take-off is unchanged. What was wrong could be measured: the masonry of the old take-off stood 2.1 to 2.3 m high and level across the lane, from 3.5 m before the ramp to its lip, so a driver saw a wall and drove through it; the landing edge had nothing solid under it, so a kart with 21.0 to
+21.6 m/s was put up to 1.19 m higher in one tick and a slower one flew through the stone; and the deck had open edges beside the road.
+
+* **It leaves from fire and lands on frost.** `ff-leap-takeoff` is a platform of folded basalt columns with embers behind the joints; its body rises under the ramp plank and nowhere above it, so the ramp and its chevrons are what the driver sees. `ff-leap-landing` is the same rock under ice: a line of cold light and icicles under the
+  edge, a painted landing field where a normal kart comes down (109 to 113 m), an ice crystal on each side. Orange is the heat, blue is the safe ground, as on the rest of this track.
+* **The edge** (`LEAP` in `tools/asset_import/tracks/frostfire_run_cuts.py`): it came 2 m nearer (gap 30 m instead of 32 m) and stands on an **abutment**, a wall from .2 m under the deck to the ground. The controller sets a descending kart that is up to 1.28 m too low onto a surface; the wall stops such a kart before it gets
+  there. The jump did not become easier: 21 m/s still is the limit. The AI works out the speed it needs from the gap, so `ai_min_speed` went from 21.5 to 22.2, the value it used with the longer gap (`tests/route_progress.lua`).
+
+  | Speed at the lip | before | now |
+  | --- | --- | --- |
+  | 14 to 20.6 m/s | falls, from 18 m/s on through the platform | falls, stopped by the abutment |
+  | 20.8 to 21.2 m/s | falls / lifted 1.19 to 0.93 m | grazes the abutment and lands, lift 0.00 m |
+  | 21.4 / 21.6 m/s | lifted 0.71 / 0.48 m | clean, 0.00 m |
+  | 22 to 25 m/s, also with a boost | clean | clean, lands at 108.4 to 112.7 m |
+
+* **The parapets** (`ff-leap-rail`, `ff-leap-rail-frost`, 36 pieces with a collider each): on both sides from the end of the road barrier to the lip and from the landing edge to the merge. Before the gap they stand so close that the middle of a kart is always in front of the plank, beside the ramp they climb with it; at the landing they open like a
+  funnel. No funnel is longer than 2.2 m: every tick of contact costs a tenth of the speed, and a wall that closes in over 8 m (the first version) stopped a kart that rode along it. A kart that slides wide on the loop in snow used to cross the open deck and fall off its far edge.
+* **The other way** is the loop itself, and since F05-T06 the Lava Vent Bypass inside it. No checkpoint stands beside the jump (gates 12 and 13 lie before the fork and behind the merge); a fall is set back to the start of the loop (`leap_mid`). The pit lane is 396 m away.
+* **Tests**: `tests/test_frostfire_leap.py` (the flight tick by tick, nothing over the plank, parapets without a hole), `tests/frostfire_cuts.lua`, `tools/validation/cut_probe.py` (`short_18`, `short_20`, `clear_21_4`, `clear_22`, no lift over .4 m).
+
 ## Audio
 
-`game/content/audio/worlds/frostfire_run.json`: eight zones keyed by the section ids (`pit start fang split maw rift collapse valhalla`), wind layers (high and gust) over everything, twelve emitters (cavern drone in the Maw, fire crackle at braziers and lava, steam, wind gusts, distant and stage crowds), accents per section and a Hellfire Leap route cue. Music: Mureka
+`game/content/audio/worlds/frostfire_run.json`: eight zones keyed by the section ids (`pit start fang split maw rift collapse valhalla`), wind layers (high and gust) over everything, twelve emitters (cavern drone in the Maw, fire crackle at braziers and lava, steam, wind gusts, distant and stage crowds), accents per section and a Frostfire Leap route cue. Music: Mureka
 `mureka.metal.frostfire_run`, 140 BPM, section energy in the overlay.
 
 ## AI, camera, respawn, checkpoints
 
-* The AI picks a route by chance = trait x value x chase x risk: aggressive and strong drivers take the High Road, confident jumpers the Hellfire Leap, drifters the Glacier Cut, risk takers who skip the leap the Lava Vent Bypass, more often when behind; no AI gets speed or grip it does not have. The real-engine expert profile (the legacy bot) takes all three routes every lap
+* The AI picks a route by chance = trait x value x chase x risk: aggressive and strong drivers take the High Road, confident jumpers the Frostfire Leap, drifters the Glacier Cut, risk takers who skip the leap the Lava Vent Bypass, more often when behind; no AI gets speed or grip it does not have. The real-engine expert profile (the legacy bot) takes all three routes every lap
   (3/0 each, lap 95.8 s), the normal and novice profiles stay on the main line. The 12-kart field of `foundation-smoke --difficulties legendary_set --laps 3` (the modern AI) finishes with no recovery and no reset, completes 6 or 7 shortcuts per driver in three laps (every one it entered: 6/6, 7/7), lands 3 or 4 jumps per driver (3/3, 4/4) and is hit by a hazard once in 36 driver laps (the second falling ice, one driver).
 * The chase camera snaps within 30 m and follows jumps (`camera = {snap_distance = 30, jump_follow = 6}`); the Glacier Cut is the one place where walls and a roof come close to the camera: the tunnel is about 9 m wide at the height of the lens (4.9 m) and 8.7 m high.
 * 23 gates (no gate inside a route window), 54 respawns, 12 spawn slots. Recovery picks the latest respawn behind the kart in its gate interval and never grants checkpoint credit.
@@ -241,7 +263,7 @@ driving direction; the leap forks at node 145 on the outside lane, the bypass 40
 ## Progression and challenges
 
 `game/content/foundation/tracks.json`: challenges `frost_podium`, `high_roller` (High Road), `hellfire_leap` (150 fans), `glacier_runner` (Glacier Cut), `vent_reader` (Lava Vent Bypass), `clean_descent`, `frostfire_pace` (lap under 99 s); `pace_target` 99 s; `calibration`
-(track length 2571.0 m, flying laps from the real-engine `lap-probe`: novice 108.5 s, normal 102.4 s, expert 95.8 s with High Road, Leap and Glacier Cut (94.5 s before the Glacier Cut had to be braked for, F05-T05), no hits or recoveries; route bots of 2026-10-12 High Road 100.8 s, Hellfire Leap 98.7 s, Glacier Cut 101.3 s; bands novice 101-117 s, normal 95-110 s, expert 88-102 s); `record_layout` 3 (old best times do not
+(track length 2571.0 m, flying laps from the real-engine `lap-probe`: novice 108.5 s, normal 102.4 s, expert 95.8 s with High Road, Leap and Glacier Cut (94.5 s before the Glacier Cut had to be braked for, F05-T05), no hits or recoveries; route bots of 2026-10-12 High Road 100.8 s, Frostfire Leap 98.7 s, Glacier Cut 101.3 s; bands novice 101-117 s, normal 95-110 s, expert 88-102 s); `record_layout` 3 (old best times do not
 compete with the new lap). `results.json` has the route bonuses `high_road_completion` (200), `hellfire_leap_completion` (250) `glacier_cut_completion` (200) and `lava_vent_bypass_completion` (200).
 
 ## Tests

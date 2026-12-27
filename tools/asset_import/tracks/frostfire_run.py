@@ -1,7 +1,7 @@
 """FROSTFIRE RUN (track 5, id `frostfire_run`): ice meets fire, the finale of the first demo. About 2.5 km of mountain road, 28 m of height.
 
 The lap follows the concept map (docs/handover-track-5/concept-map.jpg): the FROSTFIRE GATE and the pit lane on the top side, the FROZEN FANG (a fast wide pass with a frozen lake) down the
-west flank, the SPLIT RUNE PASS (HIGH ROAD over the ledge, LOW ROAD around the waterfall), DRAGON'S MAW (the road runs through the skull), the INFERNO RIFT with the HELLFIRE LEAP
+west flank, the SPLIT RUNE PASS (HIGH ROAD over the ledge, LOW ROAD around the waterfall), DRAGON'S MAW (the road runs through the skull), the INFERNO RIFT with the FROSTFIRE LEAP
 over the lava, the FROSTFIRE COLLAPSE with the GLACIER CUT, and the VALHALLA DESCENT back to the gate. The lap runs counter-clockwise seen from above (left turns): turns are written
 as the driver sees them, `R()` turns right and `Lf()` turns left; the game mirrors the plan view, so a positive Path angle is a LEFT turn on screen (see machine_reign.py).
 
@@ -22,7 +22,7 @@ SECTIONS = {
     'fang': ('FROZEN FANG', 'A fast, wide ice pass: frozen waterfalls, a frozen lake, then the technical corner'),
     'split': ('SPLIT RUNE PASS', 'HIGH ROAD over the ledge or LOW ROAD around the waterfall'),
     'maw': ('DRAGON\'S MAW', 'Through the skull: frost turns to dark rock and the first embers'),
-    'rift': ('INFERNO RIFT', 'Lava rivers, basalt and the HELLFIRE LEAP over the rift'),
+    'rift': ('INFERNO RIFT', 'Lava rivers, basalt and the FROSTFIRE LEAP over the rift'),
     'collapse': ('FROSTFIRE COLLAPSE', 'Ice walls beside lava, steam, and the GLACIER CUT through the crevasse'),
     'valhalla': ('VALHALLA DESCENT', 'The summit with the whole landscape, then the great descent to the gate'),
     'pit': ('START GRID', 'The grid in front of the Frostfire Gate'),
@@ -45,7 +45,7 @@ FORK_WIDTH, LEAP_WIDTH, GLACIER_WIDTH, PIT_WIDTH = 32.0, 28.0, 24.0, 30.0     # 
 FANG_TOP, SPLIT_LOW, MAW_Y, RIFT_Y, SHELF, SUMMIT = 7.0, 4.0, 4.0, 6.0, 13.0, 27.0
 # F05-T01: the three big slopes began and ended in one node (steps of 9.6 pp at both ends of the summit climb, 7.2 at both ends of the Valhalla Descent, 3.7 in the corner out of the rift). Each window
 # re-profiles only the heights between two nodes: grade 0 -> G over the first ramp, constant G, G -> 0 over the last one. Plan, node count, widths, caps and the levels stay; the windows end ON nodes whose
-# height is fixed: the merge of the Hellfire Leap, the glacier shelf with the Glacier Cut, the flat summit under the Valhalla kickers, the foot of the descent before the pit entry. The summit climb
+# height is fixed: the merge of the Frostfire Leap, the glacier shelf with the Glacier Cut, the flat summit under the Valhalla kickers, the foot of the descent before the pit entry. The summit climb
 # begins at the merge of the Glacier Cut and ends one node onto the summit: 24 m more length, so it gets only .2 pp steeper. Name, first node (mark, offset), last node, metres (first, last ramp).
 HEIGHT_EASE = (('rift_to_shelf', 'rift_corner', 0, 'shelf_start', 0, (30.0, 30.0)),
                ('summit_climb', 'glacier_exit', 0, 'summit', -3, (24.0, 30.0)),
@@ -106,7 +106,7 @@ def build(free):
     straight(70, 20, 24, step=10.0)
     p.mark('maw_exit')
     straight(20, (20, 18), 24, step=10.0)
-    # INFERNO RIFT: the run-up with its boost pad, then the loop around the lava rift (the HELLFIRE LEAP crosses it). The run-up widens over its last 55 m (the direct line opens on the outside of the
+    # INFERNO RIFT: the run-up with its boost pad, then the loop around the lava rift (the FROSTFIRE LEAP crosses it). The run-up widens over its last 55 m (the direct line opens on the outside of the
     # loop), the loop starts wide and narrows through its first bend; the merge mirrors it.
     gr = to(RIFT_Y, 110)
     straight(55, 18, 25, gr, section='rift', step=11.0)
@@ -174,7 +174,7 @@ def features(ctx):
             dict(id='glacier_boost', node=m['glacier_exit'] + 1, radius=4, strength=8, duration=.9),
             dict(id='summit_boost', node=m['summit'] - 3, radius=5, strength=8, duration=1.0),
             dict(id='final_boost', node=m['last_corner'] + 6, radius=4, strength=9, duration=1.0)]
-    # INFERNO RIFT: the ember lanes on the run-up (rectangular fire pads, staggered), the stronger line toward the Hellfire Leap
+    # INFERNO RIFT: the ember lanes on the run-up (rectangular fire pads, staggered), the stronger line toward the Frostfire Leap
     for k, (back, offset) in enumerate(((46, -4.2), (32, 4.2), (20, -4.2))):
         pads.append(dict(id=f'ember_{k + 1}', node=m['leap_entry'] - back // 3, offset=offset, length=9, width=4.4, radius=4, kind='fire', strength=11, duration=1.3))
     zones = [dict(id='ice_lake', kind='frost', **{'from': m['fang_start'] - 6, 'to': m['lake_end'] + 3}, offset=0, width=20.0, grip=.74, steer=1.12, charge=1.4),

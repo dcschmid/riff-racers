@@ -1,4 +1,4 @@
--- FROSTFIRE RUN HELLFIRE LEAP (RISK JUMP): the optional bridge shortcut with the 32 m gap over the lava. Pure Lua on the lap harness's analytic ground (route deck, ramp, walls);
+-- FROSTFIRE RUN FROSTFIRE LEAP (RISK JUMP): the optional bridge shortcut with the 30 m gap over the lava. Pure Lua on the lap harness's analytic ground (route deck, ramp, walls);
 -- the real-engine confirmation is `./tools/defold cut-probe --track frostfire_run` (Bullet ground, pit walls, recovery).
 math.atan2=math.atan2 or function(y,x) return math.atan(y,x) end
 local runtime=require 'game.main.runtime'
@@ -15,7 +15,7 @@ local function check(v,m) assert(v,m); checks=checks+1 end
 query.prepare(track)
 local route
 for _,r in ipairs(track.shortcuts) do if r.id=='hellfire_leap' then route=r end end
-check(route and route.kind=='bridge','Frostfire Run has the Hellfire Leap')
+check(route and route.kind=='bridge','Frostfire Run has the Frostfire Leap')
 -- Structure: a jump over a gap, joined to the main road at both ends, between the same two mandatory gates, no gate inside.
 local ramp
 for _,r in ipairs(track.ramps) do if r.id=='leap_kicker' then ramp=r end end
@@ -110,7 +110,7 @@ for _,e in ipairs({-.22,.22}) do
 end
 -- The safe loop: the mouth is flared (9 m) and the first metres of the route lie on the main road, so a kart that only drives the loop crosses the mouth gate. It must never
 -- announce the route (an entry cue, an attempt in the telemetry) or fail it: the entry counts at `confirm_gate`, on the narrow deck, which the loop has left by then.
-check(route.confirm_gate==4,'the Hellfire Leap confirms its entry at the fourth route gate')
+check(route.confirm_gate==4,'the Frostfire Leap confirms its entry at the fourth route gate')
 local function loop_run(lane,speed)
     local s=runtime.new(world,track,env)
     manager.start(s.race); manager.step(s.race,3.1)

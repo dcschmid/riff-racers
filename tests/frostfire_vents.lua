@@ -22,7 +22,7 @@ local Q=vents.points
 
 -- 1. An own way: own id, own fork and merge inside the loop the leap jumps over, no gate on it or beside it, no part of it over the pit lane, no copy of the leap or of the ice cut
 check(vents.kind=='corridor' and vents.name=='LAVA VENT BYPASS','the Lava Vent Bypass is a walled corridor with its own name')
-check(leap.node<vents.node and vents.exit_node<leap.exit_node,'it leaves the road behind the fork of the Hellfire Leap and is back before the leap lands')
+check(leap.node<vents.node and vents.exit_node<leap.exit_node,'it leaves the road behind the fork of the Frostfire Leap and is back before the leap lands')
 check(vents.entry_gate==leap.entry_gate,'both ways lie between the same two gates')
 for _,g in ipairs(track.checkpoints) do check(not (vents.node<=g.node and g.node<=vents.exit_node),'no mandatory gate lies on the road it cuts off ('..g.id..')') end
 local pit=track.pitlane

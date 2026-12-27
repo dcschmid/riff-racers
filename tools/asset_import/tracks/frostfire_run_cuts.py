@@ -7,27 +7,28 @@ lies flush over the inner edge of the road and follows its height, so a kart on 
 plan view is a ceiling). It has no walls, so a mistake is a fall. About 1.5 s faster than the Low Road for a clean drive, the small time advantage the brief asks for; aggressive and strong
 drivers take it more often (`ai_trait` risk_tolerance).
 
-HELLFIRE LEAP (`bridge` with a route ramp, 152 m chord): the main road bulges around the lava rift; the chord is a straight 78 m run to a ramp, a 32 m gap over the lava and a long landing
-platform (42 m, long enough for a boosted jump) that runs flush into the road. The whole deck is at the road level (it spans the rift on piers): the chord leaves the road at 14 degrees,
-so for its last 30 m it lies over the inner edge of the road in plan view and any deck above the road there would be a ceiling over the Low Road's inside lane. Distances are metres along
+FROSTFIRE LEAP (jump J1, `bridge` with a route ramp, 152 m chord; id `hellfire_leap`, its name until Sprint 6 F05-T07): the main road bulges around the lava rift; the chord is a straight 78 m run to a ramp on the
+FIRE PLATFORM, a 30 m gap over the lava and a long landing on the FROST PLATFORM (44 m, long enough for a boosted jump) that runs flush into the road. The whole deck is at the road level (it spans the rift on piers): the
+chord leaves the road at 14 degrees, so for its last 30 m it lies over the inner edge of the road in plan view and any deck above the road there would be a ceiling over the Low Road's inside lane. Distances are metres along
 the chord from the fork (`leap_entry`) to the merge (`leap_exit`):
 
   chord s    0 ... 16     mouth: flared entry on the road level (it starts in a lane 8 m beside the road's centre line), gate at 14 m
-            12 ... 66     the straight on the road level (nothing to dodge: the ramp is in sight from the fork)
+            12 ... 66     the straight on the road level (nothing to dodge: the ramp is in sight from the fork), a parapet on both sides from where the barrier of the road ends (`rails`)
             66 ... 78     the ramp (2.6 m high), lip at 78
-            78 ... 110    THE GAP, 32 m over the lava; the lip is 2.6 m above the landing
-           110 ... 152    landing platform, flat and flush with the road, then the merge
+            78 ... 108    THE GAP, 30 m over the lava; the lip is 2.6 m above the landing; under the landing edge the ABUTMENT, a wall down to the lava
+           108 ... 152    landing platform, flat and flush with the road, then the merge
 
-A kart needs about 21.5 m/s at the lip (`ai_min_speed`); below that it drops into the rift and the shared recovery puts it back (`leap_landing` respawn). Top speed plus a boost pad overshoots
-nothing: the platform and its descent catch 33 m/s.
+A kart needs about 21 m/s at the lip (`ai_min_speed` 22.2 leaves a margin); below that the abutment stops it, it drops into the rift and the shared recovery puts it back at the start of the loop (`leap_mid`). Top speed plus a
+boost pad overshoots nothing: the platform catches 33 m/s. Until F05-T07 the edge lay at 110 m with nothing solid under it: the ground rule of the controller lifts a kart up to 1.28 m onto a surface, so karts with 21.0 to
+21.6 m/s were put up to 1.19 m higher in one tick and slower ones flew through the masonry. The edge came 2 m nearer, so the wall under it does not make the jump harder.
 
 GLACIER CUT (`corridor`, 5.6 m wide, 119 m, glacier shelf level): through the glacier instead of around its loop, in an ice tunnel. Sprint 6 F05-T05: it was a free bonus (four kinks every kart
 drove at full throttle without touching a wall, 1.9 s faster than the loop, 602 of 602 AI entries). Now it is a question of grip: a straight funnel, a gentle bend to the right into the tunnel, then
 ONE long left-hander of 60 degrees whose floor is ice (`ice`, read by game/core/track/zones.lua: the ice holds a kart up to `lat` m/s^2 and no more), a bend to the right and a straight run-out beside
 the road. Braked to about 16 m/s it is driven clean and pays with a strong exit boost (18 is the limit); from 20 m/s on the kart slides into the outer wall, a hit of `min_severity` and more loses the cut and its boost.
-The opposite of the Hellfire Leap: there a kart has to be fast enough, here slow enough.
+The opposite of the Frostfire Leap: there a kart has to be fast enough, here slow enough.
 
-LAVA VENT BYPASS (`corridor`, 8 m wide, 91 m, rift level, Sprint 6 F05-T06): the short service way beside the lava kettle, inside the loop the Hellfire Leap jumps over. It leaves the road 40 m behind the fork of the leap,
+LAVA VENT BYPASS (`corridor`, 8 m wide, 91 m, rift level, Sprint 6 F05-T06): the short service way beside the lava kettle, inside the loop the Frostfire Leap jumps over. It leaves the road 40 m behind the fork of the leap,
 turns right by 60 degrees, runs straight along the kettle and turns right by 68 degrees back into the road, 45 m before the leap merges. Its risk is reading, not grip or speed: two heat fields (`VENT_HEAT`,
 grates with `route`, frostfire_run_hazards.py) cover one half of the lane each, the first one the left half in the first bend, the second one the right half before the second bend, and they glow half a cycle apart. The
 other half is never hot, so the way is always open: whoever reads the glow keeps the pace of the road and gains about 1.2 s, whoever drives through a hot field loses his speed and slides wide into the wall, and
@@ -49,7 +50,15 @@ HIGH = dict(id='high_road', lane=8.0, width=8.0, entry_width=11.5, entry_u=.9, m
             profile=((30.0, 9.5, None, 20.0), (38.0, 10.0, 1.5, 19.5), (54.0, 9.0, 4.8, 18.5), (78.0, 10.0, 9.6, 17.5), (90.0, 6.0, 8.2, 17.5), (102.0, 0.5, 6.0, 18.0), (114.0, -4.5, 3.7, 18.5),
                      (126.0, -8.0, 1.5, 18.5), (136.0, -8.0, None, 19.0), (150.0, -4.0, None, 19.5), (162.0, 0.0, None, 20.0), (172.0, 5.0, None, 20.5)))
 LEAP = dict(id='hellfire_leap', lane=-8.0, width=9.0, entry_width=12.0, gate=14.0, mouth=16.0, flush=30.0, climb=(30.0, 66.0), deck=0.0, ramp=(66.0, 78.0), ramp_height=2.6,
-            ramp_width=7.0, impulse=10.5, gap=(78.0, 110.0), platform=(110.0, 128.0), descent=146.0, ai_min_speed=21.5, confirm_gate=4)
+            ramp_width=7.0, impulse=10.5, gap=(78.0, 108.0), platform=(108.0, 128.0), descent=146.0, ai_min_speed=22.2, confirm_gate=4,      # 22.2: what the AI asked for when the gap was 32 m (it works the speed out from the gap, now 30 m, and would send a set of worn tyres that reaches 20.9 m/s into the abutment)
+            # the wall under the landing edge: its top `below` the deck plane, its face `inset` behind the route point of the edge (the road surface begins .2 m before that point). Computed tick by tick and then driven: a face
+            # that stands as far out as the road surface lets a scraping kart roll onto the wall first and lifts it .5 m, this one never more than .25 m.
+            abutment=dict(width=9.6, below=.2, inset=.12, depth=.4),
+            # The parapets of the deck: (from s, from v, to s, to v), s metres along the route from its first point, v metres to its right: the middle of a wall of .5 m. Without them a kart that slid wide on the loop in snow crossed the open deck and fell off its far
+            # edge (8 of the 13 recoveries in the races of F05-T00 lay beside it). Before the gap they stand so close that the middle of a kart is always in front of the plank; at the landing they open like a funnel.
+            # A funnel is 2.2 m long and no more: every tick of contact costs a tenth of the speed (controller.contact), so a kart that rides along a wall which closes in slowly (8 m in the first version) stood still at its end.
+            rails=((19.0, 5.2, 21.2, 4.55), (21.2, 4.55, 64.0, 4.55), (64.0, 4.55, 77.4, 4.55), (34.3, -4.95, 36.5, -4.55), (36.5, -4.55, 64.0, -4.55), (64.0, -4.55, 77.4, -4.55),
+                   (107.5, 5.4, 109.7, 4.95), (109.7, 4.95, 133.6, 4.95), (107.5, -5.4, 109.7, -4.95), (109.7, -4.95, 117.4, -4.95)))
 # The lane of the Glacier Cut in chord coordinates: `radius` of the three arcs (in, the ice bend, out), `angle` of the first and the last one in degrees (the ice bend turns by twice that), `start` of the first
 # arc, legs of about `leg` metres. `nose`: the wall pieces of a corridor are cut per leg, a point there lets the right-hand wall begin where the barrier of the road crosses it, not inside the shoulder.
 # The numbers of the ice: `lat` decides which speed holds the bend, `traction` what a mistake costs. At .85 a kart that hit the wall flat out was away again so quickly that it lost nothing against the road; at .25 it loses
@@ -172,7 +181,7 @@ def high_lateral(ctx, s):
     return 0.0
 
 
-# ---------------------------------------------------------------------------------------------------------------- HELLFIRE LEAP
+# ---------------------------------------------------------------------------------------------------------------- FROSTFIRE LEAP
 
 
 def leap_profile(length):
@@ -191,8 +200,8 @@ def hellfire(ctx):
     _, _, _, length = chord(ctx, 'leap_entry', 'leap_exit')
     c = LEAP
     rows = [(s / length, v, y, speed, flags) for s, v, y, speed, flags in leap_profile(length)]
-    r = ctx.route(c['id'], 'HELLFIRE LEAP', 'leap_entry', 'leap_exit', rows, c['width'], kind='bridge', timeout=12, exit_strength=7, exit_duration=.8,
-                  reward='leap', label='HELLFIRE LEAP', ai_trait='jump_confidence', entry_u=c['gate'] / c['mouth'], entry_width=c['entry_width'],
+    r = ctx.route(c['id'], 'FROSTFIRE LEAP', 'leap_entry', 'leap_exit', rows, c['width'], kind='bridge', timeout=12, exit_strength=7, exit_duration=.8,
+                  reward='leap', label='FROSTFIRE LEAP', ai_trait='jump_confidence', entry_u=c['gate'] / c['mouth'], entry_width=c['entry_width'],
                   ai_min_speed=c['ai_min_speed'], confirm_gate=c['confirm_gate'])
     lane_ends(ctx, r, c['lane'])
     r['openings'] = ctx.corridor_walls(r, 1.4)
@@ -208,7 +217,7 @@ def hellfire_ramps(r):
 
 
 def leap_y(ctx, s):
-    """Hellfire deck height above the road at chord distance `s` (the gap interpolates the lip to the landing)."""
+    """Deck height of the Frostfire Leap above the road at chord distance `s` (the gap interpolates the lip to the landing)."""
     length = chord(ctx, 'leap_entry', 'leap_exit')[3]
     rows = leap_profile(length)
     s = max(0.0, min(rows[-1][0], s))

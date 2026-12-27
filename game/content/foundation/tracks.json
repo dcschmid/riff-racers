@@ -382,8 +382,8 @@
       },
       {
         "id": "hellfire_leap",
-        "display_name": "Hellfire Leap",
-        "description": "Clear the Hellfire Leap over the lava.",
+        "display_name": "Frostfire Leap",
+        "description": "Clear the Frostfire Leap over the lava.",
         "condition": "route",
         "target": "hellfire_leap",
         "reward": {

@@ -53,15 +53,24 @@ TRACK_SCENARIOS = {'razorline_riot': {
     'short_12':   ('speed=12',   ('failed:deck', 'failed:recovery', 'recovery')),
     'short_15':   ('speed=15',   ('failed:deck', 'failed:recovery', 'recovery')),
     'clear_17':   ('speed=17',   ('complete',)),
+}, 'frostfire_run': {
+    # The Frostfire Leap (Sprint 6 F05-T07): the same cure. Until then a kart with 21 m/s was lifted 1.19 m onto the platform in one tick and one with 18 flew through its masonry
+    'short_18':   ('speed=18',   ('failed:deck', 'failed:recovery', 'recovery')),
+    'short_20':   ('speed=20',   ('failed:deck', 'failed:recovery', 'recovery')),
+    'clear_21_4': ('speed=21.4', ('complete',)),
+    'clear_22':   ('speed=22',   ('complete',)),
 }}
 STOPPED, FLIGHT_LOSS = 3.0, 0.6
 # The largest step in height (m) at the touch-down of a completed jump, per track. Only where it was measured and settled; the other route jumps have not been looked at yet.
-MAX_LIFT = {'machine_reign': 0.4}
-# Per-track speed bands: the Hellfire Leap is the longest jump of the game (a 32 m gap over lava), it needs about 21.5 m/s at the lip, so its minimum is 22.5 m/s and 18 m/s already falls;
+MAX_LIFT = {'machine_reign': 0.4, 'frostfire_run': 0.4}
+# Per-track speed bands: the Frostfire Leap is the longest jump of the game (a 30 m gap over lava), it needs about 21 m/s at the lip, so its minimum is 22.5 m/s and 18 m/s already falls;
 # the `timed_fall_14` scenario runs at 16 m/s there (14 m/s falls early in the gap, 16 m/s late in it: the late fall is the case a respawn in the middle of the bulge used to make free).
 OVERRIDE = {('frostfire_run', 'too_slow'): ('speed=18', ('failed:deck', 'failed:recovery', 'recovery')),
             ('frostfire_run', 'minimum'): ('speed=22.5', ('complete',)),
             ('frostfire_run', 'normal'): ('speed=24', ('complete',)),
+            # since F05-T07 the parapets of the landing catch a kart that jumped at a bad angle: it lands and scrapes along them instead of falling off the far side of the platform
+            ('frostfire_run', 'bad_angle_l'): ('speed=22,yaw=-0.12,blind=0', ('complete', 'failed:deck')),
+            ('frostfire_run', 'bad_angle_r'): ('speed=22,yaw=0.12,blind=0', ('complete', 'failed:deck')),
             ('frostfire_run', 'timed_jump'): ('speed=24,after=1', ('complete',)),
             ('frostfire_run', 'timed_fall_14'): ('speed=16,after=1', ('failed:recovery', 'recovery'))}
 # Outcomes that are also legitimate for one track's geometry. The Thunderforge kart that misses the Broken Bridge falls 22 m into the gorge and the deck failure is recorded first (loss 3-6 s measured).

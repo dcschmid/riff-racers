@@ -1,4 +1,4 @@
-"""Sprint 6 F05-T02: no cross and no letter-like rune as an ornament on the Frostfire Run. The snow barrier, the towers and cloths of the start gate, the rune stones and the pillars of the Hellfire Leap carried
+"""Sprint 6 F05-T02: no cross and no letter-like rune as an ornament on the Frostfire Run. The snow barrier, the towers and cloths of the start gate, the rune stones and the pillars of the Frostfire Leap carried
 glowing double crosses, the rune of two banners read as a Nordic cross. The marks of the track are the snowflake (frost) and the flame (fire) of the stands and the split of both. This file searches every
 module the track places or animates with the cross search of the Cathedral Circuit, and looks at the three new modules: size, colour codes, a bell that faces the oncoming driver over its own barrier."""
 import json
