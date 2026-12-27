@@ -167,6 +167,7 @@ def features(ctx):
     high = cuts.high_road(ctx)
     leap = cuts.hellfire(ctx)
     glacier = cuts.glacier(ctx)
+    vents = cuts.vents(ctx)
     pads = [dict(id='fang_boost', node=m['fang_start'] + 2, radius=5, strength=8, duration=1.0),
             dict(id='maw_boost', node=m['maw_exit'] + 3, radius=5, strength=9, duration=1.0),
             dict(id='leap_boost', node=m['leap_entry'] - 5, radius=5, strength=9, duration=1.0),
@@ -192,16 +193,17 @@ def features(ctx):
     pit = pit_data.build(ctx, frostfire_run_pit)       # the service lane beside the start straight (data only) and the spans of the gates it crosses
     hazards = traps.hazards(ctx)                       # falling ice on the Fang, lava vents on the Rift run-up, steam vents on the Collapse climb (see frostfire_run_hazards.py)
     return dict(
-        boost_pads=pads, ramps=ramps, landing_zones=landing, shortcuts=[high, leap, glacier], grip_zones=zones, pitlane=pit['pitlane'], gate_spans=pit['gate_spans'], timed_hazards=hazards,
+        boost_pads=pads, ramps=ramps, landing_zones=landing, shortcuts=[high, leap, glacier, vents], grip_zones=zones, pitlane=pit['pitlane'], gate_spans=pit['gate_spans'], timed_hazards=hazards,
         music_triggers=[dict(id='fang_marker', node=m['start_end'], event='frozen_fang_start'), dict(id='maw_marker', node=m['maw_entry'] - 8, event='dragons_maw_approach'),
                         dict(id='descent_marker', node=m['summit'], event='valhalla_descent_start')],
         # Recovery after a fall: a missed jump or a fall from the High Road puts the kart back near the FORK, not into the middle of the bulge it skipped (the nearest road node
         # of a kart that fell late is far along the bulge), so a fall always costs the run it wasted. `respawn_avoid` keeps interval points out of the second half of both bulges.
-        respawn_avoid=[(m['split_entry'] + 9, m['split_exit'] - 1), (m['leap_entry'] + 9, m['leap_exit'] - 1)] + [(h['node'] - 6, h['node'] + 2) for h in hazards],
+        respawn_avoid=[(m['split_entry'] + 9, m['split_exit'] - 1), (m['leap_entry'] + 9, m['leap_exit'] - 1)] + [(h['node'] - 6, h['node'] + 2) for h in hazards if not h.get('route')],
         corner_miter=True,                             # road, deck and barrier pieces reach to the mitre on the outside of a bend (no wedge-shaped holes, no gaps in the barrier)
         true_slope=True,                               # the slabs of a bend on a slope lie at the grade of the lap: no step from slab to slab on the climbs and the descent (track_geometry.slab_on_slope)
+        # `leap_mid` is the fork of the Lava Vent Bypass (F05-T06, one node further on than before): the way back for whoever is lost on the bypass or misses the leap, still in the first quarter of the loop
         extra_respawns={'high_mid': m['split_entry'] + 6, 'high_landing': ctx.node_after(m['split_exit'], 4),
-                        'leap_mid': m['leap_entry'] + 7, 'leap_landing': ctx.node_after(m['leap_exit'], 4),
+                        'leap_mid': m['vent_entry'], 'leap_landing': ctx.node_after(m['leap_exit'], 4),
                         'glacier_mid': (m['glacier_entry'] + m['glacier_exit']) // 2, 'maw_mid': (m['maw_entry'] + m['maw_exit']) // 2,
                         'summit': m['summit'], 'lake_mid': m['lake_start']},
         palette=dict(asphalt=[.19, .21, .27], curb_a=[.58, .88, 1.0], curb_b=[1.0, .46, .12], ground=[.30, .36, .48],

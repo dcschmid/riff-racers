@@ -296,6 +296,80 @@
   }
  },
  {
+  "id": "vent_heat_1_glow",
+  "asset": "ff-vent-heat-glow",
+  "position": [
+   330.856,
+   6.075,
+   -314.872
+  ],
+  "yaw": -3.0151,
+  "unlit": true,
+  "environment_animation": {
+   "type": "timed",
+   "hazard": "vent_heat_1",
+   "fixed": true,
+   "lamp": true,
+   "glow": true
+  }
+ },
+ {
+  "id": "vent_heat_1_lamp",
+  "asset": "ff-vent-lamp",
+  "position": [
+   329.167,
+   12.61,
+   -310.173
+  ],
+  "yaw": 3.6085,
+  "scale": 1.55,
+  "unlit": true,
+  "environment_animation": {
+   "type": "timed",
+   "hazard": "vent_heat_1",
+   "fixed": true,
+   "lamp": true,
+   "glow": true
+  }
+ },
+ {
+  "id": "vent_heat_2_glow",
+  "asset": "ff-vent-heat-glow",
+  "position": [
+   334.035,
+   6.075,
+   -338.06
+  ],
+  "yaw": 3.1372,
+  "unlit": true,
+  "environment_animation": {
+   "type": "timed",
+   "hazard": "vent_heat_2",
+   "fixed": true,
+   "lamp": true,
+   "glow": true
+  }
+ },
+ {
+  "id": "vent_heat_2_lamp",
+  "asset": "ff-vent-lamp",
+  "position": [
+   337.293,
+   12.61,
+   -314.269
+  ],
+  "yaw": 3.6085,
+  "scale": 1.55,
+  "unlit": true,
+  "environment_animation": {
+   "type": "timed",
+   "hazard": "vent_heat_2",
+   "fixed": true,
+   "lamp": true,
+   "glow": true
+  }
+ },
+ {
   "id": "crowd_1",
   "asset": "crowd-ff-a",
   "position": [
@@ -1429,12 +1503,12 @@
   "id": "smoke_6",
   "asset": "smoke-plume",
   "position": [
-   356.725,
-   9.0,
-   -352.05
+   316.717,
+   6.0,
+   -334.154
   ],
   "yaw": 4.8,
-  "scale": 2.0,
+  "scale": 1.6,
   "environment_animation": {
    "type": "scroll",
    "axis": "y",
@@ -1448,9 +1522,9 @@
   "id": "smoke_7",
   "asset": "smoke-plume",
   "position": [
-   368.92,
+   356.725,
    9.0,
-   -297.066
+   -352.05
   ],
   "yaw": 5.6,
   "scale": 2.0,
@@ -1467,9 +1541,9 @@
   "id": "smoke_8",
   "asset": "smoke-plume",
   "position": [
-   375.198,
+   368.92,
    9.0,
-   -386.847
+   -297.066
   ],
   "yaw": 6.4,
   "scale": 2.0,
@@ -1486,9 +1560,9 @@
   "id": "smoke_9",
   "asset": "smoke-plume",
   "position": [
-   248.36,
-   18.546,
-   -569.93
+   375.198,
+   9.0,
+   -386.847
   ],
   "yaw": 7.2,
   "scale": 2.0,
@@ -1505,9 +1579,9 @@
   "id": "smoke_10",
   "asset": "smoke-plume",
   "position": [
-   185.735,
-   19.0,
-   -510.682
+   248.36,
+   18.546,
+   -569.93
   ],
   "yaw": 8.0,
   "scale": 2.0,
@@ -1524,9 +1598,9 @@
   "id": "smoke_11",
   "asset": "smoke-plume",
   "position": [
-   94.098,
+   185.735,
    19.0,
-   -590.474
+   -510.682
   ],
   "yaw": 8.8,
   "scale": 2.0,
@@ -1543,9 +1617,9 @@
   "id": "smoke_12",
   "asset": "smoke-plume",
   "position": [
-   93.545,
-   20.422,
-   -653.243
+   94.098,
+   19.0,
+   -590.474
   ],
   "yaw": 9.6,
   "scale": 2.0,
@@ -1562,9 +1636,9 @@
   "id": "smoke_13",
   "asset": "smoke-plume",
   "position": [
-   28.229,
-   25.922,
-   -579.432
+   93.545,
+   20.422,
+   -653.243
   ],
   "yaw": 10.4,
   "scale": 2.0,
@@ -1581,9 +1655,9 @@
   "id": "smoke_14",
   "asset": "smoke-plume",
   "position": [
-   -45.895,
-   31.428,
-   -585.437
+   28.229,
+   25.922,
+   -579.432
   ],
   "yaw": 11.2,
   "scale": 2.0,
@@ -1600,12 +1674,12 @@
   "id": "smoke_15",
   "asset": "smoke-plume",
   "position": [
-   61.233,
-   9.0,
-   -551.031
+   -45.895,
+   31.428,
+   -585.437
   ],
   "yaw": 12.0,
-  "scale": 2.2,
+  "scale": 2.0,
   "environment_animation": {
    "type": "scroll",
    "axis": "y",
@@ -1619,9 +1693,9 @@
   "id": "smoke_16",
   "asset": "smoke-plume",
   "position": [
-   88.038,
+   61.233,
    9.0,
-   -686.403
+   -551.031
   ],
   "yaw": 12.8,
   "scale": 2.2,
@@ -1638,12 +1712,12 @@
   "id": "smoke_17",
   "asset": "smoke-plume",
   "position": [
-   568.487,
-   173.475,
-   -598.99
+   88.038,
+   9.0,
+   -686.403
   ],
   "yaw": 13.6,
-  "scale": 10.24,
+  "scale": 2.2,
   "environment_animation": {
    "type": "scroll",
    "axis": "y",
@@ -1657,12 +1731,12 @@
   "id": "smoke_18",
   "asset": "smoke-plume",
   "position": [
-   534.756,
-   172.652,
-   -393.215
+   568.487,
+   173.475,
+   -598.99
   ],
   "yaw": 14.4,
-  "scale": 10.19,
+  "scale": 10.24,
   "environment_animation": {
    "type": "scroll",
    "axis": "y",
@@ -1676,18 +1750,37 @@
   "id": "smoke_19",
   "asset": "smoke-plume",
   "position": [
-   616.358,
-   132.975,
-   -164.157
+   534.756,
+   172.652,
+   -393.215
   ],
   "yaw": 15.2,
-  "scale": 9.96,
+  "scale": 10.19,
   "environment_animation": {
    "type": "scroll",
    "axis": "y",
    "speed": 0.08,
    "distance": 5,
    "phase": 7.53,
+   "min": 0.6
+  }
+ },
+ {
+  "id": "smoke_20",
+  "asset": "smoke-plume",
+  "position": [
+   616.358,
+   132.975,
+   -164.157
+  ],
+  "yaw": 16.0,
+  "scale": 9.96,
+  "environment_animation": {
+   "type": "scroll",
+   "axis": "y",
+   "speed": 0.08,
+   "distance": 5,
+   "phase": 7.9,
    "min": 0.6
   }
  },
@@ -1795,6 +1888,16 @@
   "id": "sparks_10",
   "asset": "ambient-sparks",
   "position": [
+   316.717,
+   4.0,
+   -334.154
+  ],
+  "yaw": 0.0
+ },
+ {
+  "id": "sparks_11",
+  "asset": "ambient-sparks",
+  "position": [
    356.725,
    4.0,
    -352.05
@@ -1802,7 +1905,7 @@
   "yaw": 0.0
  },
  {
-  "id": "sparks_11",
+  "id": "sparks_12",
   "asset": "ambient-sparks",
   "position": [
    368.92,
@@ -1812,7 +1915,7 @@
   "yaw": 0.0
  },
  {
-  "id": "sparks_12",
+  "id": "sparks_13",
   "asset": "ambient-sparks",
   "position": [
    375.198,
@@ -1822,7 +1925,7 @@
   "yaw": 0.0
  },
  {
-  "id": "sparks_13",
+  "id": "sparks_14",
   "asset": "ambient-sparks",
   "position": [
    345.907,
@@ -1832,7 +1935,7 @@
   "yaw": 0.0
  },
  {
-  "id": "sparks_14",
+  "id": "sparks_15",
   "asset": "ambient-sparks",
   "position": [
    338.003,
@@ -1842,7 +1945,7 @@
   "yaw": 0.0
  },
  {
-  "id": "sparks_15",
+  "id": "sparks_16",
   "asset": "ambient-sparks",
   "position": [
    294.548,
@@ -1852,7 +1955,7 @@
   "yaw": 0.0
  },
  {
-  "id": "sparks_16",
+  "id": "sparks_17",
   "asset": "ambient-sparks",
   "position": [
    357.649,
@@ -1862,7 +1965,7 @@
   "yaw": 0.0
  },
  {
-  "id": "sparks_17",
+  "id": "sparks_18",
   "asset": "ambient-sparks",
   "position": [
    337.285,
@@ -1872,7 +1975,7 @@
   "yaw": 0.0
  },
  {
-  "id": "sparks_18",
+  "id": "sparks_19",
   "asset": "ambient-sparks",
   "position": [
    339.468,

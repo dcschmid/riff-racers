@@ -24,7 +24,7 @@ classifies them. Until then the repository ids count.
 | `razorline_riot` | 380 / 24 | `catwalk_cut` 221→263 (18), bridge (Overdrive Deck); `cutline_alley` 279→306 (20) | 25 (Container Kick) | `cut_kicker` on `catwalk_cut` (Riot Gap) | `riot_pit` 341→22, 12 |
 | `cathedral_of_ash` | 394 / 25 | `cloister_cut` 122→145 (12), `broken_gallery` 188→226 (15), bridge | 274, 305 | `gallery_kicker` on `broken_gallery` | `cathedral_pit` 355→15, 12 |
 | `machine_reign` | 282 / 23 | `broken_bridge` 54→81 (7), bridge; `furnace_cut` 111→130 (10); `maintenance_cut` 195→210 (17) | 188 | `bridge_kicker` on `broken_bridge` | `forge_pit` 273→14, 12 |
-| `frostfire_run` | 344 / 23 | `high_road` 70→105 (9), bridge; `hellfire_leap` 145→184 (13), bridge; `glacier_cut` 220→251 (16) | 283 | `leap_kicker` on `hellfire_leap` | `frostfire_pit` 330→14, 12 |
+| `frostfire_run` | 344 / 23 | `high_road` 70→105 (9), bridge; `hellfire_leap` 145→184 (13), bridge; `glacier_cut` 220→251 (16); `lava_vent_bypass` 153→175 (13) | 283 | `leap_kicker` on `hellfire_leap` | `frostfire_pit` 330→14, 12 |
 
 Current numbers: `python3 tools/validation/nav_graph.py`.
 

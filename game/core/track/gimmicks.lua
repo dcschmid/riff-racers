@@ -25,6 +25,8 @@
 -- A grate with `cue` "wind" (Sprint 6 T04-T06, the Stormwalk Connector of Thunderforge) is a crosswind over the deck of a shortcut: the same press cycle, but it stands on a route (`route`, with its own frame
 -- x, y, z, yaw, width) and never on the road, so the road beside it is the free lane. It takes no grip, no steering and no speed: while it is live it carries a kart sideways at `carry` m/s, away from
 -- `side`, as a conveyor belt does, and the driver steers against it. Never a hit: no penalty, no tyre damage.
+-- A grate with `cue` "heat" (Sprint 6 F05-T06, the Lava Vent Bypass of Frostfire Run) stands on a route as well, in its own frame: one half of the lane glows, the other half never does. The hot grate's slots, but
+-- hard ones (grip and top speed .5, traction .25, lateral limit 3.5): a kart that drives through loses its speed and slides wide into the wall of the lane. The AI drives round it (core/ai/special.lua route_obstacles).
 -- A `gate` with a long, slow cycle (Sprint 6 R02-T11, Razorline Riot Cargo Sliders: 28 beats, a 2 s crawl in and a 2.4 s crawl back, `length` 2.4 m) is a cargo container on a rail: the same solid, a stopper to pass in front of or behind.
 -- `sweep` (Sprint 6 I01-T11, Iron Chorus Scaffold Sweeps) is a low light truss on a hub in the shoulder that turns about the vertical: through the cooldown it lies parked along the
 -- barrier (pointing back up the road, a kart fits between it and the wall), on the press cycle it creeps, swings `open` rad out across the marked side lane, holds and swings back.

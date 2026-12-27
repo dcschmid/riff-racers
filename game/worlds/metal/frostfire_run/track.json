@@ -2846,6 +2846,58 @@
    "length": 6.0,
    "penalty": 0.85,
    "push": 3.0
+  },
+  {
+   "id": "vent_heat_1",
+   "node": 157,
+   "side": 1,
+   "offset": 0.0,
+   "reach": 4.0,
+   "width": 4.0,
+   "route": "lava_vent_bypass",
+   "x": 330.658,
+   "y": 6.0,
+   "z": -314.847,
+   "yaw": -3.01506,
+   "kind": "grate",
+   "cue": "heat",
+   "period": 4.286,
+   "telegraph": 1.071,
+   "strike": 0.25,
+   "extended": 1.7,
+   "retract": 0.25,
+   "creep": 0.9,
+   "length": 9.0,
+   "grip": 0.5,
+   "traction": 0.25,
+   "lat": 3.5,
+   "speed": 0.5
+  },
+  {
+   "id": "vent_heat_2",
+   "node": 172,
+   "side": -1,
+   "offset": 2.143,
+   "reach": 4.0,
+   "width": 4.0,
+   "route": "lava_vent_bypass",
+   "x": 334.235,
+   "y": 6.0,
+   "z": -338.059,
+   "yaw": 3.13723,
+   "kind": "grate",
+   "cue": "heat",
+   "period": 4.286,
+   "telegraph": 1.071,
+   "strike": 0.25,
+   "extended": 1.7,
+   "retract": 0.25,
+   "creep": 0.9,
+   "length": 9.0,
+   "grip": 0.5,
+   "traction": 0.25,
+   "lat": 3.5,
+   "speed": 0.5
   }
  ],
  "pulse_lanes": [],
@@ -3333,6 +3385,138 @@
     "width": 6.0
    },
    "start_lane": -7.0
+  },
+  {
+   "id": "lava_vent_bypass",
+   "name": "LAVA VENT BYPASS",
+   "node": 153,
+   "exit_node": 175,
+   "width": 8.0,
+   "points": [
+    {
+     "x": 350.714,
+     "z": -296.55,
+     "y": 6.0,
+     "speed": 24.0
+    },
+    {
+     "x": 342.076,
+     "z": -301.588,
+     "y": 6.0,
+     "speed": 24.0
+    },
+    {
+     "x": 337.948,
+     "z": -304.785,
+     "y": 6.0,
+     "speed": 24.0
+    },
+    {
+     "x": 334.787,
+     "z": -308.941,
+     "y": 6.0,
+     "speed": 24.0
+    },
+    {
+     "x": 332.81,
+     "z": -313.773,
+     "y": 6.0,
+     "speed": 24.0
+    },
+    {
+     "x": 332.151,
+     "z": -318.952,
+     "y": 6.0,
+     "speed": 24.0
+    },
+    {
+     "x": 332.184,
+     "z": -326.519,
+     "y": 6.0,
+     "speed": 24.0
+    },
+    {
+     "x": 332.217,
+     "z": -334.086,
+     "y": 6.0,
+     "speed": 24.0
+    },
+    {
+     "x": 332.25,
+     "z": -341.652,
+     "y": 6.0,
+     "speed": 24.0
+    },
+    {
+     "x": 332.283,
+     "z": -349.219,
+     "y": 6.0,
+     "speed": 24.0
+    },
+    {
+     "x": 333.081,
+     "z": -354.441,
+     "y": 6.0,
+     "speed": 24.0
+    },
+    {
+     "x": 335.361,
+     "z": -359.206,
+     "y": 6.0,
+     "speed": 24.0
+    },
+    {
+     "x": 337.856,
+     "z": -361.935,
+     "y": 6.0,
+     "speed": 24.0
+    },
+    {
+     "x": 343.468,
+     "z": -365.8,
+     "y": 6.0,
+     "speed": 24.0
+    },
+    {
+     "x": 351.312,
+     "z": -369.009,
+     "y": 6.0,
+     "speed": 24.0
+    }
+   ],
+   "entry_gate": 13,
+   "kind": "corridor",
+   "timeout": 14,
+   "exit_strength": 6,
+   "exit_duration": 0.8,
+   "reward": "vents",
+   "label": "LAVA VENT BYPASS",
+   "ai_trait": "risk_tolerance",
+   "ai_hint": {
+    "time_gain": 0.9
+   },
+   "entry_width": 11.0,
+   "entry_u": 0.8,
+   "confirm_gate": 5,
+   "exit_width": 13.0,
+   "wall_penalty": {
+    "min_severity": 3.0,
+    "speed_factor": 0.2,
+    "cooldown": 1.0
+   },
+   "openings": [
+    {
+     "side": -1,
+     "from": 154,
+     "to": 157
+    },
+    {
+     "side": -1,
+     "from": 171,
+     "to": 174
+    }
+   ],
+   "start_lane": -6.5
   }
  ],
  "respawns": [
@@ -3462,8 +3646,8 @@
    "kind": "interval"
   },
   {
-   "id": "respawn_152",
-   "node": 152,
+   "id": "respawn_153",
+   "node": 153,
    "kind": "leap_mid"
   },
   {
@@ -9667,6 +9851,186 @@
    "id": "mouth_wall_14",
    "asset": "assets/processed/metal/ff-barrier-a.glb",
    "position": {
+    "x": 346.074,
+    "y": 6.0,
+    "z": -306.85
+   },
+   "yaw": -1.9679,
+   "scale": [
+    1.0,
+    1.0,
+    1.171
+   ],
+   "collision_boxes": [
+    {
+     "id": "body",
+     "position": {
+      "x": 0.0,
+      "y": 0.65,
+      "z": 0.0
+     },
+     "size": [
+      0.5,
+      1.5,
+      5.571
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mouth_wall_15",
+   "asset": "assets/processed/metal/ff-barrier-a.glb",
+   "position": {
+    "x": 341.729,
+    "y": 6.0,
+    "z": -307.973
+   },
+   "yaw": -1.837,
+   "scale": [
+    1.0,
+    1.0,
+    0.183
+   ],
+   "collision_boxes": [
+    {
+     "id": "body",
+     "position": {
+      "x": 0.0,
+      "y": 0.65,
+      "z": 0.0
+     },
+     "size": [
+      0.5,
+      1.5,
+      1.123
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mouth_wall_16",
+   "asset": "assets/processed/metal/ff-barrier-a.glb",
+   "position": {
+    "x": 326.256,
+    "y": 6.0,
+    "z": -309.98
+   },
+   "yaw": -1.7453,
+   "scale": [
+    1.0,
+    1.0,
+    1.49
+   ],
+   "collision_boxes": [
+    {
+     "id": "body",
+     "position": {
+      "x": 0.0,
+      "y": 0.65,
+      "z": 0.0
+     },
+     "size": [
+      0.5,
+      1.5,
+      7.007
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mouth_wall_17",
+   "asset": "assets/processed/metal/ff-barrier-a.glb",
+   "position": {
+    "x": 328.799,
+    "y": 6.0,
+    "z": -360.96
+   },
+   "yaw": 1.6057,
+   "scale": [
+    1.0,
+    1.0,
+    1.035
+   ],
+   "collision_boxes": [
+    {
+     "id": "body",
+     "position": {
+      "x": 0.0,
+      "y": 0.65,
+      "z": 0.0
+     },
+     "size": [
+      0.5,
+      1.5,
+      4.956
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mouth_wall_18",
+   "asset": "assets/processed/metal/ff-barrier-a.glb",
+   "position": {
+    "x": 345.492,
+    "y": 6.0,
+    "z": -361.343
+   },
+   "yaw": 1.6973,
+   "scale": [
+    1.0,
+    1.0,
+    0.125
+   ],
+   "collision_boxes": [
+    {
+     "id": "body",
+     "position": {
+      "x": 0.0,
+      "y": 0.65,
+      "z": 0.0
+     },
+     "size": [
+      0.5,
+      1.5,
+      0.862
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mouth_wall_19",
+   "asset": "assets/processed/metal/ff-barrier-a.glb",
+   "position": {
+    "x": 349.757,
+    "y": 6.0,
+    "z": -361.821
+   },
+   "yaw": 1.8282,
+   "scale": [
+    1.0,
+    1.0,
+    1.171
+   ],
+   "collision_boxes": [
+    {
+     "id": "body",
+     "position": {
+      "x": 0.0,
+      "y": 0.65,
+      "z": 0.0
+     },
+     "size": [
+      0.5,
+      1.5,
+      5.571
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mouth_wall_20",
+   "asset": "assets/processed/metal/ff-barrier-a.glb",
+   "position": {
     "x": -16.0,
     "y": 0.0,
     "z": 119.634
@@ -9694,7 +10058,7 @@
    ]
   },
   {
-   "id": "mouth_wall_15",
+   "id": "mouth_wall_21",
    "asset": "assets/processed/metal/ff-barrier-a.glb",
    "position": {
     "x": -16.0,
@@ -9724,7 +10088,7 @@
    ]
   },
   {
-   "id": "mouth_wall_16",
+   "id": "mouth_wall_22",
    "asset": "assets/processed/metal/ff-barrier-a.glb",
    "position": {
     "x": -18.44,
@@ -9754,7 +10118,7 @@
    ]
   },
   {
-   "id": "mouth_wall_17",
+   "id": "mouth_wall_23",
    "asset": "assets/processed/metal/ff-barrier-a.glb",
    "position": {
     "x": -18.06,
@@ -10147,6 +10511,66 @@
    "id": "mouth_link_13",
    "asset": "assets/processed/metal/ff-barrier-a.glb",
    "position": {
+    "x": 349.244,
+    "y": 6.0,
+    "z": -305.745
+   },
+   "yaw": 1.4549,
+   "scale": [
+    1.0,
+    1.0,
+    0.397
+   ],
+   "collision_boxes": [
+    {
+     "id": "body",
+     "position": {
+      "x": 0.0,
+      "y": 0.65,
+      "z": 0.0
+     },
+     "size": [
+      0.5,
+      1.5,
+      2.088
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mouth_link_14",
+   "asset": "assets/processed/metal/ff-barrier-a.glb",
+   "position": {
+    "x": 353.018,
+    "y": 6.0,
+    "z": -362.464
+   },
+   "yaw": 1.5315,
+   "scale": [
+    1.0,
+    1.0,
+    0.384
+   ],
+   "collision_boxes": [
+    {
+     "id": "body",
+     "position": {
+      "x": 0.0,
+      "y": 0.65,
+      "z": 0.0
+     },
+     "size": [
+      0.5,
+      1.5,
+      2.027
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mouth_link_15",
+   "asset": "assets/processed/metal/ff-barrier-a.glb",
+   "position": {
     "x": -16.0,
     "y": 0.0,
     "z": 119.834
@@ -10174,7 +10598,7 @@
    ]
   },
   {
-   "id": "mouth_link_14",
+   "id": "mouth_link_16",
    "asset": "assets/processed/metal/ff-barrier-a.glb",
    "position": {
     "x": -15.875,
@@ -10204,7 +10628,7 @@
    ]
   },
   {
-   "id": "mouth_link_15",
+   "id": "mouth_link_17",
    "asset": "assets/processed/metal/ff-barrier-a.glb",
    "position": {
     "x": -17.9,
@@ -10232,6 +10656,181 @@
      ]
     }
    ]
+  },
+  {
+   "id": "vent_funnel_1",
+   "asset": "assets/processed/metal/ff-barrier-a.glb",
+   "position": {
+    "x": 366.32,
+    "y": 6.0,
+    "z": -293.381
+   },
+   "yaw": -2.0475,
+   "scale": [
+    1.0,
+    1.0,
+    0.959
+   ],
+   "collision_boxes": [
+    {
+     "id": "body",
+     "position": {
+      "x": 0.0,
+      "y": 0.65,
+      "z": 0.0
+     },
+     "size": [
+      0.5,
+      1.5,
+      4.613
+     ]
+    }
+   ]
+  },
+  {
+   "id": "vent_funnel_2",
+   "asset": "assets/processed/metal/ff-barrier-a.glb",
+   "position": {
+    "x": 362.487,
+    "y": 6.0,
+    "z": -295.36
+   },
+   "yaw": -2.0475,
+   "scale": [
+    1.0,
+    1.0,
+    0.959
+   ],
+   "collision_boxes": [
+    {
+     "id": "body",
+     "position": {
+      "x": 0.0,
+      "y": 0.65,
+      "z": 0.0
+     },
+     "size": [
+      0.5,
+      1.5,
+      4.613
+     ]
+    }
+   ]
+  },
+  {
+   "id": "vent_funnel_3",
+   "asset": "assets/processed/metal/ff-barrier-a.glb",
+   "position": {
+    "x": 358.654,
+    "y": 6.0,
+    "z": -297.339
+   },
+   "yaw": -2.0475,
+   "scale": [
+    1.0,
+    1.0,
+    0.959
+   ],
+   "collision_boxes": [
+    {
+     "id": "body",
+     "position": {
+      "x": 0.0,
+      "y": 0.65,
+      "z": 0.0
+     },
+     "size": [
+      0.5,
+      1.5,
+      4.613
+     ]
+    }
+   ]
+  },
+  {
+   "id": "vent_funnel_4",
+   "asset": "assets/processed/metal/ff-barrier-a.glb",
+   "position": {
+    "x": 354.822,
+    "y": 6.0,
+    "z": -299.318
+   },
+   "yaw": -2.0475,
+   "scale": [
+    1.0,
+    1.0,
+    0.959
+   ],
+   "collision_boxes": [
+    {
+     "id": "body",
+     "position": {
+      "x": 0.0,
+      "y": 0.65,
+      "z": 0.0
+     },
+     "size": [
+      0.5,
+      1.5,
+      4.613
+     ]
+    }
+   ]
+  },
+  {
+   "id": "vent_causeway_1",
+   "asset": "assets/processed/metal/ff-vent-causeway.glb",
+   "position": {
+    "x": 332.217,
+    "y": 6.0,
+    "z": -334.086
+   },
+   "yaw": 3.1372
+  },
+  {
+   "id": "lava_kettle_1",
+   "asset": "assets/processed/metal/ff-lava-kettle.glb",
+   "position": {
+    "x": 316.717,
+    "y": 0.0,
+    "z": -334.154
+   },
+   "yaw": 3.1372
+  },
+  {
+   "id": "vent_lavafall_1",
+   "asset": "assets/processed/metal/ff-lavafall-b.glb",
+   "position": {
+    "x": 354.182,
+    "y": 0.0,
+    "z": -325.99
+   },
+   "yaw": 4.708,
+   "scale": [
+    1.5,
+    1.2,
+    1.5
+   ]
+  },
+  {
+   "id": "vent_heat_1_plate_1",
+   "asset": "assets/processed/metal/ff-vent-heat.glb",
+   "position": {
+    "x": 330.856,
+    "y": 6.0,
+    "z": -314.872
+   },
+   "yaw": -3.0151
+  },
+  {
+   "id": "vent_heat_2_plate_1",
+   "asset": "assets/processed/metal/ff-vent-heat.glb",
+   "position": {
+    "x": 334.035,
+    "y": 6.0,
+    "z": -338.06
+   },
+   "yaw": 3.1372
   },
   {
    "id": "rift_lava_1",
@@ -10309,36 +10908,6 @@
    ]
   },
   {
-   "id": "lavafall_2",
-   "asset": "assets/processed/metal/ff-lavafall-b.glb",
-   "position": {
-    "x": 328.384,
-    "y": 0.0,
-    "z": -336.727
-   },
-   "yaw": -0.384,
-   "scale": [
-    1.5,
-    1.2,
-    1.5
-   ]
-  },
-  {
-   "id": "rift_boulder_2",
-   "asset": "assets/processed/metal/ff-boulder-c.glb",
-   "position": {
-    "x": 334.326,
-    "y": 0.0,
-    "z": -330.534
-   },
-   "yaw": 2.7,
-   "scale": [
-    3.0,
-    3.0,
-    3.0
-   ]
-  },
-  {
    "id": "rift_boulder_3",
    "asset": "assets/processed/metal/ff-boulder-c.glb",
    "position": {
@@ -10354,7 +10923,7 @@
    ]
   },
   {
-   "id": "lavafall_3",
+   "id": "lavafall_2",
    "asset": "assets/processed/metal/ff-lavafall-b.glb",
    "position": {
     "x": 382.106,
@@ -12212,16 +12781,6 @@
    "id": "rune_post_46",
    "asset": "assets/processed/metal/ff-rune-post-b.glb",
    "position": {
-    "x": 308.403,
-    "y": 6.0,
-    "z": -339.954
-   },
-   "yaw": 4.4331
-  },
-  {
-   "id": "rune_post_47",
-   "asset": "assets/processed/metal/ff-rune-post-b.glb",
-   "position": {
     "x": 317.375,
     "y": 6.0,
     "z": -385.414
@@ -12229,7 +12788,7 @@
    "yaw": 0.2443
   },
   {
-   "id": "rune_post_48",
+   "id": "rune_post_47",
    "asset": "assets/processed/metal/ff-rune-post-b.glb",
    "position": {
     "x": 324.294,
@@ -12239,7 +12798,7 @@
    "yaw": 3.3859
   },
   {
-   "id": "rune_post_49",
+   "id": "rune_post_48",
    "asset": "assets/processed/metal/ff-rune-post-b.glb",
    "position": {
     "x": 348.927,
@@ -12249,7 +12808,7 @@
    "yaw": 0.6501
   },
   {
-   "id": "rune_post_50",
+   "id": "rune_post_49",
    "asset": "assets/processed/metal/ff-rune-post-b.glb",
    "position": {
     "x": 369.265,
@@ -12259,7 +12818,7 @@
    "yaw": 3.7917
   },
   {
-   "id": "rune_post_51",
+   "id": "rune_post_50",
    "asset": "assets/processed/metal/ff-rune-post-b.glb",
    "position": {
     "x": 355.429,
@@ -12269,7 +12828,7 @@
    "yaw": 1.501
   },
   {
-   "id": "rune_post_52",
+   "id": "rune_post_51",
    "asset": "assets/processed/metal/ff-rune-post-b.glb",
    "position": {
     "x": 394.932,
@@ -12279,7 +12838,7 @@
    "yaw": 4.6426
   },
   {
-   "id": "rune_post_53",
+   "id": "rune_post_52",
    "asset": "assets/processed/metal/ff-rune-post-b.glb",
    "position": {
     "x": 362.18,
@@ -12289,7 +12848,7 @@
    "yaw": -4.7108
   },
   {
-   "id": "rune_post_54",
+   "id": "rune_post_53",
    "asset": "assets/processed/metal/ff-rune-post-b.glb",
    "position": {
     "x": 392.78,
@@ -12299,7 +12858,7 @@
    "yaw": -1.5692
   },
   {
-   "id": "rune_post_55",
+   "id": "rune_post_54",
    "asset": "assets/processed/metal/ff-rune-post-b.glb",
    "position": {
     "x": 352.434,
@@ -12309,7 +12868,7 @@
    "yaw": -4.1396
   },
   {
-   "id": "rune_post_56",
+   "id": "rune_post_55",
    "asset": "assets/processed/metal/ff-rune-post-b.glb",
    "position": {
     "x": 378.15,
@@ -12319,7 +12878,7 @@
    "yaw": -0.998
   },
   {
-   "id": "rune_post_57",
+   "id": "rune_post_56",
    "asset": "assets/processed/metal/ff-rune-post-b.glb",
    "position": {
     "x": 328.428,
@@ -12329,7 +12888,7 @@
    "yaw": -3.5684
   },
   {
-   "id": "rune_post_58",
+   "id": "rune_post_57",
    "asset": "assets/processed/metal/ff-rune-post-b.glb",
    "position": {
     "x": 341.095,
@@ -12339,7 +12898,7 @@
    "yaw": -0.4268
   },
   {
-   "id": "rune_post_59",
+   "id": "rune_post_58",
    "asset": "assets/processed/metal/ff-rune-post-b.glb",
    "position": {
     "x": 281.384,
@@ -12349,7 +12908,7 @@
    "yaw": -3.2114
   },
   {
-   "id": "rune_post_60",
+   "id": "rune_post_59",
    "asset": "assets/processed/metal/ff-rune-post-b.glb",
    "position": {
     "x": 239.173,
@@ -12359,7 +12918,7 @@
    "yaw": -3.5256
   },
   {
-   "id": "rune_post_61",
+   "id": "rune_post_60",
    "asset": "assets/processed/metal/ff-rune-post-b.glb",
    "position": {
     "x": 251.636,
@@ -12369,7 +12928,7 @@
    "yaw": -0.384
   },
   {
-   "id": "rune_post_62",
+   "id": "rune_post_61",
    "asset": "assets/processed/metal/ff-rune-post-b.glb",
    "position": {
     "x": 208.134,
@@ -12379,7 +12938,7 @@
    "yaw": -3.303
   },
   {
-   "id": "rune_post_63",
+   "id": "rune_post_62",
    "asset": "assets/processed/metal/ff-rune-post-b.glb",
    "position": {
     "x": 213.793,
@@ -12389,7 +12948,7 @@
    "yaw": -0.1614
   },
   {
-   "id": "rune_post_64",
+   "id": "rune_post_63",
    "asset": "assets/processed/metal/ff-rune-post-b.glb",
    "position": {
     "x": 184.024,
@@ -12399,7 +12958,7 @@
    "yaw": -2.6783
   },
   {
-   "id": "rune_post_65",
+   "id": "rune_post_64",
    "asset": "assets/processed/metal/ff-rune-post-b.glb",
    "position": {
     "x": 170.796,
@@ -12409,7 +12968,7 @@
    "yaw": 0.4633
   },
   {
-   "id": "rune_post_66",
+   "id": "rune_post_65",
    "asset": "assets/processed/metal/ff-rune-post-a.glb",
    "position": {
     "x": 132.275,
@@ -12419,7 +12978,7 @@
    "yaw": -3.8683
   },
   {
-   "id": "rune_post_67",
+   "id": "rune_post_66",
    "asset": "assets/processed/metal/ff-rune-post-a.glb",
    "position": {
     "x": 151.942,
@@ -12429,7 +12988,7 @@
    "yaw": -0.7267
   },
   {
-   "id": "rune_post_68",
+   "id": "rune_post_67",
    "asset": "assets/processed/metal/ff-rune-post-a.glb",
    "position": {
     "x": 117.873,
@@ -12439,7 +12998,7 @@
    "yaw": 1.5403
   },
   {
-   "id": "rune_post_69",
+   "id": "rune_post_68",
    "asset": "assets/processed/metal/ff-rune-post-a.glb",
    "position": {
     "x": 148.159,
@@ -12449,7 +13008,7 @@
    "yaw": 4.6818
   },
   {
-   "id": "rune_post_70",
+   "id": "rune_post_69",
    "asset": "assets/processed/metal/ff-rune-post-a.glb",
    "position": {
     "x": 105.104,
@@ -12459,7 +13018,7 @@
    "yaw": -3.6303
   },
   {
-   "id": "rune_post_71",
+   "id": "rune_post_70",
    "asset": "assets/processed/metal/ff-rune-post-a.glb",
    "position": {
     "x": 121.752,
@@ -12469,7 +13028,7 @@
    "yaw": -0.4887
   },
   {
-   "id": "rune_post_72",
+   "id": "rune_post_71",
    "asset": "assets/processed/metal/ff-rune-post-a.glb",
    "position": {
     "x": 74.629,
@@ -12479,7 +13038,7 @@
    "yaw": -3.4208
   },
   {
-   "id": "rune_post_73",
+   "id": "rune_post_72",
    "asset": "assets/processed/metal/ff-rune-post-a.glb",
    "position": {
     "x": 83.063,
@@ -12489,7 +13048,7 @@
    "yaw": -0.2793
   },
   {
-   "id": "rune_post_74",
+   "id": "rune_post_73",
    "asset": "assets/processed/metal/ff-rune-post-a.glb",
    "position": {
     "x": 44.211,
@@ -12499,7 +13058,7 @@
    "yaw": -2.966
   },
   {
-   "id": "rune_post_75",
+   "id": "rune_post_74",
    "asset": "assets/processed/metal/ff-rune-post-a.glb",
    "position": {
     "x": 38.428,
@@ -12509,7 +13068,7 @@
    "yaw": 0.1756
   },
   {
-   "id": "rune_post_76",
+   "id": "rune_post_75",
    "asset": "assets/processed/metal/ff-rune-post-a.glb",
    "position": {
     "x": 21.752,
@@ -12519,7 +13078,7 @@
    "yaw": -2.2787
   },
   {
-   "id": "rune_post_77",
+   "id": "rune_post_76",
    "asset": "assets/processed/metal/ff-rune-post-a.glb",
    "position": {
     "x": -4.724,
@@ -12529,7 +13088,7 @@
    "yaw": 0.8628
   },
   {
-   "id": "rune_post_78",
+   "id": "rune_post_77",
    "asset": "assets/processed/metal/ff-rune-post-a.glb",
    "position": {
     "x": 8.287,
@@ -12539,7 +13098,7 @@
    "yaw": -1.6406
   },
   {
-   "id": "rune_post_79",
+   "id": "rune_post_78",
    "asset": "assets/processed/metal/ff-rune-post-a.glb",
    "position": {
     "x": -28.223,
@@ -12549,7 +13108,7 @@
    "yaw": 1.501
   },
   {
-   "id": "rune_post_80",
+   "id": "rune_post_79",
    "asset": "assets/processed/metal/ff-rune-post-a.glb",
    "position": {
     "x": 9.818,
@@ -12559,7 +13118,7 @@
    "yaw": -1.3963
   },
   {
-   "id": "rune_post_81",
+   "id": "rune_post_80",
    "asset": "assets/processed/metal/ff-rune-post-a.glb",
    "position": {
     "x": -26.226,
@@ -12569,7 +13128,7 @@
    "yaw": 1.7453
   },
   {
-   "id": "rune_post_82",
+   "id": "rune_post_81",
    "asset": "assets/processed/metal/ff-rune-post-a.glb",
    "position": {
     "x": -12.118,
@@ -12579,7 +13138,7 @@
    "yaw": 1.947
   },
   {
-   "id": "rune_post_83",
+   "id": "rune_post_82",
    "asset": "assets/processed/metal/ff-rune-post-a.glb",
    "position": {
     "x": 19.214,
@@ -12589,7 +13148,7 @@
    "yaw": -1.8832
   },
   {
-   "id": "rune_post_84",
+   "id": "rune_post_83",
    "asset": "assets/processed/metal/ff-rune-post-a.glb",
    "position": {
     "x": -13.712,
@@ -12599,7 +13158,7 @@
    "yaw": 1.2584
   },
   {
-   "id": "rune_post_85",
+   "id": "rune_post_84",
    "asset": "assets/processed/metal/ff-rune-post-a.glb",
    "position": {
     "x": 20.246,
@@ -12609,7 +13168,7 @@
    "yaw": -1.2235
   },
   {
-   "id": "rune_post_86",
+   "id": "rune_post_85",
    "asset": "assets/processed/metal/ff-rune-post-a.glb",
    "position": {
     "x": -12.288,
@@ -12619,7 +13178,7 @@
    "yaw": 1.9181
   },
   {
-   "id": "rune_post_87",
+   "id": "rune_post_86",
    "asset": "assets/processed/metal/ff-rune-post-a.glb",
    "position": {
     "x": 31.834,
@@ -12629,7 +13188,7 @@
    "yaw": -1.4464
   },
   {
-   "id": "rune_post_88",
+   "id": "rune_post_87",
    "asset": "assets/processed/metal/ff-rune-post-a.glb",
    "position": {
     "x": -2.499,
@@ -12639,7 +13198,7 @@
    "yaw": 1.6952
   },
   {
-   "id": "rune_post_89",
+   "id": "rune_post_88",
    "asset": "assets/processed/metal/ff-rune-post-a.glb",
    "position": {
     "x": 20.635,
@@ -12649,7 +13208,7 @@
    "yaw": -1.7802
   },
   {
-   "id": "rune_post_90",
+   "id": "rune_post_89",
    "asset": "assets/processed/metal/ff-rune-post-a.glb",
    "position": {
     "x": -13.209,
@@ -13060,21 +13619,6 @@
   },
   {
    "id": "wall_fire_6",
-   "asset": "assets/processed/metal/ff-basalt-wall-c.glb",
-   "position": {
-    "x": 327.795,
-    "y": 0.0,
-    "z": -327.987
-   },
-   "yaw": -0.1745,
-   "scale": [
-    1.0,
-    0.5764966740576496,
-    1.0
-   ]
-  },
-  {
-   "id": "wall_fire_7",
    "asset": "assets/processed/metal/ff-basalt-wall-a.glb",
    "position": {
     "x": 299.123,
@@ -13089,7 +13633,7 @@
    ]
   },
   {
-   "id": "wall_fire_8",
+   "id": "wall_fire_7",
    "asset": "assets/processed/metal/ff-basalt-wall-c.glb",
    "position": {
     "x": 342.604,
@@ -13104,7 +13648,7 @@
    ]
   },
   {
-   "id": "wall_fire_9",
+   "id": "wall_fire_8",
    "asset": "assets/processed/metal/ff-basalt-wall-c.glb",
    "position": {
     "x": 410.64,
@@ -13119,7 +13663,7 @@
    ]
   },
   {
-   "id": "wall_fire_10",
+   "id": "wall_fire_9",
    "asset": "assets/processed/metal/ff-basalt-wall-b.glb",
    "position": {
     "x": 400.748,
@@ -13134,7 +13678,7 @@
    ]
   },
   {
-   "id": "wall_fire_11",
+   "id": "wall_fire_10",
    "asset": "assets/processed/metal/ff-basalt-wall-c.glb",
    "position": {
     "x": 347.041,
@@ -13149,7 +13693,7 @@
    ]
   },
   {
-   "id": "wall_fire_12",
+   "id": "wall_fire_11",
    "asset": "assets/processed/metal/ff-basalt-wall-c.glb",
    "position": {
     "x": 382.039,
@@ -13164,7 +13708,7 @@
    ]
   },
   {
-   "id": "wall_fire_13",
+   "id": "wall_fire_12",
    "asset": "assets/processed/metal/ff-basalt-wall-c.glb",
    "position": {
     "x": 255.115,
@@ -13179,7 +13723,7 @@
    ]
   },
   {
-   "id": "wall_fire_14",
+   "id": "wall_fire_13",
    "asset": "assets/processed/metal/ff-basalt-wall-c.glb",
    "position": {
     "x": 250.063,
@@ -13194,7 +13738,7 @@
    ]
   },
   {
-   "id": "wall_fire_15",
+   "id": "wall_fire_14",
    "asset": "assets/processed/metal/ff-basalt-wall-a.glb",
    "position": {
     "x": 221.424,
@@ -13239,7 +13783,7 @@
    ]
   },
   {
-   "id": "wall_fire_16",
+   "id": "wall_fire_15",
    "asset": "assets/processed/metal/ff-basalt-wall-a.glb",
    "position": {
     "x": 101.961,
@@ -13254,7 +13798,7 @@
    ]
   },
   {
-   "id": "wall_fire_17",
+   "id": "wall_fire_16",
    "asset": "assets/processed/metal/ff-basalt-wall-a.glb",
    "position": {
     "x": 109.553,
@@ -13284,7 +13828,7 @@
    ]
   },
   {
-   "id": "wall_fire_18",
+   "id": "wall_fire_17",
    "asset": "assets/processed/metal/ff-basalt-wall-c.glb",
    "position": {
     "x": 67.036,
@@ -13299,7 +13843,7 @@
    ]
   },
   {
-   "id": "wall_fire_19",
+   "id": "wall_fire_18",
    "asset": "assets/processed/metal/ff-basalt-wall-c.glb",
    "position": {
     "x": 39.049,
@@ -19121,7 +19665,9 @@
   "glacier_exit": 251,
   "summit": 284,
   "descent_end": 318,
-  "last_corner": 329
+  "last_corner": 329,
+  "vent_entry": 153,
+  "vent_exit": 175
  },
  "assets": [
   "assets/processed/metal/ff-banner-a.glb",
@@ -19178,6 +19724,7 @@
   "assets/processed/metal/ff-icefall-grand.glb",
   "assets/processed/metal/ff-iceglow-wall-a.glb",
   "assets/processed/metal/ff-landing-light.glb",
+  "assets/processed/metal/ff-lava-kettle.glb",
   "assets/processed/metal/ff-lava-pool-a.glb",
   "assets/processed/metal/ff-lava-pool-b.glb",
   "assets/processed/metal/ff-lava-pool-c.glb",
@@ -19253,7 +19800,9 @@
   "assets/processed/metal/ff-trestle.glb",
   "assets/processed/metal/ff-valhalla-arch.glb",
   "assets/processed/metal/ff-valhalla-hall.glb",
+  "assets/processed/metal/ff-vent-causeway.glb",
   "assets/processed/metal/ff-vent-grate.glb",
+  "assets/processed/metal/ff-vent-heat.glb",
   "assets/processed/metal/ff-vent-stack.glb",
   "assets/processed/metal/ff-volcano-a.glb",
   "assets/processed/metal/ff-volcano-b.glb",

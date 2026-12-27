@@ -8,7 +8,7 @@ return {
     music={bpm=140,beats_per_section=16,
         sections={"intro","verse","chorus","solo","final_chorus","outro"}},
     camera={snap_distance=30,jump_follow=6},
-    groove={routes={high_road=20,leap=26,glacier=18}},
+    groove={routes={high_road=20,leap=26,glacier=18,vents=18}},
     audio=overlay.replace(require "game.content.audio.worlds.frostfire_run"),
     environment={
         sky={.20,.17,.30},

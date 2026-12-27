@@ -224,6 +224,31 @@ def check_wind(h, track, need):
          f'{name}: the wind ends at least 10 m before the ramp of its route (with 4 m a kart that steered against the gust took off sideways and missed the landing, Sprint 6 T04-T12)')
 
 
+def check_heat(h, track, need):
+    """A heat field (a grate with cue `heat`, Sprint 6 F05-T06) stands on a walled shortcut in its own frame, covers one side of the lane from the wall on and leaves the other side free: its price is high (`speed` down to
+    .5), so there must always be a way past it, 3 m and more for a kart 1.7 m wide. It never reaches the main road."""
+    name = h.get('id')
+    numbers = ('x', 'y', 'z', 'yaw', 'width', 'length', 'reach')
+    if not all(isinstance(h.get(k), (int, float)) and not isinstance(h.get(k), bool) and math.isfinite(h[k]) for k in numbers):
+        need(False, f'{name}: a heat field needs its own frame (x, y, z, yaw, width, length)')
+        return
+    need(h.get('carry') is None, f'{name}: a heat field carries nobody')
+    route = next((r for r in track.get('shortcuts', []) if r['id'] == h.get('route')), None)
+    need(route is not None, f'{name}: a heat field stands on a shortcut (`route`)')
+    if route is None:
+        return
+    fx, fz = math.sin(h['yaw']), math.cos(h['yaw'])
+    need(h['width'] == h['reach'], f'{name}: a heat field is as wide as it reaches (width = reach)')
+    for along in (-h['length'] / 2, 0, h['length'] / 2):
+        x, z = h['x'] + fx * along, h['z'] + fz * along
+        off, deck, air = min(route_distance(route, x, z))
+        need(not air and route['width'] / 2 + off - h['width'] / 2 >= 3.0, f'{name}: beside the heat field {route["id"]} leaves less than 3 m of its lane free')
+        need(route['width'] / 2 - off - h['width'] / 2 <= .85, f'{name}: between the heat field and the wall of {route["id"]} there is room to slip past on the wrong side')
+        need(abs(deck - h['y']) <= .5, f'{name}: the heat field is not at the height of the lane')
+        for side in (-1, 1):
+            need(road_distance(track, x + fz * side * h['width'] / 2, z - fx * side * h['width'] / 2) >= 1.5, f'{name}: the heat field reaches the main road')
+
+
 def route_distance(route, x, z):
     """[(distance, deck height, airborne)] of a point to every segment of a route."""
     for a, b in zip(route['points'], route['points'][1:]):
@@ -301,8 +326,10 @@ def check(track, collider_count=None):
             # a hot grate (Sprint 6 I01-T10) is a surface, never a solid or a hit: its cost is a grip and traction loss while it is live (a forge grate's, I01-T12: a steering lock), so its fairness is the burst's timing
             # and multipliers that leave a kart drivable (no stop, no reset)
             need(h.get('penalty') is None and h.get('push') is None, f'{name}: a grate is a surface: no penalty, no push')
-            need(h.get('cue') in (None, 'forge', 'gravel', 'rivets', 'fog', 'drips', 'wind', 'steam'), f'{name}: unknown grate cue (none = a hot grate, forge = a forge grate, gravel = a gravel field, rivets = a field of deck seams, fog = a bank of stage fog, drips = wet flagstones, steam = the wet edge under a steam vent, wind = a crosswind on a shortcut)')
-            need((h.get('cue') == 'wind') == bool(h.get('route')), f'{name}: only a wind stands on a route')
+            need(h.get('cue') in (None, 'forge', 'gravel', 'rivets', 'fog', 'drips', 'wind', 'steam', 'heat'), f'{name}: unknown grate cue (heat = a hot field on a shortcut, none = a hot grate, forge = a forge grate, gravel = a gravel field, rivets = a field of deck seams, fog = a bank of stage fog, drips = wet flagstones, steam = the wet edge under a steam vent, wind = a crosswind on a shortcut)')
+            need((h.get('cue') in ('wind', 'heat')) == bool(h.get('route')), f'{name}: only a wind and a heat field stand on a route')
+            if h.get('cue') == 'heat':
+                check_heat(h, track, need)
             if h.get('cue') == 'wind':
                 check_wind(h, track, need)
             elif h.get('cue') == 'forge':
@@ -313,10 +340,11 @@ def check(track, collider_count=None):
                 need(isinstance(h.get('steer'), (int, float)) and .3 <= h['steer'] <= .7, f'{name}: forge grate steer must be .3-.7 (a lock that still holds a line)')
             else:
                 need(isinstance(h.get('grip'), (int, float)) and .5 <= h['grip'] < 1, f'{name}: grate grip must be .5-<1 (a kart on it must stay drivable)')
-                need(isinstance(h.get('traction'), (int, float)) and .5 <= h['traction'] <= 1, f'{name}: grate traction must be .5-1')
+                least = .25 if h.get('cue') == 'heat' else .5        # a heat field lies on a shortcut nobody has to take and leaves half of its lane free (check_heat): it may cost more than a grate on the road, which everybody meets
+                need(isinstance(h.get('traction'), (int, float)) and least <= h['traction'] <= 1, f'{name}: grate traction must be .5-1 (.25-1 for a heat field)')
                 need(isinstance(h.get('steer', 1), (int, float)) and .8 <= h.get('steer', 1) <= 1.25, f'{name}: grate steer must be .8-1.25')
-            need(h.get('lat') is None or (isinstance(h['lat'], (int, float)) and 5 <= h['lat'] <= 12), f'{name}: grate lateral limit must be 5-12 m/s^2 (a kart must still take the bend)')
-            need(isinstance(h.get('speed', 1), (int, float)) and .8 <= h.get('speed', 1) <= 1, f'{name}: grate speed (top speed scrub) must be .8-1 (a slush-like drag, never a stop)')
+            need(h.get('lat') is None or (isinstance(h['lat'], (int, float)) and (3.5 if h.get('cue') == 'heat' else 5) <= h['lat'] <= 12), f'{name}: grate lateral limit must be 5-12 m/s^2 (a kart must still take the bend), 3.5-12 for a heat field')
+            need(isinstance(h.get('speed', 1), (int, float)) and (.5 if h.get('cue') == 'heat' else .8) <= h.get('speed', 1) <= 1, f'{name}: grate speed (top speed scrub) must be .8-1 (a slush-like drag, never a stop), .5-1 for a heat field, which leaves half of its lane free')
             if h.get('cue') == 'rivets':
                 # deck seams (Sprint 6 R02-T12, Razorline Riot's finale) tax the DRIFT: grip, steering and the drift charge (.25-<1: a drift across them still builds a little mini-turbo), while the speed and the
                 # traction stay the driver's (no drag, no lateral cap). The other grates only ever reward the charge.

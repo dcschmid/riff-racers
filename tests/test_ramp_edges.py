@@ -105,8 +105,13 @@ class PaintTest(unittest.TestCase):
                     self.assertGreaterEqual(circuit_masonry.main_distance(track, x, z), 0, '%s: %s on the asphalt at %.1f %.1f' % (name, part, x, z))
             for route in track['shortcuts']:
                 if route['kind'] == 'corridor':
-                    for end in (route['points'][0], route['points'][-1]):
-                        self.assertGreater(sum(math.hypot(x - end['x'], z - end['z']) < 14 for x, z in painted), 6, '%s %s: the lane is painted where it lies on the road' % (name, route['id']))
+                    for end, way in ((route['points'][0], route['points']), (route['points'][-1], route['points'][::-1])):
+                        # a lane that leaves the asphalt within 11 m (the merge of the Lava Vent Bypass, Sprint 6 F05-T06: 10 m) has room for a mark every 2 m, not for seven
+                        steps = [(a['x'] + (b['x'] - a['x']) * u / 8, a['z'] + (b['z'] - a['z']) * u / 8, math.hypot(b['x'] - a['x'], b['z'] - a['z']) / 8) for a, b in zip(way[:5], way[1:5]) for u in range(8)]
+                        on_road = sum(step for x, z, step in steps if circuit_masonry.main_distance(track, x, z) < 0)
+                        self.assertGreater(on_road, 8, '%s %s: the lane begins and ends on the road' % (name, route['id']))
+                        least = 7 if on_road >= 11 else on_road / 2 - .5
+                        self.assertGreaterEqual(sum(math.hypot(x - end['x'], z - end['z']) < 14 for x, z in painted), least, '%s %s: the lane is painted where it lies on the road (%.1f m)' % (name, route['id'], on_road))
 
 
 if __name__ == '__main__':

@@ -146,6 +146,13 @@
       "target": "glacier_cut"
     },
     {
+      "id": "lava_vent_bypass_completion",
+      "name": "Lava Vent Bypass",
+      "points": 200,
+      "condition": "route",
+      "target": "lava_vent_bypass"
+    },
+    {
       "id": "shortcut_discovery",
       "name": "Shortcut Discovery",
       "points": 250,

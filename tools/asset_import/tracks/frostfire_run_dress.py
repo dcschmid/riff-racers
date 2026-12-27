@@ -109,6 +109,7 @@ def dress(P, ctx):
     from tracks import frostfire_run_dress_pit as pit
     from tracks import frostfire_run_dress_set as sets
     from tracks import frostfire_run_dress_cuts as cuts
+    from tracks import frostfire_run_dress_vents as vent_kit
     from tracks import frostfire_run_dress_road as road
     from tracks import frostfire_run_dress_world as world
     from tracks import frostfire_run_dress_crowd as crowd
@@ -131,6 +132,8 @@ def dress(P, ctx):
     pit.dress_pit(P, ctx)
     cuts.glacier_funnel(P, ctx)                                # the guide wall in front of the Glacier Cut, before the seals fill the pocket behind it
     cuts.seal_mouths(P, ctx)                                   # the barrier closes around the mouths and merges (the pockets beside them led off the road)
+    cuts.vent_funnel(P, ctx)                                   # the guide wall in front of the Lava Vent Bypass, from one of the seals
+    vent_kit.vents(P, ctx)                                     # the Lava Vent Bypass: causeway, portal, kettle, heat plates
     sets.rift(P, ctx)
     sets.collapse(P, ctx)
     sets.fang(P, ctx)

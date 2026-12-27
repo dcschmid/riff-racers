@@ -405,6 +405,18 @@
         "repeatable": false
       },
       {
+        "id": "vent_reader",
+        "display_name": "Vent Reader",
+        "description": "Complete the Lava Vent Bypass.",
+        "condition": "route",
+        "target": "lava_vent_bypass",
+        "reward": {
+          "fans": 100
+        },
+        "completed": false,
+        "repeatable": false
+      },
+      {
         "id": "clean_descent",
         "display_name": "Clean Descent",
         "description": "Finish without respawning.",

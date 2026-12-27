@@ -5,6 +5,7 @@
 --   yaw      heading error at the start (rad)             blind    stop steering from this chord distance on (m); the heading error then stays
 --   sighted  take the wheel back from this chord distance on (m): a blind run over the whole route is a straight line, and the Overdrive Deck's tail follows the road (R02-T06)
 --   boost    1 = a boost (drift tier or pad) of 9 m/s for 1.2 s is applied at the start
+--   round    1 = the pilot drives round the heat fields of the route, on the half of the lane that is never hot (F05-T06, the Lava Vent Bypass); without it he holds the middle and meets them; `clock` says which of them glow
 --   route    route id (default: the first route of the track)            back  metres between the start and the route mouth (default 36)
 --   mouth    road node of the route mouth when the route itself starts further up the road (Thunderforge's bridge, T04-T15): start, `blind`, `sighted` and every reported distance count from there, and the
 --            pilot steers at the line from there on (following the piece before it, he would straighten out the heading error of the trial)
@@ -44,6 +45,7 @@ local function line_run(session,o,spec)
     end
     track.laps=3
     session.race.phase="racing"
+    if o.clock then session.clock.time=o.clock end
     local p={spec=spec,o=o,line=true,time=0,tick=0,credited={},walls=0,recovery=0,last=d.passed,goal=track.points[o.end_node]}
     events.on(session.bus,"wall_contact",function(data)
         if data.driver_id==1 and (data.impact_speed or 0)>1.5 then
@@ -63,6 +65,40 @@ local function line_run(session,o,spec)
     print("CUT_PROBE_START "..spec)
     return p
 end
+-- The line of the pilot who drives round the heat fields: a point every 2.5 m, moved 2.3 m to the free half from 9 m before each field to its end.
+local function round_heat(track,route,path)
+    local fields,out={}, {}
+    local function nearest(x,z)
+        local best,at,s=math.huge,0,0
+        for i=1,#path-1 do
+            local q,r=path[i],path[i+1]
+            local dx,dz=r.x-q.x,r.z-q.z
+            local len=math.sqrt(dx*dx+dz*dz)
+            local u=util.clamp(((x-q.x)*dx+(z-q.z)*dz)/(len*len),0,1)
+            local d=(x-q.x-dx*u)^2+(z-q.z-dz*u)^2
+            if d<best then best,at=d,s+len*u end
+            s=s+len
+        end
+        return at
+    end
+    for _,h in ipairs(track.timed_hazards or {}) do
+        if h.kind=="grate" and h.route==route.id and not h.carry then local s=nearest(h.x,h.z); fields[#fields+1]={s-h.length/2-9,s+h.length/2+1,-h.side*2.3} end
+    end
+    local s=0
+    for i=1,#path-1 do
+        local q,r=path[i],path[i+1]
+        local yaw,len=util.atan2(r.x-q.x,r.z-q.z),math.sqrt((r.x-q.x)^2+(r.z-q.z)^2)
+        for step=0,math.max(1,math.floor(len/2.5))-1 do
+            local u=step/math.max(1,math.floor(len/2.5))
+            local side=0
+            for _,f in ipairs(fields) do if s+len*u>=f[1] and s+len*u<=f[2] then side=f[3] end end
+            out[#out+1]={x=q.x+(r.x-q.x)*u+math.cos(yaw)*side,z=q.z+(r.z-q.z)*u-math.sin(yaw)*side}
+        end
+        s=s+len
+    end
+    out[#out+1]=path[#path]
+    return out
+end
 function M.new(session,spec)
     local o=parse(spec)
     local track=session.track
@@ -72,6 +108,7 @@ function M.new(session,spec)
     a=o.mouth and track.points[o.mouth] or a
     local path={a}
     for i=2,#route.points do path[i]=route.points[i] end
+    if o.round then path=round_heat(track,route,path) end
     local yaw0=util.atan2(b.x-a.x,b.z-a.z)
     local k,d=session.karts[1],session.race.drivers[1]
     local back,lateral=o.back or 36,o.lateral or 0

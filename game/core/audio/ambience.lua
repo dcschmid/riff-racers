@@ -85,6 +85,9 @@ local function hazard_cues(state,session)
             -- the Organ Shutters (C03-T11) are silent too: the pair closes on one beat, two cue-free sounds of one kind from one place are refused (rule R11), and the Cathedral's bank has nothing for sliding pipes; the warning is the lamp and the creeping pipes
         elseif h.kind=="grate" and h.cue=="wind" then
             -- the wind of the Stormwalk Connector (Sprint 6 T04-T06) is silent: the storm is the bed of the bridge zone already (wind_high, wind_gust), the creak is one of its accents (rule R3); the warning is the lamps and the windsocks
+        elseif h.kind=="grate" and h.cue=="heat" then
+            -- the heat fields of the Lava Vent Bypass (Sprint 6 F05-T06) warn with light only, for the same reason: the crackle and the hiss of this bank belong to the lava vents 60 m before them and to the steam vents behind them (one voice,
+            -- 6 s of cooldown each); a second user would swallow their warnings. The driver who drives onto a hot field hears it: the sizzle of the tyres (feedback.lua, `grate_enter`)
         elseif h.kind=="grate" and (h.cue=="fog" or h.cue=="drips") then
             -- Stage Fog (C03-T10) is silent: the Cathedral's bank has no free cue for it (steam vent: rule R11 against the gargoyles; structure creak: R3, an accent of the ruined gallery; the grate sizzle is not in the bank), the warning is the lamp and the patch.
             -- Stone Drips (C03-T12) is silent for the same reasons and one more: the bank holds no water drop and a new sound is a listening test and a world-mix rule of its own; the warning is the lamp, the rings and the wet flagstones

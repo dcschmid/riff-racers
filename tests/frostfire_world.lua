@@ -26,7 +26,7 @@ local function lateral_of(p,node)
 end
 
 -- THE FORKS: each route starts and ends in its own lane of a road that has widened for it.
-local forks={high_road={side=1,wide=29},hellfire_leap={side=-1,wide=25},glacier_cut={side=-1,wide=21}}
+local forks={high_road={side=1,wide=29},hellfire_leap={side=-1,wide=25},glacier_cut={side=-1,wide=21},lava_vent_bypass={side=-1,wide=19}}          -- the Lava Vent Bypass leaves the wide road of the rift itself (20 m)
 for id,f in pairs(forks) do
     local r=route(id)
     local width_in,width_out=points[r.node].width,points[r.exit_node].width
@@ -34,7 +34,8 @@ for id,f in pairs(forks) do
     local a=lateral_of(r.points[1],r.node)
     local b=lateral_of(r.points[#r.points],r.exit_node)
     check(a*f.side>2.5 and b*f.side>2.5,id..' starts and ends in a lane on the side it leaves toward (lanes '..string.format('%.1f / %.1f',a,b)..' m)')
-    check(math.abs(a)+r.width/2<=width_in/2 and math.abs(b)+r.width/2<=width_out/2,id..' lies inside the widened road at the fork and at the merge')
+    local verge=id=='lava_vent_bypass' and (points[r.node].shoulder or track.shoulder) or 0          -- the road is not widened for the bypass: its outer edge lies on the shoulder there
+    check(math.abs(a)+r.width/2<=width_in/2+verge and math.abs(b)+r.width/2<=width_out/2+verge,id..' lies inside the widened road at the fork and at the merge')
     check(r.start_lane and math.abs(r.start_lane-a)<.3 and math.abs(r.start_lane-b)<.3,id..' declares the lane it starts and ends in (start_lane '..tostring(r.start_lane)..', measured '..string.format('%.1f / %.1f',a,b)..')')
     -- the widening is gradual: no two neighbouring nodes in the last eight before the fork differ by more than 1.3 m in width
     for n=r.node-8,r.node-1 do
@@ -44,8 +45,9 @@ end
 
 -- THE HAZARDS: falling ice on the Fang, lava vents on the Rift run-up, steam vents on the Collapse climb.
 do
-    local hz=track.timed_hazards
-    check(#hz==6,'six hazards at three spots, not a trap course ('..#hz..')')
+    local hz={}
+    for _,h in ipairs(track.timed_hazards) do if not h.route then hz[#hz+1]=h end end          -- the heat fields stand on the Lava Vent Bypass, not on the road: tests/frostfire_vents.lua
+    check(#track.timed_hazards==8 and #hz==6,'six hazards at three spots, not a trap course ('..#hz..')')
     local kinds,sections={},{}
     for _,h in ipairs(hz) do kinds[h.kind..':'..(h.cue or '')]=(kinds[h.kind..':'..(h.cue or '')] or 0)+1 end
     check(kinds['press:']==2 and kinds['burst:flame']==2 and kinds['burst:steam']==2,'two falling ice (press), two lava vents (flame) and two steam vents (steam)')
@@ -116,7 +118,7 @@ local function drive(s,k,line,speed,ticks,tally)
         if tally and tally(tick)=='stop' then break end
     end
 end
-for _,id in ipairs({'high_road','hellfire_leap','glacier_cut'}) do
+for _,id in ipairs({'high_road','hellfire_leap','glacier_cut','lava_vent_bypass'}) do
     local r=route(id)
     local rev={}
     for i=#r.points,1,-1 do rev[#rev+1]={x=r.points[i].x,z=r.points[i].z} end
@@ -187,6 +189,8 @@ do
     for _,e in ipairs(content.tracks) do if e.id=='frostfire_run' then entry=e end end
     local cworld=overlay.apply(content.world(entry.world_id).config,entry.overlay)
     for _,r in ipairs(track.shortcuts) do
+        -- The legacy bot drives the middle of every route and knows no heat field: they stay cold for his lap. The race AI takes the bypass with live fields in tests/frostfire_vents.lua.
+        for _,h in ipairs(entry.runtime.timed_hazards) do if h.route==r.id then h.solid=2 end end
         local c={}; for k,v in pairs(cworld.ai) do c[k]=v end
         local only={}; only[r.id]=1
         local P={speed=1.2,routes=only}
@@ -196,6 +200,7 @@ do
         check(run.finished,r.id..': the bot finishes its lap')
         check((ev.special_route_enter or 0)>=1 and (ev.special_route_complete or 0)>=1 and (ev.special_route_failed or 0)==0,r.id..' is entered and completed by a bot that wants it (enter '..tostring(ev.special_route_enter)..', complete '..tostring(ev.special_route_complete)..', failed '..tostring(ev.special_route_failed)..')')
         check(run.events.recovery==0,r.id..': no recovery on the way ('..tostring(run.events.recovery)..')')
+        for _,h in ipairs(entry.runtime.timed_hazards) do if h.route==r.id then h.solid=nil end end
     end
 end
 

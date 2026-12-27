@@ -10,6 +10,7 @@ Four trials per route (`gate_t` = seconds from the start until the next mandator
   slow     the pilot holds 12 m/s: a corridor must still work, a jump must fall short and be recovered
   angle    22 m/s with a heading error of 0.12 rad and no correction: a corridor must be left or scraped, a jump must be missed
   fast     only for a corridor in TIGHT: the pilot keeps full speed, 25 m/s, where a driver has to brake (at 22 m/s this pilot, who steers without any delay, just scrapes through; the gamepad runs of ramp_probe.py do not); the cut must be lost on the wall, without a recovery
+  through  only for a route in HEAT (heat fields, Sprint 6 F05-T06): the same speed and the same moment as `normal`, whose pilot drives round the two glowing fields, but straight on through them: it must cost time
 The result per route: outcome, gate time, gain against the safe loop, walls. Results are appended to build/evidence/<track>/track-elements-engine.json. Scripted bots, not human playtests.
 """
 import json, os, sys
@@ -21,7 +22,7 @@ import cut_probe
 
 ROUTES = [('iron_chorus', 'amp_cut'), ('iron_chorus', 'backstage_cut'), ('iron_chorus', 'backstage_step'), ('razorline_riot', 'catwalk_cut'), ('razorline_riot', 'cutline_alley'), ('cathedral_of_ash', 'cloister_cut'), ('cathedral_of_ash', 'broken_gallery'),
           ('machine_reign', 'broken_bridge'), ('machine_reign', 'furnace_cut'), ('machine_reign', 'maintenance_cut'), ('frostfire_run', 'high_road'), ('frostfire_run', 'hellfire_leap'),
-          ('frostfire_run', 'glacier_cut')]
+          ('frostfire_run', 'glacier_cut'), ('frostfire_run', 'lava_vent_bypass')]
 JUMPS = {'catwalk_cut', 'broken_gallery', 'broken_bridge', 'hellfire_leap', 'backstage_step'}   # backstage_step: Sprint 6 I01-T08 (clean from 16 m/s), added in I01-T15
 SPEED = {'hellfire_leap': 24, 'furnace_cut': 18, 'glacier_cut': 17}
 TIGHT = {'furnace_cut': 25, 'glacier_cut': 25}     # the Anvil Passage (Sprint 6 T04-T05): a bend of 47 degrees in a lane 6 m wide; the Glacier Cut (F05-T05): a bend of 60 degrees on ice
@@ -29,12 +30,17 @@ TIGHT = {'furnace_cut': 25, 'glacier_cut': 25}     # the Anvil Passage (Sprint 6
 # included: gate_t 10.10 for all four), 28 m and less are. 20 m keeps a run-up of about one second at 22 m/s.
 BACK = {'cloister_cut': 20}
 
+HEAT = {'lava_vent_bypass': .5}     # the race clock at the start of the run: at 22 m/s both fields of the Lava Vent Bypass glow when the kart arrives
+
 
 def trials(route):
     fast = SPEED.get(route, 22)
     back = f',back={BACK[route]}' if route in BACK else ''
     out = {'safe': f'mode=safe,route={route}{back}', 'normal': f'speed={fast},after=1,route={route}{back}', 'slow': f'speed=12,after=1,route={route}{back}',
            'angle': f'speed={fast},yaw=0.12,blind=0,after=1,route={route}{back}'}
+    if route in HEAT:
+        hot = f'speed={fast},after=1,clock={HEAT[route]},route={route}{back}'
+        out['normal'], out['through'] = hot + ',round=1', hot
     if route in TIGHT: out['fast'] = f'speed={TIGHT[route]},after=1,route={route}{back}'
     return out
 
@@ -73,6 +79,12 @@ def main():
         if route in TIGHT:
             r = results['fast']
             if not r['outcome'].startswith('failed:wall'): failures.append(f'{route}: the run without braking ended {r["outcome"]}, not on the wall')
+        if route in HEAT:
+            def fields(name): return (cut_probe.OUTPUT / f'cut-{route}-{name}.log').read_text().count('CUT_PROBE_FIELD ')
+            met = {name: fields(name) for name in ('normal', 'through')}
+            print(f'ENGINE   heat fields met: {met}')
+            if met['through'] < 1 or met['normal'] > 1: failures.append(f'{route}: heat fields met {met}')
+            elif not float(results['through'].get('gate_t', 'nan')) > float(results['normal'].get('gate_t', 'nan')) + .3: failures.append(f'{route}: driving through the hot fields costs nothing')
     if failures:
         print('TRACK ELEMENTS ENGINE FAIL:', '; '.join(failures)); sys.exit(1)
     print('TRACK ELEMENTS ENGINE PASS:', len([1 for _, r in ROUTES if not wanted or r in wanted]), 'routes')

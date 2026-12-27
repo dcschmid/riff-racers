@@ -1,6 +1,6 @@
-"""THE THREE ROUTES: the HIGH ROAD (portals, posts and timber trestles under the ledge), the HELLFIRE LEAP (the lava arch, torches at the lip, landing lights, piers and the stands on the
+"""THE ROUTES: the HIGH ROAD (portals, posts and timber trestles under the ledge), the HELLFIRE LEAP (the lava arch, torches at the lip, landing lights, piers and the stands on the
 canyon rim) and the GLACIER CUT (the ice tunnel, its crystals and its ice sign). Everything is placed from the route polylines of `track['shortcuts']`, which `frostfire_run_cuts.py` wrote, so a retune
-of the routes moves the dressing with them."""
+of the routes moves the dressing with them. The LAVA VENT BYPASS has only its guide wall here (`vent_funnel`); its causeway, kettle, heat plates and lamps are in `frostfire_run_dress_vents.py`."""
 import math
 from layout_props import SIZE
 from track_geometry import main_distance
@@ -107,6 +107,22 @@ def glacier_funnel(P, ctx):
         length = math.hypot(x1 - x0, z1 - z0)
         P.put('glacier_funnel', 'ff-barrier-a', (x0 + x1) / 2, (z0 + z1) / 2, math.atan2(x1 - x0, z1 - z0), r['points'][0]['y'], scale=[1.0, 1.0, round(length / 4.5, 3)], spans=True,
               boxes=[dict(id='body', position=dict(x=0.0, y=.65, z=0.0), size=[.5, 1.5, round(length + .3, 3)])])
+
+
+def vent_funnel(P, ctx):
+    """The guide wall in front of the Lava Vent Bypass (Sprint 6 F05-T06): its right-hand wall begins 2.4 m inside the barrier of the road, on the shoulder. The guide wall leads from the head of that barrier (behind the open side of
+    the Hellfire Leap) to the head of the wall at about 12 degrees, on the shoulder all the way, so nobody meets a blunt end."""
+    r, c = route(P, 'lava_vent_bypass'), cuts.VENTS
+    a, b = r['points'][0], r['points'][1]
+    yaw = math.atan2(b['x'] - a['x'], b['z'] - a['z'])
+    x1, z1 = side(a['x'], a['z'], yaw, -(c['width'] / 2 + .35))
+    seal = min((q for q in P.items if q['id'].startswith('mouth_wall')), key=lambda q: math.hypot(q['position']['x'] - x1 - 14.0 * math.sin(yaw + math.pi), q['position']['z'] - z1 - 14.0 * math.cos(yaw + math.pi)))
+    x0, z0 = seal['position']['x'], seal['position']['z']
+    total = math.hypot(x1 - x0, z1 - z0)
+    count = max(1, round(total / 4.5))
+    for i in range(count):
+        P.put('vent_funnel', 'ff-barrier-a', x0 + (x1 - x0) * (i + .5) / count, z0 + (z1 - z0) * (i + .5) / count, math.atan2(x1 - x0, z1 - z0), a['y'], scale=[1.0, 1.0, round(total / count / 4.5, 3)], spans=True,
+              boxes=[dict(id='body', position=dict(x=0.0, y=.65, z=0.0), size=[.5, 1.5, round(total / count + .3, 3)])])
 
 
 def high_road(P, ctx):

@@ -16,7 +16,7 @@ local FORWARD={
                                                                            -- 9 nodes later (about 170 m of route for 205 m of road), so a fall at the landing maps 0.9 m earlier in the lap
     cathedral_of_ash={road=8, pit=24,cloister_cut=26,broken_gallery=48},
     machine_reign   ={road=2, pit=29,broken_bridge=58,furnace_cut=2,maintenance_cut=6},
-    frostfire_run   ={road=15,pit=24,high_road=14,hellfire_leap=14,glacier_cut=33},
+    frostfire_run   ={road=15,pit=24,high_road=14,hellfire_leap=14,glacier_cut=33,lava_vent_bypass=12},
 }
 local GATE_REACH=10      -- metres of lap between a gate's node and where a driver is credited (measured at most 8)
 

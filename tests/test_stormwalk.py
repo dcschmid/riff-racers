@@ -133,7 +133,7 @@ class WindRule(unittest.TestCase):
                 ('a wind that takes grip', dict(grip=.7), 'only carries the kart'),
                 ('a wind nobody can hold', dict(carry=9.0), 'wind carry'),
                 ('a wind without a carry', dict(carry=None), 'own frame'),
-                ('a wind on the road', dict(route=None), 'only a wind stands on a route'),
+                ('a wind on the road', dict(route=None), 'only a wind and a heat field stand on a route'),
                 ('a wind on an unknown route', dict(route='nowhere'), 'deck of a shortcut'),
                 ('a wind over the fork', at(20), 'reaches the main road'),
                 ('a wind on the ramp', at(50), 'before the ramp'),

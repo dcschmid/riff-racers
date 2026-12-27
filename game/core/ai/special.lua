@@ -54,7 +54,9 @@ end
 -- Authored solid scenery inside a ground corridor (the Backstage stage crates) is part of the route, like its walls. A route
 -- driver detours around each box on the roomier side; the detour comes from the collision data alone and never reacts to a kart.
 -- The margin includes the pure-pursuit tracking error: a kart cutting a bend runs about a metre inside its target line.
-local OBSTACLE_MARGIN=1.25
+-- A heat field on a corridor (a hot grate with `route`, the Lava Vent Bypass, Sprint 6 F05-T06) is read the same way, hot or cold: the driver keeps to the half of the lane that is never hot.
+-- It is a floor, not a wall: the kart needs less room beside it than beside a box, and a wider berth would press it against the wall of the corridor.
+local OBSTACLE_MARGIN,HEAT_MARGIN=1.25,.6
 local function route_obstacles(track,r)
     local list={}
     if r.kind~="corridor" then return list end
@@ -63,36 +65,40 @@ local function route_obstacles(track,r)
     local stations,total={},0
     for i,leg in ipairs(r.ai_path) do stations[i]=total;total=total+leg.length end
     r.ai_station=stations
+    local function add(cx,cz,bottom,yaw0,width,length,margin)          -- one box: its middle, its underside, its heading, its size across and along that heading, the room beside a kart
+        local best,index,along=math.huge,1,0
+        for i=1,#r.points-1 do
+            local a,b=r.points[i],r.points[i+1]
+            local dx,dz=b.x-a.x,b.z-a.z
+            local u=util.clamp(((cx-a.x)*dx+(cz-a.z)*dz)/(dx*dx+dz*dz),0,1)
+            local d=(cx-a.x-dx*u)^2+(cz-a.z-dz*u)^2
+            if d<best then best,index,along=d,i,u end
+        end
+        local a,b=r.points[index],r.points[index+1]
+        local yaw=util.atan2(b.x-a.x,b.z-a.z)
+        local lateral=(cx-a.x)*math.cos(yaw)-(cz-a.z)*math.sin(yaw)
+        -- Extents of the (yawed) box across and along this leg.
+        local turn=yaw0-yaw
+        local across=width/2*math.abs(math.cos(turn))+length/2*math.abs(math.sin(turn))
+        local radius=width/2*math.abs(math.sin(turn))+length/2*math.abs(math.cos(turn))
+        local clearance=across+tuning.radius+margin
+        if along>0 and along<1 and math.abs(lateral)<clearance and bottom<(a.y or 0)+1.2 then
+            local low,high=lateral-clearance,lateral+clearance
+            local offset
+            if math.abs(low)<=limit and (math.abs(high)>limit or math.abs(low)<=math.abs(high)) then offset=low
+            elseif math.abs(high)<=limit then offset=high
+            else offset=util.clamp(math.abs(low)<math.abs(high) and low or high,-limit,limit) end
+            list[#list+1]={station=stations[index]+along*r.ai_path[index].length,radius=radius,offset=offset}
+        end
+    end
     for _,item in ipairs(track.landmarks or {}) do
         local s,c=math.sin(item.yaw or 0),math.cos(item.yaw or 0)
         for _,box in ipairs(item.collision_boxes or {}) do
-            local cx=item.position.x+c*box.position.x+s*box.position.z
-            local cz=item.position.z-s*box.position.x+c*box.position.z
-            local best,index,along=math.huge,1,0
-            for i=1,#r.points-1 do
-                local a,b=r.points[i],r.points[i+1]
-                local dx,dz=b.x-a.x,b.z-a.z
-                local u=util.clamp(((cx-a.x)*dx+(cz-a.z)*dz)/(dx*dx+dz*dz),0,1)
-                local d=(cx-a.x-dx*u)^2+(cz-a.z-dz*u)^2
-                if d<best then best,index,along=d,i,u end
-            end
-            local a,b=r.points[index],r.points[index+1]
-            local yaw=util.atan2(b.x-a.x,b.z-a.z)
-            local lateral=(cx-a.x)*math.cos(yaw)-(cz-a.z)*math.sin(yaw)
-            -- Extents of the (yawed) box across and along this leg.
-            local turn=(item.yaw or 0)-yaw
-            local across=box.size[1]/2*math.abs(math.cos(turn))+box.size[3]/2*math.abs(math.sin(turn))
-            local radius=box.size[1]/2*math.abs(math.sin(turn))+box.size[3]/2*math.abs(math.cos(turn))
-            local clearance=across+tuning.radius+OBSTACLE_MARGIN
-            if along>0 and along<1 and math.abs(lateral)<clearance and (box.position.y or 0)-(box.size[2] or 0)/2<(a.y or 0)+1.2 then
-                local low,high=lateral-clearance,lateral+clearance
-                local offset
-                if math.abs(low)<=limit and (math.abs(high)>limit or math.abs(low)<=math.abs(high)) then offset=low
-                elseif math.abs(high)<=limit then offset=high
-                else offset=util.clamp(math.abs(low)<math.abs(high) and low or high,-limit,limit) end
-                list[#list+1]={station=stations[index]+along*r.ai_path[index].length,radius=radius,offset=offset}
-            end
+            add(item.position.x+c*box.position.x+s*box.position.z,item.position.z-s*box.position.x+c*box.position.z,(box.position.y or 0)-(box.size[2] or 0)/2,item.yaw or 0,box.size[1],box.size[3],OBSTACLE_MARGIN)
         end
+    end
+    for _,h in ipairs(track.timed_hazards or {}) do
+        if h.kind=="grate" and h.route==r.id and not h.carry then add(h.x,h.z,h.y,h.yaw,h.width,h.length,HEAT_MARGIN) end
     end
     table.sort(list,function(p,q) return p.station<q.station end)
     return list

@@ -26,6 +26,12 @@ drove at full throttle without touching a wall, 1.9 s faster than the loop, 602 
 ONE long left-hander of 60 degrees whose floor is ice (`ice`, read by game/core/track/zones.lua: the ice holds a kart up to `lat` m/s^2 and no more), a bend to the right and a straight run-out beside
 the road. Braked to about 16 m/s it is driven clean and pays with a strong exit boost (18 is the limit); from 20 m/s on the kart slides into the outer wall, a hit of `min_severity` and more loses the cut and its boost.
 The opposite of the Hellfire Leap: there a kart has to be fast enough, here slow enough.
+
+LAVA VENT BYPASS (`corridor`, 8 m wide, 91 m, rift level, Sprint 6 F05-T06): the short service way beside the lava kettle, inside the loop the Hellfire Leap jumps over. It leaves the road 40 m behind the fork of the leap,
+turns right by 60 degrees, runs straight along the kettle and turns right by 68 degrees back into the road, 45 m before the leap merges. Its risk is reading, not grip or speed: two heat fields (`VENT_HEAT`,
+grates with `route`, frostfire_run_hazards.py) cover one half of the lane each, the first one the left half in the first bend, the second one the right half before the second bend, and they glow half a cycle apart. The
+other half is never hot, so the way is always open: whoever reads the glow keeps the pace of the road and gains about 1.2 s, whoever drives through a hot field loses his speed and slides wide into the wall, and
+the boost with it. Rolling through at 18 m/s and less gains nothing. No checkpoint stands on it or on the road it cuts off (gates 12 and 13 lie before the leap's fork and behind its merge).
 """
 import math
 from layout_path import distance
@@ -51,6 +57,12 @@ LEAP = dict(id='hellfire_leap', lane=-8.0, width=9.0, entry_width=12.0, gate=14.
 # `brake_for` (first point, last point, m/s) is read by the calibration driver of the reference laps only (ai/navigation.lua). `exit_width`: the last two legs lie beside or on the road.
 GLACIER = dict(id='glacier_cut', lane=-7.0, width=5.6, entry_width=9.5, entry_u=.8, confirm_gate=4, nose=16.0, start=22.0, radius=(34.0, 46.0, 32.0), angle=30.0, leg=4.8, bend_speed=17.0,
                open_speed=21.0, exit_speed=24.0, gain=.6, exit_width=13.0, ice=dict(id='glacier_ice', lat=9.5, grip=.7, traction=.25, steer=1.0, charge=1.4))
+
+# The lane of the Lava Vent Bypass: it starts `fork` nodes behind the fork of the leap and ends `merge` nodes behind it, on the lane `lane` of the road at both ends. `mouth`: the straight first leg, beside the road's own bend, `radius` of the two
+# bends, `turn` of the first one in degrees (the second one takes what is left). `exit_width`: the last two legs lie on the open road.
+VENTS = dict(id='lava_vent_bypass', fork=8, merge=30, lane=-6.5, width=8.0, entry_width=11.0, entry_u=.8, confirm_gate=5, mouth=10.0, radius=(20.0, 18.0), turn=60.0, leg=5.0, speed=24.0, exit_width=13.0, gain=.9)
+# The heat fields: (metres along the lane, side: + = the left half, share of the cycle by which it lags)
+VENT_HEAT = ((27.0, 1, 0.0), (50.0, -1, .5))
 
 
 def lane_ends(ctx, r, lane):
@@ -246,4 +258,90 @@ def glacier(ctx):
     r['ice'] = dict(c['ice'], **{'from': first, 'to': last}, width=c['width'] + .4)
     lane_ends(ctx, r, c['lane'])
     r['openings'] = ctx.corridor_walls(r, 2.4)          # a corridor's own walls: ctx.route computed the openings for the pinned end points, the lane moved them
+    return r
+
+
+# ---------------------------------------------------------------------------------------------------------------- LAVA VENT BYPASS
+
+
+def vent_lane(ctx):
+    """[(x, z)]: the lane of the bypass in world coordinates, two arcs joined by a straight whose length, like the run-out behind the second arc, follows from the two ends."""
+    c = VENTS
+    a, b = ctx.marks['vent_entry'], ctx.marks['vent_exit']
+
+    def start(node):
+        x, z, yaw = ctx.frame(node)
+        return x + math.cos(yaw) * c['lane'], z - math.sin(yaw) * c['lane'], yaw
+
+    def along(yaw):
+        return math.sin(yaw), math.cos(yaw)
+
+    def arc(x, z, yaw, by, radius):                            # a bend to the right, from (x, z) and heading `yaw` on
+        n = max(2, round(radius * by / c['leg']))
+        cx, cz = x - math.cos(yaw) * radius, z + math.sin(yaw) * radius
+        return [(cx + math.cos(yaw - by * i / n) * radius, cz - math.sin(yaw - by * i / n) * radius) for i in range(1, n + 1)]
+
+    (x0, z0, y0), (x1, z1, y1) = start(a), start(b)
+    turn = math.radians(c['turn'])
+    rest = (y0 - y1) % (2 * math.pi) - turn
+    middle = y0 - turn
+    mouth = (x0 + along(y0)[0] * c['mouth'], z0 + along(y0)[1] * c['mouth'])
+    one, two = arc(*mouth, y0, turn, c['radius'][0]), arc(0.0, 0.0, middle, rest, c['radius'][1])
+    rx, rz = x1 - one[-1][0] - two[-1][0], z1 - one[-1][1] - two[-1][1]
+    (ax, az), (bx, bz) = along(middle), along(y1)
+    det = ax * bz - az * bx
+    straight, out = (rx * bz - rz * bx) / det, (ax * rz - az * rx) / det
+    assert straight > 12.0 and out > 4.0, 'the Lava Vent Bypass has no straight (%.1f m) or no run-out (%.1f m)' % (straight, out)
+    n = max(1, round(straight / 8.0))
+    line = [(one[-1][0] + ax * straight * i / n, one[-1][1] + az * straight * i / n) for i in range(1, n + 1)]
+    return trim_nose(ctx, [(x0, z0), mouth] + one + line + [(line[-1][0] + x, line[-1][1] + z) for x, z in two] + [(x1, z1)])
+
+
+def beyond_road(ctx, x, z):
+    """Metres from (x, z) to the edge of the asphalt between the fork and the merge of the bypass (negative on the road)."""
+    best = math.inf
+    for i in range(ctx.marks['vent_entry'] - 4, ctx.marks['vent_exit'] + 3):
+        a, b = ctx.nodes[i - 1], ctx.nodes[i]
+        dx, dz = b['x'] - a['x'], b['z'] - a['z']
+        u = max(0.0, min(1.0, ((x - a['x']) * dx + (z - a['z']) * dz) / (dx * dx + dz * dz)))
+        best = min(best, math.hypot(x - a['x'] - dx * u, z - a['z'] - dz * u) - (a['width'] + (b['width'] - a['width']) * u) / 2)
+    return best
+
+
+def trim_nose(ctx, points):
+    """The left-hand wall of the bypass ends where it meets the asphalt of the road it comes back to. Walls are cut per leg: the point of the second bend behind that place moves back onto it, or the last piece
+    would reach 1.4 m onto the road, across the way of the karts that hug the inside of the loop."""
+    beside = VENTS['width'] / 2 + .35
+    for i in range(len(points) // 2, len(points) - 1):
+        (ax, az), (bx, bz) = points[i], points[i + 1]
+        yaw = math.atan2(bx - ax, bz - az)
+        for k in range(1, 41):
+            u = k / 40
+            x, z = ax + (bx - ax) * u, az + (bz - az) * u
+            if beyond_road(ctx, x + math.cos(yaw) * beside, z - math.sin(yaw) * beside) < .25:
+                return points[:i + 1] + [(x, z)] + points[i + 2:]
+    raise ValueError('the bypass never comes back to the road')
+
+
+def on_lane(points, s):
+    """(x, z, heading) at `s` metres along a polyline."""
+    for (ax, az), (bx, bz) in zip(points, points[1:]):
+        leg = math.hypot(bx - ax, bz - az)
+        if s <= leg:
+            return ax + (bx - ax) * s / leg, az + (bz - az) * s / leg, math.atan2(bx - ax, bz - az)
+        s -= leg
+    raise ValueError('beyond the end of the lane')
+
+
+def vents(ctx):
+    c = VENTS
+    ctx.marks['vent_entry'], ctx.marks['vent_exit'] = ctx.marks['leap_entry'] + c['fork'], ctx.marks['leap_entry'] + c['merge']
+    x, z, heading, length = chord(ctx, 'vent_entry', 'vent_exit')
+    s, k = math.sin(heading), math.cos(heading)
+    rows = [(((px - x) * s + (pz - z) * k) / length, (px - x) * k - (pz - z) * s, 0, c['speed']) for px, pz in vent_lane(ctx)]
+    r = ctx.route(c['id'], 'LAVA VENT BYPASS', 'vent_entry', 'vent_exit', rows, c['width'], kind='corridor', timeout=14, exit_strength=6, exit_duration=.8, reward='vents', label='LAVA VENT BYPASS',
+                  ai_trait='risk_tolerance', ai_hint=dict(time_gain=c['gain']), entry_width=c['entry_width'], entry_u=c['entry_u'], confirm_gate=c['confirm_gate'], exit_width=c['exit_width'],
+                  wall_penalty=dict(min_severity=3.0, speed_factor=.2, cooldown=1.0))
+    lane_ends(ctx, r, c['lane'])
+    r['openings'] = ctx.corridor_walls(r, 2.4)
     return r

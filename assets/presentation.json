@@ -1717,6 +1717,18 @@
     "factory": "env_ff_beacon_lamp",
     "track": "frostfire_run"
   },
+  "ff-vent-heat-glow": {
+    "category": "environment",
+    "model": "assets/processed/metal/ff-vent-heat-glow.glb",
+    "factory": "env_ff_vent_heat_glow",
+    "track": "frostfire_run"
+  },
+  "ff-vent-lamp": {
+    "category": "environment",
+    "model": "assets/processed/metal/ff-vent-lamp.glb",
+    "factory": "env_ff_vent_lamp",
+    "track": "frostfire_run"
+  },
   "ff-flame-jet": {
     "category": "environment",
     "model": "assets/processed/metal/flame-riot.glb",
