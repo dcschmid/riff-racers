@@ -1,5 +1,5 @@
 {
-  "track_geometry_sha256": "2c06298d3057fdf75fcfe41d43c407efc5e4702baa05c12e81f5b0b8f3288183",
+  "track_geometry_sha256": "a9afd380950377a50d70ed026ef74424b161a13cb6ee2e5982c82c4a727637ff",
   "landmark_sources_sha256": {
     "assets/processed/metal/ff-banner-a.glb": "354b7bd99190997aa7178dff88d5a2e7c640411b7664759a35309f00faa0fffa",
     "assets/processed/metal/ff-banner-b.glb": "4cbac983a39adf7542eaef0f9d1d8ef22bf3252361cb31640adfff581f56db6a",
@@ -145,6 +145,10 @@
     "assets/processed/metal/ff-volcano-b.glb": "9a5128ad150b924391279d52004725ec7f6a641065a2fe20cf8c8e2ca29a1fcb",
     "assets/processed/metal/ff-vspire-a.glb": "8b1ff1565353003d4fb0834a7d382e08f12d7824757046e7a5ab68305ecb42a3",
     "assets/processed/metal/ff-vspire-b.glb": "7a484a6d86643d500f50747d1174282594b91f0018d6baa053bc044b8f7d5376",
+    "assets/processed/metal/ff-wind-field.glb": "c1093bc26eaca498dc991ed3b55ac644c438d6980846b3ee58618e8a97d54394",
+    "assets/processed/metal/ff-wind-fins.glb": "e78d015c3256dcfbb1620d6b02ca1101afdeb8b325e9e4aa93dd8c802c6276f7",
+    "assets/processed/metal/ff-wind-pole.glb": "05c1c582d17dc82970bcb4029f769e1a80c19775509d73627d57dfc734cf351d",
+    "assets/processed/metal/ff-wind-sign.glb": "bab3f95796f4d312b41e4e90a328c17bdfc08edf7cc76ec17aa2a712fe558f40",
     "assets/processed/metal/tf-pit-cart.glb": "4bb9e964cae813abb1298aa591f67dd61fb2bf087050612d38a02c5da6e46492",
     "assets/processed/metal/tf-pit-display.glb": "0e3d6464345522d42c0e0ca4626f1f6c78ff3c0fa8d7f8295c8c5dac0459e2ce",
     "assets/processed/metal/tf-pit-tyres.glb": "c299db3dbd3b55aab15a0fd3db5f9fa75ea3f3138135ec303193ff8e2e48c87d"
@@ -164,8 +168,8 @@
     "c02_fang": 19652,
     "c03_fang": 26063,
     "c04_fang": 23326,
-    "c05_split": 32709,
-    "c06_split": 27692,
+    "c05_split": 33579,
+    "c06_split": 27656,
     "c07_split": 20324,
     "c08_maw": 22014,
     "c09_rift": 30379,

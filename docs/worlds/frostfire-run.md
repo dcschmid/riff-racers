@@ -50,7 +50,7 @@ A deck that lies over the road is level with it (flush rows follow the road's ow
 ## Hazards (fourteen in four spots, 140 BPM grid)
 
 `frostfire_run_hazards.py`; the timing and the AI's dodging are the shared gimmicks (`game/core/track/gimmicks.lua`). Every cycle is a whole number of beats (0.4286 s), every hazard is announced (beacon, glowing plate, a pale patch on the road), leaves at least 4.4 m of road free and is never on a gate,
-a respawn or inside a route window. **Falling ice** x2 (`press`, solid, Frozen Fang, the bend after the frozen lake, a shelf of ice 9 m above the road edge on the inside of the bend); the **Thermal Vent Sequence** x8 (`grate` with `cue` thermal, the run-up to the leap, since Sprint 6 F05-T09, see [Thermal Vent Sequence](#thermal-vent-sequence-sprint-6-f05-t09-2026-12-27)); two **heat fields** on the Lava Vent Bypass (F05-T06);
+a respawn or inside a route window. **Falling ice** x2 (`press`, solid, Frozen Fang, the bend after the frozen lake, a shelf of ice 9 m above the road edge on the inside of the bend); the **Thermal Vent Sequence** x8 (`grate` with `cue` thermal, the run-up to the leap, since Sprint 6 F05-T09, see [Thermal Vent Sequence](#thermal-vent-sequence-sprint-6-f05-t09-2026-12-27)); two **heat fields** on the Lava Vent Bypass (F05-T06); the **Ice Bridge Winds** (`grate` with `cue` icewind, on the High Road, F05-T10, see [Ice Bridge Winds](#ice-bridge-winds-sprint-6-f05-t10-2026-12-28));
 **steam vents** x2 (`burst`, steam, Frostfire Collapse climb, outside of the bend, the same penalty). Hardware: `ff-ice-ledge`, `ff-ice-fall`, `ff-ice-shadow`, `ff-thermal-field` with `ff-thermal-field-glow`, `ff-steam-grate`, `ff-vent-stack`, a blinking beacon per hazard (shared `tf-beacon`; the Thermal Vent Sequence has one per half of the road), the jets from `ff-flame-jet` and the shared `tf-steam-jet`.
 
 ## Ice (three frost zones)
@@ -285,6 +285,20 @@ outer 3 m, changed no grip and formed no sequence.
 * **Hardware**: `ff-thermal-field` (static plate: basalt slabs, slits, orange and black border), `ff-thermal-field-glow` (life entry `timed` with `lamp` + `glow`), `ff-vent-stack` + `ff-flame-jet` behind the barrier, one `tf-beacon` per half. The A07 plate `ff-thermal-vent-plate` is not used: it is 11 cm high, only 4 x 4 m, and its edge is ice cyan, the colour of safe ground here.
 * **Sound**: one voice per half (`silent` on the rows behind the first), the flame cue set and `grate_sizzle` under the own kart.
 * **Tests**: `tests/frostfire_thermal.lua` (pattern, clock, the rule above, middle, reach, surface), `check_thermal` in `tools/validation/expanded.py`, `tests/frostfire_world.lua`, `tests/test_collision_audit.py`.
+
+## Ice Bridge Winds (Sprint 6 F05-T10, 2026-12-28)
+
+Hazard H2, `bridge_wind`: a side wind on the climb of the High Road, the open ice bridge beside the lake (a `grate` with `cue` icewind on the route, node 76, 54 to 66 m behind the fork).
+
+* **The rule for the driver**: the half to the right of the middle line is always calm. The wind takes the left half only (0.4 to 4.0 m left of the middle, 12 m long) and carries a kart toward the open left edge.
+* **Clock**: 14 beats at 140 BPM (6.0 s): calm 2.3 s, warning 1.7 s (four beats), blowing 2.0 s with build-up and fade. It reads the race clock only, so it stands still in a pause and is the same in every rewind.
+* **What it does**: `carry` 5 m/s sideways, grip .7, traction .8 through the slots of `zones.grates` ([grip contract](../grip-contract.md), row 3b). No hit, no penalty, no change of steering, speed or drift charge. Hands off the stick, a kart ends about 2 m further left.
+* **How it is announced**: at the fork the arrows on the board under the first portal light up and the streamers lift; on the deck the left kerb pulses red and snow creeps over the painted ice toward the edge; while it blows the kerb burns orange and streaks of snow shoot over the left half. The right half stays clear in every phase (`tests/test_bridge_winds.py` recomputes the shader).
+* **Way out**: steer against it. Who goes over the edge falls as before and comes back on the road at the fork, rolling (`routes.lua`, no change). In the engine at 22 m/s: High Road 10.2 s, Low Road 12.9 s, a fall about 16 s.
+* **Race AI**: does not know the wind and needs no rule: its line runs beside the field.
+* **Free line**: the Low Road never feels the wind, at no width.
+* **Tests**: `tests/frostfire_winds.lua`, `tests/test_bridge_winds.py`, `check_icewind` in `tools/validation/expanded.py`, `tests/hazard_contract.lua`, `tests/frostfire_world.lua`.
+* **Silent** so far: the hazard has no sound of its own (`silent`).
 
 ## Audio
 

@@ -329,13 +329,19 @@ class FrostfireAuditTest(unittest.TestCase):
     def test_hazards_pass_the_fairness_gate(self):
         self.assertEqual(expanded.check(self.track), [])
         kinds = sorted((h['kind'], h.get('cue', '')) for h in self.track['timed_hazards'])
-        self.assertEqual(kinds, [('burst', 'steam')] * 2 + [('grate', 'heat')] * 2 + [('grate', 'thermal')] * 8 + [('press', '')] * 2)
+        self.assertEqual(kinds, [('burst', 'steam')] * 2 + [('grate', 'heat')] * 2 + [('grate', 'icewind')] + [('grate', 'thermal')] * 8 + [('press', '')] * 2)
         beat = 60 / 140
         for h in self.track['timed_hazards']:
             self.assertAlmostEqual(h['period'] / beat, round(h['period'] / beat), places=2, msg=h['id'] + ' is off the beat grid')
         gates = {g['node'] for g in self.track['checkpoints']}
         respawns = {r['node'] for r in self.track['respawns']}
+        points = self.track['points']
         for h in self.track['timed_hazards']:
+            if h.get('route'):                       # it stands beside the road in its own frame, so its node says nothing: the metres between the field and the place a kart is set back to count (Sprint 6 F05-T10)
+                for node in gates | respawns:
+                    p = points[node - 1]
+                    self.assertGreater(math.dist((p['x'], p['z']), (h['x'], h['z'])), max(h['length'], h['width']) / 2 + 10, '%s is too near to the gate or respawn at node %d' % (h['id'], node))
+                continue
             for node in range(h['node'] - 1, h['node'] + 2):
                 self.assertNotIn(node, gates, h['id'] + ' is within a node of a gate')
                 self.assertNotIn(node, respawns, h['id'] + ' is within a node of a respawn')

@@ -3031,6 +3031,33 @@
    "traction": 0.25,
    "lat": 3.5,
    "speed": 0.5
+  },
+  {
+   "id": "bridge_wind",
+   "node": 76,
+   "side": -1,
+   "offset": 0.0,
+   "reach": 3.6,
+   "width": 3.6,
+   "route": "high_road",
+   "x": 323.482,
+   "y": 12.088,
+   "z": 159.694,
+   "yaw": 3.11342,
+   "kind": "grate",
+   "cue": "icewind",
+   "period": 6.0,
+   "telegraph": 1.714,
+   "strike": 0.4,
+   "extended": 1.2,
+   "retract": 0.4,
+   "creep": 0.9,
+   "open": 1.35,
+   "length": 12.0,
+   "carry": 5.0,
+   "grip": 0.7,
+   "traction": 0.8,
+   "silent": true
   }
  ],
  "pulse_lanes": [],
@@ -7151,6 +7178,58 @@
     "z": 177.673
    },
    "yaw": 6.1509
+  },
+  {
+   "id": "wind_field_1",
+   "asset": "assets/processed/metal/ff-wind-field.glb",
+   "position": {
+    "x": 325.681,
+    "y": 12.088,
+    "z": 159.756
+   },
+   "yaw": 3.1134,
+   "pitch": -0.1814
+  },
+  {
+   "id": "wind_fins_1",
+   "asset": "assets/processed/metal/ff-wind-fins.glb",
+   "position": {
+    "x": 325.681,
+    "y": 12.088,
+    "z": 159.756
+   },
+   "yaw": 3.1134,
+   "pitch": -0.1814
+  },
+  {
+   "id": "wind_pole_1",
+   "asset": "assets/processed/metal/ff-wind-pole.glb",
+   "position": {
+    "x": 320.618,
+    "y": 11.336,
+    "z": 163.715
+   },
+   "yaw": 3.1134
+  },
+  {
+   "id": "wind_pole_2",
+   "asset": "assets/processed/metal/ff-wind-pole.glb",
+   "position": {
+    "x": 320.829,
+    "y": 12.711,
+    "z": 156.218
+   },
+   "yaw": 3.1134
+  },
+  {
+   "id": "wind_sign_1",
+   "asset": "assets/processed/metal/ff-wind-sign.glb",
+   "position": {
+    "x": 323.969,
+    "y": 8.713,
+    "z": 177.673
+   },
+   "yaw": 3.0093
   },
   {
    "id": "high_portal_2",
@@ -21201,6 +21280,10 @@
   "assets/processed/metal/ff-volcano-b.glb",
   "assets/processed/metal/ff-vspire-a.glb",
   "assets/processed/metal/ff-vspire-b.glb",
+  "assets/processed/metal/ff-wind-field.glb",
+  "assets/processed/metal/ff-wind-fins.glb",
+  "assets/processed/metal/ff-wind-pole.glb",
+  "assets/processed/metal/ff-wind-sign.glb",
   "assets/processed/metal/tf-pit-cart.glb",
   "assets/processed/metal/tf-pit-display.glb",
   "assets/processed/metal/tf-pit-tyres.glb",

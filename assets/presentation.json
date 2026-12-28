@@ -1735,6 +1735,31 @@
     "factory": "env_ff_vent_lamp",
     "track": "frostfire_run"
   },
+  "ff-wind-edge": {
+    "category": "environment",
+    "model": "assets/processed/metal/ff-wind-edge.glb",
+    "factory": "env_ff_wind_edge",
+    "track": "frostfire_run"
+  },
+  "ff-wind-rune": {
+    "category": "environment",
+    "model": "assets/processed/metal/ff-wind-rune.glb",
+    "factory": "env_ff_wind_rune",
+    "track": "frostfire_run"
+  },
+  "ff-wind-pennant": {
+    "category": "environment",
+    "model": "assets/processed/metal/ff-wind-pennant.glb",
+    "factory": "env_ff_wind_pennant",
+    "track": "frostfire_run"
+  },
+  "ff-spindrift": {
+    "category": "environment",
+    "model": "assets/processed/weather/wx_spindrift.glb",
+    "material": "/game/render/spindrift.material",
+    "factory": "env_ff_spindrift",
+    "track": "frostfire_run"
+  },
   "ff-flame-jet": {
     "category": "environment",
     "model": "assets/processed/metal/flame-riot.glb",

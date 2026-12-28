@@ -1535,6 +1535,14 @@
       "modifications": "The Thermal Vent Sequence, hazard H1 on the run-up to the Frostfire Leap. ff-thermal-field (148 triangles, 11.35 x 0.05 x 9.0 m): one half of the road as a basalt field with a red-orange and black hatched border on the three sides a kart can cross, broken slabs between thirteen open slots. ff-thermal-field-glow (342): the slots, their lengths follow a sound wave like the thirteen columns of ff-ember-wave beside the road, a vein that joins them and the lit outline. Model +x points to the barrier. No collider (the field is a surface, not a solid), no runes, no crosses."
     },
     {
+      "id": "frostfire-ice-bridge-winds-f05-t10",
+      "creator": "Project contributors",
+      "license": "LicenseRef-Project-Original",
+      "source": "Modelled in the live Blender MCP session (Sprint 6 F05-T10), own geometry, no third-party geometry, no download, no generated image, no asset library; no .blend master written (the GLB is the source of truth, as for the rest of the Frostfire kit). wx_spindrift.glb is written by tools/asset_import/weather_volumes.py (seeded point field)",
+      "output": "assets/processed/metal/{ff-wind-field,ff-wind-edge,ff-wind-fins,ff-wind-pole,ff-wind-pennant,ff-wind-sign,ff-wind-rune}.glb, assets/processed/weather/wx_spindrift.glb",
+      "modifications": "The Ice Bridge Winds, hazard H2 on the climb of the High Road. ff-wind-field (556 triangles): painted ice with arrows on the lee half of the deck, a red and black kerb cap and lamp stakes; ff-wind-edge (68): the light in the kerb; ff-wind-fins (186): ice blades on the windward edge; ff-wind-pole (88), ff-wind-pennant (32): mast and streamer; ff-wind-sign (108), ff-wind-rune (24): the board under the first portal and its three arrows. wx_spindrift.glb: 592 quads, the blown snow. No collider, no letters, no runes, no crosses."
+    },
+    {
       "id": "frostfire-leap-f05-t07",
       "creator": "Project contributors",
       "license": "LicenseRef-Project-Original",

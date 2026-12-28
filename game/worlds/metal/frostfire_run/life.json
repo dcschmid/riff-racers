@@ -544,6 +544,126 @@
   }
  },
  {
+  "id": "bridge_wind_edge",
+  "asset": "ff-wind-edge",
+  "position": [
+   325.681,
+   12.088,
+   159.756
+  ],
+  "yaw": 3.1134,
+  "pitch": -0.1814,
+  "unlit": true,
+  "environment_animation": {
+   "type": "timed",
+   "hazard": "bridge_wind",
+   "lamp": true,
+   "fixed": true,
+   "glow": true
+  }
+ },
+ {
+  "id": "bridge_wind_snow",
+  "asset": "ff-spindrift",
+  "position": [
+   325.681,
+   12.088,
+   159.756
+  ],
+  "yaw": 3.1134,
+  "pitch": -0.1814,
+  "environment_animation": {
+   "type": "timed",
+   "hazard": "bridge_wind",
+   "steam": true
+  }
+ },
+ {
+  "id": "bridge_wind_arrows",
+  "asset": "ff-wind-rune",
+  "position": [
+   323.969,
+   8.713,
+   177.673
+  ],
+  "yaw": 3.0093,
+  "unlit": true,
+  "environment_animation": {
+   "type": "timed",
+   "hazard": "bridge_wind",
+   "lamp": true,
+   "fixed": true
+  }
+ },
+ {
+  "id": "bridge_wind_streamer_1",
+  "asset": "ff-wind-pennant",
+  "position": [
+   320.609,
+   15.336,
+   164.015
+  ],
+  "yaw": 4.6842,
+  "environment_animation": {
+   "type": "timed",
+   "hazard": "bridge_wind",
+   "swing": true,
+   "axis": "x",
+   "sign": -1
+  }
+ },
+ {
+  "id": "bridge_wind_streamer_2",
+  "asset": "ff-wind-pennant",
+  "position": [
+   320.821,
+   16.711,
+   156.518
+  ],
+  "yaw": 4.6842,
+  "environment_animation": {
+   "type": "timed",
+   "hazard": "bridge_wind",
+   "swing": true,
+   "axis": "x",
+   "sign": -1
+  }
+ },
+ {
+  "id": "bridge_wind_streamer_3",
+  "asset": "ff-wind-pennant",
+  "position": [
+   328.945,
+   16.663,
+   179.707
+  ],
+  "yaw": 4.6842,
+  "environment_animation": {
+   "type": "timed",
+   "hazard": "bridge_wind",
+   "swing": true,
+   "axis": "x",
+   "sign": -1
+  }
+ },
+ {
+  "id": "bridge_wind_streamer_4",
+  "asset": "ff-wind-pennant",
+  "position": [
+   318.635,
+   16.663,
+   178.336
+  ],
+  "yaw": 4.6842,
+  "environment_animation": {
+   "type": "timed",
+   "hazard": "bridge_wind",
+   "swing": true,
+   "axis": "x",
+   "sign": -1
+  }
+ },
+ {
   "id": "vent_heat_1_glow",
   "asset": "ff-vent-heat-glow",
   "position": [

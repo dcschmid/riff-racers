@@ -40,11 +40,13 @@ GHOST_OK = ('cath-pit-crew', 'cath-pit-lamp', 'cath-pit-post', 'cath-pit-sign', 
             # triangle by triangle in tests/test_frostfire_leap.py (until Sprint 6 F05-T07 this line only claimed it, and the masonry of the take-off stood as a wall across the lane)
             'ff-leap-takeoff', 'ff-leap-landing',
             # Thunderforge: paint and rung covers 5 cm thick that lie on the climb of the Stormwalk Connector; the deck rises 1.2 m under them, which this audit reads as a block (Sprint 6 T04-T06)
-            'tf-wind-field')
+            'tf-wind-field',
+            # Frostfire Run: the same on the climb of the High Road (Sprint 6 F05-T10): paint, a cap on the kerb, and lamp stakes outside the kerb, thin as the lantern posts between them
+            'ff-wind-field')
 
 
 # the dressing of the routes themselves: the portals and gates stand astride their route (their legs are outside the deck), the mouth seals and ramp abutments lie below or beside it
-ROUTE_FURNITURE = ('ff-high-', 'ff-leap-', 'ff-trestle', 'ff-glacier-gate', 'ff-vent-causeway', 'ff-vent-heat', 'ff-barrier', 'ff-beacon', 'ff-ground-', 'ff-lava-pool', 'ff-bridge-', 'tf-lane-joint', 'tf-wind-field')
+ROUTE_FURNITURE = ('ff-high-', 'ff-leap-', 'ff-trestle', 'ff-glacier-gate', 'ff-vent-causeway', 'ff-vent-heat', 'ff-barrier', 'ff-beacon', 'ff-ground-', 'ff-lava-pool', 'ff-bridge-', 'tf-lane-joint', 'tf-wind-field', 'ff-wind-field')
 
 
 def load(track_id):
@@ -223,6 +225,9 @@ def route_intruders(track, band=(-.3, 4.0), margin=.2):
         p, yaw = item['position'], item['yaw']
         s_, c_ = math.sin(yaw), math.cos(yaw)
         lx, ly, lz = v[:, 0] * sc[0], v[:, 1] * sc[1], v[:, 2] * sc[2]
+        if item.get('pitch'):                                        # a module that lies on a climb (+ tips its +z end down, as in core/environment/life.lua)
+            sp, cp = math.sin(item['pitch']), math.cos(item['pitch'])
+            ly, lz = ly * cp - lz * sp, ly * sp + lz * cp
         wx, wy, wz = p['x'] + c_ * lx + s_ * lz, p.get('y', 0) + ly, p['z'] - s_ * lx + c_ * lz
         reach = math.hypot(wx.max() - wx.min(), wz.max() - wz.min())
         for route in track.get('shortcuts', []):

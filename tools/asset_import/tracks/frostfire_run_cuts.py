@@ -181,6 +181,15 @@ def high_lateral(ctx, s):
     return 0.0
 
 
+def high_station(ctx, s):
+    """(x, z, y, yaw, grade) of the middle of the High Road deck at chord distance `s`: the frame of the leg `s` lies on, as the deck slab lies there (the Ice Bridge Winds, F05-T10)."""
+    rows, length, _ = high_profile(ctx)
+    lo, hi = next((a[0], b[0]) for a, b in zip(rows, rows[1:]) if a[0] <= s <= b[0] and b[0] > a[0])
+    (x0, z0, _), (x1, z1, _) = (frame(ctx, 'split_entry', 'split_exit', q, high_lateral(ctx, q)) for q in (lo, hi))
+    y0, y1, u = high_y(ctx, lo), high_y(ctx, hi), (s - lo) / (hi - lo)
+    return x0 + (x1 - x0) * u, z0 + (z1 - z0) * u, y0 + (y1 - y0) * u, math.atan2(x1 - x0, z1 - z0), math.atan2(y1 - y0, math.hypot(x1 - x0, z1 - z0))
+
+
 # ---------------------------------------------------------------------------------------------------------------- FROSTFIRE LEAP
 
 

@@ -320,7 +320,7 @@ function M.step(state,session,dt)
                                 local size=stage=="telegraph" and .25+.75*u or (stage=="strike" or stage=="extended") and 1 or stage=="retract" and 1-u or .001
                                 go.set_scale(math.max(.001,size)*(entry.scale or 1),item.id)
                             elseif c.steam then
-                                -- `steam` (the Steam Vents, Sprint 6 T04-T10): a GPU field of soft puffs (game/render/steam.vp) that needs nothing but the clock of its hazard: thin wisps through the telegraph, the
+                                -- `steam` (the Steam Vents, Sprint 6 T04-T10): a GPU field of soft puffs (game/render/steam.vp; the gust of the Ice Bridge Winds, spindrift.vp, takes the same two uniforms) that needs nothing but the clock of its hazard: thin wisps through the telegraph, the
                                 -- blast from the strike to the end of the hold, then what hangs there tears apart and is gone. Every tier shows it (it is a warning), a low one with fewer puffs.
                                 local begins=h.period-h.strike-h.extended-h.retract
                                 if not item.steam_run then item.steam_run,item.steam_cfg=vmath.vector4(0,h.period,begins,begins+h.strike+h.extended),vmath.vector4(-1,1,begins-h.telegraph,0) end

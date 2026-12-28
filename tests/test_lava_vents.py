@@ -15,7 +15,7 @@ import expanded  # noqa: E402
 WORLD = ROOT / 'game/worlds/metal/frostfire_run'
 TRACK = json.loads((WORLD / 'track.json').read_text())
 LIFE = [e for e in json.loads((WORLD / 'life.json').read_text()) if str(e.get('environment_animation', {}).get('hazard')).startswith('vent_heat')]
-HEAT = [h for h in TRACK['timed_hazards'] if h.get('route')]
+HEAT = [h for h in TRACK['timed_hazards'] if h.get('cue') == 'heat']
 ROUTES = {r['id']: r for r in TRACK['shortcuts']}
 ROUTE = ROUTES['lava_vent_bypass']
 MODULES = ('ff-vent-causeway', 'ff-lava-kettle', 'ff-vent-heat', 'ff-vent-heat-glow', 'ff-vent-lamp')

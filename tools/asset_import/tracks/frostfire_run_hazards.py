@@ -1,4 +1,4 @@
-"""FROSTFIRE RUN hazards: four staged danger spots, every cycle a whole number of beats of the 140 BPM Folk Metal grid (one beat is 0.4286 s). The lap stays a race, not an obstacle course:
+"""FROSTFIRE RUN hazards: staged danger spots, every cycle a whole number of beats of the 140 BPM Folk Metal grid (one beat is 0.4286 s). The lap stays a race, not an obstacle course:
 the frost, the fire and the place where they meet each get one characteristic mechanism, announced before it moves and always with a wide free lane.
 
   FALLING ICE (`press`, FROZEN FANG, the bend after the frozen lake, two ledges on the cliff side, half a cycle apart): an ice shelf hangs from the rock wall 9 m over the road edge. A blue beacon
@@ -12,6 +12,9 @@ the frost, the fire and the place where they meet each get one characteristic me
     beacon blinks (1.3 s), then a column of steam stands on the road edge. Not solid: a hit costs 15 % of the speed and kicks the kart toward the middle of the road.
   HEAT FIELDS (`grate`, cue `heat`, on the LAVA VENT BYPASS, two fields half a cycle apart, Sprint 6 F05-T06): the kettle breathes through the floor of the service way. The slots of a field glow up for 1.1 s, then it is hot
     for 1.9 s: half the grip, half the traction, hardly any steering, and the top speed falls to 55 %. Each covers one half of the lane, never the other. They stand on the route (`route`, own frame), so the road never meets them.
+  ICE BRIDGE WINDS (`grate`, cue `icewind`, on the climb of the HIGH ROAD, hazard H2, Sprint 6 F05-T10): the gale from the frozen lake falls over the open ice bridge. It hits the left half of the deck, 12 m of it; the right half lies
+    in the lee of a row of ice blades and is always calm. The arrows on the portal and the lamps of the left kerb light up, the streamers lift and snow creeps over the deck (1.7 s), then the gust blows for 2 s: it carries a kart toward the
+    open edge, and the blown ice takes some grip and traction. No hit and nothing solid: whoever steers against it stays up, whoever drives on the right of the middle line never feels it.
 
 The timing, footprints and the AI's dodging are the shared gimmicks (game/core/track/gimmicks.lua); the hardware here is what you read from the road: the shelf, the cluster and its warning
 patch, the fields, the stacks, the jets and the blinking beacons. The visuals sample the same race clock as the gameplay (environment/life.lua). The painted footprints come from
@@ -33,6 +36,12 @@ THERMAL_BEATS = (0, 1, 2, 4)     # beats from the first row to each row of one h
 THERMAL_HALF = 8             # beats between the two halves of the road: half a cycle
 STEAM = dict(kind='burst', cue='steam', period=round(10 * BEAT, 3), telegraph=round(3 * BEAT, 3), strike=.3, extended=.9, retract=.5, creep=.9, length=6.0, penalty=.85, push=3.0)
 HEAT = dict(kind='grate', cue='heat', period=round(10 * BEAT, 3), telegraph=round(2.5 * BEAT, 3), strike=.25, extended=1.7, retract=.25, creep=.9, length=9.0, grip=.5, traction=.25, lat=3.5, speed=.5)
+# The gust on the High Road (F05-T10). `side` -1: the wind comes from the driver's right and carries to the left; `carry` m/s sideways at full strength; `open` rad: how far the streamers lift. It takes no steering, no top speed and
+# caps no side force: those three are what a driver needs to come back. 14 beats, a cycle no other hazard of the lap has.
+WIND = dict(kind='grate', cue='icewind', period=round(14 * BEAT, 3), telegraph=round(4 * BEAT, 3), strike=.4, extended=1.2, retract=.4, creep=.9, open=1.35, length=12.0, carry=5.0, grip=.7, traction=.8,
+            silent=True)          # the wind of the frozen lake is the bed of this zone already; the warning is light and motion
+WIND_AT = 60.4               # chord metres of the middle of the field: on the straight climb, which the driver sees whole from the fork, and 11 m before the crest where the deck turns
+WIND_FROM, WIND_TO = .4, 4.0         # metres to the left of the middle: from beside the line to the edge of the deck. A kart whose middle is on the right of the line is never in it (its footprint adds .43 m)
 HEAT_WIDTH = 4.0             # of the 8 m of the lane: exactly one half, the other half is never hot
 REACH = dict(ice=8.0, steam=7.5)
 
@@ -98,13 +107,23 @@ def thermal(ctx, rows):
     return out
 
 
+def wind(ctx):
+    """The gust of the Ice Bridge Winds: a grate with its own frame on the deck of the High Road, on the lee half only. `node` is the road node nearest to it (sound, reports)."""
+    from tracks import frostfire_run_cuts as cuts
+    x, z, y, yaw, _ = cuts.high_station(ctx, WIND_AT)
+    middle, width = (WIND_FROM + WIND_TO) / 2, round(WIND_TO - WIND_FROM, 3)
+    x, z = x + math.cos(yaw) * middle, z - math.sin(yaw) * middle
+    node = 1 + min(range(ctx.marks['split_entry'] - 1, ctx.marks['split_exit']), key=lambda i: math.hypot(ctx.nodes[i]['x'] - x, ctx.nodes[i]['z'] - z))
+    return dict(id='bridge_wind', node=node, side=-1, offset=0.0, reach=width, width=width, route=cuts.HIGH['id'], x=round(x, 3), y=round(y, 3), z=round(z, 3), yaw=round(yaw, 5), **WIND)
+
+
 def hazards(ctx):
     s = sites(ctx)
     return [dict(id='ice_fall_1', node=s['ice_a'], side=inside_of(ctx, s['ice_a']), offset=0.0, reach=REACH['ice'], **ICE),
             dict(id='ice_fall_2', node=s['ice_b'], side=inside_of(ctx, s['ice_b']), offset=round(6 * BEAT, 3), reach=REACH['ice'], **ICE),
             *thermal(ctx, s['rows']),
             dict(id='steam_vent_1', node=s['steam_a'], side=outside_of(ctx, s['steam_a']), offset=0.0, reach=REACH['steam'], **STEAM),
-            dict(id='steam_vent_2', node=s['steam_b'], side=outside_of(ctx, s['steam_b']), offset=round(5 * BEAT, 3), reach=REACH['steam'], **STEAM)] + heat(ctx)
+            dict(id='steam_vent_2', node=s['steam_b'], side=outside_of(ctx, s['steam_b']), offset=round(5 * BEAT, 3), reach=REACH['steam'], **STEAM)] + heat(ctx) + [wind(ctx)]
 
 
 def beacon(ctx, h, y, out):

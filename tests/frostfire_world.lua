@@ -46,8 +46,8 @@ end
 -- THE HAZARDS: falling ice on the Fang, the Thermal Vent Sequence on the Rift run-up (four rows of two fields, tests/frostfire_thermal.lua), steam vents on the Collapse climb.
 do
     local hz={}
-    for _,h in ipairs(track.timed_hazards) do if not h.route then hz[#hz+1]=h end end          -- the heat fields stand on the Lava Vent Bypass, not on the road: tests/frostfire_vents.lua
-    check(#track.timed_hazards==14 and #hz==12,'twelve hazards at three spots, not a trap course ('..#hz..')')
+    for _,h in ipairs(track.timed_hazards) do if not h.route then hz[#hz+1]=h end end          -- the heat fields stand on the Lava Vent Bypass and the wind on the High Road, not on the road: tests/frostfire_vents.lua, tests/frostfire_winds.lua
+    check(#track.timed_hazards==15 and #hz==12,'twelve hazards at three spots, not a trap course ('..#hz..')')
     local kinds,sections={},{}
     for _,h in ipairs(hz) do kinds[h.kind..':'..(h.cue or '')]=(kinds[h.kind..':'..(h.cue or '')] or 0)+1 end
     check(kinds['press:']==2 and kinds['grate:thermal']==8 and kinds['burst:steam']==2,'two falling ice (press), eight fields of the Thermal Vent Sequence (thermal) and two steam vents (steam)')

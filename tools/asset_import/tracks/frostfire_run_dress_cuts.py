@@ -2,6 +2,7 @@
 torches, the frost platform of the landing, the parapets, piers) and the GLACIER CUT (the ice tunnel, its crystals and its ice sign). Everything is placed from the route polylines of `track['shortcuts']`, which `frostfire_run_cuts.py` wrote, so a retune
 of the routes moves the dressing with them. The LAVA VENT BYPASS has only its guide wall here (`vent_funnel`); its causeway, kettle, heat plates and lamps are in `frostfire_run_dress_vents.py`."""
 import math
+from layout_life import entry
 from layout_props import SIZE
 from track_geometry import main_distance
 from tracks import frostfire_run_cuts as cuts
@@ -125,6 +126,48 @@ def vent_funnel(P, ctx):
               boxes=[dict(id='body', position=dict(x=0.0, y=.65, z=0.0), size=[.5, 1.5, round(total / count + .3, 3)])])
 
 
+SIZE.update({'ff-wind-field': (4.2, 11.9), 'ff-wind-fins': (1.7, 12.0), 'ff-wind-pole': (1.2, .5), 'ff-wind-sign': (11.6, 1.0)})
+WIND_POLES = (-4.1, 3.4)                      # metres along the deck from the middle of the gust to the two masts on the lee side, between the lantern posts
+WIND_MAST = 4.95                              # metres from the middle of the deck to a mast (its bracket ends at the edge of the deck)
+WIND_HINGE = (4.0, -.3)                       # the arm of a mast: its height over the deck, and how far it reaches toward the driver
+WIND_ARMS = (5.2, 7.95, -1.36)                # the arms on the portal (`ff-wind-sign`): metres to each side, height, in front of the portal
+
+
+def bridge_wind(P, ctx, portal):
+    """The Ice Bridge Winds on the climb of the High Road (Sprint 6 F05-T10). Static: the blown ice with its arrows and the red and black kerb of the endangered edge (`ff-wind-field`), the ice blades that keep the right half calm
+    (`ff-wind-fins`), two masts, the board under the lintel of the portal. On the clock of the hazard: the arrows of that board, the lamps in the kerb, four streamers that lift, the snow that is blown over the lee half
+    (`ff-spindrift`, a GPU field: game/render/spindrift.vp). Nothing here has a collider: the deck has open edges, as before."""
+    from tracks import frostfire_run_hazards as traps
+    wind = next(h for h in P.track['timed_hazards'] if h.get('cue') == 'icewind')
+
+    def timed(**animation):
+        return dict(type='timed', hazard=wind['id'], **animation)
+    x0, z0, y0, h, grade = cuts.high_station(ctx, traps.WIND_AT)
+    pitch, lee = round(-grade, 5), h + math.pi / 2          # the plates lie on the climb; +Z of a streamer points across the deck to the lee side, the driver's left
+
+    def on_deck(along, left):
+        x, z = side(x0, z0, h, left)
+        return x + math.sin(h) * along, z + math.cos(h) * along, y0 + math.tan(grade) * along
+    for base, asset in (('wind_field', 'ff-wind-field'), ('wind_fins', 'ff-wind-fins')):
+        P.put(base, asset, x0, z0, h, y0, spans=True)['pitch'] = pitch
+    y0r = round(y0, 3)
+    P.hardware.append(entry('bridge_wind_edge', 'ff-wind-edge', x0, y0r, z0, h, pitch=pitch, unlit=True, environment_animation=timed(lamp=True, fixed=True, glow=True)))
+    P.hardware.append(entry('bridge_wind_snow', 'ff-spindrift', x0, y0r, z0, h, pitch=pitch, environment_animation=timed(steam=True)))
+    hinges = []
+    for along in WIND_POLES:
+        x, z, y = on_deck(along, WIND_MAST)
+        P.put('wind_pole', 'ff-wind-pole', x, z, h, y, spans=True)
+        hinges.append((x + math.sin(h) * WIND_HINGE[1], z + math.cos(h) * WIND_HINGE[1], y + WIND_HINGE[0]))
+    px, pz, py, ph = portal
+    P.put('wind_sign', 'ff-wind-sign', px, pz, ph, py, spans=True)
+    P.hardware.append(entry('bridge_wind_arrows', 'ff-wind-rune', px, round(py, 3), pz, ph, unlit=True, environment_animation=timed(lamp=True, fixed=True)))
+    for left in (-WIND_ARMS[0], WIND_ARMS[0]):
+        x, z = side(px, pz, ph, left)
+        hinges.append((x + math.sin(ph) * WIND_ARMS[2], z + math.cos(ph) * WIND_ARMS[2], py + WIND_ARMS[1]))
+    for k, (x, z, y) in enumerate(hinges):
+        P.hardware.append(entry(f'bridge_wind_streamer_{k + 1}', 'ff-wind-pennant', x, round(y, 3), z, lee, environment_animation=timed(swing=True, axis='x', sign=wind['side'])))
+
+
 def high_road(P, ctx):
     r = route(P, 'high_road')
     L = length(r)
@@ -132,6 +175,7 @@ def high_road(P, ctx):
     s_in = first_clear(P, r, 26.0, 70.0, 9.0)
     x, z, y, yaw, _ = on_route(r, s_in)
     P.put('high_portal', 'ff-high-portal', x, z, yaw + math.pi, y, spans=True)
+    bridge_wind(P, ctx, (x, z, y, yaw))
     s_out = last_clear(P, r, L - 130.0, L - 30.0, 9.0)      # the merge portal stands where the legs are clear of the Low Road (the deck is flush with the road in the last 40 m)
     if s_out is not None:
         x, z, y, yaw, _ = on_route(r, s_out)

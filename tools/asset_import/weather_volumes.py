@@ -10,7 +10,7 @@ Vertex layout (GLB, one primitive, one material named "Weather"):
   TEXCOORD_0 the corner mapped to 0..1 (u, v)
   COLOR_0    r, g, b, a = random numbers r1..r4 of the quad (all four corners agree)
 
-Output (beneath assets/processed/weather/): wx_rain.glb, wx_snow.glb, wx_spray.glb, wx_burst.glb, wx_steam.glb. Deterministic: the same script always writes the same bytes.
+Output (beneath assets/processed/weather/): wx_rain.glb, wx_snow.glb, wx_spray.glb, wx_burst.glb, wx_steam.glb, wx_spindrift.glb. Deterministic: the same script always writes the same bytes.
 
 The spray meshes use TEXCOORD_0 as an index instead of a corner: wx_spray = (kart 0..11, wheel 0..3), wx_burst = (event slot 0..7, droplet number); the corner is
 then the sign pair of POSITION.xy (the vertex program derives the quad coordinates from it).
@@ -31,6 +31,9 @@ STEAM_WISPS, STEAM_PUFFS = 32, 128            # a steam vent (Sprint 6 T04-T10),
 STEAM_NOZZLES = (-3.0, 3.0)                   # where the nozzles stand (x in the frame of tf-vent-stack), the field is 12 m long and ends 9.7 m from the origin
 STEAM_BOX = ((-8.0, 0.0, 1.0), (8.0, 6.5, 21.0))      # everything a puff can reach: the culling box of the mesh
 
+DRIFT_SNAKES, DRIFT_STREAKS, DRIFT_PUFFS = 90, 380, 120         # the gust of the Ice Bridge Winds (Sprint 6 F05-T10): snow that creeps over the deck while it warns, streaks and torn clouds of the blast
+DRIFT_LENGTH = 12.0                           # metres of the deck it blows over (the length of the hazard), centred on the origin of ff-wind-field
+DRIFT_BOX = ((-3.0, -6.0, -8.0), (11.0, 4.0, 8.0))          # everything a flake can reach: the culling box of the mesh
 
 def glb(positions, uvs, colors, indices, material='Weather'):
     """Minimal binary glTF 2.0: one mesh, one triangle primitive, float attributes, 16-bit indices."""
@@ -129,6 +132,30 @@ def steam(seed):
     return positions, uvs, colors, indices
 
 
+def spindrift(seed):
+    """The blown snow of a gust (game/render/spindrift.vp): POSITION = where a flake is born (x across the deck to the lee, y over it, 0 = the creeping snow of the warning, z along it), TEXCOORD_0 = the corner sign, COLOR_0 = r1..r4
+    (r2 < 0.2: a torn cloud instead of a streak). Two empty quads span the box."""
+    rnd = random.Random(seed)
+    positions, uvs, colors, indices = [], [], [], []
+
+    def quad(place, r, corners=((-1, -1), (1, -1), (1, 1), (-1, 1))):
+        base = len(positions)
+        for corner in corners:
+            positions.append(place)
+            uvs.append(corner)
+            colors.append(tuple(r))
+        indices.extend([base, base + 1, base + 2, base, base + 2, base + 3])
+    for corner in DRIFT_BOX:
+        quad(corner, (0, 0, 0, 0), ((0, 0),) * 4)
+    for count, kind in ((DRIFT_SNAKES, 'snake'), (DRIFT_STREAKS, 'streak'), (DRIFT_PUFFS, 'puff')):
+        for i in range(count):
+            z = (((i * .618034) % 1 + rnd.random() * .06) % 1 - .5) * (DRIFT_LENGTH - .6)
+            r2 = rnd.random() * .19 if kind == 'puff' else .21 + .79 * rnd.random()
+            born = (.3 + 2.2 * rnd.random(), 0.0, z) if kind == 'snake' else (-.7 + 1.5 * rnd.random(), .25 + 1.75 * rnd.random() ** 1.5, z)
+            quad(born, [(i + rnd.random()) / count, r2, rnd.random(), rnd.random()])
+    return positions, uvs, colors, indices
+
+
 def build():
     # rain: a streak is a thin strip, x = side (-1, +1), y = 0 at the head and 1 at the tail
     rain = quads(RAIN_STREAKS, 20261018, [(-1, 0, 0, 0), (1, 0, 1, 0), (1, 1, 1, 1), (-1, 1, 0, 1)])
@@ -137,7 +164,7 @@ def build():
     spray = indexed(KARTS, PER_WHEEL, 20261020, wheels=WHEELS)
     burst = indexed(BURSTS, PER_BURST, 20261021)
     return {'wx_rain.glb': glb(*rain), 'wx_snow.glb': glb(*snow), 'wx_spray.glb': glb(*spray), 'wx_burst.glb': glb(*burst),
-            'wx_steam.glb': glb(*steam(20261225), material='Surface')}
+            'wx_steam.glb': glb(*steam(20261225), material='Surface'), 'wx_spindrift.glb': glb(*spindrift(20261228), material='Surface')}
 
 
 def main():

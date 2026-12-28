@@ -128,7 +128,7 @@ front = glTF +Z. No collider: a placement keeps them outside every drivable surf
 26 original modules (8,928 triangles in total) for the planned hazards H1 to H4 of the five tracks, modelled in the live Blender session (prism and tube builders, per-face colours in the `Color` attribute, no `.blend` masters: the GLB is the source of truth).
 **Prepared, not placed on any track and not in the catalog.** One `Surface` material, COLOR_0 only, alpha = surface code (0 emissive, .5 metal, .75 paint, 1 matte), origin on the ground at the footprint centre (except where the table says so), front = glTF +Z.
 Colours are those of the track's own palette (`docs/engineering/track-engineering-sprint-6/art-standard.md`). No module has a collider: strips are 0.05 to 0.3 m high and a kart rolls over them; a grip change is a `grip_zones` entry (`game/core/track/zones.lua`, `docs/grip-contract.md`), solid hardware is the shared `timed_hazards` footprint.
-Wind and fog hazards (Storm Crosswind, Ice Bridge Winds, Stage Fog) need an effect, not a mesh, and are not part of this kit.
+Wind and fog hazards (Storm Crosswind, Ice Bridge Winds, Stage Fog) need an effect and are not part of this kit; what marks the endangered edge of the Ice Bridge Winds is listed under [the Ice Bridge Winds](#frostfire-run-the-ice-bridge-winds-sprint-6-f05-t10-2026-12-28).
 
 | Track | Hazard | Module | W x H x D in m | Triangles | What |
 | --- | --- | --- | --- | ---: | --- |
@@ -390,6 +390,20 @@ Built the same way (live Blender MCP session, one `Surface` material, COLOR_0 on
 | --- | --- | --- |
 | `ff-thermal-field` | 11.35 x 0.05 x 9.0, 148 | the static floor plate, 3 to 5 cm over the road: dark bed, twelve pairs of basalt slabs with open slits between them, an orange and black border on the three sides without a barrier. Every face has the surface code .75 (paint): snow lies on matte faces only, so the warm field stays clear in heavy snow |
 | `ff-thermal-field-glow` | 342 | the glow in the slits, a flame shape per slit, surface code 0 (light); life entry `timed` with `lamp` (dull red while it warns) and `glow` (yellow while it is hot) |
+
+### Frostfire Run, the Ice Bridge Winds (Sprint 6 F05-T10, 2026-12-28)
+
+Hazard H2 on the climb of the High Road. Every module has its origin on the middle of the deck (the board and the masts: at the height of the deck), +x to the driver's left (the lee), +z the way the karts drive; the entries carry the `pitch` of the climb. No collider: the edge of the deck stays open. The gust itself is no Blender model but the point field `assets/processed/weather/wx_spindrift.glb` (`weather_volumes.py`, shader `game/render/spindrift.vp`).
+
+| Module | Triangles | What it is |
+|---|---|---|
+| `ff-wind-field` | 556 | static: painted ice on the lee half (from 0.4 m left of the middle to the kerb, 12 m), white arrows toward the edge, a red and black kerb cap, four lamp stakes outside the kerb. Paint has the surface code .75, so no snow lies on it |
+| `ff-wind-edge` | 68 | the light in the kerb and the stakes, surface code 0; life entry `timed` with `lamp` (pulses red while it warns) and `glow` (orange while it blows) |
+| `ff-wind-fins` | 186 | static: torn ice blades on the windward edge, outside the kerb: they show where the wind comes from and why the half behind them is calm |
+| `ff-wind-pole` | 88 | a mast bolted to the outside of the deck |
+| `ff-wind-pennant` | 32 | a red and white streamer (life entry `timed` + `swing`), hangs while it is calm, stands out while it blows; four of them, two at the field, two on the first portal |
+| `ff-wind-sign` | 108 | the dark board under the first portal, 3 m clear of the deck |
+| `ff-wind-rune` | 24 | three arrows on the board (life entry `timed` + `lamp`); plain arrows, no runes, whatever the file name says |
 
 ## Thunderforge kit (2026-10-11)
 

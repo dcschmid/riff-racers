@@ -224,6 +224,41 @@ def check_wind(h, track, need):
          f'{name}: the wind ends at least 10 m before the ramp of its route (with 4 m a kart that steered against the gust took off sideways and missed the landing, Sprint 6 T04-T12)')
 
 
+def check_icewind(h, track, need):
+    """A gust over one half of an open bridge (a grate with cue `icewind`, the Ice Bridge Winds of Frostfire Run, Sprint 6 F05-T10). It pushes toward the open edge and the blown ice takes some grip, so four things keep it fair: the
+    windward half of the deck is never in it (3.5 m and more for a kart 1.7 m wide), it leaves the driver what he needs to come back (steering, top speed, side force), it ends 10 m before the deck turns or jumps, and it never
+    reaches the main road, which is the free way for whoever does not want the bridge."""
+    name = h.get('id')
+    numbers = ('x', 'y', 'z', 'yaw', 'width', 'length', 'carry', 'reach')
+    if not all(isinstance(h.get(k), (int, float)) and not isinstance(h.get(k), bool) and math.isfinite(h[k]) for k in numbers):
+        need(False, f'{name}: a gust needs its own frame (x, y, z, yaw, width, length) and a carry')
+        return
+    need(all(h.get(k) is None for k in ('steer', 'speed', 'lat', 'charge')), f'{name}: a gust leaves the steering, the top speed, the side force and the drift to the driver')
+    need(1 <= h['carry'] <= 6, f'{name}: gust carry must be 1-6 m/s (a kart must be able to steer against it)')
+    need(isinstance(h.get('grip'), (int, float)) and h['grip'] >= .6 and isinstance(h.get('traction'), (int, float)) and h['traction'] >= .7, f'{name}: grip from .6 and traction from .7: on less a kart cannot steer against the push')
+    route = next((r for r in track.get('shortcuts', []) if r['id'] == h.get('route')), None)
+    need(route is not None and route.get('kind') == 'bridge', f'{name}: a gust stands on the deck of a bridge (`route`)')
+    if route is None:
+        return
+    need(h['width'] == h['reach'], f'{name}: a gust is as wide as it reaches (width = reach)')
+    fx, fz = math.sin(h['yaw']), math.cos(h['yaw'])
+    for along in (-h['length'] / 2, 0, h['length'] / 2):
+        x, z = h['x'] + fx * along, h['z'] + fz * along
+        off, deck, air = min(route_distance(route, x, z))
+        need(not air and abs(deck - h['y']) <= 1.4, f'{name}: the gust is not on the deck of {route["id"]}')
+        need(route['width'] / 2 + off - h['width'] / 2 >= 4.0, f'{name}: beside the gust {route["id"]} leaves less than 4 m of its deck calm')
+        far = min(route_distance(route, x + fz * -h['side'] * .5, z - fx * -h['side'] * .5))[0]
+        need(far > off, f'{name}: the gust lies on the lee half (it carries away from the calm one)')
+        for side in (-1, 1):
+            need(road_distance(track, x + fz * side * h['width'] / 2, z - fx * side * h['width'] / 2) >= 1.5, f'{name}: the gust reaches the main road')
+    points = route['points']
+    for a, b, c in zip(points, points[1:], points[2:]):
+        turn = abs((math.atan2(c['x'] - b['x'], c['z'] - b['z']) - math.atan2(b['x'] - a['x'], b['z'] - a['z']) + math.pi) % (2 * math.pi) - math.pi)
+        ahead = (b['x'] - h['x']) * fx + (b['z'] - h['z']) * fz - h['length'] / 2
+        need(turn < math.radians(12) or not -h['length'] < ahead < 10, f'{name}: the deck turns {math.degrees(turn):.0f} degrees {ahead:.1f} m behind the gust (need >= 10 m to come back)')
+    need(all(r.get('route') != route['id'] for r in track.get('ramps', [])), f'{name}: no gust on a bridge with a ramp')
+
+
 def check_thermal(h, track, need):
     """A field of a heat wave (Frostfire Run, Sprint 6 F05-T09). It covers one half of the road from 1 m beside the middle to the barrier, so three things keep it fair: the middle is never hot, the field across the road on
     the same node is never hot at the same time, and its wave reaches the next row of the same half later, not earlier (the driver sees it run away from him, never toward him)."""
@@ -343,8 +378,10 @@ def check(track, collider_count=None):
             # a hot grate (Sprint 6 I01-T10) is a surface, never a solid or a hit: its cost is a grip and traction loss while it is live (a forge grate's, I01-T12: a steering lock), so its fairness is the burst's timing
             # and multipliers that leave a kart drivable (no stop, no reset)
             need(h.get('penalty') is None and h.get('push') is None, f'{name}: a grate is a surface: no penalty, no push')
-            need(h.get('cue') in (None, 'forge', 'gravel', 'rivets', 'fog', 'drips', 'wind', 'steam', 'heat', 'thermal'), f'{name}: unknown grate cue (heat = a hot field on a shortcut, none = a hot grate, forge = a forge grate, gravel = a gravel field, rivets = a field of deck seams, fog = a bank of stage fog, drips = wet flagstones, steam = the wet edge under a steam vent, wind = a crosswind on a shortcut, thermal = a field of a heat wave)')
-            need((h.get('cue') in ('wind', 'heat')) == bool(h.get('route')), f'{name}: only a wind and a heat field stand on a route')
+            need(h.get('cue') in (None, 'forge', 'gravel', 'rivets', 'fog', 'drips', 'wind', 'steam', 'heat', 'thermal', 'icewind'), f'{name}: unknown grate cue (icewind = a gust over one half of a bridge, heat = a hot field on a shortcut, none = a hot grate, forge = a forge grate, gravel = a gravel field, rivets = a field of deck seams, fog = a bank of stage fog, drips = wet flagstones, steam = the wet edge under a steam vent, wind = a crosswind on a shortcut, thermal = a field of a heat wave)')
+            need((h.get('cue') in ('wind', 'heat', 'icewind')) == bool(h.get('route')), f'{name}: only a wind, a gust and a heat field stand on a route')
+            if h.get('cue') == 'icewind':
+                check_icewind(h, track, need)
             if h.get('cue') == 'heat':
                 check_heat(h, track, need)
             if h.get('cue') == 'thermal':
