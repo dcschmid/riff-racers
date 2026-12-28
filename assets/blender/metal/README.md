@@ -413,6 +413,22 @@ Hazard H4 on the outside of the basalt bend after the leap. Bed and drift lie on
 | `ff-cinder-drift` | 16.0 x 0.44 x 9.0, 516 | the ash, origin at the foot of the barrier, +z into the road, x along it, its back bent with the bend: five dunes (.50 m at the barrier, .25 m on the asphalt), bright windward sides and dark troughs, a burning front and burning ends (surface code 0); life entry `timed` with `grow`, `hide` and `settle` |
 | `ff-cinder-scree` | 9.3 x 16.7 x 6.9, 256 | static: basalt columns with lava seams and a slope of ash behind the barrier, the place the ash comes from; it reaches 11.5 m down into the rift |
 
+### Frostfire Run, the thermal service of the pit lane (Sprint 6 F05-T13, 2026-12-28)
+
+What makes the twelve service bays warm, readable and Frostfire's own. Everything is baked into the chunks `c01_start`, `c18_valhalla` (the entry) and `c19_pit`; no collider, no life entry, no letters, no runes, no crosses. The parts of a bay have +Z toward the lane and +X toward the arriving driver, the number plates +Z toward the arriving driver and +X into the hall. No masters: the GLB files are the source.
+
+| Module | Size (m), triangles | What it is |
+|---|---|---|
+| `ff-pit-floor` | 10.0 x 0.06 x 4.3, 388 | heated floor of one bay, origin on the lane level 6.6 m beside the centre line: hexagonal basalt tiles, the yellow box lies free in a groove, a serpentine pipe with the turquoise water of the hot spring (surface code 0). The tiles have the surface code .75, so no snow lies on them; nothing on the floor is red or orange, that means danger on this track |
+| `ff-pit-canopy` | 10.0 x 1.6 x 2.7, 318 | canopy over crew and hall side of the box, origin on the ground at the hall front: struts, ribs, two heat lamps, a rim of ice blue and orange lights, snow with equal ends (the twelve join without a step), icicles; lowest point 6.2 m |
+| `ff-pit-hex-1` ... `-12` | 1.7 x 2.3 x 0.2, 92-284 | hexagonal number plate under the canopy, origin in the middle of the plate: ice white number on black basalt, rim half frost and half fire, two rods up to the canopy, snow on the upper edges. The digits are those of `ff-pit-bay-sign-1` ... `-12`, scaled |
+| `ff-pit-stake` | 0.3 x 3.0 x 0.3, 136 | snow stake with orange and white bands and an ice blue lamp |
+| `ff-pit-edge-bed` | 5.0 x 0.08 x 1.2, 60 | heated bed of the orange lane edge, origin in the middle of the line, +Z into the lane; scaled along X to the piece of the lane it follows. Five basalt slabs with cut corners, nearly black with the surface code 0 (no snow and no sheen, dark from every side), the turquoise pipe (code 0), and a filling in the colour of the line (`pit_edge`, 1.0 .48 .14) 8 mm under the paint |
+| `ff-pit-warmer` | 2.2 x 1.7 x 0.9, 680 | rack that warms four tyres between glowing plates, three more lie on top |
+| `ff-pit-boiler` | 1.2 x 3.3 x 1.2, 260 | boiler of the hot spring on a basalt foot, fire behind a barred window, pipes to the wall |
+| `ff-pit-sledge` | 1.7 x 1.8 x 0.8, 302 | tool chest on steel runners with a tyre and a work lamp |
+| `ff-garage` | unchanged geometry | the 87 triangles of its floor got the surface code .75 (was 1): snow no longer lies inside the hall |
+
 ### Frostfire Run, the Ice Bridge Winds (Sprint 6 F05-T10, 2026-12-28)
 
 Hazard H2 on the climb of the High Road. Every module has its origin on the middle of the deck (the board and the masts: at the height of the deck), +x to the driver's left (the lee), +z the way the karts drive; the entries carry the `pitch` of the climb. No collider: the edge of the deck stays open. The gust itself is no Blender model but the point field `assets/processed/weather/wx_spindrift.glb` (`weather_volumes.py`, shader `game/render/spindrift.vp`).

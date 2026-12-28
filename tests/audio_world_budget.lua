@@ -55,10 +55,24 @@ local function step(state,s,seconds)
         ambience.step(state,s,DT)
     end
 end
+-- The frames of a running game are never equally long. With equal ones a sound whose cooldown is as long as the cycle of its hazard (the creak of Frostfire's Icefall Signals: 6 s and 6 s) comes free on the very
+-- frame that asks for it again, and the last digit of the clock decides: 1, 6 or 10 swallowed cues, by the world that was measured before. 50 to 70 frames a second from a fixed row: the same frames in every run.
+local function live(state,s,seconds)
+    local seed,t=71,0
+    while t<seconds do
+        seed=(seed*1103+12345)%65536
+        local dt=1/(50+20*seed/65536)
+        t=t+dt
+        s.clock.time=s.clock.time+dt
+        voices.update(dt)
+        ambience.step(state,s,dt)
+    end
+end
 local function bare(id) return (id:gsub("^mw_","")) end
 
 -- 1. the cues of the freed sounds start ------------------------------------------------------------------------------------------------------------------------------------------------------------------
 local FREE={iron_chorus={"spark_zap","steam_vent"},razorline_riot={"spark_zap","steam_vent"},cathedral_of_ash={"press_thud","steam_vent","structure_creak"},frostfire_run={"spark_zap","structure_creak","press_thud"}}
+local ORDER={"iron_chorus","razorline_riot","cathedral_of_ash","frostfire_run"}          -- `pairs` would measure the worlds in another order in every run
 -- the cues each world asks for in a minute per hazard (alone), with the profile's `cue_free` and without it: [requested, started] for the freed names
 local function minute(world,hazard,keep_free)
     local profile=require("game.content.audio.worlds."..world)
@@ -69,7 +83,7 @@ local function minute(world,hazard,keep_free)
     s.track.timed_hazards={hazard}
     local state=ambience.new(s)
     log={}
-    step(state,s,60)
+    live(state,s,60)
     local out={}
     for _,r in ipairs(log) do
         local n=bare(r.id)
@@ -82,7 +96,8 @@ local function minute(world,hazard,keep_free)
     release(state)
     return out
 end
-for world,names in pairs(FREE) do
+for _,world in ipairs(ORDER) do
+    local names=FREE[world]
     local profile=require("game.content.audio.worlds."..world)
     local rt=track_of(world).runtime
     local declared={};for _,n in ipairs(profile.cue_free or {}) do declared[n]=true end

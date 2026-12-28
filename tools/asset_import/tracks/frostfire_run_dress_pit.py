@@ -9,6 +9,8 @@ LEFT of the start straight (negative lateral from the straight), the pocket betw
   lane       (-4 ... +4)            the service lane; gantries over its mouth and its tail; the timing line is painted on the floor
   apron      (-4 ... -9.2)          service boxes, crew, carts and tyre stacks
   garages    (-9.2 ... -17.4)       twelve open service bays under steel roofs behind a counter wall (the collision line), signs with the bay numbers, an end cap
+  thermal    (Sprint 6 F05-T13)     a heated basalt floor that keeps the snow away, a canopy with heat lamps, number plates square to the lane, lit snow stakes along both curves,
+                                    a heated dark bed under the orange lane edges (`thermal_service`)
   behind     (-27 ...)              the cliff face of the mountain and a floodlit yard
 """
 import math
@@ -19,6 +21,10 @@ from pit_dress import right_xz, Lane, put, pylon_boxes, team_stands, mouth_sign,
 GARAGE_DEPTH = 8.2
 FRONT = PIT['lane'] / 2 + PIT['apron']                        # lateral of the counter wall face: 9.2 m
 BAY_VARIANTS = ('ff-garage',)
+LANE_SIGN = (40.0, -9.0)                                      # the PIT LANE board: beside the entry gantry, outside its pylon; at (44, -6.2) the pylon hid more than half of it from the chase camera all the way in
+MOUTH = 20.0                                                  # both boards look at this point of the lane, where a driver has just turned in
+BAY_LIGHT = .9                                                # the work light over a bay; 2.0 washed hall front, number and yellow box into one orange tone (Sprint 6 F05-T13)
+GATE_LIGHT = .4                                               # the red light of the mouth and the green one of the tail: 2.2 and 1.8 drowned the orange lane edges, worst of all on snow (and .8 still did)
 CREW = ('ff-pit-crew-a', 'ff-pit-crew-b')
 
 
@@ -81,13 +87,12 @@ def garages(P, lane, bays):
 
 
 BAY_FLOOR = .06
-BAY_PROPS = (('tf-pit-cart', -2.6, -.4, .5, 'cart'), ('tf-pit-tyres', 2.5, -2.1, -.3, 'tyres'), ('tf-pit-display', -3.0, -2.45, 0.0, 'display'))
+BAY_PROPS = (('ff-pit-sledge', -2.6, -.4, .5, 'sledge'), ('ff-pit-warmer', 2.5, -2.1, -.3, 'warmer'), ('ff-pit-boiler', -3.0, -2.6, 0.0, 'boiler'))
 
 
 def bay_props(P, lane, bays):
-    """The inside of the twelve service bays: a tool cart with a work lamp, a stack of racing tyres and a timing board in front of the back wall benches (the shared pit modules of the Thunderforge kit: dark
-    steel, one red cart, green timing rows). They stand behind the counter wall, where no kart can reach, so none of them has a collider; the open front of the bay shows them from the lane.
-    The same three modules in every bay, mirrored in every second one."""
+    """The inside of the twelve service bays, the workshop of a thermal building: a tool sledge with a work lamp, a rack that warms the tyres and the boiler of the hot spring. They stand behind the
+    counter wall, where no kart can reach, so none of them has a collider; the open front of the bay shows them from the lane. The same three modules in every bay, mirrored in every second one."""
     for k, bay in enumerate(bays):
         x, z, _ = lane.at(bay['s'], -(FRONT + GARAGE_DEPTH / 2))
         face = at_s(lane.pts, lane.h, lane.s, bay['s'])[2] + math.pi / 2
@@ -123,6 +128,12 @@ def gantries(P, ctx, lane):
         put(P, name.replace('-', '_'), asset(name), x, z, yaw + math.pi, boxes=pylon_boxes((-5.7, 5.7)), radius=7.0)
 
 
+def facing(lane, x, z):
+    """Yaw of a board at (x, z) that looks at the mouth of the lane."""
+    mx, mz, _ = lane.at(MOUTH)
+    return math.atan2(mx - x, mz - z)
+
+
 def approach(P, ctx, lane):
     """The entry board in the pit wall pocket right behind the fork, facing the oncoming finale straight (the grandstands hide every spot beside the road);
     a PIT LANE board at the mouth and marker posts along the outside edge of the flare."""
@@ -140,8 +151,8 @@ def approach(P, ctx, lane):
         x, z, yaw = lane.at(16.0 + k * 6.0, -(lane.pit['points'][min(len(lane.pts) - 1, 4 + k * 2)]['left'] + 1.3))
         if barrier_distance(ctx, x, z) > 1.4:
             put(P, 'pit_marker', asset('ff-pit-post'), x, z, yaw)
-    x, z, yaw = lane.at(44.0, -6.2)
-    put(P, 'pit_sign_lane', asset('ff-pit-sign-lane'), x, z, yaw + math.pi)
+    x, z, _ = lane.at(*LANE_SIGN)
+    put(P, 'pit_sign_lane', asset('ff-pit-sign-lane'), x, z, facing(lane, x, z))
 
 
 def behind(P, lane, bays):
@@ -167,6 +178,103 @@ def surround(P, ctx, lane):
             P.put('pit_south_lamp', 'ff-pit-lamp', x, z, facing, 0.0, None, None, spans=False, claim=True)
         k += 1
         s += 24.0
+
+
+FLOOR_LATERAL = -6.6                                          # middle of the apron (4.0 ... 9.2 m beside the centre line)
+PLATE = (-8.05, 5.98)                                         # lateral and height of a number plate: under the canopy, its lane-side edge 7.2 m beside the centre line, its tip 5.0 m over the lane
+ENTRY_SIGN = (46.0, 14.0)                                     # the PIT board in the pocket: free of the gantry's pylon for a driver in the lane's mouth
+STAKE_STEP, STAKE_OUT = 6.0, 1.05                             # metres between two snow stakes along a pit wall, and from its line outward
+
+
+EDGE_LINE = .45                                               # the middle of the painted orange edge, measured inward from the edge of the lane (circuit_features.pit_lane)
+
+
+def stakes(P, ctx, lane):
+    """Snow stakes with a lamp behind the pit walls of both curves: the row of lights shows a driver where the lane bends when the ground is white from wall to wall. None beside the bays."""
+    mk = {m['id']: m['s'] for m in lane.pit['markers']}
+    zones = ((mk['pit_speed_start'] + 5.0, mk['pit_bay_01'] - PIT['pitch'] / 2 - 3.0), (mk['pit_bay_12'] + PIT['pitch'] / 2 + 3.0, mk['pit_exit'] - 22.0))
+    for run in lane.pit['walls']:
+        pts, s, due = run['points'], 0.0, STAKE_STEP / 2
+        for a, b in zip(pts, pts[1:]):
+            length = math.hypot(b[0] - a[0], b[1] - a[1])
+            while length and due <= s + length:
+                u, h = (due - s) / length, math.atan2(b[0] - a[0], b[1] - a[1])
+                rx, rz = right_xz(h)
+                x, z = a[0] + (b[0] - a[0]) * u + rx * run['side'] * STAKE_OUT, a[1] + (b[1] - a[1]) * u + rz * run['side'] * STAKE_OUT
+                at = lane.nearest_s(x, z)
+                clear = all(math.hypot(x - item['position']['x'], z - item['position']['z']) > 2.0 for item in P.items if item['id'].startswith(('pit_sign', 'pit_lamp', 'pit_south', 'ff_pit_gantry', 'banner', 'flag')))
+                if any(lo <= at <= hi for lo, hi in zones) and barrier_distance(ctx, x, z) > 1.4 and clear:
+                    put(P, 'pit_stake', asset('ff-pit-stake'), x, z, h)
+                due += STAKE_STEP
+            s += length
+
+
+def road_depth(track, x, z):
+    """Metres from the edge of the main road inward; negative beside the road."""
+    pts, best = track['points'], -1e9
+    for a, b in zip(pts, pts[1:] + pts[:1]):
+        dx, dz = b['x'] - a['x'], b['z'] - a['z']
+        size = dx * dx + dz * dz
+        u = min(1.0, max(0.0, ((x - a['x']) * dx + (z - a['z']) * dz) / size)) if size else 0.0
+        wide, wide2 = a.get('width', track['width']), b.get('width', track['width'])
+        best = max(best, (wide + (wide2 - wide) * u) / 2 - math.hypot(x - a['x'] - dx * u, z - a['z'] - dz * u))
+    return best
+
+
+def edge_beds(P, lane):
+    """The heated bed of the orange lane edges: dark basalt from under the line to .85 m into the lane, so the line keeps a dark neighbour when the lane turns white (orange and snow are equally bright).
+    Along both edges wherever the lane has its plain width; one piece follows every painted piece of the edge, short ones (the lane's points stand closer at the ends of the bay row) share one.
+    The pieces run from corner to corner and carry the colour of the line 8 mm under its paint: that closes the notches between the straight painted pieces on the outside of a curve.
+    At the merge the beds stop at the edge of the main road: the painted line runs on over it, flat, but a dark strip with a light pipe has no business on the racing surface."""
+    end = next(m['s'] for m in lane.pit['markers'] if m['id'] == 'pit_exit') - 22.0
+    begin = next(m['s'] for m in lane.pit['markers'] if m['id'] == 'pit_speed_start')
+    pts, half = lane.pit['points'], PIT['lane'] / 2
+    for key, sign in (('right', 1), ('left', -1)):
+        start = None
+        for i, pt in enumerate(pts):
+            plain = abs(pt[key] - half) < 1e-6 and begin <= lane.s[i] <= end
+            here = None
+            if plain:
+                rx, rz = right_xz(lane.h[i])
+                here = (pt['x'] + rx * sign * (half - EDGE_LINE), pt['z'] + rz * sign * (half - EDGE_LINE))
+                if max(road_depth(P.track, *here), road_depth(P.track, here[0] - rx * sign * .85, here[1] - rz * sign * .85)) > 0:
+                    here = None
+            if start and here and math.hypot(here[0] - start[0], here[1] - start[1]) >= 2.2:
+                dx, dz = here[0] - start[0], here[1] - start[1]
+                P.put('pit_edge_bed', asset('ff-pit-edge-bed'), (here[0] + start[0]) / 2, (here[1] + start[1]) / 2, math.atan2(dx, dz) - sign * math.pi / 2, 0.0,
+                      [round((math.hypot(dx, dz) + .04) / 5.0, 4), 1.0, 1.0], None, spans=True, claim=False)
+                start = here
+            elif not (start and here):
+                start = here
+
+
+def thermal_service(P, ctx):
+    """The thermal service of the lane (Sprint 6 F05-T13), placed after everything else in `dress`, so no seeded filler rule moves. Pictures only: nothing here has a collider or a runtime model, nothing is
+    read by the pit logic. The floor is heated: its surface code is satin, and snow lies on matt surfaces only (lowpoly.fp), so the yellow boxes stay on dark ground in heavy snow."""
+    pit = P.track.get('pitlane')
+    if not pit:
+        return
+    P.pit = True
+    try:
+        lane, bays = Lane(pit), pit['bays']
+        for k, bay in enumerate(bays):
+            yaw = at_s(lane.pts, lane.h, lane.s, bay['s'])[2]
+            x, z, _ = lane.at(bay['s'], FLOOR_LATERAL)
+            put(P, f'pit_floor_{k + 1}', asset('ff-pit-floor'), x, z, yaw + math.pi / 2)
+            x, z, _ = lane.at(bay['s'], -FRONT)
+            put(P, f'pit_canopy_{k + 1}', asset('ff-pit-canopy'), x, z, yaw + math.pi / 2)
+            x, z, _ = lane.at(bay['s'], PLATE[0])
+            put(P, f'pit_plate_{k + 1}', asset(f'ff-pit-hex-{k + 1}'), x, z, yaw + math.pi, y=PLATE[1])
+        x, z, yaw = lane.at(bays[-1]['s'] + PIT['pitch'] / 2, -(FRONT + GARAGE_DEPTH / 2))
+        put(P, 'pit_bay_end_north', asset('ff-pit-bay-end'), x, z, yaw - math.pi / 2)
+        board = next(item for item in P.items if item['id'] == 'pit_sign_entry_1')                            # moved here and not in `approach`: the ground it reserved there stays reserved
+        x, z, _ = lane.at(*ENTRY_SIGN)
+        board['position'].update(x=round(x, 3), z=round(z, 3))
+        board['yaw'] = round(facing(lane, x, z), 5)
+        stakes(P, ctx, lane)
+        edge_beds(P, lane)
+    finally:
+        P.pit = False
 
 
 def dress_pit(P, ctx):
@@ -202,9 +310,9 @@ def pit_light_pools(P, ctx):
         out.append(dict(position=[round(x, 2), y, round(z, 2)], color=color, radius=radius, intensity=intensity, priority=priority, music=dict(energy=.12, pulse=.05)))
     mk = {m['id']: m for m in pit['markers']}
     for bay in pit['bays']:
-        pool(bay['s'], -4.6, 5.2, [1, .66, .34], 11, 2.0, 2.7)
-    pool(mk['pit_speed_start']['s'] + 6, 0, 7.0, [1, .30, .26], 15, 2.2, 2.6)
-    pool(mk['pit_speed_end']['s'] + 8, 0, 7.0, [.56, 1, .64], 13, 1.8, 2.4)
+        pool(bay['s'], -7.6, 5.6, [1, .66, .34], 12, BAY_LIGHT, 2.7)          # under the heat lamps: it lights the apron, the crew and the bay behind the counter wall
+    pool(mk['pit_speed_start']['s'] + 6, 0, 7.0, [1, .30, .26], 15, GATE_LIGHT, 2.6)
+    pool(mk['pit_speed_end']['s'] + 8, 0, 7.0, [.56, 1, .64], 13, GATE_LIGHT, 2.4)
     for k in range(3):
         pool(pit['bays'][0]['s'] + PIT['pitch'] * (.5 + 2 * k), 8.4, 4.0, [.62, .74, 1], 8, 1.4, 2.0)
     return out

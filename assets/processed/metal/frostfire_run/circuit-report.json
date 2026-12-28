@@ -1,7 +1,7 @@
 {
   "c01_start": {
-    "objects": 519,
-    "triangles": 86103
+    "objects": 611,
+    "triangles": 99912
   },
   "c02_fang": {
     "objects": 174,
@@ -68,12 +68,12 @@
     "triangles": 37338
   },
   "c18_valhalla": {
-    "objects": 319,
-    "triangles": 32543
+    "objects": 358,
+    "triangles": 36023
   },
   "c19_pit": {
-    "objects": 146,
-    "triangles": 34835
+    "objects": 165,
+    "triangles": 38792
   },
   "ground": {
     "objects": 1,

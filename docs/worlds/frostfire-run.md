@@ -66,7 +66,7 @@ a respawn or inside a route window. The **Icefall Signals** x3 (`grate` with `cu
 
 ## Pit lane
 
-`frostfire_run_pit.py` plus the shared `pit_data.build`: entry at node 330 (120 m before the line, the final straight is 30 m wide and the lane's mouth flares from 9.5 m to 4.9 m over eight nodes with a smooth orange edge), a one-way lane of 309 m with twelve bays (a tool cart, tyres and a timing board in each, lit interiors), entry and exit gantries with lit text (amber / green), numbered bay signs 1-12, walls, lamps, crew, a flared exit
+`frostfire_run_pit.py` plus the shared `pit_data.build`: entry at node 330 (120 m before the line, the final straight is 30 m wide and the lane's mouth flares from 9.5 m to 4.9 m over eight nodes with a smooth orange edge), a one-way lane of 309 m with twelve bays (since F05-T13 a tool sledge, a tyre warmer and a boiler in each, lit interiors; see [Thermal service](#thermal-service-of-the-pit-lane-sprint-6-f05-t13-2026-12-28)), entry and exit gantries with lit text (amber / green), numbered bay signs 1-12, walls, lamps, crew, a flared exit
 that merges at node 14; lane spans on the gates it crosses (23, 1, 2) so crossing the lane credits them exactly once, the AI pit line for later pit logic, `respawns` inside the lane. No pit-stop gameplay (later hooks only). The lane loses
 8.5 s against the racing line over the same gates (17.15 s against 8.67 s; the rule is 3 to 14 s). `tests/frostfire_pit.lua` (78 assertions) and `tests/frostfire_exploit.lua` (29) cover the geometry and the anti-exploit rules; the real engine runs `pit-probe` (11 scenarios, all pass, including the
 four-kart AI convoy and the last-corner barrier) and `pit-gamepad-probe` (analog steering through the lane, passes).
@@ -335,6 +335,27 @@ Hazard H4, the last of the lap: hot basalt ash on the outside of the left bend a
 * **Barrier**: the two gaps in the barrier beside the steam vents behind the bend (nodes 206 and 212) are closed again (`close_barrier`).
 * **Tests**: `tests/frostfire_cinder.lua` (clock, surface, free line, landing, and the way through H1 to H4 for 900 reproducible timings with traffic), `tests/test_cinder_drifts.py`, `check_cinder` in `tools/validation/expanded.py`.
 
+## Thermal service of the pit lane (Sprint 6 F05-T13, 2026-12-28)
+
+Twelve sheltered service places in front of the thermal building beside the start straight. The lane, the bays, the walls, the markers and the pit machine (P01-P09) are the ones of before, bit for bit; everything new is a picture without a collider and without a runtime model, placed last in `dress` (`frostfire_run_dress_pit.thermal_service`), so no other landmark moved except the two boards named below.
+
+**What was wrong.** The driver who was told "BOX 7" could not read a number: the signs hang flat on the hall, orange on orange light. In heavy snow the apron turned white and orange and the yellow boxes vanished. The red light of the entry (2.2) and the green one of the exit (1.8) drowned the lane edges. The PIT LANE board stood behind a pylon of the entry gantry. The bays held the workshop of Thunderforge, and the north end of the hall was an open grey box.
+
+| New | Where | What it does |
+|---|---|---|
+| `ff-pit-floor`, 12 x | the apron of every bay, 4.2 to 8.4 m beside the centre line | heated basalt: snow does not settle, the yellow box stays on dark ground; the water pipes glow turquoise (safe), not red (danger); at most 10 cm over the asphalt |
+| `ff-pit-canopy`, 12 x | hall front, 9.2 to 6.5 m beside the centre line, over 6.2 m | shelter with heat lamps over crew and box; a chase camera at 6.0 m stays under the open sky |
+| `ff-pit-hex-1 ... -12` | under the canopy at the middle of bay k, lowest point 5.0 m | number plate square to the lane, faces the arriving driver |
+| `ff-pit-stake`, 34 x | 1 m behind the pit walls of both curves, every 6 m | a row of ice blue lamps shows where the lane bends when everything is white |
+| `ff-pit-warmer`, `-boiler`, `-sledge` | in the bays behind the counter wall | the workshop of a thermal building instead of Thunderforge's cart, tyres and timing board |
+| `ff-pit-edge-bed`, 79 x | under both orange lane edges, from the entry gantry through both curves and past the bays up to the edge of the main road, never on it (`edge_beds`) | heated basalt, nearly black with the surface code 0 (matt stone turned white with snow, satin stone where it mirrored the moon), .85 m into the lane, 4.5 cm high under paint of 7 cm: orange and snow are equally bright, the line had 1.0 to 1.4 : 1 against the snow beside it and has 6.1 and more on the bed. A filling in the colour of the line closes the notches between the straight painted pieces in the curves; a thin turquoise pipe ends the bed |
+| `ff-pit-bay-end`, second one | north end of the hall | closes the open end |
+| `ff-garage`, floor only | inside the twelve bays | satin instead of matt surface: no snow lies inside the heated hall any more |
+
+`BAY_LIGHT` is .9 (was 2.0), `GATE_LIGHT` .4 (was 2.2 red and 1.8 green). The PIT LANE board stands beside the entry gantry, outside its pylon (40 m of the lane, 9 m to the side; was 44 m, 6.2 m), the PIT board in the pocket at 46 m, 14 m to the side. The signs on the hall stay: they read from the side, where the plates are edge-on.
+
+Checks: `tests/test_frostfire_pitlane.py` (slots, karts, no collider, floor and snow, edge beds, canopy, plates, end walls, stakes, lights), `tests/frostfire_pit.lua`, `tools/validation/pit_lane_probe.lua` (twelve drivers at once, stagger, storm, re-entry, faults).
+
 ## Audio
 
 `game/content/audio/worlds/frostfire_run.json`: eight zones keyed by the section ids (`pit start fang split maw rift collapse valhalla`), wind layers (high and gust) over everything, twelve emitters (cavern drone in the Maw, fire crackle at braziers and lava, steam, wind gusts, distant and stage crowds), accents per section and a Frostfire Leap route cue. Music: Mureka
@@ -355,6 +376,6 @@ compete with the new lap). `results.json` has the route bonuses `high_road_compl
 
 ## Tests
 
-`tests/frostfire_world.lua` (659: forks, hazards, route abuse, steel architecture, every route entered and completed by a bot that wants it, a bot lap), `tests/frostfire_circuit.lua` (2,477: sections, levels, High Road, Glacier Cut, the summit ramps and the Glacier Shelf Hop, recoveries, bot lap), `tests/frostfire_cuts.lua` (73: the Hellfire route structure, jump, speed, angle, credit, AI), `tests/frostfire_pit.lua` (78),
+`tests/frostfire_world.lua` (659: forks, hazards, route abuse, steel architecture, every route entered and completed by a bot that wants it, a bot lap), `tests/frostfire_circuit.lua` (2,477: sections, levels, High Road, Glacier Cut, the summit ramps and the Glacier Shelf Hop, recoveries, bot lap), `tests/frostfire_cuts.lua` (73: the Hellfire route structure, jump, speed, angle, credit, AI), `tests/frostfire_pit.lua` (78), `tests/test_frostfire_pitlane.py` (23: slots and thermal service),
 `tests/frostfire_exploit.lua` (29), `FrostfireAuditTest` in `tests/test_collision_audit.py` (11: static audit, no mesh in a route, routes never cross the road), plus `tests/look.lua`, `tests/foundation.lua` and the shared suites. Real engine (Xvfb, software rendering): `smoke`, `lap-probe`, `cut-probe` (17 scenarios), `pit-probe` (11), `pit-gamepad-probe`, `collision-probe` (399 trials, 393 at boost speed), `foundation-smoke`, `audio-smoke`; the images in
 `docs/handover-track-5/` and `docs/frostfire-rescue-pass/` are real-GPU captures.

@@ -43,6 +43,8 @@ layout_props.SIZE.update(SIZE)
 layout_props.SIZE.update({'ff-leap-takeoff': (14.9, 15.3), 'ff-leap-landing': (17.6, 15.1), 'ff-leap-rail': (.9, 4.0), 'ff-leap-rail-frost': (.9, 4.0), 'ff-valhalla-arch': (42.6, 7.4),
                           'ff-horn-frost': (11.5, 7.8), 'ff-horn-fire': (11.1, 7.8), 'ff-ember-wave': (21.9, 2.3), 'ff-dragon-stage': (56.2, 16.8),
                           'ff-hall-a': (21, 11.3), 'ff-hall-b': (21, 11.3), 'ff-hall-end': (1.1, 10.3), 'ff-ice-crown': (5.4, 5.4), 'ff-lookout': (13.9, 5.0)})      # the destroyed bridge of the Frostfire Leap (kit module, assets/blender/metal/README.md)
+layout_props.SIZE.update({'ff-pit-floor': (10, 4.3), 'ff-pit-canopy': (10, 2.7), 'ff-pit-stake': (.4, .4), 'ff-pit-edge-bed': (5, 1.2), 'ff-pit-warmer': (2.2, .9), 'ff-pit-boiler': (1.2, 1.2), 'ff-pit-sledge': (1.7, .8),
+                          **{f'ff-pit-hex-{k}': (1.7, .2) for k in range(1, 13)}})      # the thermal service of the pit lane (Sprint 6 F05-T13)
 FLAME_ASSET = 'flame-big'
 
 # (node mark or None, heat): the climate along the lap, interpolated by node number
@@ -172,6 +174,7 @@ def dress(P, ctx):
     traps.cinders(P, ctx)                                        # last too: the fields, the screes and the gusts of the Cinder Drifts; the barrier at the steam vents is closed again (F05-T12)
     traps.close_barrier(P, ('steam_vent_1', 'steam_vent_2'))
     background.life_background(P, ctx)                           # the far field moves: the dragon's eyes, avalanches, the plumes of the volcanoes
+    pit.thermal_service(P, ctx)                                  # last of all: pictures only, nothing else moves with them (F05-T13)
     return P
 
 

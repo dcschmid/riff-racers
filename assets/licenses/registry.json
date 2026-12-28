@@ -1579,6 +1579,14 @@
       "modifications": "The Thermal Vent Sequence, hazard H1 on the run-up to the Frostfire Leap. ff-thermal-field (148 triangles, 11.35 x 0.05 x 9.0 m): one half of the road as a basalt field with a red-orange and black hatched border on the three sides a kart can cross, broken slabs between thirteen open slots. ff-thermal-field-glow (342): the slots, their lengths follow a sound wave like the thirteen columns of ff-ember-wave beside the road, a vein that joins them and the lit outline. Model +x points to the barrier. No collider (the field is a surface, not a solid), no runes, no crosses."
     },
     {
+      "id": "frostfire-thermal-service-f05-t13",
+      "creator": "Project contributors",
+      "license": "LicenseRef-Project-Original",
+      "source": "Modelled in the live Blender MCP session (Sprint 6 F05-T13), own geometry, no third-party geometry, no download, no generated image, no asset library; no .blend master written (the GLB is the source of truth, as for the rest of the Frostfire kit)",
+      "output": "assets/processed/metal/{ff-pit-floor,ff-pit-canopy,ff-pit-edge-bed,ff-pit-stake,ff-pit-warmer,ff-pit-boiler,ff-pit-sledge,ff-pit-hex-1,ff-pit-hex-2,ff-pit-hex-3,ff-pit-hex-4,ff-pit-hex-5,ff-pit-hex-6,ff-pit-hex-7,ff-pit-hex-8,ff-pit-hex-9,ff-pit-hex-10,ff-pit-hex-11,ff-pit-hex-12}.glb; assets/processed/metal/frostfire_run/ (rebuilt chunks)",
+      "modifications": "The thermal service of the pit lane. ff-pit-floor: heated basalt floor of one service bay with the turquoise pipes of the hot spring, 388 triangles. ff-pit-canopy: canopy with heat lamps, snow and icicles, 318 triangles. ff-pit-hex-1 to -12: hexagonal number plates, 92 to 284 triangles; the digits are the triangles of the project's own ff-pit-bay-sign-1 to -12, scaled. ff-pit-stake: lit snow stake, 136 triangles. ff-pit-edge-bed: heated basalt bed of the orange lane edge, 60 triangles. ff-pit-warmer (680), ff-pit-boiler (260) and ff-pit-sledge (302): the workshop in the bays; they replace the cart, tyres and timing board of Thunderforge there. ff-garage.glb (entry track-modules-2026-12-23): only the surface code of its floor changed, no snow inside the hall. No collider, no letters, no runes, no crosses."
+    },
+    {
       "id": "frostfire-cinder-drifts-f05-t12",
       "creator": "Project contributors",
       "license": "LicenseRef-Project-Original",
