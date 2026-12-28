@@ -47,7 +47,7 @@ local S,V,A=atmosphere.strikes,atmosphere.steam,atmosphere.ash
 local function hazard(id) for _,h in ipairs(track.timed_hazards) do if h.id==id then return h end end end
 
 -- 1. The data: Frostfire Run has the three parts (the pale steam puff of the steam vents was first judged not visible and removed; the cause was the sprite's orientation, not its colour: it is back), nothing names a
---    rhythm, the ice falls are presses of the track and the lava vents and steam vents are bursts of the track with the flame and the steam cue, each vent has its own stack on its own side of the road, the
+--    rhythm, the ice falls are presses of the track and the lava vents are the first row of the thermal fields and the steam vents are bursts of the track with the steam cue, each vent has its own stack on its own side of the road, the
 --    numbers are in the intended room, the colours keep the frost / heat contrast (cold chips, pale steam, hot ash).
 for _,id in ipairs({"iron_chorus","razorline_riot","cathedral_of_ash","machine_reign","default"}) do
     local a=data.tracks[id].atmosphere
@@ -64,9 +64,9 @@ check(presses==2,"the two presses of Frostfire Run are the two ice falls ("..pre
 check(S.near>=30 and S.near<=80 and S.count>=6 and S.count<=14 and S.speed>=4 and S.speed<=12 and S.up>=1 and S.up<=4 and S.height>=0 and S.height<=.4 and S.scale>=1 and S.scale<=3.5 and S.life>=1 and S.life<=2,"the strike numbers are in the intended room (Razorline's and Thunderforge's)")
 check(#S.color==3 and S.color[3]>=S.color[1] and S.color[3]>=S.color[2],"cold: ice blue, never a warm piece")
 check(#S.accent==3 and S.accent[1]>=.8 and S.accent[3]>=.8 and S.accent_share>0 and S.accent_share<=.6,"a share of the chips is near white")
-check(V.kind=="burst" and #V.hazards==2 and A.kind=="burst" and #A.hazards==2,"two steam vents and two lava vents")
+check(V.kind=="burst" and #V.hazards==2 and A.kind=="grate" and #A.hazards==2,"two steam vents and the first row of the Thermal Vent Sequence (a surface since Sprint 6 F05-T09)")
 for _,id in ipairs(V.hazards) do local h=hazard(id);check(h and h.kind=="burst" and h.cue=="steam",id..": a steam burst of the track") end
-for _,id in ipairs(A.hazards) do local h=hazard(id);check(h and h.kind=="burst" and h.cue=="flame",id..": a lava (flame) burst of the track") end
+for _,id in ipairs(A.hazards) do local h=hazard(id);check(h and h.kind=="grate" and h.cue=="thermal" and not h.silent,id..": a thermal field of the first row") end
 check(V.landmark=="ff-vent-stack" and A.landmark=="ff-vent-stack","the stack that every vent of the track has")
 check(V.tint[3]>=V.tint[1],"steam is white or cool, never warm")
 for _,part in ipairs({V,A}) do

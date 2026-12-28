@@ -1,5 +1,5 @@
 {
-  "track_geometry_sha256": "052f366768333cd6d4f89f7b2bf9ccf179f51e49af4a13136c18a6a344ffefbc",
+  "track_geometry_sha256": "2c06298d3057fdf75fcfe41d43c407efc5e4702baa05c12e81f5b0b8f3288183",
   "landmark_sources_sha256": {
     "assets/processed/metal/ff-banner-a.glb": "354b7bd99190997aa7178dff88d5a2e7c640411b7664759a35309f00faa0fffa",
     "assets/processed/metal/ff-banner-b.glb": "4cbac983a39adf7542eaef0f9d1d8ef22bf3252361cb31640adfff581f56db6a",
@@ -131,6 +131,7 @@
     "assets/processed/metal/ff-steam-grate.glb": "4b3df41981b6d5614894f166097d91aff3da762b95885b343148cd34a7dc22eb",
     "assets/processed/metal/ff-steam-vent-a.glb": "2e99d14c1c3f160ad97a0eb373849a8309b0162cdbf693d15fde614e7d21ca81",
     "assets/processed/metal/ff-steam-vent-b.glb": "3de56550c8c9eca1dc814873a8ab9888bd178d227b5fe9b604de15ab7d7fef82",
+    "assets/processed/metal/ff-thermal-field.glb": "249aa541c533e8b78797ed941729c5e6c61759e5afc6f75cfa8c26c56e8c5e69",
     "assets/processed/metal/ff-torch-post.glb": "4d1fa0919c3d0b4c9f839bcd1f28b1b97b579f409edecef63ece15cd5bf4ee19",
     "assets/processed/metal/ff-totem-a.glb": "bfa63e8978fbc30328938cda350d38f03e5213d0f7ed0a96dd0ea359409e0057",
     "assets/processed/metal/ff-totem-b.glb": "eeaef934170e7fab9ac13ed40ed505222d7d5bfc6f8c188694f9ddcb70ecd850",
@@ -138,7 +139,6 @@
     "assets/processed/metal/ff-valhalla-arch.glb": "0260eca187489285e494e1867bfdcbfba1ae4e032035613c34855a81193033f7",
     "assets/processed/metal/ff-valhalla-hall.glb": "31b92ea7d4aac712933856a4ede7d3aa21d0cb1fcf1782e43ea2e25bf5c93973",
     "assets/processed/metal/ff-vent-causeway.glb": "5d9a379dc6de4e8bfe1554c9ce1c1747e34d9a65979f20b439d6679e43e21b3c",
-    "assets/processed/metal/ff-vent-grate.glb": "40d2499dc75c975ae0c75ae471cf06990de0068c9b9ecac9fd4c21e07982d868",
     "assets/processed/metal/ff-vent-heat.glb": "eb02ea39c015511e20795d86ba711f4159a87d4aee401bdc4c151fe88af0b0f7",
     "assets/processed/metal/ff-vent-stack.glb": "fc5313d76cda91ef8b4dd28b18902e08479be2cadf0959419e7adc6eb1c10524",
     "assets/processed/metal/ff-volcano-a.glb": "2800e62e5552ac4387e5fab4316e2ac5dfaee2b43793ce697b2e59a22561f055",
@@ -168,7 +168,7 @@
     "c06_split": 27692,
     "c07_split": 20324,
     "c08_maw": 22014,
-    "c09_rift": 28307,
+    "c09_rift": 30379,
     "c10_rift": 29724,
     "c11_rift": 28262,
     "c12_collapse": 24489,

@@ -52,6 +52,7 @@ end
 -- thuds as it passes the low point like a press, a hot grate (I01-T10) has its own sizzle (a crackle while it warms up, a hiss as it goes live; not the steam vent, which Iron Chorus'
 -- stage jets play cue-free on a 10-beat cycle: rule R11), a scaffold sweep (I01-T11) is a press, everything else that is not a swing is a piston.
 local function set_name(h)
+    if h.kind=="grate" and h.cue=="thermal" then return "flame" end          -- the Thermal Vent Sequence of Frostfire Run (Sprint 6 F05-T09): a surface since then, its first row still crackles and hisses like the lava vents it replaced
     if h.kind=="grate" and h.cue=="steam" then return "steam" end          -- the steam vents of Thunderforge (Sprint 6 T04-T10) are a surface since then, they still hiss like the burst they were
     if h.kind=="grate" then return (h.cue=="forge" or h.cue=="gravel" or h.cue=="rivets") and "press" or "grate" end          -- a Forge Grate (I01-T12) creaks while it starts to tremble and thuds as it shakes, like a press; a Gravel field (R02-T10) creaks while it warns and thuds as the load lands, the same set
     if h.kind=="burst" then return h.cue or "steam" end
@@ -81,6 +82,8 @@ local function hazard_cues(state,session)
             local level=over and over[2] or 1
             if bell and memory.angle and memory.angle<0 and angle>=0 and gain>.02 then local played=audio.play_world(bell,{gain=gain*level,pan=pan});if state.on_cue then state.on_cue(h.id,"swing",bell,gain*level,played~=nil) end end
             memory.angle=angle
+        elseif h.silent then
+            -- (Sprint 6 F05-T09) a hazard that belongs to a group with one voice: the later rows of the Thermal Vent Sequence follow the first within 1.8 s; its warning announces the whole wave, theirs is their light
         elseif h.kind=="gate" and h.cue=="organ" then
             -- the Organ Shutters (C03-T11) are silent too: the pair closes on one beat, two cue-free sounds of one kind from one place are refused (rule R11), and the Cathedral's bank has nothing for sliding pipes; the warning is the lamp and the creeping pipes
         elseif h.kind=="grate" and h.cue=="wind" then

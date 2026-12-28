@@ -251,10 +251,18 @@ def masked_layers(world, sounds=None, assets=None, wind=0.0):
     return out
 
 
+def voice(h):
+    """The hazard as the sound sees it (ambience.lua hazard_cues / set_name), or None when it is `silent`. The Thermal Vent Sequence (Frostfire Run, Sprint 6 F05-T09) is a surface (`grate`, cue `thermal`) with the
+    flame set of the lava vents it replaced; only its first row speaks."""
+    if h.get('silent'):
+        return None
+    return dict(h, kind='burst', cue='flame') if h['kind'] == 'grate' and h.get('cue') == 'thermal' else h
+
+
 def cue_events(world, track, name, horizon=120.0):
     """[(time, hazard id, node)] of the cues of this name the hazards of the track ask for in `horizon` seconds (ambience.lua CUES and gimmicks.stage)."""
     out = []
-    for h in track.get('timed_hazards', []):
+    for h in filter(None, map(voice, track.get('timed_hazards', []))):
         if (h['kind'] == 'grate' and h.get('cue') in ('fog', 'drips', 'wind', 'heat')) or (h['kind'] == 'gate' and h.get('cue') == 'organ'):          # Stage Fog (C03-T10), Stone Drips (C03-T12) and the Organ Shutters (C03-T11) are silent
             continue           # Stage Fog (C03-T10) is silent (ambience.lua hazard_cues)
         kind = 'swing' if h['kind'] == 'swing' else 'hammer' if h['kind'] == 'sweep' and h.get('cue') == 'hammer' else 'grate' if h['kind'] == 'grate' and h.get('cue') not in ('forge', 'gravel', 'rivets', 'steam') else 'press' if (h['kind'] in ('press', 'sweep') or h.get('cue') in ('forge', 'gravel', 'rivets')) else (h.get('cue') or 'steam') if h['kind'] == 'burst' or h.get('cue') == 'steam' else 'piston'
@@ -346,7 +354,7 @@ def hazard_cues(track, world=None):
     """The cue sounds the hazards of each zone use (ambience.lua CUES and cue_set): zone -> {cue sound name}."""
     sets = {'press': ('structure_creak', 'press_thud'), 'piston': ('steam_vent',), 'steam': ('steam_vent',), 'flame': ('spark_zap', 'steam_vent'), 'arc': ('spark_zap',), 'hammer': ('metal_clank',)}
     out = {}
-    for h in track.get('timed_hazards', []):
+    for h in filter(None, map(voice, track.get('timed_hazards', []))):
         if (h['kind'] == 'grate' and h.get('cue') in ('fog', 'drips', 'wind', 'heat')) or (h['kind'] == 'gate' and h.get('cue') == 'organ'):          # Stage Fog (C03-T10), Stone Drips (C03-T12) and the Organ Shutters (C03-T11) are silent
             continue           # Stage Fog (C03-T10) is silent (ambience.lua hazard_cues)
         if h['kind'] == 'swing':
@@ -377,7 +385,7 @@ def cue_levels(world, track):
     """zone -> [(registered sound id, stage, level)] of every cue a hazard of the zone can play, with the profile's own sound and level where it names one (`cue_overrides`)."""
     out = {}
     bank_prefix = 'mw_' if world.get('bank') == 'metal_world_1' else ''
-    for h in track.get('timed_hazards', []):
+    for h in filter(None, map(voice, track.get('timed_hazards', []))):
         if (h['kind'] == 'grate' and h.get('cue') in ('fog', 'drips', 'wind', 'heat')) or (h['kind'] == 'gate' and h.get('cue') == 'organ'):          # Stage Fog (C03-T10), Stone Drips (C03-T12) and the Organ Shutters (C03-T11) are silent
             continue           # Stage Fog (C03-T10) is silent (ambience.lua hazard_cues)
         zone = zone_of_node(track, h['node'])

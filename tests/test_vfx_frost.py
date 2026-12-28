@@ -39,9 +39,9 @@ class VfxFrost(unittest.TestCase):
         for hazard in profile['steam']['hazards']:
             self.assertEqual((hazards[hazard]['kind'], hazards[hazard]['cue']), ('burst', 'steam'))
         for hazard in profile['ash']['hazards']:
-            self.assertEqual((hazards[hazard]['kind'], hazards[hazard]['cue']), ('burst', 'flame'))
+            self.assertEqual((hazards[hazard]['kind'], hazards[hazard]['cue']), ('grate', 'thermal'))
         stacks = [l for l in track['landmarks'] if profile['ash']['landmark'] in l['asset']]
-        self.assertEqual(len(stacks), 4, 'a stack at each of the four vents; the two lava vents have their own stack that carries the puff')
+        self.assertEqual(len(stacks), 10, 'a stack at each of the eight thermal fields and the two steam vents; the first row of the fields carries the puff')
 
     def test_the_chips_use_the_existing_spark_pool_and_take_no_object(self):
         strikes = code('game/core/feedback/strikes.lua')

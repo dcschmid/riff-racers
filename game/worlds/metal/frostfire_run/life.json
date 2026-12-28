@@ -110,12 +110,32 @@
   }
  },
  {
+  "id": "lava_vent_1_glow",
+  "asset": "ff-thermal-field-glow",
+  "position": [
+   350.901,
+   4.475,
+   -169.489
+  ],
+  "yaw": 3.0718,
+  "scale": 1.0,
+  "unlit": true,
+  "environment_animation": {
+   "type": "timed",
+   "hazard": "lava_vent_1",
+   "fixed": true,
+   "lamp": true,
+   "glow": true
+  },
+  "pitch": -0.01818
+ },
+ {
   "id": "lava_vent_1_flame",
   "asset": "ff-flame-jet",
   "position": [
-   348.732,
-   4.55,
-   -169.641
+   342.846,
+   10.8,
+   -170.052
   ],
   "yaw": 0.0,
   "scale": 0.65,
@@ -125,26 +145,7 @@
    "hazard": "lava_vent_1",
    "grow": true,
    "up": true,
-   "min": 0.001,
-   "travel": 1.0
-  }
- },
- {
-  "id": "lava_vent_1_core",
-  "asset": "ff-flame-jet-core",
-  "position": [
-   348.732,
-   4.55,
-   -169.641
-  ],
-  "yaw": 0.0,
-  "scale": 0.683,
-  "unlit": true,
-  "environment_animation": {
-   "type": "timed",
-   "hazard": "lava_vent_1",
-   "grow": true,
-   "up": true,
+   "hide": true,
    "min": 0.001,
    "travel": 1.0
   }
@@ -153,9 +154,9 @@
   "id": "lava_vent_1_beacon",
   "asset": "ff-beacon-lamp",
   "position": [
-   344.373,
+   344.268,
    4.4,
-   -158.919
+   -157.422
   ],
   "yaw": 3.0718,
   "scale": 1.5,
@@ -167,12 +168,32 @@
   }
  },
  {
+  "id": "lava_vent_2_glow",
+  "asset": "ff-thermal-field-glow",
+  "position": [
+   365.017,
+   4.475,
+   -168.502
+  ],
+  "yaw": 6.2134,
+  "scale": 1.0,
+  "unlit": true,
+  "environment_animation": {
+   "type": "timed",
+   "hazard": "lava_vent_2",
+   "fixed": true,
+   "lamp": true,
+   "glow": true
+  },
+  "pitch": 0.01818
+ },
+ {
   "id": "lava_vent_2_flame",
   "asset": "ff-flame-jet",
   "position": [
-   367.954,
-   4.75,
-   -179.324
+   373.072,
+   10.8,
+   -167.939
   ],
   "yaw": 0.0,
   "scale": 0.65,
@@ -182,26 +203,7 @@
    "hazard": "lava_vent_2",
    "grow": true,
    "up": true,
-   "min": 0.001,
-   "travel": 1.0
-  }
- },
- {
-  "id": "lava_vent_2_core",
-  "asset": "ff-flame-jet-core",
-  "position": [
-   367.954,
-   4.75,
-   -179.324
-  ],
-  "yaw": 0.0,
-  "scale": 0.683,
-  "unlit": true,
-  "environment_animation": {
-   "type": "timed",
-   "hazard": "lava_vent_2",
-   "grow": true,
-   "up": true,
+   "hide": true,
    "min": 0.001,
    "travel": 1.0
   }
@@ -210,9 +212,9 @@
   "id": "lava_vent_2_beacon",
   "asset": "ff-beacon-lamp",
   "position": [
-   370.778,
-   4.6,
-   -168.099
+   369.906,
+   4.4,
+   -155.63
   ],
   "yaw": 3.0718,
   "scale": 1.5,
@@ -221,6 +223,252 @@
    "hazard": "lava_vent_2",
    "lamp": true,
    "fixed": true
+  }
+ },
+ {
+  "id": "lava_vent_3_glow",
+  "asset": "ff-thermal-field-glow",
+  "position": [
+   351.669,
+   4.675,
+   -180.462
+  ],
+  "yaw": 3.0718,
+  "scale": 1.0,
+  "unlit": true,
+  "environment_animation": {
+   "type": "timed",
+   "hazard": "lava_vent_3",
+   "fixed": true,
+   "lamp": true,
+   "glow": true
+  },
+  "pitch": -0.01818
+ },
+ {
+  "id": "lava_vent_3_flame",
+  "asset": "ff-flame-jet",
+  "position": [
+   343.613,
+   11.0,
+   -181.026
+  ],
+  "yaw": 0.0,
+  "scale": 0.65,
+  "unlit": true,
+  "environment_animation": {
+   "type": "timed",
+   "hazard": "lava_vent_3",
+   "grow": true,
+   "up": true,
+   "hide": true,
+   "min": 0.001,
+   "travel": 1.0
+  }
+ },
+ {
+  "id": "lava_vent_4_glow",
+  "asset": "ff-thermal-field-glow",
+  "position": [
+   365.784,
+   4.675,
+   -179.475
+  ],
+  "yaw": 6.2134,
+  "scale": 1.0,
+  "unlit": true,
+  "environment_animation": {
+   "type": "timed",
+   "hazard": "lava_vent_4",
+   "fixed": true,
+   "lamp": true,
+   "glow": true
+  },
+  "pitch": 0.01818
+ },
+ {
+  "id": "lava_vent_4_flame",
+  "asset": "ff-flame-jet",
+  "position": [
+   374.956,
+   11.2,
+   -194.873
+  ],
+  "yaw": 0.0,
+  "scale": 0.65,
+  "unlit": true,
+  "environment_animation": {
+   "type": "timed",
+   "hazard": "lava_vent_4",
+   "grow": true,
+   "up": true,
+   "hide": true,
+   "min": 0.001,
+   "travel": 1.0
+  }
+ },
+ {
+  "id": "lava_vent_5_glow",
+  "asset": "ff-thermal-field-glow",
+  "position": [
+   352.436,
+   4.875,
+   -191.436
+  ],
+  "yaw": 3.0718,
+  "scale": 1.0,
+  "unlit": true,
+  "environment_animation": {
+   "type": "timed",
+   "hazard": "lava_vent_5",
+   "fixed": true,
+   "lamp": true,
+   "glow": true
+  },
+  "pitch": -0.01818
+ },
+ {
+  "id": "lava_vent_5_flame",
+  "asset": "ff-flame-jet",
+  "position": [
+   344.381,
+   11.2,
+   -191.999
+  ],
+  "yaw": 0.0,
+  "scale": 0.65,
+  "unlit": true,
+  "environment_animation": {
+   "type": "timed",
+   "hazard": "lava_vent_5",
+   "grow": true,
+   "up": true,
+   "hide": true,
+   "min": 0.001,
+   "travel": 1.0
+  }
+ },
+ {
+  "id": "lava_vent_6_glow",
+  "asset": "ff-thermal-field-glow",
+  "position": [
+   366.552,
+   4.875,
+   -190.449
+  ],
+  "yaw": 6.2134,
+  "scale": 1.0,
+  "unlit": true,
+  "environment_animation": {
+   "type": "timed",
+   "hazard": "lava_vent_6",
+   "fixed": true,
+   "lamp": true,
+   "glow": true
+  },
+  "pitch": 0.01818
+ },
+ {
+  "id": "lava_vent_6_flame",
+  "asset": "ff-flame-jet",
+  "position": [
+   375.374,
+   11.4,
+   -200.858
+  ],
+  "yaw": 0.0,
+  "scale": 0.65,
+  "unlit": true,
+  "environment_animation": {
+   "type": "timed",
+   "hazard": "lava_vent_6",
+   "grow": true,
+   "up": true,
+   "hide": true,
+   "min": 0.001,
+   "travel": 1.0
+  }
+ },
+ {
+  "id": "lava_vent_7_glow",
+  "asset": "ff-thermal-field-glow",
+  "position": [
+   353.569,
+   5.348,
+   -217.42
+  ],
+  "yaw": 3.0718,
+  "scale": 1.1203,
+  "unlit": true,
+  "environment_animation": {
+   "type": "timed",
+   "hazard": "lava_vent_7",
+   "fixed": true,
+   "lamp": true,
+   "glow": true
+  },
+  "pitch": -0.0182
+ },
+ {
+  "id": "lava_vent_7_flame",
+  "asset": "ff-flame-jet",
+  "position": [
+   344.833,
+   11.673,
+   -218.031
+  ],
+  "yaw": 0.0,
+  "scale": 0.65,
+  "unlit": true,
+  "environment_animation": {
+   "type": "timed",
+   "hazard": "lava_vent_7",
+   "grow": true,
+   "up": true,
+   "hide": true,
+   "min": 0.001,
+   "travel": 1.0
+  }
+ },
+ {
+  "id": "lava_vent_8_glow",
+  "asset": "ff-thermal-field-glow",
+  "position": [
+   369.046,
+   5.348,
+   -216.338
+  ],
+  "yaw": 6.2134,
+  "scale": 1.1203,
+  "unlit": true,
+  "environment_animation": {
+   "type": "timed",
+   "hazard": "lava_vent_8",
+   "fixed": true,
+   "lamp": true,
+   "glow": true
+  },
+  "pitch": 0.0182
+ },
+ {
+  "id": "lava_vent_8_flame",
+  "asset": "ff-flame-jet",
+  "position": [
+   377.782,
+   11.673,
+   -215.727
+  ],
+  "yaw": 0.0,
+  "scale": 0.65,
+  "unlit": true,
+  "environment_animation": {
+   "type": "timed",
+   "hazard": "lava_vent_8",
+   "grow": true,
+   "up": true,
+   "hide": true,
+   "min": 0.001,
+   "travel": 1.0
   }
  },
  {

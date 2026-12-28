@@ -21,6 +21,8 @@ local gimmicks=require "game.core.track.gimmicks"
 
 -- which cue names can a hazard of this track use (the same table ambience.lua reads, through the same rules)
 local function cue_names(hazard)
+    if hazard.silent then return {} end          -- the second and third row of the Thermal Vent Sequence (F05-T09): the first row speaks for the wave
+    if hazard.kind=="grate" and hazard.cue=="thermal" then return {"spark_zap","steam_vent"} end          -- its first row keeps the flame set of the lava vents
     if hazard.kind=="grate" and (hazard.cue=="fog" or hazard.cue=="drips") then return {} end          -- Stage Fog (C03-T10) and Stone Drips (C03-T12) are silent: no free cue in the Cathedral's bank (ambience.lua hazard_cues)
     if hazard.kind=="grate" and hazard.cue=="wind" then return {} end          -- the wind of the Stormwalk Connector (T04-T06) is silent: the storm is the bed of the bridge zone already
     if hazard.kind=="grate" and hazard.cue=="heat" then return {} end          -- the heat fields of the Lava Vent Bypass (F05-T06) warn with light: the crackle and the hiss of the bank belong to the lava vents before them

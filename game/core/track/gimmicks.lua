@@ -27,6 +27,8 @@
 -- `side`, as a conveyor belt does, and the driver steers against it. Never a hit: no penalty, no tyre damage.
 -- A grate with `cue` "heat" (Sprint 6 F05-T06, the Lava Vent Bypass of Frostfire Run) stands on a route as well, in its own frame: one half of the lane glows, the other half never does. The hot grate's slots, but
 -- hard ones (grip and top speed .5, traction .25, lateral limit 3.5): a kart that drives through loses its speed and slides wide into the wall of the lane. The AI drives round it (core/ai/special.lua route_obstacles).
+-- A grate with `cue` "thermal" (Sprint 6 F05-T09, the Thermal Vent Sequence of Frostfire Run) is one of eight fields in four rows on the run-up to the leap: a 16-beat cycle, 3 beats of warning, and the `offset`s make a wave that runs
+-- down the road on one half and 8 beats later on the other. Hot ground: grip .6, traction .5, top speed .6, no push and no hit. The middle of the road never glows and one half is always cold. `silent` = a field without a voice of its own (one per half sounds).
 -- A `gate` with a long, slow cycle (Sprint 6 R02-T11, Razorline Riot Cargo Sliders: 28 beats, a 2 s crawl in and a 2.4 s crawl back, `length` 2.4 m) is a cargo container on a rail: the same solid, a stopper to pass in front of or behind.
 -- `sweep` (Sprint 6 I01-T11, Iron Chorus Scaffold Sweeps) is a low light truss on a hub in the shoulder that turns about the vertical: through the cooldown it lies parked along the
 -- barrier (pointing back up the road, a kart fits between it and the wall), on the press cycle it creeps, swings `open` rad out across the marked side lane, holds and swings back.

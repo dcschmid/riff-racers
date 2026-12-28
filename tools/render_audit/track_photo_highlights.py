@@ -357,7 +357,7 @@ def highlights_frostfire_run(L):
     s.append(shot('dragon_maw_front', 'Dragon\'s Maw', 'Dragon\'s Maw skull gate', 'Low wide view of the skull maw',
                   spec((353, 6, -38), (353, 10, -92), fov=62, freeze=0.8), review=dict(review_node=118, review_speed=20)))
     s.append(chase('dragon_maw_chase', 'Through the Dragon\'s Maw', 'Dragon\'s Maw skull gate', 'Chase view into the maw', (3.5, 2.6, -10), (0, 2.5, 14), dict(review_node=116, review_speed=20), freeze=0.8, fov=64))
-    s.append(chase('lava_vents', 'Lava vents', 'Inferno Rift lava vents', 'Low chase view toward the erupting vents', (4, 2.4, -10), (0, 1.8, 12), dict(review_node=125, review_speed=16, review_clock='1.6'), freeze=1.2))
+    s.append(chase('lava_vents', 'Thermal Vent Sequence', 'Inferno Rift Thermal Vent Sequence', 'Low chase view toward the glowing fields', (4, 2.4, -10), (0, 1.8, 12), dict(review_node=125, review_speed=16, review_clock='5.95'), freeze=1.2))
     s.append(chase('rift_chase', 'Inferno Rift', 'Inferno Rift lava rivers', 'Raised chase view along the lava', (4.5, 4.2, -12), (0, 0.5, 10), dict(review_node=150, review_speed=24), freeze=0.8))
     lr = dict(review_route='hellfire_leap:0', review_speed=24)
     s.append(chase('leap_front_low', 'Frostfire Leap, front low', 'Frostfire Leap over the lava rift', 'Low front view of the kart over the rift', (3.5, -3.0, 11), (0, 0.6, 0), lr, fov=46, freeze=3.4))

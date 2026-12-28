@@ -47,11 +47,11 @@ A deck that lies over the road is level with it (flush rows follow the road's ow
 **Falling costs time.** After a missed jump or a fall from the High Road the recovery puts the kart near the *fork*, not into the middle of the bulge it skipped: `respawn_avoid` keeps interval recovery points out of the second half of both bulges and out of every hazard footprint, and
 `high_mid` / `leap_mid` sit at the start of them.
 
-## Hazards (six, three spots, 140 BPM grid)
+## Hazards (fourteen in four spots, 140 BPM grid)
 
 `frostfire_run_hazards.py`; the timing and the AI's dodging are the shared gimmicks (`game/core/track/gimmicks.lua`). Every cycle is a whole number of beats (0.4286 s), every hazard is announced (beacon, glowing plate, a pale patch on the road), leaves at least 4.4 m of road free and is never on a gate,
-a respawn or inside a route window. **Falling ice** x2 (`press`, solid, Frozen Fang, the bend after the frozen lake, a shelf of ice 9 m above the road edge on the inside of the bend); **lava vents** x2 (`burst`, flame, Inferno Rift run-up, one on each side, 15 % of the speed and a 3 m/s kick toward the middle);
-**steam vents** x2 (`burst`, steam, Frostfire Collapse climb, outside of the bend, the same penalty). Hardware: `ff-ice-ledge`, `ff-ice-fall`, `ff-ice-shadow`, `ff-vent-grate`, `ff-steam-grate`, `ff-vent-stack`, a blinking beacon per hazard (shared `tf-beacon`), the jets from the shared `flame-riot` and `tf-steam-jet`.
+a respawn or inside a route window. **Falling ice** x2 (`press`, solid, Frozen Fang, the bend after the frozen lake, a shelf of ice 9 m above the road edge on the inside of the bend); the **Thermal Vent Sequence** x8 (`grate` with `cue` thermal, the run-up to the leap, since Sprint 6 F05-T09, see [Thermal Vent Sequence](#thermal-vent-sequence-sprint-6-f05-t09-2026-12-27)); two **heat fields** on the Lava Vent Bypass (F05-T06);
+**steam vents** x2 (`burst`, steam, Frostfire Collapse climb, outside of the bend, the same penalty). Hardware: `ff-ice-ledge`, `ff-ice-fall`, `ff-ice-shadow`, `ff-thermal-field` with `ff-thermal-field-glow`, `ff-steam-grate`, `ff-vent-stack`, a blinking beacon per hazard (shared `tf-beacon`; the Thermal Vent Sequence has one per half of the road), the jets from `ff-flame-jet` and the shared `tf-steam-jet`.
 
 ## Ice (three frost zones)
 
@@ -270,6 +270,21 @@ Until now the summit had two ramps side by side on flat road. The narrow one was
 * **The nodes of the summit** (281 to 290) were moved along the same line and the same heights (`respace_summit` in `tools/asset_import/tracks/frostfire_run.py`), because a gap begins and ends at a node. Four props that stood in the way and a pennant line that hung in the flight path of the camera are gone.
 * **The AI** decides 180 m ahead and seldom gets across to the outer lane in time: it takes the hop far less often than the old ramp and drives past otherwise. Its logic is unchanged.
 * **Tests**: `tests/test_glacier_shelf_hop.py`, `tests/frostfire_circuit.lua` (speeds, fall, recovery), `check_deck_gaps` in `tools/validation/expanded.py`. `pads.py` of the task evidence drives it with a gamepad in the engine.
+
+## Thermal Vent Sequence (Sprint 6 F05-T09, 2026-12-27)
+
+The signature hazard: the run-up from the Dragon's Maw to the Frostfire Leap (nodes 131, 132, 133 and 137, 33 / 44 / 55 / 88 m behind the exit of the maw) carries four rows of two marked floor fields. A wave of heat runs down one half of the road and eight beats later down the other. It replaces the two `burst` lava vents, which reached only the
+outer 3 m, changed no grip and formed no sequence.
+
+* **The rule for the driver**: *the half that is dark at the first row stays cold to the last one.* It holds without exception from 20 to 30 m/s (33 m/s: 0.8 % of all arrival times, 38 m/s: 6 %); from 17 m/s on one half is cold from end to end at any moment. The strip in the middle (1.4 m on each side of the centre line) never glows.
+* **The clock**: 16 beats (6.857 s), 3 beats of warning (1.29 s, the slits of the field fill with a dull red and the beacon of that half blinks), .25 s to full heat, 1.35 s hot (yellow slits, flame on the stack behind the barrier), .35 s cooling. Offsets 0 / 1 / 2 / 4 beats on the left, + 8 beats on the right. Race clock only; the music plays no part.
+* **Hot ground** (`track/zones.lua`): grip .6, traction .5, top speed .6, lateral limit 7. No push, no hit, no tyre damage, no solid body; a kart that drives through is slower and nothing else.
+* **What it costs** (engine, virtual gamepad, full throttle, nodes 129 to 141): cold half 2.84 to 2.87 s, middle 3.14 s, hot half 3.53 to 3.55 s. Heavy snow: 2.98 to 3.02 / 3.31 / 3.59 s. No wall contact on any of these lines.
+* **The fire pads** `ember_1/2/3` are always lit and always a reward; the wave decides which of them can be taken without crossing a hot field.
+* **The barrier** is closed beside the fields. At the old vents its visible part had a gap of up to 7 m while the invisible wall stood (`piston_mouths` opens it beside every solid and every `burst`).
+* **Hardware**: `ff-thermal-field` (static plate: basalt slabs, slits, orange and black border), `ff-thermal-field-glow` (life entry `timed` with `lamp` + `glow`), `ff-vent-stack` + `ff-flame-jet` behind the barrier, one `tf-beacon` per half. The A07 plate `ff-thermal-vent-plate` is not used: it is 11 cm high, only 4 x 4 m, and its edge is ice cyan, the colour of safe ground here.
+* **Sound**: one voice per half (`silent` on the rows behind the first), the flame cue set and `grate_sizzle` under the own kart.
+* **Tests**: `tests/frostfire_thermal.lua` (pattern, clock, the rule above, middle, reach, surface), `check_thermal` in `tools/validation/expanded.py`, `tests/frostfire_world.lua`, `tests/test_collision_audit.py`.
 
 ## Audio
 

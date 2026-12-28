@@ -65,7 +65,7 @@
         "cheer": {"go": 0.5, "final_lap": 0.35, "finish": 0.8, "pass": 0.2, "pass_cooldown": 6.0, "attack": 6.0, "decay": 1.6, "cap": 1.3, "calm": 0.4, "flame": 0.4, "energy": 0.5, "banner": 1.0},
         "strikes": {"kinds": ["press"], "ids": ["ice_fall_1", "ice_fall_2"], "near": 60.0, "count": 10, "speed": 7.0, "up": 3.0, "height": 0.12, "scale": 3.0, "life": 1.5, "debris": true, "color": [0.3, 0.62, 1.0], "accent": [0.92, 0.97, 1.0], "accent_share": 0.4},
         "steam": {"kind": "burst", "hazards": ["steam_vent_1", "steam_vent_2"], "landmark": "ff-vent-stack", "within": 17.0, "height": 6.8, "scale": 2.4, "tint": [1.7, 1.8, 2.0, 1.0], "min_smoke": 0.4},
-        "ash": {"kind": "burst", "hazards": ["lava_vent_1", "lava_vent_2"], "landmark": "ff-vent-stack", "within": 17.0, "height": 6.8, "scale": 2.4, "tint": [2.0, 1.1, 0.45, 1.0], "min_smoke": 0.4}
+        "ash": {"kind": "grate", "hazards": ["lava_vent_1", "lava_vent_2"], "landmark": "ff-vent-stack", "within": 17.0, "height": 6.8, "scale": 2.4, "tint": [2.0, 1.1, 0.45, 1.0], "min_smoke": 0.4}
       }}
   },
   "sparks": {

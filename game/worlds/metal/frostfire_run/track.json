@@ -2783,36 +2783,166 @@
    "node": 131,
    "side": 1,
    "offset": 0.0,
-   "reach": 7.0,
-   "kind": "burst",
-   "cue": "flame",
-   "period": 5.143,
+   "reach": 11.35,
+   "length": 9.0,
+   "kind": "grate",
+   "cue": "thermal",
+   "period": 6.857,
    "telegraph": 1.286,
    "strike": 0.25,
-   "extended": 0.85,
-   "retract": 0.45,
+   "extended": 1.35,
+   "retract": 0.35,
    "creep": 0.9,
-   "length": 6.0,
-   "penalty": 0.85,
-   "push": 3.0
+   "grip": 0.6,
+   "traction": 0.5,
+   "lat": 7.0,
+   "speed": 0.6
   },
   {
    "id": "lava_vent_2",
-   "node": 132,
+   "node": 131,
    "side": -1,
-   "offset": 2.571,
-   "reach": 7.0,
-   "kind": "burst",
-   "cue": "flame",
-   "period": 5.143,
+   "offset": 3.429,
+   "reach": 11.35,
+   "length": 9.0,
+   "kind": "grate",
+   "cue": "thermal",
+   "period": 6.857,
    "telegraph": 1.286,
    "strike": 0.25,
-   "extended": 0.85,
-   "retract": 0.45,
+   "extended": 1.35,
+   "retract": 0.35,
    "creep": 0.9,
-   "length": 6.0,
-   "penalty": 0.85,
-   "push": 3.0
+   "grip": 0.6,
+   "traction": 0.5,
+   "lat": 7.0,
+   "speed": 0.6
+  },
+  {
+   "id": "lava_vent_3",
+   "node": 132,
+   "side": 1,
+   "offset": 0.429,
+   "reach": 11.35,
+   "length": 9.0,
+   "kind": "grate",
+   "cue": "thermal",
+   "period": 6.857,
+   "telegraph": 1.286,
+   "strike": 0.25,
+   "extended": 1.35,
+   "retract": 0.35,
+   "creep": 0.9,
+   "grip": 0.6,
+   "traction": 0.5,
+   "lat": 7.0,
+   "speed": 0.6,
+   "silent": true
+  },
+  {
+   "id": "lava_vent_4",
+   "node": 132,
+   "side": -1,
+   "offset": 3.857,
+   "reach": 11.35,
+   "length": 9.0,
+   "kind": "grate",
+   "cue": "thermal",
+   "period": 6.857,
+   "telegraph": 1.286,
+   "strike": 0.25,
+   "extended": 1.35,
+   "retract": 0.35,
+   "creep": 0.9,
+   "grip": 0.6,
+   "traction": 0.5,
+   "lat": 7.0,
+   "speed": 0.6,
+   "silent": true
+  },
+  {
+   "id": "lava_vent_5",
+   "node": 133,
+   "side": 1,
+   "offset": 0.857,
+   "reach": 11.35,
+   "length": 9.0,
+   "kind": "grate",
+   "cue": "thermal",
+   "period": 6.857,
+   "telegraph": 1.286,
+   "strike": 0.25,
+   "extended": 1.35,
+   "retract": 0.35,
+   "creep": 0.9,
+   "grip": 0.6,
+   "traction": 0.5,
+   "lat": 7.0,
+   "speed": 0.6,
+   "silent": true
+  },
+  {
+   "id": "lava_vent_6",
+   "node": 133,
+   "side": -1,
+   "offset": 4.286,
+   "reach": 11.35,
+   "length": 9.0,
+   "kind": "grate",
+   "cue": "thermal",
+   "period": 6.857,
+   "telegraph": 1.286,
+   "strike": 0.25,
+   "extended": 1.35,
+   "retract": 0.35,
+   "creep": 0.9,
+   "grip": 0.6,
+   "traction": 0.5,
+   "lat": 7.0,
+   "speed": 0.6,
+   "silent": true
+  },
+  {
+   "id": "lava_vent_7",
+   "node": 137,
+   "side": 1,
+   "offset": 1.714,
+   "reach": 12.715,
+   "length": 10.082,
+   "kind": "grate",
+   "cue": "thermal",
+   "period": 6.857,
+   "telegraph": 1.286,
+   "strike": 0.25,
+   "extended": 1.35,
+   "retract": 0.35,
+   "creep": 0.9,
+   "grip": 0.6,
+   "traction": 0.5,
+   "lat": 7.0,
+   "speed": 0.6,
+   "silent": true
+  },
+  {
+   "id": "lava_vent_8",
+   "node": 137,
+   "side": -1,
+   "offset": 5.143,
+   "reach": 12.715,
+   "length": 10.082,
+   "kind": "grate",
+   "cue": "thermal",
+   "period": 6.857,
+   "telegraph": 1.286,
+   "strike": 0.25,
+   "extended": 1.35,
+   "retract": 0.35,
+   "creep": 0.9,
+   "grip": 0.6,
+   "traction": 0.5,
+   "lat": 7.0,
+   "speed": 0.6,
+   "silent": true
   },
   {
    "id": "steam_vent_1",
@@ -6041,14 +6171,20 @@
    "yaw": 0.1114
   },
   {
-   "id": "lava_vent_1_grate_1",
-   "asset": "assets/processed/metal/ff-vent-grate.glb",
+   "id": "lava_vent_1_field_1",
+   "asset": "assets/processed/metal/ff-thermal-field.glb",
    "position": {
-    "x": 348.732,
+    "x": 350.901,
     "y": 4.4,
-    "z": -169.641
+    "z": -169.489
    },
-   "yaw": 1.501
+   "yaw": 3.0718,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "pitch": -0.01818
   },
   {
    "id": "lava_vent_1_stack_1",
@@ -6061,22 +6197,184 @@
    "yaw": 1.501
   },
   {
-   "id": "lava_vent_2_grate_1",
-   "asset": "assets/processed/metal/ff-vent-grate.glb",
+   "id": "lava_vent_2_field_1",
+   "asset": "assets/processed/metal/ff-thermal-field.glb",
    "position": {
-    "x": 367.954,
-    "y": 4.6,
-    "z": -179.324
+    "x": 365.017,
+    "y": 4.4,
+    "z": -168.502
    },
-   "yaw": 4.6426
+   "yaw": 6.2134,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "pitch": 0.01818
   },
   {
    "id": "lava_vent_2_stack_1",
    "asset": "assets/processed/metal/ff-vent-stack.glb",
    "position": {
-    "x": 373.84,
+    "x": 373.072,
+    "y": 4.4,
+    "z": -167.939
+   },
+   "yaw": 4.6426
+  },
+  {
+   "id": "lava_vent_3_field_1",
+   "asset": "assets/processed/metal/ff-thermal-field.glb",
+   "position": {
+    "x": 351.669,
     "y": 4.6,
-    "z": -178.912
+    "z": -180.462
+   },
+   "yaw": 3.0718,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "pitch": -0.01818
+  },
+  {
+   "id": "lava_vent_3_stack_1",
+   "asset": "assets/processed/metal/ff-vent-stack.glb",
+   "position": {
+    "x": 343.613,
+    "y": 4.6,
+    "z": -181.026
+   },
+   "yaw": 1.501
+  },
+  {
+   "id": "lava_vent_4_field_1",
+   "asset": "assets/processed/metal/ff-thermal-field.glb",
+   "position": {
+    "x": 365.784,
+    "y": 4.6,
+    "z": -179.475
+   },
+   "yaw": 6.2134,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "pitch": 0.01818
+  },
+  {
+   "id": "lava_vent_4_stack_1",
+   "asset": "assets/processed/metal/ff-vent-stack.glb",
+   "position": {
+    "x": 374.956,
+    "y": 4.8,
+    "z": -194.873
+   },
+   "yaw": 4.6426
+  },
+  {
+   "id": "lava_vent_5_field_1",
+   "asset": "assets/processed/metal/ff-thermal-field.glb",
+   "position": {
+    "x": 352.436,
+    "y": 4.8,
+    "z": -191.436
+   },
+   "yaw": 3.0718,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "pitch": -0.01818
+  },
+  {
+   "id": "lava_vent_5_stack_1",
+   "asset": "assets/processed/metal/ff-vent-stack.glb",
+   "position": {
+    "x": 344.381,
+    "y": 4.8,
+    "z": -191.999
+   },
+   "yaw": 1.501
+  },
+  {
+   "id": "lava_vent_6_field_1",
+   "asset": "assets/processed/metal/ff-thermal-field.glb",
+   "position": {
+    "x": 366.552,
+    "y": 4.8,
+    "z": -190.449
+   },
+   "yaw": 6.2134,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "pitch": 0.01818
+  },
+  {
+   "id": "lava_vent_6_stack_1",
+   "asset": "assets/processed/metal/ff-vent-stack.glb",
+   "position": {
+    "x": 375.374,
+    "y": 5.0,
+    "z": -200.858
+   },
+   "yaw": 4.6426
+  },
+  {
+   "id": "lava_vent_7_field_1",
+   "asset": "assets/processed/metal/ff-thermal-field.glb",
+   "position": {
+    "x": 353.569,
+    "y": 5.273,
+    "z": -217.42
+   },
+   "yaw": 3.0718,
+   "scale": [
+    1.1203,
+    1.0,
+    1.1203
+   ],
+   "pitch": -0.0182
+  },
+  {
+   "id": "lava_vent_7_stack_1",
+   "asset": "assets/processed/metal/ff-vent-stack.glb",
+   "position": {
+    "x": 344.833,
+    "y": 5.273,
+    "z": -218.031
+   },
+   "yaw": 1.501
+  },
+  {
+   "id": "lava_vent_8_field_1",
+   "asset": "assets/processed/metal/ff-thermal-field.glb",
+   "position": {
+    "x": 369.046,
+    "y": 5.273,
+    "z": -216.338
+   },
+   "yaw": 6.2134,
+   "scale": [
+    1.1203,
+    1.0,
+    1.1203
+   ],
+   "pitch": 0.0182
+  },
+  {
+   "id": "lava_vent_8_stack_1",
+   "asset": "assets/processed/metal/ff-vent-stack.glb",
+   "position": {
+    "x": 377.782,
+    "y": 5.273,
+    "z": -215.727
    },
    "yaw": 4.6426
   },
@@ -20889,6 +21187,7 @@
   "assets/processed/metal/ff-steam-grate.glb",
   "assets/processed/metal/ff-steam-vent-a.glb",
   "assets/processed/metal/ff-steam-vent-b.glb",
+  "assets/processed/metal/ff-thermal-field.glb",
   "assets/processed/metal/ff-torch-post.glb",
   "assets/processed/metal/ff-totem-a.glb",
   "assets/processed/metal/ff-totem-b.glb",
@@ -20896,7 +21195,6 @@
   "assets/processed/metal/ff-valhalla-arch.glb",
   "assets/processed/metal/ff-valhalla-hall.glb",
   "assets/processed/metal/ff-vent-causeway.glb",
-  "assets/processed/metal/ff-vent-grate.glb",
   "assets/processed/metal/ff-vent-heat.glb",
   "assets/processed/metal/ff-vent-stack.glb",
   "assets/processed/metal/ff-volcano-a.glb",

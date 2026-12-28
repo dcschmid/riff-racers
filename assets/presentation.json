@@ -1717,6 +1717,12 @@
     "factory": "env_ff_beacon_lamp",
     "track": "frostfire_run"
   },
+  "ff-thermal-field-glow": {
+    "category": "environment",
+    "model": "assets/processed/metal/ff-thermal-field-glow.glb",
+    "factory": "env_ff_thermal_field_glow",
+    "track": "frostfire_run"
+  },
   "ff-vent-heat-glow": {
     "category": "environment",
     "model": "assets/processed/metal/ff-vent-heat-glow.glb",

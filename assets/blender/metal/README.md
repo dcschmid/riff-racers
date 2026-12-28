@@ -158,7 +158,7 @@ Wind and fog hazards (Storm Crosswind, Ice Bridge Winds, Stage Fog) need an effe
 |  |  | `tf-sweeper-heat` | 9.25 x 0.87 x 1.60 | 300 | the hot parts of the hammer (life entry, same frame, `swing` + `lamp`: tinted by the state): seams along the handle, both striking faces, the joints of the head, a ring round the drum. New with T04-T11 |
 |  |  | `tf-sweeper-warn` | 8.79 x 0.00 x 8.31 | 54 | the fan on the road (`shadow`), 66 degrees on the -z side, radius 9.1 m, with the ticks of a dial. New with T04-T11 |
 |  |  | `tf-sweeper-base` | 14.00 x 0.10 x 14.00 | 376 | ground ring (radius 7.0 m) in molten orange and iron black with a hub plinth; not placed (T04-T11: the fan and the painted field do its work) |
-| Frostfire Run | H1 Thermal Vent Sequence | `ff-thermal-vent-plate` | 4.00 x 0.11 x 4.00 | 328 | a floor field (`lamp`): basalt plate, ice-cyan edge, a lava ring and an ice ring around a navy centre. Dim while idle, lit while it telegraphs and is live; the whole model is tinted, so the frame dims too |
+| Frostfire Run | H1 Thermal Vent Sequence | `ff-thermal-vent-plate` | 4.00 x 0.11 x 4.00 | 328 | a floor field (`lamp`): basalt plate, ice-cyan edge, a lava ring and an ice ring around a navy centre. Dim while idle, lit while it telegraphs and is live; the whole model is tinted, so the frame dims too. Not placed: F05-T09 uses `ff-thermal-field` instead |
 |  | H4 Cinder Drifts | `ff-cinder-drift` | 8.00 x 0.30 x 4.00 | 396 | static: a two-lump basalt dune (0.30 m high) with eighteen glowing cinders |
 |  |  | `ff-cinder-drift-warn` | 8.40 x 0.01 x 4.40 | 48 | warning outline (`shadow`) in lava orange |
 
@@ -324,7 +324,7 @@ Composition notes: the lap is dressed by climate (`heat`, 0 frost to 1 fire, see
 | Group | Modules (W x H x D in m, triangles) |
 | --- | --- |
 | Hellfire Leap, the remains of the destroyed bridge (**both replaced by F05-T07, see below**) | `ff-leap-takeoff` 11.5 x 11.2 x 19.9, 1,044 (the take-off abutment under the ramp: stepped masonry, a broken arch rib, torn timber beams, parapet fragments outside the deck edge; origin at the foot of the ramp, the stone lies below the deck, so a kart only ever touches the ramp plank); `ff-leap-landing` 11.3 x 10.6 x 14.4, 768 (the counterpart at the far end of the gap, the stub of the old bridge under the landing platform) |
-| Hazards | `ff-ice-ledge` 10.6 x 11.2 x 13.9, 276 (ice shelf on the rock wall with the seat of the falling cluster; static); `ff-ice-fall` 8.0 x 3.6 x 4.4, 96 (the cluster that drops, life entry `timed` / `fall`); `ff-ice-shadow` 7.3 x 0.2 x 4.8, 156 (the pale patch that grows on the road while the ice is about to fall, life entry `timed` / `shadow`); `ff-vent-grate` 6.0 x 0.15 x 7.5, 672 (fissure plate with a hazard border and glowing slots, the lava vent); `ff-steam-grate` 6.0 x 0.15 x 7.5, 672 (grate with orange and cyan slots, where lava meets ice); `ff-vent-stack` 3.0 x 6.6 x 2.9, 268 (the stack beside the barrier the column rises from) |
+| Hazards | `ff-ice-ledge` 10.6 x 11.2 x 13.9, 276 (ice shelf on the rock wall with the seat of the falling cluster; static); `ff-ice-fall` 8.0 x 3.6 x 4.4, 96 (the cluster that drops, life entry `timed` / `fall`); `ff-ice-shadow` 7.3 x 0.2 x 4.8, 156 (the pale patch that grows on the road while the ice is about to fall, life entry `timed` / `shadow`); `ff-vent-grate` 6.0 x 0.15 x 7.5, 672 (fissure plate with a hazard border and glowing slots, the lava vent until F05-T09, no longer placed); `ff-steam-grate` 6.0 x 0.15 x 7.5, 672 (grate with orange and cyan slots, where lava meets ice); `ff-vent-stack` 3.0 x 6.6 x 2.9, 268 (the stack beside the barrier the column rises from) |
 | Background life | `ff-dragon-eye` 5.7 x 4.6 x 0.35, 86 (cat eye laid over the glowing plates of the skull, `pulse`); `ff-avalanche` 33.4 x 16.1 x 21.4, 168 (rolling snow cloud on a far peak, `scroll`) |
 | Moving chain | `ff-chain-bowl` 2.1 x 7.1 x 2.1, 324 (a chain of 13 links with a bridle and an iron fire bowl with emissive flames; **the origin is the pivot at the top ring**, the model hangs 7 m below it: the life entry `sweep` swings it about its z axis; hangs from the lintels of the Valhalla arches, scaled x0.75) |
 | Finale | `ff-valhalla-arch` 42.6 x 18.0 x 7.4, 1,078 (a gate of two stone towers (at +-17.5 m) and a lintel over the descent; placed twice, scaled x1.3 across, with a collision box per tower and flames on the towers) |
@@ -381,6 +381,15 @@ Built the same way (live Blender MCP session, one `Surface` material, COLOR_0 on
 | `ff-shelf-glacier` | 16.1 x 24.3 x 34.6, 613 | the glacier around it: the body under the deck down to 17 m, snow and ice crystals of 3 to 7 m behind the barrier, the rail of the free lane (snow cap, ember slit towards the lane) |
 | `ff-sign-hop` | 9.4 x 7.6 x 1.4, 328 | the name board on a mast behind the barrier beside the lip, at the height of the camera, turned .2 rad towards the approach. Origin at the foot of the mast, front = -Z |
 | `ff-landing-frost` / `ff-landing-safe` | 6.2 x 1.8 x 24.6 / 12.4 x 0.5 x 53.0, 132 / 64 | the painted fields behind the two ramps, 5 to 7 cm over the road and following its slope: a frozen field with a snowflake where a fast kart comes down / two lines and quiet arrows, with three more in the free lane between the ramps |
+
+### Frostfire Run, the Thermal Vent Sequence (Sprint 6 F05-T09, 2026-12-27)
+
+Built the same way (live Blender MCP session, one `Surface` material, COLOR_0 only, no `.blend` master). Both share one frame: origin on the road in the middle of the field, +X = toward the barrier, +Z = down the road. The placement scales them to the reach of the row and turns the right half by 180 degrees.
+
+| Module | W x H x D in m, triangles | What it is |
+| --- | --- | --- |
+| `ff-thermal-field` | 11.35 x 0.05 x 9.0, 148 | the static floor plate, 3 to 5 cm over the road: dark bed, twelve pairs of basalt slabs with open slits between them, an orange and black border on the three sides without a barrier. Every face has the surface code .75 (paint): snow lies on matte faces only, so the warm field stays clear in heavy snow |
+| `ff-thermal-field-glow` | 342 | the glow in the slits, a flame shape per slit, surface code 0 (light); life entry `timed` with `lamp` (dull red while it warns) and `glow` (yellow while it is hot) |
 
 ## Thunderforge kit (2026-10-11)
 
