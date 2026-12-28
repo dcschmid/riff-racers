@@ -1,9 +1,10 @@
 """FROSTFIRE RUN hazards: staged danger spots, every cycle a whole number of beats of the 140 BPM Folk Metal grid (one beat is 0.4286 s). The lap stays a race, not an obstacle course:
 the frost, the fire and the place where they meet each get one characteristic mechanism, announced before it moves and always with a wide free lane.
 
-  FALLING ICE (`press`, FROZEN FANG, the bend after the frozen lake, two ledges on the cliff side, half a cycle apart): an ice shelf hangs from the rock wall 9 m over the road edge. A blue beacon
-    blinks, the shelf sheds snow and the ice on it shakes while a pale patch grows on the road (1.7 s), then the cluster drops, lies there for a second and crumbles. Solid; it covers the 8 m next to
-    the wall, the rest of the road stays open.
+  ICEFALL SIGNALS (`grate`, cue `icefall`, FROZEN FANG, the left bend after the frozen lake, hazard H3, Sprint 6 F05-T11): three jaws of ice hang from the rock over the inside of the bend. A red crack runs through the shelf, a
+    quarter further on every beat, a red ring grows on the marked zone below and the beacon blinks (4 beats, 1.7 s); then the ice falls, lies there for a second and crumbles. It is brittle: the first kart that drives into it smashes
+    it, loses a good part of its speed once and drives on, and the zone is free for everybody behind it. The first jaw stands over the shoulder only (`verge`): the same signals with the whole road free, 21 m before the first one that
+    reaches into the road, and its ice falls 4 beats earlier, so everybody whom the next one could catch has seen it happen.
   THERMAL VENT SEQUENCE (`grate`, cue `thermal`, INFERNO RIFT, the run-up to the Frostfire Leap, Sprint 6 F05-T09, the signature hazard of the track): four rows of two hatched basalt fields, one on each half of the road.
     The heat runs down one half of the road as a wave, field after field, about as fast as a kart, and half a cycle later down the other half: the slots of a field pulse dull red for 1.3 s, then they stand
     orange-hot for 1.6 s and a flame shoots from the stack behind the barrier. No hit, no kick, nothing solid: a hot field takes grip, traction and top speed. Whoever takes the cold half at the first row stays cold
@@ -26,9 +27,12 @@ from layout_life import entry
 from layout_props import SIZE, face_yaw, turn_at
 
 BEAT = 60.0 / 140
-SIZE.update({'ff-ice-ledge': (10.6, 13.9), 'ff-ice-fall': (8.0, 4.4), 'ff-ice-shadow': (7.3, 4.8), 'ff-thermal-field': (11.35, 9.0), 'ff-steam-grate': (6.0, 7.5), 'ff-vent-stack': (3.0, 2.9)})
+SIZE.update({'ff-ice-ledge': (10.5, 16.0), 'ff-ice-field': (8.0, 6.4), 'ff-ice-field-verge': (3.2, 6.4), 'ff-thermal-field': (11.35, 9.0), 'ff-steam-grate': (6.0, 7.5), 'ff-vent-stack': (3.0, 2.9)})
 
-ICE = dict(kind='press', period=round(12 * BEAT, 3), telegraph=round(4 * BEAT, 3), strike=.5, extended=1.0, retract=.6, creep=.4, length=5.0, solid=.9, penalty=.7)
+ICE = dict(kind='grate', cue='icefall', brittle=True, period=round(14 * BEAT, 3), telegraph=round(4 * BEAT, 3), strike=.5, extended=1.0, retract=.6, creep=.4, length=5.0, solid=.9, penalty=.35)          # .35: a hit costs 0.4 s, more than the 0.33 s the inside line gains on the free road (measured in the engine)
+ICE_ZONES = (('ice_fall_v', 13.0, 0, 3.2), ('ice_fall_1', 34.0, 4, 8.0), ('ice_fall_2', 64.0, 13, 8.0))          # id, metres after the lake, beats into the cycle, metres from the barrier. The two that reach into the road are 27 m and
+                             # 9 beats apart (and 5 to the next cycle): a kart needs 2 to 3 beats for that, 4 to 6 after a hit, so whoever is hit by the first one never drives into the second
+                             # (every arrival is checked in tests/frostfire_icefall.lua), and their creaks do not swallow each other (rule R11 of tools/audio_pipeline/world_mix.py)
 THERMAL = dict(kind='grate', cue='thermal', period=round(16 * BEAT, 3), telegraph=round(3 * BEAT, 3), strike=.25, extended=1.35, retract=.35, creep=.9, grip=.6, traction=.5, lat=7.0, speed=.6)
 THERMAL_EDGE = 1.4           # a field begins this far from the middle of the road and ends at the barrier: 2.8 m of cold road lie between the two halves of a row, all the time
 THERMAL_FIELD = (11.35, 9.0)     # the module ff-thermal-field, across and along the road: 2 m of cold road lie between two rows, and no field covers a fire pad
@@ -42,11 +46,14 @@ WIND = dict(kind='grate', cue='icewind', period=round(14 * BEAT, 3), telegraph=r
 WIND_AT = 60.4               # chord metres of the middle of the field: on the straight climb, which the driver sees whole from the fork, and 11 m before the crest where the deck turns
 WIND_FROM, WIND_TO = .4, 4.0         # metres to the left of the middle: from beside the line to the edge of the deck. A kart whose middle is on the right of the line is never in it (its footprint adds .43 m)
 HEAT_WIDTH = 4.0             # of the 8 m of the lane: exactly one half, the other half is never hot
-REACH = dict(ice=8.0, steam=7.5)
+REACH = dict(steam=7.5)
 
 # hardware measured from the modules (assets/blender/metal/README.md, "Frostfire gameplay kit")
-LEDGE_HEIGHT = 9.0           # height of the seat of the ice on the shelf: the cluster hangs this far above the road
-LEDGE_BEHIND = 2.4           # the ledge's origin stands this far behind the barrier face (its shelf reaches 8 m toward the road)
+LEDGE_HEIGHT = 7.4           # the mass of ice hangs this far above the road, its head in the shelf (ff-ice-ledge, 9.6 to 11.4 m)
+SHELF_EDGE = 9.4             # the snow it sheds while it warns starts under the edge of the shelf, clear of the camera of a kart that passes below (3 to 4 m)
+LEDGE_BEHIND = 2.4           # the ledge's origin stands this far behind the barrier face (its shelf reaches 10.5 m from there toward the road)
+ZONE_UP = .03                # the marked zone lies this much higher than its model: the paint of the frozen lake runs on through the bend and lies up to 4.6 cm over the road (measured in the track piece c04)
+RING_UP = .095               # the red warning ring above the road, 2 cm over the paint of the zone
 FLAME_SCALE = .65            # flame-riot is 7.4 m tall: the column is 4.8 m
 STACK_TOP = 6.4              # the mouth of ff-vent-stack: the flame stands on it, behind the barrier and over the heads of the field
 GLOW_UP = .075               # the glowing slots above the road (the basalt slabs of the field end at 0.052)
@@ -73,7 +80,7 @@ def wall(ctx, node):
 def sites(ctx):
     """Nodes of the hazards, found by marks and metres so retuning the lap moves them."""
     m = ctx.marks
-    return dict(ice_a=ctx.node_after(m['lake_end'], 34.0), ice_b=ctx.node_after(m['lake_end'], 64.0),
+    return dict(ice=[ctx.node_after(m['lake_end'], zone[1]) for zone in ICE_ZONES],
                 rows=[ctx.node_after(m['maw_exit'], d) for d in (33.0, 44.0, 55.0, 88.0)],          # between the fire pads and clear of the gates before and behind (nodes 129 and 141)
                 steam_a=ctx.node_before(m['shelf_start'], 66.0), steam_b=ctx.node_before(m['shelf_start'], 22.0))
 
@@ -118,8 +125,9 @@ def wind(ctx):
 
 def hazards(ctx):
     s = sites(ctx)
-    return [dict(id='ice_fall_1', node=s['ice_a'], side=inside_of(ctx, s['ice_a']), offset=0.0, reach=REACH['ice'], **ICE),
-            dict(id='ice_fall_2', node=s['ice_b'], side=inside_of(ctx, s['ice_b']), offset=round(6 * BEAT, 3), reach=REACH['ice'], **ICE),
+    ice = [dict(id=ident, node=node, side=inside_of(ctx, node), offset=round(beats * BEAT, 3), reach=reach, **ICE, **(dict(verge=True, silent=True) if ident == 'ice_fall_v' else {}))
+           for (ident, _, beats, reach), node in zip(ICE_ZONES, s['ice'])]
+    return [*ice,
             *thermal(ctx, s['rows']),
             dict(id='steam_vent_1', node=s['steam_a'], side=outside_of(ctx, s['steam_a']), offset=0.0, reach=REACH['steam'], **STEAM),
             dict(id='steam_vent_2', node=s['steam_b'], side=outside_of(ctx, s['steam_b']), offset=round(5 * BEAT, 3), reach=REACH['steam'], **STEAM)] + heat(ctx) + [wind(ctx)]
@@ -160,6 +168,27 @@ def dress_field(P, ctx, h, heading, middle, w, y, life):
         beacon(ctx, h, y, life)
 
 
+def dress_icefall(P, ctx, h, heading, middle, w, y, life):
+    """One jaw of the Icefall Signals: the marked zone on the road and the jaw over it (static), and four moving parts on the clock of the hazard: the crack in the shelf, the red ring, the mass of ice, the beacon."""
+    node, side, ident, small = h['node'], h['side'], h['id'], '-verge' if h.get('verge') else ''
+    if side != 1:
+        raise RuntimeError(f'{ident}: the crack is modelled for a jaw on the left of the road')          # ff-ice-crack lies on the side of the shelf the driver comes from
+    a, b = ctx.nodes[node - 1], ctx.nodes[node % len(ctx.nodes)]
+    pitch = round(-math.atan2(b['y'] - a['y'], math.hypot(b['x'] - a['x'], b['z'] - a['z'])), 5)          # the zone lies on the grade of the road; the models have +x toward the barrier, +z down the road
+    field = P.at_node(f'{ident}_field', 'ff-ice-field' + small, node, side * middle, face='forward', y=ZONE_UP, spans=True)
+    ledge = P.at_node('ice_ledge', 'ff-ice-ledge', node, side * (w + LEDGE_BEHIND), face='road', spans=True)
+    if not field or not ledge:
+        raise RuntimeError(f'{ident}: no room')
+    x, z, seat = field['position']['x'], field['position']['z'], ledge['position']
+    ring = entry(ident + '_shadow', 'ff-ice-shadow' + small, x, round(y + RING_UP, 3), z, heading, environment_animation=dict(type='timed', hazard=ident, shadow=True))
+    if abs(pitch) > 1e-3:
+        field['pitch'] = ring['pitch'] = pitch
+    life += [ring, entry(ident + '_ice', 'ff-ice-fall' + small, x, y, z, heading, environment_animation=dict(type='timed', hazard=ident, fall=True, travel=LEDGE_HEIGHT, dust=SHELF_EDGE)),
+             entry(ident + '_crack', 'ff-ice-crack', seat['x'], round(seat['y'], 3), seat['z'], face_yaw(heading, side, 'road'), unlit=True,
+                   environment_animation=dict(type='timed', hazard=ident, grow=True, fill=4, hide=True, min=.001, travel=1.0))]
+    beacon(ctx, h, y, life)
+
+
 def dress_hazards(P, ctx, track_hazards):
     """Hardware of every hazard: static landmarks through the Placer, animated parts as life entries (returned)."""
     life = []
@@ -172,14 +201,8 @@ def dress_hazards(P, ctx, track_hazards):
         w = wall(ctx, node)
         middle = w - h['reach'] / 2
         x, z, _ = at(ctx.nodes, node, 0, side * middle)
-        yaw = face_yaw(heading, side, 'road')
         if ident.startswith('ice'):
-            if not P.at_node('ice_ledge', 'ff-ice-ledge', node, side * (w + LEDGE_BEHIND), face='road', spans=True):
-                raise RuntimeError(f'{ident}: the ice ledge has no room')
-            life.append(entry(ident + '_shadow', 'ff-ice-shadow', x, round(y + .04, 3), z, yaw, scale=round(h['reach'] / 8.0, 3), environment_animation=dict(type='timed', hazard=ident, shadow=True)))
-            life.append(entry(ident + '_ice', 'ff-ice-fall', x, y, z, yaw, scale=round(h['reach'] / 8.0, 3),
-                              environment_animation=dict(type='timed', hazard=ident, fall=True, travel=LEDGE_HEIGHT)))
-            beacon(ctx, h, y, life)
+            dress_icefall(P, ctx, h, heading, middle, w, y, life)
         elif ident.startswith('lava'):
             dress_field(P, ctx, h, heading, middle, w, y, life)
         else:                                                    # steam

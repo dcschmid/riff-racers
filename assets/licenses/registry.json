@@ -1579,6 +1579,14 @@
       "modifications": "The Thermal Vent Sequence, hazard H1 on the run-up to the Frostfire Leap. ff-thermal-field (148 triangles, 11.35 x 0.05 x 9.0 m): one half of the road as a basalt field with a red-orange and black hatched border on the three sides a kart can cross, broken slabs between thirteen open slots. ff-thermal-field-glow (342): the slots, their lengths follow a sound wave like the thirteen columns of ff-ember-wave beside the road, a vein that joins them and the lit outline. Model +x points to the barrier. No collider (the field is a surface, not a solid), no runes, no crosses."
     },
     {
+      "id": "frostfire-icefall-signals-f05-t11",
+      "creator": "Project contributors",
+      "license": "LicenseRef-Project-Original",
+      "source": "Modelled in the live Blender MCP session (Sprint 6 F05-T11), own geometry, no third-party geometry, no download, no generated image, no asset library; no .blend master written (the GLB is the source of truth, as for the rest of the Frostfire kit)",
+      "output": "assets/processed/metal/{ff-ice-field,ff-ice-field-verge,ff-ice-crack,ff-ice-fall-verge,ff-ice-shadow-verge}.glb",
+      "modifications": "The Icefall Signals, hazard H3 on the bend after the frozen lake: the marked zone (62 and 35 triangles), the crack in the shelf that counts the warning (29), the small ice mass (98) and the small warning ring (24) of the practice zone. ff-ice-ledge (312), ff-ice-fall (148) and ff-ice-shadow (42) of the circuit kit were remodelled in the same pass. No collider, no letters, no runes, no crosses."
+    },
+    {
       "id": "frostfire-ice-bridge-winds-f05-t10",
       "creator": "Project contributors",
       "license": "LicenseRef-Project-Original",

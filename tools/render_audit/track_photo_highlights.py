@@ -347,7 +347,7 @@ def highlights_frostfire_run(L):
     i47 = L.node(47)
     s.append(shot('icefall_press', 'Falling ice', 'Frozen Fang falling ice blocks', 'Low front view toward the ice-fall blocks',
                   spec(frame(i47, back=-16, side=3, up=1.8), look_at(i47, ahead=0, side=0, up=2.5), fov=56, freeze=1.2),
-                  review=dict(review_node=40, review_speed=14, review_clock='2.7')))
+                  review=dict(review_node=40, review_speed=14, review_clock='5.3')))
     n66 = L.node(66)
     s.append(shot('split_signs', 'High Road or Low Road', 'Split Rune Pass fork', 'Low view of the fork with both road signs',
                   spec(frame(n66, back=-24, side=0, up=3.2), look_at(n66, ahead=4, side=0, up=4.0), fov=60, freeze=1.4),

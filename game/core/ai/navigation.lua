@@ -74,7 +74,8 @@ end
 -- Hazards run on a deterministic clock, so a driver can predict whether one will be extended on
 -- arrival and move to the free lane only then. Without a clock it always keeps clear. When both
 -- sides of one row are closing (doom gates) only the centre stays open. Legacy pistons keep their
--- node-count ETA; newer hazard kinds use the real distance along the lap. A hazard on a shortcut deck (`route`) is not on the road: nobody dodges it there.
+-- node-count ETA; newer hazard kinds use the real distance along the lap. A hazard on a shortcut deck (`route`) is not on the road and a
+-- practice zone (`verge`, F05-T11) only covers the shoulder: nobody dodges either of them.
 function M.hazard_lane(track,node,lane,speed,time)
     local function ahead(h) return (h.node-node)%#track.points end
     local function blocked(h,before)
@@ -90,12 +91,12 @@ function M.hazard_lane(track,node,lane,speed,time)
     local best,nearest,side=nil,99,nil
     for _,h in ipairs(track.timed_hazards or {}) do
         local before=ahead(h)
-        if not h.route and before<=11 and before<nearest and blocked(h,before) then best,nearest,side=-h.side*2.2,before,h.side end
+        if not h.route and not h.verge and before<=11 and before<nearest and blocked(h,before) then best,nearest,side=-h.side*2.2,before,h.side end
     end
     if best then
         for _,h in ipairs(track.timed_hazards or {}) do
             local before=ahead(h)
-            if not h.route and h.side==-side and before<=11 and math.abs(before-nearest)<=1 and blocked(h,before) then return 0 end
+            if not h.route and not h.verge and h.side==-side and before<=11 and math.abs(before-nearest)<=1 and blocked(h,before) then return 0 end
         end
     end
     return best or lane

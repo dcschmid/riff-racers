@@ -10,20 +10,90 @@
   "yaw": 0
  },
  {
+  "id": "ice_fall_v_shadow",
+  "asset": "ff-ice-shadow-verge",
+  "position": [
+   225.534,
+   4.842,
+   305.674
+  ],
+  "yaw": 1.3701,
+  "environment_animation": {
+   "type": "timed",
+   "hazard": "ice_fall_v",
+   "shadow": true
+  },
+  "pitch": -0.01672
+ },
+ {
+  "id": "ice_fall_v_ice",
+  "asset": "ff-ice-fall-verge",
+  "position": [
+   225.534,
+   4.747,
+   305.674
+  ],
+  "yaw": 1.3701,
+  "environment_animation": {
+   "type": "timed",
+   "hazard": "ice_fall_v",
+   "fall": true,
+   "travel": 7.4,
+   "dust": 9.4
+  }
+ },
+ {
+  "id": "ice_fall_v_crack",
+  "asset": "ff-ice-crack",
+  "position": [
+   226.332,
+   4.747,
+   301.754
+  ],
+  "yaw": -0.2007,
+  "unlit": true,
+  "environment_animation": {
+   "type": "timed",
+   "hazard": "ice_fall_v",
+   "grow": true,
+   "fill": 4,
+   "hide": true,
+   "min": 0.001,
+   "travel": 1.0
+  }
+ },
+ {
+  "id": "ice_fall_v_beacon",
+  "asset": "ff-beacon-lamp",
+  "position": [
+   215.584,
+   4.747,
+   301.915
+  ],
+  "yaw": 1.3701,
+  "scale": 1.5,
+  "environment_animation": {
+   "type": "timed",
+   "hazard": "ice_fall_v",
+   "lamp": true,
+   "fixed": true
+  }
+ },
+ {
   "id": "ice_fall_1_shadow",
   "asset": "ff-ice-shadow",
   "position": [
    244.053,
-   5.136,
+   5.191,
    313.086
   ],
-  "yaw": -0.0698,
-  "scale": 1.0,
+  "yaw": 1.501,
   "environment_animation": {
    "type": "timed",
    "hazard": "ice_fall_1",
    "shadow": true
-  }
+  },
+  "pitch": -0.0167
  },
  {
   "id": "ice_fall_1_ice",
@@ -33,13 +103,33 @@
    5.096,
    313.086
   ],
-  "yaw": -0.0698,
-  "scale": 1.0,
+  "yaw": 1.501,
   "environment_animation": {
    "type": "timed",
    "hazard": "ice_fall_1",
    "fall": true,
-   "travel": 9.0
+   "travel": 7.4,
+   "dust": 9.4
+  }
+ },
+ {
+  "id": "ice_fall_1_crack",
+  "asset": "ff-ice-crack",
+  "position": [
+   244.5,
+   5.096,
+   306.701
+  ],
+  "yaw": -0.0698,
+  "unlit": true,
+  "environment_animation": {
+   "type": "timed",
+   "hazard": "ice_fall_1",
+   "grow": true,
+   "fill": 4,
+   "hide": true,
+   "min": 0.001,
+   "travel": 1.0
   }
  },
  {
@@ -64,16 +154,16 @@
   "asset": "ff-ice-shadow",
   "position": [
    269.571,
-   5.59,
+   5.645,
    315.351
   ],
-  "yaw": 0.1114,
-  "scale": 1.0,
+  "yaw": 1.6822,
   "environment_animation": {
    "type": "timed",
    "hazard": "ice_fall_2",
    "shadow": true
-  }
+  },
+  "pitch": -0.0167
  },
  {
   "id": "ice_fall_2_ice",
@@ -83,13 +173,33 @@
    5.55,
    315.351
   ],
-  "yaw": 0.1114,
-  "scale": 1.0,
+  "yaw": 1.6822,
   "environment_animation": {
    "type": "timed",
    "hazard": "ice_fall_2",
    "fall": true,
-   "travel": 9.0
+   "travel": 7.4,
+   "dust": 9.4
+  }
+ },
+ {
+  "id": "ice_fall_2_crack",
+  "asset": "ff-ice-crack",
+  "position": [
+   268.859,
+   5.55,
+   308.991
+  ],
+  "yaw": 0.1114,
+  "unlit": true,
+  "environment_animation": {
+   "type": "timed",
+   "hazard": "ice_fall_2",
+   "grow": true,
+   "fill": 4,
+   "hide": true,
+   "min": 0.001,
+   "travel": 1.0
   }
  },
  {

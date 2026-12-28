@@ -25,6 +25,7 @@ local function cue_names(hazard)
     if hazard.kind=="grate" and hazard.cue=="thermal" then return {"spark_zap","steam_vent"} end          -- its first row keeps the flame set of the lava vents
     if hazard.kind=="grate" and (hazard.cue=="fog" or hazard.cue=="drips") then return {} end          -- Stage Fog (C03-T10) and Stone Drips (C03-T12) are silent: no free cue in the Cathedral's bank (ambience.lua hazard_cues)
     if hazard.kind=="grate" and hazard.cue=="wind" then return {} end          -- the wind of the Stormwalk Connector (T04-T06) is silent: the storm is the bed of the bridge zone already
+    if hazard.kind=="grate" and hazard.cue=="icefall" then return {"structure_creak","press_thud"} end          -- the Icefall Signals (F05-T11) keep the sounds of the falling ice
     if hazard.kind=="grate" and hazard.cue=="icewind" then return {"gust_rise","gust_blow"} end          -- the Ice Bridge Winds (F05-T10): a set of their own
     if hazard.kind=="grate" and hazard.cue=="heat" then return {} end          -- the heat fields of the Lava Vent Bypass (F05-T06) warn with light: the crackle and the hiss of the bank belong to the lava vents before them
     if hazard.kind=="gate" and hazard.cue=="organ" then return {} end          -- the Organ Shutters (C03-T11) are silent too: a pair that closes on one beat cannot share a cue-free sound (rule R11)

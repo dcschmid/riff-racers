@@ -324,7 +324,7 @@ Composition notes: the lap is dressed by climate (`heat`, 0 frost to 1 fire, see
 | Group | Modules (W x H x D in m, triangles) |
 | --- | --- |
 | Hellfire Leap, the remains of the destroyed bridge (**both replaced by F05-T07, see below**) | `ff-leap-takeoff` 11.5 x 11.2 x 19.9, 1,044 (the take-off abutment under the ramp: stepped masonry, a broken arch rib, torn timber beams, parapet fragments outside the deck edge; origin at the foot of the ramp, the stone lies below the deck, so a kart only ever touches the ramp plank); `ff-leap-landing` 11.3 x 10.6 x 14.4, 768 (the counterpart at the far end of the gap, the stub of the old bridge under the landing platform) |
-| Hazards | `ff-ice-ledge` 10.6 x 11.2 x 13.9, 276 (ice shelf on the rock wall with the seat of the falling cluster; static); `ff-ice-fall` 8.0 x 3.6 x 4.4, 96 (the cluster that drops, life entry `timed` / `fall`); `ff-ice-shadow` 7.3 x 0.2 x 4.8, 156 (the pale patch that grows on the road while the ice is about to fall, life entry `timed` / `shadow`); `ff-vent-grate` 6.0 x 0.15 x 7.5, 672 (fissure plate with a hazard border and glowing slots, the lava vent until F05-T09, no longer placed); `ff-steam-grate` 6.0 x 0.15 x 7.5, 672 (grate with orange and cyan slots, where lava meets ice); `ff-vent-stack` 3.0 x 6.6 x 2.9, 268 (the stack beside the barrier the column rises from) |
+| Hazards | the ice jaws `ff-ice-ledge`, `ff-ice-fall` and `ff-ice-shadow` were remodelled for [the Icefall Signals](#frostfire-run-the-icefall-signals-sprint-6-f05-t11-2026-12-28); `ff-vent-grate` 6.0 x 0.15 x 7.5, 672 (fissure plate with a hazard border and glowing slots, the lava vent until F05-T09, no longer placed); `ff-steam-grate` 6.0 x 0.15 x 7.5, 672 (grate with orange and cyan slots, where lava meets ice); `ff-vent-stack` 3.0 x 6.6 x 2.9, 268 (the stack beside the barrier the column rises from) |
 | Background life | `ff-dragon-eye` 5.7 x 4.6 x 0.35, 86 (cat eye laid over the glowing plates of the skull, `pulse`); `ff-avalanche` 33.4 x 16.1 x 21.4, 168 (rolling snow cloud on a far peak, `scroll`) |
 | Moving chain | `ff-chain-bowl` 2.1 x 7.1 x 2.1, 324 (a chain of 13 links with a bridle and an iron fire bowl with emissive flames; **the origin is the pivot at the top ring**, the model hangs 7 m below it: the life entry `sweep` swings it about its z axis; hangs from the lintels of the Valhalla arches, scaled x0.75) |
 | Finale | `ff-valhalla-arch` 42.6 x 18.0 x 7.4, 1,078 (a gate of two stone towers (at +-17.5 m) and a lintel over the descent; placed twice, scaled x1.3 across, with a collision box per tower and flames on the towers) |
@@ -390,6 +390,18 @@ Built the same way (live Blender MCP session, one `Surface` material, COLOR_0 on
 | --- | --- | --- |
 | `ff-thermal-field` | 11.35 x 0.05 x 9.0, 148 | the static floor plate, 3 to 5 cm over the road: dark bed, twelve pairs of basalt slabs with open slits between them, an orange and black border on the three sides without a barrier. Every face has the surface code .75 (paint): snow lies on matte faces only, so the warm field stays clear in heavy snow |
 | `ff-thermal-field-glow` | 342 | the glow in the slits, a flame shape per slit, surface code 0 (light); life entry `timed` with `lamp` (dull red while it warns) and `glow` (yellow while it is hot) |
+
+### Frostfire Run, the Icefall Signals (Sprint 6 F05-T11, 2026-12-28)
+
+Hazard H3 on the inside of the left bend after the frozen lake. The ledge and the crack share one frame (origin 2.4 m behind the barrier, +z toward the road, x along it, the driver comes from -x: a ledge on the right side of a road needs a mirrored crack). Zone, ring and ice have their origin in the middle of the marked zone, +x toward the barrier, +z down the road; the entries of zone and ring carry the `pitch` of the road. No collider: the ice hits by its zone (`gimmicks.lua`).
+
+| Module | Size (m), triangles | What it is |
+|---|---|---|
+| `ff-ice-ledge` | 10.5 x 13.3 x 16.0, 312 | static: a faceted cliff with a frozen fall and a shelf of ice that reaches 10.5 m over the road, 9.6 m high, fangs on the rim, snow on top |
+| `ff-ice-field`, `ff-ice-field-verge` | 8.0 / 3.2 x 0.05 x 6.4, 62 / 35 | static: the marked zone, dark ice with an orange and black border on the three open sides and icicles as the picture of what comes down. Paint has the surface code .75, so no snow lies on it |
+| `ff-ice-crack` | 0.01 x 2.0 x 9.1, 29 | the crack in the side of the shelf, red-orange light (surface code 0); life entry `timed` with `grow`, `fill` 4 and `hide`: a quarter more on every beat of the warning |
+| `ff-ice-shadow`, `ff-ice-shadow-verge` | 7.2 / 2.7 x 0 x 5.8, 42 / 24 | the ring that grows on the zone while it warns, red-orange light (it was ice blue, the colour of "safe" on this track); life entry `timed` / `shadow` |
+| `ff-ice-fall`, `ff-ice-fall-verge` | 7.4 / 3.1 x 4.1 x 4.3, 148 / 98 | the mass of ice that falls: a slab on its own fangs with broken shards on top; life entry `timed` / `fall` |
 
 ### Frostfire Run, the Ice Bridge Winds (Sprint 6 F05-T10, 2026-12-28)
 

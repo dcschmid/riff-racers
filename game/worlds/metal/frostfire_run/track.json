@@ -2745,13 +2745,15 @@
  ],
  "timed_hazards": [
   {
-   "id": "ice_fall_1",
-   "node": 47,
+   "id": "ice_fall_v",
+   "node": 45,
    "side": 1,
    "offset": 0.0,
-   "reach": 8.0,
-   "kind": "press",
-   "period": 5.143,
+   "reach": 3.2,
+   "kind": "grate",
+   "cue": "icefall",
+   "brittle": true,
+   "period": 6.0,
    "telegraph": 1.714,
    "strike": 0.5,
    "extended": 1.0,
@@ -2759,16 +2761,39 @@
    "creep": 0.4,
    "length": 5.0,
    "solid": 0.9,
-   "penalty": 0.7
+   "penalty": 0.35,
+   "verge": true,
+   "silent": true
+  },
+  {
+   "id": "ice_fall_1",
+   "node": 47,
+   "side": 1,
+   "offset": 1.714,
+   "reach": 8.0,
+   "kind": "grate",
+   "cue": "icefall",
+   "brittle": true,
+   "period": 6.0,
+   "telegraph": 1.714,
+   "strike": 0.5,
+   "extended": 1.0,
+   "retract": 0.6,
+   "creep": 0.4,
+   "length": 5.0,
+   "solid": 0.9,
+   "penalty": 0.35
   },
   {
    "id": "ice_fall_2",
    "node": 50,
    "side": 1,
-   "offset": 2.571,
+   "offset": 5.571,
    "reach": 8.0,
-   "kind": "press",
-   "period": 5.143,
+   "kind": "grate",
+   "cue": "icefall",
+   "brittle": true,
+   "period": 6.0,
    "telegraph": 1.714,
    "strike": 0.5,
    "extended": 1.0,
@@ -2776,7 +2801,7 @@
    "creep": 0.4,
    "length": 5.0,
    "solid": 0.9,
-   "penalty": 0.7
+   "penalty": 0.35
   },
   {
    "id": "lava_vent_1",
@@ -3723,11 +3748,6 @@
    "id": "respawn_35",
    "node": 35,
    "kind": "gate"
-  },
-  {
-   "id": "respawn_39",
-   "node": 39,
-   "kind": "interval"
   },
   {
    "id": "respawn_41",
@@ -6177,7 +6197,39 @@
    "yaw": 1.5708
   },
   {
+   "id": "ice_fall_v_field_1",
+   "asset": "assets/processed/metal/ff-ice-field-verge.glb",
+   "position": {
+    "x": 225.534,
+    "y": 4.777,
+    "z": 305.674
+   },
+   "yaw": 1.3701,
+   "pitch": -0.01672
+  },
+  {
    "id": "ice_ledge_1",
+   "asset": "assets/processed/metal/ff-ice-ledge.glb",
+   "position": {
+    "x": 226.332,
+    "y": 4.747,
+    "z": 301.754
+   },
+   "yaw": -0.2007
+  },
+  {
+   "id": "ice_fall_1_field_1",
+   "asset": "assets/processed/metal/ff-ice-field.glb",
+   "position": {
+    "x": 244.053,
+    "y": 5.126,
+    "z": 313.086
+   },
+   "yaw": 1.501,
+   "pitch": -0.0167
+  },
+  {
+   "id": "ice_ledge_2",
    "asset": "assets/processed/metal/ff-ice-ledge.glb",
    "position": {
     "x": 244.5,
@@ -6187,7 +6239,18 @@
    "yaw": -0.0698
   },
   {
-   "id": "ice_ledge_2",
+   "id": "ice_fall_2_field_1",
+   "asset": "assets/processed/metal/ff-ice-field.glb",
+   "position": {
+    "x": 269.571,
+    "y": 5.58,
+    "z": 315.351
+   },
+   "yaw": 1.6822,
+   "pitch": -0.0167
+  },
+  {
+   "id": "ice_ledge_3",
    "asset": "assets/processed/metal/ff-ice-ledge.glb",
    "position": {
     "x": 268.859,
@@ -21180,6 +21243,8 @@
   "assets/processed/metal/ff-horn-fire.glb",
   "assets/processed/metal/ff-horn-frost.glb",
   "assets/processed/metal/ff-ice-crown.glb",
+  "assets/processed/metal/ff-ice-field-verge.glb",
+  "assets/processed/metal/ff-ice-field.glb",
   "assets/processed/metal/ff-ice-ledge.glb",
   "assets/processed/metal/ff-ice-slab-a.glb",
   "assets/processed/metal/ff-ice-slab-b.glb",

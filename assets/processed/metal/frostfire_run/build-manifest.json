@@ -1,5 +1,5 @@
 {
-  "track_geometry_sha256": "fd2a54675aefc7126890f993c21d68e6621060f3b222b0cecf90c65625cca6dd",
+  "track_geometry_sha256": "f1c9ec0b99d8fa33aae4cabdaa61bfed1b12671eda58d01b7534c7ee1fbe22a7",
   "landmark_sources_sha256": {
     "assets/processed/metal/ff-banner-a.glb": "354b7bd99190997aa7178dff88d5a2e7c640411b7664759a35309f00faa0fffa",
     "assets/processed/metal/ff-banner-b.glb": "4cbac983a39adf7542eaef0f9d1d8ef22bf3252361cb31640adfff581f56db6a",
@@ -46,7 +46,9 @@
     "assets/processed/metal/ff-horn-fire.glb": "1428a51fa7bd5357a26c74f5040e590a159ea755a080f290b1d989f917c113d5",
     "assets/processed/metal/ff-horn-frost.glb": "1fe10d7d4c310a808a757b712ee8742b399227cd36cee1bf1fe45612ac557f8d",
     "assets/processed/metal/ff-ice-crown.glb": "ba15e6c6df12fea2ec0c6a8d893fd0f2d62d358c6220fe22fa80a8258971c29b",
-    "assets/processed/metal/ff-ice-ledge.glb": "81750b3f9d6d46db3f56ccd5f713339915418371e9e0556268f4fe7aeaa495aa",
+    "assets/processed/metal/ff-ice-field-verge.glb": "b9b45fa68efad98a3784e0c0df779e24459c074d316654ab5e611f970011df60",
+    "assets/processed/metal/ff-ice-field.glb": "bbbcd284d4ae75b213e76103b2d1aa9e6f0621d8a51b67d08d5700709152f221",
+    "assets/processed/metal/ff-ice-ledge.glb": "10b9a1c412d9a6c01d8ea02cd2d567e9e4540e3094b93aee0260404309b90a46",
     "assets/processed/metal/ff-ice-slab-a.glb": "52d7444c68661e692eb8e8060e72c5bb9dfbb0fd8794f6ced5eb64631b3493a3",
     "assets/processed/metal/ff-ice-slab-b.glb": "9faa92bb7d1d1eb0c018dd2af36bf832dd60bef2df4bd1cba6a67957428bfb80",
     "assets/processed/metal/ff-ice-slab-c.glb": "c1a8410b36f1dacf3c5c3d5693dec5a2edb0c68edbcbd9a33622cb886ec5e604",
@@ -167,7 +169,7 @@
     "c01_start": 86103,
     "c02_fang": 19652,
     "c03_fang": 26063,
-    "c04_fang": 23326,
+    "c04_fang": 24469,
     "c05_split": 33579,
     "c06_split": 27656,
     "c07_split": 20324,

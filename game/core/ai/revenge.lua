@@ -135,7 +135,7 @@ function M.hazard(ai,kart,track,node,g,other,clearance,time)
     local points=track.points
     for _,h in ipairs(track.timed_hazards or {}) do
         local d=(points[h.node].distance-points[node].distance)%track.length
-        if not h.route and d>12 and d<C.hazard_range and (not ahead or d<ahead) then best,ahead=h,d end
+        if not h.route and not h.verge and d>12 and d<C.hazard_range and (not ahead or d<ahead) then best,ahead=h,d end
     end
     if not best then return nil end
     for _,h in ipairs(track.timed_hazards) do               -- two-sided rows leave only the centre open: not a place to claim a lane

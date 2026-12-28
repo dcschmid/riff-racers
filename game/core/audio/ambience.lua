@@ -56,6 +56,7 @@ end
 local function set_name(h)
     if h.kind=="grate" and h.cue=="thermal" then return "flame" end          -- the Thermal Vent Sequence of Frostfire Run (Sprint 6 F05-T09): a surface since then, its first row still crackles and hisses like the lava vents it replaced
     if h.kind=="grate" and h.cue=="icewind" then return "gust" end          -- the Ice Bridge Winds of Frostfire Run (Sprint 6 F05-T10): the wind rises while it warns and falls over the deck as it strikes
+    if h.kind=="grate" and h.cue=="icefall" then return "press" end          -- the Icefall Signals of Frostfire Run (Sprint 6 F05-T11): they creak while the crack runs through the shelf and thud as the ice lands, as the falling ice did before
     if h.kind=="grate" and h.cue=="steam" then return "steam" end          -- the steam vents of Thunderforge (Sprint 6 T04-T10) are a surface since then, they still hiss like the burst they were
     if h.kind=="grate" then return (h.cue=="forge" or h.cue=="gravel" or h.cue=="rivets") and "press" or "grate" end          -- a Forge Grate (I01-T12) creaks while it starts to tremble and thuds as it shakes, like a press; a Gravel field (R02-T10) creaks while it warns and thuds as the load lands, the same set
     if h.kind=="burst" then return h.cue or "steam" end

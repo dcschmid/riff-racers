@@ -50,8 +50,8 @@ A deck that lies over the road is level with it (flush rows follow the road's ow
 ## Hazards (fourteen in four spots, 140 BPM grid)
 
 `frostfire_run_hazards.py`; the timing and the AI's dodging are the shared gimmicks (`game/core/track/gimmicks.lua`). Every cycle is a whole number of beats (0.4286 s), every hazard is announced (beacon, glowing plate, a pale patch on the road), leaves at least 4.4 m of road free and is never on a gate,
-a respawn or inside a route window. **Falling ice** x2 (`press`, solid, Frozen Fang, the bend after the frozen lake, a shelf of ice 9 m above the road edge on the inside of the bend); the **Thermal Vent Sequence** x8 (`grate` with `cue` thermal, the run-up to the leap, since Sprint 6 F05-T09, see [Thermal Vent Sequence](#thermal-vent-sequence-sprint-6-f05-t09-2026-12-27)); two **heat fields** on the Lava Vent Bypass (F05-T06); the **Ice Bridge Winds** (`grate` with `cue` icewind, on the High Road, F05-T10, see [Ice Bridge Winds](#ice-bridge-winds-sprint-6-f05-t10-2026-12-28));
-**steam vents** x2 (`burst`, steam, Frostfire Collapse climb, outside of the bend, the same penalty). Hardware: `ff-ice-ledge`, `ff-ice-fall`, `ff-ice-shadow`, `ff-thermal-field` with `ff-thermal-field-glow`, `ff-steam-grate`, `ff-vent-stack`, a blinking beacon per hazard (shared `tf-beacon`; the Thermal Vent Sequence has one per half of the road), the jets from `ff-flame-jet` and the shared `tf-steam-jet`.
+a respawn or inside a route window. the **Icefall Signals** x3 (`grate` with `cue` icefall, Frozen Fang, the bend after the frozen lake, since Sprint 6 F05-T11, see [Icefall Signals](#icefall-signals-sprint-6-f05-t11-2026-12-28)); the **Thermal Vent Sequence** x8 (`grate` with `cue` thermal, the run-up to the leap, since Sprint 6 F05-T09, see [Thermal Vent Sequence](#thermal-vent-sequence-sprint-6-f05-t09-2026-12-27)); two **heat fields** on the Lava Vent Bypass (F05-T06); the **Ice Bridge Winds** (`grate` with `cue` icewind, on the High Road, F05-T10, see [Ice Bridge Winds](#ice-bridge-winds-sprint-6-f05-t10-2026-12-28));
+**steam vents** x2 (`burst`, steam, Frostfire Collapse climb, outside of the bend, the same penalty). Hardware: `ff-ice-ledge`, `ff-ice-field`, `ff-ice-crack`, `ff-ice-fall`, `ff-ice-shadow`, `ff-thermal-field` with `ff-thermal-field-glow`, `ff-steam-grate`, `ff-vent-stack`, a blinking beacon per hazard (shared `tf-beacon`; the Thermal Vent Sequence has one per half of the road), the jets from `ff-flame-jet` and the shared `tf-steam-jet`.
 
 ## Ice (three frost zones)
 
@@ -286,6 +286,25 @@ outer 3 m, changed no grip and formed no sequence.
 * **Sound**: one voice per half (`silent` on the rows behind the first), the flame cue set and `grate_sizzle` under the own kart.
 * **Tests**: `tests/frostfire_thermal.lua` (pattern, clock, the rule above, middle, reach, surface), `check_thermal` in `tools/validation/expanded.py`, `tests/frostfire_world.lua`, `tests/test_collision_audit.py`.
 
+## Icefall Signals (Sprint 6 F05-T11, 2026-12-28)
+
+Hazard H3, the secondary mechanic: three jaws of ice hang over the inside of the left bend after the frozen lake (`grate` with `cue` icefall, `brittle`; nodes 45, 47 and 50).
+
+* **The rule for the driver**: the inside line is 0.33 s faster than the middle of the road, but only as long as no ice lies on it. A red crack in the shelf tells how long that is: it grows by a quarter on every beat, on the
+  fourth the ice falls. The right half of the road is always free.
+* **Clock**: 14 beats at 140 BPM (6.0 s): warning 1.71 s (four beats), ice on the road 1.22 s, the rest is quiet. It reads the race clock only.
+* **What a hit does**: the ice breaks. The first kart that drives into it keeps .35 of its speed, once; it is not stopped, pushed or turned (its tyres take the damage of any hazard hit), and the zone is free for everybody behind it until the next cycle (`gimmicks.lua` `shatter`,
+  `session.hazard_breaks`). In the engine at 25 m/s a hit costs 0.4 s, so it is slower than the free road. Until F05-T11 the ice was a solid block that stopped a kart dead (up to 3.6 s) and fed it into the second one.
+* **The learning phase**: the first jaw (`ice_fall_v`, `verge`) stands over the shoulder only, 21 m before the first one that reaches into the road. The signals and the rule are the same, but nobody who stays on the road is ever hit. Its
+  ice falls four beats before that of the next jaw, so everybody whom the next one could catch has just seen it happen.
+* **No chain**: the two real zones are nine beats apart. A kart needs two or three beats for the 27 m between them, four to six after a hit: at no speed from 16 to 40 m/s and at no moment of the clock does one meet both
+  (`tests/frostfire_icefall.lua` goes through all of them).
+* **How it is announced**: the crack in the shelf (red-orange light, `ff-ice-crack`, life option `fill`), the red ring that grows on the marked zone, the beacon at the barrier, the creak of the ice; the thud as it lands. A smashed zone
+  shows that it is free: ring and beacon go dark, the ice goes to pieces with chips and the crunch of an ice wall.
+* **Race AI**: goes round the two real zones as it went round the falling ice (`navigation.hazard_lane`); the practice zone does not concern it.
+* **Difficulty**: the same on every one of them; there is no released parameter for a single hazard, and none was added.
+* **Tests**: `tests/frostfire_icefall.lua`, `tests/test_icefall_signals.py`, `check_icefall` in `tools/validation/expanded.py`, `tests/vfx_frost.lua`, `tests/frostfire_world.lua`.
+
 ## Ice Bridge Winds (Sprint 6 F05-T10, 2026-12-28)
 
 Hazard H2, `bridge_wind`: a side wind on the climb of the High Road, the open ice bridge beside the lake (a `grate` with `cue` icewind on the route, node 76, 54 to 66 m behind the fork).
@@ -310,7 +329,7 @@ Hazard H2, `bridge_wind`: a side wind on the climb of the High Road, the open ic
 * The AI picks a route by chance = trait x value x chase x risk: aggressive and strong drivers take the High Road, confident jumpers the Frostfire Leap, drifters the Glacier Cut, risk takers who skip the leap the Lava Vent Bypass, more often when behind; no AI gets speed or grip it does not have. The real-engine expert profile (the legacy bot) takes all three routes every lap
   (3/0 each, lap 95.8 s), the normal and novice profiles stay on the main line. The 12-kart field of `foundation-smoke --difficulties legendary_set --laps 3` (the modern AI) finishes with no recovery and no reset, completes 6 or 7 shortcuts per driver in three laps (every one it entered: 6/6, 7/7), lands 3 or 4 jumps per driver (3/3, 4/4) and is hit by a hazard once in 36 driver laps (the second falling ice, one driver).
 * The chase camera snaps within 30 m and follows jumps (`camera = {snap_distance = 30, jump_follow = 6}`); the Glacier Cut is the one place where walls and a roof come close to the camera: the tunnel is about 9 m wide at the height of the lens (4.9 m) and 8.7 m high.
-* 23 gates (no gate inside a route window), 54 respawns, 12 spawn slots. Recovery picks the latest respawn behind the kart in its gate interval and never grants checkpoint credit.
+* 23 gates (no gate inside a route window), 53 respawns (54 until F05-T11: the one at node 39 was too close to the practice zone of the icefalls), 12 spawn slots. Recovery picks the latest respawn behind the kart in its gate interval and never grants checkpoint credit.
 
 ## Progression and challenges
 

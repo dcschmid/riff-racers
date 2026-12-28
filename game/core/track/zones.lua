@@ -102,7 +102,7 @@ function M.grates(session,id,dt)
     local entered=session.zone_state[id]
     local t=session.clock.time
     for _,h in ipairs(track.timed_hazards or {}) do
-        if h.kind=="grate" then
+        if h.kind=="grate" and not h.brittle then          -- an icefall (F05-T11) is no surface: gimmicks.collide smashes it
             local here=gimmicks.on_grate(track,h,k,t)
             if here then
                 k.grip_scale=(k.grip_scale or 1)*(h.grip or 1)

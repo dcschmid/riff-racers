@@ -54,13 +54,13 @@ for _,id in ipairs({"iron_chorus","razorline_riot","cathedral_of_ash","machine_r
     check(not (a and a.ash),id..": no ash puffs")
 end
 check(not (data.tracks.machine_reign.atmosphere.ash),"Thunderforge has no ash")
-check(S.kinds[1]=="press" and #S.kinds==1 and #S.ids==2 and S.debris==true,"two falling shelves of ice strike, as chips")
+check(S.kinds[1]=="grate" and #S.kinds==1 and #S.ids==3 and S.debris==true,"three falling masses of ice strike, as chips (a grate with the cue icefall since Sprint 6 F05-T11)")
 for _,id in ipairs(S.ids) do
     local h=hazard(id)
-    check(h and h.kind=="press" and id:find("^ice_fall_"),id..": a falling shelf of ice, a press of the track")
+    check(h and h.kind=="grate" and h.cue=="icefall" and h.brittle and id:find("^ice_fall_"),id..": an icefall of the track")
 end
-local presses=0;for _,h in ipairs(track.timed_hazards) do if h.kind=="press" then presses=presses+1 end end
-check(presses==2,"the two presses of Frostfire Run are the two ice falls ("..presses..")")
+local falls=0;for _,h in ipairs(track.timed_hazards) do if h.cue=="icefall" then falls=falls+1 end end
+check(falls==3,"every icefall of Frostfire Run throws its chips ("..falls..")")
 check(S.near>=30 and S.near<=80 and S.count>=6 and S.count<=14 and S.speed>=4 and S.speed<=12 and S.up>=1 and S.up<=4 and S.height>=0 and S.height<=.4 and S.scale>=1 and S.scale<=3.5 and S.life>=1 and S.life<=2,"the strike numbers are in the intended room (Razorline's and Thunderforge's)")
 check(#S.color==3 and S.color[3]>=S.color[1] and S.color[3]>=S.color[2],"cold: ice blue, never a warm piece")
 check(#S.accent==3 and S.accent[1]>=.8 and S.accent[3]>=.8 and S.accent_share>0 and S.accent_share<=.6,"a share of the chips is near white")
@@ -261,7 +261,7 @@ do
     objects={}
     local ice=hazard("ice_fall_1")
     local fx_,fz_=strikes.face(track,ice)
-    local land=strikes.landed(ice)
+    local land=strikes.landed(ice)+(ice.offset or 0)          -- its landing in the first cycle of the race clock
     local yaw=track.points[ice.node].yaw
     local s=strike_session(land-.4,fx_+9*math.sin(yaw),fz_+9*math.cos(yaw))
     local st=effects.new(18)
@@ -298,6 +298,17 @@ do
     check(per.lava_vent_1==nil and per.steam_vent_1==nil,"nothing for the vents (they are bursts, not presses)")
     check(#objects==created,"no object is created by a strike ("..(#objects-created)..")")
     strikes.log=nil
+    -- (Sprint 6 F05-T11) a kart that smashes the fallen ice throws a second fan, once, at the place where it broke; the other cycles and the other icefalls stay as they are
+    local st4=effects.new(18)
+    local s4=strike_session(land+.2,fx_+9*math.sin(yaw),fz_+9*math.cos(yaw))
+    effects.bind(st4,{bus=events.new(),karts=s4.karts,mode="solo",race=s4.race,track=s4.track,humans=s4.humans})
+    s4.clock.time=land+.2;effects.step(st4,s4,1/60)
+    check(st4.strikes.breaks==0 and live(st4)==0,"nothing breaks by itself")
+    s4.hazard_breaks={ice_fall_1={[gimmicks.cycle(ice,land+.3)]={time=land+.3,x=fx_,z=fz_,yaw=yaw,driver=1}}}
+    s4.clock.time=land+.3;effects.step(st4,s4,1/60)
+    check(st4.strikes.breaks==1 and live(st4)==S.count,"the ice goes to pieces: one fan of chips ("..live(st4)..")")
+    s4.clock.time=land+.32;effects.step(st4,s4,1/60)
+    check(st4.strikes.breaks==1,"once, not every frame")
     -- Razorline's and Thunderforge's presses still throw sparks: `debris` is the profile's own
     check(data.tracks.razorline_riot.atmosphere.strikes.debris==nil and data.tracks.machine_reign.atmosphere.strikes.debris==nil,"the other tracks' strikes stay sparks")
 end

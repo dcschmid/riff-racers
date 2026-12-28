@@ -1705,6 +1705,24 @@
     "factory": "env_ff_ice_shadow",
     "track": "frostfire_run"
   },
+  "ff-ice-fall-verge": {
+    "category": "environment",
+    "model": "assets/processed/metal/ff-ice-fall-verge.glb",
+    "factory": "env_ff_ice_fall_verge",
+    "track": "frostfire_run"
+  },
+  "ff-ice-shadow-verge": {
+    "category": "environment",
+    "model": "assets/processed/metal/ff-ice-shadow-verge.glb",
+    "factory": "env_ff_ice_shadow_verge",
+    "track": "frostfire_run"
+  },
+  "ff-ice-crack": {
+    "category": "environment",
+    "model": "assets/processed/metal/ff-ice-crack.glb",
+    "factory": "env_ff_ice_crack",
+    "track": "frostfire_run"
+  },
   "cath-beacon-lamp": {
     "category": "environment",
     "model": "assets/processed/metal/tf-beacon.glb",

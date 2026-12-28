@@ -98,7 +98,7 @@ function M.new(config,fog,weather,extras)
         if c and c.fall then
             -- a falling block sheds dust where it hangs when it starts to shake and bursts it on the road when it lands (one-shot emitters, played on the stage changes)
             local function emitter(x,y,z,scale) local e=factory.create("#fx_dust",vmath.vector3(x,y,z),nil,nil,scale);local url=msg.url(nil,e,"fx");particlefx.stop(url);return url,e end
-            item.dust_high,item.dust_high_id=emitter(p[1],p[2]+(c.travel or 8)-1.5,p[3],.7)
+            item.dust_high,item.dust_high_id=emitter(p[1],p[2]+(c.dust or (c.travel or 8)-1.5),p[3],.7)          -- `dust`: its height where the block hangs lower than the edge that sheds it
             item.dust_low,item.dust_low_id=emitter(p[1],p[2]+.4,p[3],1.5)
         end
         state.objects[#state.objects+1]=item
@@ -267,9 +267,10 @@ function M.step(state,session,dt)
                             end
                         else
                             local phase,lit=gimmicks.piston(h,t)
+                            local gone=h.brittle and gimmicks.broken(session,h,t)          -- (F05-T11) seconds since a kart smashed the ice of this cycle: its parts show that the zone is free
                             if c.lamp then
                                 if entry.scale and not item.scaled then item.scaled=true;go.set_scale(entry.scale,item.id) end
-                                local level=(lit or phase>.02) and 1 or .12
+                                local level=(lit or phase>.02) and not gone and 1 or .12
                                 local warm=1          -- green and blue of the tint relative to red: 1 keeps the model's own colour
                                 -- `glow` (a hot grate's ember bed, Sprint 6 I01-T10): cold through the cooldown, a dull RED pulse that grows through the warning (the green and blue of the
                                 -- tint held at .25, so it reads as a different colour from the live heat, not only darker: the orange glow saturates at half level), full orange heat while
@@ -313,11 +314,12 @@ function M.step(state,session,dt)
                                 elseif stage=="strike" then y=top-(c.travel or 8)*u*u
                                 elseif stage=="extended" then y=p[2]
                                 else y,size=p[2]-.3*u,math.max(.001,1-u) end
+                                if gone then size=math.max(.001,size*(1-gone/.18)) end          -- smashed: it goes to pieces within a fifth of a second (the chips: feedback/strikes.lua)
                                 go.set_position(vector3(x,y,z),item.id)
                                 go.set_scale(size*(entry.scale or 1),item.id)
                             elseif c.shadow then
                                 local stage,u=gimmicks.stage(h,t)
-                                local size=stage=="telegraph" and .25+.75*u or (stage=="strike" or stage=="extended") and 1 or stage=="retract" and 1-u or .001
+                                local size=gone and .001 or stage=="telegraph" and .25+.75*u or (stage=="strike" or stage=="extended") and 1 or stage=="retract" and 1-u or .001
                                 go.set_scale(math.max(.001,size)*(entry.scale or 1),item.id)
                             elseif c.steam then
                                 -- `steam` (the Steam Vents, Sprint 6 T04-T10): a GPU field of soft puffs (game/render/steam.vp; the gust of the Ice Bridge Winds, spindrift.vp, takes the same two uniforms) that needs nothing but the clock of its hazard: thin wisps through the telegraph, the
@@ -330,7 +332,7 @@ function M.step(state,session,dt)
                             elseif c.grow then
                                 if entry.unlit and not item.unlit_set then item.unlit_set=true;go.set(item.model,"concert",vmath.vector4(0,0,1,0)) end          -- a flame column is unlit like every other flame
                                 -- `fill` = n (the core of a Thunder Coil, Sprint 6 T04-T09): the column does not follow the extension but fills in n steps through the telegraph, at full width
-                                if c.fill then phase=gimmicks.fill(h,t,c.fill) end
+                                if c.fill then phase=gone and 0 or gimmicks.fill(h,t,c.fill) end
                                 local length=math.max(c.min or .001,phase)*(c.travel or h.reach)
                                 local width=c.fill and 1 or .6+.4*phase
                                 if c.hide and phase<=0 then width=.001 end          -- `hide`: nothing of it stays on the road while the hazard rests (a column stretched to nothing is still a flat pattern)

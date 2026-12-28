@@ -50,7 +50,7 @@ function M.new(world,track,environment,options)
     local session={world=world,track=track,env=environment,race=race_manager.new(track,count),
         karts={},ai={},profiles={},bus=events.new(),clock=clock.new(world.music),section="intro",
         debug=false,pad_cooldowns={},trigger_cooldowns={},routes={},
-        lane_cooldowns={},hazard_hits={},claims={},zone={},chain={},zone_state={},fall={},offtrack={},
+        lane_cooldowns={},hazard_hits={},hazard_breaks={},claims={},zone={},chain={},zone_state={},fall={},offtrack={},
         feedback={text="",time=0}}
     session.entries=entries;session.difficulty=difficulty.get(options.difficulty);session.mode=options.mode or "solo"
     session.seed=options.seed       -- the race seed: track, difficulty and seed identify (and reproduce) a race

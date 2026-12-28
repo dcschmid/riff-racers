@@ -17,7 +17,8 @@ ON_THE_ROAD = {
                        'razor-core-chains': 'chains over the lane, the lowest link 2.3 m up'},
     'cathedral_of_ash': {'cath-landing-clean': 'landing paint', 'cath-landing-perfect': 'landing paint'},
     'machine_reign': {'tf-hop-landing': 'landing paint', 'tf-hop-landing-safe': 'landing paint', 'tf-vent-stack': 'floor plate of a steam vent'},
-    'frostfire_run': {'ff-steam-grate': 'floor plate of a steam vent', 'ff-thermal-field': 'floor plate of a thermal field', 'ff-landing-frost': 'landing paint', 'ff-landing-safe': 'landing paint'},
+    'frostfire_run': {'ff-steam-grate': 'floor plate of a steam vent', 'ff-thermal-field': 'floor plate of a thermal field', 'ff-ice-field': 'floor plate of an icefall, 8 cm at most',
+                      'ff-landing-frost': 'landing paint', 'ff-landing-safe': 'landing paint'},
 }
 # Real faults that are not repaired yet, by id: remove the line together with the fault.
 KNOWN = {'cathedral_of_ash': {'gallery_pier_1'}}      # F05-T01: a ruined pier of the Choir Gallery stands 3 m inside the road at node 193 (side -1), without a collider

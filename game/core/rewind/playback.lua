@@ -14,6 +14,7 @@ function M.new(s,clips)
     scene.race={phase="racing",paused=false,elapsed=0,drivers={}}
     scene.bus=events.new();scene.tyres={};scene.puddles=copy(s.puddles);scene.surface=nil;scene.road_scratch=nil;scene.intro=nil;scene.shell_reveal=false
     scene.rewind_playback=true;scene.devcap_target=1;scene.section="intro"
+    scene.hazard_breaks=s.hazard_breaks          -- the smashed icefalls (F05-T11), by cycle of the race clock: read only
     for i in ipairs(s.karts) do
         scene.karts[i]=copy(s.karts[i]);scene.race.drivers[i]={finished=false}
         local p=s.participants and s.participants[i] or {type=i==1 and "human" or "ai"}

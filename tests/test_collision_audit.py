@@ -329,7 +329,7 @@ class FrostfireAuditTest(unittest.TestCase):
     def test_hazards_pass_the_fairness_gate(self):
         self.assertEqual(expanded.check(self.track), [])
         kinds = sorted((h['kind'], h.get('cue', '')) for h in self.track['timed_hazards'])
-        self.assertEqual(kinds, [('burst', 'steam')] * 2 + [('grate', 'heat')] * 2 + [('grate', 'icewind')] + [('grate', 'thermal')] * 8 + [('press', '')] * 2)
+        self.assertEqual(kinds, [('burst', 'steam')] * 2 + [('grate', 'heat')] * 2 + [('grate', 'icefall')] * 3 + [('grate', 'icewind')] + [('grate', 'thermal')] * 8)          # icefall: the Icefall Signals (Sprint 6 F05-T11)
         beat = 60 / 140
         for h in self.track['timed_hazards']:
             self.assertAlmostEqual(h['period'] / beat, round(h['period'] / beat), places=2, msg=h['id'] + ' is off the beat grid')
@@ -407,7 +407,7 @@ class FrostfireAuditTest(unittest.TestCase):
     def test_the_hazard_hardware_stands_behind_the_barrier(self):
         import track_geometry as tg
         items = [i for i in self.track['landmarks'] if i['id'].startswith(('ice_ledge_', *(f'lava_vent_{k}_stack' for k in range(1, 9)), 'steam_vent_1_stack', 'steam_vent_2_stack'))]
-        self.assertGreaterEqual(len(items), 12, 'two ledges and ten stacks')
+        self.assertGreaterEqual(len(items), 13, 'three ledges and ten stacks')
         for item in items:
             p = item['position']
             self.assertGreater(tg.main_distance(self.track, p['x'], p['z']), self.track['shoulder'] - .25, item['id'] + ' stands inside the barrier line')

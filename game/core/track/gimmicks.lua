@@ -31,6 +31,9 @@
 -- down the road on one half and 8 beats later on the other. Hot ground: grip .6, traction .5, top speed .6, no push and no hit. The middle of the road never glows and one half is always cold. `silent` = a field without a voice of its own (one per half sounds).
 -- A grate with `cue` "icewind" (Sprint 6 F05-T10, the Ice Bridge Winds of Frostfire Run) is a gust over the lee half of the High Road's climb: it stands on a route in its own frame as the `wind` does, carries a kart
 -- toward the open edge at `carry` m/s and takes a little grip there (grip .7, traction .8: ice), nothing else. The half to the right of the middle line is always calm. `silent`: no sound of its own.
+-- A grate with `cue` "icefall" (Sprint 6 F05-T11, the Icefall Signals of Frostfire Run) is the one grate that hits, and it hits once for the whole field: a mass of ice falls into a marked side zone and lies there, and it is
+-- `brittle`. The first kart that drives into it smashes it: that kart loses speed once (`penalty`), nothing stops it, nothing pushes it, and the zone is free for everybody behind it until the next cycle (`hazard_breaks`). It takes no
+-- grip. `verge` = the practice zone in front of the others: the same signals and the same rule, but only on the shoulder, so the road beside it is free over its whole width and the AI has nothing to avoid there.
 -- A `gate` with a long, slow cycle (Sprint 6 R02-T11, Razorline Riot Cargo Sliders: 28 beats, a 2 s crawl in and a 2.4 s crawl back, `length` 2.4 m) is a cargo container on a rail: the same solid, a stopper to pass in front of or behind.
 -- `sweep` (Sprint 6 I01-T11, Iron Chorus Scaffold Sweeps) is a low light truss on a hub in the shoulder that turns about the vertical: through the cooldown it lies parked along the
 -- barrier (pointing back up the road, a kart fits between it and the wall), on the press cycle it creeps, swings `open` rad out across the marked side lane, holds and swings back.
@@ -204,6 +207,25 @@ end
 function M.on_grate(track,h,k,t)
     return M.extent(h,t)>0 and on_floor(track,h,k)
 end
+-- Which cycle of this hazard the race clock is in (it begins with the rest of the cycle, the idle), and how many seconds ago a brittle hazard was smashed in this cycle: nil while it is whole.
+function M.cycle(h,t) return math.floor((t-(h.offset or 0))/h.period) end
+function M.broken(session,h,t)
+    local breaks=session.hazard_breaks and session.hazard_breaks[h.id]
+    local b=breaks and breaks[M.cycle(h,t)]
+    return b and t>=b.time and t-b.time or nil
+end
+-- Icefall: the first kart on the ground inside the live zone smashes the ice. Everything is on the race clock and in the session, so a replay shows the same break (rewind/playback.lua hands the list over).
+local function shatter(session,id,k,track,h)
+    local t=session.clock.time
+    if M.extent(h,t)<=0 or not on_floor(track,h,k) then session.hazard_hits[id][h.id]=nil;return end
+    if M.broken(session,h,t) or session.hazard_hits[id][h.id] then return end
+    local all=session.hazard_breaks or {};session.hazard_breaks=all
+    all[h.id]=all[h.id] or {}
+    all[h.id][M.cycle(h,t)]={time=t,x=k.x,z=k.z,yaw=k.yaw,driver=id}
+    local speed=k.speed
+    first_hit(session,id,h,k)
+    events.emit(session.bus,"hazard_break",{driver_id=id,hazard_id=h.id,speed=speed})
+end
 -- Burst: a kart on the ground inside its live footprint is slowed and kicked toward the middle of the road once.
 local function burst_collide(session,id,k,track,h)
     local hits=session.hazard_hits[id]
@@ -270,7 +292,8 @@ function M.collide(session,id)
         if h.kind=="swing" then swing_collide(session,id,k,track,h)
         elseif h.kind=="sweep" then sweep_collide(session,id,k,track,h)
         elseif h.kind=="burst" then burst_collide(session,id,k,track,h)
-        elseif h.kind=="grate" then          -- not a solid: its grip loss is a surface (zones.grates)
+        elseif h.kind=="grate" then          -- not a solid: its grip loss is a surface (zones.grates); only an icefall is smashed
+            if h.brittle then shatter(session,id,k,track,h) end
         else
             local reach=M.extent(h,t)
             if reach>0 then

@@ -276,6 +276,17 @@ def check_thermal(h, track, need):
     need(any(o['node'] == h['node'] and o.get('side') == -h['side'] for o in wave), f'{name}: a heat wave has a field on each half of the road')
 
 
+def check_icefall(h, track, need):
+    """An icefall (a grate with cue `icefall`, Frostfire Run, Sprint 6 F05-T11) is the only grate that hits: it is brittle, the first kart smashes it and loses speed once. It takes no grip and pushes nobody. Its practice zone
+    (`verge`) never reaches the asphalt: whoever stays on the road meets the signals there and never the ice."""
+    name, node = h.get('id'), track['points'][h['node'] - 1]
+    need(h.get('brittle') is True and h.get('push') is None and h.get('carry') is None, f'{name}: an icefall is brittle: smashed by the first kart, no push, no carry')
+    need(isinstance(h.get('penalty'), (int, float)) and .3 <= h['penalty'] <= .8, f'{name}: an icefall leaves a kart .3-.8 of its speed (a cost, never a stop)')
+    need(all(h.get(k) is None for k in ('grip', 'traction', 'steer', 'lat', 'speed', 'charge')), f'{name}: an icefall changes no surface')
+    if h.get('verge'):
+        need(h['reach'] + .43 <= node.get('shoulder', track['shoulder']) - .25 + .01, f'{name}: a practice zone stays on the shoulder')          # .43: half a kart radius, the margin of gimmicks.on_floor
+
+
 def check_heat(h, track, need):
     """A heat field (a grate with cue `heat`, Sprint 6 F05-T06) stands on a walled shortcut in its own frame, covers one side of the lane from the wall on and leaves the other side free: its price is high (`speed` down to
     .5), so there must always be a way past it, 3 m and more for a kart 1.7 m wide. It never reaches the main road."""
@@ -377,8 +388,10 @@ def check(track, collider_count=None):
         if h.get('kind') == 'grate':
             # a hot grate (Sprint 6 I01-T10) is a surface, never a solid or a hit: its cost is a grip and traction loss while it is live (a forge grate's, I01-T12: a steering lock), so its fairness is the burst's timing
             # and multipliers that leave a kart drivable (no stop, no reset)
-            need(h.get('penalty') is None and h.get('push') is None, f'{name}: a grate is a surface: no penalty, no push')
-            need(h.get('cue') in (None, 'forge', 'gravel', 'rivets', 'fog', 'drips', 'wind', 'steam', 'heat', 'thermal', 'icewind'), f'{name}: unknown grate cue (icewind = a gust over one half of a bridge, heat = a hot field on a shortcut, none = a hot grate, forge = a forge grate, gravel = a gravel field, rivets = a field of deck seams, fog = a bank of stage fog, drips = wet flagstones, steam = the wet edge under a steam vent, wind = a crosswind on a shortcut, thermal = a field of a heat wave)')
+            icefall = h.get('cue') == 'icefall'
+            need(icefall or h.get('penalty') is None and h.get('push') is None and not h.get('brittle'), f'{name}: a grate is a surface: no penalty, no push (only an icefall is smashed)')
+            need(icefall or not h.get('verge'), f'{name}: only an icefall has a practice zone (`verge`)')
+            need(h.get('cue') in (None, 'forge', 'gravel', 'rivets', 'fog', 'drips', 'wind', 'steam', 'heat', 'thermal', 'icewind', 'icefall'), f'{name}: unknown grate cue (icefall = a falling mass of ice that the first kart smashes, icewind = a gust over one half of a bridge, heat = a hot field on a shortcut, none = a hot grate, forge = a forge grate, gravel = a gravel field, rivets = a field of deck seams, fog = a bank of stage fog, drips = wet flagstones, steam = the wet edge under a steam vent, wind = a crosswind on a shortcut, thermal = a field of a heat wave)')
             need((h.get('cue') in ('wind', 'heat', 'icewind')) == bool(h.get('route')), f'{name}: only a wind, a gust and a heat field stand on a route')
             if h.get('cue') == 'icewind':
                 check_icewind(h, track, need)
@@ -388,6 +401,8 @@ def check(track, collider_count=None):
                 check_thermal(h, track, need)
             if h.get('cue') == 'wind':
                 check_wind(h, track, need)
+            elif icefall:
+                check_icefall(h, track, need)
             elif h.get('cue') == 'forge':
                 # a forge grate (Sprint 6 I01-T12) shakes: a steering lock and a drag, no slide. Grip, traction and drift stay, the steering keeps enough to hold a line
                 # (at .3 a kart at 25 m/s still turns 0.4 rad/s, the radius of a 60 m bend) and the bend must stay drivable without it, so no lateral limit either

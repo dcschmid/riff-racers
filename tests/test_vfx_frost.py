@@ -26,7 +26,7 @@ class VfxFrost(unittest.TestCase):
         self.assertNotRegex(json.dumps(profile), r'bpm|beat|tempo|rhythm|music|pulse|flicker')
         self.assertEqual(sorted(k for k, v in tracks.items() if 'ash' in v.get('atmosphere', {})), ['frostfire_run'])
         self.assertTrue(profile['strikes']['debris'])
-        self.assertEqual(profile['strikes']['ids'], ['ice_fall_1', 'ice_fall_2'])
+        self.assertEqual(profile['strikes']['ids'], ['ice_fall_v', 'ice_fall_1', 'ice_fall_2'])
         self.assertNotIn('debris', tracks['razorline_riot']['atmosphere']['strikes'])
         self.assertNotIn('debris', tracks['machine_reign']['atmosphere']['strikes'])
 
@@ -35,7 +35,7 @@ class VfxFrost(unittest.TestCase):
         profile = json.loads(read('game/content/foundation/vfx.json'))['tracks']['frostfire_run']['atmosphere']
         hazards = {h['id']: h for h in track['timed_hazards']}
         for hazard in profile['strikes']['ids']:
-            self.assertEqual(hazards[hazard]['kind'], 'press')
+            self.assertEqual((hazards[hazard]['kind'], hazards[hazard]['cue']), ('grate', 'icefall'))          # Sprint 6 F05-T11
         for hazard in profile['steam']['hazards']:
             self.assertEqual((hazards[hazard]['kind'], hazards[hazard]['cue']), ('burst', 'steam'))
         for hazard in profile['ash']['hazards']:
