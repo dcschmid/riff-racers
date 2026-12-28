@@ -413,7 +413,7 @@ do
         local q=points[h.node]
         for id,e in pairs(people) do
             local d=math.sqrt((e.position[1]-q.x)^2+(e.position[3]-q.z)^2)
-            check(d>(h.kind=='burst' and h.id:find('steam') and 25 or h.verge and 50 or 60),id..' keeps clear of '..h.id..' ('..string.format('%.0f',d)..' m)')          -- a practice zone (F05-T11) never reaches the road, the people stand across it
+            check(d>((h.cue=='steam' or h.cue=='cinder') and 25 or h.verge and 50 or 60),id..' keeps clear of '..h.id..' ('..string.format('%.0f',d)..' m)')          -- steam and ash (F05-T12) end at the barrier and hit nobody; a practice zone (F05-T11) never reaches the road, the people stand across it
         end
         danger=danger+1
     end

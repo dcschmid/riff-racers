@@ -159,8 +159,8 @@ Wind and fog hazards (Storm Crosswind, Ice Bridge Winds, Stage Fog) need an effe
 |  |  | `tf-sweeper-warn` | 8.79 x 0.00 x 8.31 | 54 | the fan on the road (`shadow`), 66 degrees on the -z side, radius 9.1 m, with the ticks of a dial. New with T04-T11 |
 |  |  | `tf-sweeper-base` | 14.00 x 0.10 x 14.00 | 376 | ground ring (radius 7.0 m) in molten orange and iron black with a hub plinth; not placed (T04-T11: the fan and the painted field do its work) |
 | Frostfire Run | H1 Thermal Vent Sequence | `ff-thermal-vent-plate` | 4.00 x 0.11 x 4.00 | 328 | a floor field (`lamp`): basalt plate, ice-cyan edge, a lava ring and an ice ring around a navy centre. Dim while idle, lit while it telegraphs and is live; the whole model is tinted, so the frame dims too. Not placed: F05-T09 uses `ff-thermal-field` instead |
-|  | H4 Cinder Drifts | `ff-cinder-drift` | 8.00 x 0.30 x 4.00 | 396 | static: a two-lump basalt dune (0.30 m high) with eighteen glowing cinders |
-|  |  | `ff-cinder-drift-warn` | 8.40 x 0.01 x 4.40 | 48 | warning outline (`shadow`) in lava orange |
+|  | H4 Cinder Drifts | `ff-cinder-drift` | 16.0 x 0.44 x 9.0 | 516 | remodelled in F05-T12, see "Frostfire Run, the Cinder Drifts" below |
+|  |  | `ff-cinder-drift-warn` | 8.40 x 0.01 x 4.40 | 48 | warning outline (`shadow`) in lava orange; not placed: F05-T12 warns with the ash on the shoulder |
 
 **States** come from the shared hazard clock (`gimmicks.stage`, `life.lua`); a `-warn` layer is an outline or ring that `shadow` grows from the middle (25 % to 100 %) while the hazard telegraphs, holds at full size while it is live and shrinks while it retracts; the base stays visible in the cooldown. Movers use `axis x` (slide, `travel` = metres) or `swing` (axis x pendulum, axis y sweeper). No audio, no colour-only cue.
 
@@ -402,6 +402,16 @@ Hazard H3 on the inside of the left bend after the frozen lake. The ledge and th
 | `ff-ice-crack` | 0.01 x 2.0 x 9.1, 29 | the crack in the side of the shelf, red-orange light (surface code 0); life entry `timed` with `grow`, `fill` 4 and `hide`: a quarter more on every beat of the warning |
 | `ff-ice-shadow`, `ff-ice-shadow-verge` | 7.2 / 2.7 x 0 x 5.8, 42 / 24 | the ring that grows on the zone while it warns, red-orange light (it was ice blue, the colour of "safe" on this track); life entry `timed` / `shadow` |
 | `ff-ice-fall`, `ff-ice-fall-verge` | 7.4 / 3.1 x 4.1 x 4.3, 148 / 98 | the mass of ice that falls: a slab on its own fangs with broken shards on top; life entry `timed` / `fall` |
+
+### Frostfire Run, the Cinder Drifts (Sprint 6 F05-T12, 2026-12-28)
+
+Hazard H4 on the outside of the basalt bend after the leap. Bed and drift lie on the climb (the entries carry `pitch`, and `seat` in `frostfire_run_hazards.py` lifts them 1 cm clear of every road slab). No collider: the ash acts by its zone (`gimmicks.lua`). The flying embers are the point field `assets/processed/weather/wx_cinders.glb` (`weather_volumes.py`, shader `game/render/cinders.vp`).
+
+| Module | Size (m), triangles | What it is |
+|---|---|---|
+| `ff-cinder-bed` | 8.9 x 0.02 x 16.0, 199 | static: the painted floor of a field, +x toward the barrier, +z down the road; dark basalt, an orange edge on the open sides, two wind waves. Paint has the surface code .75, so no snow lies on it |
+| `ff-cinder-drift` | 16.0 x 0.44 x 9.0, 516 | the ash, origin at the foot of the barrier, +z into the road, x along it, its back bent with the bend: five dunes (.50 m at the barrier, .25 m on the asphalt), bright windward sides and dark troughs, a burning front and burning ends (surface code 0); life entry `timed` with `grow`, `hide` and `settle` |
+| `ff-cinder-scree` | 9.3 x 16.7 x 6.9, 256 | static: basalt columns with lava seams and a slope of ash behind the barrier, the place the ash comes from; it reaches 11.5 m down into the rift |
 
 ### Frostfire Run, the Ice Bridge Winds (Sprint 6 F05-T10, 2026-12-28)
 

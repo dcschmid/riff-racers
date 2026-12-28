@@ -363,6 +363,7 @@ def highlights_frostfire_run(L):
     s.append(chase('leap_front_low', 'Frostfire Leap, front low', 'Frostfire Leap over the lava rift', 'Low front view of the kart over the rift', (3.5, -3.0, 11), (0, 0.6, 0), lr, fov=46, freeze=3.4))
     s.append(chase('leap_side', 'Frostfire Leap, side', 'Frostfire Leap over the lava rift', 'Side view over the lava', (10.5, -2.4, 3.5), (0, 0.4, 1.5), lr, fov=44, freeze=3.4))
     s.append(chase('glacier_cut', 'Glacier Cut', 'Glacier Cut crevasse corridor', 'Behind and above the kart in the crevasse', (2.5, 3.2, -9), (0, 0.8, 10), dict(review_route='glacier_cut:6', review_speed=20), freeze=0.8))
+    s.append(chase('cinder_drifts', 'Cinder Drifts', 'Inferno Rift Cinder Drifts', 'Low chase view toward the ash on the outside of the basalt bend', (4, 2.4, -10), (0, 1.4, 12), dict(review_node=194, review_speed=14, review_clock='2.6'), freeze=1.2))
     s.append(chase('collapse_chase', 'Frostfire Collapse', 'Frostfire Collapse ice walls beside lava', 'Raised chase view', (4, 4.2, -12), (0, 0.5, 10), dict(review_node=236, review_speed=24), freeze=0.8))
     vr = dict(review_node=277, review_speed=26, review_lane=9.5)
     s.append(chase('valhalla_front_low', 'Glacier Shelf Hop, front low', 'Glacier Shelf Hop over the crevasse', 'Low front view of the kart over the crevasse', (3.5, -1.8, 11), (0, 0.6, 0), vr, fov=46, freeze=2.3))

@@ -17,7 +17,7 @@ ON_THE_ROAD = {
                        'razor-core-chains': 'chains over the lane, the lowest link 2.3 m up'},
     'cathedral_of_ash': {'cath-landing-clean': 'landing paint', 'cath-landing-perfect': 'landing paint'},
     'machine_reign': {'tf-hop-landing': 'landing paint', 'tf-hop-landing-safe': 'landing paint', 'tf-vent-stack': 'floor plate of a steam vent'},
-    'frostfire_run': {'ff-steam-grate': 'floor plate of a steam vent', 'ff-thermal-field': 'floor plate of a thermal field', 'ff-ice-field': 'floor plate of an icefall, 8 cm at most',
+    'frostfire_run': {'ff-steam-grate': 'floor plate of a steam vent', 'ff-thermal-field': 'floor plate of a thermal field', 'ff-ice-field': 'floor plate of an icefall, 8 cm at most', 'ff-cinder-bed': 'painted bed of a Cinder Drift, 10 cm at most',
                       'ff-landing-frost': 'landing paint', 'ff-landing-safe': 'landing paint'},
 }
 # Real faults that are not repaired yet, by id: remove the line together with the fault.

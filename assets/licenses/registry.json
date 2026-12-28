@@ -1579,6 +1579,14 @@
       "modifications": "The Thermal Vent Sequence, hazard H1 on the run-up to the Frostfire Leap. ff-thermal-field (148 triangles, 11.35 x 0.05 x 9.0 m): one half of the road as a basalt field with a red-orange and black hatched border on the three sides a kart can cross, broken slabs between thirteen open slots. ff-thermal-field-glow (342): the slots, their lengths follow a sound wave like the thirteen columns of ff-ember-wave beside the road, a vein that joins them and the lit outline. Model +x points to the barrier. No collider (the field is a surface, not a solid), no runes, no crosses."
     },
     {
+      "id": "frostfire-cinder-drifts-f05-t12",
+      "creator": "Project contributors",
+      "license": "LicenseRef-Project-Original",
+      "source": "Modelled in the live Blender MCP session (Sprint 6 F05-T12), own geometry, no third-party geometry, no download, no generated image, no asset library; no .blend master written (the GLB is the source of truth, as for the rest of the Frostfire kit). wx_cinders.glb is written by tools/asset_import/weather_volumes.py (seeded point field)",
+      "output": "assets/processed/metal/{ff-cinder-bed,ff-cinder-drift,ff-cinder-scree}.glb, assets/processed/weather/wx_cinders.glb",
+      "modifications": "The Cinder Drifts, hazard H4 on the outside of the basalt bend after the Frostfire Leap. ff-cinder-bed (199 triangles): the painted floor of a field; ff-cinder-drift (516, replaces the dune of the same name from the gameplay kit, which was never placed): five dunes of ash with a burning front; ff-cinder-scree (256): basalt columns and a slope of ash behind the barrier. wx_cinders.glb: 432 quads, ash snakes, embers and puffs. No collider, no letters, no runes, no crosses."
+    },
+    {
       "id": "frostfire-icefall-signals-f05-t11",
       "creator": "Project contributors",
       "license": "LicenseRef-Project-Original",

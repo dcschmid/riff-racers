@@ -322,7 +322,7 @@ function M.step(state,session,dt)
                                 local size=gone and .001 or stage=="telegraph" and .25+.75*u or (stage=="strike" or stage=="extended") and 1 or stage=="retract" and 1-u or .001
                                 go.set_scale(math.max(.001,size)*(entry.scale or 1),item.id)
                             elseif c.steam then
-                                -- `steam` (the Steam Vents, Sprint 6 T04-T10): a GPU field of soft puffs (game/render/steam.vp; the gust of the Ice Bridge Winds, spindrift.vp, takes the same two uniforms) that needs nothing but the clock of its hazard: thin wisps through the telegraph, the
+                                -- `steam` (the Steam Vents, Sprint 6 T04-T10): a GPU field of soft puffs (game/render/steam.vp; the gusts of the Ice Bridge Winds and the Cinder Drifts, spindrift.vp and cinders.vp, take the same two uniforms) that needs nothing but the clock of its hazard: thin wisps through the telegraph, the
                                 -- blast from the strike to the end of the hold, then what hangs there tears apart and is gone. Every tier shows it (it is a warning), a low one with fewer puffs.
                                 local begins=h.period-h.strike-h.extended-h.retract
                                 if not item.steam_run then item.steam_run,item.steam_cfg=vmath.vector4(0,h.period,begins,begins+h.strike+h.extended),vmath.vector4(-1,1,begins-h.telegraph,0) end
@@ -336,10 +336,13 @@ function M.step(state,session,dt)
                                 local length=math.max(c.min or .001,phase)*(c.travel or h.reach)
                                 local width=c.fill and 1 or .6+.4*phase
                                 if c.hide and phase<=0 then width=.001 end          -- `hide`: nothing of it stays on the road while the hazard rests (a column stretched to nothing is still a flat pattern)
+                                local height=width
+                                -- `settle` (the ash of a Cinder Drift, Sprint 6 F05-T12): on the retract it does not run back, it stays where it lies and thins out into the bed
+                                if c.settle then local stage,u=gimmicks.stage(h,t);if stage=="retract" then length,width,height=(c.travel or h.reach),1,math.max(.001,1-u) end end
                                 local s=entry.scale or 1
                                 -- `up`: the visual is a column (a steam jet, an arc) that rises from the floor instead of running along its facing
                                 if c.up then go.set_scale(vector3(width*s,length*s,width*s),item.id)
-                                else go.set_scale(vector3(width*s,width*s,length*s),item.id) end
+                                else go.set_scale(vector3(width*s,height*s,length*s),item.id) end
                             elseif c.judder then
                                 -- `judder` (a Forge Grate's plate, Sprint 6 I01-T12): still through the cooldown, a tremble that grows to 2 cm while the grate warns, a 5 cm shake while it is live,
                                 -- settling on the retract. Only the position moves and only upward (the plate never sinks into the road); the rotation is the entry's own.

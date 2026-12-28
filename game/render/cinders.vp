@@ -1,0 +1,29 @@
+#version 140
+// The gust of the Cinder Drifts (Frostfire Run, Sprint 6 F05-T12) as one GPU particle field: the shared program gust.glsl with the numbers of this place. The frame lies on the ash bed: x = -4.5 the barrier, +4.5 the front of the ash, +y up,
+// z along the road.          warning  thin trickles of ash run over the shoulder, never onto the road            blast  embers and torn clouds of ash shoot over the bed            after  what is in the air flies on and is gone
+// The mesh is tools/asset_import/weather_volumes.py `cinders`; tests/test_cinder_drifts.py reads the constants below.
+in highp vec4 position;
+in highp vec2 texcoord0;
+in highp vec4 color;
+out mediump vec2 var_uv;
+out mediump vec4 var_a;          // x alpha, y age 0..1, z random, w 1 = a torn cloud
+out highp vec3 atm_world;
+uniform vs_uniforms {
+    highp mat4 view_proj;
+    highp mat4 mtx_view;
+    highp mat4 mtx_world;
+    highp vec4 steam_run;        // x seconds of the hazard's clock (never negative), y its period, z when the blast begins, w when it ends (seconds in the cycle)
+    highp vec4 steam_cfg;        // x density 0..1, y opacity gain, z when the warning begins, w unused
+};
+const float LEAD = 0.05;         // the first embers fly this long before the ash lies on the road
+const float WAY = 10.0;          // metres an ember flies before it is gone: from the barrier to the front of the ash and hardly beyond it
+const float SHOW = -4.4;         // it shows from the barrier on
+const float FAST_MIN = 13.0;     // m/s of the blast ...
+const float FAST_MAX = 21.0;
+const float CREEP_MIN = 1.2;     // ... and of the trickles
+const float CREEP_MAX = 2.1;
+const float CREEP_WAY = 2.3;     // they stay on the shoulder: it ends at x = -0.75
+const float EDGE = 90.0;         // no open edge here
+const float DIVE = 0.0;
+const float DIVE_CREEP = 0.0;
+#include "/game/render/gust.glsl"

@@ -96,6 +96,7 @@ end
 -- (core/weather/gameplay.lua sets the traction slot) and before the tyre set, so the grate multiplies the slots of this tick like every other surface (docs/grip-contract.md).
 -- A wind (`cue` "wind", Sprint 6 T04-T06, Thunderforge) leaves every slot at 1 and carries the kart sideways at `carry` m/s instead, like a belt that comes and goes.
 -- Steam (`cue` "steam", Sprint 6 T04-T10, Thunderforge) uses both: grip and traction as a slick road, and a `carry` away from the barrier its nozzles stand behind, so a kart that runs wide on it is blown off the wall.
+-- The Cinder Drifts (`cue` "cinder", Sprint 6 F05-T12, Frostfire Run) are loose ash: `grip`, `lat` and `charge` only, no drag. A kart that corners there runs wide, a kart that drifts there is paid for it.
 -- The Ice Bridge Winds (`cue` "icewind", Sprint 6 F05-T10, Frostfire Run) use both as well, on one half of a bridge deck: the carry goes toward the open edge, the driver steers against it or stays on the calm half.
 function M.grates(session,id,dt)
     local k,track=session.karts[id],session.track

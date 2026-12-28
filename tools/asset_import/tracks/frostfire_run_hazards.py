@@ -16,6 +16,9 @@ the frost, the fire and the place where they meet each get one characteristic me
   ICE BRIDGE WINDS (`grate`, cue `icewind`, on the climb of the HIGH ROAD, hazard H2, Sprint 6 F05-T10): the gale from the frozen lake falls over the open ice bridge. It hits the left half of the deck, 12 m of it; the right half lies
     in the lee of a row of ice blades and is always calm. The arrows on the portal and the lamps of the left kerb light up, the streamers lift and snow creeps over the deck (1.7 s), then the gust blows for 2 s: it carries a kart toward the
     open edge, and the blown ice takes some grip and traction. No hit and nothing solid: whoever steers against it stays up, whoever drives on the right of the middle line never feels it.
+  CINDER DRIFTS (`grate`, cue `cinder`, the end of the INFERNO RIFT, the basalt bend after the leap, hazard H4, Sprint 6 F05-T12): the lava scree behind the outer barrier sheds its hot ash. Two fields, both on one beat. The ash creeps
+    over the shoulder and the beacon blinks (4 beats, 1.7 s), then the wind lays it over the outer 5 m of the road, bright dunes behind a burning front, for 1.7 s, and it thins out again. It takes side hold and nothing else: a kart that
+    corners in it runs wide, a kart that drifts in it charges twice as fast. The middle and the inside, 12.75 m of road, are never touched.
 
 The timing, footprints and the AI's dodging are the shared gimmicks (game/core/track/gimmicks.lua); the hardware here is what you read from the road: the shelf, the cluster and its warning
 patch, the fields, the stacks, the jets and the blinking beacons. The visuals sample the same race clock as the gameplay (environment/life.lua). The painted footprints come from
@@ -27,7 +30,7 @@ from layout_life import entry
 from layout_props import SIZE, face_yaw, turn_at
 
 BEAT = 60.0 / 140
-SIZE.update({'ff-ice-ledge': (10.5, 16.0), 'ff-ice-field': (8.0, 6.4), 'ff-ice-field-verge': (3.2, 6.4), 'ff-thermal-field': (11.35, 9.0), 'ff-steam-grate': (6.0, 7.5), 'ff-vent-stack': (3.0, 2.9)})
+SIZE.update({'ff-ice-ledge': (10.5, 16.0), 'ff-ice-field': (8.0, 6.4), 'ff-ice-field-verge': (3.2, 6.4), 'ff-thermal-field': (11.35, 9.0), 'ff-steam-grate': (6.0, 7.5), 'ff-vent-stack': (3.0, 2.9), 'ff-cinder-bed': (9.0, 16.0), 'ff-cinder-scree': (9.4, 6.9)})
 
 ICE = dict(kind='grate', cue='icefall', brittle=True, period=round(14 * BEAT, 3), telegraph=round(4 * BEAT, 3), strike=.5, extended=1.0, retract=.6, creep=.4, length=5.0, solid=.9, penalty=.35)          # .35: a hit costs 0.4 s, more than the 0.33 s the inside line gains on the free road (measured in the engine)
 ICE_ZONES = (('ice_fall_v', 13.0, 0, 3.2), ('ice_fall_1', 34.0, 4, 8.0), ('ice_fall_2', 64.0, 13, 8.0))          # id, metres after the lake, beats into the cycle, metres from the barrier. The two that reach into the road are 27 m and
@@ -45,6 +48,13 @@ HEAT = dict(kind='grate', cue='heat', period=round(10 * BEAT, 3), telegraph=roun
 WIND = dict(kind='grate', cue='icewind', period=round(14 * BEAT, 3), telegraph=round(4 * BEAT, 3), strike=.4, extended=1.2, retract=.4, creep=.9, open=1.35, length=12.0, carry=5.0, grip=.7, traction=.8)          # it speaks for itself (ambience.lua, cue set `gust`)
 WIND_AT = 60.4               # chord metres of the middle of the field: on the straight climb, which the driver sees whole from the fork, and 11 m before the crest where the deck turns
 WIND_FROM, WIND_TO = .4, 4.0         # metres to the left of the middle: from beside the line to the edge of the deck. A kart whose middle is on the right of the line is never in it (its footprint adds .43 m)
+# The Cinder Drifts (F05-T12). `creep`: during the warning the drift pushes 2.6 m out of the barrier, that is over the shoulder and never onto the road; `solid` .9: the ground changes when the ash has arrived, not before. They take the
+# side grip and nothing else: no drag, no lost traction, and a drift charges twice as fast on loose cinders. 12 beats, a cycle no other hazard of the lap has.
+CINDER = dict(kind='grate', cue='cinder', period=round(12 * BEAT, 3), telegraph=round(4 * BEAT, 3), strike=.35, extended=1.5, retract=.5, creep=2.6, solid=.9, length=16.0, grip=.5, traction=1.0, lat=5.0, charge=2.0)
+CINDER_AT = (62.0, 122.0)    # metres after the merge of the Frostfire Leap: the way into the bend and the way out of it. Both lie down on the same beat: a kart needs about half a cycle from one to the other, so it meets one of them at most
+CINDER_REACH = 9.0           # metres from the barrier: 5.25 m of the 18 m of road, and the shoulder. At 10.5 m the race AI, which swings out here, braked for the ash two or three times a lap in the snow; at 9 m it just goes round it
+SCREE = (2.6, 1.0)           # the scree stands this far behind the face of the barrier and this far down the road from the middle of the field (a rune post and a torch stand on its other side)
+PLATE = .03                 # the underside of ff-cinder-bed over its origin
 HEAT_WIDTH = 4.0             # of the 8 m of the lane: exactly one half, the other half is never hot
 REACH = dict(steam=7.5)
 
@@ -82,6 +92,7 @@ def sites(ctx):
     m = ctx.marks
     return dict(ice=[ctx.node_after(m['lake_end'], zone[1]) for zone in ICE_ZONES],
                 rows=[ctx.node_after(m['maw_exit'], d) for d in (33.0, 44.0, 55.0, 88.0)],          # between the fire pads and clear of the gates before and behind (nodes 129 and 141)
+                cinder=[ctx.node_after(m['leap_exit'], d) for d in CINDER_AT],
                 steam_a=ctx.node_before(m['shelf_start'], 66.0), steam_b=ctx.node_before(m['shelf_start'], 22.0))
 
 
@@ -127,18 +138,20 @@ def hazards(ctx):
     s = sites(ctx)
     ice = [dict(id=ident, node=node, side=inside_of(ctx, node), offset=round(beats * BEAT, 3), reach=reach, **ICE, **(dict(verge=True, silent=True) if ident == 'ice_fall_v' else {}))
            for (ident, _, beats, reach), node in zip(ICE_ZONES, s['ice'])]
+    cinder = [dict(id=f'cinder_drift_{k + 1}', node=node, side=outside_of(ctx, node), offset=0.0, reach=CINDER_REACH, **CINDER, **(dict(silent=True) if k else {})) for k, node in enumerate(s['cinder'])]          # one gust, one voice
     return [*ice,
             *thermal(ctx, s['rows']),
+            *cinder,
             dict(id='steam_vent_1', node=s['steam_a'], side=outside_of(ctx, s['steam_a']), offset=0.0, reach=REACH['steam'], **STEAM),
             dict(id='steam_vent_2', node=s['steam_b'], side=outside_of(ctx, s['steam_b']), offset=round(5 * BEAT, 3), reach=REACH['steam'], **STEAM)] + heat(ctx) + [wind(ctx)]
 
 
-def beacon(ctx, h, y, out):
+def beacon(ctx, h, y, out, there=None):
     """A blinking beacon post on the barrier line 8 m ahead of the footprint: it lights while the hazard telegraphs and while it is live. One per hazard, the cheapest of the telegraphs (the race
     collection has a budget of 256 model components, tools/asset_import/presentation_assets.py)."""
-    node, side = h['node'], h['side']
+    node, side = there or h['node'], h['side']          # `there`: the node the post stands at, for a long field in a bend, where the line of the barrier has left the tangent
     w = wall(ctx, node) + .1
-    x, z, heading = at(ctx.nodes, node, -(h['length'] / 2 + 8.0), side * w)
+    x, z, heading = at(ctx.nodes, node, 0 if there else -(h['length'] / 2 + 8.0), side * w)
     out.append(entry(f"{h['id']}_beacon", 'ff-beacon-lamp', x, y, z, heading, scale=1.5, environment_animation=dict(type='timed', hazard=h['id'], lamp=True, fixed=True)))
 
 
@@ -189,6 +202,75 @@ def dress_icefall(P, ctx, h, heading, middle, w, y, life):
     beacon(ctx, h, y, life)
 
 
+def seat(P, ctx, h):
+    """How a flat part lies on the asphalt of a field in a bend on a climb: (grade, lift). The outside of a bend is longer than its middle, so the climb is flatter there, and the slabs of the road meet in small steps: the grade is
+    the one of the lap on the middle line of the field, the lift the least that keeps a plate 1 cm clear of every slab."""
+    from track_geometry import box_top, road_slabs
+    node, n = h['node'], len(ctx.nodes)
+    beside = h['side'] * (wall(ctx, node) - h['reach'] / 2)
+    a, b, c = (ctx.nodes[(node + k) % n] for k in (-2, -1, 0))
+    before, after = (at(ctx.nodes, (node + k - 1) % n + 1, 0, beside)[:2] for k in (-1, 1))
+    grade = (c['y'] - a['y']) / math.dist(before, after)
+    slabs = [(x, y, z, w + 2 * P.track['shoulder'], tall, long, yaw, pitch) for (x, y, z, w, tall, long, yaw, pitch), _ in road_slabs(P.track) if math.dist((x, z), (b['x'], b['z'])) < 40]
+    lift = 0.0
+    for i in range(33):
+        for j in range(19):
+            along = (i / 32 - .5) * h['length']
+            x, z, _ = at(ctx.nodes, node, along, h['side'] * (wall(ctx, node) - h['reach'] * j / 18))
+            tops = [y for y in (box_top(s, x, z) for s in slabs) if y is not None]
+            if tops:
+                lift = max(lift, max(tops) - P.node_y(node) - along * grade)
+    return math.atan(grade), round(lift + .01 - PLATE, 3)
+
+
+def cinders(P, ctx):
+    """The Cinder Drifts, dressed after everything else so that nothing that stands there already moves. Static: the ash bed on the road with its limit line and the picture of a sliding kart, and the scree of hot ash between basalt
+    columns behind the barrier, where the ash comes from. On the clock of the hazard: the drift that creeps over the shoulder and sweeps out, the gust of embers, the beacon."""
+    for h in (h for h in P.track['timed_hazards'] if h.get('cue') == 'cinder'):
+        node, side, ident = h['node'], h['side'], h['id']
+        w, heading = wall(ctx, node), at(ctx.nodes, node, 0, 0)[2]
+        grade, lift = seat(P, ctx, h)
+        y = round(P.node_y(node) + lift, 3)
+
+        def tilt(yaw):                                           # how a part that faces `yaw` lies on the climb
+            return {k: round(v, 5) for k, v in (('pitch', -grade * math.cos(heading - yaw)), ('roll', grade * math.sin(heading - yaw))) if abs(v) > 1e-3}
+
+        def moving(name, asset, lateral, yaw, **animation):
+            x, z, _ = at(ctx.nodes, node, 0, side * lateral)
+            P.hardware.append(entry(f'{ident}_{name}', asset, x, y, z, yaw, **tilt(yaw), environment_animation=dict(type='timed', hazard=ident, **animation)))
+        inward = heading if side < 0 else heading + math.pi          # +x of the gust points into the road, +x of the bed to the barrier
+        bed = P.at_node(f'{ident}_bed', 'ff-cinder-bed', node, side * (w - h['reach'] / 2), face=inward + math.pi - heading, y=lift, spans=True)
+        scree = P.at_node(f'{ident}_scree', 'ff-cinder-scree', node, side * (w + SCREE[0]), along=SCREE[1], face='road', spans=True)
+        if not bed or not scree:
+            raise RuntimeError(f'{ident}: no room')
+        bed.update(tilt(inward + math.pi))
+        moving('drift', 'ff-cinder-drift', w, face_yaw(heading, side, 'road'), grow=True, hide=True, settle=True, min=.001, travel=1.0)
+        moving('gust', 'ff-cinder-gust', w - h['reach'] / 2, inward, steam=True)
+        beacon(ctx, h, round(P.node_y(there := ctx.node_before(node, h['length'] / 2 + 8.0)), 3), P.hardware, there)
+
+
+def close_barrier(P, idents):
+    """The shared barrier builder leaves out the barrier modules within 3.4 m of a `burst` (tools/blender/metal_props.piston_mouths, made for pistons whose housing stands in the wall). The stacks of the steam vents stand behind the
+    barrier, so the wall a kart hits there was invisible: the missing modules come back as landmarks, the same place, size and kit pattern. Only the picture, the collision never had a gap."""
+    from track_geometry import geometry
+    mouths = [at(P.nodes, h['node'], 0, h['side'] * P.edge(h['node']))[:2] for h in P.track['timed_hazards'] if h['id'] in idents]
+    n = 0
+    for x, y, z, w, tall, length, turn, pitch in geometry(P.track)[1]:
+        count = max(1, math.ceil(length / 6.75))
+        part = length / count
+        for j in range(count):
+            n += 1
+            along = (j + .5) * part - length / 2
+            flat = along * math.cos(pitch) if pitch else along
+            px, pz = x + math.sin(turn) * flat, z + math.cos(turn) * flat
+            if any(math.hypot(px - mx, pz - mz) < 3.4 for mx, mz in mouths):
+                item = P.put('vent_barrier', 'ff-barrier-b' if n % 8 < 2 else 'ff-barrier-a', px, pz, turn, y - tall / 2 - (along * math.sin(pitch) if pitch else 0), scale=[round(w / .5, 4), round(tall / 1.5, 4), round(part / 4.5, 4)], spans=True)
+                if not item:
+                    raise RuntimeError('the barrier at a steam vent has no room')
+                if pitch:
+                    item['pitch'] = round(pitch, 5)
+
+
 def dress_hazards(P, ctx, track_hazards):
     """Hardware of every hazard: static landmarks through the Placer, animated parts as life entries (returned)."""
     life = []
@@ -205,6 +287,8 @@ def dress_hazards(P, ctx, track_hazards):
             dress_icefall(P, ctx, h, heading, middle, w, y, life)
         elif ident.startswith('lava'):
             dress_field(P, ctx, h, heading, middle, w, y, life)
+        elif ident.startswith('cinder'):
+            continue                                             # `cinders`, at the very end of the dressing
         else:                                                    # steam
             if not P.at_node(f'{ident}_grate', 'ff-steam-grate', node, side * middle, face='road', spans=True):
                 raise RuntimeError(f'{ident}: the grate has no room')

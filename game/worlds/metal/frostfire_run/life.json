@@ -848,6 +848,112 @@
   }
  },
  {
+  "id": "cinder_drift_1_drift",
+  "asset": "ff-cinder-drift",
+  "position": [
+   384.798,
+   6.697,
+   -483.078
+  ],
+  "yaw": -1.1408,
+  "roll": -0.03573,
+  "environment_animation": {
+   "type": "timed",
+   "hazard": "cinder_drift_1",
+   "grow": true,
+   "hide": true,
+   "settle": true,
+   "min": 0.001,
+   "travel": 1.0
+  }
+ },
+ {
+  "id": "cinder_drift_1_gust",
+  "asset": "ff-cinder-gust",
+  "position": [
+   380.708,
+   6.697,
+   -481.202
+  ],
+  "yaw": -2.7116,
+  "pitch": -0.03573,
+  "environment_animation": {
+   "type": "timed",
+   "hazard": "cinder_drift_1",
+   "steam": true
+  }
+ },
+ {
+  "id": "cinder_drift_1_beacon",
+  "asset": "ff-beacon-lamp",
+  "position": [
+   390.191,
+   6.072,
+   -460.15
+  ],
+  "yaw": -2.9972,
+  "scale": 1.5,
+  "environment_animation": {
+   "type": "timed",
+   "hazard": "cinder_drift_1",
+   "lamp": true,
+   "fixed": true
+  }
+ },
+ {
+  "id": "cinder_drift_2_drift",
+  "asset": "ff-cinder-drift",
+  "position": [
+   335.593,
+   9.312,
+   -531.061
+  ],
+  "yaw": -0.284,
+  "roll": -0.03901,
+  "environment_animation": {
+   "type": "timed",
+   "hazard": "cinder_drift_2",
+   "grow": true,
+   "hide": true,
+   "settle": true,
+   "min": 0.001,
+   "travel": 1.0
+  }
+ },
+ {
+  "id": "cinder_drift_2_gust",
+  "asset": "ff-cinder-gust",
+  "position": [
+   334.332,
+   9.312,
+   -526.741
+  ],
+  "yaw": -1.8548,
+  "pitch": -0.03901,
+  "environment_animation": {
+   "type": "timed",
+   "hazard": "cinder_drift_2",
+   "steam": true
+  }
+ },
+ {
+  "id": "cinder_drift_2_beacon",
+  "asset": "ff-beacon-lamp",
+  "position": [
+   356.452,
+   8.389,
+   -520.122
+  ],
+  "yaw": -2.1404,
+  "scale": 1.5,
+  "environment_animation": {
+   "type": "timed",
+   "hazard": "cinder_drift_2",
+   "lamp": true,
+   "fixed": true
+  }
+ },
+ {
   "id": "crowd_1",
   "asset": "crowd-ff-a",
   "position": [

@@ -254,10 +254,10 @@ def masked_layers(world, sounds=None, assets=None, wind=0.0):
 def voice(h):
     """The hazard as the sound sees it (ambience.lua hazard_cues / set_name), or None when it is `silent`. The Thermal Vent Sequence (Frostfire Run, Sprint 6 F05-T09) is a surface (`grate`, cue `thermal`) with the
     flame set of the lava vents it replaced; only its first row speaks. The Ice Bridge Winds (F05-T10, cue `icewind`) have a set of their own, `gust`; the Icefall Signals (F05-T11, cue
-    `icefall`) creak and thud with the `press` set."""
+    `icefall`) creak and thud with the `press` set; the Cinder Drifts (F05-T12, cue `cinder`) blow with the `gust` set, the first of the two fields for both."""
     if h.get('silent'):
         return None
-    own = {'thermal': 'flame', 'icewind': 'gust', 'icefall': 'press'}.get(h.get('cue')) if h['kind'] == 'grate' else None
+    own = {'thermal': 'flame', 'icewind': 'gust', 'cinder': 'gust', 'icefall': 'press'}.get(h.get('cue')) if h['kind'] == 'grate' else None
     return dict(h, kind='burst', cue=own) if own else h
 
 

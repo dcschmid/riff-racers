@@ -34,6 +34,8 @@
 -- A grate with `cue` "icefall" (Sprint 6 F05-T11, the Icefall Signals of Frostfire Run) is the one grate that hits, and it hits once for the whole field: a mass of ice falls into a marked side zone and lies there, and it is
 -- `brittle`. The first kart that drives into it smashes it: that kart loses speed once (`penalty`), nothing stops it, nothing pushes it, and the zone is free for everybody behind it until the next cycle (`hazard_breaks`). It takes no
 -- grip. `verge` = the practice zone in front of the others: the same signals and the same rule, but only on the shoulder, so the road beside it is free over its whole width and the AI has nothing to avoid there.
+-- A grate with `cue` "cinder" (Sprint 6 F05-T12, the Cinder Drifts of Frostfire Run) is hot ash that the wind lays over the outside of the bend after the leap: a 12-beat cycle, 4 beats of warning (`creep`: the ash trickles over the
+-- shoulder, never onto the road), live 1.7 s. It takes side hold and nothing else: grip .5 and a lateral limit of 5 m/s^2, so a kart that turns there runs wide; speed, traction and steering stay, and a drift charges twice as fast.
 -- A `gate` with a long, slow cycle (Sprint 6 R02-T11, Razorline Riot Cargo Sliders: 28 beats, a 2 s crawl in and a 2.4 s crawl back, `length` 2.4 m) is a cargo container on a rail: the same solid, a stopper to pass in front of or behind.
 -- `sweep` (Sprint 6 I01-T11, Iron Chorus Scaffold Sweeps) is a low light truss on a hub in the shoulder that turns about the vertical: through the cooldown it lies parked along the
 -- barrier (pointing back up the road, a kart fits between it and the wall), on the press cycle it creeps, swings `open` rad out across the marked side lane, holds and swings back.

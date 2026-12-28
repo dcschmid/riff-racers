@@ -2970,6 +2970,49 @@
    "silent": true
   },
   {
+   "id": "cinder_drift_1",
+   "node": 197,
+   "side": -1,
+   "offset": 0.0,
+   "reach": 9.0,
+   "kind": "grate",
+   "cue": "cinder",
+   "period": 5.143,
+   "telegraph": 1.714,
+   "strike": 0.35,
+   "extended": 1.5,
+   "retract": 0.5,
+   "creep": 2.6,
+   "solid": 0.9,
+   "length": 16.0,
+   "grip": 0.5,
+   "traction": 1.0,
+   "lat": 5.0,
+   "charge": 2.0
+  },
+  {
+   "id": "cinder_drift_2",
+   "node": 203,
+   "side": -1,
+   "offset": 0.0,
+   "reach": 9.0,
+   "kind": "grate",
+   "cue": "cinder",
+   "period": 5.143,
+   "telegraph": 1.714,
+   "strike": 0.35,
+   "extended": 1.5,
+   "retract": 0.5,
+   "creep": 2.6,
+   "solid": 0.9,
+   "length": 16.0,
+   "grip": 0.5,
+   "traction": 1.0,
+   "lat": 5.0,
+   "charge": 2.0,
+   "silent": true
+  },
+  {
    "id": "steam_vent_1",
    "node": 206,
    "side": 1,
@@ -3838,11 +3881,6 @@
    "id": "respawn_186",
    "node": 186,
    "kind": "gate"
-  },
-  {
-   "id": "respawn_195",
-   "node": 195,
-   "kind": "interval"
   },
   {
    "id": "respawn_200",
@@ -21174,6 +21212,96 @@
     "z": -537.933
    },
    "yaw": -0.0698
+  },
+  {
+   "id": "cinder_drift_1_bed_1",
+   "asset": "assets/processed/metal/ff-cinder-bed.glb",
+   "position": {
+    "x": 380.708,
+    "y": 6.697,
+    "z": -481.202
+   },
+   "yaw": 0.43,
+   "pitch": 0.03573
+  },
+  {
+   "id": "cinder_drift_1_scree_1",
+   "asset": "assets/processed/metal/ff-cinder-scree.glb",
+   "position": {
+    "x": 386.745,
+    "y": 6.694,
+    "z": -485.071
+   },
+   "yaw": -1.1408
+  },
+  {
+   "id": "cinder_drift_2_bed_1",
+   "asset": "assets/processed/metal/ff-cinder-bed.glb",
+   "position": {
+    "x": 334.332,
+    "y": 9.312,
+    "z": -526.741
+   },
+   "yaw": 1.2868,
+   "pitch": 0.03901
+  },
+  {
+   "id": "cinder_drift_2_scree_1",
+   "asset": "assets/processed/metal/ff-cinder-scree.glb",
+   "position": {
+    "x": 335.361,
+    "y": 9.301,
+    "z": -533.837
+   },
+   "yaw": -0.284
+  },
+  {
+   "id": "vent_barrier_1",
+   "asset": "assets/processed/metal/ff-barrier-a.glb",
+   "position": {
+    "x": 301.88,
+    "y": 10.452,
+    "z": -510.74
+   },
+   "yaw": -1.6406,
+   "scale": [
+    1.0,
+    1.0,
+    1.4875
+   ],
+   "pitch": -0.04348
+  },
+  {
+   "id": "vent_barrier_2",
+   "asset": "assets/processed/metal/ff-barrier-b.glb",
+   "position": {
+    "x": 253.187,
+    "y": 12.445,
+    "z": -515.825
+   },
+   "yaw": -1.8151,
+   "scale": [
+    1.0,
+    1.0,
+    1.0153
+   ],
+   "pitch": -0.03451
+  },
+  {
+   "id": "vent_barrier_3",
+   "asset": "assets/processed/metal/ff-barrier-a.glb",
+   "position": {
+    "x": 249.182,
+    "y": 12.565,
+    "z": -516.625
+   },
+   "yaw": -1.885,
+   "scale": [
+    1.0,
+    1.0,
+    1.0176
+   ],
+   "pitch": -0.02472
   }
  ],
  "marks": {
@@ -21217,6 +21345,8 @@
   "assets/processed/metal/ff-bridge-broken-b.glb",
   "assets/processed/metal/ff-chevron-l.glb",
   "assets/processed/metal/ff-chevron-r.glb",
+  "assets/processed/metal/ff-cinder-bed.glb",
+  "assets/processed/metal/ff-cinder-scree.glb",
   "assets/processed/metal/ff-crystal-a.glb",
   "assets/processed/metal/ff-crystal-b.glb",
   "assets/processed/metal/ff-crystal-c.glb",

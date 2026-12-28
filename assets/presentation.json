@@ -1778,6 +1778,19 @@
     "factory": "env_ff_spindrift",
     "track": "frostfire_run"
   },
+  "ff-cinder-drift": {
+    "category": "environment",
+    "model": "assets/processed/metal/ff-cinder-drift.glb",
+    "factory": "env_ff_cinder_drift",
+    "track": "frostfire_run"
+  },
+  "ff-cinder-gust": {
+    "category": "environment",
+    "model": "assets/processed/weather/wx_cinders.glb",
+    "material": "/game/render/cinders.material",
+    "factory": "env_ff_cinder_gust",
+    "track": "frostfire_run"
+  },
   "ff-flame-jet": {
     "category": "environment",
     "model": "assets/processed/metal/flame-riot.glb",

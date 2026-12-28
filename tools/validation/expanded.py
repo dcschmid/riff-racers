@@ -312,6 +312,32 @@ def check_heat(h, track, need):
             need(road_distance(track, x + fz * side * h['width'] / 2, z - fx * side * h['width'] / 2) >= 1.5, f'{name}: the heat field reaches the main road')
 
 
+CINDER_FREE = 12.0           # metres of road beside a drift that stay clear, always: the line through the bend, a kart beside it and one more
+CINDER_LANDING = 50.0        # metres between the end of a jump and the first drift: a kart that lands at 34 m/s has 1.5 s on its wheels before it
+
+
+def check_cinder(h, track, need):
+    """A Cinder Drift (Sprint 6 F05-T12, Frostfire Run): hot ash on the outside of a bend. It takes side grip only (no speed, no traction, no steering), it pays a drift, the warning stays on the shoulder and the racing line stays free;
+    nobody can land in it from a jump."""
+    name, points = h['id'], track['points']
+    count = len(points)
+    if not 1 <= h['node'] <= count:
+        return
+    p, q, r = points[(h['node'] - 4) % count], points[h['node'] - 1], points[(h['node'] + 2) % count]
+    turn = math.remainder(math.atan2(r['x'] - q['x'], r['z'] - q['z']) - math.atan2(q['x'] - p['x'], q['z'] - p['z']), math.tau)
+    need(abs(turn) >= .1 and (turn > 0) == (h['side'] < 0), f'{name}: a cinder drift lies on the outside of a bend')
+    need(h.get('traction', 1) == 1 and h.get('speed', 1) == 1 and h.get('steer', 1) == 1, f'{name}: a cinder drift takes side grip only: traction, speed and steer 1')
+    need(h.get('lat') is not None and h.get('charge', 1) > 1, f'{name}: a cinder drift needs a lateral limit (a kart runs wide) and pays a drift (charge above 1)')
+    width = q.get('width', track['width'])
+    verge = q.get('shoulder', track['shoulder']) - .25
+    need(h.get('creep', 0) <= verge - .85, f'{name}: the warning creeps onto the road')
+    need(width - (h['reach'] - verge) >= CINDER_FREE, f'{name}: a cinder drift leaves less than {CINDER_FREE:g} m of the road clear')
+    for jump in [r_ for r_ in track.get('shortcuts', []) if any(p_.get('air') for p_ in r_['points'])]:
+        x, z = jump['points'][-1]['x'], jump['points'][-1]['z']
+        behind = (h['node'] - jump['exit_node']) % count
+        need(behind > count // 2 or math.hypot(q['x'] - x, q['z'] - z) - h['length'] / 2 >= CINDER_LANDING, f'{name}: a cinder drift lies in the landing of {jump["id"]}')
+
+
 def route_distance(route, x, z):
     """[(distance, deck height, airborne)] of a point to every segment of a route."""
     for a, b in zip(route['points'], route['points'][1:]):
@@ -391,7 +417,7 @@ def check(track, collider_count=None):
             icefall = h.get('cue') == 'icefall'
             need(icefall or h.get('penalty') is None and h.get('push') is None and not h.get('brittle'), f'{name}: a grate is a surface: no penalty, no push (only an icefall is smashed)')
             need(icefall or not h.get('verge'), f'{name}: only an icefall has a practice zone (`verge`)')
-            need(h.get('cue') in (None, 'forge', 'gravel', 'rivets', 'fog', 'drips', 'wind', 'steam', 'heat', 'thermal', 'icewind', 'icefall'), f'{name}: unknown grate cue (icefall = a falling mass of ice that the first kart smashes, icewind = a gust over one half of a bridge, heat = a hot field on a shortcut, none = a hot grate, forge = a forge grate, gravel = a gravel field, rivets = a field of deck seams, fog = a bank of stage fog, drips = wet flagstones, steam = the wet edge under a steam vent, wind = a crosswind on a shortcut, thermal = a field of a heat wave)')
+            need(h.get('cue') in (None, 'forge', 'gravel', 'rivets', 'fog', 'drips', 'wind', 'steam', 'heat', 'thermal', 'icewind', 'icefall', 'cinder'), f'{name}: unknown grate cue (cinder = hot ash that the wind lays over the outside of a bend, icefall = a falling mass of ice that the first kart smashes, icewind = a gust over one half of a bridge, heat = a hot field on a shortcut, none = a hot grate, forge = a forge grate, gravel = a gravel field, rivets = a field of deck seams, fog = a bank of stage fog, drips = wet flagstones, steam = the wet edge under a steam vent, wind = a crosswind on a shortcut, thermal = a field of a heat wave)')
             need((h.get('cue') in ('wind', 'heat', 'icewind')) == bool(h.get('route')), f'{name}: only a wind, a gust and a heat field stand on a route')
             if h.get('cue') == 'icewind':
                 check_icewind(h, track, need)
@@ -399,6 +425,8 @@ def check(track, collider_count=None):
                 check_heat(h, track, need)
             if h.get('cue') == 'thermal':
                 check_thermal(h, track, need)
+            if h.get('cue') == 'cinder':
+                check_cinder(h, track, need)
             if h.get('cue') == 'wind':
                 check_wind(h, track, need)
             elif icefall:

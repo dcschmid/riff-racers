@@ -329,7 +329,7 @@ class FrostfireAuditTest(unittest.TestCase):
     def test_hazards_pass_the_fairness_gate(self):
         self.assertEqual(expanded.check(self.track), [])
         kinds = sorted((h['kind'], h.get('cue', '')) for h in self.track['timed_hazards'])
-        self.assertEqual(kinds, [('burst', 'steam')] * 2 + [('grate', 'heat')] * 2 + [('grate', 'icefall')] * 3 + [('grate', 'icewind')] + [('grate', 'thermal')] * 8)          # icefall: the Icefall Signals (Sprint 6 F05-T11)
+        self.assertEqual(kinds, [('burst', 'steam')] * 2 + [('grate', 'cinder')] * 2 + [('grate', 'heat')] * 2 + [('grate', 'icefall')] * 3 + [('grate', 'icewind')] + [('grate', 'thermal')] * 8)          # icefall: the Icefall Signals (Sprint 6 F05-T11), cinder: the Cinder Drifts (F05-T12)
         beat = 60 / 140
         for h in self.track['timed_hazards']:
             self.assertAlmostEqual(h['period'] / beat, round(h['period'] / beat), places=2, msg=h['id'] + ' is off the beat grid')

@@ -1,5 +1,5 @@
 {
-  "track_geometry_sha256": "f1c9ec0b99d8fa33aae4cabdaa61bfed1b12671eda58d01b7534c7ee1fbe22a7",
+  "track_geometry_sha256": "00b241eebe9c607a52ffc6f8f31aff3d9f4788f2b6370df0ab3220b5f493fd36",
   "landmark_sources_sha256": {
     "assets/processed/metal/ff-banner-a.glb": "354b7bd99190997aa7178dff88d5a2e7c640411b7664759a35309f00faa0fffa",
     "assets/processed/metal/ff-banner-b.glb": "4cbac983a39adf7542eaef0f9d1d8ef22bf3252361cb31640adfff581f56db6a",
@@ -20,6 +20,8 @@
     "assets/processed/metal/ff-bridge-broken-b.glb": "8af434f7a957590ecb528fd2db8b903cffab5d6949c400408e9640c77e268a05",
     "assets/processed/metal/ff-chevron-l.glb": "050f59994d0d069c724e422bca6956396ea65b1186c894fac7d78c6f10a0d7eb",
     "assets/processed/metal/ff-chevron-r.glb": "c49d7a12baa410b7f56b79db71ee4b1fff1d7e61261c922cd559100e302a5755",
+    "assets/processed/metal/ff-cinder-bed.glb": "28a138a7d0c6b9b8b91ac28028ce9a444f319b560c6a53ac71e806d538e0cfdf",
+    "assets/processed/metal/ff-cinder-scree.glb": "d2557c991b28eea4b346e59e5d57dd952bfa1a63247f20092792efde75ae3f4a",
     "assets/processed/metal/ff-crystal-a.glb": "16c31dc9d7998c6a2e7653fc436066beaa12054d89ef6478d9b843f8c73d6bf9",
     "assets/processed/metal/ff-crystal-b.glb": "91754792d3f300e67d8b3bd876370cb95ecccc8aa5ab358be43d390ab3e43531",
     "assets/processed/metal/ff-crystal-c.glb": "fbe29fa8e408395c05a370c084554b3eaf952b0b7e07c6d4e11304e3d6c53954",
@@ -176,8 +178,8 @@
     "c08_maw": 22014,
     "c09_rift": 30379,
     "c10_rift": 29724,
-    "c11_rift": 28262,
-    "c12_collapse": 24489,
+    "c11_rift": 28621,
+    "c12_collapse": 25400,
     "c13_collapse": 30293,
     "c14_collapse": 32479,
     "c15_collapse": 24144,

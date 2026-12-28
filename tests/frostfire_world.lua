@@ -43,14 +43,14 @@ for id,f in pairs(forks) do
     end
 end
 
--- THE HAZARDS: falling ice on the Fang, the Thermal Vent Sequence on the Rift run-up (four rows of two fields, tests/frostfire_thermal.lua), steam vents on the Collapse climb.
+-- THE HAZARDS: falling ice on the Fang, the Thermal Vent Sequence on the Rift run-up (four rows of two fields, tests/frostfire_thermal.lua), the Cinder Drifts in the bend after the leap, steam vents on the Collapse climb.
 do
     local hz={}
     for _,h in ipairs(track.timed_hazards) do if not h.route then hz[#hz+1]=h end end          -- the heat fields stand on the Lava Vent Bypass and the wind on the High Road, not on the road: tests/frostfire_vents.lua, tests/frostfire_winds.lua
-    check(#track.timed_hazards==16 and #hz==13,'thirteen hazards at three spots, not a trap course ('..#hz..')')
+    check(#track.timed_hazards==18 and #hz==15,'fifteen hazards at four spots, not a trap course ('..#hz..')')
     local kinds,sections={},{}
     for _,h in ipairs(hz) do kinds[h.kind..':'..(h.cue or '')]=(kinds[h.kind..':'..(h.cue or '')] or 0)+1 end
-    check(kinds['grate:icefall']==3 and kinds['grate:thermal']==8 and kinds['burst:steam']==2,'three jaws of the Icefall Signals (icefall, the first one over the shoulder only: tests/frostfire_icefall.lua), eight fields of the Thermal Vent Sequence (thermal) and two steam vents (steam)')
+    check(kinds['grate:icefall']==3 and kinds['grate:thermal']==8 and kinds['burst:steam']==2 and kinds['grate:cinder']==2,'three jaws of the Icefall Signals (icefall, the first one over the shoulder only: tests/frostfire_icefall.lua), eight fields of the Thermal Vent Sequence (thermal), two Cinder Drifts (cinder: tests/frostfire_cinder.lua) and two steam vents (steam)')
     local bpm=require('game.worlds.metal.frostfire_run.overlay').music.bpm
     check(bpm==140,'the Folk Metal of the Frostfire Run runs at 140 BPM')
     local beat=60/bpm
@@ -71,6 +71,7 @@ do
     end
     check(sections.ice_fall_v=='fang' and sections.ice_fall_1=='fang' and sections.ice_fall_2=='fang','the ice falls on the Frozen Fang')
     for i=1,8 do check(sections['lava_vent_'..i]=='rift','the thermal fields glow on the Inferno Rift') end
+    check(sections.cinder_drift_1=='rift' and sections.cinder_drift_2=='rift','the ash blows at the end of the Inferno Rift, before the ice of the Collapse')
     check(sections.steam_vent_1=='collapse' and sections.steam_vent_2=='collapse','the steam vents hiss on the Frostfire Collapse')
     -- the two members of a pair are never live at once (half a cycle apart), so the road is never closed from both sides
     local function pair(a,b)

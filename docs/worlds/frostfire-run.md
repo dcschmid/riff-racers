@@ -47,11 +47,11 @@ A deck that lies over the road is level with it (flush rows follow the road's ow
 **Falling costs time.** After a missed jump or a fall from the High Road the recovery puts the kart near the *fork*, not into the middle of the bulge it skipped: `respawn_avoid` keeps interval recovery points out of the second half of both bulges and out of every hazard footprint, and
 `high_mid` / `leap_mid` sit at the start of them.
 
-## Hazards (fourteen in four spots, 140 BPM grid)
+## Hazards (eighteen in six spots, 140 BPM grid)
 
 `frostfire_run_hazards.py`; the timing and the AI's dodging are the shared gimmicks (`game/core/track/gimmicks.lua`). Every cycle is a whole number of beats (0.4286 s), every hazard is announced (beacon, glowing plate, a pale patch on the road), leaves at least 4.4 m of road free and is never on a gate,
-a respawn or inside a route window. the **Icefall Signals** x3 (`grate` with `cue` icefall, Frozen Fang, the bend after the frozen lake, since Sprint 6 F05-T11, see [Icefall Signals](#icefall-signals-sprint-6-f05-t11-2026-12-28)); the **Thermal Vent Sequence** x8 (`grate` with `cue` thermal, the run-up to the leap, since Sprint 6 F05-T09, see [Thermal Vent Sequence](#thermal-vent-sequence-sprint-6-f05-t09-2026-12-27)); two **heat fields** on the Lava Vent Bypass (F05-T06); the **Ice Bridge Winds** (`grate` with `cue` icewind, on the High Road, F05-T10, see [Ice Bridge Winds](#ice-bridge-winds-sprint-6-f05-t10-2026-12-28));
-**steam vents** x2 (`burst`, steam, Frostfire Collapse climb, outside of the bend, the same penalty). Hardware: `ff-ice-ledge`, `ff-ice-field`, `ff-ice-crack`, `ff-ice-fall`, `ff-ice-shadow`, `ff-thermal-field` with `ff-thermal-field-glow`, `ff-steam-grate`, `ff-vent-stack`, a blinking beacon per hazard (shared `tf-beacon`; the Thermal Vent Sequence has one per half of the road), the jets from `ff-flame-jet` and the shared `tf-steam-jet`.
+a respawn or inside a route window. The **Icefall Signals** x3 (`grate` with `cue` icefall, Frozen Fang, the bend after the frozen lake, since Sprint 6 F05-T11, see [Icefall Signals](#icefall-signals-sprint-6-f05-t11-2026-12-28)); the **Thermal Vent Sequence** x8 (`grate` with `cue` thermal, the run-up to the leap, since Sprint 6 F05-T09, see [Thermal Vent Sequence](#thermal-vent-sequence-sprint-6-f05-t09-2026-12-27)); two **heat fields** on the Lava Vent Bypass (F05-T06); the **Ice Bridge Winds** (`grate` with `cue` icewind, on the High Road, F05-T10, see [Ice Bridge Winds](#ice-bridge-winds-sprint-6-f05-t10-2026-12-28)); the **Cinder Drifts** x2 (`grate` with `cue` cinder, the basalt bend after the leap, F05-T12, see [Cinder Drifts](#cinder-drifts-sprint-6-f05-t12-2026-12-28));
+**steam vents** x2 (`burst`, steam, Frostfire Collapse climb, outside of the bend, the same penalty). Hardware: `ff-ice-ledge`, `ff-ice-field`, `ff-ice-crack`, `ff-ice-fall`, `ff-ice-shadow`, `ff-thermal-field` with `ff-thermal-field-glow`, `ff-cinder-bed`, `ff-cinder-drift`, `ff-cinder-scree`, `ff-steam-grate`, `ff-vent-stack`, a blinking beacon per hazard (shared `tf-beacon`; the Thermal Vent Sequence has one per half of the road), the jets from `ff-flame-jet` and the shared `tf-steam-jet`.
 
 ## Ice (three frost zones)
 
@@ -319,6 +319,22 @@ Hazard H2, `bridge_wind`: a side wind on the climb of the High Road, the open ic
 * **Tests**: `tests/frostfire_winds.lua`, `tests/test_bridge_winds.py`, `check_icewind` in `tools/validation/expanded.py`, `tests/hazard_contract.lua`, `tests/frostfire_world.lua`.
 * **Sound**: cue set `gust` (`ambience.lua`): `mw_gust_rise` howls up while it warns, `mw_gust_blow` falls over the deck with the strike, 1.7 s later. Both sound from the field itself, not from the road beside it, and carry 200 m (other hazards 120 m), because the kart that will meet the gust is 50 to 70 m away when the warning starts. Two CC0 recordings (L39), mixed in `riff_voices.py`. On the Low Road the gust is a faint wind in the background.
 
+## Cinder Drifts (Sprint 6 F05-T12, 2026-12-28)
+
+Hazard H4, the last of the lap: hot basalt ash on the outside of the left bend after the Frostfire Leap (`cinder_drift_1` / `_2`, two `grate`s with `cue` cinder, nodes 197 and 203, 62 and 122 m behind the merge of the leap).
+
+* **The rule for the driver**: no ash, the outside is an ordinary lane. Ash on the road: stay in the middle, or drift through it. It takes **side hold and nothing else** (grip .5, side force at most 5 m/s²): a kart that corners in it
+  runs wide, a kart that drifts in it charges **twice as fast**. No drag, no lost traction, no steering, no push, no hit.
+* **Clock**: 12 beats at 140 BPM (5.14 s), both fields on the same beat: warning 1.71 s (four beats), ash on the road 1.68 s, then it thins out and rests. It reads the race clock only.
+* **The safe line**: a field covers the shoulder and the outer 5.25 m of the 18 m road. The middle and the inside, 12.75 m, are never touched, and the warning never leaves the shoulder. The racing line of the bend runs on the inside.
+* **Not a landing trap**: the first field begins 54 m behind the merge of the leap, and `check_cinder` refuses anything under 50 m. A kart that comes from the leap or from the bypass has the whole warning on straight road.
+* **How it is announced**: the painted bed (dark, two wind waves, an orange edge) shows the reach all the time; the ash creeps out of the scree over the shoulder; the beacon 16 m before each field blinks; a gust rises. Then the dunes
+  lie on the road, bright crests and dark troughs behind a burning front, and embers fly over them (`ff-cinder-gust`, a GPU point field, `game/render/cinders.vp` with the shared `gust.glsl`). When it goes, it thins out in place (life option `settle`).
+* **Unlike the other three**: H1 (the heat fields) costs speed and lies on both halves in turn, H2 (the wind) pushes, H3 (the ice) breaks once. H4 only changes how the road holds, always on the outside, and it can be used.
+* **Race AI**: goes round a live field on the middle lane like round every other grate. It does not drift through it on purpose; no new AI rule was added.
+* **Barrier**: the two gaps in the barrier beside the steam vents behind the bend (nodes 206 and 212) are closed again (`close_barrier`).
+* **Tests**: `tests/frostfire_cinder.lua` (clock, surface, free line, landing, and the way through H1 to H4 for 900 reproducible timings with traffic), `tests/test_cinder_drifts.py`, `check_cinder` in `tools/validation/expanded.py`.
+
 ## Audio
 
 `game/content/audio/worlds/frostfire_run.json`: eight zones keyed by the section ids (`pit start fang split maw rift collapse valhalla`), wind layers (high and gust) over everything, twelve emitters (cavern drone in the Maw, fire crackle at braziers and lava, steam, wind gusts, distant and stage crowds), accents per section and a Frostfire Leap route cue. Music: Mureka
@@ -329,7 +345,7 @@ Hazard H2, `bridge_wind`: a side wind on the climb of the High Road, the open ic
 * The AI picks a route by chance = trait x value x chase x risk: aggressive and strong drivers take the High Road, confident jumpers the Frostfire Leap, drifters the Glacier Cut, risk takers who skip the leap the Lava Vent Bypass, more often when behind; no AI gets speed or grip it does not have. The real-engine expert profile (the legacy bot) takes all three routes every lap
   (3/0 each, lap 95.8 s), the normal and novice profiles stay on the main line. The 12-kart field of `foundation-smoke --difficulties legendary_set --laps 3` (the modern AI) finishes with no recovery and no reset, completes 6 or 7 shortcuts per driver in three laps (every one it entered: 6/6, 7/7), lands 3 or 4 jumps per driver (3/3, 4/4) and is hit by a hazard once in 36 driver laps (the second falling ice, one driver).
 * The chase camera snaps within 30 m and follows jumps (`camera = {snap_distance = 30, jump_follow = 6}`); the Glacier Cut is the one place where walls and a roof come close to the camera: the tunnel is about 9 m wide at the height of the lens (4.9 m) and 8.7 m high.
-* 23 gates (no gate inside a route window), 53 respawns (54 until F05-T11: the one at node 39 was too close to the practice zone of the icefalls), 12 spawn slots. Recovery picks the latest respawn behind the kart in its gate interval and never grants checkpoint credit.
+* 23 gates (no gate inside a route window), 52 respawns (54 until F05-T11: the one at node 39 was too close to the practice zone of the icefalls, 53 until F05-T12: the one at node 195 would lie in the first cinder drift; around the bend 186 and 200 stay), 12 spawn slots. Recovery picks the latest respawn behind the kart in its gate interval and never grants checkpoint credit.
 
 ## Progression and challenges
 

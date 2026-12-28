@@ -169,6 +169,8 @@ def dress(P, ctx):
     from tracks import frostfire_run_dress_life as background
     from tracks import frostfire_run_dress_hop as hop
     hop.shelf_hop(P, ctx)                                        # last too: it moves the nodes of the summit, and nothing that stands there already may move with them (F05-T08)
+    traps.cinders(P, ctx)                                        # last too: the fields, the screes and the gusts of the Cinder Drifts; the barrier at the steam vents is closed again (F05-T12)
+    traps.close_barrier(P, ('steam_vent_1', 'steam_vent_2'))
     background.life_background(P, ctx)                           # the far field moves: the dragon's eyes, avalanches, the plumes of the volcanoes
     return P
 
