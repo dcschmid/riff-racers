@@ -100,6 +100,8 @@ registry,crowd_podium_cheer,crowd,ambience,AMBIENCE,sfx,ui,no,60,1,0.8,assets/au
 registry,grate_hiss,environment,ambience,AMBIENCE,ambience,iron_chorus,no,65,2,0.3,assets/audio/processed/worlds/iron_chorus/grate_hiss.ogg,-32.4,-18.0,-42.8,2,ambience,
 registry,grate_warm,environment,ambience,AMBIENCE,ambience,iron_chorus,no,60,2,0.3,assets/audio/processed/worlds/iron_chorus/grate_warm.ogg,-37.0,-24.0,-47.5,2,ambience,
 registry,grate_sizzle,tires,sfx,SFX,sfx,race,no,70,1,0.4,assets/audio/processed/kart/grate_sizzle.ogg,-28.3,-15.0,-36.3,1,sfx,
+registry,mw_gust_rise,environment,ambience,AMBIENCE,ambience,metal_world_1,no,65,1,0.3,assets/audio/processed/worlds/metal_world_1/gust_rise.ogg,-21.8,-9.5,-32.3,1,ambience,
+registry,mw_gust_blow,environment,ambience,AMBIENCE,ambience,metal_world_1,no,65,1,0.3,assets/audio/processed/worlds/metal_world_1/gust_blow.ogg,-23.4,-8.9,-33.8,1,ambience,
 music_cue,cathedral_of_ash_continuous,music,music,MUSIC,music,music_cathedral_of_ash,yes,,,,assets/audio/processed/music/gaf/w01_03_into_the_cathedral.ogg,,,,1,music,"Der Pegel des Cues kommt aus music_player.lua (Cue-Gain x Gewicht x Mix x Energie x Duck), nicht aus der Registry"
 music_cue,cathedral_of_ash_main,music,music,MUSIC,music,music_cathedral_of_ash,yes,,,,assets/audio/processed/music/gaf/w01_03_into_the_cathedral.ogg,,,,1,music,"Der Pegel des Cues kommt aus music_player.lua (Cue-Gain x Gewicht x Mix x Energie x Duck), nicht aus der Registry"
 music_cue,cathedral_of_ash_preview,music,music,MUSIC,music,music_cathedral_of_ash_preview,no,,,,assets/audio/processed/music/gaf/w01_03_into_the_cathedral.ogg,,,,1,music,"Der Pegel des Cues kommt aus music_player.lua (Cue-Gain x Gewicht x Mix x Energie x Duck), nicht aus der Registry"

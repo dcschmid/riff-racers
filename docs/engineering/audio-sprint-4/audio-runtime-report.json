@@ -15,11 +15,11 @@
   "seam_level_music_db": 6.0,
   "long_resident_bytes": 1048576
  },
- "archive_bytes": 197041976,
- "audio_files": 134,
- "audio_bytes": 38239840,
- "audio_share_of_archive_pct": 19.4,
- "stored_bytes": 38205354,
+ "archive_bytes": 212117780,
+ "audio_files": 136,
+ "audio_bytes": 38294725,
+ "audio_share_of_archive_pct": 18.1,
+ "stored_bytes": 38260239,
  "by_class": {
   "loop": {
    "files": 35,
@@ -28,10 +28,10 @@
    "pcm16_bytes": 24515772
   },
   "one-shot": {
-   "files": 72,
-   "bytes": 791784,
-   "seconds": 48.9,
-   "pcm16_bytes": 4313406
+   "files": 74,
+   "bytes": 846669,
+   "seconds": 53.4,
+   "pcm16_bytes": 4705896
   },
   "music": {
    "files": 10,
@@ -54,24 +54,24 @@
  },
  "resident_sets": {
   "race_cathedral_of_ash": {
-   "files": 131,
-   "bytes": 38032742
+   "files": 133,
+   "bytes": 38087627
   },
   "race_frostfire_run": {
-   "files": 131,
-   "bytes": 38032742
+   "files": 133,
+   "bytes": 38087627
   },
   "race_iron_chorus": {
    "files": 122,
    "bytes": 36929952
   },
   "race_machine_reign": {
-   "files": 131,
-   "bytes": 38032742
+   "files": 133,
+   "bytes": 38087627
   },
   "race_razorline_riot": {
-   "files": 131,
-   "bytes": 38032742
+   "files": 133,
+   "bytes": 38087627
   },
   "shell": {
    "files": 32,
@@ -79,8 +79,8 @@
   }
  },
  "resident_max": {
-  "files": 131,
-  "bytes": 38032742
+  "files": 133,
+  "bytes": 38087627
  },
  "stream_candidates": [
   {

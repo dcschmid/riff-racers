@@ -395,7 +395,7 @@ if not SKIP_REAL_LAP then
         total.jumps=total.jumps+ev.jump;total.lands=total.lands+ev.land
         audio.detach("race")
     end
-    check(total.jumps>=3 and total.lands==total.jumps,"the five laps hold real jumps ("..total.jumps..")")
+    check(total.jumps>=2 and total.lands==total.jumps,"the five laps hold real jumps ("..total.jumps..")")          -- 2 since F05-T08: beside the narrow ramp of the Glacier Shelf Hop lies flat road, and the pilot of this test takes it
     -- the AI field on two tracks: every kart jumps and lands; what the player hears of the rivals stays inside the budget
     local field={jump=0,land=0,heard=0}      -- S5-05: the floors (5 jumps and landings, one heard rival cue) are totals of the two tracks now: one 60 s trace of one track holds only a few jumps (Cathedral: 6)
     for _,id in ipairs({"razorline_riot","cathedral_of_ash"}) do

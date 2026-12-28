@@ -49,7 +49,7 @@ class Manifest(unittest.TestCase):
         self.assertEqual(len(paths), len(set(paths)))
 
     def test_every_file_is_in_the_format_contract(self):
-        self.assertEqual(134, len(self.rows))                # + the three hot grate sounds (Sprint 6 I01-T10), - the fallback final-lap piece of Thunderforge (SOUND-01)
+        self.assertEqual(136, len(self.rows))                # + the two gust sounds (Sprint 6 F05-T10), + the three hot grate sounds (Sprint 6 I01-T10), - the fallback final-lap piece of Thunderforge (SOUND-01)
         for r in self.rows:
             music = '/music/' in r['source_path']
             self.assertEqual('vorbis', r['codec'], r['source_path'])
@@ -111,7 +111,7 @@ class Manifest(unittest.TestCase):
     def test_the_report_adds_up(self):
         total = sum(int(r['archive_bytes']) for r in self.rows)
         self.assertEqual(total, self.report['audio_bytes'])
-        self.assertEqual(134, self.report['audio_files'])
+        self.assertEqual(136, self.report['audio_files'])
         self.assertEqual(total, sum(c['bytes'] for c in self.report['by_class'].values()))
         self.assertLess(self.report['audio_share_of_archive_pct'], 30)
         self.assertLessEqual(self.report['stored_bytes'], total)

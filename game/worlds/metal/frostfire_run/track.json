@@ -3056,8 +3056,7 @@
    "length": 12.0,
    "carry": 5.0,
    "grip": 0.7,
-   "traction": 0.8,
-   "silent": true
+   "traction": 0.8
   }
  ],
  "pulse_lanes": [],

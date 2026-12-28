@@ -17,6 +17,8 @@ QUICK='--quick' in sys.argv
 JOBS=int(sys.argv[sys.argv.index('--jobs')+1]) if '--jobs' in sys.argv else lua_suite.default_jobs()
 # Avoid module name collision with generate.lua function; explicit imported aliases above are local.
 
+ROUTE_VERGE=1.0          # m of a route's deck that may lie beside the asphalt at its two ends (see `inside` below)
+
 def validate(track, registry, root=ROOT, collider_count=None):
     errors=[]
     def need(value,message):
@@ -63,9 +65,12 @@ def validate(track, registry, root=ROOT, collider_count=None):
                 for end,index,key in [(route_points[0],entry,'start_lane'),(route_points[-1],exit,'end_lane')]:
                     p=points[index-1]
                     # a route starts on the road's centre line, or in the lane it declares (`start_lane`, Frostfire Run: the lane on the outside of the bend it cuts off) and then the whole deck lies inside the road.
+                    # Its outermost metre (ROUTE_VERGE, the strip of a corridor's own raised edge) may lie on the shoulder, the level ground between the asphalt and the barrier (Sprint 6 F05-T06, the Lava Vent
+                    # Bypass, which leaves a road that was not widened for it).
                     # It ends in the lane it started in, or in the one it declares (`end_lane`, Sprint 6 C03-T15, Cathedral: both cuts merge on the outer lane, not in the middle of the traffic).
                     lane=abs(route.get(key,route.get('start_lane',0)))
-                    inside=lane==0 or lane+route['width']/2<=(p.get('width') or track.get('width',0))/2
+                    verge=min(ROUTE_VERGE,p.get('shoulder',track.get('shoulder',0)))
+                    inside=lane==0 or lane+route['width']/2<=(p.get('width') or track.get('width',0))/2+verge
                     need(inside and abs(math.hypot(end['x']-p['x'],end['z']-p['z'])-lane)<(.1 if lane==0 else .3),f'{name}: disconnected route endpoint')
                     need(abs(end['y']-p.get('y',0))<.1,f'{name}: route endpoint height differs from the main road')
                 main=sum(math.hypot(b['x']-a['x'],b['z']-a['z']) for a,b in zip(points[entry-1:exit],points[entry:exit]))

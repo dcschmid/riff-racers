@@ -96,6 +96,20 @@ Use: Hot grate sizzle
 Source: https://freesound.org/people/rabban625/sounds/436470/
 License file: licenses/audio/CC0-1.0.txt
 
+Storm_Boelo_Heavy_Wind_Gusts_3
+Creator: SignatureSoundsOrg
+License: CC0-1.0
+Use: Ice bridge gust
+Source: https://freesound.org/people/SignatureSoundsOrg/sounds/876000/
+License file: licenses/audio/CC0-1.0.txt
+
+Window moans howl winter cold 60km gusts 77mel 181017.wav
+Creator: TRP
+License: CC0-1.0
+Use: Ice bridge gust, warning
+Source: https://freesound.org/people/TRP/sounds/573194/
+License file: licenses/audio/CC0-1.0.txt
+
 industrial steam pipes hiss hum.flac
 Creator: kyles
 License: CC0-1.0

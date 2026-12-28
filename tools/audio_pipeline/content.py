@@ -111,11 +111,12 @@ def check_profile(root,path,sounds):
     free=world.get('cue_free')
     if free is not None:
         names={'press':('structure_creak','press_thud'),'piston':('steam_vent',),'steam':('steam_vent',),'flame':('spark_zap','steam_vent'),'arc':('spark_zap',),'hammer':('metal_clank',),'swing':('bell_toll',),
-               'grate':('grate_warm','grate_hiss')}          # a hot grate (Sprint 6 I01-T10): its own sizzle (ambience.lua set_name)
+               'grate':('grate_warm','grate_hiss'),'gust':('gust_rise','gust_blow')}          # a hot grate (Sprint 6 I01-T10): its own sizzle (ambience.lua set_name)
         used=set()
         for h in track.get('timed_hazards',[]):
             if h.get('silent'):continue          # the later rows of the Thermal Vent Sequence (F05-T09): the first one speaks (ambience.lua)
             if h['kind']=='grate' and h.get('cue')=='thermal':h=dict(h,kind='burst',cue='flame')          # it keeps the flame set of the lava vents (ambience.lua set_name)
+            if h['kind']=='grate' and h.get('cue')=='icewind':h=dict(h,kind='burst',cue='gust')          # the Ice Bridge Winds (F05-T10) have a set of their own
             if (h['kind']=='grate' and h.get('cue') in ('fog','drips','wind','heat')) or (h['kind']=='gate' and h.get('cue')=='organ'):continue          # Stage Fog (C03-T10), Stone Drips (C03-T12) and the Organ Shutters (C03-T11) are silent (ambience.lua hazard_cues)
             used|=set(names['swing' if h['kind']=='swing' else 'hammer' if h['kind']=='sweep' and h.get('cue')=='hammer' else 'grate' if h['kind']=='grate' and h.get('cue') not in ('forge','gravel','rivets','steam') else 'press' if (h['kind'] in ('press','sweep') or h.get('cue') in ('forge','gravel','rivets')) else (h.get('cue') or 'steam') if h['kind']=='burst' or h.get('cue')=='steam' else 'piston'])
         if not isinstance(free,list) or not all(isinstance(n,str) for n in free):errors.append('invalid ambience cue_free')

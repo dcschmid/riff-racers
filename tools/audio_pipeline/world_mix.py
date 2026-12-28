@@ -253,10 +253,11 @@ def masked_layers(world, sounds=None, assets=None, wind=0.0):
 
 def voice(h):
     """The hazard as the sound sees it (ambience.lua hazard_cues / set_name), or None when it is `silent`. The Thermal Vent Sequence (Frostfire Run, Sprint 6 F05-T09) is a surface (`grate`, cue `thermal`) with the
-    flame set of the lava vents it replaced; only its first row speaks."""
+    flame set of the lava vents it replaced; only its first row speaks. The Ice Bridge Winds (F05-T10, cue `icewind`) have a set of their own, `gust`."""
     if h.get('silent'):
         return None
-    return dict(h, kind='burst', cue='flame') if h['kind'] == 'grate' and h.get('cue') == 'thermal' else h
+    own = {'thermal': 'flame', 'icewind': 'gust'}.get(h.get('cue')) if h['kind'] == 'grate' else None
+    return dict(h, kind='burst', cue=own) if own else h
 
 
 def cue_events(world, track, name, horizon=120.0):
@@ -352,7 +353,7 @@ def zone_of_node(track, node):
 
 def hazard_cues(track, world=None):
     """The cue sounds the hazards of each zone use (ambience.lua CUES and cue_set): zone -> {cue sound name}."""
-    sets = {'press': ('structure_creak', 'press_thud'), 'piston': ('steam_vent',), 'steam': ('steam_vent',), 'flame': ('spark_zap', 'steam_vent'), 'arc': ('spark_zap',), 'hammer': ('metal_clank',)}
+    sets = {'press': ('structure_creak', 'press_thud'), 'piston': ('steam_vent',), 'steam': ('steam_vent',), 'flame': ('spark_zap', 'steam_vent'), 'arc': ('spark_zap',), 'hammer': ('metal_clank',), 'gust': ('gust_rise', 'gust_blow')}
     out = {}
     for h in filter(None, map(voice, track.get('timed_hazards', []))):
         if (h['kind'] == 'grate' and h.get('cue') in ('fog', 'drips', 'wind', 'heat')) or (h['kind'] == 'gate' and h.get('cue') == 'organ'):          # Stage Fog (C03-T10), Stone Drips (C03-T12) and the Organ Shutters (C03-T11) are silent
@@ -378,7 +379,8 @@ def hazard_cues(track, world=None):
 
 
 HAZARD_CUE_LEVELS = {'press': {'telegraph': ('structure_creak', .9), 'extended': ('press_thud', 1.2)}, 'piston': {'strike': ('steam_vent', 1.1)}, 'steam': {'telegraph': ('steam_vent', .45), 'strike': ('steam_vent', 1.2)},
-                     'flame': {'telegraph': ('spark_zap', .4), 'strike': ('steam_vent', 1.05)}, 'arc': {'telegraph': ('spark_zap', .5), 'strike': ('spark_zap', 1.3)}, 'hammer': {'telegraph': ('metal_clank', 1), 'strike': ('metal_clank', .7)}, 'grate': {'telegraph': ('grate_warm', .8), 'strike': ('grate_hiss', 1.1)}}    # ambience.lua CUES
+                     'flame': {'telegraph': ('spark_zap', .4), 'strike': ('steam_vent', 1.05)}, 'arc': {'telegraph': ('spark_zap', .5), 'strike': ('spark_zap', 1.3)}, 'hammer': {'telegraph': ('metal_clank', 1), 'strike': ('metal_clank', .7)}, 'grate': {'telegraph': ('grate_warm', .8), 'strike': ('grate_hiss', 1.1)},
+                     'gust': {'telegraph': ('gust_rise', 1), 'strike': ('gust_blow', 1)}}    # ambience.lua CUES
 
 
 def cue_levels(world, track):

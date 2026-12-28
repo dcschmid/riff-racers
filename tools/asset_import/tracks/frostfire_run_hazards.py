@@ -38,8 +38,7 @@ STEAM = dict(kind='burst', cue='steam', period=round(10 * BEAT, 3), telegraph=ro
 HEAT = dict(kind='grate', cue='heat', period=round(10 * BEAT, 3), telegraph=round(2.5 * BEAT, 3), strike=.25, extended=1.7, retract=.25, creep=.9, length=9.0, grip=.5, traction=.25, lat=3.5, speed=.5)
 # The gust on the High Road (F05-T10). `side` -1: the wind comes from the driver's right and carries to the left; `carry` m/s sideways at full strength; `open` rad: how far the streamers lift. It takes no steering, no top speed and
 # caps no side force: those three are what a driver needs to come back. 14 beats, a cycle no other hazard of the lap has.
-WIND = dict(kind='grate', cue='icewind', period=round(14 * BEAT, 3), telegraph=round(4 * BEAT, 3), strike=.4, extended=1.2, retract=.4, creep=.9, open=1.35, length=12.0, carry=5.0, grip=.7, traction=.8,
-            silent=True)          # the wind of the frozen lake is the bed of this zone already; the warning is light and motion
+WIND = dict(kind='grate', cue='icewind', period=round(14 * BEAT, 3), telegraph=round(4 * BEAT, 3), strike=.4, extended=1.2, retract=.4, creep=.9, open=1.35, length=12.0, carry=5.0, grip=.7, traction=.8)          # it speaks for itself (ambience.lua, cue set `gust`)
 WIND_AT = 60.4               # chord metres of the middle of the field: on the straight climb, which the driver sees whole from the fork, and 11 m before the crest where the deck turns
 WIND_FROM, WIND_TO = .4, 4.0         # metres to the left of the middle: from beside the line to the edge of the deck. A kart whose middle is on the right of the line is never in it (its footprint adds .43 m)
 HEAT_WIDTH = 4.0             # of the 8 m of the lane: exactly one half, the other half is never hot

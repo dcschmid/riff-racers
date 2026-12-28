@@ -214,6 +214,24 @@
       ]
     },
     {
+      "id": "gust_storm",
+      "name": "Storm_Boelo_Heavy_Wind_Gusts_3",
+      "type": "SOUND EFFECTS",
+      "usage": "Ice bridge gust",
+      "packs": [
+        "audio-gust-876000"
+      ]
+    },
+    {
+      "id": "gust_window",
+      "name": "Window moans howl winter cold 60km gusts 77mel 181017.wav",
+      "type": "SOUND EFFECTS",
+      "usage": "Ice bridge gust, warning",
+      "packs": [
+        "audio-gust-573194"
+      ]
+    },
+    {
       "id": "steam",
       "name": "industrial steam pipes hiss hum.flac",
       "type": "SOUND EFFECTS",

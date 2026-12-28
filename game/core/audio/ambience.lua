@@ -32,7 +32,7 @@ function M.emitter_spatial(player,e)
     return M.spatial(player,position,radius)
 end
 -- One-shot cues of the timed hazards, read from the same race clock as their visuals: a falling block creaks as it starts to shake and thuds when it lands, a gargoyle
--- hisses as its jet strikes, a bell tolls every time its pendulum swings through the lowest point. Only hazards within HAZARD_RANGE metres of the kart are heard.
+-- hisses as its jet strikes, a bell tolls every time its pendulum swings through the lowest point. Only hazards within HAZARD_RANGE metres of the kart are heard (a cue set may name a wider `range`; the music gives way to a warning within the same 60 m for all of them).
 -- (`state.on_cue(hazard id, stage, sound id, gain, started)` is the development recorder's hook, racing.audio_state=1: session.lua prints one AUDIO_CUE line for every cue; nil in normal play.)
 local HAZARD_RANGE=120
 -- The cues are named without a prefix; every world plays the entry of ITS OWN bank (cue_sound): `mw_<name>` in the metal_world_1 worlds, `<name>` in Iron Chorus. (Until the fix of S4-14 the
@@ -40,7 +40,9 @@ local HAZARD_RANGE=120
 -- requests a race.)
 local CUES={press={telegraph={"structure_creak",.9},extended={"press_thud",1.2}},piston={strike={"steam_vent",1.1}},
     steam={telegraph={"steam_vent",.45},strike={"steam_vent",1.2}},flame={telegraph={"spark_zap",.4},strike={"steam_vent",1.05}},arc={telegraph={"spark_zap",.5},strike={"spark_zap",1.3}},
-    hammer={telegraph={"metal_clank",1},strike={"metal_clank",.7}},grate={telegraph={"grate_warm",.8},strike={"grate_hiss",1.1}}}      -- a burst hazard: a short hiss (a crackle of sparks for the arc and the flame's warning)
+    hammer={telegraph={"metal_clank",1},strike={"metal_clank",.7}},grate={telegraph={"grate_warm",.8},strike={"grate_hiss",1.1}},
+    -- (F05-T10) a gust rises while it warns and falls over the road as it strikes; it is heard from further off (`range`), a kart that will be in it is 50 to 70 m away when the warning starts
+    gust={range=200,telegraph={"gust_rise",1},strike={"gust_blow",1}}}      -- a burst hazard: a short hiss (a crackle of sparks for the arc and the flame's warning)
 -- The registered id of a cue name for a bank, or nil when the bank has none (such a cue is then skipped without a request).
 function M.cue_sound(bank,name)
     for _,id in ipairs({name,"mw_"..name}) do
@@ -53,6 +55,7 @@ end
 -- stage jets play cue-free on a 10-beat cycle: rule R11), a scaffold sweep (I01-T11) is a press, everything else that is not a swing is a piston.
 local function set_name(h)
     if h.kind=="grate" and h.cue=="thermal" then return "flame" end          -- the Thermal Vent Sequence of Frostfire Run (Sprint 6 F05-T09): a surface since then, its first row still crackles and hisses like the lava vents it replaced
+    if h.kind=="grate" and h.cue=="icewind" then return "gust" end          -- the Ice Bridge Winds of Frostfire Run (Sprint 6 F05-T10): the wind rises while it warns and falls over the deck as it strikes
     if h.kind=="grate" and h.cue=="steam" then return "steam" end          -- the steam vents of Thunderforge (Sprint 6 T04-T10) are a surface since then, they still hiss like the burst they were
     if h.kind=="grate" then return (h.cue=="forge" or h.cue=="gravel" or h.cue=="rivets") and "press" or "grate" end          -- a Forge Grate (I01-T12) creaks while it starts to tremble and thuds as it shakes, like a press; a Gravel field (R02-T10) creaks while it warns and thuds as the load lands, the same set
     if h.kind=="burst" then return h.cue or "steam" end
@@ -72,9 +75,9 @@ local function hazard_cues(state,session)
     -- alternate (Thunderforge) names them: in a field of five presses the cooldown is what keeps the creak from being a drone.
     local free=state.cue_free
     for _,h in ipairs(track.timed_hazards) do
-        local node=track.points[h.node]
+        local node=h.route and h.x and h or track.points[h.node]          -- a hazard on a route sounds from its own place: the road node beside it can be 30 m away
         local memory=state.hazards[h.id] or {};state.hazards[h.id]=memory
-        local gain,pan=M.spatial(p,node,HAZARD_RANGE)
+        local gain,pan=M.spatial(p,node,CUES[set_name(h)].range or HAZARD_RANGE)
         if h.kind=="swing" and not h.telegraph then
             local angle=gimmicks.swing_angle(h,t)
             local over=overrides and overrides.swing and overrides.swing.swing          -- the profile's own sound and level for the toll (S4-24: the Cathedral's bell rings 4.6 s on a period of 3.2 s and rose the engine's bands by 3.6 dB)
@@ -106,7 +109,7 @@ local function hazard_cues(state,session)
                     local played=audio.play_world(sound_id,{gain=math.min(1.5,level*gain),pan=pan,no_cooldown=free and free[name] or nil})
                     if state.on_cue then state.on_cue(h.id,stage,sound_id,math.min(1.5,level*gain),played~=nil) end
                 end
-                if stage=="telegraph" and gain>.25 then audio.music_hook("duck",{seconds=.6,cause="telegraph"}) end
+                if stage=="telegraph" and (CUES[set_name(h)].range and M.spatial(p,node,HAZARD_RANGE) or gain)>.25 then audio.music_hook("duck",{seconds=.6,cause="telegraph"}) end
             end
             memory.stage=stage
         end

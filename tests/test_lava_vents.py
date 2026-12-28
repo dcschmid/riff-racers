@@ -11,6 +11,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools' / 'validation'))
 import expanded  # noqa: E402
+import validate  # noqa: E402
 
 WORLD = ROOT / 'game/worlds/metal/frostfire_run'
 TRACK = json.loads((WORLD / 'track.json').read_text())
@@ -57,6 +58,18 @@ class VentRoute(unittest.TestCase):
             self.assertGreater(near, 12, 'the bypass runs into ' + other['id'])
         pit = TRACK['pitlane']
         self.assertGreater(pit['entry_node'], ROUTE['exit_node'], 'the pit lane lies elsewhere')
+
+    def test_the_deck_is_joined_to_the_road_and_the_validator_knows_where_that_ends(self):
+        def broken(**change):
+            track = copy.deepcopy(TRACK); route = next(r for r in track['shortcuts'] if r['id'] == ROUTE['id']); road = track['points'][ROUTE['node'] - 1]
+            for key, value in change.items():
+                (road if key in ('shoulder', 'road_width') else route)[key.replace('road_', '')] = value
+            return [e for e in validate.validate(track, {'packs': []}) if 'disconnected route endpoint' in e]
+        self.assertEqual([], broken(), 'the outer metre of the deck, its raised edge, may lie on the shoulder')
+        self.assertEqual(1, len(broken(width=8.2)), 'the merge has no more room: a deck that lies further out is not joined to its road')
+        self.assertEqual(1, len(broken(road_width=18.8)), 'the road under the fork is too narrow')
+        self.assertEqual(1, len(broken(shoulder=0)), 'no shoulder, no ground: the whole deck has to lie on the asphalt')
+        self.assertEqual(2, len(broken(start_lane=-5.5)), 'the route has to start and end in the lane it declares')
 
     def test_the_modules_stand_on_the_line(self):
         for name, count in (('ff-vent-causeway', 1), ('ff-lava-kettle', 1), ('ff-vent-heat', 2)):

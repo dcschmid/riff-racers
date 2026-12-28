@@ -989,6 +989,28 @@
     "true_peak_db": -8.689885686094543,
     "quality": 6
   },
+  "assets/audio/processed/worlds/metal_world_1/gust_blow.wav": {
+    "output": "assets/audio/processed/worlds/metal_world_1/gust_blow.ogg",
+    "source_sha256": "1266a05251c9cf4d0a877428255293a2042f985cf4c3eac328f5f095ac63bdf1",
+    "sha256": "c578d74fa361fb8bfb37d80207cd64c8c20dfd09be438adfaa880dcce72f8e80",
+    "duration": 2.5,
+    "sample_rate": 44100,
+    "channels": 1,
+    "bytes": 30201,
+    "true_peak_db": -9.030905875900178,
+    "quality": 6
+  },
+  "assets/audio/processed/worlds/metal_world_1/gust_rise.wav": {
+    "output": "assets/audio/processed/worlds/metal_world_1/gust_rise.ogg",
+    "source_sha256": "b1855b2899a76457e1994a2ec911c48ce6355a06ce1d24dd204fcfed0231d44a",
+    "sha256": "edc792880fc81dbd4935c9b32301a056c2ffb186cd0bd0123c36e3205be18b5d",
+    "duration": 1.95,
+    "sample_rate": 44100,
+    "channels": 1,
+    "bytes": 24748,
+    "true_peak_db": -9.415581106737292,
+    "quality": 6
+  },
   "assets/audio/processed/worlds/metal_world_1/machinery_hard.wav": {
     "output": "assets/audio/processed/worlds/metal_world_1/machinery_hard.ogg",
     "source_sha256": "f2951163628871e4f532f1680825ac19ca80e3fb543d901f938968fedd317195",

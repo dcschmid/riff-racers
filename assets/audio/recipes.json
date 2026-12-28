@@ -1503,6 +1503,46 @@
     }
   },
   {
+    "output": "assets/audio/processed/worlds/metal_world_1/gust_rise.wav",
+    "synth": "riff",
+    "voice": "gust_rise",
+    "duration": 1.95,
+    "loop": false,
+    "layers": [
+      {
+        "source": "assets/audio/source/freesound/573194_97550-hq.mp3"
+      },
+      {
+        "source": "assets/audio/source/freesound/876000_19205925-hq.mp3"
+      }
+    ],
+    "peak_db": -9.5,
+    "approved_from": {
+      "ledger": "docs/engineering/audio-sprint-4/listening-approvals.json",
+      "set": "f05-t10-listening-1"
+    }
+  },
+  {
+    "output": "assets/audio/processed/worlds/metal_world_1/gust_blow.wav",
+    "synth": "riff",
+    "voice": "gust_blow",
+    "duration": 2.5,
+    "loop": false,
+    "layers": [
+      {
+        "source": "assets/audio/source/freesound/573194_97550-hq.mp3"
+      },
+      {
+        "source": "assets/audio/source/freesound/876000_19205925-hq.mp3"
+      }
+    ],
+    "peak_db": -8.9,
+    "approved_from": {
+      "ledger": "docs/engineering/audio-sprint-4/listening-approvals.json",
+      "set": "f05-t10-listening-1"
+    }
+  },
+  {
     "output": "assets/audio/processed/worlds/iron_chorus/grate_hiss.wav",
     "duration": 1.6,
     "layers": [

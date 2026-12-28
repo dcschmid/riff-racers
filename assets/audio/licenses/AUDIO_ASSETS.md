@@ -304,6 +304,36 @@ Runtime outputs:
 - assets/audio/processed/worlds/iron_chorus/grate_warm.ogg (processed WAV preserved: assets/audio/processed/worlds/iron_chorus/grate_warm.wav)
 - assets/audio/processed/kart/grate_sizzle.ogg (processed WAV preserved: assets/audio/processed/kart/grate_sizzle.wav)
 
+## Storm_Boelo_Heavy_Wind_Gusts_3
+
+Creator: SignatureSoundsOrg — Freesound
+Source: https://freesound.org/people/SignatureSoundsOrg/sounds/876000/
+Acquired: https://cdn.freesound.org/previews/876/876000_19205925-hq.mp3
+License: CC0-1.0
+Original name: Storm_Boelo_Heavy_Wind_Gusts_3
+Obtained file: assets/audio/source/freesound/876000_19205925-hq.mp3
+SHA256: `568fcadaec0770c99e247f36476c71fcb08073081d51b1df473cb62d01ef1890`
+Modifications: mono conversion, 44.1 kHz resampling, segment trim, bandpass EQ, gain staging, soft saturation, pitch/layering and fades; loops use raised-cosine overlap. Exact parameters in recipes.json.
+No archive members.
+Runtime outputs:
+- assets/audio/processed/worlds/metal_world_1/gust_rise.ogg (processed WAV preserved: assets/audio/processed/worlds/metal_world_1/gust_rise.wav)
+- assets/audio/processed/worlds/metal_world_1/gust_blow.ogg (processed WAV preserved: assets/audio/processed/worlds/metal_world_1/gust_blow.wav)
+
+## Window moans howl winter cold 60km gusts 77mel 181017.wav
+
+Creator: TRP — Freesound
+Source: https://freesound.org/people/TRP/sounds/573194/
+Acquired: https://cdn.freesound.org/previews/573/573194_97550-hq.mp3
+License: CC0-1.0
+Original name: Window moans howl winter cold 60km gusts 77mel 181017.wav
+Obtained file: assets/audio/source/freesound/573194_97550-hq.mp3
+SHA256: `008afa34525cc1fe3bd0833883bb2634b972c5f73d3b3d49af23faab62e4572c`
+Modifications: mono conversion, 44.1 kHz resampling, segment trim, bandpass EQ, gain staging, soft saturation, pitch/layering and fades; loops use raised-cosine overlap. Exact parameters in recipes.json.
+No archive members.
+Runtime outputs:
+- assets/audio/processed/worlds/metal_world_1/gust_rise.ogg (processed WAV preserved: assets/audio/processed/worlds/metal_world_1/gust_rise.wav)
+- assets/audio/processed/worlds/metal_world_1/gust_blow.ogg (processed WAV preserved: assets/audio/processed/worlds/metal_world_1/gust_blow.wav)
+
 The engine source currently carries CC0; the creator explicitly replaced an earlier incompatible sample with public-domain material. Only current loop_0.wav is used.
 
 ## Original project soundtrack

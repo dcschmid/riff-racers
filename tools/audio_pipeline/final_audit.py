@@ -207,6 +207,8 @@ def license_rule(source, inv, approved, music=None, riff=None):
         return a['license_ref'], gen, 'approved-assets.csv'
     if source.endswith(('worlds/iron_chorus/grate_hiss.ogg', 'worlds/iron_chorus/grate_warm.ogg', 'kart/grate_sizzle.ogg')):
         return 'L38', 'recipes.json cut of Freesound 436470 (Sprint 6 I01-T10, the Hot Grates)', 'recipes.json + registry.json pack audio-grate-436470'
+    if source.endswith(('metal_world_1/gust_rise.ogg', 'metal_world_1/gust_blow.ogg')):
+        return 'L39', 'riff_voices.py cut of Freesound 876000 and 573194 (Sprint 6 F05-T10, the Ice Bridge Winds)', 'recipes.json synth riff + registry.json packs audio-gust-876000, audio-gust-573194'
     if riff and source in riff:
         parts = sorted({l['source'].rsplit('/', 1)[-1] for l in riff[source].get('layers', [])})
         return 'L34', 'riff_voices.py %s' % riff[source]['voice'], 'recipes.json synth riff: computed by the project' + (', with CC0 parts of ' + ', '.join(parts) if parts else '')
@@ -241,7 +243,10 @@ def ear_status(source, approved, inv, kerb_ok, music=None, riff=None):
     if master and master.get('review_status') == 'reviewed':
         return 'owner approved (music.json reviewed)'
     if riff and source in riff:
-        return 'owner approved 2026-12-23 (listening-approvals.json, set %s)' % riff[source]['approved_from']['set']
+        name = riff[source]['approved_from']['set']; given = [a for a in json.loads(LISTENING.read_text())['approvals'] if name in a['scope']]
+        if given and given[0].get('status') == 'provisional':
+            return 'provisional: built in on the owner\'s order of %s, hearing not confirmed (listening-approvals.json, set %s)' % (given[0]['date'], name)
+        return 'owner approved %s (listening-approvals.json, set %s)' % (given[0]['date'], name) if given else 'not heard: the owner has not chosen yet (set %s)' % name
     if source.endswith('surface_kerb.ogg'):
         return 'owner approved, provisional (kerb-candidates.json: owner_approved_provisional)' if kerb_ok else 'not heard'
     row = inv.get(source)
@@ -255,7 +260,7 @@ def ear_status(source, approved, inv, kerb_ok, music=None, riff=None):
 LICENSE_TEXT = {
     'L20': ['docs/audio-production/licenses/ace-step-MIT.txt', 'docs/audio-production/licenses/GENERATED_OUTPUTS.md'], 'L21': ['docs/audio-production/licenses/stable-audio-community.txt'],
     'L30': ['assets/audio/licenses/CC0-1.0.txt'], 'L31': ['assets/audio/licenses/CC0-1.0.txt'], 'L32': ['assets/audio/licenses/kenney-impact.txt'], 'L34': ['assets/audio/licenses/CC0-1.0.txt'],
-    'L36': ['assets/audio/licenses/CC0-1.0.txt'], 'L37': ['assets/audio/licenses/CC0-1.0.txt'], 'L38': ['assets/audio/licenses/CC0-1.0.txt'],
+    'L36': ['assets/audio/licenses/CC0-1.0.txt'], 'L37': ['assets/audio/licenses/CC0-1.0.txt'], 'L38': ['assets/audio/licenses/CC0-1.0.txt'], 'L39': ['assets/audio/licenses/CC0-1.0.txt'],
 }
 
 

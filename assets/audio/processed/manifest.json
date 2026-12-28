@@ -894,5 +894,21 @@
     "recipe_sha256": "c7939034bb4d1141ae84d8f4289572b21275e9ddab51219150bc5b75d185f4b0",
     "processor_sha256": "2b1f0b48a1b765ddcb9251eb2c6e8c48fac17e32397b366bedee27e428e581a8",
     "sha256": "201e52063bbc3dfec9d66a3aba4e37c0e83b35f46d179c091c0482a3701950f7"
+  },
+  "assets/audio/processed/worlds/metal_world_1/gust_rise.wav": {
+    "duration": 1.95,
+    "peak_db": -9.50000000829602,
+    "rms_db": -21.827006241856242,
+    "recipe_sha256": "b6f1304be8f78c616f64175b6661cb7956a62ee88a551f718c6d804a53933b01",
+    "processor_sha256": "2b1f0b48a1b765ddcb9251eb2c6e8c48fac17e32397b366bedee27e428e581a8",
+    "sha256": "b1855b2899a76457e1994a2ec911c48ce6355a06ce1d24dd204fcfed0231d44a"
+  },
+  "assets/audio/processed/worlds/metal_world_1/gust_blow.wav": {
+    "duration": 2.5,
+    "peak_db": -8.900000007879346,
+    "rms_db": -23.37016187670885,
+    "recipe_sha256": "65c25f545674d58879c1ea741cd8eb82353d970e1ae69003f191dbab49335484",
+    "processor_sha256": "2b1f0b48a1b765ddcb9251eb2c6e8c48fac17e32397b366bedee27e428e581a8",
+    "sha256": "1266a05251c9cf4d0a877428255293a2042f985cf4c3eac328f5f095ac63bdf1"
   }
 }

@@ -298,7 +298,7 @@ Hazard H2, `bridge_wind`: a side wind on the climb of the High Road, the open ic
 * **Race AI**: does not know the wind and needs no rule: its line runs beside the field.
 * **Free line**: the Low Road never feels the wind, at no width.
 * **Tests**: `tests/frostfire_winds.lua`, `tests/test_bridge_winds.py`, `check_icewind` in `tools/validation/expanded.py`, `tests/hazard_contract.lua`, `tests/frostfire_world.lua`.
-* **Silent** so far: the hazard has no sound of its own (`silent`).
+* **Sound**: cue set `gust` (`ambience.lua`): `mw_gust_rise` howls up while it warns, `mw_gust_blow` falls over the deck with the strike, 1.7 s later. Both sound from the field itself, not from the road beside it, and carry 200 m (other hazards 120 m), because the kart that will meet the gust is 50 to 70 m away when the warning starts. Two CC0 recordings (L39), mixed in `riff_voices.py`. On the Low Road the gust is a faint wind in the background.
 
 ## Audio
 

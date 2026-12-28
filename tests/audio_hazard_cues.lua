@@ -25,6 +25,7 @@ local function cue_names(hazard)
     if hazard.kind=="grate" and hazard.cue=="thermal" then return {"spark_zap","steam_vent"} end          -- its first row keeps the flame set of the lava vents
     if hazard.kind=="grate" and (hazard.cue=="fog" or hazard.cue=="drips") then return {} end          -- Stage Fog (C03-T10) and Stone Drips (C03-T12) are silent: no free cue in the Cathedral's bank (ambience.lua hazard_cues)
     if hazard.kind=="grate" and hazard.cue=="wind" then return {} end          -- the wind of the Stormwalk Connector (T04-T06) is silent: the storm is the bed of the bridge zone already
+    if hazard.kind=="grate" and hazard.cue=="icewind" then return {"gust_rise","gust_blow"} end          -- the Ice Bridge Winds (F05-T10): a set of their own
     if hazard.kind=="grate" and hazard.cue=="heat" then return {} end          -- the heat fields of the Lava Vent Bypass (F05-T06) warn with light: the crackle and the hiss of the bank belong to the lava vents before them
     if hazard.kind=="gate" and hazard.cue=="organ" then return {} end          -- the Organ Shutters (C03-T11) are silent too: a pair that closes on one beat cannot share a cue-free sound (rule R11)
     if hazard.kind=="swing" and not hazard.telegraph then return {"bell_toll"} end          -- a held hammer (a swing with a telegraph) uses the press cues
@@ -170,6 +171,31 @@ do
         if c.id=="mw_structure_creak" then creak=creak+1;check(math.abs(c.gain-.65)<1e-6,"the creak accent at the default .65 "..c.gain) end
     end
     check(bell>=1 and creak>=1,"both accents came in 90 s ("..bell.." bells, "..creak.." creaks)")
+end
+
+-- 4. the Ice Bridge Winds (Sprint 6 F05-T10): the gust rises with the warning and falls over the deck with the strike, from its own place on the route, and it is heard further off than the other hazards ----------------
+do
+    local track=require "game.worlds.metal.frostfire_run.track"
+    local wind;for _,h in ipairs(track.timed_hazards) do if h.id=="bridge_wind" then wind=h end end
+    check(wind and wind.route=="high_road" and not wind.silent,"the wind lies on the High Road and speaks")
+    local function heard(x,z)          -- {id,gain,time} of the cues and the number of ducks in one period
+        local list,ducks,session={},0,{mode="solo",clock={time=0},zone={1},karts={{x=x,y=8,z=z,yaw=0,vx=0,vz=0}},world={audio={bank="metal_world_1",fade_seconds=.5,global_layers={},zones={},emitters={},accents={}}},
+            track={art_zones={{id="split"}},points=track.points,timed_hazards={wind}}}
+        local state=ambience.new(session);state.bank="metal_world_1"
+        local play,hook=audio.play_world,audio.music_hook
+        audio.play_world=function(id,options) list[#list+1]={id=id,gain=options.gain,time=session.clock.time};return {} end
+        audio.music_hook=function(name) if name=="duck" then ducks=ducks+1 end end
+        for _=1,math.floor(wind.period*60+.5) do session.clock.time=session.clock.time+DT;ambience.step(state,session,DT) end
+        audio.play_world,audio.music_hook=play,hook
+        return list,ducks
+    end
+    local at,ducks=heard(wind.x,wind.z)
+    check(#at==2 and at[1].id=="mw_gust_rise" and at[2].id=="mw_gust_blow","one rise and one blow in a period")
+    check(math.abs(at[2].time-at[1].time-wind.telegraph)<2*DT,"the blow comes with the strike, "..wind.telegraph.." s after the rise began")
+    check(math.abs(at[1].gain-1)<1e-6 and ducks==1,"full level at the field itself, not at the road node beside it")
+    local far,none=heard(wind.x+100,wind.z)
+    check(#far==2 and math.abs(far[1].gain-.25)<1e-6 and none==0,"heard at 100 m, a quarter of the level, and the music does not give way there")
+    check(#heard(wind.x+200,wind.z)==0,"and not at 200 m")
 end
 
 print("AUDIO HAZARD CUES PASS: "..checks.." checks"..(SKIP_REAL_LAP and " (no real lap)" or " incl. a real lap on Iron Chorus"))

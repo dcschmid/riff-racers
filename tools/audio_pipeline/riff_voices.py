@@ -367,9 +367,13 @@ CHEER, CONCERT, CLAPPING = '397434_4019029', '645337_10678144', '678542_14787385
 def recording(name): return dict(source=FREESOUND % name)
 
 
-def crowd(name, start, seconds, rise_, fall_):             # a piece of a recorded audience, faded in and out
+def tape(name, start, end):                                # a piece of a recording, as it is
     raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', str(ROOT / (FREESOUND % name)), '-ac', '1', '-ar', str(SR), '-f', 's16le', '-'], stdout=subprocess.PIPE, check=True).stdout
-    x = np.frombuffer(raw, '<i2')[int(start * SR):int((start + seconds) * SR)] / 32768; t = np.arange(len(x)) / SR
+    return np.frombuffer(raw, '<i2')[int(start * SR):int(end * SR)] / 32768
+
+
+def crowd(name, start, seconds, rise_, fall_):             # a piece of a recorded audience, faded in and out
+    x = tape(name, start, start + seconds); t = np.arange(len(x)) / SR
     return hp(x * np.minimum(1, t / rise_) * np.minimum(1, (seconds - t) / fall_).clip(0), 180)
 
 
@@ -448,6 +452,36 @@ def solo_success(): return room(mix(1.7, (0, 1, crowd(CHEER, 2.2, 1.6, .05, .9))
 def shortcut_discovery():                                  # a metal gate gives way, air rushes through, somebody saw it
     gate = mix(.6, (0, 1, kenney('impactMetal_heavy_001', .62)), (0, .7, strike(230, .6, 134, 11)))
     return room(mix(1.15, (0, 1, gate), (.12, .8, fall(.9, 2600, 350, 135)), (.1, .4, crowd(CLAPPING, 11.7, .95, .2, .5))), d=.25, wet=.2, tail=.2)
+
+
+# ------------------------------------------------------------------------------------------------ the Ice Bridge Winds of Frostfire Run (Sprint 6 F05-T10): the wind rises while it warns, then it falls over the deck
+STORM, WINDOW = '876000_19205925', '573194_97550'          # a storm in the open, broad; the moan of the wind at a window, one tone
+GUST_RISE, GUST_BLOW, STRIKE = 1.95, 2.5, 1.714            # seconds; the strike comes STRIKE s after the warning starts, the rise dies away under the first moment of the blow
+
+
+def swell(x, up, down, power=1.0):                         # in over `up` s, out over the last `down` s
+    t = np.arange(len(x)) / SR
+    return x * np.clip(t / up, 0, 1) ** power * (.5 - .5 * np.cos(np.pi * np.clip((len(x) / SR - t) / down, 0, 1)))
+
+
+def gale(name, start, seconds, low, up, down, power=1.0): return swell(hp(tape(name, start - .2, start + seconds), low)[int(.2 * SR):], up, down, power)
+
+
+def freshen(name, start, seconds, p0, p1, low, db):        # the wind freshens: the recording's own swell is evened out, the tone glides from pitch p0 to p1 and grows from `db` to full at the strike
+    n = int(seconds * SR); at = np.concatenate([[0], np.cumsum(np.linspace(p0, p1, n))[:-1]])
+    x = hp(tape(name, start - .2, start + at[-1] / SR + .05), low)[int(.2 * SR):]; x = np.interp(at, np.arange(len(x)), x)
+    k = int(.18 * SR); level = np.sqrt(np.convolve(np.pad(x * x, (k // 2, k - k // 2 - 1), 'edge'), np.ones(k) / k, 'valid')); x = x * (level.max() / np.maximum(level, level.max() * .05)) ** .75
+    return swell(x * 10 ** (np.interp(np.arange(n) / SR, [0, STRIKE], [db, 0]) / 20), .12, .25)
+
+
+@voice(.2, parts=(recording(WINDOW), recording(STORM)))
+def gust_rise(): return mix(GUST_RISE, (0, 1, freshen(WINDOW, 120.6, GUST_RISE, 1.3, 1.45, 260, -11)), (0, .3, gale(STORM, 105.75, GUST_RISE, 250, 1.5, .25, .8)))
+
+
+@voice(.3, parts=(recording(WINDOW), recording(STORM)))
+def gust_blow():                                           # the moan goes on where the rise left it and sinks, the storm takes over
+    moan = freshen(WINDOW, 122.94, 2.0, 1.43, 1.15, 260, 0)
+    return mix(GUST_BLOW, (0, 1, gale(STORM, 206.15, GUST_BLOW, 180, .15, .95)), (0, .6, moan * np.linspace(1, .2, len(moan))))
 
 
 # ------------------------------------------------------------------------------------------------ export

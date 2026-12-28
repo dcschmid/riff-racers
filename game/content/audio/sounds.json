@@ -1680,5 +1680,37 @@
     "gain_min": 0.96,
     "gain_max": 1,
     "loop": false
+  },
+  "mw_gust_rise": {
+    "asset": "/assets/audio/processed/worlds/metal_world_1/gust_rise.wav",
+    "category": "ambience",
+    "bus": "environment",
+    "bank": "metal_world_1",
+    "gain": 0.3,
+    "pitch_min": 0.98,
+    "pitch_max": 1.02,
+    "gain_min": 0.96,
+    "gain_max": 1,
+    "cooldown": 1,
+    "max_voices": 1,
+    "loop": false,
+    "priority": 65,
+    "positional": true
+  },
+  "mw_gust_blow": {
+    "asset": "/assets/audio/processed/worlds/metal_world_1/gust_blow.wav",
+    "category": "ambience",
+    "bus": "environment",
+    "bank": "metal_world_1",
+    "gain": 0.3,
+    "pitch_min": 0.98,
+    "pitch_max": 1.02,
+    "gain_min": 0.96,
+    "gain_max": 1,
+    "cooldown": 1,
+    "max_voices": 1,
+    "loop": false,
+    "priority": 65,
+    "positional": true
   }
 }

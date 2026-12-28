@@ -13,7 +13,7 @@ from audio_pipeline import riff_voices as rv  # noqa: E402
 
 RECIPES = [r for r in json.loads((ROOT / 'assets/audio/recipes.json').read_text()) if r.get('synth') == 'riff']
 APPROVALS = json.loads((ROOT / 'docs/engineering/audio-sprint-4/listening-approvals.json').read_text())['approvals']
-APPROVALS = {s: a for a in APPROVALS for s in ('sound-01-listening-1', 'sound-01-listening-2') if s in a['scope']}
+APPROVALS = {s: a for a in APPROVALS for s in ('sound-01-listening-1', 'sound-01-listening-2', 'f05-t10-listening-1') if s in a['scope']}
 
 
 class Recipes(unittest.TestCase):
@@ -32,11 +32,11 @@ class Recipes(unittest.TestCase):
 
     def test_only_what_the_owner_chose_is_in_the_game(self):
         chosen = {name: {c[5:] for c in a['candidates'] if c.startswith('riff:')} for name, a in APPROVALS.items()}
-        self.assertEqual([34, 11], [len(chosen[s]) for s in sorted(chosen)])
+        self.assertEqual({'sound-01-listening-1': 34, 'sound-01-listening-2': 11, 'f05-t10-listening-1': 2}, {s: len(c) for s, c in chosen.items()})
         self.assertEqual(set(rv.VOICES), set.union(*chosen.values()))
         for r in RECIPES:
             self.assertIn(r['voice'], chosen[r['approved_from']['set']], 'the approval a recipe names holds its sound')
-        first, second = (APPROVALS[s] for s in sorted(APPROVALS))
+        first, second = (APPROVALS['sound-01-listening-%d' % i] for i in (1, 2))
         self.assertEqual(set(first['rejected']), chosen['sound-01-listening-2'], 'what was rejected in the first round is what the second round chose')
         self.assertEqual({'2026-12-23'}, {first['date'], second['date']})
 
@@ -55,7 +55,7 @@ class Sound(unittest.TestCase):
             self.assertLess(abs(x[0] - x[-1]), 1.5 * own, name)
 
     def test_a_one_shot_starts_and_ends_in_silence(self):
-        for name in ('go', 'landing_heavy', 'back'):
+        for name in ('go', 'landing_heavy', 'back', 'gust_rise', 'gust_blow'):
             x = rv.samples(name)
             peak = np.max(np.abs(x))
             self.assertLess(np.max(np.abs(x[-40:])), .01 * peak, name)

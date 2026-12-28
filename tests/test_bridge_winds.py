@@ -105,7 +105,12 @@ class BridgeWinds(unittest.TestCase):
         self.assertGreaterEqual(v - WIND['width'] / 2, .39, 'the middle line and everything to its right is calm')
         self.assertLessEqual(v + WIND['width'] / 2, HALF + .01)
         self.assertTrue(53.6 < s - WIND['length'] / 2 and s + WIND['length'] / 2 < 67.6, 'on the straight climb, ten metres before the deck turns at its crest')
-        self.assertTrue(WIND['silent'], 'the wind has no sound of its own, the audio tests know that from this flag')
+        self.assertNotIn('silent', WIND, 'the gust speaks for itself (ambience.lua, cue set `gust`)')
+
+    def test_the_rise_leads_into_the_strike(self):          # the warning sound must still be there when the blow starts, and be over soon after
+        recipes = {r.get('voice'): r for r in json.loads((ROOT / 'assets/audio/recipes.json').read_text())}
+        self.assertTrue(.1 < recipes['gust_rise']['duration'] - WIND['telegraph'] < .4)
+        self.assertGreater(recipes['gust_blow']['duration'], WIND['strike'] + WIND['extended'] + WIND['retract'], 'it blows as long as it pushes')
 
     def test_paint_and_lamps_lie_where_the_wind_blows(self):
         field = PLACED['wind_field_1']
