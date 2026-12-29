@@ -38,6 +38,9 @@ def lerp(a, b, t):
     return a + (b - a) * t
 
 
+ENTRY_CLEAR = 1.6                # metres the entry gate of a route keeps from the gate at its second point (tests/route_progress.lua: a kart must not cross two of them in one step)
+
+
 class Ctx:
     """What a spec sees while assembling: nodes, marks and helpers that need the finished lap."""
 
@@ -102,15 +105,21 @@ class Ctx:
             route['openings'] = self.corridor_walls(route, 2.4 if route['kind'] == 'corridor' else 1.4)
         return route
 
-    def start_earlier(self, route, count):
-        """Move the first point of `route` `count` nodes up the road, onto its centre line (the road must run straight at the first leg there). The entry gate keeps its place on the ground, so the cut is
-        entered where it was; the karts of two lanes only aim at the one mouth sooner, and meet beside each other instead of across each other (Sprint 6 T04-T15)."""
+    def start_earlier(self, route, count, lane=0.0):
+        """Move the first point of `route` `count` nodes up the road, onto its centre line or into the lane `lane` metres beside it (+ = left of the heading; the road must run straight at the first leg there). The entry gate
+        keeps its place on the ground, so the cut is entered where it was; the karts of two lanes only aim at the one mouth sooner, and meet beside each other instead of across each other (Sprint 6 T04-T15,
+        with a lane F05-T15)."""
         old, second = route['points'][0], route['points'][1]
         node = route['node'] - count
         p = self.nodes[node - 1]
-        first, more = distance(old, second), distance(p, old)
-        route['entry_u'] = round((more + route.get('entry_u', .5) * first) / (more + first), 4)
-        route['points'][0] = dict(x=p['x'], z=p['z'], y=p.get('y', 0), speed=old['speed'])
+        x, z = p['x'], p['z']
+        if lane:
+            x, z, yaw = self.frame(node)
+            x, z = round(x + math.cos(yaw) * lane, 3), round(z - math.sin(yaw) * lane, 3)
+        start = dict(x=x, z=z, y=p.get('y', 0), speed=old['speed'])
+        first, whole = distance(old, second), distance(start, second)
+        route['entry_u'] = round(min(1 - (1 - route.get('entry_u', .5)) * first / whole, 1 - ENTRY_CLEAR / whole, .95), 4)
+        route['points'][0] = start
         route['node'], route['entry_gate'] = node, self.entry_gate(node)
 
     def merge_lane(self, route, first, lane):

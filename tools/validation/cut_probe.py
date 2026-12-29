@@ -18,6 +18,9 @@ OUTPUT = engine_args.evidence_dir(ROOT)
 ROUTES = {'cathedral_of_ash': 'broken_gallery', 'machine_reign': 'broken_bridge', 'frostfire_run': 'hellfire_leap'}      # the jump route of tracks with more than one shortcut (the default is the track's first route)
 # The mouth where the route starts further up the road than its mouth (Thunderforge T04-T15: two nodes): a mark of the track. The trials keep measuring from the mouth.
 MOUTHS = {('machine_reign', 'broken_bridge'): 'bridge_entry'}
+# Frostfire's leap begins with a lead that bends into the run-up (F05-T15). A blind trial is a straight line, so it starts on the straight line of the run-up, this many metres before its first
+# point: the very spot where the route began until then. The steered trials drive the whole lead.
+RUNUPS = {('frostfire_run', 'hellfire_leap'): 29.48}
 # name -> (spec, acceptable outcomes). `complete` = the route was completed (landing included); `failed:*` = the jump was missed, the kart ends on the infield
 # (a kart lost in the pit is recovered: `runtime.respawn` reports `failed:recovery`, older builds `recovery`).
 SCENARIOS = {
@@ -88,10 +91,11 @@ def mouth_of(track, route):
 
 
 def full_spec(track, spec):
-    """The trial's spec with its route (the track's own one unless the spec names another) and the mouth of exactly that route."""
+    """The trial's spec with its route (the track's own one unless the spec names another), the mouth of exactly that route and, for a blind trial, the run-up it starts on."""
     if 'route=' not in spec and ROUTES.get(track): spec += ',route=' + ROUTES[track]
     route = next((part[6:] for part in spec.split(',') if part.startswith('route=')), None)
-    return spec + mouth_of(track, route)
+    runup = RUNUPS.get((track, route)) if 'blind=' in spec else None
+    return spec + mouth_of(track, route) + (f',runup={runup}' if runup else '')
 
 
 def run(engine, name, spec, timeout, port):

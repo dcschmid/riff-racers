@@ -9,7 +9,8 @@ from tracks import frostfire_run_cuts as cuts
 
 
 def route(P, rid):
-    return next(r for r in P.track['shortcuts'] if r['id'] == rid)
+    """The route from its fork on: every distance in the dressing counts from there (the lead on the straight before it, `cuts.LEADS`, carries no dressing)."""
+    return cuts.from_fork(next(r for r in P.track['shortcuts'] if r['id'] == rid))
 
 
 def length(r):

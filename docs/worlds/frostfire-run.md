@@ -27,12 +27,13 @@ and long straights: curves cost one collision box per node, so the lap stays und
 
 ## Shortcuts (four routes)
 
-All four are data-driven routes (`frostfire_run_cuts.py` describes each once, the dressing reads the same numbers). None grants checkpoint credit; each has a `confirm_gate` so an incidental pass does not count (High Road: gate 9 since 2026-12-23, the first one that lies wholly beside the road). **Each route starts in the lane on the outside of the bend it cuts off** (+8 m, -8 m, -7 m from the
-road's centre line; the road widens to 32 / 28 / 24 m before the fork and narrows after the merge), peels off the road with a painted lane, striped barrier terminals and a bolted threshold plate, and merges in parallel in the same lane. The route boards, rune monoliths and portals say where it is.
+All four are data-driven routes (`frostfire_run_cuts.py` describes each once, the dressing reads the same numbers). None grants checkpoint credit; each has a `confirm_gate` so an incidental pass does not count (High Road: gate 9 since 2026-12-23, the first one that lies wholly beside the road). **Each fork lies in the lane on the outside of the bend it cuts off** (+8 m, -8 m, -7 m from the
+road's centre line; the road widens to 32 / 28 / 24 m before the fork and narrows after the merge), peels off the road with a painted lane, striped barrier terminals and a bolted threshold plate, and merges in parallel in the same lane. Since Sprint 6 F05-T15 the route itself begins 10 to 18 m before
+its fork, near the racing line, and leads over into that lane: see [Leads of the forks](#leads-of-the-forks-sprint-6-f05-t15-2026-12-29). The route boards, rune monoliths and portals say where it is.
 A deck that lies over the road is level with it (flush rows follow the road's own height), and `route_intruders` guarantees that no prop reaches into a route ([../frostfire-rescue-pass.md](../frostfire-rescue-pass.md), sections 3 and 5).
 
 * **HIGH ROAD** (`high_road`, kind `bridge`, 8 m wide, 188 m long, `ai_trait` risk_tolerance): a narrow timber-and-ice ledge on trestles over the inside of the Low Road's bulge. It leaves the road level at s = 30 m, climbs 9.6 m (8.3 m over the fork), kinks left and right
-  and comes down at 17-19 % to the road level at s = 136 m, from where it lies flush over the road's inner lane for 46 m into the merge (a deck that is still above the road where the two overlap in plan view would be a ceiling for the Low Road). No walls, so a mistake is
+  and comes down at 17-19 % to the road level at s = 136 m, from where it lies flush over the road's outer left-hand lane (+8 m) for 46 m into the merge (a deck that is still above the road where the two overlap in plan view would be a ceiling for the Low Road). No walls, so a mistake is
   a fall. A clean drive is about 1.3 s (harness) to 1.5 s (real-engine route bot) faster than the Low Road for the risk; groove bonus 20. The Low Road is the wide, safe, longer line.
 * **FROSTFIRE LEAP** (`hellfire_leap`, called "Hellfire Leap" until Sprint 6 F05-T07; kind `bridge` with a route ramp, 9 m wide, 152 m chord, `ai_trait` jump_confidence, `ai_min_speed` 22.2): the big jump J1. A straight run between parapets on the road level, a 7 m wide ramp
   (`leap_kicker`, 2.6 m high, impulse 10.5) on a platform of basalt and embers, a 30 m gap over the lava and a 44 m landing on a platform of ice that runs flush into the road. The ramp is in sight from the fork. A kart needs about 21 m/s at the lip; below that the wall under the
@@ -386,6 +387,27 @@ There is no standing water and no rain on this track.
 * A change to `winter_paint.py` or the palette moves no hash of the build manifest. `tests/test_winter_paint.py` therefore compares the built pieces with the data and says when the track has to be built again.
 
 Checks: `tests/frostfire_surfaces.lua` (grip sources, weather ice on painted ice, none in a shortcut window or on a landing), `tests/test_winter_paint.py`, `tests/test_ice_signs.py`.
+
+## Leads of the forks (Sprint 6 F05-T15, 2026-12-29)
+
+High Road, Frostfire Leap and Glacier Cut used to begin AT their fork, 7 to 8 m beside the racing line. The race AI turns towards the first point of a route some 25 m before it, so half the field crossed the road on the last 20 m,
+met in the mouth or slid on into its outer wall. In snow the swing also cost the speed the leap needs: a kart that gave the jump up there drove into the rail beside the ramp, some of them again and again.
+
+| route | begins at node (was) | lane at the start | lane at the mouth and the merge | entry gate on the ground |
+|---|---|---|---|---|
+| `high_road` | 67 (70) | +2.0 m | +8 m | 2.2 m beside the old place |
+| `hellfire_leap` | 143 (145) | -4.0 m | -8 m, second point still at -6.5 m | 1.7 m beside the old place |
+| `glacier_cut` | 215 (220) | -2.5 m | -7 m | 0.4 m beside the old place |
+
+* `LEADS` and `lead_in` in `frostfire_run_cuts.py`, `start_earlier(..., lane)` in `tracklayout.py`. No main node, race gate, respawn, ramp, hazard or pit bay moved, the decks and walls of leap and tunnel are the same, and the AI code is untouched: it only reads
+  other route data. `from_fork` keeps the dressing where it was (it measures its metres from the fork).
+* **High Road, end and speed.** From where the deck touches the road again it keeps to the lane +8 (it used to cut in to 4 m from the middle and swing out again, across the karts of the Low Road). The AI drives the deck at 20.5 to 22 m/s, it was told 17.5 to 20.
+  Until then the AI gained nothing there (O-79, O-103) and still sent four of five karts over it; now it gains 0.2 to 1.2 s, and about a third of the field takes it on the first lap, six of ten later on.
+* **What still counts from the fork.** The ice of a frost zone runs on under the dashes of a lead and keeps clear of the lane only from the fork on (`FORK` in `winter_paint.py`), so the road shows ice wherever it is slippery. The blind trials of
+  `cut_probe.py` start on the straight line of the leap's run-up (`RUNUPS`), the steered ones drive the lead.
+* Race gate 8 stands one node before the start of the High Road. The rule for a gate at a mouth (`entry_ready` in `ai/special.lua`, O-78) covers it like the Maintenance Tunnel of Thunderforge.
+
+Checks: `tests/frostfire_leads.lua` (shape, entry gate, a lone AI from three lanes, dry and in heavy snow), `tests/track_elements.lua` (gate at the mouth), `tests/test_winter_paint.py` (ice under the lead), `tests/test_frostfire_leap.py` (start of the blind trials), `tools/validation/nav_ids.json`.
 
 ## Audio
 

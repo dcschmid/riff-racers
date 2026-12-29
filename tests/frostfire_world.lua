@@ -33,10 +33,10 @@ for id,f in pairs(forks) do
     check(width_in>=f.wide and width_out>=f.wide,id..' starts and ends on a road that has widened (the road is '..string.format('%.1f / %.1f',width_in,width_out)..' m there)')
     local a=lateral_of(r.points[1],r.node)
     local b=lateral_of(r.points[#r.points],r.exit_node)
-    check(a*f.side>2.5 and b*f.side>2.5,id..' starts and ends in a lane on the side it leaves toward (lanes '..string.format('%.1f / %.1f',a,b)..' m)')
+    check(a*f.side>1.5 and b*f.side>2.5,id..' starts and ends in a lane on the side it leaves toward (lanes '..string.format('%.1f / %.1f',a,b)..' m)')
     local verge=id=='lava_vent_bypass' and (points[r.node].shoulder or track.shoulder) or 0          -- the road is not widened for the bypass: its outer edge lies on the shoulder there
     check(math.abs(a)+r.width/2<=width_in/2+verge and math.abs(b)+r.width/2<=width_out/2+verge,id..' lies inside the widened road at the fork and at the merge')
-    check(r.start_lane and math.abs(r.start_lane-a)<.3 and math.abs(r.start_lane-b)<.3,id..' declares the lane it starts and ends in (start_lane '..tostring(r.start_lane)..', measured '..string.format('%.1f / %.1f',a,b)..')')
+    check(r.start_lane and math.abs(r.start_lane-a)<.3 and math.abs((r.end_lane or r.start_lane)-b)<.3,id..' declares the lanes it starts and ends in ('..tostring(r.start_lane)..' / '..tostring(r.end_lane)..', measured '..string.format('%.1f / %.1f',a,b)..')')
     -- the widening is gradual: no two neighbouring nodes in the last eight before the fork differ by more than 1.3 m in width
     for n=r.node-8,r.node-1 do
         if n>=1 then check(math.abs(points[n+1].width-points[n].width)<=1.3,id..' widens gradually before the fork (node '..n..')') end

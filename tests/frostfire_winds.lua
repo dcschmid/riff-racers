@@ -58,6 +58,8 @@ local function place(x,z)          -- metres along the route, metres to the left
     return s,v
 end
 local ws,wv=place(wind.x,wind.z)
+local FORK=ws-60          -- the fork, in metres along the route: the wind blows 60 m behind it; what lies before is the lead on the straight (Sprint 6 F05-T15)
+local FORK_NODE; do local x,z,y=at(FORK,0); FORK_NODE=query.nearest(track,x,z,y) end
 check(wv-wind.width/2>=.39 and wv+wind.width/2<=route.width/2+.01,string.format('the field lies on the lee half, %.1f to %.1f m left of the middle',wv-wind.width/2,wv+wind.width/2))
 local function step(ahead,left,t,change)
     local x,z,y,yaw=at(ws+ahead,left)
@@ -112,11 +114,11 @@ local function begin(speed,phase,id,opt)
 end
 local function drive(speed,phase,lane,late,held)
     local s,k=begin(speed,phase,1); local line={{k.x,k.z}}
-    if lane then for q=0,S[#S],3 do local x,z=at(q,lane*math.max(0,math.min(1,(q-14)/16,(150-q)/16))); line[#line+1]={x,z} end
+    if lane then for q=0,S[#S],3 do local x,z=at(q,lane*math.max(0,math.min(1,(q-FORK-14)/16,(FORK+150-q)/16))); line[#line+1]={x,z} end
     else for n=route.node-2,route.exit_node do line[#line+1]={points[n].x,points[n].z} end end
     for n=route.exit_node+1,route.exit_node+14 do line[#line+1]={points[n].x,points[n].z} end
     local out={wide=0}; local delay={}
-    events.on(s.bus,'grate_enter',function(q) if q.driver_id==1 then out.met=true end end)
+    events.on(s.bus,'grate_enter',function(q) if q.driver_id==1 and q.hazard_id==wind.id then out.met=true end end)
     events.on(s.bus,'recovery',function(q) if q.driver_id==1 then out.back=out.back or true end end)
     events.on(s.bus,'special_route_failed',function(q) if q.driver_id==1 then out.lost=true end end)
     local last=points[route.exit_node+8]
@@ -136,7 +138,7 @@ local function drive(speed,phase,lane,late,held)
         runtime.step(s,{throttle=k.speed<speed and 1 or 0,brake=k.speed>speed+2 and .35 or 0,steer=delay[math.max(1,#delay-late)],drift=false,jump=false},1/60,false)
         if held then s.clock.time=phase end
         harness.clamp_walls(track,k,s)
-        local q,v=place(k.x,k.z); if lane and not out.back and q>45 and q<95 then out.wide=math.max(out.wide,v) end
+        local q,v=place(k.x,k.z); if lane and not out.back and q>FORK+45 and q<FORK+95 then out.wide=math.max(out.wide,v) end
         if (k.x-last.x)^2+(k.z-last.z)^2<16^2 then out.time=t/60; return out end
     end
     return out
@@ -165,7 +167,7 @@ for _,speed in ipairs({19,23}) do for phase=0,wind.period-.01,1 do
     ai.route,ai.route_state,ai.route_since=route,nil,s.clock.time
     events.on(s.bus,'special_route_complete',function(q) if q.driver_id==2 then out=true end end)
     for _,name in ipairs({'special_route_failed','recovery'}) do events.on(s.bus,name,function(q) if q.driver_id==2 and out==nil then out=false end end) end
-    events.on(s.bus,'grate_enter',function(q) if q.driver_id==2 then gust=true end end)
+    events.on(s.bus,'grate_enter',function(q) if q.driver_id==2 and q.hazard_id==wind.id then gust=true end end)
     for _=1,60*16 do runtime.step(s,nil,1/60,true); harness.clamp_walls(track,k,s,2); if out~=nil then break end end
     if gust then gusts=gusts+1 end
     check(out==true and not gust,'the race AI gets over the bridge beside the field ('..speed..' m/s, phase '..phase..', gust '..tostring(gust)..')')
@@ -179,7 +181,7 @@ for _,speed in ipairs({20,22}) do
     for phase=0,wind.period-.01,1.5 do
         local o=drive(speed,phase,3.2,4)
         if o.back then falls=falls+1
-            check(o.back>=route.node-3 and o.back<=route.node+6,'a fall is set back to the fork (node '..tostring(o.back)..')')
+            check(o.back>=FORK_NODE-3 and o.back<=FORK_NODE+6,'a fall is set back to the fork (node '..tostring(o.back)..')')
             check(o.time and o.time>road.time+1,'and costs more than the Low Road ('..tostring(o.time)..' s, the road '..road.time..' s)')
         end
     end

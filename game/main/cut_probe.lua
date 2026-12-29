@@ -9,6 +9,8 @@
 --   route    route id (default: the first route of the track)            back  metres between the start and the route mouth (default 36)
 --   mouth    road node of the route mouth when the route itself starts further up the road (Thunderforge's bridge, T04-T15): start, `blind`, `sighted` and every reported distance count from there, and the
 --            pilot steers at the line from there on (following the piece before it, he would straighten out the heading error of the trial)
+--   runup    start on the straight line of the jump's run-up, extended back this far (m) before its first point: a route with a lead (Frostfire, F05-T15) bends before the run-up, and a blind
+--            trial from its first point would aim beside the ramp because of the bend, not because of its own heading error
 --   after    1 = time the next mandatory gate: a fall into the pit is recovered at once (the best case of a deliberate fall) and, after the verdict,
 --            the race AI drives the safe loop; the result carries `gate_t`, the seconds from the start until that gate is credited
 --   mode     safe = no route at all: the race AI drives the safe loop from the same start (the reference time for `after`)
@@ -65,6 +67,19 @@ local function line_run(session,o,spec)
     print("CUT_PROBE_START "..spec)
     return p
 end
+-- The path of a trial with `runup`: from a point on the extended straight line of the run-up through the points of the run-up, the jump and the landing.
+local function from_runup(route,distance)
+    local pts,last=route.points,nil
+    for i,q in ipairs(pts) do if q.air then last=i-1; break end end
+    assert(last and last>1,"cut_probe: runup needs a jump with a run-up")
+    local function yaw(i) return util.atan2(pts[i+1].x-pts[i].x,pts[i+1].z-pts[i].z) end
+    local first=last
+    while first>1 and math.abs(util.angle(yaw(first-1)-yaw(last)))<.02 do first=first-1 end
+    local q,h=pts[first],yaw(last)
+    local path={{x=q.x-math.sin(h)*distance,z=q.z-math.cos(h)*distance,y=q.y}}
+    for i=first,#pts do path[#path+1]=pts[i] end
+    return path
+end
 -- The line of the pilot who drives round the heat fields: a point every 2.5 m, moved 2.3 m to the free half from 9 m before each field to its end.
 local function round_heat(track,route,path)
     local fields,out={}, {}
@@ -108,6 +123,7 @@ function M.new(session,spec)
     a=o.mouth and track.points[o.mouth] or a
     local path={a}
     for i=2,#route.points do path[i]=route.points[i] end
+    if o.runup then path=from_runup(route,o.runup); a,b=path[1],path[2] end
     if o.round then path=round_heat(track,route,path) end
     local yaw0=util.atan2(b.x-a.x,b.z-a.z)
     local k,d=session.karts[1],session.race.drivers[1]

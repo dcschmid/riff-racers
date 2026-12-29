@@ -23,15 +23,16 @@ DECK = EDGE['y']
 KART, RIDE = .85, .28                                          # the collision sphere of a kart, its middle over the road (kart.collisionobject, kart/tuning.lua)
 GRAVITY, IMPULSE, LIP_S, LIP_Y = 9.81 * 1.65, 10.5, 76.5, 2.70  # the first tick in the air as the engine drives it (middle of the kart, height over the deck plane)
 SURFACE_AHEAD = .2                                             # the road surface starts this far in front of the first route point of the platform (measured in the engine)
+FLUSH = 29.48                                                  # from the fork to the third point of the route, along the chord (cuts.LEAP)
 RECOVERY = .9                                                  # kart/tuning.lua: what a contact leaves of the speed
 
 
 def chord(x, z):
     """(metres from the fork, metres to the driver's right) on the straight from the fork to the merge."""
-    a, b = ROUTE['points'][0], ROUTE['points'][-1]
+    a, b = ROUTE['points'][2], ROUTE['points'][-1]                 # the third point lies on the deck, FLUSH metres behind the fork; the first two bring a driver over from the straight (Sprint 6 F05-T15)
     h = math.atan2(b['x'] - a['x'], b['z'] - a['z'])
     dx, dz = x - a['x'], z - a['z']
-    return dx * math.sin(h) + dz * math.cos(h), -(dx * math.cos(h) - dz * math.sin(h))
+    return FLUSH + dx * math.sin(h) + dz * math.cos(h), -(dx * math.cos(h) - dz * math.sin(h))
 
 
 def world(item, x, y, z):
@@ -120,6 +121,16 @@ class FrostfireLeap(unittest.TestCase):
             self.assertEqual(self.flight(speed, 0)[1], 0, f'{speed} m/s comes down onto the field, not up to it')
         fall = (IMPULSE + math.sqrt(IMPULSE ** 2 + 2 * GRAVITY * (LIP_Y - RIDE))) / GRAVITY
         self.assertLess(LIP_S + 33 * fall + 1, chord(ROUTE['points'][-1]['x'], ROUTE['points'][-1]['z'])[0], 'the platform catches a boosted kart')
+
+    def test_a_blind_trial_starts_on_the_line_of_the_run_up(self):
+        """F05-T15: the route begins with a lead that bends into the run-up. The blind trials of the engine probe start FLUSH metres before the run-up on its own line, the steered ones drive the lead."""
+        sys.path.insert(0, str(ROOT / 'tools/validation'))
+        import cut_probe
+        self.assertEqual(cut_probe.RUNUPS['frostfire_run', 'hellfire_leap'], FLUSH)
+        for name, (spec, _) in cut_probe.SCENARIOS.items():
+            spec = cut_probe.OVERRIDE.get(('frostfire_run', name), (spec,))[0]
+            self.assertEqual(f'runup={FLUSH}' in cut_probe.full_spec('frostfire_run', spec), 'blind=' in spec, name)
+            self.assertNotIn('runup', cut_probe.full_spec('cathedral_of_ash', spec), name)
 
     def test_the_ramp_is_in_sight(self):
         """The masonry of the old take-off stood 2.3 m high and level across the lane, from 3.5 m before the ramp to its lip: a wall the karts drove through."""

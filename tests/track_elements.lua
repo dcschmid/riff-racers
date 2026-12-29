@@ -30,7 +30,8 @@ local REGISTER = {
 -- A race gate sits at the mouth of this route (node of gate 16 = node 195, the entry gate is 17): the road leaves the AI under 5 m between the gate before the entry gate and the mouth,
 -- so the plain rule `next_gate == entry_gate` (ai/special.lua) would let it commit only 6 m before the mouth. S5-24 (O-78) made special.think ready one gate earlier for exactly this
 -- case (`entry_ready`, pinned in tests/thunderforge_cuts.lua); the track data stay (gate 16 cannot move without falling into the Hammer landing). A human crosses gate 16 first, then the mouth.
-local MOUTH_ON_A_GATE = {maintenance_cut = 16}
+-- The High Road (Sprint 6 F05-T15) begins one node behind gate 8 since its start moved up the straight, so that the field no longer crosses the road on the last 20 m before the fork: the same rule of `entry_ready` covers it.
+local MOUTH_ON_A_GATE = {maintenance_cut = {gate = 16, window = 5}, high_road = {gate = 8, window = 7}}          -- the gate at the mouth; metres of road between the two, at most
 
 local function build(id)
     local entry = catalog.track(id)
@@ -191,12 +192,13 @@ for id, want in pairs(REGISTER) do
         local before = t.checkpoints[r.entry_gate - 1]
         local window = (t.points[r.node].distance - t.points[before.node].distance) % t.length
         if MOUTH_ON_A_GATE[r.id] then
-            check(window < 5, id .. "/" .. r.id .. ": the known case leaves the AI a window of under 5 m between the gate and the mouth (" .. string.format("%.1f", window) .. " m)")
+            check(window < MOUTH_ON_A_GATE[r.id].window, id .. "/" .. r.id .. ": the known case leaves the AI a window of under " .. MOUTH_ON_A_GATE[r.id].window .. " m between the gate and the mouth (" .. string.format("%.1f", window) .. " m)")
+            check(math.abs(before.node - r.node) <= 1, id .. "/" .. r.id .. ": the gate is one node from the mouth, so the AI is ready one gate earlier (ai/special.lua, entry_ready)")
         else
             check(window >= 10, id .. "/" .. r.id .. ": the AI has at least 10 m between the gate before the entry gate and the mouth (" .. string.format("%.1f", window) .. " m)")
         end
         if MOUTH_ON_A_GATE[r.id] then
-            check(at_mouth == MOUTH_ON_A_GATE[r.id], id .. "/" .. r.id .. ": the known mouth-on-a-gate case (O-78) is still gate " .. MOUTH_ON_A_GATE[r.id] .. " (if this fails the placement changed: update 04-shortcuts-and-jumps.md and O-78)")
+            check(at_mouth == MOUTH_ON_A_GATE[r.id].gate, id .. "/" .. r.id .. ": the known mouth-on-a-gate case (O-78) is still gate " .. MOUTH_ON_A_GATE[r.id].gate .. " (if this fails the placement changed: update 04-shortcuts-and-jumps.md and O-78)")
             check(at_mouth == r.entry_gate - 1, id .. "/" .. r.id .. ": it is the gate before the entry gate")
         else
             check(at_mouth == nil, id .. "/" .. r.id .. ": no race gate at the route mouth (gate " .. tostring(at_mouth) .. ")")

@@ -16,6 +16,7 @@ HOLES = .3                      # share of the seeds that are missing: their nei
 JOINT = .055                    # half the gap between two floes: the same along every edge
 CRACK = 1.75                    # a floe with a larger mean radius (metres) is broken in two
 EDGE = .95                      # metres between a floe and the edge of the road (the edge line and its bed lie there)
+FORK = 14.0                     # metres from the fork of a shortcut to its entry gate
 LIFT = .035                     # metres over the asphalt: over the joints of the slabs, under every painted line
 RIM = .17                       # width of the edge of a floe: bright towards the moon, dark on the other side
 BED = (.42, .075, .03)          # the bed of an edge line: metres inside the edge of the road, metres outside it (where the kerb line begins), metres over the road
@@ -102,8 +103,16 @@ def heading(pts, node):
 
 
 def lanes(track):
-    """[(ax, az, bx, bz, clear)] of the shortcuts: their lanes are painted on the road at the fork and at the merge."""
-    return [(a['x'], a['z'], b['x'], b['z'], r['width'] / 2 + .5) for r in track.get('shortcuts', []) for a, b in zip(r['points'], r['points'][1:])]
+    """[(ax, az, bx, bz, clear)] of the shortcuts: their lanes are painted on the road at the fork and at the merge. A route may begin further up the open road than its lane peels off (the leads of
+    F05-T15): the lane counts from its fork, FORK metres before the entry gate. Before it the road is as slippery as beside the route, so the ice runs on under the dashes of the lead."""
+    out = []
+    for r in track.get('shortcuts', []):
+        a, b = r['points'][0], r['points'][1]
+        whole = math.hypot(b['x'] - a['x'], b['z'] - a['z'])
+        u = max(0.0, r.get('entry_u', 0) - FORK / whole)
+        fork = dict(x=a['x'] + (b['x'] - a['x']) * u, z=a['z'] + (b['z'] - a['z']) * u)
+        out += [(p['x'], p['z'], q['x'], q['z'], r['width'] / 2 + .5) for p, q in zip([fork] + r['points'][1:], r['points'][1:])]
+    return out
 
 
 def cover(along, lateral, total, half):

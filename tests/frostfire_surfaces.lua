@@ -10,7 +10,7 @@ local weather=require 'game.content.foundation.weather'
 local pitstop=require 'game.content.foundation.pitstop'
 local puddles=require 'game.core.weather.puddles'
 local track=require 'game.worlds.metal.frostfire_run.track'
-require('game.core.track.query').prepare(track)
+local query=require 'game.core.track.query'; query.prepare(track)
 local FRONT,TAIL=14,10          -- metres of floes before and after a zone (winter_paint.py)
 local checks=0
 local function check(v,m) assert(v,m); checks=checks+1 end
@@ -46,6 +46,11 @@ check(takes.thermal==8 and takes.cinder==2 and takes.heat==2 and takes.icewind==
 local function road(snowing,cap)
     return {enabled=true,profile={ladder='snow'},road_wetness=0,snow_amount=0,snow_packed=0,rain_intensity=0,snow_intensity=snowing,wet_cap=0,snow_cap=cap,cloud_amount=.8,warm=0,gameplay=gameplay.new()}
 end
+-- Where a cut begins to be one: its fork, 14 m before its entry gate. The route data may begin further up the open road (the leads of Sprint 6 F05-T15), where every kart crosses the ice anyway.
+local function fork(r)
+    local a,b=r.points[1],r.points[2]; local node=query.nearest(track,a.x+(b.x-a.x)*r.entry_u,a.z+(b.z-a.z)*r.entry_u,a.y)
+    return points[node].distance-14
+end
 local surface=lines.build(track,road(.5,.7),{})
 local step,iced,total=length/surface.count,{},0
 for i,sec in ipairs(surface.sec) do
@@ -55,7 +60,7 @@ for i,sec in ipairs(surface.sec) do
         for _,z in ipairs(zones) do if from>=z.from-FRONT and to<=z.to+TAIL then home=z.id end end
         check(home,string.format('the weather ice from %.0f to %.0f m lies on the floes of a frost zone',from,to))
         iced[home]=(iced[home] or 0)+1
-        for _,r in ipairs(track.shortcuts) do check(to<=points[r.node].distance or from>=points[r.exit_node].distance,string.format('the weather ice at %.0f m is outside the window of %s',from,r.id)) end
+        for _,r in ipairs(track.shortcuts) do check(to<=fork(r) or from>=points[r.exit_node].distance,string.format('the weather ice at %.0f m is outside the window of %s',from,r.id)) end
         for _,l in ipairs(track.landing_zones) do
             local a=points[l.node].distance
             check(to<=a or from>=a+l.finish+20,string.format('no kart lands on the weather ice at %.0f m',from))

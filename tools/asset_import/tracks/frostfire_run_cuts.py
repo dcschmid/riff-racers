@@ -12,7 +12,7 @@ FIRE PLATFORM, a 30 m gap over the lava and a long landing on the FROST PLATFORM
 chord leaves the road at 14 degrees, so for its last 30 m it lies over the inner edge of the road in plan view and any deck above the road there would be a ceiling over the Low Road's inside lane. Distances are metres along
 the chord from the fork (`leap_entry`) to the merge (`leap_exit`):
 
-  chord s    0 ... 16     mouth: flared entry on the road level (it starts in a lane 8 m beside the road's centre line), gate at 14 m
+  chord s    0 ... 16     mouth: flared entry on the road level (it lies in a lane 8 m beside the road's centre line; the route itself begins 11 m before it, see LEADS), gate at 14 m
             12 ... 66     the straight on the road level (nothing to dodge: the ramp is in sight from the fork), a parapet on both sides from where the barrier of the road ends (`rails`)
             66 ... 78     the ramp (2.6 m high), lip at 78
             78 ... 108    THE GAP, 30 m over the lava; the lip is 2.6 m above the landing; under the landing edge the ABUTMENT, a wall down to the lava
@@ -43,12 +43,13 @@ from layout_path import distance
 # HIGH ROAD: the Low Road bulges to the right of the chord, so the chord leaves the road over its inner (left-hand, +) edge: the lane is +8 and the deck never crosses the Low Road. The rows are
 # (chord s, lateral from the chord, height above the blended road, AI speed); a height of None follows the main road under the deck (`road_height`), flush with it, where the deck lies over
 # the road: the head (the lane peels off on the road level, the climb starts at s = 30 where the road's edge has turned away) and the tail (from s = 136 the deck runs flush over the road's
-# inner lane into the merge). The climb and the descent are about 20 % grades, the same as before.
+# inner lane into the merge). The climb and the descent are about 20 % grades, the same as before. Sprint 6 F05-T15: the tail keeps to the lane +8 from where it touches the road (it used to cut in to 4 m from the centre line and
+# swing out again), so a kart from the deck and a kart from the Low Road run beside each other into the merge instead of across each other; and the AI drives the deck at 20.5 to 22 m/s (it was told 17.5 to 20 and lost time on a way that is meant to be the faster one).
 # confirm_gate: gate 9 (s = 38 m) is the first one wholly beside the Low Road; gate 4 reached 9.8 m onto it, so a kart in the inner lanes of the wide fork "entered" the High Road and
 # got the tyre damage of a failed shortcut (rework package after C03-T16; the rule: tests/track_elements.lua).
 HIGH = dict(id='high_road', lane=8.0, width=8.0, entry_width=11.5, entry_u=.9, mouth=14.0, confirm_gate=9, flush_step=4.0,
-            profile=((30.0, 9.5, None, 20.0), (38.0, 10.0, 1.5, 19.5), (54.0, 9.0, 4.8, 18.5), (78.0, 10.0, 9.6, 17.5), (90.0, 6.0, 8.2, 17.5), (102.0, 0.5, 6.0, 18.0), (114.0, -4.5, 3.7, 18.5),
-                     (126.0, -8.0, 1.5, 18.5), (136.0, -8.0, None, 19.0), (150.0, -4.0, None, 19.5), (162.0, 0.0, None, 20.0), (172.0, 5.0, None, 20.5)))
+            profile=((30.0, 10.0, None, 21.5), (38.0, 10.0, 1.5, 21.5), (54.0, 9.0, 4.8, 21.0), (78.0, 10.0, 9.6, 20.5), (90.0, 6.0, 8.2, 20.5), (102.0, 0.5, 6.0, 21.0), (114.0, -4.5, 3.7, 21.0),
+                     (126.0, -6.0, 1.5, 21.0), (136.0, -5.5, None, 21.5), (146.0, -2.5, None, 21.5), (156.0, 1.8, None, 21.5), (166.0, 5.4, None, 22.0), (175.0, 7.6, None, 22.0)))
 LEAP = dict(id='hellfire_leap', lane=-8.0, width=9.0, entry_width=12.0, gate=14.0, mouth=16.0, flush=30.0, climb=(30.0, 66.0), deck=0.0, ramp=(66.0, 78.0), ramp_height=2.6,
             ramp_width=7.0, impulse=10.5, gap=(78.0, 108.0), platform=(108.0, 128.0), descent=146.0, ai_min_speed=22.2, confirm_gate=4,      # 22.2: what the AI asked for when the gap was 32 m (it works the speed out from the gap, now 30 m, and would send a set of worn tyres that reaches 20.9 m/s into the abutment)
             # the wall under the landing edge: its top `below` the deck plane, its face `inset` behind the route point of the edge (the road surface begins .2 m before that point). Computed tick by tick and then driven: a face
@@ -72,6 +73,39 @@ GLACIER = dict(id='glacier_cut', lane=-7.0, width=5.6, entry_width=9.5, entry_u=
 VENTS = dict(id='lava_vent_bypass', fork=8, merge=30, lane=-6.5, width=8.0, entry_width=11.0, entry_u=.8, confirm_gate=5, mouth=10.0, radius=(20.0, 18.0), turn=60.0, leg=5.0, speed=24.0, exit_width=13.0, gain=.9)
 # The heat fields: (metres along the lane, side: + = the left half, share of the cycle by which it lags)
 VENT_HEAT = ((27.0, 1, 0.0), (50.0, -1, .5))
+
+
+# THE LEADS of the three wide forks (Sprint 6 F05-T15): the route begins `nodes` further up the straight, in the lane `lane` there, so its first metres bring a driver over into the mouth. The mark of the fork, the entry
+# gate, the deck, the walls and the dressing stay where they are (`from_fork`). Why: the AI turns towards the first point of a route some 25 m before it. That point used to lie AT the fork, 7 to 8 m beside the racing
+# line: half the field crossed the road on the last 20 m, met in the mouth or slid on into its outer wall, and on snow the swing cost the speed the leap needs (a kart that gives the leap up there drives into its rail).
+# `straight`: so many points of the mouth lie on the line from the new start to the next one. `mouth`: the lane of the second point, the swing ends one leg later (at 24 to 30 m/s on snow the last bend was too tight).
+LEADS = dict(high_road=dict(mark='split_entry', nodes=3, lane=2.0, straight=2), hellfire_leap=dict(mark='leap_entry', nodes=2, lane=-4.0, mouth=-6.5), glacier_cut=dict(mark='glacier_entry', nodes=5, lane=-2.5))
+UNLED = {}                              # the points of the routes as they were laid out from the fork on, for the dressing
+
+
+def lead_in(ctx, r):
+    """Start the route `r` earlier on the straight (LEADS). It still ends in the lane it was laid out for."""
+    lead = LEADS[r['id']]
+    UNLED[r['id']] = [dict(p) for p in r['points']]
+    r['end_lane'] = r['start_lane']
+    if 'mouth' in lead:
+        a, b = r['points'][0], r['points'][-1]
+        h, shift, p = math.atan2(b['x'] - a['x'], b['z'] - a['z']), lead['mouth'] - r['end_lane'], r['points'][1]
+        p['x'], p['z'] = round(p['x'] + math.cos(h) * shift, 3), round(p['z'] - math.sin(h) * shift, 3)
+    ctx.start_earlier(r, lead['nodes'], lead['lane'])
+    r['start_lane'] = lead['lane']
+    n = lead.get('straight', 0)
+    a, b = r['points'][0], r['points'][n + 1]
+    whole = math.hypot(b['x'] - a['x'], b['z'] - a['z'])
+    for p in r['points'][1:n + 1]:
+        u = ((p['x'] - a['x']) * (b['x'] - a['x']) + (p['z'] - a['z']) * (b['z'] - a['z'])) / whole ** 2
+        p['x'], p['z'] = round(a['x'] + (b['x'] - a['x']) * u, 3), round(a['z'] + (b['z'] - a['z']) * u, 3)
+        p['y'] = round(road_height(ctx, p['x'], p['z'], ctx.marks[lead['mark']] - lead['nodes'], r['exit_node']), 3)
+
+
+def from_fork(r):
+    """The route as it was laid out from the fork on: the dressing measures its metres from there, the lead on the straight before it carries none."""
+    return dict(r, points=UNLED[r['id']]) if r['id'] in UNLED else r
 
 
 def lane_ends(ctx, r, lane):
@@ -157,6 +191,7 @@ def high_road(ctx):
                   confirm_gate=c['confirm_gate'], ai_hint=dict(risk=.4, time_gain=1.1))
     lane_ends(ctx, r, c['lane'])
     r['openings'] = ctx.corridor_walls(r, 1.4)
+    lead_in(ctx, r)
     return r
 
 
@@ -214,6 +249,7 @@ def hellfire(ctx):
                   ai_min_speed=c['ai_min_speed'], confirm_gate=c['confirm_gate'])
     lane_ends(ctx, r, c['lane'])
     r['openings'] = ctx.corridor_walls(r, 1.4)
+    lead_in(ctx, r)
     return r
 
 
@@ -276,6 +312,7 @@ def glacier(ctx):
     r['ice'] = dict(c['ice'], **{'from': first, 'to': last}, width=c['width'] + .4)
     lane_ends(ctx, r, c['lane'])
     r['openings'] = ctx.corridor_walls(r, 2.4)          # a corridor's own walls: ctx.route computed the openings for the pinned end points, the lane moved them
+    lead_in(ctx, r)
     return r
 
 

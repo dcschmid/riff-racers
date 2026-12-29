@@ -23,6 +23,8 @@ WIND = next(h for h in TRACK['timed_hazards'] if h.get('cue') == 'icewind')
 ROUTE = next(r for r in TRACK['shortcuts'] if r['id'] == 'high_road')
 PLACED = {l['id']: l for l in TRACK['landmarks']}
 HALF = ROUTE['width'] / 2
+MOUTH = 14.0                                       # from the fork to the end of the mouth, the fourth point of the route (cuts.HIGH)
+LEAD = MOUTH - sum(math.hypot(b['x'] - a['x'], b['z'] - a['z']) for a, b in zip(ROUTE['points'][:3], ROUTE['points'][1:4]))          # the route begins that far before its fork (Sprint 6 F05-T15)
 VP = (ROOT / 'game/render/spindrift.vp').read_text()
 V = {n: float(v) for n, v in re.findall(r'const float (\w+) = ([\d.]+);', VP)}
 BEGIN = WIND['period'] - WIND['strike'] - WIND['extended'] - WIND['retract']
@@ -46,8 +48,8 @@ def attribute(name, key):
 
 
 def on_deck(x, z):
-    """(metres along the High Road, metres to the left of its middle)."""
-    best, run = None, 0
+    """(metres along the High Road from its fork, metres to the left of its middle)."""
+    best, run = None, LEAD
     for a, b in zip(ROUTE['points'], ROUTE['points'][1:]):
         dx, dz = b['x'] - a['x'], b['z'] - a['z']
         l = math.hypot(dx, dz)

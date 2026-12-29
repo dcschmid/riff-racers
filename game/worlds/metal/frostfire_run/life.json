@@ -694,9 +694,9 @@
   "id": "bridge_wind_arrows",
   "asset": "ff-wind-rune",
   "position": [
-   323.969,
-   8.713,
-   177.673
+   323.964,
+   8.705,
+   177.712
   ],
   "yaw": 3.0093,
   "unlit": true,
@@ -745,9 +745,9 @@
   "id": "bridge_wind_streamer_3",
   "asset": "ff-wind-pennant",
   "position": [
-   328.945,
-   16.663,
-   179.707
+   328.94,
+   16.655,
+   179.745
   ],
   "yaw": 4.6842,
   "environment_animation": {
@@ -762,9 +762,9 @@
   "id": "bridge_wind_streamer_4",
   "asset": "ff-wind-pennant",
   "position": [
-   318.635,
-   16.663,
-   178.336
+   318.63,
+   16.655,
+   178.374
   ],
   "yaw": 4.6842,
   "environment_animation": {

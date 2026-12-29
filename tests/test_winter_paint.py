@@ -117,6 +117,18 @@ class WinterPaint(unittest.TestCase):
                     self.assertFalse(paint.inside(stops, x, z))
                     self.assertFalse(paint.near_lane(lanes, x, z))
 
+    def test_the_ice_runs_on_under_the_lead_of_a_route(self):
+        """F05-T15: a route may begin further up the open road than its lane peels off. The lane is kept free from the fork on, FORK metres before its entry gate, not from the start of the lead."""
+        lanes, leads = paint.lanes(TRACK), 0
+        for r in TRACK['shortcuts']:
+            a, b = r['points'][:2]
+            whole = math.hypot(b['x'] - a['x'], b['z'] - a['z'])
+            first = next(l for l in lanes if (l[2], l[3]) == (b['x'], b['z']))
+            to_gate = whole * r['entry_u'] - math.hypot(first[0] - a['x'], first[1] - a['z'])
+            self.assertAlmostEqual(to_gate, min(paint.FORK, whole * r['entry_u']), 3, r['id'])
+            leads += whole * r['entry_u'] > paint.FORK + 3
+        self.assertEqual(leads, 3, 'High Road, Frostfire Leap and Glacier Cut have a lead')
+
     def test_the_colours_stay_apart_from_road_and_snow(self):
         pal = TRACK['palette']
         light = lambda c: .2126 * c[0] + .7152 * c[1] + .0722 * c[2]
