@@ -34,6 +34,22 @@ class NavContractTable(unittest.TestCase):
                 lane = track['pitlane']
                 self.assertEqual((pit, int(entry), int(exit_), int(bays)), (lane['id'], lane['entry_node'], lane['exit_node'], len(lane['bays'])))
 
+    def test_every_package_name_points_at_an_object_of_the_track(self):
+        """Sprint 6 F01: the table "package name -> id" names two shortcuts, two jumps and four hazards per track, and each id exists in that kind of data."""
+        rows = [[c.strip() for c in line.strip('|').split('|')] for line in (ROOT / 'docs/nav-contract.md').read_text().split('\n') if re.match(r'\| [A-Z][\w ]+ `\w+` \| ', line)]
+        ids = [re.findall(r'`(\w+)`', cell) for row in rows for cell in row]
+        tracks = {t['id']: t for t in (json.loads(p.read_text()) for p in (ROOT / 'game/worlds/metal').glob('**/track.json'))}
+        self.assertEqual(sorted(re.findall(r'`(\w+)`', row[0])[0] for row in rows), sorted(tracks))
+        self.assertEqual(len(ids), 5 * 9)
+        for row in rows:
+            name, *cells = (re.findall(r'`(\w+)`', cell) for cell in row)
+            track = tracks[name[0]]
+            known = [{x['id'] for x in track[key]} for key in ('shortcuts', 'ramps', 'timed_hazards')]
+            for slot, cell in zip(('S1', 'S2', 'J1', 'J2', 'H1', 'H2', 'H3', 'H4'), cells):
+                with self.subTest(track=name[0], slot=slot):
+                    self.assertTrue(cell)
+                    self.assertLessEqual(set(cell), known['SJH'.index(slot[0])])
+
 
 if __name__ == '__main__':
     unittest.main()

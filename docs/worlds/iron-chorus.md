@@ -1,7 +1,7 @@
 # Iron Chorus / Metal Circuit
 
-A 1.95 km heavy-metal festival circuit, with 3–11 laps and 12 racers on every difficulty, laid out as a ring around one central landmark: the
-**Main Stage** at the end of the start straight. Racers compete over 368 racing-line nodes and 18 ordered
+A 1.94 km heavy-metal festival circuit, with 3–11 laps and 12 racers on every difficulty, laid out as a ring around one central landmark: the
+**Main Stage** at the end of the start straight. Racers compete over 376 racing-line nodes and 18 ordered
 checkpoints through seven named sections that all circle the stage, so the LED wall, the horned skull and the flame towers
 stay in view from almost everywhere. The look is *Premium Stylized Low-Poly Anime Racing* in bright daylight: red, orange
 and anthracite with electric blue and violet accents, a bright sky, large readable shapes and a road that always separates
@@ -19,6 +19,10 @@ checked-in output; never hand-edit generated arrays (see "Authoring").
 > run `./tools/validate`, `./tools/defold smoke` and `lap-probe`; a layout change also raises `record_layout` (see below). What the other
 > tracks should take from it is in "Benchmark for the other tracks".
 
+> **Node numbers.** The lap has had 376 nodes (1942 m) since 2026-12-15 (Sprint 6 I01-T16, two corners that tighten at their exit); before it had 368 (1949 m). Against the older numbering the nodes from about 55 on moved by
+> +5 and the nodes from about 156 on (end of the loading spiral) by +8. The hazard bullets below, "Lap structure", "Festival Service Lane", "Gameplay features" and the shortcut table give today's numbers; the dated sections of single
+> work packages (I01-T01 to I01-T15) and all probe readings keep the numbers of their day. The data is always `game/worlds/metal/track.json`.
+
 ## Gameplay, collision and world-life pass (2026-10-13)
 
 Full report: [../iron-chorus-gameplay-pass.md](../iron-chorus-gameplay-pass.md). Layout, sections, gates, routes, ramp data, the pit lane's authored numbers and the pace are unchanged (`record_layout` stays 5; the normal bot flies 78.5 s). What changed:
@@ -27,13 +31,13 @@ Full report: [../iron-chorus-gameplay-pass.md](../iron-chorus-gameplay-pass.md).
   the guitar monolith's flame towers stand clear of every road. Static audit 0 / 0 / 0, `collision-probe` 373 of 373.
 - **Traps.** Next to the five forge presses: **stage pyro** (`stage_jet_1`, `stage_jet_2`: `burst`, cue `flame`, ten beats, on the inside of the arena sweep) and **two lifting road barriers** (`canyon_lift_1`, `canyon_lift_2`: `press`, eight beats, the Amp Canyon straight before the S). Hardware: `iron-flame-grate`, `iron-pyro-rack`, `iron-lift-barrier`, `iron-lift-pump`
   (`tools/asset_import/tracks/iron_chorus_hazards.py`).
-- **Resonance Hammers (Sprint 6 I01-T09, H1).** `resonance_hammer_1` (node 306, outside) and `resonance_hammer_2` (node 312, inside, half a cycle later) in the right sweep behind
+- **Resonance Hammers (Sprint 6 I01-T09, H1).** `resonance_hammer_1` (node 314, outside) and `resonance_hammer_2` (node 320, inside, half a cycle later) in the right sweep behind
   the Backstage Bridge merge: a `swing` with a telegraph (a held hammer, `gimmicks.swing_angle`). Sixteen beats: cocked forward 3.4 m above the road (cooldown, 2.0 s), beacon lit and a
   wind-up of 7 degrees (1.2 s), then one full swing along the road through the outer lane (3.2 s; solid only while its head is below 1.4 m, 1.2 s of the cycle). The head (4.0 m wide,
   collider radius 1.75 m) hangs 3.45 m inside the barrier face: it covers the shoulder and 2 m of asphalt and leaves no gap at the wall; the middle 11.4 m with the `backstage_boost`
   pad are never touched (`tests/hazard_contract.lua` safe line). Hardware: `iron-hammer-boom` (gallows behind the barrier), `iron-resonance-hammer`, `iron-beacon`; cues of the press set
-  (creak while it winds up, thud at the low point). The interval recovery point of the sweep moved behind the second hammer (`hammer_exit`, node 315).
-- **Hot Grates (Sprint 6 I01-T10, H2): the heat slalom.** `hot_grate_1` (node 194, apex of the first bend, side -1) and `hot_grate_2` (node 204, apex of the second bend, side +1,
+  (creak while it winds up, thud at the low point). The interval recovery point of the sweep moved behind the second hammer (`hammer_exit`, node 323).
+- **Hot Grates (Sprint 6 I01-T10, H2): the heat slalom.** `hot_grate_1` (node 202, apex of the first bend, side -1) and `hot_grate_2` (node 212, apex of the second bend, side +1,
   5 beats later) in the gentle S of the guitar descent on piers, right after the two fire fret pads (the left pad lines a kart up for the first apex, the right one for its cold outside).
   Kind `grate`, a surface and never a hit. Twelve beats: dark (cooldown, 2.1 s), beacon on the barrier lit and the slots pulsing dull red (warning, 1.4 s until it can act), full
   orange glow (live, 1.4 s). Footprint 12.375 m from the inner barrier face (the kart's centre is on it from 1.05 m past the middle) and 16.5 m along the road, so each grate covers
@@ -42,7 +46,7 @@ Full report: [../iron-chorus-gameplay-pass.md](../iron-chorus-gameplay-pass.md).
   both apexes, glowing means slalom round them. While live a grounded kart on it has grip x0.55, traction x0.65, steering x1.08, at most 6 m/s^2 of lateral acceleration (`lat`,
   the wet road's `lat_limit` slot), 85 % of its top speed (`speed`, the slush slot: the slide scrubs speed) and a drift that charges 1.5 times as fast (`charge`, the slot of the
   grip zones: the reward for drifting across a glowing apex), applied by `zones.grates` in the grip window after the road ([grip-contract](../grip-contract.md), row 3b). Nothing
-  is reset or pushed. Line probe (`REPORTS/I01_T10_evidence/probe/slalom_probe.lua`, behind the pads, real runtime): cold the apex line takes 4.20 s from node 192 to 214, through
+  is reset or pushed. Line probe (`REPORTS/I01_T10_evidence/probe/slalom_probe.lua`, behind the pads, real runtime): cold the apex line takes 4.20 s from node 192 to 214 (old numbers; today 200 to 222), through
   the heat wave 4.48 s, the tight dodge round both plates 4.45 s, no wall contact; owner 2026-12-13 ("stärker ... spannend"), the first placement on the outside lanes cost the
   AI nothing and a player 0.03 s. Hardware: two plates of the A07 kit per grate (`iron-hot-grate` + `iron-hot-grate-glow` at scale 2.0625, each tipped to the 9 % grade with the
   life entry's `pitch`, the glow with `lamp` + `glow`; two, not more, because the race collection has room for 256 model components), beacon `iron-beacon` on the inner barrier
@@ -51,8 +55,8 @@ Full report: [../iron-chorus-gameplay-pass.md](../iron-chorus-gameplay-pass.md).
   Sound: its own sizzle from one CC0 field recording (Freesound 436470, a hot shovel in water; L38): `grate_warm` crackles while it warns, `grate_hiss` hisses as it goes live
   (ambience cue set `grate`, not the steam vent, which the stage jets play cue-free on a 10-beat cycle: rule R11), and the player's tyres hiss (`grate_sizzle`, `feedback.lua`
   on `grate_enter`) when the kart drives onto a glowing grate. Heard and approved by the owner on 2026-12-23.
-- **Scaffold Sweeps (Sprint 6 I01-T11, H3): a light wave down the guitar body.** `scaffold_sweep_1` (node 164, at the first light mast of the body) and `scaffold_sweep_2`
-  (node 174, at the third mast, 57 m on, where the neck starts to rise) on side +1, the outside of the loading spiral's exit (owner 2026-12-14: the body straight, both on one side).
+- **Scaffold Sweeps (Sprint 6 I01-T11, H3): a light wave down the guitar body.** `scaffold_sweep_1` (node 172, at the first light mast of the body) and `scaffold_sweep_2`
+  (node 182, at the third mast, 57 m on, where the neck starts to rise) on side +1, the outside of the loading spiral's exit (owner 2026-12-14: the body straight, both on one side).
   New kind `sweep` (`gimmicks.sweep_angle/sweep_state`, `sweep_collide`): a low light truss (the A07 `iron-scaffold-sweeper`, 0.41-1.1 m above the road) turns about a hub on the
   shoulder, 2.6 m from the barrier face, 2.35 m before its mast. Sixteen beats: parked along the barrier, pointing back up the road (cooldown, 2.6 s; hub and truss on the shoulder only,
   2.2 m free at the wall, so a kart on the wall passes behind it); its beacon on the barrier lights and the amber light fan `iron-sweeper-warn` grows from the hub over the lane
@@ -65,17 +69,17 @@ Full report: [../iron-chorus-gameplay-pass.md](../iron-chorus-gameplay-pass.md).
   faintly from 30 m; that took the hand count of the race collection to 256, and the test budget was raised to 320 the same day, engine limit 400); painted footprint
   (`circuit_masonry.hazard_marks`, on the grade for a sweep) and a closed barrier (`metal_props.piston_mouths`). The A07 ring `iron-sweeper-base` is not used (half of it would hang
   beside the deck). Cues of the press set (creak while it warns, clank as it stands out). Recovery: `respawn_158` and `respawn_174` fell inside the hazard windows
-  (`respawn_avoid`); `respawn_157` (extra point `scaffold_entry`, the spiral exit) and `respawn_178` (`scaffold_exit`, behind the second truss) replace them.
-- **Forge Grates (Sprint 6 I01-T12, H4): the closing hazard.** `forge_grate` (node 353, side +1) on the apex of the Main Stage finale U's first arc, between the pit lane mouth and the
+  (`respawn_avoid`); `respawn_157` (extra point `scaffold_entry`, the spiral exit) and `respawn_178` (`scaffold_exit`, behind the second truss) replace them (names of that day; today `respawn_163` and `respawn_186`).
+- **Forge Grates (Sprint 6 I01-T12, H4): the closing hazard.** `forge_grate` (node 361, side +1) on the apex of the Main Stage finale U's first arc, between the pit lane mouth and the
   `finale_boost` pad (owner 2026-12-14: the inside of the finale, a steering lock; then the apex, with the gate moved). Kind `grate` with `cue` "forge": the Hot Grates' cycle,
   footprint and grip window (`zones.grates`), other numbers and another look. Ten beats: still (cooldown, 0.9 s), beacon on the inside barrier lit, an outline grows round each
   plate, pulsing dull red, and the lattice trembles (warning, 1.2 s), then the outlines turn full amber and the plates shake hard (live, about 1.5 s) and settle. Footprint 16.25 m from the inside barrier face and 16.25 m along the road:
   it covers the inside, the middle and the AI's apex line (-2.6 m, `REPORTS/I01_T12_evidence/probe/finale_lines.txt`; a kart's centre is on it from 3.93 m left of the centre line);
-  the outside 5.5 m of asphalt are never shaken. The marked pit lane covers the middle of the road from node 345 to 349 and has left it by node 351, so the plates lie behind it,
+  the outside 5.5 m of asphalt are never shaken. The marked pit lane covers the middle of the road from node 353 to 357 and has left it by node 359, so the plates lie behind it,
   and they end 7 m before the boost pad. While live a grounded kart on it keeps 40 % of its steering (`steer` .4, `yaw_scale`) and 85 % of its top speed (`speed`); grip, traction,
   drift charge and the cornering limit stay, so it is a lock and a drag, not the Hot Grates' slide. Never a hit, never a push, no reset (`tests/iron_chorus.lua`,
   `tests/hazard_contract.lua`; validator `expanded.py`: a forge grate keeps grip, traction and charge 1 and steer .3-.7).
-  Gate: the last gate stood at node 352, and `tests/iron_chorus.lua` forbids a recovery point in or right before a footprint; `gate_nodes` now keeps gates out of nodes 346-356 like
+  Gate (old node numbers; today the last gate stands at node 368): the last gate stood at node 352, and `tests/iron_chorus.lua` forbids a recovery point in or right before a footprint; `gate_nodes` now keeps gates out of nodes 346-356 like
   the press rows, so it stands at node 356 (respawns `respawn_352`/`respawn_361` became `respawn_356`/`respawn_364`, `pit_respawn_02` now belongs to gate 17, nav pin renewed).
   The landing zones of the Speaker Jump end 66-74 m before the first plate. Hardware: six `iron-forge-grate` plates of the A07 kit (2 across x 3 along, scale 1.35417, GLB unchanged)
   with the new life `judder` (position only, upward only, 2 cm while warning, 5 cm live), six `iron-forge-grate-warn` outlines (`shadow` + `lamp` + `glow`, unlit: a still picture shows no shake, so warning and live differ in colour like the Hot Grates) and an `iron-beacon` (13 model
@@ -190,14 +194,14 @@ FINAL SPRINT. Section names appear briefly in the HUD when the player enters the
 
 | # | Section | Nodes | Length | Peak height | Character |
 | --- | --- | --- | ---: | ---: | --- |
-| 1 | FESTIVAL ARENA | 1-53 | 292 m | 0 m | 164 m start straight between tall packed stands, banners, light masts and flame towers, straight at the Main Stage, then a wide left sweep (R42, 165 degrees) in front of its LED wall; fan pit, boost pad |
-| 2 | AMP CANYON | 54-124 | 363 m | 0 m | West bank: the amp hairpin (R32, 174 degrees) out of the sweep, a 70 m run north, a big rhythmic S (R31, drift) between walls of giant amplifiers, **Amp Cut** corridor through the S, alternating pulse lanes; the canyon exit runs north **under** the guitar deck |
-| 3 | GUITAR BRIDGE | 125-223 | 524 m | 13 m | NW corner: 32 m run-up, then the **loading spiral** (R27, 280 degrees, +9 m) winds around the guitar body and crosses **over** the canyon exit; flat body (40 m), 100 m neck that rises 2.5 m (strings and frets on the road), flat headstock with fire pads, then a descent on piers (two bends and the north-east corner) |
-| 4 | STEELWORKS | 224-259 | 194 m | 0 m | The long diagonal south-west across the infield: two press rows, the slag belt, the forge twist, a gauntlet of three presses; industrial walls, furnaces, crane, lava; **Backstage Step**: a service route right of the forge twist with a small jump over a cable trench (Sprint 6 I01-T08) |
-| 5 | BACKSTAGE | 260-304 | 225 m | 0 m | A left turn at the centre of the map (R26), then a loop around the crew compound (containers, flight cases, banners); **Backstage Bridge**: walled ramps up to an open steel deck through the backstage hall, over a closed pit (Sprint 6 I01-T06) |
-| 6 | SPEAKER JUMP | 305-345 | 232 m | 4 m | The outer sweep (R30), the long diagonal back south-west, a climb to a plateau, jump arch, two ramps between speaker monoliths with fire jets, long landing deck between stands; the pit lane leaves the road here |
-| 7 | MAIN STAGE FINALE | 346-362 | 83 m | 0 m | The U-turn at the bottom of the map (R35) and the closing sweep (R50) back onto the start straight, stands on both sides |
-| 0 | START GRID | 363-368 | 36 m | 0 m | Grid in front of the stands, the Main Stage ahead |
+| 1 | FESTIVAL ARENA | 1-55 | 273 m | 0 m | 155 m start straight between tall packed stands, banners, light masts and flame towers, straight at the Main Stage, then a wide left sweep (R50, 165 degrees, tightening to R13 at its exit since I01-T16) in front of its LED wall; fan pit, boost pad |
+| 2 | AMP CANYON | 56-129 | 381 m | 0 m | West bank: the amp hairpin (R32, 174 degrees) out of the sweep, a 70 m run north, a big rhythmic S (R31, drift) between walls of giant amplifiers, **Amp Cut** corridor through the S, alternating pulse lanes; the canyon exit runs north **under** the guitar deck |
+| 3 | GUITAR BRIDGE | 130-231 | 518 m | 13 m | NW corner: 27 m run-up, then the **loading spiral** (R27, 280 degrees, tightening to R13 at the top since I01-T16, +9 m) winds around the guitar body and crosses **over** the canyon exit; flat body (40 m), 100 m neck that rises 2.5 m (strings and frets on the road), flat headstock with fire pads, then a descent on piers (two bends and the north-east corner) |
+| 4 | STEELWORKS | 232-267 | 193 m | 0 m | The long diagonal south-west across the infield: two press rows, the slag belt, the forge twist, a gauntlet of three presses; industrial walls, furnaces, crane, lava; **Backstage Step**: a service route right of the forge twist with a small jump over a cable trench (Sprint 6 I01-T08) |
+| 5 | BACKSTAGE | 268-312 | 225 m | 0 m | A left turn at the centre of the map (R26), then a loop around the crew compound (containers, flight cases, banners); **Backstage Bridge**: walled ramps up to an open steel deck through the backstage hall, over a closed pit (Sprint 6 I01-T06) |
+| 6 | SPEAKER JUMP | 313-353 | 232 m | 4 m | The outer sweep (R30), the long diagonal back south-west, a climb to a plateau, jump arch, two ramps between speaker monoliths with fire jets, long landing deck between stands; the pit lane leaves the road here |
+| 7 | MAIN STAGE FINALE | 354-370 | 83 m | 0 m | The U-turn at the bottom of the map (R35) and the closing sweep (R50) back onto the start straight, stands on both sides |
+| 0 | START GRID | 371-376 | 36 m | 0 m | Grid in front of the stands, the Main Stage ahead |
 
 The lap closes at ground level (finish at y = 0, steepest grade 11.5 %). Exactly one place has overlapping roads in plan view: the
 Guitar Bridge overpass (see below), declared in `track.crossings`; everywhere else the validator rejects overlaps. The road is 16-18 m
@@ -239,7 +243,7 @@ the art direction and all other tracks.
 Infrastructure for later pit stops; **no pit-stop mechanics, speed limit or AI use yet.** Data: `iron_chorus_pit.py` (`PIT`, `SPEEDS`), shared builder
 `tools/asset_import/pit_data.py`, runtime `game/core/track/pitlane.lua` (generic, shared with Razorline Riot), dressing `iron_chorus_dress_pit.py`.
 
-- **Entry.** The lane leaves the racing line on the ground, 2 nodes after the Speaker Jump landing deck has come down (node 347, x 47.6 z -81.2), before the finale U-turn.
+- **Entry.** The lane leaves the racing line on the ground, 2 nodes after the Speaker Jump landing deck has come down (node 355, x 47.6 z -81.2), before the finale U-turn.
   The mouth is flared; an entry board stands in the pocket behind the fork facing the oncoming road, a `PIT LANE` board at the mouth, the `PIT ENTRY` gantry on
   `pit_speed_start` and marker posts along the flare.
 - **Route.** It runs around the *outside* of the finale U-turn and up the west side of the start straight and never crosses the racing line. It is 296 m long and 8 m wide
@@ -247,7 +251,7 @@ Infrastructure for later pit stops; **no pit-stop mechanics, speed limit or AI u
   A 0.9 m pit wall with a barrier separates it from the road.
 - **Bays.** Twelve service bays (`pit_bay_01` ... `pit_bay_12`, pitch 10 m, 6 x 3.8 m stop zones, a 5.2 m apron, garages 10 x 5.2 m) on the outer (west) side, numbered on the
   asphalt and on signs. Bay 1 sits at z -61, bay 12 at z 49, on the lane axis x -27.2. Modular kit: `iron-pit-*` assets (32 GLBs, see `assets/blender/metal/README.md`).
-- **Merge.** After the bay row and an 8 m merge gap a 62 m merge eases the lane into the left edge of the start straight before the arena sweep (`pit_merge`, `pit_exit`, node 21);
+- **Merge.** After the bay row and an 8 m merge gap a 62 m merge eases the lane into the left edge of the start straight before the arena sweep (`pit_merge`, `pit_exit`, node 22);
   the `PIT EXIT` gantry stands on `pit_speed_end` and a `MERGE` board before the tail.
 - **Hooks (`track.pitlane.markers`, `track.pitlane.bays`, `track.pitlane.ai_route`; nothing reads them yet).** Brief name -> data: `PIT_ENTRY` = `pit_entry` (s 0), `PIT_SPEED_LIMIT_START` = `pit_speed_start`
   (under the entry gantry), `PIT_LANE_BEGIN` = `pit_lane_begin`, `PIT_STALL_01..12` = `pit_bay_01..12` (twelve stalls since 2026-12-08; the bay count is `PIT['bays']` and the generator
@@ -270,7 +274,7 @@ Infrastructure for later pit stops; **no pit-stop mechanics, speed limit or AI u
 ## Gameplay features
 
 ### Guitar Bridge overpass
-The canyon exit (ground, node 100-128) runs north; the loading spiral comes back over it (node 139-168) with at least 8 m of free
+The canyon exit (ground) runs north; the loading spiral comes back over it (nodes 154-182 over 117-145) with at least 8 m of free
 height, so the driver sees the road below and later drives under the deck they raced over. This is the only crossing and the only
 place where the runtime has to tell two levels apart:
 
@@ -283,13 +287,13 @@ place where the runtime has to tell two levels apart:
   onto the canyon exit simply drives the spiral again (no checkpoint credit is ever granted by changing level).
 
 ### Speaker Jump and the Iron Leap
-Two ramps share one flat approach at node 329 on the +4 m plateau. **Normal**: 8.5 m wide on the right (offset -5.75 m), 2.6 m high,
+Two ramps share one flat approach at node 337 on the +4 m plateau. **Normal**: 8.5 m wide on the right (offset -5.75 m), 2.6 m high,
 impulse 8, landing strip 26-50 m after the ramp centre, a clean landing without bonus. **Risk, the IRON LEAP** (Sprint 6 I01-T07, the
 track's jump J1): 6 m wide on the left (offset +7 m, from 4 m beside the centre line to the road edge), 4.0 m high, impulse 10.8,
 landing strip 38-58 m; a landing inside it pays a *perfect landing* (14 Groove and a 9 m/s, 1 s boost). Seen from the kart the
 narrow red ramp has the IRON LEAP name board beside it (`iron-leap-board`, on the funnel wall and the barrier).
 
-**The pit.** Behind the lip of the risk ramp the inside of the plateau is a sunken concert pit, 24 m long (nodes 330-334, 6-30 m
+**The pit.** Behind the lip of the risk ramp the inside of the plateau is a sunken concert pit, 24 m long (nodes 338-342, 6-30 m
 after the ramp centre) and 4 m deep, from 4 m beside the centre line to the infield barrier (`track.deck_gaps`, generator
 `track_geometry.deck_gap`: the deck and road slabs of those segments end at `inner`). The rest of the plateau is the safe bridge:
 the normal ramp and the free lane between the ramps (-1.5 to +4.0 m, 5.5 m wide) continue on it; a steel rail with a hazard cap and
@@ -301,7 +305,7 @@ the end wall the jump flies at is striped, and both deck ends carry a hazard ban
 **The risk.** Engine-measured with the virtual gamepad (`ramp_probe.py`, Sprint 6 I01-T07): at 12-14 m/s the kart touches down
 28-29 m after the ramp centre, in the pit; at 15 m/s it reaches the far deck edge (29.9 m), at 16 / 18 / 20 m/s 30.9 / 34.2 / 37.0 m,
 the perfect strip from 22 m/s (air time 1.57 s). A kart that drops in counts as off the road (4 m below the deck, `query.surface`),
-the off-track watchdog puts it back on the plateau before the ramps (respawn 327) and it drives on over the bridge: the fall costs
+the off-track watchdog puts it back on the plateau before the ramps and it drives on over the bridge: the fall costs
 about 9 s (`fall12`: 17.4 s against 8.1 s on the road centre). The AI takes the risk ramp only at 19 m/s or more
 (`ai_hint.min_speed`; below that it chooses the normal ramp). The normal ramp moved 0.75 m outward: its cheek used to stand
 0.25 m beside the centre line (Sprint 6 G01 finding), so a kart on the road centre clipped it; now the centre line keeps 1.5 m.
@@ -313,19 +317,19 @@ walls and the funnel act only inside the pit section.
 ### Backstage Step (jump J2)
 The track's second jump (Sprint 6 I01-T08) is independent of the Speaker Jump: a short optional service route on the right of the
 forge twist (`backstage_step`, a `kind='bridge'` route with its own kicker `step_kicker`, data in `iron_chorus.BACKSTAGE_STEP`). The
-twist bulges 9.6 m to the left; the route forks at node 233 (`twist_start`, leaving the road at 10 degrees) and merges at node 250
+twist bulges 9.6 m to the left; the route forks at node 241 (`twist_start`, leaving the road at 10 degrees) and merges at node 258
 (`press_b`, at 7 degrees, before the second press row). Along the chord it has: a flat mouth, a 6 m kicker straight from the ground
 (1.4 m, lip 27.5 m after the fork), a 7.5 m gap over the **cable trench**, a 3 m landing platform at the lip's height, a 22 % descent
 and a long flat S back onto the road (no kink over 10 degrees). The trench is a closed pit (`deck_pit`, offset 1.0 m, walls 1.4 m):
 ground walls beside the airborne legs and an end wall across the trench under the platform's face (`track_geometry.route_walls`:
 the karts' ground model does not stop a kart under a deck more than 1 m above it, so the face is a wall). The main barrier opens
-on the right along nodes 235-245; the route's walls are the run-off edge of the twist's first bend there. A BACKSTAGE STEP name
+on the right along nodes 243-247 and 250-254; the route's walls are the run-off edge of the twist's first bend there. A BACKSTAGE STEP name
 board (`backstage-step-board`) spans the route 1 m up the kicker (posts on the route walls, 3 m over the deck), and two SHORTCUT
 boards stand before the fork.
 
-Gate 13 used to stand at node 236, inside the twist; it moved to node 231, 12.6 m before the fork, so every other gate and the 18
+Gate 13 used to stand inside the twist; it moved to a place 12.6 m before the fork (node 239 today), so every other gate and the 18
 checkpoints stay (the route's entry gate is gate 14; from gate 13 to the mouth the AI has the 10 m it needs to commit). Respawn
-`respawn_231` follows the gate; `respawn_239` is a new interval point beside the route.
+`respawn_239` follows the gate; `respawn_247` is a new interval point beside the route.
 
 **The risk.** Engine-measured with the virtual gamepad (`ramp_probe.py route backstage_step`, Sprint 6 I01-T08): from 15 m/s the
 kart lands cleanly on the platform (0 wall contacts; air 0.53 s at 15 m/s, 0.38 s at 22 m/s, 0.35 s at 25 m/s); at 14 m/s and below
@@ -347,14 +351,14 @@ is slower than the main road.
 
 | Route | Nodes | Width | Main line | Route | Exit boost | Reward |
 | --- | --- | ---: | ---: | ---: | --- | ---: |
-| `amp_cut` FOUNDRY LANE (the old Amp Cut; S between walls, Sprint 6 I01-T05) | 88 -> 120 | 6.4 m | 151 m | 119 m | 5 m/s, 0.5 s | 8 Groove per lap |
-| `backstage_cut` BACKSTAGE BRIDGE (the old Backstage Cut; open deck over a pit, Sprint 6 I01-T06) | 268 -> 300 | 5.6 m | 157 m | 100 m | 6 m/s, 0.6 s | 16 Groove per lap |
-| `backstage_step` BACKSTAGE STEP (jump J2 over a cable trench, Sprint 6 I01-T08; see above) | 233 -> 250 | 5.6 m | 82 m | 80 m | 9 m/s, 1.1 s | 10 Groove per lap |
+| `amp_cut` FOUNDRY LANE (the old Amp Cut; S between walls, Sprint 6 I01-T05) | 93 -> 125 | 6.4 m | 151 m | 119 m | 5 m/s, 0.5 s | 8 Groove per lap |
+| `backstage_cut` BACKSTAGE BRIDGE (the old Backstage Cut; open deck over a pit, Sprint 6 I01-T06) | 276 -> 308 | 5.6 m | 157 m | 100 m | 6 m/s, 0.6 s | 16 Groove per lap |
+| `backstage_step` BACKSTAGE STEP (jump J2 over a cable trench, Sprint 6 I01-T08; see above) | 241 -> 258 | 5.6 m | 82 m | 80 m | 9 m/s, 1.1 s | 10 Groove per lap |
 
 **BACKSTAGE BRIDGE: the Backstage Cut became an open service bridge (Sprint 6 I01-T06)**: before, the route was a walled
 ground corridor with four stage crates as a slalom. The package asked for a second shortcut with its own risk, an elevated
 service bridge with care at the re-entry, unlike the walled S of the Foundry Lane. The route keeps its id `backstage_cut`, its
-gates, entry gate 15 and the barrier openings (nodes 270-273 / 294-296). It is now:
+gates, entry gate 15 and the barrier openings (nodes 278-281 / 302-304). It is now:
 
 - **Line.** `BACKSTAGE_BRIDGE_M` in `iron_chorus.py` (metres along the 100.2 m chord): the walled mouth at road level (0-26 m),
   a solid ramp up at no more than 14 % (26-36 m), the OPEN deck over the crew yard (36-66 m: at least 1.1 m high, crest 2.3 m at

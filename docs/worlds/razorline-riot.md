@@ -45,16 +45,16 @@ A clockwise, pear-shaped lap that starts bottom-left heading north (the HUD show
 
 | # | Section (HUD name) | Nodes | Length | Peak height | Normal bot | Character |
 | --- | --- | --- | ---: | ---: | ---: | --- |
-| 1 | RIOT ARENA | 1-31 | 183 m | 0 | 7 s | 178 m start straight between scaffold stands, burner pylons, banners and speaker towers, the Riot Kicker (twin ramps) and the RIFF RACERS gantry over the line |
-| 2 | KNIFE ALLEY | 32-70 | 192 m | 0 | 9 s | six rapid direction changes (r 22-26 m, 14-16 m wide, drift) between riot walls with crowd platforms; chevrons on every flick |
+| 1 | RIOT ARENA | 1-31 | 182 m | 0 | 7 s | 178 m start straight between scaffold stands, burner pylons, banners and speaker towers, the Riot Kicker (twin ramps) and the RIFF RACERS gantry over the line |
+| 2 | KNIFE ALLEY | 32-70 | 191 m | 0 | 9 s | six rapid direction changes (r 22-26 m, 14-16 m wide, drift) between riot walls with crowd platforms; chevrons on every flick |
 | 3 | RAZOR BRIDGE | 71-144 | 402 m | 8 m | 16 s | swing north-east, climb to a raised 11-12 m wide steel deck (W-piers every 20 m), a left kink, an S-flick, the 11 m neck under the arches, a right bow, an S-flick and the long descent |
 | 4 | CORE PIT | 145-221 | 401 m | 0 | 17 s | the descent into the pit, a portal, a roof that turns the complex into a tunnel, three hanging-press rows, a left-right squeeze and a closing kink between machine walls |
-| 5 | CATWALK CUT | 222-254 | 154 m | 3 m (route) | 7 s | the safe loop swings out and back in three drifting arcs; the shortcut crosses the infield on a narrow raised deck and jumps a 22 m gap over a machinery pit |
-| 6 | DRIFTWALL RING | 255-320 | 313 m | 0 | 12 s | three big fast sweepers (r 96-150 m) along the painted driftwall: flow |
-| 7 | RIOT FINALE | 321-366 | 226 m | 0 | 9 s | a straight, a fast flick, a knife chicane, the last corner and the line |
-| 0 | START GRID | 367-372 | 36 m | 0 | 1 s | grid below the gantry |
+| 5 | CATWALK CUT | 222-254 | 154 m | 3 m (route) | 7 s | the safe loop swings out and back in three drifting arcs; the shortcut crosses the infield on a narrow raised deck and jumps a 22 m gap over a machinery pit (route name OVERDRIVE DECK since Sprint 6 R02-T06) |
+| 6 | DRIFTWALL RING | 255-328 | 347 m | 0 | 12 s | three big fast sweepers (r 96-150 m) along the painted driftwall: flow; a shallow loop to the outside with the **Cutline Alley** as its chord (Sprint 6 R02-T05) |
+| 7 | RIOT FINALE | 329-374 | 226 m | 0 | 9 s | a straight, a fast flick, a knife chicane, the last corner and the line |
+| 0 | START GRID | 375-380 | 36 m | 0 | 1 s | grid below the gantry |
 
-372 nodes, 1906 m, 24 gates, 53 respawns, 12 spawns; 8 m peak (the bridge), steepest grade 6.7 % (limit 12 %; 10.2 % before the flow pass below), no overlapping roads and so no
+380 nodes, 1940 m (372 nodes and 1906 m before the Cutline Alley loop of Sprint 6 R02-T05; nodes from 297 on moved by +8, dated sections below keep the numbers of their day), 24 gates, 53 respawns, 12 spawns; 8 m peak (the bridge), steepest grade 6.7 % (limit 12 %; 10.2 % before the flow pass below), no overlapping roads and so no
 `crossings`. The road is 11-18 m wide (neck 11 m, start 18 m) with 1.4-3 m shoulders; the barrier line hugs the narrow sections (`SHOULDER`
 in the spec). Palette: asphalt `[.27 .27 .32]`, crimson/white kerbs, plum ground; lighting is a rose-magenta dusk key with violet shade
 (`overlay.lua`).

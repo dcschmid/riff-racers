@@ -76,11 +76,11 @@ Owner: who has to decide or do it. None of them blocks starting another package.
 | Point | Owner | Evidence |
 |---|---|---|
 | ~~Cathedral pit exit: 0.32 m step and `pit_nose_2` close to the lane~~ fixed: `pit_nose_2` by P08, the step by the pit exit ramp of C03-T13 | done | `tools/validation/track_contract_known.json` is empty |
-| Iron Chorus ramp cheek 0.25 m beside the line | Iron Chorus jump package (I01-T07/T08) | same file |
-| 46 pit boxes, the package asks for 60 | P01, P02, then each T13 | `track.json` `pitlane`: 10 / 6 / 6 / 12 / 12 |
-| Razorline shortcut B and Iron Chorus jump B do not exist | R02-T06, I01-T08 | G00 report, R-04 |
-| Which route is S1/S2/J1/J2 is unknown | each track's T00 | [nav-contract](../../nav-contract.md) |
-| Weather ice in heavy snow is announced only once the kart is on it | project owner | [visibility](../../visibility.md) |
+| ~~Iron Chorus ramp cheek 0.25 m beside the line~~ fixed by I01-T07 (1.5 m clear) and the ramp edges of 2026-12-26 | done | same file |
+| ~~46 pit boxes, the package asks for 60~~ twelve bays on every track since A06 (2026-12-09) | done | `track.json` `pitlane.bays`: 12 / 12 / 12 / 12 / 12 |
+| ~~Razorline shortcut B and Iron Chorus jump B do not exist~~ built: `cutline_alley` (R02-T05), `backstage_step` (I01-T08) | done | [nav-contract](../../nav-contract.md) |
+| ~~Which route is S1/S2/J1/J2 is unknown~~ decided by the packages T05 to T12 of each track, table in the contract | done | [nav-contract](../../nav-contract.md) |
+| ~~Weather ice in heavy snow is announced only once the kart is on it~~ fixed by F05-T14: it forms only on the painted ice | done | [visibility](../../visibility.md) |
 | `track-briefs/World-01/*.md` not found; performance and draw call limits; target hardware | project owner | G00 and G02 reports |
 | Frame times on the player's hardware, controller feel, the real monitor not tested | F02, F03; project owner | G09 and G10 reports |
 | Version number for this branch | F04, project owner | G00 report, R-08 |

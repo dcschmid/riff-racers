@@ -13,8 +13,19 @@ The drivable graph of the five tracks, as the existing `track.json` formats alre
 | Pit-in, pit-out | `pitlane` | `entry_node`, `exit_node`, `points`, `markers` (`entry`, `speed_start`, `bay`, `speed_end`, `exit`) |
 | Merge | `exit_node` of a shortcut or the pit lane | no separate object: the last point lies on the road, heading along it |
 
-Which shortcut or jump is called S1, S2, J1 or J2 in the package is **not decided** (`UNKNOWN`): the package names differ from the ids, and each track's T00 task
-classifies them. Until then the repository ids count.
+The Sprint 6 package names two shortcuts (S1, S2), two jumps (J1, J2) and four hazards (H1 to H4) per track. The track packages T05 to T12 decided which object that is;
+`tests/test_nav_contract_table.py` checks that every id below exists in the track data. In code and data the ids count, the names are what the player reads. Everything else on the tracks (older hazards,
+the third and fourth routes) is extra and stays.
+
+| Track | S1 | S2 | J1 | J2 | H1 | H2 | H3 | H4 |
+|---|---|---|---|---|---|---|---|---|
+| Iron Chorus `iron_chorus` | Foundry Lane `amp_cut` | Backstage Bridge `backstage_cut` | Iron Leap `speaker_risk` | Backstage Step `step_kicker` | Resonance Hammers `resonance_hammer_1` `resonance_hammer_2` | Hot Grates `hot_grate_1` `hot_grate_2` | Scaffold Sweeps `scaffold_sweep_1` `scaffold_sweep_2` | Forge Grates `forge_grate` |
+| Razorline Riot `razorline_riot` | Cutline Alley `cutline_alley` | Overdrive Deck `catwalk_cut` | Riot Gap `cut_kicker` | Container Kick `kicker_risk` | Razorline Shutters `razor_shutter_1` `razor_shutter_2` | Gravel & Dust `gravel_dust_1` `gravel_dust_2` | Cargo Sliders `cargo_slider_1` `cargo_slider_2` | Deck Rivets `deck_rivets_1` `deck_rivets_2` |
+| Cathedral Circuit `cathedral_of_ash` | Crypt Passage `cloister_cut` | Choir Gallery `broken_gallery` | Vault Leap `gap_risk` | Gallery Step `bell_risk` | Bell Pendulum `bell_pendulum` | Stage Fog `stage_fog_1` `stage_fog_2` | Organ Shutters `organ_shutter_1` `organ_shutter_2` | Stone Drips `stone_drips` |
+| Thunderforge `machine_reign` | Anvil Passage `furnace_cut` | Stormwalk Connector `broken_bridge` | Thunder Drop `bridge_kicker` | Anvil Hop `hammer_risk` | Thunder Coils `arc_climb` `arc_climb_2` `arc_run` | Steam Vents `steam_vent_1` `steam_vent_2` | Hammer Sweepers `hammer_sweeper_1` `hammer_sweeper_2` | Storm Crosswind `stormwalk_wind` |
+| Frostfire Run `frostfire_run` | Glacier Cut `glacier_cut` | Lava Vent Bypass `lava_vent_bypass` | Frostfire Leap `leap_kicker` | Glacier Shelf Hop `valhalla_risk` | Thermal Vents `lava_vent_1` `lava_vent_2` `lava_vent_3` `lava_vent_4` `lava_vent_5` `lava_vent_6` `lava_vent_7` `lava_vent_8` | Ice Bridge Winds `bridge_wind` | Icefall Signals `ice_fall_v` `ice_fall_1` `ice_fall_2` | Cinder Drifts `cinder_drift_1` `cinder_drift_2` |
+
+Two hazards act on a route, not on the main road: `stormwalk_wind` on `broken_bridge` and `bridge_wind` on `high_road`.
 
 ## The graph today
 

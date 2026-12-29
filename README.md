@@ -63,7 +63,7 @@ Face buttons are named by position (bottom = A / Cross). The Pause menu lists Co
 same table, and Settings (audio, Driving Assists) is reachable from both the main menu and Pause.
 Solo uses one gamepad and Co-op takes two. Defold's built-in mapping handles recognized controllers; real
 controller hardware still needs platform testing. Jumping occurs on the orange ramp;
-there is no manual hop binding. The Amp Cut and Backstage Cut corridors on Iron Chorus are optional shortcuts that
+there is no manual hop binding. The Foundry Lane, Backstage Bridge and Backstage Step on Iron Chorus are optional shortcuts that
 reward a clean line with Groove and an exit boost. Cyan chevrons are boost pads. Shoulder surfaces slow you.
 
 ## Validation and smoke tests
@@ -134,7 +134,7 @@ Rebuild full assets when changing track geometry so visuals and collisions agree
 
 World `metal` has five tracks, all discovered from `game/content/tracks.json`
 (Track Select has no per-track code): Iron Chorus, Razorline Riot (thrash), Cathedral Circuit (`cathedral_of_ash`, doom),
-Thunderforge (`machine_reign`, power metal) and Frostfire Run (folk metal). Only the first is open at the start; a top-3
+Thunderforge (`machine_reign`, industrial metal) and Frostfire Run (folk metal). Only the first is open at the start; a top-3
 finish unlocks the next and earns a Gold/Silver/Bronze trophy (see [progression](docs/progression.md)).
 See [Metal World 1](docs/worlds/metal-world-1.md).
 

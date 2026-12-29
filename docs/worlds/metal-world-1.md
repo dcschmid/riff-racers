@@ -7,14 +7,14 @@ per-track menu code, preview or loader branch. Per-track pages: [Razorline Riot]
 
 | Track (registry order) | Genre / BPM | Length | Height | Signature | Shortcut |
 | --- | --- | --- | --- | --- | --- |
-| Iron Chorus `iron_chorus` | Metal / 148 (world tempo) | 1949 m | 13 m (guitar bridge spiral and deck), 4 m (jump plateau) | LED-wall Main Stage, guitar bridge overpass, forge presses, speaker jump | Backstage Bridge (open deck over a pit, Sprint 6 I01-T06), Foundry Lane (corridor S) |
-| Razorline Riot `razorline_riot` | Thrash / 176 | 1906 m (V2 rebuild, 2026-10-08) | 8 m (Razor Bridge) | Press rows (hanging presses in a roofed pit) | Catwalk Cut (raised bridge route) |
-| Cathedral Circuit `cathedral_of_ash` | Doom / 74 | 2521 m (rebuilt 2026-10-11) | 15.4 m (gallery climb, gap plateau and bell tower) | Grand Apse, Ruin Gap and Bell Tower jumps, pit lane | Cloister Cut (corridor), Broken Gallery (raised deck over a collapsed bay) |
-| Thunderforge `machine_reign` | Power Metal / 120 | 2470 m (rebuilt 2026-10-11, Sprint 6 T04-T01) | 30 m (climb plateau, cliff run and forge level; the drop to 12 m) | Thunderstorm over a mountain forge: start gate, Lightning Climb, the Forge hall, the Hammer twin ramps, rain and lightning, pit lane | Anvil Passage (`furnace_cut`) and Maintenance Tunnel (corridors), Stormwalk Connector (`broken_bridge`, crosswind and jump over the gorge) |
+| Iron Chorus `iron_chorus` | Metal / 148 (world tempo) | 1942 m | 13 m (guitar bridge spiral and deck), 4 m (jump plateau) | LED-wall Main Stage, guitar bridge overpass, forge presses, speaker jump | Foundry Lane (`amp_cut`, corridor S), Backstage Bridge (`backstage_cut`, open deck over a pit, Sprint 6 I01-T06), Backstage Step (`backstage_step`, jump over a cable trench) |
+| Razorline Riot `razorline_riot` | Thrash / 176 | 1940 m (V2 rebuild 2026-10-08, Sprint 6 R02-T05) | 8 m (Razor Bridge) | Press rows (hanging presses in a roofed pit) | Cutline Alley (`cutline_alley`, corridor between containers), Overdrive Deck (`catwalk_cut`, raised bridge route with the Riot Gap jump) |
+| Cathedral Circuit `cathedral_of_ash` | Doom / 74 | 2521 m (rebuilt 2026-10-11) | 15.4 m (gallery climb, gap plateau and bell tower) | Grand Apse, Ruin Gap and Bell Tower jumps, pit lane | Crypt Passage (`cloister_cut`, corridor), Choir Gallery (`broken_gallery`, raised deck over a collapsed bay) |
+| Thunderforge `machine_reign` | Industrial Metal (genre shown in the game; the race theme since 2026-12-23 is Power Metal) / 120 | 2467 m (rebuilt 2026-10-11, Sprint 6 T04-T01) | 30 m (climb plateau, cliff run and forge level; the drop to 12 m) | Thunderstorm over a mountain forge: start gate, Lightning Climb, the Forge hall, the Hammer twin ramps, rain and lightning, pit lane | Anvil Passage (`furnace_cut`) and Maintenance Tunnel (corridors), Stormwalk Connector (`broken_bridge`, crosswind and jump over the gorge) |
 | Frostfire Run `frostfire_run` | Viking / Folk Metal / 140 | 2571 m (rebuilt 2026-10-12, Sprint 6 F05-T01) | 27 m (summit; glacier shelf at 13 m) | Ice meets fire: Frostfire Gate, Frozen Fang, Dragon's Maw, Inferno Rift, Valhalla Descent, pit lane, snow | High Road (ledge over the Split Rune Pass), Frostfire Leap (30 m jump over the lava), Glacier Cut (ice tunnel, brake for the ice), Lava Vent Bypass (service way beside the lava kettle, drive round two pulsing heat fields); on the summit the Glacier Shelf Hop, a ramp over a crevasse with a free lane beside it |
 
-Each track has 3 laps, a 12-slot grid, the shared difficulty/AI/Groove/Amplify/scoring/results systems, one data-driven
-route with its own `ai_trait`, 12 spawns and about 30 respawns (every checkpoint gate plus route extras).
+Each track has 3 laps, a 12-slot grid, the shared difficulty/AI/Groove/Amplify/scoring/results systems, two to four data-driven
+routes, each with its own `ai_trait`, twelve pit bays, 12 spawns and 46 to 61 respawns (every checkpoint gate plus interval and route extras). The current numbers per track are in [the navigation contract](../nav-contract.md).
 
 ## What is shared (no engine rebuild)
 

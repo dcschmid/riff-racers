@@ -1,9 +1,9 @@
-# Thunderforge (`machine_reign`, heroic Power Metal, 120 BPM)
+# Thunderforge (`machine_reign`, shown in the game as Industrial Metal; Power Metal race theme, 120 BPM)
 
 Registry id `machine_reign` (display name **Thunderforge** since the rebuild of 2026-10-11, the id never changed) · world `metal` · 3 laps · 12-slot grid · spec `tools/asset_import/tracks/machine_reign.py`
 (plus `machine_reign_cuts.py`, `machine_reign_pit.py` and the `machine_reign_dress_*.py` modules) · `record_layout` 2.
 
-A thunderstorm over a mountain forge at night: a lap of 2470 m over three levels (the grid at 0 m, the climb plateau at 22.4 m, the cliff and forge level at 30 m, the drop to the
+A thunderstorm over a mountain forge at night: a lap of 2467 m over three levels (the grid at 0 m, the climb plateau at 22.4 m, the cliff and forge level at 30 m, the drop to the
 12 m floor and back to 0 m), 282 nodes, steepest grade 9.2 % (10.7 % before the T04-T01 flow pass), three shortcuts, two jumps (one on a shortcut, one with twin ramps), twelve timed hazards and a pit lane. Difficulty 4 of 5. The old Machine Reign (1102 m, Line Zero, Conveyor Cut)
 was replaced in place; its handover is [../handover-track-4.md](../handover-track-4.md).
 
