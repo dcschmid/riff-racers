@@ -16,7 +16,7 @@ red-orange: the risky one) and the twin ramps share one repaved approach with a 
   hazard_marks     the exact footprint of every timed hazard painted on the road (hatched gold and dark) so the danger zone reads before the telegraph starts.
 """
 import math
-from track_geometry import main_distance, route_geometry, ramp_frame, clear_route_spot, deck_gap_parts, shoulder_at
+from track_geometry import main_distance, segments, road_slabs, box_top, route_geometry, ramp_frame, clear_route_spot, deck_gap_parts, shoulder_at
 
 STONE = (.26, .26, .34)
 STONE_LIGHT = (.45, .44, .53)
@@ -121,6 +121,89 @@ def deck_mouth(track, cube, col, route, a, b):
                 emissive(cube('ember-glow-inlay', cx + ox, base + .035, cz + oz, .1, .03, step, edge, yaw))
 
 
+def top_of(pieces, x, z):
+    """Height of the highest of these boxes at (x, z), None beside all of them."""
+    return max((h for h in (box_top(p, x, z) for p in pieces) if h is not None), default=None)
+
+
+def near_segments(track, piece, reach):
+    """The segments of the lap within `reach` m of a deck piece: main_distance over them alone is right for every place of the piece that is nearer to the road than that."""
+    x, _, z, _, _, d, _, _ = piece
+    return [s for s in segments(track) if math.hypot((s['p']['x'] + s['q']['x']) / 2 - x, (s['p']['z'] + s['q']['z']) / 2 - z)
+            <= reach + d / 2 + s['width'] / 2 + math.hypot(s['q']['x'] - s['p']['x'], s['q']['z'] - s['p']['z']) / 2]
+
+
+def beside_road(track, piece, offset, margin, step=.25):
+    """[(from, to)] metres along a deck piece (0 = its middle) where the line `offset` m beside its centre line runs at least `margin` m beside the asphalt; the whole piece where the road is far."""
+    x, _, z, _, _, d, yaw, pitch = piece
+    near = near_segments(track, piece, abs(offset) + margin)
+    if not near:
+        return [(-d / 2, d / 2)]
+    ox, oz = lateral(yaw, offset)
+    n, out = max(1, math.ceil(d / step)), []
+    for k in range(n):
+        lo, hi = -d / 2 + k * d / n, -d / 2 + (k + 1) * d / n
+        if not all(main_distance(track, x + ox + math.sin(yaw) * math.cos(pitch) * at, z + oz + math.cos(yaw) * math.cos(pitch) * at, near) >= margin for at in (lo, hi)):
+            continue
+        if out and abs(out[-1][1] - lo) < 1e-6:
+            out[-1] = (out[-1][0], hi)
+        else:
+            out.append((lo, hi))
+    return [r for r in out if r[1] - r[0] > .5]
+
+
+def deck_cells(track, piece, margin=.3, step=.3):
+    """[(from, to, left, right)] the deck of a piece cut along the edge of the road: metres along it (0 = its middle) and across it. One cell where the whole width is beside the asphalt, short
+    ones along the edge. `margin`: the cells end under the painted edge line of the road (.075 to .525 m beside the asphalt), which covers their steps."""
+    x, _, z, w, _, d, yaw, pitch = piece
+    near = near_segments(track, piece, w / 2 + margin)
+    if not near:
+        return [(-d / 2, d / 2, -w / 2, w / 2)]
+    n, m, out = max(1, math.ceil(d / step)), math.ceil(w / .1), []
+    for k in range(n):
+        lo, hi = -d / 2 + k * d / n, -d / 2 + (k + 1) * d / n
+        flat, best, start = (lo + hi) / 2 * math.cos(pitch), None, None
+        for i in range(m + 2):
+            offset = -w / 2 + i * w / m
+            ox, oz = lateral(yaw, offset)
+            free = i <= m and main_distance(track, x + ox + math.sin(yaw) * flat, z + oz + math.cos(yaw) * flat, near) >= margin
+            if free and start is None:
+                start = offset
+            if not free and start is not None:
+                if best is None or offset - w / m - start > best[1] - best[0]:
+                    best = (start, offset - w / m)
+                start = None
+        if best is None or best[1] - best[0] < .3:
+            continue
+        if out and out[-1][2:] == best and abs(out[-1][1] - lo) < 1e-6:
+            out[-1] = (out[-1][0], hi) + best
+        else:
+            out.append((lo, hi) + best)
+    return out
+
+
+def steel_deck(track, cube, col, piece):
+    """One piece of a steel bridge deck. Karts of the lap drive on the asphalt, so nothing raised may lie on it (until Sprint 6 F01 179 m of kerbs did, on four tracks): the deck is cut along the
+    edge of the road, each kerb ends where its side of the lane meets the asphalt, and `fork_marks` paints the lane from there."""
+    x, y, z, w, h, d, yaw, pitch = piece
+    deck, edge, kerb, center = col('bridge_deck', (.2, .2, .28)), col('bridge_edge', GOLD), col('kerb_a', STONE_LIGHT), col('bridge_center', (.82, .72, .52))
+
+    def bar(name, offset, lo, hi, up, width, height, color, share=1.0):
+        ox, oz = lateral(yaw, offset)
+        mid = (lo + hi) / 2
+        flat = mid * math.cos(pitch)
+        return cube(name, x + ox + math.sin(yaw) * flat, y + up - mid * math.sin(pitch), z + oz + math.cos(yaw) * flat, width, height, (hi - lo) * share, color, yaw, pitch)
+    for lo, hi, left, right in deck_cells(track, piece):
+        bar('solo-deck', (left + right) / 2, max(lo - .01, -d / 2), min(hi + .01, d / 2), 0, right - left, h, deck)       # a centimetre into the next cell: no hairline between them
+    for lo, hi in beside_road(track, piece, 0, .4):
+        emissive(bar('ember-glow-centre', 0, lo, hi, h / 2 + .03, .2, .05, center, .6))
+    for sign in (-1, 1):
+        for lo, hi in beside_road(track, piece, sign * (w / 2 - .3), .35):
+            bar('gallery-kerb', sign * (w / 2 - .3), lo, hi, h / 2 + .14, .6, .28, kerb)
+        for lo, hi in beside_road(track, piece, sign * (w / 2 - .72), .4):
+            emissive(bar('ember-glow-inlay', sign * (w / 2 - .72), lo, hi, h / 2 + .03, .1, .03, edge, .96))
+
+
 def gallery(track, cube, col):
     """The deck of a bridge route in stone: kerbs instead of neon strips, stair nosings on the climb, masonry piers instead of steel posts, and a gate tower pair on each end.
     Pieces whose whole strip still lies on the main road are not drawn (the road is the deck there)."""
@@ -128,13 +211,15 @@ def gallery(track, cube, col):
     pier, cap, center = col('bridge_post', STONE), col('kerb_a', STONE_LIGHT), col('bridge_center', (.82, .72, .52))
     lift = track.get('palette', {}).get('deck_lift', 0.0)          # opt-in (Frostfire Run): metres a deck piece that overlaps the main road is lifted
     nosings = track.get('palette', {}).get('deck_nosing', True)    # opt-out (Frostfire Run): its climb is a plain plate, a rung every 1.5 m read as a ladder
+    roads = [slab for slab, _ in road_slabs(track)] if steel(track) else []
     for route in track.get('shortcuts', []):
         if route.get('kind') not in ('bridge', 'drop'):
             continue
         pit = route.get('deck_pit')
         legs = [(a, b) for a, b in zip(route['points'], route['points'][1:]) if not a.get('air')]       # route_geometry: one piece per leg that is not airborne
         for (leg, after), (x, y, z, w, h, d, yaw, pitch) in zip(legs, route_geometry({'shortcuts': [route]})):
-            if main_distance(track, x, z) < -(w / 2 + .4):
+            on_road = main_distance(track, x, z) < -(w / 2 + .4)
+            if on_road and not steel(track):
                 continue
             if not steel(track) and abs(pitch) < .01 and min(main_distance(track, p['x'], p['z']) for p in (leg, after)) < w / 2:
                 deck_mouth(track, cube, col, route, leg, after)
@@ -144,10 +229,18 @@ def gallery(track, cube, col):
                 continue
             if lift and main_distance(track, x, z) < w / 2 + 1.0:
                 y += lift                                       # the piece still overlaps the asphalt of the main road: lifted a hand's breadth, so deck and road never share a plane (z-fighting)
-            cube('solo-deck', x, y, z, w, h, d, deck, yaw, pitch)
             rotation = lateral(yaw, 1.0)
-            emissive(cube('ember-glow-centre', x, y + h / 2 + .03, z, .2, .05, d * .6, center, yaw, pitch))
-            for sign in (-1, 1):
+            if steel(track):
+                ground = top_of(roads, x, z)
+                if ground is not None and abs(y + h / 2 - ground) < .01:
+                    y += .02                                    # deck and asphalt in one plane: lifted a finger's breadth
+                steel_deck(track, cube, col, (x, y, z, w, h, d, yaw, pitch))
+                if on_road:
+                    continue
+            else:
+                cube('solo-deck', x, y, z, w, h, d, deck, yaw, pitch)
+                emissive(cube('ember-glow-centre', x, y + h / 2 + .03, z, .2, .05, d * .6, center, yaw, pitch))
+            for sign in () if steel(track) else (-1, 1):
                 off = sign * (w / 2 - .3)
                 cube('gallery-kerb', x + rotation[0] * off, y + h / 2 + .14, z + rotation[1] * off, .6, .28, d, kerb, yaw, pitch)
                 emissive(cube('ember-glow-inlay', x + rotation[0] * sign * (w / 2 - .72), y + h / 2 + .03, z + rotation[1] * sign * (w / 2 - .72), .1, .03, d * .96, deck_edge, yaw, pitch))
@@ -415,27 +508,43 @@ def steel_corridor_floor(track, cube, col):
 
 def fork_marks(track, cube, col):
     """Where a shortcut still lies on the main road its lane is painted instead of drawn: two dashed yellow edge lines and a yellow arrow every 8 m (pointing along the route), so the road
-    visibly splits into a second lane that carries on as the shortcut. The same marks lead the shortcut back in at its exit (the arrows point along the route, away from the corridor)."""
+    visibly splits into a second lane that carries on as the shortcut. The same marks lead the shortcut back in at its exit (the arrows point along the route, away from the corridor).
+    The paint lies on what is drawn there, the asphalt or the end of the deck, and follows its slope: by the height of the route alone it lay up to .39 m under the road of Thunderforge and up to .41 m over it."""
     yellow, paint = col('route_mark', YELLOW), track.get('palette', {}).get('merge_paint')
+    lift, roads = track.get('palette', {}).get('deck_lift', 0.0), [slab for slab, _ in road_slabs(track)]
     for route in track.get('shortcuts', []):
         if route.get('kind') not in ('corridor', 'bridge', 'drop'):
             continue
-        half = route['width'] / 2
+        half, decks = route['width'] / 2, route_geometry({'shortcuts': [route]})
         pieces = route_pieces(track, route)
         for i, (cx, cz, yaw, step, base, inside) in enumerate(pieces):
-            across = bool(paint) and route['kind'] == 'corridor' and not inside          # `merge_paint`: the lane crosses the edge of the asphalt, each side is painted as long as it lies on the road
+            across = (bool(paint) or route['kind'] != 'corridor') and not inside       # the lane crosses the edge of the asphalt: each side is painted as long as it lies on the road
             if not inside and not across:
                 continue
+            bridge = route['kind'] != 'corridor'
+            bare = inside or bridge or main_distance(track, cx, cz) < 0                # no floor of the route on the asphalt here (a bridge deck is cut along its edge)
+
+            def ground(x, z):
+                road, deck = top_of(roads, x, z), top_of(decks, x, z)
+                if road is not None and (bare or deck is None):
+                    return road
+                return base if deck is None else max(deck + lift, deck if road is None else road)
             if i % 2 == 0:
                 for sign in (-1, 1):
                     ox, oz = lateral(yaw, sign * (half - .12))
                     if across and off_road(track, cx + ox, cz + oz):
                         continue
-                    cube('route-line', cx + ox, base + .03, cz + oz, .16, .02, step * .8, yellow, yaw)
-            if i % 4 == 1 and (inside or main_distance(track, cx, cz) < 0):
+                    lo, hi = -step * .4, step * .4
+                    back, middle, front = (ground(cx + ox + math.sin(yaw) * at, cz + oz + math.cos(yaw) * at) for at in (lo, 0, hi))
+                    if abs((back + front) / 2 - middle) > .04:              # the dash would bridge the foot of a climb: only its flatter half
+                        lo, back, hi, front = (lo, back, 0, middle) if abs(back - middle) < abs(front - middle) else (0, middle, hi, front)
+                    at, pitch = (lo + hi) / 2, -math.atan2(front - back, hi - lo) if abs(front - back) > .004 else 0
+                    cube('route-line', cx + ox + math.sin(yaw) * at, (back + front) / 2 + .03, cz + oz + math.cos(yaw) * at, .16, .02, hi - lo, yellow, yaw, pitch)
+            if i % 4 == 1 and (inside or main_distance(track, cx, cz) < (-.8 if bridge else 0)):
                 for sign in (-1, 1):
                     ox, oz = lateral(yaw, sign * .62)
-                    cube('route-arrow', cx + ox + math.sin(yaw) * .35, base + .031, cz + oz + math.cos(yaw) * .35, 1.3, .02, .2, yellow, yaw + sign * .6)
+                    x, z = cx + ox + math.sin(yaw) * .35, cz + oz + math.cos(yaw) * .35
+                    cube('route-arrow', x, ground(x, z) + .031, z, 1.3, .02, .2, yellow, yaw + sign * .6)
 
 
 def terminals(track, cube, col):

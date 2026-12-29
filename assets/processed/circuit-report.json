@@ -36,16 +36,16 @@
     "triangles": 33080
   },
   "c10_forge": {
-    "objects": 318,
-    "triangles": 57520
+    "objects": 381,
+    "triangles": 58276
   },
   "c11_backstage": {
-    "objects": 303,
-    "triangles": 71300
+    "objects": 329,
+    "triangles": 71612
   },
   "c12_backstage": {
-    "objects": 363,
-    "triangles": 67444
+    "objects": 386,
+    "triangles": 67720
   },
   "c13_jump": {
     "objects": 287,

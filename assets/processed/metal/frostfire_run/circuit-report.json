@@ -16,32 +16,32 @@
     "triangles": 28109
   },
   "c05_split": {
-    "objects": 401,
-    "triangles": 33767
+    "objects": 441,
+    "triangles": 34247
   },
   "c06_split": {
-    "objects": 373,
-    "triangles": 28075
+    "objects": 378,
+    "triangles": 28135
   },
   "c07_split": {
-    "objects": 240,
-    "triangles": 20172
+    "objects": 276,
+    "triangles": 20604
   },
   "c08_maw": {
     "objects": 119,
     "triangles": 22252
   },
   "c09_rift": {
-    "objects": 342,
-    "triangles": 30615
+    "objects": 387,
+    "triangles": 31155
   },
   "c10_rift": {
     "objects": 489,
     "triangles": 29888
   },
   "c11_rift": {
-    "objects": 446,
-    "triangles": 28729
+    "objects": 506,
+    "triangles": 29449
   },
   "c12_collapse": {
     "objects": 206,

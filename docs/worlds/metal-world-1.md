@@ -129,6 +129,19 @@ on the whole kit found 90 more models on the other four tracks and tiny parts in
   the open ends of cloister, nave and viaduct pieces where the next piece joins.
 * `tests/test_module_winding.py` keeps both for every model of the kit, `tests/test_frostfire_winding.py` keeps the rules of the check.
 
+## Bridge routes at the edge of the road (2026-12-29)
+
+F01 measured 179 m of raised yellow kerbs (28 cm, no collider) of the steel bridge routes on the asphalt of the main road: Iron Chorus (Backstage Bridge, Backstage Step), Razorline Riot (Overdrive Deck),
+Thunderforge (Stormwalk Connector) and Frostfire Run (High Road, Frostfire Leap). Karts drove through them. The corridors and the stone routes of the Cathedral had the rule already, the steel decks did not.
+
+* **Deck and kerbs end at the edge of the asphalt** (`circuit_masonry.steel_deck`). The deck is cut along that edge (`deck_cells`), not straight across the lane: beside the road the outer half of the lane
+  still needs its floor, the shoulder lies up to 13 cm lower than the surface the karts feel. From the edge on `fork_marks` paints the lane, as it does for corridors.
+* **The paint lies on the surface.** Its height came from the average height of a leg of the route: on Thunderforge and Frostfire marks lay up to 0.39 m under the asphalt (nobody saw them) and up to 0.41 m
+  over it. It now takes the height and the slope of the road slab, or of the deck, under each mark.
+* **Every metre beside the road has its deck.** At the end of the Stormwalk Connector a piece was left out because the middle of its 29 m leg lies on the road.
+
+Only what is drawn changed: route data, colliders, navigation and the Cathedral are the same. `tests/test_route_marks.py` keeps the rules on all five tracks.
+
 ## Known limitations
 
 * Everything above is automated: real Bullet and the shared AI at skill profiles, software rendering under Xvfb. Human

@@ -555,9 +555,10 @@ def pit_walls(track):
     return pieces
 
 
-def main_distance(track, x, z):
+def main_distance(track, x, z, segs=None):
+    """Metres from (x, z) to the edge of the asphalt of the main road, negative on it. `segs`: the segments to look at (many calls in a row share one list)."""
     best = math.inf
-    for s in segments(track):
+    for s in segments(track) if segs is None else segs:
         p = s['p']
         dx, dz = s['q']['x'] - p['x'], s['q']['z'] - p['z']
         u = max(0, min(1, ((x - p['x']) * dx + (z - p['z']) * dz) / (dx * dx + dz * dz)))

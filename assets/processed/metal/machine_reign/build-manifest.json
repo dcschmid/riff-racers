@@ -148,15 +148,15 @@
     "circuit_features": "7e12ea0f518ab1d6ce6bad4e94c27f0f1773940ac16c4fe002e011e08ba81296",
     "circuit_chunks": "7035600792a18bbb0ae6c3a0dfb61073429fbf002ce6b4d28af9819dd7843de9",
     "circuit_wear": "1a06c996f1f9a618e0a3e033347e4abc35f05d006d5ef0f9325e6e3712faf1c5",
-    "circuit_masonry": "05b9521854feecf880257b59203649268ddf5acb9b58580a5775cb1a7ab75a1d",
-    "track_geometry": "965ad0e35387a563c50bca9692eff14d00a836c5d791b421bc695e1b95666f3a"
+    "circuit_masonry": "5d781f41929452e6b2018974d5da96be9e813b1977c1e05a53d419615c4fbc50",
+    "track_geometry": "4a938ec46991c465fb62dcb77013f8a6b5ed8fe03f8c67999293958eb3e155b0"
   },
   "chunk_triangles": {
     "c01_start": 137274,
     "c02_climb": 25136,
     "c03_climb": 31066,
-    "c04_bridge": 29175,
-    "c05_bridge": 36106,
+    "c04_bridge": 29535,
+    "c05_bridge": 36502,
     "c06_cliff": 22872,
     "c07_cliff": 18670,
     "c08_forge": 63808,
