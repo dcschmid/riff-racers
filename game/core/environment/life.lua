@@ -339,6 +339,9 @@ function M.step(state,session,dt)
                                 local height=width
                                 -- `settle` (the ash of a Cinder Drift, Sprint 6 F05-T12): on the retract it does not run back, it stays where it lies and thins out into the bed
                                 if c.settle then local stage,u=gimmicks.stage(h,t);if stage=="retract" then length,width,height=(c.travel or h.reach),1,math.max(.001,1-u) end end
+                                -- `ldr` (the steam of Frostfire Run, Sprint 6 F05-T14): its paint is dark, the emissive gain of the float scene target makes it white. A quality tier without that target
+                                -- (PERFORMANCE, LOW) gets the brightness from the tint instead, or the steam looks like a pile of grey rock
+                                if c.ldr then local k=q.hdr and 1 or c.ldr;tint(item,k,k,k) end
                                 local s=entry.scale or 1
                                 -- `up`: the visual is a column (a steam jet, an arc) that rises from the floor instead of running along its facing
                                 if c.up then go.set_scale(vector3(width*s,length*s,width*s),item.id)

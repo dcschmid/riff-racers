@@ -92,7 +92,13 @@ check(roofed.sec[5].wet[2]<1e-6 and roofed.sec[6].wet[2]>.2,"rain does not fall 
 
 -- 6. snow: traffic clears and packs the line; the side keeps loose snow; shaded spots freeze in the cold
 w=weather({profile={ladder="snow"},snow_cap=.6,snow_intensity=.5,cloud_amount=.9})
+-- the ice belongs to the track that paints it (Sprint 6 F05-T14): this one has it in one section, another cold track without an entry never freezes
+local spots=require("game.content.foundation.pitstop").surface.ice.spots
+t.id="surface_lines";spots[t.id]={7.5/22}
 z=lines.build(t,w,{})
+check(z.count==22 and z.sec[8].spot and not z.sec[7].spot and not z.sec[9].spot,"one spot of the data is one section")
+spots[t.id]=nil
+for _,s in ipairs(lines.build(t,w,{}).sec) do check(not s.spot,"no entry for the track, no ice") end
 run(z,w,120,false,t,kart)
 for _,sec in ipairs(z.sec) do sec.traffic=.9 end
 w.snow_intensity=0

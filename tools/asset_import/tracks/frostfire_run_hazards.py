@@ -69,6 +69,7 @@ STACK_TOP = 6.4              # the mouth of ff-vent-stack: the flame stands on i
 GLOW_UP = .075               # the glowing slots above the road (the basalt slabs of the field end at 0.052)
 STEAM_RISE = 3.0             # steam column: the model is 1 m tall, `travel` x scale gives its height at full extension
 STEAM_SCALE = 2.0
+STEAM_LDR = 2.0              # brightness of the column on the quality tiers without a float scene target (PERFORMANCE, LOW), where the emissive gain does not lift its dark paint (F05-T14)
 STACK_SHIFT = {'lava_vent_4': 16.0, 'lava_vent_6': 11.0}          # metres down the road: the name board of the leap stands beside the third row on the right, these two stacks stand behind it instead of in front of it
 
 
@@ -294,6 +295,6 @@ def dress_hazards(P, ctx, track_hazards):
                 raise RuntimeError(f'{ident}: the grate has no room')
             P.at_node(f'{ident}_stack', 'ff-vent-stack', node, side * (w + 2.4), face='road', spans=True)
             life.append(entry(ident + '_jet', 'ff-steam-jet', x, round(y + .1, 3), z, heading, scale=STEAM_SCALE,
-                              environment_animation=dict(type='timed', hazard=ident, grow=True, up=True, min=.001, travel=STEAM_RISE)))
+                              environment_animation=dict(type='timed', hazard=ident, grow=True, up=True, min=.001, travel=STEAM_RISE, ldr=STEAM_LDR)))
             beacon(ctx, h, y, life)
     return life

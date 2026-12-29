@@ -178,7 +178,7 @@ do
     for _,r in ipairs(track.ramps) do if r.id=='leap_kicker' then leap=r end end
     check(leap and leap.body==false,'the Hellfire ramp stands on the take-off abutment of the destroyed bridge, not on a generated body')
     check((pal.deck_lift or 0)>=.015 and (pal.deck_lift or 1)<=.05,'the route decks that overlap the road are lifted by a few centimetres (no z-fighting)')
-    check(pal.frost_blend==true,'frost patches fade in from the colour of the road')
+    check(pal.frost_blend==true and pal.frost_light and pal.edge_bed,'the ice is drawn as floes that begin before the zone, the edge lines have a dark bed (winter_paint.py)')
 end
 
 -- EVERY ROUTE IS TAKEN: a bot that only wants one route enters and completes it. The legacy bot latches a route within 7 nodes of the fork and drops it when it is farther than the mouth is wide from

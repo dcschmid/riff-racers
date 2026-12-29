@@ -597,7 +597,8 @@
    "grow": true,
    "up": true,
    "min": 0.001,
-   "travel": 3.0
+   "travel": 3.0,
+   "ldr": 2.0
   }
  },
  {
@@ -633,7 +634,8 @@
    "grow": true,
    "up": true,
    "min": 0.001,
-   "travel": 3.0
+   "travel": 3.0,
+   "ldr": 2.0
   }
  },
  {

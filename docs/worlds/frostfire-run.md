@@ -55,7 +55,9 @@ a respawn or inside a route window. The **Icefall Signals** x3 (`grate` with `cu
 
 ## Ice (three frost zones)
 
-`ice_lake` (the Fang's frozen lake, 20 m wide, grip .74), `ice_shelf` (the shelf road before the Glacier Cut, 11 m wide, grip .7) and the short **`ice_glaze`** of the Valhalla Descent (nodes 298-300, 30 m, 15 m wide on a 22 m road, grip .72, steering x1.12): meltwater from the summit freezes across the S where the second and the third sweeper meet. The two lanes beside it (3.5 m each) keep their grip, the patch is painted into the road (`frost_blend`, no hard edge), two crystal clusters and two ice slabs stand at its mouth, and no recovery point puts a kart on it. A kart that arrives in the middle at the speed of the descent slides wide and has to be caught, one that keeps to the edge or lifts does not notice; the AI drives it with the shared controller, nothing changed for it (12-kart field: no recovery, no reset).
+`ice_lake` (the Fang's frozen lake, 20 m wide, grip .74), `ice_shelf` (the shelf road before the Glacier Cut, 11 m wide, grip .7) and the short **`ice_glaze`** of the Valhalla Descent (nodes 298-300, 30 m, 15 m wide on a 22 m road, grip .72, steering x1.12): meltwater from the summit freezes across the S where the second and the third sweeper meet. The two lanes beside it (3.5 m each) keep their grip, two crystal clusters and two ice slabs stand at its mouth, and no recovery point puts a kart on it. A kart that arrives in the middle at the speed of the descent slides wide and has to be caught, one that keeps to the edge or lifts does not notice; the AI drives it with the shared controller, nothing changed for it (12-kart field: no recovery, no reset).
+
+How the ice looks and where snow turns the road to ice: [Surfaces](#surfaces-weather-and-readability-sprint-6-f05-t14-2026-12-28).
 
 ## Jumps
 
@@ -355,6 +357,35 @@ Twelve sheltered service places in front of the thermal building beside the star
 `BAY_LIGHT` is .9 (was 2.0), `GATE_LIGHT` .4 (was 2.2 red and 1.8 green). The PIT LANE board stands beside the entry gantry, outside its pylon (40 m of the lane, 9 m to the side; was 44 m, 6.2 m), the PIT board in the pocket at 46 m, 14 m to the side. The signs on the hall stay: they read from the side, where the plates are edge-on.
 
 Checks: `tests/test_frostfire_pitlane.py` (slots, karts, no collider, floor and snow, edge beds, canopy, plates, end walls, stakes, lights), `tests/frostfire_pit.lua`, `tools/validation/pit_lane_probe.lua` (twelve drivers at once, stagger, storm, re-entry, faults).
+
+## Surfaces, weather and readability (Sprint 6 F05-T14, 2026-12-28)
+
+What a kart can stand on, what it does to the grip and what the driver sees of it before:
+
+| surface | where | grip | seen by |
+|---|---|---|---|
+| asphalt | the lap | 1; the weather road takes up to 29 % in heavy snow | slate, white in snow, coloured edge lines on a dark bed |
+| frost zone | `ice_lake` 27-46, `ice_shelf` 211-219, `ice_glaze` 298-300 | x0.74 / 0.70 / 0.72 | snowflake signs 45 m before, blue floes 11 to 14 m before |
+| weather ice | six road sections of 45 m on those zones, only when it snows | down to 0.56 of the dry road, times the zone | the same floes and signs, HUD word `ICE` |
+| ice floor | Glacier Cut, points 7-17 | x0.70, 9.5 m/s2 | tunnel, snowflake mark, [Glacier Cut](#glacier-cut-sprint-6-f05-t05-2026-12-27) |
+| hazard fields | thermal, heat, cinder, icewind | see each hazard | glow, beacon, at least one second of warning |
+| kerb, shoulder deck, ground | beside the lines | off-road rules, same as on every track | coloured line, barrier |
+| pit lane | twelve bays | asphalt | [Pit lane](#pit-lane) |
+
+There is no standing water and no rain on this track.
+
+* **Weather ice belongs to painted ice.** Until F05-T14 three stretches of 90 to 135 m froze at 17, 52 and 81 % of the lap: on the lake, in the middle of the lava loop and on the landing of the Glacier Shelf Hop. Nothing showed the last two, and
+  the road lost up to a third of its grip there from one metre to the next. Now `surface.ice.spots.frostfire_run` in `pitstop.json` names the sections that lie on the frost zones; a track without an entry never freezes. The mechanism, the size of the step and the melting are unchanged.
+  One spot is one section (`half` .009 of the lap), so the list says exactly which 45 m freeze.
+* **The floes** (`tools/asset_import/winter_paint.py`, drawn by `circuit_w1.frost_patch`): cells of a jittered grid with holes in it, small and large plates side by side, the large ones cracked, cut like a stone with a bright edge toward the moon. They begin 11 to 14 m before the zone as single shards, cover four fifths of
+  it and end 10 m behind it. Beside the zone a thinner cover reaches out to the edge lines, because weather ice takes the whole width. Their surface code is satin: snow does not cover them. They keep clear of the boost pad, the hazards and the
+  painted lanes of the shortcuts, and they have no collider.
+* **The dark bed** (`palette.edge_bed`, `circuit_w1.edge_beds`): 42 cm of near-black strip along the inside of both edge lines, all the way round, on which no snow lies. It is the idea of the heated pit lane edge (F05-T13) for the whole lap.
+* **Hazards and graphics options.** Rest, warning and active of every hazard differ on HIGH and on PERFORMANCE, dry and in heavy snow. One thing did not hold: the steam of the climb is painted dark, because the emissive
+  gain of the float scene target makes it white, and on PERFORMANCE and LOW (no such target) it stood there as grey rock. The entry's `ldr` (2.0) lifts the tint on those two tiers only (`life.lua`).
+* A change to `winter_paint.py` or the palette moves no hash of the build manifest. `tests/test_winter_paint.py` therefore compares the built pieces with the data and says when the track has to be built again.
+
+Checks: `tests/frostfire_surfaces.lua` (grip sources, weather ice on painted ice, none in a shortcut window or on a landing), `tests/test_winter_paint.py`, `tests/test_ice_signs.py`.
 
 ## Audio
 

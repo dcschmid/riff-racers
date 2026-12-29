@@ -22,8 +22,9 @@ Colour may add to a signal, never be the only carrier. Brightness, shape, moveme
 | Boost pads (also the ember ones), conveyors | forward chevrons |
 | Pulse boost lanes | on and off in brightness |
 | Pit, tyres, damage (HUD) | words, numbers and segments ([S5-34](engineering/gameplay-sprint-5/08-accessibility.md), section 7.3) |
-| Ice zones (Frostfire Run) | a warning triangle with a snowflake on both sides of the road, about 45 m before each zone (`tests/test_ice_signs.py`); the painted ice itself is hard to tell from the asphalt |
-| Ice that the weather forms in heavy snow | the HUD says `ICE` while the kart is on it; it is not announced ahead |
+| Ice zones (Frostfire Run) | a warning triangle with a snowflake on both sides of the road, about 45 m before each zone (`tests/test_ice_signs.py`), and since Sprint 6 F05-T14 the ice itself: irregular blue floes that begin 11 to 14 m before the grip changes and stay blue in snow (`tools/asset_import/winter_paint.py`, `tests/test_winter_paint.py`) |
+| Ice that the weather forms in snow (Frostfire Run) | it forms only on the painted ice of the zones above, so the same signs and floes announce it (F05-T14, `tests/frostfire_surfaces.lua`); the HUD says `ICE` while the kart is on it |
+| Edge lines in snow (Frostfire Run) | a dark strip without snow runs along the inside of both lines (`palette.edge_bed`, F05-T14), so orange and ice blue keep a dark neighbour on a white road |
 
 ## Warm and cool
 

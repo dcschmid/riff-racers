@@ -246,7 +246,8 @@ def features(ctx):
                      # the pit lane floor: darker service stone, grey apron, orange edges, painted white / yellow lines
                      pit_apron=[.30, .33, .40], pit_edge=[1.0, .48, .14], pit_line=[.92, .95, 1.0], pit_box=[.96, .76, .26],
                      pit_edge_smooth=True,
-                     frost_blend=True, frost_core=[.235, .255, .315], frost_rail=[.40, .58, .76],      # frost patches fade in from the colour of the road (no rectangle with a hard edge); the core stays within the road shader's tolerance (.05), so it keeps the grain and the icy sheen of the asphalt
+                     frost_blend=True, frost_core=[.10, .36, .53], frost_light=[.32, .68, .78], frost_rail=[.82, .97, 1.0],      # the ice of the frost zones: irregular floes that begin before the grip changes (tools/asset_import/winter_paint.py, F05-T14); far from the colour of the road, so ice is ice and never a slightly lighter asphalt
+                     edge_bed=[.02, .022, .032],                                                  # the dark strip under the edge lines: no snow lies on it, so orange and ice blue keep a dark neighbour when the road turns white
                      deck_lift=.025,                                                              # route decks and corridor floors that overlap the asphalt stand 2.5 cm above it (no z-fighting)
                      deck_nosing=False,                                                         # the High Road's climb is a plain plate (the rungs of the stone gallery read as a ladder)
                      # plate architecture (tools/blender/circuit_masonry.py, 'steel': the variant for dark plate and rune iron, not only industry): the colour language of the lap is the one of the other
