@@ -50,7 +50,7 @@ end
 function M.track_card(catalog,id,open,difficulty)
     local t=catalog.track(id)
     if not t then return end
-    local genre=t.mureka and t.mureka.genre
+    local genre=require("game.ui.track_select.model").genre(t)
     return {id=id,name=upper(t.name),line=M.track_line(catalog,t),texture=t.texture,open=open,
         detail=(genre and upper(genre).."  •  " or "")..require("game.core.race.difficulty").get(difficulty).lap_count.." LAPS"}
 end

@@ -83,6 +83,14 @@ end
 check(#content.worlds[1].description>0 and #content.worlds[1].tagline<=40,"world copy is there and the tagline fits the card")
 
 -- Probe seeding goes through the real rules.
+-- one genre per track on both screens (2026-12-29): the track stage read the song's `subgenre`, the NEXT TRACK card the genre of tracks.json, and they differed on all five
+local pages=require "game.ui.results.pages"
+for _,t in ipairs(content.tracks) do
+    local genre=model.genre(t)
+    check(genre and genre~="" and genre==t.mureka.genre,"track "..t.id.." names its genre")
+    check(pages.track_card(content,t.id,true,1).detail:sub(1,#genre)==genre:upper(),"the results card of "..t.id.." names the same genre as the track stage")
+end
+check(model.genre({})==nil,"a track without a genre leaves the line to the world name")
 local seeded=profile.sanitize({});probe.seed(seeded,ids[1]..":1,"..ids[2]..":4,unknown:1,"..ids[3]..":x")
 local described=probe.describe(seeded)
 check(described:find(ids[1].."=completed:1:gold",1,true) and described:find(ids[2].."=unlocked:4:-",1,true) and described:find(ids[3].."=locked:-:-",1,true),"probe seed and describe")

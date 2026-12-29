@@ -1,11 +1,11 @@
 {
   "c01_arena": {
     "objects": 505,
-    "triangles": 171804
+    "triangles": 173568
   },
   "c02_alley": {
     "objects": 264,
-    "triangles": 96844
+    "triangles": 96988
   },
   "c03_alley": {
     "objects": 158,
@@ -13,15 +13,15 @@
   },
   "c04_bridge": {
     "objects": 248,
-    "triangles": 86112
+    "triangles": 86688
   },
   "c05_bridge": {
     "objects": 217,
-    "triangles": 69696
+    "triangles": 70416
   },
   "c06_bridge": {
     "objects": 184,
-    "triangles": 54944
+    "triangles": 55664
   },
   "c07_core": {
     "objects": 249,
@@ -53,11 +53,11 @@
   },
   "c14_finale": {
     "objects": 286,
-    "triangles": 93420
+    "triangles": 93924
   },
   "c15_finale": {
     "objects": 487,
-    "triangles": 163008
+    "triangles": 165204
   },
   "ground": {
     "objects": 1,

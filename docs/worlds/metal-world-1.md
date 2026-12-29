@@ -11,7 +11,7 @@ per-track menu code, preview or loader branch. Per-track pages: [Razorline Riot]
 | Razorline Riot `razorline_riot` | Thrash / 176 | 1906 m (V2 rebuild, 2026-10-08) | 8 m (Razor Bridge) | Press rows (hanging presses in a roofed pit) | Catwalk Cut (raised bridge route) |
 | Cathedral Circuit `cathedral_of_ash` | Doom / 74 | 2521 m (rebuilt 2026-10-11) | 15.4 m (gallery climb, gap plateau and bell tower) | Grand Apse, Ruin Gap and Bell Tower jumps, pit lane | Cloister Cut (corridor), Broken Gallery (raised deck over a collapsed bay) |
 | Thunderforge `machine_reign` | Power Metal / 120 | 2470 m (rebuilt 2026-10-11, Sprint 6 T04-T01) | 30 m (climb plateau, cliff run and forge level; the drop to 12 m) | Thunderstorm over a mountain forge: start gate, Lightning Climb, the Forge hall, the Hammer twin ramps, rain and lightning, pit lane | Anvil Passage (`furnace_cut`) and Maintenance Tunnel (corridors), Stormwalk Connector (`broken_bridge`, crosswind and jump over the gorge) |
-| Frostfire Run `frostfire_run` | Viking / Folk Metal / 140 | 2516 m (rebuilt 2026-10-12) | 27 m (summit; glacier shelf at 13 m) | Ice meets fire: Frostfire Gate, Frozen Fang, Dragon's Maw, Inferno Rift, Valhalla Descent, pit lane, snow | High Road (ledge over the Split Rune Pass), Frostfire Leap (30 m jump over the lava), Glacier Cut (ice tunnel, brake for the ice), Lava Vent Bypass (service way beside the lava kettle, drive round two pulsing heat fields); on the summit the Glacier Shelf Hop, a ramp over a crevasse with a free lane beside it |
+| Frostfire Run `frostfire_run` | Viking / Folk Metal / 140 | 2571 m (rebuilt 2026-10-12, Sprint 6 F05-T01) | 27 m (summit; glacier shelf at 13 m) | Ice meets fire: Frostfire Gate, Frozen Fang, Dragon's Maw, Inferno Rift, Valhalla Descent, pit lane, snow | High Road (ledge over the Split Rune Pass), Frostfire Leap (30 m jump over the lava), Glacier Cut (ice tunnel, brake for the ice), Lava Vent Bypass (service way beside the lava kettle, drive round two pulsing heat fields); on the summit the Glacier Shelf Hop, a ramp over a crevasse with a free lane beside it |
 
 Each track has 3 laps, a 12-slot grid, the shared difficulty/AI/Groove/Amplify/scoring/results systems, one data-driven
 route with its own `ai_trait`, 12 spawns and about 30 respawns (every checkpoint gate plus route extras).
@@ -106,6 +106,28 @@ loses speed there (10 % per contact, the rule for every wall): 4 of 198 runs end
 `body` (24 side entries) and `jump` (214 runs) pass on every track. `tests/test_ramp_edges.py` keeps the three rules.
 
 **Not driven:** the lines along the rail of the Backstage Step deck and along the wall of the Iron Leap pit. A kart touches those visible walls there, not the ramp.
+
+## Models wound inside out (2026-12-29)
+
+F05-T16 found holes in 25 Frostfire modules: closed parts whose faces look inward. The engine culls back faces, so such a part is not drawn from the front and shows its far wall from inside. The same check
+on the whole kit found 90 more models on the other four tracks and tiny parts in eleven Frostfire crowd models (1,142 parts, 27,090 triangles in all).
+
+* **Where it showed most** (share of the outline that was missing, worst of eight sides at eye height): the rock columns of Thunderforge 70 to 83 %, its floodlight towers 72 %, the pipe bridge 42 %, the flare stacks 22 %;
+  the shutter gantry of Razorline 55 %; the marshals (Cathedral and Thunderforge) 37 %, they had no front; the vault beam of the Cathedral 19 %; the two lane boards of Iron Chorus 9 %. On the bay signs, gantries and most crowd
+  models it was under 2 %.
+* **Repair.** `tools/asset_import/wind_outward.py` turns exactly the wrong triangles; positions, colours, counts and bounds stay, so placement and colliders do too. The crowd and the statue were turned in their
+  libraries (`crowd-figures`, `track-modules`) and written again by `crowd_build.py`. The 38 `.blend` masters of the affected models (both rounds) got the same turn in the live session, otherwise the next export would bring the fault back.
+* **Rebuilt:** the chunks of all five tracks.
+* **Second round, open bodies.** The first check only judged closed parts. The pictures afterwards still showed holes in the mountains of Thunderforge: a mountain without a floor is an open part. The rule now also
+  covers open parts whose own triangles contradict each other (37 models more): the three peaks and rock walls had 67 to 84 % of their outline missing, the snout of the Dragon's Maw, the leap rails, the rim of the lava
+  kettle and the digits 6, 8 and 9 of Thunderforge's bays had holes too.
+* **Surfaces that are missing from the side a driver sees** cannot be told from an intended inside by a rule, so they stand in a table with a reason each, `tools/asset_import/skins.py` (22 models): the walls of the
+  festival tents and the skull plaza looked the wrong way, the banners of Razorline, the sail of the longship and the flags of the lookouts had one side, the rock walls had no end faces, the garages of
+  Razorline had no back, the teeth of the dragon were inside out. Once solid, the teeth came through the front of the jaw, so they stand 0.4 to 1.1 m further back. The sail and the blue lookout flag had
+  the bands of a national flag; their middle band is dark red and ice blue now. `crowd_build.py` applies the table to the stands it writes. New triangles only for second sides and lids (4 to 258 per model), bounds unchanged.
+* **Left on purpose:** rooms and niches seen from inside, the inside of the cooling tower, the backs of crests mounted on a gate or stand (`tf-forge-crest`, `tf-shield-arch`, `tf-stand-b`), the undersides of ice slabs,
+  the open ends of cloister, nave and viaduct pieces where the next piece joins.
+* `tests/test_module_winding.py` keeps both for every model of the kit, `tests/test_frostfire_winding.py` keeps the rules of the check.
 
 ## Known limitations
 

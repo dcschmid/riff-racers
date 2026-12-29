@@ -17,6 +17,9 @@ import struct
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import skins                                                            # noqa: E402
+
 ROOT = Path(__file__).resolve().parents[2]
 KIT = ROOT / 'assets/processed/metal'
 LIBRARY = ROOT / 'assets/blender/metal/crowd-figures.glb'
@@ -376,6 +379,8 @@ def main():
     for name in names:
         mesh, n = build(name, library)
         data, path = mesh.write(name, name in BLOCKS), KIT / (name + '.glb')
+        if name in skins.TABLE:                                         # the library has the stand with one side only
+            data = skins.mended(name, data)[0]
         if '--check' in sys.argv:
             same = path.is_file() and path.read_bytes() == data
             bad += not same

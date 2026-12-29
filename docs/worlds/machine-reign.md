@@ -497,7 +497,7 @@ Acceptance of the whole Sprint 6 Thunderforge work (T04-T00..T15) against the st
 
 `game/content/audio/worlds/machine_reign.json`: ten zones keyed by the section ids (`pit start climb bridge cliff forge drop hammer tunnel thunder`): outside (wind, gusts, a factory hum), the forge interior (machinery, steam, fire crackle, cavern drone)
 and the tunnel (rumble, drone, hum); emitters for the crucible, the lava lake, the forge portal, the blast furnace, the stacks, the tunnel segments and the gorge falls; accents (spark zap, structure creak, press thud, steam vent, metal clank);
-`metal_routes` `furnace_cut` and `maintenance_cut`. Music: `w01_04_thunderforge`, a heroic Power Metal race theme with anvil strikes on the accents (120 BPM, chosen by the owner on 2026-12-23, SOUND-01), and its final-lap cut; section energy in the overlay. The old Industrial Metal piece `machine_reign` is no longer played in the race; `genre` in `game/content/tracks.json` still names it (shown nowhere).
+`metal_routes` `furnace_cut` and `maintenance_cut`. Music: `w01_04_thunderforge`, a heroic Power Metal race theme with anvil strikes on the accents (120 BPM, chosen by the owner on 2026-12-23, SOUND-01), and its final-lap cut; section energy in the overlay. The old Industrial Metal piece `machine_reign` is no longer played in the race; `genre` in `game/content/tracks.json` still names it, and that is the genre the player reads on the track select and on the NEXT TRACK card of the results (one source since 2026-12-29).
 
 ## AI, camera, respawn, checkpoints
 

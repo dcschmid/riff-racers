@@ -5,11 +5,11 @@
   },
   "c02_climb": {
     "objects": 173,
-    "triangles": 25100
+    "triangles": 25136
   },
   "c03_climb": {
     "objects": 240,
-    "triangles": 30976
+    "triangles": 31066
   },
   "c04_bridge": {
     "objects": 311,
@@ -21,7 +21,7 @@
   },
   "c06_cliff": {
     "objects": 175,
-    "triangles": 22800
+    "triangles": 22872
   },
   "c07_cliff": {
     "objects": 104,

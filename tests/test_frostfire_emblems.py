@@ -33,6 +33,42 @@ class FrostfireEmblems(unittest.TestCase):
         found = {path.name: len(crosses(parts(path))) for path in sorted(used)}
         self.assertEqual({name: hit for name, hit in found.items() if hit}, {})
 
+    def test_the_pennants_carry_lozenges_inside_the_cloth_and_no_bars(self):
+        """F05-T16: a long and a short pale bar on red cloth read as a national flag, and the long one hung in the air in the notch of the swallowtail."""
+        for name in ('ff-flag-a', 'ff-flag-b'):
+            data = (KIT / (name + '.glb')).read_bytes()
+            size = struct.unpack('<I', data[12:16])[0]
+            j = json.loads(data[20:20 + size])
+            prim = j['meshes'][0]['primitives'][0]
+
+            def read(index, fmt):
+                acc = j['accessors'][index]
+                start = 28 + size + j['bufferViews'][acc['bufferView']].get('byteOffset', 0) + acc.get('byteOffset', 0)
+                return list(struct.iter_unpack(fmt, data[start:start + acc['count'] * struct.calcsize(fmt)]))
+            points, colours = read(prim['attributes']['POSITION'], '<3f'), read(prim['attributes']['COLOR_0'], '<4H')
+            marks = [p for p, c in zip(points, colours) if c == (58982, 57671, 52428, 49151)]
+            self.assertEqual(len(marks), 48)
+            for box in (marks[:24], marks[24:]):
+                left, right, low, high = min(p[0] for p in box), max(p[0] for p in box), min(p[1] for p in box), max(p[1] for p in box)
+                corners = {(round(p[0], 3), round(p[1], 3)) for p in box}
+                self.assertEqual(corners, {(round(x, 3), round(y, 3)) for x, y in ((left, (low + high) / 2), (right, (low + high) / 2), ((left + right) / 2, low), ((left + right) / 2, high))})
+                self.assertTrue(left > .12 and right < 2.82 and low > 6.05 and high < 7.75, name)     # the cloth without its two tails
+
+    def test_the_name_on_the_back_of_the_gate_stays_on_the_wall_beside_the_emblem(self):
+        """F05-T16: it hung into the opening under the arch and showed as pale splinters, mirrored, to every driver on the grid. The wall is closed from y 30, the ring of the emblem ends at 6.6 m."""
+        data = (KIT / 'ff-start-gate.glb').read_bytes()
+        size = struct.unpack('<I', data[12:16])[0]
+        j = json.loads(data[20:20 + size])
+        prim = j['meshes'][0]['primitives'][0]
+
+        def read(index, fmt):
+            acc = j['accessors'][index]
+            start = 28 + size + j['bufferViews'][acc['bufferView']].get('byteOffset', 0) + acc.get('byteOffset', 0)
+            return list(struct.iter_unpack(fmt, data[start:start + acc['count'] * struct.calcsize(fmt)]))
+        name = [p for p, c in zip(read(prim['attributes']['POSITION'], '<3f'), read(prim['attributes']['COLOR_0'], '<4H')) if min(c[:3]) > 45000 and c[3] == 0 and p[2] < -3.3 and 27.7 < p[1] < 38.3]
+        self.assertGreater(len(name), 1000)
+        self.assertTrue(all(p[1] > 30.5 and abs(p[0]) > 10.4 for p in name))
+
     def test_the_gate_keeps_frost_on_the_left_and_fire_on_the_right(self):
         gate = glowing(KIT / 'ff-start-gate.glb')                       # the gate faces the driver: model -x is the driver's left
         ice = [low for low, high, colour in gate if near(colour, ICE) and high[1] < 24]

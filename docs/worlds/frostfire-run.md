@@ -4,7 +4,7 @@ Registry id `frostfire_run` (display name **Frostfire Run**, difficulty 5, the f
 (plus `frostfire_run_cuts.py`, `frostfire_run_hazards.py`, `frostfire_run_pit.py` and the `frostfire_run_dress_*.py` modules) · `record_layout` 3.
 
 ICE MEETS FIRE: a mountain road at dusk, cold violet-blue on the west flank and in the snow, ember orange in the rift and the Maw. A lap of 2571 m over 27 m of height (steepest grade 9.9 %), 344 nodes,
-23 gates, three alternative routes, a pit lane, two small jumps and six hazards. The old track (1328 m, timber hump deck) was replaced in place; the handover with the evidence images is
+23 gates, four alternative routes, a pit lane, two named jumps with a small safe ramp beside the second, and eighteen timed hazards in six spots. The old track (1328 m, timber hump deck) was replaced in place; the handover with the evidence images is
 [../handover-track-5.md](../handover-track-5.md), the concept map is `docs/handover-track-5/concept-map.jpg`, the generated plan `docs/handover-track-5/frostfire-plan.png`. The **rescue pass of 2026-10-14 / 15**
 (forks that start on the outside of their bend, a flush High Road, the destroyed bridge under the big jump (replaced by F05-T07), hazards, background life, the Valhalla arches, a 30 m pit straight, an audit that no prop reaches into a route) is
 [../frostfire-rescue-pass.md](../frostfire-rescue-pass.md).
@@ -23,7 +23,7 @@ ICE MEETS FIRE: a mountain road at dusk, cold violet-blue on the west flank and 
 | `pit` | 330-344 | 120 m | the final straight to the line, 30 m wide (pit lane entry at node 330, `final_boost` pad) |
 
 Height: 0 m (grid) · 7 m (Fang) · 4 m (Split Low Road, Maw, Rift 4 to 6 m) · 13 m (glacier shelf) · 27 m (summit) · the descent back to 0 m. Node step 6 m on straights and arcs, coarser (up to about 15 m) on the large arcs
-and long straights: curves cost one collision box per node, so the lap stays under the 1400 collider budget (1169 colliders, validator ok). All dressing is placed in metres from node marks, never in node counts.
+and long straights: curves cost one collision box per node, so the lap stays under the 1400 collider budget (1293 colliders since F05-T15, validator ok). All dressing is placed in metres from node marks, never in node counts.
 
 ## Shortcuts (four routes)
 
@@ -70,7 +70,7 @@ How the ice looks and where snow turns the road to ice: [Surfaces](#surfaces-wea
 ## Pit lane
 
 `frostfire_run_pit.py` plus the shared `pit_data.build`: entry at node 330 (120 m before the line, the final straight is 30 m wide and the lane's mouth flares from 9.5 m to 4.9 m over eight nodes with a smooth orange edge), a one-way lane of 309 m with twelve bays (since F05-T13 a tool sledge, a tyre warmer and a boiler in each, lit interiors; see [Thermal service](#thermal-service-of-the-pit-lane-sprint-6-f05-t13-2026-12-28)), entry and exit gantries with lit text (amber / green), numbered bay signs 1-12, walls, lamps, crew, a flared exit
-that merges at node 14; lane spans on the gates it crosses (23, 1, 2) so crossing the lane credits them exactly once, the AI pit line for later pit logic, `respawns` inside the lane. No pit-stop gameplay (later hooks only). The lane loses
+that merges at node 14; lane spans on the gates it crosses (23, 1, 2) so crossing the lane credits them exactly once, the AI pit line for later pit logic, `respawns` inside the lane. Stops are served by the shared pit system ([../pitstop.md](../pitstop.md)). The lane loses
 8.5 s against the racing line over the same gates (17.15 s against 8.67 s; the rule is 3 to 14 s). `tests/frostfire_pit.lua` (78 assertions) and `tests/frostfire_exploit.lua` (29) cover the geometry and the anti-exploit rules; the real engine runs `pit-probe` (11 scenarios, all pass, including the
 four-kart AI convoy and the last-corner barrier) and `pit-gamepad-probe` (analog steering through the lane, passes).
 
@@ -80,8 +80,8 @@ four-kart AI convoy and the last-corner barrier) and `pit-gamepad-probe` (analog
   ember-orange from below, shadows are blue, the bloom (`.82 / .09`) picks up cyan ice and orange fire alike. The `look` table is in `game/worlds/metal/frostfire_run/overlay.lua`; practical light pools (gate, braziers, the Maw, the Hellfire gate, the glacier gate, lava, crystals, torches, rune posts, pit
   gantries, stands) are rules keyed by GLB path, at most six shaded at once.
 * **Landmarks**: the Frostfire Gate (the first thing and the last), the grand icefall of the Split Rune Pass, the Dragon's Maw skull with its rib arches, the Hellfire gate with the rift and the lava below, the ice tunnel of the Glacier Cut, the hall of Valhalla on its mesa with the stranded longship,
-  and the far ring of peaks, volcanoes and watch towers. 1084 dressing placements (344 more were skipped where the clearance rule found no room, four because they reached into a route, five because they reached over the pit lane), 147 life entries, 24 chunks (250 of the 256 model components).
-* **Kit**: 139 original CC0 modules (`ff-*`, about 77,800 triangles in total with the two flags of the people kit; 12 of them, 5,608 triangles, are the rescue pass: the destroyed bridge of the Leap, the hazard hardware, the Maw's eye, the avalanche, the Valhalla arch and a swinging chain bowl) modelled interactively through the Blender MCP in the live session, documented with sizes in `assets/blender/metal/README.md` and registered in `assets/licenses/registry.json`; no generator scripts, no third-party geometry.
+  and the far ring of peaks, volcanoes and watch towers. 1303 dressing placements of 171 modules, 188 life entries, 24 chunks (counted at F05-T16; the rebuild of October had 1084 and 147).
+* **Kit**: 203 original CC0 modules (`ff-*`, F05-T16; 139 with about 77,800 triangles at the end of the October rebuild, the packages F05-T02 to T15 added the rest; 12 of the first 139, 5,608 triangles, are the rescue pass: the destroyed bridge of the Leap, the hazard hardware, the Maw's eye, the avalanche, the Valhalla arch and a swinging chain bowl) modelled interactively through the Blender MCP in the live session, documented with sizes in `assets/blender/metal/README.md` and registered in `assets/licenses/registry.json`; no generator scripts, no third-party geometry.
   The surface alpha codes follow the other tracks (0 emissive, .5 metal, .75 paint, 1 matte). The old Frostfire kit (8 GLBs and `.blend` masters), the old chunks and the old `frostfire-night` sky were removed.
 * **Sky**: the generated `frostfire-dual` cubemap (`tools/render_audit/skyboxes.py frostfire_dual`): blue aurora to the north-west, a fire glow over the volcanoes to the south-east.
 * **Weather**: soft snow around the kart (`environment.weather = {snow = 1.0}`, `game/core/environment/fx.lua` generalised from the rain; the quality tier decides how many emitters run, PERFORMANCE has none), embers, smoke and steam from the particle files with colour curves.
@@ -409,10 +409,41 @@ met in the mouth or slid on into its outer wall. In snow the swing also cost the
 
 Checks: `tests/frostfire_leads.lua` (shape, entry gate, a lone AI from three lanes, dry and in heavy snow), `tests/track_elements.lua` (gate at the mouth), `tests/test_winter_paint.py` (ice under the lead), `tests/test_frostfire_leap.py` (start of the blind trials), `tools/validation/nav_ids.json`.
 
+## Track acceptance (Sprint 6 F05-T16, 2026-12-29)
+
+Acceptance of the whole Sprint 6 Frostfire work (F05-T00..T15) against the state before it (`005e4499`): every mandatory module is in the track data and passes its probes (Glacier Cut and Lava Vent Bypass, Frostfire Leap J1 and Glacier Shelf Hop J2, Thermal Vent Sequence H1, Ice Bridge Winds H2, Icefall Signals H3,
+Cinder Drifts H4, the twelve bays, the Twin Dragon Stage, the Thermal Hall and its audience). All five race lengths were driven at full distance with twelve karts, dry, in snow and in heavy snow, as analytic races and in the real engine. Report, 130 filled test rows and pictures: `REPORTS/F05-T16_TASK_REPORT.md`,
+`REPORTS/F05_T16_evidence/`.
+
+**Three defects of the models found and fixed.** No track data, collider or navigation changed.
+
+| defect | evidence | change |
+|---|---|---|
+| Closed parts of 25 kit modules were wound inside out. The engine culls back faces, so they were holes: the walls of the Gates of Valhalla, the vent stacks, the avalanche, the grates (since the rebuild of October) | up to 30 % of the outline of an arch and 77 % of a vent stack were missing, depending on the side | `tools/asset_import/wind_outward.py` turns exactly these parts (shape, colours and counts stay); `tests/test_frostfire_winding.py` |
+| The rule above judged closed parts only (found 2026-12-29, after the acceptance): the snout and the teeth of the Dragon's Maw, the leap rails, the rim of the lava kettle and the ice glow walls had holes too, sail, lookout flags and the wall of the Thermal Hall had one side | drawings of the back faces, `docs/worlds/metal-world-1.md` | the rule covers open bodies that contradict themselves; `tools/asset_import/skins.py` adds second sides and lids; `tests/test_module_winding.py` |
+| The name on the back of the start gate lay across the emblem and hung into the opening under the arch: every driver on the grid saw pale, mirrored splinters of letters | picture `w-start` | its two words stand beside the emblem (`WORDS` in `emblem_swap.py`); `tests/test_frostfire_emblems.py` |
+| The pennants `ff-flag-a/-b` carried two pale bars, on red cloth nearly a national flag | picture of node 80 | two lozenges, the mark of the snow barriers (`LOZENGES`); `tests/test_frostfire_emblems.py` |
+
+**Races** (twelve karts, full distance): engine, 15 races (five lengths; dry 771, snow 772, heavy snow 773): 180 of 180 finished with every lap, 1 recovery, High Road 855 of 855 completed, Frostfire Leap 792 of 792, Glacier Cut 736 of 765, Lava Vent Bypass 353 of 357. 42 hard wall contacts, 6 of them in the five dry races; 23 lie in or at the
+mouth of the Glacier Cut, the wanted risk. Analytic, 15 races (same seeds, five of them with damage): 180 of 180 finished, 0 order violations, 3 recoveries, all in the Glacier Cut.
+
+**Frame rate** (Radeon 890M, power-save profile, debug engine, twelve karts, HIGH, before `005e4499` / now, two runs each in turn): race 1280x720 104.1 / 89.2 fps, race 1280x800 99.7 / 92.9, heavy snow 1280x720 96.8 / 89.9, heavy snow 1280x800 97.5 / 91.6; slowest run 84.0 fps, no frame over 33 ms. The start grid has 138 draw calls (was 130) and
+1.73 million vertices (was 1.31), with a new shadow map 281 (274) and 3.98 million (2.92). The game's main thread is the limit in both states (one core full, the graphics unit half busy): the packages cost about 1 to 2 ms per frame there.
+
+**Known, not changed here.**
+
+* **A pile-up in the ice tunnel.** In one race (three laps, heavy snow) two karts touched the wall at node 225 within a second and four more ran into them: six karts stood for 6.6 s, six runs of the route were lost, one kart was recovered. Six repeats with other seeds had no jam, about 115 races before it none longer than 3.7 s. The AI does not see the kart ahead on a route
+  (`traffic.scan`), that is general AI.
+* A kart that rides exactly on the outer edge of the small summit ramp (node 283) brushes its cheek (5 of the 42 contacts, no recovery), see [Ramp edges](metal-world-1.md#ramp-edges-shortcut-lanes-and-bay-numbers-2026-12-26).
+* (Done the same day: the other four tracks had parts wound inside out as well, see [Models wound inside out](metal-world-1.md#models-wound-inside-out-2026-12-29).)
+* `ramp_probe.py route lava_vent_bypass` starts beside the road, because the road bends in front of that mouth: use a start on the racing line (`start_node`).
+* No human has driven the finished track in this pass.
+
 ## Audio
 
-`game/content/audio/worlds/frostfire_run.json`: eight zones keyed by the section ids (`pit start fang split maw rift collapse valhalla`), wind layers (high and gust) over everything, twelve emitters (cavern drone in the Maw, fire crackle at braziers and lava, steam, wind gusts, distant and stage crowds), accents per section and a Frostfire Leap route cue. Music: Mureka
-`mureka.metal.frostfire_run`, 140 BPM, section energy in the overlay.
+`game/content/audio/worlds/frostfire_run.json`: eight zones keyed by the section ids (`pit start fang split maw rift collapse valhalla`), wind layers (high and gust) over everything, twelve emitters (cavern drone in the Maw, fire crackle at braziers and lava, steam, wind gusts, distant and stage crowds), accents per section and a Frostfire Leap route cue. Music:
+`w01_05_frostfire_run`, melodic death metal with a Nordic folk colour, 140 BPM (chosen by the owner on 2026-12-23, SOUND-01), and its final-lap cut; section energy in the overlay. The old Mureka piece `frostfire_run` is no longer played in the race; `genre` in `game/content/tracks.json` (Viking / Folk Metal) still
+names it, and that is the genre the player reads, on the track select and on the NEXT TRACK card of the results (one source since 2026-12-29, `genre` in `game/ui/track_select/model.lua`).
 
 ## AI, camera, respawn, checkpoints
 

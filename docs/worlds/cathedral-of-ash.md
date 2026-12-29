@@ -204,7 +204,7 @@ The Grand Apse got a hero setpiece, a choir stage, and four freestanding speaker
 | Asset | Size (m) | Triangles | Contents |
 |---|---|---|---|
 | `cath-choir-stage` | 23.2 x 11.6 x 11.9 | 2,005 | stone deck with two front steps, three pointed-arch niches with speaker stacks (octagonal silver rings, dark caps) and stained-glass heads (amethyst, cobalt), a choir-gallery arcade of nine glass lancets under a crenellated parapet, two pylons with candle lenses, four rear buttresses, an iron lighting traverse (box truss, seven candle-gold lenses) |
-| `cath-speaker-niche` | 3.7 x 6.7 x 2.1 | 344 | gothic niche, two-cabinet speaker stack, glass head, candle lens on top (scale 1.3 in the track) |
+| `cath-speaker-niche` | 3.7 x 6.7 x 2.1 | 348 | gothic niche, two-cabinet speaker stack, glass head, candle lens on top (scale 1.3 in the track) |
 
 Both use the kit contract (one `Surface` material, COLOR_0 only, alpha = surface code 0 emissive / .5 metal / .75 cabinet / 1 stone, no textures). The colours come from the existing kit palette (stone, dark iron, cabinet black, silver, gold, amethyst, cobalt, candle gold). There is no fire anywhere on it: the traverse and the pylons carry steady candle-gold lenses (the C03-T02 rule).
 
