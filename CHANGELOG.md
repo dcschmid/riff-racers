@@ -5,6 +5,16 @@ are documented separately. Published so far, on itch.io: `0.1.0-alpha.1` (2026-1
 Linux and Windows), `0.2.0-alpha.1` (2026-12-06, also macOS, untested on a Mac) and
 `0.3.0-alpha.1` (2026-12-30, Windows and macOS builds not started).
 
+## 0.3.1-alpha.1 — not published yet (new drivers and karts)
+
+### Changed
+
+- **All twelve drivers and karts are new models**, with moving faces and 25 animations each: steering, drifting, braking, boosting, jumping, reversing, taking a hit, celebrating and losing. Steering wheel,
+  hands and front wheels move together. Physics, AI and rules are the same as before.
+- **Daniel Stormforge and the Iron Valkyrie replace Kira Pulse and the Pulse Kart.** A save from an earlier version keeps everything it holds about that slot under the new name.
+- New portraits in the driver selection and new pictures in the co-op lobby.
+- Riff Rewind recordings saved in an earlier version cannot be watched in this one, as with every new version.
+
 ## 0.3.0-alpha.1 — published 2026-12-30 (Sprint 6, Track Engineering, and the new name)
 
 The five tracks of World 1 were rebuilt from the inside, nothing new in World 2. State, open defects and the way back:

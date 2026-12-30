@@ -1,5 +1,7 @@
 # Dynamic rivalry and revenge (18 October 2026)
 
+> Slot 2 was Kira Pulse when this was measured. Daniel Stormforge took over the slot on 2026-12-30 with the same driving profile ([forma-racers.md](forma-racers.md)).
+
 Racers remember what other racers did to them **inside the current race** and, when the situation allows, race the offender a little differently. It is a
 bias on decisions the AI already takes — when to attack, how firmly to defend, how long to stay alongside — never a new way of moving a kart. It applies
 between every pair of racers: AI against AI exactly as AI against the person at the controls. Nothing carries over to the next race.

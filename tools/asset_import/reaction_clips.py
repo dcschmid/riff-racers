@@ -1,37 +1,39 @@
 #!/usr/bin/env python3
-"""Character-reaction clips, derived from each driver's OWN shipped idle clips (docs/character-reactions.md).
+"""Clips derived from each driver's OWN approved clips (docs/character-reactions.md, docs/forma-racers.md).
 
-Defold 1.14.0 plays exactly one model animation per model component, so a reaction cannot be layered on top of a steering clip at run time.
-The reaction therefore ships as a pre-combined clip: the driver's `drive_idle` (seated, hands on the wheel) or `stand_idle` (podium) with a
-short, eased overlay on the head, neck, chest and spine and on the face bones (brows, eyes, mouth, jaw). Nothing else is touched: hands, arms,
-legs and pelvis are copied sample by sample from the base clip, the skeleton nodes are copied unchanged, so every clip passes
+Defold 1.14.1 plays exactly one model animation per model component, so a reaction cannot be layered on top of a driving clip at run time.
+The reaction therefore ships as a pre-combined clip: the driver's `drive_idle` (seated, hands on the wheel) or `standing_idle` (podium) with a
+short, eased overlay on the head, neck, chest and spine and on the face (the morph weights of brows, eyelids and mouth). Nothing else is touched: hands, arms,
+legs and pelvis are sampled from the base clip, the skeleton nodes are copied unchanged, so every clip passes
 `art_quality.check_driver_clips` and the engine blends it with the other clips of the same rig.
 
 Every gesture starts and ends at zero overlay, so the first frame is the base pose and the last frame is the base pose again.
 The numbers per driver live in game/content/foundation/reactions.json (`profiles.<id>.style`, `profiles.<id>.idle`): amplitude, snap (how fast the
 gesture bites), head-tilt habit, chest involvement, brow/mouth/eye emphasis and which brow lifts. The same file drives the run-time choice.
 
-    python3 tools/asset_import/reaction_clips.py [--driver mika_blaze] [--check]
+The champion's trophy lift (`trophy_raise`, `trophy_hold`) is derived the same way: `standing_idle` with the right arm brought into the driver's own hero pose
+from `victory_podium`, the hand closed as around the wheel rim, and a smile.
 
-No Blender needed: the base data is read from the shipped GLBs and written back as sampled glTF animation, the same layout Blender's exporter
-produced for the other clips (one shared time accessor, translation/rotation/scale per node). A rig with a closed helmet (`face: closed`) gets no
-face tracks. Deterministic: the same inputs give byte-identical files.
+    python3 tools/asset_import/forma_racers.py     # first: writes the approved clips
+    python3 tools/asset_import/reaction_clips.py [--driver mika_blaze]
+
+No Blender needed. Deterministic: the same inputs give byte-identical files.
 """
 import argparse
 import json
 import math
-import struct
 import sys
 from pathlib import Path
 
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / 'tools/validation'))
-from glb import GLB  # noqa: E402
+sys.path.insert(0, str(ROOT / 'tools/asset_import'))
+import forma_racers  # noqa: E402
+from forma_racers import FPS, REST, Source, sample  # noqa: E402
 
 DATA = ROOT / 'game/content/foundation/reactions.json'
-FACE = ('brow.L', 'brow.R', 'eye.L', 'eye.R', 'lid.L', 'lid.R', 'mouth', 'mouth.L', 'mouth.R', 'mouth.C', 'mouth.D', 'jaw')
+TARGETS = ROOT / 'assets/forma-racers.json'
 
 # ----------------------------------------------------------------------------------------------------------------------------------------------
 # quaternions (x, y, z, w), arrays of shape (F, 4)
@@ -75,136 +77,78 @@ def qcontinuous(q):
 # reading and writing
 
 class Clip:
-    def __init__(self, path):
-        g = GLB(path)
-        self.glb = g
-        self.doc = g.doc
-        d = self.doc
-        a = d['animations'][0]
-        self.nodes = d['nodes']
-        self.names = [n.get('name') for n in self.nodes]
-        self.index = {n: i for i, n in enumerate(self.names)}
-        self.parent = {}
-        for i, n in enumerate(self.nodes):
-            for c in n.get('children', []):
-                self.parent[c] = i
-        self.times = np.array([v[0] for v in g.values(a['samplers'][0]['input'])], dtype=np.float64)
-        self.T, self.R, self.S, self.order = {}, {}, {}, []
-        for ch in a['channels']:
-            sampler = a['samplers'][ch['sampler']]
-            values = np.array(list(g.values(sampler['output'])), dtype=np.float64)
-            name = self.names[ch['target']['node']]
-            {'translation': self.T, 'rotation': self.R, 'scale': self.S}[ch['target']['path']][name] = values
-            self.order.append((name, ch['target']['path']))
+    """One clip as full arrays per joint: T, R, S (F,3 / F,4) for every bone and W (F, targets) for the face, at `times`."""
+    def __init__(self, path, times=None):
+        src = Source(path)
+        self.src, self.nodes, self.names, self.index, self.parent = src, src.nodes, src.names, src.index, src.parent
+        a = src.doc['animations'][0]
+        self.length = float(max(src.read(k['input'])[-1, 0] for k in a['samplers']))
+        self.source_times = max((src.read(k['input'])[:, 0] for k in a['samplers']), key=len).astype(np.float64)
+        self.tracks = {}
+        for c in a['channels']:
+            k = a['samplers'][c['sampler']]
+            t, v = src.read(k['input'])[:, 0].astype(np.float64), src.read(k['output'])
+            path_name = c['target']['path']
+            self.tracks[(self.names[c['target']['node']], path_name)] = (t, v.reshape(len(t), -1))
+        self.bones = [n['name'] for n in self.nodes if 'mesh' not in n and n['name'] != 'driver']
+        self.resample(self.source_times if times is None else times)
+
+    def resample(self, times):
+        """Values at `times` seconds, walking the base loop (its last key repeats the first)."""
+        self.times = np.asarray(times, dtype=np.float64)
         self.frames = len(self.times)
-        self.dt = float(self.times[1] - self.times[0]) if self.frames > 1 else 1 / 30
+        at = np.where(self.times > self.length + 1e-6, self.times % self.length, self.times)
+        self.T, self.R, self.S = {}, {}, {}
+        for kind, out in (('translation', self.T), ('rotation', self.R), ('scale', self.S)):
+            for bone in self.bones:
+                track = self.tracks.get((bone, kind))
+                if track:
+                    out[bone] = sample(track[0], track[1], at, kind == 'rotation')
+                else:
+                    out[bone] = np.repeat(np.array([self.nodes[self.index[bone]].get(kind, REST[kind])], dtype=np.float64), self.frames, 0)
+        face = self.tracks.get(('face', 'weights'))
+        self.W = sample(face[0], face[1], at, False) if face else None
+        return self
 
-    def period(self):
-        """Frames in one cycle: a base whose last sample repeats the first one is a closed loop of frames-1 samples."""
-        a = np.concatenate([self.R[n][0] for n in self.R if n in ('head', 'chest', 'spine')])
-        b = np.concatenate([self.R[n][-1] for n in self.R if n in ('head', 'chest', 'spine')])
-        return self.frames - 1 if np.abs(a - b).max() < 1e-6 else self.frames
-
-    def cyclic(self, frames):
-        """A copy resampled to `frames` samples by walking the base loop (index modulo its period)."""
-        period = self.period()
-        idx = np.arange(frames) % period
+    def cyclic(self, frames, start=0.0):
+        """A copy with `frames` samples at 30 fps, walking the base loop from `start` seconds."""
         out = object.__new__(Clip)
-        out.doc, out.nodes, out.names, out.index, out.parent, out.order, out.glb = self.doc, self.nodes, self.names, self.index, self.parent, self.order, self.glb
-        out.dt, out.frames = self.dt, frames
-        out.times = np.arange(frames) * self.dt
-        out.T = {k: v[idx].copy() for k, v in self.T.items()}
-        out.R = {k: v[idx].copy() for k, v in self.R.items()}
-        out.S = {k: v[idx].copy() for k, v in self.S.items()}
+        out.__dict__.update(self.__dict__)
+        out.resample(start + np.arange(frames) / FPS)
+        out.times = np.arange(frames) / FPS
         return out
 
-    # forward kinematics on rotations only (scales of the rigs are 1 within 1e-6)
-    def world_rot(self, name):
-        chain = []
-        i = self.index[name]
+    def chain(self, name):
+        chain, i = [], self.index[name]
         while i is not None:
-            chain.append(i)
+            if self.names[i] in self.R:
+                chain.append(self.names[i])
             i = self.parent.get(i)
-        q = None
-        for i in reversed(chain):
-            n = self.names[i]
-            local = self.R.get(n)
-            if local is None:
-                local = np.broadcast_to(np.array(self.nodes[i].get('rotation', [0, 0, 0, 1]), dtype=np.float64), (self.frames, 4))
-            q = local if q is None else qmul(q, local)
+        return chain[::-1]
+
+    # forward kinematics on rotations only (scales of the rigs are 1)
+    def world_rot(self, name):
+        q = np.repeat(np.array([[0, 0, 0, 1.0]]), self.frames, 0)
+        for bone in self.chain(name):
+            q = qmul(q, self.R[bone])
         return q
 
+    def world_pos(self, name):
+        q, p = np.repeat(np.array([[0, 0, 0, 1.0]]), self.frames, 0), np.zeros((self.frames, 3))
+        for bone in self.chain(name):
+            p = p + qrot(q, self.T[bone])
+            q = qmul(q, self.R[bone])
+        return p
+
     def parent_world_rot(self, name):
-        p = self.parent.get(self.index[name])
-        if p is None:
-            return np.broadcast_to(np.array([0, 0, 0, 1.0]), (self.frames, 4))
-        return self.world_rot(self.names[p])
-
-    def world_pos0(self, name):
-        """World position of a joint in frame 0 (translations rotated by the parents' rotations)."""
-        chain = []
-        i = self.index[name]
-        while i is not None:
-            chain.append(i)
-            i = self.parent.get(i)
-        pos, rot = np.zeros(3), np.array([0, 0, 0, 1.0])
-        for i in reversed(chain):
-            n = self.names[i]
-            t = self.T[n][0] if n in self.T else np.array(self.nodes[i].get('translation', [0, 0, 0]), dtype=np.float64)
-            r = self.R[n][0] if n in self.R else np.array(self.nodes[i].get('rotation', [0, 0, 0, 1]), dtype=np.float64)
-            pos = pos + qrot(rot[None], t[None])[0]
-            rot = qmul(rot[None], r[None])[0]
-        return pos
+        chain = self.chain(name)
+        return self.world_rot(chain[-2]) if len(chain) > 1 else np.repeat(np.array([[0, 0, 0, 1.0]]), self.frames, 0)
 
 
-def write_clip(path, clip, name='Animation'):
-    """Sampled glTF animation in the layout of the Blender exporter: one shared time accessor, T/R/S per node."""
-    chunks, views, accessors = [], [], []
-    offset = 0
-
-    def add(arr, kind, minmax=False):
-        nonlocal offset
-        data = np.ascontiguousarray(arr, dtype='<f4').tobytes()
-        views.append({'buffer': 0, 'byteLength': len(data), 'byteOffset': offset})
-        acc = {'bufferView': len(views) - 1, 'componentType': 5126, 'count': int(len(arr)), 'type': kind}
-        if minmax:
-            acc['max'] = [float(arr.max())]
-            acc['min'] = [float(arr.min())]
-        accessors.append(acc)
-        chunks.append(data)
-        offset += len(data)
-        return len(accessors) - 1
-
-    # Some exporter runs keep a skin in the clip file: its inverse bind matrices live in an accessor of the old buffer, so they are carried over and re-pointed.
-    doc = dict(clip.doc)
-    if 'meshes' in doc or 'images' in doc:
-        raise ValueError('a clip file must hold only the skeleton nodes and one animation')
-    if doc.get('skins'):
-        skins = []
-        for skin in doc['skins']:
-            skin = dict(skin)
-            if 'inverseBindMatrices' in skin:
-                skin['inverseBindMatrices'] = add(np.array(list(clip.glb.values(skin['inverseBindMatrices'])), dtype=np.float64), 'MAT4')
-            skins.append(skin)
-        doc['skins'] = skins
-    time_acc = add(clip.times, 'SCALAR', True)
-    channels, samplers = [], []
-    for node_name, path_name in clip.order:
-        arr = {'translation': clip.T, 'rotation': clip.R, 'scale': clip.S}[path_name][node_name]
-        kind = 'VEC4' if path_name == 'rotation' else 'VEC3'
-        out = add(arr, kind)
-        samplers.append({'input': time_acc, 'interpolation': 'LINEAR', 'output': out})
-        channels.append({'sampler': len(samplers) - 1, 'target': {'node': clip.index[node_name], 'path': path_name}})
-    doc['accessors'], doc['bufferViews'] = accessors, views
-    doc['buffers'] = [{'byteLength': offset}]
-    doc['animations'] = [{'name': name, 'channels': channels, 'samplers': samplers}]
-    body = b''.join(chunks)
-    js = json.dumps(doc, separators=(',', ':')).encode()
-    js += b' ' * (-len(js) % 4)
-    body += b'\0' * (-len(body) % 4)
-    total = 12 + 8 + len(js) + 8 + len(body)
-    Path(path).write_bytes(struct.pack('<4sII', b'glTF', 2, total) + struct.pack('<I4s', len(js), b'JSON') + js
-                           + struct.pack('<I4s', len(body), b'BIN\0') + body)
+def write_clip(path, clip, targets):
+    motion = {(clip.index[b], kind): values[b] for kind, values in (('translation', clip.T), ('rotation', clip.R), ('scale', clip.S)) for b in clip.bones}
+    motion[(clip.index['face'], 'weights')] = clip.W
+    forma_racers.write_clip(Path(path), clip.nodes, motion, clip.times, targets)
 
 
 # ----------------------------------------------------------------------------------------------------------------------------------------------
@@ -302,8 +246,8 @@ IDLES = {
 }
 
 
-def periodic(spec, frames, amp, slouch=0.0):
-    u = np.arange(frames) / (frames - 1)        # the last sample closes the loop (same value as the first)
+def periodic(spec, u, amp, slouch=0.0):
+    """`u` runs from 0 to 1 over the loop: the last sample closes it (same value as the first)."""
     out = {}
     for channel, (a, k, phase) in spec.items():
         out[channel] = a * amp * np.sin(2 * np.pi * (u * k + phase)) - a * amp * math.sin(2 * math.pi * phase)   # starts and ends at zero
@@ -317,38 +261,16 @@ def periodic(spec, frames, amp, slouch=0.0):
 # applying an overlay to a rig
 
 class Axes:
-    """The driver's own axes, from the pose of frame 0: forward (head to eyes), up and left (up x forward)."""
-    def __init__(self, clip):
-        head = clip.world_pos0('head')
-        eyes = (clip.world_pos0('eye.L') + clip.world_pos0('eye.R')) / 2 - head
-        fwd = np.array([eyes[0], 0.0, eyes[2]])
-        fwd /= np.linalg.norm(fwd)
-        self.up = np.array([0.0, 1.0, 0.0])
-        self.fwd = fwd
-        self.left = np.cross(self.up, fwd)
+    """The driver's own axes: every rig of the roster faces +Z, so its left is +X."""
+    def __init__(self, _clip=None):
+        self.up, self.fwd = np.array([0.0, 1.0, 0.0]), np.array([0.0, 0.0, 1.0])
+        self.left = np.cross(self.up, self.fwd)
 
 
 def rotate_world(clip, name, delta):
     """Apply a world-space rotation (F,4) to a joint about its own head: L' = P^-1 * D * P * L."""
-    if name not in clip.R:
-        return
     p = clip.parent_world_rot(name)
     clip.R[name] = qcontinuous(qmul(qmul(qmul(qconj(p), delta), p), clip.R[name]))
-
-
-def move_world(clip, name, offset):
-    if name not in clip.T:
-        return
-    p = clip.parent_world_rot(name)
-    clip.T[name] = clip.T[name] + qrot(qconj(p), offset)
-
-
-def local_axis(clip, name, world_dir):
-    """(axis index, sign) of the bone's local axis that points most along `world_dir`."""
-    wr = clip.world_rot(name)[0]
-    local = qrot(qconj(wr[None]), world_dir[None])[0]
-    i = int(np.argmax(np.abs(local)))
-    return i, 1.0 if local[i] >= 0 else -1.0
 
 
 def rot3(axes, yaw=0.0, pitch=0.0, roll_left=0.0):
@@ -359,7 +281,11 @@ def rot3(axes, yaw=0.0, pitch=0.0, roll_left=0.0):
     return q
 
 
-def apply_overlay(clip, axes, ch, style, face, frames):
+def add_face(clip, targets, name, value):
+    clip.W[:, targets.index(name)] = np.clip(clip.W[:, targets.index(name)] + value, 0, 1)
+
+
+def apply_overlay(clip, axes, ch, style, targets, frames):
     """ch: channel -> array (F,). Order chest -> neck -> head -> face so each child sees the moved parent."""
     amp, chest_k = style['amp'], style['chest']
     zero = np.zeros(frames)
@@ -367,107 +293,131 @@ def apply_overlay(clip, axes, ch, style, face, frames):
     def get(name):
         return ch.get(name, zero)
 
-    for joint, share in (('spine', chest_k), ('chest', chest_k)):
-        if joint in clip.R:
-            rotate_world(clip, joint, rot3(axes, get(f'{joint}_yaw') * amp * share, get(f'{joint}_pitch') * amp * share, get(f'{joint}_roll_left') * amp * share))
+    for joint in ('spine', 'chest'):
+        rotate_world(clip, joint, rot3(axes, get(f'{joint}_yaw') * amp * chest_k, get(f'{joint}_pitch') * amp * chest_k, get(f'{joint}_roll_left') * amp * chest_k))
     for joint in ('neck', 'head'):
-        if joint in clip.R:
-            roll = get(f'{joint}_roll_left') * amp
-            if joint == 'head':
-                roll = roll + style['tilt'] * bell(frames) * (1 if 'head_roll_left' in ch or 'head_yaw' in ch else 0) * .6
-            rotate_world(clip, joint, rot3(axes, get(f'{joint}_yaw') * amp, get(f'{joint}_pitch') * amp, roll))
-    if not face:
-        return
+        roll = get(f'{joint}_roll_left') * amp
+        if joint == 'head':
+            roll = roll + style['tilt'] * bell(frames) * (1 if 'head_roll_left' in ch or 'head_yaw' in ch else 0) * .6
+        rotate_world(clip, joint, rot3(axes, get(f'{joint}_yaw') * amp, get(f'{joint}_pitch') * amp, roll))
+    # The face: the gesture tables speak in metres and degrees of a brow, the drivers in morph weights (0..1); a full brow lift is about 15 mm.
     b, m, e = style['brow'], style['mouth'], style['eyes']
-    up, left = axes.up, axes.left
-    brow_up, anger, asym = get('brow_up') * b, get('brow_anger') * b, get('brow_asym') * b * style['asym']
-    for side, sign in (('L', 1.0), ('R', -1.0)):
-        name = 'brow.' + side
-        lift = brow_up + (np.maximum(asym, 0) if side == 'L' else np.maximum(-asym, 0))
-        move_world(clip, name, up[None] * lift[:, None])
-        rotate_world(clip, name, qaxis(axes.fwd, sign * anger))
-        for eye in ('eye.' + side,) + (('lid.' + side,) if ('lid.' + side) in clip.S else ()):
-            if eye in clip.S:
-                ax, _ = local_axis(clip, eye, up)
-                scale = 1 + get('eye_open') * e * (1.0 if eye.startswith('eye') else .6)
-                clip.S[eye] = clip.S[eye].copy()
-                clip.S[eye][:, ax] = clip.S[eye][:, ax] * scale
-    smile, frown, opened = get('smile') * m, get('frown') * m, get('open') * m
-    if 'mouth' in clip.S:
-        ax_w, _ = local_axis(clip, 'mouth', left)
-        ax_h, _ = local_axis(clip, 'mouth', up)
-        clip.S['mouth'] = clip.S['mouth'].copy()
-        clip.S['mouth'][:, ax_w] *= 1 + .16 * smile - .10 * frown
-        clip.S['mouth'][:, ax_h] *= 1 + .60 * opened
-        move_world(clip, 'mouth', up[None] * (.002 * smile - .003 * frown - .002 * opened)[:, None])
-    for side, sign in (('L', 1.0), ('R', -1.0)):
-        name = 'mouth.' + side
-        if name in clip.T:
-            move_world(clip, name, up[None] * (.008 * smile - .007 * frown)[:, None] + left[None] * (sign * .003 * smile)[:, None])
-    if 'mouth.C' in clip.T:
-        move_world(clip, 'mouth.C', up[None] * (.002 * smile - .001 * frown - .003 * opened)[:, None])
-    if 'mouth.D' in clip.T:
-        move_world(clip, 'mouth.D', up[None] * (-.008 * opened - .001 * frown)[:, None])
-    if 'jaw' in clip.R:
-        rotate_world(clip, 'jaw', qaxis(left, 8.0 * opened))
+    lift, anger, asym = get('brow_up') * b, get('brow_anger') * b, get('brow_asym') * b * style['asym']
+    for side, extra in (('L', np.maximum(asym, 0)), ('R', np.maximum(-asym, 0))):
+        add_face(clip, targets, 'brow_up_' + side, np.maximum(lift + extra, 0) / .015)
+        add_face(clip, targets, 'brow_down_' + side, np.maximum(-lift, 0) / .006)
+    add_face(clip, targets, 'brow_angry', np.maximum(anger, 0) / 14)
+    add_face(clip, targets, 'brow_sad', np.maximum(-anger, 0) / 12)
+    eyes = get('eye_open') * e
+    add_face(clip, targets, 'eyes_wide', np.maximum(eyes, 0) / .32)
+    add_face(clip, targets, 'eyes_squint', np.maximum(-eyes, 0) / .25)
+    add_face(clip, targets, 'smile', get('smile') * m * .85)
+    add_face(clip, targets, 'frown', get('frown') * m * .8)
+    add_face(clip, targets, 'mouth_open', get('open') * m * .6)
+
+
+# ----------------------------------------------------------------------------------------------------------------------------------------------
+# the champion's trophy
+
+RAISE_FRAMES, ARM = 180, ('clavicle.R', 'upper_arm.R', 'forearm.R', 'hand.R')
+LIFT_OUTWARD = .30                                # how far the straightened arm leans out, per unit up
+HAND_ABOVE_HEAD = .16                             # metres the raised hand stands above the head joint
+HAND_BESIDE_HEAD = .22                            # and beside it, so the forearm leaves the face free
+
+
+def smooth(t, start, end):
+    k = np.clip((t - start) / (end - start), 0, 1)
+    return k * k * k * (k * (6 * k - 15) + 10)
+
+
+def toward(a, b, k):
+    """Per-frame rotation from `a` (F,4) to the fixed `b` (4,) by `k` (F,): normalised, along the short way."""
+    b = np.where(np.sum(a * b, axis=1, keepdims=True) < 0, -b, b)
+    return qcontinuous(a * (1 - k[:, None]) + b * k[:, None])
+
+
+def trophy_clips(folder, targets):
+    standing, hero, seat = Clip(folder / 'standing_idle.glb'), Clip(folder / 'victory_podium.glb'), Clip(folder / 'drive_idle.glb')
+    raised = standing.cyclic(RAISE_FRAMES)
+    # the loop goes on where the raise ends, for one full turn of the idle
+    start = (RAISE_FRAMES - 1) / FPS
+    count = int(math.floor(standing.length * FPS + 1e-4)) + 1
+    grid = np.arange(count) / FPS
+    if standing.length - grid[-1] > 1e-4:
+        grid = np.append(grid, standing.length)
+    hold = standing.cyclic(count)
+    hold.resample((start + grid) % standing.length)
+    hold.times = grid
+    axes = Axes()
+    for clip, t in ((raised, raised.times), (hold, start + grid)):
+        for bone, begin, end in (('clavicle.R', .8, 2.7), ('upper_arm.R', .8, 2.9), ('forearm.R', 1.0, 3.2), ('hand.R', 1.0, 3.2)):
+            clip.R[bone] = toward(clip.R[bone], hero.R[bone][-1], smooth(t, begin, end))
+        for bone in clip.bones:
+            if bone.endswith('.R') and bone.split('_')[0] in ('index', 'middle', 'ring', 'pinky', 'thumb'):
+                clip.R[bone] = toward(clip.R[bone], seat.R[bone][0], smooth(t, .2, .9))
+        # a hero pose that is not a raised arm is lifted further: upper arm and forearm turn in small steps toward up and a little outward (the short arms of
+        # these figures would otherwise hold the cup in front of the face), until the hand stands above and beside the head or the arm is straight
+        lifted, aim = smooth(t, .8, 2.9), axes.up - LIFT_OUTWARD * axes.left
+        for step in range(60):
+            hand = (clip.world_pos('hand.R') - clip.world_pos('head'))[-1]
+            if hand[1] >= HAND_ABOVE_HEAD and -float(hand @ axes.left) >= HAND_BESIDE_HEAD:
+                break
+            bone, tip = (('upper_arm.R', 'forearm.R'), ('forearm.R', 'hand.R'), ('clavicle.R', 'upper_arm.R'))[step % 3 if step < 9 else step % 2]
+            along = (clip.world_pos(tip) - clip.world_pos(bone))[-1]
+            axis = np.cross(along, aim)
+            left = math.degrees(math.atan2(np.linalg.norm(axis), float(np.dot(along, aim))))
+            rotate_world(clip, bone, qaxis(axis / max(np.linalg.norm(axis), 1e-6), min(6.0, left) * lifted))
+        joy = smooth(t, 1.2, 2.8)
+        add_face(clip, targets, 'smile', .8 * joy)
+        add_face(clip, targets, 'eyes_happy', .45 * joy)
+        for name in ('corr_elbow_R', 'corr_grip_R', 'corr_grip_free_R'):
+            if name in targets:
+                k = targets.index(name)
+                clip.W[:, k] += (hero.W[-1, k] - clip.W[:, k]) * smooth(t, 1.0, 3.2)
+    return {'trophy_raise': raised, 'trophy_hold': hold}
 
 
 # ----------------------------------------------------------------------------------------------------------------------------------------------
 
-def build_driver(driver_id, data, source_dir, out_dir):
+def build_driver(driver_id, data, source_dir, out_dir, trophy_dir=None):
     profile = data['profiles'][driver_id]
-    style = dict(profile['style'])
-    face = profile.get('face', 'open') != 'closed'
-    clips = data['clips']
-    seated = Clip(source_dir / 'drive_idle.glb')
-    standing = Clip(source_dir / 'stand_idle.glb')
-    written = {}
-
-    def make(base, frames, channels_fn):
-        clip = base.cyclic(frames)
-        axes = Axes(base)
-        ch = channels_fn(frames)
-        apply_overlay(clip, axes, ch, style, face, frames)
-        return clip
-
-    plan = []
-    for key, name in clips['seated'].items():
-        kind, _, side = key.partition('_')
-        plan.append((name, seated, False, kind, side or 'left'))
-    for key, name in clips['standing'].items():
-        kind, _, side = key.partition('_')
-        plan.append((name, standing, True, kind, side or 'left'))
-    for name, base, is_standing, kind, side in plan:
-        frames = clips['frames'][name]
-        snap = style['snap']
-
-        def channels(frames, kind=kind, is_standing=is_standing, side=side, snap=snap):
-            spec = gesture(kind, 1.0 if is_standing else 0.0, side)
-            return {c: curve(keys, frames, snap) for c, keys in spec.items()}
-        clip = make(base, frames, channels)
-        path = out_dir / f'{name}.glb'
-        write_clip(path, clip)
-        written[name] = clip
+    style, clips = profile['style'], data['clips']
+    targets = json.loads(TARGETS.read_text())['racers'][driver_id]['targets']
+    seated, standing = Clip(source_dir / 'drive_idle.glb'), Clip(source_dir / 'standing_idle.glb')
+    written, axes = {}, Axes()
+    for base, names in ((seated, clips['seated']), (standing, clips['standing'])):
+        for key, name in names.items():
+            kind, _, side = key.partition('_')
+            frames = clips['frames'][name]
+            clip = base.cyclic(frames)
+            spec = gesture(kind, 1.0 if base is standing else 0.0, side or 'left')
+            apply_overlay(clip, axes, {c: curve(keys, frames, style['snap']) for c, keys in spec.items()}, style, targets, frames)
+            written[name] = clip
     idle_spec = profile['idle']
-    frames = standing.period() + 1                # one full turn of the base loop, last sample equal to the first like the shipped loops
-    idle = make(standing, frames, lambda f: periodic(IDLES[idle_spec['kind']], f, idle_spec['amp'] * style['amp'], idle_spec.get('slouch', 0)))
-    write_clip(out_dir / f'{clips["select"]}.glb', idle)
+    idle = Clip(source_dir / 'standing_idle.glb')            # one full turn of the base loop, on its own keys
+    apply_overlay(idle, axes, periodic(IDLES[idle_spec['kind']], idle.times / idle.length, idle_spec['amp'] * style['amp'], idle_spec.get('slouch', 0)), style, targets, idle.frames)
     written[clips['select']] = idle
+    for name, clip in written.items():
+        write_clip(out_dir / f'{name}.glb', clip, len(targets))
+    if trophy_dir:
+        for name, clip in trophy_clips(source_dir, targets).items():
+            write_clip(trophy_dir / f'{name}.glb', clip, len(targets))
+            written[name] = clip
     return written
 
 
 def main():
-    parser = argparse.ArgumentParser()
+    parser = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     parser.add_argument('--driver', action='append', help='driver id (default: all twelve)')
-    parser.add_argument('--out', type=Path, help='write below this folder instead of the shipped <slug>-animations folders (QA)')
     args = parser.parse_args()
     data = json.loads(DATA.read_text())
     for driver_id in args.driver or list(data['profiles']):
-        folder = ROOT / 'assets/processed/drivers' / f"{driver_id.replace('_', '-')}-animations"
-        target = (args.out / driver_id) if args.out else folder
-        target.mkdir(parents=True, exist_ok=True)
-        written = build_driver(driver_id, data, folder, target)
-        print(f'{driver_id}: {len(written)} clips -> {target}')
+        slug = driver_id.replace('_', '-')
+        folder = ROOT / 'assets/processed/drivers' / f'{slug}-animations'
+        written = build_driver(driver_id, data, folder, folder, ROOT / 'assets/processed/presentation' / slug)
+        lift = written['trophy_raise']
+        above = lift.world_pos('hand.R')[:, 1] - lift.world_pos('head')[:, 1]
+        print(f'{driver_id}: {len(written)} clips, cup {above[-1]:.2f} m above the head joint, raised by {lift.world_pos("hand.R")[-1, 1] - lift.world_pos("hand.R")[0, 1]:.2f} m')
 
 
 if __name__ == '__main__':

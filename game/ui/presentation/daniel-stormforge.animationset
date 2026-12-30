@@ -1,0 +1,17 @@
+animations { animation: "/assets/processed/drivers/daniel-stormforge-animations/standing_idle.glb" }
+animations { animation: "/assets/processed/drivers/daniel-stormforge-animations/victory_podium.glb" }
+animations { animation: "/assets/processed/drivers/daniel-stormforge-animations/victory_jubilation.glb" }
+animations { animation: "/assets/processed/drivers/daniel-stormforge-animations/victory_idle.glb" }
+animations { animation: "/assets/processed/drivers/daniel-stormforge-animations/defeat.glb" }
+animations { animation: "/assets/processed/drivers/daniel-stormforge-animations/defeat_idle.glb" }
+animations { animation: "/assets/processed/drivers/daniel-stormforge-animations/angry_reaction.glb" }
+animations { animation: "/assets/processed/drivers/daniel-stormforge-animations/character_select.glb" }
+animations { animation: "/assets/processed/drivers/daniel-stormforge-animations/podium_gaze_left.glb" }
+animations { animation: "/assets/processed/drivers/daniel-stormforge-animations/podium_gaze_right.glb" }
+animations { animation: "/assets/processed/drivers/daniel-stormforge-animations/podium_nod.glb" }
+animations { animation: "/assets/processed/drivers/daniel-stormforge-animations/podium_shake.glb" }
+animations { animation: "/assets/processed/drivers/daniel-stormforge-animations/podium_confident.glb" }
+animations { animation: "/assets/processed/drivers/daniel-stormforge-animations/podium_disappointed.glb" }
+animations { animation: "/assets/processed/drivers/daniel-stormforge-animations/select_idle.glb" }
+animations { animation: "/assets/processed/presentation/daniel-stormforge/trophy_raise.glb" }
+animations { animation: "/assets/processed/presentation/daniel-stormforge/trophy_hold.glb" }

@@ -50,7 +50,12 @@ class EngineTuning(unittest.TestCase):
 
 
 class KartTimbre(unittest.TestCase):
-    """S4-12 (owner delegated the decision): three engine profiles, assigned by the kart's rear wheel radius; the same assets, the same mix."""
+    """S4-12 (owner delegated the decision): three engine profiles; the same assets, the same mix. They were dealt out by the rear wheel radius of the karts of 2026-11; when the
+    models were replaced on 2026-12-30 every roster slot kept the voice that had been approved by ear, whatever its new wheels measure (docs/forma-racers.md)."""
+
+    VOICE = {'light': {'iron_valkyrie', 'indie_pop_kart', 'drum_bass_kart'},
+             'standard': {'backroad_kart', 'latin_pop_kart', 'italo_disco_kart', 'punk_rock_kart', 'percussion_kart'},
+             'heavy': {'dance_fusion_kart', 'hard_rock_kart', 'neo_soul_kart', 'lofi_kart'}}
 
     def setUp(self):
         import json
@@ -69,13 +74,10 @@ class KartTimbre(unittest.TestCase):
         spread = light['base_pitch'] / heavy['base_pitch'] - 1
         self.assertTrue(.05 <= spread <= .10, f'light vs heavy {spread:.3f}: far enough to tell rivals apart, small enough to stay one engine voice')
 
-    def test_every_kart_follows_the_rule(self):
-        for kid, kart in self.karts.items():
-            radius = kart['wheel_radius']
-            expect = 'light' if radius <= .255 else 'heavy' if radius >= .27 else 'standard'
-            self.assertEqual(expect, kart['audio_profile'], f'{kid} (rear wheel radius {radius})')
-        used = {kart['audio_profile'] for kart in self.karts.values()}
-        self.assertEqual({'light', 'standard', 'heavy'}, used, 'all three profiles are in use')
+    def test_every_kart_keeps_its_approved_voice(self):
+        voice = {name: {kid for kid, kart in self.karts.items() if kart['audio_profile'] == name} for name in self.VOICE}
+        self.assertEqual(self.VOICE, voice)
+        self.assertEqual(len(self.karts), sum(map(len, voice.values())), 'no kart outside the three profiles')
 
     def test_the_mix_stays_identical(self):
         """Same assets, same registry gains: the A-weighted engine level of light and heavy stays within 0.6 dB of the standard profile on a grid of speeds and gas."""

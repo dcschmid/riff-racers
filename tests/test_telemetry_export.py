@@ -25,7 +25,7 @@ def log(seed=True, wall=1.0, old=False, mid=False):
     lines = ['INFO:ENGINE: Defold Engine 1.14.1 (ee283d4)',
              'DEBUG:SCRIPT: RIFF_BUILD version=0.1.0-alpha.1 channel=dev platform=Linux architecture=x86_64 build=0.1.0-dev-abc dirty=false rc=- commit=0123456789ab',
              'DEBUG:SCRIPT: CAPINFO ' + json.dumps(info),
-             'DEBUG:SCRIPT: CAPGRID ' + json.dumps([[1, 'mika_blaze', 'hard_rock_kart', 1, 'ai'], [2, 'kira_pulse', 'synthwave_kart', 2, 'ai']]),
+             'DEBUG:SCRIPT: CAPGRID ' + json.dumps([[1, 'mika_blaze', 'hard_rock_kart', 1, 'ai'], [2, 'daniel_stormforge', 'synthwave_kart', 2, 'ai']]),
              'DEBUG:SCRIPT: CAP ' + json.dumps({'t': 0.1, 'w': wall + 0.1, 'ph': 'racing', 'width': 1280, 'height': 720, 'frame': 5, 'k': [row(1, 1, 0, 3.0, 8.0, 0, 'RACING', 1), row(2, 2, 0, 1.0, 7.0, 0, 'RACING', 1)], 'a': []}),
              'DEBUG:SCRIPT: CAP ' + json.dumps({'t': 0.22, 'w': wall + 0.2, 'ph': 'racing', 'width': 1280, 'height': 720, 'frame': 12, 'k': [row(1, 1, 0, 5.0, 9.0, 1, 'PIT_ENTRY', 0.9), row(2, 2, 0, 3.0, 7.5, 0, 'RACING', 1)], 'a': []}),
              'DEBUG:SCRIPT: CAPEV ' + json.dumps({'e': 'jump', 't': 0.2, 'w': wall + 0.15, 'driver_id': 1, 'ramp_id': 'speaker_normal'}),

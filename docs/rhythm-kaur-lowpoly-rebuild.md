@@ -1,5 +1,7 @@
 # Rhythm Kaur + Dance Fusion Kart: true low-poly rebuild (2026-11-09)
 
+> **History.** These models were replaced on 2026-12-30: [forma-racers.md](forma-racers.md). This page describes how the earlier ones were made.
+
 Fifth driver after Mika Blaze ([art-pipeline-mika-blaze.md](art-pipeline-mika-blaze.md)), Kira Pulse ([kira-pulse-lowpoly-rebuild.md](kira-pulse-lowpoly-rebuild.md)) and Tex Rivers
 ([tex-rivers-lowpoly-rebuild.md](tex-rivers-lowpoly-rebuild.md)) to replace an earlier dense model by a true low-poly one ([art-style.md](art-style.md)). Ids and file names are unchanged
 (roster ids are permanent); only the content of `rhythm-kaur*.glb` and `dance-fusion-kart*.glb` was replaced. The earlier production record is

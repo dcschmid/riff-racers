@@ -39,9 +39,9 @@ local mm={locked=false,tier_index=m.tier_index}
 for _=1,5 do tier=hub.cycle_tier(mm,"right");mm.tier_index=difficulty.index(tier);seen[tier]=true end
 check(tier==m.difficulty and #difficulty.data==5,"five right presses return to the start")
 -- A running series locks driver and difficulty and offers Continue.
-local run=assert(manager.start(p,"metal","kira_pulse","legendary_set"))
+local run=assert(manager.start(p,"metal","daniel_stormforge","legendary_set"))
 m=hub.build({champ_driver="tex_rivers",champ_difficulty="warm_up"},p)
-check(m.locked and m.driver_id=="kira_pulse" and m.difficulty=="legendary_set","a running series keeps its own driver and difficulty, whatever was browsed")
+check(m.locked and m.driver_id=="daniel_stormforge" and m.difficulty=="legendary_set","a running series keeps its own driver and difficulty, whatever was browsed")
 check(m.primary.command=="champ_resume:metal" and m.primary.sub:find("RACE 1 OF 5",1,true),"Continue names the next race")
 check(hub.cycle_tier(m,"right")=="legendary_set","a locked difficulty does not change")
 rows=hub.rows(m);check(rows[1].kind=="primary","the locked hub starts on Continue")
@@ -54,7 +54,7 @@ local function field(order)
 end
 local ids=rules.grid();local order={};for i=2,#ids do order[#order+1]=ids[i] end;order[#order+1]=ids[1]
 local r={standings=field(order),difficulty=run.difficulty,world_id=run.world_id,track_id=manager.next(run),lap_count=difficulty.get(run.difficulty).lap_count,mode="solo",finalized=true,
-    race_id=manager.race_id(run),championship={instance_id=run.instance_id,race_index=1},driver_id="kira_pulse"}
+    race_id=manager.race_id(run),championship={instance_id=run.instance_id,race_index=1},driver_id="daniel_stormforge"}
 assert(manager.accept(p,r))
 m=hub.build({},p)
 check(m.route[1].state=="done" and m.route[2].state=="next" and m.route[1].points~=nil,"a finished race shows its real result on the route")

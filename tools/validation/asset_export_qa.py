@@ -59,6 +59,16 @@ def world_matrices(doc):
     return world
 
 
+def on_a_bone(doc, i, w):
+    """The mesh node has no transform of its own, its parent is a joint of a skin in the file, and the pose is a pure rotation and offset."""
+    joints = {j for skin in doc.get('skins', []) for j in skin['joints']}
+    if not any(i in n.get('children', []) for k, n in enumerate(doc['nodes']) if k in joints): return False
+    if max(abs(a - b) for a, b in zip(matrix(doc['nodes'][i]), IDENTITY)) > 1e-9: return False
+    x, y, z = w[0:3], w[4:7], w[8:11]
+    cross = (x[1] * y[2] - x[2] * y[1], x[2] * y[0] - x[0] * y[2], x[0] * y[1] - x[1] * y[0])
+    return abs(sum(a * a for a in x) - 1) < 1e-4 and abs(sum(a * a for a in y) - 1) < 1e-4 and max(abs(a - b) for a, b in zip(cross, z)) < 1e-4
+
+
 def inspect(path, root=ROOT):
     """One GLB -> (record, errors). No vertex values are read."""
     path = Path(path); rel = str(path.relative_to(root)); errors = []
@@ -72,8 +82,9 @@ def inspect(path, root=ROOT):
         if COLLIDER.search(meshes[node['mesh']].get('name', '')) and not COLLIDER.search(name):
             errors.append('%s: mesh "%s" looks like a collider or LOD copy' % (rel, meshes[node['mesh']]['name']))
         w = world(i)
-        # A skinned mesh node's own transform is ignored by glTF; only a static mesh must have its transform applied.
-        if 'skin' not in node and max(abs(a - b) for a, b in zip(w, IDENTITY)) > 1e-5:
+        # A skinned mesh node's own transform is ignored by glTF; only a static mesh must have its transform applied. A part hanging clean on a bone (the karts' body,
+        # steering wheel and stub axles, docs/forma-racers.md) stands at that bone's pivot: the bone may be moved and turned, never scaled or mirrored.
+        if 'skin' not in node and max(abs(a - b) for a, b in zip(w, IDENTITY)) > 1e-5 and not on_a_bone(doc, i, w):
             errors.append('%s: mesh node "%s" carries an unapplied transform (apply scale/rotation/location before export)' % (rel, name))
         for p in meshes[node['mesh']]['primitives']:
             position = accessors[p['attributes']['POSITION']]

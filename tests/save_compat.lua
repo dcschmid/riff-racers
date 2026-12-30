@@ -77,7 +77,7 @@ end
 -- A schema 5 profile with a championship in progress, built by the real code.
 local function current()
     local p=profile.sanitize(fixtures.v4())
-    assert(manager.start(p,"metal","kira_pulse","headliner"))
+    assert(manager.start(p,"metal","daniel_stormforge","headliner"))
     schema.set(p,"graphics.quality","HIGH");schema.set(p,"gameplay.update_check",false)
     p.version=VERSION
     return profile.sanitize(p)
@@ -347,5 +347,29 @@ check(dialogs:find("store.start_new()",1,true) and dcopy:find("START A NEW PROFI
 local body=dcopy:match('title="START A NEW PROFILE%?",body="(.-)"')
 check(body and #body<=170,"S16: the dialog body fits three lines ("..tostring(body and #body)..")")
 
+-- S17 the driver and kart of slot 02 changed after 0.3.0 (docs/forma-racers.md) ----------------------------------------------------------------------------------
+do
+    local BACK={daniel_stormforge="kira_pulse",iron_valkyrie="pulse_kart"}
+    local function before(v)
+        if type(v)=="string" then return BACK[v] or v end
+        if type(v)~="table" then return v end
+        local r={};for k,x in pairs(v) do r[BACK[k] or k]=before(x) end;return r
+    end
+    local function mentions(v,name)
+        if type(v)=="table" then for k,x in pairs(v) do if k==name or mentions(x,name) then return true end end;return false end
+        return v==name
+    end
+    reset()
+    local now=current();now.unlocks.drivers={daniel_stormforge=true};now.unlocks.karts={iron_valkyrie=true}
+    files[PRIMARY]=before(now)
+    check(mentions(files[PRIMARY],"kira_pulse") and mentions(files[PRIMARY],"pulse_kart") and not mentions(files[PRIMARY],"daniel_stormforge"),"S17: the fixture is a profile from before the change")
+    local p=load()
+    check(not profile.read_only and not mentions(p,"kira_pulse") and not mentions(p,"pulse_kart"),"S17: the old names are gone after loading")
+    check(same(p,profile.sanitize(now)),"S17: unlocks and the championship in progress come back under the new names")
+    check(manager.active(p,"metal") and same(manager.active(p,"metal"),manager.active(profile.sanitize(now),"metal")),"S17: the series goes on with Daniel Stormforge")
+    now.unlocks.drivers.kira_pulse=true
+    check(same(profile.sanitize(now).unlocks,profile.sanitize(clone(now)).unlocks) and profile.sanitize(now).unlocks.drivers.kira_pulse==nil,"S17: a profile that knows both names keeps the new one")
+end
+
 print=real_print
-io.write("SAVE COMPAT PASS: "..count.." assertions (S1-S16: first install, current, v1-v4 upgrades, restart, damaged, newer, no permission, interruption, restore, update preference, new profile)\n")
+io.write("SAVE COMPAT PASS: "..count.." assertions (S1-S17: first install, current, v1-v4 upgrades, restart, damaged, newer, no permission, interruption, restore, update preference, new profile, renamed driver)\n")

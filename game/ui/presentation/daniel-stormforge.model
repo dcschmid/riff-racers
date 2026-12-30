@@ -1,0 +1,6 @@
+mesh: "/assets/processed/drivers/daniel-stormforge.glb"
+skeleton: "/assets/processed/drivers/daniel-stormforge.glb"
+materials { name: "Surface" material: "/game/render/mika_skinned.material" }
+materials { name: "SurfaceFace" material: "/game/render/driver_face.material" }
+animations: "/game/ui/presentation/daniel-stormforge.animationset"
+default_animation: "standing_idle"

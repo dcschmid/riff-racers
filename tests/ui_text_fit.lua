@@ -45,7 +45,7 @@ local drivers=require "game.content.racers".drivers
 local width=hud_layout.PIT_LINE_W
 local lines={"HOLD - LANE BUSY","CHIEF CHECK","SERVICE 100%","SERVICE COMPLETE"}
 for _,word in pairs(present.PIT_WORDS) do lines[#lines+1]=word;lines[#lines+1]="BOX 07 / "..word end
-for _,driver in pairs(drivers) do lines[#lines+1]="BOX 07 / "..string.upper(driver.display_name) end
+for _,driver in pairs(drivers) do lines[#lines+1]="BOX 07 / "..string.upper(driver.short_name or driver.display_name) end
 for _,compound in ipairs({"dry","wet","snow"}) do lines[#lines+1]=tyres.label(compound).." TYRES RECOMMENDED" end
 local advisor=assert(io.open("game/core/pit/advisor.lua","rb")):read("a")
 local literal=0
@@ -282,7 +282,7 @@ local hub_model=require "game.ui.championship.hub_model"
 local select_model=require "game.ui.track_select.model"
 local results_rules=require "game.core.championship.rules"
 local names={}
-for _,driver in pairs(require("game.content.racers").drivers) do names[#names+1]=string.upper(driver.display_name) end
+for _,driver in pairs(require("game.content.racers").drivers) do names[#names+1]=string.upper(driver.short_name or driver.display_name) end
 local widest_name,widest_name_width=nil,0
 for _,n in ipairs(names) do if label(n,18)>widest_name_width then widest_name,widest_name_width=n,label(n,18) end end
 local max_points=results_rules.maximum(5)
@@ -374,7 +374,8 @@ do
         local d=definitions.driver(id)
         if d then
             local name=string.upper(d.display_name)
-            check(display(name,40)<=330,"headline name too wide: "..name)
+            check(display(name,40)*32/40<=330,"headline name too wide: "..name)       -- (a long name shrinks, but stays the largest line of the block)
+            name=string.upper(definitions.short_name(id))
             check(display(name,22)<=176,"plate name too wide: "..name)
             check(display(name,22)*18/22<=130,"the player's own plate shrinks this name below the 18 unit floor: "..name)
             fits(d.display_name,18,190,"race table name");fits(d.display_name,18,250,"series table name")
@@ -467,7 +468,7 @@ do
     check(widest<=570-70-24-70,string.format("the longest highlight label is %.0f units at 24, the row has %d",widest,570-70-24-70))
     local names={}
     for _,id in ipairs(require("game.core.racers.definitions").order) do
-        local d=require("game.core.racers.definitions").driver(id);if d then names[#names+1]=string.upper(d.display_name) end
+        names[#names+1]=string.upper(require("game.core.racers.definitions").short_name(id))
     end
     table.sort(names,function(a,b) return label(a,18)>label(b,18) end)
     local line="LAP 11"

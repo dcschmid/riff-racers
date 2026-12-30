@@ -22,14 +22,14 @@ function M.update(self,flow)
     elseif state.current=="CHAMPIONSHIP_SETUP" then
         if state.champ_step=="world" then flow.command(self,"champ_world:metal")
 
-        elseif state.champ_step=="setup" then state.champ_driver="kira_pulse";state.champ_difficulty=tier.id;flow.command(self,"champ_start")
+        elseif state.champ_step=="setup" then state.champ_driver="daniel_stormforge";state.champ_difficulty=tier.id;flow.command(self,"champ_start")
         elseif state.champ_step=="confirm" then flow.command(self,"champ_restart") end
     elseif state.current=="RACE" and self.state_time>.3 then
         local session=require("game.core.session").current
-        assert(#session.race.drivers==12 and session.track.laps==tier.lap_count and session.entries[1].driver=="kira_pulse")
+        assert(#session.race.drivers==12 and session.track.laps==tier.lap_count and session.entries[1].driver=="daniel_stormforge")
         assert(not session.assists.auto_recovery and not session.assists.track_guidance,"Championship preserves configured assists")
         assert(session.difficulty.id==tier.id and #state.settings.championships.active.metal.results==0)
-        print(string.format("CHAMP_FORMAT difficulty=%s laps=%d grid=12 driver=kira_pulse",tier.id,session.track.laps))
+        print(string.format("CHAMP_FORMAT difficulty=%s laps=%d grid=12 driver=daniel_stormforge",tier.id,session.track.laps))
         self.champ_format_index=i+1;flow.command(self,"main_menu")
     end
 end

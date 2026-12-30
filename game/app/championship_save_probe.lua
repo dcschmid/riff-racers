@@ -8,7 +8,7 @@ function M.check()
     local profile=require "game.core.progression.profile"
     local manager=require "game.core.championship.manager"
     local rules=require "game.core.championship.rules"
-    local sample=profile.sanitize({});local run=manager.start(sample,"metal","kira_pulse","headliner")
+    local sample=profile.sanitize({});local run=manager.start(sample,"metal","daniel_stormforge","headliner")
     for i=1,5 do
         local rows={}
         for pos,id in ipairs(run.driver_ids) do rows[pos]={driver_id=id,position=pos,status="finished",points=rules.score(pos,"finished")} end

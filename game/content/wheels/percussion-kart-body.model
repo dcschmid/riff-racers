@@ -1,0 +1,5 @@
+mesh: "/assets/processed/karts/percussion-kart.glb"
+materials { name: "Surface" material: "/game/render/lowpoly.material" }
+skeleton: "/assets/processed/karts/percussion-kart.glb"
+animations: "/game/content/wheels/percussion-kart-body.animationset"
+default_animation: "drive_idle"

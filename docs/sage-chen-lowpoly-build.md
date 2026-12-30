@@ -1,5 +1,7 @@
 # Sage Chen + Lo-fi Kart: first build, true low-poly (2026-11-10)
 
+> **History.** These models were replaced on 2026-12-30: [forma-racers.md](forma-racers.md). This page describes how the earlier ones were made.
+
 Tenth fixed driver/kart pair of the true low-poly line after Mika Blaze ([art-pipeline-mika-blaze.md](art-pipeline-mika-blaze.md)), Kira Pulse ([kira-pulse-lowpoly-rebuild.md](kira-pulse-lowpoly-rebuild.md)),
 Tex Rivers ([tex-rivers-lowpoly-rebuild.md](tex-rivers-lowpoly-rebuild.md)), Rhythm Kaur ([rhythm-kaur-lowpoly-rebuild.md](rhythm-kaur-lowpoly-rebuild.md)), Zoe Volt
 ([zoe-volt-lowpoly-rebuild.md](zoe-volt-lowpoly-rebuild.md)), Luca Moretti ([luca-moretti-lowpoly-build.md](luca-moretti-lowpoly-build.md)), Jax Monroe ([jax-monroe-lowpoly-rebuild.md](jax-monroe-lowpoly-rebuild.md)),

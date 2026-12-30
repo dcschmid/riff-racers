@@ -49,7 +49,7 @@ function M.resolve(count,humans)
         if data.karts[kart_id] then kart_id=definitions.paired_kart(id,kart_id) end   -- fixed pairs; an unknown kart still fails loudly in resolve
         local driver,kart=definitions.resolve({driver=id,kart=kart_id})
         entries[i]={driver=id,kart=kart_id,entrant_id="entrant_"..i,
-            driver_name=driver.display_name,kart_name=kart.display_name,display_name=driver.display_name}
+            driver_name=driver.display_name,short_name=definitions.short_name(id),kart_name=kart.display_name,display_name=driver.display_name}
     end
     return entries
 end

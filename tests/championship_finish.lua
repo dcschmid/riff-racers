@@ -13,12 +13,12 @@ local function check(ok,message) count=count+1;assert(ok,message) end
 -- Performance mapping: only an honest finish earns a cheer.
 check(podium.performance(1,"finished")=="winner" and podium.performance(2,"finished")=="cheer" and podium.performance(3,"finished")=="cheer","podium places perform")
 check(podium.performance(4,"finished")=="proud" and podium.performance(6,"finished")=="proud" and podium.performance(7,"finished")=="gutted","off the podium: proud then gutted")
-check(podium.performance(1,"dnf")=="gutted" and podium.performance(2,"dsq")=="gutted","a DNF/DSQ never cheers")
-local intro,hold=podium.clips("winner");check(intro=="victory_stand" and hold=="victory_stand_hold","the winner uses the standing victory clips")
+check(podium.performance(1,"dnf")=="angry" and podium.performance(2,"dsq")=="angry","a DNF/DSQ never cheers")
+local intro,hold=podium.clips("winner");check(intro=="victory_jubilation" and hold=="victory_idle","the winner uses the standing victory clips")
 -- The clips exist for every presentation rig.
-for _,slug in ipairs({"mika-blaze","kira-pulse","tex-rivers","nia-solara","rhythm-kaur","zoe-volt","jax-monroe"}) do
+for _,slug in ipairs({"mika-blaze","daniel-stormforge","tex-rivers","nia-solara","rhythm-kaur","zoe-volt","jax-monroe","luca-moretti","leo-cruz","sage-chen","valen-koa","imani-reed"}) do
     local f=io.open("game/ui/presentation/"..slug..".animationset");check(f,"animation set exists "..slug);local text=f:read("*a");f:close()
-    for _,kind in ipairs({"winner","cheer","proud","gutted"}) do
+    for _,kind in ipairs({"winner","cheer","proud","gutted","angry"}) do
         local a,b=podium.clips(kind)
         check(text:find("/"..a..".glb",1,true) and text:find("/"..b..".glb",1,true),slug.." animation set holds the "..kind.." clips")
     end
@@ -268,39 +268,39 @@ do
     check(q.library and q.library.command=="rewind_library" and q.library.label=="SAVED HIGHLIGHTS","a Quick Race finish reaches the saved highlights")
     check(model.build(r1,run,catalog.track(r1.track_id),nil).library==nil,"a championship finish does not offer the library (no track select to land on)")
     local with=model.quick((function() local c={};for k,v in pairs(quick_source) do c[k]=v end;c.rival={driver_id=quick_source.standings[3].driver_id};return c end)(),{catalog=catalog,difficulty=difficulty,profile=p})
-    check(with.rival and with.rival.name==string.upper(quick_source.standings[3].driver_name or quick_source.standings[3].driver_id:gsub("_"," ")) and with.rival.detail:find("PLACES AHEAD",1,true),"the Quick model carries the rival of the result")
+    check(with.rival and with.rival.name==string.upper(require("game.core.racers.definitions").short_name(quick_source.standings[3].driver_id)) and with.rival.detail:find("PLACES AHEAD",1,true),"the Quick model carries the rival of the result")
     -- The adapter: the strongest fall-out of the player in the session's rivalry record, in either direction; below the rival level nothing is shown.
     local result_adapter=require "game.app.result"
     local floor=require("game.content.foundation.rivalry").levels[2]
     local function session_with(pairs_)
-        return {rivalry={pairs=pairs_},entries={{driver="mika_blaze"},{driver="kira_pulse"},{driver="tex_rivers"},{driver="nia_solara"}}}
+        return {rivalry={pairs=pairs_},entries={{driver="mika_blaze"},{driver="daniel_stormforge"},{driver="tex_rivers"},{driver="nia_solara"}}}
     end
     check(result_adapter.rival({},1)==nil and result_adapter.rival({rivalry={}},1)==nil,"a session without a rivalry record has no rival")
     check(result_adapter.rival(session_with({}),1)==nil,"no fall-out, no rival")
     check(result_adapter.rival(session_with({[1]={holder=1,target=2,peak=floor-1,incidents=4}}),1)==nil,"a fall-out below the rival level is not a rival")
     local both=result_adapter.rival(session_with({[1]={holder=2,target=1,peak=floor+5,incidents=1},[2]={holder=1,target=2,peak=floor+20,incidents=2}}),1)
-    check(both and both.driver_id=="kira_pulse" and both.peak==floor+20 and both.incidents==3,"both directions of a pair count as one rival: the higher peak, the incidents added")
+    check(both and both.driver_id=="daniel_stormforge" and both.peak==floor+20 and both.incidents==3,"both directions of a pair count as one rival: the higher peak, the incidents added")
     local strongest=result_adapter.rival(session_with({[1]={holder=2,target=1,peak=40,incidents=1},[2]={holder=1,target=3,peak=70,incidents=1},[3]={holder=4,target=3,peak=99,incidents=9}}),1)
     check(strongest and strongest.driver_id=="tex_rivers","the strongest fall-out of the player wins, a quarrel between two other racers is not the player's")
     local tie=result_adapter.rival(session_with({[1]={holder=1,target=3,peak=50,incidents=2},[2]={holder=1,target=2,peak=50,incidents=2}}),1)
-    check(tie and tie.driver_id=="kira_pulse","a tie goes to the lower grid index, whatever the table order")
+    check(tie and tie.driver_id=="daniel_stormforge","a tie goes to the lower grid index, whatever the table order")
     check(result_adapter.rival(session_with({[1]={holder=1,target=9,peak=80,incidents=1}}),1)==nil,"a racer the session does not know is never invented")
     -- The same with the REAL rivalry memory (core/ai/rivalry.lua) fed with real incidents: the adapter reads the record shape the game really writes, not one assumed here.
     do
         local events=require "game.core.audio.events"
         local rivalry=require "game.core.ai.rivalry"
         local live={karts={{},{},{},{}},difficulty={id="headliner"},bus=events.new(),race={elapsed=100},
-            entries={{driver="mika_blaze"},{driver="kira_pulse"},{driver="tex_rivers"},{driver="nia_solara"}}}
+            entries={{driver="mika_blaze"},{driver="daniel_stormforge"},{driver="tex_rivers"},{driver="nia_solara"}}}
         local rv=rivalry.new(live)
         check(result_adapter.rival(live,1)==nil,"a fresh race has no rival")
         local function hit(offender,victim,at) live.race.elapsed=at;rivalry.incident(live,rv,{offender=offender,victim=victim,class="severe",confidence=1}) end
         hit(3,4,110);hit(3,4,130);hit(3,4,150)                       -- Tex hits Nia three times: a quarrel of two other racers
         check(result_adapter.rival(live,1)==nil,"a quarrel between two other racers is not the player's rival")
-        hit(1,2,170)                                                 -- the player hits Kira once: below the rival level
+        hit(1,2,170)                                                 -- the player hits Daniel once: below the rival level
         local one=result_adapter.rival(live,1)
-        hit(1,2,190);hit(1,2,210)                                    -- and again: Kira now holds a real grudge against the player
+        hit(1,2,190);hit(1,2,210)                                    -- and again: Daniel now holds a real grudge against the player
         local real=result_adapter.rival(live,1)
-        check(real and real.driver_id=="kira_pulse" and real.peak>=floor and real.incidents==3,"the player's repeated contact makes Kira the rival, read from the real record: "..tostring(real and real.peak))
+        check(real and real.driver_id=="daniel_stormforge" and real.peak>=floor and real.incidents==3,"the player's repeated contact makes Daniel the rival, read from the real record: "..tostring(real and real.peak))
         check(one==nil or one.peak<real.peak,"the rival's peak grows with the quarrel (one contact: "..tostring(one and one.peak)..", three: "..real.peak..")")
         check(rv.pairs[1*64+2] or rv.pairs[2*64+1],"the record has the directed pair the adapter reads")
     end

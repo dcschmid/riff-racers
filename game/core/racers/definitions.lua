@@ -4,6 +4,8 @@ local M={data=data,order={}}
 -- the display name. Models live in `driver_assets`; every official driver has its own `driver_asset` (the placeholder pool was removed once the twelfth model was in).
 for id,d in pairs(data.drivers) do M.order[d.roster_index]=id end       -- order[slot] = driver id
 function M.available(id) local d=data.drivers[id];return d~=nil and d.available~=false end
+-- The name for narrow places (name plates, tiles, the pit line): a long name declares its own short form in racers.json.
+function M.short_name(id) local d=data.drivers[id];return d and (d.short_name or d.display_name) or id end
 -- Model asset in use for a driver; the second value is the old placeholder flag and is always false now (kept so callers keep working).
 function M.asset_id(driver)
     assert(driver.driver_asset,"driver "..tostring(driver.id).." has no driver_asset")

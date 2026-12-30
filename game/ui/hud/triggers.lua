@@ -14,7 +14,7 @@ local function feedback_of(s,id) return (s.feedbacks and s.feedbacks[id]) or (id
 M.banner_of,M.feedback_of=banner_of,feedback_of
 function M.name_of(s,i)
     local e=s.entries and s.entries[i]
-    return string.upper((e and (e.display_name or e.driver_name)) or ("P"..i))
+    return string.upper((e and (e.short_name or e.display_name or e.driver_name)) or ("P"..i))
 end
 function M.snapshot(m,s,id,d,k)
     local p=m.prev

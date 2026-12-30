@@ -67,7 +67,7 @@ function M.plan(podium,opts)
                 at=at+first.delay
                 local seconds=(data.clips.frames[first.clip]-1)*FRAME_TIME/first.rate
                 beats[#beats+1]={place=place,driver=id,at=at,clip=first.clip,reaction=first.reaction,rate=first.rate,event=event,source=source,partner=partner,
-                    relation=first.relation,seconds=seconds,after=FRIENDLY[first.reaction] and "victory_stand_hold" or "stand_idle"}
+                    relation=first.relation,seconds=seconds,after=FRIENDLY[first.reaction] and "victory_idle" or "standing_idle"}
                 memory={first.reaction}
                 at=at+seconds+L.podium_follow*.4
             end
@@ -76,7 +76,7 @@ function M.plan(podium,opts)
             if follow and follow.clip and not (first and first.clip and first.reaction==follow.reaction) then
                 local seconds=(data.clips.frames[follow.clip]-1)*FRAME_TIME/follow.rate
                 beats[#beats+1]={place=place,driver=id,at=at+follow.delay,clip=follow.clip,reaction=follow.reaction,rate=follow.rate,event="podium_follow",source=source,
-                    partner=partner,relation=follow.relation,seconds=seconds,after="victory_stand_hold"}
+                    partner=partner,relation=follow.relation,seconds=seconds,after="victory_idle"}
             end
         end
     end

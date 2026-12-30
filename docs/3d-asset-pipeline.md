@@ -181,7 +181,7 @@ materials, bounding box, provenance (`REGISTRY`, `AMBIGUOUS`, `UNMAPPED`), regis
 | LOD manifests, master checksums | `art_quality.check_lods` (existing) | fails the run |
 | Licence allow-list, licence file, source checksum, unregistered ZIPs | `validate.py` (existing) | fails the run |
 | Collider or LOD names (`UCX_`, `UBX_`, `col`, `collision`, `collider`, `hitbox`, `phys`, `LOD0..`) on a node or mesh | `asset_export_qa.py` | fails the run: a collider or LOD copy would render as visible mesh |
-| Static mesh node whose world transform is not identity (unapplied scale/rotation/location, mirrored, also through a parent) | `asset_export_qa.py` | fails the run |
+| Static mesh node whose world transform is not identity (unapplied scale/rotation/location, mirrored, also through a parent). Allowed: a part without a transform of its own on a moved or turned bone, like the parts of the kart bodies | `asset_export_qa.py` | fails the run |
 | Registry entry or licence text naming the Quaternius Asset License (QAL) | `asset_export_qa.py` | fails the run ([asset-rules.md](asset-rules.md) rule 5) |
 | Triangle counts above 20,000 outside circuit chunks | `asset_export_qa.py` | note only: low-poly is no quota |
 | A GLB that no registry entry names (`UNMAPPED`) | `asset_export_qa.py` | fails the run: add the file to an entry of `assets/licenses/registry.json` ([asset-rules.md](asset-rules.md) rule 4) |

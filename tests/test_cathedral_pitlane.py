@@ -16,6 +16,7 @@ sys.path.insert(0, str(ROOT / 'tools' / 'validation'))
 sys.path.insert(0, str(ROOT / 'tools' / 'asset_import'))
 import track_navigation  # noqa: E402
 import track_paths  # noqa: E402
+from roster_karts import footprints  # noqa: E402
 from track_geometry import box_top, collision_slabs, pit_merge_ramps, pit_road  # noqa: E402
 
 WORLD = ROOT / 'game/worlds/metal/cathedral_of_ash'
@@ -50,11 +51,8 @@ class Slots(unittest.TestCase):
             self.assertAlmostEqual(b['s'] - a['s'], 10.0, 2)
 
     def test_the_zone_holds_the_largest_roster_kart_with_room(self):
-        """The service zone is 6.0 m along the lane and 3.8 m across: the biggest of the twelve kart models (2.00 m x 3.48 m) keeps more than 0.8 m at every side."""
-        dims = []
-        for path in sorted((ROOT / 'assets/processed/karts').glob('*-kart.glb')):
-            lo, hi, _ = glb(path)
-            dims.append((hi[0] - lo[0], hi[2] - lo[2]))
+        """The service zone is 6.0 m along the lane and 3.8 m across: the biggest of the twelve karts with its wheels (1.90 m x 2.74 m) keeps more than 0.8 m at every side."""
+        dims = list(footprints().values())
         self.assertEqual(len(dims), 12)
         width, length = max(d[0] for d in dims), max(d[1] for d in dims)
         for bay in PIT['bays']:

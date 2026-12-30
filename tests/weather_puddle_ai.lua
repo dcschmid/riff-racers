@@ -173,7 +173,7 @@ do
     local w={road_wetness=1,snow_amount=0,rain_intensity=.5,snow_intensity=0,snow_packed=0,wet_cap=1,snow_cap=0,cloud_amount=.9,gameplay=gameplay.new()}
     gameplay.update(w)
     local function pace_of(rain_skill)
-        local p=setmetatable({rain_skill=rain_skill,snow_skill=.5},{__index=personalities.kira_pulse})
+        local p=setmetatable({rain_skill=rain_skill,snow_skill=.5},{__index=personalities.daniel_stormforge})
         local ai={weather=w.gameplay}
         response_mod.update(ai,response_mod.resolve(p,nil))
         return ai.wx.puddle_pace

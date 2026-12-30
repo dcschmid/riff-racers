@@ -1,8 +1,6 @@
--- Presentation-only bindings. Never use the gameplay placeholder pool as a character's likeness.
+-- Presentation-only bindings of the twelve drivers on the show stage (models: tools/asset_import/show_presentation.py).
 local M={}
-local ids={"mika_blaze","kira_pulse","tex_rivers","nia_solara","rhythm_kaur","zoe_volt","jax_monroe","luca_moretti","leo_cruz","sage_chen","valen_koa","imani_reed"}
--- Evaluated stand_idle bounds, including the existing gameplay scale. Camera framing only.
-local heights={mika_blaze=1.806,kira_pulse=2.255,tex_rivers=2.159,nia_solara=1.682,rhythm_kaur=1.724,zoe_volt=1.769,jax_monroe=1.774,luca_moretti=1.822,leo_cruz=1.707,sage_chen=1.733,valen_koa=1.784,imani_reed=1.893}
-for _,id in ipairs(ids) do M[id]={factory="#"..id,scale=({kira_pulse=1.3,tex_rivers=1.2})[id] or 1,
-    height=heights[id],ground=0} end
+-- Height of the standing pose in metres (hair and hats included). Camera framing only.
+local heights={mika_blaze=1.813,daniel_stormforge=1.662,tex_rivers=1.864,nia_solara=1.596,rhythm_kaur=1.67,zoe_volt=1.728,jax_monroe=1.817,luca_moretti=1.756,leo_cruz=1.732,sage_chen=1.724,valen_koa=1.852,imani_reed=1.712}
+for id,height in pairs(heights) do M[id]={factory="#"..id,scale=1,height=height} end
 return M

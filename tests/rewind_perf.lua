@@ -11,7 +11,7 @@ local s=runtime.new(world,entry.runtime,harness.environment(entry.runtime),{diff
 for _,k in ipairs(s.karts) do
     k.pit={state="PIT_SERVICING",bay=1,stop=100,s=100,service=.5,duration=3,due=3,fitted=false}
     k.road_local={road_wetness=.5,snow_amount=.6,snow_packed=.4}
-    k.rewind_clip="drive_drift_left";k.rewind_cursor=.5
+    k.rewind_clip="drift_left";k.rewind_cursor=.5
 end
 collectgarbage('collect');local baseline=collectgarbage('count');local start=os.clock()
 local kinds={'jump','shortcut','collision','rivalry','drift','pass'}

@@ -1,4 +1,1085 @@
 {
+  "mika-blaze": {
+    "category": "drivers",
+    "model": "assets/processed/drivers/mika-blaze.glb",
+    "factory": "drivers_mika_blaze",
+    "materials": {
+      "Surface": "/game/render/mika_skinned.material",
+      "SurfaceFace": "/game/render/driver_face.material"
+    },
+    "skeleton": "assets/processed/drivers/mika-blaze.glb",
+    "animation_dir": "assets/processed/drivers/mika-blaze-animations",
+    "clips": [
+      "drive_idle",
+      "accelerate",
+      "steer_left",
+      "steer_right",
+      "brake",
+      "drift_left",
+      "drift_right",
+      "bump_left",
+      "bump_right",
+      "jump_airborne",
+      "jump_landing",
+      "boost",
+      "reverse",
+      "seated_victory",
+      "seated_defeat",
+      "seated_frustration",
+      "seated_pre_race",
+      "react_gaze_left",
+      "react_gaze_right",
+      "react_nod",
+      "react_shake",
+      "react_surprise",
+      "react_confident",
+      "react_disappointed"
+    ],
+    "default_animation": "drive_idle"
+  },
+  "hard-rock-kart": {
+    "category": "karts",
+    "model": "assets/processed/karts/hard-rock-kart.glb",
+    "factory": "karts_hard_rock_kart"
+  },
+  "hard-rock-kart-body": {
+    "category": "wheels",
+    "model": "assets/processed/karts/hard-rock-kart.glb",
+    "factory": "wheels_hard_rock_kart_body",
+    "skeleton": "assets/processed/karts/hard-rock-kart.glb",
+    "animation_dir": "assets/processed/karts/hard-rock-kart-animations",
+    "clips": [
+      "drive_idle",
+      "accelerate",
+      "steer_left",
+      "steer_right",
+      "brake",
+      "drift_left",
+      "drift_right",
+      "bump_left",
+      "bump_right",
+      "jump_airborne",
+      "jump_landing",
+      "boost",
+      "reverse",
+      "seated_victory",
+      "seated_defeat",
+      "seated_frustration",
+      "seated_pre_race"
+    ],
+    "default_animation": "drive_idle"
+  },
+  "hard-rock-kart-wheel-fr": {
+    "category": "wheels",
+    "model": "assets/processed/karts/hard-rock-kart-wheel-fr.glb",
+    "factory": "wheels_hard_rock_kart_wheel_fr"
+  },
+  "hard-rock-kart-wheel-fl": {
+    "category": "wheels",
+    "model": "assets/processed/karts/hard-rock-kart-wheel-fl.glb",
+    "factory": "wheels_hard_rock_kart_wheel_fl"
+  },
+  "hard-rock-kart-wheel-rr": {
+    "category": "wheels",
+    "model": "assets/processed/karts/hard-rock-kart-wheel-rr.glb",
+    "factory": "wheels_hard_rock_kart_wheel_rr"
+  },
+  "hard-rock-kart-wheel-rl": {
+    "category": "wheels",
+    "model": "assets/processed/karts/hard-rock-kart-wheel-rl.glb",
+    "factory": "wheels_hard_rock_kart_wheel_rl"
+  },
+  "daniel-stormforge": {
+    "category": "drivers",
+    "model": "assets/processed/drivers/daniel-stormforge.glb",
+    "factory": "drivers_daniel_stormforge",
+    "materials": {
+      "Surface": "/game/render/mika_skinned.material",
+      "SurfaceFace": "/game/render/driver_face.material"
+    },
+    "skeleton": "assets/processed/drivers/daniel-stormforge.glb",
+    "animation_dir": "assets/processed/drivers/daniel-stormforge-animations",
+    "clips": [
+      "drive_idle",
+      "accelerate",
+      "steer_left",
+      "steer_right",
+      "brake",
+      "drift_left",
+      "drift_right",
+      "bump_left",
+      "bump_right",
+      "jump_airborne",
+      "jump_landing",
+      "boost",
+      "reverse",
+      "seated_victory",
+      "seated_defeat",
+      "seated_frustration",
+      "seated_pre_race",
+      "react_gaze_left",
+      "react_gaze_right",
+      "react_nod",
+      "react_shake",
+      "react_surprise",
+      "react_confident",
+      "react_disappointed"
+    ],
+    "default_animation": "drive_idle"
+  },
+  "iron-valkyrie": {
+    "category": "karts",
+    "model": "assets/processed/karts/iron-valkyrie.glb",
+    "factory": "karts_iron_valkyrie"
+  },
+  "iron-valkyrie-body": {
+    "category": "wheels",
+    "model": "assets/processed/karts/iron-valkyrie.glb",
+    "factory": "wheels_iron_valkyrie_body",
+    "skeleton": "assets/processed/karts/iron-valkyrie.glb",
+    "animation_dir": "assets/processed/karts/iron-valkyrie-animations",
+    "clips": [
+      "drive_idle",
+      "accelerate",
+      "steer_left",
+      "steer_right",
+      "brake",
+      "drift_left",
+      "drift_right",
+      "bump_left",
+      "bump_right",
+      "jump_airborne",
+      "jump_landing",
+      "boost",
+      "reverse",
+      "seated_victory",
+      "seated_defeat",
+      "seated_frustration",
+      "seated_pre_race"
+    ],
+    "default_animation": "drive_idle"
+  },
+  "iron-valkyrie-wheel-fr": {
+    "category": "wheels",
+    "model": "assets/processed/karts/iron-valkyrie-wheel-fr.glb",
+    "factory": "wheels_iron_valkyrie_wheel_fr"
+  },
+  "iron-valkyrie-wheel-fl": {
+    "category": "wheels",
+    "model": "assets/processed/karts/iron-valkyrie-wheel-fl.glb",
+    "factory": "wheels_iron_valkyrie_wheel_fl"
+  },
+  "iron-valkyrie-wheel-rr": {
+    "category": "wheels",
+    "model": "assets/processed/karts/iron-valkyrie-wheel-rr.glb",
+    "factory": "wheels_iron_valkyrie_wheel_rr"
+  },
+  "iron-valkyrie-wheel-rl": {
+    "category": "wheels",
+    "model": "assets/processed/karts/iron-valkyrie-wheel-rl.glb",
+    "factory": "wheels_iron_valkyrie_wheel_rl"
+  },
+  "tex-rivers": {
+    "category": "drivers",
+    "model": "assets/processed/drivers/tex-rivers.glb",
+    "factory": "drivers_tex_rivers",
+    "materials": {
+      "Surface": "/game/render/mika_skinned.material",
+      "SurfaceFace": "/game/render/driver_face.material"
+    },
+    "skeleton": "assets/processed/drivers/tex-rivers.glb",
+    "animation_dir": "assets/processed/drivers/tex-rivers-animations",
+    "clips": [
+      "drive_idle",
+      "accelerate",
+      "steer_left",
+      "steer_right",
+      "brake",
+      "drift_left",
+      "drift_right",
+      "bump_left",
+      "bump_right",
+      "jump_airborne",
+      "jump_landing",
+      "boost",
+      "reverse",
+      "seated_victory",
+      "seated_defeat",
+      "seated_frustration",
+      "seated_pre_race",
+      "react_gaze_left",
+      "react_gaze_right",
+      "react_nod",
+      "react_shake",
+      "react_surprise",
+      "react_confident",
+      "react_disappointed"
+    ],
+    "default_animation": "drive_idle"
+  },
+  "backroad-kart": {
+    "category": "karts",
+    "model": "assets/processed/karts/backroad-kart.glb",
+    "factory": "karts_backroad_kart"
+  },
+  "backroad-kart-body": {
+    "category": "wheels",
+    "model": "assets/processed/karts/backroad-kart.glb",
+    "factory": "wheels_backroad_kart_body",
+    "skeleton": "assets/processed/karts/backroad-kart.glb",
+    "animation_dir": "assets/processed/karts/backroad-kart-animations",
+    "clips": [
+      "drive_idle",
+      "accelerate",
+      "steer_left",
+      "steer_right",
+      "brake",
+      "drift_left",
+      "drift_right",
+      "bump_left",
+      "bump_right",
+      "jump_airborne",
+      "jump_landing",
+      "boost",
+      "reverse",
+      "seated_victory",
+      "seated_defeat",
+      "seated_frustration",
+      "seated_pre_race"
+    ],
+    "default_animation": "drive_idle"
+  },
+  "backroad-kart-wheel-fr": {
+    "category": "wheels",
+    "model": "assets/processed/karts/backroad-kart-wheel-fr.glb",
+    "factory": "wheels_backroad_kart_wheel_fr"
+  },
+  "backroad-kart-wheel-fl": {
+    "category": "wheels",
+    "model": "assets/processed/karts/backroad-kart-wheel-fl.glb",
+    "factory": "wheels_backroad_kart_wheel_fl"
+  },
+  "backroad-kart-wheel-rr": {
+    "category": "wheels",
+    "model": "assets/processed/karts/backroad-kart-wheel-rr.glb",
+    "factory": "wheels_backroad_kart_wheel_rr"
+  },
+  "backroad-kart-wheel-rl": {
+    "category": "wheels",
+    "model": "assets/processed/karts/backroad-kart-wheel-rl.glb",
+    "factory": "wheels_backroad_kart_wheel_rl"
+  },
+  "nia-solara": {
+    "category": "drivers",
+    "model": "assets/processed/drivers/nia-solara.glb",
+    "factory": "drivers_nia_solara",
+    "materials": {
+      "Surface": "/game/render/mika_skinned.material",
+      "SurfaceFace": "/game/render/driver_face.material"
+    },
+    "skeleton": "assets/processed/drivers/nia-solara.glb",
+    "animation_dir": "assets/processed/drivers/nia-solara-animations",
+    "clips": [
+      "drive_idle",
+      "accelerate",
+      "steer_left",
+      "steer_right",
+      "brake",
+      "drift_left",
+      "drift_right",
+      "bump_left",
+      "bump_right",
+      "jump_airborne",
+      "jump_landing",
+      "boost",
+      "reverse",
+      "seated_victory",
+      "seated_defeat",
+      "seated_frustration",
+      "seated_pre_race",
+      "react_gaze_left",
+      "react_gaze_right",
+      "react_nod",
+      "react_shake",
+      "react_surprise",
+      "react_confident",
+      "react_disappointed"
+    ],
+    "default_animation": "drive_idle"
+  },
+  "indie-pop-kart": {
+    "category": "karts",
+    "model": "assets/processed/karts/indie-pop-kart.glb",
+    "factory": "karts_indie_pop_kart"
+  },
+  "indie-pop-kart-body": {
+    "category": "wheels",
+    "model": "assets/processed/karts/indie-pop-kart.glb",
+    "factory": "wheels_indie_pop_kart_body",
+    "skeleton": "assets/processed/karts/indie-pop-kart.glb",
+    "animation_dir": "assets/processed/karts/indie-pop-kart-animations",
+    "clips": [
+      "drive_idle",
+      "accelerate",
+      "steer_left",
+      "steer_right",
+      "brake",
+      "drift_left",
+      "drift_right",
+      "bump_left",
+      "bump_right",
+      "jump_airborne",
+      "jump_landing",
+      "boost",
+      "reverse",
+      "seated_victory",
+      "seated_defeat",
+      "seated_frustration",
+      "seated_pre_race"
+    ],
+    "default_animation": "drive_idle"
+  },
+  "indie-pop-kart-wheel-fr": {
+    "category": "wheels",
+    "model": "assets/processed/karts/indie-pop-kart-wheel-fr.glb",
+    "factory": "wheels_indie_pop_kart_wheel_fr"
+  },
+  "indie-pop-kart-wheel-fl": {
+    "category": "wheels",
+    "model": "assets/processed/karts/indie-pop-kart-wheel-fl.glb",
+    "factory": "wheels_indie_pop_kart_wheel_fl"
+  },
+  "indie-pop-kart-wheel-rr": {
+    "category": "wheels",
+    "model": "assets/processed/karts/indie-pop-kart-wheel-rr.glb",
+    "factory": "wheels_indie_pop_kart_wheel_rr"
+  },
+  "indie-pop-kart-wheel-rl": {
+    "category": "wheels",
+    "model": "assets/processed/karts/indie-pop-kart-wheel-rl.glb",
+    "factory": "wheels_indie_pop_kart_wheel_rl"
+  },
+  "rhythm-kaur": {
+    "category": "drivers",
+    "model": "assets/processed/drivers/rhythm-kaur.glb",
+    "factory": "drivers_rhythm_kaur",
+    "materials": {
+      "Surface": "/game/render/mika_skinned.material",
+      "SurfaceFace": "/game/render/driver_face.material"
+    },
+    "skeleton": "assets/processed/drivers/rhythm-kaur.glb",
+    "animation_dir": "assets/processed/drivers/rhythm-kaur-animations",
+    "clips": [
+      "drive_idle",
+      "accelerate",
+      "steer_left",
+      "steer_right",
+      "brake",
+      "drift_left",
+      "drift_right",
+      "bump_left",
+      "bump_right",
+      "jump_airborne",
+      "jump_landing",
+      "boost",
+      "reverse",
+      "seated_victory",
+      "seated_defeat",
+      "seated_frustration",
+      "seated_pre_race",
+      "react_gaze_left",
+      "react_gaze_right",
+      "react_nod",
+      "react_shake",
+      "react_surprise",
+      "react_confident",
+      "react_disappointed"
+    ],
+    "default_animation": "drive_idle"
+  },
+  "dance-fusion-kart": {
+    "category": "karts",
+    "model": "assets/processed/karts/dance-fusion-kart.glb",
+    "factory": "karts_dance_fusion_kart"
+  },
+  "dance-fusion-kart-body": {
+    "category": "wheels",
+    "model": "assets/processed/karts/dance-fusion-kart.glb",
+    "factory": "wheels_dance_fusion_kart_body",
+    "skeleton": "assets/processed/karts/dance-fusion-kart.glb",
+    "animation_dir": "assets/processed/karts/dance-fusion-kart-animations",
+    "clips": [
+      "drive_idle",
+      "accelerate",
+      "steer_left",
+      "steer_right",
+      "brake",
+      "drift_left",
+      "drift_right",
+      "bump_left",
+      "bump_right",
+      "jump_airborne",
+      "jump_landing",
+      "boost",
+      "reverse",
+      "seated_victory",
+      "seated_defeat",
+      "seated_frustration",
+      "seated_pre_race"
+    ],
+    "default_animation": "drive_idle"
+  },
+  "dance-fusion-kart-wheel-fr": {
+    "category": "wheels",
+    "model": "assets/processed/karts/dance-fusion-kart-wheel-fr.glb",
+    "factory": "wheels_dance_fusion_kart_wheel_fr"
+  },
+  "dance-fusion-kart-wheel-fl": {
+    "category": "wheels",
+    "model": "assets/processed/karts/dance-fusion-kart-wheel-fl.glb",
+    "factory": "wheels_dance_fusion_kart_wheel_fl"
+  },
+  "dance-fusion-kart-wheel-rr": {
+    "category": "wheels",
+    "model": "assets/processed/karts/dance-fusion-kart-wheel-rr.glb",
+    "factory": "wheels_dance_fusion_kart_wheel_rr"
+  },
+  "dance-fusion-kart-wheel-rl": {
+    "category": "wheels",
+    "model": "assets/processed/karts/dance-fusion-kart-wheel-rl.glb",
+    "factory": "wheels_dance_fusion_kart_wheel_rl"
+  },
+  "zoe-volt": {
+    "category": "drivers",
+    "model": "assets/processed/drivers/zoe-volt.glb",
+    "factory": "drivers_zoe_volt",
+    "materials": {
+      "Surface": "/game/render/mika_skinned.material",
+      "SurfaceFace": "/game/render/driver_face.material"
+    },
+    "skeleton": "assets/processed/drivers/zoe-volt.glb",
+    "animation_dir": "assets/processed/drivers/zoe-volt-animations",
+    "clips": [
+      "drive_idle",
+      "accelerate",
+      "steer_left",
+      "steer_right",
+      "brake",
+      "drift_left",
+      "drift_right",
+      "bump_left",
+      "bump_right",
+      "jump_airborne",
+      "jump_landing",
+      "boost",
+      "reverse",
+      "seated_victory",
+      "seated_defeat",
+      "seated_frustration",
+      "seated_pre_race",
+      "react_gaze_left",
+      "react_gaze_right",
+      "react_nod",
+      "react_shake",
+      "react_surprise",
+      "react_confident",
+      "react_disappointed"
+    ],
+    "default_animation": "drive_idle"
+  },
+  "drum-bass-kart": {
+    "category": "karts",
+    "model": "assets/processed/karts/drum-bass-kart.glb",
+    "factory": "karts_drum_bass_kart"
+  },
+  "drum-bass-kart-body": {
+    "category": "wheels",
+    "model": "assets/processed/karts/drum-bass-kart.glb",
+    "factory": "wheels_drum_bass_kart_body",
+    "skeleton": "assets/processed/karts/drum-bass-kart.glb",
+    "animation_dir": "assets/processed/karts/drum-bass-kart-animations",
+    "clips": [
+      "drive_idle",
+      "accelerate",
+      "steer_left",
+      "steer_right",
+      "brake",
+      "drift_left",
+      "drift_right",
+      "bump_left",
+      "bump_right",
+      "jump_airborne",
+      "jump_landing",
+      "boost",
+      "reverse",
+      "seated_victory",
+      "seated_defeat",
+      "seated_frustration",
+      "seated_pre_race"
+    ],
+    "default_animation": "drive_idle"
+  },
+  "drum-bass-kart-wheel-fr": {
+    "category": "wheels",
+    "model": "assets/processed/karts/drum-bass-kart-wheel-fr.glb",
+    "factory": "wheels_drum_bass_kart_wheel_fr"
+  },
+  "drum-bass-kart-wheel-fl": {
+    "category": "wheels",
+    "model": "assets/processed/karts/drum-bass-kart-wheel-fl.glb",
+    "factory": "wheels_drum_bass_kart_wheel_fl"
+  },
+  "drum-bass-kart-wheel-rr": {
+    "category": "wheels",
+    "model": "assets/processed/karts/drum-bass-kart-wheel-rr.glb",
+    "factory": "wheels_drum_bass_kart_wheel_rr"
+  },
+  "drum-bass-kart-wheel-rl": {
+    "category": "wheels",
+    "model": "assets/processed/karts/drum-bass-kart-wheel-rl.glb",
+    "factory": "wheels_drum_bass_kart_wheel_rl"
+  },
+  "jax-monroe": {
+    "category": "drivers",
+    "model": "assets/processed/drivers/jax-monroe.glb",
+    "factory": "drivers_jax_monroe",
+    "materials": {
+      "Surface": "/game/render/mika_skinned.material",
+      "SurfaceFace": "/game/render/driver_face.material"
+    },
+    "skeleton": "assets/processed/drivers/jax-monroe.glb",
+    "animation_dir": "assets/processed/drivers/jax-monroe-animations",
+    "clips": [
+      "drive_idle",
+      "accelerate",
+      "steer_left",
+      "steer_right",
+      "brake",
+      "drift_left",
+      "drift_right",
+      "bump_left",
+      "bump_right",
+      "jump_airborne",
+      "jump_landing",
+      "boost",
+      "reverse",
+      "seated_victory",
+      "seated_defeat",
+      "seated_frustration",
+      "seated_pre_race",
+      "react_gaze_left",
+      "react_gaze_right",
+      "react_nod",
+      "react_shake",
+      "react_surprise",
+      "react_confident",
+      "react_disappointed"
+    ],
+    "default_animation": "drive_idle"
+  },
+  "punk-rock-kart": {
+    "category": "karts",
+    "model": "assets/processed/karts/punk-rock-kart.glb",
+    "factory": "karts_punk_rock_kart"
+  },
+  "punk-rock-kart-body": {
+    "category": "wheels",
+    "model": "assets/processed/karts/punk-rock-kart.glb",
+    "factory": "wheels_punk_rock_kart_body",
+    "skeleton": "assets/processed/karts/punk-rock-kart.glb",
+    "animation_dir": "assets/processed/karts/punk-rock-kart-animations",
+    "clips": [
+      "drive_idle",
+      "accelerate",
+      "steer_left",
+      "steer_right",
+      "brake",
+      "drift_left",
+      "drift_right",
+      "bump_left",
+      "bump_right",
+      "jump_airborne",
+      "jump_landing",
+      "boost",
+      "reverse",
+      "seated_victory",
+      "seated_defeat",
+      "seated_frustration",
+      "seated_pre_race"
+    ],
+    "default_animation": "drive_idle"
+  },
+  "punk-rock-kart-wheel-fr": {
+    "category": "wheels",
+    "model": "assets/processed/karts/punk-rock-kart-wheel-fr.glb",
+    "factory": "wheels_punk_rock_kart_wheel_fr"
+  },
+  "punk-rock-kart-wheel-fl": {
+    "category": "wheels",
+    "model": "assets/processed/karts/punk-rock-kart-wheel-fl.glb",
+    "factory": "wheels_punk_rock_kart_wheel_fl"
+  },
+  "punk-rock-kart-wheel-rr": {
+    "category": "wheels",
+    "model": "assets/processed/karts/punk-rock-kart-wheel-rr.glb",
+    "factory": "wheels_punk_rock_kart_wheel_rr"
+  },
+  "punk-rock-kart-wheel-rl": {
+    "category": "wheels",
+    "model": "assets/processed/karts/punk-rock-kart-wheel-rl.glb",
+    "factory": "wheels_punk_rock_kart_wheel_rl"
+  },
+  "luca-moretti": {
+    "category": "drivers",
+    "model": "assets/processed/drivers/luca-moretti.glb",
+    "factory": "drivers_luca_moretti",
+    "materials": {
+      "Surface": "/game/render/mika_skinned.material",
+      "SurfaceFace": "/game/render/driver_face.material",
+      "Glass": "/game/render/driver_glass.material"
+    },
+    "skeleton": "assets/processed/drivers/luca-moretti.glb",
+    "animation_dir": "assets/processed/drivers/luca-moretti-animations",
+    "clips": [
+      "drive_idle",
+      "accelerate",
+      "steer_left",
+      "steer_right",
+      "brake",
+      "drift_left",
+      "drift_right",
+      "bump_left",
+      "bump_right",
+      "jump_airborne",
+      "jump_landing",
+      "boost",
+      "reverse",
+      "seated_victory",
+      "seated_defeat",
+      "seated_frustration",
+      "seated_pre_race",
+      "react_gaze_left",
+      "react_gaze_right",
+      "react_nod",
+      "react_shake",
+      "react_surprise",
+      "react_confident",
+      "react_disappointed"
+    ],
+    "default_animation": "drive_idle"
+  },
+  "italo-disco-kart": {
+    "category": "karts",
+    "model": "assets/processed/karts/italo-disco-kart.glb",
+    "factory": "karts_italo_disco_kart"
+  },
+  "italo-disco-kart-body": {
+    "category": "wheels",
+    "model": "assets/processed/karts/italo-disco-kart.glb",
+    "factory": "wheels_italo_disco_kart_body",
+    "skeleton": "assets/processed/karts/italo-disco-kart.glb",
+    "animation_dir": "assets/processed/karts/italo-disco-kart-animations",
+    "clips": [
+      "drive_idle",
+      "accelerate",
+      "steer_left",
+      "steer_right",
+      "brake",
+      "drift_left",
+      "drift_right",
+      "bump_left",
+      "bump_right",
+      "jump_airborne",
+      "jump_landing",
+      "boost",
+      "reverse",
+      "seated_victory",
+      "seated_defeat",
+      "seated_frustration",
+      "seated_pre_race"
+    ],
+    "default_animation": "drive_idle"
+  },
+  "italo-disco-kart-wheel-fr": {
+    "category": "wheels",
+    "model": "assets/processed/karts/italo-disco-kart-wheel-fr.glb",
+    "factory": "wheels_italo_disco_kart_wheel_fr"
+  },
+  "italo-disco-kart-wheel-fl": {
+    "category": "wheels",
+    "model": "assets/processed/karts/italo-disco-kart-wheel-fl.glb",
+    "factory": "wheels_italo_disco_kart_wheel_fl"
+  },
+  "italo-disco-kart-wheel-rr": {
+    "category": "wheels",
+    "model": "assets/processed/karts/italo-disco-kart-wheel-rr.glb",
+    "factory": "wheels_italo_disco_kart_wheel_rr"
+  },
+  "italo-disco-kart-wheel-rl": {
+    "category": "wheels",
+    "model": "assets/processed/karts/italo-disco-kart-wheel-rl.glb",
+    "factory": "wheels_italo_disco_kart_wheel_rl"
+  },
+  "leo-cruz": {
+    "category": "drivers",
+    "model": "assets/processed/drivers/leo-cruz.glb",
+    "factory": "drivers_leo_cruz",
+    "materials": {
+      "Surface": "/game/render/mika_skinned.material",
+      "SurfaceFace": "/game/render/driver_face.material"
+    },
+    "skeleton": "assets/processed/drivers/leo-cruz.glb",
+    "animation_dir": "assets/processed/drivers/leo-cruz-animations",
+    "clips": [
+      "drive_idle",
+      "accelerate",
+      "steer_left",
+      "steer_right",
+      "brake",
+      "drift_left",
+      "drift_right",
+      "bump_left",
+      "bump_right",
+      "jump_airborne",
+      "jump_landing",
+      "boost",
+      "reverse",
+      "seated_victory",
+      "seated_defeat",
+      "seated_frustration",
+      "seated_pre_race",
+      "react_gaze_left",
+      "react_gaze_right",
+      "react_nod",
+      "react_shake",
+      "react_surprise",
+      "react_confident",
+      "react_disappointed"
+    ],
+    "default_animation": "drive_idle"
+  },
+  "latin-pop-kart": {
+    "category": "karts",
+    "model": "assets/processed/karts/latin-pop-kart.glb",
+    "factory": "karts_latin_pop_kart"
+  },
+  "latin-pop-kart-body": {
+    "category": "wheels",
+    "model": "assets/processed/karts/latin-pop-kart.glb",
+    "factory": "wheels_latin_pop_kart_body",
+    "skeleton": "assets/processed/karts/latin-pop-kart.glb",
+    "animation_dir": "assets/processed/karts/latin-pop-kart-animations",
+    "clips": [
+      "drive_idle",
+      "accelerate",
+      "steer_left",
+      "steer_right",
+      "brake",
+      "drift_left",
+      "drift_right",
+      "bump_left",
+      "bump_right",
+      "jump_airborne",
+      "jump_landing",
+      "boost",
+      "reverse",
+      "seated_victory",
+      "seated_defeat",
+      "seated_frustration",
+      "seated_pre_race"
+    ],
+    "default_animation": "drive_idle"
+  },
+  "latin-pop-kart-wheel-fr": {
+    "category": "wheels",
+    "model": "assets/processed/karts/latin-pop-kart-wheel-fr.glb",
+    "factory": "wheels_latin_pop_kart_wheel_fr"
+  },
+  "latin-pop-kart-wheel-fl": {
+    "category": "wheels",
+    "model": "assets/processed/karts/latin-pop-kart-wheel-fl.glb",
+    "factory": "wheels_latin_pop_kart_wheel_fl"
+  },
+  "latin-pop-kart-wheel-rr": {
+    "category": "wheels",
+    "model": "assets/processed/karts/latin-pop-kart-wheel-rr.glb",
+    "factory": "wheels_latin_pop_kart_wheel_rr"
+  },
+  "latin-pop-kart-wheel-rl": {
+    "category": "wheels",
+    "model": "assets/processed/karts/latin-pop-kart-wheel-rl.glb",
+    "factory": "wheels_latin_pop_kart_wheel_rl"
+  },
+  "sage-chen": {
+    "category": "drivers",
+    "model": "assets/processed/drivers/sage-chen.glb",
+    "factory": "drivers_sage_chen",
+    "materials": {
+      "Surface": "/game/render/mika_skinned.material",
+      "SurfaceFace": "/game/render/driver_face.material"
+    },
+    "skeleton": "assets/processed/drivers/sage-chen.glb",
+    "animation_dir": "assets/processed/drivers/sage-chen-animations",
+    "clips": [
+      "drive_idle",
+      "accelerate",
+      "steer_left",
+      "steer_right",
+      "brake",
+      "drift_left",
+      "drift_right",
+      "bump_left",
+      "bump_right",
+      "jump_airborne",
+      "jump_landing",
+      "boost",
+      "reverse",
+      "seated_victory",
+      "seated_defeat",
+      "seated_frustration",
+      "seated_pre_race",
+      "react_gaze_left",
+      "react_gaze_right",
+      "react_nod",
+      "react_shake",
+      "react_surprise",
+      "react_confident",
+      "react_disappointed"
+    ],
+    "default_animation": "drive_idle"
+  },
+  "lofi-kart": {
+    "category": "karts",
+    "model": "assets/processed/karts/lofi-kart.glb",
+    "factory": "karts_lofi_kart"
+  },
+  "lofi-kart-body": {
+    "category": "wheels",
+    "model": "assets/processed/karts/lofi-kart.glb",
+    "factory": "wheels_lofi_kart_body",
+    "skeleton": "assets/processed/karts/lofi-kart.glb",
+    "animation_dir": "assets/processed/karts/lofi-kart-animations",
+    "clips": [
+      "drive_idle",
+      "accelerate",
+      "steer_left",
+      "steer_right",
+      "brake",
+      "drift_left",
+      "drift_right",
+      "bump_left",
+      "bump_right",
+      "jump_airborne",
+      "jump_landing",
+      "boost",
+      "reverse",
+      "seated_victory",
+      "seated_defeat",
+      "seated_frustration",
+      "seated_pre_race"
+    ],
+    "default_animation": "drive_idle"
+  },
+  "lofi-kart-wheel-fr": {
+    "category": "wheels",
+    "model": "assets/processed/karts/lofi-kart-wheel-fr.glb",
+    "factory": "wheels_lofi_kart_wheel_fr"
+  },
+  "lofi-kart-wheel-fl": {
+    "category": "wheels",
+    "model": "assets/processed/karts/lofi-kart-wheel-fl.glb",
+    "factory": "wheels_lofi_kart_wheel_fl"
+  },
+  "lofi-kart-wheel-rr": {
+    "category": "wheels",
+    "model": "assets/processed/karts/lofi-kart-wheel-rr.glb",
+    "factory": "wheels_lofi_kart_wheel_rr"
+  },
+  "lofi-kart-wheel-rl": {
+    "category": "wheels",
+    "model": "assets/processed/karts/lofi-kart-wheel-rl.glb",
+    "factory": "wheels_lofi_kart_wheel_rl"
+  },
+  "valen-koa": {
+    "category": "drivers",
+    "model": "assets/processed/drivers/valen-koa.glb",
+    "factory": "drivers_valen_koa",
+    "materials": {
+      "Surface": "/game/render/mika_skinned.material",
+      "SurfaceFace": "/game/render/driver_face.material"
+    },
+    "skeleton": "assets/processed/drivers/valen-koa.glb",
+    "animation_dir": "assets/processed/drivers/valen-koa-animations",
+    "clips": [
+      "drive_idle",
+      "accelerate",
+      "steer_left",
+      "steer_right",
+      "brake",
+      "drift_left",
+      "drift_right",
+      "bump_left",
+      "bump_right",
+      "jump_airborne",
+      "jump_landing",
+      "boost",
+      "reverse",
+      "seated_victory",
+      "seated_defeat",
+      "seated_frustration",
+      "seated_pre_race",
+      "react_gaze_left",
+      "react_gaze_right",
+      "react_nod",
+      "react_shake",
+      "react_surprise",
+      "react_confident",
+      "react_disappointed"
+    ],
+    "default_animation": "drive_idle"
+  },
+  "percussion-kart": {
+    "category": "karts",
+    "model": "assets/processed/karts/percussion-kart.glb",
+    "factory": "karts_percussion_kart"
+  },
+  "percussion-kart-body": {
+    "category": "wheels",
+    "model": "assets/processed/karts/percussion-kart.glb",
+    "factory": "wheels_percussion_kart_body",
+    "skeleton": "assets/processed/karts/percussion-kart.glb",
+    "animation_dir": "assets/processed/karts/percussion-kart-animations",
+    "clips": [
+      "drive_idle",
+      "accelerate",
+      "steer_left",
+      "steer_right",
+      "brake",
+      "drift_left",
+      "drift_right",
+      "bump_left",
+      "bump_right",
+      "jump_airborne",
+      "jump_landing",
+      "boost",
+      "reverse",
+      "seated_victory",
+      "seated_defeat",
+      "seated_frustration",
+      "seated_pre_race"
+    ],
+    "default_animation": "drive_idle"
+  },
+  "percussion-kart-wheel-fr": {
+    "category": "wheels",
+    "model": "assets/processed/karts/percussion-kart-wheel-fr.glb",
+    "factory": "wheels_percussion_kart_wheel_fr"
+  },
+  "percussion-kart-wheel-fl": {
+    "category": "wheels",
+    "model": "assets/processed/karts/percussion-kart-wheel-fl.glb",
+    "factory": "wheels_percussion_kart_wheel_fl"
+  },
+  "percussion-kart-wheel-rr": {
+    "category": "wheels",
+    "model": "assets/processed/karts/percussion-kart-wheel-rr.glb",
+    "factory": "wheels_percussion_kart_wheel_rr"
+  },
+  "percussion-kart-wheel-rl": {
+    "category": "wheels",
+    "model": "assets/processed/karts/percussion-kart-wheel-rl.glb",
+    "factory": "wheels_percussion_kart_wheel_rl"
+  },
+  "imani-reed": {
+    "category": "drivers",
+    "model": "assets/processed/drivers/imani-reed.glb",
+    "factory": "drivers_imani_reed",
+    "materials": {
+      "Surface": "/game/render/mika_skinned.material",
+      "SurfaceFace": "/game/render/driver_face.material"
+    },
+    "skeleton": "assets/processed/drivers/imani-reed.glb",
+    "animation_dir": "assets/processed/drivers/imani-reed-animations",
+    "clips": [
+      "drive_idle",
+      "accelerate",
+      "steer_left",
+      "steer_right",
+      "brake",
+      "drift_left",
+      "drift_right",
+      "bump_left",
+      "bump_right",
+      "jump_airborne",
+      "jump_landing",
+      "boost",
+      "reverse",
+      "seated_victory",
+      "seated_defeat",
+      "seated_frustration",
+      "seated_pre_race",
+      "react_gaze_left",
+      "react_gaze_right",
+      "react_nod",
+      "react_shake",
+      "react_surprise",
+      "react_confident",
+      "react_disappointed"
+    ],
+    "default_animation": "drive_idle"
+  },
+  "neo-soul-kart": {
+    "category": "karts",
+    "model": "assets/processed/karts/neo-soul-kart.glb",
+    "factory": "karts_neo_soul_kart"
+  },
+  "neo-soul-kart-body": {
+    "category": "wheels",
+    "model": "assets/processed/karts/neo-soul-kart.glb",
+    "factory": "wheels_neo_soul_kart_body",
+    "skeleton": "assets/processed/karts/neo-soul-kart.glb",
+    "animation_dir": "assets/processed/karts/neo-soul-kart-animations",
+    "clips": [
+      "drive_idle",
+      "accelerate",
+      "steer_left",
+      "steer_right",
+      "brake",
+      "drift_left",
+      "drift_right",
+      "bump_left",
+      "bump_right",
+      "jump_airborne",
+      "jump_landing",
+      "boost",
+      "reverse",
+      "seated_victory",
+      "seated_defeat",
+      "seated_frustration",
+      "seated_pre_race"
+    ],
+    "default_animation": "drive_idle"
+  },
+  "neo-soul-kart-wheel-fr": {
+    "category": "wheels",
+    "model": "assets/processed/karts/neo-soul-kart-wheel-fr.glb",
+    "factory": "wheels_neo_soul_kart_wheel_fr"
+  },
+  "neo-soul-kart-wheel-fl": {
+    "category": "wheels",
+    "model": "assets/processed/karts/neo-soul-kart-wheel-fl.glb",
+    "factory": "wheels_neo_soul_kart_wheel_fl"
+  },
+  "neo-soul-kart-wheel-rr": {
+    "category": "wheels",
+    "model": "assets/processed/karts/neo-soul-kart-wheel-rr.glb",
+    "factory": "wheels_neo_soul_kart_wheel_rr"
+  },
+  "neo-soul-kart-wheel-rl": {
+    "category": "wheels",
+    "model": "assets/processed/karts/neo-soul-kart-wheel-rl.glb",
+    "factory": "wheels_neo_soul_kart_wheel_rl"
+  },
   "ambient-worker": {
     "category": "environment",
     "model": "assets/processed/metal/ambient-worker.glb",
@@ -53,920 +1134,6 @@
     "sky": true,
     "track": "iron_chorus",
     "cubemap": "/game/render/iron-day.cubemap"
-  },
-  "mika-blaze": {
-    "category": "drivers",
-    "model": "assets/processed/drivers/mika-blaze.glb",
-    "factory": "drivers_mika_blaze",
-    "material": "/game/render/mika_skinned.material",
-    "skeleton": "assets/processed/drivers/mika-blaze.glb",
-    "animation_dir": "assets/processed/drivers/mika-blaze-animations",
-    "clips": [
-      "drive_idle",
-      "drive_left",
-      "drive_right",
-      "drive_left_hard",
-      "drive_right_hard",
-      "drive_accel",
-      "drive_brake",
-      "drive_hit",
-      "garage_idle",
-      "victory",
-      "defeat",
-      "stand_idle",
-      "start_anticipation",
-      "drive_drift_left",
-      "drive_drift_right",
-      "drive_drift_left_exit",
-      "drive_drift_right_exit",
-      "drive_hit_left",
-      "drive_hit_right",
-      "drive_angry_left",
-      "drive_angry_right",
-      "drive_brake_hard",
-      "drive_handbrake",
-      "victory_small",
-      "victory_stand",
-      "victory_hold",
-      "defeat_hold",
-      "victory_small_hold",
-      "victory_stand_hold",
-      "react_gaze_left",
-      "react_gaze_right",
-      "react_nod",
-      "react_shake",
-      "react_surprise",
-      "react_confident",
-      "react_disappointed"
-    ],
-    "default_animation": "drive_idle"
-  },
-  "kira-pulse": {
-    "category": "drivers",
-    "model": "assets/processed/drivers/kira-pulse.glb",
-    "factory": "drivers_kira_pulse",
-    "material": "/game/render/mika_skinned.material",
-    "skeleton": "assets/processed/drivers/kira-pulse.glb",
-    "animation_dir": "assets/processed/drivers/kira-pulse-animations",
-    "clips": [
-      "drive_idle",
-      "drive_left",
-      "drive_right",
-      "drive_left_hard",
-      "drive_right_hard",
-      "drive_accel",
-      "drive_brake",
-      "drive_hit",
-      "garage_idle",
-      "victory",
-      "defeat",
-      "stand_idle",
-      "start_anticipation",
-      "drive_drift_left",
-      "drive_drift_right",
-      "drive_drift_left_exit",
-      "drive_drift_right_exit",
-      "drive_hit_left",
-      "drive_hit_right",
-      "drive_angry_left",
-      "drive_angry_right",
-      "drive_brake_hard",
-      "drive_handbrake",
-      "victory_small",
-      "victory_stand",
-      "victory_hold",
-      "defeat_hold",
-      "victory_small_hold",
-      "victory_stand_hold",
-      "react_gaze_left",
-      "react_gaze_right",
-      "react_nod",
-      "react_shake",
-      "react_surprise",
-      "react_confident",
-      "react_disappointed"
-    ],
-    "default_animation": "drive_idle"
-  },
-  "tex-rivers": {
-    "category": "drivers",
-    "model": "assets/processed/drivers/tex-rivers.glb",
-    "factory": "drivers_tex_rivers",
-    "material": "/game/render/mika_skinned.material",
-    "skeleton": "assets/processed/drivers/tex-rivers.glb",
-    "animation_dir": "assets/processed/drivers/tex-rivers-animations",
-    "clips": [
-      "drive_idle",
-      "drive_left",
-      "drive_right",
-      "drive_left_hard",
-      "drive_right_hard",
-      "drive_accel",
-      "drive_brake",
-      "drive_hit",
-      "garage_idle",
-      "victory",
-      "defeat",
-      "stand_idle",
-      "start_anticipation",
-      "drive_drift_left",
-      "drive_drift_right",
-      "drive_drift_left_exit",
-      "drive_drift_right_exit",
-      "drive_hit_left",
-      "drive_hit_right",
-      "drive_angry_left",
-      "drive_angry_right",
-      "drive_brake_hard",
-      "drive_handbrake",
-      "victory_small",
-      "victory_stand",
-      "victory_hold",
-      "defeat_hold",
-      "victory_small_hold",
-      "victory_stand_hold",
-      "react_gaze_left",
-      "react_gaze_right",
-      "react_nod",
-      "react_shake",
-      "react_surprise",
-      "react_confident",
-      "react_disappointed"
-    ],
-    "default_animation": "drive_idle"
-  },
-  "nia-solara": {
-    "category": "drivers",
-    "model": "assets/processed/drivers/nia-solara.glb",
-    "factory": "drivers_nia_solara",
-    "material": "/game/render/mika_skinned.material",
-    "skeleton": "assets/processed/drivers/nia-solara.glb",
-    "animation_dir": "assets/processed/drivers/nia-solara-animations",
-    "clips": [
-      "drive_idle",
-      "drive_left",
-      "drive_right",
-      "drive_left_hard",
-      "drive_right_hard",
-      "drive_accel",
-      "drive_brake",
-      "drive_hit",
-      "garage_idle",
-      "victory",
-      "defeat",
-      "stand_idle",
-      "start_anticipation",
-      "drive_drift_left",
-      "drive_drift_right",
-      "drive_drift_left_exit",
-      "drive_drift_right_exit",
-      "drive_hit_left",
-      "drive_hit_right",
-      "drive_angry_left",
-      "drive_angry_right",
-      "drive_brake_hard",
-      "drive_handbrake",
-      "victory_small",
-      "victory_stand",
-      "victory_hold",
-      "defeat_hold",
-      "victory_small_hold",
-      "victory_stand_hold",
-      "react_gaze_left",
-      "react_gaze_right",
-      "react_nod",
-      "react_shake",
-      "react_surprise",
-      "react_confident",
-      "react_disappointed"
-    ],
-    "default_animation": "drive_idle"
-  },
-  "rhythm-kaur": {
-    "category": "drivers",
-    "model": "assets/processed/drivers/rhythm-kaur.glb",
-    "factory": "drivers_rhythm_kaur",
-    "material": "/game/render/mika_skinned.material",
-    "skeleton": "assets/processed/drivers/rhythm-kaur.glb",
-    "animation_dir": "assets/processed/drivers/rhythm-kaur-animations",
-    "clips": [
-      "drive_idle",
-      "drive_left",
-      "drive_right",
-      "drive_left_hard",
-      "drive_right_hard",
-      "drive_accel",
-      "drive_brake",
-      "drive_hit",
-      "garage_idle",
-      "victory",
-      "defeat",
-      "stand_idle",
-      "start_anticipation",
-      "drive_drift_left",
-      "drive_drift_right",
-      "drive_drift_left_exit",
-      "drive_drift_right_exit",
-      "drive_hit_left",
-      "drive_hit_right",
-      "drive_angry_left",
-      "drive_angry_right",
-      "drive_brake_hard",
-      "drive_handbrake",
-      "victory_small",
-      "victory_stand",
-      "victory_hold",
-      "defeat_hold",
-      "victory_small_hold",
-      "victory_stand_hold",
-      "react_gaze_left",
-      "react_gaze_right",
-      "react_nod",
-      "react_shake",
-      "react_surprise",
-      "react_confident",
-      "react_disappointed"
-    ],
-    "default_animation": "drive_idle"
-  },
-  "zoe-volt": {
-    "category": "drivers",
-    "model": "assets/processed/drivers/zoe-volt.glb",
-    "factory": "drivers_zoe_volt",
-    "material": "/game/render/mika_skinned.material",
-    "skeleton": "assets/processed/drivers/zoe-volt.glb",
-    "animation_dir": "assets/processed/drivers/zoe-volt-animations",
-    "clips": [
-      "drive_idle",
-      "drive_left",
-      "drive_right",
-      "drive_left_hard",
-      "drive_right_hard",
-      "drive_accel",
-      "drive_brake",
-      "drive_hit",
-      "garage_idle",
-      "victory",
-      "defeat",
-      "stand_idle",
-      "start_anticipation",
-      "drive_drift_left",
-      "drive_drift_right",
-      "drive_drift_left_exit",
-      "drive_drift_right_exit",
-      "drive_hit_left",
-      "drive_hit_right",
-      "drive_angry_left",
-      "drive_angry_right",
-      "drive_brake_hard",
-      "drive_handbrake",
-      "victory_small",
-      "victory_stand",
-      "victory_hold",
-      "defeat_hold",
-      "victory_small_hold",
-      "victory_stand_hold",
-      "react_gaze_left",
-      "react_gaze_right",
-      "react_nod",
-      "react_shake",
-      "react_surprise",
-      "react_confident",
-      "react_disappointed"
-    ],
-    "default_animation": "drive_idle"
-  },
-  "jax-monroe": {
-    "category": "drivers",
-    "model": "assets/processed/drivers/jax-monroe.glb",
-    "factory": "drivers_jax_monroe",
-    "material": "/game/render/mika_skinned.material",
-    "skeleton": "assets/processed/drivers/jax-monroe.glb",
-    "animation_dir": "assets/processed/drivers/jax-monroe-animations",
-    "clips": [
-      "drive_idle",
-      "drive_left",
-      "drive_right",
-      "drive_left_hard",
-      "drive_right_hard",
-      "drive_accel",
-      "drive_brake",
-      "drive_hit",
-      "garage_idle",
-      "victory",
-      "defeat",
-      "stand_idle",
-      "start_anticipation",
-      "drive_drift_left",
-      "drive_drift_right",
-      "drive_drift_left_exit",
-      "drive_drift_right_exit",
-      "drive_hit_left",
-      "drive_hit_right",
-      "drive_angry_left",
-      "drive_angry_right",
-      "drive_brake_hard",
-      "drive_handbrake",
-      "victory_small",
-      "victory_stand",
-      "victory_hold",
-      "defeat_hold",
-      "victory_small_hold",
-      "victory_stand_hold",
-      "react_gaze_left",
-      "react_gaze_right",
-      "react_nod",
-      "react_shake",
-      "react_surprise",
-      "react_confident",
-      "react_disappointed"
-    ],
-    "default_animation": "drive_idle"
-  },
-  "luca-moretti": {
-    "category": "drivers",
-    "model": "assets/processed/drivers/luca-moretti.glb",
-    "factory": "drivers_luca_moretti",
-    "material": "/game/render/mika_skinned.material",
-    "skeleton": "assets/processed/drivers/luca-moretti.glb",
-    "animation_dir": "assets/processed/drivers/luca-moretti-animations",
-    "clips": [
-      "drive_idle",
-      "drive_left",
-      "drive_right",
-      "drive_left_hard",
-      "drive_right_hard",
-      "drive_accel",
-      "drive_brake",
-      "drive_hit",
-      "garage_idle",
-      "victory",
-      "defeat",
-      "stand_idle",
-      "start_anticipation",
-      "drive_drift_left",
-      "drive_drift_right",
-      "drive_drift_left_exit",
-      "drive_drift_right_exit",
-      "drive_hit_left",
-      "drive_hit_right",
-      "drive_angry_left",
-      "drive_angry_right",
-      "drive_brake_hard",
-      "drive_handbrake",
-      "victory_small",
-      "victory_stand",
-      "victory_hold",
-      "defeat_hold",
-      "victory_small_hold",
-      "victory_stand_hold",
-      "react_gaze_left",
-      "react_gaze_right",
-      "react_nod",
-      "react_shake",
-      "react_surprise",
-      "react_confident",
-      "react_disappointed"
-    ],
-    "default_animation": "drive_idle"
-  },
-  "leo-cruz": {
-    "category": "drivers",
-    "model": "assets/processed/drivers/leo-cruz.glb",
-    "factory": "drivers_leo_cruz",
-    "material": "/game/render/mika_skinned.material",
-    "skeleton": "assets/processed/drivers/leo-cruz.glb",
-    "animation_dir": "assets/processed/drivers/leo-cruz-animations",
-    "clips": [
-      "drive_idle",
-      "drive_left",
-      "drive_right",
-      "drive_left_hard",
-      "drive_right_hard",
-      "drive_accel",
-      "drive_brake",
-      "drive_hit",
-      "garage_idle",
-      "victory",
-      "defeat",
-      "stand_idle",
-      "start_anticipation",
-      "drive_drift_left",
-      "drive_drift_right",
-      "drive_drift_left_exit",
-      "drive_drift_right_exit",
-      "drive_hit_left",
-      "drive_hit_right",
-      "drive_angry_left",
-      "drive_angry_right",
-      "drive_brake_hard",
-      "drive_handbrake",
-      "victory_small",
-      "victory_stand",
-      "victory_hold",
-      "defeat_hold",
-      "victory_small_hold",
-      "victory_stand_hold",
-      "react_gaze_left",
-      "react_gaze_right",
-      "react_nod",
-      "react_shake",
-      "react_surprise",
-      "react_confident",
-      "react_disappointed"
-    ],
-    "default_animation": "drive_idle"
-  },
-  "sage-chen": {
-    "category": "drivers",
-    "model": "assets/processed/drivers/sage-chen.glb",
-    "factory": "drivers_sage_chen",
-    "material": "/game/render/mika_skinned.material",
-    "skeleton": "assets/processed/drivers/sage-chen.glb",
-    "animation_dir": "assets/processed/drivers/sage-chen-animations",
-    "clips": [
-      "drive_idle",
-      "drive_left",
-      "drive_right",
-      "drive_left_hard",
-      "drive_right_hard",
-      "drive_accel",
-      "drive_brake",
-      "drive_hit",
-      "garage_idle",
-      "victory",
-      "defeat",
-      "stand_idle",
-      "start_anticipation",
-      "drive_drift_left",
-      "drive_drift_right",
-      "drive_drift_left_exit",
-      "drive_drift_right_exit",
-      "drive_hit_left",
-      "drive_hit_right",
-      "drive_angry_left",
-      "drive_angry_right",
-      "drive_brake_hard",
-      "drive_handbrake",
-      "victory_small",
-      "victory_stand",
-      "victory_hold",
-      "defeat_hold",
-      "victory_small_hold",
-      "victory_stand_hold",
-      "react_gaze_left",
-      "react_gaze_right",
-      "react_nod",
-      "react_shake",
-      "react_surprise",
-      "react_confident",
-      "react_disappointed"
-    ],
-    "default_animation": "drive_idle"
-  },
-  "valen-koa": {
-    "category": "drivers",
-    "model": "assets/processed/drivers/valen-koa.glb",
-    "factory": "drivers_valen_koa",
-    "material": "/game/render/mika_skinned.material",
-    "skeleton": "assets/processed/drivers/valen-koa.glb",
-    "animation_dir": "assets/processed/drivers/valen-koa-animations",
-    "clips": [
-      "drive_idle",
-      "drive_left",
-      "drive_right",
-      "drive_left_hard",
-      "drive_right_hard",
-      "drive_accel",
-      "drive_brake",
-      "drive_hit",
-      "garage_idle",
-      "victory",
-      "defeat",
-      "stand_idle",
-      "start_anticipation",
-      "drive_drift_left",
-      "drive_drift_right",
-      "drive_drift_left_exit",
-      "drive_drift_right_exit",
-      "drive_hit_left",
-      "drive_hit_right",
-      "drive_angry_left",
-      "drive_angry_right",
-      "drive_brake_hard",
-      "drive_handbrake",
-      "victory_small",
-      "victory_stand",
-      "victory_hold",
-      "defeat_hold",
-      "victory_small_hold",
-      "victory_stand_hold",
-      "react_gaze_left",
-      "react_gaze_right",
-      "react_nod",
-      "react_shake",
-      "react_surprise",
-      "react_confident",
-      "react_disappointed"
-    ],
-    "default_animation": "drive_idle"
-  },
-  "imani-reed": {
-    "category": "drivers",
-    "model": "assets/processed/drivers/imani-reed.glb",
-    "factory": "drivers_imani_reed",
-    "material": "/game/render/mika_skinned.material",
-    "skeleton": "assets/processed/drivers/imani-reed.glb",
-    "animation_dir": "assets/processed/drivers/imani-reed-animations",
-    "clips": [
-      "drive_idle",
-      "drive_left",
-      "drive_right",
-      "drive_left_hard",
-      "drive_right_hard",
-      "drive_accel",
-      "drive_brake",
-      "drive_hit",
-      "garage_idle",
-      "victory",
-      "defeat",
-      "stand_idle",
-      "start_anticipation",
-      "drive_drift_left",
-      "drive_drift_right",
-      "drive_drift_left_exit",
-      "drive_drift_right_exit",
-      "drive_hit_left",
-      "drive_hit_right",
-      "drive_angry_left",
-      "drive_angry_right",
-      "drive_brake_hard",
-      "drive_handbrake",
-      "victory_small",
-      "victory_stand",
-      "victory_hold",
-      "defeat_hold",
-      "victory_small_hold",
-      "victory_stand_hold",
-      "react_gaze_left",
-      "react_gaze_right",
-      "react_nod",
-      "react_shake",
-      "react_surprise",
-      "react_confident",
-      "react_disappointed"
-    ],
-    "default_animation": "drive_idle"
-  },
-  "hard-rock-kart": {
-    "category": "karts",
-    "model": "assets/processed/karts/hard-rock-kart.glb",
-    "factory": "karts_hard_rock_kart"
-  },
-  "hard-rock-kart-wheel-front": {
-    "category": "wheels",
-    "model": "assets/processed/karts/hard-rock-kart-wheel-front.glb",
-    "factory": "wheels_hard_rock_kart_wheel_front"
-  },
-  "hard-rock-kart-wheel-rear": {
-    "category": "wheels",
-    "model": "assets/processed/karts/hard-rock-kart-wheel-rear.glb",
-    "factory": "wheels_hard_rock_kart_wheel_rear"
-  },
-  "hard-rock-kart-steering": {
-    "category": "wheels",
-    "model": "assets/processed/karts/hard-rock-kart-steering.glb",
-    "factory": "wheels_hard_rock_kart_steering"
-  },
-  "hard-rock-kart-handbrake": {
-    "category": "wheels",
-    "model": "assets/processed/karts/hard-rock-kart-handbrake.glb",
-    "factory": "wheels_hard_rock_kart_handbrake"
-  },
-  "hard-rock-kart-pedal": {
-    "category": "wheels",
-    "model": "assets/processed/karts/hard-rock-kart-pedal.glb",
-    "factory": "wheels_hard_rock_kart_pedal"
-  },
-  "hard-rock-kart-caliper-front-left": {
-    "category": "wheels",
-    "model": "assets/processed/karts/hard-rock-kart-caliper-front-left.glb",
-    "factory": "wheels_hard_rock_kart_caliper_front_left"
-  },
-  "hard-rock-kart-caliper-front-right": {
-    "category": "wheels",
-    "model": "assets/processed/karts/hard-rock-kart-caliper-front-right.glb",
-    "factory": "wheels_hard_rock_kart_caliper_front_right"
-  },
-  "hard-rock-kart-pushrod": {
-    "category": "wheels",
-    "model": "assets/processed/karts/hard-rock-kart-pushrod.glb",
-    "factory": "wheels_hard_rock_kart_pushrod"
-  },
-  "hard-rock-kart-spring-brake": {
-    "category": "wheels",
-    "model": "assets/processed/karts/hard-rock-kart-spring-brake.glb",
-    "factory": "wheels_hard_rock_kart_spring_brake"
-  },
-  "hard-rock-kart-spring-gas": {
-    "category": "wheels",
-    "model": "assets/processed/karts/hard-rock-kart-spring-gas.glb",
-    "factory": "wheels_hard_rock_kart_spring_gas"
-  },
-  "pulse-kart": {
-    "category": "karts",
-    "model": "assets/processed/karts/pulse-kart.glb",
-    "factory": "karts_pulse_kart"
-  },
-  "pulse-kart-wheel-front": {
-    "category": "wheels",
-    "model": "assets/processed/karts/pulse-kart-wheel-front.glb",
-    "factory": "wheels_pulse_kart_wheel_front"
-  },
-  "pulse-kart-wheel-rear": {
-    "category": "wheels",
-    "model": "assets/processed/karts/pulse-kart-wheel-rear.glb",
-    "factory": "wheels_pulse_kart_wheel_rear"
-  },
-  "pulse-kart-steering": {
-    "category": "wheels",
-    "model": "assets/processed/karts/pulse-kart-steering.glb",
-    "factory": "wheels_pulse_kart_steering"
-  },
-  "pulse-kart-handbrake": {
-    "category": "wheels",
-    "model": "assets/processed/karts/pulse-kart-handbrake.glb",
-    "factory": "wheels_pulse_kart_handbrake"
-  },
-  "backroad-kart": {
-    "category": "karts",
-    "model": "assets/processed/karts/backroad-kart.glb",
-    "factory": "karts_backroad_kart"
-  },
-  "backroad-kart-wheel-front": {
-    "category": "wheels",
-    "model": "assets/processed/karts/backroad-kart-wheel-front.glb",
-    "factory": "wheels_backroad_kart_wheel_front"
-  },
-  "backroad-kart-wheel-rear": {
-    "category": "wheels",
-    "model": "assets/processed/karts/backroad-kart-wheel-rear.glb",
-    "factory": "wheels_backroad_kart_wheel_rear"
-  },
-  "backroad-kart-steering": {
-    "category": "wheels",
-    "model": "assets/processed/karts/backroad-kart-steering.glb",
-    "factory": "wheels_backroad_kart_steering"
-  },
-  "backroad-kart-handbrake": {
-    "category": "wheels",
-    "model": "assets/processed/karts/backroad-kart-handbrake.glb",
-    "factory": "wheels_backroad_kart_handbrake"
-  },
-  "indie-pop-kart": {
-    "category": "karts",
-    "model": "assets/processed/karts/indie-pop-kart.glb",
-    "factory": "karts_indie_pop_kart"
-  },
-  "indie-pop-kart-wheel-front": {
-    "category": "wheels",
-    "model": "assets/processed/karts/indie-pop-kart-wheel-front.glb",
-    "factory": "wheels_indie_pop_kart_wheel_front"
-  },
-  "indie-pop-kart-wheel-rear": {
-    "category": "wheels",
-    "model": "assets/processed/karts/indie-pop-kart-wheel-rear.glb",
-    "factory": "wheels_indie_pop_kart_wheel_rear"
-  },
-  "indie-pop-kart-steering": {
-    "category": "wheels",
-    "model": "assets/processed/karts/indie-pop-kart-steering.glb",
-    "factory": "wheels_indie_pop_kart_steering"
-  },
-  "indie-pop-kart-handbrake": {
-    "category": "wheels",
-    "model": "assets/processed/karts/indie-pop-kart-handbrake.glb",
-    "factory": "wheels_indie_pop_kart_handbrake"
-  },
-  "dance-fusion-kart": {
-    "category": "karts",
-    "model": "assets/processed/karts/dance-fusion-kart.glb",
-    "factory": "karts_dance_fusion_kart"
-  },
-  "dance-fusion-kart-wheel-front": {
-    "category": "wheels",
-    "model": "assets/processed/karts/dance-fusion-kart-wheel-front.glb",
-    "factory": "wheels_dance_fusion_kart_wheel_front"
-  },
-  "dance-fusion-kart-wheel-rear": {
-    "category": "wheels",
-    "model": "assets/processed/karts/dance-fusion-kart-wheel-rear.glb",
-    "factory": "wheels_dance_fusion_kart_wheel_rear"
-  },
-  "dance-fusion-kart-steering": {
-    "category": "wheels",
-    "model": "assets/processed/karts/dance-fusion-kart-steering.glb",
-    "factory": "wheels_dance_fusion_kart_steering"
-  },
-  "dance-fusion-kart-handbrake": {
-    "category": "wheels",
-    "model": "assets/processed/karts/dance-fusion-kart-handbrake.glb",
-    "factory": "wheels_dance_fusion_kart_handbrake"
-  },
-  "drum-bass-kart": {
-    "category": "karts",
-    "model": "assets/processed/karts/drum-bass-kart.glb",
-    "factory": "karts_drum_bass_kart"
-  },
-  "drum-bass-kart-wheel-front": {
-    "category": "wheels",
-    "model": "assets/processed/karts/drum-bass-kart-wheel-front.glb",
-    "factory": "wheels_drum_bass_kart_wheel_front"
-  },
-  "drum-bass-kart-wheel-rear": {
-    "category": "wheels",
-    "model": "assets/processed/karts/drum-bass-kart-wheel-rear.glb",
-    "factory": "wheels_drum_bass_kart_wheel_rear"
-  },
-  "drum-bass-kart-steering": {
-    "category": "wheels",
-    "model": "assets/processed/karts/drum-bass-kart-steering.glb",
-    "factory": "wheels_drum_bass_kart_steering"
-  },
-  "punk-rock-kart": {
-    "category": "karts",
-    "model": "assets/processed/karts/punk-rock-kart.glb",
-    "factory": "karts_punk_rock_kart"
-  },
-  "punk-rock-kart-wheel-front": {
-    "category": "wheels",
-    "model": "assets/processed/karts/punk-rock-kart-wheel-front.glb",
-    "factory": "wheels_punk_rock_kart_wheel_front"
-  },
-  "punk-rock-kart-wheel-rear": {
-    "category": "wheels",
-    "model": "assets/processed/karts/punk-rock-kart-wheel-rear.glb",
-    "factory": "wheels_punk_rock_kart_wheel_rear"
-  },
-  "punk-rock-kart-steering": {
-    "category": "wheels",
-    "model": "assets/processed/karts/punk-rock-kart-steering.glb",
-    "factory": "wheels_punk_rock_kart_steering"
-  },
-  "punk-rock-kart-handbrake": {
-    "category": "wheels",
-    "model": "assets/processed/karts/punk-rock-kart-handbrake.glb",
-    "factory": "wheels_punk_rock_kart_handbrake"
-  },
-  "drum-bass-kart-handbrake": {
-    "category": "wheels",
-    "model": "assets/processed/karts/drum-bass-kart-handbrake.glb",
-    "factory": "wheels_drum_bass_kart_handbrake"
-  },
-  "italo-disco-kart": {
-    "category": "karts",
-    "model": "assets/processed/karts/italo-disco-kart.glb",
-    "factory": "karts_italo_disco_kart"
-  },
-  "italo-disco-kart-wheel-front": {
-    "category": "wheels",
-    "model": "assets/processed/karts/italo-disco-kart-wheel-front.glb",
-    "factory": "wheels_italo_disco_kart_wheel_front"
-  },
-  "italo-disco-kart-wheel-rear": {
-    "category": "wheels",
-    "model": "assets/processed/karts/italo-disco-kart-wheel-rear.glb",
-    "factory": "wheels_italo_disco_kart_wheel_rear"
-  },
-  "italo-disco-kart-steering": {
-    "category": "wheels",
-    "model": "assets/processed/karts/italo-disco-kart-steering.glb",
-    "factory": "wheels_italo_disco_kart_steering"
-  },
-  "italo-disco-kart-handbrake": {
-    "category": "wheels",
-    "model": "assets/processed/karts/italo-disco-kart-handbrake.glb",
-    "factory": "wheels_italo_disco_kart_handbrake"
-  },
-  "latin-pop-kart": {
-    "category": "karts",
-    "model": "assets/processed/karts/latin-pop-kart.glb",
-    "factory": "karts_latin_pop_kart"
-  },
-  "latin-pop-kart-wheel-front": {
-    "category": "wheels",
-    "model": "assets/processed/karts/latin-pop-kart-wheel-front.glb",
-    "factory": "wheels_latin_pop_kart_wheel_front"
-  },
-  "latin-pop-kart-wheel-rear": {
-    "category": "wheels",
-    "model": "assets/processed/karts/latin-pop-kart-wheel-rear.glb",
-    "factory": "wheels_latin_pop_kart_wheel_rear"
-  },
-  "latin-pop-kart-steering": {
-    "category": "wheels",
-    "model": "assets/processed/karts/latin-pop-kart-steering.glb",
-    "factory": "wheels_latin_pop_kart_steering"
-  },
-  "latin-pop-kart-handbrake": {
-    "category": "wheels",
-    "model": "assets/processed/karts/latin-pop-kart-handbrake.glb",
-    "factory": "wheels_latin_pop_kart_handbrake"
-  },
-  "latin-pop-kart-pedal": {
-    "category": "wheels",
-    "model": "assets/processed/karts/latin-pop-kart-pedal.glb",
-    "factory": "wheels_latin_pop_kart_pedal"
-  },
-  "lofi-kart": {
-    "category": "karts",
-    "model": "assets/processed/karts/lofi-kart.glb",
-    "factory": "karts_lofi_kart"
-  },
-  "lofi-kart-wheel-front": {
-    "category": "wheels",
-    "model": "assets/processed/karts/lofi-kart-wheel-front.glb",
-    "factory": "wheels_lofi_kart_wheel_front"
-  },
-  "lofi-kart-wheel-rear": {
-    "category": "wheels",
-    "model": "assets/processed/karts/lofi-kart-wheel-rear.glb",
-    "factory": "wheels_lofi_kart_wheel_rear"
-  },
-  "lofi-kart-steering": {
-    "category": "wheels",
-    "model": "assets/processed/karts/lofi-kart-steering.glb",
-    "factory": "wheels_lofi_kart_steering"
-  },
-  "lofi-kart-handbrake": {
-    "category": "wheels",
-    "model": "assets/processed/karts/lofi-kart-handbrake.glb",
-    "factory": "wheels_lofi_kart_handbrake"
-  },
-  "lofi-kart-pedal": {
-    "category": "wheels",
-    "model": "assets/processed/karts/lofi-kart-pedal.glb",
-    "factory": "wheels_lofi_kart_pedal"
-  },
-  "percussion-kart": {
-    "category": "karts",
-    "model": "assets/processed/karts/percussion-kart.glb",
-    "factory": "karts_percussion_kart"
-  },
-  "percussion-kart-wheel-front": {
-    "category": "wheels",
-    "model": "assets/processed/karts/percussion-kart-wheel-front.glb",
-    "factory": "wheels_percussion_kart_wheel_front"
-  },
-  "percussion-kart-wheel-rear": {
-    "category": "wheels",
-    "model": "assets/processed/karts/percussion-kart-wheel-rear.glb",
-    "factory": "wheels_percussion_kart_wheel_rear"
-  },
-  "percussion-kart-steering": {
-    "category": "wheels",
-    "model": "assets/processed/karts/percussion-kart-steering.glb",
-    "factory": "wheels_percussion_kart_steering"
-  },
-  "percussion-kart-handbrake": {
-    "category": "wheels",
-    "model": "assets/processed/karts/percussion-kart-handbrake.glb",
-    "factory": "wheels_percussion_kart_handbrake"
-  },
-  "percussion-kart-pedal": {
-    "category": "wheels",
-    "model": "assets/processed/karts/percussion-kart-pedal.glb",
-    "factory": "wheels_percussion_kart_pedal"
-  },
-  "neo-soul-kart": {
-    "category": "karts",
-    "model": "assets/processed/karts/neo-soul-kart.glb",
-    "factory": "karts_neo_soul_kart"
-  },
-  "neo-soul-kart-wheel-front": {
-    "category": "wheels",
-    "model": "assets/processed/karts/neo-soul-kart-wheel-front.glb",
-    "factory": "wheels_neo_soul_kart_wheel_front"
-  },
-  "neo-soul-kart-wheel-rear": {
-    "category": "wheels",
-    "model": "assets/processed/karts/neo-soul-kart-wheel-rear.glb",
-    "factory": "wheels_neo_soul_kart_wheel_rear"
-  },
-  "neo-soul-kart-steering": {
-    "category": "wheels",
-    "model": "assets/processed/karts/neo-soul-kart-steering.glb",
-    "factory": "wheels_neo_soul_kart_steering"
-  },
-  "neo-soul-kart-handbrake": {
-    "category": "wheels",
-    "model": "assets/processed/karts/neo-soul-kart-handbrake.glb",
-    "factory": "wheels_neo_soul_kart_handbrake"
-  },
-  "neo-soul-kart-pedal": {
-    "category": "wheels",
-    "model": "assets/processed/karts/neo-soul-kart-pedal.glb",
-    "factory": "wheels_neo_soul_kart_pedal"
   },
   "piston-head": {
     "category": "environment",
@@ -1844,11 +2011,6 @@
     "model": "assets/processed/metal/ff-snowdrift-valhalla.glb",
     "factory": "env_ff_snowdrift_valhalla",
     "track": "frostfire_run"
-  },
-  "pulse-kart-pedal": {
-    "category": "wheels",
-    "model": "assets/processed/karts/pulse-kart-pedal.glb",
-    "factory": "wheels_pulse_kart_pedal"
   },
   "crowd-iron-stand-a": {
     "category": "environment",

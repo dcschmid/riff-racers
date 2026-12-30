@@ -62,7 +62,8 @@ function M.rival(result)
         if r.driver_id==result.driver_id then you=r elseif r.driver_id==rival.driver_id then other=r end
     end
     if not you or not other then return nil end
-    local name=upper(other.driver_name or (tostring(other.driver_id):gsub("_"," ")))
+    local known=require("game.core.racers.definitions")
+    local name=upper(known.driver(other.driver_id) and known.short_name(other.driver_id) or other.driver_name or (tostring(other.driver_id):gsub("_"," ")))
     local detail
     if other.status=="dnf" then detail="DID NOT FINISH"
     elseif other.status=="dsq" then detail="DISQUALIFIED"

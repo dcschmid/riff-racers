@@ -16,7 +16,7 @@ local function upper(s) return string.upper(s or "") end
 -- A driver's display name for the standing; a driver that left the roster (a save from before a roster change) is named by its id, never a nil.
 local function name_of(id)
     local d=definitions.driver(id)
-    return upper(d and d.display_name or tostring(id):gsub("_"," "))
+    return upper(d and definitions.short_name(id) or tostring(id):gsub("_"," "))
 end
 -- What the player reads for a result already driven: the place, or DNF / DSQ, and the points that race gave.
 local function result_label(r)

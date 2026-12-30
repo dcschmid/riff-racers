@@ -1,0 +1,1 @@
+components { id: "model" component: "/game/ui/presentation/karts/iron-valkyrie-w1.model" }

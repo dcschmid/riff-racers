@@ -11,7 +11,7 @@ from pathlib import Path
 
 EMITTER_BUDGET = (52, 12)       # game/core/environment/fx.lua EMITTER_BUDGET, and the twelve slots start_fx.lua leaves free
 SPAWN_SITES = {                 # file -> number of factory.create / collectionfactory.create calls (modelled)
-    'game/core/racers/view.lua': 9, 'game/core/environment/life.lua': 3, 'game/core/environment/fx.lua': 3,
+    'game/core/racers/view.lua': 4, 'game/core/environment/life.lua': 3, 'game/core/environment/fx.lua': 3,
     'game/core/racers/start_fx.lua': 1, 'game/core/feedback/effects.lua': 1, 'game/core/racers/pit_service.lua': 3,
     'game/main/cameras.lua': 1,
     # not part of a race world (own worlds or the always-loaded app world), counted by their own scenarios
@@ -58,18 +58,7 @@ class World:
 
 def racer_ids(kart, driver_factory):
     """Factory ids game/core/racers/view.lua creates for one racer (in the order of that file)."""
-    ids = [kart['factory'], driver_factory]
-    if kart.get('body_factory'):
-        ids.append(kart['body_factory'])
-    ids += [kart['front_wheel_factory'] if j < 2 and kart.get('front_wheel_factory') else kart['wheel_factory'] for j in range(len(kart['wheels']))]
-    ids += [kart['steering_wheel']['factory']] if kart.get('steering_wheel') else []
-    ids += [kart['handbrake_lever']['factory']] if kart.get('handbrake_lever') else []
-    pedals = kart.get('pedals')
-    if pedals:
-        ids += [pedals['factory']] * sum(1 for n in ('brake', 'gas') if pedals.get(n))
-        ids += [f['factory'] for f in pedals.get('followers', [])]
-    ids += [c['factory'] for c in kart.get('front_calipers', [])]
-    return ids
+    return [kart['factory'], driver_factory, kart['body_factory'], *kart['wheel_factories']]
 
 
 def field(racers, count=12):
@@ -172,7 +161,7 @@ def misc_terms(world, count, coop=False):
 
 def pit_wheels(world, racers, count):
     """Spare wheels of the two services (four each): priced with the most expensive wheel prototype of the field."""
-    worst = max((world.spawn(racers['karts'][k]['wheel_factory']) for _, k in field(racers, count)), key=lambda c: c['instances'])
+    worst = max((world.spawn(w) for _, k in field(racers, count) for w in racers['karts'][k]['wheel_factories']), key=lambda c: c['instances'])
     return Term('pit spare wheels (2 services x 4)', 'game/core/racers/pit_service.lua:35', worst, 'pit', times=8)
 
 

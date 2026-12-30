@@ -37,12 +37,32 @@ class GLB:
             if view.get('buffer', 0) != 0 or start < 0 or size < 0 or start + size > len(self.binary):
                 raise ValueError('Buffer view outside embedded data')
 
+    def sparse_values(self, a):
+        """Morph targets (docs/forma-racers.md) store only the vertices they move; every other row is zero. Defold's glTF importer reads them natively."""
+        s = a['sparse']; width = WIDTHS[a['type']]
+        if 'bufferView' in a: raise ValueError('Sparse accessor with a base buffer is not a morph target')
+        if a['componentType'] != 5126 or not 0 < s['count'] <= a['count']: raise ValueError('Invalid sparse accessor')
+        def read(part, fmt_width, component):
+            fmt, size = COMPONENTS[component]; view = self.doc['bufferViews'][part['bufferView']]
+            start, need = view.get('byteOffset', 0) + part.get('byteOffset', 0), s['count'] * size * fmt_width
+            if part.get('byteOffset', 0) + need > view['byteLength']: raise ValueError('Accessor outside buffer view')
+            flat = struct.unpack_from('<%d%s' % (s['count'] * fmt_width, fmt), self.binary, start)
+            return [flat[i:i+fmt_width] for i in range(0, len(flat), fmt_width)]
+        at = [row[0] for row in read(s['indices'], 1, s['indices']['componentType'])]
+        if any(b <= a_ for a_, b in zip(at, at[1:])) or at[-1] >= a['count']: raise ValueError('Sparse indices must increase inside the accessor')
+        rows = dict(zip(at, read(s['values'], width, 5126)))
+        if not all(math.isfinite(x) for row in rows.values() for x in row): raise ValueError('Non-finite vertex or animation data')
+        zero = (0.0,) * width
+        for i in range(a['count']): yield rows.get(i, zero)
+
     def values(self, index, normalized=True):
         if not isinstance(index,int) or not 0 <= index < len(self.doc.get('accessors', [])):
             raise ValueError('Invalid accessor reference')
         a = self.doc['accessors'][index]
         if 'sparse' in a:
-            raise ValueError('Sparse accessors require a verified runtime conversion')
+            yield from self.sparse_values(a); return
+        if 'bufferView' not in a:         # glTF: an accessor without data is all zeros (a morph target that leaves the normals alone)
+            yield from ((0.0,) * WIDTHS[a['type']] for _ in range(a['count'])); return
         if not 0 <= a['bufferView'] < len(self.doc.get('bufferViews', [])):
             raise ValueError('Invalid accessor buffer view')
         view = self.doc['bufferViews'][a['bufferView']]

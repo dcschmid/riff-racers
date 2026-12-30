@@ -27,7 +27,7 @@ check(low.profiles[1].tuning.acceleration==s.profiles[1].tuning.acceleration and
 check(low.ai_config.personalities[2].aggression<s.ai_config.personalities[2].aggression and low.ai_config.personalities[3].precision<s.ai_config.personalities[3].precision,"difficulty changes racecraft parameters")
 local traits={}
 for _,v in ipairs(s.ai_config.personalities) do traits[v.driver]=v end
-check(traits.mika_blaze.aggression>traits.kira_pulse.aggression and traits.kira_pulse.consistency>traits.jax_monroe.consistency,"distinct driver personalities survive seeded grid")
+check(traits.mika_blaze.aggression>traits.daniel_stormforge.aggression and traits.daniel_stormforge.consistency>traits.jax_monroe.consistency,"distinct driver personalities survive seeded grid")
 -- Every official driver races exactly once and is shown by their display name (no "#2" copies).
 local names={}
 for _,e in ipairs(s.entries) do

@@ -1,5 +1,7 @@
 # Nia Solara + Indie Pop Kart: true low-poly rebuild (2026-11-10)
 
+> **History.** These models were replaced on 2026-12-30: [forma-racers.md](forma-racers.md). This page describes how the earlier ones were made.
+
 Eighth driver set in the true low-poly direction ([art-style.md](art-style.md)), after Mika Blaze ([art-pipeline-mika-blaze.md](art-pipeline-mika-blaze.md)), Kira Pulse ([kira-pulse-lowpoly-rebuild.md](kira-pulse-lowpoly-rebuild.md)),
 Tex Rivers ([tex-rivers-lowpoly-rebuild.md](tex-rivers-lowpoly-rebuild.md)), Rhythm Kaur ([rhythm-kaur-lowpoly-rebuild.md](rhythm-kaur-lowpoly-rebuild.md)), Zoe Volt ([zoe-volt-lowpoly-rebuild.md](zoe-volt-lowpoly-rebuild.md)),
 Luca Moretti ([luca-moretti-lowpoly-build.md](luca-moretti-lowpoly-build.md)) and Jax Monroe ([jax-monroe-lowpoly-rebuild.md](jax-monroe-lowpoly-rebuild.md)); it replaces the earlier dense Nia (about 24k triangles,

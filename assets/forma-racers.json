@@ -1,0 +1,2044 @@
+{
+ "racers": {
+  "mika_blaze": {
+   "kart": "hard_rock_kart",
+   "source": {
+    "driver": "01-mika-blaze/exports/mika_blaze_driver.glb",
+    "driver_sha256": "be99c7f9fb1e84e3d664dc521c76fa95b3a4d08658327b2d7ef98bcb04dff194",
+    "kart": "01-mika-blaze/exports/mika_blaze_kart.glb",
+    "kart_sha256": "4b9ae9c61499f0bfbb516ad8051afab3f7daf6524b5b543ae3446bdba1d94426"
+   },
+   "driver_mesh": {
+    "triangles": 5927,
+    "second_side": 0,
+    "joints": 45,
+    "targets": 39,
+    "parts": {
+     "body": {
+      "triangles": 4619,
+      "vertices": 8304
+     },
+     "face": {
+      "triangles": 1308,
+      "vertices": 2428
+     }
+    }
+   },
+   "kart_mesh": {
+    "triangles": 3936,
+    "parts": {
+     "body": 1932,
+     "steering": 300,
+     "knuckle_fl": 68,
+     "knuckle_fr": 68,
+     "wheel_fr": 392,
+     "wheel_fl": 392,
+     "wheel_rr": 392,
+     "wheel_rl": 392
+    }
+   },
+   "targets": [
+    "blink_L",
+    "blink_R",
+    "look_left",
+    "look_right",
+    "look_up",
+    "look_down",
+    "eyes_squint",
+    "eyes_wide",
+    "mouth_open",
+    "smile",
+    "frown",
+    "brow_up_L",
+    "brow_down_L",
+    "brow_up_R",
+    "brow_down_R",
+    "brow_inner_up",
+    "brow_inner_down",
+    "lids_half",
+    "lids_narrow",
+    "lids_sad",
+    "eyes_happy",
+    "cheek_raise",
+    "mouth_flat",
+    "mouth_smirk",
+    "mouth_corners_down",
+    "mouth_laugh",
+    "mouth_clench",
+    "brow_angry",
+    "brow_sad",
+    "expr_confident",
+    "expr_excited",
+    "expr_sad",
+    "expr_angry",
+    "corr_elbow_L",
+    "corr_elbow_R",
+    "corr_knee_L",
+    "corr_knee_R",
+    "corr_hip_L",
+    "corr_hip_R"
+   ],
+   "clips": {
+    "drive_idle": 3.0,
+    "accelerate": 0.8,
+    "steer_left": 0.5,
+    "steer_right": 0.5,
+    "brake": 0.8,
+    "drift_left": 1.5,
+    "drift_right": 1.5,
+    "bump_left": 0.7,
+    "bump_right": 0.7,
+    "jump_airborne": 1.0,
+    "jump_landing": 0.6,
+    "boost": 1.5,
+    "reverse": 2.0,
+    "seated_victory": 3.0,
+    "seated_defeat": 3.0,
+    "seated_frustration": 2.0,
+    "seated_pre_race": 3.0,
+    "standing_idle": 4.0,
+    "victory_podium": 4.0,
+    "victory_jubilation": 3.0,
+    "victory_idle": 3.0,
+    "defeat": 4.0,
+    "defeat_idle": 3.0,
+    "angry_reaction": 2.0,
+    "character_select": 3.0
+   },
+   "wheels": {
+    "wheel_fr": [
+     -0.629,
+     0.3229,
+     0.729
+    ],
+    "wheel_fl": [
+     0.629,
+     0.3229,
+     0.729
+    ],
+    "wheel_rr": [
+     -0.579,
+     0.3202,
+     -0.729
+    ],
+    "wheel_rl": [
+     0.579,
+     0.3202,
+     -0.729
+    ]
+   },
+   "steer": {
+    "lock": 20.0,
+    "left": [
+     0.0,
+     0.0816,
+     0.1217,
+     0.1533,
+     0.1813,
+     0.2081,
+     0.2322,
+     0.2563,
+     0.2801,
+     0.3037,
+     0.3273,
+     0.3526,
+     0.3785,
+     0.4057,
+     0.4388,
+     0.4757,
+     0.5333
+    ],
+    "right": [
+     0.0,
+     0.0816,
+     0.1217,
+     0.1533,
+     0.1813,
+     0.2081,
+     0.2322,
+     0.2563,
+     0.2801,
+     0.3037,
+     0.3273,
+     0.3526,
+     0.3785,
+     0.4057,
+     0.4388,
+     0.4757,
+     0.5333
+    ]
+   }
+  },
+  "daniel_stormforge": {
+   "kart": "iron_valkyrie",
+   "source": {
+    "driver": "02-daniel-stormforge/exports/daniel_stormforge_driver.glb",
+    "driver_sha256": "f039b2956a652fe2e58559947ce42142a94ac9a51c3433dda5059bd491e8222c",
+    "kart": "02-daniel-stormforge/exports/daniel_stormforge_kart.glb",
+    "kart_sha256": "de784d8df845a1676c8fc31062969bd0f73b1002d1e0b7b346ac74063cb41a82"
+   },
+   "driver_mesh": {
+    "triangles": 8126,
+    "second_side": 0,
+    "joints": 56,
+    "targets": 39,
+    "parts": {
+     "body": {
+      "triangles": 7443,
+      "vertices": 14025
+     },
+     "face": {
+      "triangles": 683,
+      "vertices": 1576
+     }
+    }
+   },
+   "kart_mesh": {
+    "triangles": 4424,
+    "parts": {
+     "body": 2198,
+     "steering": 184,
+     "wheel_fr": 520,
+     "wheel_fl": 520,
+     "wheel_rr": 520,
+     "wheel_rl": 520
+    }
+   },
+   "targets": [
+    "blink_L",
+    "brow_up_L",
+    "brow_down_L",
+    "blink_R",
+    "brow_up_R",
+    "brow_down_R",
+    "look_left",
+    "look_right",
+    "look_up",
+    "look_down",
+    "eyes_squint",
+    "eyes_wide",
+    "eyes_happy",
+    "lids_half",
+    "lids_narrow",
+    "lids_sad",
+    "cheek_raise",
+    "brow_inner_up",
+    "brow_inner_down",
+    "brow_angry",
+    "brow_sad",
+    "mouth_open",
+    "smile",
+    "frown",
+    "mouth_flat",
+    "mouth_smirk",
+    "mouth_corners_down",
+    "mouth_laugh",
+    "mouth_clench",
+    "expr_confident",
+    "expr_excited",
+    "expr_sad",
+    "expr_angry",
+    "corr_elbow_L",
+    "corr_elbow_R",
+    "corr_knee_L",
+    "corr_knee_R",
+    "corr_hip_L",
+    "corr_hip_R"
+   ],
+   "clips": {
+    "drive_idle": 2.6667,
+    "accelerate": 0.8,
+    "steer_left": 0.45,
+    "steer_right": 0.45,
+    "brake": 0.8,
+    "drift_left": 1.3333,
+    "drift_right": 1.3333,
+    "bump_left": 0.75,
+    "bump_right": 0.75,
+    "jump_airborne": 0.9,
+    "jump_landing": 0.6,
+    "boost": 1.3333,
+    "reverse": 2.6667,
+    "seated_victory": 3.0,
+    "seated_defeat": 3.0,
+    "seated_frustration": 2.0,
+    "seated_pre_race": 2.6667,
+    "standing_idle": 4.0,
+    "victory_podium": 4.0,
+    "victory_jubilation": 3.0,
+    "victory_idle": 2.6667,
+    "defeat": 4.0,
+    "defeat_idle": 4.0,
+    "angry_reaction": 2.0,
+    "character_select": 3.0
+   },
+   "wheels": {
+    "wheel_fr": [
+     -0.6941,
+     0.2295,
+     0.6941
+    ],
+    "wheel_fl": [
+     0.6941,
+     0.2295,
+     0.6941
+    ],
+    "wheel_rr": [
+     -0.6886,
+     0.274,
+     -0.6886
+    ],
+    "wheel_rl": [
+     0.6886,
+     0.274,
+     -0.6886
+    ]
+   },
+   "steer": {
+    "lock": 20.0,
+    "left": [
+     0.0,
+     0.2201,
+     0.271,
+     0.313,
+     0.3515,
+     0.3855,
+     0.4187,
+     0.4506,
+     0.4821,
+     0.5137,
+     0.5457,
+     0.5784,
+     0.6136,
+     0.6503,
+     0.6935,
+     0.7477,
+     0.8571
+    ],
+    "right": [
+     0.0,
+     0.2201,
+     0.271,
+     0.313,
+     0.3515,
+     0.3855,
+     0.4187,
+     0.4506,
+     0.4821,
+     0.5137,
+     0.5457,
+     0.5784,
+     0.6136,
+     0.6503,
+     0.6935,
+     0.7477,
+     0.8571
+    ]
+   }
+  },
+  "tex_rivers": {
+   "kart": "backroad_kart",
+   "source": {
+    "driver": "03-tex-rivers/exports/tex_rivers_driver.glb",
+    "driver_sha256": "78f29d15a189277505520004fde8477f2a7e9aa62a27cc84213a0a1ca3309f3b",
+    "kart": "03-tex-rivers/exports/tex_rivers_kart.glb",
+    "kart_sha256": "f200edbfb70355ac294ff65a375d8844552387cdbdb71562eac418701bc93669"
+   },
+   "driver_mesh": {
+    "triangles": 6289,
+    "second_side": 0,
+    "joints": 46,
+    "targets": 37,
+    "parts": {
+     "body": {
+      "triangles": 5650,
+      "vertices": 10861
+     },
+     "face": {
+      "triangles": 639,
+      "vertices": 1321
+     }
+    }
+   },
+   "kart_mesh": {
+    "triangles": 9540,
+    "parts": {
+     "body": 6832,
+     "steering": 212,
+     "wheel_fr": 616,
+     "wheel_fl": 616,
+     "wheel_rr": 632,
+     "wheel_rl": 632
+    }
+   },
+   "targets": [
+    "blink_L",
+    "brow_up_L",
+    "brow_down_L",
+    "blink_R",
+    "brow_up_R",
+    "brow_down_R",
+    "look_left",
+    "look_right",
+    "look_up",
+    "look_down",
+    "eyes_squint",
+    "eyes_wide",
+    "eyes_happy",
+    "lids_half",
+    "lids_narrow",
+    "lids_sad",
+    "cheek_raise",
+    "brow_inner_up",
+    "brow_inner_down",
+    "brow_angry",
+    "brow_sad",
+    "mouth_open",
+    "smile",
+    "frown",
+    "mouth_flat",
+    "mouth_smirk",
+    "mouth_corners_down",
+    "mouth_laugh",
+    "mouth_clench",
+    "expr_confident",
+    "expr_excited",
+    "expr_sad",
+    "expr_angry",
+    "corr_knee_L",
+    "corr_knee_R",
+    "corr_hip_L",
+    "corr_hip_R"
+   ],
+   "clips": {
+    "drive_idle": 2.15,
+    "accelerate": 0.8,
+    "steer_left": 0.5,
+    "steer_right": 0.5,
+    "brake": 0.8,
+    "drift_left": 2.15,
+    "drift_right": 2.15,
+    "bump_left": 0.7,
+    "bump_right": 0.7,
+    "jump_airborne": 0.9,
+    "jump_landing": 0.6,
+    "boost": 2.15,
+    "reverse": 2.15,
+    "seated_victory": 3.0,
+    "seated_defeat": 3.0,
+    "seated_frustration": 2.0,
+    "seated_pre_race": 3.2167,
+    "standing_idle": 4.2833,
+    "victory_podium": 4.0,
+    "victory_jubilation": 3.0,
+    "victory_idle": 3.2167,
+    "defeat": 4.0,
+    "defeat_idle": 4.2833,
+    "angry_reaction": 2.0,
+    "character_select": 3.0
+   },
+   "wheels": {
+    "wheel_fr": [
+     -0.7098,
+     0.3178,
+     0.7207
+    ],
+    "wheel_fl": [
+     0.7098,
+     0.3178,
+     0.7207
+    ],
+    "wheel_rr": [
+     -0.7098,
+     0.3123,
+     -0.8081
+    ],
+    "wheel_rl": [
+     0.7098,
+     0.3123,
+     -0.8081
+    ]
+   },
+   "steer": {
+    "lock": 30.0,
+    "left": [
+     0.0,
+     0.253,
+     0.3056,
+     0.3493,
+     0.3872,
+     0.4222,
+     0.4557,
+     0.4881,
+     0.5199,
+     0.552,
+     0.5842,
+     0.6178,
+     0.6527,
+     0.6912,
+     0.7321,
+     0.7867,
+     0.9333
+    ],
+    "right": [
+     0.0,
+     0.253,
+     0.3056,
+     0.3493,
+     0.3872,
+     0.4222,
+     0.4557,
+     0.4881,
+     0.5199,
+     0.552,
+     0.5842,
+     0.6178,
+     0.6527,
+     0.6912,
+     0.7321,
+     0.7867,
+     0.9333
+    ]
+   }
+  },
+  "nia_solara": {
+   "kart": "indie_pop_kart",
+   "source": {
+    "driver": "04-nia-solara/exports/nia_solara_driver.glb",
+    "driver_sha256": "e63dc7183248f2068b58af687239689c86690a2204ef5072f449922863a77bab",
+    "kart": "04-nia-solara/exports/nia_solara_kart.glb",
+    "kart_sha256": "235ad4f2d640a4eaa3a2b6a6db3d6c8a7442a5b8d12113c49349a09cfc702f1f"
+   },
+   "driver_mesh": {
+    "triangles": 5847,
+    "second_side": 819,
+    "joints": 42,
+    "targets": 40,
+    "parts": {
+     "body": {
+      "triangles": 5577,
+      "vertices": 10347
+     },
+     "face": {
+      "triangles": 1089,
+      "vertices": 2248
+     }
+    }
+   },
+   "kart_mesh": {
+    "triangles": 3932,
+    "parts": {
+     "body": 2140,
+     "steering": 272,
+     "wheel_fr": 380,
+     "wheel_fl": 380,
+     "wheel_rr": 380,
+     "wheel_rl": 380
+    }
+   },
+   "targets": [
+    "blink_L",
+    "brow_up_L",
+    "brow_down_L",
+    "blink_R",
+    "brow_up_R",
+    "brow_down_R",
+    "look_left",
+    "look_right",
+    "look_up",
+    "look_down",
+    "eyes_squint",
+    "eyes_wide",
+    "eyes_happy",
+    "lids_half",
+    "lids_narrow",
+    "lids_sad",
+    "cheek_raise",
+    "brow_inner_up",
+    "brow_inner_down",
+    "brow_angry",
+    "brow_sad",
+    "mouth_open",
+    "smile",
+    "frown",
+    "mouth_flat",
+    "mouth_smirk",
+    "mouth_corners_down",
+    "mouth_laugh",
+    "mouth_clench",
+    "expr_confident",
+    "expr_excited",
+    "expr_sad",
+    "expr_angry",
+    "expr_thinking",
+    "corr_knee_L",
+    "corr_knee_R",
+    "corr_hip_L",
+    "corr_hip_R",
+    "corr_grip_L",
+    "corr_grip_R"
+   ],
+   "clips": {
+    "drive_idle": 2.2167,
+    "accelerate": 0.8,
+    "steer_left": 0.6,
+    "steer_right": 0.6,
+    "brake": 0.8,
+    "drift_left": 2.2167,
+    "drift_right": 2.2167,
+    "bump_left": 0.7,
+    "bump_right": 0.7,
+    "jump_airborne": 0.9,
+    "jump_landing": 0.6,
+    "boost": 2.2167,
+    "reverse": 2.2167,
+    "seated_victory": 3.4,
+    "seated_defeat": 3.2,
+    "seated_frustration": 2.4,
+    "seated_pre_race": 3.3333,
+    "standing_idle": 4.45,
+    "victory_podium": 5.35,
+    "victory_jubilation": 2.85,
+    "victory_idle": 3.3333,
+    "defeat": 3.4,
+    "defeat_idle": 4.45,
+    "angry_reaction": 2.8,
+    "character_select": 4.5833
+   },
+   "wheels": {
+    "wheel_fr": [
+     -0.6364,
+     0.2727,
+     0.5568
+    ],
+    "wheel_fl": [
+     0.6364,
+     0.2727,
+     0.5568
+    ],
+    "wheel_rr": [
+     -0.6364,
+     0.2955,
+     -0.8864
+    ],
+    "wheel_rl": [
+     0.6364,
+     0.2955,
+     -0.8864
+    ]
+   },
+   "steer": {
+    "lock": 20.0,
+    "left": [
+     0.0,
+     0.2285,
+     0.2726,
+     0.3073,
+     0.3397,
+     0.3684,
+     0.3966,
+     0.4233,
+     0.45,
+     0.4766,
+     0.5034,
+     0.5316,
+     0.5603,
+     0.5925,
+     0.6284,
+     0.6713,
+     0.7778
+    ],
+    "right": [
+     0.0,
+     0.2285,
+     0.2726,
+     0.3073,
+     0.3397,
+     0.3684,
+     0.3966,
+     0.4233,
+     0.45,
+     0.4766,
+     0.5034,
+     0.5316,
+     0.5603,
+     0.5925,
+     0.6284,
+     0.6713,
+     0.7778
+    ]
+   }
+  },
+  "rhythm_kaur": {
+   "kart": "dance_fusion_kart",
+   "source": {
+    "driver": "05-rhythm-kaur/exports/rhythm_kaur_driver.glb",
+    "driver_sha256": "db8ce386bedfc8783f43f4078c22d7a2d47a9a7e270da840c716967c4ed2a0fd",
+    "kart": "05-rhythm-kaur/exports/rhythm_kaur_kart.glb",
+    "kart_sha256": "0056d314255b5eab8f192ed180c7fe3dc7949ed8ab91f81a021a0ec1b6a3aef3"
+   },
+   "driver_mesh": {
+    "triangles": 7813,
+    "second_side": 1149,
+    "joints": 46,
+    "targets": 43,
+    "parts": {
+     "body": {
+      "triangles": 7292,
+      "vertices": 13580
+     },
+     "face": {
+      "triangles": 1670,
+      "vertices": 3435
+     }
+    }
+   },
+   "kart_mesh": {
+    "triangles": 4570,
+    "parts": {
+     "body": 3354,
+     "steering": 176,
+     "wheel_fr": 260,
+     "wheel_fl": 260,
+     "wheel_rr": 260,
+     "wheel_rl": 260
+    }
+   },
+   "targets": [
+    "blink_L",
+    "brow_up_L",
+    "brow_down_L",
+    "blink_R",
+    "brow_up_R",
+    "brow_down_R",
+    "look_left",
+    "look_right",
+    "look_up",
+    "look_down",
+    "eyes_squint",
+    "eyes_wide",
+    "eyes_happy",
+    "lids_half",
+    "lids_narrow",
+    "lids_sad",
+    "cheek_raise",
+    "brow_inner_up",
+    "brow_inner_down",
+    "brow_angry",
+    "brow_sad",
+    "mouth_open",
+    "smile",
+    "frown",
+    "mouth_flat",
+    "mouth_smirk",
+    "mouth_corners_down",
+    "mouth_laugh",
+    "mouth_clench",
+    "expr_confident",
+    "expr_excited",
+    "expr_sad",
+    "expr_angry",
+    "expr_thinking",
+    "expr_concerned",
+    "corr_elbow_L",
+    "corr_elbow_R",
+    "corr_knee_L",
+    "corr_knee_R",
+    "corr_hip_L",
+    "corr_hip_R",
+    "corr_seat",
+    "corr_top"
+   ],
+   "clips": {
+    "drive_idle": 2.4,
+    "accelerate": 0.8,
+    "steer_left": 0.6,
+    "steer_right": 0.6,
+    "brake": 0.8,
+    "drift_left": 2.4,
+    "drift_right": 2.4,
+    "bump_left": 0.7,
+    "bump_right": 0.7,
+    "jump_airborne": 0.9,
+    "jump_landing": 0.6,
+    "boost": 2.4,
+    "reverse": 2.4,
+    "seated_victory": 3.6,
+    "seated_defeat": 3.4,
+    "seated_frustration": 2.4,
+    "seated_pre_race": 4.8,
+    "standing_idle": 4.8,
+    "victory_podium": 4.2,
+    "victory_jubilation": 4.1167,
+    "victory_idle": 4.8,
+    "defeat": 3.3,
+    "defeat_idle": 7.2,
+    "angry_reaction": 3.5,
+    "character_select": 6.05
+   },
+   "wheels": {
+    "wheel_fr": [
+     -0.7785,
+     0.297,
+     0.684
+    ],
+    "wheel_fl": [
+     0.7785,
+     0.297,
+     0.684
+    ],
+    "wheel_rr": [
+     -0.738,
+     0.3226,
+     -0.702
+    ],
+    "wheel_rl": [
+     0.738,
+     0.3226,
+     -0.702
+    ]
+   },
+   "steer": {
+    "lock": 20.0,
+    "left": [
+     0.0,
+     0.2187,
+     0.2564,
+     0.2893,
+     0.3173,
+     0.3439,
+     0.3685,
+     0.393,
+     0.4167,
+     0.4404,
+     0.4648,
+     0.4895,
+     0.516,
+     0.544,
+     0.5769,
+     0.6147,
+     0.7222
+    ],
+    "right": [
+     0.0,
+     0.2187,
+     0.2564,
+     0.2893,
+     0.3173,
+     0.3439,
+     0.3685,
+     0.393,
+     0.4167,
+     0.4404,
+     0.4648,
+     0.4895,
+     0.516,
+     0.544,
+     0.5769,
+     0.6147,
+     0.7222
+    ]
+   }
+  },
+  "zoe_volt": {
+   "kart": "drum_bass_kart",
+   "source": {
+    "driver": "06-zoe-volt/exports/zoe_volt_driver.glb",
+    "driver_sha256": "daa6556ffa43a3afef24c9c56afc1f335847807ec0ed994e79816572bcadf238",
+    "kart": "06-zoe-volt/exports/zoe_volt_kart.glb",
+    "kart_sha256": "ec2cccc582c8ace88ad6203b4e57cb4b584501816a8aac9e76a635531b5222dd"
+   },
+   "driver_mesh": {
+    "triangles": 7035,
+    "second_side": 299,
+    "joints": 44,
+    "targets": 40,
+    "parts": {
+     "body": {
+      "triangles": 6075,
+      "vertices": 11268
+     },
+     "face": {
+      "triangles": 1259,
+      "vertices": 2568
+     }
+    }
+   },
+   "kart_mesh": {
+    "triangles": 3242,
+    "parts": {
+     "body": 2214,
+     "steering": 224,
+     "wheel_fr": 204,
+     "wheel_fl": 204,
+     "wheel_rr": 210,
+     "wheel_rl": 210
+    }
+   },
+   "targets": [
+    "blink_L",
+    "brow_up_L",
+    "brow_down_L",
+    "blink_R",
+    "brow_up_R",
+    "brow_down_R",
+    "look_left",
+    "look_right",
+    "look_up",
+    "look_down",
+    "eyes_squint",
+    "eyes_wide",
+    "eyes_happy",
+    "lids_half",
+    "lids_narrow",
+    "lids_sad",
+    "cheek_raise",
+    "brow_inner_up",
+    "brow_inner_down",
+    "brow_angry",
+    "brow_sad",
+    "mouth_open",
+    "smile",
+    "frown",
+    "mouth_flat",
+    "mouth_smirk",
+    "mouth_corners_down",
+    "mouth_laugh",
+    "mouth_clench",
+    "expr_confident",
+    "expr_excited",
+    "expr_sad",
+    "expr_angry",
+    "expr_thinking",
+    "corr_elbow_L",
+    "corr_elbow_R",
+    "corr_knee_L",
+    "corr_knee_R",
+    "corr_hip_L",
+    "corr_hip_R"
+   ],
+   "clips": {
+    "drive_idle": 2.7667,
+    "accelerate": 0.7,
+    "steer_left": 0.5,
+    "steer_right": 0.5,
+    "brake": 0.7,
+    "drift_left": 2.7667,
+    "drift_right": 2.7667,
+    "bump_left": 0.6,
+    "bump_right": 0.6,
+    "jump_airborne": 0.8,
+    "jump_landing": 0.6,
+    "boost": 2.7667,
+    "reverse": 2.7667,
+    "seated_victory": 2.4,
+    "seated_defeat": 2.3,
+    "seated_frustration": 2.1,
+    "seated_pre_race": 5.5167,
+    "standing_idle": 2.7667,
+    "victory_podium": 4.8333,
+    "victory_jubilation": 2.7333,
+    "victory_idle": 2.7667,
+    "defeat": 3.5,
+    "defeat_idle": 2.7667,
+    "angry_reaction": 2.4,
+    "character_select": 2.5
+   },
+   "wheels": {
+    "wheel_fr": [
+     -0.5991,
+     0.2569,
+     0.7194
+    ],
+    "wheel_fl": [
+     0.5991,
+     0.2569,
+     0.7194
+    ],
+    "wheel_rr": [
+     -0.5149,
+     0.2672,
+     -0.6988
+    ],
+    "wheel_rl": [
+     0.5149,
+     0.2672,
+     -0.6988
+    ]
+   },
+   "steer": {
+    "lock": 20.0,
+    "left": [
+     0.0,
+     0.1389,
+     0.1638,
+     0.1887,
+     0.2097,
+     0.2275,
+     0.2453,
+     0.2631,
+     0.2802,
+     0.2972,
+     0.3142,
+     0.3312,
+     0.3515,
+     0.3723,
+     0.393,
+     0.4275,
+     0.8667
+    ],
+    "right": [
+     0.0,
+     0.1389,
+     0.1638,
+     0.1887,
+     0.2097,
+     0.2275,
+     0.2453,
+     0.2631,
+     0.2802,
+     0.2972,
+     0.3142,
+     0.3312,
+     0.3515,
+     0.3723,
+     0.393,
+     0.4275,
+     0.8667
+    ]
+   }
+  },
+  "jax_monroe": {
+   "kart": "punk_rock_kart",
+   "source": {
+    "driver": "07-jax-monroe/exports/jax_monroe_driver.glb",
+    "driver_sha256": "961474ce6ed634614126b69c22434add0dfd1b71a0539be4d59d3322d9ca689d",
+    "kart": "07-jax-monroe/exports/jax_monroe_kart.glb",
+    "kart_sha256": "8dbabab26cd50aa70d1109b84442ca59c21b560719879fdf3105e2abc2120a08"
+   },
+   "driver_mesh": {
+    "triangles": 9777,
+    "second_side": 897,
+    "joints": 46,
+    "targets": 41,
+    "parts": {
+     "body": {
+      "triangles": 9037,
+      "vertices": 18674
+     },
+     "face": {
+      "triangles": 1637,
+      "vertices": 3263
+     }
+    }
+   },
+   "kart_mesh": {
+    "triangles": 5892,
+    "parts": {
+     "body": 4220,
+     "steering": 248,
+     "wheel_fr": 356,
+     "wheel_fl": 356,
+     "wheel_rr": 356,
+     "wheel_rl": 356
+    }
+   },
+   "targets": [
+    "blink_L",
+    "brow_up_L",
+    "brow_down_L",
+    "blink_R",
+    "brow_up_R",
+    "brow_down_R",
+    "look_left",
+    "look_right",
+    "look_up",
+    "look_down",
+    "eyes_squint",
+    "eyes_wide",
+    "eyes_happy",
+    "lids_half",
+    "lids_narrow",
+    "lids_sad",
+    "cheek_raise",
+    "brow_inner_up",
+    "brow_inner_down",
+    "brow_angry",
+    "brow_sad",
+    "mouth_open",
+    "smile",
+    "frown",
+    "mouth_flat",
+    "mouth_smirk",
+    "mouth_corners_down",
+    "mouth_laugh",
+    "mouth_clench",
+    "expr_confident",
+    "expr_excited",
+    "expr_sad",
+    "expr_angry",
+    "expr_thinking",
+    "expr_concerned",
+    "corr_elbow_L",
+    "corr_elbow_R",
+    "corr_knee_L",
+    "corr_knee_R",
+    "corr_hip_L",
+    "corr_hip_R"
+   ],
+   "clips": {
+    "drive_idle": 2.6667,
+    "accelerate": 0.7,
+    "steer_left": 0.5,
+    "steer_right": 0.5,
+    "brake": 0.7,
+    "drift_left": 2.6667,
+    "drift_right": 2.6667,
+    "bump_left": 0.6,
+    "bump_right": 0.6,
+    "jump_airborne": 0.8,
+    "jump_landing": 0.6,
+    "boost": 2.6667,
+    "reverse": 2.6667,
+    "seated_victory": 2.4,
+    "seated_defeat": 2.3,
+    "seated_frustration": 2.1,
+    "seated_pre_race": 5.3333,
+    "standing_idle": 2.6667,
+    "victory_podium": 4.1667,
+    "victory_jubilation": 2.4167,
+    "victory_idle": 2.6667,
+    "defeat": 3.25,
+    "defeat_idle": 2.6667,
+    "angry_reaction": 2.4,
+    "character_select": 2.5
+   },
+   "wheels": {
+    "wheel_fr": [
+     -0.66,
+     0.273,
+     0.63
+    ],
+    "wheel_fl": [
+     0.66,
+     0.273,
+     0.63
+    ],
+    "wheel_rr": [
+     -0.63,
+     0.2835,
+     -0.63
+    ],
+    "wheel_rl": [
+     0.63,
+     0.2835,
+     -0.63
+    ]
+   },
+   "steer": {
+    "lock": 20.0,
+    "left": [
+     0.0,
+     0.2221,
+     0.2442,
+     0.2663,
+     0.277,
+     0.2876,
+     0.2982,
+     0.3087,
+     0.3193,
+     0.3299,
+     0.3415,
+     0.3536,
+     0.3658,
+     0.3779,
+     0.3901,
+     0.4148,
+     0.9333
+    ],
+    "right": [
+     0.0,
+     0.2691,
+     0.2821,
+     0.2951,
+     0.308,
+     0.321,
+     0.3338,
+     0.3442,
+     0.3546,
+     0.365,
+     0.3753,
+     0.3857,
+     0.3961,
+     0.4116,
+     0.4303,
+     0.4489,
+     0.8
+    ]
+   }
+  },
+  "luca_moretti": {
+   "kart": "italo_disco_kart",
+   "source": {
+    "driver": "08-luca-moretti/exports/luca_moretti_driver.glb",
+    "driver_sha256": "5a7529d770ef16af6f7fe28084f714d6f269497c9806cfdb61fb7f605f99c6f8",
+    "kart": "08-luca-moretti/exports/luca_moretti_kart.glb",
+    "kart_sha256": "844cfc94af9180c01a95ca303448b9a5ed99beef52aadac18ababe69b66d3d34"
+   },
+   "driver_mesh": {
+    "triangles": 7749,
+    "second_side": 645,
+    "joints": 47,
+    "targets": 41,
+    "parts": {
+     "body": {
+      "triangles": 6837,
+      "vertices": 13041
+     },
+     "face": {
+      "triangles": 1537,
+      "vertices": 3172
+     },
+     "glass": {
+      "triangles": 20,
+      "vertices": 24
+     }
+    }
+   },
+   "kart_mesh": {
+    "triangles": 4392,
+    "parts": {
+     "body": 2640,
+     "steering": 248,
+     "wheel_fr": 376,
+     "wheel_fl": 376,
+     "wheel_rr": 376,
+     "wheel_rl": 376
+    }
+   },
+   "targets": [
+    "blink_L",
+    "brow_up_L",
+    "brow_down_L",
+    "blink_R",
+    "brow_up_R",
+    "brow_down_R",
+    "look_left",
+    "look_right",
+    "look_up",
+    "look_down",
+    "eyes_squint",
+    "eyes_wide",
+    "eyes_happy",
+    "lids_half",
+    "lids_narrow",
+    "lids_sad",
+    "cheek_raise",
+    "brow_inner_up",
+    "brow_inner_down",
+    "brow_angry",
+    "brow_sad",
+    "mouth_open",
+    "smile",
+    "frown",
+    "mouth_flat",
+    "mouth_smirk",
+    "mouth_corners_down",
+    "mouth_laugh",
+    "mouth_clench",
+    "expr_confident",
+    "expr_excited",
+    "expr_sad",
+    "expr_angry",
+    "expr_thinking",
+    "expr_concerned",
+    "corr_elbow_L",
+    "corr_elbow_R",
+    "corr_knee_L",
+    "corr_knee_R",
+    "corr_hip_L",
+    "corr_hip_R"
+   ],
+   "clips": {
+    "drive_idle": 4.0667,
+    "accelerate": 0.8,
+    "steer_left": 0.6,
+    "steer_right": 0.6,
+    "brake": 0.8,
+    "drift_left": 2.0333,
+    "drift_right": 2.0333,
+    "bump_left": 0.7,
+    "bump_right": 0.7,
+    "jump_airborne": 1.0,
+    "jump_landing": 0.6667,
+    "boost": 2.0333,
+    "reverse": 2.0333,
+    "seated_victory": 2.6,
+    "seated_defeat": 3.0,
+    "seated_frustration": 2.2,
+    "seated_pre_race": 4.0667,
+    "standing_idle": 4.0667,
+    "victory_podium": 5.75,
+    "victory_jubilation": 4.85,
+    "victory_idle": 4.0667,
+    "defeat": 4.55,
+    "defeat_idle": 4.0667,
+    "angry_reaction": 2.95,
+    "character_select": 4.2
+   },
+   "wheels": {
+    "wheel_fr": [
+     -0.61,
+     0.2,
+     0.56
+    ],
+    "wheel_fl": [
+     0.61,
+     0.2,
+     0.56
+    ],
+    "wheel_rr": [
+     -0.57,
+     0.245,
+     -0.49
+    ],
+    "wheel_rl": [
+     0.57,
+     0.245,
+     -0.49
+    ]
+   },
+   "steer": {
+    "lock": 20.0,
+    "left": [
+     0.0,
+     0.2977,
+     0.3344,
+     0.3564,
+     0.3784,
+     0.398,
+     0.4154,
+     0.4328,
+     0.4501,
+     0.4672,
+     0.4843,
+     0.5016,
+     0.5222,
+     0.5428,
+     0.5679,
+     0.6005,
+     0.7222
+    ],
+    "right": [
+     0.0,
+     0.364,
+     0.3993,
+     0.423,
+     0.4462,
+     0.4641,
+     0.482,
+     0.4999,
+     0.5168,
+     0.5337,
+     0.5506,
+     0.5693,
+     0.5887,
+     0.6082,
+     0.6357,
+     0.6645,
+     0.7778
+    ]
+   }
+  },
+  "leo_cruz": {
+   "kart": "latin_pop_kart",
+   "source": {
+    "driver": "09-leo-cruz/exports/leo_cruz_driver.glb",
+    "driver_sha256": "dc8ee546741c2dd83d3a42648e936c345b795f8698fac179bf4acc42967db042",
+    "kart": "09-leo-cruz/exports/leo_cruz_kart.glb",
+    "kart_sha256": "656ebd42b4c4ec65759cc17ab640b63d6b5dd6e22d9396285369d2d0a1c4e71b"
+   },
+   "driver_mesh": {
+    "triangles": 9165,
+    "second_side": 1083,
+    "joints": 47,
+    "targets": 42,
+    "parts": {
+     "body": {
+      "triangles": 9416,
+      "vertices": 17832
+     },
+     "face": {
+      "triangles": 832,
+      "vertices": 1592
+     }
+    }
+   },
+   "kart_mesh": {
+    "triangles": 5072,
+    "parts": {
+     "body": 3124,
+     "steering": 236,
+     "wheel_fr": 428,
+     "wheel_fl": 428,
+     "wheel_rr": 428,
+     "wheel_rl": 428
+    }
+   },
+   "targets": [
+    "blink_L",
+    "brow_up_L",
+    "brow_down_L",
+    "blink_R",
+    "brow_up_R",
+    "brow_down_R",
+    "look_left",
+    "look_right",
+    "look_up",
+    "look_down",
+    "eyes_squint",
+    "eyes_wide",
+    "eyes_happy",
+    "lids_half",
+    "lids_narrow",
+    "lids_sad",
+    "cheek_raise",
+    "brow_inner_up",
+    "brow_inner_down",
+    "brow_angry",
+    "brow_sad",
+    "mouth_open",
+    "smile",
+    "frown",
+    "mouth_flat",
+    "mouth_smirk",
+    "mouth_corners_down",
+    "mouth_laugh",
+    "mouth_clench",
+    "expr_confident",
+    "expr_excited",
+    "expr_thinking",
+    "expr_concerned",
+    "expr_angry",
+    "expr_surprised",
+    "expr_sad",
+    "corr_elbow_L",
+    "corr_elbow_R",
+    "corr_knee_L",
+    "corr_knee_R",
+    "corr_hip_L",
+    "corr_hip_R"
+   ],
+   "clips": {
+    "drive_idle": 5.1,
+    "accelerate": 0.8,
+    "steer_left": 0.6,
+    "steer_right": 0.6,
+    "brake": 0.8,
+    "drift_left": 2.55,
+    "drift_right": 2.55,
+    "bump_left": 0.7,
+    "bump_right": 0.7,
+    "jump_airborne": 1.0,
+    "jump_landing": 0.8,
+    "boost": 2.55,
+    "reverse": 2.55,
+    "seated_victory": 3.1,
+    "seated_defeat": 3.0,
+    "seated_frustration": 2.2,
+    "seated_pre_race": 5.1,
+    "standing_idle": 5.1,
+    "victory_podium": 7.95,
+    "victory_jubilation": 4.4,
+    "victory_idle": 5.1,
+    "defeat": 6.3,
+    "defeat_idle": 5.1,
+    "angry_reaction": 2.95,
+    "character_select": 5.0667
+   },
+   "wheels": {
+    "wheel_fr": [
+     -0.5183,
+     0.2352,
+     0.6335
+    ],
+    "wheel_fl": [
+     0.5183,
+     0.2352,
+     0.6335
+    ],
+    "wheel_rr": [
+     -0.5231,
+     0.2544,
+     -0.6335
+    ],
+    "wheel_rl": [
+     0.5231,
+     0.2544,
+     -0.6335
+    ]
+   },
+   "steer": {
+    "lock": 20.0,
+    "left": [
+     0.0,
+     0.1797,
+     0.2032,
+     0.2252,
+     0.2406,
+     0.256,
+     0.2715,
+     0.2861,
+     0.3001,
+     0.3141,
+     0.3282,
+     0.3436,
+     0.3598,
+     0.376,
+     0.3946,
+     0.4224,
+     0.5
+    ],
+    "right": [
+     0.0,
+     0.1797,
+     0.2032,
+     0.2252,
+     0.2406,
+     0.256,
+     0.2715,
+     0.2861,
+     0.3001,
+     0.3141,
+     0.3282,
+     0.3436,
+     0.3598,
+     0.376,
+     0.3946,
+     0.4224,
+     0.5
+    ]
+   }
+  },
+  "sage_chen": {
+   "kart": "lofi_kart",
+   "source": {
+    "driver": "10-sage-chen/exports/sage_chen_driver.glb",
+    "driver_sha256": "ea3072ecb946bc8a53add3007f138941b438900ae28c330f58ff961438084448",
+    "kart": "10-sage-chen/exports/sage_chen_kart.glb",
+    "kart_sha256": "dfb279445956a175f3a0b20fa66685fc83391d3374f96d2a22033779ba5b06fd"
+   },
+   "driver_mesh": {
+    "triangles": 6821,
+    "second_side": 751,
+    "joints": 50,
+    "targets": 48,
+    "parts": {
+     "body": {
+      "triangles": 6441,
+      "vertices": 12197
+     },
+     "face": {
+      "triangles": 1131,
+      "vertices": 2290
+     }
+    }
+   },
+   "kart_mesh": {
+    "triangles": 6258,
+    "parts": {
+     "body": 4562,
+     "steering": 176,
+     "wheel_fr": 380,
+     "wheel_fl": 380,
+     "wheel_rr": 380,
+     "wheel_rl": 380
+    }
+   },
+   "targets": [
+    "blink_L",
+    "brow_up_L",
+    "brow_down_L",
+    "blink_R",
+    "brow_up_R",
+    "brow_down_R",
+    "look_left",
+    "look_right",
+    "look_up",
+    "look_down",
+    "eyes_squint",
+    "eyes_wide",
+    "eyes_happy",
+    "lids_half",
+    "lids_narrow",
+    "lids_sad",
+    "cheek_raise",
+    "brow_inner_up",
+    "brow_inner_down",
+    "brow_angry",
+    "brow_sad",
+    "mouth_open",
+    "smile",
+    "frown",
+    "mouth_flat",
+    "mouth_smirk",
+    "mouth_corners_down",
+    "mouth_laugh",
+    "mouth_clench",
+    "expr_calm",
+    "expr_confident",
+    "expr_confident_open",
+    "expr_determined",
+    "expr_focused",
+    "expr_surprised",
+    "expr_thinking",
+    "expr_excited",
+    "expr_sad",
+    "expr_angry",
+    "corr_elbow_L",
+    "corr_elbow_R",
+    "corr_knee_L",
+    "corr_knee_R",
+    "corr_hip_L",
+    "corr_hip_R",
+    "corr_seat",
+    "corr_grip_L",
+    "corr_grip_R"
+   ],
+   "clips": {
+    "drive_idle": 6.15,
+    "accelerate": 0.9,
+    "steer_left": 0.6667,
+    "steer_right": 0.6667,
+    "brake": 0.9,
+    "drift_left": 3.0833,
+    "drift_right": 3.0833,
+    "bump_left": 0.7,
+    "bump_right": 0.7,
+    "jump_airborne": 0.9,
+    "jump_landing": 0.8,
+    "boost": 3.0833,
+    "reverse": 3.0833,
+    "seated_victory": 3.1,
+    "seated_defeat": 3.4,
+    "seated_frustration": 2.3,
+    "seated_pre_race": 6.15,
+    "standing_idle": 6.15,
+    "victory_podium": 8.9,
+    "victory_jubilation": 5.6,
+    "victory_idle": 6.15,
+    "defeat": 6.3,
+    "defeat_idle": 6.15,
+    "angry_reaction": 3.3167,
+    "character_select": 7.5
+   },
+   "wheels": {
+    "wheel_fr": [
+     -0.7516,
+     0.2781,
+     0.6877
+    ],
+    "wheel_fl": [
+     0.7516,
+     0.2781,
+     0.6877
+    ],
+    "wheel_rr": [
+     -0.7272,
+     0.2894,
+     -0.6765
+    ],
+    "wheel_rl": [
+     0.7272,
+     0.2894,
+     -0.6765
+    ]
+   },
+   "steer": {
+    "lock": 20.0,
+    "left": [
+     0.0,
+     0.2393,
+     0.2682,
+     0.2916,
+     0.3107,
+     0.3275,
+     0.3442,
+     0.3599,
+     0.375,
+     0.3901,
+     0.4058,
+     0.4225,
+     0.4393,
+     0.4584,
+     0.4818,
+     0.5107,
+     0.65
+    ],
+    "right": [
+     0.0,
+     0.2886,
+     0.3177,
+     0.341,
+     0.3603,
+     0.377,
+     0.3937,
+     0.4094,
+     0.4245,
+     0.4396,
+     0.4553,
+     0.472,
+     0.4888,
+     0.5078,
+     0.5313,
+     0.5601,
+     0.65
+    ]
+   }
+  },
+  "valen_koa": {
+   "kart": "percussion_kart",
+   "source": {
+    "driver": "11-valen-koa/exports/valen_koa_driver.glb",
+    "driver_sha256": "0059d0dfd0411ba24115786e0e8b1bdbb151a88e2b0214b69f7dd8819a61ceb5",
+    "kart": "11-valen-koa/exports/valen_koa_kart.glb",
+    "kart_sha256": "e0490f6eb13ffcde913945aa09c9b5b56e9125e149ed5e132b451919ee11be0b"
+   },
+   "driver_mesh": {
+    "triangles": 10007,
+    "second_side": 1357,
+    "joints": 50,
+    "targets": 42,
+    "parts": {
+     "body": {
+      "triangles": 8965,
+      "vertices": 17092
+     },
+     "face": {
+      "triangles": 2399,
+      "vertices": 4590
+     }
+    }
+   },
+   "kart_mesh": {
+    "triangles": 3802,
+    "parts": {
+     "body": 2110,
+     "steering": 248,
+     "wheel_fr": 372,
+     "wheel_fl": 372,
+     "wheel_rr": 372,
+     "wheel_rl": 372
+    }
+   },
+   "targets": [
+    "blink_L",
+    "brow_up_L",
+    "brow_down_L",
+    "blink_R",
+    "brow_up_R",
+    "brow_down_R",
+    "look_left",
+    "look_right",
+    "look_up",
+    "look_down",
+    "eyes_squint",
+    "eyes_wide",
+    "eyes_happy",
+    "lids_half",
+    "lids_narrow",
+    "lids_sad",
+    "cheek_raise",
+    "brow_inner_up",
+    "brow_inner_down",
+    "brow_angry",
+    "brow_sad",
+    "mouth_open",
+    "smile",
+    "frown",
+    "mouth_flat",
+    "mouth_smirk",
+    "mouth_corners_down",
+    "mouth_laugh",
+    "mouth_clench",
+    "expr_focused",
+    "expr_confident",
+    "expr_excited",
+    "expr_excited_open",
+    "expr_sad",
+    "expr_angry",
+    "expr_calm",
+    "corr_elbow_L",
+    "corr_elbow_R",
+    "corr_knee_L",
+    "corr_knee_R",
+    "corr_hip_L",
+    "corr_hip_R"
+   ],
+   "clips": {
+    "drive_idle": 4.45,
+    "accelerate": 0.9,
+    "steer_left": 0.6667,
+    "steer_right": 0.6667,
+    "brake": 0.9,
+    "drift_left": 2.2167,
+    "drift_right": 2.2167,
+    "bump_left": 0.7,
+    "bump_right": 0.7,
+    "jump_airborne": 0.9,
+    "jump_landing": 0.8,
+    "boost": 2.2167,
+    "reverse": 2.2167,
+    "seated_victory": 3.6,
+    "seated_defeat": 3.6,
+    "seated_frustration": 2.4,
+    "seated_pre_race": 4.45,
+    "standing_idle": 4.45,
+    "victory_podium": 8.7667,
+    "victory_jubilation": 6.0333,
+    "victory_idle": 4.45,
+    "defeat": 8.6,
+    "defeat_idle": 4.45,
+    "angry_reaction": 3.5,
+    "character_select": 6.5167
+   },
+   "wheels": {
+    "wheel_fr": [
+     -0.645,
+     0.235,
+     0.72
+    ],
+    "wheel_fl": [
+     0.645,
+     0.235,
+     0.72
+    ],
+    "wheel_rr": [
+     -0.635,
+     0.25,
+     -0.555
+    ],
+    "wheel_rl": [
+     0.635,
+     0.25,
+     -0.555
+    ]
+   },
+   "steer": {
+    "lock": 20.0,
+    "left": [
+     0.0,
+     0.1723,
+     0.207,
+     0.2302,
+     0.2527,
+     0.2706,
+     0.2885,
+     0.3059,
+     0.3225,
+     0.3391,
+     0.3563,
+     0.3745,
+     0.3927,
+     0.4145,
+     0.4387,
+     0.4727,
+     0.55
+    ],
+    "right": [
+     0.0,
+     0.2218,
+     0.2566,
+     0.2797,
+     0.3022,
+     0.3201,
+     0.338,
+     0.3554,
+     0.372,
+     0.3887,
+     0.4058,
+     0.424,
+     0.4423,
+     0.464,
+     0.4882,
+     0.5222,
+     0.6
+    ]
+   }
+  },
+  "imani_reed": {
+   "kart": "neo_soul_kart",
+   "source": {
+    "driver": "12-imani-reed/exports/imani_reed_driver.glb",
+    "driver_sha256": "3d518c0a35c57f373491cd16692c14211da0eeeff1bf396912a482e8347e152e",
+    "kart": "12-imani-reed/exports/imani_reed_kart.glb",
+    "kart_sha256": "b1107b8da9c50dc3faf187f9bc9019341c3b2b0ee1cd98bb280dcd7b502727b9"
+   },
+   "driver_mesh": {
+    "triangles": 10673,
+    "second_side": 975,
+    "joints": 60,
+    "targets": 45,
+    "parts": {
+     "body": {
+      "triangles": 10309,
+      "vertices": 19360
+     },
+     "face": {
+      "triangles": 1339,
+      "vertices": 2765
+     }
+    }
+   },
+   "kart_mesh": {
+    "triangles": 3476,
+    "parts": {
+     "body": 1596,
+     "steering": 248,
+     "wheel_fr": 408,
+     "wheel_fl": 408,
+     "wheel_rr": 408,
+     "wheel_rl": 408
+    }
+   },
+   "targets": [
+    "blink_L",
+    "blink_R",
+    "eyes_squint",
+    "eyes_wide",
+    "eyes_happy",
+    "lids_half",
+    "lids_narrow",
+    "lids_sad",
+    "cheek_raise",
+    "brow_up_L",
+    "brow_up_R",
+    "brow_down_L",
+    "brow_down_R",
+    "brow_inner_up",
+    "brow_inner_down",
+    "brow_angry",
+    "brow_sad",
+    "mouth_open",
+    "smile",
+    "frown",
+    "mouth_flat",
+    "mouth_smirk",
+    "mouth_corners_down",
+    "mouth_laugh",
+    "mouth_snarl",
+    "eyes_arch",
+    "mouth_clench",
+    "expr_confident",
+    "expr_excited",
+    "expr_victory",
+    "expr_sad",
+    "expr_angry",
+    "look_L",
+    "look_R",
+    "look_U",
+    "look_D",
+    "corr_elbow_L",
+    "corr_elbow_R",
+    "corr_knee_L",
+    "corr_knee_R",
+    "corr_hip_L",
+    "corr_hip_R",
+    "corr_grip",
+    "corr_seat",
+    "corr_grip_free_R"
+   ],
+   "clips": {
+    "drive_idle": 5.2167,
+    "accelerate": 0.8,
+    "steer_left": 0.6,
+    "steer_right": 0.6,
+    "brake": 0.8,
+    "drift_left": 2.6167,
+    "drift_right": 2.6167,
+    "bump_left": 0.7,
+    "bump_right": 0.7,
+    "jump_airborne": 0.9,
+    "jump_landing": 0.7,
+    "boost": 2.6167,
+    "reverse": 2.6167,
+    "seated_victory": 3.0,
+    "seated_defeat": 3.0,
+    "seated_frustration": 2.0833,
+    "seated_pre_race": 2.6167,
+    "standing_idle": 5.2167,
+    "victory_podium": 4.7,
+    "victory_jubilation": 3.2667,
+    "victory_idle": 5.2167,
+    "defeat": 3.9167,
+    "defeat_idle": 5.2167,
+    "angry_reaction": 2.0833,
+    "character_select": 3.0
+   },
+   "wheels": {
+    "wheel_fr": [
+     -0.59,
+     0.23,
+     0.575
+    ],
+    "wheel_fl": [
+     0.59,
+     0.23,
+     0.575
+    ],
+    "wheel_rr": [
+     -0.6,
+     0.25,
+     -0.575
+    ],
+    "wheel_rl": [
+     0.6,
+     0.25,
+     -0.575
+    ]
+   },
+   "steer": {
+    "lock": 20.0,
+    "left": [
+     0.0,
+     0.2328,
+     0.2654,
+     0.2906,
+     0.3111,
+     0.3317,
+     0.3491,
+     0.3661,
+     0.3832,
+     0.4005,
+     0.4179,
+     0.4353,
+     0.4549,
+     0.4769,
+     0.4989,
+     0.5357,
+     0.7222
+    ],
+    "right": [
+     0.0,
+     0.2328,
+     0.2654,
+     0.2906,
+     0.3111,
+     0.3317,
+     0.3491,
+     0.3661,
+     0.3832,
+     0.4005,
+     0.4179,
+     0.4353,
+     0.4549,
+     0.4769,
+     0.4989,
+     0.5357,
+     0.7222
+    ]
+   }
+  }
+ },
+ "about": "Written by tools/asset_import/forma_racers.py: the approved exports each driver and kart was built from, and what they contain."
+}

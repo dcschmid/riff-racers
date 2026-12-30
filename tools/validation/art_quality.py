@@ -11,6 +11,8 @@ except ImportError:
 
 ROOT = Path(__file__).resolve().parents[2]
 CODES = (0, .25, .375, .5, .625, .75, 1)
+SLOTS = ('Surface', 'SurfaceFace')        # opaque material slots: the shared surface and the morphing face of a driver
+GLASS = 'Glass'                           # the one see-through slot: spectacle lenses (game/render/driver_glass.material)
 
 
 def inspect(path, category='environment', lod=0, require_rig=False, textured=False):
@@ -46,6 +48,8 @@ def inspect(path, category='environment', lod=0, require_rig=False, textured=Fal
     for mesh in meshes:
         for p in mesh['primitives']:
             attrs = p['attributes']; accessors = doc['accessors']
+            if clips and p.get('targets') and 'COLOR_0' not in attrs and 'material' not in p:
+                continue                  # a clip's stand-in for the driver's face: it only names the mesh whose morph weights the clip animates
             if not {'POSITION', 'NORMAL', 'COLOR_0'} <= set(attrs):
                 raise ValueError('Missing runtime position, normal or surface colors')
             count = accessors[attrs['POSITION']]['count']
@@ -66,7 +70,7 @@ def inspect(path, category='environment', lod=0, require_rig=False, textured=Fal
             if not 0<=p.get('material',-1)<len(doc.get('materials',[])):
                 raise ValueError('Missing runtime material')
             mat = doc['materials'][p['material']]
-            if mat.get('name') != 'Surface' or mat.get('alphaMode', 'OPAQUE') != 'OPAQUE':
+            if mat.get('name') != GLASS and (mat.get('name') not in SLOTS or mat.get('alphaMode', 'OPAQUE') != 'OPAQUE'):
                 raise ValueError('Runtime Surface binding must be opaque')
             texture_use=any('Texture' in k for k in mat.get('pbrMetallicRoughness', {})) or any('Texture' in k for k in mat)
             if texture_use:
@@ -108,11 +112,13 @@ def inspect(path, category='environment', lod=0, require_rig=False, textured=Fal
         if not animation.get('channels'): raise ValueError('Animation has no channels')
         for channel in animation['channels']:
             if not 0 <= channel['target']['node'] < len(doc['nodes']): raise ValueError('Invalid animation target')
-        for sampler in animation['samplers']:
+        weights = {c['sampler']: len(meshes[doc['nodes'][c['target']['node']]['mesh']]['primitives'][0].get('targets', []))
+                   for c in animation['channels'] if c['target']['path'] == 'weights'}
+        for index, sampler in enumerate(animation['samplers']):
             times = [row[0] for row in asset.values(sampler['input'])]
             if len(times) < 2 or any(b <= a for a,b in zip(times,times[1:])):
                 raise ValueError('Animation requires increasing times and nonzero duration')
-            multiplier=3 if sampler.get('interpolation')=='CUBICSPLINE' else 1
+            multiplier=(3 if sampler.get('interpolation')=='CUBICSPLINE' else 1)*weights.get(index, 1)
             if doc['accessors'][sampler['output']]['count']!=len(times)*multiplier:
                 raise ValueError('Animation key/value count mismatch')
     report = guidance(category, triangles, lod) if meshes else dict(triangles=0, warnings=[])
@@ -141,6 +147,11 @@ def check_lods(manifest, root=ROOT):
     return [inspect(p, e['category'], e['level'], require_rig=e.get('require_rig', False)) for p,e in zip(paths,entries)]
 
 
+def face_targets(doc):
+    """{mesh node name: number of morph targets}"""
+    return {n.get('name'): len(p['targets']) for n in doc['nodes'] if 'mesh' in n for p in doc['meshes'][n['mesh']]['primitives'] if p.get('targets')}
+
+
 def check_driver_clips(mesh, clips, required):
     asset=GLB(mesh);doc=asset.doc
     joints={doc['nodes'][i].get('name') for skin in doc.get('skins', []) for i in skin['joints']}
@@ -148,10 +159,11 @@ def check_driver_clips(mesh, clips, required):
     if not set(required)<=set(clips):raise ValueError('Missing required driver clips')
     def hierarchy(d):
         return {d['nodes'][c].get('name'):n.get('name') for n in d['nodes'] for c in n.get('children', [])}
-    parent=hierarchy(doc)
+    parent=hierarchy(doc);faces=face_targets(doc)
     for name,path in clips.items():
         report=inspect(path);clip=GLB(path).doc;nodes={n.get('name') for n in clip['nodes']}
         if len(report['animations'])!=1 or not joints<=nodes:raise ValueError('Clip is missing driver bones: '+name)
+        if any(faces.get(n)!=count for n,count in face_targets(clip).items()):raise ValueError('Clip animates another face: '+name)
         cp=hierarchy(clip)
         if any(parent.get(n) in joints and cp.get(n)!=parent[n] for n in joints):
             raise ValueError('Clip hierarchy differs from driver: '+name)

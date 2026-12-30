@@ -7,18 +7,17 @@ M.SLOT={{x=0,y=.98,z=0,turn=0},{x=-2.1,y=.65,z=0,turn=.28},{x=2.1,y=.43,z=0,turn
 -- A player who is not on the podium stands apart on the stage floor right of the third step (the left column holds the text card;
 -- x must stay inside the frame: about +/-3.8 m at that depth).
 M.OUTSIDE={x=3.75,y=0,z=-.3,turn=-.4}
--- Own clips only. The rigs' `victory_small` / `defeat` / `garage_idle` clips are SEATED (kart pose) and look wrong on a podium, so the
--- standing set is stand_idle + victory_stand(+hold). A dejected finish has no standing clip: it is the idle pose played slowly,
--- turned away and leaning (see podium_scene); a real standing defeat clip would need new authoring in Blender.
+-- Own standing clips only: an intro that plays once and the loop it ends in (docs/forma-racers.md).
 local PERFORMANCE={
-    winner={"victory_stand","victory_stand_hold"},
-    cheer={"victory_stand_hold","victory_stand_hold"},
-    proud={"stand_idle","stand_idle"},
-    gutted={"stand_idle","stand_idle"},
+    winner={"victory_jubilation","victory_idle"},
+    cheer={"victory_idle","victory_idle"},
+    proud={"standing_idle","standing_idle"},
+    gutted={"defeat","defeat_idle"},
+    angry={"angry_reaction","standing_idle"},
 }
--- Which performance a result earns. Only an honest finish earns a cheer; a DNF/DSQ stands gutted.
+-- Which performance a result earns. Only an honest finish earns a cheer; a DNF/DSQ is angry about it.
 function M.performance(place,status)
-    if status~="finished" then return "gutted" end
+    if status~="finished" then return "angry" end
     if place==1 then return "winner" elseif place<=3 then return "cheer" end
     return place<=6 and "proud" or "gutted"
 end

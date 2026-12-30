@@ -5,18 +5,25 @@ local build=require "game.core.build_info"
 local tyres=require "game.core.racers.tyres"
 local material=require "game.core.track.material"
 local pit_service=require "game.core.racers.pit_service"
-local pedal_curve=require "game.core.racers.pedal_curve"
 local scratch=require "game.core.scratch"
 local rotation=scratch.rotation            -- (yaw, pitch, roll): one reused rotation, only as the argument of the next engine call
 local M={}
-local REPLAY_BASE={drive_idle=true,drive_left=true,drive_right=true,drive_accel=true,drive_brake=true,drive_hit=true,
-    garage_idle=true,victory=true,defeat=true,stand_idle=true}
 local function model(id) return msg.url(nil,id,"model") end
--- Animated drivers (`animated` in racers.json) play their baked clips; `driver_motion` decides when a clip (re)starts.
+local KNOWN={}
+for _,clip in pairs(driver_motion.CLIP) do KNOWN[clip]=true end
+-- Driver and kart play their baked clips together: `driver_motion` decides when a clip (re)starts, the kart follows in the same frame.
 -- The rate is always passed: the model property would otherwise keep a character reaction's rate for the next clip.
-local function play(id,clip,review_loop,rate)
-    local mode=(review_loop or driver_motion.LOOPING[clip]) and go.PLAYBACK_LOOP_FORWARD or go.PLAYBACK_ONCE_FORWARD
-    _G.model.play_anim(model(id),clip,mode,{blend_duration=driver_motion.BLEND[clip],playback_rate=rate or 1})
+-- Every clip plays as a loop, one-shots included: `driver_motion` leaves them just before their end. Defold would show the bind pose after a clip played once.
+local function play(visual,clip,rate,blend)
+    local options={blend_duration=blend or driver_motion.BLEND[clip],playback_rate=rate or 1}
+    _G.model.play_anim(visual.driver_url,clip,go.PLAYBACK_LOOP_FORWARD,options)
+    _G.model.play_anim(visual.kart_url,driver_motion.kart_clip(clip),go.PLAYBACK_LOOP_FORWARD,options)
+end
+local function set_cursor(visual,cursor)
+    if visual.cursor==cursor then return end
+    visual.cursor=cursor
+    go.set(visual.driver_url,"cursor",cursor)
+    go.set(visual.kart_url,"cursor",cursor)
 end
 -- Character reactions (game/core/reactions): created on the first step of a race (so headless races never load them), fed to the driver clips through one sink.
 local function reactions_sink(state)
@@ -44,37 +51,35 @@ local function listen(state,session)
     state.bus=session.bus
     local function motion(data) local visual=state.entries[data.driver_id];return visual and visual.motion end
     events.on(session.bus,"wall_contact",function(data)
-        local m=motion(data);if m then driver_motion.wall_contact(m,data.impact_speed) end
-    end)
-    -- The hand brake is the drift button: a driver with the optional lever clip pulls the lever as the drift starts.
-    events.on(session.bus,"drift_start",function(data)
-        local m=motion(data);if m then driver_motion.handbrake(m) end
+        local m,k=motion(data),session.karts[data.driver_id]
+        -- the normal points from the wall to the kart, so the wall stands on its other side
+        if m then driver_motion.wall_contact(m,data.impact_speed,k and data.nx and driver_motion.side_of(k,{x=k.x-data.nx,z=k.z-data.nz}) or nil) end
     end)
     events.on(session.bus,"significant_collision",function(data)
         local m=motion(data)
         if not m then return end
-        -- The other kart's side lets an optional impact clip lean away from it; the bump logic itself decides who was rammed (severity against closing speed).
+        -- The other kart's side picks the impact clip; the bump logic itself decides who was rammed (severity against closing speed).
         local side=data.kind=="kart" and data.other_id and driver_motion.side_of(session.karts[data.driver_id],session.karts[data.other_id]) or nil
         driver_motion.kart_collision(m,data.severity,side)
-        driver_motion.rival_bump(m,data,side)
+        driver_motion.rival_bump(m,data)
     end)
 end
 local function animate(visual,race_driver,kart,dt,phase,field,session,index)
+    local motion=visual.motion
     local clip,restart
     if visual.review_clip then
-        clip,restart=driver_motion.present(visual.motion,visual.review_clip)
+        clip,restart=driver_motion.present(motion,visual.review_clip)
     elseif race_driver and race_driver.finished then
-        local reacted=session and require("game.core.reactions.controller").finish_clip(session,index,visual.motion.extra_clips,field)
-        clip,restart=driver_motion.present_result(visual.motion,dt,reacted or driver_motion.result_clip(race_driver.position,nil,visual.motion.extra_clips,field))
-    else
-        clip,restart=driver_motion.step(visual.motion,dt,kart.speed or 0,kart.visual_steer or 0,
-            {phase=phase,grounded=kart.grounded,boosted=(kart.boost_time or 0)>0,drifting=kart.drifting})
+        local reacted=session and require("game.core.reactions.controller").finish_clip(session,index,motion.extra_clips,field)
+        clip,restart=driver_motion.present_result(motion,dt,reacted or driver_motion.result_clip(race_driver.position,nil,motion.extra_clips,field))
     end
-    if restart then
-        play(visual.driver,clip,visual.review_loop,visual.motion.play_rate)
-        -- the optional pedals follow the clip from the frame it (re)starts (docs/kart-pedals-and-calipers.md)
-        if visual.pedals then visual.pedals.time=0 end
+    if not clip then
+        local context=visual.context
+        context.phase,context.grounded,context.boosted,context.drifting=phase,kart.grounded,(kart.boost_time or 0)>0,kart.drifting
+        clip,restart=driver_motion.step(motion,dt,kart.speed or 0,kart.visual_steer or 0,context)
     end
+    if restart then play(visual,clip,motion.play_rate,motion.blend);visual.cursor=nil end
+    if motion.cursor then set_cursor(visual,motion.cursor) end
 end
 -- Cosmetic weight transfer: the body squats under acceleration and dives under braking. The pitch is smoothed from the speed change and only ever
 -- added to the controller's own slope pitch by the caller (`M.pitch`), so the physics and the chase camera never see it. Airborne karts level out.
@@ -139,123 +144,48 @@ end
 function M.new(fog,entries,human_count)
     local state={objects={},entries={},spin={}}
     local review_clip=build.dev_config("racing.review_clip","")
-    local review_loop=build.dev_config("racing.review_loop","")=="1"
     if review_clip~="" then
-        local known=false
-        for _,clip in pairs(driver_motion.CLIP) do if clip==review_clip then known=true end end
-        assert(known,"Unknown review clip: "..review_clip)
+        assert(KNOWN[review_clip],"Unknown review clip: "..review_clip)
     end
     for i,entry in ipairs(entries or definitions.data.entries) do
         local driver,kart=definitions.resolve(entry)
         local root=factory.create(kart.factory,vmath.vector3(),nil,{driver_id=i})
         local body=factory.create(driver.factory)
         go.set_parent(body,root,false)
-        -- A kart may be shown larger or smaller than it was modelled (`scale`, racers.json). Scaling is done on the game objects (the engine ignores
-        -- the component scale of a model inside a prototype): every part is scaled by its own object and the anchors measured in the model's space are
-        -- multiplied here; the ground stays at -.28. The kart's own object carries the collision shape and the race script and stays at scale 1, so a
-        -- scaled kart shows its body as a separate object (`body_factory`); its own prototype then has no model component (the model count is unchanged).
+        -- The kart's own object carries the collision shape and the race script; its body model, with the clips and the steering bones, is an object of its own
+        -- (`body_factory`). A kart may be shown larger or smaller than it was modelled (`scale`, racers.json): every part is scaled by its own object (the engine
+        -- ignores the component scale of a model inside a prototype) and the anchors measured in the model's space are multiplied here; the ground stays at -.28.
         local scale=kart.scale or 1
         local function scaled(id) if scale~=1 then go.set_scale(scale,id) end end
-        local shell
-        if kart.body_factory then
-            shell=factory.create(kart.body_factory)
-            go.set_parent(shell,root,false)
-            go.set_position(vmath.vector3(0,-.28,0),shell)
-            scaled(shell)
-        end
+        local shell=factory.create(kart.body_factory)
+        go.set_parent(shell,root,false)
+        go.set_position(vmath.vector3(0,-.28,0),shell)
+        scaled(shell)
         local seat=kart.seat
         go.set_position(vmath.vector3(seat[1]*scale,seat[2]*scale-.28,seat[3]*scale),body)
         -- The driver's own scale (driver_assets) is set on its game object: the component scale of a skinned, animated model is ignored by the engine.
         if driver.scale and driver.scale~=1 then go.set_scale(driver.scale,body) end
-        go.set(model(shell or root),"fog_color",fog); go.set(model(body),"fog_color",fog)
+        go.set(model(shell),"fog_color",fog); go.set(model(body),"fog_color",fog)
         local wheels={}
-        -- Every kart brings its own wheel model and radius (the shared wheel went with the old karts on 2026-11-10).
-        -- A kart with smaller front tyres also names `front_wheel_factory` / `front_wheel_radius` (wheels 1-2 are the front pair).
-        local wheel_factory=assert(kart.wheel_factory,"a kart needs its own wheel_factory")
+        -- Every kart brings its own four wheel models (order of `wheels`: front right -x, front left, rear right, rear left).
         for j,p in ipairs(kart.wheels) do
-            local wheel=factory.create(j<=2 and kart.front_wheel_factory or wheel_factory)
+            local wheel=factory.create(kart.wheel_factories[j])
             go.set_parent(wheel,root,false)
             go.set_position(vmath.vector3(p[1]*scale,p[2]*scale-.28,p[3]*scale),wheel)
             scaled(wheel)
             go.set(model(wheel),"fog_color",fog)
             wheels[j]=wheel
         end
-        -- Optional turning steering wheel: its own model on a pivot tilted about X; it turns about its local Y axis.
-        local steering
-        if kart.steering_wheel then
-            local s=kart.steering_wheel
-            local id=factory.create(s.factory)
-            go.set_parent(id,root,false)
-            go.set_position(vmath.vector3(s.position[1]*scale,s.position[2]*scale-.28,s.position[3]*scale),id)
-            scaled(id)
-            go.set(model(id),"fog_color",fog)
-            steering={id=id,tilt=vmath.quat_rotation_x(math.rad(s.tilt or 0)),max=math.rad(s.max_angle or 45)}
-            go.set_rotation(steering.tilt,id)
-        end
-        -- Optional hand brake lever: its own model with the origin on the hinge, swung about X while the driver's pull clip plays.
-        -- `curve` holds the lever angle in degrees per frame of that clip (sampled from the Blender action at `fps`).
-        local lever
-        if kart.handbrake_lever then
-            local l=kart.handbrake_lever
-            local id=factory.create(l.factory)
-            go.set_parent(id,root,false)
-            go.set_position(vmath.vector3(l.position[1]*scale,l.position[2]*scale-.28,l.position[3]*scale),id)
-            scaled(id)
-            go.set(model(id),"fog_color",fog)
-            lever={id=id,curve=l.curve,fps=l.fps or 30,time=0}
-        end
-        -- Optional pedals: one symmetric model per pedal with the origin on the hinge; each tips about X while the driver's foot presses it.
-        -- `curves[clip]` holds the angle in degrees per frame of that clip (sampled from the Blender action at `fps`); see game/core/racers/pedal_curve.lua.
-        local pedals
-        if kart.pedals then
-            local p=kart.pedals
-            pedals={curves=p.curves or {},fps=p.fps or 30,time=0}
-            for _,name in ipairs({"brake","gas"}) do
-                local at=p[name]
-                if at then
-                    local id=factory.create(p.factory)
-                    go.set_parent(id,root,false)
-                    go.set_position(vmath.vector3(at.position[1]*scale,at.position[2]*scale-.28,at.position[3]*scale),id)
-                    scaled(id)
-                    go.set(model(id),"fog_color",fog)
-                    pedals[name]={id=id,angle=0}
-                end
-            end
-            -- Followers (pushrod, springs): small parts that move with one pedal, a fraction of its angle (`rotate`) and/or compressed along their axis
-            -- (`compress` per degree). Each is its own model with the origin on its pivot.
-            pedals.followers={}
-            for _,f in ipairs(p.followers or {}) do
-                local id=factory.create(f.factory)
-                go.set_parent(id,root,false)
-                go.set_position(vmath.vector3(f.position[1]*scale,f.position[2]*scale-.28,f.position[3]*scale),id)
-                scaled(id)
-                go.set(model(id),"fog_color",fog)
-                pedals.followers[#pedals.followers+1]={id=id,pedal=f.pedal,rotate=f.rotate or 0,compress=f.compress or 0,angle=0,scale=scale}
-            end
-        end
-        -- Optional front brake calipers: their own models on the front hubs. They steer with the wheel but never spin.
-        local calipers
-        if kart.front_calipers then
-            calipers={}
-            for _,c in ipairs(kart.front_calipers) do
-                local hub=kart.wheels[c.wheel]
-                local id=factory.create(c.factory)
-                go.set_parent(id,root,false)
-                go.set_position(vmath.vector3(hub[1]*scale,hub[2]*scale-.28,hub[3]*scale),id)
-                scaled(id)
-                go.set(model(id),"fog_color",fog)
-                calipers[#calipers+1]=id
-            end
-        end
-        local radius=(kart.wheel_radius or .33)*scale
+        local radius=kart.wheel_radius*scale
         local anchors={}
         for j,p in ipairs(kart.wheels) do anchors[j]={p[1]*scale,p[2]*scale,p[3]*scale} end
-        state.objects[i]=root; state.entries[i]={driver=body,shell=shell,wheels=wheels,radius=radius,front_radius=(kart.front_wheel_radius or kart.wheel_radius or .33)*scale,anchors=anchors,swap=0,compound="dry",kart_scale=scale,wheel_factories={kart.front_wheel_factory or wheel_factory,kart.front_wheel_factory or wheel_factory,wheel_factory,wheel_factory},steering=steering,lever=lever,pedals=pedals,calipers=calipers,tyres=tyres.new(anchors),glow={0,0},heat_vector=vmath.vector4(0,0,0,0),
-            seat={seat[1]*scale,seat[2]*scale-.28,seat[3]*scale},
-            motion=driver.animated and driver_motion.new(driver.motion_clips) or nil}; state.spin[i]=0
+        state.objects[i]=root; state.entries[i]={driver=body,shell=shell,wheels=wheels,radius=radius,front_radius=kart.front_wheel_radius*scale,anchors=anchors,swap=0,compound="dry",kart_scale=scale,
+            wheel_factories=kart.wheel_factories,tyres=tyres.new(anchors),glow={0,0},heat_vector=vmath.vector4(0,0,0,0),
+            driver_url=model(body),kart_url=model(shell),steer_bone=_G.model.get_go(model(shell),"steer_fl"),context={},
+            seat={seat[1]*scale,seat[2]*scale-.28,seat[3]*scale},motion=driver_motion.new(driver.motion_clips,driver.clip_seconds,kart.steer)}
+        state.spin[i]=0
         if i==1 and review_clip~="" then
             state.entries[i].review_clip=review_clip
-            state.entries[i].review_loop=review_loop
         end
     end
     return state
@@ -275,20 +205,9 @@ function M.reset(state)
             end
         end
         tyres.reset(visual.tyres);glow_discs(visual)
-        if visual.lever then visual.lever.time=0;go.set_rotation(vmath.quat_rotation_x(0),visual.lever.id) end
-        if visual.pedals then
-            visual.pedals.time=0
-            for _,name in ipairs({"brake","gas"}) do
-                local p=visual.pedals[name]
-                if p then p.angle=0;go.set_rotation(vmath.quat_rotation_x(0),p.id) end
-            end
-            for _,f in ipairs(visual.pedals.followers) do
-                f.angle=0;go.set_rotation(vmath.quat_rotation_x(0),f.id)
-                if f.compress~=0 then go.set_scale(vmath.vector3(f.scale,f.scale,f.scale),f.id) end
-            end
-        end
-        if visual.calipers then for _,id in ipairs(visual.calipers) do go.set_rotation(vmath.quat_rotation_y(0),id) end end
-        if visual.motion then visual.motion=driver_motion.new(visual.motion.extra_clips);play(visual.driver,driver_motion.CLIP.idle) end
+        visual.motion=driver_motion.new(visual.motion.extra_clips,visual.motion.seconds,visual.motion.steer_table)
+        visual.rewind_clip,visual.cursor=nil,nil
+        play(visual,driver_motion.CLIP.idle)
     end
 end
 function M.step(state,session,dt)
@@ -297,7 +216,8 @@ function M.step(state,session,dt)
         -- freeze or resume clip playback without restarting anything
         state.paused=paused
         for _,visual in ipairs(state.entries) do
-            if visual.motion then go.set(model(visual.driver),"playback_rate",paused and 0 or visual.motion.play_rate or 1) end
+            local rate=paused and 0 or visual.motion.play_rate
+            go.set(visual.driver_url,"playback_rate",rate);go.set(visual.kart_url,"playback_rate",rate)
         end
     end
     if paused then return end
@@ -331,91 +251,42 @@ function M.step(state,session,dt)
             visual.rev_shake=rev>0
             local seat=visual.seat
             go.set_position(vmath.vector3(seat[1],seat[2]+shake,seat[3]),visual.driver)
-            if visual.shell then go.set_position(vmath.vector3(0,-.28+shake,0),visual.shell) end
+            go.set_position(vmath.vector3(0,-.28+shake,0),visual.shell)
             for j,id in ipairs(visual.wheels) do
                 local a=visual.anchors[j];go.set_position(vmath.vector3(a[1],a[2]-.28+shake*.25,a[3]),id)
             end
         end
         weight_transfer(visual,k,dt)
         landing_spring(visual,k,dt)
-        go.set_rotation(rotation(0,0,-(k.roll or 0)*.35),visual.driver)
-        if visual.motion then
-            if session.rewind_playback and k.rewind_clip then
-                local name=k.rewind_clip
-                local known=REPLAY_BASE[name]
-                for _,clip in pairs(visual.motion.extra_clips) do if clip==name then known=true;break end end
-                if not known then name=driver_motion.CLIP.idle end
-                if visual.rewind_clip~=name then
-                    _G.model.play_anim(model(visual.driver),name,go.PLAYBACK_LOOP_FORWARD,{blend_duration=.08,playback_rate=0})
-                    visual.rewind_clip=name
-                end
-                visual.motion.clip=name
-                go.set(model(visual.driver),"cursor",math.min(.9999,known and (k.rewind_cursor or 0) or 0))
-            else
-                visual.rewind_clip=nil
-                animate(visual,session.race.drivers and session.race.drivers[i],k,dt,session.race.phase,#session.karts,session,i)
-                -- (only right before the recorder takes its next picture, 20 a second: reading a property of a model leaves garbage in the engine binding)
-                if session.rewind and not session.rewind.closed and (not k.rewind_clip or not session.rewind.next or session.race.elapsed+.018>=session.rewind.next) then
-                    visual.driver_url=visual.driver_url or model(visual.driver)
-                    k.rewind_clip=visual.motion.clip;k.rewind_cursor=go.get(visual.driver_url,"cursor")
-                end
+        if session.rewind_playback and k.rewind_clip then
+            local name=KNOWN[k.rewind_clip] and k.rewind_clip or driver_motion.CLIP.idle
+            if visual.rewind_clip~=name then
+                play(visual,name,0,.08)
+                visual.rewind_clip,visual.cursor=name,nil
+            end
+            visual.motion.clip=name
+            set_cursor(visual,name==k.rewind_clip and math.min(.9999,k.rewind_cursor or 0) or 0)
+        else
+            visual.rewind_clip=nil
+            animate(visual,session.race.drivers and session.race.drivers[i],k,dt,session.race.phase,#session.karts,session,i)
+            -- (only right before the recorder takes its next picture, 20 a second: reading a property of a model leaves garbage in the engine binding)
+            if session.rewind and not session.rewind.closed and (not k.rewind_clip or not session.rewind.next or session.race.elapsed+.018>=session.rewind.next) then
+                k.rewind_clip=visual.motion.clip;k.rewind_cursor=go.get(visual.driver_url,"cursor")
             end
         end
         -- Front tyres with a smaller radius turn faster for the same ground speed (own accumulator: no jump at the wrap).
         visual.front_spin=((visual.front_spin or 0)+k.speed/visual.front_radius*dt*(1-visual.tyres.lock_front))%(2*math.pi)
         local front_spin=visual.front_spin
+        -- The front wheels stand where the kart's own clip turns its steering bone: hands, steering wheel, knuckles and tyres are one motion.
+        local bone=go.get_rotation(visual.steer_bone)
+        local steer=2*math.atan2(bone.y,bone.w)
         for j,id in ipairs(visual.wheels) do
-            local steer=j<=2 and (k.visual_steer or 0)*.32 or 0
-            go.set_rotation(rotation(steer,j<=2 and front_spin or state.spin[i],0),id)
-        end
-        if visual.steering then
-            -- visual_steer > 0 is a left turn: the rim turns counter-clockwise as seen by the driver (+ about the column axis).
-            local rim=visual.steering
-            rim.parts=rim.parts or scratch.parts(rim.tilt)
-            go.set_rotation(scratch.turned(rim.parts,(k.visual_steer or 0)*rim.max),rim.id)
-        end
-        if visual.lever then
-            -- The lever follows the pull clip from the frame it starts; at rest (and after the clip) it stands upright.
-            local l=visual.lever
-            local pulling=visual.motion and visual.motion.clip~=nil and visual.motion.clip==visual.motion.extra_clips.handbrake
-            l.time=pulling and (session.rewind_playback and (k.rewind_cursor or 0)*(driver_motion.DURATION[visual.motion.clip] or 1.2) or l.time+dt) or 0
-            -- the review loop (racing.review_loop) repeats the clip: the lever repeats with it
-            if pulling and visual.review_loop then l.time=l.time%driver_motion.DURATION[visual.motion.clip] end
-            local angle=pulling and l.curve[math.min(math.floor(l.time*l.fps)+1,#l.curve)] or 0
-            go.set_rotation(rotation(0,math.rad(angle),0),l.id)
-        end
-        if visual.pedals then
-            -- A pedal tips with the clip that is playing (positive = forward and down about X); it is only written when its angle changes.
-            local pd=visual.pedals
-            pd.time=pd.time+dt
-            local clip=visual.motion and visual.motion.clip
-            local wrap=visual.review_loop and clip~=nil and driver_motion.DURATION[clip]~=nil
-            for _,name in ipairs({"brake","gas"}) do
-                local p=pd[name]
-                if p then
-                    local angle=pedal_curve.angle(pd.curves,clip,name,pd.time,pd.fps,wrap)
-                    if angle~=p.angle then p.angle=angle;go.set_rotation(vmath.quat_rotation_x(math.rad(angle)),p.id) end
-                end
-            end
-            for _,f in ipairs(pd.followers) do
-                local lead=pd[f.pedal]
-                local angle=lead and lead.angle or 0
-                if angle~=f.angle then
-                    f.angle=angle
-                    if f.rotate~=0 then go.set_rotation(vmath.quat_rotation_x(math.rad(angle*f.rotate)),f.id) end
-                    if f.compress~=0 then go.set_scale(vmath.vector3(f.scale,f.scale*(1-f.compress*angle),f.scale),f.id) end
-                end
-            end
-        end
-        if visual.calipers then
-            -- steered like the front wheels (FRONT_STEER 0.32 rad at full lock), never spun
-            local steer=(k.visual_steer or 0)*.32
-            for _,id in ipairs(visual.calipers) do go.set_rotation(rotation(steer,0,0),id) end
+            go.set_rotation(rotation(j<=2 and steer or 0,j<=2 and front_spin or state.spin[i],0),id)
         end
         local boosted=(k.boost_time or 0)>0
         if boosted~=visual.boosted then          -- (only sent when it changes)
             visual.boosted=boosted
-            go.set(model(visual.shell or state.objects[i]),"concert",vmath.vector4(boosted and 1 or .3,boosted and 1 or 0,0,0))
+            go.set(visual.kart_url,"concert",vmath.vector4(boosted and 1 or .3,boosted and 1 or 0,0,0))
         end
     end
     pit_service.step(state,session)

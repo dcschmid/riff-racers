@@ -10,6 +10,7 @@ def mul(a,b):return [[sum(a[i][k]*b[k][j] for k in range(4)) for j in range(4)] 
 def world(asset,frame_index,bone):
     doc=asset.doc;nodes=doc['nodes'];trs={}
     for c in doc['animations'][0]['channels']:
+        if c['target']['path']=='weights':continue          # the face
         s=doc['animations'][0]['samplers'][c['sampler']];values=list(asset.values(s['output']))
         trs.setdefault(c['target']['node'],{})[c['target']['path']]=values[min(frame_index,len(values)-1)]
     parents={child:i for i,n in enumerate(nodes) for child in n.get('children',[])}
@@ -36,10 +37,10 @@ class ChampionshipShow(unittest.TestCase):
                 clips={name:folder/(name+'.glb') for name in ('trophy_raise','trophy_hold')}
                 check_driver_clips(mesh,clips,clips.keys())
                 lift=GLB(clips['trophy_raise']);hold=GLB(clips['trophy_hold'])
-                start=world(lift,0,'hand.R');end=world(lift,179,'hand.R');head=world(lift,179,'head')
+                start=world(lift,0,'hand.R');end=world(lift,179,'hand.R');head=world(lift,179,'head')        # 180 frames: driver_preview.lua TROPHY_RAISE
                 self.assertGreater(end[1][3]-start[1][3],.28)
                 self.assertGreater(end[1][3],head[1][3]+.12)
-                for axis in range(3):self.assertAlmostEqual(end[axis][3],world(hold,89,'hand.R')[axis][3],places=4)
+                for axis in range(3):self.assertAlmostEqual(end[axis][3],world(hold,0,'hand.R')[axis][3],places=4)
     def test_concept_art_cutouts_are_registered_and_transparent(self):
         # The fallback cut-outs (no driver is shown from them any more) are kept; they are shown from approved hero art with the backdrop removed (tools/asset_import/concept_cutouts.py).
         from PIL import Image

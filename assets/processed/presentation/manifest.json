@@ -1,114 +1,114 @@
 {
   "created": "2026-11-05",
-  "workflow": "Live Blender MCP 2.1.9; original props; animation-only derivatives of original stand_idle skeletons",
+  "workflow": "Original props: live Blender MCP 2.1.9. Trophy clips: tools/asset_import/reaction_clips.py, animation-only derivatives of each driver's own approved clips (2026-12-30)",
   "license": "CC0-1.0",
   "grip_bone": "hand.R",
   "missing_own_models": [],
   "source_sha256": {
-    "assets/processed/drivers/mika-blaze.glb": "ba41f893dcac79d7e30f0cf17089089b81d39d49490626ec2c55719730d991a9",
-    "assets/processed/drivers/mika-blaze-animations/stand_idle.glb": "1362f000524df9b2a060b41188362316466f4c8d13121921744bd89dfede69b7",
-    "assets/processed/drivers/kira-pulse.glb": "72bb6054785dea9c79902be9e1f98707d82ad396bd5e5a89b9b6ef1fdda00975",
-    "assets/processed/drivers/kira-pulse-animations/stand_idle.glb": "655310fa3cde7a9e1bfd09c39574d79a8d0e3f2b1f67f12e448ce793d3d35ca2",
-    "assets/processed/drivers/tex-rivers.glb": "74b64fe2cdf1f966b697d06df9c8fb9e70753619f50fff4b2c8d957f5fa0e824",
-    "assets/processed/drivers/tex-rivers-animations/stand_idle.glb": "22db47cb6d4d4316eaf921ae62d0ad7c3b1128e9b2cee7eee451ea99c3c6d5c5",
-    "assets/processed/drivers/nia-solara.glb": "d5ac8523029f4571a48f2e3dee0f5ec3833da4299ae2473556b6844262462c19",
-    "assets/processed/drivers/nia-solara-animations/stand_idle.glb": "849e9cb8518783b0c7110253a6def9db7b4405acdee25e131be2738f4b143adc",
-    "assets/processed/drivers/rhythm-kaur.glb": "5a6dffffcd577fdeca3d2b4081b0d983dc26d2336dd7616451556ace26009c9c",
-    "assets/processed/drivers/rhythm-kaur-animations/stand_idle.glb": "c3db66901b92bfb09c32787b9132f3de66477c5390611494e4fbdc9880007f43",
-    "assets/processed/drivers/zoe-volt.glb": "88547e55c6f3ed5f9dfd27daeb05f20d7e73e0cb8fc44eee1eb8f1ce833b14a2",
-    "assets/processed/drivers/zoe-volt-animations/stand_idle.glb": "850af449e85ce2d681bf59638941594b5cd865d7b201a870eaa7e68c252b4330",
-    "assets/processed/drivers/jax-monroe.glb": "2626a639024d240846ec9815114734a4798d30e7e1b9b51a2d133cad63bb582f",
-    "assets/processed/drivers/jax-monroe-animations/stand_idle.glb": "12e469e98a7fb2b539a39d4eabed17daf4c910494332151cb09815b92200301b",
-    "assets/processed/drivers/luca-moretti.glb": "702728b892485fca0ec03a07f704de64a4e1a627e4faa07967254f11f4c6fe86",
-    "assets/processed/drivers/luca-moretti-animations/stand_idle.glb": "e2c61acdd699cf11a177b1f5fc776f0dd425fce38754619ddd7f259cb37f63a4",
-    "assets/processed/drivers/leo-cruz.glb": "c2bf195b99307fc9cca33134466fd4661a7264034e5bc72efb4d2bc76d1b0413",
-    "assets/processed/drivers/leo-cruz-animations/stand_idle.glb": "54955e87c940f54e03f6acc4ccbac2408b911e334c78bcd653a94ecbbb880f48",
-    "assets/processed/drivers/sage-chen.glb": "ef2b2a80bf6807a9714db331c81138d3c3ce0dfb608d441974bf8a9b3a55ea02",
-    "assets/processed/drivers/sage-chen-animations/stand_idle.glb": "7b1ca88ce939ef9c710f6a4cba040228d7ca04c7fac237b57fa0e7846e4222d1",
-    "assets/processed/drivers/valen-koa.glb": "9dbd43673fa43b53a52af48b22448548d9cd29390e5f17e6c48df79fc88835bd",
-    "assets/processed/drivers/valen-koa-animations/stand_idle.glb": "bcd87779fc582ba93b74b7c3270c729f2878f6bf626f70b736bec7186c633a90",
-    "assets/processed/drivers/imani-reed.glb": "848c8071568743f86f9b80944fccfd7743c1493bc0c770133df9379e8b274e48",
-    "assets/processed/drivers/imani-reed-animations/stand_idle.glb": "482d2ec6343414bc97a988f52dad0099e2ab256552210d3aaa7073b6c4256332"
+    "assets/processed/drivers/mika-blaze.glb": "446003b38f18800e329991cdb3a19105bea293daaede30ec13e3896179853704",
+    "assets/processed/drivers/mika-blaze-animations/standing_idle.glb": "6c22f31daa7e013aef8a2a90cfa21cbc74c3d42943159585d2ab4d06313fa540",
+    "assets/processed/drivers/daniel-stormforge.glb": "05189f5f0b7166beaae58b00ee76d37cea15203432a1d5621f6939ff043b4d05",
+    "assets/processed/drivers/daniel-stormforge-animations/standing_idle.glb": "0450c6fcb8f085ab127e213975b232419e4393b1c70ca79668fd13934b2082e6",
+    "assets/processed/drivers/tex-rivers.glb": "a257f2132f1882ccf34d7263f35343e484ab0bdef6a42a9219c5b8e9861444e1",
+    "assets/processed/drivers/tex-rivers-animations/standing_idle.glb": "0a9ada64bc07d0e3d7aec3cba5dfaab90a80202c77a3b371c346c44c9e9b5de5",
+    "assets/processed/drivers/nia-solara.glb": "f482a0b1e7b0212c7a40c2938cff02d5cf481843fe4291f75bf2052c6f63a576",
+    "assets/processed/drivers/nia-solara-animations/standing_idle.glb": "a10ead8e8e4f196f3136bb27113866ad24c68bd2e4d2b70e2bd41213a8ecd96e",
+    "assets/processed/drivers/rhythm-kaur.glb": "470d0da57e7d20c4ae6f1aebe11fe15e7a36625540d085409a263c653dc90c2a",
+    "assets/processed/drivers/rhythm-kaur-animations/standing_idle.glb": "19a3f3b563ed908abae63001855549a40630496b9235882c8145feed0995f211",
+    "assets/processed/drivers/zoe-volt.glb": "9982da4dd4bcc1258fa6450fb7268b04fb0ca7ace3a3a9966fb657c191538dc3",
+    "assets/processed/drivers/zoe-volt-animations/standing_idle.glb": "556e82285a9cb9e7f72453fb6bf09efec0046e4ff3fdee7f6f46241d13668b5e",
+    "assets/processed/drivers/jax-monroe.glb": "0fe8922afcb9357eb1f476655ca71f62087f64c16900507365dc4ded14f9f4b9",
+    "assets/processed/drivers/jax-monroe-animations/standing_idle.glb": "018d0d3fa86eaec3f38710b091006b8ae0c334aa24e0716ed2a3241e32ff4a55",
+    "assets/processed/drivers/luca-moretti.glb": "2e31d9ce8d4e6302bc3cc9051d29aefc1e6a3961b33cd1c691b529f13c105655",
+    "assets/processed/drivers/luca-moretti-animations/standing_idle.glb": "a43baf974922eaf014bec89c7473f9318b7eac8f52b842c5b1e1db916d7089e2",
+    "assets/processed/drivers/leo-cruz.glb": "00408dd6ba41702b8f35d1707a74ea6c3a2da1ae9c7f5f50f9ec073cee1269df",
+    "assets/processed/drivers/leo-cruz-animations/standing_idle.glb": "1e19c103a7f01e3ec94075415d327e95787ef5ea8bd0aaba1499d68a88b8b3aa",
+    "assets/processed/drivers/sage-chen.glb": "ab7e5ae02f7f1a11fb04525243e9e4e02d724a9b3f228dec33924087ea4ce4e0",
+    "assets/processed/drivers/sage-chen-animations/standing_idle.glb": "01ceb8f75d010af962ce0fe5854d31b613a7fc56de07acb97bd9cfae88e19434",
+    "assets/processed/drivers/valen-koa.glb": "35d7578fc7f4e48b8bdbf6ae12fab2ae32c5fca9773864e4ab882b77837850f0",
+    "assets/processed/drivers/valen-koa-animations/standing_idle.glb": "6b3d7b82f39e1675b54511a79611725e15e8718145bb5b34ac504ac2c40a9d5a",
+    "assets/processed/drivers/imani-reed.glb": "7d56c3641604d9963c0b579d13878e3554aca40b2d59edc33d25a0d965725885",
+    "assets/processed/drivers/imani-reed-animations/standing_idle.glb": "569b61ce81941e3fa2d4d24374e990a8146b3fea9161c4952ed2778ae828c68a"
   },
   "outputs": {
     "assets/processed/presentation/championship-stage.glb": "8273b5fdcd601e0135910989e3df8216b15680f1f00de7ed061bdcc124fdf182",
     "assets/processed/presentation/championship-trophy.glb": "b79bc073de7793a939a0ab1ae983e6daf42e79c4d415d92dbefbd6eb91c3bdf9",
-    "assets/processed/presentation/jax-monroe/trophy_hold.glb": "56f4a671b4cec7c3053170d6fdf030ce483e444e9308c663c0039d9c5c51571d",
-    "assets/processed/presentation/jax-monroe/trophy_raise.glb": "4ce196253f8ecb600cc68b5766ce30535486048135e2b771245874ebcbb0d252",
-    "assets/processed/presentation/kira-pulse/trophy_hold.glb": "2663823e35c6d88406760383db68c34900e4c35ad4b3ee77d8738beeb81f1e5d",
-    "assets/processed/presentation/kira-pulse/trophy_raise.glb": "45181df15fccad41513fdcb88c6b5193a1836d4871dceb9deaa48d8578d5c00d",
-    "assets/processed/presentation/mika-blaze/trophy_hold.glb": "f14906aabaef67408165b4744668f8c2e72ea2fd2e4e5d8d463f3b249728d842",
-    "assets/processed/presentation/mika-blaze/trophy_raise.glb": "5ae40106388232c5d1540d65ebb7e51d491ba2223a34316a6606d037dd829579",
-    "assets/processed/presentation/nia-solara/trophy_hold.glb": "4bd6dc2427c387851102aa258b0c8191510bee05bf7d34806d9761adf10264ba",
-    "assets/processed/presentation/nia-solara/trophy_raise.glb": "6e64d7c93b416426ca5f44ea3ce5b3b55f924839243394921d0a1ede5a0e4eef",
-    "assets/processed/presentation/rhythm-kaur/trophy_hold.glb": "e00b2a09b4ddaaebe0d3881d49d9e81cbe2342bc3375025aae6faf375658b103",
-    "assets/processed/presentation/rhythm-kaur/trophy_raise.glb": "95417e117d0bba21c530000756149f3621ecaa8acd6c733a20100425bbbd998b",
-    "assets/processed/presentation/tex-rivers/trophy_hold.glb": "14fbb5d3c4aaec99e3e4f587d65e82950da8e983ba37d18f0209222852310702",
-    "assets/processed/presentation/tex-rivers/trophy_raise.glb": "c4712f68669af0f2708a33eef0f13227f6ee49bdef1dbdd42be09aa48550f1f4",
-    "assets/processed/presentation/zoe-volt/trophy_hold.glb": "a94dd79eda8ba04e9c54958d4a2a0a08582729d446c6c8374961173403db2132",
-    "assets/processed/presentation/zoe-volt/trophy_raise.glb": "4b6a15dd0b6e8410bc9e10d73bf93403611338e173b1a942324c7edb6d779a93",
-    "assets/processed/presentation/luca-moretti/trophy_hold.glb": "b83b91661a1116925b3265f4be3c960eac377e7b0604b37bd755375f1b0e5f01",
-    "assets/processed/presentation/luca-moretti/trophy_raise.glb": "e68549657e7229b33e1bebb50bc9f5a5a6bfac9a41c8d7d99ccae54e52a3dcf1",
-    "assets/processed/presentation/leo-cruz/trophy_hold.glb": "c806d31e9547b972faef483b2ccdd6701333674bdb868b5a2a15c0b17b5b79b4",
-    "assets/processed/presentation/leo-cruz/trophy_raise.glb": "eefaaa45f1e08fe6c385588432110a4f71e42754e2f0b3d128eb278d1b07588b",
-    "assets/processed/presentation/sage-chen/trophy_hold.glb": "609e31dd69dbf4239d1ff55dc987a6bb9ddcf0fad8e0a9c6daf5e00003878b86",
-    "assets/processed/presentation/sage-chen/trophy_raise.glb": "a98a0b81b3e0dea762292248ff5516554d3c7805d4b0a65f581063649c09d4a5",
-    "assets/processed/presentation/valen-koa/trophy_hold.glb": "34de194d2c4dd3267c0c0ff97143b14db1abb6003ff37009849b1a243b777236",
-    "assets/processed/presentation/valen-koa/trophy_raise.glb": "1da381c44db15c70681f69696df81a85037ad6e5baea0683b142bd8ede32bf31",
-    "assets/processed/presentation/imani-reed/trophy_hold.glb": "c0af1509d1125931f5cc8675fd58727f40022095bd59b63ce994d5f61873b650",
-    "assets/processed/presentation/imani-reed/trophy_raise.glb": "46cd83b5d548e75c66f6f98845dc3df0a61b137c39ad39e8f31f05fe0e09dd1c"
+    "assets/processed/presentation/mika-blaze/trophy_hold.glb": "0e9c2392665015ea43b74160efe0c6b6051856e1814b7563aae2ebd953ac35aa",
+    "assets/processed/presentation/mika-blaze/trophy_raise.glb": "d15ab44a19e36e3ccb13565a113719b4ba2ea634e0a57028ce8cae52a2c96453",
+    "assets/processed/presentation/daniel-stormforge/trophy_hold.glb": "12829dcd6cd29a0a7172e4b8871b342b2600a08bbbc93ad0b985d2f0f848b422",
+    "assets/processed/presentation/daniel-stormforge/trophy_raise.glb": "51bd5be46acbabd795e7aa780fe6aa48db260e38f26d08d44af0fce46a223462",
+    "assets/processed/presentation/tex-rivers/trophy_hold.glb": "fa7bae289ab6013e4c8e58dea41a5bdb305d03f88056535e0b63e80871e09b87",
+    "assets/processed/presentation/tex-rivers/trophy_raise.glb": "3eebfbef1db72a4576b2642a150e09c2750a2199b3059c8f44a69b53c2f2564a",
+    "assets/processed/presentation/nia-solara/trophy_hold.glb": "43b5b8fe2e7d22d253feb435f2f22ae629fde057726affe2b7b1f49c78c1e610",
+    "assets/processed/presentation/nia-solara/trophy_raise.glb": "874f18ce3edd465ab13d10dcaa5b63a03b54a03fa390cd8819e654524eff1f10",
+    "assets/processed/presentation/rhythm-kaur/trophy_hold.glb": "33d54cc66642d2590b3e09fb62ce599390992c76505921f412e96e7fc8887bed",
+    "assets/processed/presentation/rhythm-kaur/trophy_raise.glb": "eea618d3fe81ce78e743b076a96361e18b14b17150889463919bb4abf6b4c282",
+    "assets/processed/presentation/zoe-volt/trophy_hold.glb": "2106839487d6db1000e784b0108355ea98ad9be6ead19bb1fe1cc85c3a870e55",
+    "assets/processed/presentation/zoe-volt/trophy_raise.glb": "5dd4361afc91385cf6cf02f98935f3f136513e82e732d19920b370167e462f3e",
+    "assets/processed/presentation/jax-monroe/trophy_hold.glb": "5c06fb3f85dd1eb9ab186d2709c72338cc5d5c45ce2bddeba2a7549beabbee6f",
+    "assets/processed/presentation/jax-monroe/trophy_raise.glb": "72f12bd926dbf8cb77f38cef256f0bbbf2df62e49cc4c2611b8cdbd5e2c85107",
+    "assets/processed/presentation/luca-moretti/trophy_hold.glb": "7df47f9dc5d63fe69982b879b07ac9fbe069a68e9d2db12485706a48333e392b",
+    "assets/processed/presentation/luca-moretti/trophy_raise.glb": "823d5a76cb86cd89a3bcc0cc55c79be9ee936c0be96f44d40bd1d37abbc664b9",
+    "assets/processed/presentation/leo-cruz/trophy_hold.glb": "5c95c5bcc8503d0fca03fc0ae29021bdcf6d2e683fe3ad91774085f913e30b0e",
+    "assets/processed/presentation/leo-cruz/trophy_raise.glb": "f96e81fc5c55aa7df0e142f16daa0edbd8e90684208c8644a2b355717e7df738",
+    "assets/processed/presentation/sage-chen/trophy_hold.glb": "2d8ed5d7a58565832aad171107efd126d68c3ad6c29c6c7bde6430687704b799",
+    "assets/processed/presentation/sage-chen/trophy_raise.glb": "f69e47a9ee9a63ca1d4b3416c73a01e3bf95c0bead992a3fdeb0dedbefbe6d11",
+    "assets/processed/presentation/valen-koa/trophy_hold.glb": "78d4e6d45d73ab9778c648e225d52541fc9e8186b5091ee7b1c73b9f489d11ff",
+    "assets/processed/presentation/valen-koa/trophy_raise.glb": "1fd10967b8bb6d4fbf60d91a3a81220804e999c603f82e8e024250525dbc603e",
+    "assets/processed/presentation/imani-reed/trophy_hold.glb": "a7a6c9422f09c3ec32dca62aafc0706086c3052e671c7e50ce0e63a39bcf8077",
+    "assets/processed/presentation/imani-reed/trophy_raise.glb": "70eb81ee913985e8bc5f903225dd7c6272f3ef98d81f64fef726824f049b7d21"
   },
   "preview_bounds": {
     "mika_blaze": {
-      "height": 1.806,
+      "height": 1.813,
       "ground": 0
     },
-    "kira_pulse": {
-      "height": 2.255,
-      "ground": -0.001
+    "daniel_stormforge": {
+      "height": 1.662,
+      "ground": 0
     },
     "tex_rivers": {
-      "height": 2.159,
+      "height": 1.864,
       "ground": 0
     },
     "nia_solara": {
-      "height": 1.682,
+      "height": 1.596,
       "ground": 0
     },
     "rhythm_kaur": {
-      "height": 1.784,
+      "height": 1.67,
       "ground": 0
     },
     "zoe_volt": {
-      "height": 1.75,
+      "height": 1.728,
       "ground": 0
     },
     "jax_monroe": {
-      "height": 1.774,
+      "height": 1.817,
       "ground": 0
     },
     "luca_moretti": {
-      "height": 1.815,
+      "height": 1.756,
       "ground": 0
     },
     "leo_cruz": {
-      "height": 1.707,
+      "height": 1.732,
       "ground": 0
     },
     "sage_chen": {
-      "height": 1.733,
+      "height": 1.724,
       "ground": 0
     },
     "valen_koa": {
-      "height": 1.784,
+      "height": 1.852,
       "ground": 0
     },
     "imani_reed": {
-      "height": 1.893,
+      "height": 1.712,
       "ground": 0
     }
   },
-  "bounds_method": "Read-only CPU evaluation of original mesh POSITION/JOINTS_0/WEIGHTS_0 and inverse bind matrices with stand_idle joint world matrices, including original registered actor scale. Used only to frame the preview camera.",
+  "bounds_method": "Highest vertex of the skinned model in the first frame of standing_idle (tools/asset_import/portrait_poses.py). Used only to frame the preview camera.",
   "concept_art": {
     "purpose": "Clean standee/portrait art for drivers whose own 3D model is not integrated yet; backdrop removed, nothing redrawn",
     "license": "CC0-1.0 (project-authored reference art)",

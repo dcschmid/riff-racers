@@ -31,7 +31,7 @@ local function plate(self,slot,i,player)
     P.panel(self,515,360,250,100,own and "player_cool" or "panel")
     view.box(self,517,360,5,96,{c[1],c[2],c[3],1})
     P.display(self,530,378,tostring(i),50,c,36)
-    P.display(self,562,388,slot.name,22,P.white,own and 130 or 176)
+    P.display(self,562,388,string.upper(require("game.core.racers.definitions").short_name(slot.driver_id)),22,P.white,own and 130 or 176)
     P.text(self,562,360,slot.time..(slot.gap and "   "..slot.gap or ""),18,own and P.cyan or P.muted,176)
     -- A driver shown from concept art says so on its own line, never instead of the result.
     if not catalog()[slot.driver_id] then P.text(self,562,334,"CONCEPT ART",18,P.gold,176) end

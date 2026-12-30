@@ -1,0 +1,5 @@
+mesh: "/assets/processed/karts/hard-rock-kart.glb"
+materials { name: "Surface" material: "/game/render/lowpoly.material" }
+skeleton: "/assets/processed/karts/hard-rock-kart.glb"
+animations: "/game/content/wheels/hard-rock-kart-body.animationset"
+default_animation: "drive_idle"

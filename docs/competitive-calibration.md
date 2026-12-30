@@ -1,5 +1,7 @@
 # Competitive AI calibration pass (17–18 October 2026)
 
+> Slot 2 was Kira Pulse when this was measured. Daniel Stormforge took over the slot on 2026-12-30 with the same driving profile ([forma-racers.md](forma-racers.md)).
+
 This pass answers one complaint: **an experienced player still wins Legendary by 10–15 seconds.** It follows
 [final-race-polish-2.md](final-race-polish-2.md) and measures the AI against the *real* toolbox of the game (drifts, boosts,
 shortcuts) instead of against its own previous version. Everything below is either a measurement made in this checkout or is

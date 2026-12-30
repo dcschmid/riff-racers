@@ -23,8 +23,8 @@ for i,d in ipairs(difficulty.data) do
         check(p.braking<=1 and p.cornering<=1 and p.throttle<=1,"skill cannot exceed shared capabilities")
     end
     -- Difficulty raises skill; it never erases who a driver is (the pairs are the ones the calibration brief names).
-    check(styles['mika_blaze'].aggression>styles['kira_pulse'].aggression,"Mika stays bolder than Kira")
-    check(styles['kira_pulse'].precision>=styles['jax_monroe'].precision and styles['kira_pulse'].consistency>styles['jax_monroe'].consistency,"Kira stays more precise than Jax")
+    check(styles['mika_blaze'].aggression>styles['daniel_stormforge'].aggression,"Mika stays bolder than Daniel")
+    check(styles['daniel_stormforge'].precision>=styles['jax_monroe'].precision and styles['daniel_stormforge'].consistency>styles['jax_monroe'].consistency,"Daniel stays more precise than Jax")
     check(styles['tex_rivers'].defending>styles['rhythm_kaur'].defending and styles['tex_rivers'].stubborn>styles['rhythm_kaur'].stubborn,"Tex stays the harder driver to pass")
     check(styles['jax_monroe'].risk>styles['sage_chen'].risk and styles['jax_monroe'].jump_skill>styles['sage_chen'].jump_skill,"Jax stays the bigger risk-taker")
     check(styles['jax_monroe'].routes.backstage_cut>styles['sage_chen'].routes.backstage_cut,"route preference survives difficulty")
@@ -35,7 +35,7 @@ for i,d in ipairs(difficulty.data) do
     check(styles['nia_solara'].drift_exec>styles['rhythm_kaur'].drift_exec,"Nia stays the smoother drifter")
 end
 -- (Nia Solara, Rhythm Kaur, Zoe Volt, Jax Monroe, Luca Moretti, Leo Cruz, Sage Chen, Valen Koa and Imani Reed are fixed pairs with their own karts, so the human selection ends up in the fixed kart)
-local changed=participants.entries(12,{{driver_id='imani_reed',kart_id='pulse_kart'}},731)
+local changed=participants.entries(12,{{driver_id='imani_reed',kart_id='iron_valkyrie'}},731)
 check(changed[1].driver=='imani_reed' and changed[1].kart=='neo_soul_kart',"human selection retains its own driver and a fixed pair always gets its own kart")
 local copies=0;for _,e in ipairs(changed) do if e.driver=='imani_reed' then copies=copies+1 end end
 check(copies==1 and #changed==12,"a chosen driver is not spawned a second time as AI")

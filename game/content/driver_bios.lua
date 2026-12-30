@@ -1,7 +1,7 @@
 -- Owner-supplied selection copy; identity, availability and handling remain in racers.json.
 return {
     mika_blaze={title="The Headliner",genre="Hard Rock / Arena Rock",bio="Mika races as if every last lap were an encore: loud, fearless, and with more heart than restraint."},
-    kira_pulse={title="The Timekeeper",genre="Synthwave / Electro Pop",bio="Kira makes speed look effortless—until you realize how much precision lies behind every move."},
+    daniel_stormforge={title="The Steel Composer",genre="Speed Metal / Power Metal",bio="Daniel Stormforge is a speed metal enthusiast, relentless tinkerer, and passionate racer. Behind the wheel of his handcrafted Iron Valkyrie, every straight becomes a guitar solo and every finish line a reason to celebrate."},
     tex_rivers={title="The Long-Haul Fox",genre="Country Rock / Americana",bio="Tex stays calm when everyone else loses their nerve—and is often fastest precisely when it matters."},
     nia_solara={title="The Corner Artist",genre="Indie Pop",bio="Nia sees a chance to discover something new in every track—and surprises even the favorites."},
     rhythm_kaur={title="The Choreographer",genre="Bollywood Pop / Dance Fusion",bio="Rhythm takes corners like choreography: powerful, precise, and always ready for the next cue."},

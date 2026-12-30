@@ -1,5 +1,5 @@
 {
-  "purpose": "Canonical registered driver portraits rendered in isolated live Blender MCP scenes; no source meshes or roster changes",
+  "purpose": "Canonical driver portraits, rendered from the game's own models in an isolated live Blender MCP scene; no source mesh or roster change",
   "license": "CC0-1.0",
   "drivers": {
     "mika_blaze": {
@@ -8,11 +8,11 @@
       "portrait": "mika_blaze.png",
       "headshot": "mika_blaze_head.png"
     },
-    "kira_pulse": {
-      "asset_id": "kira_pulse",
-      "source": "assets/processed/drivers/kira-pulse.glb",
-      "portrait": "kira_pulse.png",
-      "headshot": "kira_pulse_head.png"
+    "daniel_stormforge": {
+      "asset_id": "daniel_stormforge",
+      "source": "assets/processed/drivers/daniel-stormforge.glb",
+      "portrait": "daniel_stormforge.png",
+      "headshot": "daniel_stormforge_head.png"
     },
     "tex_rivers": {
       "asset_id": "tex_rivers",
@@ -76,82 +76,86 @@
     }
   },
   "inputs": {
-    "assets/processed/drivers/mika-blaze.glb": "ba41f893dcac79d7e30f0cf17089089b81d39d49490626ec2c55719730d991a9",
-    "assets/processed/drivers/kira-pulse.glb": "72bb6054785dea9c79902be9e1f98707d82ad396bd5e5a89b9b6ef1fdda00975",
-    "assets/processed/drivers/tex-rivers.glb": "74b64fe2cdf1f966b697d06df9c8fb9e70753619f50fff4b2c8d957f5fa0e824",
-    "assets/processed/drivers/nia-solara.glb": "d5ac8523029f4571a48f2e3dee0f5ec3833da4299ae2473556b6844262462c19",
-    "assets/processed/drivers/rhythm-kaur.glb": "5a6dffffcd577fdeca3d2b4081b0d983dc26d2336dd7616451556ace26009c9c",
-    "assets/processed/drivers/zoe-volt.glb": "88547e55c6f3ed5f9dfd27daeb05f20d7e73e0cb8fc44eee1eb8f1ce833b14a2",
-    "assets/processed/drivers/jax-monroe.glb": "2626a639024d240846ec9815114734a4798d30e7e1b9b51a2d133cad63bb582f",
-    "assets/processed/drivers/luca-moretti.glb": "702728b892485fca0ec03a07f704de64a4e1a627e4faa07967254f11f4c6fe86",
-    "assets/processed/drivers/leo-cruz.glb": "c2bf195b99307fc9cca33134466fd4661a7264034e5bc72efb4d2bc76d1b0413",
-    "assets/processed/drivers/sage-chen.glb": "ef2b2a80bf6807a9714db331c81138d3c3ce0dfb608d441974bf8a9b3a55ea02",
-    "assets/processed/drivers/valen-koa.glb": "9dbd43673fa43b53a52af48b22448548d9cd29390e5f17e6c48df79fc88835bd",
-    "assets/processed/drivers/imani-reed.glb": "848c8071568743f86f9b80944fccfd7743c1493bc0c770133df9379e8b274e48"
+    "assets/processed/drivers/mika-blaze.glb": "446003b38f18800e329991cdb3a19105bea293daaede30ec13e3896179853704",
+    "assets/processed/drivers/daniel-stormforge.glb": "05189f5f0b7166beaae58b00ee76d37cea15203432a1d5621f6939ff043b4d05",
+    "assets/processed/drivers/tex-rivers.glb": "a257f2132f1882ccf34d7263f35343e484ab0bdef6a42a9219c5b8e9861444e1",
+    "assets/processed/drivers/nia-solara.glb": "f482a0b1e7b0212c7a40c2938cff02d5cf481843fe4291f75bf2052c6f63a576",
+    "assets/processed/drivers/rhythm-kaur.glb": "470d0da57e7d20c4ae6f1aebe11fe15e7a36625540d085409a263c653dc90c2a",
+    "assets/processed/drivers/zoe-volt.glb": "9982da4dd4bcc1258fa6450fb7268b04fb0ca7ace3a3a9966fb657c191538dc3",
+    "assets/processed/drivers/jax-monroe.glb": "0fe8922afcb9357eb1f476655ca71f62087f64c16900507365dc4ded14f9f4b9",
+    "assets/processed/drivers/luca-moretti.glb": "2e31d9ce8d4e6302bc3cc9051d29aefc1e6a3961b33cd1c691b529f13c105655",
+    "assets/processed/drivers/leo-cruz.glb": "00408dd6ba41702b8f35d1707a74ea6c3a2da1ae9c7f5f50f9ec073cee1269df",
+    "assets/processed/drivers/sage-chen.glb": "ab7e5ae02f7f1a11fb04525243e9e4e02d724a9b3f228dec33924087ea4ce4e0",
+    "assets/processed/drivers/valen-koa.glb": "35d7578fc7f4e48b8bdbf6ae12fab2ae32c5fca9773864e4ab882b77837850f0",
+    "assets/processed/drivers/imani-reed.glb": "7d56c3641604d9963c0b579d13878e3554aca40b2d59edc33d25a0d965725885"
   },
   "outputs": {
-    "assets/processed/ui/drivers/imani_reed.png": "cc61914d9ac7ae513466c2188c31bd137ac5d5f73a852b5bcd5d0d7605300890",
-    "assets/processed/ui/drivers/imani_reed_head.png": "9219a7689c92f2ebb3c10b20aaf90fd023968b1473030d3e318fe1ac43717feb",
-    "assets/processed/ui/drivers/jax_monroe.png": "29c841ab1d26603139178efa63d719e68c97ba5722c8b36721dbf1c7a193d18c",
-    "assets/processed/ui/drivers/jax_monroe_head.png": "2e977ae728d730e1a5dea31ca83280d7ac65f024f16a92ae93feb3a823bd135e",
-    "assets/processed/ui/drivers/kira_pulse.png": "131d3294d3d507be9c1c0e13ca3e68096f977071281a2cea5254984c3b58aa87",
-    "assets/processed/ui/drivers/kira_pulse_head.png": "6f0020992158870797fda76cddbb2b57de4cf49429573af041a9c7283ee812e6",
-    "assets/processed/ui/drivers/leo_cruz.png": "920d6055d762672077dd93a0471729cd3ed08fe30e6b8715e909adeed727b7bf",
-    "assets/processed/ui/drivers/leo_cruz_head.png": "f2bf13f844207049aeda675a3b72b4c762cceb88b5f8506d3ed118afdc067906",
-    "assets/processed/ui/drivers/luca_moretti.png": "d2a78726b27e0c9a3dba4ff1931626a1ec161703ec08f26813e9ed399d1da987",
-    "assets/processed/ui/drivers/luca_moretti_head.png": "162d7aa5249f55f30adf5e969367aa8a09fab7ff52a232d51f266b9b532156da",
-    "assets/processed/ui/drivers/mika_blaze.png": "a2e40a47079e72cbdaff73d81078bb0643a1daf800edfe95aaf30967965ca4a0",
-    "assets/processed/ui/drivers/mika_blaze_head.png": "a500478eb68f6d7fd8ce35eda27a4cf8028eb93d00a1faeca17c66f0c48ee9e2",
-    "assets/processed/ui/drivers/nia_solara.png": "5b768375f24d24a790b7a79e9a0dc167a6ae50730085e4c4a9093161403dcce4",
-    "assets/processed/ui/drivers/nia_solara_head.png": "1d386fe6ed528176e67b90efb85c030fbb0466730d636a9576dcf049b0f7c8ec",
-    "assets/processed/ui/drivers/rhythm_kaur.png": "4393fd0ced94837fafe170b35648b2bac185586f81dbb00a739e6d5dc4c6db70",
-    "assets/processed/ui/drivers/rhythm_kaur_head.png": "f2bb728665337372f409c5c16b0d7dd30ab80896a5e0e799f4b93d448edc0c09",
-    "assets/processed/ui/drivers/sage_chen.png": "59e7f2c0dfadca20ad89189d16061351dc6079b42e18e9250c1bfae8d95373e5",
-    "assets/processed/ui/drivers/sage_chen_head.png": "8f5b91988b66eda2892893ba886815872c37dc37a32da0cbcb896c9a9409b16b",
-    "assets/processed/ui/drivers/tex_rivers.png": "a659d538e85730c56e8bff51ea3a8bbd4ee1367c2e79aedd7ebdc37ee07745cb",
-    "assets/processed/ui/drivers/tex_rivers_head.png": "9cc469c4a058b9ab32bd5a77459701d14b423f79270636a62c98f72fe975739f",
-    "assets/processed/ui/drivers/valen_koa.png": "32887fd10b682ee5db2dc732a5d02c0c58d96c601f6a342abc5c2020af4d3d3e",
-    "assets/processed/ui/drivers/valen_koa_head.png": "ec4cc100ac4482f348709865d7a470c76d5aefdbae64795fbfc8d88608b8f0c1",
-    "assets/processed/ui/drivers/zoe_volt.png": "e452a4fec38384db5392a27184c00e7bd32c495f2bbf489041202aa554e27486",
-    "assets/processed/ui/drivers/zoe_volt_head.png": "0808f15472aa00b47ea3930604cd73365c52e9fe1fc42ba92fb5f916756b40bd",
+    "assets/processed/ui/drivers/daniel_stormforge.png": "d599445ade55afbc7025799dc87d191dfd4cb3dfbbffe6008d0773ff3196cc86",
+    "assets/processed/ui/drivers/daniel_stormforge_head.png": "e6f058b9c7efd3f899cf7ba01d7aae481fb98b98d7ae303e77f1a44e3ea448df",
+    "assets/processed/ui/drivers/imani_reed.png": "0d4b1e5278b9e292126986060c7b6b9e86a3bf2d92a3d3713985be7655fdc3ab",
+    "assets/processed/ui/drivers/imani_reed_head.png": "3cafd74722da9245c129b49fce333f712832deceaf5d2d8ab6cb0754af531f45",
+    "assets/processed/ui/drivers/jax_monroe.png": "cf2ec9d4ddc9c63e80db1568cffa782323c782e34f9f82815b56668e5d81b818",
+    "assets/processed/ui/drivers/jax_monroe_head.png": "021138f859aa656fc5cf6201b7b7abae574d7e1220827a2b02ae2a30f32147fe",
+    "assets/processed/ui/drivers/leo_cruz.png": "e7c07e722d63e327a4422c6569c624aab3408f5451ea8973c9f3c033f0308934",
+    "assets/processed/ui/drivers/leo_cruz_head.png": "b57f0ed735b03cbc2c7903333ce9e15bdbf924aac7a95cf87772b70a70518284",
+    "assets/processed/ui/drivers/luca_moretti.png": "d42fc3cdddf84c7ad8032a74b08bd55d687e5ee2ba92423532aee88abbedc43e",
+    "assets/processed/ui/drivers/luca_moretti_head.png": "80f7a0f464824f85d78274b0b38607a32c1b2f01c9019d81985ea96f1ab1ddd1",
+    "assets/processed/ui/drivers/mika_blaze.png": "6c9e1e440bb196d1d6c1529400651fcc7574d4e538d1848ac174aa52c2702111",
+    "assets/processed/ui/drivers/mika_blaze_head.png": "6d0d8e91212dacd6a40884ca1a0ab3d7fd195911974311d19f77795014f00f06",
+    "assets/processed/ui/drivers/nia_solara.png": "8b9146270f491561d4053eea7a1bb8665528e492877db530a4741bdfe0bdff4d",
+    "assets/processed/ui/drivers/nia_solara_head.png": "cf7f8d4d8f60f5c23be69cf9830e6380c669dd9b691bf21864053d070a627d81",
+    "assets/processed/ui/drivers/rhythm_kaur.png": "278dcbf1835e34526006dd40592d2f8390bbf23a0c7a729bdbe0cf4d7d5c1bdf",
+    "assets/processed/ui/drivers/rhythm_kaur_head.png": "032ea2819e6a3af526b8b8318ea971472030f69252e75d3154d35fc583b25479",
+    "assets/processed/ui/drivers/sage_chen.png": "77556c9cec20d672d2e034206c3ffdbeae72fff4392b8445e96e35904f4b67d5",
+    "assets/processed/ui/drivers/sage_chen_head.png": "421a6070f56b7533f5e86208eb7e20a4ecb72674c7d29a535a52205f16c9e619",
+    "assets/processed/ui/drivers/tex_rivers.png": "8753ccd6c9545603893be138174f4773d8e6b20c8b8c1792addf3f9a680ffffe",
+    "assets/processed/ui/drivers/tex_rivers_head.png": "636bfd5c28964deb79e9a023bd04ca5036c589eff0a4249ce499ef3ef62237b4",
+    "assets/processed/ui/drivers/valen_koa.png": "f3e60cd10504fdcd1f940d618748a402d8b21d84608f931ab541e8237e2e9849",
+    "assets/processed/ui/drivers/valen_koa_head.png": "f5c0632644dce7aa4601d509366109034c8b65d67be1de320c57f98727be5f52",
+    "assets/processed/ui/drivers/zoe_volt.png": "10d143cb9bc92c11a0443b878fc2a1bd78d846102782090a91cc35e665e3c507",
+    "assets/processed/ui/drivers/zoe_volt_head.png": "07fc3b37efe6a7d144e17c41eccd28255afe84bc4f7bee89dcf61754eb28d23a",
     "assets/processed/ui/career-trophy.svg": "7e2e9b1b547e572373b18b7c480da299d5a7138903fd48fd392d8b4d7e91cc26",
     "assets/processed/ui/career-trophy.png": "bdb114ec1df93031e04f4b64c43f60a3c2b8545cd5347988897e96c633d9baf5"
   },
   "render": {
-    "blender": "5.2.2",
+    "date": "2026-12-30",
+    "blender": "5.3.0",
+    "poses": "tools/asset_import/portrait_poses.py: standing_idle, first frame",
     "engine": "CYCLES",
     "samples": 32,
-    "portrait": [
-      384,
-      512
-    ],
-    "headshot": [
-      192,
-      192
-    ],
+    "denoising": true,
     "transparent": true,
     "view_transform": "Standard",
-    "exposure": -0.15,
-    "color_gamma": 2.2,
-    "camera_offset": [
-      1.1,
-      -5,
-      0.25
+    "world_color": [
+      0.09,
+      0.12,
+      0.23
     ],
-    "crop": "portrait: top - span * .44, span height * .64; headshot: top - span * .43, span height * .36",
-    "lighting": {
+    "world_strength": 0.65,
+    "camera": {
+      "type": "ORTHO",
+      "offset_from_centre": [
+        1.1,
+        -5,
+        0.25
+      ],
+      "portrait": "window height .64 x figure height, 5 % air above the head",
+      "headshot": "window height (figure height - head joint) / .62, 5 % air above the head"
+    },
+    "lights": {
       "key": {
         "location": [
           2,
           -4,
           5
         ],
-        "power": 450,
+        "energy": 450,
         "color": [
           1,
           0.88,
           0.75
-        ]
+        ],
+        "size": 2
       },
       "fill": {
         "location": [
@@ -159,12 +163,13 @@
           -2,
           3
         ],
-        "power": 330,
+        "energy": 330,
         "color": [
           0.5,
           0.75,
           1
-        ]
+        ],
+        "size": 2
       },
       "rim": {
         "location": [
@@ -172,21 +177,26 @@
           2,
           4
         ],
-        "power": 550,
+        "energy": 550,
         "color": [
           0.2,
           0.85,
           1
-        ]
-      }
+        ],
+        "size": 2
+      },
+      "aim": [
+        0,
+        0,
+        1.2
+      ]
     },
-    "preview_material": {
+    "material": {
       "roughness": 0.72,
-      "metallic": 0
-    },
-    "lighting_shapes": {
-      "portrait": "DISK",
-      "headshot": "SQUARE"
+      "metallic": 0,
+      "base_color": "vertex colour",
+      "glow": "emission 1.0",
+      "glass": "alpha .42"
     }
   },
   "trophy": "Original code-native SVG, rasterized with ImageMagick; music-note gold cup, no external artwork"

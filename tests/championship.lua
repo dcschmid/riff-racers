@@ -19,14 +19,14 @@ local function result(run,place,status)
         championship={instance_id=run.instance_id,race_index=#run.results+1},standings=rows}
 end
 local p=profile.sanitize({})
-check(#rules.grid()==12 and rules.grid()[1]=="mika_blaze" and rules.grid()[2]=="kira_pulse","confirmed twelve-driver registry")
+check(#rules.grid()==12 and rules.grid()[1]=="mika_blaze" and rules.grid()[2]=="daniel_stormforge","confirmed twelve-driver registry")
 local expected={25,20,16,13,11,9,7,5,4,3,2,1}
 for i=1,12 do check(rules.score(i,"finished")==expected[i],"position points "..i);check(rules.score(i,"dnf")==0 and rules.score(i,"dsq")==0,"DNF/DSQ "..i) end
 check(worlds.get("metal")~=nil and worlds.get("__uninstalled_fixture__")==nil,"uninstalled worlds are not playable")
-local run=assert(manager.start(p,"metal","kira_pulse","headliner"))
+local run=assert(manager.start(p,"metal","daniel_stormforge","headliner"))
 check(not career.complete(p,run) and career.overview(p).completed==0,"unfinished series cannot enter career")
 for _,s in ipairs(rules.table(run)) do check(s.points==0,"new series starts at zero") end
-check(not manager.start(p,"metal","kira_pulse","warm_up"),"restart requires confirmation")
+check(not manager.start(p,"metal","daniel_stormforge","warm_up"),"restart requires confirmation")
 local bad=result(run,2);bad.finalized=false;check(not manager.accept(p,bad),"unfinished result refused")
 bad=result(run,2);bad.difficulty="warm_up";check(not manager.accept(p,bad),"difficulty locked")
 bad=result(run,2);bad.lap_count=3;check(not manager.accept(p,bad),"length locked")
@@ -89,7 +89,7 @@ local catalog=require "game.content.catalog";local cups=require "game.content.fo
 catalog.worlds[#catalog.worlds+1]={id="test_world",config={name="Test World"}}
 cups.test_cup={world_id="test_world",name="Test Championship",enabled=true,races={}}
 for i=1,5 do local id="test_track_"..i;catalog.tracks[#catalog.tracks+1]={id=id,world_id="test_world",proxy="#test"};cups.test_cup.races[i]=id end
-run=assert(manager.start(p,"test_world","kira_pulse","headliner"))
+run=assert(manager.start(p,"test_world","daniel_stormforge","headliner"))
 for i=1,5 do check(manager.accept(p,result(run,1)),"second-world progression") end
 check(career.overview(p).points==250 and p.career.worlds.metal.headliner.best_points.points==125,"worlds independent")
 cups.test_cup=nil;catalog.worlds[#catalog.worlds]=nil;for i=1,5 do catalog.tracks[#catalog.tracks]=nil end

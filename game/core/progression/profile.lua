@@ -19,8 +19,21 @@ local function nested(v,leaf)
     end
     return result
 end
+-- Slot 02 of the roster was Kira Pulse on the Pulse Kart until 0.3.0. A profile from then keeps everything it holds about that slot (unlocks, statistics, a
+-- championship in progress) under the names of its successor.
+M.RENAMED={kira_pulse="daniel_stormforge",pulse_kart="iron_valkyrie"}
+function M.renamed(value)
+    if type(value)=="string" then return M.RENAMED[value] or value end
+    if type(value)~="table" then return value end
+    local out={}
+    for key,item in pairs(value) do
+        local name=M.RENAMED[key]
+        if not name then out[key]=M.renamed(item) elseif value[name]==nil then out[name]=M.renamed(item) end
+    end
+    return out
+end
 function M.sanitize(data)
-    data=map(data)
+    data=M.renamed(map(data))
     local p={version=M.VERSION,master=number(data.master,1,0,1),music=number(data.music,1,0,1),sfx=number(data.sfx,1,0,1),
         ambience=number(data.ambience,1,0,1),ui=number(data.ui,1,0,1),
         deadzone=number(data.deadzone,.15,.05,.4),intro_seen=data.intro_seen==true,

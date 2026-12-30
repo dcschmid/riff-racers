@@ -34,9 +34,9 @@ vmath.quat_rotation_z = vmath.quat_rotation_x
 vmath.quat = function() return {x = 0, y = 0, z = 0, w = 1} end
 msg = {url = function(_, id, c) return tostring(id) .. "#" .. tostring(c) end, post = function() end}
 factory = {create = function() return "go" end}
-model = {play_anim = function() end}
+model = {play_anim = function() end, get_go = function() return "bone" end}
 physics = {raycast = function() return nil end}
-go = {
+go = {get_rotation = function() return {x = 0, y = 0, z = 0, w = 1} end,
     PLAYBACK_LOOP_FORWARD = "loop", PLAYBACK_ONCE_FORWARD = "once", set_parent = function() end, set_scale = function() end, set_rotation = function() end,
     set_position = function(p) camera_calls.pos = p end,
     set = function(url, property, value) if property == "fov" then camera_calls.fov = value end end,

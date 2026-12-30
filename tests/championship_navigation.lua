@@ -11,7 +11,7 @@ flow.showcase=function(_,name) state.current=name end
 flow.enter=function(_,name) state.current=name end
 state.settings=profile.sanitize({});state.world_index=1;state.track_index=1
 local manager=require "game.core.championship.manager"
-local run=assert(manager.start(state.settings,"metal","kira_pulse","legendary_set"))
+local run=assert(manager.start(state.settings,"metal","daniel_stormforge","legendary_set"))
 state.mode="championship";state.championship_run=run;state.current="PAUSE"
 flow.command(self,"track_select")
 assert(state.mode=="solo" and state.championship_run==nil and state.current=="TRACK_SELECT")

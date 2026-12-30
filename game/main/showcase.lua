@@ -17,12 +17,12 @@ local VIEWS={
     {offset={0,1.3,1.55},target={0,1.255,-.1},fov=15},   -- 13 driver face close-up, straight on (likeness review)
     {offset={-.85,1.31,1.3},target={0,1.255,-.1},fov=15}, -- 14 driver face close-up, three-quarter (likeness review)
     {offset={-3.6,.9,0},target={0,.62,0},fov=30},        -- 15 side profile from the driver's right (the hand brake lever side)
-    {offset={0,1.092,1.82},target={0,1.027,-.215},fov=15}, -- 16 Kira Pulse face close-up, straight on (she sits low in the Pulse Kart; the set is shown at scale 1.3)
-    {offset={-1.04,1.118,1.5},target={0,1.027,-.215},fov=15}, -- 17 Kira Pulse face close-up, three-quarter
-    {offset={2.86,1.3,3},target={0,.65,-.13},fov=30}, -- 18 Pulse Kart cockpit three-quarter (driver, steering wheel and seat)
-    {offset={0,1.44,1.745},target={0,1.38,-.216},fov=15},  -- 19 Tex Rivers face close-up, straight on (eye height about 1.38 m in the Backroad Kart, shown at scale 1.2)
-    {offset={-.96,1.462,1.44},target={0,1.38,-.216},fov=15}, -- 20 Tex Rivers face close-up, three-quarter
-    {offset={2.76,1.26,2.88},target={0,.6,-.12},fov=30}, -- 21 Backroad Kart cockpit three-quarter (driver, steering wheel and seat)
+    {offset={0,1.14,1.95},target={0,1.11,-.06},fov=15},      -- 16 Daniel Stormforge face close-up, straight on (in the Iron Valkyrie)
+    {offset={-1.1,1.17,1.6},target={0,1.11,-.06},fov=15},    -- 17 Daniel Stormforge face close-up, three-quarter
+    {offset={2.86,1.3,3},target={0,.65,-.13},fov=30},        -- 18 cockpit three-quarter (driver, steering wheel and seat), fits all twelve pairs
+    {offset={0,1.31,1.95},target={0,1.28,-.13},fov=17},      -- 19 Tex Rivers face close-up, straight on (in the Backroad Kart)
+    {offset={-1.1,1.34,1.6},target={0,1.28,-.13},fov=17},    -- 20 Tex Rivers face close-up, three-quarter
+    {offset={1.5,1.75,1.25},target={0,.85,.05},fov=30},      -- 21 hands on the steering wheel, from the front and above, fits all twelve pairs
 }
 function M.new()
     local index=tonumber(require("game.core.build_info").dev_config("racing.showcase","0")) or 0

@@ -236,7 +236,7 @@ local function pit(v,s,k,id,now,key)
             out.line=string.format("BOX %02d / %s",read.bay,out.line)
         end
         if read.state=="PIT_APPROACH" and s.entries and s.entries[id] then
-            out.line=string.format("BOX %02d / %s",read.bay,string.upper(s.entries[id].driver_name or s.entries[id].driver))
+            out.line=string.format("BOX %02d / %s",read.bay,string.upper(s.entries[id].short_name or s.entries[id].driver_name or s.entries[id].driver))
         end
         if read.state=="PIT_APPROACH" and read.bay and read.bay>0 and read.bay_distance and read.bay_distance<=BRAKE_ZONE then
             out.line=string.format("BOX %02d / %s",read.bay,PIT_WORDS.BRAKE)

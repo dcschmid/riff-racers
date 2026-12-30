@@ -18,7 +18,7 @@ for case in sys.argv[2:] or ['selection','world','standings','results','ceremony
     if os.environ.get('RIFF_SHOW_HOLD'):extra+=['--config=racing.show_hold='+os.environ['RIFF_SHOW_HOLD']]
     if os.environ.get('RIFF_SHOW_CLIP'):extra+=['--config=racing.show_clip='+os.environ['RIFF_SHOW_CLIP']]
     if os.environ.get('RIFF_SHOW_DIRECT'):extra+=['--config=racing.post_processing=0']
-    if case=='ai-ceremony':extra+=['--config=racing.show_champion=kira_pulse','--config=racing.show_player=imani_reed']
+    if case=='ai-ceremony':extra+=['--config=racing.show_champion=daniel_stormforge','--config=racing.show_player=imani_reed']
     if case=='missing-ceremony':extra+=['--config=racing.show_champion=imani_reed']
     if case.endswith('-ceremony') and case not in ('ai-ceremony','missing-ceremony'):
         extra+=['--config=racing.show_champion='+case[:-9].replace('-','_'),'--config=racing.show_player=imani_reed']

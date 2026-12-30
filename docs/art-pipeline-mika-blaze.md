@@ -1,5 +1,7 @@
 # Mika Blaze + Hard Rock Kart: production state
 
+> **History.** These models were replaced on 2026-12-30: [forma-racers.md](forma-racers.md). This page describes how the earlier ones were made.
+
 Binding workflow: [3d-asset-pipeline.md](3d-asset-pipeline.md). Art authority: [art-style.md](art-style.md).
 Earlier history: [mika-blaze-golden-sample.md](mika-blaze-golden-sample.md), [mika-blaze-premium-rebuild.md](mika-blaze-premium-rebuild.md).
 

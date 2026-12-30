@@ -121,7 +121,8 @@ def validate(root):
     for id,d in drivers.items():
         need(bool(re.fullmatch('[a-z][a-z0-9_]*',id)) and d.get('id')==id,'invalid driver id '+id)
         need(isinstance(d.get('available'),bool),'driver '+id+' needs available true/false')
-        need(set(d)<={'id','roster_index','display_name','available','driver_asset','kart_asset','portrait_asset','fixed_kart'},'unknown field on driver '+id+' (add it to this list and docs/roster.md first)')
+        need(set(d)<={'id','roster_index','display_name','available','driver_asset','kart_asset','portrait_asset','fixed_kart','short_name'},'unknown field on driver '+id+' (add it to this list and docs/roster.md first)')
+        need('short_name' not in d or isinstance(d['short_name'],str) and d['short_name'] and d['short_name']==d['short_name'].strip() and len(d['short_name'])<len(d['display_name']),'driver '+id+' needs a clean short name that is shorter than the display name')
         need(d.get('driver_asset') is None or d['driver_asset'] in roster['driver_assets'],'driver '+id+' references an unknown driver asset')
         need(d.get('kart_asset') is None or d['kart_asset'] in roster['karts'],'driver '+id+' references an unknown kart asset')
         need(d.get('fixed_kart') is None or d['fixed_kart'] in roster['karts'],'driver '+id+' references an unknown fixed kart')
@@ -170,7 +171,7 @@ def validate(root):
     need(rx.get('enabled') in (0,1) and rx.get('status')=='creative_draft' and 'no speech' in str(rx.get('note','')),'reactions need enabled 0/1, the creative_draft status and the no-speech note')
     need(names==['focus','gaze','nod','shake','surprise','confident','disappointed'],'reactions list must be the eight-gesture vocabulary without the seated variants')
     clips=rx.get('clips',{});frames=clips.get('frames',{})
-    flat=list(clips.get('seated',{}).values())+list(clips.get('standing',{}).values())+[clips.get('select')]
+    flat=list(clips.get('seated',{}).values())+list(clips.get('standing',{}).values())       # (the select idle is as long as the driver's own standing idle)
     need(all(isinstance(c,str) and c in frames and type(frames[c]) is int and 10<=frames[c]<=130 for c in flat),'every reaction clip needs a frame count')
     for key,name in clips.get('seated',{}).items():
         for driver_id,asset in (( id,d.get('driver_asset')) for id,d in drivers.items()):

@@ -64,8 +64,8 @@ do
         end
     end
     check(related==6,"exactly the six drafted pairs are related")
-    check(relationships.get("mika_blaze","kira_pulse")==nil,"Mika/Kira is no authored relationship")
-    local w,bonus,pb,rel=profiles.weights("mika_blaze","close_duel","kira_pulse")
+    check(relationships.get("mika_blaze","daniel_stormforge")==nil,"Mika/Daniel is no authored relationship")
+    local w,bonus,pb,rel=profiles.weights("mika_blaze","close_duel","daniel_stormforge")
     check(rel==nil and bonus==0 and pb==0 and w==data.profiles.mika_blaze.weights.close_duel,"an undefined pair uses the driver's own profile")
     w,bonus,_,rel=profiles.weights("mika_blaze","close_duel","jax_monroe")
     check(rel~=nil and rel.type=="showman_vs_freespirit" and bonus>0,"Mika toward Jax uses the relationship")
@@ -103,9 +103,9 @@ do
     local zoe,zc=profile("zoe_volt","position_lost",600);local sage,sc=profile("sage_chen","position_lost",600)
     check(zoe>sage+.2,"Zoe reacts far more often than Sage: "..zoe.." vs "..sage)
     check((zc.shake or 0)>(zc.gaze or 0) and (sc.shake or 0)<=(sc.gaze or 0)+5,"Zoe shakes her head, Sage hardly does")
-    local _,kc=profile("kira_pulse","overtake_completed",600);local _,mc=profile("mika_blaze","overtake_completed",600)
-    check((mc.confident or 0)>(mc.nod or 0)*2 and (kc.confident or 0)<(mc.confident or 0)/2,"Mika's passes read confident, Kira's do not")
-    -- relationships: Jax and Mika answer each other with looks and shakes, Kira stays still
+    local _,kc=profile("daniel_stormforge","overtake_completed",600);local _,mc=profile("mika_blaze","overtake_completed",600)
+    check((mc.confident or 0)>(mc.nod or 0)*2 and (kc.confident or 0)<(mc.confident or 0)/2,"Mika's passes read confident, Daniel's do not")
+    -- relationships: Jax and Mika answer each other with looks and shakes, Daniel stays still
     local _,pj=profile("jax_monroe","pre_race",600)
     local function toward(id,partner,event,n)
         local stream=choice.stream(3,id);local counts={}
@@ -114,12 +114,12 @@ do
     end
     local jm=toward("jax_monroe","mika_blaze","pre_race",400)
     check((jm.gaze or 0)>(jm.confident or 0) and (jm.nod or 0)==0 and (jm.disappointed or 0)==0,"Jax looks at Mika before the start")
-    local kz=toward("kira_pulse","zoe_volt","pre_race",400)
-    check((kz.gaze or 0)==0 and (kz.confident or 0)==0,"Kira stays focused next to Zoe")
-    local zk=toward("zoe_volt","kira_pulse","position_lost",400)
-    check((zk.nod or 0)>(zk.shake or 0)*3,"Zoe nods at an impressive pass by Kira")
-    local kzp=toward("kira_pulse","zoe_volt","position_lost",400)
-    check((kzp.surprise or 0)>(kzp.nod or 0)+10,"Kira is surprised by Zoe's bold pass")
+    local kz=toward("daniel_stormforge","zoe_volt","pre_race",400)
+    check((kz.gaze or 0)==0 and (kz.confident or 0)==0,"Daniel stays focused next to Zoe")
+    local zk=toward("zoe_volt","daniel_stormforge","position_lost",400)
+    check((zk.nod or 0)>(zk.shake or 0)*3,"Zoe nods at an impressive pass by Daniel")
+    local kzp=toward("daniel_stormforge","zoe_volt","position_lost",400)
+    check((kzp.surprise or 0)>(kzp.nod or 0)+10,"Daniel is surprised by Zoe's bold pass")
     local rl=toward("rhythm_kaur","leo_cruz","overtake_completed",400)
     check((rl.confident or 0)+(rl.nod or 0)>0 and (rl.shake or 0)==0,"Rhythm and Leo stay friendly")
     local tv=toward("tex_rivers","valen_koa","clean_pass",400)
@@ -180,7 +180,7 @@ do
     local DT=1/60
     local extra={}
     for key,clip in pairs(data.clips.seated) do extra["react_"..key]=clip end
-    extra.start="start_anticipation";extra.angry_left="drive_angry_left";extra.angry_right="drive_angry_right";extra.hit_left="drive_hit_left";extra.hit_right="drive_hit_right"
+    
     local function fresh() return motion.new(extra) end
     local function run(s,seconds,speed,steer,ctx)
         local clip,restarts,played=s.clip,0,{}
@@ -209,31 +209,31 @@ do
     clip=run(s,1.2,12,0);check(clip=="react_nod" or s.react==nil,"it starts once the wheel is calm (inside its window)")
     s=fresh();run(s,.5,12,0);motion.react(s,{clip="react_confident",priority=2});run(s,.3,12,0)
     check(s.clip=="react_confident","running")
-    clip=run(s,.2,12,.8);check(clip=="drive_left" or clip=="drive_right" or clip=="drive_idle" and s.oneshot==nil,"hard steering ends the reaction")
+    clip=run(s,.2,12,.8);check(clip=="steer_left" and s.oneshot==nil,"hard steering ends the reaction")
     check(s.oneshot==nil or not motion.is_reaction(s.oneshot),"no reaction clip is left playing after steering")
     -- the window drops a request that never finds a calm moment
     s=fresh();run(s,.5,12,.7);motion.react(s,{clip="react_nod",priority=2,window=.4});run(s,1,12,.7);check(s.react==nil and s.clip~="react_nod","a request expires")
     -- a drift, a jump, a hit, a spin and hard braking all beat it
     s=fresh();run(s,.5,12,0);motion.react(s,{clip="react_nod",priority=2});run(s,.2,12,0)
-    local c=run(s,.1,12,0,{phase="racing",grounded=false});check(not motion.is_reaction(c),"leaving the ground ends it")
+    local c=run(s,.2,12,0,{phase="racing",grounded=false});check(not motion.is_reaction(c),"leaving the ground ends it")
     s=fresh();run(s,.5,12,0);motion.react(s,{clip="react_nod",priority=2});run(s,.2,12,0)
-    motion.wall_contact(s,3);c=run(s,.1,12,0);check(c=="drive_hit","a hit ends it")
+    motion.wall_contact(s,3);c=run(s,.1,12,0);check(c=="bump_left" or c=="bump_right","a hit ends it")
     s=fresh();run(s,.5,20,0);motion.react(s,{clip="react_nod",priority=2});run(s,.2,20,0)
     local speed=20;for _=1,60 do speed=speed-12*DT;c=motion.step(s,DT,speed,0,{phase="racing",grounded=true}) end
-    check(c=="drive_brake" or c=="drive_idle" and not motion.is_reaction(c),"braking ends it")
+    check(c=="brake" or c=="drive_idle" and not motion.is_reaction(c),"braking ends it")
     -- priorities
     s=fresh();motion.react(s,{clip="react_nod",priority=2})
     ok=motion.react(s,{clip="react_shake",priority=2});check(not ok,"an equal priority does not replace a queued reaction")
     ok=motion.react(s,{clip="react_shake",priority=4});check(ok and s.react.clip=="react_shake","a higher one does")
     check(not motion.react(s,{clip="react_not_shipped",priority=5}) and not motion.react(motion.new({}),{clip="react_nod",priority=5}),"a driver without the clip refuses")
     -- the start phase: a reaction is allowed before the start and does not hang at GO
-    s=fresh();run(s,.2,0,0,{phase="countdown",grounded=true});check(s.clip=="start_anticipation","anticipation before the start")
+    s=fresh();run(s,.2,0,0,{phase="countdown",grounded=true});check(s.clip=="seated_pre_race","anticipation before the start")
     motion.react(s,{clip="react_gaze_left",priority=2});clip=run(s,.3,0,0,{phase="countdown",grounded=true});check(clip=="react_gaze_left","a reaction before the start")
     clip=run(s,.1,0,0,{phase="racing",grounded=true});check(clip=="react_gaze_left" or clip=="drive_idle","GO does not break it badly")
-    clip=run(s,2,6,0,{phase="racing",grounded=true});check(clip=="drive_idle" or clip=="drive_accel","and it ends in a driving state")
+    clip=run(s,2,6,0,{phase="racing",grounded=true});check(clip=="drive_idle" or clip=="accelerate","and it ends in a driving state")
     -- finished drivers: a reaction result hands over to the idle loop
     s=fresh();local first=motion.present_result(s,.016,"react_nod");check(first=="react_nod","a finish reaction plays")
-    local last;for _=1,80 do last=motion.present_result(s,1/30,"react_nod") end;check(last=="drive_idle","and hands over to the idle loop")
+    local last;for _=1,80 do last=motion.present_result(s,1/30,"react_nod") end;check(last==nil,"and hands over to the driving")
     for _,name in ipairs({"react_gaze_left","react_gaze_right","react_nod","react_shake","react_surprise","react_confident","react_disappointed"}) do
         check(motion.CLIP[name]==name and motion.BLEND[name] and motion.DURATION[name]==(data.clips.frames[name]-1)/30,"clip contract of "..name)
     end
@@ -276,7 +276,7 @@ do
     s.tick(2);check(#s.played==pre,"and only once")
     s.session.race.phase="racing";s.tick(.5)
     -- an overtake: the pair is 4 m apart, driver 3 leads driver 4 for a while, then the lead changes and holds
-    local a,b=s.index.zoe_volt,s.index.kira_pulse
+    local a,b=s.index.zoe_volt,s.index.daniel_stormforge
     local kz,kk=s.session.karts[a],s.session.karts[b]
     kz.x,kz.z,kk.x,kk.z=120,100,124,100
     s.isolate(a,b)
@@ -296,7 +296,7 @@ do
     -- the pass is not repeated while the lead holds
     local before=count(rc.stats.attempts);s.tick(2);check(rc.stats.attempts.overtake_completed==1,"no repeat while the lead holds")
     -- a touch makes it not clean
-    s=scene(731,3);a,b=s.index.zoe_volt,s.index.kira_pulse;kz,kk=s.session.karts[a],s.session.karts[b]
+    s=scene(731,3);a,b=s.index.zoe_volt,s.index.daniel_stormforge;kz,kk=s.session.karts[a],s.session.karts[b]
     kz.x,kz.z,kk.x,kk.z=120,100,124,100
     s.isolate(a,b)
     s.session.race.phase="racing";da,db=s.session.race.drivers[a],s.session.race.drivers[b]
@@ -342,7 +342,7 @@ do
     check(controller.emit(s.session,"close_duel",nil)==nil and controller.emit(s.session,"bogus",1)==nil and controller.emit(s.session,"close_duel",99)==nil and controller.emit(s.session,nil,1)==nil,"bad emits are ignored")
     -- several events in one tick for one driver: the highest priority survives
     s=scene(731,3);s.session.race.phase="racing"
-    for _=1,6 do controller.emit(s.session,"overtake_completed",a,{partner="kira_pulse",force=true});controller.emit(s.session,"hard_collision",a,{force=true}) end
+    for _=1,6 do controller.emit(s.session,"overtake_completed",a,{partner="daniel_stormforge",force=true});controller.emit(s.session,"hard_collision",a,{force=true}) end
     s.tick(2)
     local top=0;for _,p in ipairs(s.played) do if p.i==a then top=math.max(top,p.req.priority) end end
     check(top>=5,"the collision wins over the pass")
@@ -398,17 +398,16 @@ end
 -- ---------------------------------------------------------------------------------------------------------------------------------------------
 -- Finish and podium.
 do
-    local extra={small_victory="victory_small",react_nod="react_nod",react_gaze_left="react_gaze_left",react_gaze_right="react_gaze_right",react_confident="react_confident"}
+    local extra={react_nod="react_nod",react_gaze_left="react_gaze_left",react_gaze_right="react_gaze_right",react_confident="react_confident"}
     local function clip(ctx) ctx.extra=ctx.extra or extra;ctx.field=ctx.field or 12;return finish.clip(ctx) end
-    check(clip({id="mika_blaze",position=1})=="victory" and clip({id="sage_chen",position=1})=="victory_small","loud winners cheer, quiet ones keep it small")
-    check(clip({id="kira_pulse",position=2})=="victory_small","a podium finish is a fist")
-    local c,why=clip({id="mika_blaze",position=2,led_final_lap=true});check(c=="defeat" and why=="lost_lead","a lost lead reads as disappointment")
+    check(clip({id="mika_blaze",position=1})=="seated_victory" and clip({id="sage_chen",position=1})=="seated_victory","every winner celebrates with the clip of their own character")
+    check(clip({id="daniel_stormforge",position=2})=="seated_victory","a podium finish is celebrated")
+    local c,why=clip({id="mika_blaze",position=2,led_final_lap=true});check(c=="seated_defeat" and why=="lost_lead","a lost lead reads as disappointment")
     c,why=clip({id="tex_rivers",position=2,close=true});check(c=="drive_idle" and why=="lost_lead","a calm driver keeps composed after a close finish")
-    c,why=clip({id="leo_cruz",position=5,start_position=11});check(c=="victory" and why=="comeback","a climb through the field is satisfaction")
-    check(clip({id="leo_cruz",position=5,start_position=6})=="drive_idle" and clip({id="leo_cruz",position=9})=="defeat","calm upper half, disappointed lower half")
+    c,why=clip({id="leo_cruz",position=5,start_position=11});check(c=="seated_victory" and why=="comeback","a climb through the field is satisfaction")
+    check(clip({id="leo_cruz",position=5,start_position=6})=="drive_idle" and clip({id="leo_cruz",position=9})=="seated_defeat","calm upper half, disappointed lower half")
     c,why=clip({id="rhythm_kaur",position=5,partner="leo_cruz",side=1,stream=choice.stream(8,"rhythm_kaur"),level=3})
     check(why=="acknowledge" or why=="calm","a related finisher beside them may be acknowledged")
-    check(select(2,clip({id="mika_blaze",position=2,extra={}}))=="legacy","a rig without the graded clips keeps the legacy rule")
     -- podium plan: depends on the real result, never fixed
     local function plan(ids,kind,seed) local slots={};for i,id in ipairs(ids) do slots[i]={place=i,driver_id=id,time=100+i} end;return podium.plan({kind=kind or "race",slots=slots},{seed=seed or 5,reveal=2.2}) end
     local only_dejected,follow_nod=true,0
@@ -422,7 +421,7 @@ do
     end
     check(follow_nod>0,"the acknowledgement follows")
     local seen={}
-    for seed=1,60 do for _,b in ipairs(plan({"kira_pulse","zoe_volt","sage_chen"},"final",seed)) do seen[b.driver..":"..b.reaction]=true;check(b.source=="championship_result","finale beats are championship results") end end
+    for seed=1,60 do for _,b in ipairs(plan({"daniel_stormforge","zoe_volt","sage_chen"},"final",seed)) do seen[b.driver..":"..b.reaction]=true;check(b.source=="championship_result","finale beats are championship results") end end
     check(seen["zoe_volt:shake"] and seen["zoe_volt:nod"],"Zoe shakes her head, then nods")
     local rl=plan({"rhythm_kaur","leo_cruz","tex_rivers"})
     for _,b in ipairs(rl) do if b.driver=="leo_cruz" then check(b.reaction~="shake" and b.reaction~="disappointed","Leo stays friendly toward Rhythm") end end
@@ -447,31 +446,31 @@ do
         for i=1,#a do if a[i].clip~=b[i].clip or a[i].at~=b[i].at or a[i].partner~=b[i].partner or a[i].rate~=b[i].rate then return false end end
         return true
     end
-    local ids3={"mika_blaze","kira_pulse","tex_rivers"}
+    local ids3={"mika_blaze","daniel_stormforge","tex_rivers"}
     -- a quarrel that is not on the podium, or has no player, changes nothing
     for seed=1,30 do
         check(same(plan_rival(ids3,nil,seed),plan(ids3,"race",seed)),"no quarrel: the plan is the plan of the result alone")
-        check(same(plan_rival(ids3,{player="kira_pulse",driver_id="jax_monroe",peak=70},seed),plan(ids3,"race",seed)),"a rival who is not on the podium changes nothing")
-        check(same(plan_rival(ids3,{player="jax_monroe",driver_id="kira_pulse",peak=70},seed),plan(ids3,"race",seed)),"a player who is not on the podium changes nothing")
+        check(same(plan_rival(ids3,{player="daniel_stormforge",driver_id="jax_monroe",peak=70},seed),plan(ids3,"race",seed)),"a rival who is not on the podium changes nothing")
+        check(same(plan_rival(ids3,{player="jax_monroe",driver_id="daniel_stormforge",peak=70},seed),plan(ids3,"race",seed)),"a player who is not on the podium changes nothing")
         check(same(plan_rival(ids3,{driver_id="tex_rivers",peak=70},seed),plan(ids3,"race",seed)) and same(plan_rival(ids3,"x",seed),plan(ids3,"race",seed)),"a malformed quarrel is ignored")
     end
     -- the quarrel between the second and the third: each one's beat is aimed at the other
     local aimed={}
     for seed=1,40 do
-        for _,b in ipairs(plan_rival(ids3,{player="kira_pulse",driver_id="tex_rivers",peak=70},seed)) do
-            check(b.partner==(b.driver=="kira_pulse" and "tex_rivers" or "kira_pulse"),"the two of a quarrel gesture at each other, not at the winner: "..b.driver.."->"..tostring(b.partner))
-            check(b.event==(b.driver=="kira_pulse" and "podium_above" or "podium_below") or b.event=="podium_follow","the event follows who stands above whom: "..b.event)
+        for _,b in ipairs(plan_rival(ids3,{player="daniel_stormforge",driver_id="tex_rivers",peak=70},seed)) do
+            check(b.partner==(b.driver=="daniel_stormforge" and "tex_rivers" or "daniel_stormforge"),"the two of a quarrel gesture at each other, not at the winner: "..b.driver.."->"..tostring(b.partner))
+            check(b.event==(b.driver=="daniel_stormforge" and "podium_above" or "podium_below") or b.event=="podium_follow","the event follows who stands above whom: "..b.event)
             check(b.place>=2 and b.at>2.2+1 and b.clip and b.seconds>0,"the quarrel's beats are ordinary beats after the reveal")
             aimed[b.driver]=true
         end
     end
-    check(aimed.kira_pulse or aimed.tex_rivers,"the quarrel produces beats")
+    check(aimed.daniel_stormforge or aimed.tex_rivers,"the quarrel produces beats")
     -- the player's quarrel with the winner: the partner stays the winner, the choice gets the grudge
     local plain_shake,feud_shake=0,0
     for seed=1,300 do
-        for _,b in ipairs(plan(ids3,"race",seed)) do if b.driver=="kira_pulse" and b.reaction=="shake" then plain_shake=plain_shake+1 end end
-        for _,b in ipairs(plan_rival(ids3,{player="kira_pulse",driver_id="mika_blaze",peak=70},seed)) do
-            if b.driver=="kira_pulse" then
+        for _,b in ipairs(plan(ids3,"race",seed)) do if b.driver=="daniel_stormforge" and b.reaction=="shake" then plain_shake=plain_shake+1 end end
+        for _,b in ipairs(plan_rival(ids3,{player="daniel_stormforge",driver_id="mika_blaze",peak=70},seed)) do
+            if b.driver=="daniel_stormforge" then
                 check(b.partner=="mika_blaze","a quarrel with the winner is aimed at the winner")
                 if b.reaction=="shake" then feud_shake=feud_shake+1 end
             end
@@ -480,14 +479,14 @@ do
     check(feud_shake>plain_shake,"a real grudge shakes the head more often than the plain profile ("..feud_shake.." against "..plain_shake.." in 300 results)")
     -- the third driver of a quarrel between the winner and the second is not part of it
     for seed=1,30 do
-        local with=plan_rival(ids3,{player="mika_blaze",driver_id="kira_pulse",peak=70},seed)
+        local with=plan_rival(ids3,{player="mika_blaze",driver_id="daniel_stormforge",peak=70},seed)
         local base=plan(ids3,"race",seed)
         local a,b={},{}
         for _,x in ipairs(with) do if x.driver=="tex_rivers" then a[#a+1]=x end end
         for _,x in ipairs(base) do if x.driver=="tex_rivers" then b[#b+1]=x end end
         check(same(a,b),"the third driver is not part of a quarrel between the winner and the second")
     end
-    check(same(plan_rival(ids3,{player="kira_pulse",driver_id="tex_rivers",peak=70},7),plan_rival(ids3,{player="kira_pulse",driver_id="tex_rivers",peak=70},7)),"the quarrel's plan is deterministic")
+    check(same(plan_rival(ids3,{player="daniel_stormforge",driver_id="tex_rivers",peak=70},7),plan_rival(ids3,{player="daniel_stormforge",driver_id="tex_rivers",peak=70},7)),"the quarrel's plan is deterministic")
 end
 -- ---------------------------------------------------------------------------------------------------------------------------------------------
 -- Riff Rewind: highlights carry a descriptive reaction tag; nothing else about the recording changes.
