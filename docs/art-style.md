@@ -1,6 +1,6 @@
 # True Low-Poly, Game-Ready Stylized 3D
 
-This is the authoritative global art direction for **Riff Racers**. It supersedes
+This is the authoritative global art direction for **Riffcharged Racing**. It supersedes
 all earlier art targets and production quotas, including instructions in old pass
 reports, Blender recipes, agent prompts and benchmark documents. Technical delivery
 is described in [3d-asset-standard.md](3d-asset-standard.md); the complete gate audit
@@ -27,7 +27,7 @@ fidelity through repeated comparison and correction in live Blender MCP.
 **Low-poly is a deliberate visual style: true low-poly with faceted, readable forms.**
 It is still not a polygon quota and never a reason to destroy a silhouette to lower a counter.
 
-Riff Racers should look polished, colorful, charming, energetic and intentionally
+Riffcharged Racing should look polished, colorful, charming, energetic and intentionally
 stylized. Quality comes from strong silhouettes, appealing proportions, clean
 polygonal shapes, good topology, expressive animation, bold color blocking,
 cohesive materials, excellent lighting and attractive composition. The anime
@@ -43,7 +43,7 @@ vegetation, props, gameplay objects, shortcuts, traps, obstacles, hazards, picku
 boost elements, signs, barriers, grandstands, landmarks, garage spaces, co-op
 lobbies, menus/world presentation, particles, VFX, lighting, materials and decals.
 Music worlds have distinct themes within this shared visual language. Global
-Riff Racers branding remains genre-neutral; Metal imagery belongs to its world.
+Riffcharged Racing branding remains genre-neutral; Metal imagery belongs to its world.
 Rock, Punk, Country, Pop, Electronic, Hip-Hop, Funk, Soul and future genres can
 have their own worlds. Shared DNA is stylized, music-driven, energetic arcade
 racing, low-poly, strong silhouettes, high readability and distinctive worlds.
@@ -173,7 +173,7 @@ foundations. No complex Blender-only shader graph is required.
 
 Technology and numbers: [RENDERING_2_0.md](RENDERING_2_0.md). The art rule behind it: **the improvement comes from lighting,
 materials, atmosphere, depth, landmarks and controlled effects, not from polygon count.** Dark is never invisible; readability beats
-effects. These two tracks keep the shared Riff Racers identity (chunky karts, bold colour blocks, vertex-colour materials,
+effects. These two tracks keep the shared Riffcharged Racing identity (chunky karts, bold colour blocks, vertex-colour materials,
 no photorealism); their current binding uses no textures. New textures require the explicit runtime integration in the asset standard.
 Their **look tables** (`environment.look`) let the same renderer give two clearly different worlds.
 

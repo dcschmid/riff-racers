@@ -15,7 +15,7 @@ class Credits(unittest.TestCase):
     def test_original_content_is_not_external(self):
         data = cp.content(ROOT)
         ids = {p for e in data['third_party'] for p in e.get('packs', [])}
-        self.assertFalse(any(p.startswith('project-music') or p == 'riff-racers-official-logo' for p in ids))
+        self.assertFalse(any(p.startswith('project-music') or p == 'riffcharged-racing-official-logo' for p in ids))
         self.assertEqual(6, len(data['sections']))
         self.assertIn('Daniel Schmid', data['sections'][0]['description'])
         self.assertIn('AceMusic', data['sections'][2]['description'])

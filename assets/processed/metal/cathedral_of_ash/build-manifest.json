@@ -94,7 +94,7 @@
     "assets/processed/metal/cath-stand-arcade-b.glb": "2c790bbd1bfc6e37b3a3b45689e3d3ae52aeea75cfc46d86fbedaabac3a54626",
     "assets/processed/metal/cath-stand-arcade-c.glb": "08b1b275c8abf445a2ea5f6e58352a39ec210b4f9e806756514786c03bd0594e",
     "assets/processed/metal/cath-stand-b.glb": "74900f4dd6adbfdb387ef005a143bd634aba9cd1310bb4cda317772485dfa374",
-    "assets/processed/metal/cath-start-gantry.glb": "4630bc5e7706403d554e9cfe33ff02369808f99804b85104528ec97b7937d3fb",
+    "assets/processed/metal/cath-start-gantry.glb": "a2f36b5c56a0d2285aae16e9a72802b41f3930622c62a6f969c88261702dea40",
     "assets/processed/metal/cath-statue.glb": "b7c0bd70f1b1260710ae4a9c02d079dd262b0bafc818bfeecd82511bad34e0ec",
     "assets/processed/metal/cath-torch.glb": "b28622353beb09636e98fcf2b8b4360b01764888f798c1348e8a7110a7c9ce69",
     "assets/processed/metal/cath-tree-a.glb": "485919a96e8c5cbbde8e6d6ca5af49808b4a2166cffae032c4b190ecbf454ddc",
@@ -119,7 +119,7 @@
     "track_geometry": "4a938ec46991c465fb62dcb77013f8a6b5ed8fe03f8c67999293958eb3e155b0"
   },
   "chunk_triangles": {
-    "c01_nave": 58878,
+    "c01_nave": 58876,
     "c02_nave": 27028,
     "c03_north_transept": 28690,
     "c04_north_transept": 23950,

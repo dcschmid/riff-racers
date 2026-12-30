@@ -4,10 +4,10 @@ Human-written release notes. Versions identify application builds; save schemas
 are documented separately. Published so far, on itch.io: `0.1.0-alpha.1` (2026-11-30,
 Linux and Windows) and `0.2.0-alpha.1` (2026-12-06, also macOS, untested on a Mac).
 
-## Unreleased — Sprint 6, Track Engineering (branch `0.3.0-alpha.1`)
+## 0.3.0-alpha.1 — not released yet (Sprint 6, Track Engineering, and the new name)
 
 The five tracks of World 1 were rebuilt from the inside, nothing new in World 2. State, open defects and the way back:
-[release-gate.md](docs/engineering/track-engineering-sprint-6/release-gate.md). The version number is not decided yet.
+[release-gate.md](docs/engineering/track-engineering-sprint-6/release-gate.md). The version number was decided on 2026-12-30.
 
 ### Added
 
@@ -18,6 +18,8 @@ The five tracks of World 1 were rebuilt from the inside, nothing new in World 2.
 
 ### Changed
 
+- **Riff Racers is now called Riffcharged Racing**: title, logo, icon, texts, start gantries, the main stage and the airship of Iron Chorus, file names and the page on itch.io. Saves, settings,
+  best times and Riff Rewind recordings stay where they are ([what stays and why](docs/rebranding-riffcharged.md)).
 - Shortcuts, climbs and descents are smoother; several shortcuts carry a real risk now and pay for a clean run.
 - Puddles, ice and ash lie where they can be seen, and away from the places where they threw karts into walls.
 - Speed tyres are poor on ice and on any snow. Weather ice forms only on the painted ice.

@@ -75,10 +75,10 @@ def install_windows(bundle, cache):
         (notices / 'vulkan-runtime.json').write_text(json.dumps(item, indent=2) + '\n')
 
 
-MAC_README = ('Open "RIFF RACERS.app". This download is for %s; %s\n'
+MAC_README = ('Open "RIFFCHARGED RACING.app". This download is for %s; %s\n'
               'This build is not signed or notarized by Apple and has not been tested on a real Mac yet (macOS 12 or newer is required by the program file).\n'
-              'If macOS refuses to open it: macOS 15 and newer - try to open it once, then open System Settings > Privacy & Security and use "Open Anyway" for RIFF RACERS;\n'
-              'older macOS - Control-click (right-click) the app and choose Open. Only do this for a download you got from the official Riff Racers page.\n')
+              'If macOS refuses to open it: macOS 15 and newer - try to open it once, then open System Settings > Privacy & Security and use "Open Anyway" for RIFFCHARGED RACING;\n'
+              'older macOS - Control-click (right-click) the app and choose Open. Only do this for a download you got from the official Riffcharged Racing page.\n')
 
 
 def common_files(bundle, metadata, platform, architecture=None):
@@ -91,7 +91,7 @@ def common_files(bundle, metadata, platform, architecture=None):
     shutil.copy2(ROOT / 'LICENSE.txt', bundle / 'LICENSE.txt')
     shutil.copy2(ROOT / 'FEEDBACK.txt', bundle / 'FEEDBACK.txt')
     text = '\n'.join((
-        'Riff Racers Alpha', 'GAME_VERSION=' + metadata['version'], 'RC=' + str(metadata.get('rc') or ''), 'SAVE_VERSION=' + str(metadata['save_version']),
+        'Riffcharged Racing Alpha', 'GAME_VERSION=' + metadata['version'], 'RC=' + str(metadata.get('rc') or ''), 'SAVE_VERSION=' + str(metadata['save_version']),
         'BUILD_CHANNEL=' + metadata['channel'], 'PLATFORM=' + platform,
         'DISTRIBUTION=' + ('web' if platform == 'html5' else metadata.get('distribution', 'standalone')),
         'ARCHITECTURE=' + ('wasm32' if platform == 'html5' else architecture or 'x86_64'),
@@ -100,14 +100,14 @@ def common_files(bundle, metadata, platform, architecture=None):
     (bundle / 'build-info.txt').write_text(text + '\n')
     if platform == 'linux':
         # S5U-04: a PNG icon and an optional per-user menu entry; nothing is installed unless the player runs install-desktop-entry
-        shutil.copy2(ROOT / 'assets/branding/icon/png/riff_racers_icon_512.png', bundle / 'riff-racers.png')
-        shutil.copy2(ROOT / 'tools/linux/riff-racers.desktop.in', bundle / 'riff-racers.desktop.in')
+        shutil.copy2(ROOT / 'assets/branding/icon/png/riffcharged_icon_512.png', bundle / 'riffcharged-racing.png')
+        shutil.copy2(ROOT / 'tools/linux/riffcharged-racing.desktop.in', bundle / 'riffcharged-racing.desktop.in')
         shutil.copy2(ROOT / 'tools/linux/install-desktop-entry', bundle / 'install-desktop-entry')
         (bundle / 'install-desktop-entry').chmod(0o755)
     (bundle / 'README.txt').write_text(
-        'Riff Racers Alpha v' + metadata['version'] + ('+rc.' + str(metadata['rc']) if metadata.get('rc') else '') + ' (early test build)\n' +
-        {'linux': 'Launch ./riff-racers from this folder. Ubuntu 22.04+ x86_64 and graphics drivers required.\nOptional: ./install-desktop-entry adds a menu entry with the game icon for your user only (./install-desktop-entry --remove undoes it).\n',
-         'windows': 'Launch RiffRacers.exe. This Windows build has not been tested on real Windows hardware yet.\n',
+        'Riffcharged Racing Alpha v' + metadata['version'] + ('+rc.' + str(metadata['rc']) if metadata.get('rc') else '') + ' (early test build)\n' +
+        {'linux': 'Launch ./riffcharged-racing from this folder. Ubuntu 22.04+ x86_64 and graphics drivers required.\nOptional: ./install-desktop-entry adds a menu entry with the game icon for your user only (./install-desktop-entry --remove undoes it).\n',
+         'windows': 'Launch RiffchargedRacing.exe. This Windows build has not been tested on real Windows hardware yet.\n',
          'macos-intel': MAC_README % ('Intel Macs (x86_64)', 'Apple Silicon Macs: please use the Apple Silicon download instead.'),
          'macos-arm64': MAC_README % ('Apple Silicon Macs (arm64)', 'Intel Macs: please use the Intel download instead.'),
          'html5': 'Serve this folder over HTTP(S); open index.html. Click or press a key to enable audio.\n'}[platform] +

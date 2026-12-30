@@ -83,7 +83,7 @@
     "assets/processed/metal/riot-driftwall-r.glb": "e1e6c214903dd3cd87c13749623c3fb0f932f4582aa26a4fd6bdf289a9ebd6a6",
     "assets/processed/metal/riot-fence-run.glb": "640d4fadb983a9c0ebd99098275966e03e8b37595ca5b876e64848832c2ff23b",
     "assets/processed/metal/riot-flame-pylon.glb": "39fd6587d8b3ba8d21a64cac1bd92f51e51e4d9d15a21d6a60fe2b84773a73da",
-    "assets/processed/metal/riot-gantry.glb": "c08bd9af2ea31f02536b9fc844d6c642a4ed03c2a31d4de8d0b905391d8811f3",
+    "assets/processed/metal/riot-gantry.glb": "1c95187b9b946c5e614ac91b1a33321047e3e0ea7ba7b2aeaa4ee4272d325723",
     "assets/processed/metal/riot-hall-a.glb": "9e01c2871849ff3517f721082d18c4bbc14ed560aaf88d93ea48663fef8f2a03",
     "assets/processed/metal/riot-lamp-post.glb": "c80411396591fe23f8520d27d0d366ea556e429df813ac7b1ec4fffeddae318b",
     "assets/processed/metal/riot-light-span.glb": "0d6d26349c907a81d14efbfe60406cf5aaf8946b70d7952c72b036108ba1194f",
@@ -121,7 +121,7 @@
     "track_geometry": "4a938ec46991c465fb62dcb77013f8a6b5ed8fe03f8c67999293958eb3e155b0"
   },
   "chunk_triangles": {
-    "c01_arena": 173568,
+    "c01_arena": 173584,
     "c02_alley": 96988,
     "c03_alley": 55980,
     "c04_bridge": 87288,

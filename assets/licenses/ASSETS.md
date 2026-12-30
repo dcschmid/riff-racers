@@ -160,16 +160,19 @@ portal, screen, light and smoke models with no additional third-party assets.
 `tools/asset_import/menu_audio.py` generates the original short menu pulse/cue
 without samples (project original). `assets/processed/ui/iron-chorus.png` is an unmodified
 HUD-free Defold screenshot of existing original circuit art, captured by
-`tools/validation/menu_preview.py` (project original). Lato's existing OFL license remains
+`tools/validation/menu_preview.py` (project original). It and `razorline-riot.png` were taken again on 2026-12-30, because the
+old pictures showed the earlier name of the game (`--track iron_chorus --node 369` and `--track razorline_riot --node 372`, both with
+`--engine-arg=--config=racing.atmosphere=no_fog` and `--engine-arg='--config=racing.photo=rel=1;pos=0,4.4,-9.5;look=0,3.7,20;fov=60;freeze=-1;preroll=60'`). Lato's existing OFL license remains
 a separate attribution above. Source-pack hashes are unchanged.
 
-## Official title logo (2026-10-08)
+## Official title logo (2026-12-30)
 
-- Creator: Riff Racers project / user-supplied artwork.
-- Source: `docs/reference/riff-racers-logo.png`, supplied by the project owner for use as the official game logo.
-- License: `LicenseRef-User-Supplied-Riff-Logo`; project-specific permission, no public redistribution license asserted. See `assets/licenses/RIFF-LOGO.txt`.
-- Source SHA-256: `47ba83328d0e8853d68f8d686f3adf3a230cae290ef2239b2df2fa2d4352195b`.
-- Runtime: `assets/processed/ui/riff-racers-logo.png`, losslessly optimized RGBA PNG, 2048 x 682; no cropping, resizing or artwork changes.
+- Creator: Riffcharged Racing project / user-supplied artwork.
+- Source: `docs/reference/riffcharged-racing-logo.png`, supplied by the project owner with the branding package and approved as the game logo when Riff Racers became Riffcharged Racing.
+- License: `LicenseRef-User-Supplied-Riffcharged-Logo`; project-specific permission, no public redistribution license asserted. See `assets/licenses/RIFFCHARGED-LOGO.txt`.
+- Source SHA-256: `a11002c76febc4ecd47aa4e2e67134e8efc376c7f3b73ea23378d0e0804f642a`.
+- Runtime: `assets/processed/ui/riffcharged-racing-logo.png`, losslessly optimized RGBA PNG, 1800 x 600; no cropping, resizing or artwork changes.
+- The logo of the earlier name (`docs/reference/riff-racers-logo.png`, 2026-10-08) is a project record and is not in the game.
 
 ## Local Co-op roster previews (2026-10-08)
 
@@ -251,4 +254,4 @@ No external mesh, texture, font or downloaded model was used.
 
 ## Game icon
 
-`riff-racers-game-icon`: a new AI-generated image draft for the desktop release (Sprint 5 Update 01, S5U-02), a low-poly tyre with guitar pick and lightning, chequered flag and equaliser bars. It is not a stock icon and uses no purchased asset. The owner approved the design as delivered on 2026-12-06. Files: `assets/branding/icon/` (1024 px master, PNG sizes 16–1024, `riff_racers_windows.ico`, `riff_racers_windows_defold.ico` (the same approved PNGs as BMP frames for Defold's bundler, S5U-03), `riff_racers_macos.icns`, `macos_iconset/`); the SHA-256 of every file is in `docs/releases/sprint5-update/icon-review/SHA256SUMS.txt`. Project original, all rights reserved. The official logo (`RIFF-LOGO.txt`) is unchanged and remains the title-screen wordmark.
+`riffcharged-racing-game-icon`: the app icon of the Riffcharged Racing branding package, an R with a lightning bolt on a dark square, supplied by the owner and approved for the game on 2026-12-30. It is not a stock icon and uses no purchased asset. Files: `assets/branding/icon/`: delivered unchanged are the 1254 px master, the PNG sizes 16, 32, 48, 64, 128, 256, 512 and 1024, `macos_iconset/` and `riffcharged_windows.ico`; derived from them are the PNG sizes 24 and 96, `riffcharged_macos.icns` and `riffcharged_windows_defold.ico` (32-bit BMP frames for Defold's bundler). Project original, all rights reserved. The official logo is registered separately.

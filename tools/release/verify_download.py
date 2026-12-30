@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Check a downloaded or installed build against the RC manifest, file by file (ALPHA-11, after publication).
 
-    python3 tools/release/verify_download.py docs/releases/alpha/artifacts/alpha10/rc-manifest.json --platform linux-x86_64 ~/Downloads/RiffRacers-....zip
+    python3 tools/release/verify_download.py docs/releases/alpha/artifacts/alpha10/rc-manifest.json --platform linux-x86_64 ~/Downloads/RiffchargedRacing-....zip
     python3 tools/release/verify_download.py MANIFEST --platform windows-x86_64 /path/to/installed/folder --allow-extra '.itch/*' --allow-extra '.itch.toml'
 
 itch.io may rebuild the ZIP container, so the ZIP's own hash is only printed; what must match is every file inside. A folder installed by the itch app may
-lack the top folder `RiffRacers/` (butler pushed its contents): that prefix is stripped automatically when every downloaded path lacks it. Files the itch app adds
+lack the top folder `RiffchargedRacing/` (`RiffRacers/` in the two alphas before the rename; butler pushed its contents): that prefix is stripped automatically when every downloaded path lacks it. Files the itch app adds
 are named with `--allow-extra`; anything else extra, missing or changed is a mismatch, and the exit code is 1. This reads files only; it never contacts itch.io.
 """
 import argparse
@@ -14,6 +14,7 @@ import json
 import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from release.packaging import PROGRAMS
 from release.runtime import sha256
 from release.rc_manifest import tree, zip_members
 
@@ -32,9 +33,9 @@ def downloaded(path):
 def compare(manifest, platform, path, allow_extra=()):
     recorded = {f['path']: f for f in manifest['bundles'][platform]}
     found = downloaded(path)
-    prefix = 'RiffRacers/'
-    if all(p.startswith(prefix) for p in recorded) and found and not any(p.startswith(prefix) for p in found):
-        recorded = {p[len(prefix):]: f for p, f in recorded.items()}
+    for prefix in (name + '/' for name in PROGRAMS):
+        if recorded and all(p.startswith(prefix) for p in recorded) and found and not any(p.startswith(prefix) for p in found):
+            recorded = {p[len(prefix):]: f for p, f in recorded.items()}
     problems = ['missing %s' % p for p in sorted(recorded.keys() - found.keys())]
     extra = sorted(p for p in found.keys() - recorded.keys() if not any(fnmatch.fnmatch(p, g) for g in allow_extra))
     problems += ['extra %s' % p for p in extra]

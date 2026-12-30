@@ -7,7 +7,7 @@
         --approve-version V --approve-commit C --approve-hash-windows H --approve-hash-linux H [--approve-hash-macos-intel H --approve-hash-macos-arm64 H] \
         [--confirm-public] [--only windows|linux|macos-arm64|macos-intel] [--hidden]
 
-What is pushed: the unpacked bundle folder `dist/<channel>/<version>/<linux|windows>/RiffRacers`, never a ZIP, to the fixed itch.io channels `windows` and
+What is pushed: the unpacked bundle folder `dist/<channel>/<version>/<linux|windows>/RiffchargedRacing`, never a ZIP, to the fixed itch.io channels `windows` and
 `linux` (no version in the channel name) of a project from `itch-targets.json` (the allowlist). `--version` is the release manifest's `version_full`, e.g.
 `0.1.0-alpha.1+rc.1`, and one version string is never reused for different content (ledger). Windows is pushed first, then Linux, one attempt each, no retry loop;
 a failure marks the release INCOMPLETE and stops; running the same command again pushes only the channels that are not yet in the ledger.
@@ -30,7 +30,7 @@ import time
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from release import rc_manifest
-from release.packaging import KEYS
+from release.packaging import KEYS, PROGRAMS, bundle_folder
 from release.runtime import sha256
 from release.versioning import ROOT, CHANNELS, SEMVER
 
@@ -100,7 +100,7 @@ def inspect(version, channel, public=False, root=ROOT):
         package = output / 'packages' / str(artifact.get('filename', ''))
         if not package.is_file() or package.stat().st_size == 0: problems.append('%s: package missing or empty' % key); continue
         if sha256(package) != artifact['sha256'] or package.stat().st_size != artifact['size']: problems.append('%s: package does not match the release manifest' % key)
-        folder = output / str(name) / 'RiffRacers'
+        folder = bundle_folder(output / str(name))
         if not folder.is_dir() or not any(folder.iterdir()): problems.append('%s: bundle folder missing or empty' % key); continue
         mac = name.startswith('macos')
         for needed in (MAC_COMMON if mac else COMMON) + (PUBLIC_ONLY if public else ()):
@@ -113,15 +113,16 @@ def inspect(version, channel, public=False, root=ROOT):
         if mac:
             problems += ['%s: %s' % (key, p) for p in mac_problems(folder, name)]
             continue
-        executable = folder / ('RIFFRACERS.x86_64' if name == 'linux' else 'RiffRacers.exe')
+        program = PROGRAMS[folder.name]
+        executable = folder / program[name]
         if not executable.is_file(): problems.append('%s: game executable missing' % key)
         else:
             magic = executable.read_bytes()[:4]
-            if name == 'linux' and (magic != b'\x7fELF' or not executable.stat().st_mode & 0o111): problems.append('linux: RIFFRACERS.x86_64 is not an executable ELF file')
-            if name == 'windows' and magic[:2] != b'MZ': problems.append('windows: RiffRacers.exe is not a Windows executable')
+            if name == 'linux' and (magic != b'\x7fELF' or not executable.stat().st_mode & 0o111): problems.append('linux: %s is not an executable ELF file' % executable.name)
+            if name == 'windows' and magic[:2] != b'MZ': problems.append('windows: %s is not a Windows executable' % executable.name)
         if name == 'linux':
-            launcher = folder / 'riff-racers'
-            if not launcher.is_file() or not launcher.stat().st_mode & 0o111: problems.append('linux: launcher riff-racers missing or not executable')
+            launcher = folder / program['start']
+            if not launcher.is_file() or not launcher.stat().st_mode & 0o111: problems.append('linux: launcher %s missing or not executable' % launcher.name)
     return release, problems
 
 
@@ -216,7 +217,7 @@ def main(argv=None, run=execute, root=ROOT, config=CONFIG, ledger_path=LEDGER, g
     for line in problems: print('PROBLEM', line)
     if problems: raise Refusal('validation failed (%d problems); nothing was pushed' % len(problems))
     channels = tuple(c for c in ORDER if KEYS[c] in release['platforms'])                  # the channels this release holds, in push order
-    folders = {c: root / 'dist' / args.channel / release['version'] / rc_manifest.DIRECTORY[KEYS[c]] / 'RiffRacers' for c in channels}
+    folders = {c: bundle_folder(root / 'dist' / args.channel / release['version'] / rc_manifest.DIRECTORY[KEYS[c]]) for c in channels}
     print('VALIDATE: %s %s, commit %s, all %d bundles complete, packages match the release manifest' % (release.get('version_full') or release['version'], args.channel, release['commit'][:12], len(channels)))
     if mode == 'validate':
         print('Nothing was pushed; no network and no butler used.'); return 0

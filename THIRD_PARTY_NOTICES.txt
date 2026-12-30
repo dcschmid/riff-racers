@@ -1,4 +1,4 @@
-RIFF RACERS - THIRD-PARTY NOTICES
+RIFFCHARGED RACING - THIRD-PARTY NOTICES
 
 Exact licenses and notices accompany this distribution in licenses/.
 Platform runtime notices and corresponding sources, where applicable, are in third_party/.

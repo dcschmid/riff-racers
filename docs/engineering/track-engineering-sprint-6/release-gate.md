@@ -95,7 +95,7 @@ removed. Most of it is track elements, pit lane, scenery and speed. These touch 
 ## 6. Hand-over
 
 1. **Owner:** drive the five tracks, then accept Sprint 6 or name what is missing.
-2. **Owner:** version number of this branch. Proposal `0.3.0-alpha.1`; only `game/core/version.lua` changes. Tried in a throwaway clone: with that one line changed the full `./tools/validate` passes.
+2. Version number: decided by the owner on 2026-12-30, `0.3.0-alpha.1`, set together with the new name ([rebranding](../../rebranding-riffcharged.md)). Tried before in a throwaway clone: with that one line changed the full `./tools/validate` passes.
 3. **Sprint 6.5** (Defold 1.14.2, 26 packages) lies between Sprint 6 and Sprint 7. Its first package asks for exactly this: the acceptance, the five track acceptance records (reports `I01-T16`, `R02-T16`, `C03-T16`, `T04-T16`, `F05-T16`), a clean
    `HEAD`, known defects, platform coverage and the baseline commands `./tools/validate`, `./tools/defold build`, `./tools/defold smoke`, `./tools/defold input-smoke`. Without the acceptance it may only read.
 4. **Sprint 7** follows after package 6.5.25. World 2 is not part of either.

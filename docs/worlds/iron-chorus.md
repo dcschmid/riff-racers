@@ -177,7 +177,7 @@ The track was art-directed again on the new renderer (details: [../RENDERING_2_0
 collision and pace are untouched. `environment.look` in `iron_chorus_overlay.lua` sets the festival finish (warm sun, blue sky light, strong sun
 shadows, soft warm bloom, violet shadow tint), the stylized asphalt (recognised by `road_color`) and one **painted zone**: the Guitar Bridge neck
 (`x -7, z 387.4, 100 x 18 m, y 9.4-14.5 m`) is drawn as a rosewood fretboard with gold frets at true twelve-tone spacing, pearl inlays and six strings.
-The Main Stage carries the 85 m tall horned **Skull Titan** (`main-stage-titan.glb`, see the kit README); embers and smoke rise above the 40 flame
+The Main Stage carries the 85 m tall horned **Skull Titan** (`main-stage-titan.glb`, see the kit README) and RIFFCHARGED on its LED wall; embers and smoke rise above the 40 flame
 towers, the forge smoke plumes and the forge spark emitters. Retune the zone if the guitar moves.
 
 **Guitar monolith (2026-10-11).** The guitar of the Guitar Bridge is the deck itself, so from the road nothing said "guitar". `guitar-monolith.glb` (1,792 triangles, scaled 1.5, 71 m)

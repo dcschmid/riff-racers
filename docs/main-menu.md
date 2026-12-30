@@ -9,7 +9,7 @@ See [world-championships.md](world-championships.md) for career, resume and trop
 The second UI iteration uses the same neutral native button roles as Race Setup and Pause:
 cyan with dark text for the primary QUICK RACE action, dark navy for secondary actions, a separate
 focus bar and bright readable text. Focus does not move the click target or change font size.
-The official Riff Racers logo, existing concert showcase, brand artwork and ambient modules remain.
+The official Riffcharged Racing logo, existing concert showcase, brand artwork and ambient modules remain.
 World-specific content does not determine button colour or navigation.
 
 ## Package 04 (UI sprint 2): what the menu offers, and what it does when a command is refused
@@ -24,7 +24,7 @@ World-specific content does not determine button colour or navigation.
 - A pointer moving over a button focuses it on the main menu, in the pause menu (list and dialog) and in Driving Assists (`input_router` sends `hover` only for the screens in
   `ui/common/hover.lua`, `view.hover`, `focus.hover`); a click still chooses. Keys and the pad keep the focus where they put it while the pointer rests. The other screens ignore
   pointer motion on purpose (their focus drives the 3D showcase, the shown tier, scrolling or a category: `hover.lua` names the reasons).
-- QUIT asks first: Enter, a click, a drifted pointer or Up from the first row (the list wraps) open the pause menu's confirmation card (`QUIT RIFF RACERS?`, STAY focused, `YES, QUIT`);
+- QUIT asks first: Enter, a click, a drifted pointer or Up from the first row (the list wraps) open the pause menu's confirmation card (`QUIT RIFFCHARGED?`, STAY focused, `YES, QUIT`);
   Back and STAY close it and return the focus to QUIT; only YES quits (`model.act`).
 - REDUCED MOTION: the rows, logo, tagline and theme panel no longer slide (`motion.travel`), and the leave sends its command after the short fade instead of 230 ms.
 

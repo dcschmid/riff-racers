@@ -358,17 +358,17 @@
       "creation_tool": "AceMusic"
     },
     {
-      "id": "riff-racers-official-logo",
-      "creator": "Riff Racers project / user-supplied artwork",
-      "url": "docs/reference/riff-racers-logo.png",
-      "license": "LicenseRef-User-Supplied-Riff-Logo",
-      "license_file": "assets/licenses/RIFF-LOGO.txt",
+      "id": "riffcharged-racing-official-logo",
+      "creator": "Riffcharged Racing project / user-supplied artwork",
+      "url": "docs/reference/riffcharged-racing-logo.png",
+      "license": "LicenseRef-User-Supplied-Riffcharged-Logo",
+      "license_file": "assets/licenses/RIFFCHARGED-LOGO.txt",
       "origin": "user_supplied",
-      "source": "docs/reference/riff-racers-logo.png",
-      "sha256": "47ba83328d0e8853d68f8d686f3adf3a230cae290ef2239b2df2fa2d4352195b",
+      "source": "docs/reference/riffcharged-racing-logo.png",
+      "sha256": "a11002c76febc4ecd47aa4e2e67134e8efc376c7f3b73ea23378d0e0804f642a",
       "modifications": "Lossless PNG optimization only. Original RGBA pixels, full bounds and aspect ratio retained.",
       "runtime_outputs": [
-        "assets/processed/ui/riff-racers-logo.png"
+        "assets/processed/ui/riffcharged-racing-logo.png"
       ]
     },
     {
@@ -1157,7 +1157,7 @@
       "license": "LicenseRef-Project-Original",
       "source": "assets/blender/metal/main-stage-led.blend lineage (approved master, untouched): the Main Stage GLB was re-imported into the live Blender session through the Blender MCP, its old small skull was cut out and an 85 m (at stage scale) horned Skull Titan (throne, cranium, eye sockets and glowing eyes, brow, teeth, jaw, banded horns, spiked crown; boxes, spheres, cones and lofted tubes with vertex colours) was modelled in the same scene (no generator scripts in the repository, no third-party geometry); particle sprites come from tools/render_audit/fx_sprites.py (procedural, deterministic, no external art)",
       "output": "assets/processed/metal/main-stage-titan.glb; assets/processed/fx/{glow,ember,flame,smoke_a,smoke_b,spark}.png",
-      "modifications": "Original project work (Rendering 2.0): Main Stage with Skull Titan; procedural particle sprites. No third-party material."
+      "modifications": "Original project work (Rendering 2.0): Main Stage with Skull Titan; lettering on the LED wall changed from RIFF RACERS to RIFFCHARGED on 2026-12-30 (same stroke font); procedural particle sprites. No third-party material."
     },
     {
       "id": "rendering-2-0-landmarks",
@@ -1379,12 +1379,12 @@
       "modifications": "Normalized, palette baked to vertex colours, meshes joined (see kenney-car-kit). Registry row added in ALPHA-06 to match assets/licenses/ASSETS.md (provenance was documented there and in the generator scripts; the row was missing)."
     },
     {
-      "id": "riff-racers-game-icon",
+      "id": "riffcharged-racing-game-icon",
       "creator": "Project contributors",
       "license": "LicenseRef-Project-Original",
-      "source": "New AI-generated image draft made for the Sprint 5 Update 01 desktop release (S5U-02); no stock icon, no purchased asset. Master: assets/branding/icon/riff_racers_icon_master_1024.png, sha256 7be5c063f3e5d605a743806fb061b3eb2781008793f1978cac2f9c12569fc0bc",
+      "source": "App icon of the Riffcharged Racing branding package, supplied by the owner and approved for the game on 2026-12-30; no stock icon, no purchased asset. Master: assets/branding/icon/riffcharged_icon_master_1254.png, sha256 f45fe81e04f81f3bc1d7be4ff021241b724068b7faf48b3599a3e93d0c30d4dc",
       "output": "assets/branding/icon/",
-      "modifications": "Design approved as delivered by the owner on 2026-12-06 (docs/releases/sprint5-update/02-icon-review.md). PNG sizes, riff_racers_windows.ico and riff_racers_macos.icns are exports of the master (hashes in docs/releases/sprint5-update/icon-review/SHA256SUMS.txt); riff_racers_windows_defold.ico was added in S5U-03: the same approved PNG sizes re-packed as 32-bit BMP frames (16, 24, 32, 48, 64, 96, 128, 256) because Defold's Windows bundler only replaces the template icon slots with BMP frames of exactly those sizes. Nothing else was changed."
+      "modifications": "Delivered unchanged: the master, the PNG sizes 16, 32, 48, 64, 128, 256, 512 and 1024, macos_iconset/ and riffcharged_windows.ico. Derived from them without any change to the picture: PNG sizes 24 and 96 (Lanczos reduction of the master), riffcharged_macos.icns (the delivered PNGs in one container) and riffcharged_windows_defold.ico (the PNG sizes 16, 24, 32, 48, 64, 96, 128 and 256 as 32-bit BMP frames, because Defold's Windows bundler only replaces the icon slots of its template with frames of exactly those sizes). It replaces the icon of the earlier name Riff Racers (last in commit 3822b9cb)."
     },
     {
       "id": "metal-modules-unlisted-a09",

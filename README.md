@@ -1,4 +1,8 @@
-# Riff Racers
+# Riffcharged Racing
+
+Called **Riff Racers** until December 2026. Public name and titles are new; internal names stay on purpose:
+the repository, the save folder `riff_racers`, the bundle identifier `brimframe.riffracers`, automation names,
+skill names and the launcher contract ([what stays and why](docs/rebranding-riffcharged.md)).
 
 A desktop arcade kart racer built with Defold 1.14.1, Lua and Bullet 3D.
 Metal World 1 has five tracks, interchangeable drivers and karts, difficulty tiers,
@@ -34,9 +38,9 @@ builds the matching engine with Vulkan and OpenGL through Defold's build service
 ./tools/defold bundle
 ```
 
-`bundle` writes a Debug Linux bundle under `dist/bundle/debug/RIFF RACERS`.
-Use `./tools/defold bundle --variant release` for `dist/bundle/release/RIFF RACERS`.
-Launch its `riff-racers` script for Vulkan preference and automatic OpenGL rescue.
+`bundle` writes a Debug Linux bundle under `dist/bundle/debug/RIFFCHARGED RACING`.
+Use `./tools/defold bundle --variant release` for `dist/bundle/release/RIFFCHARGED RACING`.
+Launch its `riffcharged-racing` script for Vulkan preference and automatic OpenGL rescue.
 Use `DEFOLD_CACHE=/path/to/cache` or `--cache /path/to/cache` to reuse a tool cache.
 A graphical Linux session with a working GPU driver is required for normal play.
 The engine migration and current baseline limitations are recorded in

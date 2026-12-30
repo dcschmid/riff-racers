@@ -6,8 +6,8 @@
 local M={}
 local function module() return rawget(_G,"riff_window") end
 local function title()
-    if sys and sys.get_config_string then return sys.get_config_string("project.title","RIFF RACERS") end
-    return "RIFF RACERS"
+    if sys and sys.get_config_string then return sys.get_config_string("project.title","RIFFCHARGED RACING") end
+    return "RIFFCHARGED RACING"
 end
 -- The extension is linked into this engine build (it exists on every platform; off Linux it only answers "unavailable").
 function M.linked() return type(module())=="table" end

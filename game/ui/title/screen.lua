@@ -29,7 +29,7 @@ function M.enter(self)
     self.ui=view.group(self);self.into=self.ui
     self.logo_glow=glow.node(self,"glow",0,0,700,240,{.3,.1,.6,0},true)
     self.logo=view.box(self,0,0,1,1,{1,1,1,0})
-    gui.set_texture(self.logo,"title_logo");gui.play_flipbook(self.logo,"riff-racers-logo")
+    gui.set_texture(self.logo,"title_logo");gui.play_flipbook(self.logo,"riffcharged-racing-logo")
     self.into=nil;hud.build(self)
     M.layout(self,frame.get());hud.prompt(self,view.input_kind(self))
     M.update(self)

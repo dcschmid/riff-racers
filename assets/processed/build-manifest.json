@@ -83,7 +83,7 @@
     "assets/processed/metal/jump-arch.glb": "a9889a311677aca217ce80b72d7e598f51d47be9e90930647507350faf1488a0",
     "assets/processed/metal/lava-pool.glb": "f79f506825447c40daf8fcd2381cc297c5019dda40adfba8608569ad08993c75",
     "assets/processed/metal/light-mast.glb": "60b056b4730a41394882b99aa6a02b58f0d5bb384994f2746ac5b8cea1d751fb",
-    "assets/processed/metal/main-stage-titan.glb": "9a2681d2b37f1838d97bda21e31cacc38a0e43d44a540fb31492572aa8913dff",
+    "assets/processed/metal/main-stage-titan.glb": "88a141d7f4c5c4464bf0e94ec2d237e48c0165247c2a99a829d77cc272930440",
     "assets/processed/metal/metal-banner-c.glb": "6c4af05fb5daddc80001143bdd3b3985eb0d805206c6d8c3ea664a37e06a49f9",
     "assets/processed/metal/metal-banner-d.glb": "2647665593cd8b9a7b07937eac987498a58f3e2ad90af5bb397025b524313411",
     "assets/processed/metal/pit-crew-a.glb": "969b85b6cb6fc60e9dc853c9ade7734f58c0c1aa68e6cfad9ab4d2854153c952",
@@ -110,7 +110,7 @@
   },
   "chunk_triangles": {
     "c01_arena": 193144,
-    "c02_arena": 76480,
+    "c02_arena": 76576,
     "c03_canyon": 119232,
     "c04_canyon": 154050,
     "c05_canyon": 84572,

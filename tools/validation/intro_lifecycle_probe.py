@@ -18,7 +18,7 @@ try:
     while pending:
         current=pending.pop();title=ctypes.c_char_p()
         if x.XFetchName(display,current,ctypes.byref(title)) and title.value:
-            if title.value==b'RIFF RACERS':candidates.append(current)
+            if title.value==b'RIFFCHARGED RACING':candidates.append(current)
             x.XFree(title)
         rr,pp,nn=ulong(),ulong(),ctypes.c_uint();children=ctypes.POINTER(ulong)()
         if x.XQueryTree(display,current,ctypes.byref(rr),ctypes.byref(pp),ctypes.byref(children),ctypes.byref(nn)):

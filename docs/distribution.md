@@ -35,9 +35,9 @@ See [Defold's browser gamepad notes](https://defold.com/manuals/input-gamepads/#
 Suggested target/channel notation:
 
 ```text
-<owner>/riff-racers:windows
-<owner>/riff-racers:linux
-<owner>/riff-racers:html5
+<owner>/riffcharged-racing:windows
+<owner>/riffcharged-racing:linux
+<owner>/riffcharged-racing:html5
 # Public testing: windows-beta, linux-beta, html5-beta
 ```
 
@@ -63,7 +63,7 @@ commands and pushes the checked ZIP, not possibly edited extracted files.
 ./scripts/publish-itch.sh 0.1.0 stable       # dry run, no upload; works without butler
 ./scripts/publish-itch.sh 0.1.0 beta         # dry run beta channels
 # After explicit developer approval, with locally installed butler:
-export ITCH_TARGET='<owner>/riff-racers'
+export ITCH_TARGET='<owner>/riffcharged-racing'
 # Configure BUTLER_API_KEY privately or use butler's local login.
 ./scripts/publish-itch.sh 0.1.0 stable --publish
 ```

@@ -2,14 +2,14 @@
 """Real in-game screenshots and video of the game, taken inside a headless gamescope (the Radeon renders, no desktop window).
 
 Two engines, never mixed up in the record (`--engine`):
-  release  a bundle from `dist/<channel>/<version>/<platform>/RiffRacers` started through its own `riff-racers` launcher with a fresh save profile;
+  release  a bundle from `dist/<channel>/<version>/<platform>/RiffchargedRacing` started through its own `riffcharged-racing` launcher with a fresh save profile;
            the release engine ignores every developer switch, so the run is driven with real key presses (XTest) from `--keys`.
   dev      the debug engine of `./tools/defold build` with developer switches (`--boot race --track <id> --seed N --autoplay`): the AI drives the
            player's kart, the HUD is the player's HUD (no developer overlay is switched on). Needed for tracks that are still locked in a fresh profile.
 
     python3 tools/release/media_capture.py --engine dev --track frostfire_run --seed 505 --out build/alpha09/dev-frostfire \
         --shots 14,20,30,45,60 --seconds 70 --video
-    python3 tools/release/media_capture.py --engine release --bundle dist/beta/0.1.0-alpha.1/linux/RiffRacers --out build/alpha09/rel-iron \
+    python3 tools/release/media_capture.py --engine release --bundle dist/beta/0.3.0-alpha.1/linux/RiffchargedRacing --out build/alpha09/rel-iron \
         --keys "sleep:12;shot:title;Escape:2;Return:2.5;shot:menu" --seconds 60
 
 Screenshots come from `gamescopectl screenshot`; the video is the PipeWire stream of the compositor, recorded by GStreamer as Motion-JPEG (the machine has no
@@ -67,7 +67,7 @@ def inner(args):
         command = [str(ROOT / 'build/engines/debug/combined/x86_64-linux/dmengine'), *cfg, str(ROOT / 'build/default/game.projectc')]
         cwd = ROOT
     else:
-        command = [str(Path(args.bundle).resolve() / 'riff-racers'), *args.extra]
+        command = [str(Path(args.bundle).resolve() / 'riffcharged-racing'), *args.extra]
         cwd = Path(args.bundle).resolve()
         env['ALSOFT_DRIVERS'] = 'wave'
     log = (out / 'engine.log').open('w')

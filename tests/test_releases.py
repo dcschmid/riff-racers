@@ -40,7 +40,7 @@ class Releases(unittest.TestCase):
     def test_deterministic_packages_modes_and_layout(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory);bundle = root / 'bundle';bundle.mkdir()
-            (bundle / 'riff-racers').write_text('#!/bin/sh\n');(bundle / 'riff-racers').chmod(0o755)
+            (bundle / 'riffcharged-racing').write_text('#!/bin/sh\n');(bundle / 'riffcharged-racing').chmod(0o755)
             (bundle / 'index.html').write_text('demo')
             first = root / 'a.zip';second = root / 'b.zip'
             packaging.package(bundle, first, 1700000001, 'linux')
@@ -49,15 +49,15 @@ class Releases(unittest.TestCase):
             self.assertEqual(sha256(first), sha256(second))
             with zipfile.ZipFile(first) as archive:
                 self.assertEqual(archive.namelist(), sorted(archive.namelist()))
-                self.assertEqual(archive.getinfo('RiffRacers/riff-racers').external_attr >> 16 & 0o777, 0o755)
+                self.assertEqual(archive.getinfo('RiffchargedRacing/riffcharged-racing').external_attr >> 16 & 0o777, 0o755)
             packaging.package(bundle, second, 1700000001, 'html5')
             with zipfile.ZipFile(second) as archive: self.assertIn('index.html', archive.namelist())
             (bundle / 'unsafe').symlink_to('/etc/passwd')
             with self.assertRaises(ValueError): packaging.package(bundle, second, 1700000001, 'linux')
 
     def test_names_and_manifest_contract(self):
-        self.assertEqual(packaging.filename('0.1.0', 'beta', 'windows'), 'RiffRacers-Alpha-v0.1.0-beta-Windows-x86_64.zip')
-        self.assertEqual(packaging.filename('0.1.0-alpha.1', 'beta', 'linux'), 'RiffRacers-Alpha-v0.1.0-alpha.1-beta-Linux-x86_64.zip')
+        self.assertEqual(packaging.filename('0.1.0', 'beta', 'windows'), 'RiffchargedRacing-Alpha-v0.1.0-beta-Windows-x86_64.zip')
+        self.assertEqual(packaging.filename('0.1.0-alpha.1', 'beta', 'linux'), 'RiffchargedRacing-Alpha-v0.1.0-alpha.1-beta-Linux-x86_64.zip')
         with tempfile.TemporaryDirectory() as directory:
             output = Path(directory)
             data = dict(version='0.1.0', save_version=4, channel='stable')
@@ -119,16 +119,16 @@ class Releases(unittest.TestCase):
     def test_package_inventory_binds_files_and_modes(self):
         with tempfile.TemporaryDirectory() as directory:
             root=Path(directory);bundle=root/'game';bundle.mkdir()
-            (bundle/'riff-racers').write_bytes(b'entry');(bundle/'riff-racers').chmod(0o755)
+            (bundle/'riffcharged-racing').write_bytes(b'entry');(bundle/'riffcharged-racing').chmod(0o755)
             (bundle/'game.arcd').write_bytes(b'assets')
             artifact=packaging.package(bundle,root/'game.zip',1700000000,'linux')
             inventory=json.loads((bundle/'package-files.json').read_text())
             self.assertEqual(artifact['inventory_sha256'],sha256(bundle/'package-files.json'))
             self.assertEqual(artifact['file_count'],len(inventory['files'])+1)
             self.assertEqual(artifact['unpacked_size'],sum(p.stat().st_size for p in bundle.iterdir()))
-            self.assertTrue(next(e for e in inventory['files'] if e['path']=='riff-racers')['executable'])
+            self.assertTrue(next(e for e in inventory['files'] if e['path']=='riffcharged-racing')['executable'])
             with zipfile.ZipFile(root/'game.zip') as archive:
-                self.assertIn('RiffRacers/package-files.json',archive.namelist())
+                self.assertIn('RiffchargedRacing/package-files.json',archive.namelist())
 
     def test_distribution_settings_disable_platform_managed_updater(self):
         provenance=dict(commit='fixture',dirty=False,source_fingerprint='a'*64,distribution='standalone')
@@ -153,7 +153,7 @@ class Releases(unittest.TestCase):
     def test_alpha_licence_files_are_shipped_and_listed(self):
         root = versioning.ROOT
         notices = (root / 'THIRD_PARTY_NOTICES.txt').read_text()
-        self.assertTrue((root / 'LICENSE.txt').read_text().startswith('RIFF RACERS - ALPHA TEST BUILD'))
+        self.assertTrue((root / 'LICENSE.txt').read_text().startswith('RIFFCHARGED RACING - ALPHA TEST BUILD'))
         self.assertIn('Copyright (c) 2026 BrimFrame. All rights reserved.', (root / 'LICENSE.txt').read_text())
         for name in ('assets/audio/licenses/ace-step-MIT.txt', 'assets/audio/licenses/NOTICE-generated-audio.txt',
                      'assets/licenses/defold/zlib-SDL_GameControllerDB.txt'):
@@ -169,7 +169,7 @@ class Releases(unittest.TestCase):
 
     def test_feedback_file_is_shipped_and_complete(self):
         text = (versioning.ROOT / 'FEEDBACK.txt').read_text()
-        for needle in ('https://brimframe.itch.io/riff-racers', 'Version:', 'System:', 'Hardware:', 'Input:', 'Steps:', 'Expected:', 'Actual:', 'THE GAME COLLECTS NOTHING'):
+        for needle in ('https://brimframe.itch.io/riffcharged-racing', 'Version:', 'System:', 'Hardware:', 'Input:', 'Steps:', 'Expected:', 'Actual:', 'THE GAME COLLECTS NOTHING'):
             self.assertIn(needle, text)
         self.assertEqual(len(re.findall(r'^  [1-5]\. ', text, re.M)), 5)        # five playtest questions
         self.assertIn("shutil.copy2(ROOT / 'FEEDBACK.txt'", (versioning.ROOT / 'tools/release/runtime.py').read_text())
@@ -222,11 +222,11 @@ class Releases(unittest.TestCase):
         with tempfile.TemporaryDirectory() as raw:
             root = Path(raw)
             base = root / 'dist/beta/0.1.0-alpha.9'
-            (base / 'linux/RiffRacers').mkdir(parents=True); (base / 'packages').mkdir()
-            (base / 'linux/RiffRacers/game').write_bytes(b'one'); (base / 'linux/RiffRacers/data.bin').write_bytes(b'two')
+            (base / 'linux/RiffchargedRacing').mkdir(parents=True); (base / 'packages').mkdir()
+            (base / 'linux/RiffchargedRacing/game').write_bytes(b'one'); (base / 'linux/RiffchargedRacing/data.bin').write_bytes(b'two')
             import zipfile
             with zipfile.ZipFile(base / 'packages/a.zip', 'w') as archive:
-                archive.writestr('RiffRacers/game', b'one'); archive.writestr('RiffRacers/data.bin', b'two')
+                archive.writestr('RiffchargedRacing/game', b'one'); archive.writestr('RiffchargedRacing/data.bin', b'two')
             package = base / 'packages/a.zip'
             manifest = {'channel': 'beta', 'version': '0.1.0-alpha.9',
                         'archives': [{'platform': 'linux-x86_64', 'filename': 'a.zip', 'size': package.stat().st_size, 'sha256': hashlib.sha256(package.read_bytes()).hexdigest()}],
@@ -234,12 +234,12 @@ class Releases(unittest.TestCase):
             old = rc_manifest.ROOT; rc_manifest.ROOT = root
             try:
                 self.assertEqual(rc_manifest.verify(manifest), [])
-                (base / 'linux/RiffRacers/data.bin').write_bytes(b'TWO')
+                (base / 'linux/RiffchargedRacing/data.bin').write_bytes(b'TWO')
                 self.assertTrue(any('changed' in p for p in rc_manifest.verify(manifest)))
-                (base / 'linux/RiffRacers/data.bin').write_bytes(b'two'); (base / 'linux/RiffRacers/extra').write_bytes(b'x')
+                (base / 'linux/RiffchargedRacing/data.bin').write_bytes(b'two'); (base / 'linux/RiffchargedRacing/extra').write_bytes(b'x')
                 self.assertTrue(any('extra' in p for p in rc_manifest.verify(manifest)))
                 self.assertTrue(any('not in the ZIP' in p for p in rc_manifest.verify(manifest)))        # leftovers of a test run inside the bundle folder
-                (base / 'linux/RiffRacers/extra').unlink(); (base / 'linux/RiffRacers/game').unlink()
+                (base / 'linux/RiffchargedRacing/extra').unlink(); (base / 'linux/RiffchargedRacing/game').unlink()
                 self.assertTrue(any('missing' in p for p in rc_manifest.verify(manifest)))
             finally:
                 rc_manifest.ROOT = old
@@ -270,7 +270,7 @@ class Releases(unittest.TestCase):
         from release import verify_download
         with tempfile.TemporaryDirectory() as raw:
             root = Path(raw)
-            files = {'RiffRacers/game': (b'engine', 0o755), 'RiffRacers/data.bin': (b'data', 0o644)}
+            files = {'RiffchargedRacing/game': (b'engine', 0o755), 'RiffchargedRacing/data.bin': (b'data', 0o644)}
             def build(path, entries):
                 with zipfile.ZipFile(path, 'w', zipfile.ZIP_STORED) as archive:
                     for name, (content, mode) in entries.items():
@@ -283,18 +283,20 @@ class Releases(unittest.TestCase):
             members = verify_download.zip_members(root / 'original.zip')
             manifest = {'bundles': {'linux-x86_64': [{'path': n, 'size': members[n][0], 'sha256': members[n][1], 'executable': bool(files[n][1] & 0o111)} for n in sorted(files)]}}
             self.assertEqual(verify_download.compare(manifest, 'linux-x86_64', root / 'rebuilt.zip')[0], [])
-            build(root / 'changed.zip', {**files, 'RiffRacers/data.bin': (b'DATA', 0o644)})
+            build(root / 'changed.zip', {**files, 'RiffchargedRacing/data.bin': (b'DATA', 0o644)})
             self.assertTrue(any('changed' in p for p in verify_download.compare(manifest, 'linux-x86_64', root / 'changed.zip')[0]))
-            build(root / 'noexec.zip', {**files, 'RiffRacers/game': (b'engine', 0o644)})
+            build(root / 'noexec.zip', {**files, 'RiffchargedRacing/game': (b'engine', 0o644)})
             self.assertTrue(any('executable' in p for p in verify_download.compare(manifest, 'linux-x86_64', root / 'noexec.zip')[0]))
-            build(root / 'extra.zip', {**files, 'RiffRacers/.itch.toml': (b'x', 0o644)})
+            build(root / 'extra.zip', {**files, 'RiffchargedRacing/.itch.toml': (b'x', 0o644)})
             self.assertTrue(any('extra' in p for p in verify_download.compare(manifest, 'linux-x86_64', root / 'extra.zip')[0]))
-            self.assertEqual(verify_download.compare(manifest, 'linux-x86_64', root / 'extra.zip', ['RiffRacers/.itch.toml'])[0], [])
+            self.assertEqual(verify_download.compare(manifest, 'linux-x86_64', root / 'extra.zip', ['RiffchargedRacing/.itch.toml'])[0], [])
             folder = root / 'installed'; folder.mkdir()                                       # the itch app installs the contents without the top folder
             (folder / 'game').write_bytes(b'engine'); (folder / 'game').chmod(0o755); (folder / 'data.bin').write_bytes(b'data')
             self.assertEqual(verify_download.compare(manifest, 'linux-x86_64', folder)[0], [])
+            before = {'bundles': {'linux-x86_64': [dict(f, path=f['path'].replace('RiffchargedRacing/', 'RiffRacers/')) for f in manifest['bundles']['linux-x86_64']]}}
+            self.assertEqual(verify_download.compare(before, 'linux-x86_64', folder)[0], [])  # the recorded manifests of the two alphas before the rename
 
-    def _itch_fixture(self, root, macos=False):
+    def _itch_fixture(self, root, macos=False, names=('RiffchargedRacing', 'RIFFCHARGEDRACING', 'riffcharged-racing')):
         """A synthetic release 0.1.0-alpha.9+rc.1 (both bundles, ZIPs, release manifest, RC manifests, config, gate) under root."""
         import hashlib
         import zipfile
@@ -305,10 +307,10 @@ class Releases(unittest.TestCase):
         platforms, archives, bundles = {}, [], {}
         every = (('windows', 'windows-x86_64'), ('linux', 'linux-x86_64')) + ((('macos-intel', 'macos-x86_64'), ('macos-arm64', 'macos-arm64')) if macos else ())
         for channel, key in every:
-            folder = out / channel / 'RiffRacers'; folder.mkdir(parents=True)
+            folder = out / channel / names[0]; folder.mkdir(parents=True)
             if channel.startswith('macos'):
                 import struct
-                app = folder / 'RIFF RACERS.app'
+                app = folder / 'RIFFCHARGED RACING.app'
                 for name in ('Info.plist', 'Resources/game.projectc', 'Resources/game.arcd', 'Resources/game.dmanifest'): (app / 'Contents' / name).parent.mkdir(parents=True, exist_ok=True); (app / 'Contents' / name).write_bytes(name.encode())
                 program = app / 'Contents/MacOS/dmengine'; program.parent.mkdir(parents=True)
                 program.write_bytes(struct.pack('<Ii', 0xFEEDFACF, 0x01000007 if channel == 'macos-intel' else 0x0100000C) + b'code'); program.chmod(0o755)
@@ -317,12 +319,12 @@ class Releases(unittest.TestCase):
               for name in ('game.arcd', 'game.projectc', 'game.dmanifest', 'README.txt', 'THIRD_PARTY_NOTICES.txt', 'LICENSE.txt', 'FEEDBACK.txt'): (folder / name).write_bytes(name.encode())
             (folder / 'build-info.txt').write_text('GAME_VERSION=%s\nPLATFORM=%s\nCOMMIT=%s\n' % (version, channel, commit))
             if channel == 'linux':
-                for name in ('RIFFRACERS.x86_64', 'riff-racers'): (folder / name).write_bytes(b'\x7fELF' + name.encode()); (folder / name).chmod(0o755)
-            elif channel == 'windows': (folder / 'RiffRacers.exe').write_bytes(b'MZ' + b'exe')
+                for name in (names[1] + '.x86_64', names[2]): (folder / name).write_bytes(b'\x7fELF' + name.encode()); (folder / name).chmod(0o755)
+            elif channel == 'windows': (folder / (names[0] + '.exe')).write_bytes(b'MZ' + b'exe')
             package = out / 'packages' / ('Riff-%s.zip' % channel)
             with zipfile.ZipFile(package, 'w') as archive:
                 for path in sorted(p for p in folder.rglob('*') if p.is_file()):
-                    info = zipfile.ZipInfo('RiffRacers/' + path.relative_to(folder).as_posix()); info.external_attr = (0o100000 | (path.stat().st_mode & 0o777)) << 16; archive.writestr(info, path.read_bytes())
+                    info = zipfile.ZipInfo(names[0] + '/' + path.relative_to(folder).as_posix()); info.external_attr = (0o100000 | (path.stat().st_mode & 0o777)) << 16; archive.writestr(info, path.read_bytes())
             digest = hashlib.sha256(package.read_bytes()).hexdigest()
             platforms[key] = {'distribution': 'itch', 'filename': package.name, 'sha256': digest, 'size': package.stat().st_size}
             archives.append({'platform': key, 'filename': package.name, 'size': package.stat().st_size, 'sha256': digest})
@@ -333,6 +335,33 @@ class Releases(unittest.TestCase):
         (root / 'targets.json').write_text(json.dumps({'channels': dict(every if macos else every[:2]), 'targets': {'public': {'project': 'acct/page'}, 'test': {'project': 'acct/page-test'}}}))
         (root / 'gate.md').write_text('**Entscheidung: BLOCKED**\n**Entwicklerfreigabe:** nicht erteilt\n')
         return version + '+rc.1', commit, {c: platforms[k]['sha256'] for c, k in every}
+
+    def test_itch_deploy_script_still_reads_a_build_with_the_earlier_name(self):
+        """Riff Racers became Riffcharged Racing: a way back to 0.2.0-alpha.1 needs its old folder and program names."""
+        import tempfile
+        from pathlib import Path
+        from release import publish_itch
+        with tempfile.TemporaryDirectory() as raw:
+            root = Path(raw)
+            self._itch_fixture(root, names=('RiffRacers', 'RIFFRACERS', 'riff-racers'))
+            self.assertEqual(publish_itch.inspect('0.1.0-alpha.9', 'beta', public=True, root=root)[1], [])
+            (root / 'dist/beta/0.1.0-alpha.9/windows/RiffRacers/RiffRacers.exe').unlink()
+            self.assertTrue(any('executable missing' in p for p in publish_itch.inspect('0.1.0-alpha.9', 'beta', root=root)[1]))
+
+    def test_the_public_name_is_the_same_in_the_project_the_packages_and_the_update_check(self):
+        """The title may change, what players' files hang on may not: save folder, bundle identifier, log folder."""
+        from release import stage_macos
+        root = versioning.ROOT
+        title = stage_macos.root_setting('project', 'title')
+        self.assertEqual(title, 'RIFFCHARGED RACING'); self.assertEqual(stage_macos.root_setting('osx', 'bundle_name'), title)
+        program = packaging.PROGRAMS[packaging.NAME]
+        self.assertEqual(program['linux'], title.replace(' ', '') + '.x86_64')                               # Bob names the engine after the title
+        self.assertEqual(versioning.public_itch_target(), 'brimframe/riffcharged-racing')
+        self.assertIn('https://brimframe.itch.io/riffcharged-racing', (root / 'FEEDBACK.txt').read_text())
+        for section, key in (('windows', 'app_icon'), ('osx', 'app_icon')): self.assertTrue((root / stage_macos.root_setting(section, key).lstrip('/')).is_file(), section)
+        self.assertEqual(stage_macos.root_setting('osx', 'bundle_identifier'), 'brimframe.riffracers')       # kept: macOS knows the app by it
+        self.assertIn('sys.get_save_file("riff_racers"', (root / 'game/core/progression/profile.lua').read_text())
+        self.assertIn('/riff_racers\n', (root / 'tools/linux/riffcharged-racing').read_text())
 
     def test_itch_deploy_script_refuses_everything_unapproved_and_pushes_in_order(self):
         """ALPHA-12: no push without approval, wrong target/channel/version, missing or swapped bundle, hash drift, stale or duplicate content; network failure leaves INCOMPLETE."""
@@ -367,11 +396,11 @@ class Releases(unittest.TestCase):
                 with self.assertRaises(publish_itch.Refusal): go(['--mode', 'push', '--target', 'test', '--rc-manifest', str(root / 'rc-stale.json')] + ok)   # stale manifest
                 self.assertEqual(calls, [])
                 # swapped build, missing bundle and drift after the manifest was recorded
-                linux_exe = root / 'dist/beta/0.1.0-alpha.9/linux/RiffRacers/RIFFRACERS.x86_64'
+                linux_exe = root / 'dist/beta/0.1.0-alpha.9/linux/RiffchargedRacing/RIFFCHARGEDRACING.x86_64'
                 original = linux_exe.read_bytes(); linux_exe.write_bytes(b'MZ')
                 with self.assertRaises(publish_itch.Refusal): go([])
                 linux_exe.write_bytes(original)
-                shutil_target = root / 'dist/beta/0.1.0-alpha.9/windows/RiffRacers'
+                shutil_target = root / 'dist/beta/0.1.0-alpha.9/windows/RiffchargedRacing'
                 moved = root / 'moved'; shutil_target.rename(moved)
                 with self.assertRaises(publish_itch.Refusal): go([])
                 moved.rename(shutil_target)
@@ -385,7 +414,7 @@ class Releases(unittest.TestCase):
                 pushes = [c for c in calls if c[1] == 'push']
                 self.assertEqual([c[4] for c in pushes], ['acct/page-test:windows', 'acct/page-test:linux'])
                 self.assertEqual(['windows', 'linux'], [c[4].split(':')[1] for c in pushes])                  # order, stable channel names, no version in the name
-                self.assertTrue(all(c[3].endswith('RiffRacers') and not c[3].endswith('.zip') for c in pushes))   # the bundle folder, not a ZIP
+                self.assertTrue(all(c[3].endswith('RiffchargedRacing') and not c[3].endswith('.zip') for c in pushes))   # the bundle folder, not a ZIP
                 self.assertEqual([e['status'] for e in json.loads(ledger.read_text())['entries']], ['pushed', 'failed'])
                 fail.clear(); calls.clear()
                 self.assertEqual(go(push), 0)
@@ -444,7 +473,7 @@ class Releases(unittest.TestCase):
                 with self.assertRaises(publish_itch.Refusal): go(push + ok + ['--approve-hash-macos-arm64', hashes['linux']])
                 with self.assertRaises(publish_itch.Refusal): go(push + ok + ['--only', 'macos-intel'])      # not a retry: nothing is pushed yet
                 self.assertEqual(calls, [])
-                app = root / 'dist/beta/0.1.0-alpha.9/macos-intel/RiffRacers/RIFF RACERS.app'
+                app = root / 'dist/beta/0.1.0-alpha.9/macos-intel/RiffchargedRacing/RIFFCHARGED RACING.app'
                 program = app / 'Contents/MacOS/dmengine'; good = program.read_bytes()
                 program.write_bytes(good.replace(good[4:8], b'\x0c\x00\x00\x01', 1))               # arm64 code in the Intel folder
                 with self.assertRaises(publish_itch.Refusal): go([])
@@ -515,46 +544,47 @@ class LinuxDesktopIntegration(unittest.TestCase):
 
     def _bundle(self, directory):
         from release import runtime
-        bundle = Path(directory) / 'RiffRacers'; bundle.mkdir()
+        bundle = Path(directory) / 'RiffchargedRacing'; bundle.mkdir()
         runtime.common_files(bundle, self.META, 'linux')
         return bundle
 
     def test_linux_common_files_carry_icon_template_and_installer(self):
         with tempfile.TemporaryDirectory() as directory:
             bundle = self._bundle(directory)
-            self.assertEqual((bundle / 'riff-racers.png').read_bytes()[:8], b'\x89PNG\r\n\x1a\n')
+            self.assertEqual((bundle / 'riffcharged-racing.png').read_bytes()[:8], b'\x89PNG\r\n\x1a\n')
             self.assertTrue((bundle / 'install-desktop-entry').stat().st_mode & 0o111)
-            self.assertFalse((bundle / 'riff-racers.desktop.in').stat().st_mode & 0o111)
+            self.assertFalse((bundle / 'riffcharged-racing.desktop.in').stat().st_mode & 0o111)
             self.assertIn('install-desktop-entry', (bundle / 'README.txt').read_text())
-            self.assertIn('StartupWMClass=RIFF RACERS', (bundle / 'riff-racers.desktop.in').read_text())      # measured: the window's WM_CLASS is the project title
+            self.assertIn('StartupWMClass=RIFFCHARGED RACING', (bundle / 'riffcharged-racing.desktop.in').read_text())      # measured: the window's WM_CLASS is the project title
             from release import runtime
             windows = Path(directory) / 'win'; windows.mkdir(); runtime.common_files(windows, self.META, 'windows')
-            self.assertFalse((windows / 'riff-racers.png').exists())
+            self.assertFalse((windows / 'riffcharged-racing.png').exists())
 
     def test_the_installer_writes_only_the_per_user_entry_with_the_real_folder(self):
         import subprocess
         with tempfile.TemporaryDirectory() as directory:
             bundle = self._bundle(directory)
-            (bundle / 'riff-racers').write_text('#!/bin/sh\n'); (bundle / 'riff-racers').chmod(0o755)
+            (bundle / 'riffcharged-racing').write_text('#!/bin/sh\n'); (bundle / 'riffcharged-racing').chmod(0o755)
             data = Path(directory) / 'xdg'
             env = dict(os.environ, XDG_DATA_HOME=str(data), HOME=str(Path(directory) / 'home'))
             run = lambda *a: subprocess.run([str(bundle / 'install-desktop-entry'), *a], env=env, capture_output=True, text=True, cwd='/')
+            (data / 'applications').mkdir(parents=True); (data / 'applications/riff-racers.desktop').write_text('[Desktop Entry]\n')      # the menu entry of a build with the earlier name
             result = run(); self.assertEqual(result.returncode, 0, result.stderr)
-            entry = (data / 'applications/riff-racers.desktop').read_text()
-            self.assertIn('Exec=' + str(bundle) + '/riff-racers', entry)
-            self.assertIn('Icon=' + str(bundle) + '/riff-racers.png', entry)
+            entry = (data / 'applications/riffcharged-racing.desktop').read_text()
+            self.assertIn('Exec=' + str(bundle) + '/riffcharged-racing', entry)
+            self.assertIn('Icon=' + str(bundle) + '/riffcharged-racing.png', entry)
             self.assertNotIn('@', entry)
-            self.assertEqual(sorted(p.name for p in data.rglob('*') if p.is_file()), ['riff-racers.desktop'])
-            self.assertEqual(run('--remove').returncode, 0); self.assertFalse((data / 'applications/riff-racers.desktop').exists())
-            (bundle / 'riff-racers.png').unlink()
+            self.assertEqual(sorted(p.name for p in data.rglob('*') if p.is_file()), ['riffcharged-racing.desktop'])
+            self.assertEqual(run('--remove').returncode, 0); self.assertFalse((data / 'applications/riffcharged-racing.desktop').exists())
+            (bundle / 'riffcharged-racing.png').unlink()
             self.assertEqual(run().returncode, 2)
 
     def test_linux_bundle_check_rejects_a_missing_icon(self):
         with tempfile.TemporaryDirectory() as directory:
             bundle = self._bundle(directory)
             for name in ('game.projectc', 'game.arci', 'game.arcd', 'game.dmanifest'): (bundle / name).write_bytes(b'data')
-            for name in ('RIFFRACERS.x86_64', 'RIFFRACERS.opengl.x86_64', 'riff-racers'): (bundle / name).write_bytes(b'\x7fELF'); (bundle / name).chmod(0o755)
-            (bundle / 'riff-racers.png').unlink()
+            for name in ('RIFFCHARGEDRACING.x86_64', 'RIFFCHARGEDRACING.opengl.x86_64', 'riffcharged-racing'): (bundle / name).write_bytes(b'\x7fELF'); (bundle / name).chmod(0o755)
+            (bundle / 'riffcharged-racing.png').unlink()
             with self.assertRaisesRegex(ValueError, 'icon'): validation.inspect_bundle(bundle, 'linux')
 
 
@@ -570,12 +600,12 @@ class MacosStaging(unittest.TestCase):
         import plistlib
         from release import stage_macos
         want = stage_macos.ARCH[arch]
-        app = Path(root) / 'RIFF RACERS.app'
+        app = Path(root) / 'RIFFCHARGED RACING.app'
         (app / 'Contents/MacOS').mkdir(parents=True); (app / 'Contents/Resources').mkdir()
         current = versioning.read_version()['GAME_VERSION']
-        (app / 'Contents/Info.plist').write_bytes(plistlib.dumps({'CFBundleIdentifier': identifier or stage_macos.root_setting('osx', 'bundle_identifier'), 'CFBundleExecutable': 'RIFFRACERS',
+        (app / 'Contents/Info.plist').write_bytes(plistlib.dumps({'CFBundleIdentifier': identifier or stage_macos.root_setting('osx', 'bundle_identifier'), 'CFBundleExecutable': 'RIFFCHARGEDRACING',
                                                                   'CFBundleShortVersionString': version or current, 'CFBundleIconFile': 'icon.icns'}))
-        (app / 'Contents/MacOS/RIFFRACERS').write_bytes(self._macho(want['cpu'] if cpu is None else cpu)); (app / 'Contents/MacOS/RIFFRACERS').chmod(0o744)
+        (app / 'Contents/MacOS/RIFFCHARGEDRACING').write_bytes(self._macho(want['cpu'] if cpu is None else cpu)); (app / 'Contents/MacOS/RIFFCHARGEDRACING').chmod(0o744)
         (app / 'Contents/Resources/icon.icns').write_bytes(b'icns')
         (app / 'Contents/Resources/game.projectc').write_text('[project]\nversion = %s\n\n[release]\nchannel = beta\narchitecture = %s\ncommit = %s\ndirty = %s\nbuild_id = b1\nsource_fingerprint = %s\ndistribution = itch\n' % (
             version or current, want['name'], 'a' * 40, dirty, 'f' * 64))
@@ -586,9 +616,9 @@ class MacosStaging(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             app = self._app(directory)
             out, metadata = stage_macos.stage(app, 'intel', Path(directory) / 'stage')
-            self.assertEqual(sorted(p.name for p in out.glob('*.app')), ['RIFF RACERS.app'])
-            self.assertEqual((out / 'RIFF RACERS.app/Contents/MacOS/RIFFRACERS').stat().st_mode & 0o777, 0o755)
-            self.assertEqual((out / 'RIFF RACERS.app/Contents/Resources/game.projectc').stat().st_mode & 0o777, app.joinpath('Contents/Resources/game.projectc').stat().st_mode & 0o777)
+            self.assertEqual(sorted(p.name for p in out.glob('*.app')), ['RIFFCHARGED RACING.app'])
+            self.assertEqual((out / 'RIFFCHARGED RACING.app/Contents/MacOS/RIFFCHARGEDRACING').stat().st_mode & 0o777, 0o755)
+            self.assertEqual((out / 'RIFFCHARGED RACING.app/Contents/Resources/game.projectc').stat().st_mode & 0o777, app.joinpath('Contents/Resources/game.projectc').stat().st_mode & 0o777)
             self.assertIn('Open Anyway', (out / 'README.txt').read_text())
             self.assertIn('ARCHITECTURE=x86_64', (out / 'build-info.txt').read_text())
             self.assertIn('PLATFORM=macos-intel', (out / 'build-info.txt').read_text())
@@ -596,7 +626,7 @@ class MacosStaging(unittest.TestCase):
             archive = Path(directory) / 'x.zip'; stage_macos.archive(out, archive, 0)
             with zipfile.ZipFile(archive) as z:
                 modes = {i.filename: (i.external_attr >> 16) & 0o777 for i in z.infolist()}
-            self.assertEqual(modes['RIFF RACERS.app/Contents/MacOS/RIFFRACERS'], 0o755)
+            self.assertEqual(modes['RIFFCHARGED RACING.app/Contents/MacOS/RIFFCHARGEDRACING'], 0o755)
             with self.assertRaisesRegex(ValueError, 'refusing to overwrite'): stage_macos.stage(app, 'intel', out)
 
     def test_an_app_that_does_not_match_is_refused_with_the_reason(self):
@@ -631,15 +661,15 @@ class MacosStaging(unittest.TestCase):
             versioning.dump(output / 'manifests/release.json', manifest)
             app = self._app(root / 'one', arch='arm64') if (root / 'one').mkdir() is None else None
             folder, artifact = stage_macos.into_release(app, 'arm64', output)
-            self.assertEqual(folder, output / 'macos-arm64' / 'RiffRacers')
+            self.assertEqual(folder, output / 'macos-arm64' / 'RiffchargedRacing')
             self.assertTrue(artifact['filename'].endswith('-macOS-AppleSilicon.zip'))
             recorded = json.loads((output / 'manifests/release.json').read_text())['platforms']
             self.assertEqual(list(recorded), ['macos-arm64']); self.assertEqual(recorded['macos-arm64']['distribution'], 'itch')
             self.assertIn(artifact['sha256'] + '  packages/' + artifact['filename'], (output / 'checksums/SHA256SUMS.txt').read_text())
             with zipfile.ZipFile(output / 'packages' / artifact['filename']) as z:
                 modes = {i.filename: (i.external_attr >> 16) & 0o777 for i in z.infolist()}
-            self.assertEqual(modes['RiffRacers/RIFF RACERS.app/Contents/MacOS/RIFFRACERS'], 0o755)
-            self.assertEqual(modes['RiffRacers/RIFF RACERS.app/Contents/Resources/game.projectc'], 0o644)
+            self.assertEqual(modes['RiffchargedRacing/RIFFCHARGED RACING.app/Contents/MacOS/RIFFCHARGEDRACING'], 0o755)
+            self.assertEqual(modes['RiffchargedRacing/RIFFCHARGED RACING.app/Contents/Resources/game.projectc'], 0o644)
             with self.assertRaisesRegex(ValueError, 'already part'): stage_macos.into_release(app, 'arm64', output)
             (root / 'two').mkdir(); other = self._app(root / 'two', arch='intel')
             text = (other / 'Contents/Resources/game.projectc'); text.write_text(text.read_text().replace('build_id = b1', 'build_id = other'))

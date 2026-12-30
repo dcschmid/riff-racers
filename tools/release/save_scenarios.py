@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Native save scenarios (ALPHA-15): the real engine against real save files in a throwaway profile (HOME), hashes before and after.
 
-    python3 tools/release/save_scenarios.py [--out build/alpha15/native] [--only upgrade,damaged,...] [--bundle dist/beta/0.1.0-alpha.1/linux/RiffRacers]
+    python3 tools/release/save_scenarios.py [--out build/alpha15/native] [--only upgrade,damaged,...] [--bundle dist/beta/0.3.0-alpha.1/linux/RiffchargedRacing]
 
 Every scenario copies fixtures from tests/fixtures/save (synthetic, real Defold files) into its own HOME, starts the development engine through media_capture.py
 (`racing.settings_probe=1` makes the game print `SAVE_STATE ...`, `racing.menu_probe=1` its banners) and compares the state and the SHA-256 of every file in

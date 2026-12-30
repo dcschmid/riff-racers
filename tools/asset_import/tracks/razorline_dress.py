@@ -206,7 +206,7 @@ def dress(P, ctx):
     P.moving = []                                   # animated background life (cranes, stage lights, pit crew), filled by razorline_dress_life and the pit dressing
     riot_citadel(P)                                                       # landmark first: every filler rule respects it
     P.hazard_life = traps.dress_hazards(P, ctx, [h for h in track['timed_hazards'] if not h['id'].startswith('core_press')])      # before the filler rules: the nozzle plates and gas racks claim their ground
-    # --- RIOT ARENA: scaffold stands on both sides of the straight, burner pylons, banners, speaker towers, the RIFF RACERS gantry
+    # --- RIOT ARENA: scaffold stands on both sides of the straight, burner pylons, banners, speaker towers, the RIFFCHARGED gantry
     pit_lo, pit_hi = ctx.zone('pit')
     lo, hi = ctx.zone('arena')
     wall_seq(P, ctx, 'grid_stand', STANDS, pit_lo - 7, pit_hi, 6.0)

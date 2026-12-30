@@ -1,7 +1,7 @@
 """RAZORLINE RIOT (V2 rebuild): Thrash / Speed Metal x punk riot arena x arcade drift racing, about 1.7 km.
 
 A clockwise, pear-shaped lap that starts bottom-left and winds around a central infield:
-RIOT ARENA (start straight between scaffold stands, flame towers and the RIFF RACERS gantry) -> KNIFE ALLEY (west flank: six
+RIOT ARENA (start straight between scaffold stands, flame towers and the RIFFCHARGED gantry) -> KNIFE ALLEY (west flank: six
 rapid direction changes between steel walls) -> RAZOR BRIDGE (north: a raised, narrow steel bridge with its own rhythm: a rising
 approach, a kink, a narrow neck, a descent) -> CORE PIT (north-east: a dark, enclosed industrial complex with hanging presses)
 -> CATWALK CUT (east: the safe loop around the infield, or a narrow broken catwalk straight across it) -> DRIFTWALL RING (south-east:
@@ -17,8 +17,8 @@ from tracks import razorline_hazards as traps
 
 META = dict(id='razorline_riot', world_id='metal', laps=3, max_grid_size=12, width=14, shoulder=3)
 SECTIONS = {
-    'pit': ('START GRID', 'Grid below the RIFF RACERS gantry'),
-    'arena': ('RIOT ARENA', 'Packed scaffold stands, flame towers and the RIFF RACERS gantry'),
+    'pit': ('START GRID', 'Grid below the RIFFCHARGED gantry'),
+    'arena': ('RIOT ARENA', 'Packed scaffold stands, flame towers and the RIFFCHARGED gantry'),
     'alley': ('KNIFE ALLEY', 'Six rapid direction changes between steel walls and crowd scaffolds'),
     'bridge': ('RAZOR BRIDGE', 'A raised, narrow steel bridge with a kink, a neck and a long descent'),
     'core': ('CORE PIT', 'A dark industrial complex with hanging steel presses'),

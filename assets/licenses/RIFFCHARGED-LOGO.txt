@@ -1,0 +1,16 @@
+Official Riffcharged Racing logo — user-supplied project artwork
+
+The project owner supplied this transparent PNG with the Riffcharged Racing
+branding package and approved it for the game on 2026-12-30, when the game
+Riff Racers was renamed. That approval authorizes its inclusion in this project.
+No third-party or public redistribution license is asserted. Copyright remains
+with its owners.
+
+Immutable supplied reference: docs/reference/riffcharged-racing-logo.png
+Runtime derivative: assets/processed/ui/riffcharged-racing-logo.png
+Derivative changes: lossless PNG encoding only; identical RGBA pixels.
+The source SHA-256 is recorded in assets/licenses/registry.json.
+
+The logo of the earlier name (docs/reference/riff-racers-logo.png, supplied
+2026-10-08 under the same terms) is kept as a project record. The game no longer
+contains it.

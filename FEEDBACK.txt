@@ -1,20 +1,20 @@
-RIFF RACERS ALPHA - FEEDBACK AND BUG REPORTS
+RIFFCHARGED RACING ALPHA - FEEDBACK AND BUG REPORTS
 
 Thank you for testing! This is an early build. Your report helps most when I can
 repeat what you did.
 
 WHERE TO SEND IT
-  The comments / community section of the Riff Racers page on itch.io:
-  https://brimframe.itch.io/riff-racers
+  The comments / community section of the Riffcharged Racing page on itch.io:
+  https://brimframe.itch.io/riffcharged-racing
   You need no account other than your itch.io one. Please do not post private
   data (names, addresses, e-mail addresses). None of this is required.
 
 THE GAME COLLECTS NOTHING
-  Riff Racers sends no data anywhere. Reports are only what you choose to write.
+  Riffcharged Racing sends no data anywhere. Reports are only what you choose to write.
 
 BUG REPORT - copy this, fill in what you can, skip what you do not know
   Version:        (bottom right of the title screen, or the top of Settings and Credits,
-                   e.g. "Alpha v0.1.0-alpha.1+rc.1",
+                   e.g. "Alpha v0.3.0-alpha.1+rc.1",
                    or the line GAME_VERSION / RC / COMMIT in build-info.txt)
   System:         Windows 10/11 or Linux (distribution + version)
   Hardware:       graphics card + processor + memory (if you know it)
@@ -35,10 +35,11 @@ FIVE QUESTIONS (answer any of them, in a few words is fine)
   5. Performance: did it run smoothly? Tell me your hardware and what stuttered.
 
 WHERE ARE LOGS AND SAVES
+  The folders keep the earlier name of the game (Riff Racers), so your saves stay valid.
   Linux:    logs  ~/.local/state/riff_racers/   (folder startup.* -> primary.log
                   or primary.native/log.txt)
             saves ~/.local/share/riff_racers/
-  Windows:  log   log.txt in the game folder, next to RiffRacers.exe (rewritten at every
+  Windows:  log   log.txt in the game folder, next to RiffchargedRacing.exe (rewritten at every
                   start: copy it right after the problem happens)
             saves %APPDATA%\riff_racers\
   Next to the save the game keeps preferences.backup (the last good copy) and, after an

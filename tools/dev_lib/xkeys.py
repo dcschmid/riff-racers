@@ -38,7 +38,7 @@ class XSession:
         self.xt.XTestFakeKeyEvent(self.display, code, 0, 0)
         self.x.XFlush(self.display)
 
-    def game_window(self, title=b'RIFF RACERS'):
+    def game_window(self, title=b'RIFFCHARGED RACING'):
         root, parent, children, count = c.c_ulong(), c.c_ulong(), c.POINTER(c.c_ulong)(), c.c_uint()
         self.x.XQueryTree(self.display, self.x.XDefaultRootWindow(self.display), c.byref(root), c.byref(parent), c.byref(children), c.byref(count))
         for i in range(count.value):

@@ -1,4 +1,4 @@
-"""START / NAVE landmarks: the RIFF RACERS gantry over the line, the grandstands with their pilgrim crowd on the east side, the Great Rose Wall dead ahead where
+"""START / NAVE landmarks: the RIFFCHARGED gantry over the line, the grandstands with their pilgrim crowd on the east side, the Great Rose Wall dead ahead where
 the nave ends (the road bends left in front of it). Sized for the chase camera: the wall is 61 m tall at 8 / 10 scale and first appears 260 m from the grid."""
 import math
 from tracks.cathedral_dress import place, flame

@@ -43,7 +43,7 @@ mkdir -p "$state_root" || exit 1
 session=$(mktemp -d "$state_root/startup.XXXXXXXX") || exit 1
 status=$session/status
 printf 'unknown\n' > "$status"
-printf 'Riff Racers startup log: %s\n' "$session"
+printf 'Riffcharged Racing startup log: %s\n' "$session"
 pid=
 trap '[ -z "$pid" ] || kill "$pid" 2>/dev/null; exit 130' INT TERM HUP
 run_engine() {
@@ -98,9 +98,9 @@ if [ "$retry" = 1 ] && [ "$backend" != opengl ] && [ -x "$rescue" ]; then
     code=$?
 fi
 if [ "$retry" = 1 ]; then
-    printf 'Riff Racers could not access a hardware-accelerated graphics driver. Please update or install your GPU drivers.\n' >&2
+    printf 'Riffcharged Racing could not access a hardware-accelerated graphics driver. Please update or install your GPU drivers.\n' >&2
     if [ "${RIFF_NO_DIALOG:-0}" != 1 ] && command -v zenity >/dev/null 2>&1; then
-        zenity --warning --text='Riff Racers could not access a hardware-accelerated graphics driver. Please update or install your GPU drivers.' 2>/dev/null || :
+        zenity --warning --text='Riffcharged Racing could not access a hardware-accelerated graphics driver. Please update or install your GPU drivers.' 2>/dev/null || :
     fi
     code=1
 fi

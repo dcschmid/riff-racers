@@ -13,7 +13,7 @@ Modul `game/core/update_check.lua` (rein Lua, testbar), Menü `game/ui/main_menu
 
 | Was | Wo |
 |---|---|
-| Account/Slug | `tools/release/itch-targets.json`, `targets.public.project` (`brimframe/riff-racers`): **eine** Quelle, auch für `publish_itch.py` |
+| Account/Slug | `tools/release/itch-targets.json`, `targets.public.project` (`brimframe/riffcharged-racing`, bis `0.2.0-alpha.1` `brimframe/riff-racers`, siehe [Umbenennung](../../rebranding-riffcharged.md)): **eine** Quelle, auch für `publish_itch.py` |
 | Build-Einstellung | `tools/release/versioning.py` schreibt `update_target = <konto/slug>` in `[release]`, nur für Distribution `itch`, Kanal `beta`/`stable`, Windows/Linux (Test `test_releases`) |
 | Produktseite | wird im Spiel aus dem Ziel gebaut: `https://<konto>.itch.io/<slug>`. **Nie** eine URL aus der Antwort |
 | Einstellung | `gameplay.update_check`, Schalter, **standardmäßig AN**, nur im itch.io-Build sichtbar (Einstellungen → Gameplay) |

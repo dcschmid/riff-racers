@@ -4,7 +4,7 @@ Registry id `razorline_riot` · world `metal` · 3 laps · 12-slot grid · spec 
 hazards, shortcut) and `tools/asset_import/tracks/razorline_dress.py` (scenery, animated life, light pools).
 
 > **V2 FULL REBUILD (2026-10-08).** The first Razorline (1119 m rounded rectangle, Breakneck Gates, Pit Dive) was replaced by a new
-> 1.9 km lap built around the *Razorline Riot overview* concept art: a riot arena under a RIFF RACERS gantry, a knife-curve alley, a
+> 1.9 km lap built around the *Razorline Riot overview* concept art: a riot arena under a RIFFCHARGED gantry, a knife-curve alley, a
 > raised steel bridge, a roofed press pit, a catwalk shortcut, a painted driftwall ring and a flaming finale. Only the track id,
 > the Thrash identity (176 BPM, crimson/black dusk), the registry slot and the shared systems were kept. Iron Chorus was not touched.
 
@@ -45,7 +45,7 @@ A clockwise, pear-shaped lap that starts bottom-left heading north (the HUD show
 
 | # | Section (HUD name) | Nodes | Length | Peak height | Normal bot | Character |
 | --- | --- | --- | ---: | ---: | ---: | --- |
-| 1 | RIOT ARENA | 1-31 | 182 m | 0 | 7 s | 178 m start straight between scaffold stands, burner pylons, banners and speaker towers, the Riot Kicker (twin ramps) and the RIFF RACERS gantry over the line |
+| 1 | RIOT ARENA | 1-31 | 182 m | 0 | 7 s | 178 m start straight between scaffold stands, burner pylons, banners and speaker towers, the Riot Kicker (twin ramps) and the RIFFCHARGED gantry over the line |
 | 2 | KNIFE ALLEY | 32-70 | 191 m | 0 | 9 s | six rapid direction changes (r 22-26 m, 14-16 m wide, drift) between riot walls with crowd platforms; chevrons on every flick |
 | 3 | RAZOR BRIDGE | 71-144 | 402 m | 8 m | 16 s | swing north-east, climb to a raised 11-12 m wide steel deck (W-piers every 20 m), a left kink, an S-flick, the 11 m neck under the arches, a right bow, an S-flick and the long descent |
 | 4 | CORE PIT | 145-221 | 401 m | 0 | 17 s | the descent into the pit, a portal, a roof that turns the complex into a tunnel, three hanging-press rows, a left-right squeeze and a closing kink between machine walls |
@@ -71,7 +71,7 @@ and the deck is low sooner on the descent (the row ends at node 168 instead of 1
 
 ## Thrash light pass (Sprint 6 R02-T02, 2026-12-15)
 
-Palette keys of the track: Black, Hazard Yellow, Crimson, Cold Steel. Genre language that already stands: skull gantry with the RIFF RACERS board, container PA walls, red/white curbs,
+Palette keys of the track: Black, Hazard Yellow, Crimson, Cold Steel. Genre language that already stands: skull gantry with the RIFFCHARGED board, container PA walls, red/white curbs,
 flame towers, searchlight fans in the sky, 13 blinking `razor-beacon` lamps (the start-straight chase and the pit lights). This pass adds only light: six pools in `light_pools()`
 (`tools/asset_import/tracks/razorline_dress.py`, 30 -> 36 in `track.json`), two per area, no geometry, no life entry, no code.
 
@@ -444,7 +444,7 @@ only when it can hold the line" behaviour; no bot attempts the jump with too lit
 
 ## Art and VFX
 
-The V2 kit was 29 new original modules (V2.1 added 36 and rebuilt six, see the polish section and the kit README; riot-stand-a/-b and riot-tower-b were removed) (`assets/blender/metal/README.md`, "Razorline Riot V2 kit"): the RIFF RACERS gantry, two scaffold
+The V2 kit was 29 new original modules (V2.1 added 36 and rebuilt six, see the polish section and the kit README; riot-stand-a/-b and riot-tower-b were removed) (`assets/blender/metal/README.md`, "Razorline Riot V2 kit"): the RIFFCHARGED gantry, two scaffold
 grandstands (every fan a person, 2 rows per terrace), riot walls with crowd platforms, the W-pier and the A-frame arch of the bridge, the press
 frame/ram, the core wall, portal and roof, painted driftwall pairs, bend boards, burner pylons with a layered flame (outer tongues + bright core
 + embers), banners, speaker towers and a gothic skyline (towers, factory-cathedrals, cranes) plus a dusk cubemap with moon, magenta-violet

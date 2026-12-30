@@ -17,7 +17,7 @@ function M.enter(self)
     if state.career_trophy then require("game.ui.career.trophy_preview").build(self);return end
     local worlds=require("game.core.championship.worlds").available()
     local w=state.career_world and require("game.core.championship.worlds").get(state.career_world)
-    P.begin(self,w and "MY RACING CAREER / WORLD RECORDS" or "RIFF RACERS / YOUR STAGE. YOUR LEGACY.",w and w.name or "MY RACING CAREER",w and w.world_id or #worlds==1 and worlds[1].world_id)
+    P.begin(self,w and "MY RACING CAREER / WORLD RECORDS" or "RIFFCHARGED RACING / YOUR STAGE. YOUR LEGACY.",w and w.name or "MY RACING CAREER",w and w.world_id or #worlds==1 and worlds[1].world_id)
     P.text(self,942,662,w and "YOUR PERSONAL BESTS" or "THE WORLD TOUR",18,P.cyan)
     P.text(self,942,636,w and string.upper(w.genre or w.world_name) or #worlds.." "..(#worlds==1 and "WORLD" or "WORLDS").." AVAILABLE",18,P.muted,270)
     filters(self)

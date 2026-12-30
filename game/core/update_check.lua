@@ -191,7 +191,7 @@ function M.system_env()
         http=http.request,decode=json.decode,in_race=function() return racing[state.current]==true end}
     -- Development builds only: ask the real endpoint as if this were the itch.io build, and log the verdict (the engine's http, TLS and callback in one go).
     if build.dev_config("racing.update_check_probe","0")=="1" then
-        env.distribution,env.channel,env.enabled,env.target="itch","beta",true,"brimframe/riff-racers"
+        env.distribution,env.channel,env.enabled,env.target="itch","beta",true,"brimframe/riffcharged-racing"
         env.log=function(text) print(text) end
     end
     return env
@@ -202,6 +202,6 @@ function M.mock(version)
     local s=M.state
     if s.started then return end                        -- once per process: a rebuilt menu must not undo a LATER
     s.started=true;s.status="available";s.latest=version;s.current=require("game.core.build_info").GAME_VERSION;s.dismissed=false
-    M.mock_target="brimframe/riff-racers"
+    M.mock_target="brimframe/riffcharged-racing"
 end
 return M

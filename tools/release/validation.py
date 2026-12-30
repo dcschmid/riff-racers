@@ -88,20 +88,20 @@ def inspect_bundle(bundle, platform):
         if not (bundle / name).is_file(): raise ValueError('Bundle file missing: ' + str(bundle / name))
     if platform == 'linux':
         engines = list(bundle.glob('*.x86_64'))
-        if len(engines) != 2 or not (bundle / 'riff-racers').stat().st_mode & 0o111:
+        if len(engines) != 2 or not (bundle / 'riffcharged-racing').stat().st_mode & 0o111:
             raise ValueError('Linux requires executable launcher and combined/OpenGL engines')
         for engine in engines:
             if engine.read_bytes()[:4] != b'\x7fELF' or not engine.stat().st_mode & 0o111:
                 raise ValueError('Invalid Linux executable: ' + engine.name)
-        icon, installer, template = bundle / 'riff-racers.png', bundle / 'install-desktop-entry', bundle / 'riff-racers.desktop.in'
+        icon, installer, template = bundle / 'riffcharged-racing.png', bundle / 'install-desktop-entry', bundle / 'riffcharged-racing.desktop.in'
         if not (icon.is_file() and installer.is_file() and template.is_file()) or icon.read_bytes()[:8] != b'\x89PNG\r\n\x1a\n' or not installer.stat().st_mode & 0o111:
             raise ValueError('Linux icon, desktop template or installer missing or invalid')
         for name in ('libopenal.so.1', 'libGLU.so.1', 'libOpenGL.so.0', 'libsndio.so.7', 'libbsd.so.0', 'libmd.so.0'):
             if not (bundle / 'lib' / name).is_file(): raise ValueError('Missing Linux runtime library: ' + name)
     elif platform == 'windows':
-        for name in ('RiffRacers.exe', 'vulkan-1.dll'):
+        for name in ('RiffchargedRacing.exe', 'vulkan-1.dll'):
             if (bundle / name).read_bytes()[:2] != b'MZ': raise ValueError('Invalid Windows PE file: ' + name)
-        imports = subprocess.check_output(['objdump', '-p', str(bundle / 'RiffRacers.exe')], text=True)
+        imports = subprocess.check_output(['objdump', '-p', str(bundle / 'RiffchargedRacing.exe')], text=True)
         if 'vulkan-1.dll' not in imports: raise ValueError('Windows combined Vulkan engine expected')
     else:
         wasm = list(bundle.glob('*.wasm'))

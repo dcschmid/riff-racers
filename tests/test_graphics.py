@@ -85,7 +85,7 @@ class Graphics(unittest.TestCase):
     def fixture(self,primary,rescue='touch "$status.ready"; sleep 0.3; exit 0'):
         with tempfile.TemporaryDirectory(prefix='riff graphics ') as directory:
             root=Path(directory)
-            shutil.copy2(ROOT/'tools/linux/riff-racers',root/'riff-racers')
+            shutil.copy2(ROOT/'tools/linux/riffcharged-racing',root/'riffcharged-racing')
             prefix='''#!/bin/sh
             for arg in "$@"; do
                 case "$arg" in --config=racing.graphics_status_file=*) status=${arg#*=};status=${status#*=} ;; esac
@@ -94,7 +94,7 @@ class Graphics(unittest.TestCase):
             '''
             for name,body in [('Game.x86_64',primary),('Game.opengl.x86_64',rescue)]:
                 path=root/name;path.write_text(prefix+body+'\n');path.chmod(0o755)
-            result=subprocess.run([str(root/'riff-racers')],env={**os.environ,'XDG_STATE_HOME':directory,'RIFF_NO_DIALOG':'1'},
+            result=subprocess.run([str(root/'riffcharged-racing')],env={**os.environ,'XDG_STATE_HOME':directory,'RIFF_NO_DIALOG':'1'},
                                   capture_output=True,text=True,timeout=5)
             calls=(root/'invocations').read_text().splitlines()
             statuses=[p.read_text().strip() for p in root.glob('riff_racers/startup.*/status')]

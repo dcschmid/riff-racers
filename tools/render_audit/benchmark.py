@@ -27,7 +27,7 @@ def main():
     engine=Path(a.engine).resolve();project=(root/a.project_file).resolve()
     width,height=a.resolution.split('x');log=out/(a.label+'.log')
     os_info=glxinfo();(out/(a.label+'-glxinfo.txt')).write_text(os_info)
-    adapter=['--backend='+a.backend] if engine.name=='riff-racers' else ([] if a.backend=='auto' else ['--graphics-adapter='+a.backend])
+    adapter=['--backend='+a.backend] if engine.name=='riffcharged-racing' else ([] if a.backend=='auto' else ['--graphics-adapter='+a.backend])
     defaults=['display.fullscreen=0','racing.display_sync=0','racing.boot_mode=race','racing.autoplay=1','racing.benchmark=1',
         'racing.preferences=graphics_benchmark','racing.graphics_quality='+a.quality,'racing.dynamic_resolution='+a.dynamic,'racing.vsync=0','racing.frame_limit=0',
         'display.width='+width,'display.height='+height,'display.high_dpi=0','display.vsync=0','display.swap_interval=0',
@@ -56,7 +56,7 @@ def main():
                     subprocess.run(['import','-window','root',str(out/(a.label+'.png'))],check=True,timeout=10);shot=True
                 time.sleep(.1)
             text=log.read_text()
-            session=re.search(r'Riff Racers startup log: (.+)',text)
+            session=re.search(r'Riffcharged Racing startup log: (.+)',text)
             if session:
                 directory=Path(session[1].strip())
                 name='opengl' if (directory/'opengl.log').exists() else 'primary'

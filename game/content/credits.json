@@ -7,7 +7,7 @@
       "icon": "gamepad",
       "headline": "DANIEL SCHMID",
       "role": "CREATOR / DEVELOPER",
-      "description": "Riff Racers is created and developed by Daniel Schmid.",
+      "description": "Riffcharged Racing is created and developed by Daniel Schmid.",
       "items": [
         "Game Design",
         "Programming",
@@ -24,7 +24,7 @@
       "icon": "cube",
       "headline": "DANIEL SCHMID",
       "role": "ART & VISUAL DIRECTION",
-      "description": "Most Riff Racers visual assets are created specifically for the project using Blender.",
+      "description": "Most Riffcharged Racing visual assets are created specifically for the project using Blender.",
       "items": [
         "3D Models",
         "Karts & Tracks",
@@ -54,7 +54,7 @@
       "title": "TOOLS",
       "subtitle": "Core creation technologies",
       "icon": "monitor",
-      "description": "The core tools used to create Riff Racers.",
+      "description": "The core tools used to create Riffcharged Racing.",
       "cards": [
         {
           "title": "DEFOLD",
@@ -85,7 +85,7 @@
       "icon": "heart",
       "headline": "THANK YOU",
       "role": "TO THE PLAYERS & TESTERS",
-      "description": "To everyone who tested Riff Racers, shared feedback and helped improve the game.",
+      "description": "To everyone who tested Riffcharged Racing, shared feedback and helped improve the game.",
       "note": "Your support helps shape every race."
     }
   ],

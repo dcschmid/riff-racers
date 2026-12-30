@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """S5U-08: stage one Bob-built macOS `.app` for testers and for butler, apart from the build system. Nothing is uploaded.
 
-    python3 tools/release/stage_macos.py --arch intel|arm64 --app "<dir>/RIFF RACERS.app" [--out dist/s5u08-macos-<arch>]
-    python3 tools/release/stage_macos.py --arch intel|arm64 --app "<dir>/RIFF RACERS.app" --release dist/beta/<version>     # S5U-11: add it to a built release
+    python3 tools/release/stage_macos.py --arch intel|arm64 --app "<dir>/RIFFCHARGED RACING.app" [--out dist/s5u08-macos-<arch>]
+    python3 tools/release/stage_macos.py --arch intel|arm64 --app "<dir>/RIFFCHARGED RACING.app" --release dist/beta/<version>     # S5U-11: add it to a built release
 
 The staging folder holds exactly one `.app` next to the notices of the other desktop packages; the build settings are read back from the app itself
 (game.projectc), never recomputed from the working tree. Only the real executable gets 0755. A ZIP with the Unix modes is written beside the folder.
@@ -92,7 +92,7 @@ def stage(app, arch, out):
 
 
 def into_release(app, arch, output):
-    """S5U-11: stage the app as `<release>/macos-<arch>/RiffRacers`, zip it like the other platforms and record it in the release manifest.
+    """S5U-11: stage the app as `<release>/macos-<arch>/RiffchargedRacing`, zip it like the other platforms and record it in the release manifest.
     The app must come from the very build the release manifest describes (commit, build id, fingerprint, version, channel, distribution)."""
     output = Path(output)
     path = output / 'manifests/release.json'
@@ -106,7 +106,7 @@ def into_release(app, arch, output):
     problems = ['%s: the app says %r, the release says %r' % (name, built.get(name), value) for name, value in wanted.items() if built.get(name) != value]
     if version != release['version']: problems.append('version: the app says %r, the release says %r' % (version, release['version']))
     if problems: raise ValueError('the app does not belong to this release: ' + '; '.join(problems))
-    folder, metadata = stage(app, arch, output / key / 'RiffRacers')
+    folder, metadata = stage(app, arch, output / key / packaging.NAME)
     artifact = packaging.package(folder, output / 'packages' / packaging.filename(release['version'], release['channel'], key), release['source_date_epoch'], key)
     artifact['distribution'] = release['distribution']
     release['platforms'][packaging.KEYS[key]] = artifact
@@ -148,7 +148,7 @@ def main(argv=None):
     out = args.out or ROOT / 'dist' / ('s5u08-macos-' + args.arch)
     folder, metadata = stage(args.app, args.arch, out)
     count = checksums(folder)
-    zip_path = folder.parent / ('RiffRacers-Alpha-v%s-%s-%s.zip' % (metadata['version'], metadata['channel'], ARCH[args.arch]['label']))
+    zip_path = folder.parent / packaging.filename(metadata['version'], metadata['channel'], ARCH[args.arch]['key'])
     archive(folder, zip_path, identity()['source_date_epoch'])
     print('staged %s (%d files, checksums written), ZIP %s' % (folder, count, zip_path))
 

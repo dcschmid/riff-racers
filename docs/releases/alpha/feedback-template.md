@@ -1,10 +1,10 @@
-# Riff Racers Alpha — Feedback template
+# Riffcharged Racing Alpha — Feedback template
 
 Player-facing text (English, see decision E-8). The same text ships as `FEEDBACK.txt` in every download; this file is the master for the itch.io page ("How to report a problem") and for triage. **Change both together** (`FEEDBACK.txt` is the file in the repository root).
 
 ## Feedback channel
 
-- **Where:** the comments / community section of the itch.io page **https://brimframe.itch.io/riff-racers**.
+- **Where:** the comments / community section of the itch.io page **https://brimframe.itch.io/riffcharged-racing**.
 - **Status: to be checked before release.** The page exists (public, development log, no download yet). Whether comments or the community tab are **enabled** could not be confirmed from outside; the owner must check the itch.io dashboard (Edit game → Community → Comments / Discussion board) and test with a second account. Until then the channel is *planned*, not *reachable*.
 - No e-mail address, no contact form and no telemetry are used. Reporting is voluntary and needs no personal data.
 
@@ -38,6 +38,6 @@ Answering is optional; a few words are enough.
 
 ## Text for the itch.io page (proposal)
 
-> **Found a bug or have an opinion?** Please write it in the comments below. Tell me your version (bottom right of the title screen), your system and what you did before it happened. A template and five optional questions are in `FEEDBACK.txt` inside the download. Riff Racers collects no data; you only share what you write. This is an early alpha: please also read the Known issues.
+> **Found a bug or have an opinion?** Please write it in the comments below. Tell me your version (bottom right of the title screen), your system and what you did before it happened. A template and five optional questions are in `FEEDBACK.txt` inside the download. Riffcharged Racing collects no data; you only share what you write. This is an early alpha: please also read the Known issues.
 
 (Since the Stable Audio ambience beds were replaced on 2026-11-30, no "Powered by Stability AI" notice is needed on the page or in the game.)

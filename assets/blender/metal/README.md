@@ -493,7 +493,7 @@ magenta, all alpha 0 so they bloom; none hits the shader's amber accent code). T
 
 | Asset | Size W x H x D (m) | Triangles | Use |
 | --- | --- | ---: | --- |
-| cath-start-gantry | 35.1 x 20.1 x 3.9 | 3,730 | start/finish gantry over the grid: stone piers, a lit CATHEDRAL CIRCUIT banner (lettering from text curves converted to meshes) and blind arches; the banner side faces the grid |
+| cath-start-gantry | 35.1 x 20.1 x 3.9 | 3,728 | start/finish gantry over the grid: stone piers, a lit RIFFCHARGED banner (lettering of 2026-12-30: R, I, F, C, A and E are the letters of the earlier RIFF RACERS banner, H, G and D are drawn to their measures; everything else on the gantry is unchanged) and blind arches; the banner side faces the grid |
 | cath-stand-a / -b | 20.2 x 12.6 x 10.2 | 5,488 / 5,456 | grandstands with a pilgrim crowd (about 5.5k triangles each) |
 | cath-nave-bay-a / -b / -c | 14.2 x 33.4 x 3.7 | 802 / 826 / 826 | arcade bay on either side of the nave: half-piers, pointed arch and lancet windows of stained glass (three variants with different glass colours) |
 | cath-nave-arch | 34.2 x 26.1 x 5.0 | 1,092 | rib arch over the road with a lit chandelier, every 14 m |
@@ -574,6 +574,9 @@ material, COLOR_0 only. Colours: steel greys (alpha .5), bone and red paint (alp
 the shader's amber accent code r > .75, g > .28, b < .15: the eyes are (1.0, .62, .24), the fire strips (1.0, .24, .10)). Origin and orientation are the stage's.
 The master `.blend` was not written: the project's safe mode forbids Blender library writes and the live session also holds unrelated
 work; the GLB re-imports losslessly (`bpy.ops.import_scene.gltf`) and is the source of truth until a clean master export is made.
+
+Since 2026-12-30 the LED wall says RIFFCHARGED (it said RIFF RACERS before): the 78 stroke boxes of the lettering were replaced by 86 in the same stroke font, colours and depths
+(R, I, F, C, A, E from the old lettering, H, G, D from `shortcut-board`, `forge-gantry` and `foundry-lane-board`); every other triangle is untouched, 32,638 triangles.
 
 ## Rendering 2.0 landmark pass (2026-10-11)
 
@@ -702,7 +705,7 @@ skyline layers with lit windows and burning spires).
 
 | Asset | Size W × H × D (m) | Triangles | Use |
 | --- | --- | ---: | --- |
-| riot-gantry | 41.2 × 32.7 × 5.9 | 7,956 | RIFF RACERS start/finish gantry: speaker towers, lit sign, skull crown, checker strip |
+| riot-gantry | 41.2 × 32.7 × 5.9 | 7,972 | RIFFCHARGED start/finish gantry: speaker towers, lit sign (lettering of 2026-12-30, made like the one of `cath-start-gantry`), skull crown, checker strip |
 | riot-stand-a / -b | removed in V2.1 | | replaced by riot-stand-c / -d, which Polish 3 replaced by riot-stand-e / -f / -g |
 | riot-barrier-a / -b | 0.7 × 1.9 × 4.5 / 0.7 × 3.4 × 4.5 | 156 / 456 | road wall kit (diagonal red/white, black/red with chain-link) |
 | flame-riot, flame-riot-core, ember-riot | 3.6 × 7.4 × 3.1 / 2.1 × 4.6 × 1.5 / 3.4 × 7.0 × 2.8 | 480 / 176 / 440 | layered flame (nine tongues, bright core, rising embers) |
@@ -778,7 +781,7 @@ counts are measurements, not limits. The daylight sky master is `sky-iron-day.bl
 | amp-wall-c | 8.5 × 28.2 × 6.8 | 3,880 | Amp Canyon wall |
 | backstage-hall | 16.5 × 14.1 × 46.0 | 3,160 | Backstage Cut hall |
 | backstage-step-board | 8.4 × 6.8 × 0.7 | 764 | Backstage Step name board over the route's kicker (Sprint 6 I01-T08) |
-| blimp | 21.8 × 21.8 × 44.0 | 2,352 | sky life (orbit) |
+| blimp | 21.8 × 21.8 × 44.0 | 2,544 | sky life (orbit); RIFFCHARGED on both sides since 2026-12-30 (object `txt-riffcharged`) |
 | bridge-pier | 24.3 × 10.1 × 5.2 | 204 | piers under the guitar descent |
 | chevron-board-l | 9.0 × 4.9 × 0.6 | 452 | corner boards |
 | chevron-board-r | 9.0 × 4.9 × 0.6 | 452 | corner boards |

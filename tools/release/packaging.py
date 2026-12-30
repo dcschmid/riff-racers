@@ -6,15 +6,24 @@ import zipfile
 from release.runtime import sha256
 from release.versioning import ROOT, dump
 
+NAME = 'RiffchargedRacing'      # folder in the ZIP, ZIP name and Windows program since 0.3.0 (the game is called Riffcharged Racing)
+# The two published alphas carry the old name; the upload and download checks still read them. `linux` is Bob's file name, made from the project title.
+PROGRAMS = {NAME: dict(linux='RIFFCHARGEDRACING.x86_64', windows=NAME + '.exe', start='riffcharged-racing'),
+            'RiffRacers': dict(linux='RIFFRACERS.x86_64', windows='RiffRacers.exe', start='riff-racers')}
 EDITION = 'alpha'   # E-3: the public wordmark is "Alpha" (was "Demo"); the launcher/updater contract still reads the old "RiffRacers-Demo-v" prefix (launcher/src/manifest.rs) and is not part of the alpha ZIPs (E-4)
 LABELS = {'linux': 'Linux-x86_64', 'windows': 'Windows-x86_64', 'html5': 'HTML5', 'macos-intel': 'macOS-Intel', 'macos-arm64': 'macOS-AppleSilicon'}
 KEYS = {'linux': 'linux-x86_64', 'windows': 'windows-x86_64', 'html5': 'html5', 'macos-intel': 'macos-x86_64', 'macos-arm64': 'macos-arm64'}
 MAC = ('macos-intel', 'macos-arm64')       # S5U-11: bundles built by Bob on Linux and staged by stage_macos.py; they are not part of build.py's PLATFORMS
 
 
+def bundle_folder(directory):
+    """The game folder of a built platform: the old name only where a build from before the rename lies there."""
+    return next((directory / name for name in PROGRAMS if (directory / name).is_dir()), directory / NAME)
+
+
 def filename(version, channel, platform):
     suffix = '' if channel == 'stable' else '-' + channel
-    return 'RiffRacers-' + EDITION.capitalize() + '-v' + version + suffix + '-' + LABELS[platform] + '.zip'
+    return NAME + '-' + EDITION.capitalize() + '-v' + version + suffix + '-' + LABELS[platform] + '.zip'
 
 
 def package(bundle, destination, epoch, platform):
@@ -30,7 +39,7 @@ def package(bundle, destination, epoch, platform):
                 if path.is_symlink(): raise ValueError('Bundle symlinks must be resolved before packaging: ' + str(path))
                 if not path.is_file(): continue
                 relative = path.relative_to(bundle).as_posix()
-                name = relative if platform == 'html5' else 'RiffRacers/' + relative
+                name = relative if platform == 'html5' else NAME + '/' + relative
                 info = zipfile.ZipInfo(name, date)
                 info.create_system = 3
                 mode = 0o755 if (platform == 'linux' or platform in MAC) and (path.stat().st_mode & 0o111) else 0o644

@@ -10,7 +10,7 @@ def find_window(process_group):
         props = subprocess.run(['xprop', '-id', window, '_NET_WM_PID', '_NET_WM_NAME', 'WM_NAME'],
                                capture_output=True, text=True, timeout=3)
         pid = re.search(r'_NET_WM_PID\(CARDINAL\) = (\d+)', props.stdout)
-        title = re.search(r'(?m)^(?:_NET_WM_NAME|WM_NAME)\([^)]*\) = "RIFF RACERS"$', props.stdout)
+        title = re.search(r'(?m)^(?:_NET_WM_NAME|WM_NAME)\([^)]*\) = "RIFFCHARGED RACING"$', props.stdout)
         if props.returncode or not pid or not title:
             continue
         try:

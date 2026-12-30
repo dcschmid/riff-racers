@@ -62,7 +62,7 @@ function M.update(self)
     if diagnostics.hardware=="software" and not self.warning then
         self.warning=view.new();self.warning_until=now+15
         view.box(self.warning,640,80,1240,72,{.12,.04,.025,.98})
-        view.text(self.warning,640,92,"Riff Racers could not access a hardware-accelerated graphics driver.",21,nil,true)
+        view.text(self.warning,640,92,"Riffcharged Racing could not access a hardware-accelerated graphics driver.",21,nil,true)
         view.text(self.warning,640,64,"Please update or install your GPU drivers.",21,nil,true)
         for _,node in ipairs(self.warning.nodes) do gui.set_layer(node,"graphics") end
     end
