@@ -42,7 +42,7 @@ function M.resolve(p,d)
         rain_skill=p.rain_skill or .5,snow_skill=p.snow_skill or .5}        -- how well this driver reads and handles a wet / a snowy road (neutral .5): decisions only
 end
 local function neutral(wx)
-    wx.dry=true;wx.severity=0;wx.cruise_scale=1;wx.speed_scale=1;wx.grip_ratio=1;wx.margin_scale=1;wx.brake_factor=1;wx.brake_buffer=0
+    wx.dry=true;wx.severity=0;wx.hold=nil;wx.cruise_scale=1;wx.speed_scale=1;wx.grip_ratio=1;wx.margin_scale=1;wx.brake_factor=1;wx.brake_buffer=0
     wx.drift_band=1;wx.drift_entry=1;wx.smoothing=1;wx.authority=1;wx.pass_scale=1;wx.clearance_add=0
     wx.mistake_scale=1;wx.severe_scale=1;wx.puddle_shift=0;wx.puddle_sight=0;wx.puddle_pace=0;wx.skill=.5
 end
@@ -73,6 +73,7 @@ function M.update(ai,r)
     wx.margin_scale=1-(r.margin*math.max(0,1+gap*K.margin)+K.unsure*math.max(0,gap))*s            -- the corners too: most of a lap is corners
     -- A driver without the touch also loses pace to its own corrections and slip-ups (the time a car that is not trusted costs); a master does not gain from this, the neutral driver neither.
     wx.cruise_scale=1-(r.cruise*math.max(0,1+gap*K.cruise)+K.unsure*math.max(0,gap))*s
+    wx.hold=g.lat_limit and g.lat_limit*A.corner.reserve or nil         -- the cornering the road really allows, less the reserve for a bump, a splash or a late drift (ai/speed.lua held)
     wx.speed_scale=math.sqrt(perceived)         -- the authored approach speeds of technical nodes and routes were calibrated on dry asphalt: a corner is taken at about sqrt(grip)
     wx.brake_buffer=r.brake_buffer*math.max(0,1+gap*K.margin)*s
     local D,S,P=A.drift,A.steer,A.pass

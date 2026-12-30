@@ -209,6 +209,7 @@ def validate(root, track_ids):
             if block == 'puddle':
                 continue                                          # checked as a whole below (distances in metres, not 0..20)
             need(num(value, 0, 20), 'ai.%s.%s' % (block, key))
+    need(num(ai.get('corner', {}).get('reserve'), 0.5, 1), 'ai.corner.reserve: the share of the lateral limit of a wet road the AI plans with (0.5 to 1)')
     sk = ai['skill']
     need(all(num(sk.get(k), 0, 3) for k in ('span', 'cruise', 'margin', 'mistake', 'drift', 'calm', 'pace', 'unsure')) and sk['unsure'] <= 0.1 and sk['span'] * 0.5 < 1, 'ai.skill: a master reads the road truly (the temperament bias never flips sign), the neutral driver is exactly as before')
     pud = ai['puddle']

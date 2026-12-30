@@ -307,7 +307,7 @@ def road_points(track, margin=0.0, step=1.0):
             y = a.get('y', 0) + (b.get('y', 0) - a.get('y', 0)) * u
             gap = deck_gap(track, i + 1)
             if gap:                                            # no asphalt over the pit of a deck gap (Iron Leap, Frostfire Run's crevasse)
-                lat = lat[lat * gap['side'] <= gap['inner']]
+                lat = lat[lat * gap['side'] <= gap['inner'] + min(margin, 0)]      # its edge keeps the same margin as the edge of the road
             out.append(np.stack([a['x'] + dx * u + dz / seg * lat, np.full(len(lat), y), a['z'] + dz * u - dx / seg * lat, np.full(len(lat), i + 1.0)], axis=1))
     return np.concatenate(out)
 

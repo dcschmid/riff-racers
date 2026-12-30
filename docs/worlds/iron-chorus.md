@@ -129,7 +129,7 @@ too (`tests/test_track_elements_engine_routes.py`). Evidence: `REPORTS/I01_T15_e
 ## Surfaces, weather and readability (Sprint 6 I01-T14, 2026-12-14)
 
 Iron Chorus has no `grip_zones`. What changes grip under a kart: the weather road (rain ladder: clear to heavy rain, the storm scenario; no snow, no night),
-standing water (10 puddles, aquaplaning above 17 m/s), the Hot Grates (`hot_grate_1/2`) and the Forge Grate (`forge_grate`) while they are live, the pit lane pace and the tyre set
+standing water (8 puddles, aquaplaning above 17 m/s), the Hot Grates (`hot_grate_1/2`) and the Forge Grate (`forge_grate`) while they are live, the pit lane pace and the tyre set
 ([grip contract](../grip-contract.md)). Steel decks, ramps, bridges, conveyors and pads change sound and look, not grip.
 
 Two puddles stood where the puddle planner keeps the road clear, because later packages put hazards on them: node 160 in the Scaffold Sweep window (I01-T11) and node 315 in the
@@ -703,3 +703,16 @@ single-bot lap times are unchanged.
 ## Controls, handling, camera, Amplify
 
 Unchanged. See `docs/gameplay.md` and `game/core/kart/tuning.lua`.
+
+## Smooth road slabs (2026-12-30)
+
+Road slabs in a bend on a slope lay too flat (the pitch was taken from the slab's chord, not from the road): two neighbours met in a step, a dark bar across the asphalt. `true_slope` (Frostfire has it since F05-T01) is set now.
+Largest step before and after, on the centre line: 17.8 to 2.3 cm; five metres beside it: 24.6 to 11.5 cm. What is left beside the centre is what flat boxes cost on a twisted road. `tests/test_road_clear.py` pins both numbers.
+Heights of the centre line, walls, pads, paint and the lap stay as they were. The place where it showed most is the bend at nodes 138 to 150.
+
+## Wall hits of the AI in rain (2026-12-30)
+
+The AI planned wet bends at or above the speed the road holds, so a boost pad, a drift boost or a puddle was enough to put a kart into the wall. The slab steps were not the cause (same races on the corrected
+road: no fewer hits). Now it keeps 20 % of the limit back ([weather.md](../weather.md), "What the AI plans with"), and two puddles are gone where boosted karts still slid off: nodes 106 and 327. Eight are left; the one at node 138 fills in light rain already (threshold 0.26 instead of 0.61), because 327 did that before.
+Same seeds, twelve karts, three laps, rain and heavy rain in turn, crashes per race (knocks of one kart at one place count once): 4.5 before, 1.2 after; six new seeds: 1.2. Median lap 79.8 s before, 79.5 s after. Every kart finishes; one recovery in twelve races.
+Left over: single crashes in the Foundry Lane (nodes 115 to 120) and at the mouth of the Backstage Bridge (nodes 275 to 280).

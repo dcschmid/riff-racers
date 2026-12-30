@@ -6335,6 +6335,7 @@
   "length": 381.04
  },
  "corner_miter": true,
+ "true_slope": true,
  "palette": {
   "asphalt": [
    0.27,
@@ -17095,26 +17096,6 @@
   },
   {
    "position": [
-    -11.53,
-    0.5,
-    287.01
-   ],
-   "color": [
-    0.74,
-    0.86,
-    1
-   ],
-   "radius": 9.0,
-   "intensity": 0.4,
-   "priority": 1.4,
-   "music": {
-    "energy": 0.0,
-    "pulse": 0.0
-   },
-   "puddle": 56
-  },
-  {
-   "position": [
     252.83,
     8.5,
     468.66
@@ -17155,26 +17136,6 @@
   },
   {
    "position": [
-    426.15,
-    3.81,
-    506.3
-   ],
-   "color": [
-    0.74,
-    0.86,
-    1
-   ],
-   "radius": 9.0,
-   "intensity": 0.4,
-   "priority": 1.4,
-   "music": {
-    "energy": 0.0,
-    "pulse": 0.0
-   },
-   "puddle": 163
-  },
-  {
-   "position": [
     450.17,
     0.81,
     459.61
@@ -17212,26 +17173,6 @@
     "pulse": 0.0
    },
    "puddle": 182
-  },
-  {
-   "position": [
-    482.39,
-    0.5,
-    344.29
-   ],
-   "color": [
-    0.74,
-    0.86,
-    1
-   ],
-   "radius": 9.0,
-   "intensity": 0.4,
-   "priority": 1.4,
-   "music": {
-    "energy": 0.0,
-    "pulse": 0.0
-   },
-   "puddle": 196
   },
   {
    "position": [

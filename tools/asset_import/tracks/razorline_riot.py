@@ -230,6 +230,7 @@ def features(ctx):
         music_triggers=[dict(id='bridge_marker', node=m['bridge_start'] - 4, event='bridge_approach')],
         respawn_avoid=[(h['node'] - 6, h['node'] + 2) for h in hazards] + [(ramp - 3, ramp + 3)],      # the Riot Kicker's solid steel bodies stand on the road there
         corner_miter=True,                             # road, deck and barrier pieces reach to the mitre on the outside of a bend (no wedge-shaped holes, no gaps in the barrier)
+        true_slope=True,                               # the slabs of a bend on a slope lie at the grade of the lap: no step from slab to slab on the climbs and the descents (track_geometry.slab_on_slope)
         extra_respawns={'jump_landing': ramp + 9, 'bridge_top': m['bridge_top'] + 2, 'core_mid': (m['core_start'] + m['core_end']) // 2,
                         'catwalk_mid': (m['cut_entry'] + m['cut_exit']) // 2, 'cutline_mid': (m['cutline_entry'] + m['cutline_exit']) // 2,
                         'cutline_mouth': m['cutline_entry'] + 2,

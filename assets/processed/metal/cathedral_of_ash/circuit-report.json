@@ -1,75 +1,75 @@
 {
   "c01_nave": {
-    "objects": 366,
-    "triangles": 58710
+    "objects": 380,
+    "triangles": 58878
   },
   "c02_nave": {
-    "objects": 82,
-    "triangles": 26908
+    "objects": 92,
+    "triangles": 27028
   },
   "c03_north_transept": {
-    "objects": 298,
-    "triangles": 27946
+    "objects": 360,
+    "triangles": 28690
   },
   "c04_north_transept": {
-    "objects": 242,
-    "triangles": 23482
+    "objects": 281,
+    "triangles": 23950
   },
   "c05_grand_apse": {
-    "objects": 187,
-    "triangles": 25627
+    "objects": 214,
+    "triangles": 25951
   },
   "c06_grand_apse": {
-    "objects": 137,
-    "triangles": 12428
+    "objects": 158,
+    "triangles": 12680
   },
   "c07_south_transept": {
-    "objects": 264,
-    "triangles": 24666
+    "objects": 295,
+    "triangles": 25038
   },
   "c08_cloister": {
-    "objects": 413,
-    "triangles": 38032
+    "objects": 459,
+    "triangles": 38584
   },
   "c09_ruined_gallery": {
-    "objects": 269,
-    "triangles": 22408
+    "objects": 319,
+    "triangles": 23008
   },
   "c10_ruined_gallery": {
-    "objects": 186,
-    "triangles": 18894
+    "objects": 214,
+    "triangles": 19230
   },
   "c11_ruined_gallery": {
-    "objects": 417,
-    "triangles": 24990
+    "objects": 473,
+    "triangles": 25662
   },
   "c12_ruined_gallery": {
-    "objects": 309,
-    "triangles": 22642
+    "objects": 350,
+    "triangles": 23134
   },
   "c13_ruined_gallery": {
-    "objects": 269,
-    "triangles": 25200
+    "objects": 312,
+    "triangles": 25716
   },
   "c14_ruined_gallery": {
-    "objects": 93,
-    "triangles": 8000
+    "objects": 99,
+    "triangles": 8072
   },
   "c15_bell_tower": {
-    "objects": 155,
-    "triangles": 22906
+    "objects": 178,
+    "triangles": 23182
   },
   "c16_bell_tower": {
-    "objects": 180,
-    "triangles": 19148
+    "objects": 197,
+    "triangles": 19352
   },
   "c17_final_nave": {
-    "objects": 224,
-    "triangles": 23450
+    "objects": 263,
+    "triangles": 23918
   },
   "c18_final_nave": {
-    "objects": 266,
-    "triangles": 23750
+    "objects": 273,
+    "triangles": 23834
   },
   "c19_final_nave": {
     "objects": 563,

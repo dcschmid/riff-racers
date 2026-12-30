@@ -87,8 +87,8 @@ do
         puddles.update(list,w)
         for _,p in ipairs(list) do check(p.fill<.05,"snow over the water: no puddle") end
     end
-    -- The first plan had 65; Sprint 6 took out 21 that lay on a hazard or threw karts into the wall (Iron 3, Razorline 7, Cathedral 5, Thunderforge 6); each track keeps at least the 8 of weather_content.py.
-    check(total>=44,"the four rain tracks have their puddles ("..total..")")
+    -- The first plan had 65; Sprint 6 took out 26 that lay on a hazard or threw karts into the wall (Iron 5, Razorline 10, Cathedral 5, Thunderforge 6); each track keeps at least the 8 of weather_content.py.
+    check(total>=39,"the four rain tracks have their puddles ("..total..")")
     check(#puddles.build(track_of("frostfire_run"))==0,"a snow track has no puddles")
     check(#puddles.build({id="no_such_track",points={}})==0,"a track without data has none")
 end

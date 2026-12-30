@@ -178,6 +178,7 @@ def features(ctx):
         boost_pads=pads, ramps=ramps, landing_zones=landing, shortcuts=[bridge, furnace, tunnel], pitlane=pit['pitlane'], gate_spans=pit['gate_spans'],
         timed_hazards=hazards, respawn_avoid=[(h['node'] - 6, h['node'] + 2) for h in hazards if not h.get('route')],
         corner_miter=True,                             # road, deck and barrier pieces reach to the mitre on the outside of a bend (no wedge-shaped holes, no gaps in the barrier)
+        true_slope=True,                               # the slabs of a bend on a slope lie at the grade of the lap: no step from slab to slab on the climbs and the descents (track_geometry.slab_on_slope)
         music_triggers=[dict(id='climb_marker', node=m['start_end'], event='lightning_climb_start'), dict(id='forge_marker', node=m['furnace_entry'] - 8, event='forge_approach')],
         extra_respawns={'bridge_landing': ctx.node_after(m['bridge_exit'], 4), 'furnace_mid': (m['furnace_entry'] + m['furnace_exit']) // 2,
                         'hammer_landing': hammer + 9, 'tunnel_mid': (m['tunnel_entry'] + m['tunnel_exit']) // 2,

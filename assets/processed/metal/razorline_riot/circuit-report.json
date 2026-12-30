@@ -8,28 +8,28 @@
     "triangles": 96988
   },
   "c03_alley": {
-    "objects": 158,
-    "triangles": 55956
+    "objects": 160,
+    "triangles": 55980
   },
   "c04_bridge": {
-    "objects": 248,
-    "triangles": 86688
+    "objects": 298,
+    "triangles": 87288
   },
   "c05_bridge": {
-    "objects": 217,
-    "triangles": 70416
+    "objects": 255,
+    "triangles": 70872
   },
   "c06_bridge": {
-    "objects": 184,
-    "triangles": 55664
+    "objects": 215,
+    "triangles": 56036
   },
   "c07_core": {
-    "objects": 249,
-    "triangles": 63352
+    "objects": 290,
+    "triangles": 63844
   },
   "c08_core": {
-    "objects": 220,
-    "triangles": 58048
+    "objects": 222,
+    "triangles": 58072
   },
   "c09_core": {
     "objects": 133,

@@ -379,6 +379,7 @@ def features(ctx):
         music_triggers=[dict(id='stage_marker', node=m['jump_end'] + 20, event='stage_approach')],
         respawn_avoid=[(h['node'] - 6, h['node'] + 2) for h in hazards],
         corner_miter=True,                             # road, deck and barrier pieces reach to the mitre on the outside of a bend (no wedge-shaped holes, no gaps in the barrier)
+        true_slope=True,                               # the slabs of a bend on a slope lie at the grade of the lap: no step from slab to slab on the climbs and the descents (track_geometry.slab_on_slope)
         extra_respawns={'jump_landing': ramp + 9, 'backstage_mid': (m['cut_entry'] + m['cut_exit']) // 2,
                         'amp_mid': (m['cut_a_entry'] + m['cut_a_exit']) // 2, 'guitar_top': m['headstock'] + 2,
                         'forge_approach': m['guitar_end'] - 2, 'forge_gauntlet': m['press_b'] - 6,

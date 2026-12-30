@@ -5900,6 +5900,7 @@
   "length": 295.93
  },
  "corner_miter": true,
+ "true_slope": true,
  "palette": {
   "asphalt": [
    0.48,

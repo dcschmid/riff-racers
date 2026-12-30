@@ -1,6 +1,6 @@
 -- Razorline Riot SURFACES, WEATHER AND READABILITY (Sprint 6 R02-T14). Nothing here is a second weather engine or a new grip: it pins what the track's surfaces are today and that every place
 -- where the road can lose grip is announced before the kart gets there.
---   * the grip sources of the track are exactly: the weather road (global), the 11 puddles, the two Gravel & Dust fields (H2) and the two Deck Rivets fields (H4) (docs/grip-contract.md);
+--   * the grip sources of the track are exactly: the weather road (global), the 8 puddles, the two Gravel & Dust fields (H2) and the two Deck Rivets fields (H4) (docs/grip-contract.md);
 --     steel decks, ramps, the bridge and the cuts change sound and look, never grip (`grip_zones` is absent)
 --   * a puddle is aquaplaning above 17 m/s: it lies inside the road, clear of every hazard footprint, ramp, landing, pad and the pit mouth, and never on the pit lane
 --   * and it is READABLE: the road shader adds the reflection of a light pool to standing water (lowpoly.fp `pool_spec`), so every puddle has one cold-steel pool of its own on its place,
@@ -39,9 +39,10 @@ check(#grates==4 and #gravel==2 and #rivets==2,'four grates: two Gravel & Dust (
 -- 2. The puddles
 local list=puddles.build(track)
 local data=weather.puddles.razorline_riot
-check(#data==11 and #list==11,'Razorline Riot has 11 puddles ('..#list..')')
+check(#data==8 and #list==8,'Razorline Riot has 8 puddles ('..#list..')')
 -- R02-T15/T16: five places where karts at 18-35 m/s aquaplaned into a wall or off the bridge in the 12-kart rain races (measured, engine and analytic); the puddles there were removed
-for _,n in ipairs{79,91,108,330,351} do for _,p in ipairs(list) do check(p.node~=n,'no puddle on node '..n..' (kart crashes there at pad speed in heavy rain)') end end
+-- 2026-12-30 (D-01): nodes 56, 163 and 196, where boosted karts slid into the wall in the wet 12-kart races
+for _,n in ipairs{56,79,91,108,163,196,330,351} do for _,p in ipairs(list) do check(p.node~=n,'no puddle on node '..n..' (kart crashes there at pad speed in heavy rain)') end end
 for i,p in ipairs(list) do
     local pt=track.points[p.node]
     local half=(pt.width or track.width)/2

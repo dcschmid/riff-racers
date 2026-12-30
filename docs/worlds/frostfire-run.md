@@ -131,7 +131,8 @@ length the eased climb would have been steeper than the 12 % limit. The crest be
 too flat and the next one began with a step, in the picture and in the collider: 12.5 cm on the centre line of the summit climb, up to 19 cm nine metres beside it, 70 places over 3 cm on the centre line of the lap. `true_slope=True` (opt-in,
 `track_geometry.slab_on_slope`) keeps the grade of the lap: at most 2.4 cm on the centre line, none over 3 cm; nine metres beside it 10.7 cm, which is what flat boxes on a winding slope cost. The dark bars across the asphalt of the climb were the
 ends of the wider deck slab under the road; the *visible* deck of a `true_slope` track is a sunk body and two shoulder strips (`deck_strips`), the collider stays one slab. `collision_audit.road_steps` measures it and `tests/test_road_clear.py` holds
-the limits. The other four tracks have the same fault (centre line: Iron Chorus 17 cm, Thunderforge 16, Cathedral 8, Razorline 6) and are untouched.
+the limits. The other four tracks had the same fault (centre line: Iron Chorus 17.8 cm, Thunderforge 16.4, Cathedral 7.9, Razorline 6.5) and have `true_slope` since 2026-12-30: 2.3, 3.6, 2.2 and 1.1 cm. Five metres beside the centre line up to 11.5, 9.7, 4.9
+and 4.9 cm are left (before: 24.6, 22.4, 10.9 and 9.9), close to what flat boxes cost there.
 
 The snowdrift strips are built in world coordinates and do not follow a change of the heights: run `python3 tools/asset_import/snowdrift_plan.py --follow-road` after one. `tests/test_frostfire_snowdrifts.py` compares every drift with the road at its node.
 The master `assets/blender/metal/ff-snowdrift-kit.blend` still holds the heights of 2026-10-19 for the ten drifts beside the descent; the plan (`docs/reports/frostfire-snowdrift-plan.json`) has the shipped ones.

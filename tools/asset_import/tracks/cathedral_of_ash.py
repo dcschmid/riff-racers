@@ -197,7 +197,7 @@ def features(ctx):
     hazards = traps.hazards(ctx)                       # two rockfalls, a pair of gargoyle jets and the bell pendulum (see cathedral_hazards.py)
     return dict(barrier_zones=barrier_zones(ctx, hazards, ramps),
         
-        timed_hazards=hazards, respawn_avoid=[(h['node'] - 6, h['node'] + 2) for h in hazards], corner_miter=True,       # corner_miter: road, deck and barrier pieces reach to the mitre on the outside of a bend (no wedge-shaped holes)
+        timed_hazards=hazards, respawn_avoid=[(h['node'] - 6, h['node'] + 2) for h in hazards], corner_miter=True, true_slope=True,       # true_slope: no step from slab to slab in a bend on a slope (track_geometry.slab_on_slope); corner_miter: road, deck and barrier pieces reach to the mitre on the outside of a bend (no wedge-shaped holes)
         boost_pads=pads, ramps=ramps, landing_zones=landing, shortcuts=[cloister, gallery], pitlane=pit['pitlane'], gate_spans=pit['gate_spans'],
         music_triggers=[dict(id='apse_marker', node=m['transept_end'], event='grand_apse_approach'), dict(id='bell_marker', node=m['tower_gallery'], event='bell_tower_approach')],
         extra_respawns={'transept_mid': ctx.node_after(m['nave_end'], 100.0), 'gap_landing': gap + 9, 'bell_landing': bell + 9, 'cloister_mid': (m['cloister_entry'] + m['cloister_exit']) // 2,

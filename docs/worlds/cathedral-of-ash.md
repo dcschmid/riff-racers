@@ -565,3 +565,12 @@ sees a solid on the road wedge a racer), `input-smoke`.
 * The bell, rubble and jet sounds were checked as events and asset checksums, not by ear. A GPU frame time was measured at six spots only.
 * The cut-probe, pit-probe and the field race were repeated on 2026-10-14 with the same numbers; the AI dodges hazards whenever they will be live (2 hits in 180 passes), which is a shared rule and not tuned here.
 * `corner_miter`, the masonry builder and `collision_audit.py` are used by this track alone; the other four tracks very probably have the barrier gaps and road holes this track had.
+
+## Smooth road slabs, and a pier off the road (2026-12-30)
+
+Road slabs in a bend on a slope lay too flat (the pitch was taken from the slab's chord, not from the road): two neighbours met in a step, a dark bar across the asphalt. `true_slope` (Frostfire has it since F05-T01) is set now.
+Largest step before and after, on the centre line: 7.9 to 2.2 cm; five metres beside it: 10.9 to 4.9 cm. What is left beside the centre is what flat boxes cost on a twisted road. `tests/test_road_clear.py` pins both numbers.
+Heights of the centre line, walls, pads, paint and the lap stay as they were.
+
+The ruined pier `gallery_pier_1` of the Choir Gallery stood 3 m inside the asphalt at node 193 without a collider: karts drove through it. It stands 14 m beside the asphalt now
+(`cathedral_dress_ruins.py`). A search of all five roads on a half-metre grid finds no other model standing on the road; the test has no exception list any more.

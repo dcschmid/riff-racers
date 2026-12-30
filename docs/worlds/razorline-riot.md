@@ -628,7 +628,7 @@ mohawks, flares and phones) on the finale straight, at the detour and on the rin
 ## Surfaces, weather and readability (Sprint 6 R02-T14, 2026-12-17)
 
 Razorline Riot has no `grip_zones`. What changes grip under a kart: the weather road (rain ladder clear to heavy rain, the storm scenario; no snow, no night), standing water
-(11 puddles, aquaplaning above 17 m/s), the two Gravel & Dust fields (H2) and the two Deck Rivets fields (H4) while they are live, the pit lane pace and the tyre set
+(8 puddles, aquaplaning above 17 m/s), the two Gravel & Dust fields (H2) and the two Deck Rivets fields (H4) while they are live, the pit lane pace and the tyre set
 ([grip contract](../grip-contract.md)). Steel decks, the bridge, ramps, the cuts, pads and the shutters/sliders (solid bodies) change sound and look, not grip.
 Material classes of the track (`track/material.lua`): asphalt, pit, route and metal (the two shortcuts), kerb, deck (shoulder on the bridge and ramps), ground. Pinned by `tests/razorline_surfaces.lua`.
 
@@ -636,7 +636,7 @@ Three findings, all measured:
 
 * **Two pairs of puddles on opposite sides of the road, 18.5 m (nodes 248/252) and 22.5 m (351/356) apart**, planner minimum is 50 m: together they cover the whole width, no dry line at
   aquaplaning speed. Node 356 was hand-moved in R02-T12 (from 367, out of the Deck Rivets window) and also ran 0.86 m over the road edge. Neither pair has a legal place left
-  (planner rules, spacing, hazard gap of 10 m): nodes 252 and 356 were dropped (R02-T14), node 79 (R02-T15) and nodes 91, 108, 330 and 351 (R02-T16), 11 puddles remain, none within 4 nodes or 10 m of road of a hazard footprint, none within 16 nodes behind a boost pad.
+  (planner rules, spacing, hazard gap of 10 m): nodes 252 and 356 were dropped (R02-T14), node 79 (R02-T15) nodes 91, 108, 330 and 351 (R02-T16) and nodes 56, 163 and 196 (2026-12-30, below), 8 puddles remain, none within 4 nodes or 10 m of road of a hazard footprint, none within 16 nodes behind a boost pad.
 * **A puddle was only a faint patch on the dark asphalt** in heavy rain (eye pictures `REPORTS/R02_T14_evidence/before/`). The road shader adds the reflection of a light pool to standing
   water nearly three times as strongly as to wet asphalt (`lowpoly.fp` `pool_spec`, factor .9 + 1.8 puddle), so every puddle now has one cold-steel light pool of its own
   (`razorline_dress.py` `puddle_light_pools()`, read from `weather.json`: radius 9 m, intensity 0.40, priority 1.4 under every authored pool, static, no music entry, 0.5 m over the road).
@@ -708,3 +708,16 @@ shortcut no longer produce the attempt and the `deck` failure described above; t
 
 Ambience profile `game/content/audio/worlds/razorline_riot.json` (zones `arena`, `alley`, `bridge`, `core`, `detour`, `ring`, `finale`, `pit`;
 emitters on every `press_frame`; route `catwalk_cut`). Music ids and the 176 BPM clock are unchanged.
+
+## Smooth road slabs (2026-12-30)
+
+Road slabs in a bend on a slope lay too flat (the pitch was taken from the slab's chord, not from the road): two neighbours met in a step, a dark bar across the asphalt. `true_slope` (Frostfire has it since F05-T01) is set now.
+Largest step before and after, on the centre line: 6.5 to 1.1 cm; five metres beside it: 9.9 to 4.9 cm. What is left beside the centre is what flat boxes cost on a twisted road. `tests/test_road_clear.py` pins both numbers.
+Heights of the centre line, walls, pads, paint and the lap stay as they were.
+
+## Wall hits of the AI in rain (2026-12-30)
+
+The AI planned wet bends at or above the speed the road holds, so a boost pad, a drift boost or a puddle was enough to put a kart into the wall. The slab steps were not the cause (same races on the corrected
+road: no fewer hits). Now it keeps 20 % of the limit back ([weather.md](../weather.md), "What the AI plans with"), and three puddles are gone where boosted karts still slid off: nodes 56, 163 and 196. Eight are left; the one at node 248 fills in light rain already (threshold 0.26 instead of 0.65), because 163 did that before.
+Same seeds, twelve karts, three laps, rain and heavy rain in turn, crashes per race (knocks of one kart at one place count once): 7.0 before, 1.2 after; six new seeds: 1.3. Median lap 79.1 s before, 77.8 s after. No recovery, every kart finishes.
+Left over: nodes 70 to 73, the bend behind the boost pad `alley_exit_boost` (7 crashes in 12 races, mostly while overtaking).

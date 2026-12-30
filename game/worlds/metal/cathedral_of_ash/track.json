@@ -4205,6 +4205,7 @@
   }
  ],
  "corner_miter": true,
+ "true_slope": true,
  "pitlane": {
   "id": "cathedral_pit",
   "entry_node": 355,
@@ -10192,9 +10193,9 @@
    "id": "gallery_pier_1",
    "asset": "assets/processed/metal/cath-ruin-pier-b.glb",
    "position": {
-    "x": 218.396,
+    "x": 219.164,
     "y": 0.0,
-    "z": 212.592
+    "z": 234.578
    },
    "yaw": 0.0349
   },

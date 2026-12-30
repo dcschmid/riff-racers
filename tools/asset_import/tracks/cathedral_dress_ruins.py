@@ -63,10 +63,10 @@ def ruins(P, ctx):
     P.at_node('gap_pool', 'cath-water-a', m['gap_ramp'], -34.0, along=28.0, face='forward', ground=True, y=.0)
     x, z, yaw = cuts.frame(ctx, 'gallery_entry', 'gallery_exit', 72.0, 0.0)
     P.put('gallery_pool', 'cath-water-a', x, z, yaw, y=0.0, spans=True)
-    for s in (30.0, 100.0):
-        x, z, yaw = cuts.frame(ctx, 'gallery_entry', 'gallery_exit', s, 5.2)
+    for right, left in ((52.0, 30.0), (100.0, 100.0)):      # not at 30 on the right: the road bulges towards the chord there and the pier stood 3 m on the asphalt; at 52 it carries the broken edge, 14 m beside it
+        x, z, yaw = cuts.frame(ctx, 'gallery_entry', 'gallery_exit', right, 5.2)
         P.put('gallery_pier', 'cath-ruin-pier-b', x, z, yaw, y=0.0, spans=True)
-        x, z, yaw = cuts.frame(ctx, 'gallery_entry', 'gallery_exit', s, -5.2)
+        x, z, yaw = cuts.frame(ctx, 'gallery_entry', 'gallery_exit', left, -5.2)
         P.put('gallery_pier', 'cath-ruin-pier-c', x, z, yaw, y=0.0, spans=True)
     choir_arches(P, ctx)
     P.at_node('canal', 'cath-water-b', ctx.node_before(m['finale_chicane'], 150.0), 36.0, face='forward', ground=True, y=.0)

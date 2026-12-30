@@ -106,6 +106,36 @@ do
     check(snow_plan["jax_monroe"].wx.pass_scale>1 and snow_plan["sage_chen"].wx.pass_scale<1,"the bold attack more, the cautious less")
 end
 
+-- C2: nobody plans a wet bend faster than the road holds. The controller turns a kart no harder than `lat_limit`, so a plan at or above it (all twelve did that: 32.7 m/s where 30.5 was possible) runs
+-- wide into the wall; the drift bonus and the wide line do not count, because the limit knows neither.
+do
+    local reserve=require("game.content.foundation.weather").ai.corner.reserve
+    check(reserve>.5 and reserve<1,"a driver keeps a reserve, and not the whole road")
+    for _,state in ipairs({"rain","heavy_rain","heavy_snow"}) do
+        local s=new_session("legendary_set",state)
+        manager.start(s.race)
+        for _=1,60*7 do runtime.step(s,nil,1/60,true) end
+        local g,nodes=s.weather.gameplay,0
+        for i,ai in ipairs(s.ai) do
+            local k,c=s.karts[i],quality.adjust(s.ai_config,ai,s.clock.time)
+            response.update(ai,c.weather)
+            check(math.abs(ai.wx.hold-g.lat_limit*reserve)<1e-9,"the same road and the same reserve for every driver")
+            local real={speed=0,yaw_scale=k.yaw_scale,grip_scale=k.grip_scale,boost_time=1,boost_strength=13}             -- boosting: the bend is the only thing left that can hold the plan down
+            for node,d in ipairs(s.track.ai_path) do
+                local bend=math.abs(d.curvature)
+                if bend>.01 then
+                    local plan=speed.plan(ai,real,s.track,node,0,c,s.profiles[i])
+                    check(plan<=math.max(8,math.sqrt(g.lat_limit*reserve/bend))+1e-6,state..": the plan stays inside what the road holds (node "..node..")")
+                    nodes=nodes+1
+                end
+            end
+        end
+        check(nodes>100,"the loop has bends to check")
+    end
+    local dry={dry=true}
+    check(speed.held(30,.05,dry)==30 and speed.held(30,.05,nil)==30,"a dry road has no such limit")
+end
+
 -- D: no weather advantage for anyone: planning reads the kart and never writes to it, and the AI has no weather of its own.
 do
     local row=snow_plan["jax_monroe"]
