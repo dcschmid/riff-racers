@@ -8,8 +8,8 @@ def artifacts(root=ROOT):
     from generate import lua
     catalog=json.loads((root/'assets/presentation.json').read_text())
     result={}; components=[]
-    # A kart shown at another size (racers.json `scale`) names `body_factory`: its body model is an object of its own, so the kart's own prototype
-    # (collision shape and race script, never scaled) carries no model component. The model count of an assembly stays the same.
+    # A kart's body model with its clips is an object of its own (racers.json `body_factory`), so the kart's own prototype (collision shape and race script,
+    # never scaled) carries no model component.
     roster_path=root/'game/content/racers.json'
     bodyless=set()
     if roster_path.exists():
@@ -18,7 +18,9 @@ def artifacts(root=ROOT):
     for name,item in catalog.items():
         folder='game/content/'+item['category']; stem=folder+'/'+name
         material=item.get('material') or ('/game/render/sky.material' if item.get('sky') else '/game/render/lowpoly.material')
-        result[stem+'.model']='mesh: '+json.dumps('/'+item['model'])+'\nmaterials { name: "Surface" material: '+json.dumps(material)+' }\n'
+        # `materials` names a material file per slot of the model (the drivers: body, face, glass); every other model has the one slot `Surface`
+        slots=item.get('materials') or {'Surface':material}
+        result[stem+'.model']='mesh: '+json.dumps('/'+item['model'])+'\n'+''.join('materials { name: '+json.dumps(slot)+' material: '+json.dumps(path)+' }\n' for slot,path in slots.items())
         if item.get('skeleton'):
             clips=item.get('clips',[])
             if not clips or item.get('default_animation') not in clips:
@@ -32,6 +34,7 @@ def artifacts(root=ROOT):
         go='' if item['factory'] in bodyless else 'components { id: "model" component: '+json.dumps('/'+stem+'.model')+(' position { x: 0 y: -0.28 z: 0 }' if item['category']=='karts' else '')+' }\n'
         if item['category']=='karts':
             go+='components { id: "body" component: "/game/core/kart/body.script" }\ncomponents { id: "collision" component: "/game/core/kart/kart.collisionobject" position { x: 0 y: 0.6 z: 0 } }\n'
+        if item['factory'] in bodyless: del result[stem+'.model']      # the body object of the same kart carries the model
         result[stem+'.go']=go
         result[stem+'.factory']='prototype: '+json.dumps('/'+stem+'.go')+'\n'
         # Sky models belong to one track (default: the legacy circuit) so a race collection loads only its own cubemap.
@@ -96,50 +99,25 @@ def validate_content(catalog,roster,life,chunk_count=0,model_limit=256):      # 
             need(item.get('id')==key and (group=='driver_assets' or bool(item.get('display_name'))),'invalid racer identity')
             need(item.get('factory') in refs,'missing racer factory')
             # Optional `scale` (shown larger or smaller than modelled, applied to the game objects by game/core/racers/view.lua; the component scale of a
-            # model in a prototype is ignored by the engine). A scaled kart also names `body_factory`: its body model as an object of its own, because the
-            # kart's own object carries the collision shape and the race script and stays at scale 1.
+            # model in a prototype is ignored by the engine).
             need('scale' not in item or (isinstance(item['scale'],(float,int)) and .5<=item['scale']<=2),'invalid racer scale')
-            need(group!='karts' or item.get('scale',1)==1 or item.get('body_factory') in refs,'a scaled kart needs a body factory')
-            need(group!='karts' or 'body_factory' not in item or item['body_factory'] in refs,'missing kart body factory')
+            need(group!='karts' or item.get('body_factory') in refs,'missing kart body factory')
             need(any(c['model']==item.get('model') and '#'+c['factory']==item.get('factory') and c['category']==('drivers' if group=='driver_assets' else group) for c in catalog.values()),'racer model/factory mismatch')
             if group=='karts':
                 h=item.get('handling',{})
                 need(set(h)=={'speed','acceleration','grip','drift','steering','weight','boost_retention'} and all(isinstance(x,(float,int)) and math.isfinite(x) and .9<=x<=1.1 for x in h.values()),'kart profile outside starter bounds')
                 need(vector(item.get('seat')),'invalid driver seat')
                 need(len(item.get('wheels',[]))==4 and all(vector(v) for v in item['wheels']),'invalid wheel anchors')
-                # Optional hero wheel: its own factory and tyre radius (visual spin rate; the Pulse Kart's small rear tyres are 0.18 m, so the floor is the same .15 as for front tyres); other karts share the roster wheel.
-                need(item.get('wheel_factory') in refs,'missing kart wheel factory')
-                need('wheel_radius' not in item or (isinstance(item['wheel_radius'],(float,int)) and .15<=item['wheel_radius']<=.6),'invalid wheel radius')
-                # Optional smaller front tyres (wheels 1-2): their own factory and radius, always together.
-                need(('front_wheel_factory' in item)==('front_wheel_radius' in item),'front wheel factory and radius go together')
-                need('front_wheel_factory' not in item or item['front_wheel_factory'] in refs,'missing front wheel factory')
-                need('front_wheel_radius' not in item or (isinstance(item['front_wheel_radius'],(float,int)) and .15<=item['front_wheel_radius']<=.6),'invalid front wheel radius')
-                # Optional turning steering wheel: model factory, pivot (kart space), tilt about X and max turn (degrees).
-                s=item.get('steering_wheel')
-                need(s is None or (isinstance(s,dict) and s.get('factory') in refs and vector(s.get('position'))
-                     and isinstance(s.get('tilt',0),(float,int)) and -90<=s.get('tilt',0)<=90
-                     and isinstance(s.get('max_angle',45),(float,int)) and 0<s.get('max_angle',45)<=120),'invalid steering wheel')
-                # Optional hand brake lever: its own model (origin on the hinge), the hinge in kart space and the lever angle in degrees per frame of the pull clip.
-                h=item.get('handbrake_lever')
-                need(h is None or (isinstance(h,dict) and h.get('factory') in refs and vector(h.get('position'))
-                     and isinstance(h.get('fps',30),(float,int)) and 10<=h.get('fps',30)<=60
-                     and isinstance(h.get('curve'),list) and 2<=len(h['curve'])<=240
-                     and all(isinstance(x,(float,int)) and math.isfinite(x) and abs(x)<=90 for x in h['curve'])),'invalid handbrake lever')
-                # Optional pedals (docs/kart-pedals-and-calipers.md): one symmetric pedal model, a hinge per pedal and the pedal angle in degrees per
-                # frame of the driver clip that presses it.
-                pd=item.get('pedals')
-                need(pd is None or (isinstance(pd,dict) and pd.get('factory') in refs
-                     and isinstance(pd.get('fps',30),(float,int)) and 10<=pd.get('fps',30)<=60
-                     and all(n in pd and vector(pd[n].get('position')) for n in ('brake','gas'))
-                     and all(isinstance(f,dict) and f.get('factory') in refs and vector(f.get('position')) and f.get('pedal') in ('brake','gas')
-                             and all(isinstance(f.get(n,0),(float,int)) and math.isfinite(f.get(n,0)) and abs(f.get(n,0))<=2 for n in ('rotate','compress'))
-                             for f in pd.get('followers',[]))
-                     and isinstance(pd.get('curves',{}),dict)
-                     and all(isinstance(c,dict) and all(isinstance(c.get(n,[]),list) and all(isinstance(x,(float,int)) and math.isfinite(x) and abs(x)<=45 for x in c.get(n,[]))
-                                 for n in ('brake','gas')) for c in pd.get('curves',{}).values())),'invalid pedals')
-                # Optional front brake calipers: each on the hub of one of the two front wheels (wheels 1-2), steered with the wheel, never spun.
-                fc=item.get('front_calipers')
-                need(fc is None or (isinstance(fc,list) and len(fc)<=2 and all(isinstance(c,dict) and c.get('factory') in refs and c.get('wheel') in (1,2) for c in fc)),'invalid front calipers')
+                # Four wheel models of its own (order of `wheels`: front right, front left, rear right, rear left) and the two tyre radii (visual spin rate).
+                need(len(item.get('wheel_factories',[]))==4 and all(f in refs for f in item['wheel_factories']),'missing kart wheel factory')
+                need(all(isinstance(item.get(n),(float,int)) and .15<=item[n]<=.6 for n in ('wheel_radius','front_wheel_radius')),'invalid wheel radius')
+                # The steering clips: full lock in degrees and, per side, the clip cursor for 0, 1/16 .. 16/16 of it (tools/asset_import/forma_racers.py).
+                s=item.get('steer') or {}
+                need(isinstance(s.get('lock'),(float,int)) and 5<=s['lock']<=45 and all(isinstance(s.get(n),list) and len(s[n])==17 and all(isinstance(x,(float,int)) and 0<=x<=1 for x in s[n])
+                     and s[n]==sorted(s[n]) for n in ('left','right')),'invalid steering table')
+            else:
+                seconds=item.get('clip_seconds') or {}
+                need(bool(seconds) and all(isinstance(x,(float,int)) and .2<=x<=12 for x in seconds.values()),'invalid clip lengths')
     for e in roster.get('entries',[]):
         need(e.get('driver') in roster.get('drivers',{}) and e.get('kart') in roster.get('karts',{}),'unknown race combination')
     placeholders=roster.get('placeholders',{}).get('driver_assets',[])
@@ -147,7 +125,7 @@ def validate_content(catalog,roster,life,chunk_count=0,model_limit=256):      # 
     # A full official field plus the two most expensive legal local-player swaps.
     # AI drivers keep their own kart; two humans can choose any validated kart.
     karts=roster.get('karts',{})
-    def assembly(k): return 6+bool(k.get('steering_wheel'))+bool(k.get('handbrake_lever'))+(2+len(k['pedals'].get('followers',[])) if k.get('pedals') else 0)+len(k.get('front_calipers',[]))
+    def assembly(k): return 6        # driver, kart body, four wheels
     # A fixed driver/kart pair (`fixed_kart` on the driver, `fixed_driver` on the kart; owner decision 2026-11-08, docs/roster.md) is validated both ways.
     # game/core/racers/definitions.lua (paired_kart) enforces it, so a fixed kart is never part of another driver's swap, and the fixed driver never swaps.
     for did,d in roster.get('drivers',{}).items():

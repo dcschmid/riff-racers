@@ -1,2 +1,0 @@
-mesh: "/assets/processed/karts/percussion-kart-pedal.glb"
-materials { name: "Surface" material: "/game/render/lowpoly.material" }

@@ -2,8 +2,8 @@ images { image: "/assets/processed/ui/drivers/imani_reed.png" }
 images { image: "/assets/processed/ui/drivers/imani_reed_head.png" }
 images { image: "/assets/processed/ui/drivers/jax_monroe.png" }
 images { image: "/assets/processed/ui/drivers/jax_monroe_head.png" }
-images { image: "/assets/processed/ui/drivers/kira_pulse.png" }
-images { image: "/assets/processed/ui/drivers/kira_pulse_head.png" }
+images { image: "/assets/processed/ui/drivers/daniel_stormforge.png" }
+images { image: "/assets/processed/ui/drivers/daniel_stormforge_head.png" }
 images { image: "/assets/processed/ui/drivers/leo_cruz.png" }
 images { image: "/assets/processed/ui/drivers/leo_cruz_head.png" }
 images { image: "/assets/processed/ui/drivers/luca_moretti.png" }

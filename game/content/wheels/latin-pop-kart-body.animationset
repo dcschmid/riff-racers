@@ -1,0 +1,17 @@
+animations { animation: "/assets/processed/karts/latin-pop-kart-animations/drive_idle.glb" }
+animations { animation: "/assets/processed/karts/latin-pop-kart-animations/accelerate.glb" }
+animations { animation: "/assets/processed/karts/latin-pop-kart-animations/steer_left.glb" }
+animations { animation: "/assets/processed/karts/latin-pop-kart-animations/steer_right.glb" }
+animations { animation: "/assets/processed/karts/latin-pop-kart-animations/brake.glb" }
+animations { animation: "/assets/processed/karts/latin-pop-kart-animations/drift_left.glb" }
+animations { animation: "/assets/processed/karts/latin-pop-kart-animations/drift_right.glb" }
+animations { animation: "/assets/processed/karts/latin-pop-kart-animations/bump_left.glb" }
+animations { animation: "/assets/processed/karts/latin-pop-kart-animations/bump_right.glb" }
+animations { animation: "/assets/processed/karts/latin-pop-kart-animations/jump_airborne.glb" }
+animations { animation: "/assets/processed/karts/latin-pop-kart-animations/jump_landing.glb" }
+animations { animation: "/assets/processed/karts/latin-pop-kart-animations/boost.glb" }
+animations { animation: "/assets/processed/karts/latin-pop-kart-animations/reverse.glb" }
+animations { animation: "/assets/processed/karts/latin-pop-kart-animations/seated_victory.glb" }
+animations { animation: "/assets/processed/karts/latin-pop-kart-animations/seated_defeat.glb" }
+animations { animation: "/assets/processed/karts/latin-pop-kart-animations/seated_frustration.glb" }
+animations { animation: "/assets/processed/karts/latin-pop-kart-animations/seated_pre_race.glb" }

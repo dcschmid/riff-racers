@@ -81,7 +81,7 @@ SPEC={
  "rival-third": ("quick",2,None,None,False,None,None),      # the player is second; racing.show_rival=<third> below
  "rival-winner":("quick",2,None,None,False,None,None),      # the player is second; racing.show_rival=<winner> below
 }
-RIVAL={"rival-third":"tex_rivers","rival-winner":"kira_pulse"}      # the quick fixture's field is the roster: 1st kira_pulse, 2nd the player (mika_blaze), 3rd tex_rivers
+RIVAL={"rival-third":"tex_rivers","rival-winner":"daniel_stormforge"}      # the quick fixture's field is the roster: 1st daniel_stormforge, 2nd the player (mika_blaze), 3rd tex_rivers
 
 def path(label): return OUT/("%s__%s__%s__%s.png"%(TAG,SIZE,CASE,label))
 def fact(key_,value):

@@ -37,7 +37,7 @@ check(distinct>=4,"the AI field still shows several kart bodies")
 
 -- Every kart performs like the starter kart (data: tests/racers.lua), for the human and for the AI field; the AI never gets more than the starter kart whatever it is shown on.
 do
-    local session=runtime.new(world,fixtures.loop(),fixtures.flat(),{difficulty="legendary_set",seed=731,humans={{player_slot=1,driver_id="rhythm_kaur",kart_id="pulse_kart"}}})
+    local session=runtime.new(world,fixtures.loop(),fixtures.flat(),{difficulty="legendary_set",seed=731,humans={{player_slot=1,driver_id="rhythm_kaur",kart_id="iron_valkyrie"}}})
     local starter=definitions.profile({driver="mika_blaze",kart="hard_rock_kart"},tuning,world.handling)
     check(session.profiles[1].handling.speed_multiplier==starter.handling.speed_multiplier and session.profiles[1].handling.grip_multiplier==starter.handling.grip_multiplier,"a human on any kart performs like the starter kart")
     check(session.profiles[1].tuning.acceleration==starter.tuning.acceleration and session.profiles[1].tuning.steering_strength==starter.tuning.steering_strength and session.profiles[1].weight==starter.weight,"and so do its acceleration, steering and weight")
@@ -94,7 +94,7 @@ local function route_rate(mode,identity)
     end
     return taken/200
 end
-for _,identity in ipairs({"mika_blaze","kira_pulse","tex_rivers","nia_solara","rhythm_kaur","zoe_volt","jax_monroe","luca_moretti","leo_cruz","sage_chen","valen_koa","imani_reed"}) do
+for _,identity in ipairs({"mika_blaze","daniel_stormforge","tex_rivers","nia_solara","rhythm_kaur","zoe_volt","jax_monroe","luca_moretti","leo_cruz","sage_chen","valen_koa","imani_reed"}) do
     check(route_rate("headliner",identity)>=.7,identity.." takes a clear, safe shortcut on Headliner")
     check(route_rate("legendary_set",identity)>=.85,identity.." takes a clear, safe shortcut on Legendary")
 end

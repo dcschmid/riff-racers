@@ -1,6 +1,11 @@
-animations { animation: "/assets/processed/drivers/imani-reed-animations/stand_idle.glb" }
-animations { animation: "/assets/processed/drivers/imani-reed-animations/victory_stand.glb" }
-animations { animation: "/assets/processed/drivers/imani-reed-animations/victory_stand_hold.glb" }
+animations { animation: "/assets/processed/drivers/imani-reed-animations/standing_idle.glb" }
+animations { animation: "/assets/processed/drivers/imani-reed-animations/victory_podium.glb" }
+animations { animation: "/assets/processed/drivers/imani-reed-animations/victory_jubilation.glb" }
+animations { animation: "/assets/processed/drivers/imani-reed-animations/victory_idle.glb" }
+animations { animation: "/assets/processed/drivers/imani-reed-animations/defeat.glb" }
+animations { animation: "/assets/processed/drivers/imani-reed-animations/defeat_idle.glb" }
+animations { animation: "/assets/processed/drivers/imani-reed-animations/angry_reaction.glb" }
+animations { animation: "/assets/processed/drivers/imani-reed-animations/character_select.glb" }
 animations { animation: "/assets/processed/drivers/imani-reed-animations/podium_gaze_left.glb" }
 animations { animation: "/assets/processed/drivers/imani-reed-animations/podium_gaze_right.glb" }
 animations { animation: "/assets/processed/drivers/imani-reed-animations/podium_nod.glb" }

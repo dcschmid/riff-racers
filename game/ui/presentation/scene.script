@@ -63,7 +63,7 @@ function update(self,dt)
     if self.mode=="select" then select_scene.update(self,dt,reduced) end
     if self.mode=="ceremony" or self.mode=="podium" then podium_scene.update(self,dt) end
     if state.ceremony_skip and self.champion and self.raised and not self.skipped and self.mode=="ceremony" then
-        self.skipped=true;model.play_anim(self.champion.url,"trophy_hold",go.PLAYBACK_LOOP_FORWARD,{blend_duration=.1})
+        self.skipped=true;actors.hold_trophy(self.champion)
     end
     for i=#self.actors,1,-1 do
         local a=self.actors[i]
@@ -77,7 +77,7 @@ function update(self,dt)
             if a.appearing==1 then a.appearing=nil end
         end
         if self.mode=="select" and not a.leaving then go.set_rotation(vmath.quat_rotation_y(.32+(reduced and 0 or .09*math.sin(self.time*.45))),a.root) end
-        actors.update(a)
+        actors.update(a,dt)
     end
     if self.mode=="trophy" then go.set_rotation(vmath.quat_rotation_y(reduced and 0 or self.time*.22),self.props[1]) end
     if self.mode=="ceremony" or self.mode=="podium" then podium_scene.camera(self,reduced)

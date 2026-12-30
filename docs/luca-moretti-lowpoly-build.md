@@ -1,5 +1,7 @@
 # Luca Moretti + Italo Disco Kart: first build, true low-poly (2026-11-09)
 
+> **History.** These models were replaced on 2026-12-30: [forma-racers.md](forma-racers.md). This page describes how the earlier ones were made.
+
 Sixth fixed driver/kart pair of the true low-poly line after Mika Blaze ([art-pipeline-mika-blaze.md](art-pipeline-mika-blaze.md)), Kira Pulse ([kira-pulse-lowpoly-rebuild.md](kira-pulse-lowpoly-rebuild.md)),
 Tex Rivers ([tex-rivers-lowpoly-rebuild.md](tex-rivers-lowpoly-rebuild.md)), Rhythm Kaur ([rhythm-kaur-lowpoly-rebuild.md](rhythm-kaur-lowpoly-rebuild.md)) and Zoe Volt
 ([zoe-volt-lowpoly-rebuild.md](zoe-volt-lowpoly-rebuild.md)) ([art-style.md](art-style.md)). **Unlike the others this is not a replacement:** Luca had no model and no kart in the game before

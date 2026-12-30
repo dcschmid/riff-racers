@@ -21,7 +21,7 @@ local same_seed,same_driver=0,0
 for i=1,8 do if a[i]==other_seed[i] then same_seed=same_seed+1 end;if a[i]==other_driver[i] then same_driver=same_driver+1 end end
 check(same_seed==0 and same_driver==0,"another seed or another driver gets a different stream")
 -- Uniform on [0,1) and independent between drivers (correlation of two streams over 2000 draws).
-local ids={"mika_blaze","kira_pulse","tex_rivers","nia_solara","rhythm_kaur","zoe_volt","jax_monroe","luca_moretti","leo_cruz","sage_chen","valen_koa","imani_reed"}
+local ids={"mika_blaze","daniel_stormforge","tex_rivers","nia_solara","rhythm_kaur","zoe_volt","jax_monroe","luca_moretti","leo_cruz","sage_chen","valen_koa","imani_reed"}
 local mean_all=0
 local streams={}
 for i,id in ipairs(ids) do

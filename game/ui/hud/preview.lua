@@ -199,7 +199,7 @@ local function grid_session(def,difficulty_id)
     for i,row in ipairs(def.stretch) do stretch[i]={name=row[1],text=row[2],percent=row[3]} end
     s.tyre_panel={[1]={now={sky=def.sky,road=def.road},stretch=stretch,pick=def.pick,confident=def.confident,reason="",scores=def.scores}}
     s.entries=s.entries or {}
-    s.entries[1]=s.entries[1] or {display_name="Kira Pulse",kart_name="Synthwave Kart"}
+    s.entries[1]=s.entries[1] or {display_name="Daniel Stormforge",kart_name="The Iron Valkyrie"}
     s.tyre_pick={[1]=def.pick};s.grid_tyres={[1]=def.pick}
     return s
 end
@@ -243,8 +243,8 @@ function TACTICS.assist_pick(difficulty_id)
     local s=assist_session(ASSISTS.assist_rain,difficulty_id)
     local k=s.karts[1]
     s.participants={{type="human"}}
-    s.entries[1]=s.entries[1] or {display_name="Kira Pulse"}
-    s.entries[1].driver_name=s.entries[1].driver_name or "Kira Pulse"
+    s.entries[1]=s.entries[1] or {display_name="Daniel Stormforge"}
+    s.entries[1].driver_name=s.entries[1].driver_name or "Daniel Stormforge"
     k.pit=manager.new();k.pit.state="PIT_APPROACH";k.pit.bay=1;k.pit.pick="wet"      -- the racer's own pick (the next set RAIN)
     return s
 end

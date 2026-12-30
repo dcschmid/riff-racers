@@ -1,5 +1,7 @@
 # Kira Pulse + Pulse Kart: true low-poly rebuild (2026-11-09)
 
+> **History.** These models were replaced on 2026-12-30: [forma-racers.md](forma-racers.md). This page describes how the earlier ones were made.
+
 Second driver after Mika Blaze ([art-pipeline-mika-blaze.md](art-pipeline-mika-blaze.md), [roster.md](roster.md)) to replace an earlier dense model by a true low-poly one
 ([art-style.md](art-style.md)). Ids and file names are unchanged (roster ids are permanent); only the content of `kira-pulse*.glb` and `pulse-kart*.glb` was replaced.
 The earlier production record is [kira-pulse-production.md](kira-pulse-production.md). **Nothing here is an approval of the model.** The owner released the

@@ -13,6 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / 'tests'), str(ROOT / 'tools/asset_import')]
 
 from pit_dress import Lane                                      # noqa: E402
+from roster_karts import footprints                             # noqa: E402
 from test_thunder_drop import triangles                         # noqa: E402
 
 WORLD = ROOT / 'game/worlds/metal/frostfire_run'
@@ -90,10 +91,7 @@ class Slots(unittest.TestCase):
         self.assertLess(max(abs(y) for y in heights), .05, 'fork, lane and merge stand on the same level as the bays')
 
     def test_the_zone_holds_every_kart_of_the_roster(self):
-        size = []
-        for path in sorted((ROOT / 'assets/processed/karts').glob('*-kart.glb')):
-            p = [v for t in triangles(path.relative_to(ROOT)) for v in t]
-            size.append((max(v[0] for v in p) - min(v[0] for v in p), max(v[2] for v in p) - min(v[2] for v in p)))
+        size = list(footprints().values())
         self.assertEqual(len(size), 12)
         for bay in BAYS:
             self.assertGreater((bay['zone']['width'] - max(s[1] for s in size)) / 2, 1.0, 'room in front and behind')

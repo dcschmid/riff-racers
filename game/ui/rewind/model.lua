@@ -12,7 +12,7 @@ local M={GUARD=.5,CHAIN=.4,INTRO=1.15,SLOW_EXTRA=.75}
 local SLOW={photo=true,jump=true,airtime=true,collision=true,pileup=true,winning_pass=true}
 local function name_of(session,id)
     local entry=session and session.entries and session.entries[id]
-    return string.upper(entry and (entry.display_name or entry.driver) or ("RACER "..tostring(id)))
+    return string.upper(entry and (entry.short_name or entry.display_name or entry.driver) or ("RACER "..tostring(id)))
 end
 function M.seconds(clip)
     local f=clip and clip.frames

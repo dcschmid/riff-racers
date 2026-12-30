@@ -1,2 +1,0 @@
-mesh: "/assets/processed/karts/latin-pop-kart-wheel-rear.glb"
-materials { name: "Surface" material: "/game/render/lowpoly.material" }

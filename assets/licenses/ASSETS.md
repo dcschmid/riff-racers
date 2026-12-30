@@ -101,26 +101,19 @@ project geometry authored interactively in Blender through MCP (see `docs/driver
 concept sheet `assets/blender/references/driver-01.png` (registered in `golden-sample.json`, no licence assertion, not
 embedded in runtime assets). No external mesh, texture, font or generated model was used.
 
-Kira Pulse (`kira_pulse`, `assets/processed/drivers/kira-pulse*.glb`) and the Pulse Kart (`pulse_kart`, `assets/processed/karts/pulse-kart*.glb`) are original project
-geometry authored interactively in Blender through MCP (true low-poly rebuild of 2026-11-09: see `docs/kira-pulse-lowpoly-rebuild.md`; the first dense pass is in
-`docs/kira-pulse-production.md`) from the user-supplied reference art registered as `kira-pulse-*` (first pass) and `kira-pulse-lowpoly-*` (rebuild) in
-`assets/blender/references/golden-sample.json` (AI-generated with the local Local Image AI tool, no licence assertion, not embedded in runtime assets). The editable masters are
-`assets/blender/drivers/kira-pulse.blend` and `assets/blender/karts/pulse-kart.blend` (full snapshots of the one work file). The career portraits `assets/processed/ui/drivers/kira_pulse*.png`
-are Cycles renders of the registered mesh. No external mesh, texture, font or downloaded model was used.
+## Drivers and karts (since 2026-12-30)
 
-Tex Rivers (`tex_rivers`, `assets/processed/drivers/tex-rivers*.glb`) and the Backroad Kart (`backroad_kart`, `assets/processed/karts/backroad-kart*.glb`) are original project
-geometry authored interactively in Blender through MCP (true low-poly rebuild of 2026-11-09: see `docs/tex-rivers-lowpoly-rebuild.md`; the first dense pass is in
-`docs/tex-rivers-production.md`) from the user-supplied reference art registered as `tex-rivers-*` (first pass) and `tex-rivers-lowpoly-*` (rebuild) in
-`assets/blender/references/golden-sample.json` (AI-generated with the local Local Image AI tool, no licence assertion, not embedded in runtime assets). The editable masters are
-`assets/blender/drivers/tex-rivers.blend` and `assets/blender/karts/backroad-kart.blend` (full snapshots of the one work file). The career portraits
-`assets/processed/ui/drivers/tex_rivers*.png` are Cycles renders of the registered mesh. No external mesh, texture, font or downloaded model was used.
+The twelve drivers and their twelve karts (`assets/processed/drivers/`, `assets/processed/karts/`, `assets/processed/presentation/<driver>/`) are original project geometry from the project's own
+production package (Forma and Blender 5.3, approved on 2026-12-22): Mika Blaze and the Hard Rock Kart, Daniel Stormforge and the Iron Valkyrie, Tex Rivers and the Backroad Kart, Nia Solara and the Indie Pop
+Kart, Rhythm Kaur and the Dance Fusion Kart, Zoe Volt and the Drum & Bass Kart, Jax Monroe and the Punk Rock Kart, Luca Moretti and the Italo Disco Kart, Leo Cruz and the Latin Pop Kart, Sage Chen and the
+Lo-fi Kart, Valen Koa and the Percussion Kart, Imani Reed and the Neo Soul Kart. `assets/forma-racers.json` lists the export every model was built from with its SHA-256; `tools/asset_import/forma_racers.py`
+converts them without changing the geometry (see `docs/forma-racers.md`). The package itself (Forma sources, Blender masters, user-supplied reference sheets, no licence assertion for the sheets, not embedded
+in runtime assets) stays outside this repository. The podium and reaction clips are derived from each driver's own clips (`tools/asset_import/reaction_clips.py`); the portraits
+`assets/processed/ui/drivers/*.png` and the co-op pictures `assets/processed/ui/coop-player-*.png` are Cycles renders of the same models. No external mesh, texture, font or downloaded model was used.
 
-Nia Solara (`nia_solara`, `assets/processed/drivers/nia-solara*.glb`) and the Indie Pop Kart (`indie_pop_kart`, `assets/processed/karts/indie-pop-kart*.glb`) are original project
-geometry authored interactively in Blender through MCP (true low-poly rebuild of 2026-11-10: see `docs/nia-solara-lowpoly-rebuild.md`; the first dense pass is in
-`docs/nia-solara-production.md`) from the user-supplied reference art registered as `nia-solara-*` (first pass) and `nia-solara-lowpoly-*` (rebuild) in
-`assets/blender/references/golden-sample.json` (AI-generated with the local Local Image AI tool, no licence assertion, not embedded in runtime assets). The editable masters are
-`assets/blender/drivers/nia-solara.blend` and `assets/blender/karts/indie-pop-kart.blend` (full snapshots of the one work file). The career portraits
-`assets/processed/ui/drivers/nia_solara*.png` are Cycles renders of the registered mesh. No external mesh, texture, font or downloaded model was used.
+The models they replaced (Mika Blaze to Imani Reed as rebuilt in November 2026, with Kira Pulse and the Pulse Kart in slot 2) are gone from `assets/processed/` and from the game; they stay in the git history
+(tag `baseline/pre-forma-racers`). Their editable Blender masters under `assets/blender/drivers/` and `assets/blender/karts/` and their references stay as history, as does the documentation of how they were
+made (`docs/*-production.md`, `docs/*-lowpoly-*.md`).
 
 The benchmark Kira Volt driver and shared kart wheel are original
 project geometry generated by `tools/blender/benchmark_driver.py`,
@@ -177,70 +170,16 @@ a separate attribution above. Source-pack hashes are unchanged.
 ## Local Co-op roster previews (2026-10-08)
 
 - Creator: Project contributors.
-- Source: Existing original Mika Blaze / Riff Runner and Jax Riot / Road Howler roster models, rendered through the live Blender MCP session.
-- License: project original (all rights reserved); same as the roster above. Riff Runner's baked lettering retains the registered Lato OFL-1.1 attribution.
+- Source: the two starter pairs of the roster (Mika Blaze on the Hard Rock Kart, Daniel Stormforge on the Iron Valkyrie), posed by `tools/asset_import/portrait_poses.py` and rendered through the live Blender MCP session (renewed 2026-12-30).
+- License: project original (all rights reserved); same as the roster above.
 - Runtime: `assets/processed/ui/coop-player-1.png` and `coop-player-2.png`, transparent 768 x 432 sprites; no runtime cameras or model rendering added.
-- Provenance: `assets/processed/ui/coop-previews.json` records input/output SHA-256 hashes, camera, lights, material settings and assembly offsets. Existing GLBs, Blender masters and immutable source packs are unchanged.
-
-Mika Blaze (`mika_blaze`, `assets/processed/drivers/mika-blaze*.glb`) and the Hard Rock Kart (`hard_rock_kart`, `assets/processed/karts/hard-rock-kart*.glb`, including the pedal and caliper models) were replaced on 2026-11-08 by original project geometry in the true low-poly direction, authored interactively in the live Blender session through MCP (see `docs/art-pipeline-mika-blaze.md`, section "True low-poly integration") from the user-supplied reference art registered as `mika-blaze-lowpoly-*` in `assets/blender/references/golden-sample.json` (generated with the local Local Image AI tool, no licence assertion, not embedded in runtime assets, formal sign-off open). No external mesh, texture, font, downloaded model or image-to-3D service was used. The earlier hard-rock Mika and kart GLBs and masters remain in git history.
-
-Rhythm Kaur (`rhythm_kaur`, `assets/processed/drivers/rhythm-kaur*.glb`) and the Dance Fusion Kart (`dance_fusion_kart`, `assets/processed/karts/dance-fusion-kart*.glb`) are original project
-geometry authored interactively in Blender through MCP (true low-poly rebuild of 2026-11-09: see `docs/rhythm-kaur-lowpoly-rebuild.md`; the first dense pass is in
-`docs/rhythm-kaur-production.md`) from the user-supplied reference art registered as `rhythm-kaur-*` (first pass) and `rhythm-kaur-lowpoly-*` (rebuild) in
-`assets/blender/references/golden-sample.json` (AI-generated with the local Local Image AI tool, no licence assertion, not embedded in runtime assets). The editable masters are
-`assets/blender/drivers/rhythm-kaur.blend` and `assets/blender/karts/dance-fusion-kart.blend` (full snapshots of the one work file). The career portraits
-`assets/processed/ui/drivers/rhythm_kaur*.png` are Cycles renders of the registered mesh. No external mesh, texture, font or downloaded model was used.
-
-Zoe Volt (`zoe_volt`, `assets/processed/drivers/zoe-volt*.glb`) and the Drum & Bass Kart (`drum_bass_kart`, `assets/processed/karts/drum-bass-kart*.glb`) are original project
-geometry authored interactively in Blender through MCP (true low-poly rebuild of 2026-11-09: see `docs/zoe-volt-lowpoly-rebuild.md`; the first dense pass is in
-`docs/zoe-volt-production.md`) from the user-supplied reference art registered as `zoe-volt-*` (first pass) and `zoe-volt-lowpoly-*` (rebuild) in
-`assets/blender/references/golden-sample.json` (AI-generated with the local Local Image AI tool, no licence assertion, not embedded in runtime assets). The editable masters are
-`assets/blender/drivers/zoe-volt.blend` and `assets/blender/karts/drum-bass-kart.blend` (full snapshots of the one work file). The career portraits
-`assets/processed/ui/drivers/zoe_volt*.png` are Cycles renders of the registered mesh. No external mesh, texture, font or downloaded model was used.
-
-Luca Moretti (`luca_moretti`, `assets/processed/drivers/luca-moretti*.glb`) and the Italo Disco Kart (`italo_disco_kart`, `assets/processed/karts/italo-disco-kart*.glb`) are original project
-geometry authored interactively in Blender through MCP (first build, 2026-11-09: see `docs/luca-moretti-lowpoly-build.md`) from the user-supplied reference art registered as `luca-moretti-lowpoly-*` in
-`assets/blender/references/golden-sample.json` (AI-generated with the local Local Image AI tool, no licence assertion, not embedded in runtime assets). The editable masters are
-`assets/blender/drivers/luca-moretti.blend` and `assets/blender/karts/italo-disco-kart.blend` (full snapshots of the one work file). The career portraits
-`assets/processed/ui/drivers/luca_moretti*.png` are Cycles renders of the registered mesh. No external mesh, texture, font or downloaded model was used.
-
-Leo Cruz (`leo_cruz`, `assets/processed/drivers/leo-cruz*.glb`) and the Latin Pop Kart (`latin_pop_kart`, `assets/processed/karts/latin-pop-kart*.glb`) are original project
-geometry authored interactively in Blender through MCP (first build, 2026-11-06 to 2026-11-10: see `docs/leo-cruz-lowpoly-build.md`) from the user-supplied reference art registered as `leo-cruz-lowpoly-*` in
-`assets/blender/references/golden-sample.json` (AI-generated with the local Local Image AI tool, no licence assertion, not embedded in runtime assets). The editable masters are
-`assets/blender/drivers/leo-cruz.blend` and `assets/blender/karts/latin-pop-kart.blend` (full snapshots of the one work file). The career portraits
-`assets/processed/ui/drivers/leo_cruz*.png` are Cycles renders of the registered mesh. No external mesh, texture, font or downloaded model was used.
-
-Sage Chen (`sage_chen`, `assets/processed/drivers/sage-chen*.glb`) and the Lo-fi Kart (`lofi_kart`, `assets/processed/karts/lofi-kart*.glb`) are original project
-geometry authored interactively in Blender through MCP (first build, 2026-11-05 to 2026-11-10: see `docs/sage-chen-lowpoly-build.md`) from the user-supplied reference art registered as `sage-chen-lowpoly-*` in
-`assets/blender/references/golden-sample.json` (AI-generated with the local Local Image AI tool, no licence assertion, not embedded in runtime assets). The editable masters are
-`assets/blender/drivers/sage-chen.blend` and `assets/blender/karts/lofi-kart.blend` (full snapshots of the one work file). The career portraits
-`assets/processed/ui/drivers/sage_chen*.png` are Cycles renders of the registered mesh. No external mesh, texture, font or downloaded model was used.
+- Provenance: `assets/processed/ui/coop-previews.json` records input/output SHA-256 hashes, camera, lights, material settings and the assembly rule. Models and immutable source packs are unchanged.
 
 Removed on 2026-11-10 (placeholder clean-up, `docs/roster.md`): the processed meshes, clips and game factories of the six retired placeholder drivers `driver_01`, `kira_volt`, `jax_riot`, `nova_pulse`,
 `miles_groove` and `ella_rune` (`assets/processed/drivers/{driver-01,kira-volt,jax-riot,nova-pulse,miles-groove,ella-rune}*`, `game/content/drivers/` of the same names). Their editable Blender masters
 (`assets/blender/drivers/`) and references (`golden-sample.json`) stay as history; the paragraphs above describe how those assets were made. The same day the five generic karts (`riff_runner`,
 `ironclad`, `static_spark`, `groove_machine`, `road_howler`) and the shared kart wheel were removed too (`assets/processed/karts/{riff-runner,riff-runner-wheel,ironclad,static-spark,groove-machine,road-howler,kart-wheel}.glb`,
 `game/content/karts/` and `wheels/` of the same names); their Blender masters under `assets/blender/karts/` stay.
-
-Imani Reed (`imani_reed`, `assets/processed/drivers/imani-reed*.glb`) and the Neo Soul Kart (`neo_soul_kart`, `assets/processed/karts/neo-soul-kart*.glb`) are original project
-geometry authored interactively in Blender through MCP (first build, 2026-11-07: see `docs/imani-reed-lowpoly-build.md`) from the user-supplied reference art registered as `imani-reed-lowpoly-*` in
-`assets/blender/references/golden-sample.json` (AI-generated with the local Local Image AI tool, no licence assertion, not embedded in runtime assets). The editable masters are
-`assets/blender/drivers/imani-reed.blend` and `assets/blender/karts/neo-soul-kart.blend` (full snapshots of the one work file). The career portraits
-`assets/processed/ui/drivers/imani_reed*.png` are Cycles renders of the registered mesh. No external mesh, texture, font or downloaded model was used.
-
-Valen Koa (`valen_koa`, `assets/processed/drivers/valen-koa*.glb`) and the Percussion Kart (`percussion_kart`, `assets/processed/karts/percussion-kart*.glb`) are original project
-geometry authored interactively in Blender through MCP (first build, 2026-11-06 to 2026-11-07: see `docs/valen-koa-lowpoly-build.md`) from the user-supplied reference art registered as `valen-koa-lowpoly-*` in
-`assets/blender/references/golden-sample.json` (AI-generated with the local Local Image AI tool, no licence assertion, not embedded in runtime assets). The editable masters are
-`assets/blender/drivers/valen-koa.blend` and `assets/blender/karts/percussion-kart.blend` (full snapshots of the one work file). The career portraits
-`assets/processed/ui/drivers/valen_koa*.png` are Cycles renders of the registered mesh. No external mesh, texture, font or downloaded model was used.
-
-Jax Monroe (`jax_monroe`, `assets/processed/drivers/jax-monroe*.glb`) and the Punk Rock Kart (`punk_rock_kart`, `assets/processed/karts/punk-rock-kart*.glb`) are original project
-geometry authored interactively in Blender through MCP (true low-poly build of 2026-11-05, integrated on 2026-11-09: see `docs/jax-monroe-lowpoly-rebuild.md`; the unregistered first dense pass is in
-`docs/jax-monroe-production.md`) from the user-supplied reference art registered as `jax-monroe-*` (first pass) and `jax-monroe-lowpoly-*` (this build) in
-`assets/blender/references/golden-sample.json` (AI-generated with the local Local Image AI tool, no licence assertion, not embedded in runtime assets). The editable masters are
-`assets/blender/drivers/jax-monroe.blend` and `assets/blender/karts/punk-rock-kart.blend` (full snapshots of the one work file). The career portraits
-`assets/processed/ui/drivers/jax_monroe*.png` are Cycles renders of the registered mesh; the podium clips `assets/processed/presentation/jax-monroe/trophy_*.glb` are derived from the driver's own clips.
-No external mesh, texture, font or downloaded model was used.
 
 ## Championship and career UI art
 

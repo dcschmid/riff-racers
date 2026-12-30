@@ -1,5 +1,11 @@
 # Riff Racers handoff
 
+## New drivers and karts (2026-12-30)
+
+Read [forma-racers.md](forma-racers.md): all twelve drivers and karts were replaced by the approved models of the Forma package, slot 2 is Daniel Stormforge on the Iron Valkyrie now. Every driver plays the
+same 25 clips, faces move with morph weights, the kart plays the clip of its driver. Physics, AI and rules are unchanged. Safe tasks: re-running the importer, a `short_name`, reaction numbers in
+`reactions.json`. Needs judgment: the clip rules in `driver_motion.lua` and a change of the clip contract.
+
 ## Pack pace, drifting and the Remix (2026-10-20)
 
 Read [ai-pressure.md](ai-pressure.md) sections 7 and 8. The owner chose rubber banding ("ja bitte") after section 6 showed that a fixed-pace field cannot finish within 1–2 s, so **`rubber_band` (0..1, 1.0 on every row) is now the strength of pack pace** (`ai/pace.lua`, driven from `ai/driver.lua`; two published fields in `main/runtime.lua`): a driver more than 0.4 s behind the kart in front *chases* (execution, line precision, shortcut and jump competence, reaction time, slip rate move toward a flawless driver of the same kart, never beyond), the head of the race *lifts* its throttle target by up to 12 % when the pack behind it is far away. Data: `pace_*` and `drift_take_floor`, `drift_follow_gap`, `boost_gate`, `boost_follow_gap`, `boost_latency` in `ai.json`, `rubber_band` per row in `difficulties.json`. Tests: `tests/ai_calibration.lua` (pack pace: metres, sensing, chase, lift, the bound), `tests/race_polish.lua` (the module writes no kart field, only `quality.lua` reads the data row), `tools/validation/foundation.py` (strength inside [0,1]). **Still true: no kart is faster than another, nothing is written to a kart, no AI module mentions the human player; every new switch has a neutral value that reproduces the previous race bit for bit (five full races, with and without the reference driver).** Measured on more than 1,000 analytic races and 25 native races (section 11 of ai-pressure.md).

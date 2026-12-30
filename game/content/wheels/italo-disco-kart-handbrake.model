@@ -1,2 +1,0 @@
-mesh: "/assets/processed/karts/italo-disco-kart-handbrake.glb"
-materials { name: "Surface" material: "/game/render/lowpoly.material" }

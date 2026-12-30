@@ -1,5 +1,7 @@
 # Tex Rivers + Backroad Kart: true low-poly rebuild (2026-11-09)
 
+> **History.** These models were replaced on 2026-12-30: [forma-racers.md](forma-racers.md). This page describes how the earlier ones were made.
+
 Third driver after Mika Blaze ([art-pipeline-mika-blaze.md](art-pipeline-mika-blaze.md)) and Kira Pulse ([kira-pulse-lowpoly-rebuild.md](kira-pulse-lowpoly-rebuild.md)) to replace an
 earlier dense model by a true low-poly one ([art-style.md](art-style.md)). Ids and file names are unchanged (roster ids are permanent); only the content of `tex-rivers*.glb`
 and `backroad-kart*.glb` was replaced. The earlier production record is [tex-rivers-production.md](tex-rivers-production.md) (superseded).

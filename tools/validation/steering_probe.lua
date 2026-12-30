@@ -1,7 +1,7 @@
 -- Sprint 5 S5-06: steering of the shared kart controller and the input chain in front of it. Pure Lua, no engine, no random numbers, flat ground, fixed 60 Hz step like
 -- fixed_update_frequency. Not part of validate (tests/steering_feel.lua is the gate). Run (byte-identical on one build):
 --   python3 tools/validation/run_lua.py tools/validation/steering_probe.lua            starter kart (hard_rock_kart, Mika)
---   python3 tools/validation/run_lua.py tools/validation/steering_probe.lua pulse_kart   (any kart id of game/content/racers.json; its own driver)
+--   python3 tools/validation/run_lua.py tools/validation/steering_probe.lua iron_valkyrie   (any kart id of game/content/racers.json; its own driver)
 -- It drives game/core/kart/controller.lua like game/main/runtime.lua does and the controls through the real game/core/kart/input.lua (+ input_preferences.lua), i.e. the path
 -- on_input -> state -> read -> controller. It says nothing about the real devices, the engine's own gamepad driver, the display or the photon latency (NOT MEASURED).
 -- Units: s, m, m/s, rad/s, degrees. Output lines start with SP (one scene each, key=value pairs).

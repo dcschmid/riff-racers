@@ -1,0 +1,2 @@
+mesh: "/assets/processed/karts/punk-rock-kart-wheel-fr.glb"
+materials { name: "Surface" material: "/game/render/lowpoly.material" }

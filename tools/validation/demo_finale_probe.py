@@ -14,7 +14,7 @@ Cases:
                follows the state (SKIP SHOW while the show plays, CONTINUE after it, CLOSE RECAP with the recap open); the recap never opens by itself; Tab opens and closes it, Esc with
                it open closes only the recap (the finale stays), Enter then leaves for the hub; a picture of the recap and of the closed finale
   recap-calm   the same with REDUCED MOTION and REDUCED STAGE FLASHES: the recap is the same
-  recap-lost   the player does not win the title (racing.show_champion=kira_pulse): the real champion, the player's real place, no trophy claimed, the line says what earns it
+  recap-lost   the player does not win the title (racing.show_champion=daniel_stormforge): the real champion, the player's real place, no trophy claimed, the line says what earns it
   skip         the finale is skippable and not intrusive: Esc (skip) and Enter (continue) are the only two presses to the hub, the recap is never opened, no repeat of the show
   pad          a virtual pad, no keyboard: A skips, Y opens the recap, B closes it (and does not leave), RB / LB open and close it, A continues to the hub
   mouse        the pointer: a click on RECAP & STANDINGS opens the recap, CLOSE RECAP closes it, CELEBRATE & CONTINUE leaves for the hub
@@ -326,7 +326,7 @@ def series_case():
     watch_again("L",got)
     check("V28","no script or resource error after the restart",errors_clean())
 
-CASES={"recap":recap_case,"recap-calm":lambda:recap_case(True),"recap-lost":lambda:recap_case(False,"kira_pulse"),"skip":skip_case,"pad":pad_case,"mouse":mouse_case,"series":series_case}
+CASES={"recap":recap_case,"recap-calm":lambda:recap_case(True),"recap-lost":lambda:recap_case(False,"daniel_stormforge"),"skip":skip_case,"pad":pad_case,"mouse":mouse_case,"series":series_case}
 if __name__=="__main__":
     try:
         if CASE not in CASES:raise SystemExit("unknown case "+CASE)

@@ -1,0 +1,5 @@
+mesh: "/assets/processed/karts/latin-pop-kart.glb"
+materials { name: "Surface" material: "/game/render/lowpoly.material" }
+skeleton: "/assets/processed/karts/latin-pop-kart.glb"
+animations: "/game/content/wheels/latin-pop-kart-body.animationset"
+default_animation: "drive_idle"

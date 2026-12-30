@@ -1,6 +1,11 @@
-animations { animation: "/assets/processed/drivers/tex-rivers-animations/stand_idle.glb" }
-animations { animation: "/assets/processed/drivers/tex-rivers-animations/victory_stand.glb" }
-animations { animation: "/assets/processed/drivers/tex-rivers-animations/victory_stand_hold.glb" }
+animations { animation: "/assets/processed/drivers/tex-rivers-animations/standing_idle.glb" }
+animations { animation: "/assets/processed/drivers/tex-rivers-animations/victory_podium.glb" }
+animations { animation: "/assets/processed/drivers/tex-rivers-animations/victory_jubilation.glb" }
+animations { animation: "/assets/processed/drivers/tex-rivers-animations/victory_idle.glb" }
+animations { animation: "/assets/processed/drivers/tex-rivers-animations/defeat.glb" }
+animations { animation: "/assets/processed/drivers/tex-rivers-animations/defeat_idle.glb" }
+animations { animation: "/assets/processed/drivers/tex-rivers-animations/angry_reaction.glb" }
+animations { animation: "/assets/processed/drivers/tex-rivers-animations/character_select.glb" }
 animations { animation: "/assets/processed/drivers/tex-rivers-animations/podium_gaze_left.glb" }
 animations { animation: "/assets/processed/drivers/tex-rivers-animations/podium_gaze_right.glb" }
 animations { animation: "/assets/processed/drivers/tex-rivers-animations/podium_nod.glb" }

@@ -1,5 +1,7 @@
 # Jax Monroe + Punk Rock Kart: true low-poly integration (2026-11-09)
 
+> **History.** These models were replaced on 2026-12-30: [forma-racers.md](forma-racers.md). This page describes how the earlier ones were made.
+
 Seventh driver after Mika Blaze ([art-pipeline-mika-blaze.md](art-pipeline-mika-blaze.md)), Kira Pulse ([kira-pulse-lowpoly-rebuild.md](kira-pulse-lowpoly-rebuild.md)), Tex Rivers
 ([tex-rivers-lowpoly-rebuild.md](tex-rivers-lowpoly-rebuild.md)), Rhythm Kaur ([rhythm-kaur-lowpoly-rebuild.md](rhythm-kaur-lowpoly-rebuild.md)), Zoe Volt ([zoe-volt-lowpoly-rebuild.md](zoe-volt-lowpoly-rebuild.md))
 and Luca Moretti ([luca-moretti-lowpoly-build.md](luca-moretti-lowpoly-build.md)). Unlike those six, Jax had **no registered model before**: the first Jax (dense, 31.6k triangles, [jax-monroe-production.md](jax-monroe-production.md)) was kept in the repository as unregistered work in

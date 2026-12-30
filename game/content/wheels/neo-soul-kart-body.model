@@ -1,0 +1,5 @@
+mesh: "/assets/processed/karts/neo-soul-kart.glb"
+materials { name: "Surface" material: "/game/render/lowpoly.material" }
+skeleton: "/assets/processed/karts/neo-soul-kart.glb"
+animations: "/game/content/wheels/neo-soul-kart-body.animationset"
+default_animation: "drive_idle"

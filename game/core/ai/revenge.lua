@@ -15,7 +15,7 @@ local M={}
 -- style will hold a hazard-side line (absent: never), appetite: how readily (1 = the base chance of the difficulty).
 M.styles={
     impulsive={attack=2.4,defend=.9,hold=.2,cut=.25,alongside=.6,relief=.9,jitter=.22,delay=3,gate="free",hazard=.55,appetite=.6},                       -- Mika
-    technical={attack=1.6,defend=.8,hold=.3,cut=0,alongside=.3,relief=.3,jitter=0,delay=6,gate="quality",clean=.25},                                   -- Kira
+    technical={attack=1.6,defend=.8,hold=.3,cut=0,alongside=.3,relief=.3,jitter=0,delay=6,gate="quality",clean=.25},                                   -- Daniel
     stubborn={attack=.6,defend=2.2,hold=1.1,cut=.1,alongside=.5,relief=.2,jitter=0,delay=0,gate="free",defend_curve=.004},                             -- Tex
     momentum={attack=1.5,defend=.6,hold=.2,cut=0,alongside=.2,relief=.3,jitter=0,delay=5,gate="closing"},                                              -- Nia
     strategic={attack=2.0,defend=.7,hold=.3,cut=.1,alongside=.4,relief=.5,jitter=0,delay=8,gate="place"},                                              -- Rhythm

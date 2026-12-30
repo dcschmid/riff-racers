@@ -55,10 +55,10 @@ explicit reviewed bake. Triangulation is topology conversion, not reduction.
 No Draco, meshopt, quantization or post-export simplification pass is enabled.
 
 Animated production drivers require a rig and valid normalized weights. Retain
-shoulders/elbows/knees/head/hand topology. Mika's runtime delivery is one skinned
-mesh without animation plus ten separate action GLBs (one animation id per file,
-including `stand_idle`), with baked frame sampling and animation-size optimization
-disabled; see [mika-blaze-premium-rebuild.md](mika-blaze-premium-rebuild.md). Verify clip duration, hierarchy
+shoulders/elbows/knees/head/hand topology. A driver's runtime delivery is one skinned
+model without animation plus one GLB per clip (one animation id per file, 25 clips
+shared by all twelve), sampled at 30 keys a second; see
+[forma-racers.md](forma-racers.md). Verify clip duration, hierarchy
 and deformation; preserve the original rig/action state on every export, including
 failure. Legacy static drivers remain usable pending rebuilding but do not pass a
 new driver's rig requirement. Four influences in the supplied GPU shader are an

@@ -62,7 +62,7 @@ Setting `create_go_bones: false` on the race driver models would free 553 object
 | `rig.max_instance_count` | default unknown | 22 | | **UNBEKANNT** | engine key absent from `meta.properties` |
 | `resource.max_resources` | 8192 | archive holds 12268 resources | | **UNBEKANNT** | an upper bound over everything in the archive, not what is loaded at once |
 
-The five demo tracks, twelve racers each (Mika Blaze, Kira Pulse, Tex Rivers, Nia Solara, Rhythm Kaur, Zoe Volt, Jax Monroe, Luca Moretti, Leo Cruz, Sage Chen, Valen Koa, Imani Reed):
+The five demo tracks, twelve racers each (Mika Blaze, Daniel Stormforge, Tex Rivers, Nia Solara, Rhythm Kaur, Zoe Volt, Jax Monroe, Luca Moretti, Leo Cruz, Sage Chen, Valen Koa, Imani Reed):
 `count == 12` equals the roster, and every driver has a fixed kart, so **the field is the same twelve driver/kart pairs whoever the human plays** (co-op only adds a second camera object).
 Difficulty changes laps (3, 5, 7, 9, 11 for Legendary Set), not the field.
 
@@ -215,7 +215,7 @@ Still only a suggestion, not applied and not produced by `propose` (budget limit
 
 ## 8. Adding drivers, karts and tracks
 
-* **Driver / kart:** each pair adds one factory component per distinct prototype (driver, kart, front/rear wheel, steering, lever, pedal, followers, calipers) to `factory.max_count`, one object per spawned part to
+* **Driver / kart:** each pair adds one factory component per distinct prototype (driver, kart, kart body, four wheels) to `factory.max_count`, one object per spawned part to
   `collection.max_instances`, one model per part to `model.max_count`, and **one object per bone** (29-55) to `collection.max_instances`. The field is fixed at twelve pairs, so a thirteenth driver changes the field logic first.
 * **Track:** a new scene needs a `collection_proxy` component (the app world is at 7 of 8) and its own static count; run `check` after `./tools/assets data`.
 * **Any new `factory.create`:** register it in `SPAWN_SITES` and add a term in `spawn.py`, otherwise `tests/test_riff_capacity.py` fails and the gate prints UNBEKANNT.

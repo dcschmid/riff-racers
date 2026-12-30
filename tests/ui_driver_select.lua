@@ -39,7 +39,7 @@ for i,id in ipairs(grid) do
     check(palette[id],id..": stage colour")
     check(atlas:find(id.."_head",1,true),id..": portrait in the card atlas")
     check(collection:find("/game/ui/presentation/"..id:gsub("_","-")..".factory",1,true),id..": rig factory in the presentation collection")
-    check(collection:find("k_"..d.fixed_kart.."_body",1,true) and collection:find("k_"..d.fixed_kart.."_st",1,true),id..": kart factories in the presentation collection")
+    check(collection:find("k_"..d.fixed_kart.."_body",1,true) and collection:find("k_"..d.fixed_kart.."_w4",1,true),id..": kart factories in the presentation collection")
     check(exists("game/ui/presentation/"..id:gsub("_","-")..".model"),id..": rig model file")
 end
 check(not info.info("no_such_driver"),"an unknown id has no facts")

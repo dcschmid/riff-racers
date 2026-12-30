@@ -1,5 +1,5 @@
 -- Directed rivalry memory (docs/rivalry.md): how much each racer holds against each other racer, inside the current race only.
--- `rows[holder][target]` is a small record; the relationship is NOT symmetric (Jax pushing Kira wide irritates Kira, not Jax) and a holder keeps at most
+-- `rows[holder][target]` is a small record; the relationship is NOT symmetric (Jax pushing Daniel wide irritates Daniel, not Jax) and a holder keeps at most
 -- C.max_active of them. Incidents come from core/race/incidents.lua on the session bus, one per logical contact, already blamed conservatively. A grudge
 -- only ever changes DECISIONS (ai/revenge.lua); nothing here touches a kart. Racers are indices: the code never asks who is human.
 local events=require "game.core.audio.events"

@@ -198,7 +198,7 @@ do
         return ai.wx,r
     end
     local rain,snow,slush=road({wet=1}),road({snow=1}),road({snow=.75,wet=.65})
-    for _,base in ipairs({"jax_monroe","sage_chen","kira_pulse"}) do
+    for _,base in ipairs({"jax_monroe","sage_chen","daniel_stormforge"}) do
         local n,r=wx_of(base,.5,.5,rain)
         local s=rain.severity
         check(math.abs(n.cruise_scale-(1-r.cruise*s))<1e-12 and math.abs(n.margin_scale-(1-r.margin*s))<1e-12,base..": a neutral driver lifts exactly as before the skill existed")
@@ -212,14 +212,14 @@ do
         check(u.brake_buffer>=n.brake_buffer and n.brake_buffer>=m.brake_buffer,base..": and brakes earlier without the touch")
     end
     -- the kind of road decides which skill counts
-    local a=wx_of("kira_pulse",.95,.5,snow)
-    local b=wx_of("kira_pulse",.5,.5,snow)
+    local a=wx_of("daniel_stormforge",.95,.5,snow)
+    local b=wx_of("daniel_stormforge",.5,.5,snow)
     check(a.cruise_scale==b.cruise_scale and a.margin_scale==b.margin_scale and a.mistake_scale==b.mistake_scale,"a rain master is a neutral driver on a snowy road")
-    local c=wx_of("kira_pulse",.5,.95,snow)
-    local d=wx_of("kira_pulse",.5,.95,rain)
-    local e=wx_of("kira_pulse",.5,.5,rain)
+    local c=wx_of("daniel_stormforge",.5,.95,snow)
+    local d=wx_of("daniel_stormforge",.5,.95,rain)
+    local e=wx_of("daniel_stormforge",.5,.5,rain)
     check(c.cruise_scale>b.cruise_scale and d.cruise_scale==e.cruise_scale,"a snow master is a master on snow only")
-    local sm,sn,su=wx_of("kira_pulse",.95,.95,slush),wx_of("kira_pulse",.5,.5,slush),wx_of("kira_pulse",.05,.05,slush)
+    local sm,sn,su=wx_of("daniel_stormforge",.95,.95,slush),wx_of("daniel_stormforge",.5,.5,slush),wx_of("daniel_stormforge",.05,.05,slush)
     check(sm.cruise_scale>sn.cruise_scale and sn.cruise_scale>su.cruise_scale,"on slush (snow and water) the skills mix")
     check(slush.snow_share>0 and slush.snow_share<1 and snow.snow_share>.99 and rain.snow_share==0,"the share of snow in what the road takes: 0 rain, between for slush, 1 snow ("..slush.snow_share..")")
     -- a dry road is dry for everybody, whatever they are

@@ -22,7 +22,7 @@ local C=require "game.content.foundation.rivalry"
 local checks=0
 local function check(ok,why) checks=checks+1;assert(ok,why) end
 
-local ORDER={"mika_blaze","kira_pulse","tex_rivers","nia_solara","rhythm_kaur","zoe_volt","jax_monroe","luca_moretti","leo_cruz","sage_chen","valen_koa","imani_reed"}
+local ORDER={"mika_blaze","daniel_stormforge","tex_rivers","nia_solara","rhythm_kaur","zoe_volt","jax_monroe","luca_moretti","leo_cruz","sage_chen","valen_koa","imani_reed"}
 -- Every roster driver has the rivalry temperament and a style that exists.
 for _,id in ipairs(ORDER) do
     local p=personalities[id]
@@ -97,8 +97,8 @@ do
     local poor={time=200,chance=.15,closing=.5,stage=.3,urgency=0,near=false}
     local good={time=200,chance=.9,closing=4,stage=.3,urgency=0,near=true}
     local late={time=200,chance=.15,closing=.5,stage=.9,urgency=1,near=false}
-    check(attack("mika_blaze",poor)>attack("kira_pulse",poor)*1.4,"Mika attacks a rival at a poor chance, Kira does not")
-    check(attack("kira_pulse",good)>attack("kira_pulse",poor)*1.3,"Kira retaliates on a good chance")
+    check(attack("mika_blaze",poor)>attack("daniel_stormforge",poor)*1.4,"Mika attacks a rival at a poor chance, Daniel does not")
+    check(attack("daniel_stormforge",good)>attack("daniel_stormforge",poor)*1.3,"Daniel retaliates on a good chance")
     check(attack("jax_monroe",poor)>1.5,"Jax attacks at once, whatever the chance")
     check(attack("rhythm_kaur",poor)<1 and attack("rhythm_kaur",good)>1.5 and attack("rhythm_kaur",late)>1.5,"Rhythm waits for a good place or the closing laps, then commits")
     check(attack("sage_chen",{time=200,chance=.9,closing=.2,stage=.3,urgency=0,near=true})<1,"Sage declines a marginal chance, even a good-looking one")
@@ -129,7 +129,7 @@ do
     -- Margins: the bold go a little closer but never below a valid gap; the clean leave more.
     local function margin(name) local g=read(session,index,name,"leo_cruz",90,200,60);return revenge.clearance(g,2.4) end
     check(margin("mika_blaze")<2.4 and margin("mika_blaze")>=C.min_clearance,"Mika passes a rival closer, never closer than a valid gap")
-    check(margin("kira_pulse")>2.4,"Kira passes a rival cleanly and wider")
+    check(margin("daniel_stormforge")>2.4,"Daniel passes a rival cleanly and wider")
     check(margin("jax_monroe")<=margin("zoe_volt") and margin("zoe_volt")<=margin("leo_cruz"),"the margin follows the style's boldness")
     -- Staying alongside: Valen the longest, Imani and Nia the least.
     local function alongside(name) return revenge.alongside(read(session,index,name,"leo_cruz",70,200,60)) end
@@ -137,7 +137,7 @@ do
     -- Mistakes: only the impulsive styles get more error-prone in a fight, Jax most.
     local function jitter(name) return revenge.jitter(read(session,index,name,"leo_cruz",70,200,60)) end
     check(jitter("jax_monroe")>jitter("mika_blaze") and jitter("mika_blaze")>0 and jitter("zoe_volt")>0,"the impulsive styles pay for it in mistakes, Jax most")
-    for _,name in ipairs({"kira_pulse","tex_rivers","nia_solara","rhythm_kaur","luca_moretti","leo_cruz","sage_chen","valen_koa","imani_reed"}) do
+    for _,name in ipairs({"daniel_stormforge","tex_rivers","nia_solara","rhythm_kaur","luca_moretti","leo_cruz","sage_chen","valen_koa","imani_reed"}) do
         check(jitter(name)==0,name.." is not made error-prone by a rivalry")
     end
     -- Preparation: only Luca shades the follow lane.
@@ -148,7 +148,7 @@ do
     end
     -- Temperament numbers carry the brief's differences too.
     check(personalities.zoe_volt.grudge>personalities.leo_cruz.grudge and personalities.mika_blaze.grudge>personalities.imani_reed.grudge,"Zoe and Mika are irritated faster than Leo and Imani")
-    check(personalities.valen_koa.forgive<personalities.leo_cruz.forgive and personalities.kira_pulse.forgive<=personalities.nia_solara.forgive,"Valen and Kira remember longest, Leo and Nia forgive")
+    check(personalities.valen_koa.forgive<personalities.leo_cruz.forgive and personalities.daniel_stormforge.forgive<=personalities.nia_solara.forgive,"Valen and Daniel remember longest, Leo and Nia forgive")
     check(personalities.jax_monroe.revenge>=personalities.tex_rivers.revenge-.11 and personalities.jax_monroe.revenge>personalities.leo_cruz.revenge,"Jax is the most impulsive retaliator, Leo the least")
 end
 
@@ -193,13 +193,13 @@ do
     end
     check(rate.mika_blaze>=N*.6 and rate.jax_monroe>=N*.6 and rate.zoe_volt>=N*.6,"Mika, Jax and Zoe go for a same-speed rival almost at once")
     check(rate.valen_koa>rate.luca_moretti and rate.luca_moretti>rate.tex_rivers*.9,"Valen is persistent, Luca prepares, Tex defends rather than attacks")
-    check(rate.kira_pulse<rate.mika_blaze*.5 and rate.imani_reed<rate.mika_blaze*.5 and rate.nia_solara<rate.mika_blaze*.5,"Kira, Imani and Nia wait for a better chance than a same-speed rival")
+    check(rate.daniel_stormforge<rate.mika_blaze*.5 and rate.imani_reed<rate.mika_blaze*.5 and rate.nia_solara<rate.mika_blaze*.5,"Daniel, Imani and Nia wait for a better chance than a same-speed rival")
     check(rate.sage_chen<rate.mika_blaze*.25 and rate.rhythm_kaur<rate.mika_blaze*.25,"Sage and Rhythm hardly attack a rival they are not faster than")
-    check(rate.jax_monroe>=rate.kira_pulse*3,"Jax is far readier than Kira")
+    check(rate.jax_monroe>=rate.daniel_stormforge*3,"Jax is far readier than Daniel")
     -- With a real speed advantage the careful styles attack too: the grudge does not make them reckless, it removes the wait.
-    local kira,sage=attempts("kira_pulse",true,0,false,N,10,19.5),attempts("sage_chen",true,0,false,N,10,19.5)
-    local kira0,sage0=attempts("kira_pulse",false,0,false,N,10,19.5),attempts("sage_chen",false,0,false,N,10,19.5)
-    check(kira>=N*.4 and sage>=N*.4 and kira>kira0*1.4 and sage>sage0*1.4,"a clear speed advantage is used sooner by the careful styles too ("..kira0.." -> "..kira..", "..sage0.." -> "..sage..")")
+    local daniel,sage=attempts("daniel_stormforge",true,0,false,N,10,19.5),attempts("sage_chen",true,0,false,N,10,19.5)
+    local daniel0,sage0=attempts("daniel_stormforge",false,0,false,N,10,19.5),attempts("sage_chen",false,0,false,N,10,19.5)
+    check(daniel>=N*.4 and sage>=N*.4 and daniel>daniel0*1.4 and sage>sage0*1.4,"a clear speed advantage is used sooner by the careful styles too ("..daniel0.." -> "..daniel..", "..sage0.." -> "..sage..")")
     -- Defence: a grudge doubles Tex's defence in a corner and makes him defend before a gentle bend, which nobody does otherwise.
     local d0,d1=attempts("tex_rivers",false,.02,true,N,4),attempts("tex_rivers",true,.02,true,N,4)
     check(d1>d0*1.8,"a grudge makes Tex defend against the rival behind much more often ("..d0.." -> "..d1..")")
@@ -287,7 +287,7 @@ do
     check(n>=10 and n<=120,"hazard-side pressure happens now and then, never always ("..n.." of 200)")
     check(many("legendary_set","jax_monroe",300)>many("encore","jax_monroe",300) and many("encore","jax_monroe",300)>many("headliner","jax_monroe",300),"hazard-side pressure grows with the difficulty")
     check(many("warm_up","jax_monroe",100)==0 and many("opening_act","jax_monroe",100)==0,"no hazard-side pressure on the two forgiving difficulties, whatever the grudge")
-    for _,name in ipairs({"kira_pulse","nia_solara","rhythm_kaur","luca_moretti","leo_cruz","sage_chen","imani_reed","tex_rivers"}) do
+    for _,name in ipairs({"daniel_stormforge","nia_solara","rhythm_kaur","luca_moretti","leo_cruz","sage_chen","imani_reed","tex_rivers"}) do
         check(many("legendary_set",name,60)==0,name.." never uses a hazard against a rival")
     end
     local jax,zoe,mika,valen=many("legendary_set","jax_monroe",400),many("legendary_set","zoe_volt",400),many("legendary_set","mika_blaze",400),many("legendary_set","valen_koa",400)

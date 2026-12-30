@@ -18,7 +18,7 @@ function M.build(self,data)
     for i=1,3 do
         local s,slot=podium.SLOT[i],data.slots[i]
         if slot then
-            local a=actors.create(slot.driver_id,vmath.vector3(s.x,s.y,s.z),vmath.quat_rotation_y(s.turn),"stand_idle")
+            local a=actors.create(slot.driver_id,vmath.vector3(s.x,s.y,s.z),vmath.quat_rotation_y(s.turn),"standing_idle")
             if a then
                 self.actors[#self.actors+1]=a;self.podium.actors[i]=a;a.place=i
                 -- The finale reveals them one by one: they appear (pop-in) when their turn comes.
@@ -31,7 +31,7 @@ function M.build(self,data)
     local out=data.outside
     if out then
         local s=podium.OUTSIDE
-        local a=actors.create(out.driver_id,vmath.vector3(s.x,s.y,s.z),vmath.quat_rotation_y(s.turn),"stand_idle")
+        local a=actors.create(out.driver_id,vmath.vector3(s.x,s.y,s.z),vmath.quat_rotation_y(s.turn),"standing_idle")
         if a then
             self.actors[#self.actors+1]=a;self.podium.outside=a
             a.performance=podium.performance(out.place,out.status)
@@ -96,11 +96,9 @@ function M.update(self,dt)
         p.outside_started=true
         local intro,hold=podium.clips(o.performance)
         if o.performance=="gutted" then
-            -- Dejected: slow idle, turned away from the cheering podium, shoulders forward.
-            local s=podium.OUTSIDE
-            go.set_rotation(vmath.quat_rotation_y(-s.turn*1.6)*vmath.quat_rotation_x(.12),o.root)
-            actors.perform(o,intro,hold,.5)
-        else actors.perform(o,skipped and hold or intro,hold) end
+            go.set_rotation(vmath.quat_rotation_y(-podium.OUTSIDE.turn*1.6),o.root)      -- turned away from the cheering podium
+        end
+        actors.perform(o,skipped and hold or intro,hold)
     end
 end
 function M.camera(self,reduced)

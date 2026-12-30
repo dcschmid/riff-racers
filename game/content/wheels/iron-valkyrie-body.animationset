@@ -1,0 +1,17 @@
+animations { animation: "/assets/processed/karts/iron-valkyrie-animations/drive_idle.glb" }
+animations { animation: "/assets/processed/karts/iron-valkyrie-animations/accelerate.glb" }
+animations { animation: "/assets/processed/karts/iron-valkyrie-animations/steer_left.glb" }
+animations { animation: "/assets/processed/karts/iron-valkyrie-animations/steer_right.glb" }
+animations { animation: "/assets/processed/karts/iron-valkyrie-animations/brake.glb" }
+animations { animation: "/assets/processed/karts/iron-valkyrie-animations/drift_left.glb" }
+animations { animation: "/assets/processed/karts/iron-valkyrie-animations/drift_right.glb" }
+animations { animation: "/assets/processed/karts/iron-valkyrie-animations/bump_left.glb" }
+animations { animation: "/assets/processed/karts/iron-valkyrie-animations/bump_right.glb" }
+animations { animation: "/assets/processed/karts/iron-valkyrie-animations/jump_airborne.glb" }
+animations { animation: "/assets/processed/karts/iron-valkyrie-animations/jump_landing.glb" }
+animations { animation: "/assets/processed/karts/iron-valkyrie-animations/boost.glb" }
+animations { animation: "/assets/processed/karts/iron-valkyrie-animations/reverse.glb" }
+animations { animation: "/assets/processed/karts/iron-valkyrie-animations/seated_victory.glb" }
+animations { animation: "/assets/processed/karts/iron-valkyrie-animations/seated_defeat.glb" }
+animations { animation: "/assets/processed/karts/iron-valkyrie-animations/seated_frustration.glb" }
+animations { animation: "/assets/processed/karts/iron-valkyrie-animations/seated_pre_race.glb" }

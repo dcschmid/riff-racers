@@ -9,7 +9,7 @@ sys.path[:0] = [str(ROOT / 'tools/validation')]
 import difficulty_matrix_report as dm
 import variation_report as vr
 
-DRIVERS = ['mika_blaze', 'nia_solara', 'kira_pulse', 'tex_rivers']
+DRIVERS = ['mika_blaze', 'nia_solara', 'daniel_stormforge', 'tex_rivers']
 
 
 def race(seed, order, profile='headliner', track='iron_chorus', scenario='-', wseed=11, stops=None, base=100.0, digest=None):
@@ -52,32 +52,32 @@ class VariationReport(unittest.TestCase):
         self.assertIsNone(vr.r_squared([1, 1, 1], [1, 2, 3]))
 
     def test_spread_counts_winners_and_identical_orders(self):
-        a = ['mika_blaze', 'nia_solara', 'kira_pulse', 'tex_rivers']
-        b = ['nia_solara', 'mika_blaze', 'kira_pulse', 'tex_rivers']
-        c = ['kira_pulse', 'tex_rivers', 'mika_blaze', 'nia_solara']
+        a = ['mika_blaze', 'nia_solara', 'daniel_stormforge', 'tex_rivers']
+        b = ['nia_solara', 'mika_blaze', 'daniel_stormforge', 'tex_rivers']
+        c = ['daniel_stormforge', 'tex_rivers', 'mika_blaze', 'nia_solara']
         races = parsed(race(1, a), race(2, b), race(3, c), race(4, a))
         table = '\n'.join(vr.spread_table(races))
         self.assertIn('| headliner | dry | `iron_chorus` | 4 | 3 | 2 von 4 (mika_blaze) | 3 |', table)
         self.assertTrue(table.rstrip().endswith('| 1 |'), table)          # seeds 1 and 4 have the same finishing order
 
     def test_identical_results_are_found_and_distinct_ones_are_not(self):
-        a = ['mika_blaze', 'nia_solara', 'kira_pulse', 'tex_rivers']
-        b = ['nia_solara', 'mika_blaze', 'kira_pulse', 'tex_rivers']
-        pairs, flagged, _ = vr.identical_table(parsed(race(1, a), race(2, b, base=200.0), race(3, ['kira_pulse', 'tex_rivers', 'mika_blaze', 'nia_solara'], base=300.0)))
+        a = ['mika_blaze', 'nia_solara', 'daniel_stormforge', 'tex_rivers']
+        b = ['nia_solara', 'mika_blaze', 'daniel_stormforge', 'tex_rivers']
+        pairs, flagged, _ = vr.identical_table(parsed(race(1, a), race(2, b, base=200.0), race(3, ['daniel_stormforge', 'tex_rivers', 'mika_blaze', 'nia_solara'], base=300.0)))
         self.assertEqual((pairs, flagged), (3, 0))
         pairs, flagged, table = vr.identical_table(parsed(race(1, a), race(2, a)))
         self.assertEqual((pairs, flagged), (1, 1))
         self.assertIn('gleiche Zielreihenfolge', '\n'.join(table))
 
     def test_strategy_table_counts_stop_patterns(self):
-        a = ['mika_blaze', 'nia_solara', 'kira_pulse', 'tex_rivers']
+        a = ['mika_blaze', 'nia_solara', 'daniel_stormforge', 'tex_rivers']
         races = parsed(race(1, a, stops={'mika_blaze': 1}), race(2, a, stops={'mika_blaze': 1}), race(3, a))
         table = '\n'.join(vr.strategy_table(races))
         self.assertIn('| headliner | dry | 12 | 10 | 2 | 0 |', table)
         self.assertTrue(table.rstrip().split('|')[-3].strip() == '1', table)          # one race repeats the stop pattern of another
 
     def test_digest_conflict_between_files_is_found(self):
-        a = ['mika_blaze', 'nia_solara', 'kira_pulse', 'tex_rivers']
+        a = ['mika_blaze', 'nia_solara', 'daniel_stormforge', 'tex_rivers']
         one, two = write(race(1, a, digest='aaaa')), write(race(1, a, digest='bbbb'))
         repeated, differing = vr.repeat_table([one, two])
         self.assertEqual((len(repeated), len(differing)), (1, 1))

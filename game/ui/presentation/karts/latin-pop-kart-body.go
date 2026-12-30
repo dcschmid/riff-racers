@@ -1,1 +1,1 @@
-components { id: "model" component: "/game/content/karts/latin-pop-kart.model" }
+components { id: "model" component: "/game/ui/presentation/karts/latin-pop-kart-body.model" }

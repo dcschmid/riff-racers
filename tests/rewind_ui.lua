@@ -10,13 +10,13 @@ local function clip(kind,driver,other,lap,from,to)
     local frames={};for i=0,math.floor((to-from)*20) do frames[#frames+1]={t=from+i/20} end
     return {kind=kind,driver=driver,other=other,lap=lap,frames=frames,time=(from+to)/2,score=70}
 end
-local session={track={laps=3},entries={{display_name="Mika Blaze",driver="mika_blaze"},{display_name="Kira Pulse"},{display_name="Tex Rivers"}},
+local session={track={laps=3},entries={{display_name="Mika Blaze",driver="mika_blaze"},{display_name="Daniel Stormforge"},{display_name="Tex Rivers"}},
     rewind={clips={clip("pass",1,2,1,10,17),clip("photo",2,1,3,100,107),clip("jump",3,nil,9,30,37)}}}
 -- rows: only what the recorder kept, labels from the existing configuration, names upper case, lap clamped to the race, seconds from the real frames
 local rows=model.rows(session)
 check(#rows==3,"one row per kept highlight")
 check(rows[1].label==C.labels.pass and rows[2].label==C.labels.photo and rows[3].label==C.labels.jump,"labels are the Riff Rewind labels, none invented")
-check(rows[1].who=="MIKA BLAZE / KIRA PULSE" and rows[3].who=="TEX RIVERS","who: the racer, and the second racer of a duel")
+check(rows[1].who=="MIKA BLAZE / DANIEL STORMFORGE" and rows[3].who=="TEX RIVERS","who: the racer, and the second racer of a duel")
 check(rows[3].lap==3 and rows[2].lap==3 and rows[1].lap==1,"lap is clamped to the laps of the race")
 check(near(rows[1].seconds,7,.06) and rows[1].n==1 and rows[3].n==3,"seconds come from the recorded frames, numbers follow the edit's order")
 check(#model.rows(nil)==0 and #model.rows({rewind={clips={}}})==0 and #model.rows({})==0,"no session, no recorder or no highlight: an empty list, never an error")

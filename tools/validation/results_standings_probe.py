@@ -50,7 +50,7 @@ PLACE={"finish-up":1,"finish-down":12}      # the player's place in race 3 when 
 RIVAL={"finish-rival":"jax_monroe","quick-rival":"jax_monroe"}
 QUICK={"quick-win":"1","quick-p7":"7","quick-mash":"7","quick-ready":"7","quick-rival":"7","quick-library":"7","tables-quick":"7"}
 # The fixture's field (game/app/show_review_probe.lua): Mika first, then the roster in order; the last two never score (11th DSQ, 12th DNF in every race).
-ORDER=["mika_blaze","kira_pulse","tex_rivers","nia_solara","rhythm_kaur","zoe_volt","jax_monroe","luca_moretti","leo_cruz","sage_chen","valen_koa","imani_reed"]
+ORDER=["mika_blaze","daniel_stormforge","tex_rivers","nia_solara","rhythm_kaur","zoe_volt","jax_monroe","luca_moretti","leo_cruz","sage_chen","valen_koa","imani_reed"]
 POINTS=json.load(open(ROOT/"game/content/foundation/results.json"))["championship_points"]
 def positions(race,races,player,place=None):
     """The finishing position of every driver of the fixture's race `race` (of `races`): the roster order, race 2 rotates the top three, and with `place` the player takes

@@ -1,2 +1,0 @@
-mesh: "/assets/processed/karts/dance-fusion-kart-steering.glb"
-materials { name: "Surface" material: "/game/render/lowpoly.material" }

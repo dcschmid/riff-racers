@@ -21,7 +21,6 @@ SEATED = list(DATA['clips']['seated'].values())
 STANDING = list(DATA['clips']['standing'].values())
 ALL = SEATED + STANDING + [DATA['clips']['select']]
 HEAD_CHAIN = {'spine', 'chest', 'neck', 'head'}
-FACE = set(rc.FACE)
 
 
 def folder(driver):
@@ -48,9 +47,10 @@ class ShippedClips(unittest.TestCase):
         """The Defold build runs the glTF validator: every accessor reference must point at the right kind of data (a stale skin accessor failed the first build)."""
         for driver in DRIVERS:
             for name in ALL:
-                doc = rc.Clip(folder(driver) / f'{name}.glb').doc
+                doc = rc.Clip(folder(driver) / f'{name}.glb').src.doc
                 acc, views = doc['accessors'], doc['bufferViews']
-                self.assertEqual(sum(v['byteLength'] for v in views), doc['buffers'][0]['byteLength'], f'{driver}/{name}')
+                targets = len(doc['meshes'][0]['primitives'][0]['targets'])
+                self.assertEqual(sum(-(-v['byteLength'] // 4) * 4 for v in views), doc['buffers'][0]['byteLength'], f'{driver}/{name}')       # views start on 4-byte limits
                 for skin in doc.get('skins', []):
                     ibm = acc[skin['inverseBindMatrices']]
                     self.assertEqual((ibm['type'], ibm['componentType'], ibm['count']), ('MAT4', 5126, len(skin['joints'])), f'{driver}/{name}: inverse bind matrices')
@@ -64,31 +64,28 @@ class ShippedClips(unittest.TestCase):
                     self.assertNotIn(skin['inverseBindMatrices'], used, f'{driver}/{name}: the skin accessor is not animation data')
                 for channel in anim['channels']:
                     out = acc[anim['samplers'][channel['sampler']]['output']]
-                    self.assertEqual(out['type'], 'VEC4' if channel['target']['path'] == 'rotation' else 'VEC3')
-                    self.assertEqual(out['count'], acc[anim['samplers'][channel['sampler']]['input']]['count'])
+                    path = channel['target']['path']
+                    self.assertEqual(out['type'], {'rotation': 'VEC4', 'weights': 'SCALAR'}.get(path, 'VEC3'))
+                    self.assertEqual(out['count'], acc[anim['samplers'][channel['sampler']]['input']]['count'] * (targets if path == 'weights' else 1))
 
     def test_only_the_head_chain_and_the_face_move(self):
         for driver in DRIVERS:
-            seated, standing = rc.Clip(folder(driver) / 'drive_idle.glb'), rc.Clip(folder(driver) / 'stand_idle.glb')
+            seated, standing = rc.Clip(folder(driver) / 'drive_idle.glb'), rc.Clip(folder(driver) / 'standing_idle.glb')
             for name in ALL:
                 clip = rc.Clip(folder(driver) / f'{name}.glb')
-                base = (standing if name.startswith(('podium', 'select')) else seated).cyclic(clip.frames)
+                base = standing if name == 'select_idle' else (standing if name.startswith('podium') else seated).cyclic(clip.frames)
                 for joint, arr in clip.R.items():
-                    if joint in HEAD_CHAIN | FACE:
+                    if joint in HEAD_CHAIN:
                         continue
                     self.assertLess(np.abs(arr - base.R[joint]).max(), 1e-5, f'{driver}/{name}: rotation of {joint} must be the base clip')
                 for joint, arr in clip.T.items():
-                    if joint in FACE:
-                        continue
                     self.assertLess(np.abs(arr - base.T[joint]).max(), 1e-5, f'{driver}/{name}: translation of {joint}')
                 for joint, arr in clip.S.items():
-                    if joint in FACE:
-                        continue
                     self.assertLess(np.abs(arr - base.S[joint]).max(), 1e-5, f'{driver}/{name}: scale of {joint}')
 
     def test_gestures_start_and_end_on_the_base_pose(self):
         for driver in DRIVERS:
-            seated, standing = rc.Clip(folder(driver) / 'drive_idle.glb'), rc.Clip(folder(driver) / 'stand_idle.glb')
+            seated, standing = rc.Clip(folder(driver) / 'drive_idle.glb'), rc.Clip(folder(driver) / 'standing_idle.glb')
             for name in SEATED + STANDING:
                 clip = rc.Clip(folder(driver) / f'{name}.glb')
                 base = (standing if name.startswith('podium') else seated).cyclic(clip.frames)
@@ -96,14 +93,12 @@ class ShippedClips(unittest.TestCase):
                 for joint in clip.R:
                     for frame in (0, clip.frames - 1):
                         self.assertLess(angle(clip.R[joint][frame], base.R[joint][frame]), .1, f'{driver}/{name}: {joint} frame {frame}')
-                for joint in FACE & set(clip.T):
-                    self.assertLess(np.abs(clip.T[joint][[0, -1]] - base.T[joint][[0, -1]]).max(), 1e-5, f'{driver}/{name}: {joint} ends')
+                self.assertLess(np.abs(clip.W[[0, -1]] - base.W[[0, -1]]).max(), 1e-5, f'{driver}/{name}: the face ends as it began')
 
     def test_select_idle_is_a_closed_loop_of_the_base_loop(self):
         for driver in DRIVERS:
-            standing = rc.Clip(folder(driver) / 'stand_idle.glb')
-            clip = rc.Clip(folder(driver) / 'select_idle.glb')
-            self.assertEqual(clip.frames, standing.period() + 1, driver)
+            standing, clip = (rc.Clip(folder(driver) / f'{name}.glb') for name in ('standing_idle', 'select_idle'))
+            self.assertAlmostEqual(clip.length, standing.length, places=5, msg=driver)
             for joint in clip.R:
                 self.assertLess(angle(clip.R[joint][0], clip.R[joint][-1]), .1, f'{driver}: {joint} must close the loop')
 
@@ -137,9 +132,9 @@ class ShippedClips(unittest.TestCase):
         self.assertGreater(gaze['mika_blaze'], gaze['sage_chen'])
 
     def test_gaze_turns_toward_the_requested_side(self):
-        for driver in ('mika_blaze', 'nia_solara', 'kira_pulse'):
+        for driver in ('mika_blaze', 'nia_solara', 'daniel_stormforge'):
             seated = rc.Clip(folder(driver) / 'drive_idle.glb')
-            axes = rc.Axes(seated)
+            axes = rc.Axes()
             for side, sign in (('left', 1), ('right', -1)):
                 clip = rc.Clip(folder(driver) / f'react_gaze_{side}.glb')
                 # forward of the head at the peak, in the driver's frame: positive component along `left` means a look to the left
@@ -158,7 +153,7 @@ class ShippedClips(unittest.TestCase):
                 # The committed clips were generated on another CPU: float32 values may differ in the last bits (the first hosted CI run showed it), so
                 # "up to date" means the same motion within a tight tolerance, not the same bytes. Two builds on one machine stay byte-identical (above).
                 built, committed = rc.Clip(Path(a) / f'{name}.glb'), rc.Clip(folder('mika_blaze') / f'{name}.glb')
-                self.assertEqual((built.names, built.order, built.frames), (committed.names, committed.order, committed.frames), name + ' is up to date')
+                self.assertEqual((built.names, built.bones, built.frames), (committed.names, committed.bones, committed.frames), name + ' is up to date')
                 np.testing.assert_allclose(built.times, committed.times, atol=1e-6, err_msg=name)
                 for channel in ('T', 'R', 'S'):
                     one, two = getattr(built, channel), getattr(committed, channel)
@@ -184,7 +179,7 @@ class ReactionContent(unittest.TestCase):
         self.invalid(lambda d: d['profiles'].pop('sage_chen'), 'exactly one reaction profile')
 
     def test_a_seventh_relationship(self):
-        self.invalid(lambda d: d['relationships'].append(dict(d['relationships'][0], a='mika_blaze', b='kira_pulse')), 'six rivalry seed pairs')
+        self.invalid(lambda d: d['relationships'].append(dict(d['relationships'][0], a='mika_blaze', b='daniel_stormforge')), 'six rivalry seed pairs')
 
     def test_a_relationship_that_is_no_longer_a_draft(self):
         self.invalid(lambda d: d['relationships'][0].update(status='canon'), 'creative draft')

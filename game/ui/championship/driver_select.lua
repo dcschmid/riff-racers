@@ -27,7 +27,7 @@ function M.enter(self)
     self.cards={}
     for i,d in ipairs(m.drivers) do
         local x,y=card_pos(i)
-        local b=P.button(self,x,y,CW,d.name,"champ_driver:"..d.id,false,{h=CH,size=18,pad=10,dy=-40,nudge=false})
+        local b=P.button(self,x,y,CW,require("game.core.racers.definitions").short_name(d.id),"champ_driver:"..d.id,false,{h=CH,size=18,pad=10,dy=-40,nudge=false})
         local art=P.art(self,x+CW/2,y+12,76,76,d.id.."_head")
         gui.move_above(art,b.skin.active);gui.move_above(b.label,art)
         local number=P.text(self,x+10,y+42,string.format("%02d",d.number),18,P.cyan);gui.move_above(number,art)

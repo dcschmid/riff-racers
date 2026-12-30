@@ -43,8 +43,7 @@
    "podium_nod": 40,
    "podium_shake": 46,
    "podium_confident": 56,
-   "podium_disappointed": 72,
-   "select_idle": 91
+   "podium_disappointed": 72
   },
   "fps": 30
  },
@@ -359,7 +358,7 @@
     "comeback": "victory_small"
    }
   },
-  "kira_pulse": {
+  "daniel_stormforge": {
    "traits": "precise, analytic, self-assured",
    "face": "open",
    "frequency": 0.6,
@@ -1360,16 +1359,16 @@
    }
   },
   {
-   "a": "kira_pulse",
+   "a": "daniel_stormforge",
    "b": "zoe_volt",
    "type": "precision_vs_instinct",
    "status": "creative_draft",
    "bond": 1.15,
    "chance": 0.25,
-   "note": "Precision against instinct: Kira stays strikingly focused, Zoe reacts livelier; Kira shows surprise at a bold pass that works, Zoe acknowledges an impressive pass with a short nod; respectful gestures after a close fair race.",
+   "note": "Precision against instinct: Daniel stays strikingly focused, Zoe reacts livelier; Daniel shows surprise at a bold pass that works, Zoe acknowledges an impressive pass with a short nod; respectful gestures after a close fair race.",
    "events": {
     "pre_race": {
-     "kira_pulse": {
+     "daniel_stormforge": {
       "focus": 9
      },
      "zoe_volt": {
@@ -1379,7 +1378,7 @@
      }
     },
     "overtake_completed": {
-     "kira_pulse": {
+     "daniel_stormforge": {
       "focus": 5,
       "nod": 3
      },
@@ -1389,7 +1388,7 @@
      }
     },
     "position_lost": {
-     "kira_pulse": {
+     "daniel_stormforge": {
       "surprise": 5,
       "focus": 2
      },
@@ -1399,7 +1398,7 @@
      }
     },
     "close_duel": {
-     "kira_pulse": {
+     "daniel_stormforge": {
       "focus": 6,
       "gaze": 2
      },
@@ -1409,7 +1408,7 @@
      }
     },
     "clean_pass": {
-     "kira_pulse": {
+     "daniel_stormforge": {
       "nod": 5,
       "focus": 1
      },
@@ -1419,7 +1418,7 @@
      }
     },
     "collision_received": {
-     "kira_pulse": {
+     "daniel_stormforge": {
       "surprise": 3,
       "shake": 2
      },
@@ -1429,7 +1428,7 @@
      }
     },
     "podium_above": {
-     "kira_pulse": {
+     "daniel_stormforge": {
       "nod": 4,
       "confident": 2
      },
@@ -1439,7 +1438,7 @@
      }
     },
     "podium_below": {
-     "kira_pulse": {
+     "daniel_stormforge": {
       "nod": 5,
       "disappointed": 1
      },
@@ -1449,7 +1448,7 @@
      }
     },
     "podium_follow": {
-     "kira_pulse": {
+     "daniel_stormforge": {
       "nod": 6
      },
      "zoe_volt": {
@@ -1457,7 +1456,7 @@
      }
     },
     "race_finished": {
-     "kira_pulse": {
+     "daniel_stormforge": {
       "nod": 5,
       "focus": 1,
       "gaze": 2

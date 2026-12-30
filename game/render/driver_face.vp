@@ -1,0 +1,41 @@
+#version 140
+// Skinned driver faces: mika_skinned.vp plus Defold's morph targets (blinks, looks, mouth and brow shapes, joint correctives), applied before the skinning.
+// The engine binds one texture array per mesh, three layers per target (position, normal, tangent delta), and fills the weights from the playing clip.
+// 12 vectors carry 48 targets, the most any driver of the roster has (Sage Chen); a weight of zero costs one comparison.
+in highp vec4 position;
+in mediump vec3 normal;
+in mediump vec4 color;
+in mediump vec4 bone_weights;
+in mediump vec4 bone_indices;
+out mediump vec4 var_color;
+out highp vec3 var_world;
+out mediump vec3 var_world_normal;
+uniform vs_uniforms {
+    highp mat4 mtx_worldview;
+    highp mat4 mtx_proj;
+    highp mat4 mtx_world;
+    mediump vec4 animation_data;
+    mediump vec4 morph_targets_weights[12];
+};
+uniform highp sampler2DArray morph_targets;
+#include "/builtins/materials/skinning.glsl"
+void main() {
+    highp vec3 moved = position.xyz;
+    mediump vec3 turned = normal;
+    ivec3 size = textureSize(morph_targets, 0);
+    int count = min(48, size.z / 3);
+    highp vec2 at = vec2((float(gl_VertexIndex % size.x) + .5) / float(size.x), (float(gl_VertexIndex / size.x) + .5) / float(size.y));
+    for (int t = 0; t < count; ++t) {
+        float weight = morph_targets_weights[t / 4][t % 4];
+        if (weight != 0.0) {
+            moved += weight * texture(morph_targets, vec3(at, float(t * 3))).xyz;
+            turned += weight * texture(morph_targets, vec3(at, float(t * 3 + 1))).xyz;
+        }
+    }
+    vec4 skinned_position = get_skinned_position(vec4(moved, 1.0));
+    vec3 skinned_normal = get_skinned_normal(normalize(turned));
+    var_world = (mtx_world * vec4(skinned_position.xyz, 1.0)).xyz;
+    var_world_normal = normalize(mat3(mtx_world) * skinned_normal);
+    var_color = color;
+    gl_Position = mtx_proj * (mtx_worldview * vec4(skinned_position.xyz, 1.0));
+}

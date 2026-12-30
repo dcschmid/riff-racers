@@ -32,14 +32,15 @@ local function set_driver(self,id)
     -- A rig that is still leaving goes at once; only the rig on stage starts to leave (select_view.retire): at most two rigs exist, however fast the player browses.
     for _,a in ipairs(view.retire(self.actors,.16)) do actors.delete(a) end
     if s.kart then karts.delete(s.kart);s.kart=nil end
-    -- Each driver's own idle (docs/character-reactions.md): a small, calm loop that fits the personality; plain stand_idle when reactions are off or reduced.
+    -- Each driver introduces themselves once with their signature gesture, then their own idle (docs/character-reactions.md): a small, calm loop that fits the
+    -- personality. Only the plain standing idle when reactions are off or reduced.
     local personal=require("game.core.reactions.level").current()>=2 and "select_idle" or nil
-    local a=actors.create(id,vmath.vector3(ACTOR.x,0,ACTOR.z),vmath.quat_rotation_y(ACTOR.yaw),personal)
+    local a=actors.create(id,vmath.vector3(ACTOR.x,0,ACTOR.z),vmath.quat_rotation_y(ACTOR.yaw),personal,personal and "character_select")
     if a then a.appearing=0;self.actors[#self.actors+1]=a;s.height=a.height else s.height=1.85 end
     if karts.has(id) then s.kart=karts.create(id,vmath.vector3(KART.x,0,KART.z),KART.yaw);s.kart_t=0;go.set_scale(.001,s.kart.root);s.fit=fit_kart(s) end
     s.accent=accent(id);s.kart_logged=false
     s.idle_clip,s.idle_at,s.idle_logged=a and personal or nil,self.time,false
-    print("SHOW_DRIVER "..id.." model="..tostring(a~=nil).." kart="..tostring(s.kart~=nil).." idle="..tostring(a and personal or "stand_idle"))
+    print("SHOW_DRIVER "..id.." model="..tostring(a~=nil).." kart="..tostring(s.kart~=nil).." idle="..tostring(a and personal or "standing_idle"))
     if self.probe_clock then print(string.format("SHOW_SWITCH %s cpu_ms=%.2f actors=%d karts_live=%d",id,(os.clock()-t0)*1000,#self.actors,karts.live())) end
 end
 -- Probe evidence (racing.menu_probe=1): where the settled kart really is on the 1280 x 720 canvas (canvas pixels, origin bottom left);
@@ -58,9 +59,9 @@ local function log_kart_frame(s,pos,target,fov)
 end
 function M.update(self,dt,reduced)
     local s=self.sel
-    -- Probe evidence: one second after a driver appears, which clip is really playing (docs/character-reactions.md).
-    if s.idle_clip and not s.idle_logged and self.time-s.idle_at>1.2 then
-        local a=self.actors[#self.actors]
+    -- Probe evidence: once the introduction is over, which clip is really playing (docs/character-reactions.md).
+    local a=self.actors[#self.actors]
+    if s.idle_clip and not s.idle_logged and self.time-s.idle_at>1.2 and a and not a.next then
         s.idle_logged=true
         if a then print(string.format("SHOW_IDLE %s requested=%s playing=%s cursor=%.2f",tostring(s.id),s.idle_clip,tostring(go.get(a.url,"animation")==hash(s.idle_clip)),go.get(a.url,"cursor"))) end
     end

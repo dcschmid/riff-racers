@@ -47,8 +47,8 @@ try:
     # Driver: A on the driver card opens the 12-card select; moving the focus switches the 3D driver at once; A returns to the hub.
     press('Up');press('Up');_,commands,focus=focus_state();assert commands[focus-1]=='champ_driver_select'
     press('Return');run.wait('champ_driver:mika_blaze');shot('drivers')
-    press('Right');run.wait('SHOW_DRIVER kira_pulse');shot('driver-kira')
-    press('Return');run.wait('SHELL_HUB');shot('hub-kira')
+    press('Right');run.wait('SHOW_DRIVER daniel_stormforge');shot('driver-daniel')
+    press('Return');run.wait('SHELL_HUB');shot('hub-daniel')
     # Difficulty is one control: Left/Right cycles through all five tiers without leaving the hub or starting a race.
     press('Up');seen=set()
     for _ in range(5):

@@ -59,28 +59,29 @@ Defold 1.14.0 plays **one** model animation per model component, and this projec
 `driver_motion.step` treats a reaction as the lowest-priority one-shot:
 * it only **starts** while the steering pose is the calm idle and the stick is below 0.22, the kart is grounded and not drifting, and the speed change is below the accel/brake thresholds (before the start the start pose also qualifies);
 * a queued request waits at most its `window` (1.2-3 s) for such a moment and is then dropped;
-* it **ends at once** (cross-fade to the wheel pose) when steering exceeds 0.5, a drift begins, the kart leaves the ground, hard acceleration/braking begins, or a hit, spin, rival bump or hand-brake pull starts; the existing hit/steer/drift/boost/landing clips are never delayed;
-* it never moves the kart: only the driver model plays a different clip. Pedals stay at rest (no curve for these clips, exactly like `drive_idle`).
+* it **ends at once** (cross-fade to the wheel pose) when steering exceeds 0.5, a drift begins, the kart leaves the ground, hard acceleration/braking begins, or a hit or rival bump starts; the existing hit/steer/drift/boost/landing clips are never delayed;
+* it never moves the kart: only the driver model plays a different clip. The kart keeps playing `drive_idle`.
 
 ## Clips
 
-Per driver, 14 clips in `assets/processed/drivers/<slug>-animations/`, generated from the shipped base clips by `python3 tools/asset_import/reaction_clips.py` (deterministic; `tests/test_reactions.py` checks that the shipped files equal a fresh run).
+Per driver, 14 clips (and the two trophy clips) in `assets/processed/drivers/<slug>-animations/`, generated from the shipped base clips by `python3 tools/asset_import/reaction_clips.py` (deterministic; `tests/test_reactions.py` checks that the shipped files equal a fresh run).
 
 | Group | Clips | Base | Used by |
 |---|---|---|---|
 | Seated (7) | `react_gaze_left/right`, `react_nod`, `react_shake`, `react_surprise`, `react_confident`, `react_disappointed` | `drive_idle` | race (registered in `racers.json` `motion_clips` + `presentation.json` clips) |
-| Standing (6) | `podium_gaze_left/right`, `podium_nod`, `podium_shake`, `podium_confident`, `podium_disappointed` | `stand_idle` | podium (`game/ui/presentation/<slug>.animationset`) |
-| Select (1) | `select_idle` | `stand_idle`, one closed loop | driver select / hub |
+| Standing (6) | `podium_gaze_left/right`, `podium_nod`, `podium_shake`, `podium_confident`, `podium_disappointed` | `standing_idle` | podium (`game/ui/presentation/<slug>.animationset`) |
+| Select (1) | `select_idle` | `standing_idle`, one closed loop | driver select / hub |
 
-The requested animation library maps to: `focused_idle` = `drive_idle` (the existing idle, no extra clip), `look_side` = `react_gaze_*`, `respect_nod` = `react_nod`, `annoyed_shake` = `react_shake`, `surprised_reaction`, `confident_reaction`, `disappointed`, `victory_fist` = the existing `victory_small` (restrained) / `victory` (loud) result clips, plus the optional gestures `podium_*` (greeting, congratulation) and the personal `select_idle`.
+The requested animation library maps to: `focused_idle` = `drive_idle` (the existing idle, no extra clip), `look_side` = `react_gaze_*`, `respect_nod` = `react_nod`, `annoyed_shake` = `react_shake`, `surprised_reaction`, `confident_reaction`, `disappointed`, `victory_fist` = the result clip `seated_victory`, plus the optional gestures `podium_*` (greeting, congratulation) and the personal `select_idle`.
 
 Each driver's gestures differ in the *clip itself*: `profiles.<id>.style` (`amp`, `snap`, head-tilt habit, chest involvement, brow/eye/mouth emphasis, which brow lifts) and `idle` (sway, scan, relax, groove, bounce, elegant, breathe, steady) are baked in, on top of the run-time weights, frequency, latency and playback rate. Every gesture starts and ends on the base pose; angles, per-frame speed and "hands unchanged" are asserted.
 
-**Method and honesty:** the clips are derived at the glTF level from the shipped rigs (head, neck, chest, spine, brows, eyes, lids, mouth, jaw), not authored in Blender, and the rigs have no morph targets. Facial change is limited to what those bones can deform (brow lift/anger, eye widening/narrowing, mouth width/open, jaw). All twelve models are open-faced (face bones exist on every rig); the `face: "closed"` profile field skips face tracks for a driver with a closed helmet, none exists today. See *Known limitations*.
+**Method:** the clips are derived at the glTF level from each driver's own approved clips (head, neck, chest, spine) and the driver's own facial expressions (brows, eyelids, mouth as morph weights, since
+2026-12-30, [forma-racers.md](forma-racers.md)). All twelve models are open-faced.
 
 ## Race start
 
-`pre_race` fires once from the intro's grid phase (or the countdown when the intro is skipped or off) for drivers near the player. Mika looks confident and challenging, Kira stays focused, Zoe is impatient, Tex stays calm, Jax challenges his neighbours; known rivals starting side by side tend to look at each other (a gaze to the partner's real side). `driver_motion` lets a reaction survive the start-pose cancel; at GO it ends or finishes by itself and hands over to the normal driving clips. The whole start remains skippable and no animation can hang: reactions are one-shots of 1.0-1.9 s.
+`pre_race` fires once from the intro's grid phase (or the countdown when the intro is skipped or off) for drivers near the player. Mika looks confident and challenging, Daniel stays focused, Zoe is impatient, Tex stays calm, Jax challenges his neighbours; known rivals starting side by side tend to look at each other (a gaze to the partner's real side). `driver_motion` lets a reaction survive the start-pose cancel; at GO it ends or finishes by itself and hands over to the normal driving clips. The whole start remains skippable and no animation can hang: reactions are one-shots of 1.0-1.9 s.
 
 ## After the line and on the podium
 
@@ -100,7 +101,7 @@ Each driver's gestures differ in the *clip itself*: `profiles.<id>.style` (`amp`
 * **Setting** `gameplay.character_reactions` = `FULL | REDUCED | OFF` (Settings > Gameplay, "DRIVER REACTIONS"). REDUCED = collisions and the finish only; OFF = nothing (the legacy result clips remain). The accessibility setting REDUCED MOTION caps FULL at REDUCED. There is no second quality setting: the graphics tier decides through one field in `render/quality_presets.lua`, `reactions` = 1 (Performance, Low) / 2 (Medium) / 3 (High, Ultra), which is also what AUTO's current tier selects.
 * **Levels** (`level.lua`): 1 essential (collisions, hard collisions, finish, podium); 2 + passes, duels, near misses, start (distant drivers react less often); 3 everything incl. `race_start`.
 * **Master switch** `reactions.json -> enabled`.
-* **Development**: `racing.reactions=OFF|REDUCED|FULL`, `racing.reaction_debug=1` (prints one `REACTION ...` line per played gesture), `racing.reaction_dry=1` (the controller decides and books everything but never requests a clip, for profiling), `racing.show_clip=<podium clip>` and `racing.review_clip=react_nod` (+ `racing.review_loop=1`) to look at a clip.
+* **Development**: `racing.reactions=OFF|REDUCED|FULL`, `racing.reaction_debug=1` (prints one `REACTION ...` line per played gesture), `racing.reaction_dry=1` (the controller decides and books everything but never requests a clip, for profiling), `racing.show_clip=<podium clip>` and `racing.review_clip=react_nod` to look at a clip.
 
 ## Performance design
 
@@ -169,7 +170,7 @@ So the native race outcome depends on the exact CPU time of every frame (most li
 
 ## Known limitations and open items
 
-* **Clips are derived, not authored in Blender.** They come from the shipped idle clips at glTF level (see *Clips*); the rigs have no morph targets, so facial expression is limited to brow, lid/eye scale, mouth and jaw bones. A Blender pass with real shape keys would give subtler faces; the data (`profiles.<id>.style`) and the generator would stay.
+* **Clips are derived, not authored in Blender.** They come from the driver's idle clips and face shapes at glTF level (see *Clips*). The measurements above are from the models of November 2026.
 * All twelve models have open faces, so the closed-helmet rule (`face: "closed"`) is implemented but unused. A driver added later with an opaque visor needs only that field.
 * The drafted relationships bias *which gesture* is shown; they have no gameplay effect and are not canon. Third place on the podium can show a short disappointed head bow depending on the draw; this is intended variety, not a rule.
 * Verified only in the pure tests, not natively: the opening cinematic skip with reactions on (the start logic is covered by `tests/reactions.lua` and `tests/race_intro*.lua`), co-op split screen, Riff Rewind playback with reaction clips in the engine, the new Settings row (the Lua settings model passes; `settings-smoke` was not run), the select-screen idle on ten of the twelve drivers (Zoe and Sage were checked in the engine: with reactions on the clip `select_idle` is requested and playing, with OFF `stand_idle` plays; the other drivers use the same code path and their clips are covered by the clip tests; the head rotation of the idle loops ranges from 0.4 degrees for Sage to 13 degrees for Mika), controller input (not touched, `input-smoke` not run).

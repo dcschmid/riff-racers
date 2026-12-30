@@ -1,5 +1,6 @@
 mesh: "/assets/processed/drivers/jax-monroe.glb"
 skeleton: "/assets/processed/drivers/jax-monroe.glb"
 materials { name: "Surface" material: "/game/render/mika_skinned.material" }
+materials { name: "SurfaceFace" material: "/game/render/driver_face.material" }
 animations: "/game/ui/presentation/jax-monroe.animationset"
-default_animation: "stand_idle"
+default_animation: "standing_idle"

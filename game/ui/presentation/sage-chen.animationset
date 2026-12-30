@@ -1,6 +1,11 @@
-animations { animation: "/assets/processed/drivers/sage-chen-animations/stand_idle.glb" }
-animations { animation: "/assets/processed/drivers/sage-chen-animations/victory_stand.glb" }
-animations { animation: "/assets/processed/drivers/sage-chen-animations/victory_stand_hold.glb" }
+animations { animation: "/assets/processed/drivers/sage-chen-animations/standing_idle.glb" }
+animations { animation: "/assets/processed/drivers/sage-chen-animations/victory_podium.glb" }
+animations { animation: "/assets/processed/drivers/sage-chen-animations/victory_jubilation.glb" }
+animations { animation: "/assets/processed/drivers/sage-chen-animations/victory_idle.glb" }
+animations { animation: "/assets/processed/drivers/sage-chen-animations/defeat.glb" }
+animations { animation: "/assets/processed/drivers/sage-chen-animations/defeat_idle.glb" }
+animations { animation: "/assets/processed/drivers/sage-chen-animations/angry_reaction.glb" }
+animations { animation: "/assets/processed/drivers/sage-chen-animations/character_select.glb" }
 animations { animation: "/assets/processed/drivers/sage-chen-animations/podium_gaze_left.glb" }
 animations { animation: "/assets/processed/drivers/sage-chen-animations/podium_gaze_right.glb" }
 animations { animation: "/assets/processed/drivers/sage-chen-animations/podium_nod.glb" }

@@ -227,7 +227,7 @@ check(lane(v,"main")==nil,"no countdown without the auto-recovery assist")
 
 -- rivals ---------------------------------------------------------------------------------------------------
 s,m,v=fresh()
-check(not v.rivals.ahead.show and v.rivals.behind.show and v.rivals.behind.name=="KIRA PULSE","P1 shows only the rival behind")
+check(not v.rivals.ahead.show and v.rivals.behind.show and v.rivals.behind.name=="DANIEL STORMFORGE","P1 shows only the rival behind")
 s.race.drivers[1].passed,s.race.drivers[1].last_gate,s.race.drivers[1].next_gate,s.race.drivers[1].progress=1,2,3,1.5
 v=adv(m,s,DT)
 check(v.rivals.behind.text:sub(1,1)=="~" and v.rivals.behind.gap>0,"approximate gap text")

@@ -119,9 +119,8 @@ class Check(unittest.TestCase):
 
 class Spawn(unittest.TestCase):
     def test_racer_factories_follow_view_lua(self):
-        kart = {'factory': '#k', 'wheels': [0] * 4, 'wheel_factory': '#wr', 'front_wheel_factory': '#wf', 'steering_wheel': {'factory': '#s'},
-                'handbrake_lever': {'factory': '#l'}, 'pedals': {'factory': '#p', 'brake': {'position': [0, 0, 0]}, 'gas': {'position': [0, 0, 0]}, 'followers': [{'factory': '#f1'}]}, 'front_calipers': [{'factory': '#c'}]}
-        self.assertEqual(spawn.racer_ids(kart, '#d'), ['#k', '#d', '#wf', '#wf', '#wr', '#wr', '#s', '#l', '#p', '#p', '#f1', '#c'])
+        kart = {'factory': '#k', 'wheels': [0] * 4, 'body_factory': '#b', 'wheel_factories': ['#fr', '#fl', '#rr', '#rl']}
+        self.assertEqual(spawn.racer_ids(kart, '#d'), ['#k', '#d', '#b', '#fr', '#fl', '#rr', '#rl'])
 
     def test_spawn_sites_registry_matches_source(self):
         self.assertEqual(spawn.drift(ROOT), [], 'a factory.create call site is not modelled: update SPAWN_SITES / the matching term in tools/riff_capacity/spawn.py')
@@ -240,8 +239,8 @@ class RealProject(unittest.TestCase):
     def test_imani_on_frostfire_brings_her_bones(self):
         terms = {t['term']: t for t in self.good['worlds']['frostfire_run']['terms']}
         imani = terms['racer imani_reed on neo_soul_kart']['counts']
-        self.assertEqual(imani['bones'], 50)
-        self.assertEqual(imani['model'], 10)                                     # driver, body, four wheels, steering, lever, two pedals
+        self.assertEqual(imani['bones'], 65)                                     # 60 of the driver, 5 of the kart (chassis, steering column, two steered hubs, root)
+        self.assertEqual(imani['model'], 6)                                      # driver, body, four wheels
         self.assertGreaterEqual(self.good['worlds']['frostfire_run']['scenarios']['pit']['model'], 300)
 
     def test_oversized_config_has_no_errors_but_the_old_one_reproduces_the_failures(self):

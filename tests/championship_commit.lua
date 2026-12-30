@@ -5,7 +5,7 @@ local profile=require "game.core.progression.profile"
 local manager=require "game.core.championship.manager"
 local complete=require "game.core.results.complete"
 local p=profile.sanitize({})
-local run=assert(manager.start(p,"metal","kira_pulse","headliner"))
+local run=assert(manager.start(p,"metal","daniel_stormforge","headliner"))
 local track=catalog.track(manager.next(run));local world=catalog.world("metal")
 local s=runtime.new(world.config,track.runtime,require("tests.lap_harness").environment(track.runtime),
     {difficulty=run.difficulty,humans={{driver_id=run.driver_id,player_slot=1}},seed=731})
