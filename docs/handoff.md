@@ -335,7 +335,7 @@ Codex / Claude: any change to `PIT`, the gate spans, `pitlane.lua`, the recovery
 
 ### Razorline Riot Polish 3 handoff (2026-10-09)
 
-The Catwalk Cut became a risk / reward shortcut with a jump; read "Shortcut: CATWALK CUT" and "Polish pass 3" in `worlds/razorline-riot.md` first. Things a future
+The Catwalk Cut became a risk / reward shortcut with a jump; read "Shortcut: OVERDRIVE DECK" and "Polish pass 3" in `worlds/razorline-riot.md` first. Things a future
 change must know: the shortcut is described once, in `tools/asset_import/tracks/razorline_cut.py` (`CUT`: stretch positions along the chord from the fork to the merge, deck
 height, ramp, gap, platform, `ai_min_speed`); `razorline_dress_cut.py` places the seven `razor-cut-*` kit modules from the same numbers, so a retune of `CUT` moves deck, ramp and
 dressing together. The safe loop (`DETOUR`, three arcs in `razorline_riot.py`) bulges outward on purpose: the elevated part of the chord must stay 5.7 m clear of the road, and the

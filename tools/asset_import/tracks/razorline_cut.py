@@ -31,7 +31,7 @@ CUT = dict(width=5.8, entry_width=9.0, gate=10.2, mouth=12.0, kink=((15.0, .8), 
            # through the shared first metres never enters the route (no cue, no attempt, no failure). Gate 1 is the mouth, gate 2 the end of the flare, gate 3 the first kink
            # (which stands only 6.9 m from the loop since the kinks were eased to 0.8 m: a kart on the outer lane of the loop could still cross it).
            confirm_gate=4)
-ROUTE_ID = 'catwalk_cut'                          # the stable id (tests, nav pin, results, saves); the section of the lap is still CATWALK CUT
+ROUTE_ID = 'catwalk_cut'                          # the stable id (tests, nav pin, results, saves); the driver sees OVERDRIVE DECK, on the signs and in the section banner
 DISPLAY_NAME = 'OVERDRIVE DECK'                  # what the driver sees for the route (R02-T06): the raised deck with the risk jump
 MERGE_TAIL = 8                # nodes before the merge where the route leaves its straight chord and follows the road (R02-T06): a deck that stays straight meets the right-hand sweeper at 20 degrees
 FLUSH = .025                  # height of the deck over the asphalt where it lies on the road (mouth, kinks, merge)

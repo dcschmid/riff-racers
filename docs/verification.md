@@ -691,7 +691,7 @@ The tree also carries other sessions' uncommitted AI, UI and credits work; every
 
 ## Razorline Riot Polish 3 (2026-10-09)
 
-Shortcut with a risk jump, new crowd and grandstands, Core Pit chains, material lift (see `worlds/razorline-riot.md`, "Shortcut: CATWALK CUT" and "Polish pass 3"). Evidence on this Linux
+Shortcut with a risk jump, new crowd and grandstands, Core Pit chains, material lift (see `worlds/razorline-riot.md`, "Shortcut: OVERDRIVE DECK" and "Polish pass 3"). Evidence on this Linux
 host under Xvfb/llvmpipe (software rendering), bots and a virtual keyboard, never a human. The final chain ran in a clean `git worktree` of `HEAD` plus only the Razorline Polish 3 files
 (another session had uncommitted AI, UI and credits work in the main tree; its files were not part of the evidence). The host load average was 11-17 from other processes.
 

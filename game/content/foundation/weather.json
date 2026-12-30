@@ -721,7 +721,6 @@
     "iron_chorus": [
       {"node": 100, "lateral": 4.5, "radius": 2.32, "aspect": 1.27, "thr": 0.66},
       {"node": 60, "lateral": -4.24, "radius": 2.2, "aspect": 1.62, "thr": 0.76},
-      {"node": 72, "lateral": -3.13, "radius": 3.31, "aspect": 1.89, "thr": 0.81},
       {"node": 106, "lateral": -4.32, "radius": 2.12, "aspect": 1.77, "thr": 0.41},
       {"node": 119, "lateral": 3.44, "radius": 2.82, "aspect": 1.2, "thr": 0.86},
       {"node": 138, "lateral": 3.44, "radius": 3.13, "aspect": 1.55, "thr": 0.61},

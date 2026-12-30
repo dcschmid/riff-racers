@@ -20,7 +20,7 @@ META = dict(id='machine_reign', world_id='metal', laps=3, max_grid_size=12, widt
 SECTIONS = {
     'start': ('START / FINISH', 'The THUNDERFORGE gate over the line, the pit lane beside the start straight'),
     'climb': ('LIGHTNING CLIMB', 'A narrow road up the west flank: rock wall on one side, the gorge on the other'),
-    'bridge': ('BROKEN BRIDGE', 'The Stormwalk Connector: a crosswind and a jump over the collapsed bridge, or the safe road around the gorge'),
+    'bridge': ('STORMWALK', 'The Stormwalk Connector: a crosswind and a jump over the collapsed bridge, or the safe road around the gorge'),
     'cliff': ('CLIFF RUN', 'Wide, fast sweepers along the cliff tops with the forge ahead'),
     'forge': ('THE FORGE', 'Around the furnace hall, or the tight Anvil Passage through it'),
     'drop': ('FORGE DROP', 'The steep run down the east side with the lower track in view'),

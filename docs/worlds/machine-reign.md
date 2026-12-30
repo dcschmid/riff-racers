@@ -13,7 +13,7 @@ was replaced in place; its handover is [../handover-track-4.md](../handover-trac
 | --- | --- | --- | ---: | --- |
 | 1 START / FINISH | `start` | 1-17 | 204 m | the grid straight under the THUNDERFORGE gate (a steel gate with a lit sign on both faces and the bolt emblem), the pit lane running beside it on the driver's right |
 | 2 LIGHTNING CLIMB | `climb` | 18-54 | 279 m | rising and narrower: S-bends up a rock wall (rock on one side, the gorge on the other), guardrails, warning beacons, lightning pylons; `climb_boost` pad |
-| 3 BROKEN BRIDGE | `bridge` | 55-83 | 244 m | the plateau with the gorge: a safe, longer loop or the **Stormwalk Connector**, the jump over the collapsed bridge with a crosswind (see Shortcuts) |
+| 3 STORMWALK | `bridge` | 55-83 | 244 m | the plateau with the gorge: a safe, longer loop or the **Stormwalk Connector**, the jump over the collapsed bridge with a crosswind (see Shortcuts) |
 | 4 CLIFF RUN | `cliff` | 84-109 | 241 m | fast wide curves along the cliff, the whole valley and the forge below as the view; `cliff_boost` pad |
 | 5 THE FORGE | `forge` | 110-133 | 184 m | the forge hall: a portal, ribs and slit walls, crucibles, machines and a lava lake; a readable road through orange light; **Anvil Passage** through the middle; `forge_boost` pad |
 | 6 FORGE DROP | `drop` | 134-157 | 222 m | the steep descent (9.2 %) with the lower track visible below |
@@ -218,7 +218,7 @@ plus 0.25 m. The steam vents, the crucible and the lava lakes stay outside the l
 
 ## The Stormwalk Connector (Sprint 6 T04-T06, 2026-12-24)
 
-Shortcut B. The place and the id (`broken_bridge`, fork at node 56 -> 81, entry gate 7; the route itself starts at node 54 since T04-T15) are the old ones; there is no second route, and the section keeps its name BROKEN BRIDGE. The id stays because tests, telemetry, results and saves use it.
+Shortcut B. The place and the id (`broken_bridge`, fork at node 56 -> 81, entry gate 7; the route itself starts at node 54 since T04-T15) are the old ones; there is no second route, and the section of the lap (id `bridge`) reads STORMWALK since 2026-12-29 (owner decision; BROKEN BRIDGE before). The id stays because tests, telemetry, results and saves use it.
 
 **Why.** The bridge had no risk of its own above 18 m/s: in eight simulated 12-kart races all 417 AI entries came through. A gap that only punishes slow karts is no decision for a fast one.
 
@@ -490,7 +490,6 @@ Acceptance of the whole Sprint 6 Thunderforge work (T04-T00..T15) against the st
 **Known, not changed here.**
 
 * **Fixed on 2026-12-26, see [Ramp edges, shortcut lanes and bay numbers](metal-world-1.md#ramp-edges-shortcut-lanes-and-bay-numbers-2026-12-26).** The front end of a ramp cheek (`track_geometry.ramp_supports`) started where the plank is 0.72 m high and was 1.0 m high itself: a kart that rode up closer than about 1 m to the edge of the plank hit it head-on, up to its full speed (node 187: 4 of the 26 contacts). It was the same on all masonry ramps of World 1.
-* The section banner of nodes 55 to 83 still says BROKEN BRIDGE, the place; the signs name the route STORMWALK.
 * No human has driven the finished track in this pass.
 
 ## Audio

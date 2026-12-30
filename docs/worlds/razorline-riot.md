@@ -49,7 +49,7 @@ A clockwise, pear-shaped lap that starts bottom-left heading north (the HUD show
 | 2 | KNIFE ALLEY | 32-70 | 191 m | 0 | 9 s | six rapid direction changes (r 22-26 m, 14-16 m wide, drift) between riot walls with crowd platforms; chevrons on every flick |
 | 3 | RAZOR BRIDGE | 71-144 | 402 m | 8 m | 16 s | swing north-east, climb to a raised 11-12 m wide steel deck (W-piers every 20 m), a left kink, an S-flick, the 11 m neck under the arches, a right bow, an S-flick and the long descent |
 | 4 | CORE PIT | 145-221 | 401 m | 0 | 17 s | the descent into the pit, a portal, a roof that turns the complex into a tunnel, three hanging-press rows, a left-right squeeze and a closing kink between machine walls |
-| 5 | CATWALK CUT | 222-254 | 154 m | 3 m (route) | 7 s | the safe loop swings out and back in three drifting arcs; the shortcut crosses the infield on a narrow raised deck and jumps a 22 m gap over a machinery pit (route name OVERDRIVE DECK since Sprint 6 R02-T06) |
+| 5 | OVERDRIVE DECK | 222-254 | 154 m | 3 m (route) | 7 s | the safe loop swings out and back in three drifting arcs; the shortcut crosses the infield on a narrow raised deck and jumps a 22 m gap over a machinery pit (route name OVERDRIVE DECK since Sprint 6 R02-T06) |
 | 6 | DRIFTWALL RING | 255-328 | 347 m | 0 | 12 s | three big fast sweepers (r 96-150 m) along the painted driftwall: flow; a shallow loop to the outside with the **Cutline Alley** as its chord (Sprint 6 R02-T05) |
 | 7 | RIOT FINALE | 329-374 | 226 m | 0 | 9 s | a straight, a fast flick, a knife chicane, the last corner and the line |
 | 0 | START GRID | 375-380 | 36 m | 0 | 1 s | grid below the gantry |
@@ -148,7 +148,7 @@ The second Razorline shortcut already existed: the raised steel deck with the ri
 the package describes, so no second route was added (a new one would have repeated route A's or this one's decision). It is a different decision from Cutline Alley: a deck with a jump against a ground corridor with a precise entry, 76 m of road and a mandatory gate between the two windows,
 no node and no gate in common, and no connection to the pit lane (345 m from the nearest pit lane point, the test demands more than 60 m; `tests/razorline_cut.lua` pins all of it).
 
-**Name.** The driver sees **OVERDRIVE DECK** (route name and label, the result entry `catwalk_cut_completion`, the challenge `dive_deep`). The **id stays `catwalk_cut`** (tests, navigation pin, results and saves key on it) and the section of the lap is still CATWALK CUT (owner decision, display name only).
+**Name.** The driver sees **OVERDRIVE DECK** (route name and label, the result entry `catwalk_cut_completion`, the challenge `dive_deep`). The **id stays `catwalk_cut`** (tests, navigation pin, results and saves key on it) and the section of the lap has the same display name (section id `detour`; it read CATWALK CUT until 2026-12-29, owner decision).
 
 **Groove fix.** The overlay keyed the reward `catwalk_cut` while the route's reward key is `catwalk`, so the route paid the world default 22 instead of the documented 18. The key is `catwalk` now (Cutline Alley's `cutline` already matched), and `tests/track_elements.lua` demands a Groove entry under the reward key of every route of all five tracks.
 
@@ -212,7 +212,7 @@ passed through the platform's face and lost only +0.7 s). An abutment (6 x 2.4 x
 loop. It is recessed on purpose. A kart that lands the jump is already up on the deck before its collision sphere can reach the face, so the block cannot touch a good jump. A block at the pit wall did: any wall contact costs speed
 (`controller.contact`), and the 17 m/s arc runs only 0.4 m above the 16.6 m/s one, so no height separated the two (measured: 17 m/s landed at 12-14 m/s).
 
-**Name.** The driver sees **OVERDRIVE DECK** (route name and label, the result entry `catwalk_cut_completion`, the challenge `dive_deep`). The **id stays `catwalk_cut`** (tests, navigation pin, results and saves key on it) and the section of the lap is still CATWALK CUT (owner decision, display name only).
+**Name.** The driver sees **OVERDRIVE DECK** (route name and label, the result entry `catwalk_cut_completion`, the challenge `dive_deep`). The **id stays `catwalk_cut`** (tests, navigation pin, results and saves key on it) and the section of the lap has the same display name (section id `detour`; it read CATWALK CUT until 2026-12-29, owner decision).
 
 **Groove fix.** The overlay keyed the reward `catwalk_cut` while the route's reward key is `catwalk`, so the route paid the world default 22 instead of the documented 18. The key is `catwalk` now (Cutline Alley's `cutline` already matched), and `tests/track_elements.lua` demands a Groove entry under the reward key of every route of all five tracks.
 
@@ -399,7 +399,7 @@ smoke requires (`jumps > 0`) and a risk/reward choice in the first seconds.
 
 **Fixed on 2026-12-26** for all five tracks, see [Ramp edges, shortcut lanes and bay numbers](metal-world-1.md#ramp-edges-shortcut-lanes-and-bay-numbers-2026-12-26). The finding as it was in T08: the steel bodies' cheeks (`rampbody0..3`, 1 m high wall boxes made by the shared `track_geometry.ramp_supports`) are hit head-on by pack karts: 12-13 hits at 20-23 m/s in two 12-kart races (rain, seed 731), always at node 24 on `rampbody2`, the same hotspot `docs/final-race-polish-2.md` names. The cause is lane keeping (a committed AI route skips `nav.ramp_lane`), not the ramps; a cheek taper in the generator would rebake all five tracks, and moving the risk ramp outwards changes the engine-measured free strip pinned by S5-22. Neither was done in T08.
 
-## Shortcut: CATWALK CUT (Polish 3: the risk jump)
+## Shortcut: OVERDRIVE DECK, id `catwalk_cut` (Polish 3: the risk jump)
 
 HAUPTROUTE = SAFE, SHORTCUT = FASTER BUT RISKY. At the fork the safe loop (14 m wide, three drifting arcs, neutral light, burner pylons) swings out
 to the infield and back; the shortcut is a 5.8 m wide `bridge` route (`kind = "bridge"`) that runs straight across between the same two mandatory gates

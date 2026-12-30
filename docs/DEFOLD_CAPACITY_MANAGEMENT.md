@@ -246,6 +246,9 @@ This text is documentation only. Nothing in the tool or in AGENTS.md reads it; e
 ## 12. Known limits and open measurement points
 
 * Pit crew objects, `sound.max_sound_instances`, `particle_fx.max_particle_count` and a full multi-lap race (including Legendary Set's 11 laps, repeated races, the championship hand-over and the podium) were **not** measured in the engine. The static and code analysis covers them as bounds: after the start the only spawn site that runs during a race is the pit service (`pit_service.lua`, capped at two services and deleted again), so lap count does not enter the model.
+* **Pit crew change (Sprint 6 F02, 2026-12-29).** `go.delete` takes effect at the end of the frame, so a crew that leaves still holds its nine models while a new one is created. When the two nearest stops changed in one frame,
+  Razorline Riot reached 409 + 9 = 418 of 416 models and the race ended with a Lua error (one of 75 full engine races, Legendary Set in the rain, at 405 s). `pit_service.lua` now counts the leaving crew until the next frame, so at
+  most two crews exist at any time (`tests/audio_pit.lua`, 600 frames with deferred deletes). Any other code that deletes and creates models in the same frame needs both at once: plan the peak, not the steady state.
 * The presentation world (podium, select) is an upper bound (every factory spawned once), not a measurement.
 * GPU/CPU frame time, Steam Deck behaviour and load time before/after a limit change were not measured; the machine is a Framework laptop (RTX 5070 Laptop under Xvfb), not a Deck.
 * The music-bank model assumes at most two banks loaded at once (`music_banks.lua`); `rig.max_instance_count`'s default is unknown here.

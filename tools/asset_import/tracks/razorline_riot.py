@@ -22,7 +22,7 @@ SECTIONS = {
     'alley': ('KNIFE ALLEY', 'Six rapid direction changes between steel walls and crowd scaffolds'),
     'bridge': ('RAZOR BRIDGE', 'A raised, narrow steel bridge with a kink, a neck and a long descent'),
     'core': ('CORE PIT', 'A dark industrial complex with hanging steel presses'),
-    'detour': ('CATWALK CUT', 'The safe loop around the infield, or a narrow broken catwalk straight across it'),
+    'detour': ('OVERDRIVE DECK', 'The safe loop around the infield, or the narrow Overdrive Deck straight across it'),
     'ring': ('DRIFTWALL RING', 'Big fast sweepers along the high painted driftwall'),
     'finale': ('RIOT FINALE', 'A flick, a knife chicane and the last corner back into the arena'),
 }

@@ -1408,7 +1408,7 @@
       "license": "LicenseRef-Project-Original",
       "source": "Blender master assets/blender/metal/foundry-lane-board.blend, made in the live Blender MCP session (Sprint 6 I01-T05 follow-up) from the project's own shortcut-board master; no third-party geometry",
       "output": "assets/processed/metal/foundry-lane-board.glb",
-      "modifications": "Name board of the Foundry Lane (route amp_cut): the shortcut-board frame and posts, the board raised to 3.4 m (frame 3.8 m), its SHORTCUT letters replaced by FOUNDRY / LANE in the same slanted stroke style (gold), dark board face, orange frame, two orange chevrons; one Surface material with COLOR_0 vertex colours, no textures, 632 triangles, joined into one mesh for export. shortcut-board itself is unchanged; assets/source unchanged."
+      "modifications": "Name board of the Foundry Lane (route amp_cut): the shortcut-board frame and posts, the frame 7.0 to 10.8 m up so that the chase camera passes under it (Sprint 6 F03, before 3.0 to 6.8 m), its SHORTCUT letters replaced by FOUNDRY / LANE in the same slanted stroke style (gold), dark board face, orange frame, two orange chevrons; one Surface material with COLOR_0 vertex colours, no textures, 632 triangles, joined into one mesh for export. shortcut-board itself is unchanged; assets/source unchanged."
     },
     {
       "id": "iron-chorus-iron-leap-board-i01-t07",
@@ -1424,7 +1424,7 @@
       "license": "LicenseRef-Project-Original",
       "source": "Blender master assets/blender/metal/backstage-step-board.blend, made in the live Blender MCP session (Sprint 6 I01-T08) from the project's own foundry-lane-board master; no third-party geometry",
       "output": "assets/processed/metal/backstage-step-board.glb",
-      "modifications": "Name board of the Backstage Step (route backstage_step, jump B of Iron Chorus), spanning the route over its kicker: the foundry-lane-board frame, posts and two orange chevrons kept (8.4 m), its letters replaced by BACKSTAGE (0.8 scale) / STEP in the same slanted stroke style (gold; new strokes for B, A, C, K, S, T, G, E, P), dark board face, orange frame; one Surface material with COLOR_0 vertex colours, no textures, 764 triangles, joined into one mesh for export. foundry-lane-board itself is unchanged; assets/source unchanged."
+      "modifications": "Name board of the Backstage Step (route backstage_step, jump B of Iron Chorus), spanning the route over its kicker: the foundry-lane-board frame, posts and two orange chevrons kept (8.4 m; frame 7.0 to 10.8 m up since Sprint 6 F03), its letters replaced by BACKSTAGE (0.8 scale) / STEP in the same slanted stroke style (gold; new strokes for B, A, C, K, S, T, G, E, P), dark board face, orange frame; one Surface material with COLOR_0 vertex colours, no textures, 764 triangles, joined into one mesh for export. foundry-lane-board itself is unchanged; assets/source unchanged."
     },
     {
       "id": "iron-chorus-pit-stand-deck-i01-t13",

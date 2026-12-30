@@ -40,9 +40,10 @@ class PuddlePlaces(unittest.TestCase):
     def test_no_puddle_on_the_places_that_threw_karts_into_the_wall(self):
         """T04-T01 follow-up, rain races in the real engine (twelve karts, four laps), hard wall hits behind the puddle with it and without it:
         Thunderforge 50 (bend on the climb), 242 (bend of the Thunder Run) and 257 (last bend, six nodes behind `thunder_boost`): 81 in nine races, then 1; 62 (bend of the bridge plateau): 8 in 18 races, then 1 in nine.
-        Iron Chorus 153 (bend on a 7.9 % climb): 13 and four recoveries in nine races, then 0; moved to node 166 it still cost a hit and a recovery."""
+        Iron Chorus 153 (bend on a 7.9 % climb): 13 and four recoveries in nine races, then 0; moved to node 166 it still cost a hit and a recovery.
+        Iron Chorus 72 (Sprint 6 F02, bend after the Hot Stage, full in heavy rain only): 61 hits at nodes 72-76 in fifteen races, then 0."""
         puddles = json.loads((ROOT / 'game/content/foundation/weather.json').read_text())['puddles']
-        for track, gone in (('machine_reign', {50, 62, 161, 219, 242, 257}), ('iron_chorus', {153, 166})):
+        for track, gone in (('machine_reign', {50, 62, 161, 219, 242, 257}), ('iron_chorus', {72, 153, 166})):
             self.assertFalse(gone & {p['node'] for p in puddles[track]}, track)
 
     def test_the_puddle_at_the_end_of_the_forge_drop_stays_on_the_edge(self):

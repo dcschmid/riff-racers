@@ -80,10 +80,18 @@ function M.step(state,session)
     for n=1,math.min(2,#selected) do keep[selected[n].i]=true end
     local sky=session.world.environment.sky
     local fog=vmath.vector4(sky[1],sky[2],sky[3],1)
+    -- go.delete gives a model back at the end of the frame only, so a crew that leaves still counts now. A new one waits a frame for its place: never three crews (27 models) at once.
+    local busy=0
+    for i,v in ipairs(state.entries) do
+        if v.service then
+            busy=busy+1
+            if not keep[i] then M.clear(v) end
+        end
+    end
     for i,v in ipairs(state.entries) do
         local k=session.karts[i]
-        if keep[i] then
-            if not v.service then create(v,k,fog) end
+        if keep[i] and (v.service or busy<2) then
+            if not v.service then create(v,k,fog);busy=busy+1 end
             local s,p=v.service,k.pit
             local serving=p.state=="PIT_SERVICING"
             local t=serving and (p.service or 0) or p.state=="PIT_RELEASE" and 1 or 0
@@ -122,7 +130,7 @@ function M.step(state,session)
             end
             go.set_position(world(base,-1.7,0,2.6),s.chief)
             go.set_rotation(vmath.quat_rotation_y(base.yaw+math.pi*.85),s.chief)
-        elseif v.service then M.clear(v) end
+        end
     end
 end
 return M

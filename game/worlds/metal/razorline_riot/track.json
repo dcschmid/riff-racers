@@ -4347,12 +4347,12 @@
   },
   {
    "id": "detour",
-   "name": "CATWALK CUT",
+   "name": "OVERDRIVE DECK",
    "nodes": [
     222,
     254
    ],
-   "idea": "The safe loop around the infield, or a narrow broken catwalk straight across it"
+   "idea": "The safe loop around the infield, or the narrow Overdrive Deck straight across it"
   },
   {
    "id": "ring",

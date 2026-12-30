@@ -129,7 +129,7 @@ too (`tests/test_track_elements_engine_routes.py`). Evidence: `REPORTS/I01_T15_e
 ## Surfaces, weather and readability (Sprint 6 I01-T14, 2026-12-14)
 
 Iron Chorus has no `grip_zones`. What changes grip under a kart: the weather road (rain ladder: clear to heavy rain, the storm scenario; no snow, no night),
-standing water (11 puddles, aquaplaning above 17 m/s), the Hot Grates (`hot_grate_1/2`) and the Forge Grate (`forge_grate`) while they are live, the pit lane pace and the tyre set
+standing water (10 puddles, aquaplaning above 17 m/s), the Hot Grates (`hot_grate_1/2`) and the Forge Grate (`forge_grate`) while they are live, the pit lane pace and the tyre set
 ([grip contract](../grip-contract.md)). Steel decks, ramps, bridges, conveyors and pads change sound and look, not grip.
 
 Two puddles stood where the puddle planner keeps the road clear, because later packages put hazards on them: node 160 in the Scaffold Sweep window (I01-T11) and node 315 in the
@@ -137,6 +137,9 @@ Resonance Hammer window (I01-T09), aquaplaning on top of a hazard. Node 315 move
 dropped (no other node of the lap passes the planner's rules). `weather_content.py` now fails on a puddle on a kept-clear node (`tests/test_puddle_places.py`).
 The puddle at node 153 is gone too (Sprint 6 T04-T01 follow-up, 2026-12-24): it lay in the bend of the ramp on a 7.9 % slope, the planner allows 7 %. Nine rain races in the engine (twelve karts, four laps): 13 hard
 wall hits and four recoveries behind it, none without it. The one legal place left (node 166, before the Scaffold Sweeps) still cost a hit and a recovery, so it was dropped, not moved. `weather_content.py` now checks the slope as well.
+The puddle at node 72 is gone too (Sprint 6 F02, 2026-12-29): it filled in heavy rain only and lay on the outside of a bend the field takes at 26 m/s. The same fifteen races in the engine (twelve karts, 3 to 11 laps, dry, rain,
+heavy rain): 61 hard wall hits at nodes 72-76 with it, none without it. All hard hits of the track fell from 140 to 103, those of 12 m/s and more from 72 to 29. The bends at nodes 228-233, 300-311 and 330-335 counted 41 instead of
+19 in the same races (rain; no change there, open).
 In heavy rain the hazard warnings change at least as many pixels as on a dry road (`warning_shots.py --weather heavy_rain`); a filled puddle reads as a mirror (HIGH) or a lighter
 patch (LOW) about 25 m ahead. Evidence: `REPORTS/I01_T14_evidence/`.
 
@@ -324,7 +327,7 @@ and a long flat S back onto the road (no kink over 10 degrees). The trench is a 
 ground walls beside the airborne legs and an end wall across the trench under the platform's face (`track_geometry.route_walls`:
 the karts' ground model does not stop a kart under a deck more than 1 m above it, so the face is a wall). The main barrier opens
 on the right along nodes 243-247 and 250-254; the route's walls are the run-off edge of the twist's first bend there. A BACKSTAGE STEP name
-board (`backstage-step-board`) spans the route 1 m up the kicker (posts on the route walls, 3 m over the deck), and two SHORTCUT
+board (`backstage-step-board`) spans the route 1 m up the kicker (posts on the route walls, 7 m over the deck: the chase camera follows 4.9 m above the kart and passes under it), and two SHORTCUT
 boards stand before the fork.
 
 Gate 13 used to stand inside the twist; it moved to a place 12.6 m before the fork (node 239 today), so every other gate and the 18
@@ -407,7 +410,7 @@ asked for a curvy corridor instead, more AI risk, the in-game name and better lo
   scaled by 3 because a slip compounds in a chain of bends. An overdrive runs toward the outside of the bend ahead. Every other route keeps the
   exact line. No new AI: the same mistakes, only no longer swallowed by the route follower.
 - **Name and look.** Route name and HUD label `FOUNDRY LANE`, results entry "Foundry Lane". A `foundry-lane-board` (new master,
-  made from `shortcut-board`) spans the corridor at the first kink, its posts on the wall joints (3 m clear). An `amp-rack-tower` stands
+  made from `shortcut-board`) spans the corridor at the first kink, its posts on the wall joints (7 m clear since F03: at 3 m the chase camera ran through the board and lost the kart for a third of a second). An `amp-rack-tower` stands
   behind the outside wall of each S bend with its lit front to the lane (`foundry_lane()` in `iron_chorus_dress.py`, no
   collision boxes), and a forge-orange light pool hangs over the middle of the S.
 

@@ -6,7 +6,7 @@
 -- so a lap through the lane counts exactly like a lap on the racing line.
 local util=require "game.core.math"
 local M={}
-M.APPROACH,M.DEPART=12,6    -- nodes of racing line before the lane entry and after the exit that the AI pit line includes
+M.APPROACH,M.DEPART,M.EASE=12,6,3    -- nodes of racing line before the lane entry and after the exit that the AI pit line includes
 M.EDGE=.7      -- metres of tolerance at the polygon edge: the corner wedges of an arc between two segments stay road
 function M.prepare(track)
     local pit=track.pitlane
@@ -42,11 +42,16 @@ function M.prepare(track)
     for i=1,#route_points-1 do approach=approach+math.sqrt((route_points[i+1].x-route_points[i].x)^2+(route_points[i+1].z-route_points[i].z)^2) end
     approach=approach+math.sqrt((pit.points[1].x-route_points[#route_points].x)^2+(pit.points[1].z-route_points[#route_points].z)^2)
     for _,p in ipairs(pit.points) do route_points[#route_points+1]={x=p.x,z=p.z,speed=p.speed} end
-    local last=pit.exit_node
+    -- The lane ends beside the racing line (4 m on every track). The way back leads over in a curve of M.EASE nodes: aimed at the middle of the very next node it was a kink of 30 degrees, the kart swung
+    -- 2.5 m past the middle and, on Razorline Riot, into the ramp 18 m behind the exit after every stop (Sprint 6 F02).
+    local last,out,tail=pit.exit_node,points[pit.exit_node],pit.points[#pit.points]
+    local side=(tail.x-out.x)*math.cos(out.yaw or 0)-(tail.z-out.z)*math.sin(out.yaw or 0)
     for k=1,M.DEPART do
         local i=(pit.exit_node+k-1)%count+1
         local p=points[i]
-        route_points[#route_points+1]={x=p.x,z=p.z,speed=math.min(p.speed,pit.points[#pit.points].speed+(p.speed-pit.points[#pit.points].speed)*k/M.DEPART)}
+        local w=math.max(0,1-k/M.EASE)
+        w=side*w*w*(3-2*w)
+        route_points[#route_points+1]={x=p.x+math.cos(p.yaw or 0)*w,z=p.z-math.sin(p.yaw or 0)*w,speed=math.min(p.speed,pit.points[#pit.points].speed+(p.speed-pit.points[#pit.points].speed)*k/M.DEPART)}
         last=i
     end
     local route={id=pit.id,kind="pit",points=route_points,width=pit.width,node=first,exit_node=last,lane_offset=approach,ai_path={}}

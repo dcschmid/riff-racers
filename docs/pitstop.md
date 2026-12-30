@@ -262,3 +262,14 @@ points, the entry and exit nodes and the gate spans are the same on all tracks. 
 **The wall modules follow the corner.** The visible pit wall is a row of straight 6 m modules, the collision follows `pitlane.walls`. A module turned like the line at its middle stuck out where the line turns a corner: up to 0.87 m in the old data
 (Machine Reign), and with the new funnel two modules (Frostfire `pit_wall_38`, Cathedral `pit_wall_83`) stood up to 1 m beside their collision. `pit_dress.wall_modules` puts a module with a corner of more than 8 degrees inside it on the chord; the ends now lie at
 most 0.38 m beside the line on all five tracks. `tests/test_pitlane.py` holds the limit (0.45 m). Used by all five `*_dress_pit.py`.
+
+## The way out of the lane is a curve, and a leaving crew still counts (Sprint 6 F02, 2026-12-29)
+
+Two faults that only showed in 75 full engine races (five tracks, five race lengths, dry / wet / worst weather, twelve karts). The lane data and the pit machine are not touched.
+
+* **Exit line** (`pitlane.lua`, `M.EASE=3`). The lane ends 4 m beside the racing line. The AI line (`pit.ai_route`, also the tail of every bay route) aimed at the middle of the very next node: a kink of up to 28 degrees at 20 m/s. The
+  kart swung 2.5 m past the middle on every track; on Razorline Riot the foot of the risk ramp stands there, 18 m behind the exit. 71 hard hits in fifteen races, after nearly every stop, 24 -> 13 m/s. The departure nodes now
+  carry a share of the 4 m that fades out over three nodes (smoothstep): the kart reaches at most 1.4 m past the middle, the free strip between the ramps is 4.6 m wide. The same races again: no hit. Longer fades (4, 5 nodes)
+  were tried and lead the kart into the left ramp instead. A player is not affected, the line is the AI's only. `tests/pit_bay_route.lua` holds the kink (0.33 rad) and the distance to every ramp behind an exit.
+* **Crew change** (`pit_service.lua`). `go.delete` works at the end of the frame, so a crew that left and a crew that came in the same frame stood there together with the second one: three crews, 418 of 416 models on Razorline Riot,
+  a Lua error in the race loop and the end of the race. A crew that leaves now counts until the next frame, the new one comes one frame later. See `DEFOLD_CAPACITY_MANAGEMENT.md` section 12.

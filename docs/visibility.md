@@ -26,6 +26,12 @@ Colour may add to a signal, never be the only carrier. Brightness, shape, moveme
 | Ice that the weather forms in snow (Frostfire Run) | it forms only on the painted ice of the zones above, so the same signs and floes announce it (F05-T14, `tests/frostfire_surfaces.lua`); the HUD says `ICE` while the kart is on it |
 | Edge lines in snow (Frostfire Run) | a dark strip without snow runs along the inside of both lines (`palette.edge_bed`, F05-T14), so orange and ice blue keep a dark neighbour on a white road |
 
+## Signs over the road
+
+The chase camera follows 4.9 m above the kart (`game/core/camera/chase.lua`), more behind a jump. A sign or board that hangs across a road or a route therefore has its lower
+edge at least **7 m** up. Room for the kart is not enough: two boards of Iron Chorus at 3 m filled the picture and hid the kart for a third of a second (Sprint 6 F03).
+Checked on all five tracks: `tests/test_camera_clearance.py` (no single prop covers more than 75 % of the picture; arches and tunnels stay below 55 %).
+
 ## Warm and cool
 
 Warm (orange, gold, red): fire jets, braziers, hazard fields, warning lamps, the stronger ember boost pads. Cool (cyan, blue): boost pads, ice, route lines.

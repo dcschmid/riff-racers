@@ -262,6 +262,33 @@ do
     end
     check(shown>=200 and hidden>=3000,"the random scenes hold both: "..shown.." services in the picture, "..hidden.." karts without a crew ("..compared.." compared)")
     check(coop>=200,"and a good share of them are co-op scenes ("..coop..")")
+    -- The change of crews (Sprint 6 F02): go.delete gives a model back only at the end of the frame, and Razorline Riot has room for two crews (18 models), not for three. In a race of eleven laps in the rain the
+    -- crew of a nearer kart was made in the frame in which the old one left: 418 models at a limit of 416, and the script of the race stopped. So the models alive are counted as the engine counts them.
+    local alive,dying,most,swaps=0,0,0,0
+    factory.create=function() created=created+1;alive=alive+1;most=math.max(most,alive);return created end
+    go.delete=function() dying=dying+1 end
+    local karts,entries={},{}
+    for i=1,12 do
+        karts[i]={x=i*8,z=0,y=.28,yaw=0,vx=0,vz=0,pit={state="PIT_SERVICING",bay=i,stop=0,s=0,service=.4,duration=3}}
+        entries[i]={wheels={1,2,3,4},wheel_factories={"a","b","c","d"},anchors={{-.9,.3,1.2},{.9,.3,1.2},{-.9,.3,-1.2},{.9,.3,-1.2}},kart_scale=1,compound="dry"}
+    end
+    local session={karts=karts,pit={anchors={bays={}}},track={pitlane={segments={}}},world={environment={sky={.1,.2,.3}}}}
+    local before={}
+    for frame=1,600 do
+        if frame%5==0 then for i=2,12 do karts[i].x=karts[1].x+rnd()*85 end end          -- the field moves: other karts are the nearest now
+        service.step({entries=entries},session)
+        alive=alive-dying;dying=0
+        local expect,right=pit.visible(session),true
+        for i=1,12 do
+            if expect[i] and not before[i] and frame>1 then swaps=swaps+1 end
+            before[i]=expect[i]
+            check(expect[i] or not entries[i].service,"frame "..frame..": kart "..i.." has a crew that the rule does not name")
+            right=right and (entries[i].service~=nil)==(expect[i]~=nil)
+        end
+        if frame%5>0 then check(right,"frame "..frame..": one frame after a change the crews are the ones of the rule") end
+    end
+    check(swaps>=80,"the scene changes its crews often ("..swaps.." times)")
+    check(most==18,"never more than two crews are alive, also in the frame of a change (most "..most.." models, two crews are 18)")
     go=real_go;package.loaded["game.core.racers.pit_service"]=nil
 end
 

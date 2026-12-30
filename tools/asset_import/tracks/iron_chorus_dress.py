@@ -200,7 +200,7 @@ def route_frame(route, u):
 
 def foundry_lane(P, cut):
     """Sprint 6 I01-T05: the FOUNDRY LANE (route amp_cut) dressing. A name board spans the corridor where the first leg ends (posts on the walls,
-    3 m clearance), and an amp rack tower stands behind the outside wall of each bend of the S with its lit front to the lane, so the
+    7 m clearance: the chase camera follows 4.9 m above the kart and has to pass under it), and an amp rack tower stands behind the outside wall of each bend of the S with its lit front to the lane, so the
     turns read from far and a kart running wide sees what it would hit. No collision boxes: the towers stand behind the corridor walls."""
     pts = cut['points']
     a, b, c = pts[0], pts[1], pts[2]
@@ -238,7 +238,7 @@ def foundry_lane(P, cut):
 
 
 def backstage_step_board(P, step):
-    """Sprint 6 I01-T08: the BACKSTAGE STEP name board spans the route 1 m up the kicker (its posts on the route walls, 3 m over the deck, both walls
+    """Sprint 6 I01-T08: the BACKSTAGE STEP name board spans the route 1 m up the kicker (its posts on the route walls, 7 m over the deck for the chase camera, both walls
     stand there), facing the karts that take the fork: the chevrons on it point up, the jump follows."""
     a, b = step['points'][3], step['points'][4]                 # the kicker leg (iron_chorus.BACKSTAGE_STEP_M: s 21.5 -> 24.5)
     t = 1/3
