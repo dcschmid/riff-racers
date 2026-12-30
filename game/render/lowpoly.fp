@@ -327,6 +327,8 @@ void main() {
         // Without the full mirror the sheen stays (a wet road that turns black is not readable): flat horizon colour, no zenith, glints or rings.
         float amount = (.12 + .88 * fres) * gloss * wet_here * road_mask * (1.0 - coat) * (1.0 - occlusion) * mix(.75, 1.0, refl_on);
         color += env * amount;
+        // PERFORMANCE and LOW have no pool glint on standing water: lift the puddle itself with the flat horizon colour, so it is still a lighter patch on dark asphalt.
+        color += min(env * .6, vec3(.22)) * (puddle * wet_here * road_mask * (1.0 - coat) * (1.0 - occlusion) * (1.0 - refl_on));
         float glint = pow(max(dot(refl, l), 0.0), mix(70.0, 420.0, puddle)) * smoothstep(-.1, .25, l.y) * (1.0 - weather_b.y * .65);
         color += key_color.rgb * glint * wet_here * road_mask * (.8 + 1.6 * puddle) * (1.0 - occlusion) * refl_on;
         color += min(pool_spec, vec3(.6)) * wet_here * road_mask * (.9 + 1.8 * puddle) * (1.0 - occlusion);

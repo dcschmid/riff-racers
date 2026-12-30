@@ -20,6 +20,18 @@ PIER_R = 70.0                    # broken piers inside the bend
 RUIN_R = 128.0                   # the broken end of the wall: low piers where the bays stop (south of the sight line to the statue)
 STATUE_AHEAD = 205.0             # metres east of the apex, on the sight line of the sweep
 STATUE_SCALE = 1.6
+STAGE_R = 62.0                   # the choir stage stands inside the bend at the apex, front towards the road (22 m from the road edge: more than a road width)
+NICHE_DEGREES = (-38.0, -28.0, 28.0, 38.0)   # speaker niches on the same ring, either side of the stage
+NICHE_SCALE = 1.3
+
+
+def stage(P, cx, cz):
+    """C03-T03: the choir stage (`cath-choir-stage`: stone deck with steps, three gothic niches with speaker stacks and stained-glass heads, a choir-gallery arcade with a crenellated parapet, an iron lighting
+    traverse with candle-gold lenses) and four freestanding speaker niches. Props only: nothing stands on or beside the road, so none carries a collider. The stage is placed before the piers, which keep out of its footprint."""
+    P.put('choir_stage', 'cath-choir-stage', cx, cz + STAGE_R, 0.0, y=0)
+    for k, deg in enumerate(NICHE_DEGREES):
+        a = math.radians(deg)
+        P.put('speaker_niche', 'cath-speaker-niche', cx + STAGE_R * math.sin(a), cz + STAGE_R * math.cos(a), a, y=0, scale=[NICHE_SCALE] * 3)
 
 
 def apse(P, ctx):
@@ -27,6 +39,7 @@ def apse(P, ctx):
     cz -= 6.0
     # the guardian faces the road (west): the driver meets its front from the apex on
     P.put('apse_statue', 'cath-statue', cx + STATUE_AHEAD, cz + R + 12.0, -math.pi / 2, y=0, scale=[STATUE_SCALE] * 3, claim=True)
+    stage(P, cx, cz)
     variants = ('cath-apse-bay-a', 'cath-apse-bay-b', 'cath-apse-bay-a', 'cath-apse-bay-c')
     for k in range(BAY_COUNT):
         deg = (k - (BAY_COUNT - 1) / 2) * BAY_STEP

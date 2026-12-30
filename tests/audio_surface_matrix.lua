@@ -33,7 +33,7 @@ local lines=require "game.core.weather.lines"
 local gameplay=require "game.core.weather.gameplay"
 local events=require "game.core.audio.events"
 local IDS={"iron_chorus","razorline_riot","cathedral_of_ash","machine_reign","frostfire_run"}
-local METAL_ROUTES={iron_chorus=0,razorline_riot=1,cathedral_of_ash=0,machine_reign=2,frostfire_run=1}        -- the audio worlds' `metal_routes` (tests/track_material.lua pins the same numbers)
+local METAL_ROUTES={iron_chorus=0,razorline_riot=2,cathedral_of_ash=0,machine_reign=2,frostfire_run=1}        -- the audio worlds' `metal_routes` (tests/track_material.lua pins the same numbers)
 
 -- 1. the pure rules ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 local ALL={material.ASPHALT,material.PIT,material.ROUTE,material.METAL,material.KERB,material.DECK,material.GROUND}

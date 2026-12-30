@@ -34,13 +34,14 @@ end
 local pers = {risk = .5, patience = .3, stubborn = .3, composure = .5}
 local function decide(s, id, who) return strategy.evaluate(s, id or 6, s.karts[id or 6], s.ai[id or 6], who or pers) end
 
--- 1. the lane loss the strategy believes is the loss the lane costs: measured 12.8 to 16.0 s (visit time minus the same distance at racing pace, 21 stops on 5 tracks and
---    2 race seeds; the lap times of the same stops lose 14.7 s on average). The authored estimate was 24 to 30 s, 10 to 15 s too much, until a driver had stopped twice.
-for track, measured in pairs({iron_chorus = 14.0, razorline_riot = 15.0, cathedral_of_ash = 15.0, machine_reign = 14.0, frostfire_run = 14.5}) do
-    check(T.pit_loss[track] and math.abs(T.pit_loss[track] - measured) <= 2, track .. ": the authored loss is within 2 s of the measured one: " .. tostring(T.pit_loss[track]))
-    check(T.pit_loss[track] >= 12.5 and T.pit_loss[track] <= 16.5, track .. ": inside the band the five lanes measured")
+-- 1. the lane loss the strategy believes is the loss the lane costs (visit time minus the same distance at racing pace). Measured again on 2026-12-23 with the pit lanes of that day
+--    (`pit_tactics_probe.lua loss`, three stops each at race seeds 731 and 735): Iron 16.4 to 17.5 s, Razorline 20.8 to 22.8, Cathedral 21.4 to 22.5, Machine Reign 17.4 to 18.6,
+--    Frostfire 17.6 to 18.5. The values of Sprint 5 S5-18 (14 to 15 s) were 3 to 7 s too low by then; the estimates before that (24 to 30 s) were too high.
+for track, measured in pairs({iron_chorus = 17.0, razorline_riot = 21.4, cathedral_of_ash = 22.0, machine_reign = 18.0, frostfire_run = 18.2}) do
+    check(T.pit_loss[track] and math.abs(T.pit_loss[track] - measured) <= 1, track .. ": the authored loss is within 1 s of the measured one: " .. tostring(T.pit_loss[track]))
+    check(T.pit_loss[track] >= 16 and T.pit_loss[track] <= 23, track .. ": inside the band the five lanes measured")
 end
-check(T.pit_loss_default >= 12.5 and T.pit_loss_default <= 16.5, "a track without an authored value starts inside the measured band")
+check(T.pit_loss_default >= 16 and T.pit_loss_default <= 23, "a track without an authored value starts inside the measured band")
 local s = field()
 local believed = rejoin.loss(s)
 for _ = 1, 3 do rejoin.learn(s, 14.1 + 208 / (3600 / 88), 208) end         -- three real stops: lane seconds of a 208 m lane at the pace of an 88 s lap

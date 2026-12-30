@@ -395,7 +395,7 @@ if not SKIP_REAL_LAP then
         total.jumps=total.jumps+ev.jump;total.lands=total.lands+ev.land
         audio.detach("race")
     end
-    check(total.jumps>=3 and total.lands==total.jumps,"the five laps hold real jumps ("..total.jumps..")")
+    check(total.jumps>=2 and total.lands==total.jumps,"the five laps hold real jumps ("..total.jumps..")")          -- 2 since F05-T08: beside the narrow ramp of the Glacier Shelf Hop lies flat road, and the pilot of this test takes it
     -- the AI field on two tracks: every kart jumps and lands; what the player hears of the rivals stays inside the budget
     local field={jump=0,land=0,heard=0}      -- S5-05: the floors (5 jumps and landings, one heard rival cue) are totals of the two tracks now: one 60 s trace of one track holds only a few jumps (Cathedral: 6)
     for _,id in ipairs({"razorline_riot","cathedral_of_ash"}) do
@@ -425,7 +425,9 @@ if not SKIP_REAL_LAP then
         if TRACE then print(string.format("%-17s FIELD 60 s: %d jumps and %d landings by all karts (own %d/%d) -> player's cues %d, rivals heard %d (held %d, far %d), most in one second %d",id,ev.jump,ev.land,ev.own_jump,ev.own_land,own_cues,rivals.heard,rivals.held,rivals.far,burst)) end
         check(ev.jump>=1 and ev.land>=1,id..": the field jumps ("..ev.jump.."/"..ev.land..")")
         field.jump,field.land=field.jump+ev.jump,field.land+ev.land
-        check(own_cues==ev.own_jump+ev.own_land,id..": the player's cues are the player's events ("..own_cues.." for "..ev.own_jump.."+"..ev.own_land..")")
+        -- an edge hop is an event without a cue by design (dropped; see the unit scenarios above): C03-T15 moved the Crypt Passage and driver 1 now makes two of its 0.02 s hops at the kinks, as the other drivers always did
+        local silent=own.air.dropped+own.air.debounced
+        check(own_cues==ev.own_jump+ev.own_land-silent,id..": the player's cues are the player's events ("..own_cues.." for "..ev.own_jump.."+"..ev.own_land..", "..silent.." silent hops)")
         check(rivals.heard==#heard and rivals.heard+rivals.held+rivals.far<=ev.jump+ev.land-ev.own_jump-ev.own_land,id..": the rivals' cues are counted ("..rivals.heard.." heard)")
         check(burst<=air.BUDGET,id..": never more than the budget of rival cues in a second ("..burst..")")
         field.heard=field.heard+rivals.heard

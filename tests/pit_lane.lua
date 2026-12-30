@@ -166,4 +166,25 @@ do
     run(s,60,nil,function() return #s.pit_log==2 and k.pit.state=="RACING" and s.pit_log[2].merged_at end)
     check(#s.pit_log==2 and s.fitted[1]==2,"the second stop is a new visit with its own service ("..tostring(s.fitted[1])..")")
 end
+
+-- 8. Asked on the start straight, where the lane's exit comes back on to the road (Sprint 6 T04-T16): the exit leaves the racer alone, the request waits for the next entry.
+-- Before, the lane took it past the bays: the whole ladder in one second, the kart stopped on the racing line, the request gone (7 to 8 of 11 racers on each of the five tracks).
+for _,who in ipairs({"human","ai"}) do
+    for _,x in ipairs({182,205,230}) do
+        local track=lane()
+        track.length,track.points[35].distance=2000,1000
+        local s=session(track,1)
+        local k=s.karts[1]
+        s.participants[1].type=who
+        k.x,k.track_distance=x,1200
+        manager.request(s,1,k)
+        local slowest,seen=15,{}
+        run(s,(245-x)/15,function(_,st) seen[st]=true;slowest=math.min(slowest,k.speed) end)
+        check(k.x>240 and slowest==15,who.." asks at "..x.." m: the exit does not slow it down ("..slowest..")")
+        check(k.pit.state=="PIT_REQUESTED" and not seen.PIT_ENTRY and #s.pit_log==0,who.." asks at "..x.." m: the request stays open, no visit is counted ("..k.pit.state..")")
+        k.x,k.speed,k.track_distance=-30,15,980
+        run(s,60,nil,function() return k.pit.state=="RACING" end)
+        check(#s.pit_log==1 and s.pit_log[1].merged_at and s.fitted[1]==1,who.." asks at "..x.." m: the next entry serves it once")
+    end
+end
 print("PIT LANE PASS: "..count.." assertions")

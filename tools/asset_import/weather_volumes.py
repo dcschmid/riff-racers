@@ -10,7 +10,7 @@ Vertex layout (GLB, one primitive, one material named "Weather"):
   TEXCOORD_0 the corner mapped to 0..1 (u, v)
   COLOR_0    r, g, b, a = random numbers r1..r4 of the quad (all four corners agree)
 
-Output (beneath assets/processed/weather/): wx_rain.glb, wx_snow.glb, wx_spray.glb, wx_burst.glb. Deterministic: the same script always writes the same bytes.
+Output (beneath assets/processed/weather/): wx_rain.glb, wx_snow.glb, wx_spray.glb, wx_burst.glb, wx_steam.glb, wx_spindrift.glb, wx_cinders.glb. Deterministic: the same script always writes the same bytes.
 
 The spray meshes use TEXCOORD_0 as an index instead of a corner: wx_spray = (kart 0..11, wheel 0..3), wx_burst = (event slot 0..7, droplet number); the corner is
 then the sign pair of POSITION.xy (the vertex program derives the quad coordinates from it).
@@ -27,7 +27,16 @@ RAIN_STREAKS = 6144
 SNOW_FLAKES = 5120
 KARTS, WHEELS, PER_WHEEL = 12, 4, 40          # wheel spray: particles per wheel (steady emission, the vertex program ages them)
 BURSTS, PER_BURST = 8, 56                     # puddle splashes: event slots and droplets per splash
+STEAM_WISPS, STEAM_PUFFS = 32, 128            # a steam vent (Sprint 6 T04-T10), per nozzle: wisps of the warning and puffs of the blast
+STEAM_NOZZLES = (-3.0, 3.0)                   # where the nozzles stand (x in the frame of tf-vent-stack), the field is 12 m long and ends 9.7 m from the origin
+STEAM_BOX = ((-8.0, 0.0, 1.0), (8.0, 6.5, 21.0))      # everything a puff can reach: the culling box of the mesh
 
+DRIFT_SNAKES, DRIFT_STREAKS, DRIFT_PUFFS = 90, 380, 120         # the gust of the Ice Bridge Winds (Sprint 6 F05-T10): snow that creeps over the deck while it warns, streaks and torn clouds of the blast
+DRIFT_LENGTH = 12.0                           # metres of the deck it blows over (the length of the hazard), centred on the origin of ff-wind-field
+DRIFT_BOX = ((-3.0, -6.0, -8.0), (11.0, 4.0, 8.0))          # everything a flake can reach: the culling box of the mesh
+CINDER_SNAKES, CINDER_EMBERS, CINDER_PUFFS = 90, 150, 190       # the gust of the Cinder Drifts (Sprint 6 F05-T12): ash that trickles over the shoulder while it warns, embers and torn clouds of ash of the blast
+CINDER_LENGTH, CINDER_WALL = 16.0, -4.5       # metres of the road it blows over (the length of the hazard) and where the barrier stands (x); the frame has its origin in the middle of ff-cinder-bed, +x into the road
+CINDER_BOX = ((-7.0, -1.0, -9.5), (8.5, 5.0, 9.5))
 
 def glb(positions, uvs, colors, indices, material='Weather'):
     """Minimal binary glTF 2.0: one mesh, one triangle primitive, float attributes, 16-bit indices."""
@@ -99,6 +108,67 @@ def indexed(groups, per_group, seed, wheels=None):
     return positions, uvs, colors, indices
 
 
+def steam(seed):
+    """The puffs of a steam vent (game/render/steam.vp): POSITION = where a puff of the blast comes to rest (y = 0: a wisp of the warning), TEXCOORD_0 = the corner sign, COLOR_0 = r1..r4. Two empty quads span the box."""
+    rnd = random.Random(seed)
+    positions, uvs, colors, indices = [], [], [], []
+
+    def quad(place, r, corners=((-1, -1), (1, -1), (1, 1), (-1, 1))):
+        base = len(positions)
+        for corner in corners:
+            positions.append(place)
+            uvs.append(corner)
+            colors.append(tuple(r))
+        indices.extend([base, base + 1, base + 2, base, base + 2, base + 3])
+    for corner in STEAM_BOX:
+        quad(corner, (0, 0, 0, 0), ((0, 0),) * 4)
+    for x in STEAM_NOZZLES:
+        for i in range(STEAM_WISPS):
+            quad((x, 0.0, 2.5), [(i + rnd.random()) / STEAM_WISPS, rnd.random(), rnd.random(), rnd.random()])
+        order = list(range(STEAM_PUFFS))
+        rnd.shuffle(order)
+        for i, k in enumerate(order):
+            far = ((k + rnd.random()) / STEAM_PUFFS) ** .72                  # more puffs at the far edge of the field: it is wider there and it is the line a driver must see
+            z = 3.4 + 6.0 * far
+            across = (i * .618034 + rnd.random() * .1) % 1 * 2 - 1
+            quad((x + across * (1.3 + 1.6 * far), .38 + .42 * rnd.random(), z), [(i + rnd.random()) / STEAM_PUFFS, rnd.random(), rnd.random(), rnd.random()])
+    return positions, uvs, colors, indices
+
+
+def gust(seed, box, length, snakes, streaks, puffs, creep, blast, height):
+    """A blown gust (game/render/gust.glsl): POSITION = where a flake is born (x with the wind, y over the road, 0 = what creeps while it warns, z along it), TEXCOORD_0 = the corner sign, COLOR_0 = r1..r4
+    (r2 < 0.2: a torn cloud instead of a streak). `creep` and `blast` = (first x, width) of the strips they are born in, `height` = (lowest, range). Two empty quads span the box."""
+    rnd = random.Random(seed)
+    positions, uvs, colors, indices = [], [], [], []
+
+    def quad(place, r, corners=((-1, -1), (1, -1), (1, 1), (-1, 1))):
+        base = len(positions)
+        for corner in corners:
+            positions.append(place)
+            uvs.append(corner)
+            colors.append(tuple(r))
+        indices.extend([base, base + 1, base + 2, base, base + 2, base + 3])
+    for corner in box:
+        quad(corner, (0, 0, 0, 0), ((0, 0),) * 4)
+    for count, kind in ((snakes, 'snake'), (streaks, 'streak'), (puffs, 'puff')):
+        for i in range(count):
+            z = (((i * .618034) % 1 + rnd.random() * .06) % 1 - .5) * (length - .6)
+            r2 = rnd.random() * .19 if kind == 'puff' else .21 + .79 * rnd.random()
+            born = (creep[0] + creep[1] * rnd.random(), 0.0, z) if kind == 'snake' else (blast[0] + blast[1] * rnd.random(), height[0] + height[1] * rnd.random() ** 1.5, z)
+            quad(born, [(i + rnd.random()) / count, r2, rnd.random(), rnd.random()])
+    return positions, uvs, colors, indices
+
+
+def spindrift(seed):
+    """The blown snow of the Ice Bridge Winds: x across the deck to the lee."""
+    return gust(seed, DRIFT_BOX, DRIFT_LENGTH, DRIFT_SNAKES, DRIFT_STREAKS, DRIFT_PUFFS, (.3, 2.2), (-.7, 1.5), (.25, 1.75))
+
+
+def cinders(seed):
+    """The embers and the ash of the Cinder Drifts: x from the barrier into the road."""
+    return gust(seed, CINDER_BOX, CINDER_LENGTH, CINDER_SNAKES, CINDER_EMBERS, CINDER_PUFFS, (CINDER_WALL + .1, .9), (CINDER_WALL - .9, 1.8), (.25, 1.6))
+
+
 def build():
     # rain: a streak is a thin strip, x = side (-1, +1), y = 0 at the head and 1 at the tail
     rain = quads(RAIN_STREAKS, 20261018, [(-1, 0, 0, 0), (1, 0, 1, 0), (1, 1, 1, 1), (-1, 1, 0, 1)])
@@ -106,7 +176,9 @@ def build():
     snow = quads(SNOW_FLAKES, 20261019, [(-1, -1, 0, 0), (1, -1, 1, 0), (1, 1, 1, 1), (-1, 1, 0, 1)])
     spray = indexed(KARTS, PER_WHEEL, 20261020, wheels=WHEELS)
     burst = indexed(BURSTS, PER_BURST, 20261021)
-    return {'wx_rain.glb': glb(*rain), 'wx_snow.glb': glb(*snow), 'wx_spray.glb': glb(*spray), 'wx_burst.glb': glb(*burst)}
+    return {'wx_rain.glb': glb(*rain), 'wx_snow.glb': glb(*snow), 'wx_spray.glb': glb(*spray), 'wx_burst.glb': glb(*burst),
+            'wx_steam.glb': glb(*steam(20261225), material='Surface'), 'wx_spindrift.glb': glb(*spindrift(20261228), material='Surface'),
+            'wx_cinders.glb': glb(*cinders(20261229), material='Surface')}
 
 
 def main():

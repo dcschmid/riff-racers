@@ -1,0 +1,194 @@
+[
+ {
+  "scene": "grid",
+  "track": "iron_chorus",
+  "arm": "base",
+  "dumps": [
+   [
+    "countdown",
+    0.0,
+    180.0,
+    4447281.0
+   ],
+   [
+    "countdown",
+    0.0,
+    180.0,
+    4447281.0
+   ],
+   [
+    "countdown",
+    0.0,
+    180.0,
+    4447281.0
+   ],
+   [
+    "countdown",
+    0.0,
+    180.0,
+    4447281.0
+   ]
+  ],
+  "GOInstances": 2025.0
+ },
+ {
+  "scene": "grid",
+  "track": "iron_chorus",
+  "arm": "base",
+  "dumps": [
+   [
+    "countdown",
+    0.0,
+    180.0,
+    4447281.0
+   ],
+   [
+    "countdown",
+    0.0,
+    180.0,
+    4447281.0
+   ],
+   [
+    "countdown",
+    0.0,
+    334.0,
+    7573551.0
+   ],
+   [
+    "countdown",
+    0.0,
+    334.0,
+    7573551.0
+   ]
+  ],
+  "GOInstances": 2025.0
+ },
+ {
+  "scene": "grid",
+  "track": "iron_chorus",
+  "arm": "base",
+  "dumps": [
+   [
+    "countdown",
+    0.0,
+    180.0,
+    4447281.0
+   ],
+   [
+    "countdown",
+    0.0,
+    334.0,
+    7573551.0
+   ],
+   [
+    "countdown",
+    0.0,
+    334.0,
+    7573551.0
+   ],
+   [
+    "countdown",
+    0.0,
+    334.0,
+    7573551.0
+   ]
+  ],
+  "GOInstances": 2025.0
+ },
+ {
+  "scene": "grid",
+  "track": "razorline_riot",
+  "arm": "base",
+  "dumps": [
+   [
+    "countdown",
+    0.0,
+    160.0,
+    4070694.0
+   ],
+   [
+    "countdown",
+    0.0,
+    160.0,
+    4070694.0
+   ],
+   [
+    "countdown",
+    0.0,
+    160.0,
+    4070694.0
+   ],
+   [
+    "countdown",
+    0.0,
+    160.0,
+    4070694.0
+   ]
+  ],
+  "GOInstances": 2092.0
+ },
+ {
+  "scene": "grid",
+  "track": "razorline_riot",
+  "arm": "base",
+  "dumps": [
+   [
+    "countdown",
+    0.0,
+    324.0,
+    6928683.0
+   ],
+   [
+    "countdown",
+    0.0,
+    324.0,
+    6928683.0
+   ],
+   [
+    "countdown",
+    0.0,
+    324.0,
+    6928683.0
+   ],
+   [
+    "countdown",
+    0.0,
+    324.0,
+    6928683.0
+   ]
+  ],
+  "GOInstances": 2092.0
+ },
+ {
+  "scene": "grid",
+  "track": "razorline_riot",
+  "arm": "base",
+  "dumps": [
+   [
+    "countdown",
+    0.0,
+    324.0,
+    6928683.0
+   ],
+   [
+    "countdown",
+    0.0,
+    324.0,
+    6928683.0
+   ],
+   [
+    "countdown",
+    0.0,
+    324.0,
+    6928683.0
+   ],
+   [
+    "countdown",
+    0.0,
+    324.0,
+    6928683.0
+   ]
+  ],
+  "GOInstances": 2092.0
+ }
+]

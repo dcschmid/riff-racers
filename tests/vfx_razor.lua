@@ -13,6 +13,7 @@ vmath={vector3=function(x,y,z) return vec(x,y,z) end,vector4=function(x,y,z,w) r
 msg={url=function(_,id) return id end}
 local calls={create=0,tint={},pos={}}
 go={set_position=function(p,id) calls.pos[id]=p end,set=function(id,name,value) if name=="tint" then calls.tint[id]=value end end,set_rotation=function() end,set_scale=function() end}
+require("tools.validation.engine_copies")(go)          -- the engine copies a vector at the call
 local objects=0
 factory={create=function() calls.create=calls.create+1;objects=objects+1;return "go"..objects end}
 local tier={sparks=1,smoke=1,particles=1,fire=1,rain=1}

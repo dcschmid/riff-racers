@@ -1,0 +1,64 @@
+== iron_chorus
+| forge_press_a1 | press | 1.05 | 0.67 | 1.52 | 3.24 | lamp, motion |
+| forge_press_a2 | press | 1.05 | 0.67 | 1.52 | 3.24 | lamp, motion |
+| forge_press_b1 | press | 1.05 | 0.67 | 1.52 | 3.24 | lamp, motion |
+| forge_press_b2 | press | 1.05 | 0.67 | 1.52 | 3.24 | lamp, motion |
+| forge_press_b3 | press | 1.05 | 0.67 | 1.52 | 3.24 | lamp, motion |
+| stage_jet_1 | burst | 1.37 | 1.11 | 1.57 | 4.05 | lamp, motion |
+| stage_jet_2 | burst | 1.37 | 1.11 | 1.57 | 4.05 | lamp, motion |
+| canyon_lift_1 | press | 1.38 | 0.73 | 1.14 | 3.24 | lamp, motion |
+| canyon_lift_2 | press | 1.38 | 0.73 | 1.14 | 3.24 | lamp, motion |
+ROW stage_jet_1: safe 11.5 m (lateral -4.2..7.2)
+ROW stage_jet_2: safe 11.5 m (lateral -4.2..7.2)
+ROW canyon_lift_1 + canyon_lift_2: safe 6.8 m (lateral -3.4..3.3)
+ROW forge_press_a1 + forge_press_a2: safe 6.8 m (lateral -3.4..3.3)
+ROW forge_press_b1 + forge_press_b2 + forge_press_b3: safe 6.8 m (lateral -3.4..3.3)
+== razorline_riot
+| core_press_a1 | press | 1.16 | 0.84 | 2.09 | 4.09 | lamp, motion |
+| core_press_a2 | press | 1.16 | 0.84 | 2.09 | 4.09 | lamp, motion |
+| core_press_b1 | press | 1.16 | 0.84 | 2.09 | 4.09 | lamp, motion |
+| core_press_b2 | press | 1.16 | 0.84 | 2.09 | 4.09 | lamp, motion |
+| core_press_c1 | press | 1.16 | 0.84 | 2.09 | 4.09 | lamp, motion |
+| core_press_c2 | press | 1.16 | 0.84 | 2.09 | 4.09 | lamp, motion |
+| alley_jet_1 | burst | 1.18 | 1.11 | 1.80 | 4.09 | lamp, motion |
+| alley_jet_2 | burst | 1.18 | 1.11 | 1.80 | 4.09 | lamp, motion |
+ROW alley_jet_1: safe 7.9 m (lateral -1.7..6.2)
+ROW alley_jet_2: safe 6.9 m (lateral -5.7..1.2)
+ROW core_press_a1 + core_press_a2: safe 1.2 m (lateral -0.5..0.5)
+ROW core_press_b1 + core_press_b2: safe 1.2 m (lateral -0.5..0.5)
+ROW core_press_c1 + core_press_c2: safe 2.2 m (lateral -1.0..1.0)
+== cathedral_of_ash
+| ruin_fall_1 | press | 2.02 | 1.22 | 3.24 | 6.49 | motion, shadow |
+| ruin_fall_2 | press | 2.02 | 1.22 | 3.24 | 6.49 | motion, shadow |
+| gargoyle_1 | piston | 1.02 | 1.25 | 0.97 | 3.24 | motion |
+| gargoyle_2 | piston | 1.02 | 1.25 | 0.97 | 3.24 | motion |
+| bell_pendulum | swing | 0.00 | 0.56 | 1.07 | 3.24 | swinging |
+ROW ruin_fall_1: safe 12.1 m (lateral -7.2..4.8)
+ROW ruin_fall_2: safe 12.1 m (lateral -4.8..7.2)
+ROW gargoyle_1 + gargoyle_2: safe 6.8 m (lateral -3.4..3.3)
+ROW bell_pendulum: safe 8.3 m (lateral -6.7..1.6)
+== machine_reign
+| arc_climb | burst | 1.62 | 0.82 | 2.55 | 5.00 | lamp, motion |
+| rockfall_1 | press | 1.90 | 1.22 | 2.88 | 6.00 | lamp, motion, shadow |
+| rockfall_2 | press | 1.90 | 1.22 | 2.88 | 6.00 | lamp, motion, shadow |
+| steam_vent_1 | burst | 1.18 | 1.20 | 1.62 | 4.00 | lamp, motion |
+| steam_vent_2 | burst | 1.18 | 1.20 | 1.62 | 4.00 | lamp, motion |
+| hammer_1 | press | 1.26 | 1.04 | 1.70 | 4.00 | lamp, motion |
+| hammer_2 | press | 1.26 | 1.04 | 1.70 | 4.00 | lamp, motion |
+ROW arc_climb: safe 11.5 m (lateral -4.2..7.2)
+ROW rockfall_1 + rockfall_2: safe 14.1 m (lateral -4.9..9.2)
+ROW steam_vent_1: safe 11.0 m (lateral -3.8..7.2)
+ROW steam_vent_2: safe 11.0 m (lateral -3.8..7.2)
+ROW hammer_1 + hammer_2: safe 7.8 m (lateral -3.9..3.8)
+== frostfire_run
+| ice_fall_1 | press | 2.12 | 1.22 | 1.81 | 5.14 | lamp, motion, shadow |
+| ice_fall_2 | press | 2.12 | 1.22 | 1.81 | 5.14 | lamp, motion, shadow |
+| lava_vent_1 | burst | 1.44 | 1.11 | 2.59 | 5.14 | lamp, motion |
+| lava_vent_2 | burst | 1.44 | 1.11 | 2.59 | 5.14 | lamp, motion |
+| steam_vent_1 | burst | 1.47 | 1.20 | 1.62 | 4.29 | lamp, motion |
+| steam_vent_2 | burst | 1.47 | 1.20 | 1.62 | 4.29 | lamp, motion |
+ROW ice_fall_1 + ice_fall_2: safe 12.6 m (lateral -8.4..4.1)
+ROW lava_vent_1 + lava_vent_2: safe 10.6 m (lateral -5.2..5.2)
+ROW steam_vent_1: safe 13.0 m (lateral -8.2..4.8)
+ROW steam_vent_2: safe 15.0 m (lateral -9.2..5.8)
+HAZARD CONTRACT PASS: 186 checks, 2 known gaps

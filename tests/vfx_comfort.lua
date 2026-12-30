@@ -11,11 +11,12 @@ local function vec(x,y,z,w) return {x=x,y=y,z=z,w=w} end
 local function quat(x,y) return setmetatable({ay=y or 0,ax=x or 0},{__mul=function(a,b) return setmetatable({ay=a.ay+b.ay,ax=a.ax+b.ax},getmetatable(a)) end}) end
 vmath={vector3=function(x,y,z) return vec(x,y,z) end,vector4=function(x,y,z,w) return vec(x,y,z,w) end,quat_rotation_y=function(a) return quat(0,a) end,quat_rotation_x=function(a) return quat(a,0) end,quat_rotation_z=function(a) return quat(0,a) end,
     quat=function() return quat(0,0) end,vector=function(t) return t end}
-msg={url=function(_,id) return id end}
+msg={url=function(_,id) return id end,post=function() end}
 -- the engine as far as the code uses it
 local animations,cancels={}, {}
+local engine_tint=0                                      -- the colour the engine's animation has reached (the code reads it back for the lightning bolts)
 go={PLAYBACK_ONCE_FORWARD=1,PLAYBACK_LOOP_FORWARD=2,PLAYBACK_LOOP_PINGPONG=3,EASING_LINEAR=1,EASING_INOUTSINE=2,
-    get=function() return 0 end,set=function() end,set_position=function() end,set_rotation=function() end,set_parent=function() end,set_scale=function() end,
+    get=function(_,property) if property=="tint" then return vec(engine_tint,engine_tint,engine_tint,1) end return 0 end,set=function() end,set_position=function() end,set_rotation=function() end,set_parent=function() end,set_scale=function() end,
     animate=function(target,property,playback,to,easing,duration,delay,callback) animations[#animations+1]={target=target,property=property,playback=playback,to=to,easing=easing,duration=duration,callback=callback} end,
     cancel_animations=function(target) cancels[#cancels+1]=target end}
 local creates=0
@@ -131,6 +132,20 @@ do
     check(item.class=="storm" and item.native~=nil,"a bolt is a storm prop with a native blink")
     local full=peak_of(item)
     check(full and full>0,"standard: the bolt flashes to a peak ("..tostring(full)..")")
+    -- (Sprint 6 T04-T16) between two strikes the sheet is black: its model is off, and on only while it strikes; one message per change, none while the race is paused, and again right after it was out of reach
+    do
+        local real,posts=msg.post,{}
+        msg.post=function(target,message) if target==item.model then posts[#posts+1]=message end end
+        engine_tint=1;run(state,s,4);check(table.concat(posts," ")=="enable","a strike switches the bolt on once ("..table.concat(posts," ")..")")
+        engine_tint=0;run(state,s,4);check(table.concat(posts," ")=="enable disable","after the strike it is off, not a black crack in the sky ("..table.concat(posts," ")..")")
+        engine_tint=comfort.FLASH;run(state,s,4);check(posts[#posts]=="enable" and #posts==3,"a strike dimmed by REDUCED STAGE FLASHES is still shown")
+        s.race.paused=true;engine_tint=0;run(state,s,4);check(#posts==3,"a paused race changes nothing");s.race.paused=false
+        run(state,s,2);check(posts[#posts]=="disable","and it goes off when the race runs again")
+        local x=s.karts[1].x;s.karts[1].x=x+5000;run(state,s,60);s.karts[1].x=x;posts={};run(state,s,60)
+        check(posts[1]=="enable" and posts[#posts]=="disable" and #posts==2,"back in reach between two strikes: switched on by the reach and off again in the same frame ("..table.concat(posts," ")..")")
+        msg.post=real
+        animations,cancels={}, {};life.reset(state);run(state,s,3)
+    end
     -- the setting turns on in the middle of the race: the bolt restarts with a dim peak (once), nothing is created
     local n_cancel,c0=#cancels,creates
     use({flashing=true})

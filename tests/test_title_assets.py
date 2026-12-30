@@ -14,13 +14,13 @@ class TitleAssets(unittest.TestCase):
     def test_logo_pixels_and_provenance(self):
         from PIL import Image, ImageChops
         packs = json.loads((ROOT / 'assets/licenses/registry.json').read_text())['packs']
-        pack = next(p for p in packs if p['id'] == 'riff-racers-official-logo')
+        pack = next(p for p in packs if p['id'] == 'riffcharged-racing-official-logo')
         self.assertTrue(supplied_logo(pack))
         source = ROOT / pack['source']
         self.assertEqual(hashlib.sha256(source.read_bytes()).hexdigest(), pack['sha256'])
         a, b = Image.open(source), Image.open(ROOT / pack['runtime_outputs'][0])
         self.assertEqual(a.mode, 'RGBA')
-        self.assertEqual(a.size, (2048, 682))
+        self.assertEqual(a.size, (1800, 600))
         self.assertEqual(a.size, b.size)
         self.assertIsNone(ImageChops.difference(a, b).getbbox())
         self.assertEqual(b.getchannel('A').getextrema(), (0, 255))

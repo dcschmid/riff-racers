@@ -34,8 +34,8 @@ return {
             key_dir={.38,.62,.68},key_color={.74,.80,.96},shade_color={.22,.23,.34},fill_color={.25,.25,.36},
             haze_warm={.40,.32,.50,0},haze={start=45,finish=340,max=.62},
             rules={
-                [KIT.."cath-brazier.glb"]={offset={0,3.4,0},color={1,.60,.26},radius=11,intensity=2.4,priority=1.4,flicker=.2},
-                [KIT.."cath-torch.glb"]={offset={0,3.8,0},color={1,.60,.26},radius=8,intensity=1.7,priority=1.0,flicker=.2},
+                [KIT.."cath-brazier.glb"]={offset={0,3.4,0},color={1,.72,.32},radius=11,intensity=2.4,priority=1.4,flicker=.03},
+                [KIT.."cath-torch.glb"]={offset={0,3.8,0},color={1,.72,.32},radius=8,intensity=1.7,priority=1.0,flicker=.03},
                 [KIT.."cath-nave-arch.glb"]={offset={0,21,0},color={1,.68,.34},radius=20,intensity=2.0,priority=1.7,flicker=.1,music={energy=.2,pulse=.1}},
                 [KIT.."cath-start-gantry.glb"]={offset={0,7,2},color={1,.64,.32},radius=24,intensity=2.4,priority=3,music={energy=.3,pulse=.2}},
                 [KIT.."cath-rose-wall.glb"]={offset={0,12,12},color={1,.70,.46},radius=34,intensity=2.4,priority=3,music={energy=.3,pulse=.15}},

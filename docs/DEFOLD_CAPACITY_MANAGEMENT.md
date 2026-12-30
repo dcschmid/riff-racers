@@ -48,7 +48,7 @@ Setting `create_go_bones: false` on the race driver models would free 553 object
 | Resource | Configured | Need (worst track) | Share | Status | Approval state |
 |---|---:|---:|---:|---|---|
 | `collection.max_instances` | 4096 | 2235 (Iron Chorus, with pit crews) | 55 % | OK | **uncommitted working-tree change** (2048 -> 4096); the session that made it reports the owner's go-ahead, not verified by the analyzer session |
-| `model.max_count` | 400 | 310 (Frostfire Run, with pit crews) | 78 % | OK | 304 -> 320 in `5463bba`; 320 -> 400 applied 2026-11-10 with the owner's approval in chat (was 97 %) |
+| `model.max_count` | 416 | 326 (Iron Chorus, with pit crews) | 78 % | OK | 304 -> 320 in `5463bba`; 320 -> 400 applied 2026-11-10 with the owner's approval in chat (was 97 %); 400 -> 416 applied 2026-12-14 with the owner's approval in chat (Iron Chorus 326 after the I01-T12 Forge Grates, was 81.5 % WARN) |
 | `factory.max_count` | 256 | 140 (Thunderforge) | 55 % | OK | committed in `5463bba` |
 | `physics.max_collision_object_count` | 1600 | 1256 (Iron Chorus, includes uncommitted V7 colliders) | 79 % | OK | 1536 -> 1600 applied 2026-11-10 with the owner's approval in chat (was 82 %); re-check when V7 is committed |
 | `collection_proxy.max_count` | 12 | 7 (app: five races, showcase, presentation) | 58 % | OK | set explicitly 2026-11-10 with the owner's approval in chat (Defold default 8 was 88 %); room for five more worlds |
@@ -194,6 +194,11 @@ Still only a suggestion, not applied and not produced by `propose` (budget limit
 
 `collection.max_instances = 4096` is already in the working tree (uncommitted); the model's recommendation for its need (2235) is 2816, so 4096 is 83 % above the need. Do not shrink it below 2816.
 
+### Applied 2026-12-14 (owner approval in chat)
+
+`apply --approve model.max_count=416 --approved-by "owner, chat 2026-12-14 (Ja mach das bitte)" --write` after Sprint 6 I01-T12 (13 Forge Grate model components): Iron Chorus needs 326 with pit crews,
+81.5 % of 400 (WARN), now 78.4 % of 416 (OK). Rollback: `apply --approve model.max_count=400 ...`; the old value is in `build/capacity/changes.jsonl`.
+
 ## 7. Troubleshooting
 
 | Engine message | Key | Usual cause |
@@ -241,6 +246,9 @@ This text is documentation only. Nothing in the tool or in AGENTS.md reads it; e
 ## 12. Known limits and open measurement points
 
 * Pit crew objects, `sound.max_sound_instances`, `particle_fx.max_particle_count` and a full multi-lap race (including Legendary Set's 11 laps, repeated races, the championship hand-over and the podium) were **not** measured in the engine. The static and code analysis covers them as bounds: after the start the only spawn site that runs during a race is the pit service (`pit_service.lua`, capped at two services and deleted again), so lap count does not enter the model.
+* **Pit crew change (Sprint 6 F02, 2026-12-29).** `go.delete` takes effect at the end of the frame, so a crew that leaves still holds its nine models while a new one is created. When the two nearest stops changed in one frame,
+  Razorline Riot reached 409 + 9 = 418 of 416 models and the race ended with a Lua error (one of 75 full engine races, Legendary Set in the rain, at 405 s). `pit_service.lua` now counts the leaving crew until the next frame, so at
+  most two crews exist at any time (`tests/audio_pit.lua`, 600 frames with deferred deletes). Any other code that deletes and creates models in the same frame needs both at once: plan the peak, not the steady state.
 * The presentation world (podium, select) is an upper bound (every factory spawned once), not a measurement.
 * GPU/CPU frame time, Steam Deck behaviour and load time before/after a limit change were not measured; the machine is a Framework laptop (RTX 5070 Laptop under Xvfb), not a Deck.
 * The music-bank model assumes at most two banks loaded at once (`music_banks.lua`); `rig.max_instance_count`'s default is unknown here.

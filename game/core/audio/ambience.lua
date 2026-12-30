@@ -32,14 +32,17 @@ function M.emitter_spatial(player,e)
     return M.spatial(player,position,radius)
 end
 -- One-shot cues of the timed hazards, read from the same race clock as their visuals: a falling block creaks as it starts to shake and thuds when it lands, a gargoyle
--- hisses as its jet strikes, a bell tolls every time its pendulum swings through the lowest point. Only hazards within HAZARD_RANGE metres of the kart are heard.
+-- hisses as its jet strikes, a bell tolls every time its pendulum swings through the lowest point. Only hazards within HAZARD_RANGE metres of the kart are heard (a cue set may name a wider `range`; the music gives way to a warning within the same 60 m for all of them).
 -- (`state.on_cue(hazard id, stage, sound id, gain, started)` is the development recorder's hook, racing.audio_state=1: session.lua prints one AUDIO_CUE line for every cue; nil in normal play.)
 local HAZARD_RANGE=120
 -- The cues are named without a prefix; every world plays the entry of ITS OWN bank (cue_sound): `mw_<name>` in the metal_world_1 worlds, `<name>` in Iron Chorus. (Until the fix of S4-14 the
 -- names carried the prefix, which only the metal_world_1 bank has: the presses and jets of Iron Chorus were requested from a bank that is not attached there and stayed silent, about 150 refused
 -- requests a race.)
 local CUES={press={telegraph={"structure_creak",.9},extended={"press_thud",1.2}},piston={strike={"steam_vent",1.1}},
-    steam={telegraph={"steam_vent",.45},strike={"steam_vent",1.2}},flame={telegraph={"spark_zap",.4},strike={"steam_vent",1.05}},arc={telegraph={"spark_zap",.5},strike={"spark_zap",1.3}}}      -- a burst hazard: a short hiss (a crackle of sparks for the arc and the flame's warning)
+    steam={telegraph={"steam_vent",.45},strike={"steam_vent",1.2}},flame={telegraph={"spark_zap",.4},strike={"steam_vent",1.05}},arc={telegraph={"spark_zap",.5},strike={"spark_zap",1.3}},
+    hammer={telegraph={"metal_clank",1},strike={"metal_clank",.7}},grate={telegraph={"grate_warm",.8},strike={"grate_hiss",1.1}},
+    -- (F05-T10) a gust rises while it warns and falls over the road as it strikes; it is heard from further off (`range`), a kart that will be in it is 50 to 70 m away when the warning starts
+    gust={range=200,telegraph={"gust_rise",1},strike={"gust_blow",1}}}      -- a burst hazard: a short hiss (a crackle of sparks for the arc and the flame's warning)
 -- The registered id of a cue name for a bank, or nil when the bank has none (such a cue is then skipped without a request).
 function M.cue_sound(bank,name)
     for _,id in ipairs({name,"mw_"..name}) do
@@ -47,10 +50,19 @@ function M.cue_sound(bank,name)
         if def and def.bank==bank then return id end
     end
 end
--- The name of the cue set of a hazard (CUES key): a burst hazard names it itself (`cue`), a press is a press, everything else that is not a swing is a piston.
+-- The name of the cue set of a hazard (CUES key): a burst hazard names it itself (`cue`), a press is a press, a held hammer (a swing with a telegraph, I01-T09) creaks while it winds up and
+-- thuds as it passes the low point like a press, a hot grate (I01-T10) has its own sizzle (a crackle while it warms up, a hiss as it goes live; not the steam vent, which Iron Chorus'
+-- stage jets play cue-free on a 10-beat cycle: rule R11), a scaffold sweep (I01-T11) is a press, everything else that is not a swing is a piston.
 local function set_name(h)
+    if h.kind=="grate" and h.cue=="thermal" then return "flame" end          -- the Thermal Vent Sequence of Frostfire Run (Sprint 6 F05-T09): a surface since then, its first row still crackles and hisses like the lava vents it replaced
+    if h.kind=="grate" and h.cue=="icewind" then return "gust" end          -- the Ice Bridge Winds of Frostfire Run (Sprint 6 F05-T10): the wind rises while it warns and falls over the deck as it strikes
+    if h.kind=="grate" and h.cue=="cinder" then return "gust" end          -- the Cinder Drifts of Frostfire Run (Sprint 6 F05-T12): the wind that carries the ash, 120 nodes from the Ice Bridge Winds (range 200 m, never both at once); the first field speaks for both
+    if h.kind=="grate" and h.cue=="icefall" then return "press" end          -- the Icefall Signals of Frostfire Run (Sprint 6 F05-T11): they creak while the crack runs through the shelf and thud as the ice lands, as the falling ice did before
+    if h.kind=="grate" and h.cue=="steam" then return "steam" end          -- the steam vents of Thunderforge (Sprint 6 T04-T10) are a surface since then, they still hiss like the burst they were
+    if h.kind=="grate" then return (h.cue=="forge" or h.cue=="gravel" or h.cue=="rivets") and "press" or "grate" end          -- a Forge Grate (I01-T12) creaks while it starts to tremble and thuds as it shakes, like a press; a Gravel field (R02-T10) creaks while it warns and thuds as the load lands, the same set
     if h.kind=="burst" then return h.cue or "steam" end
-    return h.kind=="press" and "press" or "piston"
+    if h.kind=="sweep" and h.cue=="hammer" then return "hammer" end          -- the Hammer Sweepers of Thunderforge (Sprint 6 T04-T11): a clank as the latch lets go and one as the hammer sets off; not the creak and thud of the two presses 50 m on (rule R11)
+    return (h.kind=="press" or h.kind=="swing" or h.kind=="sweep") and "press" or "piston"          -- a scaffold sweep (I01-T11) creaks while it warns and clanks as it stands out, like a press
 end
 local function cue_set(h) return CUES[set_name(h)] end
 local function hazard_cues(state,session)
@@ -65,16 +77,28 @@ local function hazard_cues(state,session)
     -- alternate (Thunderforge) names them: in a field of five presses the cooldown is what keeps the creak from being a drone.
     local free=state.cue_free
     for _,h in ipairs(track.timed_hazards) do
-        local node=track.points[h.node]
+        local node=h.route and h.x and h or track.points[h.node]          -- a hazard on a route sounds from its own place: the road node beside it can be 30 m away
         local memory=state.hazards[h.id] or {};state.hazards[h.id]=memory
-        local gain,pan=M.spatial(p,node,HAZARD_RANGE)
-        if h.kind=="swing" then
+        local gain,pan=M.spatial(p,node,CUES[set_name(h)].range or HAZARD_RANGE)
+        if h.kind=="swing" and not h.telegraph then
             local angle=gimmicks.swing_angle(h,t)
             local over=overrides and overrides.swing and overrides.swing.swing          -- the profile's own sound and level for the toll (S4-24: the Cathedral's bell rings 4.6 s on a period of 3.2 s and rose the engine's bands by 3.6 dB)
             local bell=M.cue_sound(state.bank,over and over[1] or "bell_toll") or M.cue_sound(state.bank,"bell_toll")
             local level=over and over[2] or 1
             if bell and memory.angle and memory.angle<0 and angle>=0 and gain>.02 then local played=audio.play_world(bell,{gain=gain*level,pan=pan});if state.on_cue then state.on_cue(h.id,"swing",bell,gain*level,played~=nil) end end
             memory.angle=angle
+        elseif h.silent then
+            -- (Sprint 6 F05-T09) a hazard that belongs to a group with one voice: the later rows of the Thermal Vent Sequence follow the first within 1.8 s; its warning announces the whole wave, theirs is their light
+        elseif h.kind=="gate" and h.cue=="organ" then
+            -- the Organ Shutters (C03-T11) are silent too: the pair closes on one beat, two cue-free sounds of one kind from one place are refused (rule R11), and the Cathedral's bank has nothing for sliding pipes; the warning is the lamp and the creeping pipes
+        elseif h.kind=="grate" and h.cue=="wind" then
+            -- the wind of the Stormwalk Connector (Sprint 6 T04-T06) is silent: the storm is the bed of the bridge zone already (wind_high, wind_gust), the creak is one of its accents (rule R3); the warning is the lamps and the windsocks
+        elseif h.kind=="grate" and h.cue=="heat" then
+            -- the heat fields of the Lava Vent Bypass (Sprint 6 F05-T06) warn with light only, for the same reason: the crackle and the hiss of this bank belong to the lava vents 60 m before them and to the steam vents behind them (one voice,
+            -- 6 s of cooldown each); a second user would swallow their warnings. The driver who drives onto a hot field hears it: the sizzle of the tyres (feedback.lua, `grate_enter`)
+        elseif h.kind=="grate" and (h.cue=="fog" or h.cue=="drips") then
+            -- Stage Fog (C03-T10) is silent: the Cathedral's bank has no free cue for it (steam vent: rule R11 against the gargoyles; structure creak: R3, an accent of the ruined gallery; the grate sizzle is not in the bank), the warning is the lamp and the patch.
+            -- Stone Drips (C03-T12) is silent for the same reasons and one more: the bank holds no water drop and a new sound is a listening test and a world-mix rule of its own; the warning is the lamp, the rings and the wet flagstones
         else
             local stage=gimmicks.stage(h,t)
             local cue=cue_set(h)[stage]
@@ -87,7 +111,7 @@ local function hazard_cues(state,session)
                     local played=audio.play_world(sound_id,{gain=math.min(1.5,level*gain),pan=pan,no_cooldown=free and free[name] or nil})
                     if state.on_cue then state.on_cue(h.id,stage,sound_id,math.min(1.5,level*gain),played~=nil) end
                 end
-                if stage=="telegraph" and gain>.25 then audio.music_hook("duck",{seconds=.6,cause="telegraph"}) end
+                if stage=="telegraph" and (CUES[set_name(h)].range and M.spatial(p,node,HAZARD_RANGE) or gain)>.25 then audio.music_hook("duck",{seconds=.6,cause="telegraph"}) end
             end
             memory.stage=stage
         end

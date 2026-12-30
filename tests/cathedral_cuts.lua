@@ -16,6 +16,15 @@ query.prepare(track)
 local route
 for _,r in ipairs(track.shortcuts) do if r.id=='broken_gallery' then route=r end end
 check(route and route.kind=='bridge','Cathedral Circuit has the Broken Gallery')
+-- Sprint 6 C03-T06: the route is shown as the CHOIR GALLERY (the id stays), framed by four scenery arches (the geometry is checked in tests/test_choir_gallery.py)
+check(route.name=='CHOIR GALLERY' and route.label=='CHOIR GALLERY','the Broken Gallery is shown as the Choir Gallery, the route id stays')
+do
+    local arches=0
+    for _,l in ipairs(track.landmarks) do
+        if l.id:find('^choir_arch') then arches=arches+1; check(l.asset:find('cath-choir-arch.glb',1,true) and not l.collision_boxes,'a choir arch is scenery: the deck and the gap are the only obstacles') end
+    end
+    check(arches==4,'four choir arches frame the gallery ('..arches..')')
+end
 -- Structure: a jump over a gap, joined to the main road at both ends, between the same two mandatory gates, no gate inside.
 local ramp
 for _,r in ipairs(track.ramps) do if r.id=='gallery_kicker' then ramp=r end end
@@ -110,7 +119,16 @@ for _,e in ipairs({-.12,.12}) do
 end
 -- The safe loop: the mouth is flared (9 m) and the first metres of the route lie on the main road, so a kart that only drives the loop crosses the mouth gate. It must never
 -- announce the route (an entry cue, an attempt in the telemetry) or fail it: the entry counts at `confirm_gate`, on the narrow deck, which the loop has left by then.
-check(route.confirm_gate==4,'the Broken Gallery confirms its entry at the fourth route gate')
+-- (Sprint 6 C03-T16) The rule of routes.prepare for corridors holds here too: the confirm gate is the first one wholly beside the road. Gate 4 reached 2.4 m onto the asphalt, so karts that ran wide in
+-- the bend (17 times in two long engine races in rain, node 193, lane -5.9 to -7.4) were charged with a shortcut they never took: a failed route is tyre damage.
+do
+    local first
+    for i,p in ipairs(route.points) do
+        local node,_,distance=query.nearest(track,p.x,p.z,p.y)
+        if distance>((track.points[node].width or track.width)+route.width)/2 then first=i;break end
+    end
+    check(route.confirm_gate==first and first==5,'the Choir Gallery confirms its entry at the first route gate wholly beside the road ('..tostring(first)..', data '..tostring(route.confirm_gate)..')')
+end
 local function loop_run(lane,speed)
     local s=runtime.new(world,track,env)
     manager.start(s.race); manager.step(s.race,3.1)
@@ -118,7 +136,10 @@ local function loop_run(lane,speed)
     for i=2,#s.karts do s.race.drivers[i].finished=true; s.karts[i].x,s.karts[i].z=3000+i*20,3000 end
     d.next_gate=route.entry_gate; d.last_gate=route.entry_gate-1; d.passed=route.entry_gate-2
     local line={}
-    for node=route.node-6,route.exit_node+3 do local q=track.points[node]; line[#line+1]={x=q.x+math.cos(q.yaw)*lane,z=q.z-math.sin(q.yaw)*lane} end
+    for node=route.node-6,track.checkpoints[route.entry_gate].node+3 do
+        local q,l=track.points[node],type(lane)=='function' and lane(node) or lane
+        line[#line+1]={x=q.x+math.cos(q.yaw)*l,z=q.z-math.sin(q.yaw)*l}
+    end
     k.x,k.z,k.y,k.yaw=line[1].x,line[1].z,track.points[route.node-6].y+.28,util.atan2(line[2].x-line[1].x,line[2].z-line[1].z)
     k.vx,k.vz,k.speed=math.sin(k.yaw)*speed,math.cos(k.yaw)*speed,speed
     local r={enter=0,failed=0,complete=0,passed=d.passed}
@@ -159,6 +180,11 @@ do
     local r=loop_run(-7,20)
     check(r.enter==0 and r.failed==0,'a kart on the inner edge of the loop never enters the route ('..r.enter..')')
 end
+-- A kart that turns in late and runs out to the edge of the asphalt at node 192 to 194 crosses the first gates on the way: still only the road.
+for _,edge in ipairs({-5,-6,-7}) do for _,start in ipairs({-3,0,3}) do
+    local r=loop_run(function(node) local u=util.clamp((node-route.node)/5,0,1); return start+(edge-start)*u end,21)
+    check(r.enter==0 and r.failed==0,'a kart that runs wide from lane '..start..' to '..edge..' m never enters or fails the route (enter '..r.enter..', failed '..r.failed..')')
+end end
 -- No checkpoint credit from the route (the gates stay mandatory), recovery included.
 local r=trial({speed=22})
 check(r.passed_after==r.passed and r.next_gate_after==r.next_gate,'the route grants no checkpoint credit')

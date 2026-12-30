@@ -22,6 +22,7 @@ import music_measure as mm  # noqa: E402
 
 MUSIC = json.loads((ROOT / 'game/content/audio/music.json').read_text())
 PLAN = json.loads((ROOT / 'docs/engineering/audio-sprint-4/final-lap/plan.json').read_text())
+SONGS = json.loads((ROOT / 'docs/engineering/sound-01/race-songs.json').read_text())['songs']
 SIM = json.loads((ROOT / 'docs/engineering/audio-sprint-4/final-lap/simulation.json').read_text())
 WITH_CUE = ['cathedral_of_ash', 'frostfire_run', 'iron_chorus', 'machine_reign', 'razorline_riot']
 
@@ -75,23 +76,42 @@ class Data(unittest.TestCase):
             self.assertTrue(-6 <= t['final_lap_trim_db'] <= 6, name)
             self.assertTrue(15 <= t['final_lap_return'] < length - 10, name)
             fin_length = MUSIC['cues'][t['final_lap']]['region'][1]
-            self.assertTrue(t['final_lap_entry'] + 20 <= t['final_lap_leave'] <= fin_length - 2, name + ': the cue is left at least 20 s after its entry and at the latest 2 s before its end')
+            self.assertTrue(t['final_lap_entry'] + 20 <= t['final_lap_leave'] <= fin_length - 2 + .001, name + ': the cue is left at least 20 s after its entry and at the latest 2 s before its end')
 
     def test_the_cues_are_left_before_their_files_fade_out(self):
-        """F-19: the files of Razorline, Frostfire, Iron Chorus, Thunderforge and (gradually) Cathedral fall away at their end; the cue is left at the latest second at which the race song at the return marker is at most 3 dB louder than the
-        cue's last 2 s, not 2 s before the end of the file."""
+        """F-19: a cue that falls away at its end is left before that. The pieces of SOUND-01 end in a fade of one second, the way back starts at least two seconds before the end: at that moment the cue is as loud as ever."""
+        import soundfile as sf
         for name in WITH_CUE:
             t = MUSIC['tracks'][name]
-            self.assertLess(t['final_lap_leave'], MUSIC['cues'][t['final_lap']]['region'][1] - 2.05, name)
+            x, rate = sf.read(ROOT / MUSIC['cues'][t['final_lap']]['asset'].lstrip('/'))
+            power = kweight.power(x, rate)
+            at = int(t['final_lap_leave'] * rate)
+            self.assertLess(abs(kweight.lufs(power[at - 2 * rate:at]) - kweight.lufs(power[:at])), 3.5, name)
+            self.assertLess(abs(kweight.lufs(power[at:at + int(.8 * rate)]) - kweight.lufs(power[:at])), 4.5, name + ': and it still is while it is faded out')
 
-    def test_the_bar_line_is_claimed_only_where_the_features_agree(self):
-        info = {n: PLAN['tracks'][n]['beat']['bar_phase'] for n in WITH_CUE}
-        self.assertEqual('bar', info['frostfire_run']['grid'])
-        self.assertEqual(3, info['frostfire_run']['agree'], 'all three features point at the same phase')
-        self.assertEqual('beat', info['machine_reign']['grid'], 'the features disagree: beats, not bars')
-        for n, i in info.items():
-            self.assertEqual('bar' if (i['margin'] >= fp.PHASE_MARGIN and i['consistency'] >= fp.PHASE_CONSISTENCY) else 'beat', i['grid'], n)
-            self.assertEqual(PLAN['tracks'][n]['downbeats_total'] if i['grid'] == 'bar' else PLAN['tracks'][n]['grid_total'], PLAN['tracks'][n]['grid_total'], n)
+    def test_the_switch_and_the_way_back_are_on_the_bar_lines_both_files_were_cut_on(self):
+        """SOUND-01: song and cue come from one take and begin on the same beat of the bar, so the bars are known from the cut (race_songs.py) and nothing is estimated."""
+        for name in WITH_CUE:
+            t, cut, info = MUSIC['tracks'][name], SONGS[name], PLAN['tracks'][name]['beat']['bar_phase']
+            self.assertEqual(('bar', 'cut'), (info['grid'], info['source']), name)
+            self.assertEqual(0, (cut['final_first_bar'] - cut['start_bar']) % 1, name)
+            bar = cut['bar_s']
+            for second in [*t['transition_markers'], t['final_lap_return'], t['final_lap_leave'], t['final_lap_entry']]:
+                self.assertLess(abs(second / bar - round(second / bar)) * bar, .002, (name, second))
+            same = ((cut['final_first_bar'] - cut['start_bar']) % cut['loop_bars']) * bar
+            self.assertTrue(all(abs(m - same) > .5 * bar for m in t['transition_markers']), name + ': never the same notes on top of each other')
+
+    def test_the_songs_loop_on_whole_bars_and_the_seam_is_no_step(self):
+        import soundfile as sf
+        for name in WITH_CUE:
+            cue, cut = MUSIC['cues'][MUSIC['tracks'][name]['continuous']], SONGS[name]
+            x, rate = sf.read(ROOT / cue['asset'].lstrip('/'))
+            self.assertLess(abs(len(x) / rate - cut['loop_bars'] * cut['bar_s']), .001, name)
+            parts = cut['beat_offset_parts_ms']
+            self.assertLess(max(parts) - min(parts), 4, name + ': the take keeps its tempo')
+            own = np.max(np.abs(np.diff(x[:20 * rate], axis=0)))
+            self.assertLess(np.max(np.abs(x[0] - x[-1])), own, name + ': the step at the loop point is one the music makes itself')
+            self.assertLess(abs(kweight.lufs(kweight.power(x[-rate:], rate)) - kweight.lufs(kweight.power(x[:rate], rate))), 4, name)
 
     def test_the_markers_are_the_fitting_places_whose_simulated_switch_does_not_dip(self):
         for name in WITH_CUE:
@@ -99,16 +119,10 @@ class Data(unittest.TestCase):
             self.assertLessEqual(len(p['markers']), p['markers_fit'], name)
             self.assertGreaterEqual(len(p['markers']), fp.MARKER_KEEP_MIN, name)
 
-    def test_the_two_s4_29_round_4_cues_are_provisional_and_the_heard_thunderforge_cue_is_the_fallback(self):
-        for name, key in (('iron_chorus', 'iron_chorus_final_lap'), ('machine_reign', 'machine_reign_final_lap_v2')):
-            self.assertEqual(key, MUSIC['tracks'][name]['final_lap'])
-            master = MUSIC['masters'][MUSIC['cues'][key]['master']]
-            self.assertEqual('provisional', master['review_status'], key)
-            self.assertTrue(master['review_note'].startswith('owner instruction 2026-11-26'), key)
-        heard = MUSIC['masters'][MUSIC['cues']['machine_reign_final_lap']['master']]
-        self.assertEqual('reviewed', heard['review_status'])
-        self.assertTrue(heard['review_note'].startswith('owner listening 2026-11-23'))
-        self.assertNotEqual('machine_reign_final_lap', MUSIC['tracks']['machine_reign']['final_lap'], 'one line (tracks.machine_reign.final_lap) goes back to the heard cue')
+    def test_every_cue_is_cut_from_the_song_of_its_own_track(self):
+        for name in WITH_CUE:
+            song, final = (MUSIC['cues'][MUSIC['tracks'][name][k]]['master'] for k in ('continuous', 'final_lap'))
+            self.assertEqual(song + '_final_lap', final, name)
 
     def test_the_trim_makes_the_step_at_the_switch_the_target_and_never_goes_past_the_peak_ceiling(self):
         for name in WITH_CUE:
@@ -116,58 +130,48 @@ class Data(unittest.TestCase):
             ceiling = fp.PEAK_CEILING_DB - (p['final']['true_peak'] + 20 * math.log10(fp.BASE_GAIN) + fp.ENERGY_LIFT_DB)
             self.assertLessEqual(p['trim_db'], ceiling + .05, name)
             self.assertAlmostEqual(p['step_lufs_after'], p['step_lufs_now'] + p['trim_db'], delta=.1, msg=name)
-            self.assertAlmostEqual(fp.STEP_DB, p['entry_jump_db'], delta=.15, msg=name + ': the median jump at the entry, where the peak allows it')
+            if p['trim_db'] < ceiling - .1:
+                self.assertAlmostEqual(fp.STEP_DB, p['entry_jump_db'], delta=.15, msg=name + ': the median jump at the entry, where the peak allows it')
             self.assertLessEqual(p['entry_dip_db'], fp.ENTRY_DIP_MAX_DB, name)
             integrated_trim = min(fp.STEP_DB - p['step_lufs_now'], ceiling)
             self.assertLessEqual(abs(p['trim_db'] - integrated_trim), fp.ENTRY_TRIM_SLACK_DB + .1, name + ': the entry does not ask a trim the rest of the cue cannot take')
 
-    def test_the_new_thunderforge_cue_is_louder_as_a_whole_than_the_heard_one(self):
-        """The cue the owner heard (S4-08 cover t3) was 1.8 LU QUIETER than its song and +0.4 LU after the trim (the peak ceiling): S4-29's PARTIAL. The provisional cue (take t18) is clearly more."""
-        heard_step_after_trim = 0.4
-        self.assertGreater(PLAN['tracks']['machine_reign']['step_lufs_after'], heard_step_after_trim + 1.0)
-        self.assertGreaterEqual(PLAN['tracks']['machine_reign']['step_lufs_after'], fp.STEP_DB)
-
-    def test_the_pairs_are_the_tempo_and_key_relations_s4_08_found(self):
-        self.assertEqual('same pulse', PLAN['tracks']['razorline_riot']['tempo']['how'])
-        self.assertEqual('double time', PLAN['tracks']['frostfire_run']['tempo']['how'])
+    def test_every_cue_is_louder_as_a_whole_than_its_song(self):
         for name in WITH_CUE:
-            self.assertLessEqual(abs(PLAN['tracks'][name]['tempo']['deviation_pct']), 3, name)
-            self.assertIn(PLAN['tracks'][name]['key_relation'], ('same', 'parallel', 'relative', 'close'), name)
+            self.assertGreater(PLAN['tracks'][name]['step_lufs_after'], .5, name)
+
+    def test_song_and_cue_have_the_same_tempo(self):
+        """They are one recording. The key is not compared: the estimate for a part of Razorline differs from the estimate for the whole song, the notes do not."""
+        for name in WITH_CUE:
+            self.assertEqual('same pulse', PLAN['tracks'][name]['tempo']['how'], name)
+            self.assertLessEqual(abs(PLAN['tracks'][name]['tempo']['deviation_pct']), .1, name)
 
 
 class Simulation(unittest.TestCase):
     """The old rule against the new on the shipped files (final_lap_plan.py simulate: 40 places per track, the audio rendered as the coordinator plays it)."""
 
-    def test_the_final_lap_is_stronger_at_the_switch_and_no_jump_is_worse_than_before(self):
+    def test_the_final_lap_is_a_little_stronger_at_the_switch_and_never_a_jump(self):
         for name in WITH_CUE:
-            old, new = SIM['tracks'][name]['old'], SIM['tracks'][name]['new']
+            new = SIM['tracks'][name]['new']
             self.assertGreater(new['jump_db']['median'], .5, name + ': stronger at the switch')
-            self.assertGreaterEqual(new['jump_db']['median'], old['jump_db']['median'], name)
-            self.assertLessEqual(new['jump_db']['worst'], 6.0, name)
-            self.assertLessEqual(abs(new['bass_jump_db']['worst']), max(abs(old['bass_jump_db']['worst']), 7.0) + .05, name)
+            self.assertLessEqual(abs(new['jump_db']['worst']), 6.0, name)
+            self.assertGreater(new['bass_jump_db']['worst'], -4, name + ': the bass may come in with the final lap (Cathedral has a passage without any), it never falls away')
 
-    def test_the_hole_at_the_start_of_the_frostfire_cue_is_gone(self):
-        old, new = SIM['tracks']['frostfire_run']['old'], SIM['tracks']['frostfire_run']['new']
-        self.assertLess(old['jump_db']['median'], -8, 'the cue began with a crash and thin music: 10 dB under the song')
-        self.assertGreater(new['jump_db']['median'], 0)
-        self.assertLess(abs(new['bass_jump_db']['median']), 4.5)
-
-    def test_the_worst_jump_of_the_cathedral_and_razorline_comes_down_to_the_step(self):
-        self.assertGreater(SIM['tracks']['cathedral_of_ash']['old']['jump_db']['worst'], 10, 'the song was in its quiet intro')
-        self.assertLess(SIM['tracks']['cathedral_of_ash']['new']['jump_db']['worst'], 6)
-        self.assertGreater(SIM['tracks']['razorline_riot']['old']['jump_db']['worst'], 5)
-        self.assertLess(abs(SIM['tracks']['razorline_riot']['new']['jump_db']['worst']), 3)
+    def test_the_bar_lines_take_the_worst_jump_of_the_cathedral_down(self):
+        old, new = SIM['tracks']['cathedral_of_ash']['old'], SIM['tracks']['cathedral_of_ash']['new']
+        self.assertGreater(old['jump_db']['worst'], 7, 'the song was in its quiet passage')
+        self.assertLess(new['jump_db']['worst'], 5)
 
     def test_the_fade_law_alone_removes_the_dip_two_different_recordings_make(self):
-        for name in ('cathedral_of_ash', 'machine_reign'):
+        for name in WITH_CUE:
             self.assertLess(SIM['tracks'][name]['power']['dip_db']['median'], SIM['tracks'][name]['old']['dip_db']['median'] - .4, name)
 
-    def test_the_entry_and_the_markers_take_the_dip_away_that_the_fade_law_does_not(self):
-        """Razorline and Thunderforge dipped 2.3 / 4.4 dB (Frostfire: a hole) because the cue opened softly; at the chosen entry the median dip is at most the target."""
+    def test_the_markers_keep_the_worst_dip_small(self):
         for name in WITH_CUE:
-            self.assertLessEqual(SIM['tracks'][name]['new']['dip_db']['median'], fp.ENTRY_DIP_MAX_DB + .5, name)
-        self.assertGreater(SIM['tracks']['machine_reign']['old']['dip_db']['median'], 1.5)
-        self.assertGreater(SIM['tracks']['razorline_riot']['old']['dip_db']['median'], 2)
+            old, new = SIM['tracks'][name]['old']['dip_db'], SIM['tracks'][name]['new']['dip_db']
+            self.assertLessEqual(new['median'], fp.ENTRY_DIP_MAX_DB + .5, name)
+            self.assertLessEqual(new['worst'], 2.0, name)
+            self.assertLess(new['worst'], old['worst'] - 1, name)
 
 
 class Tool(unittest.TestCase):
@@ -331,7 +335,12 @@ class Engine(unittest.TestCase):
     def setUpClass(cls):
         cls.runs = json.loads(FIXTURE.read_text())['runs']
 
+    def song(self, name):
+        """The run with the songs of SOUND-01 (2026-12-23): the files that ship."""
+        return self.runs['s1_new_' + name]
+
     def new(self, name):
+        """The run of S4-29 with the songs of that time: what the rules did to cues that opened softly or faded out. Not the files that ship."""
         return self.runs.get('v4_new_' + name) or self.runs.get('v3_new_' + name) or self.runs['v2_new_' + name]
 
     def old(self, name):
@@ -344,26 +353,44 @@ class Engine(unittest.TestCase):
             self.assertLessEqual(run['music_voices_peak'], 2, name)
             self.assertTrue(run['finished'], name)
 
-    def test_the_new_switch_is_on_a_marker_with_the_bank_ready_at_the_entry_and_trim_of_the_data(self):
+    def test_the_switch_is_on_a_bar_line_with_the_bank_ready_at_the_entry_and_trim_of_the_data(self):
         for name in WITH_CUE:
-            sw = self.new(name)['switch']
-            t = MUSIC['tracks'][name]
-            self.assertIsNotNone(sw['marker'], name)
+            sw, t = self.song(name)['switch'], MUSIC['tracks'][name]
+            self.assertEqual(t['final_lap'], sw['cue'], name)
             self.assertTrue(sw['resident'], name)
             self.assertLess(abs(sw['past_marker_ms']), 60, name)
             self.assertGreaterEqual(sw['age_s'], 1.0, name)
             self.assertLessEqual(sw['age_s'], 6.0, name)
             self.assertAlmostEqual(t['final_lap_entry'], sw['entry_s'], delta=.06, msg=name)
             self.assertAlmostEqual(t['final_lap_trim_db'], sw['trim_db'], delta=.06, msg=name)
-            self.assertIn(sw['marker'], t['transition_markers'], name)
+            self.assertTrue(any(abs(sw['marker'] - m) < .002 for m in t['transition_markers']), name)
             old = self.old(name)['switch']
             self.assertIsNone(old['marker'], name)
             self.assertAlmostEqual(2.0, old['age_s'], delta=.05, msg=name)
 
+    def test_the_songs_of_sound_01_switch_without_a_hole_and_a_little_louder(self):
+        for name in WITH_CUE:
+            tr = self.song(name)['transition']
+            self.assertGreater(tr['jump_db'], -1.5, name)            # one marker of the race, not the median of forty (that is the simulation)
+            self.assertLess(tr['jump_db'], 6, name)
+            self.assertLessEqual(tr['dip_db'], 2.0, name)
+            self.assertAlmostEqual(0, tr['plays_from']['expected_found_s'], delta=.3, msg=name)
+
+    def test_the_way_back_of_the_songs_of_sound_01_keeps_the_pulse_and_the_level(self):
+        seen = [n for n in WITH_CUE if 'way_back' in self.song(n)]
+        self.assertTrue(seen, 'at least one race was long enough to come back')
+        for name in seen:
+            back, t = self.song(name)['way_back'], MUSIC['tracks'][name]
+            self.assertAlmostEqual(t['final_lap_return'], back['entry_s'], delta=.01, msg=name)
+            self.assertAlmostEqual(t['final_lap_leave'], back['cue_clock_s'], delta=.1, msg=name)
+            if back['jump_db'] is not None:
+                self.assertLess(abs(back['jump_db']), 5.0, name)
+
     def test_the_engine_honours_start_time_at_the_entry_of_every_cue(self):
+        """Recorded with the cues of S4-29, which were entered up to 26 s into the file (the pieces of today begin at 0)."""
         for name in WITH_CUE:
             w = self.new(name)['transition']['plays_from']
-            self.assertAlmostEqual(MUSIC['tracks'][name]['final_lap_entry'], w['expected_found_s'], delta=.3, msg=name)
+            self.assertAlmostEqual(self.new(name)['switch']['entry_s'], w['expected_found_s'], delta=.3, msg=name)
             self.assertGreater(w['expected_corr'], .5, name)
             self.assertGreaterEqual(w['expected_corr'], w['best_corr'] - .1, name + ': the expected second is as good a match as the best one anywhere')
         self.assertLess(self.runs['old_frostfire_run']['transition']['plays_from']['best_s'], .5)
@@ -384,11 +411,6 @@ class Engine(unittest.TestCase):
             self.assertLessEqual(new['dip_db'], 1.5, name)
         for name in ('razorline_riot', 'machine_reign'):
             self.assertLess(self.new(name)['transition']['dip_db'], self.old(name)['transition']['dip_db'] - 1.0, name)
-
-    def test_the_new_thunderforge_cue_is_stronger_at_the_switch_and_as_a_whole(self):
-        self.assertGreater(self.new('machine_reign')['transition']['jump_db'], 1.0)
-        self.assertGreaterEqual(PLAN['tracks']['machine_reign']['step_lufs_after'], fp.STEP_DB)
-        self.assertEqual('machine_reign_final_lap_v2', self.new('machine_reign')['switch']['cue'])
 
     def test_iron_chorus_had_one_voice_and_no_switch_before_the_cue_and_has_a_switch_now(self):
         before = self.runs['new_iron_chorus']
@@ -417,22 +439,18 @@ class Engine(unittest.TestCase):
         self.assertGreater(new['0.06'], -6, 'still audible 60 ms after the restart: no cut')
         self.assertLess(new['0.3'], -30, 'and gone at 0.3 s, the new voice not yet in')
 
-    def test_the_way_back_leaves_the_cue_where_the_plan_says_and_lands_on_the_return_point_without_a_jump(self):
-        """F-19: the way back came from the faded-out end of the file (Thunderforge -49 dB -> +23.9 dB); the cue is left at final_lap_leave now."""
+    def test_the_way_back_of_s4_29_did_not_come_from_the_faded_out_end_of_the_file(self):
+        """F-19: it did (Thunderforge -49 dB -> +23.9 dB) until the cue was left at final_lap_leave."""
         for name in ('frostfire_run', 'cathedral_of_ash', 'machine_reign', 'iron_chorus'):
-            if 'way_back' not in self.new(name):
-                continue                                  # the cue did not end before the flag in that recording
-            back = self.new(name)['way_back']
-            t = MUSIC['tracks'][name]
-            self.assertAlmostEqual(t['final_lap_return'], back['entry_s'], delta=.01, msg=name)
-            self.assertAlmostEqual(t['final_lap_leave'], back['cue_clock_s'], delta=.5, msg=name + ': the cue was left at its leave point')
-            self.assertGreater(back['before_db'], -35, name + ': not from the faded-out end of the file')
-            if back['jump_db'] is not None:
-                self.assertLess(abs(back['jump_db']), 5.0, name)
+            back = self.new(name).get('way_back')
+            if back:                                      # else: the cue did not end before the flag in that recording
+                self.assertGreater(back['before_db'], -35, name)
+                if back['jump_db'] is not None:
+                    self.assertLess(abs(back['jump_db']), 5.0, name)
         back = self.new('frostfire_run')['way_back']
-        self.assertGreater(back['seconds_before_the_flag'], 30)
         self.assertAlmostEqual(back['entry_s'], back['plays_from']['expected_found_s'], delta=.5)
         self.assertGreater(back['plays_from']['expected_corr'], .7)
+
 
 
 ROUND4 = json.loads((ROOT / 'docs/engineering/audio-sprint-4/music-candidates/s4-29-round4.json').read_text())
@@ -477,26 +495,14 @@ class Round4(unittest.TestCase):
         self.assertGreater(best['plan']['step_lufs_after'], 0.4 + 1.0)
         self.assertEqual('A minor', best['key'])
 
-    def test_exactly_the_first_ranked_take_of_each_track_is_in_the_game_and_marked_provisional(self):
-        """The owner's instruction (2026-11-26, 'ja mach das bitte') built the best take of each track in BEFORE listening: provisional, no approval claimed, in no approved-assets row."""
+    def test_no_take_of_round_4_is_in_the_game_any_more(self):
+        """Two of them were built in unheard (owner instruction 2026-11-26) and went with the songs they belonged to (SOUND-01, 2026-12-23)."""
         registry = json.loads((ROOT / 'assets/licenses/registry.json').read_text())['packs']
-        built = {p['candidate_id']: p for p in registry if p.get('candidate_id', '').startswith('mus-final-lap-') and p.get('provenance', '').endswith('s4-29-round4.json')}
-        self.assertEqual({ids[0] for ids in ROUND4['best'].values()}, set(built))
-        takes = {t['id']: t for t in ROUND4['takes']}
-        for cid, pack in built.items():
-            self.assertEqual(takes[cid]['sha256'], pack['candidate_sha256'], cid)
-            master = next(m for m in MUSIC['masters'].values() if m['source'] == pack['source'])
-            self.assertEqual('provisional', master['review_status'], cid)
-        approved = (ROOT / 'docs/engineering/audio-sprint-4/approved-assets.csv').read_text()
-        for cid in built:
-            self.assertNotIn(cid, approved, cid)
+        self.assertEqual([], [p['id'] for p in registry if p.get('provenance', '').endswith('s4-29-round4.json')])
+        music = (ROOT / 'game/content/audio/music.json').read_text()
         for t in ROUND4['takes']:
-            if t['id'] not in built:
-                self.assertNotIn(t['id'], (ROOT / 'game/content/audio/music.json').read_text(), t['id'])
-        for folder in ('game', 'assets'):
-            for path in (ROOT / folder).rglob('*'):
-                if path.is_file() and path.suffix in ('.wav', '.ogg') and any(t['id'] in path.name for t in ROUND4['takes']):
-                    self.fail('a take file under its candidate id is in the game tree: %s' % path)
+            self.assertNotIn(t['id'], music, t['id'])
+
 
 
 if __name__ == '__main__':

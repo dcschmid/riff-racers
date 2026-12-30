@@ -106,9 +106,9 @@ SCENARIOS = {
         review=['racing.review_node=320', 'racing.review_speed=22', 'racing.review_lane=-5', 'racing.review_input=throttle:0-60'],
         events={'jump': [-0.15, 0.0, 0.1, 0.25, 0.5], 'land': [-0.15, 0.0, 0.1, 0.25, 0.5, 0.9]}),
     'jump_ice': dict(
-        title='jump: Frostfire Run, valhalla ramp normal lane (node 283, lane -5.5), 22 m/s, throttle only, dry',
+        title='jump: Frostfire Run, summit ramp normal lane (node 283, lane -6.5), 22 m/s, throttle only, dry',
         track='frostfire_run', seconds=14, kart=1, rig='rear34', weather=['racing.weather=off'],
-        review=['racing.review_node=280', 'racing.review_speed=22', 'racing.review_lane=-5.5', 'racing.review_input=throttle:0-60'],
+        review=['racing.review_node=280', 'racing.review_speed=22', 'racing.review_lane=-6.5', 'racing.review_input=throttle:0-60'],
         events={'jump': [-0.15, 0.0, 0.1, 0.25, 0.5], 'land': [-0.15, 0.0, 0.1, 0.25, 0.5, 0.9]}),
     'jump_cath': dict(
         title='jump: Into the Cathedral, gap ramp normal lane (node 274, lane -5), 22 m/s, throttle only',

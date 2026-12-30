@@ -1,0 +1,188 @@
+{
+ "schema": "rr-race-songs/1",
+ "note": "SOUND-01: the takes the owner chose on the listening page (20 takes, 2 per track offered, against the song of the game and the owner's earlier piece), and how the loops were cut (tools/audio_pipeline/race_songs.py). ACE-Step 1.5 through game-audio-forge, 2026-12-23.",
+ "takes": [
+  {
+   "track": "frostfire_run",
+   "take": 1,
+   "choice": "neu 1",
+   "seed": 61401,
+   "bpm_requested": 140,
+   "caption": "Instrumental melodic death metal from Gothenburg with Nordic folk colour, fast and icy. Tremolo-picked minor-key guitar riffs, driving double-kick drums, punchy snare, growling picked bass, vivid harmonized twin-guitar leads with a bittersweet folk melody that returns as the main theme. Cold violin and hardanger fiddle lines shade the calm passages, glowing open chords release the tension. Dense but sharply defined modern mix, ice and fire, relentless racing drive.",
+   "wav": "~/dev/github/game-audio-forge/output/music/20261223-211515_instrumental-melodic-death-metal-from-go.wav",
+   "sha256": "2eb8577b70f3f75ee001f85e888337f76452470ec572b5dc90870e21f35c209d"
+  },
+  {
+   "track": "iron_chorus",
+   "take": 2,
+   "choice": "neu 1",
+   "seed": 61002,
+   "bpm_requested": 148,
+   "caption": "Instrumental 1980s traditional heavy metal arena anthem at a brisk driving tempo. Galloping palm-muted rhythm guitars, ringing open power chords, melodic picked bass, punchy live drums with a bright snare on two and four. Twin lead guitars play one bold singable hook in harmonized thirds that returns three times, with a short expressive solo between. Warm tube amplifiers, wide stadium stage sound, clear separated mix, triumphant racing energy from the first bar to the last.",
+   "wav": "~/dev/github/game-audio-forge/output/music/20261223-211549_instrumental-1980s-traditional-heavy-met.wav",
+   "sha256": "d5830499f4555fb483d83dbe070d3653514561db67e457ab45564ee901cb1934"
+  },
+  {
+   "track": "razorline_riot",
+   "take": 2,
+   "choice": "neu 1",
+   "seed": 61102,
+   "bpm_requested": 176,
+   "caption": "Instrumental late 1980s thrash metal at breakneck speed. Razor-tight sixteenth-note downpicked riffs, chromatic runs, sudden stop-start accents, distorted bass locked to the kick, fast skank-beat drums and double-kick bursts. A sneering main riff that everybody can shout along to returns after every section, a wild whammy-bar solo in the middle. Dry aggressive guitar tone, raw punchy close mix, dangerous street-riot energy for a high-speed race through a container port at night.",
+   "wav": "~/dev/github/game-audio-forge/output/music/20261223-211621_instrumental-late-1980s-thrash-metal-at.wav",
+   "sha256": "1d5f89023ccfe8b983d377405a333163b794cb69530b5c0503460fdfa794473b"
+  },
+  {
+   "track": "cathedral_of_ash",
+   "take": 4,
+   "choice": "neu 2",
+   "seed": 61204,
+   "bpm_requested": 148,
+   "caption": "Instrumental gothic metal with a steady driving pulse and slow majestic chords. Deep low-tuned guitars, tolling church bell, grand pipe organ playing a memorable minor-key theme, clean guitar arpeggios in the quiet passages, melodic bass in eighth notes, powerful tom-led drums. A mournful soaring lead guitar answers the organ and rises to a tragic, beautiful peak. Dark spacious cathedral reverb with a clear, heavy front, solemn and unstoppable racing momentum.",
+   "wav": "~/dev/github/game-audio-forge/output/music/20261223-212228_instrumental-gothic-metal-with-a-steady.wav",
+   "sha256": "81ec0899eb8ac0caa61ab4d68da918b0e296d23083d457ac3811d95bb106ee5c"
+  },
+  {
+   "track": "machine_reign",
+   "take": 4,
+   "choice": "neu 2",
+   "seed": 61304,
+   "bpm_requested": 120,
+   "caption": "Instrumental epic heroic power metal at a pounding hammer-on-anvil tempo. Thunderous double-kick drums, heavy stomping power-chord riffs, ringing anvil strikes on the accents, bright harmonized twin lead guitars with a proud Nordic melody that returns as a big chorus, discreet brass and choir-like pads behind the peaks. Polished powerful metal production, tight low end, mountain forge and thunderstorm atmosphere, victorious racing energy.",
+   "wav": "~/dev/github/game-audio-forge/output/music/20261223-212259_instrumental-epic-heroic-power-metal-at.wav",
+   "sha256": "fef99bec8abce76a7aaa2a74611e22b956976be597048a6da0742c905a1aa7fa"
+  }
+ ],
+ "songs": {
+  "iron_chorus": {
+   "beat_offset_ms": 32.4,
+   "beat_offset_parts_ms": [
+    33.4,
+    32.4,
+    32.4,
+    32.4
+   ],
+   "loop_bars": 96,
+   "start_bar": 4,
+   "final_first_bar": 24,
+   "final_bars": 54,
+   "bar_s": 1.621622,
+   "race": {
+    "source": "assets/audio/source/gaf/w01_01_iron_chorus_s1.wav",
+    "seconds": 155.676,
+    "lufs": -12.9,
+    "gain_db": -5.1
+   },
+   "final": {
+    "source": "assets/audio/source/gaf/w01_01_iron_chorus_final_lap_s1.wav",
+    "seconds": 87.568,
+    "lufs": -12.7,
+    "gain_db": -3.8
+   }
+  },
+  "razorline_riot": {
+   "beat_offset_ms": 64.2,
+   "beat_offset_parts_ms": [
+    64.2,
+    64.2,
+    64.2,
+    64.2
+   ],
+   "loop_bars": 120,
+   "start_bar": 4,
+   "final_first_bar": 68,
+   "final_bars": 64,
+   "bar_s": 1.363636,
+   "race": {
+    "source": "assets/audio/source/gaf/w01_02_razorline_riot_s1.wav",
+    "seconds": 163.636,
+    "lufs": -13.8,
+    "gain_db": -4.2
+   },
+   "final": {
+    "source": "assets/audio/source/gaf/w01_02_razorline_riot_final_lap_s1.wav",
+    "seconds": 87.273,
+    "lufs": -13.7,
+    "gain_db": -2.8
+   }
+  },
+  "cathedral_of_ash": {
+   "beat_offset_ms": 42.6,
+   "beat_offset_parts_ms": [
+    42.6,
+    43.6,
+    43.6,
+    42.6
+   ],
+   "loop_bars": 92,
+   "start_bar": 11,
+   "final_first_bar": 44,
+   "final_bars": 54,
+   "bar_s": 1.621622,
+   "race": {
+    "source": "assets/audio/source/gaf/w01_03_into_the_cathedral_s1.wav",
+    "seconds": 149.189,
+    "lufs": -11.1,
+    "gain_db": -6.9
+   },
+   "final": {
+    "source": "assets/audio/source/gaf/w01_03_into_the_cathedral_final_lap_s1.wav",
+    "seconds": 87.568,
+    "lufs": -10.9,
+    "gain_db": -5.6
+   }
+  },
+  "machine_reign": {
+   "beat_offset_ms": 40.0,
+   "beat_offset_parts_ms": [
+    40.0,
+    37.5,
+    40.0,
+    41.2
+   ],
+   "loop_bars": 64,
+   "start_bar": 20,
+   "final_first_bar": 40,
+   "final_bars": 44,
+   "bar_s": 2.0,
+   "race": {
+    "source": "assets/audio/source/gaf/w01_04_thunderforge_s1.wav",
+    "seconds": 128.0,
+    "lufs": -11.3,
+    "gain_db": -6.7
+   },
+   "final": {
+    "source": "assets/audio/source/gaf/w01_04_thunderforge_final_lap_s1.wav",
+    "seconds": 88.0,
+    "lufs": -11.0,
+    "gain_db": -5.5
+   }
+  },
+  "frostfire_run": {
+   "beat_offset_ms": 24.6,
+   "beat_offset_parts_ms": [
+    24.6,
+    24.6,
+    25.7,
+    26.8
+   ],
+   "loop_bars": 88,
+   "start_bar": 4,
+   "final_first_bar": 32,
+   "final_bars": 51,
+   "bar_s": 1.714286,
+   "race": {
+    "source": "assets/audio/source/gaf/w01_05_frostfire_run_s1.wav",
+    "seconds": 150.857,
+    "lufs": -12.1,
+    "gain_db": -5.9
+   },
+   "final": {
+    "source": "assets/audio/source/gaf/w01_05_frostfire_run_final_lap_s1.wav",
+    "seconds": 87.429,
+    "lufs": -11.8,
+    "gain_db": -4.7
+   }
+  }
+ }
+}

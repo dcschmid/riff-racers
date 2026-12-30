@@ -8,7 +8,9 @@ hash=hash or function(v) return v end
 math.atan2=math.atan2 or function(y,x) return math.atan(y,x) end
 package.path='./?.lua;'..package.path
 local pitlane=require "game.core.track.pitlane"
+local query=require "game.core.track.query"
 local bay_path=require "game.core.pit.bay_path"
+local manager=require "game.core.pit.manager"
 local checks=0
 local function check(ok,message) checks=checks+1;assert(ok,message) end
 local TRACKS={
@@ -40,7 +42,23 @@ for _,id in ipairs(ids) do
     local track=require(TRACKS[id])
     local pit=track.pitlane
     check(pit and pit.walls and #pit.walls>0 and #pit.bays>0,id..' has a pit lane with walls and bays')
-    pitlane.prepare(track)
+    query.prepare(track)        -- as the race does: headings of the road, then the lane
+    -- (Sprint 6 P09) The route of a bay used to be built at its first docking (1.3-18 ms per bay in the reference Lua: one slow tick in the middle of a race). The session builds all of them
+    -- now, and each is the route the first use would have built (a pure function of the track data).
+    pit.service_routes=nil
+    local lazy={}
+    for index=1,#pit.bays do lazy[index]=bay_path.route(track,index) end
+    pit.service_routes=nil
+    manager.session(track)
+    for index=1,#pit.bays do
+        local built,first=pit.service_routes and pit.service_routes[index],lazy[index]
+        check(built,id..' bay '..index..': the session builds the route in advance')
+        check(#built.points==#first.points,id..' bay '..index..': the pre-built route has the points of the first-use route')
+        for k,p in ipairs(built.points) do
+            local q=first.points[k]
+            check(p.x==q.x and p.z==q.z and p.speed==q.speed,id..' bay '..index..' point '..k..': the pre-built route differs from the first-use route')
+        end
+    end
     local worst,worst_bay=math.huge,nil
     for index,bay in ipairs(pit.bays) do
         local route=bay_path.route(track,index)
@@ -65,6 +83,46 @@ for _,id in ipairs(ids) do
         local nearest=math.huge
         for _,p in ipairs(route.points) do nearest=math.min(nearest,math.sqrt((p.x-bay.x)^2+(p.z-bay.z)^2)) end
         check(nearest<=1.5,string.format('%s bay %d: the route passes %.2f m from the bay centre',id,index,nearest))
+        -- (Sprint 6 P09) the bay in front may hold a kart: no point of the route that is level with that kart (within two radii along the lane) comes nearer to its stop point than NEIGHBOUR_CLEAR
+        local prev=pit.bays[index-1]
+        if prev and prev.x then
+            local near=math.huge
+            for _,p in ipairs(route.points) do
+                local d=math.sqrt((p.x-prev.x)^2+(p.z-prev.z)^2)
+                local along=(p.x-prev.x)*math.sin(prev.yaw or 0)+(p.z-prev.z)*math.cos(prev.yaw or 0)
+                if along>-1.7 and along<1.7 then near=math.min(near,d) end
+            end
+            check(near>=bay_path.NEIGHBOUR_CLEAR-.2,string.format('%s bay %d: the route passes the kart in bay %d at %.2f m (needs %.1f m)',id,index,index-1,near,bay_path.NEIGHBOUR_CLEAR))
+        end
+    end
+    -- (Sprint 6 F02) Out of the lane: it ends 4 m beside the racing line, and the way back must lead over in a curve. It used to aim at the middle of the very next node, a kink of up to 28 degrees: the karts
+    -- swung 2.5 m past the middle and, on Razorline Riot, hit the foot of the risk ramp 18 m behind the exit after nearly every stop (71 hits in fifteen engine races, 24 -> 13 m/s; none with the curve).
+    local tail=pit.points[#pit.points]
+    for index=1,#pit.bays do
+        local points=bay_path.route(track,index).points;local start
+        for k,q in ipairs(points) do if q.x==tail.x and q.z==tail.z then start=k end end
+        check(start and #points-start==pitlane.DEPART,id..' bay '..index..': the route goes on for '..pitlane.DEPART..' nodes behind the lane')
+        for k=start,#points-1 do
+            local o,q,r=points[k-1],points[k],points[k+1]
+            local yaw=math.atan2(r.x-q.x,r.z-q.z)
+            local turn=(yaw-math.atan2(q.x-o.x,q.z-o.z)+math.pi)%(2*math.pi)-math.pi
+            check(math.abs(turn)<=.33,string.format('%s bay %d: a kink of %.2f rad behind the pit exit',id,index,turn))
+        end
+        for _,ramp in ipairs(track.ramps or {}) do
+            local site=ramp.node and not ramp.route and track.points[ramp.node]
+            if site then
+                for k=start,#points-1 do
+                    for step=0,9 do
+                        local q,r=points[k],points[k+1];local f=step/10
+                        local dx,dz=q.x+(r.x-q.x)*f-site.x,q.z+(r.z-q.z)*f-site.z
+                        local along,across=dx*math.sin(site.yaw)+dz*math.cos(site.yaw),dx*math.cos(site.yaw)-dz*math.sin(site.yaw)
+                        if math.abs(along)<ramp.length/2+.5 then              -- the ramp lies around its node; a kart's body is a ball of 0.85 m
+                            check(math.abs(across-ramp.offset)>=ramp.width/2+1.05,string.format('%s bay %d: %.1f m beside the middle of %s behind the pit exit',id,index,across-ramp.offset,ramp.id))
+                        end
+                    end
+                end
+            end
+        end
     end
     report[#report+1]=string.format('%s %d bays, closest route point to a pit wall %.2f m (bay %s)',id,#pit.bays,worst,tostring(worst_bay))
 end

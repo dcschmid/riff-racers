@@ -128,6 +128,72 @@ Anime, realistic, voxel, PSX, horror or other style skills need a concrete world
 reason; do not mix them automatically. The project's anime character direction
 does not make the optional external `anime-style` a universal extra step.
 
+## Own skill collection and Forma
+
+Checked 2026-12-07 (Sprint 6 G08). The owner's skills live in `~/dev/github/skillset/skills/` and are linked into `~/.claude/skills/`.
+
+| Tool | Use here |
+| --- | --- |
+| `forma-character-production` (workflow V2.0) | Drivers and karts only; its description excludes single props and environments, so track assets, stage modules, pit kit and crowd do not use it. |
+| `lowpoly-reference-to-blender` | Modelling from reference images, props and environments included. |
+| `game-asset-pipeline-shaders` | Material, texture and GLB audits. |
+| Forma 0.4.2 (`~/.local/bin/forma`, `forma-mcp`) | Optional. The MCP server is registered in the owner's Claude client for `~/dev/github/forma-test` and, since 2026-12-09, for this repository (local scope, private to the owner, not in the repo; `claude mcp remove forma -s local` undoes it). Tools `eval`, `inspect`, `tx`, `export`; the CLI stays the documented path. |
+
+All of them stay below `riff-racers-3d`. Where the two modelling skills allow background Blender scripts when the MCP is not connected, that does not apply here.
+
+**Blender alone is the normal path; no step requires Forma.** Forma may supply technical base shapes (brackets, trusses, housings). Its GLB has the same metres and
+axes but only positions, normals and UVs, no material and no `COLOR_0`: it passes through Blender for the `Surface` slot, colours and response codes before delivery.
+
+Import gate for a new static module, passed by a test model on that date: material `Surface`; `FLOAT_COLOR` corner attribute `Color`; export with
+`export_format='GLB', use_selection=True, export_materials='EXPORT', export_vertex_color='NAME', export_vertex_color_name='Color', export_yup=True`; origin on the
+ground, forward +Z in the GLB; `python3 tools/validation/art_quality.py <glb>`; a look in the engine with `game/render/lowpoly.material`.
+
+### Forma-to-Blender hand-over (A08)
+
+Passed on 2026-12-09 with a throw-away stage-lamp bracket (7 parts, 132 triangles, not in the repository, not placed). Steps:
+
+1. Forma source in Forma-Pipe, metres, front −Y, one named top-level part per piece (`forma eval --dialect pipe --strict --scene --json --out x.glb x.forma`).
+   `--scene` writes each part as a glTF node, Y-up, front on +Z. All parts reported watertight, consistent winding, no degenerate faces.
+2. Import that GLB into the live Blender through the MCP and rebuild it as **one mesh**: transform parts to world space, set flat shading, write a `FLOAT_COLOR`
+   corner attribute `Color` (linear RGB, alpha = surface code, per part), one opaque material `Surface` with a Vertex Color node on Base Color.
+3. Export with the import-gate settings above. Result: nodes 7 → 1, attributes `POSITION NORMAL TEXCOORD_0 COLOR_0`, material `Surface`, 132 triangles, bounding box unchanged.
+4. Gates, in this order: `python3 tools/validation/art_quality.py <glb>`, then a look in the engine with `game/render/lowpoly.material`.
+
+Evidence of why step 2 is not optional: the raw Forma GLB is **rejected** by `art_quality.py` (`ART QUALITY FAIL: ... Missing runtime position, normal or
+surface colors`, exit 1); in the engine it renders in one flat colour. The hand-over GLB passes both.
+
+Not part of the hand-over, by the standards above: no collision mesh on decor (road and wall boxes come from track data), no LOD copy (the engine has no mesh
+LOD switching), no UV unwrap beyond what Forma writes. Precise meshes, retopology and anything organic stay Blender-only.
+
+Fallback: if `forma` is missing, record `FORMA_UNAVAILABLE` in the task report and model the same part directly in Blender; no step depends on Forma.
+Forma is GPL-3.0-or-later. Under GPLv3 section 2, output is covered only if the output itself is a covered work; plain primitives such as boxes and
+cylinders are not, and no Forma code is shipped. Keep Forma shapes to generic technical forms and rework them in Blender.
+
+### Export QA of the shipped GLBs (A09)
+
+`./tools/validate` runs `tools/validation/asset_export_qa.py` over every GLB in `assets/processed/` (not `weather/`, which is GPU data). It reads only the
+JSON chunk and accessor headers, about 4 s for 1,422 files, and writes `build/evidence/asset-list.csv`: path, sha256, bytes, triangles, vertices, nodes, meshes,
+materials, bounding box, provenance (`REGISTRY`, `AMBIGUOUS`, `UNMAPPED`), registry ids, licence, source link.
+
+| Check | Where | Result |
+| --- | --- | --- |
+| Material `Surface`, opaque, `COLOR_0` codes, textures, skins, clips | `art_quality.py` (existing) | fails the run |
+| LOD manifests, master checksums | `art_quality.check_lods` (existing) | fails the run |
+| Licence allow-list, licence file, source checksum, unregistered ZIPs | `validate.py` (existing) | fails the run |
+| Collider or LOD names (`UCX_`, `UBX_`, `col`, `collision`, `collider`, `hitbox`, `phys`, `LOD0..`) on a node or mesh | `asset_export_qa.py` | fails the run: a collider or LOD copy would render as visible mesh |
+| Static mesh node whose world transform is not identity (unapplied scale/rotation/location, mirrored, also through a parent) | `asset_export_qa.py` | fails the run |
+| Registry entry or licence text naming the Quaternius Asset License (QAL) | `asset_export_qa.py` | fails the run ([asset-rules.md](asset-rules.md) rule 5) |
+| Triangle counts above 20,000 outside circuit chunks | `asset_export_qa.py` | note only: low-poly is no quota |
+| A GLB that no registry entry names (`UNMAPPED`) | `asset_export_qa.py` | fails the run: add the file to an entry of `assets/licenses/registry.json` ([asset-rules.md](asset-rules.md) rule 4) |
+
+What stays unchecked on purpose: **origin on the floor** (pendulum, hammer, sweeper and hanging props keep their pivot at the joint; 144 prop GLBs start more
+than 5 cm off the ground; filter `bbox_min` in the CSV), **mesh colliders** (the engine builds none from a GLB; road and wall boxes come from track data, so a
+collider mesh in a GLB is only ever a mistake) and **runtime LOD** (none exists; see "Performance, LOD and collision").
+
+Provenance is matched from the registry text: a path named in `output`/`source`/`master`, a manifest or readme under `assets/processed`, or, for multi-word
+props in `assets/processed/metal/`, the module name written anywhere in an entry. `AMBIGUOUS` means several entries share a folder (two track kits that
+each list it); both are project originals. `UNMAPPED` was a documentation gap for 58 project-original modules until the entry `metal-modules-unlisted-a09` named them (2026-12-09; it records git history and builders, not an originality audit); since then it fails the run.
+
 ## Asset-specific requirements
 
 Drivers must preserve silhouette, body/head proportions, face, hair, clothing,

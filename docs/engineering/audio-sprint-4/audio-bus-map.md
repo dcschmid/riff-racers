@@ -118,7 +118,7 @@ Die Busse und ihre Klänge:
 
 ### 6.2 Die Soundtrack-Seite (VERIFIED, `music_player.lua`, `10-mixing.md` §11)
 
-`handle.gain = cue.gain × weight × mix × energy × min(duck, chase) × sting_duck`: Rennen Cue-Gain 0,8, Menü 0,65, Ergebnisse 0,65; die Dateien liegen bei −17,9 bis −18,0 LUFS (`audio-inventory.csv`), also **rund −19,9 LUFS im Rennen** (statisch, vor Energie, Duck und Duell-Mix: −2,5 dB im Duell, −3 dB im Duck). Die Musik hat **keinen** Eintrag in der Registry-Hierarchie und wird von diesem Paket nicht berührt.
+`handle.gain = cue.gain × weight × mix × energy × min(duck, chase) × sting_duck`: Rennen Cue-Gain 1 (bis SOUND-01 0,8), Menü 0,65, Ergebnisse 0,65; die Dateien liegen bei −17,9 bis −18,0 LUFS (`audio-inventory.csv`), also **rund −19,9 LUFS im Rennen** (statisch, vor Energie, Duck und Duell-Mix: −2,5 dB im Duell, −3 dB im Duck). Die Musik hat **keinen** Eintrag in der Registry-Hierarchie und wird von diesem Paket nicht berührt.
 
 ### 6.3 Die Effekt-Seite, gemessen im Rennen (VERIFIED, echte Engine)
 

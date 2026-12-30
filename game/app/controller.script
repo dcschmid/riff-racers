@@ -1,3 +1,4 @@
+require("game.core.lua_vm").apply()        -- before anything else: it holds for the whole Lua state (script.shared_state)
 local state=require "game.app.state"
 local preferences=require "game.app.preferences"
 local content=require "game.content.catalog"

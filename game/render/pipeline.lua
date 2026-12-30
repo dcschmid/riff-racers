@@ -3,6 +3,7 @@
 -- viewport inside it, so a quality or scale change never reallocates anything. The HUD is drawn afterwards
 -- by the render script straight to the window at native resolution.
 local diagnostics=require "game.render.diagnostics"
+local send=require("game.render.constants").send
 local M={}
 -- bloom level -> resolution of the bloom chain, blur passes and blur spread
 local BLOOM={{scale=1/8,passes=1,spread=1.0},{scale=1/4,passes=1,spread=1.0},{scale=1/4,passes=2,spread=1.35},{scale=1/2,passes=2,spread=1.9}}
@@ -23,7 +24,7 @@ local function release(pipe)
     pipe.width,pipe.height,pipe.hdr,pipe.bloom_level,pipe.samples=nil,nil,nil,nil,nil
 end
 function M.new()
-    return {enabled=true,constants={final=render.constant_buffer(),bright=render.constant_buffer(),blur=render.constant_buffer()},
+    return {enabled=true,constants={final=render.constant_buffer(),bright=render.constant_buffer(),blur=render.constant_buffer()},sent={final={},bright={},blur={}},
         scene_width=0,scene_height=0,active=false}
 end
 function M.release(pipe) release(pipe) end
@@ -89,10 +90,10 @@ local function pass_state()
 end
 -- Bloom chain (bright pass at reduced resolution, separable blur) then the final composite to the window.
 function M.finish(self,width,height,q,look)
-    local pipe=self.pipe;local c=pipe.constants
+    local pipe=self.pipe;local c,sent=pipe.constants,pipe.sent
     local sw,sh=pipe.scene_width,pipe.scene_height
-    local scene_region=vmath.vector4(sw/pipe.width,sh/pipe.height,1/pipe.width,1/pipe.height)
-    local bloom_region,intensity=vmath.vector4(1,1,.01,.01),0
+    local rx,ry,rz,rw=sw/pipe.width,sh/pipe.height,1/pipe.width,1/pipe.height      -- the part of the scene target that is used, and the size of one of its pixels
+    local bx,by,bz,bw4,intensity=1,1,.01,.01,0                                       -- the same of the bloom target
     pass_state()
     local level=pipe.bloom_active
     if level>0 then
@@ -100,31 +101,31 @@ function M.finish(self,width,height,q,look)
         local bw,bh=math.max(1,math.ceil(sw*b.scale)),math.max(1,math.ceil(sh*b.scale))
         local ex,ey=bw/pipe.bloom_w,bh/pipe.bloom_h
         render.set_render_target(pipe.bloom_a);render.set_viewport(0,0,bw,bh)
-        c.bright.region=scene_region
-        c.bright.bloom_params=vmath.vector4(look.bloom_threshold,look.bloom_knee,look.bloom_gain,math.max(.5,.25/b.scale))
+        send(c.bright,sent.bright,"region",rx,ry,rz,rw)
+        send(c.bright,sent.bright,"bloom_params",look.bloom_threshold,look.bloom_knee,look.bloom_gain,math.max(.5,.25/b.scale))
         draw(self,"post_bright",c.bright,{scene_texture=pipe.scene})
-        local blur_region=vmath.vector4(ex,ey,1/pipe.bloom_w,1/pipe.bloom_h)
-        c.blur.region=blur_region
+        send(c.blur,sent.blur,"region",ex,ey,1/pipe.bloom_w,1/pipe.bloom_h)
+        if not pipe.across or pipe.spread~=b.spread then pipe.across,pipe.down,pipe.spread=vmath.vector4(1,0,b.spread,0),vmath.vector4(0,1,b.spread,0),b.spread end
         for _=1,b.passes do
             render.set_render_target(pipe.bloom_b);render.set_viewport(0,0,bw,bh)
-            c.blur.blur=vmath.vector4(1,0,b.spread,0)
+            c.blur.blur=pipe.across
             draw(self,"post_blur",c.blur,{scene_texture=pipe.bloom_a})
             render.set_render_target(pipe.bloom_a);render.set_viewport(0,0,bw,bh)
-            c.blur.blur=vmath.vector4(0,1,b.spread,0)
+            c.blur.blur=pipe.down
             draw(self,"post_blur",c.blur,{scene_texture=pipe.bloom_b})
         end
-        bloom_region=vmath.vector4(ex,ey,1/pipe.bloom_w,1/pipe.bloom_h)
+        bx,by,bz,bw4=ex,ey,1/pipe.bloom_w,1/pipe.bloom_h
         intensity=look.bloom_intensity*(self.reduced_brightness and .3 or 1)
     end
     render.set_render_target(render.RENDER_TARGET_DEFAULT)
     render.set_viewport(0,0,width,height)
-    local f=c.final
-    f.region=scene_region;f.bloom_region=bloom_region
-    f.tone=vmath.vector4(look.exposure,look.saturation,look.contrast,look.shoulder)
-    f.effects=vmath.vector4(intensity,q.aa,(sw<pipe.width or sh<pipe.height) and q.sharpen or 0,look.vignette)
+    local f,known=c.final,sent.final
+    send(f,known,"region",rx,ry,rz,rw);send(f,known,"bloom_region",bx,by,bz,bw4)
+    send(f,known,"tone",look.exposure,look.saturation,look.contrast,look.shoulder)
+    send(f,known,"effects",intensity,q.aa,(sw<pipe.width or sh<pipe.height) and q.sharpen or 0,look.vignette)
     f.shadow_tint=look.shadow_tint;f.highlight_tint=look.highlight_tint
     f.bloom_tint=look.bloom_tint
-    f.misc=vmath.vector4(look.dither,pipe.hdr_active and look.hdr_white or 0,0,0)
+    send(f,known,"misc",look.dither,pipe.hdr_active and look.hdr_white or 0,0,0)
     -- A sampler is always bound (the scene itself when bloom is off): unbound descriptors are invalid on some backends.
     draw(self,"post_final",f,{scene_texture=pipe.scene,bloom_texture=level>0 and pipe.bloom_a or pipe.scene})
 end

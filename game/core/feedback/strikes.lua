@@ -8,10 +8,11 @@
 local data=require "game.content.foundation.vfx"
 local gate=require "game.core.feedback.gate"
 local hits=require "game.core.feedback.hits"
+local gimmicks=require "game.core.track.gimmicks"
 local M={}
 M.log=nil           -- development only (game/main/devcap.lua): function(kind, hazard, {count, rank, x, z} or the refusal's reason) once per accepted strike and for every refusal by the gate
 function M.new(session)
-    return {gate=gate.new{track=session.track and session.track.id},last={},clock=nil,strikes=0,spawned=0,refused={},lost={0,0,0}}
+    return {gate=gate.new{track=session.track and session.track.id},last={},broke={},clock=nil,strikes=0,breaks=0,spawned=0,refused={},lost={0,0,0}}
 end
 -- A restart or a cut: forget the cycle counts and the cooldowns, so the first frame of the new moment only looks.
 function M.reset(state)
@@ -36,6 +37,33 @@ function M.face(track,h)
     return p.x+lateral*cos,p.z-lateral*sin,p.y or 0,sin,cos
 end
 local function skip(state,why) state.refused[why]=(state.refused[why] or 0)+1 end
+-- One fan of sparks or chips along the road ahead of a point and one behind it. `contact`: the key of its cooldown in the gate.
+local function fan(state,cfg,emit,h,t,contact,rank,x,y,z,sin,cos)
+    -- no relevance for the gate: its reserved last slot belongs to a human kart's own cue, and a press is nobody's; the rank still decides what the strike may take from the spark pool
+    local cue,why=gate.accept(state.gate,"press_strike",{contact_id=contact},t)
+    if not cue then
+        skip(state,why)
+        if why=="kind_full" or why=="budget" or why=="reserved" then state.lost[rank]=state.lost[rank]+1 end
+        if M.log then M.log("press_strike",h,why) end
+        return false
+    end
+    local count=math.max(2,math.floor(cfg.count*cue.intensity+.5))
+    local half=math.floor(count/2)
+    local speed=cfg.speed*(.6+.4*cue.intensity)
+    local color=cfg.color or data.sparks.colors.warm
+    local cool=data.sparks.look.cooling.warm
+    -- (AP-16) `debris`: not sparks but chips of the thing that landed (a shelf of ice: the flat tumbling pieces of the roadside ice wall, `accent` in a share of them)
+    local chips=cfg.debris==true
+    for _,dir in ipairs({1,-1}) do
+        local req={x=x,y=y+(cfg.height or .12),z=z,dx=sin*dir,dz=cos*dir,vx=0,vz=0,up=cfg.up,speed=speed,intensity=cue.intensity,
+            count=dir==1 and count-half or half,color=color,kind="press_strike",metal=not chips,debris=chips,cool=(not chips) and cool or nil,rank=rank,scale=cfg.scale,life=cfg.life,
+            accent=chips and cfg.accent or nil,accent_share=chips and cfg.accent_share or nil}
+        state.spawned=state.spawned+req.count
+        emit(req)
+    end
+    if M.log then M.log("press_strike",h,{count=count,rank=rank,x=x,z=z}) end
+    return true
+end
 -- Once per frame, not paused, not a playback. `emit(request)` receives what effects.burst takes. Returns the number of strikes found this frame.
 function M.step(state,session,emit)
     local cfg=profile(session)
@@ -68,32 +96,17 @@ function M.step(state,session,emit)
                 local rank=hits.relevance(session,{x=x,z=z},cfg.near)
                 if not rank then skip(state,"far")
                 else
-                    -- no relevance for the gate: its reserved last slot belongs to a human kart's own cue, and a press is nobody's; the rank still decides what the strike may take from the spark pool
-                    local cue,why=gate.accept(state.gate,"press_strike",{contact_id=h.id},t)
-                    if not cue then
-                        skip(state,why)
-                        if why=="kind_full" or why=="budget" or why=="reserved" then state.lost[rank]=state.lost[rank]+1 end
-                        if M.log then M.log("press_strike",h,why) end
-                    else
-                        state.strikes=state.strikes+1
-                        local count=math.max(2,math.floor(cfg.count*cue.intensity+.5))
-                        local half=math.floor(count/2)
-                        local speed=cfg.speed*(.6+.4*cue.intensity)
-                        local color=cfg.color or data.sparks.colors.warm
-                        local cool=data.sparks.look.cooling.warm
-                        -- (AP-16) `debris`: not sparks but chips of the thing that landed (a shelf of ice: the flat tumbling pieces of the roadside ice wall, `accent` in a share of them)
-                        local chips=cfg.debris==true
-                        -- one fan along the road ahead of the face and one behind it
-                        for _,dir in ipairs({1,-1}) do
-                            local req={x=x,y=y+(cfg.height or .12),z=z,dx=sin*dir,dz=cos*dir,vx=0,vz=0,up=cfg.up,speed=speed,intensity=cue.intensity,
-                                count=dir==1 and count-half or half,color=color,kind="press_strike",metal=not chips,debris=chips,cool=(not chips) and cool or nil,rank=rank,scale=cfg.scale,life=cfg.life,
-                                accent=chips and cfg.accent or nil,accent_share=chips and cfg.accent_share or nil}
-                            state.spawned=state.spawned+req.count
-                            emit(req)
-                        end
-                        if M.log then M.log("press_strike",h,{count=count,rank=rank,x=x,z=z}) end
-                    end
+                    if fan(state,cfg,emit,h,t,h.id,rank,x,y,z,sin,cos) then state.strikes=state.strikes+1 end
                 end
+            end
+            -- (Sprint 6 F05-T11) a kart smashed the fallen ice (gimmicks.shatter): the pieces fly from the kart, along its way
+            local broke=h.brittle and session.hazard_breaks and session.hazard_breaks[h.id]
+            broke=broke and broke[gimmicks.cycle(h,t)]
+            if broke and state.broke[h.id]~=broke then
+                state.broke[h.id]=broke
+                local rank=hits.relevance(session,broke,cfg.near)
+                if not rank then skip(state,"far")
+                elseif fan(state,cfg,emit,h,t,h.id.."_break",rank,broke.x,(track.points[h.node].y or 0)+.5,broke.z,math.sin(broke.yaw),math.cos(broke.yaw)) then state.breaks=state.breaks+1 end
             end
         end
     end

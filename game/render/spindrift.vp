@@ -1,0 +1,31 @@
+#version 140
+// The gust of the Ice Bridge Winds (Frostfire Run, Sprint 6 F05-T10) as one GPU particle field, the technique of the steam (steam.vp): nothing is simulated on the CPU, every quad is placed from the clock of its hazard alone,
+// so the snow stands still in a pause and runs backwards in a rewind. The frame is that of the deck: +x to the lee edge, +y up, +z the way the karts drive; the sheltered half (x < 0) stays clear.
+//   warning  thin snakes of snow creep over the lee half and fall off its edge            blast  long streaks and torn clouds shoot over it, a little above the deck, and dive behind the edge            after  what is in the air flies on and is gone
+//   position   where a flake is born (y = 0: a snake of the warning)          texcoord0  corner sign (the importer turns v into 1 - v)          color  r1..r4: random numbers, r2 < .2: a torn cloud
+// The mesh is tools/asset_import/weather_volumes.py `spindrift`; tests/test_bridge_winds.py reads the constants below. The uniforms keep the names of the steam: core/environment/life.lua drives both.
+in highp vec4 position;
+in highp vec2 texcoord0;
+in highp vec4 color;
+out mediump vec2 var_uv;
+out mediump vec4 var_a;          // x alpha, y age 0..1, z random, w 1 = a torn cloud
+out highp vec3 atm_world;
+uniform vs_uniforms {
+    highp mat4 view_proj;
+    highp mat4 mtx_view;
+    highp mat4 mtx_world;
+    highp vec4 steam_run;        // x seconds of the hazard's clock (never negative), y its period, z when the blast begins, w when it ends (seconds in the cycle)
+    highp vec4 steam_cfg;        // x density 0..1, y opacity gain, z when the warning begins, w unused
+};
+const float LEAD = 0.15;         // the first streaks fly this long before the gust carries anybody
+const float WAY = 8.0;           // metres a flake of the blast flies before it is gone (it crosses the lee half and 4 m of air behind the edge)
+const float FAST_MIN = 10.0;     // m/s of the blast ...
+const float FAST_MAX = 16.0;
+const float CREEP_MIN = 2.6;     // ... and of the snakes
+const float CREEP_MAX = 4.4;
+const float CREEP_WAY = 4.6;    // metres a snake creeps
+const float SHOW = -0.4;         // the blast fades in from here on: the sheltered half stays clear
+const float EDGE = 4.05;         // the lee edge of the deck; behind it the snow dives by ... x metres squared
+const float DIVE = 0.11;
+const float DIVE_CREEP = 0.62;
+#include "/game/render/gust.glsl"

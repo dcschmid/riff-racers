@@ -59,16 +59,17 @@ def journey(run,size,out):
     press(run,'d');run.wait('SHELL_CREDITS 6/6');press(run,'a');run.wait('SHELL_CREDITS 5/6')
     press(run,'Return');run.wait('SHELL_CREDITS_MODE list')
     time.sleep(.5);capture(out,'credits-third-party-list')
-    for item in range(1,11):
+    last=len(entries)          # the engine entry, with the long licence the reader is scrolled through, is always last
+    for item in range(1,last+1):
         if item>1:press(run,'Down');run.wait('SHELL_CREDITS_MODE list item=%d '%item)
         press(run,'Return');run.wait('SHELL_CREDITS_MODE detail item=%d '%item)
-        if item in (1,4,10):time.sleep(.3);capture(out,'credits-detail-%02d'%item)
+        if item in (1,3,last):time.sleep(.3);capture(out,'credits-detail-%02d'%item)
         press(run,'Return');run.wait('SHELL_CREDITS_MODE license item=%d file=1 '%item)
         # Each actual file is read from the archive, including all engine notices.
         count=len(entries[item-1]["files"])
         for file in range(1,count+1):
             if file>1:press(run,'Right');run.wait('SHELL_CREDITS_MODE license item=%d file=%d '%(item,file))
-            if (item,file) in ((1,1),(10,1)):
+            if (item,file) in ((1,1),(last,1)):
                 time.sleep(.3);capture(out,'credits-license-%02d-%02d'%(item,file))
                 press(run,'Next');run.wait('SHELL_CREDITS_SCROLL 13')
                 press(run,'Up');run.wait('SHELL_CREDITS_SCROLL 12')
@@ -112,4 +113,4 @@ def journey(run,size,out):
     assert all(int(r[2])==0 for r in rows),'Reading text overflow: '+repr([r for r in rows if int(r[2])])
     assert max(int(r[1]) for r in rows)<=1000,'Credits node budget'
     assert 'ERROR:SCRIPT:' not in text and 'ERROR:RESOURCE:' not in text
-    print('CREDITS PASS',size,'six sections, ten entries, all legal resources, keyboard/mouse, scroll and Back, nodes',max(int(r[1]) for r in rows),flush=True)
+    print('CREDITS PASS',size,'six sections, %d entries, all legal resources, keyboard/mouse, scroll and Back, nodes'%last,max(int(r[1]) for r in rows),flush=True)

@@ -696,6 +696,8 @@ Es gibt **keinen neuen Überlauf** und **keine Freigabe, die zu beantragen wäre
 | Dampfventile `steam_vent_1`, `_2` (`ff-steam-grate`, `ff-vent-stack`, Strahl-Modelle `ff-steam-jet`) | Frostfire Collapse, Meter 1592 und 1641 | weiße Strahl-Modelle im Ausstoß |
 | Flammen (22), Funkenquellen (20), Rauchfahnen (20), Fahnen, Zuschauer | verteilt | Glut, Rauch, Funken (`fx.lua`); Wetter: Schnee um das Kart |
 
+> Nachtrag Sprint 6 F05-T09 (2026-12-27): Die zwei Lavaschlote sind jetzt die ersten beiden von acht Feldern der Thermal Vent Sequence (`grate` mit `cue` thermal, `ff-thermal-field` statt `ff-vent-grate`, Takt 6,857 s). Der Aschepuff hängt weiter an `lava_vent_1` und `_2`, `kind` in `vfx.json` ist `grate`. Orte und Zeiten der Tabellen unten beschreiben den Stand vor diesem Paket.
+
 **Befund (Standbilder des unveränderten Standes, `frostfire/baseline-zones-720.jpg`, zwölf Karts, Imani im Feld):**
 
 | Befund | Folge |

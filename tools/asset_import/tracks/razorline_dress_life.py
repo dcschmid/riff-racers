@@ -2,7 +2,7 @@
 or inside the pit lane; the model-component budget of the race collection (256, tools/asset_import/presentation_assets.py) is the limit, so every entry earns its place:
 
   slewing cranes     three of the far cranes turn their jibs (a yaw sweep about the tower, one slow swing every 30-50 s): the view from the Razor Bridge, the arena and the ring
-  stage lights       blinking beacons chase down both sides of the start straight toward the RIFF RACERS gantry, one every ~28 m, phase-shifted along the straight
+  stage lights       blinking beacons chase down both sides of the start straight toward the RIFFCHARGED gantry, one every ~28 m, phase-shifted along the straight
   pit crew           three mechanics turn toward the lane (a yaw sweep, speed and phase differ per person), the others stand as landmarks
   pit status lights  red at the entry, green at the exit: blinking beacons beside the lane's two gantries
   stack smoke        three of the skyline's smokestacks breathe a plume of smoke (a scrolling column on the chimney top)

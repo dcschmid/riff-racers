@@ -6,7 +6,7 @@ local rail=require "game.ui.track_select.rail"
 local skin=require "game.ui.common.setup.skin"
 local T=require("game.ui.common.setup.tokens").neutral
 local L=require "game.ui.track_select.layout"
-local soundtrack=require "game.content.audio.music"
+local genre=require("game.ui.track_select.model").genre
 local layout=require "game.ui.common.layout"
 local words=require "game.ui.credits.wrap"
 local M={}
@@ -14,8 +14,7 @@ function M.build(self,m)
     local row,track=m.row,m.row.track
     self.measure=self.measure or require("game.ui.credits.measure").new()
     skin.header(self,string.format("SELECT TRACK   /   %02d OF %02d",m.index,#m.tracks),string.upper(track.name))
-    local master=soundtrack.masters[track.music_id]
-    skin.display(self,L.col,541,string.upper(master and master.subgenre or m.world.config.name),23,self.ui_theme.accent_text,445)
+    skin.display(self,L.col,541,string.upper(genre(track) or m.world.config.name),23,self.ui_theme.accent_text,445)
     -- the saved difficulty by name: the lap count alone did not say which of the five formats it belongs to (UI sprint 2, package 06)
     local tier=require("game.core.race.difficulty").get(require("game.app.state").settings.difficulty)
     self.laps_line=skin.text(self,L.col,513,string.upper(tier.name).."  /  "..tier.lap_count.." LAPS",20,T.white,445)

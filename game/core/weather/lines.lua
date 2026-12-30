@@ -29,6 +29,7 @@ function M.build(track,w,roofs)
     if not S.enabled or not w or not w.enabled then return end
     local count=math.max(8,math.floor(track.length/S.section_length))
     local z={count=count,length=track.length,time=0,cold=w.profile and w.profile.ladder=="snow",sec={},karts={}}
+    local spots=S.ice.spots[track.id] or {}          -- the ice of a track lies where that track paints it (Frostfire Run: on its frost zones)
     for i=1,count do
         local mid=(i-.5)/count
         local sec={wet={w.road_wetness,w.road_wetness},snow={w.snow_amount,w.snow_amount},packed={w.snow_packed or 0,w.snow_packed or 0},
@@ -37,7 +38,7 @@ function M.build(track,w,roofs)
         local node=M.node_at(track,mid*track.length)
         local p=track.points[node]
         if roofs and #roofs>0 and p then sec.roof=shelter.factor(roofs,p.x,p.y or 0,p.z) end
-        for _,spot in ipairs(S.ice.spots) do
+        for _,spot in ipairs(spots) do
             if math.abs(mid-spot)<=S.ice.half or math.abs(mid-spot-1)<=S.ice.half then sec.spot=true end
         end
         z.sec[i]=sec

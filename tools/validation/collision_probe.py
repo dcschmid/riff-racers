@@ -10,6 +10,8 @@ The trials are written from track.json (the same geometry the Bullet scene is ge
   wall      barrier pieces of the road, the shortcut corridors and the pit lane, sampled every ~35 m: the kart starts 3 m inside, aimed 35 degrees into the wall at 24 m/s
   prop      every landmark with collision boxes (gantries, gates, debris): the kart drives from the road at its centre at 18 m/s
   body      the solid stone body of every ramp (ramp supports): the kart drives into it from the side at 12 m/s
+  ride      straight over every launch ramp at 14, 22 and 30 m/s, in its middle and .6 / .15 m inside each edge: no wall contact at all (needs the plank free of the cheeks under it)
+  beside    straight past every launch ramp on the road, .15 to .7 m outside its edge: the cheek may be grazed at an angle but never hit head-on (blow at most .6 of the entry speed)
   jump      every twin-ramp: a pilot takes each ramp lane at 12 .. 30 m/s; a clean run does not touch a wall, is not recovered and ends on the road
   opening   every barrier opening (a shortcut mouth or merge, the pit lane's mouth and tail): a kart that hugs the barrier a few degrees into it, 14 m before the opening, and does not turn: it must pass the
             opening and still end on the road, a corridor or the pit lane, at the height of the surface (the pocket between the end of the barrier and the side wall of a corridor let it drive off the edge)
@@ -26,7 +28,7 @@ sys.path.insert(0, str(ROOT / 'tools/validation'))
 sys.path.insert(0, str(ROOT / 'tools/asset_import'))
 import engine_args
 import track_paths
-from track_geometry import geometry, route_walls, pit_walls, landmark_geometry, ramp_supports, main_distance, pit_clearance
+from track_geometry import box_top, geometry, ramps, route_walls, pit_walls, landmark_geometry, ramp_supports, ramp_frame, main_distance, pit_clearance, in_deck_gap, deck_gap_walls
 
 OUTPUT = engine_args.evidence_dir(ROOT)
 SPACING = 35.0
@@ -254,6 +256,56 @@ def launch_trials(track, boost=False, back=18.0):
     return out
 
 
+def ramp_trials(track):
+    """Straight runs over and beside every launch ramp, from 7 m before its tail (less where a boost pad lies there) to just behind its lip: `ride` keeps the kart's centre on the plank (in the middle, .6 m and .15 m inside each edge)
+    and must not touch a wall at all; `beside` passes with the centre .15 to .7 m outside the plank edge and may only graze the cheek (see judge). A line that some other solid narrows to less than a
+    kart (the rail of a route deck, the wall of the Iron Leap pit) is not driven: it would test that solid."""
+    others = geometry(track)[1] + route_walls(track) + pit_walls(track) + deck_gap_walls(track) + [p[1:] for p in landmark_geometry(track)]
+
+    def free(x, z, yaw, y, length, plank):
+        heights = [max(y, (box_top(plank, x + math.sin(yaw) * k / 4, z + math.cos(yaw) * k / 4) or -99) + .28) for k in range(int(length * 4) + 1)]
+        for bx, by, bz, w, h, d, byaw, _ in others:
+            if by + h / 2 < y - KART or math.hypot(bx - x, bz - z) > math.hypot(w, d) / 2 + length + 2:
+                continue
+            for k in range(int(length * 4) + 1):
+                if by + h / 2 < heights[k] - KART:                           # below the kart that rides up the plank
+                    continue
+                dx, dz = x + math.sin(yaw) * k / 4 - bx, z + math.cos(yaw) * k / 4 - bz
+                lx, lz = dx * math.cos(byaw) - dz * math.sin(byaw), dx * math.sin(byaw) + dz * math.cos(byaw)
+                if math.hypot(max(abs(lx) - w / 2, 0), max(abs(lz) - d / 2, 0)) < KART + .05:
+                    return False
+        return True
+
+    def on_pad(x, z):
+        for pad in track.get('boost_pads', []):
+            p, q = track['points'][pad['node'] - 1], track['points'][pad['node'] % len(track['points'])]
+            h = math.atan2(q['x'] - p['x'], q['z'] - p['z'])
+            if math.hypot(p['x'] + math.cos(h) * pad.get('offset', 0) - x, p['z'] - math.sin(h) * pad.get('offset', 0) - z) < max(pad['radius'], pad.get('length', 0) / 2):
+                return True
+        return False
+    out = []
+    for r, plank in zip(track.get('ramps', []), ramps(track)):
+        px, pz, yaw, base = ramp_frame(track, r)
+        half, length = r['width'] / 2, r['length']
+        lanes = [('ride', 0.0)] + [('ride', s * (half - inside)) for inside in (.6, .15) for s in (-1, 1)]
+        if not r.get('route'):                                             # a route deck is hardly wider than its ramp: no way past it
+            lanes += [('beside', s * (half + outside)) for outside in (.15, .4, .7) for s in (-1, 1)]
+        for kind, lateral in lanes:
+            off, run_in = r.get('offset', 0) + lateral, 7.0
+            while True:
+                back = -length / 2 - run_in
+                x, z = px + math.cos(yaw) * off + math.sin(yaw) * back, pz - math.sin(yaw) * off + math.cos(yaw) * back
+                if run_in <= 2.5 or not on_pad(x, z):                     # a boost at the start (Frostfire's summit pad ends 3 m before the ramps) would make the entry speed, and so the limit of the judge, wrong
+                    break
+                run_in -= .5
+            if not free(x, z, yaw, base + .28, length + run_in - .3, plank):
+                continue
+            for speed in (14, 22, 30):
+                out.append(dict(id=f"{kind}_{r['id']}_{lateral:+.2f}_{speed}", kind=kind, x=round(x, 3), y=round(base + .28, 3), z=round(z, 3), yaw=round(yaw, 5), speed=speed, steer=0, throttle=1,
+                                time=round((length + run_in + .5) / speed, 3), debug=True))
+    return out
+
+
 def outside_trials(track, speed=24, angle=35, ground=1.2):
     """The barrier from the outside where the road is at ground level (a kart that is outside after a jump or a fall must not get back onto the road across it): 3 m outside the barrier, `angle` degrees into
     it. The judge wants the kart still outside, or recovered, at the end."""
@@ -300,9 +352,10 @@ def trials(track, jumps=True, shoulders=True, boost=False, abuse=False):
         t = box_trial('prop_' + name, 'prop', x, y, z, w, h, d, yaw, ax, az, fast['prop'], 1.8)
         t['y'] = round(ay + .3, 3)
         out.append(t)
-    cheeks = ramp_supports(track)                           # masonry tracks only: two cheek walls per ramp, left then right (other tracks have none and no body trials)
-    for k, r in enumerate(track.get('ramps', []) if len(cheeks) == 2 * len(track.get('ramps', [])) else []):
-        for sign, (x, y, z, w, h, d, yaw, pitch) in ((-1, cheeks[2 * k]), (1, cheeks[2 * k + 1])):
+    cheeks = ramp_supports(track)                           # masonry tracks only: per ramp the left and the right cheek first, then their fronts (other tracks have none and no body trials)
+    per = len(cheeks) // max(1, len(track.get('ramps', [])))
+    for k, r in enumerate(track.get('ramps', []) if cheeks else []):
+        for sign, (x, y, z, w, h, d, yaw, pitch) in ((-1, cheeks[per * k]), (1, cheeks[per * k + 1])):
             # from outside the plank, 3.5 m clear of the cheek, aimed at it: the kart must not get through to the ramp side (a plane through the cheek)
             ax, az = x + math.cos(yaw) * sign * 3.5, z - math.sin(yaw) * sign * 3.5
             if not drivable(track, ax, az):
@@ -310,6 +363,7 @@ def trials(track, jumps=True, shoulders=True, boost=False, abuse=False):
             ox, oz = -sign * math.cos(yaw), sign * math.sin(yaw)          # toward the ramp
             out.append(dict(id=f"body_{r['id']}_{'l' if sign < 0 else 'r'}", kind='body', x=round(ax, 3), y=round(y - h / 2 + .3, 3), z=round(az, 3), yaw=round(math.atan2(ox, oz), 4), speed=fast['body'], steer=0,
                             throttle=1, time=1.3, plane=dict(nx=round(ox, 5), nz=round(oz, 5), d=round(ox * x + oz * z, 4)), at=[round(x, 1), round(z, 1)]))
+    out += ramp_trials(track)
     if shoulders:
         # shoulder runs: a pilot drives the outer edge of the road (asphalt edge + 2.2 m, on the shoulder) of both sides for ~110 m at 14 m/s, every ~160 m of the lap; it must never fall through
         # the road (a hole in the slabs on the outside of a bend), and must not be recovered
@@ -338,7 +392,7 @@ def trials(track, jumps=True, shoulders=True, boost=False, abuse=False):
     return out
 
 
-def run(engine, path, timeout, port=8190):
+def run(engine, path, timeout, port=int(os.environ.get('COLLISION_PORT', '8190'))):          # COLLISION_PORT: one per engine when several tracks run side by side
     log = OUTPUT / 'collision-probe.log'
     command = [engine, '--config=racing.boot_mode=race', f'--config=racing.collision_probe={path}', '--config=physics.max_fixed_timesteps=8', '--config=engine.max_time_step=0.2',
                '--config=sound.device=null', f'--config=engine.webserver_port={port}', '--config=display.width=640', '--config=display.height=360', *engine_args.track_config(), engine_args.project_file()]
@@ -356,6 +410,10 @@ def run(engine, path, timeout, port=8190):
     if not lines or 'COLLISION_PROBE_DONE' not in log.read_text():
         raise RuntimeError('collision probe did not finish; inspect ' + str(log))
     results = [dict(item.split('=', 1) for item in l.split('COLLISION_TRIAL ', 1)[1].split() if '=' in item) for l in lines]
+    impacts = {}                                  # the hardest wall contact of a trial, m/s across the wall
+    for l in log.read_text().splitlines():
+        if 'COLLISION_DAMAGE ' in l:
+            impacts[l.split('id=', 1)[1].split()[0]] = max((float(part.rsplit('@', 1)[1]) for part in l.rsplit('order=', 1)[1].split('>') if part.startswith('wall_contact@')), default=0.0)
     traces = {}                                   # the trials with `debug` print their position 8 times a second: an escape that a recovery then undoes shows in it
     for l in log.read_text().splitlines():
         if 'COLLISION_DEBUG ' in l:
@@ -364,6 +422,7 @@ def run(engine, path, timeout, port=8190):
             traces.setdefault(fields[0], []).append((float(values['x']), float(values['y']), float(values['z'])))
     for r in results:
         r['trace'] = traces.get(r['id'], [])
+        r['impact'] = impacts.get(r['id'], 0.0)
     return results
 
 
@@ -413,6 +472,12 @@ def judge(track, trial, result):
         return True, ''
     if trial['kind'] == 'jump':
         ramp = next(r for r in track['ramps'] if r['id'] == trial['ramp'])
+        # Sprint 6 I01-T07: a ramp that launches over a declared deck gap (track.deck_gaps, the Iron Leap pit) may drop a slow kart into the pit: that is the
+        # risk, not a collision fault. The kart must touch down inside the pit and either be recovered or stand on its floor (never below it: no fall-through).
+        if any(g['ramp'] == ramp['id'] for g in track.get('deck_gaps', [])) and result['land_x'] != '-' and in_deck_gap(track, float(result['land_x']), float(result['land_z'])):
+            if not int(result['recov']) and float(result['end_y']) < -.5:
+                return False, f"fell through the pit floor: ended {float(result['end_y']):.1f} m"
+            return True, 'dropped into the declared pit' + (' and was recovered' if int(result['recov']) else '')
         if int(result['recov']):
             return False, 'recovered'
         if int(result['walls']):
@@ -439,6 +504,12 @@ def judge(track, trial, result):
             EXCUSED.append(trial['id'])
             return True, ''
         return False, f"centre crossed the plane of the solid by {float(result['max_s']):.2f} m and ended at ({ex:.0f}, {ez:.0f}), {main_distance(track, ex, ez):.1f} m from the road edge, {ey:.1f} m high"
+    if trial['kind'] == 'ride':
+        return not int(result['walls']), f"{result['walls']} wall contacts, left at {float(result['speed']):.1f} m/s"
+    if trial['kind'] == 'beside':
+        # The kart meets the oblique front of the cheek at about 20 degrees: the blow is a fraction of its speed. The old 1 m high end face took all of it (0.7 to 1.5 of the entry speed: the kart
+        # still accelerates before it).
+        return result['impact'] <= .6 * trial['speed'], f"hit the ramp at {result['impact']:.1f} m/s"
     if result.get('inside') == '1':
         return False, f"centre inside the solid by {float(result['depth']):.2f} m"
     return True, ''                                   # a recovery after the kart was stopped (pinned against the solid) is the intended end of a head-on trial

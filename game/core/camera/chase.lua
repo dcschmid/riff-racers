@@ -10,24 +10,37 @@ function M.step(state,kart,dt,config)
     state.yaw=state.yaw+util.angle(kart.yaw-state.yaw)*(1-math.exp(-c.heading_follow*dt))
     state.height=state.height or kart.y
     state.height=state.height+(kart.y-state.height)*(1-math.exp(-(kart.grounded and c.follow or c.jump_follow)*dt))
-    local forward=vmath.vector3(math.sin(state.yaw),0,math.cos(state.yaw))
-    local side=vmath.vector3(math.cos(state.yaw),0,-math.sin(state.yaw))
-    local origin=vmath.vector3(kart.x,state.height+1.1,kart.z)
+    -- In numbers, with four vectors kept for the life of the camera: this runs in every frame (docs/performance.md).
+    local fx,fz=math.sin(state.yaw),math.cos(state.yaw)          -- forward; the side is (fz, 0, -fx)
+    local ox,oy,oz=kart.x,state.height+1.1,kart.z
     local frame=kart.drifting and -kart.roll*c.drift_frame*5 or 0
-    local desired=origin-forward*(c.distance+math.min(kart.speed,38)*c.speed_distance)
-        +vmath.vector3(0,c.height,0)+side*frame
-    if not state.position then state.position=desired end
-    -- Recovery/respawn teleports: tracks with large drops opt in via camera.snap_distance.
-    if c.snap_distance and vmath.length(desired-state.position)>c.snap_distance then
-        state.position=desired; state.height=kart.y
+    local back=c.distance+math.min(kart.speed,38)*c.speed_distance
+    local x,y,z=ox-fx*back+fz*frame,oy+c.height,oz-fz*back-fx*frame
+    if not state.position then
+        state.position=vmath.vector3(x,y,z)
+        state.origin,state.target,state.up,state.groups=vmath.vector3(),vmath.vector3(),vmath.vector3(0,1,0),{hash("wall")}
+        state.px,state.py,state.pz=x,y,z
     end
-    local position=vmath.lerp(1-math.exp(-c.follow*dt),state.position,desired)
+    -- Recovery/respawn teleports: tracks with large drops opt in via camera.snap_distance.
+    if c.snap_distance and (x-state.px)^2+(y-state.py)^2+(z-state.pz)^2>c.snap_distance^2 then
+        state.px,state.py,state.pz=x,y,z; state.height=kart.y
+    end
+    local t=1-math.exp(-c.follow*dt)
+    local px,py,pz=state.px+(x-state.px)*t,state.py+(y-state.py)*t,state.pz+(z-state.pz)*t
+    local position,origin,target=state.position,state.origin,state.target
+    position.x,position.y,position.z=px,py,pz
+    origin.x,origin.y,origin.z=ox,oy,oz
     -- Clamp the smoothed position too: smoothing must not move back inside a wall.
-    local hit=physics.raycast(origin,position,{hash("wall")})
-    if hit then position=hit.position+hit.normal*.6 end
-    state.position=position
-    local target=origin+forward*(c.look_ahead+kart.speed*c.speed_look)+side*frame*.5
-    local view=vmath.matrix4_look_at(state.position,target,vmath.vector3(0,1,0))
+    local hit=physics.raycast(origin,position,state.groups)
+    if hit then
+        local p,n=hit.position,hit.normal
+        px,py,pz=p.x+n.x*.6,p.y+n.y*.6,p.z+n.z*.6
+        position.x,position.y,position.z=px,py,pz
+    end
+    state.px,state.py,state.pz=px,py,pz
+    local ahead=c.look_ahead+kart.speed*c.speed_look
+    target.x,target.y,target.z=ox+fx*ahead+fz*frame*.5,oy,oz+fz*ahead-fx*frame*.5
+    local view=vmath.matrix4_look_at(position,target,state.up)
     go.set_position(state.position,state.object)
     go.set_rotation(vmath.quat_matrix4(vmath.inv(view)),state.object)
     local mode=require("game.core.preferences.runtime").get("gameplay.speed_effects")

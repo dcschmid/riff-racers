@@ -6,6 +6,8 @@ local tyres=require "game.core.racers.tyres"
 local material=require "game.core.track.material"
 local pit_service=require "game.core.racers.pit_service"
 local pedal_curve=require "game.core.racers.pedal_curve"
+local scratch=require "game.core.scratch"
+local rotation=scratch.rotation            -- (yaw, pitch, roll): one reused rotation, only as the argument of the next engine call
 local M={}
 local REPLAY_BASE={drive_idle=true,drive_left=true,drive_right=true,drive_accel=true,drive_brake=true,drive_hit=true,
     garage_idle=true,victory=true,defeat=true,stand_idle=true}
@@ -336,7 +338,7 @@ function M.step(state,session,dt)
         end
         weight_transfer(visual,k,dt)
         landing_spring(visual,k,dt)
-        go.set_rotation(vmath.quat_rotation_z(-(k.roll or 0)*.35),visual.driver)
+        go.set_rotation(rotation(0,0,-(k.roll or 0)*.35),visual.driver)
         if visual.motion then
             if session.rewind_playback and k.rewind_clip then
                 local name=k.rewind_clip
@@ -352,8 +354,10 @@ function M.step(state,session,dt)
             else
                 visual.rewind_clip=nil
                 animate(visual,session.race.drivers and session.race.drivers[i],k,dt,session.race.phase,#session.karts,session,i)
-                if session.rewind and not session.rewind.closed then
-                    k.rewind_clip=visual.motion.clip;k.rewind_cursor=go.get(model(visual.driver),"cursor")
+                -- (only right before the recorder takes its next picture, 20 a second: reading a property of a model leaves garbage in the engine binding)
+                if session.rewind and not session.rewind.closed and (not k.rewind_clip or not session.rewind.next or session.race.elapsed+.018>=session.rewind.next) then
+                    visual.driver_url=visual.driver_url or model(visual.driver)
+                    k.rewind_clip=visual.motion.clip;k.rewind_cursor=go.get(visual.driver_url,"cursor")
                 end
             end
         end
@@ -362,11 +366,13 @@ function M.step(state,session,dt)
         local front_spin=visual.front_spin
         for j,id in ipairs(visual.wheels) do
             local steer=j<=2 and (k.visual_steer or 0)*.32 or 0
-            go.set_rotation(vmath.quat_rotation_y(steer)*vmath.quat_rotation_x(j<=2 and front_spin or state.spin[i]),id)
+            go.set_rotation(rotation(steer,j<=2 and front_spin or state.spin[i],0),id)
         end
         if visual.steering then
             -- visual_steer > 0 is a left turn: the rim turns counter-clockwise as seen by the driver (+ about the column axis).
-            go.set_rotation(visual.steering.tilt*vmath.quat_rotation_y((k.visual_steer or 0)*visual.steering.max),visual.steering.id)
+            local rim=visual.steering
+            rim.parts=rim.parts or scratch.parts(rim.tilt)
+            go.set_rotation(scratch.turned(rim.parts,(k.visual_steer or 0)*rim.max),rim.id)
         end
         if visual.lever then
             -- The lever follows the pull clip from the frame it starts; at rest (and after the clip) it stands upright.
@@ -376,7 +382,7 @@ function M.step(state,session,dt)
             -- the review loop (racing.review_loop) repeats the clip: the lever repeats with it
             if pulling and visual.review_loop then l.time=l.time%driver_motion.DURATION[visual.motion.clip] end
             local angle=pulling and l.curve[math.min(math.floor(l.time*l.fps)+1,#l.curve)] or 0
-            go.set_rotation(vmath.quat_rotation_x(math.rad(angle)),l.id)
+            go.set_rotation(rotation(0,math.rad(angle),0),l.id)
         end
         if visual.pedals then
             -- A pedal tips with the clip that is playing (positive = forward and down about X); it is only written when its angle changes.
@@ -404,10 +410,13 @@ function M.step(state,session,dt)
         if visual.calipers then
             -- steered like the front wheels (FRONT_STEER 0.32 rad at full lock), never spun
             local steer=(k.visual_steer or 0)*.32
-            for _,id in ipairs(visual.calipers) do go.set_rotation(vmath.quat_rotation_y(steer),id) end
+            for _,id in ipairs(visual.calipers) do go.set_rotation(rotation(steer,0,0),id) end
         end
         local boosted=(k.boost_time or 0)>0
-        go.set(model(visual.shell or state.objects[i]),"concert",vmath.vector4(boosted and 1 or .3,boosted and 1 or 0,0,0))
+        if boosted~=visual.boosted then          -- (only sent when it changes)
+            visual.boosted=boosted
+            go.set(model(visual.shell or state.objects[i]),"concert",vmath.vector4(boosted and 1 or .3,boosted and 1 or 0,0,0))
+        end
     end
     pit_service.step(state,session)
 end

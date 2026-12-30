@@ -309,25 +309,25 @@ def highlights_machine_reign(L):
     s.append(shot('arc_coil', 'Arc coil', 'Lightning Climb arc coil', 'Low front view into the arcing coil',
                   spec(frame(c45, back=-16, side=3, up=1.8), look_at(c45, ahead=0, side=0, up=4.0), fov=58, freeze=1.0),
                   review=dict(review_node=38, review_speed=14, review_clock='2.0')))
-    s.append(shot('bridge_wide', 'Broken Bridge, wide', 'Broken Bridge over the lava fall', 'Low wide view up at the broken span',
+    s.append(shot('bridge_wide', 'Stormwalk Connector, wide', 'Stormwalk Connector over the lava fall', 'Low wide view up at the broken span',
                   spec((-330, 6, 262), (-290, 24, 215), fov=62, freeze=0.8), review=dict(review_node=52, review_speed=20)))
     br = dict(review_route='broken_bridge:0', review_speed=22)
-    s.append(chase('bridge_kicker_front', 'Bridge kicker, front low', 'Broken Bridge kicker', 'Low front view of the kart over the broken span', (3.5, -4.0, 11), (0, 0.6, 0), br, fov=46, freeze=2.95))
-    s.append(chase('bridge_kicker_side', 'Bridge kicker, side', 'Broken Bridge kicker', 'Side view over the broken span', (10.5, -3.6, 3.5), (0, 0.4, 1.5), br, fov=44, freeze=2.95))
-    s.append(chase('bridge_chase', 'Broken Bridge chase', 'Broken Bridge road', 'Raised chase view on the bridge road', (4, 4.5, -12), (0, 0.5, 10), dict(review_node=60, review_speed=22), freeze=0.8))
+    s.append(chase('bridge_kicker_front', 'Thunder Drop, front low', 'Thunder Drop', 'Low front view of the kart over the broken span', (3.5, -4.0, 11), (0, 0.6, 0), br, fov=46, freeze=2.95))
+    s.append(chase('bridge_kicker_side', 'Thunder Drop, side', 'Thunder Drop', 'Side view over the broken span', (10.5, -3.6, 3.5), (0, 0.4, 1.5), br, fov=44, freeze=2.95))
+    s.append(chase('bridge_chase', 'Stormwalk Connector chase', 'Stormwalk Connector road', 'Raised chase view on the bridge road', (4, 4.5, -12), (0, 0.5, 10), dict(review_node=60, review_speed=22), freeze=0.8))
     s.append(chase('cliff_run', 'Cliff Run', 'Cliff Run sweepers', 'Raised outside chase view', (7, 4.0, -11), (0, 0.5, 10), dict(review_node=90, review_speed=26), freeze=0.8))
     s.append(chase('rockfall', 'Rockfall', 'Cliff Run rockfall', 'Low chase view toward the falling rocks', (4, 2.4, -10), (0, 2.0, 12), dict(review_node=92, review_speed=16, review_clock='1.8'), freeze=1.2))
     s.append(chase('forge_hall', 'Furnace hall', 'The Forge furnace hall', 'Chase view between the machines', (3, 2.6, -10), (0, 1.8, 12), dict(review_node=114, review_speed=20, review_clock='1.5'), freeze=0.8, fov=60))
-    s.append(chase('furnace_cut', 'Furnace Cut', 'Furnace Cut corridor', 'Behind and above the kart in the cut', (2.5, 3.2, -9), (0, 0.8, 10), dict(review_route='furnace_cut:6', review_speed=20), freeze=0.8))
+    s.append(chase('furnace_cut', 'Anvil Passage', 'Anvil Passage corridor', 'Behind and above the kart in the cut', (2.5, 3.2, -9), (0, 0.8, 10), dict(review_route='furnace_cut:6', review_speed=20), freeze=0.8))
     s.append(chase('forge_drop', 'Forge Drop', 'Forge Drop steep descent', 'Raised chase view down the steep run', (-3, 5.0, -12), (0, -1.0, 10), dict(review_node=140, review_speed=26), freeze=0.8))
     hr = dict(review_node=183, review_speed=26, review_lane=6.0)
-    s.append(chase('hammer_front_low', 'Hammer jump, front low', 'The Hammer risk ramp', 'Low front view of the leap', (3.5, -3.4, 11), (0, 0.6, 0), hr, fov=46, freeze=2.6))
-    s.append(chase('hammer_side', 'Hammer jump, side', 'The Hammer risk ramp', 'Side view of the leap', (10.5, -3.0, 3.5), (0, 0.4, 1.5), hr, fov=44, freeze=2.6))
+    s.append(chase('hammer_front_low', 'Anvil Hop, front low', 'Anvil Hop risk ramp', 'Low front view of the leap', (3.5, -3.4, 11), (0, 0.6, 0), hr, fov=46, freeze=2.6))
+    s.append(chase('hammer_side', 'Anvil Hop, side', 'Anvil Hop risk ramp', 'Side view of the leap', (10.5, -3.0, 3.5), (0, 0.4, 1.5), hr, fov=44, freeze=2.6))
     s.append(chase('hammer_press', 'Hammer presses', 'The Hammer press gauntlet', 'Low chase view toward the hammers', (4, 2.4, -10), (0, 2.0, 12), dict(review_node=161, review_speed=16, review_clock='1.5'), freeze=1.2))
     s.append(chase('tunnel_cut', 'Maintenance tunnel', 'Maintenance tunnel shortcut', 'Behind the kart in the tunnel', (2.2, 2.2, -8), (0, 1.0, 10), dict(review_route='maintenance_cut:4', review_speed=18), freeze=0.8, fov=60))
     s.append(chase('tunnel_hairpin', 'Tunnel hairpin', 'Hairpin beside the maintenance tunnel', 'Raised outside view into the hairpin', (-12, 7, -8), (4, 0.5, 14), dict(review_node=192, review_speed=22), freeze=1.4))
     s.append(chase('thunder_run', 'Thunder Run', 'Thunder Run S-bends', 'Raised chase view downhill', (4, 3.8, -11), (0, 0.5, 10), dict(review_node=236, review_speed=28), freeze=0.8))
-    s.append(chase('bonus_hammer_rain', 'Hammer jump in heavy rain', 'The Hammer risk ramp', 'Low front view of the leap (heavy rain)', (3.5, -3.4, 11), (0, 0.6, 0), hr, fov=46, freeze=2.6, weather='heavy_rain', preroll=14))
+    s.append(chase('bonus_hammer_rain', 'Anvil Hop in heavy rain', 'Anvil Hop risk ramp', 'Low front view of the leap (heavy rain)', (3.5, -3.4, 11), (0, 0.6, 0), hr, fov=46, freeze=2.6, weather='heavy_rain', preroll=14))
     s.append(shot('bonus_portal_rain', 'The Forge portal in heavy rain', 'The Forge portal', 'Low wide view of the portal (heavy rain)',
                   spec((-500, 32, 90), (-541, 36, 49), fov=62, freeze=0.8, preroll=14), review=dict(review_node=104, review_speed=20), weather='heavy_rain'))
     s.append(shot('blast_furnace', 'Blast furnace', 'Blast furnace and crucible', 'Wide landscape shot of the forge complex',
@@ -347,7 +347,7 @@ def highlights_frostfire_run(L):
     i47 = L.node(47)
     s.append(shot('icefall_press', 'Falling ice', 'Frozen Fang falling ice blocks', 'Low front view toward the ice-fall blocks',
                   spec(frame(i47, back=-16, side=3, up=1.8), look_at(i47, ahead=0, side=0, up=2.5), fov=56, freeze=1.2),
-                  review=dict(review_node=40, review_speed=14, review_clock='2.7')))
+                  review=dict(review_node=40, review_speed=14, review_clock='5.3')))
     n66 = L.node(66)
     s.append(shot('split_signs', 'High Road or Low Road', 'Split Rune Pass fork', 'Low view of the fork with both road signs',
                   spec(frame(n66, back=-24, side=0, up=3.2), look_at(n66, ahead=4, side=0, up=4.0), fov=60, freeze=1.4),
@@ -357,20 +357,21 @@ def highlights_frostfire_run(L):
     s.append(shot('dragon_maw_front', 'Dragon\'s Maw', 'Dragon\'s Maw skull gate', 'Low wide view of the skull maw',
                   spec((353, 6, -38), (353, 10, -92), fov=62, freeze=0.8), review=dict(review_node=118, review_speed=20)))
     s.append(chase('dragon_maw_chase', 'Through the Dragon\'s Maw', 'Dragon\'s Maw skull gate', 'Chase view into the maw', (3.5, 2.6, -10), (0, 2.5, 14), dict(review_node=116, review_speed=20), freeze=0.8, fov=64))
-    s.append(chase('lava_vents', 'Lava vents', 'Inferno Rift lava vents', 'Low chase view toward the erupting vents', (4, 2.4, -10), (0, 1.8, 12), dict(review_node=125, review_speed=16, review_clock='1.6'), freeze=1.2))
+    s.append(chase('lava_vents', 'Thermal Vent Sequence', 'Inferno Rift Thermal Vent Sequence', 'Low chase view toward the glowing fields', (4, 2.4, -10), (0, 1.8, 12), dict(review_node=125, review_speed=16, review_clock='5.95'), freeze=1.2))
     s.append(chase('rift_chase', 'Inferno Rift', 'Inferno Rift lava rivers', 'Raised chase view along the lava', (4.5, 4.2, -12), (0, 0.5, 10), dict(review_node=150, review_speed=24), freeze=0.8))
     lr = dict(review_route='hellfire_leap:0', review_speed=24)
-    s.append(chase('leap_front_low', 'Hellfire Leap, front low', 'Hellfire Leap over the lava rift', 'Low front view of the kart over the rift', (3.5, -3.0, 11), (0, 0.6, 0), lr, fov=46, freeze=3.4))
-    s.append(chase('leap_side', 'Hellfire Leap, side', 'Hellfire Leap over the lava rift', 'Side view over the lava', (10.5, -2.4, 3.5), (0, 0.4, 1.5), lr, fov=44, freeze=3.4))
+    s.append(chase('leap_front_low', 'Frostfire Leap, front low', 'Frostfire Leap over the lava rift', 'Low front view of the kart over the rift', (3.5, -3.0, 11), (0, 0.6, 0), lr, fov=46, freeze=3.4))
+    s.append(chase('leap_side', 'Frostfire Leap, side', 'Frostfire Leap over the lava rift', 'Side view over the lava', (10.5, -2.4, 3.5), (0, 0.4, 1.5), lr, fov=44, freeze=3.4))
     s.append(chase('glacier_cut', 'Glacier Cut', 'Glacier Cut crevasse corridor', 'Behind and above the kart in the crevasse', (2.5, 3.2, -9), (0, 0.8, 10), dict(review_route='glacier_cut:6', review_speed=20), freeze=0.8))
+    s.append(chase('cinder_drifts', 'Cinder Drifts', 'Inferno Rift Cinder Drifts', 'Low chase view toward the ash on the outside of the basalt bend', (4, 2.4, -10), (0, 1.4, 12), dict(review_node=194, review_speed=14, review_clock='2.6'), freeze=1.2))
     s.append(chase('collapse_chase', 'Frostfire Collapse', 'Frostfire Collapse ice walls beside lava', 'Raised chase view', (4, 4.2, -12), (0, 0.5, 10), dict(review_node=236, review_speed=24), freeze=0.8))
-    vr = dict(review_node=277, review_speed=26, review_lane=6.0)
-    s.append(chase('valhalla_front_low', 'Valhalla jump, front low', 'Valhalla Descent risk ramp', 'Low front view of the leap', (3.5, -1.8, 11), (0, 0.6, 0), vr, fov=46, freeze=2.3))
-    s.append(chase('valhalla_side', 'Valhalla jump, side', 'Valhalla Descent risk ramp', 'Side view of the leap', (10.5, -1.8, 3.5), (0, 0.4, 1.5), vr, fov=44, freeze=2.3))
+    vr = dict(review_node=277, review_speed=26, review_lane=9.5)
+    s.append(chase('valhalla_front_low', 'Glacier Shelf Hop, front low', 'Glacier Shelf Hop over the crevasse', 'Low front view of the kart over the crevasse', (3.5, -1.8, 11), (0, 0.6, 0), vr, fov=46, freeze=2.3))
+    s.append(chase('valhalla_side', 'Glacier Shelf Hop, side', 'Glacier Shelf Hop over the crevasse', 'Side view over the crevasse', (10.5, -1.8, 3.5), (0, 0.4, 1.5), vr, fov=44, freeze=2.3))
     s.append(chase('valhalla_descent', 'Valhalla Descent', 'Valhalla Descent', 'Raised chase view down the great descent', (4, 4.0, -12), (0, -0.5, 10), dict(review_node=300, review_speed=28), freeze=0.8))
     s.append(chase('bonus_fang_snow', 'Frozen Fang in heavy snow', 'Frozen Fang ice pass', 'Raised chase view on the wide ice road (heavy snow)', (4, 3.8, -12), (0, 0.5, 12), dict(review_node=28, review_speed=28), freeze=0.8, weather='heavy_snow', preroll=18))
     s.append(chase('bonus_maw_snow', 'Through the Dragon\'s Maw in snow', 'Dragon\'s Maw skull gate', 'Chase view into the maw (snow)', (3.5, 2.6, -10), (0, 2.5, 14), dict(review_node=116, review_speed=20), freeze=0.8, fov=64, weather='snow', preroll=18))
-    s.append(chase('bonus_leap_snow', 'Hellfire Leap in heavy snow', 'Hellfire Leap over the lava rift', 'Low front view of the kart over the rift (heavy snow)', (3.5, -3.0, 11), (0, 0.6, 0), lr, fov=46, freeze=3.4, weather='heavy_snow', preroll=18))
+    s.append(chase('bonus_leap_snow', 'Frostfire Leap in heavy snow', 'Frostfire Leap over the lava rift', 'Low front view of the kart over the rift (heavy snow)', (3.5, -3.0, 11), (0, 0.6, 0), lr, fov=46, freeze=3.4, weather='heavy_snow', preroll=18))
     s.append(shot('valhalla_hall', 'Valhalla hall', 'Valhalla summit hall and longship', 'Wide landscape shot of the summit',
                   spec((130, 32, -540), (91, 34, -452), fov=62, freeze=0.8), review=dict(review_node=283, review_speed=20)))
     s.append(shot('volcano', 'Volcano', 'Inferno Rift volcano', 'Wide landscape shot',

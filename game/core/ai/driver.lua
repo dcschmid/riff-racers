@@ -53,7 +53,7 @@ local function legacy(ai,kart,track,karts,c,lap,time,driver)
             reach=reach+math.abs((e.x-n.x)*math.cos(n.yaw)-(e.z-n.z)*math.sin(n.yaw))
         end
         if (index>=#r.points-1 and along>=.9) or distance>reach or (past>=1 and past<#track.points/2) then ai.route=nil
-        else x,z,target=nav.route_point(r,index,along,math.max(3.5,2.5+kart.speed*.16));target=target*factor end
+        else x,z,target=nav.route_point(r,index,along,math.max(3.5,2.5+kart.speed*.16));target=target*factor;target=nav.brake_for(r,index,along,kart.speed,target,c.brake_margin or 3) end
     end
     if not x then
         local look=c.look_ahead+kart.speed*c.speed_look
@@ -140,9 +140,10 @@ function M.step(ai,kart,track,karts,config,lap,time,driver,dt,profile)
     ai.hazard_dodging=lane~=before_dodge
     if not ai.jump_approach and not ai.route then lane=nav.ramp_lane(track,node,lane,false,kart.speed) end        -- a driver that does not take a ramp passes beside its stone cheeks
     lane=util.clamp(lane,-edge,edge)
+    -- A kart that yields keeps its own place, clamped to the road: pushed wide, it used to hold the place it had drifted to, ran along the shoulder at 15 m/s and was set back after 3 s.
     local blocked=false
     if not traffic.clear(ai,lane,C.side_window,C.side_window,ai.clearance or C.kart_clearance)
-        or not traffic.crossing_clear(ai,lane,ai.clearance or C.kart_clearance) then lane=ai.lateral or ai.lane;blocked=true end
+        or not traffic.crossing_clear(ai,lane,ai.clearance or C.kart_clearance) then lane=util.clamp(ai.lateral or ai.lane,-edge,edge);blocked=true end
     -- A hazard dodge is a decision to leave the road's closing side now, so it uses the quick lane rate; the ordinary return to the racing line stays slow.
     local rate=((ai.state=="RACE_LINE" and not ai.hazard_dodging and not ai.puddle_dodging) and C.lane_return_rate or C.lane_rate)*dt
     -- A hazard that will be live where this kart cannot get out of in time (traffic beside it, or too far from the free lane) is not driven into: the kart

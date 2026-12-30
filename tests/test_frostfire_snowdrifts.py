@@ -97,6 +97,19 @@ class Snowdrifts(unittest.TestCase):
                 self.assertLess(y - near.get('y', 0), 4.0, '%s: nothing towers above the road beside it' % name)
                 self.assertGreater(y - near.get('y', 0), -2.0, '%s: buried below the ground only by the burial depth and the grade along the drift' % name)
 
+    def test_every_drift_stands_at_the_height_of_its_road_node(self):
+        plan = json.loads((ROOT / 'docs/reports/frostfire-snowdrift-plan.json').read_text())
+        for name, doc, blob, positions, colors, indices in self.meshes():
+            foot = {}
+            for (x, y, z) in positions:
+                k = min(range(len(plan[name])), key=lambda j: (x - plan[name][j]['x']) ** 2 + (z - plan[name][j]['z']) ** 2)
+                foot[k] = min(foot.get(k, 1e9), y)
+            for k, drift in enumerate(plan[name]):
+                road = TRACK['points'][drift['node'] - 1].get('y', 0)
+                message = '%s node %d: run tools/asset_import/snowdrift_plan.py --follow-road after a change of the road heights' % (name, drift['node'])
+                self.assertAlmostEqual(drift['y'], road, delta=.02, msg=message)
+                self.assertAlmostEqual(foot[k], road - .55, delta=.1, msg=message)          # every drift is sunk 55 cm into the ground
+
     def test_registered_and_placed(self):
         registry = json.loads((ROOT / 'assets/presentation.json').read_text())
         life = json.loads((ROOT / 'game/worlds/metal/frostfire_run/life.json').read_text())

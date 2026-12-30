@@ -1,17 +1,17 @@
 {
   "assets/audio/processed/music/gaf/w01_03_into_the_cathedral.ogg": {
-    "sha256": "b44a2dedc14f669212c84928f5a928a33c41439cef652a9974bde9c220914e50",
-    "duration": 199.58,
-    "bytes": 4232860,
-    "source": "assets/audio/source/gaf/w01_03_into_the_cathedral_phrase-v2.wav",
-    "source_sha256": "3af0dc22e68d675f0066b718c7e831cb03be971354ea63a37ba8a92298e50b38",
+    "sha256": "9917e5df8fa13c4ebbd550402df2a3d24bca95a0fca1e2f465a63d1eb93a3e80",
+    "duration": 149.1891836734694,
+    "bytes": 3279578,
+    "source": "assets/audio/source/gaf/w01_03_into_the_cathedral_s1.wav",
+    "source_sha256": "3b15ccf27c3f55a88cf942e5ab97e553abeb366af620c31a0313768512780f53",
     "region": [
       0,
-      199.58
+      149.1891836734694
     ],
     "overlap": 0,
-    "gain_db": -5.67,
-    "true_peak_db": -5.237309646370877,
+    "gain_db": -6.9,
+    "true_peak_db": -6.828028666927979,
     "stereo": true,
     "encoding": {
       "codec": "libvorbis",
@@ -21,21 +21,21 @@
       "true_peak_ceiling_db": -2
     },
     "processor_sha256": "9c182fe82b75f64696011dd62de80c685c5cc7e4a8140881f0c93bdb1a20e2f6",
-    "recipe_sha256": "e079f5f06d72d892f77a3db7c8987333385cefff2848d2bf958e49861f73e632"
+    "recipe_sha256": "3732be271715ecfb9ca12f798ea377d02ff23215fd68c9fd65e38299d76b1bc3"
   },
   "assets/audio/processed/music/gaf/w01_05_frostfire_run.ogg": {
-    "sha256": "c2213539ab511644c24fcdae5730c5ac2832b9804acaa290c25f5f2567e42cf8",
-    "duration": 145.82,
-    "bytes": 3596510,
-    "source": "assets/audio/source/gaf/w01_05_frostfire_run_phrase-v2.wav",
-    "source_sha256": "7bc58d35f77f7a17d3132a9c8425fde59c8ffd1785942094a2fbf9ff43c544ca",
+    "sha256": "eb46bc97c3d015fec43e587e2aa64501f6170e7d80307dac739c94012a20edd3",
+    "duration": 150.85714285714286,
+    "bytes": 3471250,
+    "source": "assets/audio/source/gaf/w01_05_frostfire_run_s1.wav",
+    "source_sha256": "cd628be5dc8eb2548eebfa8144d40ae4a9dd9a830e970867314047171dcf802e",
     "region": [
       0,
-      145.82
+      150.85714285714286
     ],
     "overlap": 0,
-    "gain_db": -5.3,
-    "true_peak_db": -4.083326627334603,
+    "gain_db": -5.9,
+    "true_peak_db": -5.806903714934162,
     "stereo": true,
     "encoding": {
       "codec": "libvorbis",
@@ -45,21 +45,21 @@
       "true_peak_ceiling_db": -2
     },
     "processor_sha256": "9c182fe82b75f64696011dd62de80c685c5cc7e4a8140881f0c93bdb1a20e2f6",
-    "recipe_sha256": "334c8bf252fde3e88e2e75464eefb7717e5d76a8df542562d0691b8c95b1905a"
+    "recipe_sha256": "256b2ac8ad8011dd394c98e59ef67ae39e14d3c9860685b149198d5985bd8999"
   },
   "assets/audio/processed/music/gaf/w01_01_iron_chorus.ogg": {
-    "sha256": "c96a88b49685bee38b5bef81112a671a361aa62bd8334d688eedb379cdf75599",
-    "duration": 146.72,
-    "bytes": 3079866,
-    "source": "assets/audio/source/gaf/w01_01_iron_chorus_phrase-v2.wav",
-    "source_sha256": "fcf2e1f289f9de7ddc8af8ef8a0ecfa66669250ab4febfd42b20941335d22c86",
+    "sha256": "802ea69544198597eadcbb6666c0e493df4942d67f0a7bb290e3e211ecec8e1e",
+    "duration": 155.67566893424035,
+    "bytes": 3374473,
+    "source": "assets/audio/source/gaf/w01_01_iron_chorus_s1.wav",
+    "source_sha256": "44e6540b30bcd9daaa0b27b09550117d0b5fe73ccaad2dd78fb968016593bf2a",
     "region": [
       0,
-      146.72
+      155.67566893424035
     ],
     "overlap": 0,
-    "gain_db": -4.51,
-    "true_peak_db": -4.135969123001671,
+    "gain_db": -5.1,
+    "true_peak_db": -5.098762190114863,
     "stereo": true,
     "encoding": {
       "codec": "libvorbis",
@@ -69,21 +69,21 @@
       "true_peak_ceiling_db": -2
     },
     "processor_sha256": "9c182fe82b75f64696011dd62de80c685c5cc7e4a8140881f0c93bdb1a20e2f6",
-    "recipe_sha256": "2e0fe817fdfcfd1b8cff5e41ff2b16bdbb4d6c9fa73c735bb191a948f66a9971"
+    "recipe_sha256": "7089814a7c3e33b9e314533c8591d1b266c78dfa376164a7cc55ad9a1082c43a"
   },
   "assets/audio/processed/music/gaf/w01_04_thunderforge.ogg": {
-    "sha256": "0eb0b2f956db386e134d965bbd12007c137a9a928f68bc48076f3fcc1046fabc",
-    "duration": 176.0,
-    "bytes": 3908267,
-    "source": "assets/audio/source/gaf/w01_04_thunderforge_phrase-v2.wav",
-    "source_sha256": "826006f643e14659371ff7e4e0dbf0c0ee574a42c4e152de26a6a7f4a86f5191",
+    "sha256": "838f0838fb03ae8f4a13721fb05c71ba9b2c4629e7147a01e7d59fcb1a68d552",
+    "duration": 128.0,
+    "bytes": 2692110,
+    "source": "assets/audio/source/gaf/w01_04_thunderforge_s1.wav",
+    "source_sha256": "e74d7e4173f2291947c102cc7d71288df69beb0649b42780519a4a4487bf00b8",
     "region": [
       0,
-      176.0
+      128.0
     ],
     "overlap": 0,
-    "gain_db": -6.4399999999999995,
-    "true_peak_db": -5.887306666839321,
+    "gain_db": -6.7,
+    "true_peak_db": -6.700028854587931,
     "stereo": true,
     "encoding": {
       "codec": "libvorbis",
@@ -93,7 +93,7 @@
       "true_peak_ceiling_db": -2
     },
     "processor_sha256": "9c182fe82b75f64696011dd62de80c685c5cc7e4a8140881f0c93bdb1a20e2f6",
-    "recipe_sha256": "6a85f793ca528cb2c1bc981ee275b8cfbd0ab411573d03903bc981b1f5f2b838"
+    "recipe_sha256": "5603ad5fd411617739458619758ed2d90c6ee2792d3ebfce091c3680b8223e06"
   },
   "assets/audio/processed/music/gaf/global_main_menu.ogg": {
     "sha256": "db456ca2e4ee42e03debecafc68768f42f3fec919e0eee66edcaf3a395afc276",
@@ -120,18 +120,18 @@
     "recipe_sha256": "1845be23b323ddb7a815a89fab3b4887e1a416daa4e59a9bed226ed7a10eb4cb"
   },
   "assets/audio/processed/music/gaf/w01_02_razorline_riot.ogg": {
-    "sha256": "f4bb930acc68c33c0f971016fa5979f31040d2e8205446b5649cb2f91c55e5ee",
-    "duration": 192.14,
-    "bytes": 4331883,
-    "source": "assets/audio/source/gaf/w01_02_razorline_riot_phrase-v2.wav",
-    "source_sha256": "27756e0b54657d4aa31266b76025350b2ca77a63e57971065389e3f3b79ea747",
+    "sha256": "5c5578e9037821d98ca0db972c3f6917d3b64b1ee0b86614b8169474ad3385b5",
+    "duration": 163.63637188208617,
+    "bytes": 3329133,
+    "source": "assets/audio/source/gaf/w01_02_razorline_riot_s1.wav",
+    "source_sha256": "6d7a53aa6268602744e42f78906e6fdc131edae137fff333e06e93d1e0532eb8",
     "region": [
       0,
-      192.14
+      163.63637188208617
     ],
     "overlap": 0,
-    "gain_db": -4.92,
-    "true_peak_db": -4.208559779398164,
+    "gain_db": -4.2,
+    "true_peak_db": -4.146781026458674,
     "stereo": true,
     "encoding": {
       "codec": "libvorbis",
@@ -141,7 +141,7 @@
       "true_peak_ceiling_db": -2
     },
     "processor_sha256": "9c182fe82b75f64696011dd62de80c685c5cc7e4a8140881f0c93bdb1a20e2f6",
-    "recipe_sha256": "dbc2fca27d7af02fca4b9b570cd17163ed201e3da2d9b306d3c0d9d0e59bce44"
+    "recipe_sha256": "f6a7cd4d8d19cb6f995f19fd365cba274ad6784ff9172a77dfe2ce87c0e4fdd0"
   },
   "assets/audio/processed/music/gaf/global_results.ogg": {
     "sha256": "dc29c190951e446149cef5834a82683e625f409afae198f88bb7d628304e23e5",
@@ -287,19 +287,19 @@
     "processor_sha256": "9c182fe82b75f64696011dd62de80c685c5cc7e4a8140881f0c93bdb1a20e2f6",
     "recipe_sha256": "51325ff3d0357e96d77e06ad701e8eee58fcfac5f02da5ac245e3431f148f3af"
   },
-  "assets/audio/processed/music/gaf/w01_05_frostfire_run_final_lap_v1.ogg": {
-    "sha256": "c7eae449878e8c3f62ae08bb07999f857151f11ec870ac6d956285614f5664e3",
-    "duration": 59.6,
-    "bytes": 1430891,
-    "source": "assets/audio/source/gaf/w01_05_frostfire_run_final_lap_v1.wav",
-    "source_sha256": "59caf8c2b9959df19d827fea150efb90c3d7916b3c733b8eed9bb3b0dfe625e7",
+  "assets/audio/processed/music/gaf/w01_05_frostfire_run_final_lap.ogg": {
+    "sha256": "bfee9f3c4e3c2f13145ff9f87c658b305ddad5bf719f95b8e9facc9f321d578a",
+    "duration": 87.42857142857143,
+    "bytes": 2007913,
+    "source": "assets/audio/source/gaf/w01_05_frostfire_run_final_lap_s1.wav",
+    "source_sha256": "bc2380f484eadd7c69055bb7dd30a77c08c276750473bdfa95991b0f0fc09ff2",
     "region": [
       0,
-      59.6
+      87.42857142857143
     ],
     "overlap": 0,
-    "gain_db": -3.0,
-    "true_peak_db": -2.6982873173279986,
+    "gain_db": -4.7,
+    "true_peak_db": -4.5932170508069365,
     "stereo": true,
     "encoding": {
       "codec": "libvorbis",
@@ -309,7 +309,7 @@
       "true_peak_ceiling_db": -2
     },
     "processor_sha256": "9c182fe82b75f64696011dd62de80c685c5cc7e4a8140881f0c93bdb1a20e2f6",
-    "recipe_sha256": "4939cac45ef34473b96e1621c24dea7d1bf7b6730a230349f95a2068c5e018cf"
+    "recipe_sha256": "fc524b9e604340e4840a1fd7ffecca4233fc077e0397d31c6bc13c2a82fa6263"
   },
   "assets/audio/processed/music/gaf/w01_sting_new_record_v1.ogg": {
     "sha256": "d73175c97f6049989e48f6a96306f315688060de9c74ec20f994b607c4f569cb",
@@ -359,19 +359,19 @@
     "processor_sha256": "9c182fe82b75f64696011dd62de80c685c5cc7e4a8140881f0c93bdb1a20e2f6",
     "recipe_sha256": "67ed6d845da5e18e9ca2d4d9cc697476eaaaa3092d2c17bc0f56e69ef76de5d9"
   },
-  "assets/audio/processed/music/gaf/w01_02_razorline_riot_final_lap_v1.ogg": {
-    "sha256": "12bf0ebb5b1dcc5668ceaf52e4a2da6ff1ce68303e2119e1317d03e31395375a",
-    "duration": 90.0,
-    "bytes": 2234618,
-    "source": "assets/audio/source/gaf/w01_02_razorline_riot_final_lap_v1.wav",
-    "source_sha256": "dddeb31fe01e88915a6cfb8516036efa3af46f0dc6d62529da3d7f5218275452",
+  "assets/audio/processed/music/gaf/w01_02_razorline_riot_final_lap.ogg": {
+    "sha256": "7ce0add445d0cfbeb9ae6d3bf3c42b5c28ae25021d1d259c07db6a449b734549",
+    "duration": 87.27272108843538,
+    "bytes": 1766104,
+    "source": "assets/audio/source/gaf/w01_02_razorline_riot_final_lap_s1.wav",
+    "source_sha256": "32ccf9c4afa910f6f701a8cefc3ef6f8ea789539fa57ea90ed23b4f0065b7d45",
     "region": [
       0,
-      90.0
+      87.27272108843538
     ],
     "overlap": 0,
-    "gain_db": -2.99,
-    "true_peak_db": -2.237098633968694,
+    "gain_db": -2.8,
+    "true_peak_db": -2.8655131386138284,
     "stereo": true,
     "encoding": {
       "codec": "libvorbis",
@@ -381,21 +381,21 @@
       "true_peak_ceiling_db": -2
     },
     "processor_sha256": "9c182fe82b75f64696011dd62de80c685c5cc7e4a8140881f0c93bdb1a20e2f6",
-    "recipe_sha256": "aff094d3dd509e91fa4a06169c8faeb6b0e33a8ad94554c91e3f0a18df35a3f7"
+    "recipe_sha256": "79dd34a94e501ccdf00d82f45e1d7ba0748ad06650ebd545f92cd80208490e5d"
   },
-  "assets/audio/processed/music/gaf/w01_03_cathedral_of_ash_final_lap_v1.ogg": {
-    "sha256": "7b7ff3d8e1b462a27efdd34717baee3f060ca35bcd921b6256a20d14adee145e",
-    "duration": 90.0,
-    "bytes": 1772270,
-    "source": "assets/audio/source/gaf/w01_03_cathedral_of_ash_final_lap_v1.wav",
-    "source_sha256": "aa8ed33178cb8e18b5c1dba9cae7095369e789ae7b2a3be6dd0d45005a03cdee",
+  "assets/audio/processed/music/gaf/w01_03_into_the_cathedral_final_lap.ogg": {
+    "sha256": "e198b19ada6daee83b965b6d7c4f4554c304388753a840852ebcbf611bf4f375",
+    "duration": 87.56757369614512,
+    "bytes": 1934612,
+    "source": "assets/audio/source/gaf/w01_03_into_the_cathedral_final_lap_s1.wav",
+    "source_sha256": "fe4135d135c58b182bf4787595ebb363888bfd8c7c824a85490a5adc54faa83d",
     "region": [
       0,
-      90.0
+      87.56757369614512
     ],
     "overlap": 0,
-    "gain_db": -3.2,
-    "true_peak_db": -2.847680392834191,
+    "gain_db": -5.6,
+    "true_peak_db": -5.791053837059877,
     "stereo": true,
     "encoding": {
       "codec": "libvorbis",
@@ -405,7 +405,7 @@
       "true_peak_ceiling_db": -2
     },
     "processor_sha256": "9c182fe82b75f64696011dd62de80c685c5cc7e4a8140881f0c93bdb1a20e2f6",
-    "recipe_sha256": "42e18f1135dbd1a02687f68f5451cdc737d989f4a159291187f199a0c5e2369a"
+    "recipe_sha256": "2434ef77fc491a9f5da39e5d369f0f9b4e045166b26e1e38441e5ee584086e63"
   },
   "assets/audio/processed/music/gaf/w01_sting_victory_v1.ogg": {
     "sha256": "90b582d9d5dcccb8aceb0aaca06dc4e5bf9f500f4237a0e8075608bdd6736592",
@@ -431,19 +431,19 @@
     "processor_sha256": "9c182fe82b75f64696011dd62de80c685c5cc7e4a8140881f0c93bdb1a20e2f6",
     "recipe_sha256": "329f4839f383339796b0d96030de22c422d578dd050649f062b45af46d5f64ad"
   },
-  "assets/audio/processed/music/gaf/w01_04_machine_reign_final_lap_v1.ogg": {
-    "sha256": "4a0c3759cfba9ef65d56840e62f1bfd33de3b8ad4e4ed1052c8087be7d62c55d",
-    "duration": 90.0,
-    "bytes": 2504492,
-    "source": "assets/audio/source/gaf/w01_04_machine_reign_final_lap_v1.wav",
-    "source_sha256": "7c6332d0517e1793bec1dfcbdea1c1e80c6dc56a565171c080195c6dad2664f2",
+  "assets/audio/processed/music/gaf/w01_04_thunderforge_final_lap.ogg": {
+    "sha256": "2d8430e338b40860b828ca51bb3245b9d8ef586d847d6e3e79684e90ac054f85",
+    "duration": 88.0,
+    "bytes": 1854538,
+    "source": "assets/audio/source/gaf/w01_04_thunderforge_final_lap_s1.wav",
+    "source_sha256": "93b9b956bb32d933c84716871dbb5360cc786270fe952d3148bcc95d4c901c2b",
     "region": [
       0,
-      90.0
+      88.0
     ],
     "overlap": 0,
-    "gain_db": -2.83,
-    "true_peak_db": -2.4692473252779026,
+    "gain_db": -5.5,
+    "true_peak_db": -5.833302876469753,
     "stereo": true,
     "encoding": {
       "codec": "libvorbis",
@@ -453,21 +453,21 @@
       "true_peak_ceiling_db": -2
     },
     "processor_sha256": "9c182fe82b75f64696011dd62de80c685c5cc7e4a8140881f0c93bdb1a20e2f6",
-    "recipe_sha256": "acb6e897e1cacf8821c96d953b2e5080b0f1a1992ad2512f3f906b8707430e8b"
+    "recipe_sha256": "84a1d7a211bab8c9d3ae3c62f1222e57ee2bfc298084fa457ef96618bc2ba248"
   },
-  "assets/audio/processed/music/gaf/w01_01_iron_chorus_final_lap_v1.ogg": {
-    "sha256": "31d8577d08dcff5561d7f30eca6f6634f4134932d4617d4347a204127d9e6e2c",
-    "duration": 89.84,
-    "bytes": 1790635,
-    "source": "assets/audio/source/gaf/w01_01_iron_chorus_final_lap_v1.wav",
-    "source_sha256": "65bd222f1f756219fa42ddc721fc49170134219c329b35c71895e55183a8b3a1",
+  "assets/audio/processed/music/gaf/w01_01_iron_chorus_final_lap.ogg": {
+    "sha256": "baa44101d56c3f1c527224c2ddd1915a5502d21e2291b3efc9e5a63145b024b4",
+    "duration": 87.56757369614512,
+    "bytes": 1911029,
+    "source": "assets/audio/source/gaf/w01_01_iron_chorus_final_lap_s1.wav",
+    "source_sha256": "1799c193e1d2dd92785c0b47e3172b1a166f78e025cdac62d79428d4e813c274",
     "region": [
       0,
-      89.84
+      87.56757369614512
     ],
     "overlap": 0,
-    "gain_db": -3.6,
-    "true_peak_db": -3.169809906525271,
+    "gain_db": -3.8,
+    "true_peak_db": -3.8626410922556733,
     "stereo": true,
     "encoding": {
       "codec": "libvorbis",
@@ -477,30 +477,6 @@
       "true_peak_ceiling_db": -2
     },
     "processor_sha256": "9c182fe82b75f64696011dd62de80c685c5cc7e4a8140881f0c93bdb1a20e2f6",
-    "recipe_sha256": "39394fa422a869bcab876ecf249d3fe30f2da58aef5e9e162d889b0dce48cfc5"
-  },
-  "assets/audio/processed/music/gaf/w01_04_machine_reign_final_lap_v2.ogg": {
-    "sha256": "f311980f6d9a0a704db4e98ad45635206d36dd4aa7e41fc3203199617418b40b",
-    "duration": 89.6,
-    "bytes": 2005922,
-    "source": "assets/audio/source/gaf/w01_04_machine_reign_final_lap_v2.wav",
-    "source_sha256": "261ec62801ab0362db4719a58e753158e338595a39f9c52b41e42b0a7447b684",
-    "region": [
-      0,
-      89.6
-    ],
-    "overlap": 0,
-    "gain_db": -4.7,
-    "true_peak_db": -4.106138640404438,
-    "stereo": true,
-    "encoding": {
-      "codec": "libvorbis",
-      "quality": 6,
-      "sample_rate": 44100,
-      "channels": 2,
-      "true_peak_ceiling_db": -2
-    },
-    "processor_sha256": "9c182fe82b75f64696011dd62de80c685c5cc7e4a8140881f0c93bdb1a20e2f6",
-    "recipe_sha256": "bc42d73f51383e8b3535d2f929b8f69dbd00002aab0daa2d3a156ab52a48cb2c"
+    "recipe_sha256": "a8227a539fc48e863443a8cb909a695ac031d40214c17ef87b2696c52f2e7d94"
   }
 }

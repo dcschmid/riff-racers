@@ -10,7 +10,8 @@ function M.new()
         -- racing.profile_at=10,14,18,22: dump at these RACE seconds instead of at wall-clock seconds, so that runs of different speed look at the same moment of the (seeded, deterministic) race.
         local times={}
         for v in string.gmatch(config('racing.profile_at',''),"[%d%.]+") do times[#times+1]=tonumber(v) end
-        return {profile=true,started=socket.gettime(),dumps=0,full_race=config('racing.profile_full_race','0')=='1',next_race_dump=20,
+        -- racing.profile_steps=1: with race seconds, only dump a frame that carried a fixed step (the dump shows the frame before the one that asks for it, which at 90 fps usually had none).
+        return {profile=true,steps=config('racing.profile_steps','0')=='1',started=socket.gettime(),dumps=0,full_race=config('racing.profile_full_race','0')=='1',next_race_dump=20,
             static=config('racing.profile_static','0')=='1',times=#times>0 and times or nil}
     end
     -- Opt-in census (development only, Sprint 3 AP-05): every `racing.profile_census` seconds, whatever the race is doing, one FX_CENSUS line and one profiler dump
@@ -44,6 +45,9 @@ local function profile_step(state)
     local limit=state.full_race and 12 or 4
     if state.times then limit=#state.times;due=race.elapsed>=(state.times[state.dumps+1] or 1e9)
     else due=state.full_race and race.elapsed>=state.next_race_dump or not state.full_race and elapsed>8+state.dumps*1.5 end
+    local stepped=state.stepped                                  -- the frame before this one carried a fixed step
+    state.stepped=race.elapsed~=state.last_elapsed;state.last_elapsed=race.elapsed
+    if state.steps and not stepped then return end
     if state.enabled and due and state.dumps<limit then
         state.dumps=state.dumps+1
         state.next_race_dump=race.elapsed+math.max(30,session.track.laps*6)

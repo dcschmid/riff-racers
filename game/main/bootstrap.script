@@ -17,11 +17,13 @@ local presentation=require "game.core.audio.presentation"
 local polish_probe=require "game.main.polish_probe"
 local racer_view=require "game.core.racers.view"
 local render_benchmark=require "game.main.render_benchmark"
+local lua_profile=require "game.main.lua_profile"
 local life=require "game.core.environment.life"
 local weather_fx=require "game.render.weather_fx"
 local weather_marks=require "game.render.weather_marks"
 local showcase=require "game.main.showcase"
 local scene=require "game.core.environment.scene"
+local scratch=require "game.core.scratch"
 local lap_probe=require "game.main.lap_probe"
 local cut_probe=require "game.main.cut_probe"
 local pit_probe=require "game.main.pit_probe"
@@ -86,6 +88,7 @@ local function restart(self)
     if self.autoplay then race_manager.start(bridge.current.race) end
 end
 function init(self)
+    require("game.core.lua_vm").tidy()        -- behind the loading screen, never in a race
     self.direct_input=require("game.core.build_info").dev_config("racing.boot_mode","shell")=="race"
     if self.direct_input then msg.post(".","acquire_input_focus") end
     local selected=shell.selected()
@@ -98,7 +101,7 @@ function init(self)
     self.autoplay=require("game.core.build_info").dev_config("racing.autoplay","0")=="1"
     self.smoke=require("game.core.build_info").dev_config("racing.smoke","0")=="1"
     self.test_time=0
-    self.render_benchmark=render_benchmark.new()
+    self.render_benchmark=render_benchmark.new();self.lua_profile=lua_profile.new()
     self.showcase=showcase.new()
     self.input_test=require("game.core.build_info").dev_config("racing.input_probe","0")=="1"
     self.polish_test=require("game.core.build_info").dev_config("racing.polish_probe","0")=="1"
@@ -142,6 +145,7 @@ function init(self)
     end
 end
 function fixed_update(self,dt)
+    bridge.steps=bridge.steps+1
     local session=bridge.current
     if session.rewind_player then return end
     local controls=self.polish and polish_probe.controls(self.polish,session,dt)
@@ -176,14 +180,14 @@ function fixed_update(self,dt)
         sound.play("#music"); self.music_started=true
     end
     for i,k in ipairs(session.karts) do
-        go.set_position(vmath.vector3(k.x,k.y+racer_view.lift(self.racer_view,i),k.z),self.objects[i])        -- the landing spring (S5-10): model height only, kart.y stays the physics
-        go.set_rotation(vmath.quat_rotation_y(k.yaw)*vmath.quat_rotation_x(k.pitch+racer_view.pitch(self.racer_view,i))*vmath.quat_rotation_z(k.roll),self.objects[i])
+        go.set_position(scratch.vector3(k.x,k.y+racer_view.lift(self.racer_view,i),k.z),self.objects[i])        -- the landing spring (S5-10): model height only, kart.y stays the physics
+        go.set_rotation(scratch.rotation(k.yaw,k.pitch+racer_view.pitch(self.racer_view,i),k.roll),self.objects[i])
     end
     require("game.main.smoke_feedback").step(self,session,dt)
 end
 function update(self,dt)
     if self.notify_ready then cameras.publish(self,bridge.current);msg.post("app:/app#controller","race_ready");self.notify_ready=false end
-    render_benchmark.step(self.render_benchmark)
+    render_benchmark.step(self.render_benchmark);lua_profile.step(self.lua_profile)
     local session=bridge.current
     if session.rewind_player then
         require("game.main.rewind").step(self,session,dt)

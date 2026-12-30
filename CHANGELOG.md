@@ -1,9 +1,50 @@
 # Changelog
 
 Human-written release notes. Versions identify application builds; save schemas
-are documented separately. No release has been published by this preparation.
+are documented separately. Published so far, on itch.io: `0.1.0-alpha.1` (2026-11-30,
+Linux and Windows), `0.2.0-alpha.1` (2026-12-06, also macOS, untested on a Mac) and
+`0.3.0-alpha.1` (2026-12-30, Windows and macOS builds not started).
 
-## 0.1.0 — demo candidate (unreleased)
+## 0.3.0-alpha.1 — published 2026-12-30 (Sprint 6, Track Engineering, and the new name)
+
+The five tracks of World 1 were rebuilt from the inside, nothing new in World 2. State, open defects and the way back:
+[release-gate.md](docs/engineering/track-engineering-sprint-6/release-gate.md). Build and upload:
+[docs/releases/0.3.0-alpha.1](docs/releases/0.3.0-alpha.1/README.md).
+
+### Added
+
+- **Every track now has at least two shortcuts, two jumps and four hazards of its own**, all announced before they strike and all avoidable: for example the Foundry Lane and the Backstage Step on Iron Chorus, the Cutline Alley and the Cargo Sliders on Razorline Riot, the Crypt Passage and the Bell Pendulum on Cathedral Circuit, the Stormwalk Connector and the Thunder Coils on Thunderforge, the Lava Vent Bypass and the Icefall Signals on Frostfire Run.
+- **Twelve pit bays on every track** (46 on five tracks before, 60 now), with team stands, funnels at both ends and a pit exit that looks at the traffic.
+- **Stages, grandstands and spectators** that fit the music of each track. People move one by one instead of as a block.
+- Sounds for the new hazards, and new final-lap cuts of the five race songs.
+
+### Changed
+
+- **Riff Racers is now called Riffcharged Racing**: title, logo, icon, texts, start gantries, the main stage and the airship of Iron Chorus, file names and the page on itch.io. Saves, settings,
+  best times and Riff Rewind recordings stay where they are ([what stays and why](docs/rebranding-riffcharged.md)).
+- Shortcuts, climbs and descents are smoother; several shortcuts carry a real risk now and pay for a clean run.
+- Puddles, ice and ash lie where they can be seen, and away from the places where they threw karts into walls.
+- Speed tyres are poor on ice and on any snow. Weather ice forms only on the painted ice.
+- Music sits in front of the effects.
+- The game runs at more than 60 frames a second on average on the reference laptop, in dry and in bad weather.
+
+### Fixed
+
+- A long wet race on Razorline Riot could abort when a third pit crew appeared.
+- The pit exit swallowed pit requests made on the start straight, on all five tracks.
+- About 160 models had parts wound inside out and showed holes.
+- Karts were stopped dead at the edge of a launch ramp by an invisible wall, and lifted at the bridge jump on Thunderforge.
+- The camera flew through two boards on Iron Chorus.
+- A recovered kart could be dropped onto another one.
+- AI karts kept hitting walls in rain, most of all on Razorline Riot and Iron Chorus. They now leave a reserve on a wet or snowy road, and five puddles that threw them off are gone.
+- Dark bars lay across the asphalt in bends on a slope, where two road slabs met in a step of up to 25 cm (Iron Chorus, Thunderforge, Cathedral Circuit, Razorline Riot).
+- A stone pier stood on the road of Cathedral Circuit and could be driven through.
+
+## 0.1.0-alpha.1 and 0.2.0-alpha.1 — published alphas
+
+Written while the demo was being prepared, so the entries below still speak of a candidate. The facts of each release are in
+[docs/releases/alpha](docs/releases/alpha/RELEASE-0.1.0-alpha.1.md) and
+[docs/releases/sprint5-update](docs/releases/sprint5-update/release-s5u11).
 
 ### Changed
 

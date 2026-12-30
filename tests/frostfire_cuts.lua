@@ -1,4 +1,4 @@
--- FROSTFIRE RUN HELLFIRE LEAP (RISK JUMP): the optional bridge shortcut with the 32 m gap over the lava. Pure Lua on the lap harness's analytic ground (route deck, ramp, walls);
+-- FROSTFIRE RUN FROSTFIRE LEAP (RISK JUMP): the optional bridge shortcut with the 30 m gap over the lava. Pure Lua on the lap harness's analytic ground (route deck, ramp, walls);
 -- the real-engine confirmation is `./tools/defold cut-probe --track frostfire_run` (Bullet ground, pit walls, recovery).
 math.atan2=math.atan2 or function(y,x) return math.atan(y,x) end
 local runtime=require 'game.main.runtime'
@@ -15,7 +15,7 @@ local function check(v,m) assert(v,m); checks=checks+1 end
 query.prepare(track)
 local route
 for _,r in ipairs(track.shortcuts) do if r.id=='hellfire_leap' then route=r end end
-check(route and route.kind=='bridge','Frostfire Run has the Hellfire Leap')
+check(route and route.kind=='bridge','Frostfire Run has the Frostfire Leap')
 -- Structure: a jump over a gap, joined to the main road at both ends, between the same two mandatory gates, no gate inside.
 local ramp
 for _,r in ipairs(track.ramps) do if r.id=='leap_kicker' then ramp=r end end
@@ -43,13 +43,18 @@ check(alt<main*.70,'the leap is clearly shorter than the safe loop ('..string.fo
 -- One trial: the kart starts `back` m before the mouth with a speed, lateral offset (m) and heading error (rad), is steered along the route like the AI
 -- (or blind after `blind` m), and the outcome is read from the events. The rest of the field is parked.
 local env=harness.environment(track)
+local FORK,LINE; do          -- the fork: 29.5 m before the third point, straight on. A trial is steered along the line of the deck from there; the lead of the route (Sprint 6 F05-T15) is a matter of the AI, see tests/frostfire_leads.lua
+    local p,q=route.points[3],route.points[#route.points]; local l=math.sqrt((q.x-p.x)^2+(q.z-p.z)^2)
+    FORK={x=p.x-(q.x-p.x)/l*29.48,y=p.y,z=p.z-(q.z-p.z)/l*29.48}
+    LINE={FORK}; for i=3,#route.points do LINE[#LINE+1]=route.points[i] end
+end
 local function trial(o)
     local s=runtime.new(world,track,env)
     manager.start(s.race); manager.step(s.race,3.1)
     local k,d=s.karts[1],s.race.drivers[1]
     for i=2,#s.karts do s.race.drivers[i].finished=true; s.karts[i].x,s.karts[i].z=3000+i*20,3000 end
     d.next_gate=route.entry_gate; d.last_gate=route.entry_gate-1
-    local p0,p1=route.points[1],route.points[2]
+    local p0,p1=LINE[1],LINE[2]
     local yaw0=util.atan2(p1.x-p0.x,p1.z-p0.z)
     k.x=p0.x-math.sin(yaw0)*36+math.cos(yaw0)*(o.lateral or 0)
     k.z=p0.z-math.cos(yaw0)*36-math.sin(yaw0)*(o.lateral or 0)
@@ -65,8 +70,8 @@ local function trial(o)
     local ux,uz=math.sin(yaw0),math.cos(yaw0)
     for tick=1,60*24 do
         local best,seg,u0=math.huge,1,0
-        for i=1,#route.points-1 do
-            local q,t=route.points[i],route.points[i+1]
+        for i=1,#LINE-1 do
+            local q,t=LINE[i],LINE[i+1]
             local dx,dz=t.x-q.x,t.z-q.z
             local u=util.clamp(((k.x-q.x)*dx+(k.z-q.z)*dz)/(dx*dx+dz*dz),0,1)
             local dd=(k.x-q.x-dx*u)^2+(k.z-q.z-dz*u)^2
@@ -75,9 +80,9 @@ local function trial(o)
         local i,u,remaining=seg,u0,5+k.speed*.12
         local tx,tz
         while true do
-            local q,t=route.points[i],route.points[i+1]
+            local q,t=LINE[i],LINE[i+1]
             local len=math.sqrt((t.x-q.x)^2+(t.z-q.z)^2)
-            if len*(1-u)>=remaining or i>=#route.points-1 then local f=math.min(1,u+remaining/len); tx,tz=q.x+(t.x-q.x)*f,q.z+(t.z-q.z)*f; break end
+            if len*(1-u)>=remaining or i>=#LINE-1 then local f=math.min(1,u+remaining/len); tx,tz=q.x+(t.x-q.x)*f,q.z+(t.z-q.z)*f; break end
             remaining=remaining-len*(1-u); i=i+1; u=0
         end
         local steer=util.clamp(util.angle(util.atan2(tx-k.x,tz-k.z)-k.yaw)*2,-1,1)
@@ -110,7 +115,7 @@ for _,e in ipairs({-.22,.22}) do
 end
 -- The safe loop: the mouth is flared (9 m) and the first metres of the route lie on the main road, so a kart that only drives the loop crosses the mouth gate. It must never
 -- announce the route (an entry cue, an attempt in the telemetry) or fail it: the entry counts at `confirm_gate`, on the narrow deck, which the loop has left by then.
-check(route.confirm_gate==4,'the Hellfire Leap confirms its entry at the fourth route gate')
+check(route.confirm_gate==4,'the Frostfire Leap confirms its entry at the fourth route gate')
 local function loop_run(lane,speed)
     local s=runtime.new(world,track,env)
     manager.start(s.race); manager.step(s.race,3.1)

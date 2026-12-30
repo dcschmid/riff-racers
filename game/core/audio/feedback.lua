@@ -31,6 +31,9 @@ function M.bind(session,id,shared)
     on("jump",function() local k=session.karts[id];local gain=air.takeoff(state.air,id,k and k.speed or 0,session.race.elapsed);if gain then play("jump",{gain=gain}) end end)
     -- the bay lets go: one chime for the driver's own release (the machine, not a timer, crosses the line)
     on("pit_release",function() play("groove_ready",{gain=.6}) end)
+    on("grate_enter",function(e) if not (e and e.cue) or e.cue=="heat" or e.cue=="thermal" or e.cue=="cinder" then play("grate_sizzle") end end)          -- Sprint 6 I01-T10: the tyres hiss as the kart drives onto a glowing hot grate (zones.grates); a shaking Forge Grate (I01-T12, `cue`) does not hiss
+    -- Sprint 6 F05-T11: the kart smashes the fallen ice of an icefall (gimmicks.shatter): the crunch of an ice wall, by the speed of the kart
+    on("hazard_break",function(d) play("wall_ice_hit",{gain=.7+.4*math.min(1,(d.speed or 0)/30),pitch=.92}) end)
     -- a touch-down: the sample by the class of the impact, the gain by the impact itself; an edge hop and contact flutter inside the quiet gap play nothing (air.lua)
     on("land",function(d)
         local class,gain=air.landing(state.air,id,d.airtime,d.impact_speed,session.race.elapsed)

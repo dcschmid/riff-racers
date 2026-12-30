@@ -33,7 +33,7 @@ end
 -- QUIT closes the game at once, and a stray Enter, a pointer that drifted onto the last row or Up from the first row (the list wraps) must not do that:
 -- it asks first, NO focused (dialog buttons quit_no / quit_yes; the pause menu uses the same card, ui/common/dialog.lua).
 M.NO,M.YES=1,2
-M.QUIT_COPY={kicker="QUIT",title="QUIT RIFF RACERS?",lines={"The game closes and you return to the desktop."},no="STAY",yes="YES, QUIT"}
+M.QUIT_COPY={kicker="QUIT",title="QUIT RIFFCHARGED?",lines={"The game closes and you return to the desktop."},no="STAY",yes="YES, QUIT"}
 -- Reducer. confirm = "quit" while that question is open, else nil; name = the navigation name; command = the focused or clicked button's command.
 -- Returns "ask" (open the QUIT question), "close" (leave it, focus back on QUIT), "leave",<command> (fade out, then send the command) or nil.
 function M.act(confirm,name,command)

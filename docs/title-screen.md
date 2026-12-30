@@ -1,4 +1,4 @@
-# Official Riff Racers title screen
+# Official Riffcharged Racing title screen
 
 The title now presents the supplied chrome/neon logo above an angled subtitle frame
 and a clear cyan/magenta start frame. The existing model stage remains live 3D:
@@ -9,11 +9,12 @@ Existing music and the confirm cue are retained. Fonts reuse licensed Lato.
 
 ## Assets and rendering
 
-`docs/reference/riff-racers-logo.png` is the untouched supplied original (RGBA,
-2048 × 682; SHA-256
-`47ba83328d0e8853d68f8d686f3adf3a230cae290ef2239b2df2fa2d4352195b`).
-`assets/processed/ui/riff-racers-logo.png` is a losslessly optimized copy with identical
-pixels and alpha (1,269,264 bytes versus 1,296,717). Transparent corner pixels,
+`docs/reference/riffcharged-racing-logo.png` is the untouched supplied original (RGBA,
+1800 × 600; SHA-256
+`a11002c76febc4ecd47aa4e2e67134e8efc376c7f3b73ea23378d0e0804f642a`).
+`assets/processed/ui/riffcharged-racing-logo.png` is a losslessly optimized copy with identical
+pixels and alpha (709,923 bytes versus 748,398). It replaced the logo of the earlier name
+Riff Racers on 2026-12-30 ([rebranding](rebranding-riffcharged.md)). Transparent corner pixels,
 partial alpha and the original ratio are verified. Neither version is cropped.
 
 `game/ui/title/logo.atlas` is a dedicated single-image atlas with no trimming or
@@ -21,7 +22,7 @@ padding expansion. The compiled page is 2048 × 1024, approximately 8 MiB RGBA.
 It uses the project's existing linear filtering, premultiplied GUI blending and
 default lossless texture profile; no global texture settings change. This retains
 crisp source resolution at the tested sizes. Provenance is recorded as user-supplied
-project artwork under `LicenseRef-User-Supplied-Riff-Logo`, not CC0.
+project artwork under `LicenseRef-User-Supplied-Riffcharged-Logo`, not CC0.
 
 `lowpoly.material` and `lowpoly.fp` add a default-zero `title_stage` constant and the
 small `title_stage.glsl` helper. Only the existing showcase objects receive a nonzero
@@ -71,8 +72,8 @@ crop intentionally at narrower formats; important UI remains fully visible.
 | `game/ui/common/glow.lua` | Add the shared procedural floor-curve texture |
 | `game/ui/showcase/pose.lua`, `stage.script` | Title framing, lighting and material constants |
 | `game/ui/showcase/title_stage.glsl` (new), `game/render/lowpoly.fp`, `lowpoly.material` | Selective stage rim/LED/waveform response |
-| `docs/reference/riff-racers-logo.png`, `assets/processed/ui/riff-racers-logo.png` (new) | Preserved reference and game-ready artwork |
-| `assets/licenses/RIFF-LOGO.txt` (new), `registry.json`, `ASSETS.md`, `game/content/credits.lua` | Provenance, source checksum, generated credits |
+| `docs/reference/riffcharged-racing-logo.png`, `assets/processed/ui/riffcharged-racing-logo.png` | Preserved reference and game-ready artwork |
+| `assets/licenses/RIFFCHARGED-LOGO.txt`, `registry.json`, `ASSETS.md`, `game/content/credits.lua` | Provenance, source checksum, generated credits |
 | `tools/validation/title_assets.py`, `tests/test_title_assets.py` (new), `tools/validation/validate.py`, `tests/test_credits_parse.py` | Narrow supplied-artwork provenance rule, alpha/pixel tests and expected credits license |
 | `tests/ui_motion.lua` | Responsive logo/spacing and procedural-texture checks |
 | `tools/validation/title_shots_probe.py` | Wait for the actual showcase before taking title evidence |

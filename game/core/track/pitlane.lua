@@ -6,7 +6,7 @@
 -- so a lap through the lane counts exactly like a lap on the racing line.
 local util=require "game.core.math"
 local M={}
-M.APPROACH,M.DEPART=12,6    -- nodes of racing line before the lane entry and after the exit that the AI pit line includes
+M.APPROACH,M.DEPART,M.EASE=12,6,3    -- nodes of racing line before the lane entry and after the exit that the AI pit line includes
 M.EDGE=.7      -- metres of tolerance at the polygon edge: the corner wedges of an arc between two segments stay road
 function M.prepare(track)
     local pit=track.pitlane
@@ -18,7 +18,7 @@ function M.prepare(track)
         local a,b=pit.points[i],pit.points[i+1]
         local dx,dz=b.x-a.x,b.z-a.z
         local len=math.sqrt(dx*dx+dz*dz)
-        pit.segments[i]={x=a.x,z=a.z,dx=dx/len,dz=dz/len,length=len,yaw=util.atan2(dx,dz),s=length,left=a.left,right=a.right}
+        pit.segments[i]={x=a.x,z=a.z,dx=dx/len,dz=dz/len,length=len,yaw=util.atan2(dx,dz),cos=math.cos(util.atan2(dx,dz)),sin=math.sin(util.atan2(dx,dz)),s=length,left=a.left,right=a.right,speed=a.speed}   -- speed: the authored limit at the segment's start; pit/manager.lua `cap` reads it (P01: without it the cap was a flat 19 m/s)
         length=length+len
         reach=math.max(reach,a.left,a.right)
         x0,x1,z0,z1=math.min(x0,a.x,b.x),math.max(x1,a.x,b.x),math.min(z0,a.z,b.z),math.max(z1,a.z,b.z)
@@ -42,11 +42,16 @@ function M.prepare(track)
     for i=1,#route_points-1 do approach=approach+math.sqrt((route_points[i+1].x-route_points[i].x)^2+(route_points[i+1].z-route_points[i].z)^2) end
     approach=approach+math.sqrt((pit.points[1].x-route_points[#route_points].x)^2+(pit.points[1].z-route_points[#route_points].z)^2)
     for _,p in ipairs(pit.points) do route_points[#route_points+1]={x=p.x,z=p.z,speed=p.speed} end
-    local last=pit.exit_node
+    -- The lane ends beside the racing line (4 m on every track). The way back leads over in a curve of M.EASE nodes: aimed at the middle of the very next node it was a kink of 30 degrees, the kart swung
+    -- 2.5 m past the middle and, on Razorline Riot, into the ramp 18 m behind the exit after every stop (Sprint 6 F02).
+    local last,out,tail=pit.exit_node,points[pit.exit_node],pit.points[#pit.points]
+    local side=(tail.x-out.x)*math.cos(out.yaw or 0)-(tail.z-out.z)*math.sin(out.yaw or 0)
     for k=1,M.DEPART do
         local i=(pit.exit_node+k-1)%count+1
         local p=points[i]
-        route_points[#route_points+1]={x=p.x,z=p.z,speed=math.min(p.speed,pit.points[#pit.points].speed+(p.speed-pit.points[#pit.points].speed)*k/M.DEPART)}
+        local w=math.max(0,1-k/M.EASE)
+        w=side*w*w*(3-2*w)
+        route_points[#route_points+1]={x=p.x+math.cos(p.yaw or 0)*w,z=p.z-math.sin(p.yaw or 0)*w,speed=math.min(p.speed,pit.points[#pit.points].speed+(p.speed-pit.points[#pit.points].speed)*k/M.DEPART)}
         last=i
     end
     local route={id=pit.id,kind="pit",points=route_points,width=pit.width,node=first,exit_node=last,lane_offset=approach,ai_path={}}
@@ -71,13 +76,18 @@ function M.locate(track,x,z)
     for i,sg in ipairs(pit.segments) do
         local rx,rz=x-sg.x,z-sg.z
         local along=rx*sg.dx+rz*sg.dz
-        local side=rx*math.cos(sg.yaw)-rz*math.sin(sg.yaw)
+        local side=rx*sg.cos-rz*sg.sin
         local out_side=math.max(-sg.left-side,side-sg.right,0)
         local out_along=math.max(-along,along-sg.length,0)
         local d=out_side*out_side+out_along*out_along
         if d<best then best,index,fraction,lateral=d,i,util.clamp(along/sg.length,0,1),side end
     end
     return index,fraction,lateral,math.sqrt(best)
+end
+-- False when (x, z) is certainly more than two metres outside the lane polygon (cheap: most karts are, most of the time).
+function M.close(track,x,z)
+    local box=track.pitlane and track.pitlane.box
+    return box~=nil and x>=box[1] and x<=box[2] and z>=box[3] and z<=box[4]
 end
 -- True inside the lane polygon (the apron in front of the bays included), `margin` metres of tolerance.
 function M.contains(track,x,z,margin)
@@ -97,8 +107,8 @@ function M.progress(track,x,z)
 end
 -- Where a racer in the lane goes back to: the latest pit respawn behind it that belongs to its validated gate interval (the gate it has passed
 -- last), so a recovery in the lane never skips a gate and never lands on the racing line. Right after a gate no respawn of its interval lies behind the
--- racer yet: it then gets the first one of that interval (a few metres ahead, still inside the lane). nil when the racer is not in the lane.
-function M.recovery(track,driver,kart,id)
+-- racer yet: it then gets the first one of that interval (a few metres ahead, still inside the lane). `lane` metres right of the lane line. nil when the racer is not in the lane.
+function M.recovery(track,driver,kart,lane)
     local pit=track.pitlane
     if not pit or not M.contains(track,kart.x,kart.z,3) then return end
     local s=M.progress(track,kart.x,kart.z)
@@ -111,7 +121,6 @@ function M.recovery(track,driver,kart,id)
     end
     local r=best or first
     if not r then return end
-    local lane=util.clamp((id-3)*.6,-2.4,2.4)
     return {x=r.x+math.cos(r.yaw)*lane,y=.28,z=r.z-math.sin(r.yaw)*lane,yaw=r.yaw}
 end
 return M

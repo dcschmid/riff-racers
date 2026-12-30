@@ -18,15 +18,14 @@ SIZE = {
     'ff-boulder-c': (5.2, 4.6), 'ff-brazier-big': (7.6, 7.6), 'ff-brazier': (1.6, 1.6), 'ff-bridge-broken-a': (7.2, 15.5), 'ff-bridge-broken-b': (7.2,
     11.4), 'ff-bridge-iron': (10, 40), 'ff-bridge-norse': (7.0, 30.4), 'ff-chevron-l': (3.4, 0.3), 'ff-chevron-r': (3.4, 0.3), 'ff-crystal-a': (7.4, 5.8),
     'ff-crystal-b': (6.7, 10.2), 'ff-crystal-c': (11.1, 12.7), 'ff-dragon-maw': (129.7, 97.1), 'ff-far-fortress-a': (82.4, 14.4), 'ff-far-tower-a': (13.0,
-    13.0), 'ff-far-tower-b': (10.4, 10.4), 'ff-glacier-gate': (18.2, 4.5), 'ff-ground-basalt-a': (83.8, 80), 'ff-ground-basalt-b': (87.8, 80),
+    13.0), 'ff-far-tower-b': (10.4, 10.4), 'ff-glacier-gate': (24.6, 64.0), 'ff-ground-basalt-a': (83.8, 80), 'ff-ground-basalt-b': (87.8, 80),
     'ff-ground-ice-a': (70, 70), 'ff-ground-ice-b': (70, 78.6), 'ff-ground-snow-a': (80, 80), 'ff-ground-snow-b': (80, 80), 'ff-ground-snow-c': (80, 80),
     'ff-high-portal': (19.9, 2.0), 'ff-high-post': (0.5, 0.6), 'ff-ice-slab-a': (26.4, 15.2), 'ff-ice-slab-b': (23.4, 15.1), 'ff-ice-slab-c': (26.7,
     18.4), 'ff-icefall-a': (19.2, 19.1), 'ff-icefall-b': (14.5, 18.5), 'ff-icefall-grand': (90.6, 52.8), 'ff-iceglow-wall-a': (35.0, 12.4),
     'ff-iceglow-wall-b': (33.7, 11.7), 'ff-landing-light': (1.3, 1.3), 'ff-lava-pool-a': (53.5, 41.6), 'ff-lava-pool-b': (39.4, 51.7), 'ff-lava-pool-c':
     (34.4, 34.9), 'ff-lavafall-a': (16.6, 12.9), 'ff-lavafall-b': (13.4, 12.9), 'ff-leap-gate': (21.8, 3.8), 'ff-leap-torch': (2.4, 2.4), 'ff-longship':
     (8.4, 26.0), 'ff-mesa-a': (162.3, 86.7), 'ff-mesa-b': (96.9, 62.6), 'ff-peak-a': (132.6, 109.6), 'ff-peak-b': (162.6, 113.6), 'ff-peak-c': (181.1,
-    132.8), 'ff-pennant-line': (40.6, 0.6), 'ff-pine-a': (5.1, 5.1), 'ff-pine-b': (6.0, 6.0), 'ff-pit-bay-a': (11.2, 9.1), 'ff-pit-bay-b': (10.8, 9.4),
-    'ff-pit-bay-c': (10.8, 9.3), 'ff-pit-bay-end': (1.1, 8.6), 'ff-pit-bay-sign-1': (2.9, 0.4), 'ff-pit-bay-sign-10': (2.9, 0.4), 'ff-pit-bay-sign-11':
+    132.8), 'ff-pennant-line': (40.6, 0.6), 'ff-pine-a': (5.1, 5.1), 'ff-pine-b': (6.0, 6.0),     'ff-pit-bay-end': (1.1, 8.6), 'ff-pit-bay-sign-1': (2.9, 0.4), 'ff-pit-bay-sign-10': (2.9, 0.4), 'ff-pit-bay-sign-11':
     (2.9, 0.4), 'ff-pit-bay-sign-12': (2.9, 0.4), 'ff-pit-bay-sign-2': (2.9, 0.4), 'ff-pit-bay-sign-3': (2.9, 0.4), 'ff-pit-bay-sign-4': (2.9, 0.4),
     'ff-pit-bay-sign-5': (2.9, 0.4), 'ff-pit-bay-sign-6': (2.9, 0.4), 'ff-pit-bay-sign-7': (2.9, 0.4), 'ff-pit-bay-sign-8': (2.9, 0.4),
     'ff-pit-bay-sign-9': (2.9, 0.4), 'ff-pit-crew-a': (1.4, 0.7), 'ff-pit-crew-b': (1.1, 0.5), 'ff-pit-gantry-entry': (13.6, 2.3), 'ff-pit-gantry-exit':
@@ -34,14 +33,18 @@ SIZE = {
     (6.1, 1.2), 'ff-pit-wall-b': (6.2, 1.2), 'ff-pit-wall-c': (6, 1.1), 'ff-pit-wall-nose': (4, 1.2), 'ff-platform-a': (12.2, 6.6), 'ff-platform-b':
     (12.2, 6.6), 'ff-rock-pillar-a': (16.0, 13.1), 'ff-rock-pillar-b': (17.7, 15.4), 'ff-rock-pillar-c': (20.3, 15.9), 'ff-rock-wall-a': (34.7, 12.2),
     'ff-rock-wall-b': (33.8, 12.7), 'ff-rock-wall-c': (34.5, 11.7), 'ff-rune-monolith-a': (4.8, 2.8), 'ff-rune-monolith-b': (4.8, 2.8), 'ff-rune-post-a':
-    (0.9, 0.9), 'ff-rune-post-b': (0.9, 0.9), 'ff-sign-glacier': (8.5, 0.7), 'ff-sign-high': (8.3, 0.7), 'ff-sign-leap': (8.6, 0.7), 'ff-sign-low': (8.3,
+    (0.9, 0.9), 'ff-rune-post-b': (0.9, 0.9), 'ff-sign-glacier': (8.5, 0.7), 'ff-sign-ice': (4.0, 0.5), 'ff-sign-high': (8.3, 0.7), 'ff-sign-leap': (8.6, 0.7), 'ff-sign-low': (8.3,
     0.7), 'ff-snow-bank-a': (13.7, 4.2), 'ff-snow-bank-b': (14.5, 4.8), 'ff-spire-a': (9.5, 8.3), 'ff-spire-b': (10.1, 9.1), 'ff-stand-a': (22, 8.8),
     'ff-stand-b': (22, 8.8), 'ff-start-gate': (65.1, 11.2), 'ff-steam-vent-a': (7.3, 6.5), 'ff-steam-vent-b': (7.3, 6.6), 'ff-torch-post': (0.8, 3.6),
     'ff-totem-a': (2.2, 2.2), 'ff-totem-b': (2.2, 2.2), 'ff-trestle': (11.7, 2), 'ff-valhalla-hall': (114.0, 56.2), 'ff-volcano-a': (208.1, 149.1),
     'ff-volcano-b': (160.2, 163.8), 'ff-vspire-a': (8.3, 8.6), 'ff-vspire-b': (9.3, 8.1)
 }
 layout_props.SIZE.update(SIZE)
-layout_props.SIZE.update({'ff-leap-takeoff': (11.5, 19.9), 'ff-leap-landing': (11.3, 14.4), 'ff-valhalla-arch': (42.6, 7.4)})      # the destroyed bridge of the Hellfire Leap (kit module, assets/blender/metal/README.md)
+layout_props.SIZE.update({'ff-leap-takeoff': (14.9, 15.3), 'ff-leap-landing': (17.6, 15.1), 'ff-leap-rail': (.9, 4.0), 'ff-leap-rail-frost': (.9, 4.0), 'ff-valhalla-arch': (42.6, 7.4),
+                          'ff-horn-frost': (11.5, 7.8), 'ff-horn-fire': (11.1, 7.8), 'ff-ember-wave': (21.9, 2.3), 'ff-dragon-stage': (56.2, 16.8),
+                          'ff-hall-a': (21, 11.3), 'ff-hall-b': (21, 11.3), 'ff-hall-end': (1.1, 10.3), 'ff-ice-crown': (5.4, 5.4), 'ff-lookout': (13.9, 5.0)})      # the destroyed bridge of the Frostfire Leap (kit module, assets/blender/metal/README.md)
+layout_props.SIZE.update({'ff-pit-floor': (10, 4.3), 'ff-pit-canopy': (10, 2.7), 'ff-pit-stake': (.4, .4), 'ff-pit-edge-bed': (5, 1.2), 'ff-pit-warmer': (2.2, .9), 'ff-pit-boiler': (1.2, 1.2), 'ff-pit-sledge': (1.7, .8),
+                          **{f'ff-pit-hex-{k}': (1.7, .2) for k in range(1, 13)}})      # the thermal service of the pit lane (Sprint 6 F05-T13)
 FLAME_ASSET = 'flame-big'
 
 # (node mark or None, heat): the climate along the lap, interpolated by node number
@@ -108,6 +111,7 @@ def dress(P, ctx):
     from tracks import frostfire_run_dress_pit as pit
     from tracks import frostfire_run_dress_set as sets
     from tracks import frostfire_run_dress_cuts as cuts
+    from tracks import frostfire_run_dress_vents as vent_kit
     from tracks import frostfire_run_dress_road as road
     from tracks import frostfire_run_dress_world as world
     from tracks import frostfire_run_dress_crowd as crowd
@@ -128,7 +132,10 @@ def dress(P, ctx):
     cuts.hellfire(P, ctx)
     cuts.glacier(P, ctx)
     pit.dress_pit(P, ctx)
+    cuts.glacier_funnel(P, ctx)                                # the guide wall in front of the Glacier Cut, before the seals fill the pocket behind it
     cuts.seal_mouths(P, ctx)                                   # the barrier closes around the mouths and merges (the pockets beside them led off the road)
+    cuts.vent_funnel(P, ctx)                                   # the guide wall in front of the Lava Vent Bypass, from one of the seals
+    vent_kit.vents(P, ctx)                                     # the Lava Vent Bypass: causeway, portal, kettle, heat plates
     sets.rift(P, ctx)
     sets.collapse(P, ctx)
     sets.fang(P, ctx)
@@ -149,20 +156,31 @@ def dress(P, ctx):
     if gone:                                                     # a mesh that reaches into the kart volume of a deck or a corridor (a peak's flank, an ice slab, a crystal) is not drawn
         P.items = [item for item in P.items if item['id'] not in gone]
         P.skips['route_intruder'] = len(gone)
-    gone = {hit[0] for hit in collision_audit.pit_intruders(dict(P.track, landmarks=P.items), own=('ff-pit-', 'tf-pit-', 'ff-barrier-a'))}
+    gone = {hit[0] for hit in collision_audit.pit_intruders(dict(P.track, landmarks=P.items), own=('ff-pit-', 'tf-pit-', 'ff-garage', 'ff-barrier-a'))}
     if gone:                                                     # a ground plate or a peak whose body reaches over the pit lane (its centre stood 40 m away, which the placer's clearance does not see): the kart drove through a mountain
         P.items = [item for item in P.items if item['id'] not in gone]
         P.skips['pit_intruder'] = len(gone)
+    road.ice_signs(P, ctx)                                       # last: they take a gap between what stands there and move nothing else
+    from tracks import frostfire_run_dress_horns as horns
+    horns.horns(P, ctx)                                          # last as well: the war horns and the ember wave
+    horns.ember_wave(P, ctx)
+    from tracks import frostfire_run_dress_stage as show
+    show.stage(P, ctx)                                           # the Twin Dragon Stage takes the place of a few trees and rocks (F05-T03)
+    from tracks import frostfire_run_dress_stands as audience
+    audience.stands(P, ctx)                                      # last too: the Thermal Hall on the start straight, the lookouts; nobody stands on the volcano any more (F05-T04)
     from tracks import frostfire_run_dress_life as background
+    from tracks import frostfire_run_dress_hop as hop
+    hop.shelf_hop(P, ctx)                                        # last too: it moves the nodes of the summit, and nothing that stands there already may move with them (F05-T08)
+    traps.cinders(P, ctx)                                        # last too: the fields, the screes and the gusts of the Cinder Drifts; the barrier at the steam vents is closed again (F05-T12)
+    traps.close_barrier(P, ('steam_vent_1', 'steam_vent_2'))
     background.life_background(P, ctx)                           # the far field moves: the dragon's eyes, avalanches, the plumes of the volcanoes
+    pit.thermal_service(P, ctx)                                  # last of all: pictures only, nothing else moves with them (F05-T13)
     return P
 
 
 def life(P, ctx):
-    crowds = crowd_entries(P)
-    for e in crowds:                                                # the terraces jump when the player's kart passes (55 m), as on the other tracks
-        e['environment_animation'].update(cheer=55.0, cheer_gain=1.5)
-    out = list(P.hardware) + crowds + flag_entries(P, amplitude=.32, speed=.6)
+    from tracks import frostfire_run_dress_stands as audience
+    out = list(P.hardware) + crowd_entries(P) + audience.people(P) + flag_entries(P, amplitude=.32, speed=.6)
     for k, (x, y, z, s) in enumerate(P.flames):
         out.append(entry(f'flame_{k}', FLAME_ASSET, x, round(y, 3), z, round(k * .9, 3), scale=round(s, 3), unlit=True,
                          environment_animation=dict(type='flicker', speed=round(1.0 + (k % 5) * .09, 3), amplitude=.17, squash=.5, music_gain=.5,
@@ -175,9 +193,13 @@ def life(P, ctx):
     for k, item in enumerate(P.deco):
         asset, x, y, z, yaw, anim = item[:6]
         out.append(entry(f'deco_{k}', asset, x, round(y, 3), z, yaw, environment_animation=anim, **(item[6] if len(item) > 6 else {})))
+    # the three layers of wind-sculpted snowdrifts (docs/weather.md section 11, tools/asset_import/snowdrift_plan.py): one model each, built in world coordinates
+    out += [dict(id='snowdrift_' + k, asset='ff-snowdrift-' + k, position=[0, 0, 0], yaw=0) for k in ('fang', 'split', 'valhalla')]
     return out
 
 
 def light_pools(P, ctx):
     from tracks import frostfire_run_dress_pit as pit
-    return pit.pit_light_pools(P, ctx)
+    from tracks import frostfire_run_dress_horns as horns
+    from tracks import frostfire_run_dress_stage as show
+    return pit.pit_light_pools(P, ctx) + horns.story_pools(P, ctx) + show.stage_pools(P, ctx)

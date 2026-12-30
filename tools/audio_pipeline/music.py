@@ -18,7 +18,7 @@ def project_original(pack):
         '..' not in path.parts and path.suffix.lower() == '.wav')
 
 
-PROVENANCE = ('docs/audio-production/prepared.json', 'docs/engineering/audio-sprint-4/music-candidates/manifest.csv', 'docs/engineering/audio-sprint-4/music-candidates/s4-29-round4.json')
+PROVENANCE = ('docs/audio-production/prepared.json', 'docs/engineering/audio-sprint-4/music-candidates/manifest.csv', 'docs/engineering/audio-sprint-4/music-candidates/s4-29-round4.json', 'docs/engineering/sound-01/race-songs.json')
 
 
 def project_generated(pack):

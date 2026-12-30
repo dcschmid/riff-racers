@@ -26,7 +26,7 @@ def main():
     p.add_argument('--config',action='append',default=[]);p.add_argument('--skip-input',action='store_true',help='Render/shader QA without repeating F1 input checks')
     a=p.parse_args();out=ROOT/'build/evidence/graphics';out.mkdir(parents=True,exist_ok=True)
     engine=Path(a.engine).resolve();log=out/(a.label+'.log')
-    args=['--backend='+a.backend] if engine.name=='riff-racers' else ([] if a.backend=='auto' else ['--graphics-adapter='+a.backend])
+    args=['--backend='+a.backend] if engine.name=='riffcharged-racing' else ([] if a.backend=='auto' else ['--graphics-adapter='+a.backend])
     configs=['racing.boot_mode=race','racing.preferences=graphics_qa','racing.graphics_probe=1','racing.input_debug=1','racing.menu_probe=1',
              'racing.track='+a.track,'display.display_device_info=1','display.fullscreen='+str(int(a.fullscreen)),
              'display.high_dpi=0','sound.device=null','profiler.port=0','engine.run_while_iconified=1',*a.config]
@@ -35,7 +35,7 @@ def main():
         proc=subprocess.Popen([str(engine),*args,*['--config='+c for c in configs],str((ROOT/a.project_file).resolve())],
             stdout=stream,stderr=subprocess.STDOUT,cwd=ROOT,env={**os.environ,'RIFF_NO_DIALOG':'1','DM_SERVICE_PORT':'dynamic'},start_new_session=True)
         def logs():
-            text=log.read_text();session=re.search(r'Riff Racers startup log: (.+)',text)
+            text=log.read_text();session=re.search(r'Riffcharged Racing startup log: (.+)',text)
             if session:
                 directory=Path(session[1].strip());name='opengl' if (directory/'opengl.log').exists() else 'primary'
                 native=directory/(name+'.native/log.txt')

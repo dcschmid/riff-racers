@@ -2,7 +2,7 @@
 import hashlib
 import json
 
-ORIGINAL_LICENSES = {'LicenseRef-Project-Original', 'LicenseRef-Project-Generated', 'LicenseRef-User-Supplied-Riff-Logo'}
+ORIGINAL_LICENSES = {'LicenseRef-Project-Original', 'LicenseRef-Project-Generated', 'LicenseRef-User-Supplied-Riffcharged-Logo'}
 
 def content(root):
     data = json.loads((root / 'game/content/credits.json').read_text())
@@ -41,7 +41,7 @@ def build(root): return to_lua(content(root))
 
 def notices(root):
     data = content(root)
-    lines = ['RIFF RACERS - THIRD-PARTY NOTICES', '',
+    lines = ['RIFFCHARGED RACING - THIRD-PARTY NOTICES', '',
              'Exact licenses and notices accompany this distribution in licenses/.',
               'Platform runtime notices and corresponding sources, where applicable, are in third_party/.',
               'Their supplemental GNU license texts are in licenses/assets/runtime/.', '']

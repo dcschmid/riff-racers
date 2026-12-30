@@ -1,7 +1,7 @@
 """IRON CHORUS pit lane: the Festival Service Lane beside the start straight, as data (infrastructure for later pit stops).
 
 The lane leaves the racing line right after the Speaker Jump landing (on the ground, `PIT['entry_after']` nodes behind the jump's end), runs around the OUTSIDE of the finale U-turn
-and up the west side of the start straight (ten service bays on its outer side) and merges into the left edge of the straight before the arena sweep. Main grandstand on the
+and up the west side of the start straight (twelve service bays on its outer side) and merges into the left edge of the straight before the arena sweep. Main grandstand on the
 east side, then the racing road, the pit wall, the lane and the bays: the service area gives the start arena more depth.
 
 It is deliberately not a route: routes never straddle a checkpoint gate, a pit lane has to. The lane crosses the planes of the gates it passes (`pit_data.gate_spans` makes those
@@ -13,12 +13,17 @@ Centre line = layout_path.Path nodes {x, z, speed, left, right}: `left` / `right
 """
 import math
 from layout_path import Path
-from pit_data import merge
+from pit_data import funnel_in, funnel_out, lane_extents, merge
 
 PIT = dict(id='iron_pit', entry_after=2, lane=8.0, offset=27.2, apron=5.2, wall=.9, stop=6.0, stop_depth=3.8,
            radius=40.0, diversion=20.0, loop=30.0, south=-100.0,
-           bays=10, pitch=10.0, merge_gap=8.0, merge_extent=62.0, merge_radius=45.0, merge_lateral=-4.0, exit_z=104.0,
-           flare=(7.0, 6.0, 5.2, 4.6), min_ratio=1.1, markers_extended=True)
+           bays=12, pitch=10.0, merge_gap=8.0, merge_extent=62.0, merge_radius=45.0, merge_lateral=-4.0, exit_z=124.0,
+           flare=(7.0, 6.0, 5.2, 4.6), min_ratio=1.1, markers_extended=True,
+           # Sprint 6 I01-T16: the apron opens and closes in a funnel instead of a 90-degree step at the ends of the garage row. The step stood 5 m before the stop of bay 01 and
+           # 5 m behind bay 12: a hand-steered kart had 6 m to turn into bay 01 (a 56-degree jink) and 8.5 m to leave bay 12 (47 degrees), every other bay 27-40 m (bay_room.py).
+           # `taper` = metres of the entry funnel (the last of the loop arc and the run-in) and of the exit funnel (the merge gap and the start of the merge arc), sampled every
+           # `taper_step` metres (pit_data.lane_extents; pit_data.wall_runs follows it: the wall hides the slab edge of each sample). All five tracks have it since the rework package.
+           taper=(16.0, 12.0), taper_step=1.5)
 SPEEDS = dict(entry=19.0, lane=15.0, bay=12.5, merge=16.0, exit=21.0)
 STEP = 4.0
 
@@ -86,20 +91,22 @@ def centreline(ctx):
         raise ValueError(f'pit lane diversion ends {x_loop - p.x:.1f} m west of the loop start: move `south`, `radius` or `diversion`')
     if p.x - x_loop > .1:
         p.straight(p.x - x_loop, w, SPEEDS['lane'], step=STEP)
-    p.arc(90.0, c['loop'], w, SPEEDS['lane'], step=STEP)
-    p.mark('loop_end')
     bay0, bay1 = z['bays_start'], z['bays_end']
+    run_in = bay0 - z['loop_end']                                       # the straight between the loop and the first garage
+    funnel_in(p, 90.0, c['loop'], SPEEDS['lane'], c, STEP, run_in)      # the entry funnel begins on the last of the loop
+    p.mark('loop_end')
     if bay0 - p.z > .1:
-        p.straight(bay0 - p.z, w, SPEEDS['lane'], step=STEP)
+        p.straight(bay0 - p.z, w, SPEEDS['lane'], step=c['taper_step'])
     p.mark('bays_start')
     p.straight(bay1 - bay0, w, SPEEDS['bay'], step=c['pitch'] / 2)
     p.mark('bays_end')
-    if z['merge_start'] - bay1 > .1:
-        p.straight(z['merge_start'] - bay1, w, SPEEDS['merge'], step=STEP)
+    gap = z['merge_start'] - bay1
+    if gap > .1:
+        p.straight(gap, w, SPEEDS['merge'], step=c['taper_step'])
     p.mark('merge_start')
     shift = -c['offset'] - c['merge_lateral']
     angle, s3 = merge(c['exit_z'] - z['merge_start'], -shift, c['merge_radius'])
-    p.arc(angle, c['merge_radius'], w, SPEEDS['merge'], step=STEP)
+    funnel_out(p, angle, c['merge_radius'], SPEEDS['merge'], c, STEP, gap)               # the exit funnel reaches into the merge arc
     p.straight(s3, w, SPEEDS['merge'], step=STEP)
     p.arc(-angle, c['merge_radius'], w, (SPEEDS['merge'], SPEEDS['exit']), step=STEP)
     p.mark('exit')
@@ -107,15 +114,5 @@ def centreline(ctx):
 
 
 def extents(ctx, path):
-    """Drivable metres left / right of the centre line per node: the mouth is flared, the bay zone has the apron on its outer side."""
-    c = PIT
-    half = c['lane'] / 2
-    nodes = path.nodes
-    first, last = path.marks['bays_start'], path.marks['bays_end']
-    for i, n in enumerate(nodes, 1):
-        n['left'] = n['right'] = half
-        if i <= len(c['flare']):
-            n['left'] = n['right'] = c['flare'][i - 1]
-        if first <= i < last:
-            n['left'] = half + c['apron']
-    return nodes
+    """Drivable metres left / right of the centre line per node (pit_data.lane_extents): the flared mouth, the apron in front of the garages and its two funnels."""
+    return lane_extents(path, PIT)

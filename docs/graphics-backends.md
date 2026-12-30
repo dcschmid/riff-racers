@@ -1,6 +1,6 @@
 # Graphics backends and Linux diagnostics
 
-Normal Riff Racers gameplay expects a physical GPU. Software rasterizers are
+Normal Riffcharged Racing gameplay expects a physical GPU. Software rasterizers are
 diagnostics or unsupported-driver fallbacks, never the performance target.
 The game continues to use Defold's render/material/shader abstraction and built-in
 Bullet 3D. No physics, race rules, saves, assets or rendering framework were replaced.
@@ -43,9 +43,9 @@ not a Windows launcher.
 ./tools/defold run --backend opengl
 ./tools/defold bundle --variant debug
 ./tools/defold bundle --variant release
-'dist/bundle/release/RIFF RACERS/riff-racers'
-'dist/bundle/release/RIFF RACERS/riff-racers' --backend=opengl
-'dist/bundle/release/RIFF RACERS/riff-racers' --backend=auto --config=display.fullscreen=1
+'dist/bundle/release/RIFFCHARGED RACING/riffcharged-racing'
+'dist/bundle/release/RIFFCHARGED RACING/riffcharged-racing' --backend=opengl
+'dist/bundle/release/RIFFCHARGED RACING/riffcharged-racing' --backend=auto --config=display.fullscreen=1
 ```
 
 The packaged launcher captures selected-device details in private startup logs
@@ -142,7 +142,7 @@ forcing a particular device or driver into the game.
 
 On hybrid Mesa systems, test `DRI_PRIME=1` as an explicit QA offload experiment.
 On NVIDIA hybrid systems follow the installed driver's PRIME instructions; verify
-the selected GPU afterwards. No hybrid override is imposed by Riff Racers. Verify
+the selected GPU afterwards. No hybrid override is imposed by Riffcharged Racing. Verify
 both Wayland and X11 when those sessions become QA targets. A missing `/dev/dri`
 device/permission, absent driver, bad ICD, or absent Vulkan loader needs an OS fix
 or the supported OpenGL rescue path.
@@ -164,8 +164,8 @@ sets window pixels through QA `wmctrl` before warmup and asserts actual dimensio
 ./tools/defold input-smoke --backend vulkan
 ./tools/defold menu-smoke --backend vulkan
 ./tools/defold coop-smoke --backend vulkan
-python3 tools/validation/graphics_probe.py --engine 'dist/bundle/release/RIFF RACERS/riff-racers' --project-file 'dist/bundle/release/RIFF RACERS/game.projectc' --release --label release-window
-python3 tools/render_audit/benchmark.py --engine 'dist/bundle/release/RIFF RACERS/riff-racers' --project-file 'dist/bundle/release/RIFF RACERS/game.projectc' --backend vulkan --resolution 1920x1080 --label release-vulkan-1080
+python3 tools/validation/graphics_probe.py --engine 'dist/bundle/release/RIFFCHARGED RACING/riffcharged-racing' --project-file 'dist/bundle/release/RIFFCHARGED RACING/game.projectc' --release --label release-window
+python3 tools/render_audit/benchmark.py --engine 'dist/bundle/release/RIFFCHARGED RACING/riffcharged-racing' --project-file 'dist/bundle/release/RIFFCHARGED RACING/game.projectc' --backend vulkan --resolution 1920x1080 --label release-vulkan-1080
 ```
 
 Probes also accept `--display real`, `--engine <bundled executable>` and

@@ -7,7 +7,7 @@
       "icon": "gamepad",
       "headline": "DANIEL SCHMID",
       "role": "CREATOR / DEVELOPER",
-      "description": "Riff Racers is created and developed by Daniel Schmid.",
+      "description": "Riffcharged Racing is created and developed by Daniel Schmid.",
       "items": [
         "Game Design",
         "Programming",
@@ -24,7 +24,7 @@
       "icon": "cube",
       "headline": "DANIEL SCHMID",
       "role": "ART & VISUAL DIRECTION",
-      "description": "Most Riff Racers visual assets are created specifically for the project using Blender.",
+      "description": "Most Riffcharged Racing visual assets are created specifically for the project using Blender.",
       "items": [
         "3D Models",
         "Karts & Tracks",
@@ -54,7 +54,7 @@
       "title": "TOOLS",
       "subtitle": "Core creation technologies",
       "icon": "monitor",
-      "description": "The core tools used to create Riff Racers.",
+      "description": "The core tools used to create Riffcharged Racing.",
       "cards": [
         {
           "title": "DEFOLD",
@@ -85,7 +85,7 @@
       "icon": "heart",
       "headline": "THANK YOU",
       "role": "TO THE PLAYERS & TESTERS",
-      "description": "To everyone who tested Riff Racers, shared feedback and helped improve the game.",
+      "description": "To everyone who tested Riffcharged Racing, shared feedback and helped improve the game.",
       "note": "Your support helps shape every race."
     }
   ],
@@ -107,6 +107,25 @@
       "usage": "Imported kart model and fallback assets",
       "packs": [
         "kenney-car-kit"
+      ]
+    },
+    {
+      "id": "ipoly3d",
+      "name": "LowPoly Concert Props",
+      "type": "3D ASSET",
+      "usage": "Source for the Iron Chorus stage modules",
+      "packs": [
+        "ipoly3d-lowpoly-concert-props"
+      ]
+    },
+    {
+      "id": "tevy",
+      "name": "tevy pit garage and pit wall",
+      "type": "3D ASSET",
+      "usage": "Source for the pit lane garage and team stand modules",
+      "packs": [
+        "tevy-pit-garage",
+        "tevy-pit-wall"
       ]
     },
     {
@@ -183,6 +202,33 @@
       "usage": "Kerb rolling sound",
       "packs": [
         "audio-kerb-62652"
+      ]
+    },
+    {
+      "id": "grate",
+      "name": "ShovelSizzle8_mod.MP3",
+      "type": "SOUND EFFECTS",
+      "usage": "Hot grate sizzle",
+      "packs": [
+        "audio-grate-436470"
+      ]
+    },
+    {
+      "id": "gust_storm",
+      "name": "Storm_Boelo_Heavy_Wind_Gusts_3",
+      "type": "SOUND EFFECTS",
+      "usage": "Ice bridge gust",
+      "packs": [
+        "audio-gust-876000"
+      ]
+    },
+    {
+      "id": "gust_window",
+      "name": "Window moans howl winter cold 60km gusts 77mel 181017.wav",
+      "type": "SOUND EFFECTS",
+      "usage": "Ice bridge gust, warning",
+      "packs": [
+        "audio-gust-573194"
       ]
     },
     {

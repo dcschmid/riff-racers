@@ -1,2 +1,2 @@
 mesh: "/assets/processed/metal/crowd-cath-stand-b.glb"
-materials { name: "Surface" material: "/game/render/lowpoly.material" }
+materials { name: "Surface" material: "/game/render/crowd.material" }

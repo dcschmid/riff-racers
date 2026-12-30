@@ -48,23 +48,23 @@ check(update.parse(42)==nil and update.parse(nil)==nil and update.parse({})==nil
 check(update.parse("1.2.3-alpha.1+build.5").pre[2]=="1","the prerelease identifiers are kept")
 
 -- 2. The request ---------------------------------------------------------------------------------------------------------------
-check(update.url("brimframe/riff-racers","windows")=="https://api.itch.io/wharf/latest?target=brimframe%2Friff-racers&channel_name=windows","exact url, slash encoded")
-check(update.url("brimframe/riff-racers","linux"):find("channel_name=linux",1,true),"linux channel")
-for _,target in ipairs({"","Brimframe/riff-racers","brimframe","brimframe/","/riff","a/b/c","a/b&x=1","a/b?x=1","a b/c","a/b#c","a/b\n","../x","https://evil/x",("a"):rep(90).."/b"}) do
+check(update.url("brimframe/riffcharged-racing","windows")=="https://api.itch.io/wharf/latest?target=brimframe%2Friffcharged-racing&channel_name=windows","exact url, slash encoded")
+check(update.url("brimframe/riffcharged-racing","linux"):find("channel_name=linux",1,true),"linux channel")
+for _,target in ipairs({"","Brimframe/riffcharged-racing","brimframe","brimframe/","/riff","a/b/c","a/b&x=1","a/b?x=1","a b/c","a/b#c","a/b\n","../x","https://evil/x",("a"):rep(90).."/b"}) do
     check(update.url(target,"windows")==nil and update.page_url(target)==nil and not update.valid_target(target),"invalid target refused: '"..target.."'")
 end
 check(update.url("a/b","macos")==nil and update.url("a/b","windows-beta")==nil and update.url("a/b","macos-arm64-beta")==nil and update.url("a/b",nil)==nil,"only the four stable channels")
-check(update.url("brimframe/riff-racers","macos-arm64")=="https://api.itch.io/wharf/latest?target=brimframe%2Friff-racers&channel_name=macos-arm64" and update.url("brimframe/riff-racers","macos-intel"):find("channel_name=macos-intel",1,true),"the two macOS channels")
+check(update.url("brimframe/riffcharged-racing","macos-arm64")=="https://api.itch.io/wharf/latest?target=brimframe%2Friffcharged-racing&channel_name=macos-arm64" and update.url("brimframe/riffcharged-racing","macos-intel"):find("channel_name=macos-intel",1,true),"the two macOS channels")
 check(update.channel_for("Windows")=="windows" and update.channel_for("Linux")=="linux","platform to channel")
 check(update.channel_for("Darwin","arm64")=="macos-arm64" and update.channel_for("Darwin","x86_64")=="macos-intel","macOS: channel by the build architecture")
 check(update.channel_for("Darwin")==nil and update.channel_for("Darwin","")==nil and update.channel_for("Darwin","unknown")==nil and update.channel_for("Darwin","aarch64")==nil,"macOS without a known architecture: no check")
 check(update.channel_for("Windows","arm64")=="windows" and update.channel_for("Linux","arm64")=="linux" and update.channel_for("Android","arm64")==nil,"the architecture changes nothing outside macOS")
 check(update.channel_for("Darwin")==nil and update.channel_for("Android")==nil and update.channel_for("HTML5")==nil and update.channel_for(nil)==nil,"other platforms: no check")
-check(update.page_url("brimframe/riff-racers")=="https://brimframe.itch.io/riff-racers","the fixed https product page")
+check(update.page_url("brimframe/riffcharged-racing")=="https://brimframe.itch.io/riffcharged-racing","the fixed https product page")
 
 -- 3./4. Requests and answers ---------------------------------------------------------------------------------------------------
 local function env(over)
-    local e={enabled=true,distribution="itch",channel="beta",system_name="Linux",target="brimframe/riff-racers",current="0.1.0-alpha.1",decode=json_decode,calls={}}
+    local e={enabled=true,distribution="itch",channel="beta",system_name="Linux",target="brimframe/riffcharged-racing",current="0.1.0-alpha.1",decode=json_decode,calls={}}
     e.http=function(url,method,callback,headers,post,options)
         e.calls[#e.calls+1]={url=url,method=method,callback=callback,headers=headers,post=post,options=options}
     end
@@ -78,17 +78,17 @@ fresh()
 local e=env()
 check(update.begin(e)==true and #e.calls==1,"one request is sent")
 local call=e.calls[1]
-check(call.url=="https://api.itch.io/wharf/latest?target=brimframe%2Friff-racers&channel_name=linux" and call.method=="GET","GET, linux channel for a Linux build")
+check(call.url=="https://api.itch.io/wharf/latest?target=brimframe%2Friffcharged-racing&channel_name=linux" and call.method=="GET","GET, linux channel for a Linux build")
 check(call.post==nil,"no body")
 local names={};for k in pairs(call.headers) do names[#names+1]=k end
 check(#names==1 and call.headers.Accept=="application/json","no header but Accept: no key, no id, no cookie")
 check(call.options.timeout==5 and update.TIMEOUT==5,"a 5 s timeout (without one Defold would wait for ever)")
-check(update.state.status=="pending" and update.notice("brimframe/riff-racers")==nil,"pending shows nothing")
+check(update.state.status=="pending" and update.notice("brimframe/riffcharged-racing")==nil,"pending shows nothing")
 check(update.begin(e)==false and #e.calls==1,"one query per start: a second call does nothing")
 answer(e,{status=200,response='{"latest":"0.1.0-alpha.2"}'})
 check(update.state.status=="available" and update.state.latest=="0.1.0-alpha.2","a newer version is available")
-local notice=update.notice("brimframe/riff-racers")
-check(notice and notice.new=="0.1.0-alpha.2" and notice.current=="0.1.0-alpha.1" and notice.page_url=="https://brimframe.itch.io/riff-racers","the notice carries both versions and the fixed page")
+local notice=update.notice("brimframe/riffcharged-racing")
+check(notice and notice.new=="0.1.0-alpha.2" and notice.current=="0.1.0-alpha.1" and notice.page_url=="https://brimframe.itch.io/riffcharged-racing","the notice carries both versions and the fixed page")
 check(update.begin(env())==false,"after the answer there is still no second query")
 
 -- Windows build -> windows channel
@@ -134,17 +134,17 @@ local verdicts={
 for _,v in ipairs(verdicts) do
     fresh();e=env();update.begin(e);answer(e,v[2])
     check(update.state.status==v[3],v[1]..": "..update.state.status.." instead of "..v[3])
-    check((update.notice("brimframe/riff-racers")~=nil)==(v[3]=="available"),v[1]..": only an update shows a notice")
+    check((update.notice("brimframe/riffcharged-racing")~=nil)==(v[3]=="available"),v[1]..": only an update shows a notice")
 end
 -- A timeout: Defold calls back with an error status; if it never calls back the state stays pending and nothing shows.
 fresh();e=env();update.begin(e)
-check(update.state.status=="pending" and update.notice("brimframe/riff-racers")==nil,"a request that never answers shows nothing and blocks nothing")
+check(update.state.status=="pending" and update.notice("brimframe/riffcharged-racing")==nil,"a request that never answers shows nothing and blocks nothing")
 -- An engine call that throws: caught, the game goes on.
 fresh();e=env({http=function() error("no network") end})
 check(update.begin(e)==false and update.state.status=="error","an exception of http.request is caught")
 -- A late answer after a reset (menu change / new session state) is ignored.
 fresh();e=env();update.begin(e);update.reset();answer(e,{status=200,response='{"latest":"9.9.9"}'})
-check(update.state.status=="idle" and update.notice("brimframe/riff-racers")==nil,"an answer for a reset state is dropped")
+check(update.state.status=="idle" and update.notice("brimframe/riffcharged-racing")==nil,"an answer for a reset state is dropped")
 -- A second answer for the same request is ignored.
 fresh();e=env();update.begin(e);answer(e,{status=200,response='{"latest":"0.1.0-alpha.2"}'});answer(e,{status=200,response='{"latest":"0.1.0-alpha.1"}'})
 check(update.state.status=="available","only the first answer counts")
@@ -174,13 +174,13 @@ check(update.begin(e)==true and #e.calls==1,"it asks once the race is over")
 fresh();e=env();update.begin(e);answer(e,{status=200,response='{"latest":"0.1.0-alpha.2","url":"https://evil.example/x","download":"https://evil.example/y"}'})
 local rev=update.state.revision
 update.dismiss()
-check(update.notice("brimframe/riff-racers")==nil and update.state.revision==rev+1,"LATER removes the notice for this session")
-update.dismiss();check(update.notice("brimframe/riff-racers")==nil,"it does not come back in this session")
+check(update.notice("brimframe/riffcharged-racing")==nil and update.state.revision==rev+1,"LATER removes the notice for this session")
+update.dismiss();check(update.notice("brimframe/riffcharged-racing")==nil,"it does not come back in this session")
 fresh();e=env();update.begin(e);answer(e,{status=200,response='{"latest":"0.1.0-alpha.2","url":"https://evil.example/x"}'})
 local opened
-check(update.open_page("brimframe/riff-racers",function(url) opened=url;return true end)==true and opened=="https://brimframe.itch.io/riff-racers","VISIT DOWNLOAD PAGE opens the fixed page, never an url from the answer")
-check(update.notice("brimframe/riff-racers")==nil,"opening the page also counts as dismissed")
-fresh();check(update.open_page("brimframe/riff-racers",function() error("no browser") end)==false,"a failing browser call is caught")
+check(update.open_page("brimframe/riffcharged-racing",function(url) opened=url;return true end)==true and opened=="https://brimframe.itch.io/riffcharged-racing","VISIT DOWNLOAD PAGE opens the fixed page, never an url from the answer")
+check(update.notice("brimframe/riffcharged-racing")==nil,"opening the page also counts as dismissed")
+fresh();check(update.open_page("brimframe/riffcharged-racing",function() error("no browser") end)==false,"a failing browser call is caught")
 check(update.open_page("evil",function() error("must not be called") end)==false and update.open_page("a/b",nil)==false,"no valid target or no opener: nothing opens")
 check(update.notice("evil")==nil,"no notice without a valid page")
 

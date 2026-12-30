@@ -53,6 +53,11 @@ An attack commits to one side and target, holds a lane for a minimum interval,
 and completes only after clearing the opponent. Occupied space, narrowing,
 lost advantage, jump entry or timeout abort it. Defense selects an inside lane
 before braking and holds one choice; overlap makes it yield rather than weave.
+A yielding kart holds its own place across the road, clamped to the drivable edge
+(2026-12-23). Pushed wide it used to hold a place beside the road, ran along the
+shoulder and was set back after three seconds. The clamp sits in two places:
+`traffic.lua` (each decision) and `driver.lua` (every tick, this one steers).
+`tests/race_polish.lua` holds it.
 Aggression reduces margins within a positive minimum wider than kart diameter,
 holds position and attacks more often. There is no steering command toward an
 opponent and no human-specific strategy.

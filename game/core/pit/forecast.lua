@@ -46,9 +46,10 @@ local function perceive(w,seed,key,skill,now,p)
         byobserver[bucket]=draw
     end
     local z,y=draw[1],draw[2]
-    -- a snow track cannot rain and a rain track cannot snow: the error only blurs what the sky can do there
+    -- a snow track cannot rain and a rain track cannot snow: the error only blurs what the sky can do there. A sky that leaves no snow is read as such: the speed
+    -- set pays on any snow, so an error around zero would send drivers to the frost set under a clear sky
     local snowy=w.profile and w.profile.ladder=="snow"
-    return snowy and 0 or clamp(truth.wet+z*sd,0,1),snowy and clamp(truth.snow+y*sd,0,1) or 0,sd,truth
+    return snowy and 0 or clamp(truth.wet+z*sd,0,1),snowy and truth.snow>0 and clamp(truth.snow+y*sd,0,1) or 0,sd,truth
 end
 M.perceive=perceive
 local function chance(amount) return clamp(amount*1.8,0,F.chance_cap) end

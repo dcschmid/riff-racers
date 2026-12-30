@@ -1,4 +1,4 @@
-RIFF RACERS - THIRD-PARTY NOTICES
+RIFFCHARGED RACING - THIRD-PARTY NOTICES
 
 Exact licenses and notices accompany this distribution in licenses/.
 Platform runtime notices and corresponding sources, where applicable, are in third_party/.
@@ -17,6 +17,21 @@ License: CC0-1.0
 Use: Imported kart model and fallback assets
 Source: https://kenney.nl/assets/car-kit
 License file: licenses/assets/kenney-car-kit.txt
+
+LowPoly Concert Props
+Creator: iPoly3D
+License: CC0-1.0
+Use: Source for the Iron Chorus stage modules
+Source: https://opengameart.org/content/lowpoly-concert-props
+License file: licenses/audio/CC0-1.0.txt
+
+tevy pit garage and pit wall
+Creator: tevy.dev (GitHub iruizsalinas)
+License: CC0-1.0
+Use: Source for the pit lane garage and team stand modules
+Source: https://tevy.dev/models/pit-garage
+Source: https://tevy.dev/models/pit-wall
+License file: licenses/audio/CC0-1.0.txt
 
 Racing car engine sound loops
 Creator: domasx2
@@ -72,6 +87,27 @@ Creator: bsumusictech
 License: CC0-1.0
 Use: Kerb rolling sound
 Source: https://freesound.org/people/bsumusictech/sounds/62652/
+License file: licenses/audio/CC0-1.0.txt
+
+ShovelSizzle8_mod.MP3
+Creator: rabban625
+License: CC0-1.0
+Use: Hot grate sizzle
+Source: https://freesound.org/people/rabban625/sounds/436470/
+License file: licenses/audio/CC0-1.0.txt
+
+Storm_Boelo_Heavy_Wind_Gusts_3
+Creator: SignatureSoundsOrg
+License: CC0-1.0
+Use: Ice bridge gust
+Source: https://freesound.org/people/SignatureSoundsOrg/sounds/876000/
+License file: licenses/audio/CC0-1.0.txt
+
+Window moans howl winter cold 60km gusts 77mel 181017.wav
+Creator: TRP
+License: CC0-1.0
+Use: Ice bridge gust, warning
+Source: https://freesound.org/people/TRP/sounds/573194/
 License file: licenses/audio/CC0-1.0.txt
 
 industrial steam pipes hiss hum.flac

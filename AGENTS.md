@@ -4,6 +4,8 @@ Read `docs/qwen-rules.md` and the relevant architecture section before changing 
 Defold 1.14.1, Lua, custom arcade handling, built-in Bullet 3D. No additional game engine.
 Never modify `assets/source`. Register legal assets and preserve license/source checksums.
 Edit track JSON; rebuild assets before claiming geometry/collision consistency.
+The game is called **Riffcharged Racing** in public (short: Riffcharged; before 0.3.0: Riff Racers). Internal names keep `riff_racers`:
+save folder, bundle identifier, automation, skills, repository. Read `docs/rebranding-riffcharged.md` before renaming anything.
 Preserve working APIs. Extend existing modules instead of duplicating systems.
 Run `./tools/validate` and `./tools/defold build` after code/content changes.
 Run `./tools/defold smoke` after rendering/physics/gameplay changes.

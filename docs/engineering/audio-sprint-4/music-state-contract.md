@@ -16,7 +16,7 @@ Eine höhere Priorität gewinnt, wenn mehrere zugleich gelten. **Alle außer CHA
 |---|---:|---|---|---|
 | `PRE_RACE` | 1 | das Rennbild existiert und der Start ist nicht gefallen (`race.phase` `ready`, `countdown`) | Rennmusik **läuft schon** (`race_start` beim Anlegen der Sitzung: `continuous`, Pegel 0,8, Blende 0,8 s), vom Intro und von der Zählung gedämpft | – |
 | `RACE` | 2 | `race.phase=="racing"` | dieselbe Schleife (`GO` startet nichts neu) | – |
-| `CHASE` | 3 | `RACE` **und** ein Duell besteht (§4) | dieselbe Schleife, **seit S4-30 um 2,5 dB gesenkt** (§11: `chase_mix.lua`; der Plan selbst steuert weiter nichts) | – |
+| `CHASE` | 3 | `RACE` **und** ein Duell besteht (§4) | dieselbe Schleife, **seit S4-30 gesenkt: um 2,5 dB, seit SOUND-01 nur noch um 1 dB** (§11: `chase_mix.lua`; der Plan selbst steuert weiter nichts) | – |
 | `FINAL_LAP` | 4 | ein Mensch hat die letzte Runde begonnen, keiner hat die Flagge | Modus `final`: nach **2 s** (`transition_markers` sind überall leer) das Final-Lap-Stück der Strecke, sonst dieselbe Phrase und +1 dB (nur mit `audio.dynamic_music`) | – |
 | `FINISH` | 5 | ein Mensch hat die Flagge, bis `FINISH_HOLD` (1,5 s) nach der Flagge des **letzten** Menschen | Solo: Modus `results`, die Ergebnismusik blendet über 1,5 s ein; Co-op: die Rennmusik läuft, solange ein Mensch fährt | – |
 | `RESULTS` | 6 | alle Menschen fertig, der erste Mensch nicht Erster | Ergebnismusik (Schleife) | – |
@@ -151,8 +151,8 @@ Der Plan sagt **wann** (`CHASE`, oder `FINAL_LAP` mit der Überlagerung `plan.ch
 
 | Größe | Wert | Bedeutung |
 |---|---:|---|
-| `DEPTH_DB` | −2,5 dB | die Musik in `CHASE`: hörbar (über 1 dB), unter dem 3-dB-Duck des Projekts (Boxenstopp, Intro, Zählung) |
-| `FINAL_DEPTH_DB` | −1,5 dB | `FINAL_LAP` mit Duell: das Stück der letzten Runde ist mit Absicht stärker (S4-29), die Musik bleibt über dem Pegel des Rennstücks |
+| `DEPTH_DB` | −1 dB (bis SOUND-01 −2,5 dB) | die Musik in `CHASE`: hörbar (über 1 dB), unter dem 3-dB-Duck des Projekts (Boxenstopp, Intro, Zählung) |
+| `FINAL_DEPTH_DB` | −0,5 dB (bis SOUND-01 −1,5 dB) | `FINAL_LAP` mit Duell: das Stück der letzten Runde ist mit Absicht stärker (S4-29), die Musik bleibt über dem Pegel des Rennstücks |
 | `ATTACK` / `MAX_DOWN` | 0,6 s / 1,6 dB/s | Weg nach unten: 90 % nach 1,8 s; nie steiler als das steilste Zehntel der Eigenbewegung des ruhigsten Rennstücks (Frostfire, 1,65 dB/s) |
 | `RELEASE` / `MAX_UP` | 1,5 s / 0,7 dB/s | Weg zurück: 90 % nach 4,2 s; langsamer als der Median der Eigenbewegung des ruhigsten Rennstücks (0,74 dB/s) |
 | `SNAP` | 0,05 dB | was näher am Ziel liegt, ist dort (ein Zwanzigstel der kleinsten hörbaren Pegeländerung) |

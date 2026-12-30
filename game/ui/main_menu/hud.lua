@@ -17,7 +17,7 @@ function M.build(self,state)
     local cut=view.box(self,911,355,14,1,hud.cyan);gui.set_rotation(cut,vmath.vector3(0,0,-30))
     self.logo_glow=glow.node(self,"glow",890,265,550,180,{.3,.1,.6,.08},true)
     self.logo=view.box(self,890,265,1,1,{1,1,1,1})
-    gui.set_texture(self.logo,"title_logo");gui.play_flipbook(self.logo,"riff-racers-logo")
+    gui.set_texture(self.logo,"title_logo");gui.play_flipbook(self.logo,"riffcharged-racing-logo")
     self.into=nil
     self.tagline=view.text(self,0,0,"Every world has a rhythm. Find your racing line.",18,core.text.secondary)
     gui.set_outline(self.tagline,vmath.vector4(.015,.02,.045,.3))

@@ -32,7 +32,7 @@ def owned_window(pid):
                     continue
                 name = title.value
                 x.XFree(title)
-                if name != b'RIFF RACERS':
+                if name != b'RIFFCHARGED RACING':
                     continue
                 props = subprocess.check_output(['xprop', '-id', hex(current), '_NET_WM_PID'], text=True, timeout=3)
                 if not re.search(r'= ' + str(pid) + r'\b', props):

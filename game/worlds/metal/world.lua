@@ -17,7 +17,7 @@ return {
     -- Rewards are claimed per lap and per source: landing/route/zone once, drift per section.
     groove={maximum=100,drift_charge={3,5,7},drift_release={4,7,10},
         minimum_airtime=.45,landing=8,landing_perfect=14,route=22,
-        routes={backstage=16,amp=8},drift_section_cap=30,
+        routes={backstage=16,amp=8,step=10},drift_section_cap=30,      -- step: the Backstage Step (Sprint 6 I01-T08), a short jump route
         chain={window=1.8,bonus={3,5,8},cap=16}},
     music={bpm=148,beats_per_section=16,
         sections={"intro","verse","chorus","solo","final_chorus","outro"}},

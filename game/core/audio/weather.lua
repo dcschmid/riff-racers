@@ -55,12 +55,12 @@ end
 -- 0.5 dB by which two laps of the same race differ: it is a quiet detail (-44 LUFS at .7, -41 at 1.0, against an engine loop of -29), not a cue. 1.0 is the level of the full snow swish; louder means the registry gain of wx_snow_swish
 -- (0.3, S4-16), which the snow uses as well, or a loop of its own: a question for a listening round.
 local ICE_LEVEL,ICE_PITCH=1.0,.3
--- 1 while the player's kart is inside a frost zone of the track: game/core/track/zones.lua keeps `zone_state[id][zone.id]` for every grip zone (there is an enter event, no leave event: the state is the source). Read only.
+-- 1 while the player's kart is inside a frost zone of the track: game/core/track/zones.lua keeps `zone_state[id][zone.id]` for every grip zone and every icy shortcut (there is an enter event, no leave event: the state is the source). Read only.
 local function frost_of(session)
-    local zones=session.track and session.track.grip_zones
-    local inside=session.zone_state and session.zone_state[1]
-    if not zones or not inside then return 0 end
-    for _,zone in ipairs(zones) do if zone.kind=="frost" and inside[zone.id] then return 1 end end
+    local track,inside=session.track,session.zone_state and session.zone_state[1]
+    if not track or not inside then return 0 end
+    for _,zone in ipairs(track.grip_zones or {}) do if zone.kind=="frost" and inside[zone.id] then return 1 end end
+    for _,route in ipairs(track.shortcuts or {}) do if route.ice and inside[route.ice.id] then return 1 end end          -- the ice floor of a shortcut (zones.ice)
     return 0
 end
 -- `ground` is the class the one ground emitter has committed for the kart (feedback.lua: road, metal or offroad); the wet and snow layers play on a road, never beside it.

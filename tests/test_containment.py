@@ -11,7 +11,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools/asset_import'))
-from track_geometry import geometry, route_walls, landmark_geometry, pit_walls   # noqa: E402
+from track_geometry import geometry, route_walls, landmark_geometry, pit_walls, deck_gap_walls   # noqa: E402
 from track_mouths import mouth_walls                                   # noqa: E402
 
 RES = .5
@@ -56,7 +56,7 @@ class Band:
 
 def leaks(track, sealed=True, pit=True):
     road, walls, _ramps = geometry(track)
-    boxes = [(w[0], w[2], w[3], w[5], w[6]) for w in walls + route_walls(track) + (pit_walls(track) if pit else [])]
+    boxes = [(w[0], w[2], w[3], w[5], w[6]) for w in walls + route_walls(track) + deck_gap_walls(track) + (pit_walls(track) if pit else [])]
     boxes += [(x, z, w, d, yaw) for _id, x, y, z, w, h, d, yaw, _pitch in landmark_geometry(track)
               if y - h / 2 < 3.0 and (sealed or 'mouth_wall' not in _id)]
     pts = track['points']
@@ -112,7 +112,8 @@ class IronChorusContainment(unittest.TestCase):
         sealed = [i for i in track['landmarks'] if i['id'].startswith('mouth_wall')]
         self.assertGreaterEqual(len(sealed), 4, 'every corridor opening gets its outside walls back')
         self.assertTrue(all(i.get('collision_boxes') for i in sealed), 'the seals are solid')
-        self.assertEqual(len(sealed), len(mouth_walls(track, pit=True)), 'one landmark per sealed piece')
+        # the dressing seals the corridor openings and the Backstage Bridge's (Sprint 6 I01-T06: a bridge mouth leaves the same pocket)
+        self.assertEqual(len(sealed), len(mouth_walls(track, pit=True, kinds=('corridor', 'bridge'))), 'one landmark per sealed piece')
         found, _ = leaks(track, sealed=False)
         self.assertTrue(found, 'without the mouth walls the openings leak (the test would not notice a regression otherwise)')
 

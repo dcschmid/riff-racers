@@ -2,7 +2,7 @@
 """License inventory of what a release bundle really contains (ALPHA-06).
 
     python3 tools/release/license_audit.py --out docs/releases/alpha/artifacts/alpha06 \
-        --bundle dist/beta/0.1.0-alpha.1/linux/RiffRacers --bundle dist/beta/0.1.0-alpha.1/windows/RiffRacers
+        --bundle dist/beta/0.3.0-alpha.1/linux/RiffchargedRacing --bundle dist/beta/0.3.0-alpha.1/windows/RiffchargedRacing
 
 It starts at the project's main collection and the bootstrap resources, follows every `/path` reference in the project's text resources
 (collections, game objects, models, atlases, cubemaps, sounds, factories, materials, fonts ...) and collects the source files of the

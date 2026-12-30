@@ -41,7 +41,7 @@ def run_platform(platform, output, work, metadata, cache):
     children = [p for p in staging.iterdir() if p.is_dir()]
     if len(children) != 1: raise ValueError('Expected one Bob bundle in ' + str(staging))
     platform_dir = output / platform;clean(platform_dir, output)
-    bundle = platform_dir if platform == 'html5' else platform_dir / 'RiffRacers'
+    bundle = platform_dir if platform == 'html5' else platform_dir / packaging.NAME
     if platform == 'html5':
         shutil.copytree(children[0], bundle, dirs_exist_ok=True)
     else: shutil.move(str(children[0]), bundle)
@@ -55,12 +55,12 @@ def run_platform(platform, output, work, metadata, cache):
               settings_paths=(settings,), report=output / 'reports/linux-opengl-bob', log=output / 'reports/linux-opengl-build.log')
         rescue = engines[0].with_name(engines[0].stem + '.opengl.x86_64')
         shutil.copy2(rescue_binary / 'x86_64-linux/dmengine', rescue);rescue.chmod(0o755)
-        shutil.copy2(ROOT / 'tools/linux/riff-racers', bundle / 'riff-racers');(bundle / 'riff-racers').chmod(0o755)
+        shutil.copy2(ROOT / 'tools/linux/riffcharged-racing', bundle / 'riffcharged-racing');(bundle / 'riffcharged-racing').chmod(0o755)
         runtime.install_linux(bundle, cache / 'runtime')
     elif platform == 'windows':
         executables = list(bundle.glob('*.exe'))
         if len(executables) != 1: raise ValueError('Expected one Windows executable')
-        executables[0].rename(bundle / 'RiffRacers.exe')
+        executables[0].rename(bundle / (packaging.NAME + '.exe'))
         runtime.install_windows(bundle, cache / 'runtime')
     runtime.common_files(bundle, metadata, platform)
     validation.inspect_bundle(bundle, platform)
@@ -122,7 +122,7 @@ def main():
         work = work_parent / (args.channel + '-' + args.version);clean(work, work_parent)
         with (output / 'reports/validation.log').open('w') as log:
             validation.full_gate(log, force=args.revalidate)
-        bundles = {k: output / k / 'RiffRacers' if k != 'html5' else output / k for k in artifacts}
+        bundles = {k: output / k / packaging.NAME if k != 'html5' else output / k for k in artifacts}
         cache = ROOT / '.cache/defold'
         for platform in platforms:
             bundles[platform], artifacts[platform] = run_platform(platform, output, work, metadata, cache)

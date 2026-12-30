@@ -1,0 +1,5 @@
+iron_chorus       finished 12  stops 3  recoveries 0  worst plan step 0.707 m  worst height step 0.876 m  amp_cut=21 backstage_cut=20  22 s
+razorline_riot    finished 12  stops 3  recoveries 0  worst plan step 0.595 m  worst height step 0.855 m  catwalk_cut=27  70 s
+cathedral_of_ash  finished 12  stops 3  recoveries 0  worst plan step 0.597 m  worst height step 0.897 m  cloister_cut=25 broken_gallery=22  21 s
+machine_reign     finished 12  stops 3  recoveries 0  worst plan step 0.596 m  worst height step 0.904 m  furnace_cut=26 broken_bridge=20 maintenance_cut=29  16 s
+frostfire_run     finished 12  stops 3  recoveries 0  worst plan step 0.599 m  worst height step 0.866 m  glacier_cut=29 high_road=29 hellfire_leap=23  20 s

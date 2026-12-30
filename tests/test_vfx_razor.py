@@ -48,7 +48,8 @@ class VfxRazor(unittest.TestCase):
         self.assertNotRegex(strikes, r'audio|music|bpm|beat|socket|os\.clock|os\.time')
         self.assertNotRegex(strikes, r'\b(factory|go)\.', 'no object is made or moved: the sparks are the pool of effects.lua')
         reads = sorted(set(re.findall(r'session\.(\w+(?:\.\w+)?)', strikes)))
-        self.assertEqual(reads, ['clock', 'clock.time', 'track', 'track.id'], 'it reads the clock and the track data, nothing of the karts or the race (the distance to the human kart is hits.relevance)')
+        self.assertEqual(reads, ['clock', 'clock.time', 'hazard_breaks', 'track', 'track.id'],
+                         'it reads the clock, the track data and which icefalls are smashed (F05-T11, on the race clock too), nothing of the karts or the race (the distance to the human kart is hits.relevance)')
         # nothing is assigned to anything but its own state
         writes = re.findall(r'^\s*([\w\.]+)\s*=(?!=)', strikes, flags=re.M)
         for target in writes:

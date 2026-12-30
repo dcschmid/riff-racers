@@ -91,7 +91,8 @@ function M.controls(q,s,base,dt)
     local result=require("game.main.pit_probe").controls(q.pilot,s,dt)
     if p and p.state=="PIT_APPROACH" and p.stop-p.s<7 then
         local k=s.karts[1];local bay=s.pit.anchors.bays[p.bay]
-        result.steer=math.max(-1,math.min(1,require("game.core.math").angle(math.atan2(bay.x-k.x,bay.z-k.z)-k.yaw)*2))
+        local ax,az=require("game.core.pit.bay_path").dock_aim(bay,k,s.track.pitlane)      -- Sprint 6 P03: along the bay's axis, as the AI docks (the stop needs the kart parallel to the lane)
+        result.steer=math.max(-1,math.min(1,require("game.core.math").angle(math.atan2(ax-k.x,az-k.z)-k.yaw)*2))
     end
     result.pit=base.pit
     -- Opt-in media fixture: a single ordinary pit action. All booking, braking,

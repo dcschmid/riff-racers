@@ -65,7 +65,7 @@ function M.update(self)
  gui.set_text(self.detail_effect,effect)
  gui.set_text(self.detail_value,d and "Current: "..model.value(state.settings,d) or "")
  if self.preset_title then
-  local label=model.presets[category] and model.preset(state.settings,category) or category=="graphics" and schema.get(state.settings,"graphics.quality") or category=="credits" and "RIFF RACERS" or "MAKE IT YOURS"
+  local label=model.presets[category] and model.preset(state.settings,category) or category=="graphics" and schema.get(state.settings,"graphics.quality") or category=="credits" and "RIFFCHARGED RACING" or "MAKE IT YOURS"
   gui.set_text(self.preset_title,label)
  end
  for _,b in ipairs(self.buttons) do if b.preset_label then

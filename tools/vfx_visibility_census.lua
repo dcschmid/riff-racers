@@ -10,7 +10,7 @@ math.atan2=math.atan2 or function(y,x) return math.atan(y,x) end
 local function vec(x,y,z,w) return {x=x,y=y,z=z,w=w} end
 vmath={vector3=function(x,y,z) return vec(x,y,z) end,vector4=function(x,y,z,w) return vec(x,y,z,w) end,quat_rotation_y=function() return {} end,quat_rotation_x=function() return {} end,
     quat_rotation_z=function() return {} end,quat=function() return {} end,vector=function(t) return t end}
-msg={url=function(_,id) return id end}
+msg={url=function(_,id) return id end,post=function() end}
 go={PLAYBACK_ONCE_FORWARD=1,PLAYBACK_LOOP_FORWARD=2,PLAYBACK_LOOP_PINGPONG=3,EASING_LINEAR=1,EASING_INOUTSINE=2,get=function() return 0 end,set=function() end,set_position=function() end,set_rotation=function() end,
     set_scale=function() end,set_parent=function() end,animate=function() end,cancel_animations=function() end}
 local created=0

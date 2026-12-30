@@ -111,7 +111,7 @@
       "properties": {
         "filename": {
           "type": "string",
-          "pattern": "^RiffRacers-(?:Demo|Alpha)-v[0-9A-Za-z._+-]+\\.zip$"
+          "pattern": "^RiffchargedRacing-Alpha-v[0-9A-Za-z._+-]+\\.zip$"
         },
         "sha256": {
           "type": "string",
@@ -162,7 +162,7 @@
       "properties": {
         "filename": {
           "type": "string",
-          "pattern": "^RiffRacers-(?:Demo|Alpha)-v[0-9A-Za-z._+-]+\\.zip$"
+          "pattern": "^RiffchargedRacing-Alpha-v[0-9A-Za-z._+-]+\\.zip$"
         },
         "sha256": {
           "type": "string",

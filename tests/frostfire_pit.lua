@@ -4,6 +4,7 @@
 -- a lap through it counts once, the gates stay in order, a reverse run, a skipped gate or a shortcut grants nothing, a crash in it returns to the lane.
 math.atan2=math.atan2 or function(y,x) return math.atan(y,x) end
 local runtime=require 'game.main.runtime'
+require 'tests.step_guard'                  -- no unannounced move in any step (G07)
 local manager=require 'game.core.race.manager'
 local events=require 'game.core.audio.events'
 local query=require 'game.core.track.query'

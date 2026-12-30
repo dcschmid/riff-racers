@@ -16,9 +16,14 @@ function M.values(session,plain)
     local pulse=require("game.core.preferences.runtime").get("accessibility.reduced_flashing") and 0 or math.exp(-(beat%1)*7)
     return energy,solo,pulse,beat
 end
+local last=setmetatable({},{__mode="v"})
 function M.step(session)
     local env=session.world.environment
     local energy,solo,pulse=M.values(session)
+    pulse=math.floor(pulse*16+.5)/16
+    -- only sent when it changed (the same rule as game/core/environment/life.lua); a new session has new models
+    if last.session==session and last.energy==energy and last.solo==solo and last.pulse==pulse then return end
+    last.session,last.energy,last.solo,last.pulse=session,energy,solo,pulse
     local value=vmath.vector4(energy,pulse,0,solo)
     for _,url in ipairs(scene.urls(session.world,session.track)) do go.set(url,"concert",value) end
 end

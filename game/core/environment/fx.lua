@@ -20,7 +20,7 @@ local JUMP=60                                         -- metres the focus kart m
 local RULES={
     ["flame-big"]={embers={lift=.8},smoke={lift=2.2}},
     ["flame-riot"]={embers={lift=.8},smoke={lift=2.2}},
-    ["flame-nave"]={embers={lift=.8},smoke={lift=2.2}},
+    -- ("flame-nave" has no rule since Sprint 6 C03-T02: the Cathedral's torch and brazier lights are steady candle-gold lenses, no embers and no smoke; its ruin plumes `smoke-plume` stay)
     ["ember-riot"]={embers={lift=.4}},
     ["smoke-plume"]={smoke={lift=0}},
     ["ambient-sparks"]={sparks={lift=0}},

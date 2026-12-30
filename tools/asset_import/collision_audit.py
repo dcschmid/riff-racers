@@ -18,13 +18,13 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'tools/asset_import'))
 import ghost_colliders                      # noqa: E402
 import track_paths                          # noqa: E402
-from track_geometry import (geometry, deck_geometry, collision_slabs, route_walls, route_geometry, pit_walls, pit_road, landmark_geometry, ramp_supports, segments, main_distance, pit_clearance)   # noqa: E402
+from track_geometry import (geometry, deck_geometry, collision_slabs, route_walls, route_geometry, pit_walls, deck_gap_walls, pit_road, landmark_geometry, ramp_supports, segments, main_distance, pit_clearance, in_deck_gap, deck_gap)   # noqa: E402
 
 KART = .85
 KART_TOP = 1.75                          # the sphere of a kart reaches this high: a part of a prop that starts above it can only overhang
 # decoration a kart may drive through (people, thin posts, lamps and signs, the crowd and the chevron boards): never worth a collider
 GHOST_OK = ('cath-pit-crew', 'cath-pit-lamp', 'cath-pit-post', 'cath-pit-sign', 'cath-pit-bay-sign', 'cath-torch', 'cath-chevron', 'cath-banner', 'marshal-post', 'cath-lantern',
-            # Thunderforge: the pit crew stands against the counter wall (the kart sphere is held 0.2 m off it by the wall), and the broken ends of the bridge stand in the 22 m gap, below the
+            # Thunderforge: the pit crew stands against the counter wall (the kart sphere is held 0.2 m off it by the wall), and the broken end of the bridge stands in the gap, below the
             # ramp lip a kart takes off from (the cut-probe drives it); the markers, lamps, signs and beacons are thin
             'tf-pit-crew', 'tf-pit-lamp', 'tf-pit-post', 'tf-pit-sign', 'tf-pit-bay-sign', 'tf-beacon', 'tf-chevron', 'tf-windsock', 'tf-bridge-broken',
             # Iron Chorus: the shared mechanics (pit-crew-a/b/c) stand against the counter wall of the bay row, 0.35 m off it
@@ -36,13 +36,17 @@ GHOST_OK = ('cath-pit-crew', 'cath-pit-lamp', 'cath-pit-post', 'cath-pit-sign', 
             # Frostfire Run: the pit crew stands against the counter wall of the bay row (the wall holds the kart 0.2 m off it); the lantern posts of the High Road are bolted to the outside of the
             # deck edge and the landing lights stand beside the landing deck (thin posts, as the torches and lanterns of the Cathedral)
             'ff-pit-crew', 'ff-high-post', 'ff-landing-light',
-            # the stone body of the Hellfire Leap's take-off abutment lies under the ramp plank and the approach deck (everything a kart can reach there is the plank), its parapet fragments stand
-            # outside the deck edge
-            'ff-leap-takeoff', 'ff-leap-landing')
+            # the two platforms of the Frostfire Leap: the body of the ramp rises under the plank, which this audit reads as a block. That nothing of them stands over the plank or the deck is measured
+            # triangle by triangle in tests/test_frostfire_leap.py (until Sprint 6 F05-T07 this line only claimed it, and the masonry of the take-off stood as a wall across the lane)
+            'ff-leap-takeoff', 'ff-leap-landing',
+            # Thunderforge: paint and rung covers 5 cm thick that lie on the climb of the Stormwalk Connector; the deck rises 1.2 m under them, which this audit reads as a block (Sprint 6 T04-T06)
+            'tf-wind-field',
+            # Frostfire Run: the same on the climb of the High Road (Sprint 6 F05-T10): paint, a cap on the kerb, and lamp stakes outside the kerb, thin as the lantern posts between them
+            'ff-wind-field')
 
 
 # the dressing of the routes themselves: the portals and gates stand astride their route (their legs are outside the deck), the mouth seals and ramp abutments lie below or beside it
-ROUTE_FURNITURE = ('ff-high-', 'ff-leap-', 'ff-trestle', 'ff-glacier-gate', 'ff-barrier', 'ff-beacon', 'ff-ground-', 'ff-lava-pool', 'ff-bridge-')
+ROUTE_FURNITURE = ('ff-high-', 'ff-leap-', 'ff-trestle', 'ff-glacier-gate', 'ff-vent-causeway', 'ff-vent-heat', 'ff-barrier', 'ff-beacon', 'ff-ground-', 'ff-lava-pool', 'ff-bridge-', 'tf-lane-joint', 'tf-wind-field', 'ff-wind-field')
 
 
 def load(track_id):
@@ -121,7 +125,7 @@ def road_holes(track, cell=.6):
                     d = math.hypot(px - p['x'] - dx * u, pz - p['z'] - dz * u) - t['width'] / 2
                     if d < best:
                         best, shoulder, height = d, t['shoulder'], t['y'] + t['dy'] * u
-                if best < shoulder - 1.0 and height >= 1.0:             # the road at the sample itself, not at the segment whose neighbourhood is probed: the first metre of a climb is caught by the terrain
+                if best < shoulder - 1.0 and height >= 1.0 and not in_deck_gap(track, px, pz):     # the road at the sample itself, not at the segment whose neighbourhood is probed: the first metre of a climb is caught by the terrain; a declared deck gap is a pit, not a hole
                     total += 1
                     if not covered(px, pz):
                         found.setdefault(s['node'], (s['node'], round(px, 1), round(pz, 1)))
@@ -130,7 +134,7 @@ def road_holes(track, cell=.6):
 
 def colliders(track):
     """Every wall-group box of the generated scene as (x, z, half width, half depth, yaw)."""
-    pieces = geometry(track)[1] + route_walls(track) + pit_walls(track) + ramp_supports(track) + [p[1:] for p in landmark_geometry(track)]
+    pieces = geometry(track)[1] + route_walls(track) + pit_walls(track) + deck_gap_walls(track) + ramp_supports(track) + [p[1:] for p in landmark_geometry(track)]
     return [corners(p) for p in pieces]
 
 
@@ -221,6 +225,9 @@ def route_intruders(track, band=(-.3, 4.0), margin=.2):
         p, yaw = item['position'], item['yaw']
         s_, c_ = math.sin(yaw), math.cos(yaw)
         lx, ly, lz = v[:, 0] * sc[0], v[:, 1] * sc[1], v[:, 2] * sc[2]
+        if item.get('pitch'):                                        # a module that lies on a climb (+ tips its +z end down, as in core/environment/life.lua)
+            sp, cp = math.sin(item['pitch']), math.cos(item['pitch'])
+            ly, lz = ly * cp - lz * sp, ly * sp + lz * cp
         wx, wy, wz = p['x'] + c_ * lx + s_ * lz, p.get('y', 0) + ly, p['z'] - s_ * lx + c_ * lz
         reach = math.hypot(wx.max() - wx.min(), wz.max() - wz.min())
         for route in track.get('shortcuts', []):
@@ -242,6 +249,102 @@ def route_intruders(track, band=(-.3, 4.0), margin=.2):
             else:
                 continue
             break
+    return out
+
+
+def _world_triangles(item):
+    """The landmark's mesh as (n, 3, 3) world triangles, or None when its file cannot be read."""
+    try:
+        t = ghost_colliders.triangles(item['asset'])
+    except (OSError, KeyError, ValueError):
+        return None
+    import numpy as np
+    sc = item.get('scale') or [1, 1, 1]
+    t = t * np.array(sc if isinstance(sc, list) else [sc] * 3, float)
+    p, s_, c_ = item['position'], math.sin(item['yaw']), math.cos(item['yaw'])
+    return np.stack([p['x'] + c_ * t[..., 0] + s_ * t[..., 2], p.get('y', 0) + t[..., 1], p['z'] - s_ * t[..., 0] + c_ * t[..., 2]], axis=-1)
+
+
+def road_steps(track, lateral=0.0, spacing=.1):
+    """[(height, node)] the steps a wheel meets on the slabs of the Bullet scene along the line `lateral` metres beside the centre line, largest first: the surface is the highest slab at every
+    point, a step is what it changes by from one point to the next (a 10 % grade alone gives 1 cm per 10 cm)."""
+    roads, decks = collision_slabs(track)
+    slabs = [(p, math.sin(p[6]), math.cos(p[6]), math.tan(p[7]), math.cos(p[7])) for p in roads + decks]
+    points, out = track['points'], []
+    for i, a in enumerate(points):
+        b = points[(i + 1) % len(points)]
+        dx, dz = b['x'] - a['x'], b['z'] - a['z']
+        length, last = math.hypot(dx, dz), None
+        near = [q for q in slabs if abs(q[0][0] - a['x']) < 40 and abs(q[0][2] - a['z']) < 40 and abs(q[0][1] - a.get('y', 0)) < 5]
+        for k in range(int(length / spacing)):
+            x, z = a['x'] + (dx * k * spacing + dz * lateral) / length, a['z'] + (dz * k * spacing - dx * lateral) / length
+            top = None
+            for p, s, c, slope, flat in near:
+                along, side = (x - p[0]) * s + (z - p[2]) * c, (x - p[0]) * c - (z - p[2]) * s
+                if abs(along) <= p[5] / 2 * flat and abs(side) <= p[3] / 2:
+                    height = p[1] + p[4] / 2 / flat - along * slope
+                    top = height if top is None else max(top, height)
+            if top is not None and last is not None:
+                out.append((abs(top - last), i + 1))
+            last = top
+    return sorted(out, reverse=True)
+
+
+def road_points(track, margin=0.0, step=1.0):
+    """(n, 4) array: x, road height, z, node of a grid of points on the driving surface (every `step` m along and across, out to `margin` m beyond the edge of the asphalt)."""
+    import numpy as np
+    out, pts = [], track['points']
+    for i, a in enumerate(pts):
+        b = pts[(i + 1) % len(pts)]
+        dx, dz = b['x'] - a['x'], b['z'] - a['z']
+        seg = math.hypot(dx, dz)
+        if seg < 1e-6:
+            continue
+        for k in range(max(1, int(seg / step))):
+            u = k * step / seg
+            half = (a.get('width', track['width']) + (b.get('width', track['width']) - a.get('width', track['width'])) * u) / 2 + margin
+            lat = np.arange(-half, half + .01, step)
+            y = a.get('y', 0) + (b.get('y', 0) - a.get('y', 0)) * u
+            gap = deck_gap(track, i + 1)
+            if gap:                                            # no asphalt over the pit of a deck gap (Iron Leap, Frostfire Run's crevasse)
+                lat = lat[lat * gap['side'] <= gap['inner'] + min(margin, 0)]      # its edge keeps the same margin as the edge of the road
+            out.append(np.stack([a['x'] + dx * u + dz / seg * lat, np.full(len(lat), y), a['z'] + dz * u - dx / seg * lat, np.full(len(lat), i + 1.0)], axis=1))
+    return np.concatenate(out)
+
+
+def road_intruders(track, items=None, band=(.03, 2.4), margin=0.0, points=None):
+    """[(landmark id, asset, node, largest height)] landmarks without collision boxes whose surface lies over the road, between `band` metres above it (up to the head of the driver;
+    chains and stays that hang higher are out of the way): a ground plate that reaches onto the asphalt, the rock under a terrace. The kart drives through them. The placer only knows the centre of a prop, and `route_intruders` looks at vertices, but a ground plate is 80 m wide with few of them: here every triangle is
+    laid over a grid of road points (`road_points`), so a plate counts even when all its corners lie beside the road."""
+    import numpy as np
+    pts = road_points(track, margin) if points is None else points
+    out = []
+    for item in track['landmarks'] if items is None else items:
+        if not item.get('asset') or item.get('collision_boxes'):
+            continue
+        tri = _world_triangles(item)
+        if tri is None or not len(tri):
+            continue
+        lo, hi = tri.min(axis=(0, 1)), tri.max(axis=(0, 1))
+        near = pts[(pts[:, 0] >= lo[0]) & (pts[:, 0] <= hi[0]) & (pts[:, 2] >= lo[2]) & (pts[:, 2] <= hi[2]) & (pts[:, 1] + band[0] <= hi[1]) & (pts[:, 1] + band[1] >= lo[1])]
+        worst = None
+        for a, b, c in tri if len(near) else ():
+            det = (b[2] - c[2]) * (a[0] - c[0]) + (c[0] - b[0]) * (a[2] - c[2])
+            if abs(det) < 1e-9:
+                continue                                       # a vertical face covers nothing in plan view
+            q = near[(near[:, 0] >= min(a[0], b[0], c[0])) & (near[:, 0] <= max(a[0], b[0], c[0])) & (near[:, 2] >= min(a[2], b[2], c[2])) & (near[:, 2] <= max(a[2], b[2], c[2]))]
+            if not len(q):
+                continue
+            u = ((b[2] - c[2]) * (q[:, 0] - c[0]) + (c[0] - b[0]) * (q[:, 2] - c[2])) / det
+            v = ((c[2] - a[2]) * (q[:, 0] - c[0]) + (a[0] - c[0]) * (q[:, 2] - c[2])) / det
+            above = u * a[1] + v * b[1] + (1 - u - v) * c[1] - q[:, 1]
+            hit = (u >= 0) & (v >= 0) & (u + v <= 1) & (above > band[0]) & (above < band[1])
+            if hit.any():
+                k = int(np.argmax(np.where(hit, above, -1e9)))
+                if worst is None or above[k] > worst[1]:
+                    worst = (int(q[k][3]), float(above[k]))
+        if worst:
+            out.append((item['id'], Path(item['asset']).stem, worst[0], round(worst[1], 2)))
     return out
 
 

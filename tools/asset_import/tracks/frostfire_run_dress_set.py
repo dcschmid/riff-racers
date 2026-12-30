@@ -10,10 +10,11 @@ from tracks.frostfire_run_dress_start import local_to_world
 from tracks.frostfire_run_dress_cuts import route, on_route, side, clear_of_road, route_distance
 
 
-def plinth(P, x, z, y, w, d):
-    """A flat-topped rock under a prop that stands beyond the shoulder of a raised road (top at height y, footprint about w x d)."""
+def plinth(P, x, z, y, w, d, yaw=0.0):
+    """A flat-topped rock under a prop that stands beyond the shoulder of a raised road (top at height y, flat top about w x d, its foot a third wider). `yaw` is the yaw of the prop: its long side then runs
+    along the road. Without it the rock lay along the world axes and three of them reached over the asphalt (F05-T01)."""
     if y > 1.5:
-        P.put('plinth', 'ff-mesa-b', x, z, 0.0, 0.0, [w / 69.0, max(.1, (y - .3) / 22.0), d / 48.0], spans=True)
+        P.put('plinth', 'ff-mesa-b', x, z, yaw, 0.0, [w / 69.0, max(.1, (y - .3) / 22.0), d / 48.0], spans=True)
 
 
 def maw(P, ctx):
@@ -94,7 +95,7 @@ def valhalla(P, ctx):
         px, pz, yaw = at(ctx.nodes, nd, a, sg * (P.edge(nd) + 14.0))
         y = P.node_y(nd, a)
         if clear_of_road(P, px, pz, 8.0):
-            plinth(P, px, pz, y, 28.0, 18.0)
+            plinth(P, px, pz, y, 28.0, 18.0, yaw - sg * math.pi / 2)
             P.put('descent_crowd', 'ff-stand-a' if k % 2 else 'ff-stand-b', px, pz, yaw - sg * math.pi / 2, y, spans=True)
 
 
@@ -185,7 +186,9 @@ def collapse(P, ctx):
         px, pz, yaw = at(ctx.nodes, nd, a, sg * (P.edge(nd) + 30.0))
         y = P.node_y(nd, a)
         P.put('collapse_slab', 'ff-ice-slab-' + 'abc'[k % 3], px, pz, yaw + k * 1.3, 0.0, [1.0, max(1.0, y / 3.2), 1.0], spans=True)
-        vx, vy, vz = at(ctx.nodes, nd, a + 18.0, -sg * (P.edge(nd) + 24.0))
+        vx, vz, _ = at(ctx.nodes, nd, a + 18.0, -sg * (P.edge(nd) + 24.0))                # `at` returns (x, z, heading): read as (x, y, z) all six vents and their steam stood in the infield of the start straight (F05-T01)
+        if not clear_of_road(P, vx, vz, 9.0):
+            continue
         item = P.put('collapse_vent', 'ff-steam-vent-a' if k % 2 else 'ff-steam-vent-b', vx, vz, k * 1.1, 0.0, [1.0, max(1.0, y / 3.0), 1.0], spans=True)
         if item is not None:
             P.smoke.append((vx, y + 6.0, vz, 2.0))
@@ -232,7 +235,7 @@ def crowds(P, ctx):
         px, pz, yaw = at(ctx.nodes, node, along, -(P.edge(node) + 17.0))
         y = P.node_y(node)
         if clear_of_road(P, px, pz, 6.0):
-            plinth(P, px, pz, y, 16.0, 11.0)
+            plinth(P, px, pz, y, 16.0, 11.0, yaw + math.pi / 2)
             P.put('split_crowd', 'ff-platform-a' if k == 0 else 'ff-platform-b', px, pz, yaw + math.pi / 2, y, spans=True)
 
 

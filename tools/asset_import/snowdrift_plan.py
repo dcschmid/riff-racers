@@ -7,8 +7,12 @@ the barrier line, beyond the existing snow banks, clear of every route, the pit 
 come first (the wind drops its snow there), straights get a few more. Deterministic: the same track always gives the same drifts.
 
   python3 tools/asset_import/snowdrift_plan.py [--out docs/reports/frostfire-snowdrift-plan.json]
+  python3 tools/asset_import/snowdrift_plan.py --follow-road       after a change of the road heights: lifts or lowers every built drift to its node
+
+The strips are exported in world coordinates, so they do not follow the lap by themselves. `--follow-road` moves only the heights: each drift of the shipped GLBs by the difference between the road at its
+node now and the height it was built for (the plan), and writes the new height into the plan. Places, shapes and colours stay; a second run changes nothing (F05-T01).
 """
-import argparse, json, math, random, sys
+import argparse, json, math, random, struct, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -85,10 +89,43 @@ def plan():
     return out
 
 
+def follow_road(plan_path):
+    items_of, pts = json.loads(plan_path.read_text()), json.loads(TRACK.read_text())['points']
+    for name, items in items_of.items():
+        shift = [round(round(pts[i['node'] - 1].get('y', 0), 2) - i['y'], 2) for i in items]
+        if not any(shift):
+            print('%-24s follows the road' % name)
+            continue
+        path = ROOT / 'assets/processed/metal' / (name + '.glb')
+        data = bytearray(path.read_bytes())
+        size = struct.unpack('<I', data[12:16])[0]
+        doc = json.loads(data[20:20 + size])
+        acc = doc['accessors'][doc['meshes'][0]['primitives'][0]['attributes']['POSITION']]
+        view = doc['bufferViews'][acc['bufferView']]
+        start, stride, ys = 28 + size + view.get('byteOffset', 0) + acc.get('byteOffset', 0), view.get('byteStride', 12), []
+        for k in range(acc['count']):
+            x, y, z = struct.unpack_from('<3f', data, start + k * stride)
+            drift = min(range(len(items)), key=lambda j: (x - items[j]['x']) ** 2 + (z - items[j]['z']) ** 2)      # the drifts of a strip stand 34 m apart, none is longer than 15 m
+            struct.pack_into('<f', data, start + k * stride + 4, y + shift[drift])
+            ys.append(struct.unpack_from('<f', data, start + k * stride + 4)[0])
+        acc['min'][1], acc['max'][1] = min(ys), max(ys)
+        text = json.dumps(doc, separators=(',', ':')).encode()
+        text += b' ' * (-len(text) % 4)
+        body = bytes(data[20 + size:])
+        path.write_bytes(struct.pack('<III', 0x46546C67, 2, 20 + len(text) + len(body)) + struct.pack('<II', len(text), 0x4E4F534A) + text + body)
+        for i, d in zip(items, shift):
+            i['y'] = round(i['y'] + d, 2)
+        print('%-24s moved: %s' % (name, ', '.join('n%d %+.2f m' % (i['node'], d) for i, d in zip(items, shift) if d)))
+    plan_path.write_text(json.dumps(items_of, indent=1))
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--out', default='')
+    ap.add_argument('--follow-road', action='store_true')
     args = ap.parse_args()
+    if args.follow_road:
+        return follow_road(ROOT / 'docs/reports/frostfire-snowdrift-plan.json')
     result = plan()
     for name, items in result.items():
         print('%-24s %2d drifts  (%d on a corner)' % (name, len(items), sum(1 for i in items if i['corner'])))

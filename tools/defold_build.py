@@ -97,7 +97,7 @@ def bundle(cache, variant):
     rescue = executable.with_name(executable.stem + '.opengl.x86_64')
     shutil.copy2(engine(variant, True), rescue)
     rescue.chmod(0o755)
-    launcher = executable.parent / 'riff-racers'
-    shutil.copy2(ROOT / 'tools/linux/riff-racers', launcher)
+    launcher = executable.parent / 'riffcharged-racing'
+    shutil.copy2(ROOT / 'tools/linux/riffcharged-racing', launcher)
     launcher.chmod(0o755)
     print('Linux bundle launcher: ' + str(launcher))

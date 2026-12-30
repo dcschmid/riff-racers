@@ -2,6 +2,8 @@
 
 Stand: 2026-11-20. Alle Zahlen stammen aus Läufen dieses Pakets (Werkzeuge in 11, Bilder und Rohdaten in `crowd/`) oder tragen ihre Herkunft. Fehlendes heißt `NOT MEASURED`, `NOT TESTED`, `NOT IMPLEMENTED` oder `BLOCKED`.
 
+> **Nachtrag 2026-12-23:** Die Gruppensteuerung (Flächen, Ereignisse, Wellen, Vorrang) gilt weiter. Neu ist, was sie bewegt: kein Block springt mehr als Ganzes. Jede Person bewegt sich für sich in `game/render/crowd.vp`, eine Reaktion macht die Leute eines Blocks nur aufgeregter (`crowd_react`). Wippen (`oscillate`) und Sprunghöhe je Block (`hop`) aus diesem Dokument gibt es nicht mehr. Heutiger Stand: [crowd-lod](../../crowd-lod.md).
+
 ## 1. Kurzfassung
 
 * **Gebaut ist eine Gruppensteuerung für die Zuschauerblöcke, kein Verhalten je Figur:** `game/core/environment/crowd.lua` fasst die Blöcke einer Strecke zu **Flächen (Tribünen)** zusammen (Blöcke höchstens 45 m voneinander entfernt), und ein Ereignis des Rennens lässt die Flächen in der Nähe reagieren. Jeder Block hat **eigene, feste Zahlen** (Einsatzverzögerung, Stärke, Haltedauer, Sprungrate und -phase, alle aus einem Hash seiner Kennung: bei jedem Lauf gleich, nie zufällig), die Welle läuft vom Ort des Ereignisses weg (120 m/s, höchstens 1,2 s), eine Fläche mit höherer Priorität **übernimmt**, eine niedrigere unterbricht nicht, höchstens **vier Flächen** reagieren zugleich, jede (Fläche, Art) hat eine Abklingzeit. Nichts davon rührt eine Figur, ein Modell oder eine Animationsdatei an; geschrieben wird nur, **wie hoch ein Block springt** (`crowd.boost`, gelesen von `life.lua`).

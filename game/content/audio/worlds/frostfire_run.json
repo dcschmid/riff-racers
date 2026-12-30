@@ -30,7 +30,7 @@
       "mw_fire_crackle": 0.65,
       "mw_furnace_steam": 0.3,
       "mw_cavern_drone": 0.3,
-      "mw_crowd_distant": 0.2
+      "mw_crowd_distant": 0.22
     },
     "collapse": {
       "mw_furnace_steam": 0.55,
@@ -104,16 +104,10 @@
       "gain": 0.55
     },
     {
-      "prefix": "start_stand",
+      "prefix": "thermal_hall",
       "sound": "mw_crowd_stage",
       "radius": 34,
       "gain": 0.65
-    },
-    {
-      "prefix": "gate_brazier",
-      "sound": "mw_fire_crackle",
-      "radius": 30,
-      "gain": 0.55
     },
     {
       "prefix": "maw_brazier",
@@ -134,7 +128,7 @@
       "gain": 0.5
     },
     {
-      "prefix": "leap_crowd",
+      "prefix": "leap_lookout",
       "sound": "mw_crowd_distant",
       "radius": 55,
       "gain": 0.5

@@ -1,0 +1,31 @@
+cut-probe razorline_riot exit 0
+CUT PROBE PASS: 17 scenarios
+cut-probe cathedral_of_ash exit 0
+CUT PROBE PASS: 17 scenarios
+cut-probe machine_reign exit 0
+CUT PROBE PASS: 17 scenarios
+cut-probe frostfire_run exit 0
+CUT PROBE PASS: 17 scenarios
+pit-probe iron_chorus exit 0
+PIT PROBE PASS: 11 scenarios
+pit-probe razorline_riot exit 0
+PIT PROBE PASS: 11 scenarios
+pit-probe cathedral_of_ash exit 0
+PIT PROBE PASS: 11 scenarios
+pit-probe machine_reign exit 0
+PIT PROBE PASS: 11 scenarios
+pit-probe frostfire_run exit 0
+PIT PROBE PASS: 11 scenarios
+route trials exit 0
+ENGINE TRACK iron_chorus ROUTE amp_cut | normal=complete gate_t=9.08 gain=+1.19s walls=0 | slow=complete gate_t=14.90 gain=-4.63s walls=0 | angle=failed:deck gate_t=11.42 gain=-1.15s walls=0  | safe g
+ENGINE TRACK iron_chorus ROUTE backstage_cut | normal=complete gate_t=6.53 gain=+2.24s walls=0 | slow=complete gate_t=11.70 gain=-2.93s walls=0 | angle=failed:wall gate_t=14.75 gain=-5.98s walls=0  | 
+ENGINE TRACK razorline_riot ROUTE catwalk_cut | normal=complete gate_t=7.27 gain=+2.16s walls=0 | slow=failed:recovery gate_t=12.68 gain=-3.25s walls=0 | angle=failed:deck gate_t=8.43 gain=+1.00s wall
+ENGINE TRACK cathedral_of_ash ROUTE cloister_cut | normal=complete gate_t=5.42 gain=+0.91s walls=0 | slow=complete gate_t=9.68 gain=-3.35s walls=0 | angle=complete gate_t=6.63 gain=-0.30s walls=2  | s
+ENGINE TRACK cathedral_of_ash ROUTE broken_gallery | normal=complete gate_t=8.50 gain=+1.78s walls=0 | slow=failed:deck gate_t=14.55 gain=-4.27s walls=0 | angle=failed:recovery gate_t=16.28 gain=-6.00
+ENGINE TRACK machine_reign ROUTE broken_bridge | normal=complete gate_t=8.73 gain=+1.77s walls=0 | slow=failed:deck gate_t=14.98 gain=-4.48s walls=0 | angle=failed:deck gate_t=12.90 gain=-2.40s walls=
+ENGINE TRACK machine_reign ROUTE furnace_cut | normal=complete gate_t=7.38 gain=+1.07s walls=0 | slow=complete gate_t=13.07 gain=-4.62s walls=0 | angle=complete gate_t=9.28 gain=-0.83s walls=3  | safe
+ENGINE TRACK machine_reign ROUTE maintenance_cut | normal=complete gate_t=5.67 gain=+1.50s walls=0 | slow=complete gate_t=10.07 gain=-2.90s walls=0 | angle=complete gate_t=5.67 gain=+1.50s walls=0  | 
+ENGINE TRACK frostfire_run ROUTE high_road | normal=complete gate_t=10.48 gain=+1.05s walls=0 | slow=complete gate_t=18.92 gain=-7.39s walls=0 | angle=failed:deck gate_t=18.23 gain=-6.70s walls=0  | s
+ENGINE TRACK frostfire_run ROUTE hellfire_leap | normal=complete gate_t=8.08 gain=+3.29s walls=0 | slow=failed:recovery gate_t=20.90 gain=-9.53s walls=0 | angle=failed:deck gate_t=18.30 gain=-6.93s wa
+ENGINE TRACK frostfire_run ROUTE glacier_cut | normal=complete gate_t=7.07 gain=+1.45s walls=0 | slow=complete gate_t=12.83 gain=-4.31s walls=0 | angle=failed:wall gate_t=10.13 gain=-1.61s walls=3  | 
+TRACK ELEMENTS ENGINE PASS: 11 routes

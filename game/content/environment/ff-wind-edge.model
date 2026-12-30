@@ -1,0 +1,2 @@
+mesh: "/assets/processed/metal/ff-wind-edge.glb"
+materials { name: "Surface" material: "/game/render/lowpoly.material" }

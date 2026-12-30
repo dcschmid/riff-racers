@@ -17,13 +17,14 @@ p.add_argument('--node',type=int,default=111)
 p.add_argument('--lane',type=float,default=0)
 p.add_argument('--out',default='')
 p.add_argument('--delay',type=float,default=3)
+p.add_argument('--engine-arg',action='append',default=[],help='one extra engine argument, e.g. --engine-arg=--config=racing.photo=... (repeatable)')
 a=p.parse_args()
 out=Path(a.out) if a.out else ROOT/('assets/processed/ui/'+a.track.replace('_','-')+'.png')
 log=ROOT/'build/evidence/shell/preview.log';log.parent.mkdir(parents=True,exist_ok=True)
 with log.open('w') as stream:
     process=subprocess.Popen([a.engine,'--config=racing.boot_mode=race','--config=racing.preview_capture=1','--config=racing.track='+a.track,
         '--config=racing.review_node='+str(a.node),'--config=racing.review_lane='+str(a.lane),'--config=racing.review_speed=0','--config=racing.menu_probe=1','--config=racing.preferences=preview-probe',
-        '--config=engine.webserver_port=0','--config=sound.device=null','build/default/game.projectc'],
+        '--config=engine.webserver_port=0','--config=sound.device=null',*a.engine_arg,'build/default/game.projectc'],
         stdout=stream,stderr=subprocess.STDOUT,env={**os.environ,'LP_NUM_THREADS':'2'})
     try:
         deadline=time.monotonic()+50

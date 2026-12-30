@@ -1,5 +1,8 @@
 # Local soundtrack and Ogg integration — 2026-11-08
 
+> The five race songs and the ambience beds named here were replaced on 2026-12-23 after the owner's listening choice
+> (SOUND-01): see [music.md](music.md) and [audio.md](audio.md). The global cues (menu, garage, results, podium) are still these.
+
 The real Defold 1.14.0 project now uses locally generated ACE-Step 1.5 music and
 SA3 place atmosphere through its existing persistent audio coordinator. The
 soundtrack is **provisional**, not musically approved. No human listening, vocal

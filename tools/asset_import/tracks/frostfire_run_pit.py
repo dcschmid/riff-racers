@@ -13,12 +13,13 @@ Centre line = layout_path.Path nodes {x, z, speed, left, right}: `left` / `right
 """
 import math
 from layout_path import Path
-from pit_data import merge
+from pit_data import funnel_in, funnel_out, lane_extents, merge
 
 PIT = dict(id='frostfire_pit', entry_before=70.0, lane=8.0, offset=44.0, apron=5.2, wall=.9, stop=6.0, stop_depth=3.8,
            radius=30.0, angle=58.0,
            bays=12, pitch=10.0, first_bay=-46.0, merge_gap=8.0, merge_extent=74.0, merge_radius=45.0, merge_lateral=-4.0,
-           flare=(9.5, 8.8, 8.1, 7.4, 6.7, 6.0, 5.4, 4.9), min_ratio=1.1, markers_extended=True)
+           flare=(9.5, 8.8, 8.1, 7.4, 6.7, 6.0, 5.4, 4.9), min_ratio=1.1, markers_extended=True,
+           taper=(16.0, 12.0), taper_step=1.5)      # the apron opens before bay 01 and closes behind bay 12 in a funnel (pit_data.lane_extents), no 90-degree step
 SPEEDS = dict(entry=19.0, lane=14.0, bay=11.0, merge=15.0, exit=21.0)
 STEP = 4.0
 
@@ -54,20 +55,23 @@ def centreline(ctx):
     s1 = diversion_straight()
     p.arc(-c['angle'], c['radius'], w, SPEEDS['entry'], step=STEP)         # plan-left: toward the garages' side
     p.straight(s1, w, SPEEDS['lane'], step=STEP)
-    p.arc(c['angle'], c['radius'], w, SPEEDS['lane'], step=STEP)
-    p.mark('diversion_end')
     bay0, bay1 = c['first_bay'], c['first_bay'] + c['bays'] * c['pitch']
-    z_here = p.z - ctx.frame(1)[1]                                           # metres along the straight from the line (the straight runs along +z through node 1)
+    line_z = ctx.frame(1)[1]                                                 # the straight runs along +z through node 1
+    turn = math.radians(c['angle'])
+    swing_end = z0 + 2 * c['radius'] * math.sin(turn) + s1 * math.cos(turn)  # z where the second arc ends, on the lane axis
+    funnel_in(p, c['angle'], c['radius'], SPEEDS['lane'], c, STEP, bay0 - (swing_end - line_z))      # the entry funnel begins on the last of the swing
+    p.mark('diversion_end')
+    z_here = p.z - line_z                                                    # metres along the straight from the line
     if bay0 - z_here > .1:
-        p.straight(bay0 - z_here, w, SPEEDS['lane'], step=STEP)
+        p.straight(bay0 - z_here, w, SPEEDS['lane'], step=c['taper_step'])
     p.mark('bays_start')
     p.straight(bay1 - bay0, w, SPEEDS['bay'], step=c['pitch'] / 2)
     p.mark('bays_end')
-    p.straight(c['merge_gap'], w, SPEEDS['merge'], step=STEP)
+    p.straight(c['merge_gap'], w, SPEEDS['merge'], step=c['taper_step'])
     p.mark('merge_start')
     shift = c['offset'] + c['merge_lateral']
     angle, s3 = merge(c['merge_extent'], shift, c['merge_radius'])
-    p.arc(angle, c['merge_radius'], w, SPEEDS['merge'], step=STEP)
+    funnel_out(p, angle, c['merge_radius'], SPEEDS['merge'], c, STEP, c['merge_gap'])       # the exit funnel reaches into the merge arc
     if s3 > .1:                                                              # the radius is tight enough that the two arcs alone reach the shift: no straight between them
         p.straight(s3, w, SPEEDS['merge'], step=STEP)
     p.arc(-angle, c['merge_radius'], w, (SPEEDS['merge'], SPEEDS['exit']), step=STEP)
@@ -76,15 +80,5 @@ def centreline(ctx):
 
 
 def extents(ctx, path):
-    """Drivable metres left / right of the centre line per node: the mouth is flared, the bay zone has the apron on its outer side."""
-    c = PIT
-    half = c['lane'] / 2
-    nodes = path.nodes
-    first, last = path.marks['bays_start'], path.marks['bays_end']
-    for i, n in enumerate(nodes, 1):
-        n['left'] = n['right'] = half
-        if i <= len(c['flare']):
-            n['left'] = n['right'] = c['flare'][i - 1]
-        if first <= i < last:
-            n['left'] = half + c['apron']
-    return nodes
+    """Drivable metres left / right of the centre line per node (pit_data.lane_extents): the flared mouth, the apron in front of the garages and its two funnels."""
+    return lane_extents(path, PIT)

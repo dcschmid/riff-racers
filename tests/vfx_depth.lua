@@ -191,7 +191,7 @@ do
     -- the world's flames and the motes share ONE budget: 40 flames and the 15 motes around one kart never ask for more than 26 effects (52 emitters)
     objects,constants,created={}, {},0
     local life={}
-    for i=1,40 do life[#life+1]={asset="flame-nave",position={track.points[5].x+(i%10)*6,0,track.points[5].z+math.floor(i/10)*6},scale=1} end
+    for i=1,40 do life[#life+1]={asset="flame-big",position={track.points[5].x+(i%10)*6,0,track.points[5].z+math.floor(i/10)*6},scale=1} end
     local state=fx.new(life,nil,nil,depth.motes(track))
     local s=session_at(track.points[5].x,track.points[5].z)
     local peak=0

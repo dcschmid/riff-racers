@@ -52,6 +52,9 @@ function M.build(state,profile,catalog,unlock_all)
     return {world=world,world_index=state.world_index,world_count=#catalog.worlds,tracks=tracks,ids=ids,rows=rows,index=index,row=rows[index],
         summary=summary,suggested=campaign.suggested(profile,ids),threshold=threshold}
 end
+-- The genre of a track as the player reads it, on the track stage and on the NEXT TRACK card of the results: always the one of tracks.json (owner decision E-1). The
+-- `subgenre` of a song in audio/music.json is production metadata and named another genre on all five tracks.
+function M.genre(track) return track.mureka and track.mureka.genre end
 function M.threshold() return campaign.config.unlock_position end
 -- Remember visits only for this app session. On the first visit use the campaign recommendation;
 -- a locked/stale remembered track falls back to that same safe recommendation.

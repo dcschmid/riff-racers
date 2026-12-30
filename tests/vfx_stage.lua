@@ -11,7 +11,7 @@ local function vec(x,y,z,w) return {x=x,y=y,z=z,w=w} end
 local function quat(x,y) return setmetatable({ay=y or 0,ax=x or 0},{__mul=function(a,b) return setmetatable({ay=a.ay+b.ay,ax=a.ax+b.ax},getmetatable(a)) end}) end
 vmath={vector3=function(x,y,z) return vec(x,y,z) end,vector4=function(x,y,z,w) return vec(x,y,z,w) end,quat_rotation_y=function(a) return quat(0,a) end,quat_rotation_x=function(a) return quat(a,0) end,quat_rotation_z=function(a) return quat(0,a) end,
     quat=function() return quat(0,0) end,vector=function(t) return t end}
-msg={url=function(_,id) return id end}
+msg={url=function(_,id) return id end,post=function() end}
 -- the engine, as far as the code under test uses it: every animation the code starts is written down (target, property, playback, to, duration), a cancel too
 local animations,cancels,values,cancelled={},0,{},{}
 go={PLAYBACK_ONCE_FORWARD=1,PLAYBACK_LOOP_FORWARD=2,PLAYBACK_LOOP_PINGPONG=3,EASING_LINEAR=1,EASING_INOUTSINE=2,
@@ -20,6 +20,7 @@ go={PLAYBACK_ONCE_FORWARD=1,PLAYBACK_LOOP_FORWARD=2,PLAYBACK_LOOP_PINGPONG=3,EAS
     set_position=function() end,set_rotation=function() end,set_scale=function() end,set_parent=function() end,
     animate=function(target,property,playback,to,easing,duration,delay,callback) animations[#animations+1]={target=target,property=property,playback=playback,to=to,duration=duration} end,
     cancel_animations=function(target) cancels=cancels+1;cancelled[target]=(cancelled[target] or 0)+1 end}
+require("tools.validation.engine_copies")(go)          -- the engine copies a vector at the call
 factory={create=function(url,pos) return {url=url,x=pos and pos.x,z=pos and pos.z} end}
 particlefx={play=function() end,stop=function() end,set_constant=function() end}
 sys={get_config_string=function(key,default) return default end,get_engine_info=function() return {is_debug=true} end}
@@ -198,6 +199,7 @@ end
 local rotations={}
 local real_set_rotation=go.set_rotation
 go.set_rotation=function(q,id) if type(id)=="table" then rotations[id]=q end end
+require("tools.validation.engine_copies")(go)
 local function life_session(track,focus)
     local drivers={};for i=1,12 do drivers[i]={laps=0,finished=false,position=i} end
     local karts={};for i=1,12 do karts[i]={x=focus.x+i*8,z=focus.z,y=0,remix_time=0,grounded=true} end
@@ -298,10 +300,11 @@ do
     local function run(frames_) for _=1,frames_ do t=t+1/60;s.clock.time=t;s.race.elapsed=s.race.elapsed+1/60;life.step(state,s,1/60) end end
     run(30)
     local function extent(item) for k=#animations,1,-1 do local a=animations[k];if a.target==item.id and a.playback==go.PLAYBACK_ONCE_FORWARD then return -a.to end end end
-    local e_terrace,e_lantern=extent(terrace),extent(lantern)
+    local e_lantern=extent(lantern)
+    check(extent(terrace)==nil,"a crowd terrace is never swung as one block: its people move on their own (crowd.vp)")
     s.race.go_serial=1
     run(60)
-    check(math.abs(extent(terrace)-e_terrace)<1e-9,"a sweeping crowd terrace keeps its own extent while the arena cheers")
+    check(extent(terrace)==nil,"nor while the arena cheers")
     check(extent(lantern)>e_lantern*1.1,"a sweeping lantern with the same music gain widens with the swell ("..string.format("%.1f to %.1f",e_lantern,extent(lantern))..")")
 end
 -- Iron Chorus and Thunderforge have no banner: the same swell, no pivot turned

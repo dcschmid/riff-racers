@@ -1,5 +1,5 @@
 -- FROSTFIRE RUN (track id frostfire_run): the layout contract, the HIGH ROAD, the GLACIER CUT corridor, the Valhalla kickers, their recoveries and a bot lap.
--- Registry-wide invariants live in tests/tracks.lua; the Hellfire Leap has tests/frostfire_cuts.lua, the pit lane tests/frostfire_pit.lua and tests/frostfire_exploit.lua.
+-- Registry-wide invariants live in tests/tracks.lua; the Frostfire Leap has tests/frostfire_cuts.lua, the pit lane tests/frostfire_pit.lua and tests/frostfire_exploit.lua.
 -- Pure Lua on the lap harness's analytic ground; the real-engine confirmation is ./tools/defold smoke / lap-probe / cut-probe --track frostfire_run.
 -- Everything is coupled to the track's named marks and ids, never to node numbers, so a retuned layout moves the assertions with it.
 math.atan2=math.atan2 or function(y,x) return math.atan(y,x) end
@@ -72,18 +72,30 @@ for i=1,#high.points-1 do
     check(math.abs(q.y-p.y)/math.max(run,.1)<=.20,'the High Road never climbs steeper than 20 % ('..string.format('%.1f',math.abs(q.y-p.y)/math.max(run,.1)*100)..' %)')
 end
 
--- GLACIER CUT: a walled ground corridor straight through the crevasse, narrow, flat, between the same two gates as the loop and shorter than it.
+-- GLACIER CUT (Sprint 6 F05-T05): a walled ground corridor through an ice tunnel, narrow, flat, between the same two gates as the loop and shorter than it. Its middle is a bend on an ice floor: who brakes
+-- before it comes out ahead of the loop, who carries the speed of the road runs wide into the ice wall and loses the route.
 local glacier=route('glacier_cut')
 check(glacier and glacier.kind=='corridor' and glacier.wall_penalty~=nil,'the Glacier Cut is a walled corridor with a wall penalty')
 check(glacier.width<=6.0 and glacier.width<points[glacier.node].width*.5,'the Glacier Cut is much narrower than the loop')
+do local w=glacier.wall_penalty;check(w.fast and w.fast.speed<=20 and w.fast.severity<=1 and w.min_severity>=2.5 and w.min_severity<=3.5,'rubbing along the wall flat out loses the Glacier Cut, a light brush at the speed of the ice does not') end
 for _,g in ipairs(track.checkpoints) do check(not (glacier.node<g.node and g.node<glacier.exit_node),'no mandatory gate lies inside the Glacier Cut') end
 main,alt=0,0
 for n=glacier.node,glacier.exit_node-1 do main=main+points[n].length end
 for i=1,#glacier.points-1 do alt=alt+math.sqrt((glacier.points[i+1].x-glacier.points[i].x)^2+(glacier.points[i+1].z-glacier.points[i].z)^2) end
 check(alt<main*.9 and alt>main*.5,'the Glacier Cut is a real but not absurd shortcut ('..string.format('%.0f vs %.0f',alt,main)..' m)')
-check(glacier.ai_info and glacier.ai_info.gain>=.8 and glacier.ai_info.gain<=3,'the expected gain of the Glacier Cut is about one to two seconds ('..string.format('%.2f',glacier.ai_info.gain)..' s)')
+check(glacier.ai_info and glacier.ai_info.gain>=.4 and glacier.ai_info.gain<=1,'the AI weighs the Glacier Cut by what a clean run was measured to gain, about half a second ('..string.format('%.2f',glacier.ai_info.gain)..' s)')
 for _,p in ipairs(glacier.points) do check(math.abs(p.y-points[glacier.node].y)<.01,'the Glacier Cut stays at the level of the shelf') end
-check(glacier.ai_trait=='drift_skill','the Glacier Cut rewards a precise line (drift skill), the Hellfire Leap courage')
+local ice=glacier.ice
+check(ice and ice.lat<=10 and ice.grip<.8 and ice.width>=glacier.width,'the bend of the Glacier Cut lies on an ice floor from wall to wall')
+local reach=0
+do local a,b=glacier.points[1],glacier.points[#glacier.points];local l=math.sqrt((b.x-a.x)^2+(b.z-a.z)^2)
+    for i=ice.from,ice.to do local p=glacier.points[i];reach=math.max(reach,math.abs((p.x-a.x)*(b.z-a.z)-(p.z-a.z)*(b.x-a.x))/l) end
+    local before=0;for i=1,ice.from-1 do before=before+math.sqrt((glacier.points[i+1].x-glacier.points[i].x)^2+(glacier.points[i+1].z-glacier.points[i].z)^2) end
+    check(before>=25,'there are at least 25 m of dry floor to brake on before the ice ('..string.format('%.0f',before)..' m)')
+end
+check(reach>6,'the ice bend swings '..string.format('%.1f',reach)..' m out of the straight: nobody drives it flat out')
+do local tunnel=0;for _,l in ipairs(track.landmarks) do if l.asset:find('ff-glacier-gate',1,true) then tunnel=tunnel+1;local p=glacier.points[math.floor((ice.from+ice.to)/2)];check(math.abs(l.position.x-p.x)<.01 and math.abs(l.position.z-p.z)<.01,'the ice tunnel stands on the middle of the ice') end end;check(tunnel==1,'one ice tunnel') end
+check(glacier.ai_trait=='drift_skill','the Glacier Cut rewards a precise line (drift skill), the Frostfire Leap courage')
 local env=harness.environment(track)
 local function freeze_field(s) for i=2,#s.karts do s.race.drivers[i].finished=true; s.karts[i].x,s.karts[i].z=3000+i*20,3000 end end
 local function follow(s,k,line,speed,ticks,on_tick)
@@ -132,9 +144,14 @@ local function cut_trial(r,speed,lateral)
     result.passed_after,result.next_gate_after=d.passed,d.next_gate
     return result
 end
+for _,v in ipairs({22,25}) do
+    local t=cut_trial(glacier,v)
+    check(t.enter==1 and t.complete==0 and t.failed==1,'at '..v..' m/s the ice of the Glacier Cut throws the kart into the wall and the route is lost (complete '..t.complete..', failed '..t.failed..')')
+    check(t.passed_after-t.passed<=1,'a lost Glacier Cut grants at most the gate of the road it crawls out to')
+end
 for _,case in ipairs({{glacier,'Glacier Cut'},{high,'High Road'}}) do
     local r=case[1]
-    for _,v in ipairs({14,18,22}) do
+    for _,v in ipairs(r==glacier and {14,16,18} or {14,18,22}) do
         local t=cut_trial(r,v)
         check(t.enter==1 and t.complete==1 and t.failed==0 and t.recovery==0,'at '..v..' m/s a clean line through the '..case[2]..' enters and completes it once (enter '..t.enter..', complete '..t.complete..', failed '..t.failed..', recovery '..t.recovery..')')
         check(t.passed_after==t.passed and t.next_gate_after==t.next_gate,'the '..case[2]..' grants no checkpoint credit at '..v..' m/s')
@@ -147,7 +164,7 @@ for _,case in ipairs({{glacier,'Glacier Cut'},{high,'High Road'}}) do
         freeze_field(s)
         d.next_gate=r.entry_gate; d.last_gate=r.entry_gate-1; d.passed=r.entry_gate-2
         local line={}
-        for node=r.node-6,r.exit_node+3 do local q=points[node]; line[#line+1]={x=q.x+math.cos(q.yaw)*lane,z=q.z-math.sin(q.yaw)*lane} end
+        for node=r.node-6,r.exit_node+3 do local q,l=points[node],type(lane)=='function' and lane(node) or lane; line[#line+1]={x=q.x+math.cos(q.yaw)*l,z=q.z-math.sin(q.yaw)*l} end
         k.x,k.z,k.y,k.yaw=line[1].x,line[1].z,points[r.node-6].y+.28,math.atan(line[2].x-line[1].x,line[2].z-line[1].z)
         k.vx,k.vz,k.speed=math.sin(k.yaw)*speed,math.cos(k.yaw)*speed,speed
         local out={enter=0,failed=0,complete=0,passed=d.passed}
@@ -163,9 +180,15 @@ for _,case in ipairs({{glacier,'Glacier Cut'},{high,'High Road'}}) do
         check(out.enter==0 and out.failed==0 and out.complete==0,'a kart on the loop (lane '..lane..' m) never enters, fails or completes the '..case[2]..' (enter '..out.enter..', failed '..out.failed..')')
         check(out.passed_after>out.passed,'the loop of the '..case[2]..' (lane '..lane..' m) credits the gate after the cut')
     end
+    -- The High Road leaves the 32 m wide fork as a lane of its own: a kart that drives in this lane and goes back to the Low Road within eight nodes never took it (rework package after C03-T16: with
+    -- confirm gate 4 every such line "entered" and failed it, which is tyre damage).
+    if r==high then for _,lane in ipairs{6,8,10,12} do for _,speed in ipairs{18,21} do
+        local out=loop_run(function(node) return lane*(1-math.max(0,math.min(1,(node-r.node-2)/6))) end,speed)
+        check(out.enter==0 and out.failed==0 and out.complete==0,'a kart in the inner lane '..lane..' m of the fork at '..speed..' m/s never enters or fails the High Road (enter '..out.enter..', failed '..out.failed..')')
+    end end end
 end
 
--- VALHALLA KICKERS: twin ramps on the flat summit before the great descent: a wide low kicker and a narrow high one with a perfect-landing strip (the risky one is on the driver's left).
+-- THE SUMMIT: twin ramps on the flat before the great descent: a wide low kicker (safe) and, on the driver's left, the narrow high one of the GLACIER SHELF HOP (jump J2, Sprint 6 F05-T08) over a crevasse.
 local function check_pair(prefix,node,flat_before)
     local normal,risk=ramp(prefix..'_normal'),ramp(prefix..'_risk')
     check(normal and risk and normal.variant=='normal' and risk.variant=='risk','the '..prefix..' jump has a safe and a risk ramp')
@@ -185,7 +208,7 @@ local function check_pair(prefix,node,flat_before)
 end
 local kick=marks.summit-1
 local kick_normal,kick_risk=check_pair('valhalla',kick,3)
-check(kick_risk.impulse<10.5 and kick_risk.height<=3.2,'the Valhalla kickers are small jumps, nothing like the Hellfire Leap')
+check(kick_risk.impulse<10.5 and kick_risk.height<=3.2,'the summit jumps are small, nothing like the Frostfire Leap')
 local function jump_trial(r,speed)
     local s=runtime.new(world,track,env)
     manager.start(s.race); manager.step(s.race,3.1)
@@ -206,7 +229,8 @@ local function jump_trial(r,speed)
     events.on(s.bus,'recovery',function(data) if data.driver_id==1 then result.recovery=result.recovery+1 end end)
     events.on(s.bus,'wall_contact',function(data) if data.driver_id==1 then result.wall=result.wall+1 end end)
     events.on(s.bus,'jump_landing',function(data) if data.driver_id==1 then result.landing[#result.landing+1]=data.quality end end)
-    follow(s,k,line,speed,60*6,function() if k.z~=k.z then return 'stop' end end)
+    result.lowest=math.huge
+    follow(s,k,line,speed,60*(speed<18 and 12 or 6),function() result.lowest=math.min(result.lowest,k.y); if k.z~=k.z then return 'stop' end end)
     result.after=k
     return result
 end
@@ -214,9 +238,16 @@ for _,v in ipairs({16,20,24}) do
     local r=jump_trial(kick_normal,v)
     check(r.jump>=1 and r.land>=1 and r.recovery==0 and r.wall==0,'the safe kicker at '..v..' m/s is a clean jump without recovery or wall contact (jump '..r.jump..', recovery '..r.recovery..', wall '..r.wall..')')
 end
-for _,v in ipairs({22,26}) do
+for _,v in ipairs({21,24,28}) do
     local r=jump_trial(kick_risk,v)
-    check(r.jump>=1 and r.recovery==0 and r.wall==0,'the risk kicker at '..v..' m/s is a clean jump ('..r.jump..' jumps, '..r.recovery..' recoveries)')
+    check(r.jump>=1 and r.recovery==0 and r.wall==0,'the Glacier Shelf Hop at '..v..' m/s is a clean jump ('..r.jump..' jumps, '..r.recovery..' recoveries, '..r.wall..' walls)')
+    check(r.landing[1]=='perfect','at '..v..' m/s it lands in the zone that pays ('..tostring(r.landing[1])..')')
+end
+for _,v in ipairs({12,16}) do                      -- too slow: down onto the floor of the crevasse, set back once, on the road beside it
+    local r=jump_trial(kick_risk,v)
+    local p=points[marks.summit+1]
+    check(r.jump>=1 and r.recovery>=1 and #r.landing==0,'the Glacier Shelf Hop at '..v..' m/s falls short and is recovered ('..r.recovery..' recoveries, landings '..#r.landing..')')
+    check(r.lowest<p.y-3,'at '..v..' m/s the kart drops into the crevasse (lowest point '..string.format('%.1f',r.lowest)..' m)')
 end
 
 -- Recovery points: every dangerous stretch has a respawn on the road, ahead of the landing strip and in the direction of travel.
@@ -224,7 +255,7 @@ local respawns={}
 for _,r in ipairs(track.respawns) do respawns[r.kind]=r.node end
 local kinds={'high_mid','high_landing','leap_mid','leap_landing','glacier_mid','maw_mid','summit','lake_mid'}
 for _,kind in ipairs(kinds) do check(respawns[kind],'the track has a recovery point '..kind) end
-check(respawns.leap_landing>marks.leap_exit and respawns.leap_landing<marks.leap_exit+8,'the Hellfire landing respawn lies on the road behind the merge')
+check(respawns.leap_landing>marks.leap_exit and respawns.leap_landing<marks.leap_exit+8,'the landing respawn of the Frostfire Leap lies on the road behind the merge')
 check(respawns.high_landing>marks.split_exit and respawns.high_landing<marks.split_exit+8,'the High Road landing respawn lies on the road behind the merge')
 for _,kind in ipairs(kinds) do
     local s=runtime.new(world,track,env)
@@ -243,6 +274,156 @@ for _,kind in ipairs(kinds) do
     check(math.abs(util.angle(k.yaw-sg.yaw))<.6,'the '..kind..' recovery faces the direction of travel')
     check(d.passed==before,'the '..kind..' recovery grants no checkpoint credit')
     check(query.surface(track,k.x,k.z,k.y)=='road','the '..kind..' recovery lands on the road')
+end
+
+-- The two fires (Sprint 6 F05-T02): frost on the driver's left, fire on the right. Two pairs of war horns behind the barrier, the banner avenue of the start straight, steady cyan and ember pools beside
+-- the road instead of one wide warm light over it at the start gate and the Gates of Valhalla.
+do
+    local rules=require('game.worlds.metal.frostfire_run.overlay').environment.lighting.rules
+    local KIT='assets/processed/metal/'
+    local function place(p)
+        local near,best=nil,1e9
+        for i,q in ipairs(points) do local d=(q.x-p.x)^2+(q.z-p.z)^2; if d<best then near,best=i,d end end
+        local a,b=points[near],points[near%#points+1]
+        local dx,dz=b.x-a.x,b.z-a.z; local l=math.sqrt(dx*dx+dz*dz)
+        return near,((p.x-a.x)*dz-(p.z-a.z)*dx)/l                                          -- + is the driver's left, as in the layout generator
+    end
+    local horns,pairs_at,banners={frost=0,fire=0},{},{a=0,b=0,c=0}
+    for _,item in ipairs(track.landmarks) do
+        local kind=(item.asset or ''):match('ff%-horn%-(%a+)%.glb$')
+        if kind then
+            local near,lateral=place(item.position)
+            horns[kind]=horns[kind]+1; pairs_at[near]=(pairs_at[near] or 0)+(kind=='frost' and 1 or 10)
+            check(lateral*(kind=='frost' and 1 or -1)>points[near].width/2+track.shoulder+4,kind..' horn at node '..near..' stands on its own side, behind the barrier')
+        end
+        local cloth=(item.asset or ''):match('ff%-banner%-(%a)%.glb$')
+        if cloth and item.id:find('^start_banner') then
+            local near,lateral=place(item.position)
+            check((cloth=='b')==(lateral>0) and cloth~='c','the avenue at node '..near..' hangs frost on the left and fire on the right'); banners[cloth]=banners[cloth]+1
+        end
+    end
+    check(horns.frost==2 and horns.fire==2,'two pairs of war horns')
+    for near,n in pairs(pairs_at) do check(n==11,'a frost horn and a fire horn face each other at node '..near) end
+    check(banners.a>=8 and banners.b>=8,'the banner avenue of the start straight')
+    check(not rules[KIT..'ff-start-gate.glb'] and not rules[KIT..'ff-valhalla-arch.glb'],'no wide light over the road at the start gate and the Gates of Valhalla')
+    for _,name in ipairs({'ff-horn-frost','ff-horn-fire','ff-ember-wave'}) do local r=rules[KIT..name..'.glb']; check(r and not r.music and not r.flicker and r.intensity<=1.4 and r.radius<=20,name..' is a small steady light') end
+    local cold,warm=0,0
+    for _,pool in ipairs(track.light_pools) do
+        if not pool.music then
+            local near,lateral=place({x=pool.position[1],z=pool.position[3]})
+            local blue=pool.color[3]>pool.color[1]
+            if blue then cold=cold+1 else warm=warm+1 end
+            check(math.abs(lateral)>points[near].width/2+1,'the pool at node '..near..' lies beside the road')
+            check(blue or lateral<0,'no ember pool on the frost side (node '..near..')')
+            check(not pool.flicker and pool.intensity<=1.5 and pool.radius<=24,'the pool at node '..near..' is small and steady')
+        end
+    end
+    check(cold==7 and warm==5,'four pairs at the gates, two cold pools before the Maw and one pair at the Twin Dragon Stage ('..cold..'/'..warm..')')
+end
+
+-- The Twin Dragon Stage (Sprint 6 F05-T03): one hero setpiece straight ahead of the start straight, beyond any place a kart can reach, turned to the field, standing still, with no warning light behind it in the order.
+do
+    local overlay,life=require('game.worlds.metal.frostfire_run.overlay').environment,require('game.worlds.metal.frostfire_run.life')
+    local stage
+    for _,item in ipairs(track.landmarks) do
+        if (item.asset or ''):find('ff%-dragon%-stage') then check(not stage,'one stage only'); stage=item end
+    end
+    check(stage and not stage.collision_boxes and stage.position.y==0,'the stage stands on the snow field without a collider')
+    local s,c=math.sin(stage.yaw),math.cos(stage.yaw)
+    local k=stage.scale[1]
+    for side=-28.1,28.1,5.62 do for _,front in ipairs({-7.2,9.7}) do                       -- the footprint of the module (tests/test_frostfire_emblems.py holds its size)
+        local x,z=stage.position.x+(side*c+front*s)*k,stage.position.z+(-side*s+front*c)*k
+        for i,q in ipairs(points) do
+            local n=points[i%#points+1]
+            local dx,dz=n.x-q.x,n.z-q.z; local u=math.max(0,math.min(1,((x-q.x)*dx+(z-q.z)*dz)/(dx*dx+dz*dz)))
+            local gap=math.sqrt((x-q.x-dx*u)^2+(z-q.z-dz*u)^2)-q.width/2
+            if gap<q.width then check(false,('the stage stands %.1f m from the road at node %d, less than its width'):format(gap,i)) end
+        end
+    end end
+    local a=points[6]; local dx,dz=stage.position.x-a.x,stage.position.z-a.z; local l=math.sqrt(dx*dx+dz*dz)
+    check(math.abs(dx/l)<.1 and dz/l>.99,'the stage stands straight ahead of the start straight')
+    check(-(dx*s+dz*c)/l>.9,'its front faces the field')
+    for _,entry in ipairs(life) do check(not (entry.asset or ''):find('dragon%-stage'),'nothing on the stage moves') end
+    for key in pairs(overlay.lighting.rules) do check(not key:find('ff%-dragon%-stage'),'the stage is lit by its two steady pools, not by one light in one colour') end
+    local found=0
+    for _,pool in ipairs(track.light_pools) do
+        if (pool.position[1]-stage.position.x)^2+(pool.position[3]-stage.position.z)^2<900 then
+            found=found+1; check(not pool.music and not pool.flicker and pool.priority<=1.3,'a stage light is steady and gives way to the guide lights')
+            local right=(pool.position[1]-stage.position.x)*c-(pool.position[3]-stage.position.z)*s
+            check((pool.color[3]>pool.color[1])==(right<0),'frost on the left of the stage, ember on the right')
+        end
+    end
+    check(found==2,'two stage lights')
+end
+
+-- The audience (Sprint 6 F05-T04): the Thermal Hall in one straight row on the left of the line, lookouts behind stone and glass, a concert crowd at the stage. Frost people on the driver's left, fire people on the
+-- right, no neighbour is a twin, nobody stands near lava, falling ice or steam, and nothing of it is a collider.
+do
+    local life=require('game.worlds.metal.frostfire_run.life')
+    local people,stands,count={},{},{}
+    for _,e in ipairs(life) do if e.asset:find('^crowd%-ff%-') then people[e.id]=e end end
+    for _,item in ipairs(track.landmarks) do
+        local name=(item.asset or ''):match('([%w%-]+)%.glb$') or ''
+        check(not name:find('^ff%-platform'),'no timber platform with box people is left')
+        if name=='ff-hall-a' or name=='ff-hall-b' or name=='ff-lookout' or name=='ff-stand-a' or name=='ff-stand-b' then
+            local kind=name:match('^ff%-(%a+)');count[kind]=(count[kind] or 0)+1;stands[#stands+1]={item=item,kind=kind}
+            local e=people[item.id..'_people']
+            check(e,item.id..' is not empty')
+            check(math.abs(e.position[1]-item.position.x)<.01 and math.abs(e.position[2]-item.position.y)<.01 and math.abs(e.position[3]-item.position.z)<.01 and math.abs(e.yaw-item.yaw)<.001,'the people of '..item.id..' stand on it')
+            check(not item.collision_boxes,item.id..' needs no collider')
+        end
+    end
+    check(count.hall==8 and count.lookout==3 and count.stand==7,'eight hall segments, three lookouts, seven stations')
+    for _,s in ipairs(stands) do
+        local p=s.item.position
+        if s.kind=='hall' then
+            check(math.abs(p.x-26.5)<.01 and math.abs(p.z)>16 and p.z>-65 and p.z<108,s.item.id..' stands in the row and leaves the gate free')
+            check(p.x-5.4>=30/2+track.shoulder+2,s.item.id..' stands behind the barrier')
+            for _,o in ipairs(stands) do
+                if o~=s and o.kind=='hall' and math.abs(o.item.position.z-p.z)<64 then check(people[o.item.id..'_people'].asset~=people[s.item.id..'_people'].asset,s.item.id..' and '..o.item.id..' are no twins') end
+            end
+        end
+    end
+    local CAMP={a='frost',c='frost',b='fire',d='fire'}
+    local blocks,fans=0,0
+    for id,e in pairs(people) do
+        blocks=blocks+1
+        check(not e.environment_animation,'the people of '..id..' move one by one, not as a block')
+        local best,near,side
+        for i,q in ipairs(points) do
+            local r=points[i%#points+1]
+            local d=(q.x-e.position[1])^2+(q.z-e.position[3])^2
+            if not best or d<best then best,near=d,i;local dx,dz=r.x-q.x,r.z-q.z;side=(e.position[1]-q.x)*dz-(e.position[3]-q.z)*dx end
+        end
+        local camp=e.asset:find('hall') and 'frost' or e.asset:find('lookout') and 'fire' or CAMP[e.asset:match('(%a)$')]
+        if id:find('^stage_fans') then fans=fans+1
+        else check((side>0)==(camp=='frost'),id..' at node '..near..': the '..camp..' camp stands on the wrong side') end
+    end
+    local terrace
+    for _,item in ipairs(track.landmarks) do
+        if item.id:find('^plinth') then
+            local p,q=people.stage_fans_1.position,people.stage_fans_2.position
+            if math.abs(item.position.x-(p[1]+q[1])/2)<3 and math.abs(item.position.z-(p[3]+q[3])/2)<3 then terrace=item end
+        end
+    end
+    check(terrace and math.abs(terrace.scale[2]*22-people.stage_fans_1.position[2])<.02 and people.stage_fans_1.position[2]==people.stage_fans_2.position[2],'the concert crowd stands on its terrace, not in the snow of the slope')
+    check(blocks==36 and fans==2,'36 blocks of people, two of them in front of the stage ('..blocks..')')
+    local danger=0
+    for _,h in ipairs(track.timed_hazards) do
+        local q=points[h.node]
+        for id,e in pairs(people) do
+            local d=math.sqrt((e.position[1]-q.x)^2+(e.position[3]-q.z)^2)
+            check(d>((h.cue=='steam' or h.cue=='cinder') and 25 or h.verge and 50 or 60),id..' keeps clear of '..h.id..' ('..string.format('%.0f',d)..' m)')          -- steam and ash (F05-T12) end at the barrier and hit nobody; a practice zone (F05-T11) never reaches the road, the people stand across it
+        end
+        danger=danger+1
+    end
+    for _,l in ipairs(track.landmarks) do
+        if (l.asset or ''):find('lava%-pool') or (l.asset or ''):find('lavafall') then
+            danger=danger+1
+            for id,e in pairs(people) do check(math.sqrt((e.position[1]-l.position.x)^2+(e.position[3]-l.position.z)^2)>40,id..' stands at the lava ('..l.id..')') end
+        end
+    end
+    check(danger>=10,'the dangerous places are found ('..danger..')')
 end
 
 -- A bot lap: the baseline AI drives the whole circuit on the main route without a recovery, a hazard or a wall run, in a time that fits the design range.

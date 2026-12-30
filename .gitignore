@@ -47,6 +47,7 @@ Desktop.ini
 
 # Root-local engine diagnostics and tool download intermediates
 /*.log
+/imgui.ini
 /_crash
 /*.crash
 /.local-worker-cache/

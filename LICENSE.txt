@@ -1,11 +1,11 @@
-RIFF RACERS - ALPHA TEST BUILD
+RIFFCHARGED RACING - ALPHA TEST BUILD
 Terms of use
 
 Copyright (c) 2026 BrimFrame. All rights reserved.
 
-Riff Racers is an early test build (alpha). BrimFrame grants you a personal,
-non-exclusive, non-transferable licence to download, install and play this build
-free of charge for your own entertainment and to give feedback.
+Riffcharged Racing is an early test build (alpha). BrimFrame grants you a
+personal, non-exclusive, non-transferable licence to download, install and play
+this build free of charge for your own entertainment and to give feedback.
 
 You may not, without written permission from BrimFrame: copy or redistribute the
 game or its files (in whole or in part, including models, images, music, sounds,

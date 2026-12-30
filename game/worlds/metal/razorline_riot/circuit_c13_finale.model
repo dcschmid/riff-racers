@@ -1,2 +1,0 @@
-mesh: "/assets/processed/metal/razorline_riot/metal-circuit-c13_finale.glb"
-materials { name: "Surface" material: "/game/render/lowpoly.material" }

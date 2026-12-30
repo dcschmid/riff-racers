@@ -20,6 +20,12 @@ function M.limit(curve,profile,p,kart,wx)
     if wx and not wx.dry then limit=limit*wx.margin_scale end
     return limit
 end
+-- The speed a bend really allows on a wet or snowy road. The controller turns a kart no harder than the surface's lateral limit (weather/gameplay.lua `lat_limit`; a dry road has none), whatever the
+-- driver believes, and it knows nothing of a wide line or of a drift that is over: a plan above it runs wide into the wall. `wx.hold` is that limit with the reserve every driver keeps.
+function M.held(limit,curvature,wx)
+    local hold=wx and not wx.dry and wx.hold
+    return hold and math.min(limit,math.sqrt(hold/math.max(math.abs(curvature),C.corner_curvature_floor))) or limit
+end
 function M.plan(ai,kart,track,node,u,p,profile)
     profile=profile or {tuning=tuning,handling={speed_multiplier=1,grip_multiplier=1}}
     local t=profile.tuning
@@ -45,6 +51,7 @@ function M.plan(ai,kart,track,node,u,p,profile)
         local limit=M.limit(curve,profile,p,kart,wx)
         if ai.state=="DEFEND" or ai.state=="OVERTAKE" then limit=limit*(.94+.06*p.cornering) end
         if d.drift and p.drift and math.abs(d.curvature)<C.drift_curve_max*(wx and not wx.dry and wx.drift_band or 1) then limit=limit*math.min(1.12,t.drift_steering) end
+        limit=M.held(limit,d.curvature,wx)
         -- Low authored speeds identify technical hazards/descent entries that curvature alone cannot describe.
         if point.speed<18 then
             local nextp=track.points[i%#track.points+1]
@@ -98,7 +105,7 @@ function M.route(kart,r,index,u,p,profile,maximum,wx)
             desired=desired*(1+C.technical_execution_gain*(p.raw_skill or p.cornering)*p.precision*p.braking*confidence)
         end
         if r.ai_info.air_start and i<=r.ai_info.air_start and distance<C.jump_plan_distance then desired=math.max(desired,r.ai_info.jump_speed+1) end
-        local limit=math.min(desired,M.limit(curve,profile,p,kart,wx))
+        local limit=M.held(math.min(desired,M.limit(curve,profile,p,kart,wx)),d.curvature,wx)
         if point.air then limit=math.max(point.speed,r.ai_info.jump_speed+1) end
         local braking=math.max(0,distance-buffer-kart.speed*p.reaction)
         target=math.min(target,math.sqrt(limit*limit+2*decel*braking))

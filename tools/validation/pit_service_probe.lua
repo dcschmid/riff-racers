@@ -8,6 +8,11 @@
 --   S3 the release is not earlier than due + release_check, not later than release_hold_max after it; the state RELEASE, the event pit_release and the chief's release clip are the same tick
 --   S4 the car stands at its bay for the whole service (speed, distance, progress) with the controls held, and is free from the release on
 --   S5 the crew's picture (service_motion) never runs ahead of or behind the machine: the tick the wheels sit is the tick of the event
+--   (Sprint 6 P04) the same visit as the EVENTS alone tell it - the stop's record that pit_stop_done carries and the slot id on tyres_fitted / pit_release:
+--   S6 the record agrees with the machine: slot id = the bay's id, stopped_at <= service_at, service_duration = the duration, fitted_at = service_at + 0.74 of it, released_at = the tick of the state RELEASE, merged_at after it
+--   S7 no two visits hold one slot id at the same time (stopped_at .. released_at), by the records only
+--   S8 one pit_stop_done per served visit that merged, none for a visit that was not served; the events' slot ids are the record's
+--   timeline <track> <seed> [N]   the first N AI racers ask for a stop in lap 1 (default 12: the whole field)
 math.atan2 = math.atan2 or function(y, x) return math.atan(y, x) end
 local catalog = require "game.content.catalog"
 local overlay = require "game.core.overlay"
@@ -38,6 +43,9 @@ local function timeline(track_id, seed)
     local laps = 3
     local V, rows, viol, first = {}, {}, {}, {}
     local fitted_events, release_events = {}, {}
+    local release_slots, done_events = {}, {}
+    local N = tonumber(args[4]) or 12
+    local rank = {}
     local pending = {}
     local function bad(name, detail) viol[name] = (viol[name] or 0) + 1; first[name] = first[name] or detail end
     local prev, done = {}, {}
@@ -47,14 +55,17 @@ local function timeline(track_id, seed)
             local t = s.clock.time
             if not bus_hooked then
                 bus_hooked = true
-                events.on(s.bus, "tyres_fitted", function(d) fitted_events[d.driver_id] = fitted_events[d.driver_id] or {}; table.insert(fitted_events[d.driver_id], {t = s.clock.time, compound = d.compound, from = d.from, damage = d.damage}) end)
-                events.on(s.bus, "pit_release", function(d) release_events[d.driver_id] = release_events[d.driver_id] or {}; table.insert(release_events[d.driver_id], s.clock.time) end)
+                local n = 0
+                for j = 1, #s.karts do if s.ai[j] and s.participants[j] and s.participants[j].type == "ai" then n = n + 1; rank[j] = n end end      -- the N AI racers that ask: the human kart never does
+                events.on(s.bus, "tyres_fitted", function(d) fitted_events[d.driver_id] = fitted_events[d.driver_id] or {}; table.insert(fitted_events[d.driver_id], {t = s.clock.time, compound = d.compound, from = d.from, damage = d.damage, slot_id = d.slot_id, bay = d.bay}) end)
+                events.on(s.bus, "pit_release", function(d) release_events[d.driver_id] = release_events[d.driver_id] or {}; table.insert(release_events[d.driver_id], s.clock.time); release_slots[d.driver_id] = release_slots[d.driver_id] or {}; table.insert(release_slots[d.driver_id], d.slot_id) end)
+                events.on(s.bus, "pit_stop_done", function(d) done_events[d.driver_id] = done_events[d.driver_id] or {}; table.insert(done_events[d.driver_id], d.entry) end)
             end
             for i, k in ipairs(s.karts) do
                 local p = k.pit
                 local st = p and p.state or "RACING"
                 local d = s.race.drivers[i]
-                if s.ai[i] and not done[i] and st == "RACING" and not d.finished and d.laps < 2 then s.ai[i].pit = true; s.ai[i].pit_reason = "STRESS" end
+                if rank[i] and rank[i] <= N and s.ai[i] and not done[i] and st == "RACING" and not d.finished and d.laps < 2 then s.ai[i].pit = true; s.ai[i].pit_reason = "STRESS" end
                 local was = prev[i] or "RACING"
                 if st ~= was then
                     if st == "PIT_SERVICING" then
@@ -70,6 +81,8 @@ local function timeline(track_id, seed)
                         v.fit_events = #(fitted_events[i] or {}) - v.nfit_before
                         v.t_fit = fitted_events[i] and fitted_events[i][#fitted_events[i]] and fitted_events[i][#fitted_events[i]].t
                         v.t_release_event = release_events[i] and release_events[i][#release_events[i]]
+                        v.release_slot = release_slots[i] and release_slots[i][#release_slots[i]]
+                        v.fit_slot = fitted_events[i] and fitted_events[i][#fitted_events[i]] and fitted_events[i][#fitted_events[i]].slot_id
                         v.entry = s.pit_log[#s.pit_log]
                         for j = #s.pit_log, 1, -1 do if s.pit_log[j].id == i then v.entry = s.pit_log[j]; break end end
                         v.free = false
@@ -134,6 +147,44 @@ local function timeline(track_id, seed)
         if v.t_moving then drive_off[#drive_off + 1] = v.t_moving - rel_at end
     end
     local s = r.session
+    -- S6/S7/S8: the visit as the events alone tell it
+    local rec_ok, merged_n, done_n, slot_spans = 0, 0, 0, {}
+    for _, v in ipairs(rows) do
+        local tag = string.format("%s driver %d bay %d lap %d", track_id, v.driver, v.bay, v.lap)
+        local e, want_slot = v.entry, string.format("pit_bay_%02d", v.bay)
+        local ok = true
+        local function chk(cond, name, detail) if not cond then ok = false; bad(name, tag .. " " .. detail) end end
+        chk(e and e.slot_id == want_slot and e.bay == v.bay, "S6 the record's slot id is not the bay's id", tostring(e and e.slot_id) .. " vs " .. want_slot)
+        chk(v.fit_slot == want_slot, "S8 tyres_fitted carries another slot id", tostring(v.fit_slot))
+        chk(v.release_slot == want_slot, "S8 pit_release carries another slot id", tostring(v.release_slot))
+        if e and e.stopped_at and e.service_at then
+            chk(e.stopped_at <= e.service_at + 1e-9 and e.service_at - e.stopped_at <= P.halt_wait_max + 2 * TICK, "S6 service_at is not the halt's end", string.format("stopped %.3f service %.3f", e.stopped_at, e.service_at))
+            chk(math.abs(e.service_at - v.t_serv) <= 1e-6, "S6 service_at is not the tick of the state SERVICING", string.format("%.3f vs %.3f", e.service_at, v.t_serv))
+            chk(math.abs((e.service_duration or -1) - v.dur) <= 1e-9, "S6 service_duration is not the duration", tostring(e.service_duration))
+            chk(e.fitted_at and math.abs((e.fitted_at - e.service_at) - .74 * v.dur) <= 2 * TICK, "S6 fitted_at is not 0.74 of the service", tostring(e.fitted_at))
+            chk(e.released_at and math.abs(e.released_at - v.t_state_rel) <= 1e-6, "S6 released_at is not the tick of the state RELEASE", tostring(e.released_at))
+            chk(e.released_at and e.released_at >= e.service_at + v.dur + P.release_check - 2 * TICK, "S6 released before the service ended", tostring(e.released_at))
+            if e.merged_at then chk(e.merged_at > e.released_at, "S6 merged before released", string.format("%.3f vs %.3f", e.merged_at, e.released_at)) end
+            slot_spans[e.slot_id or "?"] = slot_spans[e.slot_id or "?"] or {}
+            table.insert(slot_spans[e.slot_id or "?"], {a = e.stopped_at, b = e.released_at or math.huge, tag = tag})
+        else chk(false, "S6 the record has no stop/service times", "") end
+        if e and e.merged_at then merged_n = merged_n + 1 end
+        local n_done = #(done_events[v.driver] or {})
+        if ok then rec_ok = rec_ok + 1 end
+    end
+    for slot, spans in pairs(slot_spans) do
+        table.sort(spans, function(a, b) return a.a < b.a end)
+        for j = 2, #spans do
+            if spans[j].a < spans[j - 1].b - 1e-9 then bad("S7 one slot held by two visits at once", string.format("%s: %s until %.3f, %s from %.3f", slot, spans[j - 1].tag, spans[j - 1].b, spans[j].tag, spans[j].a)) end
+        end
+    end
+    local aborted_n, lost_after_fit = 0, 0
+    for _, e in ipairs(r.session.pit_log) do
+        if e.aborted then aborted_n = aborted_n + 1 end
+        if e.lane_lost_at and e.fitted_at then lost_after_fit = lost_after_fit + 1 end
+    end
+    for _, list in pairs(done_events) do done_n = done_n + #list end
+    if done_n ~= merged_n then bad("S8 pit_stop_done count differs from the merged served visits", done_n .. " vs " .. merged_n) end
     local laps_ok, err = true, 0
     for _, d in ipairs(s.race.drivers) do
         local sum = 0; for _, lt in ipairs(d.lap_times) do sum = sum + lt end
@@ -149,6 +200,8 @@ local function timeline(track_id, seed)
         track_id, seed, one_fit, #rows, one_rel, #rows, chief_ok, #rows, halted, #rows, still, #rows, stats(motion_err)))
     out(string.format("PS-03 %s seed %d: seconds from the state RELEASE to 5 m/s (exit): min/median/max %s; laps counted ok %s; finish times = sum of lap times (max error %.6f s)",
         track_id, seed, stats(drive_off), tostring(laps_ok), err))
+    out(string.format("PS-06 %s seed %d N=%d: records %d, served %d, aborted %d (no events), lost after the fit %d; record agrees with the machine (slot id, stopped/service/fitted/released/merged) %d/%d; pit_stop_done %d for %d merged visits",
+        track_id, seed, N, #s.pit_log, #rows, aborted_n, lost_after_fit, rec_ok, #rows, done_n, merged_n))
     out(string.format("PS-04 %s seed %d: INVARIANT VIOLATIONS: %s", track_id, seed, #viols == 0 and "none" or table.concat(viols, " | ")))
 end
 

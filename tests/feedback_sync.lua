@@ -17,10 +17,11 @@ V.__mul=function(a,b)
     return vec(a.x*b.x,a.y*b.y,a.z*b.z)
 end
 local camera={pos=nil,fov=nil}
-local Q={__mul=function() return setmetatable({},Q) end}
+local Q={__mul=function() return setmetatable({x=0,y=0,z=0,w=1},Q) end}
 vmath={vector3=function(x,y,z) return vec(x,y,z) end,vector4=function(x,y,z,w) return {x=x,y=y,z=z,w=w} end,length=function(v) return math.sqrt(v.x*v.x+v.y*v.y+v.z*v.z) end,
     lerp=function(t,a,b) return a+(b-a)*t end,matrix4_look_at=function() return {} end,inv=function(m) return m end,quat_matrix4=function() return {} end,rad=math.rad,
-    quat_rotation_x=function() return setmetatable({},Q) end,quat_rotation_y=function() return setmetatable({},Q) end,quat_rotation_z=function() return setmetatable({},Q) end}
+    quat_rotation_x=function() return setmetatable({x=0,y=0,z=0,w=1},Q) end,quat_rotation_y=function() return setmetatable({x=0,y=0,z=0,w=1},Q) end,quat_rotation_z=function() return setmetatable({x=0,y=0,z=0,w=1},Q) end,
+    quat=function() return {x=0,y=0,z=0,w=1} end}
 msg={url=function(_,id,c) return tostring(id).."#"..tostring(c) end,post=function() end}
 factory={create=function() return "go" end}
 model={play_anim=function() end}

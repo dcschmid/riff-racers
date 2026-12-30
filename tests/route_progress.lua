@@ -34,7 +34,7 @@ for _,world_track in ipairs{cathedral,frost} do
         check(routes.distance(world_track,{x=at.x,z=at.z},{})==nil,"no active route, no mapping")
     end
 end
--- O-108: the Hellfire Leap needs 21 m/s on the deck. A driver asks what its own rubber can hold (tyres.pace), not the speed of the boost it rides now: a set
+-- O-108: the Frostfire Leap needs 21 m/s on the deck. A driver asks what its own rubber can hold (tyres.pace), not the speed of the boost it rides now: a set
 -- at 0.20 holds 20.9 m/s and keeps to the road even at 31 m/s; a set at 0.30 (22.0 m/s) or a fresh one commits as before.
 local leap
 for _,r in ipairs(frost.shortcuts) do if r.id=="hellfire_leap" then leap=r end end
@@ -48,11 +48,11 @@ local function leap_choice(condition,speed)
 end
 local worn=leap_choice(.20,31)
 check(worn.plan["hellfire_leap:0"]==false and not worn.route and not worn.route_candidate and worn.reason=="tyres cannot carry the route",
-    "a driver on a set worn below the Hellfire Leap's line keeps to the road, boost or not")
+    "a driver on a set worn below the Frostfire Leap's line keeps to the road, boost or not")
 check(leap_choice(.10,31).plan["hellfire_leap:0"]==false,"a dead set (0.10) keeps to the road as well")
 for _,condition in ipairs{.30,.50,1} do
     local choice=leap_choice(condition,31)
-    check(choice.route==leap or choice.route_candidate==leap,"a set that still carries the jump ("..condition..") commits to the Hellfire Leap as before")
+    check(choice.route==leap or choice.route_candidate==leap,"a set that still carries the jump ("..condition..") commits to the Frostfire Leap as before")
 end
 local bare=leap_choice(nil,31)
 check(bare.route==leap or bare.route_candidate==leap,"a kart without a tyre set (fixtures, legacy configs) is judged as before")

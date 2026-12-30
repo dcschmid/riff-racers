@@ -28,6 +28,8 @@ FIXTURE_FROST = ROOT / 'tests/fixtures/frost_engine_1_14_1.json'
 FIXTURE_WEATHER = ROOT / 'tests/fixtures/weather_engine_1_14_1.json'
 # The profile of Frostfire Run until S4-26 (HEAD eda4a6f): a wind that ran at one level in every zone, a global high wind, a crowd of the start stand reaching the end of the descent, accents that were the hints of hazards.
 FROST_OLD = json.loads('{"fade_seconds":1.4,"bank":"metal_world_1","global_layers":{"mw_wind_high":0.3,"ambient_frostfire":0.4},"zones":{"pit":{"mw_crowd_stage":0.4,"mw_wind_high":0.3},"start":{"mw_crowd_stage":0.45,"mw_wind_high":0.35},"fang":{"mw_wind_high":0.75,"mw_wind_gust":0.4},"split":{"mw_wind_gust":0.5,"mw_wind_high":0.45,"mw_crowd_distant":0.25},"maw":{"mw_cavern_drone":0.7,"mw_tunnel_rumble":0.35,"mw_fire_crackle":0.3,"mw_wind_gust":0.2},"rift":{"mw_fire_crackle":0.65,"mw_furnace_steam":0.3,"mw_cavern_drone":0.3,"mw_crowd_distant":0.2},"collapse":{"mw_furnace_steam":0.55,"mw_fire_crackle":0.35,"mw_wind_high":0.3},"valhalla":{"mw_wind_high":0.5,"mw_wind_gust":0.45,"mw_crowd_distant":0.55,"mw_fire_crackle":0.2}},"emitters":[{"prefix":"dragon_maw","sound":"mw_cavern_drone","radius":95,"gain":0.6},{"prefix":"rift_lava","sound":"mw_fire_crackle","radius":60,"gain":0.5},{"prefix":"collapse_lava","sound":"mw_fire_crackle","radius":55,"gain":0.45},{"prefix":"collapse_vent","sound":"mw_furnace_steam","radius":45,"gain":0.5},{"prefix":"maw_vent","sound":"mw_furnace_steam","radius":40,"gain":0.45},{"prefix":"icefall_grand","sound":"mw_wind_gust","radius":100,"gain":0.4},{"prefix":"valhalla_hall","sound":"mw_crowd_distant","radius":100,"gain":0.55},{"prefix":"start_stand","sound":"mw_crowd_stage","radius":55,"gain":0.5},{"prefix":"gate_brazier","sound":"mw_fire_crackle","radius":30,"gain":0.55},{"prefix":"maw_brazier","sound":"mw_fire_crackle","radius":28,"gain":0.55},{"prefix":"summit_brazier","sound":"mw_fire_crackle","radius":28,"gain":0.5},{"prefix":"descent_crowd","sound":"mw_crowd_distant","radius":55,"gain":0.5},{"prefix":"leap_crowd","sound":"mw_crowd_distant","radius":55,"gain":0.5}],"accents":{"fang":["mw_structure_creak","mw_spark_zap"],"split":["mw_structure_creak"],"maw":["mw_steam_vent"],"rift":["mw_steam_vent","mw_spark_zap"],"collapse":["mw_structure_creak","mw_steam_vent","mw_spark_zap"],"valhalla":["mw_spark_zap"]},"metal_routes":["hellfire_leap"],"cue_free":["spark_zap","structure_creak","press_thud"]}')
+for _rule in FROST_OLD['emitters']:      # Sprint 6 F05-T04: two stands gave way to the Thermal Hall and the lookout; the old PROFILE is judged on the track of today
+    _rule['prefix'] = {'start_stand': 'thermal_hall', 'leap_crowd': 'leap_lookout'}.get(_rule['prefix'], _rule['prefix'])
 
 
 def problems(world, track=TRACK):
@@ -791,7 +793,7 @@ class ForgeProfile(unittest.TestCase):
         self.assertIn('invalid ambience cue_free', errors_of(lambda w: w.update({'cue_free': [1]})))
         self.assertIn('ambience cue_free names a sound the bank has no one-shot of: nothing_here', errors_of(lambda w: w['cue_free'].append('nothing_here')))
         self.assertIn('ambience cue_free names a sound the bank has no one-shot of: machinery', errors_of(lambda w: w['cue_free'].append('machinery')))
-        self.assertIn('ambience cue_free names a cue no hazard of the track asks for: metal_clank', errors_of(lambda w: w['cue_free'].append('metal_clank')))
+        self.assertIn('ambience cue_free names a cue no hazard of the track asks for: bell_toll', errors_of(lambda w: w['cue_free'].append('bell_toll')))
 
     def test_the_forge_suite_runs_on_both_interpreters(self):
         code, output = run_lane(suite='tests.audio_forge')
@@ -847,9 +849,10 @@ class OtherWorlds(unittest.TestCase):
         for name, layers in self.REMOVED.items():
             old, new = self.old(name), self.world(name)
             found = {(z, sid) for z, sid, _ in wm.masked_layers(old, SOUNDS, ASSETS, wm.SPECTRAL_CLEAN[name])}
-            gone = {('iron_chorus', 'backstage', 'machinery')}       # ALPHA-08: the replaced arena bed no longer masks this layer of the OLD profile (history only)
+            gone = {('iron_chorus', 'backstage', 'machinery'), ('iron_chorus', 'canyon', 'machinery')}       # ALPHA-08 and SOUND-01: the replaced arena beds no longer mask these layers of the OLD profile (history only)
             self.assertLessEqual({(z, sid) for z, sid, _ in layers if (name, z, sid) not in gone}, found, name)
-            self.assertTrue(any(p.startswith('R10') for p in wm.check(name, world=old, sounds=SOUNDS, assets=ASSETS)), name)
+            if any((name, z, sid) not in gone for z, sid, _ in layers):
+                self.assertTrue(any(p.startswith('R10') for p in wm.check(name, world=old, sounds=SOUNDS, assets=ASSETS)), name)
             for zone, sid, _ in layers:
                 self.assertNotIn(sid, new['zones'][zone], '%s %s' % (name, zone))
                 self.assertTrue(new['zones'][zone], '%s %s keeps a layer' % (name, zone))
@@ -932,8 +935,10 @@ class FrostProfile(unittest.TestCase):
 
     def test_the_profile_passes_every_rule_and_the_old_one_failed_five(self):
         self.assertEqual([], wm.check('frostfire_run'))
-        old = wm.check('frostfire_run', world=copy.deepcopy(FROST_OLD), sounds=SOUNDS, assets=ASSETS)
-        self.assertEqual({'R3', 'R4', 'R8', 'R12', 'R13'}, {p.split()[0] for p in old})
+        before = copy.deepcopy(FROST_OLD)
+        before['emitters'] = [e for e in before['emitters'] if e['prefix'] != 'gate_brazier']         # F05-T02: ice stands there now, the emitter would only add an R2 (no such landmark) that has nothing to do with the old mix
+        old = wm.check('frostfire_run', world=before, sounds=SOUNDS, assets=ASSETS)
+        self.assertEqual({'R3', 'R4', 'R10', 'R12', 'R13'}, {p.split()[0] for p in old})       # R8 (the start stand heard in Valhalla) went with F05-T04: the Thermal Hall ends 64 m before it. R10 only since SOUND-01: the new wind bed is stronger in the middle and masks a layer of the OLD profile
         self.assertEqual(4, len([p for p in old if p.startswith('R3')]))
         self.assertEqual(8, len([p for p in old if p.startswith('R12')]), 'the wind layers that ran at one level, in six zones')
 
@@ -969,7 +974,10 @@ class FrostProfile(unittest.TestCase):
         self.assertGreater(before['fang'], -34, 'the old wind lifted 2.2 times: 4.4 dB under the engine loop')
         for zone in ('start', 'fang', 'split', 'valhalla'):
             self.assertLess(peaks[zone], before[zone] - 2.0, zone)
-            self.assertGreater(peaks[zone], -38.6, '%s: a gust in the blizzard is still above the quiet beds of the hot zones' % zone)
+            # F05-T01: the six steam vents of the Collapse stood in the infield of the start by mistake and their hiss was 1.5 dB of its bed; the mix itself is as the owner approved it
+            # F05-T02: the crackle of the gate brazier went with the brazier. This sum counts every emitter at its foot; the brazier stood 26 m beside the road with a radius of 30 m, a kart at the edge heard it 30 dB lower
+            floor = -39.5 if zone == 'start' else -38.6
+            self.assertGreater(peaks[zone], floor, '%s: a gust in the blizzard is still above the quiet beds of the hot zones' % zone)
         self.assertEqual(.35, world['wind_lift'])
 
     def test_the_hazard_accents_and_the_crowd_are_clean(self):
@@ -977,8 +985,8 @@ class FrostProfile(unittest.TestCase):
         self.assertEqual(['mw_spark_zap'], world['accents']['fang'])
         self.assertNotIn('mw_steam_vent', world['accents']['collapse'])
         self.assertEqual(['mw_structure_creak'], world['accents']['rift'])
-        stand = [e for e in world['emitters'] if e['prefix'] == 'start_stand'][0]
-        self.assertEqual(34, stand['radius'], 'the closest node of Valhalla is 35 m from the start stand')
+        stand = [e for e in world['emitters'] if e['prefix'] == 'thermal_hall'][0]
+        self.assertEqual(34, stand['radius'], 'the closest node of Valhalla is more than 34 m from the Thermal Hall')
         self.assertEqual({}, {z: loops for z, loops in ((z, wm.crowd_loops(world, self.TRACK, z, SOUNDS)) for z in world['zones']) if len(loops) > 1})
 
     def test_the_beds_in_the_dry_stay_under_the_cap_and_close_to_what_they_were(self):

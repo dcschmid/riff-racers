@@ -28,9 +28,10 @@ vmath = {
     rad = math.rad,
 }
 local Q = {__mul = function() return setmetatable({}, getmetatable(vmath.quat_rotation_x(0))) end}
-vmath.quat_rotation_x = function() return setmetatable({}, Q) end
+vmath.quat_rotation_x = function() return setmetatable({x = 0, y = 0, z = 0, w = 1}, Q) end
 vmath.quat_rotation_y = vmath.quat_rotation_x
 vmath.quat_rotation_z = vmath.quat_rotation_x
+vmath.quat = function() return {x = 0, y = 0, z = 0, w = 1} end
 msg = {url = function(_, id, c) return tostring(id) .. "#" .. tostring(c) end, post = function() end}
 factory = {create = function() return "go" end}
 model = {play_anim = function() end}

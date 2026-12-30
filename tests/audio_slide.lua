@@ -440,10 +440,10 @@ if not SKIP_REAL_LAP then
         for i=1,#session.karts do models[i]=slide.new();tyres_of[i]=racer_tyres.new();prev_level[i]=0 end
         session.tyres=tyres_of
         local tstate=tyre_audio.new(session)
-        local chirp_times={}
+        local chirp_times,opponent_times={},{}
         local real_sfx,real_world=audio.play_sfx,audio.play_world
         audio.play_sfx=function(sid,o) if sid=="tyre_lockup" then chirp_times[#chirp_times+1]=session.race.elapsed end;return real_sfx(sid,o) end
-        audio.play_world=function(sid,o) if sid=="tyre_lockup" then chirp_times[#chirp_times+1]=session.race.elapsed end;return real_world(sid,o) end
+        audio.play_world=function(sid,o) if sid=="tyre_lockup" then chirp_times[#chirp_times+1]=session.race.elapsed;opponent_times[#opponent_times+1]=session.race.elapsed end;return real_world(sid,o) end
         local raced=0
         for _=1,75*60 do
             runtime.step(session,nil,DT,true)
@@ -464,11 +464,15 @@ if not SKIP_REAL_LAP then
             end
         end
         audio.play_sfx,audio.play_world=real_sfx,real_world
-        local burst=0
-        for i=1,#chirp_times do local n=0 for j=i,#chirp_times do if chirp_times[j]-chirp_times[i]<=1 then n=n+1 end end if n>burst then burst=n end end
+        local function most_in_a_second(times,window) local most=0 for i=1,#times do local n=0 for j=i,#times do if times[j]-times[i]<window then n=n+1 end end if n>most then most=n end end return most end
+        local burst,opponents_burst=most_in_a_second(chirp_times,1+1e-6),most_in_a_second(opponent_times,tyre_audio.CHIRP_WINDOW-1e-6)   -- the opponents in the budget's own window (tyres.lua drops a chirp once it is a window old)
         if TRACE then print(string.format("%-17s FIELD 45 s: %d drift presses, %d wheel locks, chirps heard %d (held back %d), most chirps in one second %d, biggest level step %.3f",id,presses,locks,tstate.chirps_heard,tstate.chirps_held,burst,biggest)) end
         if presses>=1 then field_total.tracks_with_drifts=(field_total.tracks_with_drifts or 0)+1 end      -- S5-05: one 45 s trace of one track holds only a handful of presses (Cathedral: 2), so the per-track floor of 1 is a coin toss; the aggregate below carries it
-        check(burst<=1+tyre_audio.CHIRP_BUDGET,id..": no more than the own chirp and the budget of the opponents in any second ("..burst..")")
+        -- Sprint 6 I01-T16: the budget holds back the opponents only; the own kart's chirp is never held back (game/core/audio/tyres.lua), and a kart that locks, lets go
+        -- and locks again inside a second chirps twice (Iron Chorus, the Hot Grates: slot 1 at 42.65 s and 43.38 s, two opponents in between). The opponents alone keep the budget;
+        -- with the own kart's chirps on top, a second never holds more than two of its own plus the budget.
+        check(opponents_burst<=tyre_audio.CHIRP_BUDGET,id..": the opponents' chirps keep their budget in any second ("..opponents_burst..")")
+        check(burst<=2+tyre_audio.CHIRP_BUDGET,id..": no more than two own chirps and the budget of the opponents in any second ("..burst..")")
         check(biggest<=.14,id..": the field's models never step by more than a swell allows ("..biggest..")")
         check(tyre_audio.count(tstate)<=2+tyre_audio.OPPONENTS,id..": at most the own two tyre loops and the nearest opponents' squeal at the end ("..tyre_audio.count(tstate)..")")
         field_total.presses=field_total.presses+presses;field_total.locks=field_total.locks+locks

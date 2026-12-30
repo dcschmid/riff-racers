@@ -74,8 +74,8 @@ invocations are serialized; stop editing build/game files during a build.
 
 ```text
 dist/<channel>/<version>/
-  linux/RiffRacers/       # ./riff-racers, combined + OpenGL rescue engines, lib/
-  windows/RiffRacers/     # RiffRacers.exe, Vulkan loader and game/runtime files
+  linux/RiffchargedRacing/    # ./riffcharged-racing, combined + OpenGL rescue engines, lib/
+  windows/RiffchargedRacing/  # RiffchargedRacing.exe, Vulkan loader and game/runtime files
   html5/                 # index.html, WASM/JS and archive chunks
   packages/              # release ZIPs
   checksums/SHA256SUMS.txt
@@ -83,16 +83,16 @@ dist/<channel>/<version>/
   reports/               # validation/build logs, Bob HTML/JSON, sizes.json
 ```
 
-Stable names are `RiffRacers-Demo-v0.1.0-Linux-x86_64.zip`,
-`RiffRacers-Demo-v0.1.0-Windows-x86_64.zip` and
-`RiffRacers-Demo-v0.1.0-HTML5.zip`. Beta/dev add `-beta`/`-dev` after the version.
-Desktop ZIPs contain `RiffRacers/`; web ZIPs contain `index.html` at their root.
+Stable names are `RiffchargedRacing-Alpha-v0.1.0-Linux-x86_64.zip`,
+`RiffchargedRacing-Alpha-v0.1.0-Windows-x86_64.zip` and
+`RiffchargedRacing-Alpha-v0.1.0-HTML5.zip`. Beta/dev add `-beta`/`-dev` after the version.
+Desktop ZIPs contain `RiffchargedRacing/`; web ZIPs contain `index.html` at their root.
 All generated builds, downloads, QA evidence and distributions are ignored by Git.
 
 ```sh
 (cd dist/stable/0.1.0 && sha256sum -c checksums/SHA256SUMS.txt)
-unzip dist/stable/0.1.0/packages/RiffRacers-Demo-v0.1.0-Linux-x86_64.zip -d /tmp/riff-demo
-/tmp/riff-demo/RiffRacers/riff-racers
+unzip dist/stable/0.1.0/packages/RiffchargedRacing-Alpha-v0.1.0-Linux-x86_64.zip -d /tmp/riff-demo
+/tmp/riff-demo/RiffchargedRacing/riffcharged-racing
 python3 -m http.server 8000 --directory dist/stable/0.1.0/html5
 # Open http://localhost:8000/; click inside the game to start audio.
 ```
@@ -133,16 +133,18 @@ Evidence and open blockers: [alpha/ALPHA-06.md](releases/alpha/ALPHA-06.md), [al
 
 ```sh
 git status --short                      # must be empty: a dirty tree is recorded as dirty=true
-rm -rf dist/beta/0.1.0-alpha.1          # a new commit needs a clean output folder (a platform build refuses a manifest of another commit)
-./scripts/build-release.sh 0.1.0-alpha.1 beta linux   --distribution itch --rc 1
-./scripts/build-release.sh 0.1.0-alpha.1 beta windows --distribution itch --rc 1   # same commit; reuses the validation PASS of the same tree
-(cd dist/beta/0.1.0-alpha.1 && sha256sum -c checksums/SHA256SUMS.txt)
-B=dist/beta/0.1.0-alpha.1
-python3 tools/release/license_audit.py --out <evidence-dir> --bundle $B/linux/RiffRacers --bundle $B/windows/RiffRacers \
+rm -rf dist/beta/0.3.0-alpha.1          # a new commit needs a clean output folder (a platform build refuses a manifest of another commit)
+./scripts/build-release.sh 0.3.0-alpha.1 beta linux   --distribution itch --rc 1
+./scripts/build-release.sh 0.3.0-alpha.1 beta windows --distribution itch --rc 1   # same commit; reuses the validation PASS of the same tree
+(cd dist/beta/0.3.0-alpha.1 && sha256sum -c checksums/SHA256SUMS.txt)
+B=dist/beta/0.3.0-alpha.1
+python3 tools/release/license_audit.py --out <evidence-dir> --bundle $B/linux/RiffchargedRacing --bundle $B/windows/RiffchargedRacing \
     --bob-report $B/reports/linux-bob.json --bob-report $B/reports/windows-bob.json
 ```
 
-ZIPs: `RiffRacers-Alpha-v0.1.0-alpha.1-beta-{Linux,Windows}-x86_64.zip` in `dist/beta/0.1.0-alpha.1/packages/`.
+ZIPs: `RiffchargedRacing-Alpha-v0.3.0-alpha.1-beta-{Linux,Windows}-x86_64.zip` in `dist/beta/0.3.0-alpha.1/packages/`.
+The two alphas before the rename are called `RiffRacers-Alpha-v…` ([rebranding](rebranding-riffcharged.md)). `build.py` empties
+`dist/<channel>/<version>`: never build a version again whose published files lie there.
 After building: unpack each ZIP into a fresh folder (with a space in the path), compare every file with
 `package-files.json`, search the bundles for secrets/personal data, run the Linux bundle with real key presses
 (XTest under `gamescope --backend headless`; `gamescopectl screenshot` takes real pictures there) and quit through the

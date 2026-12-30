@@ -1,4 +1,4 @@
--- Cathedral Circuit (track id cathedral_of_ash): the layout contract, the Cloister Cut, the two twin-ramp jumps, their recoveries and a bot lap.
+-- Cathedral Circuit (track id cathedral_of_ash): the layout contract, the Cloister Cut (display name CRYPT PASSAGE), the two twin-ramp jumps, their recoveries and a bot lap.
 -- Registry-wide invariants live in tests/tracks.lua; the Broken Gallery has tests/cathedral_cuts.lua, the pit lane tests/cathedral_pit.lua and tests/cathedral_exploit.lua.
 -- Pure Lua on the lap harness's analytic ground; the real-engine confirmation is ./tools/defold smoke / lap-probe / cut-probe --track cathedral_of_ash.
 -- Everything is coupled to the track's named marks and ids, never to node numbers, so a retuned layout moves the assertions with it.
@@ -59,6 +59,32 @@ for i=1,#cloister.points-1 do alt=alt+math.sqrt((cloister.points[i+1].x-cloister
 check(alt<main*.85 and alt>main*.5,'the cut is a real but not absurd shortcut ('..string.format('%.0f vs %.0f',alt,main)..' m)')
 check(cloister.ai_info and cloister.ai_info.gain>=.8 and cloister.ai_info.gain<=3,'the expected time gain is about one to two seconds ('..string.format('%.2f',cloister.ai_info.gain)..' s)')
 for _,p in ipairs(cloister.points) do check(math.abs(p.y-points[cloister.node].y)<.01,'the corridor stays at the ring level') end
+-- Sprint 6 C03-T05, CRYPT PASSAGE: it was a free bonus (a nearly straight line 6 m wide, a wall counted from 6.5 m/s). It is a narrow S now: the name, 5.4 m at most, a wall touch from about
+-- 4 m/s, the AI's line slips reach it, kinks of at most 22 degrees (the engine bot hit the wall at 24 in the Foundry Lane), turning both ways by 12+ degrees, a merge on the outer lane.
+check(cloister.name=='CRYPT PASSAGE' and cloister.label=='CRYPT PASSAGE','the Cloister Cut shows the name CRYPT PASSAGE (the id stays cloister_cut)')
+check(cloister.width<=5.4,'the passage is at most 5.4 m wide ('..cloister.width..')')
+check(cloister.wall_penalty.min_severity<=4.5 and cloister.wall_penalty.speed_factor>=.4,'a wall touch from about 4 m/s counts and costs speed')
+check((cloister.ai_line_mistakes or 0)>0,'the AI line slips reach the passage')
+check(cloister.exit_strength*cloister.exit_duration>=9,'only a clean run earns the exit boost, and it is pad-sized ('..cloister.exit_strength..' m/s for '..cloister.exit_duration..' s)')
+do
+    local cp=cloister.points
+    local head={}
+    for i=1,#cp-1 do head[i]=util.atan2(cp[i+1].x-cp[i].x,cp[i+1].z-cp[i].z) end
+    local function wrap(a) return util.atan2(math.sin(a),math.cos(a)) end
+    local chord=util.atan2(cp[#cp].x-cp[1].x,cp[#cp].z-cp[1].z)
+    local lo,hi,worst=0,0,0
+    for i=1,#head do local rel=math.deg(wrap(head[i]-chord)); lo=math.min(lo,rel); hi=math.max(hi,rel) end
+    for i=1,#head-1 do worst=math.max(worst,math.abs(math.deg(wrap(head[i+1]-head[i])))) end
+    check(hi>12 and lo<-12,string.format('the passage is an S that turns both ways (%.0f / %.0f degrees against the chord)',lo,hi))
+    check(worst<=22,string.format('no kink sharper than 22 degrees (%.1f)',worst))
+    -- C03-T15: the passage comes back on the outside of a bend. It rejoins on the outer lane, parallel to the road (it ran straight to the centre, across the lane of the road karts).
+    for i=#cp-1,#cp do
+        local node=query.nearest(track,cp[i].x,cp[i].z,cp[i].y)
+        local q=points[node]
+        local lateral=(cp[i].x-q.x)*math.cos(q.yaw)-(cp[i].z-q.z)*math.sin(q.yaw)
+        check(lateral>=4.2 and lateral<=(q.width or track.width)/2-1.2,string.format('merge point %d lies on the outer lane (%.1f m right of the centre)',i,lateral))
+    end
+end
 local env=harness.environment(track)
 local function freeze_field(s) for i=2,#s.karts do s.race.drivers[i].finished=true; s.karts[i].x,s.karts[i].z=3000+i*20,3000 end end
 local function follow(s,k,line,speed,ticks,on_tick)
@@ -157,7 +183,45 @@ local function check_pair(prefix,node_mark,flat_before)
     return normal,risk
 end
 local gap_normal,gap_risk=check_pair('gap','gap_ramp',3)
+-- Sprint 6 C03-T07: the Ruin Gap is the J1 jump VAULT LEAP (ids and ramp data stay). Its name board is scenery on the portal in front of the ramps (geometry in tests/test_vault_leap.py):
+-- one landmark, no collision box, and the jump itself is the same twin ramp with a continuous road beside and behind it.
+do
+    local boards,gates=0,0
+    for _,l in ipairs(track.landmarks) do
+        if l.id=='jump_board_1' then
+            boards=boards+1
+            check(l.asset:find('cath-vault-leap.glb',1,true) and not l.collision_boxes,'the Vault Leap board is scenery: the ramps and the road are the only obstacles')
+        elseif l.id=='jump_gate_1' then gates=gates+1 end
+    end
+    check(boards==1 and gates==1,'one Vault Leap board hangs on the one portal in front of the Ruin Gap ('..boards..' boards, '..gates..' portals)')
+    -- Sprint 6 C03-T07: J1 has its own stone lintel, the Bell Tower keeps the timber one; the two landing zones are painted flat on the deck (scenery, no collision)
+    local lintels,marks={},0
+    for _,l in ipairs(track.landmarks) do
+        if l.id:find('^jump_gate_') then lintels[l.id]=l.asset:match('[^/]+$') end
+        if l.id:find('^landing_mark') then
+            marks=marks+1
+            check((l.asset:find('cath-landing-perfect.glb',1,true) or l.asset:find('cath-landing-clean.glb',1,true)) and not l.collision_boxes,'a landing mark is paint: no collision box')
+        end
+    end
+    check(lintels.jump_gate_1=='cath-vault-beam.glb' and lintels.jump_gate_2=='cath-bell-beam.glb','the Vault Leap portal is the stone lintel, the Bell Tower portal keeps the timber one')
+    check(marks==4,'both landing zones of the Ruin Gap and both of the Bell Tower Jump are painted ('..marks..' marks)')
+    check(gap_normal.offset==-5.0 and gap_risk.offset==5.5 and gap_normal.impulse==7.8 and gap_risk.impulse==10.8,'the Vault Leap ramps keep their lanes and impulses (the pass dressed the jump, it did not retune it)')
+end
 local bell_normal,bell_risk=check_pair('bell','jump_ramp',3)
+-- Sprint 6 C03-T08: the Bell Tower Jump is the J2 jump GALLERY STEP (ids and ramp data stay). Its name board is scenery on the portal in front of the ramps (geometry in tests/test_gallery_step.py): one landmark,
+-- no collision box, a separate jump (not at the Ruin Gap), and the same twin ramp with a continuous road beside and behind it.
+do
+    local boards=0
+    for _,l in ipairs(track.landmarks) do
+        if l.id=='jump_board_2' then
+            boards=boards+1
+            check(l.asset:find('cath-gallery-step.glb',1,true) and not l.collision_boxes,'the Gallery Step board is scenery: the ramps and the road are the only obstacles')
+        end
+    end
+    check(boards==1,'one Gallery Step board hangs on the portal in front of the Bell Tower Jump ('..boards..' boards)')
+    check(bell_normal.offset==5.0 and bell_risk.offset==-5.5 and bell_normal.impulse==8.0 and bell_risk.impulse==11.2,'the Gallery Step ramps keep their lanes and impulses (the pass dressed the jump, it did not retune it)')
+    check(marks.jump_ramp-marks.gap_ramp>=20,'Gallery Step is a separate jump, '..(marks.jump_ramp-marks.gap_ramp)..' nodes behind Vault Leap')
+end
 local function jump_trial(r,speed)
     local s=runtime.new(world,track,env)
     manager.start(s.race); manager.step(s.race,3.1)
@@ -222,13 +286,14 @@ for _,kind in ipairs({'gap_landing','bell_landing','cloister_mid','gallery_mid',
     check(query.surface(track,k.x,k.z,k.y)=='road','the '..kind..' recovery lands on the road')
 end
 
--- The traps (cathedral_hazards.py): two rockfalls in the north transept, a pair of gargoyle jets in the south transept and the bell pendulum after the Ruin Gap. Few, spread over the lap,
--- clear of every gate and every respawn, and each on the beat grid of the music (a whole number of beats of 74 BPM).
+-- The traps (cathedral_hazards.py): two rockfalls in the north transept, a pair of gargoyle jets in the south transept, the bell pendulum after the Ruin Gap and (Sprint 6 C03-T10) two banks of stage fog
+-- on the outside of two bends of the ruined gallery (tests/cathedral_fog.lua) and (Sprint 6 C03-T11) the Organ Shutters, a pair of gates that close together on one node of the west run
+-- (tests/cathedral_shutters.lua) and (Sprint 6 C03-T12) Stone Drips, a field of wet flagstones on the inside of the last bend (tests/cathedral_drips.lua). Few, spread over the lap, clear of every gate and every respawn, and each on the beat grid of the music (a whole number of beats of 74 BPM).
 do
     local hazards,kinds=track.timed_hazards,{}
-    check(#hazards==5,'five hazards, not a trap course ('..#hazards..')')
+    check(#hazards==10,'ten hazards, not a trap course ('..#hazards..')')
     for _,h in ipairs(hazards) do kinds[h.kind]=(kinds[h.kind] or 0)+1 end
-    check(kinds.press==2 and kinds.piston==2 and kinds.swing==1,'two rockfalls, two gargoyle jets, one pendulum')
+    check(kinds.press==2 and kinds.piston==2 and kinds.swing==1 and kinds.grate==3 and kinds.gate==2,'two rockfalls, two gargoyle jets, one pendulum, two fog banks and the stone drips, two organ shutters')
     local beat=60/world.music.bpm
     for _,h in ipairs(hazards) do
         local cycles=h.period/beat
@@ -241,7 +306,23 @@ do
     end
     local sections={}
     for _,h in ipairs(hazards) do local z=track.art_zones[1]; for _,zone in ipairs(track.art_zones) do if zone.nodes[1]<=h.node and h.node<=zone.nodes[2] then z=zone end end; sections[z.id]=true end
-    check(sections.north_transept and sections.south_transept and sections.bell_tower and not sections.grand_apse and not sections.final_nave,'the traps sit in the transepts and the bell tower, not in the apse or the finale')
+    check(sections.north_transept and sections.south_transept and sections.ruined_gallery and sections.bell_tower and not sections.grand_apse,'the traps sit in the transepts, the ruined gallery and the bell tower, not in the apse')
+    -- Sprint 6 C03-T11: the west run of the final nave is the one long straight of the lap with nothing on it, and the home of the Organ Shutters (the old rule "not in the finale" kept the finale a race:
+    -- it still is one, the pair stands 13 nodes before the pit entry and the finale chicane). Sprint 6 C03-T12: the package "Streckenabschluss" puts the fourth hazard on the last bend (the apex, a field the
+    -- racing line can leave); the pit, its entry and the finale chicane stay free of traps
+    local last
+    for _,h in ipairs(hazards) do
+        if h.kind=='gate' then sections.shutters=true;check(h.node>=track.pitlane.entry_node-20 and h.node<=track.pitlane.entry_node-10,h.id..' stands 10-20 nodes before the pit entry');last=h.node end
+    end
+    check(sections.shutters and sections.final_nave,'the Organ Shutters stand on the west run of the final nave')
+    for _,h in ipairs(hazards) do if h.node>=track.marks.jump_landing then check(h.kind=='gate' or h.id=='stone_drips','the only traps after the Bell Tower Jump are the Organ Shutters and Stone Drips ('..h.id..')') end end
+    check(last and last<track.marks.finale_chicane-20,'the finale chicane and the pit stay free of traps')
+    for _,h in ipairs(hazards) do
+        if h.id=='stone_drips' then
+            local zone=track.art_zones[#track.art_zones-1]
+            check(zone.id=='final_nave' and h.node>track.marks.finale_chicane+5 and h.node<=zone.nodes[2]-5,'Stone Drips lie on the last bend of the final nave, after the finale chicane and clear of the start straight')
+        end
+    end
 end
 
 -- The stone ramps have solid cheeks inside the plank edges: a driver that does not take a ramp is moved to the free strip beside the planks (nav.ramp_lane), from well before it,

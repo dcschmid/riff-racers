@@ -1,0 +1,322 @@
+[
+ {
+  "scene": "grid",
+  "track": "iron_chorus",
+  "arm": "perf",
+  "dumps": [
+   [
+    "countdown",
+    0.0,
+    195.0,
+    4467345.0
+   ],
+   [
+    "countdown",
+    0.0,
+    195.0,
+    4467345.0
+   ],
+   [
+    "countdown",
+    0.0,
+    195.0,
+    4467345.0
+   ],
+   [
+    "countdown",
+    0.0,
+    195.0,
+    4467345.0
+   ]
+  ],
+  "GOInstances": 2025.0
+ },
+ {
+  "scene": "crowd",
+  "track": "iron_chorus",
+  "arm": "perf",
+  "dumps": [
+   [
+    "racing",
+    4.833,
+    95.0,
+    1824903.0
+   ],
+   [
+    "racing",
+    5.367,
+    95.0,
+    1824903.0
+   ],
+   [
+    "racing",
+    5.9,
+    95.0,
+    1824903.0
+   ],
+   [
+    "racing",
+    6.433,
+    95.0,
+    1824903.0
+   ]
+  ],
+  "GOInstances": 2025.0
+ },
+ {
+  "scene": "grid",
+  "track": "razorline_riot",
+  "arm": "perf",
+  "dumps": [
+   [
+    "countdown",
+    0.0,
+    168.0,
+    4090830.0
+   ],
+   [
+    "countdown",
+    0.0,
+    168.0,
+    4090830.0
+   ],
+   [
+    "countdown",
+    0.0,
+    168.0,
+    4090830.0
+   ],
+   [
+    "countdown",
+    0.0,
+    168.0,
+    4090830.0
+   ]
+  ],
+  "GOInstances": 2092.0
+ },
+ {
+  "scene": "crowd",
+  "track": "razorline_riot",
+  "arm": "perf",
+  "dumps": [
+   [
+    "racing",
+    3.9,
+    128.0,
+    3789291.0
+   ],
+   [
+    "racing",
+    4.233,
+    128.0,
+    3789291.0
+   ],
+   [
+    "racing",
+    4.6,
+    128.0,
+    3789291.0
+   ],
+   [
+    "racing",
+    4.933,
+    128.0,
+    3789291.0
+   ]
+  ],
+  "GOInstances": 2092.0
+ },
+ {
+  "scene": "grid",
+  "track": "cathedral_of_ash",
+  "arm": "perf",
+  "dumps": [
+   [
+    "countdown",
+    0.0,
+    173.0,
+    1544346.0
+   ],
+   [
+    "countdown",
+    0.0,
+    173.0,
+    1544346.0
+   ],
+   [
+    "countdown",
+    0.0,
+    173.0,
+    1544346.0
+   ],
+   [
+    "countdown",
+    0.0,
+    173.0,
+    1544346.0
+   ]
+  ],
+  "GOInstances": 2125.0
+ },
+ {
+  "scene": "crowd",
+  "track": "cathedral_of_ash",
+  "arm": "perf",
+  "dumps": [
+   [
+    "racing",
+    5.3,
+    157.0,
+    1286628.0
+   ],
+   [
+    "racing",
+    5.867,
+    157.0,
+    1286628.0
+   ],
+   [
+    "racing",
+    6.5,
+    157.0,
+    1286628.0
+   ],
+   [
+    "racing",
+    7.133,
+    157.0,
+    1286628.0
+   ]
+  ],
+  "GOInstances": 2125.0
+ },
+ {
+  "scene": "grid",
+  "track": "machine_reign",
+  "arm": "perf",
+  "dumps": [
+   [
+    "countdown",
+    0.0,
+    126.0,
+    1112706.0
+   ],
+   [
+    "countdown",
+    0.0,
+    126.0,
+    1112706.0
+   ],
+   [
+    "countdown",
+    0.0,
+    126.0,
+    1112706.0
+   ],
+   [
+    "countdown",
+    0.0,
+    126.0,
+    1112706.0
+   ]
+  ],
+  "GOInstances": 1823.0
+ },
+ {
+  "scene": "crowd",
+  "track": "machine_reign",
+  "arm": "perf",
+  "dumps": [
+   [
+    "racing",
+    4.867,
+    236.0,
+    1701312.0
+   ],
+   [
+    "racing",
+    5.367,
+    236.0,
+    1701312.0
+   ],
+   [
+    "racing",
+    6.0,
+    236.0,
+    1701312.0
+   ],
+   [
+    "racing",
+    6.567,
+    236.0,
+    1701312.0
+   ]
+  ],
+  "GOInstances": 1823.0
+ },
+ {
+  "scene": "grid",
+  "track": "frostfire_run",
+  "arm": "perf",
+  "dumps": [
+   [
+    "countdown",
+    0.0,
+    121.0,
+    880497.0
+   ],
+   [
+    "countdown",
+    0.0,
+    121.0,
+    880497.0
+   ],
+   [
+    "countdown",
+    0.0,
+    121.0,
+    880497.0
+   ],
+   [
+    "countdown",
+    0.0,
+    121.0,
+    880497.0
+   ]
+  ],
+  "GOInstances": 2123.0
+ },
+ {
+  "scene": "crowd",
+  "track": "frostfire_run",
+  "arm": "perf",
+  "dumps": [
+   [
+    "racing",
+    5.6,
+    136.0,
+    1347174.0
+   ],
+   [
+    "racing",
+    6.3,
+    136.0,
+    1347174.0
+   ],
+   [
+    "racing",
+    6.967,
+    136.0,
+    1347174.0
+   ],
+   [
+    "racing",
+    7.633,
+    136.0,
+    1347174.0
+   ]
+  ],
+  "GOInstances": 2123.0
+ }
+]

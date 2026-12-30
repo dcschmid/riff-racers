@@ -3,6 +3,9 @@ local tuning=require "game.core.kart.tuning"
 local controller=require "game.core.kart.controller"
 local events=require "game.core.audio.events"
 local M={}
+-- Metres one contact moves a kart in one step at most. Karts that meet on the road overlap by less than 0.2 m a step; only a kart that comes down on
+-- top of another one (their heights suddenly meet) overlaps it wholly, and used to throw it aside by up to 0.85 m in a single step. It now slides off within a few steps.
+local PUSH=0.30
 function M.step(session)
     for i=1,#session.karts-1 do
         for j=i+1,#session.karts do
@@ -19,6 +22,7 @@ function M.step(session)
                 local closing=math.max(0,-(a.vx-b.vx)*nx-(a.vz-b.vz)*nz)
                 local contact_id="kart:"..i..":"..j
                 local wa,wb=session.profiles[i].weight,session.profiles[j].weight
+                depth=math.min(depth,PUSH*(wa+wb)/math.max(wa,wb))          -- the lighter kart moves furthest; the weight ratio stays exact
                 events.emit(session.bus,"significant_collision",{driver_id=i,other_id=j,kind="kart",contact_id=contact_id,impact_speed=closing,severity=math.max(0,-a.vx*nx-a.vz*nz)})
                 events.emit(session.bus,"significant_collision",{driver_id=j,other_id=i,kind="kart",contact_id=contact_id,impact_speed=closing,severity=math.max(0,b.vx*nx+b.vz*nz)})
                 controller.contact(a,nx,nz,depth*wb/(wa+wb),tuning)
