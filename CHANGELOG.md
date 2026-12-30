@@ -2,12 +2,14 @@
 
 Human-written release notes. Versions identify application builds; save schemas
 are documented separately. Published so far, on itch.io: `0.1.0-alpha.1` (2026-11-30,
-Linux and Windows) and `0.2.0-alpha.1` (2026-12-06, also macOS, untested on a Mac).
+Linux and Windows), `0.2.0-alpha.1` (2026-12-06, also macOS, untested on a Mac) and
+`0.3.0-alpha.1` (2026-12-30, Windows and macOS builds not started).
 
-## 0.3.0-alpha.1 — not released yet (Sprint 6, Track Engineering, and the new name)
+## 0.3.0-alpha.1 — published 2026-12-30 (Sprint 6, Track Engineering, and the new name)
 
 The five tracks of World 1 were rebuilt from the inside, nothing new in World 2. State, open defects and the way back:
-[release-gate.md](docs/engineering/track-engineering-sprint-6/release-gate.md). The version number was decided on 2026-12-30.
+[release-gate.md](docs/engineering/track-engineering-sprint-6/release-gate.md). Build and upload:
+[docs/releases/0.3.0-alpha.1](docs/releases/0.3.0-alpha.1/README.md).
 
 ### Added
 

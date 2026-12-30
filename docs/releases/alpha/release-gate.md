@@ -40,3 +40,13 @@ Stand 2026-11-30, finaler Kandidat gebaut und geprüft. Spalte **Status** = Stan
 **Entwicklerfreigabe:** Daniel Schmid (BrimFrame, `dcschmid`), **2026-12-06**, erteilt im Chat auf die ausdrückliche Frage, ob `0.2.0-alpha.1` öffentlich nach `brimframe/riff-racers` auf `windows`, `linux`, `macos-arm64` und `macos-intel` gepusht, im Gate neu eingetragen und die Probe auf der nicht vorhandenen Testseite erlassen werden soll (die Kanäle gehen sofort sichtbar online, ohne `--hidden`, ungetestet und ohne Apple-Signatur): „ja mach das“.
 
 **Ausdrücklich übernommene Abweichungen:** keine Probe auf der Testseite (`riff-racers-upload-test` antwortet bei butler `invalid game`); die zwei macOS-Kanäle sind **nicht auf einem Mac getestet** (S5U-09, Testblatt offen) und nicht signiert; Windows nur unter Wine geprüft (S5U-10).
+
+## Nachtrag 2026-12-30: Freigabe für `0.3.0-alpha.1` (Sprint 6 und der neue Name Riffcharged Racing)
+
+**Entscheidung: GO** für `0.3.0-alpha.1`, Commit `d3caa61a29afa3927fdc49a54b17726d1c4e68f0`, vier ZIPs ([RC-Manifest](../0.3.0-alpha.1/rc-manifest.json) `frozen`, `rc_manifest verify` PASS): Windows `db3fdce5ddc570951efc61230761a3891124ed7c08fd04e7669b9b51991325fa`, Linux `465d574ed232a2b128acc06050966693ebb25b671b3553c5974aeef6107acc86`, macOS Apple Silicon `bb305bf531eb18589bf3fab1cd21ff568b996a03e8774e0d3c8cdd8c13e2009f`, macOS Intel `100597ef6089d0c7ec0fea06f55dbc323c6f2d7f1626eeec0bd96b90a9575154`.
+
+**Entwicklerfreigabe:** Daniel Schmid (BrimFrame, `dcschmid`), **2026-12-30**, erteilt im Chat, wörtlich: „ja commiten und pushen und auch bei itch.io hochladen“. Auf die Frage, ob alle vier Pakete ohne Probe öffentlich nach `brimframe/riffcharged-racing` gehen sollen (sofort sichtbar, Windows und macOS nie gestartet, Mac-Apps nicht signiert), Auswahl: „Ohne Probe, alle vier“. Auf die Frage nach den fünf neuen Geräuschen aus CC0-Aufnahmen, Auswahl: „Freigeben“.
+
+**Ausdrücklich übernommene Abweichungen:** keine Probe auf der Testseite (`riff-racers-upload-test` antwortet bei butler `invalid game`); das Windows-Paket und beide macOS-Apps wurden **nie gestartet**, die Apps sind nicht signiert; 15 Geräusche stehen auf `REVIEW` (10 am 2026-11-30 freigegeben, neu `grate_hiss`, `grate_sizzle`, `grate_warm`, `gust_blow`, `gust_rise`); die offenen Fehler D-01 und D-04 bis D-14 des [Sprint-6-Gates](../../engineering/track-engineering-sprint-6/release-gate.md) (kein P0, kein P1).
+
+Das RC-Manifest wurde in einem sauberen Auszug des Bau-Commits erstellt: der Branch stand schon einen Commit weiter (`563c1917`, nur eine Zeile in `.gitignore`).
