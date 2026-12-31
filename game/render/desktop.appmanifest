@@ -1,5 +1,6 @@
 # Generated from the graphics choices in Defold 1.13.2's app_manifest.clj.
 # Keep the default OpenGL adapter; add Vulkan on Linux/Windows.
+# Windows with 1.14.2: DirectX 12 comes with the engine and starts first; OpenGL is no longer a default and has to be named.
 platforms:
   x86_64-linux:
     context:
@@ -9,8 +10,8 @@ platforms:
   x86_64-win32:
     context:
       excludeLibs: [libplatform]
-      libs: [libplatform_vulkan, libgraphics_vulkan, vulkan-1]
-      symbols: [GraphicsAdapterVulkan]
+      libs: [libplatform_vulkan, libgraphics_vulkan, vulkan-1, libgraphics]
+      symbols: [GraphicsAdapterVulkan, GraphicsAdapterOpenGL]
   x86_64-osx:
     context:
       libs: [graphics, platform, graphics_metal]

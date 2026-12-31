@@ -9,10 +9,9 @@ Bullet 3D. No physics, race rules, saves, assets or rendering framework were rep
 
 Defold is pinned to stable **1.14.2**, SHA `6e41e89fcfe6b560631b4387edbe3740c398f73c`
 (`tools/defold-version.json`). The contexts of `desktop.appmanifest` were derived from the 1.14.0
-editor sources and are unchanged. Defold 1.14.2 changed the engine defaults underneath them: Linux links
+editor sources; since 1.14.2 the Windows context also names OpenGL. Defold 1.14.2 changed the engine defaults underneath them: Linux links
 Vulkan and OpenGL by itself, Windows starts from DirectX 12. `opengl.appmanifest` therefore names the plain
-`platform` library now (without it the rescue engine does not link). **Open:** what the unchanged Windows
-contexts give with 1.14.2 (probably Vulkan and DirectX 12, no OpenGL) is not tested; the table still shows 1.14.1.
+`platform` library now (without it the rescue engine does not link), and Windows would have lost OpenGL without a word.
 `native_extension.app_manifest` in `game.project` points to
 `/game/render/desktop.appmanifest`. Its contexts follow the pinned editor's
 [official graphics choices](https://github.com/defold/defold/blob/1.14.0/editor/src/clj/editor/app_manifest.clj):
@@ -20,7 +19,7 @@ contexts give with 1.14.2 (probably Vulkan and DirectX 12, no OpenGL) is not tes
 | Target | Included adapters | Preference |
 | --- | --- | --- |
 | Linux x86-64 | Vulkan, OpenGL | Defold Vulkan preference, OpenGL fallback |
-| Windows x86-64 | Vulkan, OpenGL | Defold Vulkan preference; hardware QA pending |
+| Windows x86-64 | DirectX 12, Vulkan, OpenGL | In this order, by the engine itself; test on real Windows pending |
 | macOS Intel / Apple silicon | Metal, OpenGL | Native Metal configuration prepared; stability/build/GPU QA pending |
 | Android, iOS, HTML5 | Pinned engine defaults | No platform contexts overridden |
 
@@ -33,8 +32,10 @@ Builds are loose files since 1.14.2; only a bundle has a resource archive.
 Up to 1.14.1 the combined desktop engines linked the Vulkan loader, a startup dependency
 on `libvulkan.so.1` on Linux / `vulkan-1.dll` on Windows, even if OpenGL is selected. The Linux
 engine of 1.14.2 no longer does: without the library, or if Vulkan cannot open a window or create its
-context, it changes to OpenGL by itself, unless an interface was asked for by name. Windows was not checked.
-Tested matrix and commands: [linux-backends.md](engineering/defold-1.14.2/linux-backends.md).
+context, it changes to OpenGL by itself, unless an interface was asked for by name. The Windows engine still
+needs `vulkan-1.dll` to start (the package brings it) and changes from DirectX 12 to Vulkan to OpenGL by itself.
+Tested matrix and commands: [linux-backends.md](engineering/defold-1.14.2/linux-backends.md),
+[windows-backends.md](engineering/defold-1.14.2/windows-backends.md).
 The Linux bundle keeps a separate OpenGL executable, built with `opengl.appmanifest` and
 `tools/graphics-opengl.settings`, for what the engine does not notice: Vulkan by software. Future Windows
 packaging must also cover the missing-loader case; the Linux shell launcher is

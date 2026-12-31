@@ -6,6 +6,12 @@ Linux and Windows), `0.2.0-alpha.1` (2026-12-06, also macOS, untested on a Mac),
 `0.3.0-alpha.1` and `0.3.1-alpha.1` (both 2026-12-30) and `0.3.2-alpha` (2026-12-31). The Windows and
 macOS builds of the last three were never started.
 
+## Unreleased
+
+### Changed
+
+- The game now runs on Defold 1.14.2. The Windows version starts with DirectX 12 and changes to Vulkan or OpenGL by itself if that does not work. Not tested on real Windows yet.
+
 ## 0.3.2-alpha — published 2026-12-31 (new track pictures)
 
 Packages, checks and open points: [docs/releases/0.3.2-alpha](docs/releases/0.3.2-alpha/README.md).

@@ -4,6 +4,7 @@ import shutil
 import subprocess
 import hashlib
 import os
+import sys
 import fcntl
 from pathlib import Path
 
@@ -37,6 +38,18 @@ def engine(variant, compatibility=False):
         raise RuntimeError('Custom engine missing: ' + str(path))
     path.chmod(0o755)
     return path
+
+
+def bob_environment(platform):
+    """Bob 1.14.2 translates the Windows shaders with libdxcompiler.so. On Linux that library takes over the signals Java itself needs, and Bob died with a
+    segmentation fault in the middle of the build. libjsig, a part of the JDK, lets both have them."""
+    environment = dict(os.environ)
+    java = shutil.which('java')
+    if platform != 'x86_64-win32' or not sys.platform.startswith('linux') or not java: return environment
+    chaining = Path(java).resolve().parents[1] / 'lib/libjsig.so'
+    if chaining.is_file(): environment['LD_PRELOAD'] = ' '.join(filter(None, (str(chaining), environment.get('LD_PRELOAD'))))
+    else: print('WARN: ' + str(chaining) + ' is missing; Bob may crash while it builds the Windows shaders', flush=True)
+    return environment
 
 
 def build(cache, variant='debug', commands=(), compatibility=False, binary_output=None,
@@ -77,10 +90,10 @@ def build(cache, variant='debug', commands=(), compatibility=False, binary_outpu
         if log:
             with Path(log).open('w') as output:
                 output.write('COMMAND: ' + json.dumps(args) + '\n');output.flush()
-                result = subprocess.run(args, cwd=ROOT, stdout=output, stderr=subprocess.STDOUT)
+                result = subprocess.run(args, cwd=ROOT, stdout=output, stderr=subprocess.STDOUT, env=bob_environment(platform))
             if result.returncode:
                 raise RuntimeError('Bob failed; see ' + str(log) + '\n' + '\n'.join(Path(log).read_text().splitlines()[-18:]))
-        else: subprocess.run(args, cwd=ROOT, check=True)
+        else: subprocess.run(args, cwd=ROOT, check=True, env=bob_environment(platform))
     if platform != 'x86_64-linux': return
     if binary_output:
         executable=Path(binary_output)/'x86_64-linux/dmengine'

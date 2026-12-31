@@ -2,6 +2,7 @@
 
 Extensions and other dependencies: [dependencies.md](dependencies.md) (package 6.5.04).
 Vulkan and OpenGL on Linux: [linux-backends.md](linux-backends.md) (package 6.5.05).
+DirectX 12, Vulkan and OpenGL on Windows: [windows-backends.md](windows-backends.md) (package 6.5.06).
 
 ## Version lock
 
@@ -48,5 +49,5 @@ means going back to the commit before this change: the old pin downloads and che
 
 ## Open, for later packages
 
-- Windows: 1.14.2 starts from DirectX 12. What the unchanged `desktop.appmanifest` gives there is untested (6.5.06).
+- Windows: 1.14.2 starts from DirectX 12. Runs under Proton; a test on real Windows is still missing, no Windows release before it (6.5.06).
 - macOS untested (6.5.07).
