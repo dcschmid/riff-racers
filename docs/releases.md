@@ -133,16 +133,16 @@ Evidence and open blockers: [alpha/ALPHA-06.md](releases/alpha/ALPHA-06.md), [al
 
 ```sh
 git status --short                      # must be empty: a dirty tree is recorded as dirty=true
-rm -rf dist/beta/0.3.1-alpha.1          # a new commit needs a clean output folder (a platform build refuses a manifest of another commit)
-./scripts/build-release.sh 0.3.1-alpha.1 beta linux   --distribution itch --rc 1
-./scripts/build-release.sh 0.3.1-alpha.1 beta windows --distribution itch --rc 1   # same commit; reuses the validation PASS of the same tree
-(cd dist/beta/0.3.1-alpha.1 && sha256sum -c checksums/SHA256SUMS.txt)
-B=dist/beta/0.3.1-alpha.1
+rm -rf dist/beta/0.3.2-alpha            # a new commit needs a clean output folder (a platform build refuses a manifest of another commit)
+./scripts/build-release.sh 0.3.2-alpha beta linux   --distribution itch --rc 1
+./scripts/build-release.sh 0.3.2-alpha beta windows --distribution itch --rc 1   # same commit; reuses the validation PASS of the same tree
+(cd dist/beta/0.3.2-alpha && sha256sum -c checksums/SHA256SUMS.txt)
+B=dist/beta/0.3.2-alpha
 python3 tools/release/license_audit.py --out <evidence-dir> --bundle $B/linux/RiffchargedRacing --bundle $B/windows/RiffchargedRacing \
     --bob-report $B/reports/linux-bob.json --bob-report $B/reports/windows-bob.json
 ```
 
-ZIPs: `RiffchargedRacing-Alpha-v0.3.1-alpha.1-beta-{Linux,Windows}-x86_64.zip` in `dist/beta/0.3.1-alpha.1/packages/`.
+ZIPs: `RiffchargedRacing-Alpha-v0.3.2-alpha-beta-{Linux,Windows}-x86_64.zip` in `dist/beta/0.3.2-alpha/packages/`.
 The two alphas before the rename are called `RiffRacers-Alpha-v…` ([rebranding](rebranding-riffcharged.md)). `build.py` empties
 `dist/<channel>/<version>`: never build a version again whose published files lie there.
 After building: unpack each ZIP into a fresh folder (with a space in the path), compare every file with
