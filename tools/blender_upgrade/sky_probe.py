@@ -22,6 +22,9 @@ import time
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(REPO / "tools"))
+import defold_output  # noqa: E402
+
 BOB = Path(os.environ.get("DEFOLD_BOB", "/home/danielschmid/dev/github/riff-racers/.cache/defold/bob.jar"))
 CUBES = ["iron-day", "iron-night", "razorline-dusk", "cathedral-vault", "frostfire-dual", "thunder-storm"]
 VIEWS = ([(yaw, 0) for yaw in range(0, 360, 60)] + [(yaw, 35) for yaw in range(30, 360, 60)] + [(yaw, -35) for yaw in (0, 120, 240)]
@@ -156,7 +159,7 @@ def cmd_build(a):
     project = work / "project"
     write_project(project, a.profile, a.profile_file)
     t = time.perf_counter()
-    args = ["java", "-jar", str(BOB), "--root", str(project), "--platform", "x86_64-linux", "--variant", "debug", "--archive",
+    args = ["java", "-jar", str(BOB), "--root", str(project), "--platform", "x86_64-linux", "--variant", "debug",
             "--binary-output", str(project / "build/engine"), "--output", "build/out"]
     if a.profile:
         args += ["--texture-compression", "true"]
@@ -166,7 +169,7 @@ def cmd_build(a):
         sys.exit("bob failed:\n" + (r.stdout + r.stderr)[-2500:])
     sizes = {p.name: p.stat().st_size for p in (project / "build/out/game/render").glob("*.texturec")}
     report = {"name": a.name, "profile": a.profile, "bob_seconds": round(time.perf_counter() - t, 1), "texturec_bytes": sizes,
-              "archive_bytes": (project / "build/out/game.arcd").stat().st_size}
+              "archive_bytes": defold_output.size(project / "build/out")}
     (work / "build.json").write_text(json.dumps(report, indent=1))
     print(json.dumps(report, indent=1))
 

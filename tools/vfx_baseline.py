@@ -39,6 +39,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools'))
 from dev_lib.common import Blocked, Engine, ensure_private_netns, git, host_facts, sha256_file, write_json  # noqa: E402
 from dev_lib.capture_studio import screenshot  # noqa: E402
+import defold_output  # noqa: E402
 
 ENGINE = ROOT / 'build/engines/debug/combined/x86_64-linux/dmengine'
 BENCH = ROOT / 'benchmarks/defold-1.14.1/run-benchmark.py'
@@ -131,9 +132,8 @@ def facts(args):
         tracked_changes=status.splitlines()[:10],
         defold=json.loads((ROOT / 'tools/defold-version.json').read_text()),
         engine=dict(path=str(ENGINE.relative_to(ROOT)), sha256=sha256_file(ENGINE), mtime=time.strftime('%Y-%m-%dT%H:%M:%S', time.localtime(ENGINE.stat().st_mtime))),
-        archive=dict(arcd_sha256=sha256_file(ROOT / 'build/default/game.arcd'), dmanifest_sha256=sha256_file(ROOT / 'build/default/game.dmanifest'),
-                     projectc_sha256=sha256_file(ROOT / 'build/default/game.projectc'),
-                     mtime=time.strftime('%Y-%m-%dT%H:%M:%S', time.localtime((ROOT / 'build/default/game.arcd').stat().st_mtime))),
+        archive=dict(arcd_sha256=defold_output.sha256(ROOT / 'build/default'), projectc_sha256=sha256_file(ROOT / 'build/default/game.projectc'),
+                     mtime=time.strftime('%Y-%m-%dT%H:%M:%S', time.localtime(defold_output.modified(ROOT / 'build/default')))),
         game_project_sha256=sha256_file(ROOT / 'game.project'), game_project_matches_head=run(['git', 'diff', '--quiet', 'HEAD', '--', 'game.project']).returncode == 0,
         game_project_values=game_project_values(), host=host_facts(), cpu=cpu, gpus_lspci=gpus, vulkan_devices=vk, default_gl_renderer=default,
         session=dict(type=os.environ.get('XDG_SESSION_TYPE'), machine_state=machine_state()),
@@ -634,8 +634,8 @@ def nested_display():
 def tree_facts(root, commit):
     arc = root / 'build/default'
     return dict(root=str(root), commit=commit, subject=git('log', '-1', '--format=%s', commit), commit_date=git('log', '-1', '--format=%cI', commit),
-                arcd_sha256=sha256_file(arc / 'game.arcd'), dmanifest_sha256=sha256_file(arc / 'game.dmanifest'), projectc_sha256=sha256_file(arc / 'game.projectc'),
-                arcd_mtime=time.strftime('%Y-%m-%dT%H:%M:%S', time.localtime((arc / 'game.arcd').stat().st_mtime)), game_project_sha256=sha256_file(root / 'game.project'),
+                arcd_sha256=defold_output.sha256(arc), projectc_sha256=sha256_file(arc / 'game.projectc'),
+                arcd_mtime=time.strftime('%Y-%m-%dT%H:%M:%S', time.localtime(defold_output.modified(arc))), game_project_sha256=sha256_file(root / 'game.project'),
                 benchmark_module_sha256=sha256_file(root / 'game/main/render_benchmark.lua'),
                 game_project_equals_commit=run(['git', 'show', '%s:game.project' % commit]).stdout == (root / 'game.project').read_text())
 

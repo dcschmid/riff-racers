@@ -7,9 +7,12 @@ Bullet 3D. No physics, race rules, saves, assets or rendering framework were rep
 
 ## Engine and manifest
 
-Defold is pinned to stable **1.14.1**, SHA `ee283d4dad9fa451dd6399d83602e1dc25133681`
-(`tools/defold-version.json`). The manifest contexts below were derived from the 1.14.0
-editor sources; the 1.14.1 migration left the manifest unchanged.
+Defold is pinned to stable **1.14.2**, SHA `6e41e89fcfe6b560631b4387edbe3740c398f73c`
+(`tools/defold-version.json`). The contexts of `desktop.appmanifest` were derived from the 1.14.0
+editor sources and are unchanged. Defold 1.14.2 changed the engine defaults underneath them: Linux links
+Vulkan and OpenGL by itself, Windows starts from DirectX 12. `opengl.appmanifest` therefore names the plain
+`platform` library now (without it the rescue engine does not link). **Open:** what the unchanged Windows
+contexts give with 1.14.2 (probably Vulkan and DirectX 12, no OpenGL) is not tested; the table still shows 1.14.1.
 `native_extension.app_manifest` in `game.project` points to
 `/game/render/desktop.appmanifest`. Its contexts follow the pinned editor's
 [official graphics choices](https://github.com/defold/defold/blob/1.14.0/editor/src/clj/editor/app_manifest.clj):
@@ -25,10 +28,11 @@ The stock cached Linux engine previously included only OpenGL. Bob now builds
 the manifest engine through the official Defold build service; the wrapper runs
 `build/engines/<variant>/combined/x86_64-linux/dmengine`. All engine variants use
 the same pin. There are no added production native extensions or library packages.
-The resource archive is refreshed on every build, as before.
+Builds are loose files since 1.14.2; only a bundle has a resource archive.
 
-Combined desktop engines link the Vulkan loader. This creates a startup dependency
-on `libvulkan.so.1` on Linux / `vulkan-1.dll` on Windows, even if OpenGL is selected.
+Up to 1.14.1 the combined desktop engines linked the Vulkan loader, a startup dependency
+on `libvulkan.so.1` on Linux / `vulkan-1.dll` on Windows, even if OpenGL is selected. The Linux
+engine of 1.14.2 no longer lists `libvulkan.so.1` as a dependency (`ldd`); Windows was not checked.
 The Linux bundle includes a separate OpenGL executable without this dependency,
 built with `opengl.appmanifest` and `tools/graphics-opengl.settings`. Future Windows
 packaging must also cover the missing-loader case; the Linux shell launcher is

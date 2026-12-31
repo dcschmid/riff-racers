@@ -1,7 +1,9 @@
 # A separate Linux executable must start even without libvulkan.so.1.
+# Defold 1.14.2 links Vulkan and OpenGL by default; this is what its editor writes for "OpenGL" alone.
 platforms:
   x86_64-linux:
     context:
+      libs: [platform]
       excludeLibs: [graphics_vulkan, platform_vulkan]
-      excludeDynamicLibs: [vulkan]
+      excludeDynamicLibs: [vulkan, X11-xcb]
       excludeSymbols: [GraphicsAdapterVulkan]

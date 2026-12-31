@@ -28,7 +28,7 @@ STYLIZED LOW-POLY GAME-READY ASSET
       ↓
 OPTIMIZATION + QA
       ↓
-DEFOLD 1.14.1
+DEFOLD 1.14.2
 ```
 
 Claude models assets directly in Blender through the existing Blender MCP using
@@ -265,13 +265,13 @@ asset rebuild pipeline is the existing headless exception. If MCP is unavailable
 diagnose its existing setup; do not install a competing server or use the external
 script-file fallback.
 
-Target is **Defold 1.14.1**, regardless of installed Unity/Unreal/Godot specialists.
+Target is **Defold 1.14.2**, regardless of installed Unity/Unreal/Godot specialists.
 Use generic production knowledge, then the project-specific
 [Defold export reference](../.claude/skills/riff-racers-3d/references/defold-export.md).
 Check GLB/glTF, metres/axes/forward, transforms, meshes, armatures/clips, materials,
 textures, normals, hierarchy, pivots, collision and runtime cost. Read actual
 model/material/shader/caller contracts and use existing [Defold MCP](defold-mcp.md)
-or official Defold documentation for uncertain facts; pass `version: "1.14.1"` (see `docs/defold-mcp.md`)
+or official Defold documentation for uncertain facts; pass `version: "1.14.2"` (see `docs/defold-mcp.md`)
 to versioned tools. Do not guess engine support or change game.project/dependencies
 without the existing required owner approval.
 

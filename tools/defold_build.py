@@ -1,4 +1,4 @@
-"""Pinned Bob/custom-engine handling; refresh data archives on every invocation."""
+"""Pinned Bob/custom-engine handling. `build` leaves loose compiled files, `bundle` packs the archive (Defold 1.14.2)."""
 import json
 import shutil
 import subprocess
@@ -59,7 +59,7 @@ def build(cache, variant='debug', commands=(), compatibility=False, binary_outpu
         if bridge: settings += ['--settings', str(BRIDGE_SETTINGS)]
         for path in settings_paths: settings += ['--settings', str(path)]
         args = ['java', '-jar', str(cache / 'bob.jar'), '--platform', platform,
-                '--variant', variant, '--archive', '--binary-output', str(binary_output or binary_dir(variant, compatibility)), *settings]
+                '--variant', variant, '--binary-output', str(binary_output or binary_dir(variant, compatibility)), *settings]
         if platform == 'wasm-web': args += ['--architectures', 'wasm-web', '--with-sha1']
         if data_output:
             output_path = Path(data_output)
@@ -71,6 +71,9 @@ def build(cache, variant='debug', commands=(), compatibility=False, binary_outpu
         audio_output=ROOT/(str(args[args.index('--output')+1]) if '--output' in args else 'build/default')
         refreshed=refresh_streaming_outputs(ROOT,audio_output)
         if refreshed: print('Streaming archive: refreshing '+str(refreshed)+' compiled audio outputs (Defold 1.14.0 cache flags)',flush=True)
+        from defold_output import drop_archive
+        stale = drop_archive(ROOT, audio_output)      # the engine prefers an archive to the loose files: one of an earlier build would hide this build
+        if stale: print('Removed the archive of an earlier build: ' + ', '.join(stale), flush=True)
         if log:
             with Path(log).open('w') as output:
                 output.write('COMMAND: ' + json.dumps(args) + '\n');output.flush()

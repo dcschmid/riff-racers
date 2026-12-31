@@ -2,7 +2,6 @@
 """Sequential native soundtrack captures; human audition remains a separate gate."""
 import argparse
 import html
-import hashlib
 import json
 import os
 from pathlib import Path
@@ -14,6 +13,7 @@ import tempfile
 ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT/'tools'))
 import defold_build
+import defold_output
 
 
 def write_review(output,records):
@@ -50,11 +50,10 @@ def main():
     subprocess.run(['./tools/defold','build'],check=True)
     output=ROOT/'build/audio-evidence';output.mkdir(parents=True,exist_ok=True)
     snapshot=Path(tempfile.mkdtemp(prefix='music-runtime-',dir=output))
-    for name in ('game.projectc','game.arci','game.arcd','game.dmanifest'):
-        shutil.copy2(ROOT/'build/default'/name,snapshot/name)
+    defold_output.copy(ROOT/'build/default',snapshot)
     shutil.copy2(defold_build.engine('debug'),snapshot/'dmengine')
     engine=str(snapshot/'dmengine')
-    archive_sha=hashlib.sha256((snapshot/'game.arcd').read_bytes()).hexdigest()
+    archive_sha=defold_output.sha256(snapshot)
     print('MUSIC MATRIX SNAPSHOT',snapshot.relative_to(ROOT),archive_sha,flush=True)
     path=output/'music-matrix.json'
     records=json.loads(path.read_text()) if path.exists() else []

@@ -93,7 +93,7 @@ def cmd_run(args):
     out.mkdir(parents=True, exist_ok=True)
     projects = {'old': Path(args.old).resolve(), 'new': Path(args.new).resolve()}
     bl.write_json(out / 'manifest.json', {'commit': bl.git('rev-parse', 'HEAD').strip(), 'scenario': args.scenario, 'reps': args.reps, 'order': 'alternating',
-                                           'builds': {s: {'project': str(p), 'game_arcd_sha256': bl.sha256_file(p.parent / 'game.arcd')} for s, p in projects.items()}})
+                                           'builds': {s: {'project': str(p), 'game_arcd_sha256': bl.defold_output.sha256(p.parent)} for s, p in projects.items()}})
     for rep in range(1, args.reps + 1):
         for state in (STATES if rep % 2 else STATES[::-1]):
             label = '%s_r%d' % (state, rep)

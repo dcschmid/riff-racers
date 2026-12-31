@@ -196,7 +196,7 @@ Original source ZIPs are immutable and hashed. The existing starter-pack importe
 extracts into temporary storage and explicitly converts its legacy palette.
 New/reference-based assets follow [3d-asset-pipeline.md](3d-asset-pipeline.md):
 `riff-racers-3d → blender-director → selected specialists → live Blender MCP`,
-direct modeling with iterative reference correction, then QA and Defold 1.14.1.
+direct modeling with iterative reference correction, then QA and Defold 1.14.2.
 `Surface` / `COLOR_0` mapped to shader `color` are current import bindings, not
 permission to bake arbitrary authored textures away. New runtime materials or
 textures require explicit integration; see [3d-asset-standard.md](3d-asset-standard.md).
@@ -213,7 +213,7 @@ trades away fine-grained culling; split static zones only when measured necessar
 ## Build and evidence
 
 Desktop engines use `game/render/desktop.appmanifest`: Vulkan + OpenGL on Linux
-and Windows x86-64, native Metal + OpenGL on macOS. Defold 1.14.1 is pinned;
+and Windows x86-64, native Metal + OpenGL on macOS. Defold 1.14.2 is pinned;
 Android/iOS/web defaults are retained. `tools/defold` executes the built custom
 engine, rather than the stock cached OpenGL engine. Linux bundles include a
 separate OpenGL engine with the same resource archive and a startup rescue launcher.
@@ -229,8 +229,9 @@ They adjust scene resolution, surface accents and decorative trail rates without
 `core/preferences/schema.lua` versions preferences independently of progression; `runtime.lua` applies
 audio focus/pacing and posts renderer preferences. See [Settings](settings.md) for migration and capability limits.
 
-The wrapper always refreshes the resource archive. Defold prefers an existing
-`game.dmanifest` over loose resources; otherwise an old bundle can hide new code/art.
+Since Defold 1.14.2 `build` writes loose compiled files and only `bundle` packs an archive. Defold prefers an existing
+`game.dmanifest` over loose resources, so the wrapper removes the archive of an earlier build before every Bob run
+(`tools/defold_output.py`); otherwise it would hide new code/art, and one of 1.14.1 does not start in 1.14.2.
 `polish-smoke` adds an opt-in actual-engine Solo/Amplify fixture. The three headless
 probes bound Mesa software-renderer threads and capture evidence after startup/events.
 No probe is enabled by normal `run` or editor play.

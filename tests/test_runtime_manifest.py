@@ -12,7 +12,9 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / 'tools'))
 sys.path.insert(0, str(ROOT / 'tools/audio_pipeline'))
+import defold_output  # noqa: E402
 DOCS = ROOT / 'docs/engineering/audio-sprint-4'
 MANIFEST = DOCS / 'audio-runtime-manifest.csv'
 REPORT = DOCS / 'audio-runtime-report.json'
@@ -120,8 +122,7 @@ class Manifest(unittest.TestCase):
 
     @unittest.skipUnless((ROOT / 'build/default/game.graph.json').is_file(), 'no build: ./tools/defold build first')
     def test_the_manifest_is_the_build(self):
-        graph = json.loads((ROOT / 'build/default/game.graph.json').read_text())
-        built = sorted(n['path'] for n in graph if n['path'].endswith(('.oggc', '.wavc', '.opusc')))
+        built = sorted(path for path in defold_output.nodes(ROOT / 'build/default') if path.endswith(('.oggc', '.wavc', '.opusc')))
         self.assertEqual(built, [r['bundle_path'] for r in self.rows])
 
 
@@ -172,15 +173,14 @@ class Tool(unittest.TestCase):
         self.assertEqual('one-shot', tool.classify('assets/audio/processed/kart/collision/x.ogg', False, 0.5))
         self.assertEqual('long', tool.classify('assets/audio/processed/race/x.ogg', False, 4.0))
 
-    def test_the_archive_index_is_read_as_the_engine_writes_it(self):
-        if not (ROOT / 'build/default/game.arci').is_file():
+    def test_the_build_knows_the_size_of_every_sound(self):
+        if not (ROOT / 'build/default/game.graph.json').is_file():
             self.skipTest('no build')
-        index = tool.load_archive_index()
-        graph = tool.load_graph()
-        oggs = [n for p, n in graph.items() if p.endswith('.oggc')]
-        self.assertTrue(all(n['hexDigest'] in index for n in oggs))
-        for n in oggs[:5]:
-            size, stored = index[n['hexDigest']]
+        index = defold_output.resources(ROOT / 'build/default')
+        oggs = [p for p in tool.load_graph() if p.endswith('.oggc')]
+        self.assertTrue(all(p in index for p in oggs))
+        for p in oggs[:5]:
+            size, stored = index[p]
             self.assertGreater(size, 1000)
             self.assertLessEqual(stored, size)
 

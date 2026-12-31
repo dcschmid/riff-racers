@@ -60,7 +60,7 @@ def build(work):
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(ROOT / rel, target)
     log = Path(work).resolve() / 'bob.log'
-    result = subprocess.run(['java', '-jar', str(BOB), '--root', str(project), '--platform', 'x86_64-linux', '--variant', 'debug', '--archive', '--output', 'build/default', 'build'],
+    result = subprocess.run(['java', '-jar', str(BOB), '--root', str(project), '--platform', 'x86_64-linux', '--variant', 'debug', '--output', 'build/default', 'build'],
                             cwd=project, capture_output=True, text=True)
     log.write_text(result.stdout + result.stderr)
     if result.returncode:

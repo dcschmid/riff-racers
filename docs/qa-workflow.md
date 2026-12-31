@@ -199,7 +199,7 @@ nsenter --target <owned-engine-pid> --user --net --preserve-credentials \
 
 Alternatively run the official Python wrapper in that same namespace. Do not
 expect the host-side MCP/editor client to reach a private namespace's loopback.
-Use the existing MCP for project/API/resource inspection (`version: "1.14.1"`)
+Use the existing MCP for project/API/resource inspection (`version: "1.14.2"`)
 and follow [defold-mcp.md](defold-mcp.md) for its build/archive restart caveats.
 
 ## Debug and release boundaries
@@ -251,8 +251,8 @@ diagnostic; the gameplay assertions remain independent.
 `build/qa/baseline/runtime` with the Bridge build, using the game's existing
 wall-clock render benchmark: Iron Chorus, twelve drivers, seed 731, dry weather,
 LOW, 640×360, OpenGL, uncapped, 25 seconds with the existing three-second warmup.
-Preserve the baseline's `game.projectc`, `game.arcd`, `game.arci`, `game.dmanifest`
-and matching `dmengine` there before changing sources, plus a `provenance.json`
+Preserve the baseline's build (`tools/defold_output.py` `copy`: the archive of a build up to
+1.14.1, the loose files since 1.14.2) and matching `dmengine` there before changing sources, plus a `provenance.json`
 identifying its commit/hash. Missing baseline is BLOCKED. Build the current
 Bridge first. This intentionally measures startup/early-race behavior, including
 countdown, rather than claiming steady-state race performance.
