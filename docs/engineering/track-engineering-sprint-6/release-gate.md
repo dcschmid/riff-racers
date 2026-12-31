@@ -2,7 +2,7 @@
 
 State of the sprint on `ee40af7e`, branch `0.3.0-alpha.1`, 2026-12-30, plus the fixes of D-01, D-02 and D-03 from the same day. Baseline of the sprint: `27c52917`; `main` is `7c4adb63`, 135 commits behind. World 1 only: no World 2 content is in the branch.
 
-**Verdict: ready for the owner's acceptance. No open defect stops a race, loses data or blocks a release build (no P0, no P1). `SPRINT6_COMPLETE` is the owner's word and is not set here.** This is not a release approval: nothing was published.
+**Verdict: `SPRINT6_COMPLETE`, declared by the owner on 2026-12-30. No open defect stops a race, loses data or blocks a release build (no P0, no P1).** This gate is not a release approval; the release of the same day has [its own record](../../releases/0.3.0-alpha.1/README.md).
 
 PASS means that a check ran and passed; its log is named. What no person has judged stays `NOT_RUN`.
 
@@ -94,7 +94,7 @@ removed. Most of it is track elements, pit lane, scenery and speed. These touch 
 
 ## 6. Hand-over
 
-1. **Owner:** drive the five tracks, then accept Sprint 6 or name what is missing.
+1. **Owner:** done. The owner declared Sprint 6 complete on 2026-12-30 (`SPRINT6_COMPLETE`). The `NOT_RUN` rows in section 1 stay as they are: the acceptance does not replace those checks.
 2. Version number: decided by the owner on 2026-12-30, `0.3.0-alpha.1`, set together with the new name ([rebranding](../../rebranding-riffcharged.md)). Tried before in a throwaway clone: with that one line changed the full `./tools/validate` passes.
 3. **Sprint 6.5** (Defold 1.14.2, 26 packages) lies between Sprint 6 and Sprint 7. Its first package asks for exactly this: the acceptance, the five track acceptance records (reports `I01-T16`, `R02-T16`, `C03-T16`, `T04-T16`, `F05-T16`), a clean
    `HEAD`, known defects, platform coverage and the baseline commands `./tools/validate`, `./tools/defold build`, `./tools/defold smoke`, `./tools/defold input-smoke`. Without the acceptance it may only read.
