@@ -17,7 +17,7 @@ structure, dependencies, builds and structured build errors, runtime logs, runni
 check the MCP and the real project instead of model memory (`defold_api_search`/`defold_api_doc` give the 1.14.2 reference).
 Ordinary file edits stay ordinary edits. Always pass `version: "1.14.2"` (the tool default is `stable`). Iterate with
 `defold_build` then `defold_run {build_first:false, extra_engine_args:["--config=display.fullscreen=0","--config=sound.device=null"]}`;
-after edits stop, rebuild, rerun (hot reload is untested with 1.14.2). Builds are loose files since 1.14.2; only a bundle has an archive, and an old `game.dmanifest` in `build/default` breaks the game (`./tools/defold build` removes it, the MCP does not).
+after edits stop, rebuild, rerun (hot reload needs a free service port, `docs/defold-mcp.md`). Builds are loose files since 1.14.2; only a bundle has an archive, and an old `game.dmanifest` in `build/default` breaks the game (`./tools/defold build` removes it, the MCP does not).
 `defold_clean` (deletes `build/`) and `defold_bundle` are disabled; ask before `game.project` or dependency changes.
 `./tools/validate` and `./tools/defold` stay authoritative; never run them concurrently with an MCP build.
 See `docs/handoff.md` for safe Qwen tasks and tasks requiring stronger-model judgment.

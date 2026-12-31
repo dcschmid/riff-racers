@@ -1,5 +1,7 @@
 # Defold 1.14.2: toolchain migration (Sprint 6.5, package 6.5.03, 2026-12-31)
 
+Extensions and other dependencies: [dependencies.md](dependencies.md) (package 6.5.04).
+
 ## Version lock
 
 | | Before | Now |
@@ -47,4 +49,3 @@ means going back to the commit before this change: the old pin downloads and che
 
 - Windows: 1.14.2 starts from DirectX 12. What the unchanged `desktop.appmanifest` gives there is untested (6.5.06).
 - macOS untested (6.5.07). OpenGL on a real GPU and the start without `libvulkan.so.1` (6.5.05).
-- `native/riff_window` registers its extension with an 8-argument macro that 1.14.2 marks as deprecated (6.5.04).

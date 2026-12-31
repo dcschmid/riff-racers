@@ -24,7 +24,7 @@ class RiffWindowExtension(unittest.TestCase):
         for name in ("available", "set_fullscreen", "is_fullscreen"):
             self.assertIn('{"%s"' % name, source)
         self.assertIn('MODULE_NAME "riff_window"', source)
-        self.assertIn("DM_DECLARE_EXTENSION", source)
+        self.assertIn("DM_DECLARE_EXTENSION(RiffWindow, Register, 0)", source)      # the name in ext.manifest; the 8-argument form is deprecated since Defold 1.14.2
 
     def test_other_platforms_compile_a_stub(self):
         source = (EXT / "src/riff_window.cpp").read_text()

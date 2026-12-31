@@ -9,16 +9,16 @@ probabilities, input bindings or `game.project` settings are changed by QA.
 
 | Tool | Pin / licence | Where it is used |
 |---|---|---|
-| Defold | 1.14.0, existing engine licence | `tools/defold-version.json`; unchanged |
+| Defold | 1.14.2, existing engine licence | `tools/defold-version.json` |
 | Automation Bridge | **2.6.0**, no licence declared upstream | Existing opt-in settings overlay; SHA-256 in `tools/automation-bridge.json`; never shipped |
 | Bridge Python wrapper | Official wrapper from the exact same verified 2.6.0 archive | `.cache/qa/bridge-python-<version>-<hash>/`; no pip dependency or project-file installer |
 | DefTest | **2.9.0**, MIT, commit `a75fedc71dce2f7129126501c31f5d10c1815bac` | Test-only settings overlay, checksum in `tools/qa_lib/deftest.json` |
 | Dear ImGui | 3.1.0, MIT, **not installed** | Compatibility attempt failed against the pinned engine; details below |
 | Defold MCP | Existing Fulviuus/defold-mcp v1.0.2, MIT | Project inspection and version-specific API documentation; configuration unchanged |
 
-Upstream latest Bridge **2.7.0 requires Defold 1.14.1**: Bob refused it on
-1.14.0. Version 2.6.0 declares 1.13.1 as its minimum and was built and run here.
-No engine upgrade is needed. See [Bridge releases](https://github.com/defold/extension-automation-bridge/releases),
+The pins stay with Defold 1.14.2: Bridge 2.6.0 and DefTest 2.9.0 were built and run with it on
+2026-12-31 ([dependencies.md](engineering/defold-1.14.2/dependencies.md)). Bridge **2.7.0** asks for
+Defold 1.14.1 or newer; it was not tried, nothing here needs it. See [Bridge releases](https://github.com/defold/extension-automation-bridge/releases),
 [DefTest](https://github.com/britzl/deftest/tree/2.9.0) and the
 [official automated-testing manual](https://defold.com/manuals/automated-testing/).
 

@@ -89,6 +89,11 @@ Race states are published twice per simulated second; the new `riff_racers.app` 
 
 `tools/qa smoke` uses the official wrapper for real Bridge key input and checks the resulting kart movement. Existing `input-smoke` and native probes remain complementary.
 
+## Verification with Defold 1.14.2 (2026-12-31; 2.6.0 unchanged)
+
+`./tools/defold automation-smoke`: PASS (34 capabilities, 15 `riff_racers.*` names, 6 states, 5 commands, screenshot). The compiler marks four old engine calls and the old
+declaration in the extension as deprecated; they still work. 2.7.0 exists (needs Defold 1.14.1 or newer) and is not needed.
+
 ## Historical verification (2026-10-18; 2.5.0)
 
 * `./tools/defold automation-smoke` on the real engine (Defold 1.14.0, Linux, OpenGL under Xvfb, private network namespace): `AUTOMATION PASS: bridge 2.5.0 (API v2, debug),

@@ -67,7 +67,7 @@ Tools that edit the project (`defold_set_setting`, `defold_create_resource`,
    newer files, one of 1.14.1 does not start in 1.14.2 (`ERROR:RESOURCE: Empty resource path`).
    `./tools/defold build` removes it before every Bob run, the MCP does not: after a bundle run the wrapper once.
    So use `defold_build`, then `defold_run {"build_first": false}`, and after edits `defold_stop` -> rebuild ->
-   `defold_run`. Hot reload worked with loose files on a scratch project (1.14.1); with 1.14.2 it is untested.
+   `defold_run`. Hot reload works with 1.14.2 (scratch project, below); the engine service needs a free port, see there.
 4. **Unattended runs and sound**: pass `extra_engine_args: ["--config=display.fullscreen=0"]` (`game.project` is
    fullscreen). **`--config=sound.device=null` does not silence the game**: the engine still opens the
    'default' OpenAL device (`Initialised sound device 'default'` in the log) and plays through the speakers.
@@ -91,8 +91,11 @@ Tools that edit the project (`defold_set_setting`, `defold_create_resource`,
 ## Verified on 2026-12-31 (Defold 1.14.2)
 
 `doctor.sh --setup` against the new pin: `bob.jar` 1.14.2 and the stock `dmengine` 1.14.2 downloaded, API reference indexed (3737 elements),
-`defold_doctor` clean; the 1.14.0 and 1.14.1 files stay in the cache. **Not verified under 1.14.2:** `defold_build`, `defold_run`, hot reload,
-profiler toggles and the engine service. The three git-ignored client files (above) do not exist in the main checkout, `doctor.sh` warns about it.
+`defold_doctor` clean; the 1.14.0 and 1.14.1 files stay in the cache. Also run on that day: `defold_build` and `defold_run` on this project, and on a
+scratch project `defold_run`, `defold_engine_info` (1.14.2, `6e41e89`), `defold_hot_reload` of a changed script (`on_reload` ran with the new code), `defold_game_logs`, `defold_stop`.
+**Port 8001 belongs to `tinycontext` on this machine**, so by default the engine has no service and hot reload fails with HTTP 404. Start the server with another port and pass it on:
+`DM_SERVICE_PORT=8077 tools/defold-mcp/start.sh`, then `defold_hot_reload {"resources": ["/main/x.script"], "port": 8077}`. A silent run off the desktop: add
+`ALSOFT_DRIVERS=null DISPLAY=:98` (own Xvfb) to the same command; the game inherits the server's environment. **Not verified under 1.14.2:** profiler toggles. The three git-ignored client files (above) do not exist in the main checkout, `doctor.sh` warns about it.
 
 ## Verified on 2026-11-11 (Defold 1.14.1)
 
