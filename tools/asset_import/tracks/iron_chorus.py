@@ -269,6 +269,8 @@ def build(free):
 
 SKY = 'sky-iron-chorus'
 KIT = ()
+# Kit modules whose copies share one model instead of being baked into the chunks (docs/engineering/defold-1.14.2/geometry-reuse.md). Each copy costs a model component and a draw call.
+SHARED_MODELS = ('speaker-tower-giant-c', 'amp-wall-a', 'grandstand-iron', 'speaker-tower-giant-b', 'iron-garage')
 BARRIER_KIT = ('iron-barrier-a', 'iron-barrier-b')
 SKYLINE = False
 DISTANT_RIGS = False

@@ -59,8 +59,8 @@ Reduced motion and the other settings of `game/core/environment/comfort.lua` sca
 | crowd block triangles | 1 250 000 | 1 223 586 (Razorline Riot) |
 | built-in stand triangles | 200 000 | 177 362 (Razorline Riot) |
 
-Every crowd block is one model of the engine's `[model] max_count` (416). Razorline Riot uses 409 of them (`riff-capacity`: WARN at 98 %). **A new block there needs a freed one**, or the limit raised
-with the owner's approval (`game.project`).
+Every crowd block is one model of the engine's `[model] max_count` (576 since 2026-12-31). Razorline Riot uses 432 of them, Iron Chorus 392 (`riff-capacity`). Raising the limit needs
+the owner's approval (`game.project`).
 
 ## Per track
 

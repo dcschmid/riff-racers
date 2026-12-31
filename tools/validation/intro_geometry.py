@@ -8,6 +8,12 @@ import numpy as np
 import trimesh
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'asset_import'))
 from track_paths import TrackPaths
+from generate import shared_parts
+def place(item):
+    matrix=trimesh.transformations.rotation_matrix(item['yaw'],(0,1,0))
+    matrix[:3,:3]*=item.get('scale',[1])[0]
+    matrix[:3,3]=[item['position'][axis] for axis in 'xyz']
+    return matrix
 rows=list(csv.reader(Path('build/intro-poses.csv').open()))
 report=[]
 for entry in json.loads(Path('game/content/tracks.json').read_text()):
@@ -16,8 +22,11 @@ for entry in json.loads(Path('game/content/tracks.json').read_text()):
     eye=samples[:,1:4]
     low,high=eye.min(axis=0)-40,eye.max(axis=0)+40
     parts=[]
-    for file in sorted(paths.glb_dir.glob('metal-circuit-*.glb')):
+    # the baked chunks, and the parts that are models of their own (track['shared_parts']) at their places
+    built=[(file,None) for file in sorted(paths.glb_dir.glob('metal-circuit-*.glb'))]+[(item['asset'],item) for item in shared_parts(json.loads(paths.track_json.read_text()))]
+    for file,item in built:
         scene=trimesh.load(file)
+        if item:scene.apply_transform(place(item))
         if np.any(scene.bounds[1]<low) or np.any(scene.bounds[0]>high):continue
         mesh=scene.to_geometry()
         tri=mesh.triangles

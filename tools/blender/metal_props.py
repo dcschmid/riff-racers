@@ -7,8 +7,9 @@ def place_landmarks(track, extra=()):
     """Bake approved authored GLBs into the existing static vertex-color circuit."""
     root=Path(__file__).resolve().parents[2]
     templates={}
+    shared=set(track.get('shared_parts',[]))      # models of their own in circuit.collection (generate.shared_parts)
     for item in [*track.get('landmarks',[]),*extra]:
-        if not item.get('asset'): continue
+        if not item.get('asset') or item['id'] in shared: continue
         if item['asset'] not in templates:
             bpy.ops.import_scene.gltf(filepath=str(root/item['asset']))
             imported=list(bpy.context.selected_objects)

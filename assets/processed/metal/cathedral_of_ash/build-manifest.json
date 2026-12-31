@@ -109,8 +109,8 @@
     "assets/processed/metal/marshal-post-a.glb": "95ff9dac3c02458f6291dc784ea6b6683e8d58c2a0be20dd650225926b0c74d9"
   },
   "builder_sha256": "f9986b12ff3a42973e845c14bffff53436187e8b252c52c9d30a6ba2582cc137",
-  "props_sha256": "08443287beb342e7560007490ba65ba4b36263a4b7c4da6456c379bc1c83b9b3",
-  "generator_sha256": "d0c127b90119f5cf00dfd4deb9082829f4f8410ec86ae42bba5bae0e88b5e6fd",
+  "props_sha256": "9e56a202c5dbf0c10248924e5d97a0345743ea098a2e6a16bb6b67f84b658bcd",
+  "generator_sha256": "448930e8d4dc975885b761aa46822e8ec74805c0af7bfb5772ff3300a8b67dca",
   "modules_sha256": {
     "circuit_features": "7e12ea0f518ab1d6ce6bad4e94c27f0f1773940ac16c4fe002e011e08ba81296",
     "circuit_chunks": "7035600792a18bbb0ae6c3a0dfb61073429fbf002ce6b4d28af9819dd7843de9",

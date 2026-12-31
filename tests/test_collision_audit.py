@@ -18,9 +18,10 @@ TRACK = 'cathedral_of_ash'
 
 
 # The hand count of a race collection's model components (life entries + chunks + 12 karts x 6 + pit crews 18 + feedback 8). It is a planning budget below the
-# engine limit, not the limit itself: game.project `[model] max_count` is 416 and ./tools/riff-capacity (in ./tools/validate) checks the real need against it
+# engine limit, not the limit itself: game.project `[model] max_count` is 576 (416 until 2026-12-31) and ./tools/riff-capacity (in ./tools/validate) checks the real need against it
 # (Iron Chorus 313 with pit crews on 2026-12-14). Raised 256 -> 320 on 2026-12-14 (owner, after Sprint 6 I01-T11 used all 256) to leave room for the next hazards.
 # 320 -> 360 on 2026-12-23: the people of the baked stands are models of their own now, so every one of them can move (Razorline Riot 351; the engine limit stays 416).
+# Not in this count: the 84 parts of Iron Chorus that are models of their own instead of being baked into the chunks (2026-12-31, tests/test_shared_parts.py).
 MODEL_BUDGET = 360
 
 class CollisionAuditTest(unittest.TestCase):

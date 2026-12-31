@@ -24,12 +24,12 @@ def collision(group, dimensions, kind='COLLISION_OBJECT_TYPE_STATIC'):
         +'rotation { x: 0 y: 0 z: 0 w: 1 } index: 0 count: 3 } '
         +''.join('data: '+str(x/2)+'\n' for x in dimensions)+'}\n')
 
-def instance(id, data, x=0,y=0,z=0,yaw=0,pitch=0):
+def instance(id, data, x=0,y=0,z=0,yaw=0,pitch=0,scale=1):
     # Quaternion yaw * pitch, local +Z is forward.
     sy,cy=math.sin(yaw/2),math.cos(yaw/2)
     sx,cx=math.sin(pitch/2),math.cos(pitch/2)
     return ('embedded_instances { id: '+json.dumps(id)+' data: '+json.dumps(data)
-        +f' position {{ x: {x} y: {y} z: {z} }} rotation {{ x: {cy*sx} y: {sy*cx} z: {-sy*sx} w: {cy*cx} }} }}\n')
+        +f' position {{ x: {x} y: {y} z: {z} }} rotation {{ x: {cy*sx} y: {sy*cx} z: {-sy*sx} w: {cy*cx} }}'+(f' scale3 {{ x: {scale} y: {scale} z: {scale} }}' if scale!=1 else '')+' }\n')
 
 def collider(id,group,x,y,z,w,h,length,yaw=0,pitch=0):
     data='embedded_components { id: "collision" type: "collisionobject" data: '+json.dumps(collision(group,[w,h,length]))+' }'
@@ -39,7 +39,7 @@ def signature(track):
     geometry_data={key:track.get(key) for key in ('width','shoulder','ramps','boost_pads','shortcuts','ground','chunks','timed_hazards','pulse_lanes','landing_zones')}
     if 'pitlane' in track: geometry_data['pitlane']=track['pitlane']       # tracks without a pit lane keep their old signature
     # Newer feature keys join the hash only when present, so tracks without them keep their old signature.
-    geometry_data.update({key:track[key] for key in ('grip_zones','conveyors','landmark_style') if key in track})
+    geometry_data.update({key:track[key] for key in ('grip_zones','conveyors','landmark_style','shared_parts') if key in track})
     geometry_data['landmarks']=track.get('landmarks',[])
     geometry_data['visual_kit']=track.get('visual_kit',{})
     geometry_data['skyline_compounds']=track.get('skyline_compounds',[])
@@ -55,6 +55,14 @@ def chunk_ids(track):
     """Visual chunk ids: contiguous node ranges plus ground and far-field quadrants."""
     return [c['id'] for c in track.get('chunks', [])] or ['all']
 
+def shared_parts(track):
+    """The landmarks that are models of their own (track['shared_parts'], see tracklayout.shared_parts); tools/blender/metal_props.py leaves them out of the chunks."""
+    wanted=set(track.get('shared_parts',[]))
+    return [item for item in track.get('landmarks',[]) if item['id'] in wanted]
+
+def part_model(asset,paths):
+    return paths.dir/('part_'+Path(asset).stem.replace('-','_')+'.model')
+
 LEGACY=track_paths.TrackPaths(dict(id='iron_chorus',world_id='metal',runtime_module='game.worlds.metal.track'))
 
 def artifacts(track,paths=None):
@@ -65,6 +73,9 @@ def artifacts(track,paths=None):
     for cid in ids:
         name='visual' if ids==['all'] else 'visual_'+cid
         scene+=instance(name,'components { id: "model" component: "'+paths.defold(paths.model(None if ids==['all'] else cid))+'" }')
+    for item in shared_parts(track):
+        p=item['position']
+        scene+=instance('visual_'+item['id'],'components { id: "model" component: "'+paths.defold(part_model(item['asset'],paths))+'" }',p['x'],p['y'],p['z'],item['yaw'],0,item.get('scale',[1])[0])
     gx,gz,gw,gd=ground_box(track)
     scene+=collider('terrain','ground',gx,-.6,gz,gw,1,gd)
     road,walls,ramps=geometry(track)
@@ -85,6 +96,8 @@ def model_resources(track,paths=None):
     for cid in ids:
         glb='assets/processed/metal-circuit.glb' if ids==['all'] else str(paths.glb(cid))
         out[str(paths.model(None if ids==['all'] else cid))]='mesh: "/'+glb+'"\nmaterials { name: "Surface" material: "/game/render/lowpoly.material" }\n'
+    for item in shared_parts(track):
+        out[str(part_model(item['asset'],paths))]='mesh: "/'+item['asset']+'"\nmaterials { name: "Surface" material: "/game/render/lowpoly.material" }\n'
     return out
 
 def build():
