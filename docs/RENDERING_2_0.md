@@ -59,7 +59,7 @@ One source of truth: `game/render/quality_presets.lua`. Read it with `quality.cu
 | scenery distance | .6 | .75 | .9 | 1 | 1.25 |
 
 Settings (`graphics.*`, `game/core/preferences/schema.lua`): `quality` (AUTO, PERFORMANCE … ULTRA), `display_mode`, `dynamic_resolution`
-(AUTO / OFF), `render_scale` (PRESET or 50 … 100), `vsync`, `frame_limit`, and the hidden `auto_level`. Old profiles load with safe
+(AUTO / OFF), `render_scale` (PRESET or 50 … 100), `vsync`, `frame_limit`, `renderer` ([graphics-backends.md](graphics-backends.md)), and the hidden `auto_level`. Old profiles load with safe
 defaults (retired `bloom`, `particles`, `surface_detail`, `color_grade` are dropped). The options are in the existing Graphics category.
 
 Development switches (debug engine only): `racing.graphics_quality`, `racing.dynamic_resolution`, `racing.render_scale`,

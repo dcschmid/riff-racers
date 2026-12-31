@@ -129,6 +129,12 @@ class Graphics(unittest.TestCase):
         result,calls,_=self.fixture('exit 1')
         self.assertEqual(result.returncode,1);self.assertEqual(len(calls),1)
 
+    def test_backend_by_name_beats_the_saved_renderer(self):
+        # The flag keeps the game from restarting into the renderer of the profile (core/preferences/renderer.lua).
+        body='touch "$status.ready"; case " $* " in *" --config=racing.renderer_fixed=1 "*) exit 21 ;; esac; exit 20'
+        self.assertEqual(self.fixture(body,args=('--backend=vulkan',))[0].returncode,21)
+        self.assertEqual(self.fixture(body)[0].returncode,20)
+
     def test_software_rescues_once_then_warns_nonfatally(self):
         result,calls,statuses=self.fixture("echo 'Vulkan device selected: llvmpipe'; sleep 2",
             "echo 'Renderer: llvmpipe';touch \"$status.ready\";sleep 0.4;exit 0")

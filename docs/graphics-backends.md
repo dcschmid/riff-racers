@@ -41,6 +41,19 @@ The Linux bundle keeps a separate OpenGL executable, built with `opengl.appmanif
 packaging must also cover the missing-loader case; the Linux shell launcher is
 not a Windows launcher.
 
+## The player's choice: SETTINGS > GRAPHICS > RENDERER
+
+`graphics.renderer` is AUTO (the engine chooses) or one of the interfaces that are compiled in: DIRECTX 12, VULKAN, OPENGL on Windows, VULKAN, OPENGL
+on Linux, METAL on a Mac. With fewer than two the row is hidden (web, OpenGL rescue engine). A choice this system does not have is ignored, not deleted.
+The game applies it with the restart of `core/preferences/display.lua`: at once from Settings (it asks first), otherwise early in the next launch.
+
+**Way back.** An interface asked for by name has no fallback in the engine; if it does not start, the process ends. `core/preferences/renderer.lua`
+therefore writes the file `renderer-attempt` into the save folder before the restart and removes it after four seconds of running or a normal quit.
+A launch that finds the file puts the choice back to AUTO and the main menu shows RENDERER RESET. If the file cannot be written, there is no restart.
+Limits: a game that is killed within these four seconds also counts as failed. An interface that starts but draws wrong pictures is not noticed: then start with
+`--backend=vulkan` or `opengl` (Linux launcher) or `--config=racing.renderer_fixed=1` (any system). Both ignore the saved choice for that session.
+Tests: `tests/renderer_choice.lua`.
+
 ## Build and launch
 
 ```sh

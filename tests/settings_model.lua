@@ -27,7 +27,7 @@ check(schema.clean(schema.by_id['graphics.render_scale'],99)==0,"unsupported sel
 check(model.adjust(schema.by_id['graphics.quality'],"AUTO",1)=="PERFORMANCE" and model.adjust(schema.by_id['graphics.quality'],"ULTRA",1)=="AUTO","quality cycles AUTO, Performance ... Ultra")
 local graphics_rows=model.rows('graphics',1,function() return true end)
 local ids={};for _,d in ipairs(graphics_rows) do ids[#ids+1]=d.id end
-check(ids[1]=="graphics.quality" and ids[2]=="graphics.display_mode" and ids[3]=="graphics.dynamic_resolution" and #ids==6,"graphics rows: quality, display mode, dynamic resolution, V-Sync, frame limit, render scale")
+check(ids[1]=="graphics.quality" and ids[2]=="graphics.display_mode" and ids[3]=="graphics.dynamic_resolution" and #ids==7 and ids[7]=="graphics.renderer","graphics rows: quality, display mode, dynamic resolution, V-Sync, frame limit, render scale, renderer")
 check(model.value(p,schema.by_id['graphics.render_scale'])=="PRESET","render scale 0 reads PRESET")
 check(not schema.by_id['graphics.auto_level'] or schema.by_id['graphics.auto_level'].hidden,"the learned AUTO level is not a visible setting")
 local audio=schema.by_id['audio.master'];local v=1

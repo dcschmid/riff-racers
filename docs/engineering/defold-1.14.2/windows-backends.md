@@ -16,7 +16,7 @@ Windows drivers, speed, sound and the real desktop are open. **No new Windows re
 unchanged manifest gave a program without OpenGL. With DirectX 12 and Vulkan both missing that program ended with code 1 and showed nothing. The new one starts.
 DirectX 12 must not be named, it comes from the engine. `tools/release/validation.py` refuses a Windows package that lacks one of the three.
 
-Ask for one by name with `--graphics-adapter=dx12`, `vulkan` or `opengl`. Then the engine does not change to another one if it fails.
+Players choose in SETTINGS > GRAPHICS > RENDERER ([graphics-backends.md](../../graphics-backends.md)). For tests, ask for one by name with `--graphics-adapter=dx12`, `vulkan` or `opengl`. Then the engine does not change to another one if it fails.
 The restart after a change between window and fullscreen repeats the running interface this way.
 
 ## Building on Linux

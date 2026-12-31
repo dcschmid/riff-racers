@@ -8,6 +8,11 @@ macOS builds of the last three were never started.
 
 ## Unreleased
 
+### Added
+
+- **Choose the renderer** in SETTINGS > GRAPHICS > RENDERER: AUTO, DIRECTX 12, VULKAN or OPENGL on Windows, AUTO, VULKAN or OPENGL on Linux. The game restarts once.
+  If the choice does not start, the next launch returns to AUTO and the main menu says so.
+
 ### Changed
 
 - The game now runs on Defold 1.14.2. The Windows version starts with DirectX 12 and changes to Vulkan or OpenGL by itself if that does not work. Not tested on real Windows yet.

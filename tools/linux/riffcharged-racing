@@ -54,7 +54,7 @@ run_engine() {
     if [ "$api" = auto ]; then
         "$chosen" --config=project.write_log_file=2 "--config=project.log_dir=$log_dir" --config=display.display_device_info=1 "--config=racing.graphics_status_file=$status" "$@" > "$log" 2>&1 &
     else
-        "$chosen" "--graphics-adapter=$api" --config=project.write_log_file=2 "--config=project.log_dir=$log_dir" --config=display.display_device_info=1 "--config=racing.graphics_status_file=$status" "$@" > "$log" 2>&1 &
+        "$chosen" "--graphics-adapter=$api" --config=racing.renderer_fixed=1 --config=project.write_log_file=2 "--config=project.log_dir=$log_dir" --config=display.display_device_info=1 "--config=racing.graphics_status_file=$status" "$@" > "$log" 2>&1 &
     fi
     pid=$!;startup_reason=unknown;retry=0;tick=0
     while kill -0 "$pid" 2>/dev/null && [ "$tick" -lt 300 ]; do

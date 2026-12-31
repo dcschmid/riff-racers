@@ -121,6 +121,9 @@ local function change(self,d,dir)
   if d.id=="graphics.display_mode" and not state.pause_ui and require("game.core.preferences.display").mismatch(state.settings) then
    dialogs.open(self,"display",{mode=value});return
   end
+  if d.renderer and not state.pause_ui and require("game.core.preferences.renderer").mismatch(state.settings) then
+   dialogs.open(self,"renderer",{value=value});return
+  end
   -- FULLSCREEN <-> BORDERLESS needs no restart: the window manager's fullscreen state is switched at once (Linux/X11).
   if d.id=="graphics.display_mode" then require("game.core.preferences.display").start_wm(state.settings) end
   if d.category=="audio" and d.type=="slider" then
