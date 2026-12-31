@@ -28,15 +28,19 @@ ARCH = {'intel': dict(cpu=0x01000007, name='x86_64', label='macOS-Intel', key='m
 
 
 def macho(path):
+    """CPU, minimum macOS and the names of the linked system libraries of a program file."""
     head = path.read_bytes()[:64 * 1024 * 1024]
     magic, cpu = struct.unpack('<Ii', head[:8])
     if magic != 0xFEEDFACF: raise ValueError('not a thin 64-bit Mach-O file: ' + str(path))
-    count, offset, minimum = struct.unpack('<I', head[16:20])[0], 32, None
+    count, offset, minimum, libraries = struct.unpack('<I', head[16:20])[0], 32, None, set()
     for _ in range(count):
         command, size = struct.unpack('<II', head[offset:offset + 8])
         if command == 0x32: minimum = struct.unpack('<I', head[offset + 12:offset + 16])[0]       # LC_BUILD_VERSION: minos
+        if command == 0xC:                                                                          # LC_LOAD_DYLIB
+            name = head[offset + struct.unpack('<I', head[offset + 8:offset + 12])[0]:offset + size].split(b'\0')[0]
+            libraries.add(name.decode().rsplit('/', 1)[-1])
         offset += size
-    return cpu & 0xFFFFFFFF, '%d.%d' % (minimum >> 16, (minimum >> 8) & 255) if minimum else None
+    return cpu & 0xFFFFFFFF, '%d.%d' % (minimum >> 16, (minimum >> 8) & 255) if minimum else None, libraries
 
 
 def settings(app):
@@ -62,7 +66,9 @@ def check(app, arch):
     if parser['project']['version'] != info.get('CFBundleShortVersionString'): problems.append('game.projectc version differs from Info.plist')
     if not (app / 'Contents/Resources' / str(info.get('CFBundleIconFile'))).is_file(): problems.append('icon file named by Info.plist is missing')
     if parser['release'].get('architecture') != want['name']: problems.append('game.projectc architecture is %r, expected %r' % (parser['release'].get('architecture'), want['name']))
-    cpu, minimum = macho(executable)
+    cpu, minimum, libraries = macho(executable)
+    for name in ('Metal', 'OpenGL'):
+        if name not in libraries: problems.append('program file lacks a graphics interface: ' + name)
     if cpu != want['cpu']: problems.append('program file CPU 0x%x does not match %s' % (cpu, arch))
     if parser['release'].get('dirty') != '0': problems.append('the app was built from a dirty tree')
     return problems

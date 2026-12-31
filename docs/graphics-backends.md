@@ -20,7 +20,7 @@ Vulkan and OpenGL by itself, Windows starts from DirectX 12. `opengl.appmanifest
 | --- | --- | --- |
 | Linux x86-64 | Vulkan, OpenGL | Defold Vulkan preference, OpenGL fallback |
 | Windows x86-64 | DirectX 12, Vulkan, OpenGL | In this order, by the engine itself; test on real Windows pending |
-| macOS Intel / Apple silicon | Metal, OpenGL | Native Metal configuration prepared; stability/build/GPU QA pending |
+| macOS Intel / Apple silicon | Metal, OpenGL | In this order, by the engine itself; built, test on a real Mac pending |
 | Android, iOS, HTML5 | Pinned engine defaults | No platform contexts overridden |
 
 The stock cached Linux engine previously included only OpenGL. Bob now builds
@@ -113,10 +113,9 @@ Its text refreshes twice per second; there is no per-frame logging. Draw calls a
 triangles are explicitly unavailable. The panel is gated by engine `is_debug` and
 does not appear in a Release engine, even when file logging is enabled.
 
-Native Metal is the macOS default in 1.14.0; the existing manifest still includes
-OpenGL as well. macOS hardware/shader QA is required before shipping that
-configuration. See the [official 1.14.0 release](https://forum.defold.com/t/defold-1-14-0-has-been-released/83348)
-and pinned manifest choices above. No macOS success is inferred from Linux tests.
+Native Metal is the macOS default since 1.14.0; the manifest adds OpenGL. Builds, limits and
+the open test on a real Mac: [macos-metal.md](engineering/defold-1.14.2/macos-metal.md).
+No macOS success is inferred from Linux tests.
 
 Fullscreen is selected at launch (`game.project` starts fullscreen; a saved Windowed
 choice is applied by one engine `reboot`, see Rendering 2.0); the panel labels it **running**. Actual fullscreen is verified with

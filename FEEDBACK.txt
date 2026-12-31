@@ -42,6 +42,9 @@ WHERE ARE LOGS AND SAVES
   Windows:  log   log.txt in the game folder, next to RiffchargedRacing.exe (rewritten at every
                   start: copy it right after the problem happens)
             saves %APPDATA%\riff_racers\
+  macOS:    log   ~/Library/Application Support/RIFFCHARGEDRACING/log.txt (rewritten at every
+                  start; in Finder: Go > Go to Folder, then paste the folder)
+            saves ~/Library/Application Support/riff_racers/
   Next to the save the game keeps preferences.backup (the last good copy) and, after an
   update, preferences.migration-backup (your save from before the update). If the game
   says PROFILE PROTECTED, your files are untouched and progress is not being saved: do not

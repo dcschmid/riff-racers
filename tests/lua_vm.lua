@@ -15,6 +15,20 @@ check(limits.maxtrace>=12000 and limits.maxtrace<=65535,"room for twice the 6000
 check(limits.maxmcode>=8192,"at least 8 MiB of machine code")
 package.loaded["jit.opt"]={start=function() error("unknown option") end}
 check(limits.apply()==false,"a compiler that refuses the option does not stop the game")
+-- Macs with an Apple processor (Defold issue 14186): one large area for the machine code, because the system may refuse the place for a second one
+local function options(os_name,arch,refuse)
+    local list={}
+    rawset(_G,"jit",{os=os_name,arch=arch})
+    package.loaded["jit.opt"]={start=function(...) for i=1,select("#",...) do local o=select(i,...);if refuse and o:find(refuse,1,true) then error("unknown option") end;list[#list+1]=o end end}
+    return limits.apply(),table.concat(list," ")
+end
+local applied,given=options("OSX","arm64")
+check(applied and given:find("sizemcode="..limits.sizemcode,1,true) and given:find("maxtrace=",1,true),"a Mac with an Apple processor gets the large area")
+for _,other in ipairs({{"OSX","x64"},{"Linux","x64"},{"Linux","arm64"},{"Windows","x64"}}) do
+    local _,plain=options(other[1],other[2]);check(not plain:find("sizemcode",1,true),"not "..other[1].." "..other[2])
+end
+applied,given=options("OSX","arm64","sizemcode");check(applied and given:find("maxmcode=",1,true),"refusing the area does not lose the limits")
+check(limits.sizemcode*1024>=(limits.keep+7600)*1450 and limits.sizemcode<=limits.maxmcode/2 and limits.sizemcode<65536,"it holds the longest session between two clean-ups (1.4 KiB per trace), a second one stays allowed, and both lie within the reach of an ARM jump")
 package.loaded["jit.opt"]=nil
 check(limits.apply()==false,"no option module: nothing happens")
 -- the store is emptied only while a race loads and only when it holds more than `keep` traces

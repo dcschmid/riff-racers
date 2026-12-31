@@ -84,7 +84,7 @@ def settings(path, channel=None, platform='linux', provenance=None, distribution
     # A7-03: desktop release builds write a log (log.txt beside the executable on Windows, overwritten at every start) so that a bug report can carry it; nothing is sent anywhere
     log = ['write_log_file = 2'] if channel != 'dev' and platform != 'html5' else []
     lines = ['[project]', 'version = ' + version['GAME_VERSION'], *log, '', '[release]', 'channel = ' + channel, *(['rc = ' + rc] if rc else []),
-             'architecture = ' + ('wasm32' if platform == 'html5' else 'x86_64'),
+             'architecture = ' + {'html5': 'wasm32', 'macos-arm64': 'arm64'}.get(platform, 'x86_64'),
              'commit = ' + provenance['commit'], 'dirty = ' + str(int(provenance['dirty'])), 'build_id = ' + build_id,
              'source_fingerprint = ' + provenance['source_fingerprint'], 'distribution = ' + distribution]
     # ALPHA-14: the itch.io desktop build asks api.itch.io/wharf/latest for a newer version; the account/slug is the public project of tools/release/itch-targets.json (one source)

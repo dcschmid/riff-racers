@@ -10,12 +10,14 @@ macOS builds of the last three were never started.
 
 ### Added
 
-- **Choose the renderer** in SETTINGS > GRAPHICS > RENDERER: AUTO, DIRECTX 12, VULKAN or OPENGL on Windows, AUTO, VULKAN or OPENGL on Linux. The game restarts once.
+- **Choose the renderer** in SETTINGS > GRAPHICS > RENDERER: AUTO, DIRECTX 12, VULKAN or OPENGL on Windows, AUTO, VULKAN or OPENGL on Linux, AUTO, METAL or OPENGL on macOS. The game restarts once.
   If the choice does not start, the next launch returns to AUTO and the main menu says so.
 
 ### Changed
 
 - The game now runs on Defold 1.14.2. The Windows version starts with DirectX 12 and changes to Vulkan or OpenGL by itself if that does not work. Not tested on real Windows yet.
+- macOS with Apple processors: a protection against a fault of the engine that can make the game slow for a whole session. Tested on Linux only, no Mac version was ever started by us.
+- `FEEDBACK.txt` says where a Mac keeps the log and the saves.
 
 ## 0.3.2-alpha — published 2026-12-31 (new track pictures)
 
