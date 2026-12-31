@@ -27,7 +27,7 @@ CORE=(
 UI=(
     'championship_navigation', 'championship_setup', 'championship_hub', 'championship_finish', 'ui_motion',
     'ui_accessibility', 'ui_contrast', 'select_model', 'setup_model', 'results_model', 'hud_ui', 'hud_model',
-    'hud_map', 'hud_shapes', 'hud_detail', 'hud_tactics', 'pause_model', 'settings_model', 'renderer_choice', 'settings_persistence', 'controls_model', 'credits_ui', 'lobby_model',
+    'hud_map', 'hud_shapes', 'hud_detail', 'hud_tactics', 'pause_model', 'settings_model', 'renderer_choice', 'render_targets', 'shadow_rate', 'weather_atmosphere_render', 'camera_chase', 'lua_vm', 'settings_persistence', 'controls_model', 'credits_ui', 'lobby_model',
     'lobby_router', 'ui_kit', 'ui_focus', 'ui_layout', 'ui_text_fit', 'ui_main_menu',
     'ui_driver_select', 'grid_tyre_input', 'grid_hold', 'ui_calm', 'update_check', 'save_compat',
 )

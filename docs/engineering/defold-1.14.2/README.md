@@ -4,6 +4,7 @@ Extensions and other dependencies: [dependencies.md](dependencies.md) (package 6
 Vulkan and OpenGL on Linux: [linux-backends.md](linux-backends.md) (package 6.5.05).
 DirectX 12, Vulkan and OpenGL on Windows: [windows-backends.md](windows-backends.md) (package 6.5.06).
 Metal and OpenGL on macOS: [macos-metal.md](macos-metal.md) (package 6.5.07).
+Render pipeline, materials and shaders: [render-pipeline.md](render-pipeline.md) (package 6.5.08).
 
 ## Version lock
 

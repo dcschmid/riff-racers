@@ -16,6 +16,7 @@ macOS builds of the last three were never started.
 ### Changed
 
 - The game now runs on Defold 1.14.2. The Windows version starts with DirectX 12 and changes to Vulkan or OpenGL by itself if that does not work. Not tested on real Windows yet.
+- Glowing lamps, flames and signs no longer flicker in small blocks on NVIDIA cards with Vulkan. Earlier versions did this too.
 - macOS with Apple processors: a protection against a fault of the engine that can make the game slow for a whole session. Tested on Linux only, no Mac version was ever started by us.
 - `FEEDBACK.txt` says where a Mac keeps the log and the saves.
 
