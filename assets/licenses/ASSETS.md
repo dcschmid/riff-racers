@@ -151,11 +151,10 @@ Native GUI waveform, racing-line graphics and intro motion are original project
 art in `game/ui` (project original). The title showcase reuses approved Iron Chorus stage,
 portal, screen, light and smoke models with no additional third-party assets.
 `tools/asset_import/menu_audio.py` generates the original short menu pulse/cue
-without samples (project original). `assets/processed/ui/iron-chorus.png` is an unmodified
-HUD-free Defold screenshot of existing original circuit art, captured by
-`tools/validation/menu_preview.py` (project original). It and `razorline-riot.png` were taken again on 2026-12-30, because the
-old pictures showed the earlier name of the game (`--track iron_chorus --node 369` and `--track razorline_riot --node 372`, both with
-`--engine-arg=--config=racing.atmosphere=no_fog` and `--engine-arg='--config=racing.photo=rel=1;pos=0,4.4,-9.5;look=0,3.7,20;fov=60;freeze=-1;preroll=60'`). Lato's existing OFL license remains
+without samples (project original). The five track pictures of the menus (`assets/processed/ui/iron-chorus.png`,
+`razorline-riot.png`, `cathedral-of-ash.png`, `machine-reign.png`, `frostfire-run.png`) are HUD-free Defold screenshots of
+existing original art, scaled down from 2560x1440 and otherwise unchanged (project original). All five were taken again on
+2026-12-31 with the new drivers and karts by `python3 tools/validation/menu_preview.py`, which holds every camera. Lato's existing OFL license remains
 a separate attribution above. Source-pack hashes are unchanged.
 
 ## Official title logo (2026-12-30)

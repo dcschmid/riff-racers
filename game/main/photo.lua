@@ -127,7 +127,7 @@ function M.step(view,kart,track)
             view.frozen=view.frames
             race.paused=true
             local k=session.karts[1]
-            print(string.format("PHOTO_FROZEN t=%.2f phase=%s kart1=%.1f,%.2f,%.1f yaw=%.2f speed=%.1f grounded=%s",race.elapsed,race.phase,k.x,k.y,k.z,k.yaw,k.speed,tostring(k.grounded)))
+            print(string.format("PHOTO_FROZEN track=%s t=%.2f phase=%s kart1=%.1f,%.2f,%.1f yaw=%.2f speed=%.1f grounded=%s",session.track.id,race.elapsed,race.phase,k.x,k.y,k.z,k.yaw,k.speed,tostring(k.grounded)))
         end
     end
 end

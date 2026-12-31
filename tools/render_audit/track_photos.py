@@ -127,6 +127,8 @@ def main():
                 if 'ERROR:SCRIPT:' in text or 'ERROR:RESOURCE:' in text:
                     raise RuntimeError('engine error; see %s' % log)
                 if frozen is None and 'PHOTO_FROZEN' in text:
+                    if 'PHOTO_FROZEN track=%s ' % a.track not in text:          # seen once on 2026-12-31 with four engines at the same time
+                        raise RuntimeError('another track than %s was loaded; see %s' % (a.track, log))
                     frozen = time.monotonic()
                 if frozen is not None and time.monotonic() - frozen >= a.settle:
                     break

@@ -50,3 +50,11 @@ Stand 2026-11-30, finaler Kandidat gebaut und geprüft. Spalte **Status** = Stan
 **Ausdrücklich übernommene Abweichungen:** keine Probe auf der Testseite (`riff-racers-upload-test` antwortet bei butler `invalid game`); das Windows-Paket und beide macOS-Apps wurden **nie gestartet**, die Apps sind nicht signiert; 15 Geräusche stehen auf `REVIEW` (10 am 2026-11-30 freigegeben, neu `grate_hiss`, `grate_sizzle`, `grate_warm`, `gust_blow`, `gust_rise`); die offenen Fehler D-01 und D-04 bis D-14 des [Sprint-6-Gates](../../engineering/track-engineering-sprint-6/release-gate.md) (kein P0, kein P1).
 
 Das RC-Manifest wurde in einem sauberen Auszug des Bau-Commits erstellt: der Branch stand schon einen Commit weiter (`563c1917`, nur eine Zeile in `.gitignore`).
+
+## Nachtrag 2026-12-30: Freigabe für `0.3.1-alpha.1` (zwölf neue Fahrer und Karts)
+
+**Entscheidung: GO** für `0.3.1-alpha.1`, Commit `e2f32f25ff988e2bdd6aee86bae55dedf7ca88bd`, vier ZIPs ([RC-Manifest](../0.3.1-alpha.1/rc-manifest.json) `frozen`, `rc_manifest verify` PASS): Windows `87db05d2a1edbe37e7f7f7a9b680bf17311f58e1b4d25511d62c3298b79f864d`, Linux `38a9bbc777c68fda780c7f9b4ab9b106873138a46467cf5d9d4863b3154ef09b`, macOS Apple Silicon `3f4b990ee9b9296523726a6e0d9b45a6153069802d8bab642bc0ac07284ee93d`, macOS Intel `74ef744c262ea423f582d5aa5a6c013a195d9f7e51992aae6ebd7ebfda6f9c9d`.
+
+**Entwicklerfreigabe:** Daniel Schmid (BrimFrame, `dcschmid`), **2026-12-30**, erteilt im Chat, wörtlich: „okay dann bitte mergen einen Release erstellen mit Release Tag und beschreibung, dann bitte die Releases Bauen für itch.io und hochladen“. Auf die Frage, ob alle vier Pakete ohne Probe öffentlich nach `brimframe/riffcharged-racing` gehen dürfen (sofort sichtbar, Windows und macOS nie gestartet, Mac-Apps nicht signiert), Auswahl: „Ohne Probe, alle vier“.
+
+**Ausdrücklich übernommene Abweichungen:** keine Probe auf der Testseite (sie existiert nicht); das Windows-Paket und beide macOS-Apps wurden **nie gestartet**, die Apps sind nicht signiert. Die 136 Geräusche und ihre Rechte sind dieselben wie in `0.3.0-alpha.1` (15 auf `REVIEW`, dort freigegeben). Die offenen Fehler aus `0.3.0-alpha.1` gelten weiter.

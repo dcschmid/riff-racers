@@ -2,10 +2,19 @@
 
 Human-written release notes. Versions identify application builds; save schemas
 are documented separately. Published so far, on itch.io: `0.1.0-alpha.1` (2026-11-30,
-Linux and Windows), `0.2.0-alpha.1` (2026-12-06, also macOS, untested on a Mac) and
-`0.3.0-alpha.1` (2026-12-30, Windows and macOS builds not started).
+Linux and Windows), `0.2.0-alpha.1` (2026-12-06, also macOS, untested on a Mac),
+`0.3.0-alpha.1` and `0.3.1-alpha.1` (both 2026-12-30, Windows and macOS builds not started).
 
-## 0.3.1-alpha.1 — not published yet (new drivers and karts)
+## 0.3.2-alpha — not published yet (new track pictures)
+
+### Changed
+
+- New track pictures in the menus. They show the new drivers and karts, and Cathedral Circuit, Thunderforge and Frostfire Run as they look since their rebuild. `tools/validation/menu_preview.py` takes all five again.
+- Riff Rewind recordings saved in an earlier version cannot be watched in this one, as with every new version.
+
+## 0.3.1-alpha.1 — published 2026-12-30 (new drivers and karts)
+
+Packages, checks and open points: [docs/releases/0.3.1-alpha.1](docs/releases/0.3.1-alpha.1/README.md).
 
 ### Changed
 

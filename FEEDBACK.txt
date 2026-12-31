@@ -14,7 +14,7 @@ THE GAME COLLECTS NOTHING
 
 BUG REPORT - copy this, fill in what you can, skip what you do not know
   Version:        (bottom right of the title screen, or the top of Settings and Credits,
-                   e.g. "Alpha v0.3.1-alpha.1+rc.1",
+                   e.g. "Alpha v0.3.2-alpha+rc.1",
                    or the line GAME_VERSION / RC / COMMIT in build-info.txt)
   System:         Windows 10/11 or Linux (distribution + version)
   Hardware:       graphics card + processor + memory (if you know it)

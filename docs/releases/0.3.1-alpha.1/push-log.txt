@@ -1,0 +1,23 @@
+VALIDATE: 0.3.1-alpha.1 beta, commit e2f32f25ff98, all 4 bundles complete, packages match the release manifest
+REHEARSAL WAIVED by the owner: owner waived in chat 2026-12-30: the test page riff-racers-upload-test does not exist
+PUSH windows -> brimframe/riffcharged-racing:windows (0.3.1-alpha.1)
+  butler: • Build is now processing, should be up in a bit.
+  butler: 
+  butler: Use the `butler status brimframe/riffcharged-racing:windows` for more information.
+CONFIRMED windows: butler status shows the processed build at 0.3.1-alpha.1
+PUSH linux -> brimframe/riffcharged-racing:linux (0.3.1-alpha.1)
+  butler: • Build is now processing, should be up in a bit.
+  butler: 
+  butler: Use the `butler status brimframe/riffcharged-racing:linux` for more information.
+CONFIRMED linux: butler status shows the processed build at 0.3.1-alpha.1
+PUSH macos-arm64 -> brimframe/riffcharged-racing:macos-arm64 (0.3.1-alpha.1)
+  butler: • Build is now processing, should be up in a bit.
+  butler: 
+  butler: Use the `butler status brimframe/riffcharged-racing:macos-arm64` for more information.
+CONFIRMED macos-arm64: butler status shows the processed build at 0.3.1-alpha.1
+PUSH macos-intel -> brimframe/riffcharged-racing:macos-intel (0.3.1-alpha.1)
+  butler: • Build is now processing, should be up in a bit.
+  butler: 
+  butler: Use the `butler status brimframe/riffcharged-racing:macos-intel` for more information.
+CONFIRMED macos-intel: butler status shows the processed build at 0.3.1-alpha.1
+RELEASE COMPLETE: linux, macos-arm64, macos-intel, windows
