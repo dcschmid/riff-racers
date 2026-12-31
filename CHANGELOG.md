@@ -3,9 +3,12 @@
 Human-written release notes. Versions identify application builds; save schemas
 are documented separately. Published so far, on itch.io: `0.1.0-alpha.1` (2026-11-30,
 Linux and Windows), `0.2.0-alpha.1` (2026-12-06, also macOS, untested on a Mac),
-`0.3.0-alpha.1` and `0.3.1-alpha.1` (both 2026-12-30, Windows and macOS builds not started).
+`0.3.0-alpha.1` and `0.3.1-alpha.1` (both 2026-12-30) and `0.3.2-alpha` (2026-12-31). The Windows and
+macOS builds of the last three were never started.
 
-## 0.3.2-alpha — not published yet (new track pictures)
+## 0.3.2-alpha — published 2026-12-31 (new track pictures)
+
+Packages, checks and open points: [docs/releases/0.3.2-alpha](docs/releases/0.3.2-alpha/README.md).
 
 ### Changed
 

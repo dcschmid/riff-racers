@@ -58,3 +58,11 @@ Das RC-Manifest wurde in einem sauberen Auszug des Bau-Commits erstellt: der Bra
 **Entwicklerfreigabe:** Daniel Schmid (BrimFrame, `dcschmid`), **2026-12-30**, erteilt im Chat, wörtlich: „okay dann bitte mergen einen Release erstellen mit Release Tag und beschreibung, dann bitte die Releases Bauen für itch.io und hochladen“. Auf die Frage, ob alle vier Pakete ohne Probe öffentlich nach `brimframe/riffcharged-racing` gehen dürfen (sofort sichtbar, Windows und macOS nie gestartet, Mac-Apps nicht signiert), Auswahl: „Ohne Probe, alle vier“.
 
 **Ausdrücklich übernommene Abweichungen:** keine Probe auf der Testseite (sie existiert nicht); das Windows-Paket und beide macOS-Apps wurden **nie gestartet**, die Apps sind nicht signiert. Die 136 Geräusche und ihre Rechte sind dieselben wie in `0.3.0-alpha.1` (15 auf `REVIEW`, dort freigegeben). Die offenen Fehler aus `0.3.0-alpha.1` gelten weiter.
+
+## Nachtrag 2026-12-31: Freigabe für `0.3.2-alpha` (neue Streckenbilder im Menü)
+
+**Entscheidung: GO** für `0.3.2-alpha`, Commit `2ae01a18b679fa35675ac45b633345657da03c43`, vier ZIPs ([RC-Manifest](../0.3.2-alpha/rc-manifest.json) `frozen`, `rc_manifest verify` PASS): Windows `b0588fa3666fc4d82104644d89f95c2f6aca39776cb2fc2db3591efca78847d3`, Linux `84ebb62ab88862032a2d5f1c38a3d49e7c49a9d36b20280fb37a6f3c416a41b6`, macOS Apple Silicon `2329d1155d3f27e9271d07bfb58955122652b104a39b61da3559a55e7ef84c22`, macOS Intel `dcaadcc4e8f7f629614758bd103c0e651e5cf3ee91bb34e713e431fdf07be0a3`.
+
+**Entwicklerfreigabe:** Daniel Schmid (BrimFrame, `dcschmid`), **2026-12-31**, erteilt im Chat, wörtlich: „dann mach das bitte und releas dann das ganze als 0.3.2-alpha dann“. Auf die Frage, ob alle vier Pakete ohne Probe öffentlich nach `brimframe/riffcharged-racing` gehen dürfen (sofort sichtbar, Windows und macOS nie gestartet, Mac-Apps nicht signiert), Auswahl: „Ohne Probe, alle vier“.
+
+**Ausdrücklich übernommene Abweichungen:** keine Probe auf der Testseite (sie existiert nicht); das Windows-Paket und beide macOS-Apps wurden **nie gestartet**, die Apps sind nicht signiert. Die 136 Geräusche und ihre Rechte sind dieselben wie in `0.3.1-alpha.1` (15 auf `REVIEW`, für `0.3.0-alpha.1` freigegeben). Die offenen Fehler aus `0.3.0-alpha.1` gelten weiter.
