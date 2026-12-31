@@ -22,13 +22,13 @@ Every registered Metal track overlay supplies `intro.paths` (two flights, each t
 | Thunderforge / `machine_reign` | (12,140,-32) → (-3,14,-45) | (-12,150,-36) → (3,14,-46) | (0,0,-24) |
 | Frostfire Run / `frostfire_run` | (-12,145,-24) → (4,16,-48) | (12,155,-28) → (-4,16,-50) | (0,0,-16) |
 
-Every second anchor aims at `(0,3,-4)`. The repository's cathedral is currently named **Cathedral Circuit**, rather than “Into the Cathedral”; its existing identity/assets are preserved. The flights show the existing starting arena/gantry and skyline, not invented scenery or distant off-track routes. A new track supplies its own overlay anchors; absent cinematic data falls back to the existing immediate countdown.
+Every second anchor aims at `(0,3,-4)`. `grid_side` is the distance to the side at which the camera follows the grid: 7.2 m, on Razorline Riot 6.4 m, because the fence beside the pit wall stands closer there. The repository's cathedral is currently named **Cathedral Circuit**, rather than “Into the Cathedral”; its existing identity/assets are preserved. The flights show the existing starting arena/gantry and skyline, not invented scenery or distant off-track routes. A new track supplies its own overlay anchors; absent cinematic data falls back to the existing immediate countdown.
 
 ## Verification tools
 
 - `tests/race_intro.lua`: all five tracks, seeded fields, phase skips/repeated skips, pause, grid immobility, authoritative GO/time, preferences/history and every difficulty's 12-racer lap contract. Registered in `tools/validation/validate.py`.
 - `tools/validation/intro_paths.lua`: exports real sampler poses for 48 combinations of player grid slot, flight and pass side per track, each in clear and fog visibility, sampled at 20 Hz.
-- `tools/validation/intro_geometry.py`: optional offline QA against processed GLB triangles, including decorative geometry without Bullet collision. Uses QA-only numpy/trimesh/scipy/rtree; no game dependency. Reports sampled clearance plus a conservative continuous segment bound. Meshes and track geometry are not modified.
+- `tools/validation/intro_geometry.py`: distance of every sampled camera to the exported triangles of the track, including decorative geometry without collision and the shared parts. Limit 0.45 m, also between two samples. numpy only, about 10 s; `tests/test_intro_clearance.py` runs it in every `./tools/validate`. Meshes and track geometry are not modified.
 - `tools/validation/intro_probe.py <engine> full|fly|grid|rev|pad`: real shell selection, native 1280×800 captures, phase assertions and optional virtual Linux Xbox input. `RIFF_TRACK` chooses the actual track using the normal selector with the existing debug unlock. Track identity is asserted against the running race.
 - `tools/validation/intro_preferences_probe.py <engine> 1280x800`: edits the real Settings UI, watches an intro, restarts the process and verifies stored history and both auto-skip modes.
 - `racing.intro_probe=1`: development-only read-only transition/grid assertions and frame/memory observations. Normal play does not collect measurements.
