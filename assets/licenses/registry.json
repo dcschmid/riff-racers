@@ -1051,8 +1051,8 @@
       "id": "iron-chorus-menu-preview",
       "creator": "Project contributors",
       "license": "LicenseRef-Project-Original",
-      "source": "tools/validation/menu_preview.py (Defold capture of existing original Iron Chorus art)",
-      "output": "assets/processed/ui/iron-chorus.png"
+      "source": "tools/validation/menu_preview.py (Defold captures of existing original track, driver and kart art)",
+      "output": "assets/processed/ui/{iron-chorus,razorline-riot,cathedral-of-ash,machine-reign,frostfire-run}.png"
     },
     {
       "id": "riff-sfx-accents",

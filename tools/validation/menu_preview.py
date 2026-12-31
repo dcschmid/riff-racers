@@ -1,40 +1,53 @@
 #!/usr/bin/env python3
-"""Capture a HUD-free static preview using the existing native race/review camera.
+"""Take the menu pictures of the tracks again: five karts on the way to the landmark of the start straight, real frames of the game without HUD.
 
-  menu_preview.py <dmengine> [--track iron_chorus] [--node 111] [--lane 0] [--out assets/processed/ui/iron-chorus.png] [--delay 3]
+  python3 tools/validation/menu_preview.py [--track ID ...] [--out assets/processed/ui]
 
-Under xvfb: xvfb-run -a -s '-screen 0 1280x720x24' python3 tools/validation/menu_preview.py .cache/defold/dmengine --track razorline_riot ...
+Needs a current ./tools/defold build and an unlocked desktop (tools/render_audit/track_photos.py opens a small window per picture). Every picture is
+taken at 2560x1440 and only scaled down to 1280x720, which smooths the edges. track_photos.py refuses a run that loaded another track.
+After a change of drivers, karts, a start straight or the name of the game: run it, LOOK at the pictures, then ./tools/defold build.
 """
-import argparse,os,subprocess,sys,time
-# QA runs never reach the speakers: OpenAL Soft is forced onto its null backend.
-os.environ.setdefault('ALSOFT_DRIVERS','null')
+import argparse,subprocess,sys,tempfile,time
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
-ROOT=Path(__file__).resolve().parents[2];os.chdir(ROOT)
-p=argparse.ArgumentParser()
-p.add_argument('engine')
-p.add_argument('--track',default='iron_chorus')
-p.add_argument('--node',type=int,default=111)
-p.add_argument('--lane',type=float,default=0)
-p.add_argument('--out',default='')
-p.add_argument('--delay',type=float,default=3)
-p.add_argument('--engine-arg',action='append',default=[],help='one extra engine argument, e.g. --engine-arg=--config=racing.photo=... (repeatable)')
-a=p.parse_args()
-out=Path(a.out) if a.out else ROOT/('assets/processed/ui/'+a.track.replace('_','-')+'.png')
-log=ROOT/'build/evidence/shell/preview.log';log.parent.mkdir(parents=True,exist_ok=True)
-with log.open('w') as stream:
-    process=subprocess.Popen([a.engine,'--config=racing.boot_mode=race','--config=racing.preview_capture=1','--config=racing.track='+a.track,
-        '--config=racing.review_node='+str(a.node),'--config=racing.review_lane='+str(a.lane),'--config=racing.review_speed=0','--config=racing.menu_probe=1','--config=racing.preferences=preview-probe',
-        '--config=engine.webserver_port=0','--config=sound.device=null',*a.engine_arg,'build/default/game.projectc'],
-        stdout=stream,stderr=subprocess.STDOUT,env={**os.environ,'LP_NUM_THREADS':'2'})
-    try:
-        deadline=time.monotonic()+50
-        while 'SHELL_STATE RACE\n' not in log.read_text():
-            if 'ERROR:SCRIPT:' in log.read_text() or time.monotonic()>deadline:raise RuntimeError(log.read_text()[-1800:])
-            time.sleep(.1)
-        time.sleep(a.delay)
-        subprocess.run(['import','-window','root',str(out)],check=True,timeout=15)
-        print('PREVIEW PASS actual-engine HUD-free review shot of',a.track,'->',out)
-    finally:
-        if process.poll() is None:process.terminate()
-        try:process.wait(timeout=5)
-        except subprocess.TimeoutExpired:process.kill();process.wait()
+from threading import Lock
+ROOT=Path(__file__).resolve().parents[2]
+# The lead kart drives right of the middle (the track name stands at the bottom left of the card); the four starter karts are placed ahead of it.
+# lead: driver of kart 1; node: racing-line node of kart 1; field: (nodes ahead, metres to the left of the line) per kart 2..5;
+# pos/look: camera and target in the frame of kart 1 (left, up, ahead)
+USUAL=dict(speed=22,freeze=.3,field=[(1,2.7),(2,-3.8),(2,.4),(3,3.9)],pos=(1.5,2.8,-7),look=(1.2,2.0,16),fov=63)
+SHOTS={
+    'iron_chorus':dict(USUAL,lead='mika_blaze',node=369),
+    'razorline_riot':dict(USUAL,lead='jax_monroe',node=371,look=(1.2,1.9,16)),
+    'cathedral_of_ash':dict(USUAL,lead='rhythm_kaur',node=3,fov=58),
+    'machine_reign':dict(USUAL,lead='daniel_stormforge',node=277,field=[(1,2.9),(1,-.4),(2,-4.2),(3,3.9)],look=(1.2,1.8,16),fov=58),
+    'frostfire_run':dict(USUAL,lead='leo_cruz',node=336,speed=18,freeze=.2,field=[(1,2.9),(1,-.4),(2,-4.2),(3,3.9)],pos=(1.5,2.8,-6.6),look=(1.2,2.2,16),fov=66),
+}
+LANE=-2.3
+start=Lock()
+def numbers(values): return ','.join('%g'%v for v in values)
+def take(track,out,work):
+    s=SHOTS[track];name='menu-'+track.replace('_','-')
+    photo='rel=1;pos=%s;look=%s;fov=%g;freeze=%g;field_n=%s;field_l=%s'%(numbers(s['pos']),numbers(s['look']),s['fov'],s['freeze'],
+        numbers(n for n,_ in s['field']),numbers(l for _,l in s['field']))
+    command=[sys.executable,str(ROOT/'tools/render_audit/track_photos.py'),'--track',track,'--name',name,'--size','2560x1440','--photo',photo,
+        '--weather','clear','--review-node','%d:%g:%g'%(s['node'],s['speed'],LANE),'--quality-override','shadow_distance=200,shadow_size=4096,prop_distance=3',
+        '--config','racing.atmosphere=no_fog','--config','racing.review_driver='+s['lead'],'--settle','2.5','--timeout','30','--out',str(work)]
+    for _ in range(3):                       # an engine now and then hangs while it starts in the nested display
+        with start: time.sleep(1.5)          # two starts at the same moment would choose the same display number
+        result=subprocess.run(command,capture_output=True,text=True)
+        if result.returncode==0:
+            target=out/(track.replace('_','-')+'.png')
+            subprocess.run(['magick',str(work/(name+'.png')),'-filter','Lanczos','-resize','1280x720','-strip','PNG24:'+str(target)],check=True)
+            return 'PREVIEW PASS '+track+' -> '+str(target)
+    return 'PREVIEW FAIL '+track+' '+result.stderr[-300:]
+def main():
+    p=argparse.ArgumentParser(description=__doc__,formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument('--track',nargs='+',choices=sorted(SHOTS),default=list(SHOTS))
+    p.add_argument('--out',type=Path,default=ROOT/'assets/processed/ui')
+    a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True)
+    with tempfile.TemporaryDirectory() as work,ThreadPoolExecutor(2) as pool:
+        lines=list(pool.map(lambda t:take(t,a.out,Path(work)),a.track))
+    print('\n'.join(lines))
+    return any('PREVIEW FAIL' in line for line in lines)
+if __name__=='__main__': sys.exit(main())

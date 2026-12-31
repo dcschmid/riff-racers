@@ -60,9 +60,10 @@ are the per-track authoring commands.
 4. Run asset export, validate/build and the menu/race probes. Test navigation with
    several real entries. No Track Select code edits are needed.
 
-For Iron Chorus regenerate the preview with
-`xvfb-run -a -s '-screen 0 1280x720x24' python3 tools/validation/menu_preview.py
-.cache/defold/dmengine`. It captures native engine output without HUD; no paintover.
+`python3 tools/validation/menu_preview.py [--track ID]` takes the preview pictures again (about a minute for all five;
+camera, lead driver and field per track are in its `SHOTS`). It captures native engine output without HUD at double
+size and scales it down; no paintover. Run it after a change of drivers, karts or a start straight, look at the
+pictures, then build again.
 Preview images are small static assets; Track Select never loads a full track.
 
 Future drivers and karts already live in separate `racers.json` definitions.

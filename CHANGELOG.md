@@ -5,6 +5,12 @@ are documented separately. Published so far, on itch.io: `0.1.0-alpha.1` (2026-1
 Linux and Windows), `0.2.0-alpha.1` (2026-12-06, also macOS, untested on a Mac),
 `0.3.0-alpha.1` and `0.3.1-alpha.1` (both 2026-12-30, Windows and macOS builds not started).
 
+## Unreleased
+
+### Changed
+
+- New track pictures in the menus. They show the new drivers and karts, and Cathedral Circuit, Thunderforge and Frostfire Run as they look since their rebuild. `tools/validation/menu_preview.py` takes all five again.
+
 ## 0.3.1-alpha.1 — published 2026-12-30 (new drivers and karts)
 
 Packages, checks and open points: [docs/releases/0.3.1-alpha.1](docs/releases/0.3.1-alpha.1/README.md).
