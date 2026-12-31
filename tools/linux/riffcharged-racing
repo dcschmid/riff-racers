@@ -7,7 +7,7 @@ classify() {
     if grep -Ei 'Renderer:|Vulkan device selected:|Device: Vulkan|Device ID:.*Type:' "$1" |
         grep -Eiq 'llvmpipe|lavapipe|softpipe|swiftshader|software rasterizer|swrast|Type:[[:space:]]*cpu'; then
         printf 'software\n'
-    elif grep -Eiq 'libvulkan[^ :]*:.*(cannot open|not found|file too short)|Could not (initialize|create|open) (graphics|window)|Failed to (initialize|create|open) (Vulkan|OpenGL|graphics|window)|No (supported )?graphics adapter|Could not install.*graphics adapter' "$1"; then
+    elif grep -Eiq 'libvulkan[^ :]*:.*(cannot open|not found|file too short)|Could not (initialize|create|open) (graphics|window)|Failed to (initialize|create|open) (Vulkan|OpenGL|graphics|window)|No (supported )?graphics adapter|Could not install.*graphics adapter|Failed to install graphics adapter|Unable to create the graphics context' "$1"; then
         printf 'graphics-failure\n'
     else
         printf 'unknown\n'
@@ -79,6 +79,8 @@ run_engine() {
     evidence=$log
     [ ! -f "$log_dir/log.txt" ] || evidence=$log_dir/log.txt
     startup_reason=$(classify "$evidence")
+    # Vulkan asked for by name without a driver: a Release engine of Defold 1.14.2 ends with code 1 before it opens a log.
+    if [ "$api" = vulkan ] && [ "$code" = 1 ] && [ ! -s "$evidence" ]; then startup_reason=graphics-failure; fi
     if [ "$startup_reason" = software ]; then printf 'software\n' > "$status"; fi
     # Never retry a failure after application startup or an ordinary clean exit.
     if [ ! -f "$status.ready" ]; then

@@ -32,9 +32,11 @@ Builds are loose files since 1.14.2; only a bundle has a resource archive.
 
 Up to 1.14.1 the combined desktop engines linked the Vulkan loader, a startup dependency
 on `libvulkan.so.1` on Linux / `vulkan-1.dll` on Windows, even if OpenGL is selected. The Linux
-engine of 1.14.2 no longer lists `libvulkan.so.1` as a dependency (`ldd`); Windows was not checked.
-The Linux bundle includes a separate OpenGL executable without this dependency,
-built with `opengl.appmanifest` and `tools/graphics-opengl.settings`. Future Windows
+engine of 1.14.2 no longer does: without the library, or if Vulkan cannot open a window or create its
+context, it changes to OpenGL by itself, unless an interface was asked for by name. Windows was not checked.
+Tested matrix and commands: [linux-backends.md](engineering/defold-1.14.2/linux-backends.md).
+The Linux bundle keeps a separate OpenGL executable, built with `opengl.appmanifest` and
+`tools/graphics-opengl.settings`, for what the engine does not notice: Vulkan by software. Future Windows
 packaging must also cover the missing-loader case; the Linux shell launcher is
 not a Windows launcher.
 
@@ -62,6 +64,8 @@ The first automatic/Vulkan attempt is retried once with the OpenGL executable
 only for a recognized graphics startup failure, loader failure, or selected CPU
 rasterizer. A private readiness file prevents unrelated failures during gameplay
 from restarting the game. An ordinary clean exit or gameplay crash is not retried.
+A Vulkan engine asked for by name that ends with code 1 and an empty log counts as a graphics
+failure too; that is how a Release engine of 1.14.2 reports a missing driver.
 If the OpenGL fallback also selects software, it remains a nonfatal unsupported
 fallback and displays one short GPU-driver warning. Fatal recognized graphics
 failures print an understandable warning, with an optional system dialog if
@@ -182,6 +186,8 @@ explicitly focuses its owned game window before synthetic keys. Long real-deskto
 races still pause on focus loss through the existing game policy; use a private
 display for unattended result/save journeys and keep them separate from GPU proof.
 Display QA requires optional development utilities wmctrl, xprop and ImageMagick.
+On the Radeon `import -window` can return an old picture of a running game; a repeated picture is
+no proof of a frozen game ([linux-backends.md](engineering/defold-1.14.2/linux-backends.md)).
 
 Future Windows QA: both APIs on integrated/dedicated GPUs, Vulkan-loader absence,
 windowed/fullscreen/resize, and packaged race/results/audio/save journeys.
