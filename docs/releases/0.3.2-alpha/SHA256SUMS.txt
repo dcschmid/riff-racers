@@ -1,0 +1,4 @@
+84ebb62ab88862032a2d5f1c38a3d49e7c49a9d36b20280fb37a6f3c416a41b6  packages/RiffchargedRacing-Alpha-v0.3.2-alpha-beta-Linux-x86_64.zip
+b0588fa3666fc4d82104644d89f95c2f6aca39776cb2fc2db3591efca78847d3  packages/RiffchargedRacing-Alpha-v0.3.2-alpha-beta-Windows-x86_64.zip
+dcaadcc4e8f7f629614758bd103c0e651e5cf3ee91bb34e713e431fdf07be0a3  packages/RiffchargedRacing-Alpha-v0.3.2-alpha-beta-macOS-Intel.zip
+2329d1155d3f27e9271d07bfb58955122652b104a39b61da3559a55e7ef84c22  packages/RiffchargedRacing-Alpha-v0.3.2-alpha-beta-macOS-AppleSilicon.zip
