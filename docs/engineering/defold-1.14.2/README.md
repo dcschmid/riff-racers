@@ -11,6 +11,7 @@ Skeletons, clips and animation layers of drivers and karts: [driver-rig-contract
 Controller for the animation layers, in the game for gestures of the head while steering and boosting: [animation-layers.md](animation-layers.md) (packages 6.5.12 and 6.5.14).
 Skinning, and driver and kart in step: [skinning-and-sync.md](skinning-and-sync.md) (package 6.5.13).
 Bringing a driver and kart into the game, handoff to Sprint 7: [driver-import.md](driver-import.md) (package 6.5.14).
+Physics, order of calls, old against new engine: [physics.md](physics.md) (package 6.5.15).
 
 ## Version lock
 

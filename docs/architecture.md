@@ -75,7 +75,8 @@ No wheel, drivetrain, tyre or gearbox simulation exists.
 
 `track/bullet.lua` raycasts static ground, road and tilted ramp boxes. Kinematic
 sphere bodies receive wall contact responses in `kart/body.script`, which removes
-inward velocity and resolves residual penetration. Kart pairs use lightweight
+inward velocity and resolves residual penetration (summed per physics step, not per
+picture: `docs/engineering/defold-1.14.2/physics.md`). Kart pairs use lightweight
 horizontal circle separation with a vertical tolerance. This is intentionally
 scripted collision response, not physically simulated vehicle impacts.
 

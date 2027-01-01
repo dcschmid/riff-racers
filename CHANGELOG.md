@@ -34,6 +34,7 @@ macOS builds of the last three were never started.
 - Drivers no longer jump from one pose to the next when two movements follow each other quickly, for example at the race start (Nia Solara's hands), when braking out of a boost (Zoe Volt) or when a drift begins.
 - Driving backwards: the driver looks back, and the wheels turn backwards. Before, both showed driving forwards.
 - Luca Moretti keeps the yellow lenses of his glasses when the camera comes close to him in the kart.
+- On slow computers (below 60 pictures a second) karts no longer sink into a wall for a moment when they push against it (up to 14 cm at 30 pictures a second). At 60 pictures a second nothing changes.
 - Razorline Riot: the camera of the race intro no longer passes so close to the fence beside the pit wall.
 - macOS with Apple processors: a protection against a fault of the engine that can make the game slow for a whole session. Tested on Linux only, no Mac version was ever started by us.
 - `FEEDBACK.txt` says where a Mac keeps the log and the saves.

@@ -27,4 +27,6 @@ function on_message(self,id,message,sender)
         go.set_position(vmath.vector3(kart.x,kart.y,kart.z))
     end
 end
-function update(self,dt) self.correction=vmath.vector3() end
+-- The sum of what this kart was pushed out counts one PHYSICS STEP: the engine calls this, then sends the contacts of the step. A slow picture carries several steps; cleared once a picture
+-- (as it was until Sprint 6.5) the second step was corrected too little and the kart stood up to 14 cm deep in the wall for a moment (tests/body_correction.lua).
+function fixed_update(self,dt) self.correction=nil end
