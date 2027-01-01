@@ -1,6 +1,6 @@
 {
  "about": "Rig contract of drivers and karts: docs/engineering/defold-1.14.2/driver-rig-contract.md. Checked by tools/validation/driver_rig.py; \"drivers\" is measured with --write, everything else is kept by hand.",
- "version": 1,
+ "version": 2,
  "space": {
   "unit": "metre",
   "up": "+Y",
@@ -122,15 +122,23 @@
    "roots": [
     "neck"
    ],
-   "order": 1,
+   "order": 3,
    "weight": 1,
    "allowed": true,
+   "over": [
+    "drive_idle",
+    "steer_left",
+    "steer_right",
+    "boost"
+   ],
    "why": "the hands stay where the base clip puts them; the face does not follow a layer"
   },
   "body": {
    "roots": [
     "spine"
    ],
+   "order": 1,
+   "weight": 0.5,
    "allowed": false,
    "why": "arms hang on the chest: at part weight the hands leave the rim by up to 31 mm, over a steering clip by up to 62 mm"
   },
@@ -139,6 +147,8 @@
     "clavicle.L",
     "clavicle.R"
    ],
+   "order": 2,
+   "weight": 1,
    "allowed": false,
    "why": "every clip has its own chest: at full lock the hands miss the rim by 67 mm (median) and 188 mm (worst)"
   }

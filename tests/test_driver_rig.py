@@ -11,6 +11,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools/validation'))
 import driver_rig as dr  # noqa: E402
+import lua_suite  # noqa: E402
 
 CONTRACT = json.loads(dr.CONTRACT.read_text())
 
@@ -52,6 +53,23 @@ class ShippedRigs(unittest.TestCase):
             self.assertFalse({b for b in head if b.startswith(('hand', 'clavicle', 'chest'))}, driver)
             self.assertLessEqual({'hand.L', 'hand.R'} | head, body, driver)
             self.assertFalse(CONTRACT['layers']['body']['allowed'])
+
+
+    def test_the_animation_controller_has_the_layers_of_the_contract(self):
+        code, text, _ = lua_suite.run_source(lua_suite.PRELUDE + """package.path='./?.lua;'..package.path
+        local function names(t) local o={};for k,v in pairs(t or {}) do o[#o+1]=type(k)=='number' and v or k end;table.sort(o);return table.concat(o,',') end
+        for _,d in ipairs(require('game.core.racers.animation_layers').LAYERS) do
+            print(table.concat({d.name,d.order,string.format('%g',d.weight*100),tostring(d.allowed~=false),names(d.bones),names(d.over),names(d.overlaps)},' | '))
+        end""")
+        self.assertEqual(code, 0, text)
+        lua = {row[0]: row[1:] for row in (line.split(' | ') for line in text.strip().split('\n'))}
+        mesh = dr.Rig(dr.paths('mika_blaze', 'hard_rock_kart')[0])
+        below = {name: mesh.subtree(layer['roots']) for name, layer in CONTRACT['layers'].items()}
+        for name, layer in CONTRACT['layers'].items():
+            shared = ','.join(sorted(o for o in below if o != name and below[o] & below[name]))
+            self.assertEqual(lua.pop(name), [str(layer['order']), '%g' % (100 * layer['weight']), str(layer['allowed']).lower(), ','.join(sorted(layer['roots'])),
+                                             ','.join(sorted(layer.get('over', []))), shared], name)
+        self.assertEqual(lua, {})
 
 
 class Mistakes(unittest.TestCase):

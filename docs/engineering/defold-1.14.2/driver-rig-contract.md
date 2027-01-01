@@ -1,8 +1,9 @@
-# Driver and kart rig contract, version 1 (Sprint 6.5, package 6.5.11, 2027-01-01)
+# Driver and kart rig contract, version 2 (Sprint 6.5, packages 6.5.11 and 6.5.12, 2027-01-01)
 
 What every driver and kart model promises to the game, and what Defold 1.14.2 animation layers may do with it. The numbers live in `assets/driver-rig.json`;
 `tools/validation/driver_rig.py` and `tests/test_driver_rig.py` check all twelve pairs in every `./tools/validate`. No model was changed for it; two faults found on the way are corrected (see below).
-How the models get into the game: [forma-racers.md](../../forma-racers.md).
+How the models get into the game: [forma-racers.md](../../forma-racers.md). The code that plays the layers: [animation-layers.md](animation-layers.md).
+Version 2 gives the three layers an order and names the base clips a gesture of the head may play over; skeletons and clips are those of version 1.
 
 ## Space
 
@@ -65,7 +66,7 @@ Distance of the grip from the rim with the head layer and without (calculated fo
 2. Pause: `playback_rate` 0 on base and layers, never `cancel`. Restart: cancel each layer by its handle, then `drive_idle`.
 3. Missing clip: the base falls back to `drive_idle`, a layer does not start. One line in the log, no retry every frame.
 4. Overlap: one head layer, one request at a time, the higher priority wins. The head layer may play over `drive_idle`, `steer_left`, `steer_right` and `boost`. Over hits, landings, results, the outburst, `reverse`, drifts and
-   `seated_pre_race` the base clip has its own head, so the layer fades out. *Proposal; to be confirmed by eye in 6.5.12 and 6.5.14.*
+   `seated_pre_race` the base clip has its own head, so the layer fades out. Built and looked at with three drivers in 6.5.12; the judgement in the race follows in 6.5.14.
 5. Layer handles are made once and shared by all models; each model keeps its own progress. Deleting a game object ends its layers.
 6. Animation only reads: speed, steering, phase of the race, on the ground, drift, boost, contact events. It never writes to the race.
 
