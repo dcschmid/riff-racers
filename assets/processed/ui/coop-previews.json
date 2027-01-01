@@ -6,7 +6,7 @@
   ],
   "inputs": {
     "assets/processed/drivers/mika-blaze.glb": "446003b38f18800e329991cdb3a19105bea293daaede30ec13e3896179853704",
-    "assets/processed/drivers/mika-blaze-animations/drive_idle.glb": "74349b798135aaebd32aaa97aeed227f22c211f7a29e29e5e790b1477e2fc547",
+    "assets/processed/drivers/mika-blaze-animations/drive_idle.glb": "5f5663000d248d0b7cf544a8c1bb21bc71c3c4e635aadb19fd23ec920f4dc0a6",
     "assets/processed/karts/hard-rock-kart.glb": "6cf3d8782d8eb46984cc1b33ec83bf60e3bebbb5f69a52bfeac629a3361a7294",
     "assets/processed/karts/hard-rock-kart-animations/drive_idle.glb": "4ab1d9aa4d629e83b4af02fe09576adff8cb288bb65af7bafe5261d35009b98d",
     "assets/processed/karts/hard-rock-kart-wheel-fr.glb": "cd51e39af91baf51a33076de9dcf60e3bc07d2d599cffea6e1329df48ad6008f",
@@ -14,7 +14,7 @@
     "assets/processed/karts/hard-rock-kart-wheel-rr.glb": "92fb8cb9b2cafb3651f8b95119bd465dcca460d92119d3e352d0c22e464ac259",
     "assets/processed/karts/hard-rock-kart-wheel-rl.glb": "b7ed47d4790acf4dedf7fc3c52f9f2650234c6df1d947bafe669d4c798a77f15",
     "assets/processed/drivers/daniel-stormforge.glb": "05189f5f0b7166beaae58b00ee76d37cea15203432a1d5621f6939ff043b4d05",
-    "assets/processed/drivers/daniel-stormforge-animations/drive_idle.glb": "01f426d1ca666da24aa39f9c3d97a39a560322e88dc0dfa518fa0ac8df7bd489",
+    "assets/processed/drivers/daniel-stormforge-animations/drive_idle.glb": "fe7d5d79b9401cd044579743143f9604389961e69fb94f0ea4c7802f1cd67d09",
     "assets/processed/karts/iron-valkyrie.glb": "21401a02bd1c1b347fc8f29778aae6ec2ef472e437b998d2c2a6eb1bf70d57f0",
     "assets/processed/karts/iron-valkyrie-animations/drive_idle.glb": "7363634c11a112e38ff7cbf4f93e57b9e12998e8e4f672a1ddec15841823dc79",
     "assets/processed/karts/iron-valkyrie-wheel-fr.glb": "5e94c0ff35f8ae30535dbb028e4d6374baec498d726e7114b3d1e4b4f5ee1ca4",
@@ -23,8 +23,8 @@
     "assets/processed/karts/iron-valkyrie-wheel-rl.glb": "23ab2fad8408aa3140fc3087b32f77046a5a687c1fb094d68db08274a18e02e8"
   },
   "outputs": {
-    "assets/processed/ui/coop-player-1.png": "c3e115eaa73b30e0e91ae57478134a6e75eebe79c7580e71e1de03748a7f10d3",
-    "assets/processed/ui/coop-player-2.png": "0363c7d44e57d187da1b57c705c70576e1c930a05917a5f68279aefbca2751f4"
+    "assets/processed/ui/coop-player-1.png": "5513c4b711b380d95d7cde9cf766f4500f0d9b4d6797f5e4b420bf8c6930e5fa",
+    "assets/processed/ui/coop-player-2.png": "a8433548f963832c78dbcfc9e02b008538a2eac8e18b6b519b6cdc0c9cb88527"
   },
   "render": {
     "blender": "5.3.0",
@@ -123,7 +123,7 @@
       "pose": "drive_idle, first frame (seated)"
     },
     "assembly": "tools/asset_import/portrait_poses.py: kart body and driver at the origin, the four wheels at kart.wheels of racers.json",
-    "date": "2026-12-30",
+    "date": "2027-01-01",
     "denoising": true
   }
 }

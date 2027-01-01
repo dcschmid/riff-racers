@@ -9,6 +9,7 @@ Geometry reuse and the shared parts of Iron Chorus: [geometry-reuse.md](geometry
 HDR textures, prototype and rules: [hdr-lighting.md](hdr-lighting.md) (package 6.5.10).
 Skeletons, clips and animation layers of drivers and karts: [driver-rig-contract.md](driver-rig-contract.md) (package 6.5.11).
 Controller for the animation layers, not used by the game yet: [animation-layers.md](animation-layers.md) (package 6.5.12).
+Skinning, and driver and kart in step: [skinning-and-sync.md](skinning-and-sync.md) (package 6.5.13).
 
 ## Version lock
 

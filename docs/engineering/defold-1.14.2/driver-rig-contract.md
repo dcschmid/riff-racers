@@ -33,6 +33,9 @@ Every driver has the same 24 seated clips (17 with a kart clip of the same name 
 frame; under a reaction the kart keeps `drive_idle`. Which clip plays when, blend times and priorities stay in `game/core/racers/driver_motion.lua`:
 driving pose < reaction < accelerating and braking < outburst < landing < hit.
 
+**Tracks.** Every clip has a track for every bone that any clip of the same model moves, with two equal keys if the bone rests. Without it the bone jumps at the end of a cross-fade
+([skinning-and-sync.md](skinning-and-sync.md)). The importer writes them, the check below finds a missing one.
+
 **Hands.** In a clip that holds the wheel, the finger joint nearest to the rim is at most 36 mm away from its centre line. Where a hand lets go it is at least 111 mm. The limit is 60 mm;
 the clips where a hand lets go on purpose are listed per driver (`hands_leave_the_wheel`). Show one driver: `python3 tools/validation/driver_rig.py --contact jax_monroe`.
 

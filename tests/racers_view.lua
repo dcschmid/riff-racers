@@ -76,14 +76,18 @@ local ok,err=pcall(function()
     step(10);assert(played()=="","steady driving restarts nothing")
 
     -- steering is guided: one start, then the cursor of both models follows the wheel, and the tyres take the yaw of the kart's own steering bone
-    calls.bone=.21
+    calls.bone=-.4                          -- the bone of the picture before
     k.visual_steer=.6;step(40);assert(played()=="steer_left")
     local motion=require "game.core.racers.driver_motion"
     local cursor=motion.steer_cursor(kart.steer.left,.6)
     assert(math.abs(calls.cursor[visual.driver_url]-cursor)<1e-9 and calls.cursor[visual.kart_url]==calls.cursor[visual.driver_url],"hands and wheels share one cursor")
+    -- the wheels wait for `late`: only after the update has the engine moved the bones of this picture (in `step` they would stand one picture behind)
+    calls.rot={};step(1);assert(calls.rot[visual.wheels[1]]==nil,"`step` leaves the wheels alone: the bone it could read is that of the picture before")
+    calls.bone=.21;view.late(state)
     local q=calls.rot[visual.wheels[1]]
     assert(q and math.abs(2*math.atan(q.y/q.w)-.21)<1e-6,"the front tyres stand in the direction of the steering bone")
     local back=calls.rot[visual.wheels[3]];assert(math.abs(back.y)<1e-9,"the rear tyres never steer")
+    calls.rot={};view.late(state);assert(next(calls.rot)==nil,"a picture without a step (pause) turns no wheel")
     calls.bone=0
     k.visual_steer=0;step(60);assert(played()=="drive_idle")
 
@@ -149,6 +153,19 @@ local ok,err=pcall(function()
     pk.grounded=true;for _=1,20 do pk.speed=pk.speed+10/60;view.step(pv,ps,1/60) end
     view.reset(pv)
     assert(view.pitch(pv,1)==0 and view.pitch(pv,99)==0,"reset and unknown entries have no pitch")
+
+    -- The view only reads the race: steering, drift, flight, landing, a hit and boost leave nothing in the kart except the two notes for the rewind.
+    local real={x=0,y=0,z=0,yaw=0,speed=18,visual_steer=0,roll=0,boost_time=0,grounded=true,drifting=false}
+    local ws={race={paused=false,drivers={{finished=false,position=1}}},bus=events.new()}
+    ws.karts={setmetatable({},{__index=real,__newindex=function(_,key,value)
+        assert(key=="rewind_clip" or key=="rewind_cursor","the view writes `"..tostring(key).."` into the kart");real[key]=value
+    end})}
+    local wv,seen=view.new({1,1,1,1},{definitions.data.entries[1]},1),{}
+    for _,now in ipairs({{visual_steer=1},{visual_steer=-.8,drifting=true},{drifting=false,grounded=false,vy=4,y=.5},{grounded=true,vy=0,y=0},{hit=true},{visual_steer=0,boost_time=1},{boost_time=0,speed=-3}}) do
+        for key,value in pairs(now) do if key=="hit" then events.emit(ws.bus,"wall_contact",{driver_id=1,impact_speed=7,nx=1,nz=0}) else real[key]=value end end
+        for _=1,45 do view.step(wv,ws,1/60);view.late(wv);seen[wv.entries[1].motion.clip]=true end
+    end
+    for _,clip in ipairs({"steer_left","drift_right","jump_airborne","jump_landing","bump_right","boost","reverse"}) do assert(seen[clip],"the drive above shows "..clip) end
 
     -- Hard braking on a dry road: the wheels stop turning and smoke, the discs heat up and glow, and a restart cools them down again.
     local tv=view.new({1,1,1,1},{definitions.data.entries[1]},1)

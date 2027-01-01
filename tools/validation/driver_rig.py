@@ -16,7 +16,8 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'tools/asset_import'))
-from forma_racers import Source  # noqa: E402
+from forma_racers import Source, moving  # noqa: E402
+from forma_racers import rim as rim_of  # noqa: E402
 
 CONTRACT = ROOT / 'assets/driver-rig.json'
 FINGERS = ('index', 'middle', 'ring', 'pinky', 'thumb')
@@ -90,18 +91,7 @@ def resample(pose, time, at):
 
 
 def rim(kart):
-    """Centre line of the steering wheel's rim in the space of `steering_column`; the wheel turns about that bone's Y axis."""
-    g = kart.source
-    mesh = next(m for m in g.doc['meshes'] if m['name'] == 'steering')
-    v = np.concatenate([g.read(p['attributes']['POSITION']) for p in mesh['primitives']]).astype(float)
-    radius, angle, line = np.hypot(v[:, 0], v[:, 2]), np.arctan2(v[:, 2], v[:, 0]), []
-    for c in np.radians(np.arange(-175, 180, 10)):
-        near = np.abs((angle - c + np.pi) % (2 * np.pi) - np.pi) < np.radians(15)
-        if near.any() and radius[near].max() > .6 * radius.max():       # a wheel that is open at the bottom has no rim there
-            ring = near & (radius > radius[near].max() - .035)
-            r, h = (radius[ring].max() + radius[ring].min()) / 2, (v[ring, 1].max() + v[ring, 1].min()) / 2
-            line.append((r * np.cos(c), h, r * np.sin(c)))
-    return np.array(line)
+    return rim_of(kart.source)
 
 
 def distance(points, line):
@@ -171,6 +161,18 @@ def check_rig(driver, rig, krig, contract):
     return bad
 
 
+def gaps(clips):
+    """`clips`: {name: Source}, all clips of one model. Bones that some clip moves and another has no track for: while that other clip comes in, Defold (1.14.2) holds such a
+    bone in the old pose and lets it jump at the end (docs/engineering/defold-1.14.2/skinning-and-sync.md)."""
+    motions = {}
+    for name, clip in clips.items():
+        a = clip.doc['animations'][0]
+        motions[name] = {(c['target']['node'], c['target']['path']): clip.read(a['samplers'][c['sampler']]['output']) for c in a['channels'] if c['target']['path'] != 'weights'}
+    nodes = next(iter(clips.values())).nodes
+    needed = moving(nodes, motions.values())
+    return [f'clip {name} has no {prop} track for {nodes[node]["name"]}' for name, motion in motions.items() for node, prop in sorted(needed - set(motion))]
+
+
 def check(contract=None, root=ROOT):
     contract = contract or json.loads(CONTRACT.read_text())
     racers = json.loads((root / 'assets/forma-racers.json').read_text())['racers']
@@ -180,6 +182,10 @@ def check(contract=None, root=ROOT):
         found = check_rig(driver, Rig(mesh), Rig(kart_mesh), contract)
         found += [f'{driver}: clip {c} is missing' for c in contract['clips']['seated'] + contract['clips']['standing'] if not (clips / (c + '.glb')).is_file()]
         found += [f'{driver}: kart clip {c} is missing' for c in contract['clips']['seated'] if c not in contract['clips']['reactions'] and not (kart_clips / (c + '.glb')).is_file()]
+        if not found:
+            trophies = root / 'assets/processed/presentation' / slug(driver)
+            for what, folders in (('', (clips, trophies)), ('kart ', (kart_clips,))):
+                found += [f'{driver}: {what}{g}' for g in gaps({p.stem: Source(p) for folder in folders for p in sorted(folder.glob('*.glb'))})]
         if not found:
             now = measure(driver, entry['kart'], contract)
             found = [f'{driver}: {k} is {now[k]}, the contract says {entry.get(k)}' for k in now if now[k] != entry.get(k)]

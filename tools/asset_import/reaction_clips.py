@@ -13,7 +13,8 @@ The numbers per driver live in game/content/foundation/reactions.json (`profiles
 gesture bites), head-tilt habit, chest involvement, brow/mouth/eye emphasis and which brow lifts. The same file drives the run-time choice.
 
 The champion's trophy lift (`trophy_raise`, `trophy_hold`) is derived the same way: `standing_idle` with the right arm brought into the driver's own hero pose
-from `victory_podium`, the hand closed as around the wheel rim, and a smile.
+from `victory_podium`, the hand closed like the package's own fist (`grip.cup` in
+`assets/forma-racers.json`, not the new grip on the wheel), and a smile.
 
     python3 tools/asset_import/forma_racers.py     # first: writes the approved clips
     python3 tools/asset_import/reaction_clips.py [--driver mika_blaze]
@@ -149,7 +150,8 @@ class Clip:
 def write_clip(path, clip, targets):
     motion = {(clip.index[b], kind): values[b] for kind, values in (('translation', clip.T), ('rotation', clip.R), ('scale', clip.S)) for b in clip.bones}
     motion[(clip.index['face'], 'weights')] = clip.W
-    forma_racers.write_clip(Path(path), clip.nodes, motion, clip.times, targets)
+    needed = {(clip.index[b], kind) for b, kind in clip.tracks if kind != 'weights' and b in clip.bones}         # every clip of the driver carries the tracks its base loop carries
+    forma_racers.write_clip(Path(path), clip.nodes, motion, clip.times, targets, needed)
 
 
 # ----------------------------------------------------------------------------------------------------------------------------------------------
@@ -293,24 +295,33 @@ def between(a, b):
     return np.arctan2(np.linalg.norm(np.cross(a, b), axis=-1), np.sum(a * b, axis=-1))
 
 
+def place_hand(clip, side, wrist, grip, elbow):
+    """Brings the hand of one arm to the place `wrist` (F,3) and the world rotation `grip` (F,4). The fingers follow the hand."""
+    place_limb(clip, ('upper_arm' + side, 'forearm' + side, 'hand' + side), wrist, grip, elbow)
+
+
+def place_limb(clip, bones, wrist, grip, elbow):
+    """The same for any limb of three bones (arm or leg): the elbow bends to the new distance, the upper arm swings the wrist onto its place with the elbow as close as
+    possible to the point `elbow`."""
+    upper, fore, hand = bones
+    shoulder, joint, now = clip.world_pos(upper), clip.world_pos(fore), clip.world_pos(hand)
+    a, b, reach = (np.linalg.norm(v, axis=-1) for v in (joint - shoulder, now - joint, wrist - shoulder))
+    if np.any(reach > a + b) or np.any(reach < np.abs(a - b)):
+        raise ValueError(f'the limb is too short to get there: {upper}, {max((reach - a - b).max(), (np.abs(a - b) - reach).max()) * 1000:.0f} mm')
+    bend = np.pi - np.arccos(np.clip((a * a + b * b - reach * reach) / (2 * a * b), -1, 1))      # 0 = a straight arm
+    rotate_world(clip, fore, turn(np.cross(joint - shoulder, now - joint), bend - between(joint - shoulder, now - joint)))
+    now = clip.world_pos(hand)
+    rotate_world(clip, upper, turn(np.cross(now - shoulder, wrist - shoulder), between(now - shoulder, wrist - shoulder)))
+    line = (wrist - shoulder) / reach[:, None]                                                    # the elbow may still turn about the line shoulder - wrist
+    off = [v - np.sum(v * line, axis=-1, keepdims=True) * line for v in (clip.world_pos(fore) - shoulder, elbow - shoulder)]
+    rotate_world(clip, upper, turn(line, between(*off) * np.sign(np.sum(np.cross(*off) * line, axis=-1))))
+    clip.R[hand] = qcontinuous(qmul(qconj(clip.parent_world_rot(hand)), grip))
+
+
 def hold_hands(clip, base):
-    """Brings both hands back to where `base` has them after spine and chest have turned: the elbow bends to the new distance, the upper arm swings the wrist onto its
-    place with the elbow as close as possible to where it was, and the hand keeps its direction. The fingers follow the hand."""
+    """Brings both hands back to where `base` has them after spine and chest have turned, with the elbows as close as possible to where they were."""
     for side in ('.L', '.R'):
-        upper, fore, hand = 'upper_arm' + side, 'forearm' + side, 'hand' + side
-        wrist, grip = base.world_pos(hand), base.world_rot(hand)
-        shoulder, elbow, now = clip.world_pos(upper), clip.world_pos(fore), clip.world_pos(hand)
-        a, b, reach = (np.linalg.norm(v, axis=-1) for v in (elbow - shoulder, now - elbow, wrist - shoulder))
-        if np.any(reach > a + b) or np.any(reach < np.abs(a - b)):
-            raise ValueError('the arm is too short to hold the steering wheel: ' + upper)
-        bend = np.pi - np.arccos(np.clip((a * a + b * b - reach * reach) / (2 * a * b), -1, 1))      # 0 = a straight arm
-        rotate_world(clip, fore, turn(np.cross(elbow - shoulder, now - elbow), bend - between(elbow - shoulder, now - elbow)))
-        now = clip.world_pos(hand)
-        rotate_world(clip, upper, turn(np.cross(now - shoulder, wrist - shoulder), between(now - shoulder, wrist - shoulder)))
-        line = (wrist - shoulder) / reach[:, None]                                                    # the elbow may still turn about the line shoulder - wrist
-        off = [v - np.sum(v * line, axis=-1, keepdims=True) * line for v in (clip.world_pos(fore) - shoulder, base.world_pos(fore) - shoulder)]
-        rotate_world(clip, upper, turn(line, between(*off) * np.sign(np.sum(np.cross(*off) * line, axis=-1))))
-        clip.R[hand] = qcontinuous(qmul(qconj(clip.parent_world_rot(hand)), grip))
+        place_hand(clip, side, base.world_pos('hand' + side), base.world_rot('hand' + side), base.world_pos('forearm' + side))
 
 
 def add_face(clip, targets, name, value):
@@ -355,6 +366,11 @@ RAISE_FRAMES, ARM = 180, ('clavicle.R', 'upper_arm.R', 'forearm.R', 'hand.R')
 LIFT_OUTWARD = .30                                # how far the straightened arm leans out, per unit up
 HAND_ABOVE_HEAD = .16                             # metres the raised hand stands above the head joint
 HAND_BESIDE_HEAD = .22                            # and beside it, so the forearm leaves the face free
+LIFTS = {                                         # a driver whose arm needs more: (outward lean, distance beside the head, by way of this direction from the shoulder (left, up, forward) or None)
+    'tex_rivers': (.75, .42, (-.95, -.1, .3)),    # round the brim of the hat and past it
+    'jax_monroe': (LIFT_OUTWARD, HAND_BESIDE_HEAD, (-.75, -.1, .65)),         # from the fist on the hip to the raised arm is half a turn: without a way the arm flips from front to back
+    'zoe_volt': (LIFT_OUTWARD, HAND_BESIDE_HEAD, (-.75, -.1, .65)),           # or goes up behind the back
+}
 
 
 def smooth(t, start, end):
@@ -363,13 +379,24 @@ def smooth(t, start, end):
 
 
 def toward(a, b, k):
-    """Per-frame rotation from `a` (F,4) to the fixed `b` (4,) by `k` (F,): normalised, along the short way."""
+    """Per-frame rotation from `a` (F,4) to `b` (4,) or (F,4) by `k` (F,): normalised, along the short way."""
     b = np.where(np.sum(a * b, axis=1, keepdims=True) < 0, -b, b)
     return qcontinuous(a * (1 - k[:, None]) + b * k[:, None])
 
 
-def trophy_clips(folder, targets):
-    standing, hero, seat = Clip(folder / 'standing_idle.glb'), Clip(folder / 'victory_podium.glb'), Clip(folder / 'drive_idle.glb')
+def by_way(standing, direction):
+    """Local rotations of the right arm half stretched in a direction from the shoulder, the elbow below, the back of the hand up."""
+    clip = standing.cyclic(1)
+    shoulder, elbow, wrist = (clip.world_pos(b) for b in ('upper_arm.R', 'forearm.R', 'hand.R'))
+    length = np.linalg.norm(elbow - shoulder) + np.linalg.norm(wrist - elbow)
+    along = np.array([direction]) / np.linalg.norm(direction)
+    place_hand(clip, '.R', shoulder + along * length * .85, clip.world_rot('hand.R'), shoulder + along * length * .45 + [[-.1, -.3, 0]])
+    rest = clip.nodes[clip.index['hand.R']].get('rotation', (0, 0, 0, 1))
+    return {bone: clip.R[bone][0] if bone != 'hand.R' else np.array(rest, dtype=np.float64) for bone in ARM}
+
+
+def trophy_clips(folder, targets, cup, driver):
+    standing, hero = Clip(folder / 'standing_idle.glb'), Clip(folder / 'victory_podium.glb')
     raised = standing.cyclic(RAISE_FRAMES)
     # the loop goes on where the raise ends, for one full turn of the idle
     start = (RAISE_FRAMES - 1) / FPS
@@ -381,18 +408,25 @@ def trophy_clips(folder, targets):
     hold.resample((start + grid) % standing.length)
     hold.times = grid
     axes = Axes()
+    outward, beside, direction = LIFTS.get(driver, (LIFT_OUTWARD, HAND_BESIDE_HEAD, None))
+    way = by_way(standing, direction) if direction else None
     for clip, t in ((raised, raised.times), (hold, start + grid)):
         for bone, begin, end in (('clavicle.R', .8, 2.7), ('upper_arm.R', .8, 2.9), ('forearm.R', 1.0, 3.2), ('hand.R', 1.0, 3.2)):
-            clip.R[bone] = toward(clip.R[bone], hero.R[bone][-1], smooth(t, begin, end))
+            k, last = smooth(t, begin, end), hero.R[bone][-1]
+            if way:                                      # a curve that starts towards the way and ends coming from it
+                last = np.concatenate([toward(way[bone][None], last, k[i:i + 1]) for i in range(len(k))])
+                clip.R[bone] = toward(toward(clip.R[bone], way[bone], k), last, k)
+            else:
+                clip.R[bone] = toward(clip.R[bone], last, k)
         for bone in clip.bones:
             if bone.endswith('.R') and bone.split('_')[0] in ('index', 'middle', 'ring', 'pinky', 'thumb'):
-                clip.R[bone] = toward(clip.R[bone], seat.R[bone][0], smooth(t, .2, .9))
+                clip.R[bone] = toward(clip.R[bone], np.array(cup[bone]), smooth(t, .2, .9))
         # a hero pose that is not a raised arm is lifted further: upper arm and forearm turn in small steps toward up and a little outward (the short arms of
         # these figures would otherwise hold the cup in front of the face), until the hand stands above and beside the head or the arm is straight
-        lifted, aim = smooth(t, .8, 2.9), axes.up - LIFT_OUTWARD * axes.left
+        lifted, aim = smooth(t, .8, 2.9), axes.up - outward * axes.left
         for step in range(60):
             hand = (clip.world_pos('hand.R') - clip.world_pos('head'))[-1]
-            if hand[1] >= HAND_ABOVE_HEAD and -float(hand @ axes.left) >= HAND_BESIDE_HEAD:
+            if hand[1] >= HAND_ABOVE_HEAD and -float(hand @ axes.left) >= beside:
                 break
             bone, tip = (('upper_arm.R', 'forearm.R'), ('forearm.R', 'hand.R'), ('clavicle.R', 'upper_arm.R'))[step % 3 if step < 9 else step % 2]
             along = (clip.world_pos(tip) - clip.world_pos(bone))[-1]
@@ -414,7 +448,8 @@ def trophy_clips(folder, targets):
 def build_driver(driver_id, data, source_dir, out_dir, trophy_dir=None):
     profile = data['profiles'][driver_id]
     style, clips = profile['style'], data['clips']
-    targets = json.loads(TARGETS.read_text())['racers'][driver_id]['targets']
+    racer = json.loads(TARGETS.read_text())['racers'][driver_id]
+    targets = racer['targets']
     seated, standing = Clip(source_dir / 'drive_idle.glb'), Clip(source_dir / 'standing_idle.glb')
     written, axes = {}, Axes()
     for base, names in ((seated, clips['seated']), (standing, clips['standing'])):
@@ -434,7 +469,7 @@ def build_driver(driver_id, data, source_dir, out_dir, trophy_dir=None):
     for name, clip in written.items():
         write_clip(out_dir / f'{name}.glb', clip, len(targets))
     if trophy_dir:
-        for name, clip in trophy_clips(source_dir, targets).items():
+        for name, clip in trophy_clips(source_dir, targets, racer['grip']['cup'], driver_id).items():
             write_clip(trophy_dir / f'{name}.glb', clip, len(targets))
             written[name] = clip
     return written

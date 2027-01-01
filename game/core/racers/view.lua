@@ -276,13 +276,6 @@ function M.step(state,session,dt)
         end
         -- Front tyres with a smaller radius turn faster for the same ground speed (own accumulator: no jump at the wrap).
         visual.front_spin=((visual.front_spin or 0)+k.speed/visual.front_radius*dt*(1-visual.tyres.lock_front))%(2*math.pi)
-        local front_spin=visual.front_spin
-        -- The front wheels stand where the kart's own clip turns its steering bone: hands, steering wheel, knuckles and tyres are one motion.
-        local bone=go.get_rotation(visual.steer_bone)
-        local steer=2*math.atan2(bone.y,bone.w)
-        for j,id in ipairs(visual.wheels) do
-            go.set_rotation(rotation(j<=2 and steer or 0,j<=2 and front_spin or state.spin[i],0),id)
-        end
         local boosted=(k.boost_time or 0)>0
         if boosted~=visual.boosted then          -- (only sent when it changes)
             visual.boosted=boosted
@@ -290,5 +283,20 @@ function M.step(state,session,dt)
         end
     end
     pit_service.step(state,session)
+    state.moved=true
+end
+-- The wheels of this picture, called from `late_update`: only then has the engine moved the bones of this picture. In `step` the tyres would stand one picture behind the
+-- knuckles and the steering wheel (up to 10 degrees while steering fast; docs/engineering/defold-1.14.2/skinning-and-sync.md).
+-- The front wheels stand where the kart's own clip turns its steering bone: hands, steering wheel, knuckles and tyres are one motion.
+function M.late(state)
+    if not state.moved then return end          -- paused, or the view did not run
+    state.moved=false
+    for i,visual in ipairs(state.entries) do
+        local bone=go.get_rotation(visual.steer_bone)
+        local steer=2*math.atan2(bone.y,bone.w)
+        for j,id in ipairs(visual.wheels) do
+            go.set_rotation(rotation(j<=2 and steer or 0,j<=2 and visual.front_spin or state.spin[i],0),id)
+        end
+    end
 end
 return M

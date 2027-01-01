@@ -81,14 +81,24 @@ def make(to):
     shutil.copy(ENGINE, to / 'dmengine')
 
 
-if __name__ == '__main__':
-    if len(sys.argv) != 2 or sys.argv[1].startswith('-'):
-        sys.exit(__doc__)
-    folder = Path(sys.argv[1]).expanduser().resolve()
+def empty(name):
+    """The folder for a test project: outside the game, nothing in it yet."""
+    folder = Path(name).expanduser().resolve()
     if folder == ROOT or ROOT in folder.parents:
         sys.exit('outside the game project, please')
     if folder.exists() and any(folder.iterdir()):
         sys.exit(f'{folder} is not empty')
     folder.mkdir(parents=True, exist_ok=True)
-    make(folder)
-    sys.exit(subprocess.run(['java', '-jar', str(ROOT / '.cache/defold/bob.jar'), '--root', str(folder), '--platform', 'x86_64-linux', '--variant', 'debug', 'resolve', 'build'], cwd=folder).returncode)
+    return folder
+
+
+def build(folder):
+    return subprocess.run(['java', '-jar', str(ROOT / '.cache/defold/bob.jar'), '--root', str(folder), '--platform', 'x86_64-linux', '--variant', 'debug', 'resolve', 'build'], cwd=folder).returncode
+
+
+if __name__ == '__main__':
+    if len(sys.argv) != 2 or sys.argv[1].startswith('-'):
+        sys.exit(__doc__)
+    target = empty(sys.argv[1])
+    make(target)
+    sys.exit(build(target))

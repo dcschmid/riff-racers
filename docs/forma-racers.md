@@ -31,8 +31,11 @@ python3 tools/asset_import/reaction_clips.py         # reactions, podium gesture
 ./tools/assets data                                  # game resources
 ```
 
-`--package DIR` reads the package from another place, `--driver ID` imports one racer. Needs numpy, no Blender. The head of `forma_racers.py` says what the import changes (packaging only) and what it does
-not touch (geometry, normals, weights, face shapes, motion).
+Afterwards some SHA-256 entries name the old files: `assets/processed/presentation/manifest.json` (standing clips, trophy clips), `assets/processed/ui/career-art.json` and `coop-previews.json` (what the portraits
+were rendered from) and, for those two, `assets/licenses/registry.json`. Renew them only after checking that the picture is the same; otherwise render the portraits again.
+
+`--package DIR` reads the package from another place, `--driver ID` imports one racer. Needs numpy, no Blender. The head of `forma_racers.py` says what the import changes (packaging, and the grip on the wheel below) and what it
+does not touch (geometry, normals, weights, face shapes, every other motion).
 
 Per racer the import writes:
 
@@ -49,7 +52,8 @@ and glow like every other light surface. No light source was added.
 ## Which clip plays when
 
 One driver model and one kart model play the clip of the same name from the same frame on, so hands, steering wheel, front wheels and chassis stay together. `game/core/racers/driver_motion.lua` chooses the
-clip, `game/core/racers/view.lua` plays it.
+clip, `game/core/racers/view.lua` plays it. Why every clip carries tracks for resting bones too, and why the wheels are set in `late_update`:
+[skinning-and-sync.md](engineering/defold-1.14.2/skinning-and-sync.md).
 
 | Clip | Plays |
 | --- | --- |
@@ -72,6 +76,44 @@ clip, `game/core/racers/view.lua` plays it.
 The old hand brake and pedal parts are gone: the new karts have no separate models for them, and the package has no clip for pulling a hand brake. Hand-braking shows the brake or drift clip.
 
 Defold shows the bind pose (a standing A-pose) after a clip that was played once. So every clip is started as a loop, and the code hands over to the next one 0.08 s before the last frame.
+
+## The grip on the wheel
+
+`tools/asset_import/steering_grip.py` (since 2027-01-01, by the owner's order) runs inside the import, after the clips are written. In the package each hand sits at one fixed angle on the rim. At full lock that bent
+wrists by up to 64°, pulled Jax' upper arm through his vest and left thumbs in the air beside the wheel. Now each hand has its knuckles along the rim, fingers and thumb close until they touch it, and
+with the turning wheel the hand rolls around the rim while the elbow swings out.
+
+- **What changes:** rotations of upper arm, forearm, hand and fingers in the 17 seated clips and the reactions built on `drive_idle`. Body, head, face, legs, kart and the standing clips stay as supplied.
+- **Where:** the table `GRIP` has five wheel positions per driver (full lock right to full lock left), as the left hand sees them; the right hand mirrors them. `HAND` holds measures of each driver's hand.
+  Both belong to one pair of driver and wheel: a new driver or another wheel needs new values. The solver that searched them is not part of the repository; the values can be tried by hand, the test tells.
+- **When a hand lets go** (victory fist, look back, arms crossed) the supplied motion takes over within 8 frames. `assets/forma-racers.json` lists under `grip` which clips never hold the wheel on a side.
+- **The champion's cup:** the trophy clips keep the supplied fist (`grip.cup` in the same file), so the ceremony looks as before.
+- **Test:** `tests/test_driver_rig.py` measures every frame of the eleven clips of driving: wrist under 50°, arm not stretched, fingers and thumb on the rim. The supplied clips fail it for seven of twelve drivers.
+
+| Worst value while driving | Package | Now |
+| --- | --- | --- |
+| Bend of the wrist | 64° (Valen), 63° (Mika) | 47° (Mika and Jax) |
+| Thumb off the surface of the rim | 75 mm (Jax), 29 mm (Zoe) | touches in every frame |
+
+Never run the grip twice over the same clips: start from `forma_racers.py`, then `reaction_clips.py`. The co-op pictures show `drive_idle` and have to be rendered again after a change.
+
+## Gestures put right
+
+`tools/asset_import/gestures.py` (since 2027-01-01, by the owner's order) runs right after the grip. All 492 clips were measured and looked at; these needed a correction, everything else stays what the package delivered:
+
+| Driver | Clip | In the package | Now |
+|---|---|---|---|
+| Mika, Daniel, Tex | `seated_frustration` | the fist or palm that should hit the wheel stops 5 to 12 cm beside it | touches the rim in the frames in which the kart jolts |
+| Nia | `victory_jubilation` | half turns within four frames, forearm 58 mm inside the head | ten frames, arms and legs turn with the body, the feet only while they are in the air |
+| Jax | `seated_victory`, `victory_jubilation`, `victory_idle` | raised fist bent by up to 67 degrees | fist in line with the forearm |
+| Nia | `victory_idle` | both wrists stay at 66 degrees | 31 degrees |
+| Mika, Imani, Leo | `seated_defeat`; Imani `seated_victory`; Leo `defeat`, `victory_jubilation` | a hand hangs down for a moment, up to 85 degrees | 40 degrees in those stretches |
+| Imani | `victory_idle` | the hand jumps 2.5 cm each time the loop starts | leaves the first pose over 14 frames |
+| Daniel | `defeat` | the back of the coat stands off like a tent while crouching | hangs down |
+
+The numbers are tables at the top of the file, one line for each clip; `assets/forma-racers.json` lists under `gestures` which clips of a driver were changed. Like the grip it never runs twice over the same clip.
+The trophy lift is this project's own clip: `LIFTS` in `reaction_clips.py` leads the arm past the front (Jax, Zoe) or round the brim of the hat (Tex). Before, it took the shortest way, behind the back.
+`tests/test_driver_rig.py` measures the strikes, the wrists, the turn, the start of the loop, the coat and the speed of the arm with the cup.
 
 ## Derived clips
 
