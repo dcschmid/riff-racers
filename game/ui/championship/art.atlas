@@ -23,6 +23,24 @@ images { image: "/assets/processed/ui/drivers/valen_koa_head.png" }
 images { image: "/assets/processed/ui/drivers/zoe_volt.png" }
 images { image: "/assets/processed/ui/drivers/zoe_volt_head.png" }
 images { image: "/assets/processed/ui/career-trophy.png" }
+images { image: "/assets/processed/ui/trophies/trophy-metal_champion-gold.png" }
+images { image: "/assets/processed/ui/trophies/trophy-metal_champion-silver.png" }
+images { image: "/assets/processed/ui/trophies/trophy-metal_champion-bronze.png" }
+images { image: "/assets/processed/ui/trophies/trophy-iron_chorus-gold.png" }
+images { image: "/assets/processed/ui/trophies/trophy-iron_chorus-silver.png" }
+images { image: "/assets/processed/ui/trophies/trophy-iron_chorus-bronze.png" }
+images { image: "/assets/processed/ui/trophies/trophy-razorline_riot-gold.png" }
+images { image: "/assets/processed/ui/trophies/trophy-razorline_riot-silver.png" }
+images { image: "/assets/processed/ui/trophies/trophy-razorline_riot-bronze.png" }
+images { image: "/assets/processed/ui/trophies/trophy-cathedral_of_ash-gold.png" }
+images { image: "/assets/processed/ui/trophies/trophy-cathedral_of_ash-silver.png" }
+images { image: "/assets/processed/ui/trophies/trophy-cathedral_of_ash-bronze.png" }
+images { image: "/assets/processed/ui/trophies/trophy-machine_reign-gold.png" }
+images { image: "/assets/processed/ui/trophies/trophy-machine_reign-silver.png" }
+images { image: "/assets/processed/ui/trophies/trophy-machine_reign-bronze.png" }
+images { image: "/assets/processed/ui/trophies/trophy-frostfire_run-gold.png" }
+images { image: "/assets/processed/ui/trophies/trophy-frostfire_run-silver.png" }
+images { image: "/assets/processed/ui/trophies/trophy-frostfire_run-bronze.png" }
 images { image: "/assets/processed/ui/metal-career-banner.png" }
 margin: 2
 extrude_borders: 2

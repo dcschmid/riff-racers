@@ -14,7 +14,7 @@ function M.build(self,data)
     self.props[#self.props+1]=factory.create(self.theme.stage)
     local override=dev("racing.show_clip")
     local final=data.kind=="final"
-    if final then self.podium.trophy=factory.create(self.theme.trophy,vmath.vector3(0,1.75,.2),nil,nil,4.6);self.props[#self.props+1]=self.podium.trophy end
+    if final then self.podium.trophy=factory.create(self.theme.trophy,nil,nil,nil,.001);self.props[#self.props+1]=self.podium.trophy end
     for i=1,3 do
         local s,slot=podium.SLOT[i],data.slots[i]
         if slot then
@@ -60,7 +60,7 @@ function M.update(self,dt)
             local kind=podium.performance(i,"finished")
             if a.hidden then a.hidden=nil;a.appearing=skipped and 1 or 0 end
             if final and i==1 then
-                self.raised=true;actors.raise(a,self.theme.trophy);print("SHOW_TROPHY_ATTACH "..a.id.." hand.R")
+                self.raised=true;actors.raise(a,self.theme.trophy,require("game.core.preferences.runtime").get("accessibility.reduced_motion"));print("SHOW_TROPHY_ATTACH "..a.id.." hand.R")
             elseif p.override then actors.perform(a,p.override,p.override)
             else
                 -- A skipped (or repeated) show holds the final performance at once: the winner does not cheer through its entry clip a second time.

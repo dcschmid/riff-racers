@@ -31,7 +31,7 @@ function M.build(self,m)
     end
     skin.panel(self,L.col,238,L.panel_w,82)
     if row.locked then icons.lock(self,L.col+44,238,42,T.muted)
-    else icons.trophy(self,L.col+44,238,50,row.trophy) end
+    else icons.trophy(self,L.col+44,238,66,row.trophy,row.track.id) end
     local c=row.locked and T.muted or row.status=="completed" and T.cyan or T.orange
     skin.display(self,L.col+84,259,row.label,23,c)
     local lines=row.locked and layout.paragraph(words.lines,row.detail,18,L.panel_w-103,2,self.measure) or {row.detail,row.next_step}
@@ -59,7 +59,7 @@ function M.build_card(self,m)
     widgets.chip(self,c.x-c.w/2+20,c.y+c.h/2-27,row.label,row.locked and {.15,.20,.30,1} or row.status=="completed" and T.cyan or T.orange,row.locked and T.pale or T.ink)
     if row.trophy then
         skin.panel(self,c.x+c.w/2-100,c.y-c.h/2+55,84,84)
-        icons.trophy(self,c.x+c.w/2-58,c.y-c.h/2+55,66,row.trophy)
+        icons.trophy(self,c.x+c.w/2-58,c.y-c.h/2+55,78,row.trophy,row.track.id)
     end
     if self.carry.new_id==row.track.id then widgets.chip(self,c.x+c.w/2-75,c.y+c.h/2-27,"NEW",T.orange) end
     self.chevrons=skin.chevrons(self,c,#m.tracks>1)

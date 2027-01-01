@@ -28,7 +28,7 @@ local function mix(a,b,k) return {a[1]+(b[1]-a[1])*k,a[2]+(b[2]-a[2])*k,a[3]+(b[
 -- Final framing of the race podium: the winner's feet at about y=339 of the 720 canvas, step fronts 189..321 (plates sit on them).
 M.REST={pos={-.45,2.3,9.4},target={-.45,1.15,0}}
 -- Final show timeline (scene seconds): the giant trophy leaves at `trophy_out`, occupants appear in order, the champion lifts at `lift`.
-M.FINAL={crane=2.5,trophy_out=2.7,push=6.0,enter={[3]=3.1,[2]=3.7,[1]=4.4},lift=4.6,done=9.5}
+M.FINAL={crane=2.5,trophy_out=2.7,trophy_scale=3.6,push=6.0,enter={[3]=3.1,[2]=3.7,[1]=4.4},lift=4.6,done=9.5}
 -- Race podium timeline (scene seconds): the occupants appear third, second, winner. The GUI of the finish screen follows the same numbers.
 M.RACE_ENTER={[3]=.9,[2]=1.5,[1]=2.2}
 -- A close finish (ui/championship/close_finish.lua) is a camera flash: one soft pulse of white light on the stage when the better of the two drivers appears.
@@ -109,11 +109,11 @@ function M.spread(xs)
     if out[1] and out[3] then out[3]=math.max(out[3],out[1]+min) end
     return out
 end
--- Giant trophy of the finale: where it stands and how it leaves (scale, height) at scene time t.
+-- Giant trophy of the finale: where it stands and how it leaves (scale, height) at scene time t. Its foot (.12 below the origin) stands on the winner's step; 2.2 m high it stays below the headline.
 function M.trophy(t)
     local out=M.FINAL.trophy_out
     local k=smooth((t-out)/.7)
-    return {x=0,y=1.75+1.2*k,z=0.2,scale=4.6*(1-k)+.001,spin=t*.6}
+    return {x=0,y=1.2+.12*M.FINAL.trophy_scale+1.2*k,z=0.2,scale=M.FINAL.trophy_scale*(1-k)+.001,spin=t*.6}
 end
 function M.pools(theme,mode,t,call,reduced)
     local pulse=1+.05*math.sin(t*2.1)

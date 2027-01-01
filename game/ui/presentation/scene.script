@@ -34,7 +34,10 @@ local function reset(self)
     if self.probe_clock then print(string.format("SHOW_RESET %s mode=%s karts_live=%d",tostring(state.current),self.mode,require("game.ui.presentation.kart_preview").live())) end
     if self.mode=="ceremony" or self.mode=="podium" then stage(self)
     elseif self.mode=="select" then select_scene.build(self)
-    else self.props[1]=factory.create(self.theme.trophy,vmath.vector3(0,.65,0),nil,nil,3) end
+    else
+        self.props[1]=factory.create(self.theme.trophy,vmath.vector3(0,.58,0),nil,nil,2.45)
+        bridge.showcase.pools={{position={-2,3,3.5},radius=9,color={1,.80,.42},intensity=.95},{position={3,3,-1},radius=8,color=self.theme.secondary,intensity=.6}}      -- a warm lamp: gold looks green in the blue one
+    end
 end
 function init(self)
     self.actors,self.props,self.time={}, {},0

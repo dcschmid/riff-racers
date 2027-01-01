@@ -33,30 +33,31 @@
   "outputs": {
     "assets/processed/presentation/championship-stage.glb": "8273b5fdcd601e0135910989e3df8216b15680f1f00de7ed061bdcc124fdf182",
     "assets/processed/presentation/championship-trophy.glb": "b79bc073de7793a939a0ab1ae983e6daf42e79c4d415d92dbefbd6eb91c3bdf9",
-    "assets/processed/presentation/mika-blaze/trophy_hold.glb": "b89267dbeacb383dd78219dbbb154741303a79ef8e64cda270e96135f1ded37b",
-    "assets/processed/presentation/mika-blaze/trophy_raise.glb": "704824e884d5d5e5a89a0df09ed0eb3269bb2765b16edb9c4fe157d3cc2a04c1",
-    "assets/processed/presentation/daniel-stormforge/trophy_hold.glb": "650c1e0e360df787501459b6136f096ccc2a1eaed2d32b010c489e2f98e0da99",
-    "assets/processed/presentation/daniel-stormforge/trophy_raise.glb": "0098fd57499b009291d4300ee65957870238e2e37058ab0f12682dcc993f1b1d",
-    "assets/processed/presentation/tex-rivers/trophy_hold.glb": "86534eca1ced0b4ad23945674763179eaf4eb33f6ad2d8ecbdb0dafe915cee27",
-    "assets/processed/presentation/tex-rivers/trophy_raise.glb": "18fa8a40e8752f3176b127aa85a29f8fcac5ee5dd6a19f10f14dc3badb8ad1e1",
-    "assets/processed/presentation/nia-solara/trophy_hold.glb": "d11617fc696c7239bfd487e36b1f9f2814d9acd5c2da1eb002a703d6b41847c7",
-    "assets/processed/presentation/nia-solara/trophy_raise.glb": "23ffcf2bee6d5158ab2a41e1a650d1e03f9bf7e65d88d6027e162af76b5969fb",
-    "assets/processed/presentation/rhythm-kaur/trophy_hold.glb": "2fbd333394644be1c1b784b4ab21436074c301e1c3b478db27ff4f2bd2c1ab2c",
-    "assets/processed/presentation/rhythm-kaur/trophy_raise.glb": "df06f8793a70b8421399963c5b7a43c0574003b7a5da09824fc04026d25904c8",
-    "assets/processed/presentation/zoe-volt/trophy_hold.glb": "7d8774b63e7b065f314ec82be3972a6052c2828492fe19aced4ef6fb40e25306",
-    "assets/processed/presentation/zoe-volt/trophy_raise.glb": "1a48d2b1bf263835b2f987d00a64e53a0023e900ef0bfb9225190f841ecbb417",
-    "assets/processed/presentation/jax-monroe/trophy_hold.glb": "cab25359e9090727ccb49d90841e54602000d11c9a26bc30a0c435c665b8da62",
-    "assets/processed/presentation/jax-monroe/trophy_raise.glb": "01a2d2c2ccd0b2a3de4af1e9a499322a4059a211a6fb8d90daf0aed3906b10be",
-    "assets/processed/presentation/luca-moretti/trophy_hold.glb": "4f65717dff7ecfe5d7065771460e2eefd3109fab8d1eda3f95cfba9cd85c0be9",
-    "assets/processed/presentation/luca-moretti/trophy_raise.glb": "9731e6ec65175bd9e30547290316089174c78970ac8d1e9b2c4ed0d0414f391e",
-    "assets/processed/presentation/leo-cruz/trophy_hold.glb": "ce4e6665588c332901afd92606a2037e8be63634061053e06ba9777d51631260",
-    "assets/processed/presentation/leo-cruz/trophy_raise.glb": "098ffc0316ce4652c8d56e188cf29b391ff847734e3240a4519bc6d5c36af32b",
-    "assets/processed/presentation/sage-chen/trophy_hold.glb": "852ea6c17a8389cf5368601001575ac6865829f9fccb0d9befa692dbc1355793",
-    "assets/processed/presentation/sage-chen/trophy_raise.glb": "1f90deeb2c0e0b241c30cb1bd6d68e3cf7f8f3567706eb8344693619dc63bcf0",
-    "assets/processed/presentation/valen-koa/trophy_hold.glb": "fd672ac5d526f777ce84de37f3e0fa840affe062b1ecbfdf4ea833a4d191b1a5",
-    "assets/processed/presentation/valen-koa/trophy_raise.glb": "42a742e54ae6f393037b28944a42f76b1737d77c52ca0b40f6fa5b9e06a12131",
-    "assets/processed/presentation/imani-reed/trophy_hold.glb": "87463bd57a0320effa1e0b08e586a09d1b031be826afef846f11fcd442e0bc51",
-    "assets/processed/presentation/imani-reed/trophy_raise.glb": "c06ac9c2bc7621b7c76a3decf4d0e1537867f9171b37fb020a9f3de75ff05868"
+    "assets/processed/presentation/metal-champion-trophy.glb": "3960bc004708bad61a646093c19a5f230bc3f202e09407304ad172cb9278fa63",
+    "assets/processed/presentation/mika-blaze/trophy_hold.glb": "93d3de663edb8c41d59af74bef81065115d00e3862e342c15b06868a2f7544e9",
+    "assets/processed/presentation/mika-blaze/trophy_raise.glb": "14a81d4ea370abe5f9d7e31d4fc5e58249b184cd39ff37f2a3fffcb9ca829418",
+    "assets/processed/presentation/daniel-stormforge/trophy_hold.glb": "c85bcaebfb38cf6ceae138e119a99481c3a4403a2e44244c859f8a23bd3170d1",
+    "assets/processed/presentation/daniel-stormforge/trophy_raise.glb": "8a5d7bb574e9ece87e1150bdecca527fc4cbbe86f50b6c761b64e24c078f83e6",
+    "assets/processed/presentation/tex-rivers/trophy_hold.glb": "210fdd3003ecf7b2392c91f2f0f75e1d24f31bab2ee81890f8fcf74336ca6ee1",
+    "assets/processed/presentation/tex-rivers/trophy_raise.glb": "54b23f53ad504fd77184aa8521fede400410109024ebfd69c908fa29e2a84022",
+    "assets/processed/presentation/nia-solara/trophy_hold.glb": "d5c6017c703ac066b3583427de93ce5c600cd9b43214381beca89caba510e76f",
+    "assets/processed/presentation/nia-solara/trophy_raise.glb": "550d1260b0357554c9ffe50977fc884fa6c2d6cdd79730b6168754fd82b93c3f",
+    "assets/processed/presentation/rhythm-kaur/trophy_hold.glb": "ca1e16f1f80d932111f0d10a729e106cc79522e691bec402ae5661594a9402ea",
+    "assets/processed/presentation/rhythm-kaur/trophy_raise.glb": "f62ea66e2fc978e9a0f04c4319eeed53795b5b2a30b65e5873d81f3afef68f8a",
+    "assets/processed/presentation/zoe-volt/trophy_hold.glb": "df906341aa5bf8f23e63b1ba304b6106732e3383024d771a9ac7540c0305f233",
+    "assets/processed/presentation/zoe-volt/trophy_raise.glb": "0bd08423109ba865fa9c8de7fa9e7864bd5d41e774c0c77f0d41f9b2dfea2f1b",
+    "assets/processed/presentation/jax-monroe/trophy_hold.glb": "228ab381ff5d129a94992719f17d4263fc4c429bed945729df9ccdedb9c3fb21",
+    "assets/processed/presentation/jax-monroe/trophy_raise.glb": "48409a7128dea41f98c9ee4e27fa00e8b831600095cb5e67059c2ed722b5b94e",
+    "assets/processed/presentation/luca-moretti/trophy_hold.glb": "728c9652388eb423ef4a5cf3885d01f23f840375f6ece73def72c60f2a7a5689",
+    "assets/processed/presentation/luca-moretti/trophy_raise.glb": "ab62adb8ef76c7cd15a6685d2ec087ab049b0c4e414771633959ccc13288ac0d",
+    "assets/processed/presentation/leo-cruz/trophy_hold.glb": "98a1d7f5b6fd9a46ea2fc8e50b92917947290aa3befef044b673c5736dcfe516",
+    "assets/processed/presentation/leo-cruz/trophy_raise.glb": "814b04489a3fd6af0f1f43eb55b0f5fbfd241785052fd340e739414ba502fbb8",
+    "assets/processed/presentation/sage-chen/trophy_hold.glb": "c58d2995206ecb46ff970b1d880eb8059930689163c85accd0d783dac1624191",
+    "assets/processed/presentation/sage-chen/trophy_raise.glb": "48fde1eb3e0e41aea0ec0ac3b8d25e157ac2796d06a42ebc6a036667a5698ced",
+    "assets/processed/presentation/valen-koa/trophy_hold.glb": "3707a69c4a42cd8771018b9bbef775adb1c81a6a5649f5ea545369d381f8fc2a",
+    "assets/processed/presentation/valen-koa/trophy_raise.glb": "99f49b2b814174181da98a59e1c442d3c08cfa62da1ae3cffd348d394a9535b8",
+    "assets/processed/presentation/imani-reed/trophy_hold.glb": "ef9ad3a255f9d08d4e4a89d75b6c1d41a5f27412995f19d0967e0c4f69e30c43",
+    "assets/processed/presentation/imani-reed/trophy_raise.glb": "0455e824a7d973e5f3a0b1d9fef13c46aa59f067ef456f51f6e8e724cb81b418"
   },
   "preview_bounds": {
     "mika_blaze": {
@@ -131,6 +132,18 @@
     "triangles": {
       "championship-stage": 9076,
       "championship-trophy": 3180
+    }
+  },
+  "metal_trophy": {
+    "created": "2027-01-01",
+    "workflow": "Live Blender MCP 2.2.7 (Blender 5.3.0), original geometry modelled directly (no generator, no library asset); one opaque Surface material with COLOR_0 (alpha = surface code)",
+    "license": "LicenseRef-Project-Original",
+    "master": "assets/blender/metal-trophies.blend (object metal_champion-stage: the shape of metal_champion-gold in colours for the warm stage lamps)",
+    "master_sha256": "6ce5a6d2974dcf58d30e5039f782cb4346252a2d5e08f530f01ada2cb4f81392",
+    "use": "the champion's trophy of the Metal World (game/ui/presentation/theme.lua); championship-trophy.glb stays the neutral cup for a world without one of its own",
+    "contract": "metres, glTF Y-up / +Z front; origin .12 above the underside of the foot like championship-trophy, foot radius .074 so that it stands on an open hand",
+    "triangles": {
+      "metal-champion-trophy": 2424
     }
   }
 }

@@ -12,6 +12,8 @@ macOS builds of the last three were never started.
 
 - **Choose the renderer** in SETTINGS > GRAPHICS > RENDERER: AUTO, DIRECTX 12, VULKAN or OPENGL on Windows, AUTO, VULKAN or OPENGL on Linux, AUTO, METAL or OPENGL on macOS. The game restarts once.
   If the choice does not start, the next launch returns to AUTO and the main menu says so.
+- New trophies for the Metal World: a golden chalice with horns, a crown of spikes and a burning fire for the champion, and an own trophy for each of the five tracks in gold, silver and bronze:
+  a horned amplifier (Iron Chorus), a saw blade with a skull (Razorline Riot), a gothic window with organ pipes (Cathedral Circuit), a war hammer (Thunderforge) and a shield of ice and fire (Frostfire Run).
 
 ### Changed
 
@@ -22,7 +24,7 @@ macOS builds of the last three were never started.
 - Drivers keep both hands on the steering wheel when they look to the side, nod or shake their head. Before, the hands slipped up to 3.4 cm off it.
 - All twelve drivers hold the steering wheel more naturally: fingers and thumbs close around it, wrists bend less and elbows swing out in tight corners. Jax Monroe's arm no longer goes through his vest.
 - Gestures look more natural: when Mika, Daniel or Tex hit the steering wheel in anger, the hand now really hits it. Raised fists are straight, hands no longer hang from bent wrists, Nia Solara's victory turn is less abrupt, and Daniel Stormforge's coat hangs down in a crouch.
-- Winner ceremony: Jax Monroe and Zoe Volt raise the trophy in front of them, no longer behind their back, and Tex Rivers' hand no longer goes through his hat.
+- Winner ceremony: the trophy comes down into the champion's open hand, and the champion carries it up beside the head. Before, the cup went through hair, hats and sleeves. With REDUCED MOTION it appears in the hand.
 - Daniel Stormforge's front wheels follow the steering exactly (they were up to 0.8 degrees off), and on all karts small steering movements show on the front wheels exactly (up to 1.1 degrees off before).
 - The steering wheel turns back smoothly when a kart takes off, lands or brakes with the wheel turned. Before, it stuck for a moment and then jumped straight, and the hands with it.
 - The front wheels turn in the same picture as the steering wheel. They were one picture late.

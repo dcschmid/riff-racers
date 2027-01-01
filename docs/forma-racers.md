@@ -112,13 +112,13 @@ Never run the grip twice over the same clips: start from `forma_racers.py`, then
 | Daniel | `defeat` | the back of the coat stands off like a tent while crouching | hangs down |
 
 The numbers are tables at the top of the file, one line for each clip; `assets/forma-racers.json` lists under `gestures` which clips of a driver were changed. Like the grip it never runs twice over the same clip.
-The trophy lift is this project's own clip: `LIFTS` in `reaction_clips.py` leads the arm past the front (Jax, Zoe) or round the brim of the hat (Tex). Before, it took the shortest way, behind the back.
-`tests/test_driver_rig.py` measures the strikes, the wrists, the turn, the start of the loop, the coat and the speed of the arm with the cup.
+The trophy lift is this project's own clip, see [trophies.md](trophies.md).
+`tests/test_driver_rig.py` measures the strikes, the wrists, the turn, the start of the loop, the coat and the speed of the arm with the trophy.
 
 ## Derived clips
 
-`reaction_clips.py` puts short gestures (glance, nod, shake, surprise, confident, disappointed) on the driver's own `drive_idle` and `standing_idle`, face included, and derives the trophy lift of the
-championship ceremony. See [character-reactions.md](character-reactions.md).
+`reaction_clips.py` puts short gestures (glance, nod, shake, surprise, confident, disappointed) on the driver's own `drive_idle` and `standing_idle`, face included, and calls `trophy_lift.py` for
+the championship ceremony. See [character-reactions.md](character-reactions.md) and [trophies.md](trophies.md).
 
 ## Names in narrow fields
 

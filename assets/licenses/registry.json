@@ -1253,9 +1253,19 @@
       "license": "LicenseRef-Project-Original",
       "license_file": "assets/licenses/ASSETS.md",
       "source": "assets/processed/ui/career-art.json",
-      "sha256": "ece34cec04e78e211d001ad6f33b425611e60c1ece3d42c5b734f1d9acdfc56a",
-      "output": "assets/processed/ui/drivers/*.png; assets/processed/ui/career-trophy.svg; assets/processed/ui/career-trophy.png",
-      "modifications": "UI-only renders of the canonical registered driver models (posed by tools/asset_import/portrait_poses.py) through the live Blender MCP in an isolated scene. Manifest records the driver ids, the render recipe and all input/output hashes. Original vector trophy. No source model or gameplay changes."
+      "sha256": "a5783cd30df3ba9e9780612cfd336940a5442ed7089ef3ec3b52feb252b1d46b",
+      "output": "assets/processed/ui/drivers/*.png; assets/processed/ui/career-trophy.png",
+      "modifications": "UI-only renders of the canonical registered driver models (posed by tools/asset_import/portrait_poses.py) through the live Blender MCP in an isolated scene. Manifest records the driver ids, the render recipe and all input/output hashes. The trophy is a render of riff-metal-trophies. No source model or gameplay changes."
+    },
+    {
+      "id": "riff-metal-trophies",
+      "creator": "Project contributors",
+      "license": "LicenseRef-Project-Original",
+      "license_file": "assets/licenses/ASSETS.md",
+      "source": "assets/blender/metal-trophies.blend",
+      "sha256": "6ce5a6d2974dcf58d30e5039f782cb4346252a2d5e08f530f01ada2cb4f81392",
+      "output": "assets/processed/presentation/metal-champion-trophy.glb; assets/processed/ui/trophies/*.png; assets/processed/ui/career-trophy.png",
+      "modifications": "Six original trophies for the Metal World, modelled directly in the live Blender session (no generator, no library asset): the champion's trophy and one for each of the five tracks, in gold, silver and bronze. Model and render recipe, all checksums: assets/processed/presentation/manifest.json (metal_trophy) and assets/processed/ui/trophies.json."
     },
     {
       "id": "riff-metal-career-key-art",

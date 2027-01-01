@@ -73,7 +73,7 @@ function M.build(self,m)
             if place==1 then
                 col.trophy_at=top+202+42
                 col.trophy=L.pivot(self,cx,col.trophy_at);self.into=col.trophy
-                col.shine=icons.trophy(self,640,360,64,"gold").shine
+                col.shine=icons.trophy(self,640,360,76,"gold",m.track_id).shine
             end
             self.into=nil
         end
@@ -115,7 +115,7 @@ function M.update(P,m,e,tl)
             if col.trophy then
                 local g=motion.seg(e,tl.winner[1],tl.winner[2],motion.outback)
                 gui.set_scale(col.trophy,vmath.vector3(.4+.6*g,.4+.6*g,1));gui.set_color(col.trophy,vmath.vector4(1,1,1,math.min(1,g*1.5)))
-                if col.shine then gui.set_color(col.shine,vmath.vector4(1,1,1,.4+(P.calm and 0 or .3*(.5+.5*math.sin(e*8))))) end
+                if col.shine then gui.set_color(col.shine,vmath.vector4(1,1,1,.05+(P.calm and 0 or .14*(.5+.5*math.sin(e*8))))) end
             end
         end
     end

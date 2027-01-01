@@ -194,7 +194,7 @@ function M.build(r,ctx,page)
     local world=ctx.catalog.world(r.world_id or (track and track.world_id))
     local diff=ctx.difficulty.get(r.difficulty)
     local world_name=upper(world and world.config.name)
-    local m={page=page,title=M.TITLE[page],position=r.player_position,ordinal=select_model.ordinal(r.player_position),world_name=world_name,
+    local m={page=page,title=M.TITLE[page],track_id=r.track_id,position=r.player_position,ordinal=select_model.ordinal(r.player_position),world_name=world_name,
         track_name=upper(track and track.name or r.track_id),campaign=cp,badges=badges(cp),banner=banner(cp,ctx,world_name),
         buttons=M.buttons(cp,page),difficulty=upper(diff.name),record=r.record_broken==true,best=best(cp),
         challenges=pages.challenges(r),perf=pages.performance(r,diff),
@@ -209,7 +209,7 @@ function M.build(r,ctx,page)
     m.crowd=require("game.ui.hud.tokens").copy.crowd[({"gold","silver","bronze"})[r.player_position] or "none"]
     m.crowd_tier=({"gold","silver","bronze"})[r.player_position]
     local tier=cp and cp.race_trophy
-    if tier then m.trophy={tier=tier,label=upper(tier).." TROPHY"} end
+    if tier then m.trophy={tier=tier,label=upper(tier).." TROPHY",track=r.track_id} end
     -- Page 1 shows only what the finish card did not: the clock, laps and standings. Score and difficulty are page 2.
     m.stats={{"RACE TIME",standings.time(r.total_time)},{"BEST LAP",standings.time(r.best_lap)},
         {"LAPS",tostring(r.lap_count or require("game.core.race.difficulty").get(r.difficulty).lap_count)}}
