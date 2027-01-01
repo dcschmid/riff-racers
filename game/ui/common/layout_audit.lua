@@ -64,6 +64,8 @@ function M.collect(nodes,win)
                 local sx,sy=chain_scale(node)
                 local pos=gui.get_screen_position(node)
                 local rect=layout.ink_rect(pos.x,pos.y,m.width*sx*u,font,sy,u,text,pivots()[gui.get_pivot(node)] or "C")
+                local curved=require("game.ui.common.curved_text").rect_of(node)
+                if curved then rect={pos.x+curved[1]*u,pos.y+curved[2]*u,pos.x+curved[3]*u,pos.y+curved[4]*u} end
                 local c=gui.get_color(node)
                 out[#out+1]={id=#out+1,kind="text",text=text,font=font,cap=layout.cap_px(font,sy,u),rect=rect,color={c.x,c.y,c.z},alpha=alpha}
             end
