@@ -213,6 +213,17 @@ local function of(list,url) local out={};for _,l in ipairs(list) do if l:sub(1,#
 -- (the clean-up at the end runs one driver after the other, so only the part before it is compared)
 local alone=play({7},6000);local a7,b7=of(together,"k7"),of(alone,"k7");assert(#b7>2000 and a7:sub(1,#b7-400)==b7:sub(1,#b7-400),"another driver changed what this one does")
 local again=play({1,2,3,4,5,6,7,8,9,10,11,12},6000);assert(table.concat(again,"\n")==table.concat(together,"\n"),"the same input, the same result")
+-- a guided gesture (the rewind): it stands where it is told, also when it had to wait, and leaves only when it is released; `shown` is what the recorder writes down
+layers.shutdown();fresh()
+local g=layers.new(spawn("g"),clips(),"Guided");layers.base(g,"steer_left",nil,nil,.4)
+assert(layers.request(g,"head",{clip="react_nod"}) and layers.shown(g,"head")=="react_nod");run(g,.3)
+local _,at=layers.shown(g,"head");assert(at==models.g.layers["#head"].cursor and at>0)
+layers.release(g,"head",.1);assert(layers.shown(g,"head")==nil,"what leaves is not written down");layers.cancel(g,"steering")
+ok,seconds=layers.request(g,"head",{clip="react_shake",cursor=.25});assert(ok and seconds==SECONDS.react_shake)
+layers.seek(g,"head",.3);run(g,.4);layers.seek(g,"head",.5);run(g,2)
+assert(layers.shown(g,"head")=="react_shake" and select(2,layers.shown(g,"head"))==.5 and models.g.layers["#head"].rate==0)
+cut(layers.clear,g);assert(not models.g.layers["#head"] and models.g.base.clip=="steer_left" and layers.shown(g,"head")==nil,"`clear` leaves the body alone")
+layers.seek(g,"head",.1);layers.seek(g,"nothing",.1)
 layers.shutdown();assert(live==0)
 for _,n in ipairs(names) do rawset(_G,n,saved[n]) end
 package.loaded["game.core.racers.animation_layers"]=nil

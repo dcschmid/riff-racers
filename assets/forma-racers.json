@@ -27,7 +27,7 @@
    "kart_mesh": {
     "triangles": 3936,
     "parts": {
-     "body": 1932,
+     "body": 2594,
      "steering": 300,
      "knuckle_fl": 68,
      "knuckle_fr": 68,
@@ -35,7 +35,8 @@
      "wheel_fl": 392,
      "wheel_rr": 392,
      "wheel_rl": 392
-    }
+    },
+    "likeness": true
    },
    "targets": [
     "blink_L",
@@ -362,13 +363,14 @@
    "kart_mesh": {
     "triangles": 4424,
     "parts": {
-     "body": 2198,
+     "body": 3516,
      "steering": 184,
      "wheel_fr": 520,
      "wheel_fl": 520,
      "wheel_rr": 520,
      "wheel_rl": 520
-    }
+    },
+    "likeness": true
    },
    "targets": [
     "blink_L",
@@ -1668,7 +1670,23 @@
      ]
     }
    },
-   "gestures": []
+   "gestures": [
+    "accelerate",
+    "boost",
+    "brake",
+    "bump_left",
+    "bump_right",
+    "drift_left",
+    "drift_right",
+    "drive_idle",
+    "jump_airborne",
+    "jump_landing",
+    "seated_defeat",
+    "seated_frustration",
+    "seated_victory",
+    "steer_left",
+    "steer_right"
+   ]
   },
   "zoe_volt": {
    "kart": "drum_bass_kart",
@@ -2368,13 +2386,14 @@
    "kart_mesh": {
     "triangles": 4392,
     "parts": {
-     "body": 2640,
+     "body": 3074,
      "steering": 248,
      "wheel_fr": 376,
      "wheel_fl": 376,
      "wheel_rr": 376,
      "wheel_rl": 376
-    }
+    },
+    "likeness": true
    },
    "targets": [
     "blink_L",
@@ -3712,13 +3731,14 @@
    "kart_mesh": {
     "triangles": 3476,
     "parts": {
-     "body": 1596,
+     "body": 1648,
      "steering": 248,
      "wheel_fr": 408,
      "wheel_fl": 408,
      "wheel_rr": 408,
      "wheel_rl": 408
-    }
+    },
+    "likeness": true
    },
    "targets": [
     "blink_L",

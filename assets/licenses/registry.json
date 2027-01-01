@@ -1017,7 +1017,7 @@
       "license": "LicenseRef-Project-Original",
       "source": "assets/forma-racers.json (approved exports of the twelve drivers and karts of the Forma production package, with their checksums), assets/blender/metal/{ambient-worker,crowd-row-a,crowd-row-b,crowd-silhouettes}.blend; tools/asset_import/forma_racers.py, tools/asset_import/reaction_clips.py, tools/blender/refine_roster.py and shared builders",
       "output": "assets/processed/{drivers,karts}/, assets/processed/metal/{ambient-worker,crowd-row-a,crowd-row-b,crowd-silhouettes}.glb",
-      "modifications": "Original modular anime street roster. Drivers and karts since 2026-12-30: exports of the project's own Forma/Blender production package, converted without changing the geometry (docs/forma-racers.md); crowd and worker: approved Blender sources are authoritative. No third-party geometry added; assets/source unchanged."
+      "modifications": "Original modular anime street roster. Drivers and karts since 2026-12-30: exports of the project's own Forma/Blender production package, converted without changing the geometry, except that tools/asset_import/likeness.py repaints the noses of four karts after their reference sheets and raises one of them (docs/forma-racers.md); crowd and worker: approved Blender sources are authoritative. No third-party geometry added; assets/source unchanged."
     },
     {
       "id": "metal-circuit",
@@ -1139,7 +1139,7 @@
       "license": "LicenseRef-Project-Original",
       "license_file": "assets/licenses/ASSETS.md",
       "source": "assets/processed/ui/coop-previews.json",
-      "sha256": "5693cb1a6efab02b179837793b8bc8c9ce992b58ca76247635d6c0e0fa22e065",
+      "sha256": "32491a03878e43a3d7d605f98842aafa627e8da0663064bb3409a00ea9e6d527",
       "output": "assets/processed/ui/coop-player-1.png, assets/processed/ui/coop-player-2.png",
       "modifications": "Transparent 768x432 renders of the two starter pairs of the co-op lobby (Mika Blaze on the Hard Rock Kart, Daniel Stormforge on the Iron Valkyrie), posed from the game's own models by tools/asset_import/portrait_poses.py and rendered in the live Blender MCP session. Camera, lighting, assembly rule and every input/output checksum are recorded in the manifest; no third-party geometry, assets/source unchanged."
     },

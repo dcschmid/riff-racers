@@ -35,7 +35,7 @@ Afterwards some SHA-256 entries name the old files: `assets/processed/presentati
 were rendered from) and, for those two, `assets/licenses/registry.json`. Renew them only after checking that the picture is the same; otherwise render the portraits again.
 
 `--package DIR` reads the package from another place, `--driver ID` imports one racer. Needs numpy, no Blender. The head of `forma_racers.py` says what the import changes (packaging, and the grip on the wheel below) and what it
-does not touch (geometry, normals, weights, face shapes, every other motion).
+does not touch (geometry and normals apart from the four noses below, weights, face shapes, every other motion).
 
 Per racer the import writes:
 
@@ -75,6 +75,9 @@ clip, `game/core/racers/view.lua` plays it. Why every clip carries tracks for re
 
 The old hand brake and pedal parts are gone: the new karts have no separate models for them, and the package has no clip for pulling a hand brake. Hand-braking shows the brake or drift clip.
 
+A clip that leaves a pose far from the wheel is faded out to the end before the next one starts, hits and landings excepted
+([why](engineering/defold-1.14.2/skinning-and-sync.md#a-cross-fade-that-is-cut-short-fixed-in-package-6514)).
+
 Defold shows the bind pose (a standing A-pose) after a clip that was played once. So every clip is started as a loop, and the code hands over to the next one 0.08 s before the last frame.
 
 ## The grip on the wheel
@@ -110,10 +113,31 @@ Never run the grip twice over the same clips: start from `forma_racers.py`, then
 | Mika, Imani, Leo | `seated_defeat`; Imani `seated_victory`; Leo `defeat`, `victory_jubilation` | a hand hangs down for a moment, up to 85 degrees | 40 degrees in those stretches |
 | Imani | `victory_idle` | the hand jumps 2.5 cm each time the loop starts | leaves the first pose over 14 frames |
 | Daniel | `defeat` | the back of the coat stands off like a tent while crouching | hangs down |
+| Rhythm | 15 driving clips | the braid hangs down the back, unseen, up to 41 mm inside her body | flies behind the head, see below |
 
 The numbers are tables at the top of the file, one line for each clip; `assets/forma-racers.json` lists under `gestures` which clips of a driver were changed. Like the grip it never runs twice over the same clip.
 The trophy lift is this project's own clip, see [trophies.md](trophies.md).
 `tests/test_driver_rig.py` measures the strikes, the wrists, the turn, the start of the loop, the coat and the speed of the arm with the trophy.
+
+## Closer to the reference sheets
+
+Five places where the package differed from its own reference sheet, corrected on 2027-01-01 by the owner's order. The package stays untouched: `tools/asset_import/likeness.py` works on the karts while they are imported, the
+braid is part of `gestures.py`, so every later import contains the corrections. `assets/forma-racers.json` notes them (`kart_mesh.likeness`, `gestures`).
+
+| Driver | Place | In the package | Now |
+|---|---|---|---|
+| Mika Blaze | nose | a small bolt on red | the black panel of the sheet with a larger bolt in it |
+| Mika Blaze | exhausts | golden from the seat up | grey pipes with golden ends |
+| Daniel Stormforge | nose | winged emblem from a few plates | an electric guitar with waist, cutaways, pickguard, pickups and headstock between two feathered wings |
+| Luca Moretti | headlights | narrow, on the side of the nose, hardly seen from the front | two bars in a dark frame on the whole corner of the nose, which was raised by 2 to 4 cm there |
+| Imani Reed | nose | wide coral fields | purple, coral only along the outer edge |
+| Rhythm Kaur | braid | hangs down behind the seat while driving | flies behind the head with a small wave, rises with boost, falls when braking, swings to the outside of a bend. On the grid, backwards and standing it hangs as before |
+
+The karts are painted, not plated: the triangles of the bodywork are cut along the outline and get another colour, as the package itself does it. Nothing lies on top of the surface, so nothing flickers in the distance. Corners on
+the edge of a neighbour are cut in as well (`stitch`), so no pixel of the background shows through. The outlines are tables in the file. If a later export changes a nose, the import stops with a message instead of painting beside it.
+In the table above the triangles of these four karts are those of the package. Checked by `tests/test_likeness.py`.
+
+What still differs: Mika's nose is rounder on the sheet and the rims have another pattern.
 
 ## Derived clips
 

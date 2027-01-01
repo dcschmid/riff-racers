@@ -14,6 +14,7 @@ function M.capture(s)
         a[15]=k.tyres and k.tyres.compound or "dry"
         a[20]=k.drift_tier or 0;a[21]=k.surface or "road";a[22]=k.airtime or 0;a[23]=k.throttle or 0
         a[24]=k.road_local and {k.road_local.road_wetness or 0,k.road_local.snow_amount or 0,k.road_local.snow_packed or 0} or false
+        if k.rewind_gesture then a[25],a[26]=k.rewind_gesture,k.rewind_gesture_cursor or 0 end        -- the gesture on the driver's head layer, only while there is one
         if k.pit then a[16]={};for j,key in ipairs(pits) do a[16][j]=k.pit[key] or (j==1 and "RACING" or 0) end end
         f.k[i]=a
     end
@@ -50,6 +51,8 @@ function M.apply(a,b,t,out)
             elseif cursor-y[19]>.5 then cursor=(cursor+(y[19]+1-cursor)*t)%1 end
         end
         k.rewind_cursor=cursor
+        k.rewind_gesture,k.rewind_gesture_cursor=x[25],x[26]
+        if x[25] and x[25]==y[25] and y[26]>=x[26] then k.rewind_gesture_cursor=lerp(x[26],y[26],t) end
         k.grounded=x[13]==1;k.drifting=x[14]==1;k.tyres=k.tyres or {};k.tyres.compound=x[15]
         if x[24] then
             k.road_local=k.road_local or {}

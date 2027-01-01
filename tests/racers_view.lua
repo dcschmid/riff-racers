@@ -1,9 +1,9 @@
 -- game/core/racers/view.lua against stub engine APIs: the glue between the race session and the driver clips
 -- (driver_motion.lua is covered separately). Globals are replaced only for the duration of the test.
-local names={"vmath","msg","factory","go","model"}
+local names={"vmath","msg","factory","go","model","hash"}
 local saved={}
 for _,n in ipairs(names) do saved[n]=rawget(_G,n) end
-local calls={play={},rate={},rot={},heat={},pos={},scale={},posted={},fog={},cursor={},bone=0}
+local calls={shown={},layer={},play={},rate={},rot={},heat={},pos={},scale={},posted={},fog={},cursor={},bone=0}
 local ids=0
 local made={}
 local function quat(axis) return function(angle) return setmetatable({axis=axis,angle=angle,x=0,y=0,z=0,w=math.cos(angle/2),[axis]=math.sin(angle/2)},{__mul=function() return {} end}) end end
@@ -19,14 +19,23 @@ end
 msg={url=function(_,id,component) return tostring(id).."#"..component end,post=function(url,message) calls.posted[#calls.posted+1]={url=url,message=message} end}
 factory={create=function(proto) ids=ids+1;made[#made+1]=proto;return "go"..ids end}
 go={exists=function() return true end,get_rotation=function() return quat("y")(calls.bone or 0) end,PLAYBACK_LOOP_FORWARD="loop",PLAYBACK_ONCE_FORWARD="once",set_parent=function() end,set_position=function(p,id) calls.pos[id]=p end,set_scale=function(s,id) calls.scale[id]=s end,set_rotation=function(q,id) calls.rot[id]=q end,
-    set=function(url,property,value)
-        if property=="playback_rate" then calls.rate[#calls.rate+1]={url=url,value=value}
+    get=function(url,property,options)
+        if property=="animation" then return hash((options and calls.layer[url] or calls.shown[url] or {}).clip or "") end
+        assert(property=="cursor");return options and assert(calls.layer[url],"cursor of a layer the model does not have").cursor or calls.cursor[url] or 0
+    end,
+    set=function(url,property,value,options)
+        if options then assert(calls.layer[url],"property of a layer the model does not have")[property]=value
+        elseif property=="playback_rate" then calls.rate[#calls.rate+1]={url=url,value=value}
         elseif property=="cursor" then calls.cursor[url]=value
         elseif property=="heat" then calls.heat[#calls.heat+1]={url=url,value=value.x}
         elseif property=="fog_color" then calls.fog[#calls.fog+1]=url end
     end}
 require("tools.validation.engine_copies")(go)          -- the engine copies a vector at the call
-model={get_go=function(url,bone) return url..":"..bone end,play_anim=function(url,clip,mode,props) calls.play[#calls.play+1]={url=url,clip=clip,mode=mode,blend=props.blend_duration,rate=props.playback_rate} end}
+hash=function(v) return "#"..v end
+model={get_go=function(url,bone) return url..":"..bone end,animation_layer=function() return 1 end,cancel=function(url,o) assert(o.layer);calls.layer[url]=nil end,play_anim=function(url,clip,mode,props)
+    if props.layer then calls.layer[url]={clip=clip,mode=mode,cursor=props.offset or 0,rate=props.playback_rate};return end
+    calls.shown[url]={clip=clip}
+    calls.play[#calls.play+1]={url=url,clip=clip,mode=mode,blend=props.blend_duration,rate=props.playback_rate} end}
 
 local ok,err=pcall(function()
     package.loaded["game.core.racers.view"]=nil
@@ -120,7 +129,16 @@ local ok,err=pcall(function()
     step(90);assert(played()=="drive_idle")
     k.visual_steer=.8;k.drifting=true;step(40);assert(played():find("drift_left$"),"a drift to the left")
     k.drifting=false;k.visual_steer=0;step(60);played()
-    k.speed=-3;step(60);assert(played():find("reverse$"));k.speed=20;step(120);played()
+    -- backwards: `kart.speed` never gets a sign in the game (kart/controller.lua), only the velocity against the heading tells. The driver looks back, all wheels turn the other way, the nose goes down.
+    k.yaw=.7;local function drive(v) k.speed=math.abs(v);k.vx,k.vz=v*math.sin(k.yaw),v*math.cos(k.yaw) end
+    drive(3);step(90);played();local rear,front=state.spin[1],visual.front_spin
+    drive(3);step(1);assert((state.spin[1]-rear)%(2*math.pi)<1 and (visual.front_spin-front)%(2*math.pi)<1,"forwards the wheels roll forwards")
+    for i=1,30 do drive(3-i*.2);step(1) end;assert(view.pitch(state,1)>.01,"picking up speed backwards dips the nose")
+    step(40);assert(played():find("reverse$"),"a kart that drives backwards: the driver looks back")
+    rear,front=state.spin[1],visual.front_spin;step(1)
+    assert((rear-state.spin[1])%(2*math.pi)<1 and (front-visual.front_spin)%(2*math.pi)<1,"backwards the wheels roll backwards")
+    k.vx,k.vz=6*math.cos(k.yaw),-6*math.sin(k.yaw);k.speed=6;step(60);assert(played()=="drive_idle","a slide to the side is not driving backwards")
+    k.yaw=0;k.vx,k.vz=nil,nil;k.speed=20;step(120);played()
 
     -- crossing the line: the podium celebrates, then the driver goes on; the rear of a field is disappointed
     session.race.drivers[1].finished=true;session.race.drivers[1].position=2;step(1);assert(played()=="seated_victory")
@@ -154,11 +172,11 @@ local ok,err=pcall(function()
     view.reset(pv)
     assert(view.pitch(pv,1)==0 and view.pitch(pv,99)==0,"reset and unknown entries have no pitch")
 
-    -- The view only reads the race: steering, drift, flight, landing, a hit and boost leave nothing in the kart except the two notes for the rewind.
+    -- The view only reads the race: steering, drift, flight, landing, a hit and boost leave nothing in the kart except the notes for the rewind.
     local real={x=0,y=0,z=0,yaw=0,speed=18,visual_steer=0,roll=0,boost_time=0,grounded=true,drifting=false}
     local ws={race={paused=false,drivers={{finished=false,position=1}}},bus=events.new()}
     ws.karts={setmetatable({},{__index=real,__newindex=function(_,key,value)
-        assert(key=="rewind_clip" or key=="rewind_cursor","the view writes `"..tostring(key).."` into the kart");real[key]=value
+        assert(key=="rewind_clip" or key=="rewind_cursor" or key=="rewind_gesture" or key=="rewind_gesture_cursor","the view writes `"..tostring(key).."` into the kart");real[key]=value
     end})}
     local wv,seen=view.new({1,1,1,1},{definitions.data.entries[1]},1),{}
     for _,now in ipairs({{visual_steer=1},{visual_steer=-.8,drifting=true},{drifting=false,grounded=false,vy=4,y=.5},{grounded=true,vy=0,y=0},{hit=true},{visual_steer=0,boost_time=1},{boost_time=0,speed=-3}}) do
@@ -216,13 +234,54 @@ local ok,err=pcall(function()
     assert(review_ok,review_error)
 
     -- Riff Rewind captures the native cursor and seeks it on its isolated facade.
-    go.get=function(_,property) assert(property=="cursor");return .375 end
+    calls.cursor[visual.driver_url]=.375
     session.rewind={closed=false};step(1)
+    assert(k.rewind_gesture==nil,"no gesture, no note")
     assert(k.rewind_cursor==.375 and k.rewind_clip,"native animation cursor is recorded");played()
     session.rewind_playback=true;k.rewind_clip="steer_left";k.rewind_cursor=.4
     step(1);assert(played()=="steer_left" and calls.cursor[visual.kart_url]==.4 and calls.cursor[visual.driver_url]==.4,"the recorded pose is shown by driver and kart")
     k.rewind_cursor=.6;step(1);assert(played()=="" and calls.cursor[visual.driver_url]==.6,"seeking a clip never restarts it per frame")
     k.rewind_clip="drive_left";step(1);assert(played()=="drive_idle" and calls.cursor[visual.driver_url]==0,"a clip of an older recording has a safe idle fallback")
+
+    -- A reaction while the driver steers or boosts is a gesture of the head over the clip that drives; straight on it stays a clip of the whole body. The rewind records and shows it.
+    do
+        local comfort=require "game.core.environment.comfort"
+        local url=visual.driver_url
+        session.rewind_playback,session.rewind=nil,nil;k.rewind_clip,k.rewind_cursor=nil,nil;view.reset(state);step(2);played()
+        local sink;local controller=require "game.core.reactions.controller";local configure=controller.configure
+        controller.configure=function(_,_,_,s) sink=s end
+        session.entries,session.track={{driver=entry.driver}},session.track or {}
+        session.bus=session.bus or events.new();view.step(state,session,1/60);controller.configure=configure
+        session.entries=nil;played()
+        assert(sink,"the view hands its sink to the reactions")
+        k.visual_steer=.7;step(40);assert(played()=="steer_left")
+        comfort.override{motion=true}
+        sink(1,{clip="react_nod",priority=2});step(200);assert(not calls.layer[url] and played()=="","REDUCED MOTION: no gesture while steering")
+        comfort.override(nil)
+        local ok,seconds=sink(1,{clip="react_nod",priority=2});step(1)
+        assert(ok and seconds>.9 and calls.layer[url].clip=="react_nod" and not calls.layer[visual.kart_url] and played()=="","the head nods, hands and kart go on steering")
+        local at=calls.cursor[url];k.visual_steer=.5;step(10);assert(calls.cursor[url]~=at and calls.layer[url].clip=="react_nod","the wheel turns on under the gesture")
+        assert(not sink(1,{clip="react_shake",priority=2}),"the gesture that came first stays")
+        calls.layer[url].cursor=.3;session.rewind={closed=false};step(1)
+        assert(k.rewind_clip=="steer_left" and k.rewind_gesture=="react_nod" and k.rewind_gesture_cursor==.3,"the rewind notes the gesture")
+        session.race.paused=true;step(2);assert(calls.layer[url].playback_rate==0,"the pause holds the gesture");session.race.paused=false;step(1);assert(calls.layer[url].playback_rate==1)
+        k.visual_steer=0;step(60);played();assert(sink(1,{clip="react_shake",priority=3}) ,"a gesture that runs on into the straight is replaced on the same layer")
+        step(20);assert(calls.layer[url].clip=="react_shake" and played()=="")
+        events.emit(session.bus,"wall_contact",{driver_id=1,impact_speed=7});step(1);assert(played():find("^bump_") and calls.layer[url].clip:find("^bump_"),"a hit ends the gesture with its own clip")
+        step(1);assert(k.rewind_gesture==nil,"a gesture that leaves is no longer noted")
+        step(240);assert(not calls.layer[url],"nothing is left on the layer");played()
+        sink(1,{clip="react_nod"});step(3);assert(played()=="react_nod" and not calls.layer[url],"straight on the whole clip plays, face included")
+        -- the replay: shown where the picture says, moved with the pictures, gone when the picture has none
+        session.rewind=nil;session.rewind_playback=true;view.reset(state);played()
+        k.rewind_clip,k.rewind_cursor,k.rewind_gesture,k.rewind_gesture_cursor="steer_right",.5,"react_nod",.2
+        step(1);local l=calls.layer[url];assert(l.clip=="react_nod" and l.cursor==.2 and l.rate==0,"the recorded gesture stands at its place")
+        k.rewind_gesture_cursor=.4;step(1);assert(calls.layer[url]==l and l.cursor==.4,"it follows the pictures and is not started again")
+        k.rewind_gesture,k.rewind_gesture_cursor=nil,nil;step(30);assert(not calls.layer[url],"it leaves with the recorded one")
+        k.rewind_gesture,k.rewind_gesture_cursor="drift_left",.4;step(5);assert(not calls.layer[url],"only reactions are gestures")
+        k.rewind_gesture,k.rewind_gesture_cursor="react_shake",.4;step(5);assert(calls.layer[url].clip=="react_shake")
+        view.reset(state);assert(not calls.layer[url],"leaving the replay takes the gesture off at once")
+        session.rewind_playback=nil;k.rewind_clip,k.rewind_gesture=nil,nil;played()
+    end
     -- The material under the kart (game/core/track/material.lua) reaches the tyre state: dust on the ground beside the road, none on the kerb, none on a shoulder deck.
     do
         math.atan2=math.atan2 or function(y,x) return math.atan(y,x) end
@@ -255,4 +314,4 @@ for _,n in ipairs(names) do _G[n]=saved[n] end
 package.loaded["game.core.racers.view"]=nil
 assert(ok,err)
 
-print("RACERS VIEW PASS: parts of a racer, scaled kart, driver and kart in step, guided steering, hits by side, pause, boost, jump, drift, reverse, results, weight transfer, locking wheels and glowing discs, review, rewind")
+print("RACERS VIEW PASS: parts of a racer, scaled kart, driver and kart in step, guided steering, hits by side, pause, boost, jump, drift, reverse, results, weight transfer, locking wheels and glowing discs, review, rewind, gestures of the head while steering")

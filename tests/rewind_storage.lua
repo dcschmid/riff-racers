@@ -35,6 +35,11 @@ files[storage.path(1)]='damaged'
 assert(not storage.load(1) and storage.list()[1].invalid,'damaged files can be deleted')
 assert(storage.delete(1))
 local d=encoded[1];d.version=999;assert(not storage.valid(d));d.version=1
+do      -- the gesture on the driver's head layer: optional, a name and a place between 0 and 1
+    local k=d.clips[1].frames[1].k[1];local was={k[25],k[26]}
+    for _,bad in ipairs({{7,.5},{'react_nod'},{'react_nod',1.5},{'react_nod',0/0}}) do k[25],k[26]=bad[1],bad[2];assert(not storage.valid(d),'a broken gesture is rejected') end
+    k[25],k[26]='react_nod',.5;assert(storage.valid(d),'a recorded gesture is accepted');k[25],k[26]=was[1],was[2]
+end
 d.clips[1].frames[1].k[1][1]=0/0;assert(not storage.valid(d),'nonfinite snapshots rejected')
 io=realio;os.remove=remove;os.rename=rename
 print('Rewind storage: opt-in writes, bounded library, load, delete, no overwrite, corrupt/version/nonfinite rejection passed')

@@ -21,7 +21,7 @@ race event -> evaluation -> driver profile -> relationship context -> reaction c
 | Result clips after the line | `game/core/reactions/finish.lua` |
 | Podium choreography (pure plan) | `game/core/reactions/podium.lua` |
 | Level from setting + graphics tier | `game/core/reactions/level.lua` |
-| Clip arbitration (steering always wins) | `game/core/racers/driver_motion.lua` (`react`, `REACT_*`) |
+| Clip arbitration (steering always wins) | `game/core/racers/driver_motion.lua` (`react`, `REACT_*`); while steering or boosting `game/core/racers/animation_layers.lua` |
 | Engine glue | `game/core/racers/view.lua`, `game/ui/presentation/podium_scene.lua`, `select_scene.lua`, `driver_preview.lua` |
 | Clip generator | `tools/asset_import/reaction_clips.py` |
 
@@ -54,13 +54,16 @@ Priorities and rests: `hard_collision` 5, `collision_*` 4, `clean_pass` / `near_
 
 ## Driving always wins (the Defold constraint)
 
-Defold 1.14.0 plays **one** model animation per model component, and this project has no additive animation blending. A reaction therefore ships as a **pre-combined clip**: the driver's own `drive_idle` (seated, hands on the wheel) with a short overlay on `spine/chest/neck/head` and the face bones. In the seat the arms make up for the turned chest (`hold_hands`, since 2027-01-01), so both hands stay on the steering wheel exactly where `drive_idle` has them. Fingers, legs and pelvis, and on the podium the arms too, are copied sample for sample from the base clip.
+A reaction ships as a **pre-combined clip**: the driver's own `drive_idle` (seated, hands on the wheel) with a short overlay on `spine/chest/neck/head` and the face bones. In the seat the arms make up for the turned chest (`hold_hands`, since 2027-01-01), so both hands stay on the steering wheel exactly where `drive_idle` has them. Fingers, legs and pelvis, and on the podium the arms too, are copied sample for sample from the base clip.
 
 `driver_motion.step` treats a reaction as the lowest-priority one-shot:
 * it only **starts** while the steering pose is the calm idle and the stick is below 0.22, the kart is grounded and not drifting, and the speed change is below the accel/brake thresholds (before the start the start pose also qualifies);
 * a queued request waits at most its `window` (1.2-3 s) for such a moment and is then dropped;
 * it **ends at once** (cross-fade to the wheel pose) when steering exceeds 0.5, a drift begins, the kart leaves the ground, hard acceleration/braking begins, or a hit or rival bump starts; the existing hit/steer/drift/boost/landing clips are never delayed;
 * it never moves the kart: only the driver model plays a different clip. The kart keeps playing `drive_idle`.
+
+**While the driver steers or boosts** (since 2027-01-01) the reaction is shown by the head alone, on an animation layer over the clip that drives; hands, steering wheel and front wheels go on as if there was none, and the face stays
+that of the driving clip. Drift, jump, hit and braking refuse it as before, and so does REDUCED MOTION. Rules, rewind and measurements: [animation-layers.md](engineering/defold-1.14.2/animation-layers.md#in-the-game).
 
 ## Clips
 

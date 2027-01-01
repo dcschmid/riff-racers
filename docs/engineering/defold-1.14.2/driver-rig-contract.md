@@ -69,7 +69,7 @@ Distance of the grip from the rim with the head layer and without (calculated fo
 2. Pause: `playback_rate` 0 on base and layers, never `cancel`. Restart: cancel each layer by its handle, then `drive_idle`.
 3. Missing clip: the base falls back to `drive_idle`, a layer does not start. One line in the log, no retry every frame.
 4. Overlap: one head layer, one request at a time, the higher priority wins. The head layer may play over `drive_idle`, `steer_left`, `steer_right` and `boost`. Over hits, landings, results, the outburst, `reverse`, drifts and
-   `seated_pre_race` the base clip has its own head, so the layer fades out. Built and looked at with three drivers in 6.5.12; the judgement in the race follows in 6.5.14.
+   `seated_pre_race` the base clip has its own head, so the layer fades out. Built and looked at with three drivers in 6.5.12, and with all twelve in the race in 6.5.14 ([animation-layers.md](animation-layers.md)).
 5. Layer handles are made once and shared by all models; each model keeps its own progress. Deleting a game object ends its layers.
 6. Animation only reads: speed, steering, phase of the race, on the ground, drift, boost, contact events. It never writes to the race.
 

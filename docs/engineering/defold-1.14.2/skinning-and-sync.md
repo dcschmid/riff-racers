@@ -36,12 +36,12 @@ A material must never move drivers to the processor: it costs 8 to 9 ms a pictur
 
 ## Driver and kart in step
 
-`game/core/racers/view.lua` reads the race and never writes to it, except for the two notes `rewind_clip` and `rewind_cursor` (checked in `tests/racers_view.lua` and in a race). Nothing here touches physics.
+`game/core/racers/view.lua` reads the race and never writes to it, except for the notes for the rewind, `rewind_clip` and `rewind_cursor` and while there is one `rewind_gesture` and `rewind_gesture_cursor` (checked in `tests/racers_view.lua` and in a race). Nothing here touches physics.
 
 | Signal of the kart | What it moves |
 | --- | --- |
 | `visual_steer` | cursor of `steer_left` / `steer_right` in both models: hands, steering wheel and knuckles; the front wheels follow the knuckle bone |
-| `speed` | spin of the wheels by their own radius, weight transfer, reverse, accelerate, brake |
+| `speed`, and the velocity against the heading | spin of the wheels by their own radius, weight transfer, reverse, accelerate, brake |
 | `drifting`, `boost_time`, `grounded`, `vy` | the clip of that name in both models |
 | `wall_contact`, `significant_collision` | hit to the side it came from; frustration after a rival's ram |
 
@@ -55,6 +55,22 @@ A material must never move drivers to the processor: it costs 8 to 9 ms a pictur
    before it draws. A script that copies a bone of a model has to do it there.
 3. **Luca's lenses vanished close to the camera.** Defold leaves out a mesh whose box *in the standing rest pose* is outside the picture, whatever the bones do. Seated, the box of the lenses hung half a metre above his head. The mesh
    now has two corners without a triangle that give it the box of the whole driver. **Rule: no small separate mesh in a skinned model without the same care.**
+
+### A cross-fade that is cut short (fixed in package 6.5.14)
+
+Defold keeps two clips of a model: the one that plays and the one it fades out. A third clip that starts before the fade is over drops what was left of the first one **in a single picture**. Between two poses at the wheel
+nobody sees it. It was visible when the pose left behind was far away: Nia's hand went back to the wheel by 15 cm in one picture at every race start, Zoe's when braking out of a boost, and the head jumped by up to
+58 mm when a drift began right after the steering and accelerating.
+
+**Rule in `driver_motion.lua`:** while a fade away from any clip but `drive_idle`, `steer_left`, `steer_right` and the reactions runs (at most 0.30 s, the blend time of the clip), the next pose, the steering and the next one-shot
+wait for its end. The steering wheel goes on turning meanwhile if a steering clip is showing. Hits and landings do not wait. `tests/driver_motion.lua` drives all twelve drivers at random through 24,000 pictures
+each and stops at every fade that is cut otherwise. The handling of the kart does not know about any of this.
+
+### Driving backwards was never shown (fixed in package 6.5.14)
+
+`kart.speed` has no sign, it is the length of the velocity. The view took it as it was, so the clip `reverse` could not start in the game, the wheels turned forwards while the kart rolled back, and the body squatted the wrong
+way. The fixture of 6.5.13 and the old test set a negative speed by hand and did not notice. `view.lua` now reads the direction from the velocity against the heading (`rolling_speed`), as the sound already did; forwards
+the value is unchanged. `tests/racers_view.lua` uses a kart as the game makes it. In two races with twelve AI karts (60 s each) the clip did not appear once by mistake.
 
 ### Measured after the fixes
 

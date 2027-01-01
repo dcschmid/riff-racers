@@ -4,8 +4,8 @@
     python3 tools/asset_import/forma_racers.py [--package DIR] [--driver mika_blaze] [--check]
 
 The package (`<package>/NN-slug/exports/*.glb`) is only ever read. Geometry, normals, weights, morph targets and motion are taken over unchanged, except that
-`steering_grip.py` lays the hands on the steering wheel anew (arms, hands and fingers of the seated clips) and `gestures.py` puts the gestures right that are listed there. What else
-changes is the packaging the engine and this project's shader need:
+`steering_grip.py` lays the hands on the steering wheel anew (arms, hands and fingers of the seated clips), `gestures.py` puts the gestures right that are listed there and `likeness.py`
+brings four karts closer to their reference sheets. What else changes is the packaging the engine and this project's shader need:
 
 * driver mesh   one skin, all material slots merged; colour and surface response code go to COLOR_0 (docs/3d-asset-standard.md). The triangles that any morph
                 target moves are a mesh of their own (`face`, material `SurfaceFace`), so only 5 to 15 % of the vertices need a morph texture. Transparent
@@ -26,6 +26,8 @@ from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 import numpy as np
+
+import likeness
 
 ROOT = Path(__file__).resolve().parents[2]
 PACKAGE = ROOT.parent / 'forma-test/drivers'
@@ -458,10 +460,10 @@ KART_BONES = ('root', 'chassis', 'steering_column', 'steer_fl', 'steer_fr')
 KART_PARENT = {'chassis': 'root', 'steering_column': 'chassis', 'steer_fl': 'root', 'steer_fr': 'root'}
 
 
-def kart_parts(src):
-    """{owner bone: (positions, normals, colours, triangles)} in kart space; a part belongs to the nearest bone above it."""
+def kart_parts(src, driver):
+    """{owner bone: (positions, normals, colours, triangles)} in kart space; a part belongs to the nearest bone above it. `likeness.py` may correct them for this driver."""
     owners = set(KART_BONES) | set(WHEELS)
-    out = {}
+    patches, out = [], {}
     for i, node in enumerate(src.nodes):
         if 'mesh' not in node:
             continue
@@ -482,12 +484,15 @@ def kart_parts(src):
                 tri = np.concatenate([tri, tri[:, ::-1] + len(pos)])
                 pos, nor = np.concatenate([pos, pos]), np.concatenate([nor, -nor])
             row = np.round(colour_row(material, True) * 65535).astype('<u2')
-            out.setdefault(src.names[up], []).append((pos, nor, np.repeat(row[None], len(pos), 0), tri))
+            patches.append({'owner': src.names[up], 'node': node.get('name'), 'material': material['name'], 'pos': pos, 'nor': nor, 'col': np.repeat(row[None], len(pos), 0), 'tri': tri})
+    corrected = likeness.correct(driver, patches)
+    for p in patches:
+        out.setdefault(p['owner'], []).append((p['pos'], p['nor'], p['col'], p['tri']))
     joined = {}
     for owner, parts in out.items():
         start = np.cumsum([0] + [len(p[0]) for p in parts])
         joined[owner] = tuple(np.concatenate([p[k] for p in parts]) for k in range(3)) + (np.concatenate([p[3] + s for p, s in zip(parts, start)]),)
-    return joined
+    return joined, corrected
 
 
 def add_rigid(w, name, part, frame):
@@ -522,8 +527,8 @@ def kart_nodes(src):
     return nodes, frames
 
 
-def write_kart(src, folder, slug):
-    parts = kart_parts(src)
+def write_kart(src, folder, slug, driver):
+    parts, corrected = kart_parts(src, driver)
     nodes, frames = kart_nodes(src)
     clip_nodes = json.loads(json.dumps(nodes))
     w = Writer()
@@ -563,7 +568,7 @@ def write_kart(src, folder, slug):
     for clip, (motion, grid) in clips.items():
         write_clip(folder / (slug + '-animations') / (clip + '.glb'), clip_nodes, motion, grid, needed=needed)
     source = sum(src.doc['accessors'][p['indices']]['count'] // 3 for n in src.nodes if 'mesh' in n for p in src.doc['meshes'][n['mesh']]['primitives'])
-    return hubs, seconds, steer_table(steer, src), {'triangles': source, 'parts': count}
+    return hubs, seconds, steer_table(steer, src), {'triangles': source, 'parts': count, **({'likeness': True} if corrected else {})}
 
 
 def rim(src):
@@ -624,7 +629,7 @@ def build(package, only=None, root=ROOT):
         slug, kart_slug = driver.replace('_', '-'), kart.replace('_', '-')
         joints, targets, dreport = write_driver(src, root / 'assets/processed/drivers' / (slug + '.glb'))
         seconds = write_driver_clips(src, joints, targets, root / 'assets/processed/drivers' / (slug + '-animations'))
-        hubs, kart_seconds, steer, kreport = write_kart(ksrc, root / 'assets/processed/karts', kart_slug)
+        hubs, kart_seconds, steer, kreport = write_kart(ksrc, root / 'assets/processed/karts', kart_slug, driver)
         hands[driver] = (driver, root / 'assets/processed/drivers' / (slug + '-animations'), root / 'assets/processed/karts' / (kart_slug + '.glb'),
                          root / 'assets/processed/karts' / (kart_slug + '-animations'), len(targets))
         for clip, length in kart_seconds.items():

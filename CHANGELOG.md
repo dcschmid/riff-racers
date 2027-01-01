@@ -24,10 +24,15 @@ macOS builds of the last three were never started.
 - Drivers keep both hands on the steering wheel when they look to the side, nod or shake their head. Before, the hands slipped up to 3.4 cm off it.
 - All twelve drivers hold the steering wheel more naturally: fingers and thumbs close around it, wrists bend less and elbows swing out in tight corners. Jax Monroe's arm no longer goes through his vest.
 - Gestures look more natural: when Mika, Daniel or Tex hit the steering wheel in anger, the hand now really hits it. Raised fists are straight, hands no longer hang from bent wrists, Nia Solara's victory turn is less abrupt, and Daniel Stormforge's coat hangs down in a crouch.
+- Drivers look around, nod and shake their heads also in bends and during a boost, with both hands on the wheel. Before, they did so only on straights. The Riff Rewind shows it too. With REDUCED MOTION it stays as it was.
+- Closer to the original designs: Mika Blaze's kart has the black panel with the large bolt and grey exhausts with golden ends, Daniel Stormforge's emblem is a proper electric guitar between feathered wings, Luca Moretti's
+  headlights are clearly visible from the front, Imani Reed's nose is purple with a coral edge, and Rhythm Kaur's braid flies in the wind.
 - Winner ceremony: the trophy comes down into the champion's open hand, and the champion carries it up beside the head. Before, the cup went through hair, hats and sleeves. With REDUCED MOTION it appears in the hand.
 - Daniel Stormforge's front wheels follow the steering exactly (they were up to 0.8 degrees off), and on all karts small steering movements show on the front wheels exactly (up to 1.1 degrees off before).
 - The steering wheel turns back smoothly when a kart takes off, lands or brakes with the wheel turned. Before, it stuck for a moment and then jumped straight, and the hands with it.
 - The front wheels turn in the same picture as the steering wheel. They were one picture late.
+- Drivers no longer jump from one pose to the next when two movements follow each other quickly, for example at the race start (Nia Solara's hands), when braking out of a boost (Zoe Volt) or when a drift begins.
+- Driving backwards: the driver looks back, and the wheels turn backwards. Before, both showed driving forwards.
 - Luca Moretti keeps the yellow lenses of his glasses when the camera comes close to him in the kart.
 - Razorline Riot: the camera of the race intro no longer passes so close to the fence beside the pit wall.
 - macOS with Apple processors: a protection against a fault of the engine that can make the game slow for a whole session. Tested on Linux only, no Mac version was ever started by us.

@@ -126,6 +126,7 @@ class ShippedRigs(unittest.TestCase):
             wanted = {name for who, name in (*gestures.WRISTS, *gestures.STARTS, *gestures.COATS) if who == driver}
             wanted |= {'seated_frustration'} if driver in gestures.STRIKES else set()
             wanted |= {'victory_jubilation'} if driver in gestures.SPINS else set()
+            wanted |= set(gestures.WIND) if driver in gestures.BRAIDS else set()
             self.assertEqual(listed[driver]['gestures'], sorted(wanted), driver)
             raised = Clip(trophy / 'trophy_raise.glb').world_pos('hand.R')
             self.assertLess(length(np.diff(raised, axis=0)).max(), .12, driver + ': the arm with the cup jumps')

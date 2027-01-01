@@ -1,5 +1,6 @@
 local definitions=require "game.core.racers.definitions"
 local driver_motion=require "game.core.racers.driver_motion"
+local layers=require "game.core.racers.animation_layers"
 local events=require "game.core.audio.events"
 local build=require "game.core.build_info"
 local tyres=require "game.core.racers.tyres"
@@ -14,16 +15,27 @@ for _,clip in pairs(driver_motion.CLIP) do KNOWN[clip]=true end
 -- Driver and kart play their baked clips together: `driver_motion` decides when a clip (re)starts, the kart follows in the same frame.
 -- The rate is always passed: the model property would otherwise keep a character reaction's rate for the next clip.
 -- Every clip plays as a loop, one-shots included: `driver_motion` leaves them just before their end. Defold would show the bind pose after a clip played once.
+-- The driver goes through `animation_layers` (the clip on the whole body, gestures of the head over it), the kart has no layers.
 local function play(visual,clip,rate,blend)
-    local options={blend_duration=blend or driver_motion.BLEND[clip],playback_rate=rate or 1}
-    _G.model.play_anim(visual.driver_url,clip,go.PLAYBACK_LOOP_FORWARD,options)
-    _G.model.play_anim(visual.kart_url,driver_motion.kart_clip(clip),go.PLAYBACK_LOOP_FORWARD,options)
+    blend=blend or driver_motion.BLEND[clip]
+    layers.base(visual.layers,clip,rate or 1,blend)
+    _G.model.play_anim(visual.kart_url,driver_motion.kart_clip(clip),go.PLAYBACK_LOOP_FORWARD,{blend_duration=blend,playback_rate=rate or 1})
 end
 local function set_cursor(visual,cursor)
     if visual.cursor==cursor then return end
     visual.cursor=cursor
-    go.set(visual.driver_url,"cursor",cursor)
+    layers.cursor(visual.layers,cursor)
     go.set(visual.kart_url,"cursor",cursor)
+end
+-- A reaction while the driver steers or boosts is shown by the head alone, over the clip that drives: the hands never leave the wheel. Driving straight on it stays a clip of the whole
+-- body (`driver_motion.react`), because only that moves the face. REDUCED MOTION shows none while steering or boosting, as before the layer existed.
+-- Development only: `racing.head_layer=0` switches it off for comparisons.
+local LAYERED={steer_left=true,steer_right=true,boost=true}
+local head_layer
+local function head_gesture(visual)
+    if head_layer==nil then head_layer=build.dev_config("racing.head_layer","1")~="0" end
+    local clip=visual.motion.clip
+    return head_layer and (LAYERED[clip] or clip==driver_motion.CLIP.idle and layers.state(visual.layers,"head")~=nil) and not require("game.core.environment.comfort").motion()
 end
 -- Character reactions (game/core/reactions): created on the first step of a race (so headless races never load them), fed to the driver clips through one sink.
 local function reactions_sink(state)
@@ -34,6 +46,10 @@ local function reactions_sink(state)
         local visual=state.entries[i]
         if not (visual and visual.motion) then return false,0 end
         if dry then return true,(driver_motion.DURATION[req.clip] or 1)/math.max(.5,math.min(1.6,req.rate or 1)) end
+        if head_gesture(visual) then
+            local shown,seconds=layers.request(visual.layers,"head",{clip=req.clip,priority=req.priority,rate=req.rate})
+            return shown,shown and seconds or 0
+        end
         return driver_motion.react(visual.motion,req)
     end
 end
@@ -64,7 +80,16 @@ local function listen(state,session)
         driver_motion.rival_bump(m,data)
     end)
 end
-local function animate(visual,race_driver,kart,dt,phase,field,session,index)
+-- The speed along the nose, negative when the kart drives backwards. `kart.speed` has no sign (kart/controller.lua), so the velocity against the heading tells, as in audio/drive_state.lua.
+-- Forwards it is exactly `kart.speed`.
+local function rolling_speed(k)
+    if k.vx and k.vz and k.yaw then
+        local forward=k.vx*math.sin(k.yaw)+k.vz*math.cos(k.yaw)
+        if forward<0 then return forward end
+    end
+    return k.speed or 0
+end
+local function animate(visual,race_driver,kart,speed,dt,phase,field,session,index)
     local motion=visual.motion
     local clip,restart
     if visual.review_clip then
@@ -76,18 +101,25 @@ local function animate(visual,race_driver,kart,dt,phase,field,session,index)
     if not clip then
         local context=visual.context
         context.phase,context.grounded,context.boosted,context.drifting=phase,kart.grounded,(kart.boost_time or 0)>0,kart.drifting
-        clip,restart=driver_motion.step(motion,dt,kart.speed or 0,kart.visual_steer or 0,context)
+        clip,restart=driver_motion.step(motion,dt,speed,kart.visual_steer or 0,context)
     end
     if restart then play(visual,clip,motion.play_rate,motion.blend);visual.cursor=nil end
     if motion.cursor then set_cursor(visual,motion.cursor) end
 end
+-- The gesture of a recorded picture: it fades in and out like the live one, between the pictures it follows the recorded place in its clip.
+local function replay_gesture(visual,name,cursor)
+    if name~=visual.rewind_gesture then
+        layers.release(visual.layers,"head")
+        visual.rewind_gesture=name and layers.request(visual.layers,"head",{clip=name,cursor=cursor}) and name or nil
+    elseif name then layers.seek(visual.layers,"head",cursor) end
+end
 -- Cosmetic weight transfer: the body squats under acceleration and dives under braking. The pitch is smoothed from the speed change and only ever
 -- added to the controller's own slope pitch by the caller (`M.pitch`), so the physics and the chase camera never see it. Airborne karts level out.
 M.PITCH_GAIN,M.PITCH_LIMIT,M.PITCH_RESPONSE,M.ACCEL_RESPONSE=.05,12,10,8   -- radians at the limit, m/s^2 at the limit, 1/s, 1/s
-local function weight_transfer(visual,k,dt)
-    local last=visual.last_speed or k.speed
-    visual.last_speed=k.speed
-    local accel=dt>0 and (k.speed-last)/dt or 0
+local function weight_transfer(visual,k,speed,dt)
+    local last=visual.last_speed or speed
+    visual.last_speed=speed
+    local accel=dt>0 and (speed-last)/dt or 0
     visual.accel=(visual.accel or 0)+(accel-(visual.accel or 0))*math.min(1,dt*M.ACCEL_RESPONSE)
     -- Defold turns the nose down for a positive rotation about X, so acceleration (nose up) is negative.
     local target=k.grounded and -math.max(-1,math.min(1,visual.accel/M.PITCH_LIMIT))*M.PITCH_GAIN or 0
@@ -181,7 +213,7 @@ function M.new(fog,entries,human_count)
         for j,p in ipairs(kart.wheels) do anchors[j]={p[1]*scale,p[2]*scale,p[3]*scale} end
         state.objects[i]=root; state.entries[i]={driver=body,shell=shell,wheels=wheels,radius=radius,front_radius=kart.front_wheel_radius*scale,anchors=anchors,swap=0,compound="dry",kart_scale=scale,
             wheel_factories=kart.wheel_factories,tyres=tyres.new(anchors),glow={0,0},heat_vector=vmath.vector4(0,0,0,0),
-            driver_url=model(body),kart_url=model(shell),steer_bone=_G.model.get_go(model(shell),"steer_fl"),context={},
+            driver_url=model(body),layers=layers.new(model(body),layers.clips(driver),driver.id),kart_url=model(shell),steer_bone=_G.model.get_go(model(shell),"steer_fl"),context={},
             seat={seat[1]*scale,seat[2]*scale-.28,seat[3]*scale},motion=driver_motion.new(driver.motion_clips,driver.clip_seconds,kart.steer)}
         state.spin[i]=0
         if i==1 and review_clip~="" then
@@ -206,7 +238,8 @@ function M.reset(state)
         end
         tyres.reset(visual.tyres);glow_discs(visual)
         visual.motion=driver_motion.new(visual.motion.extra_clips,visual.motion.seconds,visual.motion.steer_table)
-        visual.rewind_clip,visual.cursor=nil,nil
+        visual.rewind_clip,visual.cursor,visual.rewind_gesture=nil,nil,nil
+        layers.clear(visual.layers)
         play(visual,driver_motion.CLIP.idle)
     end
 end
@@ -217,7 +250,7 @@ function M.step(state,session,dt)
         state.paused=paused
         for _,visual in ipairs(state.entries) do
             local rate=paused and 0 or visual.motion.play_rate
-            go.set(visual.driver_url,"playback_rate",rate);go.set(visual.kart_url,"playback_rate",rate)
+            layers.pause(visual.layers,paused);go.set(visual.kart_url,"playback_rate",rate)
         end
     end
     if paused then return end
@@ -235,7 +268,8 @@ function M.step(state,session,dt)
         -- Locked wheels stand still while the kart slides on; the tyre smoke (render/tyre_smoke.lua) and the discs' glow follow the same state.
         tyres.step(visual.tyres,k,dt,tyres.dry(session,k),under);glow_discs(visual)
         session.tyres[i]=visual.tyres
-        state.spin[i]=(state.spin[i]+k.speed/visual.radius*dt*(1-visual.tyres.lock_rear))%(2*math.pi)
+        local speed=rolling_speed(k)
+        state.spin[i]=(state.spin[i]+speed/visual.radius*dt*(1-visual.tyres.lock_rear))%(2*math.pi)
         local rubber=k.tyres and k.tyres.compound
         if rubber and rubber~=visual.compound then
             -- the fitted rubber is visible: a compound reads on the wheel face (dry warm, wet cool, snow pale)
@@ -256,7 +290,7 @@ function M.step(state,session,dt)
                 local a=visual.anchors[j];go.set_position(vmath.vector3(a[1],a[2]-.28+shake*.25,a[3]),id)
             end
         end
-        weight_transfer(visual,k,dt)
+        weight_transfer(visual,k,speed,dt)
         landing_spring(visual,k,dt)
         if session.rewind_playback and k.rewind_clip then
             local name=KNOWN[k.rewind_clip] and k.rewind_clip or driver_motion.CLIP.idle
@@ -266,16 +300,19 @@ function M.step(state,session,dt)
             end
             visual.motion.clip=name
             set_cursor(visual,name==k.rewind_clip and math.min(.9999,k.rewind_cursor or 0) or 0)
+            replay_gesture(visual,driver_motion.is_reaction(k.rewind_gesture) and k.rewind_gesture or nil,math.min(.9999,k.rewind_gesture_cursor or 0))
         else
             visual.rewind_clip=nil
-            animate(visual,session.race.drivers and session.race.drivers[i],k,dt,session.race.phase,#session.karts,session,i)
+            animate(visual,session.race.drivers and session.race.drivers[i],k,speed,dt,session.race.phase,#session.karts,session,i)
             -- (only right before the recorder takes its next picture, 20 a second: reading a property of a model leaves garbage in the engine binding)
             if session.rewind and not session.rewind.closed and (not k.rewind_clip or not session.rewind.next or session.race.elapsed+.018>=session.rewind.next) then
                 k.rewind_clip=visual.motion.clip;k.rewind_cursor=go.get(visual.driver_url,"cursor")
+                k.rewind_gesture,k.rewind_gesture_cursor=layers.shown(visual.layers,"head")
             end
         end
+        layers.step(visual.layers,dt)
         -- Front tyres with a smaller radius turn faster for the same ground speed (own accumulator: no jump at the wrap).
-        visual.front_spin=((visual.front_spin or 0)+k.speed/visual.front_radius*dt*(1-visual.tyres.lock_front))%(2*math.pi)
+        visual.front_spin=((visual.front_spin or 0)+speed/visual.front_radius*dt*(1-visual.tyres.lock_front))%(2*math.pi)
         local boosted=(k.boost_time or 0)>0
         if boosted~=visual.boosted then          -- (only sent when it changes)
             visual.boosted=boosted

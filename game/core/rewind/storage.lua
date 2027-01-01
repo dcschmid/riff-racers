@@ -81,6 +81,7 @@ function M.valid(d)
                     for j=2,5 do if not finite(k[16][j]) then return false end end
                 end
                 if k[18] and k[18]~="" and (type(k[18])~="string" or not finite(k[19]) or k[19]<0 or k[19]>1) then return false end
+                if k[25]~=nil and (type(k[25])~="string" or not finite(k[26]) or k[26]<0 or k[26]>1) then return false end
                 if k[15]~="dry" and k[15]~="wet" and k[15]~="snow" then return false end
             end
         end

@@ -1,8 +1,9 @@
 """Gestures of the package that a body cannot do or that miss what they are meant to do, put right (docs/forma-racers.md, "Gestures put right").
 
 Found 2027-01-01 by measuring and looking at all 492 clips: fists and palms that stop 4 to 12 cm short of the steering wheel they are meant to hit, hands that hang from a wrist bent by up to 85
-degrees, a half turn within four frames with the arms going through the head, a loop that jumps at its start, a coat that stands off like a tent. Everything not named here stays what the package
-delivered. `forma_racers.py` calls this after `steering_grip.py`; like the grip it is not a command of its own, because a second pass would correct the corrected clip.
+degrees, a half turn within four frames with the arms going through the head, a loop that jumps at its start, a coat that stands off like a tent. Since the same day Rhythm's braid flies in the
+wind while driving (`stream`), as on the reference sheet. Everything not named here stays what the package delivered. `forma_racers.py` calls this after `steering_grip.py`; like the grip it is
+not a command of its own, because a second pass would correct the corrected clip.
 """
 import numpy as np
 
@@ -39,6 +40,19 @@ STARTS = {('imani_reed', 'victory_idle'): 14}
 # (driver, clip) -> how far the parts of a coat fall back to where they hang on a standing figure (1 = all the way) once the figure has gone down by CROUCH metres
 COATS = {('daniel_stormforge', 'defeat'): (('coat_back_01', .9), ('coat_side_01', .3), ('coat_front_02', .5))}
 CROUCH = .12
+# driver -> bones of a long braid, how far each of them points below the horizon and how far it waves (degrees), how far it stands out to the right-hand side. In the wind of the drive it flies behind
+# the head as on the reference sheet instead of hanging down the back where nobody sees it (owner, 2027-01-01).
+BRAIDS = {'rhythm_kaur': (('braid_01', 'braid_02', 'braid_03', 'braid_04'), (34, 28, 23, 28), (1, 2.5, 4, 6), -4)}
+# clip -> waves per clip, swing to the left in degrees at its end (negative: to the right; the outside of the bend), and the wind: (share of the clip, strength), 1 as above, 0 hanging down.
+# Standing on the grid and reversing there is no wind. The clips played once begin and end like the idle loop.
+CALM = ((0, 1),)
+LOOPS = ('drive_idle', 'drift_left', 'drift_right', 'boost')
+WIND = {
+    'drive_idle': (3, 0, CALM), 'steer_left': (0, -12, CALM), 'steer_right': (0, 12, CALM), 'drift_left': (4, -14, CALM), 'drift_right': (4, 14, CALM), 'boost': (6, 0, ((0, 1.25),)),
+    'accelerate': (1, 0, ((0, 1), (.4, 1.2), (1, 1))), 'brake': (1, 0, ((0, 1), (.45, .62), (1, 1))), 'bump_left': (1, 0, CALM), 'bump_right': (1, 0, CALM),
+    'jump_airborne': (1, 0, ((0, 1), (1, 1.2))), 'jump_landing': (1, 0, ((0, 1.2), (.45, .75), (1, 1))),
+    'seated_frustration': (3, 0, CALM), 'seated_victory': (4, 0, CALM), 'seated_defeat': (4, 0, ((0, 1), (.3, .7), (.75, .7), (1, 1))),
+}
 
 
 def smooth(f, start, end):
@@ -185,6 +199,47 @@ def drape(clip, parts):
             rotate_world(clip, part + side, turn(np.cross(now, hangs), between(now, hangs) * share * low))
 
 
+def braid_ways(clip, bones):
+    """Mean direction of every bone of a braid in a clip: to the next bone, the last one goes on like the one before."""
+    at = [clip.world_pos(b) for b in bones]
+    ways = [unit((b - a).mean(0)) for a, b in zip(at, at[1:])]
+    return ways + [qrot(clip.world_rot(bones[-1]).mean(0)[None], qrot(qconj(clip.world_rot(bones[-2])).mean(0)[None], ways[-1]))[0]]
+
+
+def soften(q, width, loop):
+    """Rounds a movement off over `width` frames (the deviation of a bell curve). A heavy braid follows a jerk of the head, its tip later than its root. A clip played once keeps its first and last pose."""
+    n, reach = len(q), int(3 * width) + 1
+    bell = np.exp(-.5 * (np.arange(-reach, reach + 1) / width) ** 2)
+    at = np.arange(-reach, n + reach)
+    padded = q[at % (n - 1) if loop else np.clip(at, 0, n - 1)]
+    padded = padded * np.where(np.sum(padded * q[:1], axis=1, keepdims=True) < 0, -1, 1)
+    round_ = np.stack([np.convolve(padded[:, i], bell / bell.sum(), 'valid') for i in range(4)], 1)
+    if loop:
+        return unit(round_)
+    f, edge = np.arange(n, dtype=np.float64), min(2 * width, (n - 1) / 2)
+    return toward(toward(unit(round_), q[0], 1 - smooth(f, 0, edge)), q[-1], smooth(f, n - 1 - edge, n - 1))
+
+
+def stream(clip, ways, braid, waves, swing, wind, loop):
+    """A braid flies behind the head. Each bone is turned as a whole, so the movement the package gave it goes on."""
+    bones, below, play, out = braid
+    share = np.linspace(0, 1, clip.frames)
+    blow = np.full(clip.frames, float(wind[0][1]))
+    for (a, _), (b, strength) in zip(wind, wind[1:]):
+        blow += (strength - blow) * smooth(share, a, b)
+    aside = np.radians(out - swing * (share if clip.frames < 30 and waves == 0 else 1))
+    wanted = []
+    for k, bone in enumerate(bones):
+        beat = 2 * np.pi * (waves * share - .16 * k)
+        fall = np.radians(90 - (90 - below[k]) * blow + play[k] * np.sin(beat))
+        way = aside + np.radians(.8 * play[k] * np.sin(beat + 1.9))
+        aim = np.stack([-np.sin(way) * np.cos(fall), -np.sin(fall), -np.cos(way) * np.cos(fall)], 1)
+        was = np.repeat(ways[k][None], clip.frames, 0)
+        wanted.append(soften(qcontinuous(qmul(turn(np.cross(was, aim), between(was, aim)), clip.world_rot(bone))), 1.4 + .7 * k, loop))
+    for bone, rotation in zip(bones, wanted):
+        clip.R[bone] = qcontinuous(qmul(qconj(clip.parent_world_rot(bone)), rotation))
+
+
 def repair(driver, clips, kart_mesh, kart_clips, targets, cup):
     """Rewrites the clips of one driver that are named above. Returns their names."""
     changed = {}
@@ -207,6 +262,10 @@ def repair(driver, clips, kart_mesh, kart_clips, targets, cup):
     for (who, name), frames in STARTS.items():
         if who == driver:
             start(get(name), frames)
+    if driver in BRAIDS:
+        ways = braid_ways(Clip(clips / 'drive_idle.glb'), BRAIDS[driver][0])
+        for name, (waves, swing, wind) in WIND.items():
+            stream(get(name), ways, BRAIDS[driver], waves, swing, wind, name in LOOPS)
     for name, clip in changed.items():
         write_clip(clips / (name + '.glb'), clip, targets)
     return sorted(changed)

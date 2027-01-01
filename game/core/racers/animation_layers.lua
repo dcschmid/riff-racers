@@ -1,6 +1,6 @@
 -- Plays the clips of one skinned driver: the base clip (whole body, always running) and gestures on animation layers over it (Defold 1.14.2).
 -- It carries out, it does not decide: which clip fits the driving stays in `driver_motion.lua`, and nothing here knows or changes the race.
--- Interface, rules and measurements: docs/engineering/defold-1.14.2/animation-layers.md. Not used by the game yet (pilot: package 6.5.14).
+-- Interface, rules and measurements: docs/engineering/defold-1.14.2/animation-layers.md. Used by `view.lua` for the reactions of a driver who steers or boosts.
 --   * The engine fades a layer in but not out. Leaving here means: the layer crosses over to the clip of the base, then it is taken off (`leave`, `drop`).
 --   * A cross-fade on a layer is never cut short: the engine would drop what is left of the outgoing clip in one picture.
 --   * Two layers that share bones never show two gestures: the higher priority wins, at the same priority the one that came first.
@@ -130,7 +130,8 @@ function M.cursor(s,cursor)
     for i=1,#s do if s[i].follows==s.serial then go.set(s.url,"cursor",cursor,handle(s[i].def).key) end end
 end
 
--- Asks for a gesture on a layer. req: clip, priority (1), rate (1), blend (FADE), offset (0..1, where the clip begins), hold (repeat until `release`).
+-- Asks for a gesture on a layer. req: clip, priority (1), rate (1), blend (FADE), offset (0..1, where the clip begins), hold (repeat until `release`),
+-- cursor (0..1: the gesture does not run by itself, `seek` moves it until `release`; the rewind shows recorded gestures this way).
 -- Returns true and its seconds, or false and why: gone | layer | paused | base | clip | busy. An accepted gesture waits until a cross-fade or an overlapping layer
 -- is out of the way. One can wait; it is forgotten for a more important one and when the base no longer allows it.
 function M.request(s,layer,req)
@@ -147,7 +148,8 @@ function M.request(s,layer,req)
         local o=s[i]
         if o.request and not o.out and (o==slot or slot.def.overlaps[o.def.name]) and o.request.priority>=priority then return false,"busy" end
     end
-    local r={slot=slot,clip=c,priority=priority,rate=math.max(.5,math.min(1.6,req.rate or 1)),blend=req.blend or M.FADE,offset=req.offset or 0,hold=req.hold}
+    local r={slot=slot,name=req.clip,clip=c,priority=priority,rate=req.cursor and 0 or math.max(.5,math.min(1.6,req.rate or 1)),blend=req.blend or M.FADE,offset=req.cursor or req.offset or 0,
+        hold=req.hold or req.cursor~=nil,guided=req.cursor~=nil}
     for i=1,#s do if s[i].request and slot.def.overlaps[s[i].def.name] then s[i].out=s[i].out or r.blend end end
     s.waiting=nil
     if not free(s,slot) then s.waiting=r
@@ -155,7 +157,15 @@ function M.request(s,layer,req)
         start(s,r)
         if slot.request~=r then return false,"clip" end
     end
-    return true,c.seconds*(1-r.offset)/r.rate
+    return true,r.guided and c.seconds or c.seconds*(1-r.offset)/r.rate
+end
+-- Moves a gesture that was asked for with a `cursor`, also while it still waits.
+function M.seek(s,layer,cursor)
+    local slot=s.slot[layer]
+    if s.gone or not slot then return end
+    local w,r=s.waiting,slot.request
+    if w and w.slot==slot and w.guided then w.offset=cursor
+    elseif r and r.guided and r.offset~=cursor then r.offset=cursor;go.set(s.url,"cursor",cursor,handle(slot.def).key) end
 end
 -- Lets the gesture of a layer fade out now (also one that only waits).
 function M.release(s,layer,blend)
@@ -205,11 +215,14 @@ function M.pause(s,on)
         if slot.request or slot.follows then go.set(s.url,"playback_rate",on and 0 or slot.rate,handle(slot.def).key) end
     end
 end
--- Race restart: no gesture, not paused, the idle loop.
-function M.reset(s)
+-- Race restart: no gesture and not paused; the next `base` says what the body does. `reset` starts the idle loop as well.
+function M.clear(s)
     if s.gone then return end
     s.waiting,s.paused=nil,false
     for i=1,#s do drop(s,s[i]) end
+end
+function M.reset(s)
+    M.clear(s)
     M.base(s,IDLE)
 end
 -- Before or after the game object is deleted; every later call does nothing.
@@ -224,5 +237,11 @@ function M.state(s,layer)
     local slot=s.slot[layer]
     if slot and slot.request then return slot.request.clip.id,slot.out and "out" or slot.mix>0 and "in" or "on" end
     if slot and slot.follows then return nil,"out" end
+end
+-- For the recorder of the rewind: the gesture under its general name and where its clip stands (0..1); nil as soon as it leaves.
+function M.shown(s,layer)
+    local slot=s.slot[layer]
+    local r=slot and not s.gone and not slot.out and slot.request
+    if r then return r.name,go.get(s.url,"cursor",handle(slot.def).key) end
 end
 return M
