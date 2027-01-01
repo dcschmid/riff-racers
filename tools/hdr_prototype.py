@@ -17,9 +17,7 @@ if len(sys.argv) < 2 or sys.argv[1].startswith('-'): sys.exit(__doc__)
 G = Path(sys.argv[1]).resolve(); sys.path.insert(0, str(G/'tools/render_audit'))
 if G == ROOT or (G/'.git').exists(): sys.exit('only for a copy without .git, never for the project itself')
 if (G/'game/render/hdr_proto').exists(): sys.exit('the prototype is already in this copy')
-import types
-skyboxes = types.ModuleType('skyboxes'); text = (G/'tools/render_audit/skyboxes.py').read_text(); skyboxes.__file__ = str(G/'tools/render_audit/skyboxes.py')
-exec(compile(text[:text.index('\nSKIES = ')], 'skyboxes.py', 'exec'), skyboxes.__dict__)          # only the painters: the table at the end of the file names a function that does not exist
+import skyboxes
 W = 512; P = G/'game/render/hdr_proto'; P.mkdir()
 def write_hdr(path, rgb):
     """Radiance .hdr (RGBE, uncompressed scan lines)."""
