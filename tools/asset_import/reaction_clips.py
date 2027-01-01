@@ -3,8 +3,9 @@
 
 Defold 1.14.1 plays exactly one model animation per model component, so a reaction cannot be layered on top of a driving clip at run time.
 The reaction therefore ships as a pre-combined clip: the driver's `drive_idle` (seated, hands on the wheel) or `standing_idle` (podium) with a
-short, eased overlay on the head, neck, chest and spine and on the face (the morph weights of brows, eyelids and mouth). Nothing else is touched: hands, arms,
-legs and pelvis are sampled from the base clip, the skeleton nodes are copied unchanged, so every clip passes
+short, eased overlay on the head, neck, chest and spine and on the face (the morph weights of brows, eyelids and mouth). In the seat the arms make up for the
+turned chest, so both hands stay on the steering wheel exactly where `drive_idle` has them. Nothing else is touched: fingers, legs and pelvis (standing: the arms
+too) are sampled from the base clip, the skeleton nodes are copied unchanged, so every clip passes
 `art_quality.check_driver_clips` and the engine blends it with the other clips of the same rig.
 
 Every gesture starts and ends at zero overlay, so the first frame is the base pose and the last frame is the base pose again.
@@ -281,6 +282,37 @@ def rot3(axes, yaw=0.0, pitch=0.0, roll_left=0.0):
     return q
 
 
+def turn(axis, angle):
+    """Rotation by `angle` (F,) radians about the axes (F,3)."""
+    axis = axis / np.maximum(np.linalg.norm(axis, axis=-1, keepdims=True), 1e-9)
+    return np.concatenate([axis * np.sin(angle / 2)[:, None], np.cos(angle / 2)[:, None]], axis=-1)
+
+
+def between(a, b):
+    """Angle (F,) in radians between the vectors a and b (F,3)."""
+    return np.arctan2(np.linalg.norm(np.cross(a, b), axis=-1), np.sum(a * b, axis=-1))
+
+
+def hold_hands(clip, base):
+    """Brings both hands back to where `base` has them after spine and chest have turned: the elbow bends to the new distance, the upper arm swings the wrist onto its
+    place with the elbow as close as possible to where it was, and the hand keeps its direction. The fingers follow the hand."""
+    for side in ('.L', '.R'):
+        upper, fore, hand = 'upper_arm' + side, 'forearm' + side, 'hand' + side
+        wrist, grip = base.world_pos(hand), base.world_rot(hand)
+        shoulder, elbow, now = clip.world_pos(upper), clip.world_pos(fore), clip.world_pos(hand)
+        a, b, reach = (np.linalg.norm(v, axis=-1) for v in (elbow - shoulder, now - elbow, wrist - shoulder))
+        if np.any(reach > a + b) or np.any(reach < np.abs(a - b)):
+            raise ValueError('the arm is too short to hold the steering wheel: ' + upper)
+        bend = np.pi - np.arccos(np.clip((a * a + b * b - reach * reach) / (2 * a * b), -1, 1))      # 0 = a straight arm
+        rotate_world(clip, fore, turn(np.cross(elbow - shoulder, now - elbow), bend - between(elbow - shoulder, now - elbow)))
+        now = clip.world_pos(hand)
+        rotate_world(clip, upper, turn(np.cross(now - shoulder, wrist - shoulder), between(now - shoulder, wrist - shoulder)))
+        line = (wrist - shoulder) / reach[:, None]                                                    # the elbow may still turn about the line shoulder - wrist
+        off = [v - np.sum(v * line, axis=-1, keepdims=True) * line for v in (clip.world_pos(fore) - shoulder, base.world_pos(fore) - shoulder)]
+        rotate_world(clip, upper, turn(line, between(*off) * np.sign(np.sum(np.cross(*off) * line, axis=-1))))
+        clip.R[hand] = qcontinuous(qmul(qconj(clip.parent_world_rot(hand)), grip))
+
+
 def add_face(clip, targets, name, value):
     clip.W[:, targets.index(name)] = np.clip(clip.W[:, targets.index(name)] + value, 0, 1)
 
@@ -392,6 +424,8 @@ def build_driver(driver_id, data, source_dir, out_dir, trophy_dir=None):
             clip = base.cyclic(frames)
             spec = gesture(kind, 1.0 if base is standing else 0.0, side or 'left')
             apply_overlay(clip, axes, {c: curve(keys, frames, style['snap']) for c, keys in spec.items()}, style, targets, frames)
+            if base is seated:
+                hold_hands(clip, base.cyclic(frames))
             written[name] = clip
     idle_spec = profile['idle']
     idle = Clip(source_dir / 'standing_idle.glb')            # one full turn of the base loop, on its own keys

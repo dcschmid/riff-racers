@@ -535,17 +535,19 @@ def write_kart(src, folder, slug):
         write_clip(folder / (slug + '-animations') / (clip + '.glb'), clip_nodes, motion, grid)
         turn = motion.get((KART_BONES.index('steer_fl'), 'rotation'))
         if turn is not None:
-            steer[clip] = 2 * np.arctan2(turn[:, 1], turn[:, 3])
+            steer[clip] = (grid / grid[-1], 2 * np.arctan2(turn[:, 1], turn[:, 3]))
     source = sum(src.doc['accessors'][p['indices']]['count'] // 3 for n in src.nodes if 'mesh' in n for p in src.doc['meshes'][n['mesh']]['primitives'])
     return hubs, seconds, steer_table(steer, src), {'triangles': source, 'parts': count}
 
 
 def steer_table(steer, src):
-    """Full lock in degrees and, per side, the clip cursor (0..1) at which the front wheels stand at 0, 1/16 .. 16/16 of it."""
-    lock = float(np.degrees(np.abs(steer['steer_left']).max()))
+    """Full lock in degrees and, per side, the clip cursor (0..1) at which the front wheels stand at 0, 1/16 .. 16/16 of it. `steer`: {clip: (cursor of every key,
+    angle there)}; the last key of a clip can lie closer to its neighbour than the others, so a key's number does not tell its time."""
+    lock = float(np.degrees(np.abs(steer['steer_left'][1]).max()))
     out = {'lock': round(lock, 2)}
     for side, sign in (('left', 1), ('right', -1)):
-        curve = sign * np.degrees(steer['steer_' + side]) / lock
+        at, curve = steer['steer_' + side]
+        curve = sign * np.degrees(curve) / lock
         if curve[-1] < .98:
             raise ValueError('steer_%s does not end at full lock: %s' % (side, src.path.name))
         curve = np.maximum.accumulate(np.clip(curve, 0, 1))
@@ -553,7 +555,8 @@ def steer_table(steer, src):
         for k in range(STEER_SAMPLES + 1):
             i = min(int(np.searchsorted(curve, min(k / STEER_SAMPLES, curve.max()) - 1e-9)), len(curve) - 1)
             f = 0 if i == 0 else 1 - (curve[i] - min(k / STEER_SAMPLES, curve[i])) / max(curve[i] - curve[i - 1], 1e-9)
-            cursor.append(round(float(np.clip((max(i - 1, 0) + f) / (len(curve) - 1), 0, 1)), 4))
+            before = at[max(i - 1, 0)]
+            cursor.append(round(float(np.clip(before + (at[i] - before) * f, 0, 1)), 4))
         out[side] = cursor
     return out
 

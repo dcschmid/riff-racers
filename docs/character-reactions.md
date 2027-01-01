@@ -54,7 +54,7 @@ Priorities and rests: `hard_collision` 5, `collision_*` 4, `clean_pass` / `near_
 
 ## Driving always wins (the Defold constraint)
 
-Defold 1.14.0 plays **one** model animation per model component, and this project has no additive animation blending. A reaction therefore ships as a **pre-combined clip**: the driver's own `drive_idle` (seated, hands on the wheel) with a short overlay on `spine/chest/neck/head` and the face bones. The arms, hands, legs and pelvis are copied sample for sample from the base clip.
+Defold 1.14.0 plays **one** model animation per model component, and this project has no additive animation blending. A reaction therefore ships as a **pre-combined clip**: the driver's own `drive_idle` (seated, hands on the wheel) with a short overlay on `spine/chest/neck/head` and the face bones. In the seat the arms make up for the turned chest (`hold_hands`, since 2027-01-01), so both hands stay on the steering wheel exactly where `drive_idle` has them. Fingers, legs and pelvis, and on the podium the arms too, are copied sample for sample from the base clip.
 
 `driver_motion.step` treats a reaction as the lowest-priority one-shot:
 * it only **starts** while the steering pose is the calm idle and the stick is below 0.22, the kart is grounded and not drifting, and the speed change is below the accel/brake thresholds (before the start the start pose also qualifies);
@@ -74,7 +74,7 @@ Per driver, 14 clips (and the two trophy clips) in `assets/processed/drivers/<sl
 
 The requested animation library maps to: `focused_idle` = `drive_idle` (the existing idle, no extra clip), `look_side` = `react_gaze_*`, `respect_nod` = `react_nod`, `annoyed_shake` = `react_shake`, `surprised_reaction`, `confident_reaction`, `disappointed`, `victory_fist` = the result clip `seated_victory`, plus the optional gestures `podium_*` (greeting, congratulation) and the personal `select_idle`.
 
-Each driver's gestures differ in the *clip itself*: `profiles.<id>.style` (`amp`, `snap`, head-tilt habit, chest involvement, brow/eye/mouth emphasis, which brow lifts) and `idle` (sway, scan, relax, groove, bounce, elegant, breathe, steady) are baked in, on top of the run-time weights, frequency, latency and playback rate. Every gesture starts and ends on the base pose; angles, per-frame speed and "hands unchanged" are asserted.
+Each driver's gestures differ in the *clip itself*: `profiles.<id>.style` (`amp`, `snap`, head-tilt habit, chest involvement, brow/eye/mouth emphasis, which brow lifts) and `idle` (sway, scan, relax, groove, bounce, elegant, breathe, steady) are baked in, on top of the run-time weights, frequency, latency and playback rate. Every gesture starts and ends on the base pose; angles, per-frame speed and the place of the hands on the wheel are asserted.
 
 **Method:** the clips are derived at the glTF level from each driver's own approved clips (head, neck, chest, spine) and the driver's own facial expressions (brows, eyelids, mouth as morph weights, since
 2026-12-30, [forma-racers.md](forma-racers.md)). All twelve models are open-faced.
@@ -110,7 +110,7 @@ Event based: the per-frame cost is one table check; the sampler runs at 5 Hz, on
 ## Tests
 
 * `tests/reactions.lua` (Lua, in `validate.py`): data integrity of 12 profiles / 6 relationships / 66 pairs, seeded choice and per-driver distributions, relationship behaviour of all six pairs, level gating, the `driver_motion` arbitration, the event adapter on a real session and bus (passes, clean passes, duels, near misses, incidents, malformed events, simultaneous events, cooldowns, hidden drivers, levels, re-binding, determinism, read-only), finish clips, podium plans, Riff Rewind metadata.
-* `tests/test_reactions.py` (Python): clip files (rig contract, structural glTF validity, only head chain and face move, hands unchanged, start/end on the base pose, loop closure, per-frame limits, amplitudes differ per driver, gaze turns to the right side, deterministic generator) and negative validation cases for `reactions.json`.
+* `tests/test_reactions.py` (Python): clip files (rig contract, structural glTF validity, only head chain, face and in the seat the arms move, hands stay on the wheel, start/end on the base pose, loop closure, per-frame limits, amplitudes differ per driver, gaze turns to the right side, deterministic generator) and negative validation cases for `reactions.json`.
 * `tools/validation/foundation.py`: structure of `reactions.json`, the six pairs equal the rivalry seeds, creative-draft status, no-speech note, clip files present.
 
 * `tests/reactions_isolation.lua` (Lua, in `validate.py`): two real sessions on each of the five tracks run tick by tick, one with the controller bound and real clip states behind its sink; every kart value, race state, score, AI state and grudge value must stay **bit-identical** (40 s per track in `validate`, `RIFF_ISOLATION_SECONDS=240 RIFF_ISOLATION_TRACK=iron_chorus` for a full race length).

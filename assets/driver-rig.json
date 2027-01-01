@@ -1,0 +1,551 @@
+{
+ "about": "Rig contract of drivers and karts: docs/engineering/defold-1.14.2/driver-rig-contract.md. Checked by tools/validation/driver_rig.py; \"drivers\" is measured with --write, everything else is kept by hand.",
+ "version": 1,
+ "space": {
+  "unit": "metre",
+  "up": "+Y",
+  "forward": "+Z",
+  "left": "+X",
+  "origin": "on the ground under the kart, the same point for driver and kart",
+  "samples_per_second": 30
+ },
+ "bones": {
+  "root": null,
+  "pelvis": "root",
+  "spine": "pelvis",
+  "chest": "spine",
+  "clavicle.L": "chest",
+  "upper_arm.L": "clavicle.L",
+  "forearm.L": "upper_arm.L",
+  "hand.L": "forearm.L",
+  "index_01.L": "hand.L",
+  "index_02.L": "index_01.L",
+  "middle_01.L": "hand.L",
+  "middle_02.L": "middle_01.L",
+  "pinky_01.L": "hand.L",
+  "pinky_02.L": "pinky_01.L",
+  "ring_01.L": "hand.L",
+  "ring_02.L": "ring_01.L",
+  "thumb_01.L": "hand.L",
+  "thumb_02.L": "thumb_01.L",
+  "clavicle.R": "chest",
+  "upper_arm.R": "clavicle.R",
+  "forearm.R": "upper_arm.R",
+  "hand.R": "forearm.R",
+  "index_01.R": "hand.R",
+  "index_02.R": "index_01.R",
+  "middle_01.R": "hand.R",
+  "middle_02.R": "middle_01.R",
+  "pinky_01.R": "hand.R",
+  "pinky_02.R": "pinky_01.R",
+  "ring_01.R": "hand.R",
+  "ring_02.R": "ring_01.R",
+  "thumb_01.R": "hand.R",
+  "thumb_02.R": "thumb_01.R",
+  "neck": "chest",
+  "head": "neck",
+  "thigh.L": "pelvis",
+  "shin.L": "thigh.L",
+  "foot.L": "shin.L",
+  "toe.L": "foot.L",
+  "thigh.R": "pelvis",
+  "shin.R": "thigh.R",
+  "foot.R": "shin.R",
+  "toe.R": "foot.R"
+ },
+ "kart_bones": {
+  "root": null,
+  "chassis": "root",
+  "steering_column": "chassis",
+  "steer_fl": "root",
+  "steer_fr": "root"
+ },
+ "clips": {
+  "seated": [
+   "drive_idle",
+   "accelerate",
+   "steer_left",
+   "steer_right",
+   "brake",
+   "drift_left",
+   "drift_right",
+   "bump_left",
+   "bump_right",
+   "jump_airborne",
+   "jump_landing",
+   "boost",
+   "reverse",
+   "seated_victory",
+   "seated_defeat",
+   "seated_frustration",
+   "seated_pre_race",
+   "react_gaze_left",
+   "react_gaze_right",
+   "react_nod",
+   "react_shake",
+   "react_surprise",
+   "react_confident",
+   "react_disappointed"
+  ],
+  "reactions": [
+   "react_gaze_left",
+   "react_gaze_right",
+   "react_nod",
+   "react_shake",
+   "react_surprise",
+   "react_confident",
+   "react_disappointed"
+  ],
+  "standing": [
+   "standing_idle",
+   "victory_podium",
+   "victory_jubilation",
+   "victory_idle",
+   "defeat",
+   "defeat_idle",
+   "angry_reaction",
+   "character_select",
+   "podium_gaze_left",
+   "podium_gaze_right",
+   "podium_nod",
+   "podium_shake",
+   "podium_confident",
+   "podium_disappointed",
+   "select_idle"
+  ]
+ },
+ "contact": {
+  "hand_leaves_mm": 60
+ },
+ "layers": {
+  "head": {
+   "roots": [
+    "neck"
+   ],
+   "order": 1,
+   "weight": 1,
+   "allowed": true,
+   "why": "the hands stay where the base clip puts them; the face does not follow a layer"
+  },
+  "body": {
+   "roots": [
+    "spine"
+   ],
+   "allowed": false,
+   "why": "arms hang on the chest: at part weight the hands leave the rim by up to 31 mm, over a steering clip by up to 62 mm"
+  },
+  "arms": {
+   "roots": [
+    "clavicle.L",
+    "clavicle.R"
+   ],
+   "allowed": false,
+   "why": "every clip has its own chest: at full lock the hands miss the rim by 67 mm (median) and 188 mm (worst)"
+  }
+ },
+ "drivers": {
+  "mika_blaze": {
+   "kart": "hard_rock_kart",
+   "bones": 45,
+   "extra_bones": {
+    "ponytail_01": "head",
+    "ponytail_02": "ponytail_01",
+    "ponytail_03": "ponytail_02"
+   },
+   "seat_pelvis": [
+    0.0,
+    0.44,
+    -0.042
+   ],
+   "seat_head": [
+    0.0,
+    0.958,
+    0.007
+   ],
+   "steering_column": [
+    0.0,
+    0.71,
+    0.29
+   ],
+   "rim_radius": 0.136,
+   "wheel_degrees_per_lock_degree": 3.0,
+   "hands_leave_the_wheel": {
+    "seated_victory": "R",
+    "seated_defeat": "R",
+    "seated_frustration": "R"
+   }
+  },
+  "daniel_stormforge": {
+   "kart": "iron_valkyrie",
+   "bones": 56,
+   "extra_bones": {
+    "coat_back_01.L": "pelvis",
+    "coat_back_02.L": "coat_back_01.L",
+    "coat_back_01.R": "pelvis",
+    "coat_back_02.R": "coat_back_01.R",
+    "coat_front_01.L": "pelvis",
+    "coat_front_02.L": "coat_front_01.L",
+    "coat_front_01.R": "pelvis",
+    "coat_front_02.R": "coat_front_01.R",
+    "coat_side_01.L": "pelvis",
+    "coat_side_02.L": "coat_side_01.L",
+    "coat_side_01.R": "pelvis",
+    "coat_side_02.R": "coat_side_01.R",
+    "hair_back_01": "head",
+    "hair_back_02": "hair_back_01"
+   },
+   "seat_pelvis": [
+    0.0,
+    0.334,
+    -0.217
+   ],
+   "seat_head": [
+    0.0,
+    0.995,
+    -0.082
+   ],
+   "steering_column": [
+    0.0,
+    0.671,
+    0.179
+   ],
+   "rim_radius": 0.183,
+   "wheel_degrees_per_lock_degree": 3.0,
+   "hands_leave_the_wheel": {
+    "seated_victory": "L",
+    "seated_frustration": "LR"
+   }
+  },
+  "tex_rivers": {
+   "kart": "backroad_kart",
+   "bones": 46,
+   "extra_bones": {
+    "hair_back_01": "head",
+    "hair_back_02": "hair_back_01",
+    "kerchief_tail_01": "neck",
+    "kerchief_tail_02": "kerchief_tail_01"
+   },
+   "seat_pelvis": [
+    0.0,
+    0.562,
+    -0.28
+   ],
+   "seat_head": [
+    0.0,
+    1.149,
+    -0.158
+   ],
+   "steering_column": [
+    0.0,
+    0.808,
+    0.133
+   ],
+   "rim_radius": 0.177,
+   "wheel_degrees_per_lock_degree": 2.0,
+   "hands_leave_the_wheel": {
+    "seated_victory": "R",
+    "seated_defeat": "R",
+    "seated_frustration": "R",
+    "seated_pre_race": "R"
+   }
+  },
+  "nia_solara": {
+   "kart": "indie_pop_kart",
+   "bones": 42,
+   "extra_bones": {},
+   "seat_pelvis": [
+    0.0,
+    0.465,
+    -0.298
+   ],
+   "seat_head": [
+    0.0,
+    1.044,
+    -0.266
+   ],
+   "steering_column": [
+    0.0,
+    0.835,
+    0.045
+   ],
+   "rim_radius": 0.165,
+   "wheel_degrees_per_lock_degree": 3.0,
+   "hands_leave_the_wheel": {
+    "reverse": "R",
+    "seated_victory": "R",
+    "seated_pre_race": "LR"
+   }
+  },
+  "rhythm_kaur": {
+   "kart": "dance_fusion_kart",
+   "bones": 46,
+   "extra_bones": {
+    "braid_01": "head",
+    "braid_02": "braid_01",
+    "braid_03": "braid_02",
+    "braid_04": "braid_03"
+   },
+   "seat_pelvis": [
+    0.0,
+    0.473,
+    -0.261
+   ],
+   "seat_head": [
+    0.0,
+    1.017,
+    -0.299
+   ],
+   "steering_column": [
+    0.0,
+    0.748,
+    0.038
+   ],
+   "rim_radius": 0.143,
+   "wheel_degrees_per_lock_degree": 2.0,
+   "hands_leave_the_wheel": {
+    "reverse": "R",
+    "seated_victory": "R"
+   }
+  },
+  "zoe_volt": {
+   "kart": "drum_bass_kart",
+   "bones": 44,
+   "extra_bones": {
+    "streak_01": "head",
+    "phones_01": "neck"
+   },
+   "seat_pelvis": [
+    0.0,
+    0.259,
+    -0.084
+   ],
+   "seat_head": [
+    0.0,
+    0.874,
+    -0.177
+   ],
+   "steering_column": [
+    0.0,
+    0.531,
+    0.194
+   ],
+   "rim_radius": 0.158,
+   "wheel_degrees_per_lock_degree": 3.0,
+   "hands_leave_the_wheel": {
+    "boost": "L",
+    "seated_victory": "R",
+    "seated_defeat": "R"
+   }
+  },
+  "jax_monroe": {
+   "kart": "punk_rock_kart",
+   "bones": 46,
+   "extra_bones": {
+    "chain_01": "pelvis",
+    "chain_02": "chain_01",
+    "hood_01": "chest",
+    "hood_02": "hood_01"
+   },
+   "seat_pelvis": [
+    0.0,
+    0.344,
+    -0.051
+   ],
+   "seat_head": [
+    0.0,
+    1.025,
+    -0.038
+   ],
+   "steering_column": [
+    0.0,
+    0.753,
+    0.207
+   ],
+   "rim_radius": 0.137,
+   "wheel_degrees_per_lock_degree": 3.0,
+   "hands_leave_the_wheel": {
+    "seated_victory": "R",
+    "seated_frustration": "LR"
+   }
+  },
+  "luca_moretti": {
+   "kart": "italo_disco_kart",
+   "bones": 47,
+   "extra_bones": {
+    "glasses": "head",
+    "hair_back_01": "head",
+    "hair_back_02": "hair_back_01",
+    "hair_front_01": "head",
+    "hair_front_02": "hair_front_01"
+   },
+   "seat_pelvis": [
+    0.0,
+    0.261,
+    0.133
+   ],
+   "seat_head": [
+    0.0,
+    0.814,
+    0.022
+   ],
+   "steering_column": [
+    0.0,
+    0.602,
+    0.397
+   ],
+   "rim_radius": 0.13,
+   "wheel_degrees_per_lock_degree": 1.0,
+   "hands_leave_the_wheel": {
+    "seated_victory": "R",
+    "seated_pre_race": "L"
+   }
+  },
+  "leo_cruz": {
+   "kart": "latin_pop_kart",
+   "bones": 47,
+   "extra_bones": {
+    "hood_01": "chest",
+    "hood_02": "hood_01",
+    "pendant_01": "chest",
+    "strap_01.L": "pelvis",
+    "strap_01.R": "pelvis"
+   },
+   "seat_pelvis": [
+    0.0,
+    0.36,
+    -0.034
+   ],
+   "seat_head": [
+    0.0,
+    0.998,
+    -0.112
+   ],
+   "steering_column": [
+    0.0,
+    0.67,
+    0.189
+   ],
+   "rim_radius": 0.149,
+   "wheel_degrees_per_lock_degree": 1.0,
+   "hands_leave_the_wheel": {
+    "seated_victory": "R"
+   }
+  },
+  "sage_chen": {
+   "kart": "lofi_kart",
+   "bones": 50,
+   "extra_bones": {
+    "bag_01": "pelvis",
+    "lock_fringe_01": "head",
+    "lock_side_01.L": "head",
+    "lock_side_01.R": "head",
+    "tail_01.L": "spine",
+    "tail_02.L": "tail_01.L",
+    "tail_01.R": "spine",
+    "tail_02.R": "tail_01.R"
+   },
+   "seat_pelvis": [
+    0.0,
+    0.359,
+    -0.173
+   ],
+   "seat_head": [
+    0.0,
+    1.053,
+    -0.176
+   ],
+   "steering_column": [
+    0.0,
+    0.793,
+    0.209
+   ],
+   "rim_radius": 0.162,
+   "wheel_degrees_per_lock_degree": 1.0,
+   "hands_leave_the_wheel": {
+    "reverse": "R",
+    "seated_victory": "R"
+   }
+  },
+  "valen_koa": {
+   "kart": "percussion_kart",
+   "bones": 50,
+   "extra_bones": {
+    "dread_back_01.L": "head",
+    "dread_back_02.L": "dread_back_01.L",
+    "dread_back_01.R": "head",
+    "dread_back_02.R": "dread_back_01.R",
+    "dread_side_01.L": "head",
+    "dread_side_01.R": "head",
+    "leaf_01.L": "head",
+    "leaf_01.R": "head"
+   },
+   "seat_pelvis": [
+    0.0,
+    0.256,
+    0.007
+   ],
+   "seat_head": [
+    0.0,
+    0.982,
+    0.102
+   ],
+   "steering_column": [
+    0.0,
+    0.632,
+    0.358
+   ],
+   "rim_radius": 0.145,
+   "wheel_degrees_per_lock_degree": 1.0,
+   "hands_leave_the_wheel": {
+    "reverse": "R",
+    "seated_victory": "R"
+   }
+  },
+  "imani_reed": {
+   "kart": "neo_soul_kart",
+   "bones": 60,
+   "extra_bones": {
+    "hair_fan1_01": "head",
+    "hair_fan1_02": "hair_fan1_01",
+    "hair_fan1_03": "hair_fan1_02",
+    "hair_fan2_01": "head",
+    "hair_fan2_02": "hair_fan2_01",
+    "hair_fan2_03": "hair_fan2_02",
+    "hair_fan3_01": "head",
+    "hair_fan3_02": "hair_fan3_01",
+    "hair_fan3_03": "hair_fan3_02",
+    "hair_fan4_01": "head",
+    "hair_fan4_02": "hair_fan4_01",
+    "hair_fan4_03": "hair_fan4_02",
+    "hair_side_01.L": "head",
+    "hair_side_02.L": "hair_side_01.L",
+    "hair_side_01.R": "head",
+    "hair_side_02.R": "hair_side_01.R",
+    "hoop.L": "head",
+    "hoop.R": "head"
+   },
+   "seat_pelvis": [
+    0.0,
+    0.291,
+    0.194
+   ],
+   "seat_head": [
+    0.0,
+    0.838,
+    0.294
+   ],
+   "steering_column": [
+    0.0,
+    0.557,
+    0.513
+   ],
+   "rim_radius": 0.128,
+   "wheel_degrees_per_lock_degree": 1.0,
+   "hands_leave_the_wheel": {
+    "reverse": "R",
+    "seated_victory": "R",
+    "seated_defeat": "R"
+   }
+  }
+ }
+}
