@@ -37,6 +37,8 @@ The alpha channel of the scene target is the **bloom mask**: the world shaders w
 distance), particles add into it. Only emissive surfaces and HDR excess (> 1.0) bloom; ordinary lit surfaces do not, so bloom never
 turns the image soft.
 
+HDR source textures (`.hdr`, new in Defold 1.14.2) are not used: tested and measured, see [hdr-lighting.md](engineering/defold-1.14.2/hdr-lighting.md).
+
 ### Windows, scaling, HUD
 `pipeline.prepare` receives the window size every frame; a resize or a fullscreen switch reallocates exactly once. The HUD is
 never part of the scene target and gets no bloom, grading or upscaling (checked with the F1 panel and the settings HUD probe).
