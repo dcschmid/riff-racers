@@ -121,6 +121,21 @@ class ReportTool(unittest.TestCase):
         self.assertEqual('', rows[0]['findings'])
         self.assertIn('STOP_LOST_WITH_COLLECTION', rows[0]['notes'])
 
+    def test_every_sound_of_a_race_bank_is_a_race_sound_and_no_menu_sound_is(self):
+        """The registry says what belongs to a race, so a sound added later is not taken for a menu sound (`press_thud`, Sprint 6.5)."""
+        sounds = json.loads((ROOT / 'game/content/audio/sounds.json').read_text())
+        self.assertEqual([], [n for n, entry in sounds.items() if entry['bank'] != 'ui' and not report_tool.race_sound(n)])
+        self.assertTrue(report_tool.race_sound('press_thud'))
+        self.assertFalse(report_tool.race_sound('confirm'))
+        self.assertFalse(report_tool.race_sound('razorline_riot_preview'))
+
+    def test_the_last_race_remembered_weakly_is_not_counted_as_held_by_the_sound_modules(self):
+        """`presentation` keeps the last race by a weak reference; the recorder follows it (Sprint 6.5)."""
+        ends = [line(tag='end', seq=i, t=1000.0 + i, audio_entries=900 + (60000 if i % 2 else 0), audio_top='presentation:60000,music:100' if i % 2 else 'music:100') for i in range(20)]
+        grown = report_tool.growth(rows_for(*ends))['race_end']
+        self.assertEqual([900, 900], grown['audio_entries'])
+        self.assertEqual(0, grown['audio_entries_slope_per_race'])
+
     def test_engine_instances_nothing_accounts_for_are_a_leak(self):
         flood = line(tag='flood') + ' engine_free=40 engine_held=8 unmanaged=7 pending_stops=0 flood_plays=60'
         self.assertIn('UNMANAGED_INSTANCES', rows_for(flood)[0]['findings'].split())

@@ -12,6 +12,7 @@ Controller for the animation layers, in the game for gestures of the head while 
 Skinning, and driver and kart in step: [skinning-and-sync.md](skinning-and-sync.md) (package 6.5.13).
 Bringing a driver and kart into the game, handoff to Sprint 7: [driver-import.md](driver-import.md) (package 6.5.14).
 Physics, order of calls, old against new engine: [physics.md](physics.md) (package 6.5.15).
+Sound, music and streaming, old against new engine: [audio.md](audio.md) (package 6.5.16).
 
 ## Version lock
 

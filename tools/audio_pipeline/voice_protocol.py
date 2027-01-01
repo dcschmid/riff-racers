@@ -45,8 +45,8 @@ class Recording:
         seg_l, seg_r = self.left[a:b], self.right[a:b]
         return (db(float(np.sqrt((seg_l ** 2).mean()))) if len(seg_l) else FLOOR, db(float(np.sqrt((seg_r ** 2).mean()))) if len(seg_r) else FLOOR)
 
-    def onset(self, threshold=-60.0, sustained=.6, hop=.05):
-        """The first moment both test voices are audible for `sustained` seconds (the first fractions of a second after engine start are short blips)."""
+    def onset(self, threshold=-60.0, sustained=3.5, hop=.05):
+        """The first moment both test voices are audible for `sustained` seconds (they sound together for four; before them come short blips and, since the tracks have ambience of their own, up to 2.5 s of it)."""
         n = int(hop * self.rate)
         needed = int(sustained / hop)
         run = 0
