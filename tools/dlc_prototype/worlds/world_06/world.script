@@ -1,0 +1,6 @@
+-- A world: its own data (this folder) and what every world shares (/shared, always part of the game itself).
+local track=require "worlds.world_06.track"
+local rules=require "shared.rules"
+function init(self)
+    msg.post("main:/controller#controller","world_ready",{id=track.world,track=track.id,laps=track.laps,rules=rules.version})
+end

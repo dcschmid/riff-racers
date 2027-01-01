@@ -1,0 +1,9 @@
+name: "main"
+scale_along_z: 0
+embedded_instances {
+  id: "controller"
+  data: "components { id: \"controller\" component: \"/base/controller.script\" }\n"
+  "embedded_components { id: \"world_01\" type: \"collectionproxy\" data: \"collection: \\\"/worlds/world_01/world.collection\\\"\\n\" }\n"
+  "embedded_components { id: \"optional\" type: \"collectionproxy\" data: \"collection: \\\"/base/empty.collection\\\"\\nexclude: true\\n\" }\n"
+  "embedded_components { id: \"label\" type: \"label\" data: \"size { x: 900 y: 60 }\\ncolor { x: 1 y: 1 z: 1 w: 1 }\\noutline { x: 0 y: 0 z: 0 w: 1 }\\nshadow { x: 0 y: 0 z: 0 w: 0 }\\npivot: PIVOT_CENTER\\nblend_mode: BLEND_MODE_ALPHA\\nline_break: true\\ntext: \\\"\\\"\\nfont: \\\"/builtins/fonts/default.font\\\"\\nmaterial: \\\"/builtins/fonts/label-df.material\\\"\\n\" position { x: 480 y: 40 z: 0.9 } }\n"
+}

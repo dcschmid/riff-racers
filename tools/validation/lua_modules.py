@@ -17,7 +17,7 @@ CORE=(
     'razorline_exploit', 'cathedral_circuit', 'cathedral_cuts', 'cathedral_pit', 'cathedral_exploit',
     'thunderforge_circuit', 'thunderforge_cuts', 'thunderforge_stormwalk', 'thunderforge_coils', 'thunderforge_steam', 'thunderforge_sweepers', 'thunderforge_surfaces', 'thunderforge_pit', 'thunderforge_exploit', 'frostfire_circuit',
     'frostfire_cuts', 'frostfire_pit', 'frostfire_exploit', 'frostfire_world', 'frostfire_vents', 'frostfire_thermal', 'frostfire_winds', 'frostfire_leads', 'frostfire_icefall', 'frostfire_cinder', 'frostfire_surfaces', 'iron_chorus', 'iron_chorus_pit',
-    'iron_chorus_exploit', 'offtrack', 'coop', 'campaign', 'releases', 'driver_motion', 'animation_layers', 'reactions',
+    'iron_chorus_exploit', 'offtrack', 'coop', 'campaign', 'optional_worlds', 'releases', 'driver_motion', 'animation_layers', 'reactions',
     'reactions_isolation', 'rewind_isolation', 'track_nearest', 'racers_view', 'racers_tyres', 'track_material', 'vfx_sparks', 'vfx_jumps', 'vfx_priority', 'vfx_arena', 'vfx_razor', 'vfx_depth', 'vfx_forge', 'vfx_frost', 'vfx_fall_dust', 'vfx_crowd', 'vfx_stage', 'vfx_lod', 'vfx_comfort', 'vfx_visibility', 'perf_benchmark', 'vfx_playback', 'audio_tyres', 'graphics_quality', 'display_mode', 'look',
     'weather_model', 'weather_timeline', 'weather_gameplay', 'weather_isolation', 'weather_ai', 'weather_fx',
     'weather_gpu', 'weather_audio', 'weather_dry_identity', 'weather_puddle_ai', 'weather_snow_kinds',

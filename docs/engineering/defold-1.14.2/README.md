@@ -14,6 +14,7 @@ Bringing a driver and kart into the game, handoff to Sprint 7: [driver-import.md
 Physics, order of calls, old against new engine: [physics.md](physics.md) (package 6.5.15).
 Sound, music and streaming, old against new engine: [audio.md](audio.md) (package 6.5.16).
 Interface, window sizes, display scaling and the building block for curved text: [gui.md](gui.md) (package 6.5.17).
+Archive manifests, prototype and plan for optional worlds: [dlc-packages.md](dlc-packages.md) (package 6.5.18).
 
 ## Version lock
 
