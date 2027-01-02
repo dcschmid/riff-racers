@@ -5,7 +5,10 @@ local reactions=require "game.content.foundation.reactions"
 local M={}
 -- Every clip plays as a loop: Defold would show the bind pose after a clip played once. An intro ends in the first pose of its hold, which takes over this long before.
 local LEAD,LEAD_BLEND=.08,.06
-local TROPHY_RAISE=179/30          -- seconds of trophy_raise (tools/asset_import/reaction_clips.py)
+local TROPHY_RAISE=179/30          -- seconds of trophy_raise (tools/asset_import/trophy_lift.py)
+-- The trophy stands on the champion's open hand (docs/trophies.md): its size there, its underside below its origin, and the moments of the clip in seconds. It comes down from above, edge on
+-- (the horns past the face), lands when the hand is ready and turns its front to the camera while the arm goes up.
+M.HELD={scale=1.2,under=.12*1.2,seen=.45,lands=1.05,height=.9,turn=math.rad(-80),turns=1.3,up=3.1}
 local function seconds(id,clip)
     local frames=reactions.clips.frames[clip]
     if clip=="trophy_raise" then return TROPHY_RAISE end
@@ -49,17 +52,34 @@ function M.settle(actor)
     return true
 end
 function M.delete(actor) if actor then go.delete(actor.root,true) end end
-function M.raise(actor,trophy_factory)
+-- Where the trophy is, `t` seconds into the clip: height above the hand, turn, size. `calm` (reduced motion): it grows on the hand instead of coming down.
+function M.trophy_at(t,calm)
+    local H=M.HELD
+    local k=math.min(1,math.max(0,(t-H.seen)/(H.lands-H.seen)))
+    local r=math.min(1,math.max(0,(t-H.turns)/(H.up-H.turns)))
+    return calm and 0 or H.height*(1-k*k),H.turn*(1-r*r*r*(r*(6*r-15)+10)),H.scale*math.max(.001,math.min(1,k*(calm and 1 or 2.5)))
+end
+local function carry(actor)
+    local height,turn,scale=M.trophy_at(actor.lifted,actor.calm)
+    local upright=vmath.conj(go.get_world_rotation(actor.hand))
+    go.set_scale(scale,actor.trophy)
+    go.set_rotation(upright*vmath.quat_rotation_y(turn),actor.trophy)
+    go.set_position(actor.rest+vmath.rotate(upright,vmath.vector3(0,M.HELD.under*scale/M.HELD.scale+height,0)),actor.trophy)
+end
+function M.raise(actor,trophy_factory,calm)
     if not actor then return end
     local hand=model.get_go(actor.url,"hand.R")
-    local trophy=factory.create(trophy_factory,nil,nil,nil,1.35)
+    local trophy=factory.create(trophy_factory,nil,nil,nil,.001)
+    local rest=definitions.data.driver_assets[actor.id].trophy_hand
     go.set_parent(trophy,hand,false)
-    actor.hand,actor.trophy=hand,trophy
-    go.set_position(vmath.vector3(0,.045,0),trophy)
+    actor.hand,actor.trophy,actor.lifted,actor.calm,actor.rest=hand,trophy,0,calm,vmath.vector3(rest[1],rest[2],rest[3])
     once(actor,"trophy_raise","trophy_hold",.2)
 end
--- The champion holds the cup up at once (the ceremony was skipped).
-function M.hold_trophy(actor) loop(actor,"trophy_hold",.1) end
+-- The champion holds the trophy up at once (the ceremony was skipped).
+function M.hold_trophy(actor)
+    actor.lifted=M.HELD.up
+    loop(actor,"trophy_hold",.1)
+end
 function M.update(actor,dt)
     if not actor then return end
     local n=actor.next
@@ -70,9 +90,6 @@ function M.update(actor,dt)
             loop(actor,n.clip,actor.reacting and .3 or LEAD_BLEND);actor.reacting=nil
         end
     end
-    if actor.hand then
-        -- The grip follows the actual animated palm; compensate rotation so the heavy cup stays upright.
-        go.set_rotation(vmath.conj(go.get_world_rotation(actor.hand)),actor.trophy)
-    end
+    if actor.hand then actor.lifted=actor.lifted+dt;carry(actor) end      -- the trophy follows the animated palm and stays upright
 end
 return M

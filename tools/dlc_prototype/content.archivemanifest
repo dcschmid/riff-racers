@@ -1,0 +1,11 @@
+packages {
+  name: "world_06"
+  container_preset: "zip"
+  file_compression_preset: "lz4"
+  rules { name: "the world and its description" operation: ADD path: "/worlds/world_06/(world[.]collection|pack[.]json)" no_match: ERROR }
+  rules { name: "everything the game itself reaches" operation: REMOVE path: "/base/main[.]collection" no_match: ERROR }
+}
+output_directory: "build/packages"
+base_file_compression_preset: "lz4"
+file_compression_presets { name: "lz4" file_compression: LZ4 lz4_level: 9 }
+container_presets { name: "zip" provider: "zip" zip_level: 1 }

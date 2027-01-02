@@ -23,6 +23,7 @@ function init(self)
     state.settings=preferences.load();preferences.apply(state.settings)
     -- A saved WINDOWED choice (game.project starts fullscreen) is applied by one early engine restart.
     local display=require "game.core.preferences.display"
+    if display.start(state.settings) then preferences.save(state.settings) end      -- the chosen renderer did not start: back to AUTO
     if display.sync(state.settings) then return end
     -- FULLSCREEN asks the window manager for its real fullscreen state (Linux/X11); the manager then sizes the window. Without it (other
     -- platforms, BORDERLESS, no EWMH manager) the borderless window is fitted to a scaled desktop as before.
@@ -176,6 +177,7 @@ function on_input(self,id,action)
     return input_router.handle(self,id,action,flow,dispatch)
 end
 function final(self)
+    require("game.core.preferences.renderer").close()
     if self.devtools then require("game.app.devtools").final(self.devtools) end
     audio_startup.final()
     if music.state then music.finalize() end

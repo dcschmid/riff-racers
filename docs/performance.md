@@ -18,6 +18,7 @@ Applied in the first line of `game/app/controller.script`, before anything else 
 | `maxtrace` | 30000 (default 1000) | A race with twelve drivers needs 6000 to 7600 compiled traces. The default store ran full about three times a second, was emptied, and everything was compiled again: 30 % of the CPU time of a race. |
 | `keep` | 15000 | Every race adds 1000 to 3000 traces, because a new race makes new tables and functions: after eight visits of one track 16000 traces were 37 of the 51 MiB of Lua heap, and 14 MiB were left without them. `lua_vm.tidy()` empties the store behind the loading screen of a race as soon as it holds this many, so it never runs full in the middle of a race. |
 | `maxmcode` | 65536 KiB | Room for the machine code of those traces. An upper bound, not a reservation. |
+| `sizemcode` | 32768 KiB, only on Macs with an Apple processor | One large piece of memory for the machine code instead of many of 64 KiB: macOS often refuses the place for the next piece, and LuaJIT then compiles everything again for the whole run ([macos-metal.md](engineering/defold-1.14.2/macos-metal.md)). |
 | `setpause` | 130 % | Collections start earlier, so fewer dead vectors wait for the last step of a collection. |
 | `setstepmul` | 300 % | Each collection finishes sooner. |
 

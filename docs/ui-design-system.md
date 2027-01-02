@@ -78,6 +78,8 @@ Small reusable pieces on top of the tokens; details, measurements and the pilot 
   the kit names no world.
 * **QA sheet** (`common/kit_sheet.lua`): every component in every state, development builds only, opened with `racing.menu_probe=1 racing.boot_mode=ui_kit`
   (`./tools/defold ui-kit-shots`). It is a test fixture, not a game screen.
+* **Curved text** (`common/curved_text.lua`, Defold 1.14.2): one line on an arc or a Bézier path, for ornament only, with a straight fallback; nothing in the race
+  display may use it. No game screen uses it yet; the example is the sheet's page `racing.ui_kit_page=curve`. Rules: `docs/engineering/defold-1.14.2/gui.md`.
 
 ## Layout, safe areas and measurement (UI sprint 2, package 03)
 

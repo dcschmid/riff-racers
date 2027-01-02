@@ -25,6 +25,8 @@ Implementation: [race-intro.md](race-intro.md). Complete changed/added file list
 | Thunderforge | 3.5468 m | 2.9511 m |
 | Frostfire Run | 3.6466 m | 3.3030 m |
 
+Measured again 2027-01-01, after the rework of all tracks: Iron Chorus 2.3248 / 2.2779 m, Razorline Riot 0.3629 / 0.1541 m (below the limit, a fence beside the pit wall), Cathedral Circuit 3.2181 / 3.1759 m, Thunderforge and Frostfire Run as above. With `grid_side` 6.4 instead of 7.2 m Razorline Riot has 0.7481 / 0.6671 m. The check now runs in every validation.
+
 ## Extended regressions
 
 - **Native championship passed**: five complete races, 12 real classified results in each, process restart after race two, finale ceremony and career. The existing probe uses Warm-Up (three laps) and accelerated collection time after the ordinary intro/countdown handoff; it does not inject finishes or shorten laps.

@@ -1,0 +1,86 @@
+-- The base: starts without any package and loads one world at a time. A world of the game itself has its own proxy, which is also what puts it into the base.
+-- All optional worlds share the proxy "#optional" (Exclude checked): its collection is set to the world in the mounted package, so the base does not have to know a pack.
+-- [prototype] scenario = play (default): world 01, the optional world when its package is fine, unload, unmount, world 01 again.
+--             scenario = raw: hands the package to the engine without any check, to see what the engine itself notices. rawfirst: the same before world 01 was loaded.
+local packs=require "base.packs"
+local catalog=json.decode(sys.load_resource("/base/catalog.json"))
+local function say(...)                                  -- a release engine prints nothing, so everything goes into a file as well
+    local text=string.format(...);print("DLC "..text)
+    local path=sys.get_config_string("prototype.out","");local f=path~="" and io.open(path,"a");if f then f:write(text,"\n");f:close() end
+end
+local function caption(text) label.set_text("#label",text) end
+local function wait(self) return coroutine.yield() end
+local function resume(self,...)
+    local ok,err=coroutine.resume(self.flow,...)
+    if not ok then say("LUA ERROR %s",tostring(err));sys.exit(3) end
+end
+local function pause(self,seconds) timer.delay(seconds,false,function() resume(self) end);wait(self) end
+local function load(self,world)
+    if world.collection then
+        local ok,code=collectionproxy.set_collection(world.proxy,world.collection)
+        if not ok then say("world %s: proxy refused, code %s",world.id,tostring(code));return false end
+    end
+    self.ready=nil
+    local started=socket.gettime()
+    collectionproxy.load(world.proxy,nil,function(_,id,m)
+        if id==hash("proxy_ready") then msg.post(world.proxy,"enable");resume(self,true)
+        elseif id==hash("proxy_error") then resume(self,false,m.code) end
+    end)
+    local loaded,why=wait(self)
+    if not loaded then say("world %s: not loaded, proxy_error %s",world.id,tostring(why));return false end
+    pause(self,.2)
+    local r=self.ready
+    if not r then say("world %s: loaded but silent",world.id);return false end
+    self.loaded=world.proxy
+    say("world %s: running, track=%s laps=%d shared rules=%d, %.0f ms",r.id,r.track,r.laps,r.rules,(socket.gettime()-started)*1000-200)
+    return true
+end
+local function unload(self)
+    if not self.loaded then return end
+    self.unloading=true;msg.post(self.loaded,"unload");wait(self);self.unloading=false;self.loaded=nil
+end
+local function shot(self) local s=sys.get_config_number("prototype.hold",0);if s>0 then pause(self,s) end end
+local function play(self)
+    local base={api=sys.get_config_int("prototype.base_api",0),engine=sys.get_engine_info().version_sha1}
+    say("start: excluded files %s, mounts %d",tostring(liveupdate.is_built_with_excluded_files()),#liveupdate.get_mounts())
+    local first,extra=catalog.worlds[1],catalog.worlds[2]
+    if not self.late then caption("WORLD 01 - part of the game");load(self,first);shot(self) end
+    local status,reason
+    local t=socket.gettime()
+    if self.raw then
+        local r=liveupdate.add_mount(extra.pack,"zip:"..self.folder.."/"..extra.pack..".zip",10,function(_,_,_,x) resume(self,x) end)
+        say("raw: add_mount returned %s",tostring(r))
+        if r==liveupdate.LIVEUPDATE_OK then local x=wait(self);say("raw: callback result %s",tostring(x));status=x==liveupdate.LIVEUPDATE_OK and "ready" or "failed" else status="failed" end
+    else
+        local sync,answered=true,false
+        packs.mount(self.folder,extra.pack,base,function(a,b) status,reason=a,b;answered=true;if not sync then resume(self) end end)
+        sync=false;if not answered then wait(self) end
+    end
+    say("package %s: %s%s, %.0f ms",extra.pack,status,reason and (" ("..reason..")") or "",(socket.gettime()-t)*1000)
+    if status=="ready" then
+        unload(self);caption("WORLD 06 - from the optional package")
+        if load(self,extra) then
+            shot(self)
+            if self.early then say("unmount while the world runs: %s",tostring(packs.unmount(extra.pack)));pause(self,.3);say("world goes on") end
+            unload(self)
+        end
+        if not self.early then say("unmount: %s, mounted now: %s",tostring(packs.unmount(extra.pack)),tostring(packs.is_mounted(extra.pack))) end
+        say("try the world without its package");load(self,extra)
+        caption("WORLD 01 - part of the game");load(self,first);unload(self)
+    elseif self.raw then say("try the world anyway");unload(self);load(self,extra);load(self,first) end
+    say("END");sys.exit(0)
+end
+function init(self)
+    self.late=sys.get_config_string("prototype.scenario","play")=="rawfirst"
+    self.raw=self.late or sys.get_config_string("prototype.scenario","play")=="raw"
+    self.early=sys.get_config_string("prototype.scenario","play")=="early"
+    self.folder=sys.get_config_string("prototype.packs","packs")
+    msg.post("@render:","use_fixed_fit_projection",{near=-1,far=1});msg.post("@render:","clear_color",{color=vmath.vector4(.04,.05,.09,1)})
+    self.flow=coroutine.create(play)
+    timer.delay(.1,false,function() resume(self,self) end)
+    timer.delay(25,false,function() say("TIMEOUT");sys.exit(4) end)
+end
+function on_message(self,id,m,sender)
+    if id==hash("world_ready") then self.ready=m
+    elseif id==hash("proxy_unloaded") and self.unloading then resume(self) end
+end

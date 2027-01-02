@@ -1,9 +1,13 @@
 """Assemble the full capacity picture of the project: every world, the global limits, the Bob cross-check."""
 import json
 import subprocess
+import sys
 import time
 from collections import Counter
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import defold_output  # noqa: E402
 
 from . import build, check, spawn
 from .demand import TrackDemand, tracks
@@ -98,8 +102,7 @@ def global_rows(root, P, limits, worlds, app_sounds):
     add('rig.max_instance_count', 'skinned model instances (drivers + pit crews)', rigs, 'modelled')
     add('sound.max_sound_instances', 'concurrent voices (runtime only)', None, 'unknown')
     add('particle_fx.max_particle_count', 'living particles (runtime only)', None, 'unknown')
-    manifest = Path(root) / 'build/default/game.dmanifest'
-    add('resource.max_resources', 'resources in the built archive (upper bound of what can be loaded)', manifest_resources(manifest), 'upper-bound')
+    add('resource.max_resources', 'resources of the last build (upper bound of what can be loaded)', built_resources(Path(root) / 'build/default'), 'upper-bound')
     return out
 
 
@@ -112,8 +115,7 @@ def race_sounds(P, scene):
     return files
 
 
-def manifest_resources(path):
-    if not Path(path).is_file():
+def built_resources(output):
+    if not any((output / name).is_file() for name in ('game.dmanifest', 'game.graph.json')):
         return None
-    top = dict(build._fields(Path(path).read_bytes()))
-    return sum(1 for f, _ in build._fields(top[1]) if f == 3)
+    return len(defold_output.resources(output))

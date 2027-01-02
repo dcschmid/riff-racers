@@ -7,9 +7,11 @@ Bullet 3D. No physics, race rules, saves, assets or rendering framework were rep
 
 ## Engine and manifest
 
-Defold is pinned to stable **1.14.1**, SHA `ee283d4dad9fa451dd6399d83602e1dc25133681`
-(`tools/defold-version.json`). The manifest contexts below were derived from the 1.14.0
-editor sources; the 1.14.1 migration left the manifest unchanged.
+Defold is pinned to stable **1.14.2**, SHA `6e41e89fcfe6b560631b4387edbe3740c398f73c`
+(`tools/defold-version.json`). The contexts of `desktop.appmanifest` were derived from the 1.14.0
+editor sources; since 1.14.2 the Windows context also names OpenGL. Defold 1.14.2 changed the engine defaults underneath them: Linux links
+Vulkan and OpenGL by itself, Windows starts from DirectX 12. `opengl.appmanifest` therefore names the plain
+`platform` library now (without it the rescue engine does not link), and Windows would have lost OpenGL without a word.
 `native_extension.app_manifest` in `game.project` points to
 `/game/render/desktop.appmanifest`. Its contexts follow the pinned editor's
 [official graphics choices](https://github.com/defold/defold/blob/1.14.0/editor/src/clj/editor/app_manifest.clj):
@@ -17,22 +19,40 @@ editor sources; the 1.14.1 migration left the manifest unchanged.
 | Target | Included adapters | Preference |
 | --- | --- | --- |
 | Linux x86-64 | Vulkan, OpenGL | Defold Vulkan preference, OpenGL fallback |
-| Windows x86-64 | Vulkan, OpenGL | Defold Vulkan preference; hardware QA pending |
-| macOS Intel / Apple silicon | Metal, OpenGL | Native Metal configuration prepared; stability/build/GPU QA pending |
+| Windows x86-64 | DirectX 12, Vulkan, OpenGL | In this order, by the engine itself; test on real Windows pending |
+| macOS Intel / Apple silicon | Metal, OpenGL | In this order, by the engine itself; built, test on a real Mac pending |
 | Android, iOS, HTML5 | Pinned engine defaults | No platform contexts overridden |
 
 The stock cached Linux engine previously included only OpenGL. Bob now builds
 the manifest engine through the official Defold build service; the wrapper runs
 `build/engines/<variant>/combined/x86_64-linux/dmengine`. All engine variants use
 the same pin. There are no added production native extensions or library packages.
-The resource archive is refreshed on every build, as before.
+Builds are loose files since 1.14.2; only a bundle has a resource archive.
 
-Combined desktop engines link the Vulkan loader. This creates a startup dependency
-on `libvulkan.so.1` on Linux / `vulkan-1.dll` on Windows, even if OpenGL is selected.
-The Linux bundle includes a separate OpenGL executable without this dependency,
-built with `opengl.appmanifest` and `tools/graphics-opengl.settings`. Future Windows
+Up to 1.14.1 the combined desktop engines linked the Vulkan loader, a startup dependency
+on `libvulkan.so.1` on Linux / `vulkan-1.dll` on Windows, even if OpenGL is selected. The Linux
+engine of 1.14.2 no longer does: without the library, or if Vulkan cannot open a window or create its
+context, it changes to OpenGL by itself, unless an interface was asked for by name. The Windows engine still
+needs `vulkan-1.dll` to start (the package brings it) and changes from DirectX 12 to Vulkan to OpenGL by itself.
+Tested matrix and commands: [linux-backends.md](engineering/defold-1.14.2/linux-backends.md),
+[windows-backends.md](engineering/defold-1.14.2/windows-backends.md).
+The Linux bundle keeps a separate OpenGL executable, built with `opengl.appmanifest` and
+`tools/graphics-opengl.settings`, for what the engine does not notice: Vulkan by software. Future Windows
 packaging must also cover the missing-loader case; the Linux shell launcher is
 not a Windows launcher.
+
+## The player's choice: SETTINGS > GRAPHICS > RENDERER
+
+`graphics.renderer` is AUTO (the engine chooses) or one of the interfaces that are compiled in: DIRECTX 12, VULKAN, OPENGL on Windows, VULKAN, OPENGL
+on Linux, METAL on a Mac. With fewer than two the row is hidden (web, OpenGL rescue engine). A choice this system does not have is ignored, not deleted.
+The game applies it with the restart of `core/preferences/display.lua`: at once from Settings (it asks first), otherwise early in the next launch.
+
+**Way back.** An interface asked for by name has no fallback in the engine; if it does not start, the process ends. `core/preferences/renderer.lua`
+therefore writes the file `renderer-attempt` into the save folder before the restart and removes it after four seconds of running or a normal quit.
+A launch that finds the file puts the choice back to AUTO and the main menu shows RENDERER RESET. If the file cannot be written, there is no restart.
+Limits: a game that is killed within these four seconds also counts as failed. An interface that starts but draws wrong pictures is not noticed: then start with
+`--backend=vulkan` or `opengl` (Linux launcher) or `--config=racing.renderer_fixed=1` (any system). Both ignore the saved choice for that session.
+Tests: `tests/renderer_choice.lua`.
 
 ## Build and launch
 
@@ -58,6 +78,8 @@ The first automatic/Vulkan attempt is retried once with the OpenGL executable
 only for a recognized graphics startup failure, loader failure, or selected CPU
 rasterizer. A private readiness file prevents unrelated failures during gameplay
 from restarting the game. An ordinary clean exit or gameplay crash is not retried.
+A Vulkan engine asked for by name that ends with code 1 and an empty log counts as a graphics
+failure too; that is how a Release engine of 1.14.2 reports a missing driver.
 If the OpenGL fallback also selects software, it remains a nonfatal unsupported
 fallback and displays one short GPU-driver warning. Fatal recognized graphics
 failures print an understandable warning, with an optional system dialog if
@@ -91,10 +113,9 @@ Its text refreshes twice per second; there is no per-frame logging. Draw calls a
 triangles are explicitly unavailable. The panel is gated by engine `is_debug` and
 does not appear in a Release engine, even when file logging is enabled.
 
-Native Metal is the macOS default in 1.14.0; the existing manifest still includes
-OpenGL as well. macOS hardware/shader QA is required before shipping that
-configuration. See the [official 1.14.0 release](https://forum.defold.com/t/defold-1-14-0-has-been-released/83348)
-and pinned manifest choices above. No macOS success is inferred from Linux tests.
+Native Metal is the macOS default since 1.14.0; the manifest adds OpenGL. Builds, limits and
+the open test on a real Mac: [macos-metal.md](engineering/defold-1.14.2/macos-metal.md).
+No macOS success is inferred from Linux tests.
 
 Fullscreen is selected at launch (`game.project` starts fullscreen; a saved Windowed
 choice is applied by one engine `reboot`, see Rendering 2.0); the panel labels it **running**. Actual fullscreen is verified with
@@ -178,6 +199,8 @@ explicitly focuses its owned game window before synthetic keys. Long real-deskto
 races still pause on focus loss through the existing game policy; use a private
 display for unattended result/save journeys and keep them separate from GPU proof.
 Display QA requires optional development utilities wmctrl, xprop and ImageMagick.
+On the Radeon `import -window` can return an old picture of a running game; a repeated picture is
+no proof of a frozen game ([linux-backends.md](engineering/defold-1.14.2/linux-backends.md)).
 
 Future Windows QA: both APIs on integrated/dedicated GPUs, Vulkan-loader absence,
 windowed/fullscreen/resize, and packaged race/results/audio/save journeys.

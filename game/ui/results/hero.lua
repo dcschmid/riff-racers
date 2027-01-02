@@ -27,7 +27,7 @@ function M.build(self,m)
         local cx,cy=L.left+P.pos_w+88,L.hero_y
         P.glow=glow.node(self,"glow",cx,cy,330,280,{P.tone[1],P.tone[2],P.tone[3],0},true)
         P.tg=L.pivot(self,cx,cy);self.into=P.tg
-        P.shine=icons.trophy(self,640,360,120,m.trophy.tier).shine
+        P.shine=icons.trophy(self,640,360,136,m.trophy.tier,m.trophy.track).shine
         self.into=nil
         -- Under the icon, centred: a label to its right would run into the standings column for wide positions (2ND, 3RD).
         P.label=view.text(self,cx,cy-88,m.trophy.label,22,P.tone,true)
@@ -77,7 +77,7 @@ function M.update(P,e,tl)
         gui.set_scale(P.tg,vmath.vector3(sc,sc,1));gui.set_color(P.tg,vmath.vector4(1,1,1,g))
         -- Glow and shine peak during the reveal and settle to a steady, low value.
         L.alpha(P.glow,P.tone,g*(.14+.36*env))
-        gui.set_color(P.shine,vmath.vector4(1,1,1,.35+.45*env*(P.flashes and .5 or .5+.5*math.sin(e*14))))
+        gui.set_color(P.shine,vmath.vector4(1,1,1,.04+.34*env*(P.flashes and .5 or .5+.5*math.sin(e*14))))
         L.alpha(P.label,P.tone,g)
     end
     local f=L.stage(e,tl.badges or tl.stats,motion.outcubic)

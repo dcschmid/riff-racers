@@ -34,3 +34,19 @@ for _,entry in ipairs(config) do
 end
 a,o,i=motion.sample({type="timed",hazard="x"},3,0,0); close(i,1)
 print("WORLD LIFE PASS: eight motion modes, music gating and valid content")
+-- Fog and concert light reach every chunk and every part that is a model of its own, and each address exists in the scene (Sprint 6.5, package 6.5.09).
+do
+    local scene=require "game.core.environment.scene"
+    for folder,module in pairs({["game/worlds/metal"]="game.worlds.metal.track",["game/worlds/metal/razorline_riot"]="game.worlds.metal.razorline_riot.track"}) do
+        local file=assert(io.open(folder.."/circuit.collection"));local text=file:read("*a");file:close()
+        local track=require(module)
+        local urls=scene.urls({environment={}},track)
+        assert(#track.shared_parts>0 and #urls==#track.chunks+#track.shared_parts,'one address for each chunk and each shared part')
+        for _,url in ipairs(urls) do
+            local id=assert(url:match("^/circuit/([%w_-]+)#model$"),url)
+            assert(text:find('id: "'..id..'"',1,true),id..' is not in the scene')
+        end
+    end
+    local plain={id="plain",chunks={{id="a"}}}
+    assert(#scene.urls({environment={}},plain)==1,'a track without shared parts has its chunks only')
+end

@@ -1,6 +1,6 @@
 # Native audio and CC0 pipeline
 
-Riff Racers uses Defold 1.14.0 sound components. Supplied original soundtrack
+Riffcharged Racing uses the sound components of Defold 1.14.2. Supplied original soundtrack
 playback now uses saved Music settings; see [music.md](music.md) for the current
 musical review status. The prototype riff remains exclusively opt-in with
 `./tools/defold run --boot race --test-music 1`.

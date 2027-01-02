@@ -153,7 +153,7 @@ def main():
             subprocess.run(['xvfb-run','-a','-s','-screen 0 %dx%dx24'%(width,height),'python3','tools/validation/shell_shots_probe.py',engine(),size,*cases],check=True)
     elif action=='ui-kit-shots':
         # Design-system pilot (Controls screen) and the QA sheet: screenshots, node counts, update cost, rebuild leak check; see ui_kit_probe.py.
-        # ./tools/defold ui-kit-shots [--sizes 1280x800,1280x720,1920x1080] [--cases help,warning,sheet,dialog,leak,theme]
+        # ./tools/defold ui-kit-shots [--sizes 1280x800,1280x720,1920x1080] [--cases help,warning,sheet,dialog,leak,theme,curve]
         build()
         sizes=sys.argv[sys.argv.index('--sizes')+1].split(',') if '--sizes' in sys.argv else ['1280x800','1280x720','1920x1080']
         cases=sys.argv[sys.argv.index('--cases')+1].split(',') if '--cases' in sys.argv else []

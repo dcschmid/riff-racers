@@ -25,6 +25,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'tools'))
 from dev_lib.common import Blocked, Engine, ensure_private_netns, git, host_facts, log_problems, sha256_file, write_json  # noqa: E402
 from dev_lib import perf  # noqa: E402
+import defold_output  # noqa: E402
 
 ENGINE_BIN = ROOT / 'build/engines/debug/combined/x86_64-linux/dmengine'
 RADEON_ICD = '/usr/share/vulkan/icd.d/radeon_icd.x86_64.json'
@@ -491,8 +492,8 @@ def cmd_facts(args):
     facts = {
         'commit': git('rev-parse', 'HEAD').strip(), 'branch': git('rev-parse', '--abbrev-ref', 'HEAD').strip(), 'dirty_tracked_files': len([l for l in git('status', '--short', '--untracked-files=no').splitlines() if l.strip()]),
         'game_project_sha256': sha256_file(ROOT / 'game.project'), 'game_project_sound': sound,
-        'archive': {'path': 'build/default/game.arcd', 'sha256': sha256_file(ROOT / 'build/default/game.arcd'), 'bytes': (ROOT / 'build/default/game.arcd').stat().st_size,
-                    'mtime': time.strftime('%Y-%m-%d %H:%M:%S', time.localtime((ROOT / 'build/default/game.arcd').stat().st_mtime))},
+        'archive': {'path': 'build/default', 'sha256': defold_output.sha256(ROOT / 'build/default'), 'bytes': defold_output.size(ROOT / 'build/default'),
+                    'mtime': time.strftime('%Y-%m-%d %H:%M:%S', time.localtime(defold_output.modified(ROOT / 'build/default')))},
         'projectc_sha256': sha256_file(ROOT / 'build/default/game.projectc'),
         'engine': {'path': str(ENGINE_BIN.relative_to(ROOT)), 'sha256': sha256_file(ENGINE_BIN), 'bytes': ENGINE_BIN.stat().st_size, 'variant': 'debug',
                    'mtime': time.strftime('%Y-%m-%d %H:%M:%S', time.localtime(ENGINE_BIN.stat().st_mtime)), 'contains_imgui_or_bridge': 'DEFOLDIMGUI' in engine_strings},

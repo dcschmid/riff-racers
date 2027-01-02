@@ -47,7 +47,7 @@ function M.layout(self)
 end
 function M.accept(self)
  local d=self.carry.dialog;local o=d.options
- if d.kind=="display" then M.close(self);require("game.core.preferences.display").restart(state.settings);return end
+ if d.kind=="display" or d.kind=="renderer" then M.close(self);require("game.core.preferences.display").restart(state.settings);return end
  -- A new profile only ever replaces a protected one, and keeps the old files (profile.start_new); the new profile is written at once so it exists on disk.
  if d.kind=="new_profile" then
   local store=require "game.core.progression.profile"

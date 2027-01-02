@@ -8,7 +8,6 @@
 //   riff_window.available()                -> boolean   an EWMH window manager that supports fullscreen is running
 //   riff_window.set_fullscreen(flag,title) -> ok, info  ask for / remove the fullscreen state (title = window title, fallback lookup)
 //   riff_window.is_fullscreen(title)       -> boolean|nil  the window's current _NET_WM_STATE (nil: unknown)
-#define LIB_NAME "RiffWindow"
 #define MODULE_NAME "riff_window"
 #include <dmsdk/sdk.h>
 
@@ -163,4 +162,11 @@ static dmExtension::Result Initialize(dmExtension::Params* params)
 
 static dmExtension::Result Finalize(dmExtension::Params* params) { return dmExtension::RESULT_OK; }
 
-DM_DECLARE_EXTENSION(RiffWindow, LIB_NAME, 0, 0, Initialize, 0, 0, Finalize)
+static dmExtension::Result Register(HExtension extension)
+{
+    ExtensionSetInitializeFn(extension, Initialize);
+    ExtensionSetFinalizeFn(extension, Finalize);
+    return dmExtension::RESULT_OK;
+}
+
+DM_DECLARE_EXTENSION(RiffWindow, Register, 0)

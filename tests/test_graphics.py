@@ -82,7 +82,7 @@ class Graphics(unittest.TestCase):
         '''
         self.assertEqual(run(source),0)
 
-    def fixture(self,primary,rescue='touch "$status.ready"; sleep 0.3; exit 0'):
+    def fixture(self,primary,rescue='touch "$status.ready"; sleep 0.3; exit 0',args=()):
         with tempfile.TemporaryDirectory(prefix='riff graphics ') as directory:
             root=Path(directory)
             shutil.copy2(ROOT/'tools/linux/riffcharged-racing',root/'riffcharged-racing')
@@ -94,7 +94,7 @@ class Graphics(unittest.TestCase):
             '''
             for name,body in [('Game.x86_64',primary),('Game.opengl.x86_64',rescue)]:
                 path=root/name;path.write_text(prefix+body+'\n');path.chmod(0o755)
-            result=subprocess.run([str(root/'riffcharged-racing')],env={**os.environ,'XDG_STATE_HOME':directory,'RIFF_NO_DIALOG':'1'},
+            result=subprocess.run([str(root/'riffcharged-racing'),*args],env={**os.environ,'XDG_STATE_HOME':directory,'RIFF_NO_DIALOG':'1'},
                                   capture_output=True,text=True,timeout=5)
             calls=(root/'invocations').read_text().splitlines()
             statuses=[p.read_text().strip() for p in root.glob('riff_racers/startup.*/status')]
@@ -107,6 +107,33 @@ class Graphics(unittest.TestCase):
     def test_adapter_install_failure_can_exit_zero(self):
         result,calls,_=self.fixture('echo "Could not install a graphics adapter. No compatible adapter was found."; exit 0')
         self.assertEqual(result.returncode,0);self.assertEqual(len(calls),2)
+
+    def test_new_engine_failure_texts_are_known(self):
+        # The words of Defold 1.14.2 when every graphics interface failed (measured: the launcher did not know them and ended without a word).
+        text="echo 'ERROR:ENGINE: Failed to open the graphics window: -1.';echo 'FATAL:ENGINE: Unable to create the graphics context.';exit 1"
+        result,calls,_=self.fixture(text)
+        self.assertEqual(result.returncode,0);self.assertEqual(len(calls),2)
+        result,calls,_=self.fixture(text,text)
+        self.assertEqual(result.returncode,1);self.assertEqual(len(calls),2);self.assertIn('update or install your GPU drivers',result.stderr)
+
+    def test_engine_that_changed_the_interface_itself_is_left_alone(self):
+        result,calls,_=self.fixture("echo 'ERROR:ENGINE: Failed to open the graphics window: -1.';"
+            "echo 'WARNING:ENGINE: Graphics initialization failed. Retrying with the next supported adapter.';exit 0")
+        self.assertEqual(result.returncode,0);self.assertEqual(len(calls),1);self.assertNotIn('GPU drivers',result.stderr)
+
+    def test_vulkan_by_name_without_a_driver_rescues(self):
+        # A Debug engine names the reason, a Release engine of 1.14.2 ends with code 1 and an empty log.
+        for body in ("echo \"ERROR:ENGINE: Failed to install graphics adapter 'vulkan': RESULT_ADAPTER_UNSUPPORTED\";exit 1",'exit 1'):
+            result,calls,_=self.fixture(body,args=('--backend=vulkan',))
+            self.assertEqual(result.returncode,0);self.assertEqual(len(calls),2)
+        result,calls,_=self.fixture('exit 1')
+        self.assertEqual(result.returncode,1);self.assertEqual(len(calls),1)
+
+    def test_backend_by_name_beats_the_saved_renderer(self):
+        # The flag keeps the game from restarting into the renderer of the profile (core/preferences/renderer.lua).
+        body='touch "$status.ready"; case " $* " in *" --config=racing.renderer_fixed=1 "*) exit 21 ;; esac; exit 20'
+        self.assertEqual(self.fixture(body,args=('--backend=vulkan',))[0].returncode,21)
+        self.assertEqual(self.fixture(body)[0].returncode,20)
 
     def test_software_rescues_once_then_warns_nonfatally(self):
         result,calls,statuses=self.fixture("echo 'Vulkan device selected: llvmpipe'; sleep 2",

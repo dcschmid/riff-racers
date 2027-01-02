@@ -9,16 +9,16 @@ probabilities, input bindings or `game.project` settings are changed by QA.
 
 | Tool | Pin / licence | Where it is used |
 |---|---|---|
-| Defold | 1.14.0, existing engine licence | `tools/defold-version.json`; unchanged |
+| Defold | 1.14.2, existing engine licence | `tools/defold-version.json` |
 | Automation Bridge | **2.6.0**, no licence declared upstream | Existing opt-in settings overlay; SHA-256 in `tools/automation-bridge.json`; never shipped |
 | Bridge Python wrapper | Official wrapper from the exact same verified 2.6.0 archive | `.cache/qa/bridge-python-<version>-<hash>/`; no pip dependency or project-file installer |
 | DefTest | **2.9.0**, MIT, commit `a75fedc71dce2f7129126501c31f5d10c1815bac` | Test-only settings overlay, checksum in `tools/qa_lib/deftest.json` |
 | Dear ImGui | 3.1.0, MIT, **not installed** | Compatibility attempt failed against the pinned engine; details below |
 | Defold MCP | Existing Fulviuus/defold-mcp v1.0.2, MIT | Project inspection and version-specific API documentation; configuration unchanged |
 
-Upstream latest Bridge **2.7.0 requires Defold 1.14.1**: Bob refused it on
-1.14.0. Version 2.6.0 declares 1.13.1 as its minimum and was built and run here.
-No engine upgrade is needed. See [Bridge releases](https://github.com/defold/extension-automation-bridge/releases),
+The pins stay with Defold 1.14.2: Bridge 2.6.0 and DefTest 2.9.0 were built and run with it on
+2026-12-31 ([dependencies.md](engineering/defold-1.14.2/dependencies.md)). Bridge **2.7.0** asks for
+Defold 1.14.1 or newer; it was not tried, nothing here needs it. See [Bridge releases](https://github.com/defold/extension-automation-bridge/releases),
 [DefTest](https://github.com/britzl/deftest/tree/2.9.0) and the
 [official automated-testing manual](https://defold.com/manuals/automated-testing/).
 
@@ -199,7 +199,7 @@ nsenter --target <owned-engine-pid> --user --net --preserve-credentials \
 
 Alternatively run the official Python wrapper in that same namespace. Do not
 expect the host-side MCP/editor client to reach a private namespace's loopback.
-Use the existing MCP for project/API/resource inspection (`version: "1.14.1"`)
+Use the existing MCP for project/API/resource inspection (`version: "1.14.2"`)
 and follow [defold-mcp.md](defold-mcp.md) for its build/archive restart caveats.
 
 ## Debug and release boundaries
@@ -251,8 +251,8 @@ diagnostic; the gameplay assertions remain independent.
 `build/qa/baseline/runtime` with the Bridge build, using the game's existing
 wall-clock render benchmark: Iron Chorus, twelve drivers, seed 731, dry weather,
 LOW, 640×360, OpenGL, uncapped, 25 seconds with the existing three-second warmup.
-Preserve the baseline's `game.projectc`, `game.arcd`, `game.arci`, `game.dmanifest`
-and matching `dmengine` there before changing sources, plus a `provenance.json`
+Preserve the baseline's build (`tools/defold_output.py` `copy`: the archive of a build up to
+1.14.1, the loose files since 1.14.2) and matching `dmengine` there before changing sources, plus a `provenance.json`
 identifying its commit/hash. Missing baseline is BLOCKED. Build the current
 Bridge first. This intentionally measures startup/early-race behavior, including
 countdown, rather than claiming steady-state race performance.

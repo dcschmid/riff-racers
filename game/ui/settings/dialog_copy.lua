@@ -13,6 +13,9 @@ function M.get(kind,o,target)
  elseif kind=="display" then
   return {kicker="GRAPHICS",title="RESTART FOR "..o.mode.."?",body="Your display mode is saved. Restart once to apply it, or choose LATER to keep playing and apply it on the next launch.",
    no="LATER",yes="RESTART GAME",danger=true}
+ elseif kind=="renderer" then
+  return {kicker="GRAPHICS",title="RESTART WITH "..o.value.."?",body="Your choice is saved. Restart once to apply it, or choose LATER to apply it on the next launch. If the game does not come back, open it again: it returns to AUTO.",
+   no="LATER",yes="RESTART GAME",danger=true}
  elseif kind=="bindings" then
   local device=o.kind=="keyboard" and "KEYBOARD" or "CONTROLLER"
   return {kicker="CONTROLS",title="RESET "..device.." BINDINGS?",body="Restore only the driving bindings for this input device. Other settings and your race progress stay unchanged.",

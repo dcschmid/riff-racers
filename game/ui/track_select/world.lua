@@ -33,7 +33,7 @@ function M.build(self,m)
     local tx=x+12
     for _,t in ipairs(campaign.config.trophies) do
         local n=s.trophies[t.id] or 0
-        icons.trophy(self,tx,269,31,n>0 and t.id or nil)
+        icons.trophy(self,tx,269,38,n>0 and t.id or nil)
         skin.text(self,tx+24,269,"×"..n,20,n>0 and T.white or T.muted)
         tx=tx+112
     end

@@ -48,7 +48,7 @@ Setting `create_go_bones: false` on the race driver models would free 553 object
 | Resource | Configured | Need (worst track) | Share | Status | Approval state |
 |---|---:|---:|---:|---|---|
 | `collection.max_instances` | 4096 | 2235 (Iron Chorus, with pit crews) | 55 % | OK | **uncommitted working-tree change** (2048 -> 4096); the session that made it reports the owner's go-ahead, not verified by the analyzer session |
-| `model.max_count` | 416 | 326 (Iron Chorus, with pit crews) | 78 % | OK | 304 -> 320 in `5463bba`; 320 -> 400 applied 2026-11-10 with the owner's approval in chat (was 97 %); 400 -> 416 applied 2026-12-14 with the owner's approval in chat (Iron Chorus 326 after the I01-T12 Forge Grates, was 81.5 % WARN) |
+| `model.max_count` | 576 | 432 (Razorline Riot, with pit crews and 64 shared parts; Iron Chorus 392 with 84) | 75 % | OK | 416 -> 512 -> 576 applied 2026-12-31 with the owner's approval in chat; 304 -> 320 in `5463bba`; 320 -> 400 applied 2026-11-10 with the owner's approval in chat (was 97 %); 400 -> 416 applied 2026-12-14 with the owner's approval in chat (Iron Chorus 326 after the I01-T12 Forge Grates, was 81.5 % WARN) |
 | `factory.max_count` | 256 | 140 (Thunderforge) | 55 % | OK | committed in `5463bba` |
 | `physics.max_collision_object_count` | 1600 | 1256 (Iron Chorus, includes uncommitted V7 colliders) | 79 % | OK | 1536 -> 1600 applied 2026-11-10 with the owner's approval in chat (was 82 %); re-check when V7 is committed |
 | `collection_proxy.max_count` | 12 | 7 (app: five races, showcase, presentation) | 58 % | OK | set explicitly 2026-11-10 with the owner's approval in chat (Defold default 8 was 88 %); room for five more worlds |
@@ -198,6 +198,16 @@ Still only a suggestion, not applied and not produced by `propose` (budget limit
 
 `apply --approve model.max_count=416 --approved-by "owner, chat 2026-12-14 (Ja mach das bitte)" --write` after Sprint 6 I01-T12 (13 Forge Grate model components): Iron Chorus needs 326 with pit crews,
 81.5 % of 400 (WARN), now 78.4 % of 416 (OK). Rollback: `apply --approve model.max_count=400 ...`; the old value is in `build/capacity/changes.jsonl`.
+
+### Applied 2026-12-31 (owner approval in chat)
+
+`apply --approve model.max_count=512 --approved-by "owner, chat 2026-12-31" --write` (package 6.5.09): 84 parts of Iron Chorus are models of their own now
+(`shared_parts`, [geometry-reuse.md](engineering/defold-1.14.2/geometry-reuse.md)), it needs 392 with pit crews. Razorline Riot needed 368 of 416 before (88 %, WARN).
+
+`apply --approve model.max_count=576 --approved-by "owner, 2026-12-31: raise the limit if it helps" --write` the same day: Razorline Riot got 64 shared parts and needs 432 with
+pit crews, 84 % of 512 (WARN), now 75 % of 576 (OK).
+
+Rollback: take `SHARED_MODELS` out of `tools/asset_import/tracks/razorline_riot.py` and `iron_chorus.py`, rebuild both tracks, then `apply --approve model.max_count=416 ...`.
 
 ## 7. Troubleshooting
 

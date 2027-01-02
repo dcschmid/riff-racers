@@ -111,9 +111,9 @@ def validate_content(catalog,roster,life,chunk_count=0,model_limit=256):      # 
                 # Four wheel models of its own (order of `wheels`: front right, front left, rear right, rear left) and the two tyre radii (visual spin rate).
                 need(len(item.get('wheel_factories',[]))==4 and all(f in refs for f in item['wheel_factories']),'missing kart wheel factory')
                 need(all(isinstance(item.get(n),(float,int)) and .15<=item[n]<=.6 for n in ('wheel_radius','front_wheel_radius')),'invalid wheel radius')
-                # The steering clips: full lock in degrees and, per side, the clip cursor for 0, 1/16 .. 16/16 of it (tools/asset_import/forma_racers.py).
+                # The steering clips: full lock in degrees and, per side, the clip cursor for 0, 1/64 .. 64/64 of it (tools/asset_import/forma_racers.py).
                 s=item.get('steer') or {}
-                need(isinstance(s.get('lock'),(float,int)) and 5<=s['lock']<=45 and all(isinstance(s.get(n),list) and len(s[n])==17 and all(isinstance(x,(float,int)) and 0<=x<=1 for x in s[n])
+                need(isinstance(s.get('lock'),(float,int)) and 5<=s['lock']<=45 and all(isinstance(s.get(n),list) and len(s[n])==65 and all(isinstance(x,(float,int)) and 0<=x<=1 for x in s[n])
                      and s[n]==sorted(s[n]) for n in ('left','right')),'invalid steering table')
             else:
                 seconds=item.get('clip_seconds') or {}

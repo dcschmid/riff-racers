@@ -13,7 +13,7 @@ function M.build(self,r)
     local x=620
     widgets.panel(self,x,322,560,284)
     view.text(self,x+24,436,"TRACK RESULT",18,view.accent)
-    icons.trophy(self,x+90,352,110,cp.race_trophy)
+    icons.trophy(self,x+90,352,132,cp.race_trophy,cp.track_id)
     view.text(self,x+170,384,model.ordinal(cp.position).." PLACE",34)
     local tone=cp.race_trophy and icons.colors[cp.race_trophy] or view.muted
     view.text(self,x+170,344,cp.race_trophy and (string.upper(cp.race_trophy).." TROPHY") or "NO TROPHY THIS TIME",22,tone)

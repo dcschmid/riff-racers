@@ -37,6 +37,10 @@ M.REVERSE_ON,M.REVERSE_OFF=-.8,-.2                -- m/s
 -- reporting driver drove into the other kart) and `impact_speed` (the closing speed), so the victim has a low severity at a high closing speed.
 M.ANGRY_CLOSING,M.ANGRY_VICTIM=3.0,.5             -- minimum closing speed (m/s) and the share of it the victim may have contributed
 M.ANGRY_COOLDOWN,M.ANGRY_WINDOW=7.0,1.2           -- seconds before the next outburst; how long a bump waits behind a heavier hit before it is dropped
+-- Defold fades between two clips only: a third one that starts before the fade is over drops what was left of the first one in a single picture. That is hardly seen between poses at
+-- the wheel (NEAR), but a head that leans forward jumped by up to 58 mm and a hand on its way back to the wheel by 15 cm (Nia Solara at every start). So while such a fade runs
+-- (BLEND, at most .30 s) the next pose, the steering and the next one-shot wait for its end. A hit and a landing do not wait.
+M.NEAR={drive_idle=true,steer_left=true,steer_right=true}
 -- Character reactions never compete with the driving: one only starts while the wheel is centred, and it ends at once (a short cross-fade back to the
 -- hands-on-wheel pose) when the player steers, drifts, leaves the ground, brakes or accelerates hard, or is hit.
 -- A request waits at most REACT_WINDOW seconds (its own `window`) for such a moment and is dropped otherwise.
@@ -47,7 +51,7 @@ local C=M.CLIP
 function M.new(extra_clips,seconds,steer)
     return {clip=C.idle,time=0,speed=nil,accel=0,cooldown=0,oneshot=nil,left=0,played=0,hit=false,hit_side=nil,retrigger=false,extra_clips=extra_clips or {},
         seconds=seconds or {},steer_table=steer,steer=0,steering=false,firm=false,calm=0,air=0,flying=false,reversing=false,result=nil,result_time=0,angry=false,angry_window=0,
-        angry_cooldown=0,drifting=false,drift_dir=1,react=nil,react_active=nil,react_priority=0,play_rate=1,cursor=nil,blend=nil}
+        angry_cooldown=0,drifting=false,drift_dir=1,react=nil,react_active=nil,react_priority=0,play_rate=1,cursor=nil,blend=nil,fade=0,away=false}
 end
 function M.seconds(state,clip) return state.seconds[clip] or M.DURATION[clip] or 1 end
 
@@ -136,6 +140,8 @@ function M.step(state,dt,speed,steer,context)
     context=context or {}
     local starting=context.phase=="ready" or context.phase=="countdown"
     state.time=state.time+dt
+    state.fade=math.max(0,state.fade-dt)
+    local held=state.away and state.fade>0                     -- a fade away from a pose that is not NEAR still runs
     if state.speed and dt>0 then state.accel=state.accel+((speed-state.speed)/dt-state.accel)*math.min(1,dt*6) end
     state.speed=speed
     if starting or state.starting then state.accel=0 end
@@ -191,19 +197,19 @@ function M.step(state,dt,speed,steer,context)
     elseif landed and not is_hit(state.oneshot) then start(state,C.land)
     elseif starting then
         if state.oneshot and not is_hit(state.oneshot) and not is_reaction(state.oneshot) then state.oneshot=nil end
-    elseif state.angry and calm and not is_hit(state.oneshot) then
+    elseif state.angry and calm and not held and not is_hit(state.oneshot) then
         -- A queued outburst starts as soon as no hit is playing; the cooldown starts with it.
         state.angry=false
         start(state,C.frustration)
         state.angry_cooldown=M.ANGRY_COOLDOWN
-    elseif calm and not state.oneshot and state.cooldown<=0 and context.boosted~=true then
+    elseif calm and not held and not state.oneshot and state.cooldown<=0 and context.boosted~=true then
         if state.accel>M.ACCEL_RATE then start(state,C.accel) elseif state.accel<M.BRAKE_RATE then start(state,C.brake) end
     end
     if state.react then
         local r=state.react
         r.window=r.window-dt
         if r.window<=0 then state.react=nil
-        elseif not state.oneshot and calm and (starting or not (state.steering or state.reversing or context.boosted==true)) and not state.angry
+        elseif not state.oneshot and calm and not held and (starting or not (state.steering or state.reversing or context.boosted==true)) and not state.angry
             and state.accel<=M.ACCEL_RATE and state.accel>=M.BRAKE_RATE then
             state.react=nil
             start(state,r.clip,r.rate)
@@ -213,11 +219,21 @@ function M.step(state,dt,speed,steer,context)
     local clip,cursor=state.oneshot,nil
     if not clip then
         clip,cursor=pose(state,starting,context)
+        if held and clip~=state.clip then
+            clip,cursor=state.clip,state.cursor
+            if clip==C.left or clip==C.right then                       -- the wheel goes on following the steering, as far as this clip turns to that side
+                cursor=M.steer_cursor(state.steer_table and (clip==C.left and state.steer_table.left or state.steer_table.right),clip==C.left and state.steer or -state.steer)
+            end
+        end
         state.play_rate=cursor and 0 or 1
     end
     local restart=clip~=state.clip or state.retrigger
     -- a one-shot that played out hands over while its last frames still run
-    if restart then state.blend=ended and M.LEAD_BLEND or M.BLEND[clip] end
+    if restart then
+        state.blend=ended and M.LEAD_BLEND or M.BLEND[clip]
+        state.away=held or not (M.NEAR[state.clip] or is_reaction(state.clip))
+        state.fade=state.blend or 0
+    end
     state.clip,state.cursor,state.retrigger=clip,cursor,false
     return clip,restart
 end
@@ -226,7 +242,7 @@ end
 function M.present(state,clip)
     if state.clip==clip then return clip,false end
     state.clip,state.oneshot,state.retrigger,state.play_rate,state.cursor,state.blend=clip,nil,false,1,nil,M.BLEND[clip]
-    state.speed,state.accel=nil,0
+    state.speed,state.accel,state.fade=nil,0,0
     return clip,true
 end
 -- Presents a result clip once; nil when it has played out (or the driver stays calm): the caller goes on with `step`, so hands and wheels steer the kart home.

@@ -295,13 +295,70 @@ def endurance(profile, saves, count):
     return cycles(profile, saves, count, same_track=True, label='endurance')
 
 
+def abort(profile, saves, count):
+    """Leaving where nothing has settled yet (Sprint 6.5): Back during the loading of a race, a little later every time (0 to 1.75 s after the load began), so that it meets the load, the intro and the first
+    moment of the race; then one race restarted `count` times as fast as the menus allow."""
+    run = start('abort', profile, ('--config=racing.boot_mode=track_select', '--config=engine.max_time_step=0.05', '--config=racing.unlock_all=1'))
+    saves.append(run)
+    run.wait('SHELL_STATE TRACK_SELECT')
+    run.wait('SHELL_SCENE showcase')
+    dwell(run, 'TRACK_SELECT')
+    met = {}
+    for k in range(count):
+        if k == 0:
+            tap('Return')                           # the world
+        track_view(run)
+        time.sleep(.6)
+        tap('Right')
+        tap('Return')
+        run.wait('SHELL_STATE DIFFICULTY')
+        time.sleep(.6)
+        tap('Return')
+        run.wait('SHELL_STATE RACE_LOADING')
+        time.sleep((k % 8) * .25)
+        tap('Escape')
+        deadline = time.monotonic() + 60
+        while time.monotonic() < deadline:
+            later = re.findall(r'SHELL_STATE (TRACK_SELECT|RACE)\n', run.log.read_text()[run.cursor:])
+            if later:
+                break
+            time.sleep(.05)
+        if not later:
+            raise RuntimeError('Back during the loading led nowhere within 60 s')
+        where = later[0]
+        met[where] = met.get(where, 0) + 1
+        print('abort %d of %d: Back %.2f s after the load began ended in %s' % (k + 1, count, (k % 8) * .25, where), flush=True)
+        if where == 'RACE':                         # the load was faster than the key: the intro was skipped, and the race is left at once
+            reach_live_race(run)
+            tap('Escape')
+            run.wait('SHELL_STATE PAUSE')
+            confirm_yes(run, 'track_select')
+        run.wait('SHELL_STATE TRACK_SELECT')
+        run.wait('SHELL_SCENE showcase')
+        dwell(run, 'TRACK_SELECT')
+    to_race(run)
+    for k in range(count):
+        print('restart %d of %d' % (k + 1, count), flush=True)
+        tap('Escape')
+        run.wait('SHELL_STATE PAUSE')
+        confirm_yes(run, 'retry')
+        reach_live_race(run)
+    pause_menu(run)
+    confirm_yes(run, 'track_select')
+    run.wait('SHELL_STATE TRACK_SELECT')
+    run.wait('SHELL_SCENE showcase')
+    dwell(run, 'TRACK_SELECT')
+    print('Back met %s' % met)
+    return run
+
+
 JOURNEYS = {'boot': boot, 'finish': finish}
 
 
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('engine')
-    parser.add_argument('journey', choices=('boot', 'tour', 'finish', 'endurance'))
+    parser.add_argument('journey', choices=('boot', 'tour', 'finish', 'endurance', 'abort'))
     parser.add_argument('--cycles', type=int, default=10)
     parser.add_argument('--display', choices=('xvfb', 'nested'), default='xvfb', help='xvfb (default, run under xvfb-run: software rasteriser) or nested (a private Xwayland and the Radeon driver)')
     parser.add_argument('--label', help='name of the log (default: the journey): a run on another build is kept under its own name')
@@ -314,6 +371,8 @@ def main():
             run = cycles(profile, saves, args.cycles, label='tour')
         elif args.journey == 'endurance':
             run = endurance(profile, saves, args.cycles)
+        elif args.journey == 'abort':
+            run = abort(profile, saves, args.cycles)
         else:
             run = JOURNEYS[args.journey](profile, saves)
         errors = [line for line in run.log.read_text().splitlines() if 'ERROR:SCRIPT' in line or 'ERROR:RESOURCE' in line]

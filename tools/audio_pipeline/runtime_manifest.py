@@ -2,8 +2,8 @@
 """S4-36: the audio that the game really ships (the runtime manifest), measured from the build and the files it was built from.
 
 What is IN the bundle is not what is in the repository: the repository holds masters (WAV), sources, candidates and old continuous tracks; Defold packs only what the collections reach.
-This tool reads the resource graph of the last `./tools/defold build` (build/default/game.graph.json) and the archive index (game.arci), takes every sound data resource (.oggc / .wavc / .opusc)
-that the archive holds and writes ONE ROW PER FILE: where it comes from, what it is (codec, rate, channels, duration, bitrate, loudness, peaks), what it costs (bytes in the archive, the
+This tool reads the resource graph of the last `./tools/defold build` (build/default/game.graph.json, with the size of every compiled file), takes every sound data resource (.oggc / .wavc / .opusc)
+that the build holds and writes ONE ROW PER FILE: where it comes from, what it is (codec, rate, channels, duration, bitrate, loudness, peaks), what it costs (bytes in the archive, the
 PCM it decodes to, which scenes keep it resident), what it is for (registry ids, music cues, components, looping or not) and what is wrong with it (findings): the format, the silence at its edges,
 the seam of a loop. Nothing is written into the game; the outputs are docs/engineering/audio-sprint-4/audio-runtime-manifest.csv and audio-runtime-report.json.
 
@@ -19,12 +19,13 @@ import hashlib
 import json
 import math
 import re
-import struct
 import subprocess
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import defold_output  # noqa: E402
 import inventory  # noqa: E402  (the measurement of S4-02: ffprobe + ffmpeg ebur128/astats)
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -67,23 +68,9 @@ def sha256(path):
 
 # ------------------------------------------------------------------------------------------------------------------------------- the build
 def load_graph():
-    graph_path = BUILD / 'game.graph.json'
-    if not graph_path.is_file() or not (BUILD / 'game.arci').is_file():
-        raise SystemExit('no build: run ./tools/defold build first (needs build/default/game.graph.json and game.arci)')
-    graph = json.loads(graph_path.read_text())
-    return {n['path']: n for n in graph}
-
-
-def load_archive_index():
-    """digest (hex) -> (bytes, stored bytes): the archive index (version 6): header, 64-byte hash slots, 16-byte entries (flags, offset, size, stored size or 0xffffffff when not compressed)."""
-    data = (BUILD / 'game.arci').read_bytes()
-    count, entries, hashes, hash_length = struct.unpack('>IIII', data[16:32])
-    index = {}
-    for i in range(count):
-        digest = data[hashes + i * 64: hashes + i * 64 + hash_length].hex()
-        flags, offset, size, stored = struct.unpack('>IIII', data[entries + i * 16: entries + i * 16 + 16])
-        index[digest] = (size, size if stored == 0xffffffff else stored)
-    return index
+    if not (BUILD / 'game.graph.json').is_file():
+        raise SystemExit('no build: run ./tools/defold build first (needs build/default/game.graph.json)')
+    return defold_output.nodes(BUILD)
 
 
 def closure(nodes, path, follow_proxy, seen=None):
@@ -187,7 +174,6 @@ def classify(rel, looping, duration):
 
 
 def row_for(path, nodes, archive, refs, scopes, sound_defs):
-    node = nodes[path]
     rel = path.lstrip('/')
     source_rel = re.sub(r'c$', '', rel)                      # .oggc -> .ogg
     source = ROOT / source_rel
@@ -204,7 +190,7 @@ def row_for(path, nodes, archive, refs, scopes, sound_defs):
         return row
     row['source_sha256'] = sha256(source)
     built = BUILD / rel
-    size, stored = archive.get(node['hexDigest'], (None, None))
+    size, stored = archive.get(path, (None, None))
     row['archive_bytes'], row['archive_stored_bytes'] = size if size is not None else '', stored if stored is not None else ''
     measured = inventory.measure(source_rel)
     for key in ('container', 'codec', 'sample_rate_hz', 'channels', 'duration_s', 'bitrate_kbps', 'integrated_lufs', 'true_peak_dbtp', 'sample_peak_dbfs'):
@@ -281,7 +267,7 @@ def row_for(path, nodes, archive, refs, scopes, sound_defs):
 
 def build_rows():
     nodes = load_graph()
-    archive = load_archive_index()
+    archive = defold_output.resources(BUILD)
     scopes = scopes_of(nodes)
     sound_defs = parse_sound_files()
     refs = registry_maps()
@@ -294,7 +280,7 @@ def build_rows():
 
 def aggregate(rows, nodes, archive, scopes):
     """The numbers of the report: sizes by class, the resident sets, the share of the archive, the findings."""
-    total_archive = (BUILD / 'game.arcd').stat().st_size
+    total_archive = defold_output.size(BUILD)          # the archive of a bundle or of a build up to 1.14.1; since 1.14.2 a build is loose, uncompressed files
     by_class = collections.OrderedDict()
     for r in rows:
         d = by_class.setdefault(r['class'], {'files': 0, 'bytes': 0, 'seconds': 0.0, 'pcm16_bytes': 0})
@@ -351,7 +337,7 @@ def main():
     if args.action == 'build':
         out.mkdir(parents=True, exist_ok=True)
         write(rows, report, out / CSV_PATH.name, out / REPORT_PATH.name)
-        print('%d runtime audio files, %.2f MB of %.2f MB archive (%.1f %%), findings: %s' % (len(rows), report['audio_bytes'] / 1e6, report['archive_bytes'] / 1e6, report['audio_share_of_archive_pct'], report['findings'] or 'none'))
+        print('%d runtime audio files, %.2f MB of a build of %.2f MB (%.1f %%), findings: %s' % (len(rows), report['audio_bytes'] / 1e6, report['archive_bytes'] / 1e6, report['audio_share_of_archive_pct'], report['findings'] or 'none'))
         return 0
     import tempfile
     with tempfile.TemporaryDirectory() as tmp:

@@ -46,6 +46,7 @@ function M.values(d)
   for _,v in ipairs(d.values) do if v~="BORDERLESS" or wm==true then list[#list+1]=v end end
   return list
  end
+ if d.renderer then return require("game.core.preferences.renderer").values() end
  return d.values
 end
 function M.adjust(d,value,dir)
@@ -98,6 +99,7 @@ function M.effect(d,paused,locked)
  if d.type=="binding" then return "APPLIES WHEN ASSIGNED" end
  if d.id=="assists" then return paused and (locked and "AFTER THIS TOUR" or "APPLIES FROM YOUR NEXT RACE") or "CHOOSE IN RACE SETUP" end
  if d.id=="graphics.display_mode" then return paused and "APPLIES ON NEXT LAUNCH" or "WINDOWED RESTARTS ONCE" end
+ if d.renderer then return paused and "APPLIES ON NEXT LAUNCH" or "NOW "..require("game.core.preferences.renderer").running_label().." / RESTARTS" end
  if d.id=="settings_credits" then return "OPENS CREDITS" end
  if d.id=="check_updates" then return "OPENS UPDATE LAUNCHER" end
  if d.id=="replay_intro" then return "PLAYS THE INTRO" end

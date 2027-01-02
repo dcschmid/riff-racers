@@ -83,7 +83,7 @@
     "assets/processed/drivers/rhythm-kaur.glb": "470d0da57e7d20c4ae6f1aebe11fe15e7a36625540d085409a263c653dc90c2a",
     "assets/processed/drivers/zoe-volt.glb": "9982da4dd4bcc1258fa6450fb7268b04fb0ca7ace3a3a9966fb657c191538dc3",
     "assets/processed/drivers/jax-monroe.glb": "0fe8922afcb9357eb1f476655ca71f62087f64c16900507365dc4ded14f9f4b9",
-    "assets/processed/drivers/luca-moretti.glb": "2e31d9ce8d4e6302bc3cc9051d29aefc1e6a3961b33cd1c691b529f13c105655",
+    "assets/processed/drivers/luca-moretti.glb": "deac2b0510e70effc7f6f6de720b38ac77dad5dcfc84fde3c23dd11342fe0dc1",
     "assets/processed/drivers/leo-cruz.glb": "00408dd6ba41702b8f35d1707a74ea6c3a2da1ae9c7f5f50f9ec073cee1269df",
     "assets/processed/drivers/sage-chen.glb": "ab7e5ae02f7f1a11fb04525243e9e4e02d724a9b3f228dec33924087ea4ce4e0",
     "assets/processed/drivers/valen-koa.glb": "35d7578fc7f4e48b8bdbf6ae12fab2ae32c5fca9773864e4ab882b77837850f0",
@@ -114,8 +114,7 @@
     "assets/processed/ui/drivers/valen_koa_head.png": "f5c0632644dce7aa4601d509366109034c8b65d67be1de320c57f98727be5f52",
     "assets/processed/ui/drivers/zoe_volt.png": "10d143cb9bc92c11a0443b878fc2a1bd78d846102782090a91cc35e665e3c507",
     "assets/processed/ui/drivers/zoe_volt_head.png": "07fc3b37efe6a7d144e17c41eccd28255afe84bc4f7bee89dcf61754eb28d23a",
-    "assets/processed/ui/career-trophy.svg": "7e2e9b1b547e572373b18b7c480da299d5a7138903fd48fd392d8b4d7e91cc26",
-    "assets/processed/ui/career-trophy.png": "bdb114ec1df93031e04f4b64c43f60a3c2b8545cd5347988897e96c633d9baf5"
+    "assets/processed/ui/career-trophy.png": "d664ea1f29bc8711fe705a1fff768fd00d37b080af1da96b1dd5cc1bb915ccbb"
   },
   "render": {
     "date": "2026-12-30",
@@ -199,5 +198,5 @@
       "glass": "alpha .42"
     }
   },
-  "trophy": "Original code-native SVG, rasterized with ImageMagick; music-note gold cup, no external artwork"
+  "trophy": "The champion's trophy of the Metal World, rendered from assets/blender/metal-trophies.blend; recipe in assets/processed/ui/trophies.json"
 }

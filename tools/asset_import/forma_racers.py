@@ -3,15 +3,16 @@
 
     python3 tools/asset_import/forma_racers.py [--package DIR] [--driver mika_blaze] [--check]
 
-The package (`<package>/NN-slug/exports/*.glb`) is only ever read. Geometry, normals, weights, morph targets and motion are taken over unchanged; what
-changes is the packaging the engine and this project's shader need:
+The package (`<package>/NN-slug/exports/*.glb`) is only ever read. Geometry, normals, weights, morph targets and motion are taken over unchanged, except that
+`steering_grip.py` lays the hands on the steering wheel anew (arms, hands and fingers of the seated clips), `gestures.py` puts the gestures right that are listed there and `likeness.py`
+brings four karts closer to their reference sheets. What else changes is the packaging the engine and this project's shader need:
 
 * driver mesh   one skin, all material slots merged; colour and surface response code go to COLOR_0 (docs/3d-asset-standard.md). The triangles that any morph
                 target moves are a mesh of their own (`face`, material `SurfaceFace`), so only 5 to 15 % of the vertices need a morph texture. Transparent
                 slots (Luca's lenses) keep their own material (`Glass`).
 * skeleton      the bones that move vertices and their parents. The production rig's IK handles and poles are baked into the clips and are not exported.
-* clips         one GLB per clip, 30 keys a second (the engine's importer samples at exactly that rate), constant tracks left out. Morph weights live on a
-                stub mesh with the same node name and target count.
+* clips         one GLB per clip, 30 keys a second (the engine's importer samples at exactly that rate), a bone that rests gets two equal keys if
+                another clip of the model moves it, otherwise no track (see `moving`). Morph weights live on a stub mesh with the same node name and target count.
 * kart          rigid parts on five bones (root, chassis, steering_column, steer_fl, steer_fr). The steering bones hang on the root, so the front wheels stay on
                 the road while the chassis works. The four wheels are models of their own: the game spins, steers and swaps them.
 """
@@ -21,9 +22,12 @@ import json
 import math
 import struct
 import sys
+from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 import numpy as np
+
+import likeness
 
 ROOT = Path(__file__).resolve().parents[2]
 PACKAGE = ROOT.parent / 'forma-test/drivers'
@@ -43,7 +47,7 @@ STANDING = ('standing_idle', 'victory_podium', 'victory_jubilation', 'victory_id
 CLIPS = DRIVING + SEATED + STANDING                       # the 25 clips every driver ships
 KART_CLIPS = DRIVING + SEATED                             # the 17 clips of the same names every kart ships
 WHEELS = ('wheel_fr', 'wheel_fl', 'wheel_rr', 'wheel_rl')  # the order of racers.json: right (-x) before left (+x), front before rear
-STEER_SAMPLES = 16
+STEER_SAMPLES = 64
 
 COMPONENT = {5120: ('i1', 127), 5121: ('u1', 255), 5122: ('<i2', 32767), 5123: ('<u2', 65535), 5125: ('<u4', 1), 5126: ('<f4', 1)}
 WIDTH = {'SCALAR': 1, 'VEC2': 2, 'VEC3': 3, 'VEC4': 4, 'MAT4': 16}
@@ -319,7 +323,13 @@ def write_driver(src, path):
             parts.append(morph[used].reshape(len(used), -1))
         keep, rank = weld(parts)
         used, tri = used[keep], rank[local.reshape(-1)].reshape(-1, 3)
-        attributes = {'POSITION': w.add(cols['POSITION'][used], 'VEC3', bounds=True), 'NORMAL': w.add(cols['NORMAL'][used], 'VEC3'),
+        position = cols['POSITION'][used]
+        if name == 'glass':
+            # Defold leaves out a mesh whose box of the standing rest pose is outside the picture, whatever the bones do. The box of two lenses is so small that it lies half a
+            # metre above the head of a seated driver: close to the camera they vanished. Two corners that no triangle uses give them the box of the whole driver.
+            position = np.concatenate([position, [cols['POSITION'].min(0), cols['POSITION'].max(0)]]).astype(position.dtype)
+            used = np.concatenate([used, used[:1], used[:1]])
+        attributes = {'POSITION': w.add(position, 'VEC3', bounds=True), 'NORMAL': w.add(cols['NORMAL'][used], 'VEC3'),
                       'COLOR_0': w.add(cols['COLOR_0'][used], 'VEC4', 5123, normalized=True), 'JOINTS_0': w.add(cols['JOINTS_0'][used], 'VEC4', 5121),
                       'WEIGHTS_0': w.add(cols['WEIGHTS_0'][used], 'VEC4')}
         primitive = {'attributes': attributes, 'indices': w.add(tri, 'SCALAR', 5123), 'material': len(w.doc['materials']), 'mode': 4}
@@ -386,20 +396,32 @@ def tracks(src, clip, nodes):
 REST = {'translation': (0, 0, 0), 'rotation': (0, 0, 0, 1), 'scale': (1, 1, 1)}
 
 
-def write_clip(path, nodes, motion, grid, targets=0):
-    """`motion`: {(node index, path): values}. `targets`: morph targets of the `face` node (its stub mesh is the last node)."""
+def rests(nodes, node, prop, values, tolerance=1e-6):
+    """Whether a track only repeats the rest pose of its bone."""
+    rest = np.array(nodes[node].get(prop, REST[prop]), dtype=np.float64)
+    return np.ptp(values, axis=0).max() < tolerance and min(np.abs(values[0] - rest).max(), np.abs(values[0] + rest).max() if prop == 'rotation' else 9) < tolerance
+
+
+def moving(nodes, motions):
+    """The tracks that leave the rest pose in at least one clip of a model. Every clip has to carry them: where a track is missing, Defold (1.14.2) keeps the bone in
+    the pose of the clip before until the cross-fade is over and then lets it jump (docs/engineering/defold-1.14.2/skinning-and-sync.md)."""
+    return {(node, prop) for motion in motions for (node, prop), values in motion.items() if prop != 'weights' and not rests(nodes, node, prop, values, 1e-4)}        # a tenth of a millimetre, a hundredth of a degree
+
+
+def write_clip(path, nodes, motion, grid, targets=0, needed=()):
+    """`motion`: {(node index, path): values}. `targets`: morph targets of the `face` node (its stub mesh is the last node). `needed`: tracks that are written even if
+    the bone rests in this clip (`moving`)."""
     w = Writer()
     nodes = json.loads(json.dumps(nodes))
     w.doc.update(nodes=nodes, scene=0, scenes=[{'nodes': [next(i for i, n in enumerate(nodes) if n['name'] in ('driver', 'kart'))]}])
     clock = w.add(grid, 'SCALAR', bounds=True)
     ends = w.add(grid[[0, -1]], 'SCALAR', bounds=True)
     samplers, channels = [], []
-    for (node, prop), values in sorted(motion.items(), key=lambda kv: (kv[0][0], kv[0][1])):
+    still_poses = {key: np.repeat([np.array(nodes[key[0]].get(key[1], REST[key[1]]), dtype=np.float64)], len(grid), 0) for key in needed if key not in motion}
+    for (node, prop), values in sorted({**motion, **still_poses}.items(), key=lambda kv: (kv[0][0], kv[0][1])):
         still = np.ptp(values, axis=0).max() < 1e-6
-        if prop != 'weights':
-            rest = np.array(nodes[node].get(prop, REST[prop]), dtype=np.float64)
-            if still and min(np.abs(values[0] - rest).max(), np.abs(values[0] + rest).max() if prop == 'rotation' else 9) < 1e-6:
-                continue                                    # the bone rests: the skeleton already says so
+        if prop != 'weights' and (node, prop) not in needed and rests(nodes, node, prop, values):
+            continue                                        # no clip moves this bone: the skeleton already says where it is
         data = values[[0, -1]] if still else values
         output = w.add(data.reshape(-1), 'SCALAR') if prop == 'weights' else w.add(data, 'VEC4' if prop == 'rotation' else 'VEC3')
         samplers.append({'input': ends if still else clock, 'interpolation': 'LINEAR', 'output': output})
@@ -423,10 +445,13 @@ def write_driver_clips(src, joints, targets, folder):
     nodes.append({'name': 'face', 'mesh': 0})
     mesh_node = next(i for i, n in enumerate(src.nodes) if 'skin' in n)
     at = {j: k for k, j in enumerate(joints)}
-    seconds = {}
+    seconds, clips = {}, {}
     for clip in CLIPS:
         motion, grid, seconds[clip] = tracks(src, clip, set(joints) | {mesh_node})
-        write_clip(folder / (clip + '.glb'), nodes, {(face if n == mesh_node else at[n], p): v for (n, p), v in motion.items()}, grid, len(targets))
+        clips[clip] = {(face if n == mesh_node else at[n], p): v for (n, p), v in motion.items()}, grid
+    needed = moving(nodes, [motion for motion, _ in clips.values()])
+    for clip, (motion, grid) in clips.items():
+        write_clip(folder / (clip + '.glb'), nodes, motion, grid, len(targets), needed)
     return seconds
 
 
@@ -435,10 +460,10 @@ KART_BONES = ('root', 'chassis', 'steering_column', 'steer_fl', 'steer_fr')
 KART_PARENT = {'chassis': 'root', 'steering_column': 'chassis', 'steer_fl': 'root', 'steer_fr': 'root'}
 
 
-def kart_parts(src):
-    """{owner bone: (positions, normals, colours, triangles)} in kart space; a part belongs to the nearest bone above it."""
+def kart_parts(src, driver):
+    """{owner bone: (positions, normals, colours, triangles)} in kart space; a part belongs to the nearest bone above it. `likeness.py` may correct them for this driver."""
     owners = set(KART_BONES) | set(WHEELS)
-    out = {}
+    patches, out = [], {}
     for i, node in enumerate(src.nodes):
         if 'mesh' not in node:
             continue
@@ -459,12 +484,15 @@ def kart_parts(src):
                 tri = np.concatenate([tri, tri[:, ::-1] + len(pos)])
                 pos, nor = np.concatenate([pos, pos]), np.concatenate([nor, -nor])
             row = np.round(colour_row(material, True) * 65535).astype('<u2')
-            out.setdefault(src.names[up], []).append((pos, nor, np.repeat(row[None], len(pos), 0), tri))
+            patches.append({'owner': src.names[up], 'node': node.get('name'), 'material': material['name'], 'pos': pos, 'nor': nor, 'col': np.repeat(row[None], len(pos), 0), 'tri': tri})
+    corrected = likeness.correct(driver, patches)
+    for p in patches:
+        out.setdefault(p['owner'], []).append((p['pos'], p['nor'], p['col'], p['tri']))
     joined = {}
     for owner, parts in out.items():
         start = np.cumsum([0] + [len(p[0]) for p in parts])
         joined[owner] = tuple(np.concatenate([p[k] for p in parts]) for k in range(3)) + (np.concatenate([p[3] + s for p, s in zip(parts, start)]),)
-    return joined
+    return joined, corrected
 
 
 def add_rigid(w, name, part, frame):
@@ -499,8 +527,8 @@ def kart_nodes(src):
     return nodes, frames
 
 
-def write_kart(src, folder, slug):
-    parts = kart_parts(src)
+def write_kart(src, folder, slug, driver):
+    parts, corrected = kart_parts(src, driver)
     nodes, frames = kart_nodes(src)
     clip_nodes = json.loads(json.dumps(nodes))
     w = Writer()
@@ -527,25 +555,45 @@ def write_kart(src, folder, slug):
         _, count[wheel] = add_rigid(w, wheel, parts[wheel], hub)
         w.save(folder / (slug + '-' + wheel.replace('_', '-') + '.glb'))
     # the clips: chassis and column as authored; the two steering bones turn about the vertical axis, so hanging them on the root changes nothing but the chassis' bounce
-    seconds, steer = {}, {}
+    seconds, steer, clips = {}, {}, {}
     ids = {src.index[b]: k for k, b in enumerate(KART_BONES)}
     for clip in KART_CLIPS:
         motion, grid, seconds[clip] = tracks(src, clip, set(ids))
         motion = {(ids[n], p): v for (n, p), v in motion.items() if not (KART_BONES[ids[n]].startswith('steer_') and p != 'rotation')}
-        write_clip(folder / (slug + '-animations') / (clip + '.glb'), clip_nodes, motion, grid)
+        clips[clip] = motion, grid
         turn = motion.get((KART_BONES.index('steer_fl'), 'rotation'))
         if turn is not None:
-            steer[clip] = 2 * np.arctan2(turn[:, 1], turn[:, 3])
+            steer[clip] = (grid / grid[-1], 2 * np.arctan2(turn[:, 1], turn[:, 3]))
+    needed = moving(clip_nodes, [motion for motion, _ in clips.values()])
+    for clip, (motion, grid) in clips.items():
+        write_clip(folder / (slug + '-animations') / (clip + '.glb'), clip_nodes, motion, grid, needed=needed)
     source = sum(src.doc['accessors'][p['indices']]['count'] // 3 for n in src.nodes if 'mesh' in n for p in src.doc['meshes'][n['mesh']]['primitives'])
-    return hubs, seconds, steer_table(steer, src), {'triangles': source, 'parts': count}
+    return hubs, seconds, steer_table(steer, src), {'triangles': source, 'parts': count, **({'likeness': True} if corrected else {})}
+
+
+def rim(src):
+    """Centre line of the steering wheel's rim in the space of `steering_column`, read from an imported kart; the wheel turns about that bone's Y axis."""
+    mesh = next(m for m in src.doc['meshes'] if m['name'] == 'steering')
+    v = np.concatenate([src.read(p['attributes']['POSITION']) for p in mesh['primitives']]).astype(float)
+    radius, angle, line = np.hypot(v[:, 0], v[:, 2]), np.arctan2(v[:, 2], v[:, 0]), []
+    for c in np.radians(np.arange(-175, 180, 10)):
+        near = np.abs((angle - c + np.pi) % (2 * np.pi) - np.pi) < np.radians(15)
+        if near.any() and radius[near].max() > .6 * radius.max():       # a wheel that is open at the bottom has no rim there
+            ring = near & (radius > radius[near].max() - .035)
+            r, h = (radius[ring].max() + radius[ring].min()) / 2, (v[ring, 1].max() + v[ring, 1].min()) / 2
+            line.append((r * np.cos(c), h, r * np.sin(c)))
+    return np.array(line)
 
 
 def steer_table(steer, src):
-    """Full lock in degrees and, per side, the clip cursor (0..1) at which the front wheels stand at 0, 1/16 .. 16/16 of it."""
-    lock = float(np.degrees(np.abs(steer['steer_left']).max()))
+    """Full lock in degrees and, per side, the clip cursor (0..1) at which the front wheels stand at 0, 1/64 .. 64/64 of it (the clips start gently:
+    with 16 steps the wheels were up to 1.1 degrees behind the input close to the centre). `steer`: {clip: (cursor of every key,
+    angle there)}; the last key of a clip can lie closer to its neighbour than the others, so a key's number does not tell its time."""
+    lock = float(np.degrees(np.abs(steer['steer_left'][1]).max()))
     out = {'lock': round(lock, 2)}
     for side, sign in (('left', 1), ('right', -1)):
-        curve = sign * np.degrees(steer['steer_' + side]) / lock
+        at, curve = steer['steer_' + side]
+        curve = sign * np.degrees(curve) / lock
         if curve[-1] < .98:
             raise ValueError('steer_%s does not end at full lock: %s' % (side, src.path.name))
         curve = np.maximum.accumulate(np.clip(curve, 0, 1))
@@ -553,7 +601,8 @@ def steer_table(steer, src):
         for k in range(STEER_SAMPLES + 1):
             i = min(int(np.searchsorted(curve, min(k / STEER_SAMPLES, curve.max()) - 1e-9)), len(curve) - 1)
             f = 0 if i == 0 else 1 - (curve[i] - min(k / STEER_SAMPLES, curve[i])) / max(curve[i] - curve[i - 1], 1e-9)
-            cursor.append(round(float(np.clip((max(i - 1, 0) + f) / (len(curve) - 1), 0, 1)), 4))
+            before = at[max(i - 1, 0)]
+            cursor.append(round(float(np.clip(before + (at[i] - before) * f, 0, 1)), 4))
         out[side] = cursor
     return out
 
@@ -566,7 +615,8 @@ def one(package, name):
 
 
 def build(package, only=None, root=ROOT):
-    manifest = json.loads(MANIFEST.read_text()) if MANIFEST.exists() else {'racers': {}}
+    import gestures                                          # it reads the clips written here with the tools of reaction_clips.py, which builds on this module
+    manifest, hands = json.loads(MANIFEST.read_text()) if MANIFEST.exists() else {'racers': {}}, {}
     manifest['about'] = 'Written by tools/asset_import/forma_racers.py: the approved exports each driver and kart was built from, and what they contain.'
     for folder, driver, kart in RACERS:
         if only and driver not in only:
@@ -579,7 +629,9 @@ def build(package, only=None, root=ROOT):
         slug, kart_slug = driver.replace('_', '-'), kart.replace('_', '-')
         joints, targets, dreport = write_driver(src, root / 'assets/processed/drivers' / (slug + '.glb'))
         seconds = write_driver_clips(src, joints, targets, root / 'assets/processed/drivers' / (slug + '-animations'))
-        hubs, kart_seconds, steer, kreport = write_kart(ksrc, root / 'assets/processed/karts', kart_slug)
+        hubs, kart_seconds, steer, kreport = write_kart(ksrc, root / 'assets/processed/karts', kart_slug, driver)
+        hands[driver] = (driver, root / 'assets/processed/drivers' / (slug + '-animations'), root / 'assets/processed/karts' / (kart_slug + '.glb'),
+                         root / 'assets/processed/karts' / (kart_slug + '-animations'), len(targets))
         for clip, length in kart_seconds.items():
             if abs(length - seconds[clip]) > 1e-3:
                 raise ValueError('driver and kart clip differ in length: %s %s' % (driver, clip))
@@ -590,6 +642,9 @@ def build(package, only=None, root=ROOT):
             'wheels': hubs, 'steer': steer}
         print('%-18s %5d triangles (%d in the face), %d bones, %d targets | %-18s %5d triangles, lock %.1f deg' % (
             driver, dreport['triangles'], dreport['parts']['face']['triangles'], dreport['joints'], dreport['targets'], kart, kreport['triangles'], steer['lock']))
+    with ProcessPoolExecutor() as pool:                       # one process per driver: laying the hands on the wheel takes two seconds each
+        for driver, (grip, repaired) in zip(hands, pool.map(gestures.correct, *zip(*hands.values()))):
+            manifest['racers'][driver].update(grip=grip, gestures=repaired)
     manifest['racers'] = {d: manifest['racers'][d] for _, d, _ in RACERS if d in manifest['racers']}
     return manifest
 

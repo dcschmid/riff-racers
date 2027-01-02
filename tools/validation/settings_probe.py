@@ -92,6 +92,7 @@ def keyboard(size,full):
             press(run,'Down');change(run,'Left');change(run,'Left');assert g()['render_scale']==90
             shot('graphics-scaled')
             # Reset category asks, defaults to KEEP, then deliberate confirmation restores the defaults.
+            press(run,'Down')                                   # RENDERER is the last row; its value needs a restart, see tests/renderer_choice.lua
             press(run,'Down');press(run,'Return');shot('reset-confirm');press(run,'Left');change(run,'Return')
             assert g()['render_scale']==0 and g()['quality']=='AUTO' and g()['display_mode']=='FULLSCREEN' and g()['dynamic_resolution']=='AUTO'
         switch(run,'gameplay');shot('gameplay')

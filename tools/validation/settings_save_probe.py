@@ -14,8 +14,8 @@ from settings_probe import enter,switch,change,check,shot,OUT
 DEFAULTS={
     'audio':{'menu_music':True,'dynamic_music':True,'mute_unfocused':False,'reduced_dynamics':'OFF','stereo_width':'FULL','engine_level':'100%'},
     'controls':{'steering_deadzone':.2,'throttle_deadzone':0,'brake_deadzone':0,'sensitivity':1,'response':'LINEAR'},
-    'graphics':{'quality':'AUTO','display_mode':'FULLSCREEN','dynamic_resolution':'AUTO','vsync':True,'frame_limit':60,'render_scale':0,'auto_level':'MEDIUM'},
-    'gameplay':{'race_intro':'ALWAYS SHOW','speed_effects':'FULL','character_reactions':'FULL'},
+    'graphics':{'quality':'AUTO','display_mode':'FULLSCREEN','dynamic_resolution':'AUTO','vsync':True,'frame_limit':60,'render_scale':0,'renderer':'AUTO','auto_level':'MEDIUM'},
+    'gameplay':{'race_intro':'ALWAYS SHOW','speed_effects':'FULL','update_check':True,'character_reactions':'FULL'},
     'accessibility':{'hud_scale':100,'high_contrast':False,'reduced_flashing':False,'reduced_brightness':False,'reduced_fog':False,'reduced_motion':False,'hud_detail':'FULL'},
 }
 KEYBOARD={'throttle':['key_w','key_up'],'brake':['key_s','key_down'],'left':['key_a','key_left'],'right':['key_d','key_right'],'drift':['key_space'],'remix':['key_q'],'recover':['key_backspace'],'pit':['key_t']}

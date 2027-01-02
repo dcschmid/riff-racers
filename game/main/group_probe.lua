@@ -125,6 +125,9 @@ function M.step(self,session,dt,state)
         if not url then log("ERROR no component for %s",p.reference);self.failures=self.failures+1;return end
         -- the .sound file's own values (a play option gain is multiplied with the component's): only the components of THIS collection can be set from here (go.set cannot cross into the shell's `app:/`);
         -- the shell's components carry the file's values, since the service never sets a property on them
+        -- a property reaches EVERY voice on the component: a loop of the track that lives there at a gain of 0 would sound in the recording (Sprint 6.5: the far crowd of the canyon), so it is stopped first;
+        -- its module starts it again as a new voice, which gets its 0 by play_id
+        for _,h in pairs(audio.voices.active) do if h.url==url then audio.stop_loop(h);break end end
         if url:sub(1,5)=="main:" then go.set(url,"gain",1);go.set(url,"pan",0) end
         local id=sound.play(url,{gain=1,pan=0,speed=1})
         self.current.url=url

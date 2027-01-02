@@ -82,6 +82,12 @@ def preflight(version, channel, platforms):
     return source
 
 
+def windows_interfaces(imports):
+    """`objdump -p` of the program: DirectX 12 (the default since Defold 1.14.2), Vulkan and OpenGL must all be linked."""
+    missing = [name for name in ('d3d12.dll', 'vulkan-1.dll', 'opengl32.dll') if name not in imports.lower()]
+    if missing: raise ValueError('Windows program lacks a graphics interface: ' + ', '.join(missing).replace('opengl32', 'OPENGL32'))
+
+
 def inspect_bundle(bundle, platform):
     required = ['game.projectc', 'game.arci', 'game.arcd', 'game.dmanifest'] if platform != 'html5' else ['index.html']
     for name in required:
@@ -102,7 +108,7 @@ def inspect_bundle(bundle, platform):
         for name in ('RiffchargedRacing.exe', 'vulkan-1.dll'):
             if (bundle / name).read_bytes()[:2] != b'MZ': raise ValueError('Invalid Windows PE file: ' + name)
         imports = subprocess.check_output(['objdump', '-p', str(bundle / 'RiffchargedRacing.exe')], text=True)
-        if 'vulkan-1.dll' not in imports: raise ValueError('Windows combined Vulkan engine expected')
+        windows_interfaces(imports)
     else:
         wasm = list(bundle.glob('*.wasm'))
         if not wasm or any(p.read_bytes()[:4] != b'\0asm' for p in wasm): raise ValueError('HTML5 WASM executable missing/invalid')

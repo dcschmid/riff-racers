@@ -1,0 +1,8 @@
+name: "world_06"
+scale_along_z: 0
+embedded_instances {
+  id: "scene"
+  data: "components { id: \"script\" component: \"/worlds/world_06/world.script\" }\n"
+  "embedded_components { id: \"picture\" type: \"sprite\" data: \"default_animation: \\\"picture\\\"\\nmaterial: \\\"/builtins/materials/sprite.material\\\"\\ntextures { sampler: \\\"texture_sampler\\\" texture: \\\"/worlds/world_06/world_06.atlas\\\" }\\n\" position { x: 480 y: 300 z: 0 } }\n"
+  "embedded_components { id: \"kart\" type: \"sprite\" data: \"default_animation: \\\"kart\\\"\\nmaterial: \\\"/builtins/materials/sprite.material\\\"\\ntextures { sampler: \\\"texture_sampler\\\" texture: \\\"/shared/shared.atlas\\\" }\\n\" position { x: 480 y: 300 z: 0.5 } }\n"
+}

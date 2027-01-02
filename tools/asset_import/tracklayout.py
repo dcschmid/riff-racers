@@ -368,6 +368,8 @@ def assemble(track_id):
     track_skips[track_id] = dict(placer.skips)
     if getattr(spec, 'DISTANT_RIGS', False):
         track['landmarks'] = track['landmarks'] + distant_rigs(placer, track, nodes, track['skyline_compounds'])
+    if getattr(spec, 'SHARED_MODELS', ()):         # only tracks that use it carry the key, so the others stay byte-identical
+        track['shared_parts'] = shared_parts(track['landmarks'], spec.SHARED_MODELS)
     prune_far_chunks(track)
     track['light_pools'] = spec.light_pools(placer, ctx)
     kit = {name: f'{KIT_DIR}{name}.glb' for name in (*BASE_KIT, *getattr(spec, 'KIT', ()))}
@@ -385,6 +387,18 @@ def assemble(track_id):
     return track, life
 
 
+def shared_parts(landmarks, names):
+    """Ids of the landmarks that stay models of their own (track['shared_parts']) instead of being baked into a chunk: every copy of the kit modules `names`, so that all of them use
+    one vertex buffer. A copy with an uneven scale or a pitch is baked as before: the engine turns normals with the plain world matrix, so it would be lit differently."""
+    out = []
+    for name in names:
+        copies = [i for i in landmarks if i.get('asset') == f'{KIT_DIR}{name}.glb']
+        if not copies:
+            raise ValueError('SHARED_MODELS: no landmark uses ' + name)
+        out += [i['id'] for i in copies if not i.get('pitch') and len(set(i.get('scale', [1]))) == 1]
+    return out
+
+
 FAR_DISTANCE = 70.0      # tools/blender/circuit_chunks.py: objects this far from the road go to a far quadrant
 
 
@@ -392,7 +406,7 @@ def prune_far_chunks(track):
     """Keep only far-field chunks that will hold objects (the Blender export rejects empty chunks)."""
     g, pts = track['ground'], track['points']
     used = set()
-    objects = [(i['position']['x'], i['position']['z']) for i in track['landmarks']]
+    objects = [(i['position']['x'], i['position']['z']) for i in track['landmarks'] if i['id'] not in track.get('shared_parts', ())]
     objects += [(h['x'], h['z']) for h in track.get('skyline_compounds', [])]
     for x, z in objects:
         if min(math.hypot(p['x'] - x, p['z'] - z) for p in pts) > FAR_DISTANCE:

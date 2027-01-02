@@ -30,12 +30,14 @@ bloom add, exposure, hue-preserving shoulder, saturation, contrast, split toning
 | Target | Format | Size | Notes |
 |---|---|---|---|
 | `riff_scene` | RGBA16F (RGBA8 on LOW / PERFORMANCE or when the driver lacks it) + depth, `sample_count` 1 / 2 / 4 per tier | window size | allocated **once** per window size / format / sample count. Dynamic resolution only changes the viewport inside it, so a scale or quality change never reallocates. Falls back to direct rendering if it exceeds adapter limits. |
-| `riff_bloom_a/b` | same colour format | 1/8, 1/4 or 1/2 of the scene viewport | recreated only when the bloom level changes |
+| `riff_bloom_a/b` | same colour format | 1/8, 1/4 or 1/2 of the scene viewport | recreated when the bloom level or the scene target changes. On Vulkan with an unused, readable depth buffer: without it every glow flickers on NVIDIA ([why](engineering/defold-1.14.2/render-pipeline.md#glow-flickered-on-nvidia-with-vulkan)) |
 | shadow map | RGBA8 (transient) + depth texture | 1024–4096² | **needs a colour buffer: a depth-only target crashes RADV (Vulkan) in Defold 1.13.2** |
 
 The alpha channel of the scene target is the **bloom mask**: the world shaders write `emissive * bloom_fade` there (faded with the haze
 distance), particles add into it. Only emissive surfaces and HDR excess (> 1.0) bloom; ordinary lit surfaces do not, so bloom never
 turns the image soft.
+
+HDR source textures (`.hdr`, new in Defold 1.14.2) are not used: tested and measured, see [hdr-lighting.md](engineering/defold-1.14.2/hdr-lighting.md).
 
 ### Windows, scaling, HUD
 `pipeline.prepare` receives the window size every frame; a resize or a fullscreen switch reallocates exactly once. The HUD is
@@ -59,7 +61,7 @@ One source of truth: `game/render/quality_presets.lua`. Read it with `quality.cu
 | scenery distance | .6 | .75 | .9 | 1 | 1.25 |
 
 Settings (`graphics.*`, `game/core/preferences/schema.lua`): `quality` (AUTO, PERFORMANCE … ULTRA), `display_mode`, `dynamic_resolution`
-(AUTO / OFF), `render_scale` (PRESET or 50 … 100), `vsync`, `frame_limit`, and the hidden `auto_level`. Old profiles load with safe
+(AUTO / OFF), `render_scale` (PRESET or 50 … 100), `vsync`, `frame_limit`, `renderer` ([graphics-backends.md](graphics-backends.md)), and the hidden `auto_level`. Old profiles load with safe
 defaults (retired `bloom`, `particles`, `surface_detail`, `color_grade` are dropped). The options are in the existing Graphics category.
 
 Development switches (debug engine only): `racing.graphics_quality`, `racing.dynamic_resolution`, `racing.render_scale`,

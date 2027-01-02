@@ -24,6 +24,7 @@ FLOOR = -120.0
 LOOP_WINDOW = (1.3, 3.02)          # seconds after a phase's mark: the blend (5 x 0.25 s) is over; one period of the engine file (1.72 s), so that the level does not depend on where in the loop the window lies
 MARKER_BEFORE = .8                 # the marker (the cue `go`) is played this long before the NEXT phase's mark; the analysis anchors that phase on it
 MARKER_THRESHOLD = -24.0           # dBFS peak: the marker is at -18 to -21, the engine loop (gain 0.15) peaks under -32
+ACCENT_THRESHOLD = -30.0           # dBFS peak: every accent and marker of the protocol is above it except the quietest variant under strong reduction
 TAU = .25
 SPREAD_DB = 2.0                    # a play of an accent is within this of what its variant, its factor and the room say
 
@@ -50,6 +51,27 @@ def parse_log(text):
     return marks, accents, phases, sounds
 
 
+def clock_offset(mono, rate, first, times, reach=8.0, near=.08):
+    """recording time minus probe time: the shift at which the most sounds of the protocol begin where the log says. Not the first sound alone: the clock of the probe can lose a second against the recording in the first
+    moments of a race, and every later window would be a second off (Sprint 6.5)"""
+    hop = int(.01 * rate)
+    peaks = mono[:len(mono) // hop * hop].reshape(-1, hop).max(axis=1)
+    loud = peaks > 10 ** (ACCENT_THRESHOLD / 20)
+    begins = np.array([i * .01 for i in np.nonzero(loud)[0] if i >= 10 and not loud[i - 10:i].any()])
+    if not len(begins) or not times:
+        return first
+    times = np.array(times)
+    shifts = np.arange(first - 1, first + reach, .01)
+    score = [int((np.abs(begins[None, :] - (times + s)[:, None]).min(axis=1) < near).sum()) for s in shifts]
+    best = np.nonzero(np.array(score) == max(score))[0]
+    return float(shifts[best[len(best) // 2]])
+
+
+def engine_version(text):
+    m = re.search(r'ACCESS_API ENGINE version=([\w.]+)', text)
+    return 'Defold %s (debug)' % m[1] if m else 'unknown'
+
+
 def onset(x, rate, threshold=-60.0, sustained=.3, hop=.05, after=1.5):
     n = int(hop * rate)
     need = int(sustained / hop)
@@ -62,6 +84,13 @@ def onset(x, rate, threshold=-60.0, sustained=.3, hop=.05, after=1.5):
         else:
             run = 0
     return None
+
+
+def loop_turn(x, rate, at, length):
+    """how long one turn of the loop is in the recording, in seconds: the engine plays the file a few milliseconds longer than it is"""
+    a = int(at * rate)
+    piece = x[a:a + rate]
+    return max(range(int((length - .01) * rate), int((length + .01) * rate)), key=lambda k: float(np.dot(piece, x[a - k:a - k + len(piece)]))) / rate
 
 
 def variant_peaks(sound):
@@ -80,7 +109,7 @@ def analyse(directory):
     first = onset(mono, rate)
     if first is None or 'base' not in marks:
         raise RuntimeError('the protocol is not in the recording')
-    offset = first          # the loop starts with the probe's first step (its clock is 0)
+    offset = clock_offset(mono, rate, first, [a['t'] for a in accents if a['started']])
 
     def rms(channel, a, b):
         seg = x[int(a * rate):int(b * rate), channel]
@@ -97,7 +126,7 @@ def analyse(directory):
 
     anchors = {name: marker(name) + MARKER_BEFORE for name in marks}
     order = sorted(marks, key=lambda n: marks[n])
-    out = {'schema': 'rr-audio-access-engine/1', 'engine': 'Defold 1.14.1 (debug)', 'offset_s': round(offset, 3), 'sounds': sounds, 'phases': {}, 'checks': {}, 'plays': []}
+    out = {'schema': 'rr-audio-access-engine/1', 'engine': engine_version((directory / 'engine.log').read_text(errors='replace')), 'offset_s': round(offset, 3), 'sounds': sounds, 'phases': {}, 'checks': {}, 'plays': []}
     for k, name in enumerate(order):
         t0 = anchors[name]
         left, right = rms(0, t0 + LOOP_WINDOW[0], t0 + LOOP_WINDOW[1]), rms(1, t0 + LOOP_WINDOW[0], t0 + LOOP_WINDOW[1])
@@ -128,9 +157,12 @@ def analyse(directory):
         if a['name'] not in peaks or not a['started'] or a['variant'] < 0:
             continue
         name = [n for n in order if marks[n] <= a['t']][-1]
-        wav = anchors[name] + (a['t'] - marks[name])
+        # the first phase is measured back from the marker at its end: the first seconds of a race are where the clock of the probe loses time against the recording
+        near = order[1] if name == order[0] and len(order) > 1 else name
+        wav = anchors[near] + (a['t'] - marks[near])
         variant_peak, durations = peaks[a['name']][0][a['variant']], peaks[a['name']][1][a['variant']]
-        seg = np.abs(x[int((wav - .15) * rate):int((wav + .55) * rate)])          # the play sounds somewhere in this window: the clock of the probe and the recording differ by up to 0.1 s, the plays are 0.75 s apart
+        # The right channel: a hit is equal on both sides, the loop that runs under it stands to the left and is 16 dB weaker here. On the left its peak adds up to 3 dB to the quietest hit, by chance (Sprint 6.5).
+        seg = np.abs(x[int((wav - .15) * rate):int((wav + .55) * rate), 1])          # the play sounds somewhere in this window: the clock of the probe and the recording differ by up to 0.1 s, the plays are 0.75 s apart
         measured = db(float(seg.max()))
         expected = variant_peak + 20 * math.log10(a['factor'])
         play = {'phase': name, 'sound': a['name'], 'variant': a['variant'], 'factor_db': round(20 * math.log10(a['factor']), 2), 'variant_peak_dbfs': round(variant_peak, 2), 'measured_dbfs': round(measured, 2), 'expected_dbfs': round(expected, 2), 'error_db': round(measured - expected, 2)}
@@ -163,13 +195,20 @@ def analyse(directory):
     c['restored']['ok'] = abs(c['restored']['loop_db']) <= .4 and abs(c['restored']['balance_db']) <= .4
     c['all_on'] = {'loop_db': loop_delta('all_on'), 'balance_db': ph['all_on']['balance_db']}
     c['all_on']['ok'] = abs(c['all_on']['loop_db'] - 20 * math.log10(.6)) <= .5 and abs(c['all_on']['balance_db']) <= .3
-    # the blend: the envelope of the loop around the mark of `engine_20` (0.6 -> 0.2) in 50 ms windows, nothing else sounds there
+    # the blend: the envelope of the loop around the mark of `engine_20` (0.6 -> 0.2) in 50 ms windows. Left minus right, because the marker before it (1.6 s long since 2026-12-23) still rings there and is equal on both
+    # sides: the difference holds the loop alone, which is placed to the left. Every window is divided by the same place of the loop two turns earlier, where the level stood still: the engine file itself swells by a tenth
+    # from window to window, and that is not the blend (Sprint 6.5).
+    turn = 2 * loop_turn(x[:, 0] - x[:, 1], rate, anchors['engine_20'] - 4, variant_peaks('engine_low')[1][0])
     t0 = anchors['engine_20']
+
+    def side(a):
+        seg = x[int(a * rate):int((a + .05) * rate), 0] - x[int(a * rate):int((a + .05) * rate), 1]
+        return float(np.sqrt((seg ** 2).mean())) if len(seg) else 0.0
+
     env = []
     for k in range(-2, 30):
         a = t0 + k * .05
-        seg = x[int(a * rate):int((a + .05) * rate)]
-        env.append(float(np.sqrt((seg ** 2).mean())) if len(seg) else 0.0)
+        env.append(side(a) / max(side(a - turn), 1e-9))
     env = np.array(env)
     start, end = float(env[:2].mean()), float(env[-8:].mean())
     norm = (env - end) / (start - end)

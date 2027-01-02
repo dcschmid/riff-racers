@@ -27,7 +27,7 @@ function M.update(self,dt)
         sys.exit(0);return
     end
     if self.soundtrack_case~=index then
-        self.soundtrack_case=index;self.soundtrack_checked=false;self.soundtrack_pause=false
+        self.soundtrack_case=index;self.soundtrack_checked=false;self.soundtrack_pause=false;self.soundtrack_final=false
         local profile=require("game.app.state").settings
         require("game.core.preferences.schema").set(profile,"audio.menu_music",c.scene~="podium" and c.scene~="champion")
         if c.track then
@@ -65,8 +65,12 @@ function M.update(self,dt)
         music.pause(false);music.duck(nil,"pit_service",false)
     end
     if local_time>4 and self.soundtrack_checked then
-        assert(music.state.current.handle.serial==self.soundtrack_serial,"idempotent event restarted song")
-        assert(not c.track or music.state.duck>.95,"pit release left music ducked")
+        -- the last lap of a track has a piece of its own since Sprint 4 (S4-28): that one change, once, is the expected one
+        local current=assert(music.state.current,"no song")
+        if c.track and current.id==c.track.."_final_lap" and not self.soundtrack_final then self.soundtrack_final=true;self.soundtrack_serial=current.handle.serial end
+        assert(current.handle.serial==self.soundtrack_serial,"idempotent event restarted song")
+        -- a pit service lets the music go with a time constant of 1 s (S4-34, mix_plan.lua), so 1.2 s after the release it is on its way up, not yet at 1 (the pit probe measures the way to 1)
+        assert(not c.track or local_time<4.8 or music.state.duck>.7,"pit release left music ducked")
     end
 end
 return M

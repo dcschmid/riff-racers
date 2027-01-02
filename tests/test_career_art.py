@@ -36,13 +36,21 @@ class CareerArt(unittest.TestCase):
         self.assertEqual(entries[0]["source"], str(path.relative_to(ROOT)))
         self.assertEqual(entries[0]["sha256"], hashlib.sha256(path.read_bytes()).hexdigest())
         atlas = (ROOT / "game/ui/championship/art.atlas").read_text()
-        self.assertEqual(len(art["outputs"]), 26)
+        self.assertEqual(len(art["outputs"]), 25)
         for name, expected in art["outputs"].items():
             with self.subTest(output=name):
                 self.assertEqual(hashlib.sha256((ROOT / name).read_bytes()).hexdigest(), expected)
                 if name.endswith(".png"):
                     self.assertIn('"/' + name + '"', atlas)
-
+        trophies = json.loads((ROOT / "assets/processed/ui/trophies.json").read_text())                 # docs/trophies.md: every track and the world, in three medals
+        tracks = [track["id"] for track in json.loads((ROOT / "game/content/tracks.json").read_text())]
+        names = {"assets/processed/ui/trophies/trophy-%s-%s.png" % (track, medal) for track in tracks for medal in ("gold", "silver", "bronze")}
+        names |= {"assets/processed/ui/trophies/trophy-metal_champion-%s.png" % medal for medal in ("gold", "silver", "bronze")}
+        self.assertEqual(set(trophies["outputs"]), names)
+        self.assertEqual(hashlib.sha256((ROOT / trophies["source"]).read_bytes()).hexdigest(), trophies["source_sha256"])
+        for name, expected in trophies["outputs"].items():
+            self.assertEqual(hashlib.sha256((ROOT / name).read_bytes()).hexdigest(), expected, name)
+            self.assertIn('"/' + name + '"', atlas)
 
         banner_path = ROOT / "assets/processed/ui/metal-career-banner.json"
         banner = json.loads(banner_path.read_text())

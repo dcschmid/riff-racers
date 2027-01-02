@@ -178,6 +178,42 @@ assert(starts==0 and total<motion.seconds(s,"seated_victory") and total>motion.s
 c,r=motion.step(s,DT,8,.5);assert(c=="steer_left" and r,"after the result the hands steer again: "..c)
 assert(motion.present_result(s,DT,"seated_victory")==nil,"a result that has played stays over")
 assert(motion.present_result(new(),DT,"drive_idle")==nil,"a calm finish just drives on")
+-- a cross-fade away from a pose that is not near the wheel is never cut short, except by a hit or a landing (the engine would drop the rest of that pose in one picture)
+s=new();run(s,1,0,0,{phase="countdown"});assert(s.clip=="seated_pre_race")
+local entered={}
+for i=1,40 do local cc,rr=motion.step(s,DT,i*.4,0,{phase="racing"});if rr then entered[#entered+1]={cc,i} end end
+assert(entered[1][1]=="drive_idle" and entered[2][1]=="accelerate" and (entered[2][2]-entered[1][2])*DT>=motion.BLEND.drive_idle-1e-9,"the hands reach the wheel before the driver leans into the start")
+s=new();run(s,.2,12,0);local v=12
+local function pull(steer,drift) v=v+.25;return motion.step(s,DT,v,steer,{drifting=drift}) end
+for _=1,30 do pull(0) end;assert(s.clip=="accelerate")
+local stood,at=s.clip,nil
+for i=1,20 do local cc=pull(-1,i>4);if cc=="steer_right" and not at then at=i elseif cc=="drift_right" then stood=i;break end end
+assert(at and type(stood)=="number" and (stood-at)*DT>=motion.BLEND.steer_right-1e-9 and (stood-at)*DT<motion.BLEND.steer_right+3*DT,"a drift right after the steering waits for the fade and no longer")
+s=new();run(s,.5,12,0);motion.step(s,DT,12,-1);motion.step(s,DT,12,-1);assert(s.clip=="steer_right");c=motion.step(s,DT,12,-1,{drifting=true});assert(c=="drift_right","from the neutral seat a drift does not wait: "..c)
+local seed,checked,hits=7,0,0
+local function dice(n) seed=(seed*16807)%2147483647;return seed%n end                      -- the same numbers in every Lua
+for _,id in ipairs(definitions.order) do
+    local d=definitions.driver(id)
+    local m=motion.new(d.motion_clips,d.clip_seconds,definitions.data.karts[d.fixed_kart].steer)
+    local speed,steer,boost,drift,air,left,away,clock=0,0,false,false,0,0,false,0
+    for i=1,24000 do
+        if dice(18)==0 then steer=({-1,0,0,1,.4})[dice(5)+1] end
+        if dice(40)==0 then drift=not drift and steer~=0 end;if dice(60)==0 then boost=not boost end
+        if dice(300)==0 then air=40 end;air=math.max(0,air-1)
+        speed=math.max(-3,math.min(30,speed+(dice(3)-1)*.35))
+        if dice(200)==0 then motion.kart_collision(m,5,dice(2)*2-1) elseif dice(200)==0 then motion.rival_bump(m,{kind="kart",other_id=2,impact_speed=6,severity=.5}) elseif dice(60)==0 then motion.react(m,{clip="react_nod"}) end
+        local before=m.clip
+        left=left-DT
+        local cc,rr=motion.step(m,DT,speed,steer,{phase=i<60 and "countdown" or "racing",grounded=air==0,boosted=boost,drifting=drift and air==0})
+        assert(not m.cursor or m.cursor>=0 and m.cursor<1)
+        if rr then
+            local forced=cc:find("^bump_") or cc=="jump_landing"
+            if away and left>1e-6 then if forced then hits=hits+1 else error(id..": "..before.." > "..cc.." cuts a cross-fade with "..left.." s left") end end
+            away=(away and left>1e-6) or not (before=="drive_idle" or before:find("^steer_") or before:find("^react_"));left=m.blend;checked=checked+1
+        else clock=clock+1 end
+    end
+end
+assert(checked>8000 and hits>20,"the random drive changes clips often enough: "..checked.." "..hits)
 -- fixed presentation clips restart only on change
 s=new();c,r=motion.present(s,"boost");assert(c=="boost" and r);c,r=motion.present(s,"boost");assert(not r)
 

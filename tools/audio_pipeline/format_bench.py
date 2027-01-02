@@ -27,6 +27,8 @@ import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / 'tools'))
+import defold_output  # noqa: E402
 BOB = ROOT / '.cache/defold/bob.jar'
 ENGINE = ROOT / 'build/engines/debug/combined/x86_64-linux/dmengine'
 MANIFEST = ROOT / 'docs/engineering/audio-sprint-4/audio-runtime-manifest.csv'
@@ -247,7 +249,7 @@ end
 
 
 def build(out):
-    result = subprocess.run(['java', '-jar', str(BOB), '--root', str(out), '--platform', 'x86_64-linux', '--variant', 'debug', '--archive', 'build'], cwd=out, capture_output=True, text=True)
+    result = subprocess.run(['java', '-jar', str(BOB), '--root', str(out), '--platform', 'x86_64-linux', '--variant', 'debug', 'build'], cwd=out, capture_output=True, text=True)
     (out / 'bob.log').write_text(result.stdout + result.stderr)
     if result.returncode:
         raise RuntimeError('bob failed, see %s/bob.log:\n%s' % (out, '\n'.join((result.stdout + result.stderr).splitlines()[-15:])))
@@ -342,14 +344,13 @@ def bench(out, only=None):
             skipped = ['opus_64k', 'opus_96k']
             prepare(folder, mode, skip=skipped)
             build(folder)
-        archive = folder / 'build/default/game.arcd'
         text, seconds = launch(folder, timeout=900 if mode.get('isolated') else 600 if mode.get('pairs') else (420 if mode['stream'] == 0 else 240))
         parsed = parse(text)
         analysis = analyse(folder, parsed) if parsed['done'] else None
         counts = {}
         for line in parsed['errors']:
             counts[re.sub(r'\d+', 'N', line)[:120]] = counts.get(re.sub(r'\d+', 'N', line)[:120], 0) + 1
-        results[name] = {'mode': mode, 'skipped_formats': skipped, 'archive_bytes': archive.stat().st_size, 'seconds': round(seconds, 1), 'done': parsed['done'],
+        results[name] = {'mode': mode, 'skipped_formats': skipped, 'archive_bytes': defold_output.size(folder / 'build/default'), 'seconds': round(seconds, 1), 'done': parsed['done'],
                          'error_kinds': counts, 'rt_items_played': len(parsed['rt']), 'start': parsed.get('start'), 'rt_begin': parsed.get('rt_begin'), 'rt_loaded': parsed.get('rt_loaded'),
                          'rt_done': parsed.get('rt_done'), 'rt_unloaded': parsed.get('rt_unloaded'), 'ladder_fail': parsed.get('ladder_fail', []), 'analysis': analysis}
         print('%s: done=%s, %.0f s, %d runtime items played, error kinds %s' % (name, parsed['done'], seconds, len(parsed['rt']), list(counts.values())), flush=True)

@@ -83,7 +83,7 @@ def facts(args):
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
     data = {'schema': 'rr-bench-ab/1', 'stamp': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()), 'engine': bl.ENGINE_BIN.as_posix(), 'engine_sha256': bl.sha256_file(bl.ENGINE_BIN),
-            'arms': {n: {'project': str(p), 'game_arcd_sha256': bl.sha256_file(p.parent / 'game.arcd'), 'game_projectc_sha256': bl.sha256_file(p)} for n, p in arms.items()},
+            'arms': {n: {'project': str(p), 'game_arcd_sha256': bl.defold_output.sha256(p.parent), 'game_projectc_sha256': bl.sha256_file(p)} for n, p in arms.items()},
             'machine': bl.machine_state()}
     (out / 'facts.json').write_text(json.dumps(data, indent=1))
     print(json.dumps({n: a['game_arcd_sha256'][:16] for n, a in data['arms'].items()}))

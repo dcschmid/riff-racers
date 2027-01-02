@@ -1,4 +1,4 @@
-"""Character-reaction clips and their data (docs/character-reactions.md): derived from the shipped idle clips, nothing else moves, loops close, drivers differ."""
+"""Character-reaction clips and their data (docs/character-reactions.md): derived from the shipped idle clips, the hands stay on the wheel, loops close, drivers differ."""
 import json
 import shutil
 import sys
@@ -21,6 +21,7 @@ SEATED = list(DATA['clips']['seated'].values())
 STANDING = list(DATA['clips']['standing'].values())
 ALL = SEATED + STANDING + [DATA['clips']['select']]
 HEAD_CHAIN = {'spine', 'chest', 'neck', 'head'}
+ARMS = {bone + side for bone in ('upper_arm', 'forearm', 'hand') for side in ('.L', '.R')}      # in the seat they make up for the turned chest
 
 
 def folder(driver):
@@ -68,14 +69,14 @@ class ShippedClips(unittest.TestCase):
                     self.assertEqual(out['type'], {'rotation': 'VEC4', 'weights': 'SCALAR'}.get(path, 'VEC3'))
                     self.assertEqual(out['count'], acc[anim['samplers'][channel['sampler']]['input']]['count'] * (targets if path == 'weights' else 1))
 
-    def test_only_the_head_chain_and_the_face_move(self):
+    def test_only_the_head_chain_the_face_and_in_the_seat_the_arms_move(self):
         for driver in DRIVERS:
             seated, standing = rc.Clip(folder(driver) / 'drive_idle.glb'), rc.Clip(folder(driver) / 'standing_idle.glb')
             for name in ALL:
                 clip = rc.Clip(folder(driver) / f'{name}.glb')
                 base = standing if name == 'select_idle' else (standing if name.startswith('podium') else seated).cyclic(clip.frames)
                 for joint, arr in clip.R.items():
-                    if joint in HEAD_CHAIN:
+                    if joint in HEAD_CHAIN or joint in ARMS and name in SEATED:
                         continue
                     self.assertLess(np.abs(arr - base.R[joint]).max(), 1e-5, f'{driver}/{name}: rotation of {joint} must be the base clip')
                 for joint, arr in clip.T.items():
@@ -112,8 +113,35 @@ class ShippedClips(unittest.TestCase):
                 base = rc.Clip(folder(driver) / 'drive_idle.glb').cyclic(clip.frames)
                 head_total = angle(clip.R['head'], base.R['head']).max()
                 self.assertLess(head_total, 48, f'{driver}/{name}: head {head_total:.0f} degrees')
-                for hand in ('hand.L', 'hand.R', 'forearm.L', 'forearm.R', 'upper_arm.L', 'upper_arm.R'):
-                    self.assertLess(np.abs(clip.R[hand] - base.R[hand]).max(), 1e-5, f'{driver}/{name}: the hands stay on the wheel ({hand})')
+
+    def test_the_hands_stay_on_the_wheel_while_the_chest_turns(self):
+        for driver in DRIVERS:
+            base_loop = rc.Clip(folder(driver) / 'drive_idle.glb')
+            for name in SEATED:
+                clip = rc.Clip(folder(driver) / f'{name}.glb')
+                base = base_loop.cyclic(clip.frames)
+                # on the keys and half way between them, where the engine interpolates every bone on its own
+                half = (clip.times[1:] + clip.times[:-1]) / 2
+                for moved, still, limit in ((clip, base, .5), (rc.Clip(folder(driver) / f'{name}.glb', half), rc.Clip(folder(driver) / 'drive_idle.glb', half), 1.0)):
+                    for side in ('.L', '.R'):
+                        way = lambda bone: 1000 * np.linalg.norm(moved.world_pos(bone + side) - still.world_pos(bone + side), axis=1).max()
+                        self.assertLess(way('hand'), limit, f'{driver}/{name}: millimetres of hand{side} from its grip')
+                        self.assertLess(angle(moved.world_rot('hand' + side), still.world_rot('hand' + side)).max(), .5, f'{driver}/{name}: hand{side} turns')
+                        self.assertLess(way('forearm'), 20, f'{driver}/{name}: the elbow{side} stays calm')
+                for joint in ARMS:
+                    self.assertLess(angle(clip.R[joint][1:], clip.R[joint][:-1]).max(), 5, f'{driver}/{name}: {joint} jerks')
+
+    def test_the_arms_bring_back_a_hand_that_the_chest_took_along(self):
+        base = rc.Clip(folder('mika_blaze') / 'drive_idle.glb').cyclic(12)
+        clip = rc.Clip(folder('mika_blaze') / 'drive_idle.glb').cyclic(12)
+        way = lambda: 1000 * np.linalg.norm(clip.world_pos('hand.L') - base.world_pos('hand.L'), axis=1).max()
+        rc.rotate_world(clip, 'chest', rc.rot3(rc.Axes(), np.linspace(0, 9, 12)))
+        self.assertGreater(way(), 20)
+        rc.hold_hands(clip, base)
+        self.assertLess(way(), .01)
+        rc.rotate_world(clip, 'chest', rc.rot3(rc.Axes(), np.full(12, 120.0)))
+        with self.assertRaisesRegex(ValueError, 'too short'):
+            rc.hold_hands(clip, base)
 
     def test_drivers_are_not_the_same_gesture(self):
         peak = {}

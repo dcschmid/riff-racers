@@ -6,6 +6,39 @@ Linux and Windows), `0.2.0-alpha.1` (2026-12-06, also macOS, untested on a Mac),
 `0.3.0-alpha.1` and `0.3.1-alpha.1` (both 2026-12-30) and `0.3.2-alpha` (2026-12-31). The Windows and
 macOS builds of the last three were never started.
 
+## Unreleased
+
+### Added
+
+- **Choose the renderer** in SETTINGS > GRAPHICS > RENDERER: AUTO, DIRECTX 12, VULKAN or OPENGL on Windows, AUTO, VULKAN or OPENGL on Linux, AUTO, METAL or OPENGL on macOS. The game restarts once.
+  If the choice does not start, the next launch returns to AUTO and the main menu says so.
+- New trophies for the Metal World: a golden chalice with horns, a crown of spikes and a burning fire for the champion, and an own trophy for each of the five tracks in gold, silver and bronze:
+  a horned amplifier (Iron Chorus), a saw blade with a skull (Razorline Riot), a gothic window with organ pipes (Cathedral Circuit), a war hammer (Thunderforge) and a shield of ice and fire (Frostfire Run).
+
+### Changed
+
+- The game now runs on Defold 1.14.2. The Windows version starts with DirectX 12 and changes to Vulkan or OpenGL by itself if that does not work. Not tested on real Windows yet.
+- Glowing lamps, flames and signs no longer flicker in small blocks on NVIDIA cards with Vulkan. Earlier versions did this too.
+- Less graphics memory: about 70 MB on Iron Chorus and 28 MB on Razorline Riot. Towers, stands, containers and garages that stand there many times are stored once. It looks the same.
+- Iron Chorus: the red bars of the loudspeaker walls no longer flicker in stripes when you drive past.
+- Drivers keep both hands on the steering wheel when they look to the side, nod or shake their head. Before, the hands slipped up to 3.4 cm off it.
+- All twelve drivers hold the steering wheel more naturally: fingers and thumbs close around it, wrists bend less and elbows swing out in tight corners. Jax Monroe's arm no longer goes through his vest.
+- Gestures look more natural: when Mika, Daniel or Tex hit the steering wheel in anger, the hand now really hits it. Raised fists are straight, hands no longer hang from bent wrists, Nia Solara's victory turn is less abrupt, and Daniel Stormforge's coat hangs down in a crouch.
+- Drivers look around, nod and shake their heads also in bends and during a boost, with both hands on the wheel. Before, they did so only on straights. The Riff Rewind shows it too. With REDUCED MOTION it stays as it was.
+- Closer to the original designs: Mika Blaze's kart has the black panel with the large bolt and grey exhausts with golden ends, Daniel Stormforge's emblem is a proper electric guitar between feathered wings, Luca Moretti's
+  headlights are clearly visible from the front, Imani Reed's nose is purple with a coral edge, and Rhythm Kaur's braid flies in the wind.
+- Winner ceremony: the trophy comes down into the champion's open hand, and the champion carries it up beside the head. Before, the cup went through hair, hats and sleeves. With REDUCED MOTION it appears in the hand.
+- Daniel Stormforge's front wheels follow the steering exactly (they were up to 0.8 degrees off), and on all karts small steering movements show on the front wheels exactly (up to 1.1 degrees off before).
+- The steering wheel turns back smoothly when a kart takes off, lands or brakes with the wheel turned. Before, it stuck for a moment and then jumped straight, and the hands with it.
+- The front wheels turn in the same picture as the steering wheel. They were one picture late.
+- Drivers no longer jump from one pose to the next when two movements follow each other quickly, for example at the race start (Nia Solara's hands), when braking out of a boost (Zoe Volt) or when a drift begins.
+- Driving backwards: the driver looks back, and the wheels turn backwards. Before, both showed driving forwards.
+- Luca Moretti keeps the yellow lenses of his glasses when the camera comes close to him in the kart.
+- On slow computers (below 60 pictures a second) karts no longer sink into a wall for a moment when they push against it (up to 14 cm at 30 pictures a second). At 60 pictures a second nothing changes.
+- Razorline Riot: the camera of the race intro no longer passes so close to the fence beside the pit wall.
+- macOS with Apple processors: a protection against a fault of the engine that can make the game slow for a whole session. Tested on Linux only, no Mac version was ever started by us.
+- `FEEDBACK.txt` says where a Mac keeps the log and the saves.
+
 ## 0.3.2-alpha — published 2026-12-31 (new track pictures)
 
 Packages, checks and open points: [docs/releases/0.3.2-alpha](docs/releases/0.3.2-alpha/README.md).

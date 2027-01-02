@@ -182,7 +182,9 @@ Removed on 2026-11-10 (placeholder clean-up, `docs/roster.md`): the processed me
 
 ## Championship and career UI art
 
-`riff-career-presentation` contains original transparent driver portraits and an original vector trophy (project original). Portraits use the canonical registered driver/placeholder meshes, rendered through live Blender MCP in isolated scenes; source GLBs and masters are unchanged. `assets/processed/ui/career-art.json` records identities, input/output checksums, framing, lighting and preview color conversion. The trophy source is `assets/processed/ui/career-trophy.svg`.
+`riff-career-presentation` contains original transparent driver portraits and a picture of the champion's trophy (project original). Portraits use the canonical registered driver/placeholder meshes, rendered through live Blender MCP in isolated scenes; source GLBs and masters are unchanged. `assets/processed/ui/career-art.json` records identities, input/output checksums, framing, lighting and preview color conversion. The trophy picture is a render of `riff-metal-trophies`.
+
+`riff-metal-trophies`: six original trophies for the Metal World, modelled directly in the live Blender session on 2027-01-01 (no generator, no library asset): the champion's trophy and one for each of the five tracks, each in gold, silver and bronze. Master `assets/blender/metal-trophies.blend`; outputs `assets/processed/presentation/metal-champion-trophy.glb` and the pictures in `assets/processed/ui/trophies/`, recipe and checksums in `assets/processed/ui/trophies.json`. They replace the vector trophy `career-trophy.svg`, which was removed. See `docs/trophies.md`.
 
 `riff-metal-career-key-art` is an original AI-assisted UI illustration, generated locally with MOSS SFT (model license Apache-2.0). Its full prompt, seed, model source, runtime fingerprint and image checksum are in `assets/processed/ui/metal-career-banner.json`. This illustration is menu artwork, not a rendering or modification of playable track geometry; model weights are not shipped.
 

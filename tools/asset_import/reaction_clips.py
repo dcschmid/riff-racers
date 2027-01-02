@@ -3,16 +3,16 @@
 
 Defold 1.14.1 plays exactly one model animation per model component, so a reaction cannot be layered on top of a driving clip at run time.
 The reaction therefore ships as a pre-combined clip: the driver's `drive_idle` (seated, hands on the wheel) or `standing_idle` (podium) with a
-short, eased overlay on the head, neck, chest and spine and on the face (the morph weights of brows, eyelids and mouth). Nothing else is touched: hands, arms,
-legs and pelvis are sampled from the base clip, the skeleton nodes are copied unchanged, so every clip passes
+short, eased overlay on the head, neck, chest and spine and on the face (the morph weights of brows, eyelids and mouth). In the seat the arms make up for the
+turned chest, so both hands stay on the steering wheel exactly where `drive_idle` has them. Nothing else is touched: fingers, legs and pelvis (standing: the arms
+too) are sampled from the base clip, the skeleton nodes are copied unchanged, so every clip passes
 `art_quality.check_driver_clips` and the engine blends it with the other clips of the same rig.
 
 Every gesture starts and ends at zero overlay, so the first frame is the base pose and the last frame is the base pose again.
 The numbers per driver live in game/content/foundation/reactions.json (`profiles.<id>.style`, `profiles.<id>.idle`): amplitude, snap (how fast the
 gesture bites), head-tilt habit, chest involvement, brow/mouth/eye emphasis and which brow lifts. The same file drives the run-time choice.
 
-The champion's trophy lift (`trophy_raise`, `trophy_hold`) is derived the same way: `standing_idle` with the right arm brought into the driver's own hero pose
-from `victory_podium`, the hand closed as around the wheel rim, and a smile.
+The champion's trophy lift (`trophy_raise`, `trophy_hold`) is derived the same way from `standing_idle`: trophy_lift.py.
 
     python3 tools/asset_import/forma_racers.py     # first: writes the approved clips
     python3 tools/asset_import/reaction_clips.py [--driver mika_blaze]
@@ -34,6 +34,7 @@ from forma_racers import FPS, REST, Source, sample  # noqa: E402
 
 DATA = ROOT / 'game/content/foundation/reactions.json'
 TARGETS = ROOT / 'assets/forma-racers.json'
+RACERS = ROOT / 'game/content/racers.json'
 
 # ----------------------------------------------------------------------------------------------------------------------------------------------
 # quaternions (x, y, z, w), arrays of shape (F, 4)
@@ -148,7 +149,8 @@ class Clip:
 def write_clip(path, clip, targets):
     motion = {(clip.index[b], kind): values[b] for kind, values in (('translation', clip.T), ('rotation', clip.R), ('scale', clip.S)) for b in clip.bones}
     motion[(clip.index['face'], 'weights')] = clip.W
-    forma_racers.write_clip(Path(path), clip.nodes, motion, clip.times, targets)
+    needed = {(clip.index[b], kind) for b, kind in clip.tracks if kind != 'weights' and b in clip.bones}         # every clip of the driver carries the tracks its base loop carries
+    forma_racers.write_clip(Path(path), clip.nodes, motion, clip.times, targets, needed)
 
 
 # ----------------------------------------------------------------------------------------------------------------------------------------------
@@ -281,6 +283,46 @@ def rot3(axes, yaw=0.0, pitch=0.0, roll_left=0.0):
     return q
 
 
+def turn(axis, angle):
+    """Rotation by `angle` (F,) radians about the axes (F,3)."""
+    axis = axis / np.maximum(np.linalg.norm(axis, axis=-1, keepdims=True), 1e-9)
+    return np.concatenate([axis * np.sin(angle / 2)[:, None], np.cos(angle / 2)[:, None]], axis=-1)
+
+
+def between(a, b):
+    """Angle (F,) in radians between the vectors a and b (F,3)."""
+    return np.arctan2(np.linalg.norm(np.cross(a, b), axis=-1), np.sum(a * b, axis=-1))
+
+
+def place_hand(clip, side, wrist, grip, elbow):
+    """Brings the hand of one arm to the place `wrist` (F,3) and the world rotation `grip` (F,4). The fingers follow the hand."""
+    place_limb(clip, ('upper_arm' + side, 'forearm' + side, 'hand' + side), wrist, grip, elbow)
+
+
+def place_limb(clip, bones, wrist, grip, elbow):
+    """The same for any limb of three bones (arm or leg): the elbow bends to the new distance, the upper arm swings the wrist onto its place with the elbow as close as
+    possible to the point `elbow`."""
+    upper, fore, hand = bones
+    shoulder, joint, now = clip.world_pos(upper), clip.world_pos(fore), clip.world_pos(hand)
+    a, b, reach = (np.linalg.norm(v, axis=-1) for v in (joint - shoulder, now - joint, wrist - shoulder))
+    if np.any(reach > a + b) or np.any(reach < np.abs(a - b)):
+        raise ValueError(f'the limb is too short to get there: {upper}, {max((reach - a - b).max(), (np.abs(a - b) - reach).max()) * 1000:.0f} mm')
+    bend = np.pi - np.arccos(np.clip((a * a + b * b - reach * reach) / (2 * a * b), -1, 1))      # 0 = a straight arm
+    rotate_world(clip, fore, turn(np.cross(joint - shoulder, now - joint), bend - between(joint - shoulder, now - joint)))
+    now = clip.world_pos(hand)
+    rotate_world(clip, upper, turn(np.cross(now - shoulder, wrist - shoulder), between(now - shoulder, wrist - shoulder)))
+    line = (wrist - shoulder) / reach[:, None]                                                    # the elbow may still turn about the line shoulder - wrist
+    off = [v - np.sum(v * line, axis=-1, keepdims=True) * line for v in (clip.world_pos(fore) - shoulder, elbow - shoulder)]
+    rotate_world(clip, upper, turn(line, between(*off) * np.sign(np.sum(np.cross(*off) * line, axis=-1))))
+    clip.R[hand] = qcontinuous(qmul(qconj(clip.parent_world_rot(hand)), grip))
+
+
+def hold_hands(clip, base):
+    """Brings both hands back to where `base` has them after spine and chest have turned, with the elbows as close as possible to where they were."""
+    for side in ('.L', '.R'):
+        place_hand(clip, side, base.world_pos('hand' + side), base.world_rot('hand' + side), base.world_pos('forearm' + side))
+
+
 def add_face(clip, targets, name, value):
     clip.W[:, targets.index(name)] = np.clip(clip.W[:, targets.index(name)] + value, 0, 1)
 
@@ -316,65 +358,15 @@ def apply_overlay(clip, axes, ch, style, targets, frames):
     add_face(clip, targets, 'mouth_open', get('open') * m * .6)
 
 
-# ----------------------------------------------------------------------------------------------------------------------------------------------
-# the champion's trophy
-
-RAISE_FRAMES, ARM = 180, ('clavicle.R', 'upper_arm.R', 'forearm.R', 'hand.R')
-LIFT_OUTWARD = .30                                # how far the straightened arm leans out, per unit up
-HAND_ABOVE_HEAD = .16                             # metres the raised hand stands above the head joint
-HAND_BESIDE_HEAD = .22                            # and beside it, so the forearm leaves the face free
-
-
 def smooth(t, start, end):
     k = np.clip((t - start) / (end - start), 0, 1)
     return k * k * k * (k * (6 * k - 15) + 10)
 
 
 def toward(a, b, k):
-    """Per-frame rotation from `a` (F,4) to the fixed `b` (4,) by `k` (F,): normalised, along the short way."""
+    """Per-frame rotation from `a` (F,4) to `b` (4,) or (F,4) by `k` (F,): normalised, along the short way."""
     b = np.where(np.sum(a * b, axis=1, keepdims=True) < 0, -b, b)
     return qcontinuous(a * (1 - k[:, None]) + b * k[:, None])
-
-
-def trophy_clips(folder, targets):
-    standing, hero, seat = Clip(folder / 'standing_idle.glb'), Clip(folder / 'victory_podium.glb'), Clip(folder / 'drive_idle.glb')
-    raised = standing.cyclic(RAISE_FRAMES)
-    # the loop goes on where the raise ends, for one full turn of the idle
-    start = (RAISE_FRAMES - 1) / FPS
-    count = int(math.floor(standing.length * FPS + 1e-4)) + 1
-    grid = np.arange(count) / FPS
-    if standing.length - grid[-1] > 1e-4:
-        grid = np.append(grid, standing.length)
-    hold = standing.cyclic(count)
-    hold.resample((start + grid) % standing.length)
-    hold.times = grid
-    axes = Axes()
-    for clip, t in ((raised, raised.times), (hold, start + grid)):
-        for bone, begin, end in (('clavicle.R', .8, 2.7), ('upper_arm.R', .8, 2.9), ('forearm.R', 1.0, 3.2), ('hand.R', 1.0, 3.2)):
-            clip.R[bone] = toward(clip.R[bone], hero.R[bone][-1], smooth(t, begin, end))
-        for bone in clip.bones:
-            if bone.endswith('.R') and bone.split('_')[0] in ('index', 'middle', 'ring', 'pinky', 'thumb'):
-                clip.R[bone] = toward(clip.R[bone], seat.R[bone][0], smooth(t, .2, .9))
-        # a hero pose that is not a raised arm is lifted further: upper arm and forearm turn in small steps toward up and a little outward (the short arms of
-        # these figures would otherwise hold the cup in front of the face), until the hand stands above and beside the head or the arm is straight
-        lifted, aim = smooth(t, .8, 2.9), axes.up - LIFT_OUTWARD * axes.left
-        for step in range(60):
-            hand = (clip.world_pos('hand.R') - clip.world_pos('head'))[-1]
-            if hand[1] >= HAND_ABOVE_HEAD and -float(hand @ axes.left) >= HAND_BESIDE_HEAD:
-                break
-            bone, tip = (('upper_arm.R', 'forearm.R'), ('forearm.R', 'hand.R'), ('clavicle.R', 'upper_arm.R'))[step % 3 if step < 9 else step % 2]
-            along = (clip.world_pos(tip) - clip.world_pos(bone))[-1]
-            axis = np.cross(along, aim)
-            left = math.degrees(math.atan2(np.linalg.norm(axis), float(np.dot(along, aim))))
-            rotate_world(clip, bone, qaxis(axis / max(np.linalg.norm(axis), 1e-6), min(6.0, left) * lifted))
-        joy = smooth(t, 1.2, 2.8)
-        add_face(clip, targets, 'smile', .8 * joy)
-        add_face(clip, targets, 'eyes_happy', .45 * joy)
-        for name in ('corr_elbow_R', 'corr_grip_R', 'corr_grip_free_R'):
-            if name in targets:
-                k = targets.index(name)
-                clip.W[:, k] += (hero.W[-1, k] - clip.W[:, k]) * smooth(t, 1.0, 3.2)
-    return {'trophy_raise': raised, 'trophy_hold': hold}
 
 
 # ----------------------------------------------------------------------------------------------------------------------------------------------
@@ -382,7 +374,8 @@ def trophy_clips(folder, targets):
 def build_driver(driver_id, data, source_dir, out_dir, trophy_dir=None):
     profile = data['profiles'][driver_id]
     style, clips = profile['style'], data['clips']
-    targets = json.loads(TARGETS.read_text())['racers'][driver_id]['targets']
+    racer = json.loads(TARGETS.read_text())['racers'][driver_id]
+    targets = racer['targets']
     seated, standing = Clip(source_dir / 'drive_idle.glb'), Clip(source_dir / 'standing_idle.glb')
     written, axes = {}, Axes()
     for base, names in ((seated, clips['seated']), (standing, clips['standing'])):
@@ -392,6 +385,8 @@ def build_driver(driver_id, data, source_dir, out_dir, trophy_dir=None):
             clip = base.cyclic(frames)
             spec = gesture(kind, 1.0 if base is standing else 0.0, side or 'left')
             apply_overlay(clip, axes, {c: curve(keys, frames, style['snap']) for c, keys in spec.items()}, style, targets, frames)
+            if base is seated:
+                hold_hands(clip, base.cyclic(frames))
             written[name] = clip
     idle_spec = profile['idle']
     idle = Clip(source_dir / 'standing_idle.glb')            # one full turn of the base loop, on its own keys
@@ -400,9 +395,12 @@ def build_driver(driver_id, data, source_dir, out_dir, trophy_dir=None):
     for name, clip in written.items():
         write_clip(out_dir / f'{name}.glb', clip, len(targets))
     if trophy_dir:
-        for name, clip in trophy_clips(source_dir, targets).items():
+        from trophy_lift import open_hand, trophy_clips                          # it builds on this module
+        hand = open_hand(Source(out_dir.parent / f'{out_dir.name.removesuffix("-animations")}.glb'), standing, driver_id)
+        for name, clip in trophy_clips(source_dir, targets, hand, driver_id).items():
             write_clip(trophy_dir / f'{name}.glb', clip, len(targets))
             written[name] = clip
+        written['trophy_hand'] = hand['rest']
     return written
 
 
@@ -410,14 +408,16 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     parser.add_argument('--driver', action='append', help='driver id (default: all twelve)')
     args = parser.parse_args()
-    data = json.loads(DATA.read_text())
+    data, racers = json.loads(DATA.read_text()), json.loads(RACERS.read_text())
     for driver_id in args.driver or list(data['profiles']):
         slug = driver_id.replace('_', '-')
         folder = ROOT / 'assets/processed/drivers' / f'{slug}-animations'
         written = build_driver(driver_id, data, folder, folder, ROOT / 'assets/processed/presentation' / slug)
+        racers['driver_assets'][driver_id]['trophy_hand'] = written.pop('trophy_hand')
         lift = written['trophy_raise']
         above = lift.world_pos('hand.R')[:, 1] - lift.world_pos('head')[:, 1]
         print(f'{driver_id}: {len(written)} clips, cup {above[-1]:.2f} m above the head joint, raised by {lift.world_pos("hand.R")[-1, 1] - lift.world_pos("hand.R")[0, 1]:.2f} m')
+    RACERS.write_text(json.dumps(racers, indent=2) + '\n')
 
 
 if __name__ == '__main__':

@@ -1,7 +1,7 @@
 # Project instructions
 
 Read `docs/qwen-rules.md` and the relevant architecture section before changing systems.
-Defold 1.14.1, Lua, custom arcade handling, built-in Bullet 3D. No additional game engine.
+Defold 1.14.2, Lua, custom arcade handling, built-in Bullet 3D. No additional game engine.
 Never modify `assets/source`. Register legal assets and preserve license/source checksums.
 Edit track JSON; rebuild assets before claiming geometry/collision consistency.
 The game is called **Riffcharged Racing** in public (short: Riffcharged; before 0.3.0: Riff Racers). Internal names keep `riff_racers`:
@@ -14,10 +14,10 @@ Blender work: read `docs/blender-mcp.md` first. The only Blender surface is MCP 
 Defold MCP (server `defold`, `127.0.0.1:9810`, setup and caveats in `docs/defold-mcp.md`; start it with
 `tools/defold-mcp/start.sh`): for Defold API/engine behavior, project settings, collection/game object/script/GUI/atlas
 structure, dependencies, builds and structured build errors, runtime logs, running-engine state, hot reload and profiler,
-check the MCP and the real project instead of model memory (`defold_api_search`/`defold_api_doc` give the 1.14.1 reference).
-Ordinary file edits stay ordinary edits. Always pass `version: "1.14.1"` (the tool default is `stable`). Iterate with
-`defold_build {archive:true}` then `defold_run {build_first:false, extra_engine_args:["--config=display.fullscreen=0","--config=sound.device=null"]}`;
-after edits stop, rebuild, rerun: `defold_hot_reload` reports success but a game started from the archive ignores edits.
+check the MCP and the real project instead of model memory (`defold_api_search`/`defold_api_doc` give the 1.14.2 reference).
+Ordinary file edits stay ordinary edits. Always pass `version: "1.14.2"` (the tool default is `stable`). Iterate with
+`defold_build` then `defold_run {build_first:false, extra_engine_args:["--config=display.fullscreen=0","--config=sound.device=null"]}`;
+after edits stop, rebuild, rerun (hot reload needs a free service port, `docs/defold-mcp.md`). Builds are loose files since 1.14.2; only a bundle has an archive, and an old `game.dmanifest` in `build/default` breaks the game (`./tools/defold build` removes it, the MCP does not).
 `defold_clean` (deletes `build/`) and `defold_bundle` are disabled; ask before `game.project` or dependency changes.
 `./tools/validate` and `./tools/defold` stay authoritative; never run them concurrently with an MCP build.
 See `docs/handoff.md` for safe Qwen tasks and tasks requiring stronger-model judgment.

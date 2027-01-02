@@ -1,0 +1,166 @@
+{
+  "purpose": "Pictures of the trophies for the menus: one trophy for every track in gold, silver and bronze, and the champion's trophy of the Metal World",
+  "license": "LicenseRef-Project-Original",
+  "source": "assets/blender/metal-trophies.blend",
+  "source_sha256": "6ce5a6d2974dcf58d30e5039f782cb4346252a2d5e08f530f01ada2cb4f81392",
+  "render": {
+    "date": "2027-01-01",
+    "blender": "5.3.0",
+    "engine": "BLENDER_EEVEE",
+    "samples": 64,
+    "transparent": true,
+    "view_transform": "Standard",
+    "exposure": 0.05,
+    "size": "384 x 384, tracks and counters scaled to 256 x 256 (Lanczos)",
+    "world_color": [
+      0.2,
+      0.2,
+      0.26
+    ],
+    "world_strength": 1.3,
+    "camera": {
+      "type": "ORTHO",
+      "direction": "13 degrees from the left, 7 degrees from above",
+      "centre": [
+        0,
+        0,
+        0.19
+      ],
+      "scale": {
+        "metal_champion": 0.7,
+        "tracks": 0.665
+      }
+    },
+    "lights": {
+      "key": {
+        "location": [
+          -1.1,
+          -1.5,
+          1.5
+        ],
+        "energy": 50,
+        "color": [
+          1,
+          0.95,
+          0.86
+        ],
+        "size": 0.9
+      },
+      "fill": {
+        "location": [
+          1.7,
+          -1.3,
+          0.2
+        ],
+        "energy": 22,
+        "color": [
+          0.72,
+          0.8,
+          1
+        ],
+        "size": 1.2
+      },
+      "rim": {
+        "location": [
+          0.8,
+          1.5,
+          1.2
+        ],
+        "energy": 55,
+        "color": [
+          0.9,
+          0.92,
+          1
+        ],
+        "size": 0.7
+      },
+      "under": {
+        "location": [
+          0,
+          -1.2,
+          -1
+        ],
+        "energy": 7,
+        "color": [
+          1,
+          0.7,
+          0.5
+        ],
+        "size": 1
+      }
+    }
+  },
+  "medal_colours": {
+    "gold": [
+      [
+        1,
+        0.78,
+        0.26
+      ],
+      [
+        1,
+        0.9,
+        0.48
+      ],
+      [
+        0.84,
+        0.5,
+        0.1
+      ]
+    ],
+    "silver": [
+      [
+        0.74,
+        0.81,
+        0.93
+      ],
+      [
+        0.95,
+        0.97,
+        1
+      ],
+      [
+        0.44,
+        0.51,
+        0.66
+      ]
+    ],
+    "bronze": [
+      [
+        0.84,
+        0.46,
+        0.23
+      ],
+      [
+        1,
+        0.66,
+        0.4
+      ],
+      [
+        0.5,
+        0.24,
+        0.12
+      ]
+    ]
+  },
+  "outputs": {
+    "assets/processed/ui/trophies/trophy-metal_champion-gold.png": "ee86f83cece613b85a734950c269dd332cd89ff75dbd85df8a03c30687cde0a2",
+    "assets/processed/ui/trophies/trophy-metal_champion-silver.png": "fccfc959d4371ea3e5fc4e7d6e220a4e6f03aee677c4edfa28b81e89dd122b9d",
+    "assets/processed/ui/trophies/trophy-metal_champion-bronze.png": "9527bb55bae3a9c65481f4b0f62cc6d7b45dcf61e95fc9eb0dcc3f30208d76c9",
+    "assets/processed/ui/trophies/trophy-iron_chorus-gold.png": "cb998d9974125a398fc87c3dafcd1d53df7b23609c3f9019a86b7a5bedf84677",
+    "assets/processed/ui/trophies/trophy-iron_chorus-silver.png": "230001e40c4dfea5fdc6a04553a4ce1ab548aa723f4e518b291df4f992c85d1e",
+    "assets/processed/ui/trophies/trophy-iron_chorus-bronze.png": "91c9cad0f15ad45d29d0227de0ad3db5d97437ebdb3d5abd2e7c7249057d806c",
+    "assets/processed/ui/trophies/trophy-razorline_riot-gold.png": "ba072339b1dae91464bc6ea68567c16601d7cda8f0ec141e07413fe647f08437",
+    "assets/processed/ui/trophies/trophy-razorline_riot-silver.png": "df4fb34d606322a9617cfd21f72703a9c597a07f9c5dfa942b4665625f7f6bce",
+    "assets/processed/ui/trophies/trophy-razorline_riot-bronze.png": "40a77aa011ec757491b49ff86d272e370989b3e1349d3a76a11f3a1e752f93dc",
+    "assets/processed/ui/trophies/trophy-cathedral_of_ash-gold.png": "41dbf34b5e589fbf96a6212ec38121ea5c77886d551149c08d7cf8d080865e9e",
+    "assets/processed/ui/trophies/trophy-cathedral_of_ash-silver.png": "79261986722c17ccf029110e23e595e3c770e71444d57f17f37472048e87b4d7",
+    "assets/processed/ui/trophies/trophy-cathedral_of_ash-bronze.png": "c756f583c9cc4cb49d1c670f1bdbcce0b8a4e3be3aa95cfc573195e32e29eab2",
+    "assets/processed/ui/trophies/trophy-machine_reign-gold.png": "f4a141216b3d098b2f0d991f5482b9a38f739511a526ebfaa42848fb87b346eb",
+    "assets/processed/ui/trophies/trophy-machine_reign-silver.png": "9f4aaacf3f6f53d291f3f4f0eb0efc96e7f2da0f009545a3e379bd3fa257fdbf",
+    "assets/processed/ui/trophies/trophy-machine_reign-bronze.png": "0e8af49408bbb7cba202423fc790033f80ad70eddc9f4c78a1debaa7fc78dfde",
+    "assets/processed/ui/trophies/trophy-frostfire_run-gold.png": "2032d82a7a09d78765e590b2dc6986cdbf3bcce7b7b920f106cd0c4f94407075",
+    "assets/processed/ui/trophies/trophy-frostfire_run-silver.png": "9ef8ecab46239e370a0da412eff5a078b74372d06046a032759a3a3f978cff83",
+    "assets/processed/ui/trophies/trophy-frostfire_run-bronze.png": "c8c7b8d9e7787a1005952571a759294f42c86e497cd75598ef347d600814af68"
+  }
+}

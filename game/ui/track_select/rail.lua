@@ -45,8 +45,8 @@ function M.build(self,m,selected,new_id)
         end
         -- state icon, bottom right (the lock of a locked tile already sits in the middle)
         if not row.locked then
-            view.box(self,x+w/2-19,y-h/2+19,34,30,DARK)
-            if row.trophy then icons.trophy(self,x+w/2-19,y-h/2+19,28,row.trophy)
+            view.box(self,x+w/2-19,y-h/2+19,34,34,DARK)
+            if row.trophy then icons.trophy(self,x+w/2-19,y-h/2+19,34,row.trophy,row.track.id)
             else icons.diamond(self,x+w/2-19,y-h/2+19,22,T.cyan) end
         end
         -- the name under the tile, centred on it

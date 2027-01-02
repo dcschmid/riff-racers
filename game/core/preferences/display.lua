@@ -4,10 +4,12 @@
 -- arguments: "equivalent to starting the engine with the same arguments". game.project starts desktop
 -- builds fullscreen (borderless, Defold 1.13.1+), so a first launch is fullscreen without any restart.
 -- A saved WINDOWED choice is applied by one early restart; a change in Settings does the same on request.
+-- The player's choice of the graphics interface (renderer.lua) uses the same restart.
 -- The reboot accepts only six arguments: the display mode and loop guard always, then the graphics adapter, the
 -- standalone launcher session, the status file, the save profile name and the development project file in that priority.
 local schema=require "game.core.preferences.schema"
 local wm=require "game.core.preferences.wm_fullscreen"
+local renderer=require "game.core.preferences.renderer"
 local M={pending=false,render_cap=1,wm=wm}
 local function config(key,default) return sys.get_config_string(key,default) end
 function M.supported()
@@ -31,7 +33,7 @@ function M.arguments(profile)
     -- `reboot` starts the engine with ONLY these arguments (at most six), so everything the process needs again is repeated here, in priority order.
     local args={"--config=display.fullscreen="..(M.wanted_fullscreen(profile) and "1" or "0"),"--config=racing.display_applied=1"}
     local function add(arg) if #args<6 then args[#args+1]=arg end end
-    local family=(graphics and graphics.get_adapter_info and (graphics.get_adapter_info() or {}).family) or nil
+    local family=renderer.argument(profile)
     if family and family~="" then add("--graphics-adapter="..family) end
     local token,directory=config("launcher.session_token",""),config("launcher.session_dir","")
     if token~="" and directory~="" and #args<=4 then add("--config=launcher.session_token="..token);add("--config=launcher.session_dir="..directory) end
@@ -141,6 +143,7 @@ function M.wm_probe(profile)
     return true
 end
 function M.restart(profile)
+    if not renderer.arm(profile) then return false end
     local args=M.arguments(profile)
     local message={}
     for i,arg in ipairs(args) do message["arg"..i]=arg end
@@ -148,15 +151,20 @@ function M.restart(profile)
     msg.post("@system:","reboot",message)
     return args
 end
+-- Called once at start-up after the profile is loaded, before `sync`: a renderer choice that did not start goes back to AUTO.
+-- True when the profile has to be saved.
+function M.start(profile)
+    if not M.supported() or not M.sync_enabled() then return false end
+    return renderer.start(profile,config("racing.display_applied","0")=="1")
+end
 -- Called once at start-up after the profile is loaded; true when a restart was requested.
 function M.sync(profile)
     if require("game.core.build_info").is_development() then
         print(string.format("RIFF_DISPLAY running_fullscreen=%s wanted=%s applied=%s",tostring(M.running_fullscreen()),tostring(M.wanted_fullscreen(profile)),config("racing.display_applied","0")))
     end
-    if not M.supported() or not M.sync_enabled() or not M.mismatch(profile) then return false end
+    if not M.supported() or not M.sync_enabled() or not (M.mismatch(profile) or renderer.mismatch(profile)) then return false end
     if config("racing.display_applied","0")=="1" then return false end -- never loop if the request cannot be honoured
     if config("racing.project_arg","")=="" and require("game.core.build_info").is_development() then return false end
-    M.restart(profile)
-    return true
+    return M.restart(profile)~=false
 end
 return M

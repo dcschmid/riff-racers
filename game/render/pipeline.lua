@@ -12,10 +12,17 @@ local function target(name,width,height,format,depth,samples)
         u_wrap=graphics.TEXTURE_WRAP_CLAMP_TO_EDGE,v_wrap=graphics.TEXTURE_WRAP_CLAMP_TO_EDGE}
     local params={[graphics.BUFFER_TYPE_COLOR0_BIT]=color}
     if samples and samples>1 then params.sample_count=samples end
-    if depth then params[graphics.BUFFER_TYPE_DEPTH_BIT]={format=graphics.TEXTURE_FORMAT_DEPTH,width=width,height=height} end
+    if depth then params[graphics.BUFFER_TYPE_DEPTH_BIT]={format=graphics.TEXTURE_FORMAT_DEPTH,width=width,height=height,flags=depth=="readable" and render.TEXTURE_BIT or nil} end
     local ok,handle=pcall(render.render_target,params)       -- Defold 1.13.2 signature
     if not ok then ok,handle=pcall(render.render_target,name,params) end -- older (name, params) form
     return ok and handle or nil
+end
+-- A target that the next pass reads at once. On Vulkan Defold 1.14.2 makes that pass wait only when the target has a readable depth buffer
+-- (CreateRenderPass in graphics_vulkan_device.cpp). Without it the blur reads tiles that are still being written: every glow flickers on NVIDIA.
+-- Nothing ever uses this depth. To be removed when Defold orders targets without depth as well.
+local function chain_target(name,width,height,format)
+    local vulkan=(diagnostics.info or {}).family=="vulkan"
+    return vulkan and target(name,width,height,format,"readable") or target(name,width,height,format,false)
 end
 local function release(pipe)
     for _,key in ipairs({"scene","bloom_a","bloom_b"}) do
@@ -57,21 +64,25 @@ function M.prepare(pipe,width,height,q)
             pipe.failed=true;pipe.active=false;return width,height,false
         end
         pipe.scene=target("riff_scene",width,height,format,true,samples)
-        if not pipe.scene and samples>1 then pipe.scene=target("riff_scene",width,height,format,true,1);samples=1 end
+        if not pipe.scene and samples>1 then pipe.scene=target("riff_scene",width,height,format,true,1) end
         if not pipe.scene then
             print("RIFF_GRAPHICS_WARNING scene render target unavailable; using direct world rendering")
             pipe.failed=true;pipe.active=false;return width,height,false
         end
-        pipe.width,pipe.height,pipe.hdr,pipe.samples=width,height,hdr,samples
+        pipe.width,pipe.height,pipe.hdr,pipe.samples=width,height,hdr,samples        -- `samples` as asked for: a driver that only gave a plain target is not asked again every frame
         pipe.bloom_level=nil
     end
     if level>0 and pipe.bloom_level~=level then
         for _,key in ipairs({"bloom_a","bloom_b"}) do if pipe[key] then render.delete_render_target(pipe[key]);pipe[key]=nil end end
         local bw,bh=bloom_size(width,height,level)
-        pipe.bloom_a=target("riff_bloom_a",bw,bh,format,false);pipe.bloom_b=target("riff_bloom_b",bw,bh,format,false)
+        pipe.bloom_a=chain_target("riff_bloom_a",bw,bh,format);pipe.bloom_b=chain_target("riff_bloom_b",bw,bh,format)
         pipe.bloom_w,pipe.bloom_h,pipe.bloom_level=bw,bh,level
-        if not (pipe.bloom_a and pipe.bloom_b) then pipe.bloom_level=nil;level=0 end
+        if not (pipe.bloom_a and pipe.bloom_b) then
+            print("RIFF_GRAPHICS_WARNING bloom targets unavailable; no bloom until the window or the quality changes")
+            for _,key in ipairs({"bloom_a","bloom_b"}) do if pipe[key] then render.delete_render_target(pipe[key]);pipe[key]=nil end end
+        end
     end
+    if not pipe.bloom_a then level=0 end
     pipe.active,pipe.hdr_active,pipe.bloom_active=true,hdr,level
     pipe.scene_width=math.max(1,math.floor(width*scale+.5));pipe.scene_height=math.max(2,math.floor(height*scale+.5))
     return pipe.scene_width,pipe.scene_height,true

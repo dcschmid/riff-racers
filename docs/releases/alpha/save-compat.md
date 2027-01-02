@@ -11,7 +11,7 @@ Quelle der Wahrheit ist der Code (`game/core/progression/{profile,storage,migrat
 | Upgrade-Sicherung `preferences.migration-backup` | daneben | daneben | wie oben | **vor** jeder Migration (die alte Datei) |
 | Beschädigte Datei `preferences.damaged-<Unix-Zeit>` | daneben | daneben | Rohbytes | nur durch RESTORE BACKUP |
 | Behaltene Dateien `preferences.kept-<Unix-Zeit>` (und `.backup.kept-…`, `.migration-backup.kept-…`) | daneben | daneben | wie das Original, **umbenannt, nicht kopiert** | nur durch NEW PROFILE |
-| Rewind-Highlights `rewind-v1-<Platz>.json` | `~/.local/share/riff-racers/` (**Bindestrich**, anderer Ordner!) | `%APPDATA%\\riff-racers\\` (nicht gemessen) | JSON, `.json.staging` und Umbenennen | `rewind/storage.lua` |
+| Rewind-Highlights `rewind-v1-<Platz>.json` | `~/.local/share/riff-racers/` (**Bindestrich**, anderer Ordner!) | `%APPDATA%\\riff-racers\\` (nicht gemessen) | JSON, `.json.tmp` und Umbenennen | `rewind/storage.lua` |
 | Temporäre Dateien `<Name>.defoldtmp_<id>_<n>` | im Profilordner | im Profilordner | — | `sys.save` während des Schreibens; bleiben nur nach einem Abbruch liegen |
 | Protokolle | `~/.local/state/riff_racers/startup.*/` | `log.txt` **neben `RiffRacers.exe`** (Installationsordner, keine Nutzerdaten) | Text | Start-Skript / `write_log_file` |
 | Nur Entwicklung | `riff_racers_dev`, `racing.preferences`-Dateien | | | nicht im Spielerbetrieb |
@@ -54,7 +54,7 @@ Jeder Schritt ergänzt fehlende Felder mit Standardwerten und erhöht `version` 
 
 `profile.save`: zuerst `preferences`, danach `preferences.backup`. Jeder Schreibaufruf ist `pcall(sys.save, …)` und prüft den **Rückgabewert** (Fehler, `false` und `nil` sind alle ein Fehlschlag): `pending` bleibt gesetzt, die Einstellungen zeigen „NOT SAVED“ mit RETRY SAVE, die Auswahl gilt im Speicher weiter. Schlägt nur die Kopie fehl, ist das eine Warnung, kein Verlust.
 
-**Atomarität: gemessen, nicht angenommen.** Mit inotify auf dem Profilordner (`tools/release/watch_dir.py`) während die Engine speichert (Linux, Defold 1.14.1): jede Datei entsteht als `<Name>.defoldtmp_<id>_<n>` (CREATE, MODIFY, CLOSE_WRITE) und wird dann auf den Zielnamen **umbenannt** (MOVED_FROM → MOVED_TO). Das ist Temp-Datei plus Rename. Der Kommentar „atomic in pinned Defold“ in `storage.lua` stimmte also für Linux, war aber unbelegt. **Nicht belegt:** Dauerhaftigkeit bei Stromausfall (kein fsync gemessen) und **jedes Verhalten unter Windows**. Deshalb gilt die Wiederherstellungskette (Kopie → Upgrade-Sicherung) auch für eine zerrissene Datei.
+**Atomarität: gemessen, nicht angenommen.** Mit inotify auf dem Profilordner (`tools/release/watch_dir.py`) während die Engine speichert (Linux, Defold 1.14.1; der Quelltext dahinter ist in 1.14.2 derselbe): jede Datei entsteht als `<Name>.defoldtmp_<id>_<n>` (CREATE, MODIFY, CLOSE_WRITE) und wird dann auf den Zielnamen **umbenannt** (MOVED_FROM → MOVED_TO). Das ist Temp-Datei plus Rename. Der Kommentar „atomic in pinned Defold“ in `storage.lua` stimmte also für Linux, war aber unbelegt. **Nicht belegt:** Dauerhaftigkeit bei Stromausfall (kein fsync gemessen) und **jedes Verhalten unter Windows**. Deshalb gilt die Wiederherstellungskette (Kopie → Upgrade-Sicherung) auch für eine zerrissene Datei.
 
 ## 5. Backup und Wiederherstellung
 

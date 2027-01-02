@@ -31,8 +31,11 @@ python3 tools/asset_import/reaction_clips.py         # reactions, podium gesture
 ./tools/assets data                                  # game resources
 ```
 
-`--package DIR` reads the package from another place, `--driver ID` imports one racer. Needs numpy, no Blender. The head of `forma_racers.py` says what the import changes (packaging only) and what it does
-not touch (geometry, normals, weights, face shapes, motion).
+Afterwards some SHA-256 entries name the old files: `assets/processed/presentation/manifest.json` (standing clips, trophy clips), `assets/processed/ui/career-art.json` and `coop-previews.json` (what the portraits
+were rendered from) and, for those two, `assets/licenses/registry.json`. Renew them only after checking that the picture is the same; otherwise render the portraits again.
+
+`--package DIR` reads the package from another place, `--driver ID` imports one racer. Needs numpy, no Blender. The head of `forma_racers.py` says what the import changes (packaging, and the grip on the wheel below) and what it
+does not touch (geometry and normals apart from the four noses below, weights, face shapes, every other motion).
 
 Per racer the import writes:
 
@@ -49,7 +52,8 @@ and glow like every other light surface. No light source was added.
 ## Which clip plays when
 
 One driver model and one kart model play the clip of the same name from the same frame on, so hands, steering wheel, front wheels and chassis stay together. `game/core/racers/driver_motion.lua` chooses the
-clip, `game/core/racers/view.lua` plays it.
+clip, `game/core/racers/view.lua` plays it. Why every clip carries tracks for resting bones too, and why the wheels are set in `late_update`:
+[skinning-and-sync.md](engineering/defold-1.14.2/skinning-and-sync.md).
 
 | Clip | Plays |
 | --- | --- |
@@ -71,12 +75,74 @@ clip, `game/core/racers/view.lua` plays it.
 
 The old hand brake and pedal parts are gone: the new karts have no separate models for them, and the package has no clip for pulling a hand brake. Hand-braking shows the brake or drift clip.
 
+A clip that leaves a pose far from the wheel is faded out to the end before the next one starts, hits and landings excepted
+([why](engineering/defold-1.14.2/skinning-and-sync.md#a-cross-fade-that-is-cut-short-fixed-in-package-6514)).
+
 Defold shows the bind pose (a standing A-pose) after a clip that was played once. So every clip is started as a loop, and the code hands over to the next one 0.08 s before the last frame.
+
+## The grip on the wheel
+
+`tools/asset_import/steering_grip.py` (since 2027-01-01, by the owner's order) runs inside the import, after the clips are written. In the package each hand sits at one fixed angle on the rim. At full lock that bent
+wrists by up to 64°, pulled Jax' upper arm through his vest and left thumbs in the air beside the wheel. Now each hand has its knuckles along the rim, fingers and thumb close until they touch it, and
+with the turning wheel the hand rolls around the rim while the elbow swings out.
+
+- **What changes:** rotations of upper arm, forearm, hand and fingers in the 17 seated clips and the reactions built on `drive_idle`. Body, head, face, legs, kart and the standing clips stay as supplied.
+- **Where:** the table `GRIP` has five wheel positions per driver (full lock right to full lock left), as the left hand sees them; the right hand mirrors them. `HAND` holds measures of each driver's hand.
+  Both belong to one pair of driver and wheel: a new driver or another wheel needs new values. The solver that searched them is not part of the repository; the values can be tried by hand, the test tells.
+- **When a hand lets go** (victory fist, look back, arms crossed) the supplied motion takes over within 8 frames. `assets/forma-racers.json` lists under `grip` which clips never hold the wheel on a side.
+- **The champion's cup:** the trophy clips keep the supplied fist (`grip.cup` in the same file), so the ceremony looks as before.
+- **Test:** `tests/test_driver_rig.py` measures every frame of the eleven clips of driving: wrist under 50°, arm not stretched, fingers and thumb on the rim. The supplied clips fail it for seven of twelve drivers.
+
+| Worst value while driving | Package | Now |
+| --- | --- | --- |
+| Bend of the wrist | 64° (Valen), 63° (Mika) | 47° (Mika and Jax) |
+| Thumb off the surface of the rim | 75 mm (Jax), 29 mm (Zoe) | touches in every frame |
+
+Never run the grip twice over the same clips: start from `forma_racers.py`, then `reaction_clips.py`. The co-op pictures show `drive_idle` and have to be rendered again after a change.
+
+## Gestures put right
+
+`tools/asset_import/gestures.py` (since 2027-01-01, by the owner's order) runs right after the grip. All 492 clips were measured and looked at; these needed a correction, everything else stays what the package delivered:
+
+| Driver | Clip | In the package | Now |
+|---|---|---|---|
+| Mika, Daniel, Tex | `seated_frustration` | the fist or palm that should hit the wheel stops 5 to 12 cm beside it | touches the rim in the frames in which the kart jolts |
+| Nia | `victory_jubilation` | half turns within four frames, forearm 58 mm inside the head | ten frames, arms and legs turn with the body, the feet only while they are in the air |
+| Jax | `seated_victory`, `victory_jubilation`, `victory_idle` | raised fist bent by up to 67 degrees | fist in line with the forearm |
+| Nia | `victory_idle` | both wrists stay at 66 degrees | 31 degrees |
+| Mika, Imani, Leo | `seated_defeat`; Imani `seated_victory`; Leo `defeat`, `victory_jubilation` | a hand hangs down for a moment, up to 85 degrees | 40 degrees in those stretches |
+| Imani | `victory_idle` | the hand jumps 2.5 cm each time the loop starts | leaves the first pose over 14 frames |
+| Daniel | `defeat` | the back of the coat stands off like a tent while crouching | hangs down |
+| Rhythm | 15 driving clips | the braid hangs down the back, unseen, up to 41 mm inside her body | flies behind the head, see below |
+
+The numbers are tables at the top of the file, one line for each clip; `assets/forma-racers.json` lists under `gestures` which clips of a driver were changed. Like the grip it never runs twice over the same clip.
+The trophy lift is this project's own clip, see [trophies.md](trophies.md).
+`tests/test_driver_rig.py` measures the strikes, the wrists, the turn, the start of the loop, the coat and the speed of the arm with the trophy.
+
+## Closer to the reference sheets
+
+Five places where the package differed from its own reference sheet, corrected on 2027-01-01 by the owner's order. The package stays untouched: `tools/asset_import/likeness.py` works on the karts while they are imported, the
+braid is part of `gestures.py`, so every later import contains the corrections. `assets/forma-racers.json` notes them (`kart_mesh.likeness`, `gestures`).
+
+| Driver | Place | In the package | Now |
+|---|---|---|---|
+| Mika Blaze | nose | a small bolt on red | the black panel of the sheet with a larger bolt in it |
+| Mika Blaze | exhausts | golden from the seat up | grey pipes with golden ends |
+| Daniel Stormforge | nose | winged emblem from a few plates | an electric guitar with waist, cutaways, pickguard, pickups and headstock between two feathered wings |
+| Luca Moretti | headlights | narrow, on the side of the nose, hardly seen from the front | two bars in a dark frame on the whole corner of the nose, which was raised by 2 to 4 cm there |
+| Imani Reed | nose | wide coral fields | purple, coral only along the outer edge |
+| Rhythm Kaur | braid | hangs down behind the seat while driving | flies behind the head with a small wave, rises with boost, falls when braking, swings to the outside of a bend. On the grid, backwards and standing it hangs as before |
+
+The karts are painted, not plated: the triangles of the bodywork are cut along the outline and get another colour, as the package itself does it. Nothing lies on top of the surface, so nothing flickers in the distance. Corners on
+the edge of a neighbour are cut in as well (`stitch`), so no pixel of the background shows through. The outlines are tables in the file. If a later export changes a nose, the import stops with a message instead of painting beside it.
+In the table above the triangles of these four karts are those of the package. Checked by `tests/test_likeness.py`.
+
+What still differs: Mika's nose is rounder on the sheet and the rims have another pattern.
 
 ## Derived clips
 
-`reaction_clips.py` puts short gestures (glance, nod, shake, surprise, confident, disappointed) on the driver's own `drive_idle` and `standing_idle`, face included, and derives the trophy lift of the
-championship ceremony. See [character-reactions.md](character-reactions.md).
+`reaction_clips.py` puts short gestures (glance, nod, shake, surprise, confident, disappointed) on the driver's own `drive_idle` and `standing_idle`, face included, and calls `trophy_lift.py` for
+the championship ceremony. See [character-reactions.md](character-reactions.md) and [trophies.md](trophies.md).
 
 ## Names in narrow fields
 

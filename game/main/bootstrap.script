@@ -236,6 +236,7 @@ function update(self,dt)
     debug_draw.draw(session)
     if self.input_test then input_probe.step(self.probe,session,input.read(self.input),dt,self.life) end
 end
+function late_update(self) if self.racer_view then racer_view.late(self.racer_view) end end
 function on_input(self,id,action)
     if self.lap and self.lap.music_probe then return true end
     if not input.accept(action) then return end

@@ -592,11 +592,15 @@ class MacosStaging(unittest.TestCase):
     """S5U-08: a Bob-built .app is staged next to the notices, checked against game.project/version.lua and its own settings, and zipped with its Unix modes."""
 
     @staticmethod
-    def _macho(cpu):
+    def _macho(cpu, frameworks=('Metal', 'OpenGL')):
         import struct
-        return struct.pack('<IiiIIIII', 0xFEEDFACF, cpu, 0, 2, 1, 24, 0, 0) + struct.pack('<IIIIII', 0x32, 24, 1, 12 << 16, 27 << 16, 0)
+        commands = [struct.pack('<IIIIII', 0x32, 24, 1, 12 << 16, 27 << 16, 0)]
+        for name in frameworks:
+            path = ('/System/Library/Frameworks/%s.framework/Versions/A/%s' % (name, name)).encode().ljust(80, b'\0')
+            commands.append(struct.pack('<IIIIII', 0xC, 24 + len(path), 24, 0, 0, 0) + path)
+        return struct.pack('<IiiIIIII', 0xFEEDFACF, cpu, 0, 2, len(commands), sum(map(len, commands)), 0, 0) + b''.join(commands)
 
-    def _app(self, root, arch='intel', identifier=None, version=None, dirty='0', cpu=None):
+    def _app(self, root, arch='intel', identifier=None, version=None, dirty='0', cpu=None, frameworks=('Metal', 'OpenGL')):
         import plistlib
         from release import stage_macos
         want = stage_macos.ARCH[arch]
@@ -605,7 +609,7 @@ class MacosStaging(unittest.TestCase):
         current = versioning.read_version()['GAME_VERSION']
         (app / 'Contents/Info.plist').write_bytes(plistlib.dumps({'CFBundleIdentifier': identifier or stage_macos.root_setting('osx', 'bundle_identifier'), 'CFBundleExecutable': 'RIFFCHARGEDRACING',
                                                                   'CFBundleShortVersionString': version or current, 'CFBundleIconFile': 'icon.icns'}))
-        (app / 'Contents/MacOS/RIFFCHARGEDRACING').write_bytes(self._macho(want['cpu'] if cpu is None else cpu)); (app / 'Contents/MacOS/RIFFCHARGEDRACING').chmod(0o744)
+        (app / 'Contents/MacOS/RIFFCHARGEDRACING').write_bytes(self._macho(want['cpu'] if cpu is None else cpu, frameworks)); (app / 'Contents/MacOS/RIFFCHARGEDRACING').chmod(0o744)
         (app / 'Contents/Resources/icon.icns').write_bytes(b'icns')
         (app / 'Contents/Resources/game.projectc').write_text('[project]\nversion = %s\n\n[release]\nchannel = beta\narchitecture = %s\ncommit = %s\ndirty = %s\nbuild_id = b1\nsource_fingerprint = %s\ndistribution = itch\n' % (
             version or current, want['name'], 'a' * 40, dirty, 'f' * 64))
@@ -632,7 +636,8 @@ class MacosStaging(unittest.TestCase):
     def test_an_app_that_does_not_match_is_refused_with_the_reason(self):
         from release import stage_macos
         cases = (('arm64 program file in an intel staging', dict(cpu=0x0100000C), 'CPU'), ('other bundle id', dict(identifier='example.unnamed'), 'CFBundleIdentifier'),
-                 ('other version', dict(version='9.9.9'), 'CFBundleShortVersionString'), ('dirty build', dict(dirty='1'), 'dirty'))
+                 ('other version', dict(version='9.9.9'), 'CFBundleShortVersionString'), ('dirty build', dict(dirty='1'), 'dirty'),
+                 ('no Metal', dict(frameworks=('OpenGL',)), 'graphics interface: Metal'), ('no OpenGL', dict(frameworks=('Metal',)), 'graphics interface: OpenGL'))
         for name, kwargs, word in cases:
             with self.subTest(name), tempfile.TemporaryDirectory() as directory:
                 problems = stage_macos.check(self._app(directory, **kwargs), 'intel')
@@ -642,6 +647,13 @@ class MacosStaging(unittest.TestCase):
             (app / 'Contents/Resources/dangling').symlink_to('missing')
             self.assertTrue(any('broken symlink' in p for p in stage_macos.check(app, 'intel')))
             with self.assertRaises(ValueError): stage_macos.stage(app, 'intel', Path(directory) / 'stage')
+
+    def test_the_build_settings_name_the_processor(self):
+        """The update notice picks its channel by `release.architecture`; until 6.5.07 it was edited by hand for every Apple Silicon build."""
+        with tempfile.TemporaryDirectory() as directory:
+            for platform, word in (('macos-arm64', 'arm64'), ('macos-intel', 'x86_64'), ('linux', 'x86_64'), ('windows', 'x86_64'), ('html5', 'wasm32')):
+                path = Path(directory) / (platform + '.settings'); versioning.settings(path, 'beta', platform)
+                self.assertIn('architecture = %s\n' % word, path.read_text())
 
     def test_the_other_platforms_keep_their_build_info(self):
         from release import runtime

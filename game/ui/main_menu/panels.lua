@@ -49,6 +49,13 @@ function M.build(self,state)
         self.protect_banner=banner.build(self,l.update_left,l.protect_y,l.update_w,"warning",protection.title,protection.short)
         if require("game.core.build_info").dev_config("racing.menu_probe","0")=="1" then print("SHELL_PROFILE_PROTECTED "..protection.kind.." restore="..tostring(protection.can_restore)) end
     end
+    -- The chosen renderer did not start and is back on AUTO (core/preferences/renderer.lua). A protected profile is the more important message.
+    local reverted=require("game.core.preferences.renderer").reverted
+    if reverted and not protection then
+        self.into=nil
+        self.protect_banner=banner.build(self,l.update_left,l.protect_y,l.update_w,"warning","RENDERER RESET",reverted.." did not start. AUTO is active.")
+        if require("game.core.build_info").dev_config("racing.menu_probe","0")=="1" then print("SHELL_RENDERER_RESET "..reverted) end
+    end
     -- The update notice (ALPHA-14): only while a newer version is known and LATER has not been clicked this session. Not modal: it adds a card and two buttons after the list.
     self.update_notice=updates.notice(updates.target());self.update_banner=nil;self.update_first=nil
     if self.update_notice then

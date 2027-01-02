@@ -1,4 +1,4 @@
--- Flat, stylized icons built from box nodes (the UI fonts have no trophy, lock or arrow glyphs).
+-- Flat, stylized icons built from box nodes (the UI fonts have no lock or arrow glyphs), and the trophies: pictures of the modelled ones.
 -- Every builder places the icon centred on x,y inside a box of about s x s canvas units and returns
 -- {nodes=..., shine=...}; callers fade or slide an icon by building it inside a view.group.
 local view=require "game.ui.common.view"
@@ -11,19 +11,20 @@ local function part(self,icon,x,y,w,h,c,rotation)
     return node
 end
 local function shade(c,k,a) return {c[1]*k,c[2]*k,c[3]*k,a or c[4] or 1} end
--- tier: "gold" | "silver" | "bronze"; nil draws a dim outline-style cup ("not earned yet").
-function M.trophy(self,x,y,s,tier)
-    local c=M.colors[tier] or M.colors.empty
-    local a=tier and 1 or .45
+-- Every track has a trophy of its own (docs/trophies.md); the champion's cup of the world stands for everything that is not about one track.
+M.trophies={iron_chorus=true,razorline_riot=true,cathedral_of_ash=true,machine_reign=true,frostfire_run=true}
+function M.trophy_image(track,tier) return "trophy-"..(M.trophies[track] and track or "metal_champion").."-"..(tier or "silver") end
+-- tier: "gold" | "silver" | "bronze"; nil shows the dark shape of the trophy ("not earned yet"). `shine` is a second picture on top that
+-- brightens the trophy; callers set its alpha.
+function M.trophy(self,x,y,s,tier,track)
     local icon={nodes={},earned=tier~=nil}
-    local fill,dark={c[1],c[2],c[3],a},shade(c,.6,a)
-    part(self,icon,x-s*.34,y+s*.14,s*.12,s*.3,dark)           -- handles
-    part(self,icon,x+s*.34,y+s*.14,s*.12,s*.3,dark)
-    part(self,icon,x,y+s*.12,s*.52,s*.46,fill)                -- bowl
-    part(self,icon,x,y+s*.37,s*.62,s*.08,dark)               -- rim
-    part(self,icon,x,y-s*.17,s*.12,s*.2,dark)                -- stem
-    part(self,icon,x,y-s*.33,s*.42,s*.1,fill)                -- base
-    if tier then icon.shine=part(self,icon,x-s*.13,y+s*.14,s*.07,s*.3,{1,1,1,.5}) end
+    local image=M.trophy_image(track,tier)
+    local node=part(self,icon,x,y,s,s,tier and {1,1,1,1} or {.34,.42,.60,.8})
+    gui.set_texture(node,"career_art");gui.play_flipbook(node,image)
+    if tier then
+        icon.shine=part(self,icon,x,y,s,s,{1,1,1,.12})
+        gui.set_texture(icon.shine,"career_art");gui.play_flipbook(icon.shine,image);gui.set_blend_mode(icon.shine,gui.BLEND_ADD)
+    end
     return icon
 end
 function M.lock(self,x,y,s,c)

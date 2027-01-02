@@ -25,7 +25,7 @@ def press(run,name):
             if run.process.poll() is not None:raise RuntimeError('Engine exited (%s) while sending %s'%(run.process.returncode,name))
             if time.monotonic()>deadline:raise RuntimeError('Engine never acknowledged %s (%s)'%(name,prefix))
             time.sleep(.01)
-    start=run.log.stat().st_size;key(name,1)
+    start=len(run.log.read_text());key(name,1)      # characters, not bytes: one "•" in the log and a byte offset would skip the answer
     try:acknowledged('SHELL_INPUT',start)
     finally:key(name,0)
     acknowledged('SHELL_RELEASE',start);time.sleep(.15)

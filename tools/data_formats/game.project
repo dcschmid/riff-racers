@@ -1,0 +1,15 @@
+[project]
+title = data-formats
+
+[bootstrap]
+main_collection = /main.collectionc
+
+[display]
+width = 320
+height = 240
+
+[script]
+shared_state = 1
+
+[input]
+game_binding = /builtins/input/all.input_bindingc

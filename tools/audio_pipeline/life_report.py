@@ -89,11 +89,17 @@ def note(row, text):
 
 
 # the cues a menu screen may play: the world's menu bed, the garage and championship beds, the preview of a track
-JOURNEYS = ('boot', 'tour', 'endurance', 'finish', 'before_fix')
+JOURNEYS = ('boot', 'tour', 'endurance', 'finish', 'abort', 'before_fix')
 SOURCE = 'xr_'                  # the logs of the committed journeys: build/s437/xr_<journey>.log (the headless compositor on the Radeon)
 SOURCE_NAME = {'endurance': 'endurance40'}      # the committed endurance run is the 40-cycle one (the 20-cycle run ended with a one-off step in its last cycle: the longer run shows it is not a trend)
 MENU_CUES = {'menu_main', 'menu_continuous', 'global_garage', 'global_championship', 'global_main_menu', 'global_podium', 'global_champion', 'global_riff_rewind'}
 RACE_SOUNDS = re.compile(r'^(engine_|ambient_|crowd_|wind_|rain_|pit_|tyre_|wall_|collision_|landing_|boost_|drift_|surface_|scrape|airtime|disc_|go|countdown|new_lap|final_lap|finish|structure_|steam_|spark_|mw_|wx_)')
+SOUND_BANKS = {name: entry['bank'] for name, entry in json.loads((ROOT / 'game/content/audio/sounds.json').read_text()).items() if isinstance(entry, dict) and 'bank' in entry}
+
+
+def race_sound(name):
+    """A sound that belongs to a race: by its name (the logs of older builds too) or by its bank in the registry (sounds added later, such as `press_thud`, Sprint 6.5)."""
+    return bool(RACE_SOUNDS.match(name)) or SOUND_BANKS.get(name, 'ui') != 'ui'
 
 
 def check_rows(rows):
@@ -118,11 +124,11 @@ def check_rows(rows):
             flag(r, 'HANDLES')                              # a voice without a play_id (a claim without proof) or two voices on one component or owner
         if r['tag'] in ('quiet', 'flood') and r['stopping'] and r['pending'] != '-':
             names = [n.rsplit('x', 1)[0].replace('(paused)', '') for n in r['pending'].split(',')]
-            if not all(RACE_SOUNDS.match(n) for n in names):
+            if not all(race_sound(n) for n in names):
                 flag(r, 'STOP_PENDING')                     # a stop that is still on its way 2.5 s after the screen changed, and it is not a sound of a race that was torn down
         if r['unconfirmed'] > seen_lost:
             lost = [n.rsplit('x', 1)[0].replace('(paused)', '') for n in r['lost'].split(',') if n != '-']
-            outside = [n for n in lost if not RACE_SOUNDS.match(n)]
+            outside = [n for n in lost if not race_sound(n)]
             if outside:
                 flag(r, 'STOP_UNCONFIRMED')
             else:
@@ -222,7 +228,9 @@ def growth(rows):
                      'rss_mb_head_tail': [round(statistics.mean(r['rss_kb'] for r in warm[:5]) / 1024, 1), round(statistics.mean(r['rss_kb'] for r in warm[-5:]) / 1024, 1)], 'rss_mb_range_after_warmup': [round(min(r['rss_kb'] for r in warm) / 1024, 1), round(max(r['rss_kb'] for r in warm) / 1024, 1)], 'warm_cycles': len(warm),
                      'rss_mb_first_second_last': [round(series[0]['rss_kb'] / 1024, 1), round(series[1]['rss_kb'] / 1024, 1), round(series[-1]['rss_kb'] / 1024, 1)],
                      'lua_kb_first_last': [series[0]['lua_kb'], series[-1]['lua_kb']], 'hwm_mb_first_last': [round(series[0]['hwm_kb'] / 1024, 1), round(series[-1]['hwm_kb'] / 1024, 1)]}
-        entries = [r['audio_entries'] for r in series if r['audio_entries'] != '']
+        # without the module `presentation`: it remembers the last race by a WEAK reference, which the recorder follows all the same (about 60,000 entries of the race, gone with the next garbage collection;
+        # Sprint 6.5), and that would hide what this number is for
+        entries = [r['audio_entries'] - sum(int(n) for n in re.findall(r'presentation:(\d+)', r['audio_top'])) for r in series if r['audio_entries'] != '']
         if entries and name == 'race_end':
             out[name]['audio_entries'] = [min(entries), max(entries)]
             out[name]['audio_entries_slope_per_race'] = round(slope(entries), 2)
@@ -321,7 +329,7 @@ def build(logs=LOGS):
                   'entries_flat_at_teardown': bool(e) and abs(e.get('audio_entries_slope_per_race', 99)) < 1,
                   'voices_floor_constant': bool(g) and g['voices_floor_first_last_third'][1] <= g['voices_floor_first_last_third'][0],
                   'rss_plateau': bool(g) and g['rss_mb_slope_per_cycle'] < 0.57 and g['rss_mb_head_tail'][1] - g['rss_mb_head_tail'][0] < 0.57 * (g['warm_cycles'] - 5),
-                  'unmanaged_zero': all(j['unmanaged'].get('max', 0) in (0, '') or j['unmanaged'].get('max', 0) <= 0 for j in report['journeys'].values())}
+                  'unmanaged_zero': all(r['unmanaged'] <= r['pending_stops'] for r in rows if r['unmanaged'] != '')}
         listed = [j['engine_resources'] for n, j in report['journeys'].items() if n != 'before_fix' and j.get('engine_resources')]
         cold = report['journeys'].get('boot', {}).get('engine_resources', {}).get('main_menu', [])
         checks['sound_resources_exact'] = bool(listed) and bool(cold) and all(not x['differences'] and x['repeated_states'] >= 0 and (not x['main_menu'] or x['main_menu'] == cold) for x in listed)

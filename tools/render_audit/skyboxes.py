@@ -327,7 +327,6 @@ def cathedral_vault(d):
     return rgb
 
 
-# --------------------------------------------------------------------------------------------- FROSTFIRE
 # --------------------------------------------------------------------------------------------- FROSTFIRE RUN
 FIRE_SKY = 2.6                                   # azimuth of the lava glow (0 = the start straight heading north, the ring turns clockwise on the plan: south-south-east is the Inferno Rift)
 VOLCANOES = (2.15, 2.75, 3.35, -2.6)             # volcano cones on the horizon in the fire half of the sky
@@ -386,6 +385,62 @@ def frostfire_dual(d):
         rgb += spot[..., None] * (vec(.95, .55, .22) if rng.random() < .7 else vec(.45, .75, 1.0)) * .5
     below = y < -.004
     rgb[below] = (vec(.02, .024, .05) + horizon * .30 * np.exp(y / .04)[..., None])[below]
+    return rgb
+
+
+# --------------------------------------------------------------------------------------------- THUNDERFORGE
+FORGE_GLOWS = (-1.57, -2.15, -.95, 1.9)        # azimuths of the forge fires behind the ridges (0 = the start straight heading north; the forge lies west)
+STORM_FLASH = (1.25, 2.7, -.25)                # cloud interiors lit by sheet lightning
+
+
+def thunder_storm(d):
+    """A thunderstorm over a mountain forge: slate cloud decks underlit orange by the fires and lit cold from inside by lightning, three storm ridges with snow tops, a far industrial
+    skyline with lit windows, red beacons and burning stacks. The lightning bolts themselves are life entries (tf-bolt-*) that blink; the sky only holds the glow of the clouds."""
+    y = d[:, :, 1]; az = np.arctan2(d[:, :, 0], d[:, :, 2]); h = np.clip(y, 0, 1)
+    warm = np.zeros_like(y)
+    for c in FORGE_GLOWS:
+        warm = np.maximum(warm, np.exp(-wrap(az - c) ** 2 / .30))
+    hz, lo, mid, up, zen = vec(.50, .31, .28), vec(.21, .22, .33), vec(.12, .125, .21), vec(.07, .075, .14), vec(.032, .035, .075)
+    t = h[..., None]
+    rgb = np.where(t < .07, hz + (lo - hz) * np.clip(t / .07, 0, 1),
+          np.where(t < .26, lo + (mid - lo) * np.clip((t - .07) / .19, 0, 1),
+          np.where(t < .60, mid + (up - mid) * np.clip((t - .26) / .34, 0, 1), up + (zen - up) * np.clip((t - .60) / .40, 0, 1))))
+    rgb = rgb + (warm ** 1.2 * np.exp(-h / .13))[..., None] * vec(.62, .24, .07)
+    # four cloud decks, heavy and dark; the low ones carry the forge glow on their bellies
+    rgb = noise_bank(rgb, az, h, .13, .09, 20, 3, .85, vec(.30, .19, .20) * (.50 + warm[..., None] * 1.2), .36)
+    rgb = noise_bank(rgb, az, h, .27, .13, 14, 9, .80, vec(.14, .17, .28), .36)
+    rgb = noise_bank(rgb, az, h, .45, .17, 10, 17, .74, vec(.09, .11, .20), .36)
+    rgb = noise_bank(rgb, az, h, .70, .24, 8, 29, .66, vec(.06, .075, .14), .34)
+    # sheet lightning: cold light inside the clouds, patchy
+    for k, c in enumerate(STORM_FLASH):
+        glow = np.exp(-(wrap(az - c) / .34) ** 2) * np.exp(-((h - .30 - .08 * k) / .20) ** 2)
+        cells = .35 + .65 * value_noise((az + np.pi) / (2 * np.pi) * 12, h * 22, 12, 51 + k)
+        rgb += (glow * cells)[..., None] * vec(.30, .38, .66) * .8
+    # three ridges: far haze-lit, middle, near; snow tops pick up the cold light, the foot glows warm where a fire stands behind
+    ridges = []
+    for k, (base_h, amp, colour, snow) in enumerate(((.085, .13, vec(.17, .20, .32), .8), (.055, .11, vec(.10, .12, .22), .85), (.02, .09, vec(.05, .06, .12), .9))):
+        ridge = base_h + amp * (.5 * value_noise((az + np.pi) / (2 * np.pi) * (6 + k * 4), np.zeros_like(az), 6 + k * 4, 61 + k) + .3 * value_noise((az + np.pi) / (2 * np.pi) * (17 + k * 6), np.zeros_like(az), 17 + k * 6, 73 + k) + .2 * np.abs(np.sin(az * (3 + k))))
+        ridges.append((ridge, colour, snow))
+    rng = np.random.default_rng(23)
+    far, lit_far, red_far, fire_far = mixed_layer(y, az, rng, .10, .10, MIX)
+    rgb[far] = (vec(.075, .085, .15) + vec(.34, .12, .05) * (warm[..., None] ** 2) * np.clip(1 - y / .09, 0, 1)[..., None] * .8)[far]
+    rgb[lit_far & far] = vec(1.0, .60, .28)
+    for k, (ridge, colour, snow) in enumerate(ridges[:2]):
+        mask = (y < ridge) & (y > -.05)
+        top = np.clip(1 - (ridge - y) / (.008 + .004 * k), 0, 1)
+        rgb[mask] = (colour + vec(.34, .38, .52) * (top * snow)[..., None] * .55 + vec(.30, .10, .04) * (warm[..., None] ** 2) * np.clip(1 - y / .06, 0, 1)[..., None] * .6)[mask]
+    rng = np.random.default_rng(47)
+    mid_l, lit_mid, red_mid, fire_mid = mixed_layer(y, az, rng, .13, .13, MIX)
+    rgb[mid_l] = (vec(.045, .055, .105) + vec(.30, .10, .04) * (warm[..., None] ** 2) * np.clip(1 - y / .075, 0, 1)[..., None] * .75)[mid_l]
+    rgb[lit_mid & mid_l] = vec(1.0, .62, .30)
+    rgb[red_mid & ~mid_l] = vec(.95, .12, .10)
+    ridge, colour, snow = ridges[2]
+    mask = (y < ridge) & (y > -.05)
+    top = np.clip(1 - (ridge - y) / .02, 0, 1)
+    rgb[mask] = (colour + vec(.22, .28, .46) * (top * snow)[..., None] * .5 + vec(.22, .07, .03) * (warm[..., None] ** 2) * np.clip(1 - y / .05, 0, 1)[..., None] * .55)[mask]
+    rgb += (fire_mid * .9 + fire_far * .7)[..., None] * vec(1.0, .52, .16) * .9
+    below = y < -.004
+    rgb[below] = (vec(.02, .024, .05) + hz * .25 * np.exp(y / .035)[..., None])[below]
     return rgb
 
 

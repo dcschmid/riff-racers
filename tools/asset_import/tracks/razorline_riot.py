@@ -31,6 +31,8 @@ GUESS = (70.0, 20.0, -12.0)
 BOUNDS = [(0, 240), (0, 420), (-60, 60)]
 SKY = 'night-sky-razorline'
 KIT = ()
+# Kit modules whose copies share one model instead of being baked into the chunks (docs/engineering/defold-1.14.2/geometry-reuse.md). Each copy costs a model component and a draw call.
+SHARED_MODELS = ('riot-scaffold-tower', 'riot-container-stack', 'razor-garage')
 BARRIER_KIT = ('riot-barrier-a', 'riot-barrier-b')
 SKYLINE = False
 DISTANT_RIGS = False

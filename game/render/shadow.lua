@@ -30,7 +30,7 @@ end
 function M.new() return {maps={},size=0,failed=false,matrix={},params={}} end
 function M.release(state)
     for i,rt in pairs(state.maps) do render.delete_render_target(rt);state.maps[i]=nil end
-    state.size=0
+    state.size=0;state.rendered=nil        -- a new map is empty: it has to be drawn before it is read, whatever `due` says
 end
 -- Make sure `count` maps of `size` texels exist (a 16 texel dummy when shadows are off, so the sampler stays valid).
 function M.ensure(state,count,size)

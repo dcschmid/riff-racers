@@ -1,0 +1,4 @@
+{"worlds": [
+  {"id": "world_01", "name": "WORLD 01", "proxy": "#world_01"},
+  {"id": "world_06", "name": "WORLD 06", "proxy": "#optional", "collection": "/worlds/world_06/world.collectionc", "pack": "world_06"}
+]}

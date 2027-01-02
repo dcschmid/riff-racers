@@ -131,7 +131,7 @@ def bob_build(project, output="build/out"):
     engine_dir = project / "build" / "engine"
     t = time.perf_counter()
     r = sh(["java", "-jar", str(BOB), "--root", str(project), "--platform", "x86_64-linux", "--variant", "debug", "--output", output,
-            "--binary-output", str(engine_dir), "--archive", "resolve", "build"], cwd=project)
+            "--binary-output", str(engine_dir), "resolve", "build"], cwd=project)
     dt = time.perf_counter() - t
     log = r.stdout + r.stderr
     (project / "bob.log").write_text(log)

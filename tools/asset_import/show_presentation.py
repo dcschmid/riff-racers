@@ -50,7 +50,8 @@ def artifacts():
         out[stem+'.go']=f'components {{ id: "model" component: "/{stem}.model" }}\n'
         out[stem+'.factory']=f'prototype: "/{stem}.go"\n'
         components+=f'components {{ id: "{slug.replace("-","_")}" component: "/{stem}.factory" }}\n'
-    for name,slug in [('stage','championship-stage'),('trophy','championship-trophy')]:
+    # `trophy` is the neutral cup for a world without one of its own; game/ui/presentation/theme.lua binds `trophy_metal` to the Metal World (docs/trophies.md).
+    for name,slug in [('stage','championship-stage'),('trophy','championship-trophy'),('trophy_metal','metal-champion-trophy')]:
         stem='game/ui/presentation/'+name
         out[stem+'.model']=f'mesh: "/assets/processed/presentation/{slug}.glb"\nmaterials {{ name: "Surface" material: "/game/render/lowpoly.material" }}\n'
         out[stem+'.go']=f'components {{ id: "model" component: "/{stem}.model" }}\n'

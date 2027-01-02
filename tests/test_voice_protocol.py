@@ -16,6 +16,7 @@ import soundfile as sf
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools/audio_pipeline'))
 sys.path.insert(0, str(ROOT / 'tools/validation'))
+import access_protocol  # noqa: E402
 import lua_suite  # noqa: E402
 import voice_protocol  # noqa: E402
 
@@ -36,6 +37,35 @@ def run_lane(prefix, module, interpreter=None):
             else:
                 os.environ['RIFF_QA_LUA'] = saved
     return code, output
+
+
+class AccessAnalysis(unittest.TestCase):
+    """the analysis of the options for hearing (Sprint 6.5): where the protocol lies in a recording, and how long a turn of the loop is"""
+    RATE = 8000
+
+    def recording(self, times, shift, seconds=40):
+        x = np.zeros(seconds * self.RATE)
+        for t in times:
+            a = int((t + shift) * self.RATE)
+            x[a:a + int(.3 * self.RATE)] = .1
+        return x
+
+    def test_a_second_lost_at_the_start_does_not_shift_the_rest(self):
+        times = [.2, 4.3, 5.05, 5.8, 6.55, 7.3, 8.05, 9.7, 13.8, 14.55, 15.3, 16.05, 16.8, 17.55, 19.2]
+        x = self.recording(times[1:], 4.0)
+        x[int(3.1 * self.RATE):int(3.4 * self.RATE)] = .1          # the first sound came 1.1 s early: the clock of the probe stood still after it
+        self.assertAlmostEqual(4.0, access_protocol.clock_offset(x, self.RATE, 2.9, times), delta=.05)
+
+    def test_without_sounds_the_first_onset_counts(self):
+        self.assertEqual(2.5, access_protocol.clock_offset(np.zeros(self.RATE * 5), self.RATE, 2.5, [1.0]))
+
+    def test_the_turn_of_the_loop_is_measured(self):
+        turn = np.random.default_rng(3).normal(0, .1, int(1.724 * self.RATE))
+        self.assertAlmostEqual(1.724, access_protocol.loop_turn(np.tile(turn, 6), self.RATE, 5.0, 1.72), delta=.0003)
+
+    def test_the_version_comes_from_the_log(self):
+        self.assertEqual('Defold 1.14.2 (debug)', access_protocol.engine_version('DEBUG:SCRIPT: ACCESS_API ENGINE version=1.14.2\n'))
+        self.assertEqual('unknown', access_protocol.engine_version(''))
 
 
 class VoiceLifecycle(unittest.TestCase):
@@ -140,11 +170,12 @@ class RealEngineProtocol(unittest.TestCase):
         """The reading of a log and a stereo file: a tone on the left channel after silence is found as the onset, levels are per channel."""
         with tempfile.TemporaryDirectory() as folder:
             rate = 44100
-            t = np.arange(int(rate * 1.5)) / rate
+            t = np.arange(int(rate * 4.0)) / rate
             tone = .1 * np.sin(2 * np.pi * 220 * t)
-            audio = np.zeros((int(rate * 3), 2))
-            audio[int(rate * 1.0):int(rate * 2.5), 0] = tone
-            audio[int(rate * 1.0):int(rate * 2.5), 1] = tone * .1
+            audio = np.zeros((int(rate * 8), 2))
+            audio[int(rate * .5):int(rate * 2.5)] = tone[:int(rate * 2.0), None] * .2          # what the track plays before the protocol silences it: too short to be the two test voices
+            audio[int(rate * 3.0):int(rate * 7.0), 0] = tone
+            audio[int(rate * 3.0):int(rate * 7.0), 1] = tone * .1
             wav = Path(folder) / 'x.wav'
             sf.write(wav, audio, rate)
             log = Path(folder) / 'x.log'
@@ -152,8 +183,8 @@ class RealEngineProtocol(unittest.TestCase):
             marks = voice_protocol.parse_marks(log)
             self.assertEqual({'start': 1.0, 'stop': 2.5}, marks)
             rec = voice_protocol.Recording(wav)
-            self.assertAlmostEqual(1.0, rec.onset(), delta=.1)
-            left, right = rec.level(1.2, 2.2)
+            self.assertAlmostEqual(3.0, rec.onset(), delta=.1)
+            left, right = rec.level(3.2, 4.2)
             self.assertAlmostEqual(20 * np.log10(.1 / np.sqrt(2)), left, delta=.3)
             self.assertAlmostEqual(left - 20, right, delta=.3)
 

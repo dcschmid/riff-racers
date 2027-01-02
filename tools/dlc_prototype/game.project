@@ -1,0 +1,27 @@
+[project]
+title = dlc-prototype
+version = 0.0.1
+custom_resources = /base/catalog.json
+
+[bootstrap]
+main_collection = /base/main.collectionc
+
+[archive]
+manifest = /content.archivemanifest
+
+[display]
+width = 960
+height = 540
+
+[script]
+shared_state = 1
+
+[collection_proxy]
+max_count = 4
+
+[prototype]
+base_api = 1
+packs = packs
+
+[input]
+game_binding = /builtins/input/all.input_bindingc

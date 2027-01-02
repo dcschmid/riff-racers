@@ -17,7 +17,7 @@ licence question is recorded rather than ignored.
 | --- | --- |
 | Extension | `https://github.com/defold/extension-automation-bridge/archive/refs/tags/2.6.0.zip` (a tag, never a branch) |
 | Pin | `tools/automation-bridge.json` (version, URL, SHA-256 `549da35decee08c530c38dd9fd60c2de4e1e0e9d3177bfaec4dcc82015bc755e`); `automation-smoke` fails if the archive Defold fetched into `.internal/lib` is not these bytes |
-| Defold | needs 1.13.1 or newer; the project is on 1.14.1 (engine built by the Defold extender, like the existing custom engine) |
+| Defold | needs 1.13.1 or newer; the project is on 1.14.2 (engine built by the Defold extender, like the existing custom engine) |
 | Overlay | `tools/automation-bridge.settings`: the dependency and `[automation_bridge] application_api = 1` (the Lua channel) |
 | Build | `./tools/defold build --bridge` → `build/bridge/` (own archive **and** engine). Every other build, probe and `smoke` keeps using the bridge-free engine |
 | Licence | **the repository declares none** (GitHub reports no licence, the archive has no LICENSE file; only the bundled `fpng` is marked unlicense). It is an official Defold-organisation repository and is used here for development only, never shipped. Decide before ever putting it in `game.project` |
@@ -88,6 +88,11 @@ Race states are published twice per simulated second; the new `riff_racers.app` 
 * **Fails soft.** A registration the bridge refuses, or any error while publishing, switches the channel off with one `AUTOMATION_ERROR` line; the race goes on.
 
 `tools/qa smoke` uses the official wrapper for real Bridge key input and checks the resulting kart movement. Existing `input-smoke` and native probes remain complementary.
+
+## Verification with Defold 1.14.2 (2026-12-31; 2.6.0 unchanged)
+
+`./tools/defold automation-smoke`: PASS (34 capabilities, 15 `riff_racers.*` names, 6 states, 5 commands, screenshot). The compiler marks four old engine calls and the old
+declaration in the extension as deprecated; they still work. 2.7.0 exists (needs Defold 1.14.1 or newer) and is not needed.
 
 ## Historical verification (2026-10-18; 2.5.0)
 
