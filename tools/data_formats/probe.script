@@ -1,0 +1,65 @@
+-- Every JSON and save case in one engine run; tools/data_formats.py compares the lines with those of another engine.
+local cases=require "cases"
+local show=cases.show
+local function escaped(text) return (text:gsub("[%c\127-\255\\]",function(c) return string.format("\\x%02x",c:byte()) end)) end
+function init()
+    local out=sys.get_config_string("data.out","");local lines={}
+    local function line(name,...) local r={name,...};for i=1,#r do r[i]=escaped(tostring(r[i])) end;lines[#lines+1]=table.concat(r,"\t") end
+    local function try(name,fn,...)
+        local ok,value=pcall(fn,...)
+        line(name,ok and "ok" or "error",ok and value or "-")
+        if not ok then print("DATA_FORMATS_MESSAGE "..escaped(name).." "..escaped(tostring(value))) end
+    end
+    -- json.decode, with and without null as userdata
+    for _,c in ipairs(cases.decode) do
+        try("decode "..c[1],function() return show(json.decode(c[2])) end)
+        if c[2]:find("null") then try("decode, null kept "..c[1],function() return show(json.decode(c[2],{decode_null_as_userdata=true})) end) end
+    end
+    -- json.encode: the text itself (tables with more than one key are only compared after reading them back, their order is not fixed)
+    for _,c in ipairs(cases.encode()) do
+        try("encode "..c[1],function() local text=json.encode(c[2],c[3]);return c.back and show(json.decode(text)) or text end)
+    end
+    -- random trees: written, read back, compared; and kept for the other engine
+    local wrong=0
+    for i=1,400 do
+        local tree=cases.tree(i,false);local text=json.encode(tree)
+        if show(json.decode(text))~=show(tree) then wrong=wrong+1 end
+        if i<=20 then local f=assert(io.open(out.."/tree-"..i..".json","wb"));f:write(text);f:close();line("tree "..i,show(tree)) end
+    end
+    line("random trees through JSON","400","changed "..wrong)
+    wrong=0
+    for i=1,400 do
+        local tree=cases.tree(i,true);local path=out.."/save-"..i..".save"
+        assert(sys.save(path,tree));if show(sys.load(path))~=show(tree) then wrong=wrong+1 end
+        if i<=20 then line("save "..i,show(tree)) else os.remove(path) end
+    end
+    line("random trees through sys.save","400","changed "..wrong)
+    try("save of a file that is not there",function() return show(sys.load(out.."/none.save")) end)
+    try("save into a folder that is not there",function() return show(sys.save(out.."/none/x.save",{a=1})) end)
+    for _,c in ipairs({{"empty file",""},{"garbage","this is not a save file"},{"cut off",false}}) do
+        local name,text,path=c[1],c[2],out.."/broken"
+        if not text then sys.save(path,{a=1,b="two",c={1,2,3}});local f=io.open(path,"rb");text=f:read("*a");f:close();text=text:sub(1,#text-9) end
+        local f=io.open(path,"wb");f:write(text);f:close();try("save file, "..name,function() return show(sys.load(path)) end);os.remove(path)
+    end
+    -- files of another engine or of the game: what they say, as one short number (personal saves must not appear in a log)
+    for path in sys.get_config_string("data.read",""):gmatch("[^;]+") do
+        local name=path:match("[^/]+$")
+        try("file "..name,function()
+            local f=assert(io.open(path,"rb"));local text=f:read("*a");f:close()
+            local isjson=name:sub(-5)==".json";local data
+            if isjson then data=json.decode(text) else data=sys.load(path) end
+            local said=show(data);local again=isjson and show(json.decode(json.encode(data))) or (sys.save(out.."/again",data) and show(sys.load(out.."/again")))
+            os.remove(out.."/again")
+            local kind,n=name:match("^(%a+)-(%d+)%.");local made=(kind=="tree" or kind=="save") and show(cases.tree(tonumber(n),kind=="save"))
+            return hash_to_hex(hash(said)).." length "..#said..(made and (made==said and " as written," or " NOT AS WRITTEN,") or "")..(again==said and " same after writing it again" or " CHANGED after writing it again")
+        end)
+    end
+    -- time for a highlight of full size (6 clips, 150 pictures, 12 karts)
+    local big=cases.highlight();local t=socket.gettime();local text=json.encode(big);local e=socket.gettime()-t
+    t=socket.gettime();local back=json.decode(text);local d=socket.gettime()-t
+    -- numbers are written with 14 digits, so the first reading may differ in the last places; from then on nothing may change any more
+    line("highlight of full size",#text,hash_to_hex(hash(show(back))),show(json.decode(json.encode(back)))==show(back) and "stays the same" or "CHANGES")
+    print(string.format("DATA_FORMATS_TIME highlight %d bytes encode %.1f ms decode %.1f ms",#text,e*1000,d*1000))
+    print("DATA_FORMATS_ENGINE "..sys.get_engine_info().version)
+    local f=assert(io.open(out.."/results.txt","wb"));f:write(table.concat(lines,"\n").."\n");f:close();sys.exit(0)
+end

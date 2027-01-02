@@ -1,10 +1,16 @@
 """ALPHA-15: the committed save fixtures are the files the notes describe (checksums), they are synthetic, and the recorded native results are all green."""
 import hashlib
 import json
+import shutil
+import subprocess
+import sys
+import tempfile
+import time
 import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
 FIXTURES = ROOT / 'tests/fixtures/save'
 RESULTS = ROOT / 'docs/releases/alpha/artifacts/alpha15/native-results.json'
 
@@ -34,7 +40,20 @@ class SaveFixtures(unittest.TestCase):
     def test_the_scenario_runner_never_touches_the_real_profile(self):
         source = (ROOT / 'tools/release/save_scenarios.py').read_text()
         self.assertNotIn("expanduser", source); self.assertNotIn("Path.home", source)
+        self.assertNotIn('pkill', source); self.assertNotIn('killall', source)                     # it ends its own engine only, found by its HOME
         self.assertIn("'--home'", (ROOT / 'tools/release/media_capture.py').read_text())          # HOME is always a folder the caller names
+
+    def test_the_killed_scenario_only_finds_the_engine_of_its_own_profile(self):
+        from tools.release import save_scenarios
+        with tempfile.TemporaryDirectory() as folder:
+            engine = Path(folder) / 'dmengine'; shutil.copy(shutil.which('sleep'), engine); homes = [Path(folder) / n for n in ('mine', 'foreign')]
+            running = [subprocess.Popen([str(engine), '30'], env={'HOME': str(h)}) for h in homes]
+            try:
+                deadline = time.monotonic() + 5                                                      # a new process shows its command a moment after it was started
+                while save_scenarios.engines_of(homes[0]) != [running[0].pid] and time.monotonic() < deadline: time.sleep(.02)
+                self.assertEqual(save_scenarios.engines_of(homes[0]), [running[0].pid]); self.assertEqual(save_scenarios.engines_of(Path(folder)), [])
+            finally:
+                for p in running: p.kill(); p.wait()
 
 
 if __name__ == '__main__':

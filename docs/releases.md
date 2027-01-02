@@ -1,5 +1,7 @@
 # Release builds
 
+Short version with the traps of Defold 1.14.2 (compiling is not packing): [saves-and-builds.md](engineering/defold-1.14.2/saves-and-builds.md).
+
 Start here. Linux builds all first-demo targets using the pinned Defold 1.14.2 Bob;
 Windows development tools are unnecessary. Nothing in the build script publishes,
 tags, pushes, or modifies player data.
@@ -8,7 +10,7 @@ tags, pushes, or modifies player data.
 
 Edit **`game/core/version.lua`**: `GAME_VERSION` identifies the application,
 `SAVE_VERSION` identifies persistent data, and `BUILD_CHANNEL` defaults to `dev`.
-The existing save schema is **4**, not 1. Do not bump it for ordinary application
+The existing save schema is **5**, not 1. Do not bump it for ordinary application
 changes. Add a tested sequential migration when its data shape changes.
 `profile.VERSION` remains an API alias.
 

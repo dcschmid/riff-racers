@@ -9,8 +9,10 @@ Every scenario copies fixtures from tests/fixtures/save (synthetic, real Defold 
 share one profile in both directions. Results: <out>/results.json. Nothing here touches your real profile: HOME is always a folder under <out>.
 """
 import argparse
+import concurrent.futures
 import ctypes
 import ctypes.util
+import functools
 import hashlib
 import json
 import os
@@ -61,7 +63,7 @@ def start(name, out, home, engine='dev', keys='sleep:18', seconds=30, bundle=Non
     killed = []
     if kill_on_tmp:
         directory = save_dir(home); directory.mkdir(parents=True, exist_ok=True)
-        threading.Thread(target=watch_and_kill, args=(directory, kill_on_tmp, killed), daemon=True).start()
+        threading.Thread(target=watch_and_kill, args=(directory, kill_on_tmp, killed, home), daemon=True).start()
     subprocess.run(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=seconds + 120)
     time.sleep(.5)
     log = (run_dir / 'engine.log').read_text(errors='replace') if (run_dir / 'engine.log').exists() else ''
@@ -72,7 +74,17 @@ def start(name, out, home, engine='dev', keys='sleep:18', seconds=30, bundle=Non
     return dict(run=str(run_dir.relative_to(ROOT)), text=text, state=state(text), killed=killed, files=digests(home))
 
 
-def watch_and_kill(directory, nth, killed):
+def engines_of(home):
+    """The engine processes of one run, known by their HOME. Other Defold engines on this machine are none of our business."""
+    found, mark = [], b'HOME=' + os.fsencode(str(Path(home).resolve()))
+    for p in Path('/proc').glob('[0-9]*'):
+        try:
+            if mark in (p / 'environ').read_bytes().split(b'\0') and b'dmengine' in (p / 'cmdline').read_bytes().split(b'\0')[0]: found.append(int(p.name))
+        except OSError: pass                      # gone in the meantime, or of another user
+    return found
+
+
+def watch_and_kill(directory, nth, killed, home):
     libc = ctypes.CDLL(ctypes.util.find_library('c'), use_errno=True)
     fd = libc.inotify_init1(0); libc.inotify_add_watch(fd, os.fsencode(str(directory)), 0x100)       # IN_CREATE
     seen = 0
@@ -84,7 +96,7 @@ def watch_and_kill(directory, nth, killed):
             if 'defoldtmp' in name:
                 seen += 1
                 if seen == nth:
-                    subprocess.run(['pkill', '-9', '-f', '[d]mengine'])
+                    for pid in engines_of(home): os.kill(pid, signal.SIGKILL)
                     killed.append(name); return
 
 
@@ -124,9 +136,9 @@ def g_first_install(out, bundle):
     return R
 
 
-def g_upgrade(out, bundle):
+def g_upgrade(out, bundle, schemas=(1, 2, 3, 4)):
     R = []
-    for n in (1, 2, 3, 4):
+    for n in schemas:
         name = 'upgrade-v%d' % n
         fx = 'schema1-unversioned.preferences' if n == 1 else 'schema%d.preferences' % n
         home = fresh(out, name, fx)
@@ -264,16 +276,21 @@ def main():
     p.add_argument('--out', default=str(ROOT / 'build/alpha15/native')); p.add_argument('--bundle')
     p.add_argument('--only', default='', help='comma separated groups: ' + ', '.join(GROUPS))
     p.add_argument('--merge', action='store_true', help='keep results.json entries of groups that are not run now')
+    p.add_argument('--jobs', type=int, default=1, help='scenario groups at the same time (each needs a hidden compositor and an engine; 5 is fine on 24 threads)')
     args = p.parse_args()
     out = Path(args.out).resolve(); out.mkdir(parents=True, exist_ok=True)
     wanted = {g for g in args.only.split(',') if g}
     run = set(wanted)
     for g in list(run): run.update(DEPENDS.get(g, ()))
-    results = {}
+    results, jobs, done = {}, [], set()                        # jobs: (group, function), the results of a group stay in the order they are listed here
     if args.merge and (out / 'results.json').exists(): results = json.loads((out / 'results.json').read_text())
     for name, fn in GROUPS.items():
         if run and name not in run: continue
-        results[name] = fn(out, args.bundle)
+        if name == 'first-install': results[name] = fn(out, args.bundle)            # others copy its profile
+        elif name == 'upgrade': jobs += [(name, functools.partial(g_upgrade, schemas=(n,))) for n in (1, 2, 3, 4)]
+        else: jobs.append((name, fn))
+    with concurrent.futures.ThreadPoolExecutor(args.jobs) as pool:
+        for name, found in [(name, pool.submit(fn, out, args.bundle)) for name, fn in jobs]: results[name] = (results.get(name, []) if name in done else []) + found.result(); done.add(name)
     (out / 'results.json').write_text(json.dumps(results, indent=1) + '\n')
     flat = [r for group in GROUPS if group in results for r in results[group]]
     for r in flat: print('PASS' if r['ok'] else 'FAIL', r['scenario'])
