@@ -16,6 +16,7 @@ Sound, music and streaming, old against new engine: [audio.md](audio.md) (packag
 Interface, window sizes, display scaling and the building block for curved text: [gui.md](gui.md) (package 6.5.17).
 Archive manifests, prototype and plan for optional worlds: [dlc-packages.md](dlc-packages.md) (package 6.5.18).
 Saves, JSON and how to build on this computer: [saves-and-builds.md](saves-and-builds.md) (package 6.5.19).
+The five tracks, old against new engine, and how to test whole races: [tracks.md](tracks.md) (package 6.5.20).
 
 ## Version lock
 
